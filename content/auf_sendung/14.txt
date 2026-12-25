@@ -9,7 +9,7 @@ heute hupe | ein Seehund | a seal
 heute blech | ein Gletscher | a glacier
 heute besteck | Eiszapfen | icicles
 heute telefon | der Funkapparat | the wireless set
-heute korken | Punsch | punch
+heute korken | Kinderpunsch | hot apple punch
 heute zello | ein Ofen | a stove
 rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
 rolle fips horn | Fräulein Fips | Miss Fips
@@ -102,7 +102,7 @@ nebel: Lassen wir sie noch einmal zurückgehen. | Let us send them back once mor
 fips: Hin war er leicht, zurück war er schwer. Doktor Frost! | Light on the way there, heavy on the way back. Doctor Frost!
 
 > abspann
-ansage: Das war: Dünnes Eis. In der Station gibt es jetzt Punsch, für alle, auch für den Seehund. | That was Thin Ice. There is punch at the station now, for everyone, the seal included.
+ansage: Das war: Dünnes Eis. In der Station gibt es jetzt Kinderpunsch, für alle, auch für den Seehund. | That was Thin Ice. There is hot apple punch at the station now, for everyone, the seal included.
 ! korken | Ein Korken. | A cork.
 musik fipsschluss
 

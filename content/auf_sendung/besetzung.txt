@@ -41,7 +41,7 @@ falsch besteck nebel: Da kommt ein Ritter. Oder das Mittagessen. | Here comes a 
 falsch wanne nebel: Vorsicht, Wasser! Stand das vorhin schon hier? | Careful, water! Was that here before?
 falsch bretter nebel: Ein Zug! Durch das Vorzimmer! Fips, treten Sie vom Teppich zurück. | A train! Through the hall! Fips, stand clear of the carpet.
 falsch hupe nebel: Ein Automobil. Sagen Sie dem Fahrer, das hier ist kein Parkplatz. | A motor car. Tell the driver there is no parking here.
-falsch korken nebel: Wer trinkt da? Im Dienst? Ohne mich? | Who is drinking? On duty? Without me?
+falsch korken nebel: Wer macht da ein Kracherl auf? Im Dienst? Ohne mich? | Who is opening a lemonade? On duty? Without me?
 falsch muehle nebel: Jemand lässt einen Motor laufen. Im Bücherregal. | Someone has left an engine running. In the bookcase.
 falsch wecker nebel: Es tickt. Niemand bewegt sich! Gut. Es ist meine Uhr. | Something is ticking. Nobody move! Very well. It is my watch.
 falsch schluessel nebel: Schlüssel. Immer hat sie ein anderer. | Keys. It is always someone else who has them.

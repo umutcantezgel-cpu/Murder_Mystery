@@ -13590,5 +13590,420 @@
    "laut": 0.7,
    "halt": 1500
   }
+ ],
+ "gericht_abendfrieden": [
+  {
+   "de": "Dabei fällt ihm eine kleine Münze aus der Tasche. Sie rollt unter die Bank.",
+   "en": "It rolls under the bench.",
+   "klang": "szene_muenzerollt",
+   "laut": 1,
+   "halt": 2900
+  },
+  {
+   "de": "Hinter der Glasscheibe rücken Stühle.",
+   "en": "there is a shuffling of chairs.",
+   "klang": "szene_zwoelfstuehle",
+   "laut": 0.9,
+   "halt": 1900
+  },
+  {
+   "de": "Der ganze Verein klatscht mit Handschuhen.",
+   "en": "The whole club applauds in gloves.",
+   "klang": "szene_handschuhbeifall",
+   "laut": 1,
+   "halt": 2900
+  },
+  {
+   "de": "Man hört ihn dort lange auf ein Rohr klopfen, das nichts dafür kann.",
+   "en": "banging on a pipe that has done nothing wrong.",
+   "klang": "szene_rohrfern",
+   "laut": 0.9,
+   "halt": 2600
+  },
+  {
+   "de": "Rüdiger stellt ihn hin, zu weit weg, aus Höflichkeit.",
+   "en": "Rüdiger puts it down, too far away, out of politeness.",
+   "klang": "szene_bankknarrt",
+   "laut": 0.6,
+   "halt": 1300
+  }
+ ],
+ "gericht_blue_palm": [
+  {
+   "de": "Dale verteilt Papierhüte und sagt dazu, dass sie nicht wasserdicht sind.",
+   "en": "Dale is handing out paper hats and mentioning that they aren't waterproof.",
+   "klang": "szene_papierfalten",
+   "laut": 0.6,
+   "halt": 1700
+  },
+  {
+   "de": "Tick, tick, dann ein Hüpfer.",
+   "en": "Tick, tick, then a little skip.",
+   "klang": "szene_tickhuepfer",
+   "laut": 1,
+   "halt": 4000
+  },
+  {
+   "de": "Hinten hustet jemand.",
+   "en": "There is a cough at the back.",
+   "klang": "szene_einerhustet",
+   "laut": 1,
+   "halt": 1000
+  },
+  {
+   "de": "Dann lacht Mister Tibbs so sehr, dass sein Stuhl quietscht.",
+   "en": "Then Mister Tibbs laughs so hard that his chair squeaks.",
+   "klang": "szene_drehstuhl",
+   "laut": 0.9,
+   "halt": 1300
+  },
+  {
+   "de": "Als Letzte lacht die Richterin, und am längsten.",
+   "en": "and she laughs longest.",
+   "klang": "szene_saallacht",
+   "laut": 0.7,
+   "halt": 2300
+  },
+  {
+   "de": "Jemand holt Luft, so tief, wie man es mit sieben kann.",
+   "en": "as deep as you can when you're seven.",
+   "klang": "szene_wintertonband",
+   "laut": 1,
+   "halt": 4200
+  },
+  {
+   "de": "Sie klopft so leise, dass man es kaum hört.",
+   "en": "She knocks so softly that you can barely hear it.",
+   "klang": "szene_hammerleise",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "„Zwei. Drei.“ Sie klopft.",
+   "en": "“Two. Three.” She knocks.",
+   "klang": "szene_hammerfaellt",
+   "laut": 0.9,
+   "halt": 2200
+  },
+  {
+   "de": "Es klingt genau wie ein Hammer. Alle stehen auf.",
+   "en": "It sounds exactly like a gavel. Everybody gets up.",
+   "klang": "szene_mappezu",
+   "laut": 1,
+   "halt": 2900
+  }
+ ],
+ "gericht_gewoelbe": [
+  {
+   "de": "Merle blättert ihre Karten durch.",
+   "en": "Merle leafs through her cards.",
+   "klang": "szene_kartenblaettern",
+   "laut": 0.9,
+   "halt": 2500
+  },
+  {
+   "de": "Frau Sandner summt einen Ton, ohne es zu merken.",
+   "en": "Ms Sandner hums a note without noticing.",
+   "klang": "szene_einensumm",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "Es quietscht einmal, ganz am Schluss.",
+   "en": "It squeaks once, right at the end.",
+   "klang": "szene_eichentuer",
+   "laut": 1,
+   "halt": 3700
+  },
+  {
+   "de": "Es zieht herein, und alle behalten die Jacken an.",
+   "en": "There's a draught, and everybody keeps their coats on.",
+   "klang": "szene_wind",
+   "laut": 0.5,
+   "halt": 1500
+  },
+  {
+   "de": "Der Wind dreht ihn um und wieder zurück.",
+   "en": "The wind turns it over and back again.",
+   "klang": "szene_wind",
+   "laut": 0.6,
+   "halt": 1900
+  }
+ ],
+ "gericht_nachtexpress": [
+  {
+   "de": "Es regnet auf das Glasdach, und im Gerichtssaal stehen vier Eimer.",
+   "en": "Rain is falling on the glass roof, and there are four buckets standing in the courtroom.",
+   "klang": "szene_viereimer",
+   "laut": 1,
+   "halt": 4400
+  },
+  {
+   "de": "In die Eimer tropft es im Takt.",
+   "en": "The buckets are dripping in time.",
+   "klang": "szene_viereimer",
+   "laut": 0.8,
+   "halt": 4400
+  },
+  {
+   "de": "Es tropft jetzt nur noch in einen Eimer.",
+   "en": "By now only one bucket is catching drips.",
+   "klang": "szene_eineimer",
+   "laut": 1,
+   "halt": 2700
+  },
+  {
+   "de": "Der Regen macht eine Pause.",
+   "en": "The rain pauses.",
+   "klang": "szene_regenende",
+   "laut": 0.6,
+   "halt": 2600
+  },
+  {
+   "de": "Irgendwo summt jemand.",
+   "en": "Somebody is humming.",
+   "klang": "szene_dienersummt",
+   "laut": 1,
+   "halt": 2300
+  },
+  {
+   "de": "Dann nickt die Präsidentin ihm zu, und er summt zu Ende.",
+   "en": "and he hums it to the end.",
+   "klang": "szene_dienerzuende",
+   "laut": 1,
+   "halt": 4700
+  },
+  {
+   "de": "Dessert sitzt neben dem Stuhl und wedelt.",
+   "en": "Dessert is sitting next to the chair, wagging.",
+   "klang": "szene_hundfroh",
+   "laut": 0.8,
+   "halt": 2200
+  },
+  {
+   "de": "Dessert niest.",
+   "en": "Dessert sneezes.",
+   "klang": "szene_hundeniesen",
+   "laut": 1,
+   "halt": 2700
+  },
+  {
+   "de": "Der Regen ist auf einmal sehr laut.",
+   "en": "The rain is suddenly very loud.",
+   "klang": "szene_regenlaut",
+   "laut": 1,
+   "halt": 3300
+  },
+  {
+   "de": "und legt eine Münze auf den Tisch.",
+   "en": "and puts a coin on the table.",
+   "klang": "szene_muenzelegt",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "singen, bis der Wagen um die Ecke ist. Der Hund auch.",
+   "en": "So does the dog.",
+   "klang": "szene_treppensingt",
+   "laut": 1,
+   "halt": 7600
+  }
+ ],
+ "gericht_ravensmoor": [
+  {
+   "de": "Der Richter klopft.",
+   "en": "The judge raps his desk.",
+   "klang": "szene_richterklopft",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "Mr Fenn, der Drucker, lacht.",
+   "en": "Mr Fenn the printer laughs.",
+   "klang": "szene_einerlacht",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "Mr Orme hält sich die Uhr ans Ohr.",
+   "en": "Mr Orme holds his watch to his ear.",
+   "klang": "szene_uhrohr",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "Er blättert lange.",
+   "en": "He leafs for a long time.",
+   "klang": "szene_langeblaettern",
+   "laut": 1,
+   "halt": 5200
+  }
+ ],
+ "gericht_schlosskeller": [
+  {
+   "de": "Es hat Tasten.",
+   "en": "It has keys.",
+   "klang": "szene_tastentelefon",
+   "laut": 1,
+   "halt": 3000
+  },
+  {
+   "de": "Er merkt, auf welcher Seite er sitzt, und hustet.",
+   "en": "He notices which side he is sitting on, and coughs.",
+   "klang": "szene_einerhustet",
+   "laut": 1,
+   "halt": 1000
+  },
+  {
+   "de": "Es macht Pling, in vier Taschen gleichzeitig.",
+   "en": "There is a ping, in four pockets at once.",
+   "klang": "szene_vierpling",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Als alle gegangen sind, macht es irgendwo Pling.",
+   "en": "When everybody has gone there is a ping somewhere.",
+   "klang": "szene_einpling",
+   "laut": 1,
+   "halt": 2600
+  }
+ ],
+ "gericht_sendeschluss": [
+  {
+   "de": "Hundert Leute hören auf zu husten.",
+   "en": "A hundred people stop coughing.",
+   "klang": "szene_hustenweg",
+   "laut": 1,
+   "halt": 3800
+  },
+  {
+   "de": "Draußen im Übertragungswagen summt jemand.",
+   "en": "Outside in the broadcast van somebody is humming.",
+   "klang": "szene_summt",
+   "laut": 0.5,
+   "halt": 3000
+  },
+  {
+   "de": "Herr Ott klopft auf die Lehne vor sich.",
+   "en": "Mr Ott taps the back of the chair in front of him.",
+   "klang": "szene_stiftklopft",
+   "laut": 0.8,
+   "halt": 1400
+  },
+  {
+   "de": "Im Flur klingelt leise ein Telefon.",
+   "en": "A telephone is ringing softly in the corridor.",
+   "klang": "szene_flurtelefon",
+   "laut": 1,
+   "halt": 3000
+  },
+  {
+   "de": "Draußen im Wagen hört das Summen auf.",
+   "en": "Outside in the van the humming stops.",
+   "klang": "szene_summtab",
+   "laut": 0.8,
+   "halt": 2200
+  },
+  {
+   "de": "Sogar der Staatsanwalt lacht, für den Fall, dass das Licht an ist.",
+   "en": "Even the prosecutor laughs, in case the light is on.",
+   "klang": "szene_saallacht",
+   "laut": 0.8,
+   "halt": 2500
+  },
+  {
+   "de": "Natürlich ist es jetzt an.",
+   "en": "Of course it is on now.",
+   "klang": "szene_lichtan",
+   "laut": 0.7,
+   "halt": 1500
+  },
+  {
+   "de": "Dann klopft er einmal gegen die Kamera.",
+   "en": "Then he taps the camera once.",
+   "klang": "szene_kameraklopft",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Er drückt auf die Stoppuhr.",
+   "en": "He clicks the stopwatch.",
+   "klang": "szene_stoppuhr",
+   "laut": 0.9,
+   "halt": 1500
+  },
+  {
+   "de": "Er drückt noch einmal.",
+   "en": "He clicks it again.",
+   "klang": "szene_stoppuhraus",
+   "laut": 0.9,
+   "halt": 900
+  },
+  {
+   "de": "Im Saal hustet jemand.",
+   "en": "Somebody in the room coughs.",
+   "klang": "szene_einerhustet",
+   "laut": 1,
+   "halt": 1000
+  },
+  {
+   "de": "Ein paar Leute klatschen und hören gleich wieder auf.",
+   "en": "A few people clap and stop again at once.",
+   "klang": "szene_kurzbeifall",
+   "laut": 1,
+   "halt": 1900
+  },
+  {
+   "de": "Jemand summt darin. Es sind vier Töne.",
+   "en": "Somebody inside is humming. It is four notes.",
+   "klang": "szene_wagensummt",
+   "laut": 1,
+   "halt": 5400
+  }
+ ],
+ "gericht_siegel": [
+  {
+   "de": "so langsam, dass die Fliegen mitfahren.",
+   "en": "so slowly that the flies are riding on it.",
+   "klang": "szene_ventilator",
+   "laut": 1,
+   "halt": 3300
+  },
+  {
+   "de": "Du stellst die Dose auf den Tisch.",
+   "en": "You put the tin on the table.",
+   "klang": "szene_dosen",
+   "laut": 0.4,
+   "halt": 1000
+  },
+  {
+   "de": "Der Ventilator dreht sich einmal ganz herum.",
+   "en": "The fan makes one complete turn.",
+   "klang": "szene_ventilator",
+   "laut": 1,
+   "halt": 4200
+  },
+  {
+   "de": "Dann dreht er alle drei um.",
+   "en": "Then he turns all three of them round.",
+   "klang": "szene_dreiuhrenum",
+   "laut": 1,
+   "halt": 3200
+  },
+  {
+   "de": "Alle lachen, nur Clara nicht.",
+   "en": "Everybody laughs, except Clara.",
+   "klang": "szene_saallacht",
+   "laut": 0.7,
+   "halt": 2300
+  },
+  {
+   "de": "Der Gerichtsdiener wollte gerade zwölf Gläser Tee hineintragen.",
+   "en": "The usher was just about to carry in twelve glasses of tea.",
+   "klang": "szene_teeglaeser",
+   "laut": 0.9,
+   "halt": 1700
+  }
  ]
 }

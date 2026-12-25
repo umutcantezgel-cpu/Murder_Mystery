@@ -36,16 +36,17 @@ void main() {
         (l) => PortraitPainter(look: l, mund: 0.4),
         (l) => PortraitPainter(look: l, stimmung: PortraitStimmung.freundlich, mund: 0.8),
       ];
+      final spalten = (bilder.length / 2).ceil();
       final rec = ui.PictureRecorder(), c = Canvas(rec);
       for (var y = 0; y < auswahl.length * 2; y++) {
-        for (var x = 0; x < 5; x++) {
+        for (var x = 0; x < spalten && (y % 2) * spalten + x < bilder.length; x++) {
           c.save();
           c.translate(x * (g + 8), y * (g + 8));
-          bilder[(y % 2) * 5 + x](auswahl[y ~/ 2]).paint(c, Size.square(g));
+          bilder[(y % 2) * spalten + x](auswahl[y ~/ 2]).paint(c, Size.square(g));
           c.restore();
         }
       }
-      final i = await rec.endRecording().toImage((5 * (g + 8)).round(), (auswahl.length * 2 * (g + 8)).round());
+      final i = await rec.endRecording().toImage((spalten * (g + 8)).round(), (auswahl.length * 2 * (g + 8)).round());
       Directory('build/bild').createSync(recursive: true);
       File('build/bild/portraets_mienen.png').writeAsBytesSync((await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
       return;

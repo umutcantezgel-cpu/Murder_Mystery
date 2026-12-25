@@ -33,9 +33,9 @@ ja quendel: Ach, das war ich? Das erklärt, warum es in meinem Bett liegt. | Oh,
 wer josef pichler 1 herr stock | Oberkellner Josef | Josef the head waiter
 ist josef: Man nennt mich Herr Josef. Ich habe Minister bedient und Trinkgelder überlebt. | They call me Herr Josef. I have waited on ministers and survived their tips.
 ist josef: Wünschen der Herr Kommissar zu verhören? Drinnen oder auf der Terrasse? | Would the Inspector care to interrogate? Inside, or on the terrace?
-mit korken josef: Den Flaschenöffner habe ich immer dabei. Es gibt Abende, da ploppt er von allein. | I always have a corkscrew on me. There are evenings when it pops all by itself.
+mit korken josef: Den Flaschenöffner habe ich immer dabei. Es gibt Abende, da ploppt er von allein. | I always have a bottle opener on me. There are evenings when it pops all by itself.
 mit sellerie josef: Vierzig Jahre Verbeugungen, Herr Kommissar. Seither knackt mein Rücken beim Guten Tag. | Forty years of bowing, Inspector. Ever since then my back cracks when I say good evening.
-mit schluessel josef: Schlüssel zum Weinkeller, zum Silber und zum Stammgast. Sie hängen alle an diesem Bund. | The key to the wine cellar, to the silver and to the regular in the corner. All on this ring.
+mit schluessel josef: Schlüssel zum Eiskeller, zum Silber und zum Stammgast. Sie hängen alle an diesem Bund. | The key to the ice cellar, to the silver and to the regular in the corner. All on this ring.
 fort hupe josef: Ich fahre Fahrrad, mit Hupe. Auf einer Hand das Tablett. Man kommt nie aus der Übung. | I ride a bicycle with a horn. Tray on one hand. One must keep in practice.
 fort kokos josef: Man holt mich mit der Kutsche. Ein Pferd, zwei Laternen. Darunter tue ich es nicht. | I am fetched by carriage. One horse, two lanterns. I do not settle for less.
 fort bretter josef: Ich nehme den letzten Zug. Darin sitzen lauter Kellner. Keiner steht für den anderen auf. | I take the last train. It is full of waiters. None of them gets up for the others.
@@ -47,7 +47,7 @@ ja josef: Vierzig Jahre lang habe ich den Leuten alles gebracht. Einmal wollte i
 wer blasl pichler 3 herr dame | Kammersänger Blasl | Blasl the tenor
 ist blasl: Blasl! Tenor! Sie dürfen klatschen. Die anderen dürfen gehen. | Blasl! Tenor! You may applaud. The others may leave.
 ist blasl: Leiser, ich bitte Sie. Meine Stimme schläft noch, und sie wird ungern geweckt. | Lower your voice, I beg you. Mine is still asleep and does not like to be woken.
-mit korken blasl: Alle halbe Stunde ein Schluck Eierlikör. Für die hohen Töne. Die tiefen trinken Bier. | Every half hour a sip of egg liqueur. For the high notes. The low ones drink beer.
+mit korken blasl: Alle halbe Stunde ein Schluck Hustensaft. Für die hohen Töne. Die tiefen trinken Kakao. | Every half hour a sip of cough syrup. For the high notes. The low ones drink cocoa.
 mit ballon blasl: Diese Schuhe sind neu und quietschen auf dem hohen C. Ich behalte sie. | These shoes are new, and they squeak a top C. I am keeping them.
 mit wecker blasl: Ich trage ein Metronom in der Brust. Alle anderen nennen es eine laute Uhr. | I carry a metronome over my heart. Everyone else calls it a loud watch.
 fort kokos blasl: Verehrer haben mir einmal die Pferde ausgespannt. Seither fahre ich nur noch mit Pferd. | Admirers once unhitched my horses. Since then I travel by horse and nothing else.
@@ -75,7 +75,7 @@ ja nemec: Es war falsch adressiert! Es stand überhaupt nichts drauf! Da hab ich
 wer zobel kovacs -1 dame stock | Frau Hofrat Zobel | Frau Hofrat Zobel
 ist zobel: Zobel. Dreimal verwitwet, jedes Mal pünktlich. Fragen Sie. | Zobel. Widowed three times, punctual every time. Ask away.
 ist zobel: Ich trage Schwarz, Herr Kommissar. Es passt zu allem, was noch kommt. | I wear black, Inspector. It goes with whatever is coming next.
-mit korken zobel: Ein Schlückchen Melissengeist, sooft ich an meinen seligen Mann denke. An alle drei. Es läppert sich. | A drop of herbal spirit whenever I think of my dear late husband. Of all three. It adds up.
+mit korken zobel: Ein Schlückchen Holundersaft, sooft ich an meinen seligen Mann denke. An alle drei. Es läppert sich. | A drop of elderberry juice whenever I think of my dear late husband. Of all three. It adds up.
 mit wecker zobel: Das ist die Uhr meines Zweiten. Er blieb stehen, sie nicht. | That is my second one's watch. He stopped. It didn't.
 mit schluessel zobel: Drei Männer, drei Häuser. Und alle Schlüssel sind bei mir. | Three husbands, three houses. And I have all the keys.
 fort muehle zobel: Ich fahre das Automobil meines Dritten. Er sitzt nicht mehr so gern darin. | I drive my third one's motor car. He is no longer keen on it.
@@ -103,7 +103,7 @@ ja graefin: Ich habe es nicht gestohlen. Ich habe es enteignet. Man hat es uns v
 wer lamour kovacs 2.5 dame herr | Lola Lamour | Lola Lamour
 ist lamour: Lola Lamour. Sie kennen mich aus dem Kino. Dritte Leiche von links. | Lola Lamour. You know me from the pictures. Third corpse from the left.
 ist lamour: Darf ich weinen, Herr Kommissar? Ich kann es links, rechts und beidseitig. | May I cry, Inspector? I can do left, right and both sides.
-mit korken lamour: Ein Fläschchen Schaumwein. Es ploppt, wenn ich berühmt werde. Ich übe täglich. | A little bottle of sparkling wine. It pops when I become famous. I rehearse daily.
+mit korken lamour: Ein Fläschchen Himbeerkracherl. Es ploppt, wenn ich berühmt werde. Ich übe täglich. | A little bottle of raspberry lemonade. It pops when I become famous. I rehearse daily.
 mit ballon lamour: Lackschuhe. Sie quietschen, wenn sie einen Produzenten sehen. | Patent leather. They squeak whenever they see a producer.
 mit wecker lamour: In der Handtasche tickt mein Wecker. Eine Schauspielerin darf ihren Auftritt nie verschlafen. | That is my alarm clock ticking in the handbag. An actress must never sleep through her entrance.
 fort muehle lamour: Ich fahre einen Sportwagen. Einen halben. Die andere Hälfte gehört der Bank. | I drive a sports car. Half of one. The other half belongs to the bank.
@@ -119,7 +119,7 @@ ist wondra: Wondratschek, Hausmeisterin. Ich weiß alles. Aber mich fragt ja kei
 ist wondra: Füße abputzen, Herr Kommissar! Verhören können Sie nachher auch noch. | Wipe your feet, Inspector! You can interrogate afterwards.
 mit schluessel wondra: Alle Schlüssel vom ganzen Haus. Ich brauch sie nicht. Mir macht jeder freiwillig auf. | All the keys to the whole building. I don't need them. Everyone opens up for me of their own accord.
 mit sellerie wondra: Vier Stiegen, jeden Tag auf den Knien. Seither knacken sie. Es klingt sauber, finden Sie nicht? | Four staircases, on my knees, every day. They have cracked ever since. It sounds clean, don't you think?
-mit korken wondra: Ein Stamperl gegen den Staub. Es ist sehr staubig, Herr Kommissar. | A nip against the dust. It is very dusty, Inspector.
+mit korken wondra: Ein Kracherl gegen den Staub. Es ist sehr staubig, Herr Kommissar. | A lemonade against the dust. It is very dusty, Inspector.
 fort bretter wondra: Mit der Bahn. Ich setz mich hin, wo ich alles seh, und sag den Leuten, wo sie aussteigen. | By rail. I sit where I can see everything and tell people where to get off.
 fort hupe wondra: Ich hab mir vom Buben im zweiten Stock das Rad geborgt. Mit Hupe. Er weiß es noch nicht. | I have borrowed the bicycle from the lad on the second floor. With a horn. He does not know yet.
 fort muehle wondra: Mich nimmt der vom Kohlenhandel mit, im Lastauto. Er hat Angst vor mir. | The coal merchant gives me a lift in his lorry. He is afraid of me.

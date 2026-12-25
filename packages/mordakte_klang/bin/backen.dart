@@ -45,7 +45,8 @@ Future<void> main(List<String> args) async {
       final name = stichKatalog.containsKey(e.key) ? e.key : 'musik_${e.key}${s.key == 'basis' ? '' : '_${s.key}'}';
       // Was auf Handys mitkommt, ist sparsamer gepackt: Ein Paket für Google Play darf nur 200 MB haben.
       final gross = musikNurGross.contains(e.key);
-      await schreibe(name, s.value, s.key == 'basis' ? (gross || stichKatalog.containsKey(e.key) ? 3 : 1.5) : (gross ? 2 : 1));
+      final geholt = wirdNachgeladen(name);
+      await schreibe(name, s.value, s.key == 'basis' ? (gross || stichKatalog.containsKey(e.key) ? 3 : geholt ? 2 : 1.5) : (gross ? 2 : 1));
     }
     stdout.writeln('  ${uhr.elapsed.inSeconds} s');
   }

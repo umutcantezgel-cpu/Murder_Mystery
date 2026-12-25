@@ -53,7 +53,7 @@ zierl: Ich war zu Hause! Mit den Füßen im Kamillenbad! | I was at home! With m
 ! frei | Fräulein Zierl wirft etwas nach dem Direktor. | Miss Zierl throws something at the Director.
   kuebel knauser: Der Pokal! Der war für Pünktlichkeit! | The cup! That was for punctuality!
   schluessel wendelin: Das waren meine. Dreiundvierzig bis achtzig. | Those were mine. Forty-three to eighty.
-  korken knauser: Daneben! Und nicht einmal ein guter Jahrgang! | Missed! And not even a good vintage!
+  korken knauser: Daneben! Und dabei war das der gute Apfelsaft! | Missed! And that was the good apple juice!
 nebel: Ruhe. Fips, was fällt Ihnen an diesen drei Herrschaften auf? | Quiet. Fips, what do you notice about these three?
 fips: Dass sie alle woanders hinschauen, Herr Kommissar. Und keiner nach unten. | That they are all looking somewhere else, Inspector. And none of them down.
 nebel: Eben. Sehen wir nach unten. | Exactly. Let us look down.

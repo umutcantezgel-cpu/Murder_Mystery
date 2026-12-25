@@ -88,6 +88,10 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .zwischendurch > .buero { --akzent: #F0B45A; --signal: #D24A2C; --f: #0C130F; }
 .zwischendurch > .puppenhaus { --akzent: #F5B95C; --signal: #D8472F; --f: #140A12; }
 .zwischendurch > .auf_sendung { --akzent: #F2B24A; --signal: #C5281C; --f: #1A0B0A; }
+.zwischendurch > .peilwagen { --akzent: #F0B45A; --signal: #D8452E; --f: #070E14; }
+.zwischendurch > .kabinett { --akzent: #FFCB6B; --signal: #D9552F; --f: #150C08; }
+.zwischendurch > .unruh { --akzent: #F0C04E; --signal: #C8402F; --f: #140D1C; }
+.zwischendurch > .bunterabend { --akzent: #FFCB5C; --signal: #D9482F; --f: #170A14; }
 .zwischendurch > .alibi { --akzent: #FFD27A; --signal: #177C79; --f: #1C0A09; }
 .zwischendurch > .augenzeuge { --akzent: #FFC766; --signal: #C8402F; --f: #080C1B; }
 .zwischendurch .raum { position: absolute; inset: 0; width: 100%; height: 72%; object-fit: cover; }

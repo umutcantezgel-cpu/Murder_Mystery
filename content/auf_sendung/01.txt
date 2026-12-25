@@ -53,7 +53,7 @@ ansage: Es ist dunkel in Schloss Regenstein. Und jemand rührt sich. | It is dar
 ! tuer | Eine Tür. | A door.
 fips: Da schleicht einer, Herr Kommissar. | Someone is creeping about, Inspector.
 nebel: Dann hoffen wir, dass er die Sicherung findet. | Then let us hope he finds the fuse box.
-butler: Ich habe sie schon, Herr Kommissar. Sie war im Weinkeller. Dort suche ich sie immer zuerst. | I have it, Inspector. It was in the wine cellar. That is where I always look first.
+butler: Ich habe sie schon, Herr Kommissar. Sie war in der Speisekammer. Dort suche ich sie immer zuerst. | I have it, Inspector. It was in the larder. That is where I always look first.
 ! frei | Etwas geht zu Bruch. Was es ist, steht nicht da. | Something breaks. The script does not say what.
   kokos nebel: Das war ein Huf. Nein, Verzeihung. Das war die Gräfin mit der Zuckerdose. | That was a hoof. No, forgive me. That was the Countess with the sugar bowl.
   erbsen graefin: Meine Perlen! Alle Perlen! Niemand macht einen Schritt! | My pearls! All my pearls! Nobody take a step!
@@ -88,7 +88,7 @@ nebel: Führen Sie ihn ab, Fips. Und rufen Sie ihm ein Pferd. | Take him away, F
 > schluss butler
 nebel: Johann! Sie waren es! | Johann! It was you!
 butler: Natürlich, Herr Kommissar. Wenn es im Buch steht. Steht es im Buch? | Of course, Inspector. If it is in the script. Is it in the script?
-nebel: Sie suchen Sicherungen im Weinkeller! | You look for fuses in the wine cellar!
+nebel: Sie suchen Sicherungen in der Speisekammer! | You look for fuses in the larder!
 butler: Seit elf Jahren, Herr Kommissar. | For eleven years, Inspector.
 
 > schluss graefin

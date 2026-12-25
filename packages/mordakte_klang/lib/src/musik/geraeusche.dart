@@ -6,14 +6,17 @@ import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';
 import 'instrumente.dart';
+import 'menge.dart';
 import 'partitur.dart';
 import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
+part 'buehne.dart';
 part 'griffe.dart';
 part 'hand.dart';
 part 'ohr.dart';
 part 'tisch.dart';
+part 'unruh.dart';
 
 /// Fassung [v] (ab 1) des Geräuschs [name], auf seinen Pegel gebracht. Alles
 /// sind kleine physikalische Modelle: ein Anstoß (Rauschen, Klick) trifft auf
@@ -65,6 +68,8 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._griffe,
   ..._ohr,
   ..._tisch,
+  ..._buehne,
+  ..._unruh,
   ..._hand,
 };
 

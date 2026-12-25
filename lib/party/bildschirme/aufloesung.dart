@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../../app/router.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart' show PortraitStimmung;
 import '../aufloesungsblatt.dart';
 import '../erzaehler_ausgabe.dart';
 import '../erzaehler_szene.dart';
@@ -142,7 +143,7 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
     final namen = Gruppenfoto.namen(s);
     final fakten = [
       _Wert(titel: s.ui('ui.aufloesung.punkte_titel'), wert: s.ui('ui.aufloesung.punkte', {'punkte': '${s.spiel.punkte}'}), hinweis: oberflaeche.aufloesung_punkte_hinweis(s.solo ? 'ja' : 'nein')),
-      _Wert(titel: s.ui('ui.aufloesung.taeter_titel'), wert: s.figurName(s.pfad), bild: MPortrait(look: s.figurAussehen(s.pfad), groesse: breit ? 72 : 56, akzent: s.figurFarbe(s.pfad))),
+      _Wert(titel: s.ui('ui.aufloesung.taeter_titel'), wert: s.figurName(s.pfad), bild: MPortrait(look: s.figurAussehen(s.pfad), groesse: breit ? 72 : 56, akzent: s.figurFarbe(s.pfad), stimmung: PortraitStimmung.traurig)),
       // Eine Akte mit fester Lösung kennt keinen Fall-Code; der Code ließe sich nirgends eingeben.
       if (!s.daten.kanon.festeLoesung) _Wert(titel: s.ui('ui.aufloesung.code_titel'), wert: s.fallCode.code, hinweis: s.ui('ui.aufloesung.code_hinweis')),
     ];

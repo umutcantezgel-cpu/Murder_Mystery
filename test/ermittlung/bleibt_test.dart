@@ -17,7 +17,8 @@ void main() {
     for (final MapEntry(key: kapitel, value: liste) in bleibendes.entries) {
       final g = await alle.lade(kapitel, mitgenommen: const {});
       final stand = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
-      expect(karte.kleines, isEmpty, reason: '$kapitel: Vorher steht noch nichts da');
+      // Die Tiere im Freien sind immer da.
+      expect(karte.kleines.where((k) => !k.id.startsWith('tier/')), isEmpty, reason: '$kapitel: Vorher steht noch nichts da');
       final griffe = {for (final s in g.kapitel.stellen) for (final h in s.handgriffe) 'griff:${s.id}.${h.id}'};
       for (final b in liste) {
         expect(griffe, contains(b.nach), reason: kapitel);

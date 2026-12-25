@@ -181,6 +181,22 @@ const Map<String, int> geraeuschNamen = {
   'tisch_glocke': 2,
   'tisch_licht': 1,
   'tisch_tasche': 1,
+  // Der bunte Abend
+  'bunt_tusch': 2,
+  'bunt_wirbel': 1,
+  'bunt_schlag': 2,
+  'bunt_applaus': 3,
+  'bunt_jubel': 1,
+  'bunt_buh': 2,
+  'bunt_glueck': 2,
+  'bunt_eile': 2,
+  // Das Haus Unruh
+  'unruh_kuckuck': 1,
+  'unruh_kraechz': 3,
+  'unruh_aufziehen': 1,
+  'unruh_drueben_fach': 2,
+  'unruh_drueben_fehler': 2,
+  'unruh_drueben_jubel': 1,
   // Was die Hände in den langen Kapiteln tun
   'hand_pinsel': 3,
   'hand_streichen': 3,
@@ -292,7 +308,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   // Die Schule am Lindenwall: ein Gong, ein Lachen wie Murmeln, eine Kuppel, die aufgeht
   'szene_schulgong', 'szene_kichert', 'szene_eimermurmeln', 'szene_glaslacht', 'szene_schwingtuer', 'szene_schleichfuenf', 'szene_klettverschluss', 'szene_sprossenab', 'szene_kuppelknackt', 'szene_kinderrad', 'szene_kinderklingel', 'szene_vierloeffel', 'szene_reisszwecke', 'szene_raeuspern', 'szene_giselawaechst', 'szene_heftzu', 'szene_dreistufen', 'szene_tiefluft', 'szene_haendehoch', 'szene_haelftenknistern', 'szene_koepfearme', 'szene_aquariumfern', 'szene_blattwandert', 'szene_klassedreht', 'szene_zerreisst', 'szene_dreibissen', 'szene_zettelregen', 'szene_rohrdreht', 'szene_prangesingt', 'szene_kopierzug', 'szene_linealtwang', 'szene_pingpong', 'szene_ballrollt', 'szene_elfhickser', 'szene_brotpapier', 'szene_brotdose', 'szene_kreideordnen', 'szene_teetakt', 'szene_kugelklick', 'szene_leimpinsel', 'szene_hammerluft', 'szene_leimplumps', 'szene_topfzieht', 'szene_dosestill', 'szene_becherkippt', 'szene_durcheinander', 'szene_pfeifrunde', 'szene_kreidebricht', 'szene_rohrblatt', 'szene_kuppelaechzt', 'szene_kuppelauf', 'szene_hallenlacht', 'szene_kniebeuge', 'szene_schlossrund', 'szene_fussrutscht', 'szene_pokalwackelt', 'szene_brotspringt', 'szene_globusdreht', 'szene_karteischub',
   // Das Bild ohne Rand: ein Eimer mit Talent, neununddreißig Uhren, ein altes Lachen und ein Hund mit Würsten
-  'szene_dachpfanne', 'szene_eimerfaellt', 'szene_uhrenluecke', 'szene_renateeilt', 'szene_plitsch', 'szene_plitschzwei', 'szene_achtuhren', 'szene_rathausacht', 'szene_uhrraeuspert', 'szene_rathaustickt', 'szene_zwoelfkoepfe', 'szene_staffelei', 'szene_bankknarrt', 'szene_rolleauf', 'szene_ansgarlacht', 'szene_igel', 'szene_igelschlaf', 'szene_zeilereisst', 'szene_blockzettel', 'szene_durchgestrichen', 'szene_unterschrift', 'szene_unterschriftlangsam', 'szene_renatelacht', 'szene_zehnlachen', 'szene_buchplumps', 'szene_zehnschritte', 'szene_eddasummt', 'szene_saalsummt', 'szene_apfelauktion', 'szene_hammerfaellt', 'szene_saalruhig', 'szene_blattfaellt', 'szene_handtascheauf', 'szene_handtaschezu', 'szene_faecher', 'szene_faecherzu', 'szene_wannentelefon', 'szene_zobeltelefon', 'szene_aufdiezwei', 'szene_handschuhe', 'szene_dickesbuch', 'szene_roehrenkorb', 'szene_bandschritte', 'szene_packstroh', 'szene_apfelreibt', 'szene_lieferwagen', 'szene_eimerrueckt', 'szene_hundkette', 'szene_hundfroh', 'szene_staubfinger',
+  'szene_dachpfanne', 'szene_eimerfaellt', 'szene_uhrenluecke', 'szene_renateeilt', 'szene_plitsch', 'szene_plitschzwei', 'szene_achtuhren', 'szene_rathausacht', 'szene_uhrraeuspert', 'szene_rathaustickt', 'szene_zwoelfkoepfe', 'szene_staffelei', 'szene_bankknarrt', 'szene_rolleauf', 'szene_ansgarlacht', 'szene_igel', 'szene_igelschlaf', 'szene_zeilereisst', 'szene_blockzettel', 'szene_durchgestrichen', 'szene_unterschrift', 'szene_unterschriftlangsam', 'szene_renatelacht', 'szene_zehnlachen', 'szene_buchplumps', 'szene_zehnschritte', 'szene_eddasummt', 'szene_saalsummt', 'szene_apfelauktion', 'szene_hammerfaellt', 'szene_ventilator', 'szene_handschuhbeifall', 'szene_tickhuepfer', 'szene_richterklopft', 'szene_hammerleise', 'szene_mappezu', 'szene_viereimer', 'szene_eineimer', 'szene_regenlaut', 'szene_vierpling', 'szene_einpling', 'szene_tastentelefon', 'szene_flurtelefon', 'szene_hustenweg', 'szene_einerhustet', 'szene_eichentuer', 'szene_einensumm', 'szene_summtab', 'szene_wagensummt', 'szene_teeglaeser', 'szene_kartenblaettern', 'szene_langeblaettern', 'szene_dreiuhrenum', 'szene_kameraklopft', 'szene_zwoelfstuehle', 'szene_kurzbeifall', 'szene_wintertonband', 'szene_dienersummt', 'szene_dienerzuende', 'szene_treppensingt', 'szene_muenzerollt', 'szene_muenzelegt', 'szene_saalruhig', 'szene_blattfaellt', 'szene_handtascheauf', 'szene_handtaschezu', 'szene_faecher', 'szene_faecherzu', 'szene_wannentelefon', 'szene_zobeltelefon', 'szene_aufdiezwei', 'szene_handschuhe', 'szene_dickesbuch', 'szene_roehrenkorb', 'szene_bandschritte', 'szene_packstroh', 'szene_apfelreibt', 'szene_lieferwagen', 'szene_eimerrueckt', 'szene_hundkette', 'szene_hundfroh', 'szene_staubfinger',
   'szene_busfort', 'szene_laternezwoelf', 'szene_laternestopp', 'szene_laterneleise', 'szene_schneetuer', 'szene_stolzegeht', 'szene_rohreknacken', 'szene_hausschuhe', 'szene_rohratmet', 'szene_rohrstumpf', 'szene_zwoelfreden', 'szene_schnarchstopp', 'szene_chrrr', 'szene_laternedreht', 'szene_druckknoepfe', 'szene_sockenlauf', 'szene_zehnleitungen', 'szene_handbreit', 'szene_handbreitzu', 'szene_klirrendesa', 'szene_tiefesa', 'szene_messingklappe', 'szene_standuhrzwei', 'szene_zollstock', 'szene_dreizehnaus', 'szene_tasserohr', 'szene_deckelplopp', 'szene_sonjalacht', 'szene_seiteglatt', 'szene_namenszug', 'szene_stiftklopft', 'szene_schneepflug', 'szene_eiszapfen', 'szene_sofaschnee', 'szene_neunstreifen', 'szene_hausklack', 'szene_gummistiefel', 'szene_fensterauf', 'szene_ersterbus', 'szene_stiftfaellt', 'szene_aushangglatt', 'szene_fernrohrdreht', 'szene_poliert', 'szene_kissenrohr', 'szene_fissummt', 'szene_stimmgabel', 'szene_radlehnt', 'szene_walterklingelt', 'szene_rohreinmal', 'szene_einunddreissig', 'szene_hundertzettel', 'szene_glashaube', 'szene_blaetternagel', 'szene_hebelzug', 'szene_zweiklack', 'szene_pfortenfenster', 'szene_uniformjacke', 'szene_staubpusten', 'szene_sesseldreht', 'szene_buechserutscht', 'szene_sonjastopp',
   // Der Dezember an den Landungsbrücken
   'szene_stiegehinauf', 'szene_siebenundzwanzig', 'szene_klappeinmal', 'szene_eisketten', 'szene_saegewerk', 'szene_schlafreden', 'szene_leerersack', 'szene_stiegepoltert', 'szene_aermelhoch', 'szene_kastenrollt', 'szene_leerung', 'szene_speicherlacht',
@@ -308,7 +324,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
 /// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.
@@ -331,10 +347,10 @@ const Set<String> immerDabei = {
   'szene_beifall', 'szene_flackern', 'szene_funk', 'szene_klimpern', 'szene_kuckuck', 'szene_nadeln', 'szene_poltern', 'szene_quietschen', 'szene_ruck', 'szene_sandsturm', 'szene_steintuer', 'szene_wind', 'szene_hufe', 'szene_glas',
 };
 
-/// Was nur in der langen Geschichte, den Beschattungen und der freien Altstadt
-/// klingt. PC und Web bringen es mit, Handys holen es beim Spielen wie die
+/// Was nur in der langen Geschichte, den Beschattungen, der freien Altstadt und den
+/// übrigen Spielteilen (`musik_spiel_…`) klingt. PC und Web bringen es mit, Handys holen es beim Spielen wie die
 /// Stimmen der Kapitel, darum liegt es neben ihnen.
-bool wirdNachgeladen(String name) => (name.startsWith('atmo_') || name.startsWith('quelle_') || name.startsWith('szene_')) && !immerDabei.contains(name);
+bool wirdNachgeladen(String name) => (name.startsWith('atmo_') || name.startsWith('quelle_') || name.startsWith('szene_') || name.startsWith('musik_spiel_')) && !immerDabei.contains(name);
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze,
 /// Atmosphären, Quellen und Szenen. `funk_<sender>_<sprache>` ist eine Sendung

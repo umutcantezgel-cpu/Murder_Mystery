@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/faelle.dart';
 import 'package:mordakte/altstadt/fallblatt.dart';
@@ -18,6 +19,26 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
   }
+
+  testWidgets('Am PC geht man von einem Schild einfach weiter, ohne einen Knopf zu suchen', (t) async {
+    groesse(t, const Size(1280, 720));
+    final p = await Altstadtprobe.oeffne(t);
+    await p.hinaus();
+    p.seite.karte!.onTat(Ansehen(p.seite.leben!.stadt.sehenswertes.firstWhere((s) => !s.sitz)));
+    await p.warte();
+    expect(p.seite.auflage, Auflagenart.ansehen);
+    await t.sendKeyEvent(LogicalKeyboardKey.keyD);
+    await p.warte(1);
+    expect(p.seite.auflage, Auflagenart.ansehen, reason: 'eben erst aufgegangen');
+    await p.warte(30);
+    await t.sendKeyDownEvent(LogicalKeyboardKey.keyD);
+    final vorher = p.seite.karte!.standort;
+    await p.warte(8);
+    expect(p.seite.auflage, Auflagenart.keine);
+    expect(p.seite.karte!.standort, isNot(vorher), reason: 'die gedrückte Taste führt gleich weiter');
+    await t.sendKeyUpEvent(LogicalKeyboardKey.keyD);
+    await p.schliesse();
+  });
 
   testWidgets('Ein Tag in der Altstadt: reden, helfen, fotografieren, sitzen, schlafen', (t) async {
     groesse(t, const Size(390, 844));

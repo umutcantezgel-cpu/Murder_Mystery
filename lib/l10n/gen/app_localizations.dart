@@ -2203,6 +2203,12 @@ abstract class L {
   /// **'Aufheben'**
   String get ziel_aufheben;
 
+  /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ziel'**
+  String get ziel_zum_ziel;
+
   /// No description provided for @ziel_wiederbeleben.
   ///
   /// In de, this message translates to:
@@ -3904,8 +3910,14 @@ abstract class L {
   /// No description provided for @detektei_reihe_abende.
   ///
   /// In de, this message translates to:
-  /// **'Krimiabende, allein oder zusammen'**
+  /// **'Krimiabende'**
   String get detektei_reihe_abende;
+
+  /// No description provided for @detektei_reihe_party.
+  ///
+  /// In de, this message translates to:
+  /// **'Partyspiele'**
+  String get detektei_reihe_party;
 
   /// No description provided for @detektei_sammlung.
   ///
@@ -12619,6 +12631,12 @@ abstract class L {
   /// **'Neu im Notizbuch'**
   String get ermittlung_neu_notiert;
 
+  /// Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergehen'**
+  String get ermittlung_weitergehen;
+
   /// No description provided for @ermittlung_zeigen.
   ///
   /// In de, this message translates to:
@@ -19763,6 +19781,156 @@ abstract class L {
   /// **'Anspielen'**
   String get buero_spielen;
 
+  /// No description provided for @nebenbei_schuetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Schütteln'**
+  String get nebenbei_schuetteln;
+
+  /// No description provided for @nebenbei_rascheln.
+  ///
+  /// In de, this message translates to:
+  /// **'Rascheln'**
+  String get nebenbei_rascheln;
+
+  /// No description provided for @nebenbei_riechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran riechen'**
+  String get nebenbei_riechen;
+
+  /// No description provided for @nebenbei_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran klopfen'**
+  String get nebenbei_klopfen;
+
+  /// No description provided for @nebenbei_hupen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hupen'**
+  String get nebenbei_hupen;
+
+  /// No description provided for @nebenbei_aufdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdrehen'**
+  String get nebenbei_aufdrehen;
+
+  /// No description provided for @nebenbei_planschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinfassen'**
+  String get nebenbei_planschen;
+
+  /// No description provided for @nebenbei_springen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinspringen'**
+  String get nebenbei_springen;
+
+  /// No description provided for @nebenbei_spuelen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spülen'**
+  String get nebenbei_spuelen;
+
+  /// No description provided for @nebenbei_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen'**
+  String get nebenbei_spielen;
+
+  /// No description provided for @nebenbei_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Klingeln'**
+  String get nebenbei_klingeln;
+
+  /// No description provided for @nebenbei_stoebern.
+  ///
+  /// In de, this message translates to:
+  /// **'Stöbern'**
+  String get nebenbei_stoebern;
+
+  /// No description provided for @nebenbei_naschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Naschen'**
+  String get nebenbei_naschen;
+
+  /// No description provided for @nebenbei_abstauben.
+  ///
+  /// In de, this message translates to:
+  /// **'Abstauben'**
+  String get nebenbei_abstauben;
+
+  /// No description provided for @nebenbei_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get nebenbei_lauschen;
+
+  /// No description provided for @nebenbei_umlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umlegen'**
+  String get nebenbei_umlegen;
+
+  /// No description provided for @nebenbei_ausprobieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausprobieren'**
+  String get nebenbei_ausprobieren;
+
+  /// No description provided for @nebenbei_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Zug machen'**
+  String get nebenbei_zug;
+
+  /// No description provided for @nebenbei_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran drehen'**
+  String get nebenbei_drehen;
+
+  /// No description provided for @nebenbei_sprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinsprechen'**
+  String get nebenbei_sprechen;
+
+  /// No description provided for @nebenbei_druecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Drücken'**
+  String get nebenbei_druecken;
+
+  /// No description provided for @nebenbei_spiegeln.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Spiegel sehen'**
+  String get nebenbei_spiegeln;
+
+  /// No description provided for @nebenbei_anstossen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anstupsen'**
+  String get nebenbei_anstossen;
+
+  /// No description provided for @nebenbei_aufschuetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschütteln'**
+  String get nebenbei_aufschuetteln;
+
+  /// No description provided for @nebenbei_schneeball.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneeball werfen'**
+  String get nebenbei_schneeball;
+
   /// No description provided for @buero_zeichnen.
   ///
   /// In de, this message translates to:
@@ -25133,6 +25301,492 @@ abstract class L {
   /// **'Finde fünfundzwanzig Sender in losen Nächten.'**
   String get abzeichen_nachtzulage_text;
 
+  /// No description provided for @jagd_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fuchsjagd'**
+  String get jagd_titel;
+
+  /// No description provided for @jagd_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer flieht mit dem Sender, die anderen peilen'**
+  String get jagd_unter;
+
+  /// No description provided for @jagd_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fuchs funkt von Ecke zu Ecke seine Nachricht. Nach jedem Stück fahren alle gleichzeitig: Er höchstens zwei Ecken, jeder Wagen auch. Wer ihm in den Weg kommt, hat ihn. Hat er alles gesagt, ist er entwischt.'**
+  String get jagd_vorwort;
+
+  /// No description provided for @jagd_jagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Fuchs jagen'**
+  String get jagd_jagen;
+
+  /// No description provided for @jagd_jagen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Füchse, einer schlauer als der andere. Allein oder zusammen vor einem Gerät.'**
+  String get jagd_jagen_text;
+
+  /// No description provided for @jagd_fliehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst der Fuchs sein'**
+  String get jagd_fliehen;
+
+  /// No description provided for @jagd_fliehen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei oder drei Wagen vom Computer sind dir auf den Fersen.'**
+  String get jagd_fliehen_text;
+
+  /// No description provided for @jagd_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Gerät'**
+  String get jagd_runde;
+
+  /// No description provided for @jagd_runde_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis fünf Leute: Einer ist der Fuchs, die anderen sitzen in den Wagen und reden sich ab. Der Fuchs hört mit.'**
+  String get jagd_runde_text;
+
+  /// No description provided for @jagd_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei müde Wagen'**
+  String get jagd_leicht;
+
+  /// No description provided for @jagd_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei wache Wagen'**
+  String get jagd_mittel;
+
+  /// No description provided for @jagd_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei wache Wagen'**
+  String get jagd_schwer;
+
+  /// No description provided for @jagd_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Jagd'**
+  String get jagd_los;
+
+  /// No description provided for @jagd_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst Jagd {nr}'**
+  String jagd_zu(int nr);
+
+  /// No description provided for @jagd_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Jagd {nr}'**
+  String jagd_nr(int nr);
+
+  /// No description provided for @jagd_von_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {nr}'**
+  String jagd_von_nr(int nr);
+
+  /// No description provided for @jagd_wagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wagen {nr}'**
+  String jagd_wagen(int nr);
+
+  /// No description provided for @jagd_nachricht.
+  ///
+  /// In de, this message translates to:
+  /// **'Seine Nachricht'**
+  String get jagd_nachricht;
+
+  /// No description provided for @jagd_nachricht_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Nachricht'**
+  String get jagd_nachricht_du;
+
+  /// No description provided for @jagd_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Alles gesagt} =1{Noch ein Stück} other{Noch {n} Stücke}}'**
+  String jagd_noch(int n);
+
+  /// No description provided for @jagd_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich ziehen'**
+  String get jagd_strich;
+
+  /// No description provided for @jagd_strich_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich neu ziehen'**
+  String get jagd_strich_neu;
+
+  /// No description provided for @jagd_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach: {ort}'**
+  String jagd_hin(String ort);
+
+  /// No description provided for @jagd_bleiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier stehen bleiben'**
+  String get jagd_bleiben;
+
+  /// No description provided for @jagd_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ecke antippen'**
+  String get jagd_waehle;
+
+  /// No description provided for @jagd_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlt noch: {wer}'**
+  String jagd_wartet(String wer);
+
+  /// No description provided for @jagd_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht länger warten'**
+  String get jagd_ohne;
+
+  /// No description provided for @jagd_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle fahren …'**
+  String get jagd_unterwegs;
+
+  /// No description provided for @jagd_lern_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt. Dann zieh den Strich.'**
+  String get jagd_lern_drehen;
+
+  /// No description provided for @jagd_lern_fahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine helle Ecke. Dorthin fährt dieser Wagen, höchstens zwei Ecken weit.'**
+  String get jagd_lern_fahren;
+
+  /// No description provided for @jagd_lern_kreuz.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo sich die Striche kreuzen, war er eben. Stell ihm diesen Wagen dorthin, wo er jetzt hinwill.'**
+  String get jagd_lern_kreuz;
+
+  /// No description provided for @jagd_lern_fuchs.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast gesendet, jetzt wissen sie ungefähr, wo du bist. Tipp auf eine helle Ecke und verschwinde.'**
+  String get jagd_lern_fuchs;
+
+  /// No description provided for @jagd_dach.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem goldenen Dach gehen zwei Stücke auf einmal hinaus.'**
+  String get jagd_dach;
+
+  /// No description provided for @jagd_senden.
+  ///
+  /// In de, this message translates to:
+  /// **'Dorthin und senden'**
+  String get jagd_senden;
+
+  /// No description provided for @jagd_senden_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier bleiben und senden'**
+  String get jagd_senden_hier;
+
+  /// No description provided for @jagd_fluestern.
+  ///
+  /// In de, this message translates to:
+  /// **'Flüstern'**
+  String get jagd_fluestern;
+
+  /// No description provided for @jagd_fluestern_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur wer nahe steht, hört dich.'**
+  String get jagd_fluestern_text;
+
+  /// No description provided for @jagd_vollgas.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollgas'**
+  String get jagd_vollgas;
+
+  /// No description provided for @jagd_vollgas_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal drei Ecken statt zwei.'**
+  String get jagd_vollgas_text;
+
+  /// No description provided for @jagd_doppel.
+  ///
+  /// In de, this message translates to:
+  /// **'Tonband'**
+  String get jagd_doppel;
+
+  /// No description provided for @jagd_doppel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuft dort, wo du eben warst. Ihr Strich zeigt genau zwischen euch.'**
+  String get jagd_doppel_text;
+
+  /// No description provided for @jagd_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'noch {n}×'**
+  String jagd_mal(int n);
+
+  /// No description provided for @jagd_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Der nächste Wagen steht eine Ecke weit weg.} other{Der nächste Wagen steht {n} Ecken weit weg.}}'**
+  String jagd_naechster(int n);
+
+  /// No description provided for @jagd_erwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwischt!'**
+  String get jagd_erwischt;
+
+  /// No description provided for @jagd_entwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwischt!'**
+  String get jagd_entwischt;
+
+  /// No description provided for @jagd_erwischt_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} hat den Fuchs in Runde {nr}.'**
+  String jagd_erwischt_von(int nr, String wer);
+
+  /// No description provided for @jagd_entwischt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fuchs hat in {nr} Runden alles gesagt.'**
+  String jagd_entwischt_text(int nr);
+
+  /// No description provided for @jagd_film.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es wirklich'**
+  String get jagd_film;
+
+  /// No description provided for @jagd_film_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ergebnis'**
+  String get jagd_film_weiter;
+
+  /// No description provided for @jagd_e_runden.
+  ///
+  /// In de, this message translates to:
+  /// **'Runden'**
+  String get jagd_e_runden;
+
+  /// No description provided for @jagd_e_gesagt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesagt'**
+  String get jagd_e_gesagt;
+
+  /// No description provided for @jagd_e_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String jagd_e_von(int alle, int n);
+
+  /// No description provided for @jagd_e_daecher.
+  ///
+  /// In de, this message translates to:
+  /// **'Hohe Dächer'**
+  String get jagd_e_daecher;
+
+  /// No description provided for @jagd_e_knapp.
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp vorbei'**
+  String get jagd_e_knapp;
+
+  /// No description provided for @jagd_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal jagen'**
+  String get jagd_nochmal;
+
+  /// No description provided for @jagd_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Fuchs'**
+  String get jagd_naechste;
+
+  /// No description provided for @jagd_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal fliehen'**
+  String get jagd_wieder;
+
+  /// No description provided for @jagd_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get jagd_zurueck;
+
+  /// No description provided for @jagd_vrba.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Vrba fragen'**
+  String get jagd_vrba;
+
+  /// No description provided for @jagd_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 10 Füchsen'**
+  String jagd_stand(int n);
+
+  /// No description provided for @jagd_flucht_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal entwischt} other{{n}-mal entwischt}}'**
+  String jagd_flucht_stand(int n);
+
+  /// No description provided for @jagd_fuchs.
+  ///
+  /// In de, this message translates to:
+  /// **'Fuchs'**
+  String get jagd_fuchs;
+
+  /// No description provided for @jagd_computer.
+  ///
+  /// In de, this message translates to:
+  /// **'Computer'**
+  String get jagd_computer;
+
+  /// No description provided for @jagd_du_bist.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist der Fuchs'**
+  String get jagd_du_bist;
+
+  /// No description provided for @jagd_dein_wagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du sitzt in Wagen {nr}'**
+  String jagd_dein_wagen(int nr);
+
+  /// No description provided for @jagd_wer_fuchs.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist der Fuchs?'**
+  String get jagd_wer_fuchs;
+
+  /// No description provided for @jagd_wer_fuchs_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Namen. Leere Wagen lenkt der Computer, damit immer wenigstens zwei auf der Jagd sind.'**
+  String get jagd_wer_fuchs_text;
+
+  /// No description provided for @jagd_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis hundert zählen'**
+  String get jagd_beginnen;
+
+  /// No description provided for @jagd_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} teilt die Wagen ein.'**
+  String jagd_warte(String name);
+
+  /// No description provided for @jagd_reihum.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nächste ist der Fuchs'**
+  String get jagd_reihum;
+
+  /// No description provided for @jagd_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'Punkte'**
+  String get jagd_punkte;
+
+  /// No description provided for @jagd_punkte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fuchs bekommt einen Punkt für jedes gesendete Stück. Wer ihn fängt, bekommt fünf.'**
+  String get jagd_punkte_text;
+
+  /// No description provided for @jagd_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan'**
+  String get jagd_karte;
+
+  /// No description provided for @jagd_wechsel.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan oder Rahmen'**
+  String get jagd_wechsel;
+
+  /// No description provided for @jagd_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Fuchsjagd'**
+  String get jagd_frei;
+
+  /// No description provided for @peil_plan_ganz.
+  ///
+  /// In de, this message translates to:
+  /// **'Den ganzen Plan zeigen'**
+  String get peil_plan_ganz;
+
+  /// No description provided for @peil_plan_nah.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher heran'**
+  String get peil_plan_nah;
+
+  /// No description provided for @abzeichen_fuchsbau.
+  ///
+  /// In de, this message translates to:
+  /// **'Fuchsbau'**
+  String get abzeichen_fuchsbau;
+
+  /// No description provided for @abzeichen_fuchsbau_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such alle zehn Füchse der Fuchsjagd.'**
+  String get abzeichen_fuchsbau_text;
+
+  /// No description provided for @abzeichen_reineke.
+  ///
+  /// In de, this message translates to:
+  /// **'Reineke'**
+  String get abzeichen_reineke;
+
+  /// No description provided for @abzeichen_reineke_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwisch in der Fuchsjagd fünfmal als Fuchs.'**
+  String get abzeichen_reineke_text;
+
   /// No description provided for @wette_titel.
   ///
   /// In de, this message translates to:
@@ -25406,7 +26060,7 @@ abstract class L {
   /// No description provided for @bunt_text.
   ///
   /// In de, this message translates to:
-  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.'**
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.'**
   String get bunt_text;
 
   /// No description provided for @bunt_unter.
@@ -26092,6 +26746,1506 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Diese Karte ist als Nächste dran.'**
   String get handgriff_klebelade_tipp;
+
+  /// No description provided for @unruh_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Haus Unruh'**
+  String get unruh_titel;
+
+  /// No description provided for @unruh_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer steht vor dem Schrank, der andere hat das Handbuch. Redet miteinander, bevor die Uhr abläuft.'**
+  String get unruh_unter;
+
+  /// No description provided for @unruh_unter_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht, jeder am eigenen Gerät'**
+  String get unruh_unter_jeder;
+
+  /// No description provided for @unruh_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Haus Unruh'**
+  String get unruh_hin;
+
+  /// No description provided for @unruh_jeder_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person steht vor einem verschlossenen Schrank, die anderen haben das Handbuch dazu. Keiner sieht, was der andere sieht.'**
+  String get unruh_jeder_text;
+
+  /// No description provided for @unruh_schnur.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnur {nr}, {farbe}'**
+  String unruh_schnur(int nr, String farbe);
+
+  /// No description provided for @unruh_schnuere.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Schnüre'**
+  String unruh_schnuere(int n);
+
+  /// No description provided for @unruh_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Schublade {stelle}, Nummer {nummer}'**
+  String unruh_schublade(int stelle, int nummer);
+
+  /// No description provided for @unruh_papagei_sagt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Papagei sagt: {wort}'**
+  String unruh_papagei_sagt(String wort);
+
+  /// No description provided for @unruh_papagei_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Was sagt der Papagei?'**
+  String get unruh_papagei_erst;
+
+  /// No description provided for @unruh_papagei_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Er sagt „{wort}“. Lasst euch vorlesen, was {platz} hängt.'**
+  String unruh_papagei_platz(String wort, String platz);
+
+  /// No description provided for @unruh_papagei_dann.
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht auf dem Schild?'**
+  String get unruh_papagei_dann;
+
+  /// No description provided for @unruh_papagei_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu „{wort}“ gehört diese Reihe. Das erste Wort, das im Käfig hängt, wird gedrückt.'**
+  String unruh_papagei_reihe(String wort);
+
+  /// No description provided for @unruh_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild im Fenster, und bei welcher Ziffer ihr loslasst'**
+  String get unruh_fenster;
+
+  /// No description provided for @unruh_lade_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'die Schublade an Platz {n}'**
+  String unruh_lade_platz(int n);
+
+  /// No description provided for @unruh_lade_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'die Schublade mit der Nummer {n}'**
+  String unruh_lade_nummer(int n);
+
+  /// No description provided for @unruh_lade_platz_wie.
+  ///
+  /// In de, this message translates to:
+  /// **'der gleiche Platz wie in Runde {n}'**
+  String unruh_lade_platz_wie(int n);
+
+  /// No description provided for @unruh_lade_nummer_wie.
+  ///
+  /// In de, this message translates to:
+  /// **'die gleiche Nummer wie in Runde {n}'**
+  String unruh_lade_nummer_wie(int n);
+
+  /// No description provided for @unruh_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {n}'**
+  String unruh_zug(int n);
+
+  /// No description provided for @unruh_zeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigt sie {n}'**
+  String unruh_zeigt(int n);
+
+  /// No description provided for @unruh_merk_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Merken: Platz'**
+  String get unruh_merk_platz;
+
+  /// No description provided for @unruh_merk_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Merken: Nummer'**
+  String get unruh_merk_nummer;
+
+  /// No description provided for @unruh_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Spalte {spalte}'**
+  String unruh_feld(int reihe, int spalte);
+
+  /// No description provided for @unruh_maus_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Reißnägel: {a} und {b}. Die Maus: {maus}. Der Käse: {kaese}.'**
+  String unruh_maus_feld(String a, String b, String maus, String kaese);
+
+  /// No description provided for @unruh_plan.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan {n}, Reißnägel: {a} und {b}'**
+  String unruh_plan(int n, String a, String b);
+
+  /// No description provided for @unruh_schloss.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlüsselloch, oben: {griff}, Zacken von oben: {a}, {b}, {c}'**
+  String unruh_schloss(String griff, String a, String b, String c);
+
+  /// No description provided for @unruh_schluessel.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlüssel, Griff: {griff}, Zacken von oben: {a}, {b}, {c}'**
+  String unruh_schluessel(String griff, String a, String b, String c);
+
+  /// No description provided for @unruh_rohr_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Rohr ist leer.'**
+  String get unruh_rohr_leer;
+
+  /// No description provided for @unruh_rohr_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Der passte nicht. Beschreib das Loch genauer.'**
+  String get unruh_rohr_falsch;
+
+  /// No description provided for @unruh_rohr_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab in die Rohrpost'**
+  String get unruh_rohr_los;
+
+  /// No description provided for @unruh_rohr_passt.
+  ///
+  /// In de, this message translates to:
+  /// **'Er passt!'**
+  String get unruh_rohr_passt;
+
+  /// No description provided for @unruh_rohr_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Der letzte Schlüssel kam zurück. Fragt noch einmal nach den Zacken.'**
+  String get unruh_rohr_zurueck;
+
+  /// No description provided for @unruh_lampe_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe {n} leuchtet'**
+  String unruh_lampe_an(int n);
+
+  /// No description provided for @unruh_lampe_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe {n} ist aus'**
+  String unruh_lampe_aus(int n);
+
+  /// No description provided for @unruh_hebel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hebel {n}'**
+  String unruh_hebel(int n);
+
+  /// No description provided for @unruh_zweiter_hebel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der zweite Hebel'**
+  String get unruh_zweiter_hebel;
+
+  /// No description provided for @unruh_hebel_zugleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugleich! Genau so.'**
+  String get unruh_hebel_zugleich;
+
+  /// No description provided for @unruh_hebel_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Hebel ist unten. Jetzt fehlt der andere.'**
+  String get unruh_hebel_wartet;
+
+  /// No description provided for @unruh_hebel_drueben.
+  ///
+  /// In de, this message translates to:
+  /// **'Drüben ist schon gezogen!'**
+  String get unruh_hebel_drueben;
+
+  /// No description provided for @unruh_hebel_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'{s} Sekunden daneben. Zählt laut bis drei.'**
+  String unruh_hebel_daneben(String s);
+
+  /// No description provided for @unruh_kachel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kachel {n}, {d} Vierteldrehungen'**
+  String unruh_kachel(int n, int d);
+
+  /// No description provided for @unruh_rahmen_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Rahmen schließen'**
+  String get unruh_rahmen_zu;
+
+  /// No description provided for @unruh_lied.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Lied: {toene}. Eins ist tief, vier ist hoch.'**
+  String unruh_lied(String toene);
+
+  /// No description provided for @unruh_kurbel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurbel'**
+  String get unruh_kurbel;
+
+  /// No description provided for @unruh_stellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Uhr stellen'**
+  String get unruh_stellen;
+
+  /// No description provided for @unruh_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Knopf, {farbe}, darauf steht „{wort}“'**
+  String unruh_knopf(String farbe, String wort);
+
+  /// No description provided for @unruh_knopf_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eingabetaste drückt, noch einmal lässt los.'**
+  String get unruh_knopf_tasten;
+
+  /// No description provided for @unruh_hoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach oben'**
+  String get unruh_hoch;
+
+  /// No description provided for @unruh_rechts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach rechts'**
+  String get unruh_rechts;
+
+  /// No description provided for @unruh_runter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach unten'**
+  String get unruh_runter;
+
+  /// No description provided for @unruh_links.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach links'**
+  String get unruh_links;
+
+  /// No description provided for @unruh_krone.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Schrank sitzt {tier}. Brennende Kerzen: {kerzen} von 4. Nummer am Schrank: {schild}.'**
+  String unruh_krone(String tier, int kerzen, int schild);
+
+  /// No description provided for @unruh_uhr.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch {zeit}'**
+  String unruh_uhr(String zeit);
+
+  /// No description provided for @unruh_fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehler: {n} von {von}'**
+  String unruh_fehler(int n, int von);
+
+  /// No description provided for @unruh_tage.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht die Uhr an jedem Wochentag'**
+  String get unruh_tage;
+
+  /// No description provided for @unruh_uhr_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'geht richtig'**
+  String get unruh_uhr_stimmt;
+
+  /// No description provided for @unruh_uhr_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{eine Stunde dazu} other{{n} Stunden dazu}}'**
+  String unruh_uhr_dazu(int n);
+
+  /// No description provided for @unruh_uhr_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{eine Stunde weniger} other{{n} Stunden weniger}}'**
+  String unruh_uhr_weg(int n);
+
+  /// No description provided for @unruh_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war falsch. Jetzt geht die Uhr schneller.'**
+  String get unruh_falsch;
+
+  /// No description provided for @unruh_falsch_drueben.
+  ///
+  /// In de, this message translates to:
+  /// **'Drüben rappelt es. Das war falsch.'**
+  String get unruh_falsch_drueben;
+
+  /// No description provided for @unruh_fach_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen: {titel}'**
+  String unruh_fach_offen(String titel);
+
+  /// No description provided for @unruh_licht_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht ist aus! Leuchte mit dem Finger.'**
+  String get unruh_licht_aus;
+
+  /// No description provided for @unruh_wind.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Windstoß blättert im Handbuch!'**
+  String get unruh_wind;
+
+  /// No description provided for @unruh_liest.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Seite dazu hat {name}.'**
+  String unruh_liest(String name);
+
+  /// No description provided for @unruh_zum_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinüber zum Handbuch'**
+  String get unruh_zum_buch;
+
+  /// No description provided for @unruh_zum_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zum Schrank'**
+  String get unruh_zum_schrank;
+
+  /// No description provided for @unruh_handbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Handbuch'**
+  String get unruh_handbuch;
+
+  /// No description provided for @unruh_seite_bei.
+  ///
+  /// In de, this message translates to:
+  /// **'{titel}, liegt bei {name}'**
+  String unruh_seite_bei(String titel, String name);
+
+  /// No description provided for @unruh_seite_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Seite hat {name}. Das Buch ist beim Streit auseinandergefallen.'**
+  String unruh_seite_weg(String name);
+
+  /// No description provided for @unruh_frische.
+  ///
+  /// In de, this message translates to:
+  /// **'Frische Schränke'**
+  String get unruh_frische;
+
+  /// No description provided for @unruh_frische_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Mal ein anderer Schrank, und auch im Handbuch stehen jedes Mal neue Regeln.'**
+  String get unruh_frische_text;
+
+  /// No description provided for @unruh_stufe1.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get unruh_stufe1;
+
+  /// No description provided for @unruh_stufe2.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittel'**
+  String get unruh_stufe2;
+
+  /// No description provided for @unruh_stufe3.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwer'**
+  String get unruh_stufe3;
+
+  /// No description provided for @unruh_stufe4.
+  ///
+  /// In de, this message translates to:
+  /// **'Verrückt'**
+  String get unruh_stufe4;
+
+  /// No description provided for @unruh_frisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Frischer Schrank: {stufe}'**
+  String unruh_frisch(String stufe);
+
+  /// No description provided for @unruh_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schrank von heute'**
+  String get unruh_tag;
+
+  /// No description provided for @unruh_tag_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Der Schrank von heute: ein Stern} other{Der Schrank von heute: {n} Sterne}}'**
+  String unruh_tag_offen(int n);
+
+  /// No description provided for @unruh_schrank_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrank {n}'**
+  String unruh_schrank_nr(int n);
+
+  /// No description provided for @unruh_schrank_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrank {n}, noch unter dem Tuch'**
+  String unruh_schrank_zu(int n);
+
+  /// No description provided for @unruh_anselm.
+  ///
+  /// In de, this message translates to:
+  /// **'Anselm schreibt'**
+  String get unruh_anselm;
+
+  /// No description provided for @unruh_wilhelmine.
+  ///
+  /// In de, this message translates to:
+  /// **'Wilhelmine schreibt'**
+  String get unruh_wilhelmine;
+
+  /// No description provided for @unruh_fehlt_anselm.
+  ///
+  /// In de, this message translates to:
+  /// **'Anselms Hälfte liest, wer vor dem Schrank steht.'**
+  String get unruh_fehlt_anselm;
+
+  /// No description provided for @unruh_fehlt_wilhelmine.
+  ///
+  /// In de, this message translates to:
+  /// **'Wilhelmines Hälfte liest, wer das Handbuch hat.'**
+  String get unruh_fehlt_wilhelmine;
+
+  /// No description provided for @unruh_briefe.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Briefe'**
+  String get unruh_briefe;
+
+  /// No description provided for @unruh_briefe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Hälften gelesen'**
+  String unruh_briefe_text(int n, int von);
+
+  /// No description provided for @unruh_briefe_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch kein Schrank ist offen. In jedem liegen zwei halbe Briefe.'**
+  String get unruh_briefe_leer;
+
+  /// No description provided for @unruh_pflaume.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat vor vierzig Jahren die letzte Pflaume gegessen?'**
+  String get unruh_pflaume;
+
+  /// No description provided for @unruh_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen!'**
+  String get unruh_offen;
+
+  /// No description provided for @unruh_klemmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Verklemmt'**
+  String get unruh_klemmt;
+
+  /// No description provided for @unruh_zeit_um.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit um'**
+  String get unruh_zeit_um;
+
+  /// No description provided for @unruh_rest.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch {zeit} auf der Uhr'**
+  String unruh_rest(String zeit);
+
+  /// No description provided for @unruh_offene_faecher.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Fächern offen'**
+  String unruh_offene_faecher(int n, int von);
+
+  /// No description provided for @unruh_fehlerzahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Kein Fehler} =1{Ein Fehler} other{{n} Fehler}}'**
+  String unruh_fehlerzahl(int n);
+
+  /// No description provided for @unruh_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die andere Hälfte vorlesen lassen'**
+  String get unruh_umdrehen;
+
+  /// No description provided for @unruh_erzaehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Die andere Hälfte liest gerade {name}. Erzählt sie euch.'**
+  String unruh_erzaehlt(String name);
+
+  /// No description provided for @unruh_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibt zuerst alles, bevor jemand etwas anfasst. Der Schrank ist beim nächsten Mal ein anderer, die Regeln bleiben gleich.'**
+  String get unruh_tipp;
+
+  /// No description provided for @unruh_erster.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum ersten Schrank'**
+  String get unruh_erster;
+
+  /// No description provided for @unruh_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Schrank {n}'**
+  String unruh_weiter(int n);
+
+  /// No description provided for @unruh_buch_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch aufschlagen'**
+  String get unruh_buch_auf;
+
+  /// No description provided for @unruh_zum_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück ins Haus'**
+  String get unruh_zum_haus;
+
+  /// No description provided for @unruh_wahl_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat das Handbuch?'**
+  String get unruh_wahl_text;
+
+  /// No description provided for @unruh_weg_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen, jeder am eigenen Gerät'**
+  String get unruh_weg_runde;
+
+  /// No description provided for @unruh_weg_runde_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, verbunden über einen Code. Ab vier auch in zwei Mannschaften um die Wette.'**
+  String get unruh_weg_runde_text;
+
+  /// No description provided for @unruh_weg_zweites.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch auf einem zweiten Gerät oder auf Papier'**
+  String get unruh_weg_zweites;
+
+  /// No description provided for @unruh_weg_zweites_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Verbindung und ohne Internet, zum Beispiel im Zug oder am Küchentisch.'**
+  String get unruh_weg_zweites_text;
+
+  /// No description provided for @unruh_weg_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein'**
+  String get unruh_weg_allein;
+
+  /// No description provided for @unruh_weg_allein_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Du läufst zwischen Schrank und Handbuch hin und her und musst dir alles merken.'**
+  String get unruh_weg_allein_text;
+
+  /// No description provided for @unruh_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'{faecher, plural, =1{Ein Fach} other{{faecher} Fächer}}, {zeit} auf der Uhr, nach {fehler} Fehlern ist er zu.'**
+  String unruh_zeile(int faecher, String zeit, int fehler);
+
+  /// No description provided for @unruh_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Uhr aufziehen'**
+  String get unruh_los;
+
+  /// No description provided for @unruh_allein_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir am Schrank ein Fach genau an.'**
+  String get unruh_allein_1;
+
+  /// No description provided for @unruh_allein_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hinüber und such im Handbuch die Regel dazu. Den Schrank siehst du dort nicht.'**
+  String get unruh_allein_2;
+
+  /// No description provided for @unruh_allein_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh zurück und tu, was dort stand. Die Uhr läuft weiter.'**
+  String get unruh_allein_3;
+
+  /// No description provided for @unruh_zweites_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem zweiten Gerät das Haus Unruh öffnen, „Handbuch aufschlagen“ antippen und diese Auflage eintippen. Oder den Code abfotografieren.'**
+  String get unruh_zweites_text;
+
+  /// No description provided for @unruh_auflage.
+  ///
+  /// In de, this message translates to:
+  /// **'Auflage'**
+  String get unruh_auflage;
+
+  /// No description provided for @unruh_qr.
+  ///
+  /// In de, this message translates to:
+  /// **'QR-Code zum Handbuch, Auflage {n}'**
+  String unruh_qr(int n);
+
+  /// No description provided for @unruh_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Schrank'**
+  String get unruh_naechster;
+
+  /// No description provided for @unruh_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get unruh_nochmal;
+
+  /// No description provided for @unruh_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Schrank stehen lassen?'**
+  String get unruh_weg;
+
+  /// No description provided for @unruh_weg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Uhr hält an, und er fängt beim nächsten Mal von vorn an.'**
+  String get unruh_weg_text;
+
+  /// No description provided for @unruh_weg_text_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen spielen dann ohne dich weiter.'**
+  String get unruh_weg_text_runde;
+
+  /// No description provided for @unruh_weg_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Gehen'**
+  String get unruh_weg_ja;
+
+  /// No description provided for @unruh_weg_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Bleiben'**
+  String get unruh_weg_nein;
+
+  /// No description provided for @unruh_ruf_moment.
+  ///
+  /// In de, this message translates to:
+  /// **'Moment!'**
+  String get unruh_ruf_moment;
+
+  /// No description provided for @unruh_ruf_langsam.
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer!'**
+  String get unruh_ruf_langsam;
+
+  /// No description provided for @unruh_ruf_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch mal, bitte'**
+  String get unruh_ruf_nochmal;
+
+  /// No description provided for @unruh_ruf_habs.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich hab es!'**
+  String get unruh_ruf_habs;
+
+  /// No description provided for @unruh_ruf_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja!'**
+  String get unruh_ruf_ja;
+
+  /// No description provided for @unruh_ruf_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein!'**
+  String get unruh_ruf_nein;
+
+  /// No description provided for @unruh_ruf_hoppla.
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla.'**
+  String get unruh_ruf_hoppla;
+
+  /// No description provided for @unruh_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlt noch jemand'**
+  String get unruh_ruht;
+
+  /// No description provided for @unruh_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für den Schrank und das Handbuch braucht es mindestens zwei Leute.'**
+  String get unruh_ruht_text;
+
+  /// No description provided for @unruh_aussuchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Such einen Schrank aus. Reihum steht jemand anderes davor.'**
+  String get unruh_aussuchen;
+
+  /// No description provided for @unruh_sucht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht den Schrank aus.'**
+  String unruh_sucht(String name);
+
+  /// No description provided for @unruh_so_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person steht vor dem Schrank, die anderen haben das Handbuch.'**
+  String get unruh_so_1;
+
+  /// No description provided for @unruh_so_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaut einander nicht auf den Bildschirm. Redet!'**
+  String get unruh_so_2;
+
+  /// No description provided for @unruh_so_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Fehler macht die Uhr schneller. Zu viele, und der Schrank klemmt.'**
+  String get unruh_so_3;
+
+  /// No description provided for @unruh_schrank_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Du siehst gleich ein Fach nach dem anderen. Beschreib, was du siehst.'**
+  String get unruh_schrank_1;
+
+  /// No description provided for @unruh_buch_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast gleich die Regeln vor dir. Frag nach allem, was darin vorkommt.'**
+  String get unruh_buch_1;
+
+  /// No description provided for @unruh_du_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Du stehst vor dem Schrank'**
+  String get unruh_du_schrank;
+
+  /// No description provided for @unruh_du_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast das Handbuch'**
+  String get unruh_du_buch;
+
+  /// No description provided for @unruh_am_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schrank'**
+  String get unruh_am_schrank;
+
+  /// No description provided for @unruh_am_schrank_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibt und fasst an.'**
+  String get unruh_am_schrank_text;
+
+  /// No description provided for @unruh_am_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragt und sagt, was zu tun ist.'**
+  String get unruh_am_buch_text;
+
+  /// No description provided for @unruh_am_buch_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder hat andere Seiten.'**
+  String get unruh_am_buch_viele;
+
+  /// No description provided for @unruh_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin bereit'**
+  String get unruh_bereit;
+
+  /// No description provided for @unruh_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'Warten auf die anderen'**
+  String get unruh_warte;
+
+  /// No description provided for @unruh_ich_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber ich vor den Schrank'**
+  String get unruh_ich_schrank;
+
+  /// No description provided for @unruh_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für die Person im anderen Zimmer. Die Nummer der Auflage steht am Schrank.'**
+  String get unruh_buch_text;
+
+  /// No description provided for @unruh_buch_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät braucht dafür kein Internet. Dieselbe Nummer ergibt immer dieselben Regeln.'**
+  String get unruh_buch_hinweis;
+
+  /// No description provided for @unruh_plakat_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Geschwister, zwei Zimmer, eine Wand. Du siehst den Schrank, dein Gegenüber das Handbuch, und die Uhr läuft.'**
+  String get unruh_plakat_zeile;
+
+  /// No description provided for @unruh_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Für zwei, die gut reden können'**
+  String get unruh_marke;
+
+  /// No description provided for @unruh_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 von 24 Schränken offen} other{{n} von 24 Schränken offen}}'**
+  String unruh_plakat_stand(int n);
+
+  /// No description provided for @unruh_rohr_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt den Schlüssel an, der passt.'**
+  String get unruh_rohr_waehle;
+
+  /// No description provided for @zeitung_schein_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer beschreibt, einer hat das Handbuch'**
+  String get zeitung_schein_schrank;
+
+  /// No description provided for @unruh_taste_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ↑'**
+  String get unruh_taste_auf;
+
+  /// No description provided for @unruh_taste_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ↓'**
+  String get unruh_taste_ab;
+
+  /// No description provided for @unruh_taste_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'blättern'**
+  String get unruh_taste_seite;
+
+  /// No description provided for @unruh_taste_fach.
+  ///
+  /// In de, this message translates to:
+  /// **'anderes Fach'**
+  String get unruh_taste_fach;
+
+  /// No description provided for @unruh_taste_zimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'anderes Zimmer'**
+  String get unruh_taste_zimmer;
+
+  /// No description provided for @unruh_druck_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch ausdrucken'**
+  String get unruh_druck_knopf;
+
+  /// No description provided for @unruh_druck_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch, Auflage {n}'**
+  String unruh_druck_name(int n);
+
+  /// No description provided for @unruh_druck_oder.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein zweites Gerät zur Hand? Das Handbuch gibt es auch auf Papier.'**
+  String get unruh_druck_oder;
+
+  /// No description provided for @unruh_druck_von.
+  ///
+  /// In de, this message translates to:
+  /// **'geführt von Wilhelmine Unruh, und zwar gewissenhaft'**
+  String get unruh_druck_von;
+
+  /// No description provided for @unruh_druck_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt zu den Schränken {von} bis {bis}'**
+  String unruh_druck_haus(int von, int bis);
+
+  /// No description provided for @unruh_druck_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Nummer vorn muss dieselbe sein wie die am Schrank. Sonst stimmt hier kein einziges Wort.'**
+  String get unruh_druck_1;
+
+  /// No description provided for @unruh_druck_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer dieses Heft hat, sieht den Schrank nicht. Setzt euch Rücken an Rücken oder geht in zwei Zimmer.'**
+  String get unruh_druck_2;
+
+  /// No description provided for @unruh_druck_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu mehreren nimmt sich jeder ein paar Seiten. Beim Streit ist das Buch ohnehin auseinandergefallen.'**
+  String get unruh_druck_3;
+
+  /// No description provided for @unruh_druck_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Sucht das Wort, das er sagt. Lasst euch das Schild vorlesen, das an der roten Stelle hängt.'**
+  String get unruh_druck_platz;
+
+  /// No description provided for @unruh_druck_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Links steht das vorgelesene Schild. Das erste Wort der Reihe, das im Käfig hängt, wird gedrückt.'**
+  String get unruh_druck_reihe;
+
+  /// No description provided for @unruh_druck_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n}'**
+  String unruh_druck_seite(int n);
+
+  /// No description provided for @unruh_leute_anselm.
+  ///
+  /// In de, this message translates to:
+  /// **'Anselms Leute'**
+  String get unruh_leute_anselm;
+
+  /// No description provided for @unruh_leute_wilhelmine.
+  ///
+  /// In de, this message translates to:
+  /// **'Wilhelmines Leute'**
+  String get unruh_leute_wilhelmine;
+
+  /// No description provided for @unruh_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zusammen'**
+  String get unruh_zusammen;
+
+  /// No description provided for @unruh_zwei_mannschaften.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Mannschaften'**
+  String get unruh_zwei_mannschaften;
+
+  /// No description provided for @unruh_mannschaften_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei gleiche Schränke, zwei Mannschaften. Wer zuerst offen hat, gewinnt.'**
+  String get unruh_mannschaften_text;
+
+  /// No description provided for @unruh_mischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu mischen'**
+  String get unruh_mischen;
+
+  /// No description provided for @unruh_tausche.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer soll mit {name} tauschen?'**
+  String unruh_tausche(String name);
+
+  /// No description provided for @unruh_tauschen_so.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Tauschen zwei Köpfe antippen.'**
+  String get unruh_tauschen_so;
+
+  /// No description provided for @unruh_steht_vorn.
+  ///
+  /// In de, this message translates to:
+  /// **'am Schrank'**
+  String get unruh_steht_vorn;
+
+  /// No description provided for @unruh_wette_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebenan steht derselbe Schrank. Jedes Fach, das ihr öffnet, macht drüben Ärger.'**
+  String get unruh_wette_regel;
+
+  /// No description provided for @unruh_gegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen {name}'**
+  String unruh_gegen(String name);
+
+  /// No description provided for @unruh_gegner_fach.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {n} von {von} offen!'**
+  String unruh_gegner_fach(String name, int n, int von);
+
+  /// No description provided for @unruh_gegner_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Der Schrank klemmt!'**
+  String unruh_gegner_zu(String name);
+
+  /// No description provided for @unruh_noch_nicht_da.
+  ///
+  /// In de, this message translates to:
+  /// **'macht sich bereit'**
+  String get unruh_noch_nicht_da;
+
+  /// No description provided for @unruh_klemmt_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'verklemmt'**
+  String get unruh_klemmt_kurz;
+
+  /// No description provided for @unruh_warten_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Eurer ist zu. Drückt den anderen die Daumen, oder lieber nicht.'**
+  String get unruh_warten_andere;
+
+  /// No description provided for @unruh_zusehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Mannschaften sind voll. Beim nächsten Schrank bist du dabei.'**
+  String get unruh_zusehen;
+
+  /// No description provided for @unruh_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr wart schneller!'**
+  String get unruh_schneller;
+
+  /// No description provided for @unruh_langsamer.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen waren schneller'**
+  String get unruh_langsamer;
+
+  /// No description provided for @unruh_beide_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Schränke sind zu'**
+  String get unruh_beide_zu;
+
+  /// No description provided for @unruh_revanche.
+  ///
+  /// In de, this message translates to:
+  /// **'Revanche'**
+  String get unruh_revanche;
+
+  /// No description provided for @jagd_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterjagen: {name}, Runde {runde}'**
+  String jagd_weiter(String name, int runde);
+
+  /// No description provided for @unruh_vorlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlesen lassen'**
+  String get unruh_vorlesen;
+
+  /// No description provided for @unruh_vorlesen_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht weiterlesen'**
+  String get unruh_vorlesen_halt;
+
+  /// No description provided for @vorhang_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinter dem Vorhang'**
+  String get vorhang_titel;
+
+  /// No description provided for @vorhang_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freies Programm'**
+  String get vorhang_frei;
+
+  /// No description provided for @vorhang_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wird gespielt?'**
+  String get vorhang_was;
+
+  /// No description provided for @vorhang_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende im Theater Nadelöhr. An jedem fehlt etwas, und jemand aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter dem Vorhang um.'**
+  String get vorhang_text;
+
+  /// No description provided for @vorhang_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Abend: {titel}'**
+  String vorhang_abend(int n, String titel);
+
+  /// No description provided for @vorhang_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'noch nicht offen'**
+  String get vorhang_zu;
+
+  /// No description provided for @vorhang_schon_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Fall hast du gelöst.'**
+  String get vorhang_schon_richtig;
+
+  /// No description provided for @vorhang_schon_gespielt.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Abend hast du schon gespielt.'**
+  String get vorhang_schon_gespielt;
+
+  /// No description provided for @vorhang_zettel_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefundene Zettel'**
+  String get vorhang_zettel_alle;
+
+  /// No description provided for @vorhang_helfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wir finden es heraus'**
+  String get vorhang_helfen;
+
+  /// No description provided for @vorhang_verdaechtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war es?'**
+  String get vorhang_verdaechtig;
+
+  /// No description provided for @vorhang_streichen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp an, wen du ausschließt. Das siehst nur du.'**
+  String get vorhang_streichen_text;
+
+  /// No description provided for @vorhang_streichen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ausschließen'**
+  String vorhang_streichen(String name);
+
+  /// No description provided for @vorhang_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wieder verdächtigen'**
+  String vorhang_zurueck(String name);
+
+  /// No description provided for @vorhang_funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wir wissen'**
+  String get vorhang_funde;
+
+  /// No description provided for @vorhang_keine_funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch war niemand hinter dem Vorhang.'**
+  String get vorhang_keine_funde;
+
+  /// No description provided for @vorhang_nur_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Das weißt nur du.'**
+  String get vorhang_nur_du;
+
+  /// No description provided for @vorhang_gezeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden von {name}'**
+  String vorhang_gezeigt(String name);
+
+  /// No description provided for @vorhang_du_darfst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du darfst hinter den Vorhang'**
+  String get vorhang_du_darfst;
+
+  /// No description provided for @vorhang_du_darfst_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo möchtest du dich umsehen? Den Fund siehst zuerst nur du.'**
+  String get vorhang_du_darfst_text;
+
+  /// No description provided for @vorhang_dort.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist hinter dem Vorhang'**
+  String vorhang_dort(String name);
+
+  /// No description provided for @vorhang_dort_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich wissen wir, ob es etwas zu erzählen gibt.'**
+  String get vorhang_dort_text;
+
+  /// No description provided for @vorhang_gefunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hast du gefunden'**
+  String get vorhang_gefunden;
+
+  /// No description provided for @vorhang_gefunden_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigst du es allen, bekommst du einen Punkt. Behältst du es, weißt du mehr als die anderen.'**
+  String get vorhang_gefunden_text;
+
+  /// No description provided for @vorhang_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Allen zeigen'**
+  String get vorhang_zeigen;
+
+  /// No description provided for @vorhang_behalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Für mich behalten'**
+  String get vorhang_behalten;
+
+  /// No description provided for @vorhang_fund_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat etwas gefunden'**
+  String vorhang_fund_von(String name);
+
+  /// No description provided for @vorhang_schweigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war hinter dem Vorhang und verrät nichts.'**
+  String vorhang_schweigt(String name);
+
+  /// No description provided for @vorhang_verdacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen hast du in Verdacht?'**
+  String get vorhang_verdacht;
+
+  /// No description provided for @vorhang_verdacht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle entscheiden für sich. Wer richtig liegt, bekommt {n} Punkte.'**
+  String vorhang_verdacht_text(int n);
+
+  /// No description provided for @vorhang_war_es.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war es'**
+  String vorhang_war_es(String name);
+
+  /// No description provided for @vorhang_steht.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Verdacht steht'**
+  String get vorhang_steht;
+
+  /// No description provided for @vorhang_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war es!'**
+  String vorhang_loesung(String name);
+
+  /// No description provided for @vorhang_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig vermutet: {namen}'**
+  String vorhang_richtig(String namen);
+
+  /// No description provided for @vorhang_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf ist niemand gekommen.'**
+  String get vorhang_niemand;
+
+  /// No description provided for @vorhang_behielt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat {name} für sich behalten:'**
+  String vorhang_behielt(String name);
+
+  /// No description provided for @vorhang_zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Und dieser Zettel lag dabei:'**
+  String get vorhang_zettel;
+
+  /// No description provided for @vorhang_gross.
+  ///
+  /// In de, this message translates to:
+  /// **'groß'**
+  String get vorhang_gross;
+
+  /// No description provided for @vorhang_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'klein'**
+  String get vorhang_klein;
+
+  /// No description provided for @vorhang_links.
+  ///
+  /// In de, this message translates to:
+  /// **'schreibt links'**
+  String get vorhang_links;
+
+  /// No description provided for @vorhang_rechts.
+  ///
+  /// In de, this message translates to:
+  /// **'schreibt rechts'**
+  String get vorhang_rechts;
+
+  /// No description provided for @vorhang_laut.
+  ///
+  /// In de, this message translates to:
+  /// **'harte Absätze'**
+  String get vorhang_laut;
+
+  /// No description provided for @vorhang_quietscht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gummisohlen'**
+  String get vorhang_quietscht;
+
+  /// No description provided for @vorhang_leise.
+  ///
+  /// In de, this message translates to:
+  /// **'Filzsohlen'**
+  String get vorhang_leise;
+
+  /// No description provided for @vorhang_ort_schnuerboden.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnürboden'**
+  String get vorhang_ort_schnuerboden;
+
+  /// No description provided for @vorhang_ort_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Lichtbrücke'**
+  String get vorhang_ort_licht;
+
+  /// No description provided for @vorhang_ort_loge.
+  ///
+  /// In de, this message translates to:
+  /// **'Loge sieben'**
+  String get vorhang_ort_loge;
+
+  /// No description provided for @vorhang_ort_garderobe.
+  ///
+  /// In de, this message translates to:
+  /// **'Garderobe'**
+  String get vorhang_ort_garderobe;
+
+  /// No description provided for @vorhang_ort_maske.
+  ///
+  /// In de, this message translates to:
+  /// **'Maske'**
+  String get vorhang_ort_maske;
+
+  /// No description provided for @vorhang_ort_souffleur.
+  ///
+  /// In de, this message translates to:
+  /// **'Souffleurkasten'**
+  String get vorhang_ort_souffleur;
+
+  /// No description provided for @vorhang_ort_graben.
+  ///
+  /// In de, this message translates to:
+  /// **'Orchestergraben'**
+  String get vorhang_ort_graben;
+
+  /// No description provided for @vorhang_ort_requisite.
+  ///
+  /// In de, this message translates to:
+  /// **'Requisite'**
+  String get vorhang_ort_requisite;
+
+  /// No description provided for @vorhang_ort_unterbuehne.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter der Bühne'**
+  String get vorhang_ort_unterbuehne;
+
+  /// No description provided for @vorhang_ort_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Kasse'**
+  String get vorhang_ort_kasse;
+
+  /// No description provided for @vorhang_du_schweigst.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du hinter dem Vorhang gefunden hast, weißt nur du.'**
+  String get vorhang_du_schweigst;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

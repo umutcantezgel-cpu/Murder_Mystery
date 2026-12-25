@@ -36,6 +36,7 @@ import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
 import 'stuecke/silvester.dart';
 import 'stuecke/sendung.dart';
+import 'stuecke/spiele.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/studio.dart';
@@ -72,6 +73,22 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_spur': sendeschlussSpur,
   'abendfrieden_spur': abendfriedenSpur,
   'siegel_spur': siegelSpur,
+  // Die Spielteile außerhalb der Akten
+  'spiel_puppenhaus': spielPuppenhaus,
+  'spiel_kabinett': spielKabinett,
+  'spiel_zeitung': spielZeitung,
+  'spiel_alibi': spielAlibi,
+  'spiel_augenzeuge': spielAugenzeuge,
+  'spiel_wette': spielWette,
+  'spiel_bunt': spielBunt,
+  'spiel_bunt_ansage': spielBuntAnsage,
+  'spiel_sendung': spielSendung,
+  'spiel_ohr': spielOhr,
+  'spiel_peilwagen': spielPeilwagen,
+  'spiel_jagd': spielJagd,
+  'spiel_unruh': spielUnruh,
+  'spiel_gericht': spielGericht,
+  'spiel_runde': spielRunde,
   // Vierte Stücke, mit viel Platz dazwischen
   'detektei_abend': detekteiAbend,
   'detektei_spur': detekteiSpur,

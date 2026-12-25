@@ -83,9 +83,13 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
   List<Fakt> get _karten => widget.fakten;
   Fakt? get _vorderste => _karten.isEmpty ? null : _karten[_nummer.clamp(0, _karten.length - 1)];
 
-  /// Der Fächer liegt so da, dass er die Mitte füllt; das Neueste ist links.
+  /// Der Fächer liegt so da, dass er die Mitte füllt; das Neueste ist links. Vorn liegt eine Karte, die die Person noch
+  /// nicht kennt, solange es eine gibt: So zeigt derselbe Knopf nicht immer wieder dieselbe.
   void _faechere() {
-    _nummer = math.min(_karten.length ~/ 2, MRahmen.doppelseite(context) ? 4 : 1);
+    final mitte = math.min(_karten.length ~/ 2, MRahmen.doppelseite(context) ? 4 : 1);
+    int weg(int i) => (i - mitte).abs();
+    final neu = [for (final (i, f) in _karten.indexed) if (!(widget.gezeigt?.call(f.id) ?? false)) i];
+    _nummer = neu.isEmpty ? mitte : neu.reduce((a, b) => weg(b) < weg(a) ? b : a);
     _vorn.value = _nummer.toDouble();
   }
 
@@ -536,7 +540,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
           spacing: MMass.s8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            MKnopf(key: const ValueKey('hand-vorlegen'), text: l.ermittlung_hand_zeigen, icon: Icons.keyboard_double_arrow_up_rounded, onPressed: () => _gib(x.id)),
+            MKnopf(key: const ValueKey('hand-vorlegen'), text: l.ermittlung_hand_zeigen, taste: 'E', icon: Icons.keyboard_double_arrow_up_rounded, onPressed: () => _gib(x.id)),
             ?widget.wechsel,
           ],
         ),

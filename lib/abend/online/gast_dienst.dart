@@ -168,6 +168,31 @@ class GastDienst extends ChangeNotifier {
     }
   }
 
+  /// Ablehnungen, die nur sagen, dass der Raum schon weiter ist als dieses Gerät.
+  static const _zuSpaet = {'invalid_phase', 'game_running', 'not_started', 'stale', 'already_voted', 'not_dice_player'};
+
+  /// Kam die Ablehnung [fehler] nur, weil hier noch der alte Stand [vorher] zu sehen war? So
+  /// bei zweimal schnell getippt, oder wenn der Abend im selben Augenblick beginnt. Dann zeigt
+  /// gleich die neue Ansicht, wie es steht, und eine Meldung wäre nur verwirrend.
+  Future<bool> ueberholt(String fehler, Map<String, Object?> vorher, {Duration frist = const Duration(seconds: 1)}) async {
+    if (!_zuSpaet.contains(fehler)) return false;
+    bool neu() => ansicht['version'] != vorher['version'];
+    if (neu() || _entsorgt) return true;
+    final da = Completer<void>();
+    void hoeren() {
+      if (neu() && !da.isCompleted) da.complete();
+    }
+
+    final uhr = Timer(frist, () {
+      if (!da.isCompleted) da.complete();
+    });
+    addListener(hoeren);
+    await da.future;
+    uhr.cancel();
+    if (!_entsorgt) removeListener(hoeren);
+    return neu();
+  }
+
   /// Verlässt den Abend endgültig: Der Gastgeber nimmt den Platz aus dem Raum.
   Future<void> verlassen() async {
     _selbst = true;

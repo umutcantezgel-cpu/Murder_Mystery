@@ -1,3 +1,5 @@
+import 'dart:math' show Random;
+
 /// Deterministischer 32-Bit-Zufallsgenerator (mulberry32).
 ///
 /// `dart:math` `Random(seed)` liefert nicht auf allen Plattformen (VM, Web)
@@ -59,4 +61,16 @@ class Rng {
     }
     return h & 0xFFFFFFFF;
   }
+}
+
+/// [Rng] für alles, was ein [Random] erwartet: auf jedem Gerät dieselbe Folge.
+class RngRandom implements Random {
+  RngRandom(this.rng);
+  final Rng rng;
+  @override
+  bool nextBool() => rng.nextInt(2) == 1;
+  @override
+  double nextDouble() => rng.nextDouble();
+  @override
+  int nextInt(int max) => rng.nextInt(max);
 }

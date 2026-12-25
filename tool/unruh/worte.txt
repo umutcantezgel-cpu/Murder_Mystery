@@ -1,0 +1,159 @@
+# Einzelne Wörter. deutsch | englisch, je Abschnitt in der Reihenfolge, die der Code erwartet (lib/unruh/).
+
+== zimmer
+Der Flur | The Hallway
+Die Küche | The Kitchen
+Die gute Stube | The Parlour
+Die Bibliothek | The Library
+Der Wintergarten | The Conservatory
+Der Dachboden | The Attic
+
+# Farben der Schnüre: wie nach „ist“, dahinter wie vor „Schnur“.
+== farbe
+rot / rote | red / red
+blau / blaue | blue / blue
+gelb / gelbe | yellow / yellow
+grün / grüne | green / green
+weiß / weiße | white / white
+
+== knopffarbe
+rot | red
+blau | blue
+gelb | yellow
+weiß | white
+
+== knopfwort
+Bitte | Please
+Warte | Wait
+Halt | Stop
+Sofort | Now
+
+== fensterbild
+Sonne | sun
+Mond | moon
+Stern | star
+Wolke | cloud
+
+== wappen
+eine Eule | an owl
+ein Fuchs | a fox
+ein Hase | a hare
+ein Fisch | a fish
+
+== zahlwort
+erste | first
+zweite | second
+dritte | third
+vierte | fourth
+fünfte | fifth
+sechste | sixth
+
+# Wo ein Schild im Käfig hängt.
+== platz
+oben links | top left
+oben rechts | top right
+Mitte links | middle left
+Mitte rechts | middle right
+unten links | bottom left
+unten rechts | bottom right
+
+== griff
+Kreis | circle
+Herz | heart
+Kleeblatt | clover
+Krone | crown
+
+== tier
+Eule | Owl
+Fuchs | Fox
+Hase | Hare
+Igel | Hedgehog
+Katze | Cat
+Frosch | Frog
+Gans | Goose
+Dachs | Badger
+
+== muster
+Nordwind | North Wind
+Taubenschlag | Dovecote
+Kartoffelfeuer | Potato Fire
+Sonntagsruhe | Sunday Rest
+Schwiegermutter | Mother-in-Law
+Zugvogel | Bird of Passage
+Wollknäuel | Ball of Wool
+Bärentatze | Bear's Paw
+Wendeltreppe | Spiral Stairs
+Frühstücksei | Boiled Egg
+Gewitter | Thunderstorm
+Gartenzaun | Garden Fence
+
+== mond
+Vollmond | full moon
+Halbmond | half moon
+schmale Sichel | thin crescent
+kein Mond | no moon
+
+== figur
+Frau mit Sonnenhut | woman in a sun hat
+Mann mit Schirm | man with an umbrella
+niemand draußen | nobody outside
+
+== wochentag
+Montag | Monday
+Dienstag | Tuesday
+Mittwoch | Wednesday
+Donnerstag | Thursday
+Freitag | Friday
+Samstag | Saturday
+Sonntag | Sunday
+
+# Nur für Bildschirmleser: Die Zeichen auf den Tasten.
+== zeichen
+Schnecke, nach rechts gerollt | snail shell curling right
+Schnecke, nach links gerollt | snail shell curling left
+Schlüssel mit zwei Zacken | key with two teeth
+Schlüssel mit drei Zacken | key with three teeth
+Tasse mit Dampf | steaming cup
+umgedrehte Tasse | upturned cup
+offenes Auge | open eye
+geschlossenes Auge | closed eye
+Mondsichel mit Stern | crescent with a star
+Mondsichel mit Punkt | crescent with a dot
+Anker | anchor
+Dreizack | trident
+Sanduhr, oben voll | hourglass, full at the top
+Sanduhr, unten voll | hourglass, full at the bottom
+Fisch | fish
+Fisch mit Hut | fish with a hat
+Krone mit drei Zacken | crown with three points
+Krone mit vier Zacken | crown with four points
+Blatt | leaf
+Feder | feather
+Spinne | spider
+Sonne mit krummen Strahlen | sun with crooked rays
+offener Regenschirm | open umbrella
+Pilz | mushroom
+
+== frauen
+Großtante Philippa | Great-Aunt Philippa
+Tante Eulalia | Aunt Eulalia
+Cousine Fee | Cousin Fee
+Urgroßmutter Barbara | Great-Grandmother Barbara
+Tante Rosamunde | Aunt Rosamunde
+Cousine Klothilde | Cousin Klothilde
+Großtante Irmgard | Great-Aunt Irmgard
+Cousine Pauline | Cousin Pauline
+Tante Sieglinde | Aunt Sieglinde
+Die angeheiratete Ute | Ute, by marriage
+
+== maenner
+Großonkel Ignaz | Great-Uncle Ignaz
+Onkel Hubertus | Uncle Hubertus
+Vetter Kasimir | Cousin Kasimir
+Urgroßvater Gustav | Great-Grandfather Gustav
+Onkel Egon | Uncle Egon
+Vetter Kilian | Cousin Kilian
+Großonkel Severin | Great-Uncle Severin
+Onkel Waldemar | Uncle Waldemar
+Vetter Bertram | Cousin Bertram
+Der angeheiratete Uwe | Uwe, by marriage

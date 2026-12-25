@@ -5,6 +5,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show GruppenMitglied;
 import '../../app/theme.dart' show hexColor;
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart' show PortraitStimmung;
 import '../bausteine.dart';
 import '../kapitel.dart';
 import 'runde.dart';
@@ -120,7 +121,7 @@ class RundenBild extends StatelessWidget {
               clipper: ShapeBorderClipper(shape: MSchraege(schraege: groesse * 0.14)),
               child: DecoratedBox(
                 decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(f.grund, ton, 0.28)!, Color.lerp(f.grund, ton, 0.6)!])),
-                child: Align(alignment: Alignment.bottomCenter, child: MPortrait(look: look, groesse: groesse, rahmen: false, akzent: ton)),
+                child: Align(alignment: Alignment.bottomCenter, child: MPortrait(look: look, groesse: groesse, rahmen: false, akzent: ton, stimmung: da ? PortraitStimmung.freundlich : PortraitStimmung.ruhig)),
               ),
             ),
             Align(

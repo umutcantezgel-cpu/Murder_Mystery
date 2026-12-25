@@ -25,6 +25,7 @@ dependencies:
     path: packages/mordakte_klang
   mordakte_netz:
     path: packages/mordakte_netz
+  pdf: ^3.13.1
   provider: ^6.1.5+1
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
@@ -119,6 +120,8 @@ flutter:
     - path: assets/klang/stimme/blue_palm_08/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/blue_palm_09/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/bunterabend/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
@@ -362,6 +365,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/unruh/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_blue_palm/
@@ -377,6 +382,8 @@ flutter:
     - path: assets/klang/stimme/wachen_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/bunterabend/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_01/
       platforms: [windows, linux, macos]
@@ -442,6 +449,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/ohrenzeuge/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/peilwagen/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/post_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/post_blue_palm/
@@ -462,6 +471,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/post_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_01/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_06/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_07/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor_09/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_01/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_04/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/schlosskeller_07/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_02/
@@ -508,6 +535,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_uebung/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_03/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_04/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_06/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_07/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_09/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/unruh/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_blue_palm/
@@ -541,6 +586,7 @@ flutter:
     - content/alibi/
     - content/augenzeuge/
     - content/bunterabend/
+    - content/unruh/
     - content/zeitung/
     - content/puppenhaus/
     - content/ermittlung/

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../klang/klang.dart';
+import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import 'bausteine.dart';
@@ -172,6 +173,12 @@ class _StellenFensterState extends State<StellenFenster> with TickerProviderStat
                             Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(z.text, style: s.text.copyWith(fontSize: breit ? 20 : 16.5, height: 1.32, color: f.papierLeise))),
                           const SizedBox(height: MMass.s8),
                           for (final (i, g) in griffe.indexed) _anhaenger(i, g, griffe.length, breit),
+                          // Alles angesehen: Dieselbe Taste führt weiter, statt das Letzte zu wiederholen.
+                          if (griffe.every((g) => widget.stand.griffGetan(widget.stelle, g)))
+                            Padding(
+                              padding: const EdgeInsets.only(top: MMass.s8),
+                              child: MKnopf(key: const ValueKey('weitergehen'), text: L.of(context).ermittlung_weitergehen, taste: 'E', icon: Icons.directions_walk_rounded, onPressed: widget.onZu),
+                            ),
                         ],
                       ),
                     ),

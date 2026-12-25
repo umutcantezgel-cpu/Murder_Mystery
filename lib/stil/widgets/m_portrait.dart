@@ -16,6 +16,7 @@ class MPortrait extends StatelessWidget {
     this.tot = false,
     this.akzent,
     this.semantik,
+    this.stimmung = PortraitStimmung.ruhig,
   });
 
   final LookDef look;
@@ -36,10 +37,13 @@ class MPortrait extends StatelessWidget {
   /// Beschriftung für den Bildschirmleser; ohne sie bleibt das Bild stumm.
   final String? semantik;
 
+  /// Was die Person gerade für ein Gesicht macht.
+  final PortraitStimmung stimmung;
+
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
-    final bild = Portrait(look: look, size: groesse, circle: kreis, dead: tot, accent: akzent ?? f.akzent);
+    final bild = Portrait(look: look, size: groesse, circle: kreis, dead: tot, accent: akzent ?? f.akzent, stimmung: stimmung);
     Widget w = rahmen
         ? DecoratedBox(
             decoration: BoxDecoration(

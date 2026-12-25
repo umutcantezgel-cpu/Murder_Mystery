@@ -14,6 +14,9 @@ import '../auf_sendung/runde_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
 import '../bunterabend/seite.dart';
+import '../unruh/handbuchseite.dart';
+import '../unruh/runde.dart';
+import '../unruh/unruh_seite.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
@@ -27,6 +30,9 @@ import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
+import '../klang/spielmusik.dart';
+import '../peilwagen/jagd_haus.dart';
+import '../peilwagen/jagd_runde.dart';
 import '../peilwagen/peilwagen_seite.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
@@ -133,6 +139,10 @@ abstract final class Routes {
   static const kabinett = '/kabinett';
   static const bunterabend = '/bunterabend';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
+  static const unruh = '/unruh';
+  static const unruhBuch = '/unruh/handbuch';
+  static const unruhRunde = '/unruh/runde';
+  static const unruhTreffen = '/gemeinsam?ziel=${RundenKapitel.unruh}';
   static const wettrunde = '/kabinett/runde';
   static const wettrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.kabinett}';
   static const alibi = '/alibi';
@@ -141,6 +151,9 @@ abstract final class Routes {
   static const zeugenrunde = '/augenzeuge/runde';
   static const zeugenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.augenzeuge}';
   static const alibirundeTreffen = '/gemeinsam?ziel=${RundenKapitel.alibi}';
+  static const fuchsjagd = '/peilwagen/jagd';
+  static const jagdrunde = '/peilwagen/jagd/runde';
+  static const jagdrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.fuchsjagd}';
   static const zeitung = '/zeitung';
   static const puppenrunde = '/puppenhaus/runde';
   static const sendungsrunde = '/auf-sendung/runde';
@@ -223,7 +236,7 @@ CustomTransitionPage<void> _fade(BuildContext context, GoRouterState state, Widg
   final ruhig = MBewegung.ruhig(context);
   return CustomTransitionPage<void>(
     key: state.pageKey,
-    child: child,
+    child: SpielMusik.um(state.matchedLocation, child),
     transitionDuration: ruhig ? Duration.zero : const Duration(milliseconds: 380),
     reverseTransitionDuration: ruhig ? Duration.zero : const Duration(milliseconds: 260),
     transitionsBuilder: (context, animation, secondary, child) {
@@ -316,6 +329,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, PeilwagenSeite(key: ValueKey(q['fund']), los: q['los'] == '1', heute: q['tag'] == 'heute', fund: q['fund'], von: q['von'], zurueck: zurueck));
       },
     ),
+    GoRoute(path: Routes.fuchsjagd, pageBuilder: (c, s) => _fade(c, s, JagdHaus(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.peilwagen))),
+    GoRoute(path: Routes.jagdrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, JagdrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {
@@ -335,6 +350,12 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
+    GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
+    GoRoute(
+      path: Routes.unruhBuch,
+      pageBuilder: (c, s) => _fade(c, s, HandbuchSeite(key: ValueKey(s.uri), auflage: switch (int.tryParse(s.uri.queryParameters['auflage'] ?? '')) { final n? when n > 0 && n <= HandbuchSeite.hoechste => n, _ => null }, papagei: s.uri.queryParameters['papagei'])),
+    ),
+    GoRoute(path: Routes.unruhRunde, pageBuilder: (c, s) => _fade(c, s, const UnruhrundeSeite())),
     GoRoute(path: Routes.wettrunde, pageBuilder: (c, s) => _fade(c, s, const WettrundeSeite())),
     GoRoute(path: Routes.alibirunde, pageBuilder: (c, s) => _fade(c, s, const AlibirundeSeite())),
     GoRoute(

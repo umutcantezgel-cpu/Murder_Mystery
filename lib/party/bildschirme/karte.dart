@@ -11,6 +11,7 @@ import '../../karten/widgets/karten_hand.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
+import '../../stil/schonung.dart';
 import '../../stil/stil.dart';
 import '../karte_session.dart';
 import '../karten_figur.dart';
@@ -72,6 +73,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   /// Abstecher, dessen Bestätigung gerade offen ist.
   AbstecherOrt? _abstecher;
 
+  /// Steht der Ort schon? Im Browser entsteht er in Schritten, auf langsamen Rechnern dauert das ein paar Sekunden.
+  final _ortDa = ValueNotifier(!Schonung.an);
+
   /// Der Zug, in dem man gerade selbst fragt, statt zu würfeln.
   int? _fragt;
 
@@ -112,6 +116,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     s.detektivSetzen.removeListener(_setzeDetektiv);
     s.detektivAn.removeListener(_detektivAn);
     _szene.dispose();
+    _ortDa.dispose();
     _session.dispose();
     super.dispose();
   }
@@ -161,6 +166,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               Positioned.fill(child: GameView(
                 session: _session,
                 fokus: _szene,
+                onBereit: (da) => _ortDa.value = da,
                 steuerung: !_session.eingabeGesperrt,
                 kameraPassend: true,
                 // Kopf oben, in der Aktion die Leiste unten; sonst Platz für Joystick und Knopf.
@@ -232,9 +238,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   onSize: (g) {
                     if (mounted && (g.height - _leisteHoehe).abs() > 0.5) setState(() => _leisteHoehe = g.height);
                   },
-                  child: ValueListenableBuilder<double>(
-                    valueListenable: _session.aktionsFortschritt,
-                    builder: (context, fortschritt, _) => MFokusFang(child: _aktionsLeiste(fortschritt)),
+                  child: ListenableBuilder(
+                    listenable: Listenable.merge([_session.aktionsFortschritt, _ortDa]),
+                    builder: (context, _) => MFokusFang(child: _aktionsLeiste(_session.aktionsFortschritt.value)),
                   ),
                 )),
               ),
@@ -308,12 +314,12 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         style: t.ueberschrift.copyWith(fontSize: breit ? 34 : 25),
       ),
       const SizedBox(height: MMass.s4),
-      Text(s.ui(beschreibung), style: t.text.copyWith(color: context.farben.akzentHell)),
+      Text(_ortDa.value ? s.ui(beschreibung) : L.of(context).abend_laedt, style: t.text.copyWith(color: context.farben.akzentHell)),
       const SizedBox(height: MMass.s12),
       // Eigene Ebene: Nur der Strich malt in jedem Bild neu.
       RepaintBoundary(child: Wegstrich(fortschritt: fortschritt, gestoert: fehler)),
       const SizedBox(height: MMass.s12),
-      MKnopf(text: s.ui('ui.zug.kurz'), art: MKnopfArt.zweit, onPressed: fehler ? null : _session.aktionAbkuerzen),
+      MKnopf(text: s.ui('ui.zug.kurz'), art: MKnopfArt.zweit, onPressed: fehler ? null : () => _session.aktionAbkuerzen(ohneBild: !_ortDa.value)),
     ]);
   }
 

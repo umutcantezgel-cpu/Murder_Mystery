@@ -1251,6 +1251,9 @@ class LEn extends L {
   String get ziel_aufheben => 'Pick up';
 
   @override
+  String get ziel_zum_ziel => 'Go there';
+
+  @override
   String get ziel_wiederbeleben => 'Revive';
 
   @override
@@ -2238,7 +2241,10 @@ class LEn extends L {
   String get detektei_reihe_zwischendurch => 'Side jobs and puzzles';
 
   @override
-  String get detektei_reihe_abende => 'Mystery nights, solo or together';
+  String get detektei_reihe_abende => 'Mystery nights';
+
+  @override
+  String get detektei_reihe_party => 'Party games';
 
   @override
   String get detektei_sammlung => 'Collection';
@@ -7504,6 +7510,9 @@ class LEn extends L {
   String get ermittlung_neu_notiert => 'New in your notebook';
 
   @override
+  String get ermittlung_weitergehen => 'Move on';
+
+  @override
   String get ermittlung_zeigen => 'Show something';
 
   @override
@@ -12121,6 +12130,81 @@ class LEn extends L {
   String get buero_spielen => 'Play a note';
 
   @override
+  String get nebenbei_schuetteln => 'Shake';
+
+  @override
+  String get nebenbei_rascheln => 'Rustle';
+
+  @override
+  String get nebenbei_riechen => 'Smell it';
+
+  @override
+  String get nebenbei_klopfen => 'Knock on it';
+
+  @override
+  String get nebenbei_hupen => 'Honk';
+
+  @override
+  String get nebenbei_aufdrehen => 'Turn it on';
+
+  @override
+  String get nebenbei_planschen => 'Dip a hand in';
+
+  @override
+  String get nebenbei_springen => 'Jump in';
+
+  @override
+  String get nebenbei_spuelen => 'Flush';
+
+  @override
+  String get nebenbei_spielen => 'Play';
+
+  @override
+  String get nebenbei_klingeln => 'Ring';
+
+  @override
+  String get nebenbei_stoebern => 'Rummage';
+
+  @override
+  String get nebenbei_naschen => 'Have a nibble';
+
+  @override
+  String get nebenbei_abstauben => 'Dust it off';
+
+  @override
+  String get nebenbei_lauschen => 'Listen';
+
+  @override
+  String get nebenbei_umlegen => 'Flip it';
+
+  @override
+  String get nebenbei_ausprobieren => 'Try it out';
+
+  @override
+  String get nebenbei_zug => 'Make a move';
+
+  @override
+  String get nebenbei_drehen => 'Give it a turn';
+
+  @override
+  String get nebenbei_sprechen => 'Speak into it';
+
+  @override
+  String get nebenbei_druecken => 'Press';
+
+  @override
+  String get nebenbei_spiegeln => 'Look in the mirror';
+
+  @override
+  String get nebenbei_anstossen => 'Give it a nudge';
+
+  @override
+  String get nebenbei_aufschuetteln => 'Plump it up';
+
+  @override
+  String get nebenbei_schneeball => 'Throw a snowball';
+
+  @override
   String get buero_zeichnen => 'Draw';
 
   @override
@@ -15581,6 +15665,314 @@ class LEn extends L {
       'Find twenty-five transmitters on loose nights.';
 
   @override
+  String get jagd_titel => 'The Fox Hunt';
+
+  @override
+  String get jagd_unter =>
+      'One flees with the transmitter, the others take bearings';
+
+  @override
+  String get jagd_vorwort =>
+      'The fox sends his message piece by piece, from corner to corner. After every piece everyone moves at once: he goes two corners at most, and so does every van. Get in his way and you have him. Once he has said it all, he has escaped.';
+
+  @override
+  String get jagd_jagen => 'Hunt the fox';
+
+  @override
+  String get jagd_jagen_text =>
+      'Ten foxes, each more cunning than the last. Alone or together in front of one device.';
+
+  @override
+  String get jagd_fliehen => 'Be the fox yourself';
+
+  @override
+  String get jagd_fliehen_text =>
+      'Two or three vans driven by the computer are at your heels.';
+
+  @override
+  String get jagd_runde => 'Everyone on their own device';
+
+  @override
+  String get jagd_runde_text =>
+      'Two to five people: one is the fox, the others sit in the vans and plan out loud. The fox is listening.';
+
+  @override
+  String get jagd_leicht => 'Two sleepy vans';
+
+  @override
+  String get jagd_mittel => 'Two wide-awake vans';
+
+  @override
+  String get jagd_schwer => 'Three wide-awake vans';
+
+  @override
+  String get jagd_los => 'Start the hunt';
+
+  @override
+  String jagd_zu(int nr) {
+    return 'Hunt $nr first';
+  }
+
+  @override
+  String jagd_nr(int nr) {
+    return 'Hunt $nr';
+  }
+
+  @override
+  String jagd_von_nr(int nr) {
+    return 'Round $nr';
+  }
+
+  @override
+  String jagd_wagen(int nr) {
+    return 'Van $nr';
+  }
+
+  @override
+  String get jagd_nachricht => 'His message';
+
+  @override
+  String get jagd_nachricht_du => 'Your message';
+
+  @override
+  String jagd_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pieces to go',
+      one: 'One piece to go',
+      zero: 'All said',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jagd_strich => 'Draw the line';
+
+  @override
+  String get jagd_strich_neu => 'Redraw the line';
+
+  @override
+  String jagd_hin(String ort) {
+    return 'To: $ort';
+  }
+
+  @override
+  String get jagd_bleiben => 'Stay right here';
+
+  @override
+  String get jagd_waehle => 'Tap a corner';
+
+  @override
+  String jagd_wartet(String wer) {
+    return 'Still waiting for: $wer';
+  }
+
+  @override
+  String get jagd_ohne => 'Wait no longer';
+
+  @override
+  String get jagd_unterwegs => 'Everyone is moving …';
+
+  @override
+  String get jagd_lern_drehen =>
+      'Turn the wheel until the needle rests on “quiet” at the far left. Then draw the line.';
+
+  @override
+  String get jagd_lern_fahren =>
+      'Tap a bright corner. This van will drive there, two corners at most.';
+
+  @override
+  String get jagd_lern_kreuz =>
+      'Where the lines cross is where he was a moment ago. Put this van where he wants to go next.';
+
+  @override
+  String get jagd_lern_fuchs =>
+      'You have just transmitted, so now they know roughly where you are. Tap a bright corner and vanish.';
+
+  @override
+  String get jagd_dach => 'From a golden roof two pieces go out at once.';
+
+  @override
+  String get jagd_senden => 'Go there and transmit';
+
+  @override
+  String get jagd_senden_hier => 'Stay here and transmit';
+
+  @override
+  String get jagd_fluestern => 'Whisper';
+
+  @override
+  String get jagd_fluestern_text => 'Only those close by can hear you.';
+
+  @override
+  String get jagd_vollgas => 'Full throttle';
+
+  @override
+  String get jagd_vollgas_text => 'Three corners this time instead of two.';
+
+  @override
+  String get jagd_doppel => 'Tape recorder';
+
+  @override
+  String get jagd_doppel_text =>
+      'Plays where you just were. Their line points exactly between the two.';
+
+  @override
+  String jagd_mal(int n) {
+    return '$n× left';
+  }
+
+  @override
+  String jagd_naechster(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The nearest van is $n corners away.',
+      one: 'The nearest van is one corner away.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jagd_erwischt => 'Caught!';
+
+  @override
+  String get jagd_entwischt => 'Got away!';
+
+  @override
+  String jagd_erwischt_von(int nr, String wer) {
+    return '$wer caught the fox in round $nr.';
+  }
+
+  @override
+  String jagd_entwischt_text(int nr) {
+    return 'The fox said everything in $nr rounds.';
+  }
+
+  @override
+  String get jagd_film => 'How it really went';
+
+  @override
+  String get jagd_film_weiter => 'To the result';
+
+  @override
+  String get jagd_e_runden => 'Rounds';
+
+  @override
+  String get jagd_e_gesagt => 'Said';
+
+  @override
+  String jagd_e_von(int alle, int n) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get jagd_e_daecher => 'High roofs';
+
+  @override
+  String get jagd_e_knapp => 'Near misses';
+
+  @override
+  String get jagd_nochmal => 'Hunt again';
+
+  @override
+  String get jagd_naechste => 'Next fox';
+
+  @override
+  String get jagd_wieder => 'Flee again';
+
+  @override
+  String get jagd_zurueck => 'Back';
+
+  @override
+  String get jagd_vrba => 'Ask Mrs Vrba';
+
+  @override
+  String jagd_stand(int n) {
+    return '$n of 10 foxes';
+  }
+
+  @override
+  String jagd_flucht_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Got away $n times',
+      one: 'Got away once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jagd_fuchs => 'Fox';
+
+  @override
+  String get jagd_computer => 'Computer';
+
+  @override
+  String get jagd_du_bist => 'You are the fox';
+
+  @override
+  String jagd_dein_wagen(int nr) {
+    return 'You are in van $nr';
+  }
+
+  @override
+  String get jagd_wer_fuchs => 'Who is the fox?';
+
+  @override
+  String get jagd_wer_fuchs_text =>
+      'Tap a name. The computer drives the empty vans, so that at least two are always hunting.';
+
+  @override
+  String get jagd_beginnen => 'Count to a hundred';
+
+  @override
+  String jagd_warte(String name) {
+    return '$name is handing out the vans.';
+  }
+
+  @override
+  String get jagd_reihum => 'Next one is the fox';
+
+  @override
+  String get jagd_punkte => 'Points';
+
+  @override
+  String get jagd_punkte_text =>
+      'The fox scores a point for every piece sent. Whoever catches him scores five.';
+
+  @override
+  String get jagd_karte => 'Map';
+
+  @override
+  String get jagd_wechsel => 'Map or frame';
+
+  @override
+  String get jagd_frei => 'Fox hunt';
+
+  @override
+  String get peil_plan_ganz => 'Show the whole map';
+
+  @override
+  String get peil_plan_nah => 'Closer';
+
+  @override
+  String get abzeichen_fuchsbau => 'Fox den';
+
+  @override
+  String get abzeichen_fuchsbau_text =>
+      'Look for all ten foxes of the fox hunt.';
+
+  @override
+  String get abzeichen_reineke => 'Reynard';
+
+  @override
+  String get abzeichen_reineke_text =>
+      'Get away five times as the fox in the fox hunt.';
+
+  @override
   String get wette_titel => 'Puzzle Race';
 
   @override
@@ -15754,7 +16146,7 @@ class LEn extends L {
 
   @override
   String get bunt_text =>
-      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games, and in the end the stage belongs to one of you.';
+      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
 
   @override
   String get bunt_unter =>
@@ -16168,4 +16560,971 @@ class LEn extends L {
 
   @override
   String get handgriff_klebelade_tipp => 'This card comes next.';
+
+  @override
+  String get unruh_titel => 'The House of Unruh';
+
+  @override
+  String get unruh_unter =>
+      'One of you stands before the cabinet, the other has the handbook. Talk to each other before the clock runs down.';
+
+  @override
+  String get unruh_unter_jeder => 'Two to eight, each on their own device';
+
+  @override
+  String get unruh_hin => 'Enter the House of Unruh';
+
+  @override
+  String get unruh_jeder_text =>
+      'One person stands before a locked cabinet, the others have the handbook for it. Nobody sees what the others see.';
+
+  @override
+  String unruh_schnur(int nr, String farbe) {
+    return 'Cord $nr, $farbe';
+  }
+
+  @override
+  String unruh_schnuere(int n) {
+    return '$n cords';
+  }
+
+  @override
+  String unruh_schublade(int stelle, int nummer) {
+    return 'Drawer $stelle, number $nummer';
+  }
+
+  @override
+  String unruh_papagei_sagt(String wort) {
+    return 'The parrot says: $wort';
+  }
+
+  @override
+  String get unruh_papagei_erst => 'What does the parrot say?';
+
+  @override
+  String unruh_papagei_platz(String wort, String platz) {
+    return 'He says “$wort”. Have the label at the $platz read out to you.';
+  }
+
+  @override
+  String get unruh_papagei_dann => 'What does the label say?';
+
+  @override
+  String unruh_papagei_reihe(String wort) {
+    return 'This is the row for “$wort”. Press the first of these words that hangs in the cage.';
+  }
+
+  @override
+  String get unruh_fenster =>
+      'Picture in the window, and the digit to let go on';
+
+  @override
+  String unruh_lade_platz(int n) {
+    return 'the drawer in place $n';
+  }
+
+  @override
+  String unruh_lade_nummer(int n) {
+    return 'the drawer with the number $n';
+  }
+
+  @override
+  String unruh_lade_platz_wie(int n) {
+    return 'the same place as in round $n';
+  }
+
+  @override
+  String unruh_lade_nummer_wie(int n) {
+    return 'the same number as in round $n';
+  }
+
+  @override
+  String unruh_zug(int n) {
+    return 'Round $n';
+  }
+
+  @override
+  String unruh_zeigt(int n) {
+    return 'It shows $n';
+  }
+
+  @override
+  String get unruh_merk_platz => 'To remember: place';
+
+  @override
+  String get unruh_merk_nummer => 'To remember: number';
+
+  @override
+  String unruh_feld(int reihe, int spalte) {
+    return 'row $reihe, column $spalte';
+  }
+
+  @override
+  String unruh_maus_feld(String a, String b, String maus, String kaese) {
+    return 'Drawing pins: $a and $b. The mouse: $maus. The cheese: $kaese.';
+  }
+
+  @override
+  String unruh_plan(int n, String a, String b) {
+    return 'Plan $n, drawing pins: $a and $b';
+  }
+
+  @override
+  String unruh_schloss(String griff, String a, String b, String c) {
+    return 'Keyhole, top: $griff, teeth from the top: $a, $b, $c';
+  }
+
+  @override
+  String unruh_schluessel(String griff, String a, String b, String c) {
+    return 'Key, bow: $griff, teeth from the top: $a, $b, $c';
+  }
+
+  @override
+  String get unruh_rohr_leer => 'The tube is empty.';
+
+  @override
+  String get unruh_rohr_falsch =>
+      'That one did not fit. Describe the keyhole more closely.';
+
+  @override
+  String get unruh_rohr_los => 'Send it through the tube';
+
+  @override
+  String get unruh_rohr_passt => 'It fits!';
+
+  @override
+  String get unruh_rohr_zurueck =>
+      'The last key came back. Ask about the teeth again.';
+
+  @override
+  String unruh_lampe_an(int n) {
+    return 'Lamp $n is lit';
+  }
+
+  @override
+  String unruh_lampe_aus(int n) {
+    return 'Lamp $n is off';
+  }
+
+  @override
+  String unruh_hebel(int n) {
+    return 'Lever $n';
+  }
+
+  @override
+  String get unruh_zweiter_hebel => 'The second lever';
+
+  @override
+  String get unruh_hebel_zugleich => 'Together! Just like that.';
+
+  @override
+  String get unruh_hebel_wartet => 'Your lever is down. Now the other one.';
+
+  @override
+  String get unruh_hebel_drueben => 'The other side has already pulled!';
+
+  @override
+  String unruh_hebel_daneben(String s) {
+    return '$s seconds apart. Count to three out loud.';
+  }
+
+  @override
+  String unruh_kachel(int n, int d) {
+    return 'Tile $n, $d quarter turns';
+  }
+
+  @override
+  String get unruh_rahmen_zu => 'Close the frame';
+
+  @override
+  String unruh_lied(String toene) {
+    return 'The tune: $toene. One is low, four is high.';
+  }
+
+  @override
+  String get unruh_kurbel => 'Crank';
+
+  @override
+  String get unruh_stellen => 'Set the clock';
+
+  @override
+  String unruh_knopf(String farbe, String wort) {
+    return 'Button, $farbe, it says “$wort”';
+  }
+
+  @override
+  String get unruh_knopf_tasten => 'Enter presses, once more lets go.';
+
+  @override
+  String get unruh_hoch => 'Up';
+
+  @override
+  String get unruh_rechts => 'Right';
+
+  @override
+  String get unruh_runter => 'Down';
+
+  @override
+  String get unruh_links => 'Left';
+
+  @override
+  String unruh_krone(String tier, int kerzen, int schild) {
+    return 'On top of the cabinet sits $tier. Candles lit: $kerzen of 4. Number on the cabinet: $schild.';
+  }
+
+  @override
+  String unruh_uhr(String zeit) {
+    return '$zeit left';
+  }
+
+  @override
+  String unruh_fehler(int n, int von) {
+    return 'Mistakes: $n of $von';
+  }
+
+  @override
+  String get unruh_tage => 'How the clock runs on each day of the week';
+
+  @override
+  String get unruh_uhr_stimmt => 'runs true';
+
+  @override
+  String unruh_uhr_dazu(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'add $n hours',
+      one: 'add one hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unruh_uhr_weg(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'take away $n hours',
+      one: 'take away one hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unruh_falsch => 'That was wrong. Now the clock runs faster.';
+
+  @override
+  String get unruh_falsch_drueben =>
+      'Something rattles next door. That was wrong.';
+
+  @override
+  String unruh_fach_offen(String titel) {
+    return 'Open: $titel';
+  }
+
+  @override
+  String get unruh_licht_aus => 'The light is out! Use your finger as a torch.';
+
+  @override
+  String get unruh_wind => 'A gust of wind turns the pages!';
+
+  @override
+  String unruh_liest(String name) {
+    return '$name has the page for it.';
+  }
+
+  @override
+  String get unruh_zum_buch => 'Over to the handbook';
+
+  @override
+  String get unruh_zum_schrank => 'Back to the cabinet';
+
+  @override
+  String get unruh_handbuch => 'The Handbook';
+
+  @override
+  String unruh_seite_bei(String titel, String name) {
+    return '$titel, $name has it';
+  }
+
+  @override
+  String unruh_seite_weg(String name) {
+    return '$name has this page. The book fell apart during the quarrel.';
+  }
+
+  @override
+  String get unruh_frische => 'Fresh cabinets';
+
+  @override
+  String get unruh_frische_text =>
+      'A different cabinet every time, and the handbook has new rules every time, too.';
+
+  @override
+  String get unruh_stufe1 => 'Easy';
+
+  @override
+  String get unruh_stufe2 => 'Medium';
+
+  @override
+  String get unruh_stufe3 => 'Hard';
+
+  @override
+  String get unruh_stufe4 => 'Mad';
+
+  @override
+  String unruh_frisch(String stufe) {
+    return 'Fresh cabinet: $stufe';
+  }
+
+  @override
+  String get unruh_tag => 'Today\'s cabinet';
+
+  @override
+  String unruh_tag_offen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Today\'s cabinet: $n stars',
+      one: 'Today\'s cabinet: one star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unruh_schrank_nr(int n) {
+    return 'cabinet $n';
+  }
+
+  @override
+  String unruh_schrank_zu(int n) {
+    return 'Cabinet $n, still under its sheet';
+  }
+
+  @override
+  String get unruh_anselm => 'Anselm writes';
+
+  @override
+  String get unruh_wilhelmine => 'Wilhelmine writes';
+
+  @override
+  String get unruh_fehlt_anselm =>
+      'Whoever stands before the cabinet reads Anselm\'s half.';
+
+  @override
+  String get unruh_fehlt_wilhelmine =>
+      'Whoever has the handbook reads Wilhelmine\'s half.';
+
+  @override
+  String get unruh_briefe => 'The letters';
+
+  @override
+  String unruh_briefe_text(int n, int von) {
+    return '$n of $von halves read';
+  }
+
+  @override
+  String get unruh_briefe_leer =>
+      'No cabinet is open yet. Each one holds two half letters.';
+
+  @override
+  String get unruh_pflaume => 'Who ate the last plum forty years ago?';
+
+  @override
+  String get unruh_offen => 'Open!';
+
+  @override
+  String get unruh_klemmt => 'Jammed';
+
+  @override
+  String get unruh_zeit_um => 'Out of time';
+
+  @override
+  String unruh_rest(String zeit) {
+    return '$zeit left on the clock';
+  }
+
+  @override
+  String unruh_offene_faecher(int n, int von) {
+    return '$n of $von compartments open';
+  }
+
+  @override
+  String unruh_fehlerzahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n mistakes',
+      one: 'One mistake',
+      zero: 'No mistakes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unruh_umdrehen => 'Have the other half read out';
+
+  @override
+  String unruh_erzaehlt(String name) {
+    return '$name is reading the other half. Tell each other.';
+  }
+
+  @override
+  String get unruh_tipp =>
+      'Describe everything before anyone touches a thing. The cabinet will be different next time, the rules stay the same.';
+
+  @override
+  String get unruh_erster => 'To the first cabinet';
+
+  @override
+  String unruh_weiter(int n) {
+    return 'On to cabinet $n';
+  }
+
+  @override
+  String get unruh_buch_auf => 'Open the handbook';
+
+  @override
+  String get unruh_zum_haus => 'Back to the house';
+
+  @override
+  String get unruh_wahl_text => 'Who has the handbook?';
+
+  @override
+  String get unruh_weg_runde => 'Together, each on their own device';
+
+  @override
+  String get unruh_weg_runde_text =>
+      'Two to eight people, connected by a code. From four up you can also race in two crews.';
+
+  @override
+  String get unruh_weg_zweites => 'Handbook on a second device or on paper';
+
+  @override
+  String get unruh_weg_zweites_text =>
+      'No connection and no internet needed, on a train or at the kitchen table.';
+
+  @override
+  String get unruh_weg_allein => 'Alone';
+
+  @override
+  String get unruh_weg_allein_text =>
+      'You run back and forth between cabinet and handbook and have to remember everything.';
+
+  @override
+  String unruh_zeile(int faecher, String zeit, int fehler) {
+    String _temp0 = intl.Intl.pluralLogic(
+      faecher,
+      locale: localeName,
+      other: '$faecher compartments',
+      one: 'One compartment',
+    );
+    return '$_temp0, $zeit on the clock, $fehler mistakes and it jams.';
+  }
+
+  @override
+  String get unruh_los => 'Wind the clock';
+
+  @override
+  String get unruh_allein_1 =>
+      'Take a close look at one compartment of the cabinet.';
+
+  @override
+  String get unruh_allein_2 =>
+      'Go next door and find the rule in the handbook. You cannot see the cabinet from there.';
+
+  @override
+  String get unruh_allein_3 =>
+      'Go back and do what it said. The clock keeps running.';
+
+  @override
+  String get unruh_zweites_text =>
+      'On the second device, open the House of Unruh, tap “Open the handbook” and type in this edition. Or scan the code.';
+
+  @override
+  String get unruh_auflage => 'Edition';
+
+  @override
+  String unruh_qr(int n) {
+    return 'QR code for the handbook, edition $n';
+  }
+
+  @override
+  String get unruh_naechster => 'Next cabinet';
+
+  @override
+  String get unruh_nochmal => 'Once more';
+
+  @override
+  String get unruh_weg => 'Leave the cabinet?';
+
+  @override
+  String get unruh_weg_text =>
+      'The clock stops, and next time it starts from the beginning.';
+
+  @override
+  String get unruh_weg_text_runde => 'The others will carry on without you.';
+
+  @override
+  String get unruh_weg_ja => 'Leave';
+
+  @override
+  String get unruh_weg_nein => 'Stay';
+
+  @override
+  String get unruh_ruf_moment => 'Wait!';
+
+  @override
+  String get unruh_ruf_langsam => 'Slower!';
+
+  @override
+  String get unruh_ruf_nochmal => 'Once more, please';
+
+  @override
+  String get unruh_ruf_habs => 'I have got it!';
+
+  @override
+  String get unruh_ruf_ja => 'Yes!';
+
+  @override
+  String get unruh_ruf_nein => 'No!';
+
+  @override
+  String get unruh_ruf_hoppla => 'Oops.';
+
+  @override
+  String get unruh_ruht => 'Someone is missing';
+
+  @override
+  String get unruh_ruht_text =>
+      'It takes at least two people, one for the cabinet and one for the handbook.';
+
+  @override
+  String get unruh_aussuchen =>
+      'Choose a cabinet. You take turns standing in front of it.';
+
+  @override
+  String unruh_sucht(String name) {
+    return '$name is choosing the cabinet.';
+  }
+
+  @override
+  String get unruh_so_1 =>
+      'One person stands before the cabinet, the others have the handbook.';
+
+  @override
+  String get unruh_so_2 => 'Do not look at each other\'s screens. Talk!';
+
+  @override
+  String get unruh_so_3 =>
+      'Every mistake makes the clock run faster. Too many, and the cabinet jams.';
+
+  @override
+  String get unruh_schrank_1 =>
+      'You will see one compartment after another. Describe what you see.';
+
+  @override
+  String get unruh_buch_1 =>
+      'You will have the rules in front of you. Ask about everything they mention.';
+
+  @override
+  String get unruh_du_schrank => 'You are at the cabinet';
+
+  @override
+  String get unruh_du_buch => 'You have the handbook';
+
+  @override
+  String get unruh_am_schrank => 'The cabinet';
+
+  @override
+  String get unruh_am_schrank_text => 'Describes and touches.';
+
+  @override
+  String get unruh_am_buch_text => 'Asks and says what to do.';
+
+  @override
+  String get unruh_am_buch_viele => 'Everyone has different pages.';
+
+  @override
+  String get unruh_bereit => 'I am ready';
+
+  @override
+  String get unruh_warte => 'Waiting for the others';
+
+  @override
+  String get unruh_ich_schrank => 'I would rather take the cabinet';
+
+  @override
+  String get unruh_buch_text =>
+      'For the person in the other room. The edition number is shown at the cabinet.';
+
+  @override
+  String get unruh_buch_hinweis =>
+      'This device needs no internet for it. The same number always gives the same rules.';
+
+  @override
+  String get unruh_plakat_zeile =>
+      'Two siblings, two rooms, one wall. You see the cabinet, your partner has the handbook, and the clock is running.';
+
+  @override
+  String get unruh_marke => 'For two who talk well together';
+
+  @override
+  String unruh_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n of 24 cabinets open',
+      one: '1 of 24 cabinets open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unruh_rohr_waehle => 'Tap the key that fits.';
+
+  @override
+  String get zeitung_schein_schrank =>
+      'One describes, the other has the handbook';
+
+  @override
+  String get unruh_taste_auf => 'PgUp';
+
+  @override
+  String get unruh_taste_ab => 'PgDn';
+
+  @override
+  String get unruh_taste_seite => 'turn pages';
+
+  @override
+  String get unruh_taste_fach => 'other compartment';
+
+  @override
+  String get unruh_taste_zimmer => 'other room';
+
+  @override
+  String get unruh_druck_knopf => 'Print the handbook';
+
+  @override
+  String unruh_druck_name(int n) {
+    return 'Handbook, edition $n';
+  }
+
+  @override
+  String get unruh_druck_oder =>
+      'No second device at hand? The handbook also comes on paper.';
+
+  @override
+  String get unruh_druck_von =>
+      'kept by Wilhelmine Unruh, and conscientiously so';
+
+  @override
+  String unruh_druck_haus(int von, int bis) {
+    return 'Fits cabinets $von to $bis';
+  }
+
+  @override
+  String get unruh_druck_1 =>
+      'The number on the cover must match the one on the cabinet. Otherwise not a single word in here is true.';
+
+  @override
+  String get unruh_druck_2 =>
+      'Whoever holds this booklet does not see the cabinet. Sit back to back, or use two rooms.';
+
+  @override
+  String get unruh_druck_3 =>
+      'With more people, everyone takes a few pages. The book fell apart in the quarrel anyway.';
+
+  @override
+  String get unruh_druck_platz =>
+      'Find the word he says. Have them read out the sign that hangs in the red spot.';
+
+  @override
+  String get unruh_druck_reihe =>
+      'On the left is the sign that was read out. Press the first word in the row that hangs in the cage.';
+
+  @override
+  String unruh_druck_seite(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get unruh_leute_anselm => 'Anselm’s crew';
+
+  @override
+  String get unruh_leute_wilhelmine => 'Wilhelmine’s crew';
+
+  @override
+  String get unruh_zusammen => 'All together';
+
+  @override
+  String get unruh_zwei_mannschaften => 'Two crews';
+
+  @override
+  String get unruh_mannschaften_text =>
+      'Two identical cabinets, two crews. Whoever opens theirs first wins.';
+
+  @override
+  String get unruh_mischen => 'Shuffle';
+
+  @override
+  String unruh_tausche(String name) {
+    return 'Who should swap with $name?';
+  }
+
+  @override
+  String get unruh_tauschen_so => 'Tap two faces to swap them.';
+
+  @override
+  String get unruh_steht_vorn => 'at the cabinet';
+
+  @override
+  String get unruh_wette_regel =>
+      'The same cabinet stands next door. Every compartment you open causes trouble over there.';
+
+  @override
+  String unruh_gegen(String name) {
+    return 'Against $name';
+  }
+
+  @override
+  String unruh_gegner_fach(String name, int n, int von) {
+    return '$name: $n of $von open!';
+  }
+
+  @override
+  String unruh_gegner_zu(String name) {
+    return '$name: their cabinet has jammed!';
+  }
+
+  @override
+  String get unruh_noch_nicht_da => 'getting ready';
+
+  @override
+  String get unruh_klemmt_kurz => 'jammed';
+
+  @override
+  String get unruh_warten_andere =>
+      'Yours is shut. Keep your fingers crossed for the others, or perhaps not.';
+
+  @override
+  String get unruh_zusehen =>
+      'Both crews are full. You are in on the next cabinet.';
+
+  @override
+  String get unruh_schneller => 'You were faster!';
+
+  @override
+  String get unruh_langsamer => 'The others were faster';
+
+  @override
+  String get unruh_beide_zu => 'Both cabinets stay shut';
+
+  @override
+  String get unruh_revanche => 'Rematch';
+
+  @override
+  String jagd_weiter(String name, int runde) {
+    return 'Resume: $name, round $runde';
+  }
+
+  @override
+  String get unruh_vorlesen => 'Read it aloud';
+
+  @override
+  String get unruh_vorlesen_halt => 'Stop reading';
+
+  @override
+  String get vorhang_titel => 'Behind the Curtain';
+
+  @override
+  String get vorhang_frei => 'Mixed programme';
+
+  @override
+  String get vorhang_was => 'What is on tonight?';
+
+  @override
+  String get vorhang_text =>
+      'Twelve nights at the Needle’s Eye Theatre. Every night something goes missing, and somebody in the house did it. Whoever wins an act looks around behind the curtain.';
+
+  @override
+  String vorhang_abend(int n, String titel) {
+    return 'Night $n: $titel';
+  }
+
+  @override
+  String get vorhang_zu => 'not open yet';
+
+  @override
+  String get vorhang_schon_richtig => 'You solved this case.';
+
+  @override
+  String get vorhang_schon_gespielt => 'You have played this night before.';
+
+  @override
+  String get vorhang_zettel_alle => 'Notes found so far';
+
+  @override
+  String get vorhang_helfen => 'We shall find out';
+
+  @override
+  String get vorhang_verdaechtig => 'Who was it?';
+
+  @override
+  String get vorhang_streichen_text =>
+      'Tap to rule somebody out. Only you can see it.';
+
+  @override
+  String vorhang_streichen(String name) {
+    return 'Rule out $name';
+  }
+
+  @override
+  String vorhang_zurueck(String name) {
+    return 'Suspect $name again';
+  }
+
+  @override
+  String get vorhang_funde => 'What we know';
+
+  @override
+  String get vorhang_keine_funde => 'Nobody has been behind the curtain yet.';
+
+  @override
+  String get vorhang_nur_du => 'Only you know this.';
+
+  @override
+  String vorhang_gezeigt(String name) {
+    return 'Found by $name';
+  }
+
+  @override
+  String get vorhang_du_darfst => 'You may go behind the curtain';
+
+  @override
+  String get vorhang_du_darfst_text =>
+      'Where would you like to look? At first only you will see what is there.';
+
+  @override
+  String vorhang_dort(String name) {
+    return '$name is behind the curtain';
+  }
+
+  @override
+  String get vorhang_dort_text =>
+      'We shall soon know if there is anything to tell.';
+
+  @override
+  String get vorhang_gefunden => 'This is what you found';
+
+  @override
+  String get vorhang_gefunden_text =>
+      'Show it to everyone and you get a point. Keep it and you know more than the others.';
+
+  @override
+  String get vorhang_zeigen => 'Show everyone';
+
+  @override
+  String get vorhang_behalten => 'Keep it to myself';
+
+  @override
+  String vorhang_fund_von(String name) {
+    return '$name found something';
+  }
+
+  @override
+  String vorhang_schweigt(String name) {
+    return '$name was behind the curtain and is saying nothing.';
+  }
+
+  @override
+  String get vorhang_verdacht => 'Whom do you suspect?';
+
+  @override
+  String vorhang_verdacht_text(int n) {
+    return 'Everyone decides alone. A correct answer earns $n points.';
+  }
+
+  @override
+  String vorhang_war_es(String name) {
+    return 'It was $name';
+  }
+
+  @override
+  String get vorhang_steht => 'Your answer is in';
+
+  @override
+  String vorhang_loesung(String name) {
+    return 'It was $name!';
+  }
+
+  @override
+  String vorhang_richtig(String namen) {
+    return 'Guessed right: $namen';
+  }
+
+  @override
+  String get vorhang_niemand => 'Nobody saw that coming.';
+
+  @override
+  String vorhang_behielt(String name) {
+    return '$name kept this quiet:';
+  }
+
+  @override
+  String get vorhang_zettel => 'And this note was with it:';
+
+  @override
+  String get vorhang_gross => 'tall';
+
+  @override
+  String get vorhang_klein => 'short';
+
+  @override
+  String get vorhang_links => 'left-handed';
+
+  @override
+  String get vorhang_rechts => 'right-handed';
+
+  @override
+  String get vorhang_laut => 'hard heels';
+
+  @override
+  String get vorhang_quietscht => 'rubber soles';
+
+  @override
+  String get vorhang_leise => 'felt soles';
+
+  @override
+  String get vorhang_ort_schnuerboden => 'Fly loft';
+
+  @override
+  String get vorhang_ort_licht => 'Lights';
+
+  @override
+  String get vorhang_ort_loge => 'Box seven';
+
+  @override
+  String get vorhang_ort_garderobe => 'Dressing room';
+
+  @override
+  String get vorhang_ort_maske => 'Make-up';
+
+  @override
+  String get vorhang_ort_souffleur => 'Prompt box';
+
+  @override
+  String get vorhang_ort_graben => 'Orchestra pit';
+
+  @override
+  String get vorhang_ort_requisite => 'Props';
+
+  @override
+  String get vorhang_ort_unterbuehne => 'Under the stage';
+
+  @override
+  String get vorhang_ort_kasse => 'Box office';
+
+  @override
+  String get vorhang_du_schweigst =>
+      'Only you know what you found behind the curtain.';
 }
