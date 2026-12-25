@@ -140,6 +140,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
         if zeichen == '!' and teil.typ == 'bild' and any(w == 'handgriff' and 'comic' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn das Bild noch nicht dran ist
+        if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'souffleur' in t for _, w, t in b.texte):
+            return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
@@ -514,6 +516,18 @@ def handgriff(d, b, felder, kapitel):
                 if t.id not in ('aufbruch', 'klappe', 'stoss', 'licht', 'gurt', 'greifen', 'schluessel', 'brot'):
                     raise Fehler(f'Zeile {t.nr}: die Station „{t.id}“ gibt es nicht')
                 szene.setdefault('stationen', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('karte', 'anfang', 'psst', 'daneben') and szene['handgriff'] == 'souffleur':
+            if t.typ == 'karte':
+                # `+karte fenster geste=fenster pause=ja`, in der richtigen Reihenfolge, mit `# ` und dem Satz, darunter, was auf der
+                # Bühne geschieht, mit `! `, was dasteht, wenn man sie an der falschen Stelle flüstert. `pause`: Danach schweigen alle
+                if t.werte.get('geste') not in ('fenster', 'drohen', 'werben', 'ablegen', 'krone', 'platz', 'horchen', 'schwoeren'):
+                    raise Fehler(f'Zeile {t.nr}: die Geste „{t.werte.get("geste")}“ gibt es nicht')
+                szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            elif t.typ == 'daneben':
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

@@ -50,6 +50,7 @@ import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
 import 'sicherungen.dart';
+import 'souffleur.dart';
 import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
@@ -182,6 +183,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.souffleur => Souffleur(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.comic => Comicseite(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.knuell => Knuellpapiere(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kette => Menschenkette(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

@@ -63,6 +63,7 @@ import 'package:mordakte/handgriffe/bilderreihe_spiel.dart';
 import 'package:mordakte/handgriffe/waage.dart';
 import 'package:mordakte/handgriffe/waage_spiel.dart';
 import 'package:mordakte/handgriffe/bild/laufwaage.dart';
+import 'package:mordakte/handgriffe/bild/souffleur.dart';
 import 'package:mordakte/handgriffe/tasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/tastuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
@@ -70,6 +71,8 @@ import 'package:mordakte/handgriffe/sicherungen.dart';
 import 'package:mordakte/handgriffe/sicherungen_spiel.dart';
 import 'package:mordakte/handgriffe/kurve.dart';
 import 'package:mordakte/handgriffe/kurve_spiel.dart';
+import 'package:mordakte/handgriffe/souffleur.dart';
+import 'package:mordakte/handgriffe/souffleur_spiel.dart';
 import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/zwerge.dart';
@@ -748,6 +751,72 @@ void main() {
         await f.up();
         await _ruhe(t, 45);
         await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'souffleur') {
+        final zustand = t.state(find.byType(Souffleur)) as dynamic, spiel = zustand.spiel as SouffleurSpiel, u = zustand.einheit as double;
+        Offset ohr() => (zustand.ohr as Offset) * u;
+        Offset platz(int i) => (zustand.plan as Buehnenplan).platz(spiel.stapel.indexOf(i)) * u;
+        await _bild(t, '${id}_00');
+        Future<void> fluestere(int i, {String? halb}) async {
+          final f = await t.startGesture(platz(i));
+          await t.pump(const Duration(milliseconds: 50));
+          for (var k = 0; k < 200 && spiel.lage == Souffleurlage.wartet; k++) {
+            await f.moveTo(ohr());
+            await t.pump(const Duration(milliseconds: 50));
+            if (k == 22 && halb != null) await _bild(t, '${id}_$halb');
+          }
+          await f.up();
+        }
+
+        for (var n = 0; n < spiel.karten.length; n++) {
+          if (n == 0) {
+            await t.tapAt(platz(3));
+            await _ruhe(t, 2);
+          }
+          await _ruhe(t, 7);
+          // Am großen Bildschirm dauert jedes Bild so lange, dass sonst die Zeit nicht reicht.
+          if (Platform.environment['GERAET'] != 'pc') await _bild(t, '${id}_${n + 1}a');
+          await _ruhe(t, 9);
+          await _bild(t, '${id}_${n + 1}b');
+          if (n == 1) {
+            await _ruhe(t, 24);
+            await _bild(t, '${id}_${n + 1}c');
+            await fluestere(4);
+            await _ruhe(t, 6);
+            await _bild(t, '${id}_${n + 1}d');
+            await _ruhe(t, 14);
+          }
+          if (n == 5) {
+            for (final z in ['c', 'd']) {
+              await _ruhe(t, 8);
+              await _bild(t, '${id}_${n + 1}$z');
+            }
+          }
+          await fluestere(n, halb: '${n + 1}e');
+          await _ruhe(t, 10);
+          await _bild(t, '${id}_${n + 1}f');
+          for (var k = 0; k < 80 && spiel.lage == Souffleurlage.spricht; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          if (spiel.lage == Souffleurlage.pause) {
+            await _ruhe(t, 12);
+            await _bild(t, '${id}_${n + 1}g');
+            await t.dragFrom(platz(5), ohr() - platz(5));
+            final f = await t.startGesture(ohr());
+            await _ruhe(t, 9);
+            await f.up();
+            await _ruhe(t, 7);
+            await _bild(t, '${id}_${n + 1}h');
+            for (var k = 0; k < 120 && spiel.lage == Souffleurlage.pause; k++) {
+              await t.pump(const Duration(milliseconds: 50));
+            }
+          }
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_zz');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;

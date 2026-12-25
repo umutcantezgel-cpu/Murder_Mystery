@@ -50,6 +50,7 @@ class HandgriffRahmen extends StatefulWidget {
     this.onTipp,
     this.fertig,
     this.meldung,
+    this.meldungUnten,
     this.auflage,
     this.onTaste,
     this.onBlaettern,
@@ -77,6 +78,10 @@ class HandgriffRahmen extends StatefulWidget {
 
   /// Kurzer Satz über den Werkzeugen (Tipp, Bemerkung).
   final String? meldung;
+
+  /// Steht die Meldung unten in der Zeile neben dem Tipp statt darüber? Dann so breit wie dieser Teil des Bildschirms, von links.
+  /// Für breite Bilder ohne Werkzeuge, in denen sie sonst etwas verdeckt.
+  final double? meldungUnten;
 
   /// Karte über allem (Fund, Ende). Solange sie steht, ruht die Leiste.
   final Widget? auflage;
@@ -179,8 +184,41 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
             child: Text(widget.titel, maxLines: 1, style: schrift.ueberschrift.copyWith(shadows: schatten)),
           ),
           const SizedBox(height: MMass.s4),
-          _Auftrag(widget.auftrag, stil: schrift.leise.copyWith(color: f.papier, shadows: schatten)),
+          _Auftrag(
+            widget.auftrag,
+            stil: schrift.leise.copyWith(color: f.papier, shadows: schatten),
+          ),
         ],
+      ),
+    );
+    final sagt = IgnorePointer(
+      child: AnimatedSwitcher(
+        layoutBuilder: mBlendstapel,
+        duration: MBewegung.schnell(context),
+        child: widget.meldung == null
+            ? const SizedBox(height: 30)
+            : Padding(
+                key: ValueKey(widget.meldung),
+                padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(color: Color(0xA607060A), borderRadius: BorderRadius.all(Radius.circular(12))),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: 5),
+                      child: Semantics(
+                        container: true,
+                        liveRegion: true,
+                        child: Text(
+                          widget.meldung!,
+                          textAlign: TextAlign.center,
+                          style: schrift.text.copyWith(shadows: schatten),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
       ),
     );
     return Actions(
@@ -238,32 +276,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                     ),
                     const Spacer(),
                     // Was unter der Meldung liegt, bleibt greifbar.
-                    IgnorePointer(
-                      child: AnimatedSwitcher(
-                        layoutBuilder: mBlendstapel,
-                        duration: MBewegung.schnell(context),
-                        child: widget.meldung == null
-                            ? const SizedBox(height: 30)
-                            : Padding(
-                                key: ValueKey(widget.meldung),
-                                padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
-                                  child: DecoratedBox(
-                                    decoration: const BoxDecoration(color: Color(0xA607060A), borderRadius: BorderRadius.all(Radius.circular(12))),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: 5),
-                                      child: Semantics(
-                                        container: true,
-                                        liveRegion: true,
-                                        child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                      ),
-                    ),
+                    if (widget.meldungUnten == null) sagt,
                     const SizedBox(height: MMass.s8),
                     ?widget.leiste,
                     Padding(
@@ -271,13 +284,24 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                       child: Row(
                         children: [
                           Expanded(
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(children: [for (final w in widget.werkzeuge) _Werkzeug(w)]),
-                            ),
+                            child: widget.meldungUnten == null
+                                ? SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(children: [for (final w in widget.werkzeuge) _Werkzeug(w)]),
+                                  )
+                                : Align(
+                                    alignment: Alignment.bottomLeft,
+                                    child: SizedBox(
+                                      width: MediaQuery.sizeOf(context).width * widget.meldungUnten!,
+                                      child: Center(heightFactor: 1, child: sagt),
+                                    ),
+                                  ),
                           ),
                           if (widget.onTipp != null)
-                            _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe), key: const Key('handgriff-tipp')),
+                            _Werkzeug(
+                              HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe),
+                              key: const Key('handgriff-tipp'),
+                            ),
                           if (widget.fertig case final f?)
                             Padding(
                               padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
@@ -358,7 +382,19 @@ class _Werkzeug extends StatelessWidget {
 
 /// Eine Karte über der Szene: ein Bild im Lichtkegel, Überschrift, Text, Knopf.
 class HandgriffAuflage extends StatefulWidget {
-  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.wer, this.bild, this.bildHoehe = 220, this.zettel = const [], this.lieber, this.onLieber});
+  const HandgriffAuflage({
+    super.key,
+    required this.titel,
+    required this.knopf,
+    required this.onKnopf,
+    this.text = '',
+    this.wer,
+    this.bild,
+    this.bildHoehe = 220,
+    this.zettel = const [],
+    this.lieber,
+    this.onLieber,
+  });
 
   final String titel, text, knopf;
 
@@ -440,10 +476,7 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
     return CallbackShortcuts(
       bindings: {
         // Bei zwei Knöpfen gilt der gewählte.
-        if (widget.onLieber case final l?)
-          const SingleActivator(LogicalKeyboardKey.escape): l
-        else
-          for (final t in handgriffDruck) SingleActivator(t): _zu,
+        if (widget.onLieber case final l?) const SingleActivator(LogicalKeyboardKey.escape): l else for (final t in handgriffDruck) SingleActivator(t): _zu,
       },
       child: Actions(
         actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => (widget.onLieber ?? _zu)())},
@@ -534,7 +567,10 @@ class _FundMaler extends CustomPainter {
       m,
       r,
       Paint()
-        ..shader = const RadialGradient(colors: [Color(0xFF8A7355), Color(0xFF4A3B2C), Color(0x00201812)], stops: [0, 0.55, 1]).createShader(Rect.fromCircle(center: m, radius: r)),
+        ..shader = const RadialGradient(
+          colors: [Color(0xFF8A7355), Color(0xFF4A3B2C), Color(0x00201812)],
+          stops: [0, 0.55, 1],
+        ).createShader(Rect.fromCircle(center: m, radius: r)),
     );
     final s = fundstuecke[was] ?? fundstuecke['knopf']!;
     final k = math.min(size.width * 0.8 / s.breite, size.height * 0.74 / s.hoehe);
@@ -561,18 +597,18 @@ class _Auftrag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          final probe = TextPainter(textDirection: Directionality.of(context), textScaler: MediaQuery.textScalerOf(context));
-          TextStyle klein(double groesse) => groesse == 1 ? stil : stil.copyWith(fontSize: (stil.fontSize ?? 16) * groesse, height: 1.18);
-          final stufe = _stufen.firstWhere((x) {
-            probe
-              ..text = TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(klein(x.groesse)))
-              ..maxLines = x.zeilen
-              ..layout(maxWidth: box.maxWidth);
-            return !probe.didExceedMaxLines;
-          }, orElse: () => _stufen.last);
-          probe.dispose();
-          return Text(text, maxLines: stufe.zeilen, overflow: TextOverflow.ellipsis, style: klein(stufe.groesse));
-        },
-      );
+    builder: (context, box) {
+      final probe = TextPainter(textDirection: Directionality.of(context), textScaler: MediaQuery.textScalerOf(context));
+      TextStyle klein(double groesse) => groesse == 1 ? stil : stil.copyWith(fontSize: (stil.fontSize ?? 16) * groesse, height: 1.18);
+      final stufe = _stufen.firstWhere((x) {
+        probe
+          ..text = TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(klein(x.groesse)))
+          ..maxLines = x.zeilen
+          ..layout(maxWidth: box.maxWidth);
+        return !probe.didExceedMaxLines;
+      }, orElse: () => _stufen.last);
+      probe.dispose();
+      return Text(text, maxLines: stufe.zeilen, overflow: TextOverflow.ellipsis, style: klein(stufe.groesse));
+    },
+  );
 }

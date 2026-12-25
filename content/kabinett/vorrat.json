@@ -966,6 +966,18 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "souffleur": {
+   "name": [
+    "Souffleurkasten",
+    "Prompter’s box"
+   ],
+   "text": [
+    "Flüstern, wenn jemand hängt. Schweigen, wenn es nur eine Pause ist.",
+    "Whisper when somebody dries. Keep quiet when it is only a pause."
+   ],
+   "was": "maske",
+   "farbe": "3E6A50"
+  },
   "comic": {
    "name": [
     "Comicseite",

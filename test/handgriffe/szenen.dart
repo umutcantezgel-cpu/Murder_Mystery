@@ -754,6 +754,21 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const souffleurSzene = <String, Object?>{
+  'handgriff': 'souffleur',
+  'id': 'souffleur',
+  'titel': 'Der leise König',
+  'auftrag': 'Flüstere, was fehlt.',
+  'karten': [
+    {'id': 'fenster', 'geste': 'fenster', 'text': 'Macht die Fenster auf.', 'tut': 'Zwei Flügel gehen auf.'},
+    {'id': 'furcht', 'geste': 'drohen', 'text': 'Man soll mich fürchten.', 'tut': 'Eine Faust.', 'falsch': 'Zu laut für hier.'},
+    {'id': 'krone', 'geste': 'krone', 'text': 'Wer kennt mich ohne Krone?', 'tut': 'Die Krone kommt ab.', 'pause': true},
+    {'id': 'platz', 'geste': 'platz', 'text': 'Dann setz dich zu mir.', 'tut': 'Da ist noch Platz.'},
+  ],
+  'psst': 'Pst.',
+  'falsch': ['Das kommt später.'],
+};
+
 const comicSzene = <String, Object?>{
   'handgriff': 'comic',
   'id': 'comic',
