@@ -121,6 +121,10 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/blue_palm_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/buero/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/buero_besuch/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/bunterabend/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
