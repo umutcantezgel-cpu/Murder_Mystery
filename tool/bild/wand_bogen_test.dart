@@ -22,6 +22,7 @@ import 'package:mordakte/handgriffe/bild/blitz.dart';
 import 'package:mordakte/handgriffe/bild/comic.dart';
 import 'package:mordakte/handgriffe/bild/dienst.dart';
 import 'package:mordakte/handgriffe/bild/drahtschatten.dart';
+import 'package:mordakte/handgriffe/bild/kuerzen.dart';
 import 'package:mordakte/handgriffe/bild/magnettafel.dart';
 import 'package:mordakte/handgriffe/bild/protokoll.dart';
 import 'package:mordakte/handgriffe/bild/diktat.dart';
@@ -58,6 +59,8 @@ import 'package:mordakte/handgriffe/dienst_spiel.dart';
 import 'package:mordakte/handgriffe/diktat.dart';
 import 'package:mordakte/handgriffe/drahtschatten.dart';
 import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
+import 'package:mordakte/handgriffe/kuerzen.dart';
+import 'package:mordakte/handgriffe/kuerzen_spiel.dart';
 import 'package:mordakte/handgriffe/magnettafel.dart';
 import 'package:mordakte/handgriffe/magnettafel_spiel.dart';
 import 'package:mordakte/handgriffe/protokoll.dart';
@@ -766,6 +769,57 @@ void main() {
         await f.up();
         await _ruhe(t, 45);
         await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'kuerzen') {
+        final zustand = t.state(find.byType(Kuerzen)) as dynamic, spiel = zustand.spiel as KuerzenSpiel, plan = zustand.plan as Kuerzplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.zettel(spiel.stapel.indexOf(spiel.saetze.length - 1)).$1.center * u);
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_01');
+        for (var n = 0; n < spiel.saetze.length; n++) {
+          await t.tapAt(plan.zettel(spiel.stapel.indexOf(n)).$1.center * u);
+          await _ruhe(t, 12);
+          if (n == 0) await _bild(t, '${id}_02');
+          for (final (k, w) in [...spiel.zuviel].indexed) {
+            final r = zustand.wort(w) as Rect, g = await t.startGesture(r.centerLeft * u);
+            await g.moveTo(r.center * u);
+            await t.pump(const Duration(milliseconds: 50));
+            if (n == 0 && k == 4) {
+              await _ruhe(t, 3);
+              await _bild(t, '${id}_03');
+            }
+            await g.moveTo(r.centerRight * u);
+            await g.up();
+            await t.pump(const Duration(milliseconds: 50));
+            if (n == 1 && k == 2) {
+              await t.tapAt((zustand.wort([for (final (x, w) in spiel.saetze[n].worte.indexed) if (w.kurz != null) x][3]) as Rect).center * u);
+              await _ruhe(t, 4);
+              await _bild(t, '${id}_04');
+              await _ruhe(t, 12);
+            }
+          }
+          await _ruhe(t, 18);
+          if (n < 2) await _bild(t, '${id}_1$n');
+          for (var k = 0; k < 90 && spiel.phase == Kuerzphase.sagt; k++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 14);
+          if (n == 3) await _bild(t, '${id}_22');
+          if (spiel.phase == Kuerzphase.weg) {
+            await _bild(t, '${id}_20');
+            for (var k = 0; k < 3; k++) {
+              await t.tapAt((plan.apparat - const Offset(0, 6)) * u);
+              await _ruhe(t, 3);
+            }
+            await _bild(t, '${id}_21');
+          }
+        }
+        await _ruhe(t, 45);
+        await _bild(t, '${id}_30');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;

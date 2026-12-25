@@ -16125,4 +16125,36 @@ class LDe extends L {
   @override
   String get handgriff_drahtschatten_tipp_zeile =>
       'Eine Zeile rückt an ihren Platz.';
+
+  @override
+  String get handgriff_kuerzen_auftrag => 'Such den nächsten Satz aus.';
+
+  @override
+  String get handgriff_kuerzen_streich =>
+      'Streich alles durch, was keiner braucht.';
+
+  @override
+  String get handgriff_kuerzen_klopf =>
+      'Die Leitung ist weg. Klopf auf die Gabel.';
+
+  @override
+  String get handgriff_kuerzen_hilfe => 'Welcher Zettel kommt zuerst?';
+
+  @override
+  String get handgriff_kuerzen_zulang =>
+      'Das ist zu lang. Streich, was keiner braucht.';
+
+  @override
+  String get handgriff_kuerzen_frueh => 'Der kommt noch nicht dran.';
+
+  @override
+  String get handgriff_kuerzen_fehlt => 'Ohne das Wort versteht es keiner.';
+
+  @override
+  String get handgriff_kuerzen_tipp_zettel =>
+      'Dieser Zettel ist als Nächstes dran.';
+
+  @override
+  String get handgriff_kuerzen_tipp_streich =>
+      'Ein paar Wörter sind schon weg.';
 }

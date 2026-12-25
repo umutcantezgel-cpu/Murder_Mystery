@@ -16077,4 +16077,33 @@ class LEn extends L {
   @override
   String get handgriff_drahtschatten_tipp_zeile =>
       'One line moves to where it belongs.';
+
+  @override
+  String get handgriff_kuerzen_auftrag => 'Pick the next sentence.';
+
+  @override
+  String get handgriff_kuerzen_streich => 'Cross out everything nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_klopf => 'The line is dead. Tap the cradle.';
+
+  @override
+  String get handgriff_kuerzen_hilfe => 'Which note comes first?';
+
+  @override
+  String get handgriff_kuerzen_zulang =>
+      'That is too long. Cross out what nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_frueh => 'It isn’t time for that one yet.';
+
+  @override
+  String get handgriff_kuerzen_fehlt =>
+      'Nobody understands it without that word.';
+
+  @override
+  String get handgriff_kuerzen_tipp_zettel => 'This note comes next.';
+
+  @override
+  String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
 }

@@ -1444,23 +1444,80 @@
   },
   {
    "id": "r_meldung",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der Abend, der Reihe nach",
-   "text": [
-    "Dein Chef will es kurz. Bring es in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Getauscht wurde vor dem Rotlicht. Danach kam keiner mehr ins Autorenzimmer."
    ],
    "geloest": [],
-   "teile": [
-    "Du drückst den Theaterdolch an, er klickt",
-    "Jemand legt den echten Brieföffner an seine Stelle",
-    "Das Rotlicht geht an, die Türen sind zu",
-    "Es wird dunkel, acht Schritte, ein Schrei",
-    "Es wird hell, und alle bewundern Quast",
-    "Seine Hand rutscht von der Lehne"
-   ]
+   "szene": {
+    "titel": "Der Abend, der Reihe nach",
+    "auftrag": "Dein Chef will es kurz. Welcher Satz kommt als Nächstes?",
+    "handgriff": "kuerzen",
+    "wer": "chef",
+    "aussehen": {
+     "coat": "#6d4a3a",
+     "skin": "#dfb08e",
+     "hair": "#8d857a",
+     "build": "broad",
+     "gender": "m",
+     "clothing": "Hausjacke mit Kordel",
+     "feature": "Brille, Schnurrbart"
+    },
+    "anfang": "Sechs Zettel aus deinem Notizbuch. Was ist zuerst geschehen?",
+    "zulang": "Kürzer, Lenz! Das ist ein Ferngespräch!",
+    "fehlt": [
+     "Wie bitte? Da fehlt jetzt etwas.",
+     "Halt. Jetzt verstehe ich gar nichts mehr.",
+     "Das Wort hätte ich gern behalten."
+    ],
+    "weg": "Dein Chef holt Luft. Dann knackt es, und in der Leitung ist niemand mehr. Das Eis zieht an den Drähten.",
+    "wieder": "Lenz? Na endlich. Also waren alle Türen zu. Weiter.",
+    "saetze": [
+     {
+      "id": "dolch",
+      "lang": "Also, ich drücke so ganz nebenbei den Theaterdolch an, und er klickt sogar richtig nett.",
+      "kurz": "Ich drücke den Theaterdolch an, er klickt.",
+      "gut": "Er klickt. Gut. Weiter."
+     },
+     {
+      "id": "tausch",
+      "lang": "Jemand, weiß der Himmel wer, legt ganz heimlich den echten Brieföffner an seine Stelle, sehr ordentlich übrigens.",
+      "kurz": "Jemand legt den echten Brieföffner an seine Stelle.",
+      "gut": "Jemand. Das grenzt es ja wunderbar ein.",
+      "frueh": "An wessen Stelle? Von vorn, bitte."
+     },
+     {
+      "id": "rotlicht",
+      "lang": "Das hübsche Rotlicht geht pünktlich wie immer an, und die Türen sind natürlich auch alle zu.",
+      "kurz": "Das Rotlicht geht an, die Türen sind zu.",
+      "frueh": "Moment. Und wann hat jemand den Dolch vertauscht?"
+     },
+     {
+      "id": "dunkel",
+      "lang": "Es wird plötzlich ganz furchtbar dunkel, dann kommen acht Schritte und, du lieber Himmel, ein Schrei.",
+      "kurz": "Es wird dunkel, acht Schritte, ein Schrei.",
+      "gut": "Acht! Endlich eine Zahl.",
+      "frueh": "Dunkel? Da war doch noch nicht einmal das Rotlicht an."
+     },
+     {
+      "id": "hell",
+      "lang": "Es wird endlich wieder hell, und alle bewundern minutenlang unseren Quast, weil er so herrlich still sitzt.",
+      "kurz": "Es wird hell, und alle bewundern Quast.",
+      "gut": "Ich auch, Lenz. Ich habe sogar geklatscht.",
+      "frueh": "Hell? Es war doch noch gar nicht dunkel."
+     },
+     {
+      "id": "hand",
+      "lang": "Seine Hand, Chef, rutscht dann ganz langsam und ohne jede Eile von der Lehne.",
+      "kurz": "Seine Hand rutscht von der Lehne.",
+      "gut": "Danach habe ich den Ton leiser gedreht. Ich weiß auch nicht, warum.",
+      "frueh": "Halt. Da haben doch erst noch alle geklatscht."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

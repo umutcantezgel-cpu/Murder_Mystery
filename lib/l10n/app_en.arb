@@ -5032,5 +5032,14 @@
   "handgriff_drahtschatten_ordnen": "Drag the lines into the right order, then stamp the sheet.",
   "handgriff_drahtschatten_frueh": "This line is too far up.",
   "handgriff_drahtschatten_tipp_dreh": "The wire turns a little by itself.",
-  "handgriff_drahtschatten_tipp_zeile": "One line moves to where it belongs."
+  "handgriff_drahtschatten_tipp_zeile": "One line moves to where it belongs.",
+  "handgriff_kuerzen_auftrag": "Pick the next sentence.",
+  "handgriff_kuerzen_streich": "Cross out everything nobody needs.",
+  "handgriff_kuerzen_klopf": "The line is dead. Tap the cradle.",
+  "handgriff_kuerzen_hilfe": "Which note comes first?",
+  "handgriff_kuerzen_zulang": "That is too long. Cross out what nobody needs.",
+  "handgriff_kuerzen_frueh": "It isn’t time for that one yet.",
+  "handgriff_kuerzen_fehlt": "Nobody understands it without that word.",
+  "handgriff_kuerzen_tipp_zettel": "This note comes next.",
+  "handgriff_kuerzen_tipp_streich": "A few words are gone already."
 }

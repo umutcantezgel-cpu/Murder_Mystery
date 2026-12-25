@@ -90,6 +90,7 @@ FAECHER = {
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
     'dunkelgang': (['Im Dunkeln', 'In the dark'], ['Links, rechts, und dann geht das Licht aus.', 'Left, right, and then the lights go out.'], 'handabdruck', '2F3450'),
+    'kuerzen': (['Ferngespräch', 'Long distance'], ['Alles durchstreichen, was am anderen Ende keiner hören will.', 'Cross out everything the other end doesn’t want to hear.'], 'telefon', '4F6B5A'),
     'drahtschatten': (['Drahtschatten', 'Wire shadows'], ['Ein Knäuel aus Draht vor der Lampe drehen, bis sein Schatten ein Bild wird.', 'Turn a tangle of wire in front of the lamp until its shadow makes a picture.'], 'draht', 'A8763A'),
     'magnettafel': (['Magnettafel', 'Magnetic board'], ['Spuren lesen, Zettel aufhängen und festhalten, wenn jemand gegen die Wand tanzt.', 'Read the traces, hang the notes, and hold on when somebody dances into the wall.'], 'aushang', '5C6E9A'),
     'protokoll': (['Schreibmaschine', 'Typewriter'], ['Links und rechts im Wechsel tippen, auf die Klingel hören und den letzten Punkt nicht zu zart setzen.', 'Type left and right in turn, listen for the bell, and don’t be too gentle with the last full stop.'], 'schreibmaschine', '7FA393'),

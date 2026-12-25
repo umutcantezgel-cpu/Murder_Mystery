@@ -877,26 +877,87 @@ Vera und Poldi haben ein Geheimnis. Er hat ihr vor Jahren sein Wort gegeben und 
 
 // ---------------------------------------------------------------- Meldung
 
-@raetsel r_meldung art=reihe
+@raetsel r_meldung art=handgriff
 # Der Abend, der Reihe nach
 = The evening, in order
-Dein Chef will es kurz. Bring es in die richtige Reihenfolge.
-= Your boss wants it short. Put it in the right order.
-+teile
-Du drückst den Theaterdolch an, er klickt
-= You press the stage dagger, it clicks
-Jemand legt den echten Brieföffner an seine Stelle
-= Somebody puts the real letter opener in its place
-Das Rotlicht geht an, die Türen sind zu
-= The red light goes on, the doors are shut
-Es wird dunkel, acht Schritte, ein Schrei
-= It goes dark, eight footsteps, a scream
-Es wird hell, und alle bewundern Quast
-= It gets light, and everybody admires Quast
-Seine Hand rutscht von der Lehne
-= His hand slips off the armrest
+Dein Chef will es kurz. Welcher Satz kommt als Nächstes?
+= Your boss wants it short. Which sentence comes next?
 ? Getauscht wurde vor dem Rotlicht. Danach kam keiner mehr ins Autorenzimmer.
 = The swap was made before the red light. After that nobody could get to the writer's room.
+$ handgriff: "kuerzen"
+$ wer: "chef"
+$ aussehen: {"coat": "#6d4a3a", "skin": "#dfb08e", "hair": "#8d857a", "build": "broad", "gender": "m", "clothing": "Hausjacke mit Kordel", "feature": "Brille, Schnurrbart"}
++anfang
+Sechs Zettel aus deinem Notizbuch. Was ist zuerst geschehen?
+= Six pages from your notebook. What happened first?
++zulang
+Kürzer, Lenz! Das ist ein Ferngespräch!
+= Shorter, Lenz! This is long distance!
++fehlt
+Wie bitte? Da fehlt jetzt etwas.
+= Pardon? Something's missing now.
++fehlt
+Halt. Jetzt verstehe ich gar nichts mehr.
+= Stop. Now I don't understand a thing.
++fehlt
+Das Wort hätte ich gern behalten.
+= I would have liked to keep that word.
++weg
+Dein Chef holt Luft. Dann knackt es, und in der Leitung ist niemand mehr. Das Eis zieht an den Drähten.
+= Your boss draws breath. Then there's a crack, and nobody is on the line any more. The ice is pulling at the wires.
++wieder
+Lenz? Na endlich. Also waren alle Türen zu. Weiter.
+= Lenz? At last. So all the doors were shut. Go on.
++satz dolch
+Also, ich drücke so ganz nebenbei den Theaterdolch an, und er klickt sogar richtig nett.
+= Well, I just sort of press the stage dagger, and then it clicks rather nicely.
+Ich drücke den Theaterdolch an, er klickt.
+= I press the stage dagger, it clicks.
+Er klickt. Gut. Weiter.
+= It clicks. Good. Go on.
++satz tausch
+Jemand, weiß der Himmel wer, legt ganz heimlich den echten Brieföffner an seine Stelle, sehr ordentlich übrigens.
+= Somebody, heaven knows who, very secretly puts the real letter opener in its place, quite neatly too.
+Jemand legt den echten Brieföffner an seine Stelle.
+= Somebody puts the real letter opener in its place.
+Jemand. Das grenzt es ja wunderbar ein.
+= Somebody. Well, that narrows it down beautifully.
+! An wessen Stelle? Von vorn, bitte.
+= In whose place? From the beginning, please.
++satz rotlicht
+Das hübsche Rotlicht geht pünktlich wie immer an, und die Türen sind natürlich auch alle zu.
+= The pretty red light goes on, punctual as ever, and of course all these doors are shut as well.
+Das Rotlicht geht an, die Türen sind zu.
+= The red light goes on, doors are shut.
+! Moment. Und wann hat jemand den Dolch vertauscht?
+= Just a moment. And when did somebody swap the dagger?
++satz dunkel
+Es wird plötzlich ganz furchtbar dunkel, dann kommen acht Schritte und, du lieber Himmel, ein Schrei.
+= It goes suddenly and terribly dark, then come eight footsteps and, good heavens, a scream.
+Es wird dunkel, acht Schritte, ein Schrei.
+= It goes dark, eight footsteps, a scream.
+Acht! Endlich eine Zahl.
+= Eight! A number at last.
+! Dunkel? Da war doch noch nicht einmal das Rotlicht an.
+= Dark? The red light wasn't even on yet.
++satz hell
+Es wird endlich wieder hell, und alle bewundern minutenlang unseren Quast, weil er so herrlich still sitzt.
+= It gets properly light again, and everybody admires our Quast for ages, because he sits so wonderfully still.
+Es wird hell, und alle bewundern Quast.
+= It gets light, and everybody admires Quast.
+Ich auch, Lenz. Ich habe sogar geklatscht.
+= So did I, Lenz. I even clapped.
+! Hell? Es war doch noch gar nicht dunkel.
+= Light? It hadn't even gone dark yet.
++satz hand
+Seine Hand, Chef, rutscht dann ganz langsam und ohne jede Eile von der Lehne.
+= His hand, boss, then slips very slowly and without any hurry off the armrest.
+Seine Hand rutscht von der Lehne.
+= His hand slips off the armrest.
+Danach habe ich den Ton leiser gedreht. Ich weiß auch nicht, warum.
+= After that I turned the sound down. I don't know why either.
+! Halt. Da haben doch erst noch alle geklatscht.
+= Stop. Everybody was still clapping first.
 @bericht wenn=raetsel:r_meldung
 # Meldung an die Dienststelle
 = Report to the station
