@@ -27,6 +27,7 @@ Stimmen und Lizenzen stehen in ../HERKUNFT.md.
 import difflib
 import functools
 import hashlib
+import itertools
 import json
 import re
 import subprocess
@@ -180,7 +181,7 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
-        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *((*h.get('zeichen', ()), *({'text': z} for z in h.get('funde', ()))) if h.get('handgriff') == 'bilderschrift' else ()), *({'text': t} for w in ('brenzlig', 'kleiner', 'rutscht', 'knall') for t in h.get(w, ())), *h.get('weg', ()), *h.get('verbraucher', ()), *h.get('uhren', ()), *h.get('rollen', ()), *h.get('bilder', ()), *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()), {'text': h.get('allein')}, *([*h.get('stationen', ()), *({'text': h.get(w)} for w in ('acht', 'fort'))] if h.get('handgriff') == 'dunkelgang' else ()), *([*({'text': x.get(w), 'wer': h.get('wer') if w == 'text' else None} for x in h.get('karten', ()) for w in ('text', 'tut', 'falsch')), {'text': h.get('psst')}] if h.get('handgriff') == 'souffleur' else ()), *([*({'text': x.get(w)} for x in h.get('bilder', ()) for w in ('gut', 'frueh')), {'text': h.get('quietscht')}] if h.get('handgriff') == 'comic' else ()), *([*({'text': x.get(w), 'wer': h.get('wer')} for x in h.get('saetze', ()) for w in ('hoert', 'gut', 'frueh')), *({'text': t, 'wer': h.get('wer')} for t in (h.get('schnell'), h.get('halb'), h.get('offen'), *h.get('falsch', ())))] if h.get('handgriff') == 'diktat' else ()), *([*({'text': x.get(w)} for x in h.get('zeilen', ()) for w in ('text', 'gut', 'frueh', 'nie')), {'text': h.get('klirrt')}] if h.get('handgriff') == 'dienst' else ()), *([*({'text': x.get(w)} for x in h.get('blaetter', ()) for w in ('text', 'gut', 'frueh')), *({'text': f.get('sagt')} for x in h.get('blaetter', ()) for f in x.get('falsch', ())), *h.get('fremde', ()), {'text': h.get('reisst')}, {'text': h.get('gegen')}] if h.get('handgriff') == 'knuell' else ()), *([*({'text': x.get(w)} for x in h.get('gaenge', ()) for w in ('ruf', 'text')), {'text': h.get('suppe')}, {'text': h.get('nochmal')}] if h.get('handgriff') == 'blitz' else ()), *({'text': x.get(w)} for x in (h.get('leute', ()) if h.get('handgriff') == 'kette' else ()) for w in ('wunsch', 'text', 'falsch')), *(({'text': x.get(w)} for k, w in (('runden', 'text'), ('runden', 'gut'), ('karten', 'falsch')) for x in h.get(k, ())) if h.get('handgriff') == 'pantomime' else ()), *([*({'text': x.get(w)} for x in h.get('haufen', ()) for w in ('text', 'fund', 'gut')), *h.get('gaenger', ()), {'text': h.get('gang')}, {'text': h.get('klebt')}] if h.get('handgriff') == 'kasse' else ()), *([*({'text': x.get('falsch')} for x in h.get('dinge', ())), *({'text': h.get(w)} for w in ('danach', 'reisst', 'kampf', 'entgleitet', 'kippt', 'haelt'))] if h.get('handgriff') == 'faust' else ()), *([{'text': h.get('ruf')}, *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') in ('waage', 'bilderreihe', 'hoerfolge', 'streifen', 'pantomime', 'kasse', 'kette', 'blitz', 'souffleur') else ()), *({'text': x.get('vor')} for x in h.get('uhren', ())), {'text': h.get('hastig')}, {'text': h.get('anfang')}, *(x for x in h.get('schritte', ()) if h.get('handgriff') not in ('befragen', 'klopfen', 'sterne', 'blinken')), *({'text': x.get(w)} for x in h.get('schritte', ()) for w in ('gut', 'frueh')), *h.get('rufe', ()), *h.get('tipps', ()), *({'text': t} for t in (h.get('zufrueh') or {}).values()), *({'text': x.get('gut')} for x in h.get('merkmale', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'kurve' else ())), *h.get('zwerge', ()), *({'text': z.get('gut')} for z in h.get('zwerge', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'zwerge' else ())), *h.get('einstellungen', ()), *({'text': e.get('gut')} for e in h.get('einstellungen', ())), *({'text': z} for z in (h.get('schnitt') if isinstance(h.get('schnitt'), list) else ())), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
+        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *((*h.get('zeichen', ()), *({'text': z} for z in h.get('funde', ()))) if h.get('handgriff') == 'bilderschrift' else ()), *({'text': t} for w in ('brenzlig', 'kleiner', 'rutscht', 'knall') for t in h.get(w, ())), *h.get('weg', ()), *h.get('verbraucher', ()), *h.get('uhren', ()), *h.get('rollen', ()), *h.get('bilder', ()), *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()), {'text': h.get('allein')}, *([*h.get('stationen', ()), *({'text': h.get(w)} for w in ('acht', 'fort'))] if h.get('handgriff') == 'dunkelgang' else ()), *([*({'text': x.get(w), 'wer': h.get('wer') if w == 'text' else None} for x in h.get('karten', ()) for w in ('text', 'tut', 'falsch')), {'text': h.get('psst')}] if h.get('handgriff') == 'souffleur' else ()), *([*({'text': x.get(w)} for x in h.get('bilder', ()) for w in ('gut', 'frueh')), {'text': h.get('quietscht')}] if h.get('handgriff') == 'comic' else ()), *([*({'text': x.get(w), 'wer': h.get('wer')} for x in h.get('saetze', ()) for w in ('gut', 'frueh')), *({'text': h.get(w), 'wer': h.get('wer')} for w in ('rand', 'klemmt', 'trocken', 'zart'))] if h.get('handgriff') == 'protokoll' else ()), *([*({'text': x.get(w), 'wer': h.get('wer')} for x in h.get('zettel', ()) for w in ('gut', 'falsch')), *({'text': h.get(w), 'wer': h.get('wer')} for w in ('tanz', 'haengt'))] if h.get('handgriff') == 'magnettafel' else ()), *([*({'text': x.get('text')} for x in h.get('figuren', ())), *({'text': x.get('gut'), 'wer': h.get('wer')} for x in h.get('figuren', ())), *({'text': x.get('frueh'), 'wer': h.get('amt')} for x in h.get('figuren', ())), *({'text': h.get(w), 'wer': h.get('amt')} for w in ('ordnung', 'stimmt'))] if h.get('handgriff') == 'drahtschatten' else ()), *([*({'text': x.get('kurz')} for x in h.get('saetze', ())), *({'text': x.get(w), 'wer': h.get('wer')} for x in h.get('saetze', ()) for w in ('gut', 'frueh')), *({'text': t, 'wer': h.get('wer')} for t in (h.get('zulang'), h.get('wieder'), *h.get('fehlt', ()))), {'text': h.get('weg')}] if h.get('handgriff') == 'kuerzen' else ()), *([*({'text': x.get(w), 'wer': h.get('wer')} for x in h.get('saetze', ()) for w in ('hoert', 'gut', 'frueh')), *({'text': t, 'wer': h.get('wer')} for t in (h.get('schnell'), h.get('halb'), h.get('offen'), *h.get('falsch', ())))] if h.get('handgriff') == 'diktat' else ()), *([*({'text': x.get(w)} for x in h.get('zeilen', ()) for w in ('text', 'gut', 'frueh', 'nie')), {'text': h.get('klirrt')}] if h.get('handgriff') == 'dienst' else ()), *([*({'text': x.get(w)} for x in h.get('blaetter', ()) for w in ('text', 'gut', 'frueh')), *({'text': f.get('sagt')} for x in h.get('blaetter', ()) for f in x.get('falsch', ())), *h.get('fremde', ()), {'text': h.get('reisst')}, {'text': h.get('gegen')}] if h.get('handgriff') == 'knuell' else ()), *([*({'text': x.get(w)} for x in h.get('gaenge', ()) for w in ('ruf', 'text')), {'text': h.get('suppe')}, {'text': h.get('nochmal')}] if h.get('handgriff') == 'blitz' else ()), *({'text': x.get(w)} for x in (h.get('leute', ()) if h.get('handgriff') == 'kette' else ()) for w in ('wunsch', 'text', 'falsch')), *(({'text': x.get(w)} for k, w in (('runden', 'text'), ('runden', 'gut'), ('karten', 'falsch')) for x in h.get(k, ())) if h.get('handgriff') == 'pantomime' else ()), *([*({'text': x.get(w)} for x in h.get('haufen', ()) for w in ('text', 'fund', 'gut')), *h.get('gaenger', ()), {'text': h.get('gang')}, {'text': h.get('klebt')}] if h.get('handgriff') == 'kasse' else ()), *([*({'text': x.get('falsch')} for x in h.get('dinge', ())), *({'text': h.get(w)} for w in ('danach', 'reisst', 'kampf', 'entgleitet', 'kippt', 'haelt'))] if h.get('handgriff') == 'faust' else ()), *([{'text': h.get('ruf')}, *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') in ('waage', 'bilderreihe', 'hoerfolge', 'streifen', 'pantomime', 'kasse', 'kette', 'blitz', 'souffleur') else ()), *({'text': x.get('vor')} for x in h.get('uhren', ())), {'text': h.get('hastig')}, {'text': h.get('anfang')}, *(x for x in h.get('schritte', ()) if h.get('handgriff') not in ('befragen', 'klopfen', 'sterne', 'blinken')), *({'text': x.get(w)} for x in h.get('schritte', ()) for w in ('gut', 'frueh')), *h.get('rufe', ()), *h.get('tipps', ()), *({'text': t} for t in (h.get('zufrueh') or {}).values()), *({'text': x.get('gut')} for x in h.get('merkmale', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'kurve' else ())), *h.get('zwerge', ()), *({'text': z.get('gut')} for z in h.get('zwerge', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'zwerge' else ())), *h.get('einstellungen', ()), *({'text': e.get('gut')} for e in h.get('einstellungen', ())), *({'text': z} for z in (h.get('schnitt') if isinstance(h.get('schnitt'), list) else ())), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
                   *({'text': x.get(w)} for x in h.get('leitungen', ()) for w in ('ruf', 'gut')), *({'text': x.get('falsch')} for x in h.get('anschluesse', ()))]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
@@ -500,19 +501,30 @@ def peilwagen(repo, arbeit, band='peilwagen'):
     print(band, len(z), 'Zeilen,', sum(len(t.split()) for _, t, *_ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
-PHILOMENA = ['fantine', -1.5]
+# Das Theater Nadelöhr. Wer an einem Abend zusammen verdächtigt wird, klingt nie wie ein anderer.
+ENSEMBLE = {
+    'philomena': ['fantine', -1.5], 'lambert': ['charles', -1.5],
+    'pankraz': ['michael', -3], 'hyazinth': ['charles', 1], 'zinnober': ['george', -3], 'halbton': ['paul', -2], 'purzel': ['paul', 2.5],
+    'melusine': ['azelma', 0], 'ludmilla': ['jane', 0], 'mirabelle': ['eve', 1], 'kassandra': ['vera', 0], 'adelgunde': ['mary', -2],
+}
 
 
 def buntzeilen(repo):
     """Der bunte Abend (content/bunterabend): Philomena sagt die Nummern an, kommentiert die Tafel und liest die Fragen vor.
+    „Hinter dem Vorhang“ reden auch alle anderen aus dem Theater, jede Person als eigene Rolle.
     Wo ein Name eingesetzt wird (`{wer}`), bleibt sie stumm."""
     v = json.loads((repo / 'content/bunterabend/vorrat.json').read_text())
     alle = [t for teil in ('ansagen', 'tafel') for liste in v[teil].values() for t in liste] + v['fragen']
-    return [('philomena', t[KURZ], PHILOMENA) for t in alle if '{wer}' not in t[KURZ]]
+    folgen = json.loads((repo / 'content/bunterabend/staffel.json').read_text())['folgen']
+    hinten = [z for f in folgen for z in [*(('philomena', t) for t in f['vorspiel']), *((x['wer'], x['sagt']) for x in f['leute']), *((x['wer'], x['text']) for x in f['loesung'])]]
+    # Kassandra sitzt auch an der Abendkasse (lib/kasse). Ihre Sprüche dort stehen bei den Texten der Oberfläche.
+    kasse = [('kassandra', {KURZ: t}) for k, t in json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text()).items() if k.startswith('kasse_spruch_')]
+    # Dieselbe Person sagt denselben Satz nur einmal.
+    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten, *kasse]}.values())
 
 
 def bunterabend(repo, arbeit):
-    """Was Philomena Samt vor dem Vorhang sagt."""
+    """Was Philomena Samt vor dem Vorhang sagt und die anderen dahinter."""
     z = buntzeilen(repo)
     alle = {'kapitel/bunterabend': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
     arbeit.mkdir(parents=True, exist_ok=True)
@@ -537,6 +549,224 @@ def unruh(repo, arbeit):
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print('unruh', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
+def buerostimme(wer):
+    """Wer ins Büro kommt, klingt wie zuletzt in der langen Geschichte, nur nie durchs Telefon."""
+    k = BESETZUNG['kapitel']
+    folge = [k['buero'], k['*'], *(k.get(f'geschichte_{n:02}', {}) for n in range(24, 0, -1))]
+    return next(([x for x in liste[wer] if x not in ('telefon', 'atem')] for liste in folge if wer in liste), None)
+
+
+def buerozeilen(repo):
+    """„Dein Büro“ (content/buero/besuche.json), je Band (wer oder '', Text, Rolle, Rollen der Anführungen): `buero`, was die Hausleute zwischendurch
+    sagen und sich wünschen, und `buero_besuch`, wer klopft. Die eigenen Antworten liest man selbst."""
+    b, n = json.loads((repo / 'content/buero/besuche.json').read_text()), 1 if KURZ == 'de' else 2
+
+    def zeilen(kennung, saetze):
+        for z in saetze or ():
+            if z[0] == 'du':
+                continue
+            reden = []
+            if not z[0]:
+                reden = [next((buerostimme(q['wer']) for q in KAPITELZITATE.get(kennung, ()) if q['de'] in rede), None) for rede in ZITAT.findall(z[1])]
+            yield z[0] or '', z[n], buerostimme(z[0]) if z[0] else [STIMME, 0], reden if any(reden) and len(reden) == len(ZITAT.findall(z[n])) else []
+
+    alltag = [z for p in b['leute'].values() for a in p.get('alltag', ()) for z in zeilen('buero', a['saetze'])]
+    wunsch = [(w['wer'], w[x][n - 1], buerostimme(w['wer']), []) for w in b['wuensche'] for x in ('bitte', 'dank')]
+    besuch = [z for v in b['besuche'] for liste in (v['saetze'], *(a['saetze'] for a in v['antworten'])) for z in zeilen('buero_besuch', liste)]
+    return {'buero': alltag + wunsch, 'buero_besuch': besuch}
+
+
+def buero(repo, arbeit):
+    """Alles, was in deinem Büro gesagt wird."""
+    bandtexte(arbeit, buerozeilen(repo))
+
+
+def stadtzeilen(repo):
+    """Die freie Altstadt und die Beschattungen, je Band (wer oder '', Text, Rolle, Rollen der Anführungen). Dieselben Leute
+    klingen in beiden gleich (Besetzung `altstadt`). Zeilen, in die das Spiel erst etwas einsetzt (`{wo}`), und Geständnisse der
+    kleinen Fälle, die jede Person treffen können, bleiben Text."""
+    ordner = '' if KURZ == 'de' else 'en/'
+    stadt, auftraege = (json.loads((repo / f'content/{w}/{ordner}{d}.json').read_text()) for w, d in (('altstadt', 'stadt'), ('beschattung', 'auftraege')))
+    rolle = BESETZUNG['kapitel']['altstadt']
+    knoepfe = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+
+    def geh(x, leute, klient=(), fragt=None):
+        if isinstance(x, list) and len(x) in (2, 3) and all(isinstance(t, str) or t is None for t in x) and x[0] in leute and x[1] not in leute:
+            for wer in klient if x[0] == 'klient' else [x[0]]:
+                if '{' not in x[1]:
+                    reden = [] if wer else [next((rolle[q['wer']] if isinstance(q['wer'], str) else q['wer'] for q in KAPITELZITATE['altstadt'] if q[KURZ] in rede), None) for rede in ZITAT.findall(x[1])]
+                    yield wer, x[1], rolle[wer] if wer else [STIMME, 0], reden if any(reden) else []
+        elif isinstance(x, dict):
+            klient, fragt = x.get('klient', klient), x.get('wer', fragt)
+            for k, v in x.items():
+                if k == 'frage' and isinstance(v, str) and 'antworten' in x and 'art' in x:
+                    n = len(ZITAT.findall(v))
+                    yield '', v, [STIMME, 0], [rolle.get(fragt)] * n if n and fragt in rolle else []
+                elif k == 'orte' and isinstance(v, dict) and 'art' in x:
+                    yield from (('', t, [STIMME, 0], []) for t in v.values() if isinstance(t, str))
+                elif k == 'sagt' and isinstance(v, str) and x.get('_wer') in rolle:
+                    yield x['_wer'], v, rolle[x['_wer']], []
+                else:
+                    yield from geh(v, leute, klient, fragt)
+        elif isinstance(x, list):
+            for v in x:
+                yield from geh(v, leute, klient, fragt)
+
+    def murmeln(x, wer=None):
+        """Wer unterwegs etwas vor sich hin sagt, steht erst eine Ebene höher."""
+        if isinstance(x, dict):
+            wer = x['id'] if 'look' in x else wer
+            if 'sagt' in x:
+                x['_wer'] = wer
+            for v in x.values():
+                murmeln(v, wer)
+        elif isinstance(x, list):
+            for v in x:
+                murmeln(v, wer)
+
+    murmeln(auftraege)
+    zeugen = [(wer, t, rolle[wer], []) for wer, b in stadt['steckbriefe'].items() for art in ('zeuge', 'nein', 'ja') for t in b[art] if '{' not in t]
+    falsch = [(wer, t, rolle[wer], []) for f in stadt['fundsachen'] for wer, t in f.get('falsch', {}).items()]
+    # Was man sich ansieht, liest der Erzähler. Wer nur vorbeigeht, hat eine von vier Stimmen.
+    gesehen = [('', t if isinstance(t, str) else t['text'], [STIMME, 0], []) for k in ('dinge', 'tiere') for x in stadt[k] for t in x['texte']]
+    gesehen += [('', t, [STIMME, 0], []) for t in (*(f['text'] for f in stadt['fundsachen']), *(k['satz'] for k in stadt['kalender']), *(knoepfe[f'altstadt_{k}'] for k in ('willkommen', 'es_daemmert', 'es_wird_nacht')))]
+    vorbei = [(wer, t, rolle[wer], []) for t in stadt['passanten'] for wer in rolle if wer.startswith('passant_')]
+    menschen = {'', 'klient', *(p['id'] for p in stadt['leute'])}
+    return {
+        'altstadt': [*geh([stadt[k] for k in ('leute', 'fundsachen', 'gefallen', 'vorfaelle')], menschen), *zeugen, *falsch, *gesehen, *vorbei],
+        'beschattung': list(geh(auftraege['auftraege'], {'', *(p['id'] for a in auftraege['auftraege'] for p in a['leute'])})),
+    }
+
+
+def stadt(repo, arbeit):
+    """Alles, was in der freien Altstadt und bei den Beschattungen gesagt wird."""
+    bandtexte(arbeit, stadtzeilen(repo))
+
+
+def einsatzzeilen(repo):
+    """Die Nachteinsätze liest der Erzähler: den Auftrag, was man findet, was daraus wird und wie es ausgeht."""
+    ordner = '' if KURZ == 'de' else 'en/'
+    alle = []
+    for f in sorted((repo / 'content/einsaetze').glob('*.json')):
+        if f.name == 'index.json':
+            continue
+        for e in json.loads((repo / f'content/einsaetze/{ordner}{f.name}').read_text())['einsaetze']:
+            alle += e['auftrag'] if isinstance(e['auftrag'], list) else [e['auftrag']]
+            alle += [s['text'] for s in e.get('verschlossen', {}).values() if s.get('text')]
+            for a in e['aufgaben']:
+                alle += [a['text'], *(o['folge'] for o in a.get('wahl', {}).get('optionen', []))]
+            alle += [x['text'] for x in e.get('funde', [])]
+            for ende in ('gut', 'gesehen'):
+                alle += e['ende'][ende] if isinstance(e['ende'][ende], list) else [e['ende'][ende]]
+    alle.append(json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())['einsatz_gewarnt'])
+    return {'einsaetze': [('', t, [STIMME, 0], []) for t in alle]}
+
+
+def romanzeilen(repo):
+    """Der Fortsetzungsroman in jeder Fassung, die er haben kann. Die Leser lesen ihre Briefe selbst vor, die Autorin sagt, was
+    sie davon hält. Vor einer Lücke hört der Erzähler auf (Text bis zur Lücke mit `…`), bis ein Wort eingesetzt ist."""
+    r, rolle = json.loads((repo / 'content/zeitung/roman.json').read_text()), BESETZUNG['kapitel']['zeitung']
+    stelle, loch = re.compile(r'\{(\w+)(?:\.(\d))?\}'), re.compile(r'\[(\w+)\]')
+    formen = {w: x[KURZ] for w, x in r['worte'].items()}
+
+    def fassungen(text):
+        namen = sorted({m[0] for m in stelle.findall(text)})
+        for wahl in itertools.product(range(3), repeat=len(namen)):
+            w = dict(zip(namen, wahl))
+
+            def setze(m):
+                f = formen[m[1]][w[m[1]]]
+                wort = f[int(m[2] or 1) - 1]
+                return wort[0].upper() + wort[1:] if re.search(r'(^|[.!?:]\s+)[„“]?$', text[:m.start()]) else wort
+            yield stelle.sub(setze, text)
+
+    erzaehlt, gesagt = [], [('redaktion', r['vorwort'][KURZ])]
+    for t in r['teile']:
+        erzaehlt.append(t['titel'][KURZ])
+        gesagt += [('autorin', x[KURZ]) for x in t.get('notiz', {}).values()]
+        gesagt += [(k, x[KURZ]) for k, x in t.get('brief', {}).items()]
+        for a in t['absaetze']:
+            for x in fassungen(a[KURZ]):
+                if m := loch.search(x):
+                    erzaehlt += [x[:m.start()].rstrip() + ' …', *(x[:m.start()] + f[0] + x[m.end():] for f in formen[m[1]])]
+                else:
+                    erzaehlt.append(x)
+    for art in ('dank', 'vergessen'):
+        gesagt += [(k, x[KURZ]) for k, liste_ in r[art].items() for x in liste_]
+    return {'zeitung_roman': [('', t, [STIMME, 0], []) for t in erzaehlt] + [(k, t, rolle[k], []) for k, t in gesagt]}
+
+
+def krimizeilen(repo, zeige=False):
+    """Die Wochenkrimis aus Kleinwinkel. Der Erzähler liest, und wer etwas sagt, sagt es selbst: Frau Kiebitz, Wachtmeister Sturm,
+    der Bürgermeister und die Verdächtigen (Stimme nach dem Foto). Wer dran ist, steht im deutschen Text hinter der Rede
+    („…“, sagte Frau Kiebitz); die englische Fassung hat dieselben Reden in derselben Reihenfolge."""
+    faelle, fest, alle = json.loads((repo / 'content/zeitung/krimi.json').read_text()), BESETZUNG['kapitel']['krimi'], []
+    de, en = re.compile('„[^“]*“'), re.compile('“[^”]*”')
+    for f in faelle:
+        leute = {'Frau Kiebitz': ('w', fest['kiebitz']), 'Wachtmeister Sturm': ('m', fest['sturm']), 'er Wachtmeister': ('m', fest['sturm']), 'er Bürgermeister': ('m', fest['buergermeister'])}
+        zahl = {'m': 0, 'w': 0}
+        for w in f['wer']:
+            look, name = w['look'], w['de'][0]
+            g = look['gender']
+            stimme, ton = fest[g][zahl[g] % len(fest[g])]
+            zahl[g] += 1
+            grau = look['hair'].lower() in ('#8d8a88', '#cfcac2', '#b9b5ae')
+            rolle = [fest['kind'], 3] if look.get('build') == 'child' else [stimme, ton - (1.5 if grau else 0), *(['alt'] if grau else [])]
+            for k in (name, name.split()[-1]):
+                leute.setdefault(k, (g, rolle))
+        for t in f['teile']:
+            text, reden, zuletzt, ende = t['de'], [], None, 0
+            for m in de.finditer(text):
+                davor, danach = text[:m.start()], text[m.end():m.end() + 60]
+                wer = None
+                if a := re.match(r',?\s*(?:und )?[a-zäöüß]+ (?:nur |dann |leise |laut )?(er|sie|(?:der |die |das )?[A-ZÄÖÜ]\w+(?: [A-ZÄÖÜ]\w+)?)\b', danach):
+                    n, verb = a[1], re.match(r',?\s*(?:und )?([a-zäöüß]+)', danach)[1]
+                    if verb in ('wurde', 'hieß', 'stand') or verb.endswith('en'):
+                        pass
+                    elif n in ('er', 'sie'):
+                        g = 'm' if n == 'er' else 'w'
+                        letzte = max(((davor.rfind(k), k) for k, (h, _) in leute.items() if h == g), default=(-1, None))
+                        # „Der Dirigent nahm einen Kochlöffel“: jemand ohne Namen.
+                        fremd = re.findall(r'(?:Der|Ein) [A-ZÄÖÜ]\w+|(?:Die|Eine) [A-ZÄÖÜ]\w+in\b', re.split(r'(?<=[.!?“]) ', davor.strip())[-1])
+                        ist = leute[letzte[1]][1] if letzte[0] >= 0 else None
+                        wer = fest['fremd'][g] if fremd and not any(k in fremd[-1] for k in leute) else ist or (fest['kiebitz'] if g == 'w' else fest['fremd']['m'])
+                    else:
+                        treffer = [k for k in leute if k in n or n in k]
+                        wer = leute[treffer[0]][1] if treffer else fest['fremd']['w' if n.startswith('die ') or n.endswith('in') else 'm'] if n[:3] in ('der', 'die', 'das') else None
+                elif a := re.search(r'([A-ZÄÖÜ]\w+ [A-ZÄÖÜ]\w+) [a-z]+: $', davor):
+                    wer = leute.get(a[1], (0, None))[1]
+                elif zuletzt and re.fullmatch(r'[^„“:]{0,48}[.,]\s*', text[ende:m.start()]):
+                    wer = zuletzt
+                zuletzt, ende = wer, m.end()
+                reden.append(wer)
+                if zeige:
+                    print(f"{(wer or ['-'])[0]:8} …{davor[-46:]}{m[0][:44]}|{danach[:34]}")
+            passt = len(en.findall(t['en'])) == len(reden)
+            alle.append(('', t[KURZ], [STIMME, 0], reden if any(reden) and (KURZ == 'de' or passt) else []))
+    return {'zeitung_krimi': alle}
+
+
+def vorlesen(repo, arbeit):
+    """Was sich im Spiel vorlesen lässt: die Nachteinsätze, der Fortsetzungsroman und die Wochenkrimis der Zeitung."""
+    bandtexte(arbeit, einsatzzeilen(repo) | romanzeilen(repo) | krimizeilen(repo))
+
+
+def bandtexte(arbeit, baender):
+    """Schreibt die Liste für Bänder aus (wer, Text, Rolle, Rollen der Anführungen)."""
+    alle = {}
+    for band, z in baender.items():
+        t, schon = alle.setdefault(f'kapitel/{band}', {}), set()
+        for wer, text, rolle, reden in z:
+            if not rolle:
+                print('ohne Stimme:', wer)
+            elif (wer, text) not in schon:
+                schon.add((wer, text))
+                t['|'.join(['rede', wer, str(len(t)), json.dumps(rolle), *map(json.dumps, reden)])] = text
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
 def gerichtszeilen(repo, akte):
@@ -1296,6 +1526,12 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
     if kennung == 'bunterabend':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
+    if kennung in ('buero', 'buero_besuch'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in buerozeilen(repo)[kennung]}
+    if kennung in ('altstadt', 'beschattung'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in stadtzeilen(repo)[kennung]}
+    if kennung in ('einsaetze', 'zeitung_roman', 'zeitung_krimi'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in {'einsaetze': einsatzzeilen, 'zeitung_roman': romanzeilen, 'zeitung_krimi': krimizeilen}[kennung](repo)[kennung]}
     if kennung == 'unruh':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
     if kennung.startswith('gericht_'):
@@ -1372,4 +1608,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, stadt, vorlesen, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

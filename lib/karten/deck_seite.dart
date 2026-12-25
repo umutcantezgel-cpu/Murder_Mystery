@@ -124,7 +124,7 @@ class _DeckSeiteState extends State<DeckSeite> {
                     const SizedBox(height: MMass.s16),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: MKnopf(text: l.abend_nochmal, art: MKnopfArt.zweit, onPressed: () => setState(() => _laden = _ladeDaten())),
+                      child: MKnopf(text: l.abend_nochmal, art: MKnopfArt.zweit, onPressed: () => setState(() { _laden = _ladeDaten(); })),
                     ),
                   ],
                 ),

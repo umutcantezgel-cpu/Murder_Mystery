@@ -12,10 +12,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// sie die App. Android fragt vorher nach (`setFrameworkHandlesBack`), ob die App die Geste selbst braucht.
 void main() {
   const wege = [
-    Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?raetsel=sammelband', '${Routes.zeitung}?raetsel=roman', '${Routes.zeitung}?aus=buero', //
+    Routes.kasse, Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?raetsel=sammelband', '${Routes.zeitung}?raetsel=roman', '${Routes.zeitung}?aus=buero', //
     Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', '${Routes.kabinett}?tag=heute&aus=zeitung', //
     Routes.puppenhaus, '${Routes.puppenhaus}?tag=heute&aus=zeitung', '${Routes.puppenhaus}?los=1', Routes.puppenrunde, //
-    Routes.alibi, '${Routes.alibi}?aus=gemeinsam', Routes.bunterabend, Routes.bunterabendTreffen, //
+    Routes.alibi, '${Routes.alibi}?aus=gemeinsam', Routes.bunterabend, Routes.bunterabendTreffen, Routes.bunterabendReihum, //
     Routes.augenzeuge, '${Routes.augenzeuge}?tag=heute', '${Routes.augenzeuge}?aus=gemeinsam', '${Routes.augenzeuge}?tag=heute&aus=zeitung', //
     Routes.unruh, '${Routes.unruh}?tag=heute&aus=zeitung', '${Routes.unruh}?aus=gemeinsam', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87&papagei=en', Routes.unruhTreffen, //
     Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', '${Routes.ohrenzeuge}?tag=heute&aus=zeitung', '${Routes.peilwagen}?tag=heute&aus=zeitung', '${Routes.aufSendung}?tag=heute&aus=zeitung', //

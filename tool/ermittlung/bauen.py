@@ -144,6 +144,14 @@ class Drehbuch:
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn die Zeile noch nicht dran ist oder man nach dem Falschen greift
+        if zeichen == '!' and teil.typ == 'satz' and any(w == 'handgriff' and 'kuerzen' in t for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
+        if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'drahtschatten' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn diese Zeile zu weit oben steht
+        if zeichen == '!' and teil.typ == 'zettel' and any(w == 'handgriff' and 'magnettafel' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn dieser Zettel am falschen Platz hängt
+        if zeichen == '!' and teil.typ == 'satz' and any(w == 'handgriff' and 'protokoll' in t for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'diktat' in t for _, w, t in b.texte):
             return teil  # was gefragt wird, wenn der Satz noch nicht dran ist, und was davon ankommt
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
@@ -532,6 +540,83 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             elif t.typ == 'daneben':
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('satz', 'anfang', 'zulang', 'fehlt', 'weg', 'wieder') and szene['handgriff'] == 'kuerzen':
+            if t.typ == 'satz':
+                # `+satz dolch`, in der richtigen Reihenfolge, erst der lange Satz, darunter der kurze, der davon übrig bleibt, und in der
+                # nächsten Zeile, was gesagt wird, wenn er durch ist. Mit `! `, was gesagt wird, wenn er noch nicht dran ist
+                if len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: `+satz` braucht einen langen und einen kurzen Satz')
+                x = {'id': t.id, 'lang': zusammen(d, zeilen[:1]), 'kurz': zusammen(d, zeilen[1:2])}
+                if zeilen[2:]:
+                    x['gut'] = zusammen(d, zeilen[2:])
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                for lang, kurz in ((x['lang'], x['kurz']), (d.en[x['lang']], d.en[x['kurz']])):
+                    blank = lambda s: [re.sub('[^a-zäöüß0-9]', '', w.lower()) for w in s.split()]
+                    rest, alle = blank(kurz), blank(lang)
+                    for w in alle:
+                        if rest and rest[0] == w:
+                            rest.pop(0)
+                    doppelt = [w for w in blank(kurz) if alle.count(w) != blank(kurz).count(w)]
+                    if rest or doppelt or len(alle) - len(blank(kurz)) < 4:
+                        raise Fehler(f'Zeile {t.nr}: „{kurz}“ muss in „{lang}“ stecken, Wort für Wort, keins doppelt, und mindestens vier Wörter müssen zu viel sein ({rest or doppelt})')
+                szene.setdefault('saetze', []).append(x)
+            elif t.typ == 'fehlt':
+                szene.setdefault('fehlt', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('figur', 'anfang', 'kopf', 'ordnung', 'stimmt') and szene['handgriff'] == 'drahtschatten':
+            if t.typ == 'figur':
+                # `+figur hammer motiv=hammer`, in der richtigen Reihenfolge, darunter die Zeile fürs Blatt und in der nächsten, was gesagt
+                # wird, wenn man das Bild erkennt. Mit `! `, was gesagt wird, wenn die Zeile beim Stempeln zu weit oben steht
+                motive = re.findall(r"^    '(\w+)': \(\) => \[", (WURZEL / 'lib/handgriffe/drahtmotive.dart').read_text(encoding='utf-8'), re.M)
+                if not zeilen or t.werte.get('motiv', t.id) not in motive:
+                    raise Fehler(f'Zeile {t.nr}: `+figur` braucht eine Zeile und eins der Motive {", ".join(motive)}')
+                x = {'id': t.id, 'motiv': t.werte.get('motiv', t.id), 'text': zusammen(d, zeilen[:1])}
+                if zeilen[1:]:
+                    x['gut'] = zusammen(d, zeilen[1:])
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('figuren', []).append(x)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('zettel', 'anfang', 'tanz', 'haengt') and szene['handgriff'] == 'magnettafel':
+            if t.typ == 'zettel':
+                # `+zettel torte um=00.00 bild=torte spur=hut`, in der Reihenfolge der Zeiten, darunter, was draufsteht, und in der nächsten
+                # Zeile, was gesagt wird, wenn er hängt. Mit `! `, was gesagt wird, wenn er falsch hängt. Nur die mit `spur` liegen unten
+                if not zeilen or not re.fullmatch(r'\d\d\.\d\d', t.werte.get('um', '')):
+                    raise Fehler(f'Zeile {t.nr}: `+zettel` braucht einen Text und `um=21.30`')
+                if t.werte.get('spur', 'hut') not in ('sahne', 'leuchter', 'russ', 'akku', 'hut'):
+                    raise Fehler(f'Zeile {t.nr}: die Spur „{t.werte["spur"]}“ gibt es nicht')
+                x = {'id': t.id} | t.werte | {'text': zusammen(d, zeilen[:1])}
+                if zeilen[1:]:
+                    x['gut'] = zusammen(d, zeilen[1:])
+                if t.worte_text('!'):
+                    x['falsch'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('zettel', []).append(x)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('satz', 'kopf', 'anfang', 'rand', 'klemmt', 'trocken', 'zart') and szene['handgriff'] == 'protokoll':
+            if t.typ == 'satz':
+                # `+satz kiste`, in der richtigen Reihenfolge, erst der Satz, darunter, was gesagt wird, wenn er dasteht, und mit `! `,
+                # was gesagt wird, wenn er noch nicht dran ist. Der letzte Satz endet mit einem Punkt, und der braucht Kraft
+                if not zeilen:
+                    raise Fehler(f'Zeile {t.nr}: `+satz` braucht einen Satz')
+                x = {'id': t.id, 'text': zusammen(d, zeilen[:1])}
+                if zeilen[1:]:
+                    x['gut'] = zusammen(d, zeilen[1:])
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                for a in (x['text'], d.en[x['text']]):
+                    if not a.endswith('.') or max(map(len, a.split())) > 30:
+                        raise Fehler(f'Zeile {t.nr}: „{a}“ muss mit einem Punkt enden, und kein Wort darf länger als 30 Zeichen sein')
+                szene.setdefault('saetze', []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

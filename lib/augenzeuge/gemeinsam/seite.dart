@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import '../../alibi/gemeinsam/leiste.dart';
 import '../../alibi/teile.dart' show Tischseite;
 import '../../alibi/zeichen.dart' show stiftfarben;
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../kabinett/siegerehrung.dart';
@@ -65,7 +65,7 @@ class ZeugenrundeTisch extends StatefulWidget {
 /// Wie weit die Person am Fenster auf ihrem eigenen Gerät ist.
 enum _Fenster { schranke, zug, regel }
 
-class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerProviderStateMixin, AmTisch<ZeugenrundeTisch, Zeugentisch> {
+class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<ZeugenrundeTisch>, SingleTickerProviderStateMixin, AmTisch<ZeugenrundeTisch, Zeugentisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -102,10 +102,12 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
       _vorrat = v;
       setzDich();
     } else {
-      unawaited(Zeugenvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _vorrat = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Zeugenvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _vorrat = v);
+        setzDich();
+      });
     }
   }
 
@@ -159,7 +161,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
 
   @override
   Widget build(BuildContext context) {
-    if (_vorrat == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_vorrat == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -268,10 +270,10 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
         context,
         key: ValueKey('zeuge-regel-${tisch.runde}'),
         titel: l.zeuge_j_regel,
-        text: l.zeuge_j_regel_text,
+        text: runde.einGeraet ? l.reihum_merken : l.zeuge_j_regel_text,
         knoepfe: [
           MKnopf(key: const ValueKey('zeuge-andere'), text: l.zeuge_t_andere, art: MKnopfArt.zweit, icon: Icons.cached_rounded, onPressed: () => zieh('andere')),
-          MKnopf(key: const ValueKey('zeuge-gesehen'), text: l.zeuge_j_anfangen, icon: Icons.timer_rounded, onPressed: () => zieh('gesehen')),
+          MKnopf(key: const ValueKey('zeuge-gesehen'), text: runde.einGeraet ? l.zeuge_t_weiter : l.zeuge_j_anfangen, icon: Icons.timer_rounded, onPressed: () => zieh('gesehen')),
         ],
         child: _zettelUndBild(context),
       );
@@ -303,7 +305,8 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
           ),
         ),
         const SizedBox(height: MMass.s20),
-        Abzug(tisch.ziel, breite: breit ? 420 : math.min(270, hoch * 0.34), dreh: 0.012),
+        // Am gemeinsamen Gerät gibt es kein Foto zum Behalten: Da zählt das Gedächtnis.
+        if (!runde.einGeraet) Abzug(tisch.ziel, breite: breit ? 420 : math.min(270, hoch * 0.34), dreh: 0.012),
       ],
     );
   }
@@ -352,7 +355,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
   Widget _galerie(BuildContext context) {
     final l = L.of(context), t = tisch, r = t.album.last, breit = MRahmen.doppelseite(context), f = MFarben.von(context), bereit = t.fertig(meineId), letzte = t.runde + 1 >= t.reihe.length;
     final text = MSchrift.von(context).text.copyWith(fontSize: breit ? 21 : 17, height: 1.25), grund = _vorrat!.gesucht[(r.ziel.kennung.hashCode + t.runde).abs() % _vorrat!.gesucht.length];
-    final bilder = r.bilder.entries.toList()..sort((a, b) => b.value.treffer(r.ziel) - a.value.treffer(r.ziel)), beste = bilder.first.value.treffer(r.ziel);
+    final bilder = r.bilder.entries.toList()..sort((a, b) => b.value.treffer(r.ziel) - a.value.treffer(r.ziel)), beste = bilder.first.value.treffer(r.ziel), eins = runde.einGeraet;
     return _seite(
       context,
       key: ValueKey('zeuge-galerie-${t.runde}'),
@@ -376,16 +379,16 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
                 runSpacing: 16,
                 alignment: WrapAlignment.center,
                 children: [
-                  for (final (i, MapEntry(key: id, value: g)) in bilder.indexed)
+                  for (final (i, MapEntry(key: id, value: g)) in bilder.take(eins ? 1 : bilder.length).indexed)
                     Semantics(
-                      label: '${_name(id)}. ${l.zeuge_treffer(g.treffer(r.ziel), Gesicht.hoechstens)}',
+                      label: '${eins ? l.zeuge_t_euer : _name(id)}. ${l.zeuge_treffer(g.treffer(r.ziel), Gesicht.hoechstens)}',
                       excludeSemantics: true,
-                      child: Abzug(g, breite: b, zeile: '${_name(id)}  ${g.treffer(r.ziel)} / ${Gesicht.hoechstens}', dreh: i.isEven ? 0.014 : -0.018, akzent: g.treffer(r.ziel) == beste && beste > 0 && bilder.length > 1 ? const Color(0xFFFFD36E) : null),
+                      child: Abzug(g, breite: b, zeile: '${eins ? l.zeuge_t_euer : _name(id)}  ${g.treffer(r.ziel)} / ${Gesicht.hoechstens}', dreh: i.isEven ? 0.014 : -0.018, akzent: g.treffer(r.ziel) == beste && beste > 0 && bilder.length > 1 ? const Color(0xFFFFD36E) : null),
                     ),
                 ],
               ),
               const SizedBox(height: MMass.s24),
-              if (t.zuZweit)
+              if (t.zuZweit || eins)
                 Text(l.zeuge_punkte(_gemeinsam, t.album.length * Gesicht.hoechstens), style: MSchrift.von(context).ueberschrift.copyWith(fontSize: breit ? 30 : 24, color: f.akzentHell))
               else ...[
                 Punkteschienen(leute: [for (final m in t.leute) (look: lookVon(m.id), name: m.name, punkte: m.punkte, dazu: m.dazu ?? 0, zusatz: null)], hoechstens: t.hoechstpunkte, schrift: text.copyWith(height: 1.2)),

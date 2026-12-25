@@ -333,22 +333,11 @@ Tugba bindet den Knoten. Er ist sehr professionell. Dann kommen die Kopfhörer, 
 = Tugba ties the knot. It is very professional. Then come the headphones, and the world consists of nothing but drums.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_plan art=reihe
+@raetsel r_plan art=handgriff
 # Der Ablaufplan
 = The schedule
-Fünf Magnete liegen durcheinander. Bring sie in die richtige Reihenfolge, vom frühen Abend bis Mitternacht.
-= Five magnets are jumbled up. Put them in the right order, from early evening to midnight.
-+teile
-Nachtisch, zweiter Durchgang
-= Dessert, second round
-Herr Schneider zündet die Kerzen an
-= Mr. Schneider lights the candles
-Kamin, falls jemand friert
-= Fire, in case anyone is cold
-Handys in den Korb
-= Phones in the basket
-Die blinde Kuh kommt zur Torte
-= The blindfolded guest is led to the cake
+Häng die fünf Magnete zurück. Auf der Tafel sind Spuren.
+= Hang the five magnets back up. The board has traces on it.
 ? Die Torte ist der Höhepunkt. Sie kommt ganz zum Schluss.
 = The cake is the highlight. It comes at the very end.
 ? Die Kerzen brennen schon, wenn der Kamin angemacht wird.
@@ -357,6 +346,73 @@ Die blinde Kuh kommt zur Torte
 = First dessert, then candles, then fire, then phones, then cake.
 ! Tugba zählt nach. Einmal, zweimal. Dann tippt sie dir mit dem Fineliner auf den Hut: „Du bist eingestellt.“
 = Tugba counts. Once, twice. Then she taps your hat with her fineliner: “You’re hired.”
+$ handgriff: "magnettafel"
+$ wer: "tugba"
+$ tanzt: "baran"
++anfang
+Wo jeder Magnet hing, sieht man noch. Zieh ihn vom Boden an seinen Platz.
+= You can still see where each magnet used to be. Drag it from the floor to its place.
++tanz
+Baran! Nicht an die Wand! Schnell, halt die Magnete fest!
+= Baran! Not into the wall! Quick, hold on to those magnets!
++haengt
+Es hängt! Alles hängt! Niemand bewegt sich!
+= It’s up! It’s all up! Nobody move!
++zettel nachtisch um=21.00 bild=eisbecher spur=sahne
+Nachtisch, zweiter Durchgang
+= Dessert, second round
+Der zweite Nachtisch ist der wichtigste! Der erste ist nur Übung!
+= The second dessert is the one that matters! The first is only practice!
+! Beim Nachtisch hat jemand mit Sahne gekleckert! Direkt auf den Plan!
+= Somebody spilled cream over the dessert! Right on the schedule!
++zettel pause um=21.30 bild=teetasse
+Pause zum Aufatmen
+= Break for breathing out
+! Geatmet wird nach dem Nachtisch! So steht es im Plan!
+= Breathing comes after dessert! That’s what the schedule says!
++zettel kerzen um=22.00 bild=kerze spur=leuchter
+Herr Schneider zündet die Kerzen an
+= Mr. Schneider lights the candles
+Nur Herr Schneider! Sonst fasst hier niemand ein Streichholz an!
+= Only Mr. Schneider! Nobody else touches a match in here!
+! Für die Kerzen habe ich einen Leuchter gemalt! Mit drei Armen!
+= I drew a candlestick for the candles! With three arms!
++zettel tanzen um=22.30 bild=jukebox
+Tanzen
+= Dancing
+! Getanzt wird bei Kerzenlicht! Und zwar sofort!
+= Dancing happens by candlelight! And straight away!
++zettel schuhe um=23.00 bild=stiefel
+Tanzen, aber mit Schuhen
+= Dancing, but with shoes on
+! Um elf kommen die Schuhe wieder an! Nach einer halben Stunde kennt man den Boden!
+= Shoes go back on at eleven! After half an hour you know what that floor is like!
++zettel kamin um=23.30 bild=scheit spur=russ
+Kamin, falls jemand friert
+= Fire, in case anyone is cold
+Falls jemand friert! Es friert immer jemand!
+= In case anyone is cold! Somebody is always cold!
+! Den Kamin hat jemand mit rußigen Fingern aufgehängt! Das wasche ich morgen ab!
+= Somebody hung up the fire with sooty fingers! I’m washing that off tomorrow!
++zettel handys um=23.55 bild=handy spur=akku
+Handys in den Korb
+= Phones in the basket
+Handys in den Korb! Auch das von Can! Vor allem das von Can!
+= Phones in the basket! Can’s too! Especially Can’s!
+! Für die Handys habe ich einen leeren Akku gemalt! Sehr gut getroffen, finde ich!
+= I drew an empty battery for the phones! A very good likeness, if you ask me!
++zettel torte um=00.00 bild=torte spur=hut
+Die blinde Kuh kommt zur Torte
+= The blindfolded guest is led to the cake
+Und dann die Torte! Alles andere ist nur der Weg dorthin!
+= And then the cake! Everything else is just the way there!
+! Die Torte ist der Höhepunkt! Da, wo der kleine Hut gemalt ist!
+= The cake is the highlight! It goes where the little hat is drawn!
++zettel aufraeumen um=00.30 bild=muellsack
+Aufräumen. Ja, alle
+= Tidying up. Yes, everyone
+! Aufräumen kommt zuletzt! Ich habe es einmal andersherum versucht!
+= Tidying up comes last! I tried it the other way round once!
 
 @raetsel r_bilder art=zuordnen gibt=f_berufe
 # Die Zünfte auf dem Deckel

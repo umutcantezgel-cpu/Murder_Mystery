@@ -8,11 +8,16 @@ import '../alibi/auftritt.dart' show Kopf, Platz;
 import '../alibi/gemeinsam/am_tisch.dart';
 import '../alibi/gemeinsam/leiste.dart';
 import '../alibi/gemeinsam/seite.dart' show AlibirundeTisch;
+import '../alibi/gemeinsam/tisch.dart' show Alibitisch;
+import '../alibi/spiel.dart' show Teilnehmer;
 import '../alibi/teile.dart' show Tischseite;
 import '../alibi/zeichen.dart' show stiftfarben;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
+import '../augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
 import '../augenzeuge/tischrunde.dart' show Schritte;
+import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
 import '../kabinett/gemeinsam/seite.dart' show WettrundeTisch;
@@ -33,6 +38,7 @@ import 'nummern/tat.dart';
 import 'nummern/vonuns.dart';
 import 'nummern/zwoelf.dart';
 import 'programm.dart';
+import 'reihum.dart';
 import 'tisch.dart';
 import 'vorhang/notizbuch.dart';
 import 'vorhang/staffel.dart';
@@ -68,16 +74,19 @@ class _BunterabendSeiteState extends State<BunterabendSeite> with FolgtRunde {
 }
 
 class BunterabendTisch extends StatefulWidget {
-  const BunterabendTisch({super.key, required this.runde, this.vorrat, this.sekunden});
+  const BunterabendTisch({super.key, required this.runde, this.vorrat, this.sekunden, this.onRaus});
   final Ermittlungsrunde runde;
   final Bunterabendvorrat? vorrat;
   final Stream<void>? sekunden;
+
+  /// Wohin es hinausgeht, wenn nicht zur Runde.
+  final VoidCallback? onRaus;
 
   @override
   State<BunterabendTisch> createState() => BunterabendTischState();
 }
 
-class BunterabendTischState extends State<BunterabendTisch> with AmTisch<BunterabendTisch, Buntertisch> {
+class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<BunterabendTisch>, AmTisch<BunterabendTisch, Buntertisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -105,8 +114,9 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
   bool _staffel = false;
   int? _folge;
 
-  /// Wen man selbst ausgeschlossen hat, und wen man gleich anklagt.
-  final Set<int> _gestrichen = {};
+  /// Wen man selbst ausgeschlossen hat, je Person vor diesem Gerät, und wen man gleich anklagt.
+  final Map<String, Set<int>> _striche = {};
+  Set<int> get _gestrichen => _striche[meineId] ??= {};
   int? _verdacht;
 
   /// Die Seite der laufenden Nummer hängt an der Folge, solange sie läuft.
@@ -126,13 +136,21 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     super.initState();
     if (widget.vorrat case final v?) {
       _v = v;
-      setzDich();
+      _setz();
     } else {
-      unawaited(Bunterabendvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _v = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Bunterabendvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _v = v);
+        _setz();
+      });
     }
+  }
+
+  void _setz() {
+    setzDich();
+    if (folge case final Reihumfolge f) f.fuerAlle = (was) => fuerAlle(tisch, was);
+    _reiche();
   }
 
   @override
@@ -148,6 +166,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
   @override
   void geaendert(Object? vorher) {
     _nummernfolge.melde();
+    _reiche();
     if (vorher == stelle()) return;
     // Kapelle und Ansagerin sitzen in dem Gerät, das eingeladen hat, damit sie in einem Zimmer
     // nicht aus allen Handys zugleich kommen. Wer weit weg ist, schaltet sie bei sich ein.
@@ -156,8 +175,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     switch (t.phase) {
       case Buntphase.vorspiel:
         _stelltAuf = false;
-        _gestrichen.clear();
-        _verdacht = null;
+        _striche.clear();
         if (!saal) return klang.spiele('tisch_glocke', laut: 0.7);
         klang.spiele('bunt_tusch', laut: 0.8);
         _sagt(_folgeJetzt!.vorspiel, warte: const Duration(milliseconds: 2500));
@@ -171,8 +189,10 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
         klang.spiele('stempel', laut: 0.7);
       case Buntphase.verdacht:
         klang.spiele(saal ? 'bunt_wirbel' : 'aufhorchen', laut: 0.7);
+        // Bevor jemand angeklagt wird, sagt jede verdächtige Person noch einmal ihren Satz.
+        if (saal) (_philomena ??= Ansagerin()).sprecht([for (final p in _folgeJetzt!.leute) (wer: p.wer, text: p.sagt)], warte: const Duration(milliseconds: 3600));
       case Buntphase.gestaendnis:
-        final richtig = t.lagRichtig(meineId);
+        final richtig = t.einGeraet ? t.leute.any((p) => t.lagRichtig(p.id)) : t.lagRichtig(meineId);
         if (saal) klang.spiele('bunt_schlag', laut: 0.8);
         klang.spiele(richtig ? 'erfolg' : 'pech', laut: 0.7, nach: const Duration(milliseconds: 900));
         if (saal) (_philomena ??= Ansagerin()).sprecht(_folgeJetzt!.loesung, warte: const Duration(milliseconds: 2800));
@@ -188,14 +208,14 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
         if (saal && t.art == Nummernart.vonuns) _sagt([_v!.fragen[t.frage]], warte: Vorhangwechsel.dauer);
       case Buntphase.aufloesung:
         if (saal) klang.spiele('bunt_schlag', laut: 0.7);
-        klang.spiele((t.leute.elementAtOrNull(t.platz(meineId) ?? -1)?.dazu ?? 0) > 1 ? 'erfolg' : 'stempel', laut: 0.7, nach: Duration(milliseconds: saal ? 700 : 0));
+        klang.spiele(t.einGeraet || (t.leute.elementAtOrNull(t.platz(meineId) ?? -1)?.dazu ?? 0) > 1 ? 'erfolg' : 'stempel', laut: 0.7, nach: Duration(milliseconds: saal ? 700 : 0));
         if (t.art == Nummernart.vonuns) meta.bunterabend.merkeGehabt(t.bekannt.fragen);
       case Buntphase.tafel:
         if (!saal) return klang.einmal('szene_klatschen', laut: 0.5);
         klang.spiele('bunt_applaus', laut: 0.8);
         _sagt([_v!.tafel(t.lage, t.saat, t.rangfolge.first.name)], warte: const Duration(milliseconds: 1800));
       case Buntphase.ende:
-        meta.bunterabend.merkeEnde(gewonnen: t.rangfolge.first.id == meineId);
+        meta.bunterabend.merkeEnde(gewonnen: !t.einGeraet && t.rangfolge.first.id == meineId);
         if (!saal) return klang.einmal('szene_klatschen');
         klang
           ..spiele('bunt_tusch', laut: 0.8)
@@ -215,14 +235,77 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
 
   @override
   void neuerSchritt() {
-    _antwort = null;
+    _antwort = _verdacht = null;
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
 
   int get _gewaehlt => _folge ?? meta.bunterabend.naechsteFolge(_v!.staffel.folgen.length);
   Folge? get _folgeJetzt => switch (tisch.folge) { final f? => _v!.staffel.folgen[f], null => null };
+
+  // --- Ein Gerät für alle ----------------------------------------------------------
+
+  Reihumrunde? get _reihum => switch (runde) { final Reihumrunde r => r, _ => null };
+
+  /// Wer das Gerät gerade für etwas Geheimes übernommen hat, und welche Seite für alle schon gelesen ist.
+  Object? _uebernommen, _gelesen;
+  Dran? get _dran => _reihum == null || !tisch.laeuft || tisch.andereFassung ? null : dran(tisch, meineId);
+  (int, int, Dran) _stand(Dran d) => (tisch.schritt, tisch.nummer?.schritt ?? 0, d);
+
+  Vorseite? get _vorseite => switch (_reihum == null ? null : vorseite(tisch)) { final v? when _gelesen != (tisch.nummernlauf, v) => v, _ => null };
+
+  /// Wem das Gerät erst noch in die Hand gegeben werden muss.
+  Dran? get _verdeckt => switch (_dran) { final d? when d.art != Dranart.offen && _uebernommen != _stand(d) => d, _ => null };
+
+  /// Sieht gerade nur eine Person auf das Gerät?
+  bool get _unterVierAugen => _reihum == null || switch (_dran) { final d? => d.art != Dranart.offen && _verdeckt == null, null => false };
+
+  /// Wer vor aller Augen dran ist, bekommt das Gerät ohne Zwischenseite.
+  void _reiche() {
+    if (_dran case final d? when d.art == Dranart.offen) _reihum!.gibWeiter(d.wer);
+  }
+
+  void _uebernimm(Dran d) {
+    Klang.instanz.spiele('blatt', laut: 0.5);
+    _reihum!.gibWeiter(d.wer);
+    setState(() => _uebernommen = _stand(d));
+  }
+
+  /// Seiten, an denen sonst niemand etwas täte: gemeinsam lesen, reden und das Gerät weitergeben.
+  Widget _amTisch(BuildContext context) {
+    final l = L.of(context), t = tisch;
+    if (_vorseite case final v?) {
+      final spiel = switch (t.nummer) { Alibitisch(:final spiel?) => spiel, _ => null };
+      for (final p in spiel?.leute ?? const <Teilnehmer>[]) {
+        p.look = lookVon(p.gast);
+      }
+      final beraten = v == Vorseite.beraten, skizze = t.art == Nummernart.skizze;
+      return _seite(
+        context,
+        key: ValueKey('reihum-${v.name}-${t.nummernlauf}'),
+        titel: beraten ? l.alibi_beraten : t.art.titel(l),
+        text: beraten ? (skizze ? l.alibi_beraten_skizze : l.alibi_beraten_text) : null,
+        knoepfe: [MKnopf(key: const ValueKey('reihum-weiter'), text: beraten ? l.alibi_abstimmen : l.reihum_bereit, icon: beraten ? Icons.how_to_vote_rounded : Icons.arrow_forward_rounded, gross: true, onPressed: () => setState(() => _gelesen = (t.nummernlauf, v)))],
+        child: VorseiteBild(v, t),
+      );
+    }
+    final d = _verdeckt!, bauen = d.art == Dranart.bauen, zeuge = switch (t.nummer) { final Zeugentisch z when bauen => t.platz(z.zeuge), _ => null }, name = t.leute[zeuge ?? t.platz(d.wer)!].name;
+    return _seite(
+      context,
+      key: ValueKey('reihum-${_stand(d)}'),
+      titel: bauen ? l.reihum_bauen : l.reihum_dran(name),
+      text: uebergabetext(l, t, d, name),
+      knoepfe: [MKnopf(key: const ValueKey('reihum-ich'), text: bauen ? l.reihum_bereit : l.alibi_bin_ich(name), icon: bauen ? Icons.groups_rounded : Icons.person_rounded, gross: true, onPressed: () => _uebernimm(d))],
+      child: Weiterreichen(leute: [for (final p in t.leute) _platz(p)], zu: t.platz(d.wer)!, ausser: zeuge),
+    );
+  }
+
+  /// Am gemeinsamen Gerät kann, wer zufällig zuletzt dran war, Muster in Uhr und Haus nicht mitlernen.
+  int get _saatFuerMich => tisch.einGeraet ? tisch.saat + 104729 * (_ich ?? 0) : tisch.saat;
+
+  @override
+  void raus() => widget.onRaus == null ? super.raus() : widget.onRaus!();
 
   void _gib(int zahl) {
     if (_antwort != null || tisch.phase != Buntphase.zwischen) return;
@@ -238,7 +321,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
 
   @override
   Widget build(BuildContext context) {
-    if (_v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     final t = tisch, aufstellen = t.leute.isEmpty || _stelltAuf;
     // Der Vorhang fällt nur vor etwas, das man spielt, und vor dem Schlussapplaus.
     final Object? akt = aufstellen || t.ruht || t.andereFassung
@@ -247,8 +330,8 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     return Vorhangwechsel(
       akt: akt,
       child: !aufstellen && !t.ruht && !t.andereFassung && t.phase == Buntphase.nummer
-          ? _nummer(context)
-          : MZurueck(onZurueck: raus, child: mitZuruf(context, aufstellen ? _aufstellung(context) : _inhalt(context))),
+          ? (_reihum == null ? _nummer(context) : _nummerReihum(context))
+          : MZurueck(onZurueck: raus, child: mitZuruf(context, aufstellen ? _aufstellung(context) : (_verdeckt != null ? _amTisch(context) : _inhalt(context)))),
     );
   }
 
@@ -258,16 +341,28 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     if (t.ruht) return meldung(context, titel: l.alibi_ruht, text: l.bunt_ruht_text, zeichen: Icons.event_seat_rounded);
     return switch (t.phase) {
       Buntphase.vorspiel => SpielMusik(ort: bunteAnsage, child: _vorspiel(context)),
-      Buntphase.kulisse => _kulisse(context),
-      Buntphase.fund => _fund(context),
-      Buntphase.verdacht => _anklage(context),
-      Buntphase.gestaendnis => _gestaendnis(context),
+      Buntphase.kulisse => SpielMusik(ort: bunteKulisse, child: _kulisse(context)),
+      Buntphase.fund => SpielMusik(ort: bunteKulisse, child: _fund(context)),
+      Buntphase.verdacht => SpielMusik(ort: bunteKulisse, child: _anklage(context)),
+      Buntphase.gestaendnis => SpielMusik(ort: bunteKulisse, child: _gestaendnis(context)),
       Buntphase.ansage || Buntphase.nummer => SpielMusik(ort: bunteAnsage, child: _ansage(context)),
       Buntphase.zwischen => _zwischen(context),
       Buntphase.aufloesung => _aufloesung(context),
       Buntphase.tafel => _tafel(context),
       Buntphase.ende => _ende(context),
     };
+  }
+
+  /// Während das Gerät wandert, bleibt das Spiel darunter stehen und behält, wie weit es war.
+  Widget _nummerReihum(BuildContext context) {
+    final weg = _vorseite != null || _verdeckt != null;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Offstage(offstage: weg, child: TickerMode(enabled: !weg, child: ExcludeFocus(excluding: weg, child: _nummer(context)))),
+        if (weg) AkteThema(akte: tisch.art.akte, child: Builder(builder: (context) => MZurueck(onZurueck: raus, child: _amTisch(context)))),
+      ],
+    );
   }
 
   /// Ein ganzes Spiel läuft als Nummer mit: dieselben Seiten wie sonst, nur mit unserer Zugfolge.
@@ -302,9 +397,10 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
           leute: [for (final p in t.leute) _platz(p)],
           da: [for (final p in t.leute) t.sitzt(p.id)],
           dran: const {},
-          fertig: t.laeuft ? {for (var i = 0; i < t.leute.length; i++) if (t.sitzt(t.leute[i].id) && !fehlen.contains(i)) i} : const {},
+          // An einem Gerät gehen in großen Nummern und hinter den Vorhang immer nur Einzelne, da gibt es nichts abzuhaken.
+          fertig: t.laeuft && !(runde.einGeraet && (t.phase == Buntphase.nummer || t.phase == Buntphase.kulisse)) ? {for (var i = 0; i < t.leute.length; i++) if (t.sitzt(t.leute[i].id) && !fehlen.contains(i)) i} : const {},
           blase: leistenruf(context),
-          rufe: zurufe(l),
+          rufe: runde.einGeraet ? const [] : zurufe(l),
           onRuf: rufe,
         ),
       ),
@@ -323,7 +419,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
   String? _fehltNoch(L l) => _ich != null && tisch.bereit(meineId) ? l.gemeinsam_fehlt(_namen(tisch.fehlen)) : null;
 
   Widget _aufstellung(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context), fehlt = tisch.sitze.length < Buntertisch.mindestens;
+    final l = L.of(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context), eins = runde.einGeraet, fehlt = tisch.sitze.length < (eins ? Buntertisch.mindestensReihum : Buntertisch.mindestens);
     final ueber = s.ueberschrift.copyWith(fontSize: breit ? 28 : 23, height: 1.15), text = s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.3);
     List<Widget> wahl<T>(String titel, String kennung, List<(T, String)> was, T jetzt, ValueChanged<T> setze) => [
       Text(titel, style: ueber),
@@ -343,7 +439,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     ];
     return Tischseite(
       key: const ValueKey('bunt-tisch'),
-      marke: '${l.gemeinsam_code} ${runde.codeSchoen}',
+      marke: eins ? l.reihum_titel : '${l.gemeinsam_code} ${runde.codeSchoen}',
       titel: l.bunt_titel,
       text: fuehrt ? null : l.alibi_stellt_auf(wirt),
       onZu: raus,
@@ -368,7 +464,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
               Staffelwahl(staffel: _v!.staffel, stand: meta.bunterabend, gewaehlt: _gewaehlt, onWahl: (n) => setState(() => _folge = n))
             else
               ...wahl(l.bunt_laenge, 'laenge', [for (final x in Abendlaenge.frei) (x, l.bunt_nummern(x.muster.length))], _laenge, (x) => _laenge = x),
-            Text(l.kab_turnier_dauer((_staffel ? Abendlaenge.staffel : _laenge).minuten(tisch.sitze.length)), style: text),
+            Text(l.kab_turnier_dauer((_staffel ? Abendlaenge.staffel : _laenge).minuten(tisch.sitze.length, einGeraet: eins)), style: text),
             const SizedBox(height: MMass.s20),
             ...wahl(l.kab_turnier_schwer, 'stufe', [(_stufen[0], l.kab_turnier_leicht), (_stufen[1], l.kab_turnier_mittel), (_stufen[2], l.kab_turnier_hart)], _stufe, (n) => _stufe = n),
             const SizedBox(height: MMass.s12),
@@ -406,15 +502,17 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
 
   /// Alle gezeigten Funde und die eigenen.
   Widget _notizbuch({bool streichen = false, int? gewaehlt, ValueChanged<int>? onWahl}) {
-    final t = tisch, folge = _folgeJetzt!;
+    // Schauen alle auf dasselbe Gerät, bleibt weg, was nur eine Person weiß.
+    final t = tisch, folge = _folgeJetzt!, privat = _unterVierAugen;
     return Notizbuch(
       folge: folge,
       leute: _v!.staffel.leute,
-      funde: [for (final f in t.funde) if (f.gezeigt || f.wer == meineId) _notiz(f)],
-      gestrichen: _gestrichen,
-      onStrich: streichen ? (i) => setState(() => _gestrichen.contains(i) ? _gestrichen.remove(i) : _gestrichen.add(i)) : null,
+      funde: [for (final f in t.funde) if (f.gezeigt || (privat && f.wer == meineId)) _notiz(f)],
+      gestrichen: privat ? _gestrichen : const {},
+      onStrich: streichen && privat ? (i) => setState(() => _gestrichen.contains(i) ? _gestrichen.remove(i) : _gestrichen.add(i)) : null,
       gewaehlt: gewaehlt,
       onWahl: onWahl,
+      ansagerin: onWahl != null || tisch.phase == Buntphase.verdacht ? _philomena : null,
     );
   }
 
@@ -423,7 +521,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     final f? when !f.gezeigt => Padding(
       padding: const EdgeInsets.symmetric(vertical: MMass.s12),
       child: Text(
-        f.wer == meineId ? L.of(context).vorhang_du_schweigst : L.of(context).vorhang_schweigt(tisch.leute[tisch.platz(f.wer)!].name),
+        f.wer == meineId && _unterVierAugen ? L.of(context).vorhang_du_schweigst : L.of(context).vorhang_schweigt(tisch.leute[tisch.platz(f.wer)!].name),
         textAlign: TextAlign.center,
         style: MSchrift.von(context).text.copyWith(fontSize: MRahmen.doppelseite(context) ? 21 : 18, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell),
       ),
@@ -492,7 +590,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     return _seite(
       context,
       key: ValueKey('vorhang-fund-${tisch.nr}'),
-      titel: tisch.funde.last.wer == meineId ? l.vorhang_gefunden : l.vorhang_fund_von(n.von),
+      titel: tisch.funde.last.wer == meineId && !runde.einGeraet ? l.vorhang_gefunden : l.vorhang_fund_von(n.von),
       text: _fehltNoch(l),
       knoepfe: _weiter(l.abend_weiter, Icons.arrow_forward_rounded),
       child: Column(children: [Fundkarte((ort: n.ort, text: n.text, von: '', geheim: false), gross: true), const SizedBox(height: MMass.s24), _notizbuch(streichen: true), const SizedBox(height: MMass.s24)]),
@@ -528,9 +626,9 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Buehne(hoehe: breit ? 290 : 210, look: wer.look, ansagerin: _philomena),
+          Buehne(hoehe: breit ? 290 : 210, look: wer.look, wer: folge.leute[folge.tat].wer, ansagerin: _philomena),
           const SizedBox(height: MMass.s16),
-          Wortwechsel(zeilen: folge.loesung, leute: leute),
+          Wortwechsel(zeilen: folge.loesung, leute: leute, ansagerin: _philomena),
           const SizedBox(height: MMass.s12),
           Text(l.vorhang_zettel, style: text),
           const SizedBox(height: MMass.s8),
@@ -550,7 +648,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
   }
 
   Widget _zwischen(BuildContext context) {
-    final l = L.of(context), t = tisch, meins = t.antworten[meineId] ?? _antwort, fertig = meins != null || _ich == null, key = ValueKey('bunt-${t.art.name}-${t.nr}');
+    final l = L.of(context), t = tisch, meins = t.antworten[meineId] ?? _antwort, fertig = meins != null || _ich == null, key = ValueKey('bunt-${t.art.name}-${t.nr}-$meineId'), saat = _saatFuerMich;
     final (titel, text) = switch (t.art) {
       Nummernart.vonuns => (l.bunt_vonuns, l.bunt_vonuns_text),
       Nummernart.glas => _glasWeg ? (l.bunt_glas, l.bunt_glas_frage(glasinhalt(l, Glas(t.saat).inhalt))) : (l.bunt_glas_schau, l.bunt_glas_schau_text),
@@ -566,8 +664,8 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
       child: switch (t.art) {
         Nummernart.vonuns => VonunsWahl(key: key, frage: _v!.fragen[t.frage], leute: [for (final p in t.leute) _platz(p)], gewaehlt: meins, onWahl: fertig ? null : _gib),
         Nummernart.glas => Glasfrage(key: key, glas: Glas(t.saat), fertig: fertig, onWeg: () => setState(() => _glasWeg = true), onAntwort: _gib),
-        Nummernart.zwoelf => Zwoelfuhr(key: key, umlauf: Umlauf(t.saat), fertig: fertig, onAntwort: _gib),
-        _ => Tatorthaus(key: key, tatort: Tatort(t.saat), fertig: fertig, onAntwort: _gib),
+        Nummernart.zwoelf => Zwoelfuhr(key: key, umlauf: Umlauf(saat), fertig: fertig, onAntwort: _gib),
+        _ => Tatorthaus(key: key, tatort: Tatort(saat), fertig: fertig, onAntwort: _gib),
       },
     );
   }
@@ -663,7 +761,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
           MKnopf(key: const ValueKey('bunt-nochmal'), text: l.bunt_zugabe, icon: Icons.replay_rounded, onPressed: t.sitze.length < Buntertisch.mindestens ? null : los),
           MKnopf(text: l.alibi_andere_runden, art: MKnopfArt.leise, onPressed: () => setState(() => _stelltAuf = true)),
         ],
-        MKnopf(text: l.gemeinsam_runde, art: MKnopfArt.leise, icon: Icons.groups_rounded, onPressed: raus),
+        MKnopf(text: runde.einGeraet ? l.reihum_andere_leute : l.gemeinsam_runde, art: MKnopfArt.leise, icon: Icons.groups_rounded, onPressed: raus),
       ],
       child: Column(
         children: [

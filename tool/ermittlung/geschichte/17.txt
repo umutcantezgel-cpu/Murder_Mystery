@@ -1934,32 +1934,84 @@ ruediger: Das Taxi mit Heinz. Können Sie einen Umweg fahren?
 +griff ordnen17 raetsel=r_reihe17
 # Zwölf Jahre in die richtige Reihenfolge bringen
 = Put twelve years in the right order
-@raetsel r_reihe17 art=reihe
+@raetsel r_reihe17 art=handgriff
 # Was wirklich war
 = What really happened
-Sieben Sätze für ein Protokoll. In welcher Reihenfolge ist es geschehen?
-= Seven sentences for the minutes. In what order did it happen?
-+teile
-Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.
-= Ottilie puts Albert in the ground, writes a letter and moves away.
-Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.
-= Albert wakes up before anybody wakes him, and goes off for breakfast.
-Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.
-= Rüdiger finds a hole and asks for one line to disappear.
-Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.
-= Halm reads out the top half, and Hilde explains the name.
-Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.
-= For nine years somebody with wet hands pays the rent.
-Halm vergräbt eine Dose und ruft Nummer eins an.
-= Halm buries a tin and rings number one.
-Jemand fragt.
-= Somebody asks.
+Such den nächsten Satz aus und tipp ihn mit beiden Händen.
+= Pick the next sentence and type it with both hands.
 ? Zuerst der Herbst mit der Kiste, dann der Frühling mit dem Loch.
 = First the autumn with the box, then the spring with the hole.
 ? Im April war Rüdiger bei Hedda. Die Sitzung war erst im Mai.
 = Rüdiger was with Hedda in April. The meeting wasn’t until May.
 ! Swantje tippt den letzten Satz und schlägt den Punkt so fest an, dass er ein Loch macht. „Nur zwei Wörter“, sagt sie. „Und die haben zwölf Jahre gefehlt.“
 = Swantje types the last sentence and hits the full stop so hard that it makes a hole. “Only two words,” she says. “And they were missing for twelve years.”
+$ handgriff: "protokoll"
+$ wer: "swantje"
++kopf
+Punkt eins: Was wirklich war.
+= Item one: What really happened.
++anfang
+Swantjes Finger zittern. Links und rechts im Wechsel, dann geht es.
+= Swantje’s fingers are shaking. Left and right in turn, and she’ll manage.
++rand
+Halt! Da ist der Rand! Der Wagen muss zurück!
+= Stop! That’s the margin! The carriage has to go back!
++klemmt
+Verhakt! Streich die Hebel herunter! Das ist nichts Persönliches!
+= Jammed! Stroke the bars back down! It’s nothing personal!
++trocken
+Das Band ist müde! Dreh an der Spule, dann wird es wieder schwarz!
+= The ribbon’s tired! Turn the spool and it’ll go black again!
++zart
+Viel zu zart! Zwölf Jahre brauchen einen richtigen Punkt!
+= Far too gentle! Twelve years need a proper full stop!
++satz kiste
+Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.
+= Ottilie puts Albert in the ground, writes a letter and moves away.
+Eingegraben! Für den Winter! Das muss dazu, sonst ruft jemand die Polizei!
+= In the ground! For the winter! That has to go in, or somebody will ring the police!
++satz fruehstueck
+Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.
+= Albert wakes up before anybody wakes him, and goes off for breakfast.
+Zwölf Jahre Trauer! Und er war frühstücken!
+= Twelve years of mourning! And he’d gone for breakfast!
+! Aufwachen kann nur, wer vorher eingeschlafen ist!
+= Nobody wakes up without going to sleep first!
++satz loch
+Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.
+= Rüdiger finds a hole and asks for one line to disappear.
+Eine Zeile! Eine einzige! Und genau die hat gefehlt!
+= One line! A single one! And that was the very one that was missing!
+! Moment! Wer hat denn das Loch gemacht?
+= Hang on! Who made the hole, then?
++satz sitzung
+Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.
+= Halm reads out the top half, and Hilde explains the name.
+Dauer: elf Minuten! Die habe ich abgezogen!
+= Duration: eleven minutes! I’ve deducted them!
+! So weit ist die Sitzung noch nicht! Erst kommt der April!
+= The meeting hasn’t got that far yet! April comes first!
++satz pacht
+Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.
+= For nine years somebody with wet hands pays the rent.
+Neun Umschläge! Alle feucht! Das hätte mir auffallen müssen!
+= Nine envelopes! All of them damp! I ought to have noticed!
+! Neun Jahre? Die haben noch gar nicht angefangen!
+= Nine years? They haven’t even started yet!
++satz dose
+Halm vergräbt eine Dose und ruft Nummer eins an.
+= Halm buries a tin and rings number one.
+Nummer eins! Das bist du, falls du es vergessen hast!
+= Number one! That’s you, in case you’d forgotten!
+! Die Dose kommt später! Davor hat noch jemand sehr lange bezahlt!
+= The tin comes later! Before that, somebody was paying for a very long time!
++satz frage
+Jemand fragt.
+= Somebody asks.
+So! Der hält!
+= There! That’ll hold!
+! Nein, nein, nein! Das ist der Schluss!
+= No, no, no! That’s the ending!
 
 // ------------------------------------------------------------- Zehn Uhr
 @ereignis taxi17 wenn=raetsel:r_reihe17 zu=am_vereinstor

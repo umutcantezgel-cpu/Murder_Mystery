@@ -9516,6 +9516,9 @@ class LEn extends L {
   String get befragen_haelt => 'Do not let go …';
 
   @override
+  String get befragen_wartet => 'Not a word now. Just wait …';
+
+  @override
   String get befragen_weiter => 'Continue';
 
   @override
@@ -14678,7 +14681,7 @@ class LEn extends L {
 
   @override
   String get alibi_deine_karte_text =>
-      'Hold your device so that nobody can read along.';
+      'Hold the device so that nobody can read along.';
 
   @override
   String get alibi_du_gemerkt => 'Got it';
@@ -16146,7 +16149,7 @@ class LEn extends L {
 
   @override
   String get bunt_text =>
-      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
+      'Two to eight people, on their own phones or all on one. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
 
   @override
   String get bunt_unter =>
@@ -16385,6 +16388,126 @@ class LEn extends L {
 
   @override
   String get bunt_tat_geist => 'the ghost';
+
+  @override
+  String get warte_laedt => 'Just a moment …';
+
+  @override
+  String get warte_fehler =>
+      'Something’s missing here. The connection may have dropped for a moment.';
+
+  @override
+  String get handgriff_protokoll_auftrag =>
+      'Pick the next sentence and type it.';
+
+  @override
+  String get handgriff_protokoll_hilfe =>
+      'Pick the next sentence. Then type left and right in turn.';
+
+  @override
+  String get handgriff_protokoll_tippe => 'Tap left and right in turn.';
+
+  @override
+  String get handgriff_protokoll_wagen => 'Push the carriage to the right.';
+
+  @override
+  String get handgriff_protokoll_klemmt => 'Stroke the type bars downwards.';
+
+  @override
+  String get handgriff_protokoll_band => 'Turn the spool.';
+
+  @override
+  String get handgriff_protokoll_punkt => 'Hold down, wind up and let go.';
+
+  @override
+  String get handgriff_protokoll_frueh => 'It is not that sentence’s turn yet.';
+
+  @override
+  String get handgriff_protokoll_zart =>
+      'That was too gentle. Wind up further.';
+
+  @override
+  String get handgriff_protokoll_tipp_satz => 'This slip is next.';
+
+  @override
+  String get handgriff_protokoll_tipp_selbst =>
+      'Watch, the sentence will finish itself.';
+
+  @override
+  String get handgriff_magnettafel_auftrag =>
+      'Hang the notes where their traces are.';
+
+  @override
+  String get handgriff_magnettafel_hilfe =>
+      'Drag a note from the floor to its place.';
+
+  @override
+  String get handgriff_magnettafel_tanz => 'Push up whatever slips!';
+
+  @override
+  String get handgriff_magnettafel_noch => 'A few are back on the floor.';
+
+  @override
+  String get handgriff_magnettafel_falsch => 'That one belongs somewhere else.';
+
+  @override
+  String get handgriff_magnettafel_tipp_paar =>
+      'This note belongs in this place.';
+
+  @override
+  String get handgriff_magnettafel_tipp_halt => 'You hold everything at once.';
+
+  @override
+  String get handgriff_drahtschatten_auftrag =>
+      'Turn the wire in the light until its shadow makes a picture.';
+
+  @override
+  String get handgriff_drahtschatten_hilfe =>
+      'Take a tangle from the table, then turn it in the light.';
+
+  @override
+  String get handgriff_drahtschatten_ordnen =>
+      'Drag the lines into the right order, then stamp the sheet.';
+
+  @override
+  String get handgriff_drahtschatten_frueh => 'This line is too far up.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_dreh =>
+      'The wire turns a little by itself.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_zeile =>
+      'One line moves to where it belongs.';
+
+  @override
+  String get handgriff_kuerzen_auftrag => 'Pick the next sentence.';
+
+  @override
+  String get handgriff_kuerzen_streich => 'Cross out everything nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_klopf => 'The line is dead. Tap the cradle.';
+
+  @override
+  String get handgriff_kuerzen_hilfe => 'Which note comes first?';
+
+  @override
+  String get handgriff_kuerzen_zulang =>
+      'That is too long. Cross out what nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_frueh => 'It isn’t time for that one yet.';
+
+  @override
+  String get handgriff_kuerzen_fehlt =>
+      'Nobody understands it without that word.';
+
+  @override
+  String get handgriff_kuerzen_tipp_zettel => 'This note comes next.';
+
+  @override
+  String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
 
   @override
   String get unruh_titel => 'The House of Unruh';
@@ -17153,6 +17276,70 @@ class LEn extends L {
   }
 
   @override
+  String get reihum_titel => 'One device for everyone';
+
+  @override
+  String get reihum_text =>
+      'The device goes round the table. Before anything secret it says who gets it and who looks away.';
+
+  @override
+  String get reihum_wer => 'Who is at the table?';
+
+  @override
+  String get reihum_sitzt =>
+      'Enter your names in the order you are sitting. Then the device goes round in a circle.';
+
+  @override
+  String get reihum_weiter => 'Carry on';
+
+  @override
+  String reihum_dran(String name) {
+    return '$name is up next';
+  }
+
+  @override
+  String get reihum_bauen => 'Your turn to build';
+
+  @override
+  String reihum_bauen_text(String name) {
+    return '$name looks away and describes from memory. Everyone else builds one face together.';
+  }
+
+  @override
+  String get reihum_bereit => 'We are ready';
+
+  @override
+  String reihum_hinten_text(String name) {
+    return '$name won and may go behind the curtain. Everyone else looks away.';
+  }
+
+  @override
+  String reihum_zeigen_text(String name) {
+    return 'Pass the device to $name. Watching is allowed.';
+  }
+
+  @override
+  String get reihum_zeuge_1 => 'One person alone sees who is on the train.';
+
+  @override
+  String get reihum_zeuge_2 =>
+      'They pass the device on and describe the face from memory, following a silly rule.';
+
+  @override
+  String get reihum_zeuge_3 =>
+      'Everyone else rebuilds it together. The closer you get, the more points for everybody.';
+
+  @override
+  String get reihum_andere_leute => 'Different people';
+
+  @override
+  String get reihum_merken =>
+      'Remember the face. Then read your rule aloud and pass the device on.';
+
+  @override
+  String get reihum_drei => 'This takes at least three people.';
+
+  @override
   String get unruh_vorlesen => 'Read it aloud';
 
   @override
@@ -17352,4 +17539,221 @@ class LEn extends L {
   @override
   String get vorhang_du_schweigst =>
       'Only you know what you found behind the curtain.';
+
+  @override
+  String get start_kasse => 'What shall we play?';
+
+  @override
+  String get start_kasse_text =>
+      'Say how many you are and how much time you have. Kassandra picks three games.';
+
+  @override
+  String get kasse_titel => 'The Box Office';
+
+  @override
+  String get kasse_schild => 'TICKETS';
+
+  @override
+  String get kasse_wer => 'How many are you?';
+
+  @override
+  String get kasse_zeit => 'How much time do you have?';
+
+  @override
+  String get kasse_lust => 'What are you in the mood for?';
+
+  @override
+  String get kasse_leute_1 => 'on my own';
+
+  @override
+  String get kasse_leute_2 => 'two of us';
+
+  @override
+  String get kasse_leute_3 => 'three of us';
+
+  @override
+  String get kasse_leute_4 => 'four of us';
+
+  @override
+  String get kasse_leute_5 => 'five of us';
+
+  @override
+  String get kasse_leute_6 => 'six of us';
+
+  @override
+  String get kasse_leute_7 => 'seven of us';
+
+  @override
+  String get kasse_leute_8 => 'eight of us';
+
+  @override
+  String get kasse_leute_9 => 'nine or more';
+
+  @override
+  String get kasse_zeit_kurz => 'Ten minutes';
+
+  @override
+  String get kasse_zeit_stunde => 'An hour';
+
+  @override
+  String get kasse_zeit_abend => 'The whole evening';
+
+  @override
+  String get kasse_dauer_kurz => 'from ten minutes';
+
+  @override
+  String get kasse_dauer_stunde => 'about an hour';
+
+  @override
+  String get kasse_dauer_abend => 'a whole evening';
+
+  @override
+  String get kasse_lust_egal => 'Surprise us';
+
+  @override
+  String get kasse_lust_knobeln => 'Puzzles';
+
+  @override
+  String get kasse_lust_erzaehlen => 'A story';
+
+  @override
+  String get kasse_lust_lachen => 'Laughs';
+
+  @override
+  String get kasse_lust_schleichen => 'Sneaking';
+
+  @override
+  String get kasse_lust_lauschen => 'Listening';
+
+  @override
+  String get kasse_womit_eins => 'One device for all';
+
+  @override
+  String get kasse_womit_jeder => 'Everyone on their own';
+
+  @override
+  String get kasse_turnier =>
+      'Take turns at the cabinet, and every round counts.';
+
+  @override
+  String get kasse_andere => 'Other tickets';
+
+  @override
+  String get kasse_einlass => 'Admit';
+
+  @override
+  String get kasse_spruch_hallo =>
+      'Good evening! Tell me three things and I’ll find your tickets.';
+
+  @override
+  String get kasse_spruch_allein =>
+      'A single seat? Best one in the house. Nobody rustles.';
+
+  @override
+  String get kasse_spruch_zwei => 'Two seats side by side. I won’t ask.';
+
+  @override
+  String get kasse_spruch_drei =>
+      'Three of you. One is always wrong, so nobody will notice.';
+
+  @override
+  String get kasse_spruch_vier =>
+      'A lovely party. Please don’t all accuse someone at once.';
+
+  @override
+  String get kasse_spruch_sechs =>
+      'That many? Then I’d better tear these one at a time.';
+
+  @override
+  String get kasse_spruch_acht => 'Eight! I’ll warn the cloakroom.';
+
+  @override
+  String get kasse_spruch_viele =>
+      'Nine or more. I’ll fetch the folding chairs.';
+
+  @override
+  String get kasse_spruch_jeder =>
+      'Everyone with their own phone. Silent in the auditorium, please.';
+
+  @override
+  String get kasse_spruch_eins =>
+      'One device for all. If it isn’t your turn, admire the ceiling.';
+
+  @override
+  String get kasse_spruch_kurz =>
+      'Ten minutes. Hardly worth taking your coat off.';
+
+  @override
+  String get kasse_spruch_stunde =>
+      'An hour. Exactly how long my cocoa stays warm.';
+
+  @override
+  String get kasse_spruch_abend =>
+      'The whole evening! Then I won’t even switch off the foyer lights.';
+
+  @override
+  String get kasse_spruch_egal =>
+      'I already know which one you’ll take. Nobody ever believes me.';
+
+  @override
+  String get kasse_spruch_knobeln =>
+      'Puzzles, then. I’d like the pencil back afterwards.';
+
+  @override
+  String get kasse_spruch_erzaehlen =>
+      'A story. Get comfortable, it will be a late one.';
+
+  @override
+  String get kasse_spruch_lachen =>
+      'Laughing is allowed from row three. The critics sit in front.';
+
+  @override
+  String get kasse_spruch_schleichen =>
+      'Sneaking, is it? Then I never saw you.';
+
+  @override
+  String get kasse_spruch_lauschen =>
+      'For listening in, the seats by the wall are best.';
+
+  @override
+  String get kasse_spruch_neu1 => 'Not quite right? I have more in the drawer.';
+
+  @override
+  String get kasse_spruch_neu2 =>
+      'I’d have taken those myself. But here you are.';
+
+  @override
+  String get kasse_bunt_reihum =>
+      'Philomena Samt announces, and the device goes round.';
+
+  @override
+  String get kasse_dose => 'The Biscuit Tin';
+
+  @override
+  String kasse_dose_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n stubs, not one thrown away. Tap any of them to go straight back in.',
+      one: 'One stub so far. Tap it to go straight back in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kasse_zusammen =>
+      'You investigate together, and the game plays the guests.';
+
+  @override
+  String abend_personen_dazu(int n) {
+    return 'Plus one person to investigate. That makes $n of you.';
+  }
+
+  @override
+  String get kasse_nochmal => 'Play again';
+
+  @override
+  String get kasse_spruch_wieder =>
+      'There you are again! Your stub is in the biscuit tin, with all the others.';
 }

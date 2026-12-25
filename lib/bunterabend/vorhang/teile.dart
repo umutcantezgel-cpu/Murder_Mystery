@@ -4,15 +4,19 @@ import '../../kabinett/siegerehrung.dart' show Brustbild;
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import '../../ui/als_bild.dart';
+import '../ansagerin.dart';
 import '../buehne.dart';
 import '../stand.dart';
 import 'staffel.dart';
 
 /// Wer etwas sagt, mit Gesicht und Karte. Philomena steht links, alle anderen rechts.
 class Wortwechsel extends StatelessWidget {
-  const Wortwechsel({super.key, required this.zeilen, required this.leute});
+  const Wortwechsel({super.key, required this.zeilen, required this.leute, this.ansagerin});
   final List<({String wer, String text})> zeilen;
   final Map<String, Hausmensch> leute;
+
+  /// Spricht die Zeilen vor.
+  final Ansagerin? ansagerin;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,7 @@ class Wortwechsel extends StatelessWidget {
               child: Row(
                 textDirection: z.wer == 'philomena' ? TextDirection.ltr : TextDirection.rtl,
                 children: [
-                  Semantics(label: '${leute[z.wer]!.name}:', excludeSemantics: true, child: Brustbild(leute[z.wer]!.look, breite: g, hoehe: g)),
+                  Semantics(label: '${leute[z.wer]!.name}:', excludeSemantics: true, child: Redebild(ansagerin: ansagerin, wer: z.wer, child: Brustbild(leute[z.wer]!.look, breite: g, hoehe: g))),
                   const SizedBox(width: 10),
                   Expanded(child: Ansagekarte(z.text, zipfel: false)),
                 ],

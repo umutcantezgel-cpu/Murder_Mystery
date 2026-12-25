@@ -13591,6 +13591,366 @@
    "halt": 1500
   }
  ],
+ "altstadt": [
+  {"de": "so schnell, als wäre es ein Tagebuch.", "en": "as if it were a diary.", "klang": "szene_klick", "laut": 0.7, "halt": 600},
+  {"de": "stempelt nach kurzem Zögern den Stempel.", "en": "stamps the stamp.", "klang": "szene_kassenstempel", "laut": 0.85, "halt": 2200},
+  {"de": "Hinter ihr geht eine Laterne an.", "en": "A lamp comes on behind her.", "klang": "szene_lichtan", "laut": 0.8, "halt": 1300},
+  {"de": "Das dritte Rad quietscht in Fis.", "en": "The third wheel squeaks in F sharp.", "klang": "szene_radinfis", "laut": 1, "halt": 3600},
+  {"de": "Er drückt ihn sehr langsam auf.", "en": "He presses it down very slowly.", "klang": "szene_abgeholt", "laut": 1, "halt": 2300},
+  {"de": "Er pfeift es dir vor, langsam. Am Kiosk stimmt jemand ein.", "en": "He whistles it for you, slowly. Over at the kiosk someone joins in.", "klang": "szene_festpfiff", "laut": 1, "halt": 8300},
+  {"de": "Beim zweiten Mal stampft er mit dem Fuß.", "en": "The second time round he stamps his foot.", "klang": "szene_festgeige", "laut": 1, "halt": 7600},
+  {"de": "Das Streichholz zischt.", "en": "The match hisses.", "klang": "szene_streichholz", "laut": 1, "halt": 1700},
+  {"de": "dass keiner mehr sagen kann, wer der Letzte war.", "en": "that nobody can say who was last.", "klang": "szene_laternenkette", "laut": 1, "halt": 6900},
+  {"de": "Dann klatschen alle.", "en": "Then everybody claps.", "klang": "szene_marktklatscht", "laut": 1, "halt": 4600},
+  {"de": "Er fegt sehr langsam.", "en": "He sweeps very slowly.", "klang": "szene_fegt", "laut": 0.8, "halt": 3600},
+  {"de": "Und im Baum darüber raschelt es.", "en": "And something is rustling in the tree above.", "klang": "szene_hecke", "laut": 0.8, "halt": 1500},
+  {"de": "Und am Kiosk pfeift jemand die zweite Stimme.", "en": "And at the kiosk someone whistles the second part.", "klang": "szene_abendpfiff", "laut": 1, "halt": 7600},
+  {"de": "Am Markt flackert eine Laterne, dreimal kurz.", "en": "In the market a street lamp flickers, three short blinks.", "klang": "szene_dreimalflackern", "laut": 0.7, "halt": 4200},
+  {"de": "dass zwei Tauben umziehen.", "en": "that two pigeons move house.", "klang": "szene_taube", "laut": 0.9, "halt": 1700},
+  {"de": "geht sehr entschlossen an dir vorbei.", "en": "walks past you with great determination.", "klang": "szene_igel", "laut": 1, "halt": 2800},
+  {"de": "Am Mittwoch tanzt Gustl Tango.", "en": "On Wednesday Gustl dances the tango.", "klang": "szene_mittwochstango", "laut": 0.9, "halt": 8000},
+  {"de": "Am Rand steht jemand in Gelb und klatscht den Takt mit.", "en": "At the edge someone in yellow is clapping along.", "klang": "szene_mittwochstango", "laut": 0.9, "halt": 8000},
+  {"de": "Sie klappt ihre Tasche auf.", "en": "She opens her bag.", "klang": "szene_handtascheauf", "laut": 0.95, "halt": 1300},
+  {"de": "Über der Haltestelle geht ein grünes Licht an.", "en": "A green light comes on above the stop.", "klang": "szene_lichtan", "laut": 0.8, "halt": 1300},
+  {"de": "Eine Glocke läutet, einmal, hell.", "en": "A bell rings, once, brightly.", "klang": "szene_handglocke", "laut": 1, "halt": 2700},
+  {"de": "An jeder Ecke läutet hinter euch die Glocke, einmal.", "en": "At every corner the bell rings behind you, once.", "klang": "szene_handglocke", "laut": 0.6, "halt": 2300},
+  {"de": "geht gleichzeitig das Licht aus.", "en": "the lights go out at the same moment.", "klang": "szene_lichtaus", "laut": 0.8, "halt": 1300},
+  {"de": "Er spielt es. Einmal richtig, einmal falsch.", "en": "He plays it. Once right, once wrong.", "klang": "szene_tropfenaufdema", "laut": 1, "halt": 9000},
+  {"de": "Er spielt es noch einmal.", "en": "He plays it again.", "klang": "szene_tropfenpause", "laut": 1, "halt": 7000},
+  {"de": "Die Kinder jubeln.", "en": "The children cheer.", "klang": "szene_kinderjubel", "laut": 1, "halt": 3400},
+  {"de": "sondern alle rufen „Bravo!“.", "en": "they all shout “Bravo!”.", "klang": "szene_kinderjubel", "laut": 0.9, "halt": 3900},
+  {"de": "und jede hält sich für die erste.", "en": "and each of them thinks it is the first.", "klang": "szene_entequakt", "laut": 0.9, "halt": 3000},
+  {"de": "Der Sessel quietscht.", "en": "The chair squeaks.", "klang": "szene_quietschen", "laut": 0.6, "halt": 1100},
+  {"de": "nicht ganz im selben Takt.", "en": "not quite in time.", "klang": "szene_zweibesen", "laut": 1, "halt": 5000},
+  {"de": "Abends sammelt Tilo sie ein und pfeift.", "en": "In the evening Tilo collects them and whistles.", "klang": "szene_konradpfeift", "laut": 0.9, "halt": 4608},
+  {"de": "und klingelt bei seiner Schwester.", "en": "and rings his sister’s doorbell.", "klang": "szene_klingel", "laut": 0.6, "halt": 1300},
+  {"de": "Das Wasser plätschert im Dreivierteltakt.", "en": "The water splashes in three-four time.", "klang": "szene_brunnenwalzer", "laut": 1, "halt": 5200},
+  {"de": "Fünf Enten sind enttäuscht.", "en": "Five ducks are disappointed.", "klang": "szene_entequakt", "laut": 0.8, "halt": 2800},
+  {"de": "In der Küche zischt Emma.", "en": "Emma is hissing in the kitchen.", "klang": "szene_kaffeemaschine", "laut": 0.8, "halt": 2600},
+  {"de": "In drei Straßen drehen sich die Hunde um.", "en": "Three streets away, dogs turn their heads.", "klang": "szene_futterdose", "laut": 1, "halt": 3300},
+  {"de": "In der Domgasse klappert ein Briefkasten.", "en": "In Domgasse a letterbox rattles.", "klang": "szene_briefschlitz", "laut": 1, "halt": 1300},
+  {"de": "Drinnen zischt etwas Großes, und in derselben Sekunde blinzelt die Laterne.", "en": "Something large hisses inside, and in the very same second the lamp blinks.", "klang": "szene_kaffeemaschine", "laut": 0.7, "halt": 1800}
+ ],
+ "beschattung": [
+  {"de": "Herr Kolb stempelt, ohne hinzusehen.", "en": "Mr Kolb stamps without looking.", "klang": "szene_kassenstempel", "laut": 0.85, "halt": 2200},
+  {"de": "Einmal hört man ihn pfeifen.", "en": "Once he is heard whistling.", "klang": "szene_walterpfeift", "laut": 1, "halt": 3600},
+  {"de": "Am Montag liegt eine Karte im Briefkasten.", "en": "On Monday there is a card in the letter box.", "klang": "szene_briefschlitz", "laut": 1, "halt": 1300},
+  {"de": "Unter der Tür liegt ein Umschlag ohne Absender.", "en": "There is an envelope under the door with no sender on it.", "klang": "szene_papierrutscht", "laut": 0.8, "halt": 1500},
+  {"de": "Unter der Tür liegt wieder ein Foto.", "en": "There is another photograph under the door.", "klang": "szene_papierrutscht", "laut": 0.8, "halt": 1500},
+  {"de": "legt einen Geigenkasten auf den Tisch und öffnet ihn.", "en": "puts a violin case on the table and opens it.", "klang": "szene_handtascheauf", "laut": 0.95, "halt": 1400},
+  {"de": "Die Frau in der Tür klopft sich den Mantel ab und lacht dabei über sich selbst.", "en": "The woman in the doorway is brushing down her coat and laughing at herself.", "klang": "szene_schneetuer", "laut": 0.8, "halt": 2300},
+  {"de": "Marlies hat ihre Tasse losgelassen.", "en": "Marlies has let go of her cup.", "klang": "szene_scherbe", "laut": 0.9, "halt": 2300}
+ ],
+ "buero_besuch": [
+  {
+   "de": "dass eine Tasse im Regal mitlacht.",
+   "en": "that a cup on the shelf laughs along.",
+   "klang": "szene_tassezittert",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Swantje schraubt es auf.",
+   "en": "Swantje unscrews it.",
+   "klang": "szene_glasauf",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "legt das Ohr an das Holz.",
+   "en": "puts his ear to the wood.",
+   "klang": "szene_uhrohr",
+   "laut": 1,
+   "halt": 2600
+  },
+  {
+   "de": "Sie steht auf und sagt sie auch.",
+   "en": "She stands up and makes it, too.",
+   "klang": "szene_bahnhofsgong",
+   "laut": 0.8,
+   "halt": 2600
+  },
+  {
+   "de": "Sie lacht so, dass das Kompott zittert.",
+   "en": "She laughs until the stewed fruit wobbles.",
+   "klang": "szene_tassezittert",
+   "laut": 0.8,
+   "halt": 0
+  },
+  {
+   "de": "Er packt die Geige aus und spielt einen einzigen Ton.",
+   "en": "He unpacks his violin and plays a single note.",
+   "klang": "szene_geigewarm",
+   "laut": 1,
+   "halt": 3200
+  },
+  {
+   "de": "Er spielt ihn noch einmal.",
+   "en": "He plays it again.",
+   "klang": "szene_geigewarm",
+   "laut": 1,
+   "halt": 3200
+  },
+  {
+   "de": "Sie nimmt trotzdem einen zweiten Teller.",
+   "en": "She takes a second plate all the same.",
+   "klang": "szene_teller",
+   "laut": 0.7,
+   "halt": 900
+  },
+  {
+   "de": "Marlies löscht das Licht.",
+   "en": "Marlies puts out the light.",
+   "klang": "szene_lichtaus",
+   "laut": 0.8,
+   "halt": 0
+  },
+  {
+   "de": "Bis fünf hört man nur zwei Bleistifte.",
+   "en": "Until five you hear nothing but two pencils.",
+   "klang": "szene_zweibleistifte",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Paragraf schnarcht.",
+   "en": "Paragraf snores.",
+   "klang": "szene_dackelschnarcht",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "stellt sie behutsam auf den Tisch.",
+   "en": "sets it gently on the table.",
+   "klang": "szene_untertasse",
+   "laut": 0.7,
+   "halt": 0
+  },
+  {
+   "de": "Ziemlich falsch. Alle winken.",
+   "en": "Rather out of tune. Everybody waves.",
+   "klang": "szene_ruderhymne",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Nach elf Minuten schiebt sich eine Schildkröte über die Schwelle.",
+   "en": "Eleven minutes later a tortoise pushes itself over the threshold.",
+   "klang": "szene_albertgeht",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Albert frisst.",
+   "en": "Albert eats.",
+   "klang": "szene_knabbert",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Adnan dreht die Birne heraus, sieht sie an und dreht sie wieder hinein.",
+   "en": "Adnan unscrews the bulb, looks at it and screws it back in.",
+   "klang": "szene_birnedreht",
+   "laut": 1,
+   "halt": 4200
+  },
+  {
+   "de": "Der Farn lässt ein Blatt fallen.",
+   "en": "The fern drops a leaf.",
+   "klang": "szene_blattfaellt",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Er breitet sieben Armbanduhren auf dem Tisch aus.",
+   "en": "He lays out seven wristwatches on the table.",
+   "klang": "szene_taschenuhren",
+   "laut": 0.8,
+   "halt": 1600
+  },
+  {
+   "de": "Emil zieht einen dicken Band heraus.",
+   "en": "Emil pulls out a thick volume.",
+   "klang": "szene_dickesbuch",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "Du stempelst alle drei.",
+   "en": "You stamp all three.",
+   "klang": "szene_dreistempel",
+   "laut": 1,
+   "halt": 2300
+  },
+  {
+   "de": "Man hört die Uhr.",
+   "en": "You can hear the clock.",
+   "klang": "szene_ofenuhr",
+   "laut": 1,
+   "halt": 4400
+  },
+  {
+   "de": "Sie legt die Gabel hin.",
+   "en": "She puts down her fork.",
+   "klang": "szene_kuchengabel",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "die längst fest war.",
+   "en": "that was already tight.",
+   "klang": "szene_zweischrauben",
+   "laut": 0.9,
+   "halt": 0
+  },
+  {
+   "de": "Marlies stellt die Dusche im Zwischengeschoss an und macht die Tür auf.",
+   "en": "Marlies turns on the shower on the half landing and leaves the door open.",
+   "klang": "szene_duscheregnet",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Es regnet um halb sieben.",
+   "en": "It rains at half past six.",
+   "klang": "szene_regen",
+   "laut": 0.8,
+   "halt": 1800
+  },
+  {
+   "de": "in der kein Zucker ist,",
+   "en": "with no sugar in it",
+   "klang": "szene_ruehren",
+   "laut": 0.8,
+   "halt": 0
+  },
+  {
+   "de": "Das Papier streicht sie glatt.",
+   "en": "smooths out the paper.",
+   "klang": "szene_papierfalten",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "unter die dritte Treppenstufe.",
+   "en": "under the third stair.",
+   "klang": "szene_hausseufzt",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Kubin wirft ihn persönlich herunter.",
+   "en": "Kubin throws it down himself.",
+   "klang": "szene_dachschnee",
+   "laut": 0.9,
+   "halt": 1500
+  },
+  {
+   "de": "Um halb fünf fährt der erste Brief durch.",
+   "en": "At half past four the first letter goes through.",
+   "klang": "szene_modellbahn",
+   "laut": 1,
+   "halt": 4200
+  },
+  {
+   "de": "Sie beschweren sich drei Walzer lang.",
+   "en": "They complain for three waltzes.",
+   "klang": "szene_beschwerdewalzer",
+   "laut": 1,
+   "halt": 7200
+  },
+  {
+   "de": "Ihr sitzt vor dem Ofen und sagt nichts.",
+   "en": "You sit in front of the stove and say nothing.",
+   "klang": "szene_ofenglut",
+   "laut": 1,
+   "halt": 3000
+  },
+  {
+   "de": "Er schreibt noch etwas dahinter, streicht es durch und atmet aus.",
+   "en": "He adds something, crosses it out and breathes a sigh of relief.",
+   "klang": "szene_durchgestrichen",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Dann beißt sie in die Birne.",
+   "en": "Then she bites into the pear.",
+   "klang": "szene_birnenbiss",
+   "laut": 1,
+   "halt": 1900
+  },
+  {
+   "de": "Sie unterschreibt die Untertasse",
+   "en": "She signs the saucer",
+   "klang": "szene_unterschrift",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Sie singt vier Strophen.",
+   "en": "She sings four verses.",
+   "klang": "szene_eddasummt",
+   "laut": 0.9,
+   "halt": 3600
+  },
+  {
+   "de": "Marlies macht einen Strich an den Türrahmen.",
+   "en": "Marlies makes a mark on the door frame.",
+   "klang": "szene_linealstrich",
+   "laut": 1,
+   "halt": 800
+  },
+  {
+   "de": "Er blättert in eurem Gästebuch.",
+   "en": "He leafs through your guest book.",
+   "klang": "szene_langeblaettern",
+   "laut": 0.8,
+   "halt": 1200
+  },
+  {
+   "de": "Herr Wenk legt das Ohr an das Heizungsrohr und hebt einen Finger.",
+   "en": "Mr. Wenk puts his ear to the heating pipe and lifts one finger.",
+   "klang": "szene_rohreknacken",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Er hängt den Schal so vorsichtig hin, als könnte der Haken es sich anders überlegen.",
+   "en": "He hangs the scarf up as carefully as if the hook might change its mind.",
+   "klang": "szene_haken",
+   "laut": 0.6,
+   "halt": 0
+  },
+  {
+   "de": "Dann brummt es, tief und zufrieden, bis unters Dach.",
+   "en": "Then a hum, deep and contented, all the way up to the roof.",
+   "klang": "szene_kesselzufrieden",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Alle sehen zu. Er klopft dreimal.",
+   "en": "Everybody is watching. He knocks three times.",
+   "klang": "szene_rohrdreimal",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Dann wird das Rohr warm.",
+   "en": "Then the pipe gets warm.",
+   "klang": "szene_rohrwird",
+   "laut": 1,
+   "halt": 0
+  },
+  {
+   "de": "Dann fangen sie gleichzeitig an zu lachen.",
+   "en": "Then they both start laughing at once.",
+   "klang": "szene_zweilachen",
+   "laut": 0.9,
+   "halt": 0
+  }
+ ],
  "gericht_abendfrieden": [
   {
    "de": "Dabei fällt ihm eine kleine Münze aus der Tasche. Sie rollt unter die Bank.",

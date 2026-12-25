@@ -927,6 +927,81 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `kuerzen`: eine Meldung, die niemand so lang hören will
+
+Ein geteiltes Bild wie im alten Film: drüben sitzt jemand im Wohnzimmer mit dem Hörer am Ohr, hier liegen Zettel aus dem Notizbuch auf dem
+Tisch. Man nimmt den Satz, der als Nächstes dran ist, und streicht mit dem Bleistift alle Wörter durch, die keiner braucht. Streicht man eins
+zu viel, wird nachgefragt, und der Strich ist wieder weg. Bleibt nur noch der kurze Satz übrig, rückt er zusammen und geht durch die Leitung.
+In der Mitte bricht sie einmal ab, dann klopft man auf die Gabel. Regeln: `kuerzen_spiel.dart`, Bilder: `bild/kuerzen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `aussehen` | wer am anderen Ende ist. `aussehen` wie `look` in den Akten, nur wenn die Person sonst nirgends vorkommt |
+| `saetze` | in der richtigen Reihenfolge, drei bis sechs: `id`, `lang`, `kurz`: Was übrig bleibt, Wort für Wort in derselben Reihenfolge, nur Satzzeichen dürfen anders sein, `gut`: was gesagt wird, wenn er durch ist, `frueh`: wenn er noch nicht dran ist |
+| `fehlt` | Liste: was gesagt wird, wenn ein wichtiges Wort gestrichen ist |
+| `anfang`, `zulang`, `weg`, `wieder`, `ende` | was zuerst dasteht, was beim ersten Zettel gesagt wird, was dasteht, wenn die Leitung abbricht, was gesagt wird, wenn sie wieder da ist, und was zuletzt auf einer Karte steht. Ohne `weg` bricht nichts ab |
+
+Ob der kurze Satz im langen steckt, prüft `bauen.py` in beiden Sprachen. Tippen auf ein Wort streicht es auch. Der erste Tipp zeigt den richtigen
+Zettel, der zweite nimmt ihn, und beim Streichen nimmt jeder drei Wörter weg.
+
+## `drahtschatten`: Draht drehen, bis sein Schatten ein Bild wird
+
+Auf dem Tisch stehen Knäuel aus Draht. Man hält eins vor die Lampe und zieht mit dem Finger, dann dreht es sich, und an der Wand dreht sich sein
+Schatten mit. Aus genau einer Richtung wird daraus ein Bild, von hinten dasselbe im Spiegel. Je näher man ist, desto heller brennt die Lampe,
+und das letzte Stück dreht sich der Draht von selbst. Zu jedem Bild gehört eine Zeile. Sind alle erkannt, klappt das Blatt auf, man zieht die
+Zeilen in die richtige Reihenfolge und stempelt. Regeln: `drahtschatten_spiel.dart`, Bilder: `bild/drahtschatten.dart`, die Motive selbst:
+`drahtmotive.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `amt` | wer die Bilder kommentiert und wer am Ende die Reihenfolge prüft |
+| `figuren` | in der richtigen Reihenfolge, drei bis sechs: `id`, `motiv`, `text`: die Zeile dazu, `gut`: was gesagt wird, wenn man es erkennt, `frueh`: wenn die Zeile beim Stempeln zu weit oben steht |
+| `ordnen` | `false`: Nach dem letzten Bild ist Schluss, ohne Blatt |
+| `kopf`, `anfang`, `ordnung`, `stimmt`, `ende` | was oben auf dem Blatt steht, was zuerst dasteht, was gesagt wird, wenn das Ordnen beginnt und wenn der Stempel sitzt, und was zuletzt auf einer Karte steht |
+
+Motive: `hammer`, `grammophon`, `professor`, `kurbel`, `siegel`, `platte`, `haus`, `fisch`, `schluessel`, `kanne`, `schere`, `hut`, `katze`,
+`schiff`, `brille`, `vogel`, `herz`, `schirm`. Ein neues ist eine Zeile in `Drahtmotive.alle`: ein paar Züge aus `eckig`, `weich`, `bogen` und
+`kreis`, alles in einem Kreis mit dem Radius zehn. Das Knäuel entsteht daraus von selbst. Der erste Tipp dreht den halben Weg, der zweite ganz,
+und beim Ordnen rückt jeder eine Zeile an ihren Platz.
+
+## `magnettafel`: Zettel zurück an ihre Tafel hängen
+
+An der Tafel stehen Zeiten, und an jede gehört ein Zettel mit einem Magneten. Ein paar sind heruntergefallen. Wo sie hingen, sieht man an dem,
+was dort zurückblieb: ein Klecks Sahne, rußige Finger, eine Zeichnung mit Kreide. Man zieht jeden vom Boden an seinen Platz, das letzte Stück
+zieht der Magnet. Ein falscher rutscht wieder ab, und jemand sagt, woran man seinen Platz erkennt. Hängen alle, tanzt jemand gegen die Wand,
+und neun Sekunden lang schiebt man hoch, was ins Rutschen kommt. Was trotzdem fällt, hängt man danach in Ruhe wieder auf. Regeln:
+`magnettafel_spiel.dart`, Bilder: `bild/magnettafel.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `tanzt` | wem die Tafel gehört und wer am Ende dagegentanzt |
+| `zettel` | in der Reihenfolge der Zeiten, fünf bis neun: `id`, `um`: was links davon an der Tafel steht, `text`, `bild`: ein Fundstück, `spur`: `sahne`, `leuchter`, `russ`, `akku` oder `hut`, `falsch`: was gesagt wird, wenn er am falschen Platz hängt, `gut`: wenn er richtig hängt. Ohne `spur` hängt er von Anfang an |
+| `anfang`, `tanz`, `haengt`, `ende` | was zuerst dasteht, was gerufen wird, wenn der Tanz losgeht, was gesagt wird, wenn am Ende alles hängt, und was zuletzt auf einer Karte steht |
+
+Eine neue Spur zeichnet man in `Tafelmaler._spur`, etwa zehn Einheiten breit und acht hoch. Mit Tasten nimmt man einen Zettel, geht zum Platz
+und lässt ihn los. Beim Tanzen hält jede Taste den Zettel, der am weitesten unten ist. Der erste Tipp zeigt Zettel und Platz, der zweite hängt
+ihn auf, und beim Tanzen hält er alles fest.
+
+## `protokoll`: ein Protokoll auf der Schreibmaschine
+
+Vor einem steht eine Schreibmaschine mit einem Blatt, und die Sätze liegen auf Zetteln durcheinander. Man nimmt den, der als Nächstes dran
+ist. Er steckt dann am Halter, und zwei Hände tippen ihn: links tippen, rechts tippen, immer im Wechsel, mit zwei Daumen so schnell man
+will. Zweimal dieselbe Seite zu schnell, oder beide zugleich, und die Typenhebel verhaken sich. Die streicht man wieder herunter. Kurz vor
+dem Rand klingelt es, dann schiebt man den Wagen zurück. Irgendwann wird das Farbband blass, bis man an der Spule dreht. Der allerletzte
+Punkt braucht Kraft: gedrückt halten, ausholen, loslassen. Regeln: `protokoll_spiel.dart`, Bilder: `bild/protokoll.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wem die Maschine gehört. Diese Person spricht, und es sind ihre Hände |
+| `kopf` | was schon oben auf dem Blatt steht |
+| `saetze` | in der richtigen Reihenfolge, drei bis acht: `id`, `text`: der Satz, am Ende mit Punkt, kein Wort länger als 30 Zeichen, `gut`: was gesagt wird, wenn er dasteht, `frueh`: wenn er noch nicht dran ist. Der letzte ist am besten der kürzeste |
+| `anfang`, `rand`, `klemmt`, `trocken`, `zart`, `ende` | was zuerst dasteht, was gesagt wird, wenn man über den Rand tippt, wenn Hebel sich verhaken, wenn das Band blass ist und wenn der letzte Punkt zu zart war, und was zuletzt auf einer Karte steht |
+
+Das Blatt hat 34 Zeichen je Zeile, umbrochen wird von selbst. Ein Anschlag schreibt drei Zeichen. Das Band reicht für etwa zweihundert, es
+wird also bei sieben Sätzen einmal müde. Am PC darf man auf der richtigen Tastatur tippen: Jeder Buchstabe ist ein Anschlag, die
+Eingabetaste schiebt den Wagen. Mit Pfeilen oder einer einzigen Taste geht es auch. Der erste Tipp lässt den richtigen Zettel leuchten, der
+zweite tippt ihn, und mitten im Satz tippt ein Tipp ihn zu Ende.
+
 ## `diktat`: jemandem etwas diktieren, der langsam schreibt
 
 Oben sitzt jemand am Tisch und schreibt, darunter oder daneben liegt sein Blatt groß da, mit seiner Hand und dem Bleistift. Unten liegen

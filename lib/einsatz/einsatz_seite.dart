@@ -11,7 +11,10 @@ import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
+import '../klang/szenenstimmen.dart';
+import '../klang/vorleser.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart' show oberflaeche;
 import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -49,6 +52,31 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
   EinsatzErgebnis? _ergebnis;
   bool _neueBestzeit = false;
 
+  /// Der Erzähler. Er liest von selbst: den Auftrag, was man findet und wie es ausgeht.
+  final _stimmen = Szenenstimmen(['einsaetze']);
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_geladen.then((d) {
+      final e = d.$1.where((e) => e.id == widget.id).firstOrNull;
+      if (e != null && mounted && _teil == 0) _stimmen.lies(_auftragszeilen(e));
+    }, onError: (_) {}));
+  }
+
+  @override
+  void dispose() {
+    _stimmen.dispose();
+    super.dispose();
+  }
+
+  bool _gewarnt(MetaStore meta, Einsatz e) => _merker(meta, e).contains('gewarnt') && e.wachen.any((w) => w.wenn == 'gewarnt');
+
+  List<(String?, String)> _auftragszeilen(Einsatz e) => [
+    for (final z in e.auftrag) (null, z),
+    if (_gewarnt(context.read<MetaStore>(), e)) (null, oberflaeche.einsatz_gewarnt),
+  ];
+
   void _raus() => context.canPop() ? context.pop() : context.go(Routes.einsaetze);
 
   void _fertig(Einsatz e, EinsatzErgebnis r) {
@@ -64,6 +92,7 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
       _ergebnis = r;
       _teil = 2;
     });
+    unawaited(_stimmen.lies([for (final z in r.ungesehen ? e.gut : e.gesehen) (null, z)]));
   }
 
   @override
@@ -95,6 +124,7 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
               einsatz: e,
               daten: snap.data!.$2,
               merker: _merker(context.read<MetaStore>(), e),
+              stimmen: _stimmen,
               wartet: wartet,
               onFertig: (r) => _fertig(e, r),
               onRaus: () => setState(() {
@@ -122,16 +152,38 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
     if (e.nr > 1 && (meta.einsatz('${e.akte}_${e.nr - 1}')?.gesehen ?? false)) 'gewarnt',
   };
 
-  void _los() => setState(() {
-    // Das Haus hinter dem Auftrag ist schon der neue Versuch.
-    if (_teil != 0) _versuch++;
-    _teil = 1;
-  });
+  void _los() {
+    _stimmen.still();
+    setState(() {
+      // Das Haus hinter dem Auftrag ist schon der neue Versuch.
+      if (_teil != 0) _versuch++;
+      _teil = 1;
+    });
+  }
+
+  /// Absätze, die der Erzähler vorliest, daneben der Knopf dazu.
+  Widget _erzaehlt(BuildContext context, List<(String, TextStyle)> saetze) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (text, stil) in saetze)
+              Padding(
+                padding: const EdgeInsets.only(bottom: MMass.s12),
+                child: Lesezeile(stimmen: _stimmen, text: text, farbe: Color.lerp(MFarben.von(context).grund, MFarben.von(context).papier, 0.14)!, child: Text(text, style: stil)),
+              ),
+          ],
+        ),
+      ),
+      Hoerknopf(key: const ValueKey('einsatz-hoeren'), stimmen: _stimmen, zeilen: [for (final (text, _) in saetze) (null, text)]),
+    ],
+  );
 
   Widget _auftrag(BuildContext context, Einsatz e) {
     final l = L.of(context), t = MSchrift.von(context), f = MFarben.von(context);
     final meta = context.watch<MetaStore>(), stand = meta.einsatz(e.id);
-    final gewarnt = _merker(meta, e).contains('gewarnt') && e.wachen.any((w) => w.wenn == 'gewarnt');
     return MRahmen(
       marke: '${l.einsatz_titel}  ·  ${l.einsatz_nacht(e.nr)}',
       titel: e.titel,
@@ -143,8 +195,10 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final z in e.auftrag) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(z, style: t.text.copyWith(fontSize: 19, height: 1.5))),
-          if (gewarnt) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(l.einsatz_gewarnt, style: t.text.copyWith(color: f.akzentHell))),
+          _erzaehlt(context, [
+            for (final z in e.auftrag) (z, t.text.copyWith(fontSize: 19, height: 1.5)),
+            if (_gewarnt(meta, e)) (l.einsatz_gewarnt, t.text.copyWith(color: f.akzentHell)),
+          ]),
           const SizedBox(height: MMass.s8),
           _Sterne(einsatz: e, da: [for (final s in const [1, 2, 4]) stand?.hat(s) ?? false]),
           if (stand != null) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.einsatz_bestzeit(alsZeit(stand.bestzeit)), style: t.leise)),
@@ -192,8 +246,7 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final z in r.ungesehen ? e.gut : e.gesehen)
-            Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(z, style: t.text.copyWith(fontSize: 20, height: 1.5))),
+          _erzaehlt(context, [for (final z in r.ungesehen ? e.gut : e.gesehen) (z, t.text.copyWith(fontSize: 20, height: 1.5))]),
           const SizedBox(height: MMass.s12),
           _Sterne(einsatz: e, da: [r.ungesehen, r.schnell, r.gruendlich]),
           const SizedBox(height: MMass.s12),
@@ -236,10 +289,13 @@ class _Sterne extends StatelessWidget {
 
 /// Das Spiel im Haus.
 class EinsatzSpiel extends StatefulWidget {
-  const EinsatzSpiel({super.key, required this.einsatz, required this.daten, required this.merker, required this.onFertig, required this.onRaus, this.wartet = false});
+  const EinsatzSpiel({super.key, required this.einsatz, required this.daten, required this.merker, required this.onFertig, required this.onRaus, this.stimmen, this.wartet = false});
   final Einsatz einsatz;
   final PartyDaten daten;
   final Set<String> merker;
+
+  /// Der Erzähler liest vor, was man findet und was daraus wird.
+  final Szenenstimmen? stimmen;
 
   /// Davor liegt noch der Auftrag: Das Haus entsteht schon, aber nichts darin rührt sich.
   final bool wartet;
@@ -260,7 +316,10 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
       _schloss = schloss;
       _szene = 0;
     }),
-    onMeldung: (m) => _auf(() => _meldung = m),
+    onMeldung: (m) {
+      if (mounted) widget.stimmen?.sprich(null, m.text);
+      _auf(() => _meldung = m);
+    },
     onErwischt: () => _auf(() => _erwischt = true),
     onEnde: (r) {
       if (mounted) widget.onFertig(r);
@@ -502,10 +561,13 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         MKnopf(
           text: l.einsatz_weiter,
           breit: true,
-          onPressed: () => _auf(() {
-            _meldung = null;
-            if (m.aufgabe?.wahl != null) _wahl = m.aufgabe;
-          }),
+          onPressed: () {
+            widget.stimmen?.still();
+            _auf(() {
+              _meldung = null;
+              if (m.aufgabe?.wahl != null) _wahl = m.aufgabe;
+            });
+          },
         ),
       ]);
     }
@@ -521,6 +583,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
             breit: true,
             onPressed: () {
               context.read<MetaStore>().merkeEinsatz(o.id, [for (final x in w.optionen) x.id]);
+              widget.stimmen?.sprich(null, o.folge);
               _auf(() {
                 _wahl = null;
                 _folge = o.folge;
@@ -534,7 +597,14 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
       return tafel(key: const ValueKey('folge'), unten: true, [
         Text(text, style: t.text.copyWith(fontSize: 18, height: 1.45)),
         const SizedBox(height: MMass.s16),
-        MKnopf(text: l.einsatz_weiter, breit: true, onPressed: () => _auf(() => _folge = null)),
+        MKnopf(
+          text: l.einsatz_weiter,
+          breit: true,
+          onPressed: () {
+            widget.stimmen?.still();
+            _auf(() => _folge = null);
+          },
+        ),
       ]);
     }
     if (_erwischt) {

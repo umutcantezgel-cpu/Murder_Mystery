@@ -73,11 +73,12 @@ void _schabracke(Canvas c, double breite, double hoehe) {
 
 /// Die kleine Bühne über jeder Ansage: Der Vorhang ist zu, davor steht Philomena Samt im Licht.
 class Buehne extends StatelessWidget {
-  const Buehne({super.key, required this.hoehe, this.leer = false, this.ansagerin, this.look = philomena});
+  const Buehne({super.key, required this.hoehe, this.leer = false, this.ansagerin, this.look = philomena, this.wer = 'philomena'});
   final double hoehe;
 
-  /// Wer im Licht steht.
+  /// Wer im Licht steht, und seine Kennung unter den Stimmen.
   final LookDef look;
+  final String wer;
 
   /// Nur Vorhang und Rampe, für Bilder ohne die Ansagerin.
   final bool leer;
@@ -109,10 +110,40 @@ class Buehne extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: switch (ansagerin) {
-      final a? => ListenableBuilder(listenable: a, builder: (_, _) => _bild(a.redet)),
+      final a? => ListenableBuilder(listenable: a, builder: (_, _) => _bild(a.redet && (a.wer ?? wer) == wer)),
       null => _bild(false),
     },
   );
+}
+
+/// Ein Bild, das ein Stück vortritt, solange seine Person zu hören ist.
+class Redebild extends StatelessWidget {
+  const Redebild({super.key, required this.ansagerin, required this.wer, required this.child});
+  final Ansagerin? ansagerin;
+  final String wer;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = ansagerin, akzent = MFarben.von(context).akzent;
+    if (a == null) return child;
+    return ListenableBuilder(
+      listenable: a,
+      builder: (_, kind) {
+        final an = a.redet && a.wer == wer;
+        return AnimatedScale(
+          scale: an ? 1.07 : 1,
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 180),
+          child: DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(MMass.r6), border: an ? Border.all(color: akzent, width: 3.5) : null),
+            child: kind,
+          ),
+        );
+      },
+      child: child,
+    );
+  }
 }
 
 class _Buehnenmaler extends CustomPainter {

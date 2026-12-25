@@ -423,7 +423,7 @@ Franzi (VCTK, `charles`, zweieinhalb Halbtöne höher).
 
 ## Musik der Spielteile
 
-`stuecke/spiele.dart`: vierzehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
+`stuecke/spiele.dart`: siebzehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
 stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `assets/klang/stimme/schauplatz/`, Handys laden sie nach.
 
 | Datei | Titel | Wo |
@@ -436,12 +436,16 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_wette` | Wer fertig ist, wird ungezogen | Um die Wette |
 | `musik_spiel_bunt` | Dieser Vorhang klemmt nur manchmal | Der bunte Abend |
 | `musik_spiel_bunt_ansage` | Bis der Hut sitzt | Der bunte Abend, unter den Ansagen |
+| `musik_spiel_bunt_hinten` | Auf losen Brettern | Der bunte Abend, hinter dem Vorhang |
 | `musik_spiel_sendung` | Studio B, bitte Ruhe | Auf Sendung (Poldis Walzer aus „Sendeschluss 1961“, neu gesetzt) |
 | `musik_spiel_ohr` | Zwei verschiedene Schuhe | Der Ohrenzeuge (derselbe Walzer am Klavier) |
 | `musik_spiel_peilwagen` | Links ist es leiser | Der Peilwagen |
 | `musik_spiel_jagd`, `…_spannung` | Zwei Wagen, ein Fuchs | Die Fuchsjagd, zwei Spuren |
 | `musik_spiel_unruh`, `…_spannung` | Die Uhr geht vor | Das Haus Unruh, zwei Spuren |
 | `musik_spiel_gericht`, `…_spannung` | Die andere Hälfte des Satzes | Vor Gericht, zwei Spuren |
+| `musik_spiel_buero`, `…_spannung` | Hier wird aufgemacht | Dein Büro, zwei Spuren (das Motiv der Detektei in Dur) |
+| `musik_spiel_geruecht` | Ich sag es nur dir | Das Gerücht: vier Takte wandern durch die Kapelle, und jeder versteht einen Ton falsch |
+| `musik_spiel_kasse` | Kassandra behält recht | Die Abendkasse: Foyer vor der Vorstellung, hinter der Saaltür stimmt das Orchester |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für

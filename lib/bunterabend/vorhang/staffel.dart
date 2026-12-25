@@ -44,7 +44,7 @@ class Hausmensch {
   final bool gross, links;
   final Schritt schritt;
 
-  LookDef get look => _looks[id]!;
+  LookDef get look => lookAusDemTheater(id);
 
   String merkmale(L l) => [
     gross ? l.vorhang_gross : l.vorhang_klein,
@@ -52,6 +52,9 @@ class Hausmensch {
     switch (schritt) { Schritt.laut => l.vorhang_laut, Schritt.quietscht => l.vorhang_quietscht, Schritt.leise => l.vorhang_leise },
   ].join(' · ');
 }
+
+/// Wie jemand aus dem Theater Nadelöhr aussieht, auch außerhalb der Staffel: Kassandra sitzt an der Abendkasse.
+LookDef lookAusDemTheater(String id) => _looks[id]!;
 
 const _looks = {
   'pankraz': LookDef(coat: '#4A5A6B', skin: '#D9A884', hair: '#5A3E2B', hat: 'cap', build: 'broad', gender: 'm', clothing: 'Blaue Latzhose, kariertes Hemd', feature: 'Buschiger Schnurrbart, kräftiges Kinn'),

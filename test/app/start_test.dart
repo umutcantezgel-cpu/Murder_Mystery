@@ -157,6 +157,31 @@ void main() {
     mitten.dispose();
   });
 
+  testWidgets('Die Startseite geht bei dem Film auf, den man zuletzt gespielt hat, nicht beim zuletzt angesehenen', (tester) async {
+    DetekteiSeite.zuletzt = null;
+    addTearDown(() => DetekteiSeite.zuletzt = null);
+    handy(tester, 390, 1);
+    late MetaStore stand;
+    final state = await starte(tester, vorher: (m) => (stand = m).merkeGespielt('nacht'));
+    expect(find.text('Hineinschleichen'), findsOneWidget);
+    await tester.tap(find.text('Hineinschleichen'));
+    await warten(tester);
+    expect(stand.zuletztGespielt, 'nacht');
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+
+    // Nur angesehen: Der Film steht groß da, gemerkt ist er erst nach dem Öffnen.
+    DetekteiSeite.zuletzt = 'strasse';
+    final neu = await starte(tester, vorher: (m) => (stand = m).merkeGespielt('nacht'));
+    expect(find.text('Auftrag annehmen'), findsOneWidget);
+    expect(stand.zuletztGespielt, 'nacht');
+    await tester.tap(find.text('Auftrag annehmen'));
+    await warten(tester);
+    expect(stand.zuletztGespielt, 'strasse');
+    await tester.pumpWidget(const SizedBox.shrink());
+    neu.dispose();
+  });
+
   testWidgets('Die Nachteinsätze: „Hineinschleichen“ führt in die nächste offene Nacht', (tester) async {
     DetekteiSeite.zuletzt = 'nacht';
     handy(tester, 390, 1);

@@ -5,6 +5,8 @@ import '../../kabinett/siegerehrung.dart' show Brustbild;
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'orte_bild.dart';
+import '../ansagerin.dart';
+import '../buehne.dart' show Redebild;
 import 'staffel.dart';
 
 /// Ein Fund, wie er im Notizbuch steht: wo, von wem, und ob ihn nur diese Person kennt.
@@ -14,7 +16,7 @@ typedef Notiz = ({Theaterort ort, String text, String von, bool geheim});
 ///
 /// Ohne [onWahl] streicht ein Tipp jemanden aus, das bleibt auf diesem Gerät. Mit [onWahl] klagt er an.
 class Notizbuch extends StatelessWidget {
-  const Notizbuch({super.key, required this.folge, required this.leute, required this.funde, required this.gestrichen, this.onStrich, this.gewaehlt, this.onWahl});
+  const Notizbuch({super.key, required this.folge, required this.leute, required this.funde, required this.gestrichen, this.onStrich, this.gewaehlt, this.onWahl, this.ansagerin});
   final Folge folge;
   final Map<String, Hausmensch> leute;
   final List<Notiz> funde;
@@ -22,6 +24,9 @@ class Notizbuch extends StatelessWidget {
   final ValueChanged<int>? onStrich;
   final int? gewaehlt;
   final ValueChanged<int>? onWahl;
+
+  /// Lässt alle noch einmal selbst zu Wort kommen.
+  final Ansagerin? ansagerin;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +69,7 @@ class Notizbuch extends StatelessWidget {
             children: [
               Stack(
                 children: [
-                  Brustbild(p.look, breite: groesse, hoehe: groesse * 1.12),
+                  Redebild(ansagerin: ansagerin, wer: folge.leute[i].wer, child: Brustbild(p.look, breite: groesse, hoehe: groesse * 1.12)),
                   if (weg) Positioned.fill(child: CustomPaint(painter: const _Strich())),
                 ],
               ),

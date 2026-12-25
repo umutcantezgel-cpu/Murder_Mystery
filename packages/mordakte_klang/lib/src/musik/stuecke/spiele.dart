@@ -800,3 +800,257 @@ Partitur spielGericht() {
     ..spiele('F1:4 | E1:4 | Eb2:4 | D2:4 | Db2:4 | C2:4 | G1:4 | C2:3.5 r:.5 |', takt: 33, v: 0.42);
   return p;
 }
+
+/// Hinter der Bühne, während vorn die Vorstellung läuft: „Auf losen Brettern“. Erst schleicht ein Fagott
+/// zwischen den Kulissen herum. Dann spielt jemand den Walzer, zu dem hier einmal zwei Leute getanzt
+/// haben, bevor die Bühne fertig war. Der eine von ihnen klatscht einen halben Takt zu früh.
+Partitur spielBuntHinten() {
+  final p = Partitur(tempo: 120, zaehler: 3, takte: 64, raum: Raum.saal, samen: 1318, glanz: 0.7);
+  String eins(String s) => '${[for (final t in s.split(' ')) '$t:1 r:2'].join(' | ')} |';
+  const akkA = 'G3+Bb3+D4 G3+Bb3+D4 F#3+A3+D4 F#3+C4+D4 G3+C4+Eb4 A3+C4+Eb4 F#3+A3+D4 F#3+C4+D4 G3+Bb3+D4 G3+B3+F4 G3+C4+Eb4 G3+C4+Eb4 G3+Db4+Eb4 F#3+C4+D4 G3+Bb3+D4 F#3+C4+D4';
+  const akkB = 'F3+Bb3+D4 F3+Bb3+D4 G3+Bb3+Eb4 A3+Eb4+F4 A3+D4+F4 G3+B3+F4 G3+Bb3+Eb4 A3+Eb4+F4 F3+Bb3+D4 Ab3+Bb3+D4 G3+Bb3+Eb4 Gb3+Bb3+Eb4 F3+Bb3+D4 F3+B3+D4 G3+Bb3+Eb4 F3+Bb3+D4';
+  const bassA = 'G2 D2 F#2 D2 C2 Eb2 D2 A1 G2 F2 Eb2 C2 Eb2 D2 G2 D2', bassB = 'Bb1 D2 C2 F2 D2 G2 C2 F2 Bb1 Ab1 G1 Gb1 F1 G1 C2 Bb1';
+  p.stimme('bass', klang: pizzicato, pegel: -20.5, hall: 0.2, locker: 0.008)
+    ..spiele(eins(bassA), v: 0.46)
+    ..spiele(eins(bassB), takt: 17, v: 0.44)
+    ..spiele(eins(bassA), takt: 33, v: 0.48)
+    ..spiele(eins(bassB), takt: 49, v: 0.5);
+  // Auf Zehenspitzen: Grundton, Terz, große Septime, Quinte.
+  const schleicht = 'r:1 G2:1 Bb2:1 | F#3:2 D3:1 | r:1 F#2:1 A2:1 | C3:2 A2:1 | r:1 C3:1 Eb3:1 | A3:2 G3:1 | F#3:1 r:1 A2:1 | D3:1 r:2 | '
+      'r:1 G2:1 Bb2:1 | F3:2 D3:1 | r:1 Eb3:1 D3:1 | C3:1 G2:1 Eb2:1 | Bb2:1 r:1 Db3:1 | C3:1 A2:1 F#2:1 | G2:1 r:1 D3:1 | G2:1 r:2 |';
+  p.stimme('fagott', linie: LinienArt.fagott, pegel: -21.5, hall: 0.24, lage: -0.3, locker: 0.014)
+    ..spiele(schleicht, v: 0.5)
+    ..spiele(schleicht, takt: 33, v: 0.52);
+  // Oben auf dem Schnürboden antwortet etwas Kleines. Es hat keine Schuhe an.
+  p.stimme('xylophon', klang: xylophon, pegel: -28, hall: 0.36, lage: 0.42, locker: 0.01)
+    ..spiele('r:3 | r:3 | r:3 | r:1 F#5:.5 A5:.5 C6:1 | r:3 | r:3 | r:3 | r:1 D5:.5 F#5:.5 A5:1 | r:3 | r:3 | r:3 | r:1 G5:.5 Eb5:.5 C5:1 | r:3 | r:3 | r:1 Bb5:1 G5:1 | r:3 |', v: 0.42)
+    ..spiele('r:3 | r:1 D6:1 r:1 | r:3 | r:1 F#5:.5 A5:.5 C6:1 | r:3 | r:1 Eb6:1 r:1 | r:3 | r:1 D5:.5 F#5:.5 A5:1 | r:3 | r:1 B5:1 r:1 | r:3 | r:1 G5:.5 Eb5:.5 C5:1 | r:3 | r:3 | r:1 Bb5:1 G5:1 | r:3 |', takt: 33, v: 0.44);
+  p.stimme('klavier', klang: filzklavier, pegel: -25, hall: 0.26, lage: 0.12, locker: 0.012)
+    ..begleite(akkA, const ['2:.4@.3'], v: 0.4)
+    ..begleite(akkB, const ['1:.8@.34 2:.8@.28'], takt: 17, v: 0.44)
+    ..begleite(akkA, const ['1:.4@.24 2:.4@.32'], takt: 33, v: 0.42)
+    ..begleite(akkB, const ['1:.8@.38 2:.8@.32'], takt: 49, v: 0.48);
+  // Der Walzer.
+  const tanz = 'D5:2 F5:1 | Bb5:2 A5:1 | G5:2 Eb5:1 | C5:2.5 r:.5 | D5:2 F5:1 | B5:2 A5:1 | G5:1 F5:1 Eb5:1 | D5:1 C5:1.5 r:.5 | '
+      'D5:2 F5:1 | D6:2 Bb5:1 | Bb5:2 G5:1 | Gb5:2.5 r:.5 | F5:2 D5:1 | Eb5:1 D5:1 B4:1 | C5:1 Eb5:1 A4:1 | Bb4:2 r:1 |';
+  p.stimme('celesta', klang: celesta, pegel: -22.5, hall: 0.4, lage: 0.25, locker: 0.012).spiele(tanz, takt: 17, v: 0.46);
+  p.stimme('cello', linie: LinienArt.cello, pegel: -20.5, hall: 0.36, lage: -0.12, locker: 0.014)
+      .spiele('D4:2 F4:1 | Bb4:2 A4:1 | G4:2 Eb4:1 | C4:2.5 r:.5 | D4:2 F4:1 | B4:2 A4:1 | G4:1 F4:1 Eb4:1 | D4:1 C4:1.5 r:.5 | D4:2 F4:1 | D5:2 Bb4:1 | Bb4:2 G4:1 | Gb4:2.5 r:.5 | F4:2 D4:1 | Eb4:1 D4:1 B3:1 | C4:1 Eb4:1 A3:1 | Bb3:2 r:1 |', takt: 49, v: 0.5);
+  // Und beim zweiten Mal tanzt noch jemand mit.
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -23.5, hall: 0.34, lage: 0.32, locker: 0.014)
+      .spiele('F5:3 | D5:2 F5:1 | Eb5:3 | A5:1 G5:1 Eb5:1 | F5:3 | D5:2 F5:1 | Eb5:1 D5:1 C5:1 | F5:1 Eb5:1.5 r:.5 | F5:3 | Ab5:2 F5:1 | Eb5:3 | Eb5:1 Db5:1 Bb4:1 | D5:3 | B4:1 D5:1 F5:1 | Eb5:1 C5:1 Eb5:1 | D5:2 r:1 |', takt: 49, v: 0.42);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -28, hall: 0.42, lage: 0.02)
+    ..spiele('F3+Bb3+D4:6 | G3+Bb3+Eb4:3 | A3+C4+F4:3 | A3+D4+F4:3 | G3+B3+F4:3 | G3+Bb3+Eb4:3 | A3+C4+F4:3 | F3+Bb3+D4:3 | Ab3+Bb3+D4:3 | G3+Bb3+Eb4:3 | Gb3+Bb3+Eb4:3 | F3+Bb3+D4:3 | F3+B3+D4:3 | G3+Bb3+Eb4:3 | F3+Bb3+D4:2.5 r:.5 |', takt: 17, v: 0.32)
+    ..spiele('F3+Bb3+D4:6 | G3+Bb3+Eb4:3 | A3+C4+F4:3 | A3+D4+F4:3 | G3+B3+F4:3 | G3+Bb3+Eb4:3 | A3+C4+F4:3 | F3+Bb3+D4:3 | Ab3+Bb3+D4:3 | G3+Bb3+Eb4:3 | Gb3+Bb3+Eb4:3 | F3+Bb3+D4:3 | F3+B3+D4:3 | G3+Bb3+Eb4:3 | F3+Bb3+D4:2.5 r:.5 |', takt: 49, v: 0.38);
+  p.stimme('besen', klang: besenTipp, pegel: -35, hall: 0.12, lage: -0.1, locker: 0.006)
+    ..muster('4.3.3.', takt: 17, anzahl: 16)
+    ..muster('4.3.3.', takt: 49, anzahl: 16);
+  p.stimme('uhr', klang: uhrtick, pegel: -33, hall: 0.24, lage: -0.45, locker: 0)
+    ..muster('5.....', anzahl: 16, ton: 'E5')
+    ..muster('5.....', takt: 33, anzahl: 16, ton: 'E5');
+  // Reihe neun.
+  p.stimme('hand', klang: schnipsen, pegel: -27, hall: 0.55, lage: 0.6, locker: 0)
+    ..muster('...6..', takt: 31)
+    ..muster('...6..', takt: 63);
+  return p;
+}
+
+/// „Hier wird aufgemacht“, dein Büro. Die vier Töne der Detektei (Grundton, Terz, Septime, Quinte)
+/// stehen hier zum ersten Mal in Dur. Ein Bass, ein Klavier und jemand, der dabei pfeift: So klingt
+/// ein leeres Zimmer, in dem man gern sitzt. Die zweite Spur sind die Leute. Je voller das Büro
+/// steht, desto mehr von ihnen spielen mit.
+Partitur spielBuero() {
+  final p = Partitur(tempo: 92, zaehler: 4, takte: 48, swing: 0.62, raum: Raum.saal, samen: 1319, glanz: 0.8);
+  const akkA = 'E3+A3+C4 F3+A3+C4 F3+Bb3+D4 E3+Bb3+D4 G3+C4+E4 F#3+C4+Eb4 F3+Bb3+D4 F3+Bb3+C4/E3+Bb3+C4 E3+A3+C4 Eb3+A3+C4 F3+A3+D4 F3+G3+Db4 G3+C4+E4 F3+B3+D4 F3+Bb3+D4/E3+Bb3+D4 D3+A3+C4';
+  const akkB = 'F3+A3+D4 G3+Bb3+E4 G3+C4+E4 F3+A3+C4 F3+Bb3+D4 E3+Bb3+D4 E3+A3+C4 Eb3+A3+C4 F3+A3+D4 F3+Ab3+D4 F3+A3+C4 F#3+C4+Eb4 F3+B3+D4 F3+A3+B3 F3+Bb3+D4 E3+Bb3+Db4';
+  const akkC = 'E3+A3+C4 F3+A3+C4 F3+Bb3+D4 E3+Bb3+D4 F3+A3+C#4 F3+A3+C4/F3+B3+D4 F3+Bb3+D4 F3+Bb3+C4/E3+Bb3+C4 E3+A3+C4 Eb3+A3+C4 F3+A3+D4 F3+G3+Db4 G3+C4+E4 F3+B3+D4 F3+Bb3+D4/E3+Bb3+D4 D3+A3+C4';
+
+  p.stimme('bass', klang: kontrabass, pegel: -22, hall: 0.06, locker: 0.012)
+    ..spiele('F2:2 C2:1.5 E2:.5 | D2:2 A1:2 | G1:2 D2:1.5 F2:.5 | C2:2 E2:1 G2:1 | A1:2 E2:2 | D2:2 F#2:1 A2:1 | G2:2 D2:1 Bb1:1 | C2:2 G1:1 E2:1 | '
+        'F2:2 C2:1.5 F2:.5 | Eb2:2 C2:1 A1:1 | Bb1:2 F2:2 | Bb1:2 Db2:1 G1:1 | A1:2 C2:2 | Ab1:2 B1:1 D2:1 | G1:2 C2:2 | F2:1 C2:1 F1:1 r:1 |', v: 0.62)
+    // Zwei Schritte werden vier: Jemand geht auf und ab und denkt.
+    ..spiele('Bb1:1 D2:1 F2:1 A2:1 | Bb2:1 G2:1 E2:1 C2:1 | A1:1 C2:1 E2:1 G2:1 | D2:1 F2:1 A2:1 F2:1 | G1:1 Bb1:1 D2:1 F2:1 | C2:1 E2:1 G2:1 Bb2:1 | F2:1 E2:1 D2:1 C2:1 | Eb2:1 C2:1 A1:1 F1:1 | '
+        'Bb1:1 D2:1 F2:1 D2:1 | B1:1 D2:1 F2:1 Ab2:1 | C2:1 F2:1 A2:1 F2:1 | D2:1 F#2:1 A2:1 C2:1 | G1:1 B1:1 D2:1 F2:1 | G2:1 F2:1 D2:1 B1:1 | G1:1 Bb1:1 D2:1 F2:1 | C2:1 Bb1:1 G1:1 E2:1 |', takt: 17, v: 0.58)
+    ..spiele('F2:2 C2:1.5 E2:.5 | D2:2 A1:2 | G1:2 D2:1.5 F2:.5 | C2:2 E2:1 G2:1 | D2:2 A1:2 | D2:2 G1:2 | G2:2 D2:1 Bb1:1 | C2:2 G1:1 E2:1 | '
+        'F2:2 C2:1.5 F2:.5 | Eb2:2 C2:1 A1:1 | Bb1:2 F2:2 | Bb1:2 Db2:1 G1:1 | A1:2 C2:2 | Ab1:2 B1:1 D2:1 | G1:2 C2:2 | F2:1 C2:1 F1:1 r:1 |', takt: 33, v: 0.62);
+  p.stimme('klavier links', klang: filzklavier, pegel: -27.5, hall: 0.22, lage: -0.14, locker: 0.014)
+    ..begleite(akkA, const ['0:1.4@.42 2.5:1.1@.32', '1:1.2@.36 2.5:1.2@.34'], v: 0.42)
+    ..begleite(akkB, const ['.5:1@.36 2:1.6@.4', '0:1.2@.4 1.5:2@.34'], takt: 17, v: 0.42)
+    ..begleite(akkC, const ['0:1.4@.44 2.5:1.1@.34', '1:1.2@.38 2.5:1.2@.36'], takt: 33, v: 0.44);
+  // Dieselben vier Töne, eine Terz heller.
+  const weise = 'F4:.5 A4:.5 E5:2 r:1 | C5:1 A4:.5 F4:1.5 r:1 | G4:.5 Bb4:.5 F5:2 r:1 | E5:1 D5:.5 Bb4:1.5 r:1 | ';
+  const schluss = 'F4:.5 A4:.5 E5:2 r:1 | Eb5:1 C5:.5 A4:1.5 r:1 | Bb4:.5 D5:.5 A5:2 F5:1 | G5:1 F5:.5 Db5:1.5 r:1 | C5:1 F5:.5 A4:.5 C5:2 | B4:1 D5:.5 F5:.5 Ab4:2 | Bb4:1 A4:.5 G4:.5 E4:1 G4:1 | F4:2 r:2 |';
+  p.stimme('klavier', klang: barklavier, pegel: -22, hall: 0.24, lage: 0.06, locker: 0.012)
+    ..spiele('$weise A4:.5 C5:.5 G5:1.5 E5:.5 C5:1 | Eb5:1 C5:.5 F#4:1.5 r:1 | r:.5 G4:.5 Bb4:.5 D5:.5 F5:1 D5:1 | C5:1.5 Bb4:.5 G4:1 r:1 | $schluss', v: 0.54)
+    ..spiele('r:4 | r:4 | r:4 | r:2.5 A4:.5@.4 C5:.5@.4 F5:.5@.42 | r:4 | r:4 | r:2 C5:.5@.4 E5:.5@.4 A5:1@.42 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:3 E4:.5@.4 G4:.5@.44 |', takt: 17, v: 0.44)
+    // Und einmal, kurz, in Moll: So hat sie auf der Treppe geklungen, bevor jemand aufgemacht hat.
+    ..spiele('$weise r:1 D4:.5 F4:.5 C#5:2 | C5:.5 B4:.5 A4:2 r:1 | r:.5 G4:.5 Bb4:.5 D5:.5 F5:1 D5:1 | C5:1.5 Bb4:.5 G4:1 r:1 | $schluss', takt: 33, v: 0.58);
+  p.stimme('cello', linie: LinienArt.cello, pegel: -22.5, hall: 0.32, lage: -0.1, locker: 0.014)
+      .spiele('D4:1.5 F4:.5 A4:2 | G4:1.5 E4:.5 C4:2 | C4:1.5 E4:.5 G4:2 | F4:1.5 D4:.5 A3:2 | Bb3:1.5 D4:.5 F4:1 A4:1 | G4:1 Bb4:1 E4:2 | A4:3 G4:.5 F4:.5 | Eb4:3 r:1 | '
+          'D4:1.5 F4:.5 D5:2 | D5:1 B4:1 Ab4:1 F4:1 | C5:2 A4:2 | C5:1 A4:1 F#4:2 | B4:1.5 G4:.5 F4:2 | D4:1 F4:1 A4:1 B4:1 | Bb4:3 A4:.5 G4:.5 | E4:2 Db4:1 r:1 |', takt: 17, v: 0.5);
+  // Jemand pfeift bei der Arbeit. Es ist vermutlich Kubin.
+  p.stimme('pfeifen', linie: LinienArt.pfeifen, pegel: -29, hall: 0.4, lage: 0.3, locker: 0.02)
+      .spiele('F5:.5 A5:.5 E6:2 r:1 | Eb6:1 C6:.5 A5:1.5 r:1 | Bb5:.5 D6:.5 A6:2 F6:1 | G6:1 F6:.5 Db6:1.5 r:1 | C6:1 F6:.5 A5:.5 C6:2 | B5:1 D6:.5 F6:.5 Ab5:2 | Bb5:1 A5:.5 G5:.5 E5:1 G5:1 | F5:2 r:2 |', takt: 41, v: 0.42);
+  // Die Heizung hat auch einen Einsatz. Sie hat ein sehr gutes Gefühl für Pausen.
+  p.stimme('heizung', klang: heizrohr, pegel: -31, hall: 0.35, lage: -0.45, locker: 0.004)
+    ..spiele('r:1.5 C5:.5 C5:.5 F5:1.5 |', takt: 16, v: 0.4)
+    ..spiele('r:1.5 C5:.5 C5:.5 F5:1.5 |', takt: 48, v: 0.44);
+  p.stimme('uhr', klang: uhrtick, pegel: -36, hall: 0.2, lage: 0.45, locker: 0).muster('5...4...', anzahl: 48, ton: 'E5');
+
+  // --- Die Leute ---
+  p.stimme('gitarre', klang: schlaggitarre, pegel: -29, hall: 0.14, lage: 0.28, locker: 0.006, stamm: 'spannung')
+    ..begleite(akkA, const ['0:.5@.36 1:.5@.5 2:.5@.38 3:.5@.52'], v: 0.44)
+    ..begleite(akkB, const ['0:.5@.4 1:.5@.54 2:.5@.42 3:.5@.56'], takt: 17, v: 0.46)
+    ..begleite(akkC, const ['0:.5@.4 1:.5@.54 2:.5@.42 3:.5@.56'], takt: 33, v: 0.48);
+  p.stimme('besen', klang: besenKreis, pegel: -35, hall: 0.12, locker: 0.004, stamm: 'spannung').muster('5.6.', anzahl: 48, dauer: 1.4);
+  p.stimme('tipp', klang: besenTipp, pegel: -35.5, hall: 0.14, lage: 0.08, stamm: 'spannung').muster('..5...52..5..452', anzahl: 48, takteJeMuster: 2);
+  p.stimme('fuss', klang: hihatFuss, pegel: -39, hall: 0.1, lage: -0.3, stamm: 'spannung').muster('.5.5', anzahl: 48);
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -23.5, hall: 0.32, lage: -0.3, locker: 0.014, stamm: 'spannung')
+    ..spiele('r:2 C4:1 E4:1 | D4:2.5 r:1.5 | r:2 D4:1 F4:1 | E4:2.5 r:1.5 | r:2 E4:1 G4:1 | F#4:2 Eb4:1 r:1 | D4:3 r:1 | E4:2 G4:1 Bb4:1 | '
+        'A4:2 r:2 | r:2 A4:1 C5:1 | D5:3 r:1 | Db5:2 Bb4:1 r:1 | A4:2 C5:1 r:1 | B4:2 Ab4:1 r:1 | Bb4:1 D5:1 C5:1 Bb4:1 | A4:1.5 C5:.5 F5:1 r:1 |', v: 0.48)
+    ..spiele('r:3 F5:.5 D5:.5 | E5:2 r:2 | r:3 E5:.5 C5:.5 | D5:2 r:2 | r:2 D5:.5 F5:.5 A5:1 | A5:1 G5:.5 E5:1.5 r:1 | r:2 E5:.5 D5:.5 C5:1 | r:1 C5:.5 Eb5:.5 A5:1 G5:1 | '
+        'F5:3 r:1 | r:2 F5:1 D5:1 | F5:2 C5:2 | Eb5:3 r:1 | r:1 D5:.5 F5:.5 A5:1 G5:1 | F5:2 D5:1 r:1 | r:1 D5:1 F5:1 A5:1 | G5:1.5 E5:.5 Db5:1 r:1 |', takt: 17, v: 0.46)
+    ..spiele('r:2 C5:1 A4:1 | A4:2.5 r:1.5 | r:2 D5:1 Bb4:1 | Bb4:2.5 r:1.5 | r:3 A4:1 | A4:1 F4:1 G4:1 r:1 | Bb4:2 A4:1 Bb4:1 | A4:1.5 G4:.5 E4:1 Bb4:1 | '
+        'A4:3 r:1 | r:2 A4:1 C5:1 | D5:2 F5:1 D5:1 | Db5:2 Bb4:1 r:1 | A4:2 C5:1 r:1 | D5:2 B4:1 r:1 | D5:1 C5:.5 Bb4:.5 C5:1 E5:1 | F5:2 C5:1 r:1 |', takt: 33, v: 0.52);
+  p.stimme('vibraphon', klang: vibraphon, pegel: -27, hall: 0.36, lage: 0.4, nach: (b) => b.tremolo(5.2, 0.35), locker: 0.012, stamm: 'spannung')
+    ..spiele('r:4 | r:3 E5:.5 G5:.5 | r:4 | r:3 D5:.5 G5:.5 | r:4 | r:3 A5:.5 F#5:.5 | r:4 | r:4 | r:4 | r:4 | r:4 | r:3 G5:.5 Bb5:.5 | r:4 | r:4 | r:4 | r:2 D5:.5 A5:.5 C6:1 |', v: 0.42)
+    ..spiele('r:4 | r:2 Bb5:.5 G5:.5 E5:1 | r:4 | r:2 A5:.5 F5:.5 C5:1 | r:4 | r:3 D6:1 | C6:2 r:2 | r:4 | r:4 | r:1 B5:.5 D6:.5 F6:1 r:1 | r:4 | r:1 F#5:.5 A5:.5 C6:1 r:1 | r:4 | r:3 B5:.5 D6:.5 | r:4 | r:3 Bb5:.5 Db6:.5 |', takt: 17, v: 0.4)
+    ..spiele('C6:2 r:2 | r:3 E5:.5 G5:.5 | r:4 | r:3 D5:.5 G5:.5 | E5:2 r:2 | r:3 F5:.5 B5:.5 | r:4 | r:4 | r:3 C5:1 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:2 D5:.5 A5:.5 C6:1 |', takt: 33, v: 0.42);
+  // Beim letzten Mal klatschen zwei, die eigentlich nur kurz hereinschauen wollten.
+  p.stimme('schnipsen', klang: schnipsen, pegel: -33, hall: 0.3, lage: 0.55, locker: 0.008, stamm: 'spannung').muster('.5.5', takt: 41, anzahl: 7);
+  return p;
+}
+
+/// Im Foyer, bevor es losgeht: „Kassandra behält recht“. Hinter der Saaltür stimmt das Orchester. An der Kasse
+/// weiß eine Celesta jedes Mal schon vorher, wie die Klarinette gleich weitermacht. Die glaubt ihr nicht und
+/// spielt es dann doch.
+Partitur spielKasse() {
+  final p = Partitur(tempo: 112, zaehler: 4, takte: 40, swing: 0.62, raum: Raum.saal, samen: 1321, glanz: 0.7);
+  const akkA = 'F#3+A3+C#4 F#3+A3+D#4 G3+B3+D4 G3+C#4+E4 F#3+A3+D4/F#3+C4+D4 G3+B3+D4/G3+Bb3+E4 F#3+A3+D4 G3+B3+D4/G3+C#4+E4';
+  const akkEnde = 'F#3+A3+C#4 F#3+A3+D#4 G3+B3+D4 G3+C#4+E4 F#3+A3+D4/F#3+C4+D4 G3+B3+D4/G3+Bb3+E4 F#3+A3+D4/G3+C#4+E4 F#3+A3+B3';
+  const akkB = 'F#3+B3+D4 E3+A#3+C#4 F#3+A3+D4 G#3+D4+F#4 G3+C4+E4 F#3+C4+E4 F#3+B3+D4/G3+Bb3+E4 G3+D4+E4/G3+C#4+E4';
+  const bassA = 'D2:2 A1:2 | B1:2 F#2:1 D#2:1 | E2:2 B1:2 | A1:2 E2:1 C#2:1 | D2:2 C2:2 | B1:2 Bb1:2 | A1:2 B1:2 | E2:1 B1:1 A1:1 C#2:1 | ';
+  const bassEnde = 'D2:2 A1:2 | B1:2 F#2:1 D#2:1 | E2:2 B1:2 | A1:2 E2:1 C#2:1 | D2:2 C2:2 | B1:2 Bb1:2 | A1:2 A1:1 C#2:1 | D2:1 A1:1 D2:1 r:1 | ';
+
+  // Hinter der Saaltür: ein A, dann stimmen alle, wie sie wollen.
+  p.stimme('saal', klang: streicher, pegel: -33, hall: 0.8, lage: 0.35, kette: [() => Filter.tief(1100)])
+    ..spiele('A3:4@.4 | A3+E4:4@.5 | D3+A3+E4:4@.55 | G3+D4+A4:3@.5 r:1 |', v: 0.5)
+    ..spiele('A3:4@.4 | D3+A3:4@.45 | A3+E4:4@.5 | G3+D4+A4:3@.45 r:1 |', takt: 37, v: 0.5);
+  p.stimme('oboe im saal', linie: LinienArt.klarinette, pegel: -33, hall: 0.8, lage: 0.45, kette: [() => Filter.tief(1500)])
+    ..spiele('A4:4 | A4:3 r:1 | r:1 E5:.5 D5:.5 C#5:.5 B4:.5 A4:1 | r:4 |', v: 0.5)
+    ..spiele('r:4 | A4:4 | A4:2 D5:.25 E5:.25 F#5:.25 G5:.25 A5:1 | r:4 |', takt: 37, v: 0.5);
+  // Drinnen übt einer noch schnell seine vier Töne.
+  p.stimme('trompete im saal', linie: LinienArt.trompete, pegel: -35, hall: 0.85, lage: 0.5, kette: [() => Filter.tief(1300)])
+    ..spiele('r:2 D4:.5 F4:.5 C5:1 | A4:2 r:2 |', takt: 3, v: 0.5)
+    ..spiele('r:3 D4:.5 F4:.5 | C5:1.5 r:2.5 | r:2 D4:.5 F4:.5 C5:1 | A4:1.5 r:2.5 |', takt: 21, v: 0.5);
+
+  p.stimme('bass', klang: kontrabass, pegel: -22, hall: 0.08, locker: 0.01)
+    ..spiele('r:4 | r:4 | r:4 | r:2 A1:1 C#2:1 | $bassA$bassEnde', v: 0.6)
+    ..spiele('G1:1 B1:1 D2:1 G2:1 | F#2:1 C#2:1 A#1:1 F#1:1 | B1:1 D2:1 F#2:1 A2:1 | E2:1 G#2:1 F#2:1 E2:1 | A1:1 C2:1 E2:1 G2:1 | D2:1 E2:1 F#2:1 D2:1 | G2:1 D2:1 Bb1:1 G1:1 | A1:2 E2:1 C#2:1 |', takt: 21, v: 0.58)
+    ..spiele(bassEnde, takt: 29, v: 0.62)
+    ..spiele('B1:2 E2:2 | A1:2 r:2 | r:4 | r:2 A1:1 C#2:1 |', takt: 37, v: 0.5);
+  p.stimme('klavier', klang: barklavier, pegel: -26.5, hall: 0.2, lage: -0.2, locker: 0.012)
+    ..begleite(akkA, const ['1:.6@.42 2.5:.5@.36 3:.6@.4', '.5:.5@.36 1:.8@.42 3:.6@.38'], takt: 5, v: 0.42)
+    ..begleite(akkEnde, const ['1:.6@.42 2.5:.5@.36 3:.6@.4', '.5:.5@.36 1:.8@.42 3:.6@.38'], takt: 13, v: 0.42)
+    ..begleite(akkB, const ['0:1.4@.42 2:1.6@.4', '0:1.4@.42 1.5:2@.38'], takt: 21, v: 0.42)
+    ..begleite(akkEnde, const ['1:.6@.46 2.5:.5@.38 3:.6@.44', '.5:.5@.38 1:.8@.46 3:.6@.42'], takt: 29, v: 0.46);
+  p.stimme('zupfer', klang: pizzicato, pegel: -28, hall: 0.3, lage: 0.25, locker: 0.008)
+    ..begleite(akkA, const ['1:.4@.5 3:.4@.5'], takt: 5, v: 0.5)
+    ..begleite(akkEnde, const ['1:.4@.5 3:.4@.5'], takt: 13, v: 0.5)
+    ..begleite(akkEnde, const ['1:.4@.56 2.5:.4@.4 3:.4@.56'], takt: 29, v: 0.54);
+
+  const weise = 'F#4:1 A4:.5 C#5:1.5 B4:1 | A4:1 F#4:.5 D#4:1.5 r:1 | G4:1 B4:.5 D5:1.5 C#5:1 | B4:1 G4:.5 E4:1.5 r:1 | F#4:.5 A4:.5 D5:1 C5:1 A4:1 | B4:1.5 D5:.5 Bb4:1 G4:1 | ';
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -20.5, hall: 0.3, lage: -0.12, locker: 0.012)
+    ..spiele('$weise A4:1.5 F#4:.5 B4:1 A4:1 | G4:1 E4:1 C#4:1 r:1 | $weise A4:1 D5:1 F#5:1 E5:1 | D5:2 r:2 |', takt: 5, v: 0.55)
+    ..spiele('r:4 | r:4 | r:4 | r:4 | E5:1.5 G5:.5 C5:1 B4:1 | A4:1.5 F#4:.5 C5:1 D5:1 | B4:1 D5:1 Bb4:1 E5:1 | D5:2 C#5:1 r:1 |', takt: 21, v: 0.55)
+    ..spiele('$weise A4:1 D5:1 F#5:1 E5:1 | D5:2 r:2 |', takt: 29, v: 0.6);
+  // Sie weiß es immer schon einen Takt vorher.
+  p.stimme('celesta', klang: celesta, pegel: -25.5, hall: 0.42, lage: 0.4, locker: 0.006)
+    ..spiele('r:4 | r:4 | r:4 | r:2 F#5:1 A5:.5 C#6:.5 | r:4 | r:2 r:.5 G5:.5 B5:.5 D6:.5 | r:4 | r:2 r:.5 F#5:.5 A5:.5 D6:.5 | r:2 B5:.5 D6:.5 Bb5:1 | r:2 r:.5 A5:.5 F#5:1 | r:3 G5:.5 E5:.5 | r:2 r:.5 F#5:.5 A5:.5 C#6:.5 | '
+        'r:4 | r:2 r:.5 G5:.5 B5:.5 D6:.5 | r:4 | r:2 r:.5 F#5:.5 A5:.5 D6:.5 | r:2 B5:.5 D6:.5 Bb5:1 | r:1 A5:.5 D6:.5 F#6:1 E6:1 | r:2 r:.5 D6:.5 r:1 | r:1 B5:.5 D6:.5 F#6:1.5 r:.5 |', v: 0.5)
+    ..spiele('r:4 | r:3 F#6:.5 A6:.5 | r:4 | r:2 E6:.5 G6:.5 C6:1 | r:4 | r:3 B5:.5 D6:.5 | r:4 | r:2 r:.5 F#5:.5 A5:.5 C#6:.5 |', takt: 21, v: 0.46)
+    ..spiele('r:4 | r:2 r:.5 G5:.5 B5:.5 D6:.5 | r:4 | r:2 r:.5 F#5:.5 A5:.5 D6:.5 | r:2 B5:.5 D6:.5 Bb5:1 | r:1 A5:.5 D6:.5 F#6:1 E6:1 | r:4 | r:1 D6:.5 F#6:.5 B6:2 |', takt: 29, v: 0.52);
+  // Die Garderobe hat eine eigene Meinung.
+  p.stimme('fagott', linie: LinienArt.fagott, pegel: -22, hall: 0.26, lage: 0.15, locker: 0.014)
+    ..spiele('B3:1.5 D4:.5 F#4:1 E4:1 | C#4:1.5 A#3:.5 F#3:2 | D4:1.5 F#4:.5 A4:1 G4:1 | F#4:1.5 D4:.5 G#3:2 | r:4 | r:2 C4:1 A3:1 | G3:2 Bb3:1 C#4:1 | D4:1 E4:1 A3:1 r:1 |', takt: 21, v: 0.52)
+    ..spiele('D3:1 F#3:.5 A3:1.5 r:1 | r:2 B3:1 A3:1 | G3:1 B3:.5 E3:1.5 r:1 | r:2 G3:1 E3:1 | D3:1 F#3:1 C3:1 D3:1 | G3:1.5 B3:.5 Bb3:1 C#4:1 | D4:1 A3:1 G3:1 C#3:1 | D3:2 r:2 |', takt: 29, v: 0.46);
+  p.stimme('geige', linie: LinienArt.geige, pegel: -26, hall: 0.4, lage: -0.4, locker: 0.014)
+      .spiele('r:4 | r:1 A5:.5 F#5:.5 D#5:2 | r:4 | r:1 B5:.5 G5:.5 E5:2 | F#5:1 A5:1 D6:1 C6:1 | B5:1.5 D6:.5 Bb5:2 | A5:1 D6:1 F#6:1 E6:1 | D6:3 r:1 |', takt: 29, v: 0.48);
+
+  p.stimme('besen', klang: besenKreis, pegel: -34, hall: 0.12, locker: 0.004).muster('5.6.', takt: 5, anzahl: 32, dauer: 1.1);
+  p.stimme('tipp', klang: besenTipp, pegel: -34, hall: 0.14, lage: 0.1).muster('..5...52..5..452', takt: 5, anzahl: 32, takteJeMuster: 2);
+  // Dreimal klingeln, dann bitte die Plätze einnehmen.
+  p.stimme('hausgong', klang: vibraphon, pegel: -27, hall: 0.6, lage: -0.45, nach: (b) => b.tremolo(5.4, 0.3)).spiele('A4:1.5 F#4:1.5 D4:1 | r:4 | A4:1.5 F#4:1.5 D4:1 | r:4 |', takt: 37, v: 0.5);
+  return p;
+}
+
+/// Das Gerücht: „Ich sag es nur dir“, c-Moll auf Zehenspitzen. Die Klarinette flüstert vier Takte
+/// weiter, und jeder, der sie hört, versteht einen Ton falsch. Am Ende steht es in der Zeitung,
+/// in C-Dur, mit gestopfter Trompete, und die Klarinette erkennt es nicht wieder.
+Partitur spielGeruecht() {
+  final p = Partitur(tempo: 118, zaehler: 4, takte: 40, swing: 0.6, raum: Raum.zimmer, samen: 1323, glanz: 0.6);
+  // Bass: schleicht, bleibt stehen, horcht.
+  const schritt = 'C2:.5 r:1 G1:.5 C2:.5 r:1.5 | B1:.5 r:1 G1:.5 D2:.5 r:1.5 | Bb1:.5 r:1 F1:.5 Bb1:.5 r:1.5 | Eb2:.5 r:.5 Bb1:.5 r:.5 G1:.5 r:.5 B1:.5 r:.5 | ';
+  p.stimme('bass', klang: kontrabass, pegel: -23, hall: 0.1, locker: 0.006)
+    ..spiele('$schritt $schritt $schritt $schritt', v: 0.55)
+    // Es spricht sich herum: Aus dem Schleichen wird Gehen.
+    ..spiele('C2:1 Eb2:1 G2:1 Eb2:1 | B1:1 D2:1 F2:1 D2:1 | E2:1 C2:1 Bb1:1 D2:1 | Eb2:1 G2:1 F2:1 G1:1 |', takt: 17, v: 0.56)
+    ..spiele('A1:1 C2:1 E2:1 A2:1 | D2:1 F2:1 A2:1 F2:1 | G1:1 B1:1 D2:1 F2:1 | E2:1 C#2:1 A1:1 G1:1 |', takt: 21, v: 0.58)
+    ..spiele('F2:1 C2:1 F1:1 A1:1 | F#1:1 A1:1 C2:1 Eb2:1 | G1:1 G2:1 F2:1 D2:1 | G1:1 A1:1 B1:1 D2:1 |', takt: 25, v: 0.6)
+    ..spiele('C2:1 E2:1 G2:1 E2:1 | D2:1 G2:1 B1:1 G1:1 | F2:1 A2:1 D2:1 G1:1 | C2:1 G1:1 C2:1 r:1 |', takt: 29, v: 0.66)
+    ..spiele('r:4 | r:4 | C2:.5 r:3.5 | r:4 | C2:.5 r:1 G1:.5 C2:.5 r:1.5 | C2:.5 r:1 G1:.5 C2:.5 r:1.5 | Ab1:.5 r:1 Eb2:.5 Ab1:.5 r:1.5 | G1:.5 r:.5 D2:.5 r:.5 G1:.5 r:.5 B1:.5 r:.5 |', takt: 33, v: 0.52);
+  p.stimme('zupfer', klang: pizzicato, pegel: -28.5, hall: 0.2, lage: -0.3, locker: 0.006)
+    ..begleite('Eb4+G4 D4+F4 D4+F4 Eb4+G4 Eb4+G4 D4+F4 D4+F4 Eb4+G4 Eb4+A4 D4+F4 D4+G4 Eb4+G4 Eb4+G4 D4+F4 D4+G#4 Eb4+G4', const ['1:.4@.46 3:.4@.4', '1:.4@.46 2.5:.3@.34 3:.4@.4'], v: 0.45)
+    ..begleite('Eb4+G4 D4+F4 E4+Bb4 Eb4+G4 C4+E4 F4+A4 F4+B4 E4+G4 A4+C5 A4+C5 F4+B4 F4+B4 E4+G4 F4+B4 F4+A4/F4+B4 E4+C5', const ['1:.4@.5 3:.4@.5', '.5:.3@.36 1:.4@.5 3:.4@.5'], takt: 17, v: 0.5)
+    ..begleite('r r r r Eb4+G4 Eb4+G4 Eb4+Ab4 D4+F4', const ['1:.4@.42 3:.4@.36'], takt: 33, v: 0.42);
+
+  // So war es wirklich.
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -22, hall: 0.24, lage: -0.35, locker: 0.01)
+    ..spiele('G4:.5 r:.5 Ab4:.5 G4:.5 C5:1 r:1 | Eb5:.5 D5:.5 C5:.5 B4:.5 G4:1 r:1 | F4:.5 r:.5 G4:.5 F4:.5 Bb4:1 r:1 | D5:.5 C5:.5 Bb4:.5 Ab4:.5 G4:1 r:1 |', v: 0.42)
+    // Hinten im Raum hört sie zu und wird unruhig.
+    ..spiele('r:3 Eb5:1 | r:3 B4:1 | r:3 Bb4:.5 C5:.5 | r:2 D5:1 B4:1 | C5:1 r:2 E5:1 | F5:1 r:2 A5:1 | G5:1 r:1 D5:.5 F5:.5 B4:1 | r:1 E5:1 C#5:1 A4:1 | C5:2 r:2 | Eb5:2 C5:2 | B4:1 D5:1 F5:1 G5:1 | F5:1 D5:1 B4:1 G4:1 |', takt: 17, v: 0.4)
+    // Was? So hat sie das nie gesagt.
+    ..spiele('r:2 G4:.5 Ab4:.5 B4:1 | r:1 G4:.5 Ab4:.5 Eb5:2 | r:4 | r:1 F#5:.5 G5:.5 r:2 | r:4 | r:1.5 G4:.5 Ab4:.5 G4:.5 C5:1 | r:2 Eb5:.5 D5:.5 C5:1 | B4:1 r:3 |', takt: 33, v: 0.44);
+  // Der Erste hat fast alles richtig verstanden.
+  p.stimme('fagott', linie: LinienArt.fagott, pegel: -22, hall: 0.22, lage: 0.35, locker: 0.012)
+    ..spiele('G3:.5 r:.5 Ab3:.5 G3:.5 C4:1 r:1 | Eb4:.5 D4:.5 C4:.5 B3:.5 F3:1 r:1 | F3:.5 r:.5 G3:.5 F3:.5 Bb3:1 r:1 | D4:.5 C4:.5 Bb3:.5 A3:.5 G3:1 r:1 |', takt: 5, v: 0.46)
+    ..spiele('r:1 G3:.5 A3:.5 C4:1 r:1 | r:1 F3:.5 A3:.5 D4:1 r:1 | r:1 B3:.5 D4:.5 F4:1 r:1 | E4:.5 C#4:.5 A3:1 G3:1 r:1 |', takt: 21, v: 0.46)
+    ..spiele('r:2 C4:.5 A3:.5 F#3:1 |', takt: 26, v: 0.46)
+    ..spiele('r:3 G3:.5 C3:.5 |', takt: 32, v: 0.5);
+  // Der Zweite hört am liebsten, was er schon immer wusste.
+  p.stimme('altflote', linie: LinienArt.altflote, pegel: -22, hall: 0.3, lage: -0.1, locker: 0.014)
+    ..spiele('G4:.5 r:.5 A4:.5 G4:.5 C5:1 r:1 | F5:.5 D5:.5 C5:.5 B4:.5 F4:1 r:1 | F4:.5 r:.5 G4:.5 F4:.5 B4:1 r:1 | D5:.5 C5:.5 Bb4:.5 A4:.5 G4:1 r:1 |', takt: 9, v: 0.46)
+    ..spiele('r:1 C5:.5 E5:.5 G5:1 r:1 | r:1 A4:.5 C5:.5 F5:1 r:1 | r:1 G5:.5 F5:.5 D5:1 r:1 | r:1 G5:.5 E5:.5 C#5:1 r:1 |', takt: 21, v: 0.42);
+  // Der Dritte schmückt aus.
+  p.stimme('xylophon', klang: xylophon, pegel: -25, hall: 0.24, lage: 0.2, locker: 0.004)
+    ..spiele('G5:.5 G5:.5 A5:.5 G5:.5 D6:.5 D6:.5 r:1 | F6:.5 Eb6:.5 D6:.5 B5:.5 F5:.5 F5:.5 r:1 | F5:.5 F5:.5 G#5:.5 F5:.5 B5:.5 B5:.5 r:1 | D6:.5 C6:.5 B5:.5 A5:.5 G5:.5 G5:.5 r:1 |', takt: 13, v: 0.46)
+    ..spiele('C6:.5 A5:.5 F5:.5 A5:.5 C6:1 r:1 | C6:.5 A5:.5 F#5:.5 A5:.5 Eb6:1 r:1 | D6:.5 B5:.5 G5:.5 B5:.5 F6:1 r:1 | G6:.25 F6:.25 D6:.5 B5:.5 G5:.5 F5:.5 D5:.5 B4:1 |', takt: 25, v: 0.5)
+    ..spiele('C6:.5 r:3.5 | r:4 | r:4 | r:2 E6:.5 G6:.5 C7:.5 r:.5 |', takt: 29, v: 0.5);
+  // Der Vierte hat es von jemandem, der dabei war.
+  p.stimme('cello', linie: LinienArt.cello, pegel: -22.5, hall: 0.28, lage: 0.1, locker: 0.012)
+    ..spiele('G3:.5 r:.5 A3:.5 G3:.5 D4:1.5 Eb4:.5 | F4:.5 Eb4:.5 D4:.5 B3:.5 F3:1 r:1 | E3:.5 r:.5 G3:.5 E3:.5 Bb3:1.5 r:.5 | D4:.5 C4:.5 Bb3:.5 A3:.5 G3:1 B3:1 |', takt: 17, v: 0.5)
+    ..spiele('A3:1 r:1 C4:1 A3:1 | A3:1 r:1 F#3:1 Eb3:1 | D3:1 r:1 G3:2 | G3:3 r:1 |', takt: 25, v: 0.5);
+  // Und so steht es morgen auf der Titelseite.
+  p.stimme('trompete', linie: LinienArt.trompete, pegel: -22, hall: 0.28, lage: 0, locker: 0.01, kette: [() => Filter.hoch(420), () => Filter.glocke(1700, 4, q: 0.9), () => Filter.hochRegal(4200, -7)])
+      .spiele('G4:.5 G4:.5 A4:.5 B4:.5 E5:1 C5:1 | G5:.5 F5:.5 E5:.5 D5:.5 B4:1 G4:.5 B4:.5 | A4:.5 A4:.5 C5:.5 F5:.5 D5:.5 F5:.5 A5:1 | G5:.5 E5:.5 D5:.5 C5:1 r:1.5 |', takt: 29, v: 0.62);
+
+  // Psst.
+  p.stimme('psst', klang: besenKreis, pegel: -36, hall: 0.18, lage: 0.4, locker: 0.006)
+    ..muster('..4.....', anzahl: 16, dauer: 0.7)
+    ..muster('..5...4.', takt: 17, anzahl: 12, dauer: 0.5)
+    ..muster('..4.....', takt: 37, anzahl: 4, dauer: 0.7);
+  p.stimme('tipp', klang: besenTipp, pegel: -36, hall: 0.12, lage: -0.15, locker: 0.004)
+    ..muster('...4...3', takt: 5, anzahl: 12)
+    ..muster('4.545.54', takt: 17, anzahl: 12)
+    ..muster('5.656.65', takt: 29, anzahl: 3);
+  p.stimme('schnipsen', klang: schnipsen, pegel: -31, hall: 0.3, lage: -0.5, locker: 0.006)
+    ..muster('.4.4', anzahl: 12)
+    ..muster('.5.5', takt: 13, anzahl: 19)
+    ..muster('.4.4', takt: 37, anzahl: 4);
+  // Die Schreibmaschine schreibt mit, sobald es sich lohnt.
+  p.stimme('tasten', klang: schreibtaste, pegel: -34, hall: 0.12, lage: 0.5, locker: 0.012)
+    ..muster('5.45.545', takt: 25, anzahl: 6)
+    ..muster('5545....', takt: 31);
+  p.stimme('zeile', klang: zeilenende, pegel: -32, hall: 0.2, lage: 0.5, locker: 0).spiele('r:3 C5:1 |', takt: 32, v: 0.5);
+  return p;
+}
