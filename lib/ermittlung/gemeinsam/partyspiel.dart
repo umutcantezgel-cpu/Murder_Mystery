@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+
+import '../../app/router.dart';
+import '../../l10n/lookup.dart';
+import 'runde.dart';
+
+/// Was die Runde außer Kapiteln und Verhandlungen spielen kann, alle mit dem eigenen Gerät.
+enum Partyspiel {
+  puppenhaus(RundenKapitel.puppenhaus, Icons.other_houses_rounded, 'ins-puppenhaus', Routes.puppenhaus, Routes.puppenrunde),
+  bunterabend(RundenKapitel.bunterabend, Icons.theater_comedy_rounded, 'an-die-buehne', Routes.detektei, Routes.bunterabend),
+  alibi(RundenKapitel.alibi, Icons.style_rounded, 'an-den-tisch', Routes.alibi, Routes.alibirunde),
+  augenzeuge(RundenKapitel.augenzeuge, Icons.train_rounded, 'an-den-zug', Routes.augenzeuge, Routes.zeugenrunde),
+  kabinett(RundenKapitel.kabinett, Icons.timer_rounded, 'an-den-schrank', Routes.kabinett, Routes.wettrunde);
+
+  const Partyspiel(this.id, this.zeichen, this.knopf, this.woher, this.weg);
+
+  /// Kennung in [RundenKapitel].
+  final String id;
+  final IconData zeichen;
+
+  /// Schlüssel des Knopfs, der es aufschlägt.
+  final String knopf;
+
+  /// Die Seite, von der man zum Treffpunkt kommt, und die, auf der gespielt wird.
+  final String woher, weg;
+
+  static Partyspiel? von(String? id) => values.where((s) => s.id == id).firstOrNull;
+
+  String titel(L l) => switch (this) { puppenhaus => l.phaus_runde_titel, bunterabend => l.bunt_titel, alibi => l.alibi_titel, augenzeuge => l.zeuge_titel, kabinett => l.wette_titel };
+  String unter(L l) => switch (this) { puppenhaus => l.phaus_runde_text, bunterabend => l.bunt_unter, alibi => l.alibi_unter_jeder, augenzeuge => l.zeuge_unter_jeder, kabinett => l.wette_unter };
+  String hin(L l) => switch (this) { puppenhaus => l.phaus_runde_los, bunterabend => l.bunt_hin, alibi => l.alibi_spielen, augenzeuge => l.zeuge_hin, kabinett => l.wette_hin };
+
+  /// Worum es geht, für alle, die gleich mit diesem Ziel zum Treffpunkt kommen.
+  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, kabinett => l.wette_text };
+}

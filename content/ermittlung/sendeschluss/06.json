@@ -1354,24 +1354,34 @@
   },
   {
    "id": "r_ablauf",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Die dunkle Minute, Sekunde für Sekunde",
-   "text": [
-    "In dieser Reihenfolge lief es siebzehnmal."
-   ],
+   "text": [],
    "hilfen": [
     "Erst geht jemand, dann öffnet jemand. Danach zieht es.",
     "Der Schrei kommt kurz vor dem Licht."
    ],
    "geloest": [],
-   "teile": [
-    "Enzo zieht den Hebel herunter",
-    "Acht Schritte im Kies",
-    "Eine Tür geht auf",
-    "Wind vom Meer",
-    "Der Schrei, vier Sekunden",
-    "Enzo schiebt den Hebel hinauf"
-   ]
+   "szene": {
+    "titel": "Die dunkle Minute, Sekunde für Sekunde",
+    "auftrag": "In dieser Reihenfolge lief es siebzehnmal.",
+    "handgriff": "streifen",
+    "bild": "ablauf",
+    "anfang": "Voss hat die Streifen nach Größe geordnet. Er sagt, das habe ihn beruhigt.",
+    "zeilen": [
+     "Enzo zieht den Hebel herunter",
+     "Acht Schritte im Kies",
+     "Eine Tür geht auf",
+     "Wind vom Meer",
+     "Der Schrei, vier Sekunden",
+     "Enzo schiebt den Hebel hinauf"
+    ],
+    "falsch": [
+     "Voss atmet hörbar durch die Nase. Die beiden Risse passen nicht zusammen.",
+     "Voss sieht auf die Stoppuhr. Sie läuft gar nicht. Er sieht trotzdem hin."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_acht",

@@ -479,12 +479,21 @@ Sechs Streifen Papier. Voss hat sie heute Abend vor Wut abgerissen und danach ge
 = Put the strips in the right order
 Voss liest es zweimal und nickt. „Sechzig Sekunden“, sagt er. „Diesmal ohne Husten.“
 = Voss reads it twice and nods. “Sixty seconds,” he says. “Without a cough this time.”
-@raetsel r_ablauf art=reihe
+@raetsel r_ablauf art=handgriff
 # Die dunkle Minute, Sekunde für Sekunde
 = The dark minute, second by second
 In dieser Reihenfolge lief es siebzehnmal.
 = It ran in this order seventeen times.
-+teile
+? Erst geht jemand, dann öffnet jemand. Danach zieht es.
+= First somebody walks, then somebody opens. After that there is a draught.
+? Der Schrei kommt kurz vor dem Licht.
+= The scream comes just before the light.
+$ handgriff: "streifen"
+$ bild: "ablauf"
++anfang
+Voss hat die Streifen nach Größe geordnet. Er sagt, das habe ihn beruhigt.
+= Voss has sorted the strips by size. He says it calmed him down.
++zeilen
 Enzo zieht den Hebel herunter
 = Enzo pulls the lever down
 Acht Schritte im Kies
@@ -497,10 +506,12 @@ Der Schrei, vier Sekunden
 = The scream, four seconds
 Enzo schiebt den Hebel hinauf
 = Enzo pushes the lever up
-? Erst geht jemand, dann öffnet jemand. Danach zieht es.
-= First somebody walks, then somebody opens. After that there is a draught.
-? Der Schrei kommt kurz vor dem Licht.
-= The scream comes just before the light.
++daneben
+Voss atmet hörbar durch die Nase. Die beiden Risse passen nicht zusammen.
+= Voss breathes audibly through his nose. Those two torn edges don't fit.
++daneben
+Voss sieht auf die Stoppuhr. Sie läuft gar nicht. Er sieht trotzdem hin.
+= Voss looks at the stopwatch. It isn't even running. He looks at it anyway.
 
 @ereignis e_ansage wenn=m_licht,m_ablauf,m_poldi_bereit zu=an_kamera_2
 # Auf die Plätze

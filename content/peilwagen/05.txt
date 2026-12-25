@@ -1,0 +1,68 @@
+nacht kanal | Der Büchsenöffner | The Tin Opener
+datum Donnerstag, 12. November 1959 | Thursday, 12 November 1959
+unter Zwei Sender, eine Welle, ein Streit. | Two transmitters, one wavelength, one quarrel.
+uhr 19:30
+minuten 60
+start loewen
+gleichlauf
+sender emil laende musik=
+  emil: Hanna, du hast schon wieder den Büchsenöffner. | Hanna, you have got the tin opener again.
+  @hanna
+  emil: Er war ein Geschenk von der Tante Resi! | It was a present from Aunt Resi!
+  @hanna
+  emil: Und wer hat ihn immer geschliffen? | And who always sharpened it?
+  @hanna
+  emil: Zieh dich warm an. Drüben hat es vier Grad. | Wrap up warm. It is four degrees over there.
+  @hanna
+sender hanna geister musik=
+  @emil
+  hanna: Das ist mein Büchsenöffner, Emil. Der war bei der Scheidung auf meiner Seite. | That is my tin opener, Emil. It took my side in the divorce.
+  @emil
+  hanna: Von meiner Tante Resi! | From my Aunt Resi!
+  @emil
+  hanna: Niemand, Emil! Das ist es ja! | Nobody, Emil! That is the whole point!
+  @emil
+  hanna: Ich hab die Jacke an. Deine. | I have got the jacket on. Yours.
+
+> vor
+sperl: Zwei Sender auf derselben Welle. Der eine liegt über dem anderen. | Two transmitters on the same wavelength. One on top of the other.
+vrba: Wie im Doppelbett. | Like in a double bed.
+sperl: Der Rahmen kann immer nur einen von beiden ausblenden. Wenn der eine verschwindet, bleibt der andere übrig. | The loop can only fade out one of them at a time. When one disappears, the other is left.
+vrba: Also nicht auf die Nadel schauen, sondern hinhören, wer fehlt. | So don't watch the needle. Listen for who is missing.
+sperl: Genau das wollte ich sagen, nur länger. | That is exactly what I was going to say, only at greater length.
+
+> tuer emil
+emil: Hat sie Sie geschickt? | Did she send you?
+sperl: Die Funküberwachung hat uns geschickt. | Radio surveillance sent us.
+emil: Dann sagen Sie der Funküberwachung, der Büchsenöffner gehört mir. | Then tell radio surveillance that the tin opener is mine.
+emil: Vierunddreißig Jahre verheiratet. Seit Juli geschieden. Ein Telefonat kostet einen Schilling. | Married for thirty-four years. Divorced since July. A telephone call costs a schilling.
+vrba: Und wo ist sie? | And where is she?
+emil: Drüben, bei ihrer Geisterbahn. Wenn sie Licht macht, sehe ich es vom Balkon. Nicht, dass ich schaue. | Over there, by her ghost train. When she puts the light on, I can see it from the balcony. Not that I look.
+
+> tuer hanna
+hanna: Heute geschlossen. Es spukt erst wieder zu Ostern. | Closed today. No haunting until Easter.
+sperl: Sie streiten sich jeden Abend über den Kanal. | You quarrel across the canal every evening.
+hanna: Er glaubt, ich höre ihn schlecht. Ich höre ihn auch ohne Radio. Der ganze Prater hört ihn. | He thinks I can't hear him properly. I can hear him without a radio. The whole Prater can.
+vrba: Darf ich fragen, warum Sie geschieden sind? | May I ask why you got divorced?
+hanna: Im selben Zimmer haben wir nie geredet. Da hat jeder geglaubt, der andere weiß es eh. | In the same room we never talked. Each of us thought the other one knew anyway.
+hanna: Jetzt redet er. Jeden Abend, eine Stunde. Ich wär ja blöd, wenn ich ihm den Büchsenöffner zurückgebe. | Now he talks. Every evening, for an hour. I would be a fool to give him back that tin opener.
+
+> anzeige
+sperl: Zwei Anlagen, zwei Anzeigen. | Two transmitters, two reports.
+vrba: Schicken Sie beide an dieselbe Adresse. Dann müssen sie sich treffen. | Send both to the same address. Then they will have to meet.
+
+> warnung
+sperl: Eine Stunde am Tag. Und nur zu Themen des Haushalts. | One hour a day. And household matters only.
+hanna: Wir haben gar keine anderen. | We haven't got any others.
+
+> genehmigt
+vrba: Eine Genehmigung. Für beide zusammen. Unterschreiben müssen sie auch beide. | One licence. For the two of them together. And both have to sign.
+hanna: Auf demselben Blatt? | On the same sheet?
+vrba: So steht es da. Seit neunzehnhunderteinunddreißig. | That is what it says. Since nineteen thirty-one.
+
+> nach
+vrba: Mein Mann und ich, wir haben uns auch nie gestritten. Schade eigentlich. | My husband and I never quarrelled either. A pity, really.
+sperl: Bei uns zu Hause war es auch immer sehr ruhig. | It was always very quiet in our house, too.
+
+> tipp
+vrba: Drehen Sie, bis nur noch einer redet. Der Strich gehört dann dem, der still ist. | Turn it until only one of them is talking. The line then belongs to the one who is silent.

@@ -2,10 +2,12 @@
 
     pip install numpy soundfile pyloudnorm
     dart run packages/mordakte_klang/bin/backen.dart --wav=<wav>    # Stücke und Atmosphären
-    python album.py <wav> <ziel> [titelbild.jpg]
+    python album.py <wav> <ziel> [titelbild.jpg] [--teil=2]
 
 Ein Stück läuft zweimal: erst ruhig, beim zweiten Mal kommt die Spannungsspur
-dazu, wie im Lauf eines Abends. Die ruhigen Fassungen laufen einmal. Am Anfang und am Ende hört man den Ort der Akte.
+dazu, wie im Lauf eines Abends. Die ruhigen Fassungen laufen einmal, ebenso lange Stücke ohne Spannungsspur. Am Anfang und am Ende hört man den Ort der Akte.
+Teil 1 ist die Musik der acht Akten, Teil 2 die der langen Geschichte und der
+Altstadt, Teil 3 die des zweiten Buchs.
 Heraus kommen MP3 (für Steam Pflicht) und FLAC, mit Tags und Titelbild.
 """
 import subprocess
@@ -16,10 +18,11 @@ import numpy as np
 import pyloudnorm
 import soundfile as sf
 
-ALBUM, INTERPRET, JAHR = 'Mordakte. Musik zum Spiel', 'Mordakte', '2027'
+INTERPRET, JAHR = 'Mordakte', '2027'
+NAMEN = {1: 'Mordakte. Musik zum Spiel', 2: 'Mordakte. Die andere Hälfte', 3: 'Mordakte. Zwölf Karten'}
 
 # Stück, Titel, Atmosphäre.
-LISTE = [
+LISTEN = {1: [
     ('detektei', 'Nach Mitternacht', 'atmo_buero'),
     ('schlosskeller', 'Geisterwalzer', 'atmo_keller'),
     ('gewoelbe', 'Passacaglia auf Schartenfels', 'atmo_wind'),
@@ -42,7 +45,56 @@ LISTE = [
     ('sendeschluss_ruhig', 'Leeres Studio', 'atmo_studio'),
     ('abendfrieden_ruhig', 'Letzte Lampions', 'atmo_garten'),
     ('siegel_ruhig', 'Glut', 'atmo_wueste'),
-]
+], 2: [
+    ('geschichte', 'Die andere Hälfte', 'atmo_buero'),
+    ('archiv', 'Fünf Dienstbücher', None),
+    ('kontor', 'Wir schneiden nur', 'atmo_regen'),
+    ('museum', 'Guten Abend, Stopfpilz', None),
+    ('altstadt', 'Linie drei', 'atmo_morgen'),
+    ('beschattung', 'Dreißig Schritte Abstand', None),
+    ('paris', 'Dreißig Schritte Schnee', 'atmo_schneezug'),
+    ('frag_mich_nicht_de', 'Frag mich nicht', None),
+    ('gestaendnis', 'Das ganze Blatt', None),
+    ('bahnhof', 'Zwanzig Uhr vier', None),
+    ('kammerspiele', 'Zwanzig Minuten Pause', None),
+    ('einer_mehr', 'Einer mehr', 'atmo_wind'),
+    ('donnerstag', 'Ist schon Donnerstag?', None),
+    ('hundert_stuehle', 'Hundert Stühle', None),
+    ('fuenf_leitungen', 'Fünf Leitungen', 'atmo_studio'),
+    ('nachdenken', 'Nachdenken', 'atmo_regen'),
+    ('altstadt_abend', 'Zweiundzwanzig Laternen', None),
+    ('lichterfest', 'Wer fängt an?', None),
+    ('ganz', 'Ganz', None),
+    ('danach', 'Danach', 'atmo_morgen'),
+], 3: [
+    ('zwei_stuehle', 'Zwei Stühle', None),
+    ('maskenball', 'Bis Mitternacht', None),
+    ('tauwetter', 'Guten Morgen, Frau Zumbusch', 'atmo_morgen'),
+    ('fruehstueck', 'Frühstück auf dem Wasser', None),
+    ('atempause', 'Luft holen', None),
+    ('unterwegs', 'Unterwegs', None),
+    ('haltestellen', 'Siebenundzwanzig Haltestellen', None),
+    ('glueck_auf', 'Glück auf', None),
+    ('geleucht', 'Geleucht', 'atmo_keller'),
+    ('freibad', 'Fünfundsiebzig Sommer', None),
+    ('waldmeister', 'Waldmeister und Zitrone', None),
+    ('windstille', 'Windstille', 'atmo_wind'),
+    ('nur_eine_decke', 'Nur eine Decke', None),
+    ('sieben_b', 'Klasse sieben b', None),
+    ('achtundzwanzig_saetze', 'Achtundzwanzig Sätze', None),
+    ('alle_lachen', 'Alle lachen über', None),
+    ('freies_ende', 'Das freie Ende', None),
+    ('alle_zehn', 'Guten Abend, alle zehn', None),
+    ('mit_mir', 'Und meine Laterne mit', None),
+    ('vierzehn_fuhren', 'Vierzehn Fuhren', None),
+    ('angekommen', 'Angekommen', 'atmo_buero'),
+    ('ohne_absender', 'Ohne Absender', 'atmo_wind'),
+    ('achtundzwanzig', 'Achtundzwanzig Lampen', None),
+    ('ein_wort', 'Ein Wort', None),
+    ('laengste_nacht', 'Die längste Nacht', None),
+    ('laengsseits', 'Längsseits', None),
+    ('zwoelf_karten', 'Zwölf Karten', None),
+]}
 AUFTAKT, AUSKLANG = 5.0, 14.0
 
 
@@ -58,11 +110,12 @@ def blende(n, von, bis):
 
 def stueck(ordner, name, atmo):
     x, rate = lies(ordner, f'musik_{name}')
-    if name == 'trailer':
+    if name == 'trailer' or name.startswith('frag_mich_nicht'):
         return x, rate
     n, aus = len(x), int(AUSKLANG * rate)
-    musik = np.concatenate([*[x] * (1 if name.endswith('_ruhig') else 2), x[:aus] * blende(aus, 1, 0)])
     datei = ordner / f'musik_{name}_spannung.wav'
+    einmal = name.endswith('_ruhig') or not datei.exists() and n > 115 * rate
+    musik = np.concatenate([*[x] * (1 if einmal else 2), x[:aus] * blende(aus, 1, 0)])
     if datei.exists():
         s, _ = lies(ordner, f'musik_{name}_spannung')
         # Ab der Mitte des ersten Durchgangs leise dabei, im zweiten ganz da.
@@ -85,16 +138,17 @@ def stueck(ordner, name, atmo):
     return ganz + ort * h, rate
 
 
-def album(ordner, ziel, bild=None):
+def album(ordner, ziel, bild=None, teil=1):
+    liste = LISTEN[teil]
     for art in ('mp3', 'flac'):
         (ziel / art).mkdir(parents=True, exist_ok=True)
-    for nr, (name, titel, atmo) in enumerate(LISTE, 1):
+    for nr, (name, titel, atmo) in enumerate(liste, 1):
         x, rate = stueck(ordner, name, atmo)
         laut = pyloudnorm.Meter(rate).integrated_loudness(x)
         x *= 10 ** ((-16 - laut) / 20)
         roh = ziel / 'roh.wav'
         sf.write(roh, x, rate, subtype='FLOAT')
-        tags = {'title': titel, 'artist': INTERPRET, 'album_artist': INTERPRET, 'album': ALBUM, 'track': f'{nr}/{len(LISTE)}', 'date': JAHR, 'genre': 'Soundtrack',
+        tags = {'title': titel, 'artist': INTERPRET, 'album_artist': INTERPRET, 'album': NAMEN[teil], 'track': f'{nr}/{len(liste)}', 'date': JAHR, 'genre': 'Soundtrack',
                 'comment': 'Mit KI-Unterstützung komponiert und per Code erzeugt'}
         marken = [t for k, v in tags.items() for t in ('-metadata', f'{k}={v}')]
         datei = f'{nr:02d} {titel}'
@@ -107,4 +161,5 @@ def album(ordner, ziel, bild=None):
 
 
 if __name__ == '__main__':
-    album(*map(Path, sys.argv[1:4]))
+    teil = next((int(a[7:]) for a in sys.argv if a.startswith('--teil=')), 1)
+    album(*[Path(a) for a in sys.argv[1:] if not a.startswith('--')][:3], teil=teil)

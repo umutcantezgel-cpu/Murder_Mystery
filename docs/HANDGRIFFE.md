@@ -784,15 +784,15 @@ wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen geh
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand) oder `kinder` (Wachsmalkreide) |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand), `kinder` (Wachsmalkreide) oder `tafel` (Fotos aus einem Drucker, der nur Schwarz kann) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
 
 Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `laternen`: `zahn`, `schuhe`, `dreirad`, `luecke`,
 `buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
 (eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Für `daumen`:
-`tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Neue Motive malt
-man in `lib/handgriffe/bild/reihe_*.dart`.
+`tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Für `tafel`:
+`glas`, `kerzen`, `ritter`, `russ`, `umschlag`, `samt` (der Teller mit dem Gebäck wird leerer). Neue Motive malt man in `lib/handgriffe/bild/reihe_*.dart`.
 
 ## `hoerfolge`: was war zuerst zu hören?
 
@@ -803,7 +803,7 @@ alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder) oder `tischtuch` (Filzstift auf Papierservietten) |
+| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder), `tischtuch` (Filzstift auf Papierservietten) oder `notiz` (Bleistift im Dienstbuch, nachts im Speisewagen) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es gehört hat |
 | `bilder.klang` | auf Wunsch andere Geräusche als die zum Motiv, mit Sekunden bis zum Einsatz: `szene_quietschen,klopfen1:0.8` |
 | `bilder.ruf`, `bilder.wer` | was dabei jemand ruft, und wer. Das spricht die Person selbst |
@@ -811,7 +811,8 @@ alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn das Band stolpert, der Reihe nach |
 
 Motive: `knall`, `stecker`, `tuer`, `klimpern`, `ruf`, `halt`, `dosen`, `ketten`, `fuesse`, `leuchter`, `schluessel`, `schlurf`,
-`kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`. Neue zeichnet man
+`kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`,
+`ski`, `tablett`, `maschine`, `klopft`, `ruck`, `laterne`. Neue zeichnet man
 als Striche in `lib/handgriffe/bild/reihe_toene.dart`, wie sie klingen, steht in `Reihenbild`.
 
 ## `pantomime`: jemand zeigt es, statt es zu sagen
@@ -836,6 +837,57 @@ Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgri
 (`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
 das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
 
+## `faust`: mit verbundenen Augen
+
+Jemand sitzt mit einem Geschirrtuch um die Augen da und hält die Hand hin. Man zieht ein Ding vom Tuch zu ihm hinüber; sobald er
+zugreift, hat man selbst das andere Ende und zieht. Zu schlaff fühlt er nichts, zu fest reißt es ihm aus der Hand. Jedes Ding kommt
+einmal dran, und jedes Mal sagt er etwas dazu. Danach kommt sein Merksatz (`danach`), und man gibt ihm das eine noch einmal. Beim
+richtigen zieht er zurück: Der gelbe Knoten muss zwischen den Strichen bleiben. Kurz vor jedem Ruck lehnt er sich zurück.
+Loslassen und umreißen kosten nur Zeit, ab dem dritten Mal wird es leichter. Regeln: `faust_spiel.dart`, Bilder: `bild/faustbank.dart`.
+
+| Feld | Bedeutung |
+|---|---|
+| `wer` | wer dort sitzt |
+| `dinge` | drei bis sechs: `id`, `form`, `farbe` (sechs Stellen, freiwillig), `name`, `text` (beim ersten Mal), `falsch` (wenn er es noch einmal bekommt), `miene` (`froh`, `staunt`, `boese`, `traurig`, `schief`) |
+| `form` | `kordel`, `leder`, `gurt`, `band`, `wimpel`, `seil`, `schal`, `gummi`, `samt`, `kette`, `boa` |
+| `loesung` | die `id` des Gesuchten |
+| `sekunden`, `staerke`, `samen` | wie lange das Tauziehen dauert (9), wie wild es ist (1) und in welcher Folge er zieht |
+| `anfang`, `danach`, `kampf`, `reisst`, `entgleitet`, `kippt`, `haelt` | was dabei gesagt wird, alles freiwillig |
+| `miene` | sein Gesicht am Schluss (`traurig`) |
+
+## `kasse`: zählen, bis es stimmt
+
+Kasse machen an einem Zählbrett mit acht Rinnen. Ein Häufchen antippen kippt es auf das Tuch, ein Wisch mit dem Finger schickt
+jede Münze in ihre Rinne, und was kein Geld ist, auf die Untertasse. Darunter liegt der Zettel: So viele müssten es sein. Passt
+alles, drückt man „Alles stimmt“, sonst tippt man die falsche Rinne an. Gibt es `gaenger`, ist die fehlende Münze mit jemandem
+davongegangen: Man lässt alle ein paar Schritte gehen und hört (und liest), woher das Klicken kommt. Zum Schluss zieht man sie
+aus einem Kaugummi unter der Sohle.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `haufen` | zwei bis vier: `id`, `name`, `worin` (`korb`, `kasse`, `teller`, `umschlag`, `glas`, `schwein`, `dose`, `hut`), `soll` und `ist`, je acht Zahlen bis acht (2 €, 1 €, 50, 20, 10, 5, 2, 1 Cent; ohne `ist` stimmt alles), `fremd` (Gegenstände der Nahaufnahme) mit `fund`, was man dazu liest, `schein` in Euro, `text` beim Ausleeren, `gut`, wenn es gezählt ist |
+| `gaenger` | zwei bis vier, oder keine: `wer`, `gang` (`leder`, `gummi`, `holz`, …, wie `gang_…` in `assets/klang`), `klang` dazu, `wo` er herkommt (`links`, `rechts`, `beide`, `guertel`, `hand`), `wort` zum Lesen, `sohle` (`leder`, `stiefel`, `holz`, `pantoffel`), `klebt`, was darunter klebt, `text` dazu; bei genau einem `hat: true` |
+| `gang`, `klebt` | was man liest, wenn es zu den Schuhen geht, und wenn die Münze zu sehen ist |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn doch nicht alles stimmt |
+
+In jedem Häufchen passt höchstens eine Rinne nicht. Der zweite Tipp schreibt an jede Rinne, wie viele es sind.
+
+## `kette`: jeder an seinen Platz
+
+Vier bis acht Leute an einem Kabel, oder hintereinander im Dunkeln. Antippen: Jemand sagt, wo er stehen will. Ziehen: Er geht
+dorthin, und die anderen rücken nach. „Anpacken“ geht von vorn nach hinten durch, bis zum Ersten, der falsch steht. Wer davor
+steht, hält ab da fest und bleibt. Am Anfang steht niemand richtig. Regeln: `kette_spiel.dart`, Bilder: `bild/kette.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `kabel` (Vorraum bei Schnee, vorn die Rolle, hinten die Studiotür) oder `schacht` (Schachfiguren in einem Modell, vorn ist ein Platz frei, und am Ende fasst dort jemand hin) |
+| `leute` | in der richtigen Reihenfolge: `id` (wer es ist), `name`, `wunsch` (was er beim Antippen sagt), `falsch` (was geschieht, wenn er der Erste am falschen Platz ist; der Vorderste ist das nie), `text`, wenn er hält; `gruppe: true` für ein paar Leute auf Klappstühlen; im Schacht `figur`: `turm`, `bauer`, `springer`, `laeufer`, `dame`, `koenig`, mit `-dunkel` in dunklem Holz |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn einer kein eigenes `falsch` hat |
+
+Die Wünsche zusammen dürfen nur eine Reihenfolge zulassen. Im Rätselkabinett zählt das `kettenReihen` in `lib/kabinett/logik.dart` nach.
+
 ## `streifen`: Papier zusammenfügen
 
 Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und
@@ -845,7 +897,7 @@ bleiben zusammen, und man bewegt sie ab da gemeinsam. Antippen liest einen Strei
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
 | `zeilen` | drei bis neun, in der richtigen Reihenfolge |
-| `bild` | `hand`, `maschine` (das kleine e hängt), `zettel`, `asche`, `kopie`, `loesch` (durchgepaust, gegen eine helle Scheibe), `urkunde` |
+| `bild` | `hand`, `maschine` (das kleine e hängt), `zettel`, `asche`, `kopie`, `loesch` (durchgepaust, gegen eine helle Scheibe), `urkunde`, `rolle` (Nadeldrucker mit Lochrand, die Uhrzeit davor ist verlaufen) oder `ablauf` (Sendeablauf, zerknüllt und glatt gestrichen, mit roten Haken) |
 | `spiegel` | `true`: Alles liegt in Spiegelschrift da, antippen dreht um |
 | `heikel` | `true`: Wer zu schnell zieht, bricht etwas ab. Dazu `bricht`, was jemand dann sagt |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn dreimal nichts gepasst hat |

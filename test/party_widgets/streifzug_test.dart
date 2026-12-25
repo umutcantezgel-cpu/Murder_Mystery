@@ -24,6 +24,7 @@ import 'package:mordakte/party/streifzug_steuerung.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import 'einfluss_hilfe.dart';
 import 'hilfe.dart';
 
 Map<String, Object?> _json(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, Object?>;
@@ -340,6 +341,36 @@ void main() {
     expect(s.erkundetInRunde(1), streifzugDeckelReihum);
     expect(s.erkundungFrei, isTrue);
     s.dispose();
+  });
+
+  testWidgets('Reihum: Fehlt der Runde nur noch „Dein Moment“, nennt die Karte die Namen und führt dorthin, statt gesperrt zu sein', (t) async {
+    final s = PartySitzung(einflussDaten, wuerfel: const FesterWuerfel.neutral(), salz: 'streifzug-moment')
+      ..einrichten(rollen: 4, detektiv: 'w', code: FallCode.fuerPfad('ahmet', einflussDaten.kanon.pfade).code, fassung: Abendfassung.lang, einfluss: true);
+    spieleBis(s, PartyPhase.gespraeche);
+    await _zeige(t, s, ruhig: true);
+    s.streifzug.schliessen();
+    await t.pump();
+    final momente = find.byKey(const ValueKey('streifzug-zu-momenten')), weiter = find.byKey(const ValueKey('streifzug-weiter'));
+    // Solange Befragungen offen sind, zeigt die Karte sie selbst.
+    expect((momente.evaluate().length, weiter.evaluate().length), (0, 1));
+    PartySkript.befragungenErledigen(s);
+    await t.pump();
+    expect((momente.evaluate().length, weiter.evaluate().length), (1, 0));
+    final l = streifzugTexte(t.element(find.byType(StreifzugAnsicht)));
+    expect(find.text(l.streifzug_moment_fehlt), findsOneWidget);
+    expect(find.text(l.streifzug_moment_offen([for (final r in s.besetzt) s.spielerName(r)].join(', '))), findsOneWidget);
+    await _tippe(t, momente);
+    expect(s.streifzug.offen, streifzugUhr);
+    expect(find.byKey(const ValueKey('moment-liste')), findsOneWidget);
+    alleZiehen(s);
+    s.streifzug.schliessen();
+    await t.pump();
+    expect((momente.evaluate().length, weiter.evaluate().length), (0, 1));
+    expect(find.byKey(const ValueKey('streifzug-momente')), findsNothing);
+    expect(find.text(l.streifzug_befragungen_fertig), findsOneWidget);
+    await _tippe(t, weiter);
+    expect(s.phase, PartyPhase.entscheidungen);
+    await _ende(t, s);
   });
 
   testWidgets('Skript lang reihum: Befragungen per Treffpunkt, alle 15 Erkundungen über die Runden, vor jeder Entscheidung zurück', (t) async {

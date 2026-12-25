@@ -1,0 +1,52 @@
+nacht kral | Gondel sieben | Cabin Seven
+datum Mittwoch, 16. Dezember 1959 | Wednesday, 16 December 1959
+unter Ein Heiratsantrag, der jedes Mal an derselben Stelle abreißt. | A proposal of marriage that breaks off at the same point every time.
+uhr 19:00
+minuten 40
+start loewen
+sender kral rad musik=peil_getriebe
+  kral: Hier spricht Gondel sieben. Ich bin jetzt oben. Man sieht bis zum Stephansdom. | Cabin seven speaking. I am at the top now. You can see as far as St. Stephen's.
+  kral: Und bis zu Ihrem Fenster, Fräulein Lidi. Es brennt noch Licht. Ich schaue nicht hinein. | And as far as your window, Miss Lidi. Your light is still on. I am not looking in.
+  kral: Ich sehe nur, dass es brennt. Das genügt mir schon. | I can only see that it is on. That is enough for me.
+  kral: Ich wollte Sie nämlich um etwas bitten. Ich bitte Sie um | There is something I have been meaning to ask you. I am asking you for
+  ~ versinkt 4.5 | Die Stimme versinkt im Rauschen. | The voice sinks into the static.
+  kral: Oje. Wieder oben. Wie viel haben Sie gehört? | Oh dear. Back at the top. How much of that did you hear?
+
+> vor
+sperl: Beschwerde von einem Fräulein Lidia Berger, Weißgerberlände. Jeden Abend bittet sie jemand um etwas. | A complaint from a Miss Lidia Berger, Weissgerberlände. Every evening somebody asks her for something.
+vrba: Und das stört sie? | And that bothers her?
+sperl: Es stört sie, dass sie nicht weiß, um was. | What bothers her is that she doesn't know what.
+vrba: Seit wann geht das? | How long has this been going on?
+sperl: Seit elf Abenden. | Eleven evenings.
+
+> tuer
+kral: Wir haben geschlossen. Ich drehe nur noch eine Runde, wegen der Lager. | We are closed. I am only doing one more turn, for the bearings.
+sperl: Seit elf Abenden. In Gondel sieben. Mit einem Sender. | For eleven evenings. In cabin seven. With a transmitter.
+kral: Oben ist der Empfang so gut. Unten hört man mich nicht. Und das Rad braucht genau so lange, wie ich Mut habe. | The reception is so good at the top. At the bottom nobody can hear me. And one turn takes exactly as long as my courage lasts.
+vrba: Dann halten Sie das Rad doch an, wenn Sie oben sind. | Then why don't you stop the wheel when you are at the top?
+kral: Wer soll es denn anhalten? Ich sitze ja drin. | And who would stop it? I'm sitting in it.
+vrba: Herr Ingenieur. Der große Hebel da. | Mr Sperl. That big lever there.
+sperl: Ich bin für Funkwesen zuständig. | My responsibility is radio.
+vrba: Dann ist das jetzt eine Antenne. Eine sehr hohe. | Then this is now an aerial. A very tall one.
+
+> anzeige
+sperl: Ich halte an, damit Sie Ihre Aussage vollständig machen können. | I am stopping it so that you can complete your statement.
+kral: Fräulein Lidi, ich bitte Sie um Ihre Hand. So. Jetzt ist es draußen. | Miss Lidi, I am asking for your hand. There. Now it is out.
+
+> warnung
+sperl: Ein einziger Satz. Danach wird abgebaut. | One single sentence. After that you take it down.
+kral: Fräulein Lidi, ich bitte Sie um Ihre Hand. | Miss Lidi, I am asking for your hand.
+sperl: Das war ein vollständiger Satz. Danke. | That was a complete sentence. Thank you.
+
+> genehmigt
+vrba: Für die Wissenschaft. Herr Ingenieur, jetzt! | For science. Mr Sperl, now!
+kral: Fräulein Lidi, ich bitte Sie um Ihre Hand. Und falls Sie nein sagen: Morgen fahre ich auch. | Miss Lidi, I am asking for your hand. And in case you say no: I shall be up here tomorrow as well.
+
+> nach
+sperl: Wie viel Uhr ist es? | What time is it?
+vrba: Zehn nach acht. Warum? | Ten past eight. Why?
+sperl: Drüben an der Lände geht ein Licht aus und an. Aus und an. | Over on the Lände a light is going off and on. Off and on.
+vrba: Das ist kein Morsezeichen, Herr Ingenieur. Das ist ein Ja. | That is not Morse code, Mr Sperl. That is a yes.
+
+> tipp
+vrba: Er ist nur zu hören, wenn er oben ist. Warten Sie, bis er wiederkommt, und lassen Sie sich nicht täuschen, wenn er von selber still wird. | You can only hear him when he is at the top. Wait until he comes round again, and don't be fooled when he goes quiet by himself.

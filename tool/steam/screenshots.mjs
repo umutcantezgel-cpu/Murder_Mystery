@@ -80,6 +80,11 @@ const ansichten = [
   ['26-hafen', '#/ermittlung/geschichte/24', 24000, ['Enter', 9000, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 7000], fertig],
   ['27-ohrenzeuge', '#/ohrenzeuge?los=1', 16000, ['Space', 5200], fertig],
   ['28-kabinett', '#/kabinett', 14000, [], kabinett],
+  // Die geduldige Regie wartet auf den Regen, darum steht die rote Zeile sicher offen.
+  ['29-auf-sendung', '#/auf-sendung?los=1', 42000, [[1260, 655], 28000], { ...fertig, auf_sendung_geduld: 1 }],
+  ['30-laternenbote', '#/zeitung', 24000, [], fertig],
+  ['31-peilwagen', '#/peilwagen?los=1', 20000, [[1740, 1018], 6000], fertig],
+  ['32-augenzeuge', '#/augenzeuge', 14000, [[1240, 825], 6000, [355, 1003], 14000, [1570, 750], 2500], fertig],
 ];
 
 const nur = process.argv.slice(2);

@@ -254,7 +254,7 @@ Weiß und dünn wie ein Haar. Sie ist in dieser Nacht gewachsen, trotz allem.
 = White and as thin as a hair. It grew last night, in spite of everything.
 +ende
 Die Blätter heben sich ein kleines Stück. „Gießen nicht vergessen.“ Hättest du es gestern getan, wüsstest du es seit gestern.
-= The leaves lift a tiny bit. Water it. If you had done so yesterday, you would have known since yesterday.
+= The leaves lift a tiny bit. “Don’t forget to water.” If you had done so yesterday, you would have known since yesterday.
 
 @raetsel r_muetze art=handgriff
 # Kasimirs Mütze

@@ -1,0 +1,124 @@
+folge 18 | Donnerstag, 25. Februar 1960 | Thursday, 25 February 1960
+titel Damenwahl | Ladies' Choice
+unter Faschingsdonnerstag, zweitausend Masken und ein Stein, der mittanzt. | Carnival Thursday, two thousand masks, and one stone that joins the dance.
+tisch erbsen dame knoechel herr korken besteck handschuh schluessel muehle
+heute erbsen | Konfetti | confetti
+heute dame | eine Dame tanzt | a lady dancing
+heute knoechel | Holz auf Parkett | wood on parquet
+heute herr | ein Herr tanzt | a gentleman dancing
+heute korken | Sekt | sparkling wine
+heute besteck | ein Luster | a chandelier
+heute handschuh | ein Fächer | a fan
+heute schluessel | eine Narrenkappe | a jester's cap
+heute muehle | eine Drehorgel | a barrel organ
+rolle nebel wessely | Herr Nebel, als Nebel | Mr Nebel, as Nebel
+rolle fips horn | Fräulein Fips, als Kommissar | Miss Fips, as the Inspector
+rolle ansage lamprecht | Ansage | Announcer
+rolle kolombine kovacs 2 | Die Kolombine | The Columbine
+rolle katze kovacs -2 | Die Katze | The Cat
+rolle pierrot pichler 3 | Der Pierrot | The Pierrot
+
+> vor
+wessely: Wir spielen einen Maskenball. Im Radio. | We are doing a masked ball. On the wireless.
+brandl: Darum hat das noch nie jemand gemacht. | That is why nobody has ever done it.
+kovacs: Ich spiele zwei Damen, die einander nicht leiden können. Endlich eine Rolle. | I play two ladies who cannot stand each other. A proper part at last.
+poldi: Der Damenschuh ist heute der Damenschuh. Das ist das Schwerste. Weil sich etwas ändert, und man hört es nur, wenn man zählt. | The ladies' shoe is the ladies' shoe tonight. That's the hardest of all. Because something changes, and you can only hear it if you count.
+lamprecht: Ich gehe nach der Sendung selbst auf einen Ball. | I am going to a ball myself after the programme.
+ferdl: Als was, Herr Doktor? | What as, Doctor?
+lamprecht: Als ich. Zehn Sekunden. | As myself. Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute, nur vier Straßen weit: Damenwahl. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight, only four streets away: Ladies' Choice.
+ansage: Die Redoute in der Hofburg. Zweitausend Masken. Jeder ist heute ein anderer, und alle kennen einander. | The Redoute at the Hofburg. Two thousand masks. Everybody is somebody else tonight, and they all know one another.
+! muehle an | Eine Drehorgel vor dem Tor. Sie dreht sich, bis man im Haus ist. | A barrel organ outside the gate. It keeps turning until they are indoors.
+nebel: Als was gehen Sie, Fips? | What have you come as, Fips?
+fips: Als Sie, Herr Kommissar. | As you, Inspector.
+nebel: Und wo ist mein Bauch? | And where is my stomach?
+fips: Im Koffer. | In the suitcase.
+! still 3s | Drei Sekunden, für die Dame neben der Tür. | Three seconds, for the lady by the door.
+! muehle aus | Das Tor fällt zu. Die Drehorgel bleibt im Schnee. | The gate falls shut. The barrel organ stays out in the snow.
+! erbsen an | Konfetti. Es rieselt, bis die Musik spielt. | Confetti. It trickles down until the music starts.
+! korken 3 | Sekt. Drei Flaschen. | Sparkling wine. Three bottles.
+kolombine: Kolombine, enchantée! Haben Sie die Fürstin gesehen? Sie trägt heute den Stern von Lahore! Ein Diamant, so groß wie eine Haselnuss! | Columbine, enchantée! Have you seen the Princess? She is wearing the Star of Lahore tonight! A diamond the size of a hazelnut!
+katze: Miau. Wie eine Erbse, meine Liebe. Eine Katze hat gute Augen. | Miaow. The size of a pea, my dear. A cat has good eyes.
+pierrot: Ich bin der Pierrot. Ich weine über alles. Auch über Diamanten. | I am the Pierrot. I weep at everything. Diamonds included.
+! erbsen aus | Die Musik beginnt. | The music begins.
+nebel: Damenwahl, Fips. Es kommt niemand. | Ladies' choice, Fips. Nobody is coming.
+fips: Doch. Alle drei. Tanzen Sie, und zählen Sie mit. | Oh yes. All three of them. Dance, and count along.
+! dame 6 | Die Kolombine tanzt. Sechs Schritte, alle gleich. | The Columbine dances. Six steps, all alike.
+kolombine: Sie führen wie ein Beamter. | You lead like a civil servant.
+! dame 6 | Die Katze tanzt. Sechs Schritte, alle gleich. | The Cat dances. Six steps, all alike.
+katze: Sie führen gar nicht. Das ist angenehm. | You do not lead at all. How agreeable.
+! herr 6 | Der Pierrot tanzt. Sechs Schritte, Herrenschuhe. | The Pierrot dances. Six steps, gentleman's shoes.
+pierrot: Bei Damenwahl wählt mich nie jemand. Da hab ich mich selbst gewählt. | Nobody ever picks me at ladies' choice. So I picked myself.
+! handschuh 4 | Viermal schlägt ein Fächer. Der Fürstin ist heiß. | A fan beats four times. The Princess is feeling hot.
+ansage: Dann geht der große Luster aus. Eine Minute lang ist es in der Hofburg so dunkel wie im Radio. | Then the great chandelier goes out. For one minute it is as dark in the Hofburg as it is on the wireless.
+! besteck 2 | Der Luster klirrt. Zweimal. | The chandelier tinkles. Twice.
+! knoechel | Holz auf Parkett. Jemand hat sich gebückt und an etwas gedreht. | Wood on parquet. Somebody bent down and gave something a twist.
+kolombine: Licht! Machen Sie Licht! | Lights! Turn on the lights!
+katze: Ich sehe auch so. | I can see without.
+ansage: Das Licht kommt wieder. Der Stern von Lahore nicht. | The lights come back. The Star of Lahore does not.
+nebel: Alle Türen zu! Durchsuchen! Handtaschen, Hüte, Perücken! | Shut all the doors! Search everyone! Handbags, hats, wigs!
+! schluessel 3 | Die Schellen an einer Narrenkappe. Dreimal, auch die wird durchsucht. | The bells on a jester's cap. Three times, for that is being searched as well.
+fips: Nichts. Der Stein ist nirgends. Herr Kommissar, tanzen Sie noch eine Runde. Mit denselben dreien. | Nothing. The stone is nowhere. Inspector, do another round. With the same three.
+nebel: Noch eine? In meinem Alter? | Another? At my age?
+! dame 6 | Die Kolombine. Sechs Schritte, alle gleich. | The Columbine. Six steps, all alike.
+! dame | Die Katze. Ein Schritt links. | The Cat. One step, left.
+! knoechel | Und einer rechts. Er klingt nach Holz. | And one step, right. It sounds like wood.
+! dame | Links. | Left.
+! knoechel | Rechts. Holz. | Right. Wood.
+! herr 6 | Der Pierrot. Sechs Schritte, alle gleich. | The Pierrot. Six steps, all alike.
+pierrot: Zweimal in einer Nacht! Ich weine! | Twice in one night! I am in tears!
+! frei | Am Buffet geschieht etwas. | Something happens at the buffet.
+  korken pierrot: Das war der letzte Sekt! Ich weine schon wieder! | That was the last of the wine! There I go again!
+  handschuh kolombine: Die Fürstin fällt in Ohnmacht. Sie hat eine Loge dafür. | The Princess is fainting. She has a box for it.
+  dame katze: Nicht auf mein Kleid treten. Danke. | Do not step on my dress. Thank you.
+  besteck nebel: Die Hofburg verliert einen Löffel. Das fällt hier nicht auf. | The Hofburg has lost a spoon. It will not be noticed here.
+fips: Danke, Herr Kommissar. Sie dürfen sich setzen. Zweimal dieselben Tänzer. Einmal anders. | Thank you, Inspector. You may sit down. Twice the same dancers. Once with a difference.
+ansage: Wer mitgezählt hat, weiß, wo der Stein tanzt. | Anyone who has been counting knows where the stone is dancing.
+
+> frage
+poldi: Ein Absatz ist aus Holz, und er klingt nicht danach. Außer, er ist hohl. | A heel is made of wood, and it doesn't sound like it. Unless it is hollow.
+frage Wer tanzt mit dem Diamanten? | Who is dancing with the diamond?
+wer kolombine | Die Kolombine | The Columbine
+wer katze | Die Katze | The Cat
+wer pierrot | Der Pierrot | The Pierrot
+richtig katze
+
+> schluss katze
+fips: Verehrte Katze. Vor dem Finstern waren Ihre Schritte alle gleich. | Dear Cat. Before the dark your steps were all alike.
+katze: Katzen hinken manchmal. | Cats do limp at times.
+fips: Jetzt klingt der rechte nach Holz. Der Absatz lässt sich aufdrehen, und seit einer halben Stunde ist er nicht ganz zu. | Now the right one sounds like wood. That heel can be unscrewed, and for the last half hour it has not been quite shut.
+! knoechel | Sie klopft damit auf das Parkett. | She taps it on the parquet.
+! besteck | Etwas Kleines rollt heraus und glitzert. | Something small rolls out and glitters.
+nebel: Wie eine Haselnuss. | The size of a hazelnut.
+katze: Wie eine Erbse. Ich bleibe dabei. | The size of a pea. I stand by that.
+
+> schluss kolombine
+fips: Liebe Kolombine. | Dear Columbine.
+kolombine: Ich habe getanzt wie immer! Sechs Schritte, einer schöner als der andere! | I danced as I always do! Six steps, each one lovelier than the last!
+
+> schluss pierrot
+fips: Lieber Pierrot. | Dear Pierrot.
+pierrot: Ich war es nicht. Aber ich weine trotzdem. | It was not me. But I shall weep all the same.
+
+> falsch
+nebel: Ich tanze es Ihnen noch einmal vor. | I shall dance it for you once more.
+! dame | Links. | Left.
+! knoechel | Rechts. Holz. | Right. Wood.
+fips: Ein hohler Absatz, und seit dem Finstern steckt etwas darin. Die Katze! | A hollow heel, and since the dark there has been something in it. The Cat!
+
+> abspann
+ansage: Das war: Damenwahl. Das Funkhaus wünscht einen vergnügten Fasching. | That was Ladies' Choice. Broadcasting House wishes you a merry carnival.
+nebel: Fips, mein Bauch ist noch im Koffer. | Fips, my stomach is still in the suitcase.
+musik fipsschluss
+
+> nach
+ferdl: Der Doktor Lamprecht hat gelacht! Beim Bauch! Ich hab es auf dem Band! | Doctor Lamprecht laughed! At the stomach! I've got it on tape!
+lamprecht: Ich habe mich geräuspert. | I was clearing my throat.
+ferdl: Zweimal. Mit Pause. | Twice. With a gap.
+poldi: Das achte Blatt. „Zwei Schritte haben heute gefehlt. Die hat jemand getanzt.“ | The eighth sheet. "Two steps were missing tonight. Somebody danced them."
+horn: Haben Sie mit ihr getanzt? | Did you dance with her?
+poldi: Ich hab ihr dabei auf die Füße gehört. Sie hat gesagt, das ist kein Tanzen, das ist eine Untersuchung. | I listened to her feet while we did. She said, that's not dancing, that's an examination.
+poldi: Eines ist noch übrig. Das neunte. Ich weiß nicht, ob ich es Ihnen bringe. | There is one left. The ninth. I don't know if I'll bring you that one.

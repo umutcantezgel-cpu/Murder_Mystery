@@ -40,6 +40,18 @@ abstract final class LoseBaender {
     return (k, wuerfle(k, 7919 * n + 13, n % 7 + 1, id: Nachtkalender.kennung(tag)));
   }
 
+  /// So viele lose Bänder liegen je Stufe im Karton.
+  static const funde = 99999;
+
+  /// Woran man ein loses Band wiederfindet, wenn man es verschickt.
+  static String fund(int saat, int schwer) => '$saat.$schwer';
+
+  static (int saat, int schwer)? ausFund(String? text) {
+    final m = RegExp(r'^(\d{1,5})\.([1-7])$').firstMatch(text ?? '');
+    final saat = int.parse(m?[1] ?? '0');
+    return saat == 0 ? null : (saat, int.parse(m![2]!));
+  }
+
   /// Ein loses Band, [schwer] von 1 bis 7.
   static (Kiste, Band) lose(List<Kiste> kisten, int saat, int schwer) {
     final k = kisten[Glueck(saat * 31 + schwer).bis(raeume)];

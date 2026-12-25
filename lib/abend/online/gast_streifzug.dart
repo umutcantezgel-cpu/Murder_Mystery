@@ -85,6 +85,9 @@ class GastStreifzug implements StreifzugAbend {
   List<BefragungKarte> get befragungen => sitzung.befragungen;
 
   @override
+  List<String> get momentOffen => const [];
+
+  @override
   int get befragungenFrei => sitzung.befragungenFrei;
 
   @override

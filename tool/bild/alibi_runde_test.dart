@@ -115,7 +115,7 @@ void main() {
     await zeige(const GemeinsamSeite(ziel: RundenKapitel.alibi));
     await warte(12);
     await bild('treffen');
-    b.ben.beginne(RundenKapitel.amTisch());
+    b.ben.beginne(RundenKapitel.spiel(RundenKapitel.alibi));
     await warte();
     await zeige(AlibirundeSeite(vorrat: vorrat));
     await warte(12);

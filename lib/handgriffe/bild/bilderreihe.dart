@@ -11,21 +11,24 @@ import 'reihe_daumen.dart';
 import 'reihe_fotos.dart';
 import 'reihe_kinder.dart';
 import 'reihe_laternen.dart';
+import 'reihe_tafel.dart';
 import 'reihe_toene.dart';
 import 'stift.dart';
 
 /// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange, Daumen an
-/// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager. Geräusche
-/// sind Licht im Dunkeln, Tonspuren auf einem Schirm oder Filzstift auf Servietten.
+/// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager, Ausdrucke mit Magneten an Tugbas Tafel. Geräusche
+/// sind Licht im Dunkeln, Tonspuren auf einem Schirm, Filzstift auf Servietten oder Bleistift im Dienstbuch.
 enum Reihenart {
   fotos(Size(40, 30), Size(43.4, 33.4)),
   blaetter(Size(30, 38), Size(30, 38)),
   laternen(Size(26, 30), Size(29, 42.4)),
   daumen(Size(31.6, 33.6), Size(31.6, 33.6)),
   kinder(Size(38, 32), Size(38, 32)),
+  tafel(Size(36, 34), Size(38, 42)),
   dunkel(Size(34, 30), Size(34, 30)),
   spur(Size(34, 30), Size(34, 30)),
-  tischtuch(Size(34, 30), Size(34, 30));
+  tischtuch(Size(34, 30), Size(34, 30)),
+  notiz(Size(34, 30), Size(34, 30));
 
   const Reihenart(this.bild, this.ganz);
 
@@ -82,9 +85,16 @@ class Reihenplan {
     return best;
   }
 
-  /// Aus der Nähe: in der Mitte und so groß, dass die Zeile darunter noch Platz hat.
-  double get gross => math.min(frei.width / art.ganz.width, (frei.height * (frei.height > frei.width ? 0.8 : 0.86)) / art.ganz.height);
-  Offset get mitte => Offset(g.width / 2, frei.top + (frei.height > frei.width ? frei.height * 0.4 : frei.height * 0.44));
+  /// Aus der Nähe: in der Mitte und so groß, dass die Zeile darunter noch Platz hat. Auf einem quer gehaltenen Handy nimmt der
+  /// Titel zu viel Höhe weg, dort hängt es rechts daneben.
+  late final bool _daneben = frei.width > frei.height && frei.top > g.height * 0.16;
+  double get _unten => frei.top + frei.height * 0.87;
+  late final double gross = _daneben
+      ? math.min(frei.width * 0.46 / art.ganz.width, (_unten - 1.4) / art.ganz.height)
+      : math.min(frei.width / art.ganz.width, (frei.height * (frei.height > frei.width ? 0.8 : 0.86)) / art.ganz.height);
+  late final Offset mitte = _daneben
+      ? Offset(frei.right - 2 - gross * art.ganz.width / 2, (_unten + 1.4) / 2)
+      : Offset(g.width / 2, frei.top + (frei.height > frei.width ? frei.height * 0.4 : frei.height * 0.44));
 }
 
 abstract final class Reihenmaler {
@@ -102,7 +112,9 @@ abstract final class Reihenmaler {
         Reihendaumen.raum(c, s, r);
       case Reihenart.kinder:
         Reihenkinder.raum(c, s, r);
-      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch:
+      case Reihenart.tafel:
+        Reihentafel.raum(c, s, r);
+      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz:
         Reihentoene.raum(c, s, r, p);
     }
     for (var i = 0; i < p.zahl; i++) {
@@ -264,7 +276,9 @@ abstract final class Reihenmaler {
         Reihendaumen.male(c, b.motiv, i);
       case Reihenart.kinder:
         Reihenkinder.male(c, b.motiv, i);
-      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch:
+      case Reihenart.tafel:
+        Reihentafel.male(c, b.motiv, i, look);
+      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz:
         Reihentoene.karte(c, art, b, i, offen: offen);
     }
   }

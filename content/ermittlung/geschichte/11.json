@@ -2450,11 +2450,9 @@
   },
   {
    "id": "r_reihe11",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Von der Rolle bis zur Studiotür",
-   "text": [
-    "Enzo muss an die Rolle. Frank will gleich danach an der Klappe stehen. Fatma passt von hinten auf, dass Herr Schneider ordentlich zieht. Station drei sitzt mitten im Foyer. Der Burgwart ist der Schwerste und kommt ans Ende. Direkt vor ihm steht Swantje, weil sie alles überblicken will. Merle möchte neben ihr stehen."
-   ],
+   "text": [],
    "hilfen": [
     "Vorn stehen Enzo und Frank. Fatma steht hinter Herrn Schneider.",
     "Die Klappstühle kommen in die Mitte. Hinten stehen Merle, Swantje und der Burgwart."
@@ -2462,16 +2460,72 @@
    "geloest": [
     "Alle stehen. Oder sitzen. Jeder hat das Kabel in der Hand, und niemand muss einen anderen dafür loslassen. „Wie rum?“, fragt jemand. „Zu uns“, sagt Frau Nothnagel."
    ],
-   "teile": [
-    "Enzo, eine Hand an der Rolle",
-    "Frank, mit dem Blick in den Schnee",
-    "Herr Schneider, in Handschuhen",
-    "Fatma, die ihm sagt, wie man zieht",
-    "Siebenundzwanzig Leute auf Klappstühlen",
-    "Merle, die das Kabel vorher datiert hat",
-    "Swantje, mit einem Stift hinter dem Ohr",
-    "Der Burgwart, einmal herumgewickelt"
-   ]
+   "szene": {
+    "titel": "Von der Rolle bis zur Studiotür",
+    "auftrag": "Hundert Leute, ein Kabel. Frag sie, wo sie stehen wollen.",
+    "handgriff": "kette",
+    "bild": "kabel",
+    "anfang": "Vorn ist die Rolle, hinten die Studiotür. Noch steht jeder da, wo gerade Platz war. Tippe sie an, dann sagen sie, wo sie hinwollen.",
+    "leute": [
+     {
+      "id": "enzo",
+      "name": "Enzo",
+      "wunsch": "„Ich bin ganz vorn“, sagt Enzo. „Die Rolle hört nur auf mich.“",
+      "text": "Enzo, eine Hand an der Rolle"
+     },
+     {
+      "id": "frank",
+      "name": "Frank",
+      "wunsch": "„Gleich hinter Enzo ist die Klappe“, sagt Frank. „Da will ich hin. Ich möchte sehen, was da kommt.“",
+      "falsch": "Frank dreht sich nach der Klappe um und vergisst dabei das Kabel.",
+      "text": "Frank, mit dem Blick in den Schnee"
+     },
+     {
+      "id": "schneider",
+      "name": "Herr Schneider",
+      "wunsch": "Herr Schneider zieht seine Handschuhe glatt. „Mir ist jeder Platz recht“, sagt er. „Nur ganz vorn zieht es.“",
+      "falsch": "Herr Schneider greift daneben, in Handschuhen. „Das lag am Platz“, sagt er.",
+      "text": "Herr Schneider, in Handschuhen"
+     },
+     {
+      "id": "fatma",
+      "name": "Fatma",
+      "wunsch": "„Ich stehe direkt hinter Herrn Schneider“, sagt Fatma. „Sonst zieht er in die falsche Richtung.“",
+      "falsch": "Fatma lässt los. „Und wer passt jetzt auf Herrn Schneider auf?“",
+      "text": "Fatma, die ihm sagt, wie man zieht"
+     },
+     {
+      "id": "station_drei",
+      "gruppe": true,
+      "name": "Station drei",
+      "wunsch": "„Wir bleiben sitzen“, sagt jemand von Station drei. „Vier Leute vor uns, drei hinter uns. Darüber haben wir abgestimmt.“",
+      "falsch": "Siebenundzwanzig Stühle rücken. „Abgestimmt war etwas anderes“, sagt jemand.",
+      "text": "Siebenundzwanzig Leute auf Klappstühlen"
+     },
+     {
+      "id": "merle",
+      "name": "Merle",
+      "wunsch": "„Neben Swantje“, sagt Merle. „Wir haben noch etwas zu besprechen. Leise.“",
+      "falsch": "Merle rutscht das Kabel durch die Finger. „Hier bin ich falsch“, sagt sie. „Das merkt sogar das Kabel.“",
+      "text": "Merle, die das Kabel vorher datiert hat"
+     },
+     {
+      "id": "swantje",
+      "name": "Swantje",
+      "wunsch": "„Ich will alles überblicken“, sagt Swantje. „Hinter mir darf nur noch einer stehen, und zwar der Schwerste.“",
+      "falsch": "Swantje lässt los und schreibt etwas auf. Vermutlich, dass sie hier falsch steht.",
+      "text": "Swantje, mit einem Stift hinter dem Ohr"
+     },
+     {
+      "id": "burgwart",
+      "name": "Burgwart",
+      "wunsch": "„Ich bin der Schwerste“, sagt der Burgwart. „Ich komme ans Ende. Das ist keine Schande, das ist Physik.“",
+      "falsch": "Der Burgwart zieht einmal zur Probe. Es knackt in der Rolle. „Ich gehöre nach hinten“, sagt er.",
+      "text": "Der Burgwart, einmal herumgewickelt"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_ziehen11",

@@ -312,12 +312,20 @@ Das Gerät druckt für jede Verbindung einen kleinen Zettel. Jemand hat sie vom 
 +griff ordnen raetsel=r_rolle gibt=bp_vermittlung
 # Die Zettel ordnen
 = Put the slips in order
-@raetsel r_rolle art=reihe
+@raetsel r_rolle art=handgriff
 # Eine Nacht auf Zetteln
 = A night on slips of paper
 Die Uhrzeiten sind verwischt. Was kam zuerst?
 = The times have run. What came first?
-+teile
+$ handgriff: "streifen"
+$ bild: "rolle"
++anfang
+Jeder Zettel kam von derselben Rolle. Wo einer abgerissen wurde, fing der nächste an.
+= Every slip came off the same roll. Where one was torn off, the next one began.
++daneben
+Diese Kanten passen nicht zusammen. Dazwischen fehlt etwas.
+= Those edges don’t match. Something is missing in between.
++zeilen
 Zimmer drei verlangt Houston. Verbunden.
 = Room three wants Houston. Connected.
 Houston ist weg. Leitung tot.

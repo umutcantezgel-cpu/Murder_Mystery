@@ -95,7 +95,7 @@ für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten s
 `node tool/steam/trailer/bauen.mjs 11_anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Für Englisch steht `SPRACHE=en` davor. Der Täter darf nie zu
 sehen sein.
 
-**Soundtrack (freiwillig):** Ein Album mit 22 Stücken (57 Minuten) liegt fertig bereit. Steam führt es als eigene
+**Soundtrack (freiwillig):** Drei Teile mit 22, 20 und 27 Stücken liegen als MP3 und FLAC fertig bereit. Steam führt es als eigene
 [Soundtrack-App](https://partner.steamgames.com/doc/store/application/soundtrackapp), angelegt über das Spiel in Steamworks.
 MP3 ist Pflicht, FLAC eine freiwillige zweite Ablage, dazu das Titelbild. Zu entscheiden: kostenlos beilegen oder verkaufen.
 Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album besser.

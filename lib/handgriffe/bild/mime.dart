@@ -161,8 +161,12 @@ class Mime {
     }();
   }
 
-  /// Malt die Figur so, dass ihr Bild die Breite [b] hat und seine Ecke bei [o] liegt. [davor] kommt zwischen Leib und Hände.
-  void male(Canvas c, Offset o, double b, Haltung h, {VoidCallback? davor}) {
+  /// Wo der Punkt [p] der Büste im Bild liegt, wenn es [b] breit ist und seine Ecke bei [o] hat.
+  Offset imBild(Offset p, Offset o, double b) => o + (Offset(50, masse.hoch) + (p - const Offset(50, 50)) * masse.mass) * (b / 100);
+
+  /// Malt die Figur so, dass ihr Bild die Breite [b] hat und seine Ecke bei [o] liegt. [davor] kommt zwischen Leib und Hände,
+  /// [binde] verbindet ihr mit einem Geschirrtuch dieser Farbe die Augen.
+  void male(Canvas c, Offset o, double b, Haltung h, {Color? binde, VoidCallback? davor}) {
     final fein = Paint()..filterQuality = FilterQuality.medium, m = masse;
     c
       ..save()
@@ -191,14 +195,74 @@ class Mime {
       ..rotate(h.kopf)
       ..scale(1, 1 - h.nick.abs() * 0.05)
       ..translate(-50, -m.kinn - 4);
+    c.save();
     vonDerBueste();
     bild(_kopf(h));
+    c.restore();
+    if (binde != null) _augenbinde(c, binde);
     c.restore();
     if (h.hauch > 0) _pusten(c, h);
     davor?.call();
     _arm(c, h, false);
     _arm(c, h, true);
     c.restore();
+  }
+
+  /// Ein gefaltetes Geschirrtuch um den Kopf, auf der Seite geknotet, auf der das Ohr zu sehen ist.
+  void _augenbinde(Canvas c, Color f) {
+    final m = masse, k = m.kopf + 0.9, y = m.auge, d = m.dreh * 1.4, seite = m.dreh > 0 ? -1.0 : 1.0;
+    Path streif(double oben, double unten) => Path()
+      ..moveTo(50 - k, y + oben - 1.2)
+      ..quadraticBezierTo(50 + d, y + oben + 2.2, 50 + k, y + oben - 1.2)
+      ..lineTo(50 + k, y + unten - 1.2)
+      ..quadraticBezierTo(50 + d, y + unten + 2.6, 50 - k, y + unten - 1.2)
+      ..close();
+    final knoten = Offset(50 + seite * (k - 0.4), y - 0.6);
+    // Die beiden Zipfel hängen hinter dem Knoten herunter.
+    for (final (w, l) in const [(0.5, 13.0), (1.0, 10.0)]) {
+      final e = knoten + Offset(math.sin(w) * seite, math.cos(w)) * l, q = Offset(math.cos(w), -math.sin(w) * seite) * 2.2;
+      final z = Path()
+        ..moveTo(knoten.dx, knoten.dy)
+        ..quadraticBezierTo((knoten.dx + e.dx) / 2 + 2.4 * seite, (knoten.dy + e.dy) / 2 - 1, e.dx + q.dx, e.dy + q.dy)
+        ..lineTo(e.dx - q.dx, e.dy - q.dy)
+        ..close();
+      c
+        ..drawPath(z, _strich(ton(f, -0.5), 0.9))
+        ..drawPath(z, Paint()..color = ton(f, -0.12))
+        ..drawLine(e + q * 0.7 - const Offset(0, 1.8), e - q * 0.7 - const Offset(0, 1.8), _strich(ton(f, -0.5).withValues(alpha: 0.6), 0.6));
+    }
+    final tuch = streif(-5.2, 4.6);
+    c
+      ..drawPath(tuch.shift(const Offset(0, 0.8)), Paint()..color = const Color(0x40000000))
+      ..drawPath(tuch, _strich(ton(f, -0.5), 0.9))
+      ..drawPath(tuch, Paint()..shader = ui.Gradient.linear(Offset(50 - k, y), Offset(50 + k, y), [ton(f, -0.22), ton(f, 0.12), ton(f, 0.05), ton(f, -0.26)], const [0, 0.35, 0.6, 1]))
+      ..save()
+      ..clipPath(tuch);
+    // Karos, wie auf jedem Geschirrtuch, und zwei Falten.
+    final karo = _strich(ton(f, -0.45).withValues(alpha: 0.5), 0.8);
+    for (final v in const [-3.2, 2.4]) {
+      c.drawPath(
+        Path()
+          ..moveTo(50 - k, y + v - 1.2)
+          ..quadraticBezierTo(50 + d, y + v + 2.4, 50 + k, y + v - 1.2),
+        karo,
+      );
+    }
+    for (var x = -k + 2.5; x < k; x += 5) {
+      c.drawLine(Offset(50 + x, y - 7), Offset(50 + x + 0.6, y + 8), karo);
+    }
+    c.drawPath(
+      Path()
+        ..moveTo(50 - k, y - 0.4)
+        ..quadraticBezierTo(50 + d - 3, y + 2.4, 50 + k, y - 1.8),
+      _strich(ton(f, -0.55).withValues(alpha: 0.55), 0.5),
+    );
+    c.restore();
+    final kn = Path()..addOval(Rect.fromCenter(center: knoten, width: 4.6, height: 6));
+    c
+      ..drawPath(kn, _strich(ton(f, -0.5), 0.9))
+      ..drawPath(kn, Paint()..color = ton(f, 0.04))
+      ..drawLine(knoten + const Offset(-0.8, -1.8), knoten + const Offset(0.6, 1.9), _strich(ton(f, -0.5).withValues(alpha: 0.6), 0.5));
   }
 
   void _pusten(Canvas c, Haltung h) {
@@ -239,7 +303,7 @@ class Mime {
     }
     // Eine Falte in der Armbeuge.
     c.drawLine(knick + n * -1.5 * seite.sign, knick + n * 2.6 * seite.sign, _strich(ton(f, -0.4).withValues(alpha: 0.6), 0.7));
-    _hand(c, ort, hand);
+    Mime.hand(c, ort, hand);
     final wisch = rechts ? h.wischB : h.wischA;
     if (wisch > 0.02) {
       final p = _strich(Color.fromRGBO(255, 255, 255, 0.7 * wisch), 0.9);
@@ -261,7 +325,7 @@ class Mime {
       ..close();
   }
 
-  static void _hand(Canvas c, Offset o, Hand h) {
+  static void hand(Canvas c, Offset o, Hand h) {
     c
       ..save()
       ..translate(o.dx, o.dy)

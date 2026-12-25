@@ -230,7 +230,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, greifen, ruetteln, musizieren }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, seil, kette, greifen, ruetteln, musizieren }
 
 /// Bei einer Lehne zum Betrachter kommen erst die Beine, dann das Möbel, dann der Rest.
 enum SitzTeil { ganz, beine, rumpf }

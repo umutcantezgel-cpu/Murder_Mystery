@@ -222,6 +222,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ohrenzeuge/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/peilwagen/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/post_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/post_blue_palm/
@@ -316,6 +318,26 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_10/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_11/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_12/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_13/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_14/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_15/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_16/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_17/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_18/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_19/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_20/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_kurz/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_stegreif/
@@ -365,6 +387,24 @@ flutter:
     - path: assets/klang/stimme/en/geschichte_04/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_01/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_03/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_04/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_06/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_07/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe_09/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/nachtexpress_01/
       platforms: [windows, linux, macos]
@@ -442,6 +482,26 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_10/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_11/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_12/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_13/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_14/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_15/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_16/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_17/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_18/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_19/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_20/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_kurz/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_stegreif/
@@ -475,10 +535,12 @@ flutter:
     - content/verhandlung/
     - content/auf_sendung/
     - content/ohrenzeuge/
+    - content/peilwagen/
     - content/buero/
     - content/kabinett/
     - content/alibi/
     - content/augenzeuge/
+    - content/bunterabend/
     - content/zeitung/
     - content/puppenhaus/
     - content/ermittlung/

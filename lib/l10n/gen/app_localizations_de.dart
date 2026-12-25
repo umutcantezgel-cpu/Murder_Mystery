@@ -5378,6 +5378,18 @@ class LDe extends L {
       'Alle Befragungen dieser Runde sind geführt.';
 
   @override
+  String get streifzug_moment_fehlt =>
+      'Alle Befragungen sind geführt. Jetzt fehlen noch geheime Züge.';
+
+  @override
+  String streifzug_moment_offen(String namen) {
+    return 'Noch offen: $namen';
+  }
+
+  @override
+  String get streifzug_zu_momenten => 'Zu den geheimen Zügen';
+
+  @override
   String streifzug_triff(String name, String ort) {
     return 'Triff $name $ort';
   }
@@ -9253,7 +9265,7 @@ class LDe extends L {
 
   @override
   String gemeinsam_warte_kapitel(String name) {
-    return '$name schlägt gleich ein Kapitel auf.';
+    return '$name sucht aus, was ihr spielt.';
   }
 
   @override
@@ -9265,6 +9277,10 @@ class LDe extends L {
   @override
   String get gemeinsam_wieder =>
       'Ihr macht dort weiter, wo ihr aufgehört habt.';
+
+  @override
+  String get gemeinsam_ab_zwei =>
+      'Noch bist du allein. Gib den Code weiter, ab zwei Leuten geht es los.';
 
   @override
   String get gemeinsam_allein =>
@@ -11046,6 +11062,179 @@ class LDe extends L {
   @override
   String get handgriff_bilder_tipp_fertig =>
       'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
+
+  @override
+  String get handgriff_faust_auftrag => 'Zieh an jedem Ding einmal.';
+
+  @override
+  String get handgriff_faust_hilfe =>
+      'Zieh ein Ding vom Tuch zur Hand hinüber, und dann zieh kräftig daran.';
+
+  @override
+  String get handgriff_faust_zieh =>
+      'Jetzt halte das andere Ende fest und zieh.';
+
+  @override
+  String get handgriff_faust_reisst => 'Zu doll. Ziehen, nicht reißen.';
+
+  @override
+  String get handgriff_faust_falsch => 'Kopfschütteln. Das war es nicht.';
+
+  @override
+  String get handgriff_faust_nochmal =>
+      'Welches Ding war es? Gib es noch einmal in die Hand.';
+
+  @override
+  String get handgriff_faust_kampf =>
+      'Da zieht jemand zurück! Halte den Knoten zwischen den Strichen.';
+
+  @override
+  String get handgriff_faust_entgleitet =>
+      'Weg ist es. Halte es fester und zieh gleich noch einmal.';
+
+  @override
+  String get handgriff_faust_kippt =>
+      'Beinahe wäre jemand vom Stuhl gefallen. Nur halten, nicht umreißen.';
+
+  @override
+  String get handgriff_faust_tipp_probier =>
+      'Nimm eins, das noch niemand in der Hand hatte.';
+
+  @override
+  String get handgriff_faust_tipp_weniger =>
+      'Dieses war es bestimmt nicht. Eins weniger.';
+
+  @override
+  String get handgriff_faust_tipp_dies => 'Jetzt ist nur noch eins übrig.';
+
+  @override
+  String get handgriff_faust_tipp_zieh =>
+      'Halte das lose Ende fest und zieh es langsam von der Hand weg, bis es spannt.';
+
+  @override
+  String get handgriff_faust_tipp_halte =>
+      'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
+
+  @override
+  String get handgriff_kette_hilfe =>
+      'Tippe alle einmal an, dann sagen sie, wo sie hinwollen. Zum Umstellen ziehen.';
+
+  @override
+  String get handgriff_kette_anpacken => 'Anpacken';
+
+  @override
+  String get handgriff_kette_dunkel => 'Licht aus';
+
+  @override
+  String handgriff_kette_falsch(int platz) {
+    return 'An Stelle $platz greift jemand ins Leere.';
+  }
+
+  @override
+  String get handgriff_kette_tipp_frag =>
+      'Über manchen Köpfen sind noch drei Punkte. Frag die zuerst.';
+
+  @override
+  String get handgriff_kette_tipp_figur =>
+      'Über manchen Figuren sind noch drei Punkte. Tippe die zuerst an.';
+
+  @override
+  String handgriff_kette_tipp(int platz, String name) {
+    return 'An Stelle $platz gehört: $name.';
+  }
+
+  @override
+  String get handgriff_kette_tipp_fertig => 'So passt es. Jetzt alle zusammen.';
+
+  @override
+  String get handgriff_kasse_auftrag => 'Vergleiche jede Rinne mit dem Zettel.';
+
+  @override
+  String get handgriff_kasse_hilfe =>
+      'Tippe ein Häufchen an und wisch die Münzen in ihre Rinnen.';
+
+  @override
+  String handgriff_kasse_stand(int nummer, int von) {
+    return '$nummer von $von gezählt';
+  }
+
+  @override
+  String get handgriff_kasse_vergleiche =>
+      'Passt jede Rinne zur Zahl auf dem Zettel? Wenn nicht, tippe die falsche Rinne an.';
+
+  @override
+  String get handgriff_kasse_stimmt => 'Alles stimmt';
+
+  @override
+  String get handgriff_kasse_gut => 'Auf den Cent genau.';
+
+  @override
+  String handgriff_kasse_zuwenig(String wert) {
+    return 'Hier fehlt etwas: $wert.';
+  }
+
+  @override
+  String handgriff_kasse_zuviel(String wert) {
+    return 'Hier ist etwas zu viel: $wert.';
+  }
+
+  @override
+  String handgriff_kasse_cent(String menge) {
+    return '$menge Cent';
+  }
+
+  @override
+  String get handgriff_kasse_falsch =>
+      'Eine Rinne passt nicht zum Zettel. Zähl lieber noch einmal.';
+
+  @override
+  String handgriff_kasse_rinne_stimmt(String wert) {
+    return 'Diese Rinne stimmt: $wert. Zähl noch einmal nach.';
+  }
+
+  @override
+  String get handgriff_kasse_gang =>
+      'Tippe jemanden an und hör auf die Schritte.';
+
+  @override
+  String get handgriff_kasse_schuh => 'Schuh zeigen';
+
+  @override
+  String get handgriff_kasse_sauber => 'Unter diesem Schuh klebt kein Geld.';
+
+  @override
+  String get handgriff_kasse_klebt => 'Da klebt sie! Zieh fest daran.';
+
+  @override
+  String get handgriff_kasse_tipp_haufen =>
+      'Dieses Häufchen ist noch nicht gezählt.';
+
+  @override
+  String get handgriff_kasse_tipp_wische =>
+      'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.';
+
+  @override
+  String get handgriff_kasse_tipp_vergleiche =>
+      'Jetzt steht an jeder Rinne, wie viele es sind. Vergleiche sie mit dem Zettel.';
+
+  @override
+  String get handgriff_kasse_tipp_rinne =>
+      'Sieh dir diese Rinne an. Tippe sie an.';
+
+  @override
+  String get handgriff_kasse_tipp_stimmt => 'Hier passt jede Rinne zum Zettel.';
+
+  @override
+  String get handgriff_kasse_tipp_hoer =>
+      'Lass erst einmal alle ein paar Schritte gehen.';
+
+  @override
+  String get handgriff_kasse_tipp_person =>
+      'Dieses Geräusch kommt vom Schuh. Bei den anderen kommt es woandersher.';
+
+  @override
+  String get handgriff_kasse_tipp_zieh =>
+      'Halte die Münze fest und zieh sie weit weg.';
 
   @override
   String get handgriff_pantomime_auftrag =>
@@ -13655,7 +13844,7 @@ class LDe extends L {
 
   @override
   String get abzeichen_sendeschluss_text =>
-      'Sende alle zehn Folgen von „Auf Sendung“.';
+      'Sende die ersten zehn Folgen von „Auf Sendung“.';
 
   @override
   String get send_leute => 'Wer steht am Tisch?';
@@ -14014,7 +14203,7 @@ class LDe extends L {
   String get send_unter => 'Funkhaus Wien, 1958. Du machst die Geräusche.';
 
   @override
-  String get send_marke => 'Zehn Live-Hörspiele';
+  String get send_marke => 'Zwanzig Live-Hörspiele';
 
   @override
   String get send_vorwort =>
@@ -14806,5 +14995,846 @@ class LDe extends L {
   String get zeuge_ruf_klar => 'Ich sehe es genau vor mir.';
 
   @override
+  String get zeitung_schein_sender => 'Heute Nacht funkt jemand. Wo?';
+
+  @override
+  String get zeitung_schein_kurz => 'Ein Krimi, und du machst den Ton';
+
+  @override
   String get zeitung_schein_zug => 'Augen auf: Wer saß am Fenster?';
+
+  @override
+  String ohr_fund_von(Object name) {
+    return 'Fund von $name';
+  }
+
+  @override
+  String get ohr_schicken => 'Band verschicken';
+
+  @override
+  String ohr_schicken_text(Object kiste, Object sterne) {
+    return 'Ein Band aus dem Karton, „$kiste“: Wer geht da im Dunkeln? Ich habe $sterne. Setz Kopfhörer auf und hör selbst.';
+  }
+
+  @override
+  String ohr_schicken_tag(Object sterne) {
+    return 'Das Band des Tages: Wer geht da im Dunkeln? Ich habe $sterne. Setz Kopfhörer auf und hör selbst.';
+  }
+
+  @override
+  String get abzeichen_weltreise => 'Weltreise';
+
+  @override
+  String get abzeichen_weltreise_text =>
+      'Bring Fräulein Fips wieder nach Hause.';
+
+  @override
+  String get send_takt_hoer => 'Zuhören …';
+
+  @override
+  String get send_takt_du => 'Jetzt du, im selben Takt';
+
+  @override
+  String get send_staffel1 => 'Kommissar Nebel';
+
+  @override
+  String get send_staffel2 => 'Fräulein Fips verreist';
+
+  @override
+  String get send_staffel2_unter =>
+      'Zweite Staffel, Herbst 1959 bis Frühling 1960';
+
+  @override
+  String get send_staffel2_text =>
+      'Derselbe Tisch, aber nichts klingt mehr wie gelernt: Die Kokosnuss ist ein Herz, das Donnerblech ein Gletscher, und das Pferd fährt zur See. Zehn neue Fälle auf Reisen.';
+
+  @override
+  String get send_staffel2_zu => 'Beginnt, sobald Folge 10 gelaufen ist.';
+
+  @override
+  String get send_band_schicken => 'Mitschnitt verschicken';
+
+  @override
+  String send_band_gruss(String titel) {
+    return 'Ich war auf Sendung! Hör dir „$titel“ an, alle Geräusche sind von mir. Auch die falschen.';
+  }
+
+  @override
+  String get send_band => 'Mitschnitt';
+
+  @override
+  String send_band_von(String name) {
+    return 'Mitschnitt von $name';
+  }
+
+  @override
+  String get send_band_ende => 'Das war die Sendung';
+
+  @override
+  String get send_band_ende_text =>
+      'Jedes Geräusch war von Hand gemacht, live und ohne zweiten Versuch. Kannst du das auch?';
+
+  @override
+  String get send_band_selbst => 'Selbst ins Studio';
+
+  @override
+  String get send_band_nochmal => 'Noch einmal anhören';
+
+  @override
+  String get send_band_fremd => 'Dieses Band läuft hier nicht';
+
+  @override
+  String get send_band_fremd_text =>
+      'Es stammt aus einer anderen Fassung des Spiels, oder beim Kopieren ging etwas verloren. Lass dir den Link noch einmal schicken.';
+
+  @override
+  String get peil_titel => 'Der Peilwagen';
+
+  @override
+  String get peil_unter => 'Wo es still wird, dort wohnt er';
+
+  @override
+  String get peil_vorwort =>
+      'Wien, Herbst 1959. In der Landstraße senden Leute, die nicht senden dürfen. Ein Bub vom Dachboden, ein Bäcker um vier Uhr früh, jemand aus der Gondel des Riesenrads. Du bist das neue Paar Ohren im grauen Wagen der Post. Dreh den Rahmen, bis nichts mehr zu hören ist, zieh deine Striche in den Stadtplan und läute an der richtigen Tür.';
+
+  @override
+  String get peil_kopfhoerer =>
+      'Mit Ton am schönsten. Der Zeiger und die Mitschrift zeigen alles auch ohne.';
+
+  @override
+  String get peil_beginnen => 'Einsteigen';
+
+  @override
+  String get peil_weiter => 'Weiter';
+
+  @override
+  String get peil_ueberspringen => 'Überspringen';
+
+  @override
+  String get peil_losfahren => 'Losfahren';
+
+  @override
+  String get peil_karte => 'Stadtplan. Pfeiltasten wählen ein Ziel.';
+
+  @override
+  String get peil_rad => 'Peilrahmen';
+
+  @override
+  String get peil_himmel => 'NOSW';
+
+  @override
+  String get peil_zeiger => 'Empfang';
+
+  @override
+  String get peil_still => 'still';
+
+  @override
+  String get peil_laut => 'laut';
+
+  @override
+  String get peil_welle => 'Welle';
+
+  @override
+  String get peil_nichts => '… Rauschen …';
+
+  @override
+  String get peil_vorher => 'Noch ist nichts zu hören.';
+
+  @override
+  String get peil_ziel => 'Haus oder Ecke antippen';
+
+  @override
+  String get peil_ziel_ecke => 'Ecke antippen';
+
+  @override
+  String get peil_hin_frei => 'Hinfahren';
+
+  @override
+  String get peil_laeuten_frei => 'Läuten';
+
+  @override
+  String get peil_strich_frei => 'Strich ziehen';
+
+  @override
+  String get peil_warten => 'Bis drei Uhr warten';
+
+  @override
+  String get peil_morgen => 'Morgen um dieselbe Zeit';
+
+  @override
+  String get peil_tipp => 'Frau Vrba fragen';
+
+  @override
+  String get peil_wischen => 'Strich weg';
+
+  @override
+  String get peil_t_links => 'Rahmen links';
+
+  @override
+  String get peil_t_rechts => 'Rahmen rechts';
+
+  @override
+  String get peil_t_wechsel => 'Plan oder Rahmen';
+
+  @override
+  String get peil_lern_drehen =>
+      'Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt.';
+
+  @override
+  String get peil_lern_strich =>
+      'Hier ist es still: In dieser Richtung wohnt er. Zieh den Strich.';
+
+  @override
+  String get peil_lern_fahren =>
+      'Tipp auf eine Ecke, die weit neben dem Strich liegt, und fahr hin.';
+
+  @override
+  String get peil_lern_haus =>
+      'Zwei Striche kreuzen sich. Tipp auf das Haus dort und läute.';
+
+  @override
+  String get peil_platz =>
+      'Such dir eine Ecke aus, an der ihr um drei stehen sollt.';
+
+  @override
+  String get peil_formular =>
+      'Post- und Telegraphenverwaltung, Funküberwachung';
+
+  @override
+  String get peil_genehmigt => 'Genehmigung';
+
+  @override
+  String get peil_genehmigt_text =>
+      'Frau Vrba hat noch alte Formulare. Der Sender darf weitersenden.';
+
+  @override
+  String get peil_warnung => 'Verwarnung';
+
+  @override
+  String get peil_warnung_text => 'Kein Akt, aber eine Bedingung.';
+
+  @override
+  String get peil_anzeige => 'Anzeige';
+
+  @override
+  String get peil_anzeige_text =>
+      'So steht es in der Vorschrift. Ingenieur Sperl schreibt mit.';
+
+  @override
+  String get peil_gold =>
+      'Goldener Kopfhörer: schnell, ohne falsche Tür und ohne zu fragen.';
+
+  @override
+  String get peil_e_zeit => 'Gefunden nach';
+
+  @override
+  String get peil_e_striche => 'Striche';
+
+  @override
+  String get peil_e_falsch => 'Falsche Türen';
+
+  @override
+  String get peil_e_tipps => 'Frau Vrba gefragt';
+
+  @override
+  String get peil_naechste => 'Nächste Nacht';
+
+  @override
+  String get peil_nochmal => 'Noch einmal';
+
+  @override
+  String get peil_heim => 'In die Garage';
+
+  @override
+  String peil_grad(int grad) {
+    return '$grad Grad';
+  }
+
+  @override
+  String peil_hin(int min) {
+    return 'Hinfahren, $min Min.';
+  }
+
+  @override
+  String peil_laeuten(int min) {
+    return 'Läuten, $min Min.';
+  }
+
+  @override
+  String peil_strich(int min) {
+    return 'Strich ziehen, $min Min.';
+  }
+
+  @override
+  String peil_rest(int min) {
+    return 'sendet noch $min Min.';
+  }
+
+  @override
+  String peil_abend(int nr, int min) {
+    return '$nr. Abend, noch $min Min.';
+  }
+
+  @override
+  String peil_freund(String ort) {
+    return 'Dreh den Rahmen, bis der Strich genau durch „$ort“ geht.';
+  }
+
+  @override
+  String peil_akt(int nr) {
+    return 'Akt $nr';
+  }
+
+  @override
+  String peil_minuten(int min) {
+    return '$min Minuten';
+  }
+
+  @override
+  String peil_e_abende(int n) {
+    return '$n Abenden';
+  }
+
+  @override
+  String peil_sterne(int n) {
+    return '$n von 3 Sternen';
+  }
+
+  @override
+  String get peil_marke => 'Wien bei Nacht';
+
+  @override
+  String get peil_alle => 'Alle Nächte';
+
+  @override
+  String get peil_tag => 'Der Sender des Tages';
+
+  @override
+  String get peil_tag_text =>
+      'Heute Nacht sendet jemand. Für alle derselbe, an derselben Tür.';
+
+  @override
+  String get peil_tag_fertig => 'Gefunden. Morgen sendet jemand anderer.';
+
+  @override
+  String get peil_lose => 'Lose Nächte';
+
+  @override
+  String get peil_lose_text =>
+      'Kleine Sender an gewürfelten Türen, so viele du willst.';
+
+  @override
+  String get peil_noch_eine => 'Noch eine Nacht';
+
+  @override
+  String get peil_wohnen => 'Wer alles sendet';
+
+  @override
+  String get peil_wohnen_text =>
+      'Tipp auf ein Gesicht, um den Sender noch einmal in Ruhe zu hören.';
+
+  @override
+  String get peil_wohnen_leer =>
+      'Noch hängt hier niemand. Wen du findest, der bekommt sein Bild auf den Plan.';
+
+  @override
+  String peil_stand(int n) {
+    return '$n von 16 Nächten';
+  }
+
+  @override
+  String peil_weiterfahren(int nr) {
+    return 'Weiter mit Nacht $nr';
+  }
+
+  @override
+  String peil_lose_nr(int nr) {
+    return 'Lose Nacht $nr';
+  }
+
+  @override
+  String peil_lose_von(String name) {
+    return 'Lose Nacht von $name';
+  }
+
+  @override
+  String peil_lose_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gefunden',
+      one: '1 gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String peil_nachhoeren(String name) {
+    return 'Nachhören: $name';
+  }
+
+  @override
+  String peil_zu(int nr) {
+    return 'Erst Nacht $nr';
+  }
+
+  @override
+  String peil_schicken_text(int min, String sterne) {
+    return 'Der Peilwagen: Ich habe den Sender nach $min Minuten gefunden. $sterne Findest du ihn schneller?';
+  }
+
+  @override
+  String peil_schicken_tag(int min, String sterne) {
+    return 'Der Peilwagen, Sender des Tages: gefunden nach $min Minuten. $sterne';
+  }
+
+  @override
+  String peil_hin_kurz(int min) {
+    return 'Hin, $min Min.';
+  }
+
+  @override
+  String get peil_ziel_kurz => 'Ziel antippen';
+
+  @override
+  String get abzeichen_antenne => 'Es zieht';
+
+  @override
+  String get abzeichen_antenne_text => 'Finde den ersten geheimen Sender.';
+
+  @override
+  String get abzeichen_genehmigung => 'Nummer sieben';
+
+  @override
+  String get abzeichen_genehmigung_text =>
+      'Erteile sieben Genehmigungen aus dem Jahr einunddreißig.';
+
+  @override
+  String get abzeichen_haeferl => 'Drei Uhr früh';
+
+  @override
+  String get abzeichen_haeferl_text =>
+      'Finde heraus, wer jede Nacht zwei Häferl hinstellt.';
+
+  @override
+  String get abzeichen_nachtzulage => 'Nachtzulage';
+
+  @override
+  String get abzeichen_nachtzulage_text =>
+      'Finde fünfundzwanzig Sender in losen Nächten.';
+
+  @override
+  String get wette_titel => 'Um die Wette';
+
+  @override
+  String get wette_text =>
+      'Zwei bis acht Leute, jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe aus dem Rätselkabinett, und die Uhr läuft.';
+
+  @override
+  String get wette_unter =>
+      'Zwei bis acht Leute, dieselbe Aufgabe, wer ist schneller?';
+
+  @override
+  String get wette_hin => 'Zum Schrank';
+
+  @override
+  String get wette_1 =>
+      'Wer hinten liegt, öffnet eine von drei Schubladen. Die anderen dürfen sich etwas wünschen.';
+
+  @override
+  String get wette_2 =>
+      'Dann lösen alle dieselbe Aufgabe. Hat es jemand geschafft, läuft für die anderen die Zeit.';
+
+  @override
+  String get wette_3 =>
+      'Wer fertig ist, spielt den anderen einen Streich. Oder zwei.';
+
+  @override
+  String get wette_streiche => 'Streiche';
+
+  @override
+  String get wette_mit => 'Erlaubt';
+
+  @override
+  String get wette_ohne => 'Heute nicht';
+
+  @override
+  String get wette_los => 'Schrank aufschließen';
+
+  @override
+  String get wette_du => 'Du suchst aus';
+
+  @override
+  String get wette_du_text =>
+      'Welche Schublade soll es sein? Die Gesichter zeigen, was sich die anderen wünschen.';
+
+  @override
+  String wette_wunsch(String name) {
+    return 'Tippe auf die Schublade, die du dir wünschst. $name entscheidet.';
+  }
+
+  @override
+  String get wette_gleich =>
+      'Gleich geht es los. Alle bekommen dieselbe Aufgabe.';
+
+  @override
+  String wette_hat(String name) {
+    return '$name hat es!';
+  }
+
+  @override
+  String wette_passt(String name) {
+    return '$name gibt auf.';
+  }
+
+  @override
+  String wette_noch(String zeit) {
+    return 'Noch $zeit';
+  }
+
+  @override
+  String wette_geschafft(String zeit) {
+    return 'Geschafft in $zeit';
+  }
+
+  @override
+  String get wette_vorbei => 'Diesmal nicht';
+
+  @override
+  String get wette_vorbei_text =>
+      'Die Aufgabe kommt zurück in die Schublade und schämt sich ein bisschen.';
+
+  @override
+  String get wette_knobelt => 'knobelt noch';
+
+  @override
+  String get wette_schick => 'Spiel ihnen einen Streich';
+
+  @override
+  String wette_uebrig(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Du hast $n.',
+      one: 'Einer geht noch.',
+      zero: 'Das war es mit den Streichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wette_streich_tier => 'Tier';
+
+  @override
+  String get wette_streich_licht => 'Licht aus';
+
+  @override
+  String get wette_streich_fleck => 'Kaffee';
+
+  @override
+  String get wette_streich_flieger => 'Flieger';
+
+  @override
+  String wette_streich_tier_satz(String name) {
+    return '$name hat die Tür offen gelassen.';
+  }
+
+  @override
+  String wette_streich_licht_satz(String name) {
+    return '$name macht das Licht aus.';
+  }
+
+  @override
+  String wette_streich_fleck_satz(String name) {
+    return '$name hat Kaffee mitgebracht. Hoppla.';
+  }
+
+  @override
+  String wette_streich_flieger_satz(String name) {
+    return '$name faltet Papierflieger.';
+  }
+
+  @override
+  String get wette_regel =>
+      'Ohne Hilfe drei Punkte, gelöst zwei, mit Hilfe einen. Die Schnellsten bekommen zwei dazu, die Zweiten einen.';
+
+  @override
+  String get wette_ehre_hand => 'Die schnellsten Hände';
+
+  @override
+  String get wette_ehre_sauber => 'Die sauberste Arbeit';
+
+  @override
+  String get wette_ruht_text =>
+      'Allein gewinnt man immer. Sobald wieder zwei da sind, geht es weiter.';
+
+  @override
+  String get wette_ruf_gleich => 'Gleich hab ich es!';
+
+  @override
+  String get wette_ruf_hae => 'Was soll das sein?';
+
+  @override
+  String get wette_ruf_gemein => 'Das war gemein!';
+
+  @override
+  String get wette_ruf_stark => 'Stark!';
+
+  @override
+  String get wette_ruf_leicht => 'Viel zu leicht!';
+
+  @override
+  String get wette_ruf_nochmal => 'Das zahl ich dir heim!';
+
+  @override
+  String get wette_kurz =>
+      'Jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe, und die Uhr läuft.';
+
+  @override
+  String get bunt_titel => 'Der bunte Abend';
+
+  @override
+  String get bunt_marke => 'Ein ganzer Abend für die Runde';
+
+  @override
+  String get bunt_text =>
+      'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.';
+
+  @override
+  String get bunt_unter =>
+      'Alle Partyspiele in einem Programm, mit einem Punktestand für alles';
+
+  @override
+  String get bunt_hin => 'Zur Bühne';
+
+  @override
+  String get bunt_1 =>
+      'Große und kleine Nummern wechseln sich ab. Raten, zeichnen, flunkern, knobeln, alles kommt vor.';
+
+  @override
+  String get bunt_2 =>
+      'Jede große Nummer bringt fünf, drei oder zwei Punkte. Wer dabei war, bekommt immer einen.';
+
+  @override
+  String get bunt_3 =>
+      'Die letzte Nummer zählt doppelt. Bis dahin ist nichts entschieden.';
+
+  @override
+  String get bunt_laenge => 'Wie lang?';
+
+  @override
+  String bunt_nummern(int n) {
+    return '$n Nummern';
+  }
+
+  @override
+  String get bunt_los => 'Vorhang auf';
+
+  @override
+  String bunt_nummer(int n, int von) {
+    return 'Nummer $n von $von';
+  }
+
+  @override
+  String get bunt_programm => 'Das Programm';
+
+  @override
+  String get bunt_doppelt => 'zählt doppelt';
+
+  @override
+  String get bunt_vonuns => 'Wer von uns?';
+
+  @override
+  String get bunt_vonuns_text =>
+      'Tippe auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.';
+
+  @override
+  String bunt_vonuns_einig(String wer) {
+    return 'Ganz klar: $wer';
+  }
+
+  @override
+  String get bunt_vonuns_uneinig => 'Da ist sich niemand einig';
+
+  @override
+  String bunt_vonuns_urkunde(String wer) {
+    return 'Ein Punkt für $wer, zwei für alle, die das auch fanden.';
+  }
+
+  @override
+  String get bunt_vonuns_niemand =>
+      'Alle meinen jemand anderen. Dafür gibt es keine Punkte, aber Gesprächsstoff.';
+
+  @override
+  String get bunt_glas => 'Das volle Glas';
+
+  @override
+  String get bunt_glas_schau => 'Schau genau hin';
+
+  @override
+  String get bunt_glas_schau_text =>
+      'Gleich trägt Philomena das Glas wieder weg.';
+
+  @override
+  String bunt_glas_frage(String was) {
+    return 'Wie viele $was waren im Glas?';
+  }
+
+  @override
+  String get bunt_glas_gib => 'So viele waren es';
+
+  @override
+  String bunt_glas_loesung(int n, String was) {
+    return 'Es waren $n $was';
+  }
+
+  @override
+  String get bunt_glas_loesung_text =>
+      'Drei Punkte für die beste Schätzung, zwei und einer für die nächsten. Wer genau trifft, bekommt einen dazu.';
+
+  @override
+  String get bunt_glas_knoepfe => 'Knöpfe';
+
+  @override
+  String get bunt_glas_murmeln => 'Murmeln';
+
+  @override
+  String get bunt_glas_muttern => 'Schraubenmuttern';
+
+  @override
+  String get bunt_glas_bonbons => 'Bonbons';
+
+  @override
+  String get bunt_zwoelf => 'Punkt zwölf';
+
+  @override
+  String get bunt_zwoelf_text =>
+      'Der Zeiger läuft einmal herum. Unterwegs geht das Licht aus. Tippe, wenn er wieder oben steht.';
+
+  @override
+  String get bunt_zwoelf_los => 'Zeiger loslassen';
+
+  @override
+  String get bunt_zwoelf_jetzt => 'Jetzt!';
+
+  @override
+  String get bunt_zwoelf_loesung => 'So nah an zwölf';
+
+  @override
+  String bunt_zwoelf_frueh(String zeit) {
+    return '$zeit s zu früh';
+  }
+
+  @override
+  String bunt_zwoelf_spaet(String zeit) {
+    return '$zeit s zu spät';
+  }
+
+  @override
+  String get bunt_zwoelf_genau => 'Auf den Punkt';
+
+  @override
+  String get bunt_tat => 'Auf frischer Tat';
+
+  @override
+  String get bunt_tat_text =>
+      'Tippe auf jedes Fenster, in dem der Einbrecher steht. Fünfmal schaut er heraus. Alle anderen wohnen dort.';
+
+  @override
+  String get bunt_tat_los => 'Ich passe auf';
+
+  @override
+  String bunt_tat_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n-mal',
+      one: 'Noch einmal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_tat_strafe => 'Der wohnt hier! +1 s';
+
+  @override
+  String get bunt_tat_loesung => 'Die schnellsten Finger';
+
+  @override
+  String bunt_sekunden(String zeit) {
+    return '$zeit s';
+  }
+
+  @override
+  String get bunt_naechste_text =>
+      'Drei Punkte für die Besten, danach zwei und einer.';
+
+  @override
+  String get bunt_abgegeben => 'Abgegeben';
+
+  @override
+  String get bunt_ruht_text =>
+      'Allein ist es nur eine Probe. Sobald wieder zwei da sind, geht der Vorhang auf.';
+
+  @override
+  String get bunt_ehre_zugnummer => 'Die Zugnummer des Abends';
+
+  @override
+  String get bunt_ehre_klein => 'Groß in den kleinen Nummern';
+
+  @override
+  String get bunt_ehre_munde => 'In aller Munde';
+
+  @override
+  String get bunt_ehre_treu => 'Das treueste Publikum';
+
+  @override
+  String get bunt_zugabe => 'Zugabe';
+
+  @override
+  String get bunt_ruf_applaus => 'Applaus!';
+
+  @override
+  String get bunt_ruf_bravo => 'Bravo!';
+
+  @override
+  String get bunt_ruf_buh => 'Buh!';
+
+  @override
+  String get bunt_ruf_glueck => 'Reines Glück!';
+
+  @override
+  String get bunt_ruf_spannend => 'Ist das spannend!';
+
+  @override
+  String bunt_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abende gespielt',
+      one: 'Ein Abend gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_plakat_zeile =>
+      'Trommle deine Leute zusammen. Jeder nimmt das eigene Handy, den Rest sagt Philomena Samt an.';
+
+  @override
+  String bunt_tat_fenster(int n) {
+    return 'Fenster $n';
+  }
+
+  @override
+  String get bunt_tat_dieb => 'der Einbrecher';
+
+  @override
+  String get bunt_tat_katze => 'die Katze';
+
+  @override
+  String get bunt_tat_oma => 'die Großmutter';
+
+  @override
+  String get bunt_tat_geist => 'das Gespenst';
 }

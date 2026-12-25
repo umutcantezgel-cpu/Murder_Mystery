@@ -337,8 +337,13 @@ const Set<String> immerDabei = {
 bool wirdNachgeladen(String name) => (name.startsWith('atmo_') || name.startsWith('quelle_') || name.startsWith('szene_')) && !immerDabei.contains(name);
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze,
-/// Atmosphären, Quellen und Szenen.
+/// Atmosphären, Quellen und Szenen. `funk_<sender>_<sprache>` ist eine Sendung
+/// aus dem Peilwagen (`werkstatt/peil.py`).
 String musikDatei(String name) {
+  if (name.startsWith('funk_')) {
+    final ende = name.lastIndexOf('_'), sprache = name.substring(ende + 1);
+    return 'stimme/${sprache == 'de' ? '' : '$sprache/'}peilwagen/${name.substring(0, ende)}.ogg';
+  }
   if (wirdNachgeladen(name)) return 'stimme/schauplatz/$name.ogg';
   return '${musikNurGross.contains(name.replaceFirst('musik_', '').replaceFirst('_spannung', '')) ? 'nacht' : 'musik'}/$name.ogg';
 }

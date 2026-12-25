@@ -218,11 +218,25 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     // Eine Fläche, die ringsherum selbst auf Tasten hört, liegt nie „darüber“: Sonst landet die Wahl auf ihr statt auf dem
     // nächsten Knopf.
     final huellen = [for (final k in jetzt.ancestors) if (k is! FocusScopeNode && !k.skipTraversal) k];
-    for (final k in huellen) {
+    // Die Szene liegt hinter allen Knöpfen: „Hoch“ führte vom Fuß auf die Karte statt zur Uhr und zur Kopfzeile darüber.
+    // Sie kommt senkrecht erst dran, wenn dort kein Knopf mehr ist.
+    final senkrecht = r == TraversalDirection.up || r == TraversalDirection.down;
+    final szenen = [
+      if (senkrecht)
+        for (final k in jetzt.nearestScope?.descendants ?? const <FocusNode>[])
+          if (!k.skipTraversal && (MFokus.inSzene(k) || k is FocusScopeNode && k.children.any(MFokus.inSzene))) k,
+    ];
+    for (final k in [...huellen, ...szenen]) {
       k.skipTraversal = true;
     }
     try {
       var weiter = jetzt.focusInDirection(r);
+      if (!weiter && szenen.isNotEmpty) {
+        for (final k in szenen) {
+          k.skipTraversal = false;
+        }
+        weiter = jetzt.focusInDirection(r);
+      }
       final bereich = jetzt.enclosingScope;
       final ort = jetzt.context;
       // Flutter merkt sich den Rückweg je Spalte. War der Fokus dazwischen woanders, führt er
@@ -244,7 +258,7 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
         }
       }
     } finally {
-      for (final k in huellen) {
+      for (final k in [...huellen, ...szenen]) {
         k.skipTraversal = false;
       }
       _richtung = null;
@@ -269,7 +283,13 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     }
     // Ein gesperrter Knopf („Weiter“ vor der Wahl) führt zum ersten, der etwas tut.
     if (jetzt is! FocusScopeNode && !MFokus.gesperrt(jetzt)) {
-      Actions.maybeInvoke(ort, const ActivateIntent());
+      // Hält eine ganze Fläche die Tasten (das Studio mit seinen Ziffern), ist noch kein Knopf gewählt.
+      if (Actions.maybeFind<ActivateIntent>(ort) == null) {
+        FokusRahmen.zeigen();
+        _hinein(jetzt)?.requestFocus();
+      } else {
+        Actions.maybeInvoke(ort, const ActivateIntent());
+      }
       return;
     }
     FokusRahmen.zeigen();

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
+import '../bunterabend/stand.dart';
 import '../kabinett/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
@@ -45,6 +46,9 @@ class Gesicht {
     brille: brille ?? this.brille,
     schal: schal ?? this.schal,
   );
+
+  /// Noch nie eines gewählt: das Gesicht, mit dem jeder Spielstand anfängt.
+  bool get istVorgabe => toJson().toString() == const Gesicht().toJson().toString();
 
   /// Dieses Gesicht mit Mantelfarbe und Hut, so wie der Zeichner es braucht.
   LookDef look({required String mantel, required String hut}) => LookDef(
@@ -618,6 +622,25 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Nächte im Peilwagen (`lib/peilwagen/`): Kennung wie `nacht.03` und die Sterne dafür (4 heißt goldener Kopfhörer).
+  Map<String, int> get peilungen => switch (_get('peilwagen')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+
+  /// Wie man dort zuletzt entschieden hat: `anzeige`, `warnung` oder `genehmigt`.
+  Map<String, String> get peilurteile => switch (_get('peilwagen_urteile')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void merkePeilung(String kennung, int sterne, String? urteil) {
+    final da = peilungen;
+    if ((da[kennung] ?? 0) < sterne) _put('peilwagen', jsonEncode({...da, kennung: sterne}));
+    if (urteil != null) _put('peilwagen_urteile', jsonEncode({...peilurteile, kennung: urteil}));
+    notifyListeners();
+  }
+
+  /// Lose Nächte im Peilwagen, die gefunden sind.
+  int get losePeilungen => int.tryParse(_get('peilwagen_lose') ?? '') ?? 0;
+  void zaehleLosePeilung() {
+    _put('peilwagen_lose', '${losePeilungen + 1}');
+    notifyListeners();
+  }
+
   /// Gesendete Hörspiele (`lib/auf_sendung/`): Kennung wie `sendung.03` und die Sterne dafür; 4 heißt jeder Einsatz
   /// auf den Punkt (goldenes Mikrofon).
   Map<String, int> get sendungen => switch (_get('auf_sendung')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
@@ -694,6 +717,12 @@ class MetaStore extends ChangeNotifier {
   /// Der Augenzeuge: Punkte je Zug und je Tag, dazu die Regeln, die am Tisch schon dran waren.
   Augenzeugenstand get augenzeuge => Augenzeugenstand(switch (_get('augenzeuge')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('augenzeuge', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Der bunte Abend: wie viele, wie oft gewonnen, und welche Fragen schon dran waren.
+  Bunterabendstand get bunterabend => Bunterabendstand(switch (_get('bunterabend')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('bunterabend', jsonEncode(stand));
     notifyListeners();
   });
 

@@ -1,0 +1,51 @@
+nacht jolan | Das Schiff Ilonka | The Barge Ilonka
+datum Freitag, 4. Dezember 1959 | Friday, 4 December 1959
+unter Sie liest Namen vor. Und sie bleibt nicht stehen. | She reads out names. And she does not stand still.
+uhr 17:20
+minuten 60
+start dietrich
+sender jolan anlege4@0 anlege3@15 anlege2@30 anlege1@45 musik=peil_diesel
+  jolan: Hier ist das Schiff Ilonka. Ich lese die Namen von heute. | This is the barge Ilonka. I shall read today's names.
+  jolan: Nagy, Péter, neun Jahre alt, aus Győr. Seine Tante wartet in Linz. | Nagy, Péter, nine years old, from Győr. His aunt is waiting in Linz.
+  jolan: Frau Szabó sucht ihren Mann. Vielleicht trägt er noch den grünen Hut. | Mrs Szabó is looking for her husband. Perhaps he is still wearing the green hat.
+  ~ schiffshorn | Ein Schiffshorn, kurz. | A ship's horn, brief.
+  jolan: Der Bub, der im November sechsundfünfzig in Hegyeshalom einen roten Schlitten verloren hat: Wir haben ihn. | To the boy who lost a red sledge at Hegyeshalom in November fifty-six: we have got it.
+  jolan: Wer einen von ihnen kennt, hängt ein weißes Tuch an das Geländer. Ich fahre langsam. | If you know any of them, hang a white cloth on the railing. I am going slowly.
+
+> vor
+sperl: Der Sender von heute hat eine unangenehme Eigenschaft. Er ist jedes Mal woanders. | Tonight's transmitter has an unpleasant habit. It is somewhere else every time.
+vrba: Dann ist es ein Schiff. | Then it is a boat.
+sperl: Wie kommen Sie darauf? | What makes you say that?
+vrba: Weil ich seit einer Stunde den Diesel höre. Sie fährt den Kanal hinauf und legt alle Viertelstunden an. | Because I have been listening to a diesel for an hour. She is coming up the canal and mooring every quarter of an hour.
+sperl: Dann zählt nur ein Strich, der frisch ist. | Then only a fresh line is any good.
+
+> tuer
+jolan: Achtung, der Steg ist glatt. Haben Sie ein Tuch gesehen? | Careful, the jetty is slippery. Did you see a cloth?
+sperl: Wir sind von der Funküberwachung. | We are from radio surveillance.
+jolan: Ach so. Ich dachte, Sie kennen jemanden. | Oh. I thought you knew somebody.
+vrba: Wie viele Namen haben Sie? | How many names have you got?
+jolan: Das Rote Kreuz hat viele tausend Karten. Ich habe nur die ohne Adresse. Hundertzwölf. | The Red Cross has many thousands of cards. I only have the ones without an address. A hundred and twelve.
+jolan: Im November vor drei Jahren sind sie über die Grenze gegangen. In der Nacht, viele an der Hand von jemand anderem. | Three years ago in November they came over the border. At night, many of them holding somebody else's hand.
+sperl: Und wie viele haben Sie gefunden? | And how many have you found?
+jolan: Einunddreißig. Und einen Schlitten. | Thirty-one. And one sledge.
+
+> anzeige
+sperl: Bis so eine Anzeige bearbeitet wird, vergehen drei Wochen. | It takes three weeks for a report like this to be processed.
+jolan: Dann komme ich noch sechsmal vorbei. | Then I shall come past six more times.
+sperl: Das habe ich auch ausgerechnet. | That is what I worked out, too.
+
+> warnung
+sperl: Das Schiff hat einen Schiffsfunk. Damit dürfen Sie melden, was auf dem Wasser wichtig ist. | A ship has a ship's radio. You may use it to report whatever matters on the water.
+jolan: Und wer entscheidet, was wichtig ist? | And who decides what matters?
+sperl: Der Schiffsführer. | The skipper.
+
+> genehmigt
+vrba: Das ist jetzt Wissenschaft. Lesen Sie weiter. | This is science now. Read on.
+jolan: Welche Wissenschaft? | What science?
+vrba: Heimatkunde. | Geography. The study of home.
+
+> nach
+jolan: Um drei in der Nacht mache ich den Motor aus. Da deckt einer den Tisch, für zwei. Ich denke mir immer, vielleicht wartet er auch auf jemanden ohne Adresse. | At three in the night I switch the engine off. There is a man laying the table, for two. I always think: perhaps he is waiting for someone without an address, too.
+
+> tipp
+vrba: Überlegen Sie, wo sie in zehn Minuten sein wird, nicht, wo sie jetzt ist. Der nächste Anleger kanalaufwärts. | Think about where she will be in ten minutes, not where she is now. The next landing up the canal.
