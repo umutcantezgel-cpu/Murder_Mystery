@@ -927,6 +927,33 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `zeitraffer`: ein Tag am Schreibtisch, und es fehlen Stücke
+
+Ein Schreibtisch, dahinter ein Sekretär und ein Fenster, und das Ganze läuft wie ein alter Film, solange man an der Uhr dreht, vorwärts wie
+rückwärts. An den Lücken bleibt die Uhr stehen, und man sieht nur kurz, was danach anders ist. Daneben liegen Karten mit Händen: eine alte mit
+Ring, ein Schatten mit Schere, weiße Handschuhe. Wer die richtige nimmt, dreht weiter und sieht, was sie getan hat. Regeln:
+`zeitraffer_spiel.dart`, Bilder: `bild/zeitraffer.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `von` | wann der Film beginnt, wie `16.00` |
+| `schritte` | in der richtigen Reihenfolge, drei bis sieben: `was`: siehe unten, `um`: wann es fertig ist, `text`: was geschieht, `nachher`: was man hinter der Lücke sieht, `frueh`: wenn die Hand noch nicht dran war |
+| `streifen` | die Wörter, die bei `schere` herausgeschnitten und bei `ordnung` gelesen werden |
+| `anfang`, `ende` | was zuerst dasteht, und was zuletzt auf einer Karte steht |
+
+| `was` | Was man sieht |
+| --- | --- |
+| `feder` | Ein Brief wird geschrieben und in den Sekretär gelegt |
+| `schere` | Ein Schatten schneidet die Mitte heraus und legt sie obenauf |
+| `suche` | Drei Schubladen gehen auf, alles gerät durcheinander |
+| `ordnung` | Weiße Handschuhe räumen auf und halten den Streifen ins Licht |
+| `tee` | Eine Tasse kommt, und der Brief wird noch einmal geschrieben |
+| `donner` | Blitz, und das Gaslicht geht aus |
+| `besuch` | Ein schwarzer Ärmel mit einer Taschenuhr, danach ist der Brief fort |
+
+Jeder Schritt baut auf den vorigen auf (`Filmbild.von`), darum gehören sie in diese Reihenfolge. Auslassen darf man welche. Antippen der Uhr
+lässt den Film von allein laufen, das Mausrad dreht auch. Der erste Tipp zeigt die richtige Hand, der zweite nimmt sie.
+
 ## `kuerzen`: eine Meldung, die niemand so lang hören will
 
 Ein geteiltes Bild wie im alten Film: drüben sitzt jemand im Wohnzimmer mit dem Hörer am Ohr, hier liegen Zettel aus dem Notizbuch auf dem

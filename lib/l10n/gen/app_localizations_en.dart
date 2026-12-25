@@ -16106,4 +16106,20 @@ class LEn extends L {
 
   @override
   String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
+
+  @override
+  String get handgriff_zeitraffer_wer => 'Whose hand was that?';
+
+  @override
+  String get handgriff_zeitraffer_dreh => 'Turn the clock.';
+
+  @override
+  String get handgriff_zeitraffer_hilfe =>
+      'Turn the clock and watch what happens at the desk.';
+
+  @override
+  String get handgriff_zeitraffer_frueh => 'It wasn’t that hand’s turn yet.';
+
+  @override
+  String get handgriff_zeitraffer_tipp => 'This was the hand.';
 }

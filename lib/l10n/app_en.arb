@@ -5041,5 +5041,10 @@
   "handgriff_kuerzen_frueh": "It isn’t time for that one yet.",
   "handgriff_kuerzen_fehlt": "Nobody understands it without that word.",
   "handgriff_kuerzen_tipp_zettel": "This note comes next.",
-  "handgriff_kuerzen_tipp_streich": "A few words are gone already."
+  "handgriff_kuerzen_tipp_streich": "A few words are gone already.",
+  "handgriff_zeitraffer_wer": "Whose hand was that?",
+  "handgriff_zeitraffer_dreh": "Turn the clock.",
+  "handgriff_zeitraffer_hilfe": "Turn the clock and watch what happens at the desk.",
+  "handgriff_zeitraffer_frueh": "It wasn’t that hand’s turn yet.",
+  "handgriff_zeitraffer_tipp": "This was the hand."
 }

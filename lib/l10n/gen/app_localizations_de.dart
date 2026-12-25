@@ -16157,4 +16157,20 @@ class LDe extends L {
   @override
   String get handgriff_kuerzen_tipp_streich =>
       'Ein paar Wörter sind schon weg.';
+
+  @override
+  String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
+
+  @override
+  String get handgriff_zeitraffer_dreh => 'Dreh an der Uhr.';
+
+  @override
+  String get handgriff_zeitraffer_hilfe =>
+      'Dreh an der Uhr und sieh zu, was am Tisch geschieht.';
+
+  @override
+  String get handgriff_zeitraffer_frueh => 'Diese Hand war noch nicht dran.';
+
+  @override
+  String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
 }

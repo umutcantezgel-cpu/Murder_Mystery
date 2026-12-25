@@ -966,6 +966,18 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "zeitraffer": {
+   "name": [
+    "Der Film mit Lücken",
+    "The film with gaps"
+   ],
+   "text": [
+    "An der Uhr drehen und sagen, wessen Hand es war.",
+    "Turn the clock and say whose hand it was."
+   ],
+   "was": "uhr",
+   "farbe": "5A6B4F"
+  },
   "kuerzen": {
    "name": [
     "Ferngespräch",

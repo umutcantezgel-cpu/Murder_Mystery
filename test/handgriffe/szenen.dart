@@ -754,6 +754,24 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const zeitrafferSzene = <String, Object?>{
+  'handgriff': 'zeitraffer',
+  'id': 'zeitraffer',
+  'titel': 'Zwei Briefe',
+  'auftrag': 'Was geschah wann?',
+  'von': '16.00',
+  'streifen': 'Pell ist nicht mein Sohn.',
+  'schritte': [
+    {'id': 'feder', 'was': 'feder', 'um': '16.45', 'text': 'Er schreibt.', 'nachher': 'Das Blatt ist fort.'},
+    {'id': 'schere', 'was': 'schere', 'um': '17.00', 'text': 'Jemand schneidet.', 'nachher': 'Nur noch ein Streifen.', 'frueh': 'Noch nichts zu schneiden.'},
+    {'id': 'suche', 'was': 'suche', 'um': '19.30', 'text': 'Er sucht.', 'nachher': 'Alles steht offen.'},
+    {'id': 'ordnung', 'was': 'ordnung', 'um': '21.30', 'text': 'Pell räumt auf.', 'nachher': 'Wieder Ordnung.', 'frueh': 'Es ist noch ordentlich.'},
+    {'id': 'tee', 'was': 'tee', 'um': '22.00', 'text': 'Pell bringt Tee.', 'nachher': 'Ein ganzer Brief.'},
+    {'id': 'donner', 'was': 'donner', 'um': '23.10', 'text': 'Es donnert.', 'nachher': 'Nur noch der Kamin.'},
+    {'id': 'besuch', 'was': 'besuch', 'um': '23.12', 'text': 'Jemand steht da.', 'nachher': 'Der Brief ist fort.', 'frueh': 'Es ist noch hell.'},
+  ],
+};
+
 const kuerzenSzene = <String, Object?>{
   'handgriff': 'kuerzen',
   'id': 'kuerzen',

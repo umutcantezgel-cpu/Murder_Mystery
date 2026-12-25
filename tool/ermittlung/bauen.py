@@ -144,6 +144,8 @@ class Drehbuch:
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn die Zeile noch nicht dran ist oder man nach dem Falschen greift
+        if zeichen == '!' and teil.typ == 'schritt' and any(w == 'handgriff' and 'zeitraffer' in t for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn die Hand noch nicht dran war
         if zeichen == '!' and teil.typ == 'satz' and any(w == 'handgriff' and 'kuerzen' in t for _, w, t in b.texte):
             return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
         if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'drahtschatten' in t for _, w, t in b.texte):
@@ -540,6 +542,20 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             elif t.typ == 'daneben':
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('schritt', 'anfang', 'streifen') and szene['handgriff'] == 'zeitraffer':
+            if t.typ == 'schritt':
+                # `+schritt feder um=16.30`, in der richtigen Reihenfolge. Erst, was geschieht, dann, was man danach sieht. Mit `! `, was gesagt
+                # wird, wenn man die Hand zu früh nimmt
+                griffe = ('feder', 'schere', 'suche', 'ordnung', 'tee', 'donner', 'besuch')
+                if t.id not in griffe or not re.fullmatch(r'[0-9]{1,2}\.[0-9]{2}', t.werte.get('um', '')) or len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: `+schritt` braucht einen von {", ".join(griffe)}, `um=16.30` und zwei Texte')
+                x = {'id': t.id, 'was': t.id, 'um': t.werte['um'], 'text': zusammen(d, zeilen[:1]), 'nachher': zusammen(d, zeilen[1:])}
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('schritte', []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

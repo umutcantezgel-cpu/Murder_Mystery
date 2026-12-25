@@ -25984,6 +25984,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ein paar Wörter sind schon weg.'**
   String get handgriff_kuerzen_tipp_streich;
+
+  /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wessen Hand war das?'**
+  String get handgriff_zeitraffer_wer;
+
+  /// Beim Zeitraffer läuft der Film weiter, wenn man an der Uhr dreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Uhr.'**
+  String get handgriff_zeitraffer_dreh;
+
+  /// Erste Zeile beim Zeitraffer
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Uhr und sieh zu, was am Tisch geschieht.'**
+  String get handgriff_zeitraffer_hilfe;
+
+  /// Falsche Hand gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Hand war noch nicht dran.'**
+  String get handgriff_zeitraffer_frueh;
+
+  /// Tipp beim Zeitraffer
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Hand war es.'**
+  String get handgriff_zeitraffer_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

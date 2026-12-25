@@ -59,6 +59,9 @@ import 'package:mordakte/handgriffe/dienst_spiel.dart';
 import 'package:mordakte/handgriffe/diktat.dart';
 import 'package:mordakte/handgriffe/drahtschatten.dart';
 import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
+import 'package:mordakte/handgriffe/zeitraffer.dart';
+import 'package:mordakte/handgriffe/zeitraffer_spiel.dart';
+import 'package:mordakte/handgriffe/bild/zeitraffer.dart';
 import 'package:mordakte/handgriffe/kuerzen.dart';
 import 'package:mordakte/handgriffe/kuerzen_spiel.dart';
 import 'package:mordakte/handgriffe/magnettafel.dart';
@@ -769,6 +772,36 @@ void main() {
         await f.up();
         await _ruhe(t, 45);
         await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'zeitraffer') {
+        final zustand = t.state(find.byType(Zeitraffer)) as dynamic, spiel = zustand.spiel as ZeitrafferSpiel, plan = zustand.plan as Zeitplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.uhr * u);
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_01');
+        const halte = {0: [0.4, 0.84], 1: [0.42, 0.6, 0.76], 2: [0.4, 0.86], 3: [0.2, 0.84], 4: [0.16, 0.6], 5: [0.24, 0.7], 6: [0.38, 0.84]};
+        for (var n = 0; n < spiel.schritte.length; n++) {
+          await _ruhe(t, 20);
+          await t.tapAt(plan.karte(spiel.marken.indexOf(n)).center * u);
+          await _ruhe(t, 5);
+          for (final (k, x) in halte[n]!.indexed) {
+            spiel
+              ..laeuft = false
+              ..ort = n + x;
+            await _ruhe(t, 2);
+            await _bild(t, '${id}_${n + 1}$k');
+          }
+          spiel.ort = n + 0.985;
+          spiel.laeuft = true;
+          await _ruhe(t, 11);
+          if (n == 1 || n == 2) await _bild(t, '${id}_${n + 1}9');
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_zz');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;
