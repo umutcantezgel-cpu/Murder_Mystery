@@ -33,6 +33,7 @@ import 'scene/kleintiere.dart';
 import 'scene/kulisse.dart' show KulissenStueck;
 import 'scene/lighting.dart';
 import 'schleichen.dart';
+import 'standfiguren.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
 import 'scene/morgensonne.dart';
@@ -320,6 +321,7 @@ class MordakteGame extends Game with KeyboardEvents {
   Morgensonne? _sonne;
 
   // Zwischenstände der Darstellung im Browser (siehe [_ImBrowser]).
+  final Standfiguren _standfiguren = Standfiguren();
   int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
   final Map<(int, int), bool> _innenZellen = {};
@@ -1158,6 +1160,7 @@ class MordakteGame extends Game with KeyboardEvents {
   void dispose() {
     session.world.removeListener(_merkeSprung);
     _belebung?.dispose();
+    _standfiguren.vergiss();
     _szenen.values.forEach(Ortslager.gib);
     _szenen.clear();
     if (_scene case final ort? when Schonung.an) {
@@ -1597,6 +1600,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _belebung?.dispose();
+    _standfiguren.vergiss();
     _belebung = Belebung(_pal);
     _weather = WeatherSystem(ThemeDef.weathers.contains(s.theme.weather) ? s.theme.weather : 'none', _pal);
     _tracks.clear();
@@ -4357,6 +4361,11 @@ class MordakteGame extends Game with KeyboardEvents {
     // Figur samt Fußschatten; mit [weit] auch Ring, ausgestreckte Arme und Wellen
     Rect figur(Offset o, {bool weit = true}) => weit ? Rect.fromLTRB(o.dx - 36, o.dy - 80, o.dx + 36, o.dy + 14) : Rect.fromLTRB(o.dx - 24, o.dy - 80, o.dx + 24, o.dy + 10);
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
+    // Im Browser wird, wer nur dasteht, nicht in jedem Bild neu gemalt.
+    final sparen = Schonung.an && _foto == null;
+    if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet);
+    void Function() steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) =>
+        sparen && ruhig ? () => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen) : () => malen(c);
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
       final h = s.hotspotById[e.key];
@@ -4453,37 +4462,41 @@ class MordakteGame extends Game with KeyboardEvents {
       final liegt = _haltungen[n.id]?.liegt ?? 0;
       if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
+      final haltung = _haltungen[n.id], ruhig = tr.move < 0.02 && rede == 0 && deutlich == 1 && (liegt == 0 || liegt == 1);
+      final stand = (tat, traegt, haltung?.geduckt, haltung?.liegt, platz);
       if (platz != null) {
         final sitz = platz.sitz!;
+        final feld = figur(o).expandToInclude(platz.feld);
         items.add((
           tiefe: platz.depth + 0.01,
           rang: 2,
-          feld: figur(o).expandToInclude(platz.feld),
-          malen: () => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
-              taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)),
+          feld: feld,
+          malen: steht(n.id, o, feld, ruhig: ruhig, blick: tr.facing, stand: stand, malen: (c) => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
+              taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt))),
         ));
         continue;
       }
       final sitzt = tr.move < 0.3 && liegt == 0 ? _spiel?.sitzt(n.id) : null;
       if (sitzt != null) {
         final auf = Sitzgelegenheit.values.byName(sitzt.auf);
+        final feld = figur(o).inflate(12);
         items.add((
           tiefe: tr.x + tr.y,
           rang: 2,
-          feld: figur(o).inflate(12),
-          malen: () {
+          feld: feld,
+          malen: steht(n.id, o, feld, ruhig: ruhig, blick: tr.facing, stand: (stand, auf), malen: (c) {
             auf.male(c, o, scene.propPainter, east: math.cos(sitzt.blick).abs() > 0.5);
             _fig.standing(c, o, look, facing: sitzt.blick, kopf: tr.facing, sitz: auf.hoehe, shadow: auf == Sitzgelegenheit.boden, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
-          },
+          }),
         ));
         continue;
       }
-      final feld = figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0);
+      final feld = figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0), ganz = liegt > 0 ? feld.inflate(26) : feld;
       items.add((
         tiefe: tr.x + tr.y,
         rang: 2,
-        feld: liegt > 0 ? feld.inflate(26) : feld,
-        malen: () {
+        feld: ganz,
+        malen: steht(n.id, o, ganz, ruhig: ruhig, blick: tr.facing, stand: stand, malen: (c) {
           if (deutlich < 1) c.saveLayer(feld.inflate(26), Paint()..color = Color.fromRGBO(0, 0, 0, deutlich));
           final zugedeckt = liegt > 0.5 && tat == Taetigkeit.schlafen;
           if (zugedeckt) RuhestattMaler.schatten(c, o);
@@ -4493,7 +4506,7 @@ class MordakteGame extends Game with KeyboardEvents {
                 if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time);
               }));
           if (deutlich < 1) c.restore();
-        },
+        }),
       ));
     }
     // Wer nicht mehr aufsteht. In der Rückblende geht das Opfer noch umher.
@@ -4554,11 +4567,14 @@ class MordakteGame extends Game with KeyboardEvents {
         ));
         continue;
       }
+      final feld = ghost ? figur(o).inflate(8) : figur(o), tief = ghost ? 0.0 : scene.wassertiefe(x, y);
       items.add((
         tiefe: x + y,
         rang: 2,
-        feld: ghost ? figur(o).inflate(8) : figur(o),
-        malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0)),
+        feld: feld,
+        // Die eigene Figur atmet nicht: Solange sie steht und nichts tut, ändert sich an ihr gar nichts.
+        malen: steht('ich', o, feld, ruhig: isMe && move < 0.02 && tief == 0 && !ghost && !d.hidden && _tutNichts, starr: true, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, _geduckt),
+            malen: (c) => Becken.waten(c, o, tief, _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0))),
       ));
     }
     // Tiere und Kleinkram
@@ -4605,6 +4621,10 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     return items;
   }
+
+  /// Steht die eigene Figur einfach nur da?
+  bool get _tutNichts =>
+      _fuehrung?.figurenPose == null && _ausgang == null && _time >= _zugriffBis && _strasse?.detektivTut == null && !_tutSeit.containsKey('detektiv');
 
   /// Schatten der Figuren im letzten Bild: Ort, halbe Breite und Würfe.
   final List<({double x, double y, double breite, List<Wurf> wuerfe})> _schatten = [];

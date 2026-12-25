@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals, visibleForTesting;
 
 import 'package:mordakte_core/mordakte_core.dart';
 
@@ -137,22 +137,52 @@ class LightingRenderer {
         );
       }
     }
-    c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
-    if (_ruhe case final b?) {
-      final ziel = Rect.fromLTWH(_ruheFeld.left, _ruheFeld.top, b.width / _karteRes, b.height / _karteRes);
-      if (!(ziel.contains(view.topLeft) && ziel.contains(view.bottomRight))) c.drawRect(view, Paint()..color = aussen == null ? grund : const Color(0xFFFFFFFF));
-      c.drawImageRect(
-        b,
-        Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
-        ziel,
-        Paint()
-          ..blendMode = BlendMode.src
-          ..isAntiAlias = false
-          ..filterQuality = FilterQuality.low,
-      );
-    } else {
-      c.drawRect(view, Paint()..color = grund);
+    final ruhe = _ruhe;
+    final ziel = ruhe == null ? Rect.zero : Rect.fromLTWH(_ruheFeld.left, _ruheFeld.top, ruhe.width / _karteRes, ruhe.height / _karteRes);
+    void legeRuhe(BlendMode wie) => c.drawImageRect(
+      ruhe!,
+      Rect.fromLTWH(0, 0, ruhe.width.toDouble(), ruhe.height.toDouble()),
+      ziel,
+      Paint()
+        ..blendMode = wie
+        ..isAntiAlias = false
+        ..filterQuality = FilterQuality.low,
+    );
+    final reicht = ruhe != null && ziel.contains(view.topLeft) && ziel.contains(view.bottomRight);
+    // Eine Ebene über den ganzen Schirm kostet ein Drittel des Bildes. Nötig ist sie nur dort, wo sich ein Licht
+    // bewegt; ringsum liegt das Feste gleich auf dem Bild.
+    var ebene = view;
+    if (reicht && flash <= 0.01) {
+      ebene = Rect.zero;
+      for (final l in lights) {
+        final f = reichweite(l).intersect(view);
+        if (f.width > 0 && f.height > 0) ebene = ebene.isEmpty ? f : ebene.expandToInclude(f);
+      }
+      ebene = Rect.fromLTRB(ebene.left.floorToDouble(), ebene.top.floorToDouble(), ebene.right.ceilToDouble(), ebene.bottom.ceilToDouble());
+      final ringsum = ebene.isEmpty
+          ? [view]
+          : [
+              Rect.fromLTRB(view.left, view.top, view.right, ebene.top),
+              Rect.fromLTRB(view.left, ebene.bottom, view.right, view.bottom),
+              Rect.fromLTRB(view.left, ebene.top, ebene.left, ebene.bottom),
+              Rect.fromLTRB(ebene.right, ebene.top, view.right, ebene.bottom),
+            ];
+      for (final f in ringsum) {
+        if (f.width <= 0 || f.height <= 0) continue;
+        c
+          ..save()
+          ..clipRect(f, doAntiAlias: false);
+        legeRuhe(_mal);
+        c.restore();
+      }
     }
+    if (ebene.isEmpty) return _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+    c
+      ..save()
+      ..clipRect(ebene, doAntiAlias: false)
+      ..saveLayer(ebene, Paint()..blendMode = _mal);
+    if (!reicht) c.drawRect(view, Paint()..color = ruhe == null || aussen == null ? grund : const Color(0xFFFFFFFF));
+    if (ruhe != null) legeRuhe(BlendMode.src);
     if (flash > 0.01) {
       c.drawRect(
         view,
@@ -166,8 +196,27 @@ class LightingRenderer {
       if (l.cone != null) _kegel(c, l, p);
       _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p);
     }
-    c.restore();
+    c
+      ..restore()
+      ..restore();
     _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+  }
+
+  /// Das Bild mal dem Licht. Beides deckt, da ist `multiply` dasselbe, müsste das Bild darunter aber erst kopieren.
+  static const _mal = BlendMode.modulate;
+
+  /// So weit reicht der Schein von [l] auf dem Bildschirm, mit [_kegel] und [_schein].
+  @visibleForTesting
+  static Rect reichweite(SceneLight l) {
+    final o = Iso.toScreen(l.x, l.y), weit = l.radius * Iso.halfW * math.sqrt2;
+    var f = Rect.fromCenter(center: o, width: weit * 2, height: weit).expandToInclude(Rect.fromCircle(center: Iso.toScreen(l.x, l.y, 0.95), radius: l.radius * 30));
+    if (l.cone case final richtung?) {
+      for (var i = -6; i <= 6; i++) {
+        final w = richtung + i * 0.1, len = l.radius * 1.8;
+        f = f.expandToInclude(Rect.fromCircle(center: Iso.toScreen(l.x + math.cos(w) * len, l.y + math.sin(w) * len), radius: 1));
+      }
+    }
+    return f;
   }
 
   void dispose() {
@@ -260,11 +309,11 @@ class LightingRenderer {
         Rect.fromLTWH(0, 0, karte.width.toDouble(), karte.height.toDouble()),
         Rect.fromLTWH(_karteFeld.left, _karteFeld.top, karte.width / _karteRes, karte.height / _karteRes),
         Paint()
-          ..blendMode = BlendMode.multiply
+          ..blendMode = _mal
           ..filterQuality = FilterQuality.low,
       );
     } else {
-      c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
+      c.saveLayer(view, Paint()..blendMode = _mal);
       licht(c, view);
       c.restore();
     }
