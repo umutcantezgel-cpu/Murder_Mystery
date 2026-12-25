@@ -16424,6 +16424,30 @@ class LEn extends L {
       'Watch, the sentence will finish itself.';
 
   @override
+  String get handgriff_magnettafel_auftrag =>
+      'Hang the notes where their traces are.';
+
+  @override
+  String get handgriff_magnettafel_hilfe =>
+      'Drag a note from the floor to its place.';
+
+  @override
+  String get handgriff_magnettafel_tanz => 'Push up whatever slips!';
+
+  @override
+  String get handgriff_magnettafel_noch => 'A few are back on the floor.';
+
+  @override
+  String get handgriff_magnettafel_falsch => 'That one belongs somewhere else.';
+
+  @override
+  String get handgriff_magnettafel_tipp_paar =>
+      'This note belongs in this place.';
+
+  @override
+  String get handgriff_magnettafel_tipp_halt => 'You hold everything at once.';
+
+  @override
   String get unruh_titel => 'The House of Unruh';
 
   @override

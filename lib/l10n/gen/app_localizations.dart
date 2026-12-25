@@ -26507,6 +26507,48 @@ abstract class L {
   /// **'Sieh zu, der Satz tippt sich zu Ende.'**
   String get handgriff_protokoll_tipp_selbst;
 
+  /// Auftrag an der Magnettafel
+  ///
+  /// In de, this message translates to:
+  /// **'Häng die Zettel dahin, wo ihre Spuren sind.'**
+  String get handgriff_magnettafel_auftrag;
+
+  /// Erste Zeile an der Magnettafel
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh einen Zettel vom Boden an seinen Platz.'**
+  String get handgriff_magnettafel_hilfe;
+
+  /// Jemand tanzt gegen die Magnettafel, und Zettel rutschen ab
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb hoch, was rutscht!'**
+  String get handgriff_magnettafel_tanz;
+
+  /// Nach dem Tanz müssen gefallene Zettel wieder an die Magnettafel
+  ///
+  /// In de, this message translates to:
+  /// **'Ein paar liegen wieder unten.'**
+  String get handgriff_magnettafel_noch;
+
+  /// Ein Zettel hängt an der Magnettafel falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Der gehört woandershin.'**
+  String get handgriff_magnettafel_falsch;
+
+  /// Tipp an der Magnettafel: Zettel und Platz leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zettel gehört an diesen Platz.'**
+  String get handgriff_magnettafel_tipp_paar;
+
+  /// Tipp an der Magnettafel, während jemand dagegentanzt
+  ///
+  /// In de, this message translates to:
+  /// **'Du hältst alles auf einmal fest.'**
+  String get handgriff_magnettafel_tipp_halt;
+
   /// No description provided for @unruh_titel.
   ///
   /// In de, this message translates to:
