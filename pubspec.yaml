@@ -365,6 +365,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/unruh/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_blue_palm/
@@ -549,6 +551,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/unruh/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_blue_palm/

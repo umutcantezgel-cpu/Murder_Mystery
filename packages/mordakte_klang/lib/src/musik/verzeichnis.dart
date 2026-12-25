@@ -87,6 +87,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_peilwagen': spielPeilwagen,
   'spiel_jagd': spielJagd,
   'spiel_unruh': spielUnruh,
+  'spiel_gericht': spielGericht,
   'spiel_runde': spielRunde,
   // Vierte Stücke, mit viel Platz dazwischen
   'detektei_abend': detekteiAbend,
