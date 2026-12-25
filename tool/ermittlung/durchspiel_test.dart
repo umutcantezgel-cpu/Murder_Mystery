@@ -5,6 +5,7 @@
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
 // jedem Fund ein Bild nach build/bild/durchspiel/, NEUSTART=1 beendet die App mitten in Szenen, TASTEN=1 nimmt nur die
 // Tasten, die auch der Controller hat, und schreibt nach build/durchspiel/wege/, wie viele es bis zu jedem Knopf waren.
+// OHNE_NETZ=1: Ab der Titelseite kommt keine Datei mehr an, kein Bild, kein Ton, kein Text.
 // ABGEBEN=1 löst keine Aufgabe, sondern drückt auf „Tipp“, bis jemand anders übernimmt.
 // Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
@@ -83,6 +84,9 @@ class _Spieler {
   /// Spielt mit den Tasten, die auch der Controller hat, und tippt nirgends (`TASTEN=1`).
   final bool tasten = Platform.environment['TASTEN'] != null;
 
+  /// Ab der Titelseite scheitert jeder Abruf (`OHNE_NETZ=1`). Das Kapitel ist da schon geladen und muss bis zum Ende gehen.
+  final bool ohneNetz = Platform.environment['OHNE_NETZ'] != null;
+
   final _rahmen = GlobalKey();
   final funde = <String, int>{};
   final _gezeigt = <String>{};
@@ -134,6 +138,8 @@ class _Spieler {
   Future<void> pruefe() async {
     await t.pump(const Duration(milliseconds: 16));
     for (final s in blicke(t, t.renderObject(find.byType(ErmittlungSeite)))) {
+      // Ein Bild, das fehlt, bleibt leer. Nur was das Spiel zum Weitergehen braucht, ist ein Fund.
+      if (ohneNetz && s.contains('Unable to load asset: "assets/')) continue;
       await melde(s);
     }
     if (!tasten || find.byType(HandgriffSzene).evaluate().isNotEmpty) return;
@@ -628,6 +634,18 @@ class _Spieler {
     }
     await warte(10, 200);
     await pruefe();
+    if (ohneNetz) {
+      final gefragt = <String>{};
+      t.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', (m) async {
+        final name = Uri.decodeFull(const StringCodec().decodeMessage(m)!);
+        if (gefragt.add(name) && !name.startsWith('assets/')) stdout.writeln('ohne Netz gefragt: $name');
+        return null;
+      });
+      rootBundle.clear();
+      imageCache
+        ..clear()
+        ..clearLiveImages();
+    }
     await tippe(weiter, 'Weiter');
     await warte(12);
     _halteWelt();

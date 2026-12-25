@@ -9507,6 +9507,9 @@ class LEn extends L {
   String get befragen_haelt => 'Do not let go …';
 
   @override
+  String get befragen_wartet => 'Not a word now. Just wait …';
+
+  @override
   String get befragen_weiter => 'Continue';
 
   @override
