@@ -118,6 +118,9 @@ class Standbild {
   /// So viel Fläche darf ein Rechteck mehr füllen, um ein zweites zu sparen.
   static const _zuschlag = 72.0 * 72.0;
 
+  /// Ruhiges bleibt eher für sich: Wächst ein Feld, weil daneben etwas dazukommt, entsteht es ganz neu.
+  static const _zuschlagRuhe = 40.0 * 40.0;
+
   /// Die bewegten Stellen als wenige Rechtecke, auf Wunsch die, an denen alles [ruht]. Regt sich fast überall etwas, ist es
   /// eines.
   List<Rect> felder({bool ruht = false}) {
@@ -127,7 +130,7 @@ class Standbild {
       // Wächst das neue Rechteck beim Zusammenlegen, passt vielleicht auch wieder ein früheres dazu.
       for (var i = 0; i < f.length;) {
         final beide = f[i].expandToInclude(r);
-        if (flaeche(beide) > flaeche(f[i]) + flaeche(r) + _zuschlag) {
+        if (flaeche(beide) > flaeche(f[i]) + flaeche(r) + (ruht ? _zuschlagRuhe : _zuschlag)) {
           i++;
           continue;
         }

@@ -16,8 +16,9 @@ class Standfelder {
   @visibleForTesting
   int gemalt = 0;
 
-  /// Ein neues Bild beginnt. [zeichnet] ist die Zeit in Millisekunden, die der Browser zuletzt für eines brauchte.
-  void beginne(double zeichnet) {
+  /// Ein neues Bild beginnt. [zeichnet] ist die Zeit in Millisekunden, die der Browser zuletzt für eines brauchte. Solange
+  /// der Detektiv [geht], bleibt auf einem langsamen Rechner fast alles für seine Schritte.
+  void beginne(double zeichnet, {bool geht = false}) {
     _bild++;
     _da.removeWhere((_, f) {
       final weg = f.gezeigt < _bild - 1;
@@ -26,19 +27,13 @@ class Standfelder {
     });
     _dran
       ..clear()
-      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet > 60 ? _bild % 2 : (zeichnet > 25 ? 1 : 2)));
+      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet <= 25 ? 2 : (geht ? (_bild % 4 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1))));
   }
 
   /// Zeigt [feld] aus dem aufgehobenen Bild. [stand] nennt alles, was man sofort sehen muss, [dichte] die Bildpunkte je
-  /// Welt-Bildpunkt. `false` heißt, dass es noch keines gibt und der Aufrufer selbst malt: Erst im zweiten Bild steht fest,
-  /// dass das Feld an seinem Platz bleibt.
+  /// Welt-Bildpunkt. `false` heißt, dass keines entstehen konnte und der Aufrufer selbst malt.
   bool zeige(Canvas c, Rect feld, List<Object?> stand, double dichte, void Function(Canvas c) malen) {
-    final f = _da[feld];
-    if (f == null) {
-      _da[feld] = _Feld()..gezeigt = _bild;
-      return false;
-    }
-    f.gezeigt = _bild;
+    final f = (_da[feld] ??= _Feld())..gezeigt = _bild;
     // Im selben Raster wie die Stücke des Ortes: So sieht man die Naht nicht.
     final ecke = Offset((feld.left * dichte).floorToDouble(), (feld.top * dichte).floorToDouble()) / dichte;
     if (f.bild == null || _dran.contains(feld) || !listEquals(f.stand, stand)) {

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../iso_math.dart';
+import 'flachbild.dart';
 import 'palette.dart';
 
 /// Eine Lampe, wie der Schattenwurf sie sieht: Ort auf dem Boden (Kacheln),
@@ -84,46 +85,16 @@ void _maleFigurSchatten(Canvas c) {
 const _schattenFeld = Rect.fromLTRB(-0.1, -1.5, 1.14, 1.5);
 
 /// Ein Schatten für alle, einmal gemalt: Je Figur und Lampe zwei Pfade in jedem Bild sind im Browser zu viel.
-final Image? _schattenBild = () {
-  const px = Size(248, 150);
-  final aufnahme = PictureRecorder();
-  _maleFigurSchatten(
-    Canvas(aufnahme)
-      ..scale(px.width / _schattenFeld.width, px.height / _schattenFeld.height)
-      ..translate(-_schattenFeld.left, -_schattenFeld.top),
-  );
-  final p = aufnahme.endRecording();
-  try {
-    return p.toImageSync(px.width.round(), px.height.round());
-  } catch (_) {
-    return null;
-  } finally {
-    p.dispose();
-  }
-}();
+final _schattenBild = Flachbild(_schattenFeld, _maleFigurSchatten, dichte: const Offset(200, 50));
 
 /// Legt den Schatten einer Figur bei ([x], [y]) auf den Boden (Canvas mit
 /// `Iso.applyGround`). [breite] ist die halbe Schulterbreite in Kacheln.
 void figurSchatten(Canvas c, double x, double y, Wurf w, double breite) {
-  final bild = _schattenBild, deckung = Color.fromRGBO(0, 0, 0, w.kraft.clamp(0.0, 1.0));
   c.save();
   c.translate(x, y);
   c.rotate(math.atan2(w.dy, w.dx));
   c.scale(w.laenge, breite);
-  if (bild == null) {
-    c.saveLayer(_schattenFeld, Paint()..color = deckung);
-    _maleFigurSchatten(c);
-    c.restore();
-  } else {
-    c.drawImageRect(
-      bild,
-      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
-      _schattenFeld,
-      Paint()
-        ..color = deckung
-        ..filterQuality = FilterQuality.low,
-    );
-  }
+  _schattenBild.lege(c, deckung: w.kraft, guete: FilterQuality.low);
   c.restore();
 }
 

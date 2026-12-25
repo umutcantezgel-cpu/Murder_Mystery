@@ -5,6 +5,7 @@ import '../../stil/schonung.dart';
 import '../../ui/pfade.dart';
 import '../iso_math.dart';
 import '../szenen_erweiterung.dart' show Handlungsbild;
+import 'flachbild.dart';
 import 'lighting.dart' show LightingRenderer;
 import 'palette.dart';
 
@@ -308,10 +309,18 @@ abstract final class WahlZeichen {
     c.save();
     c.translate(o.dx, o.dy);
     Iso.applyGround(c);
-    c.drawCircle(Offset.zero, 0.62, Paint()..shader = Gradient.radial(Offset.zero, 0.62, [withAlpha(_gold, 0.34), withAlpha(_gold, 0)]));
-    c.drawCircle(Offset.zero, 0.38 + 0.03 * puls, Paint()..color = withAlpha(_gold, 0.55 + 0.3 * puls)..style = PaintingStyle.stroke..strokeWidth = 0.04);
+    _hof.lege(c);
+    c.scale(1 + 0.08 * puls);
+    _ring.lege(c, deckung: 0.55 + 0.3 * puls);
     c.restore();
   }
+
+  static final _hof = Flachbild(Rect.fromCircle(center: Offset.zero, radius: 0.64), dichte: const Offset(80, 80), (c) {
+    c.drawCircle(Offset.zero, 0.62, Paint()..shader = Gradient.radial(Offset.zero, 0.62, [withAlpha(_gold, 0.34), withAlpha(_gold, 0)]));
+  });
+  static final _ring = Flachbild(Rect.fromCircle(center: Offset.zero, radius: 0.42), (c) {
+    c.drawCircle(Offset.zero, 0.38, Paint()..color = _gold..style = PaintingStyle.stroke..strokeWidth = 0.04);
+  });
 
   // --- Weg und Ziel ------------------------------------------------------------
 

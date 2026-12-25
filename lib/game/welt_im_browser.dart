@@ -132,7 +132,7 @@ extension _ImBrowser on MordakteGame {
     gleicheAb();
     vorzeichnen(sb.vorrat);
     sb.zeichne(canvas);
-    _standfelder.beginne(_anlauf.zeichnet);
+    _standfelder.beginne(_anlauf.zeichnet, geht: _moveAmt > 0.3);
     void direkt(Rect feld, {bool nurRuhe = false}) {
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);

@@ -8,9 +8,9 @@ void main() {
   Rect feld(int i) => Rect.fromLTWH(i * 100.0 + 3.3, 20.7, 72, 94);
 
   /// Ein Bild mit [felder]; gibt zurück, welche dabei neu gemalt wurden.
-  Set<int> bild(Standfelder s, Iterable<int> felder, {double zeichnet = 5, Object stand = 0}) {
+  Set<int> bild(Standfelder s, Iterable<int> felder, {double zeichnet = 5, bool geht = false, Object stand = 0}) {
     final neu = <int>{}, c = Canvas(PictureRecorder());
-    s.beginne(zeichnet);
+    s.beginne(zeichnet, geht: geht);
     for (final i in felder) {
       if (!s.zeige(c, feld(i), [stand], 1.5, (c) => neu.add(i))) neu.add(i);
     }
@@ -20,12 +20,12 @@ void main() {
   test('Der Reihe nach erneuert, höchstens zwei je Bild', () {
     final s = Standfelder(), alle = [0, 1, 2, 3, 4];
     expect(bild(s, alle), alle.toSet(), reason: 'noch unbekannt');
-    expect(bild(s, alle), alle.toSet(), reason: 'jetzt entstehen die Bilder');
     final runde = [for (var i = 0; i < 5; i++) bild(s, alle)];
     expect(runde.every((r) => r.length == 2), isTrue);
     expect(runde.expand((r) => r).toSet(), alle.toSet());
     expect(bild(s, alle, zeichnet: 40), hasLength(1));
     expect([for (var i = 0; i < 4; i++) bild(s, alle, zeichnet: 90).length], unorderedEquals([0, 0, 1, 1]));
+    expect([for (var i = 0; i < 8; i++) bild(s, alle, zeichnet: 40, geht: true).length].reduce((a, b) => a + b), 2, reason: 'erst die Schritte, dann der Atem der anderen');
     expect(bild(s, alle, stand: 'Tür auf'), alle.toSet(), reason: 'das muss man sofort sehen');
     s.vergiss();
   });
@@ -33,12 +33,10 @@ void main() {
   test('Ein Feld, das weg war, beginnt von vorn', () {
     final s = Standfelder();
     bild(s, [0]);
-    bild(s, [0]);
     bild(s, [1]);
-    bild(s, [1]);
-    final vorher = s.gemalt;
+    expect(s.gemalt, 2);
     expect(bild(s, [0]), {0});
-    expect(s.gemalt, vorher, reason: 'im ersten Bild malt der Aufrufer');
+    expect(s.gemalt, 3);
     s.vergiss();
   });
 
@@ -55,8 +53,6 @@ void main() {
       return d.buffer.asUint8List();
     }
 
-    s.beginne(5);
-    s.zeige(Canvas(PictureRecorder()), f, const [], 1.5, male);
     s.beginne(5);
     final gehoben = await zeige((c) => expect(s.zeige(c, f, const [], 1.5, male), isTrue));
     final direkt = await zeige((c) => male(c..clipRect(f, doAntiAlias: false)));
