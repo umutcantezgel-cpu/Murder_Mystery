@@ -1,6 +1,6 @@
 # Der bunte Abend
 
-Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeinsam?ziel=bunterabend`, dann `/bunterabend`, Plakat auf der Startseite). Zwei bis acht Leute, jeder am eigenen Gerät. Philomena Samt sagt jede Nummer an.
+Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeinsam?ziel=bunterabend`, dann `/bunterabend`, Plakat auf der Startseite). Zwei bis acht Leute, jeder am eigenen Gerät, oder drei bis acht an einem einzigen (`/bunterabend/reihum`). Philomena Samt sagt jede Nummer an.
 
 ## Das Programm
 
@@ -26,6 +26,18 @@ Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas andere
 Ein weiteres großes Spiel braucht: Regeln als `Tischregeln`, eine Seite mit dem Mixin `AmTisch` und einem `neben`, einen Wert in `Nummernart`, seinen ersten Zug in `_vorhangAuf` und seine Punkte in `_werteGross`.
 
 Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist.
+
+## Alle an einem Gerät
+
+Dieselbe Seite und dieselben Regeln wie sonst, nur ohne Netz. `Reihumrunde` (`lib/ermittlung/gemeinsam/reihum.dart`) ist eine Runde, in der alle am Tisch sitzen und `meineId` wechselt, sobald das Gerät weitergegeben wird. `Reihumfolge` macht aus einem Tipper aller einen Zug von jedem, wenn eine Seite allen gehört („Weiter“).
+
+- `dran(tisch, jetzt)` in `lib/bunterabend/reihum.dart` sagt, wer das Gerät als Nächstes braucht und ob die anderen wegschauen müssen. Daraus entsteht die Seite „Alwine ist dran“ mit dem Knopf „Ich bin Alwine“. Erst danach wechselt `meineId`.
+- `fuerAlle(tisch, was)` sagt, welche Züge für den ganzen Tisch gelten, `vorseite(tisch)`, wann vor einer großen Nummer die Regeln oder die Beratung stehen.
+- `Nummernart.reihum` lässt weg, was alle zugleich brauchen: „Um die Wette“ und „Das Haus Unruh“. Der Augenzeuge wird gemeinsam nachgebaut, alle bekommen gleich viele Punkte, je genauer desto mehr.
+- Ein unterbrochener Abend liegt unter dem festen Lauf `reihum` und geht auf der Namensseite weiter.
+- Seiten, die `runde.einGeraet` kennen, reden mit Namen statt mit „du“ und zeigen nie etwas Geheimes, bevor jemand den Knopf mit seinem Namen gedrückt hat.
+
+Eine neue Nummer braucht dafür einen Fall in `dran`. Der Test spielt danach von selbst mit (`test/bunterabend/reihum_hilfe.dart`).
 
 ## Hinter dem Vorhang
 
@@ -58,6 +70,8 @@ flutter test --no-pub test/bunterabend         # Regeln, ausgeloste Abende, ein 
 Neue Fragen ans Ende: Der Spielstand merkt sich ihre Nummer.
 
 ## Ansehen
+
+`tool/bild/bunterabend_reihum_test.dart` spielt einen Abend an einem Gerät und nimmt jede Seite auf (`LEUTE=6 FOLGE=3 GERAET=pc`).
 
 ```bash
 flutter test --no-pub tool/bild/bunterabend_test.dart                        # ein ganzer Abend: build/bild/bunt_*.png

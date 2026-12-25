@@ -2,6 +2,7 @@ import 'dart:convert' show LineSplitter;
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import '../app/einmal.dart';
 import '../ohrenzeuge/band.dart' show Satz;
 
 /// Wer im Studio steht: ein Mensch mit Namen, nicht seine Rolle.
@@ -158,14 +159,14 @@ class Programm {
   /// Was auf dem Tisch liegt und wonach es heute klingt.
   Map<String, Dingname> dingeFuer(Folge f) => f.heute.isEmpty ? dinge : {...dinge, for (final MapEntry(:key, :value) in f.heute.entries) key: (ist: dinge[key]!.ist, klingt: value)};
 
-  static Future<Programm>? _alles;
+  static final _alles = Einmal<Programm>();
 
-  static Future<Programm> laden([AssetBundle? bundle]) => _alles ??= () async {
+  static Future<Programm> laden([AssetBundle? bundle]) => _alles.hole(() async {
         final b = bundle ?? rootBundle;
         Future<String> hol(String n) => b.loadString('content/auf_sendung/$n.txt');
         final texte = await Future.wait([hol('besetzung'), hol('dinge'), hol('post'), for (var i = 1; i <= anzahl; i++) hol(i.toString().padLeft(2, '0'))]);
         return Programm(liesEnsemble(texte[0]), liesEnsemble(texte[0], staffel: '2'), liesDinge(texte[1]), liesPost(texte[2]), [for (final t in texte.skip(3)) liesFolge(t)]);
-      }();
+      });
 
   static Iterable<String> zeilen(String text) => const LineSplitter().convert(text).where((z) => z.trim().isNotEmpty && !z.startsWith('//'));
 

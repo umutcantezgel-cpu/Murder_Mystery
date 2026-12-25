@@ -13,6 +13,7 @@ import '../auf_sendung/auf_sendung_seite.dart';
 import '../auf_sendung/runde_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
+import '../bunterabend/reihum_seite.dart';
 import '../bunterabend/seite.dart';
 import '../unruh/handbuchseite.dart';
 import '../unruh/runde.dart';
@@ -28,6 +29,7 @@ import '../detektei/titelbild.dart';
 import '../geraet/schnellstart.dart';
 import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
+import '../kasse/kasse_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
@@ -98,6 +100,9 @@ abstract final class Routes {
   /// Alter Hub der klassischen Fälle (nur `?screen=hub`).
   static const klassik = '/hub';
 
+  /// Die Abendkasse: Leute, Zeit und Laune sagen, drei Spiele zur Auswahl bekommen.
+  static const kasse = '/kasse';
+
   static const akte = '/akte/:id';
   static String akteVon(String id) => '/akte/$id';
   static const druckmappe = '/akte/:id/druck';
@@ -138,6 +143,7 @@ abstract final class Routes {
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
   static const bunterabend = '/bunterabend';
+  static const bunterabendReihum = '/bunterabend/reihum';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
   static const unruh = '/unruh';
   static const unruhBuch = '/unruh/handbuch';
@@ -306,6 +312,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(path: Routes.buero, pageBuilder: (c, s) => _fade(c, s, const BueroSeite())),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
+    GoRoute(path: Routes.kasse, pageBuilder: (c, s) => _fade(c, s, const KasseSeite(zurueck: Routes.detektei))),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
       path: Routes.aufSendung,
@@ -350,6 +357,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
+    GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, const BunterabendReihumSeite())),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(
       path: Routes.unruhBuch,

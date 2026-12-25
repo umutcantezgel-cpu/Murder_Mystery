@@ -7,6 +7,7 @@
 library;
 
 export 'src/ablage.dart';
+export 'src/am_tisch.dart';
 export 'src/gruppe.dart';
 export 'src/krypto.dart';
 export 'src/lokal.dart';

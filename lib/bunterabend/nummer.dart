@@ -27,6 +27,9 @@ enum Nummernart {
   /// Ein ganzes Spiel. Alles andere ist eine kurze Zwischennummer.
   bool get gross => index <= unruh.index;
 
+  /// Geht auch, wenn ein einziges Gerät reihum wandert.
+  bool get reihum => this != wette && this != unruh;
+
   /// Nur mit mindestens drei Leuten lohnt sich das Schwindeln.
   Rundenart? get alibi => switch (this) { verhoer => Rundenart.verhoer, geschichten => Rundenart.geschichten, skizze => Rundenart.skizze, _ => null };
 
@@ -60,11 +63,12 @@ enum Abendlaenge {
   static const frei = [kurz, normal, lang];
 
   /// Grob geschätzt: Je mehr mitspielen, desto länger dauern die großen Nummern.
-  int minuten(int leute) => muster.split('').fold(0, (n, m) => n + (m == 'g' ? 3 + leute : 2));
+  int minuten(int leute, {bool einGeraet = false}) => muster.split('').fold(0, (n, m) => n + (m == 'g' ? 3 + leute : (einGeraet ? 1 + (leute + 1) ~/ 2 : 2)));
 
   /// Stellt das Programm für so viele Leute zusammen. Nichts kommt zweimal, bevor nicht alles einmal dran war.
-  List<Nummernart> programm(int leute, math.Random w) {
-    final grosse = _Beutel([for (final n in Nummernart.values) if (n.gross && (n.alibi == null || leute >= 3)) n], w);
+  /// Mit nur einem Gerät fallen die Nummern weg, bei denen alle zugleich etwas tun müssen.
+  List<Nummernart> programm(int leute, math.Random w, {bool einGeraet = false}) {
+    final grosse = _Beutel([for (final n in Nummernart.values) if (n.gross && (n.alibi == null || leute >= 3) && (!einGeraet || n.reihum)) n], w);
     // Zum Aufwärmen fragt niemand nach Können.
     final kleine = _Beutel([for (final n in Nummernart.values) if (!n.gross) n], w, zuerst: Nummernart.vonuns);
     return [for (final m in muster.split('')) (m == 'g' ? grosse : kleine).zieh()];

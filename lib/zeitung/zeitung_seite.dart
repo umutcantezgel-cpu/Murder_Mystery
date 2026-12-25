@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../handgriffe/bild/fundstuecke.dart';
 import '../kabinett/spieltisch.dart' show stempelTinte, stempelWort;
 import '../kabinett/verschicken.dart';
@@ -55,7 +56,7 @@ class ZeitungSeite extends StatefulWidget {
   State<ZeitungSeite> createState() => _ZeitungSeiteState();
 }
 
-class _ZeitungSeiteState extends State<ZeitungSeite> {
+class _ZeitungSeiteState extends State<ZeitungSeite> with Inhaltholer<ZeitungSeite> {
   Blattvorrat? _vorrat;
   Ausgabe? _da;
   Loesungswort? _gestern;
@@ -87,7 +88,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
     super.initState();
     final tag = widget.tag == null ? null : Nachtkalender.lies(widget.tag!);
     _tag = tag == null || tag.isBefore(_aelteste) ? Nachtkalender.heute : tag;
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -197,7 +198,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
 
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), da = _da;
-    if (da == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (da == null) return wartebild(() => context.go(widget.zurueck));
     final stand = context.watch<MetaStore>().zeitung, vorn = _offen == _Offen.titel;
     if (vorn) {
       _titelseite = _Titelseite(

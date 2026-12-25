@@ -12,6 +12,7 @@ import 'bausteine.dart';
 import 'beweiskarte.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'taten.dart';
 
 /// Gespräch mit einer Person: Sie steht groß vor einem, die Fragen liegen einem auf der Zunge. Eine
 /// Frage fliegt zu ihr hinüber, die Beweise stecken griffbereit in der Tasche.
@@ -82,6 +83,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
     final stand = widget.stand, wer = widget.sprecher;
     final farbe = sprecherFarbe(wer.look);
     final verhoer = stand.verhoerMit(widget.person);
+    final schlaeft = schlaeftFest(stand, widget.person);
     final themen = stand.themen(widget.person);
     // Neues zuerst; was man schon gefragt hat, lässt sich noch einmal hören.
     final fragen = [...themen.where((t) => !stand.gefragt(t)), ...themen.where(stand.gefragt)];
@@ -124,7 +126,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                   ),
                 ),
               ),
-              Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit)),
+              Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit, fertig: themen.every(stand.gefragt))),
             ],
           );
           return Stack(
@@ -155,7 +157,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                       },
                       child: Transform.flip(
                         flipX: true,
-                        child: LebendesPortrait(look: wer.look, size: figur, stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch, schaut: _blick, kante: farbe, accent: farbe),
+                        child: LebendesPortrait(look: wer.look, size: figur, stimmung: schlaeft ? PortraitStimmung.schlafend : (verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch), schaut: _blick, kante: farbe, accent: farbe),
                       ),
                     ),
                   ),
@@ -199,8 +201,9 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
     );
   }
 
-  /// Beweise in der Tasche und, wenn man genug weiß, der Schritt zum Verhör.
-  Widget _griffe(L l, Verhoer? verhoer, bool breit) {
+  /// Beweise in der Tasche und, wenn man genug weiß, der Schritt zum Verhör. Ist alles gefragt ([fertig]), geht es
+  /// mit derselben Taste hinaus, sonst stellte sie die letzte Frage immer wieder.
+  Widget _griffe(L l, Verhoer? verhoer, bool breit, {required bool fertig}) {
     final buch = widget.stand.notizbuch;
     return Wrap(
       spacing: MMass.s12,
@@ -219,6 +222,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
           ),
         if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => widget.onVerhoer(verhoer)),
         if (widget.onFrueher case final f?) MKnopf(text: l.kartei_frueher, art: MKnopfArt.leise, icon: Icons.history_rounded, onPressed: f),
+        if (fertig) MKnopf(key: const ValueKey('weitergehen'), text: l.ermittlung_weitergehen, art: verhoer == null ? MKnopfArt.haupt : MKnopfArt.zweit, taste: verhoer == null ? 'E' : null, icon: Icons.directions_walk_rounded, onPressed: widget.onZu),
       ],
     );
   }

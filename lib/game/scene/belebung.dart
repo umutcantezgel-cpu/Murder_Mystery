@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:mordakte_core/mordakte_core.dart' show PropDef;
+
 import '../iso_math.dart';
 import 'lighting.dart';
 import 'palette.dart';
@@ -8,6 +10,9 @@ import 'palette.dart';
 /// Eine Figur im Freien, deren Atem in der Kälte zu sehen ist: Füße in
 /// Weltkoordinaten, Blickrichtung (Radiant) und ein Versatz im Takt.
 typedef Atmender = ({double x, double y, double blick, int takt});
+
+/// Was in der Luft um ein Möbel geschieht (siehe [Belebung.rege]).
+enum Regsam { dampf, bienen, kerzen }
 
 /// Kleine Bewegungen in der Luft: Staub im Lampen- und Fensterlicht, Funken
 /// über Kaminen, Falter an Laternen, Atemwolken im Schnee und Bodennebel.
@@ -152,6 +157,58 @@ class Belebung {
       final p = Paint()
         ..shader = Gradient.radial(o, gross, [withAlpha(const Color(0xFFF2EDE4), 0.34 * math.sin(math.min(1, k * 1.25 + 0.05) * math.pi)), const Color(0x00F2EDE4)]);
       c.drawCircle(o, gross, p);
+    }
+  }
+
+  /// Was an Möbeln dampft, summt oder funkelt: Stelle auf der Kachel (u quer, v nach vorn, z hoch).
+  static const _rege = <String, ({Regsam art, double u, double v, double z})>{
+    'party_teekocher': (art: Regsam.dampf, u: 0.5, v: 0.45, z: 1.08),
+    'party_kaffee': (art: Regsam.dampf, u: 0.5, v: 0.72, z: 0.7),
+    'party_herd': (art: Regsam.dampf, u: 0.7, v: 0.48, z: 0.96),
+    'punschkessel': (art: Regsam.dampf, u: 0.48, v: 0.48, z: 0.82),
+    'ofen': (art: Regsam.dampf, u: 0.74, v: 0.56, z: 1.0),
+    'bienenkasten': (art: Regsam.bienen, u: 0.5, v: 0.95, z: 0.42),
+    'christbaum': (art: Regsam.kerzen, u: 0.5, v: 0.5, z: 0.28),
+  };
+
+  /// `null`, wenn sich an [p] in der Luft nichts regt. Im Schnee fliegt keine Biene.
+  static ({Regsam art, double x, double y, double z})? rege(PropDef p, {required bool east, bool schnee = false}) {
+    final r = _rege[p.gestalt ?? p.type];
+    if (r == null || schnee && r.art == Regsam.bienen) return null;
+    return (art: r.art, x: p.x + (east ? r.v : r.u), y: p.y + (east ? 1 - r.u : r.v), z: r.z);
+  }
+
+  /// Bienen vor dem Flugloch: Schleifen in der Luft, jede in ihrem eigenen Takt.
+  void bienen(Canvas c, Rect cull, double x, double y, double z, double t) {
+    final m = Iso.toScreen(x, y, z);
+    if (!cull.inflate(20).contains(m)) return;
+    final id = _kennung(x, y);
+    for (var i = 0; i < 5; i++) {
+      final a = _hash(id, i * 5 + 1), b = _hash(id, i * 5 + 2), w = t * (1.1 + a * 0.9) + b * 6.28;
+      final weit = 9 + a * 15;
+      final o = m + Offset(math.cos(w) * weit + math.sin(w * 3.1 + i) * 3, math.sin(w * 2) * (5 + b * 6) - b * 12 + math.sin(t * 11 + i) * 0.7);
+      final schlag = math.sin(t * 60 + i) > 0 ? 1.5 : 0.8;
+      c
+        ..drawOval(Rect.fromCenter(center: o.translate(-0.2, -1.2), width: 2.2, height: schlag), Paint()..color = const Color(0x99EAF4F8))
+        ..drawOval(Rect.fromCenter(center: o, width: 2.8, height: 1.8), Paint()..color = const Color(0xFFE8B030))
+        ..drawCircle(o.translate(math.sin(w) > 0 ? -1 : 1, 0), 0.75, Paint()..color = const Color(0xFF241A12));
+    }
+  }
+
+  /// Die Kerzen am Baum flackern nicht alle zugleich, und hier und da blitzt eine Kugel auf.
+  void kerzen(Canvas c, Rect cull, double x, double y, double z, double t) {
+    final m = Iso.toScreen(x, y, z);
+    if (!cull.inflate(60).contains(m)) return;
+    for (var i = 0; i < 9; i++) {
+      final hoch = (i + 0.5) / 9, breit = 24.0 * (1 - hoch) + 4;
+      final o = m.translate((_hash(i, 3) * 2 - 1) * breit, -hoch * 60 - 2);
+      final an = math.sin(t * (1.3 + _hash(i, 7) * 1.4) + i * 2.1);
+      if (an < 0.35) continue;
+      final k = (an - 0.35) / 0.65, r = 1.2 + k * 2.6;
+      _punkt.color = withAlpha(i.isEven ? const Color(0xFFFFD98A) : const Color(0xFFFFF3D8), k * 0.8);
+      c
+        ..drawPath(Path()..moveTo(o.dx - r, o.dy)..lineTo(o.dx, o.dy - 0.5)..lineTo(o.dx + r, o.dy)..lineTo(o.dx, o.dy + 0.5)..close(), _punkt)
+        ..drawPath(Path()..moveTo(o.dx, o.dy - r)..lineTo(o.dx - 0.5, o.dy)..lineTo(o.dx, o.dy + r)..lineTo(o.dx + 0.5, o.dy)..close(), _punkt);
     }
   }
 

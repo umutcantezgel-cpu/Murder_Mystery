@@ -7,6 +7,7 @@ import 'package:mordakte/handgriffe/blinken_spiel.dart';
 import 'package:mordakte/handgriffe/gebote_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
 import 'package:mordakte/handgriffe/klavier_spiel.dart';
+import 'package:mordakte/handgriffe/drahtmotive.dart';
 import 'package:mordakte/handgriffe/klopfen_spiel.dart';
 import 'package:mordakte/handgriffe/lampen_spiel.dart';
 import 'package:mordakte/handgriffe/locken_spiel.dart';
@@ -154,6 +155,22 @@ void main() {
     }
   });
 
+  test('Ein zerknüllter Brief fängt mit dem Gruß an, hört mit einer Frage auf und nennt beide beim Namen', () {
+    for (final (stufe, saat, szene) in alle('knuell', 12)) {
+      final blaetter = (szene['blaetter']! as List).cast<Map<String, Object?>>(), texte = [for (final b in blaetter) b['text']! as String];
+      expect(blaetter.length, const [3, 4, 4, 5, 5][stufe - 1]);
+      expect(texte.last, endsWith('?'), reason: '$stufe $saat');
+      expect({for (final b in blaetter) b['papier']}, hasLength(blaetter.length));
+      expect(texte.first.endsWith(','), texte[1][0] == texte[1][0].toLowerCase(), reason: texte.join(' '));
+      for (final (i, b) in blaetter.indexed) {
+        expect(b.containsKey('frueh'), i > 0);
+        expect((b['falsch']! as List).length, stufe < 3 ? 1 : 2);
+      }
+      expect('$szene', isNot(contains('{A}')));
+      expect(texte.first, isNot(contains(szene['unterschrift']! as String)));
+    }
+  });
+
   test('In der Kette passt genau eine Reihe, und wer erwähnt wird, wird beim Namen genannt', () {
     for (final (stufe, saat, szene) in alle('kette', 12)) {
       final leute = (szene['leute']! as List).cast<Map<String, Object?>>(), n = leute.length;
@@ -214,6 +231,9 @@ void main() {
       final s = KlavierSpiel(szene);
       expect(s.melodie, hasLength(const [5, 7, 8, 10, 12][stufe - 1]));
       expect(s.melodie.every((t) => t.midi >= 57 && t.midi <= 96), isTrue, reason: '${szene['melodie']}');
+    }
+    for (final (_, _, szene) in alle('drahtschatten')) {
+      expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));
     }
     for (final art in const ['reihe', 'gitter', 'schloss']) {
       final laengen = [for (final (_, _, szene) in alle(art)) szene.worte('hinweise').length];

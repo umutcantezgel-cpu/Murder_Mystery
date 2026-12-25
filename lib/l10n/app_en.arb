@@ -351,6 +351,7 @@
   "ziel_untersuchen": "Examine",
   "ziel_spur": "Examine the trace",
   "ziel_aufheben": "Pick up",
+  "ziel_zum_ziel": "Go there",
   "ziel_wiederbeleben": "Revive",
   "topic_alibi": "Where were you at the time of the crime?",
   "topic_victim": "What do you know about the victim?",
@@ -559,7 +560,8 @@
   "detektei_ton_abenteuer": "Adventure",
   "detektei_reihe_geschichte": "The story",
   "detektei_reihe_zwischendurch": "Side jobs and puzzles",
-  "detektei_reihe_abende": "Mystery nights, solo or together",
+  "detektei_reihe_abende": "Mystery nights",
+  "detektei_reihe_party": "Party games",
   "detektei_sammlung": "Collection",
   "detektei_sammlung_hinweis": "The character cards",
   "detektei_profil": "Profile",
@@ -2093,6 +2095,7 @@
   "ermittlung_weiter": "Continue",
   "ermittlung_schliessen": "Close",
   "ermittlung_neu_notiert": "New in your notebook",
+  "ermittlung_weitergehen": "Move on",
   "ermittlung_zeigen": "Show something",
   "ermittlung_sprechen": "Talk",
   "ermittlung_ding_oeffnen": "Open",
@@ -2926,1142 +2929,443 @@
   "altstadt_titel": "The old town, just walking",
   "altstadt_stand": "{gefallen} of {alleGefallen} favours, {bilder} of {alleBilder} pictures",
   "handgriff_locken_hilfe": "Tap a spot to put down a leaf. {name} only looks straight ahead.",
-  "@handgriff_locken_hilfe": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_locken_hilfe": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_blind": "{name} can’t see that from there. Tap the leaf to pick it up again.",
-  "@handgriff_locken_blind": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_locken_blind": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_beere": "A strawberry! {name} has forgotten everything else. You carry him back.",
-  "@handgriff_locken_beere": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_locken_beere": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_neu": "{name} is back at the start, acting as if nothing had happened.",
-  "@handgriff_locken_neu": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_locken_neu": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_eilt": "{name} is already hurrying.",
-  "@handgriff_locken_eilt": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_locken_eilt": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_tipp": "He can see that. And {name} can’t see any strawberries from there.",
-  "@handgriff_locken_tipp": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_locken_tipp": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_locken_vorn": "Start over",
-  "@handgriff_locken_vorn": {
-    "description": "Handgriff Locken (Schildkröte)"
-  },
+  "@handgriff_locken_vorn": {"description": "Handgriff Locken (Schildkröte)"},
   "handgriff_locken_rest": "{n} leaves",
-  "@handgriff_locken_rest": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_locken_rest": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"n": {"type": "int"}}},
   "handgriff_locken_feld": "Row {reihe}, square {feld}: he would see a leaf here.",
-  "@handgriff_locken_feld": {
-    "description": "Handgriff Locken (Schildkröte)",
-    "placeholders": {
-      "reihe": {
-        "type": "int"
-      },
-      "feld": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_locken_feld": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"reihe": {"type": "int"}, "feld": {"type": "int"}}},
   "handgriff_lampen_hilfe": "Tap the tunnel to hang up a lamp. It shines straight ahead until it meets rock.",
-  "@handgriff_lampen_hilfe": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)"
-  },
+  "@handgriff_lampen_hilfe": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_kreide": "Every stroke on the rock means: a lamp hangs right beside it. A circle means: none.",
-  "@handgriff_lampen_kreide": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)"
-  },
+  "@handgriff_lampen_kreide": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_eingang": "Somebody has to get through here. It should be bright, but nothing may hang here.",
-  "@handgriff_lampen_eingang": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)"
-  },
+  "@handgriff_lampen_eingang": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_blendet": "Two lamps are shining at each other. Then nobody can see a thing in between.",
-  "@handgriff_lampen_blendet": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)"
-  },
+  "@handgriff_lampen_blendet": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_weg": "This lamp is in the way. There is a cross on that spot now.",
-  "@handgriff_lampen_weg": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)"
-  },
+  "@handgriff_lampen_weg": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_tipp": "This lamp is in the right place. See what it still leaves dark.",
-  "@handgriff_lampen_tipp": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)"
-  },
+  "@handgriff_lampen_tipp": {"description": "Handgriff Lampen (Grubenlampen im Stollen)"},
   "handgriff_lampen_dunkel": "{n, plural, =0{All bright} =1{One dark spot} other{{n} dark spots}}",
-  "@handgriff_lampen_dunkel": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_lampen_dunkel": {"description": "Handgriff Lampen (Grubenlampen im Stollen)", "placeholders": {"n": {"type": "int"}}},
   "handgriff_lampen_ansage": "Row {reihe}, square {feld}: {was, select, lampe{a lamp} kreuz{none hangs here} hell{bright} other{dark}}.",
-  "@handgriff_lampen_ansage": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)",
-    "placeholders": {
-      "reihe": {
-        "type": "int"
-      },
-      "feld": {
-        "type": "int"
-      },
-      "was": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_lampen_ansage": {"description": "Handgriff Lampen (Grubenlampen im Stollen)", "placeholders": {"reihe": {"type": "int"}, "feld": {"type": "int"}, "was": {"type": "String"}}},
   "handgriff_lampen_ansage_fels": "Row {reihe}, square {feld}: rock with chalk, {n, plural, =0{no lamp beside it} =1{one lamp beside it} other{{n} lamps beside it}}.",
-  "@handgriff_lampen_ansage_fels": {
-    "description": "Handgriff Lampen (Grubenlampen im Stollen)",
-    "placeholders": {
-      "reihe": {
-        "type": "int"
-      },
-      "feld": {
-        "type": "int"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_lampen_ansage_fels": {"description": "Handgriff Lampen (Grubenlampen im Stollen)", "placeholders": {"reihe": {"type": "int"}, "feld": {"type": "int"}, "n": {"type": "int"}}},
   "handgriff_sterne_hilfe": "Find what is on the card up in the sky and trace it.",
-  "@handgriff_sterne_hilfe": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_hilfe": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_hilfe_bild": "Looking for: {bild}. Draw from star to star.",
-  "@handgriff_sterne_hilfe_bild": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)",
-    "placeholders": {
-      "bild": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_sterne_hilfe_bild": {"description": "Handgriff Sterne (Sternbilder nachziehen)", "placeholders": {"bild": {"type": "String"}}},
   "handgriff_sterne_hilfe_pol": "Pull the line on until it is five times as long. A star is waiting there.",
-  "@handgriff_sterne_hilfe_pol": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_hilfe_pol": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_hilfe_richtung": "North lies beneath the Pole Star. So where is {wo, select, sued{south} ost{east} west{west} other{north}}?",
-  "@handgriff_sterne_hilfe_richtung": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)",
-    "placeholders": {
-      "wo": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_sterne_hilfe_richtung": {"description": "Handgriff Sterne (Sternbilder nachziehen)", "placeholders": {"wo": {"type": "String"}}},
   "handgriff_sterne_falsch": "Those two don’t belong together. The sky has turned, the card hasn’t.",
-  "@handgriff_sterne_falsch": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_falsch": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_pol_kurz": "Not far enough yet. Count the notches.",
-  "@handgriff_sterne_pol_kurz": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_pol_kurz": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_pol_weit": "Too far. Five notches will do, and a little bit.",
-  "@handgriff_sterne_pol_weit": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_pol_weit": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_richtung_falsch": "Not there. Find the Pole Star first, then turn around in your mind.",
-  "@handgriff_sterne_richtung_falsch": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_richtung_falsch": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_tipp_paar": "These two stars belong together.",
-  "@handgriff_sterne_tipp_paar": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_tipp_paar": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_tipp_linie": "That line is there now. Carry on from it.",
-  "@handgriff_sterne_tipp_linie": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_tipp_linie": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_tipp_pol": "Five notches. The star lies a little bit further on.",
-  "@handgriff_sterne_tipp_pol": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_tipp_pol": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_tipp_richtung": "It isn’t there. That leaves fewer.",
-  "@handgriff_sterne_tipp_richtung": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_tipp_richtung": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_stand": "{n} of {alle}",
-  "@handgriff_sterne_stand": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_sterne_stand": {"description": "Handgriff Sterne (Sternbilder nachziehen)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_sterne_ansage": "Night sky. {n} of {alle} lines drawn.",
-  "@handgriff_sterne_ansage": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_sterne_ansage": {"description": "Handgriff Sterne (Sternbilder nachziehen)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_sterne_bug": "Bow",
-  "@handgriff_sterne_bug": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_bug": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_heck": "Stern",
-  "@handgriff_sterne_heck": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_heck": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_backbord": "Port",
-  "@handgriff_sterne_backbord": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_backbord": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_steuerbord": "Starboard",
-  "@handgriff_sterne_steuerbord": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_steuerbord": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_nord": "N",
-  "@handgriff_sterne_nord": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_nord": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_ost": "E",
-  "@handgriff_sterne_ost": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_ost": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_sued": "S",
-  "@handgriff_sterne_sued": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_sued": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_sterne_west": "W",
-  "@handgriff_sterne_west": {
-    "description": "Handgriff Sterne (Sternbilder nachziehen)"
-  },
+  "@handgriff_sterne_west": {"description": "Handgriff Sterne (Sternbilder nachziehen)"},
   "handgriff_blicke_hilfe": "Follow every gaze with the thread.",
-  "@handgriff_blicke_hilfe": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_hilfe": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_hilfe_faden": "{name}: Pull the ball of wool until the thread runs through the pupil.",
-  "@handgriff_blicke_hilfe_faden": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_blicke_hilfe_faden": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_blicke_hilfe_treffen": "All the threads are up. Tap where they meet.",
-  "@handgriff_blicke_hilfe_treffen": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_hilfe_treffen": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_hilfe_rolle": "Pull the canvas down to unroll it.",
-  "@handgriff_blicke_hilfe_rolle": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_hilfe_rolle": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_hilfe_anlegen": "Slide the strip to the right edge of the picture.",
-  "@handgriff_blicke_hilfe_anlegen": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_hilfe_anlegen": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_vorbei": "The thread misses the pupil.",
-  "@handgriff_blicke_vorbei": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_vorbei": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_daneben": "Only two or three cross here. Look for the spot that nearly all of them run through.",
-  "@handgriff_blicke_daneben": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_daneben": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_tipp_faden": "This is where {name} is really looking.",
-  "@handgriff_blicke_tipp_faden": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_blicke_tipp_faden": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_blicke_tipp_treffen": "Beside the frame, almost level with the grass.",
-  "@handgriff_blicke_tipp_treffen": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)"
-  },
+  "@handgriff_blicke_tipp_treffen": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)"},
   "handgriff_blicke_stand": "{n} of {alle}",
-  "@handgriff_blicke_stand": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_blicke_stand": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_blicke_ansage": "An eye up close: {name}. The thread points to {grad} degrees.",
-  "@handgriff_blicke_ansage": {
-    "description": "Handgriff Blicke (den Blicken in einem Bild folgen)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "grad": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_blicke_ansage": {"description": "Handgriff Blicke (den Blicken in einem Bild folgen)", "placeholders": {"name": {"type": "String"}, "grad": {"type": "int"}}},
   "handgriff_gebote_hilfe": "A real bidder raises something and looks at the hammer while doing it. Tap that person.",
-  "@handgriff_gebote_hilfe": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_hilfe": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_ruf_eins": "Going once!",
-  "@handgriff_gebote_ruf_eins": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_ruf_eins": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_ruf_zwei": "Going twice!",
-  "@handgriff_gebote_ruf_zwei": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_ruf_zwei": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_ruf_drei": "Gone?",
-  "@handgriff_gebote_ruf_drei": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_ruf_drei": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_niemand": "That was too quick. Once more from the top.",
-  "@handgriff_gebote_niemand": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_niemand": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_falsch": "That was no bid. {name} was doing something else.",
-  "@handgriff_gebote_falsch": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_gebote_falsch": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_gebote_rahmen": "The frame of the picture",
-  "@handgriff_gebote_rahmen": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_rahmen": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_tipp_blick": "Those in the shade are not looking this way. Watch the eyes while the hand is up.",
-  "@handgriff_gebote_tipp_blick": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_tipp_blick": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_tipp_bild": "Nobody in the hall is looking this way. Look where nobody is sitting.",
-  "@handgriff_gebote_tipp_bild": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"
-  },
+  "@handgriff_gebote_tipp_bild": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)"},
   "handgriff_gebote_stand": "{n} of {alle}",
-  "@handgriff_gebote_stand": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_gebote_stand": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_gebote_ansage": "{name}: {geste, select, karte{raises a card} nase{rubs their nose} winken{waves} faecher{is fanning} buch{raises a book} strecken{stretches} niesen{sneezes} finger{a white finger goes up} other{sits still}}, {blick, select, ja{looking at the hammer} other{looking away}}.",
-  "@handgriff_gebote_ansage": {
-    "description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "geste": {
-        "type": "String"
-      },
-      "blick": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_gebote_ansage": {"description": "Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)", "placeholders": {"name": {"type": "String"}, "geste": {"type": "String"}, "blick": {"type": "String"}}},
   "handgriff_magnet_hilfe": "Let the magnet down and pull it up again slowly.",
-  "@handgriff_magnet_hilfe": {
-    "description": "Handgriff Magnet (im See angeln)"
-  },
+  "@handgriff_magnet_hilfe": {"description": "Handgriff Magnet (im See angeln)"},
   "handgriff_magnet_hilfe_suchen": "Put your finger in the water and guide the magnet across the bottom.",
-  "@handgriff_magnet_hilfe_suchen": {
-    "description": "Handgriff Magnet (im See angeln)"
-  },
+  "@handgriff_magnet_hilfe_suchen": {"description": "Handgriff Magnet (im See angeln)"},
   "handgriff_magnet_hilfe_hoch": "Something is stuck to it. Bring it up, but not too fast.",
-  "@handgriff_magnet_hilfe_hoch": {
-    "description": "Handgriff Magnet (im See angeln)"
-  },
+  "@handgriff_magnet_hilfe_hoch": {"description": "Handgriff Magnet (im See angeln)"},
   "handgriff_magnet_ab": "Too fast. It has dropped off again.",
-  "@handgriff_magnet_ab": {
-    "description": "Handgriff Magnet (im See angeln)"
-  },
+  "@handgriff_magnet_ab": {"description": "Handgriff Magnet (im See angeln)"},
   "handgriff_magnet_tipp_wo": "Something is glinting down there.",
-  "@handgriff_magnet_tipp_wo": {
-    "description": "Handgriff Magnet (im See angeln)"
-  },
+  "@handgriff_magnet_tipp_wo": {"description": "Handgriff Magnet (im See angeln)"},
   "handgriff_magnet_tipp_langsam": "The magnet is in the right spot. Now steadily up.",
-  "@handgriff_magnet_tipp_langsam": {
-    "description": "Handgriff Magnet (im See angeln)"
-  },
+  "@handgriff_magnet_tipp_langsam": {"description": "Handgriff Magnet (im See angeln)"},
   "handgriff_magnet_stand": "{n} of {alle} caught",
-  "@handgriff_magnet_stand": {
-    "description": "Handgriff Magnet (im See angeln)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_magnet_stand": {"description": "Handgriff Magnet (im See angeln)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_magnet_ansage": "Magnet {tief, select, oben{just below the surface} mitte{halfway down} other{at the bottom}}, {seite, select, links{on the left} rechts{on the right} other{in the middle}}.{haengt, select, ja{ Something is stuck to it.} other{}}",
-  "@handgriff_magnet_ansage": {
-    "description": "Handgriff Magnet (im See angeln)",
-    "placeholders": {
-      "tief": {
-        "type": "String"
-      },
-      "seite": {
-        "type": "String"
-      },
-      "haengt": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_magnet_ansage": {"description": "Handgriff Magnet (im See angeln)", "placeholders": {"tief": {"type": "String"}, "seite": {"type": "String"}, "haengt": {"type": "String"}}},
   "handgriff_klopfen_hilfe_hoeren": "Somebody is knocking. You write down every knock.",
-  "@handgriff_klopfen_hilfe_hoeren": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_hilfe_hoeren": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_hilfe_lesen": "First the row, then the column. Tap the letter.",
-  "@handgriff_klopfen_hilfe_lesen": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_hilfe_lesen": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_hilfe_waehlen": "What do you knock back?",
-  "@handgriff_klopfen_hilfe_waehlen": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_hilfe_waehlen": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_hilfe_reihe": "Tap the rock: which row is {b} in?",
-  "@handgriff_klopfen_hilfe_reihe": {
-    "description": "Handgriff Klopfen (durch den Fels reden)",
-    "placeholders": {
-      "b": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_klopfen_hilfe_reihe": {"description": "Handgriff Klopfen (durch den Fels reden)", "placeholders": {"b": {"type": "String"}}},
   "handgriff_klopfen_hilfe_spalte": "And now the column: where in that row is {b}?",
-  "@handgriff_klopfen_hilfe_spalte": {
-    "description": "Handgriff Klopfen (durch den Fels reden)",
-    "placeholders": {
-      "b": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_klopfen_hilfe_spalte": {"description": "Handgriff Klopfen (durch den Fels reden)", "placeholders": {"b": {"type": "String"}}},
   "handgriff_klopfen_andersherum": "Not that one. Count again: first down, then across.",
-  "@handgriff_klopfen_andersherum": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_andersherum": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_verzaehlt": "That was not {b}. Somebody knocks impatiently on the other side. Once more.",
-  "@handgriff_klopfen_verzaehlt": {
-    "description": "Handgriff Klopfen (durch den Fels reden)",
-    "placeholders": {
-      "b": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_klopfen_verzaehlt": {"description": "Handgriff Klopfen (durch den Fels reden)", "placeholders": {"b": {"type": "String"}}},
   "handgriff_klopfen_tipp_lesen": "This one here.",
-  "@handgriff_klopfen_tipp_lesen": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_tipp_lesen": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_tipp_klopfen": "Here it is. Count from the top, then from the left.",
-  "@handgriff_klopfen_tipp_klopfen": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_tipp_klopfen": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_nochmal": "Listen again",
-  "@handgriff_klopfen_nochmal": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_nochmal": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_reihe_fertig": "Row done",
-  "@handgriff_klopfen_reihe_fertig": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_reihe_fertig": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_spalte_fertig": "Column done",
-  "@handgriff_klopfen_spalte_fertig": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_spalte_fertig": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_klopfen_stand": "{n} of {alle}",
-  "@handgriff_klopfen_stand": {
-    "description": "Handgriff Klopfen (durch den Fels reden)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_klopfen_stand": {"description": "Handgriff Klopfen (durch den Fels reden)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_klopfen_ansage": "From the other side: row {reihe}, column {spalte}.",
-  "@handgriff_klopfen_ansage": {
-    "description": "Handgriff Klopfen (durch den Fels reden)",
-    "placeholders": {
-      "reihe": {
-        "type": "int"
-      },
-      "spalte": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_klopfen_ansage": {"description": "Handgriff Klopfen (durch den Fels reden)", "placeholders": {"reihe": {"type": "int"}, "spalte": {"type": "int"}}},
   "handgriff_klopfen_fels": "The rock. Tap to knock.",
-  "@handgriff_klopfen_fels": {
-    "description": "Handgriff Klopfen (durch den Fels reden)"
-  },
+  "@handgriff_klopfen_fels": {"description": "Handgriff Klopfen (durch den Fels reden)"},
   "handgriff_fernrohr_hilfe": "Move the telescope across the scene and bring it into focus.",
-  "@handgriff_fernrohr_hilfe": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_hilfe": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_stand": "{n} of {alle}",
-  "@handgriff_fernrohr_stand": {
-    "description": "Handgriff Fernrohr",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_fernrohr_stand": {"description": "Handgriff Fernrohr", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_fernrohr_schaerfe": "Focus",
-  "@handgriff_fernrohr_schaerfe": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_schaerfe": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_links": "Further left.",
-  "@handgriff_fernrohr_links": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_links": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_rechts": "Further right.",
-  "@handgriff_fernrohr_rechts": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_rechts": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_hoch": "Further up.",
-  "@handgriff_fernrohr_hoch": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_hoch": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_runter": "Further down.",
-  "@handgriff_fernrohr_runter": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_runter": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_ferner": "There is something here, but further away. Focus on the distance.",
-  "@handgriff_fernrohr_ferner": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_ferner": {"description": "Handgriff Fernrohr"},
   "handgriff_fernrohr_naeher": "There is something here, but closer. Focus nearer.",
-  "@handgriff_fernrohr_naeher": {
-    "description": "Handgriff Fernrohr"
-  },
+  "@handgriff_fernrohr_naeher": {"description": "Handgriff Fernrohr"},
   "handgriff_stille_hilfe": "Do nothing. Press nothing. Just watch.",
-  "@handgriff_stille_hilfe": {
-    "description": "Handgriff Stillhalten"
-  },
+  "@handgriff_stille_hilfe": {"description": "Handgriff Stillhalten"},
   "handgriff_stille_schreck": "He makes himself small and takes a step back.",
-  "@handgriff_stille_schreck": {
-    "description": "Handgriff Stillhalten"
-  },
+  "@handgriff_stille_schreck": {"description": "Handgriff Stillhalten"},
   "handgriff_stille_schreck_bank": "He makes himself small and moves away again.",
-  "@handgriff_stille_schreck_bank": {
-    "description": "Handgriff Stillhalten auf der Bank"
-  },
+  "@handgriff_stille_schreck_bank": {"description": "Handgriff Stillhalten auf der Bank"},
   "handgriff_daneben_hilfe": "Where you look, there is nothing. Look past the children, then tap the right one.",
-  "@handgriff_daneben_hilfe": {
-    "description": "Handgriff Danebensehen"
-  },
+  "@handgriff_daneben_hilfe": {"description": "Handgriff Danebensehen"},
   "handgriff_daneben_tipp": "That’s the seat. Don’t look at it, look beside it.",
-  "@handgriff_daneben_tipp": {
-    "description": "Handgriff Danebensehen"
-  },
+  "@handgriff_daneben_tipp": {"description": "Handgriff Danebensehen"},
   "handgriff_daneben_falsch": "“That’s not me,” says someone, very politely.",
-  "@handgriff_daneben_falsch": {
-    "description": "Handgriff Danebensehen"
-  },
+  "@handgriff_daneben_falsch": {"description": "Handgriff Danebensehen"},
   "handgriff_kuh_hilfe": "Walk towards the sounds and grab whoever is there.",
-  "@handgriff_kuh_hilfe": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_hilfe": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_wer": "Whose sleeve is this? Listen, feel, then say the name.",
-  "@handgriff_kuh_wer": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_wer": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_horchen": "Listen",
-  "@handgriff_kuh_horchen": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_horchen": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_hand": "Hand",
-  "@handgriff_kuh_hand": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_hand": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_aermel": "Sleeve",
-  "@handgriff_kuh_aermel": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_aermel": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_stoss": "Cold, solid and very patient. That was a pillar or a wall.",
-  "@handgriff_kuh_stoss": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_stoss": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_huch": "Whoops!",
-  "@handgriff_kuh_huch": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_huch": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_falsch": "“Wrong!” calls somebody, already gone again.",
-  "@handgriff_kuh_falsch": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_falsch": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_tipp": "Quite close to you, somebody is holding their breath and has stopped moving.",
-  "@handgriff_kuh_tipp": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_tipp": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_tipp_tasten": "You listen and feel once more, taking your time.",
-  "@handgriff_kuh_tipp_tasten": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"
-  },
+  "@handgriff_kuh_tipp_tasten": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
   "handgriff_kuh_tipp_name": "It can’t be {name}.",
-  "@handgriff_kuh_tipp_name": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kuh_tipp_name": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_kuh_tipp_nur": "Only one name is left: {name}.",
-  "@handgriff_kuh_tipp_nur": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kuh_tipp_nur": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_kuh_ansage": "You hear: {ruf}. {wo, select, links{To your left.} rechts{To your right.} vorn{In front of you.} other{Behind you.}}",
-  "@handgriff_kuh_ansage": {
-    "description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)",
-    "placeholders": {
-      "ruf": {
-        "type": "String"
-      },
-      "wo": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kuh_ansage": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"ruf": {"type": "String"}, "wo": {"type": "String"}}},
   "handgriff_kerze_hilfe": "Take the match and draw it quickly across the box.",
-  "@handgriff_kerze_hilfe": {
-    "description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"
-  },
+  "@handgriff_kerze_hilfe": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
   "handgriff_kerze_holz": "Now over to a sparkler. Hold the flame to it until it catches.",
-  "@handgriff_kerze_holz": {
-    "description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"
-  },
+  "@handgriff_kerze_holz": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
   "handgriff_kerze_weiter": "Take a burning sparkler and hold it to the one next to it.",
-  "@handgriff_kerze_weiter": {
-    "description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"
-  },
+  "@handgriff_kerze_weiter": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
   "handgriff_kerze_weit": "Nobody next to them has a light yet. Start with the neighbours.",
-  "@handgriff_kerze_weit": {
-    "description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"
-  },
+  "@handgriff_kerze_weit": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
   "handgriff_kerze_wind": "A gust. Wait until it has passed.",
-  "@handgriff_kerze_wind": {
-    "description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"
-  },
+  "@handgriff_kerze_wind": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
   "handgriff_kerze_stand": "{n} of {alle}",
-  "@handgriff_kerze_stand": {
-    "description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_kerze_stand": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_takt_hilfe": "Knock on the table when the ring reaches the bell. Once every second.",
-  "@handgriff_takt_hilfe": {
-    "description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"
-  },
+  "@handgriff_takt_hilfe": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
   "handgriff_takt_frueh": "A little too early. Listen to the clock.",
-  "@handgriff_takt_frueh": {
-    "description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"
-  },
+  "@handgriff_takt_frueh": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
   "handgriff_takt_spaet": "A little too late. Listen to the clock.",
-  "@handgriff_takt_spaet": {
-    "description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"
-  },
+  "@handgriff_takt_spaet": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
   "handgriff_takt_tipp": "The next tick will take care of itself. After that it is your turn again.",
-  "@handgriff_takt_tipp": {
-    "description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"
-  },
+  "@handgriff_takt_tipp": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
   "handgriff_takt_stand": "{n} of {alle}",
-  "@handgriff_takt_stand": {
-    "description": "Handgriff Takt (klopfen, bis alle zusammen zählen)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_takt_stand": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_schleifen_hilfe": "Press the pedal a few times until the stone is turning.",
-  "@handgriff_schleifen_hilfe": {
-    "description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"
-  },
+  "@handgriff_schleifen_hilfe": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
   "handgriff_schleifen_schere": "Now press the scissors onto the stone and draw them across it lengthwise.",
-  "@handgriff_schleifen_schere": {
-    "description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"
-  },
+  "@handgriff_schleifen_schere": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
   "handgriff_schleifen_langsam": "The stone is getting tired. Press the pedal again.",
-  "@handgriff_schleifen_langsam": {
-    "description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"
-  },
+  "@handgriff_schleifen_langsam": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
   "handgriff_schleifen_tipp": "Wherever it flashes, they are still sharp.",
-  "@handgriff_schleifen_tipp": {
-    "description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"
-  },
+  "@handgriff_schleifen_tipp": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
   "handgriff_vermittlung_hilfe": "Tap a lamp that is blinking and listen in.",
-  "@handgriff_vermittlung_hilfe": {
-    "description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"
-  },
+  "@handgriff_vermittlung_hilfe": {"description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"},
   "handgriff_vermittlung_stecken": "Now take the cord and plug it into the right socket below.",
-  "@handgriff_vermittlung_stecken": {
-    "description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"
-  },
+  "@handgriff_vermittlung_stecken": {"description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"},
   "handgriff_vermittlung_kurbel": "Turn the crank, always clockwise.",
-  "@handgriff_vermittlung_kurbel": {
-    "description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"
-  },
+  "@handgriff_vermittlung_kurbel": {"description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"},
   "handgriff_regler_hilfe": "Push the fader on the far right up slowly.",
-  "@handgriff_regler_hilfe": {
-    "description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"
-  },
+  "@handgriff_regler_hilfe": {"description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"},
   "handgriff_regler_pfeift": "Too far! It’s whistling. Pull back a little.",
-  "@handgriff_regler_pfeift": {
-    "description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"
-  },
+  "@handgriff_regler_pfeift": {"description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"},
   "handgriff_regler_nochmal": "The needle wasn’t in the green. Once more, nice and calmly.",
-  "@handgriff_regler_nochmal": {
-    "description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"
-  },
+  "@handgriff_regler_nochmal": {"description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"},
   "handgriff_regler_tipp": "Up to the middle, then hold it steady. The needle should stay in the green.",
-  "@handgriff_regler_tipp": {
-    "description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"
-  },
+  "@handgriff_regler_tipp": {"description": "Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)"},
   "handgriff_waehlen_hilfe": "Finger in the hole, turn it to the stop, let go.",
-  "@handgriff_waehlen_hilfe": {
-    "description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"
-  },
+  "@handgriff_waehlen_hilfe": {"description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"},
   "handgriff_waehlen_anschlag": "Turn it right to the stop, or it doesn’t count.",
-  "@handgriff_waehlen_anschlag": {
-    "description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"
-  },
+  "@handgriff_waehlen_anschlag": {"description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"},
   "handgriff_waehlen_falsch": "Wrong number. Read the note once more.",
-  "@handgriff_waehlen_falsch": {
-    "description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"
-  },
+  "@handgriff_waehlen_falsch": {"description": "Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)"},
   "handgriff_einschenken_hilfe": "Hold the pot and pull down to tilt it. Fill each cup up to the line.",
-  "@handgriff_einschenken_hilfe": {
-    "description": "Handgriff Einschenken (Kanne über Tassen neigen)"
-  },
+  "@handgriff_einschenken_hilfe": {"description": "Handgriff Einschenken (Kanne über Tassen neigen)"},
   "handgriff_einschenken_daneben": "That missed. Good thing there’s a cloth lying there.",
-  "@handgriff_einschenken_daneben": {
-    "description": "Handgriff Einschenken (Kanne über Tassen neigen)"
-  },
+  "@handgriff_einschenken_daneben": {"description": "Handgriff Einschenken (Kanne über Tassen neigen)"},
   "handgriff_einschenken_voll": "Too full! Tap the cup and sip a little off.",
-  "@handgriff_einschenken_voll": {
-    "description": "Handgriff Einschenken (Kanne über Tassen neigen)"
-  },
+  "@handgriff_einschenken_voll": {"description": "Handgriff Einschenken (Kanne über Tassen neigen)"},
   "handgriff_einschenken_tipp": "Up to the bright line, and then let go in time.",
-  "@handgriff_einschenken_tipp": {
-    "description": "Handgriff Einschenken (Kanne über Tassen neigen)"
-  },
+  "@handgriff_einschenken_tipp": {"description": "Handgriff Einschenken (Kanne über Tassen neigen)"},
   "handgriff_zwinkern_hilfe": "Tap to blink. Just not while the red light is on.",
-  "@handgriff_zwinkern_hilfe": {
-    "description": "Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)"
-  },
+  "@handgriff_zwinkern_hilfe": {"description": "Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)"},
   "handgriff_zwinkern_schnitt": "Cut! The corpse blinked. Once more from the top.",
-  "@handgriff_zwinkern_schnitt": {
-    "description": "Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)"
-  },
+  "@handgriff_zwinkern_schnitt": {"description": "Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)"},
   "handgriff_zwinkern_tipp": "Blink at the very last moment, on the third little lamp.",
-  "@handgriff_zwinkern_tipp": {
-    "description": "Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)"
-  },
+  "@handgriff_zwinkern_tipp": {"description": "Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)"},
   "handgriff_wandschrift_hilfe": "Drag the lantern across the wall. Tap what you are looking for.",
-  "@handgriff_wandschrift_hilfe": {
-    "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"
-  },
+  "@handgriff_wandschrift_hilfe": {"description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"},
   "handgriff_wandschrift_staub": "There is dust on it. Wipe it off with your finger.",
-  "@handgriff_wandschrift_staub": {
-    "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"
-  },
+  "@handgriff_wandschrift_staub": {"description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"},
   "handgriff_wandschrift_falsch": "That isn’t it. Look closely.",
-  "@handgriff_wandschrift_falsch": {
-    "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"
-  },
+  "@handgriff_wandschrift_falsch": {"description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"},
   "handgriff_wandschrift_tipp": "Somewhere around here. Look closely.",
-  "@handgriff_wandschrift_tipp": {
-    "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"
-  },
+  "@handgriff_wandschrift_tipp": {"description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"},
   "handgriff_wandschrift_stand": "{n} of {alle}",
-  "@handgriff_wandschrift_stand": {
-    "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_wandschrift_stand": {"description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_zwerge_hilfe": "Tap the gnome the sign belongs to. Tap the sign for the next one.",
-  "@handgriff_zwerge_hilfe": {
-    "description": "Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)"
-  },
+  "@handgriff_zwerge_hilfe": {"description": "Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)"},
   "handgriff_zwerge_falsch": "That isn’t his. He smiles all the same.",
-  "@handgriff_zwerge_falsch": {
-    "description": "Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)"
-  },
+  "@handgriff_zwerge_falsch": {"description": "Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)"},
   "handgriff_trocknen_hilfe": "Drag the hat to turn it. The dark sides are still wet.",
-  "@handgriff_trocknen_hilfe": {
-    "description": "Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)"
-  },
+  "@handgriff_trocknen_hilfe": {"description": "Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)"},
   "handgriff_trocknen_brenzlig": "Something is scorching. Keep turning, quickly!",
-  "@handgriff_trocknen_brenzlig": {
-    "description": "Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)"
-  },
+  "@handgriff_trocknen_brenzlig": {"description": "Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)"},
   "handgriff_trocknen_tipp": "Wettest side to the fire. Don’t wait too long, and don’t spin it.",
-  "@handgriff_trocknen_tipp": {
-    "description": "Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)"
-  },
+  "@handgriff_trocknen_tipp": {"description": "Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)"},
   "handgriff_tragen_hilfe": "Drag left or right to tilt the board. The cake slides that way.",
-  "@handgriff_tragen_hilfe": {
-    "description": "Handgriff Tragen (zu zweit eine Torte tragen)"
-  },
+  "@handgriff_tragen_hilfe": {"description": "Handgriff Tragen (zu zweit eine Torte tragen)"},
   "handgriff_tragen_rutscht": "Stop! It’s slipping. Everybody stand still.",
-  "@handgriff_tragen_rutscht": {
-    "description": "Handgriff Tragen (zu zweit eine Torte tragen)"
-  },
+  "@handgriff_tragen_rutscht": {"description": "Handgriff Tragen (zu zweit eine Torte tragen)"},
   "handgriff_tragen_tipp": "You get some help for a moment. Small movements, and early.",
-  "@handgriff_tragen_tipp": {
-    "description": "Handgriff Tragen (zu zweit eine Torte tragen)"
-  },
+  "@handgriff_tragen_tipp": {"description": "Handgriff Tragen (zu zweit eine Torte tragen)"},
   "handgriff_kurve_hilfe": "Drag the paper up and the night runs backwards. Tap the place the note is talking about.",
-  "@handgriff_kurve_hilfe": {
-    "description": "Handgriff Kurve (Temperaturschreiber lesen)"
-  },
+  "@handgriff_kurve_hilfe": {"description": "Handgriff Kurve (Temperaturschreiber lesen)"},
   "handgriff_kurve_anders": "Something happened here, too. But not that.",
-  "@handgriff_kurve_anders": {
-    "description": "Handgriff Kurve (Temperaturschreiber lesen)"
-  },
+  "@handgriff_kurve_anders": {"description": "Handgriff Kurve (Temperaturschreiber lesen)"},
   "handgriff_sicherungen_hilfe": "Tap a switch and watch the needle. In the orange zone the fuse gets hot.",
-  "@handgriff_sicherungen_hilfe": {
-    "description": "Handgriff Sicherungen (am Sicherungskasten schalten)"
-  },
+  "@handgriff_sicherungen_hilfe": {"description": "Handgriff Sicherungen (am Sicherungskasten schalten)"},
   "handgriff_sicherungen_knall": "Bang. Screw in a new fuse.",
-  "@handgriff_sicherungen_knall": {
-    "description": "Handgriff Sicherungen (am Sicherungskasten schalten)"
-  },
+  "@handgriff_sicherungen_knall": {"description": "Handgriff Sicherungen (am Sicherungskasten schalten)"},
   "handgriff_sicherungen_drehen": "Drag in a circle around the fuse. First the old one out, then the new one in.",
-  "@handgriff_sicherungen_drehen": {
-    "description": "Handgriff Sicherungen (am Sicherungskasten schalten)"
-  },
+  "@handgriff_sicherungen_drehen": {"description": "Handgriff Sicherungen (am Sicherungskasten schalten)"},
   "handgriff_taschenuhr_hilfe": "Take hold of whatever comes first. Then pull, pry or turn in circles, always anticlockwise.",
-  "@handgriff_taschenuhr_hilfe": {
-    "description": "Handgriff Taschenuhr (eine Uhr öffnen)"
-  },
+  "@handgriff_taschenuhr_hilfe": {"description": "Handgriff Taschenuhr (eine Uhr öffnen)"},
   "handgriff_taschenuhr_zufrueh": "Not yet. Something else comes first.",
-  "@handgriff_taschenuhr_zufrueh": {
-    "description": "Handgriff Taschenuhr (eine Uhr öffnen)"
-  },
+  "@handgriff_taschenuhr_zufrueh": {"description": "Handgriff Taschenuhr (eine Uhr öffnen)"},
   "handgriff_taschenuhr_eile": "Slower. Click by click.",
-  "@handgriff_taschenuhr_eile": {
-    "description": "Handgriff Taschenuhr (eine Uhr öffnen)"
-  },
+  "@handgriff_taschenuhr_eile": {"description": "Handgriff Taschenuhr (eine Uhr öffnen)"},
   "handgriff_kochen_hilfe": "Take whatever goes in first and bring it to the pot. Tapping works too.",
-  "@handgriff_kochen_hilfe": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_hilfe": {"description": "Handgriff Kochen"},
   "handgriff_kochen_schneiden": "Draw the knife downwards, cut by cut.",
-  "@handgriff_kochen_schneiden": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_schneiden": {"description": "Handgriff Kochen"},
   "handgriff_kochen_ruehren": "Stir in circles. Not too fast.",
-  "@handgriff_kochen_ruehren": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_ruehren": {"description": "Handgriff Kochen"},
   "handgriff_kochen_kneten": "Push the dough away in long strokes, each time in a different direction.",
-  "@handgriff_kochen_kneten": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_kneten": {"description": "Handgriff Kochen"},
   "handgriff_kochen_formen": "Lay the flat loaves side by side on the hot plate.",
-  "@handgriff_kochen_formen": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_formen": {"description": "Handgriff Kochen"},
   "handgriff_kochen_spaeter": "That comes later.",
-  "@handgriff_kochen_spaeter": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_spaeter": {"description": "Handgriff Kochen"},
   "handgriff_kochen_erst": "Stir first.",
-  "@handgriff_kochen_erst": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_erst": {"description": "Handgriff Kochen"},
   "handgriff_kochen_erst_kneten": "Knead first.",
-  "@handgriff_kochen_erst_kneten": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_erst_kneten": {"description": "Handgriff Kochen"},
   "handgriff_kochen_eile": "Slower. It's splashing.",
-  "@handgriff_kochen_eile": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_eile": {"description": "Handgriff Kochen"},
   "handgriff_kochen_brennt": "Stir! It's sticking.",
-  "@handgriff_kochen_brennt": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_brennt": {"description": "Handgriff Kochen"},
   "handgriff_kochen_weint": "You can't see a thing. Wait until the tears have dried.",
-  "@handgriff_kochen_weint": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_weint": {"description": "Handgriff Kochen"},
   "handgriff_kochen_nachsehen": "No peeking.",
-  "@handgriff_kochen_nachsehen": {
-    "description": "Handgriff Kochen"
-  },
+  "@handgriff_kochen_nachsehen": {"description": "Handgriff Kochen"},
   "handgriff_kochen_naechstes": "Next: {was}.",
-  "@handgriff_kochen_naechstes": {
-    "description": "Handgriff Kochen, Tipp",
-    "placeholders": {
-      "was": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kochen_naechstes": {"description": "Handgriff Kochen, Tipp", "placeholders": {"was": {"type": "String"}}},
   "handgriff_maschine_hilfe": "Take hold of a part and move it the way it wants to go. Tapping works too.",
-  "@handgriff_maschine_hilfe": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_hilfe": {"description": "Handgriff Maschine"},
   "handgriff_maschine_spaeter": "Not yet. Something else comes first.",
-  "@handgriff_maschine_spaeter": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_spaeter": {"description": "Handgriff Maschine"},
   "handgriff_maschine_eile": "Slowly. This thing is older than you are.",
-  "@handgriff_maschine_eile": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_eile": {"description": "Handgriff Maschine"},
   "handgriff_maschine_laeuten": "One at a time.",
-  "@handgriff_maschine_laeuten": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_laeuten": {"description": "Handgriff Maschine"},
   "handgriff_maschine_lahm": "Put your back into it, and don't let go.",
-  "@handgriff_maschine_lahm": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_lahm": {"description": "Handgriff Maschine"},
   "handgriff_maschine_ungeduld": "Hands off. Now you have to wait.",
-  "@handgriff_maschine_ungeduld": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_ungeduld": {"description": "Handgriff Maschine"},
   "handgriff_maschine_zukurz": "Too soon. It is still hanging in mid-air.",
-  "@handgriff_maschine_zukurz": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_zukurz": {"description": "Handgriff Maschine"},
   "handgriff_maschine_zuweit": "Too late. It bumps and springs back.",
-  "@handgriff_maschine_zuweit": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_zuweit": {"description": "Handgriff Maschine"},
   "handgriff_chemie_hilfe": "Take something from the table and hold it where it is needed. Tapping works too.",
-  "@handgriff_chemie_hilfe": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_hilfe": {"description": "Handgriff Chemie"},
   "handgriff_chemie_spaeter": "Not yet. Something else comes first.",
-  "@handgriff_chemie_spaeter": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_spaeter": {"description": "Handgriff Chemie"},
   "handgriff_chemie_warm": "Warm enough. Put the glass back.",
-  "@handgriff_chemie_warm": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_warm": {"description": "Handgriff Chemie"},
   "handgriff_chemie_einer": "One. Away with the bottle before the second one falls.",
-  "@handgriff_chemie_einer": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_einer": {"description": "Handgriff Chemie"},
   "handgriff_chemie_nass": "Wet enough. Pull the paper out.",
-  "@handgriff_chemie_nass": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_nass": {"description": "Handgriff Chemie"},
   "handgriff_chemie_brodelt": "It is about to boil over. Hold it higher.",
-  "@handgriff_chemie_brodelt": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_brodelt": {"description": "Handgriff Chemie"},
   "handgriff_chemie_zuviel": "That was one too many. Start again.",
-  "@handgriff_chemie_zuviel": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_zuviel": {"description": "Handgriff Chemie"},
   "handgriff_chemie_eile": "Too fast. Count more slowly.",
-  "@handgriff_chemie_eile": {
-    "description": "Handgriff Chemie"
-  },
+  "@handgriff_chemie_eile": {"description": "Handgriff Chemie"},
   "handgriff_tasten_hilfe": "Put your thumb on the watch and move it slowly. Then set the clock in your head to match.",
-  "@handgriff_tasten_hilfe": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_hilfe": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_hastig": "Careful, the hands are uncovered! Feel slowly, don’t swipe.",
-  "@handgriff_tasten_hastig": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_hastig": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_falsch": "That isn’t it yet. Feel it once more.",
-  "@handgriff_tasten_falsch": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_falsch": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_falsch_kurz": "The long hand is right. Feel the short, thick one again.",
-  "@handgriff_tasten_falsch_kurz": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_falsch_kurz": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_falsch_lang": "The short hand is nearly right. Feel the long, thin one again.",
-  "@handgriff_tasten_falsch_lang": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_falsch_lang": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_tipp_oben": "Two dots side by side: that is where the twelve is.",
-  "@handgriff_tasten_tipp_oben": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_tipp_oben": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_tipp_lang": "The long, thin hand shows the minutes.",
-  "@handgriff_tasten_tipp_lang": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_tipp_lang": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_tipp_kurz": "The short, thick hand shows the hour. If it lies between two, the earlier one counts.",
-  "@handgriff_tasten_tipp_kurz": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_tipp_kurz": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_frueher": "Earlier",
-  "@handgriff_tasten_frueher": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_frueher": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_spaeter": "Later",
-  "@handgriff_tasten_spaeter": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_spaeter": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_tasten_pruefen": "That’s the time",
-  "@handgriff_tasten_pruefen": {
-    "description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"
-  },
+  "@handgriff_tasten_pruefen": {"description": "Handgriff Tasten (im Dunkeln eine Uhr fühlen)"},
   "handgriff_waage_hilfe": "Put a roll on the scales. Then slide the two weights until the beam is level.",
-  "@handgriff_waage_hilfe": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_hilfe": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_falsch": "That one is honest. Subtract whoever else is on the scales.",
-  "@handgriff_waage_falsch": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_falsch": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_urteil": "This one’s lying",
-  "@handgriff_waage_urteil": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_urteil": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_buch": "Book",
-  "@handgriff_waage_buch": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_buch": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_waage": "Scales",
-  "@handgriff_waage_waage": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_waage": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_tipp_rolle": "Put this roll on the scales.",
-  "@handgriff_waage_tipp_rolle": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_tipp_rolle": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_tipp_gewicht": "Now the beam is level. Tens at the top, ones at the bottom.",
-  "@handgriff_waage_tipp_gewicht": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_tipp_gewicht": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_waage_tipp_luegt": "With this roll the difference is bigger than with all the others.",
-  "@handgriff_waage_tipp_luegt": {
-    "description": "Handgriff Waage (Rollen wiegen)"
-  },
+  "@handgriff_waage_tipp_luegt": {"description": "Handgriff Waage (Rollen wiegen)"},
   "handgriff_bilder_hilfe": "Tap a picture to look at it closely. Then drag it to its place.",
-  "@handgriff_bilder_hilfe": {
-    "description": "Handgriff Bilderreihe (Bilder ordnen)"
-  },
+  "@handgriff_bilder_hilfe": {"description": "Handgriff Bilderreihe (Bilder ordnen)"},
   "handgriff_bilder_pruefen": "That’s how it was",
-  "@handgriff_bilder_pruefen": {
-    "description": "Handgriff Bilderreihe (Bilder ordnen)"
-  },
+  "@handgriff_bilder_pruefen": {"description": "Handgriff Bilderreihe (Bilder ordnen)"},
   "handgriff_bilder_falsch": "Not yet. Already in the right place: {zahl}.",
-  "@handgriff_bilder_falsch": {
-    "description": "Handgriff Bilderreihe (Bilder ordnen)",
-    "placeholders": {
-      "zahl": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_bilder_falsch": {"description": "Handgriff Bilderreihe (Bilder ordnen)", "placeholders": {"zahl": {"type": "int"}}},
   "handgriff_bilder_tipp": "This picture belongs in place {platz}.",
-  "@handgriff_bilder_tipp": {
-    "description": "Handgriff Bilderreihe (Bilder ordnen)",
-    "placeholders": {
-      "platz": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_bilder_tipp": {"description": "Handgriff Bilderreihe (Bilder ordnen)", "placeholders": {"platz": {"type": "int"}}},
   "handgriff_bilder_tipp_fertig": "Look through them once more. Everything is right.",
-  "@handgriff_bilder_tipp_fertig": {
-    "description": "Handgriff Bilderreihe (Bilder ordnen)"
-  },
+  "@handgriff_bilder_tipp_fertig": {"description": "Handgriff Bilderreihe (Bilder ordnen)"},
   "handgriff_faust_auftrag": "Pull on each thing once.",
   "handgriff_faust_hilfe": "Drag something from the cloth over to the hand, then give it a good pull.",
   "handgriff_faust_zieh": "Now hold on to the other end and pull.",
@@ -4076,6 +3380,84 @@
   "handgriff_faust_tipp_dies": "Now there is only one left.",
   "handgriff_faust_tipp_zieh": "Hold the loose end and pull it slowly away from the hand until it goes tight.",
   "handgriff_faust_tipp_halte": "When the other side leans back, pull harder. When it goes slack, ease off.",
+  "handgriff_dunkelgang_gehen": "Left, right. Always tap the foot whose turn it is.",
+  "handgriff_dunkelgang_klappe": "Push the flap up.",
+  "handgriff_dunkelgang_still": "Stand quite still.",
+  "handgriff_dunkelgang_fangen": "Catch yourself with your right foot.",
+  "handgriff_dunkelgang_drehen": "Turn until you can see something.",
+  "handgriff_dunkelgang_weiter": "Walk towards the light.",
+  "handgriff_dunkelgang_los": "Pull yourself free.",
+  "handgriff_dunkelgang_greifen": "Reach for something to hold on to.",
+  "handgriff_dunkelgang_bund": "Pull the keys off the hook.",
+  "handgriff_dunkelgang_lauf": "Run.",
+  "handgriff_dunkelgang_brot": "Hide the keys.",
+  "handgriff_dunkelgang_hand": "Hold on to the hand.",
+  "handgriff_dunkelgang_tipp": "You can’t do anything wrong here. Just go along with it.",
+  "handgriff_diktat_auftrag": "Pick the next sentence and dictate it.",
+  "handgriff_diktat_hilfe": "Pick the next sentence. Tap for each piece as soon as the pencil rests.",
+  "handgriff_diktat_sag": "Tap to go on speaking as soon as the pencil rests.",
+  "handgriff_diktat_pruefe": "One word is wrong. Tap it on the sheet.",
+  "handgriff_diktat_frueh": "Something is missing before that.",
+  "handgriff_diktat_schnell": "Slowly. I’m still writing.",
+  "handgriff_diktat_halb": "Full stop? Or is there more?",
+  "handgriff_diktat_stimmt": "That one is written correctly.",
+  "handgriff_diktat_offen": "There is still a wrong word in there.",
+  "handgriff_diktat_tipp_satz": "This sentence comes next.",
+  "handgriff_diktat_tipp_wort": "Nobody said that word.",
+  "handgriff_diktat_tipp_selbst": "You speak, and the pencil keeps up.",
+  "handgriff_dienst_auftrag": "Look at the watch. Which line belongs here?",
+  "handgriff_dienst_hilfe": "Find the line that fits the time, then do what it says.",
+  "handgriff_dienst_frueh": "At this hour it was the turn of something else.",
+  "handgriff_dienst_nie": "That stays where it is.",
+  "handgriff_dienst_klirrt": "It jingled. Wait a moment, then go more slowly.",
+  "handgriff_dienst_tragen": "Take hold of it and bring it across.",
+  "handgriff_dienst_leise": "Slowly, so that nothing jingles.",
+  "handgriff_dienst_reiben": "Rub until it shines.",
+  "handgriff_dienst_schuetteln": "Tap until it is plump again.",
+  "handgriff_dienst_klopfen": "Tap on the door.",
+  "handgriff_dienst_giessen": "Press and hold to pour.",
+  "handgriff_dienst_warten": "Press and hold, and keep still.",
+  "handgriff_dienst_lampen": "Bring the candle to the lamps.",
+  "handgriff_dienst_tipp_zeile": "It is the turn of this line now.",
+  "handgriff_dienst_tipp_tun": "The hands know what they are doing.",
+  "handgriff_souffleur_auftrag": "Whisper the line that goes with what is being acted.",
+  "handgriff_souffleur_hilfe": "Take a card and draw your whisper all the way to the ear on the stage.",
+  "handgriff_souffleur_falsch": "That line belongs somewhere else.",
+  "handgriff_souffleur_psst": "Shh. There is no line missing here.",
+  "handgriff_souffleur_tipp_karte": "This card fits. Hold on to it and draw the whisper up to the ear.",
+  "handgriff_souffleur_tipp_selbst": "Listen, this is how it sounds.",
+  "handgriff_souffleur_tipp_pause": "Nothing is missing just now. Simply stay quiet.",
+  "handgriff_comic_hilfe": "Have a look at the loose pictures. Which one comes first?",
+  "handgriff_comic_kleben": "Glue it in",
+  "handgriff_comic_frueh": "Not yet. Something else happened before that.",
+  "handgriff_comic_fuehren": "Follow the dot with your hand.",
+  "handgriff_comic_leise": "Pull very slowly, or it will squeak.",
+  "handgriff_comic_tippen": "Keep tapping until the picture is finished.",
+  "handgriff_comic_reiben": "Rub back and forth.",
+  "handgriff_comic_halten": "Press the picture and hold on.",
+  "handgriff_comic_quietscht": "It squeaks. Even more slowly.",
+  "handgriff_comic_tipp_wahl": "This picture comes next.",
+  "handgriff_comic_tipp_spiel": "Sit back. This picture plays itself.",
+  "handgriff_knuell_hilfe": "Take one of the paper balls and pull it open slowly.",
+  "handgriff_knuell_riss": "Rip. Luckily there is sticky tape. Pull more slowly.",
+  "handgriff_knuell_gegen": "That only pushes the creases together. Smooth from the middle to the edge.",
+  "handgriff_knuell_lies": "Which sentence is the true one? Tap it.",
+  "handgriff_knuell_ordne": "All the sentences are here. Drag them into an order you could say out loud.",
+  "handgriff_knuell_vorlesen": "Read aloud",
+  "handgriff_knuell_stockt": "It falters here. This sentence comes too early.",
+  "handgriff_knuell_tipp_ziehen": "Pull the paper from the middle outwards, and do it slowly.",
+  "handgriff_knuell_tipp_glaetten": "Smooth it with your hand from the middle to the edge until you can read everything.",
+  "handgriff_knuell_tipp_lesen": "The right sentence leaves nothing out and doesn’t blame anybody.",
+  "handgriff_knuell_tipp_ordnen": "One sentence is in the right place now. Try reading it out loud.",
+  "handgriff_blitz_hilfe": "In the dark you only see what the flash shows you. Tap as soon as the door opens.",
+  "handgriff_blitz_los": "Lights out",
+  "handgriff_blitz_laedt": "The flash is still charging.",
+  "handgriff_blitz_frueh": "Too early. {name} blinks. Wait until the door opens.",
+  "handgriff_blitz_leer": "Nothing but darkness, nicely exposed.",
+  "handgriff_blitz_nochmal": "{zahl, plural, =1{One picture is still missing. Back to the start, slower this time.} other{{zahl} pictures are still missing. Back to the start, slower this time.}}",
+  "handgriff_blitz_tipp_los": "It has to be dark first.",
+  "handgriff_blitz_tipp": "Watch for the strip of light. From now on a ring shows you when the door is about to open.",
+  "handgriff_blitz_tipp_selbst": "At the next door, somebody presses the button for you.",
   "handgriff_kette_hilfe": "Tap everybody once and they will tell you where they want to be. Drag them to move them.",
   "handgriff_kette_anpacken": "Grab hold",
   "handgriff_kette_dunkel": "Lights out",
@@ -4085,370 +3467,145 @@
   "handgriff_kette_tipp": "Number {platz} should be: {name}.",
   "handgriff_kette_tipp_fertig": "That’s right. Now all together.",
   "handgriff_kasse_auftrag": "Check every slot against the list.",
-  "@handgriff_kasse_auftrag": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_auftrag": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_hilfe": "Tap one of the piles and swipe the coins into their slots.",
-  "@handgriff_kasse_hilfe": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_hilfe": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_stand": "{nummer} of {von} counted",
-  "@handgriff_kasse_stand": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
-    "placeholders": {
-      "nummer": {
-        "type": "int"
-      },
-      "von": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_kasse_stand": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"nummer": {"type": "int"}, "von": {"type": "int"}}},
   "handgriff_kasse_vergleiche": "Does every slot match the number on the list? If not, tap the wrong slot.",
-  "@handgriff_kasse_vergleiche": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_vergleiche": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_stimmt": "All correct",
-  "@handgriff_kasse_stimmt": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_stimmt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_gut": "Correct to the cent.",
-  "@handgriff_kasse_gut": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_gut": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_zuwenig": "Something is missing here: {wert}.",
-  "@handgriff_kasse_zuwenig": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
-    "placeholders": {
-      "wert": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kasse_zuwenig": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"wert": {"type": "String"}}},
   "handgriff_kasse_zuviel": "There is one too many here: {wert}.",
-  "@handgriff_kasse_zuviel": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
-    "placeholders": {
-      "wert": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kasse_zuviel": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"wert": {"type": "String"}}},
   "handgriff_kasse_cent": "{menge} cents",
-  "@handgriff_kasse_cent": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
-    "placeholders": {
-      "menge": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kasse_cent": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"menge": {"type": "String"}}},
   "handgriff_kasse_falsch": "One of the slots doesn’t match the list. Better count again.",
-  "@handgriff_kasse_falsch": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_falsch": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_rinne_stimmt": "This slot is fine: {wert}. Count again.",
-  "@handgriff_kasse_rinne_stimmt": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
-    "placeholders": {
-      "wert": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_kasse_rinne_stimmt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"wert": {"type": "String"}}},
   "handgriff_kasse_gang": "Tap somebody and listen to their steps.",
-  "@handgriff_kasse_gang": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_gang": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_schuh": "Show the shoe",
-  "@handgriff_kasse_schuh": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_schuh": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_sauber": "There is no money stuck to this shoe.",
-  "@handgriff_kasse_sauber": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_sauber": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_klebt": "There it is! Pull hard.",
-  "@handgriff_kasse_klebt": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_klebt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_haufen": "This pile hasn’t been counted yet.",
-  "@handgriff_kasse_tipp_haufen": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_haufen": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_wische": "Drag your finger across the coins and they jump into their slots.",
-  "@handgriff_kasse_tipp_wische": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_wische": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_vergleiche": "Now every slot shows how many there are. Compare them with the list.",
-  "@handgriff_kasse_tipp_vergleiche": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_vergleiche": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_rinne": "Look at this slot. Tap it.",
-  "@handgriff_kasse_tipp_rinne": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_rinne": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_stimmt": "Here every slot matches the list.",
-  "@handgriff_kasse_tipp_stimmt": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_stimmt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_hoer": "Have everybody take a few steps first.",
-  "@handgriff_kasse_tipp_hoer": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_hoer": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_person": "This sound comes from the shoe. With the others it comes from somewhere else.",
-  "@handgriff_kasse_tipp_person": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_person": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_kasse_tipp_zieh": "Hold on to the coin and pull it far away.",
-  "@handgriff_kasse_tipp_zieh": {
-    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
-  },
+  "@handgriff_kasse_tipp_zieh": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_pantomime_auftrag": "Guess what somebody here is showing you without words.",
-  "@handgriff_pantomime_auftrag": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_auftrag": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_hilfe": "Watch closely, then hold up the card that fits. The badges on the table show a gesture once more.",
-  "@handgriff_pantomime_hilfe": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_hilfe": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_ruhe": "Quiet please",
-  "@handgriff_pantomime_ruhe": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_ruhe": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_stand": "{nummer} of {von}",
-  "@handgriff_pantomime_stand": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)",
-    "placeholders": {
-      "nummer": {
-        "type": "int"
-      },
-      "von": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_pantomime_stand": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)", "placeholders": {"nummer": {"type": "int"}, "von": {"type": "int"}}},
   "handgriff_pantomime_falsch": "A firm shake of the head. That isn’t it at all.",
-  "@handgriff_pantomime_falsch": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_falsch": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_knapp": "A flat hand wobbles. Part of it is right, just not all of it.",
-  "@handgriff_pantomime_knapp": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_knapp": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_tipp_geste": "Pay special attention to this gesture.",
-  "@handgriff_pantomime_tipp_geste": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_tipp_geste": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_tipp_weniger": "These cards fit least of all. Put them aside.",
-  "@handgriff_pantomime_tipp_weniger": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_tipp_weniger": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_tipp_karte": "Hold up this card.",
-  "@handgriff_pantomime_tipp_karte": {
-    "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
-  },
+  "@handgriff_pantomime_tipp_karte": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_toene_hilfe": "Tap a sound to hear it. Then drag it to its place.",
-  "@handgriff_toene_hilfe": {
-    "description": "Handgriff Hörfolge (Geräusche ordnen)"
-  },
+  "@handgriff_toene_hilfe": {"description": "Handgriff Hörfolge (Geräusche ordnen)"},
   "handgriff_toene_vorspiel": "Listen closely. In a moment it will all be jumbled up.",
-  "@handgriff_toene_vorspiel": {
-    "description": "Handgriff Hörfolge (Geräusche ordnen)"
-  },
+  "@handgriff_toene_vorspiel": {"description": "Handgriff Hörfolge (Geräusche ordnen)"},
   "handgriff_toene_abspielen": "Play it",
-  "@handgriff_toene_abspielen": {
-    "description": "Handgriff Hörfolge (Geräusche ordnen)"
-  },
+  "@handgriff_toene_abspielen": {"description": "Handgriff Hörfolge (Geräusche ordnen)"},
   "handgriff_toene_falsch": "{zahl, plural, =0{Even the first sound is wrong.} =1{The first sound is right. After that it stumbles.} other{The first {zahl} are right. After that it stumbles.}}",
-  "@handgriff_toene_falsch": {
-    "description": "Handgriff Hörfolge (Geräusche ordnen)",
-    "placeholders": {
-      "zahl": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_toene_falsch": {"description": "Handgriff Hörfolge (Geräusche ordnen)", "placeholders": {"zahl": {"type": "int"}}},
   "handgriff_toene_tipp": "This sound comes in place {platz}.",
-  "@handgriff_toene_tipp": {
-    "description": "Handgriff Hörfolge (Geräusche ordnen)",
-    "placeholders": {
-      "platz": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_toene_tipp": {"description": "Handgriff Hörfolge (Geräusche ordnen)", "placeholders": {"platz": {"type": "int"}}},
   "handgriff_toene_tipp_fertig": "Everything is right. Play it.",
-  "@handgriff_toene_tipp_fertig": {
-    "description": "Handgriff Hörfolge (Geräusche ordnen)"
-  },
+  "@handgriff_toene_tipp_fertig": {"description": "Handgriff Hörfolge (Geräusche ordnen)"},
   "handgriff_streifen_hilfe": "Slide the strips under one another. When two edges fit, you’ll hear it.",
-  "@handgriff_streifen_hilfe": {
-    "description": "Handgriff Streifen (Papier zusammenfügen)"
-  },
+  "@handgriff_streifen_hilfe": {"description": "Handgriff Streifen (Papier zusammenfügen)"},
   "handgriff_streifen_hilfe_spiegel": "Tap a strip to turn it over. Then put together what belongs together.",
-  "@handgriff_streifen_hilfe_spiegel": {
-    "description": "Handgriff Streifen (Papier zusammenfügen)"
-  },
+  "@handgriff_streifen_hilfe_spiegel": {"description": "Handgriff Streifen (Papier zusammenfügen)"},
   "handgriff_streifen_falsch": "Read the end of one out loud, and then the beginning of the other.",
-  "@handgriff_streifen_falsch": {
-    "description": "Handgriff Streifen (Papier zusammenfügen)"
-  },
+  "@handgriff_streifen_falsch": {"description": "Handgriff Streifen (Papier zusammenfügen)"},
   "handgriff_streifen_bricht": "Slower. This paper can’t stand being hurried.",
-  "@handgriff_streifen_bricht": {
-    "description": "Handgriff Streifen (Papier zusammenfügen)"
-  },
+  "@handgriff_streifen_bricht": {"description": "Handgriff Streifen (Papier zusammenfügen)"},
   "handgriff_streifen_tipp": "These two belong together.",
-  "@handgriff_streifen_tipp": {
-    "description": "Handgriff Streifen (Papier zusammenfügen)"
-  },
+  "@handgriff_streifen_tipp": {"description": "Handgriff Streifen (Papier zusammenfügen)"},
   "handgriff_streifen_tipp_drehen": "Now everything is the right way round.",
-  "@handgriff_streifen_tipp_drehen": {
-    "description": "Handgriff Streifen (Papier zusammenfügen)"
-  },
+  "@handgriff_streifen_tipp_drehen": {"description": "Handgriff Streifen (Papier zusammenfügen)"},
   "handgriff_handwerk_hilfe": "Take a piece and put it where it belongs. Tapping works too.",
-  "@handgriff_handwerk_hilfe": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_handwerk_hilfe": {"description": "Handgriff Maschine"},
   "handgriff_maschine_los": "Stay on it. Don’t let go until it’s enough.",
-  "@handgriff_maschine_los": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_los": {"description": "Handgriff Maschine"},
   "handgriff_maschine_fremd": "That isn’t part of it.",
-  "@handgriff_maschine_fremd": {
-    "description": "Handgriff Maschine"
-  },
+  "@handgriff_maschine_fremd": {"description": "Handgriff Maschine"},
   "handgriff_schere_hilfe": "Pick up the scissors, set them down at the start and guide them slowly along the line.",
-  "@handgriff_schere_hilfe": {
-    "description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"
-  },
+  "@handgriff_schere_hilfe": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
   "handgriff_schere_schnell": "Slowly. Nothing is supposed to tear.",
-  "@handgriff_schere_schnell": {
-    "description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"
-  },
+  "@handgriff_schere_schnell": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
   "handgriff_schere_daneben": "Stay on the edge. All we are doing is opening.",
-  "@handgriff_schere_daneben": {
-    "description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"
-  },
+  "@handgriff_schere_daneben": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
   "handgriff_schere_tipp": "Just a little at a time, then a little more.",
-  "@handgriff_schere_tipp": {
-    "description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"
-  },
+  "@handgriff_schere_tipp": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
   "handgriff_birne_hilfe": "Take hold of a bulb and turn it anticlockwise.",
-  "@handgriff_birne_hilfe": {
-    "description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"
-  },
+  "@handgriff_birne_hilfe": {"description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"},
   "handgriff_birne_tipp": "Anticlockwise. Tapping works too, a few times in a row.",
-  "@handgriff_birne_tipp": {
-    "description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"
-  },
+  "@handgriff_birne_tipp": {"description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"},
   "handgriff_birne_falsch": "The other way round. You are only screwing it in tighter.",
-  "@handgriff_birne_falsch": {
-    "description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"
-  },
+  "@handgriff_birne_falsch": {"description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"},
   "handgriff_schraffur_hilfe": "Rub the pencil across the sheet. The grooves stay white.",
-  "@handgriff_schraffur_hilfe": {
-    "description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"
-  },
+  "@handgriff_schraffur_hilfe": {"description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"},
   "handgriff_schraffur_tipp": "This line is showing already. Keep rubbing.",
-  "@handgriff_schraffur_tipp": {
-    "description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"
-  },
+  "@handgriff_schraffur_tipp": {"description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"},
   "handgriff_rohrpost_hilfe": "Set all the points first. Then pull the lever once for each canister.",
-  "@handgriff_rohrpost_hilfe": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_hilfe": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_hebel": "Pull the lever",
-  "@handgriff_rohrpost_hebel": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_hebel": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_stand": "{n} of {alle}",
-  "@handgriff_rohrpost_stand": {
-    "description": "Handgriff Rohrpost",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "alle": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_rohrpost_stand": {"description": "Handgriff Rohrpost", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
   "handgriff_rohrpost_klemmt": "That one has rusted solid. It always sends things the same way.",
-  "@handgriff_rohrpost_klemmt": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_klemmt": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_druck": "You can’t move the points under pressure. All the canisters have to go through or come back first.",
-  "@handgriff_rohrpost_druck": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_druck": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_falsch": "{ort}: “That isn’t for us!” Everything comes back.",
-  "@handgriff_rohrpost_falsch": {
-    "description": "Handgriff Rohrpost",
-    "placeholders": {
-      "ort": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_rohrpost_falsch": {"description": "Handgriff Rohrpost", "placeholders": {"ort": {"type": "String"}}},
   "handgriff_rohrpost_stumm": "No clack. That canister hasn’t arrived anywhere. Everything comes back.",
-  "@handgriff_rohrpost_stumm": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_stumm": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_tipp": "These points need to start the other way round.",
-  "@handgriff_rohrpost_tipp": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_tipp": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_stimmt": "All the points are set correctly. Pull the lever.",
-  "@handgriff_rohrpost_stimmt": {
-    "description": "Handgriff Rohrpost"
-  },
+  "@handgriff_rohrpost_stimmt": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_ansage": "Points {nr} are set to the {seite, select, links{left} other{right}}.",
-  "@handgriff_rohrpost_ansage": {
-    "description": "Handgriff Rohrpost",
-    "placeholders": {
-      "nr": {
-        "type": "int"
-      },
-      "seite": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_rohrpost_ansage": {"description": "Handgriff Rohrpost", "placeholders": {"nr": {"type": "int"}, "seite": {"type": "String"}}},
   "handgriff_beet_hilfe": "Drag each plant to a spot. Or tap the plant first, then the spot.",
-  "@handgriff_beet_hilfe": {
-    "description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)"
-  },
+  "@handgriff_beet_hilfe": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)"},
   "handgriff_beet_platz": "{name}, spot {nummer}",
-  "@handgriff_beet_platz": {
-    "description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "nummer": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_beet_platz": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)", "placeholders": {"name": {"type": "String"}, "nummer": {"type": "int"}}},
   "handgriff_beet_stelle": "Spot {nummer} in the bed",
-  "@handgriff_beet_stelle": {
-    "description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)",
-    "placeholders": {
-      "nummer": {
-        "type": "int"
-      }
-    }
-  },
+  "@handgriff_beet_stelle": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)", "placeholders": {"nummer": {"type": "int"}}},
   "handgriff_beet_tipp": "{name}: that’s the right spot.",
-  "@handgriff_beet_tipp": {
-    "description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_beet_tipp": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_tisch_hilfe": "Drag everyone to a chair. Or tap the person first, then the chair.",
   "@handgriff_tisch_hilfe": {
     "description": "Sitzordnung: wie man Leute setzt"
@@ -4566,103 +3723,45 @@
   "party_solo_nach_pech": "What happens next?",
   "party_solo_dank": "Thank you for investigating and shuddering along.",
   "handgriff_blinken_hilfe": "Press and hold anywhere to light every lamp. Short for a dot, longer for a dash.",
-  "@handgriff_blinken_hilfe": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_hilfe": {"description": "Handgriff Blinken"},
   "handgriff_blinken_hilfe_sehen": "There is a light flashing over there. You write down every flash.",
-  "@handgriff_blinken_hilfe_sehen": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_hilfe_sehen": {"description": "Handgriff Blinken"},
   "handgriff_blinken_hilfe_lesen": "Which letter is that? Tap it.",
-  "@handgriff_blinken_hilfe_lesen": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_hilfe_lesen": {"description": "Handgriff Blinken"},
   "handgriff_blinken_kurz": "Short",
-  "@handgriff_blinken_kurz": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_kurz": {"description": "Handgriff Blinken"},
   "handgriff_blinken_lang": "Long",
-  "@handgriff_blinken_lang": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_lang": {"description": "Handgriff Blinken"},
   "handgriff_blinken_nochmal": "Watch again",
-  "@handgriff_blinken_nochmal": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_nochmal": {"description": "Handgriff Blinken"},
   "handgriff_blinken_zulang": "That was too long. Every lamp goes out, and the {b} starts again.",
-  "@handgriff_blinken_zulang": {
-    "description": "Handgriff Blinken",
-    "placeholders": {
-      "b": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_blinken_zulang": {"description": "Handgriff Blinken", "placeholders": {"b": {"type": "String"}}},
   "handgriff_blinken_zukurz": "That was too short. Hold the light for longer. The {b} starts again.",
-  "@handgriff_blinken_zukurz": {
-    "description": "Handgriff Blinken",
-    "placeholders": {
-      "b": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_blinken_zukurz": {"description": "Handgriff Blinken", "placeholders": {"b": {"type": "String"}}},
   "handgriff_blinken_falsch": "That one only looks similar. Compare it dot by dot.",
-  "@handgriff_blinken_falsch": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_falsch": {"description": "Handgriff Blinken"},
   "handgriff_blinken_tipp_kurz": "Everybody counts to one. Short.",
-  "@handgriff_blinken_tipp_kurz": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_tipp_kurz": {"description": "Handgriff Blinken"},
   "handgriff_blinken_tipp_lang": "Everybody counts to three. Long.",
-  "@handgriff_blinken_tipp_lang": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_tipp_lang": {"description": "Handgriff Blinken"},
   "handgriff_blinken_ansage": "The quay at night. Hold to light every lamp.",
-  "@handgriff_blinken_ansage": {
-    "description": "Handgriff Blinken"
-  },
+  "@handgriff_blinken_ansage": {"description": "Handgriff Blinken"},
   "handgriff_knoten_hilfe": "Pull the glowing end along the dots.",
-  "@handgriff_knoten_hilfe": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_hilfe": {"description": "Handgriff Knoten"},
   "handgriff_knoten_hilfe_kreuzung": "Tap a crossing to switch the thin rope from over to under. Then pull tight.",
-  "@handgriff_knoten_hilfe_kreuzung": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_hilfe_kreuzung": {"description": "Handgriff Knoten"},
   "handgriff_knoten_hilfe_ziehen": "Pull whenever the long rope hangs slack.",
-  "@handgriff_knoten_hilfe_ziehen": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_hilfe_ziehen": {"description": "Handgriff Knoten"},
   "handgriff_knoten_ziehen": "Pull tight",
-  "@handgriff_knoten_ziehen": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_ziehen": {"description": "Handgriff Knoten"},
   "handgriff_knoten_warte": "The sea is pulling now. Wait until the rope hangs slack.",
-  "@handgriff_knoten_warte": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_warte": {"description": "Handgriff Knoten"},
   "handgriff_knoten_tipp": "This crossing was the wrong way round. Now it is right.",
-  "@handgriff_knoten_tipp": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_tipp": {"description": "Handgriff Knoten"},
   "handgriff_knoten_stimmt": "The knot is right. Pull tight when the rope hangs slack.",
-  "@handgriff_knoten_stimmt": {
-    "description": "Handgriff Knoten"
-  },
+  "@handgriff_knoten_stimmt": {"description": "Handgriff Knoten"},
   "handgriff_knoten_ansage": "Crossing {nr}: the thin rope lies {lage, select, unten{under} other{over}}.",
-  "@handgriff_knoten_ansage": {
-    "description": "Handgriff Knoten",
-    "placeholders": {
-      "nr": {
-        "type": "int"
-      },
-      "lage": {
-        "type": "String"
-      }
-    }
-  },
+  "@handgriff_knoten_ansage": {"description": "Handgriff Knoten", "placeholders": {"nr": {"type": "int"}, "lage": {"type": "String"}}},
   "buero_titel": "Your office",
   "buero_unter": "Furnish the agency just as you like it. Every case you solve brings stars for furniture, keepsakes and visitors.",
   "buero_marke": "Home",
@@ -4683,6 +3782,31 @@
   "buero_auflegen": "Play some music",
   "buero_hinausgehen": "Go out",
   "buero_spielen": "Play a note",
+  "nebenbei_schuetteln": "Shake",
+  "nebenbei_rascheln": "Rustle",
+  "nebenbei_riechen": "Smell it",
+  "nebenbei_klopfen": "Knock on it",
+  "nebenbei_hupen": "Honk",
+  "nebenbei_aufdrehen": "Turn it on",
+  "nebenbei_planschen": "Dip a hand in",
+  "nebenbei_springen": "Jump in",
+  "nebenbei_spuelen": "Flush",
+  "nebenbei_spielen": "Play",
+  "nebenbei_klingeln": "Ring",
+  "nebenbei_stoebern": "Rummage",
+  "nebenbei_naschen": "Have a nibble",
+  "nebenbei_abstauben": "Dust it off",
+  "nebenbei_lauschen": "Listen",
+  "nebenbei_umlegen": "Flip it",
+  "nebenbei_ausprobieren": "Try it out",
+  "nebenbei_zug": "Make a move",
+  "nebenbei_drehen": "Give it a turn",
+  "nebenbei_sprechen": "Speak into it",
+  "nebenbei_druecken": "Press",
+  "nebenbei_spiegeln": "Look in the mirror",
+  "nebenbei_anstossen": "Give it a nudge",
+  "nebenbei_aufschuetteln": "Plump it up",
+  "nebenbei_schneeball": "Throw a snowball",
   "buero_zeichnen": "Draw",
   "buero_hindurchsehen": "Look through",
   "buero_zu_tagesfall": "Case of the day",
@@ -5372,7 +4496,7 @@
   "alibi_meine_karte": "My card",
   "alibi_karte_weg": "Put the card away",
   "alibi_deine_karte": "Your card",
-  "alibi_deine_karte_text": "Hold your device so that nobody can read along.",
+  "alibi_deine_karte_text": "Hold the device so that nobody can read along.",
   "alibi_du_gemerkt": "Got it",
   "alibi_du_zeichnest": "You are drawing",
   "alibi_strich_ab": "Hand in the line",
@@ -5804,115 +4928,6 @@
   "abzeichen_haeferl_text": "Find out who sets out two cups every night.",
   "abzeichen_nachtzulage": "Night Bonus",
   "abzeichen_nachtzulage_text": "Find twenty-five transmitters on loose nights.",
-  "wette_titel": "Puzzle Race",
-  "wette_text": "Two to eight people, everyone on their own phone. You all get the same task from the Puzzle Cabinet, and the clock is running.",
-  "wette_unter": "Two to eight people, the same task, who is faster?",
-  "wette_hin": "To the cabinet",
-  "wette_1": "Whoever is behind opens one of three drawers. The others may make a wish.",
-  "wette_2": "Then everyone solves the same task. Once somebody has it, time starts running out for the rest.",
-  "wette_3": "If you are done, you play a prank on the others. Or two.",
-  "wette_streiche": "Pranks",
-  "wette_mit": "Allowed",
-  "wette_ohne": "Not today",
-  "wette_los": "Unlock the cabinet",
-  "wette_du": "You choose",
-  "wette_du_text": "Which drawer will it be? The faces show what the others are hoping for.",
-  "wette_wunsch": "Tap the drawer you are hoping for. {name} decides.",
-  "wette_gleich": "About to start. Everyone gets the same task.",
-  "wette_hat": "{name} has it!",
-  "wette_passt": "{name} gives up.",
-  "wette_noch": "{zeit} left",
-  "wette_geschafft": "Solved in {zeit}",
-  "wette_vorbei": "Not this time",
-  "wette_vorbei_text": "The task goes back into its drawer, feeling a little guilty.",
-  "wette_knobelt": "still at it",
-  "wette_schick": "Play a prank on them",
-  "wette_uebrig": "{n, plural, =0{That was it for pranks.} =1{One left.} other{You have {n}.}}",
-  "wette_streich_tier": "Animal",
-  "wette_streich_licht": "Lights out",
-  "wette_streich_fleck": "Coffee",
-  "wette_streich_flieger": "Planes",
-  "wette_streich_tier_satz": "{name} left the door open.",
-  "wette_streich_licht_satz": "{name} switches off the light.",
-  "wette_streich_fleck_satz": "{name} brought coffee. Oops.",
-  "wette_streich_flieger_satz": "{name} is folding paper planes.",
-  "wette_regel": "Three points without help, two if solved, one with help. The fastest get two extra, second place gets one.",
-  "wette_ehre_hand": "The fastest hands",
-  "wette_ehre_sauber": "The cleanest work",
-  "wette_ruht_text": "Alone you always win. As soon as two of you are back, you carry on.",
-  "wette_ruf_gleich": "Almost got it!",
-  "wette_ruf_hae": "What is this supposed to be?",
-  "wette_ruf_gemein": "That was mean!",
-  "wette_ruf_stark": "Well done!",
-  "wette_ruf_leicht": "Far too easy!",
-  "wette_ruf_nochmal": "I will get you back for that!",
-  "wette_kurz": "Everyone on their own phone. You all get the same task, and the clock is running.",
-  "bunt_titel": "Variety Night",
-  "bunt_marke": "A whole evening for your group",
-  "bunt_text": "Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.",
-  "bunt_unter": "All the party games in one programme, with one score for everything",
-  "bunt_hin": "To the stage",
-  "bunt_1": "Big and small acts take turns. Guessing, drawing, bluffing, puzzling, it is all in there.",
-  "bunt_2": "Every big act is worth five, three or two points. Everyone who took part always gets one.",
-  "bunt_3": "The final act counts double. Nothing is decided until then.",
-  "bunt_laenge": "How long?",
-  "bunt_nummern": "{n} acts",
-  "bunt_los": "Raise the curtain",
-  "bunt_nummer": "Act {n} of {von}",
-  "bunt_programm": "The programme",
-  "bunt_doppelt": "counts double",
-  "bunt_vonuns": "Which of us?",
-  "bunt_vonuns_text": "Tap a person. Two points if most of you agree.",
-  "bunt_vonuns_einig": "No doubt: {wer}",
-  "bunt_vonuns_uneinig": "No two of you agree",
-  "bunt_vonuns_urkunde": "One point for {wer}, two for everyone who thought so.",
-  "bunt_vonuns_niemand": "Everybody means somebody else. No points for that, but plenty to talk about.",
-  "bunt_glas": "The full jar",
-  "bunt_glas_schau": "Look closely",
-  "bunt_glas_schau_text": "Philomena is about to carry the jar off again.",
-  "bunt_glas_frage": "How many {was} were in the jar?",
-  "bunt_glas_gib": "That many",
-  "bunt_glas_loesung": "There were {n} {was}",
-  "bunt_glas_loesung_text": "Three points for the best guess, two and one for the next. An exact hit earns one extra.",
-  "bunt_glas_knoepfe": "buttons",
-  "bunt_glas_murmeln": "marbles",
-  "bunt_glas_muttern": "nuts",
-  "bunt_glas_bonbons": "sweets",
-  "bunt_zwoelf": "Twelve sharp",
-  "bunt_zwoelf_text": "The hand goes round once. On the way the light goes out. Tap when it is back at the top.",
-  "bunt_zwoelf_los": "Let it run",
-  "bunt_zwoelf_jetzt": "Now!",
-  "bunt_zwoelf_loesung": "This close to twelve",
-  "bunt_zwoelf_frueh": "{zeit} s early",
-  "bunt_zwoelf_spaet": "{zeit} s late",
-  "bunt_zwoelf_genau": "Right on time",
-  "bunt_tat": "Caught in the act",
-  "bunt_tat_text": "Tap every window with the burglar in it. He looks out five times. Everyone else lives there.",
-  "bunt_tat_los": "I am watching",
-  "bunt_tat_noch": "{n, plural, =1{Once more} other{{n} more times}}",
-  "bunt_tat_strafe": "They live here! +1 s",
-  "bunt_tat_loesung": "The fastest fingers",
-  "bunt_sekunden": "{zeit} s",
-  "bunt_naechste_text": "Three points for the best, then two and one.",
-  "bunt_abgegeben": "Handed in",
-  "bunt_ruht_text": "On your own it is only a rehearsal. As soon as there are two of you again, the curtain goes up.",
-  "bunt_ehre_zugnummer": "Star turn of the evening",
-  "bunt_ehre_klein": "Great in the small acts",
-  "bunt_ehre_munde": "The talk of the town",
-  "bunt_ehre_treu": "The most loyal audience",
-  "bunt_zugabe": "Encore",
-  "bunt_ruf_applaus": "Applause!",
-  "bunt_ruf_bravo": "Bravo!",
-  "bunt_ruf_buh": "Boo!",
-  "bunt_ruf_glueck": "Pure luck!",
-  "bunt_ruf_spannend": "This is exciting!",
-  "bunt_plakat_stand": "{n, plural, =1{One evening played} other{{n} evenings played}}",
-  "bunt_plakat_zeile": "Round up your people. Everyone takes their own phone, Philomena Samt announces the rest.",
-  "bunt_tat_fenster": "Window {n}",
-  "bunt_tat_dieb": "the burglar",
-  "bunt_tat_katze": "the cat",
-  "bunt_tat_oma": "the grandmother",
-  "bunt_tat_geist": "the ghost",
   "jagd_titel": "The Fox Hunt",
   "jagd_unter": "One flees with the transmitter, the others take bearings",
   "jagd_vorwort": "The fox sends his message piece by piece, from corner to corner. After every piece everyone moves at once: he goes two corners at most, and so does every van. Get in his way and you have him. Once he has said it all, he has escaped.",
@@ -6112,6 +5127,150 @@
   "abzeichen_fuchsbau_text": "Look for all ten foxes of the fox hunt.",
   "abzeichen_reineke": "Reynard",
   "abzeichen_reineke_text": "Get away five times as the fox in the fox hunt.",
+  "wette_titel": "Puzzle Race",
+  "wette_text": "Two to eight people, everyone on their own phone. You all get the same task from the Puzzle Cabinet, and the clock is running.",
+  "wette_unter": "Two to eight people, the same task, who is faster?",
+  "wette_hin": "To the cabinet",
+  "wette_1": "Whoever is behind opens one of three drawers. The others may make a wish.",
+  "wette_2": "Then everyone solves the same task. Once somebody has it, time starts running out for the rest.",
+  "wette_3": "If you are done, you play a prank on the others. Or two.",
+  "wette_streiche": "Pranks",
+  "wette_mit": "Allowed",
+  "wette_ohne": "Not today",
+  "wette_los": "Unlock the cabinet",
+  "wette_du": "You choose",
+  "wette_du_text": "Which drawer will it be? The faces show what the others are hoping for.",
+  "wette_wunsch": "Tap the drawer you are hoping for. {name} decides.",
+  "wette_gleich": "About to start. Everyone gets the same task.",
+  "wette_hat": "{name} has it!",
+  "wette_passt": "{name} gives up.",
+  "wette_noch": "{zeit} left",
+  "wette_geschafft": "Solved in {zeit}",
+  "wette_vorbei": "Not this time",
+  "wette_vorbei_text": "The task goes back into its drawer, feeling a little guilty.",
+  "wette_knobelt": "still at it",
+  "wette_schick": "Play a prank on them",
+  "wette_uebrig": "{n, plural, =0{That was it for pranks.} =1{One left.} other{You have {n}.}}",
+  "wette_streich_tier": "Animal",
+  "wette_streich_licht": "Lights out",
+  "wette_streich_fleck": "Coffee",
+  "wette_streich_flieger": "Planes",
+  "wette_streich_tier_satz": "{name} left the door open.",
+  "wette_streich_licht_satz": "{name} switches off the light.",
+  "wette_streich_fleck_satz": "{name} brought coffee. Oops.",
+  "wette_streich_flieger_satz": "{name} is folding paper planes.",
+  "wette_regel": "Three points without help, two if solved, one with help. The fastest get two extra, second place gets one.",
+  "wette_ehre_hand": "The fastest hands",
+  "wette_ehre_sauber": "The cleanest work",
+  "wette_ruht_text": "Alone you always win. As soon as two of you are back, you carry on.",
+  "wette_ruf_gleich": "Almost got it!",
+  "wette_ruf_hae": "What is this supposed to be?",
+  "wette_ruf_gemein": "That was mean!",
+  "wette_ruf_stark": "Well done!",
+  "wette_ruf_leicht": "Far too easy!",
+  "wette_ruf_nochmal": "I will get you back for that!",
+  "wette_kurz": "Everyone on their own phone. You all get the same task, and the clock is running.",
+  "bunt_titel": "Variety Night",
+  "bunt_marke": "A whole evening for your group",
+  "bunt_text": "Two to eight people, on their own phones or all on one. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.",
+  "bunt_unter": "All the party games in one programme, with one score for everything",
+  "bunt_hin": "To the stage",
+  "bunt_1": "Big and small acts take turns. Guessing, drawing, bluffing, puzzling, it is all in there.",
+  "bunt_2": "Every big act is worth five, three or two points. Everyone who took part always gets one.",
+  "bunt_3": "The final act counts double. Nothing is decided until then.",
+  "bunt_laenge": "How long?",
+  "bunt_nummern": "{n} acts",
+  "bunt_los": "Raise the curtain",
+  "bunt_nummer": "Act {n} of {von}",
+  "bunt_programm": "The programme",
+  "bunt_doppelt": "counts double",
+  "bunt_vonuns": "Which of us?",
+  "bunt_vonuns_text": "Tap a person. Two points if most of you agree.",
+  "bunt_vonuns_einig": "No doubt: {wer}",
+  "bunt_vonuns_uneinig": "No two of you agree",
+  "bunt_vonuns_urkunde": "One point for {wer}, two for everyone who thought so.",
+  "bunt_vonuns_niemand": "Everybody means somebody else. No points for that, but plenty to talk about.",
+  "bunt_glas": "The full jar",
+  "bunt_glas_schau": "Look closely",
+  "bunt_glas_schau_text": "Philomena is about to carry the jar off again.",
+  "bunt_glas_frage": "How many {was} were in the jar?",
+  "bunt_glas_gib": "That many",
+  "bunt_glas_loesung": "There were {n} {was}",
+  "bunt_glas_loesung_text": "Three points for the best guess, two and one for the next. An exact hit earns one extra.",
+  "bunt_glas_knoepfe": "buttons",
+  "bunt_glas_murmeln": "marbles",
+  "bunt_glas_muttern": "nuts",
+  "bunt_glas_bonbons": "sweets",
+  "bunt_zwoelf": "Twelve sharp",
+  "bunt_zwoelf_text": "The hand goes round once. On the way the light goes out. Tap when it is back at the top.",
+  "bunt_zwoelf_los": "Let it run",
+  "bunt_zwoelf_jetzt": "Now!",
+  "bunt_zwoelf_loesung": "This close to twelve",
+  "bunt_zwoelf_frueh": "{zeit} s early",
+  "bunt_zwoelf_spaet": "{zeit} s late",
+  "bunt_zwoelf_genau": "Right on time",
+  "bunt_tat": "Caught in the act",
+  "bunt_tat_text": "Tap every window with the burglar in it. He looks out five times. Everyone else lives there.",
+  "bunt_tat_los": "I am watching",
+  "bunt_tat_noch": "{n, plural, =1{Once more} other{{n} more times}}",
+  "bunt_tat_strafe": "They live here! +1 s",
+  "bunt_tat_loesung": "The fastest fingers",
+  "bunt_sekunden": "{zeit} s",
+  "bunt_naechste_text": "Three points for the best, then two and one.",
+  "bunt_abgegeben": "Handed in",
+  "bunt_ruht_text": "On your own it is only a rehearsal. As soon as there are two of you again, the curtain goes up.",
+  "bunt_ehre_zugnummer": "Star turn of the evening",
+  "bunt_ehre_klein": "Great in the small acts",
+  "bunt_ehre_munde": "The talk of the town",
+  "bunt_ehre_treu": "The most loyal audience",
+  "bunt_zugabe": "Encore",
+  "bunt_ruf_applaus": "Applause!",
+  "bunt_ruf_bravo": "Bravo!",
+  "bunt_ruf_buh": "Boo!",
+  "bunt_ruf_glueck": "Pure luck!",
+  "bunt_ruf_spannend": "This is exciting!",
+  "bunt_plakat_stand": "{n, plural, =1{One evening played} other{{n} evenings played}}",
+  "bunt_plakat_zeile": "Round up your people. Everyone takes their own phone, Philomena Samt announces the rest.",
+  "bunt_tat_fenster": "Window {n}",
+  "bunt_tat_dieb": "the burglar",
+  "bunt_tat_katze": "the cat",
+  "bunt_tat_oma": "the grandmother",
+  "bunt_tat_geist": "the ghost",
+  "warte_laedt": "Just a moment …",
+  "warte_fehler": "Something’s missing here. The connection may have dropped for a moment.",
+  "handgriff_protokoll_auftrag": "Pick the next sentence and type it.",
+  "handgriff_protokoll_hilfe": "Pick the next sentence. Then type left and right in turn.",
+  "handgriff_protokoll_tippe": "Tap left and right in turn.",
+  "handgriff_protokoll_wagen": "Push the carriage to the right.",
+  "handgriff_protokoll_klemmt": "Stroke the type bars downwards.",
+  "handgriff_protokoll_band": "Turn the spool.",
+  "handgriff_protokoll_punkt": "Hold down, wind up and let go.",
+  "handgriff_protokoll_frueh": "It is not that sentence’s turn yet.",
+  "handgriff_protokoll_zart": "That was too gentle. Wind up further.",
+  "handgriff_protokoll_tipp_satz": "This slip is next.",
+  "handgriff_protokoll_tipp_selbst": "Watch, the sentence will finish itself.",
+  "handgriff_magnettafel_auftrag": "Hang the notes where their traces are.",
+  "handgriff_magnettafel_hilfe": "Drag a note from the floor to its place.",
+  "handgriff_magnettafel_tanz": "Push up whatever slips!",
+  "handgriff_magnettafel_noch": "A few are back on the floor.",
+  "handgriff_magnettafel_falsch": "That one belongs somewhere else.",
+  "handgriff_magnettafel_tipp_paar": "This note belongs in this place.",
+  "handgriff_magnettafel_tipp_halt": "You hold everything at once.",
+  "handgriff_drahtschatten_auftrag": "Turn the wire in the light until its shadow makes a picture.",
+  "handgriff_drahtschatten_hilfe": "Take a tangle from the table, then turn it in the light.",
+  "handgriff_drahtschatten_ordnen": "Drag the lines into the right order, then stamp the sheet.",
+  "handgriff_drahtschatten_frueh": "This line is too far up.",
+  "handgriff_drahtschatten_tipp_dreh": "The wire turns a little by itself.",
+  "handgriff_drahtschatten_tipp_zeile": "One line moves to where it belongs.",
+  "handgriff_kuerzen_auftrag": "Pick the next sentence.",
+  "handgriff_kuerzen_streich": "Cross out everything nobody needs.",
+  "handgriff_kuerzen_klopf": "The line is dead. Tap the cradle.",
+  "handgriff_kuerzen_hilfe": "Which note comes first?",
+  "handgriff_kuerzen_zulang": "That is too long. Cross out what nobody needs.",
+  "handgriff_kuerzen_frueh": "It isn’t time for that one yet.",
+  "handgriff_kuerzen_fehlt": "Nobody understands it without that word.",
+  "handgriff_kuerzen_tipp_zettel": "This note comes next.",
+  "handgriff_kuerzen_tipp_streich": "A few words are gone already.",
   "unruh_titel": "The House of Unruh",
   "unruh_unter": "One of you stands before the cabinet, the other has the handbook. Talk to each other before the clock runs down.",
   "unruh_unter_jeder": "Two to eight, each on their own device",
@@ -6304,6 +5463,34 @@
   "unruh_langsamer": "The others were faster",
   "unruh_beide_zu": "Both cabinets stay shut",
   "unruh_revanche": "Rematch",
+  "jagd_weiter": "Resume: {name}, round {runde}",
+  "@jagd_weiter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
+  "reihum_titel": "One device for everyone",
+  "reihum_text": "The device goes round the table. Before anything secret it says who gets it and who looks away.",
+  "reihum_wer": "Who is at the table?",
+  "reihum_sitzt": "Enter your names in the order you are sitting. Then the device goes round in a circle.",
+  "reihum_weiter": "Carry on",
+  "reihum_dran": "{name} is up next",
+  "reihum_bauen": "Your turn to build",
+  "reihum_bauen_text": "{name} looks away and describes from memory. Everyone else builds one face together.",
+  "reihum_bereit": "We are ready",
+  "reihum_hinten_text": "{name} won and may go behind the curtain. Everyone else looks away.",
+  "reihum_zeigen_text": "Pass the device to {name}. Watching is allowed.",
+  "reihum_zeuge_1": "One person alone sees who is on the train.",
+  "reihum_zeuge_2": "They pass the device on and describe the face from memory, following a silly rule.",
+  "reihum_zeuge_3": "Everyone else rebuilds it together. The closer you get, the more points for everybody.",
+  "reihum_andere_leute": "Different people",
+  "reihum_merken": "Remember the face. Then read your rule aloud and pass the device on.",
+  "reihum_drei": "This takes at least three people.",
   "unruh_vorlesen": "Read it aloud",
   "unruh_vorlesen_halt": "Stop reading",
   "vorhang_titel": "Behind the Curtain",
@@ -6361,15 +5548,59 @@
   "vorhang_ort_unterbuehne": "Under the stage",
   "vorhang_ort_kasse": "Box office",
   "vorhang_du_schweigst": "Only you know what you found behind the curtain.",
-  "jagd_weiter": "Resume: {name}, round {runde}",
-  "@jagd_weiter": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "runde": {
-        "type": "int"
-      }
-    }
-  }
+  "start_kasse": "What shall we play?",
+  "start_kasse_text": "Say how many you are and how much time you have. Kassandra picks three games.",
+  "kasse_titel": "The Box Office",
+  "kasse_schild": "TICKETS",
+  "kasse_wer": "How many are you?",
+  "kasse_zeit": "How much time do you have?",
+  "kasse_lust": "What are you in the mood for?",
+  "kasse_leute_1": "on my own",
+  "kasse_leute_2": "two of us",
+  "kasse_leute_3": "three of us",
+  "kasse_leute_4": "four of us",
+  "kasse_leute_5": "five of us",
+  "kasse_leute_6": "six of us",
+  "kasse_leute_7": "seven of us",
+  "kasse_leute_8": "eight of us",
+  "kasse_leute_9": "nine or more",
+  "kasse_zeit_kurz": "Ten minutes",
+  "kasse_zeit_stunde": "An hour",
+  "kasse_zeit_abend": "The whole evening",
+  "kasse_dauer_kurz": "from ten minutes",
+  "kasse_dauer_stunde": "about an hour",
+  "kasse_dauer_abend": "a whole evening",
+  "kasse_lust_egal": "Surprise us",
+  "kasse_lust_knobeln": "Puzzles",
+  "kasse_lust_erzaehlen": "A story",
+  "kasse_lust_lachen": "Laughs",
+  "kasse_lust_schleichen": "Sneaking",
+  "kasse_lust_lauschen": "Listening",
+  "kasse_womit_eins": "One device for all",
+  "kasse_womit_jeder": "Everyone on their own",
+  "kasse_turnier": "Take turns at the cabinet, and every round counts.",
+  "kasse_andere": "Other tickets",
+  "kasse_einlass": "Admit",
+  "kasse_spruch_hallo": "Good evening! Tell me three things and I’ll find your tickets.",
+  "kasse_spruch_allein": "A single seat? Best one in the house. Nobody rustles.",
+  "kasse_spruch_zwei": "Two seats side by side. I won’t ask.",
+  "kasse_spruch_drei": "Three of you. One is always wrong, so nobody will notice.",
+  "kasse_spruch_vier": "A lovely party. Please don’t all accuse someone at once.",
+  "kasse_spruch_sechs": "That many? Then I’d better tear these one at a time.",
+  "kasse_spruch_acht": "Eight! I’ll warn the cloakroom.",
+  "kasse_spruch_viele": "Nine or more. I’ll fetch the folding chairs.",
+  "kasse_spruch_jeder": "Everyone with their own phone. Silent in the auditorium, please.",
+  "kasse_spruch_eins": "One device for all. If it isn’t your turn, admire the ceiling.",
+  "kasse_spruch_kurz": "Ten minutes. Hardly worth taking your coat off.",
+  "kasse_spruch_stunde": "An hour. Exactly how long my cocoa stays warm.",
+  "kasse_spruch_abend": "The whole evening! Then I won’t even switch off the foyer lights.",
+  "kasse_spruch_egal": "I already know which one you’ll take. Nobody ever believes me.",
+  "kasse_spruch_knobeln": "Puzzles, then. I’d like the pencil back afterwards.",
+  "kasse_spruch_erzaehlen": "A story. Get comfortable, it will be a late one.",
+  "kasse_spruch_lachen": "Laughing is allowed from row three. The critics sit in front.",
+  "kasse_spruch_schleichen": "Sneaking, is it? Then I never saw you.",
+  "kasse_spruch_lauschen": "For listening in, the seats by the wall are best.",
+  "kasse_spruch_neu1": "Not quite right? I have more in the drawer.",
+  "kasse_spruch_neu2": "I’d have taken those myself. But here you are.",
+  "kasse_bunt_reihum": "Philomena Samt announces, and the device goes round."
 }

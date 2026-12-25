@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -47,7 +48,7 @@ class KabinettSeite extends StatefulWidget {
   State<KabinettSeite> createState() => _KabinettSeiteState();
 }
 
-class _KabinettSeiteState extends State<KabinettSeite> {
+class _KabinettSeiteState extends State<KabinettSeite> with Inhaltholer<KabinettSeite> {
   ({Werkstatt werkstatt, Raetselbuch buch})? _da;
   bool _kaputt = false;
   String? _fach;
@@ -66,7 +67,7 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -149,7 +150,9 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   }
 
   void _zurueck() {
-    if (_turnier) {
+    if (_da == null) {
+      context.go(widget.zurueck);
+    } else if (_turnier) {
       unawaited(_turnierSeite.currentState?.zurueck());
     } else if (_karte != null) {
       _zu();
@@ -171,7 +174,7 @@ class _KabinettSeiteState extends State<KabinettSeite> {
 
   Widget _inhalt(BuildContext context) {
     final da = _da;
-    if (da == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (da == null) return wartebild(() => context.go(widget.zurueck));
     final vorn = _vorn(da.werkstatt, da.buch);
     if (vorn == null) _schrank = true;
     return Stack(

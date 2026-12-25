@@ -118,16 +118,17 @@ von Hand.
 
 Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach deinem Namen.
 
-Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Plakate, dort blätterst du weiter:
+Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Plakate, dort blätterst du weiter. Die
+vier Schilder über der Reihe springen direkt zu ihrem Teil:
 
-- **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
-- **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
-- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus**, das **Rätselkabinett**, **Das Haus Unruh**, **Der bunte Abend** und die Partyspiele **Das falsche Alibi** und
-  **Der Augenzeuge** (Abschnitt 3.3).
-- **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
-  Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
-  **Eigenen Abend planen** steht daneben.
+- **Die Geschichte**: **Die andere Hälfte** mit **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
+- **Krimiabende**: die acht Akten für einen Abend. **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen**
+  die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
+  hinein, **Eigenen Abend planen** steht daneben.
+- **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
+  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus** und
+  das **Rätselkabinett** (Abschnitt 3.3).
+- **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 **Beitreten** bringt dich mit einem Raumcode in den Abend eines anderen Geräts (Abschnitt 5.3). Außerdem gibt es auf
 der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
@@ -227,6 +228,11 @@ den Rahmen, bis der Sender am leisesten ist: In dieser Richtung steht er. Ziehe 
 an eine andere Ecke und peile noch einmal. Wo sich die Striche kreuzen, läutest du an und entscheidest, ob es eine Anzeige,
 eine Verwarnung oder eine Genehmigung gibt. Sechzehn Nächte gehören zusammen, dazu kommen ein **Sender des Tages** und lose
 Nächte, die du Freunden schicken kannst.
+
+**Die Fuchsjagd** (im Peilwagen): Einer flieht mit dem Sender von Ecke zu Ecke und muss seine Nachricht loswerden, die
+Wagen peilen ihn an. Danach fahren alle gleichzeitig, jeder höchstens zwei Ecken weit. Stellt ein Wagen sich dorthin, wo
+der Fuchs hinwill, hat er ihn. Du kannst zehn Füchse jagen oder selbst der Fuchs sein: mit Flüstern, Vollgas und einem
+Tonband, das die Wagen in die Irre führt. Zwei bis fünf Leute spielen es am eigenen Gerät.
 
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar

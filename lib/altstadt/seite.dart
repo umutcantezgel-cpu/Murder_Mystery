@@ -90,7 +90,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     unawaited(_lade());
   }
 
-  bool _geladen = false;
+  bool _geladen = false, _warDraussen = false;
 
   Future<void> _lade() async {
     try {
@@ -163,6 +163,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _steht?.cancel();
     _zettelZeit?.cancel();
     _neuZeit?.cancel();
     _fokus.dispose();
@@ -182,9 +183,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     if (!mounted) return;
     setState(() => auflage = a);
     if (a == Auflagenart.keine) _stimmen.still();
+    _steht?.cancel();
+    _steht = Timer(const Duration(milliseconds: 500), () => _steht = null);
     if (a != Auflagenart.keine) _karte?.hebeKamera(false);
     _karte?.halte(a != Auflagenart.keine);
     if (a == Auflagenart.keine) {
+      _warDraussen = true;
       _karte?.enttarne();
       _fokus.requestFocus();
       _zeigeNeues();
@@ -295,7 +299,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     setState(() => _geladen = false);
     was();
     _stimmen.sprich('', _tagessatz(L.of(context), leben!));
-    await _neueKarte(bei: bei ?? [ort.$1, ort.$2], blick: bei == null ? ort.$3 : null);
+    try {
+      await _neueKarte(bei: bei ?? [ort.$1, ort.$2], blick: bei == null ? ort.$3 : null);
+    } catch (e, s) {
+      debugPrint('Altstadt: $e\n$s');
+      if (mounted) setState(() => _fehler = e);
+    }
   }
 
   void bleibSitzen() => unawaited(_wechsle(leben!.bleibSitzen));
@@ -349,13 +358,29 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         // Mitten im Gespräch geht es weiter, sonst ginge ein Schritt verloren.
         if (_gespraech!.antworten.isEmpty || _zeile + 1 < _gespraech!.zeilen.length) _weiterReden();
       case Auflagenart.blende:
-        if (_fehler != null) _verlasse();
+        // Vor dem ersten Schritt hinaus führt Zurück wieder weg, auch solange noch geladen wird.
+        if (_fehler != null || !_warDraussen) {
+          _verlasse();
+        } else if (_geladen) {
+          auf(Auflagenart.keine);
+        }
       default:
         auf(Auflagenart.keine);
     }
   }
 
+  static final _laufen = {LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyS, LogicalKeyboardKey.keyD};
+
+  /// Läuft, solange die Auflage eben erst aufgegangen ist: Wer beim Laufen etwas anklickt und noch die Richtung wechselt,
+  /// soll sie auch sehen.
+  Timer? _steht;
+
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
+    // Von einem Schild oder einem Blumenkübel geht man einfach weiter, dafür braucht es keinen Knopf.
+    if (auflage == Auflagenart.ansehen && e is KeyDownEvent && _laufen.contains(e.logicalKey) && _steht == null) {
+      auf(Auflagenart.keine);
+      return KeyEventResult.handled;
+    }
     if (!_frei || e is KeyUpEvent) return KeyEventResult.ignored;
     if (_karte!.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
@@ -732,7 +757,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       ),
       const SizedBox(height: MMass.s16),
       if (!fertig || g.antworten.isEmpty)
-        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiterReden)
+        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiterReden)
       else
         for (final (i, a) in g.antworten.indexed)
           Padding(
@@ -769,7 +794,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           onPressed: leben!.stand.zeit == 2 ? schlafe : bleibSitzen,
         ),
       ] else
-        MKnopf(text: l.beschattung_weiter, breit: true, onPressed: () => auf(Auflagenart.keine)),
+        MKnopf(text: l.beschattung_weiter, breit: true, taste: 'E', onPressed: () => auf(Auflagenart.keine)),
     ]);
   }
 

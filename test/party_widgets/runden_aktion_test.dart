@@ -168,6 +168,18 @@ void main() {
     expect(s.spiel.gewaehlt, hasLength(1));
   });
 
+  test('Solange der Ort noch entsteht, beendet „Szene abkürzen“ die Aktion sofort, ohne ein einziges Bild', () {
+    final s = _sitzung('schlosskeller');
+    spieleBis(s, PartyPhase.entscheidungen);
+    s.schlageVor(s.laufendeEntscheidung!.optionen.first.id);
+    s.bestaetigen();
+    final k = karte(s);
+    expect(s.zug!.phase, RundenZugPhase.aktion);
+    k.aktionAbkuerzen(ohneBild: true);
+    expect(s.zug?.phase, isNot(RundenZugPhase.aktion));
+    expect(k.aktionsFehler.value, isFalse);
+  });
+
   test('Szene abkürzen braucht weiter eine sichtbare Zielpose und würfelt nicht selbst', () {
     final s = neueSitzung(rollen: 4);
     spieleBis(s, PartyPhase.entscheidungen, runde: 2);

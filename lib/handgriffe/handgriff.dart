@@ -23,6 +23,18 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Am Telefon eine Meldung machen und mit dem Bleistift alles streichen, was keiner braucht.
+  kuerzen,
+
+  /// Drahtknäuel im Lampenlicht drehen, bis ihr Schatten ein Bild wird, und die Bilder in die richtige Reihenfolge bringen.
+  drahtschatten,
+
+  /// Zettel mit Magneten an eine Tafel hängen, dahin, wo ihre Spuren sind, und sie festhalten, wenn jemand dagegentanzt.
+  magnettafel,
+
+  /// Ein Protokoll auf der Schreibmaschine tippen, mit beiden Händen im Wechsel.
+  protokoll,
+
   /// Eine Stelle aus der Nähe absuchen: Lupe, Lampe, UV-Licht, Pinsel.
   nahaufnahme,
 
@@ -193,6 +205,27 @@ enum HandgriffArt {
 
   /// Leute in eine Reihe stellen, jeden nach seinem Wunsch, und dann gemeinsam ein Kabel anpacken oder im Dunkeln einander die Hand geben.
   kette,
+
+  /// Im Dunkeln mit einem Blitz festhalten, wer durch eine Tür geht (`BlitzSpiel`).
+  blitz,
+
+  /// Jemandes Weg im Dunkeln noch einmal gehen, mit den eigenen Füßen und Händen (`DunkelgangSpiel`).
+  dunkelgang,
+
+  /// Jemandem diktieren, der langsam schreibt und manches falsch hört (`DiktatSpiel`).
+  diktat,
+
+  /// Den Abend eines Butlers mit seinen weißen Handschuhen noch einmal gehen, Zeile für Zeile (`DienstSpiel`).
+  dienst,
+
+  /// Jemandem auf der Bühne den richtigen Satz ins Ohr flüstern, und an einer Stelle schweigen.
+  souffleur,
+
+  /// Eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild selbst nachspielen (`ComicSpiel`).
+  comic,
+
+  /// Zerknüllte Briefanfänge aufziehen, glatt streichen und den Satz darin finden, der stimmt (`KnuellSpiel`).
+  knuell,
 
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,

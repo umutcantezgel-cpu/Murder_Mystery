@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../einsatz/nacht_bild.dart';
@@ -46,6 +48,26 @@ class Filmtitel {
   /// Eigene Wörter auf den beiden Knöpfen, sonst „Spielen“ und „Akte ansehen“.
   final String? spielenText;
   final String? ansehenText;
+
+  /// Derselbe Film, nur läuft [vorher], ehe er oder seine eigene Seite aufgeht.
+  Filmtitel mit(VoidCallback vorher) {
+    VoidCallback davor(VoidCallback tun) => () {
+      vorher();
+      tun();
+    };
+    return Filmtitel(
+      id: id,
+      titel: titel,
+      zeile: zeile,
+      marke: marke,
+      spielen: davor(spielen),
+      ansehen: switch (ansehen) { null => null, final a => davor(a) },
+      vermerk: vermerk,
+      geloest: geloest,
+      spielenText: spielenText,
+      ansehenText: ansehenText,
+    );
+  }
 }
 
 /// Der Schriftzug einer Akte. Jeder Film hat seine eigene Schrift; auf dem Plakat brechen lange Wörter an der
@@ -273,9 +295,10 @@ class Filmplakat extends StatelessWidget {
 }
 
 /// Alle Titel nebeneinander. Fokus (Pfeiltasten, Controller) oder Tipp wählt; ein Tipp auf das
-/// gewählte Plakat öffnet dessen Seite.
+/// gewählte Plakat öffnet dessen Seite. Die Schilder darüber bleiben stehen, wenn die Reihe rollt,
+/// und springen zum ersten Plakat ihres Abschnitts.
 class Plakatreihe extends StatefulWidget {
-  const Plakatreihe({super.key, required this.titel, required this.gewaehlt, required this.onWahl, required this.breite, this.rand = 0, this.abschnitte = const {}});
+  const Plakatreihe({super.key, required this.titel, required this.gewaehlt, required this.onWahl, required this.breite, this.rand = 0, this.abschnitte = const {}, this.daneben});
 
   final List<Filmtitel> titel;
   final int gewaehlt;
@@ -285,12 +308,15 @@ class Plakatreihe extends StatefulWidget {
   /// Abstand zum Bildrand; die Reihe rollt bis an die Kante.
   final double rand;
 
-  /// Womit an dieser Stelle etwas Neues beginnt („Krimiabende“): steht über dem Plakat, davor bleibt mehr Platz.
+  /// Womit an dieser Stelle etwas Neues beginnt („Krimiabende“): steht als Schild über der Reihe, davor bleibt mehr Platz.
   final Map<int, String> abschnitte;
+
+  /// Steht rechts neben den Schildern.
+  final Widget? daneben;
 
   static const luecke = 12.0;
   static const _absatz = 34.0;
-  static const _schild = 26.0;
+  static const _schild = 40.0;
 
   static double hoehe(double breite) => breite * Filmplakat.verhaeltnis * 1.1 + _schild + 2;
 
@@ -336,8 +362,8 @@ class _PlakatreiheState extends State<Plakatreihe> {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    return SizedBox(
-      height: Plakatreihe.hoehe(widget.breite),
+    final reihe = SizedBox(
+      height: Plakatreihe.hoehe(widget.breite) - Plakatreihe._schild,
       child: ListView.separated(
         controller: _rolle,
         scrollDirection: Axis.horizontal,
@@ -349,7 +375,7 @@ class _PlakatreiheState extends State<Plakatreihe> {
           final f = widget.titel[i];
           final an = i == widget.gewaehlt;
           void tippen() => an ? (f.ansehen ?? f.spielen)() : widget.onWahl(i);
-          final plakat = Align(
+          return Align(
             alignment: Alignment.bottomCenter,
             // Eigener Knoten: Sonst liest der Bildschirmleser das Schild darüber als Teil des Knopfs vor.
             child: Semantics(
@@ -377,31 +403,117 @@ class _PlakatreiheState extends State<Plakatreihe> {
               ),
             ),
           );
-          final schild = widget.abschnitte[i];
-          if (schild == null) return plakat;
-          return Stack(
-            clipBehavior: Clip.none,
-            children: [
-              plakat,
-              // Das Schild darf breiter sein als sein Plakat: Daneben steht über der Reihe nichts.
-              Positioned(
-                left: 0,
-                top: 0,
-                child: IgnorePointer(
-                  child: Semantics(
-                    container: true,
-                    header: true,
-                    child: Text(schild, softWrap: false, textScaler: TextScaler.noScaling, style: MPapierSchrift.marke.copyWith(color: MFarben.von(context).akzentHell)),
+        },
+      ),
+    );
+    if (widget.abschnitte.isEmpty) return reihe;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: _Schilder(abschnitte: widget.abschnitte, gewaehlt: widget.gewaehlt, onWahl: widget.onWahl, rand: widget.rand)),
+            if (widget.daneben case final d?) Padding(padding: EdgeInsets.only(right: widget.rand), child: d),
+          ],
+        ),
+        reihe,
+      ],
+    );
+  }
+}
+
+/// Die Schilder über der Reihe. Das helle gehört zum gewählten Plakat.
+class _Schilder extends StatefulWidget {
+  const _Schilder({required this.abschnitte, required this.gewaehlt, required this.onWahl, required this.rand});
+
+  final Map<int, String> abschnitte;
+  final int gewaehlt;
+  final ValueChanged<int> onWahl;
+  final double rand;
+
+  @override
+  State<_Schilder> createState() => _SchilderState();
+}
+
+class _SchilderState extends State<_Schilder> {
+  final _an = GlobalKey();
+  int? _fokus;
+
+  /// Das erste Plakat des Abschnitts, in dem das gewählte hängt.
+  int get _hier => widget.abschnitte.keys.where((i) => i <= widget.gewaehlt).last;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _zeigen(sofort: true));
+  }
+
+  @override
+  void didUpdateWidget(_Schilder alt) {
+    super.didUpdateWidget(alt);
+    if (alt.gewaehlt != widget.gewaehlt) WidgetsBinding.instance.addPostFrameCallback((_) => _zeigen());
+  }
+
+  /// Am Handy passen nicht alle Schilder nebeneinander.
+  void _zeigen({bool sofort = false}) {
+    final c = _an.currentContext;
+    if (!mounted || c == null) return;
+    // Nur die Schilder selbst rollen, nicht die Seite.
+    final rolle = Scrollable.of(c), o = c.findRenderObject()!;
+    unawaited(rolle.position.ensureVisible(o, alignment: 0.5, duration: sofort || MBewegung.ruhig(context) ? Duration.zero : MBewegung.normal(context), curve: Curves.easeOutCubic));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return SizedBox(
+      height: Plakatreihe._schild,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: widget.rand),
+        child: Row(
+          children: [
+            for (final MapEntry(key: i, value: schild) in widget.abschnitte.entries)
+              Padding(
+                key: i == _hier ? _an : null,
+                padding: const EdgeInsets.only(right: 26),
+                child: Semantics(
+                  container: true,
+                  button: true,
+                  selected: i == _hier,
+                  child: InkWell(
+                    key: ValueKey('schild-$i'),
+                    onTap: () => widget.onWahl(i),
+                    onFocusChange: (hat) => setState(() => _fokus = hat ? i : (_fokus == i ? null : _fokus)),
+                    onHover: (hat) => setState(() => _fokus = hat ? i : (_fokus == i ? null : _fokus)),
+                    splashFactory: NoSplash.splashFactory,
+                    highlightColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    focusColor: Colors.transparent,
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: Container(
+                        padding: const EdgeInsets.only(bottom: 3),
+                        decoration: BoxDecoration(border: Border(bottom: BorderSide(width: 3, color: i == _fokus ? f.akzentHell : (i == _hier ? f.signal : Colors.transparent)))),
+                        child: Text(
+                          schild,
+                          softWrap: false,
+                          textScaler: TextScaler.noScaling,
+                          style: MPapierSchrift.marke.copyWith(color: i == _hier || i == _fokus ? f.akzentHell : f.papierLeise),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ],
-          );
-        },
+          ],
+        ),
       ),
     );
   }
 }
+
 
 /// Angaben einer Akte für ihre Marke: Nummer und Besetzung.
 String aktenmarke(L l, AkteInfo a, int index) =>

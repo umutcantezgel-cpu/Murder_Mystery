@@ -94,7 +94,7 @@ class Buehne extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: hoehe * 0.085,
-            child: Center(child: redet ? LebendesPortrait(look: look, size: hoehe * 0.72, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: look, size: hoehe * 0.72, background: false)),
+            child: Center(child: redet ? LebendesPortrait(look: look, size: hoehe * 0.72, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: look, size: hoehe * 0.72, background: false, stimmung: PortraitStimmung.freundlich)),
           );
     final alles = SizedBox(
       height: hoehe,

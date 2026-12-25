@@ -55,12 +55,14 @@ class Zeitungsrahmen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    IconButton(
-                      key: const ValueKey('zeitung-zurueck'),
-                      onPressed: onZu,
-                      icon: const Icon(Icons.arrow_back_rounded, size: 28),
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                      style: IconButton.styleFrom(foregroundColor: MDruck.tinte, minimumSize: const Size.square(48)),
+                    MNebensache(
+                      child: IconButton(
+                        key: const ValueKey('zeitung-zurueck'),
+                        onPressed: onZu,
+                        icon: const Icon(Icons.arrow_back_rounded, size: 28),
+                        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                        style: IconButton.styleFrom(foregroundColor: MDruck.tinte, minimumSize: const Size.square(48)),
+                      ),
                     ),
                     const SizedBox(width: 4),
                     Expanded(

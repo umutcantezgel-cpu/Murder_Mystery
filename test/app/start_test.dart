@@ -157,13 +157,38 @@ void main() {
     mitten.dispose();
   });
 
-  testWidgets('Der zweite Film sind die Nachteinsätze: „Hineinschleichen“ führt in die nächste offene Nacht', (tester) async {
+  testWidgets('Die Startseite geht bei dem Film auf, den man zuletzt gespielt hat, nicht beim zuletzt angesehenen', (tester) async {
+    DetekteiSeite.zuletzt = null;
+    addTearDown(() => DetekteiSeite.zuletzt = null);
+    handy(tester, 390, 1);
+    late MetaStore stand;
+    final state = await starte(tester, vorher: (m) => (stand = m).merkeGespielt('nacht'));
+    expect(find.text('Hineinschleichen'), findsOneWidget);
+    await tester.tap(find.text('Hineinschleichen'));
+    await warten(tester);
+    expect(stand.zuletztGespielt, 'nacht');
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+
+    // Nur angesehen: Der Film steht groß da, gemerkt ist er erst nach dem Öffnen.
+    DetekteiSeite.zuletzt = 'strasse';
+    final neu = await starte(tester, vorher: (m) => (stand = m).merkeGespielt('nacht'));
+    expect(find.text('Auftrag annehmen'), findsOneWidget);
+    expect(stand.zuletztGespielt, 'nacht');
+    await tester.tap(find.text('Auftrag annehmen'));
+    await warten(tester);
+    expect(stand.zuletztGespielt, 'strasse');
+    await tester.pumpWidget(const SizedBox.shrink());
+    neu.dispose();
+  });
+
+  testWidgets('Die Nachteinsätze: „Hineinschleichen“ führt in die nächste offene Nacht', (tester) async {
     DetekteiSeite.zuletzt = 'nacht';
     handy(tester, 390, 1);
     final naechte = (await tester.runAsync(Einsaetze.kennungen))!;
     String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
     final state = await starte(tester);
-    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(2), ['haelfte', 'nacht']);
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['siegel', 'nacht', 'strasse']));
     expect(find.text('24 Nächte zum Schleichen, allein'), findsOneWidget);
     await tester.tap(find.text('Hineinschleichen'));
     await warten(tester);
@@ -181,7 +206,7 @@ void main() {
     mitten.dispose();
   });
 
-  testWidgets('Der dritte Film sind die Beschattungen: „Auftrag annehmen“ führt in den nächsten offenen Auftrag', (tester) async {
+  testWidgets('Die Beschattungen: „Auftrag annehmen“ führt in den nächsten offenen Auftrag', (tester) async {
     DetekteiSeite.zuletzt = 'strasse';
     handy(tester, 390, 1);
     final auftraege = (await tester.runAsync(Beschattungen.kennungen))!;
@@ -196,11 +221,11 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Der vierte Film ist die freie Altstadt: hinaus und wieder zurück zur Startseite', (tester) async {
+  testWidgets('Die freie Altstadt: hinaus und wieder zurück zur Startseite', (tester) async {
     DetekteiSeite.zuletzt = 'altstadt';
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester, vorher: (m) => m.sichereAltstadt((Stadtstand()..erledigt.addAll(['a', 'b'])).toJson()));
-    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(4), ['haelfte', 'nacht', 'strasse', 'altstadt']);
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['nacht', 'strasse', 'altstadt', 'buero']));
     expect(find.text('2 Gefallen getan'), findsOneWidget);
     expect(find.text('Akte ansehen'), findsNothing);
     expect(find.text('Hinausgehen'), findsOneWidget);
@@ -209,18 +234,33 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Drei Schilder ordnen die Plakate, und ein Bildschirmleser liest sie getrennt vom Knopf', (tester) async {
-    DetekteiSeite.zuletzt = null;
-    handy(tester, 1600, 1, hoehe: 1000);
-    final semantik = tester.ensureSemantics();
-    final state = await starte(tester);
-    for (final (schild, plakat) in const [('Die Geschichte', 'Die andere Hälfte'), ('Für zwischendurch', 'Nachteinsätze'), ('Krimiabende, allein oder zusammen', 'Spuk im Schlosskeller')]) {
-      expect(tester.getSemantics(find.text(schild)), isSemantics(label: schild, isHeader: true, isButton: false));
-      expect(find.semantics.byPredicate((n) => n.label == plakat && n.flagsCollection.isButton), findsOne, reason: plakat);
+  testWidgets('Vier Schilder ordnen die Plakate, jedes springt zu seinem ersten, und ein Bildschirmleser liest sie getrennt', (tester) async {
+    for (final (breite, hoehe) in [(1600.0, 1000.0), (390.0, 844.0)]) {
+      DetekteiSeite.zuletzt = null;
+      handy(tester, breite, 1, hoehe: hoehe);
+      final semantik = tester.ensureSemantics();
+      final state = await starte(tester);
+      for (final (schild, plakat, id) in const [
+        ('Partyspiele', 'Das Haus Unruh', 'unruh'),
+        ('Krimiabende', 'Spuk im Schlosskeller', 'schlosskeller'),
+        ('Für zwischendurch', 'Nachteinsätze', 'nacht'),
+        ('Die Geschichte', 'Die andere Hälfte', 'haelfte'),
+      ]) {
+        await tester.ensureVisible(find.text(schild));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.tap(find.text(schild));
+        await warten(tester);
+        await tester.pump(const Duration(seconds: 1));
+        expect(DetekteiSeite.zuletzt, id, reason: schild);
+        expect(tester.getSemantics(find.text(schild)), isSemantics(label: schild, isButton: true, isSelected: true));
+        expect(find.semantics.byPredicate((n) => n.label == plakat && n.flagsCollection.isButton), findsOne, reason: plakat);
+        expect(tester.getRect(find.byKey(ValueKey('plakat-$id'))).left, inInclusiveRange(0, breite), reason: id);
+      }
+      expect(tester.takeException(), isNull);
+      semantik.dispose();
+      await tester.pumpWidget(const SizedBox.shrink());
+      state.dispose();
     }
-    semantik.dispose();
-    await tester.pumpWidget(const SizedBox.shrink());
-    state.dispose();
   });
 
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
@@ -237,7 +277,7 @@ void main() {
       expect(held, findsOneWidget, reason: titel);
       expect(find.text('Spielen'), findsOneWidget);
     }
-    await tester.tap(find.byType(Filmplakat).last);
+    await tester.tap(find.byKey(const ValueKey('plakat-siegel')));
     await warten(tester, find.text('Diese Akte spielen'));
     expect(find.text('Diese Akte spielen'), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -98,7 +98,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
     await tippe('folge-2');
     expect(find.textContaining(vorrat.staffel.folgen[1].titel), findsNothing, reason: 'der zweite Abend ist noch zu');
   }
-  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1]);
+  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1, 0]);
   await bis(() => gaeste.every((g) => g.tisch.laeuft) && seite.tisch.laeuft, 'es geht los');
   expect([for (final p in seite.tisch.leute) p.id], kennungen);
 
@@ -112,7 +112,8 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
         for (final g in gaeste) {
           g.spiele(w);
         }
-        await bis(() => seite.tisch.schritt > nr || [tisch, for (final g in gaeste) g.tisch].every((x) => x.ort != null), 'jemand sieht sich um');
+        // Erst wenn es auch am eigenen Gerät angekommen ist, kann jemand den Fund zeigen oder behalten.
+        await bis(() => [tisch, for (final g in gaeste) g.tisch].every((t) => t.ort != null || t.schritt > nr), 'jemand sieht sich um');
         for (final g in gaeste) {
           g.spiele(w);
         }

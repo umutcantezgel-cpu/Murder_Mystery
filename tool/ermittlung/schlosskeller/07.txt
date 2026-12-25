@@ -430,36 +430,60 @@ Es scheppert. Dann klimpert es.
 Fünfundvierzig Sekunden hat es gedauert. Den Rest der zwei Minuten hat niemand etwas getan. Das war das Schlimmste daran.
 = It took forty-five seconds. For the rest of the two minutes nobody did anything. That was the worst part of it.
 
-@raetsel r_zehn art=reihe gibt=m_zehn
+@raetsel r_zehn art=handgriff gibt=m_zehn
 # Was zwischen Stuhl und Anrichte geschah
 = What happened between the chair and the sideboard
-Bring Fatmas Weg in die richtige Reihenfolge.
-= Put Fatma’s route in the right order.
-+teile
-Emine sagt: „Geh hin. Jetzt.“
-= Emine says: “Go to him. Now.”
-An der Klappe wird es dunkel
-= It goes dark at the flap
-Can rennt gegen sie, sie sagt Entschuldigung
-= Can runs into her, she says sorry
-Sie geht auf das Kerzenlicht zu
-= She walks towards the candlelight
-Herr Schneider ruft und packt den Gurt
-= Mr. Schneider shouts and grabs the strap
-Sie greift nach dem Nächstbesten
-= She grabs the nearest thing
-Sie reißt den Schlüsselbund ab und läuft
-= She tears off the keys and runs
-Sie steckt die Schlüssel ins Brot und nimmt Emines Hand
-= She puts the keys in with the bread and takes Emine’s hand
+Geh Fatmas zehn Schritte nach, einen nach dem anderen.
+= Walk Fatma’s ten steps yourself, one after the other.
 ? Can kam ihr an der Klappe entgegen. Da war es schon dunkel.
 = Can ran into her at the flap. It was already dark by then.
 ? Erst das Licht der Kerzen, dann der Ruf, dann der Griff.
 = First the light of the candles, then the shout, then the grab.
 ? Emine, dunkel, Can, Kerzenlicht, Gurt, Kerzenständer, Schlüssel, Brot.
 = Emine, dark, Can, candlelight, strap, candlestick, keys, bread.
-! Du liest es noch einmal. Es ist kein Plan darin. Nur eine Reihe von Leuten, die im Dunkeln aneinandergeraten.
-= You read it again. There is no plan in it. Only a row of people bumping into each other in the dark.
+! Du bleibst noch einen Moment stehen. Es war kein Plan darin. Nur eine Reihe von Leuten, die im Dunkeln aneinandergeraten.
+= You stay standing there for a moment. There was no plan in it. Only a row of people bumping into each other in the dark.
+$ handgriff: "dunkelgang"
+$ wer: "fatma"
+$ packt: "schneider"
+$ haelt: "emine"
+$ gaeste: ["aylin","tugba","selin","kaan","damir","ahmet"]
++anfang
+Auf dem Boden stehen zehn Zahlen aus Kreide. Stell dir vor, es ist kurz vor Mitternacht, und in deiner Tasche liegt etwas, das dir nicht gehört.
+= There are ten numbers on the floor in chalk. Imagine it is just before midnight, and there is something in your bag that doesn’t belong to you.
++station aufbruch
+Emine sagt: „Geh hin. Jetzt.“
+= Emine says: “Go to him. Now.”
++station klappe
+An der Klappe wird es dunkel
+= It goes dark at the flap
++station stoss
+Can rennt gegen sie, sie sagt Entschuldigung
+= Can runs into her, she says sorry
++station licht
+Sie geht auf das Kerzenlicht zu
+= She walks towards the candlelight
++station gurt
+Herr Schneider ruft und packt den Gurt
+= Mr. Schneider shouts and grabs the strap
++station greifen
+Sie greift nach dem Nächstbesten
+= She grabs the nearest thing
++station schluessel
+Sie reißt den Schlüsselbund ab und läuft
+= She tears off the keys and runs
++station brot
+Sie steckt die Schlüssel ins Brot und nimmt Emines Hand
+= She puts the keys in with the bread and takes Emine’s hand
++acht
+Schritt acht. Hier könnte man noch umdrehen. Man weiß nur noch nicht, warum man es sollte.
+= Step eight. You could still turn round here. You just don’t know yet why you should.
++satz
+Die Studentin fasst mir die Schatulle nicht an.
+= The student is not to touch my box.
++fort
+Da stand doch eben noch etwas. Jetzt ist dort nur Luft.
+= Something was standing there a moment ago. Now there is only air.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech emine

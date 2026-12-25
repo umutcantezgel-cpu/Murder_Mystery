@@ -12,10 +12,16 @@ import 'bilderschrift.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
 import 'blinken.dart';
+import 'blitz.dart';
 import 'brief.dart';
 import 'chemie.dart';
+import 'comic.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
+import 'dienst.dart';
+import 'diktat.dart';
+import 'drahtschatten.dart';
+import 'dunkelgang.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
 import 'faust.dart';
@@ -29,15 +35,19 @@ import 'kette.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
 import 'knoten.dart';
+import 'knuell.dart';
 import 'kochen.dart';
 import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
+import 'magnettafel.dart';
 import 'maschine.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
+import 'kuerzen.dart';
 import 'pantomime.dart';
+import 'protokoll.dart';
 import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
@@ -46,6 +56,7 @@ import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
 import 'sicherungen.dart';
+import 'souffleur.dart';
 import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
@@ -176,6 +187,17 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kuerzen => Kuerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.drahtschatten => Drahtschatten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.magnettafel => Magnettafel(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.diktat => Diktat(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.dienst => Dienstabend(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.souffleur => Souffleur(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.comic => Comicseite(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.knuell => Knuellpapiere(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kette => Menschenkette(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kasse => Kasse(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.pantomime => Pantomime(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

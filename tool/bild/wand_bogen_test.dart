@@ -18,7 +18,17 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/faustbank.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
+import 'package:mordakte/handgriffe/bild/blitz.dart';
+import 'package:mordakte/handgriffe/bild/comic.dart';
+import 'package:mordakte/handgriffe/bild/dienst.dart';
+import 'package:mordakte/handgriffe/bild/drahtschatten.dart';
+import 'package:mordakte/handgriffe/bild/kuerzen.dart';
+import 'package:mordakte/handgriffe/bild/magnettafel.dart';
+import 'package:mordakte/handgriffe/bild/protokoll.dart';
+import 'package:mordakte/handgriffe/bild/diktat.dart';
+import 'package:mordakte/handgriffe/bild/dunkelgang.dart';
 import 'package:mordakte/handgriffe/bild/kette.dart';
+import 'package:mordakte/handgriffe/bild/knuell.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
 import 'package:mordakte/handgriffe/bild/labor.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
@@ -40,8 +50,28 @@ import 'package:mordakte/handgriffe/faust.dart';
 import 'package:mordakte/handgriffe/faust_spiel.dart';
 import 'package:mordakte/handgriffe/kasse.dart';
 import 'package:mordakte/handgriffe/kasse_spiel.dart';
+import 'package:mordakte/handgriffe/blitz.dart';
+import 'package:mordakte/handgriffe/blitz_spiel.dart';
+import 'package:mordakte/handgriffe/comic.dart';
+import 'package:mordakte/handgriffe/comic_spiel.dart';
+import 'package:mordakte/handgriffe/dienst.dart';
+import 'package:mordakte/handgriffe/dienst_spiel.dart';
+import 'package:mordakte/handgriffe/diktat.dart';
+import 'package:mordakte/handgriffe/drahtschatten.dart';
+import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
+import 'package:mordakte/handgriffe/kuerzen.dart';
+import 'package:mordakte/handgriffe/kuerzen_spiel.dart';
+import 'package:mordakte/handgriffe/magnettafel.dart';
+import 'package:mordakte/handgriffe/magnettafel_spiel.dart';
+import 'package:mordakte/handgriffe/protokoll.dart';
+import 'package:mordakte/handgriffe/protokoll_spiel.dart';
+import 'package:mordakte/handgriffe/diktat_spiel.dart';
+import 'package:mordakte/handgriffe/dunkelgang.dart';
+import 'package:mordakte/handgriffe/dunkelgang_spiel.dart';
 import 'package:mordakte/handgriffe/kette.dart';
 import 'package:mordakte/handgriffe/kette_spiel.dart';
+import 'package:mordakte/handgriffe/knuell.dart';
+import 'package:mordakte/handgriffe/knuell_spiel.dart';
 import 'package:mordakte/handgriffe/pantomime.dart';
 import 'package:mordakte/handgriffe/pantomime_spiel.dart';
 import 'package:mordakte/handgriffe/streifen.dart';
@@ -51,6 +81,7 @@ import 'package:mordakte/handgriffe/bilderreihe_spiel.dart';
 import 'package:mordakte/handgriffe/waage.dart';
 import 'package:mordakte/handgriffe/waage_spiel.dart';
 import 'package:mordakte/handgriffe/bild/laufwaage.dart';
+import 'package:mordakte/handgriffe/bild/souffleur.dart';
 import 'package:mordakte/handgriffe/tasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/tastuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
@@ -58,6 +89,8 @@ import 'package:mordakte/handgriffe/sicherungen.dart';
 import 'package:mordakte/handgriffe/sicherungen_spiel.dart';
 import 'package:mordakte/handgriffe/kurve.dart';
 import 'package:mordakte/handgriffe/kurve_spiel.dart';
+import 'package:mordakte/handgriffe/souffleur.dart';
+import 'package:mordakte/handgriffe/souffleur_spiel.dart';
 import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/zwerge.dart';
@@ -647,6 +680,667 @@ void main() {
         await gib(spiel.dinge.indexWhere((d) => d.id == spiel.loesung), '${id}_richtig');
         await _bild(t, '${id}_ende');
         await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'dunkelgang') {
+        final zustand = t.state(find.byType(Dunkelgang)) as dynamic, spiel = zustand.spiel as DunkelgangSpiel, u = zustand.einheit as double, g = zustand.flaeche as Size;
+        Offset am(double x, double y) => Offset(g.width * x, g.height * y) * u;
+        Gangblick blick() => zustand.blick as Gangblick;
+        Future<void> tritt() async {
+          await t.tapAt(am(spiel.links ? 0.35 : 0.65, 0.7));
+          await _ruhe(t, 2);
+        }
+
+        Future<void> zieh(Offset a, Offset b, {int n = 20, bool halten = false, String? halb}) async {
+          final f = await t.startGesture(a);
+          for (var i = 1; i <= n; i++) {
+            await f.moveTo(Offset.lerp(a, b, i / n)!);
+            await t.pump(const Duration(milliseconds: 40));
+            if (halb != null && i == n * 6 ~/ 10) await _bild(t, '${id}_$halb');
+          }
+          await f.up();
+        }
+
+        await _bild(t, '${id}_00');
+        for (var i = 0; i < 6; i++) {
+          await tritt();
+          if (i == 2) await _bild(t, '${id}_01');
+          await _ruhe(t, 9);
+        }
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_02');
+        await zieh(am(0.6, 0.7), am(0.6, 0.7) - Offset(0, 0.9 * g.shortestSide * u), halb: '03');
+        await t.pump(const Duration(milliseconds: 50));
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_04');
+        for (var k = 0; k < 200 && spiel.kipp == 0; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+          if (spiel.stueck == Gangstueck.stoss && spiel.t > 0.78 && spiel.t < 0.81) await _bild(t, '${id}_05');
+        }
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_06');
+        await t.tapAt(am(0.7, 0.7));
+        await _ruhe(t, 26);
+        await _bild(t, '${id}_07');
+        await zieh(am(0.8, 0.5), am(0.8, 0.5) - Offset(g.shortestSide * u * 0.95, 0), halb: '08');
+        await _ruhe(t, 16);
+        await _bild(t, '${id}_09');
+        for (var i = 0; i < 4; i++) {
+          await tritt();
+          await _ruhe(t, 9);
+          if (i == 1) await _bild(t, '${id}_10');
+        }
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_11');
+        for (var i = 0; i < 3; i++) {
+          await zieh(am(0.6, 0.6), am(0.6, 0.6) - Offset(g.shortestSide * u * 0.5, 0), halb: '12$i');
+          await _ruhe(t, 3);
+        }
+        await _ruhe(t, 18);
+        await _bild(t, '${id}_13');
+        Offset hand(Offset o) => blick().ort(o.dx, o.dy, Gangmaler.anrichte + 0.1) * u;
+        await zieh(hand(spiel.hand), hand(DunkelgangSpiel.dinge[1]), n: 12);
+        await _ruhe(t, 2);
+        await _bild(t, '${id}_14');
+        await zieh(hand(spiel.hand), hand(DunkelgangSpiel.leuchter), n: 12);
+        await t.pump(const Duration(milliseconds: 50));
+        await t.pump(const Duration(milliseconds: 50));
+        await _bild(t, '${id}_15');
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_16');
+        await zieh(am(0.5, 0.5), am(0.5, 0.5) + Offset(0, g.shortestSide * u * 0.5), halb: '17');
+        await _ruhe(t, 20);
+        for (var i = 0; i < 6; i++) {
+          await tritt();
+          if (i == 2) await _bild(t, '${id}_18');
+          await _ruhe(t, 2);
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_19');
+        final b = Gangmaler.brotOrt(blick());
+        await zieh((b + spiel.hand * g.shortestSide) * u, b * u);
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_20');
+        final f = await t.startGesture(am(0.5, 0.6));
+        for (var k = 0; k < 80 && !spiel.geschafft; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+          if (k == 24) await _bild(t, '${id}_21');
+        }
+        await f.up();
+        await _ruhe(t, 45);
+        await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'kuerzen') {
+        final zustand = t.state(find.byType(Kuerzen)) as dynamic, spiel = zustand.spiel as KuerzenSpiel, plan = zustand.plan as Kuerzplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.zettel(spiel.stapel.indexOf(spiel.saetze.length - 1)).$1.center * u);
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_01');
+        for (var n = 0; n < spiel.saetze.length; n++) {
+          await t.tapAt(plan.zettel(spiel.stapel.indexOf(n)).$1.center * u);
+          await _ruhe(t, 12);
+          if (n == 0) await _bild(t, '${id}_02');
+          for (final (k, w) in [...spiel.zuviel].indexed) {
+            final r = zustand.wort(w) as Rect, g = await t.startGesture(r.centerLeft * u);
+            await g.moveTo(r.center * u);
+            await t.pump(const Duration(milliseconds: 50));
+            if (n == 0 && k == 4) {
+              await _ruhe(t, 3);
+              await _bild(t, '${id}_03');
+            }
+            await g.moveTo(r.centerRight * u);
+            await g.up();
+            await t.pump(const Duration(milliseconds: 50));
+            if (n == 1 && k == 2) {
+              await t.tapAt((zustand.wort([for (final (x, w) in spiel.saetze[n].worte.indexed) if (w.kurz != null) x][3]) as Rect).center * u);
+              await _ruhe(t, 4);
+              await _bild(t, '${id}_04');
+              await _ruhe(t, 12);
+            }
+          }
+          await _ruhe(t, 18);
+          if (n < 2) await _bild(t, '${id}_1$n');
+          for (var k = 0; k < 90 && spiel.phase == Kuerzphase.sagt; k++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 14);
+          if (n == 3) await _bild(t, '${id}_22');
+          if (spiel.phase == Kuerzphase.weg) {
+            await _bild(t, '${id}_20');
+            for (var k = 0; k < 3; k++) {
+              await t.tapAt((plan.apparat - const Offset(0, 6)) * u);
+              await _ruhe(t, 3);
+            }
+            await _bild(t, '${id}_21');
+          }
+        }
+        await _ruhe(t, 45);
+        await _bild(t, '${id}_30');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'drahtschatten') {
+        final zustand = t.state(find.byType(Drahtschatten)) as dynamic, spiel = zustand.spiel as DrahtschattenSpiel, plan = zustand.plan as Drahtplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (final (n, i) in [...spiel.tisch].indexed) {
+          await t.tapAt(plan.knaeuel(n) * u);
+          await _ruhe(t, 5);
+          if (n == 0) await _bild(t, '${id}_01');
+          final g = await t.startGesture(plan.licht * u);
+          for (var k = 0; k < 40 && !spiel.erkannt.contains(i); k++) {
+            final (a, b) = spiel.rest(i);
+            await g.moveBy(Offset(-a.clamp(-0.12, 0.12) / 0.046, -b.clamp(-0.12, 0.12) / 0.046) * u);
+            await t.pump(const Duration(milliseconds: 50));
+            if (n == 0 && k == 7) await _bild(t, '${id}_02');
+          }
+          await g.up();
+          await _ruhe(t, 14);
+          await _bild(t, '${id}_1$i');
+          await _ruhe(t, 40);
+        }
+        await _ruhe(t, 16);
+        await _bild(t, '${id}_20');
+        await t.tapAt((plan.stempel - const Offset(0, 5)) * u);
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_21');
+        for (var k = 0; k < 12 && !spiel.geschafft; k++) {
+          for (var n = 0; n < spiel.blatt.length; n++) {
+            if (spiel.blatt[n] != n) {
+              spiel.ziehe(spiel.blatt.indexOf(n), n);
+              break;
+            }
+          }
+          await _ruhe(t, 3);
+        }
+        await _ruhe(t, 12);
+        await t.tapAt((plan.stempel - const Offset(0, 5)) * u);
+        await _ruhe(t, 45);
+        await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'magnettafel') {
+        final zustand = t.state(find.byType(Magnettafel)) as dynamic, spiel = zustand.spiel as MagnettafelSpiel, plan = zustand.plan as Tafelplan, u = zustand.einheit as double;
+        Offset da(int i) => (zustand.ort(i) as Offset) * u;
+        Future<void> haenge(int i, int p, [String? bild]) async {
+          final g = await t.startGesture(da(i));
+          await t.pump(const Duration(milliseconds: 50));
+          await g.moveTo(Offset.lerp(da(i), plan.platz(p).center * u, 0.5)!);
+          await t.pump(const Duration(milliseconds: 50));
+          await g.moveTo((plan.platz(p).center + Offset(1, plan.zettel.height * 0.4)) * u);
+          await _ruhe(t, 5);
+          if (bild != null) await _bild(t, '${id}_$bild');
+          await g.up();
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        final lose = [...spiel.lose];
+        await haenge(lose[0], lose[1], '01');
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_02');
+        await _ruhe(t, 14);
+        for (final i in lose) {
+          await haenge(i, i);
+          await _ruhe(t, 6);
+          if (i == lose[0]) await _bild(t, '${id}_03');
+        }
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_04');
+        for (var k = 0; k < 30 && spiel.tanzt; k++) {
+          await _ruhe(t, 6);
+          if (k == 1) await _bild(t, '${id}_05');
+          if (k == 5) await _bild(t, '${id}_06');
+          if (k.isEven) spiel.halte();
+        }
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_07');
+        for (final i in [...spiel.lose]) {
+          await haenge(i, i);
+          await _ruhe(t, 5);
+        }
+        await _ruhe(t, 45);
+        await _bild(t, '${id}_08');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'protokoll') {
+        final zustand = t.state(find.byType(Protokolltippen)) as dynamic, spiel = zustand.spiel as ProtokollSpiel, plan = zustand.plan as Protokollplan, u = zustand.einheit as double;
+        Offset platz(int i) => plan.ort(spiel.stapel.indexOf(i)) * u;
+        Offset hand(int h) => Offset(plan.x + h * 14 * plan.k, plan.walze + 34 * plan.k) * u;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(platz(spiel.saetze.length - 1));
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_01');
+        var gezeigt = <String>{};
+        for (var n = 0; n < spiel.saetze.length; n++) {
+          await t.tapAt(platz(n));
+          await _ruhe(t, 5);
+          for (var i = 0; i < 700 && spiel.laeuft; i++) {
+            final was = spiel.klemmt > 0 ? 'klemmt' : (spiel.trocken ? 'trocken' : (spiel.amRand ? 'rand' : (spiel.wartetPunkt ? 'punkt' : (i == 14 ? 'tippt$n' : ''))));
+            if (was.isNotEmpty && gezeigt.add(was)) {
+              if (!was.startsWith('tippt')) await _ruhe(t, 5);
+              await _bild(t, '${id}_$was');
+            }
+            if (spiel.klemmt > 0) {
+              final g = await t.startGesture(plan.punkt * u + Offset(0, 10 * u));
+              await g.moveBy(Offset(0, 4 * u));
+              await g.moveBy(Offset(0, 4 * u));
+              await g.up();
+            } else if (spiel.trocken) {
+              await t.tapAt(plan.spule * u);
+            } else if (spiel.amRand) {
+              await t.tapAt(Offset(plan.x, plan.walze - 8 * plan.k) * u);
+              await _ruhe(t, 3);
+            } else if (spiel.wartetPunkt) {
+              final g = await t.startGesture(hand(1));
+              await _ruhe(t, 8);
+              if (gezeigt.add('punkt2')) await _bild(t, '${id}_punkt2');
+              await _ruhe(t, 14);
+              await g.up();
+            } else {
+              await t.tapAt(hand(n == 1 && i < 12 ? -1 : spiel.naechste));
+              await t.pump(const Duration(milliseconds: 60));
+            }
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          await _ruhe(t, 1);
+          if (n == spiel.saetze.length - 1) await _bild(t, '${id}_x');
+          await _ruhe(t, 9);
+          if (n.isOdd || n > 4) await _bild(t, '${id}_${n + 1}d');
+        }
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_y');
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'diktat') {
+        final zustand = t.state(find.byType(Diktat)) as dynamic, spiel = zustand.spiel as DiktatSpiel, plan = zustand.plan as Diktatplan, schrift = zustand.schrift as Diktatschrift, u = zustand.einheit as double;
+        Offset platz(int i) => plan.platz(spiel.stapel.indexOf(i)) * u;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(platz(spiel.saetze.length - 1));
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_01');
+        for (var n = 0; n < spiel.saetze.length; n++) {
+          await t.tapAt(platz(n));
+          await _ruhe(t, 9);
+          await _bild(t, '${id}_${n + 1}a');
+          if (n == 0) {
+            await t.tapAt(plan.unten.center * u);
+            await _ruhe(t, 1);
+            await t.tapAt(plan.unten.center * u);
+            await _ruhe(t, 7);
+            await _bild(t, '${id}_${n + 1}b');
+          }
+          if (n == 1) {
+            await _ruhe(t, 90);
+            await _bild(t, '${id}_${n + 1}c');
+          }
+          for (var k = 0; k < 400 && spiel.laeuft; k++) {
+            if (!spiel.schreibt && spiel.winkt <= 0 && !spiel.ausgeredet) await t.tapAt(plan.unten.center * u);
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          await _ruhe(t, 14);
+          await _bild(t, '${id}_${n + 1}d');
+          if (n != 1 && spiel.saetze[n].falsch != null) {
+            await t.tapAt(schrift.worte[n][spiel.saetze[n].falsch!].center * u);
+            await _ruhe(t, 12);
+            await _bild(t, '${id}_${n + 1}e');
+          }
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_y');
+        await t.tapAt(schrift.worte[1][spiel.saetze[1].falsch!].center * u);
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_z');
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'dienst') {
+        final zustand = t.state(find.byType(Dienstabend)) as dynamic, spiel = zustand.spiel as DienstSpiel, plan = zustand.plan as Dienstaufteilung, u = zustand.einheit as double;
+        Offset da(Offset p) => plan.ausZimmer(p) * u;
+        Offset platz(int i) => plan.platz(spiel.blatt.indexOf(i).toDouble()) * u;
+        final pc = Platform.environment['GERAET'] == 'pc';
+        await _bild(t, '${id}_00');
+        await t.tapAt(platz(5));
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_01');
+        for (var n = 0; n < spiel.zeilen.length; n++) {
+          await _ruhe(t, n == 4 ? 46 : 20);
+          if (n == 4 && !pc) await _bild(t, '${id}_${n + 1}a');
+          await t.tapAt(platz(n));
+          await _ruhe(t, 16);
+          await _bild(t, '${id}_${n + 1}b');
+          for (var k = 0; k < spiel.motiv.griffe.length; k++) {
+            final halb = spiel.motiv.griffe.length == 1 || !pc;
+            switch (spiel.griff) {
+              case Traegt(:final von, :final nach, :final leise):
+                final f = await t.startGesture(da(von)), m = leise ? 60 : 16;
+                for (var i = 1; i <= m; i++) {
+                  await f.moveTo(da(Offset.lerp(von, nach, i / m)!));
+                  await t.pump(const Duration(milliseconds: 50));
+                  if (i == m ~/ 2 && halb) await _bild(t, '${id}_${n + 1}c$k');
+                }
+                await f.up();
+              case Reibt(:final wo):
+                final f = await t.startGesture(da(wo.center));
+                for (var i = 0; i < 60 && spiel.griffnummer == k; i++) {
+                  await f.moveTo(da(wo.center + Offset(12 * math.sin(i * 0.35), 2.0 * math.cos(i * 0.5))));
+                  await t.pump(const Duration(milliseconds: 50));
+                  if (i == 16 && halb) await _bild(t, '${id}_${n + 1}c$k');
+                }
+                await f.up();
+              case Klopft(:final wo, :final mal):
+                for (var i = 0; i < mal; i++) {
+                  await t.tapAt(da(wo.center));
+                  await _ruhe(t, 2);
+                  if (i == 0 && halb) await _bild(t, '${id}_${n + 1}c$k');
+                  await _ruhe(t, 7);
+                }
+              case Wartet():
+                final f = await t.startGesture(da(const Offset(30, 26)));
+                for (var i = 0; i < 90 && spiel.griffnummer == k && spiel.phase == Dienstphase.tun; i++) {
+                  await t.pump(const Duration(milliseconds: 50));
+                  if (i == (spiel.motiv == Dienstmotiv.donner ? 40 : 14) && halb) await _bild(t, '${id}_${n + 1}c$k');
+                }
+                await f.up();
+              case Weckt(:final von, :final ziele):
+                final f = await t.startGesture(da(von));
+                for (final (i, z) in ziele.indexed) {
+                  await f.moveTo(da(z + const Offset(0, 6)));
+                  await t.pump(const Duration(milliseconds: 50));
+                  await f.moveTo(da(z));
+                  await _ruhe(t, 3);
+                  if (i == 1 && halb) await _bild(t, '${id}_${n + 1}c$k');
+                }
+                await f.up();
+            }
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          await _ruhe(t, 6);
+          await _bild(t, '${id}_${n + 1}d');
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'souffleur') {
+        final zustand = t.state(find.byType(Souffleur)) as dynamic, spiel = zustand.spiel as SouffleurSpiel, u = zustand.einheit as double;
+        Offset ohr() => (zustand.ohr as Offset) * u;
+        Offset platz(int i) => (zustand.plan as Buehnenplan).platz(spiel.stapel.indexOf(i)) * u;
+        await _bild(t, '${id}_00');
+        Future<void> fluestere(int i, {String? halb}) async {
+          final f = await t.startGesture(platz(i));
+          await t.pump(const Duration(milliseconds: 50));
+          for (var k = 0; k < 200 && spiel.lage == Souffleurlage.wartet; k++) {
+            await f.moveTo(ohr());
+            await t.pump(const Duration(milliseconds: 50));
+            if (k == 22 && halb != null) await _bild(t, '${id}_$halb');
+          }
+          await f.up();
+        }
+
+        for (var n = 0; n < spiel.karten.length; n++) {
+          if (n == 0) {
+            await t.tapAt(platz(3));
+            await _ruhe(t, 2);
+          }
+          await _ruhe(t, 7);
+          // Am großen Bildschirm dauert jedes Bild so lange, dass sonst die Zeit nicht reicht.
+          if (Platform.environment['GERAET'] != 'pc') await _bild(t, '${id}_${n + 1}a');
+          await _ruhe(t, 9);
+          await _bild(t, '${id}_${n + 1}b');
+          if (n == 1) {
+            await _ruhe(t, 24);
+            await _bild(t, '${id}_${n + 1}c');
+            await fluestere(4);
+            await _ruhe(t, 6);
+            await _bild(t, '${id}_${n + 1}d');
+            await _ruhe(t, 14);
+          }
+          if (n == 5) {
+            for (final z in ['c', 'd']) {
+              await _ruhe(t, 8);
+              await _bild(t, '${id}_${n + 1}$z');
+            }
+          }
+          await fluestere(n, halb: '${n + 1}e');
+          await _ruhe(t, 10);
+          await _bild(t, '${id}_${n + 1}f');
+          for (var k = 0; k < 80 && spiel.lage == Souffleurlage.spricht; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          if (spiel.lage == Souffleurlage.pause) {
+            await _ruhe(t, 12);
+            await _bild(t, '${id}_${n + 1}g');
+            await t.dragFrom(platz(5), ohr() - platz(5));
+            final f = await t.startGesture(ohr());
+            await _ruhe(t, 9);
+            await f.up();
+            await _ruhe(t, 7);
+            await _bild(t, '${id}_${n + 1}h');
+            for (var k = 0; k < 120 && spiel.lage == Souffleurlage.pause; k++) {
+              await t.pump(const Duration(milliseconds: 50));
+            }
+          }
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'comic') {
+        final zustand = t.state(find.byType(Comicseite)) as dynamic, spiel = zustand.spiel as ComicSpiel, plan = zustand.plan as Comicplan, u = zustand.einheit as double;
+        Offset am(Offset p) => (plan.spielt.topLeft + p * (plan.spielt.width / Comicgriff.breit)) * u;
+        Future<void> zeig(int i) => t.tapAt(plan.lose[spiel.stapel.indexOf(i)].center * u);
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_0');
+        await zeig(spiel.bilder.length - 1);
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_0a');
+        await t.tap(find.byKey(const Key('comic-kleben')));
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_0b');
+        for (var n = 0; n < spiel.bilder.length; n++) {
+          await zeig(n);
+          await _ruhe(t, 8);
+          await zeig(n);
+          await _ruhe(t, 18);
+          await _bild(t, '${id}_${n + 1}a');
+          final g = spiel.bild.motiv.griff;
+          Future<void> halb() => _bild(t, '${id}_${n + 1}b');
+          switch (g) {
+            case Antippen(:final mal):
+              for (var k = 0; k < mal; k++) {
+                await t.tapAt(am(const Offset(20, 15)));
+                await t.pump(const Duration(milliseconds: 60));
+                if (k == mal ~/ 2) await halb();
+              }
+            case Halten(:final wo):
+              final f = await t.startGesture(am(wo.center));
+              for (var k = 0; k < 90 && spiel.phase == Comicphase.spielen; k++) {
+                await t.pump(const Duration(milliseconds: 50));
+                if (k == 26) await halb();
+              }
+              await f.up();
+            case Reiben(:final wo):
+              final f = await t.startGesture(am(wo.center));
+              for (var k = 0; k < 200 && spiel.phase == Comicphase.spielen; k++) {
+                await f.moveTo(am(wo.center + Offset(math.sin(k * 0.5) * 9, math.cos(k * 0.21) * 7)));
+                await t.pump(const Duration(milliseconds: 30));
+                if (k == 14) await halb();
+              }
+              await f.up();
+            case Fuehren(:final zuege):
+              for (final (z, (a, b)) in zuege.indexed) {
+                final f = await t.startGesture(am(a));
+                for (var k = 1; k <= 40; k++) {
+                  await f.moveTo(am(Offset.lerp(a, b, k / 40)!));
+                  await t.pump(const Duration(milliseconds: 50));
+                  if (z == zuege.length ~/ 2 && k == 20) await halb();
+                }
+                await f.up();
+              }
+          }
+          await _ruhe(t, 12);
+          await _bild(t, '${id}_${n + 1}c');
+          for (var k = 0; k < 60 && spiel.phase == Comicphase.schauen; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          await _ruhe(t, 14);
+          if (n == 2) await _bild(t, '${id}_${n + 1}d');
+        }
+        for (var k = 0; k < 60 && !spiel.fertig; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_9');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'knuell') {
+        final zustand = t.state(find.byType(Knuellpapiere)) as dynamic, spiel = zustand.spiel as KnuellSpiel, plan = zustand.plan as Knuellplan, u = zustand.einheit as double;
+        Future<void> zieh(Offset a, Offset b, [int n = 16]) async {
+          final g = await t.startGesture(a * u);
+          for (var i = 1; i <= n; i++) {
+            await g.moveTo(Offset.lerp(a, b, i / n)! * u);
+            await t.pump(const Duration(milliseconds: 25));
+          }
+          await g.up();
+        }
+
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_0');
+        for (var n = 0; n < spiel.blaetter.length; n++) {
+          final i = n == 0 ? spiel.blaetter.length - 1 : n - 1, b = spiel.blaetter[i], m = plan.mitte;
+          await t.tapAt(plan.platz(spiel.plaetze.indexOf(i)) * u);
+          await _ruhe(t, 8);
+          if (n == 0) {
+            for (var k = 0; k < 64; k++) {
+              await t.pump(const Duration(milliseconds: 50));
+            }
+            await _bild(t, '${id}_0p');
+          }
+          for (var k = 0; spiel.phase == Knuellphase.ziehen; k++) {
+            await zieh(m, m + Offset.fromDirection(k * 2.0, plan.blatt.width * 0.3), n == 1 && k == 0 ? 2 : 16);
+            if (k == 1 && n < 2) await _bild(t, '${id}_${n}a');
+          }
+          await _ruhe(t, 2);
+          if (n < 3) await _bild(t, '${id}_${n}b');
+          for (var k = 0; spiel.phase == Knuellphase.glaetten && k < 40; k++) {
+            await zieh(m, m + Offset(math.cos(k * 0.7) * plan.blatt.width * 0.52, math.sin(k * 0.7) * plan.blatt.height * 0.52));
+            if (n < 3 && k == 3) await _bild(t, '${id}_${n}c');
+          }
+          await _ruhe(t, 8);
+          if (n < 3) await _bild(t, '${id}_${n}d');
+          if (b.fremd) {
+            await t.tapAt(m * u);
+          } else {
+            if (n == 2) {
+              await t.tapAt((m + plan.zeilen[i].saetze[b.saetze.indexWhere((s) => !s.stimmt)].first.center) * u);
+              await _ruhe(t, 6);
+              await _bild(t, '${id}_${n}e');
+            }
+            await t.tapAt((m + plan.zeilen[i].saetze[b.saetze.indexWhere((s) => s.stimmt)].first.center) * u);
+          }
+          await _ruhe(t, 3);
+          if (n < 3) await _bild(t, '${id}_${n}f');
+          await _ruhe(t, 10);
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_7');
+        for (var i = 0; i < spiel.folge.length; i++) {
+          spiel
+            ..halte(i, i)
+            ..stelle();
+        }
+        spiel
+          ..halte(3, 2)
+          ..stelle();
+        await _ruhe(t, 6);
+        await t.tap(find.byKey(const Key('knuell-lies')));
+        for (var k = 0; k < 400 && spiel.stockt == null; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_8');
+        spiel
+          ..halte(2, 2)
+          ..stelle();
+        await _ruhe(t, 6);
+        await t.tap(find.byKey(const Key('knuell-lies')));
+        for (var k = 0; k < 400 && !spiel.fertig; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_9');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 7));
+        return;
+      }
+      if (s['handgriff'] == 'blitz') {
+        final zustand = t.state(find.byType(Blitzkamera)) as dynamic, spiel = zustand.spiel as BlitzSpiel, plan = zustand.plan as Blitzplan, u = zustand.einheit as double;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_0');
+        await t.tap(find.byKey(const Key('blitz-los')));
+        Future<void> bis(bool Function() w) async {
+          for (var k = 0; k < 900 && !w(); k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+        }
+
+        bool offen() => spiel.jetzt != null && !spiel.fotos.containsKey(spiel.jetzt) && spiel.lade >= 1 && spiel.stand(spiel.jetzt!, spiel.zeit).gut;
+        Vorbeistand s_() => spiel.stand(spiel.jetzt!, spiel.zeit);
+        await bis(() => spiel.zeit > 2.2);
+        await _bild(t, '${id}_1');
+        await t.tapAt(plan.suppe * u);
+        await t.pump(const Duration(milliseconds: 260));
+        await _bild(t, '${id}_2');
+        for (var n = 0; n < 9 && !spiel.geschafft; n++) {
+          await bis(() => spiel.geschafft || offen() || n == 3 && spiel.jetzt == 3 && spiel.zeit > 4.2 && spiel.lade >= 1 || spiel.jetzt == 4 && n == 4 && spiel.zeit > 2.6 && spiel.lade >= 1);
+          if (spiel.geschafft) break;
+          await t.pump(const Duration(milliseconds: 50));
+          await t.pump(const Duration(milliseconds: 50));
+          await _bild(t, '${id}_3$n');
+          await t.tapAt(plan.brust(s_()) * u);
+          await t.pump(const Duration(milliseconds: 50));
+          for (var k = 0; k < 6; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          await _bild(t, '${id}_4$n');
+          for (var k = 0; k < 14; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          if (n == 0) await _bild(t, '${id}_5');
+        }
+        await bis(() => spiel.geschafft);
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_6');
+        await bis(() => spiel.fertig);
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 7));
         return;
       }
       if (s['handgriff'] == 'kette') {

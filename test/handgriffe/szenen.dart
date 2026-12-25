@@ -734,6 +734,196 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const dunkelgangSzene = <String, Object?>{
+  'handgriff': 'dunkelgang',
+  'id': 'dunkelgang',
+  'titel': 'Zehn Schritte',
+  'auftrag': 'Geh den Weg nach.',
+  'stationen': [
+    {'id': 'aufbruch', 'text': 'Geh hin.'},
+    {'id': 'klappe', 'text': 'Es wird dunkel.'},
+    {'id': 'stoss', 'text': 'Entschuldigung.'},
+    {'id': 'licht', 'text': 'Kerzen.'},
+    {'id': 'gurt', 'text': 'Halt!'},
+    {'id': 'greifen', 'text': 'Das Nächstbeste.'},
+    {'id': 'schluessel', 'text': 'Weg hier.'},
+    {'id': 'brot', 'text': 'Eine Hand.'},
+  ],
+  'acht': 'Schritt acht.',
+  'satz': 'Nicht anfassen.',
+  'fort': 'Nur Luft.',
+};
+
+const kuerzenSzene = <String, Object?>{
+  'handgriff': 'kuerzen',
+  'id': 'kuerzen',
+  'titel': 'Der Abend, der Reihe nach',
+  'auftrag': 'Welcher Satz kommt als Nächstes?',
+  'aussehen': {'hair': '#8d857a', 'gender': 'm', 'feature': 'Brille'},
+  'zulang': 'Kürzer!',
+  'fehlt': ['Da fehlt etwas.'],
+  'weg': 'Es knackt.',
+  'wieder': 'Na endlich.',
+  'saetze': [
+    {'id': 'dolch', 'lang': 'Also, ich drücke so ganz nebenbei den Theaterdolch an, und er klickt sogar richtig nett.', 'kurz': 'Ich drücke den Theaterdolch an, er klickt.', 'gut': 'Er klickt.'},
+    {'id': 'tausch', 'lang': 'Jemand, weiß der Himmel wer, legt ganz heimlich den echten Brieföffner an seine Stelle.', 'kurz': 'Jemand legt den echten Brieföffner an seine Stelle.', 'frueh': 'An wessen Stelle?'},
+    {'id': 'hand', 'lang': 'Seine Hand, Chef, rutscht dann ganz langsam von der Lehne.', 'kurz': 'Seine Hand rutscht von der Lehne.', 'gut': 'Ich weiß.', 'frueh': 'Halt.'},
+  ],
+};
+
+const drahtschattenSzene = <String, Object?>{
+  'handgriff': 'drahtschatten',
+  'id': 'drahtschatten',
+  'titel': 'Donnerstag, der Reihe nach',
+  'auftrag': 'Dreh den Draht.',
+  'kopf': 'Protokoll',
+  'ordnung': 'Jetzt die Reihenfolge.',
+  'stimmt': 'Es stimmt.',
+  'figuren': [
+    {'id': 'hammer', 'motiv': 'hammer', 'text': 'Clara nimmt den Hammer.', 'gut': 'Der Hammer.'},
+    {'id': 'grammophon', 'motiv': 'grammophon', 'text': 'Sie stellt die Musik an.', 'frueh': 'Das Kissen war schon leer.'},
+    {'id': 'kurbel', 'motiv': 'kurbel', 'text': 'Sie dreht die Kurbel am Telefon.', 'gut': 'Das Telefon.', 'frueh': 'Noch nicht.'},
+    {'id': 'siegel', 'motiv': 'siegel', 'text': 'Sie schließt die Tür.', 'frueh': 'Erst klingelte es.'},
+  ],
+};
+
+const magnettafelSzene = <String, Object?>{
+  'handgriff': 'magnettafel',
+  'id': 'magnettafel',
+  'titel': 'Der Ablaufplan',
+  'auftrag': 'Häng die Magnete zurück.',
+  'tanz': 'Nicht an die Wand!',
+  'haengt': 'Alles hängt!',
+  'zettel': [
+    {'id': 'nachtisch', 'um': '21.00', 'text': 'Nachtisch', 'bild': 'eisbecher', 'spur': 'sahne', 'gut': 'Der zweite!', 'falsch': 'Da ist Sahne!'},
+    {'id': 'pause', 'um': '21.30', 'text': 'Pause zum Aufatmen', 'bild': 'teetasse'},
+    {'id': 'kerzen', 'um': '22.00', 'text': 'Herr Schneider zündet die Kerzen an', 'bild': 'kerze', 'spur': 'leuchter', 'falsch': 'Drei Arme!'},
+    {'id': 'kamin', 'um': '23.30', 'text': 'Kamin', 'bild': 'scheit', 'spur': 'russ'},
+    {'id': 'torte', 'um': '00.00', 'text': 'Torte', 'bild': 'torte', 'spur': 'hut', 'falsch': 'Da ist ein Hut!'},
+    {'id': 'aufraeumen', 'um': '00.30', 'text': 'Aufräumen', 'bild': 'muellsack'},
+  ],
+};
+
+const protokollSzene = <String, Object?>{
+  'handgriff': 'protokoll',
+  'id': 'protokoll',
+  'titel': 'Was wirklich war',
+  'auftrag': 'Tippe das Protokoll.',
+  'kopf': 'Punkt eins: Was wirklich war.',
+  'rand': 'Halt!',
+  'klemmt': 'Verhakt!',
+  'trocken': 'Das Band ist müde!',
+  'zart': 'Viel zu zart!',
+  'saetze': [
+    {'id': 'kiste', 'text': 'Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.', 'gut': 'Eingegraben!'},
+    {'id': 'fruehstueck', 'text': 'Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.', 'frueh': 'Noch nicht!'},
+    {'id': 'loch', 'text': 'Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.', 'frueh': 'Moment!'},
+    {'id': 'sitzung', 'text': 'Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.', 'gut': 'Elf Minuten!'},
+    {'id': 'frage', 'text': 'Jemand fragt.', 'gut': 'Der hält!', 'frueh': 'Nein!'},
+  ],
+};
+
+const diktatSzene = <String, Object?>{
+  'handgriff': 'diktat',
+  'id': 'diktat',
+  'titel': 'Der ganze Sachverhalt',
+  'auftrag': 'Diktiere, was geschah.',
+  'kopf': 'Sachverhalt',
+  'schnell': 'Langsam.',
+  'halb': 'Punkt?',
+  'offen': 'Da stimmt etwas nicht.',
+  'falsch': ['Das stimmt so.'],
+  'saetze': [
+    {'id': 'taler', 'kurz': 'Der Taler', 'text': 'Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.', 'gut': 'Ach so, der Taler.', 'hoert': 'Beim großen Gelächter verschwand der Falter aus Versehen in einer Strickjacke.'},
+    {'id': 'heft', 'kurz': 'Das Heft', 'text': 'Merle fand in ihrem Heft einen halben Satz und bekam Angst.', 'gut': 'Kein Schatz.', 'frueh': 'Welches Heft?', 'hoert': 'Merle fand in ihrem Heft einen halben Schatz und bekam Angst.'},
+    {'id': 'zwei', 'kurz': 'Zwei Minuten', 'text': 'Sie legte ihn trotzdem zurück, zwei Minuten zu früh.', 'gut': 'Zu früh.'},
+    {'id': 'ganz', 'kurz': 'Der ganze Satz', 'text': 'Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.', 'gut': 'Den ganzen.', 'frueh': 'Heute?'},
+  ],
+};
+
+const dienstSzene = <String, Object?>{
+  'handgriff': 'dienst',
+  'id': 'dienst',
+  'titel': 'Der wahre Mittwoch',
+  'auftrag': 'Geh den Abend nach.',
+  'kopf': 'Mittwoch',
+  'klirrt': 'Das hat man oben gehört.',
+  'zeilen': [
+    {'id': 'tee', 'was': 'tee', 'um': '10.00', 'text': 'Tee ins Arbeitszimmer.', 'gut': 'Heiß.', 'nie': 'Keine Milch.'},
+    {'id': 'loeffel', 'was': 'loeffel', 'um': '10.30', 'text': 'Zwölf Löffel bereitlegen.', 'gut': 'Zwölf.', 'frueh': 'Erst der Tee.'},
+    {'id': 'schluessel', 'was': 'schluessel', 'um': '11.05', 'text': 'Durch die Halle. Leise.', 'gut': 'Fast kein Laut.'},
+    {'id': 'donner', 'was': 'donner', 'um': '11.10', 'text': 'Zum Donner.', 'gut': 'Dunkel.', 'frueh': 'Noch ist es still.'},
+    {'id': 'lampen', 'was': 'lampen', 'um': '11.20', 'text': 'Alle Lampen anzünden. Eine nicht.', 'gut': 'Vier Lampen.', 'nie': 'Diese nicht.'},
+    {'id': 'silber', 'was': 'silber', 'um': '11.25', 'text': 'Silber zu Silber.', 'gut': 'Es glänzt.'},
+    {'id': 'kissen', 'was': 'kissen', 'um': '11.35', 'text': 'Das Kissen aufschütteln.', 'gut': 'Rund.'},
+    {'id': 'klopfen', 'was': 'klopfen', 'um': '11.40', 'text': 'Anklopfen. Zweimal.', 'gut': 'Niemand.'},
+  ],
+};
+
+const souffleurSzene = <String, Object?>{
+  'handgriff': 'souffleur',
+  'id': 'souffleur',
+  'titel': 'Der leise König',
+  'auftrag': 'Flüstere, was fehlt.',
+  'karten': [
+    {'id': 'fenster', 'geste': 'fenster', 'text': 'Macht die Fenster auf.', 'tut': 'Zwei Flügel gehen auf.'},
+    {'id': 'furcht', 'geste': 'drohen', 'text': 'Man soll mich fürchten.', 'tut': 'Eine Faust.', 'falsch': 'Zu laut für hier.'},
+    {'id': 'krone', 'geste': 'krone', 'text': 'Wer kennt mich ohne Krone?', 'tut': 'Die Krone kommt ab.', 'pause': true},
+    {'id': 'platz', 'geste': 'platz', 'text': 'Dann setz dich zu mir.', 'tut': 'Da ist noch Platz.'},
+  ],
+  'psst': 'Pst.',
+  'falsch': ['Das kommt später.'],
+};
+
+const comicSzene = <String, Object?>{
+  'handgriff': 'comic',
+  'id': 'comic',
+  'titel': 'Der Weg des Blattes',
+  'auftrag': 'Kleb ein, was als Nächstes kam.',
+  'ort': 'schnee',
+  'quietscht': 'Quietsch.',
+  'bilder': [
+    {'id': 'brief', 'was': 'brief', 'text': 'Es kommt Post', 'gut': 'Schwarze Tinte.'},
+    {'id': 'tuch', 'was': 'taschentuch', 'text': 'Jemand putzt', 'gut': 'Sauber.', 'frueh': 'Erst die Post.'},
+    {'id': 'zehen', 'was': 'zehen', 'text': 'Jemand schleicht', 'gut': 'Leise.', 'frueh': 'Erst der Staub.'},
+    {'id': 'tuer', 'was': 'tuer', 'text': 'Eine Tür geht zu', 'gut': 'Noch leiser.', 'frueh': 'Die Tür steht noch offen.'},
+    {'id': 'wiegen', 'was': 'wiegen', 'text': 'Jemand wiegt etwas', 'gut': 'Zu leicht.'},
+    {'id': 'karl', 'was': 'seilbahn', 'text': 'Jemand hält eine Tür auf', 'gut': 'Danke.', 'frueh': 'Erst die andere Tür.'},
+  ],
+};
+
+const knuellSzene = <String, Object?>{
+  'handgriff': 'knuell',
+  'id': 'knuell',
+  'titel': 'Dürfte ich',
+  'auftrag': 'Streich die Blätter glatt.',
+  'blaetter': [
+    {'id': 'gruss', 'papier': 'karo', 'text': 'Guten Morgen, Herr Schneider.', 'gut': 'Damit fängt es an.', 'falsch': [{'text': 'Hallo, Sie da!', 'sagt': 'Lieber nicht.'}, {'text': 'Sehr geehrte Schatulle,', 'sagt': 'Sie antwortet nicht.'}]},
+    {'id': 'leid', 'papier': 'serviette', 'text': 'Es tut mir leid.', 'gut': 'Der ist es.', 'frueh': 'Erst der Gruß.', 'falsch': [{'text': 'Es war der Kerzenständer.', 'sagt': 'Der war es nicht.'}]},
+    {'id': 'frage', 'papier': 'skizze', 'text': 'Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?', 'gut': 'Ein Fragezeichen.', 'frueh': 'Die Frage kommt zum Schluss.', 'falsch': [{'text': 'Dürfte ich vielleicht', 'sagt': 'Da hört es auf.'}, {'text': 'Ich zeichne jetzt.', 'sagt': 'Das ist keine Frage.'}]},
+  ],
+  'fremde': [{'id': 'drache', 'papier': 'tuete', 'text': 'Ein Drache.'}],
+  'reisst': 'Ratsch.',
+  'unterschrift': 'Fatma',
+};
+
+const blitzSzene = <String, Object?>{
+  'handgriff': 'blitz',
+  'id': 'blitz',
+  'titel': 'Wer geht da?',
+  'auftrag': 'Blitze, sobald die Tür aufgeht.',
+  'gaenge': [
+    {'wer': 'annika', 'name': 'Annika', 'uhr': [23, 50], 'ruf': 'Los!', 'text': 'Annika geht.'},
+    {'wer': 'annika', 'name': 'Annika', 'uhr': [23, 51], 'zurueck': true, 'text': 'Annika kommt.'},
+    {'wer': 'azad', 'name': 'Azad', 'uhr': [23, 52], 'art': 'klemmt', 'traegt': 'tasche', 'gang': 'gummi', 'text': 'Azad hängt fest.'},
+    {'wer': 'emre', 'name': 'Emre', 'uhr': [23, 52], 'art': 'sucht', 'text': 'Emre sucht.'},
+    {'wer': 'azad', 'name': 'Azad', 'uhr': [23, 53], 'art': 'zoegert', 'traegt': 'handy', 'text': 'Azad zögert.'},
+    {'wer': 'kamil', 'name': 'Kamil', 'uhr': [23, 56], 'art': 'schleicht', 'traegt': 'licht', 'gang': 'socke', 'text': 'Kamil schleicht.'},
+  ],
+  'suppe': 'Suppe.',
+  'falsch': ['Mauer.'],
+};
+
 const kettenSzene = <String, Object?>{
   'handgriff': 'kette',
   'id': 'kette',

@@ -470,6 +470,14 @@ class MetaStore extends ChangeNotifier {
 
   int get kapitelGeloest => _ermittlungen.length;
 
+  /// Der Film, der auf der Startseite zuletzt geöffnet wurde (`Filmtitel.id`): Dort geht sie beim nächsten Mal auf.
+  String? get zuletztGespielt => _get('zuletzt_gespielt');
+  void merkeGespielt(String film) => _put('zuletzt_gespielt', film);
+
+  /// Was man an der Abendkasse zuletzt gesagt hat (`Wunsch.alsText`).
+  String? get kasse => _get('kasse');
+  void merkeKasse(String wunsch) => _put('kasse', wunsch);
+
   /// Wann das Fenster für eine Bewertung im Store zuletzt an der Reihe war (`lib/geraet/bewertung.dart`).
   DateTime? get bewertungGefragt => switch (int.tryParse(_get('bewertung') ?? '')) { null => null, final z => DateTime.fromMillisecondsSinceEpoch(z) };
   void merkeBewertung(DateTime wann) => _put('bewertung', '${wann.millisecondsSinceEpoch}');

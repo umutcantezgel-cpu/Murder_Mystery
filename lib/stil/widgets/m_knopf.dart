@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../klang/klang.dart';
+import '../eingabe.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
-import 'm_rahmen.dart' show RahmenKnopf;
+import 'm_rahmen.dart' show MRahmen, RahmenKnopf;
+import 'm_taste.dart';
 
 /// Art eines Knopfs:
 /// - [haupt]: Fläche im Signalton der Akte, rechts schräg angeschnitten.
@@ -27,6 +29,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
     this.gross = false,
     this.semantik,
     this.ganzeWorte = false,
+    this.taste,
   });
 
   final String text;
@@ -48,6 +51,9 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
   /// Wörtern („Nachtminuten“) auf dem Handy. Passt ein Wort selbst in der
   /// kleinsten Schrift nicht neben das Symbol, entfällt das Symbol.
   final bool ganzeWorte;
+
+  /// Taste mit derselben Wirkung. Zu sehen nur, wo jemand an einer Tastatur sitzt und Platz ist.
+  final String? taste;
 
   @override
   bool get hauptaktion => art == MKnopfArt.haupt || art == MKnopfArt.gefahr;
@@ -131,6 +137,14 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
                     : beschriftung,
               )
             : mitSymbol(symbol);
+    final mitTaste = taste != null && Eingabe.tastatur && MRahmen.doppelseite(context);
+    final Widget ganz = mitTaste
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [Flexible(child: inhalt), const SizedBox(width: MMass.s12), MTaste(taste!, pad: 'A', farbe: art == MKnopfArt.haupt ? f.signalAuf : f.papier)],
+          )
+        : inhalt;
     final grund = art == MKnopfArt.gefahr ? const Color(0xFF9C1B2E) : f.signal;
     final auf = art == MKnopfArt.gefahr ? Colors.white : f.signalAuf;
     bool hat(Set<WidgetState> z, WidgetState w) => z.contains(w);
@@ -155,7 +169,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
             ),
             foregroundColor: WidgetStateProperty.resolveWith((z) => hat(z, WidgetState.disabled) ? f.papier.withValues(alpha: 0.5) : auf),
           ),
-          child: inhalt,
+          child: ganz,
         ),
       MKnopfArt.zweit => OutlinedButton(
           onPressed: onPressed,
@@ -169,7 +183,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
             foregroundColor: WidgetStateProperty.resolveWith((z) => f.papier.withValues(alpha: hat(z, WidgetState.disabled) ? 0.45 : 1)),
             side: WidgetStateProperty.resolveWith((z) => BorderSide(color: f.linieStark.withValues(alpha: hat(z, WidgetState.disabled) ? 0.18 : 0.42), width: 1.4)),
           ),
-          child: inhalt,
+          child: ganz,
         ),
       MKnopfArt.leise => TextButton(
           onPressed: onPressed,
@@ -181,7 +195,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
             textStyle: schrift.copyWith(decoration: TextDecoration.underline, decorationThickness: 1, decorationColor: f.akzentHell.withValues(alpha: 0.5)),
             shape: form,
           ),
-          child: inhalt,
+          child: ganz,
         ),
     };
     final breitKnopf = breit ? SizedBox(width: double.infinity, child: knopf) : knopf;

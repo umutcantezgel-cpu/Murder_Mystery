@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../ermittlung/bausteine.dart';
 import '../ermittlung/beweishand.dart';
@@ -65,7 +66,7 @@ class _Saal extends StatefulWidget {
   State<_Saal> createState() => _SaalState();
 }
 
-class _SaalState extends State<_Saal> {
+class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
   late final MetaStore _meta = context.read<MetaStore>();
   Verhandlung? _v;
   late final LookDef _look = _runde?.ichLook ?? detektivAussehen(_meta);
@@ -155,7 +156,7 @@ class _SaalState extends State<_Saal> {
     Stimmlager.instanz
       ..vorbereiten(_band)
       ..addListener(_holeStimme);
-    unawaited(_lade());
+    hole(_lade);
   }
 
   @override
@@ -510,7 +511,7 @@ class _SaalState extends State<_Saal> {
     final l = L.of(context);
     final v = _v;
     if (v == null) {
-      return Scaffold(body: MRahmen(titel: l.gericht_titel, untertitel: _zu ? l.gericht_zu : l.abend_laedt, aktionen: [MKnopf(text: _runde == null ? l.gericht_zurueck : l.gericht_zur_runde, onPressed: _raus)], child: const SizedBox.shrink()));
+      return Scaffold(body: MRahmen(titel: l.gericht_titel, untertitel: _zu ? l.gericht_zu : gescheitert ? l.warte_fehler : l.abend_laedt, aktionen: [if (gescheitert) MKnopf(text: l.abend_nochmal, onPressed: nochmalHolen), MKnopf(text: _runde == null ? l.gericht_zurueck : l.gericht_zur_runde, onPressed: _raus)], child: const SizedBox.shrink()));
     }
     if (_verraet) {
       return Scaffold(
