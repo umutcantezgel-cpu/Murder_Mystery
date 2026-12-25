@@ -68,7 +68,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                           const SizedBox(height: MMass.s12),
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: MKnopf(text: l.detektei_nochmal, art: MKnopfArt.zweit, onPressed: () => setState(() => _akten = AktenKatalog.laden())),
+                            child: MKnopf(text: l.detektei_nochmal, art: MKnopfArt.zweit, onPressed: () => setState(() { _akten = AktenKatalog.laden(); })),
                           ),
                         ],
                       ),

@@ -25,6 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../test/schriften.dart';
 
 const _wege = [
+  Routes.start, '/titel', '/ermittlung/geschichte/01', '/ermittlung/ravensmoor/01', '/beschattung/mittwoch', '/geschichte/radio/1', Routes.klassik, Routes.cases, Routes.collection, Routes.online, //
   Routes.zeitung, '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', //
   Routes.puppenhaus, Routes.puppenrunde, Routes.ohrenzeuge, Routes.peilwagen, '${Routes.peilwagen}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, //
   '/einsatz/ravensmoor_1', Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', //
@@ -116,11 +117,21 @@ void ohneNetz({int teil = 0, int von = 1}) {
             await warte(n == _Netz.da ? 25 : 14);
             gelesen[n] = worte();
             if (Platform.environment['WORTE'] != null) stdout.writeln('$weg ${n.name}: ${gelesen[n]!.length > 260 ? gelesen[n]!.substring(0, 260) : gelesen[n]}');
+            // Ist das Netz wieder da, holt „Nochmal versuchen“ die Seite an Ort und Stelle.
+            final nochmal = find.text(lookupL(const Locale('de')).abend_nochmal);
+            if (n == _Netz.weg && nochmal.evaluate().isNotEmpty) {
+              netz = _Netz.da;
+              rootBundle.clear();
+              await t.tap(nochmal.first);
+              await warte(14);
+              if (nochmal.evaluate().isNotEmpty) funde.add('„Nochmal versuchen“ hilft nicht');
+              stdout.writeln('$weg: nochmal versucht');
+            }
             for (var i = 0; i < 6 && ort() != Routes.start; i++) {
               await t.sendKeyEvent(LogicalKeyboardKey.escape);
               await warte(6);
             }
-            if (ort() != Routes.start && n != _Netz.da) funde.add('${n.name}: B führt nicht zur Startseite, Schluss bei ${ort()}');
+            if (ort() != Routes.start && netz != _Netz.da) funde.add('${n.name}: B führt nicht zur Startseite, Schluss bei ${ort()}');
             if (ort() != Routes.start) {
               final k = wege().navigatorKey.currentContext!;
               if (k.mounted) GoRouter.of(k).go(Routes.start);
