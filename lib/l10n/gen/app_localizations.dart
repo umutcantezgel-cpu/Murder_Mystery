@@ -12619,6 +12619,12 @@ abstract class L {
   /// **'Neu im Notizbuch'**
   String get ermittlung_neu_notiert;
 
+  /// Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergehen'**
+  String get ermittlung_weitergehen;
+
   /// No description provided for @ermittlung_zeigen.
   ///
   /// In de, this message translates to:

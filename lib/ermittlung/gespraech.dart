@@ -124,7 +124,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                   ),
                 ),
               ),
-              Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit)),
+              Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit, fertig: themen.every(stand.gefragt))),
             ],
           );
           return Stack(
@@ -199,8 +199,9 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
     );
   }
 
-  /// Beweise in der Tasche und, wenn man genug weiß, der Schritt zum Verhör.
-  Widget _griffe(L l, Verhoer? verhoer, bool breit) {
+  /// Beweise in der Tasche und, wenn man genug weiß, der Schritt zum Verhör. Ist alles gefragt ([fertig]), geht es
+  /// mit derselben Taste hinaus, sonst stellte sie die letzte Frage immer wieder.
+  Widget _griffe(L l, Verhoer? verhoer, bool breit, {required bool fertig}) {
     final buch = widget.stand.notizbuch;
     return Wrap(
       spacing: MMass.s12,
@@ -219,6 +220,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
           ),
         if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => widget.onVerhoer(verhoer)),
         if (widget.onFrueher case final f?) MKnopf(text: l.kartei_frueher, art: MKnopfArt.leise, icon: Icons.history_rounded, onPressed: f),
+        if (fertig) MKnopf(key: const ValueKey('weitergehen'), text: l.ermittlung_weitergehen, art: verhoer == null ? MKnopfArt.haupt : MKnopfArt.zweit, taste: verhoer == null ? 'E' : null, icon: Icons.directions_walk_rounded, onPressed: widget.onZu),
       ],
     );
   }

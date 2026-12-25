@@ -6920,6 +6920,10 @@
   "ermittlung_weiter": "Weiter",
   "ermittlung_schliessen": "Schließen",
   "ermittlung_neu_notiert": "Neu im Notizbuch",
+  "ermittlung_weitergehen": "Weitergehen",
+  "@ermittlung_weitergehen": {
+    "description": "Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt"
+  },
   "ermittlung_zeigen": "Etwas zeigen",
   "ermittlung_sprechen": "Ansprechen",
   "ermittlung_ding_oeffnen": "Öffnen",

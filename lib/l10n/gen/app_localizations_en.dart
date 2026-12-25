@@ -7504,6 +7504,9 @@ class LEn extends L {
   String get ermittlung_neu_notiert => 'New in your notebook';
 
   @override
+  String get ermittlung_weitergehen => 'Move on';
+
+  @override
   String get ermittlung_zeigen => 'Show something';
 
   @override

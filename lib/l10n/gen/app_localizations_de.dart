@@ -7528,6 +7528,9 @@ class LDe extends L {
   String get ermittlung_neu_notiert => 'Neu im Notizbuch';
 
   @override
+  String get ermittlung_weitergehen => 'Weitergehen';
+
+  @override
   String get ermittlung_zeigen => 'Etwas zeigen';
 
   @override
