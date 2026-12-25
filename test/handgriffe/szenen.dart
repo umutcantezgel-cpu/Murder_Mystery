@@ -734,6 +734,26 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const dunkelgangSzene = <String, Object?>{
+  'handgriff': 'dunkelgang',
+  'id': 'dunkelgang',
+  'titel': 'Zehn Schritte',
+  'auftrag': 'Geh den Weg nach.',
+  'stationen': [
+    {'id': 'aufbruch', 'text': 'Geh hin.'},
+    {'id': 'klappe', 'text': 'Es wird dunkel.'},
+    {'id': 'stoss', 'text': 'Entschuldigung.'},
+    {'id': 'licht', 'text': 'Kerzen.'},
+    {'id': 'gurt', 'text': 'Halt!'},
+    {'id': 'greifen', 'text': 'Das Nächstbeste.'},
+    {'id': 'schluessel', 'text': 'Weg hier.'},
+    {'id': 'brot', 'text': 'Eine Hand.'},
+  ],
+  'acht': 'Schritt acht.',
+  'satz': 'Nicht anfassen.',
+  'fort': 'Nur Luft.',
+};
+
 const comicSzene = <String, Object?>{
   'handgriff': 'comic',
   'id': 'comic',

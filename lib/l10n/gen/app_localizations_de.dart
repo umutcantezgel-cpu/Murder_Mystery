@@ -11100,6 +11100,48 @@ class LDe extends L {
       'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
 
   @override
+  String get handgriff_dunkelgang_gehen =>
+      'Links, rechts. Tippe immer auf den Fuß, der dran ist.';
+
+  @override
+  String get handgriff_dunkelgang_klappe => 'Schieb die Klappe nach oben.';
+
+  @override
+  String get handgriff_dunkelgang_still => 'Bleib ganz still stehen.';
+
+  @override
+  String get handgriff_dunkelgang_fangen => 'Fang dich mit dem rechten Fuß.';
+
+  @override
+  String get handgriff_dunkelgang_drehen => 'Dreh dich, bis du etwas siehst.';
+
+  @override
+  String get handgriff_dunkelgang_weiter => 'Geh auf das Licht zu.';
+
+  @override
+  String get handgriff_dunkelgang_los => 'Zieh dich los.';
+
+  @override
+  String get handgriff_dunkelgang_greifen =>
+      'Such mit der Hand nach einem Halt.';
+
+  @override
+  String get handgriff_dunkelgang_bund => 'Zieh den Bund vom Haken.';
+
+  @override
+  String get handgriff_dunkelgang_lauf => 'Lauf.';
+
+  @override
+  String get handgriff_dunkelgang_brot => 'Versteck die Schlüssel.';
+
+  @override
+  String get handgriff_dunkelgang_hand => 'Halt die Hand fest.';
+
+  @override
+  String get handgriff_dunkelgang_tipp =>
+      'Hier kannst du nichts falsch machen. Geh einfach mit.';
+
+  @override
   String get handgriff_comic_hilfe =>
       'Sieh dir die losen Bilder an. Welches kommt zuerst?';
 

@@ -11056,6 +11056,49 @@ class LEn extends L {
       'When the other side leans back, pull harder. When it goes slack, ease off.';
 
   @override
+  String get handgriff_dunkelgang_gehen =>
+      'Left, right. Always tap the foot whose turn it is.';
+
+  @override
+  String get handgriff_dunkelgang_klappe => 'Push the flap up.';
+
+  @override
+  String get handgriff_dunkelgang_still => 'Stand quite still.';
+
+  @override
+  String get handgriff_dunkelgang_fangen =>
+      'Catch yourself with your right foot.';
+
+  @override
+  String get handgriff_dunkelgang_drehen => 'Turn until you can see something.';
+
+  @override
+  String get handgriff_dunkelgang_weiter => 'Walk towards the light.';
+
+  @override
+  String get handgriff_dunkelgang_los => 'Pull yourself free.';
+
+  @override
+  String get handgriff_dunkelgang_greifen =>
+      'Reach for something to hold on to.';
+
+  @override
+  String get handgriff_dunkelgang_bund => 'Pull the keys off the hook.';
+
+  @override
+  String get handgriff_dunkelgang_lauf => 'Run.';
+
+  @override
+  String get handgriff_dunkelgang_brot => 'Hide the keys.';
+
+  @override
+  String get handgriff_dunkelgang_hand => 'Hold on to the hand.';
+
+  @override
+  String get handgriff_dunkelgang_tipp =>
+      'You can’t do anything wrong here. Just go along with it.';
+
+  @override
   String get handgriff_comic_hilfe =>
       'Have a look at the loose pictures. Which one comes first?';
 

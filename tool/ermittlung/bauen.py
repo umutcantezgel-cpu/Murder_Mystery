@@ -508,6 +508,15 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
+        if t.typ in ('station', 'anfang', 'acht', 'satz', 'fort') and szene['handgriff'] == 'dunkelgang':
+            if t.typ == 'station':
+                # `+station klappe` und darunter, was in dem Augenblick dasteht. Die acht Stationen liegen fest
+                if t.id not in ('aufbruch', 'klappe', 'stoss', 'licht', 'gurt', 'greifen', 'schluessel', 'brot'):
+                    raise Fehler(f'Zeile {t.nr}: die Station „{t.id}“ gibt es nicht')
+                szene.setdefault('stationen', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('bild', 'anfang', 'quietscht') and szene['handgriff'] == 'comic':
             if t.typ == 'bild':
                 # `+bild hilde was=einwurf` mit `# ` und dem Satz zum Bild, darunter, was dasteht, wenn es fertig ist, mit `! `, was

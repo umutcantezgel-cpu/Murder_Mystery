@@ -18083,6 +18083,84 @@ abstract class L {
   /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
   String get handgriff_faust_tipp_halte;
 
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Links, rechts. Tippe immer auf den Fuß, der dran ist.'**
+  String get handgriff_dunkelgang_gehen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Klappe nach oben.'**
+  String get handgriff_dunkelgang_klappe;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib ganz still stehen.'**
+  String get handgriff_dunkelgang_still;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fang dich mit dem rechten Fuß.'**
+  String get handgriff_dunkelgang_fangen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh dich, bis du etwas siehst.'**
+  String get handgriff_dunkelgang_drehen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Geh auf das Licht zu.'**
+  String get handgriff_dunkelgang_weiter;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh dich los.'**
+  String get handgriff_dunkelgang_los;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Such mit der Hand nach einem Halt.'**
+  String get handgriff_dunkelgang_greifen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Bund vom Haken.'**
+  String get handgriff_dunkelgang_bund;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf.'**
+  String get handgriff_dunkelgang_lauf;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Versteck die Schlüssel.'**
+  String get handgriff_dunkelgang_brot;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt die Hand fest.'**
+  String get handgriff_dunkelgang_hand;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kannst du nichts falsch machen. Geh einfach mit.'**
+  String get handgriff_dunkelgang_tipp;
+
   /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
   ///
   /// In de, this message translates to:
