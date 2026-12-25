@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../app/wartebild.dart';
 import '../bunterabend/vorhang/staffel.dart' show lookAusDemTheater;
 import '../detektei/programm.dart';
 import '../detektei/schreibtisch.dart' show GanzeWorte;
@@ -110,9 +111,14 @@ class KasseSeiteState extends State<KasseSeite> {
             future: _programm,
             builder: (context, snap) => snap.hasData
                 ? _seite(context, snap.data!)
-                : snap.hasError
-                ? Center(child: MKnopf(text: L.of(context).detektei_nochmal, onPressed: () => setState(() => _programm = Programm.laden())))
-                : const SizedBox.expand(),
+                : Wartebild(
+                    onZurueck: () => context.go(widget.zurueck),
+                    nochmal: snap.hasError && snap.connectionState == ConnectionState.done
+                        ? () => setState(() {
+                            _programm = Programm.laden();
+                          })
+                        : null,
+                  ),
           ),
         ),
       ),

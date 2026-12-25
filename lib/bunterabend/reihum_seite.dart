@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../alibi/stuhlreihe.dart';
 import '../alibi/teile.dart' show Tischseite;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../klang/klang.dart';
@@ -31,7 +32,7 @@ class BunterabendReihumSeite extends StatefulWidget {
   State<BunterabendReihumSeite> createState() => BunterabendReihumSeiteState();
 }
 
-class BunterabendReihumSeiteState extends State<BunterabendReihumSeite> {
+class BunterabendReihumSeiteState extends State<BunterabendReihumSeite> with Inhaltholer<BunterabendReihumSeite> {
   /// Immer derselbe Lauf: So geht ein unterbrochener Abend dort weiter, wo er war.
   static const _spiel = RundenKapitel(id: RundenKapitel.bunterabend, lauf: 'reihum', mitgenommen: {}, merker: {});
 
@@ -46,9 +47,11 @@ class BunterabendReihumSeiteState extends State<BunterabendReihumSeite> {
     if (widget.vorrat case final v?) {
       _setzeAn(v);
     } else {
-      unawaited(Bunterabendvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _setzeAn(v));
-      }));
+      hole(() async {
+        final v = await Bunterabendvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _setzeAn(v));
+      });
     }
   }
 
@@ -90,10 +93,10 @@ class BunterabendReihumSeiteState extends State<BunterabendReihumSeite> {
 
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), v = _v;
-    if (v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    void zurueck() => context.go(Routes.bunterabendTreffen);
+    if (v == null) return MZurueck(onZurueck: zurueck, child: wartebild(zurueck));
     if (runde case final r?) return BunterabendTisch(key: ObjectKey(r), runde: r, vorrat: v, onRaus: () => setState(_raeume));
     final s = MSchrift.von(context), breit = MRahmen.doppelseite(context);
-    void zurueck() => context.go(Routes.bunterabendTreffen);
     return MZurueck(
       onZurueck: zurueck,
       child: Tischseite(
