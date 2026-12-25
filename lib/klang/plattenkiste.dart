@@ -144,7 +144,7 @@ const platten = [
   Platte('spiel_sendung', 'Studio B, bitte Ruhe', Color(0xFF4F8A6B), kapitel: 'spiel:hoeren', rueckseite: 'Zwei verschiedene Schuhe', rueckstueck: 'spiel_ohr', zugabe: 'Einer fehlt noch', zugabestueck: 'spiel_runde'),
   Platte('spiel_bunt_hinten', 'Auf losen Brettern', Color(0xFFB88A3E), kapitel: 'spiel:vorhang'),
   Platte('spiel_kasse', 'Kassandra behält recht', Color(0xFFB3301F), kapitel: 'spiel:kasse'),
-  Platte('spiel_unruh', 'Die Uhr geht vor', Color(0xFF9B7A4A), kapitel: 'spiel:tisch'),
+  Platte('spiel_unruh', 'Die Uhr geht vor', Color(0xFF9B7A4A), kapitel: 'spiel:tisch', rueckseite: 'Ich sag es nur dir', rueckstueck: 'spiel_geruecht'),
   Platte('spiel_buero', 'Hier wird aufgemacht', Color(0xFFD98E4A), kapitel: 'spiel:buero'),
   Platte('spiel_peilwagen', 'Links ist es leiser', Color(0xFF6E86B8), kapitel: 'spiel:peilen', rueckseite: 'Zwei Wagen, ein Fuchs', rueckstueck: 'spiel_jagd', zugabe: 'Drei Sekunden Fenster', zugabestueck: 'spiel_augenzeuge'),
 ];
