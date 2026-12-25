@@ -49,6 +49,8 @@ class SchranktischState extends State<Schranktisch> with AmTisch<Schranktisch, H
   @override
   bool hoert(String von) => tisch.sitzt(von);
   @override
+  Color stiftVon(String id) => abendstift(widget.abend, id);
+  @override
   List<Tischruf> zurufe(L l) => [
     (id: 'moment', text: l.unruh_ruf_moment),
     (id: 'langsam', text: l.unruh_ruf_langsam),
@@ -172,6 +174,7 @@ class SchranktischState extends State<Schranktisch> with AmTisch<Schranktisch, H
 
   Widget _leiste(BuildContext context, {Set<int> fertig = const {}}) => Tischleiste(
     leute: [for (final (id, _) in tisch.sitze) _platz(id)],
+    farben: [for (final (id, _) in tisch.sitze) stiftVon(id)],
     da: [for (final _ in tisch.sitze) true],
     dran: {?tisch.platz(tisch.amSchrank)},
     fertig: fertig,
@@ -223,11 +226,9 @@ class SchranktischState extends State<Schranktisch> with AmTisch<Schranktisch, H
           zimmer(l.unruh_am_schrank, l.unruh_am_schrank_text, [t.amSchrank], Icons.door_sliding_rounded),
           const SizedBox(height: 10),
           zimmer(l.unruh_handbuch, t.leser.length > 1 ? l.unruh_am_buch_viele : l.unruh_am_buch_text, t.leser, Icons.menu_book_rounded),
-          const SizedBox(height: 22),
+          SizedBox(height: gegner == null ? 22 : 10),
           if (gegner case final g?) ...[
-            Text(l.unruh_gegen(Mannschaft.name(l, g.$1)), style: s.ueberschrift.copyWith(fontSize: breit ? 26 : 21, height: 1.15)),
-            const SizedBox(height: 8),
-            Mannschaftskarte(g.$1, leute: _leute(g.$2), vorn: g.$2.amSchrank),
+            Mannschaftskarte(g.$1, titel: l.unruh_gegen(Mannschaft.name(l, g.$1)), leute: _leute(g.$2), vorn: g.$2.amSchrank),
             const SizedBox(height: 22),
           ],
           Hausregeln(schritte: [_amSchrank ? l.unruh_schrank_1 : l.unruh_buch_1, l.unruh_so_2, l.unruh_so_3, if (gegner != null) l.unruh_wette_regel]),

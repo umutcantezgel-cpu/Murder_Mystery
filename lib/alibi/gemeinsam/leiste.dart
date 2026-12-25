@@ -35,7 +35,7 @@ typedef Tischruf = ({String id, String text});
 
 /// Alle am Tisch in einer Reihe: wer dran ist, wer schon fertig ist, wer gerade fehlt. Daneben die Zurufe.
 class Tischleiste extends StatefulWidget {
-  const Tischleiste({super.key, required this.leute, required this.da, required this.dran, required this.fertig, this.blase, required this.rufe, required this.onRuf});
+  const Tischleiste({super.key, required this.leute, required this.da, required this.dran, required this.fertig, this.farben = stiftfarben, this.blase, required this.rufe, required this.onRuf});
   final List<Platz> leute;
   final List<bool> da;
   final Set<int> dran, fertig;
@@ -116,7 +116,7 @@ class _TischleisteState extends State<Tischleiste> {
             clipBehavior: Clip.none,
             children: [
               if (dran) Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle, color: f.akzent))),
-              Positioned(left: 2, top: 2, child: Kopf(p, stiftfarben[i], groesse: g, name: false)),
+              Positioned(left: 2, top: 2, child: Kopf(p, widget.farben[i], groesse: g, name: false)),
               // Kein Opacity über dem Bild: Ein Schleier darüber kostet nichts.
               if (!da) Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle, color: f.grund.withValues(alpha: 0.7)))),
               if (fertig || !da)

@@ -24,8 +24,11 @@ Color abendstift(Hausabend abend, String id) => stiftfarben[(abend.platz(id) ?? 
 
 /// Eine Mannschaft auf einer Karte: für wen sie antritt, wer dabei ist, und darunter, wie es um ihren Schrank steht.
 class Mannschaftskarte extends StatelessWidget {
-  const Mannschaftskarte(this.m, {super.key, required this.leute, this.vorn, this.gewaehlt, this.onTipp, this.hell = false, this.unten});
+  const Mannschaftskarte(this.m, {super.key, this.titel, required this.leute, this.vorn, this.gewaehlt, this.onTipp, this.hell = false, this.unten});
   final int m;
+
+  /// Statt des Namens der Mannschaft.
+  final String? titel;
   final List<Kartenplatz> leute;
 
   /// Wer am Schrank steht.
@@ -39,7 +42,7 @@ class Mannschaftskarte extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context), farbe = Mannschaft.farben[m], g = breit ? 68.0 : 52.0;
+    final l = L.of(context), f = MFarben.von(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context), farbe = Mannschaft.farben[m], g = breit ? 68.0 : 45.0;
     return Container(
       padding: EdgeInsets.fromLTRB(breit ? 16 : 10, 12, breit ? 16 : 10, 12),
       decoration: BoxDecoration(color: f.flaeche, borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: hell ? farbe : f.linieStark, width: hell ? 2.4 : 1.2)),
@@ -50,7 +53,7 @@ class Mannschaftskarte extends StatelessWidget {
             children: [
               ExcludeSemantics(child: Kopf((look: Mannschaft.bilder[m], name: ''), farbe, groesse: breit ? 50 : 38, name: false)),
               SizedBox(width: breit ? 12 : 8),
-              Expanded(child: Text(Mannschaft.name(l, m), style: s.ueberschrift.copyWith(fontSize: breit ? 24 : 18.5, height: 1.1, color: farbe))),
+              Expanded(child: Text(titel ?? Mannschaft.name(l, m), style: s.ueberschrift.copyWith(fontSize: breit ? 24 : 18.5, height: 1.1, color: farbe))),
             ],
           ),
           const SizedBox(height: 10),
