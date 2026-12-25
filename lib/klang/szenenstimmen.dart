@@ -4,10 +4,12 @@ import 'package:flutter/foundation.dart';
 
 import '../geraet/stimmlager.dart';
 import 'kapitelstimme.dart';
+import 'klang.dart';
 
 /// Stimmen für Gespräche, die man selbst weiterblättert: im Büro, in der Altstadt, vor und nach
 /// einer Beschattung. Die Aufnahmen liegen in Bändern (`werkstatt/stimme.py`), Handys laden sie
-/// nach. Was es nicht gibt, bleibt Text. Was man selbst sagt, liest man selbst.
+/// nach. Was es nicht gibt, bleibt Text. Was man selbst sagt, liest man selbst. Ganze Seiten liest
+/// [lies] am Stück vor (`vorleser.dart`).
 class Szenenstimmen extends ChangeNotifier {
   Szenenstimmen(this.namen) {
     Stimmlager.instanz.addListener(_hole);
@@ -22,7 +24,10 @@ class Szenenstimmen extends ChangeNotifier {
   bool _holt = false, _weg = false;
 
   /// Was dran wäre, solange das Band noch unterwegs ist.
-  ({String? wer, String text, DateTime seit})? _wunsch;
+  ({List<(String?, String)> zeilen, bool lesen, DateTime seit})? _wunsch;
+
+  /// Was gerade am Stück vorgelesen wird.
+  List<(String?, String)>? _lesung;
 
   Future<void> _hole() async {
     if (_holt || _weg) return;
@@ -35,10 +40,11 @@ class Szenenstimmen extends ChangeNotifier {
       }
       _baender[name] = neu..addListener(notifyListeners);
       // Die erste Zeile steht oft schon da, bevor das Band geladen ist.
-      if (_wunsch case final w? when neu.hat(w.wer, w.text)) {
+      if (_wunsch case final w? when w.zeilen.any((z) => neu.hat(z.$1, z.$2))) {
         _wunsch = null;
-        if (DateTime.now().difference(w.seit) < const Duration(seconds: 2)) sprich(w.wer, w.text);
+        if (DateTime.now().difference(w.seit) < const Duration(seconds: 2)) w.lesen ? unawaited(lies(w.zeilen)) : sprich(w.zeilen.single.$1, w.zeilen.single.$2);
       }
+      notifyListeners();
     }
     _holt = false;
   }
@@ -60,17 +66,43 @@ class Szenenstimmen extends ChangeNotifier {
     if (wer == 'ich' || wer == 'du') return;
     final band = _band(wer, text);
     if (band == null) {
-      if (_baender.length < namen.length) _wunsch = (wer: wer, text: text, seit: DateTime.now());
+      if (_baender.length < namen.length) _wunsch = (zeilen: [(wer, text)], lesen: false, seit: DateTime.now());
       return;
     }
     unawaited(band.sprich(wer, text));
   }
 
+  /// Liest die Zeilen nacheinander vor. Was keine Aufnahme hat, wird übersprungen.
+  Future<void> lies(List<(String?, String)> zeilen) async {
+    still();
+    if (!Klang.instanz.an.value) return;
+    if (!zeilen.any((z) => hat(z.$1, z.$2))) {
+      if (_baender.length < namen.length) _wunsch = (zeilen: zeilen, lesen: true, seit: DateTime.now());
+      return;
+    }
+    _lesung = zeilen;
+    for (final (wer, text) in zeilen) {
+      final fertig = await _band(wer, text)?.sprich(wer, text) ?? true;
+      if (_weg || _lesung != zeilen) return;
+      if (!fertig || !Klang.instanz.an.value) break;
+      await Future<void>.delayed(const Duration(milliseconds: 320));
+      if (_weg || _lesung != zeilen) return;
+    }
+    _lesung = null;
+    notifyListeners();
+  }
+
+  /// Wird gerade genau das vorgelesen?
+  bool liest(List<(String?, String)> zeilen) => listEquals(_lesung, zeilen);
+
   void still() {
     _wunsch = null;
+    final las = _lesung != null;
+    _lesung = null;
     for (final b in _baender.values) {
       b.stopp();
     }
+    if (las && !_weg) notifyListeners();
   }
 
   @override

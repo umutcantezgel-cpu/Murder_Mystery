@@ -27,6 +27,7 @@ Stimmen und Lizenzen stehen in ../HERKUNFT.md.
 import difflib
 import functools
 import hashlib
+import itertools
 import json
 import re
 import subprocess
@@ -640,6 +641,114 @@ def stadtzeilen(repo):
 def stadt(repo, arbeit):
     """Alles, was in der freien Altstadt und bei den Beschattungen gesagt wird."""
     bandtexte(arbeit, stadtzeilen(repo))
+
+
+def einsatzzeilen(repo):
+    """Die Nachteinsätze liest der Erzähler: den Auftrag, was man findet, was daraus wird und wie es ausgeht."""
+    ordner = '' if KURZ == 'de' else 'en/'
+    alle = []
+    for f in sorted((repo / 'content/einsaetze').glob('*.json')):
+        if f.name == 'index.json':
+            continue
+        for e in json.loads((repo / f'content/einsaetze/{ordner}{f.name}').read_text())['einsaetze']:
+            alle += e['auftrag'] if isinstance(e['auftrag'], list) else [e['auftrag']]
+            alle += [s['text'] for s in e.get('verschlossen', {}).values() if s.get('text')]
+            for a in e['aufgaben']:
+                alle += [a['text'], *(o['folge'] for o in a.get('wahl', {}).get('optionen', []))]
+            alle += [x['text'] for x in e.get('funde', [])]
+            for ende in ('gut', 'gesehen'):
+                alle += e['ende'][ende] if isinstance(e['ende'][ende], list) else [e['ende'][ende]]
+    alle.append(json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())['einsatz_gewarnt'])
+    return {'einsaetze': [('', t, [STIMME, 0], []) for t in alle]}
+
+
+def romanzeilen(repo):
+    """Der Fortsetzungsroman in jeder Fassung, die er haben kann. Die Leser lesen ihre Briefe selbst vor, die Autorin sagt, was
+    sie davon hält. Vor einer Lücke hört der Erzähler auf (Text bis zur Lücke mit `…`), bis ein Wort eingesetzt ist."""
+    r, rolle = json.loads((repo / 'content/zeitung/roman.json').read_text()), BESETZUNG['kapitel']['zeitung']
+    stelle, loch = re.compile(r'\{(\w+)(?:\.(\d))?\}'), re.compile(r'\[(\w+)\]')
+    formen = {w: x[KURZ] for w, x in r['worte'].items()}
+
+    def fassungen(text):
+        namen = sorted({m[0] for m in stelle.findall(text)})
+        for wahl in itertools.product(range(3), repeat=len(namen)):
+            w = dict(zip(namen, wahl))
+
+            def setze(m):
+                f = formen[m[1]][w[m[1]]]
+                wort = f[int(m[2] or 1) - 1]
+                return wort[0].upper() + wort[1:] if re.search(r'(^|[.!?:]\s+)[„“]?$', text[:m.start()]) else wort
+            yield stelle.sub(setze, text)
+
+    erzaehlt, gesagt = [], [('redaktion', r['vorwort'][KURZ])]
+    for t in r['teile']:
+        erzaehlt.append(t['titel'][KURZ])
+        gesagt += [('autorin', x[KURZ]) for x in t.get('notiz', {}).values()]
+        gesagt += [(k, x[KURZ]) for k, x in t.get('brief', {}).items()]
+        for a in t['absaetze']:
+            for x in fassungen(a[KURZ]):
+                if m := loch.search(x):
+                    erzaehlt += [x[:m.start()].rstrip() + ' …', *(x[:m.start()] + f[0] + x[m.end():] for f in formen[m[1]])]
+                else:
+                    erzaehlt.append(x)
+    for art in ('dank', 'vergessen'):
+        gesagt += [(k, x[KURZ]) for k, liste_ in r[art].items() for x in liste_]
+    return {'zeitung_roman': [('', t, [STIMME, 0], []) for t in erzaehlt] + [(k, t, rolle[k], []) for k, t in gesagt]}
+
+
+def krimizeilen(repo, zeige=False):
+    """Die Wochenkrimis aus Kleinwinkel. Der Erzähler liest, und wer etwas sagt, sagt es selbst: Frau Kiebitz, Wachtmeister Sturm,
+    der Bürgermeister und die Verdächtigen (Stimme nach dem Foto). Wer dran ist, steht im deutschen Text hinter der Rede
+    („…“, sagte Frau Kiebitz); die englische Fassung hat dieselben Reden in derselben Reihenfolge."""
+    faelle, fest, alle = json.loads((repo / 'content/zeitung/krimi.json').read_text()), BESETZUNG['kapitel']['krimi'], []
+    de, en = re.compile('„[^“]*“'), re.compile('“[^”]*”')
+    for f in faelle:
+        leute = {'Frau Kiebitz': ('w', fest['kiebitz']), 'Wachtmeister Sturm': ('m', fest['sturm']), 'er Wachtmeister': ('m', fest['sturm']), 'er Bürgermeister': ('m', fest['buergermeister'])}
+        zahl = {'m': 0, 'w': 0}
+        for w in f['wer']:
+            look, name = w['look'], w['de'][0]
+            g = look['gender']
+            stimme, ton = fest[g][zahl[g] % len(fest[g])]
+            zahl[g] += 1
+            grau = look['hair'].lower() in ('#8d8a88', '#cfcac2', '#b9b5ae')
+            rolle = [fest['kind'], 3] if look.get('build') == 'child' else [stimme, ton - (1.5 if grau else 0), *(['alt'] if grau else [])]
+            for k in (name, name.split()[-1]):
+                leute.setdefault(k, (g, rolle))
+        for t in f['teile']:
+            text, reden, zuletzt, ende = t['de'], [], None, 0
+            for m in de.finditer(text):
+                davor, danach = text[:m.start()], text[m.end():m.end() + 60]
+                wer = None
+                if a := re.match(r',?\s*(?:und )?[a-zäöüß]+ (?:nur |dann |leise |laut )?(er|sie|(?:der |die |das )?[A-ZÄÖÜ]\w+(?: [A-ZÄÖÜ]\w+)?)\b', danach):
+                    n, verb = a[1], re.match(r',?\s*(?:und )?([a-zäöüß]+)', danach)[1]
+                    if verb in ('wurde', 'hieß', 'stand') or verb.endswith('en'):
+                        pass
+                    elif n in ('er', 'sie'):
+                        g = 'm' if n == 'er' else 'w'
+                        letzte = max(((davor.rfind(k), k) for k, (h, _) in leute.items() if h == g), default=(-1, None))
+                        # „Der Dirigent nahm einen Kochlöffel“: jemand ohne Namen.
+                        fremd = re.findall(r'(?:Der|Ein) [A-ZÄÖÜ]\w+|(?:Die|Eine) [A-ZÄÖÜ]\w+in\b', re.split(r'(?<=[.!?“]) ', davor.strip())[-1])
+                        ist = leute[letzte[1]][1] if letzte[0] >= 0 else None
+                        wer = fest['fremd'][g] if fremd and not any(k in fremd[-1] for k in leute) else ist or (fest['kiebitz'] if g == 'w' else fest['fremd']['m'])
+                    else:
+                        treffer = [k for k in leute if k in n or n in k]
+                        wer = leute[treffer[0]][1] if treffer else fest['fremd']['w' if n.startswith('die ') or n.endswith('in') else 'm'] if n[:3] in ('der', 'die', 'das') else None
+                elif a := re.search(r'([A-ZÄÖÜ]\w+ [A-ZÄÖÜ]\w+) [a-z]+: $', davor):
+                    wer = leute.get(a[1], (0, None))[1]
+                elif zuletzt and re.fullmatch(r'[^„“:]{0,48}[.,]\s*', text[ende:m.start()]):
+                    wer = zuletzt
+                zuletzt, ende = wer, m.end()
+                reden.append(wer)
+                if zeige:
+                    print(f"{(wer or ['-'])[0]:8} …{davor[-46:]}{m[0][:44]}|{danach[:34]}")
+            passt = len(en.findall(t['en'])) == len(reden)
+            alle.append(('', t[KURZ], [STIMME, 0], reden if any(reden) and (KURZ == 'de' or passt) else []))
+    return {'zeitung_krimi': alle}
+
+
+def vorlesen(repo, arbeit):
+    """Was sich im Spiel vorlesen lässt: die Nachteinsätze, der Fortsetzungsroman und die Wochenkrimis der Zeitung."""
+    bandtexte(arbeit, einsatzzeilen(repo) | romanzeilen(repo) | krimizeilen(repo))
 
 
 def bandtexte(arbeit, baender):
@@ -1419,6 +1528,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in buerozeilen(repo)[kennung]}
     if kennung in ('altstadt', 'beschattung'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in stadtzeilen(repo)[kennung]}
+    if kennung in ('einsaetze', 'zeitung_roman', 'zeitung_krimi'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in {'einsaetze': einsatzzeilen, 'zeitung_roman': romanzeilen, 'zeitung_krimi': krimizeilen}[kennung](repo)[kennung]}
     if kennung == 'unruh':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
     if kennung.startswith('gericht_'):
@@ -1495,4 +1606,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, stadt, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, stadt, vorlesen, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
