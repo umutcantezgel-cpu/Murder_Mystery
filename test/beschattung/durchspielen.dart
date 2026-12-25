@@ -88,6 +88,14 @@ Future<MetaStore> spieleDurch(WidgetTester t, Beschattungsauftrag a, {GlobalKey?
     }
     await warte(4);
     if (nr == 0) await bild?.call('4_einblendung');
+    if (nr == 0) {
+      // „Zurück“ fragt auch vor dem Losgehen, und wer bleibt, steht wieder davor.
+      await t.binding.handlePopRoute();
+      await warte(3);
+      await tippe(find.text('Dranbleiben'));
+      expect(find.text('Dranbleiben'), findsNothing);
+      expect(find.text(a.abschnitte.first.einblendung.first), findsOneWidget);
+    }
     spiel.beginne();
     // Beim ersten Mal wartet die Straße, bis man sich rührt.
     spiel.karte.verfolge();
