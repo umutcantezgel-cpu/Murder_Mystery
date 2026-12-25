@@ -33,6 +33,7 @@ class Portrait extends StatelessWidget {
     this.accent = Noir.brass,
     this.dead = false,
     this.circle = false,
+    this.stimmung = PortraitStimmung.ruhig,
   });
 
   final LookDef look;
@@ -41,10 +42,11 @@ class Portrait extends StatelessWidget {
   final Color accent;
   final bool dead;
   final bool circle;
+  final PortraitStimmung stimmung;
 
   @override
   Widget build(BuildContext context) {
-    final maler = PortraitPainter(look: look, background: background, accent: accent);
+    final maler = PortraitPainter(look: look, background: background, accent: accent, stimmung: stimmung);
     Widget p = CustomPaint(
       size: Size.square(size),
       painter: Schonung.an ? _Fotomaler(maler, MediaQuery.devicePixelRatioOf(context)) : maler,

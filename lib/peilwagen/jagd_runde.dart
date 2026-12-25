@@ -345,8 +345,8 @@ class _JagdrundeSeiteState extends State<JagdrundeSeite> {
                       spacing: 14,
                       runSpacing: 12,
                       children: [
-                        wahl(_r!.ich, _r.ichName, Portrait(look: _r.ichLook, size: gross, circle: true)),
-                        for (final (i, m) in _r.anwesend.indexed) wahl(m.id, m.name, Container(decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: wagenfarben[(i + 1) % 4], width: 2)), child: Portrait(look: m.look, size: gross - 4, circle: true))),
+                        wahl(_r!.ich, _r.ichName, Portrait(look: _r.ichLook, size: gross, circle: true, stimmung: PortraitStimmung.freundlich)),
+                        for (final (i, m) in _r.anwesend.indexed) wahl(m.id, m.name, Container(decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: wagenfarben[(i + 1) % 4], width: 2)), child: Portrait(look: m.look, size: gross - 4, circle: true, stimmung: PortraitStimmung.freundlich))),
                         wahl(null, l.jagd_computer, SizedBox.square(dimension: gross, child: Icon(Icons.smart_toy_outlined, size: gross * 0.6, color: f.papierLeise))),
                       ],
                     ),

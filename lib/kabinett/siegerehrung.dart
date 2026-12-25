@@ -8,6 +8,7 @@ import '../handgriffe/bild/stift.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'schrank.dart' show knaufFarben;
 
 /// Eine Person auf den Punkteschienen. [dazu] kam in der letzten Runde dazu, [zusatz] steht davor.
@@ -15,8 +16,11 @@ typedef Laeufer = ({LookDef look, String name, int punkte, int dazu, Widget? zus
 
 /// Ein Stammgast als Brustbild mit Rahmen.
 class Brustbild extends StatelessWidget {
-  const Brustbild(this.look, {super.key, required this.breite, required this.hoehe});
+  const Brustbild(this.look, {super.key, required this.breite, required this.hoehe, this.stimmung = PortraitStimmung.freundlich});
   final LookDef look;
+
+  /// Am Tisch wird gelächelt, wenn nichts anderes gilt.
+  final PortraitStimmung stimmung;
   final double breite, hoehe;
 
   @override
@@ -35,7 +39,7 @@ class Brustbild extends StatelessWidget {
           maxWidth: k,
           minHeight: k,
           maxHeight: k,
-          child: MPortrait(look: look, groesse: k, rahmen: false, akzent: f.akzent),
+          child: MPortrait(look: look, groesse: k, rahmen: false, akzent: f.akzent, stimmung: stimmung),
         ),
       ),
     );
@@ -51,6 +55,13 @@ class Punkteschienen extends StatelessWidget {
   final int hoechstens;
   final TextStyle schrift;
 
+  /// Wer führt, strahlt. Wer leer ausgegangen ist, lässt die Mundwinkel hängen.
+  static PortraitStimmung _stimmung(Laeufer p, int vorn) => switch (p) {
+    _ when p.punkte > 0 && p.punkte == vorn => PortraitStimmung.freundlich,
+    _ when p.dazu <= 0 => PortraitStimmung.traurig,
+    _ => PortraitStimmung.ruhig,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), ruhig = MediaQuery.disableAnimationsOf(context);
@@ -58,6 +69,7 @@ class Punkteschienen extends StatelessWidget {
       builder: (context, box) {
         final b = box.maxWidth, kopf = b > 600 ? 74.0 : 54.0, zeile = kopf + 44;
         double wo(int punkte) => 14 + (b - 28 - kopf) * punkte / hoechstens;
+        final vorn = leute.fold(0, (m, p) => math.max(m, p.punkte));
         return Stack(
           children: [
             Positioned.fill(child: AlsBild(rand: 8, child: CustomPaint(painter: _Bahnen(leute.length, hoechstens, kopf, zeile, wo)))),
@@ -96,7 +108,7 @@ class Punkteschienen extends StatelessWidget {
                               height: kopf,
                               decoration: BoxDecoration(shape: BoxShape.circle, color: f.flaeche, border: Border.all(color: const Color(0xFFE3B346), width: 2.5)),
                               clipBehavior: Clip.antiAlias,
-                              child: MPortrait(look: p.look, groesse: kopf, rahmen: false, kreis: true),
+                              child: MPortrait(look: p.look, groesse: kopf, rahmen: false, kreis: true, stimmung: _stimmung(p, vorn)),
                             ),
                           ),
                         ],
@@ -163,7 +175,8 @@ class Treppchen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (i == 0) const Icon(Icons.emoji_events_rounded, size: 44, color: Color(0xFFE3B346)),
-                Brustbild(rang[i].$1, breite: b * (i == 0 ? 0.86 : 0.7), hoehe: b * (i == 0 ? 0.86 : 0.7)),
+                // Der zweite Platz schielt zum ersten hinüber, der dritte freut sich, dass er dabei ist.
+                Brustbild(rang[i].$1, breite: b * (i == 0 ? 0.86 : 0.7), hoehe: b * (i == 0 ? 0.86 : 0.7), stimmung: i == 1 ? PortraitStimmung.misstrauisch : PortraitStimmung.freundlich),
                 AlsBild(
                   rand: 6,
                   child: CustomPaint(
