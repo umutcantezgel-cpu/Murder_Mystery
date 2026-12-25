@@ -1252,10 +1252,10 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateSchleichen(spielt ? frameDt : 0);
     _updateHinlenken(frameDt);
     _schrittKlang();
-    if (_hasPos) Klangquellen.instanz.hoere(_grid, _px, _py, frameDt);
+    if (_hasPos && !stumm) Klangquellen.instanz.hoere(_grid, _px, _py, frameDt);
     if (_donnerIn >= 0) {
       _donnerIn -= frameDt;
-      if (_donnerIn < 0) Klang.instanz.spiele('donner', laut: 0.75, streuung: 0.1);
+      if (_donnerIn < 0 && !stumm) Klang.instanz.spiele('donner', laut: 0.75, streuung: 0.1);
     }
     final sicht = Rect.fromCenter(center: _cam, width: size.x / _zoom, height: size.y / _zoom * 1.5).inflate(40);
     // Die Kamera darf langsam treiben (Bildpunkte und Zoom je Sekunde).
@@ -1507,6 +1507,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (s == null) return;
     if (s.id == _scenarioId && (_scene != null || _buildFailed)) return;
     if (wartet && _scene == null) return;
+    if (!stumm) Ortslager.vorbau?.call();
     // Die vorige Seite blendet noch aus und zeigt denselben Ort. Gleich gibt sie ihn her.
     if (Schonung.an && _scene == null && Ortslager.gleichFrei(s) && _time - (_ortSeit ??= _time) < 1.5) return;
     final ebenen = session is SzenenEbenen ? (session as SzenenEbenen).ebenenSzenarien : const <String>{};
@@ -1640,6 +1641,9 @@ class MordakteGame extends Game with KeyboardEvents {
 
   // --- Ton (M7) ---
   bool _angemeldet = false;
+
+  /// Niemand sieht diese Welt (`Ortsvorbau`), also soll sie auch niemand hören.
+  bool stumm = false;
   double _donnerIn = -1;
   int _letzterSchrittKlang = 0;
 
@@ -1672,15 +1676,15 @@ class MordakteGame extends Game with KeyboardEvents {
   void onAttach() {
     super.onAttach();
     _taktBeginnen();
-    _angemeldet = true;
-    Klang.instanz.atmosphaereSpielen(_atmosphaere);
+    _angemeldet = !stumm;
+    if (_angemeldet) Klang.instanz.atmosphaereSpielen(_atmosphaere);
   }
 
   @override
   void onDetach() {
     _taktBeenden();
+    if (_angemeldet) Klang.instanz.atmosphaereSpielen(null);
     _angemeldet = false;
-    Klang.instanz.atmosphaereSpielen(null);
     super.onDetach();
   }
 

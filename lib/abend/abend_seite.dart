@@ -8,11 +8,13 @@ import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../game/ortslager.dart';
+import '../game/ortsvorbau.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart' show AbendUmstand;
 import '../party/bildschirme/detektiv_karte.dart';
 import '../party/ersthinweis.dart';
+import '../party/ort_des_abends.dart';
 import '../party/party_seite.dart';
 import '../party/sitzung.dart';
 import '../stil/stil.dart';
@@ -187,7 +189,11 @@ class _AbendSeiteState extends State<AbendSeite> {
                         removeTop: true,
                         child: TickerMode(
                           enabled: !_pausiert,
-                          child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung),
+                          child: Ortsvorbau(
+                            anlass: s,
+                            szene: () => OrtDesAbends.zu(s),
+                            child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung),
+                          ),
                         ),
                       ),
                     ),

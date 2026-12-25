@@ -43,6 +43,7 @@ class GameView extends StatefulWidget {
     this.onWahl,
     this.vorhang,
     this.onBereit,
+    this.stumm = false,
     this.ersteSchritte = false,
     this.wem,
   });
@@ -80,6 +81,9 @@ class GameView extends StatefulWidget {
   /// Der Ort ist zu sehen (`true`) oder entsteht noch hinter dem [vorhang]. Meldet jeden Wechsel,
   /// damit ein Film nicht schon läuft, während ihn noch niemand sieht.
   final ValueChanged<bool>? onBereit;
+
+  /// Ohne jeden Ton ([MordakteGame.stumm]).
+  final bool stumm;
 
   /// Beim allerersten Mal zeigen, wie man läuft und etwas tut ([ErsteSchritte]).
   final bool ersteSchritte;
@@ -151,6 +155,7 @@ class _GameViewState extends State<GameView> {
     ..focusNode = _focus
     ..wartet = _einblendung?.status == AnimationStatus.forward
     ..verdeckt = widget.verdeckt
+    ..stumm = widget.stumm
     ..begleitet = !widget.steuerung
     ..kameraPassend = widget.kameraPassend
     ..sichtRand = widget.sichtRand

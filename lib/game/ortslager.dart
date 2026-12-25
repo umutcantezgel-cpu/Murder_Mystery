@@ -28,6 +28,12 @@ abstract final class Ortslager {
     _ort = null;
   }
 
+  /// Räumt den Ort, der gerade unsichtbar im Voraus entsteht (`Ortsvorbau`), für eine Seite, die etwas zeigen will.
+  static void Function()? vorbau;
+
+  /// Lohnt es sich, diesen Ort im Voraus zu bauen? Nicht, solange er bereitliegt oder irgendeine Seite einen Ort zeigt.
+  static bool fehlt(ScenarioDef s) => _offen > 0 && _gezeigt.isEmpty && !_passt(s);
+
   /// Zeigt noch eine andere Seite diesen Ort? Dann ist er gleich zu haben.
   static bool gleichFrei(ScenarioDef s) => _offen > 0 && _gezeigt.containsKey(_abdruck(s)) && !_passt(s);
 
