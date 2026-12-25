@@ -754,6 +754,24 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const doppellupeSzene = <String, Object?>{
+  'handgriff': 'doppellupe',
+  'id': 'doppellupe',
+  'titel': 'Dasselbe e, dieselbe Hand?',
+  'auftrag': 'Haben beide Blätter dieselbe Maschine gesehen?',
+  'blaetter': [
+    {'name': 'Das Schildchen', 'papier': 'schild', 'fehler': 'e:haengt', 'text': 'Can, Nachteule\nHinter der Bühne\nBitte persönlich'},
+    {'name': 'Deine Abschrift', 'papier': 'bogen', 'fehler': 'e:haengt,N:ecke,.:loch3', 'text': 'Can, Nachteule\nNoch einmal, langsam.\nNacht. Eule. Nachteule.'},
+  ],
+  'paare': [
+    {'zeichen': 'e', 'gleich': true, 'gut': 'Beide hängen.'},
+    {'zeichen': 'N', 'gleich': false, 'gut': 'Eine Schwester.'},
+  ],
+  'stelle': {'blatt': 'links', 'frage': 'Wo steht, wie der Brief ankommen soll?', 'zeile': 'Bitte persönlich', 'gut': 'Nicht mit der Post.'},
+  'falsch': ['Sieh hin.'],
+  'gewoehnlich': ['Ganz gewöhnlich.'],
+};
+
 const klebeladeSzene = <String, Object?>{
   'handgriff': 'klebelade',
   'id': 'klebelade',

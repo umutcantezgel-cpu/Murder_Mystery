@@ -26687,6 +26687,60 @@ abstract class L {
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
 
+  /// Auftrag an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Leg links und rechts denselben Buchstaben unter das Glas.'**
+  String get handgriff_doppellupe_auftrag;
+
+  /// Unter der Doppellupe liegt links und rechts derselbe Buchstabe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieselbe Schrift? Schieb die Naht darüber.'**
+  String get handgriff_doppellupe_frage;
+
+  /// Letzte Aufgabe an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp die Zeile an, die alles verrät.'**
+  String get handgriff_doppellupe_lies;
+
+  /// Erste Zeile an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Blätter unter dem Glas, oder tipp unten einen Buchstaben an. Dann liegt er in der Mitte.'**
+  String get handgriff_doppellupe_hilfe;
+
+  /// Zwei ganz gewöhnliche Buchstaben richtig verglichen
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt. Nur verrät dieser Buchstabe nichts.'**
+  String get handgriff_doppellupe_gewoehnlich;
+
+  /// Falsche Antwort an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Naht noch einmal darüber.'**
+  String get handgriff_doppellupe_falsch;
+
+  /// Falsche Zeile angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile verrät nichts.'**
+  String get handgriff_doppellupe_daneben;
+
+  /// Taste an der Doppellupe, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'gleich'**
+  String get handgriff_doppellupe_gleich;
+
+  /// Taste an der Doppellupe, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'verschieden'**
+  String get handgriff_doppellupe_anders;
+
   /// Auftrag beim Kleben von Tonbändern
   ///
   /// In de, this message translates to:

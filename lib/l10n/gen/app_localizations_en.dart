@@ -16526,6 +16526,39 @@ class LEn extends L {
   String get handgriff_zeitraffer_tipp => 'This was the hand.';
 
   @override
+  String get handgriff_doppellupe_auftrag =>
+      'Put the same letter under the glass on both sides.';
+
+  @override
+  String get handgriff_doppellupe_frage =>
+      'The same type? Slide the seam across it.';
+
+  @override
+  String get handgriff_doppellupe_lies =>
+      'Tap the line that gives it all away.';
+
+  @override
+  String get handgriff_doppellupe_hilfe =>
+      'Drag the sheets under the glass, or tap a letter on the small sheets. That puts it in the middle.';
+
+  @override
+  String get handgriff_doppellupe_gewoehnlich =>
+      'Correct. But this letter doesn’t give anything away.';
+
+  @override
+  String get handgriff_doppellupe_falsch =>
+      'Slide the seam across it once more.';
+
+  @override
+  String get handgriff_doppellupe_daneben => 'This line gives nothing away.';
+
+  @override
+  String get handgriff_doppellupe_gleich => 'same';
+
+  @override
+  String get handgriff_doppellupe_anders => 'different';
+
+  @override
   String get handgriff_klebelade_auftrag =>
       'Splice the tapes together. Which came first?';
 

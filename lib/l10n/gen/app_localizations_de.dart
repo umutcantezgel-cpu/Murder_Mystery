@@ -16576,6 +16576,39 @@ class LDe extends L {
   String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
 
   @override
+  String get handgriff_doppellupe_auftrag =>
+      'Leg links und rechts denselben Buchstaben unter das Glas.';
+
+  @override
+  String get handgriff_doppellupe_frage =>
+      'Dieselbe Schrift? Schieb die Naht darüber.';
+
+  @override
+  String get handgriff_doppellupe_lies =>
+      'Tipp die Zeile an, die alles verrät.';
+
+  @override
+  String get handgriff_doppellupe_hilfe =>
+      'Zieh die Blätter unter dem Glas, oder tipp unten einen Buchstaben an. Dann liegt er in der Mitte.';
+
+  @override
+  String get handgriff_doppellupe_gewoehnlich =>
+      'Stimmt. Nur verrät dieser Buchstabe nichts.';
+
+  @override
+  String get handgriff_doppellupe_falsch =>
+      'Schieb die Naht noch einmal darüber.';
+
+  @override
+  String get handgriff_doppellupe_daneben => 'Diese Zeile verrät nichts.';
+
+  @override
+  String get handgriff_doppellupe_gleich => 'gleich';
+
+  @override
+  String get handgriff_doppellupe_anders => 'verschieden';
+
+  @override
   String get handgriff_klebelade_auftrag =>
       'Kleb die Bänder zusammen. Was war zuerst?';
 

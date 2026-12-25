@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Zwei Blätter unter einem Glas mit Naht verschieben, bis sich zwei halbe Buchstaben zu einem fügen, und sagen, ob sie gleich sind.
+  doppellupe,
+
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,
 
