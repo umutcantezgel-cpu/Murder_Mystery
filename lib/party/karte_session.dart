@@ -7,8 +7,10 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
 import '../game/nebenbei.dart';
+import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/regie_zeichen.dart';
 import '../game/szenen_erweiterung.dart';
+import '../game/tiere.dart';
 import '../game/welt_szene.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
@@ -29,7 +31,7 @@ import 'sitzung.dart';
 /// Rückblende.
 L get _de => oberflaeche;
 
-class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
+class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene, TiereSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
   PartyKartenSession(this.sitzung, {this.rueckblendeModus = false, this.zeitraffer = 25, bool mitRegie = false, this.zuschauer = false, super.klasse})
       : super(sitzung.daten, SitzungsKartenQuelle(sitzung)) {
     // Akten ohne Simulation erzählen ihre Rückblende nur (Text); es gibt keine Szene.
@@ -38,6 +40,7 @@ class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene
       if (mitRegie) regie = RueckblendeRegie(rb, zeitraffer: zeitraffer);
       zeit.value = _rb!.schritte.first;
     }
+    if (!rueckblendeModus) besiedle(daten.szenario, samen: fnv32(daten.szenario.id), nachts: true);
     sitzung.addListener(zeigeFall);
     zeigeFall();
     zeigeWelt();
@@ -238,6 +241,7 @@ class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene
       zeigeWelt();
       return;
     }
+    tiereSchritt(sekunden);
     _synchronisiereAktion();
     final a = _aktion;
     final nr = _aktionsNummer;

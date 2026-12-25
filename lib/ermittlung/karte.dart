@@ -9,10 +9,12 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 import '../game/iso_math.dart';
 import '../game/nebenbei.dart';
 import '../game/scene/ding_oeffnung.dart';
+import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/kleintiere.dart';
 import '../game/scene/prop_painter.dart';
 import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
+import '../game/tiere.dart';
 import '../game/welt_szene.dart';
 import '../handgriffe/bild/stift.dart' show farbeAus;
 import '../klang/geschichte.dart' show dingKlingt;
@@ -31,9 +33,10 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenKleines {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
+    _besiedle();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
     final (x, y) = alt != null ? _heraus(alt) : _daneben(_heraus(platz(stand.kapitel.start) ?? (detektivX, detektivY)));
@@ -512,6 +515,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
     // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
     if (!setEquals(_fort, stand.verborgen)) {
       _welt = _baue();
+      _besiedle();
       _dinge = _alleDinge();
     }
     zeigeFall();
@@ -796,8 +800,11 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
 
   // --- Was von den Handgriffen bleibt ----------------------------------------------
 
+  void _besiedle() => besiedle(_welt, samen: fnv32(stand.kapitel.id), meiden: [for (final o in stand.personen.values) ?_personPlatz(o)]);
+
   @override
   List<Kleines> get kleines => [
+        ...super.kleines,
         for (final b in bleibendes[stand.kapitel.id] ?? const <Bleibt>[])
           if (stand.weiss(b.nach))
             if (_ortZu(b) case final o?)
@@ -861,6 +868,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
   void szenenSchritt(double sekunden) {
     if (entsorgt) return;
     _gehtHerein(sekunden);
+    tiereSchritt(sekunden);
     if (runde == null) return;
     var bewegt = false;
     for (final m in runde!.anwesend) {

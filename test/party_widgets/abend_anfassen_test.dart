@@ -1,9 +1,11 @@
 // Am Spieleabend lässt sich anfassen, was herumsteht: hinsetzen, Schränke öffnen, Klavier spielen. Am Fall ändert das
 // nichts, und kein Möbel verrät, wo gesucht werden könnte.
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/nebenbei.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart';
 import 'package:mordakte/l10n/sprache.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/karte_session.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -13,8 +15,8 @@ import 'hilfe.dart';
 
 const _akten = ['ravensmoor', 'nachtexpress', 'schlosskeller', 'gewoelbe', 'abendfrieden', 'blue_palm', 'sendeschluss', 'siegel'];
 
-(PartySitzung, PartyKartenSession) _abend(String akte) {
-  final s = PartySitzung(akteDaten(akte), wuerfel: const FesterWuerfel.neutral());
+(PartySitzung, PartyKartenSession) _abend(String akte, [PartyDaten? daten]) {
+  final s = PartySitzung(daten ?? akteDaten(akte), wuerfel: const FesterWuerfel.neutral());
   s.einrichten(rollen: 6, detektiv: 'w', code: FallCode.fuerPfad(s.kanon.pfade.first, s.kanon.pfade).code);
   spieleBis(s, PartyPhase.entscheidungen);
   final k = PartyKartenSession(s);
@@ -76,5 +78,27 @@ void main() {
       }
       expect(k.detektivGeht, isFalse, reason: akte);
     }
+  });
+
+  test('Nachts sind draußen nur die unterwegs, die nachts wach sind, und nie dort, wo gesucht wird', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final wer = <String>{};
+    for (final akte in _akten) {
+      final (s, k) = _abend(akte, await PartyDaten.laden(rootBundle, fall: akte));
+      final aussen = [for (final r in s.daten.szenario.map.rooms) if (r.outdoor) r];
+      for (var i = 0; i < 400; i++) {
+        if (i % 40 == 0) {
+          for (final t in k.kleines) {
+            wer.add(t.art);
+            if (i > 0) continue;
+            expect(aussen.any((r) => t.x >= r.x && t.x < r.x + r.w && t.y >= r.y && t.y < r.y + r.h), isTrue, reason: '$akte: ${t.id}');
+            expect(s.daten.szenario.hotspots.every((h) => dist(h.x + 0.5, h.y + 0.5, t.x, t.y) > 0.8), isTrue, reason: '$akte: ${t.id}');
+          }
+        }
+        k.szenenSchritt(1 / 20);
+      }
+    }
+    expect(wer, containsAll(['igel', 'maus', 'eidechse', 'hase', 'moewe']));
+    expect(wer.intersection({'taube', 'spatz', 'dohle', 'rotkehlchen'}), isEmpty);
   });
 }
