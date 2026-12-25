@@ -17527,4 +17527,190 @@ class LDe extends L {
   @override
   String get vorhang_du_schweigst =>
       'Was du hinter dem Vorhang gefunden hast, weißt nur du.';
+
+  @override
+  String get start_kasse => 'Was spielen wir?';
+
+  @override
+  String get start_kasse_text =>
+      'Sagt, wie viele ihr seid und wie lange ihr Zeit habt. Kassandra sucht drei Spiele aus.';
+
+  @override
+  String get kasse_titel => 'Die Abendkasse';
+
+  @override
+  String get kasse_schild => 'KASSE';
+
+  @override
+  String get kasse_wer => 'Wie viele seid ihr?';
+
+  @override
+  String get kasse_zeit => 'Wie viel Zeit habt ihr?';
+
+  @override
+  String get kasse_lust => 'Worauf habt ihr Lust?';
+
+  @override
+  String get kasse_leute_1 => 'allein';
+
+  @override
+  String get kasse_leute_2 => 'zu zweit';
+
+  @override
+  String get kasse_leute_3 => 'zu dritt';
+
+  @override
+  String get kasse_leute_4 => 'zu viert';
+
+  @override
+  String get kasse_leute_5 => 'zu fünft';
+
+  @override
+  String get kasse_leute_6 => 'zu sechst';
+
+  @override
+  String get kasse_leute_7 => 'zu siebt';
+
+  @override
+  String get kasse_leute_8 => 'zu acht';
+
+  @override
+  String get kasse_leute_9 => 'neun oder mehr';
+
+  @override
+  String get kasse_zeit_kurz => 'Zehn Minuten';
+
+  @override
+  String get kasse_zeit_stunde => 'Eine Stunde';
+
+  @override
+  String get kasse_zeit_abend => 'Den ganzen Abend';
+
+  @override
+  String get kasse_dauer_kurz => 'ab zehn Minuten';
+
+  @override
+  String get kasse_dauer_stunde => 'etwa eine Stunde';
+
+  @override
+  String get kasse_dauer_abend => 'ein ganzer Abend';
+
+  @override
+  String get kasse_lust_egal => 'Überrasch uns';
+
+  @override
+  String get kasse_lust_knobeln => 'Knobeln';
+
+  @override
+  String get kasse_lust_erzaehlen => 'Eine Geschichte';
+
+  @override
+  String get kasse_lust_lachen => 'Lachen';
+
+  @override
+  String get kasse_lust_schleichen => 'Schleichen';
+
+  @override
+  String get kasse_lust_lauschen => 'Lauschen';
+
+  @override
+  String get kasse_womit_eins => 'Ein Gerät für alle';
+
+  @override
+  String get kasse_womit_jeder => 'Jeder am eigenen';
+
+  @override
+  String get kasse_turnier => 'Reihum an den Schrank, und jede Runde zählt.';
+
+  @override
+  String get kasse_andere => 'Andere Karten';
+
+  @override
+  String get kasse_einlass => 'Einlass';
+
+  @override
+  String get kasse_spruch_hallo =>
+      'Guten Abend! Sagt mir drei Dinge, und ich suche euch die Karten heraus.';
+
+  @override
+  String get kasse_spruch_allein =>
+      'Ein einzelner Platz? Da sitzt man am besten. Niemand raschelt.';
+
+  @override
+  String get kasse_spruch_zwei =>
+      'Zwei Plätze nebeneinander. Ich frage nicht weiter.';
+
+  @override
+  String get kasse_spruch_drei =>
+      'Drei Leute. Einer irrt sich immer, da fällt das kaum auf.';
+
+  @override
+  String get kasse_spruch_vier =>
+      'Eine schöne Runde. Bitte nicht alle gleichzeitig jemanden beschuldigen.';
+
+  @override
+  String get kasse_spruch_sechs =>
+      'So viele? Dann reiße ich die Karten lieber einzeln ab.';
+
+  @override
+  String get kasse_spruch_acht => 'Acht! Ich sage der Garderobe Bescheid.';
+
+  @override
+  String get kasse_spruch_viele => 'Neun oder mehr. Ich hole die Klappstühle.';
+
+  @override
+  String get kasse_spruch_jeder =>
+      'Jeder mit eigenem Telefon. Aber im Saal bitte leise stellen.';
+
+  @override
+  String get kasse_spruch_eins =>
+      'Ein Gerät für alle. Wer gerade nicht dran ist, schaut an die Decke.';
+
+  @override
+  String get kasse_spruch_kurz =>
+      'Zehn Minuten. Dafür zieht man nicht einmal den Mantel aus.';
+
+  @override
+  String get kasse_spruch_stunde =>
+      'Eine Stunde. Genau so lange bleibt mein Kakao warm.';
+
+  @override
+  String get kasse_spruch_abend =>
+      'Den ganzen Abend! Dann mache ich das Licht im Foyer gar nicht erst aus.';
+
+  @override
+  String get kasse_spruch_egal =>
+      'Ich weiß schon, was ihr nehmt. Mir glaubt nur nie einer.';
+
+  @override
+  String get kasse_spruch_knobeln =>
+      'Knobeln also. Den Bleistift hätte ich nachher gern zurück.';
+
+  @override
+  String get kasse_spruch_erzaehlen =>
+      'Eine Geschichte. Setzt euch bequem, es wird spät.';
+
+  @override
+  String get kasse_spruch_lachen =>
+      'Gelacht wird hier ab Reihe drei. Vorne sitzen die Kritiker.';
+
+  @override
+  String get kasse_spruch_schleichen =>
+      'Schleichen, ja? Dann habe ich euch nie gesehen.';
+
+  @override
+  String get kasse_spruch_lauschen =>
+      'Zum Lauschen sind die Plätze an der Wand die besten.';
+
+  @override
+  String get kasse_spruch_neu1 =>
+      'Nicht das Richtige? Ich habe noch mehr in der Schublade.';
+
+  @override
+  String get kasse_spruch_neu2 =>
+      'Die hätte ich auch genommen. Aber bitte, hier sind andere.';
+
+  @override
+  String get kasse_bunt_reihum =>
+      'Philomena Samt sagt an, und das Gerät wandert reihum.';
 }

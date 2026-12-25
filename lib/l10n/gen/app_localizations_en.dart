@@ -17477,4 +17477,190 @@ class LEn extends L {
   @override
   String get vorhang_du_schweigst =>
       'Only you know what you found behind the curtain.';
+
+  @override
+  String get start_kasse => 'What shall we play?';
+
+  @override
+  String get start_kasse_text =>
+      'Say how many you are and how much time you have. Kassandra picks three games.';
+
+  @override
+  String get kasse_titel => 'The Box Office';
+
+  @override
+  String get kasse_schild => 'TICKETS';
+
+  @override
+  String get kasse_wer => 'How many are you?';
+
+  @override
+  String get kasse_zeit => 'How much time do you have?';
+
+  @override
+  String get kasse_lust => 'What are you in the mood for?';
+
+  @override
+  String get kasse_leute_1 => 'on my own';
+
+  @override
+  String get kasse_leute_2 => 'two of us';
+
+  @override
+  String get kasse_leute_3 => 'three of us';
+
+  @override
+  String get kasse_leute_4 => 'four of us';
+
+  @override
+  String get kasse_leute_5 => 'five of us';
+
+  @override
+  String get kasse_leute_6 => 'six of us';
+
+  @override
+  String get kasse_leute_7 => 'seven of us';
+
+  @override
+  String get kasse_leute_8 => 'eight of us';
+
+  @override
+  String get kasse_leute_9 => 'nine or more';
+
+  @override
+  String get kasse_zeit_kurz => 'Ten minutes';
+
+  @override
+  String get kasse_zeit_stunde => 'An hour';
+
+  @override
+  String get kasse_zeit_abend => 'The whole evening';
+
+  @override
+  String get kasse_dauer_kurz => 'from ten minutes';
+
+  @override
+  String get kasse_dauer_stunde => 'about an hour';
+
+  @override
+  String get kasse_dauer_abend => 'a whole evening';
+
+  @override
+  String get kasse_lust_egal => 'Surprise us';
+
+  @override
+  String get kasse_lust_knobeln => 'Puzzles';
+
+  @override
+  String get kasse_lust_erzaehlen => 'A story';
+
+  @override
+  String get kasse_lust_lachen => 'Laughs';
+
+  @override
+  String get kasse_lust_schleichen => 'Sneaking';
+
+  @override
+  String get kasse_lust_lauschen => 'Listening';
+
+  @override
+  String get kasse_womit_eins => 'One device for all';
+
+  @override
+  String get kasse_womit_jeder => 'Everyone on their own';
+
+  @override
+  String get kasse_turnier =>
+      'Take turns at the cabinet, and every round counts.';
+
+  @override
+  String get kasse_andere => 'Other tickets';
+
+  @override
+  String get kasse_einlass => 'Admit';
+
+  @override
+  String get kasse_spruch_hallo =>
+      'Good evening! Tell me three things and I’ll find your tickets.';
+
+  @override
+  String get kasse_spruch_allein =>
+      'A single seat? Best one in the house. Nobody rustles.';
+
+  @override
+  String get kasse_spruch_zwei => 'Two seats side by side. I won’t ask.';
+
+  @override
+  String get kasse_spruch_drei =>
+      'Three of you. One is always wrong, so nobody will notice.';
+
+  @override
+  String get kasse_spruch_vier =>
+      'A lovely party. Please don’t all accuse someone at once.';
+
+  @override
+  String get kasse_spruch_sechs =>
+      'That many? Then I’d better tear these one at a time.';
+
+  @override
+  String get kasse_spruch_acht => 'Eight! I’ll warn the cloakroom.';
+
+  @override
+  String get kasse_spruch_viele =>
+      'Nine or more. I’ll fetch the folding chairs.';
+
+  @override
+  String get kasse_spruch_jeder =>
+      'Everyone with their own phone. Silent in the auditorium, please.';
+
+  @override
+  String get kasse_spruch_eins =>
+      'One device for all. If it isn’t your turn, admire the ceiling.';
+
+  @override
+  String get kasse_spruch_kurz =>
+      'Ten minutes. Hardly worth taking your coat off.';
+
+  @override
+  String get kasse_spruch_stunde =>
+      'An hour. Exactly how long my cocoa stays warm.';
+
+  @override
+  String get kasse_spruch_abend =>
+      'The whole evening! Then I won’t even switch off the foyer lights.';
+
+  @override
+  String get kasse_spruch_egal =>
+      'I already know which one you’ll take. Nobody ever believes me.';
+
+  @override
+  String get kasse_spruch_knobeln =>
+      'Puzzles, then. I’d like the pencil back afterwards.';
+
+  @override
+  String get kasse_spruch_erzaehlen =>
+      'A story. Get comfortable, it will be a late one.';
+
+  @override
+  String get kasse_spruch_lachen =>
+      'Laughing is allowed from row three. The critics sit in front.';
+
+  @override
+  String get kasse_spruch_schleichen =>
+      'Sneaking, is it? Then I never saw you.';
+
+  @override
+  String get kasse_spruch_lauschen =>
+      'For listening in, the seats by the wall are best.';
+
+  @override
+  String get kasse_spruch_neu1 => 'Not quite right? I have more in the drawer.';
+
+  @override
+  String get kasse_spruch_neu2 =>
+      'I’d have taken those myself. But here you are.';
+
+  @override
+  String get kasse_bunt_reihum =>
+      'Philomena Samt announces, and the device goes round.';
 }

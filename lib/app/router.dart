@@ -29,6 +29,7 @@ import '../detektei/titelbild.dart';
 import '../geraet/schnellstart.dart';
 import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
+import '../kasse/kasse_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
@@ -98,6 +99,9 @@ abstract final class Routes {
 
   /// Alter Hub der klassischen Fälle (nur `?screen=hub`).
   static const klassik = '/hub';
+
+  /// Die Abendkasse: Leute, Zeit und Laune sagen, drei Spiele zur Auswahl bekommen.
+  static const kasse = '/kasse';
 
   static const akte = '/akte/:id';
   static String akteVon(String id) => '/akte/$id';
@@ -308,6 +312,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(path: Routes.buero, pageBuilder: (c, s) => _fade(c, s, const BueroSeite())),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
+    GoRoute(path: Routes.kasse, pageBuilder: (c, s) => _fade(c, s, const KasseSeite(zurueck: Routes.detektei))),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
       path: Routes.aufSendung,

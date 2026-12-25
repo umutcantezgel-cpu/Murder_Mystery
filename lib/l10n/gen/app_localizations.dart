@@ -28150,6 +28150,336 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Was du hinter dem Vorhang gefunden hast, weißt nur du.'**
   String get vorhang_du_schweigst;
+
+  /// No description provided for @start_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Was spielen wir?'**
+  String get start_kasse;
+
+  /// No description provided for @start_kasse_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt, wie viele ihr seid und wie lange ihr Zeit habt. Kassandra sucht drei Spiele aus.'**
+  String get start_kasse_text;
+
+  /// No description provided for @kasse_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Abendkasse'**
+  String get kasse_titel;
+
+  /// No description provided for @kasse_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'KASSE'**
+  String get kasse_schild;
+
+  /// No description provided for @kasse_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele seid ihr?'**
+  String get kasse_wer;
+
+  /// No description provided for @kasse_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel Zeit habt ihr?'**
+  String get kasse_zeit;
+
+  /// No description provided for @kasse_lust.
+  ///
+  /// In de, this message translates to:
+  /// **'Worauf habt ihr Lust?'**
+  String get kasse_lust;
+
+  /// No description provided for @kasse_leute_1.
+  ///
+  /// In de, this message translates to:
+  /// **'allein'**
+  String get kasse_leute_1;
+
+  /// No description provided for @kasse_leute_2.
+  ///
+  /// In de, this message translates to:
+  /// **'zu zweit'**
+  String get kasse_leute_2;
+
+  /// No description provided for @kasse_leute_3.
+  ///
+  /// In de, this message translates to:
+  /// **'zu dritt'**
+  String get kasse_leute_3;
+
+  /// No description provided for @kasse_leute_4.
+  ///
+  /// In de, this message translates to:
+  /// **'zu viert'**
+  String get kasse_leute_4;
+
+  /// No description provided for @kasse_leute_5.
+  ///
+  /// In de, this message translates to:
+  /// **'zu fünft'**
+  String get kasse_leute_5;
+
+  /// No description provided for @kasse_leute_6.
+  ///
+  /// In de, this message translates to:
+  /// **'zu sechst'**
+  String get kasse_leute_6;
+
+  /// No description provided for @kasse_leute_7.
+  ///
+  /// In de, this message translates to:
+  /// **'zu siebt'**
+  String get kasse_leute_7;
+
+  /// No description provided for @kasse_leute_8.
+  ///
+  /// In de, this message translates to:
+  /// **'zu acht'**
+  String get kasse_leute_8;
+
+  /// No description provided for @kasse_leute_9.
+  ///
+  /// In de, this message translates to:
+  /// **'neun oder mehr'**
+  String get kasse_leute_9;
+
+  /// No description provided for @kasse_zeit_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Minuten'**
+  String get kasse_zeit_kurz;
+
+  /// No description provided for @kasse_zeit_stunde.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stunde'**
+  String get kasse_zeit_stunde;
+
+  /// No description provided for @kasse_zeit_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Den ganzen Abend'**
+  String get kasse_zeit_abend;
+
+  /// No description provided for @kasse_dauer_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'ab zehn Minuten'**
+  String get kasse_dauer_kurz;
+
+  /// No description provided for @kasse_dauer_stunde.
+  ///
+  /// In de, this message translates to:
+  /// **'etwa eine Stunde'**
+  String get kasse_dauer_stunde;
+
+  /// No description provided for @kasse_dauer_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'ein ganzer Abend'**
+  String get kasse_dauer_abend;
+
+  /// No description provided for @kasse_lust_egal.
+  ///
+  /// In de, this message translates to:
+  /// **'Überrasch uns'**
+  String get kasse_lust_egal;
+
+  /// No description provided for @kasse_lust_knobeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Knobeln'**
+  String get kasse_lust_knobeln;
+
+  /// No description provided for @kasse_lust_erzaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Geschichte'**
+  String get kasse_lust_erzaehlen;
+
+  /// No description provided for @kasse_lust_lachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lachen'**
+  String get kasse_lust_lachen;
+
+  /// No description provided for @kasse_lust_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schleichen'**
+  String get kasse_lust_schleichen;
+
+  /// No description provided for @kasse_lust_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get kasse_lust_lauschen;
+
+  /// No description provided for @kasse_womit_eins.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Gerät für alle'**
+  String get kasse_womit_eins;
+
+  /// No description provided for @kasse_womit_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen'**
+  String get kasse_womit_jeder;
+
+  /// No description provided for @kasse_turnier.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum an den Schrank, und jede Runde zählt.'**
+  String get kasse_turnier;
+
+  /// No description provided for @kasse_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Karten'**
+  String get kasse_andere;
+
+  /// No description provided for @kasse_einlass.
+  ///
+  /// In de, this message translates to:
+  /// **'Einlass'**
+  String get kasse_einlass;
+
+  /// No description provided for @kasse_spruch_hallo.
+  ///
+  /// In de, this message translates to:
+  /// **'Guten Abend! Sagt mir drei Dinge, und ich suche euch die Karten heraus.'**
+  String get kasse_spruch_hallo;
+
+  /// No description provided for @kasse_spruch_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einzelner Platz? Da sitzt man am besten. Niemand raschelt.'**
+  String get kasse_spruch_allein;
+
+  /// No description provided for @kasse_spruch_zwei.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Plätze nebeneinander. Ich frage nicht weiter.'**
+  String get kasse_spruch_zwei;
+
+  /// No description provided for @kasse_spruch_drei.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Leute. Einer irrt sich immer, da fällt das kaum auf.'**
+  String get kasse_spruch_drei;
+
+  /// No description provided for @kasse_spruch_vier.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine schöne Runde. Bitte nicht alle gleichzeitig jemanden beschuldigen.'**
+  String get kasse_spruch_vier;
+
+  /// No description provided for @kasse_spruch_sechs.
+  ///
+  /// In de, this message translates to:
+  /// **'So viele? Dann reiße ich die Karten lieber einzeln ab.'**
+  String get kasse_spruch_sechs;
+
+  /// No description provided for @kasse_spruch_acht.
+  ///
+  /// In de, this message translates to:
+  /// **'Acht! Ich sage der Garderobe Bescheid.'**
+  String get kasse_spruch_acht;
+
+  /// No description provided for @kasse_spruch_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'Neun oder mehr. Ich hole die Klappstühle.'**
+  String get kasse_spruch_viele;
+
+  /// No description provided for @kasse_spruch_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder mit eigenem Telefon. Aber im Saal bitte leise stellen.'**
+  String get kasse_spruch_jeder;
+
+  /// No description provided for @kasse_spruch_eins.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Gerät für alle. Wer gerade nicht dran ist, schaut an die Decke.'**
+  String get kasse_spruch_eins;
+
+  /// No description provided for @kasse_spruch_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Minuten. Dafür zieht man nicht einmal den Mantel aus.'**
+  String get kasse_spruch_kurz;
+
+  /// No description provided for @kasse_spruch_stunde.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stunde. Genau so lange bleibt mein Kakao warm.'**
+  String get kasse_spruch_stunde;
+
+  /// No description provided for @kasse_spruch_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Den ganzen Abend! Dann mache ich das Licht im Foyer gar nicht erst aus.'**
+  String get kasse_spruch_abend;
+
+  /// No description provided for @kasse_spruch_egal.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß schon, was ihr nehmt. Mir glaubt nur nie einer.'**
+  String get kasse_spruch_egal;
+
+  /// No description provided for @kasse_spruch_knobeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Knobeln also. Den Bleistift hätte ich nachher gern zurück.'**
+  String get kasse_spruch_knobeln;
+
+  /// No description provided for @kasse_spruch_erzaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Geschichte. Setzt euch bequem, es wird spät.'**
+  String get kasse_spruch_erzaehlen;
+
+  /// No description provided for @kasse_spruch_lachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelacht wird hier ab Reihe drei. Vorne sitzen die Kritiker.'**
+  String get kasse_spruch_lachen;
+
+  /// No description provided for @kasse_spruch_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schleichen, ja? Dann habe ich euch nie gesehen.'**
+  String get kasse_spruch_schleichen;
+
+  /// No description provided for @kasse_spruch_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Lauschen sind die Plätze an der Wand die besten.'**
+  String get kasse_spruch_lauschen;
+
+  /// No description provided for @kasse_spruch_neu1.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht das Richtige? Ich habe noch mehr in der Schublade.'**
+  String get kasse_spruch_neu1;
+
+  /// No description provided for @kasse_spruch_neu2.
+  ///
+  /// In de, this message translates to:
+  /// **'Die hätte ich auch genommen. Aber bitte, hier sind andere.'**
+  String get kasse_spruch_neu2;
+
+  /// No description provided for @kasse_bunt_reihum.
+  ///
+  /// In de, this message translates to:
+  /// **'Philomena Samt sagt an, und das Gerät wandert reihum.'**
+  String get kasse_bunt_reihum;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

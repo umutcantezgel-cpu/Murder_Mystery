@@ -298,7 +298,7 @@ class Filmplakat extends StatelessWidget {
 /// gewählte Plakat öffnet dessen Seite. Die Schilder darüber bleiben stehen, wenn die Reihe rollt,
 /// und springen zum ersten Plakat ihres Abschnitts.
 class Plakatreihe extends StatefulWidget {
-  const Plakatreihe({super.key, required this.titel, required this.gewaehlt, required this.onWahl, required this.breite, this.rand = 0, this.abschnitte = const {}});
+  const Plakatreihe({super.key, required this.titel, required this.gewaehlt, required this.onWahl, required this.breite, this.rand = 0, this.abschnitte = const {}, this.daneben});
 
   final List<Filmtitel> titel;
   final int gewaehlt;
@@ -310,6 +310,9 @@ class Plakatreihe extends StatefulWidget {
 
   /// Womit an dieser Stelle etwas Neues beginnt („Krimiabende“): steht als Schild über der Reihe, davor bleibt mehr Platz.
   final Map<int, String> abschnitte;
+
+  /// Steht rechts neben den Schildern.
+  final Widget? daneben;
 
   static const luecke = 12.0;
   static const _absatz = 34.0;
@@ -408,7 +411,12 @@ class _PlakatreiheState extends State<Plakatreihe> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Schilder(abschnitte: widget.abschnitte, gewaehlt: widget.gewaehlt, onWahl: widget.onWahl, rand: widget.rand),
+        Row(
+          children: [
+            Expanded(child: _Schilder(abschnitte: widget.abschnitte, gewaehlt: widget.gewaehlt, onWahl: widget.onWahl, rand: widget.rand)),
+            if (widget.daneben case final d?) Padding(padding: EdgeInsets.only(right: widget.rand), child: d),
+          ],
+        ),
         reihe,
       ],
     );
