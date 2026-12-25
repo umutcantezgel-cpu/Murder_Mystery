@@ -9,6 +9,7 @@ import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import 'bausteine.dart';
 import 'kapitel.dart';
+import 'passtext.dart';
 import 'stand.dart';
 import 'weiter.dart';
 
@@ -122,14 +123,20 @@ class _Zettel extends StatelessWidget {
   /// Neben den drei Knöpfen bleibt am kleinen Handy wenig Platz: Lange Sätze schreibt die Hand enger.
   (double, int) _enger(BuildContext context) {
     final rand = MediaQuery.paddingOf(context).horizontal + 5 * MMass.s8 + 3 * 52 + 6 + 26;
-    return _passt(text, math.max(60, math.min(MediaQuery.sizeOf(context).width - rand, 528)), MediaQuery.textScalerOf(context));
+    return passendeStufe(
+      text,
+      MDruckSchrift.hand.copyWith(height: 1.02),
+      [(_hand(20), 3), (_hand(17), 5), (_hand(15.5), 7)],
+      platz: math.max(60, math.min(MediaQuery.sizeOf(context).width - rand, 528)),
+      skala: MediaQuery.textScalerOf(context),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
     final breit = MRahmen.doppelseite(context);
-    final (groesse, zeilen) = breit ? (25.0, 3) : _enger(context);
+    final (groesse, zeilen) = breit ? (_hand(25), 3) : _enger(context);
     return Semantics(
       button: true,
       child: DecoratedBox(
@@ -149,7 +156,7 @@ class _Zettel extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 52),
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(12, 5, breit ? 20 : 14, 7),
-                        child: Center(widthFactor: 1, child: Tintenzeile(text, stil: MDruckSchrift.hand.copyWith(fontSize: _hand(groesse), height: 1.02), strich: strich, zeilen: zeilen)),
+                        child: Center(widthFactor: 1, child: Tintenzeile(text, stil: MDruckSchrift.hand.copyWith(fontSize: groesse, height: 1.02), strich: strich, zeilen: zeilen)),
                       ),
                     ),
                   ),
@@ -161,18 +168,6 @@ class _Zettel extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Schriftgröße und Zeilen, bei denen [text] am Handy ganz auf den Zettel passt.
-(double, int) _passt(String text, double platz, TextScaler skala) {
-  const stufen = [(20.0, 3), (17.0, 5), (15.5, 7)];
-  for (final (groesse, zeilen) in stufen) {
-    final satz = TextPainter(text: TextSpan(text: text, style: MDruckSchrift.hand.copyWith(fontSize: _hand(groesse), height: 1.02)), textDirection: TextDirection.ltr, textScaler: skala, maxLines: zeilen)..layout(maxWidth: platz);
-    final passt = !satz.didExceedMaxLines;
-    satz.dispose();
-    if (passt) return (groesse, zeilen);
-  }
-  return stufen.last;
 }
 
 /// „Klare Schrift“ läuft breiter als die Handschrift.

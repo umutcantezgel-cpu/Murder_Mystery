@@ -18,6 +18,7 @@ import 'gemeinsam/runde.dart';
 import 'gemeinsam/teile.dart';
 import 'kapitel.dart';
 import 'lampe.dart';
+import 'passtext.dart';
 import 'stand.dart';
 import 'wand.dart' show Herkunft, herkunftVon;
 import 'zitat.dart';
@@ -292,12 +293,11 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
                         child: AnimatedSwitcher(
                           duration: MBewegung.schnell(context),
                           layoutBuilder: mBlendstapel,
-                          child: Text(
+                          child: Passtext(
                             karte == null ? l.ermittlung_verhoer_hand : (karte.text.isEmpty ? karte.titel : karte.text),
                             key: ValueKey(_karte),
-                            maxLines: breit ? 4 : 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: s.text.copyWith(fontSize: flach ? 17 : (breit ? 19 : 16), height: 1.28, color: karte == null ? f.papierLeise : f.papier),
+                            stufen: flach ? const [(17, 4), (15.5, 5)] : (breit ? const [(19, 4), (17, 5)] : const [(16, 3), (14.5, 5), (13.5, 7)]),
+                            stil: s.text.copyWith(height: 1.28, color: karte == null ? f.papierLeise : f.papier),
                           ),
                         ),
                       ),
