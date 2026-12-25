@@ -72,21 +72,58 @@ final Shader _figurVerlauf = Gradient.linear(
   const [0, 0.45, 1],
 );
 
+void _maleFigurSchatten(Canvas c) {
+  final p = Paint()..shader = _figurVerlauf;
+  c.drawPath(_figurForm, p);
+  // Weicher Rand ohne Weichzeichner: derselbe Umriss etwas größer.
+  p.color = const Color.fromRGBO(0, 0, 0, 0.4);
+  c.scale(1.05, 1.35);
+  c.drawPath(_figurForm, p);
+}
+
+const _schattenFeld = Rect.fromLTRB(-0.1, -1.5, 1.14, 1.5);
+
+/// Ein Schatten für alle, einmal gemalt: Je Figur und Lampe zwei Pfade in jedem Bild sind im Browser zu viel.
+final Image? _schattenBild = () {
+  const px = Size(248, 150);
+  final aufnahme = PictureRecorder();
+  _maleFigurSchatten(
+    Canvas(aufnahme)
+      ..scale(px.width / _schattenFeld.width, px.height / _schattenFeld.height)
+      ..translate(-_schattenFeld.left, -_schattenFeld.top),
+  );
+  final p = aufnahme.endRecording();
+  try {
+    return p.toImageSync(px.width.round(), px.height.round());
+  } catch (_) {
+    return null;
+  } finally {
+    p.dispose();
+  }
+}();
+
 /// Legt den Schatten einer Figur bei ([x], [y]) auf den Boden (Canvas mit
 /// `Iso.applyGround`). [breite] ist die halbe Schulterbreite in Kacheln.
 void figurSchatten(Canvas c, double x, double y, Wurf w, double breite) {
+  final bild = _schattenBild, deckung = Color.fromRGBO(0, 0, 0, w.kraft.clamp(0.0, 1.0));
   c.save();
   c.translate(x, y);
   c.rotate(math.atan2(w.dy, w.dx));
-  final p = Paint()
-    ..shader = _figurVerlauf
-    ..color = Color.fromRGBO(0, 0, 0, w.kraft.clamp(0.0, 1.0));
   c.scale(w.laenge, breite);
-  c.drawPath(_figurForm, p);
-  // Weicher Rand ohne Weichzeichner: derselbe Umriss etwas größer.
-  p.color = Color.fromRGBO(0, 0, 0, (w.kraft * 0.4).clamp(0.0, 1.0));
-  c.scale(1.05, 1.35);
-  c.drawPath(_figurForm, p);
+  if (bild == null) {
+    c.saveLayer(_schattenFeld, Paint()..color = deckung);
+    _maleFigurSchatten(c);
+    c.restore();
+  } else {
+    c.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+      _schattenFeld,
+      Paint()
+        ..color = deckung
+        ..filterQuality = FilterQuality.low,
+    );
+  }
   c.restore();
 }
 

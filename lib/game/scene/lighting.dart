@@ -585,20 +585,44 @@ class LightingRenderer {
     p.color = _black;
   }
 
+  /// Ein Hof für alle Lampen, einmal gemalt.
+  static const _hofRadius = 64.0;
+  static final Image? _hof = rastern(
+    Rect.fromCircle(center: Offset.zero, radius: _hofRadius),
+    1,
+    (c) => c.drawCircle(
+      Offset.zero,
+      _hofRadius,
+      Paint()
+        ..shader = Gradient.radial(
+          Offset.zero,
+          _hofRadius,
+          const [Color(0xFFFFFFFF), Color.fromRGBO(255, 255, 255, 0.15 / 0.42), Color.fromRGBO(255, 255, 255, 0.04 / 0.42), Color(0x00FFFFFF)],
+          const [0, 0.22, 0.55, 1],
+        ),
+    ),
+  );
+
+  /// Alle Höfe zusammen sind ein einziger Zeichenbefehl.
   void _glows(Canvas c, List<GlowLight> glows, double k) {
-    if (glows.isEmpty) return;
-    final p = Paint()..blendMode = BlendMode.plus;
-    for (final g in glows) {
-      final o = Iso.toScreen(g.x, g.y, g.z);
-      final r = g.radius * 26;
-      p.shader = Gradient.radial(
-        o,
-        r,
-        [withAlpha(g.color, 0.42 * k * g.strength), withAlpha(g.color, 0.15 * k * g.strength), withAlpha(g.color, 0.04 * k * g.strength), withAlpha(g.color, 0)],
-        const [0, 0.22, 0.55, 1],
-      );
-      c.drawCircle(o, r, p);
-    }
+    final hof = _hof;
+    if (glows.isEmpty || hof == null) return;
+    const ganz = Rect.fromLTWH(0, 0, _hofRadius * 2, _hofRadius * 2);
+    c.drawAtlas(
+      hof,
+      [
+        for (final g in glows)
+          if (Iso.toScreen(g.x, g.y, g.z) case final o)
+            RSTransform.fromComponents(rotation: 0, scale: g.radius * 26 / _hofRadius, anchorX: _hofRadius, anchorY: _hofRadius, translateX: o.dx, translateY: o.dy),
+      ],
+      [for (final _ in glows) ganz],
+      [for (final g in glows) withAlpha(g.color, (0.42 * k * g.strength).clamp(0.0, 1.0))],
+      BlendMode.modulate,
+      null,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..filterQuality = FilterQuality.low,
+    );
   }
 }
 
