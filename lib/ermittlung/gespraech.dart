@@ -12,6 +12,7 @@ import 'bausteine.dart';
 import 'beweiskarte.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'taten.dart';
 
 /// Gespräch mit einer Person: Sie steht groß vor einem, die Fragen liegen einem auf der Zunge. Eine
 /// Frage fliegt zu ihr hinüber, die Beweise stecken griffbereit in der Tasche.
@@ -82,6 +83,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
     final stand = widget.stand, wer = widget.sprecher;
     final farbe = sprecherFarbe(wer.look);
     final verhoer = stand.verhoerMit(widget.person);
+    final schlaeft = schlaeftFest(stand, widget.person);
     final themen = stand.themen(widget.person);
     // Neues zuerst; was man schon gefragt hat, lässt sich noch einmal hören.
     final fragen = [...themen.where((t) => !stand.gefragt(t)), ...themen.where(stand.gefragt)];
@@ -155,7 +157,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                       },
                       child: Transform.flip(
                         flipX: true,
-                        child: LebendesPortrait(look: wer.look, size: figur, stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch, schaut: _blick, kante: farbe, accent: farbe),
+                        child: LebendesPortrait(look: wer.look, size: figur, stimmung: schlaeft ? PortraitStimmung.schlafend : (verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch), schaut: _blick, kante: farbe, accent: farbe),
                       ),
                     ),
                   ),

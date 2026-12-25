@@ -143,12 +143,12 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   }
 
   /// Was der Text von der Person erzählt, bis man mit ihr redet.
-  Tat? _tat(String person) => _spricht == person ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
+  Tat? _tat(String person) => _spricht == person && !schlaeftFest(stand, person) ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
 
   @override
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
-    if (_runde.contains(p)) return p == _redner ? 'reden' : 'zuhoeren';
+    if (_runde.contains(p) && !schlaeftFest(stand, p)) return p == _redner ? 'reden' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
@@ -534,7 +534,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final e in stand.personen.entries)
-            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key || _redner == e.key ? 'me' : null),
+            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: (_spricht == e.key || _redner == e.key) && !schlaeftFest(stand, e.key) ? 'me' : null),
         ],
         gehend: const {},
       );

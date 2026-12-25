@@ -157,7 +157,7 @@ class PortraitPainter extends CustomPainter {
     final m when mund > m.offen => m.mit(offen: mund.clamp(0, 1)),
     final m => m,
   };
-  double get _zu => lid.clamp(0.0, 1.0);
+  double get _zu => math.max(lid, _m.zu).clamp(0.0, 1.0);
 
   /// Große Bilder bekommen feine Strähnen, Stoff und Schatten.
   bool _fein = false;

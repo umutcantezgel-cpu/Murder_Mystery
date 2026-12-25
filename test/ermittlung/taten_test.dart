@@ -40,4 +40,25 @@ void main() {
     karte.rede(null, unter: const {});
     expect(karte.spieltGerade(walter), 'tasse');
   });
+
+  test('Wer im Schlaf kein Wort sagt, schläft auch weiter, wenn man sich über ihn beugt', () async {
+    final alle = await Ermittlungen.verzeichnis();
+    Future<(ErmittlungsStand, ErmittlungsKarte)> lade(String kapitel) async {
+      final g = await alle.lade(kapitel, mitgenommen: const {});
+      final stand = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
+      addTearDown(karte.dispose);
+      return (stand, karte);
+    }
+
+    List<String?> tun(ErmittlungsKarte k) => [for (final n in k.figurenAnsicht().npcs) k.spieltGerade(n.id)];
+    final (stand, karte) = await lade('abendfrieden_06');
+    expect(schlaeftFest(stand, 'gisela'), isTrue);
+    expect(schlaeftFest(stand, 'tarek'), isFalse);
+    final schlafend = tun(karte).where((t) => t == 'schlafen').length;
+    karte.halte(still: true, spricht: 'gisela');
+    expect(tun(karte).where((t) => t == 'schlafen'), hasLength(schlafend));
+    // Der Burgwart antwortet, also ist er dann wach.
+    final (burg, _) = await lade('gewoelbe_06');
+    expect(schlaeftFest(burg, 'burgwart'), isFalse);
+  });
 }

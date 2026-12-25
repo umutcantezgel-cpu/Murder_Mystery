@@ -1,7 +1,7 @@
 part of 'portrait.dart';
 
 /// Gemütslage einer Büste. Sie folgt aus dem Gespräch, nie aus der Lösung.
-enum PortraitStimmung { ruhig, freundlich, aergerlich, traurig, erschrocken, misstrauisch }
+enum PortraitStimmung { ruhig, freundlich, aergerlich, traurig, erschrocken, misstrauisch, schlafend }
 
 /// Was ein Gesicht gerade tut, stufenlos zwischen zwei Stimmungen mischbar.
 @immutable
@@ -12,6 +12,7 @@ class Miene {
     this.hoch = 0,
     this.schief = 0,
     this.weite = 1,
+    this.zu = 0,
     this.unterlid = 0,
     this.pupille = 1,
     this.blick = Offset.zero,
@@ -29,6 +30,7 @@ class Miene {
     PortraitStimmung.traurig => const Miene(innen: -1.7, aussen: 1.0, hoch: 0.2, weite: 0.8, unterlid: 0.1, winkel: -0.85, breite: 0.92, schmal: 0.15, blick: Offset(0, 0.45)),
     PortraitStimmung.erschrocken => const Miene(innen: -0.7, hoch: 1.9, weite: 1.42, unterlid: -0.25, winkel: -0.25, breite: 0.78, offen: 0.6, pupille: 0.76),
     PortraitStimmung.misstrauisch => const Miene(innen: 0.6, hoch: -0.1, schief: 1, weite: 0.68, unterlid: 0.55, winkel: -0.3, breite: 0.94, schmal: 0.35, blick: Offset(0.55, 0)),
+    PortraitStimmung.schlafend => const Miene(zu: 1, hoch: 0.25, innen: -0.25, winkel: 0.15, breite: 0.94, offen: 0.06),
   };
 
   /// Augenbrauen: innen und außen nach unten, im Ganzen nach oben, eine hoch.
@@ -36,6 +38,9 @@ class Miene {
 
   /// Lider: wie weit offen, wie weit das untere hochzieht.
   final double weite, unterlid, pupille;
+
+  /// Geschlossene Augen, solange jemand schläft (0 bis 1).
+  final double zu;
 
   /// Blick zur Seite (positiv: in Blickrichtung des Kopfs) und nach unten.
   final Offset blick;
@@ -52,6 +57,7 @@ class Miene {
       hoch: m(a.hoch, b.hoch),
       schief: m(a.schief, b.schief),
       weite: m(a.weite, b.weite),
+      zu: m(a.zu, b.zu),
       unterlid: m(a.unterlid, b.unterlid),
       pupille: m(a.pupille, b.pupille),
       blick: Offset.lerp(a.blick, b.blick, t)!,
@@ -70,6 +76,7 @@ class Miene {
     hoch: hoch,
     schief: schief,
     weite: weite,
+    zu: zu,
     unterlid: unterlid,
     pupille: pupille,
     blick: blick ?? this.blick,
@@ -88,6 +95,7 @@ class Miene {
       other.hoch == hoch &&
       other.schief == schief &&
       other.weite == weite &&
+      other.zu == zu &&
       other.unterlid == unterlid &&
       other.pupille == pupille &&
       other.blick == blick &&
@@ -98,5 +106,5 @@ class Miene {
       other.roete == roete;
 
   @override
-  int get hashCode => Object.hash(innen, aussen, hoch, schief, weite, unterlid, pupille, blick, winkel, breite, offen, schmal, roete);
+  int get hashCode => Object.hash(innen, aussen, hoch, schief, weite, zu, unterlid, pupille, blick, winkel, breite, offen, schmal, roete);
 }
