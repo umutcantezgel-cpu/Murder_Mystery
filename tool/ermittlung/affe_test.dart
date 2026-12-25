@@ -186,8 +186,8 @@ class _Affe {
 
 void main() => affe();
 
-/// Den [teil] von [von] Teilen aller Seiten; `affe.py` lässt die Teile nebeneinander laufen.
-void affe({int teil = 0, int von = 1}) {
+/// Den [teil] von [von] Teilen aller Seiten; `affe.py` lässt die Teile nebeneinander laufen und bringt die Attrappe mit.
+void affe({int teil = 0, int von = 1, int? saat, bool attrappe = true}) {
   final nur = _umgebung['NUR']?.split(','), schritte = int.parse(_umgebung['SCHRITTE'] ?? '150');
   final [breite, hoehe] = (_umgebung['GROESSE'] ?? '1280x800').split('x').map(double.parse).toList();
   final relais = Uri.parse(const RelayParameter().url);
@@ -197,15 +197,17 @@ void affe({int teil = 0, int von = 1}) {
   }
   setUpAll(() async {
     await ladeSchriften();
-    // Mehrere Teile zugleich bekommen eine gemeinsame Attrappe von affe.py.
-    if (von == 1) {
-      final attrappe = await PhoenixAttrappe.starten(port: relais.port);
-      addTearDown(attrappe.schliessen);
+    if (attrappe) {
+      final a = await PhoenixAttrappe.starten(port: relais.port);
+      addTearDown(a.schliessen);
     }
     // Was sich die App einmal für alle merkt, muss außerhalb der Testzeit entstehen. Sonst wartet die nächste Seite ewig darauf.
-    sprache.value = _umgebung['SPRACHE'] ?? 'de';
-    await Stadt.laden();
-    await Beschattungen.laden();
+    // In beiden Sprachen, denn der Affe findet auch den Sprachwähler.
+    for (final s in ['en', 'de']) {
+      sprache.value = s;
+      await Stadt.laden();
+      await Beschattungen.laden();
+    }
   });
 
   for (final (i, weg) in _wege.indexed) {
@@ -228,7 +230,7 @@ void affe({int teil = 0, int von = 1}) {
       t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final app = AppState(meta: MetaStore.memory()..name = 'Test', scenarios: const {});
       await t.runAsync(() => t.pumpWidget(MordakteApp(app: app, initialLocation: weg)));
-      final affe = _Affe(t, weg, Random(int.parse(_umgebung['SAAT'] ?? '1')));
+      final affe = _Affe(t, weg, Random(saat ?? int.parse(_umgebung['SAAT'] ?? '1')));
       try {
         await affe.lauf(schritte);
       } catch (e, s) {

@@ -3,7 +3,7 @@
 
   python3 tool/ermittlung/affe.py
 
-TEILE=2 für weniger Läufe, sonst dieselben Schalter wie dort (NUR, SCHRITTE, SAAT, SPRACHE, GROESSE, SCHRIFT). Der Vermittler
+TEILE=2 für weniger Läufe. MAL=4 mit NUR=/altstadt geht dieselben Seiten viermal, jedes Mal anders. Sonst dieselben Schalter wie dort (NUR, SCHRITTE, SAAT, SPRACHE, GROESSE, SCHRIFT). Der Vermittler
 für Runden ist die Attrappe aus mordakte_netz, der echte Server bleibt außen vor.
 """
 import os
@@ -16,14 +16,17 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parents[2]
 TEILE = int(os.environ.get("TEILE", "4"))
 PORT = int(os.environ.get("PORT", "4478"))
+MAL = int(os.environ.get("MAL", "0"))
+SAAT = int(os.environ.get("SAAT", "1"))
 
 
 def main() -> int:
     ordner = WURZEL / "build/affe"
     shutil.rmtree(ordner, ignore_errors=True)
     ordner.mkdir(parents=True)
-    for teil in range(TEILE):
-        (ordner / f"teil_{teil}_test.dart").write_text(f"import '../../tool/ermittlung/affe_test.dart';\n\nvoid main() => affe(teil: {teil}, von: {TEILE});\n")
+    for teil in range(MAL or TEILE):
+        was = f"saat: {SAAT + teil}" if MAL else f"teil: {teil}, von: {TEILE}"
+        (ordner / f"teil_{teil}_test.dart").write_text(f"import '../../tool/ermittlung/affe_test.dart';\n\nvoid main() => affe({was}, attrappe: false);\n")
     vermittler = subprocess.Popen(["dart", "run", "tool/e2e/attrappe.dart", str(PORT)], cwd=WURZEL, stdout=subprocess.PIPE, text=True)
     funde = 0
     try:
