@@ -134,3 +134,42 @@ Bus tischSaege() {
   b.mische(Probe.mono(p), 0);
   return b..pegele(-21, decke: 0.8);
 }
+
+/// Das Uhrwerk im Schrank des Hauses Unruh, ein Schlag je Sekunde. Geht die Uhr schneller,
+/// läuft die ganze Schleife schneller und klingt dabei enger.
+Bus unruhWerk() {
+  const dauer = 8.0;
+  final n = _n(dauer), z = KlangZufall(9990), b = Bus(n);
+  // Die Räder unter dem Schlag: leise, aber nie ganz still.
+  _bett(b, z, [() => Filter.band(2100, q: 0.8)], (i) => 0.012 * (0.7 + 0.3 * math.sin(zweiPi * (16 / dauer) * i / musikRate)));
+  for (var k = 0; k < 8; k++) {
+    final tick = k.isEven, p = Float64List(_n(0.5));
+    for (final (f, a, t60) in tick
+        ? const [(196.0, 0.9, 0.11), (412.0, 0.8, 0.09), (1180.0, 0.55, 0.05), (2650.0, 0.3, 0.03)]
+        : const [(174.0, 0.9, 0.12), (366.0, 0.8, 0.09), (930.0, 0.5, 0.05), (2100.0, 0.24, 0.03)]) {
+      mode(p, f * (1 + 0.004 * z.rauschen()), 0.42 * a, t60);
+    }
+    for (var i = 0; i < 160; i++) {
+      p[i] += 0.5 * z.rauschen() * math.exp(-i / 34);
+    }
+    // Das Ankerrad fällt in die Raste.
+    mode(p, 3100, 0.1, 0.012, ab: _n(0.042));
+    final q = Probe.mono(p);
+    kanten(q, ein: 0.0004, aus: 0.04);
+    b.mische(q, _n(k * 1.0), lage: tick ? -0.12 : 0.12);
+  }
+  return b..pegele(-25, decke: 0.8);
+}
+
+/// Dieselbe Uhr kurz vor Schluss: vier kleine Schläge in der Sekunde, und etwas zittert mit.
+Bus unruhEile() {
+  const dauer = 4.0;
+  final n = _n(dauer), z = KlangZufall(9995), b = Bus(n);
+  _bett(b, z, [() => Filter.band(3400, q: 1.1)], (i) => 0.02 * (0.5 + 0.5 * math.sin(zweiPi * 4 * i / musikRate)));
+  for (var k = 0; k < 16; k++) {
+    final betont = k % 4 == 0;
+    b.mische(_knack(z, betont ? 0.9 : 0.62, f: betont ? 1500 : (k.isEven ? 2050 : 1820), t60: 0.02, stoss: 7), _n(k * 0.25), g: 0.7, lage: k.isEven ? 0.1 : -0.1);
+    b.mische(_knack(z, 0.22, f: 4600, t60: 0.008, stoss: 10), _n(k * 0.25 + 0.06), g: 0.6);
+  }
+  return b..pegele(-27, decke: 0.8);
+}

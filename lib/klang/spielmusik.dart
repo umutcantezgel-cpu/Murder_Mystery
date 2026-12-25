@@ -24,17 +24,26 @@ const Map<String, Klangbild> spielKlang = {
   '/peilwagen': Klangbild(musik: 'spiel_peilwagen', pegel: 0.8, atmosphaere: null),
   '/peilwagen/jagd': _jagd,
   '/peilwagen/jagd/runde': _jagd,
+  '/unruh': _unruh,
+  '/unruh/handbuch': _unruh,
+  '/unruh/runde': _unruh,
+  unruhAmSchrank: Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.32, atmosphaere: null),
   '/gemeinsam': Klangbild(musik: 'spiel_runde', pegel: 0.6, atmosphaere: 'atmo_buero'),
 };
 
 /// Kein Ort, sondern ein Augenblick im bunten Abend: Jemand steht vor dem Vorhang und redet.
 const bunteAnsage = 'bunterabend:ansage';
 
+/// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
+/// drängt, sagt [Musikregie.spieldruck].
+const unruhAmSchrank = 'unruh:schrank';
+
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
 const _wette = Klangbild(musik: 'spiel_wette', pegel: 0.65, atmosphaere: null);
 const _sendung = Klangbild(musik: 'spiel_sendung', pegel: 0.75, atmosphaere: null);
+const _unruh = Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.7, atmosphaere: null);
 const _jagd = Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.75, atmosphaere: null);
 
 /// Lässt die Musik zu [ort] (Schlüssel aus [spielKlang]) laufen, solange [child] zu sehen ist.
@@ -57,7 +66,7 @@ class SpielMusik extends StatefulWidget {
 
 class _SpielMusikState extends State<SpielMusik> {
   static bool _zuGast(String ort) => switch (Ermittlungsrunde.laufend.value) {
-    final r? => !r.gastgeber && (ort.endsWith('/runde') || ort == '/gemeinsam' || ort.contains('bunterabend')),
+    final r? => !r.gastgeber && (ort.endsWith('/runde') || ort == '/gemeinsam' || ort.contains('bunterabend') || ort == unruhAmSchrank),
     null => false,
   };
 

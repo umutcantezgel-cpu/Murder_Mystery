@@ -14,11 +14,10 @@ void main() {
 
   test('Zu jedem Eintrag gibt es eine Seite und alle Stücke', () {
     final wege = File('lib/app/router.dart').readAsStringSync();
-    // Diese beiden kommen erst mit ihren Spielteilen dazu.
-    const spaeter = {'/kabinett/runde': 'lib/kabinett/gemeinsam', '/bunterabend': 'lib/bunterabend'};
+    // Das Haus Unruh kommt erst mit seinem Spielteil dazu.
+    final ohneSeite = {bunteAnsage, unruhAmSchrank, if (!Directory('lib/unruh').existsSync()) ...spielKlang.keys.where((o) => o.startsWith('/unruh'))};
     for (final (ort, bild) in spielKlang.entries.map((e) => (e.key, e.value))) {
-      final fehlt = switch (spaeter[ort]) { final o? => !Directory(o).existsSync(), null => false };
-      if (ort != bunteAnsage && !fehlt) expect(wege, contains("= '$ort'"), reason: ort);
+      if (!ohneSeite.contains(ort)) expect(wege, contains("= '$ort'"), reason: ort);
       for (final stueck in [bild.musik!, ...bild.wechsel, if (bild.zweispurig) '${bild.musik}_spannung']) {
         expect(File('assets/klang/${musikDatei('musik_$stueck')}').existsSync(), isTrue, reason: '$ort: $stueck');
       }
