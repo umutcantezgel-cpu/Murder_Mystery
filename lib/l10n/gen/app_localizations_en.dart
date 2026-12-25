@@ -16549,6 +16549,26 @@ class LEn extends L {
   String get handgriff_doppellupe_anders => 'different';
 
   @override
+  String get handgriff_augen_auftrag =>
+      'Press and hold to close your eyes. What’s different now?';
+
+  @override
+  String get handgriff_augen_hilfe =>
+      'With your eyes closed you see how it was before. A short tap means: something is different here.';
+
+  @override
+  String get handgriff_augen_weg => 'Something was lying here a moment ago.';
+
+  @override
+  String get handgriff_augen_neu => 'That wasn’t here a moment ago.';
+
+  @override
+  String get handgriff_augen_da => 'That was here before, too.';
+
+  @override
+  String get handgriff_augen_leer => 'There was nothing here before either.';
+
+  @override
   String get handgriff_klebelade_auftrag =>
       'Splice the tapes together. Which came first?';
 

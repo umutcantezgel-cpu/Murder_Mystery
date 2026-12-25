@@ -59,6 +59,9 @@ import 'package:mordakte/handgriffe/dienst_spiel.dart';
 import 'package:mordakte/handgriffe/diktat.dart';
 import 'package:mordakte/handgriffe/drahtschatten.dart';
 import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
+import 'package:mordakte/handgriffe/augen.dart';
+import 'package:mordakte/handgriffe/augen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/augen.dart';
 import 'package:mordakte/handgriffe/doppellupe.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
 import 'package:mordakte/handgriffe/bild/doppellupe.dart';
@@ -778,6 +781,47 @@ void main() {
         await f.up();
         await _ruhe(t, 45);
         await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'augen') {
+        final zustand = t.state(find.byType(Augen)) as dynamic, spiel = zustand.spiel as AugenSpiel, plan = zustand.plan as Augenplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        final g = await t.startGesture(plan.flaeche.center(const Offset(0, 4)) * u);
+        await _ruhe(t, 3);
+        for (var n = 0; n < 40 && (zustand.tiefe as double) < 0.55; n++) {
+          await t.pump(const Duration(milliseconds: 20));
+        }
+        await _bild(t, '${id}_01');
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_02');
+        for (final d in spiel.gesucht) {
+          await g.moveTo(plan.stellen[d.id]!.center * u);
+          await _ruhe(t, 12);
+        }
+        await _bild(t, '${id}_03');
+        await g.up();
+        await _ruhe(t, 16);
+        final ruhig = spiel.dinge.firstWhere((d) => !d.gesucht && plan.stellen.containsKey(d.id));
+        await t.tapAt(plan.stellen[ruhig.id]!.center * u);
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_04');
+        for (final (i, d) in spiel.gesucht.indexed) {
+          if (i == 0) {
+            await t.tapAt(plan.stellen[d.id]!.center * u);
+          } else {
+            await t.tap(find.text('Tipp'));
+            await _ruhe(t, 6);
+            if (i == 1) await _bild(t, '${id}_05');
+            await t.tap(find.text('Tipp'));
+          }
+          await _ruhe(t, 24);
+          if (i == 0) await _bild(t, '${id}_06');
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_07');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;

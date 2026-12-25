@@ -113,6 +113,7 @@ class Werkstatt {
         'brief' => _brief(r, s, v),
         'schraffur' => _schraffur(r, s, v),
         'doppellupe' => _doppellupe(r, s, v),
+        'augen' => _augen(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -446,6 +447,27 @@ class Werkstatt {
     };
   }
 
+
+  /// Lauter Dinge auf einem Tablett. Ein paar sind verschwunden, auf den schweren Stufen kommen auch welche dazu.
+  Json _augen(Rng r, int s, Json v) {
+    final was = [...(v['dinge']! as List).cast<String>()]..shuffleMit(r), felder = [for (var i = 0; i < const [9, 12, 12, 16, 20][s]; i++) i]..shuffleMit(r);
+    final fort = const [1, 2, 2, 3, 3][s], neu = const [0, 0, 1, 1, 2][s], alle = const [7, 10, 11, 14, 18][s];
+    final weg = [...(v['fort']! as List)]..shuffleMit(r), dazu = [...(v['neu']! as List)]..shuffleMit(r);
+    return {
+      'ort': 'tablett',
+      'felder': felder.length,
+      'dinge': [
+        for (var i = 0; i < alle; i++)
+          {
+            'id': was[i],
+            'was': was[i],
+            'platz': felder[i],
+            'dreh': r.nextInt(50) - 25,
+            if (i < fort) ...{'wann': 'damals', 'text': _t(weg[i % weg.length])} else if (i < fort + neu) ...{'wann': 'jetzt', 'text': _t(dazu[i % dazu.length])},
+          },
+      ]..shuffleMit(r),
+    };
+  }
 
   Json _drahtschatten(Rng r, int s, Json v) {
     final motive = [...(v['motive']! as Json).entries]..shuffleMit(r);

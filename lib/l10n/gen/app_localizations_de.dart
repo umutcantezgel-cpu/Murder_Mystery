@@ -16599,6 +16599,26 @@ class LDe extends L {
   String get handgriff_doppellupe_anders => 'verschieden';
 
   @override
+  String get handgriff_augen_auftrag =>
+      'Halte gedrückt, dann sind die Augen zu. Was ist anders?';
+
+  @override
+  String get handgriff_augen_hilfe =>
+      'Mit geschlossenen Augen siehst du, wie es vorher war. Kurz tippen heißt: Hier ist etwas anders.';
+
+  @override
+  String get handgriff_augen_weg => 'Hier lag vorhin noch etwas.';
+
+  @override
+  String get handgriff_augen_neu => 'Das lag vorhin noch nicht hier.';
+
+  @override
+  String get handgriff_augen_da => 'Das war vorhin auch schon da.';
+
+  @override
+  String get handgriff_augen_leer => 'Hier war auch vorhin nichts.';
+
+  @override
   String get handgriff_klebelade_auftrag =>
       'Kleb die Bänder zusammen. Was war zuerst?';
 
