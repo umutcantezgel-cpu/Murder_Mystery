@@ -27406,6 +27406,414 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Dafür braucht es mindestens drei Leute.'**
   String get reihum_drei;
+
+  /// No description provided for @geruecht_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gerücht'**
+  String get geruecht_titel;
+
+  /// No description provided for @geruecht_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeichnen, raten, weitersagen, bis nichts mehr stimmt'**
+  String get geruecht_unter;
+
+  /// No description provided for @geruecht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Du zeichnest einen Satz, die nächste Person rät ihn, die übernächste zeichnet, was dabei herauskam. Am Ende druckt der Laternenbote, was übrig ist. Zwei bis acht Leute, jeder am eigenen Handy oder alle an einem.'**
+  String get geruecht_text;
+
+  /// No description provided for @geruecht_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersagen'**
+  String get geruecht_hin;
+
+  /// No description provided for @geruecht_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeichnen und raten für die Runde'**
+  String get geruecht_marke;
+
+  /// No description provided for @geruecht_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Gräfin in der Badewanne wird ein Pinguin auf dem Mond. Und morgen steht es in der Zeitung.'**
+  String get geruecht_zeile;
+
+  /// No description provided for @geruecht_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Gerücht in die Welt gesetzt} other{{n} Mal Gerüchte verbreitet}}'**
+  String geruecht_plakat_stand(int n);
+
+  /// No description provided for @geruecht_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf deinem Zettel steht ein Satz. Zeichne ihn, aber schreib kein Wort dazu.'**
+  String get geruecht_1;
+
+  /// No description provided for @geruecht_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zettel geht weiter. Wer nur deine Zeichnung sieht, stellt ein, was darauf passiert.'**
+  String get geruecht_2;
+
+  /// No description provided for @geruecht_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Den neuen Satz zeichnet wieder jemand, und so weiter. Am Ende wird alles vorgelesen.'**
+  String get geruecht_3;
+
+  /// No description provided for @geruecht_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt ein Teil heil an, gibt es einen Punkt für die Person, die gezeichnet, und einen für die, die geraten hat.'**
+  String get geruecht_punkte;
+
+  /// No description provided for @geruecht_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Leeres Blatt} =1{Zeichnung mit 1 Strich} other{Zeichnung mit {n} Strichen}}'**
+  String geruecht_blatt(int n);
+
+  /// No description provided for @geruecht_stift_nimm.
+  ///
+  /// In de, this message translates to:
+  /// **'Auswählen nimmt den Stift zur Hand'**
+  String get geruecht_stift_nimm;
+
+  /// No description provided for @geruecht_stift_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeile führen den Stift, Auswählen setzt ihn auf'**
+  String get geruecht_stift_auf;
+
+  /// No description provided for @geruecht_stift_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Auswählen hebt den Stift wieder ab'**
+  String get geruecht_stift_ab;
+
+  /// No description provided for @geruecht_zeichne.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeichne das'**
+  String get geruecht_zeichne;
+
+  /// No description provided for @geruecht_rate.
+  ///
+  /// In de, this message translates to:
+  /// **'Was ist hier los?'**
+  String get geruecht_rate;
+
+  /// No description provided for @geruecht_rate_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat {name} gezeichnet. Stell ein, was du siehst.'**
+  String geruecht_rate_text(String name);
+
+  /// No description provided for @geruecht_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer?'**
+  String get geruecht_wer;
+
+  /// No description provided for @geruecht_tut.
+  ///
+  /// In de, this message translates to:
+  /// **'Macht was?'**
+  String get geruecht_tut;
+
+  /// No description provided for @geruecht_wo.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo?'**
+  String get geruecht_wo;
+
+  /// No description provided for @geruecht_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersagen'**
+  String get geruecht_ab;
+
+  /// No description provided for @geruecht_ab_bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig gezeichnet'**
+  String get geruecht_ab_bild;
+
+  /// No description provided for @geruecht_farben.
+  ///
+  /// In de, this message translates to:
+  /// **'Tinte|Rot|Blau|Grün|Gelb|Braun'**
+  String get geruecht_farben;
+
+  /// No description provided for @geruecht_dicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Dünner Stift|Normaler Stift|Breite Kreide'**
+  String get geruecht_dicken;
+
+  /// No description provided for @geruecht_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzten Strich wegnehmen'**
+  String get geruecht_zurueck;
+
+  /// No description provided for @geruecht_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Blatt'**
+  String get geruecht_neu;
+
+  /// No description provided for @geruecht_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zettel ist unterwegs'**
+  String get geruecht_unterwegs;
+
+  /// No description provided for @geruecht_zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel {n} von {von}'**
+  String geruecht_zettel(int n, int von);
+
+  /// No description provided for @geruecht_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'So fing es an'**
+  String get geruecht_anfang;
+
+  /// No description provided for @geruecht_malte.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat {name} gezeichnet'**
+  String geruecht_malte(String name);
+
+  /// No description provided for @geruecht_sah.
+  ///
+  /// In de, this message translates to:
+  /// **'Und {name} sieht darin'**
+  String geruecht_sah(String name);
+
+  /// No description provided for @geruecht_liest.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} liest vor.'**
+  String geruecht_liest(String name);
+
+  /// No description provided for @geruecht_lies.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies laut vor und lass dir Zeit.'**
+  String get geruecht_lies;
+
+  /// No description provided for @geruecht_uebrig_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Davon stimmt kein Wort mehr.'**
+  String get geruecht_uebrig_0;
+
+  /// No description provided for @geruecht_uebrig_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Teil davon ist wahr. Für ein Gerücht ist das viel.'**
+  String get geruecht_uebrig_1;
+
+  /// No description provided for @geruecht_uebrig_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast richtig. Nur ein Teil ist unterwegs verloren gegangen.'**
+  String get geruecht_uebrig_2;
+
+  /// No description provided for @geruecht_uebrig_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles heil angekommen. So wird das nie ein Gerücht.'**
+  String get geruecht_uebrig_3;
+
+  /// No description provided for @geruecht_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Was kommt auf die Titelseite?'**
+  String get geruecht_wahl;
+
+  /// No description provided for @geruecht_wahl_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such eine Zeichnung aus, nur nicht deine eigene. Jede Stimme ist ein Punkt.'**
+  String get geruecht_wahl_text;
+
+  /// No description provided for @geruecht_drucken.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Druck'**
+  String get geruecht_drucken;
+
+  /// No description provided for @geruecht_extra.
+  ///
+  /// In de, this message translates to:
+  /// **'Extrablatt'**
+  String get geruecht_extra;
+
+  /// No description provided for @geruecht_zeitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Das steht morgen in der Zeitung'**
+  String get geruecht_zeitung;
+
+  /// No description provided for @geruecht_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand hat etwas gezeichnet. Die Zeitung bleibt heute leer.'**
+  String get geruecht_nichts;
+
+  /// No description provided for @geruecht_zeichnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeichnung: {name}'**
+  String geruecht_zeichnung(String name);
+
+  /// No description provided for @geruecht_wahrheit.
+  ///
+  /// In de, this message translates to:
+  /// **'Berichtigung:'**
+  String get geruecht_wahrheit;
+
+  /// No description provided for @geruecht_wahrheit_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Anfang hieß es, {satz}.'**
+  String geruecht_wahrheit_text(String satz);
+
+  /// No description provided for @geruecht_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Titelseite verschicken'**
+  String get geruecht_teilen;
+
+  /// No description provided for @geruecht_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Das nächste Gerücht'**
+  String get geruecht_naechste;
+
+  /// No description provided for @geruecht_heil.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Teilen sind heil angekommen.'**
+  String geruecht_heil(int n, int von);
+
+  /// No description provided for @geruecht_ehre_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'Die klarste Hand am Stift'**
+  String get geruecht_ehre_hand;
+
+  /// No description provided for @geruecht_ehre_auge.
+  ///
+  /// In de, this message translates to:
+  /// **'Das beste Auge für fremde Zeichnungen'**
+  String get geruecht_ehre_auge;
+
+  /// No description provided for @geruecht_ehre_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Liebling der Druckerei'**
+  String get geruecht_ehre_titel;
+
+  /// No description provided for @geruecht_mappe.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Titelseiten'**
+  String get geruecht_mappe;
+
+  /// No description provided for @geruecht_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit zum Zeichnen'**
+  String get geruecht_zeit;
+
+  /// No description provided for @geruecht_sekunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Sekunden'**
+  String geruecht_sekunden(int n);
+
+  /// No description provided for @geruecht_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für ein Gerücht braucht es mindestens zwei Leute. Sobald wieder jemand da ist, geht es weiter.'**
+  String get geruecht_ruht_text;
+
+  /// No description provided for @geruecht_ein_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Zettel wandert durch alle Hände. Vor jedem Zeichnen und Raten steht, wer das Gerät bekommt.'**
+  String get geruecht_ein_text;
+
+  /// No description provided for @geruecht_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr weiß man nicht'**
+  String get geruecht_ende;
+
+  /// No description provided for @geruecht_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaum ein Wort hat den Tisch heil überquert. So entstehen Legenden.'**
+  String get geruecht_ende_0;
+
+  /// No description provided for @geruecht_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Einiges ist angekommen, das meiste ist besser geworden.'**
+  String get geruecht_ende_1;
+
+  /// No description provided for @geruecht_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr hört gut hin und zeichnet deutlich. Der Laternenbote macht sich Sorgen.'**
+  String get geruecht_ende_2;
+
+  /// No description provided for @geruecht_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast alles stimmt. Als Klatschrunde seid ihr unbrauchbar, als Zeugen großartig.'**
+  String get geruecht_ende_3;
+
+  /// No description provided for @geruecht_ruf_schoen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie schön!'**
+  String get geruecht_ruf_schoen;
+
+  /// No description provided for @geruecht_ruf_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich kann nicht zeichnen!'**
+  String get geruecht_ruf_hilfe;
+
+  /// No description provided for @geruecht_ruf_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'O nein!'**
+  String get geruecht_ruf_nein;
+
+  /// No description provided for @geruecht_ruf_klar.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist doch klar!'**
+  String get geruecht_ruf_klar;
+
+  /// No description provided for @geruecht_ruf_pferd.
+  ///
+  /// In de, this message translates to:
+  /// **'Soll das ein Pferd sein?'**
+  String get geruecht_ruf_pferd;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

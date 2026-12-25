@@ -52,7 +52,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'unruh', 'bunterabend', 'alibi', 'augenzeuge', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'unruh', 'bunterabend', 'geruecht', 'alibi', 'augenzeuge', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -352,6 +352,20 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// „Das Gerücht“: stille Post mit Buntstiften, an einem Gerät oder jeder am eigenen.
+  Filmtitel _geruecht(L l, MetaStore meta) {
+    final spiele = meta.geruecht.spiele;
+    return Filmtitel(
+      id: 'geruecht',
+      titel: l.geruecht_titel,
+      zeile: l.geruecht_zeile,
+      marke: l.geruecht_marke,
+      spielen: () => context.go(Routes.geruecht),
+      spielenText: l.geruecht_hin,
+      vermerk: spiele == 0 ? null : l.geruecht_plakat_stand(spiele),
+    );
+  }
+
   /// „Das falsche Alibi“: das schnelle Spiel für den Tisch, daneben das Turnier im Rätselkabinett für dieselbe Runde.
   Filmtitel _alibi(L l, MetaStore meta) {
     final spiele = meta.alibi.spiele;
@@ -398,6 +412,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     _kabinett(l, meta),
     _unruh(l, meta),
     _bunterabend(l, meta),
+    _geruecht(l, meta),
     _alibi(l, meta),
     _augenzeuge(l, meta),
     for (final (i, a) in akten.indexed)

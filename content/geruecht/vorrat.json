@@ -1,0 +1,588 @@
+{
+ "wer": [
+  [
+   {
+    "de": "die Katze",
+    "en": "the cat"
+   },
+   {
+    "de": "der Fuchs",
+    "en": "the fox"
+   },
+   {
+    "de": "die Maus",
+    "en": "the mouse"
+   },
+   {
+    "de": "das Eichhörnchen",
+    "en": "the squirrel"
+   },
+   {
+    "de": "der Hase",
+    "en": "the rabbit"
+   },
+   {
+    "de": "der Bär",
+    "en": "the bear"
+   }
+  ],
+  [
+   {
+    "de": "der Dackel",
+    "en": "the dachshund"
+   },
+   {
+    "de": "das Pferd",
+    "en": "the horse"
+   },
+   {
+    "de": "die Kuh",
+    "en": "the cow"
+   },
+   {
+    "de": "das Schwein",
+    "en": "the pig"
+   },
+   {
+    "de": "das Krokodil",
+    "en": "the crocodile"
+   },
+   {
+    "de": "die Ziege",
+    "en": "the goat"
+   }
+  ],
+  [
+   {
+    "de": "das Huhn",
+    "en": "the hen"
+   },
+   {
+    "de": "die Ente",
+    "en": "the duck"
+   },
+   {
+    "de": "der Pinguin",
+    "en": "the penguin"
+   },
+   {
+    "de": "der Papagei",
+    "en": "the parrot"
+   },
+   {
+    "de": "die Eule",
+    "en": "the owl"
+   },
+   {
+    "de": "die Gans",
+    "en": "the goose"
+   }
+  ],
+  [
+   {
+    "de": "die Gräfin",
+    "en": "the countess"
+   },
+   {
+    "de": "die Braut",
+    "en": "the bride"
+   },
+   {
+    "de": "die Großmutter",
+    "en": "the grandmother"
+   },
+   {
+    "de": "die Hexe",
+    "en": "the witch"
+   },
+   {
+    "de": "die Ballerina",
+    "en": "the ballerina"
+   },
+   {
+    "de": "die Königin",
+    "en": "the queen"
+   }
+  ],
+  [
+   {
+    "de": "der Detektiv",
+    "en": "the detective"
+   },
+   {
+    "de": "der Briefträger",
+    "en": "the postman"
+   },
+   {
+    "de": "der Kapitän",
+    "en": "the captain"
+   },
+   {
+    "de": "der Zauberer",
+    "en": "the magician"
+   },
+   {
+    "de": "der Cowboy",
+    "en": "the cowboy"
+   },
+   {
+    "de": "der Koch",
+    "en": "the cook"
+   }
+  ],
+  [
+   {
+    "de": "das Gespenst",
+    "en": "the ghost"
+   },
+   {
+    "de": "der Schneemann",
+    "en": "the snowman"
+   },
+   {
+    "de": "der Roboter",
+    "en": "the robot"
+   },
+   {
+    "de": "die Mumie",
+    "en": "the mummy"
+   },
+   {
+    "de": "der Ritter",
+    "en": "the knight"
+   },
+   {
+    "de": "die Vogelscheuche",
+    "en": "the scarecrow"
+   }
+  ],
+  [
+   {
+    "de": "der Zahnarzt",
+    "en": "the dentist"
+   },
+   {
+    "de": "der Gärtner",
+    "en": "the gardener"
+   },
+   {
+    "de": "der Clown",
+    "en": "the clown"
+   },
+   {
+    "de": "der Butler",
+    "en": "the butler"
+   },
+   {
+    "de": "der Pirat",
+    "en": "the pirate"
+   },
+   {
+    "de": "der Friseur",
+    "en": "the barber"
+   }
+  ]
+ ],
+ "tut": [
+  [
+   {
+    "de": "angelt *",
+    "en": "is fishing"
+   },
+   {
+    "de": "fegt * den Boden",
+    "en": "is sweeping the floor"
+   },
+   {
+    "de": "spielt * Geige",
+    "en": "is playing the violin"
+   },
+   {
+    "de": "dirigiert * ein Orchester",
+    "en": "is conducting an orchestra"
+   },
+   {
+    "de": "rührt * in der Suppe",
+    "en": "is stirring the soup"
+   },
+   {
+    "de": "schwingt * ein Lasso",
+    "en": "is swinging a lasso"
+   }
+  ],
+  [
+   {
+    "de": "jongliert * mit Tellern",
+    "en": "is juggling plates"
+   },
+   {
+    "de": "wirft * mit Torten",
+    "en": "is throwing custard pies"
+   },
+   {
+    "de": "fängt * Schmetterlinge",
+    "en": "is catching butterflies"
+   },
+   {
+    "de": "spielt * Tennis",
+    "en": "is playing tennis"
+   },
+   {
+    "de": "lässt * einen Drachen steigen",
+    "en": "is flying a kite"
+   },
+   {
+    "de": "macht * Seifenblasen",
+    "en": "is blowing bubbles"
+   }
+  ],
+  [
+   {
+    "de": "liest * Zeitung",
+    "en": "is reading the paper"
+   },
+   {
+    "de": "strickt * einen Schal",
+    "en": "is knitting a scarf"
+   },
+   {
+    "de": "isst * Spaghetti",
+    "en": "is eating spaghetti"
+   },
+   {
+    "de": "spielt * Schach",
+    "en": "is playing chess"
+   },
+   {
+    "de": "tippt * einen Brief",
+    "en": "is typing a letter"
+   },
+   {
+    "de": "telefoniert *",
+    "en": "is on the telephone"
+   }
+  ],
+  [
+   {
+    "de": "spielt * Trompete",
+    "en": "is playing the trumpet"
+   },
+   {
+    "de": "spielt * Klavier",
+    "en": "is playing the piano"
+   },
+   {
+    "de": "trommelt *",
+    "en": "is playing the drums"
+   },
+   {
+    "de": "singt * eine Arie",
+    "en": "is singing an aria"
+   },
+   {
+    "de": "tanzt * Walzer",
+    "en": "is dancing a waltz"
+   },
+   {
+    "de": "läutet * eine Glocke",
+    "en": "is ringing a bell"
+   }
+  ],
+  [
+   {
+    "de": "macht * einen Handstand",
+    "en": "is doing a handstand"
+   },
+   {
+    "de": "hebt * Gewichte",
+    "en": "is lifting weights"
+   },
+   {
+    "de": "springt * Seil",
+    "en": "is skipping with a rope"
+   },
+   {
+    "de": "fährt * Einrad",
+    "en": "is riding a unicycle"
+   },
+   {
+    "de": "läuft * auf Stelzen",
+    "en": "is walking on stilts"
+   },
+   {
+    "de": "balanciert * auf einem Ball",
+    "en": "is balancing on a ball"
+   }
+  ],
+  [
+   {
+    "de": "bügelt * ein Hemd",
+    "en": "is ironing a shirt"
+   },
+   {
+    "de": "hängt * Wäsche auf",
+    "en": "is hanging up the washing"
+   },
+   {
+    "de": "spült * Geschirr",
+    "en": "is doing the dishes"
+   },
+   {
+    "de": "saugt * Staub",
+    "en": "is doing the vacuuming"
+   },
+   {
+    "de": "gießt * Blumen",
+    "en": "is watering flowers"
+   },
+   {
+    "de": "streicht * einen Zaun",
+    "en": "is painting a fence"
+   }
+  ],
+  [
+   {
+    "de": "sucht * Fingerabdrücke",
+    "en": "is looking for fingerprints"
+   },
+   {
+    "de": "trägt * einen Sack Geld",
+    "en": "is carrying a sack of money"
+   },
+   {
+    "de": "vergräbt * einen Schatz",
+    "en": "is burying a treasure"
+   },
+   {
+    "de": "schaut * durch ein Fernglas",
+    "en": "is looking through binoculars"
+   },
+   {
+    "de": "knackt * einen Tresor",
+    "en": "is cracking a safe"
+   },
+   {
+    "de": "folgt * einer Spur",
+    "en": "is following a trail"
+   }
+  ]
+ ],
+ "wo": [
+  [
+   {
+    "de": "in der Badewanne",
+    "en": "in the bathtub"
+   },
+   {
+    "de": "im Schwimmbad",
+    "en": "at the swimming pool"
+   },
+   {
+    "de": "im Ruderboot",
+    "en": "in a rowing boat"
+   },
+   {
+    "de": "auf einer Insel",
+    "en": "on an island"
+   },
+   {
+    "de": "im Springbrunnen",
+    "en": "in the fountain"
+   },
+   {
+    "de": "unter Wasser",
+    "en": "under water"
+   }
+  ],
+  [
+   {
+    "de": "auf dem Dach",
+    "en": "on the roof"
+   },
+   {
+    "de": "auf dem Kirchturm",
+    "en": "on the church tower"
+   },
+   {
+    "de": "im Baumhaus",
+    "en": "in the tree house"
+   },
+   {
+    "de": "im Heißluftballon",
+    "en": "in a hot-air balloon"
+   },
+   {
+    "de": "auf einer Wolke",
+    "en": "on a cloud"
+   },
+   {
+    "de": "auf dem Mond",
+    "en": "on the moon"
+   }
+  ],
+  [
+   {
+    "de": "im Aufzug",
+    "en": "in the lift"
+   },
+   {
+    "de": "in der Telefonzelle",
+    "en": "in the phone box"
+   },
+   {
+    "de": "im Kühlschrank",
+    "en": "in the fridge"
+   },
+   {
+    "de": "im Kleiderschrank",
+    "en": "in the wardrobe"
+   },
+   {
+    "de": "in einem Koffer",
+    "en": "in a suitcase"
+   },
+   {
+    "de": "in einem Fass",
+    "en": "in a barrel"
+   }
+  ],
+  [
+   {
+    "de": "im Zug",
+    "en": "on the train"
+   },
+   {
+    "de": "im Bus",
+    "en": "on the bus"
+   },
+   {
+    "de": "auf dem Karussell",
+    "en": "on the merry-go-round"
+   },
+   {
+    "de": "auf einem Traktor",
+    "en": "on a tractor"
+   },
+   {
+    "de": "im Unterseeboot",
+    "en": "in a submarine"
+   },
+   {
+    "de": "im Zirkuswagen",
+    "en": "in a circus wagon"
+   }
+  ],
+  [
+   {
+    "de": "im Museum",
+    "en": "at the museum"
+   },
+   {
+    "de": "auf der Bühne",
+    "en": "on the stage"
+   },
+   {
+    "de": "auf dem Marktplatz",
+    "en": "on the market square"
+   },
+   {
+    "de": "beim Zahnarzt",
+    "en": "at the dentist's"
+   },
+   {
+    "de": "in der Schule",
+    "en": "at school"
+   },
+   {
+    "de": "auf dem Fußballplatz",
+    "en": "on the football pitch"
+   }
+  ],
+  [
+   {
+    "de": "in der Wüste",
+    "en": "in the desert"
+   },
+   {
+    "de": "am Nordpol",
+    "en": "at the North Pole"
+   },
+   {
+    "de": "im Wald",
+    "en": "in the woods"
+   },
+   {
+    "de": "im Zelt",
+    "en": "in a tent"
+   },
+   {
+    "de": "auf einem Berg",
+    "en": "on a mountain"
+   },
+   {
+    "de": "im Maisfeld",
+    "en": "in the cornfield"
+   }
+  ],
+  [
+   {
+    "de": "auf einem Elefanten",
+    "en": "on an elephant"
+   },
+   {
+    "de": "auf dem Klavier",
+    "en": "on the piano"
+   },
+   {
+    "de": "unter dem Bett",
+    "en": "under the bed"
+   },
+   {
+    "de": "auf dem Esstisch",
+    "en": "on the dining table"
+   },
+   {
+    "de": "unter einem Regenschirm",
+    "en": "under an umbrella"
+   },
+   {
+    "de": "auf einer Schaukel",
+    "en": "on a swing"
+   }
+  ]
+ ],
+ "unter": [
+  {
+   "de": "Das wissen wir aus sicherer Quelle, nämlich von {name}.",
+   "en": "We have this from a reliable source, namely {name}."
+  },
+  {
+   "de": "Mehrere Leute haben es gesehen, und keine zwei erzählen dasselbe.",
+   "en": "Several people saw it, and no two of them tell the same story."
+  },
+  {
+   "de": "{name} war nicht dabei, erinnert sich aber genau.",
+   "en": "{name} was not there, but remembers it well."
+  },
+  {
+   "de": "Die Redaktion hat lange überlegt und dann doch gedruckt.",
+   "en": "The editors thought about it for a long time and then printed it anyway."
+  },
+  {
+   "de": "Wer etwas anderes gehört hat, behalte es bitte für sich.",
+   "en": "If you heard something different, please keep it to yourself."
+  },
+  {
+   "de": "Eine Zeichnung liegt vor, und mehr Beweis braucht kein Mensch.",
+   "en": "There is a drawing, and nobody needs more proof than that."
+  },
+  {
+   "de": "{name} schwört darauf, und {name} schwört selten.",
+   "en": "{name} swears to it, and {name} rarely swears to anything."
+  },
+  {
+   "de": "Das Rathaus schweigt dazu, und das sagt ja wohl alles.",
+   "en": "The town hall has no comment, which surely says it all."
+  }
+ ]
+}

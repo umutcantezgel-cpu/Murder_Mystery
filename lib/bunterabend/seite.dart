@@ -11,6 +11,7 @@ import '../alibi/gemeinsam/seite.dart' show AlibirundeTisch;
 import '../alibi/gemeinsam/tisch.dart' show Alibitisch;
 import '../alibi/spiel.dart' show Teilnehmer;
 import '../alibi/teile.dart' show Tischseite;
+import '../alibi/weiterreichen.dart';
 import '../alibi/zeichen.dart' show stiftfarben;
 import '../app/router.dart';
 import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
@@ -27,6 +28,7 @@ import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import '../geruecht/seite.dart' show GeruechtrundeTisch;
 import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
 import 'buehne.dart';
@@ -365,13 +367,14 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     final l = L.of(context), t = tisch, schluessel = ValueKey('bunt-nummer-${t.nummernlauf}');
     final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · ${t.art.titel(l)}', raus: raus);
     // Zu jedem Spiel läuft seine eigene Musik.
-    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, _ => Routes.alibirunde };
+    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, _ => Routes.alibirunde };
     return AkteThema(
       akte: t.art.akte,
       child: SpielMusik(ort: musik, child: switch (t.art) {
         Nummernart.zug => ZeugenrundeTisch(key: schluessel, runde: runde, vorrat: _v!.zeugen, neben: neben),
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
         Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
+        Nummernart.geruecht => GeruechtrundeTisch(key: schluessel, runde: runde, vorrat: _v!.geruecht, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
       }),
     );

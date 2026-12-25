@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
+import '../geruecht/stand.dart';
 import '../kabinett/stand.dart';
 import '../unruh/stand.dart';
 import '../zeitung/stand.dart';
@@ -742,6 +743,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Das Gerücht: an welchen Tagen eins herumging.
+  Geruechtstand get geruecht => Geruechtstand(switch (_get('geruecht')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('geruecht', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Das Haus Unruh: Sterne je Schrank, und welche Hälfte der Briefe man kennt.
   Unruhstand get unruh => Unruhstand(switch (_get('unruh')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('unruh', jsonEncode(stand));
@@ -749,7 +756,7 @@ class MetaStore extends ChangeNotifier {
   });
 
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen und dem Haus Unruh. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht und dem Haus Unruh. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -765,6 +772,7 @@ class MetaStore extends ChangeNotifier {
       zeitung.sterne,
       alibi.sterne,
       augenzeuge.sterne,
+      geruecht.sterne,
       unruh.alleSterne,
     ].fold(0, (n, s) => n + s);
   }
