@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Drückt auf allen Seiten des Spiels wild herum (affe_test.dart), vier Läufe zugleich, und nennt die Funde.
+
+  python3 tool/ermittlung/affe.py
+
+TEILE=2 für weniger Läufe, sonst dieselben Schalter wie dort (NUR, SCHRITTE, SAAT, SPRACHE, GROESSE, SCHRIFT). Der Vermittler
+für Runden ist die Attrappe aus mordakte_netz, der echte Server bleibt außen vor.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parents[2]
+TEILE = int(os.environ.get("TEILE", "4"))
+PORT = int(os.environ.get("PORT", "4478"))
+
+
+def main() -> int:
+    ordner = WURZEL / "build/affe"
+    shutil.rmtree(ordner, ignore_errors=True)
+    ordner.mkdir(parents=True)
+    for teil in range(TEILE):
+        (ordner / f"teil_{teil}_test.dart").write_text(f"import '../../tool/ermittlung/affe_test.dart';\n\nvoid main() => affe(teil: {teil}, von: {TEILE});\n")
+    vermittler = subprocess.Popen(["dart", "run", "tool/e2e/attrappe.dart", str(PORT)], cwd=WURZEL, stdout=subprocess.PIPE, text=True)
+    funde = 0
+    try:
+        # Die zweite Zeile kommt, wenn er Verbindungen annimmt.
+        vermittler.stdout.readline()
+        lauf = subprocess.Popen(
+            ["flutter", "test", "--no-pub", f"--concurrency={TEILE}", f"--dart-define=MORDAKTE_RELAY_URL=http://127.0.0.1:{PORT}", *sorted(str(d.relative_to(WURZEL)) for d in ordner.glob("*_test.dart"))],
+            cwd=WURZEL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+        )
+        with (ordner / "protokoll.txt").open("w") as protokoll:
+            for zeile in lauf.stdout:
+                protokoll.write(zeile)
+                protokoll.flush()
+                if treffer := re.search(r"(FUND .*|ABBRUCH .*|  zuletzt: .*|\S+: \d+ verschiedene Knöpfe.*)", zeile):
+                    print(treffer[1], flush=True)
+                    funde += treffer[1].startswith(("FUND", "ABBRUCH"))
+        lauf.wait()
+    finally:
+        vermittler.terminate()
+    print(f"{funde} Funde, Protokoll: {ordner / 'protokoll.txt'}, Bilder: build/bild/affe", flush=True)
+    return 1 if funde or lauf.returncode else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

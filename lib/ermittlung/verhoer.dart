@@ -603,13 +603,10 @@ class Beisitzer extends StatelessWidget {
                     button: true,
                     label: l.gemeinsam_zeigt(wer.name, fakt.titel),
                     excludeSemantics: true,
-                    child: MouseRegion(
-                      cursor: SystemMouseCursors.click,
-                      child: GestureDetector(
-                        key: ValueKey('nimm-${fakt.id}'),
-                        onTap: () => onNimm(fakt.id),
-                        child: Transform.rotate(angle: -0.07, child: Handkarte(fakt, stand: stand, herkunft: herkunft, sprecher: sprecher, mass: breit ? 0.72 : 0.46, hell: true)),
-                      ),
+                    child: MTipp(
+                      key: ValueKey('nimm-${fakt.id}'),
+                      onTap: () => onNimm(fakt.id),
+                      child: Transform.rotate(angle: -0.07, child: Handkarte(fakt, stand: stand, herkunft: herkunft, sprecher: sprecher, mass: breit ? 0.72 : 0.46, hell: true)),
                     ),
                   ),
           ),

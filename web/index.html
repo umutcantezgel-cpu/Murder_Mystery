@@ -43,6 +43,27 @@
 
   <title>Mordakte</title>
   <script>
+    // Geht eine Schrift oder ein Teil des Programms unterwegs verloren, gleich noch einmal fragen: Sonst stünde bis zum
+    // Neuladen eine fremde Schrift da. Texte und Bilder holt das Spiel selbst nach (lib/app/nachholbote.dart).
+    (function () {
+      var hole = window.fetch;
+      window.fetch = function (was) {
+        var alles = arguments, pausen = [400, 1500, 4000];
+        if (!/FontManifest|\.(ttf|otf|wasm)([?#]|$)/.test(String((was && was.url) || was))) return hole.apply(window, alles);
+        function versuch() {
+          return hole.apply(window, alles).then(function (antwort) {
+            if (antwort.status >= 500 && pausen.length) throw antwort;
+            return antwort;
+          }).catch(function (e) {
+            if (!pausen.length) throw e;
+            return new Promise(function (weiter) { setTimeout(weiter, pausen.shift()); }).then(versuch);
+          });
+        }
+        return versuch();
+      };
+    })();
+  </script>
+  <script>
     // Alles, was der Start braucht, gleich zusammen holen. Die Liste schreibt tool/webstart.py nach dem Bau hinein.
     (function () {
       var liste = /*vorladen*/ {};
