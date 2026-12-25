@@ -516,8 +516,10 @@ def buntzeilen(repo):
     alle = [t for teil in ('ansagen', 'tafel') for liste in v[teil].values() for t in liste] + v['fragen']
     folgen = json.loads((repo / 'content/bunterabend/staffel.json').read_text())['folgen']
     hinten = [z for f in folgen for z in [*(('philomena', t) for t in f['vorspiel']), *((x['wer'], x['sagt']) for x in f['leute']), *((x['wer'], x['text']) for x in f['loesung'])]]
+    # Kassandra sitzt auch an der Abendkasse (lib/kasse). Ihre Sprüche dort stehen bei den Texten der Oberfläche.
+    kasse = [('kassandra', {KURZ: t}) for k, t in json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text()).items() if k.startswith('kasse_spruch_')]
     # Dieselbe Person sagt denselben Satz nur einmal.
-    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten]}.values())
+    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten, *kasse]}.values())
 
 
 def bunterabend(repo, arbeit):

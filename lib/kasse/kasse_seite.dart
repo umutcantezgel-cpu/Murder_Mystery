@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/wartebild.dart';
+import '../bunterabend/ansagerin.dart';
 import '../bunterabend/vorhang/staffel.dart' show lookAusDemTheater;
 import '../detektei/programm.dart';
 import '../detektei/schreibtisch.dart' show GanzeWorte;
@@ -44,6 +45,20 @@ class KasseSeiteState extends State<KasseSeite> {
   /// Worüber Kassandra Knips gerade etwas sagt.
   String Function(L)? _spruch;
 
+  /// Ihre Stimme kommt aus demselben Band wie der bunte Abend.
+  final _stimme = Ansagerin();
+
+  void _sage(String Function(L) spruch) {
+    _spruch = spruch;
+    _stimme.sprecht([(wer: 'kassandra', text: spruch(L.of(context)))], warte: const Duration(milliseconds: 250));
+  }
+
+  @override
+  void dispose() {
+    _stimme.dispose();
+    super.dispose();
+  }
+
   void _will(Wunsch neu, String Function(L) spruch) {
     if (neu == wunsch) return;
     Klang.instanz.spiele('knopf', laut: 0.6);
@@ -51,7 +66,7 @@ class KasseSeiteState extends State<KasseSeite> {
     context.read<MetaStore>().merkeKasse(neu.alsText);
     setState(() {
       wunsch = neu;
-      _spruch = spruch;
+      _sage(spruch);
       _gesehen.clear();
       _wurf++;
     });
@@ -94,7 +109,8 @@ class KasseSeiteState extends State<KasseSeite> {
       _gesehen.addAll([for (final a in liegen) a.id]);
       _saat++;
       _wurf++;
-      _spruch = (l) => _wurf.isEven ? l.kasse_spruch_neu1 : l.kasse_spruch_neu2;
+      final gerade = _wurf.isEven;
+      _sage((l) => gerade ? l.kasse_spruch_neu1 : l.kasse_spruch_neu2);
     });
   }
 
@@ -206,7 +222,7 @@ class KasseSeiteState extends State<KasseSeite> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            const Kassenhaus(breite: 132, hoehe: 186),
+                            Kassenhaus(breite: 132, hoehe: 186, stimme: _stimme),
                             const SizedBox(width: 12),
                             Expanded(child: Padding(padding: const EdgeInsets.only(bottom: 74), child: _Blase(spruch))),
                           ],
@@ -233,7 +249,7 @@ class KasseSeiteState extends State<KasseSeite> {
       child: Stack(
         children: [
           Positioned(left: rand, top: MediaQuery.paddingOf(context).top + 18, width: haus, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: titel)),
-          Positioned(left: rand, bottom: 0, width: haus, height: math.min(g.height - 104, haus * 1.5), child: LayoutBuilder(builder: (_, box) => Kassenhaus(breite: box.maxWidth, hoehe: box.maxHeight))),
+          Positioned(left: rand, bottom: 0, width: haus, height: math.min(g.height - 104, haus * 1.5), child: LayoutBuilder(builder: (_, box) => Kassenhaus(breite: box.maxWidth, hoehe: box.maxHeight, stimme: _stimme))),
           Positioned.fill(
             left: rand * 1.7 + haus,
             child: SafeArea(
@@ -288,36 +304,46 @@ String leuteWort(L l, int n) => switch (n) {
   _ => l.kasse_leute_9,
 };
 
-/// Das Häuschen mit Kassandra Knips darin, als ein einziges stehendes Bild.
+/// Das Häuschen mit Kassandra Knips darin. Still ist es ein einziges stehendes Bild; nur solange sie redet, lebt ihr Gesicht.
 class Kassenhaus extends StatelessWidget {
-  const Kassenhaus({super.key, required this.breite, required this.hoehe});
+  const Kassenhaus({super.key, required this.breite, required this.hoehe, required this.stimme});
   final double breite, hoehe;
+  final Ansagerin stimme;
 
   @override
-  Widget build(BuildContext context) {
-    final s = Size(breite, hoehe), f = Kassenmaler.fenster(s), k = math.min(f.width * 0.9, f.height * 1.04);
-    return ExcludeSemantics(
-      child: AlsBild(
-        child: SizedBox(
-          width: breite,
-          height: hoehe,
-          child: Stack(
-            children: [
-              const Positioned.fill(child: CustomPaint(painter: Kassenmaler(vorn: false))),
-              Positioned(left: f.center.dx - k / 2, top: f.bottom - k * 0.93, child: Portrait(look: lookAusDemTheater('kassandra'), size: k, background: false, stimmung: PortraitStimmung.freundlich)),
-              const Positioned.fill(child: CustomPaint(painter: Kassenmaler(vorn: true))),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: hoehe * 0.154,
-                height: hoehe * 0.044,
-                child: FittedBox(child: Text(L.of(context).kasse_schild, textScaler: TextScaler.noScaling, style: MRohSchrift.titel.copyWith(fontSize: 40, letterSpacing: 8, height: 1, color: const Color(0xFFFFE9B0)))),
-              ),
-            ],
-          ),
+  Widget build(BuildContext context) => ExcludeSemantics(child: ListenableBuilder(listenable: stimme, builder: (context, _) => _haus(context, stimme.redet)));
+
+  Widget _haus(BuildContext context, bool redet) {
+    final s = Size(breite, hoehe), f = Kassenmaler.fenster(s), k = math.min(f.width * 0.9, f.height * 1.04), look = lookAusDemTheater('kassandra');
+    const hinten = SizedBox.expand(child: CustomPaint(painter: Kassenmaler(vorn: false)));
+    final vorn = Stack(
+      children: [
+        const Positioned.fill(child: CustomPaint(painter: Kassenmaler(vorn: true))),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: hoehe * 0.154,
+          height: hoehe * 0.044,
+          child: FittedBox(child: Text(L.of(context).kasse_schild, textScaler: TextScaler.noScaling, style: MRohSchrift.titel.copyWith(fontSize: 40, letterSpacing: 8, height: 1, color: const Color(0xFFFFE9B0)))),
         ),
+      ],
+    );
+    final alles = SizedBox(
+      width: breite,
+      height: hoehe,
+      child: Stack(
+        children: [
+          Positioned.fill(child: redet ? const AlsBild(child: hinten) : hinten),
+          Positioned(
+            left: f.center.dx - k / 2,
+            top: f.bottom - k * 0.93,
+            child: redet ? LebendesPortrait(look: look, size: k, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: look, size: k, background: false, stimmung: PortraitStimmung.freundlich),
+          ),
+          Positioned.fill(child: redet ? AlsBild(child: vorn) : vorn),
+        ],
       ),
     );
+    return redet ? alles : AlsBild(child: alles);
   }
 }
 
