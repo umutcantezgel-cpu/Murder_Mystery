@@ -45,15 +45,15 @@ extension _ImBrowser on MordakteGame {
       _maleGrund(c, scene, feld);
     }
 
-    void male(Canvas c, Rect feld, Iterable<StaticDrawable> stehend, {bool leben = true}) {
+    void male(Canvas c, Rect feld, Iterable<StaticDrawable> stehend, {bool leben = true, bool nurRuhe = false}) {
       // Ein Stück größer: Sonst endete jede Schicht am Rand des Zuschnitts mit einer blassen Linie.
       final weit = feld.inflate(3);
       if (!leben || !sb.zeichneGrund(c, feld, grund)) grund(c, feld);
-      if (leben) _renderGround(c, scene, cv, cull);
+      if (leben) _renderGround(c, scene, cv, nurRuhe ? feld.inflate(60) : cull, nurRuhe: nurRuhe);
       final items = <_Ding>[
         if (leben)
           for (final d in dinge)
-            if (d.feld.overlaps(feld)) d,
+            if (d.feld.overlaps(feld) && (!nurRuhe || _ruhende.contains(d.malen))) d,
         for (final d in stehend)
           if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: (c) => _drawStatic(c, d, scene, ruhig: !leben)),
       ]..sort((a, b) {
@@ -77,14 +77,18 @@ extension _ImBrowser on MordakteGame {
     }
 
     sb.beginne(view.inflate(2));
+    final amBoden = [..._bodenFelder(scene, cv, ruht: true)];
     void gleicheAb({int? hoechstens}) {
       for (final d in dinge) {
-        sb.bewegt(d.feld);
+        sb.bewegt(d.feld, ruht: _ruhende.contains(d.malen));
       }
-      _bodenFelder(scene, cv).forEach(sb.bewegt);
+      _bodenFelder(scene, cv, ruht: false).forEach(sb.bewegt);
+      for (final r in amBoden) {
+        sb.bewegt(r, ruht: true);
+      }
       for (final d in scene.drawables) {
         if (!d.bounds.overlaps(cull)) continue;
-        if (PropPainter.bewegtesFeld(d.prop) case final feld?) sb.bewegt(feld);
+        if (PropPainter.bewegtesFeld(d.prop) case final feld?) sb.bewegt(feld, ruht: true);
       }
       sb.abgleichen(
         stand: _standVon,
@@ -129,38 +133,35 @@ extension _ImBrowser on MordakteGame {
     vorzeichnen(sb.vorrat);
     sb.zeichne(canvas);
     _standfelder.beginne(_anlauf.zeichnet);
-    for (final feld in sb.felder()) {
-      if (_feldRuht(scene, feld, dinge) case final stand?) {
-        void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables));
-        if (_standfelder.zeige(canvas, feld, stand, sb.dichte, still)) continue;
-      }
+    void direkt(Rect feld, {bool nurRuhe = false}) {
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
-      male(canvas, feld, scene.drawables);
+      male(canvas, feld, scene.drawables, nurRuhe: nurRuhe);
       canvas.restore();
     }
+
+    // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
+    final rege = sb.felder();
+    for (final feld in sb.felder(ruht: true)) {
+      final sichtbar = feld.intersect(view);
+      if (rege.any((r) => r.expandToInclude(sichtbar) == r)) continue;
+      void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables, nurRuhe: true));
+      if (!_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still)) direkt(feld, nurRuhe: true);
+    }
+    rege.forEach(direkt);
     return true;
   }
 
-  /// Was in [feld] zu sehen ist, wenn sich dort niemand von der Stelle rührt; `null`, sobald jemand geht, spricht oder ein
-  /// Möbel sich bewegt.
-  List<Object?>? _feldRuht(StaticScene scene, Rect feld, List<_Ding> dinge) {
-    final stand = <Object?>[_phase, target.value, _tippMarke];
-    for (final d in dinge) {
-      if (!d.feld.overlaps(feld)) continue;
-      if (!_ruhende.contains(d.malen)) return null;
-      stand
-        ..add(d.feld)
-        ..add(d.tiefe);
-    }
-    for (final d in scene.drawables) {
-      if (!d.feld.overlaps(feld)) continue;
-      final wie = _standVon(d);
-      if (wie == null) return null;
-      stand.add(wie);
-    }
-    return stand;
-  }
+  /// Was in [feld] ruht und wie es gerade aussieht. Wer dort geht oder sich bewegt, zählt nicht: Er kommt darüber.
+  List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden) => [
+    _phase,
+    for (final d in dinge)
+      if (d.feld.overlaps(feld) && _ruhende.contains(d.malen)) ...[d.feld, d.tiefe],
+    for (final r in amBoden)
+      if (r.overlaps(feld)) r,
+    for (final d in scene.drawables)
+      if (d.feld.overlaps(feld)) _standVon(d),
+  ];
 
   /// Alles, woraus die Stücke im Bild bestehen, einzeln und nacheinander: Umgebung, Böden,
   /// Sonne, dann Wände und Möbel auf kleinen Bögen.

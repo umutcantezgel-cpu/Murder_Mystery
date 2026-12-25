@@ -4050,12 +4050,13 @@ class MordakteGame extends Game with KeyboardEvents {
     }
   }
 
-  void _renderGround(Canvas c, StaticScene scene, CaseView? cv, Rect cull) {
+  /// Zeichen und Schatten auf dem Boden; mit [nurRuhe] ohne alles, was gerade von der Stelle kommt.
+  void _renderGround(Canvas c, StaticScene scene, CaseView? cv, Rect cull, {bool nurRuhe = false}) {
     final s = scene.scenario;
     final w = _world;
     // Weg und Zielmarke des Tippens: Punkte bis zum Ziel, die unter den Füßen
     // verschwinden; nach der Ankunft verblasst die Marke.
-    final marke = _tippMarke;
+    final marke = nurRuhe ? null : _tippMarke;
     if (marke != null) {
       final weg = _tippWeg;
       final t = (_tippMarkeT / 0.9).clamp(0.0, 1.0);
@@ -4066,11 +4067,11 @@ class MordakteGame extends Game with KeyboardEvents {
         WahlZeichen.zielmarke(c, marke, _pal.accent, _tippMarkeT, deckung: weg == null ? 1 - t : 1, ruhig: _ruhigeZeichen);
       }
     }
-    if (_hinterher && !(_strasse?.nurBild ?? false)) {
+    if (_hinterher && !nurRuhe && !(_strasse?.nurBild ?? false)) {
       if (_verfolgung case final v?) WahlZeichen.zielmarke(c, Offset(v.x, v.y), _pal.accent, _time - _hinterherSeit, ruhig: _ruhigeZeichen);
     }
     // Führt die Szene selbst, zeigt dieselbe Spur ihren Weg.
-    if (_szenenSpur case final spur when spur.isNotEmpty) {
+    if (_szenenSpur case final spur when spur.isNotEmpty && !nurRuhe) {
       WahlZeichen.spur(c, Offset(_px, _py), spur, _pal.accent, _time, ruhig: _ruhigeZeichen);
     }
     // Wer zur Wahl steht, steht in einem goldenen Kreis.
@@ -4125,6 +4126,7 @@ class MordakteGame extends Game with KeyboardEvents {
       c.save();
       Iso.applyGround(c);
       for (final f in _schatten) {
+        if (nurRuhe && !f.ruht) continue;
         for (final w in f.wuerfe) {
           figurSchatten(c, f.x, f.y, w, f.breite);
         }
@@ -4252,10 +4254,12 @@ class MordakteGame extends Game with KeyboardEvents {
   static Rect _bodenFeld(double x, double y, double r) =>
       Rect.fromCenter(center: Iso.toScreen(x, y), width: r * Iso.groundScale * 2, height: r * Iso.groundScale).inflate(4);
 
-  /// Stellen, an denen [_renderGround] zeichnet.
-  Iterable<Rect> _bodenFelder(StaticScene scene, CaseView? cv) sync* {
+  /// Stellen, an denen [_renderGround] zeichnet, auf Wunsch nur, was dort bleibt ([ruht], auch wenn es pulst), oder nur, was
+  /// von der Stelle kommt.
+  Iterable<Rect> _bodenFelder(StaticScene scene, CaseView? cv, {bool? ruht}) sync* {
     final s = scene.scenario;
-    final marke = _tippMarke;
+    // Weg und Marke des Tippens verschwinden unter den Füßen.
+    final marke = ruht == true ? null : _tippMarke;
     if (marke != null) {
       yield _bodenFeld(marke.dx, marke.dy, 0.85);
       if (_tippWeg case final weg?) {
@@ -4265,10 +4269,20 @@ class MordakteGame extends Game with KeyboardEvents {
         }
       }
     }
-    final spur = _szenenSpur;
+    final spur = ruht == true ? const <Offset>[] : _szenenSpur;
     for (final p in spur.skip(WahlZeichen.spurAb(spur))) {
       yield _bodenFeld(p.dx, p.dy, 0.1);
     }
+    if (ruht != true && _hinterher) {
+      if (_verfolgung case final v?) yield _bodenFeld(v.x, v.y, 0.85);
+    }
+    for (final f in _schatten) {
+      if (ruht != null && f.ruht != ruht) continue;
+      for (final w in f.wuerfe) {
+        yield* wurfFelder(f.x, f.y, w, f.breite);
+      }
+    }
+    if (ruht == false) return;
     for (final id in _wahlSzene?.wahl.keys ?? const <String>[]) {
       if (_tracks['n:$id'] case final tr?) yield _bodenFeld(tr.x, tr.y, 0.65);
     }
@@ -4299,11 +4313,6 @@ class MordakteGame extends Game with KeyboardEvents {
     final tp = _targetPos;
     if (tp != null) yield _bodenFeld(tp.dx, tp.dy, 0.75);
     if (_gezeigterFuss case final p?) yield _bodenFeld(p.dx, p.dy, 0.6);
-    for (final f in _schatten) {
-      for (final w in f.wuerfe) {
-        yield* wurfFelder(f.x, f.y, w, f.breite);
-      }
-    }
   }
 
   /// Absenken und Verblassen der Wände, bevor gezeichnet wird.
@@ -4505,7 +4514,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       final liegt = _haltungen[n.id]?.liegt ?? 0;
-      if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
+      if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick, ruht: tr.move < 0.02);
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
       final haltung = _haltungen[n.id], ruhig = tr.move < 0.02 && rede == 0 && deutlich == 1 && (liegt == 0 || liegt == 1);
       final stand = (tat, traegt, haltung?.geduckt, haltung?.liegt, platz);
@@ -4588,7 +4597,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final walk = isMe ? _walk : tr!.walk;
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
-      if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look, facing);
+      if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look, facing, ruht: move < 0.02);
       for (final sp in ghost || d.hidden ? const <StaticDrawable>[] : spiegel) {
         if (!sp.bounds.overlaps(cull)) continue;
         final b = Spiegelglas.bild(sp.prop!, east: sp.east, x: x, y: y, blick: facing);
@@ -4677,7 +4686,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _fuehrung?.figurenPose == null && _ausgang == null && _time >= _zugriffBis && _strasse?.detektivTut == null && !_tutSeit.containsKey('detektiv');
 
   /// Schatten der Figuren im letzten Bild: Ort, halbe Breite und Würfe.
-  final List<({double x, double y, double breite, List<Wurf> wuerfe})> _schatten = [];
+  final List<({double x, double y, double breite, List<Wurf> wuerfe, bool ruht})> _schatten = [];
 
   /// Raum, dessen Lampen eine Figur gerade beleuchten, und wie weit ihr
   /// Schatten eingeblendet ist: An der Tür wechselt er weich.
@@ -4709,7 +4718,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Merkt den Schatten einer Figur bei ([x], [y]) vor; gezeichnet wird er mit
   /// dem Boden, also unter allen Möbeln.
-  void _merkeSchatten(StaticScene scene, String id, double x, double y, FigureLook look, double blick) {
+  void _merkeSchatten(StaticScene scene, String id, double x, double y, FigureLook look, double blick, {required bool ruht}) {
     final hier = scene.map.roomAt(x.floor(), y.floor());
     if (scene.scenario.theme.verschneit && (hier?.outdoor ?? false)) {
       _atmende.add((x: x, y: y, blick: blick, takt: fnv32(id)));
@@ -4738,6 +4747,7 @@ class MordakteGame extends Game with KeyboardEvents {
       y: y,
       breite: 0.2 * breit,
       wuerfe: [for (final w in wurf) (dx: w.dx, dy: w.dy, laenge: w.laenge, kraft: w.kraft * k)],
+      ruht: ruht && (grad == 0 || grad == 1),
     ));
   }
 

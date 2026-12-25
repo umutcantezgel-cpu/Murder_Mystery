@@ -105,7 +105,7 @@ void main() {
         melde();
       }
       if (env['GEHT'] == '1') {
-        for (final (taste, bilder) in [(LogicalKeyboardKey.keyA, 45), (LogicalKeyboardKey.keyD, 60)]) {
+        for (final (taste, bilder) in [(LogicalKeyboardKey.keyA, 45), (LogicalKeyboardKey.keyD, 28)]) {
           await t.sendKeyDownEvent(taste);
           for (var i = 0; i < bilder; i++) {
             await t.pump(const Duration(milliseconds: 17));
