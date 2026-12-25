@@ -170,6 +170,7 @@ class KasseSeiteState extends State<KasseSeite> {
         titel: name,
         zeile: switch (a) {
           _ when a.turnier => l.kasse_turnier,
+          _ when a.zusammen => l.kasse_zusammen,
           Angebot(film: 'bunterabend', womit: Womit.einGeraet) => l.kasse_bunt_reihum,
           Angebot(:final spiel?) when name != f.titel => spiel.unter(l),
           _ => f.zeile,
@@ -185,7 +186,7 @@ class KasseSeiteState extends State<KasseSeite> {
       meta
         ..merkeGespielt(a.film)
         ..merkeAbriss(Abriss(karte: a.id, leute: leute, tag: DateTime.now()).alsText, hoechstens: Abriss.hoechstens);
-      a.weg == null ? f.spielen() : context.go(a.weg!);
+      a.weg == null ? f.spielen() : context.go(a.zu(leute)!);
     }
 
     Widget karte(int i, double hoehe) {

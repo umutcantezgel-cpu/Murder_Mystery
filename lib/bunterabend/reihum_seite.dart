@@ -23,7 +23,10 @@ import 'vorrat.dart';
 /// „Der bunte Abend“ mit einem einzigen Gerät (Route `/bunterabend/reihum`): erst eintragen, wer am Tisch sitzt, dann
 /// dieselben Seiten wie sonst, nur dass das Gerät wandert.
 class BunterabendReihumSeite extends StatefulWidget {
-  const BunterabendReihumSeite({super.key, this.vorrat});
+  const BunterabendReihumSeite({super.key, this.leute, this.vorrat});
+
+  /// So viele sind es heute (`?leute=5`, von der Abendkasse).
+  final int? leute;
 
   /// Nur für Tests und Bilder.
   final Bunterabendvorrat? vorrat;
@@ -57,7 +60,7 @@ class BunterabendReihumSeiteState extends State<BunterabendReihumSeite> with Inh
 
   void _setzeAn(Bunterabendvorrat v) {
     _v = v;
-    _stuehle = Stuhlreihe.zuletzt(v.alibi, _meta.alibi.leute, mindestens: Buntertisch.mindestensReihum, hoechstens: Buntertisch.hoechstens);
+    _stuehle = Stuhlreihe.zuletzt(v.alibi, _meta.alibi.leute, mindestens: Buntertisch.mindestensReihum, hoechstens: Buntertisch.hoechstens, heute: widget.leute);
   }
 
   @override

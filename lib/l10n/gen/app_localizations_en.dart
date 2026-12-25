@@ -17739,6 +17739,15 @@ class LEn extends L {
   }
 
   @override
+  String get kasse_zusammen =>
+      'You investigate together, and the game plays the guests.';
+
+  @override
+  String abend_personen_dazu(int n) {
+    return 'Plus one person to investigate. That makes $n of you.';
+  }
+
+  @override
   String get kasse_nochmal => 'Play again';
 
   @override

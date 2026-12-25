@@ -5606,6 +5606,9 @@
   "kasse_dose": "The Biscuit Tin",
   "kasse_dose_text": "{n, plural, =1{One stub so far. Tap it to go straight back in.} other{{n} stubs, not one thrown away. Tap any of them to go straight back in.}}",
   "@kasse_dose_text": {"placeholders": {"n": {"type": "int"}}},
+  "kasse_zusammen": "You investigate together, and the game plays the guests.",
+  "abend_personen_dazu": "Plus one person to investigate. That makes {n} of you.",
+  "@abend_personen_dazu": {"placeholders": {"n": {"type": "int"}}},
   "kasse_nochmal": "Play again",
   "kasse_spruch_wieder": "There you are again! Your stub is in the biscuit tin, with all the others."
 }

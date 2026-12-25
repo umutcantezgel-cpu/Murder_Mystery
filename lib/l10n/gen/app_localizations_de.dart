@@ -17792,6 +17792,15 @@ class LDe extends L {
   }
 
   @override
+  String get kasse_zusammen =>
+      'Ihr ermittelt zusammen, und das Spiel spielt die Gäste.';
+
+  @override
+  String abend_personen_dazu(int n) {
+    return 'Dazu ermittelt eine Person. Zusammen seid ihr $n.';
+  }
+
+  @override
   String get kasse_nochmal => 'Noch einmal spielen';
 
   @override

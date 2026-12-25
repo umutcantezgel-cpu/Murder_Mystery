@@ -52,6 +52,16 @@ void main() {
       }
     });
 
+    test('Reihum braucht ein Krimiabend fünf Leute: eine ermittelt, vier spielen. Sind es weniger, ermitteln alle zusammen', () {
+      for (final w in wuensche.where((w) => !w.jeder && w.leute > 1)) {
+        for (final a in alle.where((a) => _akten.containsKey(a.film) && a.fuer(w))) {
+          expect(a.zusammen, w.leute < 5, reason: '${w.alsText} ${a.id}');
+          expect(a.zu(w.leute), w.leute < 5 ? '/abend/neu?akte=${a.film}&weise=solo' : '/abend/neu?akte=${a.film}&weise=reihum&leute=${w.leute}');
+        }
+      }
+      expect({for (final a in alle) a.id}, hasLength(alle.length), reason: 'jede Karte hat ihre eigene Kennung');
+    });
+
     test('„Andere Karten“ legt andere hin, solange es noch welche gibt', () {
       const w = Wunsch();
       final erste = Kassenbuch.lege(w, alle, saat: 1), zweite = Kassenbuch.lege(w, alle, saat: 2, gesehen: {for (final k in erste) k.id});
@@ -158,6 +168,7 @@ void main() {
       await warte(t);
       final dort = pfad(t);
       expect(dort, isNot(Routes.kasse));
+      expect(find.byKey(const ValueKey('kasse-dose')), findsNothing);
       GoRouter.of(t.element(find.byType(Navigator).first)).go(Routes.kasse);
       await warte(t);
       // Inzwischen steht jemand allein da: In der Dose bleibt es der Abend zu fünft.
@@ -173,6 +184,23 @@ void main() {
       expect(pfad(t), dort);
       expect(meta.abrisse, hasLength(2));
       expect(find.byKey(const ValueKey('abriss-0')), findsNothing);
+      await t.pumpWidget(const SizedBox.shrink());
+      state.dispose();
+    });
+
+    testWidgets('Was Kassandra schon weiß, fragt niemand noch einmal: Leute und Spielweise kommen mit', (t) async {
+      final state = await starte(t, '${Routes.alibi}?leute=6', groesse: const Size(1536, 1400));
+      expect(find.byType(TextField), findsNWidgets(6));
+      GoRouter.of(t.element(find.byType(Navigator).first)).go('${Routes.kabinett}?turnier=1&leute=5');
+      await warte(t, 20);
+      expect(find.byType(TextField), findsNWidgets(5));
+      GoRouter.of(t.element(find.byType(Navigator).first)).go('${Routes.bunterabendReihum}?leute=3');
+      await warte(t, 20);
+      expect(find.byType(TextField), findsNWidgets(3));
+      GoRouter.of(t.element(find.byType(Navigator).first)).go('${Routes.abendNeuMit('ravensmoor', weise: 'reihum')}&leute=7');
+      await warte(t, 30);
+      expect(find.text('6 Personen sitzen am Tisch'), findsOneWidget);
+      expect(find.text('Dazu ermittelt eine Person. Zusammen seid ihr 7.'), findsOneWidget);
       await t.pumpWidget(const SizedBox.shrink());
       state.dispose();
     });

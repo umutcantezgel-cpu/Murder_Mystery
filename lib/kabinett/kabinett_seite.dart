@@ -29,7 +29,7 @@ import 'werkstatt.dart';
 /// Das Rätselkabinett (Route `/kabinett`): ein Schrank mit einer Schublade je Art, darin alle Rätsel der
 /// Geschichte und frische aus der [Werkstatt]. Dazu jeden Tag fünf Aufgaben, für alle dieselben.
 class KabinettSeite extends StatefulWidget {
-  const KabinettSeite({super.key, this.fach, this.aufgabe, this.tag, this.turnier = false, required this.zurueck});
+  const KabinettSeite({super.key, this.fach, this.aufgabe, this.tag, this.turnier = false, this.leute, required this.zurueck});
 
   /// Gleich vor dieser Schublade (`?fach=lampen`).
   final String? fach;
@@ -42,6 +42,9 @@ class KabinettSeite extends StatefulWidget {
 
   /// Gleich zur Aufstellung des Turniers (`?turnier=1`).
   final bool turnier;
+
+  /// So viele treten dabei an, wenn es schon jemand gesagt hat (`?leute=5`, von der Abendkasse).
+  final int? leute;
   final String zurueck;
 
   @override
@@ -195,7 +198,7 @@ class _KabinettSeiteState extends State<KabinettSeite> with Inhaltholer<Kabinett
 
   /// Was vor dem Schrank liegt: das Turnier, eine Aufgabe oder eine offene Schublade.
   Widget? _vorn(Werkstatt werkstatt, Raetselbuch buch) {
-    if (_turnier) return TurnierSeite(key: _turnierSeite, werkstatt: werkstatt, onZu: () => setState(() => _turnier = false));
+    if (_turnier) return TurnierSeite(key: _turnierSeite, werkstatt: werkstatt, leute: widget.leute, onZu: () => setState(() => _turnier = false));
     if (_karte case final k?) {
       return Spieltisch(key: ValueKey(_nr), karte: k, werkstatt: werkstatt, buch: buch, onZu: _zu, onNochmal: () => _spiele(k), onWeiter: _danach(k));
     }

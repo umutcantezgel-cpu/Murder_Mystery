@@ -20,10 +20,13 @@ import 'werkstatt.dart';
 
 /// Das Rätselturnier: aufstellen, Schublade aussuchen, reihum lösen, Siegerehrung.
 class TurnierSeite extends StatefulWidget {
-  const TurnierSeite({super.key, required this.werkstatt, required this.onZu, this.saat});
+  const TurnierSeite({super.key, required this.werkstatt, required this.onZu, this.leute, this.saat});
 
   final Werkstatt werkstatt;
   final VoidCallback onZu;
+
+  /// So viele sind es heute (`?leute=5`, von der Abendkasse).
+  final int? leute;
 
   /// Nur für Tests: immer dasselbe Turnier.
   final int? saat;
@@ -42,7 +45,7 @@ class _Platz {
 class TurnierSeiteState extends State<TurnierSeite> {
   static const _hoechstens = 6, _rundenWahl = [3, 5, 7], _stufen = [1, 3, 4];
 
-  late final List<_Platz> _plaetze = [for (final g in _gaeste.take(2)) _Platz(g, _name(g))];
+  late final List<_Platz> _plaetze = [for (final g in _gaeste.take((widget.leute ?? 2).clamp(2, _hoechstens))) _Platz(g, _name(g))];
   int _runden = 3, _stufe = 1;
   Turnier? turnier;
 

@@ -28595,6 +28595,18 @@ abstract class L {
   /// **'{n, plural, =1{Ein Abschnitt liegt schon drin. Tippt ihn an, und es geht noch einmal hinein.} other{{n} Abschnitte, keiner weggeworfen. Tippt einen an, und es geht noch einmal hinein.}}'**
   String kasse_dose_text(int n);
 
+  /// No description provided for @kasse_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr ermittelt zusammen, und das Spiel spielt die Gäste.'**
+  String get kasse_zusammen;
+
+  /// No description provided for @abend_personen_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu ermittelt eine Person. Zusammen seid ihr {n}.'**
+  String abend_personen_dazu(int n);
+
   /// No description provided for @kasse_nochmal.
   ///
   /// In de, this message translates to:
