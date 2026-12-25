@@ -385,7 +385,7 @@ void main() {
       g.hilf(200);
     }
     await tippe('unruh-bereit');
-    await bis(() => seite.tisch.tische.every((x) => x.phase == Hausphase.spielt), 'beide Uhren laufen');
+    await bis(() => [seite.tisch, for (final g in gaeste) g.tisch].every((h) => h.tische.every((x) => x.phase == Hausphase.spielt)), 'beide Uhren laufen, und alle wissen es');
     // Die anderen öffnen ein Fach: Man sieht es, und hier ruft der Kuckuck.
     final gegner = [for (final g in gaeste) if (seite.tisch.mannschaft(g.id) != m) g];
     Future<void> gegnerHandgriff() async {
@@ -418,7 +418,7 @@ void main() {
       g.hilf(200);
     }
     await tippe('unruh-bereit');
-    await bis(() => haus.phase == Hausphase.spielt, 'die Uhr läuft');
+    await bis(() => haus.phase == Hausphase.spielt && freunde.every((g) => g.haus.phase == Hausphase.spielt), 'die Uhr läuft');
     SchranktischState schrank() => t.state(find.byType(Schranktisch));
     while (haus.phase == Hausphase.spielt) {
       final (fach, _, _) = haus.schrank!.naechster(200)!;
