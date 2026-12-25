@@ -14,7 +14,7 @@ void main() {
   const handy = Size(390, 844);
 
   /// Öffnet das Vorlegen mit sechs Fakten und gibt zurück, was die Person zu sehen bekam.
-  Future<List<String>> zeige(WidgetTester t) async {
+  Future<List<String>> zeige(WidgetTester t, {Set<String> kennt = const {}}) async {
     final kapitel = Kapitel({
       'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
       'start': 'a',
@@ -25,7 +25,7 @@ void main() {
       stand.merke('f$i');
     }
     final gezeigt = <String>[];
-    await zeigeImThema(t, (_) => Scaffold(body: NotizbuchFenster(stand: stand, frage: 'Was zeigst du?', look: _look, sprecher: (_) => null, onWahl: gezeigt.add, onZu: () {}, onErtrag: (_) {})), groesse: handy);
+    await zeigeImThema(t, (_) => Scaffold(body: NotizbuchFenster(stand: stand, frage: 'Was zeigst du?', look: _look, sprecher: (_) => null, gezeigt: kennt.contains, onWahl: gezeigt.add, onZu: () {}, onErtrag: (_) {})), groesse: handy);
     await t.pump(const Duration(milliseconds: 300));
     return gezeigt;
   }
@@ -42,6 +42,13 @@ void main() {
     await warte(t);
     expect(gezeigt, isEmpty);
     expect(find.text('Was über Fakt 3 zu sagen ist.'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('hand-vorlegen')));
+    await warte(t);
+    expect(gezeigt, ['f3']);
+  });
+
+  testWidgets('Vorn liegt eine Karte, die die Person noch nicht kennt', (t) async {
+    final gezeigt = await zeige(t, kennt: {'f4', 'f5'});
     await t.tap(find.byKey(const ValueKey('hand-vorlegen')));
     await warte(t);
     expect(gezeigt, ['f3']);
