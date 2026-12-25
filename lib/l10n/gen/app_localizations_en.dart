@@ -14678,7 +14678,7 @@ class LEn extends L {
 
   @override
   String get alibi_deine_karte_text =>
-      'Hold your device so that nobody can read along.';
+      'Hold the device so that nobody can read along.';
 
   @override
   String get alibi_du_gemerkt => 'Got it';
@@ -16146,7 +16146,7 @@ class LEn extends L {
 
   @override
   String get bunt_text =>
-      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
+      'Two to eight people, on their own phones or all on one. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
 
   @override
   String get bunt_unter =>
@@ -17151,6 +17151,70 @@ class LEn extends L {
   String jagd_weiter(String name, int runde) {
     return 'Resume: $name, round $runde';
   }
+
+  @override
+  String get reihum_titel => 'One device for everyone';
+
+  @override
+  String get reihum_text =>
+      'The device goes round the table. Before anything secret it says who gets it and who looks away.';
+
+  @override
+  String get reihum_wer => 'Who is at the table?';
+
+  @override
+  String get reihum_sitzt =>
+      'Enter your names in the order you are sitting. Then the device goes round in a circle.';
+
+  @override
+  String get reihum_weiter => 'Carry on';
+
+  @override
+  String reihum_dran(String name) {
+    return '$name is up next';
+  }
+
+  @override
+  String get reihum_bauen => 'Your turn to build';
+
+  @override
+  String reihum_bauen_text(String name) {
+    return '$name looks away and describes from memory. Everyone else builds one face together.';
+  }
+
+  @override
+  String get reihum_bereit => 'We are ready';
+
+  @override
+  String reihum_hinten_text(String name) {
+    return '$name won and may go behind the curtain. Everyone else looks away.';
+  }
+
+  @override
+  String reihum_zeigen_text(String name) {
+    return 'Pass the device to $name. Watching is allowed.';
+  }
+
+  @override
+  String get reihum_zeuge_1 => 'One person alone sees who is on the train.';
+
+  @override
+  String get reihum_zeuge_2 =>
+      'They pass the device on and describe the face from memory, following a silly rule.';
+
+  @override
+  String get reihum_zeuge_3 =>
+      'Everyone else rebuilds it together. The closer you get, the more points for everybody.';
+
+  @override
+  String get reihum_andere_leute => 'Different people';
+
+  @override
+  String get reihum_merken =>
+      'Remember the face. Then read your rule aloud and pass the device on.';
+
+  @override
+  String get reihum_drei => 'This takes at least three people.';
 
   @override
   String get unruh_vorlesen => 'Read it aloud';

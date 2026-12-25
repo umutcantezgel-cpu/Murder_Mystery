@@ -137,6 +137,9 @@ class Ermittlungsrunde extends ChangeNotifier {
   bool verbunden = true;
 
   String get ich => gruppe.ich;
+
+  /// Alle sitzen vor diesem einen Gerät und reichen es weiter, siehe `Reihumrunde`.
+  bool get einGeraet => false;
   bool get gastgeber => gruppe.gastgeber;
   List<Mitspieler> get mitspieler => List.unmodifiable(_mit.values);
   List<Mitspieler> get anwesend => [for (final m in _mit.values) if (m.da) m];

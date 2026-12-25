@@ -4,7 +4,8 @@ import '../alibi/gemeinsam/am_tisch.dart' show Tischregeln;
 import '../alibi/gemeinsam/tisch.dart';
 import '../alibi/vorrat.dart';
 import '../augenzeuge/gemeinsam/tisch.dart';
-import '../augenzeuge/tischrunde.dart' show Vorgabenstapel;
+import '../augenzeuge/gesicht.dart';
+import '../augenzeuge/tischrunde.dart' show Vorgabenstapel, tischsterne;
 import '../augenzeuge/vorrat.dart';
 import '../ermittlung/gemeinsam/zugfolge.dart' show Zug;
 import '../kabinett/gemeinsam/tisch.dart';
@@ -83,15 +84,18 @@ typedef Bekannt = ({List<String> alibi, List<int> zeugen, List<int> fragen});
 
 /// „Der bunte Abend“, jeder am eigenen Gerät: ein Programm aus großen und kleinen Nummern und ein Punktestand für alles.
 ///
-/// Züge: `sitz [Kennung, Name]…`, `los Zahl Länge Stufe [Alibi] [Zeugen] [Fragen] Fassung Sprache Folge`, und dann, immer mit der
-/// Nummer des Schritts: `bereit`, `antwort Zahl`, `ohne` (nicht länger warten). Bei einem Abend der Staffel ist Folge seine Nummer,
-/// sonst -1, und es kommen dazu: `schau Ort`, `zeig 0|1`, `verdacht Platz`. Was in einer großen Nummer geschieht, steht als
-/// `n Nummer …` dazwischen und geht unverändert an deren eigene Regeln.
+/// Züge: `sitz [Kennung, Name]…`, `los Zahl Länge Stufe [Alibi] [Zeugen] [Fragen] Fassung Sprache Folge 0|1`, und dann, immer mit
+/// der Nummer des Schritts: `bereit`, `antwort Zahl`, `ohne` (nicht länger warten). Bei einem Abend der Staffel ist Folge seine
+/// Nummer, sonst -1, und es kommen dazu: `schau Ort`, `zeig 0|1`, `verdacht Platz`. Die 1 am Ende sagt, dass ein einziges Gerät
+/// reihum wandert. Was in einer großen Nummer geschieht, steht als `n Nummer …` dazwischen und geht unverändert an deren Regeln.
 class Buntertisch implements Tischregeln {
   Buntertisch(this.vorrat);
   final Buntvorrat vorrat;
 
   static const mindestens = 2, hoechstens = 8;
+
+  /// An einem gemeinsamen Gerät lohnt es sich erst zu dritt.
+  static const mindestensReihum = 3;
 
   @override
   List<(String, String)> sitze = const [];
@@ -105,6 +109,9 @@ class Buntertisch implements Tischregeln {
   List<Nummernart> programm = const [];
   int nr = 0, stufe = 1;
   bool andereFassung = false;
+
+  /// Alle sitzen vor demselben Gerät, siehe `reihum.dart`.
+  bool einGeraet = false;
 
   /// Zu wenige Leute für das, was geplant war: Etwas anderes springt ein.
   bool umgestellt = false;
@@ -199,12 +206,13 @@ class Buntertisch implements Tischregeln {
     switch (z.was) {
       case ['sitz', ...final wer]:
         return wer.isNotEmpty && wer.every((x) => _sitz(x) != null);
-      case ['los', int _, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, String _, String _, final int welcher]:
+      case ['los', int _, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, String _, String _, final int welcher, final int geraete]:
         return !laeuft &&
             welcher >= -1 &&
             welcher < vorrat.faelle.length &&
             sitzt(von) &&
-            sitze.length >= mindestens &&
+            (geraete == 0 || geraete == 1) &&
+            sitze.length >= (geraete == 1 ? mindestensReihum : mindestens) &&
             sitze.length <= hoechstens &&
             wieLang >= 0 &&
             wieLang < Abendlaenge.values.length &&
@@ -242,14 +250,15 @@ class Buntertisch implements Tischregeln {
         sitze = [for (final x in wer) _sitz(x)!];
         if (laeuft) leute = [...leute, for (final (id, name) in sitze) if (platz(id) == null && leute.length < hoechstens) Buntgast(id, name)];
         if (phase == Buntphase.nummer) _innen(z);
-      case ['los', final int zahl, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, final String derAnderen, final String sprache, final int welcher]:
+      case ['los', final int zahl, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, final String derAnderen, final String sprache, final int welcher, final int geraete]:
         andereFassung = derAnderen != vorrat.fassung;
         _sprache = sprache;
         _saat = zahl;
         stufe = schwer;
         leute = [for (final (id, name) in sitze) Buntgast(id, name)];
         folge = welcher < 0 ? null : welcher;
-        programm = (folge == null ? Abendlaenge.values[wieLang] : Abendlaenge.staffel).programm(leute.length, math.Random(zahl));
+        einGeraet = geraete == 1;
+        programm = (folge == null ? Abendlaenge.values[wieLang] : Abendlaenge.staffel).programm(leute.length, math.Random(zahl), einGeraet: einGeraet);
         _alibi = a.cast<String>();
         _zeugen = b.cast<int>();
         _fragen = Vorgabenstapel(vorrat.fragen, c.cast<int>(), math.Random(zahl));
@@ -393,6 +402,8 @@ class Buntertisch implements Tischregeln {
         _alibi = [...t.spiel!.gehabt];
       case final Zeugentisch t:
         imSpiel = {for (final p in t.leute) p.id: p.punkte};
+        // An einem Gerät bauen alle zusammen, da zählt, wie gut das Bild geworden ist.
+        if (einGeraet) fest = {for (final p in t.leute) p.id: const [1, 2, 3, 5][tischsterne(p.punkte, t.album.length * Gesicht.hoechstens)]};
         _zeugen = [...t.gehabt];
       case final Wetttisch t:
         imSpiel = {for (final p in t.leute) p.id: p.punkte};

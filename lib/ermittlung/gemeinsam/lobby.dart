@@ -229,6 +229,11 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_fehler case final e?) _hinweis(context, e),
+          if (!eingeladen && Partyspiel.von(widget.ziel)?.einGeraet != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: MMass.s20),
+              child: Align(alignment: Alignment.centerLeft, child: MKnopf(key: const ValueKey('ein-geraet'), text: l.reihum_titel, icon: Icons.table_restaurant_rounded, art: MKnopfArt.zweit, onPressed: () => context.go(Partyspiel.von(widget.ziel)!.einGeraet!))),
+            ),
           if (_verbindet) Padding(padding: const EdgeInsets.only(bottom: MMass.s20), child: LinearProgressIndicator(color: f.akzent, backgroundColor: f.flaeche)),
           ExcludeSemantics(child: Text(l.online_name_feld, style: s.marke)),
           TextField(

@@ -33,5 +33,8 @@ enum Partyspiel {
   String hin(L l) => switch (this) { puppenhaus => l.phaus_runde_los, bunterabend => l.bunt_hin, alibi => l.alibi_spielen, augenzeuge => l.zeuge_hin, kabinett => l.wette_hin, fuchsjagd => l.jagd_los, unruh => l.unruh_hin };
 
   /// Worum es geht, für alle, die gleich mit diesem Ziel zum Treffpunkt kommen.
-  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, kabinett => l.wette_text, fuchsjagd => l.jagd_runde_text, unruh => l.unruh_jeder_text };
+  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, kabinett => l.wette_text, unruh => l.unruh_jeder_text, fuchsjagd => l.jagd_runde_text };
+
+  /// Wo man dasselbe mit einem einzigen Gerät für alle spielt.
+  String? get einGeraet => switch (this) { bunterabend => Routes.bunterabendReihum, alibi => Routes.alibi, augenzeuge => Routes.augenzeuge, _ => null };
 }
