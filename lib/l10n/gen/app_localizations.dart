@@ -12733,6 +12733,12 @@ abstract class L {
   /// **'Noch eine Hilfe'**
   String get ermittlung_mehr_hilfe;
 
+  /// Umschlag unter dem Zettel mit dem Ziel, wenn man lange nichts Neues gefunden hat. Ein Druck öffnet die Ziele mit den Hilfen
+  ///
+  /// In de, this message translates to:
+  /// **'Steckst du fest? Hier liegt eine Hilfe.'**
+  String get ermittlung_stockt;
+
   /// No description provided for @ermittlung_nachhaken.
   ///
   /// In de, this message translates to:

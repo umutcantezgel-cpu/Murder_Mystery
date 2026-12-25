@@ -7590,6 +7590,9 @@ class LDe extends L {
   String get ermittlung_mehr_hilfe => 'Noch eine Hilfe';
 
   @override
+  String get ermittlung_stockt => 'Steckst du fest? Hier liegt eine Hilfe.';
+
+  @override
   String get ermittlung_nachhaken => 'Nachhaken';
 
   @override

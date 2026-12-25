@@ -7566,6 +7566,9 @@ class LEn extends L {
   String get ermittlung_mehr_hilfe => 'Another hint';
 
   @override
+  String get ermittlung_stockt => 'Stuck? There is a hint in here.';
+
+  @override
   String get ermittlung_nachhaken => 'Press further';
 
   @override

@@ -6968,6 +6968,10 @@
   "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.",
   "ermittlung_hilfe": "Hilfe",
   "ermittlung_mehr_hilfe": "Noch eine Hilfe",
+  "ermittlung_stockt": "Steckst du fest? Hier liegt eine Hilfe.",
+  "@ermittlung_stockt": {
+    "description": "Umschlag unter dem Zettel mit dem Ziel, wenn man lange nichts Neues gefunden hat. Ein Druck öffnet die Ziele mit den Hilfen"
+  },
   "ermittlung_nachhaken": "Nachhaken",
   "ermittlung_widersprechen": "Widersprechen",
   "ermittlung_passt_nicht": "Daraus ergibt sich nichts. Etwas anderes gehört zusammen.",
