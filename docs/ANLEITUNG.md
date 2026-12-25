@@ -228,6 +228,11 @@ an eine andere Ecke und peile noch einmal. Wo sich die Striche kreuzen, läutest
 eine Verwarnung oder eine Genehmigung gibt. Sechzehn Nächte gehören zusammen, dazu kommen ein **Sender des Tages** und lose
 Nächte, die du Freunden schicken kannst.
 
+**Die Fuchsjagd** (im Peilwagen): Einer flieht mit dem Sender von Ecke zu Ecke und muss seine Nachricht loswerden, die
+Wagen peilen ihn an. Danach fahren alle gleichzeitig, jeder höchstens zwei Ecken weit. Stellt ein Wagen sich dorthin, wo
+der Fuchs hinwill, hat er ihn. Du kannst zehn Füchse jagen oder selbst der Fuchs sein: mit Flüstern, Vollgas und einem
+Tonband, das die Wagen in die Irre führt. Zwei bis fünf Leute spielen es am eigenen Gerät.
+
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
 Fragen. Mit Kopfhörern hörst du auch, ob jemand links oder rechts geht. Stimmt alles, geht das Licht an. Ist der Ton
