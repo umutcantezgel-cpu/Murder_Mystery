@@ -47,6 +47,7 @@ import 'scene/ruhestatt.dart';
 import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
 import 'scene/sitzgelegenheit.dart';
+import 'scene/spiegel.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
@@ -2810,8 +2811,19 @@ class MordakteGame extends Game with KeyboardEvents {
   Belebung? _belebung;
 
   /// Tische mit heißem Tee.
-  List<PropDef> _dampfend = const [];
-  StaticScene? _dampfSzene;
+  List<({Regsam art, double x, double y, double z})> _rege = const [];
+  StaticScene? _regeSzene;
+
+  List<StaticDrawable> _spiegel = const [];
+  StaticScene? _spiegelSzene;
+
+  List<StaticDrawable> _spiegelIn(StaticScene scene) {
+    if (!identical(_spiegelSzene, scene)) {
+      _spiegelSzene = scene;
+      _spiegel = [for (final p in scene.map.props) if (Spiegelglas.hat(p)) ?scene.propAt[Pt(p.x, p.y)]];
+    }
+    return _spiegel;
+  }
 
   /// Figuren im Schnee, deren Atem man sieht (aus [_merkeSchatten]).
   final List<Atmender> _atmende = [];
@@ -2852,12 +2864,24 @@ class MordakteGame extends Game with KeyboardEvents {
       final ost = scene.propAt[Pt(p.x, p.y)]?.east ?? false;
       b.funken(c, cull, p.x + (ost ? 0.6 : 0.5), p.y + (ost ? 0.5 : 0.6), t);
     }
-    if (!identical(_dampfSzene, scene)) {
-      _dampfSzene = scene;
-      _dampfend = [for (final p in map.props) if (PartyProps.dampft(p)) p];
+    if (!identical(_regeSzene, scene)) {
+      _regeSzene = scene;
+      final schnee = scene.scenario.theme.verschneit;
+      _rege = [
+        for (final p in map.props)
+          if (PartyProps.dampft(p)) (art: Regsam.dampf, x: p.x + 0.58, y: p.y + 0.5, z: 0.59) else ?Belebung.rege(p, east: scene.propAt[Pt(p.x, p.y)]?.east ?? false, schnee: schnee),
+      ];
     }
-    for (final p in _dampfend) {
-      if (_nebelSicht(p.x + 0.5, p.y + 0.5) > 0.5) b.dampf(c, cull, p.x + 0.58, p.y + 0.5, 0.59, t);
+    for (final r in _rege) {
+      if (_nebelSicht(r.x, r.y) < 0.5) continue;
+      switch (r.art) {
+        case Regsam.dampf:
+          b.dampf(c, cull, r.x, r.y, r.z, t);
+        case Regsam.bienen:
+          b.bienen(c, cull, r.x, r.y, r.z, t);
+        case Regsam.kerzen:
+          b.kerzen(c, cull, r.x, r.y, r.z, t);
+      }
     }
     for (final p in scene.becken) {
       final sicht = _nebelSicht(p.feld.center.dx, p.feld.center.dy);
@@ -4348,6 +4372,7 @@ class MordakteGame extends Game with KeyboardEvents {
       ));
     }
     // Detektive
+    final spiegel = _spiegelIn(scene);
     for (final d in w?.detectives ?? const <DetectiveView>[]) {
       if (d.life == LifeState.downed) continue;
       final isMe = d.id == session.playerId;
@@ -4365,6 +4390,17 @@ class MordakteGame extends Game with KeyboardEvents {
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
       if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look, facing);
+      for (final sp in ghost || d.hidden ? const <StaticDrawable>[] : spiegel) {
+        if (!sp.bounds.overlaps(cull)) continue;
+        final b = Spiegelglas.bild(sp.prop!, east: sp.east, x: x, y: y, blick: facing);
+        if (b == null) continue;
+        items.add((
+          tiefe: sp.depth + 0.004,
+          rang: 1,
+          feld: b.glas.getBounds(),
+          malen: () => Spiegelglas.male(c, b, (c) => _fig.standing(c, Offset.zero, look, facing: b.blick, walk: walk, moveAmt: move, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
+        ));
+      }
       // Auf ein Möbel kommt man nur, wenn die Sitzung einen hinsetzt (Dein Büro).
       final platz = move < 0.3 && !ghost && !d.hidden && _foto == null ? scene.sitzplatz(x, y) : null;
       if (platz != null) {
