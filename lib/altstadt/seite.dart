@@ -19,6 +19,7 @@ import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../meta/meta_store.dart';
@@ -59,6 +60,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
 
   Gespraech? _gespraech;
   int _zeile = 0;
+
+  /// Die Leute der Altstadt reden (`werkstatt/stimme.py stadt`).
+  final _stimmen = Szenenstimmen(const ['altstadt']);
 
   ({String titel, String text, bool sitz})? _tafel;
 
@@ -122,6 +126,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         ),
         sichern: (s) => meta.sichereAltstadt(s.toJson()),
       );
+      _stimmen.sprich('', _tagessatz(l, leben!));
       await _neueKarte();
     } catch (e, s) {
       debugPrint('Altstadt: $e\n$s');
@@ -163,6 +168,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     _fokus.dispose();
     unawaited(_karte?.dispose());
     leben?.dispose();
+    _stimmen.dispose();
     super.dispose();
   }
 
@@ -175,6 +181,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void auf(Auflagenart a) {
     if (!mounted) return;
     setState(() => auflage = a);
+    if (a == Auflagenart.keine) _stimmen.still();
     if (a != Auflagenart.keine) _karte?.hebeKamera(false);
     _karte?.halte(a != Auflagenart.keine);
     if (a == Auflagenart.keine) {
@@ -218,17 +225,14 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         }
         rede(leben!.sprich(wer));
       case Ansehen(:final was):
-        _tafel = (titel: was.name, text: leben!.ansehen(was), sitz: was.sitz);
-        auf(Auflagenart.ansehen);
+        _betrachte(was.name, leben!.ansehen(was), sitz: was.sitz);
       case TierAnsehen(:final tier):
         final n = _tierBlick[tier.id] = (_tierBlick[tier.id] ?? leben!.stand.tag) + 1;
-        _tafel = (titel: tier.name, text: tier.texte[n % tier.texte.length], sitz: false);
-        auf(Auflagenart.ansehen);
+        _betrachte(tier.name, tier.texte[n % tier.texte.length]);
       case Aufheben(:final id):
         final f = leben!.hebAuf(id);
         Klang.instanz.spiele('blatt', laut: 0.6);
-        _tafel = (titel: f.name, text: '${f.text}\n${L.of(context).altstadt_wem}', sitz: false);
-        auf(Auflagenart.ansehen);
+        _betrachte(f.name, f.text, dazu: L.of(context).altstadt_wem);
       case Nachsehen(:final gefallen, :final schritt, :final ort):
         Klang.instanz.spiele('schublade', laut: 0.4);
         rede(leben!.sieheNach(gefallen, schritt, ort));
@@ -251,17 +255,37 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void rede(Gespraech? g) {
     if (g == null) {
       _gespraech = null;
+      _stimmen.still();
       return auf(Auflagenart.keine);
     }
     if (g.zeilen.isEmpty && g.antworten.isEmpty) return rede(g.danach?.call());
     _gespraech = g;
     _zeile = 0;
+    _sprich();
     auf(Auflagenart.gespraech);
+  }
+
+  void _sprich() {
+    final z = _gespraech!.zeilen.elementAtOrNull(_zeile);
+    z == null ? _stimmen.still() : _stimmen.sprich(_wessen(z.wer), z.text);
+  }
+
+  /// Wer nur vorbeigeht, hat eine von vier Stimmen.
+  String _wessen(String wer) => _karte?.istPassant(wer) ?? false ? 'passant_${_person(wer)?.$2.gender == 'w' ? 'w' : 'm'}${wer.hashCode % 2}' : wer;
+
+  /// Zeigt, was man sich ansieht. Der Erzähler liest es vor.
+  void _betrachte(String titel, String text, {String? dazu, bool sitz = false}) {
+    _tafel = (titel: titel, text: dazu == null ? text : '$text\n$dazu', sitz: sitz);
+    _stimmen.sprich('', text);
+    auf(Auflagenart.ansehen);
   }
 
   void _weiterReden() {
     final g = _gespraech!;
-    if (_zeile + 1 < g.zeilen.length) return setState(() => _zeile++);
+    if (_zeile + 1 < g.zeilen.length) {
+      setState(() => _zeile++);
+      return _sprich();
+    }
     if (g.antworten.isEmpty) rede(g.danach?.call());
   }
 
@@ -270,6 +294,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     auf(Auflagenart.blende);
     setState(() => _geladen = false);
     was();
+    _stimmen.sprich('', _tagessatz(L.of(context), leben!));
     await _neueKarte(bei: bei ?? [ort.$1, ort.$2], blick: bei == null ? ort.$3 : null);
   }
 
@@ -552,6 +577,13 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     _ => ('strasse', 1),
   };
 
+  String _tagessatz(L l, Stadtleben b) => switch (b.stand.zeit) {
+    0 when b.stand.tag == 0 && b.stand.erledigt.isEmpty && b.stand.gehoert.isEmpty => l.altstadt_willkommen,
+    0 => b.heute.satz,
+    1 => l.altstadt_es_daemmert,
+    _ => l.altstadt_es_wird_nacht,
+  };
+
   /// Morgens und wenn sich das Licht ändert: der Tag groß wie ein Filmtitel vor der Stadt, das Wetter, ein Satz.
   Widget _blende(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), b = leben;
@@ -602,12 +634,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                       Semantics(header: true, child: MGanzeWorte(b.heute.name, minimum: 34, stil: t.titel.copyWith(fontSize: breit ? 104 : 60, height: 1.02))),
                       const SizedBox(height: MMass.s12),
                       Text(
-                        switch (b.stand.zeit) {
-                          0 when b.stand.tag == 0 && b.stand.erledigt.isEmpty && b.stand.gehoert.isEmpty => l.altstadt_willkommen,
-                          0 => b.heute.satz,
-                          1 => l.altstadt_es_daemmert,
-                          _ => l.altstadt_es_wird_nacht,
-                        },
+                        _tagessatz(l, b),
                         style: t.text.copyWith(fontSize: breit ? 21 : 19, height: 1.45),
                       ),
                       const SizedBox(height: MMass.s24),
@@ -663,7 +690,10 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                     child: AnimatedOpacity(
                       opacity: spricht ? 1 : 0.6,
                       duration: MBewegung.schnell(context),
-                      child: LebendesPortrait(key: ValueKey(wer), look: person.$2, size: bild, spricht: spricht, kante: f.akzent, accent: f.akzent),
+                      child: ListenableBuilder(
+                        listenable: _stimmen,
+                        builder: (_, _) => LebendesPortrait(key: ValueKey(wer), look: person.$2, size: bild, spricht: spricht && _stimmen.redet(_wessen(z!.wer), z.text), kante: f.akzent, accent: f.akzent),
+                      ),
                     ),
                   ),
                 ),

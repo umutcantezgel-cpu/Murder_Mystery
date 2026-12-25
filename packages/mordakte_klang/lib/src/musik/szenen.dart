@@ -12,6 +12,7 @@ import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
 part 'szenen_buero.dart';
+part 'szenen_stadt.dart';
 part 'szenen_burg.dart';
 part 'szenen_freibad.dart';
 part 'szenen_fruehling.dart';
@@ -717,6 +718,22 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_birnedreht': (_birnedreht, -29),
   'szene_ruderhymne': (_ruderhymne, -28),
   'szene_beschwerdewalzer': (_beschwerdewalzer, -26),
+  'szene_festpfiff': (_festpfiff, -25),
+  'szene_abendpfiff': (_abendpfiff, -28),
+  'szene_festgeige': (_festgeige, -24),
+  'szene_tropfenaufdema': (_tropfenaufdema, -25),
+  'szene_tropfenpause': (_tropfenpause, -26),
+  'szene_streichholz': (_streichholz, -27),
+  'szene_laternenkette': (_laternenkette, -25),
+  'szene_marktklatscht': (_marktklatscht, -25),
+  'szene_radinfis': (_radinfis, -26),
+  'szene_zweibesen': (_zweibesen, -29),
+  'szene_mittwochstango': (_mittwochstango, -25),
+  'szene_kinderjubel': (_kinderjubel, -24),
+  'szene_futterdose': (_futterdose, -26),
+  'szene_brunnenwalzer': (_brunnenwalzer, -28),
+  'szene_handglocke': (_handglocke, -26),
+  'szene_abgeholt': (_abgeholt, -25),
   'szene_saalruhig': (_saalruhig, -28),
   'szene_blattfaellt': (_blattfaellt, -34),
   'szene_handtascheauf': (_handtascheauf, -29),

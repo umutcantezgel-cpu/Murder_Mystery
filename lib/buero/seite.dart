@@ -24,6 +24,7 @@ import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
 import '../klang/plattenkiste.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
@@ -38,7 +39,6 @@ import 'leben.dart';
 import 'moebel.dart';
 import 'rueckweg.dart';
 import 'stand.dart';
-import 'stimmen.dart';
 import 'taten.dart';
 
 /// Dein Büro (Route `/buero`): die Detektei zum Herumlaufen, Einrichten und Besuchtwerden. Jede
@@ -87,10 +87,11 @@ class BueroSeiteState extends State<BueroSeite> {
     if (_meta.ermittlungFertig(BueroSeite.ab) != null) unawaited(_lade());
   }
 
-  Buerostimmen? _stimmen;
+  /// Die Hausleute reden aus dem einen Band, wer klopft, aus dem anderen (`werkstatt/stimme.py buero`).
+  Szenenstimmen? _stimmen;
 
   Future<void> _lade() async {
-    _stimmen = Buerostimmen();
+    _stimmen = Szenenstimmen(const ['buero', 'buero_besuch']);
     try {
       final (daten, buch, lage) = await (Ermittlungen.ort('detektei'), Besuchsbuch.laden(), Aktenlage.laden()).wait;
       final katalog = await Moebelkatalog.laden(daten);
@@ -389,7 +390,8 @@ class BueroSeiteState extends State<BueroSeite> {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) => didPop ? null : _zurueck(),
       child: KapitelMusik(
-        akte: 'detektei',
+        akte: 'buero',
+        druck: math.min(1, (leben?.fuelle ?? 0) + (_besuch == null ? 0 : 0.25)),
         szene: blatt == Bueroblatt.gespraech ? Kapitelszene.gespraech : Kapitelszene.erkunden,
         tag: (leben?.zeit ?? 'tag') == 'tag',
         child: Builder(builder: _seite),

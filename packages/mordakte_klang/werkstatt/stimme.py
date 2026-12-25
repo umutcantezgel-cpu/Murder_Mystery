@@ -577,13 +577,81 @@ def buerozeilen(repo):
 
 def buero(repo, arbeit):
     """Alles, was in deinem Büro gesagt wird."""
+    bandtexte(arbeit, buerozeilen(repo))
+
+
+def stadtzeilen(repo):
+    """Die freie Altstadt und die Beschattungen, je Band (wer oder '', Text, Rolle, Rollen der Anführungen). Dieselben Leute
+    klingen in beiden gleich (Besetzung `altstadt`). Zeilen, in die das Spiel erst etwas einsetzt (`{wo}`), und Geständnisse der
+    kleinen Fälle, die jede Person treffen können, bleiben Text."""
+    ordner = '' if KURZ == 'de' else 'en/'
+    stadt, auftraege = (json.loads((repo / f'content/{w}/{ordner}{d}.json').read_text()) for w, d in (('altstadt', 'stadt'), ('beschattung', 'auftraege')))
+    rolle = BESETZUNG['kapitel']['altstadt']
+    knoepfe = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+
+    def geh(x, leute, klient=(), fragt=None):
+        if isinstance(x, list) and len(x) in (2, 3) and all(isinstance(t, str) or t is None for t in x) and x[0] in leute and x[1] not in leute:
+            for wer in klient if x[0] == 'klient' else [x[0]]:
+                if '{' not in x[1]:
+                    reden = [] if wer else [next((rolle[q['wer']] if isinstance(q['wer'], str) else q['wer'] for q in KAPITELZITATE['altstadt'] if q[KURZ] in rede), None) for rede in ZITAT.findall(x[1])]
+                    yield wer, x[1], rolle[wer] if wer else [STIMME, 0], reden if any(reden) else []
+        elif isinstance(x, dict):
+            klient, fragt = x.get('klient', klient), x.get('wer', fragt)
+            for k, v in x.items():
+                if k == 'frage' and isinstance(v, str) and 'antworten' in x and 'art' in x:
+                    n = len(ZITAT.findall(v))
+                    yield '', v, [STIMME, 0], [rolle.get(fragt)] * n if n and fragt in rolle else []
+                elif k == 'orte' and isinstance(v, dict) and 'art' in x:
+                    yield from (('', t, [STIMME, 0], []) for t in v.values() if isinstance(t, str))
+                elif k == 'sagt' and isinstance(v, str) and x.get('_wer') in rolle:
+                    yield x['_wer'], v, rolle[x['_wer']], []
+                else:
+                    yield from geh(v, leute, klient, fragt)
+        elif isinstance(x, list):
+            for v in x:
+                yield from geh(v, leute, klient, fragt)
+
+    def murmeln(x, wer=None):
+        """Wer unterwegs etwas vor sich hin sagt, steht erst eine Ebene höher."""
+        if isinstance(x, dict):
+            wer = x['id'] if 'look' in x else wer
+            if 'sagt' in x:
+                x['_wer'] = wer
+            for v in x.values():
+                murmeln(v, wer)
+        elif isinstance(x, list):
+            for v in x:
+                murmeln(v, wer)
+
+    murmeln(auftraege)
+    zeugen = [(wer, t, rolle[wer], []) for wer, b in stadt['steckbriefe'].items() for art in ('zeuge', 'nein', 'ja') for t in b[art] if '{' not in t]
+    falsch = [(wer, t, rolle[wer], []) for f in stadt['fundsachen'] for wer, t in f.get('falsch', {}).items()]
+    # Was man sich ansieht, liest der Erzähler. Wer nur vorbeigeht, hat eine von vier Stimmen.
+    gesehen = [('', t if isinstance(t, str) else t['text'], [STIMME, 0], []) for k in ('dinge', 'tiere') for x in stadt[k] for t in x['texte']]
+    gesehen += [('', t, [STIMME, 0], []) for t in (*(f['text'] for f in stadt['fundsachen']), *(k['satz'] for k in stadt['kalender']), *(knoepfe[f'altstadt_{k}'] for k in ('willkommen', 'es_daemmert', 'es_wird_nacht')))]
+    vorbei = [(wer, t, rolle[wer], []) for t in stadt['passanten'] for wer in rolle if wer.startswith('passant_')]
+    menschen = {'', 'klient', *(p['id'] for p in stadt['leute'])}
+    return {
+        'altstadt': [*geh([stadt[k] for k in ('leute', 'fundsachen', 'gefallen', 'vorfaelle')], menschen), *zeugen, *falsch, *gesehen, *vorbei],
+        'beschattung': list(geh(auftraege['auftraege'], {'', *(p['id'] for a in auftraege['auftraege'] for p in a['leute'])})),
+    }
+
+
+def stadt(repo, arbeit):
+    """Alles, was in der freien Altstadt und bei den Beschattungen gesagt wird."""
+    bandtexte(arbeit, stadtzeilen(repo))
+
+
+def bandtexte(arbeit, baender):
+    """Schreibt die Liste für Bänder aus (wer, Text, Rolle, Rollen der Anführungen)."""
     alle = {}
-    for band, z in buerozeilen(repo).items():
-        t = alle.setdefault(f'kapitel/{band}', {})
+    for band, z in baender.items():
+        t, schon = alle.setdefault(f'kapitel/{band}', {}), set()
         for wer, text, rolle, reden in z:
             if not rolle:
                 print('ohne Stimme:', wer)
-            elif text not in {x for k, x in t.items() if k.split('|')[1] == wer}:
+            elif (wer, text) not in schon:
+                schon.add((wer, text))
                 t['|'.join(['rede', wer, str(len(t)), json.dumps(rolle), *map(json.dumps, reden)])] = text
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
@@ -1349,6 +1417,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
     if kennung in ('buero', 'buero_besuch'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in buerozeilen(repo)[kennung]}
+    if kennung in ('altstadt', 'beschattung'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in stadtzeilen(repo)[kennung]}
     if kennung == 'unruh':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
     if kennung.startswith('gericht_'):
@@ -1425,4 +1495,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, stadt, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

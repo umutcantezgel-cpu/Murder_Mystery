@@ -423,7 +423,7 @@ Franzi (VCTK, `charles`, zweieinhalb Halbtöne höher).
 
 ## Musik der Spielteile
 
-`stuecke/spiele.dart`: vierzehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
+`stuecke/spiele.dart`: siebzehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
 stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `assets/klang/stimme/schauplatz/`, Handys laden sie nach.
 
 | Datei | Titel | Wo |
@@ -443,6 +443,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_jagd`, `…_spannung` | Zwei Wagen, ein Fuchs | Die Fuchsjagd, zwei Spuren |
 | `musik_spiel_unruh`, `…_spannung` | Die Uhr geht vor | Das Haus Unruh, zwei Spuren |
 | `musik_spiel_gericht`, `…_spannung` | Die andere Hälfte des Satzes | Vor Gericht, zwei Spuren |
+| `musik_spiel_buero`, `…_spannung` | Hier wird aufgemacht | Dein Büro, zwei Spuren (das Motiv der Detektei in Dur) |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
