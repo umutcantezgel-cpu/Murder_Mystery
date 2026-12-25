@@ -5399,6 +5399,17 @@
   "unruh_langsamer": "The others were faster",
   "unruh_beide_zu": "Both cabinets stay shut",
   "unruh_revanche": "Rematch",
+  "jagd_weiter": "Resume: {name}, round {runde}",
+  "@jagd_weiter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
   "unruh_vorlesen": "Read it aloud",
   "unruh_vorlesen_halt": "Stop reading"
 }

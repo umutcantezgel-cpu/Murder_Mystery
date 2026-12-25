@@ -17100,6 +17100,11 @@ class LDe extends L {
   String get unruh_revanche => 'Revanche';
 
   @override
+  String jagd_weiter(String name, int runde) {
+    return 'Weiterjagen: $name, Runde $runde';
+  }
+
+  @override
   String get unruh_vorlesen => 'Vorlesen lassen';
 
   @override

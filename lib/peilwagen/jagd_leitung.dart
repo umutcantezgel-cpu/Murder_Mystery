@@ -46,8 +46,8 @@ abstract class Jagdtisch extends ChangeNotifier {
 
 /// Führt die Jagd: rechnet für die Computerwagen und den Computerfuchs, und lässt alle losfahren, sobald alle so weit sind.
 class Jagdleitung extends Jagdtisch {
-  Jagdleitung(this.jagd, {required this.fahrer, required this.fuchs, required this.ich, this.kopf = const Fuchskopf(), this.fehler = 0.05, this.sende, math.Random? zufall}) : _z = zufall ?? math.Random() {
-    _ahnung = Ahnung(jagd);
+  Jagdleitung(this.jagd, {required this.fahrer, required this.fuchs, required this.ich, this.kopf = const Fuchskopf(), this.fehler = 0.05, this.sende, math.Random? zufall, Map<String, double>? ahnung}) : _z = zufall ?? math.Random() {
+    _ahnung = Ahnung(jagd, ahnung);
     _runde();
   }
 
@@ -89,6 +89,9 @@ class Jagdleitung extends Jagdtisch {
     _bald?.cancel();
     super.dispose();
   }
+
+  /// Alles, was man braucht, um morgen an derselben Stelle weiterzujagen.
+  Map<String, Object?> stand() => {'jagd': jagd.alsJson(), 'wo': _ahnung.wo.map((e, v) => MapEntry(e, double.parse(v.toStringAsPrecision(4))))};
 
   void schicke() => sende?.call({
     'jagd': jagd.alsJson(),

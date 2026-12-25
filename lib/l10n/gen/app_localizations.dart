@@ -27419,6 +27419,12 @@ abstract class L {
   /// **'Revanche'**
   String get unruh_revanche;
 
+  /// No description provided for @jagd_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterjagen: {name}, Runde {runde}'**
+  String jagd_weiter(String name, int runde);
+
   /// No description provided for @unruh_vorlesen.
   ///
   /// In de, this message translates to:

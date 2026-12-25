@@ -533,6 +533,22 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_uebung/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_03/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_04/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_06/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_07/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_08/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel_09/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_blue_palm/

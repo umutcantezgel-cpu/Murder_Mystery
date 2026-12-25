@@ -17052,6 +17052,11 @@ class LEn extends L {
   String get unruh_revanche => 'Rematch';
 
   @override
+  String jagd_weiter(String name, int runde) {
+    return 'Resume: $name, round $runde';
+  }
+
+  @override
   String get unruh_vorlesen => 'Read it aloud';
 
   @override

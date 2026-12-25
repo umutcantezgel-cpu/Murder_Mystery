@@ -72,7 +72,7 @@ kletter: Achtundvierzig! Es steht alles im Buch! Leider. | Forty-eight! It is al
 ! frei | Im Keller der Hütte fällt etwas um. | Something falls over in the cellar of the hut.
   hupe kletter: Das war nicht mein Horn! Mein Horn liegt im Keller! Ich meine: am Gipfel! | That was not my horn! My horn is in the cellar! I mean: on the summit!
   glocke alois: Wer hat die Kuh hereingelassen? | Who let the cow in?
-  besteck enzian: Jemand geht mit Steigeisen durch den Keller. Zum Wein. | Somebody is walking through the cellar in climbing irons. Towards the wine.
+  besteck enzian: Jemand geht mit Steigeisen durch den Keller. Zum Apfelsaft. | Somebody is walking through the cellar in climbing irons. Towards the apple juice.
   blech nebel: Das kam von unten. Wir sollten höher schlafen. | That came from below. We ought to sleep higher up.
 fips: Danke. Mir ist etwas aufgefallen, was nicht da war. | Thank you. I have noticed something that was not there.
 ansage: Fräulein Fips vermisst ein Geräusch. Vermissen Sie es auch? | Miss Fips is missing a sound. Are you missing it, too?
@@ -88,7 +88,7 @@ richtig kletter
 > schluss kletter
 fips: Herr Graf. Die Kuh kam zurück. Der Stein kam zurück. Ihr Horn kam nicht zurück. | Count. The cow came back. The stone came back. Your horn did not come back.
 kletter: Vielleicht war der Berg müde! | Perhaps the mountain was tired!
-fips: Auf dem Gipfel hat jedes Geräusch ein Echo. Im Keller nicht. Sie haben um sechs im Keller geblasen, neben dem Wein. | On the summit every sound has an echo. In the cellar there is none. At six you blew your horn in the cellar, next to the wine.
+fips: Auf dem Gipfel hat jedes Geräusch ein Echo. Im Keller nicht. Sie haben um sechs im Keller geblasen, neben dem Apfelsaft. | On the summit every sound has an echo. In the cellar there is none. At six you blew your horn in the cellar, next to the apple juice.
 nebel: Und warum stiehlt man ein Gipfelbuch, Herr Graf? | And why does one steal a summit book, Count?
 enzian: Weil er nicht darin steht! Elf Jahre, und keine einzige Unterschrift! | Because he is not in it! Eleven years, and not one signature!
 kletter: Mir wird auf einem Sessel schwindlig. Es sollte nur niemand nachsehen. | I get dizzy on a chair. I just did not want anyone to look it up.

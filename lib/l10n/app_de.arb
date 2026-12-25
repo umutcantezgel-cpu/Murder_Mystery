@@ -12333,6 +12333,17 @@
   "unruh_langsamer": "Die anderen waren schneller",
   "unruh_beide_zu": "Beide Schränke sind zu",
   "unruh_revanche": "Revanche",
+  "jagd_weiter": "Weiterjagen: {name}, Runde {runde}",
+  "@jagd_weiter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
   "unruh_vorlesen": "Vorlesen lassen",
   "unruh_vorlesen_halt": "Nicht weiterlesen"
 }
