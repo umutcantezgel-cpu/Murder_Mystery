@@ -144,7 +144,7 @@ class _KritzelfilmState extends State<Kritzelfilm> with SingleTickerProviderStat
     if (widget.sofort || MediaQuery.disableAnimationsOf(context)) {
       _zeichnet.value = 1;
     } else {
-      Klang.instanz.spiele('stift', laut: 0.4, varianten: 4, spuerbar: false);
+      Klang.instanz.spiele('buntstift', laut: 0.5, varianten: 6, spuerbar: false);
       unawaited(_zeichnet.forward());
     }
   }
@@ -216,7 +216,7 @@ class _KritzelblattState extends State<Kritzelblatt> with SingleTickerProviderSt
 
   void _beginne(Offset p) {
     _punkte.value = [p];
-    Klang.instanz.spiele('stift', laut: 0.4, varianten: 4, spuerbar: false);
+    Klang.instanz.spiele('buntstift', laut: 0.5, varianten: 6, spuerbar: false);
   }
 
   void _zieh(PointerMoveEvent e) {
