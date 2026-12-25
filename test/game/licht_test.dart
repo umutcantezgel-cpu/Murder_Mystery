@@ -6,33 +6,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/scene/lighting.dart';
 import 'package:mordakte/game/scene/palette.dart';
 
-/// Das ruhige Licht im Browser: Eine Ebene liegt nur dort, wo sich ein Licht bewegt. Zu sehen sein darf das nicht.
+/// Das ruhige Licht im Browser: Was sich bewegt, liegt in einem kleinen Bild, und das gilt, solange nichts geschieht.
 void main() {
   const view = Rect.fromLTWH(-400, -100, 800, 500);
   const taschenlampe = SceneLight(3.3, 4.1, 4.5, cone: 0.7), schein = SceneLight(3.3, 4.1, 1.2, strength: 0.75);
+  const fest = SceneLight(6, 2, 3, fest: true);
 
-  Future<ByteData> male(List<SceneLight> lichter) async {
+  void zeichne(LightingRenderer licht, Canvas c, List<SceneLight> lichter, {Rect view = view, List<SceneLight> feste = const [fest], double flash = 0}) => licht.renderRuhig(
+    c,
+    view,
+    mode: LightMode.night,
+    darkness: 0.7,
+    lights: lichter,
+    glows: const [],
+    raeume: const [],
+    feld: view.inflate(200),
+    flash: flash,
+    festes: () => (lights: feste, litRooms: const [], glows: const [GlowLight(1, 5, 0.5, 2, Color(0xFFFFC060), 1)], fenster: const [], fensterFarbe: const Color(0xFF9DB8F2)),
+  );
+
+  Future<ByteData> male(List<SceneLight> lichter, {List<SceneLight> feste = const [fest], double flash = 0}) async {
     final licht = LightingRenderer(ScenePalette.fallback);
     final aufnahme = PictureRecorder();
     final c = Canvas(aufnahme)..translate(-view.left, -view.top);
     c.drawRect(view, Paint()..shader = Gradient.linear(view.topLeft, view.bottomRight, const [Color(0xFFE8C070), Color(0xFF3060A0)]));
-    licht.renderRuhig(
-      c,
-      view,
-      mode: LightMode.night,
-      darkness: 0.7,
-      lights: lichter,
-      glows: const [],
-      raeume: const [],
-      feld: view.inflate(40),
-      festes: () => (
-        lights: const [SceneLight(6, 2, 3, fest: true)],
-        litRooms: const [],
-        glows: const [GlowLight(1, 5, 0.5, 2, Color(0xFFFFC060), 1)],
-        fenster: const [],
-        fensterFarbe: const Color(0xFF9DB8F2),
-      ),
-    );
+    zeichne(licht, c, lichter, feste: feste, flash: flash);
     final bild = aufnahme.endRecording().toImageSync(view.width.round(), view.height.round());
     final daten = (await bild.toByteData())!;
     bild.dispose();
@@ -40,22 +38,38 @@ void main() {
     return daten;
   }
 
-  test('Mit kleiner Ebene sieht das Licht genauso aus wie mit einer über dem ganzen Bild', () async {
-    for (final lichter in const [<SceneLight>[], [schein], [taschenlampe, schein]]) {
-      final klein = await male(lichter);
-      // Ein riesiges Licht ohne Kraft zieht die Ebene über das ganze Bild.
-      final ganz = await male([...lichter, const SceneLight(0, 0, 60, strength: 0)]);
-      var weit = 0;
-      for (var i = 0; i < klein.lengthInBytes; i++) {
-        weit = math.max(weit, (klein.getUint8(i) - ganz.getUint8(i)).abs());
-      }
-      expect(weit, lessThanOrEqualTo(4), reason: '${lichter.length} bewegte Lichter (Rundung ausgenommen)');
+  double hell(ByteData d) {
+    var s = 0;
+    for (var i = 0; i < d.lengthInBytes; i += 4) {
+      s += d.getUint8(i) + d.getUint8(i + 1) + d.getUint8(i + 2);
     }
+    return s / d.lengthInBytes;
+  }
+
+  test('Ein bewegtes Licht leuchtet genauso wie dasselbe als festes', () async {
+    // Feste Lampen zieht die Karte einmal ein, bewegte legt sie obenauf: Am Ende ist es dasselbe Licht.
+    final bewegt = await male(const [schein]), ruhend = await male(const [], feste: const [fest, SceneLight(3.3, 4.1, 1.2, strength: 0.75, fest: true)]);
+    var weit = 0;
+    for (var i = 0; i < bewegt.lengthInBytes; i++) {
+      weit = math.max(weit, (bewegt.getUint8(i) - ruhend.getUint8(i)).abs());
+    }
+    expect(weit, lessThan(12), reason: 'nur Rundung');
+    final ohne = hell(await male(const []));
+    expect(hell(bewegt), greaterThan(ohne + 0.2));
+    expect(hell(await male(const [taschenlampe, schein])), greaterThan(hell(bewegt) + 2));
+    expect(hell(await male(const [], flash: 0.5)), greaterThan(ohne + 10), reason: 'der Blitz erhellt alles');
   });
 
-  test('Die Taschenlampe braucht nicht den ganzen Schirm', () {
-    final f = LightingRenderer.reichweite(taschenlampe);
-    expect(f.width * f.height, lessThan(1280 * 720 / 2.2));
-    expect(f.contains(const Offset(-26, 118)), isTrue, reason: 'wo sie gehalten wird');
+  test('Steht die eigene Figur still, bleibt das Bild des Lichts, wie es ist', () {
+    final licht = LightingRenderer(ScenePalette.fallback), c = Canvas(PictureRecorder());
+    for (var i = 0; i < 5; i++) {
+      zeichne(licht, c, const [taschenlampe, schein]);
+    }
+    expect(licht.karten, 1);
+    zeichne(licht, c, const [SceneLight(3.4, 4.1, 4.5, cone: 0.7), schein]);
+    expect(licht.karten, 2, reason: 'ein Schritt');
+    zeichne(licht, c, const []);
+    expect(licht.karten, 2, reason: 'ohne bewegtes Licht reicht das feste');
+    licht.dispose();
   });
 }

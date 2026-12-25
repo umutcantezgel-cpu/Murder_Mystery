@@ -81,7 +81,7 @@ class LightingRenderer {
   static const _scheinRes = 0.5;
 
   /// Die ganze Lichtkarte entsteht je Bild klein und wird weich vergrößert. Im
-  /// Browser kostet ein Bild je Bild mehr als die Ebene, dort bleibt sie groß.
+  /// Browser geht es noch sparsamer, siehe [renderRuhig].
   static bool kleineKarte = !kIsWeb;
   static const _karteRes = 0.5;
 
@@ -137,87 +137,54 @@ class LightingRenderer {
         );
       }
     }
-    final ruhe = _ruhe;
-    final ziel = ruhe == null ? Rect.zero : Rect.fromLTWH(_ruheFeld.left, _ruheFeld.top, ruhe.width / _karteRes, ruhe.height / _karteRes);
-    void legeRuhe(BlendMode wie) => c.drawImageRect(
-      ruhe!,
-      Rect.fromLTWH(0, 0, ruhe.width.toDouble(), ruhe.height.toDouble()),
-      ziel,
-      Paint()
-        ..blendMode = wie
-        ..isAntiAlias = false
-        ..filterQuality = FilterQuality.low,
-    );
-    final reicht = ruhe != null && ziel.contains(view.topLeft) && ziel.contains(view.bottomRight);
-    // Eine Ebene über den ganzen Schirm kostet ein Drittel des Bildes. Nötig ist sie nur dort, wo sich ein Licht
-    // bewegt; ringsum liegt das Feste gleich auf dem Bild.
-    var ebene = view;
-    if (reicht && flash <= 0.01) {
-      ebene = Rect.zero;
-      for (final l in lights) {
-        final f = reichweite(l).intersect(view);
-        if (f.width > 0 && f.height > 0) ebene = ebene.isEmpty ? f : ebene.expandToInclude(f);
-      }
-      ebene = Rect.fromLTRB(ebene.left.floorToDouble(), ebene.top.floorToDouble(), ebene.right.ceilToDouble(), ebene.bottom.ceilToDouble());
-      final ringsum = ebene.isEmpty
-          ? [view]
-          : [
-              Rect.fromLTRB(view.left, view.top, view.right, ebene.top),
-              Rect.fromLTRB(view.left, ebene.bottom, view.right, view.bottom),
-              Rect.fromLTRB(view.left, ebene.top, ebene.left, ebene.bottom),
-              Rect.fromLTRB(ebene.right, ebene.top, view.right, ebene.bottom),
-            ];
-      for (final f in ringsum) {
-        if (f.width <= 0 || f.height <= 0) continue;
-        c
-          ..save()
-          ..clipRect(f, doAntiAlias: false);
-        legeRuhe(_mal);
-        c.restore();
-      }
+    final ruhe = _ruhe, bewegt = lights.isNotEmpty || flash > 0.01;
+    final karte = ruhe == null || !bewegt ? ruhe : _bewegteKarte(view, ruhe, aussen == null ? grund : const Color(0xFFFFFFFF), lights, raeume, flash);
+    if (karte == null) {
+      c.drawRect(view, Paint()..blendMode = _mal..color = grund);
+    } else {
+      _legeKarte(c, karte, identical(karte, ruhe) ? _ruheFeld : _karteFeld, _mal);
     }
-    if (ebene.isEmpty) return _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
-    c
-      ..save()
-      ..clipRect(ebene, doAntiAlias: false)
-      ..saveLayer(ebene, Paint()..blendMode = _mal);
-    if (!reicht) c.drawRect(view, Paint()..color = ruhe == null || aussen == null ? grund : const Color(0xFFFFFFFF));
-    if (ruhe != null) legeRuhe(BlendMode.src);
-    if (flash > 0.01) {
-      c.drawRect(
-        view,
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..color = withAlpha(const Color(0xFFE6EEFF), flash * 0.75),
-      );
-    }
-    final p = Paint()..blendMode = BlendMode.plus;
-    for (final l in lights) {
-      if (l.cone != null) _kegel(c, l, p);
-      _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p);
-    }
-    c
-      ..restore()
-      ..restore();
     _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
   }
 
+  /// Das feste Licht [ruhe] und dazu, was sich bewegt: Taschenlampe und Blitz. Das Bild ist klein, denn Licht hat keine
+  /// Kanten, und es gilt, bis sich jemand rührt. Eine Ebene in voller Größe kostete ein Drittel der Zeit je Bild.
+  Image? _bewegteKarte(Rect view, Image ruhe, Color grund, List<SceneLight> lights, List<RoomDef> raeume, double flash) {
+    final fuer = [ruhe, flash, for (final l in lights) ...[l.x, l.y, l.radius, l.cone, l.strength, l.farbe]];
+    if (_karte != null && _karteFeld.contains(view.topLeft) && _karteFeld.contains(view.bottomRight) && listEquals(fuer, _karteFuer)) return _karte;
+    _karte?.dispose();
+    _karteFuer = fuer;
+    final feld = _karteFeld = view.inflate(24);
+    karten++;
+    return _karte = rastern(feld, _karteRes, (c) {
+      c.drawRect(feld, Paint()..color = grund);
+      _legeKarte(c, ruhe, _ruheFeld, BlendMode.src);
+      final p = Paint()..blendMode = BlendMode.plus;
+      if (flash > 0.01) c.drawRect(feld, p..color = withAlpha(const Color(0xFFE6EEFF), flash * 0.75));
+      p.color = const Color(0xFF000000);
+      for (final l in lights) {
+        if (l.cone != null) _kegel(c, l, p);
+        _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p);
+      }
+    });
+  }
+
+  /// So oft entstand im Browser eine neue Lichtkarte (Tests).
+  @visibleForTesting
+  int karten = 0;
+
+  static void _legeKarte(Canvas c, Image karte, Rect feld, BlendMode wie) => c.drawImageRect(
+    karte,
+    Rect.fromLTWH(0, 0, karte.width.toDouble(), karte.height.toDouble()),
+    Rect.fromLTWH(feld.left, feld.top, karte.width / _karteRes, karte.height / _karteRes),
+    Paint()
+      ..blendMode = wie
+      ..isAntiAlias = false
+      ..filterQuality = FilterQuality.low,
+  );
+
   /// Das Bild mal dem Licht. Beides deckt, da ist `multiply` dasselbe, müsste das Bild darunter aber erst kopieren.
   static const _mal = BlendMode.modulate;
-
-  /// So weit reicht der Schein von [l] auf dem Bildschirm, mit [_kegel] und [_schein].
-  @visibleForTesting
-  static Rect reichweite(SceneLight l) {
-    final o = Iso.toScreen(l.x, l.y), weit = l.radius * Iso.halfW * math.sqrt2;
-    var f = Rect.fromCenter(center: o, width: weit * 2, height: weit).expandToInclude(Rect.fromCircle(center: Iso.toScreen(l.x, l.y, 0.95), radius: l.radius * 30));
-    if (l.cone case final richtung?) {
-      for (var i = -6; i <= 6; i++) {
-        final w = richtung + i * 0.1, len = l.radius * 1.8;
-        f = f.expandToInclude(Rect.fromCircle(center: Iso.toScreen(l.x + math.cos(w) * len, l.y + math.sin(w) * len), radius: 1));
-      }
-    }
-    return f;
-  }
 
   void dispose() {
     _ruhe?.dispose();
