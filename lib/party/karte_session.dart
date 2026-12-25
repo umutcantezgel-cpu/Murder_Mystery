@@ -248,8 +248,12 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   }
 
   /// Bewusste Abkürzung, nie ein versteckter E2E-/Zeitgeber-Automatismus.
-  void aktionAbkuerzen() {
+  ///
+  /// Solange der Ort noch entsteht ([ohneBild]), ruht die Szene. Dann endet sie sofort, statt den Tipp liegen zu lassen.
+  void aktionAbkuerzen({bool ohneBild = false}) {
+    if (ohneBild) _synchronisiereAktion();
     _aktion?.abkuerzen();
+    if (ohneBild) szenenSchritt(0.25);
   }
 
   /// Rückblende von vorn.
