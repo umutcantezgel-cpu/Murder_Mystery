@@ -188,6 +188,8 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
         klang.spiele('stempel', laut: 0.7);
       case Buntphase.verdacht:
         klang.spiele(saal ? 'bunt_wirbel' : 'aufhorchen', laut: 0.7);
+        // Bevor jemand angeklagt wird, sagt jede verdächtige Person noch einmal ihren Satz.
+        if (saal) (_philomena ??= Ansagerin()).sprecht([for (final p in _folgeJetzt!.leute) (wer: p.wer, text: p.sagt)], warte: const Duration(milliseconds: 3600));
       case Buntphase.gestaendnis:
         final richtig = t.einGeraet ? t.leute.any((p) => t.lagRichtig(p.id)) : t.lagRichtig(meineId);
         if (saal) klang.spiele('bunt_schlag', laut: 0.8);
@@ -338,10 +340,10 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     if (t.ruht) return meldung(context, titel: l.alibi_ruht, text: l.bunt_ruht_text, zeichen: Icons.event_seat_rounded);
     return switch (t.phase) {
       Buntphase.vorspiel => SpielMusik(ort: bunteAnsage, child: _vorspiel(context)),
-      Buntphase.kulisse => _kulisse(context),
-      Buntphase.fund => _fund(context),
-      Buntphase.verdacht => _anklage(context),
-      Buntphase.gestaendnis => _gestaendnis(context),
+      Buntphase.kulisse => SpielMusik(ort: bunteKulisse, child: _kulisse(context)),
+      Buntphase.fund => SpielMusik(ort: bunteKulisse, child: _fund(context)),
+      Buntphase.verdacht => SpielMusik(ort: bunteKulisse, child: _anklage(context)),
+      Buntphase.gestaendnis => SpielMusik(ort: bunteKulisse, child: _gestaendnis(context)),
       Buntphase.ansage || Buntphase.nummer => SpielMusik(ort: bunteAnsage, child: _ansage(context)),
       Buntphase.zwischen => _zwischen(context),
       Buntphase.aufloesung => _aufloesung(context),
@@ -510,6 +512,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
       onStrich: streichen && privat ? (i) => setState(() => _gestrichen.contains(i) ? _gestrichen.remove(i) : _gestrichen.add(i)) : null,
       gewaehlt: gewaehlt,
       onWahl: onWahl,
+      ansagerin: onWahl != null || tisch.phase == Buntphase.verdacht ? _philomena : null,
     );
   }
 
@@ -623,9 +626,9 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Buehne(hoehe: breit ? 290 : 210, look: wer.look, ansagerin: _philomena),
+          Buehne(hoehe: breit ? 290 : 210, look: wer.look, wer: folge.leute[folge.tat].wer, ansagerin: _philomena),
           const SizedBox(height: MMass.s16),
-          Wortwechsel(zeilen: folge.loesung, leute: leute),
+          Wortwechsel(zeilen: folge.loesung, leute: leute, ansagerin: _philomena),
           const SizedBox(height: MMass.s12),
           Text(l.vorhang_zettel, style: text),
           const SizedBox(height: MMass.s8),

@@ -6,16 +6,20 @@ import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'besuch.dart';
+import 'stimmen.dart';
 
 /// Ein Gespräch Satz für Satz, am Ende die Antworten.
 class Gespraechsblatt extends StatefulWidget {
-  const Gespraechsblatt({super.key, required this.saetze, required this.person, this.antworten = const [], required this.onEnde});
+  const Gespraechsblatt({super.key, required this.saetze, required this.person, this.antworten = const [], this.stimmen, required this.onEnde});
 
   final List<Satz> saetze;
 
   /// Name und Aussehen zu einer Kennung.
   final (String, LookDef)? Function(String wer) person;
   final List<Antwortweg> antworten;
+
+  /// Liest jeden Satz vor, sobald er dasteht.
+  final Buerostimmen? stimmen;
 
   /// Mit der Nummer der Antwort, wenn es welche gab.
   final void Function(int? antwort) onEnde;
@@ -32,10 +36,24 @@ class GespraechsblattState extends State<Gespraechsblatt> {
   bool get _letzter => _i + 1 >= _saetze.length;
   bool get _fragt => _letzter && _antwort == null && widget.antworten.isNotEmpty;
 
+  @override
+  void initState() {
+    super.initState();
+    widget.stimmen?.sprich(_saetze[_i]);
+  }
+
+  @override
+  void dispose() {
+    widget.stimmen?.still();
+    super.dispose();
+  }
+
   /// Weiter zum nächsten Satz; mitten in einer Frage geht es nur mit einer Antwort weiter.
   void weiter() {
     if (_fragt) return;
-    _letzter ? widget.onEnde(_antwort) : setState(() => _i++);
+    if (_letzter) return widget.onEnde(_antwort);
+    setState(() => _i++);
+    widget.stimmen?.sprich(_saetze[_i]);
   }
 
   void _waehle(int i) {
@@ -46,6 +64,7 @@ class GespraechsblattState extends State<Gespraechsblatt> {
       _saetze = danach;
       _i = 0;
     });
+    widget.stimmen?.sprich(danach.first);
   }
 
   String? _imBild;
@@ -85,7 +104,19 @@ class GespraechsblattState extends State<Gespraechsblatt> {
                           child: AnimatedOpacity(
                             opacity: spricht ? 1 : 0.6,
                             duration: MBewegung.schnell(context),
-                            child: LebendesPortrait(key: ValueKey(_imBild), look: person.$2, size: bild, stimmung: PortraitStimmung.freundlich, spricht: spricht, kante: f.akzent, accent: f.akzent),
+                            // Mit Aufnahme bewegt sich der Mund, solange sie läuft, sonst, solange der Satz dasteht.
+                            child: ListenableBuilder(
+                              listenable: Listenable.merge([widget.stimmen]),
+                              builder: (_, _) => LebendesPortrait(
+                                key: ValueKey(_imBild),
+                                look: person.$2,
+                                size: bild,
+                                stimmung: PortraitStimmung.freundlich,
+                                spricht: spricht && (!(widget.stimmen?.hat(satz) ?? false) || widget.stimmen!.klingt(satz)),
+                                kante: f.akzent,
+                                accent: f.akzent,
+                              ),
+                            ),
                           ),
                         ),
                       ),

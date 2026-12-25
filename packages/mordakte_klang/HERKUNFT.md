@@ -436,6 +436,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_wette` | Wer fertig ist, wird ungezogen | Um die Wette |
 | `musik_spiel_bunt` | Dieser Vorhang klemmt nur manchmal | Der bunte Abend |
 | `musik_spiel_bunt_ansage` | Bis der Hut sitzt | Der bunte Abend, unter den Ansagen |
+| `musik_spiel_bunt_hinten` | Auf losen Brettern | Der bunte Abend, hinter dem Vorhang |
 | `musik_spiel_sendung` | Studio B, bitte Ruhe | Auf Sendung (Poldis Walzer aus „Sendeschluss 1961“, neu gesetzt) |
 | `musik_spiel_ohr` | Zwei verschiedene Schuhe | Der Ohrenzeuge (derselbe Walzer am Klavier) |
 | `musik_spiel_peilwagen` | Links ist es leiser | Der Peilwagen |
