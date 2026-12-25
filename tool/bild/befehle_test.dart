@@ -58,6 +58,15 @@ class _Zaehler implements Canvas {
     m[was] = (m[was] ?? 0) + 1;
   }
 
+  /// Ausschnitte, in denen etwas Bewegtes neu entsteht.
+  final List<Rect> felder = [];
+
+  @override
+  void clipRect(Rect rect, {ui.ClipOp clipOp = ui.ClipOp.intersect, bool doAntiAlias = true}) {
+    felder.add(rect);
+    _merke('clipRect');
+  }
+
   @override
   dynamic noSuchMethod(Invocation i) {
     _merke(i.memberName.toString().replaceAll(RegExp(r'Symbol\("|"\)'), ''));
@@ -110,6 +119,7 @@ void main() {
       final summe = {for (final e in z.wer.entries) e.key: e.value.values.fold(0, (a, b) => a + b)};
       final reihe = summe.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
       debugPrint('$id: ${summe.values.fold(0, (a, b) => a + b)} Befehle');
+      debugPrint('  Felder: ${z.felder.map((f) => '${f.width.round()}x${f.height.round()} bei ${f.left.round()},${f.top.round()}').join('  ')}');
       for (final e in reihe.take(24)) {
         debugPrint('  ${e.value.toString().padLeft(5)}  ${e.key}  ${z.wer[e.key]}');
       }
