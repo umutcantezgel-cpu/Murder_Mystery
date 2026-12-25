@@ -3904,7 +3904,7 @@ abstract class L {
   /// No description provided for @detektei_reihe_abende.
   ///
   /// In de, this message translates to:
-  /// **'Krimiabende, allein oder zusammen'**
+  /// **'Krimiabende'**
   String get detektei_reihe_abende;
 
   /// No description provided for @detektei_sammlung.
@@ -27814,6 +27814,642 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Soll das ein Pferd sein?'**
   String get geruecht_ruf_pferd;
+
+  /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ziel'**
+  String get ziel_zum_ziel;
+
+  /// No description provided for @detektei_reihe_party.
+  ///
+  /// In de, this message translates to:
+  /// **'Partyspiele'**
+  String get detektei_reihe_party;
+
+  /// Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergehen'**
+  String get ermittlung_weitergehen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Links, rechts. Tippe immer auf den Fuß, der dran ist.'**
+  String get handgriff_dunkelgang_gehen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Klappe nach oben.'**
+  String get handgriff_dunkelgang_klappe;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib ganz still stehen.'**
+  String get handgriff_dunkelgang_still;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fang dich mit dem rechten Fuß.'**
+  String get handgriff_dunkelgang_fangen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh dich, bis du etwas siehst.'**
+  String get handgriff_dunkelgang_drehen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Geh auf das Licht zu.'**
+  String get handgriff_dunkelgang_weiter;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh dich los.'**
+  String get handgriff_dunkelgang_los;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Such mit der Hand nach einem Halt.'**
+  String get handgriff_dunkelgang_greifen;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Bund vom Haken.'**
+  String get handgriff_dunkelgang_bund;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf.'**
+  String get handgriff_dunkelgang_lauf;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Versteck die Schlüssel.'**
+  String get handgriff_dunkelgang_brot;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt die Hand fest.'**
+  String get handgriff_dunkelgang_hand;
+
+  /// Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kannst du nichts falsch machen. Geh einfach mit.'**
+  String get handgriff_dunkelgang_tipp;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus und diktiere ihn.'**
+  String get handgriff_diktat_auftrag;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus. Tippe für jedes Stück, sobald der Stift ruht.'**
+  String get handgriff_diktat_hilfe;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe und sprich weiter, sobald der Stift ruht.'**
+  String get handgriff_diktat_sag;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Wort stimmt nicht. Tippe es auf dem Blatt an.'**
+  String get handgriff_diktat_pruefe;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt vorher noch etwas.'**
+  String get handgriff_diktat_frueh;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Ich schreibe noch.'**
+  String get handgriff_diktat_schnell;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Punkt? Oder kommt da noch etwas?'**
+  String get handgriff_diktat_halb;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Das steht richtig da.'**
+  String get handgriff_diktat_stimmt;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Da stimmt noch ein Wort nicht.'**
+  String get handgriff_diktat_offen;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Satz kommt als Nächstes.'**
+  String get handgriff_diktat_tipp_satz;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Wort hat niemand gesagt.'**
+  String get handgriff_diktat_tipp_wort;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Du sprichst, und der Stift kommt mit.'**
+  String get handgriff_diktat_tipp_selbst;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh auf die Uhr. Welche Zeile gehört hierher?'**
+  String get handgriff_dienst_auftrag;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Such die Zeile, die zur Uhrzeit passt, und tu, was darin steht.'**
+  String get handgriff_dienst_hilfe;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Um diese Zeit war etwas anderes dran.'**
+  String get handgriff_dienst_frueh;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Das bleibt liegen.'**
+  String get handgriff_dienst_nie;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Es hat geklirrt. Warte einen Moment, dann geh langsamer.'**
+  String get handgriff_dienst_klirrt;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm es in die Hand und bring es hinüber.'**
+  String get handgriff_dienst_tragen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam, damit nichts klirrt.'**
+  String get handgriff_dienst_leise;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Reib, bis es glänzt.'**
+  String get handgriff_dienst_reiben;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe, bis es wieder rund ist.'**
+  String get handgriff_dienst_schuetteln;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe an die Tür.'**
+  String get handgriff_dienst_klopfen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte gedrückt und gieß ein.'**
+  String get handgriff_dienst_giessen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte gedrückt und bleib still.'**
+  String get handgriff_dienst_warten;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Führ die Kerze zu den Lampen.'**
+  String get handgriff_dienst_lampen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile ist jetzt dran.'**
+  String get handgriff_dienst_tipp_zeile;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Die Hände wissen, was sie tun.'**
+  String get handgriff_dienst_tipp_tun;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Flüstere den Satz, der zu dem passt, was gespielt wird.'**
+  String get handgriff_souffleur_auftrag;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine Karte und zieh dein Flüstern bis zum Ohr auf der Bühne.'**
+  String get handgriff_souffleur_hilfe;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Satz kommt an einer anderen Stelle.'**
+  String get handgriff_souffleur_falsch;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Pst. Hier fehlt kein Satz.'**
+  String get handgriff_souffleur_psst;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte passt. Halte sie fest und zieh das Flüstern bis zum Ohr.'**
+  String get handgriff_souffleur_tipp_karte;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Hör zu, so klingt es.'**
+  String get handgriff_souffleur_tipp_selbst;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade fehlt nichts. Bleib einfach still.'**
+  String get handgriff_souffleur_tipp_pause;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir die losen Bilder an. Welches kommt zuerst?'**
+  String get handgriff_comic_hilfe;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Einkleben'**
+  String get handgriff_comic_kleben;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das kommt noch nicht. Davor ist etwas anderes passiert.'**
+  String get handgriff_comic_frueh;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fahr mit der Hand dem Punkt nach.'**
+  String get handgriff_comic_fuehren;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ganz langsam, sonst quietscht es.'**
+  String get handgriff_comic_leise;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe, bis das Bild fertig ist.'**
+  String get handgriff_comic_tippen;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Reib hin und her.'**
+  String get handgriff_comic_reiben;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Drück auf das Bild und halte fest.'**
+  String get handgriff_comic_halten;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Es quietscht. Noch langsamer.'**
+  String get handgriff_comic_quietscht;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Bild ist als Nächstes dran.'**
+  String get handgriff_comic_tipp_wahl;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lehn dich zurück. Dieses Bild spielt sich selbst.'**
+  String get handgriff_comic_tipp_spiel;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eins der Knäuel und zieh es langsam auseinander.'**
+  String get handgriff_knuell_hilfe;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ratsch. Zum Glück gibt es Klebeband. Zieh langsamer.'**
+  String get handgriff_knuell_riss;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'So schiebst du die Falten nur zusammen. Streich von der Mitte zum Rand.'**
+  String get handgriff_knuell_gegen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Satz stimmt? Tipp ihn an.'**
+  String get handgriff_knuell_lies;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Sätze sind da. Zieh sie in die Reihenfolge, in der man sie sagen kann.'**
+  String get handgriff_knuell_ordne;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlesen'**
+  String get handgriff_knuell_vorlesen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier stockt es. Dieser Satz kommt zu früh.'**
+  String get handgriff_knuell_stockt;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Papier von der Mitte nach außen, und zwar langsam.'**
+  String get handgriff_knuell_tipp_ziehen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Streich mit der Hand von der Mitte zum Rand, bis man alles lesen kann.'**
+  String get handgriff_knuell_tipp_glaetten;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der richtige Satz lässt nichts weg und schiebt es auf niemanden.'**
+  String get handgriff_knuell_tipp_lesen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz liegt jetzt richtig. Lies es dir einmal laut vor.'**
+  String get handgriff_knuell_tipp_ordnen;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.'**
+  String get handgriff_blitz_hilfe;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get handgriff_blitz_los;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Blitz lädt noch.'**
+  String get handgriff_blitz_laedt;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu früh. {name} blinzelt. Warte, bis die Tür aufgeht.'**
+  String handgriff_blitz_frueh(String name);
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Dunkelheit, gut belichtet.'**
+  String get handgriff_blitz_leer;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =1{Ein Bild fehlt noch. Alles auf Anfang, diesmal langsamer.} other{Es fehlen noch {zahl} Bilder. Alles auf Anfang, diesmal langsamer.}}'**
+  String handgriff_blitz_nochmal(int zahl);
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Erst muss es dunkel sein.'**
+  String get handgriff_blitz_tipp_los;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Achte auf den Lichtspalt. Ab jetzt zeigt dir ein Ring, wann die Tür aufgeht.'**
+  String get handgriff_blitz_tipp;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Bei der nächsten Tür drückt jemand für dich ab.'**
+  String get handgriff_blitz_tipp_selbst;
+
+  /// No description provided for @nebenbei_schuetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Schütteln'**
+  String get nebenbei_schuetteln;
+
+  /// No description provided for @nebenbei_rascheln.
+  ///
+  /// In de, this message translates to:
+  /// **'Rascheln'**
+  String get nebenbei_rascheln;
+
+  /// No description provided for @nebenbei_riechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran riechen'**
+  String get nebenbei_riechen;
+
+  /// No description provided for @nebenbei_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran klopfen'**
+  String get nebenbei_klopfen;
+
+  /// No description provided for @nebenbei_hupen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hupen'**
+  String get nebenbei_hupen;
+
+  /// No description provided for @nebenbei_aufdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdrehen'**
+  String get nebenbei_aufdrehen;
+
+  /// No description provided for @nebenbei_planschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinfassen'**
+  String get nebenbei_planschen;
+
+  /// No description provided for @nebenbei_springen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinspringen'**
+  String get nebenbei_springen;
+
+  /// No description provided for @nebenbei_spuelen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spülen'**
+  String get nebenbei_spuelen;
+
+  /// No description provided for @nebenbei_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen'**
+  String get nebenbei_spielen;
+
+  /// No description provided for @nebenbei_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Klingeln'**
+  String get nebenbei_klingeln;
+
+  /// No description provided for @nebenbei_stoebern.
+  ///
+  /// In de, this message translates to:
+  /// **'Stöbern'**
+  String get nebenbei_stoebern;
+
+  /// No description provided for @nebenbei_naschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Naschen'**
+  String get nebenbei_naschen;
+
+  /// No description provided for @nebenbei_abstauben.
+  ///
+  /// In de, this message translates to:
+  /// **'Abstauben'**
+  String get nebenbei_abstauben;
+
+  /// No description provided for @nebenbei_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get nebenbei_lauschen;
+
+  /// No description provided for @nebenbei_umlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umlegen'**
+  String get nebenbei_umlegen;
+
+  /// No description provided for @nebenbei_ausprobieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausprobieren'**
+  String get nebenbei_ausprobieren;
+
+  /// No description provided for @nebenbei_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Zug machen'**
+  String get nebenbei_zug;
+
+  /// No description provided for @nebenbei_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran drehen'**
+  String get nebenbei_drehen;
+
+  /// No description provided for @nebenbei_sprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinsprechen'**
+  String get nebenbei_sprechen;
+
+  /// No description provided for @nebenbei_druecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Drücken'**
+  String get nebenbei_druecken;
+
+  /// No description provided for @nebenbei_spiegeln.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Spiegel sehen'**
+  String get nebenbei_spiegeln;
+
+  /// No description provided for @nebenbei_anstossen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anstupsen'**
+  String get nebenbei_anstossen;
+
+  /// No description provided for @nebenbei_aufschuetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschütteln'**
+  String get nebenbei_aufschuetteln;
+
+  /// No description provided for @nebenbei_schneeball.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneeball werfen'**
+  String get nebenbei_schneeball;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

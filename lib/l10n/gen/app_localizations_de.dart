@@ -2251,7 +2251,7 @@ class LDe extends L {
   String get detektei_reihe_zwischendurch => 'Für zwischendurch';
 
   @override
-  String get detektei_reihe_abende => 'Krimiabende, allein oder zusammen';
+  String get detektei_reihe_abende => 'Krimiabende';
 
   @override
   String get detektei_sammlung => 'Sammlung';
@@ -17361,4 +17361,365 @@ class LDe extends L {
 
   @override
   String get geruecht_ruf_pferd => 'Soll das ein Pferd sein?';
+
+  @override
+  String get ziel_zum_ziel => 'Zum Ziel';
+
+  @override
+  String get detektei_reihe_party => 'Partyspiele';
+
+  @override
+  String get ermittlung_weitergehen => 'Weitergehen';
+
+  @override
+  String get handgriff_dunkelgang_gehen =>
+      'Links, rechts. Tippe immer auf den Fuß, der dran ist.';
+
+  @override
+  String get handgriff_dunkelgang_klappe => 'Schieb die Klappe nach oben.';
+
+  @override
+  String get handgriff_dunkelgang_still => 'Bleib ganz still stehen.';
+
+  @override
+  String get handgriff_dunkelgang_fangen => 'Fang dich mit dem rechten Fuß.';
+
+  @override
+  String get handgriff_dunkelgang_drehen => 'Dreh dich, bis du etwas siehst.';
+
+  @override
+  String get handgriff_dunkelgang_weiter => 'Geh auf das Licht zu.';
+
+  @override
+  String get handgriff_dunkelgang_los => 'Zieh dich los.';
+
+  @override
+  String get handgriff_dunkelgang_greifen =>
+      'Such mit der Hand nach einem Halt.';
+
+  @override
+  String get handgriff_dunkelgang_bund => 'Zieh den Bund vom Haken.';
+
+  @override
+  String get handgriff_dunkelgang_lauf => 'Lauf.';
+
+  @override
+  String get handgriff_dunkelgang_brot => 'Versteck die Schlüssel.';
+
+  @override
+  String get handgriff_dunkelgang_hand => 'Halt die Hand fest.';
+
+  @override
+  String get handgriff_dunkelgang_tipp =>
+      'Hier kannst du nichts falsch machen. Geh einfach mit.';
+
+  @override
+  String get handgriff_diktat_auftrag =>
+      'Such den nächsten Satz aus und diktiere ihn.';
+
+  @override
+  String get handgriff_diktat_hilfe =>
+      'Such den nächsten Satz aus. Tippe für jedes Stück, sobald der Stift ruht.';
+
+  @override
+  String get handgriff_diktat_sag =>
+      'Tippe und sprich weiter, sobald der Stift ruht.';
+
+  @override
+  String get handgriff_diktat_pruefe =>
+      'Ein Wort stimmt nicht. Tippe es auf dem Blatt an.';
+
+  @override
+  String get handgriff_diktat_frueh => 'Da fehlt vorher noch etwas.';
+
+  @override
+  String get handgriff_diktat_schnell => 'Langsam. Ich schreibe noch.';
+
+  @override
+  String get handgriff_diktat_halb => 'Punkt? Oder kommt da noch etwas?';
+
+  @override
+  String get handgriff_diktat_stimmt => 'Das steht richtig da.';
+
+  @override
+  String get handgriff_diktat_offen => 'Da stimmt noch ein Wort nicht.';
+
+  @override
+  String get handgriff_diktat_tipp_satz => 'Dieser Satz kommt als Nächstes.';
+
+  @override
+  String get handgriff_diktat_tipp_wort => 'Dieses Wort hat niemand gesagt.';
+
+  @override
+  String get handgriff_diktat_tipp_selbst =>
+      'Du sprichst, und der Stift kommt mit.';
+
+  @override
+  String get handgriff_dienst_auftrag =>
+      'Sieh auf die Uhr. Welche Zeile gehört hierher?';
+
+  @override
+  String get handgriff_dienst_hilfe =>
+      'Such die Zeile, die zur Uhrzeit passt, und tu, was darin steht.';
+
+  @override
+  String get handgriff_dienst_frueh => 'Um diese Zeit war etwas anderes dran.';
+
+  @override
+  String get handgriff_dienst_nie => 'Das bleibt liegen.';
+
+  @override
+  String get handgriff_dienst_klirrt =>
+      'Es hat geklirrt. Warte einen Moment, dann geh langsamer.';
+
+  @override
+  String get handgriff_dienst_tragen =>
+      'Nimm es in die Hand und bring es hinüber.';
+
+  @override
+  String get handgriff_dienst_leise => 'Langsam, damit nichts klirrt.';
+
+  @override
+  String get handgriff_dienst_reiben => 'Reib, bis es glänzt.';
+
+  @override
+  String get handgriff_dienst_schuetteln => 'Tippe, bis es wieder rund ist.';
+
+  @override
+  String get handgriff_dienst_klopfen => 'Tippe an die Tür.';
+
+  @override
+  String get handgriff_dienst_giessen => 'Halte gedrückt und gieß ein.';
+
+  @override
+  String get handgriff_dienst_warten => 'Halte gedrückt und bleib still.';
+
+  @override
+  String get handgriff_dienst_lampen => 'Führ die Kerze zu den Lampen.';
+
+  @override
+  String get handgriff_dienst_tipp_zeile => 'Diese Zeile ist jetzt dran.';
+
+  @override
+  String get handgriff_dienst_tipp_tun => 'Die Hände wissen, was sie tun.';
+
+  @override
+  String get handgriff_souffleur_auftrag =>
+      'Flüstere den Satz, der zu dem passt, was gespielt wird.';
+
+  @override
+  String get handgriff_souffleur_hilfe =>
+      'Nimm eine Karte und zieh dein Flüstern bis zum Ohr auf der Bühne.';
+
+  @override
+  String get handgriff_souffleur_falsch =>
+      'Dieser Satz kommt an einer anderen Stelle.';
+
+  @override
+  String get handgriff_souffleur_psst => 'Pst. Hier fehlt kein Satz.';
+
+  @override
+  String get handgriff_souffleur_tipp_karte =>
+      'Diese Karte passt. Halte sie fest und zieh das Flüstern bis zum Ohr.';
+
+  @override
+  String get handgriff_souffleur_tipp_selbst => 'Hör zu, so klingt es.';
+
+  @override
+  String get handgriff_souffleur_tipp_pause =>
+      'Gerade fehlt nichts. Bleib einfach still.';
+
+  @override
+  String get handgriff_comic_hilfe =>
+      'Sieh dir die losen Bilder an. Welches kommt zuerst?';
+
+  @override
+  String get handgriff_comic_kleben => 'Einkleben';
+
+  @override
+  String get handgriff_comic_frueh =>
+      'Das kommt noch nicht. Davor ist etwas anderes passiert.';
+
+  @override
+  String get handgriff_comic_fuehren => 'Fahr mit der Hand dem Punkt nach.';
+
+  @override
+  String get handgriff_comic_leise => 'Zieh ganz langsam, sonst quietscht es.';
+
+  @override
+  String get handgriff_comic_tippen => 'Tippe, bis das Bild fertig ist.';
+
+  @override
+  String get handgriff_comic_reiben => 'Reib hin und her.';
+
+  @override
+  String get handgriff_comic_halten => 'Drück auf das Bild und halte fest.';
+
+  @override
+  String get handgriff_comic_quietscht => 'Es quietscht. Noch langsamer.';
+
+  @override
+  String get handgriff_comic_tipp_wahl => 'Dieses Bild ist als Nächstes dran.';
+
+  @override
+  String get handgriff_comic_tipp_spiel =>
+      'Lehn dich zurück. Dieses Bild spielt sich selbst.';
+
+  @override
+  String get handgriff_knuell_hilfe =>
+      'Nimm eins der Knäuel und zieh es langsam auseinander.';
+
+  @override
+  String get handgriff_knuell_riss =>
+      'Ratsch. Zum Glück gibt es Klebeband. Zieh langsamer.';
+
+  @override
+  String get handgriff_knuell_gegen =>
+      'So schiebst du die Falten nur zusammen. Streich von der Mitte zum Rand.';
+
+  @override
+  String get handgriff_knuell_lies => 'Welcher Satz stimmt? Tipp ihn an.';
+
+  @override
+  String get handgriff_knuell_ordne =>
+      'Alle Sätze sind da. Zieh sie in die Reihenfolge, in der man sie sagen kann.';
+
+  @override
+  String get handgriff_knuell_vorlesen => 'Vorlesen';
+
+  @override
+  String get handgriff_knuell_stockt =>
+      'Hier stockt es. Dieser Satz kommt zu früh.';
+
+  @override
+  String get handgriff_knuell_tipp_ziehen =>
+      'Zieh das Papier von der Mitte nach außen, und zwar langsam.';
+
+  @override
+  String get handgriff_knuell_tipp_glaetten =>
+      'Streich mit der Hand von der Mitte zum Rand, bis man alles lesen kann.';
+
+  @override
+  String get handgriff_knuell_tipp_lesen =>
+      'Der richtige Satz lässt nichts weg und schiebt es auf niemanden.';
+
+  @override
+  String get handgriff_knuell_tipp_ordnen =>
+      'Ein Satz liegt jetzt richtig. Lies es dir einmal laut vor.';
+
+  @override
+  String get handgriff_blitz_hilfe =>
+      'Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.';
+
+  @override
+  String get handgriff_blitz_los => 'Licht aus';
+
+  @override
+  String get handgriff_blitz_laedt => 'Der Blitz lädt noch.';
+
+  @override
+  String handgriff_blitz_frueh(String name) {
+    return 'Zu früh. $name blinzelt. Warte, bis die Tür aufgeht.';
+  }
+
+  @override
+  String get handgriff_blitz_leer => 'Nur Dunkelheit, gut belichtet.';
+
+  @override
+  String handgriff_blitz_nochmal(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other:
+          'Es fehlen noch $zahl Bilder. Alles auf Anfang, diesmal langsamer.',
+      one: 'Ein Bild fehlt noch. Alles auf Anfang, diesmal langsamer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_blitz_tipp_los => 'Erst muss es dunkel sein.';
+
+  @override
+  String get handgriff_blitz_tipp =>
+      'Achte auf den Lichtspalt. Ab jetzt zeigt dir ein Ring, wann die Tür aufgeht.';
+
+  @override
+  String get handgriff_blitz_tipp_selbst =>
+      'Bei der nächsten Tür drückt jemand für dich ab.';
+
+  @override
+  String get nebenbei_schuetteln => 'Schütteln';
+
+  @override
+  String get nebenbei_rascheln => 'Rascheln';
+
+  @override
+  String get nebenbei_riechen => 'Daran riechen';
+
+  @override
+  String get nebenbei_klopfen => 'Daran klopfen';
+
+  @override
+  String get nebenbei_hupen => 'Hupen';
+
+  @override
+  String get nebenbei_aufdrehen => 'Aufdrehen';
+
+  @override
+  String get nebenbei_planschen => 'Hineinfassen';
+
+  @override
+  String get nebenbei_springen => 'Hineinspringen';
+
+  @override
+  String get nebenbei_spuelen => 'Spülen';
+
+  @override
+  String get nebenbei_spielen => 'Spielen';
+
+  @override
+  String get nebenbei_klingeln => 'Klingeln';
+
+  @override
+  String get nebenbei_stoebern => 'Stöbern';
+
+  @override
+  String get nebenbei_naschen => 'Naschen';
+
+  @override
+  String get nebenbei_abstauben => 'Abstauben';
+
+  @override
+  String get nebenbei_lauschen => 'Lauschen';
+
+  @override
+  String get nebenbei_umlegen => 'Umlegen';
+
+  @override
+  String get nebenbei_ausprobieren => 'Ausprobieren';
+
+  @override
+  String get nebenbei_zug => 'Einen Zug machen';
+
+  @override
+  String get nebenbei_drehen => 'Daran drehen';
+
+  @override
+  String get nebenbei_sprechen => 'Hineinsprechen';
+
+  @override
+  String get nebenbei_druecken => 'Drücken';
+
+  @override
+  String get nebenbei_spiegeln => 'In den Spiegel sehen';
+
+  @override
+  String get nebenbei_anstossen => 'Anstupsen';
+
+  @override
+  String get nebenbei_aufschuetteln => 'Aufschütteln';
+
+  @override
+  String get nebenbei_schneeball => 'Schneeball werfen';
 }

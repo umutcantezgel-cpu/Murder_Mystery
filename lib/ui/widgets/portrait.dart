@@ -33,6 +33,7 @@ class Portrait extends StatelessWidget {
     this.accent = Noir.brass,
     this.dead = false,
     this.circle = false,
+    this.stimmung = PortraitStimmung.ruhig,
   });
 
   final LookDef look;
@@ -41,10 +42,11 @@ class Portrait extends StatelessWidget {
   final Color accent;
   final bool dead;
   final bool circle;
+  final PortraitStimmung stimmung;
 
   @override
   Widget build(BuildContext context) {
-    final maler = PortraitPainter(look: look, background: background, accent: accent);
+    final maler = PortraitPainter(look: look, background: background, accent: accent, stimmung: stimmung);
     Widget p = CustomPaint(
       size: Size.square(size),
       painter: Schonung.an ? _Fotomaler(maler, MediaQuery.devicePixelRatioOf(context)) : maler,
@@ -157,7 +159,7 @@ class PortraitPainter extends CustomPainter {
     final m when mund > m.offen => m.mit(offen: mund.clamp(0, 1)),
     final m => m,
   };
-  double get _zu => lid.clamp(0.0, 1.0);
+  double get _zu => math.max(lid, _m.zu).clamp(0.0, 1.0);
 
   /// Große Bilder bekommen feine Strähnen, Stoff und Schatten.
   bool _fein = false;

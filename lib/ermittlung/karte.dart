@@ -7,11 +7,14 @@ import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/iso_math.dart';
+import '../game/nebenbei.dart';
 import '../game/scene/ding_oeffnung.dart';
+import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/kleintiere.dart';
 import '../game/scene/prop_painter.dart';
 import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
+import '../game/tiere.dart';
 import '../game/welt_szene.dart';
 import '../handgriffe/bild/stift.dart' show farbeAus;
 import '../klang/geschichte.dart' show dingKlingt;
@@ -30,9 +33,10 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenKleines {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
+    _besiedle();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
     final (x, y) = alt != null ? _heraus(alt) : _daneben(_heraus(platz(stand.kapitel.start) ?? (detektivX, detektivY)));
@@ -139,12 +143,12 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   }
 
   /// Was der Text von der Person erzählt, bis man mit ihr redet.
-  Tat? _tat(String person) => _spricht == person ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
+  Tat? _tat(String person) => _spricht == person && !schlaeftFest(stand, person) ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
 
   @override
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
-    if (_runde.contains(p)) return p == _redner ? 'reden' : 'zuhoeren';
+    if (_runde.contains(p) && !schlaeftFest(stand, p)) return p == _redner ? 'reden' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
@@ -511,6 +515,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
     if (!setEquals(_fort, stand.verborgen)) {
       _welt = _baue();
+      _besiedle();
       _dinge = _alleDinge();
     }
     zeigeFall();
@@ -529,7 +534,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final e in stand.personen.entries)
-            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key || _redner == e.key ? 'me' : null),
+            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: (_spricht == e.key || _redner == e.key) && !schlaeftFest(stand, e.key) ? 'me' : null),
         ],
         gehend: const {},
       );
@@ -649,7 +654,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
     return {
       for (final e in g.einrichtung.values)
-        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
+        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id) || nebenbei(p) != null) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
       for (final t in g.tueren.values)
         if (stand.kapitel.dinge.containsKey(t.id) && !_fort.contains(t.von) && !_fort.contains(t.nach))
           for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
@@ -689,6 +694,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final d = _still ? null : _dinge[(x, y)];
     if (d == null || _bleibtOffen(d) && !_erzaehltNoch(d.id)) return null;
     final s = _dingStand(d), l = oberflaeche, p = d.moebel;
+    if (_antwortet(d) case final n?) return nebenbeiAktion(n, d.name, x, y);
     if (_nurAnzusehen(p) && stand.weiss('ding:${d.id}')) return null;
     return (
       name: d.name,
@@ -706,11 +712,28 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   void benutzeDing(int x, int y) {
     final d = _still || entsorgt ? null : _dinge[(x, y)];
     if (d == null || _bleibtOffen(d) && !_erzaehltNoch(d.id)) return;
+    if (_antwortet(d) case final n?) return tueNebenbei(n, x, y);
     final e = stand.benutze(d.id);
     if (e.zeilen.isEmpty && e.neu.isEmpty) return;
     if (!stand.verschlossen(d.id)) dingKlingt(stand.kapitel.id, d.id);
     onDing?.call(e);
   }
+
+  // --- Nebenbei ----------------------------------------------------------------
+
+  /// Was das Ding im Vorbeigehen tut. Zuerst kommt, was das Kapitel dazu erzählt, und auf Polstern liegt nichts mehr.
+  Nebenbei? _antwortet(({String id, String name, PropDef? moebel}) d) {
+    final p = d.moebel, n = p == null || _erzaehltNoch(d.id) || stand.verschlossen(d.id) ? null : nebenbei(p);
+    if (n == null) return null;
+    if (_lichter.contains(p!.type) || stand.kapitel.dinge.containsKey(d.id) && !_nurAnzusehen(p)) return null;
+    // Unter dem Deckel sind erst die Tasten; aufgeräumt wird, bevor man sich setzt.
+    if (DingOeffnung.kann(p)) return n == (_dingStand(d) == DingStand.offen ? Nebenbei.klimpern : Nebenbei.hinsetzen) ? n : null;
+    return n;
+  }
+
+  /// Auf jedem Stuhl sitzt nur einer.
+  @override
+  bool besetzt(int x, int y) => stand.personen.keys.any((p) => switch (_ortVon(p)) { null => false, final o => o.dx.floor() == x && o.dy.floor() == y });
 
   // --- Eingabe -----------------------------------------------------------------
 
@@ -720,7 +743,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     detektivX = x;
     detektivY = y;
     detektivBlick = facing;
-    stand.stelle = (x, y);
+    if (!sitztAuf(x.floor(), y.floor())) stand.stelle = (x, y);
     runde?.bewegt(x, y, facing, raumHier);
   }
 
@@ -777,8 +800,11 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   // --- Was von den Handgriffen bleibt ----------------------------------------------
 
+  void _besiedle() => besiedle(_welt, samen: fnv32(stand.kapitel.id), meiden: [for (final o in stand.personen.values) ?_personPlatz(o)]);
+
   @override
   List<Kleines> get kleines => [
+        ...super.kleines,
         for (final b in bleibendes[stand.kapitel.id] ?? const <Bleibt>[])
           if (stand.weiss(b.nach))
             if (_ortZu(b) case final o?)
@@ -842,6 +868,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   void szenenSchritt(double sekunden) {
     if (entsorgt) return;
     _gehtHerein(sekunden);
+    tiereSchritt(sekunden);
     if (runde == null) return;
     var bewegt = false;
     for (final m in runde!.anwesend) {

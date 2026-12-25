@@ -9,6 +9,7 @@ import 'geraet.dart' show maleHolz, maleSchraube;
 import 'reihe_blaetter.dart';
 import 'reihe_daumen.dart';
 import 'reihe_fotos.dart';
+import 'reihe_hof.dart';
 import 'reihe_kinder.dart';
 import 'reihe_laternen.dart';
 import 'reihe_tafel.dart';
@@ -16,8 +17,8 @@ import 'reihe_toene.dart';
 import 'stift.dart';
 
 /// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange, Daumen an
-/// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager, Ausdrucke mit Magneten an Tugbas Tafel. Geräusche
-/// sind Licht im Dunkeln, Tonspuren auf einem Schirm, Filzstift auf Servietten oder Bleistift im Dienstbuch.
+/// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager, Ausdrucke mit Magneten an Tugbas Tafel, Zettel
+/// mit dem, was durchs Fernrohr zu sehen war. Geräusche sind Licht im Dunkeln, Tonspuren auf einem Schirm, Filzstift auf Servietten oder Bleistift im Dienstbuch.
 enum Reihenart {
   fotos(Size(40, 30), Size(43.4, 33.4)),
   blaetter(Size(30, 38), Size(30, 38)),
@@ -25,6 +26,7 @@ enum Reihenart {
   daumen(Size(31.6, 33.6), Size(31.6, 33.6)),
   kinder(Size(38, 32), Size(38, 32)),
   tafel(Size(36, 34), Size(38, 42)),
+  hof(Size(34, 34), Size(37, 41)),
   dunkel(Size(34, 30), Size(34, 30)),
   spur(Size(34, 30), Size(34, 30)),
   tischtuch(Size(34, 30), Size(34, 30)),
@@ -114,6 +116,8 @@ abstract final class Reihenmaler {
         Reihenkinder.raum(c, s, r);
       case Reihenart.tafel:
         Reihentafel.raum(c, s, r);
+      case Reihenart.hof:
+        Reihenhof.raum(c, s, r);
       case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz:
         Reihentoene.raum(c, s, r, p);
     }
@@ -278,6 +282,8 @@ abstract final class Reihenmaler {
         Reihenkinder.male(c, b.motiv, i);
       case Reihenart.tafel:
         Reihentafel.male(c, b.motiv, i, look);
+      case Reihenart.hof:
+        Reihenhof.male(c, b.motiv, i);
       case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch || Reihenart.notiz:
         Reihentoene.karte(c, art, b, i, offen: offen);
     }

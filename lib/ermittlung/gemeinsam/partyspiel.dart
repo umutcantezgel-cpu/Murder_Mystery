@@ -12,8 +12,8 @@ enum Partyspiel {
   augenzeuge(RundenKapitel.augenzeuge, Icons.train_rounded, 'an-den-zug', Routes.augenzeuge, Routes.zeugenrunde),
   geruecht(RundenKapitel.geruecht, Icons.campaign_rounded, 'in-die-kueche', Routes.geruecht, Routes.geruechtrunde),
   kabinett(RundenKapitel.kabinett, Icons.timer_rounded, 'an-den-schrank', Routes.kabinett, Routes.wettrunde),
-  unruh(RundenKapitel.unruh, Icons.key_rounded, 'ins-haus', Routes.unruh, Routes.unruhRunde),
-  fuchsjagd(RundenKapitel.fuchsjagd, Icons.cell_tower_rounded, 'ins-revier', Routes.fuchsjagd, Routes.jagdrunde);
+  fuchsjagd(RundenKapitel.fuchsjagd, Icons.cell_tower_rounded, 'ins-revier', Routes.fuchsjagd, Routes.jagdrunde),
+  unruh(RundenKapitel.unruh, Icons.key_rounded, 'ins-haus', Routes.unruh, Routes.unruhRunde);
 
   const Partyspiel(this.id, this.zeichen, this.knopf, this.woher, this.weg);
 

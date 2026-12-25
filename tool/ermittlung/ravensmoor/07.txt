@@ -433,34 +433,87 @@ Mit dem Lineal geschrieben, wie immer.
 = Eleven o'clock: give Tilly the keys. The small one sticks.
 - Zwölf Uhr: Der Kahn. Einen Mantel bereithalten.
 = Twelve o'clock: the boat. Have one coat ready.
-@raetsel r_tagesplan art=reihe
+@raetsel r_tagesplan art=handgriff
 # Der wahre Mittwoch
 = The true Wednesday
-Was tat Pell wirklich, und wann? Bring die Zeilen in die richtige Reihenfolge.
-= What did Pell really do, and when? Put the lines in the right order.
-+teile
-Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.
-= Tea to the study. One lump of sugar, no milk.
-Zwölf Löffel bereitlegen. Nicht polieren.
-= Lay out twelve spoons. Do not polish them.
-Mit dem Schlüsselring durch die Halle. Leise.
-= Through the hall with the key ring. Quietly.
-Zum Donner bei Seiner Lordschaft.
-= With His Lordship at the thunder.
-Alle Lampen anzünden. Eine nicht.
-= Light all the lamps. Except one.
-Silber zu Silber legen.
-= Put silver with silver.
-Ihn vor das Feuer betten. Das Kissen aufschütteln.
-= Lay him down by the fire. Plump up the cushion.
-Anklopfen. Zweimal.
-= Knock. Twice.
+Geh Pells Abend nach, so wie er wirklich war.
+= Walk through Pell's evening the way it really was.
 ? Den Tee brachte er um zehn. Geklopft hat er um zwanzig vor zwölf.
 = He brought the tea at ten. He knocked at twenty to twelve.
 ? Erst die Löffel, dann die Halle, dann der Donner. Danach die Lampen, das Silber, das Kissen.
 = First the spoons, then the hall, then the thunder. After that the lamps, the silver, the cushion.
 ! Acht Zeilen. Bei der vierten ist deine Schrift schlechter als bei den anderen.
 = Eight lines. Your handwriting in the fourth is worse than in the others.
+$ handgriff: "dienst"
++kopf
+Mittwoch
+= Wednesday
++anfang
+Nimm die Zeile, die zur Uhr passt. Dann tu, was seine Hände getan haben.
+= Take the line that fits the watch. Then do what his hands did.
++klirrt
+Das hat man oben gehört. Halt den Ring fest und geh langsamer.
+= They heard that upstairs. Hold the ring tight and go more slowly.
++zeile tee um=10.00
+# Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.
+= Tea to the study. One lump of sugar, no milk.
+Um zehn war noch alles an seinem Platz.
+= At ten, everything was still in its place.
+? Keine Milch. Seit dreißig Jahren nicht.
+= No milk. Not in thirty years.
++zeile loeffel um=10.30
+# Zwölf Löffel bereitlegen. Nicht polieren.
+= Lay out twelve spoons. Do not polish them.
+Zwölf Löffel. Es sollte aussehen, als käme er gleich wieder.
+= Twelve spoons. It was meant to look as if he would be right back.
+! Erst der Tee. Den brachte er pünktlich.
+= Tea first. He brought that on time.
+? Die Dose blieb zu. Nicht ein Löffel war poliert.
+= The tin stayed shut. Not one spoon was polished.
++zeile schluessel um=11.05
+# Mit dem Schlüsselring durch die Halle. Leise.
+= Through the hall with the key ring. Quietly.
+Ein ganzer Ring voll Schlüssel, und fast kein Laut. Unter der Tür war noch Licht.
+= A whole ring of keys, and hardly a sound. There was still light under the door.
+! Lady Constance hörte den Ring kurz nach elf. So spät ist es noch nicht.
+= Lady Constance heard the key ring just after eleven. It isn't that late yet.
++zeile donner um=11.10
+# Zum Donner bei Seiner Lordschaft.
+= With His Lordship at the thunder.
+Hier hört deine Schrift auf, gerade zu sein.
+= This is where your handwriting stops being straight.
+! Noch ist der Himmel still.
+= The sky is still quiet.
++zeile lampen um=11.20
+# Alle Lampen anzünden. Eine nicht.
+= Light all the lamps. Except one.
+Vier Lampen. Bei der fünften ging er vorbei, ohne hinzusehen.
+= Four lamps. He walked past the fifth without looking.
+! Noch brennen sie alle.
+= They are all still burning.
+? Diese nicht. Hinter der Tür sollte es dunkel bleiben.
+= Not this one. Behind that door it was to stay dark.
++zeile silber um=11.25
+# Silber zu Silber legen.
+= Put silver with silver.
+Dreizehn Messer, wo zwölf hingehören. Man muss zählen, um es zu sehen.
+= Thirteen knives where twelve belong. You have to count to see it.
+! Silas sah das kleine Licht erst, als in der Halle wieder Lampen brannten.
+= Silas only saw the small light once the lamps in the hall were burning again.
++zeile kissen um=11.35
+# Ihn vor das Feuer betten. Das Kissen aufschütteln.
+= Lay him down by the fire. Plump up the cushion.
+Du siehst ins Feuer und nicht daneben. Er hat es wohl genauso gemacht.
+= You look into the fire and not beside it. He probably did the same.
+! Zurückgegangen ist er erst, als das Silber lag.
+= He only went back once the silver was put away.
++zeile klopfen um=11.40
+# Anklopfen. Zweimal.
+= Knock. Twice.
+Zweimal. Gewartet hat er trotzdem.
+= Twice. He waited all the same.
+! Geklopft hat er ganz zum Schluss.
+= He knocked at the very end.
 @fakt rm_wahrer_plan schrift bleibt
 # Pells wahrer Mittwoch
 = Pell's true Wednesday

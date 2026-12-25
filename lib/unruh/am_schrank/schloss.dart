@@ -183,27 +183,51 @@ String hebeltext(L l, Hebelfach f, Seite ich) {
   return '';
 }
 
-/// Ein Hebel mit rotem Knauf in seinem Schlitz.
-class Hebelgriff extends StatelessWidget {
+/// Ein Hebel mit rotem Knauf in seinem Schlitz. Er geht mit einem Tipp oder mit einem Zug nach unten.
+class Hebelgriff extends StatefulWidget {
   const Hebelgriff({super.key, required this.name, required this.unten, required this.onTap});
   final String name;
   final bool unten;
   final VoidCallback? onTap;
 
   @override
+  State<Hebelgriff> createState() => _HebelgriffState();
+}
+
+class _HebelgriffState extends State<Hebelgriff> {
+  static const _genug = 60.0;
+  double _weg = 0;
+
+  void _zieh(double dy) {
+    if (widget.onTap == null || widget.unten) return;
+    final vorher = _weg;
+    setState(() => _weg = (_weg + dy).clamp(0, _genug));
+    if (vorher < _genug && _weg >= _genug) widget.onTap!();
+  }
+
+  void _los() {
+    if (mounted) setState(() => _weg = 0);
+  }
+
+  @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    enabled: onTap != null,
-    label: name,
+    enabled: widget.onTap != null,
+    label: widget.name,
     excludeSemantics: true,
-    onTap: onTap,
-    child: MTipp(
-      onTap: onTap,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: unten ? 1 : 0),
-        duration: Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 160),
-        curve: Curves.easeIn,
-        builder: (context, t, _) => CustomPaint(size: Size.infinite, painter: _Griff(t)),
+    onTap: widget.onTap,
+    child: GestureDetector(
+      onVerticalDragUpdate: (d) => _zieh(d.delta.dy),
+      onVerticalDragEnd: (_) => _los(),
+      onVerticalDragCancel: _los,
+      child: MTipp(
+        onTap: widget.onTap,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: widget.unten ? 1 : _weg / _genug),
+          duration: Duration(milliseconds: _weg > 0 || MediaQuery.disableAnimationsOf(context) ? 0 : 160),
+          curve: Curves.easeIn,
+          builder: (context, t, _) => CustomPaint(size: Size.infinite, painter: _Griff(t)),
+        ),
       ),
     ),
   );

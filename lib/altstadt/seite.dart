@@ -158,6 +158,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _steht?.cancel();
     _zettelZeit?.cancel();
     _neuZeit?.cancel();
     _fokus.dispose();
@@ -175,6 +176,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void auf(Auflagenart a) {
     if (!mounted) return;
     setState(() => auflage = a);
+    _steht?.cancel();
+    _steht = Timer(const Duration(milliseconds: 500), () => _steht = null);
     if (a != Auflagenart.keine) _karte?.hebeKamera(false);
     _karte?.halte(a != Auflagenart.keine);
     if (a == Auflagenart.keine) {
@@ -330,7 +333,18 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     }
   }
 
+  static final _laufen = {LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyS, LogicalKeyboardKey.keyD};
+
+  /// Läuft, solange die Auflage eben erst aufgegangen ist: Wer beim Laufen etwas anklickt und noch die Richtung wechselt,
+  /// soll sie auch sehen.
+  Timer? _steht;
+
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
+    // Von einem Schild oder einem Blumenkübel geht man einfach weiter, dafür braucht es keinen Knopf.
+    if (auflage == Auflagenart.ansehen && e is KeyDownEvent && _laufen.contains(e.logicalKey) && _steht == null) {
+      auf(Auflagenart.keine);
+      return KeyEventResult.handled;
+    }
     if (!_frei || e is KeyUpEvent) return KeyEventResult.ignored;
     if (_karte!.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
@@ -702,7 +716,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       ),
       const SizedBox(height: MMass.s16),
       if (!fertig || g.antworten.isEmpty)
-        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiterReden)
+        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiterReden)
       else
         for (final (i, a) in g.antworten.indexed)
           Padding(
@@ -739,7 +753,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           onPressed: leben!.stand.zeit == 2 ? schlafe : bleibSitzen,
         ),
       ] else
-        MKnopf(text: l.beschattung_weiter, breit: true, onPressed: () => auf(Auflagenart.keine)),
+        MKnopf(text: l.beschattung_weiter, breit: true, taste: 'E', onPressed: () => auf(Auflagenart.keine)),
     ]);
   }
 

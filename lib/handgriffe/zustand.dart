@@ -128,12 +128,13 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
     lebe();
   }
 
-  void melde(String? t) {
+  /// [wer]: Das sagt jemand, der eine Stimme hat.
+  void melde(String? t, {String? wer}) {
     _meldungAus?.cancel();
     setState(() => meldung = t);
     if (t == null) return;
     // Wird sie vorgelesen, bleibt sie so lange stehen.
-    final ms = math.max(5000, (Vorleser.lies(context, t)?.inMilliseconds ?? 0) + 900);
+    final ms = math.max(5000, (Vorleser.lies(context, t, wer: wer)?.inMilliseconds ?? 0) + 900);
     _meldungAus = Timer(Duration(milliseconds: ms), () => mounted ? setState(() => meldung = null) : null);
   }
 

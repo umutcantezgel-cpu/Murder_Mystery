@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import 'scene/regungen.dart';
 import 'schleichen.dart';
 
 /// Optionale Erweiterung einer `GameSession` für Szenen ohne Mordakte-Engine
@@ -374,6 +375,37 @@ class Kleines {
 /// Optional: Tiere und kleine Dinge auf der Karte.
 abstract interface class SzenenKleines {
   List<Kleines> get kleines;
+}
+
+/// Etwas wurde angefasst, und die Welt antwortet: Blätter fallen, Noten steigen auf.
+/// [nr] zählt hoch, jede wird einmal gezeigt. Mit [ruck] wackelt das Ding dabei.
+typedef Regung = ({int nr, Regungsart art, int x, int y, bool ruck, Zugriff zugriff, Aufsehen? aufsehen});
+
+/// Was der Detektiv dabei mit den Händen macht, oder mit den Füßen.
+enum Zugriff { greifen, ruetteln, musizieren, springen }
+
+/// Was jemand tut, der in der Nähe steht, wenn sich etwas regt.
+enum Aufsehen {
+  hinsehen(null, 2.4),
+  zuhoeren('zuhoeren', 2.4),
+  jubeln('hurra', 4);
+
+  const Aufsehen(this.tut, this.dauer);
+
+  /// Name einer Tätigkeit.
+  final String? tut;
+
+  /// Sekunden, bis alles wieder ist wie vorher.
+  final double dauer;
+
+  /// So weit ist es zu hören, in Kacheln.
+  static const weite = 6.5;
+}
+
+/// Optional: kleine Antworten der Welt auf eine Berührung.
+abstract interface class SzenenRegungen {
+  /// Die letzten paar, die älteste zuerst.
+  List<Regung> get regungen;
 }
 
 /// Auf einer Stadtkarte: Wer auch hinter Häusern zu sehen sein soll, außer dem

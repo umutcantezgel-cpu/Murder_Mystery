@@ -1324,7 +1324,7 @@
   "detektei_ton_abenteuer": "Abenteuer",
   "detektei_reihe_geschichte": "Die Geschichte",
   "detektei_reihe_zwischendurch": "Für zwischendurch",
-  "detektei_reihe_abende": "Krimiabende, allein oder zusammen",
+  "detektei_reihe_abende": "Krimiabende",
   "detektei_sammlung": "Sammlung",
   "detektei_sammlung_hinweis": "Die Karten der Figuren",
   "detektei_profil": "Profil",
@@ -16444,5 +16444,361 @@
   "geruecht_ruf_hilfe": "Ich kann nicht zeichnen!",
   "geruecht_ruf_nein": "O nein!",
   "geruecht_ruf_klar": "Das ist doch klar!",
-  "geruecht_ruf_pferd": "Soll das ein Pferd sein?"
+  "geruecht_ruf_pferd": "Soll das ein Pferd sein?",
+  "ziel_zum_ziel": "Zum Ziel",
+  "@ziel_zum_ziel": {
+    "description": "Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten"
+  },
+  "detektei_reihe_party": "Partyspiele",
+  "ermittlung_weitergehen": "Weitergehen",
+  "@ermittlung_weitergehen": {
+    "description": "Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt"
+  },
+  "handgriff_dunkelgang_gehen": "Links, rechts. Tippe immer auf den Fuß, der dran ist.",
+  "@handgriff_dunkelgang_gehen": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_klappe": "Schieb die Klappe nach oben.",
+  "@handgriff_dunkelgang_klappe": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_still": "Bleib ganz still stehen.",
+  "@handgriff_dunkelgang_still": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_fangen": "Fang dich mit dem rechten Fuß.",
+  "@handgriff_dunkelgang_fangen": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_drehen": "Dreh dich, bis du etwas siehst.",
+  "@handgriff_dunkelgang_drehen": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_weiter": "Geh auf das Licht zu.",
+  "@handgriff_dunkelgang_weiter": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_los": "Zieh dich los.",
+  "@handgriff_dunkelgang_los": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_greifen": "Such mit der Hand nach einem Halt.",
+  "@handgriff_dunkelgang_greifen": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_bund": "Zieh den Bund vom Haken.",
+  "@handgriff_dunkelgang_bund": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_lauf": "Lauf.",
+  "@handgriff_dunkelgang_lauf": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_brot": "Versteck die Schlüssel.",
+  "@handgriff_dunkelgang_brot": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_hand": "Halt die Hand fest.",
+  "@handgriff_dunkelgang_hand": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_dunkelgang_tipp": "Hier kannst du nichts falsch machen. Geh einfach mit.",
+  "@handgriff_dunkelgang_tipp": {
+    "description": "Handgriff Dunkelgang (jemandes Weg durch einen dunklen Keller Schritt für Schritt nachgehen)"
+  },
+  "handgriff_diktat_auftrag": "Such den nächsten Satz aus und diktiere ihn.",
+  "@handgriff_diktat_auftrag": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_hilfe": "Such den nächsten Satz aus. Tippe für jedes Stück, sobald der Stift ruht.",
+  "@handgriff_diktat_hilfe": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_sag": "Tippe und sprich weiter, sobald der Stift ruht.",
+  "@handgriff_diktat_sag": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_pruefe": "Ein Wort stimmt nicht. Tippe es auf dem Blatt an.",
+  "@handgriff_diktat_pruefe": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_frueh": "Da fehlt vorher noch etwas.",
+  "@handgriff_diktat_frueh": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_schnell": "Langsam. Ich schreibe noch.",
+  "@handgriff_diktat_schnell": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_halb": "Punkt? Oder kommt da noch etwas?",
+  "@handgriff_diktat_halb": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_stimmt": "Das steht richtig da.",
+  "@handgriff_diktat_stimmt": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_offen": "Da stimmt noch ein Wort nicht.",
+  "@handgriff_diktat_offen": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_tipp_satz": "Dieser Satz kommt als Nächstes.",
+  "@handgriff_diktat_tipp_satz": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_tipp_wort": "Dieses Wort hat niemand gesagt.",
+  "@handgriff_diktat_tipp_wort": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_diktat_tipp_selbst": "Du sprichst, und der Stift kommt mit.",
+  "@handgriff_diktat_tipp_selbst": {
+    "description": "Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)"
+  },
+  "handgriff_dienst_auftrag": "Sieh auf die Uhr. Welche Zeile gehört hierher?",
+  "@handgriff_dienst_auftrag": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_hilfe": "Such die Zeile, die zur Uhrzeit passt, und tu, was darin steht.",
+  "@handgriff_dienst_hilfe": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_frueh": "Um diese Zeit war etwas anderes dran.",
+  "@handgriff_dienst_frueh": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_nie": "Das bleibt liegen.",
+  "@handgriff_dienst_nie": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_klirrt": "Es hat geklirrt. Warte einen Moment, dann geh langsamer.",
+  "@handgriff_dienst_klirrt": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_tragen": "Nimm es in die Hand und bring es hinüber.",
+  "@handgriff_dienst_tragen": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_leise": "Langsam, damit nichts klirrt.",
+  "@handgriff_dienst_leise": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_reiben": "Reib, bis es glänzt.",
+  "@handgriff_dienst_reiben": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_schuetteln": "Tippe, bis es wieder rund ist.",
+  "@handgriff_dienst_schuetteln": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_klopfen": "Tippe an die Tür.",
+  "@handgriff_dienst_klopfen": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_giessen": "Halte gedrückt und gieß ein.",
+  "@handgriff_dienst_giessen": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_warten": "Halte gedrückt und bleib still.",
+  "@handgriff_dienst_warten": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_lampen": "Führ die Kerze zu den Lampen.",
+  "@handgriff_dienst_lampen": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_tipp_zeile": "Diese Zeile ist jetzt dran.",
+  "@handgriff_dienst_tipp_zeile": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_dienst_tipp_tun": "Die Hände wissen, was sie tun.",
+  "@handgriff_dienst_tipp_tun": {
+    "description": "Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)"
+  },
+  "handgriff_souffleur_auftrag": "Flüstere den Satz, der zu dem passt, was gespielt wird.",
+  "@handgriff_souffleur_auftrag": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_souffleur_hilfe": "Nimm eine Karte und zieh dein Flüstern bis zum Ohr auf der Bühne.",
+  "@handgriff_souffleur_hilfe": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_souffleur_falsch": "Dieser Satz kommt an einer anderen Stelle.",
+  "@handgriff_souffleur_falsch": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_souffleur_psst": "Pst. Hier fehlt kein Satz.",
+  "@handgriff_souffleur_psst": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_souffleur_tipp_karte": "Diese Karte passt. Halte sie fest und zieh das Flüstern bis zum Ohr.",
+  "@handgriff_souffleur_tipp_karte": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_souffleur_tipp_selbst": "Hör zu, so klingt es.",
+  "@handgriff_souffleur_tipp_selbst": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_souffleur_tipp_pause": "Gerade fehlt nichts. Bleib einfach still.",
+  "@handgriff_souffleur_tipp_pause": {
+    "description": "Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)"
+  },
+  "handgriff_comic_hilfe": "Sieh dir die losen Bilder an. Welches kommt zuerst?",
+  "@handgriff_comic_hilfe": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_kleben": "Einkleben",
+  "@handgriff_comic_kleben": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_frueh": "Das kommt noch nicht. Davor ist etwas anderes passiert.",
+  "@handgriff_comic_frueh": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_fuehren": "Fahr mit der Hand dem Punkt nach.",
+  "@handgriff_comic_fuehren": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_leise": "Zieh ganz langsam, sonst quietscht es.",
+  "@handgriff_comic_leise": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_tippen": "Tippe, bis das Bild fertig ist.",
+  "@handgriff_comic_tippen": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_reiben": "Reib hin und her.",
+  "@handgriff_comic_reiben": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_halten": "Drück auf das Bild und halte fest.",
+  "@handgriff_comic_halten": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_quietscht": "Es quietscht. Noch langsamer.",
+  "@handgriff_comic_quietscht": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_tipp_wahl": "Dieses Bild ist als Nächstes dran.",
+  "@handgriff_comic_tipp_wahl": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_comic_tipp_spiel": "Lehn dich zurück. Dieses Bild spielt sich selbst.",
+  "@handgriff_comic_tipp_spiel": {
+    "description": "Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)"
+  },
+  "handgriff_knuell_hilfe": "Nimm eins der Knäuel und zieh es langsam auseinander.",
+  "@handgriff_knuell_hilfe": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_riss": "Ratsch. Zum Glück gibt es Klebeband. Zieh langsamer.",
+  "@handgriff_knuell_riss": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_gegen": "So schiebst du die Falten nur zusammen. Streich von der Mitte zum Rand.",
+  "@handgriff_knuell_gegen": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_lies": "Welcher Satz stimmt? Tipp ihn an.",
+  "@handgriff_knuell_lies": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_ordne": "Alle Sätze sind da. Zieh sie in die Reihenfolge, in der man sie sagen kann.",
+  "@handgriff_knuell_ordne": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_vorlesen": "Vorlesen",
+  "@handgriff_knuell_vorlesen": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_stockt": "Hier stockt es. Dieser Satz kommt zu früh.",
+  "@handgriff_knuell_stockt": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_tipp_ziehen": "Zieh das Papier von der Mitte nach außen, und zwar langsam.",
+  "@handgriff_knuell_tipp_ziehen": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_tipp_glaetten": "Streich mit der Hand von der Mitte zum Rand, bis man alles lesen kann.",
+  "@handgriff_knuell_tipp_glaetten": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_tipp_lesen": "Der richtige Satz lässt nichts weg und schiebt es auf niemanden.",
+  "@handgriff_knuell_tipp_lesen": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_knuell_tipp_ordnen": "Ein Satz liegt jetzt richtig. Lies es dir einmal laut vor.",
+  "@handgriff_knuell_tipp_ordnen": {
+    "description": "Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)"
+  },
+  "handgriff_blitz_hilfe": "Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.",
+  "@handgriff_blitz_hilfe": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "handgriff_blitz_los": "Licht aus",
+  "@handgriff_blitz_los": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "handgriff_blitz_laedt": "Der Blitz lädt noch.",
+  "@handgriff_blitz_laedt": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "handgriff_blitz_frueh": "Zu früh. {name} blinzelt. Warte, bis die Tür aufgeht.",
+  "@handgriff_blitz_frueh": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_blitz_leer": "Nur Dunkelheit, gut belichtet.",
+  "@handgriff_blitz_leer": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "handgriff_blitz_nochmal": "{zahl, plural, =1{Ein Bild fehlt noch. Alles auf Anfang, diesmal langsamer.} other{Es fehlen noch {zahl} Bilder. Alles auf Anfang, diesmal langsamer.}}",
+  "@handgriff_blitz_nochmal": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_blitz_tipp_los": "Erst muss es dunkel sein.",
+  "@handgriff_blitz_tipp_los": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "handgriff_blitz_tipp": "Achte auf den Lichtspalt. Ab jetzt zeigt dir ein Ring, wann die Tür aufgeht.",
+  "@handgriff_blitz_tipp": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "handgriff_blitz_tipp_selbst": "Bei der nächsten Tür drückt jemand für dich ab.",
+  "@handgriff_blitz_tipp_selbst": {
+    "description": "Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)"
+  },
+  "nebenbei_schuetteln": "Schütteln",
+  "nebenbei_rascheln": "Rascheln",
+  "nebenbei_riechen": "Daran riechen",
+  "nebenbei_klopfen": "Daran klopfen",
+  "nebenbei_hupen": "Hupen",
+  "nebenbei_aufdrehen": "Aufdrehen",
+  "nebenbei_planschen": "Hineinfassen",
+  "nebenbei_springen": "Hineinspringen",
+  "nebenbei_spuelen": "Spülen",
+  "nebenbei_spielen": "Spielen",
+  "nebenbei_klingeln": "Klingeln",
+  "nebenbei_stoebern": "Stöbern",
+  "nebenbei_naschen": "Naschen",
+  "nebenbei_abstauben": "Abstauben",
+  "nebenbei_lauschen": "Lauschen",
+  "nebenbei_umlegen": "Umlegen",
+  "nebenbei_ausprobieren": "Ausprobieren",
+  "nebenbei_zug": "Einen Zug machen",
+  "nebenbei_drehen": "Daran drehen",
+  "nebenbei_sprechen": "Hineinsprechen",
+  "nebenbei_druecken": "Drücken",
+  "nebenbei_spiegeln": "In den Spiegel sehen",
+  "nebenbei_anstossen": "Anstupsen",
+  "nebenbei_aufschuetteln": "Aufschütteln",
+  "nebenbei_schneeball": "Schneeball werfen"
 }

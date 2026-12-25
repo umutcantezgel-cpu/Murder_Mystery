@@ -90,7 +90,7 @@ class RundenKapitel {
   factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// So viele passen hinein. In der Fuchsjagd flieht einer, bis zu vier sitzen in den Peilwagen.
-  static int plaetze(String? id) => const {bunterabend, alibi, augenzeuge, kabinett, unruh}.contains(id) ? 8 : (id == fuchsjagd ? 5 : 4);
+  static int plaetze(String? id) => switch (id) { bunterabend || alibi || augenzeuge || kabinett || unruh => 8, fuchsjagd => 5, _ => 4 };
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);

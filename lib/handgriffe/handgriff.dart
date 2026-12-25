@@ -194,6 +194,27 @@ enum HandgriffArt {
   /// Leute in eine Reihe stellen, jeden nach seinem Wunsch, und dann gemeinsam ein Kabel anpacken oder im Dunkeln einander die Hand geben.
   kette,
 
+  /// Im Dunkeln mit einem Blitz festhalten, wer durch eine Tür geht (`BlitzSpiel`).
+  blitz,
+
+  /// Jemandes Weg im Dunkeln noch einmal gehen, mit den eigenen Füßen und Händen (`DunkelgangSpiel`).
+  dunkelgang,
+
+  /// Jemandem diktieren, der langsam schreibt und manches falsch hört (`DiktatSpiel`).
+  diktat,
+
+  /// Den Abend eines Butlers mit seinen weißen Handschuhen noch einmal gehen, Zeile für Zeile (`DienstSpiel`).
+  dienst,
+
+  /// Jemandem auf der Bühne den richtigen Satz ins Ohr flüstern, und an einer Stelle schweigen.
+  souffleur,
+
+  /// Eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild selbst nachspielen (`ComicSpiel`).
+  comic,
+
+  /// Zerknüllte Briefanfänge aufziehen, glatt streichen und den Satz darin finden, der stimmt (`KnuellSpiel`).
+  knuell,
+
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,
 

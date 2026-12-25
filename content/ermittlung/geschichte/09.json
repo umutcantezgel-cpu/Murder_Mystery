@@ -2804,11 +2804,9 @@
   },
   {
    "id": "r_protokoll9",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Ein Tag auf der Tannenhöhe",
-   "text": [
-    "„Uhrzeiten sind für Leute ohne Logik“, sagt Frau Nothnagel. „Lesen Sie, wer wem im Weg steht.“"
-   ],
+   "text": [],
    "hilfen": [
     "Zuerst steht nur der Kombi da. Zuletzt sind alle Stühle drinnen.",
     "Der Lieferwagen parkt in Spuren. Also war der Kombi da schon fort."
@@ -2819,14 +2817,45 @@
    "gibt": [
     "a9_fernrohr"
    ],
-   "teile": [
-    "Der Hof ist leer bis auf einen grauen Kombi.",
-    "Der Kombi fährt hinunter. Im Schnee bleiben zwei Spuren.",
-    "Ein goldener Lieferwagen hält genau in den zwei Spuren. Er bringt Stühle.",
-    "Der Kombi kommt zurück und muss warten. Der Hof ist voller Stühle.",
-    "Der Lieferwagen fährt ab. Hinter ihm geht die Schranke zu.",
-    "Im großen Fenster wird es hell. Jemand setzt sich auf jeden Stuhl, der Reihe nach."
-   ]
+   "szene": {
+    "titel": "Ein Tag auf der Tannenhöhe",
+    "auftrag": "Bring die Zettel in die richtige Reihenfolge.",
+    "handgriff": "bilderreihe",
+    "bild": "hof",
+    "anfang": "„Uhrzeiten sind für Leute ohne Logik“, sagt Frau Nothnagel. „Lesen Sie, wer wem im Weg steht.“",
+    "bilder": [
+     {
+      "id": "kombi",
+      "text": "Der Hof ist leer bis auf einen grauen Kombi."
+     },
+     {
+      "id": "spuren",
+      "text": "Der Kombi fährt hinunter. Im Schnee bleiben zwei Spuren."
+     },
+     {
+      "id": "gold",
+      "text": "Ein goldener Lieferwagen hält genau in den zwei Spuren. Er bringt Stühle."
+     },
+     {
+      "id": "stuehle",
+      "text": "Der Kombi kommt zurück und muss warten. Der Hof ist voller Stühle."
+     },
+     {
+      "id": "schranke",
+      "text": "Der Lieferwagen fährt ab. Hinter ihm geht die Schranke zu."
+     },
+     {
+      "id": "probe",
+      "text": "Im großen Fenster wird es hell. Jemand setzt sich auf jeden Stuhl, der Reihe nach."
+     }
+    ],
+    "falsch": [
+     "„Schnee vergisst nichts“, sagt Frau Nothnagel. „Eine Spur kommt dazu. Sie geht nicht wieder weg.“",
+     "„Sehen Sie auf die Schranke“, sagt sie. „Durch eine geschlossene Schranke ist hier noch keiner gefahren. Nicht einmal mit Stühlen.“",
+     "Sie nimmt dir das Fernrohr aus der Hand, obwohl du es gar nicht hältst. „Noch einmal. Mit weniger Gefühl.“"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_wenk9",

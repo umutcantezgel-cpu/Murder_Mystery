@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../stil/widgets/m_rahmen.dart' show MNebensache;
 import '../haptics.dart';
 
 enum NoirButtonStyle { primary, secondary, danger, ghost }
@@ -275,9 +276,11 @@ class NoirTopBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(8, 8, 12, 4),
       child: Row(
         children: [
-          IconButton(
-            onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Noir.cream),
+          MNebensache(
+            child: IconButton(
+              onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Noir.cream),
+            ),
           ),
           const SizedBox(width: 2),
           Expanded(

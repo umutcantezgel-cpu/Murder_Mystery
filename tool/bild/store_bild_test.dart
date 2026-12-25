@@ -40,7 +40,13 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/party/skript.dart';
+import 'package:mordakte/peilwagen/fahrt.dart' show Fahrt;
+import 'package:mordakte/peilwagen/karte.dart' show Karte;
+import 'package:mordakte/peilwagen/lose.dart' show Loesung;
+import 'package:mordakte/peilwagen/nacht.dart' show Peilbuch;
+import 'package:mordakte/peilwagen/nacht_seite.dart' show NachtSeite;
 import 'package:mordakte/puppenhaus/haeuser.dart';
 import 'package:mordakte/puppenhaus/nacht.dart' hide Satz;
 import 'package:mordakte/puppenhaus/tage.dart';
@@ -347,6 +353,46 @@ void main() {
         if (r.bereit && r.akt == Akt.vor) r.aufSendung();
         hand.schritt();
       }
+    });
+    // Das Rätselkabinett nach vielen Abenden: Manche Knäufe glänzen schon.
+    motiv('kabinett', (w) async {
+      Nachtkalender.uhr = () => DateTime(2027, 1, 14, 8);
+      addTearDown(() => Nachtkalender.uhr = DateTime.now);
+      await w.seite(Routes.kabinett, vorher: (meta) async {
+        final alle = (jsonDecode(File('content/ermittlung/raetsel.json').readAsStringSync()) as Map).cast<String, List<dynamic>>();
+        final stand = meta.kabinett;
+        var i = 0;
+        for (final MapEntry(key: kapitel, value: liste) in alle.entries) {
+          meta.schliesseErmittlung(kapitel, sterne: 3, minuten: 60);
+          for (final r in liste) {
+            if (i++ % 5 < 3) stand.merkeStempel('$kapitel.${(r as List).first}', 1 + i % 3);
+          }
+        }
+      });
+      await w.laufe(const Duration(milliseconds: 1500));
+    });
+    // Die erste Nacht im Peilwagen: Ein Strich ist gezogen, an der nächsten Ecke fehlt noch der zweite.
+    motiv('peilwagen', (w) async {
+      final buch = (await w.t.runAsync(Peilbuch.laden))!, n = buch.naechte.first;
+      await w.zeige(AkteThema(akte: 'peilwagen', child: NachtSeite(buch: buch, nacht: n, stimme: Kapitelstimme.stumm('peilwagen'), kennung: 'bild', onWeiter: () {}, onZu: () {})));
+      Future<void> druecke(String k) async {
+        await w.t.tap(find.byKey(ValueKey(k)), warnIfMissed: false);
+        await w.laufe(const Duration(milliseconds: 300));
+      }
+
+      await druecke('peil-skip');
+      Fahrt f() => w.t.widget<Karte>(find.byType(Karte)).fahrt;
+      final (a, b) = Loesung.alle(buch.stadt, n, n.gesucht.first).first.ecken;
+      f()
+        ..fahre(a)
+        ..stelle(f().richtungVon(n.gesucht.first));
+      await w.laufe(const Duration(milliseconds: 1500));
+      await druecke('peil-strich');
+      await w.laufe(const Duration(seconds: 3));
+      f()
+        ..fahre(b)
+        ..stelle(f().richtungVon(n.gesucht.first) + 14);
+      await w.laufe(const Duration(seconds: 6));
     });
     // Die Zeitung von morgens, noch ungelesen.
     Future<void> zeitung(Werkbank w) async {
