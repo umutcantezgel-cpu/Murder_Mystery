@@ -90,6 +90,7 @@ FAECHER = {
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
     'dunkelgang': (['Im Dunkeln', 'In the dark'], ['Links, rechts, und dann geht das Licht aus.', 'Left, right, and then the lights go out.'], 'handabdruck', '2F3450'),
+    'augen': (['Augen zu', 'Eyes shut'], ['Hinter den Lidern ist noch alles, wie es war.', 'Behind your eyelids everything is still as it was.'], 'brille', '3E5546'),
     'doppellupe': (['Der Buchstabenvergleich', 'The letter match'], ['Zwei halbe Buchstaben unter einem Glas, bis sie einer sind.', 'Two half letters under one glass, until they are one.'], 'schreibmaschine', '5C4A38'),
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
@@ -808,6 +809,17 @@ AUFGABEN['doppellupe'] = dict(
     ],
     gleich=[['Links wie rechts derselbe Fehler. Das ist kein Zufall.', 'The same fault on both sides. That is no accident.'], ['Der benimmt sich auf beiden Zetteln gleich daneben.', 'It misbehaves in exactly the same way on both notes.'], ['Diese beiden kennen sich von klein auf.', 'These two have known each other since they were small.']],
     anders=[['Nur einer von beiden tanzt aus der Reihe. Das war eine andere Maschine.', 'Only one of the two steps out of line. That was another typewriter.'], ['Ähnlich, aber nicht verwandt.', 'Similar, but not related.'], ['Der eine so, der andere so. Hier waren zwei am Werk.', 'One this way, one that way. Two of them were at work here.']],
+)
+
+# --- Ein Tablett mit lauter Dingen: mit geschlossenen Augen sieht man, wie es vorher dalag ---
+AUFGABEN['augen'] = dict(
+    titel=[['Das Tablett', 'The tray'], ['Eben war es noch da', 'It was here a moment ago'], ['Kurz weggesehen', 'Looked away for a second']],
+    auftrag=['Halte gedrückt, dann sind die Augen zu. Was ist anders?', 'Press and hold to close your eyes. What’s different now?'],
+    hilfen=[['Geh Reihe für Reihe durch. Augen zu, Augen auf, nächste Reihe.', 'Go row by row. Eyes shut, eyes open, next row.'], ['Schau auf die leeren Stellen. Waren sie vorhin auch leer?', 'Look at the empty spots. Were they empty before?']],
+    ende=[['Fridolin hat das Tablett nur kurz abgestaubt, sagt er.', 'Fridolin only dusted the tray, he says.'], ['Alwine führt eine Liste. Sie stimmt nie.', 'Alwine keeps a list. It is never right.'], ['Hugo hat die ganze Zeit danebengesessen. Er hat nichts gesehen. Er hatte die Augen auch zu.', 'Hugo sat right next to it the whole time. He saw nothing. He had his eyes shut, too.']],
+    fort=[['Hier lag vorhin noch etwas.', 'Something was lying here a moment ago.'], ['Weg. Und niemand war es.', 'Gone. And nobody did it.'], ['Eben noch da. Jetzt nur noch Tablett.', 'Here a moment ago. Now there is only tray.'], ['Das vermisst bestimmt schon jemand.', 'Somebody is surely missing that already.']],
+    neu=[['Das lag vorhin noch nicht hier.', 'That wasn’t here a moment ago.'], ['Jemand hat etwas dazugelegt. Sehr diskret war das nicht.', 'Somebody added something. It wasn’t very discreet.'], ['Dafür hat jemand Platz gemacht.', 'Somebody made room for that.']],
+    dinge=['schluessel', 'muenze', 'uhr', 'brille', 'schere', 'loeffel', 'knopf', 'kerze', 'tasse', 'zahnrad', 'gluehbirne', 'filmrolle', 'lippenstift', 'kamm', 'streichholzschachtel', 'schraube', 'muschel', 'feder', 'ahornblatt', 'rose', 'zwiebel', 'erdbeere', 'stempel', 'tintenfass', 'zinnsoldat', 'fingerhut', 'schachfigur', 'glocke', 'krone', 'strohhut', 'koffer', 'telefon', 'spieluhr', 'papierkranich', 'gartenzwerg', 'garnrolle', 'zahlenschloss', 'flaeschchen', 'handschuh', 'teetasse', 'herzbube', 'umschlag', 'schraubenzieher', 'radiergummi', 'salzstreuer', 'flamingo'],
 )
 
 # --- Drahtknäuel im Lampenlicht: ein Motiv aus `lib/handgriffe/drahtmotive.dart` und was unter dem Schatten steht ---

@@ -573,6 +573,16 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('ding', 'anfang') and szene['handgriff'] == 'augen':
+            # `+ding oeffner wann=damals`: Das fehlt jetzt. `wann=jetzt`: Das ist neu. Ohne `wann`: Es war immer da. Darunter, was gesagt wird
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            orte = {'arbeitszimmer': ('hirsch', 'soldaten', 'soldat', 'oeffner', 'kerzen', 'feuer', 'lampe', 'tinte', 'kassette', 'brief', 'buch', 'siegellack', 'fenster')}
+            if t.id not in orte.get(szene.get('ort'), ()) or t.werte.get('wann', 'immer') not in ('immer', 'damals', 'jetzt') or not zeilen:
+                raise Fehler(f'Zeile {t.nr}: `+ding` braucht ein Ding vom Ort „{szene.get("ort")}“ ({", ".join(orte.get(szene.get("ort"), ()))}), dazu `wann=damals` oder `wann=jetzt`, und einen Text')
+            szene.setdefault('dinge', []).append({'id': t.id, 'wann': t.werte.get('wann', 'immer'), 'text': zusammen(d, zeilen)})
+            continue
         if t.typ in ('blatt', 'paar', 'stelle', 'anfang', 'falsch', 'gewoehnlich') and szene['handgriff'] == 'doppellupe':
             if t.typ == 'blatt':
                 # `+blatt links papier=schild fehler=e:haengt,N:ecke`, `# ` was es ist, darunter Zeile für Zeile, was darauf steht
@@ -1077,6 +1087,9 @@ def raetsel(d, b, id_):
     for t in b.kinder:
         r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
     if art == 'auswahl':
+        # Im Text zählt man ab eins. Mit einer Null davor war ein Rätsel im Siegel einmal gar nicht zu lösen
+        if not all(1 <= n <= len(r['optionen']) for n in r['loesung']):
+            raise Fehler(f'Zeile {b.nr}: `$ loesung:` zählt die Antworten ab 1, es gibt {len(r["optionen"])}')
         r['loesung'] = [n - 1 for n in r['loesung']]
     if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
         raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')

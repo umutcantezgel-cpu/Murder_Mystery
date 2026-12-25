@@ -4,6 +4,7 @@ import '../ermittlung/bausteine.dart' show Sprecher;
 import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'augen.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
 import 'beistand.dart';
@@ -194,6 +195,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.augen => Augen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeitraffer => Zeitraffer(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kuerzen => Kuerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

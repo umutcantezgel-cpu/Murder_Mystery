@@ -26747,6 +26747,42 @@ abstract class L {
   /// **'verschieden'**
   String get handgriff_doppellupe_anders;
 
+  /// Auftrag, wenn man mit geschlossenen Augen sieht, wie es vorher war
+  ///
+  /// In de, this message translates to:
+  /// **'Halte gedrückt, dann sind die Augen zu. Was ist anders?'**
+  String get handgriff_augen_auftrag;
+
+  /// Erste Zeile bei: Augen zu, wie war es vorher
+  ///
+  /// In de, this message translates to:
+  /// **'Mit geschlossenen Augen siehst du, wie es vorher war. Kurz tippen heißt: Hier ist etwas anders.'**
+  String get handgriff_augen_hilfe;
+
+  /// Gefunden: Dieses Ding fehlt jetzt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier lag vorhin noch etwas.'**
+  String get handgriff_augen_weg;
+
+  /// Gefunden: Dieses Ding ist neu dazugekommen
+  ///
+  /// In de, this message translates to:
+  /// **'Das lag vorhin noch nicht hier.'**
+  String get handgriff_augen_neu;
+
+  /// Angetippt, aber hier hat sich nichts geändert
+  ///
+  /// In de, this message translates to:
+  /// **'Das war vorhin auch schon da.'**
+  String get handgriff_augen_da;
+
+  /// Eine leere Stelle angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier war auch vorhin nichts.'**
+  String get handgriff_augen_leer;
+
   /// Auftrag beim Kleben von Tonbändern
   ///
   /// In de, this message translates to:
