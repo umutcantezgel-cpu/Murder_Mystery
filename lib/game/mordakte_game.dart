@@ -454,10 +454,11 @@ class MordakteGame extends Game with KeyboardEvents {
       } else {
         if (_dingStand[(ding.x, ding.y)] == DingStand.verschlossen) _ruettle(ding);
         _greifeZu(Zugriff.greifen, ding.x, ding.y);
-        final sass = _grid?.canStand(_px, _py, 0.1) == false;
+        final regung = _letzteRegung;
         _dingSzene?.benutzeDing(ding.x, ding.y);
-        // Wer aufsteht, will nicht mit derselben Taste gleich wieder sitzen.
-        if (sass) _erledigt = (t.id, null);
+        // Das Klavier spielt weiter, und ein offener Schrank geht wieder zu. Alles andere ist damit getan.
+        final offen = _tuerAn(ding.x, ding.y) == null && _dingSzene?.dinge[(ding.x, ding.y)] == DingStand.offen;
+        _erledigt = offen || _letzteRegung != regung ? null : (t.id, null);
       }
     }
     _actionPulse = 1;
@@ -515,7 +516,7 @@ class MordakteGame extends Game with KeyboardEvents {
   /// oder jemandem folgt, sucht sich seinen Weg selbst.
   void _sucheZumZiel() {
     final scene = _scene, grid = _grid, ort = Offset(_px, _py);
-    if (target.value != null || _tippWeg != null || (ort - _leerOrt).distance > 0.05 || scene == null || grid == null || !_hasPos || !_actionPhase || _ext?.kamera != null || _schleichen != null || _verfolgung != null || _fuehrung?.eingabeGesperrt == true) {
+    if (target.value != null || _tippWeg != null || (ort - _leerOrt).distance > 0.05 || scene == null || grid == null || !_hasPos || !_actionPhase || _ext?.kamera != null || _schleichen?.heimlich == true || _verfolgung != null || _fuehrung?.eingabeGesperrt == true) {
       _leerOrt = ort;
       _leerSeit = _time;
       zumZiel.value = null;
@@ -2247,7 +2248,10 @@ class MordakteGame extends Game with KeyboardEvents {
 
   Offset? _targetPos;
 
-  /// Womit man zuletzt zu tun hatte, und wo man dabei stand; ohne Ort steht man gerade erst auf.
+  int? get _letzteRegung => session is SzenenRegungen ? (session as SzenenRegungen).regungen.lastOrNull?.nr : null;
+
+  /// Womit man zuletzt zu tun hatte, und wo man dabei stand. Ohne Ort sitzt man vielleicht noch: Er zählt erst, wenn
+  /// man wieder steht.
   (String, Offset?)? _erledigt;
 
   /// Gibt es bei [t] gerade nichts Neues mehr, und das Ziel wartet anderswo, macht es [zumZiel] Platz. Sonst
@@ -2257,12 +2261,13 @@ class MordakteGame extends Game with KeyboardEvents {
     if (e == null || scene == null) return false;
     final ort = Offset(_px, _py), da = e.$2;
     if (da == null) {
-      if (_grid?.canStand(_px, _py, 0.1) == true) _erledigt = (e.$1, ort);
+      if (_grid?.canStand(_px, _py, 0.1) != true) return false;
+      _erledigt = (e.$1, ort);
     } else if ((da - ort).distance > 0.3) {
       _erledigt = null;
       return false;
     }
-    return t.id == e.$1 && t.id != _bevorzugtesZiel && _schleichen == null && _naechstesGold(scene) != null && !_wahlOrte(scene).any((w) => w.id == t.id);
+    return t.id == e.$1 && t.id != _bevorzugtesZiel && _schleichen?.heimlich != true && _naechstesGold(scene) != null && !_wahlOrte(scene).any((w) => w.id == t.id);
   }
 
   ActionTarget? _computeTarget() {
