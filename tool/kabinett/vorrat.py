@@ -90,6 +90,8 @@ FAECHER = {
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
     'dunkelgang': (['Im Dunkeln', 'In the dark'], ['Links, rechts, und dann geht das Licht aus.', 'Left, right, and then the lights go out.'], 'handabdruck', '2F3450'),
+    'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
+    'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'kuerzen': (['Ferngespräch', 'Long distance'], ['Alles durchstreichen, was am anderen Ende keiner hören will.', 'Cross out everything the other end doesn’t want to hear.'], 'telefon', '4F6B5A'),
     'drahtschatten': (['Drahtschatten', 'Wire shadows'], ['Ein Knäuel aus Draht vor der Lampe drehen, bis sein Schatten ein Bild wird.', 'Turn a tangle of wire in front of the lamp until its shadow makes a picture.'], 'draht', 'A8763A'),
     'magnettafel': (['Magnettafel', 'Magnetic board'], ['Spuren lesen, Zettel aufhängen und festhalten, wenn jemand gegen die Wand tanzt.', 'Read the traces, hang the notes, and hold on when somebody dances into the wall.'], 'aushang', '5C6E9A'),

@@ -59,6 +59,12 @@ import 'package:mordakte/handgriffe/dienst_spiel.dart';
 import 'package:mordakte/handgriffe/diktat.dart';
 import 'package:mordakte/handgriffe/drahtschatten.dart';
 import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
+import 'package:mordakte/handgriffe/klebelade.dart';
+import 'package:mordakte/handgriffe/klebelade_spiel.dart';
+import 'package:mordakte/handgriffe/bild/klebelade.dart';
+import 'package:mordakte/handgriffe/zeitraffer.dart';
+import 'package:mordakte/handgriffe/zeitraffer_spiel.dart';
+import 'package:mordakte/handgriffe/bild/zeitraffer.dart';
 import 'package:mordakte/handgriffe/kuerzen.dart';
 import 'package:mordakte/handgriffe/kuerzen_spiel.dart';
 import 'package:mordakte/handgriffe/magnettafel.dart';
@@ -769,6 +775,92 @@ void main() {
         await f.up();
         await _ruhe(t, 45);
         await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'klebelade') {
+        final zustand = t.state(find.byType(Klebelade)) as dynamic, spiel = zustand.spiel as KlebeladeSpiel, plan = zustand.plan as Klebeplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.karte(spiel.haken.indexOf(spiel.stuecke.length - 1)).center * u);
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_01');
+        for (var n = 0; n < spiel.stuecke.length; n++) {
+          await t.tapAt(plan.karte(spiel.haken.indexOf(n)).center * u);
+          await _ruhe(t, 11);
+          final zeigen = n == 0 || n == 2 || n == spiel.stuecke.length - 1;
+          if (zeigen) await _bild(t, '${id}_${n + 1}a');
+          if (spiel.verkehrt) {
+            await t.tapAt(plan.heraus(const Offset(12, 0)) * u);
+            await _ruhe(t, 5);
+          }
+          final g = await t.startGesture(plan.heraus(const Offset(14, 0)) * u);
+          for (var k = 0; k < 60 && spiel.ort.abs() > 0.4; k++) {
+            // Das alte Band misst mit der echten Uhr, ob jemand reißt.
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+            await g.moveBy(Offset(-math.min(0.6, spiel.ort.abs()) * plan.mass * u, 0));
+            await t.pump(const Duration(milliseconds: 40));
+            if (k == 12 && n == 0) await _bild(t, '${id}_1b');
+          }
+          await g.up();
+          await _ruhe(t, 3);
+          if (zeigen) await _bild(t, '${id}_${n + 1}c');
+          final m = await t.startGesture(plan.heraus(Klebemaler.klinge) * u);
+          await m.moveTo(plan.heraus(const Offset(0, 0)) * u);
+          await _ruhe(t, 1);
+          if (n == 0) await _bild(t, '${id}_1d');
+          await m.moveTo(plan.heraus(const Offset(6, -6)) * u);
+          await m.up();
+          await _ruhe(t, 2);
+          if (n == 0) await _bild(t, '${id}_1e');
+          await _ruhe(t, 6);
+          if (n == 1) await _bild(t, '${id}_2f');
+          final r = await t.startGesture(plan.schlitz * u);
+          for (var k = 0; k < 24 && spiel.phase == Klebephase.klebt; k++) {
+            await r.moveBy(Offset((k.isEven ? 3 : -3) * plan.mass * u, 0));
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          await r.up();
+          await _ruhe(t, 11);
+          if (zeigen || n == 3) await _bild(t, '${id}_${n + 1}g');
+          for (var k = 0; k < 90 && spiel.phase == Klebephase.spult; k++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 4);
+        }
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'zeitraffer') {
+        final zustand = t.state(find.byType(Zeitraffer)) as dynamic, spiel = zustand.spiel as ZeitrafferSpiel, plan = zustand.plan as Zeitplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(plan.uhr * u);
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_01');
+        const halte = {0: [0.4, 0.84], 1: [0.42, 0.6, 0.76], 2: [0.4, 0.86], 3: [0.2, 0.84], 4: [0.16, 0.6], 5: [0.24, 0.7], 6: [0.38, 0.84]};
+        for (var n = 0; n < spiel.schritte.length; n++) {
+          await _ruhe(t, 20);
+          await t.tapAt(plan.karte(spiel.marken.indexOf(n)).center * u);
+          await _ruhe(t, 5);
+          for (final (k, x) in halte[n]!.indexed) {
+            spiel
+              ..laeuft = false
+              ..ort = n + x;
+            await _ruhe(t, 2);
+            await _bild(t, '${id}_${n + 1}$k');
+          }
+          spiel.ort = n + 0.985;
+          spiel.laeuft = true;
+          await _ruhe(t, 11);
+          if (n == 1 || n == 2) await _bild(t, '${id}_${n + 1}9');
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_zz');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;
