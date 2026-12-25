@@ -361,7 +361,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         if (didPop) return;
         if (_aufgabe != null || _schloss != null) return _handgriffWeg();
         if (_abbruch) return _auf(() => _abbruch = false);
-        if (_frei) _auf(() => _abbruch = true);
+        if (!widget.wartet) _auf(() => _abbruch = true);
       },
       child: _mitMusik(Scaffold(
         backgroundColor: f.grund,
@@ -490,6 +490,16 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: inhalt),
       ),
     );
+    // Die Frage liegt über allem: Wer bleibt, steht wieder vor dem, was darunter war.
+    if (_abbruch) {
+      return tafel(key: const ValueKey('abbruch'), [
+        Text(l.einsatz_abbruch_frage, style: t.text.copyWith(fontSize: 18, height: 1.45)),
+        const SizedBox(height: MMass.s16),
+        MKnopf(text: l.einsatz_dableiben, breit: true, onPressed: () => _auf(() => _abbruch = false)),
+        const SizedBox(height: MMass.s12),
+        MKnopf(text: l.einsatz_abbrechen, art: MKnopfArt.zweit, breit: true, onPressed: widget.onRaus),
+      ]);
+    }
     if (_meldung case final m?) {
       final nr = karte.gefunden.length;
       return tafel(key: ValueKey(m), unten: true, [
@@ -559,13 +569,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         MKnopf(text: l.einsatz_abbrechen, art: MKnopfArt.leise, breit: true, onPressed: widget.onRaus),
       ]);
     }
-    return tafel(key: const ValueKey('abbruch'), [
-      Text(l.einsatz_abbruch_frage, style: t.text.copyWith(fontSize: 18, height: 1.45)),
-      const SizedBox(height: MMass.s16),
-      MKnopf(text: l.einsatz_dableiben, breit: true, onPressed: () => _auf(() => _abbruch = false)),
-      const SizedBox(height: MMass.s12),
-      MKnopf(text: l.einsatz_abbrechen, art: MKnopfArt.zweit, breit: true, onPressed: widget.onRaus),
-    ]);
+    return const SizedBox.shrink();
   }
 }
 

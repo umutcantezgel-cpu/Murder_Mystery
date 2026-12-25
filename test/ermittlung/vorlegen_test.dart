@@ -13,15 +13,15 @@ final _look = LookDef.fromJson(const {});
 void main() {
   const handy = Size(390, 844);
 
-  /// Öffnet das Vorlegen mit sechs Fakten und gibt zurück, was die Person zu sehen bekam.
-  Future<List<String>> zeige(WidgetTester t, {Set<String> kennt = const {}}) async {
+  /// Öffnet das Vorlegen mit [zahl] Fakten und gibt zurück, was die Person zu sehen bekam.
+  Future<List<String>> zeige(WidgetTester t, {Set<String> kennt = const {}, int zahl = 6}) async {
     final kapitel = Kapitel({
       'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
       'start': 'a',
-      'fakten': [for (var i = 0; i < 6; i++) {'id': 'f$i', 'titel': 'Fakt $i', 'text': 'Was über Fakt $i zu sagen ist.', 'art': 'ding'}],
+      'fakten': [for (var i = 0; i < zahl; i++) {'id': 'f$i', 'titel': 'Fakt $i', 'text': 'Was über Fakt $i zu sagen ist.', 'art': i == 0 ? 'gedanke' : 'ding'}],
     });
-    final stand = ErmittlungsStand(kapitel, gemeinsam: {for (var i = 0; i < 6; i++) 'f$i'}, mitgebracht: const {});
-    for (var i = 0; i < 6; i++) {
+    final stand = ErmittlungsStand(kapitel, gemeinsam: {for (var i = 0; i < zahl; i++) 'f$i'}, mitgebracht: const {});
+    for (var i = 0; i < zahl; i++) {
       stand.merke('f$i');
     }
     final gezeigt = <String>[];
@@ -52,6 +52,16 @@ void main() {
     await t.tap(find.byKey(const ValueKey('hand-vorlegen')));
     await warte(t);
     expect(gezeigt, ['f3']);
+  });
+
+  testWidgets('Wer die Sorte wechselt, während die Karte noch fliegt, legt sie trotzdem vor', (t) async {
+    final gezeigt = await zeige(t, zahl: 10);
+    await t.tap(find.byKey(const ValueKey('hand-vorlegen')));
+    await t.pump(const Duration(milliseconds: 60));
+    await t.tap(find.text('Gedanken'));
+    await warte(t);
+    expect(t.takeException(), isNull);
+    expect(gezeigt, hasLength(1));
   });
 
   testWidgets('Hochziehen legt vor, ein kurzer Zug nicht', (t) async {

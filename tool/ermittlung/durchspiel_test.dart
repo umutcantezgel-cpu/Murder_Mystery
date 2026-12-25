@@ -93,6 +93,9 @@ class _Spieler {
   /// Drückt zwischen den Zügen blind herum (`WILD=1`).
   final bool wild = Platform.environment['WILD'] != null;
 
+  /// Aufgaben, an denen schon blind gedrückt wurde.
+  final _versucht = <String>{};
+
   /// Die letzten blinden Drücke, für die Meldungen.
   final _spur = <String>[];
 
@@ -217,6 +220,8 @@ class _Spieler {
 
   /// Entscheidungen, die sich von selbst öffnen.
   Future<void> _beruhige() async {
+    // Ein blinder Druck kann schon gewählt haben, dann fallen die Karten noch.
+    if (wild) await warte(8);
     if (find.byType(WahlFenster).evaluate().isEmpty) return;
     final vorher = wo;
     final e = stand.offeneWahl;
@@ -236,6 +241,7 @@ class _Spieler {
 
   /// Schließt alles, bis die Karte frei ist.
   Future<void> hinaus() async {
+    if (wild) await _hinein();
     await lies();
     for (var i = 0; i < 6 && !_frei; i++) {
       final zu = find.byIcon(Icons.close_rounded), aufgabe = wild && find.byType(HandgriffSzene).evaluate().isNotEmpty;
@@ -308,21 +314,25 @@ class _Spieler {
     }
   }
 
+  /// Wer hinausgeraten ist, öffnet das Kapitel wieder.
+  Future<void> _hinein() async {
+    if (_draussen.evaluate().isEmpty) return;
+    _spur.add('draußen');
+    _router!.go('/');
+    for (var i = 0; i < 200 && find.byType(GameView).evaluate().isEmpty; i++) {
+      await lade();
+    }
+    if (find.byType(GameView).evaluate().isEmpty) return melde('nach dem Hinausgehen öffnet sich das Kapitel nicht');
+    await lade(20);
+    _halteWelt();
+  }
+
   /// Blind herumdrücken, danach mit B zurück auf die Karte. Wer ganz hinausgeraten ist, kommt wieder.
   Future<void> _wild() async {
     final vorher = wo;
     wo = 'Blind';
     await _blind(8 + zufall.nextInt(16));
-    if (_draussen.evaluate().isNotEmpty) {
-      _spur.add('draußen');
-      _router!.go('/');
-      for (var i = 0; i < 200 && find.byType(GameView).evaluate().isEmpty; i++) {
-        await lade();
-      }
-      if (find.byType(GameView).evaluate().isEmpty) return melde('nach dem Hinausgehen öffnet sich das Kapitel nicht');
-      await lade(20);
-      _halteWelt();
-    }
+    await _hinein();
     await lies();
     for (var i = 0; i < 14 && !_ende && !_frei; i++) {
       await t.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -445,7 +455,8 @@ class _Spieler {
     await lade(2);
     await warte(4, 300);
     await pruefe();
-    if (wild) {
+    // Nur beim ersten Mal, sonst drückt sich der Blinde immer wieder hinaus, bevor sie gelöst ist.
+    if (wild && _versucht.add(r.id)) {
       await _blind(6 + zufall.nextInt(20));
       if (szene.evaluate().isEmpty || _draussen.evaluate().isNotEmpty) return lies();
     }
