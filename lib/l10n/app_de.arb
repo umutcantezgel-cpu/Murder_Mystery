@@ -15610,5 +15610,7 @@
   "abzeichen_fuchsbau": "Fuchsbau",
   "abzeichen_fuchsbau_text": "Such alle zehn Füchse der Fuchsjagd.",
   "abzeichen_reineke": "Reineke",
-  "abzeichen_reineke_text": "Entwisch in der Fuchsjagd fünfmal als Fuchs."
+  "abzeichen_reineke_text": "Entwisch in der Fuchsjagd fünfmal als Fuchs.",
+  "jagd_weiter": "Weiterjagen: {name}, Runde {runde}",
+  "@jagd_weiter": {"placeholders": {"name": {"type": "String"}, "runde": {"type": "int"}}}
 }

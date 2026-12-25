@@ -16069,4 +16069,9 @@ class LDe extends L {
   @override
   String get abzeichen_reineke_text =>
       'Entwisch in der Fuchsjagd fünfmal als Fuchs.';
+
+  @override
+  String jagd_weiter(String name, int runde) {
+    return 'Weiterjagen: $name, Runde $runde';
+  }
 }

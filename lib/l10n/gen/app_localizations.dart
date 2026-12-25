@@ -25804,6 +25804,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Entwisch in der Fuchsjagd fünfmal als Fuchs.'**
   String get abzeichen_reineke_text;
+
+  /// No description provided for @jagd_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterjagen: {name}, Runde {runde}'**
+  String jagd_weiter(String name, int runde);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -6111,5 +6111,7 @@
   "abzeichen_fuchsbau": "Fox den",
   "abzeichen_fuchsbau_text": "Look for all ten foxes of the fox hunt.",
   "abzeichen_reineke": "Reynard",
-  "abzeichen_reineke_text": "Get away five times as the fox in the fox hunt."
+  "abzeichen_reineke_text": "Get away five times as the fox in the fox hunt.",
+  "jagd_weiter": "Resume: {name}, round {runde}",
+  "@jagd_weiter": {"placeholders": {"name": {"type": "String"}, "runde": {"type": "int"}}}
 }

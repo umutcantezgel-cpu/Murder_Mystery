@@ -16022,4 +16022,9 @@ class LEn extends L {
   @override
   String get abzeichen_reineke_text =>
       'Get away five times as the fox in the fox hunt.';
+
+  @override
+  String jagd_weiter(String name, int runde) {
+    return 'Resume: $name, round $runde';
+  }
 }
