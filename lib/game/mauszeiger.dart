@@ -62,6 +62,8 @@ extension Mauszeiger on MordakteGame {
     final fuss = _gezeigterFuss ?? Offset(g.x, g.y);
     final text = g.name.isEmpty ? g.label : '${g.name} · ${g.label}';
     var anker = _toView(Iso.toScreen(fuss.dx, fuss.dy, g.figur ? 0 : g.z)).translate(0, g.figur ? -kopf - 10 : -18 * _zoom - 10);
+    // Über dem Anstecker einer Person, die zur Wahl steht, nicht darauf.
+    if (_wahlSzene?.wahl.containsKey(g.id) ?? false) anker = anker.translate(0, -(WahlZeichen.ansteckerHoehe + 4) * _ansteckerMass * _zoom);
     // Am Rand rückt das Schild ins Bild.
     final r = m.targetLabelRect(anker, text);
     anker = anker.translate(math.max(0, 8 - r.left) - math.max(0, r.right + 8 - size.x), math.max(0, 8 - r.top));
