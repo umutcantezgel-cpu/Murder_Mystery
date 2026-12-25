@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show LogicalKeyboardKey, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/game/nebenbei.dart';
@@ -193,6 +193,24 @@ void main() {
     expect(s.kannWeiter, isTrue);
     await _tippe(t, find.byKey(const ValueKey('streifzug-weiter')));
     expect(s.phase, PartyPhase.entscheidungen);
+    await _ende(t, s);
+  });
+
+  testWidgets('Nur mit der Taste E: Wer vom Tisch genascht hat, kommt mit ihr zum nächsten Gespräch', (t) async {
+    final s = _lang();
+    spieleBis(s, PartyPhase.gespraeche);
+    await _zeige(t, s);
+    await erzaehlerZuEnde(t);
+    await _tippe(t, find.byKey(const ValueKey('streifzug-los')));
+    var gedrueckt = 0;
+    for (; gedrueckt < 12 && s.streifzug.unterwegs == null; gedrueckt++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      for (var i = 0; i < 14; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+    expect(s.streifzug.unterwegs, startsWith('treff:'), reason: 'nach $gedrueckt mal E');
+    await _bis(t, () => s.streifzug.offen?.startsWith('treff:') ?? false, grund: 'Ankunft am Treffpunkt');
     await _ende(t, s);
   });
 

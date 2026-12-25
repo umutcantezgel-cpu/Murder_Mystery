@@ -471,9 +471,10 @@ class MordakteGame extends Game with KeyboardEvents {
         _greifeZu(Zugriff.greifen, ding.x, ding.y);
         final regung = _letzteRegung;
         _dingSzene?.benutzeDing(ding.x, ding.y);
-        // Das Klavier spielt weiter, und ein offener Schrank geht wieder zu. Alles andere ist damit getan.
+        // Das Klavier spielt weiter, und ein offener Schrank geht wieder zu. Alles andere ist damit getan, auch das Naschen.
         final offen = _tuerAn(ding.x, ding.y) == null && _dingSzene?.dinge[(ding.x, ding.y)] == DingStand.offen;
-        _erledigt = offen || _letzteRegung != regung ? null : (t.id, null);
+        final spielt = _letzteRegung?.nr != regung?.nr && _letzteRegung?.zugriff == Zugriff.musizieren;
+        _erledigt = offen || spielt ? null : (t.id, null);
       }
     }
     _actionPulse = 1;
@@ -522,7 +523,10 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Stehen mehrere Spuren gleich zur Wahl (Abend), ist die nächste noch nicht das Ziel.
-  bool get freieWahl => switch (_wahlSzene) { final w? => w.wahlZiele == null && w.wahl.length > 1, null => false };
+  bool get freieWahl => switch (_wahlSzene) {
+        final w? => w.wahlZiele == null && w.wahl.length + (_wegzeichen?.wegzeichen.where((z) => z.wichtig && !z.laufen).length ?? 0) > 1,
+        null => false,
+      };
 
   Offset _leerOrt = Offset.zero;
   double _leerSeit = 0, _leerSuche = 0;
@@ -2307,7 +2311,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   Offset? _targetPos;
 
-  int? get _letzteRegung => session is SzenenRegungen ? (session as SzenenRegungen).regungen.lastOrNull?.nr : null;
+  Regung? get _letzteRegung => session is SzenenRegungen ? (session as SzenenRegungen).regungen.lastOrNull : null;
 
   /// Womit man zuletzt zu tun hatte, und wo man dabei stand. Ohne Ort sitzt man vielleicht noch: Er zählt erst, wenn
   /// man wieder steht.
