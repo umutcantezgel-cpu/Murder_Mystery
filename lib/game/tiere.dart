@@ -110,6 +110,8 @@ class _Tier {
 /// Eine Szene, in der draußen Tiere wohnen. Sie melden nichts: Der Renderer sieht sie mit jedem Bild.
 mixin TiereSzene on WeltSzene implements SzenenKleines {
   Freilandtiere? _tiere;
+  final Set<String> _gerufen = {};
+  static const _rufe = {'dohle': 'szene_kraehenhoch', 'moewe': 'szene_moewe', 'taube': 'szene_fluegel'};
 
   /// Nach jedem Umbau der Karte neu. [meiden] sind Plätze, an denen es etwas zu tun gibt.
   void besiedle(ScenarioDef welt, {required int samen, bool nachts = false, Iterable<(double, double)> meiden = const []}) =>
@@ -122,7 +124,14 @@ mixin TiereSzene on WeltSzene implements SzenenKleines {
     final t = _tiere;
     if (t == null || bewegungReduziert) return;
     t.schritt(sekunden, detektivX, detektivY);
-    if (t.holeLaut()) Klang.instanz.spiele('blatt', laut: 0.3, tonhoehe: 1.5);
+    final wer = t.holeLaut();
+    if (wer == null) return;
+    // Beim ersten Mal ruft es selbst, danach raschelt es nur noch.
+    if (_rufe[wer] case final ruf? when _gerufen.add(wer)) {
+      Klang.instanz.einmal(ruf, laut: 0.55);
+    } else {
+      Klang.instanz.spiele('blatt', laut: 0.3, tonhoehe: 1.5);
+    }
   }
 }
 
@@ -147,11 +156,11 @@ class Freilandtiere {
 
   int get zahl => _tiere.length;
 
-  /// Ein Flügelschlag, ein Rascheln: wird einmal abgeholt.
-  bool _laut = false;
-  bool holeLaut() {
+  /// Wer gerade zu hören war (sein Bild): wird einmal abgeholt.
+  String? _laut;
+  String? holeLaut() {
     final l = _laut;
-    _laut = false;
+    _laut = null;
     return l;
   }
 
@@ -332,12 +341,12 @@ class Freilandtiere {
         for (final n in _tiere) {
           if (n.art.wie == Ausweichen.fliegt && !n.unterwegs && !n.fort && dist(n.x, n.y, t.x, t.y) < 2.2) _fliegeAuf(n);
         }
-        _laut = true;
+        _laut = t.art.bild;
       case Ausweichen.klettert:
         final b = _naechstes(_baum, t);
         if (b == null || dist(b.x + 0.5, b.y + 0.5, t.x, t.y) > 6) return _verstecke(t);
         _gehe(t, b.x + 0.62, b.y + 0.62, z: 1.9, verschwindet: true);
-        _laut = true;
+        _laut = t.art.bild;
       case Ausweichen.huscht:
         _verstecke(t);
       case Ausweichen.huepft:
@@ -378,7 +387,7 @@ class Freilandtiere {
     final v = _naechstes(_versteck.isEmpty ? _baum : _versteck, t);
     if (v == null) return _fliehe(t);
     _gehe(t, v.x + 0.5, v.y + 0.5, verschwindet: true);
-    _laut = true;
+    _laut = t.art.bild;
   }
 
   void _fliehe(_Tier t) {
