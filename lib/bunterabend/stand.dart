@@ -17,6 +17,7 @@ class Bunterabendstand {
   /// Abende der Staffel „Hinter dem Vorhang“, von null an gezählt: gespielt, und dabei richtig gelegen.
   bool gespielt(int folge) => _folgen.containsKey('$folge');
   bool richtig(int folge) => _folgen['$folge'] == true;
+  bool get warHinten => _folgen.isNotEmpty;
 
   /// Der erste Abend, den man noch nicht kennt, nach dem letzten wieder der letzte.
   int naechsteFolge(int alle) => [for (var i = 0; i < alle; i++) if (!gespielt(i)) i].firstOrNull ?? alle - 1;

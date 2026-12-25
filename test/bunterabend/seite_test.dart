@@ -112,7 +112,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
         for (final g in gaeste) {
           g.spiele(w);
         }
-        await bis(() => tisch.ort != null || seite.tisch.schritt > nr, 'jemand sieht sich um');
+        await bis(() => seite.tisch.schritt > nr || [tisch, for (final g in gaeste) g.tisch].every((x) => x.ort != null), 'jemand sieht sich um');
         for (final g in gaeste) {
           g.spiele(w);
         }

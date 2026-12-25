@@ -18,6 +18,7 @@ const Map<String, Klangbild> spielKlang = {
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
+  bunteKulisse: Klangbild(musik: 'spiel_bunt_hinten', pegel: 0.6, atmosphaere: null),
   '/auf-sendung': _sendung,
   '/auf-sendung/runde': _sendung,
   '/ohrenzeuge': Klangbild(musik: 'spiel_ohr', pegel: 0.8, atmosphaere: null),
@@ -33,6 +34,9 @@ const Map<String, Klangbild> spielKlang = {
 
 /// Kein Ort, sondern ein Augenblick im bunten Abend: Jemand steht vor dem Vorhang und redet.
 const bunteAnsage = 'bunterabend:ansage';
+
+/// Hinter dem Vorhang, wo jemand allein durch das Theater schleicht und am Ende alle reden.
+const bunteKulisse = 'bunterabend:kulisse';
 
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].

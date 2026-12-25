@@ -82,9 +82,11 @@ bool geschafft(MetaStore meta, String was) => switch (was) {
       'lichterfest' => (meta.altstadt?['merker'] as List?)?.contains('lichterfest') ?? false,
       _ when was.startsWith('beschattung:') => meta.beschattungErledigt(was.substring(12)),
       'spiel:knobeln' => meta.naechte.isNotEmpty || meta.kabinett.sterne > 0 || meta.zeitung.sterne > 0,
-      'spiel:tisch' => meta.alibi.spiele + meta.augenzeuge.spiele > 0 || meta.augenzeuge.sterne > 0,
+      'spiel:tisch' => meta.alibi.spiele + meta.augenzeuge.spiele + meta.bunterabend.abende > 0 || meta.augenzeuge.sterne > 0,
       'spiel:hoeren' => meta.baender.isNotEmpty || meta.sendungen.isNotEmpty || meta.kurzkrimis.isNotEmpty,
       'spiel:peilen' => meta.peilungen.isNotEmpty,
+      'spiel:vorhang' => meta.bunterabend.warHinten,
+      'spiel:gericht' => meta.verhandelt,
       _ => meta.ermittlungFertig(was) != null,
     };
 
@@ -129,6 +131,7 @@ const platten = [
   Platte('mit_mir', 'Und meine Laterne mit', Color(0xFFE0A24A), kapitel: 'geschichte_23', rueckseite: 'Vierzehn Fuhren', rueckstueck: 'vierzehn_fuhren', zugabe: 'Angekommen', zugabestueck: 'angekommen'),
   Platte('ohne_absender', 'Ohne Absender', Color(0xFFE3B21C), kapitel: 'geschichte_24', rueckseite: 'Achtundzwanzig Lampen', rueckstueck: 'achtundzwanzig', zugabe: 'Ein Wort', zugabestueck: 'ein_wort'),
   Platte('zwoelf_karten', 'Zwölf Karten', Color(0xFFF4EAD5), kapitel: 'geschichte_24', rueckseite: 'Die längste Nacht', rueckstueck: 'laengste_nacht', zugabe: 'Längsseits', zugabestueck: 'laengsseits'),
+  Platte('spiel_gericht', 'Die andere Hälfte des Satzes', Color(0xFF8A6A4A), kapitel: 'spiel:gericht'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
@@ -137,6 +140,7 @@ const platten = [
   Platte('spiel_puppenhaus', 'Wer steht im Salon?', Color(0xFFE59BB0), kapitel: 'spiel:knobeln', rueckseite: 'Lauter kleine Schubladen', rueckstueck: 'spiel_kabinett', zugabe: 'Redaktionsschluss um sechs', zugabestueck: 'spiel_zeitung'),
   Platte('spiel_bunt', 'Dieser Vorhang klemmt nur manchmal', Color(0xFFC8423B), kapitel: 'spiel:tisch', rueckseite: 'Ganz woanders gewesen', rueckstueck: 'spiel_alibi', zugabe: 'Wer fertig ist, wird ungezogen', zugabestueck: 'spiel_wette'),
   Platte('spiel_sendung', 'Studio B, bitte Ruhe', Color(0xFF4F8A6B), kapitel: 'spiel:hoeren', rueckseite: 'Zwei verschiedene Schuhe', rueckstueck: 'spiel_ohr', zugabe: 'Einer fehlt noch', zugabestueck: 'spiel_runde'),
+  Platte('spiel_bunt_hinten', 'Auf losen Brettern', Color(0xFFB88A3E), kapitel: 'spiel:vorhang'),
   Platte('spiel_unruh', 'Die Uhr geht vor', Color(0xFF9B7A4A), kapitel: 'spiel:tisch'),
   Platte('spiel_peilwagen', 'Links ist es leiser', Color(0xFF6E86B8), kapitel: 'spiel:peilen', rueckseite: 'Zwei Wagen, ein Fuchs', rueckstueck: 'spiel_jagd', zugabe: 'Drei Sekunden Fenster', zugabestueck: 'spiel_augenzeuge'),
 ];

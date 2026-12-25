@@ -500,19 +500,28 @@ def peilwagen(repo, arbeit, band='peilwagen'):
     print(band, len(z), 'Zeilen,', sum(len(t.split()) for _, t, *_ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
-PHILOMENA = ['fantine', -1.5]
+# Das Theater Nadelöhr. Wer an einem Abend zusammen verdächtigt wird, klingt nie wie ein anderer.
+ENSEMBLE = {
+    'philomena': ['fantine', -1.5], 'lambert': ['charles', -1.5],
+    'pankraz': ['michael', -3], 'hyazinth': ['charles', 1], 'zinnober': ['george', -3], 'halbton': ['paul', -2], 'purzel': ['paul', 2.5],
+    'melusine': ['azelma', 0], 'ludmilla': ['jane', 0], 'mirabelle': ['eve', 1], 'kassandra': ['vera', 0], 'adelgunde': ['mary', -2],
+}
 
 
 def buntzeilen(repo):
     """Der bunte Abend (content/bunterabend): Philomena sagt die Nummern an, kommentiert die Tafel und liest die Fragen vor.
+    „Hinter dem Vorhang“ reden auch alle anderen aus dem Theater, jede Person als eigene Rolle.
     Wo ein Name eingesetzt wird (`{wer}`), bleibt sie stumm."""
     v = json.loads((repo / 'content/bunterabend/vorrat.json').read_text())
     alle = [t for teil in ('ansagen', 'tafel') for liste in v[teil].values() for t in liste] + v['fragen']
-    return [('philomena', t[KURZ], PHILOMENA) for t in alle if '{wer}' not in t[KURZ]]
+    folgen = json.loads((repo / 'content/bunterabend/staffel.json').read_text())['folgen']
+    hinten = [z for f in folgen for z in [*(('philomena', t) for t in f['vorspiel']), *((x['wer'], x['sagt']) for x in f['leute']), *((x['wer'], x['text']) for x in f['loesung'])]]
+    # Dieselbe Person sagt denselben Satz nur einmal.
+    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten]}.values())
 
 
 def bunterabend(repo, arbeit):
-    """Was Philomena Samt vor dem Vorhang sagt."""
+    """Was Philomena Samt vor dem Vorhang sagt und die anderen dahinter."""
     z = buntzeilen(repo)
     alle = {'kapitel/bunterabend': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
     arbeit.mkdir(parents=True, exist_ok=True)
