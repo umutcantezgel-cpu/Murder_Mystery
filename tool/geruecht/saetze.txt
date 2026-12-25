@@ -1,0 +1,187 @@
+# Bausteine für „Das Gerücht“. Ein Satz ist immer: wer + tut + wo.
+#
+# [wer], [tut], [wo] eröffnen die drei Walzen, == beginnt eine Familie: sechs Dinge, die gezeichnet leicht verwechselt werden.
+# Je Zeile: deutsch | englisch. Im deutschen „tut“ steht * dort, wo der Ort in den Satz kommt („spielt * Geige“).
+# Alles muss sich mit ein paar Strichen zeichnen lassen. Kein Alkohol, kein Blut, niemand wird vorgeführt.
+
+[wer]
+== klein und mit Fell
+die Katze | the cat
+der Fuchs | the fox
+die Maus | the mouse
+das Eichhörnchen | the squirrel
+der Hase | the rabbit
+der Bär | the bear
+
+== vier Beine
+der Dackel | the dachshund
+das Pferd | the horse
+die Kuh | the cow
+das Schwein | the pig
+das Krokodil | the crocodile
+die Ziege | the goat
+
+== mit Schnabel
+das Huhn | the hen
+die Ente | the duck
+der Pinguin | the penguin
+der Papagei | the parrot
+die Eule | the owl
+die Gans | the goose
+
+== im Kleid
+die Gräfin | the countess
+die Braut | the bride
+die Großmutter | the grandmother
+die Hexe | the witch
+die Ballerina | the ballerina
+die Königin | the queen
+
+== mit Hut
+der Detektiv | the detective
+der Briefträger | the postman
+der Kapitän | the captain
+der Zauberer | the magician
+der Cowboy | the cowboy
+der Koch | the cook
+
+== nicht ganz geheuer
+das Gespenst | the ghost
+der Schneemann | the snowman
+der Roboter | the robot
+die Mumie | the mummy
+der Ritter | the knight
+die Vogelscheuche | the scarecrow
+
+== mit etwas in der Hand
+der Zahnarzt | the dentist
+der Gärtner | the gardener
+der Clown | the clown
+der Butler | the butler
+der Pirat | the pirate
+der Friseur | the barber
+
+[tut]
+== mit einem Stock
+angelt * | is fishing
+fegt * den Boden | is sweeping the floor
+spielt * Geige | is playing the violin
+dirigiert * ein Orchester | is conducting an orchestra
+rührt * in der Suppe | is stirring the soup
+schwingt * ein Lasso | is swinging a lasso
+
+== etwas fliegt
+jongliert * mit Tellern | is juggling plates
+wirft * mit Torten | is throwing custard pies
+fängt * Schmetterlinge | is catching butterflies
+spielt * Tennis | is playing tennis
+lässt * einen Drachen steigen | is flying a kite
+macht * Seifenblasen | is blowing bubbles
+
+== im Sitzen
+liest * Zeitung | is reading the paper
+strickt * einen Schal | is knitting a scarf
+isst * Spaghetti | is eating spaghetti
+spielt * Schach | is playing chess
+tippt * einen Brief | is typing a letter
+telefoniert * | is on the telephone
+
+== es klingt
+spielt * Trompete | is playing the trumpet
+spielt * Klavier | is playing the piano
+trommelt * | is playing the drums
+singt * eine Arie | is singing an aria
+tanzt * Walzer | is dancing a waltz
+läutet * eine Glocke | is ringing a bell
+
+== mit viel Schwung
+macht * einen Handstand | is doing a handstand
+hebt * Gewichte | is lifting weights
+springt * Seil | is skipping with a rope
+fährt * Einrad | is riding a unicycle
+läuft * auf Stelzen | is walking on stilts
+balanciert * auf einem Ball | is balancing on a ball
+
+== im Haushalt
+bügelt * ein Hemd | is ironing a shirt
+hängt * Wäsche auf | is hanging up the washing
+spült * Geschirr | is doing the dishes
+saugt * Staub | is doing the vacuuming
+gießt * Blumen | is watering flowers
+streicht * einen Zaun | is painting a fence
+
+== höchst verdächtig
+sucht * Fingerabdrücke | is looking for fingerprints
+trägt * einen Sack Geld | is carrying a sack of money
+vergräbt * einen Schatz | is burying a treasure
+schaut * durch ein Fernglas | is looking through binoculars
+knackt * einen Tresor | is cracking a safe
+folgt * einer Spur | is following a trail
+
+[wo]
+== nass
+in der Badewanne | in the bathtub
+im Schwimmbad | at the swimming pool
+im Ruderboot | in a rowing boat
+auf einer Insel | on an island
+im Springbrunnen | in the fountain
+unter Wasser | under water
+
+== hoch oben
+auf dem Dach | on the roof
+auf dem Kirchturm | on the church tower
+im Baumhaus | in the tree house
+im Heißluftballon | in a hot-air balloon
+auf einer Wolke | on a cloud
+auf dem Mond | on the moon
+
+== ziemlich eng
+im Aufzug | in the lift
+in der Telefonzelle | in the phone box
+im Kühlschrank | in the fridge
+im Kleiderschrank | in the wardrobe
+in einem Koffer | in a suitcase
+in einem Fass | in a barrel
+
+== es rollt
+im Zug | on the train
+im Bus | on the bus
+auf dem Karussell | on the merry-go-round
+auf einem Traktor | on a tractor
+im Unterseeboot | in a submarine
+im Zirkuswagen | in a circus wagon
+
+== unter Leuten
+im Museum | at the museum
+auf der Bühne | on the stage
+auf dem Marktplatz | on the market square
+beim Zahnarzt | at the dentist's
+in der Schule | at school
+auf dem Fußballplatz | on the football pitch
+
+== weit draußen
+in der Wüste | in the desert
+am Nordpol | at the North Pole
+im Wald | in the woods
+im Zelt | in a tent
+auf einem Berg | on a mountain
+im Maisfeld | in the cornfield
+
+== darauf und darunter
+auf einem Elefanten | on an elephant
+auf dem Klavier | on the piano
+unter dem Bett | under the bed
+auf dem Esstisch | on the dining table
+unter einem Regenschirm | under an umbrella
+auf einer Schaukel | on a swing
+
+[unter]
+# Was unter der Schlagzeile steht. {name} ist, wer zuletzt gesprochen hat.
+Das wissen wir aus sicherer Quelle, nämlich von {name}. | We have this from a reliable source, namely {name}.
+Mehrere Leute haben es gesehen, und keine zwei erzählen dasselbe. | Several people saw it, and no two of them tell the same story.
+{name} war nicht dabei, erinnert sich aber genau. | {name} was not there, but remembers it well.
+Die Redaktion hat lange überlegt und dann doch gedruckt. | The editors thought about it for a long time and then printed it anyway.
+Wer etwas anderes gehört hat, behalte es bitte für sich. | If you heard something different, please keep it to yourself.
+Eine Zeichnung liegt vor, und mehr Beweis braucht kein Mensch. | There is a drawing, and nobody needs more proof than that.
+{name} schwört darauf, und {name} schwört selten. | {name} swears to it, and {name} rarely swears to anything.
+Das Rathaus schweigt dazu, und das sagt ja wohl alles. | The town hall has no comment, which surely says it all.

@@ -129,6 +129,7 @@ abstract final class Kassenbuch {
     Angebot('zeitung', von: 2, bis: 2, zeiten: [Zeit.kurz], lust: {Lust.knobeln}, womit: Womit.einGeraet),
     Angebot('nacht', von: 2, bis: 3, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.einGeraet),
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.alibi, zaehlt: true, wert: 2),
+    Angebot('geruecht', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.geruecht, zaehlt: true, wert: 2),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.augenzeuge),
     Angebot('kabinett', turnier: true, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, weg: '${Routes.kabinett}?turnier=1', zaehlt: true),
     Angebot('bunterabend', von: 3, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.bunterabendReihum, zaehlt: true, wert: 3),
@@ -142,6 +143,7 @@ abstract final class Kassenbuch {
     Angebot('unruh', spiel: Partyspiel.unruh, von: 2, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.jeder, weg: Routes.unruhTreffen, wert: 3),
     Angebot('kabinett', spiel: Partyspiel.kabinett, von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.jeder, weg: Routes.wettrundeTreffen),
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.alibirundeTreffen, wert: 1),
+    Angebot('geruecht', von: 2, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.geruechtTreffen, wert: 2),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.zeugenrundeTreffen),
     Angebot('bunterabend', von: 2, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.bunterabendTreffen, wert: 4),
   ];

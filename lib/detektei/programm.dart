@@ -254,6 +254,20 @@ class Programm {
     );
   }
 
+  /// „Das Gerücht“: stille Post mit Buntstiften, an einem Gerät oder jeder am eigenen.
+  Filmtitel _geruecht(BuildContext context, L l, MetaStore meta) {
+    final spiele = meta.geruecht.spiele;
+    return Filmtitel(
+      id: 'geruecht',
+      titel: l.geruecht_titel,
+      zeile: l.geruecht_zeile,
+      marke: l.geruecht_marke,
+      spielen: () => context.go(Routes.geruecht),
+      spielenText: l.geruecht_hin,
+      vermerk: spiele == 0 ? null : l.geruecht_plakat_stand(spiele),
+    );
+  }
+
   /// „Das falsche Alibi“: das schnelle Spiel für den Tisch, daneben das Turnier im Rätselkabinett für dieselbe Runde.
   Filmtitel _alibi(BuildContext context, L l, MetaStore meta) {
     final spiele = meta.alibi.spiele;
@@ -324,7 +338,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_unruh(context, l, meta), _bunterabend(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_unruh(context, l, meta), _bunterabend(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

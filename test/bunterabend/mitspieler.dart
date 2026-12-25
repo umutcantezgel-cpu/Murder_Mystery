@@ -16,6 +16,9 @@ import 'package:mordakte/bunterabend/vorhang/staffel.dart';
 import 'package:mordakte/bunterabend/vorrat.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
+import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
+import 'package:mordakte/geruecht/tisch.dart';
+import 'package:mordakte/geruecht/vorrat.dart';
 import 'package:mordakte/kabinett/gemeinsam/tisch.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 import 'package:mordakte/unruh/hausabend.dart';
@@ -33,6 +36,7 @@ Bunterabendvorrat vorratVonPlatte(String sprache) {
     zeugen: zeugen,
     werkstatt: Werkstatt(lies('kabinett'), sprache),
     unruh: Unruhvorrat(lies('unruh'), zeugen, sprache),
+    geruecht: Geruechtvorrat(lies('geruecht'), sprache),
     staffel: Staffel(lies('bunterabend', 'staffel'), sprache),
     sprache: sprache,
   );
@@ -75,6 +79,17 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
     Zeugentisch() => switch (t.phase) {
       Zeugenphase.zug => ['gesehen', nr],
       Zeugenphase.bauen => ['bild', nr, t.ziel.fast(w, w.nextInt(6)).kennung],
+      _ => ['fertig', nr],
+    },
+    Geruechttisch() => switch (t.phase) {
+      // Manchmal kommt etwas heil an, meistens nicht alles.
+      Geruechtphase.zeichnen when t.aufgabe(wer) != null => ['bild', nr, t.aufgabe(wer), Geruechtekueche.bilder[w.nextInt(Geruechtekueche.bilder.length)].alsJson()],
+      Geruechtphase.raten when t.aufgabe(wer) != null => ['satz', nr, t.aufgabe(wer), for (final (i, x) in t.zettel[t.aufgabe(wer)!].satzVor(t.station).teile.indexed) w.nextInt(5) < 3 ? x : w.nextInt(t.fassung[i])],
+      Geruechtphase.lesen => ['weiter', nr],
+      Geruechtphase.wahl when t.bilderFuer(wer).isNotEmpty => () {
+        final b = t.bilderFuer(wer)[w.nextInt(t.bilderFuer(wer).length)];
+        return ['wahl', nr, b.zettel, b.station];
+      }(),
       _ => ['fertig', nr],
     },
     Wetttisch() => switch (t.phase) {

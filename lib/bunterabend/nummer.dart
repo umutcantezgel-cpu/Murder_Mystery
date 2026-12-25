@@ -13,6 +13,7 @@ enum Nummernart {
   zug('augenzeuge', Icons.train_rounded),
   wette('kabinett', Icons.timer_rounded),
   unruh('unruh', Icons.key_rounded),
+  geruecht('geruecht', Icons.campaign_rounded),
   vonuns('bunterabend', Icons.how_to_vote_rounded),
   glas('bunterabend', Icons.bubble_chart_rounded),
   zwoelf('bunterabend', Icons.schedule_rounded),
@@ -25,7 +26,7 @@ enum Nummernart {
   final IconData zeichen;
 
   /// Ein ganzes Spiel. Alles andere ist eine kurze Zwischennummer.
-  bool get gross => index <= unruh.index;
+  bool get gross => index <= geruecht.index;
 
   /// Geht auch, wenn ein einziges Gerät reihum wandert.
   bool get reihum => this != wette && this != unruh;
@@ -40,6 +41,7 @@ enum Nummernart {
     zug => l.zeuge_titel,
     wette => l.wette_titel,
     unruh => l.unruh_titel,
+    geruecht => l.geruecht_titel,
     vonuns => l.bunt_vonuns,
     glas => l.bunt_glas,
     zwoelf => l.bunt_zwoelf,
