@@ -25894,6 +25894,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Du hältst alles auf einmal fest.'**
   String get handgriff_magnettafel_tipp_halt;
+
+  /// Auftrag bei den Drahtknäueln
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh den Draht im Licht, bis sein Schatten ein Bild wird.'**
+  String get handgriff_drahtschatten_auftrag;
+
+  /// Erste Zeile bei den Drahtknäueln
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Knäuel vom Tisch, dann dreh es im Licht.'**
+  String get handgriff_drahtschatten_hilfe;
+
+  /// Alle Drahtbilder sind erkannt, jetzt wird geordnet
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Zeilen in die richtige Reihenfolge, dann stemple.'**
+  String get handgriff_drahtschatten_ordnen;
+
+  /// Beim Stempeln stimmt die Reihenfolge noch nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile steht zu weit oben.'**
+  String get handgriff_drahtschatten_frueh;
+
+  /// Tipp bei den Drahtknäueln
+  ///
+  /// In de, this message translates to:
+  /// **'Der Draht dreht sich ein Stück von selbst.'**
+  String get handgriff_drahtschatten_tipp_dreh;
+
+  /// Tipp beim Ordnen der Drahtbilder
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Zeile rückt an ihren Platz.'**
+  String get handgriff_drahtschatten_tipp_zeile;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

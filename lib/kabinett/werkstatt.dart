@@ -112,6 +112,7 @@ class Werkstatt {
         'abdruck' => _abdruck(r, s, v),
         'brief' => _brief(r, s, v),
         'schraffur' => _schraffur(r, s, v),
+        'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
         'blinken' => _blinken(r, s, v),
@@ -417,6 +418,16 @@ class Werkstatt {
       'format': r.pick(const ['hoch', 'quadrat', 'quer']),
       'stellen': [
         {'id': 'fund', 'worte': _t(z['wort']), 'name': _t(fund[0]), 'text': _t(fund[1])},
+      ],
+    };
+  }
+
+  Json _drahtschatten(Rng r, int s, Json v) {
+    final motive = [...(v['motive']! as Json).entries]..shuffleMit(r);
+    return {
+      'ordnen': false,
+      'figuren': [
+        for (final m in motive.take(const [1, 2, 3, 4, 5][s])) {'id': m.key, 'motiv': m.key, 'text': _t(m.value)},
       ],
     };
   }

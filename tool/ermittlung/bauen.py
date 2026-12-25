@@ -144,6 +144,8 @@ class Drehbuch:
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn die Zeile noch nicht dran ist oder man nach dem Falschen greift
+        if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'drahtschatten' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn diese Zeile zu weit oben steht
         if zeichen == '!' and teil.typ == 'zettel' and any(w == 'handgriff' and 'magnettafel' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn dieser Zettel am falschen Platz hängt
         if zeichen == '!' and teil.typ == 'satz' and any(w == 'handgriff' and 'protokoll' in t for _, w, t in b.texte):
@@ -536,6 +538,22 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             elif t.typ == 'daneben':
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('figur', 'anfang', 'kopf', 'ordnung', 'stimmt') and szene['handgriff'] == 'drahtschatten':
+            if t.typ == 'figur':
+                # `+figur hammer motiv=hammer`, in der richtigen Reihenfolge, darunter die Zeile fürs Blatt und in der nächsten, was gesagt
+                # wird, wenn man das Bild erkennt. Mit `! `, was gesagt wird, wenn die Zeile beim Stempeln zu weit oben steht
+                motive = re.findall(r"^    '(\w+)': \(\) => \[", (WURZEL / 'lib/handgriffe/drahtmotive.dart').read_text(encoding='utf-8'), re.M)
+                if not zeilen or t.werte.get('motiv', t.id) not in motive:
+                    raise Fehler(f'Zeile {t.nr}: `+figur` braucht eine Zeile und eins der Motive {", ".join(motive)}')
+                x = {'id': t.id, 'motiv': t.werte.get('motiv', t.id), 'text': zusammen(d, zeilen[:1])}
+                if zeilen[1:]:
+                    x['gut'] = zusammen(d, zeilen[1:])
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('figuren', []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

@@ -754,6 +754,22 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const drahtschattenSzene = <String, Object?>{
+  'handgriff': 'drahtschatten',
+  'id': 'drahtschatten',
+  'titel': 'Donnerstag, der Reihe nach',
+  'auftrag': 'Dreh den Draht.',
+  'kopf': 'Protokoll',
+  'ordnung': 'Jetzt die Reihenfolge.',
+  'stimmt': 'Es stimmt.',
+  'figuren': [
+    {'id': 'hammer', 'motiv': 'hammer', 'text': 'Clara nimmt den Hammer.', 'gut': 'Der Hammer.'},
+    {'id': 'grammophon', 'motiv': 'grammophon', 'text': 'Sie stellt die Musik an.', 'frueh': 'Das Kissen war schon leer.'},
+    {'id': 'kurbel', 'motiv': 'kurbel', 'text': 'Sie dreht die Kurbel am Telefon.', 'gut': 'Das Telefon.', 'frueh': 'Noch nicht.'},
+    {'id': 'siegel', 'motiv': 'siegel', 'text': 'Sie schließt die Tür.', 'frueh': 'Erst klingelte es.'},
+  ],
+};
+
 const magnettafelSzene = <String, Object?>{
   'handgriff': 'magnettafel',
   'id': 'magnettafel',

@@ -90,6 +90,7 @@ FAECHER = {
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
     'dunkelgang': (['Im Dunkeln', 'In the dark'], ['Links, rechts, und dann geht das Licht aus.', 'Left, right, and then the lights go out.'], 'handabdruck', '2F3450'),
+    'drahtschatten': (['Drahtschatten', 'Wire shadows'], ['Ein Knäuel aus Draht vor der Lampe drehen, bis sein Schatten ein Bild wird.', 'Turn a tangle of wire in front of the lamp until its shadow makes a picture.'], 'draht', 'A8763A'),
     'magnettafel': (['Magnettafel', 'Magnetic board'], ['Spuren lesen, Zettel aufhängen und festhalten, wenn jemand gegen die Wand tanzt.', 'Read the traces, hang the notes, and hold on when somebody dances into the wall.'], 'aushang', '5C6E9A'),
     'protokoll': (['Schreibmaschine', 'Typewriter'], ['Links und rechts im Wechsel tippen, auf die Klingel hören und den letzten Punkt nicht zu zart setzen.', 'Type left and right in turn, listen for the bell, and don’t be too gentle with the last full stop.'], 'schreibmaschine', '7FA393'),
     'diktat': (['Diktat', 'Dictation'], ['Satz für Satz vorsprechen, nicht schneller als der Bleistift, und finden, was falsch angekommen ist.', 'Dictate sentence by sentence, no faster than the pencil, and find what was misheard.'], 'feder', '3D5245'),
@@ -783,6 +784,31 @@ AUFGABEN['schraffur'] = dict(
         dict(text=['Treffen um acht.\nBring Kuchen.\nUnd niemand\nweckt Hugo.', 'Meet at eight.\nBring cake.\nAnd nobody\nwakes Hugo.'], gruss='Alwine', wort=['Bring Kuchen', 'Bring cake'],
              fund=[['Der Plan', 'The plan'], ['Es war sein Geburtstag. Er hat ihn vollständig verschlafen und fand ihn schön.', 'It was his birthday. He slept right through it and thought it was lovely.']]),
     ],
+)
+
+# --- Drahtknäuel im Lampenlicht: ein Motiv aus `lib/handgriffe/drahtmotive.dart` und was unter dem Schatten steht ---
+AUFGABEN['drahtschatten'] = dict(
+    titel=[['Nur Draht', 'Only wire'], ['Einmal drehen, bitte', 'Give it a turn, please'], ['Was der Schatten weiß', 'What the shadow knows']],
+    auftrag=['Dreh den Draht im Licht, bis sein Schatten ein Bild wird.', 'Turn the wire in the light until its shadow makes a picture.'],
+    ende=[['Von allen anderen Seiten bleibt es ein Knäuel. Das gilt auch für Hugo.', 'From every other side it is still a tangle. The same goes for Hugo.'], ['Die Lampe geht aus, und auf dem Tisch liegt wieder nur Draht.', 'The lamp goes out, and there is only wire on the table again.']],
+    hilfen=[['Zieh langsam. Je näher du bist, desto heller brennt die Lampe.', 'Drag slowly. The closer you are, the brighter the lamp burns.'], ['Dreh erst von links nach rechts, dann kipp es ein wenig.', 'First turn it from left to right, then tilt it a little.']],
+    motive=dict(
+        haus=['Ein Haus. Gundula sagt, es zieht.', 'A house. Gundula says there is a draught.'],
+        fisch=['Ein Fisch. Er hat noch nie Wasser gesehen.', 'A fish. It has never seen water.'],
+        schluessel=['Ein Schlüssel. Fridolin sucht schon das Schloss dazu.', 'A key. Fridolin is already looking for the lock.'],
+        kanne=['Eine Teekanne. Die einzige, die nicht tropft.', 'A teapot. The only one that doesn’t drip.'],
+        schere=['Eine Schere. Sie schneidet nicht, sie sieht nur so aus.', 'A pair of scissors. It doesn’t cut, it only looks that way.'],
+        hut=['Ein Hut. Von hinten übrigens auch.', 'A hat. From behind too, by the way.'],
+        katze=['Eine Katze. Sie sieht dich schon die ganze Zeit an.', 'A cat. It has been looking at you all along.'],
+        schiff=['Ein Schiff. Es wartet nur noch auf das Meer.', 'A ship. All it is waiting for is the sea.'],
+        brille=['Eine Brille. Balduin sucht sie seit Dienstag.', 'A pair of glasses. Balduin has been looking for them since Tuesday.'],
+        vogel=['Ein Vogel. Er singt nicht, er rostet.', 'A bird. It doesn’t sing, it rusts.'],
+        herz=['Ein Herz. Elfi sagt, es ist für niemanden Bestimmtes.', 'A heart. Elfi says it isn’t for anyone in particular.'],
+        schirm=['Ein Schirm. Ganz dicht ist er nicht.', 'An umbrella. It isn’t entirely waterproof.'],
+        grammophon=['Ein Grammophon. Carlotta singt schon mit.', 'A gramophone. Carlotta is already singing along.'],
+        kurbel=['Ein alter Fernsprecher. Es ist gerade besetzt.', 'An old telephone. The line is busy at the moment.'],
+        platte=['Ein Plattenspieler. Die Platte hängt, aber sehr schön.', 'A record player. The record is stuck, but beautifully so.'],
+    ),
 )
 
 AUFGABEN['locken'] = dict(

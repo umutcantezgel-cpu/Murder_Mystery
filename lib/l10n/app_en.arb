@@ -5026,5 +5026,11 @@
   "handgriff_magnettafel_noch": "A few are back on the floor.",
   "handgriff_magnettafel_falsch": "That one belongs somewhere else.",
   "handgriff_magnettafel_tipp_paar": "This note belongs in this place.",
-  "handgriff_magnettafel_tipp_halt": "You hold everything at once."
+  "handgriff_magnettafel_tipp_halt": "You hold everything at once.",
+  "handgriff_drahtschatten_auftrag": "Turn the wire in the light until its shadow makes a picture.",
+  "handgriff_drahtschatten_hilfe": "Take a tangle from the table, then turn it in the light.",
+  "handgriff_drahtschatten_ordnen": "Drag the lines into the right order, then stamp the sheet.",
+  "handgriff_drahtschatten_frueh": "This line is too far up.",
+  "handgriff_drahtschatten_tipp_dreh": "The wire turns a little by itself.",
+  "handgriff_drahtschatten_tipp_zeile": "One line moves to where it belongs."
 }

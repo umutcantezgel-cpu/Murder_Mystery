@@ -16054,4 +16054,27 @@ class LEn extends L {
 
   @override
   String get handgriff_magnettafel_tipp_halt => 'You hold everything at once.';
+
+  @override
+  String get handgriff_drahtschatten_auftrag =>
+      'Turn the wire in the light until its shadow makes a picture.';
+
+  @override
+  String get handgriff_drahtschatten_hilfe =>
+      'Take a tangle from the table, then turn it in the light.';
+
+  @override
+  String get handgriff_drahtschatten_ordnen =>
+      'Drag the lines into the right order, then stamp the sheet.';
+
+  @override
+  String get handgriff_drahtschatten_frueh => 'This line is too far up.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_dreh =>
+      'The wire turns a little by itself.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_zeile =>
+      'One line moves to where it belongs.';
 }

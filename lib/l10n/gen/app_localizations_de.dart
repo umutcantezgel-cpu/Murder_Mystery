@@ -16102,4 +16102,27 @@ class LDe extends L {
   @override
   String get handgriff_magnettafel_tipp_halt =>
       'Du hältst alles auf einmal fest.';
+
+  @override
+  String get handgriff_drahtschatten_auftrag =>
+      'Dreh den Draht im Licht, bis sein Schatten ein Bild wird.';
+
+  @override
+  String get handgriff_drahtschatten_hilfe =>
+      'Nimm ein Knäuel vom Tisch, dann dreh es im Licht.';
+
+  @override
+  String get handgriff_drahtschatten_ordnen =>
+      'Zieh die Zeilen in die richtige Reihenfolge, dann stemple.';
+
+  @override
+  String get handgriff_drahtschatten_frueh => 'Diese Zeile steht zu weit oben.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_dreh =>
+      'Der Draht dreht sich ein Stück von selbst.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_zeile =>
+      'Eine Zeile rückt an ihren Platz.';
 }

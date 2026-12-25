@@ -11900,5 +11900,17 @@
   "handgriff_magnettafel_tipp_paar": "Dieser Zettel gehört an diesen Platz.",
   "@handgriff_magnettafel_tipp_paar": {"description": "Tipp an der Magnettafel: Zettel und Platz leuchten"},
   "handgriff_magnettafel_tipp_halt": "Du hältst alles auf einmal fest.",
-  "@handgriff_magnettafel_tipp_halt": {"description": "Tipp an der Magnettafel, während jemand dagegentanzt"}
+  "@handgriff_magnettafel_tipp_halt": {"description": "Tipp an der Magnettafel, während jemand dagegentanzt"},
+  "handgriff_drahtschatten_auftrag": "Dreh den Draht im Licht, bis sein Schatten ein Bild wird.",
+  "@handgriff_drahtschatten_auftrag": {"description": "Auftrag bei den Drahtknäueln"},
+  "handgriff_drahtschatten_hilfe": "Nimm ein Knäuel vom Tisch, dann dreh es im Licht.",
+  "@handgriff_drahtschatten_hilfe": {"description": "Erste Zeile bei den Drahtknäueln"},
+  "handgriff_drahtschatten_ordnen": "Zieh die Zeilen in die richtige Reihenfolge, dann stemple.",
+  "@handgriff_drahtschatten_ordnen": {"description": "Alle Drahtbilder sind erkannt, jetzt wird geordnet"},
+  "handgriff_drahtschatten_frueh": "Diese Zeile steht zu weit oben.",
+  "@handgriff_drahtschatten_frueh": {"description": "Beim Stempeln stimmt die Reihenfolge noch nicht"},
+  "handgriff_drahtschatten_tipp_dreh": "Der Draht dreht sich ein Stück von selbst.",
+  "@handgriff_drahtschatten_tipp_dreh": {"description": "Tipp bei den Drahtknäueln"},
+  "handgriff_drahtschatten_tipp_zeile": "Eine Zeile rückt an ihren Platz.",
+  "@handgriff_drahtschatten_tipp_zeile": {"description": "Tipp beim Ordnen der Drahtbilder"}
 }

@@ -927,6 +927,26 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `drahtschatten`: Draht drehen, bis sein Schatten ein Bild wird
+
+Auf dem Tisch stehen Knäuel aus Draht. Man hält eins vor die Lampe und zieht mit dem Finger, dann dreht es sich, und an der Wand dreht sich sein
+Schatten mit. Aus genau einer Richtung wird daraus ein Bild, von hinten dasselbe im Spiegel. Je näher man ist, desto heller brennt die Lampe,
+und das letzte Stück dreht sich der Draht von selbst. Zu jedem Bild gehört eine Zeile. Sind alle erkannt, klappt das Blatt auf, man zieht die
+Zeilen in die richtige Reihenfolge und stempelt. Regeln: `drahtschatten_spiel.dart`, Bilder: `bild/drahtschatten.dart`, die Motive selbst:
+`drahtmotive.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `amt` | wer die Bilder kommentiert und wer am Ende die Reihenfolge prüft |
+| `figuren` | in der richtigen Reihenfolge, drei bis sechs: `id`, `motiv`, `text`: die Zeile dazu, `gut`: was gesagt wird, wenn man es erkennt, `frueh`: wenn die Zeile beim Stempeln zu weit oben steht |
+| `ordnen` | `false`: Nach dem letzten Bild ist Schluss, ohne Blatt |
+| `kopf`, `anfang`, `ordnung`, `stimmt`, `ende` | was oben auf dem Blatt steht, was zuerst dasteht, was gesagt wird, wenn das Ordnen beginnt und wenn der Stempel sitzt, und was zuletzt auf einer Karte steht |
+
+Motive: `hammer`, `grammophon`, `professor`, `kurbel`, `siegel`, `platte`, `haus`, `fisch`, `schluessel`, `kanne`, `schere`, `hut`, `katze`,
+`schiff`, `brille`, `vogel`, `herz`, `schirm`. Ein neues ist eine Zeile in `Drahtmotive.alle`: ein paar Züge aus `eckig`, `weich`, `bogen` und
+`kreis`, alles in einem Kreis mit dem Radius zehn. Das Knäuel entsteht daraus von selbst. Der erste Tipp dreht den halben Weg, der zweite ganz,
+und beim Ordnen rückt jeder eine Zeile an ihren Platz.
+
 ## `magnettafel`: Zettel zurück an ihre Tafel hängen
 
 An der Tafel stehen Zeiten, und an jede gehört ein Zettel mit einem Magneten. Ein paar sind heruntergefallen. Wo sie hingen, sieht man an dem,
