@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/klang.dart';
@@ -41,7 +42,7 @@ class OhrenzeugeSeite extends StatefulWidget {
   State<OhrenzeugeSeite> createState() => _OhrenzeugeSeiteState();
 }
 
-class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
+class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> with Inhaltholer<OhrenzeugeSeite> {
   final Poldi _poldi = Poldi();
   List<Kiste>? _kisten;
   (int kiste, int band)? _offen;
@@ -52,7 +53,7 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   @override
@@ -141,7 +142,7 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
 
   Widget _inhalt(BuildContext context) {
     final k = _kisten, l = L.of(context);
-    if (k == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (k == null) return wartebild(() => context.go(widget.zurueck));
     if (_offen case (final i, final b)) {
       final da = context.read<MetaStore>().baender, kiste = k[i];
       return BandSeite(

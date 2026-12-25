@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../app/einmal.dart';
 import '../game/beschattung_plan.dart';
 import '../game/schleichen.dart' show AbschnittArt;
 import '../l10n/sprache.dart';
@@ -173,7 +174,7 @@ class BeschattungsErgebnis {
 
 abstract final class Beschattungen {
   static const ordner = 'content/beschattung';
-  static final Map<String, Future<List<Beschattungsauftrag>>> _geladen = {};
+  static final _geladen = Einmal<List<Beschattungsauftrag>>();
 
   /// Nur die Kennungen, der Reihe nach (für die Startseite).
   static Future<List<String>> kennungen([AssetBundle? bundle]) async =>
@@ -183,12 +184,12 @@ abstract final class Beschattungen {
   static Future<List<Beschattungsauftrag>> laden([AssetBundle? bundle]) {
     final pfad = sprache.value == 'de' ? '$ordner/auftraege.json' : '$ordner/${sprache.value}/auftraege.json';
     Future<List<Beschattungsauftrag>> lies() async => ausJson(jsonDecode(await (bundle ?? rootBundle).loadString(pfad)) as Felder);
-    return bundle != null ? lies() : _geladen[pfad] ??= lies();
+    return bundle != null ? lies() : _geladen.hole(lies, pfad);
   }
 
   /// Lädt beim nächsten Mal neu: Was ein Test geladen hat, gehört zu dessen Uhr.
   @visibleForTesting
-  static void vergiss() => _geladen.clear();
+  static void vergiss() => _geladen.vergiss();
 
   static List<Beschattungsauftrag> ausJson(Felder j) {
     final gegenden = (j['gegenden'] as Map).cast<String, String>();

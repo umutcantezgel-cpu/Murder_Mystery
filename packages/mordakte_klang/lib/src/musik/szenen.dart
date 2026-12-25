@@ -11,6 +11,8 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_buero.dart';
+part 'szenen_stadt.dart';
 part 'szenen_burg.dart';
 part 'szenen_freibad.dart';
 part 'szenen_fruehling.dart';
@@ -701,6 +703,37 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_treppensingt': (_treppensingt, -23),
   'szene_muenzerollt': (_muenzerollt, -26),
   'szene_muenzelegt': (_muenzelegt, -26),
+  'szene_geigewarm': (_geigewarm, -26),
+  'szene_zweibleistifte': (_zweibleistifte, -31),
+  'szene_dackelschnarcht': (_dackelschnarcht, -29),
+  'szene_duscheregnet': (_duscheregnet, -27),
+  'szene_hausseufzt': (_hausseufzt, -26),
+  'szene_modellbahn': (_modellbahn, -27),
+  'szene_kesselzufrieden': (_kesselzufrieden, -26),
+  'szene_rohrwird': (_rohrwird, -28),
+  'szene_dreistempel': (_dreistempel, -25),
+  'szene_birnenbiss': (_birnenbiss, -30),
+  'szene_ofenuhr': (_ofenuhr, -30),
+  'szene_ofenglut': (_ofenglut, -31),
+  'szene_birnedreht': (_birnedreht, -29),
+  'szene_ruderhymne': (_ruderhymne, -28),
+  'szene_beschwerdewalzer': (_beschwerdewalzer, -26),
+  'szene_festpfiff': (_festpfiff, -25),
+  'szene_abendpfiff': (_abendpfiff, -28),
+  'szene_festgeige': (_festgeige, -24),
+  'szene_tropfenaufdema': (_tropfenaufdema, -25),
+  'szene_tropfenpause': (_tropfenpause, -26),
+  'szene_streichholz': (_streichholz, -27),
+  'szene_laternenkette': (_laternenkette, -25),
+  'szene_marktklatscht': (_marktklatscht, -25),
+  'szene_radinfis': (_radinfis, -26),
+  'szene_zweibesen': (_zweibesen, -29),
+  'szene_mittwochstango': (_mittwochstango, -25),
+  'szene_kinderjubel': (_kinderjubel, -24),
+  'szene_futterdose': (_futterdose, -26),
+  'szene_brunnenwalzer': (_brunnenwalzer, -28),
+  'szene_handglocke': (_handglocke, -26),
+  'szene_abgeholt': (_abgeholt, -25),
   'szene_saalruhig': (_saalruhig, -28),
   'szene_blattfaellt': (_blattfaellt, -34),
   'szene_handtascheauf': (_handtascheauf, -29),

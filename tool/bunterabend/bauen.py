@@ -11,7 +11,7 @@ from pathlib import Path
 HIER = Path(__file__).parent
 WURZEL = HIER.parent.parent
 VERBOTEN = re.compile(r'\b(wein|bier|schnaps|sekt|zigarett\w*|zigarre\w*|rauchen|blut\w*|droge\w*|wine|beer|whisky|cigar\w*|smoking|blood|gore)\b', re.I)
-NUMMERN = ('verhoer', 'geschichten', 'skizze', 'zug', 'wette', 'unruh', 'vonuns', 'glas', 'zwoelf', 'tat')
+NUMMERN = ('verhoer', 'geschichten', 'skizze', 'zug', 'wette', 'unruh', 'geruecht', 'vonuns', 'glas', 'zwoelf', 'tat')
 ANSAGEN = ('eroeffnung', *NUMMERN, 'umgestellt', 'letzte')
 TAFEL = ('fuehrt', 'knapp', 'wechsel', 'schluss')
 

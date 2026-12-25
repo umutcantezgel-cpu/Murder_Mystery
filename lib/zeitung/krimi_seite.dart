@@ -7,6 +7,8 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../kabinett/verschicken.dart';
 import '../klang/klang.dart';
+import '../klang/szenenstimmen.dart';
+import '../klang/vorleser.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
@@ -36,6 +38,7 @@ class KrimiSpiel extends StatefulWidget {
 
 class _KrimiSpielState extends State<KrimiSpiel> {
   final _neuester = GlobalKey();
+  final _stimmen = Szenenstimmen(['zeitung_krimi']);
 
   Wochenkrimi get _k => widget.krimi;
   bool get _band => _k.nummer != null;
@@ -48,6 +51,12 @@ class _KrimiSpielState extends State<KrimiSpiel> {
     // Wer schon miträt, kennt den Anfang: gleich zum neuesten Teil.
     final s = widget.stand.krimi(_kennung);
     if (_da > 1 && !s.gelesen && (_band || s.tipp >= 0 || s.gestrichen.isNotEmpty)) _zumNeuesten(Duration.zero);
+  }
+
+  @override
+  void dispose() {
+    _stimmen.dispose();
+    super.dispose();
   }
 
   void _zumNeuesten(Duration dauer) => WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -77,13 +86,21 @@ class _KrimiSpielState extends State<KrimiSpiel> {
     Widget teil(int nr, String text) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(nr == Wochenkrimi.sonntag ? l.zeitung_krimi_so_war_es : _tag(nr), key: nr == _da ? _neuester : null, style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 24 : 21, height: 1.15)),
+        Row(
+          key: nr == _da ? _neuester : null,
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(nr == Wochenkrimi.sonntag ? l.zeitung_krimi_so_war_es : _tag(nr), style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 24 : 21, height: 1.15)),
+              ),
+            ),
+            Hoerknopf(key: ValueKey('krimi-hoeren-$nr'), stimmen: _stimmen, zeilen: [(null, text)], farbe: MDruck.tinte, farbeAn: rotstift),
+          ],
         ),
         const Druckstrich(luft: 6),
         const SizedBox(height: 2),
-        Text(text, style: lesen),
+        Lesezeile(stimmen: _stimmen, text: text, farbe: textmarker, child: Text(text, style: lesen)),
         const SizedBox(height: 22),
       ],
     );

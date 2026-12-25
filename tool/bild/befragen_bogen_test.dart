@@ -1,7 +1,7 @@
 // Bildwerkstatt: die Gespräche einer Akte („Selbst fragen“), Schritt für Schritt.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 // Keine Behauptungen. Aufruf: AKTE=ravensmoor NUR=e1_1_zofe flutter test tool/bild/befragen_bogen_test.dart
-//   →  build/bild/frage_<stelle>_<nr>.png   (GERAET=quer|pc)
+//   →  build/bild/frage_<stelle>_<nr>.png   (GERAET=quer|pc, BRUCH=1: beim Schweigen einmal zu früh losgelassen)
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -87,6 +87,14 @@ void main() {
             await t.tap(find.widgetWithText(Antwortbalken, saetze.firstWhere((s) => s.falsch).text));
           case Schweigen(:final sekunden):
             await bild();
+            if (Platform.environment['BRUCH'] != null) {
+              // Zu früh losgelassen: der Satz der Person und was zu tun ist.
+              final zuFrueh = await t.startGesture(t.getCenter(find.byKey(const Key('befragen-halten'))));
+              await laufe(2);
+              await zuFrueh.up();
+              await laufe(1);
+              await bild();
+            }
             final g = await t.startGesture(t.getCenter(find.byKey(const Key('befragen-halten'))));
             await laufe(sekunden * 0.55);
             await bild();

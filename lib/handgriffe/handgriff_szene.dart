@@ -4,6 +4,7 @@ import '../ermittlung/bausteine.dart' show Sprecher;
 import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'augen.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
 import 'beistand.dart';
@@ -20,6 +21,7 @@ import 'daneben.dart';
 import 'dietrich.dart';
 import 'dienst.dart';
 import 'diktat.dart';
+import 'drahtschatten.dart';
 import 'dunkelgang.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
@@ -40,10 +42,15 @@ import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
+import 'magnettafel.dart';
 import 'maschine.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
+import 'doppellupe.dart';
+import 'klebelade.dart';
+import 'kuerzen.dart';
 import 'pantomime.dart';
+import 'protokoll.dart';
 import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
@@ -75,6 +82,7 @@ import 'wand.dart';
 import 'wenden.dart';
 import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
+import 'zeitraffer.dart';
 import 'zwerge.dart';
 import 'zwinkern.dart';
 
@@ -185,6 +193,14 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.augen => Augen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zeitraffer => Zeitraffer(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kuerzen => Kuerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.drahtschatten => Drahtschatten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.magnettafel => Magnettafel(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.diktat => Diktat(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dienst => Dienstabend(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.souffleur => Souffleur(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

@@ -24,6 +24,7 @@ import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
 import '../klang/plattenkiste.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
@@ -86,7 +87,11 @@ class BueroSeiteState extends State<BueroSeite> {
     if (_meta.ermittlungFertig(BueroSeite.ab) != null) unawaited(_lade());
   }
 
+  /// Die Hausleute reden aus dem einen Band, wer klopft, aus dem anderen (`werkstatt/stimme.py buero`).
+  Szenenstimmen? _stimmen;
+
   Future<void> _lade() async {
+    _stimmen = Szenenstimmen(const ['buero', 'buero_besuch']);
     try {
       final (daten, buch, lage) = await (Ermittlungen.ort('detektei'), Besuchsbuch.laden(), Aktenlage.laden()).wait;
       final katalog = await Moebelkatalog.laden(daten);
@@ -123,6 +128,7 @@ class BueroSeiteState extends State<BueroSeite> {
     _fokus.dispose();
     unawaited(karte?.dispose());
     leben?.buero.dispose();
+    _stimmen?.dispose();
     super.dispose();
   }
 
@@ -384,7 +390,8 @@ class BueroSeiteState extends State<BueroSeite> {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) => didPop ? null : _zurueck(),
       child: KapitelMusik(
-        akte: 'detektei',
+        akte: 'buero',
+        druck: math.min(1, (leben?.fuelle ?? 0) + (_besuch == null ? 0 : 0.25)),
         szene: blatt == Bueroblatt.gespraech ? Kapitelszene.gespraech : Kapitelszene.erkunden,
         tag: (leben?.zeit ?? 'tag') == 'tag',
         child: Builder(builder: _seite),
@@ -498,7 +505,7 @@ class BueroSeiteState extends State<BueroSeite> {
     Bueroblatt.keines => const SizedBox.shrink(),
     Bueroblatt.gespraech => KeyedSubtree(
       key: _gespraech!.key,
-      child: Gespraechsblatt(key: _blattZustand, saetze: _gespraech!.saetze, person: _person, antworten: _gespraech!.antworten, onEnde: _gespraech!.danach),
+      child: Gespraechsblatt(key: _blattZustand, saetze: _gespraech!.saetze, person: _person, antworten: _gespraech!.antworten, stimmen: _stimmen, onEnde: _gespraech!.danach),
     ),
     Bueroblatt.ansehen => _ansehen(context),
     Bueroblatt.platten => _tafel(breite: 760, [

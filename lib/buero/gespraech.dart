@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../einsatz/bausteine.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
@@ -9,13 +10,16 @@ import 'besuch.dart';
 
 /// Ein Gespräch Satz für Satz, am Ende die Antworten.
 class Gespraechsblatt extends StatefulWidget {
-  const Gespraechsblatt({super.key, required this.saetze, required this.person, this.antworten = const [], required this.onEnde});
+  const Gespraechsblatt({super.key, required this.saetze, required this.person, this.antworten = const [], this.stimmen, required this.onEnde});
 
   final List<Satz> saetze;
 
   /// Name und Aussehen zu einer Kennung.
   final (String, LookDef)? Function(String wer) person;
   final List<Antwortweg> antworten;
+
+  /// Liest jeden Satz vor, sobald er dasteht.
+  final Szenenstimmen? stimmen;
 
   /// Mit der Nummer der Antwort, wenn es welche gab.
   final void Function(int? antwort) onEnde;
@@ -32,10 +36,26 @@ class GespraechsblattState extends State<Gespraechsblatt> {
   bool get _letzter => _i + 1 >= _saetze.length;
   bool get _fragt => _letzter && _antwort == null && widget.antworten.isNotEmpty;
 
+  void _sprich() => widget.stimmen?.sprich(_saetze[_i].wer, _saetze[_i].text);
+
+  @override
+  void initState() {
+    super.initState();
+    _sprich();
+  }
+
+  @override
+  void dispose() {
+    widget.stimmen?.still();
+    super.dispose();
+  }
+
   /// Weiter zum nächsten Satz; mitten in einer Frage geht es nur mit einer Antwort weiter.
   void weiter() {
     if (_fragt) return;
-    _letzter ? widget.onEnde(_antwort) : setState(() => _i++);
+    if (_letzter) return widget.onEnde(_antwort);
+    setState(() => _i++);
+    _sprich();
   }
 
   void _waehle(int i) {
@@ -46,6 +66,7 @@ class GespraechsblattState extends State<Gespraechsblatt> {
       _saetze = danach;
       _i = 0;
     });
+    _sprich();
   }
 
   String? _imBild;
@@ -85,7 +106,18 @@ class GespraechsblattState extends State<Gespraechsblatt> {
                           child: AnimatedOpacity(
                             opacity: spricht ? 1 : 0.6,
                             duration: MBewegung.schnell(context),
-                            child: LebendesPortrait(key: ValueKey(_imBild), look: person.$2, size: bild, stimmung: PortraitStimmung.freundlich, spricht: spricht, kante: f.akzent, accent: f.akzent),
+                            child: ListenableBuilder(
+                              listenable: Listenable.merge([widget.stimmen]),
+                              builder: (_, _) => LebendesPortrait(
+                                key: ValueKey(_imBild),
+                                look: person.$2,
+                                size: bild,
+                                stimmung: PortraitStimmung.freundlich,
+                                spricht: spricht && (widget.stimmen?.redet(wer, satz.text) ?? true),
+                                kante: f.akzent,
+                                accent: f.akzent,
+                              ),
+                            ),
                           ),
                         ),
                       ),

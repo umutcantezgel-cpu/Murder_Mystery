@@ -226,7 +226,7 @@ class _EinladungSeiteState extends State<EinladungSeite> {
   late final Future<(AkteInfo, Gastgeberzettel)?> _laden = _bereiten();
 
   Future<(AkteInfo, Gastgeberzettel)?> _bereiten() async {
-    final akten = await AktenKatalog.laden().catchError((Object _) => const <AkteInfo>[]);
+    final akten = await AktenKatalog.laden();
     final akte = akten.where((a) => a.id == widget.akteId).firstOrNull;
     final zettel = await Gastgeberzettel.laden(widget.akteId);
     if (akte == null || zettel?.einladung == null || !mounted) return null;
@@ -307,7 +307,7 @@ class _EinladungSeiteState extends State<EinladungSeite> {
                           child: _vorschau(l, daten.$1, daten.$2.einladung!),
                         ),
                   child: daten == null
-                      ? Text(snap.connectionState == ConnectionState.done ? l.detektei_akte_unbekannt : l.abend_laedt, style: MSchrift.von(context).leise)
+                      ? Text(snap.hasError ? l.detektei_akten_fehler : snap.connectionState == ConnectionState.done ? l.detektei_akte_unbekannt : l.abend_laedt, style: MSchrift.von(context).leise)
                       : _formular(l, daten.$1, daten.$2.einladung!),
                 ),
               );

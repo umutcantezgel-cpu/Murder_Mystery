@@ -69,7 +69,7 @@ class Zeitungsrahmen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Semantics(header: true, child: Text(titel, maxLines: 1, overflow: TextOverflow.ellipsis, style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 32 : 22, height: 1.1))),
+                          Semantics(header: true, child: FittedBox(fit: BoxFit.scaleDown, child: Text(titel, maxLines: 1, style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 32 : 22, height: 1.1)))),
                           Text(unter, maxLines: 1, overflow: TextOverflow.ellipsis, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 17 : 14.5, height: 1.2, color: MDruck.tinteLeiseKlar)),
                         ],
                       ),

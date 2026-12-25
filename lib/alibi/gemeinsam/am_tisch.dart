@@ -109,15 +109,22 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
 
   /// So lange wartet man höflich, dann darf man die anderen überspringen.
   static const geduld = Duration(seconds: 25);
+
+  /// Läuft im Spiel eine Uhr, wartet man wenigstens, bis sie um ist.
+  Duration get geduldsfaden => geduld;
   Timer? _geduld, _rufUhr;
   bool ungeduldig = false;
   ({String von, String ruf})? _ruf;
 
   String get meineId => runde.ich;
 
+  /// Wer bei der letzten Meldung vor dem Gerät saß.
+  late String _wer;
+
   @override
   void initState() {
     super.initState();
+    _wer = meineId;
     if (neben == null) Wachhalter.instanz.an();
   }
 
@@ -193,6 +200,11 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   void _rundeNeu() {
     if (!mounted) return;
     _platziere();
+    if (_wer != meineId) {
+      // Das Gerät ist weitergewandert: Was die Person davor angetippt hat, geht niemanden etwas an.
+      _wer = meineId;
+      neuerSchritt();
+    }
     setState(() {});
   }
 
@@ -212,7 +224,9 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     ungeduldig = false;
     neuerSchritt();
     _geduld?.cancel();
-    _geduld = Timer(geduld, () => setState(() => ungeduldig = true));
+    // Wer noch fehlt, sitzt daneben und sieht es selbst.
+    if (runde.einGeraet) return;
+    _geduld = Timer(geduldsfaden, () => setState(() => ungeduldig = true));
   }
 
   void _wink(String von, Object? was) {

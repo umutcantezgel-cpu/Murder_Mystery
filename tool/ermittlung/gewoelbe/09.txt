@@ -233,23 +233,11 @@ Tomasz schiebt sie mit einem Finger zurück in die Mitte. Er sagt etwas auf Poln
 = In a left turn it wants to go right. In a right turn it wants to go left.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_buch9 art=auswahl
+@raetsel r_buch9 art=handgriff
 # Ein Eintrag im Juni
 = An entry in June
-„Ein Haus voller guter Sätze. Man möchte sie alle zu Ende lesen. M. E.“ Was kannst du mit Sicherheit sagen?
-= “A house full of good sentences. One would like to read every one of them to the end. M. E.” What can you say for certain?
-$ loesung: [2, 3]
-+optionen
-Marlies Engel war im Juni auf der Burg
-= Marlies Engel was at the castle in June
-Dieselbe Hand hat sich im Gästebuch des Schlosses eingetragen
-= The same hand signed the guest book at the other castle
-Wer das schrieb, hatte die Zettel am Nagelbrett gelesen
-= Whoever wrote this had read the slips on the nail board
-Der Burgwart hat es selbst geschrieben
-= The warden wrote it himself
-Der Eintrag ist eine Lüge
-= The entry is a lie
+Links der Juni, rechts dein Foto aus dem Schloss. Ist das dieselbe Hand?
+= June on the left, your photo from the castle on the right. Is it the same hand?
 ? Schwarze Tinte, sehr gerade. Wo hast du das vor einer Woche gesehen?
 = Black ink, very straight. Where did you see that a week ago?
 ? „Gute Sätze“, die man zu Ende lesen möchte. Wo hängen hier halbe Sätze?
@@ -258,6 +246,49 @@ Der Eintrag ist eine Lüge
 = Two letters don’t prove a name.
 ! Sie hat nicht gelogen. Sie wollte sie wirklich zu Ende lesen. Sie wollte nur nicht, dass es jemand anderes tut.
 = She didn’t lie. She really did want to read them to the end. She just didn’t want anybody else to.
+$ handgriff: "doppellupe"
+$ holz: "3E332C"
++blatt links papier=buch schrift=hand fehler=M:haken,.:strich
+# Das Besucherbuch der Burg
+= The castle visitors’ book
+Ein Haus voller guter Sätze.
+= A house full of good sentences.
+Man möchte sie alle
+= One would like to read all
+zu Ende lesen.
+= of them to the end.
+M. E.
+= M. E.
++blatt rechts papier=foto schrift=hand fehler=M:haken,.:strich
+# Dein Foto vom Gästebuch der Stiftung
+= Your photo of the foundation’s visitors’ book
+Ein Haus mit Profil.
+= A house with a fine profile.
+Und sein Verwalter
+= And its manager
+erst recht.
+= even more so.
+M. E.
+= M. E.
++anfang
+Das Foto hast du damals nur gemacht, weil dir die Schrift so gerade vorkam. Jetzt kommt beides unter Fatmas Glas.
+= You only took the photo back then because the handwriting looked so straight. Now both of them go under Fatma’s glass.
++paar zeichen=M gleich=ja
+Beide fangen mit demselben kleinen Haken an. Den macht niemand mit Absicht.
+= Both begin with the same little hook. Nobody puts that there on purpose.
++paar zeichen=. gleich=ja
+Das sind gar keine Punkte. Das sind kleine Striche. Sie hebt die Feder, bevor der Satz zu Ende ist.
+= Those aren’t full stops at all. They are little strokes. She lifts the pen before the sentence is over.
++stelle blatt=links
+# Welche Zeile verrät, dass sie die halben Zettel gelesen hat?
+= Which line shows that she read the half slips?
+zu Ende lesen.
+= of them to the end.
+> Zu Ende lesen will nur, wer schon angefangen hat. Sie stand vor dem Nagelbrett.
+= You only want to read to the end if you have already begun. She stood in front of the nail board.
++gewoehnlich
+Schön geschrieben. Das lernt man in der Schule.
+= Nicely written. They teach you that at school.
 
 @raetsel r_schrauben9 art=handgriff
 # Drei Schrauben

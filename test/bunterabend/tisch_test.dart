@@ -12,7 +12,7 @@ void main() {
   final de = vorratVonPlatte('de').regeln, en = vorratVonPlatte('en').regeln;
   final namen = ['Ada', 'Ben', 'Cem', 'Dora', 'Emil', 'Fee', 'Gus', 'Hanne'];
   List<Object?> sitz(Iterable<String> wer) => ['sitz', for (final n in wer) [n.toLowerCase(), n]];
-  List<Object?> los(int saat, {int laenge = 0, int folge = -1}) => ['los', saat, laenge, 1, <String>[], <int>[], <int>[], de.fassung, 'de', folge];
+  List<Object?> los(int saat, {int laenge = 0, int folge = -1}) => ['los', saat, laenge, 1, <String>[], <int>[], <int>[], de.fassung, 'de', folge, 0];
 
   test('Ein kurzer Abend zu dritt: erst eine Frage, dann große Nummern, die letzte zählt doppelt', () {
     expect(en.fassung, de.fassung, reason: 'beide Sprachen haben dasselbe Programm');
@@ -92,7 +92,7 @@ void main() {
       gesehen.addAll(a.programm);
       expect(a.nr, a.programm.length - 1);
       expect(a.leute.every((p) => p.punkte <= a.hoechstpunkte), isTrue);
-      groesster = math.max(groesster, jsonEncode(liste).length);
+      groesster = math.max(groesster, [for (final z in liste) jsonEncode(z).length].reduce(math.max));
       // Wer später dazukommt, spielt die ganze Liste nach und landet an derselben Stelle.
       final neu = Buntertisch(de);
       for (final z in liste) {
@@ -101,7 +101,7 @@ void main() {
       expect(bild(neu), bild(a));
     }
     expect(gesehen, Nummernart.values.toSet());
-    expect(groesster, lessThan(60000), reason: 'die ganze Liste muss in eine Nachricht passen');
+    expect(groesster, lessThan(10000), reason: 'jeder Zug muss in eine Nachricht passen, die ganze Liste geht in Stücken');
   });
 
   test('Hinter dem Vorhang: Wer eine Nummer gewinnt, findet etwas, und Zeigen, Schweigen und der richtige Verdacht zählen', () {

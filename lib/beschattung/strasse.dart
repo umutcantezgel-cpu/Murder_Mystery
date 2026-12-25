@@ -13,6 +13,7 @@ import '../game/input/erste_schritte.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../klang/geschichte.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -29,7 +30,7 @@ typedef Strassenbilanz = ({List<Aufnahme> aufnahmen, int stutzer, int fehler});
 
 /// Der Auftrag auf der Straße: alle Abschnitte nacheinander, mit Kamera.
 class StrassenSpiel extends StatefulWidget {
-  const StrassenSpiel({super.key, required this.auftrag, required this.daten, required this.onFertig, required this.onRaus, this.ab = 0, this.wartet = false});
+  const StrassenSpiel({super.key, required this.auftrag, required this.daten, required this.onFertig, required this.onRaus, this.stimmen, this.ab = 0, this.wartet = false});
   final Beschattungsauftrag auftrag;
 
   /// Erster Abschnitt (Bildwerkstatt).
@@ -42,6 +43,9 @@ class StrassenSpiel extends StatefulWidget {
   final PartyDaten Function(int abschnitt) daten;
   final void Function(Strassenbilanz bilanz) onFertig;
   final VoidCallback onRaus;
+
+  /// Damit man hört, was Leute auf der Straße vor sich hin sagen.
+  final Szenenstimmen? stimmen;
 
   @override
   State<StrassenSpiel> createState() => StrassenSpielState();
@@ -77,6 +81,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     umgezogen: umgezogen,
     aufnahmen: _aufnahmen,
     onEnde: _ende,
+    stimmen: widget.stimmen,
     onHinweis: sage,
   )
     ..eigenesAussehen = detektivAussehen(context.read<MetaStore>())
@@ -190,7 +195,8 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
         if (didPop) return;
         if (karte.sucher) return karte.hebeKamera(false);
         if (_abbruch) return _auf(() => _abbruch = false);
-        if (_frei) _auf(() => _abbruch = true);
+        // Auch vor dem Losgehen und wenn man aufgeflogen ist; wer bleibt, steht wieder davor.
+        if (!widget.wartet) _auf(() => _abbruch = true);
       },
       child: _mitMusik(
         Scaffold(
