@@ -25,6 +25,7 @@ import '../meta/meta_store.dart';
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
+import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'dienstausweis.dart';
@@ -1040,7 +1041,7 @@ class _ProfilEintrag extends StatelessWidget {
     final name = meta.name ?? l.name_default;
     return MergeSemantics(
       child: _Eintrag(
-        bild: MPortrait(look: detektivAussehen(meta), groesse: 46),
+        bild: MPortrait(look: detektivAussehen(meta), groesse: 46, stimmung: PortraitStimmung.freundlich),
         titel: l.detektei_profil,
         hinweis: '$name, ${l.rankName(meta.rank)}',
         onTap: () => context.go(Routes.profile),

@@ -184,7 +184,7 @@ class Gesichtskachel extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               maxWidth: breite * 1.1,
               maxHeight: breite * 1.1,
-              child: Portrait(look: look, size: breite * 1.04, background: false),
+              child: Portrait(look: look, size: breite * 1.04, background: false, stimmung: PortraitStimmung.freundlich),
             ),
           ),
         ),
