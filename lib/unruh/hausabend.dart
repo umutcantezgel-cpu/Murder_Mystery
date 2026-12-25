@@ -63,17 +63,17 @@ class Hausabend implements Tischregeln {
   /// Auf wen das Programm nach dem Ergebnis noch wartet.
   List<int> get fehlen => imProgramm && phase == Abendstand.danach ? [for (final (i, s) in sitze.indexed) if (!bereit(s.$1)) i] : const [];
 
-  /// Wie die Leute sich aufteilen: bei [zwei] in zwei Hälften, sonst alle zusammen. An den Schrank geht, wer dort bisher am
-  /// seltensten stand. Mit derselben [saat] kommt immer dasselbe heraus.
-  List<List<String>> aufteilung({required bool zwei, required int saat}) {
+  /// Mischt alle durch: bei [zwei] in zwei Hälften, sonst alle zusammen. Mit derselben [saat] kommt immer dasselbe heraus.
+  List<List<String>> mische({required bool zwei, required int saat}) {
     final wer = [for (final (id, _) in sitze) id]..shuffle(math.Random(saat)), haelfte = zwei ? (wer.length / 2).ceil() : wer.length;
-    List<String> reihe(Iterable<String> leute) {
-      final alle = leute.toList(), oft = {for (final id in alle) id: _dran[id] ?? 0}, vorn = alle.reduce((a, b) => oft[b]! < oft[a]! ? b : a);
-      return [vorn, ...alle.where((id) => id != vorn)];
-    }
-
-    return [reihe(wer.take(haelfte)), if (zwei) reihe(wer.skip(haelfte))];
+    return stelleAuf([wer.sublist(0, haelfte), if (zwei) wer.sublist(haelfte)]);
   }
+
+  /// Stellt in jeder Mannschaft nach vorn, wer bisher am seltensten am Schrank stand.
+  List<List<String>> stelleAuf(List<List<String>> teams) => [
+    for (final t in teams)
+      if (t.reduce((a, b) => (_dran[b] ?? 0) < (_dran[a] ?? 0) ? b : a) case final vorn) [vorn, ...t.where((id) => id != vorn)],
+  ];
 
   /// Was der Schrank im bunten Abend wert ist: fünf für alle, die ihn aufbekommen haben, sonst einen oder zwei fürs Mühen.
   Map<String, int> get punkte => {
@@ -99,7 +99,7 @@ class Hausabend implements Tischregeln {
       case ['sitz', ...final wer]:
         return wer.isNotEmpty && wer.every((x) => _sitz(x) != null);
       case ['plan', final int nr, final String plan, final int _, final String _, final int _, final List<Object?> teams]:
-        return nr == schritt && phase != Abendstand.laeuft && sitzt(von) && Bauplan.von(plan) != null && _geht(teams);
+        return nr == schritt && (imProgramm ? lauf == 0 : phase != Abendstand.laeuft) && sitzt(von) && Bauplan.von(plan) != null && _geht(teams);
       case ['h', final int welcher, final int m, final String was, ...final rest]:
         return phase == Abendstand.laeuft && welcher == lauf && m >= 0 && m < tische.length && const {'tausch', 'bereit', 'ohne', 'tu', 'aus'}.contains(was) && tische[m].darf((von: von, was: [was, ...rest]));
       case ['bereit', final int nr]:
@@ -147,34 +147,28 @@ class Hausabend implements Tischregeln {
   }
 
   /// Setzt genau diese Leute an einen Tisch, in der Reihenfolge der Runde.
-  void _setze(int m, Set<String> wer) {
-    final neu = [for (final (id, name) in sitze) if (wer.contains(id)) [id, name]];
-    _innen(m, (von: '', was: ['sitz', ...neu]));
-  }
+  void _setze(int m, Set<String> wer) => _innen(m, (von: '', was: ['sitz', for (final (id, name) in sitze) if (wer.contains(id)) [id, name]]));
 
   /// Jemand kam oder ging. Wer neu ist, hilft der kleineren Mannschaft; wer allein übrig ist, geht zur anderen hinüber.
   void _rueckeZusammen() {
     final wer = [for (final t in tische) {for (final (id, _) in t.sitze) if (sitzt(id)) id}];
-    if (wettlauf) {
-      for (final (m, w) in wer.indexed) {
-        final andere = wer[1 - m];
-        if (w.length == 1 && andere.length + 1 <= Haustisch.hoechstens && andere.isNotEmpty) {
-          andere.addAll(w);
-          w.clear();
-        }
-      }
-    }
+    bool platz(int m) => tische[m].laeuft && wer[m].length < Haustisch.hoechstens;
     for (final (id, _) in sitze) {
       if (wer.any((w) => w.contains(id))) continue;
-      final offen = [for (final w in wer) if (w.isNotEmpty && w.length < Haustisch.hoechstens) w]..sort((a, b) => a.length - b.length);
-      offen.firstOrNull?.add(id);
+      final frei = [for (var m = 0; m < wer.length; m++) if (platz(m)) wer[m]]..sort((a, b) => a.length - b.length);
+      frei.firstOrNull?.add(id);
     }
     for (final (m, w) in wer.indexed) {
-      if (w.isEmpty) {
+      if (wettlauf && !ruht && tische[m].laeuft && w.length < Haustisch.zuZweit) {
+        if (platz(1 - m) && wer[1 - m].isNotEmpty) {
+          wer[1 - m].addAll(w);
+          w.clear();
+        }
         _innen(m, (von: '', was: ['ab', tische[m].schritt]));
-      } else {
-        _setze(m, w);
       }
+    }
+    for (final (m, w) in wer.indexed) {
+      _setze(m, w);
     }
   }
 

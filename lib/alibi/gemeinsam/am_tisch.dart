@@ -97,11 +97,13 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   /// Was jemand kurz herüberwinkt, außer Zurufen.
   void wink(String von, List<Object?> was) {}
 
+  /// Zurufe gehen an alle in der Runde. Wer nicht am selben Tisch sitzt, bleibt hier ungehört.
+  bool hoert(String von) => true;
+
   late final MetaStore meta = context.read<MetaStore>();
   late final RundenKapitel _lauf = runde.kapitel!;
   late T tisch;
   Tischfolge? _folge;
-  void Function(String von, Object? was)? _winkVorher;
   int _pos = 0, _fassung = 0, _schritt = -1;
 
   /// So lange wartet man höflich, dann darf man die anderen überspringen.
@@ -130,7 +132,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
         z.dispose();
       case final z?:
         z.removeListener(_zuegeNeu);
-        runde.beiWink = _winkVorher;
+        runde.hoereWeg(_wink);
       case null:
     }
     super.dispose();
@@ -143,10 +145,9 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
       final z = _folge = n.folge;
       _hole();
       z.addListener(_zuegeNeu);
-      _winkVorher = runde.beiWink;
       runde
         ..addListener(_rundeNeu)
-        ..beiWink = _wink;
+        ..hoereWinke(_wink);
       return _raeumeAuf();
     }
     final alt = meta.ermittlungsStand(rundenPlatz(_lauf.id));
@@ -161,7 +162,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     z.addListener(_zuegeNeu);
     runde
       ..addListener(_rundeNeu)
-      ..beiWink = _wink
+      ..hoereWinke(_wink)
       ..tut(spielId);
     _platziere();
     _raeumeAuf();
@@ -217,7 +218,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     if (!mounted) return;
     switch (was) {
       case ['ruf', final String ruf]:
-        _zeigeRuf(von, ruf);
+        if (hoert(von)) _zeigeRuf(von, ruf);
       case final List<Object?> w:
         wink(von, w);
     }

@@ -16,7 +16,7 @@ import 'werk.dart' show Seite;
 
 /// Wie es ausging: der Schrank offen oder zu, die Sterne, und was darin lag.
 class Hausergebnis extends StatefulWidget {
-  const Hausergebnis({super.key, required this.tisch, required this.vorrat, required this.seiten, this.andere});
+  const Hausergebnis({super.key, required this.tisch, required this.vorrat, required this.seiten, this.andere, this.nurBrief = false});
   final Haustisch tisch;
   final Unruhvorrat vorrat;
 
@@ -25,6 +25,9 @@ class Hausergebnis extends StatefulWidget {
 
   /// Wer die andere Hälfte hat; ohne Namen liegt sie zum Umdrehen daneben.
   final String? andere;
+
+  /// Wie es ausging, steht schon daneben.
+  final bool nurBrief;
 
   static String titel(L l, Haustisch t) => t.geschafft ? l.unruh_offen : (t.schrank!.zu ? l.unruh_klemmt : l.unruh_zeit_um);
   static String text(Haustisch t, Unruhvorrat v) => v.stimme(t.geschafft ? 'offen' : (t.schrank!.zu ? 'zu' : 'zeit'), t.schrank!.saat);
@@ -44,23 +47,33 @@ class _HausergebnisState extends State<Hausergebnis> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(width: breit ? 190 : 124, height: breit ? 230 : 150, child: CustomPaint(painter: Schrankbild(nr ?? 3, offen: t.geschafft))),
-            const SizedBox(width: 18),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (t.geschafft) Semantics(label: '${t.sterne}/3', child: Sterne(t.sterne, groesse: breit ? 60 : 44)),
-                const SizedBox(height: 4),
-                Text(t.geschafft ? l.unruh_rest(Uhrzeile.von(t.rest)) : l.unruh_offene_faecher(t.faecherOffen, t.schrank!.faecher.length), style: text.copyWith(fontWeight: FontWeight.w700)),
-                Text(l.unruh_fehlerzahl(t.schrank!.fehler), style: text),
-              ],
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
+        if (!widget.nurBrief) ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: breit ? 190 : 124,
+                height: breit ? 230 : 150,
+                child: CustomPaint(painter: Schrankbild(nr ?? 3, offen: t.geschafft)),
+              ),
+              const SizedBox(width: 18),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (t.geschafft)
+                    Semantics(
+                      label: '${t.sterne}/3',
+                      child: Sterne(t.sterne, groesse: breit ? 60 : 44),
+                    ),
+                  const SizedBox(height: 4),
+                  Text(t.geschafft ? l.unruh_rest(Uhrzeile.von(t.rest)) : l.unruh_offene_faecher(t.faecherOffen, t.schrank!.faecher.length), style: text.copyWith(fontWeight: FontWeight.w700)),
+                  Text(l.unruh_fehlerzahl(t.schrank!.fehler), style: text),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+        ],
         if (t.geschafft && nr != null) ...[
           Text('${nr + 1}. ${v.schrankname(nr)}', style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 23, height: 1.15)),
           const SizedBox(height: 8),
@@ -79,10 +92,13 @@ class _HausergebnisState extends State<Hausergebnis> {
                       setState(() => _umgedreht = true);
                     },
                   )
-                : Text(l.unruh_erzaehlt(widget.andere!), style: text),
+                : (widget.andere == '' ? const SizedBox.shrink() : Text(l.unruh_erzaehlt(widget.andere!), style: text)),
           if (nr == Bauplan.haus.length - 1) ...[
             const SizedBox(height: 16),
-            Text(v.stimme('schluss', 0), style: s.text.copyWith(fontSize: breit ? 23 : 19.5, height: 1.35, color: MFarben.von(context).akzentHell)),
+            Text(
+              v.stimme('schluss', 0),
+              style: s.text.copyWith(fontSize: breit ? 23 : 19.5, height: 1.35, color: MFarben.von(context).akzentHell),
+            ),
           ],
           if (nr >= Pflaumenfrage.abSchrank && !stand.pflaume) ...[const SizedBox(height: 22), Pflaumenfrage(vorrat: v)],
         ] else if (!t.geschafft)

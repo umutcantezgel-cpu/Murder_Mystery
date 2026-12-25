@@ -15771,7 +15771,7 @@ class LDe extends L {
       'Einer steht vor dem Schrank, der andere hat das Handbuch. Redet miteinander, bevor die Uhr abläuft.';
 
   @override
-  String get unruh_unter_jeder => 'Zwei bis vier, jeder am eigenen Gerät';
+  String get unruh_unter_jeder => 'Zwei bis acht, jeder am eigenen Gerät';
 
   @override
   String get unruh_hin => 'Ins Haus Unruh';
@@ -16198,7 +16198,7 @@ class LDe extends L {
 
   @override
   String get unruh_weg_runde_text =>
-      'Zwei bis vier Leute, verbunden über einen Code. Nebeneinander oder am Telefon.';
+      'Zwei bis acht Leute, verbunden über einen Code. Ab vier auch in zwei Mannschaften um die Wette.';
 
   @override
   String get unruh_weg_zweites =>
@@ -16451,4 +16451,79 @@ class LDe extends L {
   String unruh_druck_seite(int n) {
     return 'Seite $n';
   }
+
+  @override
+  String get unruh_leute_anselm => 'Anselms Leute';
+
+  @override
+  String get unruh_leute_wilhelmine => 'Wilhelmines Leute';
+
+  @override
+  String get unruh_zusammen => 'Alle zusammen';
+
+  @override
+  String get unruh_zwei_mannschaften => 'Zwei Mannschaften';
+
+  @override
+  String get unruh_mannschaften_text =>
+      'Zwei gleiche Schränke, zwei Mannschaften. Wer zuerst offen hat, gewinnt.';
+
+  @override
+  String get unruh_mischen => 'Neu mischen';
+
+  @override
+  String unruh_tausche(String name) {
+    return 'Wer soll mit $name tauschen?';
+  }
+
+  @override
+  String get unruh_tauschen_so => 'Zum Tauschen zwei Köpfe antippen.';
+
+  @override
+  String get unruh_steht_vorn => 'am Schrank';
+
+  @override
+  String get unruh_wette_regel =>
+      'Nebenan steht derselbe Schrank. Jedes Fach, das ihr öffnet, macht drüben Ärger.';
+
+  @override
+  String unruh_gegen(String name) {
+    return 'Gegen $name';
+  }
+
+  @override
+  String unruh_gegner_fach(String name, int n, int von) {
+    return '$name: $n von $von offen!';
+  }
+
+  @override
+  String unruh_gegner_zu(String name) {
+    return '$name: Der Schrank klemmt!';
+  }
+
+  @override
+  String get unruh_noch_nicht_da => 'macht sich bereit';
+
+  @override
+  String get unruh_klemmt_kurz => 'verklemmt';
+
+  @override
+  String get unruh_warten_andere =>
+      'Eurer ist zu. Drückt den anderen die Daumen, oder lieber nicht.';
+
+  @override
+  String get unruh_zusehen =>
+      'Beide Mannschaften sind voll. Beim nächsten Schrank bist du dabei.';
+
+  @override
+  String get unruh_schneller => 'Ihr wart schneller!';
+
+  @override
+  String get unruh_langsamer => 'Die anderen waren schneller';
+
+  @override
+  String get unruh_beide_zu => 'Beide Schränke sind zu';
+
+  @override
+  String get unruh_revanche => 'Revanche';
 }

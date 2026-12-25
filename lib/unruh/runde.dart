@@ -4,28 +4,29 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../alibi/auftritt.dart' show Kopf, Platz;
+import '../alibi/auftritt.dart' show Platz;
 import '../alibi/gemeinsam/am_tisch.dart';
 import '../alibi/gemeinsam/leiste.dart';
 import '../alibi/teile.dart' show Tischseite;
 import '../app/router.dart';
 import '../ermittlung/gemeinsam/runde.dart';
-import '../ermittlung/gemeinsam/teile.dart';
+import '../ermittlung/gemeinsam/teile.dart' show FolgtRunde;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'ergebnis.dart';
 import 'haus.dart';
+import 'hausabend.dart';
 import 'hausplan.dart';
-import 'hausspiel.dart';
+import 'mannschaft.dart';
+import 'schranktisch.dart';
 import 'tisch.dart';
-import 'uhr.dart';
-import 'unruh_seite.dart' show Hausregeln, schranktitel, schrankzeile;
+import 'unruh_seite.dart' show Hausregeln, schranktitel;
 import 'vorrat.dart';
 import 'werk.dart' show Seite;
 
-/// „Das Haus Unruh“ zu zweit bis viert, jede Person am eigenen Gerät (Route `/unruh/runde`).
+/// „Das Haus Unruh“ zu zweit bis acht, jede Person am eigenen Gerät (Route `/unruh/runde`).
 class UnruhrundeSeite extends StatefulWidget {
   const UnruhrundeSeite({super.key, this.vorrat});
 
@@ -50,51 +51,54 @@ class _UnruhrundeSeiteState extends State<UnruhrundeSeite> with FolgtRunde {
   }
 }
 
+/// Wählt den Schrank und die Mannschaften aus und zeigt das Ergebnis. Dazwischen sitzt jede Mannschaft am [Schranktisch].
 class UnruhrundeTisch extends StatefulWidget {
-  const UnruhrundeTisch({super.key, required this.runde, this.vorrat});
+  const UnruhrundeTisch({super.key, required this.runde, this.vorrat, this.neben});
   final Ermittlungsrunde runde;
   final Unruhvorrat? vorrat;
+
+  /// Als Nummer im bunten Abend.
+  final Nebentisch? neben;
 
   @override
   State<UnruhrundeTisch> createState() => UnruhrundeTischState();
 }
 
-class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<UnruhrundeTisch, Haustisch> {
+class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<UnruhrundeTisch, Hausabend> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
   String get spielId => RundenKapitel.unruh;
   @override
-  Haustisch neuerTisch() => Haustisch();
+  Nebentisch? get neben => widget.neben;
+  @override
+  Hausabend neuerTisch() => Hausabend(imProgramm: widget.neben != null);
   @override
   List<Tischruf> zurufe(L l) => [
-    (id: 'moment', text: l.unruh_ruf_moment),
-    (id: 'langsam', text: l.unruh_ruf_langsam),
-    (id: 'nochmal', text: l.unruh_ruf_nochmal),
-    (id: 'habs', text: l.unruh_ruf_habs),
     (id: 'ja', text: l.unruh_ruf_ja),
     (id: 'nein', text: l.unruh_ruf_nein),
     (id: 'hoppla', text: l.unruh_ruf_hoppla),
   ];
 
   Unruhvorrat? _v;
-  final uhr = Schrankuhr();
-  Timer? _gleichlauf;
 
   /// Wer aussucht, ist gerade wieder im Haus.
   bool _sucht = false;
 
-  /// Die Nummer des nächsten Handgriffs, auch wenn der letzte noch unterwegs ist.
-  int _nummer = 0;
+  /// Zu viert darf man wählen; ab fünf passen nicht mehr alle an einen Schrank.
+  bool _umDieWette = true;
 
-  bool get _amSchrank => tisch.amSchrank == meineId;
+  /// Die ausgesuchten Mannschaften, und wessen Kopf gerade zum Tauschen angetippt ist.
+  List<List<String>>? _teams;
+  String? _tausch;
+
+  /// Die Züge am eigenen Schrank.
+  Innenfolge? _schrankfolge;
+  (int, int)? _schrankfolgeVon;
 
   @override
   void initState() {
     super.initState();
-    uhr.beiNull = () {
-      if (mounted && _amSchrank && tisch.phase == Hausphase.spielt) zieh('aus');
-    };
     if (widget.vorrat case final v?) {
       _v = v;
       setzDich();
@@ -108,202 +112,257 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
 
   @override
   void dispose() {
-    _gleichlauf?.cancel();
-    uhr.dispose();
+    _schrankfolge?.dispose();
     super.dispose();
   }
 
   @override
-  Object? stelle() => (tisch.phase, tisch.letzte?.nr);
+  Object? stelle() => (tisch.phase, tisch.lauf);
 
   @override
   void geaendert(Object? vorher) {
-    final (phase, nr) = vorher! as (Hausphase, int?);
-    if (tisch.letzte case final t? when t.nr != nr && tisch.phase == Hausphase.spielt) {
-      uhr.tempo = tisch.schrank!.tempo;
-      // Die Uhr am Schrank geht vor.
-      if (!_amSchrank && t.von == tisch.amSchrank && (uhr.genau - tisch.rest * 1000).abs() > 1500) uhr.stelle(tisch.rest * 1000);
-    }
-    if (tisch.phase == phase) return;
-    switch (tisch.phase) {
-      case Hausphase.vorher:
+    _schrankfolge?.melde();
+    if (vorher == stelle()) return;
+    final klang = Klang.instanz, t = tisch;
+    switch (t.phase) {
+      case Abendstand.laeuft:
         _sucht = false;
-        Klang.instanz.spiele('tuer', laut: 0.8);
-      case Hausphase.spielt:
-        Klang.instanz.spiele('glocke', laut: 0.7);
-      case Hausphase.danach:
-        Klang.instanz.spiele(tisch.geschafft ? 'tresorauf' : 'riegel');
-        Klang.instanz.spiele(tisch.geschafft ? 'erfolg' : 'pech', laut: 0.7, nach: const Duration(milliseconds: 500));
-        if (!tisch.geschafft) return;
-        final plan = tisch.schrank!.plan;
-        meta.unruh.merke(plan.kennung, tisch.sterne);
-        if (plan.nummer case final n?) meta.unruh.lies(n, [_amSchrank ? Seite.schrank : Seite.buch]);
-      case Hausphase.leer:
+        _tausch = null;
+        klang.spiele('tuer', laut: 0.8);
+      case Abendstand.danach:
+        final m = t.mannschaft(meineId), sieger = t.sieger, gewonnen = sieger != null && (m == sieger || m == null);
+        klang.spiele(sieger == null ? 'riegel' : 'tresorauf');
+        klang.spiele(gewonnen ? 'erfolg' : 'pech', laut: 0.7, nach: const Duration(milliseconds: 500));
+        if (sieger == null || m == null) return;
+        // Offen ist offen: Auch die langsamere Mannschaft kommt im Haus weiter und liest den Brief.
+        final plan = t.tische[sieger].schrank!.plan;
+        meta.unruh.merke(plan.kennung, gewonnen ? t.tische[sieger].sterne : 1);
+        if (plan.nummer case final n?) meta.unruh.lies(n, [_seite(m)]);
+      case Abendstand.leer:
     }
   }
 
   @override
-  void neuerSchritt() {
-    _nummer = 0;
-    _gleichlauf?.cancel();
-    if (tisch.phase != Hausphase.spielt) return uhr.halt();
-    uhr
-      ..starte(tisch.rest)
-      ..tempo = tisch.schrank!.tempo;
-    // Damit beide Hebel zugleich fallen können, gehen die Uhren in beiden Zimmern gleich.
-    if (_amSchrank) _gleichlauf = Timer.periodic(const Duration(seconds: 3), (_) => runde.winke(['uhr', tisch.schritt, uhr.genau]));
+  void neuerSchritt() {}
+
+  /// In welchem Zimmer man selbst war.
+  Seite _seite(int m) => tisch.tische[m].amSchrank == meineId ? Seite.schrank : Seite.buch;
+
+  Innenfolge _folge(int m) {
+    final von = (tisch.lauf, m);
+    if (_schrankfolgeVon != von) {
+      _schrankfolge?.dispose();
+      _schrankfolgeVon = von;
+      _schrankfolge = Innenfolge(aussen: () => folge, lies: () => tisch.lauf == von.$1 ? tisch.zuege[m] : const [], huelle: () => ['h', von.$1, m]);
+    }
+    return _schrankfolge!;
   }
 
-  @override
-  void wink(String von, List<Object?> was) {
-    if (was case ['uhr', final int schritt, final int ms] when schritt == tisch.schritt && von == tisch.amSchrank && !_amSchrank && tisch.phase == Hausphase.spielt) uhr.stelle(ms);
+  // --- Mannschaften ------------------------------------------------------------------
+
+  bool get _zwei => tisch.sitze.length > Haustisch.hoechstens || tisch.sitze.length == Haustisch.hoechstens && _umDieWette;
+
+  /// Wer mit wem spielt, solange noch dieselben Leute da sind; sonst wird gemischt.
+  List<List<String>> get _aufstellung {
+    final alle = {for (final (id, _) in tisch.sitze) id};
+    if (_teams case final t? when t.length == (_zwei ? 2 : 1) && t.expand((x) => x).toSet().containsAll(alle) && t.expand((x) => x).length == alle.length) return _teams = tisch.stelleAuf(t);
+    return _teams = tisch.mische(zwei: _zwei, saat: math.Random().nextInt(1 << 30));
   }
 
-  void _tu(int fach, Seite seite, List<int> was) {
-    final n = math.max(_nummer, tisch.taten(meineId));
-    _nummer = n + 1;
-    ziehFrei(['tu', tisch.schritt, n, fach, seite.index, uhr.rest.value, was]);
+  void _tippKopf(String id) {
+    final erst = _tausch, t = _aufstellung;
+    if (erst == null || erst == id || t.any((x) => x.contains(id) && x.contains(erst))) return setState(() => _tausch = erst == id ? null : id);
+    Klang.instanz.spiele('tippen', laut: 0.7);
+    String um(String x) => x == id ? erst : (x == erst ? id : x);
+    setState(() {
+      _teams = [for (final x in t) [for (final y in x) um(y)]];
+      _tausch = null;
+    });
   }
 
-  void waehle(Bauplan plan) {
-    // Reihum steht jemand anderes vor dem Schrank.
-    final leute = [for (final (id, _) in tisch.sitze) id], wer = leute[(leute.indexOf(tisch.amSchrank) + 1) % leute.length];
-    ziehFrei(['plan', tisch.schritt, plan.kennung, plan.saat ?? math.Random().nextInt(1 << 30), sprache.value, Haustisch.fassung, wer]);
-  }
+  void waehle(Bauplan plan) => ziehFrei(['plan', tisch.schritt, plan.kennung, plan.saat ?? math.Random().nextInt(1 << 30), sprache.value, Haustisch.fassung, _aufstellung]);
 
-  Map<String, String> get _namen => {for (final (id, name) in tisch.sitze) id: id == meineId ? runde.ichName : name};
-  Platz _platz(String id) => (look: lookVon(id), name: _namen[id] ?? '');
+  Platz _platz(String id) => (look: lookVon(id), name: id == meineId ? runde.ichName : (tisch.sitze.where((s) => s.$1 == id).firstOrNull?.$2 ?? runde.nameVon(id)));
+  List<Kartenplatz> _leute(Haustisch t) => [for (final (id, _) in t.sitze) _karte(id)];
+  Kartenplatz _karte(String id) => (id: id, platz: _platz(id), farbe: abendstift(tisch, id));
 
   // --- Seiten ----------------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
     if (_v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
-    return MZurueck(onZurueck: () => unawaited(_zurueck()), child: mitZuruf(context, _inhalt(context, _v!)));
-  }
-
-  Future<void> _zurueck() async {
-    if (tisch.phase == Hausphase.spielt && !tisch.ruht) {
-      final l = L.of(context);
-      final ja = await frageKarteikarte(context, titel: l.unruh_weg, text: l.unruh_weg_text_runde, ja: l.unruh_weg_ja, nein: l.unruh_weg_nein, gefaehrlich: true);
-      if (!ja || !mounted) return;
+    final t = tisch, m = t.mannschaft(meineId);
+    if (t.phase == Abendstand.laeuft && m != null && !t.andereFassung) {
+      return Schranktisch(
+        key: ValueKey(('schrank', t.lauf, m)),
+        runde: runde,
+        vorrat: _v!,
+        abend: t,
+        neben: Nebentisch(folge: _folge(m), marke: neben?.marke ?? schranktitel(L.of(context), _v!, t.tische[m].schrank!.plan), raus: raus),
+      );
     }
-    raus();
+    return MZurueck(onZurueck: raus, child: mitZuruf(context, _inhalt(context, _v!)));
   }
 
   Widget _inhalt(BuildContext context, Unruhvorrat v) {
     final l = L.of(context), t = tisch;
     if (t.andereFassung) return meldung(context, titel: l.unruh_titel, text: l.alibi_fassung, zeichen: Icons.system_update_rounded);
-    if (t.ruht || t.sitze.length < t.mindestens) return meldung(context, titel: l.unruh_ruht, text: l.unruh_ruht_text, zeichen: Icons.event_seat_rounded);
+    if (t.ruht) return meldung(context, titel: l.unruh_ruht, text: l.unruh_ruht_text, zeichen: Icons.event_seat_rounded);
     return switch (t.phase) {
-      Hausphase.leer => _aussuchen(context, v),
-      Hausphase.danach when _sucht => _aussuchen(context, v),
-      Hausphase.vorher => _vorher(context, v),
-      Hausphase.spielt => Hausspiel(key: ValueKey('spiel-${t.schritt}'), tisch: t, vorrat: v, uhr: uhr, ich: meineId, onTu: _tu, onZu: () => unawaited(_zurueck()), namen: _namen, kopf: _leiste(context), rufe: zurufe(l), onRuf: rufe),
-      Hausphase.danach => _danach(context, v),
+      Abendstand.laeuft => _zusehen(context, v),
+      Abendstand.danach when !_sucht => _danach(context, v),
+      _ => _aussuchen(context, v),
     };
   }
 
-  Widget _leiste(BuildContext context, {Set<int> fertig = const {}}) => Tischleiste(
+  Widget _leiste(BuildContext context) => Tischleiste(
     leute: [for (final (id, _) in tisch.sitze) _platz(id)],
     da: [for (final _ in tisch.sitze) true],
-    dran: {?tisch.platz(tisch.amSchrank)},
-    fertig: fertig,
+    dran: const {},
+    fertig: tisch.phase == Abendstand.danach && neben != null ? {for (var i = 0; i < tisch.sitze.length; i++) if (!tisch.fehlen.contains(i)) i} : const {},
     blase: leistenruf(context),
     rufe: zurufe(L.of(context)),
     onRuf: rufe,
   );
 
   Widget _aussuchen(BuildContext context, Unruhvorrat v) {
-    final l = L.of(context);
+    final l = L.of(context), viele = tisch.sitze.length >= Haustisch.hoechstens;
     return Tischseite(
       key: const ValueKey('unruh-aussuchen'),
       marke: '${l.gemeinsam_code} ${runde.codeSchoen}',
       titel: l.unruh_titel,
       text: fuehrt ? l.unruh_aussuchen : l.unruh_sucht(wirt),
-      onZu: () => unawaited(_zurueck()),
+      onZu: raus,
       kopf: tischkopf(context, _leiste(context)),
       knoepfe: [if (fuehrt) MKnopf(key: const ValueKey('unruh-weiter'), text: meta.unruh.geschafft == 0 ? l.unruh_erster : l.unruh_weiter(meta.unruh.naechster + 1), icon: Icons.key_rounded, gross: true, onPressed: () => waehle(Bauplan.haus[meta.unruh.naechster]))],
-      child: fuehrt ? Hausplan(vorrat: v, stand: meta.unruh, onWahl: waehle) : Hausregeln(schritte: [l.unruh_so_1, l.unruh_so_2, l.unruh_so_3]),
+      child: fuehrt
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [if (viele) ..._mannschaften(context), Hausplan(vorrat: v, stand: meta.unruh, onWahl: waehle)],
+            )
+          : Hausregeln(schritte: [l.unruh_so_1, l.unruh_so_2, l.unruh_so_3, if (viele) l.unruh_mannschaften_text]),
     );
   }
 
-  Widget _vorher(BuildContext context, Unruhvorrat v) {
-    final l = L.of(context), t = tisch, schrank = t.schrank!, s = MSchrift.von(context), breit = MRahmen.doppelseite(context), f = MFarben.von(context), fehlen = t.fehlen, bereit = t.bereit(meineId);
-    Widget zimmer(String titel, String text, List<String> wer, IconData zeichen) {
-      // Am Handy stehen mehrere Köpfe unter dem Text, sonst bleibt für ihn kein Platz.
-      final unten = !breit && wer.length > 1;
-      final koepfe = [for (final id in wer) Padding(padding: EdgeInsets.only(left: unten ? 0 : 8, right: unten ? 10 : 0, top: unten ? 10 : 0), child: Kopf(_platz(id), stiftVon(id), groesse: breit ? 76 : 54))];
-      return Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        decoration: BoxDecoration(color: f.flaeche, borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: f.linieStark, width: 1.2)),
-        child: Row(
+  List<Widget> _mannschaften(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context), text = s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.3), teams = _aufstellung, tausch = _tausch;
+    return [
+      if (tisch.sitze.length == Haustisch.hoechstens) ...[
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            Icon(zeichen, size: breit ? 54 : 40, color: f.akzent),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 26 : 21, height: 1.15)), Text(text, style: s.text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.3)), if (unten) Row(children: koepfe)],
+            for (final wette in [true, false])
+              Semantics(
+                selected: _umDieWette == wette,
+                child: MKnopf(
+                  key: ValueKey(wette ? 'unruh-wette' : 'unruh-zusammen'),
+                  text: wette ? l.unruh_zwei_mannschaften : l.unruh_zusammen,
+                  icon: wette ? Icons.flag_rounded : Icons.groups_rounded,
+                  art: _umDieWette == wette ? MKnopfArt.haupt : MKnopfArt.zweit,
+                  onPressed: () => setState(() {
+                    _umDieWette = wette;
+                    _tausch = null;
+                  }),
+                ),
               ),
-            ),
-            if (!unten) ...koepfe,
           ],
         ),
-      );
-    }
-
-    return Tischseite(
-      key: const ValueKey('unruh-vorher'),
-      marke: schranktitel(l, v, schrank.plan),
-      titel: _amSchrank ? l.unruh_du_schrank : l.unruh_du_buch,
-      text: schrankzeile(l, schrank.faecher.length, schrank.sekunden, schrank.plan.fehler),
-      onZu: () => unawaited(_zurueck()),
-      kopf: tischkopf(context, _leiste(context, fertig: {for (var i = 0; i < t.sitze.length; i++) if (!fehlen.contains(i)) i})),
-      knoepfe: [
-        MKnopf(key: const ValueKey('unruh-bereit'), text: bereit ? l.unruh_warte : l.unruh_bereit, icon: Icons.check_rounded, gross: true, onPressed: bereit ? null : () => zieh('bereit')),
-        if (!_amSchrank) MKnopf(key: const ValueKey('unruh-tausch'), text: l.unruh_ich_schrank, art: MKnopfArt.zweit, icon: Icons.swap_horiz_rounded, onPressed: () => zieh('tausch', meineId)),
+        const SizedBox(height: 12),
       ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          zimmer(l.unruh_am_schrank, l.unruh_am_schrank_text, [t.amSchrank], Icons.door_sliding_rounded),
-          const SizedBox(height: 10),
-          zimmer(l.unruh_handbuch, t.leser.length > 1 ? l.unruh_am_buch_viele : l.unruh_am_buch_text, t.leser, Icons.menu_book_rounded),
-          const SizedBox(height: 22),
-          Hausregeln(schritte: [_amSchrank ? l.unruh_schrank_1 : l.unruh_buch_1, l.unruh_so_2, l.unruh_so_3]),
-        ],
-      ),
-    );
+      if (teams.length > 1) ...[
+        Text(l.unruh_mannschaften_text, style: text),
+        const SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (m, wer) in teams.indexed) ...[
+              if (m > 0) SizedBox(width: breit ? 16 : 8),
+              Expanded(child: Mannschaftskarte(m, leute: [for (final id in wer) _karte(id)], vorn: wer.first, gewaehlt: tausch, onTipp: _tippKopf)),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 12,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            MKnopf(
+              key: const ValueKey('unruh-mischen'),
+              text: l.unruh_mischen,
+              art: MKnopfArt.zweit,
+              icon: Icons.shuffle_rounded,
+              onPressed: () {
+                Klang.instanz.spiele('blatt');
+                setState(() {
+                  _teams = tisch.mische(zwei: true, saat: math.Random().nextInt(1 << 30));
+                  _tausch = null;
+                });
+              },
+            ),
+            Text(tausch == null ? l.unruh_tauschen_so : l.unruh_tausche(_platz(tausch).name), style: text),
+          ],
+        ),
+      ],
+      const SizedBox(height: 24),
+    ];
   }
 
+  /// Wer keinen Platz mehr bekommen hat, sieht beiden Mannschaften zu.
+  Widget _zusehen(BuildContext context, Unruhvorrat v) => Tischseite(
+    key: const ValueKey('unruh-zusehen'),
+    marke: schranktitel(L.of(context), v, tisch.tische.first.schrank!.plan),
+    titel: L.of(context).unruh_titel,
+    text: L.of(context).unruh_zusehen,
+    onZu: raus,
+    kopf: tischkopf(context, _leiste(context)),
+    knoepfe: const [],
+    child: Mannschaftsstand(tisch, leute: _leute),
+  );
+
   Widget _danach(BuildContext context, Unruhvorrat v) {
-    final l = L.of(context), t = tisch, plan = t.schrank!.plan, nr = plan.nummer;
+    final l = L.of(context), t = tisch, sieger = t.sieger, m = t.mannschaft(meineId), schau = t.tische[sieger ?? m ?? 0], plan = schau.schrank!.plan, nr = plan.nummer, saat = schau.schrank!.saat;
+    final (titel, text) = !t.wettlauf
+        ? (Hausergebnis.titel(l, schau), Hausergebnis.text(schau, v))
+        : switch (sieger) {
+            null => (l.unruh_beide_zu, v.stimme('zu', saat)),
+            _ when sieger == m => (l.unruh_schneller, v.stimme('schneller', saat)),
+            _ => (l.unruh_langsamer, v.stimme('langsamer', saat)),
+          };
+    final eigene = m == null ? null : t.tische[m], fertig = t.bereit(meineId);
     return Tischseite(
       key: const ValueKey('unruh-danach'),
-      marke: schranktitel(l, v, plan),
-      titel: Hausergebnis.titel(l, t),
-      text: Hausergebnis.text(t, v),
-      onZu: () => unawaited(_zurueck()),
+      marke: neben?.marke ?? schranktitel(l, v, plan),
+      titel: titel,
+      text: neben != null && fertig ? l.gemeinsam_fehlt([for (final i in t.fehlen) t.sitze[i].$2].join(', ')) : text,
+      onZu: raus,
       kopf: tischkopf(context, _leiste(context)),
       knoepfe: [
-        if (fuehrt) ...[
-          if (t.geschafft && nr != null && nr + 1 < Bauplan.haus.length) MKnopf(key: const ValueKey('unruh-naechster'), text: l.unruh_naechster, icon: Icons.arrow_forward_rounded, onPressed: () => waehle(Bauplan.haus[nr + 1])),
-          if (plan.tag == null || !t.geschafft) MKnopf(key: const ValueKey('unruh-nochmal'), text: l.unruh_nochmal, art: t.geschafft && nr != null ? MKnopfArt.zweit : MKnopfArt.haupt, icon: Icons.replay_rounded, onPressed: () => waehle(plan)),
+        if (neben != null) ...[
+          if (ungeduldig && fertig) MKnopf(key: const ValueKey('unruh-ohne'), text: l.gemeinsam_ohne, art: MKnopfArt.leise, icon: Icons.skip_next_rounded, onPressed: () => zieh('ohne')),
+          if (!fertig) MKnopf(key: const ValueKey('unruh-fertig'), text: l.abend_weiter, icon: Icons.arrow_forward_rounded, onPressed: () => zieh('bereit')),
+        ] else if (fuehrt) ...[
+          if (sieger != null && nr != null && nr + 1 < Bauplan.haus.length) MKnopf(key: const ValueKey('unruh-naechster'), text: l.unruh_naechster, icon: Icons.arrow_forward_rounded, onPressed: () => waehle(Bauplan.haus[nr + 1])),
+          if (plan.tag == null || sieger == null)
+            MKnopf(key: const ValueKey('unruh-nochmal'), text: t.wettlauf ? l.unruh_revanche : l.unruh_nochmal, art: sieger != null && nr != null ? MKnopfArt.zweit : MKnopfArt.haupt, icon: Icons.replay_rounded, onPressed: () => waehle(plan)),
           MKnopf(key: const ValueKey('unruh-zumhaus'), text: l.unruh_zum_haus, art: MKnopfArt.zweit, icon: Icons.house_rounded, onPressed: () => setState(() => _sucht = true)),
         ],
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Hausergebnis(
-            key: ValueKey('ergebnis-${t.schritt}'),
-            tisch: t,
-            vorrat: v,
-            seiten: {_amSchrank ? Seite.schrank : Seite.buch},
-            andere: _amSchrank ? [for (final id in t.leser) _namen[id]].join(', ') : _namen[t.amSchrank],
-          ),
-          if (!fuehrt) Padding(padding: const EdgeInsets.only(top: 18), child: Text(l.unruh_sucht(wirt), style: MSchrift.von(context).text.copyWith(fontSize: 18))),
+          if (t.wettlauf) ...[Mannschaftsstand(t, leute: _leute), const SizedBox(height: 22)],
+          if (!t.wettlauf || sieger != null && nr != null)
+            Hausergebnis(
+              key: ValueKey('ergebnis-${t.schritt}'),
+              tisch: schau,
+              vorrat: v,
+              seiten: {if (m != null) _seite(m)},
+              andere: eigene == null ? '' : [for (final (id, _) in eigene.sitze) if ((id == eigene.amSchrank) != (meineId == eigene.amSchrank)) _platz(id).name].join(', '),
+              nurBrief: t.wettlauf,
+            ),
+          if (!fuehrt && neben == null) Padding(padding: const EdgeInsets.only(top: 18), child: Text(l.unruh_sucht(wirt), style: MSchrift.von(context).text.copyWith(fontSize: 18))),
         ],
       ),
     );

@@ -21,11 +21,17 @@ class Mausebild extends Werkbild<Mausefach> {
 class _MausebildState extends State<Mausebild> {
   /// Schritte, die noch unterwegs sind: Die Maus läuft hier schon weiter, bevor die Runde antwortet.
   final List<int> _voraus = [];
-  late int? _gesehen = widget.letzte?.nr;
+  int? _gesehen;
   int _blick = 1;
 
   /// Geht ein Schritt unterwegs verloren, steht die Maus wieder, wo sie wirklich ist.
   Timer? _frist;
+
+  @override
+  void initState() {
+    super.initState();
+    _gesehen = widget.letzte?.nr;
+  }
 
   @override
   void dispose() {

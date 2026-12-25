@@ -31,6 +31,13 @@ class Schrankuhr {
     _takt = Timer.periodic(const Duration(milliseconds: 100), (_) => _tick());
   }
 
+  /// Nach einer Unterbrechung dort weiter, wo sie stand.
+  void weiter() {
+    if (laeuft || _ms <= 0) return;
+    _setze(_ms);
+    _takt = Timer.periodic(const Duration(milliseconds: 100), (_) => _tick());
+  }
+
   void _tick() {
     _setze(_ms - _vergangen);
     if (_ms > 0) return;

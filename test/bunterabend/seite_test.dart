@@ -18,6 +18,7 @@ import 'package:mordakte/kabinett/gemeinsam/seite.dart' show WettrundeTisch, Wet
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/unruh/runde.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -84,10 +85,10 @@ void main() {
     final kennungen = [ich, for (final g in gaeste) g.id]..sort();
     final saat = Iterable<int>.generate(500).firstWhere((s) {
       final p = Abendlaenge.normal.programm(3, math.Random(s)).toSet();
-      return p.containsAll([Nummernart.zug, Nummernart.wette, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
+      return p.containsAll([Nummernart.zug, Nummernart.wette, Nummernart.unruh, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
     });
     await bis(() => zeigt('bunt-los'), 'die Bühne');
-    seite.ziehFrei(['los', saat, Abendlaenge.normal.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung]);
+    seite.ziehFrei(['los', saat, Abendlaenge.normal.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de']);
     await bis(() => gaeste.every((g) => g.tisch.laeuft) && seite.tisch.laeuft, 'es geht los');
     expect([for (final p in seite.tisch.leute) p.id], kennungen);
 
@@ -148,7 +149,7 @@ void main() {
           var seit = 0, zuletzt = -1;
           await bis(() {
             if (seite.tisch.phase != Buntphase.nummer) return true;
-            if (zuletzt != seite.tisch.nummer!.schritt) (seit, zuletzt) = (0, seite.tisch.nummer!.schritt);
+            if (zuletzt != seite.tisch.nummernzuege.length) (seit, zuletzt) = (0, seite.tisch.nummernzuege.length);
             if (++seit > 200) fail('${tisch.art} hängt bei $zuletzt');
             for (final g in gaeste) {
               g.spiele(w);
@@ -157,6 +158,7 @@ void main() {
             final void Function(List<Object?>) zieh = switch (tisch.art) {
               Nummernart.zug => t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch)).ziehFrei,
               Nummernart.wette => t.state<WettrundeTischState>(find.byType(WettrundeTisch)).ziehFrei,
+              Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
               _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
             };
             if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);

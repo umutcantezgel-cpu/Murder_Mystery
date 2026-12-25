@@ -21,6 +21,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'buehne.dart';
 import 'nummer.dart';
 import 'nummern/ergebnis.dart';
@@ -152,7 +153,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value]);
 
   void _gib(int zahl) {
     if (_antwort != null || tisch.phase != Buntphase.zwischen) return;
@@ -204,6 +205,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
       child: switch (t.art) {
         Nummernart.zug => ZeugenrundeTisch(key: schluessel, runde: runde, vorrat: _v!.zeugen, neben: neben),
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
+        Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
       },
     );

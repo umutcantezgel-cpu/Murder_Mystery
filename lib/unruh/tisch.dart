@@ -34,11 +34,11 @@ class Haustisch implements Tischregeln {
   /// Die Uhr läuft nicht von selbst los, sobald alle bereit sind: Vielleicht macht sich nebenan noch eine Mannschaft fertig.
   final bool haelt;
 
-  static const hoechstens = 4;
+  static const zuZweit = 2, hoechstens = 4;
 
   /// Zählt hoch, wenn sich an Regeln oder Schränken etwas ändert: Zwei Geräte müssen dasselbe bauen.
   static const fassung = 2;
-  int get mindestens => allein || ohneNetz ? 1 : 2;
+  int get mindestens => allein || ohneNetz ? 1 : zuZweit;
 
   @override
   List<(String, String)> sitze = const [];
@@ -101,7 +101,7 @@ class Haustisch implements Tischregeln {
     final von = z.von;
     switch (z.was) {
       case ['sitz', ...final wer]:
-        return wer.isNotEmpty && wer.every((x) => _sitz(x) != null);
+        return (haelt || wer.isNotEmpty) && wer.every((x) => _sitz(x) != null);
       case ['plan', final int nr, final String plan, final int _, final String _, final int _, final String wer]:
         return nr == schritt && phase != Hausphase.spielt && sitzt(von) && sitzt(wer) && sitze.length >= mindestens && sitze.length <= hoechstens && Bauplan.von(plan) != null;
       case ['tausch', final int nr, final String wer]:
@@ -135,7 +135,7 @@ class Haustisch implements Tischregeln {
       case ['sitz', ...final wer]:
         sitze = [for (final x in wer) _sitz(x)!];
         // Geht die Person vor dem Schrank, steht jemand anderes auf, und derselbe Schrank fängt noch einmal an.
-        if (laeuft && !sitzt(amSchrank)) {
+        if (laeuft && sitze.isNotEmpty && !sitzt(amSchrank)) {
           amSchrank = sitze.first.$1;
           _baue(schrank!.plan);
         }

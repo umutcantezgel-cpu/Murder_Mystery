@@ -15723,7 +15723,7 @@ class LEn extends L {
       'One of you stands before the cabinet, the other has the handbook. Talk to each other before the clock runs down.';
 
   @override
-  String get unruh_unter_jeder => 'Two to four, each on their own device';
+  String get unruh_unter_jeder => 'Two to eight, each on their own device';
 
   @override
   String get unruh_hin => 'Enter the House of Unruh';
@@ -16148,7 +16148,7 @@ class LEn extends L {
 
   @override
   String get unruh_weg_runde_text =>
-      'Two to four people, connected by a code. Side by side or over the phone.';
+      'Two to eight people, connected by a code. From four up you can also race in two crews.';
 
   @override
   String get unruh_weg_zweites => 'Handbook on a second device or on paper';
@@ -16400,4 +16400,79 @@ class LEn extends L {
   String unruh_druck_seite(int n) {
     return 'Page $n';
   }
+
+  @override
+  String get unruh_leute_anselm => 'Anselm’s crew';
+
+  @override
+  String get unruh_leute_wilhelmine => 'Wilhelmine’s crew';
+
+  @override
+  String get unruh_zusammen => 'All together';
+
+  @override
+  String get unruh_zwei_mannschaften => 'Two crews';
+
+  @override
+  String get unruh_mannschaften_text =>
+      'Two identical cabinets, two crews. Whoever opens theirs first wins.';
+
+  @override
+  String get unruh_mischen => 'Shuffle';
+
+  @override
+  String unruh_tausche(String name) {
+    return 'Who should swap with $name?';
+  }
+
+  @override
+  String get unruh_tauschen_so => 'Tap two faces to swap them.';
+
+  @override
+  String get unruh_steht_vorn => 'at the cabinet';
+
+  @override
+  String get unruh_wette_regel =>
+      'The same cabinet stands next door. Every compartment you open causes trouble over there.';
+
+  @override
+  String unruh_gegen(String name) {
+    return 'Against $name';
+  }
+
+  @override
+  String unruh_gegner_fach(String name, int n, int von) {
+    return '$name: $n of $von open!';
+  }
+
+  @override
+  String unruh_gegner_zu(String name) {
+    return '$name: their cabinet has jammed!';
+  }
+
+  @override
+  String get unruh_noch_nicht_da => 'getting ready';
+
+  @override
+  String get unruh_klemmt_kurz => 'jammed';
+
+  @override
+  String get unruh_warten_andere =>
+      'Yours is shut. Keep your fingers crossed for the others, or perhaps not.';
+
+  @override
+  String get unruh_zusehen =>
+      'Both crews are full. You are in on the next cabinet.';
+
+  @override
+  String get unruh_schneller => 'You were faster!';
+
+  @override
+  String get unruh_langsamer => 'The others were faster';
+
+  @override
+  String get unruh_beide_zu => 'Both cabinets stay shut';
+
+  @override
+  String get unruh_revanche => 'Rematch';
 }
