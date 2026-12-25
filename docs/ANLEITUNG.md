@@ -122,9 +122,9 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
-- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus**, das **Rätselkabinett** und die Partyspiele **Das falsche Alibi** und **Der Augenzeuge**
-  (Abschnitt 3.3).
+- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das
+  **Puppenhaus**, das **Rätselkabinett**, **Der bunte Abend** und die Partyspiele **Das falsche Alibi** und
+  **Der Augenzeuge** (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
   **Eigenen Abend planen** steht daneben.
@@ -215,12 +215,18 @@ Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer
 es war. Im **Fortsetzungsroman** wählst du, wessen Leserbrief gedruckt wird: Danach richtet sich, wie es weitergeht.
 
-**Auf Sendung:** Zehn Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
+**Auf Sendung:** Zwanzig Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
 mit den Dingen auf dem Tisch: antippen, gedrückt halten oder laufen lassen. Am Computer gehen auch die Tasten 1 bis 0.
 Geht etwas daneben, reagieren alle darauf. Zum Schluss fragt der Kommissar dich, wer es war. In der **Fingerübung** wird
 es immer schneller. **Nebel in drei Minuten** bringt jeden Tag einen kurzen Fall, und unter **Dein eigener Fall** stellst
 du selbst einen zusammen und schickst ihn Freunden. Bis zu vier Leute teilen sich einen Tisch, oder jeder spielt am
 eigenen Gerät mit.
+
+**Der Peilwagen:** Wien, 1959. Irgendwo sendet jemand ohne Genehmigung, und du sitzt mit den Kopfhörern im Wagen. Drehe
+den Rahmen, bis der Sender am leisesten ist: In dieser Richtung steht er. Ziehe dort einen Strich auf dem Stadtplan, fahre
+an eine andere Ecke und peile noch einmal. Wo sich die Striche kreuzen, läutest du an und entscheidest, ob es eine Anzeige,
+eine Verwarnung oder eine Genehmigung gibt. Sechzehn Nächte gehören zusammen, dazu kommen ein **Sender des Tages** und lose
+Nächte, die du Freunden schicken kannst.
 
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
@@ -232,7 +238,20 @@ eine Nacht planen und sie Freunden schicken.
 
 **Das Rätselkabinett:** In jeder Schublade liegt eine Art Aufgabe zum Anfassen. Die **Runde des Tages** hat jeden
 Morgen fünf neue. Beim **Rätselturnier** spielen zwei bis sechs Leute an einem Gerät: Jede Runde öffnet ihr eine Schublade,
-und alle lösen daraus eine eigene Aufgabe.
+und alle lösen daraus eine eigene Aufgabe. **Um die Wette** geht es zu zweit bis zu acht, jeder am eigenen Handy: Alle
+bekommen im selben Moment dieselbe Aufgabe. Hat jemand die Lösung, läuft für die anderen die Zeit, und wer fertig ist,
+schickt ihnen eine Gans übers Bild, macht das Licht aus oder verschüttet Kaffee. Wer das nicht mag, stellt Streiche ab.
+
+**Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
+über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge** oder **Um die Wette**. Dazwischen kommen kurze:
+
+- **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
+- **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.
+- **Punkt zwölf.** Der Zeiger läuft los, dann geht das Licht aus. Tippe, wenn er wieder oben steht.
+- **Auf frischer Tat.** Neun dunkle Fenster. Tippe auf den Einbrecher, nicht auf die Großmutter.
+
+Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
 
 **Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute, an einem Gerät oder jeder am eigenen. Alle waren am selben Ort, nur eine
 Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte

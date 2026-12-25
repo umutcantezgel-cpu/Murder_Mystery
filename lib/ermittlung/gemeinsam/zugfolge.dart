@@ -8,18 +8,32 @@ import '../kapitel.dart' show Json;
 /// Ein Zug in einem Spiel, das alle in derselben Reihenfolge erleben: wer und was.
 typedef Zug = ({String von, List<Object?> was});
 
+/// Was ein Tisch von seiner Zugfolge braucht: lesen, was geschah, und eigene Züge anmelden.
+abstract interface class Tischfolge implements Listenable {
+  List<Zug> get zuege;
+  int get laenge;
+
+  /// Zählt hoch, wenn eine andere Liste diese ersetzt hat; dann ist von vorn nachzuspielen.
+  int get fassung;
+  bool Function() get leitet;
+
+  /// Siehe [Zugfolge.bestehe].
+  void bestehe(List<Object?> was);
+}
+
 /// Die Züge einer Runde, auf jedem Gerät dieselben und in derselben Reihenfolge.
 ///
 /// Ein Gerät führt die Liste ([leitet]). Wer etwas tun will, schickt ihm den Zug samt der Stelle, an der er
 /// stehen soll. War jemand schneller, gilt er nicht mehr; so liegt nie zweimal etwas auf demselben Platz.
 /// Was unterwegs verloren geht, holt der Puls nach.
-class Zugfolge extends ChangeNotifier {
+class Zugfolge extends ChangeNotifier implements Tischfolge {
   Zugfolge({required this.ich, required this.sende, required this.leitet, required this.darf, List<Zug> bisher = const [], this.nachfrage = const Duration(seconds: 2)}) : _zuege = [...bisher];
 
   final String ich;
   final void Function(Json m) sende;
 
   /// Führt dieses Gerät gerade die Liste?
+  @override
   final bool Function() leitet;
 
   /// Passt der Zug hinter alle, die schon in der Liste stehen? Das letzte Wort hat das führende Gerät.
@@ -27,10 +41,12 @@ class Zugfolge extends ChangeNotifier {
   final Duration nachfrage;
 
   final List<Zug> _zuege;
+  @override
   List<Zug> get zuege => List.unmodifiable(_zuege);
+  @override
   int get laenge => _zuege.length;
 
-  /// Zählt hoch, wenn eine andere Liste diese ersetzt hat; dann ist von vorn nachzuspielen.
+  @override
   int fassung = 0;
 
   ({int stelle, List<Object?> was, int mal})? _wunsch;
@@ -58,6 +74,7 @@ class Zugfolge extends ChangeNotifier {
 
   /// Meldet einen Zug an, der auch dann gelten soll, wenn gerade jemand schneller war: Er kommt so oft wieder,
   /// bis er in der Liste steht oder nicht mehr passt. Dafür muss [darf] jeden Zug nur einmal erlauben.
+  @override
   void bestehe(List<Object?> was) {
     _vorhaben.add(was);
     _weiter();

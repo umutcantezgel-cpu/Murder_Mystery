@@ -40,7 +40,7 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(t.view.reset);
     final meta = MetaStore.memory(), f = p.folgen.first;
-    final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch);
+    final r = Regie(f, p.fuer(f), Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch);
     await t.pumpWidget(huelle(meta, SendungSeite(programm: p, folge: f, regie: r, onZu: () {})));
     await t.pump(const Duration(milliseconds: 100));
 
@@ -104,7 +104,7 @@ void main() {
     expect(find.text('Nebel in drei Minuten'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
 
-    final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch);
+    final r = Regie(f, p.fuer(f), Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch);
     var noch = 0;
     await t.pumpWidget(huelle(meta, SendungSeite(programm: p, folge: f, regie: r, onWeiter: () => noch++, onZu: () {})));
     await t.pump(const Duration(milliseconds: 100));
@@ -220,7 +220,7 @@ void main() {
       Kapitelstimme band(String name) => Kapitelstimme.aus(name, File('assets/klang/stimme/${sprache == 'de' ? '' : 'en/'}$name/zeilen.band').readAsBytesSync());
       final frei = band('sendung_stegreif'), uebung = band('sendung_uebung'), drei = band('sendung_kurz');
       expect([
-        for (final r in p.ensemble.reden)
+        for (final r in [...p.ensemble.reden, ...p.unterwegs.reden])
           if (!frei.hat(r.rolle, sprache == 'de' ? r.text.de : r.text.en)) r.text.de,
         for (final r in kurz.reden)
           if (!drei.hat(r.rolle, sprache == 'de' ? r.text.de : r.text.en)) r.text.de,

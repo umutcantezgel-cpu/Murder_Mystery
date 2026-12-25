@@ -1,0 +1,53 @@
+// Was im Wagen und an fremden Türen in jeder Nacht vorkommen kann.
+
+> sendeschluss
+sperl: Sendeschluss. Er hat abgeschaltet. | End of transmission. He has switched off.
+vrba: Dann morgen um dieselbe Zeit. Die Striche lassen wir stehen. | Then tomorrow at the same time. We'll leave the lines where they are.
+
+> falsch
+frau1: Hier sendet niemand. Hier schnarcht nur einer. | Nobody is broadcasting here. Somebody is snoring, that's all.
+mann1: Ein Sender? Ich hab nicht einmal ein Radio. Wollen Sie eins verkaufen? | A transmitter? I haven't even got a radio. Are you selling one?
+frau2: Um diese Zeit? Ist etwas mit dem Franz? | At this hour? Has something happened to Franz?
+mann2: Funkwas? | Radio what?
+frau3: Nein. Aber wenn Sie schon da sind: Die Birne im Stiegenhaus ist kaputt. | No. But since you're here: the bulb on the staircase has gone.
+mann3: Hausieren verboten. Steht unten. | No hawkers. It says so downstairs.
+frau4: Einen Moment, ich zieh mir etwas an. Nein, ich zieh mir nichts an. Gute Nacht. | One moment, I'll put something on. No, I won't put anything on. Good night.
+mann4: Ich bin nicht da. | I'm not in.
+
+> steg
+vrba: Wasser, ein Ring in der Mauer und kein Schiff. Sie ist nicht hier. | Water, a ring in the wall and no boat. She isn't here.
+
+> scheu
+sperl: Er ist weg. Er hat uns kommen gehört. | Gone. They heard us coming.
+vrba: Dann war es hier. Irgendwo. Zurück! | Then it was here. Somewhere. Back we go!
+
+> unscharf
+sperl: Die Nadel geht hier nicht ganz hinunter. Auf diesen Strich können Sie sich nicht verlassen. | The needle does not go all the way down here. You cannot rely on this line.
+
+> kreuz
+vrba: Da kreuzen sie sich. Sehen Sie ein Haus? | That is where they cross. Can you see a house?
+
+> erst
+sperl: Noch nicht läuten. Zuerst will ich hören, was unter ihm liegt. | Don't ring yet. First I want to hear what is underneath him.
+
+> daneben
+vrba: Das geht nicht durch das, was gesagt worden ist. Noch einmal. | That doesn't go through what we were told. Once more.
+
+> nah
+sperl: Der Zeiger steht am Anschlag. Wir sind zu nahe dran. | The needle is stuck at the top. We are too close.
+
+> kreis
+vrba: Ich sag nichts. Aber ich tät einmal da herum schauen. | I'm not saying anything. But I'd have a look around there.
+
+> mehr
+sperl: Einer fehlt noch. | There is still one missing.
+
+> sauber
+vrba: Die laufen fast nebeneinander her, die Striche. Das hilft uns nicht. Wir brauchen noch eine Nacht. | Those lines are running almost side by side. That doesn't help us. We need one more night.
+
+> nurende
+vrba: Der Lastwagen war hier. Er ist weitergefahren. | The lorry was here. It has driven on.
+sperl: Er lädt nur ein. Stellen müssen wir ihn dort, wo er auslädt. | It is only loading. We have to catch it where it unloads.
+
+> weg
+sperl: Hier war sie. Sie bewegt sich, und wir sind ihr nachgefahren. Fahren Sie voraus. | She was here. She is moving, and we have been following. Drive ahead of her.

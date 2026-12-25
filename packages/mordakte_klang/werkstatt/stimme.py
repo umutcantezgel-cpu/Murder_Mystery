@@ -180,7 +180,7 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
-        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *((*h.get('zeichen', ()), *({'text': z} for z in h.get('funde', ()))) if h.get('handgriff') == 'bilderschrift' else ()), *({'text': t} for w in ('brenzlig', 'kleiner', 'rutscht', 'knall') for t in h.get(w, ())), *h.get('weg', ()), *h.get('verbraucher', ()), *h.get('uhren', ()), *h.get('rollen', ()), *h.get('bilder', ()), *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()), {'text': h.get('allein')}, *(({'text': x.get(w)} for k, w in (('runden', 'text'), ('runden', 'gut'), ('karten', 'falsch')) for x in h.get(k, ())) if h.get('handgriff') == 'pantomime' else ()), *([{'text': h.get('ruf')}, *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') in ('waage', 'bilderreihe', 'hoerfolge', 'streifen', 'pantomime') else ()), *({'text': x.get('vor')} for x in h.get('uhren', ())), {'text': h.get('hastig')}, {'text': h.get('anfang')}, *(x for x in h.get('schritte', ()) if h.get('handgriff') not in ('befragen', 'klopfen', 'sterne', 'blinken')), *({'text': x.get(w)} for x in h.get('schritte', ()) for w in ('gut', 'frueh')), *h.get('rufe', ()), *h.get('tipps', ()), *({'text': t} for t in (h.get('zufrueh') or {}).values()), *({'text': x.get('gut')} for x in h.get('merkmale', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'kurve' else ())), *h.get('zwerge', ()), *({'text': z.get('gut')} for z in h.get('zwerge', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'zwerge' else ())), *h.get('einstellungen', ()), *({'text': e.get('gut')} for e in h.get('einstellungen', ())), *({'text': z} for z in (h.get('schnitt') if isinstance(h.get('schnitt'), list) else ())), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
+        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *((*h.get('zeichen', ()), *({'text': z} for z in h.get('funde', ()))) if h.get('handgriff') == 'bilderschrift' else ()), *({'text': t} for w in ('brenzlig', 'kleiner', 'rutscht', 'knall') for t in h.get(w, ())), *h.get('weg', ()), *h.get('verbraucher', ()), *h.get('uhren', ()), *h.get('rollen', ()), *h.get('bilder', ()), *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()), {'text': h.get('allein')}, *({'text': x.get(w)} for x in (h.get('leute', ()) if h.get('handgriff') == 'kette' else ()) for w in ('wunsch', 'text', 'falsch')), *(({'text': x.get(w)} for k, w in (('runden', 'text'), ('runden', 'gut'), ('karten', 'falsch')) for x in h.get(k, ())) if h.get('handgriff') == 'pantomime' else ()), *([*({'text': x.get(w)} for x in h.get('haufen', ()) for w in ('text', 'fund', 'gut')), *h.get('gaenger', ()), {'text': h.get('gang')}, {'text': h.get('klebt')}] if h.get('handgriff') == 'kasse' else ()), *([*({'text': x.get('falsch')} for x in h.get('dinge', ())), *({'text': h.get(w)} for w in ('danach', 'reisst', 'kampf', 'entgleitet', 'kippt', 'haelt'))] if h.get('handgriff') == 'faust' else ()), *([{'text': h.get('ruf')}, *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') in ('waage', 'bilderreihe', 'hoerfolge', 'streifen', 'pantomime', 'kasse', 'kette') else ()), *({'text': x.get('vor')} for x in h.get('uhren', ())), {'text': h.get('hastig')}, {'text': h.get('anfang')}, *(x for x in h.get('schritte', ()) if h.get('handgriff') not in ('befragen', 'klopfen', 'sterne', 'blinken')), *({'text': x.get(w)} for x in h.get('schritte', ()) for w in ('gut', 'frueh')), *h.get('rufe', ()), *h.get('tipps', ()), *({'text': t} for t in (h.get('zufrueh') or {}).values()), *({'text': x.get('gut')} for x in h.get('merkmale', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'kurve' else ())), *h.get('zwerge', ()), *({'text': z.get('gut')} for z in h.get('zwerge', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'zwerge' else ())), *h.get('einstellungen', ()), *({'text': e.get('gut')} for e in h.get('einstellungen', ())), *({'text': z} for z in (h.get('schnitt') if isinstance(h.get('schnitt'), list) else ())), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
                   *({'text': x.get(w)} for x in h.get('leitungen', ()) for w in ('ruf', 'gut')), *({'text': x.get('falsch')} for x in h.get('anschluesse', ()))]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
@@ -449,11 +449,53 @@ def sendezeilen(repo):
 
 
 def sendung(repo, arbeit):
-    """Die zehn Hörspiele und die Sätze aus dem Stegreif, je ein Band wie bei den Kapiteln."""
+    """Die Hörspiele und die Sätze aus dem Stegreif, je ein Band wie bei den Kapiteln."""
     alle = {f'kapitel/{band}': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)} for band, z in sendezeilen(repo).items()}
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print({b.split('/')[1]: len(t) for b, t in alle.items()}, sum(len(x.split()) for t in alle.values() for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
+def peilzeilen(repo):
+    """Der Peilwagen (content/peilwagen): Band → [(wer, Text, Rolle)]. `peilwagen` sind die Gespräche im Wagen und an den Türen,
+    `peilfunk` die Sendungen selbst. Die mischt erst `peil.py`; dort steht statt der laufenden Nummer Sender und Zeile."""
+    ordner, leute, aus = repo / 'content/peilwagen', {}, {'peilwagen': [], 'peilfunk': []}
+    zeilen = lambda name: [z.rstrip() for z in (ordner / name).read_text().splitlines() if z.strip() and not z.startswith('//')]
+    for z in zeilen('besetzung.txt') + zeilen('kurz.txt'):
+        if z.startswith('stimme '):
+            w = z.split(' | ')[0].split()
+            leute[w[1]] = [w[2], float(w[3]), *w[4:]]
+    for name in [f.name for f in sorted(ordner.glob('[0-9][0-9].txt'))] + ['immer.txt', 'kurz.txt']:
+        sender, szene, freund = None, None, None
+        for z in zeilen(name):
+            if z.startswith('> '):
+                sender, szene = None, z[2:]
+            elif z.startswith('sender '):
+                sender, szene, nr = z.split()[1], None, -1
+            elif z.startswith('freund '):
+                freund = z.split()[1]
+            elif z.startswith('  ') or szene:
+                nr = nr + 1 if sender else 0
+                m = re.match(r'\s*([a-z0-9]+)(?: [a-z0-9]+)?: (.+)', z)
+                if not m:
+                    continue
+                wer, text = m[1], m[2].split(' | ')[KURZ != 'de'].strip()
+                # In der letzten Nacht hört man alle nur über Funk, außer wer im Wagen und in der Küche sitzt.
+                fern = name == '16.txt' and wer not in ('vrba', 'sperl', 'poldi')
+                # Was ein Freund durchgibt, sagt er einmal und nicht im Kreis: Das liegt bei den Gesprächen.
+                funk = sender and not freund
+                aus['peilfunk' if funk else 'peilwagen'].append((wer, text, [*leute[wer][:2], 'sender'] if fern else leute[wer], f'{sender}.{nr}' if funk else None))
+                freund = None
+    return aus
+
+
+def peilwagen(repo, arbeit, band='peilwagen'):
+    """Was im Peilwagen gesagt wird. [band] `peilfunk`: was die Sender senden."""
+    z = peilzeilen(repo)[band]
+    alle = {f'kapitel/{band}': {f'rede|{wer}|{wo or i}|{json.dumps(r)}': t for i, (wer, t, r, wo) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print(band, len(z), 'Zeilen,', sum(len(t.split()) for _, t, *_ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
 def am_stueck(zeilen):
@@ -1153,6 +1195,8 @@ def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
+    if kennung == 'peilwagen':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in sendezeilen(repo)[kennung]}
     if kennung.startswith('wachen_'):
@@ -1223,4 +1267,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

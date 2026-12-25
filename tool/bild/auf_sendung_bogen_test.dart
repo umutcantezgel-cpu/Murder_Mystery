@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
+import 'package:mordakte/auf_sendung/bandpost.dart';
 import 'package:mordakte/auf_sendung/kurzkrimi.dart';
 import 'package:mordakte/auf_sendung/kurzplan.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
@@ -68,7 +69,9 @@ void main() {
         t.view.physicalSize = groesse;
         t.view.devicePixelRatio = 1;
         final rahmen = GlobalKey(), meta = MetaStore.memory();
-        for (final (i, s) in const [3, 4, 2].indexed) {
+        final gesendet = int.parse(Platform.environment['STAND'] ?? '3');
+        for (var i = 0; i < gesendet; i++) {
+          final s = const [3, 4, 2][i % 3];
           meta.merkeSendung(p.folgen[i].id, s, gold: s == 4);
         }
         Future<void> zeige(Widget seite) => t.pumpWidget(
@@ -101,6 +104,14 @@ void main() {
             await t.pump(const Duration(milliseconds: 250));
           }
           await bild('0');
+          if (gesendet >= Programm.staffel) {
+            await t.ensureVisible(find.text(sprache == 'de' ? 'Fräulein Fips verreist' : 'Miss Fips Goes Away'));
+            await t.pump(const Duration(milliseconds: 400));
+            await bild('1kopf');
+            await t.ensureVisible(find.byKey(ValueKey('folge-${gesendet + 1}')));
+            await t.pump(const Duration(milliseconds: 400));
+            return bild('2staffel');
+          }
           await t.ensureVisible(find.byKey(const ValueKey('send-leute-3')));
           await t.tap(find.byKey(const ValueKey('send-leute-3')));
           await t.pump(const Duration(milliseconds: 400));
@@ -161,7 +172,7 @@ void main() {
           b.ben.funke({'plan': plan.alsJson(), 'fern': 0, 'los': 0});
           await warte(8);
           await bild('3teil');
-          final r = Regie(folge, p.ensemble, Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
+          final r = Regie(folge, p.fuer(folge), Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
           final leitung = Studioleitung(r, sende: b.ben.funke, fern: false);
           b.ben.beiFunk = leitung.hoere;
           b.ben.funke({'plan': plan.alsJson(), 'fern': 0, 'los': 1});
@@ -224,7 +235,7 @@ void main() {
         }
         final f = folge;
         final plan = was == 'folge' ? null : Sitzplan.fuer(f, const [(id: '0', name: 'Blau'), (id: '1', name: 'Gelb'), (id: '2', name: 'Grün')], ab: nr - 1);
-        final r = Regie(f, p.ensemble, Sprecher.stumm(), dinge: plan?.tisch, uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));
+        final r = Regie(f, p.fuer(f), Sprecher.stumm(), dinge: plan?.tisch, uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));
         var n = 0;
         final hand = Spieler(r, fehler: (z) => switch (n++) { 1 => f.tisch.last, 4 => '', _ => null });
         await zeige(SendungSeite(programm: p, folge: f, regie: r, plan: plan, onWeiter: () {}, onZu: () {}));
@@ -241,6 +252,8 @@ void main() {
           await einmal('1vor', r.akt == Akt.vor && r.stelle == 2);
           if (r.bereit && r.akt == Akt.vor) r.aufSendung();
           await einmal('2einsatz', r.einsatz != null && r.zahl > 0 && r.wertungen.length > 2);
+          await einmal('8vormachen', r.vorgemacht == 2);
+          await einmal('9takt', r.einsatz?.takt.isNotEmpty == true && r.zahl == 2);
           await einmal('3stegreif', r.stegreif != null);
           await einmal('4rede', r.akt == Akt.sendung && r.spricht != null && r.wertungen.length > 5);
           await einmal('5frage', r.akt == Akt.frage && r.spricht == null && r.stelle >= 0);
@@ -250,6 +263,19 @@ void main() {
         }
         await t.pump(const Duration(milliseconds: 400));
         await bild('7ende');
+        if (was == 'folge') {
+          // Dieselbe Sendung, wie sie bei jemand anderem ankommt.
+          final code = Bandpost.code(f, r.ensemble, r.mitschnitt, r.sprecher);
+          await zeige(AufSendungSeite(key: const ValueKey('band'), band: code, von: 'Anna', zurueck: '/'));
+          for (var i = 0; i < 9000 && find.byKey(const ValueKey('band-selbst')).evaluate().isEmpty; i++) {
+            if (i < 8) await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+            await t.pump(const Duration(milliseconds: 100));
+            if (i == 420) await bild('a_band');
+            if (find.textContaining('es klopft').evaluate().isNotEmpty && gezeigt.add('c')) await bild('c_klopft');
+          }
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('b_bandende');
+        }
         await t.pumpWidget(const SizedBox());
       });
     }

@@ -88,6 +88,9 @@ abstract class StreifzugAbend implements Listenable {
   bool get kannWeiter;
   void weiter();
 
+  /// Namen derer, auf deren geheimen Zug („Dein Moment“) die Runde noch wartet.
+  List<String> get momentOffen;
+
   /// Die Rundenuhr in voller Größe mit Knöpfen für den, der sie stellt; mit „Dein Moment“ steht die
   /// Liste darunter.
   Widget uhr(BuildContext context);
@@ -172,6 +175,8 @@ class SitzungsStreifzug implements StreifzugAbend {
   bool get ruhig => s.zug == null && s.vorschlag == null && s.letzterFund == null && s.gespraech == null;
   @override
   bool get kannWeiter => s.kannWeiter;
+  @override
+  List<String> get momentOffen => [for (final r in s.momentOffen) s.spielerName(r)];
   @override
   void weiter() => s.weiter();
   @override
@@ -784,7 +789,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
         : _unterwegs != null
         ? l.streifzug_unterwegs
         : a.phase == PartyPhase.gespraeche
-        ? (_offeneBefragungen.isEmpty && a.befragungen.isNotEmpty ? l.streifzug_befragungen_fertig : null)
+        ? (_offeneBefragungen.isNotEmpty || a.befragungen.isEmpty ? null : (a.momentOffen.isEmpty ? l.streifzug_befragungen_fertig : l.streifzug_moment_fehlt))
         : (_entscheidungOffen ? l.streifzug_entscheidung_wartet : null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -866,7 +871,9 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     if (_modus == StreifzugModus.streifzug && _entscheidungOffen)
       PartyKnopf(key: const ValueKey('streifzug-zur-entscheidung'), text: l.streifzug_zur_entscheidung, onPressed: zurEntscheidung),
     // Eingebettet (Gast) steht „Weiter“ auf der Seite selbst.
-    if (widget.vollbild && _modus == StreifzugModus.streifzug && !_entscheidungOffen)
+    if (_wartetAufMomente)
+      PartyKnopf(key: const ValueKey('streifzug-zu-momenten'), text: l.streifzug_zu_momenten, onPressed: () => _oeffne(streifzugUhr))
+    else if (widget.vollbild && _modus == StreifzugModus.streifzug && !_entscheidungOffen)
       PartyKnopf(
         key: const ValueKey('streifzug-weiter'),
         text: a.phase == PartyPhase.gespraeche ? s.ui('ui.runde.weiter') : s.ui('ui.allgemein.weiter'),
@@ -917,8 +924,15 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     return _welt?.welt.ebenen[o.ebene]?.graph.raumAn(x, y)?.anzeigename;
   }
 
-  /// Reihum der Tisch, dazu der Erzähler vom Anfang der Runde.
+  /// Fehlt der Runde nur noch „Dein Moment“ einzelner Personen? Dann führt der Knopf im Fuß dorthin, statt gesperrt
+  /// zu sein: Die Liste liegt sonst nur hinter der Uhr.
+  bool get _wartetAufMomente =>
+      widget.vollbild && _modus == StreifzugModus.streifzug && a.phase == PartyPhase.gespraeche && !a.kannWeiter && _offeneBefragungen.isEmpty && a.momentOffen.isNotEmpty;
+
+  /// Wer noch geheim zieht, reihum der Tisch, dazu der Erzähler vom Anfang der Runde.
   List<_Ziel> _weiteres(L l) => [
+    if (a.phase == PartyPhase.gespraeche && a.momentOffen.isNotEmpty)
+      _Ziel(kennung: 'momente', name: l.moment_titel, unter: l.streifzug_moment_offen(a.momentOffen.join(', ')), icon: Icons.front_hand_rounded, onTap: () => _oeffne(streifzugUhr)),
     if (a.reihum && a.phase == PartyPhase.gespraeche)
       _Ziel(kennung: streifzugTisch, name: l.streifzug_tisch, unter: l.streifzug_tisch_unter, icon: Icons.groups_rounded, onTap: () => _oeffne(streifzugTisch)),
     if (a.phase == PartyPhase.gespraeche && a.rundenstart(context, _los) != null)

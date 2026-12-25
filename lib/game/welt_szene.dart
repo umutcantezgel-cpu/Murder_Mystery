@@ -295,7 +295,7 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
       ort = laufZiel;
     }
     if (ort == null) return;
-    _ausgang = (nummer: (_ausgang?.nummer ?? 0) + 1, ort: ort, person: ziel?.person != null, gelungen: gelungen);
+    _ausgang = (nummer: (_ausgang?.nummer ?? 0) + 1, ort: ort, person: ziel?.person != null, gelungen: gelungen, fotos: const []);
   }
 
   /// Das Opfer, wenn es den Schlag nicht überlebt hat.

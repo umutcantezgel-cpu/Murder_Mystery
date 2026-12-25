@@ -9,6 +9,7 @@ import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/weiter.dart';
 import 'package:mordakte/ermittlung/zuege.dart';
+import 'package:mordakte/game/iso_math.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 
 void main() {
@@ -74,10 +75,36 @@ void main() {
     }
   });
 
+  testWidgets('Kein Zeichen eines Möbels liegt auf dem Gesicht von jemandem, der davorsteht', (t) async {
+    for (final kapitel in ['geschichte_01', 'geschichte_02', 'ravensmoor_01', 'nachtexpress_03']) {
+      final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {})))!;
+      final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
+      final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
+      final game = MordakteGame(session: karte);
+      await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+      for (var i = 0; i < 90; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      final leute = {for (final n in karte.figurenAnsicht().npcs) n.id: game.figurPosition(n.id)};
+      final eine = game.worldToScreen(0, 0), pixel = (game.worldToScreen(1, 0) - eine).dx / (Iso.toScreen(1, 0) - Iso.toScreen(0, 0)).dx;
+      for (final z in game.wahlZeichen.where((z) => !leute.containsKey(z.id))) {
+        for (final p in leute.entries) {
+          if (p.value case final wo?) {
+            final kopf = game.worldToScreen(wo.dx, wo.dy).translate(0, -50 * pixel);
+            expect((z.mitte - kopf).distance, greaterThan(16 * pixel), reason: '$kapitel: ${z.id} auf ${p.key}');
+          }
+        }
+      }
+      await t.pumpWidget(const SizedBox());
+      await karte.dispose();
+      s.dispose();
+    }
+  });
+
   testWidgets('Nennt das Ziel nichts, weisen höchstens drei Pfeile auf das Nächste, und Namen fallen erst mit der Hilfe', (t) async {
     final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
     final verhoer = g.kapitel.verhoere.first;
-    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'f_ausweis', 'ereignis:streit', ...verhoer.wenn}, mitgebracht: g.mitgebracht);
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann', 'f_ausweis', 'ereignis:streit', ...verhoer.wenn}, mitgebracht: g.mitgebracht);
     final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
     final game = MordakteGame(session: karte);
     await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));

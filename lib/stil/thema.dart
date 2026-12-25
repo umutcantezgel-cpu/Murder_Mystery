@@ -239,6 +239,18 @@ class AkteStil {
     sigel: 'AS',
   );
 
+  /// Der Peilwagen: Schneelicht über der Stadt, gelbe Fenster, der Zeiger rot.
+  static const peilwagen = AkteStil(
+    id: 'peilwagen',
+    akzent: Color(0xFFE9A84C),
+    akzentHell: Color(0xFFFFDC9A),
+    hintergrund: Color(0xFF1D4358),
+    nacht: Color(0xFF070E14),
+    signal: Color(0xFFD8452E),
+    akzent2: Color(0xFF8FE0C8),
+    sigel: 'PW',
+  );
+
   /// Dein Büro: grüne Tapete, Messing und der Kachelofen.
   static const buero = AkteStil(
     id: 'buero',
@@ -281,6 +293,18 @@ class AkteStil {
     nacht: Color(0xFF080C1B),
     signal: Color(0xFFC8402F),
     sigel: 'AZ',
+  );
+
+  /// Der bunte Abend: ein pflaumenfarbener Vorhang, goldene Fransen und Rampenlicht.
+  static const bunterabend = AkteStil(
+    id: 'bunterabend',
+    akzent: Color(0xFFFFCB5C),
+    akzentHell: Color(0xFFFFE9B0),
+    hintergrund: Color(0xFF6C2650),
+    nacht: Color(0xFF170A14),
+    signal: Color(0xFFD9482F),
+    akzent2: Color(0xFF6CC4B8),
+    sigel: 'BA',
   );
 
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
@@ -419,11 +443,13 @@ class AkteStil {
         'puppenhaus' => puppenhaus,
         'ohrenzeuge' => ohrenzeuge,
         'auf_sendung' => aufSendung,
+        'peilwagen' => peilwagen,
         'buero' => buero,
         'kabinett' => kabinett,
         'zeitung' => zeitung,
         'alibi' => alibi,
         'augenzeuge' => augenzeuge,
+        'bunterabend' => bunterabend,
         _ => kerzenmessing,
       };
 

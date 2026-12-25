@@ -51,6 +51,12 @@ class Reihenbild {
     'kauz': 'fern_kauz1',
     'niesen': 'szene_niesen',
     'streichholz': 'streichholz',
+    'ski': 'szene_skier',
+    'tablett': 'szene_tassezittert',
+    'maschine': 'szene_schreibmaschine',
+    'klopft': 'klopfen1,szene_klirren:0.9',
+    'ruck': 'szene_ruck',
+    'laterne': 'szene_laterneleise',
   };
 
   static (int, String) _huelle(String datei) => huellen[datei] ?? (900, '3456776554433222211100000000000000000000000000000000000000000000');

@@ -1,0 +1,118 @@
+folge 11 | Donnerstag, 8. Oktober 1959 | Thursday, 8 October 1959
+titel Ein Eisberg im August | An Iceberg in August
+unter Fräulein Fips ist befördert worden. Herr Nebel trägt die Koffer. | Miss Fips has been promoted. Mr Nebel carries the suitcases.
+tisch erbsen hupe kette blech glocke ballon wanne besteck kokos
+heute erbsen | das Meer | the sea
+heute hupe | ein Schiffshorn | a ship's horn
+heute kette | ein Anker | an anchor
+heute blech | ein Zusammenstoß | a collision
+heute glocke | die Schiffsglocke | the ship's bell
+heute ballon | ein Rettungsboot | a lifeboat
+heute wanne | das Wasser | the water
+heute besteck | das Abendessen | dinner
+heute kokos | ein Herz | a heart
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle kapitaen pichler -2 | Kapitän Sturm | Captain Storm
+rolle perlhuhn kovacs 1 | Frau Perlhuhn | Mrs Perlhuhn
+rolle silvio pichler 3 | Steward Silvio | Silvio the steward
+
+> vor
+horn: Ich kann das nicht. Ich habe zehn Folgen lang „Jawohl, Herr Kommissar“ gesagt. | I can't do this. For ten episodes I said "Yes, Inspector".
+wessely: Und ich trage ab heute Koffer. Ich, der Hamlet von Klagenfurt. | And from today I carry suitcases. I, the Hamlet of Klagenfurt.
+lamprecht: Der Kommissar ist im April in Pension gegangen, Herr Wessely. Danach sind viertausend Briefe gekommen. In jedem steht: Fräulein Fips. | The Inspector retired in April, Mr Wessely. After that we had four thousand letters. Every one of them says: Miss Fips.
+ferdl: Der Herr Navratil! Sie waren ein halbes Jahr nicht heroben! | Mr Navratil! You haven't been up here for half a year!
+poldi: Ich bleib nicht. Ich hab nur etwas gebracht. Drehen Sie es um, Frau Brandl. | I am not staying. I've only brought something. Turn it over, Mrs Brandl.
+brandl: Das ist die letzte Seite vom ersten Fall. Die aus der Handtasche. Daraus hab ich das Stück von heute gemacht. Nicht aus der Vorderseite. Aus der Rückseite. | It is the last page of the first case. The one from the handbag. I made tonight's play out of it. Not out of the front. Out of the back.
+poldi: Und Sie da, am Tisch: Vergessen Sie, was ich Ihnen beigebracht hab. Die Kokosnuss ist heute kein Pferd. Horchen Sie, was sie noch sein könnte. | And you there, at the table: forget what I taught you. The coconut is not a horse tonight. Listen for what else it might be.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Ein Eisberg im August. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: An Iceberg in August.
+ansage: Der Dampfer Amalia, vier Tage hinter Genua. Es ist Nacht, es ist warm, und das Meer hat nichts vor. | The steamer Amalia, four days out of Genoa. It is night, it is warm, and the sea has no plans.
+! erbsen an | Das Meer. Es rauscht, bis alle unter Deck sind. | The sea. It hisses along until everyone is below deck.
+fips: Riechen Sie das, Herr Kommissar? Salz und Freiheit. | Can you smell that, Inspector? Salt and freedom.
+nebel: Ohne Kommissar, Fips. Ich bin in Pension. Wohin mit den Koffern? | No more Inspector, Fips. I am retired. Where do the suitcases go?
+fips: Kabine neun. Es sind nur drei Stockwerke. | Cabin nine. It is only three floors.
+! hupe | Das Schiffshorn. Klein, aber stolz. | The ship's horn. Small, but proud.
+nebel: Das war das Horn? Ich hätte auf einen Schwan getippt. | That was the horn? I should have guessed a swan.
+! still 3s | Drei Sekunden, die niemand anfasst. An dieser Stelle hat früher immer jemand gelacht. | Three seconds that nobody touches. Somebody always used to laugh here.
+kapitaen: Kapitän Sturm! Willkommen an Bord! Ich fahre seit vierzig Jahren und bin noch nie untergegangen! | Captain Storm! Welcome aboard! Forty years at sea, and I have never gone down!
+perlhuhn: Dann wird es ja Zeit. Perlhuhn. Wie das Huhn, nur mit Perlen. Vier Reihen. Die Kette liegt nachts im Schiffstresor. | Then it is about time. Perlhuhn. Like the hen, but with pearls. Four rows. The necklace spends its nights in the ship's safe.
+silvio: Und ich bin Silvio, der Steward. Ich bringe alles, was die Herrschaften läuten. | And I am Silvio, the steward. I bring whatever the guests ring for.
+! erbsen aus | Die Luke geht zu. Das Meer bleibt draußen. | The hatch closes. The sea stays outside.
+! besteck 2 | Das Abendessen klirrt. Zweimal. | Dinner clinks. Twice.
+perlhuhn: Mein Mann sagt immer, auf See passiert nichts. Darum ist er zu Hause geblieben. | My husband always says nothing happens at sea. That is why he stayed at home.
+! glocke 2 | Die Schiffsglocke. Zwei Schläge, elf Uhr. | The ship's bell. Two strokes, eleven o'clock.
+ansage: Um elf Uhr geht an Bord der Amalia das Licht aus. Man schläft. Beinahe alle schlafen. | At eleven the lights go out aboard the Amalia. People sleep. Nearly everyone sleeps.
+! kette 2 | Etwas Schweres rasselt am Bug hinunter. | Something heavy rattles down at the bow.
+! blech | Ein Stoß geht durch das ganze Schiff. | A jolt runs through the whole ship.
+silvio: Ein Eisberg! Ein Eisberg! Alles in die Boote! | An iceberg! An iceberg! Everyone to the boats!
+kapitaen: Ein Eisberg? In meinem Meer? Wo sind die Schwimmwesten? Wo ist meine Schwimmweste? | An iceberg? In my sea? Where are the life jackets? Where is my life jacket?
+! ballon 3 | Ein Rettungsboot wird hinuntergelassen. Es quietscht, dreimal. | A lifeboat is lowered. It squeaks, three times.
+! wanne | Es ist unten. | It has arrived.
+nebel: Fips. Wir sind vor Tunis. Es ist August. | Fips. We are off Tunis. It is August.
+fips: Das habe ich dem Eisberg auch gesagt, Herr Kommissar. | That is what I told the iceberg, Inspector.
+perlhuhn: Meine Perlen! Der Tresor steht offen! Meine Perlen sind weg! | My pearls! The safe is open! My pearls are gone!
+kapitaen: Alle sind an Deck gelaufen! Alle! Da war unten kein Mensch mehr! | Everyone ran up on deck! Everyone! There was not a soul left below!
+fips: Dann hat jemand gewusst, dass alle laufen. Herr Kapitän, gibt es an Bord ein Hörrohr? | Then somebody knew that everyone would run. Captain, do you have a stethoscope on board?
+kapitaen: Ein Hörrohr? Jetzt? | A stethoscope? Now?
+fips: Jetzt. Bevor sich jemand beruhigt. Bitte alle die Jacken auf. | Now. Before anybody calms down. Jackets open, please, all of you.
+! kokos 6 | Das Herz des Kapitäns. Sechs Schläge, schnell. | The Captain's heart. Six beats, fast.
+kapitaen: Ich kann nicht schwimmen. Bitte sagen Sie es niemandem. | I cannot swim. Please do not tell anyone.
+! kokos 6 | Das Herz von Frau Perlhuhn. Sechs Schläge, schnell. | Mrs Perlhuhn's heart. Six beats, fast.
+perlhuhn: Es klopft für die Perlen. Für mich hat es das nie getan. | It is beating for the pearls. It never did that for me.
+! kokos 2 | Das Herz des Stewards. Zwei Schläge. | The steward's heart. Two beats.
+silvio: Zu Diensten. | At your service.
+! frei | Irgendwo im Schiff rührt sich etwas. | Something stirs, somewhere in the ship.
+  kokos nebel: Das war meines. Ich habe die Koffer getragen. | That was mine. I have been carrying the suitcases.
+  hupe kapitaen: Er lässt ihn grüßen, den Eisberg. So höflich ist mein Schiff. | It is saluting the iceberg. That is how polite my ship is.
+  wanne perlhuhn: Da ist jemand hinein! Oder hinaus! Waren es Perlen? | Somebody fell in! Or out! Was it pearls?
+  kette nebel: Das Rasseln kenne ich doch. Von kurz vorher. | I know that rattle. From a moment before.
+fips: Danke. Sie können die Jacken wieder zumachen. Ich weiß, wer nicht erschrocken ist. | Thank you. You may do up your jackets. I know who had no fright.
+ansage: Fräulein Fips hat drei Herzen gehört. Sie auch. Wir bitten um einen Augenblick Geduld. | Miss Fips has listened to three hearts. So have you. We ask for a moment's patience.
+
+> frage
+brandl: Die letzte Seite schreib ich nicht mehr. Wozu? Sie haben es ja selbst geklopft. | I no longer write the last page. What for? You tapped it out yourself.
+frage Wer hat die Perlen? | Who has the pearls?
+wer kapitaen | Kapitän Sturm | Captain Storm
+wer perlhuhn | Frau Perlhuhn | Mrs Perlhuhn
+wer silvio | Steward Silvio | Silvio the steward
+richtig silvio
+
+> schluss silvio
+fips: Silvio. Ein Eisberg kommt, und Ihr Herz geht spazieren. | Silvio. An iceberg is coming, and your heart goes for a stroll.
+silvio: Ich habe gute Nerven, Fräulein. | I have good nerves, miss.
+fips: Sie haben den Anker fallen lassen. Man hat ihn gehört, vor dem Stoß. Und dann haben Sie als Einziger „Eisberg“ gerufen. | You let the anchor drop. One could hear it, before the jolt. And then you were the only one to shout "iceberg".
+! kette | Der Anker kommt wieder herauf. Mit vier Reihen Perlen daran. | The anchor comes up again. With four rows of pearls on it.
+perlhuhn: Da hängen sie! Und sie glänzen! So sauber waren sie noch nie! | There they are! And how they shine! They have never been so clean!
+silvio: Fünf Jahre lang hab ich Eis gebracht. Einmal wollte ich, dass das Eis zu mir kommt. | For five years I have been bringing people ice. Just once I wanted the ice to come to me.
+nebel: Fips, ich verhafte ihn. Ach so. Ich trage ja nur die Koffer. | Fips, I shall arrest him. Oh, of course. I only carry the suitcases.
+
+> schluss kapitaen
+fips: Herr Kapitän. | Captain.
+kapitaen: Ich? Mein Herz klopft noch immer bis in die Mütze! | Me? My heart is still pounding right up into my cap!
+fips: Eben. Sie hatten wirklich Angst. Verzeihung. | Precisely. You really were afraid. My apologies.
+
+> schluss perlhuhn
+fips: Frau Perlhuhn. Sind die Perlen versichert? | Mrs Perlhuhn. Are the pearls insured?
+perlhuhn: Mit sechs Herzschlägen, Fräulein! Sie haben sie gezählt! | With six heartbeats, miss! You counted them!
+
+> falsch
+nebel: Dann hören wir noch einmal hin. | Then let us listen once more.
+! kokos 2 | Ein Herz. Zwei Schläge, mitten im größten Schreck. | A heart. Two beats, in the middle of the greatest fright.
+fips: So ruhig ist nur jemand, der den Eisberg selbst gemacht hat. Steward Silvio! | Only one kind of person stays that calm: the one who made the iceberg himself. Silvio!
+
+> abspann
+ansage: Das war: Ein Eisberg im August. Fräulein Fips verreist weiter, heute in drei Wochen. Bitte packen Sie etwas Warmes ein. | That was An Iceberg in August. Miss Fips travels on, three weeks from tonight. Please pack something warm.
+musik fipsschluss
+
+> nach
+horn: Hab ich es richtig gemacht? | Did I do it right?
+wessely: Kind. Du hast mir drei Koffer gegeben, und ich hab sie getragen. Mehr kann man von einer Hauptrolle nicht verlangen. | My dear. You handed me three suitcases, and I carried them. One cannot ask more of a leading part.
+poldi: Wollen Sie wissen, was hinten draufsteht? „Das Pferd war heute ein Herz. Auf einem Schiff.“ | Do you want to know what it says on the back? "Tonight the horse was a heart. On a ship."
+brandl: Sie hat bei jeder Sendung mitgeschrieben. Aber nicht, was wir gespielt haben. | She took notes at every broadcast. But not of what we were playing.
+poldi: Die Leni war nie auf einem Schiff. Ich hab immer gesagt: im Sommer. | Leni was never on a ship. I always said: next summer.
+poldi: Neun Blätter. Auf jedem steht etwas. Ich bring Ihnen das nächste, wenn Sie so weit sind. | Nine sheets. There's something on each of them. I'll bring you the next one when you are ready.

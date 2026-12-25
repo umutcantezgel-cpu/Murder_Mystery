@@ -1,0 +1,136 @@
+folge 20 | Donnerstag, 7. April 1960 | Thursday, 7 April 1960
+titel Neben der Tür | By the Door
+unter Fräulein Fips kommt nach Hause. Im Wartesaal tickt etwas, und es ist nicht die Uhr. | Miss Fips comes home. Something is ticking in the waiting room, and it is not the clock.
+tisch kokos bretter tuer herr dame wecker schluessel blech handschuh
+heute kokos | ein Pferd. Wieder. | a horse. Once more.
+heute bretter | ein Zug. Wirklich. | a train. Really.
+heute tuer | eine Tür | a door
+heute herr | ein Herr geht | a man walking
+heute dame | eine Dame geht | a lady walking
+heute wecker | es tickt | something ticking
+heute schluessel | Schlüssel | keys
+heute blech | ein Gewitter | a thunderstorm
+heute handschuh | eine Taube | a pigeon
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle vorstand pichler -1 | Stationsvorstand Uhl | Stationmaster Uhl
+rolle zange kovacs 1 | Frau Zange, Fundbüro | Mrs Zange, lost property
+rolle dame brandl | Die Dame neben der Tür | The lady by the door
+
+> vor
+poldi: Das Stück ist von mir. Die Frau Brandl hat nur die Beistriche gemacht. | The play is mine. Mrs Brandl only did the commas.
+brandl: Es waren keine da. | There weren't any.
+poldi: Ich hab dreißig Jahre lang Geräusche gemacht zu dem, was andere geschrieben haben. Heute ist es umgekehrt. Und alles klingt wieder wie das, was es ist. | For thirty years I made noises for what other people wrote. Tonight it's the other way round. And everything sounds like what it is again.
+horn: Welche Rolle spielt Frau Brandl? Hier steht nur: sagt nichts. | What part does Mrs Brandl play? All it says here is: says nothing.
+brandl: Es ist die beste, die ich je bekommen habe. | It is the best I have ever been given.
+poldi: Und Ihnen am Tisch hab ich eine Stelle frei gelassen. Ganz am Schluss. Da steht nichts Rotes. Das heißt: Es steht schon da, aber nicht, was. | And I have left a spot for you, at the table. Right at the end. There's nothing in red there. I mean, there is, but it doesn't say what.
+lamprecht: Herr Navratil, wo sitzen Sie? | Mr Navratil, where will you sit?
+poldi: Da, wo Platz ist. | Where there's room.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute kommt sie zurück: Neben der Tür. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight she comes back: By the Door.
+ansage: Wien, Südbahnhof, kurz vor Mitternacht. Der letzte Zug des Tages kommt an, und zwei Leute steigen aus. | Vienna, South Station, shortly before midnight. The last train of the day is coming in, and two people get out.
+! bretter an | Ein Zug. Heute ist es wirklich einer. | A train. Tonight it really is one.
+nebel: Schifffahrt, Bergsteigen, Wüste, Nordpol. Fips, ich habe in jeder Hand noch dieselben Koffer. | At sea, up a mountain, in the desert, at the Pole. Fips, I still have the same suitcases in the same hands.
+fips: Es ist auch noch immer derselbe Hut darin, Herr Kommissar. | It is still the same hat inside, too, Inspector.
+! bretter aus | Er steht. | It stops.
+! herr 4 | Herr Nebel steigt aus. Vier Schritte. | Mr Nebel gets out. Four steps.
+! dame 4 | Fräulein Fips steigt aus. Vier Schritte. | Miss Fips gets out. Four steps.
+! kokos 4 | Draußen fährt ein Fiaker ab. Ohne uns. | Outside, a cab drives off. Without us.
+nebel: Das war der letzte. | That was the last one.
+fips: Dann warten wir. Da drüben ist ein Wartesaal. | Then we shall wait. There is a waiting room over there.
+! tuer | Die Tür zum Wartesaal. | The door to the waiting room.
+! wecker an | Etwas tickt. Man weiß nicht, was. | Something is ticking. No telling what.
+vorstand: Uhl, Stationsvorstand! Es kommt nichts mehr bis fünf Uhr dreizehn! Setzen Sie sich, wo frei ist! Neben der Tür sitzt schon jemand! | Uhl, stationmaster! Nothing more until five thirteen! Do sit down where there is room! The seat by the door is taken!
+fips: Guten Abend, gnädige Frau. | Good evening, madam.
+ansage: Die Dame neben der Tür nickt. Sie sagt nichts. Sie hat einen Hut auf und einen Korb am Schoß. | The lady by the door nods. She says nothing. She is wearing a hat, and she has a basket on her lap.
+zange: Zange, Fundbüro. Hören Sie das auch? Das tickt! Seit neun Uhr! Bei mir im Regal liegt ein Koffer, den niemand abholt! | Zange, lost property. Can you hear it, too? That ticking! Since nine o'clock! There is a suitcase on my shelf that nobody is claiming!
+nebel: Ein Koffer, der tickt. Fips, zurücktreten. Ich bin in Pension, um mich ist es nicht schade. | A suitcase that ticks. Fips, step back. I am retired, I am no great loss.
+fips: Das ist unserer, Herr Kommissar. Den haben Sie im Oktober hier stehen lassen. | That is ours, Inspector. You left it here in October.
+! wecker aus | Das Ticken hört auf. | The ticking stops.
+nebel: Jetzt habe ich ihn erschreckt. | Now I have frightened it.
+! wecker an | Es tickt wieder. | It is ticking again.
+vorstand: Die Uhr dort oben ist es nicht! Die steht seit dem Kaiser! Zweimal am Tag stimmt sie, da machen wir immer das Fenster auf! | It is not the clock up there! That stopped with the Emperor! It is right twice a day, and we always open the window for it!
+! wecker aus | Das Ticken hört auf. | The ticking stops.
+fips: Merkwürdig. | Curious.
+! wecker an | Es tickt wieder. | It is ticking again.
+! schluessel 2 | Frau Zange sperrt das Fundbüro auf. Zweimal umdrehen. | Mrs Zange unlocks the lost property office. Two turns.
+zange: Bitte sehr. Dreiundneunzig Schirme, ein Gebiss, ein ausgestopfter Dachs. Und keiner davon tickt. | There you are. Ninety-three umbrellas, one set of teeth, one stuffed badger. And not one of them ticks.
+nebel: Fragen Sie das Gebiss noch einmal. | Ask the teeth again.
+! wecker aus | Das Ticken hört auf. | The ticking stops.
+fips: Herr Kommissar, sagen Sie bitte etwas Trauriges. | Inspector, would you please say something sad.
+! wecker an | Es tickt wieder. | It is ticking again.
+nebel: Etwas Trauriges. Also. Es ist Mitternacht, der Zug ist fort, und meine Mutter hat immer gesagt, aus mir wird etwas. | Something sad. Well now. It is midnight, the train has gone, and my mother always said I would amount to something.
+fips: Es tickt weiter. Und jetzt etwas Lustiges. | It keeps ticking. And now something funny.
+nebel: Ich kann doch nicht auf Befehl lustig sein, Fips. Ich bin Beamter. | I cannot be funny on command, Fips. I am a civil servant.
+! wecker aus | Das Ticken hört auf. | The ticking stops.
+fips: Danke. Das genügt. | Thank you. That will do.
+! handschuh 3 | Eine Taube fliegt durch die Halle. Die letzte von fünfen. | A pigeon flies through the hall. The last of five.
+! blech | Draußen fängt ein Gewitter an. Es ist ein Gewitter. | Outside a thunderstorm begins. It is a thunderstorm.
+ansage: Etwas tickt, und es hört auf, sobald jemand einen Scherz macht. Eine Uhr tut das nicht. Ein Koffer auch nicht. | Something ticks, and it stops whenever somebody makes a joke. A clock does not do that. Neither does a suitcase.
+
+> frage
+ferdl: Sie haben es selbst an- und abgestellt. Jedes Mal genau an derselben Stelle. | You started it and stopped it yourself. Every time at exactly the same point.
+frage Bei wem tickt es? | Who is doing the ticking?
+wer vorstand | Stationsvorstand Uhl | Stationmaster Uhl
+wer zange | Frau Zange | Mrs Zange
+wer dame | Die Dame neben der Tür | The lady by the door
+richtig dame
+
+> schluss dame
+fips: Gnädige Frau. Das sind Stricknadeln. | Madam. Those are knitting needles.
+ansage: Die Dame hebt die Hände. Es sind Stricknadeln. | The lady raises her hands. They are knitting needles.
+fips: Und jedes Mal, wenn hier etwas komisch war, haben Sie aufgehört. Weil Sie gelacht haben. Ganz leise. | And every time something was funny, you stopped. Because you were laughing. Very softly.
+nebel: Was wird das, wenn es fertig ist? | What will it be when it is finished?
+fips: Ein Schal, Herr Kommissar. Er geht bis zur Tür hinaus. Vier Meter sind es schon. | A scarf, Inspector. It goes all the way out of the door. It is twelve feet long already.
+nebel: Und warum hört sie nicht auf? | And why does she not stop?
+fips: Weil sie auf jemanden wartet. Solange sie strickt, ist er nur ein bisschen zu spät. | Because she is waiting for somebody. As long as she is knitting, he is merely a little late.
+! tuer | Die Tür. | The door.
+! herr 4 | Jemand kommt herein. Vier Schritte. Er hat zwei verschiedene Schuhe an. | Somebody comes in. Four steps. He is wearing two different shoes.
+poldi: Ist da noch frei? | Is this seat taken?
+! frei | Diese Stelle war immer frei. Was hört man hier? | This spot was always left free. What does one hear?
+  kokos nebel: Ein Pferd! Er ist mit dem Fiaker gekommen. Das ist natürlich etwas anderes. | A horse! He came by cab. That is a different matter, of course.
+  bretter nebel: Ein Zug, um diese Zeit! Der fährt nur für die zwei. | A train, at this hour! It is running just for those two.
+  tuer nebel: Jetzt ist sie zu. Und es zieht nicht mehr. | Now it is shut. And the draught has gone.
+  herr nebel: Noch ein Schritt. Dann sitzt er. | One more step. Then he is sitting down.
+  dame nebel: Sie steht auf. Fips, sie steht auf! | She is getting up. Fips, she is getting up!
+  wecker nebel: Sie strickt weiter. Er hält ihr die Wolle. | She is knitting on. He is holding the wool.
+  schluessel nebel: Sie hat den Schlüssel die ganze Zeit in der Tasche gehabt. | She had the key in her pocket all along.
+  blech nebel: Soll es donnern. Die zwei hören es nicht. | Let it thunder. Those two cannot hear it.
+  handschuh nebel: Zwei Tauben. Es sind auf einmal zwei. | Two pigeons. All of a sudden there are two.
+fips: Kommen Sie, Herr Kommissar. Wir gehen zu Fuß. | Come along, Inspector. We shall walk.
+
+> schluss vorstand
+fips: Herr Vorstand. | Stationmaster.
+vorstand: Bei mir tickt nichts! Ich hab sogar die Taschenuhr versetzt! | Nothing ticks on me! I have even pawned my pocket watch!
+
+> schluss zange
+fips: Frau Zange. | Mrs Zange.
+zange: Bei mir klimpert es höchstens! Und lachen hab ich beim Dachs das letzte Mal müssen! | The most I do is jingle! And the last time I laughed was at the badger!
+
+> falsch
+nebel: Horchen wir noch einmal. Es tickt. | Let us listen once more. It is ticking.
+! wecker an | Es tickt. | It is ticking.
+nebel: Und ich habe die Koffer im falschen Zug vergessen. | And I have left the suitcases on the wrong train.
+! wecker aus | Es hört auf. | It stops.
+fips: Da hat jemand gelacht. Neben der Tür. | Somebody laughed just then. By the door.
+
+> abspann
+ansage: Das war: Neben der Tür. Geschrieben hat es Leopold Navratil, der sonst die Geräusche macht. | That was By the Door. It was written by Leopold Navratil, who usually does the noises.
+ansage: Fräulein Fips bleibt jetzt eine Weile zu Hause. Sie hat gesagt, wir sollen das Licht brennen lassen. | Miss Fips will be staying home for a while. She has asked us to leave the light on.
+musik fipsschluss
+
+> nach
+ferdl: Das Licht ist aus. | The light is off.
+poldi: Hat man etwas gehört, bei der freien Stelle? | Did one hear anything, at the free spot?
+ferdl: Ja, Herr Navratil. | Yes, Mr Navratil.
+poldi: Gut. | Good.
+horn: Sie sitzen auf ihrem Sessel. | You are sitting on her chair.
+poldi: Man sieht von da alles. Ich hab das nicht gewusst. Dreißig Jahre hab ich mich gefragt, warum sie sich nie an den Tisch setzt. | You can see everything from here. I never knew. For thirty years I wondered why she never came to sit at the table.
+ferdl: Haben Sie am Samstag Zeit, Herr Navratil? Um sieben. Studio zwei. Die Türklinke ist kaputt. | Are you free on Saturday, Mr Navratil? At seven. Studio two. The door handle is broken.
+poldi: Eine Türklinke. Am Samstag. An meinem Geburtstag. | A door handle. On a Saturday. On my birthday.
+ferdl: Sie klingt ganz falsch. | It sounds all wrong.
+poldi: Na, dann muss ich wohl kommen. | Well, I suppose I'll have to come, then.

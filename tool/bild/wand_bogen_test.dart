@@ -1,7 +1,7 @@
 // Bildwerkstatt: Aufgaben an der Pinnwand (Reihe, Fäden, Stempel), dazu Zahlenschloss und Scheibe, je am Anfang,
 // mitten im Zug und gelöst. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/wand_bogen_test.dart   →  build/bild/wand_<id>_<n>.png
-//   GERAET=pc quer, NUR=<id>[,<id>], DATEI=<kapitel.json> nimmt die Rätsel eines langen
+//   GERAET=pc für den PC, GERAET=quer für ein quer gehaltenes Handy, NUR=<id>[,<id>], DATEI=<kapitel.json> nimmt die Rätsel eines langen
 //   Kapitels, SCHRIFT=2 doppelt so große Schrift.
 import 'dart:convert';
 import 'dart:io';
@@ -16,7 +16,9 @@ import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/bild/faustbank.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
+import 'package:mordakte/handgriffe/bild/kette.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
 import 'package:mordakte/handgriffe/bild/labor.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
@@ -33,6 +35,13 @@ import 'package:mordakte/handgriffe/tasten.dart';
 import 'package:mordakte/handgriffe/bild/bilderreihe.dart';
 import 'package:mordakte/handgriffe/bild/streifen.dart';
 import 'package:mordakte/handgriffe/bild/geraeuschecke.dart';
+import 'package:mordakte/handgriffe/bild/zaehltisch.dart';
+import 'package:mordakte/handgriffe/faust.dart';
+import 'package:mordakte/handgriffe/faust_spiel.dart';
+import 'package:mordakte/handgriffe/kasse.dart';
+import 'package:mordakte/handgriffe/kasse_spiel.dart';
+import 'package:mordakte/handgriffe/kette.dart';
+import 'package:mordakte/handgriffe/kette_spiel.dart';
 import 'package:mordakte/handgriffe/pantomime.dart';
 import 'package:mordakte/handgriffe/pantomime_spiel.dart';
 import 'package:mordakte/handgriffe/streifen.dart';
@@ -63,12 +72,12 @@ import '../../test/party_widgets/hilfe.dart';
 import '../../test/party_widgets/klasse_hilfe.dart';
 
 final _rahmen = GlobalKey(), _umgebung = Platform.environment;
-final _pc = _umgebung['GERAET'] == 'pc';
+final _pc = _umgebung['GERAET'] == 'pc', _quer = _umgebung['GERAET'] == 'quer';
 
 Future<void> _bild(WidgetTester t, String name) => t.runAsync(() async {
   final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: _pc ? 1.5 : 2);
   final png = await b.toByteData(format: ui.ImageByteFormat.png);
-  File('build/bild/wand_$name${_pc ? '_pc' : ''}.png')
+  File('build/bild/wand_$name${_pc ? '_pc' : _quer ? '_quer' : ''}.png')
     ..createSync(recursive: true)
     ..writeAsBytesSync(png!.buffer.asUint8List());
   b.dispose();
@@ -121,7 +130,7 @@ void main() {
     final id = s['id']! as String;
     if (_umgebung['NUR'] case final nur? when !nur.split(',').contains(id)) continue;
     testWidgets(id, (t) async {
-      t.view.physicalSize = (_pc ? const Size(1280, 720) : const Size(390, 844)) * 2;
+      t.view.physicalSize = (_pc ? const Size(1280, 720) : _quer ? const Size(844, 390) : const Size(390, 844)) * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       await t.pumpWidget(RepaintBoundary(
@@ -592,6 +601,148 @@ void main() {
         }
         await _ruhe(t, 40);
         await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'faust') {
+        final zustand = t.state(find.byType(FaustSzene)) as dynamic, spiel = zustand.spiel as FaustSpiel, plan = zustand.plan as Faustplan, u = zustand.einheit as double;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_0');
+        Future<void> gib(int i, String name) async {
+          final g = await t.startGesture(plan.platz(i) * u);
+          await _ruhe(t, 2);
+          await g.moveTo((plan.platz(i) + (zustand.faustOrt as Offset)) / 2 * u);
+          await _ruhe(t, 3);
+          if (i == 0) await _bild(t, '${name}_traegt');
+          await g.moveTo((zustand.faustOrt as Offset) * u);
+          await _ruhe(t, 4);
+          final von = zustand.faustOrt as Offset, ende = zustand.endeOrt as Offset, r = plan.richtung;
+          await g.moveTo((von + r * 3) * u);
+          await _ruhe(t, 6);
+          for (var k = 0; k < 40 && spiel.phase == Faustphase.halten; k++) {
+            await g.moveTo((von + (von + r * (plan.schlaff + plan.weg * 0.62) - ende)) * u);
+            await _ruhe(t, 1);
+            if (k == 9) await _bild(t, '${name}_zieht');
+          }
+          await _ruhe(t, 5);
+          await _bild(t, '${name}_sagt');
+          if (spiel.phase == Faustphase.kampf) {
+            for (var k = 0; k < 900 && spiel.phase == Faustphase.kampf; k++) {
+              final zug = (0.62 - spiel.lage * 0.9).clamp(0.05, 1.1);
+              await g.moveTo((von + (von + r * (plan.schlaff + plan.weg * zug) - ende)) * u);
+              await _ruhe(t, 1);
+              if (k == 20 || k == 70 || k == 130) await _bild(t, '${name}_kampf$k');
+            }
+          }
+          await g.up();
+          await _ruhe(t, 36);
+        }
+
+        for (var i = 0; i < spiel.dinge.length; i++) {
+          await gib(i, '${id}_${i + 1}');
+        }
+        await _bild(t, '${id}_alle');
+        await gib(0, '${id}_falsch');
+        await _bild(t, '${id}_gestrichen');
+        await gib(spiel.dinge.indexWhere((d) => d.id == spiel.loesung), '${id}_richtig');
+        await _bild(t, '${id}_ende');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'kette') {
+        final zustand = t.state(find.byType(Menschenkette)) as dynamic, spiel = zustand.spiel as KettenSpiel, plan = zustand.plan as Kettenplan, u = zustand.einheit as double;
+        Offset an(int platz) => (plan.platz(platz) - Offset(0, 14 * plan.mass)) * u;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_0');
+        for (var i = 0; i < spiel.glieder.length; i++) {
+          await t.tapAt(an(i));
+          await _ruhe(t, 12);
+          if (i == 0 || i == 4) await _bild(t, '${id}_1$i');
+        }
+        Future<void> stelle(int glied, int platz, [String? name]) async {
+          final g = await t.startGesture(an(spiel.folge.indexOf(glied)));
+          await _ruhe(t, 2);
+          await g.moveTo((an(spiel.folge.indexOf(glied)) + an(platz)) / 2 - Offset(0, 6 * u));
+          await _ruhe(t, 5);
+          if (name != null) await _bild(t, name);
+          await g.moveTo(an(platz));
+          await _ruhe(t, 12);
+          await g.up();
+          await _ruhe(t, 14);
+        }
+
+        // Vorn stimmt es bis zum Vierten, dahinter nicht.
+        for (var i = 0; i < 3; i++) {
+          if (spiel.folge[i] != i) await stelle(i, i, i == 1 ? '${id}_2' : null);
+        }
+        if (spiel.folge[3] == 3) await stelle(4, 3);
+        await t.tap(find.byKey(const Key('kette-anpacken')));
+        await _ruhe(t, 26);
+        await _bild(t, '${id}_3');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_4');
+        for (var i = spiel.fest; i < spiel.glieder.length; i++) {
+          if (spiel.folge[i] != i) await stelle(i, i);
+        }
+        await t.tap(find.byKey(const Key('kette-anpacken')));
+        for (var k = 0; k < 200 && !spiel.geschafft; k++) {
+          await _ruhe(t, 1);
+        }
+        await _ruhe(t, 16);
+        await _bild(t, '${id}_5');
+        await _ruhe(t, 18);
+        await _bild(t, '${id}_6');
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'kasse') {
+        final zustand = t.state(find.byType(Kasse)) as dynamic, spiel = zustand.spiel as KasseSpiel, plan = zustand.plan as Kassenplan, u = zustand.einheit as double;
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_0');
+        for (var i = 0; i < spiel.haufen.length; i++) {
+          await t.tapAt(plan.topfOrt(i) * u);
+          await _ruhe(t, 24);
+          await _bild(t, '${id}_${i + 1}');
+          // Im Zickzack über das Tuch.
+          final r = plan.tuch, g = await t.startGesture(r.topLeft * u);
+          var k = 0;
+          for (var y = r.top + 2; y < r.bottom + 3; y += 3.4, k++) {
+            await g.moveTo(Offset(k.isEven ? r.right : r.left, y) * u);
+            await _ruhe(t, 2);
+            if (i == 0 && k == 4) await _bild(t, '${id}_wisch');
+          }
+          await g.up();
+          await _ruhe(t, 14);
+          final falsch = spiel.haufen[i].falsch;
+          await _bild(t, '${id}_brett$i');
+          falsch == null ? await t.tap(find.byKey(const Key('kasse-stimmt'))) : await t.tapAt(plan.inRinne(falsch, 1) * u);
+          await _ruhe(t, 8);
+          if (i == 0 || falsch != null) await _bild(t, '${id}_urteil$i');
+          await _ruhe(t, 90);
+        }
+        if (spiel.phase == Kassenphase.gehen) {
+          await _bild(t, '${id}_gang');
+          for (final i in [0, spiel.gaenger.indexWhere((g) => g.hat)]) {
+            await t.tapAt((plan.steht(i) - Offset(0, 20 * plan.gross)) * u);
+            await _ruhe(t, 37);
+            await _bild(t, '${id}_geht$i');
+            await t.tap(find.byKey(const Key('kasse-schuh')));
+            await _ruhe(t, 12);
+            await _bild(t, '${id}_sohle$i');
+            if (!spiel.gaenger[i].hat) await _ruhe(t, 80);
+          }
+          final g = await t.startGesture(plan.klebestelle * u);
+          for (var k = 1; k < 30; k++) {
+            await g.moveTo((plan.klebestelle + const Offset(1, 0.6) * k.toDouble()) * u);
+            await _ruhe(t, 1);
+            if (k == 14) await _bild(t, '${id}_zug');
+          }
+          await g.up();
+          await _ruhe(t, 30);
+          await _bild(t, '${id}_ab');
+        }
         await t.pumpWidget(const SizedBox());
         return;
       }

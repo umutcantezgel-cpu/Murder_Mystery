@@ -51,8 +51,9 @@ class _AlibirundeSeiteState extends State<AlibirundeSeite> with FolgtRunde {
 }
 
 class AlibirundeTisch extends StatefulWidget {
-  const AlibirundeTisch({super.key, required this.runde, this.vorrat});
+  const AlibirundeTisch({super.key, required this.runde, this.vorrat, this.neben});
   final Ermittlungsrunde runde;
+  final Nebentisch? neben;
   final Alibivorrat? vorrat;
 
   @override
@@ -62,6 +63,8 @@ class AlibirundeTisch extends StatefulWidget {
 class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProviderStateMixin, AmTisch<AlibirundeTisch, Alibitisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
+  @override
+  Nebentisch? get neben => widget.neben;
   @override
   String get spielId => RundenKapitel.alibi;
   @override
@@ -239,7 +242,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
     final l = L.of(context), fehlen = tisch.fehlen, ich = tisch.platz(meineId);
     return Tischseite(
       key: key,
-      marke: marke ?? rundenmarke(l, s),
+      marke: neben?.marke ?? marke ?? rundenmarke(l, s),
       titel: titel,
       text: text,
       rollt: rollt,
@@ -538,7 +541,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       text: bereit ? l.gemeinsam_fehlt(_namen(s, tisch.fehlen)) : s.schlusssatz,
       knoepfe: [
         if (ich != null && !bereit)
-          MKnopf(key: const ValueKey('alibi-naechste'), text: letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => zieh('fertig')),
+          MKnopf(key: const ValueKey('alibi-naechste'), text: neben != null ? l.abend_weiter : letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: neben != null ? Icons.arrow_forward_rounded : letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => zieh('fertig')),
       ],
       child: Punkteblatt(s, onVerschicken: () => unawaited(zeigeSkizze(context, _blatt(s)))),
     );

@@ -185,6 +185,15 @@ enum HandgriffArt {
   /// Erraten, was jemand ohne Worte vormacht, und die passende Karte hochhalten.
   pantomime,
 
+  /// Kasse machen: Münzen in ihre Rinnen wischen, mit dem Zettel vergleichen und hören, wer eine mitgenommen hat.
+  kasse,
+
+  /// Jemandem mit verbundenen Augen etwas in die Faust geben und daran ziehen. Beim richtigen Ding wird es ein Tauziehen.
+  faust,
+
+  /// Leute in eine Reihe stellen, jeden nach seinem Wunsch, und dann gemeinsam ein Kabel anpacken oder im Dunkeln einander die Hand geben.
+  kette,
+
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,
 

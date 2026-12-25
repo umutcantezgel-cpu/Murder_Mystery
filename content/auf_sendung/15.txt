@@ -1,0 +1,119 @@
+folge 15 | Donnerstag, 31. Dezember 1959 | Thursday, 31 December 1959
+titel Das hohe C | The High C
+unter Silvester in Venedig. Eine Dame singt, und alle Gläser hören zu. | New Year's Eve in Venice. A lady sings, and every glass is listening.
+tisch erbsen saege kuebel zello lineal handschuh ballon wanne glocke
+heute erbsen | Applaus | applause
+heute saege | ein hoher Sopran | a high soprano
+heute kuebel | ein Kronleuchter | a chandelier
+heute zello | es knistert | something crackling
+heute lineal | ein Taktstock | a baton
+heute handschuh | ein Vorhang | a curtain
+heute ballon | eine Gondel | a gondola
+heute wanne | ein Kanal | a canal
+heute glocke | Mitternacht | midnight
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle maestro pichler 2 | Maestro Fortissimo | Maestro Fortissimo
+rolle diva kovacs 1.5 | La Scintilla | La Scintilla
+rolle suse brandl 1 | Souffleuse Suse | Suse the prompter
+
+> vor
+kovacs: Ich singe nicht. Das steht in meinem Vertrag. | I do not sing. It is in my contract.
+brandl: Du musst nicht singen. Das macht die Säge. | You don't have to sing. The saw does it.
+kovacs: Ich werde von einer Säge vertreten. | I am being replaced by a saw.
+brandl: Und ich muss selbst mitspielen, weil uns eine Dame fehlt. Ich kann das nicht. Ich schreibe. | And I have to act myself, because we are one lady short. I can't do that. I write.
+poldi: Um Mitternacht läutet die Pummerin. Die mach heute nicht ich. Die machen Sie. Zwölfmal. | At midnight the great bell of Saint Stephen's rings. I am not doing it tonight. You are. Twelve times.
+ferdl: Ganz Österreich hört da zu, Herr Navratil. | The whole of Austria listens to that, Mr Navratil.
+poldi: Darum sag ich es ja erst jetzt. | That's why I'm only mentioning it now.
+lamprecht: Zehn Sekunden. Und vom alten Jahr noch vierzig Minuten. | Ten seconds. And forty minutes left of the old year.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Das hohe C. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: The High C.
+ansage: Venedig, Silvester. Im Teatro Piccolo gibt man die Fledermaus. | Venice, New Year's Eve. At the Teatro Piccolo they are giving Die Fledermaus.
+! ballon 2 | Eine Gondel legt an. Zweimal quietscht der Pfahl. | A gondola draws up. The post squeaks twice.
+nebel: Welcher Fuß zuerst, Fips? | Which foot first, Fips?
+fips: Der auf der Seite, wo das Haus steht. | The one on the side where the house is.
+! wanne | Es war der andere. | It was the other one.
+nebel: Die Koffer sind trocken. | The suitcases are dry.
+! still 3s | Drei Sekunden für jemanden, der hier gelacht hätte. | Three seconds for somebody who would have laughed here.
+! erbsen an | Applaus. Erst einer, dann alle, bis der Vorhang aufgeht. | Applause. First one, then everybody, until the curtain rises.
+maestro: Fortissimo! Dirigent! Setzen Sie sich, setzen Sie sich, es ist ausverkauft! Zum ersten Mal seit dem Krieg! | Fortissimo! Conductor! Sit down, sit down, we are sold out! For the first time since the war!
+! handschuh 3 | Der Vorhang geht auf. Schwerer Samt, dreimal. | The curtain rises. Heavy velvet, three times.
+! erbsen aus | Der Applaus ist zu Ende. | The applause ends.
+! lineal 3 | Der Taktstock klopft aufs Pult. Dreimal. | The baton taps on the stand. Three times.
+ansage: Im ersten Akt singt die große Scintilla. Wer ein Glas in der Hand hat, stellt es jetzt besser weg. | In the first act the great Scintilla sings. Anyone holding a glass had better put it down now.
+! saege 3s | Das hohe C. Drei Sekunden lang. | The high C. For three seconds.
+! kuebel | Der Kronleuchter verliert ein Glas. | The chandelier loses a glass.
+fips: Passiert das immer? | Does that always happen?
+suse: Jeden Abend. Bei jedem hohen C ein Glas. Suse, ich sitze im Kasten und flüstere. Das ist hier noch keinem aufgefallen. | Every night. For every high C, one glass. I'm Suse, I sit in the box and whisper. Nobody here has ever noticed.
+diva: Es ist eine Gabe. Man bezahlt sie mir nur nicht. Seit drei Jahren nicht. | It is a gift. They merely fail to pay me for it. For three years now.
+maestro: Nach der Vorstellung, Diva! Heute ist die Kassa voll! Eine Million Lire! | After the performance, diva! Tonight the cash box is full! A million lire!
+ansage: Pause. Der Vorhang fällt, und alle gehen etwas trinken. Nur im Büro, hinter der Bühne, trinkt niemand. | The interval. The curtain falls, and everybody goes for a drink. Only in the office behind the stage nobody is drinking.
+! handschuh 2 | Der Vorhang fällt. Zweimal Samt. | The curtain falls. Velvet, twice.
+! zello an | Etwas knistert, ganz leise. Es knistert weiter, solange gesungen wird. | Something crackles, very softly. It goes on crackling for as long as there is singing.
+! saege 3s | Aus der Garderobe: das hohe C. Drei Sekunden. | From the dressing room: the high C. Three seconds.
+maestro: Hören Sie? Sogar in der Pause! Sie übt! | Do you hear? Even in the interval! She is practising!
+nebel: Vor der Tür stand ein Tablett mit Gläsern. Ich habe daraufgeschaut. Beruflich. | There was a tray of glasses outside her door. I was watching it. Professionally.
+fips: Und? | And?
+nebel: Alle ganz. | Not one broken.
+! saege 2s | Noch einmal, etwas kürzer. | Once more, a little shorter.
+! zello aus | Das Knistern hört auf. | The crackling stops.
+suse: Maestro! Die Kassa! Die Kassa ist leer! | Maestro! The cash box! The cash box is empty!
+maestro: Eine Million Lire! Wer war in der Pause nicht an der Bar? | A million lire! Who was not at the bar during the interval?
+suse: Ich war im Kasten. Ich bin immer im Kasten. | I was in my box. I am always in my box.
+diva: Ich war in meiner Garderobe. Man hat mich gehört. Man hört mich bis Murano. | I was in my dressing room. You heard me. They can hear me in Murano.
+maestro: Und ich habe an der Bar dirigiert. Drei Gläser und einen Kellner. | And I was at the bar, conducting. Three glasses and one waiter.
+! frei | In den Kulissen rührt sich etwas. | Something stirs in the wings.
+  saege diva: Das war ich nicht. Ich stehe hier mit geschlossenem Mund. | That was not me. I am standing here with my mouth shut.
+  kuebel maestro: Der zweite Leuchter! Das wird vom hohen C abgezogen! | The second chandelier! That comes out of the high C!
+  handschuh nebel: Eine Fledermaus. Sie sucht ihre Operette. | A bat. It is looking for its operetta.
+  zello suse: Da knistert es wieder! Das kommt aus der Garderobe! | There it is, crackling again! It is coming from the dressing room!
+fips: Zweimal ein hohes C. Einmal hier auf der Bühne und einmal hinter der Tür. Es war nicht dasselbe. | Two high Cs. One here on the stage and one behind the door. They were not the same.
+ansage: Der Unterschied liegt am Boden. Oder eben nicht. Haben Sie ihn gehört? | The difference is on the floor. Or rather, it is not. Did you hear it?
+
+> frage
+ferdl: Knistern tut nur eines. Ich hab den ganzen Tag damit zu tun. | Only one thing crackles like that. I deal with them all day long.
+frage Wer hat die Kassa geleert? | Who emptied the cash box?
+wer maestro | Maestro Fortissimo | Maestro Fortissimo
+wer diva | La Scintilla | La Scintilla
+wer suse | Souffleuse Suse | Suse the prompter
+richtig diva
+
+> schluss diva
+fips: Diva. Auf der Bühne fiel beim hohen C ein Glas vom Leuchter. Hinter der Tür blieb alles ganz. | Diva. On stage, a glass fell from the chandelier at the high C. Behind the door nothing broke.
+diva: Ich war müde. | I was tired.
+fips: Und es hat geknistert. Hinter der Tür hat niemand gesungen. Da lief eine Schallplatte. | And it was crackling. Nobody was singing behind that door. There was a gramophone record playing.
+maestro: Und Sie waren im Büro! | And you were in the office!
+diva: Eine Million Lire, Maestro. Das sind genau drei Jahre. Ich habe nachgezählt. Fünfhundert habe ich liegen gelassen, für das Glas. | A million lire, Maestro. That is exactly three years. I counted. I left five hundred, for the glass.
+nebel: Fips, verhaften wir jemanden, der sein Gehalt abholt? | Fips, do we arrest somebody for collecting her wages?
+fips: Nicht zu Silvester, Herr Kommissar. | Not on New Year's Eve, Inspector.
+! saege 3s | Ein hohes C. Das echte. | A high C. The real one.
+! kuebel | Ein Glas weniger. | One glass fewer.
+
+> schluss maestro
+fips: Maestro. | Maestro.
+maestro: Ich stehle nicht! Ich schulde nur! Das ist etwas ganz anderes! | I do not steal! I merely owe! That is a different thing altogether!
+
+> schluss suse
+fips: Fräulein Suse. | Miss Suse.
+suse: Ich? Wenn ich etwas nehme, dann sage ich es vorher vor. Ganz leise. Das ist mein Beruf. | Me? If I took something, I should prompt it first. Very softly. It is my profession.
+
+> falsch
+nebel: Horchen wir noch einmal an der Garderobe. | Let us listen at the dressing room once more.
+! saege 2s | Das hohe C. Und kein Glas fällt. | The high C. And no glass falls.
+fips: Beim echten fällt immer eines. Das war eine Schallplatte, und die Dame war im Büro. La Scintilla! | With the real one there is always one that falls. That was a record, and the lady was in the office. La Scintilla!
+
+> abspann
+ansage: Das war: Das hohe C. Meine Damen und Herren, es ist gleich so weit. Wir schalten nach Wien. | That was The High C. Ladies and gentlemen, it is almost time. We take you over to Vienna.
+! glocke 12 | Mitternacht. Zwölf Schläge. Lassen Sie sich Zeit. | Midnight. Twelve strokes. Take your time.
+ansage: Prosit neunzehnhundertsechzig. | A happy nineteen sixty.
+musik fipsschluss
+
+> nach
+wessely: Prosit, alle miteinander! Wer hat den Sekt? | Happy New Year, everybody! Who has the bubbly?
+pichler: Der Tisch. Eine Flasche mit Korken. Seit Oktober. Es ist Wasser darin. | The table. One bottle with a cork. Since October. There's water in it.
+poldi: Das fünfte Blatt. „Das Gespenst war heute eine Dame, die singt. Sie hat recht gehabt.“ | The fifth sheet. "Tonight the ghost was a lady singing. She was in the right."
+brandl: Ich habe die ganze Nacht überlegt, womit sie recht gehabt hat. | I lay awake all night, wondering what she was right about.
+poldi: Mit allem. Prosit, Leni. | About everything. Happy New Year, Leni.

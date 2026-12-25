@@ -1,0 +1,53 @@
+nacht marek | Ich höre | I Am Listening
+datum Montag, 2. November 1959 | Monday, 2 November 1959
+unter Sie ruft jemanden, der seit vierzehn Jahren nicht antwortet. | She is calling someone who has not answered for fourteen years.
+uhr 22:15
+minuten 40
+start remise
+sender marek gugl musik=peil_summen
+  marek: Hier Landstraße drei. Hier Landstraße drei. Ich höre. | This is Landstrasse Three. This is Landstrasse Three. I am listening.
+  ~ stille 2.2
+  marek: Hier Landstraße drei. Wind aus Nordwest, sechs Grad. Der Kanal ist ruhig. | This is Landstrasse Three. Wind north-west, six degrees. The canal is calm.
+  marek: Sie müssen nichts sagen. Ich bin nur da. | You need not say anything. I am simply here.
+  ~ gashahn | Etwas zischt und brummt, tief und gleichmäßig. | Something hisses and hums, low and steady.
+  marek: Ich gehe um Mitternacht vom Gerät. Bis dahin höre ich. | I go off the air at midnight. Until then, I am listening.
+  ~ stille 1.6
+
+> vor
+sperl: Achtung heute mit dem Gaswerk. Drei Häuser aus Blech, achtzig Meter hoch. Die werfen jede Welle zurück. | Be careful of the gasworks tonight. Three houses made of tin, eighty metres high. They throw back every wave.
+vrba: Wie merkt man das? | How can you tell?
+sperl: Es wird nie ganz still. Wo die Nadel nicht bis unten geht, ist der Strich nichts wert. | It never goes completely quiet. Where the needle does not go all the way down, the line is worthless.
+vrba: Also aus der Ferne peilen und in der Nähe läuten. | So listen from far off, and ring from close by.
+
+> tuer
+marek: Ich muss um Mitternacht abmelden. Können Sie so lange warten? | I have to sign off at midnight. Can you wait that long?
+sperl: Bei wem melden Sie ab? | Sign off with whom?
+marek: Beim Schlepper Melk. Ich war Funkerin bei der Donauschifffahrt. Im April fünfundvierzig hat er gesagt: Bleiben Sie dran. Dann mussten wir aus dem Haus. | With the tug Melk. I was a radio operator for the Danube shipping line. In April forty-five he said: stay on the line. Then we had to leave the building.
+vrba: Und Sie sind drangeblieben. | And you stayed on the line.
+marek: Einen Dienst, den man nicht abgemeldet hat, den hat man noch. | A shift you have not signed off is a shift you are still on.
+sperl: Frau Marek. Ich bin vom Amt. Sie können bei mir abmelden. | Mrs Marek. I am from the authority. You can sign off with me.
+marek: Geht das denn? | Is that allowed?
+sperl: Dafür gibt es sogar ein Formular. | There is even a form for it.
+marek: Hier Landstraße drei. Ich gehe vom Gerät. | This is Landstrasse Three. I am going off the air.
+sperl: Verstanden, Landstraße drei. Danke fürs Warten. | Understood, Landstrasse Three. Thank you for waiting.
+
+> anzeige
+sperl: Ich schreibe nur: Betrieb eingestellt, zweiter November, dreiundzwanzig Uhr zehn. | I shall write only: service ended, second of November, eleven ten at night.
+marek: Vierzehn Jahre zu spät. | Fourteen years late.
+sperl: Das kommt bei uns vor. | That happens with us.
+
+> warnung
+sperl: Senden dürfen Sie nicht. Hören dürfen Sie, so lange Sie wollen. | You may not transmit. You may listen for as long as you like.
+marek: Das Hören war immer der größere Teil. | Listening was always the larger part.
+
+> genehmigt
+vrba: Es gibt genug Leute, die in der Nacht wen brauchen, der da ist. Auch ohne Schiff. | There are plenty of people who need someone to be there at night. Even without a ship.
+marek: Hier Landstraße drei. Für alle. Ich höre. | This is Landstrasse Three. For everyone. I am listening.
+
+> nach
+marek: Um drei ist noch jemand auf der Welle. Er meldet sich nie. Aber er stellt immer zwei Tassen hin. | At three there is somebody else on the band. He never gives a name. But he always puts out two cups.
+sperl: Zwei. Sind Sie sicher? | Two. Are you sure?
+marek: Ich höre seit vierzehn Jahren zu. Zwei. | I have been listening for fourteen years. Two.
+
+> tipp
+vrba: Bleiben Sie mit dem Wagen weit weg vom Gaswerk. Von der Baumgasse und von der Lände aus sieht man schön quer hinüber. | Keep the van well away from the gasworks. From Baumgasse and from the Lände you look right across.

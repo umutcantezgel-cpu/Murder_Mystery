@@ -1,0 +1,52 @@
+nacht kielmann | Tanzstunde um zehn | Dancing Class at Ten
+datum Mittwoch, 14. Oktober 1959 | Wednesday, 14 October 1959
+unter Wer allein ist, nimmt einen Sessel. | If you are alone, take a chair.
+uhr 21:50
+minuten 42
+start landstrasse
+sender kielmann othmar musik=peil_walzer
+  kielmann: Meine Damen, meine Herren, Aufstellung. Wer allein ist, nimmt einen Sessel. | Ladies and gentlemen, take your places. If you are alone, take a chair.
+  kielmann: Der Sessel führt nicht. Das ist sein großer Vorzug. | The chair does not lead. That is its great merit.
+  kielmann: Links herum. Und eins, zwei, drei. Nicht die Stehlampe umwerfen. | To the left. And one, two, three. Mind the standard lamp.
+  ~ glocke_hoch | Eine Kirchenglocke, ganz nah. | A church bell, very close.
+  kielmann: Das war die Kirche. Sie ist aus dem Takt. Wir nicht. | That was the church. It is out of time. We are not.
+  kielmann: Der Herr aus dem zweiten Stock: Ich höre Sie durch die Decke. Sehr schön. Etwas leiser auf der Drei. | To the gentleman on the second floor: I can hear you through the ceiling. Very nice. A little softer on the three.
+  kielmann: Und verbeugen. Bedanken Sie sich beim Sessel. Er hatte es heute nicht leicht. | And bow. Thank your chair. It has not had an easy evening.
+
+> vor
+sperl: Beschwerde aus dem dritten Bezirk. Nächtliches Getrampel in elf verschiedenen Häusern. | A complaint from the third district. Stamping at night in eleven different houses.
+vrba: Zur gleichen Zeit? | All at the same time?
+sperl: Im Dreivierteltakt. | In three-four time.
+vrba: Hören Sie auf das, was hinter ihr ist. Musik kann jeder haben. Eine Glocke hat nur, wer daneben wohnt. | Listen to what is behind her. Anyone can have music. Only a neighbour has a bell.
+
+> tuer
+kielmann: Sie kommen spät. Die Anfänger waren um acht. | You are late. Beginners were at eight.
+sperl: Funküberwachung. | Radio surveillance.
+kielmann: Das macht nichts. Schuhe abputzen. | That does not matter. Wipe your shoes.
+kielmann: Vierzig Jahre hab ich Tanzstunde gegeben. Dann war das Knie beleidigt. Jetzt tanzen die anderen, und ich sage, wie. | Forty years I taught dancing. Then my knee took offence. Now the others dance and I tell them how.
+vrba: Und woher wissen Sie, dass jemand tanzt? | And how do you know that anybody is dancing?
+kielmann: Die Lampe wackelt. Wenn alle bei der Drei ankommen, wackelt sie. | The lamp shakes. When they all arrive on three, it shakes.
+kielmann: Herr Ingenieur, Sie zählen mit dem Fuß. | Mr Sperl, you are counting with your foot.
+sperl: Das ist dienstlich. | That is official business.
+
+> anzeige
+sperl: Erregung von Dreivierteltakt in Wohngebäuden. Dafür habe ich kein Formular. Ich nehme das allgemeine. | Causing three-four time in residential buildings. I have no form for that. I shall use the general one.
+kielmann: Schreiben Sie leserlich, junger Mann. Und gerade sitzen. | Write legibly, young man. And sit up straight.
+
+> warnung
+sperl: Bis zehn Uhr. Und nur Walzer. | Until ten o'clock. And waltzes only.
+kielmann: Was hatten Sie befürchtet? | What were you afraid of?
+
+> genehmigt
+vrba: Bitte sehr. Zum Zwecke der Wissenschaft. | There you are. For scientific purposes.
+kielmann: Dann bitte ich die Wissenschaft jetzt um den nächsten Tanz. | Then I ask science for the next dance.
+sperl: Ich bin im Dienst. | I am on duty.
+vrba: Bis zur Tür, Herr Ingenieur. Es sind acht Takte. | As far as the door, Mr Sperl. It is only eight bars.
+
+> nach
+kielmann: Ach, und nach mir kommt ja noch der mit dem Geschirr. Um drei in der Früh. Sagen Sie ihm einen Gruß, wenn Sie ihn finden. | Oh, and after me there is the one with the crockery. At three in the morning. Give him my regards, if you find him.
+sperl: Sie hören ihn auch? | You hear him too?
+kielmann: Ich stell mir dann ein Häferl dazu. Allein ist man ja nur, wenn es still ist. | I put out a cup of my own then. One is only alone when it is quiet.
+
+> tipp
+vrba: Es gibt zwei Kirchen auf dem Plan. Die Rochuskirche brummt, die andere bimmelt. Fahren Sie so, dass die Striche sich schön quer kreuzen. | There are two churches on the map. St. Roch's has a deep voice, the other one tinkles. Drive so that the lines cross nicely at right angles.

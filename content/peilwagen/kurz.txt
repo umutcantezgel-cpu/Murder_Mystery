@@ -1,0 +1,123 @@
+// Kleine Sender für das Band des Tages und die losen Nächte. Sie wohnen jedes Mal woanders.
+// `mann` und `frau` mit Nummer sind Stimmen aus der Besetzung am Ende.
+
+sender schnarcher musik= | Der Schläfer | The Sleeper
+  ~ schnarchen | Jemand schnarcht. | Somebody is snoring.
+  mann1: Nein, Mama, den Fisch hab ich nicht bestellt. | No, Mum, I didn't order the fish.
+  ~ schnarchen | Jemand schnarcht. | Somebody is snoring.
+> tuer
+frau1: Er wollte nur kurz etwas sagen. Das war am Dienstag. | He only wanted to say something quickly. That was on Tuesday.
+sperl: Heute ist Donnerstag. | Today is Thursday.
+frau1: Lassen Sie ihn. Seit alle zuhören, schnarcht er viel schöner. | Leave him be. Ever since people have been listening, he has been snoring far more nicely.
+
+sender schach musik= | Fernschach | Chess by Wireless
+  mann2: Wien an Graz. Springer nach f drei. | Vienna to Graz. Knight to f three.
+  ~ schachfigur | Holz auf Holz. | Wood on wood.
+  mann2: Ich warte jetzt auf deinen Zug. Bis Donnerstag. | I shall now wait for your move. Until Thursday.
+  mann2: Du brauchst nicht zu hetzen, Karl. Beim letzten Mal hast du gehetzt. | No need to rush, Karl. You rushed last time.
+> tuer
+mann2: Pst. Er überlegt. | Shh. He is thinking.
+vrba: Wie lange schon? | For how long?
+mann2: Seit Allerheiligen. Aber wenn er zieht, dann sitzt es. | Since All Saints'. But when he does move, it counts.
+
+sender telefonbuch musik= | Das Telefonbuch | The Telephone Directory
+  frau2: Guten Abend. Wir lesen weiter bei H. | Good evening. We continue with the letter H.
+  frau2: Huber, Alois. Huber, Anna. Huber, Anton. Huber, Anton. | Huber, Alois. Huber, Anna. Huber, Anton. Huber, Anton.
+  frau2: Das sind zwei. Der zweite ist netter. | There are two of those. The second one is nicer.
+  frau2: Huber, Berta. Wer jetzt noch wach ist, dem kann ich auch nicht helfen. | Huber, Berta. If you are still awake by now, I can't help you either.
+> tuer
+frau2: Bis N ist noch keiner gekommen. Alle schlafen vorher ein. | Nobody has ever got as far as N. They all fall asleep first.
+sperl: Ich schon. | I have.
+frau2: Dann waren Sie das. Ich hab mich immer gefragt, für wen ich weiterlese. | Then it was you. I always wondered who I was reading on for.
+
+sender hausmeister musik= | Die Stiegenordnung | The Staircase Rota
+  mann3: Achtung, Achtung. Hier spricht die Hausverwaltung. | Attention, attention. This is the caretaker speaking.
+  mann3: Auf Stiege zwei wurde ein Kinderwagen gesichtet. Er steht dort seit neunzehnhundertvierundfünfzig. | A pram has been sighted on staircase two. It has been standing there since nineteen fifty-four.
+  mann3: Das Kind möge ihn bitte abholen. Es geht inzwischen in die Schule. | Would the child please collect it. The child is at school by now.
+> tuer
+sperl: Warum hängen Sie nicht einen Zettel auf? | Why don't you put up a notice?
+mann3: Zettel lesen die Leute nicht. Radio schon. Seither ist die Stiege sauber. | People don't read notices. They do listen to the radio. The stairs have been clean ever since.
+
+sender ei musik= | Kochkurs für einen | Cookery for One
+  frau3: Heute kochen wir ein weiches Ei. Das Wasser sprudelt. Ich lege es hinein. Jetzt. | Today we shall boil an egg, soft. The water is bubbling. I am putting it in. Now.
+  ~ topf | Wasser kocht. | Water is boiling.
+  frau3: Und nun warten wir gemeinsam. Noch drei Minuten vierzig. | And now we wait together. Another three minutes and forty seconds.
+  frau3: Noch drei Minuten zwanzig. Sie machen das sehr gut. | Another three minutes twenty. You are doing very well.
+> tuer
+vrba: Und die Leute kochen wirklich mit? | And people really cook along?
+frau3: Eine Dame aus der Baumgasse hat geschrieben. Es war ihr erstes warmes Essen seit Weihnachten. | A lady in Baumgasse wrote to me. It was her first hot meal since Christmas.
+frau3: Setzen Sie sich. Noch eine Minute zehn. | Do sit down. Another minute and ten seconds.
+
+sender knie musik= | Das Knie | The Knee
+  mann1: Hier ist das Wetter. Mein linkes Knie sagt: Regen ab vier. | Here is the weather. My left knee says: rain from four o'clock.
+  mann1: Das rechte widerspricht. Es war immer schon der Optimist. | The right one disagrees. It has always been the optimist.
+  mann1: Zusammenfassung: Nehmen Sie einen halben Schirm mit. | To sum up: take half an umbrella.
+> tuer
+sperl: Die Wetterdienststelle hat sich beschwert. | The weather office has complained.
+mann1: Weil ich falsch liege? | Because I get it wrong?
+sperl: Nein. | No.
+
+sender sterne musik= | Für alle unter der Wolke | For Everyone Under the Cloud
+  frau4: Bei Ihnen ist es bewölkt, ich weiß. Darum schaue ich für Sie. | It is cloudy where you are, I know. That is why I am looking for you.
+  frau4: Links oben der Große Wagen. Er steht heute fast auf der Deichsel. | Top left, the Plough. Tonight it is almost standing on its handle.
+  frau4: Und da, ganz tief über dem Gaswerk, einer, den ich nicht kenne. Er bewegt sich. | And there, very low above the gasworks, one that I don't know. It is moving.
+> tuer
+frau4: Es war ein Sputnik. Nein, kein echter. Der Nachbar hat eine Lampe am Drachen. | It was a sputnik. No, not a real one. My neighbour has a lamp on his kite.
+vrba: Aber die Wolken sind doch heute überall. | But there are clouds everywhere tonight.
+frau4: Ja. Ich sag Ihnen halt, wie es darüber aussieht. | Yes. I am simply telling you what it looks like above them.
+
+sender taxi musik= | Fundbüro auf Rädern | Lost Property on Wheels
+  mann2: Taxi vierhundertelf. Liegen geblieben sind heute: ein Schirm. Ein Schirm. Ein Gebiss. Ein Schirm. | Taxi four hundred and eleven. Left behind today: an umbrella. An umbrella. A set of teeth. An umbrella.
+  mann2: Das Gebiss war guter Laune. Der Herr hat bis zum Südbahnhof gelacht. | The teeth were in a good mood. The gentleman laughed all the way to the Südbahnhof.
+  mann2: Außerdem ein Brief. Den hab ich eingeworfen. | Also a letter. I posted it.
+> tuer
+mann2: Steigen Sie ein, dann ist es kein unbefugter Betrieb, dann ist es eine Fahrt. | Get in, then it isn't unauthorised operation, then it's a fare.
+vrba: Haben Sie den Schirm mit dem Entenkopf? | Have you got the umbrella with the duck's head?
+mann2: Seit Mai. Er fährt vorne mit. | Since May. It rides in the front.
+
+sender pruefung musik= | Der Prüfungskandidat | The Exam Candidate
+  mann4: Oberarm. Elle. Speiche. Nein. Doch. Speiche. | Humerus. Ulna. Radius. No. Yes. Radius.
+  mann4: Handwurzel: Kahnbein, Mondbein, Dreiecksbein, Erbsenbein. Und dann noch vier, die ich nicht mag. | The wrist: scaphoid, lunate, triquetrum, pisiform. And then four more that I don't like.
+  mann4: Wenn ein Arzt zuhört: Bitte klopfen Sie einmal für richtig. | If there is a doctor listening: please knock once for correct.
+> tuer
+mann4: Hat jemand geklopft? | Did somebody knock?
+sperl: Ja. Wir. | Yes. We did.
+mann4: Dann stimmt es! | Then it was right!
+
+sender tarock musik= | Tarock zu viert | Four at Tarock
+  mann3: Wer gibt? Du hast schon gegeben. | Whose deal is it? You have already dealt.
+  frau1: Ich gebe seit dreißig Jahren. | I have been dealing for thirty years.
+  ~ karten | Karten werden gemischt. | Cards being shuffled.
+  mann3: Kontra! | I double!
+  frau1: Er hat wieder nichts. Er sagt es nur, weil es so schön klingt. | He has nothing again. He only says it because it sounds so nice.
+> tuer
+vrba: Zu viert? Ich sehe drei. | Four? I can only see three.
+frau1: Der vierte sitzt in Floridsdorf und spielt über das Radio mit. Er gewinnt immer. | The fourth is in Floridsdorf and plays along by radio. He always wins.
+mann3: Weil er unsere Karten hört! | Because he can hear our cards!
+
+sender papagei musik= | Papagei gesucht | Parrot Wanted
+  frau2: Gesucht wird Koko. Grau, roter Schwanz, schimpft auf Tschechisch. | Wanted: Koko. Grey, red tail, swears in Czech.
+  frau2: Koko, wenn du das hörst: Es war nicht so gemeint. | Koko, if you can hear this: I didn't mean it.
+  ~ papagei | Ein Papagei. | A parrot.
+  frau2: Das ist er nicht. Das bin ich. Damit Sie wissen, wie er klingt. | That isn't him. That's me. So that you know what he sounds like.
+> tuer
+frau2: Haben Sie ihn? | Have you got him?
+sperl: Wir sind wegen des Senders hier. | We are here about the transmitter.
+frau2: Schade. Er sitzt nämlich auf Ihrer Antenne. | Pity. Because he is sitting on your aerial.
+
+sender lied musik= | Das halbe Schlaflied | Half a Lullaby
+  frau3: Für den Buben im Haus gegenüber, der nicht einschlafen will. | For the little boy across the way who won't go to sleep.
+  ~ summen 6 | Jemand summt ein Schlaflied. | Somebody is humming a lullaby.
+  frau3: Den Rest kenn ich nicht. Morgen wieder. | I don't know the rest. Same again tomorrow.
+> tuer
+frau3: Seine Mutter arbeitet in der Nacht. Er hat ein Radio, und ich hab eine halbe Melodie. | His mother works at night. He has a radio, and I have half a tune.
+vrba: Die zweite Hälfte geht hinauf und dann heim. Ich sing es Ihnen vor. | The second half goes up and then home. I'll sing it to you.
+
+stimme mann1 michael 0 nah | Ein Mieter | A tenant |  | 
+stimme mann2 charles -1 nah | Ein Pensionist | A pensioner |  | 
+stimme mann3 george -2.5 nah | Der Hausmeister | The caretaker |  | 
+stimme mann4 paul 0.5 nah | Ein Student | A student |  | 
+stimme frau1 fantine -1.5 nah | Eine Nachbarin | A neighbour |  | 
+stimme frau2 jane -0.5 nah | Eine alte Dame | An old lady |  | 
+stimme frau3 eve 0 nah | Eine Mieterin | A tenant |  | 
+stimme frau4 anna 0 nah | Eine junge Frau | A young woman |  | 

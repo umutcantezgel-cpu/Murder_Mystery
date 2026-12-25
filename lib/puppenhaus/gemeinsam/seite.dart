@@ -390,7 +390,7 @@ class _TischState extends State<_Tisch> {
         spacing: MMass.s8,
         runSpacing: MMass.s8,
         children: [
-          if (_r.gastgeber) MKnopf(key: const ValueKey('runde-nochmal'), text: l.phaus_runde_nochmal, icon: Icons.replay_rounded, onPressed: () => _r.beginne(RundenKapitel.puppen())),
+          if (_r.gastgeber) MKnopf(key: const ValueKey('runde-nochmal'), text: l.phaus_runde_nochmal, icon: Icons.replay_rounded, onPressed: () => _r.beginne(RundenKapitel.spiel(RundenKapitel.puppenhaus))),
           MKnopf(text: l.gemeinsam_runde, art: MKnopfArt.zweit, onPressed: _raus),
         ],
       ),

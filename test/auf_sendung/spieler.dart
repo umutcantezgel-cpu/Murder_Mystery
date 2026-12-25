@@ -4,7 +4,7 @@ import 'package:mordakte/auf_sendung/stueck.dart';
 /// Eine Hand am Tisch: macht auf jeden Einsatz das Richtige oder mit [fehler] etwas anderes.
 /// `schritt` alle sechzig Millisekunden aufrufen.
 class Spieler {
-  Spieler(this.r, {this.fehler, this.meine});
+  Spieler(this.r, {this.fehler, this.meine, this.verschlagen});
   final Vorgang r;
 
   /// Wer nur einen Teil vom Tisch hat, lässt die Finger vom Rest; bei Einsätzen ohne Ding greift, wer das erste Ding der Folge hat.
@@ -13,7 +13,11 @@ class Spieler {
   /// Liefert, was statt des richtigen Dings genommen wird; `''` heißt: gar nichts tun.
   final String? Function(Einsatzzeile z)? fehler;
 
+  /// Ob ein Takt diesmal danebengeht: Dann kommen alle Schläge gleich schnell.
+  final bool Function(Einsatzzeile z)? verschlagen;
+
   Einsatzzeile? _bei;
+  bool _gleich = false;
   int _um = 0, _naechster = 0, _getan = 0;
   String? _haelt;
   bool _falsch = false;
@@ -44,6 +48,7 @@ class Spieler {
       _getan = 0;
       _naechster = 180;
       _falsch = false;
+      _gleich = z.takt.isNotEmpty && (verschlagen?.call(z) ?? false);
     }
     if (_um < _naechster || _haelt != null) return;
     void druecke(String d, int ms) {
@@ -66,7 +71,7 @@ class Spieler {
       case Einsatzart.frei:
         if (_getan++ == 0) druecke(_frei(z), 60);
       case Einsatzart.mal:
-        if (_getan++ < z.mal) druecke(z.ding, 240);
+        if (_getan++ < z.mal) druecke(z.ding, _gleich || _getan > z.takt.length ? 240 : z.takt[_getan - 1] * 100);
       case Einsatzart.an:
         _laeuft.add(z.ding);
         if (_getan++ == 0) druecke(z.ding, 60);

@@ -241,7 +241,9 @@ extension _Koerper on FigurRig {
     _zierArm(c, p, seite, ell, hand, dick);
     if ((p.suchen || p.taetigkeit == Taetigkeit.jubel && p.grad > 0.4) && seite == gestenSeite && !hinten) _lupe(c, handPunkt, p);
     final gibt = p.taetigkeit == Taetigkeit.geben && p.grad > 0.4;
-    if (p.traegt ?? g.last case final last? when seite == (gibt ? gestenSeite : -gestenSeite) && (ziel == null || gibt || p.grad < 0.15 || p.traegt != null && _taetigkeitsHand(p, seite, gestenSeite) == null)) _last(c, p, last, handPunkt);
+    // Von der Seite verdeckt der Mantel die ferne Hand: Was jemand bei sich hat, trägt dann die nahe, solange sie frei ist.
+    final nah = gibt || p.profil && p.traegt != null && !p.suchen && !p.befragen && (p.grad < 0.15 || _taetigkeitsHand(p, gestenSeite, gestenSeite) == null);
+    if (p.traegt ?? g.last case final last? when seite == (nah ? gestenSeite : -gestenSeite) && (ziel == null || gibt || p.grad < 0.15 || p.traegt != null && _taetigkeitsHand(p, seite, gestenSeite) == null)) _last(c, p, last, handPunkt);
     if (ziel != null && !haelt && p.grad > 0.4) _requisit(c, p, seite, gestenSeite, handPunkt, hand - unterarmRichtung * 1.4);
   }
 
@@ -271,8 +273,31 @@ extension _Koerper on FigurRig {
     final vor = p.vorX * 5.0;
     final halte = -gestenSeite;
     switch (p.taetigkeit) {
-      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren:
+      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren || Taetigkeit.schlafen || Taetigkeit.lauschen:
         return null;
+      case Taetigkeit.putzen:
+        // Eine Hand hält das gute Stück, die andere reibt mit dem Tuch im Kreis.
+        if (seite == halte) return Offset(seite * 2.2 + vor, brust + 2.4);
+        return Offset(seite * 0.2 + vor * 1.25 + math.sin(p.tz * 6) * 1.7, brust + 0.8 + math.cos(p.tz * 6) * 1.1);
+      case Taetigkeit.wischen:
+        // Weit vor dem Körper hin und her, die andere Hand bleibt, wo sie ist.
+        if (seite != gestenSeite) return null;
+        final hin = math.sin(p.tz * 3.4);
+        return Offset(p.profil ? p.vorX * (9.6 + hin * 2.6) : seite * (4.6 + hin * 4.2) + p.vorX * 4, brust + 4.6 + math.cos(p.tz * 6.8) * 0.5 + math.max(0.0, p.vorY) * 1.6);
+      case Taetigkeit.fegen:
+        final stiel = _besen(p);
+        return Offset.lerp(stiel.$1, stiel.$2, seite == gestenSeite ? 0.13 : 0.42);
+      case Taetigkeit.stricken:
+        return Offset(seite * (p.profil ? 0.7 : 2.7) + vor * 1.15, brust + 4.4 + math.sin(p.tz * 7 + seite * 1.4) * 0.6);
+      case Taetigkeit.lesen:
+        if (p.profil) return Offset(p.vorX * (6.4 + (seite == gestenSeite ? 0.8 : 0)), brust + (seite == gestenSeite ? 2.4 : 1.0));
+        return Offset(seite * 4.0 + p.vorX * 3, brust + 2.2);
+      case Taetigkeit.einschenken:
+        // Aus großer Höhe, ohne einen Tropfen daneben.
+        if (seite == halte) return Offset(p.profil ? p.vorX * 8.2 : p.vorX * 5 + seite * 1.6, brust + 6.6);
+        return Offset(p.profil ? p.vorX * 5.4 : seite * 5.0 + p.vorX * 3, brust - 3.6 - 1.8 * _guss(p));
+      case Taetigkeit.telefon:
+        return seite == gestenSeite ? Offset(p.profil ? -p.vorX * 0.4 : seite * 7.0 + p.vorX * 1.2, p.kopfY + 5.4) : null;
       case Taetigkeit.reden:
         // Die Hand malt die Worte mit; lebhafte Leute nehmen beide Hände.
         final lebhaft = p.a.variante % 3 == 0;
@@ -318,12 +343,30 @@ extension _Koerper on FigurRig {
         return Offset(p.profil ? p.vorX * (9.5 - (seite == gestenSeite ? 0 : 1.5)) : seite * 6.0 + p.vorX * 5, p.schulterY + (seite == gestenSeite ? 2.2 : 5.6));
       case Taetigkeit.foto:
         return Offset(p.profil ? p.vorX * 8.0 : seite * 3.6 + p.vorX * 3.5, p.kopfY + 3.4);
+      case Taetigkeit.seil:
+        // Beide Hände vor dem Bauch, dazwischen läuft das Seil durch.
+        return Offset(p.profil ? p.vorX * (seite == gestenSeite ? 10.0 : 6.0) : seite * 6.2 + p.vorX * 3, brust + 4.0);
+      case Taetigkeit.kette:
+        // Die Arme weit zur Seite, für die Hände der Nachbarn.
+        return Offset(p.profil ? p.vorX * (seite == gestenSeite ? 12.0 : -9.0) : seite * (p.schulterBreite + 6.5), brust + 5.0);
       case Taetigkeit.verschraenkt:
         // Unterarme kreuzen vor der Brust; im Profil liegen beide Hände vorn.
         return p.profil
             ? Offset(vor * 0.7, brust - 1.0 + (seite == halte ? 0.8 : 0))
             : Offset(-seite * p.schulterBreite * 0.52, brust - 1.4 + (seite > 0 ? 0.9 : 0));
     }
+  }
+
+  /// Der Besen, vom Ende des Stiels bis zu den Borsten auf dem Boden.
+  (Offset, Offset) _besen(_Pose p) {
+    final hin = math.sin(p.tz * 2.4);
+    return (Offset(p.vorX * 3.6 - hin * 1.4, p.schulterY + 4.5), Offset(p.vorX * 11 + hin * 5.5, -0.6 + math.max(0.0, p.vorY) * 3.2));
+  }
+
+  /// Wie hoch die Kanne gerade steht: Alle fünf Sekunden wird ein Glas voll.
+  double _guss(_Pose p) {
+    final t = p.tz % 5.0;
+    return (math.min(t, 3.0 - t) / 0.7).clamp(0.0, 1.0);
   }
 
   /// Im Sitzen ruht jede Hand auf ihrem Oberschenkel.
@@ -357,7 +400,7 @@ extension _Koerper on FigurRig {
     return Offset(math.sin(w) * p.vorX + aussen, math.cos(w) + math.sin(w) * p.vorY * 0.4 - (w > 0.8 ? math.sin(w) * 0.25 : 0));
   }
 
-  /// Kleine Dinge in der Hand: Taschenuhr, Notizbuch und Bleistift, Tasse.
+  /// Kleine Dinge in der Hand: Taschenuhr, Notizbuch und Bleistift, Tasse, Tuch, Strickzeug.
   void _requisit(Canvas c, _Pose p, double seite, double gestenSeite, Offset hand, Offset gelenk) {
     final halte = -gestenSeite;
     final kontur = _linie(withAlpha(FigurRig._tinte, 0.7), 0.6);
@@ -400,8 +443,154 @@ extension _Koerper on FigurRig {
         c.drawRRect(form, Paint()..color = const Color(0xFFF4F0E8));
         c.drawLine(t.topLeft.translate(0.4, 0.5), t.topRight.translate(-0.4, 0.5), _linie(const Color(0xFF7A4A2A), 0.7));
         c.drawRRect(form, kontur);
+      case Taetigkeit.wischen when seite == gestenSeite:
+        _tuch(c, hand, p, kontur);
+      case Taetigkeit.putzen when zuletzt:
+        // Silbern, rund und längst sauber. Von hinten verdeckt es der Rücken.
+        if (p.front < -0.25 && !p.profil) break;
+        final r = Rect.fromCenter(center: Offset(p.vorX * (p.profil ? 7.8 : 5.0) - gestenSeite * (p.profil ? 0 : 1.6), p.schulterY + 11.4), width: 6.4, height: 5.4);
+        c.drawOval(r, Paint()..shader = Gradient.radial(r.center.translate(-1, -1), 4.4, const [Color(0xFFFFFFFF), Color(0xFFC9CED6), Color(0xFF7E8692)], const [0, 0.4, 1]));
+        c.drawOval(r, kontur);
+        _tuch(c, r.center.translate(math.sin(p.tz * 6) * 1.5 + gestenSeite * 0.8, 0.4 + math.cos(p.tz * 6)), p, kontur);
+        final glanz = math.pow(math.max(0.0, math.sin(p.tz * 1.7)), 6).toDouble();
+        if (glanz > 0.05) {
+          final o = r.topLeft.translate(1.2, 0.8), stern = _linie(withAlpha(const Color(0xFFFFFFFF), glanz), 0.6);
+          c.drawLine(o.translate(-2.2 * glanz, 0), o.translate(2.2 * glanz, 0), stern);
+          c.drawLine(o.translate(0, -2.2 * glanz), o.translate(0, 2.2 * glanz), stern);
+        }
+      case Taetigkeit.fegen when zuletzt:
+        final (a, b) = _besen(p);
+        c.drawLine(a, b, _linie(FigurRig._tinte, 2.0));
+        c.drawLine(a, b, _linie(const Color(0xFFB98A52), 1.3));
+        final w = math.atan2(b.dy - a.dy, b.dx - a.dx) - math.pi / 2;
+        c.save();
+        c.translate(b.dx, b.dy);
+        c.rotate(w);
+        final borsten = Path()
+          ..moveTo(-2.2, -5.4)
+          ..lineTo(2.2, -5.4)
+          ..lineTo(3.8, 0.4)
+          ..lineTo(-3.8, 0.4)
+          ..close();
+        c.drawPath(borsten, Paint()..color = const Color(0xFFD9B66A));
+        for (final x in const [-1.6, 0.0, 1.6]) {
+          c.drawLine(Offset(x * 0.7, -4.6), Offset(x * 1.4, 0), _linie(const Color(0x885A3A1C), 0.5));
+        }
+        c.drawPath(borsten, kontur);
+        c.drawLine(const Offset(-2.4, -4.6), const Offset(2.4, -4.6), _linie(const Color(0xFF9C3A34), 1.0));
+        c.restore();
+      case Taetigkeit.stricken when zuletzt:
+        _strickzeug(c, p, kontur);
+      case Taetigkeit.lesen when zuletzt:
+        _buch(c, p, kontur);
+      case Taetigkeit.einschenken when seite == halte:
+        final glas = Rect.fromCenter(center: hand.translate(0, -2.2), width: 2.8, height: 3.6);
+        c.drawRect(Rect.fromLTRB(glas.left, glas.top + 1.0 + 1.6 * (1 - (p.tz % 5.0 / 3.0).clamp(0.0, 1.0)), glas.right, glas.bottom), Paint()..color = const Color(0xFFB8702C));
+        c.drawRect(glas, Paint()..color = const Color(0x44EAF4F6));
+        c.drawRect(glas, kontur);
+      case Taetigkeit.einschenken when seite == gestenSeite:
+        final hin = p.profil ? p.vorX.sign : -seite;
+        final tuelle = hand.translate(hin * 4.6, -1.4);
+        if (_guss(p) > 0.75) c.drawLine(tuelle, Offset(p.profil ? p.vorX * 8.2 + p.vorX.sign * 1.4 : p.vorX * 5 - seite * 1.6, p.schulterY + 15.6), _linie(const Color(0xFFB8702C), 0.8));
+        final kanne = Rect.fromCenter(center: hand.translate(hin * 1.4, -1.4), width: 4.6, height: 4.4);
+        c.drawLine(kanne.center.translate(hin * 1.6, 0.8), tuelle, _linie(const Color(0xFF9AA2AC), 1.4));
+        c.drawOval(kanne, Paint()..shader = Gradient.radial(kanne.center.translate(-1, -1.2), 3.6, const [Color(0xFFF4F6F8), Color(0xFFB4BBC5), Color(0xFF747C88)], const [0, 0.45, 1]));
+        c.drawOval(kanne, kontur);
+        c.drawCircle(kanne.topCenter.translate(0, -0.4), 0.8, Paint()..color = const Color(0xFF3A3034));
+      case Taetigkeit.telefon when seite == gestenSeite:
+        // Der Hörer liegt vom Ohr bis zum Mund, die Schnur hängt herunter.
+        final ohr = p.profil ? Offset(-p.vorX * 0.6, p.kopfY + 0.6) : Offset(seite * 6.6 + p.vorX * 1.2, p.kopfY + 0.4);
+        final mund = ohr.translate(p.profil ? p.vorX * 5.2 : -seite * 2.4, 6.2);
+        c.drawLine(ohr, mund, _linie(const Color(0xFF17151A), 2.0));
+        c.drawCircle(ohr, 1.7, Paint()..color = const Color(0xFF17151A));
+        c.drawCircle(mund, 1.6, Paint()..color = const Color(0xFF17151A));
+        c.drawLine(ohr.translate(0.2, 0.6), mund.translate(0.2, -0.6), _linie(const Color(0x66FFFFFF), 0.5));
+        final schnur = Path()..moveTo(mund.dx, mund.dy + 1);
+        for (var i = 1; i <= 7; i++) {
+          schnur.lineTo(mund.dx + (i.isEven ? 0.9 : -0.9), mund.dy + 1 + i * 1.7);
+        }
+        c.drawPath(schnur, _linie(const Color(0xFF17151A), 0.6));
       default:
         break;
+    }
+  }
+
+  void _tuch(Canvas c, Offset hand, _Pose p, Paint kontur) {
+    final w = math.sin(p.tz * 6) * 0.5;
+    final form = Path()
+      ..moveTo(hand.dx - 2.4, hand.dy - 1.2)
+      ..quadraticBezierTo(hand.dx, hand.dy - 2.2, hand.dx + 2.3, hand.dy - 0.9)
+      ..lineTo(hand.dx + 2.0 + w, hand.dy + 2.6)
+      ..quadraticBezierTo(hand.dx + 0.4 + w, hand.dy + 1.5, hand.dx - 0.6 + w, hand.dy + 3.4)
+      ..lineTo(hand.dx - 2.6 + w, hand.dy + 1.6)
+      ..close();
+    c.drawPath(form, Paint()..color = const Color(0xFFF2EEE4));
+    c.drawLine(hand.translate(-0.4, -0.8), hand.translate(-0.6 + w, 2.4), _linie(const Color(0x557A7466), 0.5));
+    c.drawPath(form, kontur);
+  }
+
+  /// Zwei Nadeln, die sich kreuzen, und ein Schal, der schon lang ist.
+  void _strickzeug(Canvas c, _Pose p, Paint kontur) {
+    final wolle = const [Color(0xFFC2504A), Color(0xFF4F7FA8), Color(0xFFD09A3C), Color(0xFF5E8F62), Color(0xFF9A6BA8)][p.a.variante % 5];
+    final m = Offset(p.vorX * (p.profil ? 7.0 : 5.2), p.schulterY + 13.4);
+    final b = p.profil ? 1.8 : 3.0;
+    if (p.front < -0.25 && !p.profil) return;
+    final schal = Path()
+      ..moveTo(m.dx - b, m.dy)
+      ..lineTo(m.dx + b, m.dy)
+      ..quadraticBezierTo(m.dx + b + 0.5, m.dy + 5, m.dx + b - 0.2, m.dy + 10)
+      ..lineTo(m.dx - b - 0.2, m.dy + 10)
+      ..quadraticBezierTo(m.dx - b + 0.4, m.dy + 5, m.dx - b, m.dy)
+      ..close();
+    c.drawPath(schal, Paint()..color = wolle);
+    for (var i = 0; i < 5; i++) {
+      final y = m.dy + 1.4 + i * 1.8;
+      c.drawLine(Offset(m.dx - b + 0.3, y), Offset(m.dx + b - 0.3, y), _linie(withAlpha(shade(wolle, i.isEven ? -0.4 : 0.4), 0.7), 0.6));
+    }
+    c.drawPath(schal, kontur);
+    final auf = math.sin(p.tz * 7) * 1.1;
+    for (final v in const [-1.0, 1.0]) {
+      final a = Offset(m.dx + v * (b + 2.2), m.dy + 0.6 + auf * v * 0.5), e = Offset(m.dx - v * 1.6, m.dy - 3.6 - auf * v * 0.5);
+      c.drawLine(a, e, _linie(FigurRig._tinte, 1.0));
+      c.drawLine(a, e, _linie(const Color(0xFFE6E0D2), 0.55));
+    }
+  }
+
+  /// Ein aufgeschlagenes Buch; von hinten verdeckt es der Rücken.
+  void _buch(Canvas c, _Pose p, Paint kontur) {
+    if (p.front < -0.25 && !p.profil) return;
+    final deckel = const [Color(0xFF7A2E33), Color(0xFF2F4F66), Color(0xFF3F5B3C), Color(0xFF6B4A2A), Color(0xFF4C3F66)][p.a.variante % 5];
+    final m = Offset(p.vorX * (p.profil ? 7.6 : 3.4), p.schulterY + 10.4);
+    final b = 5.6 * (0.42 + 0.58 * p.frontAbs);
+    const h = 6.4;
+    for (final v in const [-1.0, 1.0]) {
+      Path blatt(double rand) => Path()
+        ..moveTo(m.dx, m.dy - h / 2 + 0.8 - rand)
+        ..lineTo(m.dx + v * (b + rand), m.dy - h / 2 - 0.6 - rand)
+        ..lineTo(m.dx + v * (b + rand), m.dy + h / 2 - 0.6 + rand)
+        ..lineTo(m.dx, m.dy + h / 2 + 0.8 + rand)
+        ..close();
+      c.drawPath(blatt(0.6), Paint()..color = deckel);
+      c.drawPath(blatt(0.6), kontur);
+      final seite = v < 0 ? const Color(0xFFF1EADA) : const Color(0xFFE2DAC7);
+      c.drawPath(blatt(-0.1), Paint()..color = seite);
+      for (var i = 0; i < 4; i++) {
+        final y = m.dy - h / 2 + 1.6 + i * 1.2;
+        c.drawLine(Offset(m.dx + v * b * 0.18, y + 0.4), Offset(m.dx + v * b * 0.84, y - 0.2), _linie(const Color(0x775A5348), 0.4));
+      }
+    }
+    // Ab und zu blättert die Hand um.
+    final t = p.tz % 7.0 / 0.8;
+    if (t < 1) {
+      final x = math.cos(t * math.pi) * b, auf = math.sin(t * math.pi) * 2.2;
+      final blatt = Path()
+        ..moveTo(m.dx, m.dy - h / 2 + 0.8)
+        ..lineTo(m.dx + x, m.dy - h / 2 - 0.4 - auf)
+        ..lineTo(m.dx + x, m.dy + h / 2 - 0.4 - auf)
+        ..lineTo(m.dx, m.dy + h / 2 + 0.8)
+        ..close();
+      c.drawPath(blatt, Paint()..color = const Color(0xFFF8F3E6));
+      c.drawPath(blatt, kontur);
     }
   }
 
