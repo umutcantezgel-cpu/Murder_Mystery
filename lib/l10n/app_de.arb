@@ -1095,7 +1095,7 @@
   "party_zug_werfen": "Würfeln",
   "party_zug_marke_einsetzen": "Eine Marke einsetzen · +1",
   "party_zug_marke_deckel": "Der Bonus liegt bereits bei +2. Keine Marke wird verbraucht.",
-  "party_zug_chancen": "Vor dem Wurf · Bonus +{mod}",
+  "party_zug_chancen": "Vor dem Wurf · Bonus {mod}",
   "@party_zug_chancen": {
     "placeholders": {
       "mod": {

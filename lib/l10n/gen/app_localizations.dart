@@ -3364,7 +3364,7 @@ abstract class L {
   /// No description provided for @party_zug_chancen.
   ///
   /// In de, this message translates to:
-  /// **'Vor dem Wurf · Bonus +{mod}'**
+  /// **'Vor dem Wurf · Bonus {mod}'**
   String party_zug_chancen(String mod);
 
   /// No description provided for @party_zug_garantie.

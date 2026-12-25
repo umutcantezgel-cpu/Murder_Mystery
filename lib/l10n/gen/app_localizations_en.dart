@@ -1882,7 +1882,7 @@ class LEn extends L {
 
   @override
   String party_zug_chancen(String mod) {
-    return 'Before the roll · Bonus +$mod';
+    return 'Before the roll · Bonus $mod';
   }
 
   @override
