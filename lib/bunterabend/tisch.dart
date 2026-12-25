@@ -15,6 +15,9 @@ import 'nummer.dart';
 import 'zwischen.dart';
 
 enum Buntphase {
+  /// Hinter dem Vorhang: Philomena erzählt, was heute fehlt.
+  vorspiel,
+
   /// Der Vorhang ist zu, die nächste Nummer wird angesagt.
   ansage,
 
@@ -27,6 +30,16 @@ enum Buntphase {
 
   /// Nach einer großen Nummer: wie es insgesamt steht.
   tafel,
+
+  /// Hinter dem Vorhang: Jemand sieht sich an einem Ort um.
+  kulisse,
+
+  /// Was dort gefunden wurde, für alle.
+  fund,
+
+  /// Alle verdächtigen heimlich eine Person, und dann kommt heraus, wer es war.
+  verdacht,
+  gestaendnis,
   ende,
 }
 
@@ -43,9 +56,15 @@ class Buntgast {
   int siege = 0, klein = 0, stimmen = 0;
 }
 
+/// Was die Regeln über einen Fall wissen müssen: wie viele Verdächtige und Orte er hat, und wer es war.
+typedef Fallregel = ({int leute, int orte, int tat});
+
+/// Ein Fund, wer ihn gemacht hat, und ob ihn alle gesehen haben.
+typedef Fund = ({int ort, String wer, bool gezeigt});
+
 /// Alles, was auf jedem Gerät gleich sein muss, damit überall dasselbe Programm läuft.
 class Buntvorrat {
-  const Buntvorrat({required this.alibi, required this.zeugen, required this.frische, required this.fragen});
+  const Buntvorrat({required this.alibi, required this.zeugen, required this.frische, required this.fragen, this.faelle = const []});
   final Alibivorrat alibi;
   final Zeugenvorrat zeugen;
   final List<String> frische;
@@ -53,7 +72,10 @@ class Buntvorrat {
   /// So viele Fragen gibt es für „Wer von uns?“.
   final int fragen;
 
-  String get fassung => [Alibitisch.fassung(alibi), Zeugentisch.fassung(zeugen), Wetttisch(frische: frische).fassung, Haustisch.fassung, fragen].join('|');
+  /// Die Abende der Staffel.
+  final List<Fallregel> faelle;
+
+  String get fassung => [Alibitisch.fassung(alibi), Zeugentisch.fassung(zeugen), Wetttisch(frische: frische).fassung, Haustisch.fassung, fragen, for (final f in faelle) '${f.leute}${f.orte}${f.tat}'].join('|');
 }
 
 /// Was die Person, die anfängt, schon kennt. Kommt mit dem ersten Zug für alle, damit überall dasselbe gezogen wird.
@@ -61,8 +83,9 @@ typedef Bekannt = ({List<String> alibi, List<int> zeugen, List<int> fragen});
 
 /// „Der bunte Abend“, jeder am eigenen Gerät: ein Programm aus großen und kleinen Nummern und ein Punktestand für alles.
 ///
-/// Züge: `sitz [Kennung, Name]…`, `los Zahl Länge Stufe [Alibi] [Zeugen] [Fragen] Fassung Sprache`, und dann, immer mit der Nummer
-/// des Schritts: `bereit`, `antwort Zahl`, `ohne` (nicht länger warten). Was in einer großen Nummer geschieht, steht als
+/// Züge: `sitz [Kennung, Name]…`, `los Zahl Länge Stufe [Alibi] [Zeugen] [Fragen] Fassung Sprache Folge`, und dann, immer mit der
+/// Nummer des Schritts: `bereit`, `antwort Zahl`, `ohne` (nicht länger warten). Bei einem Abend der Staffel ist Folge seine Nummer,
+/// sonst -1, und es kommen dazu: `schau Ort`, `zeig 0|1`, `verdacht Platz`. Was in einer großen Nummer geschieht, steht als
 /// `n Nummer …` dazwischen und geht unverändert an deren eigene Regeln.
 class Buntertisch implements Tischregeln {
   Buntertisch(this.vorrat);
@@ -104,6 +127,16 @@ class Buntertisch implements Tischregeln {
   /// Welche Frage gerade gestellt wird.
   int frage = 0;
 
+  /// Der Abend der Staffel, `null` bei einem freien Programm.
+  int? folge;
+  Fallregel? get fall => switch (folge) { final f? => vorrat.faelle[f], null => null };
+
+  /// Wer gerade hinter dem Vorhang ist, und an welchem Ort.
+  String? hinten;
+  int? ort;
+  final List<Fund> funde = [];
+  final Map<String, int> verdacht = {};
+
   late int _saat;
 
   /// In dieser Sprache schwatzt der Papagei im Haus Unruh.
@@ -133,13 +166,19 @@ class Buntertisch implements Tischregeln {
   List<int> get fehlen => switch (phase) {
     Buntphase.nummer || Buntphase.ende => const [],
     Buntphase.zwischen => [for (final i in _da) if (!antworten.containsKey(leute[i].id)) i],
+    Buntphase.kulisse => [platz(hinten!)!],
+    Buntphase.verdacht => [for (final i in _da) if (!verdacht.containsKey(leute[i].id)) i],
     _ => [for (final i in _da) if (!bereit(leute[i].id)) i],
   };
 
   List<Buntgast> get rangfolge => [...leute]..sort((a, b) => a.punkte != b.punkte ? b.punkte - a.punkte : b.siege != a.siege ? b.siege - a.siege : b.klein - a.klein);
 
   /// Weiter vorn kann niemand landen.
-  int get hoechstpunkte => programm.fold(0, (n, a) => n + (a.gross ? 5 : 4)) + 5;
+  int get hoechstpunkte => programm.fold(0, (n, a) => n + (a.gross ? 5 : 4)) + 5 + (folge == null ? 0 : richtigPunkte + programm.length);
+
+  /// So viel zählt der richtige Verdacht. Wer einen Fund allen zeigt, bekommt einen Punkt.
+  static const richtigPunkte = 5;
+  bool lagRichtig(String wer) => verdacht[wer] == fall!.tat;
 
   /// Wo die richtige Antwort liegt, bei den kurzen Nummern, die eine haben.
   int abstand(int antwort) => art == Nummernart.glas ? (antwort - Glas(saat).zahl).abs() : antwort.abs();
@@ -160,8 +199,10 @@ class Buntertisch implements Tischregeln {
     switch (z.was) {
       case ['sitz', ...final wer]:
         return wer.isNotEmpty && wer.every((x) => _sitz(x) != null);
-      case ['los', int _, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, String _, String _]:
+      case ['los', int _, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, String _, String _, final int welcher]:
         return !laeuft &&
+            welcher >= -1 &&
+            welcher < vorrat.faelle.length &&
             sitzt(von) &&
             sitze.length >= mindestens &&
             sitze.length <= hoechstens &&
@@ -178,10 +219,14 @@ class Buntertisch implements Tischregeln {
         if (!laeuft || zu != schritt || ruht || !sitzt(von)) return false;
         final i = platz(von);
         return switch ((was, phase, rest)) {
-          ('bereit', Buntphase.ansage || Buntphase.aufloesung || Buntphase.tafel, []) => i != null && !bereit(von),
+          ('bereit', Buntphase.vorspiel || Buntphase.ansage || Buntphase.aufloesung || Buntphase.tafel || Buntphase.fund || Buntphase.gestaendnis, []) => i != null && !bereit(von),
+          ('schau', Buntphase.kulisse, [final int o]) => von == hinten && ort == null && offeneOrte.contains(o),
+          ('zeig', Buntphase.kulisse, [0 || 1]) => von == hinten && ort != null,
+          ('verdacht', Buntphase.verdacht, [final int x]) => i != null && !verdacht.containsKey(von) && x >= 0 && x < fall!.leute,
           ('antwort', Buntphase.zwischen, [final int x]) => i != null && !antworten.containsKey(von) && _gueltig(x),
           // Wer selbst noch gebraucht wird, kann nicht über die anderen hinweggehen.
-          ('ohne', Buntphase.ansage || Buntphase.zwischen || Buntphase.aufloesung || Buntphase.tafel, []) => i != null && !fehlen.contains(i),
+          ('ohne', Buntphase.nummer || Buntphase.ende, []) => false,
+          ('ohne', _, []) => i != null && !fehlen.contains(i),
           _ => false,
         };
       default:
@@ -197,27 +242,44 @@ class Buntertisch implements Tischregeln {
         sitze = [for (final x in wer) _sitz(x)!];
         if (laeuft) leute = [...leute, for (final (id, name) in sitze) if (platz(id) == null && leute.length < hoechstens) Buntgast(id, name)];
         if (phase == Buntphase.nummer) _innen(z);
-      case ['los', final int zahl, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, final String derAnderen, final String sprache]:
+      case ['los', final int zahl, final int wieLang, final int schwer, final List<Object?> a, final List<Object?> b, final List<Object?> c, final String derAnderen, final String sprache, final int welcher]:
         andereFassung = derAnderen != vorrat.fassung;
         _sprache = sprache;
         _saat = zahl;
         stufe = schwer;
         leute = [for (final (id, name) in sitze) Buntgast(id, name)];
-        programm = Abendlaenge.values[wieLang].programm(leute.length, math.Random(zahl));
+        folge = welcher < 0 ? null : welcher;
+        programm = (folge == null ? Abendlaenge.values[wieLang] : Abendlaenge.staffel).programm(leute.length, math.Random(zahl));
         _alibi = a.cast<String>();
         _zeugen = b.cast<int>();
         _fragen = Vorgabenstapel(vorrat.fragen, c.cast<int>(), math.Random(zahl));
         _amFenster.clear();
         vorn.clear();
+        funde.clear();
+        verdacht.clear();
+        hinten = null;
+        ort = null;
         _spitze = null;
         nr = 0;
-        _sageAn();
+        folge == null ? _sageAn() : _geh(Buntphase.vorspiel);
       case ['n', _, ...final was]:
         _innen((von: z.von, was: was));
       case ['bereit', _]:
         _bereit.add(z.von);
       case ['antwort', _, final int x]:
         antworten[z.von] = x;
+      case ['schau', _, final int o]:
+        ort = o;
+      case ['zeig', _, final int offen]:
+        funde.add((ort: ort!, wer: z.von, gezeigt: offen == 1));
+        if (offen == 0) {
+          _naechste();
+        } else {
+          leute[platz(z.von)!].punkte++;
+          _geh(Buntphase.fund);
+        }
+      case ['verdacht', _, final int x]:
+        verdacht[z.von] = x;
       case ['ohne', _]:
         _weiter();
     }
@@ -242,12 +304,37 @@ class Buntertisch implements Tischregeln {
         _vorhangAuf();
       case Buntphase.zwischen:
         _werteKlein();
-      case Buntphase.aufloesung || Buntphase.tafel:
-        if (letzte) return _geh(Buntphase.ende);
-        nr++;
+      case Buntphase.vorspiel:
         _sageAn();
-      default:
+      case Buntphase.aufloesung || Buntphase.tafel:
+        folge == null || offeneOrte.isEmpty ? _naechste() : _hinterDenVorhang();
+      case Buntphase.kulisse || Buntphase.fund:
+        _naechste();
+      case Buntphase.verdacht:
+        _verteile({for (final wer in verdacht.keys) wer: lagRichtig(wer) ? richtigPunkte : 0});
+        _geh(Buntphase.gestaendnis);
+      case Buntphase.gestaendnis:
+        _geh(Buntphase.ende);
+      case Buntphase.nummer || Buntphase.ende:
     }
+  }
+
+  void _naechste() {
+    if (letzte) return _geh(folge == null ? Buntphase.ende : Buntphase.verdacht);
+    nr++;
+    _sageAn();
+  }
+
+  /// Wo heute noch niemand war.
+  List<int> get offeneOrte => [for (var o = 0; o < fall!.orte; o++) if (!funde.any((f) => f.ort == o)) o];
+
+  /// Wer die Nummer gewonnen hat, sieht sich um. Bei mehreren, wer bisher am seltensten hinten war.
+  void _hinterDenVorhang() {
+    int oft(String wer) => funde.where((f) => f.wer == wer).length;
+    final da = [for (final i in _da) leute[i].id], beste = [for (final wer in vorn[nr] ?? const <String>[]) if (da.contains(wer)) wer];
+    hinten = (beste.isEmpty ? da : beste).reduce((a, b) => oft(b) < oft(a) ? b : a);
+    ort = null;
+    _geh(Buntphase.kulisse);
   }
 
   void _vorhangAuf() {
@@ -355,6 +442,8 @@ class Buntertisch implements Tischregeln {
   /// Was von selbst geschieht, sobald alle so weit sind oder jemand gegangen ist.
   void _schau() {
     if (!laeuft || ruht) return;
+    // Geht jemand mittendrin, sieht sich eine andere Person um.
+    if (phase == Buntphase.kulisse && !sitzt(hinten!)) return _hinterDenVorhang();
     if (art.alibi != null && _da.length < 3 && (phase == Buntphase.ansage || phase == Buntphase.nummer)) {
       // Das Schwindeln lohnt sich nicht mehr. Die Nummer davor soll nicht gleich noch einmal kommen.
       programm = [...programm]..[nr] = programm.take(nr).lastWhere((n) => n.gross, orElse: () => Nummernart.zug) == Nummernart.wette ? Nummernart.zug : Nummernart.wette;

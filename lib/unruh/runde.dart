@@ -19,6 +19,7 @@ import 'ergebnis.dart';
 import 'haus.dart';
 import 'hausabend.dart';
 import 'hausplan.dart';
+import 'hausstimmen.dart';
 import 'mannschaft.dart';
 import 'schranktisch.dart';
 import 'tisch.dart';
@@ -99,6 +100,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
   @override
   void initState() {
     super.initState();
+    Hausstimmen.instanz.bereite();
     if (widget.vorrat case final v?) {
       _v = v;
       setzDich();
@@ -113,6 +115,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
   @override
   void dispose() {
     _schrankfolge?.dispose();
+    Hausstimmen.instanz.still();
     super.dispose();
   }
 
@@ -131,7 +134,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
         klang.spiele('tuer', laut: 0.8);
       case Abendstand.danach:
         final m = t.mannschaft(meineId), sieger = t.sieger, gewonnen = sieger != null && (m == sieger || m == null);
-        klang.spiele(sieger == null ? 'riegel' : 'tresorauf');
+        klang.spiele(sieger == null ? 'riegel' : gewonnen ? 'tresorauf' : 'unruh_drueben_jubel');
         klang.spiele(gewonnen ? 'erfolg' : 'pech', laut: 0.7, nach: const Duration(milliseconds: 500));
         if (sieger == null || m == null) return;
         // Offen ist offen: Auch die langsamere Mannschaft kommt im Haus weiter und liest den Brief.

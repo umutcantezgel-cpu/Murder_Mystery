@@ -30,156 +30,192 @@ import 'mitspieler.dart';
 void main() {
   setUpAll(echteSchriften);
 
-  testWidgets('Ein ganzer bunter Abend zu dritt über echte Verbindungen, mit allen kleinen und fast allen großen Nummern', (t) async {
-    SharedPreferences.setMockInitialValues({});
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('mordakte/geraet'), (_) async => null);
-    t.view.physicalSize = const Size(360, 640);
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.reset);
-    final uhr = StreamController<void>.broadcast(sync: true);
-    addTearDown(uhr.close);
-    final meta = MetaStore.memory()..name = 'Ben', vorrat = vorratVonPlatte('de'), w = math.Random(6);
-    final b = (await t.runAsync(() => Bankrunde.starten(gaeste: const [('Mira', LookDef()), ('Ole', LookDef())])))!;
-    // Ole spielt auf Englisch mit.
-    final gaeste = [Buntgegner(b.gaeste[0].runde, vorrat.regeln), Buntgegner(b.gaeste[1].runde, vorratVonPlatte('en').regeln)];
+  testWidgets('Ein ganzer bunter Abend zu dritt über echte Verbindungen, mit allen kleinen und fast allen großen Nummern', (t) => _abend(t));
+  testWidgets('Der erste Abend hinter dem Vorhang, zu dritt über echte Verbindungen', (t) => _abend(t, staffel: true));
+}
 
-    Future<void> bis(bool Function() da, String was, {int mal = 250, int ms = 60}) async {
-      for (var i = 0; i < mal && !da(); i++) {
-        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
-        await t.pump(Duration(milliseconds: ms));
-      }
-      expect(da(), isTrue, reason: was);
-      expect(t.takeException(), isNull, reason: was);
-    }
+Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
+  SharedPreferences.setMockInitialValues({});
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('mordakte/geraet'), (_) async => null);
+  t.view.physicalSize = const Size(360, 640);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  final uhr = StreamController<void>.broadcast(sync: true);
+  addTearDown(uhr.close);
+  final meta = MetaStore.memory()..name = 'Ben', vorrat = vorratVonPlatte('de'), w = math.Random(6);
+  final b = (await t.runAsync(() => Bankrunde.starten(gaeste: const [('Mira', LookDef()), ('Ole', LookDef())])))!;
+  // Ole spielt auf Englisch mit.
+  final gaeste = [Buntgegner(b.gaeste[0].runde, vorrat.regeln), Buntgegner(b.gaeste[1].runde, vorratVonPlatte('en').regeln)];
 
-    bool zeigt(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
-    Future<void> tippe(String key) async {
-      await bis(() => zeigt(key), 'Knopf $key');
-      await t.pump(const Duration(milliseconds: 400));
-      final wo = find.byKey(ValueKey(key));
-      if (Scrollable.maybeOf(t.element(wo)) != null) await Scrollable.ensureVisible(t.element(wo), alignment: 0.5);
-      await t.pump(const Duration(milliseconds: 60));
-      await t.tap(wo);
-      await t.pump(const Duration(milliseconds: 60));
-      expect(t.takeException(), isNull, reason: key);
+  Future<void> bis(bool Function() da, String was, {int mal = 250, int ms = 60}) async {
+    for (var i = 0; i < mal && !da(); i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+      await t.pump(Duration(milliseconds: ms));
     }
+    expect(da(), isTrue, reason: was);
+    expect(t.takeException(), isNull, reason: was);
+  }
 
-    final weg = GoRouter(initialLocation: '/treffen', routes: [
-      GoRoute(path: '/treffen', builder: (_, _) => const GemeinsamSeite(ziel: RundenKapitel.bunterabend)),
-      GoRoute(path: '/tisch', builder: (_, _) => BunterabendSeite(vorrat: vorrat, sekunden: uhr.stream)),
-    ]);
-    b.ben.beiKapitel = (_) => weg.go('/tisch');
-    await t.pumpWidget(ChangeNotifierProvider.value(
-      value: meta,
-      child: MaterialApp.router(theme: buildMordakteTheme(), locale: const Locale('de'), supportedLocales: L.supportedLocales, localizationsDelegates: L.localizationsDelegates, routerConfig: weg),
-    ));
-    await tippe('an-die-buehne');
-    expect(b.ben.gruppe.maxLeute, 8);
-    await bis(() => gaeste.every((g) => g.runde.kapitel?.id == RundenKapitel.bunterabend), 'alle wissen, wohin');
-    for (final g in gaeste) {
-      g.setzDich();
-    }
-    await bis(() => gaeste.every((g) => g.tisch.sitze.length == 3), 'alle sitzen');
-    final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-    // Ein Programm, in dem jede kleine Nummer vorkommt und jede Art von großer.
-    final kennungen = [ich, for (final g in gaeste) g.id]..sort();
-    final saat = Iterable<int>.generate(500).firstWhere((s) {
-      final p = Abendlaenge.normal.programm(3, math.Random(s)).toSet();
-      return p.containsAll([Nummernart.zug, Nummernart.wette, Nummernart.unruh, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
-    });
-    await bis(() => zeigt('bunt-los'), 'die Bühne');
-    seite.ziehFrei(['los', saat, Abendlaenge.normal.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de']);
-    await bis(() => gaeste.every((g) => g.tisch.laeuft) && seite.tisch.laeuft, 'es geht los');
-    expect([for (final p in seite.tisch.leute) p.id], kennungen);
+  bool zeigt(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
+  Future<void> tippe(String key) async {
+    await bis(() => zeigt(key), 'Knopf $key');
+    await t.pump(const Duration(milliseconds: 400));
+    final wo = find.byKey(ValueKey(key));
+    if (Scrollable.maybeOf(t.element(wo)) != null) await Scrollable.ensureVisible(t.element(wo), alignment: 0.5);
+    await t.pump(const Duration(milliseconds: 60));
+    await t.tap(wo);
+    await t.pump(const Duration(milliseconds: 60));
+    expect(t.takeException(), isNull, reason: key);
+  }
 
-    final gespielt = <Nummernart>{};
-    while (seite.tisch.laeuft) {
-      final tisch = seite.tisch, nr = tisch.schritt;
-      Future<void> weiter(String was, {int mal = 250}) => bis(() => seite.tisch.schritt > nr && gaeste.every((g) => g.tisch.schritt == seite.tisch.schritt), was, mal: mal);
-      switch (tisch.phase) {
-        case Buntphase.ansage || Buntphase.aufloesung || Buntphase.tafel:
-          for (final g in gaeste) {
-            g.spiele(w);
-          }
-          await tippe('bunt-weiter');
-          await weiter('weiter nach ${tisch.phase}');
-        case Buntphase.zwischen:
-          gespielt.add(tisch.art);
-          for (final g in gaeste) {
-            g.spiele(w);
-          }
-          switch (tisch.art) {
-            case Nummernart.vonuns:
-              await tippe('vonuns-1');
-              expect(tisch.antworten[ich], 1);
-            case Nummernart.glas:
-              expect(zeigt('glas-gib'), isFalse, reason: 'erst schauen');
-              await t.pump(const Duration(seconds: 8));
-              await t.pump(const Duration(seconds: 1));
-              await tippe('glas-gib');
-              expect(tisch.antworten[ich], Glas.hoechstens ~/ 2);
-            case Nummernart.zwoelf:
-              await tippe('zwoelf-los');
-              final ganz = (Umlauf(tisch.saat).sekunden * 1000).round();
-              for (var ms = 0; ms < ganz - 400; ms += 100) {
-                await t.pump(const Duration(milliseconds: 100));
-              }
-              await t.tap(find.byKey(const ValueKey('zwoelf-jetzt')));
-              await t.pump();
-              expect(tisch.antworten[ich], isNegative);
-              expect(tisch.abstand(tisch.antworten[ich]!), lessThan(900));
-            default:
-              await tippe('tat-los');
-              final haus = t.state<TatorthausState>(find.byType(Tatorthaus));
-              var getippt = 0;
-              for (var i = 0; i < 2000 && !tisch.antworten.containsKey(ich); i++) {
-                await t.pump(const Duration(milliseconds: 40));
-                if (haus.siehtDieb case final f?) {
-                  await t.tap(find.byKey(ValueKey('tat-fenster-$f')));
-                  getippt++;
-                }
-              }
-              expect(getippt, Tatort.diebe);
-              expect(tisch.antworten[ich], lessThan(5 * 200));
-          }
-          await weiter('alle haben ${tisch.art} beantwortet');
-        case Buntphase.nummer:
-          gespielt.add(tisch.art);
-          final lauf = tisch.nummernlauf;
-          var seit = 0, zuletzt = -1;
-          await bis(() {
-            if (seite.tisch.phase != Buntphase.nummer) return true;
-            if (zuletzt != seite.tisch.nummernzuege.length) (seit, zuletzt) = (0, seite.tisch.nummernzuege.length);
-            if (++seit > 200) fail('${tisch.art} hängt bei $zuletzt');
-            for (final g in gaeste) {
-              g.spiele(w);
-            }
-            // Ben spielt auf der Seite der Nummer mit, nicht auf unserer.
-            final void Function(List<Object?>) zieh = switch (tisch.art) {
-              Nummernart.zug => t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch)).ziehFrei,
-              Nummernart.wette => t.state<WettrundeTischState>(find.byType(WettrundeTisch)).ziehFrei,
-              Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
-              _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
-            };
-            if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);
-            return false;
-          }, '${tisch.art} läuft durch', mal: 5000);
-          expect(seite.tisch.nummernlauf, lauf);
-          await weiter('${tisch.art} ist zu Ende');
-        case Buntphase.ende:
-      }
-    }
-    expect(gespielt.length, greaterThanOrEqualTo(8));
-    await bis(() => zeigt('bunt-ende'), 'Schlussapplaus');
-    expect(meta.bunterabend.abende, 1);
-    expect(meta.bunterabend.gehabt, isNotEmpty);
-    expect((meta.alibi.gehabt.isEmpty, meta.augenzeuge.gehabt.isEmpty), (false, false), reason: 'auch die großen Spiele merken sich, was dran war');
-    for (final g in gaeste) {
-      expect([for (final p in g.tisch.leute) (p.punkte, p.siege, p.stimmen)], [for (final p in seite.tisch.leute) (p.punkte, p.siege, p.stimmen)]);
-    }
-    await tippe('bunt-nochmal');
-    await bis(() => gaeste.every((g) => g.tisch.laeuft), 'Zugabe');
-    await t.pumpWidget(const SizedBox());
-    await t.runAsync(b.schliessen);
+  final weg = GoRouter(initialLocation: '/treffen', routes: [
+    GoRoute(path: '/treffen', builder: (_, _) => const GemeinsamSeite(ziel: RundenKapitel.bunterabend)),
+    GoRoute(path: '/tisch', builder: (_, _) => BunterabendSeite(vorrat: vorrat, sekunden: uhr.stream)),
+  ]);
+  b.ben.beiKapitel = (_) => weg.go('/tisch');
+  await t.pumpWidget(ChangeNotifierProvider.value(
+    value: meta,
+    child: MaterialApp.router(theme: buildMordakteTheme(), locale: const Locale('de'), supportedLocales: L.supportedLocales, localizationsDelegates: L.localizationsDelegates, routerConfig: weg),
+  ));
+  await tippe('an-die-buehne');
+  expect(b.ben.gruppe.maxLeute, 8);
+  await bis(() => gaeste.every((g) => g.runde.kapitel?.id == RundenKapitel.bunterabend), 'alle wissen, wohin');
+  for (final g in gaeste) {
+    g.setzDich();
+  }
+  await bis(() => gaeste.every((g) => g.tisch.sitze.length == 3), 'alle sitzen');
+  final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
+  // Ein Programm, in dem jede kleine Nummer vorkommt und jede Art von großer.
+  final kennungen = [ich, for (final g in gaeste) g.id]..sort();
+  final saat = Iterable<int>.generate(500).firstWhere((s) {
+    final p = Abendlaenge.normal.programm(3, math.Random(s)).toSet();
+    return p.containsAll([Nummernart.zug, Nummernart.wette, Nummernart.unruh, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
   });
+  await bis(() => zeigt('bunt-los'), 'die Bühne');
+  if (staffel) {
+    await tippe('bunt-was-1');
+    await bis(() => zeigt('folge-2'), 'die zwölf Abende');
+    await tippe('folge-2');
+    expect(find.textContaining(vorrat.staffel.folgen[1].titel), findsNothing, reason: 'der zweite Abend ist noch zu');
+  }
+  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1]);
+  await bis(() => gaeste.every((g) => g.tisch.laeuft) && seite.tisch.laeuft, 'es geht los');
+  expect([for (final p in seite.tisch.leute) p.id], kennungen);
+
+  final gespielt = <Nummernart>{};
+  while (seite.tisch.laeuft) {
+    final tisch = seite.tisch, nr = tisch.schritt;
+    Future<void> weiter(String was, {int mal = 250}) => bis(() => seite.tisch.schritt > nr && gaeste.every((g) => g.tisch.schritt == seite.tisch.schritt), was, mal: mal);
+    switch (tisch.phase) {
+      case Buntphase.kulisse when tisch.hinten != ich:
+        await tippe('verdaechtig-1');
+        for (final g in gaeste) {
+          g.spiele(w);
+        }
+        await bis(() => tisch.ort != null || seite.tisch.schritt > nr, 'jemand sieht sich um');
+        for (final g in gaeste) {
+          g.spiele(w);
+        }
+        await weiter('zurück aus der Kulisse');
+      case Buntphase.kulisse:
+        await tippe('ort-${vorrat.staffel.folgen[0].orte[tisch.offeneOrte.first].ort.name}');
+        await tippe(tisch.funde.length.isEven ? 'vorhang-zeigen' : 'vorhang-behalten');
+        await weiter('Ben war hinter dem Vorhang');
+        expect(tisch.funde.last.wer, ich);
+      case Buntphase.verdacht:
+        await tippe('verdaechtig-${tisch.fall!.tat}');
+        await tippe('vorhang-klage');
+        await bis(() => tisch.verdacht[ich] == tisch.fall!.tat, 'angeklagt');
+        for (final g in gaeste) {
+          g.spiele(w);
+        }
+        await weiter('alle haben jemanden in Verdacht');
+      case Buntphase.ansage || Buntphase.aufloesung || Buntphase.tafel || Buntphase.vorspiel || Buntphase.fund || Buntphase.gestaendnis:
+        for (final g in gaeste) {
+          g.spiele(w);
+        }
+        await tippe('bunt-weiter');
+        await weiter('weiter nach ${tisch.phase}');
+      case Buntphase.zwischen:
+        gespielt.add(tisch.art);
+        for (final g in gaeste) {
+          g.spiele(w);
+        }
+        switch (tisch.art) {
+          case Nummernart.vonuns:
+            await tippe('vonuns-1');
+            expect(tisch.antworten[ich], 1);
+          case Nummernart.glas:
+            expect(zeigt('glas-gib'), isFalse, reason: 'erst schauen');
+            await t.pump(const Duration(seconds: 8));
+            await t.pump(const Duration(seconds: 1));
+            await tippe('glas-gib');
+            expect(tisch.antworten[ich], Glas.hoechstens ~/ 2);
+          case Nummernart.zwoelf:
+            await tippe('zwoelf-los');
+            final ganz = (Umlauf(tisch.saat).sekunden * 1000).round();
+            for (var ms = 0; ms < ganz - 400; ms += 100) {
+              await t.pump(const Duration(milliseconds: 100));
+            }
+            await t.tap(find.byKey(const ValueKey('zwoelf-jetzt')));
+            await t.pump();
+            expect(tisch.antworten[ich], isNegative);
+            expect(tisch.abstand(tisch.antworten[ich]!), lessThan(900));
+          default:
+            await tippe('tat-los');
+            final haus = t.state<TatorthausState>(find.byType(Tatorthaus));
+            var getippt = 0;
+            for (var i = 0; i < 2000 && !tisch.antworten.containsKey(ich); i++) {
+              await t.pump(const Duration(milliseconds: 40));
+              if (haus.siehtDieb case final f?) {
+                await t.tap(find.byKey(ValueKey('tat-fenster-$f')));
+                getippt++;
+              }
+            }
+            expect(getippt, Tatort.diebe);
+            expect(tisch.antworten[ich], lessThan(5 * 200));
+        }
+        await weiter('alle haben ${tisch.art} beantwortet');
+      case Buntphase.nummer:
+        gespielt.add(tisch.art);
+        final lauf = tisch.nummernlauf;
+        var seit = 0, zuletzt = -1;
+        await bis(() {
+          if (seite.tisch.phase != Buntphase.nummer) return true;
+          if (zuletzt != seite.tisch.nummernzuege.length) (seit, zuletzt) = (0, seite.tisch.nummernzuege.length);
+          if (++seit > 200) fail('${tisch.art} hängt bei $zuletzt');
+          for (final g in gaeste) {
+            g.spiele(w);
+          }
+          // Ben spielt auf der Seite der Nummer mit, nicht auf unserer.
+          final void Function(List<Object?>) zieh = switch (tisch.art) {
+            Nummernart.zug => t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch)).ziehFrei,
+            Nummernart.wette => t.state<WettrundeTischState>(find.byType(WettrundeTisch)).ziehFrei,
+            Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
+            _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
+          };
+          if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);
+          return false;
+        }, '${tisch.art} läuft durch', mal: 5000);
+        expect(seite.tisch.nummernlauf, lauf);
+        await weiter('${tisch.art} ist zu Ende');
+      case Buntphase.ende:
+    }
+  }
+  if (!staffel) expect(gespielt.length, greaterThanOrEqualTo(8));
+  await bis(() => zeigt('bunt-ende'), 'Schlussapplaus');
+  expect(meta.bunterabend.abende, 1);
+  expect(meta.bunterabend.gehabt, isNotEmpty);
+  if (staffel) {
+    expect((meta.bunterabend.gespielt(0), meta.bunterabend.richtig(0), meta.bunterabend.naechsteFolge(12)), (true, true, 1));
+  } else {
+    expect((meta.alibi.gehabt.isEmpty, meta.augenzeuge.gehabt.isEmpty), (false, false), reason: 'auch die großen Spiele merken sich, was dran war');
+  }
+  for (final g in gaeste) {
+    expect([for (final p in g.tisch.leute) (p.punkte, p.siege, p.stimmen)], [for (final p in seite.tisch.leute) (p.punkte, p.siege, p.stimmen)]);
+  }
+  await tippe('bunt-nochmal');
+  await bis(() => gaeste.every((g) => g.tisch.laeuft), 'Zugabe');
+  await t.pumpWidget(const SizedBox());
+  await t.runAsync(b.schliessen);
 }

@@ -9,6 +9,7 @@ import '../kabinett/werkstatt.dart';
 import '../unruh/vorrat.dart';
 import 'nummer.dart';
 import 'tisch.dart';
+import 'vorhang/staffel.dart';
 
 typedef _Json = Map<String, dynamic>;
 
@@ -16,14 +17,14 @@ typedef _Json = Map<String, dynamic>;
 const philomena = LookDef(coat: '#2F6F73', skin: '#F0C9A4', hair: '#A4472E', gender: 'w', hat: 'top', clothing: 'Frack mit Weste und Fliege');
 
 /// Alle Worte zum bunten Abend, dazu die Vorräte der großen Spiele. Die eigenen Texte kommen aus
-/// `content/bunterabend/vorrat.json` (geschrieben in `tool/bunterabend/`).
+/// `content/bunterabend/` (geschrieben in `tool/bunterabend/`).
 class Bunterabendvorrat {
-  Bunterabendvorrat(this._j, {required this.alibi, required this.zeugen, required this.werkstatt, required this.unruh, required this.sprache});
+  Bunterabendvorrat(this._j, {required this.alibi, required this.zeugen, required this.werkstatt, required this.unruh, required this.staffel, required this.sprache});
 
   static Future<Bunterabendvorrat> laden(String sprache, [AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
-    final (j, alibi, zeugen, werkstatt, unruh) = await (b.loadString('content/bunterabend/vorrat.json'), Alibivorrat.laden(sprache, b), Zeugenvorrat.laden(sprache, b), Werkstatt.laden(sprache, b), Unruhvorrat.laden(sprache, b)).wait;
-    return Bunterabendvorrat(jsonDecode(j) as _Json, alibi: alibi, zeugen: zeugen, werkstatt: werkstatt, unruh: unruh, sprache: sprache);
+    final (j, s, alibi, zeugen, werkstatt, unruh) = await (b.loadString('content/bunterabend/vorrat.json'), b.loadString('content/bunterabend/staffel.json'), Alibivorrat.laden(sprache, b), Zeugenvorrat.laden(sprache, b), Werkstatt.laden(sprache, b), Unruhvorrat.laden(sprache, b)).wait;
+    return Bunterabendvorrat(jsonDecode(j) as _Json, alibi: alibi, zeugen: zeugen, werkstatt: werkstatt, unruh: unruh, staffel: Staffel(jsonDecode(s) as _Json, sprache), sprache: sprache);
   }
 
   final _Json _j;
@@ -31,6 +32,7 @@ class Bunterabendvorrat {
   final Zeugenvorrat zeugen;
   final Werkstatt werkstatt;
   final Unruhvorrat unruh;
+  final Staffel staffel;
   final String sprache;
 
   List<String> _texte(Object? liste) => [for (final t in liste! as List) (t as Map)[sprache == 'de' ? 'de' : 'en'] as String];
@@ -40,7 +42,7 @@ class Bunterabendvorrat {
   }
 
   late final List<String> fragen = _texte(_j['fragen']);
-  late final Buntvorrat regeln = Buntvorrat(alibi: alibi, zeugen: zeugen, frische: werkstatt.frische, fragen: fragen.length);
+  late final Buntvorrat regeln = Buntvorrat(alibi: alibi, zeugen: zeugen, frische: werkstatt.frische, fragen: fragen.length, faelle: [for (final f in staffel.folgen) f.regel]);
 
   String ansage(Nummernart n, int saat) => _einer('ansagen', n.name, saat);
   String eroeffnung(int saat) => _einer('ansagen', 'eroeffnung', saat);

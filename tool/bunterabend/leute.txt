@@ -1,0 +1,15 @@
+# Das Ensemble im Theater Nadelöhr. Kennung: Name | Rolle deutsch | Rolle englisch | Größe | Hand | Schritt
+# Größe gross oder klein, Hand links oder rechts, Schritt laut (Absätze), quietscht (Gummi) oder leise (Filz).
+# Diese drei Angaben stehen den ganzen Abend im Notizbuch. Niemand gleicht einem anderen in allen dreien.
+pankraz: Pankraz Kurbel | Bühnenmeister | stage master | gross | rechts | quietscht
+melusine: Melusine Tupfer | Maskenbildnerin | make-up artist | klein | links | laut
+hyazinth: Hyazinth Funzel | Beleuchter | lighting man | gross | links | quietscht
+ludmilla: Ludmilla Wisper | Souffleuse | prompter | klein | rechts | leise
+zinnober: Don Zinnober | Zauberer | magician | gross | rechts | laut
+mirabelle: Mirabelle Spagat | Akrobatin | acrobat | klein | links | leise
+kassandra: Kassandra Knips | Kasse | box office | klein | rechts | laut
+purzel: Purzel | Clown | clown | klein | links | quietscht
+halbton: Florestan Halbton | Kapellmeister | bandmaster | gross | links | laut
+adelgunde: Tante Adelgunde | Loge sieben | box seven | gross | rechts | leise
+philomena: Philomena Samt | Ansagerin | announcer | gross | links | leise
+lambert: Lambert Samt | Reihe neun | row nine | gross | rechts | quietscht

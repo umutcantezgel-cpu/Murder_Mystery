@@ -2,6 +2,7 @@
 // Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/bunterabend_test.dart   →  build/bild/bunt_<nr>_<was>[_pc][_en].png
 //   GERAET=pc quer, KLEIN=1 kleines Handy, LEUTE=8, SPRACHE=en, SAAT=7 anderes Programm, LAENGE=0 kurz.
+//   FOLGE=1 LAENGE=3 der erste Abend der Staffel „Hinter dem Vorhang“, NUR=vorhang nur dessen Seiten.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
 import 'dart:io';
@@ -18,6 +19,7 @@ import 'package:mordakte/bunterabend/nummer.dart';
 import 'package:mordakte/bunterabend/nummern/tat.dart';
 import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
+import 'package:mordakte/bunterabend/vorhang/teile.dart' show Zettel;
 import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/ermittlung/gemeinsam/lobby.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
@@ -87,7 +89,7 @@ void main() {
     );
 
     Future<void> bild(String was) async {
-      if (!da.add(was)) return;
+      if (_umgebung['NUR'] == 'vorhang' && !was.startsWith('vorhang_') && was != 'tisch' || !da.add(was)) return;
       nr++;
       await t.runAsync(() async {
         final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: _pc ? 1 : 1.5);
@@ -125,8 +127,20 @@ void main() {
     }
     await warte(16);
     await bild('tisch');
+    if (_umgebung['NUR'] == 'vorhang') {
+      // Die Wahl der Abende, wenn man schon drei kennt.
+      for (var i = 0; i < 3; i++) {
+        meta.bunterabend.merkeFolge(i, richtig: i != 1);
+      }
+      await tippe('bunt-was-1');
+      await warte(8);
+      await bild('vorhang_wahl');
+      await Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('folge-12'))), alignment: 0.1);
+      await warte(4);
+      await bild('vorhang_wahl_unten');
+    }
     final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, _spr]);
+    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1]);
     await warte(10);
     while (seite.tisch.laeuft) {
       final tisch = seite.tisch, art = tisch.art.name, schritt = tisch.schritt;
@@ -140,6 +154,39 @@ void main() {
             await warte(5, 90);
             await bild('vorhang');
           }
+        case Buntphase.vorspiel || Buntphase.fund || Buntphase.gestaendnis:
+          await warte(20);
+          await bild('vorhang_${tisch.phase.name}');
+          if (find.byType(Zettel).evaluate().isNotEmpty) {
+            await Scrollable.ensureVisible(t.element(find.byType(Zettel)), alignment: 0.6);
+            await warte(4);
+            await bild('vorhang_zettel');
+          }
+          alle();
+          await tippe('bunt-weiter');
+        case Buntphase.kulisse:
+          await warte(20);
+          if (tisch.hinten != ich) {
+            await bild('vorhang_warten');
+            for (var i = 0; i < 40 && seite.tisch.schritt == schritt; i++) {
+              alle();
+              await warte(2);
+            }
+          } else {
+            await bild('vorhang_haus');
+            await tippe('ort-${vorrat.staffel.folgen[tisch.folge!].orte[tisch.offeneOrte[w.nextInt(tisch.offeneOrte.length)]].ort.name}');
+            await warte(12);
+            await bild('vorhang_gefunden_${tisch.funde.length}');
+            await tippe(tisch.funde.length.isEven ? 'vorhang-zeigen' : 'vorhang-behalten');
+          }
+        case Buntphase.verdacht:
+          await warte(20);
+          await bild('vorhang_anklage');
+          await tippe('verdaechtig-${tisch.fall!.tat}');
+          await warte(6);
+          await bild('vorhang_anklage_gewaehlt');
+          await tippe('vorhang-klage');
+          alle();
         case Buntphase.zwischen:
           await warte(26);
           await bild('${art}_1');

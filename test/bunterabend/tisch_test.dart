@@ -12,7 +12,7 @@ void main() {
   final de = vorratVonPlatte('de').regeln, en = vorratVonPlatte('en').regeln;
   final namen = ['Ada', 'Ben', 'Cem', 'Dora', 'Emil', 'Fee', 'Gus', 'Hanne'];
   List<Object?> sitz(Iterable<String> wer) => ['sitz', for (final n in wer) [n.toLowerCase(), n]];
-  List<Object?> los(int saat, {int laenge = 0}) => ['los', saat, laenge, 1, <String>[], <int>[], <int>[], de.fassung, 'de'];
+  List<Object?> los(int saat, {int laenge = 0, int folge = -1}) => ['los', saat, laenge, 1, <String>[], <int>[], <int>[], de.fassung, 'de', folge];
 
   test('Ein kurzer Abend zu dritt: erst eine Frage, dann große Nummern, die letzte zählt doppelt', () {
     expect(en.fassung, de.fassung, reason: 'beide Sprachen haben dasselbe Programm');
@@ -53,9 +53,9 @@ void main() {
     final gesehen = <Nummernart>{};
     var groesster = 0;
     for (var saat = 0; saat < 250; saat++) {
-      final w = math.Random(saat), a = Buntertisch(de), b = Buntertisch(en), laenge = w.nextInt(3), unruhe = saat.isEven ? 12 : 60;
+      final w = math.Random(saat), a = Buntertisch(de), b = Buntertisch(en), folge = saat % 5 == 0 ? saat ~/ 5 % de.faelle.length : -1, laenge = folge >= 0 ? Abendlaenge.staffel.index : w.nextInt(3), unruhe = saat.isEven ? 12 : 60;
       var da = namen.take(2 + w.nextInt(7)).toList(), liste = <Object?>[];
-      String bild(Buntertisch t) => [t.schritt, t.phase, t.nr, t.nummernlauf, t.nummer?.schritt, t.umgestellt, t.frage, t.lage, ...t.programm, for (final p in t.leute) (p.id, p.punkte, p.siege, p.klein, p.stimmen)].join(',');
+      String bild(Buntertisch t) => [t.schritt, t.phase, t.nr, t.nummernlauf, t.nummer?.schritt, t.umgestellt, t.frage, t.lage, t.hinten, t.ort, t.funde, t.verdacht, ...t.programm, for (final p in t.leute) (p.id, p.punkte, p.siege, p.klein, p.stimmen)].join(',');
       bool zug(String von, List<Object?> was) {
         // So wie er über die Leitung geht.
         final z = (von: von.toLowerCase(), was: (jsonDecode(jsonEncode(was)) as List).cast<Object?>());
@@ -68,7 +68,7 @@ void main() {
       }
 
       zug('Ada', sitz(da));
-      expect(zug(da.first, los(saat, laenge: laenge)), isTrue);
+      expect(zug(da.first, los(saat, laenge: laenge, folge: folge)), isTrue);
       var schritte = 0;
       while (a.laeuft) {
         if (++schritte > 20000) fail('Abend $saat hängt in ${a.phase} bei ${a.programm} ${a.nr}, es fehlen ${a.fehlen}');
@@ -102,6 +102,43 @@ void main() {
     }
     expect(gesehen, Nummernart.values.toSet());
     expect(groesster, lessThan(60000), reason: 'die ganze Liste muss in eine Nachricht passen');
+  });
+
+  test('Hinter dem Vorhang: Wer eine Nummer gewinnt, findet etwas, und Zeigen, Schweigen und der richtige Verdacht zählen', () {
+    final namenDa = namen.take(3).toList(), t = Buntertisch(de), w = math.Random(8);
+    bool tut(String von, List<Object?> was) => t.wende((von: von, was: was));
+    tut('ada', sitz(namenDa));
+    expect(tut('ada', los(5, laenge: Abendlaenge.staffel.index, folge: 0)), isTrue);
+    expect((t.phase, t.folge, t.programm.length), (Buntphase.vorspiel, 0, 6));
+    var gezeigt = 0;
+    while (t.laeuft) {
+      switch (t.phase) {
+        case Buntphase.kulisse:
+          final wer = t.hinten!, andere = ['ada', 'ben', 'cem'].firstWhere((n) => n != wer), punkte = t.leute[t.platz(wer)!].punkte;
+          expect(tut(andere, ['schau', t.schritt, t.offeneOrte.first]), isFalse, reason: 'nur wer gewonnen hat');
+          expect(tut(wer, ['zeig', t.schritt, 1]), isFalse, reason: 'erst schauen');
+          expect(tut(wer, ['schau', t.schritt, t.offeneOrte.first]), isTrue);
+          final zeigen = t.funde.length.isEven;
+          expect(tut(wer, ['zeig', t.schritt, zeigen ? 1 : 0]), isTrue);
+          expect((t.funde.last.wer, t.funde.last.gezeigt, t.phase == Buntphase.fund), (wer, zeigen, zeigen));
+          expect(t.leute[t.platz(wer)!].punkte, punkte + (zeigen ? 1 : 0));
+          if (zeigen) gezeigt++;
+        case Buntphase.verdacht:
+          final vorher = [for (final p in t.leute) p.punkte], tat = t.fall!.tat;
+          expect(tut('ada', ['verdacht', t.schritt, t.fall!.leute]), isFalse, reason: 'so viele sind es nicht');
+          tut('ada', ['verdacht', t.schritt, tat]);
+          tut('ben', ['verdacht', t.schritt, (tat + 1) % 5]);
+          tut('cem', ['verdacht', t.schritt, tat]);
+          expect(t.phase, Buntphase.gestaendnis);
+          expect([for (final (i, p) in t.leute.indexed) p.punkte - vorher[i]], [Buntertisch.richtigPunkte, 0, Buntertisch.richtigPunkte]);
+        case final jetzt:
+          for (final wer in ['ada', 'ben', 'cem']) {
+            if (t.phase != jetzt) break;
+            if (zugFuer(t, wer, w) case final z?) tut(wer, z);
+          }
+      }
+    }
+    expect((t.funde.length, gezeigt, {for (final f in t.funde) f.ort}.length), (6, 3, 6));
   });
 
   test('Punkte fürs Näherkommen, fürs Einigsein und für die Plätze', () {
