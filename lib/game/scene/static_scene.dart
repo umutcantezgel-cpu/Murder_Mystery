@@ -175,6 +175,9 @@ class StaticScene {
   /// Bildbögen: Wände, Türen und Möbel einmal gerastert. Gleiche Wandkacheln
   /// teilen sich ein Bild. So kostet reiche Zeichnung im Spiel nichts.
   final List<Image> boegen = [];
+
+  /// Bilder dieses Orts, die der Browser schon einmal wirklich gezeichnet hat. Erst dann sind sie fertig.
+  final Set<Image> gezeichnet = Set.identity();
   Set<Pt> _openDoors = {};
   late final Rect worldBounds;
 
@@ -1204,6 +1207,7 @@ class StaticScene {
   }
 
   void dispose() {
+    gezeichnet.clear();
     kulisse?.dispose();
     for (final f in floors) {
       f.dispose();

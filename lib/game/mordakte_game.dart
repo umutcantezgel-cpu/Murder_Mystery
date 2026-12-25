@@ -953,6 +953,23 @@ class MordakteGame extends Game with KeyboardEvents {
     return glatt;
   }
 
+  double _mitgezogen = 0;
+
+  /// Wen man ansprechen will, geht vielleicht weiter. Dann zieht der Weg mit, sonst stünde man da, wo eben noch jemand war.
+  void _ziehMit(TileGrid grid) {
+    final wer = _tippAktion, war = _tippZielPunkt;
+    if (_tippWeg == null || wer == null || war == null || (_time - _mitgezogen).abs() < 0.35) return;
+    _mitgezogen = _time;
+    final n = _world?.npcs.where((n) => n.id == wer).firstOrNull;
+    if (n == null) return;
+    final spur = _tracks['n:$wer'], ort = Offset(spur?.x ?? n.x, spur?.y ?? n.y);
+    if ((ort - war).distance < 0.5) return;
+    final weg = _wegZu(grid, ort, nah: true);
+    if (weg == null) return;
+    _tippWeg = weg;
+    _tippZielPunkt = _tippMarke = ort;
+  }
+
   /// Eingabe aus dem Tippweg (Bildschirmrichtung) oder null.
   Offset _tippEingabe() {
     final weg = _tippWeg;
@@ -1876,6 +1893,7 @@ class MordakteGame extends Game with KeyboardEvents {
           _tippWeg = null;
         }
       }
+      _ziehMit(grid);
       input = _tippEingabe();
     }
     final mag = math.min(1.0, input.distance);

@@ -100,13 +100,16 @@ extension _ImBrowser on MordakteGame {
       if (darf) {
         _anlauf.unterwegs(_time);
         final vorarbeit = _anlauf.vorarbeit ??= _vorarbeit(scene, view, (c) => male(c, view, scene.drawables, leben: false)).iterator;
-        for (var i = 0; i < _anlauf.menge; i++) {
+        while (_anlauf.unfertig.length < _anlauf.menge) {
           if (!vorarbeit.moveNext()) {
             _anlauf.vorbereitet = true;
             break;
           }
-          if (vorarbeit.current case final bild?) _anlauf.unfertig.add(bild);
+          // Was eine andere Seite schon gezeichnet hat, ist da.
+          if (vorarbeit.current case final bild? when !scene.gezeichnet.contains(bild)) _anlauf.unfertig.add(bild);
         }
+        _anlauf.neu += _anlauf.unfertig.length;
+        if (_anlauf.vorbereitet && _anlauf.neu < 8) _anlauf.menge = math.max(_anlauf.menge, 12);
       }
       _anlauf.unfertig.forEach(vorzeichnen);
       final gemalt = sb.gemalt;
@@ -264,6 +267,10 @@ class Anlauf {
   Iterator<Image?>? vorarbeit;
   bool vorbereitet = false;
 
+  /// So viele davon waren neu. Kommt der Ort (fast) fertig aus dem [Ortslager], sind die Stücke schnell gelegt, und
+  /// jeder Schritt weniger spart eine Zehntelsekunde: Öfter meldet sich der Browser nicht.
+  int neu = 0;
+
   /// Bilder des laufenden Schritts. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
   /// Last lässt der Browser einzelne Bilder aus.
   final List<Image> unfertig = [];
@@ -292,9 +299,11 @@ class Anlauf {
       _fuer = sb;
       _seit = vorarbeit = null;
       vorbereitet = false;
+      neu = 0;
       unfertig.clear();
     }
     if (_seit != null && (zeit - _losgeschickt).abs() < 3) return false;
+    sb.scene.gezeichnet.addAll(unfertig);
     unfertig.clear();
     return true;
   }

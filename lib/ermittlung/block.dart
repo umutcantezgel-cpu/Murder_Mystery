@@ -159,7 +159,7 @@ class _Lasche extends StatelessWidget {
                       Flexible(
                         child: Text(L.of(context).ermittlung_stockt, style: TextStyle(fontFamily: MSchriftFamilie.maschine, fontSize: breit ? 17 : 16, height: 1.15, fontWeight: FontWeight.w700, color: MDruck.tinte)),
                       ),
-                      if (breit && Eingabe.tastatur) const Padding(padding: EdgeInsets.only(left: 12), child: MTaste('Z', pad: 'X')),
+                      if (breit && Eingabe.tastatur) const Padding(padding: EdgeInsets.only(left: 12), child: MTaste('Z', pad: 'X', farbe: MDruck.tinte)),
                     ],
                   ),
                 ),
