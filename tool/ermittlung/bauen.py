@@ -1087,6 +1087,9 @@ def raetsel(d, b, id_):
     for t in b.kinder:
         r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
     if art == 'auswahl':
+        # Im Text zählt man ab eins. Mit einer Null davor war ein Rätsel im Siegel einmal gar nicht zu lösen
+        if not all(1 <= n <= len(r['optionen']) for n in r['loesung']):
+            raise Fehler(f'Zeile {b.nr}: `$ loesung:` zählt die Antworten ab 1, es gibt {len(r["optionen"])}')
         r['loesung'] = [n - 1 for n in r['loesung']]
     if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
         raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')

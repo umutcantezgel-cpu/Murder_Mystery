@@ -272,7 +272,7 @@ hosni: „Verhältnis zur Gefangenen: Ich habe ihr etwas versprochen.“ Zweiund
 = Only what is true, please
 Welche drei Antworten sind ganz und gar wahr?
 = Which three answers are completely and utterly true?
-$ loesung: [0, 2, 5]
+$ loesung: [1, 3, 6]
 +optionen
 Beruf: heute keiner. Ich habe Urlaub.
 = Profession: none today. I'm on holiday.
