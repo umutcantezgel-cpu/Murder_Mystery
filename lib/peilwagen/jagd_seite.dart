@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../ohrenzeuge/band.dart' show Satz;
 import '../stil/fokus_rahmen.dart' show FokusRahmen;
@@ -71,6 +72,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
     super.initState();
     _t.addListener(_neues);
     Klang.instanz.musikWeichen(0, const Duration(milliseconds: 700));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _musik());
     _neues();
   }
 
@@ -135,6 +137,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
     }
     final angekommen = _unterwegs && !_t.unterwegs;
     _unterwegs = _t.unterwegs;
+    if (angekommen || _unterwegs) _musik();
     if (_j.vorbei && !_unterwegs && !_zeigtFilm) return _schluss();
     if (!_unterwegs && !_j.vorbei && _runde != _j.runde) {
       _runde = _j.runde;
@@ -150,6 +153,16 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
   void _waehle() => WidgetsBinding.instance.addPostFrameCallback((_) {
     if (mounted && (ModalRoute.of(context)?.isCurrent ?? true)) FokusRahmen.waehle(_t.binFuchs ? _karte : _rad);
   });
+
+  /// Wer peilt, braucht Stille: Musik gibt es, während die Wagen rollen und im Film danach. Der
+  /// Fuchs hört sie durchgehend. Ihm sagt sie, wie nah die Wagen sind; den Wagen nur, wie viel
+  /// Zeit noch bleibt, denn wo er ist, sollen sie selbst herausfinden.
+  void _musik() {
+    if (!mounted) return;
+    final j = _j, nah = [for (final w in j.wagen) j.schritte(w, j.fuchs)].reduce(math.min);
+    Musikregie.instanz.spieldruck(j.vorbei ? 0.35 : _t.binFuchs ? (1.25 - 0.25 * nah).clamp(0.0, 1.0) : 0.25 + 0.75 * (j.gesendet / j.teile).clamp(0.0, 1.0));
+    Klang.instanz.musikWeichen(_unterwegs || j.vorbei ? 1 : _t.binFuchs ? 0.45 : 0, Duration(milliseconds: _unterwegs ? 500 : 900));
+  }
 
   /// Im Kopfhörer: im Wagen, was der Rahmen hergibt; beim Fuchs er selbst, leise.
   void _hoere() {
@@ -300,6 +313,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
     Klang.instanz.dauertoene();
     Klang.instanz.spiele(_j.ausgang == Ausgang.erwischt ? 'glocke' : 'stempel');
     Haptics.heavy();
+    _musik();
     setState(() => _zeigtFilm = true);
     _film.duration = Duration(milliseconds: 1500 * math.max<int>(1, _j.spur.length - 1) + 600);
     MediaQuery.maybeDisableAnimationsOf(context) ?? false ? _film.value = 1 : _film.forward(from: 0);
