@@ -6,6 +6,7 @@ import '../detektei/filmplakat.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 
 /// Was auf einer Eintrittskarte steht.
 typedef Kartendruck = ({String film, String titel, String zeile, String leute, String dauer, String? womit});
@@ -81,9 +82,13 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: CustomPaint(
-                    painter: const Kartenpapier(rechts: true),
-                    child: ClipPath(clipper: const Kartenrand(rechts: true), child: _haupt(context)),
+                  // Solange Kassandra redet, malt der Browser die ganze Seite neu: Die Karten liegen darum als Bild da.
+                  child: AlsBild(
+                    rand: 6,
+                    child: CustomPaint(
+                      painter: const Kartenpapier(rechts: true),
+                      child: ClipPath(clipper: const Kartenrand(rechts: true), child: _haupt(context)),
+                    ),
                   ),
                 ),
                 AnimatedBuilder(

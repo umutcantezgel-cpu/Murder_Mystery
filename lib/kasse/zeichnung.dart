@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../ui/pfade.dart';
 import 'angebot.dart';
 
 const _gold = Color(0xFFFFCB5C), _goldHell = Color(0xFFFFE9B0), _messing = Color(0xFF9A6A2C), _lack = Color(0xFF6E1F38), _lackDunkel = Color(0xFF3D0F22), _nacht = Color(0xFF170A14);
@@ -146,7 +147,7 @@ class Figurmaler extends CustomPainter {
       ..addRRect(RRect.fromLTRBR(m + b * 0.12, saum - 2, m + b * 0.5, unten, const Radius.circular(2)));
     final hut = _hut(i, kopf, k);
     if (!dabei) {
-      final alles = Path.combine(PathOperation.union, Path.combine(PathOperation.union, Path.combine(PathOperation.union, koerper, beine), Path()..addOval(Rect.fromCircle(center: kopf, radius: k))), hut);
+      final alles = verschneide(PathOperation.union, verschneide(PathOperation.union, verschneide(PathOperation.union, koerper, beine), Path()..addOval(Rect.fromCircle(center: kopf, radius: k))), hut);
       c
         ..drawPath(alles, Paint()..color = Colors.white.withValues(alpha: 0.07))
         ..drawPath(alles, Paint()..color = Colors.white.withValues(alpha: 0.42)..style = PaintingStyle.stroke..strokeWidth = 1.2);
@@ -172,14 +173,14 @@ class Figurmaler extends CustomPainter {
       ..addOval(Rect.fromCenter(center: o - Offset(0, k * 0.55), width: k * 2 * breite, height: k * 0.42))
       ..addRRect(RRect.fromRectAndCorners(Rect.fromLTRB(o.dx - k * 0.8, o.dy - k * (0.55 + hoehe), o.dx + k * 0.8, o.dy - k * 0.5), topLeft: Radius.circular(k * rund), topRight: Radius.circular(k * rund)));
     // Haare lassen das Gesicht frei; je größer [tief], desto weiter reichen sie an den Seiten herunter.
-    Path haar(double tief) => Path.combine(
+    Path haar(double tief) => verschneide(
       PathOperation.difference,
-      Path.combine(PathOperation.difference, Path()..addOval(Rect.fromCircle(center: o - Offset(0, k * 0.1), radius: k * 1.16)), Path()..addRect(Rect.fromLTRB(o.dx - k * 2, o.dy + k * tief, o.dx + k * 2, o.dy + k * 2))),
+      verschneide(PathOperation.difference, Path()..addOval(Rect.fromCircle(center: o - Offset(0, k * 0.1), radius: k * 1.16)), Path()..addRect(Rect.fromLTRB(o.dx - k * 2, o.dy + k * tief, o.dx + k * 2, o.dy + k * 2))),
       Path()..addOval(Rect.fromCenter(center: o + Offset(0, k * 0.42), width: k * 1.7, height: k * 1.9)),
     );
     return switch (i) {
       0 => krempe(1.55, 0.95, 0.3), // Schlapphut
-      1 => Path.combine(PathOperation.union, haar(0.1), Path()..addOval(Rect.fromCircle(center: o - Offset(0, k * 1.25), radius: k * 0.5))), // Dutt
+      1 => verschneide(PathOperation.union, haar(0.1), Path()..addOval(Rect.fromCircle(center: o - Offset(0, k * 1.25), radius: k * 0.5))), // Dutt
       2 => krempe(1.25, 0.8, 0.8), // Melone
       3 => haar(0.95), // Locken
       4 => krempe(1.3, 1.6, 0.1), // Zylinder
@@ -208,7 +209,7 @@ class Uhrmaler extends CustomPainter {
       ..drawCircle(o, r, Paint()..color = abend ? const Color(0xFF2B2F5E) : (an ? const Color(0xFFF7EFDD) : const Color(0xFFD9CFBC)))
       ..drawCircle(o, r, Paint()..color = an ? _gold : _messing..style = PaintingStyle.stroke..strokeWidth = r * 0.11);
     if (abend) {
-      final mond = Path.combine(PathOperation.difference, Path()..addOval(Rect.fromCircle(center: o + Offset(-r * 0.05, 0), radius: r * 0.5)), Path()..addOval(Rect.fromCircle(center: o + Offset(r * 0.2, -r * 0.14), radius: r * 0.44)));
+      final mond = verschneide(PathOperation.difference, Path()..addOval(Rect.fromCircle(center: o + Offset(-r * 0.05, 0), radius: r * 0.5)), Path()..addOval(Rect.fromCircle(center: o + Offset(r * 0.2, -r * 0.14), radius: r * 0.44)));
       c.drawPath(mond, Paint()..color = _goldHell);
       for (final (x, y, g) in const [(0.42, -0.42, 0.075), (0.56, 0.08, 0.05), (0.26, 0.5, 0.06), (-0.62, -0.36, 0.045)]) {
         c.drawCircle(o + Offset(r * x, r * y), r * g, Paint()..color = Colors.white);
