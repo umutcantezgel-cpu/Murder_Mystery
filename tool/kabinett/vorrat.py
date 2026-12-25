@@ -94,6 +94,7 @@ FAECHER = {
     'doppellupe': (['Der Buchstabenvergleich', 'The letter match'], ['Zwei halbe Buchstaben unter einem Glas, bis sie einer sind.', 'Two half letters under one glass, until they are one.'], 'schreibmaschine', '5C4A38'),
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
+    'fragestreifen': (['Die richtige Frage', 'The right question'], ['Wer genau fragt, bekommt genau eine Antwort.', 'Ask exactly, and you get exactly one answer.'], 'zettel', '5C6E86'),
     'kuerzen': (['Weglassen', 'Leave it out'], ['Alles durchstreichen, was hier keiner hören soll.', 'Cross out everything nobody here is meant to hear.'], 'bleistift', '4F6B5A'),
     'drahtschatten': (['Drahtschatten', 'Wire shadows'], ['Ein Knäuel aus Draht vor der Lampe drehen, bis sein Schatten ein Bild wird.', 'Turn a tangle of wire in front of the lamp until its shadow makes a picture.'], 'draht', 'A8763A'),
     'magnettafel': (['Magnettafel', 'Magnetic board'], ['Spuren lesen, Zettel aufhängen und festhalten, wenn jemand gegen die Wand tanzt.', 'Read the traces, hang the notes, and hold on when somebody dances into the wall.'], 'aushang', '5C6E9A'),

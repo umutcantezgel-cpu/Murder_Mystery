@@ -26639,6 +26639,24 @@ abstract class L {
   /// **'Ein paar Wörter sind schon weg.'**
   String get handgriff_kuerzen_tipp_streich;
 
+  /// Man stellt aus drei Papierstreifen eine Frage zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an den Streifen, bis die Frage stimmt.'**
+  String get handgriff_fragestreifen_auftrag;
+
+  /// Erste Hilfe bei den Fragestreifen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.'**
+  String get handgriff_fragestreifen_hilfe;
+
+  /// Tipp bei den Fragestreifen, der Streifen leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Streifen steht noch das falsche Stück.'**
+  String get handgriff_fragestreifen_tipp;
+
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///
   /// In de, this message translates to:

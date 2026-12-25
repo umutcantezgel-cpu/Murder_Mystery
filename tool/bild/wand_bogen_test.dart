@@ -61,6 +61,9 @@ import 'package:mordakte/handgriffe/drahtschatten.dart';
 import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
 import 'package:mordakte/handgriffe/augen.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/fragestreifen.dart';
+import 'package:mordakte/handgriffe/fragestreifen.dart';
+import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/augen.dart';
 import 'package:mordakte/handgriffe/doppellupe.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
@@ -783,6 +786,40 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'fragestreifen') {
+        final zustand = t.state(find.byType(Fragestreifen)) as dynamic, spiel = zustand.spiel as FragestreifenSpiel, plan = zustand.plan as Frageplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        Future<void> stell(List<String> worte, String name) async {
+          for (final (i, w) in worte.indexed) {
+            while (spiel.wort(i).id != w) {
+              final f = plan.fenster(i);
+              await t.dragFrom((f.centerRight - const Offset(8, 0)) * u, Offset(-f.width * 0.8 * u, 0));
+              await _ruhe(t, 5);
+            }
+          }
+          final g = await t.startGesture((plan.fenster(1).center) * u);
+          await g.moveBy(Offset(-plan.fenster(1).width * 0.3 * u, 0));
+          await g.moveBy(Offset(-plan.fenster(1).width * 0.06 * u, 0));
+          await t.pump(const Duration(milliseconds: 50));
+          if (name == '01') await _bild(t, '${id}_0z');
+          await g.moveBy(Offset(plan.fenster(1).width * 0.36 * u, 0));
+          await g.up();
+          await _ruhe(t, 6);
+          await t.tapAt(plan.knopf * u);
+          await _ruhe(t, 5);
+          await _bild(t, '${id}_$name');
+        }
+
+        List<String> frage(List<int> richtig) => [for (final (i, x) in spiel.streifen.indexed) richtig.contains(i) ? x.worte[x.richtig].id : x.worte.lastWhere((w) => !w.richtig).id];
+        await stell(frage(const []), '01');
+        await stell(frage(const [2]), '02');
+        await stell(frage(const [0, 2]), '03');
+        await stell(frage(const [0, 1, 2]), '04');
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_30');
         return;
       }
       if (s['handgriff'] == 'augen') {

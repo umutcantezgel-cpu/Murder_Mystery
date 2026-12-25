@@ -16550,6 +16550,18 @@ class LDe extends L {
       'Ein paar Wörter sind schon weg.';
 
   @override
+  String get handgriff_fragestreifen_auftrag =>
+      'Zieh an den Streifen, bis die Frage stimmt.';
+
+  @override
+  String get handgriff_fragestreifen_hilfe =>
+      'Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.';
+
+  @override
+  String get handgriff_fragestreifen_tipp =>
+      'Auf diesem Streifen steht noch das falsche Stück.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override

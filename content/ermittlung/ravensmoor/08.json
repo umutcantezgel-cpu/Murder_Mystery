@@ -1784,11 +1784,9 @@
   },
   {
    "id": "r_frage",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Die richtige Frage",
-   "text": [
-    "Tilly antwortet genau auf das, was du fragst. Was fragst du?"
-   ],
+   "text": [],
    "hilfen": [
     "Dass er geschnitten hat, weißt du schon. Was weißt du noch nicht?",
     "Eine gute Frage hat nur eine einzige Antwort. Frag nach dem Papier."
@@ -1796,16 +1794,258 @@
    "geloest": [
     "Drei Wörter hätten gereicht, am Mittwoch, vor dem Dinner. Aber niemand wusste, dass man fragen muss."
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Ist Mr Crane ein guter Mensch?",
-    "Waren Sie am Mittwoch im Arbeitszimmer?",
-    "Welches Papier hat Mr Crane am Mittwoch geschnitten?",
-    "Haben Sie mir etwas zu sagen?",
-    "Finden Sie das eigentlich richtig?"
-   ]
+   "szene": {
+    "titel": "Die richtige Frage",
+    "auftrag": "Zieh an den Streifen, bis die Frage stimmt.",
+    "handgriff": "fragestreifen",
+    "wer": "zofe",
+    "anfang": "Tilly antwortet genau auf das, was du fragst, und auf kein Wort mehr. Frag ruhig alles.",
+    "streifen": [
+     {
+      "id": "wort",
+      "worte": [
+       {
+        "id": "papier",
+        "text": "Welches Papier",
+        "richtig": true
+       },
+       {
+        "id": "womit",
+        "text": "Womit"
+       },
+       {
+        "id": "oft",
+        "text": "Wie oft"
+       },
+       {
+        "id": "warum",
+        "text": "Warum"
+       }
+      ]
+     },
+     {
+      "id": "wer",
+      "worte": [
+       {
+        "id": "crane",
+        "text": "hat Mr Crane",
+        "richtig": true
+       },
+       {
+        "id": "katze",
+        "text": "hat die Katze"
+       },
+       {
+        "id": "lord",
+        "text": "hat Seine Lordschaft"
+       },
+       {
+        "id": "sie",
+        "text": "haben Sie"
+       }
+      ]
+     },
+     {
+      "id": "tat",
+      "worte": [
+       {
+        "id": "geschnitten",
+        "text": "am Mittwoch geschnitten?",
+        "richtig": true
+       },
+       {
+        "id": "gesehen",
+        "text": "am Mittwoch gesehen?"
+       },
+       {
+        "id": "gefressen",
+        "text": "am Mittwoch gefressen?"
+       }
+      ]
+     }
+    ],
+    "stimmt": "Zum ersten Mal seit gestern klirren die Schlüssel nicht.",
+    "sagt": [
+     {
+      "wenn": {
+       "wort": "papier",
+       "wer": "katze",
+       "tat": "gefressen"
+      },
+      "text": "Den Speiseplan. Nur die Ecke mit dem Fisch."
+     },
+     {
+      "wenn": {
+       "wort": "oft",
+       "wer": "katze",
+       "tat": "gefressen"
+      },
+      "text": "Viermal. Einmal bei Mrs Hobbs und dreimal heimlich."
+     },
+     {
+      "wenn": {
+       "wer": "katze",
+       "tat": "gefressen"
+      },
+      "text": "Dafür braucht sie keinen Grund. Und kein Besteck."
+     },
+     {
+      "wenn": {
+       "wer": "katze",
+       "tat": "gesehen"
+      },
+      "text": "Sie sieht alles. Aber sie sagt noch weniger als ich."
+     },
+     {
+      "wenn": {
+       "wer": "katze"
+      },
+      "text": "Die Katze hat keine Schere. Ich habe nachgesehen."
+     },
+     {
+      "wenn": {
+       "wort": "papier",
+       "wer": "lord",
+       "tat": "geschnitten"
+      },
+      "text": "Keins. Seine Lordschaft hat geschrieben. Geschnitten hat ein anderer."
+     },
+     {
+      "wenn": {
+       "wer": "lord",
+       "tat": "geschnitten"
+      },
+      "text": "Das hat er nie getan. Er hat nur geschrieben."
+     },
+     {
+      "wenn": {
+       "wort": "papier",
+       "wer": "lord",
+       "tat": "gesehen"
+      },
+      "text": "Nur das, auf dem er schrieb. Er hat sich nicht umgedreht."
+     },
+     {
+      "wenn": {
+       "wer": "lord",
+       "tat": "gesehen"
+      },
+      "text": "Seine Lordschaft sah meistens aus dem Fenster."
+     },
+     {
+      "wenn": {
+       "wer": "lord"
+      },
+      "text": "Eine Lordschaft frisst nicht. Eine Lordschaft speist."
+     },
+     {
+      "wenn": {
+       "wort": "papier",
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Drei. Die Zeitung, den Speiseplan und noch eins. Danach fragen Sie aber nicht."
+     },
+     {
+      "wenn": {
+       "wort": "womit",
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Mit den Augen. Es sind beide noch gut."
+     },
+     {
+      "wenn": {
+       "wort": "oft",
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Einmal. Das hat gereicht."
+     },
+     {
+      "wenn": {
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Die Tür stand offen."
+     },
+     {
+      "wenn": {
+       "wort": "warum",
+       "wer": "sie",
+       "tat": "geschnitten"
+      },
+      "text": "Weil sie sonst nicht in die Vase passen."
+     },
+     {
+      "wenn": {
+       "wer": "sie",
+       "tat": "geschnitten"
+      },
+      "text": "Ich habe nur Blumen geschnitten. Und die wissen das schon."
+     },
+     {
+      "wenn": {
+       "wer": "sie"
+      },
+      "text": "Ein Brot mit Käse. Bei Menschen sagt man gegessen."
+     },
+     {
+      "wenn": {
+       "wort": "papier",
+       "wer": "crane",
+       "tat": "gesehen"
+      },
+      "text": "Alle. Mr Crane sieht jedes Papier. Dafür ist er da."
+     },
+     {
+      "wenn": {
+       "wort": "womit",
+       "wer": "crane",
+       "tat": "gesehen"
+      },
+      "text": "Mit der Brille. Und manchmal über sie hinweg."
+     },
+     {
+      "wenn": {
+       "wort": "oft",
+       "wer": "crane",
+       "tat": "gesehen"
+      },
+      "text": "Mich? Mich sieht er nie."
+     },
+     {
+      "wenn": {
+       "wer": "crane",
+       "tat": "gefressen"
+      },
+      "text": "Mr Crane frisst nicht. Er isst Pudding, mit Messer und Gabel."
+     },
+     {
+      "wenn": {
+       "wort": "womit",
+       "wer": "crane",
+       "tat": "geschnitten"
+      },
+      "text": "Mit seiner Schere. Das wissen Sie doch längst."
+     },
+     {
+      "wenn": {
+       "wort": "oft",
+       "wer": "crane",
+       "tat": "geschnitten"
+      },
+      "text": "Zweimal. Aber was, das haben Sie nicht gefragt."
+     },
+     {
+      "wenn": {
+       "wer": "crane"
+      },
+      "text": "Das müssen Sie ihn fragen. Ich weiß nur, was ich gesehen habe."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_rechnungen",

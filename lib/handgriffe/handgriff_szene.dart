@@ -27,6 +27,7 @@ import 'einschenken.dart';
 import 'faeden.dart';
 import 'faust.dart';
 import 'fernrohr.dart';
+import 'fragestreifen.dart';
 import 'funk.dart';
 import 'gebote.dart';
 import 'geraeusche.dart';
@@ -195,6 +196,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.augen => Augen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeitraffer => Zeitraffer(szene: szene, onFertig: onFertig, onZurueck: zurueck),

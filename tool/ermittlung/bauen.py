@@ -573,6 +573,19 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('streifen', 'sagt', 'anfang', 'stimmt') and szene['handgriff'] == 'fragestreifen':
+            if t.typ == 'streifen':
+                # `+streifen wort`, von oben nach unten, darunter je `++wort papier richtig=ja` ein Stück der Frage
+                x = {'id': t.id, 'worte': [{'id': w.id, 'text': zusammen(d, w.worte_text(''))} | ({'richtig': True} if w.werte.get('richtig') == 'ja' else {}) for w in t.kinder]}
+                if not 2 <= len(x['worte']) <= 6 or sum('richtig' in w for w in x['worte']) != 1:
+                    raise Fehler(f'Zeile {t.nr}: `+streifen` braucht zwei bis sechs `++wort`, genau eins davon mit richtig=ja')
+                szene.setdefault('streifen', []).append(x)
+            elif t.typ == 'sagt':
+                # `+sagt wort=papier wer=katze`, darunter, was darauf geantwortet wird. Was fehlt, ist egal. Die erste, die passt, gilt
+                szene.setdefault('sagt', []).append({'wenn': dict(t.werte), 'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('ding', 'anfang') and szene['handgriff'] == 'augen':
             # `+ding oeffner wann=damals`: Das fehlt jetzt. `wann=jetzt`: Das ist neu. Ohne `wann`: Es war immer da. Darunter, was gesagt wird
             if t.typ == 'anfang':
@@ -1034,6 +1047,22 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {b.nr}: den Finger gibt es nur am Bild')
         if ohne := da - {p['wer'] for p in szene.get('proteste', [])}:
             raise Fehler(f'Zeile {b.nr}: `+protest` fehlt für {", ".join(sorted(ohne))}')
+    if szene['handgriff'] == 'fragestreifen':
+        streifen, antworten, gebraucht = szene.get('streifen', []), szene.get('sagt', []), set()
+        for a in antworten:
+            for k, v in a['wenn'].items():
+                if v not in [w['id'] for s in streifen if s['id'] == k for w in s['worte']]:
+                    raise Fehler(f'Zeile {b.nr}: `+sagt` nennt {k}={v}, das steht auf keinem Streifen')
+        for frage in itertools.product(*([(s['id'], w) for w in s['worte']] for s in streifen)):
+            if all('richtig' in w for _, w in frage):
+                continue
+            steht = {k: w['id'] for k, w in frage}
+            passt = next((i for i, a in enumerate(antworten) if all(steht[k] == v for k, v in a['wenn'].items())), None)
+            if passt is None:
+                raise Fehler(f'Zeile {b.nr}: auf „{" ".join(w["text"] for _, w in frage)}“ antwortet niemand')
+            gebraucht.add(passt)
+        if len(streifen) != 3 or len(gebraucht) != len(antworten):
+            raise Fehler(f'Zeile {b.nr}: es braucht drei Streifen, und diese Antworten kommen nie vor: {[a["text"] for i, a in enumerate(antworten) if i not in gebraucht]}')
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')
@@ -1091,6 +1120,8 @@ def raetsel(d, b, id_):
         if not all(1 <= n <= len(r['optionen']) for n in r['loesung']):
             raise Fehler(f'Zeile {b.nr}: `$ loesung:` zählt die Antworten ab 1, es gibt {len(r["optionen"])}')
         r['loesung'] = [n - 1 for n in r['loesung']]
+    if art == 'schloss' and not (r['loesung'] and set(r['loesung']) <= set(r.get('zeichen', '0123456789'))):
+        raise Fehler(f'Zeile {b.nr}: „{r["loesung"]}“ lässt sich an diesem Schloss nicht einstellen')
     if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
         raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')
     return r
