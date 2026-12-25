@@ -172,6 +172,7 @@
    "papagei_wiebke": ["jane", 2.5, "papagei"], "papagei_adomako": ["vera", 4, "papagei"], "papagei_ohlsen": ["eve", 3.5, "papagei"], "papagei_arne": ["michael", 5, "papagei"], "papagei_hein": ["charles", 7, "papagei"],
    "enzo@stuhl_a16": ["george", -1.5, "alt", "leise"], "enzo@wahl16": ["george", -1.5, "alt", "leise"], "arne@knoten16": ["michael", -1.5, "leise"], "tjark@niedrig16": ["paul", 3.5, "leise"]
   },
+  "buero": {"theo": ["michael", -2, "alt"], "goran": ["george", -1]},
   "gericht": {"bank_m": ["michael", 2], "bank_w": ["fantine", 0.5]},
   "gericht_abendfrieden": {"richter": ["charles", -3], "anklage": ["george", -2]},
   "gericht_blue_palm": {"bank_m": ["michael", 2], "bank_w": ["anna", 1], "richter": ["vera", -1], "anklage": ["george", -2]},

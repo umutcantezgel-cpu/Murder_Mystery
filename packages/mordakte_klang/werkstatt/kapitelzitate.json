@@ -10,6 +10,7 @@
   {"de": "Einen hab ich noch", "wer": "walter"},
   {"de": "Vierzig Jahre Dienst", "wer": "walter"}
  ],
+ "buero_besuch": [{"de": "Das waren Sie.", "wer": "milo"}, {"de": "Weil er sowieso weg muss", "wer": "kubin"}, {"de": "Schmeckt anders", "wer": "cosima"}, {"de": "Hier steht: Ja.", "wer": "marlies"}],
  "gericht_abendfrieden": [{"de": "Das gehört wohl zum Rest", "wer": "anklage"}, {"de": "Das Wichtigste", "wer": "bank_m"}, {"de": "Den Rest haben wir abgerundet", "wer": "bank_m"}, {"de": "Und? Kommt noch was?", "wer": "swantje"}],
  "gericht_blue_palm": [{"de": "Eins", "wer": "richter"}, {"de": "Zwei", "im": "Hammer", "wer": "richter"}, {"de": "Zwei. Drei.", "wer": "richter"}, {"de": "Drei.", "wer": "richter"}, {"de": "Drei!", "wer": "kind_band"}, {"de": "Du hast ja wirklich gewartet", "wer": "ruth_band"}, {"de": "Zehntausendeinundvierzig", "wer": "dottie"}, {"de": "Ich weiß es", "wer": null}, {"de": "Gefragt habe ich nicht", "wer": null}, {"de": "und weiter", "wer": null}, {"de": "Das meiste", "wer": "bank_m"}, {"de": "Zwei Gründe haben uns gereicht", "wer": "bank_m"}, {"de": "Dach dicht", "wer": null}, {"de": "Kuh vom Highway", "wer": null}],
  "gericht_gewoelbe": [{"de": "Das, was oben lag", "wer": "bank_m"}],
