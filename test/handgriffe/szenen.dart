@@ -734,6 +734,43 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const dunkelgangSzene = <String, Object?>{
+  'handgriff': 'dunkelgang',
+  'id': 'dunkelgang',
+  'titel': 'Zehn Schritte',
+  'auftrag': 'Geh den Weg nach.',
+  'stationen': [
+    {'id': 'aufbruch', 'text': 'Geh hin.'},
+    {'id': 'klappe', 'text': 'Es wird dunkel.'},
+    {'id': 'stoss', 'text': 'Entschuldigung.'},
+    {'id': 'licht', 'text': 'Kerzen.'},
+    {'id': 'gurt', 'text': 'Halt!'},
+    {'id': 'greifen', 'text': 'Das Nächstbeste.'},
+    {'id': 'schluessel', 'text': 'Weg hier.'},
+    {'id': 'brot', 'text': 'Eine Hand.'},
+  ],
+  'acht': 'Schritt acht.',
+  'satz': 'Nicht anfassen.',
+  'fort': 'Nur Luft.',
+};
+
+const comicSzene = <String, Object?>{
+  'handgriff': 'comic',
+  'id': 'comic',
+  'titel': 'Der Weg des Blattes',
+  'auftrag': 'Kleb ein, was als Nächstes kam.',
+  'ort': 'schnee',
+  'quietscht': 'Quietsch.',
+  'bilder': [
+    {'id': 'brief', 'was': 'brief', 'text': 'Es kommt Post', 'gut': 'Schwarze Tinte.'},
+    {'id': 'tuch', 'was': 'taschentuch', 'text': 'Jemand putzt', 'gut': 'Sauber.', 'frueh': 'Erst die Post.'},
+    {'id': 'zehen', 'was': 'zehen', 'text': 'Jemand schleicht', 'gut': 'Leise.', 'frueh': 'Erst der Staub.'},
+    {'id': 'tuer', 'was': 'tuer', 'text': 'Eine Tür geht zu', 'gut': 'Noch leiser.', 'frueh': 'Die Tür steht noch offen.'},
+    {'id': 'wiegen', 'was': 'wiegen', 'text': 'Jemand wiegt etwas', 'gut': 'Zu leicht.'},
+    {'id': 'karl', 'was': 'seilbahn', 'text': 'Jemand hält eine Tür auf', 'gut': 'Danke.', 'frueh': 'Erst die andere Tür.'},
+  ],
+};
+
 const knuellSzene = <String, Object?>{
   'handgriff': 'knuell',
   'id': 'knuell',

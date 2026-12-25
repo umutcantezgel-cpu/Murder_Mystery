@@ -954,6 +954,30 @@
    "was": "filmkamera",
    "farbe": "4A5A7E"
   },
+  "dunkelgang": {
+   "name": [
+    "Im Dunkeln",
+    "In the dark"
+   ],
+   "text": [
+    "Links, rechts, und dann geht das Licht aus.",
+    "Left, right, and then the lights go out."
+   ],
+   "was": "handabdruck",
+   "farbe": "2F3450"
+  },
+  "comic": {
+   "name": [
+    "Comicseite",
+    "Comic strip"
+   ],
+   "text": [
+    "Kleb die Bilder ein und spiel jedes einmal nach.",
+    "Glue in the pictures and act out each one."
+   ],
+   "was": "schere",
+   "farbe": "D66A30"
+  },
   "knuell": {
    "name": [
     "Zerknülltes",

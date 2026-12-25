@@ -11072,6 +11072,86 @@ class LEn extends L {
       'When the other side leans back, pull harder. When it goes slack, ease off.';
 
   @override
+  String get handgriff_dunkelgang_gehen =>
+      'Left, right. Always tap the foot whose turn it is.';
+
+  @override
+  String get handgriff_dunkelgang_klappe => 'Push the flap up.';
+
+  @override
+  String get handgriff_dunkelgang_still => 'Stand quite still.';
+
+  @override
+  String get handgriff_dunkelgang_fangen =>
+      'Catch yourself with your right foot.';
+
+  @override
+  String get handgriff_dunkelgang_drehen => 'Turn until you can see something.';
+
+  @override
+  String get handgriff_dunkelgang_weiter => 'Walk towards the light.';
+
+  @override
+  String get handgriff_dunkelgang_los => 'Pull yourself free.';
+
+  @override
+  String get handgriff_dunkelgang_greifen =>
+      'Reach for something to hold on to.';
+
+  @override
+  String get handgriff_dunkelgang_bund => 'Pull the keys off the hook.';
+
+  @override
+  String get handgriff_dunkelgang_lauf => 'Run.';
+
+  @override
+  String get handgriff_dunkelgang_brot => 'Hide the keys.';
+
+  @override
+  String get handgriff_dunkelgang_hand => 'Hold on to the hand.';
+
+  @override
+  String get handgriff_dunkelgang_tipp =>
+      'You can’t do anything wrong here. Just go along with it.';
+
+  @override
+  String get handgriff_comic_hilfe =>
+      'Have a look at the loose pictures. Which one comes first?';
+
+  @override
+  String get handgriff_comic_kleben => 'Glue it in';
+
+  @override
+  String get handgriff_comic_frueh =>
+      'Not yet. Something else happened before that.';
+
+  @override
+  String get handgriff_comic_fuehren => 'Follow the dot with your hand.';
+
+  @override
+  String get handgriff_comic_leise => 'Pull very slowly, or it will squeak.';
+
+  @override
+  String get handgriff_comic_tippen =>
+      'Keep tapping until the picture is finished.';
+
+  @override
+  String get handgriff_comic_reiben => 'Rub back and forth.';
+
+  @override
+  String get handgriff_comic_halten => 'Press the picture and hold on.';
+
+  @override
+  String get handgriff_comic_quietscht => 'It squeaks. Even more slowly.';
+
+  @override
+  String get handgriff_comic_tipp_wahl => 'This picture comes next.';
+
+  @override
+  String get handgriff_comic_tipp_spiel =>
+      'Sit back. This picture plays itself.';
+
+  @override
   String get handgriff_knuell_hilfe =>
       'Take one of the paper balls and pull it open slowly.';
 

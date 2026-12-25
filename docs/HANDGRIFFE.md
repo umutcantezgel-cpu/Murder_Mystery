@@ -890,6 +890,64 @@ Bilder: `bild/blitz.dart`.
 
 Der erste Tipp zeigt ab da einen Ring, der sich schließt, wenn die Tür aufgeht. Der zweite drückt bei der nächsten Tür selbst ab.
 
+## `comic`: eine Geschichte Bild für Bild
+
+Eine leere Comicseite und ein Stapel loser Bilder, alle nur mit Bleistift. Antippen zeigt ein Bild groß mit seinem Satz, noch einmal
+antippen oder auf die Seite ziehen klebt es ein. War es das nächste, spielt man es gleich nach: Man fährt mit dem Finger die Zeilen
+entlang, zieht den Brief aus dem Umschlag, schneidet, tippt, reibt oder hält eine Tür auf. Dabei bekommt das Bild Farbe. War es das
+falsche, sagt jemand, was davor noch fehlt. Regeln: `comic_spiel.dart`, Seite und Bilder: `bild/comic.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `ort` | worauf die Seite liegt: `schnee` (Biertisch im Winter) oder `nacht` (Schreibtisch unter einer Lampe) |
+| `bilder` | in der richtigen Reihenfolge, vier bis acht: `id`, `was`: das Motiv, `text`: der Satz zum Bild, `gut`: was dasteht, wenn es fertig ist, `frueh`: was dasteht, wenn es noch nicht dran war (beim ersten nicht nötig) |
+| `anfang`, `quietscht` | was zuerst dasteht, und was, wenn man die Tür zu schnell zieht |
+
+Motive, und was man darin tut:
+
+| Motiv | Zu sehen | Griff |
+| --- | --- | --- |
+| `schaukasten` | eine Hand im Handschuh vor einem Schaukasten im Sommer | drei Zeilen entlangfahren |
+| `brief` | ein Umschlag, darin ein Blatt mit schwarzer Tinte | aufziehen |
+| `einstecken` | ein ganzer Zettel mit einem Komma in der Mitte | in den Umschlag schieben |
+| `schere` | eine lange alte Schere, und niemand, der sie hält | quer durchschneiden |
+| `einwurf` | ein schwarzer Umschlag, eine Lampe, ein Briefkasten | erst gegen das Licht halten, dann einwerfen |
+| `wiegen` | eine flache Hand mit einem Umschlag | halten |
+| `komma` | ein halber Zettel | drei Zeilen lesen, bis nichts mehr kommt |
+| `taschentuch` | ein staubiger Mantel von hinten | reiben |
+| `zehen` | feine Schuhe zwischen Mikrofonen | sechsmal tippen |
+| `kuchen` | eine Schreibmaschine und ein Stück Torte | zehnmal tippen |
+| `tuer` | eine Tür und vier Finger im Handschuh | langsam zuziehen, sonst quietscht sie |
+| `liste` | eine Schreibmaschine und ein Zettel mit sieben Punkten | dreimal den Wagen zurückschieben |
+| `seilbahn` | eine Kabine im Schnee, Karl kommt | die Tür aufhalten |
+
+Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, `Antippen`, `Reiben`, `Halten`), eine Funktion in
+`Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
+Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
+
+## `dunkelgang`: jemandes Weg nachgehen
+
+Aus den Augen von jemand anderem geht man zehn Schritte durch einen Keller, links, rechts, immer auf den Fuß tippen, der dran ist.
+Bei sechs schiebt man eine Klappe auf, und das Licht geht aus. Danach kommt eins nach dem anderen: Jemand rennt in einen hinein, man
+dreht sich, bis man Kerzen sieht, geht darauf zu, wird am Gurt festgehalten, reißt sich mit drei Rucken los und greift nach einem
+Halt. Wonach man auch greift, es ist nicht da, bis auf den Leuchter. Dann zieht man einen Schlüsselbund vom Haken, läuft, steckt ihn
+in ein Brot und hält eine Hand, bis es wieder hell ist. Falsch machen lässt sich nichts, und genau darum geht es. Regeln:
+`dunkelgang_spiel.dart`, Bilder: `bild/dunkelgang.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `wer`, `packt`, `haelt` | Personen des Kapitels: durch wessen Augen man sieht, wer den Gurt festhält, wessen Hand am Ende da liegt |
+| `gaeste` | bis zu sechs Personen, die am Anfang links und rechts stehen, von vorn nach hinten |
+| `stationen` | je eine mit `id` und `text`: `aufbruch`, `klappe`, `stoss`, `licht`, `gurt`, `greifen`, `schluessel`, `brot` |
+| `anfang`, `acht` | was zuerst dasteht, und was beim achten Schritt |
+| `satz` | ein Satz, der beim Losreißen immer größer im Raum steht |
+| `fort` | was dasteht, wenn die Hand zum ersten Mal ins Leere greift |
+
+Ein Tipp führt das Stück, in dem man gerade ist, von allein zu Ende. Wer nur lange zögert, wird beim Stolpern und beim Greifen
+ebenfalls weitergetragen.
+
 ## `knuell`: zerknüllte Briefe
 
 Drei bis sechs Papierknäuel, darin die Anläufe zu einem Brief. Antippen holt eins in die Mitte. Dann zieht man es von der Mitte nach

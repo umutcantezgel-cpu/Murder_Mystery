@@ -1559,11 +1559,9 @@
   },
   {
    "id": "r_weg",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der Weg des Blattes",
-   "text": [
-    "Hannes schiebt die Schüsseln zur Seite. Du legst sieben Zettel auf den Tisch. Bring sie in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Es fängt im Juli an, mit jemandem, der sehr gründlich liest.",
     "Der Zettel muss erst fort sein, bevor ihn jemand schneiden kann.",
@@ -1575,15 +1573,64 @@
    "gibt": [
     "af_weg_blatt"
    ],
-   "teile": [
-    "Eine Dame mit Handschuhen liest den Schaukasten",
-    "Swantje bekommt Post von einer Hörerin",
-    "Swantje schickt Halms Zettel ab, noch ganz",
-    "Eine Schere nimmt die untere Hälfte weg",
-    "Hilde wirft einen schwarzen Umschlag ein",
-    "Walter wiegt ihn in der Hand und liefert ihn aus",
-    "Jutta liest bis zum Komma"
-   ]
+   "szene": {
+    "titel": "Der Weg des Blattes",
+    "auftrag": "Auf jedem Zettel ist ein Bild. Kleb ein, was als Nächstes kam.",
+    "handgriff": "comic",
+    "ort": "schnee",
+    "anfang": "Hannes schiebt die Schüsseln zur Seite. Du legst sieben Zettel auf den Tisch. Bring sie in die richtige Reihenfolge.",
+    "bilder": [
+     {
+      "id": "dame",
+      "was": "schaukasten",
+      "text": "Eine Dame mit Handschuhen liest den Schaukasten",
+      "gut": "Dreißig Grad im Schatten, und sie trägt Handschuhe. Gewundert hat sich nur Rüdiger, und der hat es für sich behalten."
+     },
+     {
+      "id": "post",
+      "was": "brief",
+      "text": "Swantje bekommt Post von einer Hörerin",
+      "gut": "Schwarze Tinte, sehr gerade. Endlich will jemand jede Zeile zu Ende lesen. Das hätte einen stutzig machen können.",
+      "frueh": "Woher kennt die Hörerin den Schaukasten? Sie muss vorher davorgestanden haben."
+     },
+     {
+      "id": "ganz",
+      "was": "einstecken",
+      "text": "Swantje schickt Halms Zettel ab, noch ganz",
+      "gut": "Da ist er noch ganz. In der Mitte ein Komma, und dahinter geht es weiter.",
+      "frueh": "Einfach so verschickt Swantje nichts. Erst muss jemand sehr freundlich darum bitten."
+     },
+     {
+      "id": "schere",
+      "was": "schere",
+      "text": "Eine Schere nimmt die untere Hälfte weg",
+      "gut": "In der Mitte macht der Schnitt einen winzigen Hopser. Die Klinge hat dort eine Scharte.",
+      "frueh": "Der Zettel liegt noch bei Swantje. Dort schneidet niemand etwas ab."
+     },
+     {
+      "id": "hilde",
+      "was": "einwurf",
+      "text": "Hilde wirft einen schwarzen Umschlag ein",
+      "gut": "Sie hat ihn vorher gegen die Lampe gehalten. Ein Gesicht war darin. Hilde tippte auf Liebe.",
+      "frueh": "In den Umschlag passt nur ein halber Zettel. Und den gibt es noch nicht."
+     },
+     {
+      "id": "walter",
+      "was": "wiegen",
+      "text": "Walter wiegt ihn in der Hand und liefert ihn aus",
+      "gut": "Viel zu leicht für einen ganzen Brief. Nur hat niemand Walter gefragt, wie schwer er war.",
+      "frueh": "Walter trägt nur aus, was jemand eingeworfen hat. Darauf legt er Wert."
+     },
+     {
+      "id": "jutta",
+      "was": "komma",
+      "text": "Jutta liest bis zum Komma",
+      "gut": "„Nein“, steht da. Dann kommt ein Komma, und dann kommt nur noch Tisch.",
+      "frueh": "Jutta hat noch gar keine Post. Der Umschlag muss erst zu ihr."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [
