@@ -123,7 +123,7 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
 - **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus**, das **Rätselkabinett**, **Der bunte Abend** und die Partyspiele **Das falsche Alibi** und
+  **Puppenhaus**, das **Rätselkabinett**, **Das Haus Unruh**, **Der bunte Abend** und die Partyspiele **Das falsche Alibi** und
   **Der Augenzeuge** (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
@@ -242,9 +242,29 @@ und alle lösen daraus eine eigene Aufgabe. **Um die Wette** geht es zu zweit bi
 bekommen im selben Moment dieselbe Aufgabe. Hat jemand die Lösung, läuft für die anderen die Zeit, und wer fertig ist,
 schickt ihnen eine Gans übers Bild, macht das Licht aus oder verschüttet Kaffee. Wer das nicht mag, stellt Streiche ab.
 
+**Das Haus Unruh:** Anselm Unruh baut verschlossene Schränke, seine Schwester Wilhelmine schreibt nebenan das Handbuch
+dazu, und miteinander reden sie seit vierzig Jahren nicht. Also müsst ihr es tun. Eine Person steht vor dem Schrank und
+beschreibt, was sie sieht: Klingelzüge, Tasten, einen Papagei, eine Maus im Labyrinth. Die andere sucht im Handbuch die
+Regel dazu. Keine sieht den Bildschirm der anderen, und oben läuft die Uhr. Ein Fehler macht sie schneller, zu viele
+verklemmen den Schrank. So geht es los:
+
+- **Zusammen, jeder am eigenen Gerät:** zwei bis acht Leute über einen Rundencode, im selben Zimmer oder am Telefon.
+  Haben mehrere das Handbuch, hat jeder andere Seiten. Nur so gibt es die zwei Hebel und die Rohrpost. Zu viert dürft ihr,
+  ab fünf müsst ihr in **zwei Mannschaften** antreten: Beide stehen vor dem gleichen Schrank, und jedes Fach, das die eine
+  öffnet, macht der anderen Ärger. Wer aussucht, tippt zwei Köpfe an, um sie zu tauschen.
+- **Handbuch auf einem zweiten Gerät:** ohne Verbindung und ohne Internet. Auf dem zweiten Gerät **Handbuch
+  aufschlagen** und die Auflage eintippen, die der Schrank zeigt, oder den Code abfotografieren. Mit **Handbuch
+  ausdrucken** gibt es dasselbe Handbuch als Heft auf Papier.
+- **Allein:** Du läufst zwischen Schrank und Handbuch hin und her und merkst dir, was du gesehen hast. Dafür gibt es
+  mehr Zeit.
+
+In jedem der 24 Schränke liegt ein zerrissener Brief. Wer am Schrank stand, liest Anselms Hälfte, wer das Handbuch hatte,
+Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank des Tages**, der für alle derselbe ist.
+
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge** oder **Um die Wette**. Dazwischen kommen kurze:
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge** oder **Um die Wette** und ein Schrank aus dem **Haus Unruh**.
+Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.

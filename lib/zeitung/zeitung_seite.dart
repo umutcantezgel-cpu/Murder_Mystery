@@ -20,6 +20,7 @@ import '../stil/stil.dart';
 import '../tagesfall/tagesfall.dart';
 import '../ui/als_bild.dart';
 import '../ui/nachgereicht.dart';
+import '../unruh/haus.dart' show Bauplan;
 import 'ausgabe.dart';
 import 'bote.dart';
 import 'faelschung.dart';

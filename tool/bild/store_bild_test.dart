@@ -40,6 +40,11 @@ import 'package:mordakte/puppenhaus/nacht.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
 import 'package:mordakte/tagesfall/tagesfall.dart';
+import 'package:mordakte/unruh/hausspiel.dart';
+import 'package:mordakte/unruh/tisch.dart';
+import 'package:mordakte/unruh/uhr.dart';
+import 'package:mordakte/unruh/vorrat.dart';
+import 'package:mordakte/unruh/werk.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/altstadt/hilfe.dart';
@@ -220,7 +225,6 @@ void main() {
       (seite.context as Element).markNeedsBuild();
       await w.warte(12);
     });
-    // Jemand preist ein Gesicht an wie ein Haus, die anderen bauen es nach.
     // Der Vorhang ist noch zu, Philomena sagt die zweite Nummer an.
     motiv('bunterabend', (w) async {
       final vorrat = vorratVonPlatte(sprache);
@@ -246,7 +250,7 @@ void main() {
       for (var i = 0; i < 200 && seite.tisch.sitze.length < 4; i++) {
         await w.warte(1);
       }
-      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung]);
+      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, sprache]);
       for (var i = 0; i < 200 && seite.tisch.nr < 1; i++) {
         await w.warte(1);
         for (final g in gaeste) {
@@ -257,6 +261,25 @@ void main() {
       // Bis nichts mehr unterwegs ist.
       await w.warte(16);
     });
+    // Mitten am Schrank: Der Papagei sagt etwas, das sich leicht verhören lässt. Das Handbuch hat Mira.
+    motiv('unruh', (w) async {
+      final vorrat = (await w.t.runAsync(() => Unruhvorrat.laden(sprache)))!, uhr = Schrankuhr();
+      final h = Haustisch()..wende((von: 'ich', was: ['sitz', ['ich', 'Ben'], ['b', 'Mira']]));
+      h.wende((von: 'ich', was: ['plan', h.schritt, 'h24', 11, sprache, Haustisch.fassung, 'ich']));
+      for (final id in const ['ich', 'b']) {
+        h.wende((von: id, was: ['bereit', h.schritt]));
+      }
+      final papagei = h.schrank!.faecher.indexWhere((f) => f.werk == Werk.papagei);
+      while (h.schrank!.naechster(200)!.$1 < papagei) {
+        final (fach, seite, was) = h.schrank!.naechster(200)!;
+        final von = seite == Seite.schrank ? 'ich' : 'b';
+        h.wende((von: von, was: ['tu', h.schritt, h.taten(von), fach, seite.index, 200, was]));
+      }
+      uhr.rest.value = 222;
+      await w.zeige(AkteThema(akte: 'unruh', child: Hausspiel(tisch: h, vorrat: vorrat, uhr: uhr, ich: 'ich', namen: const {'ich': 'Ben', 'b': 'Mira'}, onZu: () {}, onTu: (_, _, _) {})));
+      await w.warte(16);
+    });
+    // Jemand preist ein Gesicht an wie ein Haus, die anderen bauen es nach.
     motiv('augenzeuge', (w) async {
       final vorrat = (await w.t.runAsync(() => Zeugenvorrat.laden(sprache)))!, haus = vorrat.vorgaben.indexWhere((v) => v.contains(RegExp('Haus|house')));
       w.meta.augenzeuge.merkeGehabt([for (var i = 0; i < vorrat.vorgaben.length; i++) if (i != haus) i]);

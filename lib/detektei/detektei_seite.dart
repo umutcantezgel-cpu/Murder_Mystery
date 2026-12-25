@@ -52,7 +52,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'bunterabend', 'alibi', 'augenzeuge', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'unruh', 'bunterabend', 'alibi', 'augenzeuge', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -322,6 +322,22 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// „Das Haus Unruh“: der nächste Schrank für zwei Leute in zwei Zimmern, daneben das Handbuch für das zweite Gerät.
+  Filmtitel _unruh(L l, MetaStore meta) {
+    final offen = meta.unruh.geschafft;
+    return Filmtitel(
+      id: 'unruh',
+      titel: l.unruh_titel,
+      zeile: l.unruh_plakat_zeile,
+      marke: l.unruh_marke,
+      spielen: () => context.go(Routes.unruh),
+      spielenText: l.unruh_hin,
+      ansehen: () => context.go(Routes.unruhBuch),
+      ansehenText: l.unruh_handbuch,
+      vermerk: offen == 0 ? null : l.unruh_plakat_stand(offen),
+    );
+  }
+
   /// „Der bunte Abend“: alle Partyspiele in einem Programm, darum gleich dorthin, wo man sich trifft.
   Filmtitel _bunterabend(L l, MetaStore meta) {
     final abende = meta.bunterabend.abende;
@@ -380,6 +396,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     _ohrenzeuge(l, meta),
     _puppenhaus(l, meta),
     _kabinett(l, meta),
+    _unruh(l, meta),
     _bunterabend(l, meta),
     _alibi(l, meta),
     _augenzeuge(l, meta),

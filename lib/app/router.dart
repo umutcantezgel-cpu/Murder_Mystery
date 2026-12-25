@@ -14,6 +14,9 @@ import '../auf_sendung/runde_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
 import '../bunterabend/seite.dart';
+import '../unruh/handbuchseite.dart';
+import '../unruh/runde.dart';
+import '../unruh/unruh_seite.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
@@ -136,6 +139,10 @@ abstract final class Routes {
   static const kabinett = '/kabinett';
   static const bunterabend = '/bunterabend';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
+  static const unruh = '/unruh';
+  static const unruhBuch = '/unruh/handbuch';
+  static const unruhRunde = '/unruh/runde';
+  static const unruhTreffen = '/gemeinsam?ziel=${RundenKapitel.unruh}';
   static const wettrunde = '/kabinett/runde';
   static const wettrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.kabinett}';
   static const alibi = '/alibi';
@@ -343,6 +350,12 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
+    GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
+    GoRoute(
+      path: Routes.unruhBuch,
+      pageBuilder: (c, s) => _fade(c, s, HandbuchSeite(key: ValueKey(s.uri), auflage: switch (int.tryParse(s.uri.queryParameters['auflage'] ?? '')) { final n? when n > 0 && n <= HandbuchSeite.hoechste => n, _ => null }, papagei: s.uri.queryParameters['papagei'])),
+    ),
+    GoRoute(path: Routes.unruhRunde, pageBuilder: (c, s) => _fade(c, s, const UnruhrundeSeite())),
     GoRoute(path: Routes.wettrunde, pageBuilder: (c, s) => _fade(c, s, const WettrundeSeite())),
     GoRoute(path: Routes.alibirunde, pageBuilder: (c, s) => _fade(c, s, const AlibirundeSeite())),
     GoRoute(

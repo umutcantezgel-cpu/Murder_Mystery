@@ -15,7 +15,6 @@ import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
-import '../ermittlung/gemeinsam/zugfolge.dart';
 import '../kabinett/gemeinsam/seite.dart' show WettrundeTisch;
 import '../kabinett/siegerehrung.dart';
 import '../klang/klang.dart';
@@ -24,6 +23,7 @@ import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
 import 'buehne.dart';
 import 'nummer.dart';
@@ -73,25 +73,6 @@ class BunterabendTisch extends StatefulWidget {
   State<BunterabendTisch> createState() => BunterabendTischState();
 }
 
-/// Reicht die Züge einer großen Nummer an deren eigene Seite weiter und verpackt, was von dort kommt.
-class _Nummernfolge extends ChangeNotifier implements Tischfolge {
-  _Nummernfolge(this._wir);
-  final BunterabendTischState _wir;
-
-  @override
-  List<Zug> get zuege => _wir.tisch.nummernzuege;
-  @override
-  int get laenge => zuege.length;
-  @override
-  int get fassung => _wir.folge.fassung;
-  @override
-  bool Function() get leitet => _wir.folge.leitet;
-  @override
-  void bestehe(List<Object?> was) => _wir.folge.bestehe(['n', _wir.tisch.nummernlauf, ...was]);
-
-  void melde() => notifyListeners();
-}
-
 class BunterabendTischState extends State<BunterabendTisch> with AmTisch<BunterabendTisch, Buntertisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
@@ -117,7 +98,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
   int _stufe = 1;
 
   /// Die Seite der laufenden Nummer hängt an der Folge, solange sie läuft.
-  late final _nummernfolge = _Nummernfolge(this);
+  late final _nummernfolge = Innenfolge(aussen: () => folge, lies: () => tisch.nummernzuege, huelle: () => ['n', tisch.nummernlauf]);
 
   /// Die eigene Antwort in der kurzen Nummer, schon bevor sie bei allen angekommen ist.
   int? _antwort;
@@ -203,7 +184,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value]);
 
   void _gib(int zahl) {
     if (_antwort != null || tisch.phase != Buntphase.zwischen) return;
@@ -251,12 +232,13 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
     final l = L.of(context), t = tisch, schluessel = ValueKey('bunt-nummer-${t.nummernlauf}');
     final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · ${t.art.titel(l)}', raus: raus);
     // Zu jedem Spiel läuft seine eigene Musik.
-    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, _ => Routes.alibirunde };
+    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, _ => Routes.alibirunde };
     return AkteThema(
       akte: t.art.akte,
       child: SpielMusik(ort: musik, child: switch (t.art) {
         Nummernart.zug => ZeugenrundeTisch(key: schluessel, runde: runde, vorrat: _v!.zeugen, neben: neben),
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
+        Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
       }),
     );

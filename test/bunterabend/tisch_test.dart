@@ -12,7 +12,7 @@ void main() {
   final de = vorratVonPlatte('de').regeln, en = vorratVonPlatte('en').regeln;
   final namen = ['Ada', 'Ben', 'Cem', 'Dora', 'Emil', 'Fee', 'Gus', 'Hanne'];
   List<Object?> sitz(Iterable<String> wer) => ['sitz', for (final n in wer) [n.toLowerCase(), n]];
-  List<Object?> los(int saat, {int laenge = 0}) => ['los', saat, laenge, 1, <String>[], <int>[], <int>[], de.fassung];
+  List<Object?> los(int saat, {int laenge = 0}) => ['los', saat, laenge, 1, <String>[], <int>[], <int>[], de.fassung, 'de'];
 
   test('Ein kurzer Abend zu dritt: erst eine Frage, dann große Nummern, die letzte zählt doppelt', () {
     expect(en.fassung, de.fassung, reason: 'beide Sprachen haben dasselbe Programm');

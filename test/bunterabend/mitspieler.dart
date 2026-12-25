@@ -17,12 +17,23 @@ import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/kabinett/gemeinsam/tisch.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
+import 'package:mordakte/unruh/hausabend.dart';
+import 'package:mordakte/unruh/vorrat.dart';
 
 import '../alibi/tischgast.dart';
+import '../unruh/hilfe.dart' show abendgriff;
 
 Bunterabendvorrat vorratVonPlatte(String sprache) {
   Map<String, dynamic> lies(String was) => jsonDecode(File('content/$was/vorrat.json').readAsStringSync()) as Map<String, dynamic>;
-  return Bunterabendvorrat(lies('bunterabend'), alibi: Alibivorrat(lies('alibi'), sprache), zeugen: Zeugenvorrat(lies('augenzeuge'), sprache), werkstatt: Werkstatt(lies('kabinett'), sprache), sprache: sprache);
+  final zeugen = Zeugenvorrat(lies('augenzeuge'), sprache);
+  return Bunterabendvorrat(
+    lies('bunterabend'),
+    alibi: Alibivorrat(lies('alibi'), sprache),
+    zeugen: zeugen,
+    werkstatt: Werkstatt(lies('kabinett'), sprache),
+    unruh: Unruhvorrat(lies('unruh'), zeugen, sprache),
+    sprache: sprache,
+  );
 }
 
 /// Jemand im bunten Abend, ohne Oberfläche.
@@ -66,6 +77,12 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
       Wettphase.loesen => ['geloest', nr, w.nextInt(4), 1 + w.nextInt(120)],
       _ => ['fertig', nr],
     },
+    // Ab und zu läuft jemandem die Uhr ab.
+    Hausabend(phase: Abendstand.laeuft) => switch (t.mannschaft(wer)) {
+      final m? when w.nextInt(60) == 0 && t.tische[m].amSchrank == wer => ['h', t.lauf, m, 'aus', t.tische[m].schritt],
+      _ => abendgriff(t, wer, 150) ?? const <Object?>[],
+    },
+    Hausabend() => ['bereit', nr],
     _ => const <Object?>[],
   };
   return t.darf((von: wer, was: was)) ? was : null;
