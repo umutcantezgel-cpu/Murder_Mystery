@@ -927,6 +927,25 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `diktat`: jemandem etwas diktieren, der langsam schreibt
+
+Oben sitzt jemand am Tisch und schreibt, darunter oder daneben liegt sein Blatt groß da, mit seiner Hand und dem Bleistift. Unten liegen
+Zettel mit Stichworten durcheinander. Man nimmt den, der als Nächstes dran ist, und spricht den Satz Stück für Stück vor: tippen, warten,
+bis der Stift steht, wieder tippen. Ein Stück im Voraus behält er, bei zweien winkt er ab. Schweigt man zu lange, setzt er mitten im Satz
+einen Punkt, der immer dicker wird. Und manches Wort kommt falsch bei ihm an: Das tippt man auf dem Blatt an, gleich oder später. Erst
+wenn alles stimmt, kommt der letzte Punkt. Regeln: `diktat_spiel.dart`, Bilder: `bild/diktat.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer schreibt. So sieht er aus, und mit dieser Stimme spricht er. Eine Mütze liegt auf dem Tisch |
+| `saetze` | in der richtigen Reihenfolge, drei bis acht: `id`, `kurz`: das Stichwort auf dem Zettel, `text`: der Satz, `hoert`: was davon ankommt, derselbe Satz, in dem genau ein Wort anders ist, `gut`: was er sagt, wenn der Satz richtig dasteht, `frueh`: was er sagt, wenn der Satz noch nicht dran ist |
+| `kopf` | was oben auf dem Blatt steht |
+| `anfang`, `schnell`, `halb`, `offen`, `ende` | was zuerst dasteht, was er sagt, wenn man zu schnell spricht, wenn man mitten im Satz schweigt und wenn am Schluss noch etwas falsch ist, und was zuletzt auf einer Karte steht |
+| `falsch` | was er sagt, wenn man auf ein richtiges Wort zeigt, der Reihe nach |
+
+In Stücke geteilt wird von selbst: zwei bis vier Wörter, nach einem Komma ist immer Schluss. Der erste Tipp lässt den richtigen Zettel oder
+das falsche Wort leuchten, der zweite nimmt ihn oder verbessert es. Während des Diktierens spricht ein Tipp den Satz zu Ende.
+
 ## `dienst`: einen Abend mit fremden Händen nachgehen
 
 Eine Taschenuhr zeigt, wie spät es ist, und auf einem Blatt stehen acht Zeilen durcheinander. Man nimmt die Zeile, die zu dieser Stunde

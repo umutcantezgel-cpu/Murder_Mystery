@@ -11115,6 +11115,47 @@ class LEn extends L {
       'You can’t do anything wrong here. Just go along with it.';
 
   @override
+  String get handgriff_diktat_auftrag =>
+      'Pick the next sentence and dictate it.';
+
+  @override
+  String get handgriff_diktat_hilfe =>
+      'Pick the next sentence. Tap for each piece as soon as the pencil rests.';
+
+  @override
+  String get handgriff_diktat_sag =>
+      'Tap to go on speaking as soon as the pencil rests.';
+
+  @override
+  String get handgriff_diktat_pruefe =>
+      'One word is wrong. Tap it on the sheet.';
+
+  @override
+  String get handgriff_diktat_frueh => 'Something is missing before that.';
+
+  @override
+  String get handgriff_diktat_schnell => 'Slowly. I’m still writing.';
+
+  @override
+  String get handgriff_diktat_halb => 'Full stop? Or is there more?';
+
+  @override
+  String get handgriff_diktat_stimmt => 'That one is written correctly.';
+
+  @override
+  String get handgriff_diktat_offen => 'There is still a wrong word in there.';
+
+  @override
+  String get handgriff_diktat_tipp_satz => 'This sentence comes next.';
+
+  @override
+  String get handgriff_diktat_tipp_wort => 'Nobody said that word.';
+
+  @override
+  String get handgriff_diktat_tipp_selbst =>
+      'You speak, and the pencil keeps up.';
+
+  @override
   String get handgriff_dienst_auftrag =>
       'Look at the watch. Which line belongs here?';
 

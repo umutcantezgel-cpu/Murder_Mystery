@@ -200,6 +200,9 @@ enum HandgriffArt {
   /// Jemandes Weg im Dunkeln noch einmal gehen, mit den eigenen Füßen und Händen (`DunkelgangSpiel`).
   dunkelgang,
 
+  /// Jemandem diktieren, der langsam schreibt und manches falsch hört (`DiktatSpiel`).
+  diktat,
+
   /// Den Abend eines Butlers mit seinen weißen Handschuhen noch einmal gehen, Zeile für Zeile (`DienstSpiel`).
   dienst,
 

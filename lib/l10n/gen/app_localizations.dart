@@ -18185,6 +18185,78 @@ abstract class L {
   /// **'Hier kannst du nichts falsch machen. Geh einfach mit.'**
   String get handgriff_dunkelgang_tipp;
 
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus und diktiere ihn.'**
+  String get handgriff_diktat_auftrag;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus. Tippe für jedes Stück, sobald der Stift ruht.'**
+  String get handgriff_diktat_hilfe;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe und sprich weiter, sobald der Stift ruht.'**
+  String get handgriff_diktat_sag;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Wort stimmt nicht. Tippe es auf dem Blatt an.'**
+  String get handgriff_diktat_pruefe;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt vorher noch etwas.'**
+  String get handgriff_diktat_frueh;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Ich schreibe noch.'**
+  String get handgriff_diktat_schnell;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Punkt? Oder kommt da noch etwas?'**
+  String get handgriff_diktat_halb;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Das steht richtig da.'**
+  String get handgriff_diktat_stimmt;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Da stimmt noch ein Wort nicht.'**
+  String get handgriff_diktat_offen;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Satz kommt als Nächstes.'**
+  String get handgriff_diktat_tipp_satz;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Wort hat niemand gesagt.'**
+  String get handgriff_diktat_tipp_wort;
+
+  /// Handgriff Diktat (jemandem Satz für Satz diktieren, der langsam schreibt und manches falsch hört)
+  ///
+  /// In de, this message translates to:
+  /// **'Du sprichst, und der Stift kommt mit.'**
+  String get handgriff_diktat_tipp_selbst;
+
   /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
   ///
   /// In de, this message translates to:

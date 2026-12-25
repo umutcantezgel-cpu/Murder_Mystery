@@ -11158,6 +11158,47 @@ class LDe extends L {
       'Hier kannst du nichts falsch machen. Geh einfach mit.';
 
   @override
+  String get handgriff_diktat_auftrag =>
+      'Such den nächsten Satz aus und diktiere ihn.';
+
+  @override
+  String get handgriff_diktat_hilfe =>
+      'Such den nächsten Satz aus. Tippe für jedes Stück, sobald der Stift ruht.';
+
+  @override
+  String get handgriff_diktat_sag =>
+      'Tippe und sprich weiter, sobald der Stift ruht.';
+
+  @override
+  String get handgriff_diktat_pruefe =>
+      'Ein Wort stimmt nicht. Tippe es auf dem Blatt an.';
+
+  @override
+  String get handgriff_diktat_frueh => 'Da fehlt vorher noch etwas.';
+
+  @override
+  String get handgriff_diktat_schnell => 'Langsam. Ich schreibe noch.';
+
+  @override
+  String get handgriff_diktat_halb => 'Punkt? Oder kommt da noch etwas?';
+
+  @override
+  String get handgriff_diktat_stimmt => 'Das steht richtig da.';
+
+  @override
+  String get handgriff_diktat_offen => 'Da stimmt noch ein Wort nicht.';
+
+  @override
+  String get handgriff_diktat_tipp_satz => 'Dieser Satz kommt als Nächstes.';
+
+  @override
+  String get handgriff_diktat_tipp_wort => 'Dieses Wort hat niemand gesagt.';
+
+  @override
+  String get handgriff_diktat_tipp_selbst =>
+      'Du sprichst, und der Stift kommt mit.';
+
+  @override
   String get handgriff_dienst_auftrag =>
       'Sieh auf die Uhr. Welche Zeile gehört hierher?';
 

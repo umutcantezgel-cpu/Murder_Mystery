@@ -754,6 +754,24 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const diktatSzene = <String, Object?>{
+  'handgriff': 'diktat',
+  'id': 'diktat',
+  'titel': 'Der ganze Sachverhalt',
+  'auftrag': 'Diktiere, was geschah.',
+  'kopf': 'Sachverhalt',
+  'schnell': 'Langsam.',
+  'halb': 'Punkt?',
+  'offen': 'Da stimmt etwas nicht.',
+  'falsch': ['Das stimmt so.'],
+  'saetze': [
+    {'id': 'taler', 'kurz': 'Der Taler', 'text': 'Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.', 'gut': 'Ach so, der Taler.', 'hoert': 'Beim großen Gelächter verschwand der Falter aus Versehen in einer Strickjacke.'},
+    {'id': 'heft', 'kurz': 'Das Heft', 'text': 'Merle fand in ihrem Heft einen halben Satz und bekam Angst.', 'gut': 'Kein Schatz.', 'frueh': 'Welches Heft?', 'hoert': 'Merle fand in ihrem Heft einen halben Schatz und bekam Angst.'},
+    {'id': 'zwei', 'kurz': 'Zwei Minuten', 'text': 'Sie legte ihn trotzdem zurück, zwei Minuten zu früh.', 'gut': 'Zu früh.'},
+    {'id': 'ganz', 'kurz': 'Der ganze Satz', 'text': 'Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.', 'gut': 'Den ganzen.', 'frueh': 'Heute?'},
+  ],
+};
+
 const dienstSzene = <String, Object?>{
   'handgriff': 'dienst',
   'id': 'dienst',

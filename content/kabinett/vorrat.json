@@ -966,6 +966,18 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "diktat": {
+   "name": [
+    "Diktat",
+    "Dictation"
+   ],
+   "text": [
+    "Satz für Satz vorsprechen, nicht schneller als der Bleistift, und finden, was falsch angekommen ist.",
+    "Dictate sentence by sentence, no faster than the pencil, and find what was misheard."
+   ],
+   "was": "feder",
+   "farbe": "3D5245"
+  },
   "dienst": {
    "name": [
     "Butlerpflicht",
