@@ -11,7 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/game/nebenbei.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart' show Handlungsbild;
+import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/party/bildschirme/befragung.dart';
 import 'package:mordakte/party/bildschirme/karte.dart';
 import 'package:mordakte/party/bildschirme/runde.dart';
@@ -83,6 +85,13 @@ Future<void> _ende(WidgetTester t, PartySitzung s) async {
   await t.pumpWidget(const SizedBox());
   await t.pump(const Duration(seconds: 2));
   s.dispose();
+}
+
+/// Kommt ohne Treppe auf jede Ebene.
+class _Rundum extends StreifzugKarte {
+  _Rundum(super.daten, super.welt, super.szenarien, {required super.lage});
+
+  void nach(String ebene, (double, double) p) => springe(ebene, p);
 }
 
 void main() {
@@ -414,6 +423,50 @@ void main() {
     final phasen = [for (final z in zeilen) if (z.startsWith('PARTY phase=')) RegExp(r'phase=(\w+)').firstMatch(z)!.group(1)!];
     expect(phasen.toSet(), containsAll(['gespraeche', 'entscheidungen', 'gruppenwahl', 'anklage', 'finale', 'ende']));
     await _ende(t, s);
+  });
+
+  test('Auf jeder Ebene antworten Möbel, und draußen wohnen Tiere', () {
+    final w = streifzugWelt;
+    final k = _Rundum(langDaten, w.welt, w.szenarien, lage: WeltLage.um('00:30'));
+    addTearDown(k.dispose);
+    final zahl = <String, int>{};
+    for (final ebene in w.szenarien.keys) {
+      if (!w.welt.zugangOffen(ebene, k.lage)) continue;
+      final start = ebene == kellerEbene ? k.kellerStart : (w.welt.portaleAuf(ebene).first.$2.ankunftX, w.welt.portaleAuf(ebene).first.$2.ankunftY);
+      k.nach(ebene, start);
+      expect(k.dinge, isEmpty, reason: '$ebene: Was woanders offen steht, steht hier nicht offen');
+      for (final p in w.szenarien[ebene]!.map.props) {
+        if (k.dingAktion(p.x, p.y) == null) continue;
+        zahl.update(ebene, (n) => n + 1, ifAbsent: () => 1);
+        k.benutzeDing(p.x, p.y);
+        if (!k.sitztAuf(p.x, p.y)) continue;
+        k.benutzeDing(p.x, p.y);
+        expect(k.sitztAuf(p.x, p.y), isFalse);
+      }
+      for (var i = 0; i < 30; i++) {
+        k.szenenSchritt(0.1);
+      }
+      // Auf dem schmalen Wehrgang des Turms ist kein Platz für sie.
+      expect(k.kleines.isNotEmpty, ebene == 'erdgeschoss' || ebene == 'aussen', reason: ebene);
+    }
+    // ignore: avoid_print
+    print('Dinge am langen Abend: $zahl');
+    expect(zahl[kellerEbene], greaterThan(10));
+    expect(zahl.length, greaterThan(1));
+  });
+
+  test('Wer sitzt, steht auf, bevor er geführt losgeht', () async {
+    final w = streifzugWelt;
+    final k = _Rundum(langDaten, w.welt, w.szenarien, lage: WeltLage.um('00:30'));
+    addTearDown(k.dispose);
+    final hof = w.welt.portaleAuf('erdgeschoss').first.$2;
+    k.nach('erdgeschoss', (hof.ankunftX, hof.ankunftY));
+    final bank = w.szenarien['erdgeschoss']!.map.props.firstWhere((p) => k.dingAktion(p.x, p.y)?.aktion == Nebenbei.hinsetzen.wort(oberflaeche));
+    k.benutzeDing(bank.x, bank.y);
+    expect(k.sitztAuf(bank.x, bank.y), isTrue);
+    k.bewegungReduziert = true;
+    await k.zurueckInDenKeller();
+    expect((k.aktuelleEbene, k.position), (kellerEbene, k.kellerStart));
   });
 
   test('Streifzug-Karte: Figur am Treffpunkt, Ankunft geführt und getippt, einmal je Ankunft; Treffpunkt vor Erkundung', () async {
