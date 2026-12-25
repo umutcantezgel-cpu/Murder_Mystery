@@ -23096,7 +23096,7 @@ abstract class L {
   /// No description provided for @alibi_deine_karte_text.
   ///
   /// In de, this message translates to:
-  /// **'Halte dein Gerät so, dass niemand mitliest.'**
+  /// **'Halte das Gerät so, dass niemand mitliest.'**
   String get alibi_deine_karte_text;
 
   /// No description provided for @alibi_du_gemerkt.
@@ -24938,7 +24938,7 @@ abstract class L {
   /// No description provided for @bunt_text.
   ///
   /// In de, this message translates to:
-  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.'**
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy oder alle an einem. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.'**
   String get bunt_text;
 
   /// No description provided for @bunt_unter.
@@ -27304,6 +27304,108 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Weiterjagen: {name}, Runde {runde}'**
   String jagd_weiter(String name, int runde);
+
+  /// No description provided for @reihum_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle an einem Gerät'**
+  String get reihum_titel;
+
+  /// No description provided for @reihum_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gerät wandert reihum. Vor allem Geheimen steht, wer es bekommt und wer wegschaut.'**
+  String get reihum_text;
+
+  /// No description provided for @reihum_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sitzt am Tisch?'**
+  String get reihum_wer;
+
+  /// No description provided for @reihum_sitzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Tragt euch so ein, wie ihr sitzt. Dann geht das Gerät im Kreis.'**
+  String get reihum_sitzt;
+
+  /// No description provided for @reihum_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get reihum_weiter;
+
+  /// No description provided for @reihum_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran'**
+  String reihum_dran(String name);
+
+  /// No description provided for @reihum_bauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt baut ihr'**
+  String get reihum_bauen;
+
+  /// No description provided for @reihum_bauen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schaut weg und beschreibt aus dem Kopf. Alle anderen bauen zusammen ein Gesicht.'**
+  String reihum_bauen_text(String name);
+
+  /// No description provided for @reihum_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Wir sind so weit'**
+  String get reihum_bereit;
+
+  /// No description provided for @reihum_hinten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat gewonnen und darf hinter den Vorhang. Alle anderen schauen weg.'**
+  String reihum_hinten_text(String name);
+
+  /// No description provided for @reihum_zeigen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib das Gerät an {name}. Zuschauen ist erlaubt.'**
+  String reihum_zeigen_text(String name);
+
+  /// No description provided for @reihum_zeuge_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sieht allein, wer im Zug sitzt.'**
+  String get reihum_zeuge_1;
+
+  /// No description provided for @reihum_zeuge_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie gibt das Gerät weiter und beschreibt das Gesicht aus dem Kopf, nach einer verrückten Regel.'**
+  String get reihum_zeuge_2;
+
+  /// No description provided for @reihum_zeuge_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen bauen es zusammen nach. Je genauer es wird, desto mehr Punkte gibt es für alle.'**
+  String get reihum_zeuge_3;
+
+  /// No description provided for @reihum_andere_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Leute'**
+  String get reihum_andere_leute;
+
+  /// No description provided for @reihum_merken.
+  ///
+  /// In de, this message translates to:
+  /// **'Merk dir das Gesicht. Lies dann deine Regel laut vor und gib das Gerät weiter.'**
+  String get reihum_merken;
+
+  /// No description provided for @reihum_drei.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür braucht es mindestens drei Leute.'**
+  String get reihum_drei;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../geraet/wach_bleiben.dart';
-import '../kabinett/siegerehrung.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -19,6 +18,7 @@ import 'skizzenbuch.dart';
 import 'skizzenkarte.dart';
 import 'spiel.dart';
 import 'stand.dart';
+import 'stuhlreihe.dart';
 import 'teile.dart';
 import 'vorrat.dart';
 import 'zeichen.dart';
@@ -37,16 +37,9 @@ class AlibiSeite extends StatefulWidget {
   State<AlibiSeite> createState() => AlibiSeiteState();
 }
 
-/// Ein Platz in der Aufstellung.
-class _Stuhl {
-  _Stuhl(this.gast, String name) : name = TextEditingController(text: name);
-  String gast;
-  final TextEditingController name;
-}
-
 class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
   Alibivorrat? _vorrat;
-  final List<_Stuhl> _stuehle = [];
+  List<Stuhl> _stuehle = [];
   int _runden = 3;
   Set<Rundenart> _arten = {...Rundenart.values};
   Alibispiel? spiel;
@@ -78,13 +71,8 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
 
   void _setzeAn(Alibivorrat v) {
     _vorrat = v;
-    final stand = context.read<MetaStore>().alibi, gaeste = v.leute.keys.toList();
-    for (final (gast, name) in stand.leute.take(Alibispiel.hoechstens)) {
-      if (v.leute.containsKey(gast)) _stuehle.add(_Stuhl(gast, name));
-    }
-    for (final g in gaeste.take(4)) {
-      if (_stuehle.length < Alibispiel.mindestens || stand.leute.isEmpty) _stuehle.add(_Stuhl(g, v.leute[g]!.name));
-    }
+    final stand = context.read<MetaStore>().alibi;
+    _stuehle = Stuhlreihe.zuletzt(v, stand.leute, mindestens: Alibispiel.mindestens, hoechstens: Alibispiel.hoechstens);
     if (rundenWahl.contains(stand.runden)) _runden = stand.runden;
     if (stand.arten.isNotEmpty) _arten = stand.arten;
   }
@@ -102,8 +90,6 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
     super.dispose();
   }
 
-  String _name(String gast) => _vorrat!.leute[gast]!.name;
-
   /// Tut etwas im Spiel und räumt auf, was zur alten Seite gehörte.
   void _schritt(VoidCallback tue) => setState(() {
     tue();
@@ -114,28 +100,9 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
 
   // --- Aufstellen ---
 
-  String? _frei([String? nach]) {
-    final gaeste = _vorrat!.leute.keys.toList(), besetzt = {for (final p in _stuehle) p.gast}, i = nach == null ? 0 : gaeste.indexOf(nach) + 1;
-    return [...gaeste.skip(i), ...gaeste.take(i)].where((g) => !besetzt.contains(g)).firstOrNull;
-  }
-
-  void _tausche(_Stuhl p) {
-    final neu = _frei(p.gast);
-    if (neu == null) return;
-    setState(() {
-      if (p.name.text.trim() == _name(p.gast)) p.name.text = _name(neu);
-      p.gast = neu;
-    });
-  }
-
-  void _dazu() {
-    final g = _frei();
-    if (g != null) setState(() => _stuehle.add(_Stuhl(g, _name(g))));
-  }
-
   void los() {
     MFokus.loslassen();
-    final leute = [for (final p in _stuehle) (p.gast, p.name.text.trim().isEmpty ? _name(p.gast) : p.name.text.trim())], stand = context.read<MetaStore>().alibi;
+    final leute = Stuhlreihe.leute(_vorrat!, _stuehle), stand = context.read<MetaStore>().alibi;
     stand.merkeTisch(leute, _runden, _arten);
     Klang.instanz.spiele('vorhang', laut: 0.6);
     _schritt(() {
@@ -212,8 +179,7 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
       Tischseite(key: key, marke: marke, titel: titel, text: text, knoepfe: knoepfe, rollt: rollt, onZu: () => unawaited(_zurueck()), child: child);
 
   Widget _aufstellung(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context);
-    final ueber = s.ueberschrift.copyWith(fontSize: breit ? 28 : 23, height: 1.15), text = s.text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.3);
+    final l = L.of(context), ueber = MSchrift.von(context).ueberschrift.copyWith(fontSize: MRahmen.doppelseite(context) ? 28 : 23, height: 1.15);
     return _seite(
       titel: l.alibi_titel,
       text: l.alibi_unter,
@@ -228,101 +194,12 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
           const SizedBox(height: MMass.s20),
           Text(l.alibi_wer, style: ueber),
           const SizedBox(height: MMass.s12),
-          LayoutBuilder(
-            builder: (context, box) {
-              final spalten = box.maxWidth > 700 ? 4 : 3, b = (box.maxWidth - (spalten - 1) * 10) / spalten;
-              return Wrap(
-                spacing: 10,
-                runSpacing: 12,
-                children: [
-                  for (final p in _stuehle) SizedBox(key: ObjectKey(p), width: b, child: _stuhl(context, p, b)),
-                  if (_stuehle.length < Alibispiel.hoechstens)
-                    SizedBox(
-                      width: b,
-                      child: Semantics(
-                        button: true,
-                        label: l.kab_turnier_dazu,
-                        excludeSemantics: true,
-                        onTap: _dazu,
-                        child: MTipp(
-                          key: const ValueKey('alibi-dazu'),
-                          onTap: _dazu,
-                          child: Container(
-                            height: b * 0.86 + 54,
-                            alignment: Alignment.center,
-                            padding: const EdgeInsets.all(4),
-                            decoration: BoxDecoration(border: Border.all(color: f.linieStark, width: 2), borderRadius: BorderRadius.circular(MMass.r6)),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [Icon(Icons.person_add_alt_1_rounded, size: 34, color: f.akzent), const SizedBox(height: 6), Text(l.kab_turnier_dazu, textAlign: TextAlign.center, style: text.copyWith(height: 1.1))],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
+          Stuhlreihe(stuehle: _stuehle, vorrat: _vorrat!, mindestens: Alibispiel.mindestens, hoechstens: Alibispiel.hoechstens, onNeu: () => setState(() {})),
           const SizedBox(height: MMass.s24),
           Spielwahl(leute: _stuehle.length, runden: _runden, arten: _arten, onRunden: (n) => setState(() => _runden = n), onArten: (a) => setState(() => _arten = a)),
           const SizedBox(height: MMass.s24),
         ],
       ),
-    );
-  }
-
-  Widget _stuhl(BuildContext context, _Stuhl p, double b) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), i = _stuehle.indexOf(p);
-    OutlineInputBorder linie(Color c, double w) => OutlineInputBorder(borderRadius: BorderRadius.circular(3), borderSide: BorderSide(color: c, width: w));
-    return Column(
-      children: [
-        Stack(
-          children: [
-            Semantics(
-              button: true,
-              label: l.kab_turnier_gesicht(p.name.text),
-              excludeSemantics: true,
-              onTap: () => _tausche(p),
-              child: MTipp(onTap: () => _tausche(p), child: Brustbild(_vorrat!.leute[p.gast]!.look, breite: b, hoehe: b * 0.86)),
-            ),
-            // Die Farbe des Stifts, mit dem jemand gleich zeichnet.
-            Positioned(left: 0, right: 0, bottom: 0, child: IgnorePointer(child: Container(height: 5, decoration: BoxDecoration(color: stiftfarben[i], borderRadius: const BorderRadius.vertical(bottom: Radius.circular(MMass.r6)))))),
-            if (_stuehle.length > Alibispiel.mindestens)
-              Positioned(
-                right: 0,
-                top: 0,
-                child: IconButton(
-                  tooltip: l.kab_turnier_weg(p.name.text),
-                  style: IconButton.styleFrom(backgroundColor: f.grund.withValues(alpha: 0.75), minimumSize: const Size.square(34), padding: EdgeInsets.zero),
-                  icon: Icon(Icons.close_rounded, size: 20, color: f.papier),
-                  onPressed: () => setState(() => _stuehle.remove(p)),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          controller: p.name,
-          maxLength: 12,
-          textAlign: TextAlign.center,
-          textCapitalization: TextCapitalization.words,
-          textInputAction: TextInputAction.done,
-          style: s.text.copyWith(fontSize: 18, height: 1.2),
-          cursorColor: f.akzent,
-          onTap: () => p.name.selection = TextSelection(baseOffset: 0, extentOffset: p.name.text.length),
-          decoration: InputDecoration(
-            counterText: '',
-            isDense: true,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 13),
-            hintText: l.kab_turnier_name,
-            filled: true,
-            fillColor: f.flaeche,
-            enabledBorder: linie(f.linieStark, 1.5),
-            focusedBorder: linie(f.akzent, 2.5),
-          ),
-        ),
-      ],
     );
   }
 

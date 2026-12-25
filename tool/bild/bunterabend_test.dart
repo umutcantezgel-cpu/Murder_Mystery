@@ -140,7 +140,7 @@ void main() {
       await bild('vorhang_wahl_unten');
     }
     final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1]);
+    seite.ziehFrei(['los', saat, int.parse(_umgebung['LAENGE'] ?? '1'), 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, _spr, int.parse(_umgebung['FOLGE'] ?? '0') - 1, 0]);
     await warte(10);
     while (seite.tisch.laeuft) {
       final tisch = seite.tisch, art = tisch.art.name, schritt = tisch.schritt;

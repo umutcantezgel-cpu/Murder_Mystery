@@ -5372,7 +5372,7 @@
   "alibi_meine_karte": "My card",
   "alibi_karte_weg": "Put the card away",
   "alibi_deine_karte": "Your card",
-  "alibi_deine_karte_text": "Hold your device so that nobody can read along.",
+  "alibi_deine_karte_text": "Hold the device so that nobody can read along.",
   "alibi_du_gemerkt": "Got it",
   "alibi_du_zeichnest": "You are drawing",
   "alibi_strich_ab": "Hand in the line",
@@ -5849,7 +5849,7 @@
   "wette_kurz": "Everyone on their own phone. You all get the same task, and the clock is running.",
   "bunt_titel": "Variety Night",
   "bunt_marke": "A whole evening for your group",
-  "bunt_text": "Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.",
+  "bunt_text": "Two to eight people, on their own phones or all on one. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.",
   "bunt_unter": "All the party games in one programme, with one score for everything",
   "bunt_hin": "To the stage",
   "bunt_1": "Big and small acts take turns. Guessing, drawing, bluffing, puzzling, it is all in there.",
@@ -6371,5 +6371,22 @@
         "type": "int"
       }
     }
-  }
+  },
+  "reihum_titel": "One device for everyone",
+  "reihum_text": "The device goes round the table. Before anything secret it says who gets it and who looks away.",
+  "reihum_wer": "Who is at the table?",
+  "reihum_sitzt": "Enter your names in the order you are sitting. Then the device goes round in a circle.",
+  "reihum_weiter": "Carry on",
+  "reihum_dran": "{name} is up next",
+  "reihum_bauen": "Your turn to build",
+  "reihum_bauen_text": "{name} looks away and describes from memory. Everyone else builds one face together.",
+  "reihum_bereit": "We are ready",
+  "reihum_hinten_text": "{name} won and may go behind the curtain. Everyone else looks away.",
+  "reihum_zeigen_text": "Pass the device to {name}. Watching is allowed.",
+  "reihum_zeuge_1": "One person alone sees who is on the train.",
+  "reihum_zeuge_2": "They pass the device on and describe the face from memory, following a silly rule.",
+  "reihum_zeuge_3": "Everyone else rebuilds it together. The closer you get, the more points for everybody.",
+  "reihum_andere_leute": "Different people",
+  "reihum_merken": "Remember the face. Then read your rule aloud and pass the device on.",
+  "reihum_drei": "This takes at least three people."
 }
