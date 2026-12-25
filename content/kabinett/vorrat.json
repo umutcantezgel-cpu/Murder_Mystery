@@ -1016,14 +1016,14 @@
   },
   "kuerzen": {
    "name": [
-    "Ferngespräch",
-    "Long distance"
+    "Weglassen",
+    "Leave it out"
    ],
    "text": [
-    "Alles durchstreichen, was am anderen Ende keiner hören will.",
-    "Cross out everything the other end doesn’t want to hear."
+    "Alles durchstreichen, was hier keiner hören soll.",
+    "Cross out everything nobody here is meant to hear."
    ],
-   "was": "telefon",
+   "was": "bleistift",
    "farbe": "4F6B5A"
   },
   "drahtschatten": {

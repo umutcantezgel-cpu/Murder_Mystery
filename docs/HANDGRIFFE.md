@@ -1011,11 +1011,18 @@ Tisch. Man nimmt den Satz, der als Nächstes dran ist, und streicht mit dem Blei
 zu viel, wird nachgefragt, und der Strich ist wieder weg. Bleibt nur noch der kurze Satz übrig, rückt er zusammen und geht durch die Leitung.
 In der Mitte bricht sie einmal ab, dann klopft man auf die Gabel. Regeln: `kuerzen_spiel.dart`, Bilder: `bild/kuerzen.dart`.
 
+Es geht auch ohne Telefon: Hinter einer offenen Tür zählt jemand Handschuhe und lauscht, am Pult prüft jemand mit zwei Brillen ein Formular,
+und am Tisch gegenüber sind zwei Finger eine Schere. Bilder dazu: `bild/kuerzen_orte.dart`.
+
 | Feld | Bedeutung |
 | --- | --- |
+| `ort` | `telefon` (sonst), `halle`, `amt`, `besuch` |
+| `beliebig` | `true`: Die Zettel gehen in jeder Reihenfolge |
+| `stumm` | `true`: Wer dort zuhört, sagt nichts. `gut`, `frueh`, `zulang` und `fehlt` werden dann erzählt |
 | `wer`, `aussehen` | wer am anderen Ende ist. `aussehen` wie `look` in den Akten, nur wenn die Person sonst nirgends vorkommt |
 | `saetze` | in der richtigen Reihenfolge, drei bis sechs: `id`, `lang`, `kurz`: Was übrig bleibt, Wort für Wort in derselben Reihenfolge, nur Satzzeichen dürfen anders sein, `gut`: was gesagt wird, wenn er durch ist, `frueh`: wenn er noch nicht dran ist |
 | `fehlt` | Liste: was gesagt wird, wenn ein wichtiges Wort gestrichen ist |
+| `streich` | was oben steht, während man streicht, sonst „Streich alles durch, was keiner braucht.“ |
 | `anfang`, `zulang`, `weg`, `wieder`, `ende` | was zuerst dasteht, was beim ersten Zettel gesagt wird, was dasteht, wenn die Leitung abbricht, was gesagt wird, wenn sie wieder da ist, und was zuletzt auf einer Karte steht. Ohne `weg` bricht nichts ab |
 
 Ob der kurze Satz im langen steckt, prüft `bauen.py` in beiden Sprachen. Tippen auf ein Wort streicht es auch. Der erste Tipp zeigt den richtigen

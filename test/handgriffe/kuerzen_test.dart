@@ -79,6 +79,25 @@ void main() {
       expect(s.geschafft, isTrue);
     });
 
+    test('mit beliebig darf jeder Zettel zuerst dran sein, aber keiner zweimal', () {
+      final s = neu({'beliebig': true, 'weg': ''});
+      final letzter = s.saetze.length - 1;
+      expect(s.nimm(letzter), Kuerzding.genommen);
+      [...s.zuviel].forEach(s.streich);
+      expect(warte(s, 2), Kuerzding.gesagt);
+      expect(s.durch, [letzter]);
+      expect(s.offen(letzter), isFalse);
+      expect(s.nimm(letzter), isNull);
+      expect(s.uebrig, isNot(contains(letzter)));
+      for (var i = 0; i < 40 && !s.geschafft; i++) {
+        s.tipp();
+        warte(s, 2);
+      }
+      expect(s.geschafft, isTrue);
+      expect({...s.durch}, hasLength(s.saetze.length));
+      expect(s.fehler, 0);
+    });
+
     test('Tipps allein führen ans Ziel', () {
       final s = neu();
       for (var i = 0; i < 40 && !s.geschafft; i++) {
@@ -131,6 +150,30 @@ void main() {
       await t.tap(find.byKey(const Key('kuerzen-fertig')));
       await warte(t, 5);
       expect(fertig, 1);
+    });
+  }
+
+  for (final ort in const ['halle', 'amt', 'besuch']) {
+    testWidgets('ohne Telefon: $ort', (t) async {
+      for (final groesse in const [Size(390, 844), Size(844, 390)]) {
+        await zeigeHandgriff(t, {...kuerzenSzene, 'ort': ort, 'beliebig': true, 'stumm': ort == 'halle', 'weg': '', 'streich': 'Weg damit.'}, groesse: groesse);
+        final zustand = t.state(find.byType(Kuerzen)) as dynamic, spiel = zustand.spiel as KuerzenSpiel, plan = zustand.plan as Kuerzplan, u = zustand.einheit as double;
+        for (final n in [...spiel.stapel]) {
+          await t.tapAt(plan.zettel(spiel.stapel.indexOf(n)).$1.center * u);
+          await warte(t, 6);
+          expect(spiel.hand, n);
+          expect(find.text('Weg damit.'), findsOneWidget);
+          for (final w in [...spiel.zuviel]) {
+            await t.tapAt((zustand.wort(w) as Rect).center * u);
+            await warte(t, 1);
+          }
+          await warte(t, 80);
+          expect(spiel.phase, isNot(Kuerzphase.weg));
+        }
+        await warte(t, 50);
+        expect(spiel.fertig, isTrue);
+        await t.pumpWidget(const SizedBox());
+      }
     });
   }
 

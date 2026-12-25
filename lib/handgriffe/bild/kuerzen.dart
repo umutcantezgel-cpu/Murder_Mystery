@@ -6,12 +6,13 @@ import 'package:flutter/widgets.dart';
 import '../../stil/schriften.dart' show MSchriftFamilie;
 import '../kuerzen_spiel.dart';
 import 'geraet.dart' show maleHolz;
+import 'kuerzen_orte.dart';
 import 'mime.dart';
 import 'stift.dart';
 
-/// Das geteilte Bild: auf der einen Seite jemand im Wohnzimmer mit dem Hörer am Ohr, auf der anderen dein Tisch mit den Zetteln.
+/// Das geteilte Bild: auf der einen Seite, wer zuhört, etwa jemand im Wohnzimmer mit dem Hörer am Ohr, auf der anderen dein Tisch mit den Zetteln.
 class Kuerzplan {
-  Kuerzplan(Rect frei, this.g, this.zahl) {
+  Kuerzplan(Rect frei, this.g, this.zahl) : oben = math.max(0, frei.top) {
     hoch = frei.height > frei.width * 0.9;
     if (hoch) {
       final schmal = g.height > g.width * 1.6, y = frei.top + (schmal ? 33 : 26);
@@ -38,6 +39,9 @@ class Kuerzplan {
   final Size g;
   final int zahl;
   late final bool hoch;
+
+  /// Unter der Kopfleiste fängt an, was man sehen soll.
+  final double oben;
 
   /// Der Rand der anderen Bildhälfte.
   late final List<Offset> drueben;
@@ -147,7 +151,8 @@ abstract final class Kuerzmaler {
       TextPainter(text: TextSpan(text: t, style: TextStyle(fontFamily: MSchriftFamilie.papierHand, fontSize: grad, height: 1, fontWeight: FontWeight.w600, color: farbe)), textDirection: TextDirection.ltr)..layout();
 
   /// Beide Hälften ohne alles, was sich bewegt.
-  static void raum(Canvas c, Kuerzplan p) {
+  static void raum(Canvas c, Kuerzplan p, [Kuerzort ort = Kuerzort.telefon]) {
+    if (ort != Kuerzort.telefon) return Kuerzorte.raum(c, p, ort);
     final g = p.g, s = Stift(c, 911), z = MaterialZufall(912), alles = Rect.fromLTRB(-1, -1, g.width + 1, g.height + 1);
     maleHolz(s, Path()..addRect(alles), const Color(0xFF5E3D26), h: 0);
     c.drawRect(alles, Paint()..shader = ui.Gradient.radial(p.gross.center, math.max(g.width, g.height) * 0.62, const [Color(0x00000000), Color(0xB0100804)]));
@@ -195,8 +200,9 @@ abstract final class Kuerzmaler {
   }
 
   /// Die helle Kante zwischen beiden Hälften.
-  static void kante(Canvas c, Kuerzplan p) {
+  static void kante(Canvas c, Kuerzplan p, [Kuerzort ort = Kuerzort.telefon]) {
     final (a, b) = p.hoch ? (p.drueben[3], p.drueben[2]) : (p.drueben[1], p.drueben[2]);
+    if (ort != Kuerzort.telefon) return Kuerzorte.kante(c, a, b, ort);
     c
       ..drawLine(a + const Offset(0.4, 0.7), b + const Offset(0.4, 0.7), Paint()
         ..strokeWidth = 1.5
@@ -248,7 +254,8 @@ abstract final class Kuerzmaler {
   }
 
   /// Ein Blatt aus dem Notizbuch: Karos und oben die Löcher.
-  static void blatt(Canvas c, Rect r, int nr, {double masch = 1.7}) {
+  static void blatt(Canvas c, Rect r, int nr, {double masch = 1.7, Kuerzort ort = Kuerzort.telefon}) {
+    if (ort != Kuerzort.telefon) return Kuerzorte.blatt(c, r, nr, masch, ort);
     final s = Stift(c, 930 + nr);
     s.papier(Path()..addRect(r), const Color(0xFFF7F3E6), h: 0.5);
     final p = Paint()
@@ -271,9 +278,9 @@ abstract final class Kuerzmaler {
   static Rect feld(Rect r, {bool klein = false}) => klein ? Rect.fromLTRB(r.left + 0.9, r.top + 1.7, r.right - 0.9, r.bottom - 0.5) : Rect.fromLTRB(r.left + _rand, r.top + _oben, r.right - _rand, r.bottom - 1.2);
 
   /// Ein kleiner Zettel mit dem ganzen langen Satz. Null ist seine Mitte.
-  static void zettel(Canvas c, Size g, Meldesatz satz, int nr) {
+  static void zettel(Canvas c, Size g, Meldesatz satz, int nr, [Kuerzort ort = Kuerzort.telefon]) {
     final r = Rect.fromCenter(center: Offset.zero, width: g.width, height: g.height), f = feld(r, klein: true);
-    blatt(c, r, nr, masch: 1.3);
+    blatt(c, r, nr, masch: 1.3, ort: ort);
     final u = Umbruch([for (final w in satz.worte) w.wort], f.size, 2.7, zeile: 1.12);
     for (final (i, w) in satz.worte.indexed) {
       final t = wort(w.wort, u.grad);

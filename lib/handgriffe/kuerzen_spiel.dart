@@ -28,6 +28,16 @@ class Meldesatz {
   }
 }
 
+/// Wo der Satz hingeht und wer dort zuhört: am Telefon, hinter der offenen Tür in der Halle, am Pult im Amt oder am Tisch gegenüber.
+enum Kuerzort {
+  telefon,
+  halle,
+  amt,
+  besuch;
+
+  static Kuerzort von(String name) => values.asNameMap()[name] ?? telefon;
+}
+
 /// Was gerade geschehen ist, damit man es hört.
 enum Kuerzding { genommen, frueh, gestrichen, gefragt, zurueck, kurz, gesagt, weg, klopf, wieder, fertig }
 
@@ -35,6 +45,8 @@ enum Kuerzphase { waehlt, streicht, sagt, weg, fertig }
 
 /// Am Telefon eine Meldung machen, und am anderen Ende hat jemand keine Zeit. Man sucht den Satz aus, der als Nächstes dran ist, und streicht
 /// mit dem Bleistift alles, was keiner braucht. Einmal bricht die Leitung ab, dann hilft Klopfen auf die Gabel.
+///
+/// Es geht auch ohne Telefon ([Kuerzort]), und mit `beliebig` in jeder Reihenfolge.
 class KuerzenSpiel extends ChangeNotifier {
   KuerzenSpiel(this.szene) {
     saetze = [for (final d in szene.liste('saetze')) Meldesatz(d)];
@@ -53,7 +65,10 @@ class KuerzenSpiel extends ChangeNotifier {
   static const radiert = 0.9, klopfen = 3, schluss = 1.9;
 
   Kuerzphase phase = Kuerzphase.waehlt;
-  int stand = 0;
+
+  /// Welche Sätze schon gesagt sind, der Reihe nach.
+  final durch = <int>[];
+  late final bool beliebig = szene['beliebig'] == true;
 
   /// Welcher Satz vor einem liegt, und welche Wörter darin schon gestrichen sind.
   int? hand;
@@ -70,16 +85,21 @@ class KuerzenSpiel extends ChangeNotifier {
 
   bool get geschafft => phase == Kuerzphase.fertig;
   bool get fertig => geschafft && seit > schluss;
-  Iterable<int> get uebrig => stapel.where((i) => i >= stand && i != hand);
-  int? get glimmt => _hilfe && phase == Kuerzphase.waehlt ? stand : null;
+  int get stand => durch.length;
+  bool offen(int i) => !durch.contains(i);
+
+  /// Der Zettel, der jetzt passt.
+  int get naechster => beliebig ? stapel.firstWhere(offen) : stand;
+  Iterable<int> get uebrig => stapel.where((i) => offen(i) && i != hand);
+  int? get glimmt => _hilfe && phase == Kuerzphase.waehlt ? naechster : null;
 
   /// Was in dem Satz noch zu viel ist.
   Iterable<int> get zuviel => hand == null ? const [] : [for (final (n, w) in saetze[hand!].worte.indexed) if (w.kurz == null && !weg.contains(n)) n];
 
   /// Den Zettel [i] nehmen.
   Kuerzding? nimm(int i) {
-    if (phase != Kuerzphase.waehlt || i < stand) return null;
-    if (i != stand) {
+    if (phase != Kuerzphase.waehlt || !offen(i)) return null;
+    if (!beliebig && i != stand) {
       fehler++;
       notifyListeners();
       return Kuerzding.frueh;
@@ -143,8 +163,8 @@ class KuerzenSpiel extends ChangeNotifier {
     if (phase != Kuerzphase.sagt) return null;
     notifyListeners();
     if (seit < dauer) return null;
+    durch.add(hand!);
     hand = null;
-    stand++;
     if (stand == saetze.length) {
       _wird(Kuerzphase.fertig);
       return Kuerzding.fertig;
@@ -159,7 +179,7 @@ class KuerzenSpiel extends ChangeNotifier {
     tipps++;
     switch (phase) {
       case Kuerzphase.waehlt:
-        if (_hilfe) return nimm(stand);
+        if (_hilfe) return nimm(naechster);
         _hilfe = true;
         notifyListeners();
         return null;

@@ -639,7 +639,7 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
-        if t.typ in ('satz', 'anfang', 'zulang', 'fehlt', 'weg', 'wieder') and szene['handgriff'] == 'kuerzen':
+        if t.typ in ('satz', 'anfang', 'streich', 'zulang', 'fehlt', 'weg', 'wieder') and szene['handgriff'] == 'kuerzen':
             if t.typ == 'satz':
                 # `+satz dolch`, in der richtigen Reihenfolge, erst der lange Satz, darunter der kurze, der davon übrig bleibt, und in der
                 # nächsten Zeile, was gesagt wird, wenn er durch ist. Mit `! `, was gesagt wird, wenn er noch nicht dran ist

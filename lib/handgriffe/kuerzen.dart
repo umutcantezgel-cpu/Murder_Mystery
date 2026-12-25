@@ -9,6 +9,7 @@ import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
 import 'bild/kuerzen.dart';
+import 'bild/kuerzen_orte.dart';
 import 'bild/mime.dart';
 import 'bild/stift.dart' show rastere;
 import 'handgriff.dart';
@@ -17,7 +18,7 @@ import 'rahmen.dart';
 import 'vorleser.dart';
 import 'zustand.dart';
 
-/// Am Telefon alles streichen, was keiner braucht ([KuerzenSpiel]).
+/// Am Telefon, durch die Tür, am Pult oder am Tisch: alles streichen, was keiner braucht ([KuerzenSpiel]).
 class Kuerzen extends StatefulWidget {
   const Kuerzen({super.key, required this.szene, this.leute, required this.onFertig, required this.onZurueck});
 
@@ -32,6 +33,10 @@ class Kuerzen extends StatefulWidget {
 
 class _KuerzenState extends HandgriffZustand<Kuerzen> {
   late final _spiel = KuerzenSpiel(widget.szene);
+  late final _ort = Kuerzort.von(widget.szene.text('ort'));
+
+  /// Wer nur lauscht, sagt nichts. Dann wird erzählt, was man von drüben hört.
+  late final _wer0 = widget.szene['stumm'] == true ? '' : widget.szene.text('wer');
 
   /// Für Tests.
   KuerzenSpiel get spiel => _spiel;
@@ -55,7 +60,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
 
   /// Wie weit jeder Strich schon gezogen ist, wie nah der Zettel schon ist, und der Zettel, der gerade davonfliegt.
   final _strich = <int, double>{};
-  double _nah = 0, _schnee = 0, _druck = 0, _ueber = 1, _laune = 0, _wackel = 0;
+  double _nah = 0, _schnee = 0, _druck = 0, _ueber = 1, _laune = 0, _wackel = 0, _klappert = 0;
   int? _falsch;
   (int, double)? _fort;
   String _stimmung = '', _zuletzt = '';
@@ -93,11 +98,11 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
     final p = _plan = Kuerzplan(frei, flaeche, _spiel.saetze.length), d = _dichte = math.min(dichte, 2.0);
     if (!_begonnen) _zeiger = p.zettel(0).$1.center;
     _wegDamit();
-    final aussehen = widget.szene['aussehen'];
-    _wer = Mime(widget.leute?.call(widget.szene.text('wer'))?.look ?? (aussehen is Map ? LookDef.fromJson(aussehen.cast<String, dynamic>()) : const LookDef()), p.breite, einheit * d);
+    final aussehen = widget.szene['aussehen'], look = widget.leute?.call(widget.szene.text('wer'))?.look ?? (aussehen is Map ? LookDef.fromJson(aussehen.cast<String, dynamic>()) : const LookDef());
+    _wer = Mime(look, p.breite, einheit * d, haut: _ort == Kuerzort.amt || _ort == Kuerzort.besuch ? Kuerzorte.haut(look) : null);
     _raum = rastere(pixel * d, (c) {
       c.scale(einheit * d);
-      Kuerzmaler.raum(c, p);
+      Kuerzmaler.raum(c, p, _ort);
     });
     if (_spiel.hand != null) _setze();
   }
@@ -114,7 +119,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
       c
         ..scale(m)
         ..translate(g.width / 2 + 1, g.height / 2 + 1);
-      Kuerzmaler.zettel(c, g, _spiel.saetze[i], i);
+      Kuerzmaler.zettel(c, g, _spiel.saetze[i], i, _ort);
     });
   }();
 
@@ -135,7 +140,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
     if (s.phase == Kuerzphase.streicht) return _beruehre(p, p);
     if (s.phase != Kuerzphase.waehlt) return;
     for (final (n, i) in s.stapel.indexed) {
-      if (i < s.stand || !_plan!.zettel(n).$1.contains(p)) continue;
+      if (!s.offen(i) || !_plan!.zettel(n).$1.contains(p)) continue;
       _falsch = i;
       return _hoere(s.nimm(i));
     }
@@ -196,7 +201,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
     if (was == null) return;
     final l = L.of(context), k = Klang.instanz, s = _spiel, w = widget.szene;
     void klinge(String n, double laut, [double hoehe = 1]) => k.spiele(n, laut: laut, tonhoehe: hoehe, spuerbar: false);
-    void sagt(String t, [String sonst = '']) => t.isEmpty ? melde(sonst.isEmpty ? null : sonst) : melde(t, wer: w.text('wer'));
+    void sagt(String t, [String sonst = '']) => t.isEmpty ? melde(sonst.isEmpty ? null : sonst) : melde(t, wer: _wer0.isEmpty ? null : _wer0);
     switch (was) {
       case Kuerzding.genommen:
         Haptics.selection();
@@ -209,6 +214,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
         _unten = false;
         if (!_gesagt) {
           _gesagt = true;
+          if (_ort == Kuerzort.besuch) klinge('regung_schere', 0.5);
           _launig('fragt', 1.8);
           sagt(w.text('zulang'), l.handgriff_kuerzen_zulang);
         } else {
@@ -226,6 +232,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
       case Kuerzding.gefragt:
         Haptics.medium();
         klinge('stift', 0.5);
+        if (_ort == Kuerzort.besuch) klinge('regung_schere', 0.5);
         _launig('fragt', 1.8);
         final f = w.worte('fehlt');
         sagt(f.isEmpty ? '' : f[(s.fragen - 1) % f.length], l.handgriff_kuerzen_fehlt);
@@ -240,13 +247,16 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
         s.dauer = math.max(1.9, (Vorleser.lies(context, s.saetze[s.hand!].kurz)?.inMilliseconds ?? 0) / 1000 + 0.9);
       case Kuerzding.gesagt:
         klinge('zettel', 0.4, 1.2);
-        _fort = (s.stand - 1, 0);
+        _fort = (s.durch.last, 0);
         _launig('gut', 1.8);
+        _klappert = 1;
+        if (_ort == Kuerzort.halle) klinge('gang_holz', 0.5, 1.5);
+        if (_ort == Kuerzort.amt) klinge('eigen_schluessel', 0.35);
         if (s.phase == Kuerzphase.weg) {
           klinge('bandstopp', 0.5);
           melde(w.text('weg'));
         } else {
-          sagt(s.saetze[s.stand - 1].gut);
+          sagt(s.saetze[s.durch.last].gut);
         }
       case Kuerzding.weg:
         break;
@@ -262,9 +272,10 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
         sagt(w.text('wieder'));
       case Kuerzding.fertig:
         Haptics.heavy();
-        klinge('zettel', 0.4, 1.2);
-        _fort = (s.stand - 1, 0);
-        sagt(s.saetze.last.gut);
+        klinge(_ort == Kuerzort.halle ? 'eigen_knie' : 'zettel', 0.4, 1.2);
+        _klappert = 1;
+        _fort = (s.durch.last, 0);
+        sagt(s.saetze[s.durch.last].gut);
         ruheTasten();
     }
     setState(() {});
@@ -296,7 +307,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
       _ueber = 0;
       _zuletzt = was;
     }
-    final h = amHoerer(_wer!, zeit.value, was: was);
+    final h = _ort == Kuerzort.telefon ? amHoerer(_wer!, zeit.value, was: was) : Kuerzorte.haltung(_ort, _wer!, zeit.value, was: was);
     return _letzte = _von == null || _ueber >= 1 ? h : Haltung.mische(_von!, h, Curves.easeInOut.transform(_ueber));
   }
 
@@ -308,6 +319,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
     _nah = math.min(1, _nah + dt / 0.28);
     _laune = math.max(0, _laune - dt);
     _wackel = math.max(0, _wackel - dt);
+    _klappert = math.max(0, _klappert - dt / 2.6);
     _druck = math.max(0, _druck - dt * 5);
     _ueber = math.min(1, _ueber + dt / 0.24);
     _schnee += ((s.phase == Kuerzphase.weg ? 1 - 0.22 * s.geklopft : 0) - _schnee) * (1 - math.exp(-dt * 12));
@@ -330,7 +342,7 @@ class _KuerzenState extends HandgriffZustand<Kuerzen> {
         Kuerzphase.fertig => '',
         Kuerzphase.weg => l.handgriff_kuerzen_klopf,
         Kuerzphase.waehlt => widget.szene.text('auftrag', l.handgriff_kuerzen_auftrag),
-        _ => l.handgriff_kuerzen_streich,
+        _ => widget.szene.text('streich', l.handgriff_kuerzen_streich),
       },
       stand: '${s.stand} / ${s.saetze.length}',
       onZurueck: widget.onZurueck,
@@ -367,17 +379,17 @@ class _Maler extends CustomPainter {
       ..clipPath(drueben);
     if (z._schnee < 0.98) {
       final h = z._haltung;
-      z._wer!.male(c, Offset(p.steht.dx - p.breite / 2, p.steht.dy - p.breite * Mime.hoehe * 0.84), p.breite, h, davor: () => Kuerzmaler.hoerer(c, z._wer!, h.kopfweg));
-      Kuerzmaler.flimmern(c, p, t);
+      z._wer!.male(c, Offset(p.steht.dx - p.breite / 2, p.steht.dy - p.breite * Mime.hoehe * 0.84), p.breite, h, davor: () => z._ort == Kuerzort.telefon ? Kuerzmaler.hoerer(c, z._wer!, h.kopfweg) : Kuerzorte.davor(c, z._ort, z._wer!, h, t, z._zuletzt));
+      z._ort == Kuerzort.telefon ? Kuerzmaler.flimmern(c, p, t) : Kuerzorte.vorn(c, p, z._ort, t, z._klappert);
     }
     Kuerzmaler.schnee(c, p, t, z._schnee);
     c.restore();
-    Kuerzmaler.kante(c, p);
+    Kuerzmaler.kante(c, p, z._ort);
 
     // Der Tisch mit allen Zetteln, die noch nicht gesagt sind.
     final vorn = s.hand != null, matt = vorn || s.phase == Kuerzphase.weg;
     for (final (n, i) in s.stapel.indexed) {
-      if (i < s.stand || i == s.hand) continue;
+      if (!s.offen(i) || i == s.hand) continue;
       final (r, w) = p.zettel(n);
       final b = z._bild(i), wackel = z._wackel > 0 && z._falsch == i ? math.sin(z._wackel * 40) * z._wackel : 0.0;
       c
@@ -426,7 +438,7 @@ class _Maler extends CustomPainter {
       ..translate(r.center.dx, r.center.dy)
       ..scale(r.width / p.gross.width, r.height / p.gross.height)
       ..translate(-p.gross.center.dx, -p.gross.center.dy);
-    Kuerzmaler.blatt(c, p.gross, i);
+    Kuerzmaler.blatt(c, p.gross, i, ort: z._ort);
     final f = Kuerzmaler.feld(p.gross).topLeft, lang = z._lang!, knapp = z._knapp!, u = s.phase == Kuerzphase.sagt ? Curves.easeInOut.transform(((s.seit - 0.25) / 0.6).clamp(0.0, 1.0)) : 0.0;
     var k = 0;
     for (final (n, w) in satz.worte.indexed) {
@@ -459,7 +471,7 @@ class _Maler extends CustomPainter {
       ..rotate(-0.5 * a)
       ..scale(k)
       ..translate(-p.gross.center.dx, -p.gross.center.dy);
-    Kuerzmaler.blatt(c, p.gross, i);
+    Kuerzmaler.blatt(c, p.gross, i, ort: z._ort);
     c.restore();
   }
 
