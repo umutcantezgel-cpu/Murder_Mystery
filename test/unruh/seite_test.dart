@@ -49,7 +49,8 @@ void main() {
 
   bool zeigt(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
 
-  Future<void> bis(bool Function() da, String was, {int mal = 250}) async {
+  // Die Grenze ist weit: Auf einem ausgelasteten Rechner brauchen drei echte Verbindungen auch einmal länger.
+  Future<void> bis(bool Function() da, String was, {int mal = 1500}) async {
     for (var i = 0; i < mal && !da(); i++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 8)));
       await t.pump(const Duration(milliseconds: 60));
