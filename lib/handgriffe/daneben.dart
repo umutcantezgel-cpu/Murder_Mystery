@@ -134,7 +134,7 @@ class _DanebenState extends AufgabeZustand<Daneben> {
       lebe();
       return true;
     }
-    if (e is KeyDownEvent && (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space)) {
+    if (e is KeyDownEvent && handgriffDruck.contains(k)) {
       _zeigeAuf(_punkt);
       return true;
     }
