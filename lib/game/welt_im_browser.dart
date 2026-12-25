@@ -148,7 +148,7 @@ extension _ImBrowser on MordakteGame {
     final stand = <Object?>[_phase, target.value, _tippMarke];
     for (final d in dinge) {
       if (!d.feld.overlaps(feld)) continue;
-      if (d.rang != 1 && !_ruhende.contains(d.malen)) return null;
+      if (!_ruhende.contains(d.malen)) return null;
       stand
         ..add(d.feld)
         ..add(d.tiefe);

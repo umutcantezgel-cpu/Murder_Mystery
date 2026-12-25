@@ -4396,11 +4396,16 @@ class MordakteGame extends Game with KeyboardEvents {
     final sparen = Schonung.an && _foto == null;
     if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet);
     _ruhende.clear();
+    // Was nur funkelt oder pulst, darf in einem aufgehobenen Feld liegen.
+    void Function(Canvas c) ruht(void Function(Canvas c) malen) {
+      _ruhende.add(malen);
+      return malen;
+    }
+
     void Function(Canvas c) steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) {
       if (!sparen || !ruhig) return malen;
       void zeige(Canvas c) => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
-      _ruhende.add(zeige);
-      return zeige;
+      return ruht(zeige);
     }
 
     // Wer in vollem Schritt geht, wiederholt sich. In der Sonne bekommt er eine andere Farbe.
@@ -4438,7 +4443,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: h.x + h.y + 1.0 + (prop != null ? 0.01 : 0),
         rang: 1,
         feld: zeichen(o),
-        malen: (c) => _markers!.hotspot(c, o, e.value, h.kind, _time, seed),
+        malen: ruht((c) => _markers!.hotspot(c, o, e.value, h.kind, _time, seed)),
       ));
     }
     // Freiwillige Funkelstellen der Szene (offene Abstecher): kühles Funkeln,
@@ -4453,7 +4458,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: g.x + g.y + 1.0,
         rang: 1,
         feld: zeichen(o),
-        malen: (c) => _markers!.hotspot(c, o, 'fresh', 'lab', _time, seed),
+        malen: ruht((c) => _markers!.hotspot(c, o, 'fresh', 'lab', _time, seed)),
       ));
     }
     // Items (Spuren: nur der Rauchfaden steht im Raum)
@@ -4465,7 +4470,7 @@ class MordakteGame extends Game with KeyboardEvents {
             tiefe: it.x + it.y,
             rang: 1,
             feld: Rect.fromLTRB(o.dx - 12, o.dy - 36, o.dx + 12, o.dy + 2),
-            malen: (c) => _markers!.traceSmoke(c, it.x, it.y, _time, it.id.hashCode % 7),
+            malen: ruht((c) => _markers!.traceSmoke(c, it.x, it.y, _time, it.id.hashCode % 7)),
           ));
         }
         continue;
@@ -4477,7 +4482,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: it.x + it.y,
         rang: 1,
         feld: zeichen(o.translate(0, -12)),
-        malen: (c) => _markers!.item(c, o, it.type, _time, seed),
+        malen: ruht((c) => _markers!.item(c, o, it.type, _time, seed)),
       ));
     }
     // NPCs
@@ -4588,11 +4593,12 @@ class MordakteGame extends Game with KeyboardEvents {
         if (!sp.bounds.overlaps(cull)) continue;
         final b = Spiegelglas.bild(sp.prop!, east: sp.east, x: x, y: y, blick: facing);
         if (b == null) continue;
+        void imGlas(Canvas c) => Spiegelglas.male(c, b, (c) => _fig.standing(c, Offset.zero, look, facing: b.blick, walk: walk, moveAmt: move, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time));
         items.add((
           tiefe: sp.depth + 0.004,
           rang: 1,
           feld: b.glas.getBounds(),
-          malen: (c) => Spiegelglas.male(c, b, (c) => _fig.standing(c, Offset.zero, look, facing: b.blick, walk: walk, moveAmt: move, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
+          malen: move < 0.02 ? ruht(imGlas) : imGlas,
         ));
       }
       // Auf ein Möbel kommt man nur, wenn die Sitzung einen hinsetzt (Dein Büro).
@@ -4634,7 +4640,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
       if (k.funkelt && !(_strasse?.nurBild ?? false)) {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
-        items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: (c) => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
+        items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: ruht((c) => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13))));
       }
     }
     // Was nach einer Berührung durch die Luft fliegt
