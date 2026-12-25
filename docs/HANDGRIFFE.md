@@ -927,6 +927,54 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `diktat`: jemandem etwas diktieren, der langsam schreibt
+
+Oben sitzt jemand am Tisch und schreibt, darunter oder daneben liegt sein Blatt groß da, mit seiner Hand und dem Bleistift. Unten liegen
+Zettel mit Stichworten durcheinander. Man nimmt den, der als Nächstes dran ist, und spricht den Satz Stück für Stück vor: tippen, warten,
+bis der Stift steht, wieder tippen. Ein Stück im Voraus behält er, bei zweien winkt er ab. Schweigt man zu lange, setzt er mitten im Satz
+einen Punkt, der immer dicker wird. Und manches Wort kommt falsch bei ihm an: Das tippt man auf dem Blatt an, gleich oder später. Erst
+wenn alles stimmt, kommt der letzte Punkt. Regeln: `diktat_spiel.dart`, Bilder: `bild/diktat.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer schreibt. So sieht er aus, und mit dieser Stimme spricht er. Eine Mütze liegt auf dem Tisch |
+| `saetze` | in der richtigen Reihenfolge, drei bis acht: `id`, `kurz`: das Stichwort auf dem Zettel, `text`: der Satz, `hoert`: was davon ankommt, derselbe Satz, in dem genau ein Wort anders ist, `gut`: was er sagt, wenn der Satz richtig dasteht, `frueh`: was er sagt, wenn der Satz noch nicht dran ist |
+| `kopf` | was oben auf dem Blatt steht |
+| `anfang`, `schnell`, `halb`, `offen`, `ende` | was zuerst dasteht, was er sagt, wenn man zu schnell spricht, wenn man mitten im Satz schweigt und wenn am Schluss noch etwas falsch ist, und was zuletzt auf einer Karte steht |
+| `falsch` | was er sagt, wenn man auf ein richtiges Wort zeigt, der Reihe nach |
+
+In Stücke geteilt wird von selbst: zwei bis vier Wörter, nach einem Komma ist immer Schluss. Der erste Tipp lässt den richtigen Zettel oder
+das falsche Wort leuchten, der zweite nimmt ihn oder verbessert es. Während des Diktierens spricht ein Tipp den Satz zu Ende.
+
+## `dienst`: einen Abend mit fremden Händen nachgehen
+
+Eine Taschenuhr zeigt, wie spät es ist, und auf einem Blatt stehen acht Zeilen durcheinander. Man nimmt die Zeile, die zu dieser Stunde
+gehört, und dann geht das Zimmer dazu auf: Man sieht nur die eigenen Hände in weißen Handschuhen und tut, was in der Zeile steht. Danach
+steht sie mit Tinte und Uhrzeit oben auf dem Blatt, und die Uhr rückt weiter. Die Handschuhe behalten, was sie berührt haben. Regeln:
+`dienst_spiel.dart`, Bilder: `bild/dienst.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `kopf` | was über dem Blatt steht, etwa der Wochentag. Die Uhrzeit kommt von selbst dazu |
+| `zeilen` | in der richtigen Reihenfolge, drei bis acht: `id`, `was`: das Zimmer, `um`: die Uhrzeit wie `11.05`, `text`: was auf dem Blatt steht, `gut`: was dasteht, wenn es getan ist, `frueh`: wenn die Zeile noch nicht dran war, `nie`: wenn man nach dem greift, was liegen bleiben soll |
+| `anfang`, `klirrt`, `ende` | was zuerst dasteht, was, wenn jemand mit dem Schlüsselring zu schnell geht, und was zum Schluss auf einer Karte steht |
+
+| Zimmer | Was man tut | Was liegen bleibt |
+| --- | --- | --- |
+| `tee` | die Kanne zur Tasse tragen, eingießen, ein Stück Zucker | das Milchkännchen |
+| `loeffel` | zwölf Löffel nebeneinander auslegen | die Dose mit dem Lappen |
+| `schluessel` | mit dem Ring durch die Halle, langsam, sonst klirrt er | |
+| `donner` | stillhalten, bis es dunkel ist | |
+| `lampen` | eine Kerze zu vier von fünf Lampen führen | die Lampe in der Mitte |
+| `silber` | ein Messer blank reiben und zu den anderen legen | |
+| `kissen` | ein Kissen aufschütteln, vor das Feuer tragen, davor knien | |
+| `klopfen` | zweimal anklopfen, in neuen Handschuhen | |
+
+Ein neues Zimmer braucht eine Zeile in `Dienstmotiv` mit seinen Griffen (`Traegt`, `Reibt`, `Klopft`, `Wartet`, `Weckt`) und zwei
+Funktionen in `Dienstmaler`: was stillsteht (`zimmer`) und was sich rührt (`dinge`). Ein Zimmer ist 60 mal 46 Einheiten groß, alles
+Wichtige gehört zwischen 6 und 54, weil hohe Bildschirme die Ränder abschneiden. Der erste Tipp lässt die richtige Zeile leuchten, der
+zweite nimmt sie, und im Zimmer tun es die Hände von selbst.
+
 ## `souffleur`: flüstern und schweigen
 
 Jemand steht auf der Bühne, spielt eine Stelle vor und bleibt dann hängen. Man sitzt darunter im Kasten, und die Karten mit den Sätzen

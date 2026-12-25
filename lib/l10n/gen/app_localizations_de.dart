@@ -11167,6 +11167,96 @@ class LDe extends L {
       'Hier kannst du nichts falsch machen. Geh einfach mit.';
 
   @override
+  String get handgriff_diktat_auftrag =>
+      'Such den nächsten Satz aus und diktiere ihn.';
+
+  @override
+  String get handgriff_diktat_hilfe =>
+      'Such den nächsten Satz aus. Tippe für jedes Stück, sobald der Stift ruht.';
+
+  @override
+  String get handgriff_diktat_sag =>
+      'Tippe und sprich weiter, sobald der Stift ruht.';
+
+  @override
+  String get handgriff_diktat_pruefe =>
+      'Ein Wort stimmt nicht. Tippe es auf dem Blatt an.';
+
+  @override
+  String get handgriff_diktat_frueh => 'Da fehlt vorher noch etwas.';
+
+  @override
+  String get handgriff_diktat_schnell => 'Langsam. Ich schreibe noch.';
+
+  @override
+  String get handgriff_diktat_halb => 'Punkt? Oder kommt da noch etwas?';
+
+  @override
+  String get handgriff_diktat_stimmt => 'Das steht richtig da.';
+
+  @override
+  String get handgriff_diktat_offen => 'Da stimmt noch ein Wort nicht.';
+
+  @override
+  String get handgriff_diktat_tipp_satz => 'Dieser Satz kommt als Nächstes.';
+
+  @override
+  String get handgriff_diktat_tipp_wort => 'Dieses Wort hat niemand gesagt.';
+
+  @override
+  String get handgriff_diktat_tipp_selbst =>
+      'Du sprichst, und der Stift kommt mit.';
+
+  @override
+  String get handgriff_dienst_auftrag =>
+      'Sieh auf die Uhr. Welche Zeile gehört hierher?';
+
+  @override
+  String get handgriff_dienst_hilfe =>
+      'Such die Zeile, die zur Uhrzeit passt, und tu, was darin steht.';
+
+  @override
+  String get handgriff_dienst_frueh => 'Um diese Zeit war etwas anderes dran.';
+
+  @override
+  String get handgriff_dienst_nie => 'Das bleibt liegen.';
+
+  @override
+  String get handgriff_dienst_klirrt =>
+      'Es hat geklirrt. Warte einen Moment, dann geh langsamer.';
+
+  @override
+  String get handgriff_dienst_tragen =>
+      'Nimm es in die Hand und bring es hinüber.';
+
+  @override
+  String get handgriff_dienst_leise => 'Langsam, damit nichts klirrt.';
+
+  @override
+  String get handgriff_dienst_reiben => 'Reib, bis es glänzt.';
+
+  @override
+  String get handgriff_dienst_schuetteln => 'Tippe, bis es wieder rund ist.';
+
+  @override
+  String get handgriff_dienst_klopfen => 'Tippe an die Tür.';
+
+  @override
+  String get handgriff_dienst_giessen => 'Halte gedrückt und gieß ein.';
+
+  @override
+  String get handgriff_dienst_warten => 'Halte gedrückt und bleib still.';
+
+  @override
+  String get handgriff_dienst_lampen => 'Führ die Kerze zu den Lampen.';
+
+  @override
+  String get handgriff_dienst_tipp_zeile => 'Diese Zeile ist jetzt dran.';
+
+  @override
+  String get handgriff_dienst_tipp_tun => 'Die Hände wissen, was sie tun.';
+
+  @override
   String get handgriff_souffleur_auftrag =>
       'Flüstere den Satz, der zu dem passt, was gespielt wird.';
 

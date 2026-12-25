@@ -92,7 +92,7 @@ class Haltung {
 
 /// Wer etwas vormacht: Rumpf und Kopf als Bilder, dazu Arme, die überallhin reichen.
 class Mime {
-  Mime(LookDef look, double breite, double dichte) : _maler = PortraitPainter(look: look, background: false, fein: true), _px = math.min(620, breite * dichte) {
+  Mime(LookDef look, double breite, double dichte, {this.haut}) : _maler = PortraitPainter(look: look, background: false, fein: true), _px = math.min(620, breite * dichte) {
     final g = Size(_px, _px * hoehe);
     masse = _maler.masse(_px);
     _rumpf = rastere(g, (c) {
@@ -110,6 +110,9 @@ class Mime {
 
   final PortraitPainter _maler;
   final double _px;
+
+  /// Wer keine Handschuhe trägt, dessen Hände haben diese Farbe.
+  final Color? haut;
   late final ({double hoch, double mass, double dreh, double kopf, double schulter, double schulterY, double auge, double mund, double kinn, double oben}) masse;
   late final ui.Image _rumpf;
   late final Color _aermel;
@@ -303,7 +306,7 @@ class Mime {
     }
     // Eine Falte in der Armbeuge.
     c.drawLine(knick + n * -1.5 * seite.sign, knick + n * 2.6 * seite.sign, _strich(ton(f, -0.4).withValues(alpha: 0.6), 0.7));
-    Mime.hand(c, ort, hand);
+    Mime.hand(c, ort, hand, haut: haut);
     final wisch = rechts ? h.wischB : h.wischA;
     if (wisch > 0.02) {
       final p = _strich(Color.fromRGBO(255, 255, 255, 0.7 * wisch), 0.9);
@@ -325,7 +328,9 @@ class Mime {
       ..close();
   }
 
-  static void hand(Canvas c, Offset o, Hand h) {
+  /// [haut]: ohne Handschuh, in dieser Farbe.
+  static void hand(Canvas c, Offset o, Hand h, {Color? haut}) {
+    final weiss = haut ?? _weiss, rand = haut == null ? _rand : ton(haut, -0.52), naht = haut == null ? _naht : ton(haut, -0.2);
     c
       ..save()
       ..translate(o.dx, o.dy)
@@ -357,40 +362,40 @@ class Mime {
     const breit = 3.1;
     final ballen = Path()..addRRect(RRect.fromRectAndCorners(const Rect.fromLTRB(-5.1, -5.4, 5.1, 6), topLeft: const Radius.circular(3), topRight: const Radius.circular(3), bottomLeft: const Radius.circular(3.4), bottomRight: const Radius.circular(3.4)));
     final bund = Path()..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-4.8, 5, 4.8, 8.6), const Radius.circular(1.4)));
-    c.drawPath(bund, _strich(_rand, 1.2));
+    c.drawPath(bund, _strich(rand, 1.2));
     void glied(int i) {
       c
-        ..drawPath(finger[i], _strich(_rand, breit + 1.2))
-        ..drawPath(finger[i], _strich(_weiss, breit));
+        ..drawPath(finger[i], _strich(rand, breit + 1.2))
+        ..drawPath(finger[i], _strich(weiss, breit));
     }
 
     for (final i in const [4, 3, 2, 1]) {
       glied(i);
     }
     c
-      ..drawPath(ballen, _strich(_rand, 1.2))
-      ..drawPath(ballen, Paint()..color = _weiss);
+      ..drawPath(ballen, _strich(rand, 1.2))
+      ..drawPath(ballen, Paint()..color = weiss);
     // Wo Finger gestreckt sind, geht der Handteller ohne Strich in sie über, eingeschlagene liegen als Wülste davor.
     for (final i in const [4, 3, 2, 1]) {
       if (h.f[i] > 0.35 || i == 1 && h.kneif > 0.5) {
-        c.drawPath(finger[i], _strich(_weiss, breit));
+        c.drawPath(finger[i], _strich(weiss, breit));
       } else {
         final p = wurzel[i] + const Offset(0, 0.6);
-        c.drawLine(p, p + const Offset(0, 4.2), _strich(_rand, breit + 0.5));
-        c.drawLine(p, p + const Offset(0, 4.2), _strich(_weiss, breit - 0.3));
+        c.drawLine(p, p + const Offset(0, 4.2), _strich(rand, breit + 0.5));
+        c.drawLine(p, p + const Offset(0, 4.2), _strich(weiss, breit - 0.3));
       }
     }
     final auf = (h.f[2] + h.f[3]) / 2;
     if (auf > 0.5) {
       for (final x in const [-1.9, 0.0, 1.9]) {
-        c.drawLine(Offset(x, -1.4), Offset(x * 0.8, 2.4), _strich(_naht.withValues(alpha: (auf - 0.5) * 2), 0.6));
+        c.drawLine(Offset(x, -1.4), Offset(x * 0.8, 2.4), _strich(naht.withValues(alpha: (auf - 0.5) * 2), 0.6));
       }
     }
     glied(0);
     c
-      ..drawPath(Path()..addOval(const Rect.fromLTRB(1.4, -2.6, 5, 3.6)), Paint()..color = _weiss)
-      ..drawPath(bund, Paint()..color = _weiss)
-      ..drawLine(const Offset(-4.4, 5.6), const Offset(4.4, 5.6), _strich(_naht, 0.5))
+      ..drawPath(Path()..addOval(const Rect.fromLTRB(1.4, -2.6, 5, 3.6)), Paint()..color = weiss)
+      ..drawPath(bund, Paint()..color = weiss)
+      ..drawLine(const Offset(-4.4, 5.6), const Offset(4.4, 5.6), _strich(naht, 0.5))
       ..restore();
   }
 }

@@ -142,6 +142,10 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn das Bild noch nicht dran ist
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'souffleur' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
+        if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
+            return teil  # was dasteht, wenn die Zeile noch nicht dran ist oder man nach dem Falschen greift
+        if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'diktat' in t for _, w, t in b.texte):
+            return teil  # was gefragt wird, wenn der Satz noch nicht dran ist, und was davon ankommt
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
@@ -528,6 +532,44 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             elif t.typ == 'daneben':
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('satz', 'kopf', 'anfang', 'schnell', 'halb', 'offen', 'daneben') and szene['handgriff'] == 'diktat':
+            if t.typ == 'satz':
+                # `+satz taler`, in der richtigen Reihenfolge, mit `# ` und dem Stichwort auf dem Zettel, darunter der Satz und in der
+                # nächsten Zeile, was gesagt wird, wenn er richtig dasteht. Mit `! `, was gefragt wird, wenn er noch nicht dran ist, mit
+                # `? `, was ankommt: derselbe Satz, genau ein Wort ist anders
+                if not zeilen:
+                    raise Fehler(f'Zeile {t.nr}: `+satz` braucht einen Satz')
+                x = {'id': t.id, 'kurz': titel(t), 'text': zusammen(d, zeilen[:1])}
+                if zeilen[1:]:
+                    x['gut'] = zusammen(d, zeilen[1:])
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                if t.worte_text('?'):
+                    x['hoert'] = zusammen(d, t.worte_text('?'))
+                    for a, b in ((x['text'], x['hoert']), (d.en[x['text']], d.en[x['hoert']])):
+                        a, b = a.split(), b.split()
+                        if len(a) != len(b) or sum(v != w for v, w in zip(a, b)) != 1:
+                            raise Fehler(f'Zeile {t.nr}: in „{" ".join(b)}“ muss genau ein Wort anders sein')
+                szene.setdefault('saetze', []).append(x)
+            elif t.typ == 'daneben':
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('zeile', 'kopf', 'anfang', 'klirrt') and szene['handgriff'] == 'dienst':
+            if t.typ == 'zeile':
+                # `+zeile tee um=10.00`, in der richtigen Reihenfolge, mit `# ` und dem, was im Plan steht, darunter, was dasteht, wenn
+                # es getan ist, mit `! `, wenn es noch nicht dran war, mit `? `, wenn man nach dem greift, was liegen bleiben soll
+                was = t.werte.get('was', t.id)
+                if was not in ('tee', 'loeffel', 'schluessel', 'donner', 'lampen', 'silber', 'kissen', 'klopfen'):
+                    raise Fehler(f'Zeile {t.nr}: das Zimmer „{was}“ gibt es nicht')
+                if not re.fullmatch(r'\d{1,2}\.\d\d', t.werte.get('um', '')):
+                    raise Fehler(f'Zeile {t.nr}: `um=` braucht eine Uhrzeit wie 10.05')
+                szene.setdefault('zeilen', []).append({'id': t.id, 'was': was, 'um': t.werte['um'], 'text': titel(t), 'gut': zusammen(d, zeilen)}
+                    | {w: zusammen(d, t.worte_text(z)) for z, w in (('!', 'frueh'), ('?', 'nie')) if t.worte_text(z)})
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

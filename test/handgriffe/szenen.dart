@@ -754,6 +754,43 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const diktatSzene = <String, Object?>{
+  'handgriff': 'diktat',
+  'id': 'diktat',
+  'titel': 'Der ganze Sachverhalt',
+  'auftrag': 'Diktiere, was geschah.',
+  'kopf': 'Sachverhalt',
+  'schnell': 'Langsam.',
+  'halb': 'Punkt?',
+  'offen': 'Da stimmt etwas nicht.',
+  'falsch': ['Das stimmt so.'],
+  'saetze': [
+    {'id': 'taler', 'kurz': 'Der Taler', 'text': 'Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.', 'gut': 'Ach so, der Taler.', 'hoert': 'Beim großen Gelächter verschwand der Falter aus Versehen in einer Strickjacke.'},
+    {'id': 'heft', 'kurz': 'Das Heft', 'text': 'Merle fand in ihrem Heft einen halben Satz und bekam Angst.', 'gut': 'Kein Schatz.', 'frueh': 'Welches Heft?', 'hoert': 'Merle fand in ihrem Heft einen halben Schatz und bekam Angst.'},
+    {'id': 'zwei', 'kurz': 'Zwei Minuten', 'text': 'Sie legte ihn trotzdem zurück, zwei Minuten zu früh.', 'gut': 'Zu früh.'},
+    {'id': 'ganz', 'kurz': 'Der ganze Satz', 'text': 'Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.', 'gut': 'Den ganzen.', 'frueh': 'Heute?'},
+  ],
+};
+
+const dienstSzene = <String, Object?>{
+  'handgriff': 'dienst',
+  'id': 'dienst',
+  'titel': 'Der wahre Mittwoch',
+  'auftrag': 'Geh den Abend nach.',
+  'kopf': 'Mittwoch',
+  'klirrt': 'Das hat man oben gehört.',
+  'zeilen': [
+    {'id': 'tee', 'was': 'tee', 'um': '10.00', 'text': 'Tee ins Arbeitszimmer.', 'gut': 'Heiß.', 'nie': 'Keine Milch.'},
+    {'id': 'loeffel', 'was': 'loeffel', 'um': '10.30', 'text': 'Zwölf Löffel bereitlegen.', 'gut': 'Zwölf.', 'frueh': 'Erst der Tee.'},
+    {'id': 'schluessel', 'was': 'schluessel', 'um': '11.05', 'text': 'Durch die Halle. Leise.', 'gut': 'Fast kein Laut.'},
+    {'id': 'donner', 'was': 'donner', 'um': '11.10', 'text': 'Zum Donner.', 'gut': 'Dunkel.', 'frueh': 'Noch ist es still.'},
+    {'id': 'lampen', 'was': 'lampen', 'um': '11.20', 'text': 'Alle Lampen anzünden. Eine nicht.', 'gut': 'Vier Lampen.', 'nie': 'Diese nicht.'},
+    {'id': 'silber', 'was': 'silber', 'um': '11.25', 'text': 'Silber zu Silber.', 'gut': 'Es glänzt.'},
+    {'id': 'kissen', 'was': 'kissen', 'um': '11.35', 'text': 'Das Kissen aufschütteln.', 'gut': 'Rund.'},
+    {'id': 'klopfen', 'was': 'klopfen', 'um': '11.40', 'text': 'Anklopfen. Zweimal.', 'gut': 'Niemand.'},
+  ],
+};
+
 const souffleurSzene = <String, Object?>{
   'handgriff': 'souffleur',
   'id': 'souffleur',

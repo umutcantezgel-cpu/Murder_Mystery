@@ -1702,11 +1702,9 @@
   },
   {
    "id": "r_sachverhalt9",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der ganze Sachverhalt",
-   "text": [
-    "Mosers Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?"
-   ],
+   "text": [],
    "hilfen": [
     "Erst verschwindet etwas, dann stellt jemand eine Dose hin.",
     "Der halbe Satz kam um zwölf nach elf, der Taler kam zwei vor zwölf zurück.",
@@ -1715,14 +1713,69 @@
    "geloest": [
     "Moser liest es noch einmal durch. Dann setzt er einen Punkt. Man hört ihn bis zum Kamin."
    ],
-   "teile": [
-    "Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.",
-    "Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurückbringt.",
-    "Merle fand in ihrem Heft einen halben Satz und bekam Angst.",
-    "Sie legte den Taler trotzdem zurück, zwei Minuten zu früh.",
-    "Im Dunkeln packte der Burgwart sie zum Spaß, und sie wehrte sich.",
-    "Heute früh um sieben hat er ihr den ganzen Satz vorgelesen."
-   ]
+   "szene": {
+    "titel": "Der ganze Sachverhalt",
+    "auftrag": "Sag Moser, was geschah, Stück für Stück. Er schreibt langsam.",
+    "handgriff": "diktat",
+    "wer": "moser",
+    "kopf": "Sachverhalt",
+    "anfang": "Such den nächsten Satz aus. Sprich ein Stück, warte auf den Stift.",
+    "schnell": "Langsam. Ich hab nur die eine Hand.",
+    "halb": "Da setz ich jetzt einen Punkt. Oder kommt noch was?",
+    "offen": "Ich les noch einmal alles vor. Irgendwas hab ich mir da eingebildet.",
+    "falsch": [
+     "Doch, doch. Das hast du so gesagt.",
+     "Das Wort kenn ich. Das schreib ich seit zweiunddreißig Jahren richtig."
+    ],
+    "saetze": [
+     {
+      "id": "taler",
+      "kurz": "Der Taler",
+      "text": "Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.",
+      "gut": "Ach so, der Taler. Ich hab mich schon gewundert.",
+      "hoert": "Beim großen Gelächter verschwand der Falter aus Versehen in einer Strickjacke."
+     },
+     {
+      "id": "versprechen",
+      "kurz": "Das Versprechen",
+      "text": "Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurückbringt.",
+      "gut": "Zurückbringt. Gesungen hat er dann später.",
+      "frueh": "Wer soll was zurückbringen? Da fehlt mir der Anfang.",
+      "hoert": "Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurücksingt."
+     },
+     {
+      "id": "heft",
+      "kurz": "Merles Heft",
+      "text": "Merle fand in ihrem Heft einen halben Satz und bekam Angst.",
+      "gut": "Ein Satz. Kein Schatz. Schade eigentlich.",
+      "frueh": "Langsam. Was hat ihr Heft damit zu tun? Da war doch vorher noch etwas.",
+      "hoert": "Merle fand in ihrem Heft einen halben Schatz und bekam Angst."
+     },
+     {
+      "id": "zwei",
+      "kurz": "Zwei Minuten",
+      "text": "Sie legte den Taler trotzdem zurück, zwei Minuten zu früh.",
+      "gut": "Zwei Minuten zu früh. Das unterstreich ich.",
+      "frueh": "Trotzdem? Trotz was denn?"
+     },
+     {
+      "id": "dunkel",
+      "kurz": "Im Dunkeln",
+      "text": "Im Dunkeln packte der Burgwart sie zum Spaß, und sie wehrte sich.",
+      "gut": "Also keine Ski. Gut. Das hätt ich in der Kreisstadt schlecht erklären können.",
+      "frueh": "Im Dunkeln? Bei mir brennen die Kerzen noch.",
+      "hoert": "Im Dunkeln packte der Burgwart Ski zum Spaß, und sie wehrte sich."
+     },
+     {
+      "id": "ganz",
+      "kurz": "Der ganze Satz",
+      "text": "Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.",
+      "gut": "Den ganzen. So lang war bei mir noch kein Sachverhalt.",
+      "frueh": "Heute früh? Ich bin noch bei gestern."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_saetze9",

@@ -966,6 +966,30 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "diktat": {
+   "name": [
+    "Diktat",
+    "Dictation"
+   ],
+   "text": [
+    "Satz für Satz vorsprechen, nicht schneller als der Bleistift, und finden, was falsch angekommen ist.",
+    "Dictate sentence by sentence, no faster than the pencil, and find what was misheard."
+   ],
+   "was": "feder",
+   "farbe": "3D5245"
+  },
+  "dienst": {
+   "name": [
+    "Butlerpflicht",
+    "Butler’s duties"
+   ],
+   "text": [
+    "Weiße Handschuhe an, Uhr lesen, und den Abend eines Butlers Zeile für Zeile nachgehen.",
+    "White gloves on, read the watch, and walk through a butler’s evening line by line."
+   ],
+   "was": "glocke",
+   "farbe": "4A5570"
+  },
   "souffleur": {
    "name": [
     "Souffleurkasten",
