@@ -20,6 +20,7 @@ import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
+import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
@@ -128,8 +129,24 @@ void main() {
               stdout.writeln(funde.last);
             }
           }
-          // Ein Gespräch hat keine Tipps: Darin führt jede Antwort weiter, `durchspiel_test.dart` geht sie durch.
-          if (tipp && art != 'befragen') {
+          // Ein Gespräch hat keine Tipps: Wer nur ungeduldig auf A oder auf irgendetwas tippt, muss trotzdem ans Ende kommen.
+          if (tipp && art == 'befragen') {
+            final irgendwas = [find.byKey(const Key('befragen-halten')), find.byWidgetPredicate((w) => w is Antwortbalken), find.byWidgetPredicate((w) => w is MKnopf && w.art == MKnopfArt.haupt && w.onPressed != null)];
+            for (var n = 0; n < 500 && !fertig; n++) {
+              await t.pump(const Duration(milliseconds: 150));
+              await t.pump(const Duration(milliseconds: 150));
+              if (tasten) {
+                await t.sendKeyEvent(LogicalKeyboardKey.enter);
+              } else if (irgendwas[n % 3].hitTestable() case final ziel when ziel.evaluate().isNotEmpty) {
+                await t.tapAt(t.getCenter(ziel.at(n % ziel.evaluate().length)));
+              }
+            }
+            if (!fertig) {
+              funde.add('[$geraet $sprache] ${r.id} ($art): mit blindem Drücken nicht zu Ende, Fokus auf ${FocusManager.instance.primaryFocus?.debugLabel}');
+              stdout.writeln(funde.last);
+              if (bild != null) await knipse('offen_${art}_${r.id}');
+            }
+          } else if (tipp) {
             var mal = 0;
             for (var n = 0; n < 700 && !fertig; n++) {
               await t.pump(const Duration(milliseconds: 100));

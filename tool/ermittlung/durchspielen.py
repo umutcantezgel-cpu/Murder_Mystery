@@ -7,6 +7,7 @@
 
 Nennt am Ende jeden Fund einmal. Bilder dazu liegen in build/bild/durchspiel/. ZUGLEICH=2 schont kleine Rechner.
 TASTEN=1 spielt nur mit den Tasten, die auch der Controller hat, am großen Bild. NEUSTART=1 beendet die App mitten in Szenen.
+WILD=1 drückt dazwischen blind herum und geht auch einmal hinaus, danach muss es trotzdem weitergehen.
 OHNE_NETZ=1 lässt ab der Titelseite jede Datei ausfallen.
 ABGEBEN=1 löst nichts selbst, sondern gibt jede Aufgabe nach fünf Tipps ab.
 """
