@@ -9516,6 +9516,9 @@ class LEn extends L {
   String get befragen_haelt => 'Do not let go …';
 
   @override
+  String get befragen_wartet => 'Not a word now. Just wait …';
+
+  @override
   String get befragen_weiter => 'Continue';
 
   @override
@@ -16385,6 +16388,13 @@ class LEn extends L {
 
   @override
   String get bunt_tat_geist => 'the ghost';
+
+  @override
+  String get warte_laedt => 'Just a moment …';
+
+  @override
+  String get warte_fehler =>
+      'Something’s missing here. The connection may have dropped for a moment.';
 
   @override
   String get unruh_titel => 'The House of Unruh';

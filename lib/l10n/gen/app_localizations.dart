@@ -15763,6 +15763,12 @@ abstract class L {
   /// **'Nicht loslassen …'**
   String get befragen_haelt;
 
+  /// Das Schweigen läuft nach einem kurzen Tipp von allein weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Wort jetzt. Warte einfach ab …'**
+  String get befragen_wartet;
+
   /// Nächster Schritt im Gespräch.
   ///
   /// In de, this message translates to:
@@ -26440,6 +26446,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'das Gespenst'**
   String get bunt_tat_geist;
+
+  /// No description provided for @warte_laedt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht es los …'**
+  String get warte_laedt;
+
+  /// No description provided for @warte_fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt gerade etwas. Vielleicht ist das Netz kurz weg.'**
+  String get warte_fehler;
 
   /// No description provided for @unruh_titel.
   ///

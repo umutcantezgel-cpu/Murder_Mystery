@@ -9552,6 +9552,9 @@ class LDe extends L {
   String get befragen_haelt => 'Nicht loslassen …';
 
   @override
+  String get befragen_wartet => 'Kein Wort jetzt. Warte einfach ab …';
+
+  @override
   String get befragen_weiter => 'Weiter';
 
   @override
@@ -16430,6 +16433,13 @@ class LDe extends L {
 
   @override
   String get bunt_tat_geist => 'das Gespenst';
+
+  @override
+  String get warte_laedt => 'Gleich geht es los …';
+
+  @override
+  String get warte_fehler =>
+      'Hier fehlt gerade etwas. Vielleicht ist das Netz kurz weg.';
 
   @override
   String get unruh_titel => 'Das Haus Unruh';

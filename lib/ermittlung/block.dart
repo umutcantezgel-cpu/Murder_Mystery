@@ -9,6 +9,7 @@ import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import 'bausteine.dart';
 import 'kapitel.dart';
+import 'passtext.dart';
 import 'stand.dart';
 import 'weiter.dart';
 
@@ -119,12 +120,23 @@ class _Zettel extends StatelessWidget {
   final VoidCallback? onTap;
   final double strich;
 
+  /// Neben den drei Knöpfen bleibt am kleinen Handy wenig Platz: Lange Sätze schreibt die Hand enger.
+  (double, int) _enger(BuildContext context) {
+    final rand = MediaQuery.paddingOf(context).horizontal + 5 * MMass.s8 + 3 * 52 + 6 + 26;
+    return passendeStufe(
+      text,
+      MDruckSchrift.hand.copyWith(height: 1.02),
+      [(_hand(20), 3), (_hand(17), 5), (_hand(15.5), 7)],
+      platz: math.max(60, math.min(MediaQuery.sizeOf(context).width - rand, 528)),
+      skala: MediaQuery.textScalerOf(context),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
     final breit = MRahmen.doppelseite(context);
-    // Neben den Knöpfen bleibt am kleinen Handy wenig Platz: Lange Sätze schreibt die Hand enger.
-    final eng = !breit && text.length > 54 && MediaQuery.sizeOf(context).width < 520;
+    final (groesse, zeilen) = breit ? (_hand(25), 3) : _enger(context);
     return Semantics(
       button: true,
       child: DecoratedBox(
@@ -144,7 +156,7 @@ class _Zettel extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 52),
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(12, 5, breit ? 20 : 14, 7),
-                        child: Center(widthFactor: 1, child: Tintenzeile(text, stil: MDruckSchrift.hand.copyWith(fontSize: _hand(breit ? 25 : (eng ? 17 : 20)), height: 1.02), strich: strich, zeilen: eng ? 5 : 3)),
+                        child: Center(widthFactor: 1, child: Tintenzeile(text, stil: MDruckSchrift.hand.copyWith(fontSize: groesse, height: 1.02), strich: strich, zeilen: zeilen)),
                       ),
                     ),
                   ),

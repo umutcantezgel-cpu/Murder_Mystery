@@ -45,7 +45,7 @@ class GeschichteSeite extends StatefulWidget {
 }
 
 class _GeschichteSeiteState extends State<GeschichteSeite> {
-  late final Future<_Alles> _alles = _laden();
+  late Future<_Alles> _alles = _laden();
   late String? _teil = widget.teil;
 
   @override
@@ -69,7 +69,10 @@ class _GeschichteSeiteState extends State<GeschichteSeite> {
             return Scaffold(
               backgroundColor: MFarben.von(context).grund,
               body: MRahmen(
-                aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
+                aktionen: [
+                  if (snap.hasError) MKnopf(text: l.abend_nochmal, icon: Icons.replay_rounded, onPressed: () => setState(() { _alles = _laden(); })),
+                  MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei)),
+                ],
                 child: Text(snap.hasError ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
               ),
             );

@@ -86,7 +86,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     unawaited(_lade());
   }
 
-  bool _geladen = false;
+  bool _geladen = false, _warDraussen = false;
 
   Future<void> _lade() async {
     try {
@@ -181,6 +181,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     if (a != Auflagenart.keine) _karte?.hebeKamera(false);
     _karte?.halte(a != Auflagenart.keine);
     if (a == Auflagenart.keine) {
+      _warDraussen = true;
       _karte?.enttarne();
       _fokus.requestFocus();
       _zeigeNeues();
@@ -273,7 +274,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     auf(Auflagenart.blende);
     setState(() => _geladen = false);
     was();
-    await _neueKarte(bei: bei ?? [ort.$1, ort.$2], blick: bei == null ? ort.$3 : null);
+    try {
+      await _neueKarte(bei: bei ?? [ort.$1, ort.$2], blick: bei == null ? ort.$3 : null);
+    } catch (e, s) {
+      debugPrint('Altstadt: $e\n$s');
+      if (mounted) setState(() => _fehler = e);
+    }
   }
 
   void bleibSitzen() => unawaited(_wechsle(leben!.bleibSitzen));
@@ -327,7 +333,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         // Mitten im Gespräch geht es weiter, sonst ginge ein Schritt verloren.
         if (_gespraech!.antworten.isEmpty || _zeile + 1 < _gespraech!.zeilen.length) _weiterReden();
       case Auflagenart.blende:
-        if (_fehler != null) _verlasse();
+        // Vor dem ersten Schritt hinaus führt Zurück wieder weg, auch solange noch geladen wird.
+        if (_fehler != null || !_warDraussen) {
+          _verlasse();
+        } else if (_geladen) {
+          auf(Auflagenart.keine);
+        }
       default:
         auf(Auflagenart.keine);
     }
