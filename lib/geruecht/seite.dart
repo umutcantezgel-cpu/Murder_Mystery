@@ -154,18 +154,18 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with AmTisch<Ger
     switch (t.phase) {
       case Geruechtphase.zeichnen:
         _stelltAuf = false;
-        klang.spiele('blatt', laut: 0.7);
+        klang.spiele('zettel_weiter', varianten: 3, laut: 0.7);
       case Geruechtphase.raten:
-        klang.spiele('aufhorchen', laut: 0.6);
+        klang.spiele('zettel_weiter', varianten: 3, laut: 0.7);
       case Geruechtphase.lesen:
         final z = t.zettel[t.liest], st = z.stationen;
         if (t.offen == 0) return klang.spiele('blatt', laut: 0.7);
         final e = z.eintraege[st[t.offen - 1]];
-        if (e.satz != null) klang.spiele(e.treffer == 3 ? 'erfolg' : (e.treffer == 0 ? 'pech' : 'stempel'), laut: 0.6, nach: const Duration(milliseconds: 350));
+        if (e.satz != null) klang.spiele(e.treffer == 3 ? 'geruecht_heil' : (e.treffer == 0 ? 'geruecht_verdreht' : 'geruecht_halb'), laut: 0.6, nach: const Duration(milliseconds: 350));
       case Geruechtphase.wahl:
         klang.spiele('glocke', laut: 0.5);
       case Geruechtphase.zeitung:
-        klang.einmal('szene_zeitungauf', laut: 0.7);
+        klang.einmal('druckmaschine', laut: 0.7);
         if (_titelblatt case final b?) unawaited(Titelmappe.hefteAb(b));
       case Geruechtphase.ende:
         klang.spiele('erfolg', laut: 0.8);
@@ -324,7 +324,7 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with AmTisch<Ger
           icon: Icons.person_rounded,
           gross: true,
           onPressed: () {
-            Klang.instanz.spiele('blatt', laut: 0.5);
+            Klang.instanz.spiele('zettel_weiter', varianten: 3, laut: 0.6);
             _uebernommen = t.schritt;
             (runde as Reihumrunde).gibWeiter(wer.id);
             setState(() {});
@@ -408,7 +408,7 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with AmTisch<Ger
       walze: _walze,
       onWalze: (i) => setState(() => _walze = i),
       onTeil: (i, teil) {
-        Klang.instanz.spiele('tippen', varianten: 3, laut: 0.5);
+        Klang.instanz.spiele('walze_sitzt', varianten: 2, laut: 0.5);
         setState(() {
           _wahl = [..._wahl]..[i] = teil;
           // Weiter zur nächsten Walze, auf der noch nichts steht.

@@ -108,17 +108,20 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
                       child: Center(
                         child: RotatedBox(
                           quarterTurns: 1,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                l.kasse_einlass,
-                                textScaler: TextScaler.noScaling,
-                                style: MRohSchrift.titel.copyWith(fontSize: 25, height: 1, letterSpacing: 2.4, color: const Color(0xFFB3301F)),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_upward_rounded, size: 20, color: Color(0xFFB3301F)),
-                            ],
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  l.kasse_einlass,
+                                  textScaler: TextScaler.noScaling,
+                                  style: MRohSchrift.titel.copyWith(fontSize: 25, height: 1, letterSpacing: 2.4, color: const Color(0xFFB3301F)),
+                                ),
+                                const SizedBox(width: 8),
+                                const Icon(Icons.arrow_upward_rounded, size: 20, color: Color(0xFFB3301F)),
+                              ],
+                            ),
                           ),
                         ),
                       ),

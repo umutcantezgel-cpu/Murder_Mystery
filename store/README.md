@@ -94,13 +94,31 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 - **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
 
 ## Stimmen, die Handys nachladen
-Ab 200 MB fragen beide Läden bei mobilen Daten nach. Die Stimmen der langen Geschichte bleiben deshalb aus der Handy-App
-heraus: Beim Öffnen eines Kapitels holt sie die App von der Web-Fassung (`lib/geraet/stimmlager.dart`).
+Ab 200 MB fragen beide Läden bei mobilen Daten nach, ab 500 MB nimmt Google Play das Basismodul nicht mehr an
+([Google](https://support.google.com/googleplay/android-developer/answer/9859372), nachgelesen am 25.12.2026). Die Stimmen
+der langen Geschichte bleiben deshalb aus der Handy-App heraus: Beim Öffnen eines Kapitels holt sie die App aus dem Netz
+(`lib/geraet/stimmlager.dart`), von der eigenen Ablage oder, solange keine eingetragen ist, von der Web-Fassung.
 - **Neues Kapitel:** seine Ordner in `pubspec.yaml` mit `platforms: [web, windows, linux, macos]` eintragen, dann
   `python3 tool/stimmen/liste.py`. Nach jeder neuen Aufnahme wieder, ein Test erinnert daran.
-- **Reihenfolge beim Veröffentlichen:** zuerst die Web-Fassung mit denselben Stimmen, dann die App. Fehlt eine Aufnahme im
-  Netz oder ist sie dort eine andere, liest die Stimme des Geräts.
-- **Verkehr:** Jedes Handy lädt jedes Kapitel einmal. Ob der Tarif des Web-Hosters dafür reicht, vor dem Launch nachrechnen.
+- **Reihenfolge beim Veröffentlichen:** zuerst die Ablage (oder die Web-Fassung) mit denselben Stimmen, dann die App. Fehlt
+  eine Aufnahme im Netz oder ist sie dort eine andere, liest die Stimme des Geräts.
+- **Verkehr:** Wer alles auf Deutsch spielt, lädt rund 450 MB. Der Gratis-Tarif von Vercel enthält 100 GB im Monat, danach
+  [kann die ganze Seite pausieren](https://vercel.com/docs/limits/fair-use-guidelines), und Medien für andere Anwendungen
+  auszuliefern ist dort ausdrücklich nicht vorgesehen. Das wären gut zweihundert Leute. **Vor dem Launch gehört deshalb
+  eine eigene Ablage her.**
+
+### Eigene Ablage einrichten (einmal, etwa eine halbe Stunde)
+Gut passt [Cloudflare R2](https://developers.cloudflare.com/r2/pricing/): Ausliefern kostet dort nichts, bis 10 GB liegen
+umsonst, gebraucht werden 0,7 GB. Es geht auch jeder andere Speicher mit öffentlicher Adresse.
+1. Bei Cloudflare ein Konto und unter „R2“ einen Bucket anlegen, dort unter „Settings“ eine eigene Domain verbinden
+   (die Adresse auf `r2.dev` ist nur zum Ausprobieren gedacht und wird gedrosselt).
+2. `python3 tool/stimmen/ablage.py` stellt alles nach `build/stimmen/`. Den Inhalt hochladen, zum Beispiel mit
+   `rclone copy build/stimmen <ziel>:<bucket> --ignore-existing`. Nie etwas löschen: Jede Datei trägt ihre Prüfsumme im
+   Namen, und eine ältere App sucht weiter ihre eigenen Aufnahmen.
+3. In `store/recht/betreiber.json` die Adresse als `stimmenadresse` und den Anbieter als `stimmen_hoster` eintragen, dann
+   `python3 tool/store/rechtstexte.py`. Damit zieht auch der Datenschutztext nach.
+Mit eigener Ablage bekommen Handys auch die englischen Kapitelstimmen (107 MB, `ablage.json`), die der Web-Fassung fehlen.
+Bei neuen Aufnahmen Schritt 2 vor dem Veröffentlichen der App wiederholen.
 
 ## Einladungen direkt in der App öffnen
 Der QR-Code führt in den Browser, dort steht „In der App öffnen“ (`mordakte://app/beitreten?raum=…`). Damit das Handy ohne
