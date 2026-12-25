@@ -784,7 +784,7 @@ wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen geh
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand), `kinder` (Wachsmalkreide) oder `tafel` (Fotos aus einem Drucker, der nur Schwarz kann) |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand), `kinder` (Wachsmalkreide), `tafel` (Fotos aus einem Drucker, der nur Schwarz kann) oder `hof` (Zettel mit dem, was durchs Fernrohr zu sehen war) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
 
@@ -792,7 +792,8 @@ Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `l
 `buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
 (eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Für `daumen`:
 `tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Für `tafel`:
-`glas`, `kerzen`, `ritter`, `russ`, `umschlag`, `samt` (der Teller mit dem Gebäck wird leerer). Neue Motive malt man in `lib/handgriffe/bild/reihe_*.dart`.
+`glas`, `kerzen`, `ritter`, `russ`, `umschlag`, `samt` (der Teller mit dem Gebäck wird leerer). Für `hof`: `kombi`, `spuren`, `gold`, `stuehle`, `schranke`, `probe`
+(die Spuren im Schnee werden mehr). Neue Motive malt man in `lib/handgriffe/bild/reihe_*.dart`.
 
 ## `hoerfolge`: was war zuerst zu hören?
 
@@ -872,6 +873,171 @@ aus einem Kaugummi unter der Sohle.
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn doch nicht alles stimmt |
 
 In jedem Häufchen passt höchstens eine Rinne nicht. Der zweite Tipp schreibt an jede Rinne, wie viele es sind.
+
+## `blitz`: wer geht da durch die Tür?
+
+Ein Gewölbe, erst hell, dann stockdunkel. Einer nach dem anderen geht durch die Eisentür oder kommt heraus, und zu sehen ist nur, was
+der Blitz zeigt. Antippen löst aus, danach lädt der Blitz zwei Sekunden. Ein Bild gilt, wenn die Tür offen ist und der Blitz bis zu
+dem reicht, der darin steht. Wer zu früh geblendet wird, bleibt stehen und reibt sich die Augen. Fehlt am Ende jemand, gehen nur die
+noch einmal, etwas langsamer. Zum Schluss gibt es ein Bild von allen, und alle haben die Augen zu. Regeln: `blitz_spiel.dart`,
+Bilder: `bild/blitz.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `gaenge` | in der Reihenfolge des Abends: `wer`, `name`, `uhr` (Stunde und Minute), `art` (`gerade`, `klemmt`: die Tasche hängt fest, `zoegert`: kehrt noch einmal um, `schleicht`, `sucht`: kommt nur vorbei und gehört auf kein Bild), `zurueck: true`, wenn er herauskommt, `traegt` (`tasche`, `handy`, `licht`, `laterne`), `gang` (Schuhe, wie `gang_…` in `assets/klang`), `ruf`, was vorher gerufen wird, `text`, was auf dem Bild zu sehen ist |
+| `suppe`, `falsch`, `nochmal` | ein Bild vom Suppentopf, eins ohne jemanden, und was vor der nächsten Runde gerufen wird |
+| `anfang` | was zuerst dasteht |
+
+Der erste Tipp zeigt ab da einen Ring, der sich schließt, wenn die Tür aufgeht. Der zweite drückt bei der nächsten Tür selbst ab.
+
+## `comic`: eine Geschichte Bild für Bild
+
+Eine leere Comicseite und ein Stapel loser Bilder, alle nur mit Bleistift. Antippen zeigt ein Bild groß mit seinem Satz, noch einmal
+antippen oder auf die Seite ziehen klebt es ein. War es das nächste, spielt man es gleich nach: Man fährt mit dem Finger die Zeilen
+entlang, zieht den Brief aus dem Umschlag, schneidet, tippt, reibt oder hält eine Tür auf. Dabei bekommt das Bild Farbe. War es das
+falsche, sagt jemand, was davor noch fehlt. Regeln: `comic_spiel.dart`, Seite und Bilder: `bild/comic.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `ort` | worauf die Seite liegt: `schnee` (Biertisch im Winter) oder `nacht` (Schreibtisch unter einer Lampe) |
+| `bilder` | in der richtigen Reihenfolge, vier bis acht: `id`, `was`: das Motiv, `text`: der Satz zum Bild, `gut`: was dasteht, wenn es fertig ist, `frueh`: was dasteht, wenn es noch nicht dran war (beim ersten nicht nötig) |
+| `anfang`, `quietscht` | was zuerst dasteht, und was, wenn man die Tür zu schnell zieht |
+
+Motive, und was man darin tut:
+
+| Motiv | Zu sehen | Griff |
+| --- | --- | --- |
+| `schaukasten` | eine Hand im Handschuh vor einem Schaukasten im Sommer | drei Zeilen entlangfahren |
+| `brief` | ein Umschlag, darin ein Blatt mit schwarzer Tinte | aufziehen |
+| `einstecken` | ein ganzer Zettel mit einem Komma in der Mitte | in den Umschlag schieben |
+| `schere` | eine lange alte Schere, und niemand, der sie hält | quer durchschneiden |
+| `einwurf` | ein schwarzer Umschlag, eine Lampe, ein Briefkasten | erst gegen das Licht halten, dann einwerfen |
+| `wiegen` | eine flache Hand mit einem Umschlag | halten |
+| `komma` | ein halber Zettel | drei Zeilen lesen, bis nichts mehr kommt |
+| `taschentuch` | ein staubiger Mantel von hinten | reiben |
+| `zehen` | feine Schuhe zwischen Mikrofonen | sechsmal tippen |
+| `kuchen` | eine Schreibmaschine und ein Stück Torte | zehnmal tippen |
+| `tuer` | eine Tür und vier Finger im Handschuh | langsam zuziehen, sonst quietscht sie |
+| `liste` | eine Schreibmaschine und ein Zettel mit sieben Punkten | dreimal den Wagen zurückschieben |
+| `seilbahn` | eine Kabine im Schnee, Karl kommt | die Tür aufhalten |
+
+Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, `Antippen`, `Reiben`, `Halten`), eine Funktion in
+`Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
+Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
+
+## `diktat`: jemandem etwas diktieren, der langsam schreibt
+
+Oben sitzt jemand am Tisch und schreibt, darunter oder daneben liegt sein Blatt groß da, mit seiner Hand und dem Bleistift. Unten liegen
+Zettel mit Stichworten durcheinander. Man nimmt den, der als Nächstes dran ist, und spricht den Satz Stück für Stück vor: tippen, warten,
+bis der Stift steht, wieder tippen. Ein Stück im Voraus behält er, bei zweien winkt er ab. Schweigt man zu lange, setzt er mitten im Satz
+einen Punkt, der immer dicker wird. Und manches Wort kommt falsch bei ihm an: Das tippt man auf dem Blatt an, gleich oder später. Erst
+wenn alles stimmt, kommt der letzte Punkt. Regeln: `diktat_spiel.dart`, Bilder: `bild/diktat.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer schreibt. So sieht er aus, und mit dieser Stimme spricht er. Eine Mütze liegt auf dem Tisch |
+| `saetze` | in der richtigen Reihenfolge, drei bis acht: `id`, `kurz`: das Stichwort auf dem Zettel, `text`: der Satz, `hoert`: was davon ankommt, derselbe Satz, in dem genau ein Wort anders ist, `gut`: was er sagt, wenn der Satz richtig dasteht, `frueh`: was er sagt, wenn der Satz noch nicht dran ist |
+| `kopf` | was oben auf dem Blatt steht |
+| `anfang`, `schnell`, `halb`, `offen`, `ende` | was zuerst dasteht, was er sagt, wenn man zu schnell spricht, wenn man mitten im Satz schweigt und wenn am Schluss noch etwas falsch ist, und was zuletzt auf einer Karte steht |
+| `falsch` | was er sagt, wenn man auf ein richtiges Wort zeigt, der Reihe nach |
+
+In Stücke geteilt wird von selbst: zwei bis vier Wörter, nach einem Komma ist immer Schluss. Der erste Tipp lässt den richtigen Zettel oder
+das falsche Wort leuchten, der zweite nimmt ihn oder verbessert es. Während des Diktierens spricht ein Tipp den Satz zu Ende.
+
+## `dienst`: einen Abend mit fremden Händen nachgehen
+
+Eine Taschenuhr zeigt, wie spät es ist, und auf einem Blatt stehen acht Zeilen durcheinander. Man nimmt die Zeile, die zu dieser Stunde
+gehört, und dann geht das Zimmer dazu auf: Man sieht nur die eigenen Hände in weißen Handschuhen und tut, was in der Zeile steht. Danach
+steht sie mit Tinte und Uhrzeit oben auf dem Blatt, und die Uhr rückt weiter. Die Handschuhe behalten, was sie berührt haben. Regeln:
+`dienst_spiel.dart`, Bilder: `bild/dienst.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `kopf` | was über dem Blatt steht, etwa der Wochentag. Die Uhrzeit kommt von selbst dazu |
+| `zeilen` | in der richtigen Reihenfolge, drei bis acht: `id`, `was`: das Zimmer, `um`: die Uhrzeit wie `11.05`, `text`: was auf dem Blatt steht, `gut`: was dasteht, wenn es getan ist, `frueh`: wenn die Zeile noch nicht dran war, `nie`: wenn man nach dem greift, was liegen bleiben soll |
+| `anfang`, `klirrt`, `ende` | was zuerst dasteht, was, wenn jemand mit dem Schlüsselring zu schnell geht, und was zum Schluss auf einer Karte steht |
+
+| Zimmer | Was man tut | Was liegen bleibt |
+| --- | --- | --- |
+| `tee` | die Kanne zur Tasse tragen, eingießen, ein Stück Zucker | das Milchkännchen |
+| `loeffel` | zwölf Löffel nebeneinander auslegen | die Dose mit dem Lappen |
+| `schluessel` | mit dem Ring durch die Halle, langsam, sonst klirrt er | |
+| `donner` | stillhalten, bis es dunkel ist | |
+| `lampen` | eine Kerze zu vier von fünf Lampen führen | die Lampe in der Mitte |
+| `silber` | ein Messer blank reiben und zu den anderen legen | |
+| `kissen` | ein Kissen aufschütteln, vor das Feuer tragen, davor knien | |
+| `klopfen` | zweimal anklopfen, in neuen Handschuhen | |
+
+Ein neues Zimmer braucht eine Zeile in `Dienstmotiv` mit seinen Griffen (`Traegt`, `Reibt`, `Klopft`, `Wartet`, `Weckt`) und zwei
+Funktionen in `Dienstmaler`: was stillsteht (`zimmer`) und was sich rührt (`dinge`). Ein Zimmer ist 60 mal 46 Einheiten groß, alles
+Wichtige gehört zwischen 6 und 54, weil hohe Bildschirme die Ränder abschneiden. Der erste Tipp lässt die richtige Zeile leuchten, der
+zweite nimmt sie, und im Zimmer tun es die Hände von selbst.
+
+## `souffleur`: flüstern und schweigen
+
+Jemand steht auf der Bühne, spielt eine Stelle vor und bleibt dann hängen. Man sitzt darunter im Kasten, und die Karten mit den Sätzen
+liegen durcheinander. Man sieht hin, was gespielt wird, nimmt die Karte dazu und hält den Finger ans Ohr, bis der ganze Satz angekommen
+ist. Das Ohr geht dabei auf und ab, und was danebengeht, fällt auf die Bretter. Nach ein paar Wörtern merkt man oben, ob der Satz
+hierhergehört. An einer Stelle hängt niemand: Da ist eine Pause, und wer flüstert, bekommt einen Finger auf den Lippen zu sehen.
+Regeln: `souffleur_spiel.dart`, Bilder: `bild/souffleur.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer spielt. Die Sätze spricht diese Stimme |
+| `karten` | in der richtigen Reihenfolge, drei bis acht: `id`, `text`: der Satz, `geste`: was dazu gespielt wird, `tut`: was dabei dasteht, `falsch`: was dasteht, wenn man diese Karte an der falschen Stelle flüstert, `pause`: danach schweigen alle |
+| `falsch` | Sätze für alle Karten ohne eigenes `falsch`, der Reihe nach |
+| `anfang`, `psst`, `ende` | was zuerst dasteht, was, wenn man in die Pause flüstert, und was zum Schluss auf einer Karte steht |
+
+Gesten: `fenster` (zwei Flügel aufdrücken und horchen), `drohen` (Faust oben, Finger auf alle), `werben` (Arme weit auf, niemand
+kommt), `ablegen` (etwas Unsichtbares weglegen, dann leere Hände), `krone` (die Papierkrone abnehmen, sie bleibt danach unten), `platz`
+(zur Seite rücken und auf die Mauer klopfen), `horchen`, `schwoeren`. Eine neue braucht eine Zeile in `Buehnengeste` und einen Fall in
+`_geste`. Der erste Tipp lässt die richtige Karte leuchten, der zweite flüstert sie.
+
+## `dunkelgang`: jemandes Weg nachgehen
+
+Aus den Augen von jemand anderem geht man zehn Schritte durch einen Keller, links, rechts, immer auf den Fuß tippen, der dran ist.
+Bei sechs schiebt man eine Klappe auf, und das Licht geht aus. Danach kommt eins nach dem anderen: Jemand rennt in einen hinein, man
+dreht sich, bis man Kerzen sieht, geht darauf zu, wird am Gurt festgehalten, reißt sich mit drei Rucken los und greift nach einem
+Halt. Wonach man auch greift, es ist nicht da, bis auf den Leuchter. Dann zieht man einen Schlüsselbund vom Haken, läuft, steckt ihn
+in ein Brot und hält eine Hand, bis es wieder hell ist. Falsch machen lässt sich nichts, und genau darum geht es. Regeln:
+`dunkelgang_spiel.dart`, Bilder: `bild/dunkelgang.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `wer`, `packt`, `haelt` | Personen des Kapitels: durch wessen Augen man sieht, wer den Gurt festhält, wessen Hand am Ende da liegt |
+| `gaeste` | bis zu sechs Personen, die am Anfang links und rechts stehen, von vorn nach hinten |
+| `stationen` | je eine mit `id` und `text`: `aufbruch`, `klappe`, `stoss`, `licht`, `gurt`, `greifen`, `schluessel`, `brot` |
+| `anfang`, `acht` | was zuerst dasteht, und was beim achten Schritt |
+| `satz` | ein Satz, der beim Losreißen immer größer im Raum steht |
+| `fort` | was dasteht, wenn die Hand zum ersten Mal ins Leere greift |
+
+Ein Tipp führt das Stück, in dem man gerade ist, von allein zu Ende. Wer nur lange zögert, wird beim Stolpern und beim Greifen
+ebenfalls weitergetragen.
+
+## `knuell`: zerknüllte Briefe
+
+Drei bis sechs Papierknäuel, darin die Anläufe zu einem Brief. Antippen holt eins in die Mitte. Dann zieht man es von der Mitte nach
+außen auseinander (zu schnell, und es reißt), und streicht die Falten zum Rand hin glatt. Zur Mitte hin schiebt man sie nur
+zusammen. Auf jedem Blatt steht ein Satz, der stimmt, und einer oder zwei, die etwas weglassen oder es auf andere schieben. Der
+richtige löst sich und kommt in den Brief. Zum Schluss bringt man die Sätze in die richtige Reihenfolge und lässt vorlesen: Es
+stockt am ersten, der zu früh kommt, und was davor liegt, bleibt. Regeln: `knuell_spiel.dart`, Bilder: `bild/knuell.dart`.
+
+Das Papier ist ein Netz aus Dreiecken mit dem fertigen Blatt als Bild darauf. Schrift und Falten verziehen sich deshalb von selbst
+mit. Ein neues Papier braucht nur eine Zeile in `Knuellpapier` und einen Fall in `Knuellmaler._grund`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `blaetter` | in der Reihenfolge des Briefs: `id`, `papier` (`karo`, `linie`, `serviette`, `skizze`, `tuete`, `quittung`), `text`: der Satz, der stimmt, `gut`: was jemand dazu sagt, `frueh`: was jemand sagt, wenn er im Brief zu früh kommt (beim ersten nicht nötig), `falsch`: Liste mit `text` und `sagt` |
+| `fremde` | Blätter ohne Satz, mit einem Drachen darauf: `id`, `papier`, `text`: was jemand dazu sagt |
+| `unterschrift` | wer am Ende unterschreibt |
+| `anfang`, `reisst`, `gegen` | was zuerst dasteht, was beim ersten Riss gesagt wird, und was, wenn man die Falten zusammenschiebt |
+
+Jeder Tipp tut den nächsten Schritt gleich mit: aufziehen, glatt streichen, einen falschen Satz durchstreichen, einen Satz an
+seinen Platz legen.
 
 ## `kette`: jeder an seinen Platz
 

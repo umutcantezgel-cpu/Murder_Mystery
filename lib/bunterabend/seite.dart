@@ -16,13 +16,16 @@ import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
-import '../ermittlung/gemeinsam/zugfolge.dart';
 import '../kabinett/gemeinsam/seite.dart' show WettrundeTisch;
 import '../kabinett/siegerehrung.dart';
 import '../klang/klang.dart';
+import '../klang/regie.dart';
+import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import '../unruh/runde.dart' show UnruhrundeTisch;
+import 'ansagerin.dart';
 import 'buehne.dart';
 import 'nummer.dart';
 import 'nummern/ergebnis.dart';
@@ -32,6 +35,10 @@ import 'nummern/vonuns.dart';
 import 'nummern/zwoelf.dart';
 import 'programm.dart';
 import 'tisch.dart';
+import 'vorhang/notizbuch.dart';
+import 'vorhang/staffel.dart';
+import 'vorhang/teile.dart';
+import 'vorhang/theaterhaus.dart';
 import 'vorrat.dart';
 import 'zwischen.dart';
 
@@ -71,25 +78,6 @@ class BunterabendTisch extends StatefulWidget {
   State<BunterabendTisch> createState() => BunterabendTischState();
 }
 
-/// Reicht die Züge einer großen Nummer an deren eigene Seite weiter und verpackt, was von dort kommt.
-class _Nummernfolge extends ChangeNotifier implements Tischfolge {
-  _Nummernfolge(this._wir);
-  final BunterabendTischState _wir;
-
-  @override
-  List<Zug> get zuege => _wir.tisch.nummernzuege;
-  @override
-  int get laenge => zuege.length;
-  @override
-  int get fassung => _wir.folge.fassung;
-  @override
-  bool Function() get leitet => _wir.folge.leitet;
-  @override
-  void bestehe(List<Object?> was) => _wir.folge.bestehe(['n', _wir.tisch.nummernlauf, ...was]);
-
-  void melde() => notifyListeners();
-}
-
 class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<BunterabendTisch>, AmTisch<BunterabendTisch, Buntertisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
@@ -114,11 +102,22 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   Abendlaenge _laenge = Abendlaenge.normal;
   int _stufe = 1;
 
+  /// Für den nächsten Start: ein Abend der Staffel statt eines freien Programms, und welcher.
+  bool _staffel = false;
+  int? _folge;
+
+  /// Wen man selbst ausgeschlossen hat, und wen man gleich anklagt.
+  final Set<int> _gestrichen = {};
+  int? _verdacht;
+
   /// Die Seite der laufenden Nummer hängt an der Folge, solange sie läuft.
-  late final _nummernfolge = _Nummernfolge(this);
+  late final _nummernfolge = Innenfolge(aussen: () => folge, lies: () => tisch.nummernzuege, huelle: () => ['n', tisch.nummernlauf]);
 
   /// Die eigene Antwort in der kurzen Nummer, schon bevor sie bei allen angekommen ist.
   int? _antwort;
+
+  /// Sagt nur auf dem Gerät an, aus dem auch die Kapelle kommt.
+  Ansagerin? _philomena;
 
   /// Das volle Glas ist wieder fort.
   bool _glasWeg = false;
@@ -142,32 +141,80 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   @override
   void dispose() {
     _nummernfolge.dispose();
+    _philomena?.dispose();
     super.dispose();
   }
 
   @override
-  Object? stelle() => (tisch.phase, tisch.nr);
+  Object? stelle() => (tisch.phase, tisch.nr, tisch.ort);
 
   @override
   void geaendert(Object? vorher) {
     _nummernfolge.melde();
     if (vorher == stelle()) return;
-    final klang = Klang.instanz;
-    switch (tisch.phase) {
+    // Kapelle und Ansagerin sitzen in dem Gerät, das eingeladen hat, damit sie in einem Zimmer
+    // nicht aus allen Handys zugleich kommen. Wer weit weg ist, schaltet sie bei sich ein.
+    final klang = Klang.instanz, t = tisch, saal = runde.gastgeber || Musikregie.instanz.gastHoert.value;
+    _philomena?.still();
+    switch (t.phase) {
+      case Buntphase.vorspiel:
+        _stelltAuf = false;
+        _gestrichen.clear();
+        _verdacht = null;
+        if (!saal) return klang.spiele('tisch_glocke', laut: 0.7);
+        klang.spiele('bunt_tusch', laut: 0.8);
+        _sagt(_folgeJetzt!.vorspiel, warte: const Duration(milliseconds: 2500));
+      case Buntphase.kulisse:
+        if (t.ort == null) {
+          klang.spiele('tuer', laut: 0.6);
+        } else if (t.hinten == meineId) {
+          klang.spiele('blatt');
+        }
+      case Buntphase.fund:
+        klang.spiele('stempel', laut: 0.7);
+      case Buntphase.verdacht:
+        klang.spiele(saal ? 'bunt_wirbel' : 'aufhorchen', laut: 0.7);
+      case Buntphase.gestaendnis:
+        final richtig = t.lagRichtig(meineId);
+        if (saal) klang.spiele('bunt_schlag', laut: 0.8);
+        klang.spiele(richtig ? 'erfolg' : 'pech', laut: 0.7, nach: const Duration(milliseconds: 900));
+        if (saal) (_philomena ??= Ansagerin()).sprecht(_folgeJetzt!.loesung, warte: const Duration(milliseconds: 2800));
+        meta.bunterabend.merkeFolge(t.folge!, richtig: richtig);
       case Buntphase.ansage:
         _stelltAuf = false;
-        klang.spiele('tisch_glocke', laut: 0.7);
+        if (!saal) return klang.spiele('tisch_glocke', laut: 0.7);
+        final schluss = t.letzte && t.nr > 0;
+        klang.spiele(schluss ? 'bunt_wirbel' : 'bunt_tusch', laut: 0.8);
+        _sagt(_ansagetext(t), warte: Duration(milliseconds: schluss ? 4200 : 2500));
+      case Buntphase.zwischen:
+        // Erst geht der Vorhang auf.
+        if (saal && t.art == Nummernart.vonuns) _sagt([_v!.fragen[t.frage]], warte: Vorhangwechsel.dauer);
       case Buntphase.aufloesung:
-        klang.spiele((tisch.leute.elementAtOrNull(tisch.platz(meineId) ?? -1)?.dazu ?? 0) > 1 ? 'erfolg' : 'stempel', laut: 0.7);
-        if (tisch.art == Nummernart.vonuns) meta.bunterabend.merkeGehabt(tisch.bekannt.fragen);
+        if (saal) klang.spiele('bunt_schlag', laut: 0.7);
+        klang.spiele((t.leute.elementAtOrNull(t.platz(meineId) ?? -1)?.dazu ?? 0) > 1 ? 'erfolg' : 'stempel', laut: 0.7, nach: Duration(milliseconds: saal ? 700 : 0));
+        if (t.art == Nummernart.vonuns) meta.bunterabend.merkeGehabt(t.bekannt.fragen);
       case Buntphase.tafel:
-        klang.einmal('szene_klatschen', laut: 0.7);
+        if (!saal) return klang.einmal('szene_klatschen', laut: 0.5);
+        klang.spiele('bunt_applaus', laut: 0.8);
+        _sagt([_v!.tafel(t.lage, t.saat, t.rangfolge.first.name)], warte: const Duration(milliseconds: 1800));
       case Buntphase.ende:
-        klang.einmal('szene_klatschen');
-        meta.bunterabend.merkeEnde(gewonnen: tisch.rangfolge.first.id == meineId);
-      case Buntphase.nummer || Buntphase.zwischen:
+        meta.bunterabend.merkeEnde(gewonnen: t.rangfolge.first.id == meineId);
+        if (!saal) return klang.einmal('szene_klatschen');
+        klang
+          ..spiele('bunt_tusch', laut: 0.8)
+          ..spiele('bunt_jubel', laut: 0.9, nach: const Duration(milliseconds: 1300));
+        _sagt([_v!.tafel('schluss', t.saat, t.rangfolge.first.name)], warte: const Duration(milliseconds: 4200));
+      case Buntphase.nummer:
     }
   }
+
+  void _sagt(List<String> was, {required Duration warte}) => (_philomena ??= Ansagerin()).sag(was, warte: warte);
+
+  /// Was auf der Karte unter der Bühne steht: ein Satz zum Abend, wenn einer passt, und dann die Nummer.
+  List<String> _ansagetext(Buntertisch t) => [
+    if (t.umgestellt) _v!.umgestellt(t.saat) else if (t.nr == 0) _v!.eroeffnung(t.saat) else if (t.letzte) _v!.letzte(t.saat),
+    _v!.ansage(t.art, t.saat),
+  ];
 
   @override
   void neuerSchritt() {
@@ -175,7 +222,10 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1]);
+
+  int get _gewaehlt => _folge ?? meta.bunterabend.naechsteFolge(_v!.staffel.folgen.length);
+  Folge? get _folgeJetzt => switch (tisch.folge) { final f? => _v!.staffel.folgen[f], null => null };
 
   void _gib(int zahl) {
     if (_antwort != null || tisch.phase != Buntphase.zwischen) return;
@@ -210,7 +260,12 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     if (t.andereFassung) return meldung(context, titel: l.bunt_titel, text: l.alibi_fassung, zeichen: Icons.system_update_rounded);
     if (t.ruht) return meldung(context, titel: l.alibi_ruht, text: l.bunt_ruht_text, zeichen: Icons.event_seat_rounded);
     return switch (t.phase) {
-      Buntphase.ansage || Buntphase.nummer => _ansage(context),
+      Buntphase.vorspiel => SpielMusik(ort: bunteAnsage, child: _vorspiel(context)),
+      Buntphase.kulisse => _kulisse(context),
+      Buntphase.fund => _fund(context),
+      Buntphase.verdacht => _anklage(context),
+      Buntphase.gestaendnis => _gestaendnis(context),
+      Buntphase.ansage || Buntphase.nummer => SpielMusik(ort: bunteAnsage, child: _ansage(context)),
       Buntphase.zwischen => _zwischen(context),
       Buntphase.aufloesung => _aufloesung(context),
       Buntphase.tafel => _tafel(context),
@@ -222,13 +277,16 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   Widget _nummer(BuildContext context) {
     final l = L.of(context), t = tisch, schluessel = ValueKey('bunt-nummer-${t.nummernlauf}');
     final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · ${t.art.titel(l)}', raus: raus);
+    // Zu jedem Spiel läuft seine eigene Musik.
+    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, _ => Routes.alibirunde };
     return AkteThema(
       akte: t.art.akte,
-      child: switch (t.art) {
+      child: SpielMusik(ort: musik, child: switch (t.art) {
         Nummernart.zug => ZeugenrundeTisch(key: schluessel, runde: runde, vorrat: _v!.zeugen, neben: neben),
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
+        Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
-      },
+      }),
     );
   }
 
@@ -308,8 +366,12 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
           if (fehlt) Text(l.gemeinsam_ab_zwei, style: text.copyWith(fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
           const SizedBox(height: MMass.s20),
           if (fuehrt) ...[
-            ...wahl(l.bunt_laenge, 'laenge', [for (final x in Abendlaenge.values) (x, l.bunt_nummern(x.muster.length))], _laenge, (x) => _laenge = x),
-            Text(l.kab_turnier_dauer(_laenge.minuten(tisch.sitze.length)), style: text),
+            ...wahl(l.vorhang_was, 'was', [(false, l.vorhang_frei), (true, l.vorhang_titel)], _staffel, (x) => _staffel = x),
+            if (_staffel)
+              Staffelwahl(staffel: _v!.staffel, stand: meta.bunterabend, gewaehlt: _gewaehlt, onWahl: (n) => setState(() => _folge = n))
+            else
+              ...wahl(l.bunt_laenge, 'laenge', [for (final x in Abendlaenge.frei) (x, l.bunt_nummern(x.muster.length))], _laenge, (x) => _laenge = x),
+            Text(l.kab_turnier_dauer((_staffel ? Abendlaenge.staffel : _laenge).minuten(tisch.sitze.length)), style: text),
             const SizedBox(height: MMass.s20),
             ...wahl(l.kab_turnier_schwer, 'stufe', [(_stufen[0], l.kab_turnier_leicht), (_stufen[1], l.kab_turnier_mittel), (_stufen[2], l.kab_turnier_hart)], _stufe, (n) => _stufe = n),
             const SizedBox(height: MMass.s12),
@@ -322,7 +384,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   }
 
   Widget _ansage(BuildContext context) {
-    final l = L.of(context), t = tisch, v = _v!, breit = MRahmen.doppelseite(context);
+    final l = L.of(context), t = tisch, breit = MRahmen.doppelseite(context);
     return _seite(
       context,
       key: ValueKey('bunt-ansage-${t.nr}'),
@@ -331,11 +393,160 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       knoepfe: _weiter(l.bunt_los, Icons.theater_comedy_rounded, gross: true),
       child: Column(
         children: [
-          Buehne(hoehe: breit ? 290 : 210),
-          Ansagekarte([if (t.umgestellt) v.umgestellt(t.saat) else if (t.nr == 0) v.eroeffnung(t.saat) else if (t.letzte) v.letzte(t.saat), v.ansage(t.art, t.saat)].join(' ')),
+          Buehne(hoehe: breit ? 290 : 210, ansagerin: _philomena),
+          Ansagekarte(_ansagetext(t).join(' ')),
+          if (t.funde.length == t.nr) ?_schweigen(context),
           const SizedBox(height: MMass.s24),
           Programmzettel(programm: t.programm, jetzt: t.nr, vorn: {for (final e in t.vorn.entries) e.key: [for (final id in e.value) t.leute[t.platz(id)!].name]}),
           const SizedBox(height: MMass.s24),
+          if (t.folge != null) ...[_notizbuch(streichen: true), const SizedBox(height: MMass.s24)],
+        ],
+      ),
+    );
+  }
+
+  // --- Hinter dem Vorhang ---
+
+  /// Alle gezeigten Funde und die eigenen.
+  Widget _notizbuch({bool streichen = false, int? gewaehlt, ValueChanged<int>? onWahl}) {
+    final t = tisch, folge = _folgeJetzt!;
+    return Notizbuch(
+      folge: folge,
+      leute: _v!.staffel.leute,
+      funde: [for (final f in t.funde) if (f.gezeigt || f.wer == meineId) _notiz(f)],
+      gestrichen: _gestrichen,
+      onStrich: streichen ? (i) => setState(() => _gestrichen.contains(i) ? _gestrichen.remove(i) : _gestrichen.add(i)) : null,
+      gewaehlt: gewaehlt,
+      onWahl: onWahl,
+    );
+  }
+
+  /// Wer zuletzt hinter dem Vorhang war und nichts davon erzählt.
+  Widget? _schweigen(BuildContext context) => switch (tisch.funde.lastOrNull) {
+    final f? when !f.gezeigt => Padding(
+      padding: const EdgeInsets.symmetric(vertical: MMass.s12),
+      child: Text(
+        f.wer == meineId ? L.of(context).vorhang_du_schweigst : L.of(context).vorhang_schweigt(tisch.leute[tisch.platz(f.wer)!].name),
+        textAlign: TextAlign.center,
+        style: MSchrift.von(context).text.copyWith(fontSize: MRahmen.doppelseite(context) ? 21 : 18, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell),
+      ),
+    ),
+    _ => null,
+  };
+
+  Notiz _notiz(Fund f) {
+    final o = _folgeJetzt!.orte[f.ort];
+    return (ort: o.ort, text: o.text, von: tisch.leute[tisch.platz(f.wer)!].name, geheim: !f.gezeigt);
+  }
+
+  Widget _vorspiel(BuildContext context) {
+    final l = L.of(context), folge = _folgeJetzt!, breit = MRahmen.doppelseite(context);
+    return _seite(
+      context,
+      key: const ValueKey('vorhang-vorspiel'),
+      marke: l.vorhang_titel,
+      titel: l.vorhang_abend(folge.nr + 1, folge.titel),
+      text: _fehltNoch(l),
+      knoepfe: _weiter(l.vorhang_helfen, Icons.search_rounded, gross: true),
+      child: Column(
+        children: [
+          Buehne(hoehe: breit ? 290 : 210, ansagerin: _philomena),
+          for (final (i, satz) in folge.vorspiel.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 10), child: Ansagekarte(satz, zipfel: i == 0)),
+          const SizedBox(height: MMass.s24),
+          _notizbuch(),
+          const SizedBox(height: MMass.s24),
+        ],
+      ),
+    );
+  }
+
+  Widget _kulisse(BuildContext context) {
+    final l = L.of(context), t = tisch, folge = _folgeJetzt!, wer = t.leute[t.platz(t.hinten!)!].name;
+    if (t.hinten != meineId) return _seite(context, key: ValueKey('vorhang-warten-${t.nr}'), titel: l.vorhang_dort(wer), text: l.vorhang_dort_text, knoepfe: const [], child: _notizbuch(streichen: true));
+    if (t.ort case final o?) {
+      return _seite(
+        context,
+        key: ValueKey('vorhang-gefunden-${t.nr}'),
+        titel: l.vorhang_gefunden,
+        text: l.vorhang_gefunden_text,
+        knoepfe: [
+          MKnopf(key: const ValueKey('vorhang-zeigen'), text: l.vorhang_zeigen, icon: Icons.visibility_rounded, onPressed: () => zieh('zeig', 1)),
+          MKnopf(key: const ValueKey('vorhang-behalten'), text: l.vorhang_behalten, art: MKnopfArt.zweit, icon: Icons.visibility_off_rounded, onPressed: () => zieh('zeig', 0)),
+        ],
+        child: Fundkarte((ort: folge.orte[o].ort, text: folge.orte[o].text, von: '', geheim: true), gross: true),
+      );
+    }
+    return _seite(
+      context,
+      key: ValueKey('vorhang-haus-${t.nr}'),
+      titel: l.vorhang_du_darfst,
+      text: l.vorhang_du_darfst_text,
+      knoepfe: const [],
+      child: Theaterhaus(
+        offen: {for (final o in t.offeneOrte) folge.orte[o].ort},
+        gesehen: {for (final f in t.funde) folge.orte[f.ort].ort},
+        onOrt: (o) => zieh('schau', folge.orte.indexWhere((x) => x.ort == o)),
+      ),
+    );
+  }
+
+  Widget _fund(BuildContext context) {
+    final l = L.of(context), n = _notiz(tisch.funde.last);
+    return _seite(
+      context,
+      key: ValueKey('vorhang-fund-${tisch.nr}'),
+      titel: tisch.funde.last.wer == meineId ? l.vorhang_gefunden : l.vorhang_fund_von(n.von),
+      text: _fehltNoch(l),
+      knoepfe: _weiter(l.abend_weiter, Icons.arrow_forward_rounded),
+      child: Column(children: [Fundkarte((ort: n.ort, text: n.text, von: '', geheim: false), gross: true), const SizedBox(height: MMass.s24), _notizbuch(streichen: true), const SizedBox(height: MMass.s24)]),
+    );
+  }
+
+  Widget _anklage(BuildContext context) {
+    final l = L.of(context), t = tisch, folge = _folgeJetzt!, meiner = t.verdacht[meineId], fertig = meiner != null || _ich == null;
+    return _seite(
+      context,
+      key: const ValueKey('vorhang-anklage'),
+      marke: l.vorhang_abend(folge.nr + 1, folge.titel),
+      titel: fertig ? l.vorhang_steht : l.vorhang_verdacht,
+      text: fertig ? l.gemeinsam_fehlt(_namen(t.fehlen)) : l.vorhang_verdacht_text(Buntertisch.richtigPunkte),
+      knoepfe: [
+        if (!fertig)
+          if (_verdacht case final x?) MKnopf(key: const ValueKey('vorhang-klage'), text: l.vorhang_war_es(_v!.staffel.leute[folge.leute[x].wer]!.name), icon: Icons.gavel_rounded, gross: true, onPressed: () => zieh('verdacht', x)),
+      ],
+      child: Column(children: [?_schweigen(context), _notizbuch(gewaehlt: meiner ?? _verdacht, onWahl: fertig ? null : (i) => setState(() => _verdacht = i))]),
+    );
+  }
+
+  Widget _gestaendnis(BuildContext context) {
+    final l = L.of(context), t = tisch, folge = _folgeJetzt!, leute = _v!.staffel.leute, breit = MRahmen.doppelseite(context), s = MSchrift.von(context), text = s.text.copyWith(fontSize: breit ? 21 : 18, height: 1.3);
+    final wer = leute[folge.leute[folge.tat].wer]!, richtig = [for (final (i, p) in t.leute.indexed) if (t.verdacht.containsKey(p.id) && t.lagRichtig(p.id)) i];
+    return _seite(
+      context,
+      key: const ValueKey('vorhang-gestaendnis'),
+      marke: l.vorhang_abend(folge.nr + 1, folge.titel),
+      titel: l.vorhang_loesung(wer.name),
+      text: _fehltNoch(l) ?? (richtig.isEmpty ? l.vorhang_niemand : l.vorhang_richtig(_namen(richtig))),
+      knoepfe: _weiter(l.kab_turnier_zum_ende, Icons.emoji_events_rounded),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Buehne(hoehe: breit ? 290 : 210, look: wer.look, ansagerin: _philomena),
+          const SizedBox(height: MMass.s16),
+          Wortwechsel(zeilen: folge.loesung, leute: leute),
+          const SizedBox(height: MMass.s12),
+          Text(l.vorhang_zettel, style: text),
+          const SizedBox(height: MMass.s8),
+          Zettel(folge.zettel),
+          const SizedBox(height: MMass.s16),
+          for (final f in t.funde)
+            if (!f.gezeigt) ...[
+              Text(l.vorhang_behielt(t.leute[t.platz(f.wer)!].name), style: text),
+              const SizedBox(height: 6),
+              Fundkarte((ort: folge.orte[f.ort].ort, text: folge.orte[f.ort].text, von: '', geheim: false)),
+              const SizedBox(height: MMass.s12),
+            ],
+          const SizedBox(height: MMass.s12),
         ],
       ),
     );

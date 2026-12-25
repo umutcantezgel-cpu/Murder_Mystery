@@ -470,26 +470,11 @@ $ loesung: "038"
 ! Die Mütze dreht sich ganz leicht. Drinnen liegt das grüne Heft, wo es hingehört.
 = The cap turns quite easily. Inside is the green notebook, where it belongs.
 
-@raetsel r_weg art=reihe gibt=af_weg_blatt
+@raetsel r_weg art=handgriff gibt=af_weg_blatt
 # Der Weg des Blattes
 = The way the paper went
-Hannes schiebt die Schüsseln zur Seite. Du legst sieben Zettel auf den Tisch. Bring sie in die richtige Reihenfolge.
-= Hannes pushes the bowls aside. You put seven slips of paper on the table. Get them into the right order.
-+teile
-Eine Dame mit Handschuhen liest den Schaukasten
-= A lady in gloves reads the noticeboard
-Swantje bekommt Post von einer Hörerin
-= Swantje gets a letter from a listener
-Swantje schickt Halms Zettel ab, noch ganz
-= Swantje sends off Halm’s note, still whole
-Eine Schere nimmt die untere Hälfte weg
-= A pair of scissors takes off the bottom half
-Hilde wirft einen schwarzen Umschlag ein
-= Hilde posts a black envelope
-Walter wiegt ihn in der Hand und liefert ihn aus
-= Walter weighs it in his hand and delivers it
-Jutta liest bis zum Komma
-= Jutta reads as far as the comma
+Auf jedem Zettel ist ein Bild. Kleb ein, was als Nächstes kam.
+= There’s a picture on every slip. Glue in whatever came next.
 ? Es fängt im Juli an, mit jemandem, der sehr gründlich liest.
 = It begins in July, with somebody who reads very thoroughly.
 ? Der Zettel muss erst fort sein, bevor ihn jemand schneiden kann.
@@ -498,6 +483,58 @@ Jutta liest bis zum Komma
 = Lady, letter, note, scissors, Hilde, Walter, Jutta.
 ! Sieben Zettel im Schnee, und niemand sagt etwas. Nur Kasimirs Laterne summt ein wenig.
 = Seven slips of paper in the snow, and nobody says anything. Only Kasimir’s lantern is humming a little.
+$ handgriff: "comic"
+$ ort: "schnee"
++anfang
+Hannes schiebt die Schüsseln zur Seite. Du legst sieben Zettel auf den Tisch. Bring sie in die richtige Reihenfolge.
+= Hannes pushes the bowls aside. You put seven slips of paper on the table. Get them into the right order.
++bild dame was=schaukasten
+# Eine Dame mit Handschuhen liest den Schaukasten
+= A lady in gloves reads the noticeboard
+Dreißig Grad im Schatten, und sie trägt Handschuhe. Gewundert hat sich nur Rüdiger, und der hat es für sich behalten.
+= Thirty degrees in the shade, and she is wearing gloves. Only Rüdiger wondered about it, and he kept it to himself.
++bild post was=brief
+# Swantje bekommt Post von einer Hörerin
+= Swantje gets a letter from a listener
+Schwarze Tinte, sehr gerade. Endlich will jemand jede Zeile zu Ende lesen. Das hätte einen stutzig machen können.
+= Black ink, very straight. At last somebody wants to read every line to the end. That might have made you suspicious.
+! Woher kennt die Hörerin den Schaukasten? Sie muss vorher davorgestanden haben.
+= How does the listener know about the noticeboard? She must have stood in front of it first.
++bild ganz was=einstecken
+# Swantje schickt Halms Zettel ab, noch ganz
+= Swantje sends off Halm’s note, still whole
+Da ist er noch ganz. In der Mitte ein Komma, und dahinter geht es weiter.
+= Here it is still whole. There’s a comma in the middle, and after it the note goes on.
+! Einfach so verschickt Swantje nichts. Erst muss jemand sehr freundlich darum bitten.
+= Swantje doesn’t send things off just like that. First somebody has to ask her very kindly.
++bild schere was=schere
+# Eine Schere nimmt die untere Hälfte weg
+= A pair of scissors takes off the bottom half
+In der Mitte macht der Schnitt einen winzigen Hopser. Die Klinge hat dort eine Scharte.
+= In the middle the cut takes a tiny hop. The blade has a nick in it there.
+! Der Zettel liegt noch bei Swantje. Dort schneidet niemand etwas ab.
+= The note is still with Swantje. Nobody cuts anything off there.
++bild hilde was=einwurf
+# Hilde wirft einen schwarzen Umschlag ein
+= Hilde posts a black envelope
+Sie hat ihn vorher gegen die Lampe gehalten. Ein Gesicht war darin. Hilde tippte auf Liebe.
+= She held it up to the lamp first. There was a face inside. Hilde’s guess was love.
+! In den Umschlag passt nur ein halber Zettel. Und den gibt es noch nicht.
+= Only half a note goes into that envelope. And there isn’t one yet.
++bild walter was=wiegen
+# Walter wiegt ihn in der Hand und liefert ihn aus
+= Walter weighs it in his hand and delivers it
+Viel zu leicht für einen ganzen Brief. Nur hat niemand Walter gefragt, wie schwer er war.
+= Much too light for a whole letter. Only nobody asked Walter how heavy it was.
+! Walter trägt nur aus, was jemand eingeworfen hat. Darauf legt er Wert.
+= Walter only delivers what somebody has posted. He is particular about that.
++bild jutta was=komma
+# Jutta liest bis zum Komma
+= Jutta reads as far as the comma
+„Nein“, steht da. Dann kommt ein Komma, und dann kommt nur noch Tisch.
+= “No,” it says. Then there is a comma, and after that there is only table.
+! Jutta hat noch gar keine Post. Der Umschlag muss erst zu ihr.
+= Jutta hasn’t got any post yet. The envelope has to reach her first.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech walter wenn=!ereignis:e_alle

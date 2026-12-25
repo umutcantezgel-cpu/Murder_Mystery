@@ -1583,30 +1583,66 @@ Die Nummern sind verlaufen. Den Text kann man noch lesen.
 +griff ordnen14 raetsel=r_koenig14
 # Den Text in die richtige Reihenfolge bringen
 = Put the lines in the right order
-@raetsel r_koenig14 art=reihe
+@raetsel r_koenig14 art=handgriff
 # „Der leise König“, letzter Auftritt
 = “The Quiet King”, final scene
-Ein König, der immer nur befohlen hat, hört damit auf. In welcher Reihenfolge spricht er?
-= A king who has only ever given orders stops doing so. In what order does he speak?
-+teile
-Macht die Fenster auf. Ich will hören, ob noch jemand da ist.
-= Open the windows. I want to hear whether anybody is still there.
-Ich habe befohlen, dass man mich fürchtet. Das ging schnell.
-= I gave orders that I should be feared. That was quick.
-Ich habe befohlen, dass man mich liebt. Da wurde es still.
-= I gave orders that I should be loved. Then it went quiet.
-Jetzt befehle ich nichts mehr. Ich frage.
-= Now I give no more orders. I ask.
-Ist da einer, der mich kennt, wenn ich die Krone abnehme?
-= Is there anybody who knows me when I take off my crown?
-Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.
-= Then come and sit with me. The throne is wider than it looks.
+Flüstere den Satz, der zu dem passt, was sie spielt.
+= Whisper the line that goes with what she is acting.
 ? Die ersten vier hast du durch den Boden gehört.
 = You heard the first four through the floor.
+? Sieh ihr auf die Hände. Sie spielen den Satz, bevor er kommt.
+= Watch her hands. They act the line before it comes.
 ? Erst fragt er. Dann lädt er ein.
 = First he asks. Then he invites.
 ! Frau Sacht liest es und bewegt dabei die Lippen, zum ersten Mal ohne Ton. „Nach der fünften Karte“, sagt sie, „kommt eine Pause. Die steht nicht dabei. Die muss man …“ Sie lässt den Satz einfach liegen.
 = Mrs. Sacht reads it, moving her lips, for the first time without a sound. “After the fifth card,” she says, “there is a pause. It isn’t written down. One simply has to …” She just leaves the sentence lying there.
+$ handgriff: "souffleur"
+$ wer: "sacht"
++anfang
+Frau Sacht setzt eine Papierkrone auf. „Ich spiele ihn vor. Und Sie sitzen heute da, wo ich immer …“
+= Mrs. Sacht puts on a paper crown. “I’ll act him out. And today you sit where I always …”
++karte fenster geste=fenster
+# Macht die Fenster auf. Ich will hören, ob noch jemand da ist.
+= Open the windows. I want to hear whether anybody is still there.
+Sie drückt zwei Flügel auf, die nicht da sind. Dann hält sie ein Ohr in den Wind.
+= She pushes open two shutters that aren’t there. Then she holds one ear to the wind.
++karte furcht geste=drohen
+# Ich habe befohlen, dass man mich fürchtet. Das ging schnell.
+= I gave orders that I should be feared. That was quick.
+Frau Sacht wird so groß, wie sie kann. Sie reicht jetzt fast bis zum kleineren Turm.
+= Mrs. Sacht becomes as tall as she can. By now she almost comes up to the smaller tower.
++karte liebe geste=werben
+# Ich habe befohlen, dass man mich liebt. Da wurde es still.
+= I gave orders that I should be loved. Then it went quiet.
+Sie macht beide Arme weit auf. Es kommt niemand. Sie wartet trotzdem noch einen Moment.
+= She opens both arms wide. Nobody comes. She waits a moment longer all the same.
++karte frage geste=ablegen
+# Jetzt befehle ich nichts mehr. Ich frage.
+= Now I give no more orders. I ask.
+Sie legt ein Zepter weg, das man nicht sieht. Danach weiß sie nicht, wohin mit den Händen.
+= She puts down a sceptre nobody can see. Afterwards she doesn’t know what to do with her hands.
++karte krone geste=krone pause=ja
+# Ist da einer, der mich kennt, wenn ich die Krone abnehme?
+= Is there anybody who knows me when I take off my crown?
+Sie nimmt die Krone ab und sieht hinein, als stünde etwas darin.
+= She takes off the crown and looks inside, as if something were written there.
++karte thron geste=platz
+# Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.
+= Then come and sit with me. The throne is wider than it looks.
+Sie rückt ein Stück zur Seite und klopft auf die Mauer. Da ist Platz für zwei.
+= She moves over a little and pats the wall. There is room for two.
++psst
+Frau Sacht legt einen Finger an die Lippen. Sie hängt nicht. Sie macht das mit Absicht.
+= Mrs. Sacht puts a finger to her lips. She hasn’t dried. She is doing it on purpose.
++daneben
+„Der ist auch schön“, sagt Frau Sacht. „Aber dafür habe ich gerade die falschen …“ Sie sieht auf ihre Hände.
+= “That’s a lovely one too,” says Mrs. Sacht. “But for that I’ve got the wrong …” She looks at her hands.
++daneben
+„Den sagt er auch“, flüstert sie zurück. „Nur nicht …“ Du ergänzt es: „Jetzt.“
+= “He does say that,” she whispers back. “Just not …” You finish it for her: “Now.”
++daneben
+Sie horcht, bewegt die Lippen und schüttelt den Kopf. Dann spielt sie es dir noch einmal vor. Sie hat mehr Geduld als der König.
+= She listens, moves her lips and shakes her head. Then she acts it out for you once more. She has more patience than the king.
 
 @ziel z_wahl14 wenn=ereignis:liest14 fertig=ereignis:wahl14
 # Eine Krone, ein Text und ein König, der „ich“ sagt. Mehr braucht es nicht bis Mitternacht.

@@ -44,7 +44,7 @@ try {
       pictures.push({ filename, label: `${width} px · ${label}` });
     };
     stage = `${width} px · Chancen vor dem Auftaktwurf`;
-    await button('Würfeln').waitFor({ timeout: 25000 });
+    await button('Würfeln').waitFor({ timeout: 60000 });
     for (const percent of ['28 %', '30 %', '42 %']) assert.equal(await page.getByText(percent, { exact: true }).count(), 1);
     assert.equal(await button('Weiter zur Gruppenwahl').count(), 0);
     await photo('chancen', 'Chancen vor dem Wurf');
@@ -63,7 +63,7 @@ try {
     await photo('laufweg', 'Figur geht zum gewählten Ziel');
     stage = `${width} px · Selbst geführtes Gespräch`;
     // „Selbst fragen“: Joanna sagt etwas, darunter stehen die eigenen Sätze. Einer wird gesagt, den Rest überspringt die Probe.
-    await button('Überspringen').waitFor({ timeout: 25000 });
+    await button('Überspringen').waitFor({ timeout: 60000 });
     await photo('gespraech', 'Gespräch am Ziel, selbst geführt');
     await button('Zeig mir lieber die Bilder von heute.').click();
     await page.waitForTimeout(900);

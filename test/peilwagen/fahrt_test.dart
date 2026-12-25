@@ -7,7 +7,7 @@ import 'package:mordakte/peilwagen/nacht.dart';
 import 'package:mordakte/peilwagen/stadt.dart';
 
 String _hole(String n) => File('content/peilwagen/$n.txt').readAsStringSync();
-final buch = Peilbuch.lies(_hole('stadt'), _hole('besetzung'), [for (var i = 1; i <= Peilbuch.zahl; i++) _hole(Peilbuch.datei(i))], _hole('kurz'), _hole('immer'));
+final buch = Peilbuch.lies(_hole('stadt'), _hole('besetzung'), [for (var i = 1; i <= Peilbuch.zahl; i++) _hole(Peilbuch.datei(i))], _hole('kurz'), _hole('immer'), _hole('jagd'));
 
 void main() {
   final stadt = buch.stadt;

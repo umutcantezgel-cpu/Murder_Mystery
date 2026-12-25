@@ -8,6 +8,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'zeichen.dart';
 
 /// Wer am Tisch sitzt, zum Zeichnen.
@@ -34,7 +35,7 @@ class Kopf extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(shape: BoxShape.circle, color: f.flaeche),
         foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: farbe, width: math.max(3, g * 0.045))),
-        child: MPortrait(look: platz.look, groesse: g, rahmen: false, kreis: true),
+        child: MPortrait(look: platz.look, groesse: g, rahmen: false, kreis: true, stimmung: PortraitStimmung.freundlich),
       ),
     );
     return name ? Column(mainAxisSize: MainAxisSize.min, children: [bild, _Name(platz.name, g * 1.35)]) : bild;

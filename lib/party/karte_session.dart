@@ -6,8 +6,11 @@ import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../game/nebenbei.dart';
+import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/regie_zeichen.dart';
 import '../game/szenen_erweiterung.dart';
+import '../game/tiere.dart';
 import '../game/welt_szene.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
@@ -28,7 +31,7 @@ import 'sitzung.dart';
 /// Rückblende.
 L get _de => oberflaeche;
 
-class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
+class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene, TiereSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
   PartyKartenSession(this.sitzung, {this.rueckblendeModus = false, this.zeitraffer = 25, bool mitRegie = false, this.zuschauer = false, super.klasse})
       : super(sitzung.daten, SitzungsKartenQuelle(sitzung)) {
     // Akten ohne Simulation erzählen ihre Rückblende nur (Text); es gibt keine Szene.
@@ -37,6 +40,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
       if (mitRegie) regie = RueckblendeRegie(rb, zeitraffer: zeitraffer);
       zeit.value = _rb!.schritte.first;
     }
+    if (!rueckblendeModus) besiedle(daten.szenario, samen: fnv32(daten.szenario.id), nachts: true);
     sitzung.addListener(zeigeFall);
     zeigeFall();
     zeigeWelt();
@@ -107,6 +111,12 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   @override
   bool get eingabeGesperrt => zuschauer || rueckblendeModus || sitzung.phase != PartyPhase.entscheidungen ||
       sitzung.zug != null || sitzung.vorschlag != null || sitzung.letzterFund != null || sitzung.gespraech != null;
+
+  @override
+  bool get haendeFrei => !eingabeGesperrt && !entsorgt;
+
+  @override
+  bool besetzt(int x, int y) => sitzung.karte.figuren.any((f) => f.x.floor() == x && f.y.floor() == y);
 
   @override
   String? get vorgemerkteOption => sitzung.zug == null ? sitzung.vorschlag?.option : null;
@@ -187,6 +197,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     }
     if (_aktionsNummer == z.aktion) return;
     _aktionsNummer = z.aktion;
+    stehAuf();
     final ziel = sitzung.karte.ziele[z.option];
     double zx = detektivX, zy = detektivY;
     String? raum = raster.roomAtPos(detektivX, detektivY)?.id;
@@ -230,6 +241,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
       zeigeWelt();
       return;
     }
+    tiereSchritt(sekunden);
     _synchronisiereAktion();
     final a = _aktion;
     final nr = _aktionsNummer;
@@ -248,8 +260,12 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   }
 
   /// Bewusste Abkürzung, nie ein versteckter E2E-/Zeitgeber-Automatismus.
-  void aktionAbkuerzen() {
+  ///
+  /// Solange der Ort noch entsteht ([ohneBild]), ruht die Szene. Dann endet sie sofort, statt den Tipp liegen zu lassen.
+  void aktionAbkuerzen({bool ohneBild = false}) {
+    if (ohneBild) _synchronisiereAktion();
     _aktion?.abkuerzen();
+    if (ohneBild) szenenSchritt(0.25);
   }
 
   /// Rückblende von vorn.

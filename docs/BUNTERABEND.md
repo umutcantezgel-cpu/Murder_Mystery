@@ -11,6 +11,7 @@ Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeins
 | groß: Das Verhör, Zwei Geschichten, Die Skizze | eine Runde „Das falsche Alibi“, erst ab drei Leuten | 5, 3, 2, sonst 1 |
 | groß: Der Augenzeuge | zwei Leute sehen nacheinander einen Zug | 5, 3, 2, sonst 1 |
 | groß: Um die Wette | eine Schublade aus dem Rätselkabinett, wer hinten liegt, sucht aus | 5, 3, 2, sonst 1 |
+| groß: Das Haus Unruh | ein verschlossener Schrank, ab vier Leuten zwei gleiche für zwei Mannschaften | 5 für alle, die ihn aufbekommen, sonst 2 ab der Hälfte der Fächer, sonst 1 |
 | Wer von uns? | alle zeigen auf eine Person | 2, wenn die meisten es auch finden, 1 für die Person |
 | Das volle Glas | schätzen, was im Glas war | 3, 2, 1, genau getroffen einen mehr |
 | Punkt zwölf | tippen, wenn der unsichtbare Zeiger oben steht | 3, 2, 1 |
@@ -26,6 +27,20 @@ Ein weiteres großes Spiel braucht: Regeln als `Tischregeln`, eine Seite mit dem
 
 Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist.
 
+## Hinter dem Vorhang
+
+Eine Staffel aus zwölf Abenden im Theater Nadelöhr (`Abendlaenge.staffel`, im Zug `los` steht am Ende der Abend, `-1` ist das freie Programm). Zwischen den Nummern läuft ein kleiner Fall:
+
+1. `vorspiel`: Philomena sagt, was fehlt. Fünf Leute aus dem Haus stehen zur Wahl, jede Person hat Größe, Schreibhand und Schuhe.
+2. Nach jeder Nummer darf eine Person hinter den Vorhang (`kulisse`): wer gewonnen hat, bei mehreren die, die am seltensten dort war. Sie sieht sich einen von sieben Orten an und zeigt den Fund allen (1 Punkt) oder behält ihn.
+3. Nach der letzten Nummer legen sich alle fest (`verdacht`, 5 Punkte), dann `gestaendnis` mit einem Zettel, der die lange Geschichte weitererzählt.
+
+Sechs Nummern bringen sechs von sieben Funden. Darum muss jede unschuldige Person durch mindestens zwei Funde ausscheiden und die schuldige durch keinen. `bauen.py` rechnet das nach und bricht sonst ab.
+
+Texte in `tool/bunterabend/leute.txt` (Ensemble) und `staffel.txt` (Abende, Aufbau steht oben in der Datei), Ergebnis `content/bunterabend/staffel.json`. Code in `lib/bunterabend/vorhang/`: `theaterhaus.dart` das Haus im Schnitt, `orte_bild.dart` die zehn Räume, `notizbuch.dart` Verdächtige und Funde, `teile.dart` Zettel und Wahl der Abende. Wie weit jemand ist, steht in `stand.dart` (`folgen`).
+
+Gesprochen werden Vorspiel und Geständnis, sobald sie im Band `bunterabend` liegen. Die Rolle ist die Kennung aus `leute.txt`.
+
 ## Inhalt schreiben
 
 | Datei in `tool/bunterabend/` | Inhalt |
@@ -33,6 +48,7 @@ Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nu
 | `fragen.txt` | Fragen für „Wer von uns?“, nie über Aussehen oder Geld, niemand soll sich danach schlecht fühlen |
 | `ansagen.txt` | was Philomena vor jeder Nummer sagt, zur Eröffnung und vor der letzten |
 | `tafel.txt` | was sie zum Punktestand sagt (`fuehrt`, `knapp`, `wechsel`, `schluss`) |
+| `leute.txt`, `staffel.txt` | „Hinter dem Vorhang“ |
 
 ```bash
 python3 tool/bunterabend/bauen.py              # prüft die Texte und schreibt content/bunterabend/vorrat.json
@@ -47,5 +63,6 @@ Neue Fragen ans Ende: Der Spielstand merkt sich ihre Nummer.
 flutter test --no-pub tool/bild/bunterabend_test.dart                        # ein ganzer Abend: build/bild/bunt_*.png
 LEUTE=8 KLEIN=1 SPRACHE=en SAAT=9 flutter test --no-pub tool/bild/bunterabend_test.dart
 GERAET=pc LAENGE=0 flutter test --no-pub tool/bild/bunterabend_test.dart
+FOLGE=3 LAENGE=3 NUR=vorhang flutter test --no-pub tool/bild/bunterabend_test.dart   # der dritte Abend der Staffel
 flutter test --no-pub tool/bild/bunterabend_plakat_test.dart                 # Plakat und Hintergrund
 ```

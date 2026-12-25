@@ -84,7 +84,7 @@ def sendungen():
     """[(sender, musik, zeilen, gleichlauf)]; eine Zeile ist ('rede', nr) oder ('klang', name, sekunden) oder ('andere', wer)."""
     aus = []
     ordner = REPO / 'content/peilwagen'
-    for name in [*sorted(ordner.glob('[0-9][0-9].txt')), ordner / 'kurz.txt']:
+    for name in [*sorted(ordner.glob('[0-9][0-9].txt')), ordner / 'kurz.txt', ordner / 'jagd.txt']:
         gleich, sender = False, None
         for z in name.read_text().splitlines():
             if z.startswith('gleichlauf'):

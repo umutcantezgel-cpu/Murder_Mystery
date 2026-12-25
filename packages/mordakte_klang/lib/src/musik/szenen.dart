@@ -15,6 +15,7 @@ part 'szenen_burg.dart';
 part 'szenen_freibad.dart';
 part 'szenen_fruehling.dart';
 part 'szenen_garten.dart';
+part 'szenen_gericht.dart';
 part 'szenen_gipfel.dart';
 part 'szenen_hafen.dart';
 part 'szenen_hang.dart';
@@ -668,6 +669,38 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_saalsummt': (_saalsummt, -24),
   'szene_apfelauktion': (_apfelauktion, -25),
   'szene_hammerfaellt': (_hammerfaellt, -23),
+  'szene_ventilator': (_ventilator, -28),
+  'szene_handschuhbeifall': (_handschuhbeifall, -24),
+  'szene_tickhuepfer': (_tickhuepfer, -24),
+  'szene_richterklopft': (_richterklopft, -24),
+  'szene_hammerleise': (_hammerleise, -30),
+  'szene_mappezu': (_mappezu, -24),
+  'szene_viereimer': (_viereimer, -24),
+  'szene_eineimer': (_eineimer, -27),
+  'szene_regenlaut': (_regenlaut, -24),
+  'szene_vierpling': (_vierpling, -24),
+  'szene_einpling': (_einpling, -26),
+  'szene_tastentelefon': (_tastentelefon, -27),
+  'szene_flurtelefon': (_flurtelefon, -28),
+  'szene_hustenweg': (_hustenweg, -24),
+  'szene_einerhustet': (_einerhustet, -25),
+  'szene_eichentuer': (_eichentuer, -24),
+  'szene_einensumm': (_einensumm, -26),
+  'szene_summtab': (_summtab, -26),
+  'szene_wagensummt': (_wagensummt, -24),
+  'szene_teeglaeser': (_teeglaeser, -25),
+  'szene_kartenblaettern': (_kartenblaettern, -26),
+  'szene_langeblaettern': (_langeblaettern, -26),
+  'szene_dreiuhrenum': (_dreiuhrenum, -27),
+  'szene_kameraklopft': (_kameraklopft, -24),
+  'szene_zwoelfstuehle': (_zwoelfstuehle, -26),
+  'szene_kurzbeifall': (_kurzbeifall, -25),
+  'szene_wintertonband': (_wintertonband, -26),
+  'szene_dienersummt': (_dienersummt, -26),
+  'szene_dienerzuende': (_dienerzuende, -25),
+  'szene_treppensingt': (_treppensingt, -23),
+  'szene_muenzerollt': (_muenzerollt, -26),
+  'szene_muenzelegt': (_muenzelegt, -26),
   'szene_saalruhig': (_saalruhig, -28),
   'szene_blattfaellt': (_blattfaellt, -34),
   'szene_handtascheauf': (_handtascheauf, -29),

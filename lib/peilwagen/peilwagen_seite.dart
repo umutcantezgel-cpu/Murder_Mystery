@@ -10,6 +10,7 @@ import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
+import '../app/router.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
@@ -80,7 +81,7 @@ class _PeilwagenSeiteState extends State<PeilwagenSeite> with Inhaltholer<Peilwa
   void _heim() => setState(() => _nacht = _lose = null);
 
   void _oeffne(Nacht n) {
-    Klang.instanz.einmal('szene_motor.ogg', laut: 0.4);
+    Klang.instanz.einmal('szene_motor', laut: 0.4);
     setState(() {
       _nacht = n;
       _lose = null;
@@ -266,9 +267,46 @@ class _PeilwagenSeiteState extends State<PeilwagenSeite> with Inhaltholer<Peilwa
       for (final (i, wort) in [l.ohr_leicht, l.ohr_mittel, l.ohr_schwer].indexed) MKnopf(key: ValueKey('peil-lose-$i'), text: wort, art: MKnopfArt.zweit, onPressed: () => _oeffneLose(i + 1)),
       if (lose > 0) stand(l.peil_lose_stand(lose)),
     ]);
+    final fuechse = da.keys.where((k) => k.startsWith('jagd.')).length;
+    // Die Fuchsjagd ist ein ganzes Spiel für sich, darum mit eigenem Plakat.
+    final jagd = MTafelGrund(
+      child: InkWell(
+        key: const ValueKey('zur-fuchsjagd'),
+        borderRadius: BorderRadius.circular(MMass.r14),
+        onTap: () => context.go(Routes.fuchsjagd),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(breit ? 10 : 4, breit ? 8 : 4, breit ? 24 : 12, breit ? 8 : 4),
+          child: Row(
+            children: [
+              ExcludeSemantics(child: Image.asset('assets/plakate/fuchsjagd.webp', height: breit ? 190 : 96, errorBuilder: (_, _, _) => const SizedBox(width: 20))),
+              SizedBox(width: breit ? 24 : 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.jagd_titel, style: s.ueberschrift.copyWith(fontSize: breit ? 40 : 23, height: 1.08)),
+                    const SizedBox(height: 3),
+                    Text(l.jagd_unter, style: s.text.copyWith(fontSize: breit ? 21 : 15.5, height: 1.25)),
+                    if (fuechse > 0) Padding(padding: const EdgeInsets.only(top: 6), child: stand(l.jagd_stand(fuechse))),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, size: breit ? 44 : 28, color: f.akzentHell),
+            ],
+          ),
+        ),
+      ),
+    );
     return breit
-        ? IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: tag), const SizedBox(width: 28), Expanded(child: los)]))
-        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [tag, const SizedBox(height: 12), los]);
+        ? Column(
+            children: [
+              IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: tag), const SizedBox(width: 28), Expanded(child: los)])),
+              const SizedBox(height: 28),
+              jagd,
+            ],
+          )
+        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [tag, const SizedBox(height: 12), los, const SizedBox(height: 12), jagd]);
   }
 }
 

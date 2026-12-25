@@ -405,4 +405,52 @@ Niemand wurde dafür aufgenommen, und kein Klang stammt aus einer Geräuschsamml
 Abspann der Hörspiele um Kommissar Nebel (`stich_nebelauf`, `stich_nebelbruecke`, `stich_nebelschluss`), für dieses Spiel
 geschrieben; die fünf Töne des Kommissars (G As B D Des) sind eine eigene Erfindung. Die neun Leute im Studio sprechen mit Stimmen,
 die auch sonst im Spiel zu hören sind (siehe „Die Erzählerstimme“); wer spricht, steht in `content/auf_sendung/besetzung.txt`.
-Ihre Bänder liegen in `assets/klang/stimme/sendung_01/` bis `sendung_10/` und `sendung_stegreif/`.
+Ihre Bänder liegen in `assets/klang/stimme/sendung_01/` bis `sendung_20/` und `sendung_stegreif/`.
+
+## Der Peilwagen
+
+`musik/szenen_peilwagen.dart`: vierzehn Klänge für die geheimen Sender (`peil_walzer` bis `peil_mehlsack`), alle gerechnet. Sie liegen
+dem Spiel nicht einzeln bei: `werkstatt/peil.py` mischt sie mit den gesprochenen Zeilen und mit Klängen, die es schon gab, zu
+neunundzwanzig Sendungen je Sprache (`assets/klang/stimme/peilwagen/funk_<sender>.ogg`, englisch unter `en/peilwagen/`). Zwei Melodien
+sind fremd und gemeinfrei, beide in eigenem Satz: „Stille Nacht“ (Franz Xaver Gruber, 1818) summt das ganze Fernamt an Heiligabend,
+„Guten Abend, gut Nacht“ (Johannes Brahms, 1868) bricht vor dem letzten Ton ab. Walzer, Harmonium, Reklame und die fünf Töne des
+Zahlensenders sind für dieses Spiel geschrieben. Rinder, Papagei, Schiffshorn, Rettungswagen und Mehlsack sind gerechnet, niemand hat
+sie aufgenommen. Die Leute sprechen mit Stimmen, die auch sonst im Spiel zu hören sind (siehe „Die Erzählerstimme“); wer welche hat,
+steht in `content/peilwagen/besetzung.txt`.
+
+„Die Fuchsjagd“ bringt zehn weitere Schleifen (`funk_fuchs_<wer>.ogg`), gemischt aus denselben Klängen. Neu ist nur Bertls Bruder
+Franzi (VCTK, `charles`, zweieinhalb Halbtöne höher).
+
+## Musik der Spielteile
+
+`stuecke/spiele.dart`: vierzehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
+stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `assets/klang/stimme/schauplatz/`, Handys laden sie nach.
+
+| Datei | Titel | Wo |
+| --- | --- | --- |
+| `musik_spiel_puppenhaus` | Wer steht im Salon? | Das Puppenhaus |
+| `musik_spiel_kabinett` | Lauter kleine Schubladen | Das Rätselkabinett |
+| `musik_spiel_zeitung` | Redaktionsschluss um sechs | Der Laternenbote |
+| `musik_spiel_alibi` | Ganz woanders gewesen | Das falsche Alibi |
+| `musik_spiel_augenzeuge` | Drei Sekunden Fenster | Der Augenzeuge |
+| `musik_spiel_wette` | Wer fertig ist, wird ungezogen | Um die Wette |
+| `musik_spiel_bunt` | Dieser Vorhang klemmt nur manchmal | Der bunte Abend |
+| `musik_spiel_bunt_ansage` | Bis der Hut sitzt | Der bunte Abend, unter den Ansagen |
+| `musik_spiel_sendung` | Studio B, bitte Ruhe | Auf Sendung (Poldis Walzer aus „Sendeschluss 1961“, neu gesetzt) |
+| `musik_spiel_ohr` | Zwei verschiedene Schuhe | Der Ohrenzeuge (derselbe Walzer am Klavier) |
+| `musik_spiel_peilwagen` | Links ist es leiser | Der Peilwagen |
+| `musik_spiel_jagd`, `…_spannung` | Zwei Wagen, ein Fuchs | Die Fuchsjagd, zwei Spuren |
+| `musik_spiel_unruh`, `…_spannung` | Die Uhr geht vor | Das Haus Unruh, zwei Spuren |
+| `musik_spiel_gericht`, `…_spannung` | Die andere Hälfte des Satzes | Vor Gericht, zwei Spuren |
+| `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
+
+Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
+den bunten Abend (`bunt_tusch1` bis `bunt_eile2`): Tusch, Trommelwirbel, Schlag auf Trommel und Becken, Beifall, Jubel und Zwischenrufe.
+Auch das Publikum ist gerechnet, niemand wurde dafür aufgenommen.
+
+Philomena Samt, die durch den bunten Abend führt, spricht mit `fantine` (VCTK), anderthalb Halbtöne tiefer. Ihr Band liegt in
+`assets/klang/stimme/bunterabend/`, gesprochen mit `werkstatt/stimme.py bunterabend`.
+
+`musik/unruh.dart`: sechs Klänge für das Haus Unruh (`unruh_kuckuck` bis `unruh_drueben_jubel`), dazu die Schleifen
+`quelle_unruh_werk` und `quelle_unruh_eile`, alle gerechnet. Anselm Unruh spricht mit `george`, Wilhelmine mit `mary`, der Papagei
+mit `eve` (alle VCTK), gesprochen mit `werkstatt/stimme.py unruh`.

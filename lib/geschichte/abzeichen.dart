@@ -66,7 +66,9 @@ enum Abzeichen {
   antenne(Icons.settings_input_antenna_rounded),
   genehmigung(Icons.verified_user_rounded),
   haeferl(Icons.coffee_rounded),
-  nachtzulage(Icons.airport_shuttle_rounded);
+  nachtzulage(Icons.airport_shuttle_rounded),
+  fuchsbau(Icons.radar_rounded),
+  reineke(Icons.directions_run_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -120,6 +122,8 @@ enum Abzeichen {
         genehmigung => l.abzeichen_genehmigung,
         haeferl => l.abzeichen_haeferl,
         nachtzulage => l.abzeichen_nachtzulage,
+        fuchsbau => l.abzeichen_fuchsbau,
+        reineke => l.abzeichen_reineke,
       };
 
   String text(L l) => switch (this) {
@@ -167,6 +171,8 @@ enum Abzeichen {
         genehmigung => l.abzeichen_genehmigung_text,
         haeferl => l.abzeichen_haeferl_text,
         nachtzulage => l.abzeichen_nachtzulage_text,
+        fuchsbau => l.abzeichen_fuchsbau_text,
+        reineke => l.abzeichen_reineke_text,
       };
 }
 
@@ -223,10 +229,12 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.mikrofon => zahl(m.sendungen.values.where((s) => s == 4).length, 3),
         Abzeichen.sendeschluss => zahl(m.sendungen.length, 10),
         Abzeichen.weltreise => zahl(m.sendungen.length, 20),
-        Abzeichen.antenne => zahl(m.peilungen.length, 1),
+        Abzeichen.antenne => zahl(m.peilungen.keys.where((k) => !k.startsWith('jagd.')).length, 1),
         Abzeichen.genehmigung => zahl(m.peilurteile.values.where((u) => u == 'genehmigt').length, 7),
         Abzeichen.haeferl => zahl(m.peilungen.containsKey('nacht.16') ? 1 : 0, 1),
         Abzeichen.nachtzulage => zahl(m.losePeilungen, 25),
+        Abzeichen.fuchsbau => zahl(m.peilungen.keys.where((k) => k.startsWith('jagd.')).length, 10),
+        Abzeichen.reineke => zahl(m.fluchten, 5),
         Abzeichen.finger => zahl(m.uebungRekord, 50),
         Abzeichen.stammhoerer => zahl(m.kurzkrimisGeloest, 20),
         _ => tat(a),

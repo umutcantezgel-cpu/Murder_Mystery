@@ -6,7 +6,7 @@ heute erbsen | Konfetti | confetti
 heute dame | eine Dame tanzt | a lady dancing
 heute knoechel | Holz auf Parkett | wood on parquet
 heute herr | ein Herr tanzt | a gentleman dancing
-heute korken | Sekt | sparkling wine
+heute korken | Kracherl | fizzy lemonade
 heute besteck | ein Luster | a chandelier
 heute handschuh | ein Fächer | a fan
 heute schluessel | eine Narrenkappe | a jester's cap
@@ -39,7 +39,7 @@ fips: Im Koffer. | In the suitcase.
 ! still 3s | Drei Sekunden, für die Dame neben der Tür. | Three seconds, for the lady by the door.
 ! muehle aus | Das Tor fällt zu. Die Drehorgel bleibt im Schnee. | The gate falls shut. The barrel organ stays out in the snow.
 ! erbsen an | Konfetti. Es rieselt, bis die Musik spielt. | Confetti. It trickles down until the music starts.
-! korken 3 | Sekt. Drei Flaschen. | Sparkling wine. Three bottles.
+! korken 3 | Kracherl. Drei Flaschen. | Fizzy lemonade. Three bottles.
 kolombine: Kolombine, enchantée! Haben Sie die Fürstin gesehen? Sie trägt heute den Stern von Lahore! Ein Diamant, so groß wie eine Haselnuss! | Columbine, enchantée! Have you seen the Princess? She is wearing the Star of Lahore tonight! A diamond the size of a hazelnut!
 katze: Miau. Wie eine Erbse, meine Liebe. Eine Katze hat gute Augen. | Miaow. The size of a pea, my dear. A cat has good eyes.
 pierrot: Ich bin der Pierrot. Ich weine über alles. Auch über Diamanten. | I am the Pierrot. I weep at everything. Diamonds included.
@@ -71,7 +71,7 @@ nebel: Noch eine? In meinem Alter? | Another? At my age?
 ! herr 6 | Der Pierrot. Sechs Schritte, alle gleich. | The Pierrot. Six steps, all alike.
 pierrot: Zweimal in einer Nacht! Ich weine! | Twice in one night! I am in tears!
 ! frei | Am Buffet geschieht etwas. | Something happens at the buffet.
-  korken pierrot: Das war der letzte Sekt! Ich weine schon wieder! | That was the last of the wine! There I go again!
+  korken pierrot: Das war das letzte Kracherl! Ich weine schon wieder! | That was the last of the lemonade! There I go again!
   handschuh kolombine: Die Fürstin fällt in Ohnmacht. Sie hat eine Loge dafür. | The Princess is fainting. She has a box for it.
   dame katze: Nicht auf mein Kleid treten. Danke. | Do not step on my dress. Thank you.
   besteck nebel: Die Hofburg verliert einen Löffel. Das fällt hier nicht auf. | The Hofburg has lost a spoon. It will not be noticed here.

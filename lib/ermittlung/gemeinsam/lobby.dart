@@ -20,6 +20,7 @@ import '../../detektei/name_dialog.dart' show ErsterAusweis, Gesichtskachel;
 import '../../geraet/wach_bleiben.dart';
 import '../../geschichte/geschichte.dart';
 import '../../geschichte/verhandlung.dart' show Verhandlung, Vorladung;
+import '../../klang/musik_hier.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
@@ -470,7 +471,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
         children: [
           if (!r.verbunden) _hinweis(context, l.online_fehler_relay),
           if (platz == GruppenPlatz.klopft || platz == GruppenPlatz.wartet) LinearProgressIndicator(color: MFarben.von(context).akzent, backgroundColor: MFarben.von(context).flaeche),
-          if (drin) ...[Text(l.gemeinsam_runde, style: s.marke), const SizedBox(height: MMass.s12), _leute(context, r)],
+          if (drin) ...[Text(l.gemeinsam_runde, style: s.marke), const SizedBox(height: MMass.s12), _leute(context, r), const SizedBox(height: MMass.s24), const Align(alignment: Alignment.centerLeft, child: MusikHierKnopf())],
         ],
       ),
     );

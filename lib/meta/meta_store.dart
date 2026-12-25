@@ -10,6 +10,7 @@ import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
 import '../kabinett/stand.dart';
+import '../unruh/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
 import 'progression.dart';
@@ -622,7 +623,7 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Nächte im Peilwagen (`lib/peilwagen/`): Kennung wie `nacht.03` und die Sterne dafür (4 heißt goldener Kopfhörer).
+  /// Nächte im Peilwagen (`lib/peilwagen/`): Kennung wie `nacht.03` oder `jagd.03` und die Sterne dafür (4 heißt goldener Kopfhörer).
   Map<String, int> get peilungen => switch (_get('peilwagen')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
 
   /// Wie man dort zuletzt entschieden hat: `anzeige`, `warnung` oder `genehmigt`.
@@ -631,6 +632,21 @@ class MetaStore extends ChangeNotifier {
     final da = peilungen;
     if ((da[kennung] ?? 0) < sterne) _put('peilwagen', jsonEncode({...da, kennung: sterne}));
     if (urteil != null) _put('peilwagen_urteile', jsonEncode({...peilurteile, kennung: urteil}));
+    notifyListeners();
+  }
+
+  /// Wie oft man als Fuchs entwischt ist.
+  int get fluchten => int.tryParse(_get('peilwagen_fluchten') ?? '') ?? 0;
+  void zaehleFlucht() {
+    _put('peilwagen_fluchten', '${fluchten + 1}');
+    notifyListeners();
+  }
+
+  /// Eine angefangene Fuchsjagd: `fall`, `stufe` (nur auf der Flucht), dazu der Stand der Jagd.
+  Map<String, Object?>? get offeneJagd => switch (_get('peilwagen_jagd')) { null || '' => null, final v => (jsonDecode(v) as Map).cast() };
+  void merkeJagd(Map<String, Object?>? stand) {
+    if (stand == null && offeneJagd == null) return;
+    _put('peilwagen_jagd', stand == null ? '' : jsonEncode(stand));
     notifyListeners();
   }
 
@@ -726,8 +742,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Das Haus Unruh: Sterne je Schrank, und welche Hälfte der Briefe man kennt.
+  Unruhstand get unruh => Unruhstand(switch (_get('unruh')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('unruh', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi und dem Augenzeugen. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen und dem Haus Unruh. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -743,6 +765,7 @@ class MetaStore extends ChangeNotifier {
       zeitung.sterne,
       alibi.sterne,
       augenzeuge.sterne,
+      unruh.alleSterne,
     ].fold(0, (n, s) => n + s);
   }
 

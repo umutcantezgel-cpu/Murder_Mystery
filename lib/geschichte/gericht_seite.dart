@@ -19,8 +19,11 @@ import '../ermittlung/gemeinsam/zugfolge.dart';
 import '../ermittlung/gespraech.dart' show Fragestreifen;
 import '../ermittlung/kapitel.dart';
 import '../ermittlung/zitat.dart';
+import '../geraet/stimmen_anzeige.dart' show StimmenZeile;
+import '../geraet/stimmlager.dart';
 import '../geraet/wach_bleiben.dart' show Wachhalter;
 import '../klang/geschichte.dart';
+import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -116,10 +119,43 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
   ({String text, Mitspieler? von})? _zettel;
   Timer? _zettelZeit;
 
+  // --- Stimmen -------------------------------------------------------------------
+
+  /// Richter, Anklage, Zeugen und Erzähler liegen je Verhandlung in einem Band.
+  late final String _band = 'gericht_${widget.akte}';
+  Kapitelstimme? _stimme;
+  bool _holt = false;
+
+  Future<void> _holeStimme() async {
+    if (_holt || (_stimme?.gibtEs ?? false)) return;
+    _holt = true;
+    final neu = await Kapitelstimme.laden(_band);
+    _holt = false;
+    if (!mounted || _stimme != null && !neu.gibtEs) return neu.dispose();
+    final alt = _stimme;
+    setState(() => _stimme = neu);
+    alt?.dispose();
+  }
+
+  /// Die Anklage liest ihren halben Satz vor, sobald er auf dem Tisch liegt.
+  void _liesHalb() {
+    if (_v != null && !_beschaeftigt && _p.teil == Prozessteil.halbe) _stimme?.sprich('anklage', _p.satz.satz);
+  }
+
+  /// Der Saal rührt sich: Stühle rücken nacheinander, oder es wird geraunt.
+  void _ruecke(int stuehle) {
+    for (var i = 0; i < stuehle; i++) {
+      Timer(Duration(milliseconds: 260 + 210 * i), () => mounted ? Klang.instanz.spiele('regung_stuhl', laut: 0.55) : null);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     if (_runde != null) Wachhalter.instanz.an();
+    Stimmlager.instanz
+      ..vorbereiten(_band)
+      ..addListener(_holeStimme);
     hole(_lade);
   }
 
@@ -127,6 +163,8 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
   void dispose() {
     _geduldUhr?.cancel();
     _zettelZeit?.cancel();
+    Stimmlager.instanz.removeListener(_holeStimme);
+    _stimme?.dispose();
     if (_runde case final r?) {
       Wachhalter.instanz.aus();
       r.removeListener(_rundeNeu);
@@ -142,6 +180,7 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
     final ladung = (await Verhandlung.vorladungen()).where((x) => x.akte == widget.akte).firstOrNull;
     final geloest = ladung != null && _meta.ermittlungFertig(ladung.nach) != null;
     final v = ladung != null && (geloest || _runde != null) ? await Verhandlung.laden(_meta, widget.akte, mitgenommen: _lauf?.mitgenommen) : null;
+    if (v != null) await _holeStimme();
     if (!mounted) return;
     setState(() {
       _zu = v == null;
@@ -350,12 +389,16 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
     if (_holeNach()) return;
     switch (_p.teil) {
       case Prozessteil.halbe:
-        _lies(_p.satz.auftakt, _ruhig);
+        _lies(_p.satz.auftakt, () {
+          _ruhig();
+          _liesHalb();
+        });
       case Prozessteil.zeugen:
         if (_p.gerufen.isEmpty && _lage.aufgerufen == null) _lies(_v!.szenen['zeugen']!, _ruhig);
       case Prozessteil.schluss:
         if (_p.gesagt.isEmpty) _lies(_v!.szenen['schluss']!, _ruhig);
       case Prozessteil.urteil:
+        Klang.instanz.einmal('szene_saalredet', laut: 0.6);
         _lies([...?_v!.szenen['letztes'], ..._p.urteil.zeilen], _urteile);
     }
   }
@@ -388,8 +431,10 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
         final satz = _p.satz, r = _lage.wende(z)!;
         if (von != null) _melde(l.gericht_legt(von.name, v.mappe.firstWhere((f) => f.id == fakt).titel), von);
         _merke();
+        _stimme?.stopp();
         if (r.antwort case final a?) {
           a.stark ? Kapitelton.haelfte() : Kapitelton.treffer();
+          _ruecke(r.neu.length);
           return _zeichne(() {
             _ergaenzt = (satz: satz, mit: a);
             _spott = null;
@@ -397,8 +442,10 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
           });
         }
         Kapitelton.daneben();
+        Klang.instanz.einmal('szene_saalredet', laut: 0.45);
         if (r.vorbei) return _lies([Zeile(satz.falsch, wer: 'anklage'), Zeile(l.gericht_weitergeht)], _geheWeiter);
         _zeichne(() => _spott = satz.falsch);
+        _stimme?.sprich('anklage', satz.falsch);
       case ['hilfe']:
         _lage.wende(z);
         _merke();
@@ -433,6 +480,7 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
     _merke();
     if (r.neu.isNotEmpty) Kapitelton.treffer();
     if (r.weg != null) Kapitelton.daneben();
+    _ruecke(r.neu.length + (r.weg == null ? 0 : 1));
     _zeichne(() {
       _zeigeStuehle(r.neu, r.weg);
       _halt = _p.teil != teil;
@@ -481,7 +529,8 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
     return KapitelMusik(
       akte: v.akte,
       szene: _vorbei || _p.frisch && _lesung != null ? Kapitelszene.titel : Kapitelszene.verhoer,
-      druck: _p.teil == Prozessteil.schluss ? 0.6 : 0.2,
+      saal: v.saal,
+      druck: _druck,
       child: Material(
         color: const Color(0xFF14100D),
         child: Stack(
@@ -506,6 +555,8 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
                 key: ValueKey(_nr),
                 marke: v.titel,
                 zeilen: zeilen,
+                stimme: _stimme,
+                kopf: _p.frisch ? StimmenZeile(kapitel: _band) : null,
                 sprecher: _sprecher,
                 ich: (name: l.ermittlung_du, rolle: '', look: _look),
                 onFertig: _gelesen,
@@ -641,6 +692,13 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
     return '${l.gericht_punkt(math.min(_p.runde + (_ergaenzt == null ? 1 : 0), _v!.halbe.length), _v!.halbe.length)} · ';
   }
 
+  /// Je näher das Urteil rückt und je mehr Stühle noch leer sind, desto enger wird die Musik.
+  double get _druck {
+    final leer = 1 - _p.gewonnen.length / _v!.stuehle.length;
+    final weit = switch (_p.teil) { Prozessteil.halbe => 0.5 * _p.runde / _v!.halbe.length, Prozessteil.zeugen => 0.6, Prozessteil.schluss => 0.85, Prozessteil.urteil => 1.0 };
+    return (0.12 + weit * (0.35 + 0.6 * leer)).clamp(0.0, 1.0);
+  }
+
   /// Unter der Bank steht, wer sich gerade bewegt hat oder wen man angetippt hat.
   Widget _stuhlzeile(BuildContext context, bool breit) {
     final l = L.of(context);
@@ -704,6 +762,7 @@ class _SaalState extends State<_Saal> with Inhaltholer<_Saal> {
           wartet: _hoertZu(l),
           onHoch: _runde == null ? null : _halte,
           anklage: v.leute['anklage'],
+          stimme: _stimme,
           spott: _spott,
           hilfe: _p.hilfe,
           breit: breit,
@@ -767,6 +826,7 @@ class _Beweisfuehrung extends StatefulWidget {
     required this.aufgabe,
     this.wartet,
     this.anklage,
+    this.stimme,
     this.spott,
     required this.hilfe,
     required this.breit,
@@ -788,6 +848,7 @@ class _Beweisfuehrung extends StatefulWidget {
   /// Warum man noch nichts vorlegen kann.
   final String? wartet;
   final Sprecher? anklage;
+  final Kapitelstimme? stimme;
   final String? spott;
   final bool hilfe, breit, platz;
   final double seite;
@@ -1026,7 +1087,10 @@ class _BeweisfuehrungState extends State<_Beweisfuehrung> with SingleTickerProvi
                 width: figur,
                 height: figur,
                 child: ExcludeSemantics(
-                  child: LebendesPortrait(look: look, size: figur, stimmung: mit != null ? PortraitStimmung.erschrocken : (spott != null ? PortraitStimmung.freundlich : PortraitStimmung.ruhig), spricht: false, schaut: _blick, kante: sprecherFarbe(look), accent: sprecherFarbe(look)),
+                  child: ListenableBuilder(
+                    listenable: Listenable.merge([widget.stimme]),
+                    builder: (_, _) => LebendesPortrait(look: look, size: figur, stimmung: mit != null ? PortraitStimmung.erschrocken : (spott != null ? PortraitStimmung.freundlich : PortraitStimmung.ruhig), spricht: widget.stimme?.spricht ?? false, schaut: _blick, kante: sprecherFarbe(look), accent: sprecherFarbe(look)),
+                  ),
                 ),
               ),
             Positioned(

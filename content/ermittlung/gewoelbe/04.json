@@ -1343,11 +1343,9 @@
   },
   {
    "id": "r_tuer",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Vier gehen, einer kommt zurück",
-   "text": [
-    "Annika, Azad und Kamil haben jeder ein Stück gesehen. In welcher Reihenfolge gingen sie durch die Tür?"
-   ],
+   "text": [],
    "hilfen": [
     "Azads Kamera blitzte acht vor zwölf und sieben vor zwölf. Kamil sah vier vor zwölf jemanden.",
     "Tomasz war schon um zehn vor zwölf an der Eisentür.",
@@ -1356,12 +1354,95 @@
    "geloest": [
     "„Drei fehlen“, sagt Azad leise. „Als es dunkel wurde, haben drei gefehlt, und ich habe die Torte fotografiert.“"
    ],
-   "teile": [
-    "Tomasz holt die Torte und kommt ohne Torte zurück",
-    "Merle geht mit der großen Tasche aufs Klo",
-    "Jonas geht mit erhobenem Handy hinaus",
-    "Rojda geht mit Handylicht und einem Grinsen"
-   ]
+   "szene": {
+    "titel": "Vier gehen, einer kommt zurück",
+    "auftrag": "Fünf Bilder. Blitze, sobald die Eisentür aufgeht.",
+    "handgriff": "blitz",
+    "anfang": "„Jeder spielt den, den er gesehen hat“, sagt Azad und gibt dir die Kamera. „Und diesmal fotografieren wir die Tür und nicht die Torte.“",
+    "gaenge": [
+     {
+      "wer": "annika",
+      "uhr": [
+       23,
+       50
+      ],
+      "gang": "leder",
+      "name": "Annika",
+      "text": "Annika geht wie Tomasz, mit langen Schritten und Vorfreude auf Torte. Dafür musste niemand üben.",
+      "ruf": "„Zehn vor zwölf!“, ruft Kamil. „Annika ist Tomasz.“"
+     },
+     {
+      "wer": "annika",
+      "uhr": [
+       23,
+       51
+      ],
+      "zurueck": true,
+      "gang": "leder",
+      "name": "Annika",
+      "text": "Annika kommt zurück, die Hände leer, einen Finger auf den Lippen. „Psst“, sagt Annika. „Das hat Tomasz auch gesagt.“",
+      "ruf": "„Und wieder zurück!“, ruft Kamil. „Ohne Torte.“"
+     },
+     {
+      "wer": "azad",
+      "uhr": [
+       23,
+       52
+      ],
+      "art": "klemmt",
+      "traegt": "tasche",
+      "gang": "gummi",
+      "name": "Azad",
+      "text": "Azad als Merle, von hinten, mit der großen Tasche. Die Tasche steckt in der Tür fest. Azad auch.",
+      "ruf": "„Acht vor zwölf!“ Azad hebt die große Tasche hoch. „Ich bin Merle.“"
+     },
+     {
+      "wer": "emre",
+      "uhr": [
+       23,
+       52
+      ],
+      "art": "sucht",
+      "gang": "socke",
+      "name": "Emre",
+      "text": "Das ist Emre. Emre sucht den Lichtschalter. Gestern hat das niemand getan."
+     },
+     {
+      "wer": "azad",
+      "uhr": [
+       23,
+       53
+      ],
+      "art": "zoegert",
+      "traegt": "handy",
+      "gang": "gummi",
+      "name": "Azad",
+      "text": "Azad als Jonas, das Handy in der Höhe, die Schultern an den Ohren. So geht niemand frische Luft holen.",
+      "ruf": "„Sieben vor zwölf!“ Azad schnauft. „Moment. Jetzt bin ich Jonas.“"
+     },
+     {
+      "wer": "kamil",
+      "uhr": [
+       23,
+       56
+      ],
+      "art": "schleicht",
+      "traegt": "licht",
+      "gang": "socke",
+      "name": "Kamil",
+      "text": "Kamil als Rojda, mit Handylicht und einem Grinsen. Das Grinsen sieht man sogar von hinten.",
+      "ruf": "„Vier vor zwölf“, flüstert Kamil. „Ich bin Rojda. Tut so, als wäre ich nicht da.“"
+     }
+    ],
+    "suppe": "Der Suppentopf, gestochen scharf. „Die Kamera macht das immer“, sagt Azad. „Sie mag Essen.“",
+    "falsch": [
+     "Ein Stück Mauer. Eine sehr schöne Mauer. Nur geht keiner davor vorbei.",
+     "Viel Dunkelheit und ein Ellbogen. Niemand gibt zu, dass es seiner ist.",
+     "„Da war noch niemand!“, ruft jemand, der angeblich nicht da ist."
+    ],
+    "nochmal": "„Noch einmal ab zehn vor zwölf!“, ruft Annika. Im Dunkeln stöhnt jemand. „Und diesmal langsamer, für die Kamera.“"
+   },
+   "funde": {}
   }
  ],
  "ziele": [

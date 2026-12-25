@@ -12,6 +12,7 @@ enum Nummernart {
   skizze('alibi', Icons.draw_rounded),
   zug('augenzeuge', Icons.train_rounded),
   wette('kabinett', Icons.timer_rounded),
+  unruh('unruh', Icons.key_rounded),
   vonuns('bunterabend', Icons.how_to_vote_rounded),
   glas('bunterabend', Icons.bubble_chart_rounded),
   zwoelf('bunterabend', Icons.schedule_rounded),
@@ -24,7 +25,7 @@ enum Nummernart {
   final IconData zeichen;
 
   /// Ein ganzes Spiel. Alles andere ist eine kurze Zwischennummer.
-  bool get gross => index <= wette.index;
+  bool get gross => index <= unruh.index;
 
   /// Nur mit mindestens drei Leuten lohnt sich das Schwindeln.
   Rundenart? get alibi => switch (this) { verhoer => Rundenart.verhoer, geschichten => Rundenart.geschichten, skizze => Rundenart.skizze, _ => null };
@@ -35,6 +36,7 @@ enum Nummernart {
     skizze => l.alibi_skizze,
     zug => l.zeuge_titel,
     wette => l.wette_titel,
+    unruh => l.unruh_titel,
     vonuns => l.bunt_vonuns,
     glas => l.bunt_glas,
     zwoelf => l.bunt_zwoelf,
@@ -46,10 +48,16 @@ enum Nummernart {
 enum Abendlaenge {
   kurz('kgkgg'),
   normal('kgkgkgkg'),
-  lang('kggkggkgkgkg');
+  lang('kggkggkgkgkg'),
+
+  /// Ein Abend der Staffel: Nach jeder Nummer außer der letzten geht jemand hinter den Vorhang.
+  staffel('kgkgkg');
 
   const Abendlaenge(this.muster);
   final String muster;
+
+  /// Was man frei wählen kann.
+  static const frei = [kurz, normal, lang];
 
   /// Grob geschätzt: Je mehr mitspielen, desto länger dauern die großen Nummern.
   int minuten(int leute) => muster.split('').fold(0, (n, m) => n + (m == 'g' ? 3 + leute : 2));

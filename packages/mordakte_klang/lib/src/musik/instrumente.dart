@@ -329,6 +329,14 @@ Probe vibraphon(double f0, double dauer, double v, KlangZufall z) {
   return p;
 }
 
+/// Xylophon: Palisander und harte Schlegel, jeder Ton ist sofort wieder weg.
+Probe xylophon(double f0, double dauer, double v, KlangZufall z) {
+  final kurz = klemme(0.42 * math.pow(2, -(midiVon(f0) - 72) / 24), 0.12, 0.7);
+  final p = _staebe(f0, v, z, [(1, 1, kurz), (3.0, 0.42, kurz * 0.5), (6.2, 0.16, kurz * 0.25), (9.9, 0.05, 0.03)], a: 0.55, schlegel: 0.16, schlegelF: 2600);
+  kanten(p, ein: 0.0006, aus: 0.03);
+  return p;
+}
+
 /// Celesta: Stahlplatten über Holzresonatoren, mild.
 Probe celesta(double f0, double dauer, double v, KlangZufall z) {
   final m = midiVon(f0);
@@ -988,6 +996,73 @@ Probe grossetrommel(double f0, double dauer, double v, KlangZufall z) {
   _geraeusch(p, z, 0.12 * v, 0.008, () => Filter.band(900, q: 0.6));
   final q = Probe.mono(p);
   kanten(q, ein: 0.002, aus: 0.05);
+  return q;
+}
+
+/// Kleine Trommel mit Schnarrsaiten, mit dem Stock geschlagen. Leise gespielt bleibt
+/// fast nur das Schnarren übrig, wie bei einem Marsch, der noch um die Ecke ist.
+Probe kleinetrommel(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List((0.42 * musikRate).round());
+  _trommelstock(p, z, 0, v);
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0006, aus: 0.03);
+  return q;
+}
+
+void _trommelstock(Float64List p, KlangZufall z, int ab, double v) {
+  mode(p, 184 * (1 + 0.01 * z.rauschen()), 0.3 * v, 0.1, ab: ab);
+  mode(p, 331, 0.17 * v, 0.07, ab: ab);
+  mode(p, 508, 0.08 * v, 0.045, ab: ab);
+  _geraeusch(p, z, 0.26 * v, 0.0035, () => Filter.band(2400, q: 0.6), ab: ab);
+  // Der Teppich unter dem Fell braucht einen Moment und hört später auf als das Fell.
+  _geraeusch(p, z, 0.34 * v, 0.03 + 0.028 * v, () => Filter.band(4600, q: 0.45), ab: ab + (0.0015 * musikRate).round());
+  _geraeusch(p, z, 0.13 * v, 0.05, () => Filter.hoch(6200), ab: ab + (0.002 * musikRate).round());
+}
+
+/// Trommelwirbel: Beide Stöcke springen nach, so dicht, dass es rauscht. Über [dauer]
+/// wird er lauter und endet ohne den letzten Schlag. Den setzt, wer ihn braucht.
+Probe trommelwirbel(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List(((dauer + 0.3) * musikRate).round());
+  var t = 0.0, hand = 0;
+  while (t < dauer) {
+    final h = (0.26 + 0.74 * math.pow(t / dauer, 1.7)) * (0.82 + 0.18 * z.naechste()) * (hand.isEven ? 1 : 0.88);
+    _trommelstock(p, z, (t * musikRate).round(), 0.55 * v * h);
+    t += (0.034 + 0.008 * z.naechste()) * (1.12 - 0.18 * t / dauer);
+    hand++;
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.004, aus: 0.05);
+  return q;
+}
+
+/// Zwei Becken gegeneinander, oder eines mit Schwung. Klingt lange aus.
+Probe becken(double f0, double dauer, double v, KlangZufall z) {
+  final p = Probe.neu(3.4);
+  for (var k = 0; k < 74; k++) {
+    final f = 310 * math.pow(2, 5.1 * math.pow(z.naechste(), 0.7)), a = 0.014 * (0.35 + 0.65 * z.naechste()) * v;
+    final t = 3.0 / (1 + f / 4200) * (0.6 + 0.7 * z.naechste());
+    mode(p.l, f.toDouble(), a, t, phase: 6 * z.naechste());
+    mode(p.r, f * 1.002, a, t, phase: 6 * z.naechste());
+  }
+  for (final x in [p.l, p.r]) {
+    _geraeusch(x, z, 0.3 * v, 0.16, () => Filter.band(5400, q: 0.4));
+    _geraeusch(x, z, 0.2 * v, 0.5, () => Filter.hoch(6800));
+    Filter.hoch(260).lauf(x);
+  }
+  kanten(p, ein: 0.002, aus: 0.4);
+  return p;
+}
+
+/// Jemand schnippt mit den Fingern: Die Kuppe klatscht auf den Ballen, und die hohle
+/// Hand gibt den Ton dazu.
+Probe schnipsen(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List((0.16 * musikRate).round());
+  _geraeusch(p, z, 0.5 * v, 0.0022, () => Filter.band(2900, q: 0.9));
+  mode(p, 1480 * (1 + 0.05 * z.rauschen()), 0.3 * v, 0.024);
+  mode(p, 2310 * (1 + 0.05 * z.rauschen()), 0.17 * v, 0.016);
+  _geraeusch(p, z, 0.1 * v, 0.012, () => Filter.band(1100, q: 1));
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0004, aus: 0.02);
   return q;
 }
 

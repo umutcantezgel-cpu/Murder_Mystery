@@ -1,0 +1,41 @@
+# Was sonst gesagt wird.
+== auftrag
+An die Detektei. Hinter meiner Wand stehen sechs Zimmer voller Schränke, die ich gebaut habe. Meine Schwester hat dazu etwas aufgeschrieben, aber wir sprechen seit vierzig Jahren nicht. Finden Sie heraus, was sie schreibt. Verraten Sie ihr nicht, dass ich gefragt habe. Anselm Unruh | To the agency. Behind my wall are six rooms full of cabinets that I built. My sister has written something about them, but we have not spoken for forty years. Find out what she writes. Do not tell her that I asked. Anselm Unruh
+An die Detektei. Hinter meiner Wand baut mein Bruder seit vierzig Jahren Schränke. Ich habe nach Gehör ein Handbuch dazu geschrieben. Finden Sie heraus, was er hineinlegt. Er darf auf keinen Fall wissen, dass ich gefragt habe. Wilhelmine Unruh | To the agency. Behind my wall my brother has been building cabinets for forty years. I wrote a handbook for them, by ear. Find out what he puts inside. On no account must he know that I asked. Wilhelmine Unruh
+== schluss
+Die Mauer steht noch, aber sie hat jetzt eine Tür. Sie sind zum Pflaumenkuchen eingeladen. Bringen Sie jemanden mit, mit dem Sie lange nicht geredet haben. | The wall is still there, but now it has a door. You are invited for plum cake. Bring somebody you have not talked to for a long time.
+== offen
+Er ist offen! Auf beiden Seiten der Wand wird gejubelt, und jeder hört es. | It is open! There is cheering on both sides of the wall, and everybody can hear it.
+Klack, sagt der Schrank. Mehr Lob gibt es von Anselm nicht. | Click, says the cabinet. That is as much praise as you get from Anselm.
+Offen. Wilhelmine hätte es genauso erklärt, nur strenger. | Open. Wilhelmine would have explained it the same way, only more sternly.
+Die Tür geht auf, als hätte sie nur auf ein Gespräch gewartet. | The door swings open as if it had only been waiting for a conversation.
+Das ging gut. Die beiden Unruhs brauchten für diesen Schrank elf Jahre. | That went well. The two Unruhs needed eleven years for this cabinet.
+== zu
+Der Schrank ist beleidigt und klemmt. Ein Weilchen warten, tief Luft holen, noch einmal. | The cabinet is offended and has jammed. Wait a little, take a deep breath, try again.
+Zu viele Fehler, sagt das Uhrwerk und zieht alle Riegel vor. Es meint das nicht persönlich. | Too many mistakes, says the clockwork, and shoots every bolt. It does not mean it personally.
+Alles wieder zu. Das kommt in den besten Familien vor. | All shut again. It happens in the best of families.
+== zeit
+Die Uhr ist abgelaufen. Sie zieht sich schon wieder auf, ganz ohne Groll. | The clock has run down. It is already winding itself up again, without any hard feelings.
+Zu spät, um Sekunden. Vierzig Jahre sind länger. | Too late, by seconds. Forty years is longer.
+Die Zeit ist um. Nächstes Mal redet ihr einfach schneller, oder besser. | Time is up. Next time simply talk faster, or better.
+== schneller
+Klack! Eure Tür war zuerst offen. Nebenan hört man nur noch jemanden sehr langsam vorlesen. | Click! Your door was open first. Next door somebody is still reading aloud, very slowly.
+Gewonnen! Der Schrank verneigt sich ein wenig. Vielleicht ist es auch nur das linke Bein. | You win! The cabinet takes a little bow. Or perhaps it is only the left leg.
+Erste! Anselm und Wilhelmine streiten schon darüber, wessen Verdienst das war. | First! Anselm and Wilhelmine are already arguing about whose doing it was.
+== langsamer
+Nebenan wird gejubelt. Der Brief wird trotzdem für alle vorgelesen. | There is cheering next door. The letter is read out for everybody all the same.
+Knapp daneben ist auch ein Schrank. Verlangt eine Revanche. | A near miss is a cabinet too. Demand a rematch.
+Die anderen waren schneller. Ihr wart dafür gründlicher, das sagen wir jedenfalls so. | The others were faster. You were more thorough, or at least that is what we will say.
+== kuckuck
+Kuckuck! Kuckuck! Kuckuck! | Cuckoo! Cuckoo! Cuckoo!
+# Wer hat die letzte Pflaume gegessen? Vier Antworten, die dritte stimmt.
+== pflaume
+Anselm | Anselm
+Wilhelmine | Wilhelmine
+Eine Dohle | A jackdaw
+Der Postbote | The postman
+== pflaume_antwort
+Das hat Wilhelmine auch gedacht. Aber warum sollte er den Kern aufheben und vierzig Jahre lang rätseln? | That is what Wilhelmine thought. But why would he keep the stone and puzzle over it for forty years?
+Das hat Anselm auch gedacht. Aber sie hatte die Pflaume für ihn aufgehoben. | That is what Anselm thought. But she had saved the plum for him.
+Ein Kern auf dem Fensterbrett und eine Feder neben dem Teller. Jeder hatte die halbe Lösung, und keiner hat gefragt. | A stone on the window ledge and a feather by the plate. Each of them had half the answer, and neither of them asked.
+Der Postbote war erst um neun da, und er mag keine Pflaumen. | The postman only came at nine, and he does not care for plums.

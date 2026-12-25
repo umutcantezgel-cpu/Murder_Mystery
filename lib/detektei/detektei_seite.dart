@@ -25,6 +25,7 @@ import '../meta/meta_store.dart';
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
+import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'dienstausweis.dart';
@@ -52,7 +53,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'bunterabend', 'alibi', 'augenzeuge', for (final a in akten) a.id];
+      final ids = ['haelfte', for (final a in akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'unruh', 'bunterabend', 'alibi', 'augenzeuge'];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -322,6 +323,22 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// „Das Haus Unruh“: der nächste Schrank für zwei Leute in zwei Zimmern, daneben das Handbuch für das zweite Gerät.
+  Filmtitel _unruh(L l, MetaStore meta) {
+    final offen = meta.unruh.geschafft;
+    return Filmtitel(
+      id: 'unruh',
+      titel: l.unruh_titel,
+      zeile: l.unruh_plakat_zeile,
+      marke: l.unruh_marke,
+      spielen: () => context.go(Routes.unruh),
+      spielenText: l.unruh_hin,
+      ansehen: () => context.go(Routes.unruhBuch),
+      ansehenText: l.unruh_handbuch,
+      vermerk: offen == 0 ? null : l.unruh_plakat_stand(offen),
+    );
+  }
+
   /// „Der bunte Abend“: alle Partyspiele in einem Programm, darum gleich dorthin, wo man sich trifft.
   Filmtitel _bunterabend(L l, MetaStore meta) {
     final abende = meta.bunterabend.abende;
@@ -368,35 +385,47 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
-  List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
-    if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
-    if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
-    if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
-    if (auftraege.isNotEmpty) _altstadt(l, meta),
-    if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
-    _zeitung(l, meta),
-    _peilwagen(l, meta),
-    _aufSendung(l, meta),
-    _ohrenzeuge(l, meta),
-    _puppenhaus(l, meta),
-    _kabinett(l, meta),
-    _bunterabend(l, meta),
-    _alibi(l, meta),
-    _augenzeuge(l, meta),
-    for (final (i, a) in akten.indexed)
-      Filmtitel(
-        id: a.id,
-        titel: a.titel,
-        zeile: a.untertitel,
-        marke: aktenmarke(l, a, i),
-        spielen: () => context.go(Routes.abendNeuMit(a.id)),
-        ansehen: () => context.go(Routes.akteVon(a.id)),
-        vermerk: switch (meta.akten[a.id]) {
-          final s? when s.gespielt > 0 => l.detektei_akte_stand(s.gespielt, s.bestPunkte),
-          _ => null,
-        },
-        geloest: akteGeloest(meta.akten[a.id]),
+  /// Alles, was auf dem Programm steht, nach Abschnitten. Leere Abschnitte fallen weg.
+  List<(String, List<Filmtitel>)> _gruppen(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
+    for (final gruppe in [
+      (l.detektei_reihe_geschichte, [if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta)]),
+      (
+        l.detektei_reihe_abende,
+        [
+          for (final (i, a) in akten.indexed)
+            Filmtitel(
+              id: a.id,
+              titel: a.titel,
+              zeile: a.untertitel,
+              marke: aktenmarke(l, a, i),
+              spielen: () => context.go(Routes.abendNeuMit(a.id)),
+              ansehen: () => context.go(Routes.akteVon(a.id)),
+              vermerk: switch (meta.akten[a.id]) {
+                final s? when s.gespielt > 0 => l.detektei_akte_stand(s.gespielt, s.bestPunkte),
+                _ => null,
+              },
+              geloest: akteGeloest(meta.akten[a.id]),
+            ),
+        ],
       ),
+      (
+        l.detektei_reihe_zwischendurch,
+        [
+          if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
+          if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
+          if (auftraege.isNotEmpty) _altstadt(l, meta),
+          if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
+          _zeitung(l, meta),
+          _peilwagen(l, meta),
+          _aufSendung(l, meta),
+          _ohrenzeuge(l, meta),
+          _puppenhaus(l, meta),
+          _kabinett(l, meta),
+        ],
+      ),
+      (l.detektei_reihe_party, [_unruh(l, meta), _bunterabend(l, meta), _alibi(l, meta), _augenzeuge(l, meta)]),
+    ])
+      if (gruppe.$2.isNotEmpty) gruppe,
   ];
 
   @override
@@ -407,18 +436,21 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       final l = L.of(context);
       final meta = context.watch<MetaStore>();
       final (akten, geschichte, naechte, auftraege) = snap.data ?? (const <AkteInfo>[], null, const <String>[], const <String>[]);
-      final filme = _filme(l, akten, geschichte, naechte, auftraege, meta);
+      final gruppen = _gruppen(l, akten, geschichte, naechte, auftraege, meta);
+      final filme = [for (final (_, titel) in gruppen) ...titel];
+      final abschnitte = <int, String>{};
+      var erstes = 0;
+      for (final (schild, titel) in gruppen) {
+        abschnitte[erstes] = schild;
+        erstes += titel.length;
+      }
       final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
       final katalog = _katalog;
       final sicht = _Sicht(
         filme: filme,
-        abschnitte: {
-          if (filme.firstOrNull?.id == 'haelfte') 0: l.detektei_reihe_geschichte,
-          (filme.firstOrNull?.id == 'haelfte' ? 1 : 0): l.detektei_reihe_zwischendurch,
-          if (akten.isNotEmpty) filme.length - akten.length: l.detektei_reihe_abende,
-        },
+        abschnitte: abschnitte,
         wahl: wahl,
         onWahl: (i) => setState(() => DetekteiSeite.zuletzt = filme[i].id),
         druck: switch (akten.where((a) => a.druckbar).firstOrNull) {
@@ -1009,7 +1041,7 @@ class _ProfilEintrag extends StatelessWidget {
     final name = meta.name ?? l.name_default;
     return MergeSemantics(
       child: _Eintrag(
-        bild: MPortrait(look: detektivAussehen(meta), groesse: 46),
+        bild: MPortrait(look: detektivAussehen(meta), groesse: 46, stimmung: PortraitStimmung.freundlich),
         titel: l.detektei_profil,
         hinweis: '$name, ${l.rankName(meta.rank)}',
         onTap: () => context.go(Routes.profile),

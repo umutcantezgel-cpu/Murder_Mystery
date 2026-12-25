@@ -287,6 +287,20 @@ extension _Koerper on FigurRig {
       case Taetigkeit.fegen:
         final stiel = _besen(p);
         return Offset.lerp(stiel.$1, stiel.$2, seite == gestenSeite ? 0.13 : 0.42);
+      case Taetigkeit.greifen:
+        // Ein Griff nach vorn und ein kurzer Ruck zurück.
+        if (seite != gestenSeite) return null;
+        final zug = p.tz < 0.22 ? 0.0 : math.sin(math.min(1.0, (p.tz - 0.22) / 0.4) * math.pi);
+        return Offset(p.profil ? p.vorX * (11.5 - zug * 4) : seite * 3.0 + p.vorX * (8 - zug * 3), brust + 2.0 + math.max(0.0, p.vorY) * 2.4 * (1 - zug));
+      case Taetigkeit.ruetteln:
+        // Mit beiden Händen anpacken und schütteln.
+        final hin = math.sin(p.tz * 26) * 1.7;
+        return Offset(p.profil ? p.vorX * (10.0 + hin + (seite == gestenSeite ? 0.8 : 0)) : seite * 3.8 + p.vorX * 6 + hin * 0.8, brust + (seite == gestenSeite ? 1.4 : -1.6) + math.max(0.0, p.vorY) * 1.8 + math.cos(p.tz * 26) * 0.4);
+      case Taetigkeit.musizieren:
+        // Die Hände wandern über die Tasten, eine nach der anderen schlägt an.
+        final schlag = math.max(0.0, math.sin(p.tz * 13 + (seite == gestenSeite ? 0 : math.pi))) * 2.0;
+        final weg = math.sin(p.tz * 4.2 + seite) * 1.5;
+        return Offset(p.profil ? p.vorX * (9.4 + (seite == gestenSeite ? 1.0 : 0) + weg * 0.3) : seite * 4.2 + p.vorX * 4 + weg, brust + 4.6 - schlag + math.max(0.0, p.vorY) * 1.4);
       case Taetigkeit.stricken:
         return Offset(seite * (p.profil ? 0.7 : 2.7) + vor * 1.15, brust + 4.4 + math.sin(p.tz * 7 + seite * 1.4) * 0.6);
       case Taetigkeit.lesen:

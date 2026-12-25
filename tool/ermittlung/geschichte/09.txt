@@ -1126,30 +1126,50 @@ Auf dem Stativ liegt ein Stapel Zettel. Auf jedem steht, was Frau Nothnagel heut
 +griff ordnen9 raetsel=r_protokoll9
 # Die Zettel ordnen
 = Put the slips in order
-@raetsel r_protokoll9 art=reihe gibt=a9_fernrohr
+@raetsel r_protokoll9 art=handgriff gibt=a9_fernrohr
 # Ein Tag auf der Tannenhöhe
 = A day on Fir Hill
-„Uhrzeiten sind für Leute ohne Logik“, sagt Frau Nothnagel. „Lesen Sie, wer wem im Weg steht.“
-= “Times are for people without logic,” says Mrs. Nothnagel. “Read who is in whose way.”
-+teile
-Der Hof ist leer bis auf einen grauen Kombi.
-= The yard is empty except for a grey estate car.
-Der Kombi fährt hinunter. Im Schnee bleiben zwei Spuren.
-= The estate car drives down. Two tracks are left in the snow.
-Ein goldener Lieferwagen hält genau in den zwei Spuren. Er bringt Stühle.
-= A golden van stops right in the two tracks. It has brought chairs.
-Der Kombi kommt zurück und muss warten. Der Hof ist voller Stühle.
-= The estate car comes back and has to wait. The yard is full of chairs.
-Der Lieferwagen fährt ab. Hinter ihm geht die Schranke zu.
-= The van drives off. Behind it, the barrier comes down.
-Im großen Fenster wird es hell. Jemand setzt sich auf jeden Stuhl, der Reihe nach.
-= A light comes on in the big window. Somebody sits down on every chair, one after another.
+Bring die Zettel in die richtige Reihenfolge.
+= Put the slips in the right order.
 ? Zuerst steht nur der Kombi da. Zuletzt sind alle Stühle drinnen.
 = At first there is only the estate car. At the end all the chairs are inside.
 ? Der Lieferwagen parkt in Spuren. Also war der Kombi da schon fort.
 = The van parks in tracks. So the estate car had already gone by then.
 ! Neun mit Polster und siebenundzwanzig zum Klappen, hat Frau Nothnagel gezählt. Probegesessen hat nur eine einzige Person. Auf dem neunten blieb sie am längsten.
 = Nine with cushions and twenty-seven folding ones, by Mrs. Nothnagel’s count. Only one person tried them out. She stayed longest on the ninth.
+$ handgriff: "bilderreihe"
+$ bild: "hof"
++anfang
+„Uhrzeiten sind für Leute ohne Logik“, sagt Frau Nothnagel. „Lesen Sie, wer wem im Weg steht.“
+= “Times are for people without logic,” says Mrs. Nothnagel. “Read who is in whose way.”
++bild kombi
+Der Hof ist leer bis auf einen grauen Kombi.
+= The yard is empty except for a grey estate car.
++bild spuren
+Der Kombi fährt hinunter. Im Schnee bleiben zwei Spuren.
+= The estate car drives down. Two tracks are left in the snow.
++bild gold
+Ein goldener Lieferwagen hält genau in den zwei Spuren. Er bringt Stühle.
+= A golden van stops right in the two tracks. It has brought chairs.
++bild stuehle
+Der Kombi kommt zurück und muss warten. Der Hof ist voller Stühle.
+= The estate car comes back and has to wait. The yard is full of chairs.
++bild schranke
+Der Lieferwagen fährt ab. Hinter ihm geht die Schranke zu.
+= The van drives off. Behind it, the barrier comes down.
++bild probe
+Im großen Fenster wird es hell. Jemand setzt sich auf jeden Stuhl, der Reihe nach.
+= A light comes on in the big window. Somebody sits down on every chair, one after another.
++daneben
+„Schnee vergisst nichts“, sagt Frau Nothnagel. „Eine Spur kommt dazu. Sie geht nicht wieder weg.“
+= “Snow forgets nothing,” says Mrs. Nothnagel. “A track gets added. It doesn’t go away again.”
++daneben
+„Sehen Sie auf die Schranke“, sagt sie. „Durch eine geschlossene Schranke ist hier noch keiner gefahren. Nicht einmal mit Stühlen.“
+= “Look at the barrier,” she says. “Nobody here has ever driven through a closed barrier. Not even with chairs.”
++daneben
+Sie nimmt dir das Fernrohr aus der Hand, obwohl du es gar nicht hältst. „Noch einmal. Mit weniger Gefühl.“
+= She takes the telescope out of your hands, although you aren’t holding it. “Once more. With less feeling.”
+
 @fakt a9_fernrohr aussage bleibt amRand
 # Die Schranke ist zu
 = The barrier is down

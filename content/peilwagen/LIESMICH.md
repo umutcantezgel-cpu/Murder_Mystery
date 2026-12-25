@@ -62,6 +62,34 @@ Szenen: `vor`, `tuer`, `anzeige`, `warnung`, `genehmigt`, `nach`, `tipp`, in bes
 `minuten` so wählen, dass zwei gute Striche und ein Läuten knapp hineinpassen. `flutter test test/peilwagen` rechnet für jede Nacht
 nach, ob sie zu schaffen ist, und nennt die kürzeste Lösung.
 
+## Die Fuchsjagd (`jagd.txt`)
+
+Einer flieht mit dem Sender von Ecke zu Ecke, die Wagen peilen und fahren gleichzeitig. Oben steht, was die beiden vorn in jeder Jagd
+sagen können (`> kreuz`, `> leer`, `> doppel`, `> dach`, `> nah`, `> fast`, `> tipp`), danach kommen die Jagden:
+
+```
+jagd <wer> | Name | English name
+datum … | …
+unter … | …
+wagen 3
+fuchs mut=0.7 schlau=0.4 kniffe=0,2,0
+nachricht Stück 1 / Stück 2 / … | piece 1 / piece 2 / …
+sender fuchs_<wer>
+  <wer>: Was im Kopfhörer zu hören ist. | …
+> vor
+> ruf
+> erwischt
+> entwischt
+```
+
+- `wagen`: ohne diese Zeile zwei. `mut`: Wie nahe er an die Wagen herangeht, um auf ein Dach zu kommen. `schlau`: wie oft er den besten
+  Zug findet. `kniffe`: wie oft er flüstern, Vollgas geben und das Tonband laufen lassen kann.
+- Die Nachricht hat in jeder Sprache genau zwölf Stücke. Je Runde geht eines hinaus, auf einem Dach zwei. Bei mehr als zwei Wagen
+  werden je zwei zusammengezogen, bis zehn übrig sind.
+- `> ruf` ist, was der Fuchs zwischen den Runden über Funk sagt, eine Zeile je Runde, dann von vorn.
+- Regeln und Computergegner stehen in `lib/peilwagen/jagd.dart`, das Spielen zu mehreren in `jagd_leitung.dart` und `jagd_runde.dart`.
+  Ansehen: `tool/bild/fuchsjagd_bogen_test.dart`.
+
 ## Was man hört
 
 - Gespräche: `stimme.py peilwagen <repo> <arbeit>`, dann `sprechen`, `pruefen`, `baender` (Band `peilwagen`).
