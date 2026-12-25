@@ -42,7 +42,8 @@ import 'schreibtisch.dart';
 class DetekteiSeite extends StatefulWidget {
   const DetekteiSeite({super.key});
 
-  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
+  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr. Beim Start ist es der zuletzt
+  /// gespielte ([MetaStore.zuletztGespielt]).
   static String? zuletzt;
 
   /// Das gelesene Programm je Sprache: Wer zurückkommt, sieht sofort alle Plakate.
@@ -437,14 +438,17 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       final meta = context.watch<MetaStore>();
       final (akten, geschichte, naechte, auftraege) = snap.data ?? (const <AkteInfo>[], null, const <String>[], const <String>[]);
       final gruppen = _gruppen(l, akten, geschichte, naechte, auftraege, meta);
-      final filme = [for (final (_, titel) in gruppen) ...titel];
+      final filme = [
+        for (final (_, titel) in gruppen)
+          for (final f in titel) f.mit(() => meta.merkeGespielt(f.id)),
+      ];
       final abschnitte = <int, String>{};
       var erstes = 0;
       for (final (schild, titel) in gruppen) {
         abschnitte[erstes] = schild;
         erstes += titel.length;
       }
-      final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
+      final stelle = filme.indexWhere((f) => f.id == (DetekteiSeite.zuletzt ?? meta.zuletztGespielt));
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
       final katalog = _katalog;

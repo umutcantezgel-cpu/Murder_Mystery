@@ -48,6 +48,26 @@ class Filmtitel {
   /// Eigene Wörter auf den beiden Knöpfen, sonst „Spielen“ und „Akte ansehen“.
   final String? spielenText;
   final String? ansehenText;
+
+  /// Derselbe Film, nur läuft [vorher], ehe er oder seine eigene Seite aufgeht.
+  Filmtitel mit(VoidCallback vorher) {
+    VoidCallback davor(VoidCallback tun) => () {
+      vorher();
+      tun();
+    };
+    return Filmtitel(
+      id: id,
+      titel: titel,
+      zeile: zeile,
+      marke: marke,
+      spielen: davor(spielen),
+      ansehen: switch (ansehen) { null => null, final a => davor(a) },
+      vermerk: vermerk,
+      geloest: geloest,
+      spielenText: spielenText,
+      ansehenText: ansehenText,
+    );
+  }
 }
 
 /// Der Schriftzug einer Akte. Jeder Film hat seine eigene Schrift; auf dem Plakat brechen lange Wörter an der
