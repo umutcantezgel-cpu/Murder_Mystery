@@ -1,11 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../stil/schonung.dart';
 import 'scene/static_scene.dart';
 
 /// Hebt den zuletzt gezeigten Ort auf, solange ein Abend läuft: Vorgeschichte, Runde und Rückblende
 /// zeigen dasselbe Haus, jede auf einer eigenen Seite. Ohne das Lager entstünden Böden, Wände und
 /// Möbel jedes Mal neu, und im Browser wartete man jedes Mal einige Sekunden.
+///
+/// Der Browser hebt auch sonst den letzten Ort auf, bis ein anderer gebraucht wird: Wer aus der Altstadt kurz in die
+/// Detektei geht oder ein Kapitel unterbricht, steht danach gleich wieder in seiner Welt.
 abstract final class Ortslager {
   static int _offen = 0;
   static StaticScene? _ort;
@@ -45,17 +49,22 @@ abstract final class Ortslager {
       ort = _ort!..scenario = s;
       _ort = null;
     } else {
+      if (_offen == 0) {
+        // Nie zwei Orte zugleich im Speicher.
+        _ort?.dispose();
+        _ort = null;
+      }
       ort = bauen();
     }
     _gezeigt.update(_abdruck(s), (n) => n + 1, ifAbsent: () => 1);
     return ort;
   }
 
-  /// Eine Seite ist fertig mit [ort]. Ohne laufenden Abend wird er gleich weggeworfen.
+  /// Eine Seite ist fertig mit [ort]. Ohne laufenden Abend wird er gleich weggeworfen, nur im Browser nicht.
   static void gib(StaticScene ort) {
     final wer = _abdruck(ort.scenario), n = (_gezeigt[wer] ?? 1) - 1;
     n > 0 ? _gezeigt[wer] = n : _gezeigt.remove(wer);
-    if (_offen == 0) return ort.dispose();
+    if (_offen == 0 && !Schonung.an) return ort.dispose();
     _ort?.dispose();
     _ort = ort;
   }

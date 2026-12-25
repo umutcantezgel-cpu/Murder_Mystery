@@ -320,7 +320,6 @@ class MordakteGame extends Game with KeyboardEvents {
   Morgensonne? _sonne;
 
   // Zwischenstände der Darstellung im Browser (siehe [_ImBrowser]).
-  Object? _fertigFuer, _offenFuer;
   int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
   final Map<(int, int), bool> _innenZellen = {};
@@ -1161,9 +1160,13 @@ class MordakteGame extends Game with KeyboardEvents {
     _belebung?.dispose();
     _szenen.values.forEach(Ortslager.gib);
     _szenen.clear();
-    if (_scene case final ort?) Ortslager.gib(ort);
+    if (_scene case final ort? when Schonung.an) {
+      Ortslager.gib(ort..standbild = _standbild);
+    } else {
+      if (_scene case final ort?) Ortslager.gib(ort);
+      _standbild?.dispose();
+    }
     _scene = null;
-    _standbild?.dispose();
     _standbild = null;
     _nebelBild?.dispose();
     _nebelBild = null;
@@ -1527,7 +1530,15 @@ class MordakteGame extends Game with KeyboardEvents {
   double get _stueckAufloesung => Schonung.an ? ((_bogenAufloesung / 1.25).clamp(1.2, 2.6) * Iso.halfH).round() / Iso.halfH : _bogenAufloesung;
 
   /// So scharf wie Wände und Möbel, auch wenn der Ort von einer anderen Seite kommt ([Ortslager]).
-  Standbild _neuesStandbild(StaticScene ort) => Standbild(ort, Schonung.an ? ort.bogenAufloesung : _stueckAufloesung, fertig: Schonung.an);
+  Standbild _neuesStandbild(StaticScene ort, {bool sonnig = false}) =>
+      Standbild(ort, Schonung.an ? ort.bogenAufloesung : _stueckAufloesung, fertig: Schonung.an)..sonnig = sonnig;
+
+  /// Zeigte die vorige Seite denselben Ort, geht es mit ihren fertigen Stücken weiter.
+  Standbild _standbildZu(StaticScene ort) {
+    final da = ort.standbild;
+    ort.standbild = null;
+    return (da?..uebernehmen()) ?? _neuesStandbild(ort);
+  }
 
   void _syncScenario() {
     final s = session.scenario;
@@ -1582,7 +1593,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
     _standbild?.dispose();
-    _standbild = _neuesStandbild(_scene!);
+    _standbild = _standbildZu(_scene!);
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _belebung?.dispose();
@@ -2754,8 +2765,11 @@ class MordakteGame extends Game with KeyboardEvents {
       _sonne?.dispose();
       final sonne = _sonne = sonnig ? Morgensonne(scene) : null;
       _fig.farbe = sonne == null ? null : (o) => sonne.scheintAuf(o) ? sonne.figurenfarbe : null;
-      _standbild?.dispose();
-      _standbild = _neuesStandbild(scene);
+      // Stücke der vorigen Seite tragen die Sonne vielleicht schon.
+      if (_standbild?.sonnig != sonnig) {
+        _standbild?.dispose();
+        _standbild = _neuesStandbild(scene, sonnig: sonnig);
+      }
     }
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;

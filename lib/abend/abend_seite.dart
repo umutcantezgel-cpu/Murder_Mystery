@@ -192,6 +192,7 @@ class _AbendSeiteState extends State<AbendSeite> {
                           child: Ortsvorbau(
                             anlass: s,
                             szene: () => OrtDesAbends.zu(s),
+                            ansicht: OrtDesAbends.ansicht,
                             child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung),
                           ),
                         ),

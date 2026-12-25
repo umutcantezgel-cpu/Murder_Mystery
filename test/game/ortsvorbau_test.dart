@@ -43,6 +43,7 @@ void main() {
             vorgebaut.add(s);
             return s;
           },
+          ansicht: (_, s, bereit) => GameView(session: s, steuerung: false, stumm: true, onBereit: bereit),
           child: seite,
         ),
       ),

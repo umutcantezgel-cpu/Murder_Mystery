@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../stil/schonung.dart';
-import 'game_view.dart';
 import 'ortslager.dart';
 import 'welt_szene.dart';
 
@@ -13,13 +12,17 @@ import 'welt_szene.dart';
 /// [child] liegt darüber und behält seinen Platz. Der Vorbau räumt das Feld, sobald der Ort steht oder eine andere Seite
 /// etwas zeigen will; das [Ortslager] reicht ihn weiter, auch halb fertig.
 class Ortsvorbau extends StatefulWidget {
-  const Ortsvorbau({super.key, required this.anlass, required this.szene, required this.child});
+  const Ortsvorbau({super.key, required this.anlass, required this.szene, required this.ansicht, required this.child});
 
   /// Meldet er sich, hat sich am Abend etwas geändert: Vielleicht fehlt der Ort jetzt.
   final Listenable anlass;
 
   /// Die Welt, deren Ort gebaut wird; `null`, wenn gerade keiner gebraucht wird. Sie bleibt unsichtbar und stumm.
   final WeltSzene? Function() szene;
+
+  /// Zeigt die Welt so, wie es gleich die richtige Seite tut: mit demselben Ausschnitt und derselben Umgebung. Dann
+  /// gelten dort auch die fertigen Stücke des Bildes noch.
+  final Widget Function(BuildContext context, WeltSzene szene, ValueChanged<bool> bereit) ansicht;
   final Widget child;
 
   @override
@@ -62,6 +65,13 @@ class _OrtsvorbauState extends State<Ortsvorbau> {
     setState(() => _szene = s);
   }
 
+  /// Der Ort steht. Ein paar Bilder lang lebt er noch: Dabei lernt die Grafikkarte auch das Licht und die Leute kennen,
+  /// sonst stockte es dafür auf der Karte.
+  void _lebeKurz([int bilder = 3]) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (Ortslager.vorbau != _raeume) return;
+    bilder > 0 ? _lebeKurz(bilder - 1) : _raeume();
+  });
+
   /// Kommt mitten aus dem Bild einer anderen Seite, deshalb erst danach.
   void _raeume() {
     Ortslager.vorbau = null;
@@ -98,7 +108,7 @@ class _OrtsvorbauState extends State<Ortsvorbau> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  GameView(session: s, steuerung: false, stumm: true, onBereit: (da) => da ? _raeume() : null),
+                  widget.ansicht(context, s, (da) => da ? _lebeKurz() : null),
                   ColoredBox(color: Theme.of(context).scaffoldBackgroundColor),
                 ],
               ),

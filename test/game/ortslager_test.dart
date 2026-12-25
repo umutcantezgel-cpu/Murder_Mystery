@@ -1,5 +1,6 @@
 import 'package:flame/game.dart' show GameWidget;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/game/mordakte_game.dart';
@@ -55,6 +56,71 @@ void main() {
       }
     });
   }
+
+  testWidgets('Im Browser gelten auch die fertigen Stücke des Bildes auf der nächsten Seite weiter', (t) async {
+    Schonung.an = true;
+    addTearDown(() => Schonung.an = false);
+    final daten = klassenDaten('ravensmoor');
+    final eins = ProbeSzene(daten), zwei = ProbeSzene(daten);
+
+    /// Zeigt [s], bis der Ort steht, und meldet jedes Bild als fertig, wie es sonst der Browser tut.
+    Future<(MordakteGame, int)> zeige(GameSession s) async {
+      await t.pumpWidget(_seite(s));
+      final spiel = t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
+      for (var i = 1; i < 900; i++) {
+        await t.pump(const Duration(milliseconds: 17));
+        final jetzt = SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds;
+        t.binding.platformDispatcher.onReportTimings?.call([
+          FrameTiming(vsyncStart: jetzt, buildStart: jetzt, buildFinish: jetzt + 1000, rasterStart: jetzt + 1000, rasterFinish: jetzt + 5000, rasterFinishWallTime: jetzt + 5000),
+        ]);
+        if (spiel.bereit.value) return (spiel, i);
+      }
+      fail('Der Ort wird nicht fertig');
+    }
+
+    Ortslager.oeffne();
+    final (a, lang) = await zeige(eins);
+    final gemalt = a.standbilderGemalt;
+    expect(gemalt, greaterThan(8));
+    await t.pumpWidget(const SizedBox());
+    final (b, kurz) = await zeige(zwei);
+    expect(b.standbilderGemalt, gemalt, reason: 'nichts wird zweimal gemalt');
+    expect(kurz, lessThan(lang), reason: 'erst $lang Bilder lang, dann $kurz');
+    await t.pumpWidget(const SizedBox());
+    Ortslager.schliesse();
+    expect(t.takeException(), isNull);
+    eins.dispose();
+    zwei.dispose();
+  });
+
+  testWidgets('Der Browser hebt den letzten Ort auch ohne Abend auf, bis ein anderer kommt', (t) async {
+    Schonung.an = true;
+    addTearDown(() => Schonung.an = false);
+    final hier = [for (var i = 0; i < 2; i++) ProbeSzene(klassenDaten('ravensmoor'))], dort = ProbeSzene(klassenDaten('nachtexpress'));
+    Future<int> gebaut(GameSession s) async {
+      await t.pumpWidget(_seite(s));
+      for (var i = 0; i < 10; i++) {
+        await t.pump(const Duration(milliseconds: 17));
+      }
+      final n = t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!.szenenGebacken;
+      await t.pumpWidget(const SizedBox());
+      return n;
+    }
+
+    expect(await gebaut(hier[0]), 1);
+    expect(Ortslager.belegt, isTrue);
+    expect(await gebaut(hier[1]), 0, reason: 'zurück am selben Ort');
+    expect(await gebaut(dort), 1);
+    expect(await gebaut(hier[1]), 1, reason: 'nur der letzte Ort bleibt');
+    Ortslager.oeffne();
+    Ortslager.schliesse();
+    expect(Ortslager.belegt, isFalse);
+    expect(t.takeException(), isNull);
+    dort.dispose();
+    for (final s in hier) {
+      s.dispose();
+    }
+  });
 
   testWidgets('Ohne Abend wirft jede Seite ihren Ort weg', (t) async {
     final s = ProbeSzene(klassenDaten('ravensmoor'));

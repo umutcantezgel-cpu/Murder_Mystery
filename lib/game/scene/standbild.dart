@@ -30,6 +30,13 @@ class Standbild {
 
   final StaticScene scene;
   final int _pixel;
+
+  /// Für welches Licht und welche offenen Räume die Stücke gemalt sind (nur im Browser). Zeigt die nächste Seite
+  /// denselben Ort im selben Licht, gelten sie weiter ([StaticScene.standbild]).
+  Object? licht, offen;
+
+  /// Liegt die Morgensonne auf den Stücken?
+  bool sonnig = false;
   final Map<(int, int), _Stueck> _stuecke = {};
   final List<_Stueck> _sichtbar = [];
 
@@ -57,6 +64,13 @@ class Standbild {
 
   /// Neu gemalte Stücke seit dem Bau (Tests, Messung).
   int gemalt = 0;
+
+  /// Eine andere Seite zeigt den Ort weiter. Ihre Uhr beginnt von vorn.
+  void uebernehmen() {
+    for (final s in _stuecke.values) {
+      s.anders = null;
+    }
+  }
 
   /// Beginnt ein Bild: [sicht] ist der sichtbare Ausschnitt der Welt.
   void beginne(Rect sicht) {

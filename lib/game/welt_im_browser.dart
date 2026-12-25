@@ -32,13 +32,13 @@ extension _ImBrowser on MordakteGame {
     // Am Tag gehören auch die Lichtbahnen der Fenster dazu, aber nur in Räumen, die man kennt.
     final offen = tag && _sichtbar != null ? Object.hashAll([for (final r in scene.map.rooms) (_nebel[r.id]?.sicht ?? 1) > 0.5]) : 0;
     final licht = (umg?.mitte, umg?.rand, randUnten, tag, schleier, _sonne != null);
-    if (licht != _fertigFuer) {
-      _fertigFuer = licht;
+    if (licht != sb.licht) {
+      sb.licht = licht;
       sb.verwerfen();
-    } else if (offen != _offenFuer) {
+    } else if (offen != sb.offen) {
       sb.veralten();
     }
-    _offenFuer = offen;
+    sb.offen = offen;
     final rand = umg == null ? null : _randFarbe(umg, scene);
     void grund(Canvas c, Rect feld) {
       c.drawRect(feld.inflate(3), randUnten && rand != null ? rand : (Paint()..color = backgroundColor()));
