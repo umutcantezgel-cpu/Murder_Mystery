@@ -7,6 +7,7 @@ import 'package:mordakte/handgriffe/blinken_spiel.dart';
 import 'package:mordakte/handgriffe/gebote_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
 import 'package:mordakte/handgriffe/klavier_spiel.dart';
+import 'package:mordakte/handgriffe/drahtmotive.dart';
 import 'package:mordakte/handgriffe/klopfen_spiel.dart';
 import 'package:mordakte/handgriffe/lampen_spiel.dart';
 import 'package:mordakte/handgriffe/locken_spiel.dart';
@@ -230,6 +231,9 @@ void main() {
       final s = KlavierSpiel(szene);
       expect(s.melodie, hasLength(const [5, 7, 8, 10, 12][stufe - 1]));
       expect(s.melodie.every((t) => t.midi >= 57 && t.midi <= 96), isTrue, reason: '${szene['melodie']}');
+    }
+    for (final (_, _, szene) in alle('drahtschatten')) {
+      expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));
     }
     for (final art in const ['reihe', 'gitter', 'schloss']) {
       final laengen = [for (final (_, _, szene) in alle(art)) szene.worte('hinweise').length];

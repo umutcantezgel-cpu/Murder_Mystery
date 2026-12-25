@@ -23,6 +23,12 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Am Telefon eine Meldung machen und mit dem Bleistift alles streichen, was keiner braucht.
+  kuerzen,
+
+  /// Drahtknäuel im Lampenlicht drehen, bis ihr Schatten ein Bild wird, und die Bilder in die richtige Reihenfolge bringen.
+  drahtschatten,
+
   /// Zettel mit Magneten an eine Tafel hängen, dahin, wo ihre Spuren sind, und sie festhalten, wenn jemand dagegentanzt.
   magnettafel,
 

@@ -16448,6 +16448,58 @@ class LEn extends L {
   String get handgriff_magnettafel_tipp_halt => 'You hold everything at once.';
 
   @override
+  String get handgriff_drahtschatten_auftrag =>
+      'Turn the wire in the light until its shadow makes a picture.';
+
+  @override
+  String get handgriff_drahtschatten_hilfe =>
+      'Take a tangle from the table, then turn it in the light.';
+
+  @override
+  String get handgriff_drahtschatten_ordnen =>
+      'Drag the lines into the right order, then stamp the sheet.';
+
+  @override
+  String get handgriff_drahtschatten_frueh => 'This line is too far up.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_dreh =>
+      'The wire turns a little by itself.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_zeile =>
+      'One line moves to where it belongs.';
+
+  @override
+  String get handgriff_kuerzen_auftrag => 'Pick the next sentence.';
+
+  @override
+  String get handgriff_kuerzen_streich => 'Cross out everything nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_klopf => 'The line is dead. Tap the cradle.';
+
+  @override
+  String get handgriff_kuerzen_hilfe => 'Which note comes first?';
+
+  @override
+  String get handgriff_kuerzen_zulang =>
+      'That is too long. Cross out what nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_frueh => 'It isn’t time for that one yet.';
+
+  @override
+  String get handgriff_kuerzen_fehlt =>
+      'Nobody understands it without that word.';
+
+  @override
+  String get handgriff_kuerzen_tipp_zettel => 'This note comes next.';
+
+  @override
+  String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
+
+  @override
   String get unruh_titel => 'The House of Unruh';
 
   @override

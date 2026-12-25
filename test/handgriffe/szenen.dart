@@ -754,6 +754,39 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const kuerzenSzene = <String, Object?>{
+  'handgriff': 'kuerzen',
+  'id': 'kuerzen',
+  'titel': 'Der Abend, der Reihe nach',
+  'auftrag': 'Welcher Satz kommt als Nächstes?',
+  'aussehen': {'hair': '#8d857a', 'gender': 'm', 'feature': 'Brille'},
+  'zulang': 'Kürzer!',
+  'fehlt': ['Da fehlt etwas.'],
+  'weg': 'Es knackt.',
+  'wieder': 'Na endlich.',
+  'saetze': [
+    {'id': 'dolch', 'lang': 'Also, ich drücke so ganz nebenbei den Theaterdolch an, und er klickt sogar richtig nett.', 'kurz': 'Ich drücke den Theaterdolch an, er klickt.', 'gut': 'Er klickt.'},
+    {'id': 'tausch', 'lang': 'Jemand, weiß der Himmel wer, legt ganz heimlich den echten Brieföffner an seine Stelle.', 'kurz': 'Jemand legt den echten Brieföffner an seine Stelle.', 'frueh': 'An wessen Stelle?'},
+    {'id': 'hand', 'lang': 'Seine Hand, Chef, rutscht dann ganz langsam von der Lehne.', 'kurz': 'Seine Hand rutscht von der Lehne.', 'gut': 'Ich weiß.', 'frueh': 'Halt.'},
+  ],
+};
+
+const drahtschattenSzene = <String, Object?>{
+  'handgriff': 'drahtschatten',
+  'id': 'drahtschatten',
+  'titel': 'Donnerstag, der Reihe nach',
+  'auftrag': 'Dreh den Draht.',
+  'kopf': 'Protokoll',
+  'ordnung': 'Jetzt die Reihenfolge.',
+  'stimmt': 'Es stimmt.',
+  'figuren': [
+    {'id': 'hammer', 'motiv': 'hammer', 'text': 'Clara nimmt den Hammer.', 'gut': 'Der Hammer.'},
+    {'id': 'grammophon', 'motiv': 'grammophon', 'text': 'Sie stellt die Musik an.', 'frueh': 'Das Kissen war schon leer.'},
+    {'id': 'kurbel', 'motiv': 'kurbel', 'text': 'Sie dreht die Kurbel am Telefon.', 'gut': 'Das Telefon.', 'frueh': 'Noch nicht.'},
+    {'id': 'siegel', 'motiv': 'siegel', 'text': 'Sie schließt die Tür.', 'frueh': 'Erst klingelte es.'},
+  ],
+};
+
 const magnettafelSzene = <String, Object?>{
   'handgriff': 'magnettafel',
   'id': 'magnettafel',

@@ -1075,6 +1075,8 @@ nadia: Dafür gibt es ein Formular. Ich mag es nicht mehr.
 = Nadia's report
 Sechs Zeilen, durcheinander auf sechs Zettel geschrieben. Ihre Schrift ist zum ersten Mal nicht gerade.
 = Six lines, jotted down out of order on six slips of paper. For the first time her handwriting isn't straight.
+Daneben stehen sechs Knäuel aus Dosendraht. Pip hat sie gebogen, weil ihm die Wörter ausgegangen sind.
+= Next to them stand six tangles of tin-can wire. Pip bent them because he had run out of words.
 +griff ordnen raetsel=r_protokoll gibt=f_protokoll
 # Den Donnerstag in die richtige Reihenfolge bringen
 = Put Thursday in the right order
@@ -1084,30 +1086,72 @@ Sie hält den Stift darüber. Dann legt sie ihn weg.
 = She holds the pen above it. Then she puts it down.
 nadia: Ich trage nie etwas ein, das nur zur Hälfte stimmt.
 = I never enter anything that is only half true.
-@raetsel r_protokoll art=reihe
+@raetsel r_protokoll art=handgriff
 # Donnerstag, der Reihe nach
 = Thursday, in order
-Was geschah zuerst, was zuletzt?
-= What happened first, what happened last?
-+teile
-Clara nimmt den Hammer vom Samtkissen.
-= Clara takes the hammer from the velvet cushion.
-Sie stellt die Musik an und geht am Seil hinaus.
-= She puts on the music and goes out along the rope.
-Der Professor sagt einen halben Satz und holt Luft.
-= The Professor says half a sentence and draws breath.
-Sie dreht die Kurbel am Telefon.
-= She turns the crank on the telephone.
-Sie schließt die Tür und streicht das Siegel.
-= She shuts the door and paints the seal.
-Sie gibt der Platte einen Schubs.
-= She gives the record a nudge.
+Dreh Pips Draht im Lampenlicht, bis sein Schatten ein Bild wird.
+= Turn Pip's wire in the lamplight until its shadow makes a picture.
 ? Der Hammer lag nach dem Sturm schon nicht mehr auf dem Kissen.
 = By the time of the storm, the hammer was no longer on the cushion.
 ? Yusuf hörte erst das Klingeln und danach den Pinsel.
 = Yusuf heard the bell first and the brush afterwards.
 ! Sechs Zeilen. So kurz ist ein Unglück, wenn man es ordentlich aufschreibt.
 = Six lines. That is how short a tragedy is when you write it down neatly.
+$ handgriff: "drahtschatten"
+$ wer: "pip"
+$ amt: "nadia"
++kopf
+Protokoll, Donnerstag
+= Report, Thursday
++anfang
+Von vorn ist es nur Draht. Nimm ein Knäuel und dreh es vor der Lampe.
+= From the front it's only wire. Take a tangle and turn it in front of the lamp.
++ordnung
+Jetzt die Reihenfolge, bitte. Und dann der Stempel.
+= Now the order, please. And then the stamp.
++stimmt
+Es stimmt. Ich hätte so gern einen Fehler gefunden.
+= It is correct. I would so like to have found a mistake.
++figur hammer
+Clara nimmt den Hammer vom Samtkissen.
+= Clara takes the hammer from the velvet cushion.
+Der Hammer. Der war am schwersten zu biegen.
+= The hammer. That was the hardest one to bend.
++figur grammophon
+Sie stellt die Musik an und geht am Seil hinaus.
+= She puts on the music and goes out along the rope.
+Das Grammophon. Damit alle denken, sie ist da.
+= The gramophone. So that everyone thinks she's there.
+! Als der Sturm kam, war das Kissen schon leer. Es steht in meiner Liste.
+= When the storm came, the cushion was already empty. It is on my list.
++figur professor
+Der Professor sagt einen halben Satz und holt Luft.
+= The Professor says half a sentence and draws breath.
+Der Professor. Ich habe ihn so gebogen, wie er immer war. Mitten im Satz.
+= The Professor. I bent him the way he always was. In the middle of a sentence.
+! So weit ist sie noch nicht. Erst kommt das Seil und dann das Grab.
+= She hasn't got that far yet. First comes the rope, and then the tomb.
++figur kurbel
+Sie dreht die Kurbel am Telefon.
+= She turns the crank on the telephone.
+Das Telefon. Sie hat wirklich jemanden gerufen. Das finde ich wichtig.
+= The telephone. She really did call someone. I think that matters.
+! Da hat er noch gesprochen. Man ruft erst an, wenn es still ist.
+= He was still talking then. You only ring for help once it is quiet.
++figur siegel
+Sie schließt die Tür und streicht das Siegel.
+= She shuts the door and paints the seal.
+Die Tür mit dem Siegel. Alle Striche sind gleich lang.
+= The door with the seal. All the strokes are the same length.
+! Yusuf hat zuerst das Klingeln gehört. Danach den Pinsel.
+= Yusuf heard the bell first. The brush came afterwards.
++figur platte
+Sie gibt der Platte einen Schubs.
+= She gives the record a nudge.
+Die Platte. Mehr hat sie danach nicht geschafft.
+= The record. That was all she could manage after that.
+! Die Platte steht im Zeichenzelt. Da war sie noch nicht zurück.
+= The record is in the drawing tent. She wasn't back there yet.
 @fakt f_protokoll schrift
 # Das Protokoll
 = The report

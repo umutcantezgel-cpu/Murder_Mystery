@@ -20,6 +20,7 @@ import 'daneben.dart';
 import 'dietrich.dart';
 import 'dienst.dart';
 import 'diktat.dart';
+import 'drahtschatten.dart';
 import 'dunkelgang.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
@@ -44,6 +45,7 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
+import 'kuerzen.dart';
 import 'pantomime.dart';
 import 'protokoll.dart';
 import 'regler.dart';
@@ -188,6 +190,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kuerzen => Kuerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.drahtschatten => Drahtschatten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.magnettafel => Magnettafel(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.diktat => Diktat(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dienst => Dienstabend(szene: szene, onFertig: onFertig, onZurueck: zurueck),
