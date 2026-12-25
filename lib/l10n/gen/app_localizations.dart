@@ -26956,6 +26956,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Revanche'**
   String get unruh_revanche;
+
+  /// No description provided for @unruh_vorlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlesen lassen'**
+  String get unruh_vorlesen;
+
+  /// No description provided for @unruh_vorlesen_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht weiterlesen'**
+  String get unruh_vorlesen_halt;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

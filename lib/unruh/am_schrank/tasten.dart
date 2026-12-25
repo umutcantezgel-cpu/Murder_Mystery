@@ -2,12 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import '../../ui/als_bild.dart';
 import '../../ui/widgets/portrait.dart';
 import '../bild/geheimzeichen.dart';
 import '../bild/holz.dart';
+import '../hausstimmen.dart';
 import '../werke/ahnen.dart';
 import '../werke/kommode.dart';
 import '../werke/papagei.dart';
@@ -245,6 +247,39 @@ class Kaefigbild extends Werkbild<Papageienfach> {
 }
 
 class _KaefigbildState extends State<Kaefigbild> {
+  late int _stand;
+
+  String get _wort => widget.papagei[widget.fach.jetzt.wort];
+
+  @override
+  void initState() {
+    super.initState();
+    _stand = widget.fach.stand;
+    if (!widget.fach.fertig) _kraechze();
+  }
+
+  @override
+  void didUpdateWidget(Kaefigbild alt) {
+    super.didUpdateWidget(alt);
+    if (widget.fach.stand == _stand) return;
+    _stand = widget.fach.stand;
+    if (!widget.fach.fertig) _kraechze(nach: 500);
+  }
+
+  @override
+  void dispose() {
+    Hausstimmen.instanz.still();
+    super.dispose();
+  }
+
+  /// Erst kommt der Papagei in Gang, dann sagt er sein Wort. Wie man es schreibt, steht nur in der Blase.
+  void _kraechze({int nach = 0, bool aufziehen = false}) {
+    if (aufziehen) Klang.instanz.spiele('unruh_aufziehen', laut: 0.7);
+    final los = nach + (aufziehen ? 900 : 0);
+    Klang.instanz.spiele('unruh_kraechz', laut: 0.6, nach: Duration(milliseconds: los));
+    Hausstimmen.instanz.sag([(Hausstimmen.papagei, _wort)], warte: Duration(milliseconds: los + 850));
+  }
+
   @override
   Widget build(BuildContext context) {
     final f = widget.fach, w = widget.papagei, jetzt = f.jetzt, l = L.of(context);
@@ -259,28 +294,32 @@ class _KaefigbildState extends State<Kaefigbild> {
               children: [
                 SizedBox(
                   height: oben,
-                  child: Row(
-                    children: [
-                      SizedBox(width: oben * 0.92, child: const Papageibild()),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Semantics(
-                          liveRegion: true,
-                          label: l.unruh_papagei_sagt(w[jetzt.wort]),
-                          excludeSemantics: true,
-                          child: AlsBild(
-                            rand: 4,
-                            child: CustomPaint(
-                              painter: const Sprechblase(),
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(26, 10, 14, 10),
-                                child: FittedBox(fit: BoxFit.scaleDown, child: Text(f.fertig ? '…' : w[jetzt.wort], style: MDruckSchrift.titel.copyWith(fontSize: 44, height: 1.1))),
+                  child: MTipp(
+                    key: const ValueKey('papagei'),
+                    onTap: f.fertig ? null : () => _kraechze(aufziehen: true),
+                    child: Row(
+                      children: [
+                        SizedBox(width: oben * 0.92, child: const Papageibild()),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Semantics(
+                            liveRegion: true,
+                            label: l.unruh_papagei_sagt(w[jetzt.wort]),
+                            excludeSemantics: true,
+                            child: AlsBild(
+                              rand: 4,
+                              child: CustomPaint(
+                                painter: const Sprechblase(),
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(26, 10, 14, 10),
+                                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(f.fertig ? '…' : w[jetzt.wort], style: MDruckSchrift.titel.copyWith(fontSize: 44, height: 1.1))),
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Lampenreihe(an: f.stand, von: f.schritte)),

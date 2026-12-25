@@ -16264,5 +16264,7 @@
   "unruh_schneller": "Ihr wart schneller!",
   "unruh_langsamer": "Die anderen waren schneller",
   "unruh_beide_zu": "Beide Schränke sind zu",
-  "unruh_revanche": "Revanche"
+  "unruh_revanche": "Revanche",
+  "unruh_vorlesen": "Vorlesen lassen",
+  "unruh_vorlesen_halt": "Nicht weiterlesen"
 }

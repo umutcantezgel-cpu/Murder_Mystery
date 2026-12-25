@@ -6303,5 +6303,7 @@
   "unruh_schneller": "You were faster!",
   "unruh_langsamer": "The others were faster",
   "unruh_beide_zu": "Both cabinets stay shut",
-  "unruh_revanche": "Rematch"
+  "unruh_revanche": "Rematch",
+  "unruh_vorlesen": "Read it aloud",
+  "unruh_vorlesen_halt": "Stop reading"
 }

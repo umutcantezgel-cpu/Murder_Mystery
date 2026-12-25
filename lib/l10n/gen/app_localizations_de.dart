@@ -16833,4 +16833,10 @@ class LDe extends L {
 
   @override
   String get unruh_revanche => 'Revanche';
+
+  @override
+  String get unruh_vorlesen => 'Vorlesen lassen';
+
+  @override
+  String get unruh_vorlesen_halt => 'Nicht weiterlesen';
 }

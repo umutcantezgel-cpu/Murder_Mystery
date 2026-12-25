@@ -16783,4 +16783,10 @@ class LEn extends L {
 
   @override
   String get unruh_revanche => 'Rematch';
+
+  @override
+  String get unruh_vorlesen => 'Read it aloud';
+
+  @override
+  String get unruh_vorlesen_halt => 'Stop reading';
 }
