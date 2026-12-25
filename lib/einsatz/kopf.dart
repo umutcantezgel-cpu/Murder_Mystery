@@ -81,7 +81,8 @@ class KopfKnopf extends StatelessWidget {
       child: Opacity(
         opacity: onTap == null ? 0.5 : 1,
         child: Tooltip(
-          message: text,
+          // Steht das ganze Wort schon auf dem Knopf, braucht es kein Schildchen darunter.
+          message: taste != null && kurz == null ? '' : text,
           child: Semantics(
             button: true,
             label: text,

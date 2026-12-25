@@ -341,22 +341,11 @@ Der graue Schlüsselkasten
 ! Der flache dreht sich ganz leicht. Er wurde vor drei Tagen zuletzt benutzt.
 = The flat one turns very easily. It was last used three days ago.
 
-@raetsel r_frage art=reihe
+@raetsel r_frage art=handgriff
 # Dürfte ich vielleicht
 = Might I perhaps
-Der Satz liegt in Stücken da. Hilf Fatma, ihn zu Ende zu schreiben.
-= The sentence is lying there in pieces. Help Fatma finish writing it.
-+teile
-Guten Morgen, Herr Schneider.
-= Good morning, Mr. Schneider.
-Ich habe etwas, das Ihnen gehört,
-= I have something that belongs to you,
-und ich habe Ihnen wehgetan. Es tut mir leid.
-= and I hurt you. I’m sorry.
-Und dann habe ich noch eine Frage:
-= And then I have one more question:
-Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?
-= Might I perhaps draw your box one day?
+Streich die Blätter glatt und such den Satz, der stimmt.
+= Smooth out the sheets and find the sentence that is true.
 ? Man grüßt zuerst. Und man fragt zuletzt.
 = You say hello first. And you ask last.
 ? Vor der Frage kommt die Entschuldigung. Davor kommt die Schatulle.
@@ -365,6 +354,100 @@ Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?
 = Greeting, box, apology, one more question, might I.
 ! Sie liest es dreimal leise. Beim vierten Mal stockt sie nicht mehr.
 = She reads it three times under her breath. The fourth time she no longer falters.
+$ handgriff: "knuell"
+$ unterschrift: "Fatma"
++anfang
+Sechsmal hat Fatma heute früh angefangen und alles wieder zerknüllt. In fünf Blättern steckt ein Satz, der stimmt.
+= Fatma has started six times this morning and crumpled it all up again. Five of the sheets have a true sentence in them.
++reisst
+Ratsch. Emine schiebt dir wortlos das Klebeband hin. „Langsam“, sagt Fatma. „Da steckt eine halbe Stunde drin.“
+= Rip. Without a word, Emine pushes the sticky tape over to you. “Slowly,” says Fatma. “There’s half an hour of work in there.”
++blatt gruss papier=karo
+# Guten Morgen, Herr Schneider.
+= Good morning, Mr. Schneider.
+„Damit fängt es an“, sagt Emine. „Mit seinem Namen. Das hat er gern.“
+= “That’s how it starts,” says Emine. “With his name. He likes that.”
+++statt
+# Hallo, Sie da mit der Beule!
+= Hello, you there with the bump!
+Fatma wird rot. „Das war um halb sieben“, sagt sie. „Vor dem ersten Tee.“
+= Fatma blushes. “That was at half past six,” she says. “Before the first cup of tea.”
+++statt
+# Sehr geehrte Schatulle,
+= Dear box,
+„Höflich ist es“, sagt Emine. „Aber sie antwortet nicht.“
+= “It’s polite,” says Emine. “But it won’t answer.”
++blatt etwas papier=quittung
+# Ich habe etwas, das Ihnen gehört,
+= I have something that belongs to you,
+Kein Umweg und keine Ausrede. Fatma sieht selbst ein bisschen überrascht aus.
+= No detour and no excuse. Fatma looks a little surprised herself.
+! „Ohne Guten Morgen?“, fragt Emine. „Dann hört er gar nicht erst zu.“
+= “Without a good morning?” asks Emine. “Then he won’t even start listening.”
+++statt
+# Mir ist da etwas zugelaufen,
+= Something has followed me home,
+„Wie eine Katze?“, fragt Emine. Fatma greift sofort zum Bleistift.
+= “Like a cat?” asks Emine. Fatma reaches for the pencil at once.
+++statt
+# Raten Sie mal, was in meiner Tasche ist,
+= Guess what I have in my bag,
+„Er rät nicht gern“, ruft Enes von der Theke. „Er schlägt lieber im Ordner nach.“
+= “He doesn’t like guessing,” Enes calls from the counter. “He would rather look it up in a folder.”
++blatt leid papier=serviette
+# und ich habe Ihnen wehgetan. Es tut mir leid.
+= and I hurt you. I’m sorry.
+An dieser Stelle hat der Bleistift fast ein Loch in die Serviette gedrückt. Der Satz ist es.
+= At this point the pencil almost pressed a hole through the napkin. That is the one.
+! „Halt“, sagt Emine. „Erst muss er wissen, worum es geht. Und dann, was dir leidtut.“
+= “Stop,” says Emine. “First he has to know what it’s about. And then what you’re sorry for.”
+++statt
+# und Ihr Kerzenständer ist mir ausgerutscht.
+= and your candlestick slipped out of my hand.
+Der Kerzenständer steht auf der Anrichte und sieht unschuldig aus. Das ist er auch.
+= The candlestick is standing on the sideboard looking innocent. And it is.
+++statt
+# und Sie haben mich aber auch erschreckt.
+= and you did give me a fright, you know.
+„Das stimmt sogar“, sagt Emine. „Aber dann ist es auf einmal seine Schuld.“
+= “That’s even true,” says Emine. “But then all of a sudden it’s his fault.”
++blatt frage papier=linie
+# Und dann habe ich noch eine Frage:
+= And then I have one more question:
+„Noch eine Frage“, liest Emine. „Nach einem Kerzenständer. Das ist mutig.“
+= “One more question,” Emine reads. “After a candlestick. That’s brave.”
+! Eine Frage, bevor alles andere gesagt ist? Fatma schüttelt selbst den Kopf.
+= A question before everything else has been said? Fatma shakes her own head.
+++statt
+# Und jetzt reden wir nie wieder davon.
+= And now we never speak of it again.
+„Dann bekommst du auch nie eine Antwort“, sagt Emine.
+= “Then you’ll never get an answer either,” says Emine.
+++statt
+# Und haben Sie vielleicht noch Fragen?
+= And do you perhaps have any questions?
+Herr Schneider hat immer Fragen. Er schreibt sie auf einen Block. Lieber nicht.
+= Mr. Schneider always has questions. He writes them on a pad. Better not.
++blatt duerfte papier=skizze
+# Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?
+= Might I perhaps draw your box one day?
+Zum ersten Mal steht hinter dem „vielleicht“ noch etwas. Sogar ein Fragezeichen.
+= For the first time there is something after the “perhaps”. Even a question mark.
+! „Dürfte ich“ kommt ganz zum Schluss. Sonst erschrickt er und hört den Rest nicht.
+= “Might I” comes at the very end. Otherwise he gets a fright and doesn’t hear the rest.
+++statt
+# Dürfte ich vielleicht
+= Might I perhaps
+Da hört der Satz auf. An genau dieser Stelle ist Fatma jedes Mal stehen geblieben.
+= The sentence stops there. This is exactly where Fatma got stuck every single time.
+++statt
+# Ich zeichne jetzt einfach Ihre Schatulle.
+= I’m simply going to draw your box now.
+„Das ist keine Frage“, sagt Emine. Der rote Stift zuckt, aber sie legt ihn wieder hin.
+= “That isn’t a question,” says Emine. The red pen twitches, but she puts it down again.
++fremd drache papier=tuete
+Kein Satz, sondern ein Drache mit Brille, der eine Schatulle bewacht. „Das hat niemand gesehen“, sagt Fatma. Die Augenbrauen sind sehr gut getroffen.
+= Not a sentence but a dragon in glasses, guarding a box. “Nobody saw that,” says Fatma. The eyebrows are a very good likeness.
 
 @raetsel r_wahlspruch art=auswahl gibt=f_we_never_lie
 # Ein halber Wahlspruch

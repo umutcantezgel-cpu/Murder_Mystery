@@ -39,7 +39,7 @@ class HausZiel extends Ziel {
 /// Der Stadtplan: Tippen wählt, was am nächsten liegt. Am PC wandern die Pfeiltasten von Ziel zu
 /// Ziel, die Eingabetaste tut, was unten steht. Mit zwei Fingern oder dem Rad wird er größer.
 class Karte extends StatefulWidget {
-  const Karte({super.key, required this.fahrt, this.ziel, this.onZiel, this.onTat, this.kreis, this.lichter = const {}, this.nah = false, this.fokus, this.vorschau = true});
+  const Karte({super.key, required this.fahrt, this.ziel, this.onZiel, this.onTat, this.kreis, this.lichter = const {}, this.nah = false, this.fokus, this.vorschau = true, this.ecken, this.malt, this.wagen = true, this.mitte, this.bereich});
   final Fahrt fahrt;
   final Ziel? ziel;
   final ValueChanged<Ziel>? onZiel;
@@ -60,6 +60,21 @@ class Karte extends StatefulWidget {
   /// Ob der Strich, den der Rahmen gerade zeigt, zu sehen ist.
   final bool vorschau;
 
+  /// Nur diese Ecken kann man wählen, und keine Häuser; ohne Angabe alles.
+  final Set<String>? ecken;
+
+  /// Was sonst noch auf den Plan gehört, in Feldern der Stadt gezeichnet, unter dem eigenen Wagen.
+  final void Function(Canvas c)? malt;
+
+  /// Ob der eigene Wagen zu sehen ist.
+  final bool wagen;
+
+  /// Welche Stelle der vergrößerte Plan zeigt, wenn es nicht der Wagen ist; ändert sie sich, rückt er nach.
+  final Offset? mitte;
+
+  /// Was der vergrößerte Plan ganz zeigen soll, in Feldern der Stadt; ohne Angabe die Gegend um den Wagen.
+  final Rect? bereich;
+
   static const verhaeltnis = Stadt.breite / Stadt.hoehe;
 
   @override
@@ -68,7 +83,9 @@ class Karte extends StatefulWidget {
 
 class _KarteState extends State<Karte> with TickerProviderStateMixin {
   late final AnimationController _faehrt = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100), value: 1)..addListener(_folge);
+  late final AnimationController _blick = AnimationController(vsync: this, duration: const Duration(milliseconds: 420))..addListener(_schwenke);
   final TransformationController _sicht = TransformationController();
+  Matrix4? _von, _nach;
   List<Offset> _weg = const [];
   String? _ecke;
   Size _feld = Size.zero, _fenster = Size.zero;
@@ -91,9 +108,18 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
   void didUpdateWidget(Karte alt) {
     super.didUpdateWidget(alt);
     if (widget.nah && widget.fahrt.freund != _freund) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _stelle() : null);
+    if (widget.nah && widget.mitte != alt.mitte) WidgetsBinding.instance.addPostFrameCallback((_) => mounted && _feld != Size.zero ? _insBild(widget.mitte ?? widget.fahrt.ecke.ort) : null);
     final neu = widget.fahrt.ecke;
+    if (widget.nah && widget.bereich != alt.bereich) WidgetsBinding.instance.addPostFrameCallback((_) => mounted && _feld != Size.zero ? _schwenkt(_stelle) : null);
+    // Ein anderer Wagen: Dorthin wird nicht gefahren, sondern umgeblättert.
+    if (widget.fahrt != alt.fahrt) {
+      _ecke = neu.id;
+      _weg = [neu.ort];
+      _faehrt.value = 1;
+      return;
+    }
     if (neu.id == _ecke) return;
-    _weg = [for (final e in _s.weg(_ecke!, neu.id, gesperrt: widget.fahrt.nacht.gesperrt)) _s.ecken[e]!.ort];
+    _weg = [for (final e in widget.fahrt.wegVon(_ecke!, neu.id)) _s.ecken[e]!.ort];
     if (_weg.isEmpty) _weg = [neu.ort];
     _ecke = neu.id;
     if (MediaQuery.disableAnimationsOf(context) || _weg.length < 2) {
@@ -106,6 +132,7 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
   @override
   void dispose() {
     _faehrt.dispose();
+    _blick.dispose();
     _sicht.dispose();
     super.dispose();
   }
@@ -141,10 +168,39 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
       final a = f.standort, b = _s.zeichen[x.zeichen]!.ort, u = _feld.width / Stadt.breite, weit = a - b;
       final passt = math.min(_fenster.width / ((weit.dx.abs() + 22) * u), _fenster.height / ((weit.dy.abs() + 26) * u));
       _mitte((a + b) / 2 - const Offset(0, 3), passt.clamp(_klein, 1.55));
+    } else if (widget.bereich case final r?) {
+      _passe(r);
     } else {
-      _mitte(f.nacht.freunde.isEmpty ? f.ecke.ort : f.kreuz ?? f.ecke.ort, 1.55);
+      _mitte(widget.mitte ?? (f.nacht.freunde.isEmpty ? f.ecke.ort : f.kreuz ?? f.ecke.ort), 1.55);
     }
   }
+
+  void _passe(Rect r) {
+    final u = _feld.width / Stadt.breite;
+    _mitte(r.center, math.min(_fenster.width / ((r.width + 18) * u), _fenster.height / ((r.height + 20) * u)).clamp(_klein, 1.55));
+  }
+
+  /// Führt [zu] aus, aber als Schwenk statt als Sprung.
+  void _schwenkt(VoidCallback zu) {
+    final von = _sicht.value.clone();
+    _blick.stop();
+    zu();
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _von = von;
+    _nach = _sicht.value.clone();
+    _sicht.value = von;
+    _blick.forward(from: 0);
+  }
+
+  void _schwenke() {
+    if ((_von, _nach) case (final a?, final b?)) _sicht.value = Matrix4Tween(begin: a, end: b).transform(Curves.easeInOutCubic.transform(_blick.value));
+  }
+
+  /// Ob gerade der ganze Plan zu sehen ist.
+  bool get _ganz => _sicht.value.getMaxScaleOnAxis() < _klein * 1.1;
+
+  /// Der Knopf auf dem Plan: ganz heraus oder wieder heran.
+  void _wechsle() => _schwenkt(() => _ganz ? _stelle() : _mitte(const Offset(Stadt.breite / 2, Stadt.hoehe / 2), _klein));
 
   void _mitte(Offset ort, double mal) {
     final u = _feld.width / Stadt.breite, p = ort * u * mal;
@@ -157,7 +213,8 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
     final x = an(zu.dx, _fenster.width, _feld.width * mal), y = an(zu.dy, _fenster.height, _feld.height * mal);
     _sicht.value = Matrix4.identity()
       ..translateByDouble(x, y, 0, 1)
-      ..scaleByDouble(mal, mal, 1, 1);
+      // Auch die dritte Achse: getMaxScaleOnAxis nimmt die größte, und unter eins wäre das sonst immer sie.
+      ..scaleByDouble(mal, mal, mal, 1);
   }
 
   /// Rückt den Plan so weit, dass ein gewähltes Ziel mitsamt seinem Namen zu sehen ist.
@@ -168,10 +225,15 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
     if (soll != p) _schiebe(Offset(da.x, da.y) + soll - p, mal);
   }
 
-  List<Ziel> get _ziele => [for (final e in _s.ecken.values) EckenZiel(e), for (final h in _s.haeuser.values) HausZiel(h)];
+  List<Ziel> get _ziele => [
+    for (final e in _s.ecken.values)
+      if (widget.ecken?.contains(e.id) ?? true) EckenZiel(e),
+    if (widget.ecken == null)
+      for (final h in _s.haeuser.values) HausZiel(h),
+  ];
 
   void _tippe(Offset lokal) {
-    if (widget.onZiel == null) return;
+    if (widget.onZiel == null || _ziele.isEmpty) return;
     final u = _feld.width / Stadt.breite, p = lokal / u, mal = _sicht.value.getMaxScaleOnAxis();
     final z = _ziele.reduce((a, b) => (a.ort - p).distance <= (b.ort - p).distance ? a : b);
     if ((z.ort - p).distance * u * mal > math.max(26, 4 * u * mal)) return;
@@ -248,8 +310,9 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
                       WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _stelle() : null);
                     }
                     final u = breite / Stadt.breite;
-                    return InteractiveViewer(
+                    final plan = InteractiveViewer(
                       transformationController: _sicht,
+                      onInteractionStart: (_) => _blick.stop(),
                       constrained: false,
                       minScale: _klein,
                       boundaryMargin: EdgeInsets.symmetric(vertical: math.max(0, (box.maxHeight / _klein - groesse.height) / 2)),
@@ -291,12 +354,34 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
                                   vorschau: widget.vorschau && _faehrt.value == 1,
                                   schrift: s.marke.copyWith(fontSize: (2.1 * u).clamp(10.0, 17.0), height: 1.05, color: const Color(0xFFFFF3D6)),
                                   richtung: Directionality.of(context),
+                                  malt: widget.malt,
+                                  mitWagen: widget.wagen,
                                 ),
                               ),
                             ],
                           ),
                         ),
                       ),
+                    );
+                    if (!widget.nah) return plan;
+                    return Stack(
+                      children: [
+                        Positioned.fill(child: plan),
+                        Positioned(
+                          bottom: 6,
+                          right: 6,
+                          child: ValueListenableBuilder(
+                            valueListenable: _sicht,
+                            builder: (context, _, _) => IconButton(
+                              key: const ValueKey('plan-ganz'),
+                              tooltip: _ganz ? l.peil_plan_nah : l.peil_plan_ganz,
+                              style: IconButton.styleFrom(backgroundColor: const Color(0xCC0B151B), foregroundColor: f.akzentHell),
+                              icon: Icon(_ganz ? Icons.zoom_in_rounded : Icons.zoom_out_map_rounded, size: 24),
+                              onPressed: _wechsle,
+                            ),
+                          ),
+                        ),
+                      ],
                     );
                   },
                 ),
@@ -309,7 +394,7 @@ class _KarteState extends State<Karte> with TickerProviderStateMixin {
 
 /// Alles, was sich auf dem Plan ändert: Striche, Wagen, Weg und Ziel.
 class _PlanMaler extends CustomPainter {
-  _PlanMaler({required this.fahrt, required this.wagen, required this.ziel, required this.weg, required this.kreis, required this.lichter, required this.vorschau, required this.schrift, required this.richtung});
+  _PlanMaler({required this.fahrt, required this.wagen, required this.ziel, required this.weg, required this.kreis, required this.lichter, required this.vorschau, required this.schrift, required this.richtung, this.malt, this.mitWagen = true});
   final Fahrt fahrt;
   final (Offset, double) wagen;
   final Ziel? ziel;
@@ -319,6 +404,8 @@ class _PlanMaler extends CustomPainter {
   final bool vorschau;
   final TextStyle schrift;
   final TextDirection richtung;
+  final void Function(Canvas c)? malt;
+  final bool mitWagen;
 
   static (Offset, Offset) _quer(Offset p, double w) {
     final r = Offset(math.sin(w * math.pi / 180), -math.cos(w * math.pi / 180)) * 160;
@@ -411,7 +498,8 @@ class _PlanMaler extends CustomPainter {
           ..strokeWidth = 0.6,
       );
     }
-    _wagenBild(c, wagen.$1, wagen.$2);
+    malt?.call(c);
+    if (mitWagen) maleWagen(c, wagen.$1, wagen.$2, fahrt.winkel);
     if (ziel case final z?) {
       c.drawCircle(
         z.ort,
@@ -431,34 +519,35 @@ class _PlanMaler extends CustomPainter {
     }
   }
 
-  void _wagenBild(Canvas c, Offset o, double blick) {
-    c
-      ..save()
-      ..translate(o.dx, o.dy);
-    // Der Rahmen auf dem Dach dreht sich mit.
-    c
-      ..drawCircle(Offset.zero, 4.4, Paint()..shader = const RadialGradient(colors: [Color(0x66FFE2A0), Color(0x00FFE2A0)]).createShader(Rect.fromCircle(center: Offset.zero, radius: 4.4)))
-      ..save()
-      ..rotate(blick)
-      ..drawPath(
-        Path()..addPolygon(const [Offset(1.6, -0.7), Offset(6.4, -2.4), Offset(6.4, 2.4), Offset(1.6, 0.7)], true),
-        Paint()..shader = const LinearGradient(colors: [Color(0x88FFE9B0), Color(0x00FFE9B0)]).createShader(const Rect.fromLTRB(1.6, -2.4, 6.4, 2.4)),
-      )
-      ..drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-2.1, -1.2, 2.1, 1.2), const Radius.circular(0.5)), Paint()..color = const Color(0xFF0A1014))
-      ..drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-1.9, -1, 1.9, 1), const Radius.circular(0.4)), Paint()..color = const Color(0xFFB9C2C7))
-      ..drawRect(const Rect.fromLTRB(0.7, -0.8, 1.3, 0.8), Paint()..color = const Color(0xFF2C4654))
-      ..restore()
-      ..rotate(fahrt.winkel * math.pi / 180)
-      ..drawOval(
-        const Rect.fromLTRB(-1.5, -0.36, 1.5, 0.36),
-        Paint()
-          ..color = const Color(0xFFF2B04E)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.34,
-      )
-      ..restore();
-  }
-
   @override
   bool shouldRepaint(_PlanMaler a) => true;
+}
+
+/// Ein Peilwagen von oben, in Feldern der Stadt; der Rahmen auf dem Dach zeigt nach [winkel].
+void maleWagen(Canvas c, Offset o, double blick, double winkel, {Color rahmen = const Color(0xFFF2B04E)}) {
+  c
+    ..save()
+    ..translate(o.dx, o.dy);
+  // Der Rahmen auf dem Dach dreht sich mit.
+  c
+    ..drawCircle(Offset.zero, 4.4, Paint()..shader = const RadialGradient(colors: [Color(0x66FFE2A0), Color(0x00FFE2A0)]).createShader(Rect.fromCircle(center: Offset.zero, radius: 4.4)))
+    ..save()
+    ..rotate(blick)
+    ..drawPath(
+      Path()..addPolygon(const [Offset(1.6, -0.7), Offset(6.4, -2.4), Offset(6.4, 2.4), Offset(1.6, 0.7)], true),
+      Paint()..shader = const LinearGradient(colors: [Color(0x88FFE9B0), Color(0x00FFE9B0)]).createShader(const Rect.fromLTRB(1.6, -2.4, 6.4, 2.4)),
+    )
+    ..drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-2.1, -1.2, 2.1, 1.2), const Radius.circular(0.5)), Paint()..color = const Color(0xFF0A1014))
+    ..drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-1.9, -1, 1.9, 1), const Radius.circular(0.4)), Paint()..color = const Color(0xFFB9C2C7))
+    ..drawRect(const Rect.fromLTRB(0.7, -0.8, 1.3, 0.8), Paint()..color = const Color(0xFF2C4654))
+    ..restore()
+    ..rotate(winkel * math.pi / 180)
+    ..drawOval(
+      const Rect.fromLTRB(-1.5, -0.36, 1.5, 0.36),
+      Paint()
+        ..color = rahmen
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.34,
+    )
+    ..restore();
 }

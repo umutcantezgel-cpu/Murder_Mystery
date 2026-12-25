@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/tastatur.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
+import 'package:mordakte/handgriffe/rahmen.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte/stil/stil.dart';
@@ -430,6 +431,40 @@ void main() {
     await t.pump();
     await _taste(t, LogicalKeyboardKey.arrowDown);
     expect(_gewaehlt(), 'Schritt 2');
+  });
+
+  testWidgets('E drückt den gewählten Knopf, im Textfeld bleibt es ein Buchstabe', (t) async {
+    var gedrueckt = 0;
+    await _zeigen(t, Column(children: [const TextField(), MKnopf(text: 'Weiter', onPressed: () => gedrueckt++)]));
+    await _taste(t, LogicalKeyboardKey.keyE);
+    await _taste(t, LogicalKeyboardKey.keyE);
+    expect(gedrueckt, 1, reason: 'erst wählen, dann drücken, wie bei der Eingabetaste');
+    await t.tap(find.byType(TextField));
+    await t.pump();
+    expect(await t.sendKeyEvent(LogicalKeyboardKey.keyE), isFalse, reason: 'die Taste gehört dem Textfeld');
+    expect(gedrueckt, 1);
+  });
+
+  testWidgets('In einem Handgriff führt E nie aus Versehen hinaus und verbraucht keinen Tipp', (t) async {
+    var zurueck = 0, tipps = 0, gestempelt = 0;
+    await _zeigen(
+      t,
+      Localizations(
+        locale: const Locale('de'),
+        delegates: L.localizationsDelegates,
+        child: HandgriffRahmen(
+          titel: 'Was fehlt?',
+          auftrag: 'Stemple die Antwort.',
+          onZurueck: () => zurueck++,
+          onTipp: () => tipps++,
+          szene: Center(child: TextButton(onPressed: () => gestempelt++, child: const Text('Die Glocke'))),
+        ),
+      ),
+    );
+    for (var i = 0; i < 4; i++) {
+      await _taste(t, LogicalKeyboardKey.keyE);
+    }
+    expect((zurueck, tipps, gestempelt), (0, 0, 3), reason: 'der erste Druck wählt, die anderen drücken');
   });
 
   test('Niemand legt die Wahl an MFokus.loslassen vorbei ab', () {

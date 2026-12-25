@@ -19,7 +19,7 @@ import 'steuergeraet.dart';
 ///
 /// - Pfeile wandern zum nächsten Knopf in dieser Richtung. Liegt dazwischen noch
 ///   ungelesener Text, rollt die Seite zuerst weiter.
-/// - Eingabe und Leertaste drücken; ist noch nichts gewählt, wählt Eingabe den Hauptknopf. Escape geht zurück (wie die Zurück-Taste von Android).
+/// - Eingabe, E und Leertaste drücken; ist noch nichts gewählt, wählt Eingabe den Hauptknopf. Escape geht zurück (wie die Zurück-Taste von Android).
 /// - Bild auf und Bild ab rollen, F11 und Alt+Eingabe schalten das Vollbild.
 ///
 /// Der Controller drückt dieselben Tasten ([Steuergeraet]).
@@ -61,6 +61,8 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     SingleActivator(LogicalKeyboardKey.arrowRight): _PfeilIntent(TraversalDirection.right),
     SingleActivator(LogicalKeyboardKey.enter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.numpadEnter, includeRepeats: false): _DrueckenIntent(),
+    // Mit E spricht man in der Welt Leute an und öffnet Dinge. Dieselbe Taste führt durch das Gespräch und wieder hinaus.
+    SingleActivator(LogicalKeyboardKey.keyE, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false): MZurueckIntent(),
     SingleActivator(LogicalKeyboardKey.pause, includeRepeats: false): MPauseIntent(),
     SingleActivator(LogicalKeyboardKey.pageUp): _SeiteIntent(-0.8),

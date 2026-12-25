@@ -50,7 +50,7 @@ fips: Passiert das immer? | Does that always happen?
 suse: Jeden Abend. Bei jedem hohen C ein Glas. Suse, ich sitze im Kasten und flüstere. Das ist hier noch keinem aufgefallen. | Every night. For every high C, one glass. I'm Suse, I sit in the box and whisper. Nobody here has ever noticed.
 diva: Es ist eine Gabe. Man bezahlt sie mir nur nicht. Seit drei Jahren nicht. | It is a gift. They merely fail to pay me for it. For three years now.
 maestro: Nach der Vorstellung, Diva! Heute ist die Kassa voll! Eine Million Lire! | After the performance, diva! Tonight the cash box is full! A million lire!
-ansage: Pause. Der Vorhang fällt, und alle gehen etwas trinken. Nur im Büro, hinter der Bühne, trinkt niemand. | The interval. The curtain falls, and everybody goes for a drink. Only in the office behind the stage nobody is drinking.
+ansage: Pause. Der Vorhang fällt, und alle gehen auf eine Limonade. Nur im Büro, hinter der Bühne, trinkt niemand. | The interval. The curtain falls, and everybody goes for a lemonade. Only in the office behind the stage nobody is drinking.
 ! handschuh 2 | Der Vorhang fällt. Zweimal Samt. | The curtain falls. Velvet, twice.
 ! zello an | Etwas knistert, ganz leise. Es knistert weiter, solange gesungen wird. | Something crackles, very softly. It goes on crackling for as long as there is singing.
 ! saege 3s | Aus der Garderobe: das hohe C. Drei Sekunden. | From the dressing room: the high C. Three seconds.
@@ -112,7 +112,7 @@ ansage: Prosit neunzehnhundertsechzig. | A happy nineteen sixty.
 musik fipsschluss
 
 > nach
-wessely: Prosit, alle miteinander! Wer hat den Sekt? | Happy New Year, everybody! Who has the bubbly?
+wessely: Prosit, alle miteinander! Wer hat das Kracherl? | Happy New Year, everybody! Who has the lemonade?
 pichler: Der Tisch. Eine Flasche mit Korken. Seit Oktober. Es ist Wasser darin. | The table. One bottle with a cork. Since October. There's water in it.
 poldi: Das fünfte Blatt. „Das Gespenst war heute eine Dame, die singt. Sie hat recht gehabt.“ | The fifth sheet. "Tonight the ghost was a lady singing. She was in the right."
 brandl: Ich habe die ganze Nacht überlegt, womit sie recht gehabt hat. | I lay awake all night, wondering what she was right about.

@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:mordakte_core/mordakte_core.dart' show Rng, RngRandom;
+
 import 'gesicht.dart';
 
 /// Wie schnell der Zug vorbeifährt und wie viele Fenster hell sind.
@@ -56,7 +58,7 @@ class Vorbeifahrt {
 /// Eine Nacht am Bahnübergang: fünf Vorbeifahrten. Dieselbe [saat], dieselben Leute.
 class Fahrt {
   Fahrt(this.zug, this.saat) {
-    final w = math.Random(saat);
+    final w = RngRandom(Rng(saat));
     for (final (i, n) in zug.fenster.indexed) {
       final leute = <Gesicht>[];
       while (leute.length < n) {

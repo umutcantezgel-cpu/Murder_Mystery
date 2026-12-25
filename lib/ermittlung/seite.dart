@@ -50,6 +50,7 @@ import 'lampe.dart';
 import 'rueckblick.dart';
 import 'siegel.dart';
 import 'stand.dart';
+import 'taten.dart' show schlaeftFest;
 import 'verhoer.dart';
 import 'weiter.dart';
 import 'wand.dart';
@@ -995,7 +996,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     );
   }
 
-  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, gezeigt: (f) => _stand.gezeigt(p, f));
+  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, stimmung: schlaeftFest(_stand, p) ? PortraitStimmung.schlafend : PortraitStimmung.ruhig, gezeigt: (f) => _stand.gezeigt(p, f));
 
   void _verhoer(Verhoer v) {
     // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
@@ -1228,6 +1229,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               quelle: (f) => (wer: switch (_herkunft[f.id]?.person) { null => null, final p => _sprecher(p) }, wo: _herkunft[f.id]?.stelle),
               ich: switch (szene.von) { null => _ich, final m => (name: m.name, rolle: '', look: m.look) },
               onZeile: _rede,
+              schlaeft: (wer) => schlaeftFest(_stand, wer),
               onFertig: _szeneFertig,
             ),
             if (szene.weg case final weg?)

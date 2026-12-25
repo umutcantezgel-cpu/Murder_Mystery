@@ -74,7 +74,7 @@ ruf hupe | Aus dem Weg! | Out of the way!
 ruf hupe | Der Milchwagen hat es eilig. | The milk van is in a hurry.
 ruf hupe | Es ist genau, was es ist. | It is exactly what it is.
 ruf korken | Prost. | Cheers.
-ruf korken | Darauf ein Gläschen. | I'll have a little glass to that.
+ruf korken | Darauf ein Kracherl. | I'll have a lemonade to that.
 ruf korken | Der Butler schenkt nach. | The butler tops it up.
 ruf muehle | Der Chauffeur wartet schon. | The chauffeur is waiting.
 ruf muehle | Es tuckert die Straße herauf. | Something is chugging up the street.

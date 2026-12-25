@@ -11,15 +11,16 @@ String _hole(String n) => File('content/peilwagen/$n.txt').readAsStringSync();
 
 /// Was man im Wagen hört: Jede Zeile ist gesprochen, jede Sendung ist gemischt, und die Mitschrift kommt mit.
 void main() {
-  final buch = Peilbuch.lies(_hole('stadt'), _hole('besetzung'), [for (var i = 1; i <= Peilbuch.zahl; i++) _hole(Peilbuch.datei(i))], _hole('kurz'), _hole('immer'));
+  final buch = Peilbuch.lies(_hole('stadt'), _hole('besetzung'), [for (var i = 1; i <= Peilbuch.zahl; i++) _hole(Peilbuch.datei(i))], _hole('kurz'), _hole('immer'), _hole('jagd'));
   final zeiten = jsonDecode(File('assets/klang/stimme/peilwagen.json').readAsStringSync()) as Map<String, dynamic>;
   final sender = {
     for (final n in buch.naechte)
       for (final s in n.sender) Funkzeiten.name(s): s,
     for (final k in buch.kleine) Funkzeiten.name(k.sender): k.sender,
+    for (final j in buch.jagden) Funkzeiten.name(j.sender): j.sender,
   };
 
-  for (final sprache in const ['de']) {
+  for (final sprache in const ['de', 'en']) {
     final ordner = 'assets/klang/stimme/${sprache == 'de' ? '' : 'en/'}peilwagen';
     String sagt(Satz s) => sprache == 'de' ? s.de : s.en;
 
@@ -44,6 +45,8 @@ void main() {
           for (final n in buch.naechte) ...[...n.szenen.values.expand((s) => s), for (final f in n.freunde) Rede(f.wer, f.text)],
           ...buch.immer.values.expand((s) => s),
           for (final k in buch.kleine) ...k.tuer,
+          ...buch.jagdrufe.values.expand((s) => s),
+          for (final j in buch.jagden) ...j.szenen.values.expand((s) => s),
         ])
           if (!band.hat(r.wer, sagt(r.text))) '${r.wer}: ${sagt(r.text)}',
       ], isEmpty);

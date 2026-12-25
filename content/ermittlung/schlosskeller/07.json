@@ -1429,32 +1429,75 @@
   },
   {
    "id": "r_zehn",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Was zwischen Stuhl und Anrichte geschah",
-   "text": [
-    "Bring Fatmas Weg in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Can kam ihr an der Klappe entgegen. Da war es schon dunkel.",
     "Erst das Licht der Kerzen, dann der Ruf, dann der Griff.",
     "Emine, dunkel, Can, Kerzenlicht, Gurt, Kerzenständer, Schlüssel, Brot."
    ],
    "geloest": [
-    "Du liest es noch einmal. Es ist kein Plan darin. Nur eine Reihe von Leuten, die im Dunkeln aneinandergeraten."
+    "Du bleibst noch einen Moment stehen. Es war kein Plan darin. Nur eine Reihe von Leuten, die im Dunkeln aneinandergeraten."
    ],
    "gibt": [
     "m_zehn"
    ],
-   "teile": [
-    "Emine sagt: „Geh hin. Jetzt.“",
-    "An der Klappe wird es dunkel",
-    "Can rennt gegen sie, sie sagt Entschuldigung",
-    "Sie geht auf das Kerzenlicht zu",
-    "Herr Schneider ruft und packt den Gurt",
-    "Sie greift nach dem Nächstbesten",
-    "Sie reißt den Schlüsselbund ab und läuft",
-    "Sie steckt die Schlüssel ins Brot und nimmt Emines Hand"
-   ]
+   "szene": {
+    "titel": "Was zwischen Stuhl und Anrichte geschah",
+    "auftrag": "Geh Fatmas zehn Schritte nach, einen nach dem anderen.",
+    "handgriff": "dunkelgang",
+    "wer": "fatma",
+    "packt": "schneider",
+    "haelt": "emine",
+    "gaeste": [
+     "aylin",
+     "tugba",
+     "selin",
+     "kaan",
+     "damir",
+     "ahmet"
+    ],
+    "anfang": "Auf dem Boden stehen zehn Zahlen aus Kreide. Stell dir vor, es ist kurz vor Mitternacht, und in deiner Tasche liegt etwas, das dir nicht gehört.",
+    "stationen": [
+     {
+      "id": "aufbruch",
+      "text": "Emine sagt: „Geh hin. Jetzt.“"
+     },
+     {
+      "id": "klappe",
+      "text": "An der Klappe wird es dunkel"
+     },
+     {
+      "id": "stoss",
+      "text": "Can rennt gegen sie, sie sagt Entschuldigung"
+     },
+     {
+      "id": "licht",
+      "text": "Sie geht auf das Kerzenlicht zu"
+     },
+     {
+      "id": "gurt",
+      "text": "Herr Schneider ruft und packt den Gurt"
+     },
+     {
+      "id": "greifen",
+      "text": "Sie greift nach dem Nächstbesten"
+     },
+     {
+      "id": "schluessel",
+      "text": "Sie reißt den Schlüsselbund ab und läuft"
+     },
+     {
+      "id": "brot",
+      "text": "Sie steckt die Schlüssel ins Brot und nimmt Emines Hand"
+     }
+    ],
+    "acht": "Schritt acht. Hier könnte man noch umdrehen. Man weiß nur noch nicht, warum man es sollte.",
+    "satz": "Die Studentin fasst mir die Schatulle nicht an.",
+    "fort": "Da stand doch eben noch etwas. Jetzt ist dort nur Luft."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

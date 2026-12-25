@@ -158,9 +158,100 @@ class Kleinsender {
   final List<Rede> tuer;
 }
 
+/// Eine Fuchsjagd mit einem bestimmten Fuchs (`content/peilwagen/jagd.txt`).
+class Jagdfall {
+  Jagdfall(this.nr, this.wer, this.name);
+  final int nr;
+  final String wer;
+  final Satz name;
+  Satz datum = Satz.leer, unter = Satz.leer;
+  int wagen = 2;
+
+  /// Wie sehr ihn hohe Dächer locken, und wie gut er rechnet.
+  double mut = 0.5, schlau = 0.5;
+
+  /// Wie oft er flüstert, Vollgas gibt und das Tonband aufstellt.
+  List<int> kniffe = const [1, 1, 1];
+
+  /// Seine Nachricht in zwölf Stücken.
+  List<Satz> nachricht = const [];
+  late Sender sender;
+  final Map<String, List<Rede>> szenen = {};
+  List<Rede> szene(String name) => szenen[name] ?? const [];
+
+  /// Dieselbe Nachricht in [teile] Stücken: Vorn hängen zwei zusammen.
+  static List<Satz> stuecke(List<Satz> nachricht, int teile) {
+    final zu = nachricht.length - teile;
+    if (zu <= 0) return nachricht;
+    return [
+      for (var i = 0; i < zu; i++) Satz('${nachricht[2 * i].de} ${nachricht[2 * i + 1].de}', '${nachricht[2 * i].en} ${nachricht[2 * i + 1].en}'),
+      ...nachricht.skip(2 * zu),
+    ];
+  }
+
+  /// Bei so vielen Wagen ist der Fuchs schneller fertig.
+  static int teile(int wagen) => wagen < 3 ? 12 : 10;
+
+  /// Was in jeder Jagd vorkommen kann, und alle Jagden.
+  static (Map<String, List<Rede>>, List<Jagdfall>) lies(String text) {
+    final immer = <String, List<Rede>>{}, alle = <Jagdfall>[];
+    var szenen = immer;
+    for (final z in Peilbuch._zeilen(text)) {
+      if (z.startsWith('stimme ')) continue;
+      if (z.startsWith('> ')) {
+        szenen[z.substring(2)] = [];
+        continue;
+      }
+      if (z.startsWith('  ')) {
+        alle.last.sender.zeilen.add(Peilbuch._funk(z.trim()));
+        continue;
+      }
+      final [was, ...rest] = z.split(' ');
+      final inhalt = z.substring(was.length).trim();
+      if (was.endsWith(':')) {
+        szenen.values.last.add(Peilbuch._sagt(z));
+        continue;
+      }
+      final j = alle.lastOrNull;
+      switch (was) {
+        case 'jagd':
+          alle.add(Jagdfall(alle.length + 1, rest.first, Satz.lies(inhalt.substring(rest.first.length + 3))));
+          szenen = alle.last.szenen;
+        case 'datum':
+          j!.datum = Satz.lies(inhalt);
+        case 'unter':
+          j!.unter = Satz.lies(inhalt);
+        case 'wagen':
+          j!.wagen = int.parse(rest.first);
+        case 'fuchs':
+          for (final t in rest) {
+            final [k, w] = t.split('=');
+            switch (k) {
+              case 'mut':
+                j!.mut = double.parse(w);
+              case 'schlau':
+                j!.schlau = double.parse(w);
+              case 'kniffe':
+                j!.kniffe = [...w.split(',').map(int.parse)];
+            }
+          }
+        case 'nachricht':
+          final [de, en] = [for (final t in inhalt.split(' | ')) t.split(' / ')];
+          if (de.length != 12 || en.length != 12) throw FormatException('Jagd ${j!.nr}: Die Nachricht hat ${de.length} und ${en.length} Stücke statt zwölf.');
+          j!.nachricht = [for (final (i, d) in de.indexed) Satz(d.trim(), en[i].trim())];
+        case 'sender':
+          j!.sender = Peilbuch._sender([...rest, 'post']);
+        default:
+          throw FormatException('jagd.txt, unbekannte Zeile: $z');
+      }
+    }
+    return (immer, alle);
+  }
+}
+
 /// Alles aus `content/peilwagen/`.
 class Peilbuch {
-  const Peilbuch(this.stadt, this.stimmen, this.naechte, this.kleine, this.immer);
+  const Peilbuch(this.stadt, this.stimmen, this.naechte, this.kleine, this.immer, this.jagden, this.jagdrufe);
   final Stadt stadt;
   final Map<String, Stimme> stimmen;
   final List<Nacht> naechte;
@@ -169,6 +260,10 @@ class Peilbuch {
   /// Was in jeder Nacht vorkommen kann: Sendeschluss, falsche Türen.
   final Map<String, List<Rede>> immer;
 
+  /// Die Fuchsjagden, und was die beiden vorn dabei sagen.
+  final List<Jagdfall> jagden;
+  final Map<String, List<Rede>> jagdrufe;
+
   static const zahl = 16;
   static String datei(int nr) => '$nr'.padLeft(2, '0');
 
@@ -176,12 +271,12 @@ class Peilbuch {
   static Future<Peilbuch> laden([AssetBundle? b]) => _da ??= () async {
     final buendel = b ?? rootBundle;
     Future<String> hole(String n) => buendel.loadString('content/peilwagen/$n.txt');
-    return lies(await hole('stadt'), await hole('besetzung'), [for (var i = 1; i <= zahl; i++) await hole(datei(i))], await hole('kurz'), await hole('immer'));
+    return lies(await hole('stadt'), await hole('besetzung'), [for (var i = 1; i <= zahl; i++) await hole(datei(i))], await hole('kurz'), await hole('immer'), await hole('jagd'));
   }();
 
-  static Peilbuch lies(String stadt, String besetzung, List<String> naechte, String kurz, String immer) {
+  static Peilbuch lies(String stadt, String besetzung, List<String> naechte, String kurz, String immer, String jagd) {
     final stimmen = <String, Stimme>{};
-    for (final z in [..._zeilen(besetzung), ..._zeilen(kurz)]) {
+    for (final z in [..._zeilen(besetzung), ..._zeilen(kurz), ..._zeilen(jagd)]) {
       if (!z.startsWith('stimme ')) continue;
       final [kopf, de, en, ...rest] = z.split(' | ');
       final was = rest.firstOrNull ?? '', wasEn = rest.lastOrNull ?? '';
@@ -189,7 +284,8 @@ class Peilbuch {
       stimmen[id] = Stimme(id, Satz(de, en), Satz(was, wasEn));
     }
     final s = Stadt.lies(stadt);
-    return Peilbuch(s, stimmen, [for (final (i, n) in naechte.indexed) _nacht(n, i + 1, s)], _kleine(kurz), _szenen(immer));
+    final (rufe, jagden) = Jagdfall.lies(jagd);
+    return Peilbuch(s, stimmen, [for (final (i, n) in naechte.indexed) _nacht(n, i + 1, s)], _kleine(kurz), _szenen(immer), jagden, rufe);
   }
 
   static Iterable<String> _zeilen(String t) => t.split('\n').map((z) => z.trimRight()).where((z) => z.isNotEmpty && !z.startsWith('//'));

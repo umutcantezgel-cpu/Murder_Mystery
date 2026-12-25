@@ -3174,26 +3174,70 @@
   },
   {
    "id": "r_koenig14",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "„Der leise König“, letzter Auftritt",
-   "text": [
-    "Ein König, der immer nur befohlen hat, hört damit auf. In welcher Reihenfolge spricht er?"
-   ],
+   "text": [],
    "hilfen": [
     "Die ersten vier hast du durch den Boden gehört.",
+    "Sieh ihr auf die Hände. Sie spielen den Satz, bevor er kommt.",
     "Erst fragt er. Dann lädt er ein."
    ],
    "geloest": [
     "Frau Sacht liest es und bewegt dabei die Lippen, zum ersten Mal ohne Ton. „Nach der fünften Karte“, sagt sie, „kommt eine Pause. Die steht nicht dabei. Die muss man …“ Sie lässt den Satz einfach liegen."
    ],
-   "teile": [
-    "Macht die Fenster auf. Ich will hören, ob noch jemand da ist.",
-    "Ich habe befohlen, dass man mich fürchtet. Das ging schnell.",
-    "Ich habe befohlen, dass man mich liebt. Da wurde es still.",
-    "Jetzt befehle ich nichts mehr. Ich frage.",
-    "Ist da einer, der mich kennt, wenn ich die Krone abnehme?",
-    "Dann setz dich zu mir. Der Thron ist breiter, als er aussieht."
-   ]
+   "szene": {
+    "titel": "„Der leise König“, letzter Auftritt",
+    "auftrag": "Flüstere den Satz, der zu dem passt, was sie spielt.",
+    "handgriff": "souffleur",
+    "wer": "sacht",
+    "anfang": "Frau Sacht setzt eine Papierkrone auf. „Ich spiele ihn vor. Und Sie sitzen heute da, wo ich immer …“",
+    "karten": [
+     {
+      "id": "fenster",
+      "geste": "fenster",
+      "text": "Macht die Fenster auf. Ich will hören, ob noch jemand da ist.",
+      "tut": "Sie drückt zwei Flügel auf, die nicht da sind. Dann hält sie ein Ohr in den Wind."
+     },
+     {
+      "id": "furcht",
+      "geste": "drohen",
+      "text": "Ich habe befohlen, dass man mich fürchtet. Das ging schnell.",
+      "tut": "Frau Sacht wird so groß, wie sie kann. Sie reicht jetzt fast bis zum kleineren Turm."
+     },
+     {
+      "id": "liebe",
+      "geste": "werben",
+      "text": "Ich habe befohlen, dass man mich liebt. Da wurde es still.",
+      "tut": "Sie macht beide Arme weit auf. Es kommt niemand. Sie wartet trotzdem noch einen Moment."
+     },
+     {
+      "id": "frage",
+      "geste": "ablegen",
+      "text": "Jetzt befehle ich nichts mehr. Ich frage.",
+      "tut": "Sie legt ein Zepter weg, das man nicht sieht. Danach weiß sie nicht, wohin mit den Händen."
+     },
+     {
+      "id": "krone",
+      "geste": "krone",
+      "pause": true,
+      "text": "Ist da einer, der mich kennt, wenn ich die Krone abnehme?",
+      "tut": "Sie nimmt die Krone ab und sieht hinein, als stünde etwas darin."
+     },
+     {
+      "id": "thron",
+      "geste": "platz",
+      "text": "Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.",
+      "tut": "Sie rückt ein Stück zur Seite und klopft auf die Mauer. Da ist Platz für zwei."
+     }
+    ],
+    "psst": "Frau Sacht legt einen Finger an die Lippen. Sie hängt nicht. Sie macht das mit Absicht.",
+    "falsch": [
+     "„Der ist auch schön“, sagt Frau Sacht. „Aber dafür habe ich gerade die falschen …“ Sie sieht auf ihre Hände.",
+     "„Den sagt er auch“, flüstert sie zurück. „Nur nicht …“ Du ergänzt es: „Jetzt.“",
+     "Sie horcht, bewegt die Lippen und schüttelt den Kopf. Dann spielt sie es dir noch einmal vor. Sie hat mehr Geduld als der König."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_stille14",

@@ -293,24 +293,11 @@ Amar hat ihn um Mitternacht verloren, als er sich mit der Schulter gegen die Tü
 kamil: Drei. Gut. Dann fehlt nichts mehr.
 = Three. Good. Then nothing’s missing any more.
 
-@raetsel r_sachverhalt9 art=reihe
+@raetsel r_sachverhalt9 art=handgriff
 # Der ganze Sachverhalt
 = The full facts of the matter
-Mosers Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?
-= There is a box on Moser’s form that fits exactly half a sentence. Fatma pushes a big sheet of paper across to him. In what order do you dictate?
-+teile
-Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.
-= During the great laugh the thaler accidentally disappeared into a cardigan.
-Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurückbringt.
-= The warden promised not to ask who would bring it back by midnight.
-Merle fand in ihrem Heft einen halben Satz und bekam Angst.
-= Merle found half a sentence in her notebook and was afraid.
-Sie legte den Taler trotzdem zurück, zwei Minuten zu früh.
-= She put the thaler back all the same, two minutes early.
-Im Dunkeln packte der Burgwart sie zum Spaß, und sie wehrte sich.
-= In the dark the warden grabbed her for fun, and she defended herself.
-Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.
-= At seven this morning he read her the whole sentence.
+Sag Moser, was geschah, Stück für Stück. Er schreibt langsam.
+= Tell Moser what happened, bit by bit. He is a slow writer.
 ? Erst verschwindet etwas, dann stellt jemand eine Dose hin.
 = First something disappears, then somebody puts out a tin.
 ? Der halbe Satz kam um zwölf nach elf, der Taler kam zwei vor zwölf zurück.
@@ -319,6 +306,89 @@ Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.
 = Laugh, promise, half sentence, thaler back, hand in the dark, whole sentence.
 ! Moser liest es noch einmal durch. Dann setzt er einen Punkt. Man hört ihn bis zum Kamin.
 = Moser reads it through once more. Then he puts a full stop. You can hear it all the way to the fireplace.
+$ handgriff: "diktat"
+$ wer: "moser"
++kopf
+Sachverhalt
+= Facts of the matter
++anfang
+Such den nächsten Satz aus. Sprich ein Stück, warte auf den Stift.
+= Pick the next sentence. Say a piece, then wait for the pencil.
++schnell
+Langsam. Ich hab nur die eine Hand.
+= Slow down. I’ve only got the one hand.
++halb
+Da setz ich jetzt einen Punkt. Oder kommt noch was?
+= I’m putting a full stop there. Or is there more?
++offen
+Ich les noch einmal alles vor. Irgendwas hab ich mir da eingebildet.
+= I’ll read it all out again. I must have imagined something there.
++daneben
+Doch, doch. Das hast du so gesagt.
+= Oh yes. That’s what you said.
++daneben
+Das Wort kenn ich. Das schreib ich seit zweiunddreißig Jahren richtig.
+= I know that word. I’ve been spelling it right for thirty-two years.
++satz taler
+# Der Taler
+= The thaler
+Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.
+= During the great laugh the thaler accidentally disappeared into a cardigan.
+Ach so, der Taler. Ich hab mich schon gewundert.
+= Oh, the thaler. I did wonder.
+? Beim großen Gelächter verschwand der Falter aus Versehen in einer Strickjacke.
+= During the great laugh the tailor accidentally disappeared into a cardigan.
++satz versprechen
+# Das Versprechen
+= The promise
+Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurückbringt.
+= The warden promised not to ask who would bring it back by midnight.
+Zurückbringt. Gesungen hat er dann später.
+= Bring it back. The singing came later.
+! Wer soll was zurückbringen? Da fehlt mir der Anfang.
+= Who is supposed to bring what back? I’m missing the beginning.
+? Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurücksingt.
+= The warden promised not to ask who would sing it back by midnight.
++satz heft
+# Merles Heft
+= Merle’s notebook
+Merle fand in ihrem Heft einen halben Satz und bekam Angst.
+= Merle found half a sentence in her notebook and was afraid.
+Ein Satz. Kein Schatz. Schade eigentlich.
+= A sentence. Not a sandwich. Pity, really.
+! Langsam. Was hat ihr Heft damit zu tun? Da war doch vorher noch etwas.
+= Slow down. What’s her notebook got to do with it? There was something before that.
+? Merle fand in ihrem Heft einen halben Schatz und bekam Angst.
+= Merle found half a sandwich in her notebook and was afraid.
++satz zwei
+# Zwei Minuten
+= Two minutes
+Sie legte den Taler trotzdem zurück, zwei Minuten zu früh.
+= She put the thaler back all the same, two minutes early.
+Zwei Minuten zu früh. Das unterstreich ich.
+= Two minutes early. I’m underlining that.
+! Trotzdem? Trotz was denn?
+= All the same? In spite of what?
++satz dunkel
+# Im Dunkeln
+= In the dark
+Im Dunkeln packte der Burgwart sie zum Spaß, und sie wehrte sich.
+= In the dark the warden grabbed her for fun, and she defended herself.
+Also keine Ski. Gut. Das hätt ich in der Kreisstadt schlecht erklären können.
+= No herbs, then. Good. I’d have had trouble explaining that in the county town.
+! Im Dunkeln? Bei mir brennen die Kerzen noch.
+= In the dark? In my version the candles are still burning.
+? Im Dunkeln packte der Burgwart Ski zum Spaß, und sie wehrte sich.
+= In the dark the warden grabbed herbs for fun, and she defended herself.
++satz ganz
+# Der ganze Satz
+= The whole sentence
+Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.
+= At seven this morning he read her the whole sentence.
+Den ganzen. So lang war bei mir noch kein Sachverhalt.
+= The whole one. I’ve never had facts of the matter this long.
+! Heute früh? Ich bin noch bei gestern.
+= This morning? I’m still on yesterday.
 
 @raetsel r_saetze9 art=zuordnen
 # Sätze ohne Ende

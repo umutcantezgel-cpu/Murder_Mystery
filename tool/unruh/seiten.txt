@@ -1,0 +1,61 @@
+# Je Werk vier Zeilen: Überschrift im Handbuch, was Wilhelmine dazu schreibt, wie es am Schrank heißt, was man dort tut.
+== schnuere
+Klingelzüge | Bell Cords
+Zählt die Schnüre und lest die Regeln von oben. Die erste, die stimmt, gilt. Die erste Schnur hängt links. | Count the cords and read the rules from the top. The first rule that fits is the one that counts. The first cord hangs on the left.
+Die Klingelzüge | The Bell Cords
+Beschreib die Schnüre von links nach rechts. Dann zieh an der richtigen. | Describe the cords from left to right. Then pull the right one.
+== zeichen
+Die vier Tasten | The Four Keys
+In einer dieser Reihen kommen alle vier Zeichen vor. Gedrückt wird von oben nach unten. Mein Bruder nennt das Kunst. | One of these columns contains all four signs. Press them from top to bottom. My brother calls it art.
+Die vier Tasten | The Four Keys
+Beschreib die Bilder. Dann drück sie in der richtigen Reihenfolge. | Describe the pictures. Then press them in the right order.
+== papagei
+Der Papagei | The Parrot
+Er sagt ein Wort. Die Liste verrät, welches Schild ihr euch dann vorlesen lasst. Zu dem Schild gehört eine Reihe, und das erste Wort daraus, das im Käfig hängt, wird gedrückt. | He says a word. The list tells you which label to have read out. That label has a row of words, and the first of them that hangs in the cage is the one to press.
+Der Papagei | The Parrot
+Sag, was der Papagei sagt. Drüben wissen sie, welches Schild du vorlesen musst und welches du drückst. | Say what the parrot says. The others know which label to read out and which one to press.
+== glocke
+Der große Knopf | The Big Button
+Lest von oben, die erste Regel, die stimmt, gilt. Wer hält, sieht im Fenster ein Bild. Losgelassen wird, sobald die passende Ziffer irgendwo auf der Uhr steht. | Read from the top, the first rule that fits is the one that counts. Whoever holds the button sees a picture in the window. Let go as soon as the matching digit is anywhere on the clock.
+Der große Knopf | The Big Button
+Sag die Farbe und das Wort. Drüben steht, ob du kurz drückst oder hältst. | Say the colour and the word. The others know whether to press briefly or hold.
+== maus
+Die Maus | The Mouse
+Fragt zuerst nach den beiden Reißnägeln, dann wisst ihr, welcher Plan stimmt. Am Schrank sieht man keine Wände. Die Maus auch nicht. | Ask about the two drawing pins first, then you know which plan is right. You cannot see any walls at the cabinet. Nor can the mouse.
+Die Maus | The Mouse
+Sag, wo die Reißnägel stecken. Dann bring die Maus zum Käse, ohne gegen eine Wand zu laufen. | Say where the drawing pins are. Then get the mouse to the cheese without running into a wall.
+== ahnen
+Die Verwandtschaft | The Relatives
+Vier von ihnen hängen im Schrank. Wer hier weiter oben steht, wird zuerst gegrüßt. Sie nehmen das sehr genau. | Four of them hang in the cabinet. Whoever is higher up on this list is greeted first. They are very particular about it.
+Die Ahnengalerie | The Portrait Gallery
+Beschreib die vier Leute. Dann grüß sie in der richtigen Reihenfolge. | Describe the four people. Then greet them in the right order.
+== kommode
+Die Kommode | The Chest of Drawers
+Lasst euch die große Zahl sagen und merkt euch jede Schublade, die aufgeht: ihren Platz und ihre Nummer. Ich frage später danach. | Ask for the big number, and remember every drawer that opens: its place and its label. I will ask about it later.
+Die Kommode | The Chest of Drawers
+Sag die große Zahl und die Nummern von links nach rechts. Merk dir, welche Schublade aufging. | Say the big number and the labels from left to right. Remember which drawer opened.
+== rohrpost
+Das Schlüsselbrett | The Key Board
+Lasst euch das Schlüsselloch beschreiben und schickt den passenden Schlüssel durch die Rohrpost. Er ist schneller drüben als jeder Gruß. | Have the keyhole described to you and send the matching key through the tube. It gets there faster than any greeting.
+Das Schloss | The Lock
+Beschreib das Schlüsselloch von oben nach unten. Der Schlüssel kommt mit der Rohrpost. | Describe the keyhole from top to bottom. The key comes through the pneumatic tube.
+== mosaik
+Die Kacheln | The Tiles
+Auf dem Rahmen steht ein Name. Sucht das Muster dazu und beschreibt es, Kachel für Kachel. Mit den Händen zu reden hilft nicht. | There is a name on the frame. Find the pattern and describe it, tile by tile. Talking with your hands does not help.
+Die Kacheln | The Tiles
+Lies den Namen vor. Dann dreh die Kacheln, bis das Bild stimmt, und schließ den Rahmen. | Read out the name. Then turn the tiles until the picture is right, and close the frame.
+== hebel
+Der zweite Hebel | The Second Lever
+Drei Lampen sagen, welcher Hebel drüben der richtige ist. Dann zählt laut bis drei und zieht zugleich. Bei uns hat das nie geklappt. | Three lamps tell you which lever is the right one over there. Then count to three out loud and pull together. We never managed it.
+Die drei Hebel | The Three Levers
+Sag, welche Lampen leuchten. Dann zählt laut bis drei und zieht zugleich. | Say which lamps are lit. Then count to three out loud and pull together.
+== spieluhr
+Die Spieluhr | The Music Box
+Lasst euch das Lied beschreiben: hoch, tief, wieder hoch. Zu jedem Lied gehört ein Tier. Je zwei Lieder klingen fast gleich. | Have the tune described to you: high, low, high again. Each tune belongs to an animal. The tunes come in pairs that sound almost the same.
+Die Spieluhr | The Music Box
+Dreh die Kurbel und beschreib das Lied. Dann drück das richtige Tier. | Turn the crank and describe the tune. Then press the right animal.
+== wetterhaus
+Das Wetterhäuschen | The Weather House
+Mond und Figur ergeben eine Stunde. An manchen Tagen geht die Uhr falsch, das kommt dazu oder geht ab. Nach der Zwölf kommt wieder die Eins. | Moon and figure give you an hour. On some days the clock is wrong, so add or subtract. After twelve comes one again.
+Das Wetterhäuschen | The Weather House
+Sag, was du siehst: Mond, Figur und Wochentag. Dann stell den Zeiger. | Say what you see: moon, figure and day of the week. Then set the hand.

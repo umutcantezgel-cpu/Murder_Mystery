@@ -172,6 +172,13 @@
    "papagei_wiebke": ["jane", 2.5, "papagei"], "papagei_adomako": ["vera", 4, "papagei"], "papagei_ohlsen": ["eve", 3.5, "papagei"], "papagei_arne": ["michael", 5, "papagei"], "papagei_hein": ["charles", 7, "papagei"],
    "enzo@stuhl_a16": ["george", -1.5, "alt", "leise"], "enzo@wahl16": ["george", -1.5, "alt", "leise"], "arne@knoten16": ["michael", -1.5, "leise"], "tjark@niedrig16": ["paul", 3.5, "leise"]
   },
+  "gericht": {"bank_m": ["michael", 2], "bank_w": ["fantine", 0.5]},
+  "gericht_abendfrieden": {"richter": ["charles", -3], "anklage": ["george", -2]},
+  "gericht_blue_palm": {"bank_m": ["michael", 2], "bank_w": ["anna", 1], "richter": ["vera", -1], "anklage": ["george", -2]},
+  "gericht_nachtexpress": {"richterin": ["mary", -1], "anklage": ["michael", -3]},
+  "gericht_ravensmoor": {"richter": ["george", -3], "anklage": ["michael", -3]},
+  "gericht_sendeschluss": {"richter": ["charles", -3], "anklage": ["george", -2]},
+  "gericht_siegel": {"richter": ["michael", -2.5], "anklage": ["george", -2], "sabri": ["azelma", 0]},
   "geschichte_24": {
    "kessler": ["michael", -1, "alt"], "kessler@aufbruch24": ["michael", -1, "alt", "nah"], "kessler@kessler#2": ["michael", -1, "alt", "leise"], "kessler@kessler#7": ["michael", -1, "alt", "nah"], "kessler@einwurf24": ["michael", -1, "alt", "leise"],
    "kessler_leise": ["michael", -1, "alt", "leise"], "jette": ["eve", 2.5], "jette@jette#2": ["eve", 2.5, "leise"], "jette_ruft": ["eve", 2.5, "ruft"], "nuri": ["jane", 3], "carla": ["eponine", 3], "bo": ["anna", 4], "oskar": ["azelma", 4],

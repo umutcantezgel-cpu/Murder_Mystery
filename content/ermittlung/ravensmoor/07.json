@@ -1797,11 +1797,9 @@
   },
   {
    "id": "r_tagesplan",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der wahre Mittwoch",
-   "text": [
-    "Was tat Pell wirklich, und wann? Bring die Zeilen in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Den Tee brachte er um zehn. Geklopft hat er um zwanzig vor zwölf.",
     "Erst die Löffel, dann die Halle, dann der Donner. Danach die Lampen, das Silber, das Kissen."
@@ -1809,16 +1807,83 @@
    "geloest": [
     "Acht Zeilen. Bei der vierten ist deine Schrift schlechter als bei den anderen."
    ],
-   "teile": [
-    "Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.",
-    "Zwölf Löffel bereitlegen. Nicht polieren.",
-    "Mit dem Schlüsselring durch die Halle. Leise.",
-    "Zum Donner bei Seiner Lordschaft.",
-    "Alle Lampen anzünden. Eine nicht.",
-    "Silber zu Silber legen.",
-    "Ihn vor das Feuer betten. Das Kissen aufschütteln.",
-    "Anklopfen. Zweimal."
-   ]
+   "szene": {
+    "titel": "Der wahre Mittwoch",
+    "auftrag": "Geh Pells Abend nach, so wie er wirklich war.",
+    "handgriff": "dienst",
+    "kopf": "Mittwoch",
+    "anfang": "Nimm die Zeile, die zur Uhr passt. Dann tu, was seine Hände getan haben.",
+    "klirrt": "Das hat man oben gehört. Halt den Ring fest und geh langsamer.",
+    "zeilen": [
+     {
+      "id": "tee",
+      "was": "tee",
+      "um": "10.00",
+      "text": "Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.",
+      "gut": "Um zehn war noch alles an seinem Platz.",
+      "nie": "Keine Milch. Seit dreißig Jahren nicht."
+     },
+     {
+      "id": "loeffel",
+      "was": "loeffel",
+      "um": "10.30",
+      "text": "Zwölf Löffel bereitlegen. Nicht polieren.",
+      "gut": "Zwölf Löffel. Es sollte aussehen, als käme er gleich wieder.",
+      "frueh": "Erst der Tee. Den brachte er pünktlich.",
+      "nie": "Die Dose blieb zu. Nicht ein Löffel war poliert."
+     },
+     {
+      "id": "schluessel",
+      "was": "schluessel",
+      "um": "11.05",
+      "text": "Mit dem Schlüsselring durch die Halle. Leise.",
+      "gut": "Ein ganzer Ring voll Schlüssel, und fast kein Laut. Unter der Tür war noch Licht.",
+      "frueh": "Lady Constance hörte den Ring kurz nach elf. So spät ist es noch nicht."
+     },
+     {
+      "id": "donner",
+      "was": "donner",
+      "um": "11.10",
+      "text": "Zum Donner bei Seiner Lordschaft.",
+      "gut": "Hier hört deine Schrift auf, gerade zu sein.",
+      "frueh": "Noch ist der Himmel still."
+     },
+     {
+      "id": "lampen",
+      "was": "lampen",
+      "um": "11.20",
+      "text": "Alle Lampen anzünden. Eine nicht.",
+      "gut": "Vier Lampen. Bei der fünften ging er vorbei, ohne hinzusehen.",
+      "frueh": "Noch brennen sie alle.",
+      "nie": "Diese nicht. Hinter der Tür sollte es dunkel bleiben."
+     },
+     {
+      "id": "silber",
+      "was": "silber",
+      "um": "11.25",
+      "text": "Silber zu Silber legen.",
+      "gut": "Dreizehn Messer, wo zwölf hingehören. Man muss zählen, um es zu sehen.",
+      "frueh": "Silas sah das kleine Licht erst, als in der Halle wieder Lampen brannten."
+     },
+     {
+      "id": "kissen",
+      "was": "kissen",
+      "um": "11.35",
+      "text": "Ihn vor das Feuer betten. Das Kissen aufschütteln.",
+      "gut": "Du siehst ins Feuer und nicht daneben. Er hat es wohl genauso gemacht.",
+      "frueh": "Zurückgegangen ist er erst, als das Silber lag."
+     },
+     {
+      "id": "klopfen",
+      "was": "klopfen",
+      "um": "11.40",
+      "text": "Anklopfen. Zweimal.",
+      "gut": "Zweimal. Gewartet hat er trotzdem.",
+      "frueh": "Geklopft hat er ganz zum Schluss."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

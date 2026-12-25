@@ -34,12 +34,23 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/party/skript.dart';
+import 'package:mordakte/peilwagen/fahrt.dart' show Fahrt;
+import 'package:mordakte/peilwagen/karte.dart' show Karte;
+import 'package:mordakte/peilwagen/lose.dart' show Loesung;
+import 'package:mordakte/peilwagen/nacht.dart' show Peilbuch;
+import 'package:mordakte/peilwagen/nacht_seite.dart' show NachtSeite;
 import 'package:mordakte/puppenhaus/haeuser.dart';
 import 'package:mordakte/puppenhaus/nacht.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
 import 'package:mordakte/tagesfall/tagesfall.dart';
+import 'package:mordakte/unruh/hausspiel.dart';
+import 'package:mordakte/unruh/tisch.dart';
+import 'package:mordakte/unruh/uhr.dart';
+import 'package:mordakte/unruh/vorrat.dart';
+import 'package:mordakte/unruh/werk.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/altstadt/hilfe.dart';
@@ -220,7 +231,6 @@ void main() {
       (seite.context as Element).markNeedsBuild();
       await w.warte(12);
     });
-    // Jemand preist ein Gesicht an wie ein Haus, die anderen bauen es nach.
     // Der Vorhang ist noch zu, Philomena sagt die zweite Nummer an.
     motiv('bunterabend', (w) async {
       final vorrat = vorratVonPlatte(sprache);
@@ -246,7 +256,7 @@ void main() {
       for (var i = 0; i < 200 && seite.tisch.sitze.length < 4; i++) {
         await w.warte(1);
       }
-      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung]);
+      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, sprache, -1]);
       for (var i = 0; i < 200 && seite.tisch.nr < 1; i++) {
         await w.warte(1);
         for (final g in gaeste) {
@@ -257,6 +267,25 @@ void main() {
       // Bis nichts mehr unterwegs ist.
       await w.warte(16);
     });
+    // Mitten am Schrank: Der Papagei sagt etwas, das sich leicht verhören lässt. Das Handbuch hat Mira.
+    motiv('unruh', (w) async {
+      final vorrat = (await w.t.runAsync(() => Unruhvorrat.laden(sprache)))!, uhr = Schrankuhr();
+      final h = Haustisch()..wende((von: 'ich', was: ['sitz', ['ich', 'Ben'], ['b', 'Mira']]));
+      h.wende((von: 'ich', was: ['plan', h.schritt, 'h24', 11, sprache, Haustisch.fassung, 'ich']));
+      for (final id in const ['ich', 'b']) {
+        h.wende((von: id, was: ['bereit', h.schritt]));
+      }
+      final papagei = h.schrank!.faecher.indexWhere((f) => f.werk == Werk.papagei);
+      while (h.schrank!.naechster(200)!.$1 < papagei) {
+        final (fach, seite, was) = h.schrank!.naechster(200)!;
+        final von = seite == Seite.schrank ? 'ich' : 'b';
+        h.wende((von: von, was: ['tu', h.schritt, h.taten(von), fach, seite.index, 200, was]));
+      }
+      uhr.rest.value = 222;
+      await w.zeige(AkteThema(akte: 'unruh', child: Hausspiel(tisch: h, vorrat: vorrat, uhr: uhr, ich: 'ich', namen: const {'ich': 'Ben', 'b': 'Mira'}, onZu: () {}, onTu: (_, _, _) {})));
+      await w.warte(16);
+    });
+    // Jemand preist ein Gesicht an wie ein Haus, die anderen bauen es nach.
     motiv('augenzeuge', (w) async {
       final vorrat = (await w.t.runAsync(() => Zeugenvorrat.laden(sprache)))!, haus = vorrat.vorgaben.indexWhere((v) => v.contains(RegExp('Haus|house')));
       w.meta.augenzeuge.merkeGehabt([for (var i = 0; i < vorrat.vorgaben.length; i++) if (i != haus) i]);
@@ -293,6 +322,46 @@ void main() {
         if (r.bereit && r.akt == Akt.vor) r.aufSendung();
         hand.schritt();
       }
+    });
+    // Das Rätselkabinett nach vielen Abenden: Manche Knäufe glänzen schon.
+    motiv('kabinett', (w) async {
+      Nachtkalender.uhr = () => DateTime(2027, 1, 14, 8);
+      addTearDown(() => Nachtkalender.uhr = DateTime.now);
+      await w.seite(Routes.kabinett, vorher: (meta) async {
+        final alle = (jsonDecode(File('content/ermittlung/raetsel.json').readAsStringSync()) as Map).cast<String, List<dynamic>>();
+        final stand = meta.kabinett;
+        var i = 0;
+        for (final MapEntry(key: kapitel, value: liste) in alle.entries) {
+          meta.schliesseErmittlung(kapitel, sterne: 3, minuten: 60);
+          for (final r in liste) {
+            if (i++ % 5 < 3) stand.merkeStempel('$kapitel.${(r as List).first}', 1 + i % 3);
+          }
+        }
+      });
+      await w.laufe(const Duration(milliseconds: 1500));
+    });
+    // Die erste Nacht im Peilwagen: Ein Strich ist gezogen, an der nächsten Ecke fehlt noch der zweite.
+    motiv('peilwagen', (w) async {
+      final buch = (await w.t.runAsync(Peilbuch.laden))!, n = buch.naechte.first;
+      await w.zeige(AkteThema(akte: 'peilwagen', child: NachtSeite(buch: buch, nacht: n, stimme: Kapitelstimme.stumm('peilwagen'), kennung: 'bild', onWeiter: () {}, onZu: () {})));
+      Future<void> druecke(String k) async {
+        await w.t.tap(find.byKey(ValueKey(k)), warnIfMissed: false);
+        await w.laufe(const Duration(milliseconds: 300));
+      }
+
+      await druecke('peil-skip');
+      Fahrt f() => w.t.widget<Karte>(find.byType(Karte)).fahrt;
+      final (a, b) = Loesung.alle(buch.stadt, n, n.gesucht.first).first.ecken;
+      f()
+        ..fahre(a)
+        ..stelle(f().richtungVon(n.gesucht.first));
+      await w.laufe(const Duration(milliseconds: 1500));
+      await druecke('peil-strich');
+      await w.laufe(const Duration(seconds: 3));
+      f()
+        ..fahre(b)
+        ..stelle(f().richtungVon(n.gesucht.first) + 14);
+      await w.laufe(const Duration(seconds: 6));
     });
     // Die Zeitung von morgens, noch ungelesen.
     Future<void> zeitung(Werkbank w) async {

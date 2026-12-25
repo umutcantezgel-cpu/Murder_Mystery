@@ -382,6 +382,7 @@ class Klang {
   /// gleich: für Rätsel, in denen man Geräusche vergleicht. Was vorher so klang,
   /// hört auf.
   void einmal(String datei, {double laut = 1, double tonhoehe = 1, double lage = 0}) {
+    assert(!datei.contains('.'), '$datei: ohne Endung, sonst ist die Datei nicht zu finden.');
     einmalStopp();
     if (!_bereit || !an.value) return;
     final nr = _einmalNr, uhr = Stopwatch()..start();
@@ -763,7 +764,9 @@ class Klang {
     unawaited(() async {
       final basis = await _hole('musik_$name');
       final zweite = zwei ? await _hole('musik_${name}_spannung') : null;
-      if (basis == null || _musikName != name || !an.value || _lauf != null) return;
+      if (_musikName != name || !an.value || _lauf != null) return;
+      // Ein Handy ohne Netz hat die Musik der Spielteile vielleicht noch nicht.
+      if (basis == null) return name.startsWith('spiel_') ? musikSpielen('detektei', pegel: _musikPegel, blende: blende) : null;
       _versuche((s) {
         final b = s.play(basis, volume: 0, looping: true, paused: true);
         final z = zweite == null ? null : s.play(zweite, volume: 0, looping: true, paused: true);

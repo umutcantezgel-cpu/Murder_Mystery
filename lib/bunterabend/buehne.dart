@@ -2,11 +2,13 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../klang/klang.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
 import '../ui/widgets/portrait.dart';
+import 'ansagerin.dart';
 import 'vorrat.dart';
 
 const _gold = Color(0xFFE3B346), _goldTief = Color(0xFF9C6F1E), _dunkel = Color(0xFF330B25);
@@ -71,34 +73,45 @@ void _schabracke(Canvas c, double breite, double hoehe) {
 
 /// Die kleine Bühne über jeder Ansage: Der Vorhang ist zu, davor steht Philomena Samt im Licht.
 class Buehne extends StatelessWidget {
-  const Buehne({super.key, required this.hoehe, this.leer = false});
+  const Buehne({super.key, required this.hoehe, this.leer = false, this.ansagerin, this.look = philomena});
   final double hoehe;
+
+  /// Wer im Licht steht.
+  final LookDef look;
 
   /// Nur Vorhang und Rampe, für Bilder ohne die Ansagerin.
   final bool leer;
 
+  /// Solange sie redet, bewegt sich der Mund.
+  final Ansagerin? ansagerin;
+
+  Widget _bild(bool redet) {
+    final stoff = SizedBox.expand(child: CustomPaint(painter: const _Buehnenmaler())), rampe = SizedBox.expand(child: CustomPaint(painter: Rampenmaler(mikrofon: !leer)));
+    final wer = leer
+        ? null
+        : Positioned(
+            left: 0,
+            right: 0,
+            bottom: hoehe * 0.085,
+            child: Center(child: redet ? LebendesPortrait(look: look, size: hoehe * 0.72, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: look, size: hoehe * 0.72, background: false, stimmung: PortraitStimmung.freundlich)),
+          );
+    final alles = SizedBox(
+      height: hoehe,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(MMass.r6),
+        child: Stack(children: [Positioned.fill(child: redet ? AlsBild(child: stoff) : stoff), ?wer, Positioned.fill(child: redet ? AlsBild(child: rampe) : rampe)]),
+      ),
+    );
+    // Still ist die ganze Bühne ein Bild; redet sie, sind es nur Stoff und Rampe.
+    return redet ? alles : AlsBild(child: alles);
+  }
+
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: AlsBild(
-      child: SizedBox(
-        height: hoehe,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(MMass.r6),
-          child: Stack(
-            children: [
-              const Positioned.fill(child: CustomPaint(painter: _Buehnenmaler())),
-              if (!leer) Positioned(
-                left: 0,
-                right: 0,
-                bottom: hoehe * 0.085,
-                child: Center(child: Portrait(look: philomena, size: hoehe * 0.72, background: false)),
-              ),
-              Positioned.fill(child: CustomPaint(painter: Rampenmaler(mikrofon: !leer))),
-            ],
-          ),
-        ),
-      ),
-    ),
+    child: switch (ansagerin) {
+      final a? => ListenableBuilder(listenable: a, builder: (_, _) => _bild(a.redet)),
+      null => _bild(false),
+    },
   );
 }
 
