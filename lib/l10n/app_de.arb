@@ -795,6 +795,10 @@
   "ziel_untersuchen": "Untersuchen",
   "ziel_spur": "Spur untersuchen",
   "ziel_aufheben": "Aufheben",
+  "ziel_zum_ziel": "Zum Ziel",
+  "@ziel_zum_ziel": {
+    "description": "Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten"
+  },
   "ziel_wiederbeleben": "Wiederbeleben",
   "topic_alibi": "Wo waren Sie zur Tatzeit?",
   "topic_victim": "Was wissen Sie über das Opfer?",

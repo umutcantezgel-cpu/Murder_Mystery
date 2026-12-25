@@ -261,6 +261,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Aktuelles Ziel für den Aktionsknopf.
   final ValueNotifier<ActionTarget?> target = ValueNotifier(null);
 
+  /// Kennung des goldenen Zeichens, zu dem [triggerAction] führt, solange in Reichweite nichts zu tun ist.
+  final ValueNotifier<String?> zumZiel = ValueNotifier(null);
+
   /// Fortschritt der eigenen Kanal-Aktion (0..1), für den Aktionsknopf.
   final ValueNotifier<double> channelProgress = ValueNotifier(0);
 
@@ -430,7 +433,11 @@ class MordakteGame extends Game with KeyboardEvents {
   void triggerAction() {
     if (_fuehrung?.eingabeGesperrt == true) return;
     final t = target.value;
-    if (t == null || _freiSeit >= 0 && _time - _freiSeit < 0.45) return;
+    if (_freiSeit >= 0 && _time - _freiSeit < 0.45) return;
+    if (t == null) {
+      if (zumZiel.value != null) geheZumZiel();
+      return;
+    }
     // Unterwegs zu einem angetippten Ort gilt die Taste diesem Ort und nicht der Tür, an der der Weg
     // vorbeiführt: Sonst fällt sie dem Detektiv vor der Nase zu.
     if (t.kind == 'ding' && _tippAktion != null) return;
@@ -471,9 +478,52 @@ class MordakteGame extends Game with KeyboardEvents {
       _planeHinterher(grid, v);
       return true;
     }
+    return _geheHin(grid, ziel, ziel?.$2 ?? screenToWorld(local));
+  }
+
+  /// Schickt die Figur zum nächsten goldenen Zeichen, wie ein Klick darauf. `false`, wenn es keines gibt.
+  bool geheZumZiel() {
+    final scene = _scene, grid = _grid;
+    if (scene == null || grid == null || !_hasPos || _fuehrung?.eingabeGesperrt == true) return false;
+    final ziel = _naechstesGold(scene);
+    if (ziel == null) return false;
+    _freistellen(grid);
+    _hinterher = false;
+    return _geheHin(grid, ziel, ziel.$2);
+  }
+
+  /// Das nächste goldene Zeichen. Nennt das Ziel keines beim Namen, bleibt das Suchen dem Spieler.
+  (String, Offset)? _naechstesGold(StaticScene scene) {
+    final gold = [for (final w in _wahlOrte(scene)) if (w.wichtig) (w.id, w.ort)];
+    if (gold.isEmpty || !(_wahlSzene?.wahlZiele?.genannt ?? gold.length == 1)) return null;
+    double weit((String, Offset) z) => dist(_px, _py, z.$2.dx, z.$2.dy);
+    return gold.reduce((a, b) => weit(b) < weit(a) ? b : a);
+  }
+
+  Offset _leerOrt = Offset.zero;
+  double _leerSeit = 0, _leerSuche = 0;
+
+  /// Steht die Figur eine Weile da, und es gibt nichts zu tun, bietet die Aktionsleiste den Weg zum Ziel an. Wer schleicht
+  /// oder jemandem folgt, sucht sich seinen Weg selbst.
+  void _sucheZumZiel() {
+    final scene = _scene, grid = _grid, ort = Offset(_px, _py);
+    if (target.value != null || _tippWeg != null || (ort - _leerOrt).distance > 0.05 || scene == null || grid == null || !_hasPos || !_actionPhase || _ext?.kamera != null || _schleichen != null || _verfolgung != null || _fuehrung?.eingabeGesperrt == true) {
+      _leerOrt = ort;
+      _leerSeit = _time;
+      zumZiel.value = null;
+      return;
+    }
+    if (_time - _leerSeit < 0.6 || _time < _leerSuche) return;
+    _leerSuche = _time + 0.5;
+    final ziel = _naechstesGold(scene);
+    if (ziel?.$1 == zumZiel.value) return;
+    zumZiel.value = ziel == null || _wegZu(grid, ziel.$2, nah: true) == null ? null : ziel.$1;
+  }
+
+  /// Geht nach [w] und tut dort, was [ziel] vorschlägt.
+  bool _geheHin(TileGrid grid, (String, Offset)? ziel, Offset w) {
     // Eigene Zeichen der Szene: Sie führt den Detektiv selbst hin.
     if (_wegzeichen case final z? when ziel != null && z.wegzeichen.any((x) => x.id == ziel.$1 && !x.laufen)) return z.wegzeichenGewaehlt(ziel.$1);
-    final w = ziel?.$2 ?? screenToWorld(local);
     final weg = _wegZu(grid, w, nah: ziel != null);
     if (weg == null) return false;
     _tippWeg = weg;
@@ -1093,6 +1143,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _lighting?.dispose();
     _text.dispose();
     target.dispose();
+    zumZiel.dispose();
     bereit.dispose();
     gelaufen.dispose();
     gehandelt.dispose();
@@ -1179,7 +1230,10 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateTracks(dt);
     _updateCamera(dt);
     _updateNebel(frameDt);
-    if (frameDt > 0) _updateTarget();
+    if (frameDt > 0) {
+      _updateTarget();
+      _sucheZumZiel();
+    }
     _updateEffects(dt);
     _updateWahl(frameDt);
     _updateHaltungen(frameDt);

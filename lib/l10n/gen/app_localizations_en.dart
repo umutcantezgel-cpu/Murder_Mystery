@@ -1251,6 +1251,9 @@ class LEn extends L {
   String get ziel_aufheben => 'Pick up';
 
   @override
+  String get ziel_zum_ziel => 'Go there';
+
+  @override
   String get ziel_wiederbeleben => 'Revive';
 
   @override

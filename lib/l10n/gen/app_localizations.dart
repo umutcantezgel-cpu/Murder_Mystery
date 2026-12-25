@@ -2203,6 +2203,12 @@ abstract class L {
   /// **'Aufheben'**
   String get ziel_aufheben;
 
+  /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ziel'**
+  String get ziel_zum_ziel;
+
   /// No description provided for @ziel_wiederbeleben.
   ///
   /// In de, this message translates to:

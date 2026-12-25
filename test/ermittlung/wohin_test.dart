@@ -40,6 +40,45 @@ void main() {
     s.dispose();
   });
 
+  testWidgets('Ist nichts in Reichweite, führt dieselbe Taste zum goldenen Ziel und tut dort, was zu tun ist', (t) async {
+    final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann'}, mitgebracht: g.mitgebracht);
+    final erreicht = <String?>[];
+    final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) => erreicht.add(stelle?.id));
+    final game = MordakteGame(session: karte);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    Future<void> warte(int bilder) async {
+      for (var i = 0; i < bilder; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    await warte(120);
+    // Irgendwo im Haus, wo gerade nichts zu tun ist.
+    final feld = karte.scenario!.map;
+    suche:
+    for (var y = 0; y < feld.height; y++) {
+      for (var x = 0; x < feld.width; x++) {
+        if (feld.roomAt(x, y) == null) continue;
+        karte.stelleDetektiv(x + 0.5, y + 0.5);
+        await warte(80);
+        if (game.zumZiel.value != null) break suche;
+      }
+    }
+    expect(game.target.value, isNull);
+    expect(game.zumZiel.value, 'dein_schreibtisch');
+    game.triggerAction();
+    await warte(2);
+    expect(game.zumZiel.value, isNull, reason: 'Unterwegs steht das Angebot nicht mehr da');
+    for (var i = 0; i < 60 && erreicht.isEmpty; i++) {
+      await warte(30);
+    }
+    expect(erreicht, ['dein_schreibtisch']);
+    await t.pumpWidget(const SizedBox());
+    await karte.dispose();
+    s.dispose();
+  });
+
   testWidgets('Lampen, die das Ziel braucht, tragen ein Zeichen, und wer es antippt, geht hin und löscht sie', (t) async {
     for (final (kapitel, anzahl) in [('ravensmoor_06', 4), ('sendeschluss_09', 1)]) {
       final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {})))!;

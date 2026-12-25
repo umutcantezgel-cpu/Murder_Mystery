@@ -37,9 +37,10 @@ class _ActionButtonState extends State<ActionButton> {
   @override
   Widget build(BuildContext context) {
     final game = widget.game;
-    return ValueListenableBuilder<ActionTarget?>(
-      valueListenable: game.target,
-      builder: (context, target, _) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([game.target, game.zumZiel]),
+      builder: (context, _) {
+        final target = _angebot(game);
         final enabled = target != null;
         final accent = game.palette.accent;
         return Listener(
@@ -110,9 +111,10 @@ class Aktionsleiste extends StatelessWidget {
   final MordakteGame game;
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<ActionTarget?>(
-    valueListenable: game.target,
-    builder: (context, ziel, _) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([game.target, game.zumZiel]),
+    builder: (context, _) {
+      final ziel = _angebot(game);
       if (ziel == null) return const SizedBox.shrink();
       final f = MFarben.von(context), s = MSchrift.von(context);
       return ExcludeFocus(
@@ -223,6 +225,9 @@ class _ButtonPainter extends CustomPainter {
 }
 
 /// Ein Schrank ist ein Möbel wie jedes andere, bis man sich darin verstecken kann.
+/// Was die Taste gerade täte: das Ziel in Reichweite, sonst der Weg zum goldenen Zeichen.
+ActionTarget? _angebot(MordakteGame game) => game.target.value ?? (game.zumZiel.value == null ? null : ActionTarget(id: '', label: oberflaeche.ziel_zum_ziel, kind: 'weg', x: 0, y: 0));
+
 String _artVon(ActionTarget z) => z.label == oberflaeche.ziel_verstecken ? 'hide' : z.kind;
 
 /// Das Bildchen einer Handlung, auf dem runden Knopf wie in der Leiste am PC.
@@ -271,6 +276,17 @@ void _zeichne(Canvas canvas, Offset ic, String kind, Color farbe) {
       canvas.drawPath(heart, Paint()..color = const Color(0xFFD8384A));
       canvas.drawLine(ic.translate(-4, -1), ic.translate(4, -1), ink..strokeWidth = 2);
       canvas.drawLine(ic.translate(0, -5), ic.translate(0, 3), ink);
+    case 'weg':
+      // Zwei Winkel wie auf einem Wegweiser.
+      for (final x in const [-6.0, 3.0]) {
+        canvas.drawPath(
+          Path()
+            ..moveTo(ic.dx + x, ic.dy - 8)
+            ..lineTo(ic.dx + x + 7, ic.dy)
+            ..lineTo(ic.dx + x, ic.dy + 8),
+          ink,
+        );
+      }
     case 'cancel':
       canvas.drawLine(ic.translate(-7, -7), ic.translate(7, 7), ink);
       canvas.drawLine(ic.translate(7, -7), ic.translate(-7, 7), ink);
