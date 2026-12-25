@@ -954,6 +954,18 @@
    "was": "filmkamera",
    "farbe": "4A5A7E"
   },
+  "comic": {
+   "name": [
+    "Comicseite",
+    "Comic strip"
+   ],
+   "text": [
+    "Kleb die Bilder ein und spiel jedes einmal nach.",
+    "Glue in the pictures and act out each one."
+   ],
+   "was": "schere",
+   "farbe": "D66A30"
+  },
   "knuell": {
    "name": [
     "Zerknülltes",

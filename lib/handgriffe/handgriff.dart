@@ -197,6 +197,9 @@ enum HandgriffArt {
   /// Im Dunkeln mit einem Blitz festhalten, wer durch eine Tür geht (`BlitzSpiel`).
   blitz,
 
+  /// Eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild selbst nachspielen (`ComicSpiel`).
+  comic,
+
   /// Zerknüllte Briefanfänge aufziehen, glatt streichen und den Satz darin finden, der stimmt (`KnuellSpiel`).
   knuell,
 

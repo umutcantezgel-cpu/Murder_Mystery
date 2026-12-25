@@ -734,6 +734,23 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const comicSzene = <String, Object?>{
+  'handgriff': 'comic',
+  'id': 'comic',
+  'titel': 'Der Weg des Blattes',
+  'auftrag': 'Kleb ein, was als Nächstes kam.',
+  'ort': 'schnee',
+  'quietscht': 'Quietsch.',
+  'bilder': [
+    {'id': 'brief', 'was': 'brief', 'text': 'Es kommt Post', 'gut': 'Schwarze Tinte.'},
+    {'id': 'tuch', 'was': 'taschentuch', 'text': 'Jemand putzt', 'gut': 'Sauber.', 'frueh': 'Erst die Post.'},
+    {'id': 'zehen', 'was': 'zehen', 'text': 'Jemand schleicht', 'gut': 'Leise.', 'frueh': 'Erst der Staub.'},
+    {'id': 'tuer', 'was': 'tuer', 'text': 'Eine Tür geht zu', 'gut': 'Noch leiser.', 'frueh': 'Die Tür steht noch offen.'},
+    {'id': 'wiegen', 'was': 'wiegen', 'text': 'Jemand wiegt etwas', 'gut': 'Zu leicht.'},
+    {'id': 'karl', 'was': 'seilbahn', 'text': 'Jemand hält eine Tür auf', 'gut': 'Danke.', 'frueh': 'Erst die andere Tür.'},
+  ],
+};
+
 const knuellSzene = <String, Object?>{
   'handgriff': 'knuell',
   'id': 'knuell',

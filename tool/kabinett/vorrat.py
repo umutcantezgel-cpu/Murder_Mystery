@@ -89,6 +89,7 @@ FAECHER = {
     'pantomime': (['Pantomime', 'Charades'], ['Jemand zeigt etwas und sagt kein Wort.', 'Somebody shows you something and won’t say a word.'], 'handschuh', 'E9E4D8'),
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
+    'comic': (['Comicseite', 'Comic strip'], ['Kleb die Bilder ein und spiel jedes einmal nach.', 'Glue in the pictures and act out each one.'], 'schere', 'D66A30'),
     'knuell': (['Zerknülltes', 'Crumpled paper'], ['Was jemand weggeworfen hat, war manchmal der bessere Satz.', 'What somebody threw away was sometimes the better sentence.'], 'brief', 'E8D9B0'),
     'kette': (['Menschenkette', 'Human chain'], ['Jeder will woanders stehen, und alle haben recht.', 'Everybody wants to stand somewhere else, and they are all right.'], 'schachfigur', '7E5A3A'),
     'kasse': (['Kassensturz', 'Counting the till'], ['Auf den Cent genau, sonst gibt es heute keinen Feierabend.', 'Correct to the cent, or nobody goes home tonight.'], 'geldschein', '3C6A54'),

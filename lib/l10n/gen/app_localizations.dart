@@ -18083,6 +18083,72 @@ abstract class L {
   /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
   String get handgriff_faust_tipp_halte;
 
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir die losen Bilder an. Welches kommt zuerst?'**
+  String get handgriff_comic_hilfe;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Einkleben'**
+  String get handgriff_comic_kleben;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das kommt noch nicht. Davor ist etwas anderes passiert.'**
+  String get handgriff_comic_frueh;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fahr mit der Hand dem Punkt nach.'**
+  String get handgriff_comic_fuehren;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ganz langsam, sonst quietscht es.'**
+  String get handgriff_comic_leise;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe, bis das Bild fertig ist.'**
+  String get handgriff_comic_tippen;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Reib hin und her.'**
+  String get handgriff_comic_reiben;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Drück auf das Bild und halte fest.'**
+  String get handgriff_comic_halten;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Es quietscht. Noch langsamer.'**
+  String get handgriff_comic_quietscht;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Bild ist als Nächstes dran.'**
+  String get handgriff_comic_tipp_wahl;
+
+  /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lehn dich zurück. Dieses Bild spielt sich selbst.'**
+  String get handgriff_comic_tipp_spiel;
+
   /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
   ///
   /// In de, this message translates to:

@@ -11100,6 +11100,42 @@ class LDe extends L {
       'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
 
   @override
+  String get handgriff_comic_hilfe =>
+      'Sieh dir die losen Bilder an. Welches kommt zuerst?';
+
+  @override
+  String get handgriff_comic_kleben => 'Einkleben';
+
+  @override
+  String get handgriff_comic_frueh =>
+      'Das kommt noch nicht. Davor ist etwas anderes passiert.';
+
+  @override
+  String get handgriff_comic_fuehren => 'Fahr mit der Hand dem Punkt nach.';
+
+  @override
+  String get handgriff_comic_leise => 'Zieh ganz langsam, sonst quietscht es.';
+
+  @override
+  String get handgriff_comic_tippen => 'Tippe, bis das Bild fertig ist.';
+
+  @override
+  String get handgriff_comic_reiben => 'Reib hin und her.';
+
+  @override
+  String get handgriff_comic_halten => 'Drück auf das Bild und halte fest.';
+
+  @override
+  String get handgriff_comic_quietscht => 'Es quietscht. Noch langsamer.';
+
+  @override
+  String get handgriff_comic_tipp_wahl => 'Dieses Bild ist als Nächstes dran.';
+
+  @override
+  String get handgriff_comic_tipp_spiel =>
+      'Lehn dich zurück. Dieses Bild spielt sich selbst.';
+
+  @override
   String get handgriff_knuell_hilfe =>
       'Nimm eins der Knäuel und zieh es langsam auseinander.';
 

@@ -138,6 +138,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
         if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
+        if zeichen == '!' and teil.typ == 'bild' and any(w == 'handgriff' and 'comic' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn das Bild noch nicht dran ist
         if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
@@ -505,6 +507,14 @@ def handgriff(d, b, felder, kapitel):
                 szene['anfang'] = zusammen(d, zeilen)
             else:
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ in ('bild', 'anfang', 'quietscht') and szene['handgriff'] == 'comic':
+            if t.typ == 'bild':
+                # `+bild hilde was=einwurf` mit `# ` und dem Satz zum Bild, darunter, was dasteht, wenn es fertig ist, mit `! `, was
+                # dasteht, wenn es noch nicht dran ist
+                szene.setdefault('bilder', []).append({'id': t.id} | t.werte | {'text': titel(t), 'gut': zusammen(d, zeilen)} | ({'frueh': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
             continue
         if t.typ in ('blatt', 'fremd', 'anfang', 'reisst', 'gegen') and szene['handgriff'] == 'knuell':
             if t.typ == 'blatt':

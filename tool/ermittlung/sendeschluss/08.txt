@@ -370,28 +370,63 @@ Du steckst es wieder ein. Nicht so. Nicht im Schlaf.
 = Write the lady in
 Du liest es noch einmal durch. Im Feld für den Namen steht ein Strich. Im Feld „Zweck des Besuchs“ schreibst du „Kuchen“, streichst es durch und lässt das Feld leer.
 = You read it through once more. In the space for the name there is a dash. In the space for “purpose of visit” you write “cake”, cross it out and leave it empty.
-@raetsel r_weg art=reihe
+@raetsel r_weg art=handgriff
 # Der Weg einer Dame, die nie da war
 = The path of a lady who was never here
-Fünf Leute haben sie gesehen, jeder nur kurz. Bring es in die richtige Reihenfolge.
-= Five people saw her, each of them only briefly. Put it in the right order.
-+teile
-Sie leiht sich bei Thea ein Taschentuch, wegen des Staubs
-= She borrows a handkerchief from Thea because of the dust
-Quast zeigt ihr die Kulisse, sie geht auf Zehenspitzen
-= Quast shows her the set, and she goes on tiptoe
-Sie isst Kuchen und tippt, die Tür steht offen
-= She has cake and types, with the door open
-Sie macht die Tür zu, ohne dass sie quietscht
-= She closes the door without making it squeak
-Sie sitzt in der Halle und tippt deine Liste
-= She sits in the hall and types your list
-Sie hält Karl unten an der Seilbahn die Tür auf
-= She holds the door for Karl down at the cable car
+Jeder hat ein Bild von ihr. Kleb ein, was als Nächstes kam.
+= Everyone has a picture of her. Glue in whatever came next.
 ? Thea sah sie kurz nach zwei, Poldi nach halb drei, Bruno um drei.
 = Thea saw her shortly after two, Poldi after half past two, Bruno at three.
 ? Deine Liste kam zuletzt. Um halb vier fuhr sie hinunter.
 = Your list came last. At half past three she went down.
+$ handgriff: "comic"
+$ ort: "nacht"
++anfang
+Fünf Leute haben sie gesehen, jeder nur kurz. Bring es in die richtige Reihenfolge.
+= Five people saw her, each of them only briefly. Put it in the right order.
++quietscht
+Es quietscht. Bei ihr hat es nicht gequietscht. Noch langsamer.
+= It squeaks. It didn't squeak for her. Even more slowly.
++bild tuch was=taschentuch
+# Sie leiht sich bei Thea ein Taschentuch, wegen des Staubs
+= She borrows a handkerchief from Thea because of the dust
+Draußen liegt seit Tagen Schnee. Von der Straße kommt dieser Staub nicht.
+= There has been snow outside for days. This dust does not come from the street.
++bild zehen was=zehen
+# Quast zeigt ihr die Kulisse, sie geht auf Zehenspitzen
+= Quast shows her the set, and she goes on tiptoe
+Vor jedem Mikrofon auf die Zehen, und auf keinem Band ein Schritt. Das übt man nicht an einem Nachmittag.
+= On tiptoe past every microphone, and not a step on any tape. You do not learn that in an afternoon.
+! Halt. Ihr Mantel ist ja noch voller Staub. Thea sah sie zuerst.
+= Stop. Her coat is still covered in dust. Thea saw her first.
++bild kuchen was=kuchen
+# Sie isst Kuchen und tippt, die Tür steht offen
+= She has cake and types, with the door open
+Er redet, sie tippt. Der Kuchen wird weniger, und das letzte Blatt wird es auch.
+= He talks, she types. There is less and less cake, and less and less of the last page.
+! Quast hat noch nie jemandem Kuchen angeboten, der seine Kulisse nicht gesehen hatte.
+= Quast never offered cake to anybody who had not seen his set.
++bild tuer was=tuer
+# Sie macht die Tür zu, ohne dass sie quietscht
+= She closes the door without making it squeak
+Diese Tür quietscht bei allen. Auf Brunos Bild geht sie zu wie ein Buch.
+= This door squeaks for everyone. In Bruno's picture it closes like a book.
+! Bruno sagt, die Tür stand erst offen. Und daneben stand Kuchen.
+= Bruno says the door was open at first. And there was cake.
++bild liste was=liste
+# Sie sitzt in der Halle und tippt deine Liste
+= She sits in the hall and types your list
+Sechs Punkte, sauber getippt, mit viel Rand. Auf deinem Zettel waren es sieben.
+= Six points, neatly typed, with plenty of margin. On your slip there were seven.
+! Deine Liste kam später dran. Erst war sie oben bei Quast.
+= Your list came later. First she was with Quast.
++bild karl was=seilbahn
+# Sie hält Karl unten an der Seilbahn die Tür auf
+= She holds the door for Karl down at the cable car
+Karl hat sich bedankt. Es hielt ihm sonst nie jemand eine Tür auf.
+= Karl said thank you. Nobody ever held a door for him before.
+! Wenn sie unten ist, ist sie weg. Oben fehlt aber noch etwas.
+= Once she is down there, she is gone. But something is still missing up here.
 @fakt sd_weg aussage bleibt
 # Eine Dame von zwei bis halb vier
 = A lady from two until half past three

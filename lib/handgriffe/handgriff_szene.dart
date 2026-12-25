@@ -15,6 +15,7 @@ import 'blinken.dart';
 import 'blitz.dart';
 import 'brief.dart';
 import 'chemie.dart';
+import 'comic.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
 import 'einschenken.dart';
@@ -179,6 +180,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.comic => Comicseite(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.knuell => Knuellpapiere(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kette => Menschenkette(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kasse => Kasse(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
