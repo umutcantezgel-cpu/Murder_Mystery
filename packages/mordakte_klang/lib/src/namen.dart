@@ -97,6 +97,7 @@ const Map<String, int> geraeuschNamen = {
   'zettel': 3,
   'faden_ab': 2,
   'faden_reisst': 2,
+  'karte_ab': 3,
   // Regungen im Verhör
   'regung_stuhl': 2,
   'regung_stoff': 2,
