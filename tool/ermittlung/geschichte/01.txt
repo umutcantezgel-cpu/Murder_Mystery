@@ -24,7 +24,7 @@ Du schlägst dein neues Dienstbuch auf und schreibst: Der Fall ist gelöst. Dann
 Etwas fehlt.
 = Something is missing.
 
-@personen marlies=an_marlies_tisch walter=am_kuechentisch
+@personen marlies=an_marlies_tisch walter=21.5/5.5
 
 @neu kubin coat=#5a6470 hair=#8d8a86 hat=cap build=broad outfit=suit gender=m
 # Herr Kubin

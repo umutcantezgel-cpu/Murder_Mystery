@@ -1,0 +1,52 @@
+nacht agathe | Silvester um sechs | New Year's Eve at Six
+datum Freitag, 1. Jänner 1960 | Friday, 1 January 1960
+unter Für alle, die um Mitternacht gearbeitet haben. | For everyone who was working at midnight.
+uhr 05:45
+minuten 36
+start baum
+rauschen 0.45
+sender agathe klinik musik=
+  agathe: Hier das Schwesternhaus. Es ist fünf Minuten vor Mitternacht. Unsere Uhr geht sechs Stunden nach, aber sie geht. | This is the nurses' home. It is five minutes to midnight. Our clock is six hours slow, but it is going.
+  agathe: Für alle, die um zwölf keine Zeit hatten: Heizer, Hebammen, Bäcker, Taxi, und die Herren vom Wasserwerk. | For everyone who had no time at twelve: stokers, midwives, bakers, taxis, and the gentlemen from the waterworks.
+  ~ rettung | Ein Rettungswagen fährt aus dem Hof. | An ambulance leaves the yard.
+  agathe: Einer fährt noch. Den nehmen wir mit. Alle ein Glas in die Hand. Tee gilt. | One of them is still driving. He is included. Everybody take a glass. Tea counts.
+  agathe: Fünf. Vier. Drei. Zwei. Eins. | Five. Four. Three. Two. One.
+  ~ korken | Ein Korken. | A cork.
+  agathe: Prosit Neujahr. Und jetzt ab ins Bett. | Happy New Year. And now off to bed.
+
+> vor
+vrba: Prosit Neujahr, Herr Ingenieur. Sie sehen aus, als hätten Sie gefeiert. | Happy New Year, Mr Sperl. You look as if you had been celebrating.
+sperl: Ich war um zehn im Bett. Um drei bin ich aufgestanden und habe zugehört. | I was in bed at ten. At three I got up and listened.
+vrba: Und? | And?
+sperl: Er hat zwei Gläser hingestellt statt der Häferl. Es hat einmal geklungen. Er hat mit sich selbst angestoßen. | He put out two glasses instead of the cups. They clinked once. He was drinking a toast with himself.
+vrba: Fahren wir. Heute rauscht es überall, die halbe Stadt hat noch das Radio an. | Let's go. There is static everywhere today, half the city still has its radio on.
+
+> tuer
+agathe: Pst. Drei Stück sind heute Nacht gekommen. Zwei Buben, und einer weiß noch nicht, wie er heißt. | Shh. Three arrived tonight. Two boys, and one who doesn't know his name yet.
+sperl: Sie haben gerade zum zweiten Mal Neujahr ausgerufen. | You have just announced the New Year for the second time.
+agathe: Das erste hab ich nicht gehört. Da war ich beschäftigt. | I didn't hear the first one. I was busy.
+agathe: Jedes Jahr dasselbe. Draußen läuten die Glocken, und wir sagen: Pressen. Irgendwann hab ich gedacht, das neue Jahr kann auch einmal auf uns warten. | It is the same every year. Outside the bells are ringing, and we are saying: push. One day I thought: for once the New Year can wait for us.
+vrba: Ich bin früher am ersten Jänner um vier ausgerückt. Mit der Straßenbahn. Lauter müde Leute, und keiner hat etwas gesagt. | I used to start at four on the first of January. With the tram. Nothing but tired people, and nobody said a word.
+agathe: Dann ist das Ihr Glas. Es ist Tee. | Then this is your glass. It's tea.
+
+> anzeige
+sperl: Uhrzeit des Vergehens? | Time of the offence?
+agathe: Mitternacht. | Midnight.
+sperl: Das kann ich so nicht schreiben. | I cannot put that down.
+agathe: Doch. Schauen Sie auf unsere Uhr. | You can. Look at our clock.
+
+> warnung
+sperl: Einmal im Jahr. | Once a year.
+agathe: Öfter ist es ja nicht. | It doesn't happen more often than that.
+
+> genehmigt
+vrba: Zum Zwecke der Wissenschaft. Hier unten bitte einen Namen. | For scientific purposes. A name here at the bottom, please.
+agathe: Der auf Zimmer drei braucht auch noch einen. | The one in room three still needs one, too.
+
+> nach
+sperl: Frau Vrba. Halten Sie vorn beim Tor. Ich möchte der Mutter auf Zimmer drei etwas ausrichten. | Mrs Vrba. Stop at the gate. I should like to give the mother in room three a message.
+vrba: Was denn? | What message?
+sperl: Anton ist ein guter Name. Man wird selten falsch verstanden. | Anton is a good name. One is rarely misheard.
+
+> tipp
+vrba: Bei dem Rauschen geht die Nadel nie ganz hinunter. Suchen Sie die tiefste Stelle, langsam, von beiden Seiten. | With all this static the needle never goes right down. Look for the lowest point, slowly, from both sides.

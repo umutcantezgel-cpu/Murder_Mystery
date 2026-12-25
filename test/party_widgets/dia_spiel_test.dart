@@ -9,6 +9,7 @@ import 'package:mordakte/game/scene/zier.dart' show Last;
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/dia_session.dart';
 import 'package:mordakte/party/dia_spiel.dart';
+import 'package:mordakte/party/diashow_regie.dart';
 import 'package:mordakte/party/einleitungsbilder.dart';
 import 'package:mordakte/party/einstimmungsbilder.dart';
 import 'package:mordakte/party/rueckblendebilder.dart';
@@ -22,6 +23,7 @@ void main() {
       if (await PartyDaten.laden(rootBundle, fall: a.id) case final d) ...[
         if (einstimmungsbilder(d) case final show?) (d, '${a.id}, Vorgeschichte', show),
         if (einleitungsbilder(a.id) case final show?) (d, '${a.id}, Einleitung', show),
+        if (d.diashow case final show?) (d, '${a.id}, Diashow', mitRegie(show)),
         for (final pfad in d.kanon.pfade)
           if (rueckblendebilder(d, pfad) case final show?) (d, '${a.id}, Rückblende $pfad', show),
       ],

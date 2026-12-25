@@ -25,8 +25,11 @@ import 'package:mordakte/auf_sendung/regie.dart';
 import 'package:mordakte/auf_sendung/sendung_seite.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
 import 'package:mordakte/buero/seite.dart';
+import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
+import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
+import 'package:mordakte/ermittlung/gemeinsam/runde.dart' show RundenKapitel;
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
@@ -42,6 +45,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../../test/altstadt/hilfe.dart';
 import '../../test/altstadt/seiten.dart';
 import '../../test/auf_sendung/spieler.dart';
+import '../../test/bunterabend/mitspieler.dart';
+import '../../test/geschichte/bank_hilfe.dart';
 import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
 
@@ -216,6 +221,42 @@ void main() {
       await w.warte(12);
     });
     // Jemand preist ein Gesicht an wie ein Haus, die anderen bauen es nach.
+    // Der Vorhang ist noch zu, Philomena sagt die zweite Nummer an.
+    motiv('bunterabend', (w) async {
+      final vorrat = vorratVonPlatte(sprache);
+      final b = (await w.t.runAsync(
+        () => Bankrunde.starten(
+          ben: detektivAussehen(w.meta),
+          gaeste: const [
+            ('Mira', LookDef(coat: '#7A3B4E', skin: '#E3B48C', hair: '#2B1B14', gender: 'w', hat: 'bun')),
+            ('Ole', LookDef(coat: '#3F6B4E', skin: '#F0C9A4', hair: '#B07A3A', gender: 'm')),
+            ('Yusuf', LookDef(coat: '#8A5A2B', skin: '#B98055', hair: '#1D1410', gender: 'm')),
+          ],
+        ),
+      ))!;
+      addTearDown(b.schliessen);
+      b.ben.beginne(RundenKapitel.spiel(RundenKapitel.bunterabend));
+      await w.warte();
+      final gaeste = [for (final g in b.gaeste) Buntgegner(g.runde, vorrat.regeln)];
+      await w.zeige(BunterabendSeite(vorrat: vorrat));
+      for (final g in gaeste) {
+        g.setzDich();
+      }
+      final seite = w.t.state<BunterabendTischState>(find.byType(BunterabendTisch)), zufall = math.Random(5);
+      for (var i = 0; i < 200 && seite.tisch.sitze.length < 4; i++) {
+        await w.warte(1);
+      }
+      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung]);
+      for (var i = 0; i < 200 && seite.tisch.nr < 1; i++) {
+        await w.warte(1);
+        for (final g in gaeste) {
+          g.spiele(zufall);
+        }
+        if (zugFuer(seite.tisch, seite.meineId, zufall) case final was? when seite.tisch.nr < 1) seite.ziehFrei(was);
+      }
+      // Bis nichts mehr unterwegs ist.
+      await w.warte(16);
+    });
     motiv('augenzeuge', (w) async {
       final vorrat = (await w.t.runAsync(() => Zeugenvorrat.laden(sprache)))!, haus = vorrat.vorgaben.indexWhere((v) => v.contains(RegExp('Haus|house')));
       w.meta.augenzeuge.merkeGehabt([for (var i = 0; i < vorrat.vorgaben.length; i++) if (i != haus) i]);

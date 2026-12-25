@@ -1,0 +1,145 @@
+// Das Revier der Funküberwachung: Landstraße, Erdberg und drüben der Prater, 1959.
+// Ein Feld ist 120 breit und 80 hoch, Norden ist oben. Aufbau siehe LIESMICH.md.
+
+kanal 60,-4 66,6 76,16 86,28 96,40 108,50 124,60
+bahn 80,-4 70,9 52,13 36,19 25,36 16,54 8,84
+bim -4,14 14,20 34,28 46,36 58,46 70,58 80,68 98,76 124,80
+bim 56,16 66,28 70,42 70,58
+bim 18,44 26,60 40,68 56,72
+
+ecke posthof 12,24 | Posthof | Post Yard
+ecke markthalle 34,12 | Großmarkthalle | Market Hall
+ecke radetzky 56,16 | Radetzkyplatz | Radetzkyplatz
+ecke franzens 61,7 | Franzensbrücke | Franzensbrücke
+ecke franzensp 75,6 | Franzensbrücke, Praterseite | Franzensbrücke, Prater side
+ecke praterstern 88,2 | Praterstern | Praterstern
+ecke riesenrad 96,11 | Riesenradplatz | Riesenradplatz
+ecke rotundenp 89,20 | Rotundenallee | Rotundenallee
+ecke rotunden 76,26 | Rotundenbrücke | Rotundenbrücke
+ecke loewen 66,28 | Löwengasse | Löwengasse
+ecke rasumofsky 56,27 | Rasumofskygasse | Rasumofskygasse
+ecke landstrasse 34,28 | Landstraße | Landstrasse
+ecke rochus 46,36 | Rochusmarkt | Rochusmarkt
+ecke rennweg 18,44 | Rennweg | Rennweg
+ecke ungar 30,40 | Ungargasse | Ungargasse
+ecke apostel 40,50 | Apostelgasse | Apostelgasse
+ecke nagl 58,46 | Kardinal-Nagl-Platz | Kardinal-Nagl-Platz
+ecke dietrich 70,42 | Dietrichgasse | Dietrichgasse
+ecke laende 84,44 | Erdberger Lände | Erdberger Lände
+ecke stadion 95,51 | Stadionbrücke | Stadionbrücke
+ecke stadionp 108,38 | Stadionbrücke, Praterseite | Stadionbrücke, Prater side
+ecke hauptallee 104,26 | Hauptallee | Hauptallee
+ecke lusthaus 118,44 | Lusthausstraße | Lusthausstrasse
+ecke guertel 26,60 | Landstraßer Gürtel | Landstrasser Gürtel
+ecke marx 40,68 | St. Marx | St. Marx
+ecke schlachthaus 54,60 | Schlachthausgasse | Schlachthausgasse
+ecke baum 56,72 | Baumgasse | Baumgasse
+ecke remise 70,58 | Remise Erdberg | Erdberg Tram Depot
+ecke nottendorf 80,68 | Nottendorfer Gasse | Nottendorfer Gasse
+ecke gugl 96,66 | Guglgasse | Guglgasse
+ecke simmering 111,74 | Simmering | Simmering
+
+weg posthof landstrasse
+weg posthof rennweg
+weg markthalle landstrasse
+weg markthalle radetzky
+weg radetzky franzens
+weg radetzky rasumofsky
+weg radetzky loewen
+weg franzens franzensp
+weg franzensp praterstern
+weg praterstern riesenrad
+weg riesenrad rotundenp
+weg rotundenp rotunden
+weg rotundenp hauptallee
+weg rotunden loewen
+weg rotunden laende
+weg hauptallee stadionp
+weg hauptallee lusthaus
+weg stadionp lusthaus
+weg stadionp stadion
+weg loewen rasumofsky
+weg loewen dietrich
+weg rasumofsky rochus
+weg rochus landstrasse
+weg rochus ungar
+weg rochus nagl
+weg landstrasse ungar
+weg ungar rennweg
+weg ungar apostel
+weg rennweg guertel
+weg apostel nagl
+weg apostel guertel
+weg apostel marx
+weg guertel marx
+weg nagl dietrich
+weg nagl schlachthaus
+weg nagl remise
+weg dietrich laende
+weg laende stadion
+weg laende remise
+weg remise schlachthaus
+weg remise nottendorf
+weg schlachthaus marx
+weg schlachthaus baum
+weg marx baum
+weg baum nottendorf
+weg nottendorf gugl
+weg nottendorf stadion
+weg stadion gugl
+weg gugl simmering
+
+// Wahrzeichen: Danach kann man sich richten.
+zeichen rochusturm 49,31 kirche | Rochuskirche | St. Roch's Church
+zeichen othmar 71,20 kirche | Othmarkirche | St. Othmar's Church
+zeichen riesenrad 100,7 riesenrad | Riesenrad | Giant Wheel
+zeichen gaswerk 103,69 gaswerk | Gaswerk | Gasworks
+zeichen fabrik 77,52 schlot | Schlot der Marmeladefabrik | Jam factory chimney
+zeichen viehmarkt 37,74 halle | Viehmarkt | Cattle Market
+zeichen klinik 20,50 klinik | Rudolfspital | Rudolf Hospital
+zeichen arsenal 23,78 burg | Arsenal | Arsenal
+zeichen flakturm 36,42 turm | Flakturm | Flak tower
+zeichen sofien 45,13 halle | Sofiensäle | Sofiensäle
+zeichen stadion 114,37 oval | Praterstadion | Prater Stadium
+
+// Am Gaswerk wirft das Blech die Wellen zurück.
+stoert gaswerk 15
+
+haus loewen12 61,23 | Löwengasse 12 | Löwengasse 12 | Zinshaus, vier Stockwerke, kein Aufzug | Tenement, four floors, no lift
+haus othmar 74,16 | Weißgerberlände 30 | Weissgerberlände 30 | Eckhaus, gleich neben der Othmarkirche | Corner house, right next to St. Othmar's
+haus radetz 51,8 | Radetzkystraße 4 | Radetzkystrasse 4 | Die Stadtbahn fährt am Küchenfenster vorbei | The city railway passes the kitchen window
+haus amt 40,32 | Fernamt Landstraße | Landstrasse telephone exchange | Tausend Leitungen, ein Fräulein im Nachtdienst | A thousand lines, one young lady on the night shift
+haus markt 28,8 | Großmarkthalle, Portier | Market Hall, porter's lodge | Kisten, Katzen, kalter Fisch | Crates, cats, cold fish
+haus hetz 45,22 | Hetzgasse 7 | Hetzgasse 7 | Unten ein Laden mit Porzellan | A china shop on the ground floor
+haus rochus 53,33 | Rochusgasse 3 | Rochusgasse 3 | Die Turmuhr leuchtet ins Schlafzimmer | The tower clock shines into the bedroom
+haus ungar 24,30 | Ungargasse 20 | Ungargasse 20 | Hinterhaus an der Bahn | Back building beside the railway
+haus rennweg 11,38 | Rennweg 33 | Rennweg 33 | Vornehm. Der Lift hat einen Teppich. | Genteel. The lift has a carpet.
+haus klinik 24,55 | Rudolfspital, Schwesternhaus | Rudolf Hospital, nurses' home | Ein Fenster brennt immer | One window is always lit
+haus juch 35,45 | Juchgasse 9 | Juchgasse 9 | Im Hof wird Holz gehackt | They chop wood in the yard
+haus klimsch 32,57 | Klimschgasse 5 | Klimschgasse 5 | Drei Kinderwagen im Flur | Three prams in the hallway
+haus apostel 46,46 | Apostelgasse 17 | Apostelgasse 17 | Unten eine Backstube | A bakery on the ground floor
+haus keiner 51,54 | Keinergasse 8 | Keinergasse 8 | Dritter Stock, ein Küchenfenster zum Hof | Third floor, a kitchen window facing the yard
+haus hainburg 63,51 | Hainburger Straße 44 | Hainburger Strasse 44 | Die Straßenbahn kreischt in der Kurve | The tram screeches round the bend
+haus dietrich 75,38 | Dietrichgasse 26 | Dietrichgasse 26 | Wäsche auf dem Dach, auch im Winter | Washing on the roof, even in winter
+haus laende 81,36 | Erdberger Lände 40 | Erdberger Lände 40 | Vom Balkon sieht man den Prater | You can see the Prater from the balcony
+haus raben 63,37 | Rabenhof, Stiege 3 | Rabenhof, Staircase 3 | Gemeindebau. Auf dem Dachboden hängen Drähte. | Council block. Wires hang in the attic.
+haus fabrik 79,56 | Marmeladefabrik | Jam factory | Nachtschicht, es riecht nach Zwetschken | Night shift, it smells of plums
+haus remise 66,64 | Remise, Dienstzimmer | Tram depot, staff room | Die Straßenbahnen schlafen, einer passt auf | The trams are asleep, one man keeps watch
+haus erdberg 75,62 | Erdbergstraße 112 | Erdbergstrasse 112 | Unten ein Wirtshaus, oben wird gestritten | A tavern below, quarrels above
+haus schlacht 48,65 | Schlachthausgasse 20 | Schlachthausgasse 20 | Vor Tagesanbruch gehen die Rinder vorbei | Cattle pass by before dawn
+haus vieh 31,71 | Viehmarkt, Waaghaus | Cattle Market, weigh-house | Die Waage quietscht | The scales squeak
+haus baum 62,76 | Baumgasse 50 | Baumgasse 50 | Spedition mit eigener Garage | Haulage firm with its own garage
+haus aspang 12,58 | Aspangbahnhof, Stellwerk | Aspang Station, signal box | Oben eine Lampe, unten die Weichen | A lamp above, the points below
+haus notten 86,73 | Nottendorfer Gasse 15 | Nottendorfer Gasse 15 | Ebenerdig, mit Hund | Ground floor, with a dog
+haus gugl 91,60 | Guglgasse 6 | Guglgasse 6 | Neben dem Gaswerk. Die Wände summen. | Beside the gasworks. The walls hum.
+haus garten 114,68 | Kleingarten, Parzelle 11 | Allotment 11 | Hütte mit Taubenschlag | Hut with a pigeon loft
+haus rad 101,12 | Riesenrad | Giant Wheel | Fünfzehn Gondeln, in einer brennt noch Licht | Fifteen cabins, a light still on in one of them
+haus geister 85,11 | Hütte hinter der Geisterbahn | Hut behind the ghost train | Rauch aus dem Ofenrohr | Smoke from the stovepipe
+haus messe 98,22 | Messegelände, Halle 2 | Exhibition ground, hall 2 | Leer bis zum Frühjahr | Empty until spring
+haus krieau 112,30 | Krieau, Stall 4 | Krieau, stable 4 | Traber, eine Laterne, viel Stroh | Trotting horses, a lantern, plenty of straw
+haus lust 119,51 | Lusthaus | Lusthaus pavilion | Im Winter geschlossen. Angeblich. | Closed in winter. Supposedly.
+haus post 7,18 | Postdirektion, Dachkammer | Post Office headquarters, attic room | Unser eigenes Haus | Our own building
+haus anlege1 67,10 anleger | Anleger Franzensbrücke | Franzensbrücke landing | Steg am Kanal | Jetty on the canal
+haus anlege2 82,27 anleger | Anleger Rotundenbrücke | Rotundenbrücke landing | Steg am Kanal | Jetty on the canal
+haus anlege3 91,37 anleger | Anleger Erdberger Lände | Erdberger Lände landing | Steg am Kanal | Jetty on the canal
+haus anlege4 103,48 anleger | Anleger Stadionbrücke | Stadionbrücke landing | Steg am Kanal | Jetty on the canal

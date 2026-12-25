@@ -40,7 +40,7 @@ void main() {
       final f = p.folgen[nr - 1], plan = Sitzplan.fuer(f, leute(3), ab: nr);
       Json post(Json m) => (jsonDecode(jsonEncode(m)) as Map).cast();
       final zumStudio = <(String, Json)>[], neben = <Nebenstelle>[];
-      final r = Regie(f, p.ensemble, Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
+      final r = Regie(f, p.fuer(f), Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
       var verschickt = 0;
       final leitung = Studioleitung(r, fern: fern, sende: (m) {
         verschickt++;
@@ -51,7 +51,7 @@ void main() {
         }
       });
       for (final id in ['p1', 'p2']) {
-        neben.add(Nebenstelle(f, p.ensemble, Sprecher.stumm(), plan: Sitzplan(plan.sitze, ich: id), fern: fern, sende: (m) => zumStudio.add((id, post(m))), uhr: uhr));
+        neben.add(Nebenstelle(f, p.fuer(f), Sprecher.stumm(), plan: Sitzplan(plan.sitze, ich: id), fern: fern, sende: (m) => zumStudio.add((id, post(m))), uhr: uhr));
       }
       final haende = [Spieler(r, meine: plan.sitze[0].dinge), for (final n in neben) Spieler(n, meine: n.plan.meine)];
       unawaited(r.beginne());

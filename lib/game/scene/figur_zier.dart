@@ -539,6 +539,26 @@ extension _ZierMaler on FigurRig {
       c.drawRect(Rect.fromCenter(center: Offset.zero, width: 1.4, height: 1.3), Paint()..color = const Color(0xFFFBF0E0));
       c.restore();
     }
+    // Die Seifenblasenpfeife im Mundwinkel. Wer redet oder lacht, hat sie eingesteckt.
+    if (vorn && z.contains(Zier.pfeife) && p.redet < 0.1 && p.lachen < 0.1) {
+      final v = s < -0.2 ? -1.0 : 1.0;
+      final mund = Offset(k.dx + s * r * 0.43 + s * 0.7 + v * 0.9, k.dy + r * 0.76), kopf = mund.translate(v * (3.6 + 1.6 * p.seiteAbs), 1.9);
+      final stiel = Path()
+        ..moveTo(mund.dx, mund.dy)
+        ..quadraticBezierTo(mund.dx + v * 2.2, mund.dy + 0.3, kopf.dx, kopf.dy + 0.7);
+      c.drawPath(stiel, _linie(FigurRig._tinte, 2.0));
+      c.drawPath(stiel, _linie(const Color(0xFF3A2418), 1.1));
+      final holz = Path()
+        ..moveTo(kopf.dx - 1.8, kopf.dy - 2.7)
+        ..lineTo(kopf.dx + 1.8, kopf.dy - 2.7)
+        ..quadraticBezierTo(kopf.dx + 2.0, kopf.dy + 1.7, kopf.dx, kopf.dy + 1.8)
+        ..quadraticBezierTo(kopf.dx - 2.0, kopf.dy + 1.7, kopf.dx - 1.8, kopf.dy - 2.7)
+        ..close();
+      _umriss(c, holz, const Color(0xFF8A4E2A), 0.8);
+      c.drawPath(holz, Paint()..color = const Color(0xFF8A4E2A));
+      c.drawLine(kopf.translate(-0.8, -1.8), kopf.translate(-0.7, 0.4), _linie(const Color(0xAAE0A878), 0.6));
+      c.drawOval(Rect.fromCenter(center: kopf.translate(0, -2.7), width: 3.6, height: 1.3), Paint()..color = const Color(0xFFCDEBF7));
+    }
     if (z.contains(Zier.schleier)) {
       final schleier = Path()
         ..moveTo(k.dx - r * 1.16, k.dy - r * 0.5)

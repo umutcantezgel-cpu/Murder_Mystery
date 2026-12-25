@@ -1,0 +1,80 @@
+import 'dart:math' as math;
+
+/// Ein Glas voller Kleinkram: Wie viel ist drin?
+class Glas {
+  Glas(this.saat) {
+    final w = math.Random(saat);
+    inhalt = Glasinhalt.values[w.nextInt(Glasinhalt.values.length)];
+    zahl = 38 + w.nextInt(73);
+  }
+  final int saat;
+  late final Glasinhalt inhalt;
+  late final int zahl;
+
+  /// So lange steht das Glas auf dem Tisch, und so weit reicht der Schieber.
+  static const sekunden = 5, hoechstens = 150;
+}
+
+enum Glasinhalt { knoepfe, murmeln, muttern, bonbons }
+
+/// Ein Zeiger, der im Dunkeln weiterläuft.
+class Umlauf {
+  Umlauf(int saat) : sekunden = 7 + math.Random(saat).nextInt(17) / 4;
+
+  /// So lange braucht der Zeiger einmal herum.
+  final double sekunden;
+
+  /// Dieser Anteil ist zu sehen, dann geht das Licht aus.
+  static const sichtbar = 0.3;
+}
+
+enum Fenstergast { dieb, katze, oma, geist }
+
+/// Ein dunkles Haus mit neun Fenstern. Hinter manchen geht kurz das Licht an.
+class Tatort {
+  Tatort(int saat) {
+    final w = math.Random(saat), wer = [for (var i = 0; i < diebe; i++) Fenstergast.dieb, for (var i = 0; i < andere; i++) Fenstergast.values[1 + i % 3]]..shuffle(w);
+    var zuletzt = -1;
+    for (final g in wer) {
+      final f = (zuletzt + 1 + w.nextInt(fenster - 1)) % fenster;
+      auftritte.add((fenster: f, wer: g, pause: 500 + w.nextInt(900)));
+      zuletzt = f;
+    }
+  }
+  static const fenster = 9, diebe = 5, andere = 5;
+
+  /// So lange bleibt ein Fenster hell, und so viel kostet jedes falsche.
+  static const hell = 1500, strafe = 1000;
+
+  /// Nacheinander: hinter welchem Fenster, wer, und wie viele Millisekunden es vorher dunkel bleibt.
+  final List<({int fenster, Fenstergast wer, int pause})> auftritte = [];
+}
+
+/// Wie viele besser waren, je Person. Kleinere Werte sind besser.
+Map<String, int> _rang(Map<String, int> werte) => {for (final MapEntry(:key, :value) in werte.entries) key: werte.values.where((v) => v < value).length};
+
+/// Punkte fürs Näherkommen: drei, zwei, einer, und einer obendrauf, wer es genau trifft.
+Map<String, int> naechste(Map<String, int> abstand, {bool genauZaehlt = false}) => {
+  for (final MapEntry(key: wer, value: rang) in _rang(abstand).entries)
+    wer: math.max(0, (abstand.length == 2 && rang == 1 ? 1 : 3 - rang)) + (genauZaehlt && abstand[wer] == 0 ? 1 : 0),
+};
+
+/// „Wer von uns?“: Zwei Punkte, wer mit den meisten einer Meinung war. Einer für die Person, die alle meinen.
+({Map<String, int> punkte, Set<int> gewaehlt}) einig(Map<String, int> stimmen, String Function(int platz) kennung) {
+  final zahl = <int, int>{};
+  for (final p in stimmen.values) {
+    zahl[p] = (zahl[p] ?? 0) + 1;
+  }
+  final meiste = zahl.values.fold(0, math.max);
+  final gewaehlt = {for (final e in zahl.entries) if (meiste > 1 && e.value == meiste) e.key};
+  final punkte = {for (final e in stimmen.entries) e.key: gewaehlt.contains(e.value) ? 2 : 0};
+  for (final p in gewaehlt) {
+    punkte[kennung(p)] = (punkte[kennung(p)] ?? 0) + 1;
+  }
+  return (punkte: punkte, gewaehlt: gewaehlt);
+}
+
+/// Was eine große Nummer für den Abend zählt: fünf, drei, zwei, und wer dabei war, bekommt immer einen.
+Map<String, int> platzpunkte(Map<String, int> imSpiel) => {
+  for (final MapEntry(key: wer, value: rang) in _rang({for (final e in imSpiel.entries) e.key: -e.value}).entries) wer: const [5, 3, 2].elementAtOrNull(rang) ?? 1,
+};

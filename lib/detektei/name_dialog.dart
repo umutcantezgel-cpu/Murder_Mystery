@@ -128,7 +128,7 @@ class _ErsterAusweisState extends State<ErsterAusweis> {
                       runSpacing: abstand,
                       children: [
                         for (var i = 0; i < ErsterAusweis.gesichter.length; i++)
-                          _Gesichtskachel(
+                          Gesichtskachel(
                             key: ValueKey('gesicht-$i'),
                             look: look(i),
                             name: l.name_prompt_gesicht(i + 1),
@@ -151,8 +151,9 @@ class _ErsterAusweisState extends State<ErsterAusweis> {
   }
 }
 
-class _Gesichtskachel extends StatelessWidget {
-  const _Gesichtskachel({super.key, required this.look, required this.name, required this.breite, required this.gewaehlt, required this.onTap});
+/// Ein Gesicht zur Wahl, gerahmt, wenn es gewählt ist.
+class Gesichtskachel extends StatelessWidget {
+  const Gesichtskachel({super.key, required this.look, required this.name, required this.breite, required this.gewaehlt, required this.onTap});
 
   final LookDef look;
   final String name;

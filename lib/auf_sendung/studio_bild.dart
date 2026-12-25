@@ -29,16 +29,25 @@ abstract final class Gesichter {
 /// Studio 2 im Funkhaus: die Scheibe, dahinter Ferdl; vorn das Mikrofon und alle, die sprechen;
 /// rechts die Tür mit dem roten Licht, und daneben sitzen zwei.
 class Studiobild extends StatelessWidget {
-  const Studiobild({super.key, required this.folge, required this.ensemble, this.spricht, this.rot = false, this.gross = true});
+  const Studiobild({super.key, required this.folge, required this.ensemble, this.spricht, this.rot = false, this.gross = true, this.poldiFehlt = false});
   final Folge folge;
   final Ensemble ensemble;
 
   /// Wer gerade redet.
   final String? spricht;
-  final bool rot, gross;
+  final bool rot, gross, poldiFehlt;
 
-  /// Seit dem April ist ein Sessel frei.
-  bool get _leni => folge.nr != 10;
+  bool get _leni => folge.mitLeni;
+
+  /// Als er im Herbst 1959 aus dem Archiv heraufkommt, bleibt er in der Tür stehen. Jede Woche traut er sich ein Stück weiter,
+  /// einmal bis an den Tisch. In der letzten Folge sitzt er auf ihrem Sessel.
+  Offset get _poldi => switch (folge.zweite ? folge.nr : 0) {
+        11 || 12 => const Offset(0.893, 0.47),
+        13 || 14 => const Offset(0.862, 0.58),
+        17 => const Offset(0.765, 0.76),
+        20 => const Offset(0.945, 0.7),
+        _ => const Offset(0.83, 0.7),
+      };
 
   List<String> get _amMikrofon {
     final spielen = {for (final r in folge.rollen.values) r.stimme};
@@ -54,7 +63,7 @@ class Studiobild extends StatelessWidget {
             'brandl': const Offset(0.2, 0.64),
             for (final (i, s) in mitte.indexed) s: Offset(0.335 + 0.4 * (mitte.length < 2 ? 0.5 : i / (mitte.length - 1)), i.isEven ? 0.5 : 0.59),
             if (_leni) 'leni': const Offset(0.93, 0.72),
-            'poldi': const Offset(0.83, 0.7),
+            if (!poldiFehlt) 'poldi': _poldi,
           };
           return ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(MMass.r6)),

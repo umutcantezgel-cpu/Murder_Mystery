@@ -23,15 +23,30 @@ List<String> _waehle<F>(Rng r, int s, List<F> faelle, List<_Hinweis<F>> alle) {
     rest = neu;
   }
   // Was sich aus den anderen ergibt, steht nicht auch noch da.
-  for (final h in [...genommen]) {
-    final ohne = [for (final g in genommen) if (!identical(g, h)) g];
-    if (faelle.where((f) => ohne.every((g) => g.gilt(f))).take(2).length == 1) genommen.remove(h);
+  // Je Fall steht in einer Zahl, welche Hinweise ihn ausschließen: ein Bit für jeden.
+  final gegen = Uint32List(faelle.length);
+  for (final (i, h) in genommen.indexed) {
+    for (var f = 0; f < gegen.length; f++) {
+      if (!h.gilt(faelle[f])) gegen[f] |= 1 << i;
+    }
   }
-  return [for (final h in genommen) h.text]..shuffleMit(r);
+  var da = (1 << genommen.length) - 1;
+  for (var i = 0; i < genommen.length; i++) {
+    final ohne = da & ~(1 << i);
+    var offen = 0;
+    for (var f = 0; f < gegen.length && offen < 2; f++) {
+      if (gegen[f] & ohne == 0) offen++;
+    }
+    if (offen == 1) da = ohne;
+  }
+  return [for (final (i, h) in genommen.indexed) if (da & (1 << i) != 0) h.text]..shuffleMit(r);
 }
 
-/// Alle Reihenfolgen von 0 bis [n] − 1.
-List<List<int>> _folgen(int n) {
+/// Alle Reihenfolgen von 0 bis [n] − 1, bei acht Gästen über vierzigtausend: einmal aufgeschrieben, danach nur noch gelesen.
+List<List<int>> _folgen(int n) => _folgenJe[n] ??= _schreibeFolgen(n);
+final _folgenJe = <int, List<List<int>>>{};
+
+List<List<int>> _schreibeFolgen(int n) {
   final aus = <List<int>>[], jetzt = <int>[];
   void weiter() {
     if (jetzt.length == n) return aus.add([...jetzt]);

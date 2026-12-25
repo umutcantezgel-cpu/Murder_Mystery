@@ -1,0 +1,72 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:ui' show Offset;
+
+import 'package:mordakte/alibi/gemeinsam/am_tisch.dart' show Tischregeln;
+import 'package:mordakte/alibi/gemeinsam/tisch.dart';
+import 'package:mordakte/alibi/spiel.dart';
+import 'package:mordakte/alibi/vorrat.dart';
+import 'package:mordakte/alibi/stand.dart' show packe;
+import 'package:mordakte/augenzeuge/gemeinsam/tisch.dart';
+import 'package:mordakte/augenzeuge/vorrat.dart';
+import 'package:mordakte/bunterabend/nummer.dart';
+import 'package:mordakte/bunterabend/tisch.dart';
+import 'package:mordakte/bunterabend/vorrat.dart';
+import 'package:mordakte/bunterabend/zwischen.dart';
+import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
+import 'package:mordakte/kabinett/gemeinsam/tisch.dart';
+import 'package:mordakte/kabinett/werkstatt.dart';
+
+import '../alibi/tischgast.dart';
+
+Bunterabendvorrat vorratVonPlatte(String sprache) {
+  Map<String, dynamic> lies(String was) => jsonDecode(File('content/$was/vorrat.json').readAsStringSync()) as Map<String, dynamic>;
+  return Bunterabendvorrat(lies('bunterabend'), alibi: Alibivorrat(lies('alibi'), sprache), zeugen: Zeugenvorrat(lies('augenzeuge'), sprache), werkstatt: Werkstatt(lies('kabinett'), sprache), sprache: sprache);
+}
+
+/// Jemand im bunten Abend, ohne Oberfläche.
+class Buntgegner extends Tischgast<Buntertisch> {
+  Buntgegner(Ermittlungsrunde runde, Buntvorrat vorrat) : super(runde, RundenKapitel.bunterabend, () => Buntertisch(vorrat));
+
+  /// Tut irgendetwas Erlaubtes, falls es gerade etwas zu tun gibt.
+  void spiele(math.Random w) {
+    if (zugFuer(tisch, id, w) case final was?) folge.bestehe(was);
+  }
+}
+
+/// Ein erlaubter Zug für [wer], in welchem Spiel auch immer. `null`, wenn gerade andere dran sind.
+List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
+  final nr = t.schritt;
+  if (t is Buntertisch && t.phase == Buntphase.nummer) {
+    final innen = zugFuer(t.nummer!, wer, w);
+    return innen == null ? null : ['n', t.nummernlauf, ...innen];
+  }
+  final was = switch (t) {
+    Buntertisch(phase: Buntphase.zwischen) => [
+      'antwort',
+      nr,
+      switch (t.art) { Nummernart.vonuns => w.nextInt(t.leute.length), Nummernart.glas => w.nextInt(Glas.hoechstens), Nummernart.zwoelf => w.nextInt(4000) - 2000, _ => 1500 + w.nextInt(6000) },
+    ],
+    Buntertisch() => ['bereit', nr],
+    Alibitisch(:final spiel?) => switch (spiel.phase) {
+      Alibiphase.fragen => ['weiter', nr],
+      Alibiphase.zeichnen => ['strich', nr, packe([for (var i = 0; i < 20; i++) Offset(w.nextDouble(), w.nextDouble())])],
+      Alibiphase.beraten => ['stimme', nr, spiel.leute[w.nextInt(spiel.leute.length)].gast],
+      Alibiphase.raten => ['rate', nr, spiel.r.richtig],
+      _ => ['fertig', nr],
+    },
+    Zeugentisch() => switch (t.phase) {
+      Zeugenphase.zug => ['gesehen', nr],
+      Zeugenphase.bauen => ['bild', nr, t.ziel.fast(w, w.nextInt(6)).kennung],
+      _ => ['fertig', nr],
+    },
+    Wetttisch() => switch (t.phase) {
+      Wettphase.aussuchen => ['lade', nr, w.nextInt(3)],
+      Wettphase.loesen => ['geloest', nr, w.nextInt(4), 1 + w.nextInt(120)],
+      _ => ['fertig', nr],
+    },
+    _ => const <Object?>[],
+  };
+  return t.darf((von: wer, was: was)) ? was : null;
+}

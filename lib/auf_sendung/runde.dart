@@ -185,6 +185,7 @@ class Studioleitung {
         'q': r.tisch.ruhe,
         'b': (r.rot ? 1 : 0) | (r.haelt ? 2 : 0) | (r.bereit ? 4 : 0) | (r.spricht != null ? 8 : 0) | (r.geduld ? 16 : 0),
         if (r.stegreif case final s?) 'r': _buch.reden.indexWhere((x) => identical(x, s)),
+        'm': ?r.vorgemacht,
         if (o != null) 'e': [o.um, o.seit ?? -1, o.erster ? 1 : 0, r.zahl],
         if (r.akt.index >= Akt.frage.index) ...{
           'l': r.lacher,
@@ -253,6 +254,8 @@ class Nebenstelle extends Vorgang {
   Einsatzzeile? einsatz;
   @override
   int zahl = 0;
+  @override
+  int? vorgemacht;
 
   /// Wen die Runde verdächtigt, und wen man selbst.
   Map<String, String> stimmen = const {};
@@ -282,7 +285,7 @@ class Nebenstelle extends Vorgang {
       Studioleitung.hand(tisch, id, was, y.toDouble());
       _fremd = false;
     }
-    if (m['k'] case [final int n, final int laut] when fern) Regie.lache(n, laut: laut == 1);
+    if (m['k'] case [final int n, final int laut] when fern) Lachton(n, laut: laut == 1).spiel(tisch);
     if (m['s'] case final Map<Object?, Object?> s) _stand(s.cast());
   }
 
@@ -297,6 +300,7 @@ class Nebenstelle extends Vorgang {
     stelle = s['i'] as int? ?? -1;
     rot = b & 1 != 0;
     haelt = b & 2 != 0;
+    vorgemacht = s['m'] as int?;
     bereit = b & 4 != 0;
     geduld = b & 16 != 0;
     stegreif = _buch.reden.elementAtOrNull(s['r'] as int? ?? _buch.reden.length);
@@ -359,7 +363,7 @@ class Nebenstelle extends Vorgang {
     if (haelt) return;
     if (spricht case final r? when !identical(r, redeAlt) || neu || hieltAlt) unawaited(sprecher.sag(r.rolle, r.text.text));
     if (neu && stelle >= 0 && stelle < zeilen.length) {
-      if (zeilen[stelle] case final Einspiel e) Regie.einspiel(e);
+      if (zeilen[stelle] case final Einspiel e) einspiel(e);
     }
   }
 

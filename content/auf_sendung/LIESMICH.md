@@ -1,16 +1,16 @@
 # Auf Sendung
 
-Zehn Live-Hörspiele aus dem Wiener Funkhaus, Oktober 1958 bis April 1959. Wer spielt, steht am Tisch des Geräuschemachers. Gelesen von `lib/auf_sendung/stueck.dart`, geprüft von `test/auf_sendung/folgen_test.dart`.
+Zwanzig Live-Hörspiele aus dem Wiener Funkhaus: „Kommissar Nebel“, Oktober 1958 bis April 1959, und „Fräulein Fips verreist“, Oktober 1959 bis April 1960. Wer spielt, steht am Tisch des Geräuschemachers. Gelesen von `lib/auf_sendung/stueck.dart`, geprüft von `test/auf_sendung/folgen_test.dart`.
 
-- `besetzung.txt`: wer im Studio steht (`stimme Kennung Stimme Halbtöne[,Zusatz] | Name | Name | wer | who`) und die Sätze aus dem Stegreif: `falsch Ding Rolle:` (es klang anders als im Buch), `fehlt Ding|* Rolle:` (nichts kam), `zuviel *`, `abbruch Ding` (etwas hörte auf, das weiterlaufen sollte). Nur `nebel` und `fips` sprechen hier, sie sind in jeder Folge dabei.
+- `besetzung.txt`: wer im Studio steht (`stimme Kennung Stimme Halbtöne[,Zusatz] | Name | Name | wer | who`) und die Sätze aus dem Stegreif: `falsch Ding Rolle:` (es klang anders als im Buch), `fehlt Ding|* Rolle:` (nichts kam), `zuviel *`, `abbruch Ding` (etwas hörte auf, das weiterlaufen sollte). Nur `nebel` und `fips` sprechen hier, sie sind in jeder Folge dabei. Für die Folgen ab 11 gelten eigene Sätze (`falsch2`, `fehlt2`, `zuviel2`, `abbruch2`, dazu `takt2`, wenn ein Rhythmus nicht stimmt): Dort klingt jedes Ding jede Woche nach etwas anderem, darum sagt nie jemand, was es ist.
 - `dinge.txt`: was auf dem Tisch liegen kann und wonach es klingt. Klänge und Handhabung: `lib/auf_sendung/tisch.dart`.
 - `post.txt`: Hörerbriefe nach der Sendung, je nachdem, was geschehen ist.
-- `01.txt` bis `10.txt`: die Folgen.
+- `01.txt` bis `20.txt`: die Folgen. Wie viele es sind und wo die zweite Staffel beginnt, steht in `Programm.anzahl` und `Programm.staffel`.
 - `uebung.txt`: die Fingerübung (`lib/auf_sendung/uebung.dart`). Drei Zettel je Ding, die Ferdl vorliest: Wer sie hört, muss auf ein einziges Ding kommen. Dazu, was die anderen bei runden Zahlen sagen. Eigenes Band `sendung_uebung`; nach jeder Änderung neu aufnehmen.
 
 ## Eine Folge
 
-Kopf: `folge Nr | Datum | date`, `titel`, `unter`, `tisch` (höchstens zehn Dinge, von links nach rechts, damit die Tasten 1 bis 9 und 0 reichen), `rolle Kennung Sprecher [Halbtöne] | Name | name`.
+Kopf: `folge Nr | Datum | date`, `titel`, `unter`, `tisch` (höchstens zehn Dinge, von links nach rechts, damit die Tasten 1 bis 9 und 0 reichen), `rolle Kennung Sprecher [Halbtöne] | Name | name`. Ab Folge 11 dazu je Ding `heute Ding | ein Herz | a heart`: wonach es an diesem Abend klingt. Das steht vor der Sendung unter dem Ding, wenn man alles ausprobiert.
 
 Teile: `> vor`, `> sendung`, `> frage`, je Verdacht `> schluss Kennung`, `> falsch` (folgt auf jeden falschen Schluss), `> abspann`, `> nach`.
 
@@ -18,12 +18,13 @@ Teile: `> vor`, `> sendung`, `> frage`, je Verdacht `> schluss Kennung`, `> fals
 |---|---|
 | `nebel: Text \| text` | eine Rolle oder jemand aus dem Studio spricht |
 | `! kokos 6 \| … \| …` | roter Einsatz, sechsmal antippen |
+| `! hupe 3 takt 3-8` | ein Rhythmus: Er wird vorgemacht, dann macht man ihn nach. Die Zahlen sind die Abstände in Zehntelsekunden. Es zählt nur das Verhältnis, nicht das Tempo; die Takte einer Folge müssen sich deutlich unterscheiden (der Test rechnet nach) |
 | `! erbsen an`, `! erbsen aus` | läuft ab hier, bis es enden soll |
 | `! telefon 2s` | zwei Sekunden drücken |
 | `! still 4s` | nichts anfassen |
 | `! frei` | irgendein Ding; darunter eingerückt `  ding rolle: Text \| text` für eigene Antworten, sonst antwortet der Stegreif |
 | `~ dame 4` | diesen Einsatz macht Poldi selbst |
-| `musik nebelauf`, `nebelbruecke`, `nebelschluss` | Musik |
+| `musik nebelauf`, `nebelbruecke`, `nebelschluss`, `fipsauf`, `fipsschluss` | Musik |
 | `klang lachen` | Leni lacht, einmal in jeder Sendung |
 | `klang handtasche` | ihre Handtasche geht zu |
 
@@ -51,6 +52,12 @@ Aus `kurz.txt` setzt `lib/auf_sendung/kurzkrimi.dart` jeden Tag einen neuen Fall
 ## Was dahintersteckt
 
 Poldis Hand war nie verbrannt. Dreißig Jahre stand er am Tisch, wenn das Licht rot war, und Leni saß neben der Tür. Jetzt sitzt er neben ihr. Jede Woche verschwindet die letzte Seite des Manuskripts: Leni nimmt sie mit, ohne sie zu lesen. „Solange ich es nicht weiß, geht es weiter.“ Sie stirbt im März 1959. In Folge zehn lacht niemand mehr, auch nicht, wenn etwas danebengeht. Ihr zweites Lachen aus Folge neun liegt auf Ferdls Band; wohin es kommt, erzählt der Ohrenzeuge.
+
+Die zweite Staffel beginnt ein halbes Jahr später. Auf den Rückseiten der neun letzten Seiten hat Leni mit Bleistift notiert, was sie jede Woche gehört hat, und das war nie das Stück: „Das Pferd war heute ein Herz. Auf einem Schiff.“ Aus jeder Rückseite wird eine Reise. Poldi bringt die Blätter einzeln aus dem Archiv und bleibt jedes Mal ein Stück näher am Tisch (`studio_bild.dart`). In jeder Folge bleibt die Stelle frei, an der Leni früher gelacht hat. In Folge 19 klopft es dort, in Folge 20 gehört sie dem, der am Tisch steht. Danach lädt Ferdl ihn „am Samstag um sieben“ in Studio zwei ein: Das ist die letzte Kiste im Ohrenzeugen.
+
+## Mitschnitt verschicken
+
+Nach jeder Sendung lässt sich der Mitschnitt als Link verschicken (`/auf-sendung?band=…`, `lib/auf_sendung/bandpost.dart`). Darin steht nur, wer wann welchen Satz sagte und was am Tisch zu hören war. Die Sätze sind nach ihrer Reihenfolge in Folge und Besetzung nummeriert, und eine Prüfsumme über alle Texte steht davor: Wird an einer Folge oder an den Stegreifsätzen etwas geändert, laufen ältere Links dazu nicht mehr, und die Seite sagt das auch.
 
 ## Dein eigener Fall
 

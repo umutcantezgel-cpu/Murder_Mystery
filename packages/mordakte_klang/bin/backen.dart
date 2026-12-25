@@ -61,6 +61,10 @@ Future<void> main(List<String> args) async {
     if (namen.isNotEmpty && !namen.contains(name) && !namen.contains('szenen')) continue;
     await schreibe(name, szenenKlang(name), 2, mono: true);
   }
+  // Nur für die Werkstatt: Daraus mischt `peil.py` die Sendungen im Peilwagen.
+  for (final name in wav == null ? const <String>[] : funkNamen) {
+    if (namen.contains(name) || namen.contains('funk')) await schreibe(name, funkKlang(name), 2, mono: true);
+  }
   for (final e in fernNamen.entries) {
     if (namen.isNotEmpty && !namen.contains(e.key) && !namen.contains('ferne')) continue;
     for (var v = 1; v <= e.value; v++) {

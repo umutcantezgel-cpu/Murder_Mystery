@@ -1,0 +1,40 @@
+nacht zahlen | Zwölf, sieben, Marie | Twelve, Seven, Marie
+datum Donnerstag, 10. Dezember 1959 | Thursday, 10 December 1959
+unter Diese Stimme hat keine Hörer. Sie hat Kunden. | This voice has no listeners. It has customers.
+uhr 21:00
+minuten 45
+start apostel
+scheu 21
+ohnewahl
+sender zahl rennweg musik=peil_traeger
+  zahl: Achtung. Achtung. | Attention. Attention.
+  zahl: Zwölf. Sieben. Marie. | Twelve. Seven. Marie.
+  ~ lift | Ein Aufzug hält. Eine Gittertür. | A lift stops. A folding gate.
+  zahl: Vier. Neun. Gustav. | Four. Nine. Gustav.
+  zahl: Grau fährt. Grau fährt. | Grey is moving. Grey is moving.
+  zahl: Zwölf. Sieben. Marie. Ende. | Twelve. Seven. Marie. Over.
+
+> vor
+sperl: Seit vier Wochen wird in den Villen am Rennweg eingebrochen. Immer dort, wo gerade niemand ist. | For four weeks there have been burglaries in the villas along Rennweg. Always where nobody happens to be at home.
+vrba: Und das hat mit uns zu tun? | And that has something to do with us?
+sperl: Jemand sagt den Einbrechern über Funk, wann sie wohin sollen. „Grau fährt.“ Das sind wir. | Somebody tells the burglars by radio when to go where. “Grey is moving.” That is us.
+vrba: Dann schalten sie ab, sobald wir in die Gasse biegen. | So they switch off as soon as we turn into the street.
+sperl: Ja. Diesmal müssen wir es aus der Entfernung wissen. | Yes. This time we have to know it from a distance.
+
+> tuer
+vrba: Die Tür steht offen. | The door is open.
+sperl: Der Apparat ist noch warm. Sie ist über den Hof. | The set is still warm. She has gone through the yard.
+vrba: Da steht noch ein Tee. | There is some tea left.
+sperl: Und hier liegt der Zettel für heute. Zwölf, sieben, Marie. Vier, neun, Gustav. | And here is tonight's note. Twelve, seven, Marie. Four, nine, Gustav.
+vrba: Zwölf ist die Hausnummer. Sieben ist die Uhrzeit. | Twelve is the number of the house. Seven is the time.
+sperl: Und wer ist Marie? | And who is Marie?
+vrba: Im Zwölferhaus wohnt die Frau Kommerzialrat Lang. Marie ist der Hund. Der muss um sieben hinaus. | Number twelve is where Mrs Lang lives. Marie is the dog. It has to go out at seven.
+sperl: Dann rufe ich jetzt auf Nummer vier an. Es ist zehn vor neun. | Then I shall telephone number four now. It is ten to nine.
+
+> nach
+sperl: Die Polizei hat zwei Männer mit einem Teppich festgenommen. Die Stimme ist fort. | The police have arrested two men with a carpet. The voice is gone.
+vrba: Die kommt wieder. Wer so deutlich spricht, gibt nicht auf. | She will be back. Anyone who speaks that clearly does not give up.
+sperl: Merken Sie sich die Zahlen. Und Frau Vrba: Lassen Sie den Wagen umspritzen. | Remember those numbers. And Mrs Vrba: have the van repainted.
+
+> tipp
+vrba: Näher als bis zur Ungargasse dürfen wir nicht heran. Peilen Sie von zwei Seiten, und dann läuten wir ohne Vorwarnung. | We must not get any closer than Ungargasse. Take your lines from two sides, and then we ring without warning.

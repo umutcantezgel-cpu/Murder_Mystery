@@ -87,14 +87,17 @@ class Wertung {
   int guete = 0, zahl = 0;
   bool daneben = false, fehlt = false, zuviel = false, abgebrochen = false;
 
+  /// Der Takt war ein anderer.
+  bool verschlagen = false;
+
   /// Was stattdessen zu hören war.
   String? statt;
 }
 
 /// Eine Stelle im Mitschnitt.
-typedef Tonstelle = ({int ms, Rede? rede, void Function()? klang});
+typedef Tonstelle = ({int ms, Rede? rede, Ton? klang});
 
-enum _Aus { gut, falsch, fehlt, zuviel }
+enum _Aus { gut, falsch, fehlt, zuviel, takt }
 
 /// Der offene Einsatz.
 class _Fenster {
@@ -103,6 +106,9 @@ class _Fenster {
   final Wertung wertung;
   int ab;
   int? erster, letzter, seit;
+
+  /// Wann geschlagen wurde, wenn es auf den Takt ankommt.
+  final List<int> schlaege = [];
   final Completer<(_Aus, String?)> aus = Completer();
 }
 
@@ -134,6 +140,9 @@ abstract class Vorgang extends ChangeNotifier {
   /// Führt dieses Gerät Regie?
   bool get leitet;
 
+  /// Nimmt der Tisch Hände an? Beim Abspielen eines Bandes nicht.
+  bool get spielbar => true;
+
   /// Das Stück wartet auf jeden Einsatz, so lange es sein muss.
   bool get geduld;
 
@@ -142,10 +151,16 @@ abstract class Vorgang extends ChangeNotifier {
   int get zahl;
   double get frist;
 
+  /// Der Takt, um den es geht, wird gerade vorgemacht: so viele Schläge waren schon zu hören. Sonst `null`.
+  int? get vorgemacht;
+
   int _geduldMs(Einsatzzeile z) => switch (z.art) {
         Einsatzart.aus || Einsatzart.frei => 6500,
-        _ => folge.nr == 1 ? 6000 : 4000,
+        _ => folge.zweite ? 7000 : (folge.nr == 1 ? 6000 : 4000),
       };
+
+  /// So schnell muss man sein, damit es auf den Punkt ist. Wo alles anders klingt, darf man fertig lesen.
+  int get _puenktlichMs => folge.zweite ? 2200 : 1300;
 
   /// Wie viel Geduld die Schauspieler noch haben (1 voll, 0 leer), wenn [z] seit [um] Millisekunden offen ist;
   /// bei Stille und beim Drücken, wie viel geschafft ist.
@@ -169,6 +184,9 @@ abstract class Vorgang extends ChangeNotifier {
   /// Alles auf den Punkt, live, und der Täter dazu.
   bool get gold => !geduld && richtig && wertungen.every((w) => w.guete == 2 && !w.daneben);
 
+  /// Musik und Handtasche; gelacht wird in [Regie._lache].
+  void einspiel(Einspiel e) => e.musik || e.name == 'handtasche' ? Einspielton(e.name).spiel(tisch) : null;
+
   void aufSendung();
   void waehle(String id);
   void ueberspringe();
@@ -182,7 +200,7 @@ class Regie extends Vorgang {
   Regie(super.folge, super.ensemble, super.sprecher, {this.geduld = false, List<String>? dinge, int Function()? uhr, math.Random? zufall}) : _zufall = zufall ?? math.Random() {
     final s = Stopwatch()..start();
     _jetzt = uhr ?? () => s.elapsedMilliseconds;
-    tisch = Tisch(dinge ?? folge.tisch, jetzt: () => _jetzt())..melde = _griff..schreibe = (was) => _schreib(klang: was);
+    tisch = Tisch(dinge ?? folge.tisch, jetzt: () => _jetzt())..melde = _griff..schreibe = (ton) => _schreib(klang: ton);
   }
 
   @override
@@ -213,6 +231,9 @@ class Regie extends Vorgang {
   /// Wie oft schon, bei Einsätzen mit einer Zahl.
   @override
   int get zahl => _offen?.wertung.zahl ?? 0;
+
+  @override
+  int? vorgemacht;
 
   @override
   double get frist {
@@ -388,18 +409,15 @@ class Regie extends Vorgang {
   }
 
   Future<void> _einspiel(Einspiel e, int l) async {
-    void spiel(void Function() was) {
-      was();
-      _schreib(klang: was);
-    }
-
     if (e.musik) {
-      spiel(() => einspiel(e));
-      return _pause(switch (e.name) { 'nebelauf' => 10400, 'nebelbruecke' => 3600, _ => 2500 }, l);
+      einspiel(e);
+      _schreib(klang: Einspielton(e.name));
+      return _pause(switch (e.name) { 'nebelauf' || 'fipsauf' => 10400, 'nebelbruecke' => 3600, _ => 2500 }, l);
     }
     switch (e.name) {
       case 'handtasche':
-        spiel(() => einspiel(e));
+        einspiel(e);
+        _schreib(klang: Einspielton(e.name));
         return _pause(1700, l);
       case 'lachen':
         _lache(immer: true);
@@ -407,29 +425,20 @@ class Regie extends Vorgang {
     }
   }
 
-  /// Musik und Handtasche; gelacht wird in [_lache].
-  static void einspiel(Einspiel e) {
-    if (e.musik) return Klang.instanz.stich('stich_${e.name}', weichen: 0);
-    if (e.name == 'handtasche') Klang.instanz.bandKlang('tisch_tasche', lage: 0.8, laut: 1.3);
-  }
-
-  static void lache(int n, {bool laut = false}) => Klang.instanz.bandKlang('eigen_kicher$n', lage: 0.75, laut: laut ? 1.3 : 1);
-
   /// Hört jedes Lachen mit, für die Geräte der anderen.
   void Function(int n, bool laut)? beiLachen;
 
   void _lampe() => Klang.instanz.bandKlang('tisch_licht', lage: 0.5);
 
-  /// Leni lacht. Seit dem April sitzt niemand mehr neben der Tür.
+  /// Leni lacht, solange sie neben der Tür sitzt.
   void _lache({bool immer = false}) {
-    if (folge.nr == 10 || !immer && _jetzt() - _gelacht < 5000) return;
+    if (!folge.mitLeni || !immer && _jetzt() - _gelacht < 5000) return;
     _gelacht = _jetzt();
     if (!immer) lacher++;
     final n = 1 + _zufall.nextInt(2);
-    void was() => lache(n, laut: immer);
-    was();
+    final ton = Lachton(n, laut: immer)..spiel(tisch);
     beiLachen?.call(n, immer);
-    _schreib(klang: was);
+    _schreib(klang: ton);
   }
 
   Future<void> _poldiSelbst(Einsatzzeile z, int l) async {
@@ -454,6 +463,10 @@ class Regie extends Vorgang {
     }
     for (var versuch = 0; versuch < 3; versuch++) {
       w.zahl = 0;
+      if (z.takt.isNotEmpty) {
+        await _vormachen(z, l);
+        if (l != _lauf || _weg) return;
+      }
       final o = _offen = _Fenster(z, w, _jetzt());
       for (final g in schon) {
         if (!o.aus.isCompleted) _griff(g);
@@ -466,7 +479,7 @@ class Regie extends Vorgang {
       _neu();
       switch (aus) {
         case _Aus.gut:
-          if (w.daneben) w.guete = math.min(1, w.guete);
+          if (w.daneben || w.verschlagen) w.guete = math.min(1, w.guete);
           if (z.art == Einsatzart.frei && ding != null) {
             await _pause(Dinge.nachMs(ding), l);
             if (z.antworten[ding] case final r?) {
@@ -500,8 +513,41 @@ class Regie extends Vorgang {
           _lache();
           await _pause(400, l);
           return _ausDemBecken(ensemble.zuviel, z.ding, l);
+        case _Aus.takt:
+          w
+            ..verschlagen = true
+            ..guete = 0;
+          await _pause(300, l);
+          // Sie bitten darum, und dann hört man ihn noch einmal. Beim dritten Mal lassen sie es gelten.
+          if (versuch < 2) await _ausDemBecken(ensemble.takt, z.ding, l);
       }
     }
+  }
+
+  /// Ferdl spielt den Takt im Kopfhörer vor; auf dem Band ist davon nichts. Wer schon mitklopft, stört niemanden.
+  Future<void> _vormachen(Einsatzzeile z, int l) async {
+    vorgemacht = 0;
+    _neu();
+    await _pause(600, l);
+    for (var i = 0; i < z.mal && l == _lauf && !_weg; i++) {
+      tisch.klopf(z.ding, vor: true);
+      vorgemacht = i + 1;
+      _neu();
+      await Future<void>.delayed(Duration(milliseconds: i < z.takt.length ? z.takt[i] * 100 : 700));
+      if (haelt && !_weg) {
+        await _weiter!.future;
+        i = -1; // Nach der Pause von vorn.
+      }
+    }
+    vorgemacht = null;
+  }
+
+  /// Wie weit die Schläge vom Takt weg sind, unabhängig davon, wie schnell jemand klopft: 0 genau, ab 0,2 ein anderer.
+  static double abweichung(List<int> schlaege, List<int> takt) {
+    if (schlaege.length != takt.length + 1) return 1;
+    final von = schlaege.last - schlaege.first, soll = takt.fold(0, (s, x) => s + x);
+    if (von <= 0) return 1;
+    return [for (final (i, t) in takt.indexed) ((schlaege[i + 1] - schlaege[i]) / von - t / soll).abs()].reduce(math.max);
   }
 
   void _griff(Griff g) {
@@ -510,7 +556,7 @@ class Regie extends Vorgang {
     if (o == null) return _dazwischengefunkt(g);
     final z = o.zeile, w = o.wertung, meins = g.ding == z.ding, ab = g.art == Griffart.griff || g.art == Griffart.an;
     void gut(int ms) {
-      w.guete = geduld || ms - o.ab <= 1300 ? 2 : 1;
+      w.guete = geduld || ms - o.ab <= _puenktlichMs ? 2 : 1;
       o.aus.complete((_Aus.gut, g.ding));
     }
 
@@ -530,7 +576,8 @@ class Regie extends Vorgang {
         w.zahl++;
         o
           ..erster ??= g.ms
-          ..letzter = g.ms;
+          ..letzter = g.ms
+          ..schlaege.add(g.ms);
         _neu();
       case Einsatzart.an:
         if (!ab) return;
@@ -549,7 +596,7 @@ class Regie extends Vorgang {
           _neu();
         } else if (o.seit case final seit?) {
           final anteil = (g.ms - seit) / z.dauer.inMilliseconds;
-          w.guete = anteil < 0.55 ? 1 : (geduld || o.erster! - o.ab <= 1300 ? 2 : 1);
+          w.guete = anteil < 0.55 ? 1 : (geduld || o.erster! - o.ab <= _puenktlichMs ? 2 : 1);
           o.aus.complete((_Aus.gut, null));
         }
     }
@@ -557,6 +604,7 @@ class Regie extends Vorgang {
 
   /// Etwas klingt, während jemand spricht.
   void _dazwischengefunkt(Griff g) {
+    if (vorgemacht != null) return;
     if (g.art == Griffart.los || g.art == Griffart.still) {
       if (_vorab.isNotEmpty) _vorab = [..._vorab, g];
       return;
@@ -590,7 +638,12 @@ class Regie extends Vorgang {
       case Einsatzart.mal when w.zahl > 0:
         final still = _jetzt() - o.letzter!;
         if (still < (w.zahl < z.mal ? 1500 : 480)) return;
-        final puenktlich = geduld || o.erster! - o.ab <= 1300;
+        final puenktlich = geduld || o.erster! - o.ab <= _puenktlichMs;
+        if (z.takt.isNotEmpty) {
+          final weit = abweichung(o.schlaege, z.takt);
+          w.guete = weit <= 0.12 && puenktlich ? 2 : 1;
+          return aus(weit < 0.2 ? _Aus.gut : _Aus.takt);
+        }
         w.guete = w.zahl == z.mal ? (puenktlich ? 2 : 1) : (w.zahl * 2 >= z.mal ? 1 : 0);
         aus(w.zahl > z.mal + (z.mal > 3 ? 1 : 0) ? _Aus.zuviel : _Aus.gut);
       case Einsatzart.still:
@@ -644,7 +697,7 @@ class Regie extends Vorgang {
     if (!_weg) _neu();
   }
 
-  void _schreib({Rede? rede, void Function()? klang}) {
+  void _schreib({Rede? rede, Ton? klang}) {
     if (rot && !haelt) mitschnitt.add((ms: _jetzt() - _bandAb, rede: rede, klang: klang));
   }
 
@@ -671,17 +724,30 @@ class Regie extends Vorgang {
 
 /// Spielt den Mitschnitt ab. Wo zu lange nichts war, schneidet Ferdl.
 class Wiedergabe extends ChangeNotifier {
-  Wiedergabe(this.stellen, this.sprecher);
+  Wiedergabe(this.stellen, this.sprecher, this.tisch, {this.zeigt = false});
   final List<Tonstelle> stellen;
   final Sprecher sprecher;
+  final Tisch tisch;
+
+  /// Rührt sich auch der Tisch?
+  final bool zeigt;
   Timer? _naechste;
   int stelle = -1;
-  bool _weg = false;
+  bool _weg = false, haelt = false;
 
   bool get laeuft => stelle >= 0;
   Rede? rede;
 
-  static const _laengstePause = 1600;
+  /// Hört mit, was als Nächstes kommt; am Ende `null`.
+  ValueChanged<Tonstelle?>? beiTon;
+
+  static const laengstePause = 1600;
+
+  /// So lange nach [s] kommt die nächste Stelle, wenn es in der Sendung [warte] Millisekunden waren.
+  static int pause(Tonstelle s, int warte, Sprecher sprecher) {
+    final ende = s.rede == null ? 0 : sprecher.dauer(s.rede!.rolle, s.rede!.text.text).inMilliseconds;
+    return warte.clamp(0, math.max(laengstePause, ende + 700));
+  }
 
   void los() {
     halt();
@@ -691,36 +757,62 @@ class Wiedergabe extends ChangeNotifier {
   }
 
   void _dran() {
-    if (_weg || !laeuft) return;
+    if (_weg || !laeuft || haelt) return;
     if (stelle >= stellen.length) return halt();
     final s = stellen[stelle];
     if (s.rede case final r?) {
       rede = r;
-      notifyListeners();
       unawaited(sprecher.sag(r.rolle, r.text.text));
     }
-    s.klang?.call();
-    final jetzt = s.ms, ende = s.rede == null ? 0 : sprecher.dauer(s.rede!.rolle, s.rede!.text.text).inMilliseconds;
+    if (s.klang case final t?) {
+      t.spiel(tisch);
+      if (zeigt) tisch.zeige(t);
+    }
+    beiTon?.call(s);
+    if (s.rede != null) notifyListeners();
     stelle++;
-    final warte = stelle < stellen.length ? stellen[stelle].ms - jetzt : 1500;
-    _naechste = Timer(Duration(milliseconds: warte.clamp(0, math.max(_laengstePause, ende + 700))), _dran);
+    _naechste = Timer(Duration(milliseconds: pause(s, stelle < stellen.length ? stellen[stelle].ms - s.ms : 1500, sprecher)), _dran);
+  }
+
+  /// Hält das Band an oder lässt es weiterlaufen; der letzte Satz kommt dann noch einmal.
+  void halte(bool ja) {
+    if (!laeuft || ja == haelt) return;
+    haelt = ja;
+    if (ja) {
+      _naechste?.cancel();
+      _still();
+    } else {
+      final ab = stellen.take(stelle).toList().lastIndexWhere((s) => s.rede != null);
+      if (ab >= 0) stelle = ab;
+      _dran();
+    }
+    notifyListeners();
+  }
+
+  void _still() {
+    sprecher.stopp();
+    Klang.instanz
+      ..bandHalt()
+      ..dauertoene();
+    if (zeigt) tisch.zeige(const Laufton({}));
   }
 
   void halt() {
     _naechste?.cancel();
     if (!laeuft) return;
     stelle = -1;
+    haelt = false;
     rede = null;
-    sprecher.stopp();
-    Klang.instanz
-      ..bandHalt()
-      ..dauertoene();
-    if (!_weg) notifyListeners();
+    _still();
+    if (_weg) return;
+    beiTon?.call(null);
+    notifyListeners();
   }
 
   @override
   void dispose() {
     _weg = true;
+    beiTon = null;
     halt();
     super.dispose();
   }

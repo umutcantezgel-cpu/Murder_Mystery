@@ -401,6 +401,15 @@ void main() {
     expect(_gewaehlt(), 'Karte');
   });
 
+  testWidgets('Hält eine Fläche die Tasten, rückt Eingabe erst den Hauptknopf in den Rahmen und drückt ihn dann', (t) async {
+    var los = 0;
+    await _zeigen(t, Focus(autofocus: true, child: Center(child: MKnopf(text: 'Rotes Licht an', onPressed: () => los++))));
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect((_gewaehlt(), los), ('Rotes Licht an', 0));
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect(los, 1);
+  });
+
   testWidgets('Nach einem Klick mit der Maus hören die nächsten Schritte noch auf die Tasten', (t) async {
     final nr = ValueNotifier(1);
     await _zeigen(
@@ -426,5 +435,31 @@ void main() {
   test('Niemand legt die Wahl an MFokus.loslassen vorbei ab', () {
     final orte = [for (final f in Directory('lib').listSync(recursive: true)) if (f is File && f.path.endsWith('.dart') && !f.path.endsWith('m_fokus_fang.dart') && f.readAsStringSync().contains('unfocus()')) f.path];
     expect(orte, isEmpty);
+  });
+
+  testWidgets('Die Szene hinter den Knöpfen fängt „hoch“ und „runter“ nicht ab, erst danach ist sie dran', (t) async {
+    final szene = FocusNode(debugLabel: 'Szene');
+    addTearDown(szene.dispose);
+    MFokus.alsSzene(szene);
+    await _zeigen(
+      t,
+      Stack(
+        children: [
+          Positioned.fill(child: FocusScope(child: Focus(focusNode: szene, child: const SizedBox.expand()))),
+          Positioned(left: 20, top: 20, child: MKnopf(text: 'Oben', onPressed: () {})),
+          Positioned(left: 20, bottom: 20, child: MKnopf(text: 'Unten', onPressed: () {})),
+        ],
+      ),
+    );
+    FokusRahmen.zeigen();
+    FokusRahmen.waehle(Focus.of(t.element(find.text('Unten'))));
+    await t.pump();
+    await _taste(t, LogicalKeyboardKey.arrowUp);
+    expect(_gewaehlt(), 'Oben');
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'Unten');
+    // Seitwärts liegt nur noch die Karte.
+    await _taste(t, LogicalKeyboardKey.arrowRight);
+    expect(szene.hasPrimaryFocus, isTrue);
   });
 }

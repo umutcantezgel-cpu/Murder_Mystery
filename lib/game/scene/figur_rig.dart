@@ -112,9 +112,9 @@ class FigurRig {
     }
     _kopf(c, p);
     if (p.schirm) _schirm(c, p);
-    // Beim Schluck liegt die Tasse vor dem Gesicht: den Arm noch einmal darüber.
-    // Die Lupe im Jubel hält er neben den Hut.
-    if ((p.schluck > 0.35 || p.taetigkeit == Taetigkeit.jubel) && p.grad > 0.4) {
+    // Beim Schluck liegt die Tasse vor dem Gesicht, der Hörer am Ohr: den Arm noch einmal
+    // darüber. Die Lupe im Jubel hält er neben den Hut.
+    if (p.armVorKopf) {
       final gestenSeite = p.profil ? p.nahSeite : (p.seite >= 0 ? 1.0 : -1.0);
       _arm(c, p, gestenSeite, hinten: false);
     }
@@ -230,7 +230,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, seil, kette }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz, putzen, wischen, fegen, stricken, lesen, einschenken, telefon, schlafen, lauschen, seil, kette }
 
 /// Bei einer Lehne zum Betrachter kommen erst die Beine, dann das Möbel, dann der Rest.
 enum SitzTeil { ganz, beine, rumpf }
@@ -277,8 +277,9 @@ class _Pose {
     final roh = sp < 1 ? math.sin(sp * math.pi) : 0.0;
     schluck = taetigkeit == Taetigkeit.tasse ? roh * roh * (3 - 2 * roh) : 0.0;
     blickRunter = switch (taetigkeit) {
-          Taetigkeit.uhr || Taetigkeit.notiz => 1.0,
-          Taetigkeit.zeitung => 0.7,
+          Taetigkeit.uhr || Taetigkeit.notiz || Taetigkeit.lesen || Taetigkeit.schlafen => 1.0,
+          Taetigkeit.zeitung || Taetigkeit.putzen || Taetigkeit.stricken || Taetigkeit.einschenken => 0.7,
+          Taetigkeit.wischen || Taetigkeit.fegen => 0.5,
           Taetigkeit.tasse => 0.35 * (1 - schluck),
           _ => 0.0,
         } *
@@ -291,6 +292,8 @@ class _Pose {
               // Zweimal kurz nicken, dann wieder ruhig zuhören.
               Taetigkeit.zuhoeren => tz % 2.6 < 0.9 ? math.pow(math.sin(tz % 2.6 / 0.9 * 2 * math.pi), 2) * 1.0 : 0.0,
               Taetigkeit.lachen => -0.6 + math.sin(tz * 15) * 0.25,
+              // Der Kopf sinkt mit jedem Atemzug ein wenig.
+              Taetigkeit.schlafen => 0.9 + math.sin(tz * 1.2) * 0.45,
               _ => 0.0,
             } *
             this.grad;
@@ -309,7 +312,7 @@ class _Pose {
     wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
-    blinzeln = schlaeft || takt < 0.11;
+    blinzeln = schlaeft || takt < 0.11 || (taetigkeit == Taetigkeit.schlafen || taetigkeit == Taetigkeit.lauschen) && this.grad > 0.5;
   }
 
   final FigurAussehen a;
@@ -343,6 +346,9 @@ class _Pose {
   final double tz;
 
   late final double schluck, blickRunter;
+
+  /// Die Hand ist am Gesicht und liegt davor.
+  bool get armVorKopf => grad > 0.4 && (schluck > 0.35 || taetigkeit == Taetigkeit.jubel || taetigkeit == Taetigkeit.telefon);
 
   /// Wie sehr die Figur gerade redet, wie weit der Mund dabei offen steht und
   /// wie sehr sie lacht (0..1).

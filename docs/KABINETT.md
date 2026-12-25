@@ -11,6 +11,7 @@ Ein Schrank voller Schubladen (`/kabinett`, Plakat auf der Startseite, Rätselsc
 - **Spielstand**: eine Zeile `kabinett` im `MetaStore`.
 - **Adressen**: `/kabinett?aufgabe=lampen-3-2n9c` eine geschickte Aufgabe, `?tag=heute` oder `?tag=2026-12-24` eine Runde, `?fach=lampen` eine Schublade, `?turnier=1` das Turnier.
 - **Turnier** (`turnier.dart`, `turnier_seite.dart`): zwei bis sechs Leute an einem Gerät. Wer hinten liegt, zieht eine von drei Schubladen, alle lösen daraus eine eigene Aufgabe gleicher Stufe. Punkte: der Stempel (3, 2, 1), dazu 2 für die schnellste Lösung und ab drei Leuten 1 für die zweitschnellste. Ohne `auswahl`, `tischordnung` und `stille`, dort sieht oder hört man beim Zusehen zu viel. Stempel im eigenen Stand gibt es im Turnier nicht.
+- **Um die Wette** (`gemeinsam/`, Route `/kabinett/runde`, treffen über `/gemeinsam?ziel=kabinett`): zwei bis acht Leute, jeder am eigenen Gerät, alle lösen zugleich dieselbe Aufgabe. Wer hinten liegt, sucht die Schublade aus, die anderen tippen an, was sie sich wünschen. Sobald jemand fertig ist, bleiben den anderen 60, 90 oder 120 Sekunden, je nach Stufe. Punkte wie im Turnier; jedes Gerät stoppt seine Zeit selbst. Wer fertig ist, darf den anderen zwei Streiche schicken (`streich.dart`): Sie liegen nur über dem Bild und fangen nie Eingaben ab. Hier fehlen zusätzlich alle Aufgaben zum Hinhören und Klopfen (`Wetttisch.ungeeignet`), weil alle zugleich spielen. Gelöste Stufen zählen im eigenen Stand.
 
 ## Inhalt schreiben
 
@@ -36,6 +37,7 @@ flutter test --no-pub test/kabinett         # baut jede Art auf jeder Stufe und 
 ```bash
 NUR=lampen,reihe STUFE=5 SAAT=7 GERAET=pc flutter test --no-pub tool/bild/kabinett_bogen_test.dart   # frische Aufgaben
 NUR=schrank,lade,stempel,tag,runde,turnier5 flutter test --no-pub tool/bild/kabinett_seite_test.dart          # die Seite selbst
+LEUTE=8 KLEIN=1 SPRACHE=en flutter test --no-pub tool/bild/wettrunde_test.dart   # um die Wette, ein ganzes Spiel über mehrere Geräte
 ```
 
 Plakat und Hintergrund: `tool/bild/kabinett_plakat_test.dart`.

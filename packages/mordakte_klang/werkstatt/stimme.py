@@ -449,11 +449,53 @@ def sendezeilen(repo):
 
 
 def sendung(repo, arbeit):
-    """Die zehn Hörspiele und die Sätze aus dem Stegreif, je ein Band wie bei den Kapiteln."""
+    """Die Hörspiele und die Sätze aus dem Stegreif, je ein Band wie bei den Kapiteln."""
     alle = {f'kapitel/{band}': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)} for band, z in sendezeilen(repo).items()}
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print({b.split('/')[1]: len(t) for b, t in alle.items()}, sum(len(x.split()) for t in alle.values() for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
+def peilzeilen(repo):
+    """Der Peilwagen (content/peilwagen): Band → [(wer, Text, Rolle)]. `peilwagen` sind die Gespräche im Wagen und an den Türen,
+    `peilfunk` die Sendungen selbst. Die mischt erst `peil.py`; dort steht statt der laufenden Nummer Sender und Zeile."""
+    ordner, leute, aus = repo / 'content/peilwagen', {}, {'peilwagen': [], 'peilfunk': []}
+    zeilen = lambda name: [z.rstrip() for z in (ordner / name).read_text().splitlines() if z.strip() and not z.startswith('//')]
+    for z in zeilen('besetzung.txt') + zeilen('kurz.txt'):
+        if z.startswith('stimme '):
+            w = z.split(' | ')[0].split()
+            leute[w[1]] = [w[2], float(w[3]), *w[4:]]
+    for name in [f.name for f in sorted(ordner.glob('[0-9][0-9].txt'))] + ['immer.txt', 'kurz.txt']:
+        sender, szene, freund = None, None, None
+        for z in zeilen(name):
+            if z.startswith('> '):
+                sender, szene = None, z[2:]
+            elif z.startswith('sender '):
+                sender, szene, nr = z.split()[1], None, -1
+            elif z.startswith('freund '):
+                freund = z.split()[1]
+            elif z.startswith('  ') or szene:
+                nr = nr + 1 if sender else 0
+                m = re.match(r'\s*([a-z0-9]+)(?: [a-z0-9]+)?: (.+)', z)
+                if not m:
+                    continue
+                wer, text = m[1], m[2].split(' | ')[KURZ != 'de'].strip()
+                # In der letzten Nacht hört man alle nur über Funk, außer wer im Wagen und in der Küche sitzt.
+                fern = name == '16.txt' and wer not in ('vrba', 'sperl', 'poldi')
+                # Was ein Freund durchgibt, sagt er einmal und nicht im Kreis: Das liegt bei den Gesprächen.
+                funk = sender and not freund
+                aus['peilfunk' if funk else 'peilwagen'].append((wer, text, [*leute[wer][:2], 'sender'] if fern else leute[wer], f'{sender}.{nr}' if funk else None))
+                freund = None
+    return aus
+
+
+def peilwagen(repo, arbeit, band='peilwagen'):
+    """Was im Peilwagen gesagt wird. [band] `peilfunk`: was die Sender senden."""
+    z = peilzeilen(repo)[band]
+    alle = {f'kapitel/{band}': {f'rede|{wer}|{wo or i}|{json.dumps(r)}': t for i, (wer, t, r, wo) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print(band, len(z), 'Zeilen,', sum(len(t.split()) for _, t, *_ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
 def am_stueck(zeilen):
@@ -1153,6 +1195,8 @@ def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
+    if kennung == 'peilwagen':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in sendezeilen(repo)[kennung]}
     if kennung.startswith('wachen_'):
@@ -1223,4 +1267,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

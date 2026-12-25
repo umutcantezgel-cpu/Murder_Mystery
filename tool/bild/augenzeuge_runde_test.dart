@@ -105,7 +105,7 @@ void main() {
     await zeige(const GemeinsamSeite(ziel: RundenKapitel.augenzeuge));
     await warte(12);
     await bild('treffen');
-    b.ben.beginne(RundenKapitel.amBahnuebergang());
+    b.ben.beginne(RundenKapitel.spiel(RundenKapitel.augenzeuge));
     await warte();
     await zeige(ZeugenrundeSeite(vorrat: vorrat));
     await warte(12);

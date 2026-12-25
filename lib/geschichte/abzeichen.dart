@@ -61,7 +61,12 @@ enum Abzeichen {
   mikrofon(Icons.mic_rounded),
   sendeschluss(Icons.radio_rounded),
   finger(Icons.back_hand_rounded),
-  stammhoerer(Icons.today_rounded);
+  stammhoerer(Icons.today_rounded),
+  weltreise(Icons.luggage_rounded),
+  antenne(Icons.settings_input_antenna_rounded),
+  genehmigung(Icons.verified_user_rounded),
+  haeferl(Icons.coffee_rounded),
+  nachtzulage(Icons.airport_shuttle_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -110,6 +115,11 @@ enum Abzeichen {
         sendeschluss => l.abzeichen_sendeschluss,
         finger => l.abzeichen_finger,
         stammhoerer => l.abzeichen_stammhoerer,
+        weltreise => l.abzeichen_weltreise,
+        antenne => l.abzeichen_antenne,
+        genehmigung => l.abzeichen_genehmigung,
+        haeferl => l.abzeichen_haeferl,
+        nachtzulage => l.abzeichen_nachtzulage,
       };
 
   String text(L l) => switch (this) {
@@ -152,6 +162,11 @@ enum Abzeichen {
         sendeschluss => l.abzeichen_sendeschluss_text,
         finger => l.abzeichen_finger_text,
         stammhoerer => l.abzeichen_stammhoerer_text,
+        weltreise => l.abzeichen_weltreise_text,
+        antenne => l.abzeichen_antenne_text,
+        genehmigung => l.abzeichen_genehmigung_text,
+        haeferl => l.abzeichen_haeferl_text,
+        nachtzulage => l.abzeichen_nachtzulage_text,
       };
 }
 
@@ -207,6 +222,11 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.donner => zahl(m.sendungen.length, 1),
         Abzeichen.mikrofon => zahl(m.sendungen.values.where((s) => s == 4).length, 3),
         Abzeichen.sendeschluss => zahl(m.sendungen.length, 10),
+        Abzeichen.weltreise => zahl(m.sendungen.length, 20),
+        Abzeichen.antenne => zahl(m.peilungen.length, 1),
+        Abzeichen.genehmigung => zahl(m.peilurteile.values.where((u) => u == 'genehmigt').length, 7),
+        Abzeichen.haeferl => zahl(m.peilungen.containsKey('nacht.16') ? 1 : 0, 1),
+        Abzeichen.nachtzulage => zahl(m.losePeilungen, 25),
         Abzeichen.finger => zahl(m.uebungRekord, 50),
         Abzeichen.stammhoerer => zahl(m.kurzkrimisGeloest, 20),
         _ => tat(a),

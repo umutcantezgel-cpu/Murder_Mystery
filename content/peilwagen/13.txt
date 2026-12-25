@@ -1,0 +1,53 @@
+nacht zinner | Der Telegraphist vom Semmering | The Telegraphist of Semmering
+datum Donnerstag, 28. Jänner 1960 | Thursday, 28 January 1960
+unter Ein Roman in Fortsetzungen. Der Sender ist sehr stark. | A novel in instalments. The signal is very strong.
+uhr 20:00
+minuten 50
+start posthof
+uebersteuert 14
+sender zinner post musik=peil_harmonium
+  zinner: Siebentes Kapitel. Der Telegraphist Valentin blickte auf den Semmering. | Chapter seven. Valentin the telegraphist gazed at the Semmering.
+  zinner: Der Semmering blickte zurück. | The Semmering gazed back.
+  zinner: „Adelheid“, telegraphierte er. „Stop. Ich kann nicht mehr. Stop. Oder doch. Stop.“ | “Adelheid”, he telegraphed. “Stop. I cannot go on. Stop. Or perhaps I can. Stop.”
+  ~ papier | Papier raschelt. Ein Stempel. | Paper rustles. A rubber stamp.
+  zinner: Anmerkung des Verfassers: Hier regnet es. | Author's note: it is raining here.
+  zinner: In Mürzzuschlag aber saß Adelheid am Apparat und zählte die Punkte. Es waren zu viele Striche dabei. | In Mürzzuschlag, meanwhile, Adelheid sat at her set and counted the dots. There were too many dashes among them.
+
+> vor
+sperl: Anweisung von ganz oben. Der Herr Hofrat Zinner verlangt, dass wir diesen Dichter finden. Er sagt, der Mann ist eine Schande für die Literatur. | Orders from the very top. Dr Zinner demands that we find this poet. He says the man is a disgrace to literature.
+vrba: Hat er das selbst gesagt? | Did he say so himself?
+sperl: Sehr laut. Er war ein bisschen rot im Gesicht. | Very loudly. He was slightly red in the face.
+vrba: Komisch. Der Sender ist so stark, da rührt sich die Nadel gar nicht. | Odd. The signal is so strong that the needle won't move at all.
+sperl: Dann stehen wir zu nahe. Fahren Sie ein Stück weg. | Then we are too close. Drive a little way off.
+
+> tuer
+vrba: Fünfter Stock. Sechster Stock. Herr Ingenieur, das ist unsere Dienststelle. | Fifth floor. Sixth floor. Mr Sperl, this is our own office.
+zinner: Herein, die Tür ist offen. Ach. | Come in, the door is open. Oh.
+sperl: Herr Hofrat. | Dr Zinner.
+zinner: Sperl. | Sperl.
+zinner: Ich habe gehofft, Sie finden es nicht. Und ich habe gehofft, Sie finden es. So geht es mir mit allen Kapiteln. | I was hoping you would not find it. And I was hoping you would. I feel like that about every chapter.
+zinner: Vierundzwanzig Verlage. Alle haben höflich zurückgeschrieben. Zurückschreiben ist das Gegenteil von Lesen. | Twenty-four publishers. They all wrote back politely. Writing back is the opposite of reading.
+sperl: Herr Hofrat. In Kapitel vier fährt der Zug nach Gloggnitz um sieben Uhr zwölf. In Kapitel sechs um sieben Uhr zwanzig. | Dr Zinner. In chapter four the train to Gloggnitz leaves at seven twelve. In chapter six it leaves at seven twenty.
+zinner: Sie haben Kapitel vier gehört? | You have heard chapter four?
+sperl: Alle. Seit November. Bekommt er die Adelheid? | All of them. Since November. Does he get Adelheid?
+
+> anzeige
+sperl: Ich müsste die Anzeige Ihnen zur Unterschrift vorlegen. | I should have to submit the report to you for signature.
+zinner: Ich unterschreibe alles, Sperl. Das wissen Sie. | I sign everything, Sperl. You know that.
+
+> warnung
+sperl: Ich verwarne Sie, Herr Hofrat. Hiermit. | I am giving you a warning, Dr Zinner. Hereby.
+zinner: Danke, Sperl. Das hat sich seit dreißig Jahren niemand getraut. | Thank you, Sperl. Nobody has dared to do that for thirty years.
+
+> genehmigt
+vrba: Die Genehmigungen sind vom Einunddreißiger-Jahr. Da ist eh schon Ihre Unterschrift drauf. | The licences are from nineteen thirty-one. They already have your signature on them.
+zinner: Damals habe ich noch geglaubt, dass jeder senden soll, der etwas zu sagen hat. | In those days I still believed that everybody who had something to say should broadcast.
+vrba: Dann gilt es. | Then it is valid.
+
+> nach
+sperl: Er wird sie bekommen. | He will get her.
+vrba: Wer wen? | Who will get whom?
+sperl: Der Valentin die Adelheid. In Kapitel acht. Er hat es mir im Stiegenhaus gesagt. | Valentin will get Adelheid. In chapter eight. He told me on the stairs.
+
+> tipp
+vrba: Wenn die Nadel überall oben klebt, sind wir zu nahe dran. Fahren Sie bis zur Ungargasse, und schauen Sie, wohin der Strich zurückzeigt. | If the needle is stuck at the top everywhere, we are too close. Drive as far as Ungargasse and see where the line points back to.

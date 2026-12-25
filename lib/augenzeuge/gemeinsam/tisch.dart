@@ -37,8 +37,8 @@ typedef Zeugenrunde = ({Gesicht ziel, String zeuge, int vorgabe, Map<String, Ges
 
 /// „Der Augenzeuge“, jeder am eigenen Gerät: Reihum sieht eine Person den Zug und beschreibt, alle anderen bauen zugleich.
 ///
-/// Züge: `sitz [Kennung, Name]…`, `los Zahl Male Sekunden [Gehabtes] Fassung`, und dann, immer mit der Nummer des
-/// Schritts: `andere` (neue Regel), `gesehen`, `bild Kennung`, `fertig` und `ohne` (nicht länger warten).
+/// Züge: `sitz [Kennung, Name]…`, `los Zahl Male Sekunden [Gehabtes] Fassung [Am Fenster]`, und dann, immer mit der Nummer
+/// des Schritts: `andere` (neue Regel), `gesehen`, `bild Kennung`, `fertig` und `ohne` (nicht länger warten).
 class Zeugentisch implements Tischregeln {
   Zeugentisch({required this.vorrat});
   final Zeugenvorrat vorrat;
@@ -64,6 +64,7 @@ class Zeugentisch implements Tischregeln {
   final List<Zeugenrunde> album = [];
   final Set<String> _fertig = {};
   late int _saat;
+  bool _feste = false;
   late Vorgabenstapel _stapel;
 
   /// Wer am Fenster saß und mitten in der Runde gegangen ist.
@@ -116,8 +117,8 @@ class Zeugentisch implements Tischregeln {
     switch (z.was) {
       case ['sitz', ...final wer]:
         return wer.isNotEmpty && wer.every((x) => _sitz(x) != null);
-      case ['los', int _, final int male, final int zeit, final List<Object?> gehabt, String _]:
-        return !laeuft && sitzt(von) && sitze.length >= mindestens && sitze.length <= hoechstens && male > 0 && male < 6 && zeit >= 20 && zeit <= 600 && gehabt.every((g) => g is int);
+      case ['los', int _, final int male, final int zeit, final List<Object?> gehabt, String _, ...final am]:
+        return (am.isEmpty || (am.single as List).every((x) => x is String && sitzt(x))) && !laeuft && sitzt(von) && sitze.length >= mindestens && sitze.length <= hoechstens && male > 0 && male < 6 && zeit >= 20 && zeit <= 600 && gehabt.every((g) => g is int);
       case [final String was, final int nr, ...final rest]:
         if (!laeuft || nr != schritt || ruht || !sitzt(von)) return false;
         final i = platz(von);
@@ -140,13 +141,15 @@ class Zeugentisch implements Tischregeln {
     switch (z.was) {
       case ['sitz', ...final wer]:
         _setze([for (final x in wer) _sitz(x)!]);
-      case ['los', final int saat, final int male, final int zeit, final List<Object?> gehabt, final String vorratsfassung]:
+      case ['los', final int saat, final int male, final int zeit, final List<Object?> gehabt, final String vorratsfassung, ...final am]:
         andereFassung = vorratsfassung != fassung(vorrat);
         _saat = saat;
         sekunden = zeit;
         leute = [for (final (id, name) in sitze) Mitzeuge(id, name)];
         final wer = [for (final t in leute) t.id]..shuffle(math.Random(saat));
-        reihe = [for (var i = 0; i < male; i++) ...wer];
+        // Als Nummer in einem größeren Spiel steht schon fest, wer am Fenster sitzt.
+        _feste = am.isNotEmpty;
+        reihe = _feste ? (am.single! as List).cast<String>() : [for (var i = 0; i < male; i++) ...wer];
         _stapel = Vorgabenstapel(vorrat.vorgaben.length, gehabt.cast<int>(), math.Random(saat));
         album.clear();
         runde = -1;
@@ -182,7 +185,7 @@ class Zeugentisch implements Tischregeln {
     for (final (id, name) in wer) {
       if (platz(id) == null && leute.length < hoechstens) {
         leute = [...leute, Mitzeuge(id, name)];
-        reihe = [...reihe, id];
+        if (!_feste) reihe = [...reihe, id];
       }
     }
   }

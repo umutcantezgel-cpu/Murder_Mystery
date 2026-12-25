@@ -285,6 +285,9 @@ class DiaSession extends WeltSzene implements GefuehrteSzene, SzenenSpiel {
   bool buecktSich(String npcId) => _tut(npcId) == DiaRolle.bueckt;
 
   @override
+  ({String auf, double blick})? sitzt(String npcId) => null;
+
+  @override
   String? haelt(String npcId) => _spiel[npcId]?.rolle.traegt;
 
   /// Fester Kamerapunkt (die eigene Figur bleibt unsichtbar). Der Schwenk

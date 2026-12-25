@@ -1,0 +1,118 @@
+folge 13 | Donnerstag, 19. November 1959 | Thursday, 19 November 1959
+titel Der Brunnen, der nichts sagt | The Well That Says Nothing
+unter Ein Zelt, ein Skarabäus, ein Kamel. Und viel Zeit zwischen Stein und Wasser. | A tent, a scarab, a camel. And a long time between stone and water.
+tisch erbsen muehle wanne knoechel ballon staerke schluessel stock korken
+heute erbsen | Sand | sand
+heute muehle | ein Kamel kaut | a camel chewing
+heute wanne | Wasser, weit unten | water, a long way down
+heute knoechel | Holz | wood
+heute ballon | ein Brunnenseil | a well rope
+heute staerke | Schritte im Sand | steps in the sand
+heute schluessel | Armreifen | bracelets
+heute stock | ein Spazierstock | a walking stick
+heute korken | ein Blitzlicht | a flashbulb
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle sandmann pichler -1 | Professor Sandmann | Professor Sandmann
+rolle winter kovacs 0.5 | Lady Winterbottom | Lady Winterbottom
+rolle blitz pichler 3 | Fotograf Blitz | Blitz the photographer
+
+> vor
+pichler: Wer spielt das Kamel? | Who is playing the camel?
+brandl: Der Tisch. | The table.
+pichler: Dreißig Jahre Schauspielschule, und das Kamel spielt der Tisch. | Thirty years of drama school, and the camel is played by the table.
+wessely: Du hättest es übertrieben. | You would have overdone it.
+poldi: Die Tresortür von damals quietscht heute anders. Tiefer unten. Mehr sag ich nicht. | That strongroom door from last year squeaks differently tonight. Further down. I'll say no more.
+ferdl: Herr Navratil, wollen Sie sich nicht setzen? | Mr Navratil, won't you sit down?
+poldi: Ich steh gut. | I'm all right standing.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Der Brunnen, der nichts sagt. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: The Well That Says Nothing.
+ansage: Eine Oase. Drei Zelte, vier Palmen, ein Brunnen. Der Rest ist Sand, und er kommt näher. | An oasis. Three tents, four palm trees, one well. The rest is sand, and it is coming closer.
+! erbsen an | Sand. Er rieselt an die Zelte, bis jemand sie zumacht. | Sand. It trickles against the tents until somebody closes them.
+! staerke 4 | Jemand geht darin. Vier Schritte. | Somebody walks through it. Four steps.
+nebel: Fips, in meinem Schuh ist jetzt Afrika. | Fips, I now have Africa in my shoe.
+fips: Nur ein Teil davon, Herr Kommissar. Sehen Sie, da ist unser Kamel. | Only part of it, Inspector. Look, there is our camel.
+! muehle an | Das Kamel kaut. Es hört nicht auf, nur weil jemand redet. | The camel is chewing. It does not stop just because somebody is talking.
+nebel: Es sieht mich an, als hätte es die Koffer schon gewogen. | It is looking at me as if it had already weighed the suitcases.
+! still 3s | Drei Sekunden, frei gehalten. Das Kamel darf weiterkauen. | Three seconds, kept free. The camel may go on chewing.
+sandmann: Sandmann, Altertümer! Endlich! Kommen Sie, kommen Sie! Gestern haben wir ihn gefunden: den goldenen Skarabäus! Dreitausend Jahre alt und kein Kratzer! | Sandmann, antiquities! At last! Come in, come in! Yesterday we found him: the golden scarab! Three thousand years old and not a scratch!
+! stock 2 | Er zeigt mit dem Stock auf eine Kiste. Zweimal. | He points at a box with his stick. Twice.
+sandmann: In dieser Holzkiste liegt er! Er ist zwei Millionen wert und einen Lehrstuhl! | He is in this wooden box! He is worth two million, and a professor's chair!
+winter: Winterbottom. Ich bezahle das alles hier. Den Sand hatte ich nicht bestellt. | Winterbottom. I pay for all this. I did not order the sand.
+! schluessel 2 | Ihre Armreifen. Sie klimpern, sobald sie sich bewegt. | Her bracelets. They jingle whenever she moves.
+blitz: Blitz, von der Illustrierten! Bitte alle lächeln! Auch der Käfer! | Blitz, from the picture magazine! Smile, everybody! You too, beetle!
+! korken | Sein Blitzlicht. Es macht Plopp. | His flashbulb. It goes pop.
+! muehle aus | Das Kamel schluckt. | The camel swallows.
+nebel: Gibt es hier Wasser? | Is there any water here?
+sandmann: Der Brunnen ist der tiefste der ganzen Gegend. Werfen Sie einen Stein hinein und zählen Sie! | The well is the deepest in the whole region. Throw in a stone and count!
+! still 3s | Der Stein fällt. Drei Sekunden. | The stone is falling. Three seconds.
+! wanne | Wasser. Ganz unten. | Water. A long way down.
+fips: Drei Sekunden. Das merke ich mir. | Three seconds. I shall remember that.
+! erbsen aus | Die Zelte gehen zu. Es wird Nacht. | The tents are closed. Night falls.
+ansage: Um Mitternacht schläft die Oase. Der Brunnen schläft nicht. | At midnight the oasis is asleep. The well is not.
+! staerke 4 | Schritte im Sand. Vier. | Steps in the sand. Four.
+! schluessel | Etwas klimpert. Einmal, und wird schnell festgehalten. | Something jingles. Once, and is quickly held still.
+! ballon 4 | Das Brunnenseil quietscht. Viermal, immer tiefer. | The rope of the well squeaks. Four times, lower and lower.
+fips: Herr Kommissar? Schlafen Sie? | Inspector? Are you asleep?
+nebel: Nein. Mein Schuh rieselt. | No. My shoe is trickling.
+ansage: Am Morgen ist der Himmel blau, der Sand gelb und der Professor weiß. | In the morning the sky is blue, the sand is yellow and the Professor is white.
+sandmann: Fort! Die ganze Kiste ist fort! Und ringsum nur Wüste! Wohin läuft man hier mit einer Kiste? | Gone! The whole box is gone! And nothing but desert all around! Where does one run to out here, with a box?
+blitz: Ich hab geschlafen wie ein Stein! | I slept like a stone!
+winter: Eine Dame schläft immer. Es weiß nur niemand davon. | A lady always sleeps. It is just that nobody knows about it.
+fips: Ich habe Durst. Kommen Sie alle mit zum Brunnen. Und jemand gibt mir bitte einen Stein. | I am thirsty. Come to the well with me, all of you. And somebody hand me a stone, please.
+! still 3s | Der Stein fällt. Drei Sekunden. | The stone is falling. Three seconds.
+! knoechel | Kein Wasser. Holz. | No water. Wood.
+nebel: Das klang nach einer Tür. | That sounded like a door.
+fips: Eher nach einer Kiste, Herr Kommissar. | More like a box, Inspector.
+! frei | Hinter den Palmen rührt sich etwas. | Something stirs behind the palm trees.
+  muehle nebel: Das Kamel. Es war die ganze Nacht wach, und es sagt nichts. | The camel. It was awake all night, and it is not talking.
+  korken blitz: Verzeihung! Das war eine Aufnahme! Vom Brunnen, von oben! | Sorry! That was a picture! Of the well, from above!
+  schluessel winter: Das ist nur mein Schmuck. Er ist nervös. | That is only my jewellery. It is nervous.
+  stock sandmann: Ich klopfe nur! Ich klopfe immer, wenn ich denke! | I am only tapping! I always tap when I think!
+fips: Jemand hat die Kiste heute Nacht hinuntergelassen, um sie später in Ruhe zu holen. Und dieser Jemand hat im Dunkeln etwas verraten. | Somebody let the box down last night, to fetch it later at leisure. And in the dark that somebody gave something away.
+ansage: Vier Schritte und ein Geräusch dazu. Wer in dieser Oase klingt so? | Four steps, and one sound to go with them. Who in this oasis sounds like that?
+
+> frage
+ferdl: Ich hab das Band schon zurückgespult. Aber Sie brauchen es ja gar nicht. | I have already rewound the tape. But then, you don't need it.
+frage Wer hat die Kiste im Brunnen versteckt? | Who hid the box in the well?
+wer sandmann | Professor Sandmann | Professor Sandmann
+wer winter | Lady Winterbottom | Lady Winterbottom
+wer blitz | Fotograf Blitz | Blitz the photographer
+richtig winter
+
+> schluss winter
+fips: Mylady. Geben Sie mir bitte die Hand. | My lady. Give me your hand, please.
+! schluessel 2 | Die Armreifen. Zweimal. | The bracelets. Twice.
+fips: Der Professor geht mit Stock. Herr Blitz macht Plopp. Heute Nacht hat es geklimpert. | The Professor walks with a stick. Mr Blitz goes pop. Last night something jingled.
+sandmann: Aber Sie bezahlen doch alles! Der Käfer hätte ohnehin Ihren Namen getragen! | But you pay for everything! The beetle would have carried your name in any case!
+winter: Den Namen schon. Aber nicht den Käfer. Meine Großmutter hat ihn hier vergraben, neunzehnhundertelf. Aus Messing. Ich wollte nicht, dass jemand nachsieht. | My name, yes. But not the beetle. My grandmother buried it here in nineteen eleven. It is brass. I did not want anyone to look too closely.
+nebel: Dreitausend Jahre und kein Kratzer. | Three thousand years and not a scratch.
+! ballon 3 | Das Seil kommt herauf. Dreimal quietschen. | The rope comes up. Three squeaks.
+
+> schluss sandmann
+fips: Herr Professor. | Professor.
+sandmann: Ich? Mit dem Stock? Man hätte mich bis Kairo gehört! | Me? With this stick? They would have heard me in Cairo!
+
+> schluss blitz
+fips: Herr Blitz. | Mr Blitz.
+blitz: Ohne Foto? Ich mach doch nichts ohne Foto! | Without a picture? I never do anything without a picture!
+
+> falsch
+nebel: Horchen wir noch einmal in die Nacht. | Let us listen to the night once more.
+! staerke 4 | Vier Schritte im Sand. | Four steps in the sand.
+! schluessel | Und etwas klimpert. | And something jingles.
+fips: Kein Stock und kein Plopp. Es waren Armreifen. Lady Winterbottom! | No stick and no pop. Those were bracelets. Lady Winterbottom!
+
+> abspann
+ansage: Das war: Der Brunnen, der nichts sagt. Das Kamel dankt für Ihre Aufmerksamkeit. Es ist nicht bestechlich, aber es nimmt Datteln. | That was The Well That Says Nothing. The camel thanks you for your attention. It cannot be bribed, but it does accept dates.
+musik fipsschluss
+
+> nach
+pichler: Das Kamel war gut. Ich gebe es zu. | The camel was good. I admit it.
+poldi: Das dritte Blatt. „Der Tresor war heute ein Brunnen, weit unten in der Wüste. Mir ist ganz warm geworden.“ | The third sheet. "Tonight the strongroom was a well, deep down in the desert. It made me feel quite warm."
+kovacs: Im Oktober? In diesem Studio? Hier zieht es seit dem Kaiser! | In October? In this studio? There has been a draught in here since the Emperor!
+poldi: Ich hab ihr immer eine Decke mitgebracht. An dem Abend hat sie sie mir gegeben. Ich hab nicht gewusst, warum. | I always brought her a blanket. That evening she gave it to me. I never knew why.
