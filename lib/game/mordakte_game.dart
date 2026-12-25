@@ -429,7 +429,7 @@ class MordakteGame extends Game with KeyboardEvents {
   void triggerAction() {
     if (_fuehrung?.eingabeGesperrt == true) return;
     final t = target.value;
-    if (t == null) return;
+    if (t == null || _freiSeit >= 0 && _time - _freiSeit < 0.45) return;
     // Unterwegs zu einem angetippten Ort gilt die Taste diesem Ort und nicht der Tür, an der der Weg
     // vorbeiführt: Sonst fällt sie dem Detektiv vor der Nase zu.
     if (t.kind == 'ding' && _tippAktion != null) return;
@@ -1258,7 +1258,16 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Nur Bühne hinter einem Text: Dafür reicht ein ruhigerer Takt.
-  bool begleitet = false;
+  bool get begleitet => _begleitet;
+  bool _begleitet = false;
+  set begleitet(bool wert) {
+    if (_begleitet && !wert) _freiSeit = _time;
+    _begleitet = wert;
+  }
+
+  /// Seit wann man wieder selbst läuft. Der Knopf der Karte liegt, wo eben noch „Weiter“ stand: Ein Druck zu viel soll
+  /// niemanden auf den nächsten Stuhl setzen.
+  double _freiSeit = -1;
 
   /// Zeitstempel des letzten Bildes; leer nach einer Pause, die im Spiel nicht zählt.
   Duration? _letztesBild;

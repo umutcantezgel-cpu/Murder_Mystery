@@ -715,7 +715,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       ),
       const SizedBox(height: MMass.s16),
       if (!fertig || g.antworten.isEmpty)
-        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiterReden)
+        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiterReden)
       else
         for (final (i, a) in g.antworten.indexed)
           Padding(
@@ -752,7 +752,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           onPressed: leben!.stand.zeit == 2 ? schlafe : bleibSitzen,
         ),
       ] else
-        MKnopf(text: l.beschattung_weiter, breit: true, onPressed: () => auf(Auflagenart.keine)),
+        MKnopf(text: l.beschattung_weiter, breit: true, taste: 'E', onPressed: () => auf(Auflagenart.keine)),
     ]);
   }
 

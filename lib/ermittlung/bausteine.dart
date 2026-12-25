@@ -501,7 +501,7 @@ class _LesungState extends State<Lesung> {
                   stimmung: jetzt?.wer == null ? PortraitStimmung.ruhig : stimmungZu(jetzt!.text),
                   spricht: klingt || _redet,
                 ),
-          aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
+          aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiter)],
           text: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
