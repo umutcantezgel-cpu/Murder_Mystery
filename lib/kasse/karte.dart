@@ -54,8 +54,7 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
   Future<void> _reisse() async {
     if (_ab || widget.gesperrt) return;
     _ab = true;
-    Klang.instanz.spiele('karte', laut: 0.9);
-    Klang.instanz.spiele('stempel', laut: 0.5, nach: const Duration(milliseconds: 160));
+    Klang.instanz.spiele('karte_ab', laut: 0.9);
     if (!MBewegung.ruhig(context)) await _riss.forward().orCancel.catchError((_) {});
     if (mounted) widget.onEinlass();
   }

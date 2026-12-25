@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../handgriffe/bild/fundstuecke.dart';
 import '../kabinett/verschicken.dart';
 import '../klang/klang.dart';
+import '../klang/szenenstimmen.dart';
+import '../klang/vorleser.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
@@ -23,6 +25,12 @@ class RomanSeite extends StatefulWidget {
   final Zeitungsstand stand;
   final VoidCallback onZu;
 
+  /// Ein Absatz, wie ihn der Erzähler liest: mit dem gewählten Wort, sonst nur bis zur Lücke.
+  static String gelesen(String absatz, ({String name, List<String> worte})? luecke, int? wort) => switch (Roman.umLuecke(absatz)) {
+    (final davor, final danach?) when luecke != null => wort == null ? '${davor.trimRight()} …' : '$davor${luecke.worte[wort]}$danach',
+    _ => absatz,
+  };
+
   @override
   State<RomanSeite> createState() => _RomanSeiteState();
 }
@@ -35,14 +43,45 @@ class _RomanSeiteState extends State<RomanSeite> {
   /// Der Brief, auf den gerade der Stempel fällt.
   String? _frisch;
 
+  final _stimmen = Szenenstimmen(['zeitung_roman']);
+
+  /// Wer beim Vorlesen an der Lücke ankam, hört nach dem Einsetzen gleich weiter.
+  bool _hoertZu = false;
+
+  @override
+  void dispose() {
+    _stimmen.dispose();
+    super.dispose();
+  }
+
   void _blaettere(int teil) {
     Klang.instanz.spiele('blatt', laut: 0.8);
+    _stimmen.still();
+    _hoertZu = false;
     setState(() => _teil = teil);
+  }
+
+  /// Was vorgelesen wird: Titel, Notiz und die Absätze bis zu einer offenen Lücke. [ab] ist der Absatz, mit dem es losgeht.
+  List<(String?, String)> _vorlesen(int teil, {int? ab}) {
+    final luecke = _r.luecke(teil), wort = _lauf.worte[luecke?.name], zeilen = <(String?, String)>[];
+    if (ab == null) zeilen.addAll([(null, _r.teiltitel(teil)), (teil == 0 ? 'redaktion' : 'autorin', _r.notiz(teil, _lauf))]);
+    for (final a in _r.absaetze(teil, _lauf).skip(ab ?? 0)) {
+      zeilen.add((null, RomanSeite.gelesen(a, luecke, wort)));
+      if (wort == null && luecke != null && Roman.umLuecke(a).$2 != null) break;
+    }
+    return zeilen;
+  }
+
+  void _hoere(int teil) {
+    final zeilen = _vorlesen(teil);
+    _hoertZu = !_stimmen.liest(zeilen);
+    _hoertZu ? unawaited(_stimmen.lies(zeilen)) : _stimmen.still();
   }
 
   Future<void> _drucke(String leser) async {
     if (_frisch != null) return;
     Klang.instanz.spiele('stempel', laut: 0.9);
+    _stimmen.still();
     setState(() => _frisch = leser);
     if (!MBewegung.ruhig(context)) await Future<void>.delayed(const Duration(milliseconds: 750));
     if (!mounted) return;
@@ -55,6 +94,9 @@ class _RomanSeiteState extends State<RomanSeite> {
   void _setze(String luecke, int wort) {
     Klang.instanz.spiele('tippen', laut: 0.6);
     widget.stand.setzeWort(luecke, wort);
+    if (!_hoertZu) return;
+    final teil = _r.neuester(_lauf), ab = _r.absaetze(teil, _lauf).indexWhere((a) => Roman.umLuecke(a).$2 != null);
+    if (ab >= 0) unawaited(_stimmen.lies(_vorlesen(teil, ab: ab)));
   }
 
   void _vonVorn() {
@@ -76,7 +118,13 @@ class _RomanSeiteState extends State<RomanSeite> {
         SizedBox(height: breit ? 20 : 14),
         Semantics(header: true, child: Text(_r.teiltitel(teil), style: MDruckSchrift.text.copyWith(fontSize: breit ? 42 : 30, height: 1.12, fontWeight: FontWeight.w700, letterSpacing: -0.2))),
         const SizedBox(height: 14),
-        _Notiz(titel: teil == 0 ? l.zeitung_roman_redaktion : l.zeitung_roman_notiz, text: _r.notiz(teil, lauf), breit: breit),
+        Lesezeile(
+          stimmen: _stimmen,
+          wer: teil == 0 ? 'redaktion' : 'autorin',
+          text: _r.notiz(teil, lauf),
+          farbe: textmarker,
+          child: _Notiz(titel: teil == 0 ? l.zeitung_roman_redaktion : l.zeitung_roman_notiz, text: _r.notiz(teil, lauf), breit: breit),
+        ),
         const SizedBox(height: 18),
         for (final a in _r.absaetze(teil, lauf)) ...[_absatz(a, luecke, offen, breit), const SizedBox(height: 14)],
       ],
@@ -104,6 +152,7 @@ class _RomanSeiteState extends State<RomanSeite> {
               frisch: offen,
               zuHaben: offen,
               breit: breit,
+              stimmen: _stimmen,
               onDrucken: fehlt || _frisch != null ? null : () => unawaited(_drucke(leser.kennung)),
             ),
         ],
@@ -112,45 +161,56 @@ class _RomanSeiteState extends State<RomanSeite> {
       daneben = null;
     }
 
-    return Zeitungsrahmen(
-      titel: _r.titel,
-      unter: '${l.zeitung_roman_teil(teil + 1, _r.teile)}  ·  ${l.zeitung_roman_von(_r.von)}',
-      onZu: widget.onZu,
-      knoepfe: [
-        if (teil > 0) (Icons.chevron_left_rounded, l.zeitung_roman_zurueck, () => _blaettere(teil - 1), 'roman-zurueck'),
-        if (teil < neuester) (Icons.chevron_right_rounded, l.zeitung_roman_vor, () => _blaettere(teil + 1), 'roman-vor'),
-      ],
-      child: RollFlaeche(
-        key: ValueKey(teil),
-        padding: EdgeInsets.fromLTRB(breit ? 8 : 4, 6, breit ? 18 : 4, 34),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1240),
-            child: breit
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 58, child: text),
-                      const SizedBox(width: 52),
-                      Expanded(flex: 42, child: daneben ?? const SizedBox.shrink()),
-                    ],
-                  )
-                : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [text, const SizedBox(height: 12), ?daneben]),
-          ),
+    final seite = RollFlaeche(
+      key: ValueKey(teil),
+      padding: EdgeInsets.fromLTRB(breit ? 8 : 4, 6, breit ? 18 : 4, 34),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1240),
+          child: breit
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 58, child: text),
+                    const SizedBox(width: 52),
+                    Expanded(flex: 42, child: daneben ?? const SizedBox.shrink()),
+                  ],
+                )
+              : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [text, const SizedBox(height: 12), ?daneben]),
         ),
       ),
+    );
+    return ListenableBuilder(
+      listenable: Listenable.merge([_stimmen, Klang.instanz.an]),
+      builder: (context, seite) {
+        final zeilen = _vorlesen(teil), liest = _stimmen.liest(zeilen);
+        return Zeitungsrahmen(
+          titel: _r.titel,
+          unter: '${l.zeitung_roman_teil(teil + 1, _r.teile)}  ·  ${l.zeitung_roman_von(_r.von)}',
+          onZu: widget.onZu,
+          knoepfe: [
+            if (Klang.instanz.an.value && zeilen.any((z) => _stimmen.hat(z.$1, z.$2)))
+              (liest ? Icons.stop_rounded : Icons.volume_up_rounded, liest ? l.aussage_halt : l.vorleser_titel, () => _hoere(teil), 'roman-hoeren'),
+            if (teil > 0) (Icons.chevron_left_rounded, l.zeitung_roman_zurueck, () => _blaettere(teil - 1), 'roman-zurueck'),
+            if (teil < neuester) (Icons.chevron_right_rounded, l.zeitung_roman_vor, () => _blaettere(teil + 1), 'roman-vor'),
+          ],
+          child: seite!,
+        );
+      },
+      child: seite,
     );
   }
 
   Widget _absatz(String absatz, ({String name, List<String> worte})? luecke, bool offen, bool breit) {
     final stil = MDruckSchrift.text.copyWith(fontSize: breit ? 21 : 18.5, height: 1.5);
     final (davor, danach) = Roman.umLuecke(absatz);
-    if (danach == null || luecke == null) return Text(absatz, style: stil);
-    final gewaehlt = _lauf.worte[luecke.name];
+    final gewaehlt = _lauf.worte[luecke?.name];
+    Widget zeile(Widget kind) => Lesezeile(stimmen: _stimmen, text: RomanSeite.gelesen(absatz, luecke, gewaehlt), farbe: textmarker, child: kind);
+    if (danach == null || luecke == null) return zeile(Text(absatz, style: stil));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text.rich(
+        zeile(Text.rich(
           TextSpan(
             children: [
               TextSpan(text: davor),
@@ -162,7 +222,7 @@ class _RomanSeiteState extends State<RomanSeite> {
             ],
           ),
           style: stil,
-        ),
+        )),
         // Solange der Teil nicht weitergeschrieben ist, lässt sich das Wort noch tauschen.
         if (offen) ...[
           const SizedBox(height: 10),
@@ -248,12 +308,13 @@ class _Notiz extends StatelessWidget {
 
 /// Ein Leserbrief mit Foto und in eigener Handschrift: das Fundbüro tippt, die anderen schreiben mit der Hand.
 class _Brief extends StatelessWidget {
-  const _Brief({super.key, required this.leser, required this.text, required this.nachsatz, required this.schief, required this.gedruckt, required this.frisch, required this.zuHaben, required this.breit, required this.onDrucken});
+  const _Brief({super.key, required this.leser, required this.text, required this.nachsatz, required this.schief, required this.gedruckt, required this.frisch, required this.zuHaben, required this.breit, required this.stimmen, required this.onDrucken});
   final Leser leser;
   final String text;
   final String? nachsatz;
   final double schief;
   final bool gedruckt, frisch, zuHaben, breit;
+  final Szenenstimmen stimmen;
   final VoidCallback? onDrucken;
 
   static const _papier = {'k': Color(0xFFF7F4EC), 'r': Color(0xFFFBE9E6), 't': Color(0xFFE9F0F6)};
@@ -291,6 +352,7 @@ class _Brief extends StatelessWidget {
                         ],
                       ),
                     ),
+                    Hoerknopf(key: ValueKey('brief-hoeren-$k'), stimmen: stimmen, zeilen: [(k, text), if (nachsatz case final n?) (k, n)], farbe: MDruck.tinte, farbeAn: rotstift),
                   ],
                 ),
                 const SizedBox(height: 10),

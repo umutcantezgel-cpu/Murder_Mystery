@@ -41,6 +41,16 @@ void main() {
     }
   });
 
+  test('An der Abendkasse redet Kassandra selbst', () {
+    for (final sprache in ['de', 'en']) {
+      final band = Kapitelstimme.aus('bunterabend', File('assets/klang/stimme/${sprache == 'de' ? '' : 'en/'}bunterabend/zeilen.band').readAsBytesSync());
+      final texte = (jsonDecode(File('lib/l10n/app_$sprache.arb').readAsStringSync()) as Map<String, Object?>).entries.where((e) => e.key.startsWith('kasse_spruch_'));
+      expect(texte.length, greaterThan(20));
+      expect([for (final e in texte) if (!band.hat('kassandra', e.value! as String)) e.key], isEmpty, reason: sprache);
+      band.dispose();
+    }
+  });
+
   testWidgets('Solange sie redet, lebt das Bild auf der Bühne', (t) async {
     final a = _Redet();
     await t.pumpWidget(Center(child: Directionality(textDirection: TextDirection.ltr, child: SizedBox(width: 400, child: Buehne(hoehe: 200, ansagerin: a)))));
