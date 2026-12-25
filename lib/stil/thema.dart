@@ -319,6 +319,30 @@ class AkteStil {
     sigel: 'HU',
   );
 
+  /// Das Gerücht: Petrol wie die Tinte in der Druckerei, dazu Koralle und gelbes Lampenlicht.
+  static const geruecht = AkteStil(
+    id: 'geruecht',
+    akzent: Color(0xFFFFCB5E),
+    akzentHell: Color(0xFFFFE8AE),
+    hintergrund: Color(0xFF14595C),
+    nacht: Color(0xFF071617),
+    signal: Color(0xFFD9512F),
+    akzent2: Color(0xFFF08A6B),
+    sigel: 'GR',
+  );
+
+  /// Hotel Sonderbar: Weinrot wie die Uniform des Nachtportiers, Messing und die grüne Lampe.
+  static const hotel = AkteStil(
+    id: 'hotel',
+    akzent: Color(0xFFF0B750),
+    akzentHell: Color(0xFFFFE6AC),
+    hintergrund: Color(0xFF6E1F2C),
+    nacht: Color(0xFF18080C),
+    signal: Color(0xFFCB4630),
+    akzent2: Color(0xFF6FC29B),
+    sigel: 'HS',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -463,6 +487,8 @@ class AkteStil {
         'augenzeuge' => augenzeuge,
         'bunterabend' => bunterabend,
         'unruh' => unruh,
+        'geruecht' => geruecht,
+        'hotel' => hotel,
         _ => kerzenmessing,
       };
 

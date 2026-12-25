@@ -18,6 +18,15 @@ import 'package:mordakte/alibi/spiel.dart';
 import 'package:mordakte/alibi/vorrat.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/augenzeuge/augenzeuge_seite.dart';
+import 'package:mordakte/ermittlung/gemeinsam/reihum.dart';
+import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
+import 'package:mordakte/geruecht/seite.dart';
+import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
+import 'package:mordakte/geruecht/tisch.dart';
+import 'package:mordakte/geruecht/vorrat.dart';
+import 'package:mordakte/hotel/hotel_seite.dart';
+import 'package:mordakte/hotel/nachtpult.dart';
+import 'package:mordakte/hotel/vorrat.dart';
 import 'package:mordakte/augenzeuge/gesicht.dart';
 import 'package:mordakte/augenzeuge/tischrunde.dart';
 import 'package:mordakte/augenzeuge/vorrat.dart';
@@ -29,11 +38,13 @@ import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
+import 'package:mordakte/detektei/programm.dart' as detektei show Programm;
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart' show RundenKapitel;
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/kasse/kasse_seite.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/peilwagen/fahrt.dart' show Fahrt;
@@ -42,7 +53,7 @@ import 'package:mordakte/peilwagen/lose.dart' show Loesung;
 import 'package:mordakte/peilwagen/nacht.dart' show Peilbuch;
 import 'package:mordakte/peilwagen/nacht_seite.dart' show NachtSeite;
 import 'package:mordakte/puppenhaus/haeuser.dart';
-import 'package:mordakte/puppenhaus/nacht.dart';
+import 'package:mordakte/puppenhaus/nacht.dart' hide Satz;
 import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
 import 'package:mordakte/tagesfall/tagesfall.dart';
@@ -232,6 +243,12 @@ void main() {
       await w.warte(12);
     });
     // Der Vorhang ist noch zu, Philomena sagt die zweite Nummer an.
+    motiv('kasse', (w) async {
+      await w.t.runAsync(detektei.Programm.laden);
+      w.meta.merkeKasse('5.stunde.lachen.0');
+      await w.zeige(const KasseSeite(zurueck: Routes.start, saat: 3));
+      await w.laufe(const Duration(milliseconds: 900));
+    });
     motiv('bunterabend', (w) async {
       final vorrat = vorratVonPlatte(sprache);
       final b = (await w.t.runAsync(
@@ -310,6 +327,42 @@ void main() {
       }
       expect(find.byType(Tischrunde), findsOneWidget);
       await w.laufe(const Duration(milliseconds: 600));
+    });
+    // Die drei Kissen, nach zwei Fragen: Mehr als ein Schrank ist noch nicht verraten.
+    motiv('hotel', (w) async {
+      final vorrat = (await w.t.runAsync(() => Hotelvorrat.laden(sprache)))!;
+      await w.zeige(HotelSeite(zurueck: '/', vorrat: vorrat));
+      w.t.state<HotelSeiteState>(find.byType(HotelSeite)).nimm(1);
+      await w.laufe(const Duration(milliseconds: 600));
+      for (final i in const [0, 1]) {
+        w.t.state<NachtpultState>(find.byType(Nachtpult)).frage(i);
+        await w.laufe(const Duration(seconds: 1));
+      }
+    });
+    // Was aus der Gräfin in der Badewanne geworden ist, steht morgen in der Zeitung.
+    motiv('geruecht', (w) async {
+      final (vorrat, leute) = (await w.t.runAsync(() async => (await Geruechtvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+      int teil(int walze, String de, String en) => Iterable<int>.generate(vorrat.fassung[walze]).firstWhere((i) => vorrat.teil(walze, i) == (sprache == 'de' ? de : en));
+      final arie = teil(1, 'singt eine Arie', 'is singing an aria'), anfang = Satz(teil(0, 'die Gräfin', 'the countess'), arie, teil(2, 'in der Badewanne', 'in the bathtub')), ende = Satz(teil(0, 'der Pinguin', 'the penguin'), arie, teil(2, 'auf dem Mond', 'on the moon'));
+      final saat = Iterable<int>.generate(1 << 30).firstWhere((s) => Geruechtvorrat.geber(vorrat.fassung, math.Random(s))() == anfang);
+      final wer = leute.leute.entries.skip(3).take(3).toList(), runde = Reihumrunde([for (final (i, g) in wer.indexed) (id: 'platz$i', name: g.value.name, look: g.value.look)], spiel: RundenKapitel.spiel(RundenKapitel.geruecht));
+      await w.zeige(AkteThema(akte: 'geruecht', child: GeruechtrundeTisch(runde: runde, vorrat: vorrat)));
+      final seite = w.t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch)), t = seite.tisch;
+      Future<void> tut(List<Object?> was) async {
+        if (t.laeuft && t.fehlen.isNotEmpty) runde.gibWeiter(t.leute[t.fehlen.first].id);
+        seite.ziehFrei(was);
+        await w.laufe(const Duration(milliseconds: 500));
+      }
+
+      await tut(['los', saat, 1, 60, 1, vorrat.fassung]);
+      for (final (bild, satz) in [(Geruechtekueche.wanne, Satz(anfang.wer, arie, ende.wo)), (Geruechtekueche.mond, ende)]) {
+        await tut(['bild', t.schritt, 0, bild.alsJson()]);
+        await tut(['satz', t.schritt, 0, ...satz.teile]);
+      }
+      while (t.phase == Geruechtphase.lesen) {
+        await tut(['weiter', t.schritt]);
+      }
+      await w.laufe(const Duration(seconds: 2));
     });
     // Mitten in der Sendung: Im Manuskript steht gleich ein Geräusch, die Dinge dafür liegen auf dem Tisch.
     motiv('auf_sendung', (w) async {

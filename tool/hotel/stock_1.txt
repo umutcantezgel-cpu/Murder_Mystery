@@ -1,0 +1,359 @@
+=== Drei Kissen | Three Pillows
+? Frau Findeisen ließ sich jeden Abend drei zusätzliche Kissen bringen. Geschlafen hat sie auf keinem davon. Warum?
+? Mrs. Findeisen had three extra pillows sent up every evening. She never slept on a single one of them. Why?
+! Frau Findeisen spielte Trompete und hatte am Wochenende ein Konzert. Üben musste sie trotzdem, auch nachts um elf. Also stopfte sie die Kissen in den Schrank, steckte den Trichter dazwischen und blies hinein. Die Nachbarn hörten nur ein fernes Schiff.
+! Mrs. Findeisen played the trumpet and had a concert at the weekend. She still had to practise, even at eleven at night. So she stuffed the pillows into the wardrobe, pushed the bell of the trumpet between them and blew. The neighbours heard nothing but a distant ship.
+* Sie spielte Trompete. | She played the trumpet.
+* Sie übte nachts auf dem Zimmer. | She practised in her room at night.
+* Die Kissen dämpften den Ton. | The pillows muffled the sound.
+~ Fragen Sie mich, was sie noch im Koffer hatte. | Ask me what else she had in her suitcase.
+~ Es ging ihr nicht um ihren Schlaf, sondern um den der anderen. | It was not her own sleep she cared about, but everybody else's.
+@ Die Kissen | The pillows
+n Legte sie den Kopf darauf? // Nicht eine Minute. | Did she lay her head on them? // Not for a minute.
+j Lagen die Kissen im Schrank? // Dicht an dicht. | Were the pillows in the wardrobe? // Packed tight.
+j3>2 Sollten sie etwas leiser machen? // Sehr viel leiser. | Were they meant to make something quieter? // Very much quieter.
+e Waren es Daunenkissen? | Were they feather pillows?
+@ Frau Findeisen | Mrs. Findeisen
+n War sie krank? | Was she ill?
+j1 Hatte sie ein Instrument dabei? // Aus Messing, frisch geputzt. | Did she have an instrument with her? // Brass, freshly polished.
+n Erwartete sie Besuch? | Was she expecting visitors?
+n Hatte sie Angst vor etwas? // Nur vor dem hohen C. | Was she afraid of something? // Only of the top C.
+@ Die Nacht | The night
+j2 War sie wach, wenn die Kissen gebraucht wurden? // Sie hat gearbeitet. | Was she awake when the pillows were in use? // She was working.
+e War es kalt im Zimmer? | Was the room cold?
+n Haben sich die Nachbarn beschwert? // Eben nicht. | Did the neighbours complain? // That is just it, they did not.
+n Hätte sie auch tagsüber Kissen gebraucht? // Am Tag durfte sie laut sein. | Would she have needed the pillows by day? // By day she was allowed to be loud.
++ Sie übte nachts Trompete und blies in die Kissen, damit niemand aufwachte. | She practised the trumpet at night and blew into the pillows so that nobody would wake.
+- Sie polsterte damit die Tür, weil es im Flur so laut war. // Bei uns im Flur ist es nie laut. Dafür sorge ich. | She padded the door with them because the corridor was so loud. // Our corridor is never loud. I see to that.
+- Sie ließ heimlich ihren Hund auf den Kissen schlafen. // Einen Hund hätte ich gehört. Und gestreichelt. | She secretly let her dog sleep on them. // I would have heard a dog. And petted it.
+- Sie baute sich daraus ein Pult zum Schreiben. // Geschrieben hat sie am Tisch, wie alle. | She built herself a writing desk out of them. // She did her writing at the table, like everyone.
+
+=== Der Schirm im Bett | The Umbrella in Bed
+? Herr Tann spannte jeden Abend im Bett einen Regenschirm auf und schlief darunter ein. Das Dach ist dicht, da lege ich die Hand ins Feuer. Warum tat er das?
+? Every evening Mr. Tann put up an umbrella in bed and fell asleep beneath it. The roof does not leak, I would stake my name on it. Why did he do it?
+! Vor seinem Fenster blinkt unser Schild: Hotel, dunkel, Hotel, dunkel. Der Vorhang war in der Wäscherei. Der Schirm war schwarz und groß genug, und Herr Tann schlief darunter wie ein Stein. Den Vorhang hat er danach gar nicht mehr gewollt.
+! Our sign flashes outside his window: hotel, dark, hotel, dark. The curtain was at the laundry. The umbrella was black and large enough, and Mr. Tann slept beneath it like a stone. Afterwards he did not even want the curtain back.
+* Vor dem Fenster blinkte ein Licht. | A light was flashing outside the window.
+* Der Vorhang fehlte. | The curtain was missing.
+* Der Schirm hielt das Licht ab. | The umbrella kept out the light.
+~ Von oben kam nichts. Von der Seite schon. | Nothing came from above. Something came from the side.
+~ Sehen Sie sich einmal das Fenster an. | Have a look at the window.
+@ Der Schirm | The umbrella
+n Tropfte es auf das Bett? // Kein Tropfen, seit ich hier bin. | Was water dripping onto the bed? // Not a drop since I have been here.
+j Kam es darauf an, dass der Schirm schwarz war? // Ein heller hätte nicht genützt. | Did it matter that the umbrella was black? // A pale one would have been no use.
+j3>1 Hielt der Schirm das Licht von ihm ab? // Bis zum Frühstück. | Did the umbrella keep the light off him? // Until breakfast.
+n Hatte er ihn als Andenken gekauft? | Had he bought it as a souvenir?
+@ Das Zimmer | The room
+j1 Störte ihn etwas von draußen? // An, aus. An, aus. | Did something outside disturb him? // On, off. On, off.
+j2 Fehlte etwas, was sonst im Zimmer ist? // Es war in der Wäscherei. | Was something missing that is usually in the room? // It was at the laundry.
+n War es zu laut? | Was it too noisy?
+n Flogen Mücken herum? // Im März? | Were there mosquitoes? // In March?
+@ Herr Tann | Mr. Tann
+n War er abergläubisch? // Sonst hätte er drinnen keinen aufgespannt. | Was he superstitious? // Then he would never have opened it indoors.
+e Schnarchte er? // Darüber spricht ein Portier nicht. | Did he snore? // A porter does not speak of such things.
+j Schlief er ohne Schirm schlecht? // Die erste Nacht kein Auge zu. | Did he sleep badly without it? // Not a wink the first night.
+n Verkaufte er Schirme? | Did he sell umbrellas?
++ Unser Hotelschild blinkte durchs Fenster, der Vorhang fehlte, und der schwarze Schirm machte es dunkel. | Our hotel sign flashed through the window, the curtain was missing, and the black umbrella made it dark.
+- Über ihm lief das Badewasser durch die Decke. // Das wäre eine Rechnung vom Klempner, keine Geschichte. | The bathwater upstairs came through the ceiling. // That would be a plumber's bill, not a story.
+- Er probte für ein Theaterstück im Regen. // Er war Buchhalter. Mit Leib und Seele. | He was rehearsing for a play in the rain. // He was a bookkeeper. Body and soul.
+- Er hatte Angst, dass Putz von der Decke fällt. // Unsere Decken halten länger als wir. | He was afraid of plaster falling from the ceiling. // Our ceilings will outlast us all.
+
+=== Zwölf Gläser Wasser | Twelve Glasses of Water
+? Fräulein Zeisig bestellte jeden Abend zwölf Gläser Wasser aufs Zimmer. Getrunken hat sie kein einziges. Trotzdem war sie erst zufrieden, wenn in jedem genau so viel war, wie sie wollte. Warum?
+? Miss Zeisig ordered twelve glasses of water to her room every evening. She did not drink a single one. Yet she was not content until each held exactly as much as she wanted. Why?
+! Fräulein Zeisig machte Musik auf Gläsern. Ein nasser Finger, einmal rund um den Rand, und das Glas singt. Je mehr Wasser darin ist, desto tiefer. An ihrem letzten Abend spielte sie für das ganze Stockwerk ein Wiegenlied, und ich habe den Rest der Nacht niemanden mehr gesehen.
+! Miss Zeisig made music on glasses. A wet finger, once around the rim, and the glass sings. The more water in it, the lower the note. On her last evening she played a lullaby for the whole floor, and I did not see another soul that night.
+* Die Gläser gaben Töne von sich. | The glasses made notes.
+* Die Menge Wasser bestimmte die Höhe des Tons. | The amount of water set the pitch.
+* Sie gab damit Konzerte. | She gave concerts with them.
+~ Machen Sie den Finger nass. | Wet your finger.
+~ Es ging nicht um das Wasser, sondern um das Glas. | It was not about the water. It was about the glass.
+@ Das Wasser | The water
+n Goss sie damit Blumen? // Die Blumen gieße ich. | Did she water flowers with it? // I water the flowers.
+j2>1 War in jedem Glas verschieden viel? // Vom Fingerbreit bis fast zum Rand. | Did each glass hold a different amount? // From a finger's breadth to nearly the brim.
+n Musste es warm sein? | Did it have to be warm?
+n Badete sie etwas darin? | Did she bathe anything in it?
+@ Die Gläser | The glasses
+j1 Berührte sie den Rand? // Mit einem nassen Finger. | Did she touch the rims? // With a wet finger.
+j Mussten es dünne Gläser sein? // Die guten aus dem Speisesaal. | Did they have to be thin glasses? // The good ones from the dining room.
+n Ging öfter eines kaputt? // Nie. Sie hatte leichte Hände. | Did they often break? // Never. She had light hands.
+e Stellte sie die Gläser auf den Tisch? | Did she put them on the table?
+@ Fräulein Zeisig | Miss Zeisig
+j3>1 Trat sie damit auf? // Im Stadttheater, zwei Abende. | Did she perform with them? // At the municipal theatre, two evenings.
+n War sie Köchin? | Was she a cook?
+n Hatte sie großen Durst? // Sie trank Tee. | Was she very thirsty? // She drank tea.
+n Bekam sie Besuch von elf Leuten? // Dann hätte ich Stühle gebracht. | Did eleven people visit her? // Then I would have brought chairs.
++ Sie strich mit nassem Finger über die Ränder und spielte Musik. | She ran a wet finger around the rims and played music.
+- Sie prüfte, ob unser Wasser gesund ist. // Unser Wasser prüft das Amt. Es war immer begeistert. | She was testing whether our water is healthy. // The council tests our water. It has always been delighted.
+- Sie stellte die Gläser gegen trockene Luft auf. // Dafür hätte ein Eimer gereicht. | She set them out against the dry air. // A bucket would have done for that.
+- Sie malte mit Wasserfarben und brauchte viele Gläser. // Dann wären die Gläser bunt gewesen. | She painted in watercolours and needed many glasses. // Then the glasses would have been coloured.
+
+=== Der schweigsame Herr | The Silent Gentleman
+? Fräulein Doktor Ahrens nahm ein Zimmer für zwei. Ihr Begleiter saß drei Tage am Fenster, aß nichts und sagte kein Wort. Sie sprach trotzdem freundlich mit ihm. Warum machte sich niemand Sorgen?
+? Dr. Ahrens, a young lady, took a room for two. Her companion sat at the window for three days, ate nothing and said not one word. She spoke to him kindly all the same. Why was nobody worried?
+! Der Begleiter war ein Gerippe aus Gips, bestellt für ihre Schule. Im Zug hatte sie ihm einen Platz bezahlt, denn im Gepäckwagen wäre er zerbrochen. Bei uns bekam er den Stuhl am Fenster. Sie nannte ihn Herrn Doktor und fragte ihn morgens, ob er gut geschlafen habe.
+! The companion was a plaster skeleton, ordered for her school. She had bought him a seat on the train, for he would have broken in the luggage van. With us he was given the chair by the window. She called him Doctor and asked him every morning whether he had slept well.
+* Der Begleiter war kein Mensch. | The companion was not a person.
+* Er war ein Gerippe aus Gips. | He was a plaster skeleton.
+* Sie brachte ihn in ihre Schule. | She was taking him to her school.
+~ Er war sehr dünn. | He was very thin.
+~ Fragen Sie, welchen Beruf sie hatte. | Ask what she did for a living.
+@ Der Herr am Fenster | The gentleman at the window
+n War er krank? // Es ging ihm unverändert. | Was he ill? // His condition never changed.
+j1 Hätte er überhaupt antworten können? // Beim besten Willen nicht. Er hatte keinen. | Could he not have answered at all? // Not with the best will in the world. He had none.
+n War er beleidigt? | Was he offended?
+j2>1 Konnte man seine Rippen zählen? // Alle vierundzwanzig. | Could you count his ribs? // All twenty-four of them.
+@ Fräulein Doktor Ahrens | Dr. Ahrens
+j3 War sie Lehrerin? // Biologie, an einer Mädchenschule. | Was she a teacher? // Biology, at a girls' school.
+n War sie mit ihm verheiratet? // Er war nicht ihr Typ. Zu mager. | Was she married to him? // He was not her type. Too skinny.
+n Wollte sie ihn verstecken? // Im Gegenteil, er saß im Fenster. | Did she want to hide him? // On the contrary, he sat in the window.
+e War sie zum ersten Mal in der Stadt? | Was it her first time in town?
+@ Die Reise | The journey
+j Hatte er im Zug einen eigenen Platz? // Zweite Klasse, am Fenster. | Did he have a seat of his own on the train? // Second class, by the window.
+n Kam er zu Fuß ins Hotel? // Getragen. Sehr vorsichtig. | Did he walk into the hotel? // He was carried. Very carefully.
+n Reiste er ohne sie wieder ab? | Did he leave without her?
+j Hätte er im Gepäckwagen Schaden genommen? // Bestimmt ein Schlüsselbein. | Would he have come to harm in the luggage van? // A collarbone at the very least.
++ Der Begleiter war ein Gerippe aus Gips für den Unterricht. | The companion was a plaster skeleton for her lessons.
+- Er war ein berühmter Mann, der nicht erkannt werden wollte. // Dann setzt man sich nicht ans Fenster. | He was a famous man who did not wish to be recognised. // Then one does not sit in the window.
+- Er war ihr Großvater und schwerhörig. // Auch Großväter essen Suppe. | He was her grandfather and hard of hearing. // Even grandfathers eat soup.
+- Er hatte gewettet, dass er drei Tage schweigt. // Drei Tage ohne Suppe wettet keiner. | He had bet that he could stay silent for three days. // Nobody bets three days without soup.
+
+=== Die Stiefel im Eis | The Boots on Ice
+? Herr Wacker bat die Küche, seine neuen Stiefel über Nacht ins Eisfach zu stellen. Am Morgen zog er sie an und strahlte. Warum?
+? Mr. Wacker asked the kitchen to put his new boots in the ice box overnight. In the morning he pulled them on and beamed. Why?
+! Die Stiefel waren zu eng. Herr Wacker füllte zwei Gummibeutel mit Wasser, knotete sie zu und steckte in jeden Stiefel einen. Wasser braucht mehr Platz, wenn es gefriert. Über Nacht wurden die Stiefel eine halbe Nummer größer, und er tanzte damit durch die Halle.
+! The boots were too tight. Mr. Wacker filled two rubber bags with water, tied them up and put one in each boot. Water needs more room when it freezes. Overnight the boots grew by half a size, and he danced through the hall in them.
+* Die Stiefel waren zu eng. | The boots were too tight.
+* In den Stiefeln steckten Beutel mit Wasser. | There were bags of water inside the boots.
+* Das Eis dehnte das Leder. | The ice stretched the leather.
+~ Was wird größer, wenn es friert? | What grows when it freezes?
+~ In den Stiefeln steckte etwas. | There was something inside the boots.
+@ Die Stiefel | The boots
+j1 Drückten sie? // Am kleinen Zeh, sagte er. Und am großen. | Did they pinch? // At the little toe, he said. And the big one.
+n Rochen sie schlecht? // Sie waren neu. | Did they smell? // They were new.
+n Waren sie zum Eislaufen? | Were they for ice skating?
+j Waren sie am Morgen größer? // Eine halbe Nummer. | Were they larger in the morning? // By half a size.
+@ Das Eisfach | The ice box
+j2 Hatte er vorher etwas hineingesteckt? // In jeden eines. | Had he put something inside them first? // One in each.
+j3>2 Kam es darauf an, dass es darin gefror? // Genau darauf. | Did it matter that it froze in there? // That was the very point.
+n Sollte jemand die Stiefel nicht finden? | Was somebody not supposed to find them?
+n Hatte die Küche etwas dagegen? // Sie standen neben dem Himbeereis. Mit Tuch darunter. | Did the kitchen mind? // They stood beside the raspberry ice. On a cloth.
+@ Herr Wacker | Mr. Wacker
+n Mochte er kalte Füße? // Er hat sie vorher am Ofen gewärmt. | Did he like cold feet? // He warmed the boots by the stove first.
+e War er Tänzer? | Was he a dancer?
+n Wollte er sie zurückgeben? | Did he want to return them?
+n Fuhr er in den Schnee? | Was he travelling to the snow?
++ Wasser in den Stiefeln gefror, dehnte sich aus und machte sie weiter. | Water inside the boots froze, expanded and made them wider.
+- Kälte macht das Leder wasserdicht. // Davon wird Leder nur beleidigt. | Cold makes leather waterproof. // It only offends the leather.
+- Er übte für eine Reise zum Nordpol. // Er fuhr nach Hause. Zwei Haltestellen. | He was practising for a trip to the North Pole. // He was going home. Two stops.
+- In den Sohlen saßen Motten. // In neuen Stiefeln? Da wohnt noch niemand. | There were moths in the soles. // In new boots? Nobody lives there yet.
+
+=== Eine Stunde im Schrank | An Hour in the Wardrobe
+? Herr Kirsch setzte sich jeden Abend für eine Stunde in den Kleiderschrank und machte die Tür zu. Heraus kam er bester Laune. Was tat er da drin?
+? Every evening Mr. Kirsch sat in the wardrobe for an hour and shut the door. He came out in the best of moods. What was he doing in there?
+! Herr Kirsch war Fotograf. Bilder kann man nur entwickeln, wo es stockdunkel ist, und in einem Hotel ist es nirgends so dunkel wie im Schrank. Zwischen seinen Hemden hingen Schalen, Klammern und nasse Bilder. Eines davon hängt bei mir hinter dem Pult: ich, gähnend.
+! Mr. Kirsch was a photographer. Pictures can only be developed where it is pitch dark, and nowhere in a hotel is as dark as the wardrobe. Between his shirts hung trays, pegs and wet pictures. One of them hangs behind my desk: me, yawning.
+* Er brauchte völlige Dunkelheit. | He needed complete darkness.
+* Er war Fotograf. | He was a photographer.
+* Er entwickelte im Schrank seine Bilder. | He developed his pictures in the wardrobe.
+~ Ein einziger Lichtstrahl hätte alles verdorben. | A single ray of light would have ruined everything.
+~ Was er herausbrachte, hängte er zum Trocknen auf. | What he brought out, he hung up to dry.
+@ Der Schrank | The wardrobe
+j1 Musste es darin dunkel sein? // Stockdunkel. | Did it have to be dark in there? // Pitch dark.
+n Führte hinten eine Tür hinaus? // Hinten ist nur Wand. | Was there a door at the back? // There is only wall at the back.
+n Waren seine Kleider wichtig? // Sie rochen danach etwas streng. | Did his clothes matter? // They smelled rather sharp afterwards.
+n Saß noch jemand darin? // Für zwei ist er zu schmal. | Was somebody else in there? // It is too narrow for two.
+@ Die Stunde | The hour
+j Arbeitete er? // Mit beiden Händen. | Was he working? // With both hands.
+n Schlief er? | Was he asleep?
+j3>1,2 Kam er mit Bildern wieder heraus? // Noch ganz nass. | Did he come out with pictures? // Still quite wet.
+n Lauschte er an der Wand? | Was he listening at the wall?
+@ Herr Kirsch | Mr. Kirsch
+j2 Hatte er einen Apparat um den Hals? // Den ganzen Tag. Auch beim Essen. | Did he wear a camera round his neck? // All day. Even at meals.
+n Hatte er Angst vor Gewitter? | Was he afraid of thunderstorms?
+n Versteckte er sich vor jemandem? // Er grüßte jeden. | Was he hiding from someone? // He greeted everybody.
+e Reiste er allein? | Was he travelling alone?
++ Er war Fotograf und entwickelte im Dunkeln seine Bilder. | He was a photographer and developed his pictures in the dark.
+- Er meditierte, um den Lärm der Stadt zu vergessen. // Danach riecht man nicht nach Entwickler. | He meditated to forget the noise of the city. // That does not leave you smelling of chemicals.
+- Er übte einen Zaubertrick mit verschwindenden Leuten. // Ein guter Zauberer käme woanders heraus. | He was practising a vanishing trick. // A good magician would come out somewhere else.
+- Er versteckte sich vor seiner Wirtin. // Wir haben keine Wirtin. Wir haben mich. | He was hiding from the landlady. // We have no landlady. We have me.
+
+=== Das glatte Bett | The Smooth Bed
+? Jeden Morgen war das Bett von Herrn Jessen unberührt. Er war trotzdem ausgeschlafen und vergnügt. Nur zwei Bilder standen am Boden, die sonst an der Wand hängen. Warum?
+? Every morning Mr. Jessen's bed was untouched. Still he was rested and cheerful. Only two pictures stood on the floor that usually hang on the wall. Why?
+! Herr Jessen war Matrose und seit dreißig Jahren keine feste Matratze gewohnt. In seinem Seesack lag eine Hängematte. Die Bilder nahm er ab, weil er die beiden Haken brauchte. Morgens hängte er sie wieder auf, nur an diesem Montag hat er verschlafen.
+! Mr. Jessen was a sailor and had not been used to a firm mattress for thirty years. In his kitbag lay a hammock. He took the pictures down because he needed the two hooks. He hung them up again every morning, except on that Monday when he overslept.
+* Er war Matrose. | He was a sailor.
+* Er schlief in einer Hängematte. | He slept in a hammock.
+* Er brauchte die Haken der Bilder. | He needed the picture hooks.
+~ Zählen Sie die Haken in der Wand. | Count the hooks in the wall.
+~ Ihm fehlte das Schaukeln. | He missed the rocking.
+@ Das Bett | The bed
+n Machte er es selbst jeden Morgen? // Nicht nötig. | Did he make it himself every morning? // No need.
+j War es ihm zu weich und zu still? // Vor allem zu still. | Was it too soft and too still for him? // Too still, above all.
+n Hat er die Nacht woanders verbracht? // Er war um zehn oben. | Did he spend the night elsewhere? // He was upstairs by ten.
+n Schlief er auf dem Boden? // Etwas höher. | Did he sleep on the floor? // A little higher.
+@ Die Bilder | The pictures
+n Gefielen sie ihm nicht? // Doch. Es sind Schiffe darauf. | Did he dislike them? // No. They have ships on them.
+j3 Brauchte er etwas, was hinter den Bildern war? // Aus Eisen, sehr fest. | Did he need something behind the pictures? // Iron, very sturdy.
+n Lag dahinter ein Geheimfach? | Was there a secret compartment?
+e Waren es wertvolle Bilder? | Were the pictures valuable?
+@ Herr Jessen | Mr. Jessen
+j1 Arbeitete er auf dem Wasser? // Dreißig Jahre. | Did he work on the water? // Thirty years.
+j2>3 Hing sein Bett an der Wand? // Von Haken zu Haken. | Did his bed hang from the wall? // From hook to hook.
+n Arbeitete er nachts? | Did he work at night?
+n Sammelte er Bilder? | Did he collect pictures?
++ Er war Matrose und hängte seine Hängematte an die Bilderhaken. | He was a sailor and hung his hammock from the picture hooks.
+- Er malte nachts die Bilder ab. // Dann wäre er morgens müde gewesen. | He copied the pictures at night. // Then he would have been tired in the morning.
+- Er schlief in der Badewanne. // Da hängen keine Bilder. | He slept in the bath. // There are no pictures in there.
+- Er suchte hinter den Bildern nach einem Tresor. // Unser Tresor ist eine Keksdose. Jeder weiß das. | He was looking for a safe behind them. // Our safe is a biscuit tin. Everybody knows that.
+
+=== Frühstück um Mitternacht | Breakfast at Midnight
+? Herr Trautmann bestellte jede Nacht um zwölf ein Frühstück für zwei. Er aß allein, lachte dabei, und eine Tasse blieb immer voll. Warum?
+? At twelve every night Mr. Trautmann ordered breakfast for two. He ate alone, laughing as he did so, and one cup always stayed full. Why?
+! Seine Frau war auf der anderen Seite der Erde, bei ihrer Schwester in Neuseeland. Wenn es bei uns Mitternacht ist, deckt sie dort gerade den Tisch. Sie telefonierten, und jeder hatte die Tasse des anderen vor sich stehen. So haben sie in all den Wochen kein Frühstück ausgelassen.
+! His wife was on the other side of the world, with her sister in New Zealand. When it is midnight here, she is just laying the table there. They telephoned, and each had the other's cup standing in front of them. In all those weeks they never missed a breakfast.
+* Seine Frau war sehr weit weg. | His wife was very far away.
+* Bei ihr war gerade Morgen. | It was morning where she was.
+* Sie frühstückten zusammen am Telefon. | They had breakfast together over the telephone.
+~ Es ist nicht überall Nacht. | It is not night everywhere.
+~ Fragen Sie nach dem Telefon. | Ask about the telephone.
+@ Die volle Tasse | The full cup
+n Kam der zweite Gast zu spät? // Er kam gar nicht, und er war pünktlich. | Was the second guest late? // The guest never came, and was always on time.
+j Stand die Tasse für jemand Bestimmten da? // Zwei Stück Zucker, wie sie es mag. | Was the cup for somebody in particular? // Two lumps of sugar, as she likes it.
+n War der Kaffee schlecht? // Wie bitte? | Was the coffee bad? // I beg your pardon?
+n War es eine Erinnerung an jemanden, der tot ist? // Sie ist quicklebendig. | Was it in memory of somebody who has died? // She is alive and kicking.
+@ Mitternacht | Midnight
+n Musste er früh zur Arbeit? | Did he have to go to work early?
+j2>1 War es dort, wo sie war, heller Tag? // Die Sonne ging gerade auf. | Was it broad daylight where she was? // The sun was just coming up.
+n Hätte er auch um neun frühstücken können? // Dann hätte sie zu Abend gegessen. | Could he have had breakfast at nine? // Then she would have been having supper.
+e Aß er morgens noch einmal? // Zweimal, wenn ich Dienst hatte. | Did he eat again in the morning? // Twice, when I was on duty.
+@ Herr Trautmann | Mr. Trautmann
+j1 Vermisste er seine Frau? // Nur ein wenig. Er hatte sie ja jeden Tag. | Did he miss his wife? // Only a little. He had her every day.
+j3 Sprach er beim Essen mit jemandem? // In den Hörer. Mit vollem Mund. | Did he talk to someone while he ate? // Into the receiver. With his mouth full.
+n War er ein Schlafwandler? | Was he a sleepwalker?
+n Wollte er Geld sparen? // Für das Telefon ging ein Vermögen drauf. | Was he trying to save money? // The telephone cost him a fortune.
++ Seine Frau frühstückte zur selben Zeit am anderen Ende der Welt, und sie telefonierten dabei. | His wife was having breakfast at the same moment on the other side of the world, and they telephoned over it.
+- Er wartete jede Nacht auf jemanden, der nicht kam. // Wer wartet, lacht nicht. | He waited every night for somebody who never came. // People who wait do not laugh.
+- Er arbeitete in der Nachtschicht. // Er ging nach dem Frühstück ins Bett. Zufrieden. | He was on the night shift. // He went to bed after breakfast. Contentedly.
+- Er fütterte mit dem zweiten Frühstück die Katze. // Unsere Katze nimmt keinen Kaffee. | He fed the second breakfast to the cat. // Our cat does not take coffee.
+
+=== Das Fenster um drei | The Window at Three
+? Frau Seifert stand jede Nacht um drei auf, öffnete für eine Minute das Fenster, atmete tief und legte sich wieder hin. Es war Januar. Warum?
+? Every night at three Mrs. Seifert got up, opened the window for one minute, breathed in deeply and went back to bed. It was January. Why?
+! Um drei schiebt der Bäcker im Hof die ersten Brote in den Ofen. Dann zieht der Duft genau eine Minute lang an ihrem Fenster vorbei. Frau Seifert ist über einer Bäckerei aufgewachsen. Als ich dem Bäcker davon erzählte, legte er ihr jede Nacht ein Brötchen vor die Tür.
+! At three the baker in the yard puts the first loaves in the oven. Then the smell drifts past her window for exactly one minute. Mrs. Seifert grew up above a bakery. When I told the baker, he left a roll outside her door every night.
+* Um drei fing der Bäcker im Hof an. | At three the baker in the yard began work.
+* Es ging ihr um den Duft. | It was the smell she wanted.
+* Er erinnerte sie an ihre Kindheit. | It reminded her of her childhood.
+~ Machen Sie die Augen zu und atmen Sie ein. | Close your eyes and breathe in.
+~ Um diese Zeit arbeitet außer mir nur noch einer. | At that hour only one other person is at work besides me.
+@ Das Fenster | The window
+n War ihr zu warm? // Sie trug zwei Wolljacken. | Was she too warm? // She wore two cardigans.
+j Zeigte es auf den Hof? // Genau über das kleine Dach. | Did it look onto the yard? // Right above the little roof.
+n Winkte sie jemandem? | Was she waving to someone?
+j2 Kam etwas herein, was sie mochte? // Man konnte es nicht sehen. | Did something come in that she liked? // You could not see it.
+@ Drei Uhr | Three o'clock
+j1 Begann um drei im Hof jemand zu arbeiten? // Mit weißen Händen. | Did somebody start work in the yard at three? // With white hands.
+n Musste sie eine Medizin nehmen? | Did she have to take medicine?
+n Kam um drei ein Zug vorbei? // Der letzte fährt um eins. | Did a train come past at three? // The last one goes at one.
+n Weckte sie jemand? // Sie wachte von selbst auf, wie früher. | Did somebody wake her? // She woke by herself, as in the old days.
+@ Frau Seifert | Mrs. Seifert
+j3>2 Kannte sie das von früher? // Von ganz früher. | Did she know it from the past? // From long ago.
+n Konnte sie schlecht schlafen? // Danach schlief sie herrlich. | Was she a poor sleeper? // Afterwards she slept beautifully.
+n Lüftete sie, weil es muffig war? // Bei uns ist nichts muffig. | Was she airing a stuffy room? // Nothing here is stuffy.
+e War sie allein? | Was she alone?
++ Um drei backte der Bäcker im Hof, und der Duft erinnerte sie an ihre Kindheit. | At three the baker in the yard was baking, and the smell reminded her of her childhood.
+- Sie horchte, ob ihr Mann nach Hause kommt. // Ihr Mann schlief. Im selben Zimmer. | She was listening for her husband to come home. // Her husband was asleep. In the same room.
+- Ein Arzt hatte ihr kalte Luft verschrieben. // Welcher Arzt verschreibt drei Uhr nachts? | A doctor had prescribed cold air. // What doctor prescribes three in the morning?
+- Sie suchte am Himmel einen Stern. // Im Januar? Hier? Da ist nur Nebel. | She was looking for a star. // In January? Here? There is only fog.
+
+=== Fünf Wecker | Five Alarm Clocks
+? Fräulein Quandt reiste mit fünf Weckern und zog sie jeden Abend sorgfältig auf. Geklingelt hat keiner, und sie wollte auch nicht geweckt werden. Wozu dann fünf Wecker?
+? Miss Quandt travelled with five alarm clocks and wound them carefully every evening. None of them ever rang, and she had no wish to be woken. So what were five alarm clocks for?
+! Fräulein Quandt ist in einer Uhrmacherwerkstatt groß geworden. Über ihrem Kinderbett tickten vierzig Uhren. In stillen Zimmern lag sie wach und hörte ihr eigenes Herz. Fünf Wecker sind nicht vierzig, sagte sie, aber mehr gehen nicht in den Koffer.
+! Miss Quandt grew up in a clockmaker's workshop. Forty clocks ticked above her cot. In quiet rooms she lay awake and heard her own heart. Five alarm clocks are not forty, she said, but no more will fit in the case.
+* Es ging ihr um das Ticken. | It was the ticking she wanted.
+* In der Stille konnte sie nicht schlafen. | She could not sleep in silence.
+* Sie ist zwischen Uhren aufgewachsen. | She grew up among clocks.
+~ Ein Wecker kann mehr als klingeln. | An alarm clock can do more than ring.
+~ Ihr war es bei uns zu ruhig. | It was too quiet for her here.
+@ Die Wecker | The clocks
+n Zeigten sie verschiedene Zeiten? // Auf die Minute gleich. | Did they show different times? // The same to the minute.
+j1 Mussten sie laufen? // Wenn einer stehen blieb, wachte sie auf. | Did they have to be running? // If one stopped, she woke up.
+n Wollte sie die Wecker verkaufen? | Did she want to sell them?
+n Waren sie kaputt? | Were they broken?
+@ Die Nacht | The night
+j2>1 Schlief sie mit den Weckern besser als ohne? // Wie ein Murmeltier. | Did she sleep better with the clocks than without? // Like a dormouse.
+n Hatte sie Angst, zu verschlafen? // Sie hatte Urlaub. | Was she afraid of oversleeping? // She was on holiday.
+n Beschwerten sich die Nachbarn? // Einer fragte, ob es regnet. | Did the neighbours complain? // One asked whether it was raining.
+j War unser Haus ihr zu still? // Das höre ich selten so vorwurfsvoll. | Was our house too quiet for her? // I seldom hear that said so reproachfully.
+@ Fräulein Quandt | Miss Quandt
+j3>1 Hatte sie das schon als Kind so? // Schon in der Wiege. | Had it been like that since she was a child? // Since the cradle.
+n War sie schwerhörig? | Was she hard of hearing?
+n Schenkte sie jemandem einen davon? // Mir. Ich gebe ihn nicht her. | Was she giving any of them away? // One to me. I will not part with it.
+e War sie immer pünktlich? | Was she always punctual?
++ Sie war über einer Uhrmacherwerkstatt aufgewachsen und schlief nur ein, wenn es tickte. | She had grown up in a clockmaker's workshop and could only fall asleep to ticking.
+- Einer sollte sie wecken, falls die anderen vier versagten. // Es sollte ja keiner klingeln. | One was to wake her in case the other four failed. // But none of them was meant to ring.
+- Sie prüfte, welcher am genauesten geht. // Dann hätte sie nachgesehen. Sie hat geschlafen. | She was testing which kept the best time. // Then she would have checked. She slept.
+- Sie wollte damit Einbrecher erschrecken. // Vor unserem Haus erschrecken die von selbst. | She wanted to scare off burglars. // Our house scares them well enough.
+
+=== Das Schild an der falschen Seite | The Sign on the Wrong Side
+? Herr Ebner hängte unser Schild „Bitte nicht stören“ jeden Abend an die Innenseite seiner Tür. Er wohnte allein. Wer sollte es dort lesen?
+? Every evening Mr. Ebner hung our “Do not disturb” sign on the inside of his door. He was staying alone. Who was meant to read it there?
+! Er selbst. Herr Ebner ging im Schlaf spazieren. In der ersten Nacht stand er im Nachthemd an meinem Pult und bestellte eine Fahrkarte. Seit er das Schild innen hatte, las er es im Schlaf, murmelte eine Entschuldigung und legte sich wieder hin. Er ist eben sehr höflich.
+! He was. Mr. Ebner walked in his sleep. On the first night he stood at my desk in his nightshirt and ordered a train ticket. Once the sign was on the inside, he read it in his sleep, murmured an apology and went back to bed. He is a very polite man.
+* Er ging im Schlaf umher. | He walked in his sleep.
+* Das Schild war für ihn selbst. | The sign was for himself.
+* Er las es und kehrte um. | He read it and turned back.
+~ Es war wirklich niemand sonst im Zimmer. | There really was nobody else in the room.
+~ In der ersten Nacht stand er an meinem Pult. Im Nachthemd. | On the first night he stood at my desk. In his nightshirt.
+@ Das Schild | The sign
+n Hatte er die Seiten verwechselt? // Er war Schildermaler. | Had he mixed up the sides? // He was a sign painter.
+j2 Sollte es jemand lesen, der hinausgehen will? // So ist es. | Was it for somebody who wanted to go out? // Quite so.
+n Stand auf der Rückseite etwas anderes? | Did it say something else on the back?
+j3>1,2 Wirkte es? // Vom ersten Abend an. | Did it work? // From the first evening.
+@ Das Zimmer | The room
+n Hatte er ein Tier dabei? | Did he have an animal with him?
+n Versteckte er jemanden? // Nicht einmal eine Keksdose. | Was he hiding someone? // Not even a biscuit tin.
+n Gab es noch eine zweite Tür? | Was there a second door?
+e Lag es an der Treppe? // Leider ja. | Was it next to the stairs? // Unfortunately, yes.
+@ Herr Ebner | Mr. Ebner
+j1 Tat er nachts etwas, wovon er morgens nichts wusste? // Er wollte nach Bad Salzig. | Did he do things at night he knew nothing of in the morning? // He wanted to go to the seaside.
+n War er vergesslich? // Er wusste jeden Geburtstag im Haus. | Was he forgetful? // He knew every birthday in the house.
+n Wollte er ungestört arbeiten? | Did he want to work undisturbed?
+j War er sehr höflich? // Sogar mit geschlossenen Augen. | Was he very polite? // Even with his eyes shut.
++ Er schlafwandelte, las das Schild und ging höflich zurück ins Bett. | He walked in his sleep, read the sign and politely went back to bed.
+- Er wollte sich daran erinnern, dass er Urlaub hat. // Das vergisst bei uns keiner. | He wanted to remind himself he was on holiday. // Nobody forgets that here.
+- Im Schrank wohnte ein blinder Passagier. // Der hätte mitgefrühstückt. | A stowaway was living in the wardrobe. // He would have come down for breakfast.
+- Er fand das Schild so schön, dass er es selbst ansehen wollte. // Es ist ein Pappschild. Mit Kaffeefleck. | He liked the sign so much that he wanted to look at it. // It is cardboard. With a coffee stain.
+
+=== Die Uhr geht vor | The Clock Is Fast
+? Die Uhr in unserer Halle geht zehn Minuten vor. Jeder im Haus weiß es, ich könnte sie in einer Minute stellen, und ich tue es nicht. Warum?
+? The clock in our hall is ten minutes fast. Everyone in the house knows it, I could set it right in a minute, and I do not. Why?
+! Wir liegen an der Endhaltestelle, und die letzte Bahn wartet nicht. Früher haben sie jeden Abend zwei Gäste verpasst. Dann ging die Uhr einmal aus Versehen vor, und keiner kam zu spät. Alle wissen, dass sie falsch geht. Alle erschrecken trotzdem und laufen los.
+! We are at the end of the line, and the last tram does not wait. Every evening two guests used to miss it. Then the clock once ran fast by accident, and nobody was late. Everybody knows that it is wrong. Everybody still gets a fright and runs.
+* Die Gäste sollen etwas nicht verpassen. | The guests are not supposed to miss something.
+* Es geht um die letzte Bahn. | It is about the last tram.
+* Sie wirkt, obwohl alle Bescheid wissen. | It works even though everybody knows.
+~ Wohin gehen die Gäste, wenn sie auf die Uhr gesehen haben? | Where do the guests go after looking at the clock?
+~ Es fährt etwas, das nicht wartet. | Something leaves that does not wait.
+@ Die Uhr | The clock
+n Ist sie kaputt? // Kerngesund. | Is it broken? // Fit as a fiddle.
+j Geht sie mit Absicht falsch? // Mit meiner. | Is it wrong on purpose? // On my purpose.
+n Haben Sie die Stellschraube verloren? // Sie liegt vor mir. | Have you lost the key to it? // It is right here in front of me.
+e Ist sie alt? // Älter als ich, und sie hört besser. | Is it old? // Older than I am, and its hearing is better.
+@ Die Gäste | The guests
+j1 Haben die Gäste etwas davon? // Vor allem trockene Füße. | Do the guests gain by it? // Dry feet, above all.
+j3>1 Fallen sie immer noch darauf herein? // Seit neunzehn Jahren. | Do they still fall for it? // For nineteen years now.
+n Sollen sie früher schlafen gehen? | Are they meant to go to bed earlier?
+n Zahlen sie nach der Uhr? // So tief sinken wir nicht. | Do they pay by the clock? // We would not sink so low.
+@ Das Haus | The house
+j2>1 Hat es mit der Haltestelle draußen zu tun? // Mit der letzten Bahn. | Does it have to do with the tram stop outside? // With the last tram.
+n Hat es mit der Küche zu tun? | Does it have to do with the kitchen?
+n Machen Sie so früher Feierabend? // Mein Dienst endet nach der Kirchturmuhr. | Does it get you off work earlier? // My shift ends by the church clock.
+n Steht im Testament des Gründers, dass sie so bleibt? // Darin steht nur etwas über die Katze. | Does the founder's will say it must stay so? // It only mentions the cat.
++ Damit erwischen alle die letzte Bahn, obwohl sie wissen, dass die Uhr vorgeht. | It gets everybody to the last tram, even though they know the clock is fast.
+- Der Direktor wollte die Nacht kürzer machen. // Das hat er versucht. Die Nacht war dagegen. | The director wanted to make the night shorter. // He tried. The night objected.
+- Der Uhrmacher ist zu teuer. // Ich bräuchte nur meinen kleinen Finger. | The clockmaker is too expensive. // I would need only my little finger.
+- Sie geht nach der Zeit in einem anderen Land. // Um zehn Minuten? So kleine Länder gibt es nicht. | It shows the time in another country. // By ten minutes? No country is that small.

@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../abend/online/qr_bild.dart';
 import '../alibi/teile.dart' show Tischseite;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../augenzeuge/augenzeuge_seite.dart' show Fahrplanzeile;
 import '../geraet/wach_bleiben.dart';
 import '../kabinett/verschicken.dart' show spielAdresse;
@@ -50,7 +51,7 @@ class UnruhSeite extends StatefulWidget {
 
 enum _Wo { haus, briefe, schrank }
 
-class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
+class UnruhSeiteState extends State<UnruhSeite> with Inhaltholer<UnruhSeite>, WachBleiben {
   static const _ich = 'ich';
 
   Unruhvorrat? _v;
@@ -73,9 +74,11 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
     if (widget.vorrat case final v?) {
       _v = v;
     } else {
-      unawaited(Unruhvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _v = v);
-      }));
+      hole(() async {
+        final v = await Unruhvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _v = v);
+      });
     }
   }
 
@@ -163,7 +166,7 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
 
   Widget _inhalt(BuildContext context) {
     final v = _v;
-    if (v == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (v == null) return wartebild(() => context.go(widget.zurueck));
     return switch (_wo) {
       _Wo.haus => _haus(context, v),
       _Wo.briefe => _briefe(context, v),

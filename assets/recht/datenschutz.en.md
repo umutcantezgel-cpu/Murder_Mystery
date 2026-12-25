@@ -3,7 +3,7 @@
 Last updated: 23 December 2026
 
 ## In short
-Mordakte has no accounts, no ads, no purchases, no analytics and no crash reporting. What you enter in the app stays on your device. Data only travels over the internet when you play together online (“Everyone on their own device” or “Investigate together”), or when you move your progress to another device. It is end-to-end encrypted and we cannot read it. On phones and tablets, the app also downloads voice recordings for long stories from our website.
+Mordakte has no accounts, no ads, no purchases, no analytics and no crash reporting. What you enter in the app stays on your device. Data only travels over the internet when you play together online (“Everyone on their own device” or “Investigate together”), or when you move your progress to another device. It is end-to-end encrypted and we cannot read it. On phones and tablets, the app also downloads voice recordings for long stories.
 
 ## Who is responsible
 [to be added before release]
@@ -33,9 +33,9 @@ If you move your progress to another device with a code (“Transfer progress”
 The host stores an online evening in progress on their own device so that it can continue after a lost connection. Guests' devices remember which room they are in. When you investigate a chapter together, each device keeps your shared progress and the group code so that you can continue later.
 
 ## Voices downloaded later
-Long stories have more voice recordings than fit into the app for phones and tablets. When you open a chapter, the app downloads its recordings and those of the next chapter from our website and keeps them on your device.
+Long stories have more voice recordings than fit into the app for phones and tablets. When you open a chapter, the app downloads its recordings and those of the next chapter from the internet and keeps them on your device.
 
-- **What is transferred:** the website's hosting provider ([to be added before release]) processes your device's IP address, the time and the name of the file in order to deliver it. Your name, your moves and your progress are not sent.
+- **What is transferred:** the provider that stores the recordings ([to be added before release]) processes your device's IP address, the time and the name of the file in order to deliver it. Your name, your moves and your progress are not sent.
 - **Legal basis:** Art. 6(1)(b) GDPR, because the recordings are part of the game.
 - **Turning it off and deleting:** in your profile, under “Story voices”, you can turn downloads off and delete the recordings. Your device's own voice then reads aloud.
 

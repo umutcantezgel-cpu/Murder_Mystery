@@ -3,7 +3,7 @@
 Stand: 23. Dezember 2026
 
 ## Kurz gesagt
-Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr online zusammen spielt („Jeder am eigenen Gerät“ oder „Gemeinsam ermitteln“) oder du deinen Spielstand auf ein anderes Gerät überträgst, laufen Daten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten von unserer Webseite.
+Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr online zusammen spielt („Jeder am eigenen Gerät“ oder „Gemeinsam ermitteln“) oder du deinen Spielstand auf ein anderes Gerät überträgst, laufen Daten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten nach.
 
 ## Wer verantwortlich ist
 [wird vor der Veröffentlichung ergänzt]
@@ -33,9 +33,9 @@ Spielt ihr einen Abend jeder am eigenen Gerät oder ermittelt ihr gemeinsam in e
 Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen. Ermittelt ihr gemeinsam in einem Kapitel, behält jedes Gerät euren Stand und den Rundencode, damit ihr später weiterspielen könnt.
 
 ## Stimmen zum Nachladen
-Lange Geschichten haben mehr Sprachaufnahmen, als in die App für Handys und Tablets passen. Öffnest du ein Kapitel, lädt die App seine Aufnahmen und die des nächsten Kapitels von unserer Webseite und behält sie auf dem Gerät.
+Lange Geschichten haben mehr Sprachaufnahmen, als in die App für Handys und Tablets passen. Öffnest du ein Kapitel, lädt die App seine Aufnahmen und die des nächsten Kapitels aus dem Internet und behält sie auf dem Gerät.
 
-- **Was übertragen wird:** Der Anbieter der Webseite ([wird vor der Veröffentlichung ergänzt]) verarbeitet dabei die IP-Adresse deines Geräts, den Zeitpunkt und den Namen der Datei, um sie auszuliefern. Dein Name, deine Spielzüge und dein Spielstand werden nicht gesendet.
+- **Was übertragen wird:** Der Anbieter, bei dem die Aufnahmen liegen ([wird vor der Veröffentlichung ergänzt]), verarbeitet dabei die IP-Adresse deines Geräts, den Zeitpunkt und den Namen der Datei, um sie auszuliefern. Dein Name, deine Spielzüge und dein Spielstand werden nicht gesendet.
 - **Rechtsgrundlage:** Art. 6 Abs. 1 Buchst. b DSGVO, weil die Aufnahmen zum Spiel gehören.
 - **Abschalten und löschen:** Im Profil unter „Stimmen der Geschichte“ schaltest du das Laden ab und löschst die Aufnahmen. Dann liest die Stimme deines Geräts.
 

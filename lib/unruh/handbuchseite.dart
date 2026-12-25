@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../alibi/teile.dart' show Tischseite;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../geraet/wach_bleiben.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -34,7 +33,7 @@ class HandbuchSeite extends StatefulWidget {
   State<HandbuchSeite> createState() => _HandbuchSeiteState();
 }
 
-class _HandbuchSeiteState extends State<HandbuchSeite> with WachBleiben {
+class _HandbuchSeiteState extends State<HandbuchSeite> with Inhaltholer<HandbuchSeite>, WachBleiben {
   Unruhvorrat? _v;
   late int? _auflage = widget.auflage;
   late Handbuch _buch = Handbuch(_auflage ?? 1);
@@ -47,9 +46,11 @@ class _HandbuchSeiteState extends State<HandbuchSeite> with WachBleiben {
     if (widget.vorrat case final v?) {
       _v = v;
     } else {
-      unawaited(Unruhvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _v = v);
-      }));
+      hole(() async {
+        final v = await Unruhvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _v = v);
+      });
     }
   }
 
@@ -80,7 +81,7 @@ class _HandbuchSeiteState extends State<HandbuchSeite> with WachBleiben {
 
   Widget _inhalt(BuildContext context) {
     final v = _v, l = L.of(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context);
-    if (v == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (v == null) return wartebild(() => context.go(Routes.unruh));
     if (_auflage != null) {
       return Scaffold(
         body: Handbuchblatt(

@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../alibi/teile.dart' show Tischseite;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../geraet/wach_bleiben.dart';
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/klang.dart';
@@ -42,7 +43,7 @@ class AugenzeugeSeite extends StatefulWidget {
   State<AugenzeugeSeite> createState() => AugenzeugeSeiteState();
 }
 
-class AugenzeugeSeiteState extends State<AugenzeugeSeite> with WachBleiben {
+class AugenzeugeSeiteState extends State<AugenzeugeSeite> with Inhaltholer<AugenzeugeSeite>, WachBleiben {
   Zeugenvorrat? _vorrat;
   Fahrt? fahrt;
 
@@ -63,9 +64,10 @@ class AugenzeugeSeiteState extends State<AugenzeugeSeite> with WachBleiben {
     if (widget.vorrat case final v?) {
       _setzeAn(v);
     } else {
-      unawaited(Zeugenvorrat.laden(sprache.value).then((v) {
+      hole(() async {
+        final v = await Zeugenvorrat.laden(sprache.value);
         if (mounted) setState(() => _setzeAn(v));
-      }));
+      });
     }
   }
 
@@ -125,7 +127,7 @@ class AugenzeugeSeiteState extends State<AugenzeugeSeite> with WachBleiben {
 
   Widget _inhalt(BuildContext context) {
     final v = _vorrat, l = L.of(context);
-    if (v == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (v == null) return wartebild(() => unawaited(_zurueck()));
     if (fahrt case final f?) {
       return Lauf(
         key: ValueKey(_lauf),

@@ -235,32 +235,72 @@ Um zehn stand Pell mit dem Tee neben diesem Tisch. Der ganze Brief lag vor ihm, 
 = At ten Pell stood beside this desk with the tea. The whole letter lay in front of him, still wet.
 Vielleicht hat Lord Edmund die Hand darüber gehalten. Es sollte ja eine Überraschung sein.
 = Perhaps Lord Edmund covered it with his hand. After all, it was meant to be a surprise.
-@raetsel r_mittwoch art=reihe
+@raetsel r_mittwoch art=handgriff
 # Zwei Briefe
 = Two letters
 Lord Edmund hat denselben Brief zweimal geschrieben. Was geschah wann?
 = Lord Edmund wrote the same letter twice. What happened when?
-+teile
-Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.
-= Lord Edmund writes the letter and puts it with the others in the bureau.
-Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.
-= At five somebody cuts out the middle and puts it on top.
-Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.
-= Before dinner Lord Edmund looks for the letter and can't find it.
-Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.
-= At half past nine Pell tidies the bureau and reads five words.
-Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.
-= At ten Pell brings the tea. Lord Edmund is writing it all again.
-Es donnert.
-= It thunders.
-Zwei Minuten später steht Mr Crane vor dem zweiten Brief.
-= Two minutes later Mr Crane is standing in front of the second letter.
 ? Erst schreiben, dann schneiden, dann suchen. Danach kommt Pell, und zwar zweimal.
 = First the writing, then the cutting, then the searching. After that comes Pell, and he comes twice.
 ? Schreiben, fünf Uhr, Dinner, halb zehn, zehn, Donner, zwei Minuten später.
 = Writing, five o'clock, dinner, half past nine, ten, thunder, two minutes later.
 ! Der erste Brief wurde zerschnitten. Der zweite war ganz. Und der zweite ist fort.
 = The first letter was cut up. The second was whole. And the second is gone.
+$ handgriff: "zeitraffer"
+$ von: "16.00"
++anfang
+Mittwoch, vier Uhr. Vor Lord Edmund liegt ein leeres Blatt.
+= Wednesday, four o'clock. An empty sheet lies in front of Lord Edmund.
++streifen
+Pell ist nicht mein Sohn.
+= Pell is not my son.
++schritt feder um=16.45
+Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.
+= Lord Edmund writes the letter and puts it with the others in the bureau.
+Das Blatt ist fort, und im Sekretär liegt ein Brief mehr.
+= The sheet is gone, and there is one more letter in the bureau.
++schritt schere um=17.00
+Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.
+= At five somebody cuts out the middle and puts it on top.
+Fünf Uhr. Vom Brief ist nur noch ein schmaler Streifen da.
+= Five o'clock. All that is left of the letter is a narrow strip.
+! Zu schneiden gibt es erst etwas, wenn etwas geschrieben ist.
+= There is nothing to cut until something has been written.
++schritt suche um=19.00
+Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.
+= Before dinner Lord Edmund looks for the letter and can't find it.
+Sieben Uhr. Alle Schubladen stehen offen, und nichts liegt mehr gerade.
+= Seven o'clock. Every drawer is open, and nothing lies straight any more.
+! Gesucht wird erst, wenn etwas fehlt.
+= Nobody searches until something is missing.
++schritt ordnung um=21.30
+Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.
+= At half past nine Pell tidies the bureau and reads five words.
+Halb zehn. Es ist wieder Ordnung. Nur der Streifen ist nicht mehr da.
+= Half past nine. Everything is in order again. Only the strip isn't there any more.
+! Pell räumt nur auf, wenn es unordentlich ist. Hier liegt noch alles gerade.
+= Pell only tidies when there is a mess. Everything here still lies straight.
++schritt tee um=22.00
+Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.
+= At ten Pell brings the tea. Lord Edmund is writing it all again.
+Zehn Uhr. Da liegt ein Brief, ganz und noch nass. Daneben steht eine volle Tasse.
+= Ten o'clock. There lies a letter, whole and still wet. Beside it stands a full cup.
+! Der Tee kam um zehn. Pell war in dreißig Jahren nie zu früh.
+= The tea came at ten. In thirty years Pell was never early.
++schritt donner um=23.10
+Es donnert.
+= It thunders.
+Zehn nach elf. Nur noch der Kamin gibt Licht.
+= Ten past eleven. Only the fireplace gives any light.
+! So spät ist es noch nicht. Draußen regnet es bisher nur.
+= It isn't that late yet. So far it is only raining outside.
++schritt besuch um=23.12
+Zwei Minuten später steht Mr Crane vor dem zweiten Brief.
+= Two minutes later Mr Crane is standing in front of the second letter.
+Zwölf nach elf. Der Tee ist noch da. Der Brief nicht.
+= Twelve minutes past eleven. The tea is still there. The letter isn't.
+! Mr Crane kam im Dunkeln. Hier brennt noch Licht.
+= Mr Crane came in the dark. The light is still burning here.
 @fakt rm_zwei_briefe gedanke bleibt
 # Er hat ihn zweimal geschrieben
 = He wrote it twice

@@ -15,9 +15,14 @@ const Map<String, Klangbild> spielKlang = {
   '/alibi/runde': _alibi,
   '/augenzeuge': _augenzeuge,
   '/augenzeuge/runde': _augenzeuge,
+  '/geruecht': _geruecht,
+  '/geruecht/runde': _geruecht,
+  // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
+  '/hotel': Klangbild(musik: 'spiel_kabinett', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel']),
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
+  bunteKulisse: Klangbild(musik: 'spiel_bunt_hinten', pegel: 0.6, atmosphaere: null),
   '/auf-sendung': _sendung,
   '/auf-sendung/runde': _sendung,
   '/ohrenzeuge': Klangbild(musik: 'spiel_ohr', pegel: 0.8, atmosphaere: null),
@@ -29,10 +34,14 @@ const Map<String, Klangbild> spielKlang = {
   '/unruh/runde': _unruh,
   unruhAmSchrank: Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.32, atmosphaere: null),
   '/gemeinsam': Klangbild(musik: 'spiel_runde', pegel: 0.6, atmosphaere: 'atmo_buero'),
+  '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
 };
 
 /// Kein Ort, sondern ein Augenblick im bunten Abend: Jemand steht vor dem Vorhang und redet.
 const bunteAnsage = 'bunterabend:ansage';
+
+/// Hinter dem Vorhang, wo jemand allein durch das Theater schleicht und am Ende alle reden.
+const bunteKulisse = 'bunterabend:kulisse';
 
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].
@@ -41,6 +50,7 @@ const unruhAmSchrank = 'unruh:schrank';
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
+const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
 const _wette = Klangbild(musik: 'spiel_wette', pegel: 0.65, atmosphaere: null);
 const _sendung = Klangbild(musik: 'spiel_sendung', pegel: 0.75, atmosphaere: null);
 const _unruh = Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.7, atmosphaere: null);

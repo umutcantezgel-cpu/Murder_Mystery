@@ -119,6 +119,59 @@ void main() {
     expect(neu.gesamt!.da, 0);
   });
 
+  test('Mit eigener Ablage kommen die Stimmen von dort, und erst wenn sie fehlen, von der Web-Fassung', () async {
+    final oben = <String, Uint8List>{}, gefragt = <String>[];
+    var gestoert = false;
+    String name(String kurz, Uint8List ton) => '${kurz.substring(0, kurz.length - 4)}.${Stimmlager.pruefsumme(ton).toRadixString(16)}.ogg';
+    Future<Stimmlager> mitAblage() async {
+      final s = Stimmlager(
+        platz: ablage,
+        aktiv: true,
+        ablage: 'https://stimmen.example',
+        holen: (adresse) async {
+          if (adresse.host != 'stimmen.example') return holen(adresse);
+          gefragt.add(adresse.path.substring(1));
+          if (gestoert) throw const SocketException('gestört');
+          return oben[adresse.path.substring(1)];
+        },
+      );
+      await s.laden(liste: _liste(_web), nurAblage: _liste({'en/siegel_03/a.ogg': _ton('nur dort')}));
+      return s;
+    }
+
+    final alt = _web['siegel_02/a.ogg']!;
+    oben[name('siegel_02/a.ogg', alt)] = alt;
+    oben[name('en/siegel_03/a.ogg', _ton('nur dort'))] = _ton('nur dort');
+    final s = await mitAblage();
+    s.holen('siegel_02');
+    await pumpEventQueue();
+    expect(gefragt, [name('siegel_02/a.ogg', alt), name('siegel_02/b.ogg', _web['siegel_02/b.ogg']!)]);
+    expect(geholt, ['siegel_02/b.ogg'], reason: 'nur, was der Ablage fehlt');
+    expect(s.stand('siegel_02')!.da, s.stand('siegel_02')!.gesamt);
+
+    // Kapitel, die der Web-Fassung fehlen, werden dort auch nicht gesucht.
+    s.sprache = 'en';
+    s.holen('siegel_03');
+    await pumpEventQueue();
+    expect(s.da('${wurzel}en/siegel_03/a.ogg'), isTrue);
+    expect(geholt, hasLength(1));
+
+    // Ist die Ablage gestört und die Web-Fassung hat nichts, heißt das: später noch einmal, nicht „gibt es nicht“.
+    await s.leeren();
+    gestoert = true;
+    s.holen('siegel_03');
+    await pumpEventQueue();
+    expect(s.stand('siegel_03')!.hindernis, StimmHindernis.netz);
+    s.anhalten();
+  });
+
+  test('Ohne eigene Ablage bleiben Kapitel ohne Stimmen in der Web-Fassung ganz weg', () async {
+    final s = Stimmlager(platz: ablage, holen: holen, aktiv: true, ablage: '');
+    await s.laden(liste: _liste(_web), nurAblage: _liste({'en/siegel_03/a.ogg': _ton('nur dort')}));
+    s.sprache = 'en';
+    expect(s.stand('siegel_03'), isNull);
+  });
+
   test('Wer nach einer fehlenden Aufnahme fragt, bekommt gleich ihren ganzen Ordner', () async {
     final s = await lager();
     expect(s.da('${wurzel}siegel_02/a.ogg'), isFalse);

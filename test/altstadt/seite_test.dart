@@ -202,4 +202,25 @@ void main() {
     await p.hinaus();
     await p.schliesse();
   });
+
+  testWidgets('Zurück führt vor dem ersten Schritt wieder weg und später hinaus auf die Straße', (t) async {
+    groesse(t, const Size(1280, 720));
+    final p = await Altstadtprobe.oeffne(t, ab: '/beschattungen', auftraege: false);
+    await p.tippe('altstadt');
+    await p.warteAuf(find.byKey(const ValueKey('los')));
+    await t.binding.handlePopRoute();
+    await p.warte(12);
+    expect(find.byType(AltstadtSeite), findsNothing);
+
+    await p.tippe('altstadt');
+    await p.warteAuf(find.byType(AltstadtSeite));
+    await p.hinaus();
+    p.seite.bleibSitzen();
+    await t.pump();
+    await p.warteAuf(find.byKey(const ValueKey('los')));
+    await t.binding.handlePopRoute();
+    await p.warte();
+    expect(p.seite.auflage, Auflagenart.keine);
+    await p.schliesse();
+  });
 }

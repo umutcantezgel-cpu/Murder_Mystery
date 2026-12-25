@@ -9,6 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
+import '../geruecht/stand.dart';
+import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
 import '../unruh/stand.dart';
 import '../zeitung/stand.dart';
@@ -470,6 +472,18 @@ class MetaStore extends ChangeNotifier {
 
   int get kapitelGeloest => _ermittlungen.length;
 
+  /// Der Film, der auf der Startseite zuletzt geöffnet wurde (`Filmtitel.id`): Dort geht sie beim nächsten Mal auf.
+  String? get zuletztGespielt => _get('zuletzt_gespielt');
+  void merkeGespielt(String film) => _put('zuletzt_gespielt', film);
+
+  /// Was man an der Abendkasse zuletzt gesagt hat (`Wunsch.alsText`).
+  String? get kasse => _get('kasse');
+  void merkeKasse(String wunsch) => _put('kasse', wunsch);
+
+  /// Die Abschnitte in Kassandras Keksdose (`Abriss.alsText`), der neueste zuerst.
+  List<String> get abrisse => [for (final a in (_get('kasse_abrisse') ?? '').split('\n')) if (a.isNotEmpty) a];
+  void merkeAbriss(String abriss, {required int hoechstens}) => _put('kasse_abrisse', [abriss, ...abrisse].take(hoechstens).join('\n'));
+
   /// Wann das Fenster für eine Bewertung im Store zuletzt an der Reihe war (`lib/geraet/bewertung.dart`).
   DateTime? get bewertungGefragt => switch (int.tryParse(_get('bewertung') ?? '')) { null => null, final z => DateTime.fromMillisecondsSinceEpoch(z) };
   void merkeBewertung(DateTime wann) => _put('bewertung', '${wann.millisecondsSinceEpoch}');
@@ -742,14 +756,26 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Das Gerücht: an welchen Tagen eins herumging.
+  Geruechtstand get geruecht => Geruechtstand(switch (_get('geruecht')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('geruecht', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Das Haus Unruh: Sterne je Schrank, und welche Hälfte der Briefe man kennt.
   Unruhstand get unruh => Unruhstand(switch (_get('unruh')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('unruh', jsonEncode(stand));
     notifyListeners();
   });
 
+  /// „Hotel Sonderbar“: welche Schlüssel golden sind, und was in der Runde schon erzählt wurde.
+  Hotelstand get hotel => Hotelstand(switch (_get('hotel')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('hotel', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen und dem Haus Unruh. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh und dem Hotel Sonderbar. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -765,13 +791,16 @@ class MetaStore extends ChangeNotifier {
       zeitung.sterne,
       alibi.sterne,
       augenzeuge.sterne,
+      geruecht.sterne,
       unruh.alleSterne,
+      hotel.alleSterne,
     ].fold(0, (n, s) => n + s);
   }
 
   /// Verhandlungen (`lib/geschichte/verhandlung.dart`): die meisten überzeugten Stühle und, solange eine läuft, ihr Stand.
   Map<String, Object?> _gericht(String akte) => switch (_get('gericht.$akte')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   int? stuehle(String akte) => _gericht(akte)['beste'] as int?;
+  bool get verhandelt => _kennungen('gericht.').any((akte) => stuehle(akte) != null);
   Map<String, Object?>? prozess(String akte) => (_gericht(akte)['stand'] as Map?)?.cast();
   void merkeProzess(String akte, Map<String, Object?>? stand, {int? stuehle}) {
     final beste = [?stuehle, ?this.stuehle(akte)].fold<int?>(null, (a, b) => a == null || b > a ? b : a);

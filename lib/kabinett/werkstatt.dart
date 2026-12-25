@@ -112,6 +112,8 @@ class Werkstatt {
         'abdruck' => _abdruck(r, s, v),
         'brief' => _brief(r, s, v),
         'schraffur' => _schraffur(r, s, v),
+        'doppellupe' => _doppellupe(r, s, v),
+        'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
         'blinken' => _blinken(r, s, v),
@@ -417,6 +419,40 @@ class Werkstatt {
       'format': r.pick(const ['hoch', 'quadrat', 'quer']),
       'stellen': [
         {'id': 'fund', 'worte': _t(z['wort']), 'name': _t(fund[0]), 'text': _t(fund[1])},
+      ],
+    };
+  }
+
+  /// Zwei Zettel, auf beiden dieselben oder verschiedene Fehler. Gesucht werden nur Buchstaben, die auf beiden stehen.
+  Json _doppellupe(Rng r, int s, Json v) {
+    final zettel = [...(v['zettel']! as List)]..shuffleMit(r), l = _t(zettel[0]), n = _t(zettel[1]);
+    final klein = [for (final z in 'abdeghiklmnorstu'.split('')) if (l.contains(z) && n.contains(z)) z]..shuffleMit(r);
+    final zahl = const [2, 2, 3, 4, 5][s], anders = const [0, 1, 1, 2, 2][s], links = <String>[], rechts = <String>[], paare = <Json>[];
+    final gut = [...(v['gleich']! as List)]..shuffleMit(r), schlecht = [...(v['anders']! as List)]..shuffleMit(r);
+    for (final (i, z) in klein.take(zahl).indexed) {
+      final arten = ['hoch', 'haengt', 'schief']..shuffleMit(r), gleich = i >= anders;
+      links.add('$z:${arten[0]}');
+      // Auf den schweren Stufen hat auch der andere einen Fehler, nur einen eigenen.
+      if (gleich || s > 2) rechts.add('$z:${arten[gleich ? 0 : 1]}');
+      paare.add({'zeichen': z, 'gleich': gleich, 'gut': _t(gleich ? gut[i % gut.length] : schlecht[i % schlecht.length])});
+    }
+    return {
+      'blaetter': [
+        {'name': '', 'papier': 'bogen', 'text': l, 'fehler': links.join(',')},
+        {'name': '', 'papier': 'karte', 'text': n, 'fehler': rechts.join(',')},
+      ],
+      'paare': paare..shuffleMit(r),
+      'holz': r.pick(const ['5A3D28', '3E4A3A', '5B3030', '3A4458']),
+    };
+  }
+
+
+  Json _drahtschatten(Rng r, int s, Json v) {
+    final motive = [...(v['motive']! as Json).entries]..shuffleMit(r);
+    return {
+      'ordnen': false,
+      'figuren': [
+        for (final m in motive.take(const [1, 2, 3, 4, 5][s])) {'id': m.key, 'motiv': m.key, 'text': _t(m.value)},
       ],
     };
   }
