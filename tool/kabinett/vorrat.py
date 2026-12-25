@@ -90,6 +90,9 @@ FAECHER = {
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
     'dunkelgang': (['Im Dunkeln', 'In the dark'], ['Links, rechts, und dann geht das Licht aus.', 'Left, right, and then the lights go out.'], 'handabdruck', '2F3450'),
+    'doppellupe': (['Der Buchstabenvergleich', 'The letter match'], ['Zwei halbe Buchstaben unter einem Glas, bis sie einer sind.', 'Two half letters under one glass, until they are one.'], 'schreibmaschine', '5C4A38'),
+    'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
+    'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'kuerzen': (['Ferngespräch', 'Long distance'], ['Alles durchstreichen, was am anderen Ende keiner hören will.', 'Cross out everything the other end doesn’t want to hear.'], 'telefon', '4F6B5A'),
     'drahtschatten': (['Drahtschatten', 'Wire shadows'], ['Ein Knäuel aus Draht vor der Lampe drehen, bis sein Schatten ein Bild wird.', 'Turn a tangle of wire in front of the lamp until its shadow makes a picture.'], 'draht', 'A8763A'),
     'magnettafel': (['Magnettafel', 'Magnetic board'], ['Spuren lesen, Zettel aufhängen und festhalten, wenn jemand gegen die Wand tanzt.', 'Read the traces, hang the notes, and hold on when somebody dances into the wall.'], 'aushang', '5C6E9A'),
@@ -785,6 +788,26 @@ AUFGABEN['schraffur'] = dict(
         dict(text=['Treffen um acht.\nBring Kuchen.\nUnd niemand\nweckt Hugo.', 'Meet at eight.\nBring cake.\nAnd nobody\nwakes Hugo.'], gruss='Alwine', wort=['Bring Kuchen', 'Bring cake'],
              fund=[['Der Plan', 'The plan'], ['Es war sein Geburtstag. Er hat ihn vollständig verschlafen und fand ihn schön.', 'It was his birthday. He slept right through it and thought it was lovely.']]),
     ],
+)
+
+# --- Zwei getippte Zettel unter der Doppellupe: Text der Zettel, und was gesagt wird, wenn ein Fehler links und rechts gleich ist oder nicht ---
+AUFGABEN['doppellupe'] = dict(
+    titel=[['Dieselbe Maschine?', 'The same typewriter?'], ['Wer hat das getippt?', 'Who typed this?'], ['Zwei Zettel, ein Verdacht', 'Two notes, one suspicion']],
+    auftrag=['Such die Buchstaben, die aus der Reihe tanzen.', 'Look for the letters that step out of line.'],
+    hilfen=[['Leg links einen Buchstaben in die Mitte. Rechts schimmern dann dieselben.', 'Put a letter in the middle on the left. The same ones then glow on the right.'], ['Achte auf die Linie im Glas. Wer hängt, wer springt, wer steht schief?', 'Watch the line in the glass. Who hangs, who jumps, who leans?']],
+    ende=[['Ein Brief kann lügen. Seine Schreibmaschine nicht.', 'A letter can lie. Its typewriter can’t.'], ['Du legst beide Zettel in eine Mappe. Sie haben sich viel zu erzählen.', 'You put both notes in one folder. They have a lot to talk about.']],
+    zettel=[
+        ['Liebe Hausbewohner.\nWer hat die Leiter?\nBitte ohne Fragen\nzurückstellen.\nGundula', 'Dear neighbours.\nWho has the ladder?\nPlease put it back.\nNo questions asked.\nGundula'],
+        ['An den Finder.\nEs ist nur ein Hut.\nEr beisst nicht.\nIch vermisse ihn.\nBalduin', 'To the finder.\nIt is only a hat.\nIt does not bite.\nI miss it dearly.\nBalduin'],
+        ['Heute kein Konzert.\nDie Geige ist beleidigt.\nMorgen wieder.\nVielleicht.\nCarlotta', 'No concert today.\nThe violin is offended.\nBack tomorrow.\nPerhaps even earlier.\nCarlotta'],
+        ['Rechnung.\nEine Tasse, zerbrochen.\nEine Entschuldigung,\nnoch offen.\nAlwine', 'Invoice.\nOne cup, broken.\nOne apology,\nstill outstanding.\nAlwine'],
+        ['Hugo darf nicht\ngeweckt werden.\nAuch nicht leise.\nEr merkt das.\nElfi', 'Hugo must not\nbe woken up.\nNot even quietly.\nHe can tell.\nElfi'],
+        ['Gesucht wird ein\nSchlüssel. Er passt\nin kein Schloss.\nDanke im Voraus.\nFridolin', 'Looking for a key.\nIt does not fit\ninto any lock.\nThank you in advance.\nFridolin'],
+        ['Die Uhr im Flur\ngeht nach. Das ist\nAbsicht. So kommt\nniemand zu spät.\nBalduin', 'The clock in the hall\nis slow. That is on\npurpose. This way\nnobody is ever late.\nBalduin'],
+        ['Kuchen steht unten.\nEin Stück fehlt schon.\nIch war es nicht.\nIch wollte es nur sagen.\nAlwine', 'Cake is downstairs.\nOne slice is missing.\nIt was not me.\nI only wanted to say so.\nAlwine'],
+    ],
+    gleich=[['Links wie rechts derselbe Fehler. Das ist kein Zufall.', 'The same fault on both sides. That is no accident.'], ['Der benimmt sich auf beiden Zetteln gleich daneben.', 'It misbehaves in exactly the same way on both notes.'], ['Diese beiden kennen sich von klein auf.', 'These two have known each other since they were small.']],
+    anders=[['Nur einer von beiden tanzt aus der Reihe. Das war eine andere Maschine.', 'Only one of the two steps out of line. That was another typewriter.'], ['Ähnlich, aber nicht verwandt.', 'Similar, but not related.'], ['Der eine so, der andere so. Hier waren zwei am Werk.', 'One this way, one that way. Two of them were at work here.']],
 )
 
 # --- Drahtknäuel im Lampenlicht: ein Motiv aus `lib/handgriffe/drahtmotive.dart` und was unter dem Schatten steht ---

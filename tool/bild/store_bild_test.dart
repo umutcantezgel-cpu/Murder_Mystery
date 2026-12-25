@@ -38,11 +38,13 @@ import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
+import 'package:mordakte/detektei/programm.dart' as detektei show Programm;
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart' show RundenKapitel;
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/kasse/kasse_seite.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/peilwagen/fahrt.dart' show Fahrt;
@@ -241,6 +243,12 @@ void main() {
       await w.warte(12);
     });
     // Der Vorhang ist noch zu, Philomena sagt die zweite Nummer an.
+    motiv('kasse', (w) async {
+      await w.t.runAsync(detektei.Programm.laden);
+      w.meta.merkeKasse('5.stunde.lachen.0');
+      await w.zeige(const KasseSeite(zurueck: Routes.start, saat: 3));
+      await w.laufe(const Duration(milliseconds: 900));
+    });
     motiv('bunterabend', (w) async {
       final vorrat = vorratVonPlatte(sprache);
       final b = (await w.t.runAsync(

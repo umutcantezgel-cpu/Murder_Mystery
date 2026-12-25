@@ -9,6 +9,7 @@ import '../alibi/stuhlreihe.dart';
 import '../alibi/teile.dart' show Tischseite;
 import '../alibi/vorrat.dart';
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
@@ -40,7 +41,7 @@ class GeruechtSeite extends StatefulWidget {
   State<GeruechtSeite> createState() => GeruechtSeiteState();
 }
 
-class GeruechtSeiteState extends State<GeruechtSeite> {
+class GeruechtSeiteState extends State<GeruechtSeite> with Inhaltholer<GeruechtSeite> {
   /// Immer derselbe Lauf: So geht ein unterbrochenes Gerücht dort weiter, wo es war.
   static const _spiel = RundenKapitel(id: RundenKapitel.geruecht, lauf: 'reihum', mitgenommen: {}, merker: {});
 
@@ -56,7 +57,7 @@ class GeruechtSeiteState extends State<GeruechtSeite> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -114,7 +115,7 @@ class GeruechtSeiteState extends State<GeruechtSeite> {
 
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), v = _v;
-    if (v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (v == null) return wartebild(() => context.go(widget.zurueck));
     if (runde case final r?) {
       return GeruechtrundeTisch(
         key: ObjectKey(r),

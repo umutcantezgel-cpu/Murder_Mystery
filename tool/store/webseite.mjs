@@ -1,6 +1,7 @@
 // Webseite zum Spiel (deutsch und englisch): web/spiel.html, web/game.html und die Bilder unter web/bilder/.
 // Aufruf: node tool/store/webseite.mjs            setzt nur die Seiten neu
 //         node tool/store/webseite.mjs --bilder    macht die Handy- und Vorschaubilder neu; vorher `node tool/store/bilder.mjs`
+//         node tool/store/webseite.mjs --bilder=kasse,alibi   nur diese Handybilder; aufgenommen mit NUR=kasse,alibi GERAET=handy (store_bild_test.dart)
 //         node tool/store/webseite.mjs --pruefen   Fehler, wenn die Seiten nicht zum Quelltext passen
 // Räume, Leute und Schriften der Plakate kommen aus dem Web-Build der App (assets/assets/…), neben dem die Seiten liegen.
 // Den Film (spiel-*.mp4) macht tool/store/film.mjs. Texte stehen in tool/store/webseite_texte.mjs,
@@ -18,7 +19,7 @@ const seiten = { de: 'spiel.html', en: 'game.html' };
 
 // Handybilder der Seite: Szenen aus tool/bild/store_bild_test.dart. Kein Ende und keine Auflösung: Sie zeigen den Täter.
 const blatt = { links: 60, oben: 26, breite: 1320, hoehe: { de: 1546, en: 1512 } }; // Der Bogen Papier auf der Aufnahme `blatt`.
-const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'altstadt', 'buero', 'puppenhaus', 'auf_sendung', 'peilwagen', 'kabinett', 'unruh', 'bunterabend', 'hotel', 'geruecht', 'alibi', 'augenzeuge', 'rollen', 'burg', 'anklage'];
+const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'kasse', 'altstadt', 'buero', 'puppenhaus', 'auf_sendung', 'peilwagen', 'kabinett', 'unruh', 'bunterabend', 'hotel', 'geruecht', 'alibi', 'augenzeuge', 'rollen', 'burg', 'anklage'];
 
 // Umfang der langen Geschichte, abgerundet: Die Zahlen bleiben wahr, wenn Kapitel dazukommen.
 const verzeichnis = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8'));
@@ -28,13 +29,13 @@ const umfang = {
 };
 const fuelle = (text) => text.replace('{kapitel}', umfang.kapitel).replace('{stunden}', umfang.stunden);
 
-async function bilder() {
+async function bilder(nur) {
   const { starteBrowser } = await import('../e2e/browser.mjs');
   const { bild, breitbild } = await import('./satz.mjs');
   const browser = await starteBrowser();
   const leinwand = await browser.newPage();
   for (const sprache of Object.keys(seiten)) {
-    for (const id of handys) {
+    for (const id of nur ?? handys) {
       const webp = await leinwand.evaluate(async (quelle) => {
         const bild = new Image();
         bild.src = quelle;
@@ -49,6 +50,7 @@ async function bilder() {
       }, await bild(`build/store-bilder/roh/handy-${id}-${sprache}.png`));
       await fs.writeFile(path.join(web, 'bilder', `handy-${id}-${sprache}.webp`), Buffer.from(webp, 'base64'));
     }
+    if (nur) continue;
     const titelseite = await leinwand.evaluate(async ([quelle, b]) => {
       const bild = new Image();
       bild.src = quelle;
@@ -67,7 +69,7 @@ async function bilder() {
   await browser.close();
 }
 
-if (args.includes('--bilder')) await bilder();
+for (const a of args) if (a.startsWith('--bilder')) await bilder(a.split('=')[1]?.split(','));
 
 const handy = (id, sprache, alt) => `<img class="handy" src="bilder/handy-${id}-${sprache}.webp" width="540" height="1173" alt="${alt}" loading="lazy">`;
 
@@ -170,7 +172,7 @@ function seite(sprache) {
   </section>
   <section class="zwischendurch">${t.zwischendurch.map((z) => `
     <div class="${z.id}">
-      <img class="raum" src="assets/assets/kulissen/${z.id}_1.webp" width="1600" height="1000" alt="" loading="lazy">
+      <img class="raum" src="assets/assets/kulissen/${z.kulisse ?? z.id}_1.webp" width="1600" height="1000" alt="" loading="lazy">
       ${handy(z.id, sprache, z.alt)}
       <div>
         <h2>${z.titel}</h2>

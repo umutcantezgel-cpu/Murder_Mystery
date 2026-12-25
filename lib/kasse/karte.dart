@@ -6,6 +6,7 @@ import '../detektei/filmplakat.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 
 /// Was auf einer Eintrittskarte steht.
 typedef Kartendruck = ({String film, String titel, String zeile, String leute, String dauer, String? womit});
@@ -81,9 +82,13 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: CustomPaint(
-                    painter: const Kartenpapier(rechts: true),
-                    child: ClipPath(clipper: const Kartenrand(rechts: true), child: _haupt(context)),
+                  // Solange Kassandra redet, malt der Browser die ganze Seite neu: Die Karten liegen darum als Bild da.
+                  child: AlsBild(
+                    rand: 6,
+                    child: CustomPaint(
+                      painter: const Kartenpapier(rechts: true),
+                      child: ClipPath(clipper: const Kartenrand(rechts: true), child: _haupt(context)),
+                    ),
                   ),
                 ),
                 AnimatedBuilder(
@@ -150,8 +155,8 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
     );
     return LayoutBuilder(
       builder: (context, box) {
-        // Auf einer schmalen Karte geht der eine Satz zum Spiel vor: Womit gespielt wird, hat man eben erst gesagt.
-        final bild = math.min(h * 0.56, box.maxWidth * 0.36), schmal = box.maxWidth < 230;
+        // Auf einer kleinen Karte geht der eine Satz zum Spiel vor: Womit gespielt wird, hat man eben erst gesagt.
+        final bild = math.min(h * 0.56, box.maxWidth * 0.36), schmal = box.maxWidth < 230, eng = schmal || h < 180;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -183,13 +188,13 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
                           const SizedBox(height: 4),
                           Flexible(
                             flex: 4,
-                            child: Text(d.zeile, overflow: TextOverflow.fade, style: schmal ? text.copyWith(fontSize: 14.5) : text),
+                            child: _Satzweise(d.zeile, style: schmal ? text.copyWith(fontSize: 14.5) : text),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Wrap(spacing: 12, runSpacing: 2, children: [angabe(Icons.group_rounded, d.leute), angabe(Icons.schedule_rounded, d.dauer), if (d.womit case final womit? when !schmal) angabe(Icons.devices_rounded, womit)]),
+                    Wrap(spacing: 12, runSpacing: 2, children: [angabe(Icons.group_rounded, d.leute), angabe(Icons.schedule_rounded, d.dauer), if (d.womit case final womit? when !eng) angabe(Icons.devices_rounded, womit)]),
                   ],
                 ),
               ),
@@ -199,6 +204,37 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
       },
     );
   }
+}
+
+/// Zeigt so viele ganze Sätze, wie Platz haben. Nur ein einzelner zu langer Satz blendet unten aus.
+class _Satzweise extends StatelessWidget {
+  const _Satzweise(this.text, {required this.style});
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final saetze = text.split(RegExp(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ])')), stift = TextPainter(textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context));
+      var stil = style;
+      bool passt() {
+        stift
+          ..text = TextSpan(text: saetze.join(' '), style: DefaultTextStyle.of(context).style.merge(stil))
+          ..layout(maxWidth: box.maxWidth);
+        return stift.height <= box.maxHeight;
+      }
+
+      while (saetze.length > 1 && !passt()) {
+        saetze.removeLast();
+      }
+      // Ein einzelner Satz darf ein wenig kleiner werden, bevor er ausblendet.
+      for (var kleiner = 1; kleiner <= 3 && !passt(); kleiner++) {
+        stil = style.copyWith(fontSize: style.fontSize! * (1 - 0.055 * kleiner));
+      }
+      stift.dispose();
+      return Text(saetze.join(' '), overflow: TextOverflow.fade, style: stil);
+    },
+  );
 }
 
 /// Der Umriss einer Kartenhälfte: außen gezackt, zur Naht hin zwei runde Kerben.

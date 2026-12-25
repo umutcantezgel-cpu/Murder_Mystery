@@ -26657,6 +26657,168 @@ abstract class L {
   /// **'Ein paar Wörter sind schon weg.'**
   String get handgriff_kuerzen_tipp_streich;
 
+  /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wessen Hand war das?'**
+  String get handgriff_zeitraffer_wer;
+
+  /// Beim Zeitraffer läuft der Film weiter, wenn man an der Uhr dreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Uhr.'**
+  String get handgriff_zeitraffer_dreh;
+
+  /// Erste Zeile beim Zeitraffer
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Uhr und sieh zu, was am Tisch geschieht.'**
+  String get handgriff_zeitraffer_hilfe;
+
+  /// Falsche Hand gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Hand war noch nicht dran.'**
+  String get handgriff_zeitraffer_frueh;
+
+  /// Tipp beim Zeitraffer
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Hand war es.'**
+  String get handgriff_zeitraffer_tipp;
+
+  /// Auftrag an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Leg links und rechts denselben Buchstaben unter das Glas.'**
+  String get handgriff_doppellupe_auftrag;
+
+  /// Unter der Doppellupe liegt links und rechts derselbe Buchstabe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieselbe Schrift? Schieb die Naht darüber.'**
+  String get handgriff_doppellupe_frage;
+
+  /// Letzte Aufgabe an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp die Zeile an, die alles verrät.'**
+  String get handgriff_doppellupe_lies;
+
+  /// Erste Zeile an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Blätter unter dem Glas, oder tipp unten einen Buchstaben an. Dann liegt er in der Mitte.'**
+  String get handgriff_doppellupe_hilfe;
+
+  /// Zwei ganz gewöhnliche Buchstaben richtig verglichen
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt. Nur verrät dieser Buchstabe nichts.'**
+  String get handgriff_doppellupe_gewoehnlich;
+
+  /// Falsche Antwort an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Naht noch einmal darüber.'**
+  String get handgriff_doppellupe_falsch;
+
+  /// Falsche Zeile angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile verrät nichts.'**
+  String get handgriff_doppellupe_daneben;
+
+  /// Taste an der Doppellupe, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'gleich'**
+  String get handgriff_doppellupe_gleich;
+
+  /// Taste an der Doppellupe, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'verschieden'**
+  String get handgriff_doppellupe_anders;
+
+  /// Auftrag beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'Kleb die Bänder zusammen. Was war zuerst?'**
+  String get handgriff_klebelade_auftrag;
+
+  /// Das Tonband liegt in der Klebelade
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den gelben Strich in den Schlitz. Dann schneiden.'**
+  String get handgriff_klebelade_zieh;
+
+  /// Das Tonband liegt mit der falschen Seite nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh das Band um.'**
+  String get handgriff_klebelade_dreh;
+
+  /// Die beiden Enden des Tonbands liegen aneinander, darüber klebt ein Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Reib den Klebestreifen fest.'**
+  String get handgriff_klebelade_reib;
+
+  /// Das geklebte Stück Tonband läuft auf die Spule
+  ///
+  /// In de, this message translates to:
+  /// **'Es läuft. Hör kurz hinein.'**
+  String get handgriff_klebelade_hoer;
+
+  /// Erste Zeile beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'An jeder Karte hängt ein Stück Tonband.'**
+  String get handgriff_klebelade_hilfe;
+
+  /// Das erste Tonband liegt in der Klebelade
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh am Band, bis der gelbe Strich im Schlitz liegt. Dann nimm die Klinge.'**
+  String get handgriff_klebelade_strich;
+
+  /// Das Tonband liegt mit der falschen Seite nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Die glänzende Seite liegt oben. Tipp das Band an, dann dreht es sich um.'**
+  String get handgriff_klebelade_verkehrt;
+
+  /// Ein altes Tonband darf man nur langsam ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Dieses Band ist alt.'**
+  String get handgriff_klebelade_zart;
+
+  /// Zu früh geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Halt. Der gelbe Strich liegt noch nicht im Schlitz.'**
+  String get handgriff_klebelade_daneben;
+
+  /// Das Tonband ist geschnitten und muss geklebt werden
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt reib über den Klebestreifen, bis er glatt ist.'**
+  String get handgriff_klebelade_reiben;
+
+  /// Falsche Karte genommen
+  ///
+  /// In de, this message translates to:
+  /// **'Davor kommt noch etwas anderes.'**
+  String get handgriff_klebelade_frueh;
+
+  /// Tipp beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte ist als Nächste dran.'**
+  String get handgriff_klebelade_tipp;
+
   /// No description provided for @unruh_titel.
   ///
   /// In de, this message translates to:

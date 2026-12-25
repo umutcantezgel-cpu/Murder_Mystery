@@ -16560,6 +16560,101 @@ class LDe extends L {
       'Ein paar Wörter sind schon weg.';
 
   @override
+  String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
+
+  @override
+  String get handgriff_zeitraffer_dreh => 'Dreh an der Uhr.';
+
+  @override
+  String get handgriff_zeitraffer_hilfe =>
+      'Dreh an der Uhr und sieh zu, was am Tisch geschieht.';
+
+  @override
+  String get handgriff_zeitraffer_frueh => 'Diese Hand war noch nicht dran.';
+
+  @override
+  String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
+
+  @override
+  String get handgriff_doppellupe_auftrag =>
+      'Leg links und rechts denselben Buchstaben unter das Glas.';
+
+  @override
+  String get handgriff_doppellupe_frage =>
+      'Dieselbe Schrift? Schieb die Naht darüber.';
+
+  @override
+  String get handgriff_doppellupe_lies =>
+      'Tipp die Zeile an, die alles verrät.';
+
+  @override
+  String get handgriff_doppellupe_hilfe =>
+      'Zieh die Blätter unter dem Glas, oder tipp unten einen Buchstaben an. Dann liegt er in der Mitte.';
+
+  @override
+  String get handgriff_doppellupe_gewoehnlich =>
+      'Stimmt. Nur verrät dieser Buchstabe nichts.';
+
+  @override
+  String get handgriff_doppellupe_falsch =>
+      'Schieb die Naht noch einmal darüber.';
+
+  @override
+  String get handgriff_doppellupe_daneben => 'Diese Zeile verrät nichts.';
+
+  @override
+  String get handgriff_doppellupe_gleich => 'gleich';
+
+  @override
+  String get handgriff_doppellupe_anders => 'verschieden';
+
+  @override
+  String get handgriff_klebelade_auftrag =>
+      'Kleb die Bänder zusammen. Was war zuerst?';
+
+  @override
+  String get handgriff_klebelade_zieh =>
+      'Zieh den gelben Strich in den Schlitz. Dann schneiden.';
+
+  @override
+  String get handgriff_klebelade_dreh => 'Dreh das Band um.';
+
+  @override
+  String get handgriff_klebelade_reib => 'Reib den Klebestreifen fest.';
+
+  @override
+  String get handgriff_klebelade_hoer => 'Es läuft. Hör kurz hinein.';
+
+  @override
+  String get handgriff_klebelade_hilfe =>
+      'An jeder Karte hängt ein Stück Tonband.';
+
+  @override
+  String get handgriff_klebelade_strich =>
+      'Zieh am Band, bis der gelbe Strich im Schlitz liegt. Dann nimm die Klinge.';
+
+  @override
+  String get handgriff_klebelade_verkehrt =>
+      'Die glänzende Seite liegt oben. Tipp das Band an, dann dreht es sich um.';
+
+  @override
+  String get handgriff_klebelade_zart => 'Langsam. Dieses Band ist alt.';
+
+  @override
+  String get handgriff_klebelade_daneben =>
+      'Halt. Der gelbe Strich liegt noch nicht im Schlitz.';
+
+  @override
+  String get handgriff_klebelade_reiben =>
+      'Jetzt reib über den Klebestreifen, bis er glatt ist.';
+
+  @override
+  String get handgriff_klebelade_frueh => 'Davor kommt noch etwas anderes.';
+
+  @override
+  String get handgriff_klebelade_tipp => 'Diese Karte ist als Nächste dran.';
+
+  @override
   String get unruh_titel => 'Das Haus Unruh';
 
   @override

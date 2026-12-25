@@ -11,6 +11,7 @@ import '../alibi/teile.dart' show Tischseite;
 import '../alibi/weiterreichen.dart';
 import '../alibi/zeichen.dart' show stiftfarben;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte, tischsterne;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
@@ -69,7 +70,7 @@ class GeruechtrundeTisch extends StatefulWidget {
   State<GeruechtrundeTisch> createState() => GeruechtrundeTischState();
 }
 
-class GeruechtrundeTischState extends State<GeruechtrundeTisch> with AmTisch<GeruechtrundeTisch, Geruechttisch> {
+class GeruechtrundeTischState extends State<GeruechtrundeTisch> with Inhaltholer<GeruechtrundeTisch>, AmTisch<GeruechtrundeTisch, Geruechttisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -122,10 +123,12 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with AmTisch<Ger
       _v = v;
       _setz();
     } else {
-      unawaited(Geruechtvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _v = v);
-        if (mounted) _setz();
-      }));
+      hole(() async {
+        final v = await Geruechtvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _v = v);
+        _setz();
+      });
     }
   }
 
@@ -222,7 +225,7 @@ class GeruechtrundeTischState extends State<GeruechtrundeTisch> with AmTisch<Ger
 
   @override
   Widget build(BuildContext context) {
-    if (_v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 

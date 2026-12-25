@@ -16,6 +16,7 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import '../ui/pfade.dart';
 import '../ui/widgets/portrait.dart';
 import 'angebot.dart';
 import 'dose.dart';
@@ -398,7 +399,7 @@ class _Blasenmaler extends CustomPainter {
   const _Blasenmaler();
   @override
   void paint(Canvas c, Size s) {
-    final p = Path.combine(
+    final p = verschneide(
       PathOperation.union,
       Path()..addRRect(RRect.fromLTRBR(12, 0, s.width, s.height, const Radius.circular(10))),
       Path()
@@ -503,7 +504,7 @@ class _Fragen extends StatelessWidget {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            CustomPaint(painter: Figurmaler(nr: i, dabei: i < wunsch.leute)),
+                            AlsBild(rand: 4, child: CustomPaint(painter: Figurmaler(nr: i, dabei: i < wunsch.leute))),
                             if (i == Wunsch.viele - 1)
                               Align(
                                 alignment: const Alignment(0.95, -0.9),
@@ -566,7 +567,7 @@ class _Fragen extends StatelessWidget {
               an: z == wunsch.zeit,
               wort: switch (z) { Zeit.kurz => l.kasse_zeit_kurz, Zeit.stunde => l.kasse_zeit_stunde, Zeit.abend => l.kasse_zeit_abend },
               onTap: () => onZeit(z),
-              bild: SizedBox(height: breit ? 62 : 56, width: breit ? 62 : 56, child: CustomPaint(painter: Uhrmaler(z, an: z == wunsch.zeit))),
+              bild: SizedBox(height: breit ? 62 : 56, width: breit ? 62 : 56, child: AlsBild(child: CustomPaint(painter: Uhrmaler(z, an: z == wunsch.zeit)))),
             ),
           ),
         ],

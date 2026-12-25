@@ -966,6 +966,42 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "doppellupe": {
+   "name": [
+    "Der Buchstabenvergleich",
+    "The letter match"
+   ],
+   "text": [
+    "Zwei halbe Buchstaben unter einem Glas, bis sie einer sind.",
+    "Two half letters under one glass, until they are one."
+   ],
+   "was": "schreibmaschine",
+   "farbe": "5C4A38"
+  },
+  "klebelade": {
+   "name": [
+    "Der Bandschneider",
+    "The tape cutter"
+   ],
+   "text": [
+    "Schneiden, kleben, reiben, bis acht Bänder eins sind.",
+    "Cut, splice and rub until eight tapes are one."
+   ],
+   "was": "tonband",
+   "farbe": "4E5A66"
+  },
+  "zeitraffer": {
+   "name": [
+    "Der Film mit Lücken",
+    "The film with gaps"
+   ],
+   "text": [
+    "An der Uhr drehen und sagen, wessen Hand es war.",
+    "Turn the clock and say whose hand it was."
+   ],
+   "was": "uhr",
+   "farbe": "5A6B4F"
+  },
   "kuerzen": {
    "name": [
     "Ferngespräch",
@@ -8593,6 +8629,108 @@
       ]
      ]
     }
+   ]
+  },
+  "doppellupe": {
+   "titel": [
+    [
+     "Dieselbe Maschine?",
+     "The same typewriter?"
+    ],
+    [
+     "Wer hat das getippt?",
+     "Who typed this?"
+    ],
+    [
+     "Zwei Zettel, ein Verdacht",
+     "Two notes, one suspicion"
+    ]
+   ],
+   "auftrag": [
+    "Such die Buchstaben, die aus der Reihe tanzen.",
+    "Look for the letters that step out of line."
+   ],
+   "hilfen": [
+    [
+     "Leg links einen Buchstaben in die Mitte. Rechts schimmern dann dieselben.",
+     "Put a letter in the middle on the left. The same ones then glow on the right."
+    ],
+    [
+     "Achte auf die Linie im Glas. Wer hängt, wer springt, wer steht schief?",
+     "Watch the line in the glass. Who hangs, who jumps, who leans?"
+    ]
+   ],
+   "ende": [
+    [
+     "Ein Brief kann lügen. Seine Schreibmaschine nicht.",
+     "A letter can lie. Its typewriter can’t."
+    ],
+    [
+     "Du legst beide Zettel in eine Mappe. Sie haben sich viel zu erzählen.",
+     "You put both notes in one folder. They have a lot to talk about."
+    ]
+   ],
+   "zettel": [
+    [
+     "Liebe Hausbewohner.\nWer hat die Leiter?\nBitte ohne Fragen\nzurückstellen.\nGundula",
+     "Dear neighbours.\nWho has the ladder?\nPlease put it back.\nNo questions asked.\nGundula"
+    ],
+    [
+     "An den Finder.\nEs ist nur ein Hut.\nEr beisst nicht.\nIch vermisse ihn.\nBalduin",
+     "To the finder.\nIt is only a hat.\nIt does not bite.\nI miss it dearly.\nBalduin"
+    ],
+    [
+     "Heute kein Konzert.\nDie Geige ist beleidigt.\nMorgen wieder.\nVielleicht.\nCarlotta",
+     "No concert today.\nThe violin is offended.\nBack tomorrow.\nPerhaps even earlier.\nCarlotta"
+    ],
+    [
+     "Rechnung.\nEine Tasse, zerbrochen.\nEine Entschuldigung,\nnoch offen.\nAlwine",
+     "Invoice.\nOne cup, broken.\nOne apology,\nstill outstanding.\nAlwine"
+    ],
+    [
+     "Hugo darf nicht\ngeweckt werden.\nAuch nicht leise.\nEr merkt das.\nElfi",
+     "Hugo must not\nbe woken up.\nNot even quietly.\nHe can tell.\nElfi"
+    ],
+    [
+     "Gesucht wird ein\nSchlüssel. Er passt\nin kein Schloss.\nDanke im Voraus.\nFridolin",
+     "Looking for a key.\nIt does not fit\ninto any lock.\nThank you in advance.\nFridolin"
+    ],
+    [
+     "Die Uhr im Flur\ngeht nach. Das ist\nAbsicht. So kommt\nniemand zu spät.\nBalduin",
+     "The clock in the hall\nis slow. That is on\npurpose. This way\nnobody is ever late.\nBalduin"
+    ],
+    [
+     "Kuchen steht unten.\nEin Stück fehlt schon.\nIch war es nicht.\nIch wollte es nur sagen.\nAlwine",
+     "Cake is downstairs.\nOne slice is missing.\nIt was not me.\nI only wanted to say so.\nAlwine"
+    ]
+   ],
+   "gleich": [
+    [
+     "Links wie rechts derselbe Fehler. Das ist kein Zufall.",
+     "The same fault on both sides. That is no accident."
+    ],
+    [
+     "Der benimmt sich auf beiden Zetteln gleich daneben.",
+     "It misbehaves in exactly the same way on both notes."
+    ],
+    [
+     "Diese beiden kennen sich von klein auf.",
+     "These two have known each other since they were small."
+    ]
+   ],
+   "anders": [
+    [
+     "Nur einer von beiden tanzt aus der Reihe. Das war eine andere Maschine.",
+     "Only one of the two steps out of line. That was another typewriter."
+    ],
+    [
+     "Ähnlich, aber nicht verwandt.",
+     "Similar, but not related."
+    ],
+    [
+     "Der eine so, der andere so. Hier waren zwei am Werk.",
+     "One this way, one that way. Two of them were at work here."
+    ]
    ]
   },
   "drahtschatten": {

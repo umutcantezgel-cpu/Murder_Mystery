@@ -927,6 +927,66 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `doppellupe`: zwei Schriften vergleichen
+
+Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt
+sie, oder tippt unten auf den kleinen Blättern einen Buchstaben an, bis links und rechts derselbe in der Mitte liegt. Dann fügen sich zwei
+Hälften zu einem, die Naht fährt einmal darüber, und man sagt, ob beide gleich sind. Nur Buchstaben mit einem Fehler zählen. Zum Schluss
+darf noch eine Zeile zu finden sein, die etwas verrät. Regeln: `doppellupe_spiel.dart`, Bilder: `bild/doppellupe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer die Funde kommentiert, ohne: der Erzähler |
+| `blaetter` | zwei: `name`, `text` (Zeilen mit Umbruch, höchstens neun zu 28 Zeichen), `papier` (`bogen`, `schild` auf schwarzem Umschlag, `karte`, `laus`, `buch`, `foto`), `schrift`: `hand` statt Maschine, `fehler`: mit Komma, etwa `e:haengt,N:ecke,.:loch3` |
+| Fehler | `hoch`, `haengt`, `schief`, `ecke` (links oben abgebrochen), `loch` (Punkt durch das Papier), von Hand `haken` und `strich` (statt eines Punktes). Eine Zahl dahinter: nur jedes sovielte Mal |
+| `paare` | je `zeichen`, `gleich` (sonst `false`: nur eins von beiden hat den Fehler), `gut`: was gesagt wird |
+| `stelle` | `blatt` (`links`, `rechts`), `frage`, `zeile` (genau wie auf dem Blatt), `gut`; darf fehlen |
+| `gewoehnlich`, `falsch` | was gesagt wird, wenn ein Buchstabe nichts verrät und wenn die Antwort nicht stimmt, der Reihe nach |
+| `anfang`, `ende`, `holz` | was zuerst dasteht, was zuletzt auf einer Karte steht, Farbe des Tischs |
+
+## `klebelade`: Tonband schneiden und kleben
+
+Bis zu acht Karten hängen an der Schallwand, an jeder ein Röllchen Band. Man nimmt das Stück, das als Nächstes kommt, zieht es durch die
+Klebelade, bis der gelbe Strich im schrägen Schlitz liegt, fährt mit der Klinge durch und reibt den Klebestreifen glatt. Dann läuft es auf die
+Spule, man hört kurz hinein, und der Zeiger tanzt. Regeln: `klebelade_spiel.dart`, Bilder: `bild/klebelade.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer dabei zusieht und etwas dazu sagt |
+| `stuecke` | in der richtigen Reihenfolge, vier bis acht: `id`, `text`: was auf der Karte steht, `gut`: was man hört, `frueh`: wenn es noch nicht dran war, `zeichen`: was mit gelbem Stift darauf gemalt ist (`gabel`, `duene`, `note`, `fernseher`, `blume`, `mond`, `gespenst`, `palme`), `klang`: Name aus `assets/klang` ohne Zahl, `verkehrt`: die glänzende Seite liegt oben, erst antippen, `zart`: nur langsam ziehen |
+| `anfang`, `strich`, `reiben` | was zuerst dasteht, und was beim ersten Band in der Lade und beim ersten Kleben gesagt wird |
+| `verkehrt`, `zart`, `daneben`, `ende` | was zu diesen Bändern gesagt wird, was, wenn der Strich noch nicht im Schlitz liegt, und was zuletzt auf einer Karte steht |
+
+Die Klinge schneidet erst, wenn der Strich stimmt, kaputtgehen kann nichts. Antippen genügt auch: die Klinge schneidet, der Streifen wird fester.
+Der erste Tipp zeigt die richtige Karte, danach erledigt jeder einen Handgriff.
+
+## `zeitraffer`: ein Tag am Schreibtisch, und es fehlen Stücke
+
+Ein Schreibtisch, dahinter ein Sekretär und ein Fenster, und das Ganze läuft wie ein alter Film, solange man an der Uhr dreht, vorwärts wie
+rückwärts. An den Lücken bleibt die Uhr stehen, und man sieht nur kurz, was danach anders ist. Daneben liegen Karten mit Händen: eine alte mit
+Ring, ein Schatten mit Schere, weiße Handschuhe. Wer die richtige nimmt, dreht weiter und sieht, was sie getan hat. Regeln:
+`zeitraffer_spiel.dart`, Bilder: `bild/zeitraffer.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `von` | wann der Film beginnt, wie `16.00` |
+| `schritte` | in der richtigen Reihenfolge, drei bis sieben: `was`: siehe unten, `um`: wann es fertig ist, `text`: was geschieht, `nachher`: was man hinter der Lücke sieht, `frueh`: wenn die Hand noch nicht dran war |
+| `streifen` | die Wörter, die bei `schere` herausgeschnitten und bei `ordnung` gelesen werden |
+| `anfang`, `ende` | was zuerst dasteht, und was zuletzt auf einer Karte steht |
+
+| `was` | Was man sieht |
+| --- | --- |
+| `feder` | Ein Brief wird geschrieben und in den Sekretär gelegt |
+| `schere` | Ein Schatten schneidet die Mitte heraus und legt sie obenauf |
+| `suche` | Drei Schubladen gehen auf, alles gerät durcheinander |
+| `ordnung` | Weiße Handschuhe räumen auf und halten den Streifen ins Licht |
+| `tee` | Eine Tasse kommt, und der Brief wird noch einmal geschrieben |
+| `donner` | Blitz, und das Gaslicht geht aus |
+| `besuch` | Ein schwarzer Ärmel mit einer Taschenuhr, danach ist der Brief fort |
+
+Jeder Schritt baut auf den vorigen auf (`Filmbild.von`), darum gehören sie in diese Reihenfolge. Auslassen darf man welche. Antippen der Uhr
+lässt den Film von allein laufen, das Mausrad dreht auch. Der erste Tipp zeigt die richtige Hand, der zweite nimmt sie.
+
 ## `kuerzen`: eine Meldung, die niemand so lang hören will
 
 Ein geteiltes Bild wie im alten Film: drüben sitzt jemand im Wohnzimmer mit dem Hörer am Ohr, hier liegen Zettel aus dem Notizbuch auf dem

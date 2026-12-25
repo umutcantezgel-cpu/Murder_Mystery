@@ -228,34 +228,92 @@ Das ist der Sendeplan. Er ist vom Pult gefallen, und jemand hat ihn aufgehoben u
 # Den Sendeplan ordnen
 = Put the running order straight
 
-@raetsel r_plan11 art=reihe gibt=f_plan11
+@raetsel r_plan11 art=handgriff gibt=f_plan11
 # Der Sendeplan
 = The running order
-Auf dem Deckblatt steht: „So, wie es geschehen ist. Nur mein altes Band kommt zum Schluss. Ich weiß, dass das geschummelt ist. M. E.“
-= The cover sheet says: “In the order it happened. Only my old tape comes last. I know that’s cheating. M. E.”
-+teile
-Zwölf Gabeln für jeden. Radio gibt es noch nicht.
-= Twelve forks each. There is no radio yet.
-Eine Woche in der Wüste. Brandt macht Urlaub.
-= A week in the desert. Brandt is on holiday.
-Klavier im Schnee. Brandt macht wieder Urlaub.
-= A piano in the snow. Brandt is on holiday again.
-Bitte warten. Das ganze Land sitzt vor dem Fernseher.
-= Please stand by. The whole country is watching television.
-Zehn Minuten Ruhe. Du hast seit Kurzem einen Garten.
-= Ten minutes’ quiet. You have recently acquired a garden.
-Zwei Minuten im Dunkeln. Fatma kennt dich noch nicht.
-= Two minutes in the dark. Fatma doesn’t know you yet.
-Ein Gespenst bringt etwas zurück. Fatma kennt dich schon.
-= A ghost brings something back. Fatma knows you by now.
-Mein altes Band. Ein Motel, ein Sturm und eine Reporterin.
-= My old tape. A motel, a storm and a reporter.
+Kleb die acht Bänder zusammen. Was war zuerst?
+= Splice the eight tapes together. Which came first?
 ? Brandt fährt zuerst nach Ägypten und erst danach mit dem Zug.
 = Brandt goes to Egypt first and only afterwards takes the train.
 ? Dein Garten kam im August. Fatma hast du erst im November kennengelernt.
 = Your garden came in August. You only met Fatma in November.
 ! Sieben Karten sind glatt. Die achte ist weich wie ein altes Taschentuch. Diese hat sie am öftesten in der Hand gehabt.
 = Seven cards are smooth. The eighth is as soft as an old handkerchief. That is the one she has held most often.
+$ handgriff: "klebelade"
+$ wer: "hedda"
++anfang
+Auf dem Deckblatt steht: „So, wie es geschehen ist. Nur mein altes Band kommt zum Schluss. Ich weiß, dass das geschummelt ist. M. E.“
+= The cover sheet says: “In the order it happened. Only my old tape comes last. I know that’s cheating. M. E.”
++strich
+Ziehen, bis der gelbe Strich im Schlitz liegt. Dann schneiden. Schräg, sonst hört man es knacken.
+= Pull until the yellow line sits in the slot. Then cut. At a slant, or you’ll hear it click.
++verkehrt
+Die glänzende Seite liegt oben. Einmal umdrehen, bitte. Das passiert den Besten.
+= The shiny side is facing up. Turn it over, please. It happens to the best of us.
++zart
+Langsam. Dieses Band hat schon viel mitgemacht. Es hat sie berühmt gemacht.
+= Slowly. This tape has been through a lot. It made her famous.
++daneben
+Halt. Sie schneiden ihr ja das erste Wort ab.
+= Stop. You’re cutting off her first word.
++reiben
+Und jetzt reiben, mit dem Daumennagel. Das muss ein Leben lang halten.
+= And now rub, with your thumbnail. That has to last a lifetime.
++stueck gabeln zeichen=gabel klang=tisch_besteck
+Zwölf Gabeln für jeden. Radio gibt es noch nicht.
+= Twelve forks each. There is no radio yet.
+Gabeln klirren. Dann räuspert sich jemand, und sofort ist es still.
+= Forks clink. Then somebody clears his throat, and at once it is quiet.
++stueck wueste zeichen=duene klang=schritt_sand
+Eine Woche in der Wüste. Brandt macht Urlaub.
+= A week in the desert. Brandt is on holiday.
+Schritte im Sand. Dann fällt etwas um, und jemand ruft, das sei Absicht gewesen.
+= Footsteps in sand. Then something falls over, and somebody calls out that it was on purpose.
+! Vorher war noch das Haus mit den vielen Gabeln.
+= The house with all the forks came before that.
++stueck klavier zeichen=note klang=taste_klavier_69 verkehrt=ja
+Klavier im Schnee. Brandt macht wieder Urlaub.
+= A piano in the snow. Brandt is on holiday again.
+Ein Klavier spielt, und darunter rattern die Räder. Die Musik fährt irgendwohin.
+= A piano is playing, and underneath it the wheels are rattling. The music is going somewhere.
+! „Wieder Urlaub“, steht da. Also war Brandt vorher schon einmal weg.
+= It says “on holiday again”. So Brandt had already been away once before.
++stueck fernseher zeichen=fernseher klang=schritt_holz
+Bitte warten. Das ganze Land sitzt vor dem Fernseher.
+= Please stand by. The whole country is watching television.
+Acht Schritte im Dunkeln. Das ganze Land hat sie gehört, und keiner hat mitgezählt.
+= Eight footsteps in the dark. The whole country heard them, and nobody counted.
+! Fernsehen? So weit sind wir noch nicht.
+= Television? We haven’t got that far yet.
++stueck garten zeichen=blume klang=schritt_gras
+Zehn Minuten Ruhe. Du hast seit Kurzem einen Garten.
+= Ten minutes’ quiet. You have recently acquired a garden.
+Man hört nichts. Dann hört man, wie jemand das genießt.
+= You hear nothing. Then you hear somebody enjoying it.
+! Ihr Garten? Der ist doch erst aus diesem Sommer.
+= Your garden? But that’s only from this summer.
++stueck dunkel zeichen=mond klang=lampen_aus
+Zwei Minuten im Dunkeln. Fatma kennt dich noch nicht.
+= Two minutes in the dark. Fatma doesn’t know you yet.
+Es macht klack. Danach hört man sehr genau, wie dunkel es ist.
+= There is a click. After that you can hear very clearly how dark it is.
+! Dunkel wird es später im Jahr. Fragen Sie Fatma.
+= It gets dark later in the year. Ask Fatma.
++stueck gespenst zeichen=gespenst klang=tisch_kette
+Ein Gespenst bringt etwas zurück. Fatma kennt dich schon.
+= A ghost brings something back. Fatma knows you by now.
+Eine Kette rasselt. Dann sagt jemand leise Entschuldigung.
+= A chain rattles. Then somebody quietly says sorry.
+! Hier kennt Fatma Sie schon. Also hat sie Sie vorher kennengelernt.
+= Fatma already knows you here. So she must have met you before that.
++stueck motel zeichen=palme klang=donner zart=ja
+Mein altes Band. Ein Motel, ein Sturm und eine Reporterin.
+= My old tape. A motel, a storm and a reporter.
+Regen auf einem Blechdach. Dann eine junge Stimme, die noch keiner kennt.
+= Rain on a tin roof. Then a young voice that nobody knows yet.
+! Das ist ihr eigenes. Lesen Sie, was auf dem Deckblatt steht.
+= That one is her own. Read what it says on the cover sheet.
+
 @fakt f_plan11 ding
 # Der Sendeplan
 = The running order

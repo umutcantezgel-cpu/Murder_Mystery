@@ -754,6 +754,59 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const doppellupeSzene = <String, Object?>{
+  'handgriff': 'doppellupe',
+  'id': 'doppellupe',
+  'titel': 'Dasselbe e, dieselbe Hand?',
+  'auftrag': 'Haben beide Blätter dieselbe Maschine gesehen?',
+  'blaetter': [
+    {'name': 'Das Schildchen', 'papier': 'schild', 'fehler': 'e:haengt', 'text': 'Can, Nachteule\nHinter der Bühne\nBitte persönlich'},
+    {'name': 'Deine Abschrift', 'papier': 'bogen', 'fehler': 'e:haengt,N:ecke,.:loch3', 'text': 'Can, Nachteule\nNoch einmal, langsam.\nNacht. Eule. Nachteule.'},
+  ],
+  'paare': [
+    {'zeichen': 'e', 'gleich': true, 'gut': 'Beide hängen.'},
+    {'zeichen': 'N', 'gleich': false, 'gut': 'Eine Schwester.'},
+  ],
+  'stelle': {'blatt': 'links', 'frage': 'Wo steht, wie der Brief ankommen soll?', 'zeile': 'Bitte persönlich', 'gut': 'Nicht mit der Post.'},
+  'falsch': ['Sieh hin.'],
+  'gewoehnlich': ['Ganz gewöhnlich.'],
+};
+
+const klebeladeSzene = <String, Object?>{
+  'handgriff': 'klebelade',
+  'id': 'klebelade',
+  'titel': 'Der Sendeplan',
+  'auftrag': 'Was war zuerst?',
+  'verkehrt': 'Umdrehen, bitte.',
+  'zart': 'Langsam.',
+  'daneben': 'Halt.',
+  'stuecke': [
+    {'id': 'gabeln', 'zeichen': 'gabel', 'klang': 'tisch_besteck', 'text': 'Zwölf Gabeln für jeden. Radio gibt es noch nicht.', 'gut': 'Es klirrt.'},
+    {'id': 'wueste', 'zeichen': 'duene', 'klang': 'schritt_sand', 'text': 'Eine Woche in der Wüste.', 'gut': 'Sand.', 'verkehrt': true, 'frueh': 'Erst die Gabeln.'},
+    {'id': 'klavier', 'zeichen': 'note', 'klang': 'taste_klavier_69', 'text': 'Klavier im Schnee.', 'gut': 'Musik.'},
+    {'id': 'fernseher', 'zeichen': 'fernseher', 'klang': '', 'text': 'Bitte warten. Das ganze Land sitzt vor dem Fernseher.', 'gut': 'Schritte.'},
+    {'id': 'motel', 'zeichen': 'palme', 'klang': 'donner', 'text': 'Mein altes Band.', 'gut': 'Regen.', 'zart': true, 'frueh': 'Das kommt zuletzt.'},
+  ],
+};
+
+const zeitrafferSzene = <String, Object?>{
+  'handgriff': 'zeitraffer',
+  'id': 'zeitraffer',
+  'titel': 'Zwei Briefe',
+  'auftrag': 'Was geschah wann?',
+  'von': '16.00',
+  'streifen': 'Pell ist nicht mein Sohn.',
+  'schritte': [
+    {'id': 'feder', 'was': 'feder', 'um': '16.45', 'text': 'Er schreibt.', 'nachher': 'Das Blatt ist fort.'},
+    {'id': 'schere', 'was': 'schere', 'um': '17.00', 'text': 'Jemand schneidet.', 'nachher': 'Nur noch ein Streifen.', 'frueh': 'Noch nichts zu schneiden.'},
+    {'id': 'suche', 'was': 'suche', 'um': '19.30', 'text': 'Er sucht.', 'nachher': 'Alles steht offen.'},
+    {'id': 'ordnung', 'was': 'ordnung', 'um': '21.30', 'text': 'Pell räumt auf.', 'nachher': 'Wieder Ordnung.', 'frueh': 'Es ist noch ordentlich.'},
+    {'id': 'tee', 'was': 'tee', 'um': '22.00', 'text': 'Pell bringt Tee.', 'nachher': 'Ein ganzer Brief.'},
+    {'id': 'donner', 'was': 'donner', 'um': '23.10', 'text': 'Es donnert.', 'nachher': 'Nur noch der Kamin.'},
+    {'id': 'besuch', 'was': 'besuch', 'um': '23.12', 'text': 'Jemand steht da.', 'nachher': 'Der Brief ist fort.', 'frueh': 'Es ist noch hell.'},
+  ],
+};
+
 const kuerzenSzene = <String, Object?>{
   'handgriff': 'kuerzen',
   'id': 'kuerzen',

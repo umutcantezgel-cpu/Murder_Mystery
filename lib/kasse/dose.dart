@@ -9,6 +9,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 import 'angebot.dart';
 import 'karte.dart';
 
@@ -169,44 +170,47 @@ class _Abschnitt extends StatelessWidget {
         child: SizedBox(
           width: breite,
           height: hoehe,
-          child: CustomPaint(
-            painter: const Kartenpapier(rechts: true),
-            child: ClipPath(
-              clipper: const Kartenrand(rechts: true),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(width: 64, child: Plakatkunst(akte: d.film, breite: 64)),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(11, 8, 14, 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.topLeft,
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(maxWidth: math.max(150, breite - 89)),
-                                child: MAktentitel(akte: d.film, titel: d.titel, groesse: 22, fugen: false, farbe: Einlasskarte.tinte, schatten: false),
+          child: AlsBild(
+            rand: 6,
+            child: CustomPaint(
+              painter: const Kartenpapier(rechts: true),
+              child: ClipPath(
+                clipper: const Kartenrand(rechts: true),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(width: 64, child: Plakatkunst(akte: d.film, breite: 64)),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(11, 8, 14, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.topLeft,
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(maxWidth: math.max(150, breite - 89)),
+                                  child: MAktentitel(akte: d.film, titel: d.titel, groesse: 22, fugen: false, farbe: Einlasskarte.tinte, schatten: false),
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            '${d.leute} · $tag',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15),
-                            style: MRohSchrift.marke.copyWith(fontSize: 14, letterSpacing: 0.2, height: 1.15, color: Einlasskarte.tinte),
-                          ),
-                        ],
+                            const SizedBox(height: 3),
+                            Text(
+                              '${d.leute} · $tag',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15),
+                              style: MRohSchrift.marke.copyWith(fontSize: 14, letterSpacing: 0.2, height: 1.15, color: Einlasskarte.tinte),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

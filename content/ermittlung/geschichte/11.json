@@ -1860,11 +1860,9 @@
   },
   {
    "id": "r_plan11",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der Sendeplan",
-   "text": [
-    "Auf dem Deckblatt steht: „So, wie es geschehen ist. Nur mein altes Band kommt zum Schluss. Ich weiß, dass das geschummelt ist. M. E.“"
-   ],
+   "text": [],
    "hilfen": [
     "Brandt fährt zuerst nach Ägypten und erst danach mit dem Zug.",
     "Dein Garten kam im August. Fatma hast du erst im November kennengelernt."
@@ -1875,16 +1873,86 @@
    "gibt": [
     "f_plan11"
    ],
-   "teile": [
-    "Zwölf Gabeln für jeden. Radio gibt es noch nicht.",
-    "Eine Woche in der Wüste. Brandt macht Urlaub.",
-    "Klavier im Schnee. Brandt macht wieder Urlaub.",
-    "Bitte warten. Das ganze Land sitzt vor dem Fernseher.",
-    "Zehn Minuten Ruhe. Du hast seit Kurzem einen Garten.",
-    "Zwei Minuten im Dunkeln. Fatma kennt dich noch nicht.",
-    "Ein Gespenst bringt etwas zurück. Fatma kennt dich schon.",
-    "Mein altes Band. Ein Motel, ein Sturm und eine Reporterin."
-   ]
+   "szene": {
+    "titel": "Der Sendeplan",
+    "auftrag": "Kleb die acht Bänder zusammen. Was war zuerst?",
+    "handgriff": "klebelade",
+    "wer": "hedda",
+    "anfang": "Auf dem Deckblatt steht: „So, wie es geschehen ist. Nur mein altes Band kommt zum Schluss. Ich weiß, dass das geschummelt ist. M. E.“",
+    "strich": "Ziehen, bis der gelbe Strich im Schlitz liegt. Dann schneiden. Schräg, sonst hört man es knacken.",
+    "verkehrt": "Die glänzende Seite liegt oben. Einmal umdrehen, bitte. Das passiert den Besten.",
+    "zart": "Langsam. Dieses Band hat schon viel mitgemacht. Es hat sie berühmt gemacht.",
+    "daneben": "Halt. Sie schneiden ihr ja das erste Wort ab.",
+    "reiben": "Und jetzt reiben, mit dem Daumennagel. Das muss ein Leben lang halten.",
+    "stuecke": [
+     {
+      "id": "gabeln",
+      "zeichen": "gabel",
+      "klang": "tisch_besteck",
+      "text": "Zwölf Gabeln für jeden. Radio gibt es noch nicht.",
+      "gut": "Gabeln klirren. Dann räuspert sich jemand, und sofort ist es still."
+     },
+     {
+      "id": "wueste",
+      "zeichen": "duene",
+      "klang": "schritt_sand",
+      "text": "Eine Woche in der Wüste. Brandt macht Urlaub.",
+      "gut": "Schritte im Sand. Dann fällt etwas um, und jemand ruft, das sei Absicht gewesen.",
+      "frueh": "Vorher war noch das Haus mit den vielen Gabeln."
+     },
+     {
+      "id": "klavier",
+      "zeichen": "note",
+      "klang": "taste_klavier_69",
+      "text": "Klavier im Schnee. Brandt macht wieder Urlaub.",
+      "gut": "Ein Klavier spielt, und darunter rattern die Räder. Die Musik fährt irgendwohin.",
+      "verkehrt": true,
+      "frueh": "„Wieder Urlaub“, steht da. Also war Brandt vorher schon einmal weg."
+     },
+     {
+      "id": "fernseher",
+      "zeichen": "fernseher",
+      "klang": "schritt_holz",
+      "text": "Bitte warten. Das ganze Land sitzt vor dem Fernseher.",
+      "gut": "Acht Schritte im Dunkeln. Das ganze Land hat sie gehört, und keiner hat mitgezählt.",
+      "frueh": "Fernsehen? So weit sind wir noch nicht."
+     },
+     {
+      "id": "garten",
+      "zeichen": "blume",
+      "klang": "schritt_gras",
+      "text": "Zehn Minuten Ruhe. Du hast seit Kurzem einen Garten.",
+      "gut": "Man hört nichts. Dann hört man, wie jemand das genießt.",
+      "frueh": "Ihr Garten? Der ist doch erst aus diesem Sommer."
+     },
+     {
+      "id": "dunkel",
+      "zeichen": "mond",
+      "klang": "lampen_aus",
+      "text": "Zwei Minuten im Dunkeln. Fatma kennt dich noch nicht.",
+      "gut": "Es macht klack. Danach hört man sehr genau, wie dunkel es ist.",
+      "frueh": "Dunkel wird es später im Jahr. Fragen Sie Fatma."
+     },
+     {
+      "id": "gespenst",
+      "zeichen": "gespenst",
+      "klang": "tisch_kette",
+      "text": "Ein Gespenst bringt etwas zurück. Fatma kennt dich schon.",
+      "gut": "Eine Kette rasselt. Dann sagt jemand leise Entschuldigung.",
+      "frueh": "Hier kennt Fatma Sie schon. Also hat sie Sie vorher kennengelernt."
+     },
+     {
+      "id": "motel",
+      "zeichen": "palme",
+      "klang": "donner",
+      "text": "Mein altes Band. Ein Motel, ein Sturm und eine Reporterin.",
+      "gut": "Regen auf einem Blechdach. Dann eine junge Stimme, die noch keiner kennt.",
+      "zart": true,
+      "frueh": "Das ist ihr eigenes. Lesen Sie, was auf dem Deckblatt steht."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schieben11",

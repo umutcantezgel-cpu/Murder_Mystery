@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../ermittlung/gemeinsam/zugfolge.dart';
@@ -55,7 +56,7 @@ class _Tisch extends StatefulWidget {
   State<_Tisch> createState() => _TischState();
 }
 
-class _TischState extends State<_Tisch> {
+class _TischState extends State<_Tisch> with Inhaltholer<_Tisch> {
   late final MetaStore _meta = context.read<MetaStore>();
   late final Ermittlungsrunde _r = widget.runde;
   late final RundenKapitel _lauf = _r.kapitel!;
@@ -76,9 +77,10 @@ class _TischState extends State<_Tisch> {
   void initState() {
     super.initState();
     Wachhalter.instanz.an();
-    unawaited(Puppenwelt.laden().then((w) {
+    hole(() async {
+      final w = await Puppenwelt.laden();
       if (mounted) _setzDich(w);
-    }));
+    });
   }
 
   @override
@@ -212,7 +214,7 @@ class _TischState extends State<_Tisch> {
   @override
   Widget build(BuildContext context) {
     final w = _welt;
-    if (w == null || _folge == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (w == null || _folge == null) return MZurueck(onZurueck: _raus, child: wartebild(_raus));
     return switch (_lage.phase) {
       Diebesphase.planen => _lage.abgegeben(_ich) ? _warten(w) : _planen(w),
       Diebesphase.knobeln => _lage.jetzt.von == _ich ? _zusehen(w) : _knobeln(w),
