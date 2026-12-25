@@ -54,6 +54,7 @@ import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
 import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
 import 'scene/weather.dart';
+import 'scene/ziehnebel.dart';
 
 part 'mauszeiger.dart';
 part 'welt_im_browser.dart';
@@ -345,6 +346,7 @@ class MordakteGame extends Game with KeyboardEvents {
   bool wartet = false;
   final Anlauf _anlauf = Anlauf();
   Rect _lichtFeld = Rect.zero;
+  final Ziehnebel _gelaendenebel = Ziehnebel(), _stadtnebel = Ziehnebel();
 
   /// Spuren der hervorgehobenen Personen (Rückblende).
   Fussspuren? _spuren;
@@ -1172,6 +1174,8 @@ class MordakteGame extends Game with KeyboardEvents {
     _scene = null;
     _standbild = null;
     _nebelBild?.dispose();
+    _gelaendenebel.dispose();
+    _stadtnebel.dispose();
     _nebelBild = null;
     _aussenBild?.dispose();
     _aussenBild = null;
@@ -2811,7 +2815,11 @@ class MordakteGame extends Game with KeyboardEvents {
     // 4a) Staub im Licht, Funken, Atem, Bodennebel
     if (_fuehrung?.bewegungReduziert != true) _renderBelebung(canvas, scene, cull, t, nacht: umgUnten);
     final stadtnebel = _strasse != null && scene.scenario.theme.weather == 'fog';
-    if (stadtnebel) _belebung?.bodennebel(canvas, cull, scene.worldBounds, _fuehrung?.bewegungReduziert == true ? 0 : t, 0.85);
+    if (stadtnebel) {
+      final zeit = _fuehrung?.bewegungReduziert == true ? 0.0 : t;
+      void nebel(Canvas c, Rect feld) => _belebung?.bodennebel(c, feld, scene.worldBounds, zeit, 0.85);
+      Schonung.an ? _stadtnebel.zeichne(canvas, scene, cull, zeit, nebel) : nebel(canvas, cull);
+    }
 
     // 4b) Nebel des Krieges (Partymodus), nur im Sichtbereich
     _renderNebel(canvas, scene, cull);
@@ -2904,18 +2912,23 @@ class MordakteGame extends Game with KeyboardEvents {
   Path? _freiluft;
   String? _freiluftFuer;
 
-  /// Alles außerhalb der geschlossenen Räume, in Bildschirmkoordinaten: Hier
+  /// Ob ein Punkt des Bildschirms außerhalb der geschlossenen Räume liegt: Hier
   /// fällt Regen oder Schnee auch, solange der Detektiv drinnen steht. `null`,
   /// wenn das Wetter der Akte nicht vom Himmel fällt.
-  Path? _wetterFlaeche(StaticScene scene) {
+  bool Function(double x, double y)? _wetterFlaeche(StaticScene scene) {
     final wetter = _weather;
     if (wetter == null || !wetter.faellt || _windstill || wetter.intensity >= 0.98) return null;
-    return _freiluftWelt(scene).transform(Float64List.fromList([
-      _zoom, 0, 0, 0, //
-      0, _zoom, 0, 0, //
-      0, 0, 1, 0, //
-      size.x / 2 - _cam.dx * _zoom, size.y * _camY - _cam.dy * _zoom, 0, 1,
-    ]));
+    final links = _cam.dx - size.x / 2 / _zoom, oben = _cam.dy - size.y * _camY / _zoom;
+    return (x, y) => _imFreien(scene, links + x / _zoom, oben + y / _zoom);
+  }
+
+  /// Felder von acht Pixeln und ob ihre Mitte im Freien liegt, jedes nur einmal nachgesehen.
+  final Map<(int, int), bool> _freieFelder = {};
+
+  bool _imFreien(StaticScene scene, double x, double y) {
+    const feld = 8.0;
+    final frei = _freiluftWelt(scene), i = (x / feld).floor(), j = (y / feld).floor();
+    return _freieFelder[(i, j)] ??= frei.contains(Offset((i + 0.5) * feld, (j + 0.5) * feld));
   }
 
   /// Fläche im Freien in Weltkoordinaten: alles außer den Innenräumen.
@@ -2934,6 +2947,7 @@ class MordakteGame extends Game with KeyboardEvents {
       );
       _freiluft = nurEcken(verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen));
       _freiluftFuer = id;
+      _freieFelder.clear();
     }
     return _freiluft!;
   }
@@ -2985,10 +2999,18 @@ class MordakteGame extends Game with KeyboardEvents {
     scene.kulisse?.hafen?.leben(c, cull, t, nacht: nacht);
     scene.kulisse?.schloss?.leben(c, cull, t, nacht: nacht);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
-      c.save();
-      c.clipPath(_freiluftWelt(scene));
-      b.bodennebel(c, cull, scene.worldBounds, t, 0.42);
-      c.restore();
+      void nebel(Canvas c, Rect feld) {
+        c.clipPath(_freiluftWelt(scene));
+        b.bodennebel(c, feld, scene.worldBounds, t, 0.42);
+      }
+
+      if (Schonung.an) {
+        _gelaendenebel.zeichne(c, scene, cull, t, nebel, frei: (x, y) => _imFreien(scene, x, y));
+      } else {
+        c.save();
+        nebel(c, cull);
+        c.restore();
+      }
     }
     if (nacht) {
       for (final l in _glows(scene, cull, t)) {

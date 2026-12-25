@@ -130,41 +130,40 @@ class WeatherSystem {
 
   static double _neigung(double wind) => 0.18 + wind * 0.07;
 
-  /// Zeichnet das Wetter. [draussen] ist die Fläche außerhalb des Hauses in
-  /// Bildschirmkoordinaten: Dort fällt es auch dann, wenn [intensity] null ist.
-  void render(Canvas c, Size size, double t, {Path? draussen}) {
+  /// Zeichnet das Wetter. [draussen] sagt, ob ein Punkt des Bildschirms im Freien
+  /// liegt: Dort fällt es auch dann, wenn [intensity] null ist. Gefragt wird je
+  /// Flocke; auf eine Fläche zuzuschneiden, kostet im Browser den ganzen Schirm.
+  void render(Canvas c, Size size, double t, {bool Function(double x, double y)? draussen}) {
     if (_count == 0) return;
     if (draussen != null && faellt && intensity < 0.98) {
-      c.save();
-      c.clipPath(draussen, doAntiAlias: false);
-      _zeichne(c, size, t, (1 - intensity) * 0.8, dunst: false);
-      c.restore();
+      bool frei(_P p) => draussen(p.x, p.y);
+      _zeichne(c, size, t, (1 - intensity) * 0.8, _parts.where(frei).toList(), _splash.where(frei).toList(), dunst: false);
     }
-    if (intensity >= 0.01) _zeichne(c, size, t, intensity);
+    if (intensity >= 0.01) _zeichne(c, size, t, intensity, _parts, _splash);
   }
 
-  void _zeichne(Canvas c, Size size, double t, double grad, {bool dunst = true}) {
+  void _zeichne(Canvas c, Size size, double t, double grad, List<_P> teile, List<_P> spritzer, {bool dunst = true}) {
     switch (kind) {
       case 'rain':
-        _rain(c, const Color(0xFFA8B8CC), 0.4, grad);
-        _splashes(c, grad);
+        _rain(c, const Color(0xFFA8B8CC), 0.4, grad, teile);
+        _splashes(c, grad, spritzer);
       case 'neon':
         if (dunst) _neonHaze(c, size, t, grad);
-        _rain(c, const Color(0xFFC8B8E8), 0.26, grad);
+        _rain(c, const Color(0xFFC8B8E8), 0.26, grad, teile);
       case 'snow':
-        _tupfer(c, grad, const Color(0xFFF4F8FF), (p) => (0.62 + 0.3 * (1 - p.nah)) * (p.nah > 0.75 ? 0.6 : 1));
+        _tupfer(c, teile, grad, const Color(0xFFF4F8FF), (p) => (0.62 + 0.3 * (1 - p.nah)) * (p.nah > 0.75 ? 0.6 : 1));
       case 'laub':
-        _blaetter(c, grad);
+        _blaetter(c, teile, grad);
       case 'dust':
-        _tupfer(c, grad, mix(pal.light, const Color(0xFFFFFFFF), 0.4), (p) => (0.34 + 0.2 * math.sin(t * 1.3 + p.ph * 3)) * (1 - p.nah * 0.4));
+        _tupfer(c, teile, grad, mix(pal.light, const Color(0xFFFFFFFF), 0.4), (p) => (0.34 + 0.2 * math.sin(t * 1.3 + p.ph * 3)) * (1 - p.nah * 0.4));
     }
   }
 
-  void _rain(Canvas c, Color col, double a, double grad) {
+  void _rain(Canvas c, Color col, double a, double grad, List<_P> teile) {
     final neigung = _neigung(_wind);
     for (final (von, bis, breite, deck) in const [(0.0, 0.2, 0.8, 0.6), (0.2, 0.55, 1.1, 0.95), (0.55, 1.01, 1.6, 1.25)]) {
       final list = [
-        for (final p in _parts)
+        for (final p in teile)
           if (p.nah >= von && p.nah < bis) p,
       ];
       if (list.isEmpty) continue;
@@ -187,13 +186,13 @@ class WeatherSystem {
     }
   }
 
-  void _splashes(Canvas c, double grad) {
-    if (_splash.isEmpty) return;
+  void _splashes(Canvas c, double grad, List<_P> spritzer) {
+    if (spritzer.isEmpty) return;
     final p = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.9;
     final tropfen = <double>[];
-    for (final s in _splash) {
+    for (final s in spritzer) {
       p.color = withAlpha(const Color(0xFFC8D4E4), (1 - s.ph) * 0.45 * grad);
       c.drawOval(Rect.fromCenter(center: Offset(s.x, s.y), width: 3 + s.ph * 10, height: 1.3 + s.ph * 4), p);
       if (s.ph > 0.55) continue;
@@ -242,14 +241,15 @@ class WeatherSystem {
     return _tupfen;
   }
 
-  void _tupfer(Canvas c, double grad, Color farbe, double Function(_P p) alpha) {
+  void _tupfer(Canvas c, List<_P> teile, double grad, Color farbe, double Function(_P p) alpha) {
     final bild = _tupfenBild();
-    final n = _parts.length;
+    final n = teile.length;
+    if (n == 0) return;
     if (bild == null) {
       final pts = Float32List(n * 2);
       for (var i = 0; i < n; i++) {
-        pts[i * 2] = _parts[i].x;
-        pts[i * 2 + 1] = _parts[i].y;
+        pts[i * 2] = teile[i].x;
+        pts[i * 2 + 1] = teile[i].y;
       }
       c.drawRawPoints(
         PointMode.points,
@@ -264,7 +264,7 @@ class WeatherSystem {
     final lage = Float32List(n * 4), quelle = Float32List(n * 4);
     final farben = Int32List(n);
     for (var i = 0; i < n; i++) {
-      final p = _parts[i];
+      final p = teile[i];
       final k = p.s * 1.5 / _tupfenGroesse;
       final o = i * 4;
       lage[o] = k;
@@ -298,13 +298,13 @@ class WeatherSystem {
     return _blatt;
   }
 
-  void _blaetter(Canvas c, double grad) {
-    final bild = _blattBild(), n = _parts.length;
-    if (bild == null) return;
+  void _blaetter(Canvas c, List<_P> teile, double grad) {
+    final bild = _blattBild(), n = teile.length;
+    if (bild == null || n == 0) return;
     const m = _tupfenGroesse / 2;
     final lage = Float32List(n * 4), quelle = Float32List(n * 4), farben = Int32List(n);
     for (var i = 0; i < n; i++) {
-      final p = _parts[i], o = i * 4, w = math.sin(p.ph) * 1.1 + i;
+      final p = teile[i], o = i * 4, w = math.sin(p.ph) * 1.1 + i;
       // Beim Schaukeln sieht man das Blatt mal von oben, mal fast von der Seite.
       final k = p.s / _tupfenGroesse * (0.78 + 0.22 * math.cos(p.ph * 2)), cs = math.cos(w) * k, sn = math.sin(w) * k;
       lage[o] = cs;
