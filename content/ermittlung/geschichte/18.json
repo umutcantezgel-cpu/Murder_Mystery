@@ -3239,11 +3239,9 @@
   },
   {
    "id": "r_reihe18",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Wer ging hinter wem?",
-   "text": [
-    "„Ganz vorn ich“, sagt Stiefel. „Der Steiger geht als Letzter, immer. Der Kurze hat mich am Kittel gehalten. Bruno zwei lief hinter Bruno, aber der Lange war dazwischen, sonst zanken die. Und der Meister hat dem Wenzel auf die Füße getreten. Rückwärts.“"
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit den beiden Enden an. Vorn steht Stiefel, hinten der Steiger.",
     "Der Meister steht direkt vor Wenzel. Dann bleibt für die zwei Brunos und den Langen nur noch die Mitte."
@@ -3255,15 +3253,64 @@
    "gibt": [
     "f_reihe18"
    ],
-   "teile": [
-    "Stiefel",
-    "Kurzer",
-    "Bruno",
-    "Der Lange",
-    "Bruno zwei",
-    "Meister",
-    "Wenzel, der Steiger"
-   ]
+   "szene": {
+    "titel": "Wer ging hinter wem?",
+    "auftrag": "Stiefel weiß es noch. Er weiß nur nicht, dass er es weiß.",
+    "handgriff": "kette",
+    "bild": "schacht",
+    "anfang": "Stiefel zeigt auf die umgefallenen Figuren. „Tippe eine an“, sagt er. „Dann fällt mir wieder ein, wer das war.“",
+    "leute": [
+     {
+      "id": "stiefel",
+      "figur": "turm",
+      "name": "Stiefel",
+      "wunsch": "„Das bin ich“, sagt Stiefel. „Ganz vorn. Irgendwer muss ja als Erster gegen die Wand laufen.“"
+     },
+     {
+      "id": "kurzer",
+      "figur": "bauer",
+      "name": "Kurzer",
+      "wunsch": "„Der Kurze“, sagt Stiefel. „Der hat mich die ganze Zeit hinten am Kittel gehalten.“",
+      "falsch": "Der Bauer kippt um. Stiefel fasst sich hinten an den Kittel und schüttelt den Kopf."
+     },
+     {
+      "id": "bruno",
+      "figur": "springer",
+      "name": "Bruno",
+      "wunsch": "„Bruno“, sagt Stiefel. „Der zankt sich mit Bruno zwei, wenn keiner dazwischen ist.“",
+      "falsch": "Das helle Pferd kippt um. „Bruno merkt so etwas sofort“, sagt Stiefel."
+     },
+     {
+      "id": "langer",
+      "figur": "laeufer",
+      "name": "Der Lange",
+      "wunsch": "„Der Lange“, sagt Stiefel. „Den haben wir zwischen die beiden Brunos gestellt. Wegen der Ruhe.“",
+      "falsch": "Der Läufer kippt um, und zwar der Länge nach."
+     },
+     {
+      "id": "bruno_zwei",
+      "figur": "springer-dunkel",
+      "name": "Bruno zwei",
+      "wunsch": "„Bruno zwei“, sagt Stiefel. „Er lief hinter dem anderen Bruno. Darüber hat er sich auch beschwert.“",
+      "falsch": "Das dunkle Pferd kippt um. Stiefel sagt, das sieht ihm ähnlich."
+     },
+     {
+      "id": "meister",
+      "figur": "turm-dunkel",
+      "name": "Meister",
+      "wunsch": "„Der Meister“, sagt Stiefel. „Der hat dem Wenzel auf die Füße getreten. Rückwärts.“",
+      "falsch": "Der dunkle Turm kippt um. „Da waren keine Füße“, sagt Stiefel."
+     },
+     {
+      "id": "wenzel",
+      "figur": "koenig",
+      "name": "Wenzel",
+      "wunsch": "„Wenzel, der Steiger“, sagt Stiefel. „Der Steiger geht als Letzter. Immer.“",
+      "falsch": "Der König kippt um. „Der Wenzel ist nie vorgegangen“, sagt Stiefel. „Nicht einmal zum Kuchen.“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_folgen18",

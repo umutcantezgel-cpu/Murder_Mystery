@@ -1398,6 +1398,9 @@
   "streifzug_rueckweg": "Back to the cellar …",
   "streifzug_unterwegs": "On the way …",
   "streifzug_befragungen_fertig": "All interviews for this round are done.",
+  "streifzug_moment_fehlt": "All interviews are done. Some secret moves are still missing.",
+  "streifzug_moment_offen": "Still to go: {namen}",
+  "streifzug_zu_momenten": "To the secret moves",
   "streifzug_triff": "Meet {name} {ort}",
   "streifzug_antwort_offen": "Answer still to come",
   "streifzug_frei": "Free choice",
@@ -2609,10 +2612,11 @@
   "gemeinsam_wartet_text": "Whoever opened the group still has to let you in.",
   "gemeinsam_abgelehnt": "The door stays closed this time. Ask again whether you can join.",
   "gemeinsam_voll": "The group is full. A chapter has room for four people, the table with the false alibi for eight.",
-  "gemeinsam_warte_kapitel": "{name} is about to open a chapter.",
+  "gemeinsam_warte_kapitel": "{name} is choosing what you will play.",
   "gemeinsam_kapitel": "What will you play?",
   "gemeinsam_aufschlagen": "Open the chapter",
   "gemeinsam_wieder": "You carry on where you left off.",
+  "gemeinsam_ab_zwei": "You are still alone. Share the code, it starts with two people.",
   "gemeinsam_allein": "You are still alone. Feel free to start, the others can join at any time.",
   "gemeinsam_verlassen": "Leave the group",
   "gemeinsam_runde": "Your group",
@@ -4058,6 +4062,148 @@
   "@handgriff_bilder_tipp_fertig": {
     "description": "Handgriff Bilderreihe (Bilder ordnen)"
   },
+  "handgriff_faust_auftrag": "Pull on each thing once.",
+  "handgriff_faust_hilfe": "Drag something from the cloth over to the hand, then give it a good pull.",
+  "handgriff_faust_zieh": "Now hold on to the other end and pull.",
+  "handgriff_faust_reisst": "Too hard. Pull, don’t tear.",
+  "handgriff_faust_falsch": "A shake of the head. That wasn’t it.",
+  "handgriff_faust_nochmal": "Which thing was it? Put it in that hand once more.",
+  "handgriff_faust_kampf": "Somebody is pulling back! Keep the knot between the marks.",
+  "handgriff_faust_entgleitet": "It’s gone. Hold it tighter and pull once more.",
+  "handgriff_faust_kippt": "Somebody nearly fell off the chair. Just hold on, don’t topple anyone.",
+  "handgriff_faust_tipp_probier": "Take one that hasn’t been in that hand yet.",
+  "handgriff_faust_tipp_weniger": "It certainly wasn’t this one. One less.",
+  "handgriff_faust_tipp_dies": "Now there is only one left.",
+  "handgriff_faust_tipp_zieh": "Hold the loose end and pull it slowly away from the hand until it goes tight.",
+  "handgriff_faust_tipp_halte": "When the other side leans back, pull harder. When it goes slack, ease off.",
+  "handgriff_kette_hilfe": "Tap everybody once and they will tell you where they want to be. Drag them to move them.",
+  "handgriff_kette_anpacken": "Grab hold",
+  "handgriff_kette_dunkel": "Lights out",
+  "handgriff_kette_falsch": "At number {platz} somebody grabs at thin air.",
+  "handgriff_kette_tipp_frag": "There are still three dots over some of the heads. Ask those first.",
+  "handgriff_kette_tipp_figur": "There are still three dots over some of the pieces. Tap those first.",
+  "handgriff_kette_tipp": "Number {platz} should be: {name}.",
+  "handgriff_kette_tipp_fertig": "That’s right. Now all together.",
+  "handgriff_kasse_auftrag": "Check every slot against the list.",
+  "@handgriff_kasse_auftrag": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_hilfe": "Tap one of the piles and swipe the coins into their slots.",
+  "@handgriff_kasse_hilfe": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_stand": "{nummer} of {von} counted",
+  "@handgriff_kasse_stand": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_kasse_vergleiche": "Does every slot match the number on the list? If not, tap the wrong slot.",
+  "@handgriff_kasse_vergleiche": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_stimmt": "All correct",
+  "@handgriff_kasse_stimmt": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_gut": "Correct to the cent.",
+  "@handgriff_kasse_gut": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_zuwenig": "Something is missing here: {wert}.",
+  "@handgriff_kasse_zuwenig": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
+    "placeholders": {
+      "wert": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kasse_zuviel": "There is one too many here: {wert}.",
+  "@handgriff_kasse_zuviel": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
+    "placeholders": {
+      "wert": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kasse_cent": "{menge} cents",
+  "@handgriff_kasse_cent": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
+    "placeholders": {
+      "menge": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kasse_falsch": "One of the slots doesn’t match the list. Better count again.",
+  "@handgriff_kasse_falsch": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_rinne_stimmt": "This slot is fine: {wert}. Count again.",
+  "@handgriff_kasse_rinne_stimmt": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)",
+    "placeholders": {
+      "wert": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kasse_gang": "Tap somebody and listen to their steps.",
+  "@handgriff_kasse_gang": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_schuh": "Show the shoe",
+  "@handgriff_kasse_schuh": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_sauber": "There is no money stuck to this shoe.",
+  "@handgriff_kasse_sauber": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_klebt": "There it is! Pull hard.",
+  "@handgriff_kasse_klebt": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_haufen": "This pile hasn’t been counted yet.",
+  "@handgriff_kasse_tipp_haufen": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_wische": "Drag your finger across the coins and they jump into their slots.",
+  "@handgriff_kasse_tipp_wische": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_vergleiche": "Now every slot shows how many there are. Compare them with the list.",
+  "@handgriff_kasse_tipp_vergleiche": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_rinne": "Look at this slot. Tap it.",
+  "@handgriff_kasse_tipp_rinne": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_stimmt": "Here every slot matches the list.",
+  "@handgriff_kasse_tipp_stimmt": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_hoer": "Have everybody take a few steps first.",
+  "@handgriff_kasse_tipp_hoer": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_person": "This sound comes from the shoe. With the others it comes from somewhere else.",
+  "@handgriff_kasse_tipp_person": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
+  "handgriff_kasse_tipp_zieh": "Hold on to the coin and pull it far away.",
+  "@handgriff_kasse_tipp_zieh": {
+    "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
+  },
   "handgriff_pantomime_auftrag": "Guess what somebody here is showing you without words.",
   "@handgriff_pantomime_auftrag": {
     "description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"
@@ -5372,6 +5518,8 @@
   "zeuge_ruf_haare": "And the hair?",
   "zeuge_ruf_nochmal": "From the top again.",
   "zeuge_ruf_klar": "I can see it before me.",
+  "zeitung_schein_sender": "Someone is on the air tonight. Where?",
+  "zeitung_schein_kurz": "A thriller, and you make the sounds",
   "zeitung_schein_zug": "Eyes open: who was at the window?",
   "ohr_fund_von": "Find from {name}",
   "ohr_schicken": "Send this tape",
@@ -5656,6 +5804,115 @@
   "abzeichen_haeferl_text": "Find out who sets out two cups every night.",
   "abzeichen_nachtzulage": "Night Bonus",
   "abzeichen_nachtzulage_text": "Find twenty-five transmitters on loose nights.",
+  "wette_titel": "Puzzle Race",
+  "wette_text": "Two to eight people, everyone on their own phone. You all get the same task from the Puzzle Cabinet, and the clock is running.",
+  "wette_unter": "Two to eight people, the same task, who is faster?",
+  "wette_hin": "To the cabinet",
+  "wette_1": "Whoever is behind opens one of three drawers. The others may make a wish.",
+  "wette_2": "Then everyone solves the same task. Once somebody has it, time starts running out for the rest.",
+  "wette_3": "If you are done, you play a prank on the others. Or two.",
+  "wette_streiche": "Pranks",
+  "wette_mit": "Allowed",
+  "wette_ohne": "Not today",
+  "wette_los": "Unlock the cabinet",
+  "wette_du": "You choose",
+  "wette_du_text": "Which drawer will it be? The faces show what the others are hoping for.",
+  "wette_wunsch": "Tap the drawer you are hoping for. {name} decides.",
+  "wette_gleich": "About to start. Everyone gets the same task.",
+  "wette_hat": "{name} has it!",
+  "wette_passt": "{name} gives up.",
+  "wette_noch": "{zeit} left",
+  "wette_geschafft": "Solved in {zeit}",
+  "wette_vorbei": "Not this time",
+  "wette_vorbei_text": "The task goes back into its drawer, feeling a little guilty.",
+  "wette_knobelt": "still at it",
+  "wette_schick": "Play a prank on them",
+  "wette_uebrig": "{n, plural, =0{That was it for pranks.} =1{One left.} other{You have {n}.}}",
+  "wette_streich_tier": "Animal",
+  "wette_streich_licht": "Lights out",
+  "wette_streich_fleck": "Coffee",
+  "wette_streich_flieger": "Planes",
+  "wette_streich_tier_satz": "{name} left the door open.",
+  "wette_streich_licht_satz": "{name} switches off the light.",
+  "wette_streich_fleck_satz": "{name} brought coffee. Oops.",
+  "wette_streich_flieger_satz": "{name} is folding paper planes.",
+  "wette_regel": "Three points without help, two if solved, one with help. The fastest get two extra, second place gets one.",
+  "wette_ehre_hand": "The fastest hands",
+  "wette_ehre_sauber": "The cleanest work",
+  "wette_ruht_text": "Alone you always win. As soon as two of you are back, you carry on.",
+  "wette_ruf_gleich": "Almost got it!",
+  "wette_ruf_hae": "What is this supposed to be?",
+  "wette_ruf_gemein": "That was mean!",
+  "wette_ruf_stark": "Well done!",
+  "wette_ruf_leicht": "Far too easy!",
+  "wette_ruf_nochmal": "I will get you back for that!",
+  "wette_kurz": "Everyone on their own phone. You all get the same task, and the clock is running.",
+  "bunt_titel": "Variety Night",
+  "bunt_marke": "A whole evening for your group",
+  "bunt_text": "Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games, and in the end the stage belongs to one of you.",
+  "bunt_unter": "All the party games in one programme, with one score for everything",
+  "bunt_hin": "To the stage",
+  "bunt_1": "Big and small acts take turns. Guessing, drawing, bluffing, puzzling, it is all in there.",
+  "bunt_2": "Every big act is worth five, three or two points. Everyone who took part always gets one.",
+  "bunt_3": "The final act counts double. Nothing is decided until then.",
+  "bunt_laenge": "How long?",
+  "bunt_nummern": "{n} acts",
+  "bunt_los": "Raise the curtain",
+  "bunt_nummer": "Act {n} of {von}",
+  "bunt_programm": "The programme",
+  "bunt_doppelt": "counts double",
+  "bunt_vonuns": "Which of us?",
+  "bunt_vonuns_text": "Tap a person. Two points if most of you agree.",
+  "bunt_vonuns_einig": "No doubt: {wer}",
+  "bunt_vonuns_uneinig": "No two of you agree",
+  "bunt_vonuns_urkunde": "One point for {wer}, two for everyone who thought so.",
+  "bunt_vonuns_niemand": "Everybody means somebody else. No points for that, but plenty to talk about.",
+  "bunt_glas": "The full jar",
+  "bunt_glas_schau": "Look closely",
+  "bunt_glas_schau_text": "Philomena is about to carry the jar off again.",
+  "bunt_glas_frage": "How many {was} were in the jar?",
+  "bunt_glas_gib": "That many",
+  "bunt_glas_loesung": "There were {n} {was}",
+  "bunt_glas_loesung_text": "Three points for the best guess, two and one for the next. An exact hit earns one extra.",
+  "bunt_glas_knoepfe": "buttons",
+  "bunt_glas_murmeln": "marbles",
+  "bunt_glas_muttern": "nuts",
+  "bunt_glas_bonbons": "sweets",
+  "bunt_zwoelf": "Twelve sharp",
+  "bunt_zwoelf_text": "The hand goes round once. On the way the light goes out. Tap when it is back at the top.",
+  "bunt_zwoelf_los": "Let it run",
+  "bunt_zwoelf_jetzt": "Now!",
+  "bunt_zwoelf_loesung": "This close to twelve",
+  "bunt_zwoelf_frueh": "{zeit} s early",
+  "bunt_zwoelf_spaet": "{zeit} s late",
+  "bunt_zwoelf_genau": "Right on time",
+  "bunt_tat": "Caught in the act",
+  "bunt_tat_text": "Tap every window with the burglar in it. He looks out five times. Everyone else lives there.",
+  "bunt_tat_los": "I am watching",
+  "bunt_tat_noch": "{n, plural, =1{Once more} other{{n} more times}}",
+  "bunt_tat_strafe": "They live here! +1 s",
+  "bunt_tat_loesung": "The fastest fingers",
+  "bunt_sekunden": "{zeit} s",
+  "bunt_naechste_text": "Three points for the best, then two and one.",
+  "bunt_abgegeben": "Handed in",
+  "bunt_ruht_text": "On your own it is only a rehearsal. As soon as there are two of you again, the curtain goes up.",
+  "bunt_ehre_zugnummer": "Star turn of the evening",
+  "bunt_ehre_klein": "Great in the small acts",
+  "bunt_ehre_munde": "The talk of the town",
+  "bunt_ehre_treu": "The most loyal audience",
+  "bunt_zugabe": "Encore",
+  "bunt_ruf_applaus": "Applause!",
+  "bunt_ruf_bravo": "Bravo!",
+  "bunt_ruf_buh": "Boo!",
+  "bunt_ruf_glueck": "Pure luck!",
+  "bunt_ruf_spannend": "This is exciting!",
+  "bunt_plakat_stand": "{n, plural, =1{One evening played} other{{n} evenings played}}",
+  "bunt_plakat_zeile": "Round up your people. Everyone takes their own phone, Philomena Samt announces the rest.",
+  "bunt_tat_fenster": "Window {n}",
+  "bunt_tat_dieb": "the burglar",
+  "bunt_tat_katze": "the cat",
+  "bunt_tat_oma": "the grandmother",
+  "bunt_tat_geist": "the ghost",
   "jagd_titel": "The Fox Hunt",
   "jagd_unter": "One flees with the transmitter, the others take bearings",
   "jagd_vorwort": "The fox sends his message piece by piece, from corner to corner. After every piece everyone moves at once: he goes two corners at most, and so does every van. Get in his way and you have him. Once he has said it all, he has escaped.",

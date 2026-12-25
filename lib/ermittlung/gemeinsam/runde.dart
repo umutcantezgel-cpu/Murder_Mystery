@@ -79,9 +79,9 @@ class RundenKapitel {
   static String gerichtId(String akte) => '$_gericht$akte';
   static String? gerichtAus(String? id) => id != null && id.startsWith(_gericht) ? id.substring(_gericht.length) : null;
 
-  /// „Reihum der Dieb“ im Puppenhaus statt eines Kapitels.
-  static const puppenhaus = 'puppenhaus';
-  factory RundenKapitel.puppen() => RundenKapitel(id: puppenhaus, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+  /// Statt eines Kapitels: „Reihum der Dieb“ im Puppenhaus und die Partyspiele, siehe `Partyspiel`.
+  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett', fuchsjagd = 'fuchsjagd';
+  factory RundenKapitel.spiel(String id) => RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// Eine Folge von „Auf Sendung“, an der alle zusammen die Geräusche machen.
   static const _funk = 'sendung:';
@@ -89,20 +89,8 @@ class RundenKapitel {
   static int? sendungAus(String? id) => id != null && id.startsWith(_funk) ? int.tryParse(id.substring(_funk.length)) : null;
   factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
-  /// „Das falsche Alibi“, jeder am eigenen Gerät.
-  static const alibi = 'alibi';
-  factory RundenKapitel.amTisch() => RundenKapitel(id: alibi, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
-
-  /// „Der Augenzeuge“, jeder am eigenen Gerät.
-  static const augenzeuge = 'augenzeuge';
-  factory RundenKapitel.amBahnuebergang() => RundenKapitel(id: augenzeuge, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
-
-  /// „Die Fuchsjagd“: einer ist der Fuchs, bis zu vier sitzen in den Peilwagen.
-  static const fuchsjagd = 'fuchsjagd';
-  factory RundenKapitel.imRevier() => RundenKapitel(id: fuchsjagd, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
-
-  /// So viele passen hinein.
-  static int plaetze(String? id) => id == alibi || id == augenzeuge ? 8 : (id == fuchsjagd ? 5 : 4);
+  /// So viele passen hinein. In der Fuchsjagd flieht einer, bis zu vier sitzen in den Peilwagen.
+  static int plaetze(String? id) => const {bunterabend, alibi, augenzeuge, kabinett}.contains(id) ? 8 : (id == fuchsjagd ? 5 : 4);
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);

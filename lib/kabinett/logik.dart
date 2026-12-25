@@ -23,15 +23,30 @@ List<String> _waehle<F>(Rng r, int s, List<F> faelle, List<_Hinweis<F>> alle) {
     rest = neu;
   }
   // Was sich aus den anderen ergibt, steht nicht auch noch da.
-  for (final h in [...genommen]) {
-    final ohne = [for (final g in genommen) if (!identical(g, h)) g];
-    if (faelle.where((f) => ohne.every((g) => g.gilt(f))).take(2).length == 1) genommen.remove(h);
+  // Je Fall steht in einer Zahl, welche Hinweise ihn ausschließen: ein Bit für jeden.
+  final gegen = Uint32List(faelle.length);
+  for (final (i, h) in genommen.indexed) {
+    for (var f = 0; f < gegen.length; f++) {
+      if (!h.gilt(faelle[f])) gegen[f] |= 1 << i;
+    }
   }
-  return [for (final h in genommen) h.text]..shuffleMit(r);
+  var da = (1 << genommen.length) - 1;
+  for (var i = 0; i < genommen.length; i++) {
+    final ohne = da & ~(1 << i);
+    var offen = 0;
+    for (var f = 0; f < gegen.length && offen < 2; f++) {
+      if (gegen[f] & ohne == 0) offen++;
+    }
+    if (offen == 1) da = ohne;
+  }
+  return [for (final (i, h) in genommen.indexed) if (da & (1 << i) != 0) h.text]..shuffleMit(r);
 }
 
-/// Alle Reihenfolgen von 0 bis [n] − 1.
-List<List<int>> _folgen(int n) {
+/// Alle Reihenfolgen von 0 bis [n] − 1, bei acht Gästen über vierzigtausend: einmal aufgeschrieben, danach nur noch gelesen.
+List<List<int>> _folgen(int n) => _folgenJe[n] ??= _schreibeFolgen(n);
+final _folgenJe = <int, List<List<int>>>{};
+
+List<List<int>> _schreibeFolgen(int n) {
   final aus = <List<int>>[], jetzt = <int>[];
   void weiter() {
     if (jetzt.length == n) return aus.add([...jetzt]);
@@ -48,6 +63,49 @@ List<List<int>> _folgen(int n) {
 }
 
 extension _Denkaufgaben on Werkstatt {
+  /// Vier bis sieben Leute an einem Kabel. Jeder hat einen Wunsch, und zusammen lassen sie genau eine Reihe zu. Mit der Stufe
+  /// sagt immer seltener jemand geradeheraus, wo er stehen will.
+  Json _kette(Rng r, int s, Json v) {
+    final n = const [4, 5, 6, 6, 7][s], wer = (leute.keys.toList()..shuffleMit(r)).take(n).toList(), wuensche = v['wuensche']! as Map;
+    // Was an diesem Platz stimmt und auf dieser Stufe gesagt werden darf. Zahlen sind Plätze, von null an.
+    List<(String, List<int>)> moeglich(int i) => [
+      if (i == 0 && s < 4) ('vorn', []),
+      if (i == n - 1 && s < 3) ('hinten', []),
+      if (i > 0 && s < 4) ('hinter', [i - 1]),
+      if (i < n - 1 && s < 4) ('vor', [i + 1]),
+      if (i > 1 && i < n - 1 && s > 0) ('davor', []),
+      if (s > 1) for (final k in [i - 1, i + 1]) if (k >= 0 && k < n) ('neben', [k]),
+      if (s > 1 && i > 0 && i < n - 1) ('zwischen', r.nextDouble() < 0.5 ? [i - 1, i + 1] : [i + 1, i - 1]),
+      if (s > 2) for (var k = 0; k < i - 1; k++) ('spaeter', [k]),
+      if (s > 2) for (var k = i + 2; k < n; k++) ('frueher', [k]),
+      if (s > 2 && i > 0) ('nichtvorn', []),
+    ];
+    late List<(String, List<int>)> wahl;
+    for (var mal = 0; ; mal++) {
+      wahl = [for (var i = 0; i < n; i++) r.pick(moeglich(i))];
+      // Kommt lange nichts Eindeutiges heraus, sagt einer nach dem anderen klar, hinter wem er steht.
+      for (var i = 0; i < n && i < mal ~/ 40; i++) {
+        wahl[i] = i == 0 ? ('vorn', []) : ('hinter', [i - 1]);
+      }
+      if (kettenReihen(n, wahl) == 1) break;
+    }
+    final falsch = [...v['falsch']! as List]..shuffleMit(r);
+    return {
+      'bild': 'kabel',
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'leute': [
+        for (final (i, (art, mit)) in wahl.indexed)
+          {
+            'id': wer[i],
+            'name': leute[wer[i]]!.name,
+            'regel': [art, ...mit],
+            'wunsch': _satz(r.pick(wuensche[art]! as List), {'A': leute[wer[i]]!.name, 'Z': _zahl(i), if (mit.isNotEmpty) 'B': leute[wer[mit.first]]!.name, if (mit.length > 1) 'C': leute[wer[mit[1]]]!.name}),
+            'falsch': _satz(falsch[i % falsch.length], {'A': leute[wer[i]]!.name}),
+          },
+      ],
+    };
+  }
+
   /// Eine Schlange, ein Rennen, eine Ankunft: `fall[i]` ist der Platz des i-ten Namens.
   Json _reihe(Rng r, int s, Json v) {
     final spiel = r.pick(v['spiele']! as List) as Json, n = const [4, 5, 5, 6, 6][s];
@@ -240,4 +298,46 @@ extension _Denkaufgaben on Werkstatt {
       'loesung': {for (var i = 0; i < n; i++) gaeste[i]: plan[i]},
     };
   }
+}
+
+/// Wie viele Reihen aus [n] Leuten alle [wuensche] erfüllen. Mehr als zwei zählt niemand.
+int kettenReihen(int n, List<(String, List<int>)> wuensche) {
+  final platz = List.filled(n, -1);
+  bool passt(int i) {
+    final (art, mit) = wuensche[i];
+    final p = platz[i], b = mit.isEmpty ? 0 : platz[mit.first], c = mit.length < 2 ? 0 : platz[mit[1]];
+    // Fehlt noch jemand, wird später gefragt.
+    if (p < 0 || b < 0 || c < 0) return true;
+    return switch (art) {
+      'vorn' => p == 0,
+      'hinten' => p == n - 1,
+      'hinter' => p == b + 1,
+      'vor' => p == b - 1,
+      'davor' => p == i,
+      'neben' => (p - b).abs() == 1,
+      'zwischen' => (p - b).abs() == 1 && (p - c).abs() == 1,
+      'spaeter' => p > b,
+      'frueher' => p < b,
+      'nichtvorn' => p > 0,
+      _ => throw ArgumentError(art),
+    };
+  }
+
+  var zahl = 0;
+  void setze(int p) {
+    if (zahl > 1) return;
+    if (p == n) {
+      zahl++;
+      return;
+    }
+    for (var i = 0; i < n; i++) {
+      if (platz[i] >= 0) continue;
+      platz[i] = p;
+      if ([for (var k = 0; k < n; k++) k].every(passt)) setze(p + 1);
+      platz[i] = -1;
+    }
+  }
+
+  setze(0);
+  return zahl;
 }

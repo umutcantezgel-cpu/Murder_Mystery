@@ -11,7 +11,8 @@ import 'palette.dart';
 abstract final class Kleintiere {
   static const arten = {
     'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
-    'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette',
+    'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
+    'kaktus', 'tasse', 'topf', 'kerze',
   };
 
   /// Was gemalt wird, passt hier hinein.
@@ -26,6 +27,7 @@ abstract final class Kleintiere {
     final r = Iso.facingToScreen(k.blick).dx >= 0 ? 1.0 : -1.0;
     final t = zeit + k.id.hashCode % 17;
     if (k.bis != null) return _lichterkette(c, o.translate(0, -k.z * Iso.unitZ), k, t);
+    if (k.gross != null) return _aufgestellt(c, o.translate(0, -k.z * Iso.unitZ), k, t);
     if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, o, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'taube' || 'spatz' => 5, _ => 9 }, k.z);
     c.save();
     c.translate(o.dx, o.dy - k.z * Iso.unitZ);
@@ -547,6 +549,131 @@ abstract final class Kleintiere {
   }
 
   /// Ein Fundstück, das auf dem Pflaster liegt.
+  /// Ein Ding in seiner wahren Größe, wie jemand es hingestellt oder hingelegt hat.
+  static void _aufgestellt(Canvas c, Offset o, Kleines k, double t) {
+    if (!k.art.startsWith('ding:')) {
+      c.save();
+      c.translate(o.dx, o.dy);
+      c.scale(k.gross! / 10);
+      switch (k.art) {
+        case 'kaktus':
+          _kaktus(c);
+        case 'tasse':
+          _tasse(c, k.farbe ?? const [Color(0xFFF2EEE4), Color(0xFFD9E4EA), Color(0xFFF1DDB8)][k.id.hashCode % 3], t);
+        case 'topf':
+          _topf(c);
+        case 'kerze':
+          c.rotate(k.blick);
+          _kerze(c, k.farbe ?? const Color(0xFFB03A36));
+      }
+      return c.restore();
+    }
+    final was = k.art.substring(5), d = fundstuecke[was];
+    if (d == null) return;
+    final g = k.gross! / math.max(d.breite, d.hoehe), liegt = k.tut == 'liegt';
+    c.save();
+    c.translate(o.dx, o.dy);
+    if (liegt) {
+      c
+        ..scale(1, 0.56)
+        ..rotate(math.pi / 4 + k.blick);
+    } else {
+      c.drawOval(Rect.fromCenter(center: const Offset(1, 0), width: d.breite * g * 1.15, height: d.breite * g * 0.42), Paint()..color = const Color(0x4D000000));
+      c
+        ..translate(0, -d.hoehe * g / 2)
+        ..rotate(k.blick);
+    }
+    c.scale(g);
+    maleFundstueck(c, was, k.id.length * 7, farbe: k.farbe);
+    c.restore();
+  }
+
+  // Was auf Möbeln steht, ist zehn Einheiten hoch gezeichnet, die Standfläche um den Nullpunkt.
+
+  static void _schattenklecks(Canvas c, double breit) => c.drawOval(Rect.fromCenter(center: const Offset(0.8, 0.1), width: breit, height: breit * 0.42), Paint()..color = const Color(0x4D000000));
+
+  /// Kleiner Kugelkaktus im Tontopf, mit einer Blüte obenauf.
+  static void _kaktus(Canvas c) {
+    _schattenklecks(c, 7.4);
+    const ton = Color(0xFFB4623C);
+    final topf = Path()
+      ..moveTo(-2.9, -3.6)
+      ..lineTo(-2.1, 0)
+      ..quadraticBezierTo(0, 0.9, 2.1, 0)
+      ..lineTo(2.9, -3.6)
+      ..close();
+    c.drawPath(topf, Paint()..shader = Gradient.linear(const Offset(-3, 0), const Offset(3, 0), [mix(ton, const Color(0xFFFFFFFF), 0.18), shade(ton, -0.35)]));
+    c.drawOval(const Rect.fromLTRB(-3.3, -4.7, 3.3, -2.7), Paint()..color = mix(ton, const Color(0xFFFFFFFF), 0.12));
+    c.drawOval(const Rect.fromLTRB(-2.6, -4.4, 2.6, -3.0), Paint()..color = const Color(0xFF3B2A1E));
+    const gruen = Color(0xFF4F8A4B);
+    const leib = Rect.fromLTRB(-2.5, -9.4, 2.5, -3.3);
+    c.drawOval(leib, Paint()..shader = Gradient.radial(const Offset(-0.9, -7.4), 4.4, [mix(gruen, const Color(0xFFFFFFFF), 0.25), shade(gruen, -0.3)]));
+    final rippe = Paint()
+      ..color = shade(gruen, -0.38)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.32;
+    for (final b in const [0.9, 3.1]) {
+      c.drawArc(Rect.fromCenter(center: leib.center, width: b, height: 6.0), 0, math.pi * 2, false, rippe);
+    }
+    final stachel = Paint()
+      ..color = const Color(0xFFF1EBCF)
+      ..strokeWidth = 0.28;
+    for (final (x, y) in const [(-1.9, -6.0), (-0.9, -7.7), (0.4, -5.2), (1.4, -7.2), (2.0, -5.4), (-1.2, -4.6)]) {
+      c.drawLine(Offset(x, y), Offset(x * 1.45, y - 0.7), stachel);
+    }
+    for (var i = 0; i < 5; i++) {
+      final w = i / 5 * math.pi * 2;
+      c.drawCircle(Offset(math.cos(w) * 0.85, -9.4 + math.sin(w) * 0.5), 0.62, Paint()..color = const Color(0xFFE77FA0));
+    }
+    c.drawCircle(const Offset(0, -9.4), 0.45, Paint()..color = const Color(0xFFF6D568));
+  }
+
+  /// Kaffeetasse auf der Untertasse; es dampft.
+  static void _tasse(Canvas c, Color f, double t) {
+    _schattenklecks(c, 13);
+    c.drawOval(const Rect.fromLTRB(-5.8, -2.4, 5.8, 2.0), Paint()..color = shade(f, -0.16));
+    c.drawOval(const Rect.fromLTRB(-5.4, -2.4, 5.4, 1.5), Paint()..color = f);
+    c.drawArc(const Rect.fromLTRB(2.2, -6.4, 6.0, -2.2), -1.5, 3.4, false, Paint()..color = shade(f, -0.12)..style = PaintingStyle.stroke..strokeWidth = 1);
+    final wand = Path()
+      ..moveTo(-3.8, -7)
+      ..quadraticBezierTo(-3.6, -0.8, 0, -0.6)
+      ..quadraticBezierTo(3.6, -0.8, 3.8, -7)
+      ..close();
+    c.drawPath(wand, Paint()..shader = Gradient.linear(const Offset(-4, 0), const Offset(4, 0), [mix(f, const Color(0xFFFFFFFF), 0.4), shade(f, -0.28)]));
+    c.drawOval(const Rect.fromLTRB(-3.8, -8.5, 3.8, -5.5), Paint()..color = f);
+    c.drawOval(const Rect.fromLTRB(-3.1, -8.0, 3.1, -5.8), Paint()..color = const Color(0xFF4A2C1A));
+    for (var i = 0; i < 2; i++) {
+      final k = (t * 0.35 + i * 0.5) % 1.0, x = (i - 0.5) * 2 + math.sin(t * 1.6 + i * 2 + k * 4) * 0.9;
+      c.drawCircle(Offset(x, -8.5 - k * 9), 0.8 + k * 1.3, Paint()..color = withAlpha(const Color(0xFFFFFFFF), 0.2 * math.sin(k * math.pi)));
+    }
+  }
+
+  /// Ein Kochtopf, kopfüber hingestellt.
+  static void _topf(Canvas c) {
+    _schattenklecks(c, 15);
+    const f = Color(0xFF7E8794);
+    final wand = Path()
+      ..moveTo(-5.4, -7)
+      ..lineTo(-6, 0)
+      ..quadraticBezierTo(0, 3.4, 6, 0)
+      ..lineTo(5.4, -7)
+      ..close();
+    c.drawPath(wand, Paint()..shader = Gradient.linear(const Offset(-6, 0), const Offset(6, 0), [mix(f, const Color(0xFFFFFFFF), 0.35), shade(f, -0.4)]));
+    c.drawOval(const Rect.fromLTRB(-5.4, -9, 5.4, -5), Paint()..color = mix(f, const Color(0xFFFFFFFF), 0.2));
+    c.drawOval(const Rect.fromLTRB(-3.9, -8.4, 3.9, -5.6), Paint()..color = shade(f, -0.08)..style = PaintingStyle.stroke..strokeWidth = 0.4);
+    for (final s in const [-1.0, 1.0]) {
+      c.drawArc(Rect.fromCenter(center: Offset(5.9 * s, -1.6), width: 2.6, height: 2.4), s > 0 ? -1.5 : 1.6, 3.1, false, Paint()..color = shade(f, -0.3)..style = PaintingStyle.stroke..strokeWidth = 0.8);
+    }
+  }
+
+  /// Eine Kerze ohne Flamme.
+  static void _kerze(Canvas c, Color f) {
+    _schattenklecks(c, 5);
+    c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-1.5, -9, 1.5, 0.5), const Radius.circular(0.7)), Paint()..shader = Gradient.linear(const Offset(-1.5, 0), const Offset(1.5, 0), [mix(f, const Color(0xFFFFFFFF), 0.3), shade(f, -0.3)]));
+    c.drawOval(const Rect.fromLTRB(-1.5, -9.6, 1.5, -8.5), Paint()..color = mix(f, const Color(0xFFFFFFFF), 0.25));
+    c.drawLine(const Offset(0, -9), const Offset(0.4, -10.4), Paint()..color = const Color(0xFF2A211A)..strokeWidth = 0.45..strokeCap = StrokeCap.round);
+  }
+
   static void _ding(Canvas c, Kleines k) {
     final was = k.art.substring(5), d = fundstuecke[was];
     if (d == null) return;

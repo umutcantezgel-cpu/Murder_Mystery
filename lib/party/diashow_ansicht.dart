@@ -11,6 +11,7 @@ import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'daten.dart';
 import 'dia_session.dart';
+import 'diashow_regie.dart';
 
 /// Ein Bild der Diashow zur Einleitung (Langer Abend M4) als großer
 /// Fotoabzug: weißer Rand, leicht schräg, darin die Szene aus der Engine
@@ -61,7 +62,7 @@ class DiashowAnsicht extends StatefulWidget {
 }
 
 class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStateMixin {
-  late final Diashow _show = widget.show ?? widget.daten.diashow!;
+  late final Diashow _show = widget.show ?? mitRegie(widget.daten.diashow!);
   late final DiaSession _session = DiaSession(widget.daten, _show, nr: widget.nr, testUhr: widget.testUhr)..wartet = !_da;
 
   /// Blende zwischen zwei Bildern: 0 klar, 1 schwarz.

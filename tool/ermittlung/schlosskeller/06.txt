@@ -321,24 +321,13 @@ Die Tasche, die nicht hier steht
 ! „Fatma wollte ihre behalten“, sagt Tugba. „Wegen der Bücher.“ Sie klebt trotzdem einen leeren Zettel auf die Bank, für die Vollständigkeit.
 = “Fatma wanted to keep hers,” says Tugba. “Because of the books.” She sticks an empty label on the bench anyway, for the sake of completeness.
 
-@raetsel r_zeit art=reihe gibt=f_fenster
+@raetsel r_zeit art=handgriff gibt=f_fenster
 # Die letzten Stunden der Schatulle
 = The last hours of the box
-Bring alles in die richtige Reihenfolge, was heute an der Vitrine geschah.
-= Put everything that happened at the display case today in the right order.
-+teile
-Sibel stolpert gegen das Glas
-= Sibel stumbles against the glass
-Herr Schneider zündet drei Kerzen an
-= Mr. Schneider lights three candles
-Damir fotografiert sich mit dem Ritter, die Schatulle glänzt
-= Damir photographs himself with the knight, the box is gleaming
-Im Kaminsaal ist alles voller Ruß
-= The fireplace hall is full of soot
-Joanna fotografiert Fatma mit schwerer Tasche
-= Joanna photographs Fatma with a heavy bag
-Du findest das Samttuch über der Schatulle
-= You find the velvet over the box
+Häng die Bilder so auf, wie sie heute entstanden sind.
+= Put the pictures up in the order they were taken.
+? Such auf jedem Bild den Teller. Nachgelegt hat niemand.
+= Look for the plate in every picture. Nobody topped it up.
 ? Sibel war um neun, die Kerzen kamen um zehn.
 = Sibel was at nine, the candles came at ten.
 ? Damirs Bild entstand kurz vor dem Ruß. Joannas Bild kurz vor Mitternacht.
@@ -347,6 +336,35 @@ Du findest das Samttuch über der Schatulle
 = Glass, candles, Damir, soot, Joanna, velvet.
 ! Zwischen dem Ruß und Joannas Foto liegen zwanzig Minuten. Alle haben gehustet, alle haben gelacht. Eine Person ging in die andere Richtung.
 = Between the soot and Joanna’s photo there are twenty minutes. Everyone was coughing, everyone was laughing. One person was walking the other way.
+$ handgriff: "bilderreihe"
+$ bild: "tafel"
++anfang
+Tugbas kleiner Drucker kann keine Uhrzeiten. Aber auf jedem Bild hält jemand den Teller mit dem Mandelgebäck.
+= Tugba’s little printer can’t do times. But in every picture somebody is holding the plate of almond pastries.
++bild glas
+Sibel stolpert gegen das Glas. Der Ritter hat nichts getan. Er steht nur so da.
+= Sibel stumbles against the glass. The knight didn’t do anything. He is just standing there.
++bild kerzen
+Herr Schneider zündet drei Kerzen an. Er glaubt, es sieht ihm keiner zu.
+= Mr. Schneider lights three candles. He thinks nobody is watching.
++bild ritter
+Damir fotografiert sich mit dem Ritter, die Schatulle glänzt. Der Ritter hat mehr Würde.
+= Damir photographs himself with the knight, the box is gleaming. The knight has more dignity.
++bild russ
+Im Kaminsaal ist alles voller Ruß. Das Schwarze in der Mitte ist Hana.
+= The fireplace hall is full of soot. The black shape in the middle is Hana.
++bild umschlag
+Joanna fotografiert Fatma mit schwerer Tasche. Eigentlich wollte sie den Streit davor.
+= Joanna photographs Fatma with a heavy bag. She was really after the quarrel in front.
++bild samt
+Du findest das Samttuch über der Schatulle. Von hinten sieht dein Hut am besten aus.
+= You find the velvet over the box. Your hat looks best from behind.
++daneben
+Tugba schüttelt den Kopf. So herum wäre das Gebäck wieder mehr geworden. Das hat in diesem Keller noch nie jemand erlebt.
+= Tugba shakes her head. That way round, the pastries would have multiplied. Nobody has ever seen that happen in this cellar.
++daneben
+„Ordnung ist kein Gefühl“, sagt Tugba. Sie rückt einen Magneten gerade und wartet.
+= “Order isn’t a feeling,” says Tugba. She straightens a magnet and waits.
 
 @raetsel r_alibi art=gitter gibt=f_alibis
 # Als es schepperte

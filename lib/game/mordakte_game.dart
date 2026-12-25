@@ -25,6 +25,7 @@ import 'ortslager.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
+import 'scene/zier.dart' show Zier;
 import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
@@ -44,6 +45,7 @@ import 'scene/regie_zeichen.dart';
 import 'scene/ruhestatt.dart';
 import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
+import 'scene/sitzgelegenheit.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
@@ -1192,9 +1194,9 @@ class MordakteGame extends Game with KeyboardEvents {
   bool _bestellt = false;
   double _verdecktSeit = 0;
 
-  /// Das stehende Bild der verdeckten Welt.
+  /// Das stehende Bild der verdeckten Welt. Wer zu Beginn eines Kapitels hereinkommt, geht erst zu Ende.
   Image? _stehbild;
-  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
+  bool get _steht => Schonung.an && _verdeckt && bereit.value && _me?.moving != true && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
 
   /// So viele Stücke der Welt sind noch nicht auf dem neuen Stand. Vorher bleibt sie nicht stehen:
   /// Alte und neue Stücke stießen sonst mit geraden Kanten aneinander.
@@ -1874,10 +1876,10 @@ class MordakteGame extends Game with KeyboardEvents {
         final id = e.key.substring(2);
         final d = dist(t.x, t.y, _px, _py);
         final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
-        final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz;
-        var want = _spiel?.blickVon(id) ?? (d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz.blick : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
+        final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz?.blick ?? _spiel?.sitzt(id)?.blick;
+        var want = _spiel?.blickVon(id) ?? (d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
         // Im Sitzen dreht sich nur der Kopf, und der nicht ganz herum.
-        if (sitz != null) want = sitz.blick + (_lerpAngle(sitz.blick, want, 1) - sitz.blick).clamp(-1.3, 1.3);
+        if (sitz != null) want = sitz + (_lerpAngle(sitz, want, 1) - sitz).clamp(-1.3, 1.3);
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
       }
     }
@@ -2260,6 +2262,19 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   // --- kleine Effekte (Partymodus) ---
+  LookDef? _pfeifeVon;
+  bool _pfeifeDa = false;
+
+  /// Trägt der eigene Detektiv die Seifenblasenpfeife aus dem Text?
+  bool get _hatPfeife {
+    final look = _ext?.detektivAussehen;
+    if (!identical(look, _pfeifeVon)) {
+      _pfeifeVon = look;
+      _pfeifeDa = look != null && aussehenAus(FigureLook.fromLook(look)).gewand.zier.contains(Zier.pfeife);
+    }
+    return _pfeifeDa;
+  }
+
   final List<_Teilchen> _teilchen = [];
   double _stillT = 0, _blasenT = 0;
   final Map<String, double> _gagSperre = {};
@@ -2267,14 +2282,16 @@ class MordakteGame extends Game with KeyboardEvents {
   void _updateKleineEffekte(double dt) {
     final scene = _scene;
     if (scene == null || _ext?.kleineEffekte != true || !_hasPos) return;
-    // Seifenblasen aus der Pfeife, wenn das Geburtstagskind kurz stillsteht.
+    // Seifenblasen aus der Pfeife, wenn das Geburtstagskind kurz stillsteht. Wer keine Pfeife hat
+    // (der selbst ausgestattete Detektiv), macht auch keine, und mit dem Rücken zum Bild sieht man sie nicht.
     // Wer nachts durchs Haus schleicht, lässt die Pfeife stecken.
     _stillT = _moveAmt < 0.08 && _schleichen is! Nachtwache ? _stillT + dt : 0;
-    if (_stillT > 1.4 && _ext?.kamera == null) {
+    if (_stillT > 1.4 && _ext?.kamera == null && _hatPfeife && math.cos(_pf) + math.sin(_pf) > -0.2) {
       _blasenT -= dt;
       if (_blasenT <= 0) {
         _blasenT = 0.35 + _rnd.nextDouble() * 0.5;
-        final o = Iso.toScreen(_px, _py).translate(9 + _rnd.nextDouble() * 4, -40);
+        final quer = (math.cos(_pf) - math.sin(_pf)) / math.sqrt2;
+        final o = Iso.toScreen(_px, _py).translate((quer < -0.2 ? -1 : 1) * (6.5 + 5 * quer.abs()), -48);
         _teilchen.add(_Teilchen(o.dx, o.dy, 4 + _rnd.nextDouble() * 8, -16 - _rnd.nextDouble() * 10, 2.2 + _rnd.nextDouble(), 2.2 + _rnd.nextDouble() * 2.4, const Color(0xFFE8F4FF), blase: true));
       }
     }
@@ -3056,8 +3073,29 @@ class MordakteGame extends Game with KeyboardEvents {
     final schlafend = {for (final w in nacht?.waechter ?? const <Waechter>[]) if (!w.wach) w.id};
     double zu(double ist, bool soll, double tempo) => soll ? math.min(1, ist + dt * tempo) : math.max(0, ist - dt * tempo);
     for (final n in _world?.npcs ?? const <NpcView>[]) {
-      final h = r?.haltungVon(n.id) ?? (schlafend.contains(n.id) || (spiel?.buecktSich(n.id) ?? false) ? Koerperhaltung.geduckt : Koerperhaltung.steht), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
+      final h = r?.haltungVon(n.id) ??
+          (_schlaeft(n.id) && !_imSitzen(n)
+              ? Koerperhaltung.liegt
+              : schlafend.contains(n.id) || (spiel?.buecktSich(n.id) ?? false)
+              ? Koerperhaltung.geduckt
+              : Koerperhaltung.steht);
+      // Wer schon schläft, wenn man dazukommt, legt sich nicht erst noch hin.
+      final alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: spiel != null && h == Koerperhaltung.liegt ? 1.0 : 0.0);
       _haltungen[n.id] = (geduckt: zu(alt.geduckt, h == Koerperhaltung.geduckt, 4), liegt: zu(alt.liegt, h == Koerperhaltung.liegt, 3.2));
+    }
+  }
+
+  bool _imSitzen(NpcView n) => _scene?.sitzplatz(n.x, n.y) != null || _spiel?.sitzt(n.id) != null;
+
+  bool _schlaeft(String id) => _spiel?.spieltGerade(id) == Taetigkeit.schlafen.name;
+
+  /// Über Schlafenden steigen kleine Z auf.
+  void _zeichneTraeume(Canvas c) {
+    if (_spiel == null) return;
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
+      if (!n.alive || !_schlaeft(n.id) || _nebelSicht(n.x, n.y) < 0.5) continue;
+      final o = Iso.toScreen(n.x, n.y), liegt = (_haltungen[n.id]?.liegt ?? 0) > 0.5;
+      SchleichZeichen.schlaeft(c, liegt ? RegieZeichen.kopfLiegend(o).translate(2, -9) : o.translate(4, _imSitzen(n) ? -58 : -66), _time + fnv32(n.id) % 5, 1, _ruhigeZeichen);
     }
   }
 
@@ -3175,6 +3213,7 @@ class MordakteGame extends Game with KeyboardEvents {
       // Leicht versetzt, damit die Zeichen nacheinander aufspringen.
       _wahlSeit[id] ??= _time + (_wahlSeit.length % 5) * 0.09;
     }
+    _rueckeZeichen(dt);
     final a = s.ausgang;
     final nummer = a?.nummer ?? 0;
     if (_ausgangNummer == null) {
@@ -3202,17 +3241,49 @@ class MordakteGame extends Game with KeyboardEvents {
         yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: wichtig);
       } else if (scene.scenario.hotspotById[e.key] case final h?) {
         final x = h.x + 0.5, y = h.y + 0.5;
-        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(x, y), spitze: _ueberDing(scene, x, y), figur: false, wichtig: wichtig);
+        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(x, y), spitze: _ueberDing(scene, x, y).translate(_zeichenRuck[e.key] ?? 0, 0), figur: false, wichtig: wichtig);
       }
     }
     for (final z in _wegzeichen?.wegzeichen ?? const <Wegzeichen>[]) {
       if (_tracks['n:${z.id}'] case final tr?) {
         yield (id: z.id, bild: z.bild, ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: z.wichtig);
       } else {
-        yield (id: z.id, bild: z.bild, ort: Offset(z.x, z.y), spitze: _ueberDing(scene, z.x, z.y), figur: false, wichtig: z.wichtig);
+        yield (id: z.id, bild: z.bild, ort: Offset(z.x, z.y), spitze: _ueberDing(scene, z.x, z.y).translate(_zeichenRuck[z.id] ?? 0, 0), figur: false, wichtig: z.wichtig);
       }
     }
   }
+
+  /// So weit steht das Zeichen eines Möbels gerade neben der Mitte.
+  final Map<String, double> _zeichenRuck = {};
+
+  /// Steht jemand vor einem Möbel, läge dessen Zeichen auf dem Gesicht. Es rückt zur Seite.
+  void _rueckeZeichen(double dt) {
+    final scene = _scene;
+    if (scene == null) return;
+    final mass = _ansteckerMass, frei = 11 + 8 * mass;
+    final koepfe = [
+      for (final e in _tracks.entries)
+        if (e.key != 'shadow') Iso.toScreen(e.value.x, e.value.y).translate(0, -50),
+    ];
+    for (final w in [..._wahlOrte(scene)]) {
+      if (w.figur) continue;
+      final ruck = _zeichenRuck[w.id] ?? 0, mitte = w.spitze.translate(-ruck, -16 * mass);
+      var hin = 0.0;
+      for (final k in koepfe) {
+        final d = mitte - k;
+        if (d.distance >= frei) continue;
+        final seite = ruck != 0 ? ruck.sign : (d.dx < 0 ? -1.0 : 1.0);
+        final weg = seite * math.sqrt(frei * frei - d.dy * d.dy) - d.dx;
+        if (weg.abs() > hin.abs()) hin = weg;
+      }
+      final neu = _ruhigeZeichen || !_wahlGerueckt ? hin : ruck + (hin - ruck) * math.min(1, dt * 6);
+      neu.abs() < 0.1 ? _zeichenRuck.remove(w.id) : _zeichenRuck[w.id] = neu;
+    }
+    _wahlGerueckt = _tracks.isNotEmpty;
+  }
+
+  /// Beim ersten Mal stehen die Zeichen gleich richtig.
+  bool _wahlGerueckt = false;
 
   /// Punkt der Szene knapp über dem Möbel bei [x], [y] (oder über dem Boden).
   Offset _ueberDing(StaticScene scene, double x, double y) {
@@ -3268,7 +3339,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (a.gelungen) {
       final prop = a.person ? null : scene.propAt[Pt(a.ort.dx.floor(), a.ort.dy.floor())]?.prop;
       final o = Iso.toScreen(a.ort.dx, a.ort.dy, prop == null ? 0.3 : PropPainter.topZ(prop));
-      WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, ruhig: _ruhigeZeichen);
+      WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, fotos: a.fotos, nach: (Offset(size.x - (size.x > 1100 ? 290 : 90), 44) - Offset(size.x / 2, size.y * _camY)) / _zoom + _cam, massstab: _ansteckerMass * 0.9, ruhig: _ruhigeZeichen);
     } else {
       WahlZeichen.spuk(c, Iso.toScreen(a.ort.dx, a.ort.dy, 0.5), _ausgangT, ruhig: _ruhigeZeichen);
     }
@@ -4147,6 +4218,20 @@ class MordakteGame extends Game with KeyboardEvents {
         ));
         continue;
       }
+      final sitzt = tr.move < 0.3 && liegt == 0 ? _spiel?.sitzt(n.id) : null;
+      if (sitzt != null) {
+        final auf = Sitzgelegenheit.values.byName(sitzt.auf);
+        items.add((
+          tiefe: tr.x + tr.y,
+          rang: 2,
+          feld: figur(o).inflate(12),
+          malen: () {
+            auf.male(c, o, scene.propPainter, east: math.cos(sitzt.blick).abs() > 0.5);
+            _fig.standing(c, o, look, facing: sitzt.blick, kopf: tr.facing, sitz: auf.hoehe, shadow: auf == Sitzgelegenheit.boden, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
+          },
+        ));
+        continue;
+      }
       final feld = figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0);
       items.add((
         tiefe: tr.x + tr.y,
@@ -4154,8 +4239,13 @@ class MordakteGame extends Game with KeyboardEvents {
         feld: liegt > 0 ? feld.inflate(26) : feld,
         malen: () {
           if (deutlich < 1) c.saveLayer(feld.inflate(26), Paint()..color = Color.fromRGBO(0, 0, 0, deutlich));
-          Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) => _fig.standing(c, o, look,
-              hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)));
+          final zugedeckt = liegt > 0.5 && tat == Taetigkeit.schlafen;
+          if (zugedeckt) RuhestattMaler.schatten(c, o);
+          Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) {
+                _fig.standing(c, o, look,
+                    shadow: !zugedeckt, hocke: hocke, facing: zugedeckt ? math.pi / 4 : blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
+                if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time);
+              }));
           if (deutlich < 1) c.restore();
         },
       ));
@@ -4222,7 +4312,8 @@ class MordakteGame extends Game with KeyboardEvents {
         continue;
       }
       if (!cull.contains(o)) continue;
-      if (k.art != 'stelle') items.add((tiefe: k.x + k.y, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+      final tiefe = switch (k.stuetze) { null => k.x + k.y, (final x, final y) => math.max(k.x + k.y, x + y + 1.02) };
+      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
       if (k.funkelt && !(_strasse?.nurBild ?? false)) {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
         items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: () => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
@@ -4556,6 +4647,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _zeichneLeuchtzeichen(c);
     _zeichneWahl(c, scene, cull);
     _zeichneVorfuehrung(c);
+    _zeichneTraeume(c);
     if (_teilchen.isNotEmpty) _zeichneKleineEffekte(c);
     // Augen des Schattens
     final sh = w?.shadow;

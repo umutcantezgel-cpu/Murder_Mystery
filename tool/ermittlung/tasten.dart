@@ -54,6 +54,7 @@ Future<bool> geheZu(WidgetTester t, Finder ziel) async {
     final k = primaryFocus;
     if (k != null && MFokus.inSzene(k)) {
       await taste(t, LogicalKeyboardKey.keyL);
+      wegBeschreibung.add('L ${primaryFocus?.debugLabel ?? 'Knopf'}');
       if (primaryFocus == k) return false;
       continue;
     }

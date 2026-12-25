@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../geschichte/schattenriss.dart';
-import '../handgriffe/rahmen.dart' show FundBild;
 import '../stil/stil.dart';
 import 'bausteine.dart';
 import 'fundbilder.dart';
+import 'fundfoto.dart';
 import 'kapitel.dart';
 
 const kartenPapier = Color(0xFFF3ECDD);
@@ -80,7 +80,7 @@ class Beweiskarte extends StatelessWidget {
 
     final innen = breite - 24, platz = f.art == FaktArt.gedanke ? innen - 12 : innen;
     final titel = text(f.titel, _titel(f.titel, platz, skala), platz, 4);
-    if (f.id.startsWith('riss_') && schattenrisse.containsKey(f.id.substring(5))) return 150 + titel + 16;
+    if (rissZu(f.id) != null) return 150 + titel + 16;
     return 24 +
         titel +
         switch (f.art) {
@@ -94,12 +94,12 @@ class Beweiskarte extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final x = fakt;
-    final riss = x.id.startsWith('riss_') ? x.id.substring(5) : null;
+    final riss = rissZu(x.id);
     final titel = _titel(x.titel, breite - (x.art == FaktArt.gedanke ? 36 : 24), MediaQuery.textScalerOf(context));
-    if (schattenrisse.containsKey(riss)) {
+    if (riss != null) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(12, 14, 12, 8),
-        child: Column(children: [Schattenriss(wer: riss!, breite: 98), const SizedBox(height: 8), Text(x.titel, maxLines: 4, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: titel)]),
+        child: Column(children: [Schattenriss(wer: riss, breite: 98), const SizedBox(height: 8), Text(x.titel, maxLines: 4, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: titel)]),
       );
     }
     return switch (x.art) {
@@ -152,9 +152,9 @@ class Beweiskarte extends StatelessWidget {
                 clipBehavior: Clip.antiAlias,
                 child: ColoredBox(
                   color: const Color(0xFF1B1612),
-                  child: switch (fundbild(x.id)) {
+                  child: switch (fundbild(x.id, akte: x.akte)) {
                     null => CustomPaint(painter: _Spurenschild(nummer)),
-                    final was => FundBild(was, x.id.length),
+                    final bild => Fundfoto(bild, x.id.length),
                   },
                 ),
               ),

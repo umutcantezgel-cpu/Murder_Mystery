@@ -13,6 +13,7 @@ import '../auf_sendung/auf_sendung_seite.dart';
 import '../auf_sendung/runde_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
+import '../bunterabend/seite.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
@@ -43,6 +44,7 @@ import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
 import '../ohrenzeuge/ohrenzeuge_seite.dart';
+import '../kabinett/gemeinsam/seite.dart';
 import '../kabinett/kabinett_seite.dart';
 import '../zeitung/zeitung_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
@@ -57,6 +59,7 @@ import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
+import '../ermittlung/gemeinsam/partyspiel.dart';
 import '../ermittlung/gemeinsam/runde.dart' show Ermittlungsrunde, RundenKapitel;
 import '../ermittlung/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
@@ -131,6 +134,10 @@ abstract final class Routes {
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
+  static const bunterabend = '/bunterabend';
+  static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
+  static const wettrunde = '/kabinett/runde';
+  static const wettrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.kabinett}';
   static const alibi = '/alibi';
   static const alibirunde = '/alibi/runde';
   static const augenzeuge = '/augenzeuge';
@@ -164,7 +171,11 @@ abstract final class Routes {
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
 
   /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
-  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ when id == RundenKapitel.puppenhaus => puppenrunde, _ when id == RundenKapitel.alibi => alibirunde, _ when id == RundenKapitel.augenzeuge => zeugenrunde, _ when id == RundenKapitel.fuchsjagd => jagdrunde, _ when RundenKapitel.sendungAus(id) != null => '$sendungsrunde?folge=${RundenKapitel.sendungAus(id)}', _ => ermittlungVon(id) };
+  static String rundeIn(String id) => switch (id) {
+    _ when RundenKapitel.gerichtAus(id) != null => gerichtVon(RundenKapitel.gerichtAus(id)!),
+    _ when RundenKapitel.sendungAus(id) != null => '$sendungsrunde?folge=${RundenKapitel.sendungAus(id)}',
+    _ => Partyspiel.von(id)?.weg ?? ermittlungVon(id),
+  };
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';
@@ -292,8 +303,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.aufSendung,
       pageBuilder: (c, s) {
-        final q = s.uri.queryParameters;
-        return _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(key: ValueKey(q['fall'] ?? q['band']), los: q['los'] == '1', fall: q['fall'], band: q['band'], von: q['von'], zurueck: Routes.detektei)));
+        final q = s.uri.queryParameters, zurueck = _woher(s);
+        return _fade(c, s, _zurueckNach(zurueck, AufSendungSeite(key: ValueKey(q['fall'] ?? q['band'] ?? q['tag']), los: q['los'] == '1', heute: q['tag'] == 'heute', fall: q['fall'], band: q['band'], von: q['von'], zurueck: zurueck)));
       },
     ),
     GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
@@ -331,6 +342,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s)))),
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
+    GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
+    GoRoute(path: Routes.wettrunde, pageBuilder: (c, s) => _fade(c, s, const WettrundeSeite())),
     GoRoute(path: Routes.alibirunde, pageBuilder: (c, s) => _fade(c, s, const AlibirundeSeite())),
     GoRoute(
       path: Routes.zeitung,

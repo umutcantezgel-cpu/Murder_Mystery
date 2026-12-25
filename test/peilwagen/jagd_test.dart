@@ -219,7 +219,7 @@ void main() {
       expect(da(), isTrue, reason: was);
     }
 
-    b.ben.beginne(RundenKapitel.imRevier());
+    b.ben.beginne(RundenKapitel.spiel(RundenKapitel.fuchsjagd));
     await bis(() => mira.kapitel?.id == RundenKapitel.fuchsjagd, 'Mira erfährt, was gespielt wird');
     final post = <Map<String, Object?>>[];
     mira.beiFunk = (von, m) => post.add(m);

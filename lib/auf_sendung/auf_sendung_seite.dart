@@ -28,12 +28,15 @@ import 'stueck.dart';
 import 'uebung.dart';
 import 'uebung_seite.dart';
 
-/// Auf Sendung (Route `/auf-sendung`): zehn Live-Hörspiele, eines nach dem anderen.
+/// Auf Sendung (Route `/auf-sendung`): Live-Hörspiele, eines nach dem anderen.
 class AufSendungSeite extends StatefulWidget {
-  const AufSendungSeite({super.key, this.los = false, this.fall, this.band, this.von, required this.zurueck});
+  const AufSendungSeite({super.key, this.los = false, this.heute = false, this.fall, this.band, this.von, required this.zurueck});
 
   /// Gleich in die nächste Folge, die noch nicht gelaufen ist.
   final bool los;
+
+  /// Gleich in den Kurzkrimi des Tages, sobald die erste Folge gelaufen ist.
+  final bool heute;
 
   /// Ein Fall, den jemand geschrieben und geschickt hat ([Kurzplan.code]), und wer.
   final String? fall, von;
@@ -76,6 +79,7 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
       _zettel = z;
       _kurzbuch = k;
       if (widget.los) _offen = _naechste(p, context.read<MetaStore>().sendungen);
+      if (widget.heute && context.read<MetaStore>().sendungen.isNotEmpty) _kurz = k.folge(Kurzbuch.desTages(Nachtkalender.heute));
       if (widget.fall case final code?) _spieleFall(Kurzplan.ausText(code, k), von: widget.von);
       if (widget.band case final code?) _spieleBand(code);
     });

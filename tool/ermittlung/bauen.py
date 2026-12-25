@@ -132,6 +132,12 @@ class Drehbuch:
             return teil
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
+        if zeichen == '!' and teil.typ == 'haufen' and any(w == 'handgriff' and 'kasse' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn das Häufchen gezählt ist
+        if zeichen == '!' and teil.typ == 'ding' and any(w == 'handgriff' and 'faust' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
+        if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
         if zeichen == '!' and teil.typ == 'runde' and any(w == 'handgriff' and 'pantomime' in t for _, w, t in b.texte):
             return teil  # was geschieht, wenn richtig geraten ist
         if zeichen == '!' and not teil.worte_text('!') and (
@@ -477,6 +483,43 @@ def handgriff(d, b, felder, kapitel):
                 szene['anfang'] = zusammen(d, zeilen)
             else:
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ in ('ding', 'anfang', 'danach', 'reisst', 'kampf', 'entgleitet', 'kippt', 'haelt') and szene['handgriff'] == 'faust':
+            if t.typ == 'ding':
+                # `+ding kordel form=kordel farbe=E8DFC8 miene=froh` mit `# Kordel`, darunter, was er beim ersten Mal sagt, mit `! `,
+                # was er sagt, wenn er es noch einmal bekommt und es das falsche ist
+                szene.setdefault('dinge', []).append({'id': t.id} | dict(t.werte) | {'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}) | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('steht', 'anfang', 'daneben') and szene['handgriff'] == 'kette':
+            if t.typ == 'steht':
+                # `+steht frank` mit `# Frank`, darunter, wo er stehen will, mit `! `, was er sagt, wenn er falsch steht, und mit
+                # `? `, was man sieht, wenn er schon zugepackt hat. Von vorn nach hinten, so wie es am Ende richtig ist
+                szene.setdefault('leute', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'name': titel(t), 'wunsch': zusammen(d, zeilen)} | {w: zusammen(d, t.worte_text(z)) for z, w in (('!', 'falsch'), ('?', 'text')) if t.worte_text(z)})
+            elif t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            else:
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ in ('haufen', 'fremdes', 'gaenger', 'anfang', 'gang', 'klebt', 'daneben') and szene['handgriff'] == 'kasse':
+            if t.typ == 'haufen':
+                # `+haufen eintritt worin=korb soll=3/4/2/0/1/5/3/2 ist=… fremd=knopf schein=20` mit `# Eintritt`: Zahlen je Rinne von
+                # 2 € bis 1 Cent; darunter, was man beim Ausleeren liest, mit `! `, was gesagt wird, wenn es gezählt ist
+                w = {k: [int(x) for x in v.split('/')] if k in ('soll', 'ist') else v.split(',') if k == 'fremd' else wert(v) for k, v in t.werte.items()}
+                for k in ('soll', 'ist'):
+                    if k in w and (len(w[k]) != 8 or max(w[k]) > 8):
+                        raise Fehler(f'Zeile {t.nr}: {k} braucht acht Zahlen, keine über acht')
+                szene.setdefault('haufen', []).append({'id': t.id} | w | {'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}) | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            elif t.typ == 'fremdes':
+                next(h for h in szene['haufen'] if h['id'] == t.id)['fund'] = zusammen(d, zeilen)
+            elif t.typ == 'gaenger':
+                # `+gaenger hilde gang=schlappen klang=muenze wo=links sohle=pantoffel hat=ja` mit `# klick`, darunter, was unter dem Schuh zu sehen ist
+                szene.setdefault('gaenger', []).append({'wer': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'wort': titel(t)} if t.worte_text('#') else {}) | {'text': zusammen(d, zeilen)})
+            elif t.typ == 'daneben':
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
             continue
         if t.typ == 'karte' and szene['handgriff'] == 'pantomime':
             # `+karte salz was=salzstreuer passt=schuetteln` mit `# Salzstreuer`, darunter, wie er schaut, wenn man sie hochhält

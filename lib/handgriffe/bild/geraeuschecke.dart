@@ -115,7 +115,7 @@ abstract final class Geraeuschecke {
       ..hauch(o, 15 * k, const Color(0x59FFB347))
       ..koerper(eckPfad(o, 17 * k, 6.6 * k, 1 * k), const Color(0xFF3A2A1C), h: 0.8 * k)
       ..koerper(eckPfad(o, 15.4 * k, 5 * k, 0.6 * k), const Color(0xFFFFC463), h: 0, glanz: 0.35, tief: 0.12);
-    _wort(c, t, o, 13.6 * k, 2.5 * k, const Color(0xFF4A2A10), MSchriftFamilie.ui, FontWeight.w800);
+    wort(c, t, o, 13.6 * k, 2.5 * k, const Color(0xFF4A2A10), MSchriftFamilie.ui, FontWeight.w800);
   }
 
   /// Der Tisch, vor dem man steht. Er verdeckt, was unterhalb der Brust kommt.
@@ -153,10 +153,10 @@ abstract final class Geraeuschecke {
       ..scale(m);
     f.male(Stift(c, samen));
     c.restore();
-    _wort(c, name, const Offset(0, 5.5), 11.8, 2.2, const Color(0xFF3A2C1E), MSchriftFamilie.papierHand, FontWeight.w600);
+    wort(c, name, const Offset(0, 5.5), 11.8, 2.2, const Color(0xFF3A2C1E), MSchriftFamilie.papierHand, FontWeight.w600);
   }
 
-  static void _wort(Canvas c, String t, Offset o, double breite, double hoch, Color f, String schrift, FontWeight dick) {
+  static void wort(Canvas c, String t, Offset o, double breite, double hoch, Color f, String schrift, FontWeight dick) {
     TextPainter satz(double k) => TextPainter(
       text: TextSpan(text: t, style: TextStyle(fontFamily: schrift, fontSize: 10 * k, height: 1.02, fontWeight: dick, color: f)),
       textAlign: TextAlign.center,
