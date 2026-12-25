@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Zettel mit Magneten an eine Tafel hängen, dahin, wo ihre Spuren sind, und sie festhalten, wenn jemand dagegentanzt.
+  magnettafel,
+
   /// Ein Protokoll auf der Schreibmaschine tippen, mit beiden Händen im Wechsel.
   protokoll,
 

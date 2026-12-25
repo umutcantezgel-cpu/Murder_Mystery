@@ -754,6 +754,23 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const magnettafelSzene = <String, Object?>{
+  'handgriff': 'magnettafel',
+  'id': 'magnettafel',
+  'titel': 'Der Ablaufplan',
+  'auftrag': 'Häng die Magnete zurück.',
+  'tanz': 'Nicht an die Wand!',
+  'haengt': 'Alles hängt!',
+  'zettel': [
+    {'id': 'nachtisch', 'um': '21.00', 'text': 'Nachtisch', 'bild': 'eisbecher', 'spur': 'sahne', 'gut': 'Der zweite!', 'falsch': 'Da ist Sahne!'},
+    {'id': 'pause', 'um': '21.30', 'text': 'Pause zum Aufatmen', 'bild': 'teetasse'},
+    {'id': 'kerzen', 'um': '22.00', 'text': 'Herr Schneider zündet die Kerzen an', 'bild': 'kerze', 'spur': 'leuchter', 'falsch': 'Drei Arme!'},
+    {'id': 'kamin', 'um': '23.30', 'text': 'Kamin', 'bild': 'scheit', 'spur': 'russ'},
+    {'id': 'torte', 'um': '00.00', 'text': 'Torte', 'bild': 'torte', 'spur': 'hut', 'falsch': 'Da ist ein Hut!'},
+    {'id': 'aufraeumen', 'um': '00.30', 'text': 'Aufräumen', 'bild': 'muellsack'},
+  ],
+};
+
 const protokollSzene = <String, Object?>{
   'handgriff': 'protokoll',
   'id': 'protokoll',

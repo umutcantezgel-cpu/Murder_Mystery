@@ -927,6 +927,24 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `magnettafel`: Zettel zurück an ihre Tafel hängen
+
+An der Tafel stehen Zeiten, und an jede gehört ein Zettel mit einem Magneten. Ein paar sind heruntergefallen. Wo sie hingen, sieht man an dem,
+was dort zurückblieb: ein Klecks Sahne, rußige Finger, eine Zeichnung mit Kreide. Man zieht jeden vom Boden an seinen Platz, das letzte Stück
+zieht der Magnet. Ein falscher rutscht wieder ab, und jemand sagt, woran man seinen Platz erkennt. Hängen alle, tanzt jemand gegen die Wand,
+und neun Sekunden lang schiebt man hoch, was ins Rutschen kommt. Was trotzdem fällt, hängt man danach in Ruhe wieder auf. Regeln:
+`magnettafel_spiel.dart`, Bilder: `bild/magnettafel.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `tanzt` | wem die Tafel gehört und wer am Ende dagegentanzt |
+| `zettel` | in der Reihenfolge der Zeiten, fünf bis neun: `id`, `um`: was links davon an der Tafel steht, `text`, `bild`: ein Fundstück, `spur`: `sahne`, `leuchter`, `russ`, `akku` oder `hut`, `falsch`: was gesagt wird, wenn er am falschen Platz hängt, `gut`: wenn er richtig hängt. Ohne `spur` hängt er von Anfang an |
+| `anfang`, `tanz`, `haengt`, `ende` | was zuerst dasteht, was gerufen wird, wenn der Tanz losgeht, was gesagt wird, wenn am Ende alles hängt, und was zuletzt auf einer Karte steht |
+
+Eine neue Spur zeichnet man in `Tafelmaler._spur`, etwa zehn Einheiten breit und acht hoch. Mit Tasten nimmt man einen Zettel, geht zum Platz
+und lässt ihn los. Beim Tanzen hält jede Taste den Zettel, der am weitesten unten ist. Der erste Tipp zeigt Zettel und Platz, der zweite hängt
+ihn auf, und beim Tanzen hält er alles fest.
+
 ## `protokoll`: ein Protokoll auf der Schreibmaschine
 
 Vor einem steht eine Schreibmaschine mit einem Blatt, und die Sätze liegen auf Zetteln durcheinander. Man nimmt den, der als Nächstes dran

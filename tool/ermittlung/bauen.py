@@ -144,6 +144,8 @@ class Drehbuch:
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn die Zeile noch nicht dran ist oder man nach dem Falschen greift
+        if zeichen == '!' and teil.typ == 'zettel' and any(w == 'handgriff' and 'magnettafel' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn dieser Zettel am falschen Platz hängt
         if zeichen == '!' and teil.typ == 'satz' and any(w == 'handgriff' and 'protokoll' in t for _, w, t in b.texte):
             return teil  # was gesagt wird, wenn der Satz noch nicht dran ist
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'diktat' in t for _, w, t in b.texte):
@@ -534,6 +536,23 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             elif t.typ == 'daneben':
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('zettel', 'anfang', 'tanz', 'haengt') and szene['handgriff'] == 'magnettafel':
+            if t.typ == 'zettel':
+                # `+zettel torte um=00.00 bild=torte spur=hut`, in der Reihenfolge der Zeiten, darunter, was draufsteht, und in der nächsten
+                # Zeile, was gesagt wird, wenn er hängt. Mit `! `, was gesagt wird, wenn er falsch hängt. Nur die mit `spur` liegen unten
+                if not zeilen or not re.fullmatch(r'\d\d\.\d\d', t.werte.get('um', '')):
+                    raise Fehler(f'Zeile {t.nr}: `+zettel` braucht einen Text und `um=21.30`')
+                if t.werte.get('spur', 'hut') not in ('sahne', 'leuchter', 'russ', 'akku', 'hut'):
+                    raise Fehler(f'Zeile {t.nr}: die Spur „{t.werte["spur"]}“ gibt es nicht')
+                x = {'id': t.id} | t.werte | {'text': zusammen(d, zeilen[:1])}
+                if zeilen[1:]:
+                    x['gut'] = zusammen(d, zeilen[1:])
+                if t.worte_text('!'):
+                    x['falsch'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('zettel', []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

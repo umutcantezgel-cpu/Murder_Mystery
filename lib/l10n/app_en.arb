@@ -5019,5 +5019,12 @@
   "handgriff_protokoll_frueh": "It is not that sentence’s turn yet.",
   "handgriff_protokoll_zart": "That was too gentle. Wind up further.",
   "handgriff_protokoll_tipp_satz": "This slip is next.",
-  "handgriff_protokoll_tipp_selbst": "Watch, the sentence will finish itself."
+  "handgriff_protokoll_tipp_selbst": "Watch, the sentence will finish itself.",
+  "handgriff_magnettafel_auftrag": "Hang the notes where their traces are.",
+  "handgriff_magnettafel_hilfe": "Drag a note from the floor to its place.",
+  "handgriff_magnettafel_tanz": "Push up whatever slips!",
+  "handgriff_magnettafel_noch": "A few are back on the floor.",
+  "handgriff_magnettafel_falsch": "That one belongs somewhere else.",
+  "handgriff_magnettafel_tipp_paar": "This note belongs in this place.",
+  "handgriff_magnettafel_tipp_halt": "You hold everything at once."
 }

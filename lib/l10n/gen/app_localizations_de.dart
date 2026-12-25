@@ -16077,4 +16077,29 @@ class LDe extends L {
   @override
   String get handgriff_protokoll_tipp_selbst =>
       'Sieh zu, der Satz tippt sich zu Ende.';
+
+  @override
+  String get handgriff_magnettafel_auftrag =>
+      'Häng die Zettel dahin, wo ihre Spuren sind.';
+
+  @override
+  String get handgriff_magnettafel_hilfe =>
+      'Zieh einen Zettel vom Boden an seinen Platz.';
+
+  @override
+  String get handgriff_magnettafel_tanz => 'Schieb hoch, was rutscht!';
+
+  @override
+  String get handgriff_magnettafel_noch => 'Ein paar liegen wieder unten.';
+
+  @override
+  String get handgriff_magnettafel_falsch => 'Der gehört woandershin.';
+
+  @override
+  String get handgriff_magnettafel_tipp_paar =>
+      'Dieser Zettel gehört an diesen Platz.';
+
+  @override
+  String get handgriff_magnettafel_tipp_halt =>
+      'Du hältst alles auf einmal fest.';
 }

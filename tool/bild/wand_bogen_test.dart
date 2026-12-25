@@ -21,6 +21,7 @@ import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/blitz.dart';
 import 'package:mordakte/handgriffe/bild/comic.dart';
 import 'package:mordakte/handgriffe/bild/dienst.dart';
+import 'package:mordakte/handgriffe/bild/magnettafel.dart';
 import 'package:mordakte/handgriffe/bild/protokoll.dart';
 import 'package:mordakte/handgriffe/bild/diktat.dart';
 import 'package:mordakte/handgriffe/bild/dunkelgang.dart';
@@ -54,6 +55,8 @@ import 'package:mordakte/handgriffe/comic_spiel.dart';
 import 'package:mordakte/handgriffe/dienst.dart';
 import 'package:mordakte/handgriffe/dienst_spiel.dart';
 import 'package:mordakte/handgriffe/diktat.dart';
+import 'package:mordakte/handgriffe/magnettafel.dart';
+import 'package:mordakte/handgriffe/magnettafel_spiel.dart';
 import 'package:mordakte/handgriffe/protokoll.dart';
 import 'package:mordakte/handgriffe/protokoll_spiel.dart';
 import 'package:mordakte/handgriffe/diktat_spiel.dart';
@@ -760,6 +763,52 @@ void main() {
         await f.up();
         await _ruhe(t, 45);
         await _bild(t, '${id}_22');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'magnettafel') {
+        final zustand = t.state(find.byType(Magnettafel)) as dynamic, spiel = zustand.spiel as MagnettafelSpiel, plan = zustand.plan as Tafelplan, u = zustand.einheit as double;
+        Offset da(int i) => (zustand.ort(i) as Offset) * u;
+        Future<void> haenge(int i, int p, [String? bild]) async {
+          final g = await t.startGesture(da(i));
+          await t.pump(const Duration(milliseconds: 50));
+          await g.moveTo(Offset.lerp(da(i), plan.platz(p).center * u, 0.5)!);
+          await t.pump(const Duration(milliseconds: 50));
+          await g.moveTo((plan.platz(p).center + Offset(1, plan.zettel.height * 0.4)) * u);
+          await _ruhe(t, 5);
+          if (bild != null) await _bild(t, '${id}_$bild');
+          await g.up();
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        final lose = [...spiel.lose];
+        await haenge(lose[0], lose[1], '01');
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_02');
+        await _ruhe(t, 14);
+        for (final i in lose) {
+          await haenge(i, i);
+          await _ruhe(t, 6);
+          if (i == lose[0]) await _bild(t, '${id}_03');
+        }
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_04');
+        for (var k = 0; k < 30 && spiel.tanzt; k++) {
+          await _ruhe(t, 6);
+          if (k == 1) await _bild(t, '${id}_05');
+          if (k == 5) await _bild(t, '${id}_06');
+          if (k.isEven) spiel.halte();
+        }
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_07');
+        for (final i in [...spiel.lose]) {
+          await haenge(i, i);
+          await _ruhe(t, 5);
+        }
+        await _ruhe(t, 45);
+        await _bild(t, '${id}_08');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;

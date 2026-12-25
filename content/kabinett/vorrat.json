@@ -966,6 +966,18 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "magnettafel": {
+   "name": [
+    "Magnettafel",
+    "Magnetic board"
+   ],
+   "text": [
+    "Spuren lesen, Zettel aufhängen und festhalten, wenn jemand gegen die Wand tanzt.",
+    "Read the traces, hang the notes, and hold on when somebody dances into the wall."
+   ],
+   "was": "aushang",
+   "farbe": "5C6E9A"
+  },
   "protokoll": {
    "name": [
     "Schreibmaschine",
