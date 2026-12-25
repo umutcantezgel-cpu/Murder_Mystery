@@ -25318,6 +25318,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'das Gespenst'**
   String get bunt_tat_geist;
+
+  /// No description provided for @warte_laedt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht es los …'**
+  String get warte_laedt;
+
+  /// No description provided for @warte_fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt gerade etwas. Vielleicht ist das Netz kurz weg.'**
+  String get warte_fehler;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

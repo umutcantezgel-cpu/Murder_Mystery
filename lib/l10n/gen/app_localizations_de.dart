@@ -15762,4 +15762,11 @@ class LDe extends L {
 
   @override
   String get bunt_tat_geist => 'das Gespenst';
+
+  @override
+  String get warte_laedt => 'Gleich geht es los …';
+
+  @override
+  String get warte_fehler =>
+      'Hier fehlt gerade etwas. Vielleicht ist das Netz kurz weg.';
 }

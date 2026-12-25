@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/kapitelstimme.dart';
@@ -44,7 +45,7 @@ class PeilwagenSeite extends StatefulWidget {
   State<PeilwagenSeite> createState() => _PeilwagenSeiteState();
 }
 
-class _PeilwagenSeiteState extends State<PeilwagenSeite> {
+class _PeilwagenSeiteState extends State<PeilwagenSeite> with Inhaltholer<PeilwagenSeite> {
   Peilbuch? _buch;
   Kapitelstimme _stimme = Kapitelstimme.stumm('peilwagen');
   Nacht? _nacht;
@@ -53,7 +54,7 @@ class _PeilwagenSeiteState extends State<PeilwagenSeite> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   @override
@@ -109,7 +110,7 @@ class _PeilwagenSeiteState extends State<PeilwagenSeite> {
 
   Widget _inhalt(BuildContext context) {
     final b = _buch, l = L.of(context);
-    if (b == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (b == null) return wartebild(() => context.go(widget.zurueck));
     if (_nacht case final n?) {
       return NachtSeite(
         key: ValueKey('nacht ${n.nr}'),

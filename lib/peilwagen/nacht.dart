@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../app/einmal.dart';
 import '../ohrenzeuge/band.dart' show Satz;
 import 'stadt.dart';
 
@@ -172,12 +173,13 @@ class Peilbuch {
   static const zahl = 16;
   static String datei(int nr) => '$nr'.padLeft(2, '0');
 
-  static Future<Peilbuch>? _da;
-  static Future<Peilbuch> laden([AssetBundle? b]) => _da ??= () async {
+  static final _da = Einmal<Peilbuch>();
+  static Future<Peilbuch> laden([AssetBundle? b]) => _da.hole(() async {
     final buendel = b ?? rootBundle;
     Future<String> hole(String n) => buendel.loadString('content/peilwagen/$n.txt');
-    return lies(await hole('stadt'), await hole('besetzung'), [for (var i = 1; i <= zahl; i++) await hole(datei(i))], await hole('kurz'), await hole('immer'));
-  }();
+    final [stadt, besetzung, kurz, immer, ...naechte] = await Future.wait([for (final n in const ['stadt', 'besetzung', 'kurz', 'immer']) hole(n), for (var i = 1; i <= zahl; i++) hole(datei(i))]);
+    return lies(stadt, besetzung, naechte, kurz, immer);
+  });
 
   static Peilbuch lies(String stadt, String besetzung, List<String> naechte, String kurz, String immer) {
     final stimmen = <String, Stimme>{};

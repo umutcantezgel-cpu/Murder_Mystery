@@ -15714,4 +15714,11 @@ class LEn extends L {
 
   @override
   String get bunt_tat_geist => 'the ghost';
+
+  @override
+  String get warte_laedt => 'Just a moment …';
+
+  @override
+  String get warte_fehler =>
+      'Something’s missing here. The connection may have dropped for a moment.';
 }

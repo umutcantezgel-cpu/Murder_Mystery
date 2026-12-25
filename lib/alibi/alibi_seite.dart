@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../geraet/wach_bleiben.dart';
 import '../kabinett/siegerehrung.dart';
 import '../klang/klang.dart';
@@ -44,7 +45,7 @@ class _Stuhl {
   final TextEditingController name;
 }
 
-class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
+class AlibiSeiteState extends State<AlibiSeite> with Inhaltholer<AlibiSeite>, WachBleiben {
   Alibivorrat? _vorrat;
   final List<_Stuhl> _stuehle = [];
   int _runden = 3;
@@ -69,9 +70,10 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
     if (widget.vorrat case final v?) {
       _setzeAn(v);
     } else {
-      unawaited(Alibivorrat.laden(sprache.value).then((v) {
+      hole(() async {
+        final v = await Alibivorrat.laden(sprache.value);
         if (mounted) setState(() => _setzeAn(v));
-      }));
+      });
     }
     unawaited(_liesBuch());
   }
@@ -191,7 +193,7 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
 
   Widget _inhalt(BuildContext context) {
     final s = spiel;
-    if (_vorrat == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (_vorrat == null) return wartebild(() => unawaited(_zurueck()));
     if (_imBuch) return SkizzenbuchSeite(blaetter: _buch, vorrat: _vorrat!, onZu: () => setState(() => _imBuch = false));
     if (s == null) return _aufstellung(context);
     return switch (s.phase) {

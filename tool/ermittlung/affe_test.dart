@@ -94,21 +94,27 @@ class _Affe {
     }
   }
 
+  /// Die letzten Drücke; was sich nur wiederholt, zählt einmal.
+  String _zuletzt() {
+    final kurz = <String>[];
+    for (final s in spur) {
+      final x = s.startsWith('frei') ? 'frei' : s;
+      if (kurz.isEmpty || kurz.last != x) kurz.add(x);
+    }
+    return kurz.skip(max(0, kurz.length - 16)).join(' | ');
+  }
+
   Future<void> fund(String was) async {
     if (!funde.add(was)) return;
     stdout.writeln('FUND $weg an $ort: $was');
-    stdout.writeln('  zuletzt: ${spur.skip(max(0, spur.length - 12)).join(' | ')}');
-    final bild = t.binding.rootElement!.renderObject;
-    RenderRepaintBoundary? rand;
-    void suche(RenderObject o) {
-      if (rand == null) o is RenderRepaintBoundary ? rand = o : o.visitChildren(suche);
-    }
-
-    if (bild != null) suche(bild);
-    if (rand == null || rand!.debugNeedsPaint) return;
+    stdout.writeln('  zuletzt: ${_zuletzt()}');
+    stdout.writeln('  Wahl: $primaryFocus');
+    // Das ganze Bild, nicht nur die unterste Seite.
+    final ansicht = t.binding.renderViews.first, ebene = ansicht.debugLayer;
+    if (ebene is! OffsetLayer) return;
     final name = '${weg.replaceAll(RegExp('[^a-z0-9]+'), '_')}_${_bilder++}';
     await t.runAsync(() async {
-      final i = await rand!.toImage(pixelRatio: 1);
+      final i = await ebene.toImage(Offset.zero & ansicht.size);
       final d = await i.toByteData(format: ui.ImageByteFormat.png);
       await (File('build/bild/affe/$name.png')..parent.createSync(recursive: true)).writeAsBytes(d!.buffer.asUint8List());
     });
@@ -234,7 +240,7 @@ void affe({int teil = 0, int von = 1, int? saat, bool attrappe = true}) {
       try {
         await affe.lauf(schritte);
       } catch (e, s) {
-        stdout.writeln('ABBRUCH $weg an ${affe.ort}: $e\n${'$s'.split('\n').take(6).join('\n')}\n  zuletzt: ${affe.spur.skip(max(0, affe.spur.length - 12)).join(' | ')}');
+        stdout.writeln('ABBRUCH $weg an ${affe.ort}: $e\n${'$s'.split('\n').take(6).join('\n')}\n  zuletzt: ${affe._zuletzt()}');
       }
       stdout.writeln('$weg: ${affe.gedrueckt.length} verschiedene Knöpfe, ${affe.funde.length} Funde');
       // Eine Runde lebt über Seiten hinweg, aber nicht über Läufe.

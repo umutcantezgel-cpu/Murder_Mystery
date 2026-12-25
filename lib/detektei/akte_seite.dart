@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../abend/nachspiel_blatt.dart';
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../klang/einladung.dart';
 import '../klang/kostprobe.dart';
 import '../l10n/lookup.dart';
@@ -75,7 +76,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                   );
                 }
                 final liste = snap.data;
-                if (liste == null) return const SizedBox.shrink();
+                if (liste == null) return Wartebild(onZurueck: () => context.go(Routes.start));
                 final index = liste.indexWhere((a) => a.id == widget.akteId);
                 if (index < 0) {
                   return MRahmen(

@@ -18,6 +18,8 @@ TEILE = int(os.environ.get("TEILE", "4"))
 PORT = int(os.environ.get("PORT", "4478"))
 MAL = int(os.environ.get("MAL", "0"))
 SAAT = int(os.environ.get("SAAT", "1"))
+# NETZ=1: statt zu drücken jede Seite ohne Netz öffnen (ohne_netz_test.dart).
+NETZ = os.environ.get("NETZ") == "1"
 
 
 def main() -> int:
@@ -26,7 +28,8 @@ def main() -> int:
     ordner.mkdir(parents=True)
     for teil in range(MAL or TEILE):
         was = f"saat: {SAAT + teil}" if MAL else f"teil: {teil}, von: {TEILE}"
-        (ordner / f"teil_{teil}_test.dart").write_text(f"import '../../tool/ermittlung/affe_test.dart';\n\nvoid main() => affe({was}, attrappe: false);\n")
+        ruf = ("ohne_netz_test", f"ohneNetz(teil: {teil}, von: {TEILE})") if NETZ else ("affe_test", f"affe({was}, attrappe: false)")
+        (ordner / f"teil_{teil}_test.dart").write_text(f"import '../../tool/ermittlung/{ruf[0]}.dart';\n\nvoid main() => {ruf[1]};\n")
     vermittler = subprocess.Popen(["dart", "run", "tool/e2e/attrappe.dart", str(PORT)], cwd=WURZEL, stdout=subprocess.PIPE, text=True)
     funde = 0
     try:

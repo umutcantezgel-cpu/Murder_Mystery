@@ -4930,5 +4930,7 @@
   "bunt_tat_dieb": "the burglar",
   "bunt_tat_katze": "the cat",
   "bunt_tat_oma": "the grandmother",
-  "bunt_tat_geist": "the ghost"
+  "bunt_tat_geist": "the ghost",
+  "warte_laedt": "Just a moment …",
+  "warte_fehler": "Something’s missing here. The connection may have dropped for a moment."
 }

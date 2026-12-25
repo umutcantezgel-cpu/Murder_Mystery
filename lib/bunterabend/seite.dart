@@ -11,6 +11,7 @@ import '../alibi/gemeinsam/seite.dart' show AlibirundeTisch;
 import '../alibi/teile.dart' show Tischseite;
 import '../alibi/zeichen.dart' show stiftfarben;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/runde.dart';
@@ -89,7 +90,7 @@ class _Nummernfolge extends ChangeNotifier implements Tischfolge {
   void melde() => notifyListeners();
 }
 
-class BunterabendTischState extends State<BunterabendTisch> with AmTisch<BunterabendTisch, Buntertisch> {
+class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<BunterabendTisch>, AmTisch<BunterabendTisch, Buntertisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -129,10 +130,12 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
       _v = v;
       setzDich();
     } else {
-      unawaited(Bunterabendvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _v = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Bunterabendvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _v = v);
+        setzDich();
+      });
     }
   }
 
@@ -188,7 +191,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
 
   @override
   Widget build(BuildContext context) {
-    if (_v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     final t = tisch, aufstellen = t.leute.isEmpty || _stelltAuf;
     // Der Vorhang fällt nur vor etwas, das man spielt, und vor dem Schlussapplaus.
     final Object? akt = aufstellen || t.ruht || t.andereFassung
