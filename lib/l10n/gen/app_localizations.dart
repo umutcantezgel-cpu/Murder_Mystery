@@ -26441,6 +26441,420 @@ abstract class L {
   /// **'das Gespenst'**
   String get bunt_tat_geist;
 
+  /// Auftrag an der Schreibmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus und tipp ihn.'**
+  String get handgriff_protokoll_auftrag;
+
+  /// Erste Zeile an der Schreibmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus. Dann tippst du links und rechts im Wechsel.'**
+  String get handgriff_protokoll_hilfe;
+
+  /// Während man auf der Schreibmaschine tippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp links und rechts im Wechsel.'**
+  String get handgriff_protokoll_tippe;
+
+  /// Die Zeile ist zu Ende, der Wagen der Schreibmaschine muss zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Wagen nach rechts.'**
+  String get handgriff_protokoll_wagen;
+
+  /// Zwei Typenhebel der Schreibmaschine sind verhakt
+  ///
+  /// In de, this message translates to:
+  /// **'Streich die Hebel nach unten.'**
+  String get handgriff_protokoll_klemmt;
+
+  /// Das Farbband der Schreibmaschine ist leer
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Spule.'**
+  String get handgriff_protokoll_band;
+
+  /// Der letzte Punkt auf der Schreibmaschine braucht Kraft
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt, hol aus und lass los.'**
+  String get handgriff_protokoll_punkt;
+
+  /// Falscher Satz an der Schreibmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Der Satz ist noch nicht dran.'**
+  String get handgriff_protokoll_frueh;
+
+  /// Der letzte Punkt war zu leicht angeschlagen
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu zart. Hol weiter aus.'**
+  String get handgriff_protokoll_zart;
+
+  /// Tipp an der Schreibmaschine: ein Zettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zettel ist als Nächstes dran.'**
+  String get handgriff_protokoll_tipp_satz;
+
+  /// Tipp an der Schreibmaschine: der Rest des Satzes tippt sich von selbst
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh zu, der Satz tippt sich zu Ende.'**
+  String get handgriff_protokoll_tipp_selbst;
+
+  /// Auftrag an der Magnettafel
+  ///
+  /// In de, this message translates to:
+  /// **'Häng die Zettel dahin, wo ihre Spuren sind.'**
+  String get handgriff_magnettafel_auftrag;
+
+  /// Erste Zeile an der Magnettafel
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh einen Zettel vom Boden an seinen Platz.'**
+  String get handgriff_magnettafel_hilfe;
+
+  /// Jemand tanzt gegen die Magnettafel, und Zettel rutschen ab
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb hoch, was rutscht!'**
+  String get handgriff_magnettafel_tanz;
+
+  /// Nach dem Tanz müssen gefallene Zettel wieder an die Magnettafel
+  ///
+  /// In de, this message translates to:
+  /// **'Ein paar liegen wieder unten.'**
+  String get handgriff_magnettafel_noch;
+
+  /// Ein Zettel hängt an der Magnettafel falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Der gehört woandershin.'**
+  String get handgriff_magnettafel_falsch;
+
+  /// Tipp an der Magnettafel: Zettel und Platz leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zettel gehört an diesen Platz.'**
+  String get handgriff_magnettafel_tipp_paar;
+
+  /// Tipp an der Magnettafel, während jemand dagegentanzt
+  ///
+  /// In de, this message translates to:
+  /// **'Du hältst alles auf einmal fest.'**
+  String get handgriff_magnettafel_tipp_halt;
+
+  /// Auftrag bei den Drahtknäueln
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh den Draht im Licht, bis sein Schatten ein Bild wird.'**
+  String get handgriff_drahtschatten_auftrag;
+
+  /// Erste Zeile bei den Drahtknäueln
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Knäuel vom Tisch, dann dreh es im Licht.'**
+  String get handgriff_drahtschatten_hilfe;
+
+  /// Alle Drahtbilder sind erkannt, jetzt wird geordnet
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Zeilen in die richtige Reihenfolge, dann stemple.'**
+  String get handgriff_drahtschatten_ordnen;
+
+  /// Beim Stempeln stimmt die Reihenfolge noch nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile steht zu weit oben.'**
+  String get handgriff_drahtschatten_frueh;
+
+  /// Tipp bei den Drahtknäueln
+  ///
+  /// In de, this message translates to:
+  /// **'Der Draht dreht sich ein Stück von selbst.'**
+  String get handgriff_drahtschatten_tipp_dreh;
+
+  /// Tipp beim Ordnen der Drahtbilder
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Zeile rückt an ihren Platz.'**
+  String get handgriff_drahtschatten_tipp_zeile;
+
+  /// Auftrag beim Kürzen einer Meldung am Telefon
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus.'**
+  String get handgriff_kuerzen_auftrag;
+
+  /// Ein Satz liegt auf dem Tisch und ist zu lang
+  ///
+  /// In de, this message translates to:
+  /// **'Streich alles durch, was keiner braucht.'**
+  String get handgriff_kuerzen_streich;
+
+  /// Beim Telefonieren ist die Verbindung abgebrochen, die Gabel ist das, worauf der Hörer liegt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Leitung ist weg. Klopf auf die Gabel.'**
+  String get handgriff_kuerzen_klopf;
+
+  /// Erste Zeile beim Kürzen einer Meldung
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Zettel kommt zuerst?'**
+  String get handgriff_kuerzen_hilfe;
+
+  /// Der erste Satz wurde ausgesucht
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist zu lang. Streich, was keiner braucht.'**
+  String get handgriff_kuerzen_zulang;
+
+  /// Falscher Zettel ausgesucht
+  ///
+  /// In de, this message translates to:
+  /// **'Der kommt noch nicht dran.'**
+  String get handgriff_kuerzen_frueh;
+
+  /// Ein wichtiges Wort wurde gestrichen
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne das Wort versteht es keiner.'**
+  String get handgriff_kuerzen_fehlt;
+
+  /// Tipp beim Kürzen einer Meldung
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zettel ist als Nächstes dran.'**
+  String get handgriff_kuerzen_tipp_zettel;
+
+  /// Tipp beim Kürzen einer Meldung
+  ///
+  /// In de, this message translates to:
+  /// **'Ein paar Wörter sind schon weg.'**
+  String get handgriff_kuerzen_tipp_streich;
+
+  /// Man stellt aus drei Papierstreifen eine Frage zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an den Streifen, bis die Frage stimmt.'**
+  String get handgriff_fragestreifen_auftrag;
+
+  /// Erste Hilfe bei den Fragestreifen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.'**
+  String get handgriff_fragestreifen_hilfe;
+
+  /// Tipp bei den Fragestreifen, der Streifen leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Streifen steht noch das falsche Stück.'**
+  String get handgriff_fragestreifen_tipp;
+
+  /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wessen Hand war das?'**
+  String get handgriff_zeitraffer_wer;
+
+  /// Beim Zeitraffer läuft der Film weiter, wenn man an der Uhr dreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Uhr.'**
+  String get handgriff_zeitraffer_dreh;
+
+  /// Erste Zeile beim Zeitraffer
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Uhr und sieh zu, was am Tisch geschieht.'**
+  String get handgriff_zeitraffer_hilfe;
+
+  /// Falsche Hand gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Hand war noch nicht dran.'**
+  String get handgriff_zeitraffer_frueh;
+
+  /// Tipp beim Zeitraffer
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Hand war es.'**
+  String get handgriff_zeitraffer_tipp;
+
+  /// Auftrag an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Leg links und rechts denselben Buchstaben unter das Glas.'**
+  String get handgriff_doppellupe_auftrag;
+
+  /// Unter der Doppellupe liegt links und rechts derselbe Buchstabe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieselbe Schrift? Schieb die Naht darüber.'**
+  String get handgriff_doppellupe_frage;
+
+  /// Letzte Aufgabe an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp die Zeile an, die alles verrät.'**
+  String get handgriff_doppellupe_lies;
+
+  /// Erste Zeile an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Blätter unter dem Glas, oder tipp unten einen Buchstaben an. Dann liegt er in der Mitte.'**
+  String get handgriff_doppellupe_hilfe;
+
+  /// Zwei ganz gewöhnliche Buchstaben richtig verglichen
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt. Nur verrät dieser Buchstabe nichts.'**
+  String get handgriff_doppellupe_gewoehnlich;
+
+  /// Falsche Antwort an der Doppellupe
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Naht noch einmal darüber.'**
+  String get handgriff_doppellupe_falsch;
+
+  /// Falsche Zeile angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile verrät nichts.'**
+  String get handgriff_doppellupe_daneben;
+
+  /// Taste an der Doppellupe, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'gleich'**
+  String get handgriff_doppellupe_gleich;
+
+  /// Taste an der Doppellupe, kurz
+  ///
+  /// In de, this message translates to:
+  /// **'verschieden'**
+  String get handgriff_doppellupe_anders;
+
+  /// Auftrag, wenn man mit geschlossenen Augen sieht, wie es vorher war
+  ///
+  /// In de, this message translates to:
+  /// **'Halte gedrückt, dann sind die Augen zu. Was ist anders?'**
+  String get handgriff_augen_auftrag;
+
+  /// Erste Zeile bei: Augen zu, wie war es vorher
+  ///
+  /// In de, this message translates to:
+  /// **'Mit geschlossenen Augen siehst du, wie es vorher war. Kurz tippen heißt: Hier ist etwas anders.'**
+  String get handgriff_augen_hilfe;
+
+  /// Gefunden: Dieses Ding fehlt jetzt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier lag vorhin noch etwas.'**
+  String get handgriff_augen_weg;
+
+  /// Gefunden: Dieses Ding ist neu dazugekommen
+  ///
+  /// In de, this message translates to:
+  /// **'Das lag vorhin noch nicht hier.'**
+  String get handgriff_augen_neu;
+
+  /// Angetippt, aber hier hat sich nichts geändert
+  ///
+  /// In de, this message translates to:
+  /// **'Das war vorhin auch schon da.'**
+  String get handgriff_augen_da;
+
+  /// Eine leere Stelle angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier war auch vorhin nichts.'**
+  String get handgriff_augen_leer;
+
+  /// Auftrag beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'Kleb die Bänder zusammen. Was war zuerst?'**
+  String get handgriff_klebelade_auftrag;
+
+  /// Das Tonband liegt in der Klebelade
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den gelben Strich in den Schlitz. Dann schneiden.'**
+  String get handgriff_klebelade_zieh;
+
+  /// Das Tonband liegt mit der falschen Seite nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh das Band um.'**
+  String get handgriff_klebelade_dreh;
+
+  /// Die beiden Enden des Tonbands liegen aneinander, darüber klebt ein Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Reib den Klebestreifen fest.'**
+  String get handgriff_klebelade_reib;
+
+  /// Das geklebte Stück Tonband läuft auf die Spule
+  ///
+  /// In de, this message translates to:
+  /// **'Es läuft. Hör kurz hinein.'**
+  String get handgriff_klebelade_hoer;
+
+  /// Erste Zeile beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'An jeder Karte hängt ein Stück Tonband.'**
+  String get handgriff_klebelade_hilfe;
+
+  /// Das erste Tonband liegt in der Klebelade
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh am Band, bis der gelbe Strich im Schlitz liegt. Dann nimm die Klinge.'**
+  String get handgriff_klebelade_strich;
+
+  /// Das Tonband liegt mit der falschen Seite nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Die glänzende Seite liegt oben. Tipp das Band an, dann dreht es sich um.'**
+  String get handgriff_klebelade_verkehrt;
+
+  /// Ein altes Tonband darf man nur langsam ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Dieses Band ist alt.'**
+  String get handgriff_klebelade_zart;
+
+  /// Zu früh geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Halt. Der gelbe Strich liegt noch nicht im Schlitz.'**
+  String get handgriff_klebelade_daneben;
+
+  /// Das Tonband ist geschnitten und muss geklebt werden
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt reib über den Klebestreifen, bis er glatt ist.'**
+  String get handgriff_klebelade_reiben;
+
+  /// Falsche Karte genommen
+  ///
+  /// In de, this message translates to:
+  /// **'Davor kommt noch etwas anderes.'**
+  String get handgriff_klebelade_frueh;
+
+  /// Tipp beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte ist als Nächste dran.'**
+  String get handgriff_klebelade_tipp;
+
   /// No description provided for @unruh_titel.
   ///
   /// In de, this message translates to:

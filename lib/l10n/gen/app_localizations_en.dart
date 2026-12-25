@@ -16387,6 +16387,246 @@ class LEn extends L {
   String get bunt_tat_geist => 'the ghost';
 
   @override
+  String get handgriff_protokoll_auftrag =>
+      'Pick the next sentence and type it.';
+
+  @override
+  String get handgriff_protokoll_hilfe =>
+      'Pick the next sentence. Then type left and right in turn.';
+
+  @override
+  String get handgriff_protokoll_tippe => 'Tap left and right in turn.';
+
+  @override
+  String get handgriff_protokoll_wagen => 'Push the carriage to the right.';
+
+  @override
+  String get handgriff_protokoll_klemmt => 'Stroke the type bars downwards.';
+
+  @override
+  String get handgriff_protokoll_band => 'Turn the spool.';
+
+  @override
+  String get handgriff_protokoll_punkt => 'Hold down, wind up and let go.';
+
+  @override
+  String get handgriff_protokoll_frueh => 'It is not that sentence’s turn yet.';
+
+  @override
+  String get handgriff_protokoll_zart =>
+      'That was too gentle. Wind up further.';
+
+  @override
+  String get handgriff_protokoll_tipp_satz => 'This slip is next.';
+
+  @override
+  String get handgriff_protokoll_tipp_selbst =>
+      'Watch, the sentence will finish itself.';
+
+  @override
+  String get handgriff_magnettafel_auftrag =>
+      'Hang the notes where their traces are.';
+
+  @override
+  String get handgriff_magnettafel_hilfe =>
+      'Drag a note from the floor to its place.';
+
+  @override
+  String get handgriff_magnettafel_tanz => 'Push up whatever slips!';
+
+  @override
+  String get handgriff_magnettafel_noch => 'A few are back on the floor.';
+
+  @override
+  String get handgriff_magnettafel_falsch => 'That one belongs somewhere else.';
+
+  @override
+  String get handgriff_magnettafel_tipp_paar =>
+      'This note belongs in this place.';
+
+  @override
+  String get handgriff_magnettafel_tipp_halt => 'You hold everything at once.';
+
+  @override
+  String get handgriff_drahtschatten_auftrag =>
+      'Turn the wire in the light until its shadow makes a picture.';
+
+  @override
+  String get handgriff_drahtschatten_hilfe =>
+      'Take a tangle from the table, then turn it in the light.';
+
+  @override
+  String get handgriff_drahtschatten_ordnen =>
+      'Drag the lines into the right order, then stamp the sheet.';
+
+  @override
+  String get handgriff_drahtschatten_frueh => 'This line is too far up.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_dreh =>
+      'The wire turns a little by itself.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_zeile =>
+      'One line moves to where it belongs.';
+
+  @override
+  String get handgriff_kuerzen_auftrag => 'Pick the next sentence.';
+
+  @override
+  String get handgriff_kuerzen_streich => 'Cross out everything nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_klopf => 'The line is dead. Tap the cradle.';
+
+  @override
+  String get handgriff_kuerzen_hilfe => 'Which note comes first?';
+
+  @override
+  String get handgriff_kuerzen_zulang =>
+      'That is too long. Cross out what nobody needs.';
+
+  @override
+  String get handgriff_kuerzen_frueh => 'It isn’t time for that one yet.';
+
+  @override
+  String get handgriff_kuerzen_fehlt =>
+      'Nobody understands it without that word.';
+
+  @override
+  String get handgriff_kuerzen_tipp_zettel => 'This note comes next.';
+
+  @override
+  String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
+
+  @override
+  String get handgriff_fragestreifen_auftrag =>
+      'Pull the strips until the question is right.';
+
+  @override
+  String get handgriff_fragestreifen_hilfe =>
+      'Pull the strips and press the question mark. You get an answer to exactly what it says.';
+
+  @override
+  String get handgriff_fragestreifen_tipp =>
+      'This strip still shows the wrong piece.';
+
+  @override
+  String get handgriff_zeitraffer_wer => 'Whose hand was that?';
+
+  @override
+  String get handgriff_zeitraffer_dreh => 'Turn the clock.';
+
+  @override
+  String get handgriff_zeitraffer_hilfe =>
+      'Turn the clock and watch what happens at the desk.';
+
+  @override
+  String get handgriff_zeitraffer_frueh => 'It wasn’t that hand’s turn yet.';
+
+  @override
+  String get handgriff_zeitraffer_tipp => 'This was the hand.';
+
+  @override
+  String get handgriff_doppellupe_auftrag =>
+      'Put the same letter under the glass on both sides.';
+
+  @override
+  String get handgriff_doppellupe_frage =>
+      'The same type? Slide the seam across it.';
+
+  @override
+  String get handgriff_doppellupe_lies =>
+      'Tap the line that gives it all away.';
+
+  @override
+  String get handgriff_doppellupe_hilfe =>
+      'Drag the sheets under the glass, or tap a letter on the small sheets. That puts it in the middle.';
+
+  @override
+  String get handgriff_doppellupe_gewoehnlich =>
+      'Correct. But this letter doesn’t give anything away.';
+
+  @override
+  String get handgriff_doppellupe_falsch =>
+      'Slide the seam across it once more.';
+
+  @override
+  String get handgriff_doppellupe_daneben => 'This line gives nothing away.';
+
+  @override
+  String get handgriff_doppellupe_gleich => 'same';
+
+  @override
+  String get handgriff_doppellupe_anders => 'different';
+
+  @override
+  String get handgriff_augen_auftrag =>
+      'Press and hold to close your eyes. What’s different now?';
+
+  @override
+  String get handgriff_augen_hilfe =>
+      'With your eyes closed you see how it was before. A short tap means: something is different here.';
+
+  @override
+  String get handgriff_augen_weg => 'Something was lying here a moment ago.';
+
+  @override
+  String get handgriff_augen_neu => 'That wasn’t here a moment ago.';
+
+  @override
+  String get handgriff_augen_da => 'That was here before, too.';
+
+  @override
+  String get handgriff_augen_leer => 'There was nothing here before either.';
+
+  @override
+  String get handgriff_klebelade_auftrag =>
+      'Splice the tapes together. Which came first?';
+
+  @override
+  String get handgriff_klebelade_zieh =>
+      'Pull the yellow line into the slot. Then cut.';
+
+  @override
+  String get handgriff_klebelade_dreh => 'Turn the tape over.';
+
+  @override
+  String get handgriff_klebelade_reib => 'Rub the splicing tape down.';
+
+  @override
+  String get handgriff_klebelade_hoer => 'It’s running. Listen for a moment.';
+
+  @override
+  String get handgriff_klebelade_hilfe =>
+      'A piece of tape hangs from every card.';
+
+  @override
+  String get handgriff_klebelade_strich =>
+      'Pull the tape until the yellow line sits in the slot. Then take the blade.';
+
+  @override
+  String get handgriff_klebelade_verkehrt =>
+      'The shiny side is facing up. Tap the tape to turn it over.';
+
+  @override
+  String get handgriff_klebelade_zart => 'Slowly. This tape is old.';
+
+  @override
+  String get handgriff_klebelade_daneben =>
+      'Stop. The yellow line isn’t in the slot yet.';
+
+  @override
+  String get handgriff_klebelade_reiben =>
+      'Now rub the splicing tape until it is smooth.';
+
+  @override
+  String get handgriff_klebelade_frueh => 'Something else comes before that.';
+
+  @override
+  String get handgriff_klebelade_tipp => 'This card comes next.';
+
+  @override
   String get unruh_titel => 'The House of Unruh';
 
   @override

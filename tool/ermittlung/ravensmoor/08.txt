@@ -235,32 +235,72 @@ Um zehn stand Pell mit dem Tee neben diesem Tisch. Der ganze Brief lag vor ihm, 
 = At ten Pell stood beside this desk with the tea. The whole letter lay in front of him, still wet.
 Vielleicht hat Lord Edmund die Hand darüber gehalten. Es sollte ja eine Überraschung sein.
 = Perhaps Lord Edmund covered it with his hand. After all, it was meant to be a surprise.
-@raetsel r_mittwoch art=reihe
+@raetsel r_mittwoch art=handgriff
 # Zwei Briefe
 = Two letters
 Lord Edmund hat denselben Brief zweimal geschrieben. Was geschah wann?
 = Lord Edmund wrote the same letter twice. What happened when?
-+teile
-Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.
-= Lord Edmund writes the letter and puts it with the others in the bureau.
-Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.
-= At five somebody cuts out the middle and puts it on top.
-Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.
-= Before dinner Lord Edmund looks for the letter and can't find it.
-Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.
-= At half past nine Pell tidies the bureau and reads five words.
-Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.
-= At ten Pell brings the tea. Lord Edmund is writing it all again.
-Es donnert.
-= It thunders.
-Zwei Minuten später steht Mr Crane vor dem zweiten Brief.
-= Two minutes later Mr Crane is standing in front of the second letter.
 ? Erst schreiben, dann schneiden, dann suchen. Danach kommt Pell, und zwar zweimal.
 = First the writing, then the cutting, then the searching. After that comes Pell, and he comes twice.
 ? Schreiben, fünf Uhr, Dinner, halb zehn, zehn, Donner, zwei Minuten später.
 = Writing, five o'clock, dinner, half past nine, ten, thunder, two minutes later.
 ! Der erste Brief wurde zerschnitten. Der zweite war ganz. Und der zweite ist fort.
 = The first letter was cut up. The second was whole. And the second is gone.
+$ handgriff: "zeitraffer"
+$ von: "16.00"
++anfang
+Mittwoch, vier Uhr. Vor Lord Edmund liegt ein leeres Blatt.
+= Wednesday, four o'clock. An empty sheet lies in front of Lord Edmund.
++streifen
+Pell ist nicht mein Sohn.
+= Pell is not my son.
++schritt feder um=16.45
+Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.
+= Lord Edmund writes the letter and puts it with the others in the bureau.
+Das Blatt ist fort, und im Sekretär liegt ein Brief mehr.
+= The sheet is gone, and there is one more letter in the bureau.
++schritt schere um=17.00
+Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.
+= At five somebody cuts out the middle and puts it on top.
+Fünf Uhr. Vom Brief ist nur noch ein schmaler Streifen da.
+= Five o'clock. All that is left of the letter is a narrow strip.
+! Zu schneiden gibt es erst etwas, wenn etwas geschrieben ist.
+= There is nothing to cut until something has been written.
++schritt suche um=19.00
+Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.
+= Before dinner Lord Edmund looks for the letter and can't find it.
+Sieben Uhr. Alle Schubladen stehen offen, und nichts liegt mehr gerade.
+= Seven o'clock. Every drawer is open, and nothing lies straight any more.
+! Gesucht wird erst, wenn etwas fehlt.
+= Nobody searches until something is missing.
++schritt ordnung um=21.30
+Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.
+= At half past nine Pell tidies the bureau and reads five words.
+Halb zehn. Es ist wieder Ordnung. Nur der Streifen ist nicht mehr da.
+= Half past nine. Everything is in order again. Only the strip isn't there any more.
+! Pell räumt nur auf, wenn es unordentlich ist. Hier liegt noch alles gerade.
+= Pell only tidies when there is a mess. Everything here still lies straight.
++schritt tee um=22.00
+Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.
+= At ten Pell brings the tea. Lord Edmund is writing it all again.
+Zehn Uhr. Da liegt ein Brief, ganz und noch nass. Daneben steht eine volle Tasse.
+= Ten o'clock. There lies a letter, whole and still wet. Beside it stands a full cup.
+! Der Tee kam um zehn. Pell war in dreißig Jahren nie zu früh.
+= The tea came at ten. In thirty years Pell was never early.
++schritt donner um=23.10
+Es donnert.
+= It thunders.
+Zehn nach elf. Nur noch der Kamin gibt Licht.
+= Ten past eleven. Only the fireplace gives any light.
+! So spät ist es noch nicht. Draußen regnet es bisher nur.
+= It isn't that late yet. So far it is only raining outside.
++schritt besuch um=23.12
+Zwei Minuten später steht Mr Crane vor dem zweiten Brief.
+= Two minutes later Mr Crane is standing in front of the second letter.
+Zwölf nach elf. Der Tee ist noch da. Der Brief nicht.
+= Twelve minutes past eleven. The tea is still there. The letter isn't.
+! Mr Crane kam im Dunkeln. Hier brennt noch Licht.
+= Mr Crane came in the dark. The light is still burning here.
 @fakt rm_zwei_briefe gedanke bleibt
 # Er hat ihn zweimal geschrieben
 = He wrote it twice
@@ -631,29 +671,133 @@ zofe: Es hat mich doch niemand gefragt.
 = But nobody asked me.
 Sie hört es selbst. Sie sieht auf die Schlüssel. Die Katze steht auf und geht.
 = She hears it herself. She looks at the keys. The cat gets up and leaves.
-@raetsel r_frage art=auswahl
+@raetsel r_frage art=handgriff
 # Die richtige Frage
 = The right question
-Tilly antwortet genau auf das, was du fragst. Was fragst du?
-= Tilly answers exactly what you ask. What do you ask?
-$ loesung: [3]
-+optionen
-Ist Mr Crane ein guter Mensch?
-= Is Mr Crane a good man?
-Waren Sie am Mittwoch im Arbeitszimmer?
-= Were you in the study on Wednesday?
-Welches Papier hat Mr Crane am Mittwoch geschnitten?
-= Which paper did Mr Crane cut on Wednesday?
-Haben Sie mir etwas zu sagen?
-= Is there anything you want to tell me?
-Finden Sie das eigentlich richtig?
-= Do you actually think that is right?
+Zieh an den Streifen, bis die Frage stimmt.
+= Pull the strips until the question is right.
 ? Dass er geschnitten hat, weißt du schon. Was weißt du noch nicht?
 = You already know that he cut something. What don't you know yet?
 ? Eine gute Frage hat nur eine einzige Antwort. Frag nach dem Papier.
 = A good question has only one answer. Ask about the paper.
 ! Drei Wörter hätten gereicht, am Mittwoch, vor dem Dinner. Aber niemand wusste, dass man fragen muss.
 = Three words would have been enough, on Wednesday, before dinner. But nobody knew that one had to ask.
+$ handgriff: "fragestreifen"
+$ wer: "zofe"
++anfang
+Tilly antwortet genau auf das, was du fragst, und auf kein Wort mehr. Frag ruhig alles.
+= Tilly answers exactly what you ask, and not a word more. Go on, ask anything.
++streifen wort
+++wort papier richtig=ja
+Welches Papier
+= Which paper
+++wort womit
+Womit
+= What with
+++wort oft
+Wie oft
+= How often
+++wort warum
+Warum
+= Why
++streifen wer
+++wort crane richtig=ja
+hat Mr Crane
+= did Mr Crane
+++wort katze
+hat die Katze
+= did the cat
+++wort lord
+hat Seine Lordschaft
+= did his Lordship
+++wort sie
+haben Sie
+= did you
++streifen tat
+++wort geschnitten richtig=ja
+am Mittwoch geschnitten?
+= cut on Wednesday?
+++wort gesehen
+am Mittwoch gesehen?
+= see on Wednesday?
+++wort gefressen
+am Mittwoch gefressen?
+= gobble up on Wednesday?
++stimmt
+Zum ersten Mal seit gestern klirren die Schlüssel nicht.
+= For the first time since yesterday the keys are not jingling.
++sagt wort=papier wer=katze tat=gefressen
+Den Speiseplan. Nur die Ecke mit dem Fisch.
+= The menu. Only the corner with the fish on it.
++sagt wort=oft wer=katze tat=gefressen
+Viermal. Einmal bei Mrs Hobbs und dreimal heimlich.
+= Four times. Once at Mrs Hobbs's and three times in secret.
++sagt wer=katze tat=gefressen
+Dafür braucht sie keinen Grund. Und kein Besteck.
+= She doesn't need a reason for that. Or any cutlery.
++sagt wer=katze tat=gesehen
+Sie sieht alles. Aber sie sagt noch weniger als ich.
+= She sees everything. But she says even less than I do.
++sagt wer=katze
+Die Katze hat keine Schere. Ich habe nachgesehen.
+= The cat has no scissors. I checked.
++sagt wort=papier wer=lord tat=geschnitten
+Keins. Seine Lordschaft hat geschrieben. Geschnitten hat ein anderer.
+= None. His Lordship was writing. Somebody else was cutting.
++sagt wer=lord tat=geschnitten
+Das hat er nie getan. Er hat nur geschrieben.
+= He never did that. He only wrote.
++sagt wort=papier wer=lord tat=gesehen
+Nur das, auf dem er schrieb. Er hat sich nicht umgedreht.
+= Only the one he was writing on. He didn't turn round.
++sagt wer=lord tat=gesehen
+Seine Lordschaft sah meistens aus dem Fenster.
+= His Lordship mostly looked out of the window.
++sagt wer=lord
+Eine Lordschaft frisst nicht. Eine Lordschaft speist.
+= A lordship doesn't gobble. A lordship dines.
++sagt wort=papier wer=sie tat=gesehen
+Drei. Die Zeitung, den Speiseplan und noch eins. Danach fragen Sie aber nicht.
+= Three. The newspaper, the menu and one more. But you're not asking about that one.
++sagt wort=womit wer=sie tat=gesehen
+Mit den Augen. Es sind beide noch gut.
+= With my eyes. They are both still good.
++sagt wort=oft wer=sie tat=gesehen
+Einmal. Das hat gereicht.
+= Once. That was enough.
++sagt wer=sie tat=gesehen
+Die Tür stand offen.
+= The door was open.
++sagt wort=warum wer=sie tat=geschnitten
+Weil sie sonst nicht in die Vase passen.
+= Because otherwise they won't fit in the vase.
++sagt wer=sie tat=geschnitten
+Ich habe nur Blumen geschnitten. Und die wissen das schon.
+= I only cut flowers. And they know about it already.
++sagt wer=sie
+Ein Brot mit Käse. Bei Menschen sagt man gegessen.
+= A cheese sandwich. With people we call it eating.
++sagt wort=papier wer=crane tat=gesehen
+Alle. Mr Crane sieht jedes Papier. Dafür ist er da.
+= All of them. Mr Crane sees every paper. That's what he is there for.
++sagt wort=womit wer=crane tat=gesehen
+Mit der Brille. Und manchmal über sie hinweg.
+= With his glasses. And sometimes over the top of them.
++sagt wort=oft wer=crane tat=gesehen
+Mich? Mich sieht er nie.
+= Me? He never sees me.
++sagt wer=crane tat=gefressen
+Mr Crane frisst nicht. Er isst Pudding, mit Messer und Gabel.
+= Mr Crane doesn't gobble. He eats pudding, with a knife and fork.
++sagt wort=womit wer=crane tat=geschnitten
+Mit seiner Schere. Das wissen Sie doch längst.
+= With his scissors. But you've known that for ages.
++sagt wort=oft wer=crane tat=geschnitten
+Zweimal. Aber was, das haben Sie nicht gefragt.
+= Twice. But what, you didn't ask.
++sagt wer=crane
+Das müssen Sie ihn fragen. Ich weiß nur, was ich gesehen habe.
+= You'll have to ask him that. I only know what I saw.
 @fakt rm_tilly_papier aussage bleibt
 # Tilly hat es gesehen
 = Tilly saw it
@@ -835,29 +979,66 @@ Wenn man sie offen lässt, hört man in der Halle jedes Wort aus der Küche. Pel
 = Drop a sentence
 Du sagst ihn laut und deutlich. In der Halle klappert kein Kleiderbügel mehr.
 = You say it loud and clear. In the hall the coat hangers have stopped rattling.
-Es war kein falsches Wort dabei. Du hast nur eins weggelassen. Es ging erschreckend leicht.
-= There wasn't a false word in it. You just left one out. It was alarmingly easy.
-@raetsel r_falle art=auswahl
+Es war kein falsches Wort dabei. Du hast nur ein paar weggelassen. Es ging erschreckend leicht.
+= There wasn't a false word in it. You just left a few out. It was alarmingly easy.
+@raetsel r_falle art=handgriff
 # Ein wahrer Satz
 = A true sentence
-Mr Crane steht in der Halle und hört zu. Was sagst du, damit er sofort in den Keller geht? Lügen darfst du nicht.
-= Mr Crane is in the hall, listening. What do you say to make him go to the cellar at once? You mustn't lie.
-$ loesung: [4]
-+optionen
-Im Keller liegt überhaupt nichts.
-= There is nothing in the cellar at all.
-Ich weiß, was hinter dem Pflaumenmus steckt.
-= I know what is hidden behind the plum jam.
-Der Kahn kommt heute schon um drei.
-= The boat is coming as early as three today.
-Mrs Hobbs räumt gleich den Keller auf. Sie fängt beim Pflaumenmus an.
-= Mrs Hobbs is about to tidy the cellar. She will start with the plum jam.
-? Zwei der Sätze sind gelogen. Einer ist wahr, aber dann wäre er gewarnt.
-= Two of the sentences are lies. One is true, but then he would be warned.
+Mr Crane lauscht. Welcher Satz geht als Nächstes durch die Tür?
+= Mr Crane is listening. Which sentence goes through the door next?
+? Alles auf den Zetteln ist wahr. Es darf ihn nur nicht warnen.
+= Everything on the slips is true. It just mustn't warn him.
 ? Er muss glauben, dass ihm jemand zuvorkommt, der von nichts weiß.
 = He has to believe that somebody who knows nothing is about to get there first.
 ! Jedes Wort stimmt. Genau so macht er es auch.
 = Every word is true. That is exactly how he does it.
+$ handgriff: "kuerzen"
+$ ort: "halle"
+$ wer: "anwalt"
+$ stumm: true
++anfang
+Lügen darfst du nicht. Weglassen schon. Du nimmst einen Bleistift und schreibst es dir vorher auf.
+= You mustn't lie. But you may leave things out. You take a pencil and write it down first.
++streich
+Streich alles, was ihn warnen würde.
+= Cross out everything that would warn him.
++zulang
+So weiß er sofort Bescheid. Lass weg, was ihn warnt.
+= That would tell him everything at once. Leave out whatever warns him.
++fehlt
+Das muss er hören, sonst geht er nicht los.
+= He has to hear that, or he won't set off.
++fehlt
+Ohne dieses Wort wird er misstrauisch.
+= Without that word he will get suspicious.
++fehlt
+Wer zu viel weglässt, wird gefragt. Das weiß keiner besser als er.
+= Leave out too much and people ask. Nobody knows that better than he does.
++satz hobbs
+Mrs Hobbs räumt gleich den Keller auf, weil ich sie darum gebeten habe.
+= Mrs Hobbs is about to tidy the cellar because I begged her nicely.
+Mrs Hobbs räumt gleich den Keller auf.
+= Mrs Hobbs is about to tidy the cellar.
+Draußen in der Halle klappert ein Kleiderbügel.
+= Out in the hall a coat hanger rattles.
++satz mus
+Sie fängt beim Pflaumenmus an, denn dahinter steckt der versiegelte Umschlag.
+= She will start with the plum jam, because there is a sealed envelope hidden behind it.
+Sie fängt beim Pflaumenmus an.
+= She will start with the plum jam.
+Zwei Kleiderbügel. Jemand vergisst gerade, wie viele Handschuhe er hat.
+= Two coat hangers. Somebody is just forgetting how many gloves he has.
+! Wer denn, würde er sich fragen. Erst kommt Mrs Hobbs.
+= Who will, he would wonder. Mrs Hobbs comes first.
++satz besen
+Vorher holt sie noch einen Besen aus dem Garten, so langsam wie möglich.
+= First she is fetching a broom from the garden, as slowly as humanly possible.
+Vorher holt sie noch einen Besen aus dem Garten.
+= First she is fetching a broom from the garden.
+Es wird ganz still. Dann knackt ein Knie.
+= It goes very quiet. Then a knee cracks.
+! Erst muss er wissen, was ihm droht. Dann darf er Zeit bekommen.
+= First he has to know what he is up against. Then you can give him some time.
 
 @ereignis e_falle wenn=m_falle
 Mrs Hobbs marschiert durch die Halle in den Garten, um einen Besen zu suchen. Sie lässt sich Zeit. Sie singt sogar.

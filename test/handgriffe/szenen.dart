@@ -754,6 +754,182 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const augenSzene = <String, Object?>{
+  'handgriff': 'augen',
+  'id': 'augen',
+  'titel': 'Was war am Abend noch da?',
+  'ort': 'arbeitszimmer',
+  'anfang': 'Schließ die Augen.',
+  'dinge': [
+    {'id': 'oeffner', 'wann': 'damals', 'text': 'Hier lag der Brieföffner.'},
+    {'id': 'soldat', 'wann': 'damals', 'text': 'Hier stand einer.'},
+    {'id': 'brief', 'wann': 'damals', 'text': 'Hier lag ein Bogen Papier.'},
+    {'id': 'hirsch', 'text': 'Er ist noch da.'},
+    {'id': 'soldaten', 'text': 'Zweiundzwanzig.'},
+    {'id': 'feuer'},
+    {'id': 'lampe'},
+    {'id': 'tinte'},
+    {'id': 'kassette'},
+    {'id': 'buch'},
+    {'id': 'kerzen'},
+    {'id': 'siegellack'},
+    {'id': 'fenster'},
+  ],
+};
+
+const doppellupeSzene = <String, Object?>{
+  'handgriff': 'doppellupe',
+  'id': 'doppellupe',
+  'titel': 'Dasselbe e, dieselbe Hand?',
+  'auftrag': 'Haben beide Blätter dieselbe Maschine gesehen?',
+  'blaetter': [
+    {'name': 'Das Schildchen', 'papier': 'schild', 'fehler': 'e:haengt', 'text': 'Can, Nachteule\nHinter der Bühne\nBitte persönlich'},
+    {'name': 'Deine Abschrift', 'papier': 'bogen', 'fehler': 'e:haengt,N:ecke,.:loch3', 'text': 'Can, Nachteule\nNoch einmal, langsam.\nNacht. Eule. Nachteule.'},
+  ],
+  'paare': [
+    {'zeichen': 'e', 'gleich': true, 'gut': 'Beide hängen.'},
+    {'zeichen': 'N', 'gleich': false, 'gut': 'Eine Schwester.'},
+  ],
+  'stelle': {'blatt': 'links', 'frage': 'Wo steht, wie der Brief ankommen soll?', 'zeile': 'Bitte persönlich', 'gut': 'Nicht mit der Post.'},
+  'falsch': ['Sieh hin.'],
+  'gewoehnlich': ['Ganz gewöhnlich.'],
+};
+
+const klebeladeSzene = <String, Object?>{
+  'handgriff': 'klebelade',
+  'id': 'klebelade',
+  'titel': 'Der Sendeplan',
+  'auftrag': 'Was war zuerst?',
+  'verkehrt': 'Umdrehen, bitte.',
+  'zart': 'Langsam.',
+  'daneben': 'Halt.',
+  'stuecke': [
+    {'id': 'gabeln', 'zeichen': 'gabel', 'klang': 'tisch_besteck', 'text': 'Zwölf Gabeln für jeden. Radio gibt es noch nicht.', 'gut': 'Es klirrt.'},
+    {'id': 'wueste', 'zeichen': 'duene', 'klang': 'schritt_sand', 'text': 'Eine Woche in der Wüste.', 'gut': 'Sand.', 'verkehrt': true, 'frueh': 'Erst die Gabeln.'},
+    {'id': 'klavier', 'zeichen': 'note', 'klang': 'taste_klavier_69', 'text': 'Klavier im Schnee.', 'gut': 'Musik.'},
+    {'id': 'fernseher', 'zeichen': 'fernseher', 'klang': '', 'text': 'Bitte warten. Das ganze Land sitzt vor dem Fernseher.', 'gut': 'Schritte.'},
+    {'id': 'motel', 'zeichen': 'palme', 'klang': 'donner', 'text': 'Mein altes Band.', 'gut': 'Regen.', 'zart': true, 'frueh': 'Das kommt zuletzt.'},
+  ],
+};
+
+const zeitrafferSzene = <String, Object?>{
+  'handgriff': 'zeitraffer',
+  'id': 'zeitraffer',
+  'titel': 'Zwei Briefe',
+  'auftrag': 'Was geschah wann?',
+  'von': '16.00',
+  'streifen': 'Pell ist nicht mein Sohn.',
+  'schritte': [
+    {'id': 'feder', 'was': 'feder', 'um': '16.45', 'text': 'Er schreibt.', 'nachher': 'Das Blatt ist fort.'},
+    {'id': 'schere', 'was': 'schere', 'um': '17.00', 'text': 'Jemand schneidet.', 'nachher': 'Nur noch ein Streifen.', 'frueh': 'Noch nichts zu schneiden.'},
+    {'id': 'suche', 'was': 'suche', 'um': '19.30', 'text': 'Er sucht.', 'nachher': 'Alles steht offen.'},
+    {'id': 'ordnung', 'was': 'ordnung', 'um': '21.30', 'text': 'Pell räumt auf.', 'nachher': 'Wieder Ordnung.', 'frueh': 'Es ist noch ordentlich.'},
+    {'id': 'tee', 'was': 'tee', 'um': '22.00', 'text': 'Pell bringt Tee.', 'nachher': 'Ein ganzer Brief.'},
+    {'id': 'donner', 'was': 'donner', 'um': '23.10', 'text': 'Es donnert.', 'nachher': 'Nur noch der Kamin.'},
+    {'id': 'besuch', 'was': 'besuch', 'um': '23.12', 'text': 'Jemand steht da.', 'nachher': 'Der Brief ist fort.', 'frueh': 'Es ist noch hell.'},
+  ],
+};
+
+const fragestreifenSzene = <String, Object?>{
+  'handgriff': 'fragestreifen',
+  'id': 'fragestreifen',
+  'titel': 'Die richtige Frage',
+  'wer': 'zofe',
+  'aussehen': {'coat': '#9BB0C4', 'hair': '#a04a2c', 'gender': 'w', 'hat': 'bun'},
+  'stimmt': 'Die Schlüssel klirren nicht mehr.',
+  'streifen': [
+    {'id': 'wort', 'worte': [
+      {'id': 'papier', 'text': 'Welches Papier', 'richtig': true},
+      {'id': 'womit', 'text': 'Womit'},
+      {'id': 'oft', 'text': 'Wie oft'},
+      {'id': 'warum', 'text': 'Warum'},
+    ]},
+    {'id': 'wer', 'worte': [
+      {'id': 'crane', 'text': 'hat Mr Crane', 'richtig': true},
+      {'id': 'katze', 'text': 'hat die Katze'},
+      {'id': 'lord', 'text': 'hat Seine Lordschaft'},
+    ]},
+    {'id': 'tat', 'worte': [
+      {'id': 'geschnitten', 'text': 'am Mittwoch geschnitten?', 'richtig': true},
+      {'id': 'gefressen', 'text': 'am Mittwoch gefressen?'},
+    ]},
+  ],
+  'sagt': [
+    {'wenn': {'wort': 'papier', 'wer': 'katze', 'tat': 'gefressen'}, 'text': 'Den Speiseplan. Nur die Ecke mit dem Fisch.'},
+    {'wenn': {'wer': 'katze'}, 'text': 'Das sagt sie keinem.'},
+    {'wenn': {}, 'text': 'Das hat noch niemand gefragt.'},
+  ],
+};
+
+const kuerzenSzene = <String, Object?>{
+  'handgriff': 'kuerzen',
+  'id': 'kuerzen',
+  'titel': 'Der Abend, der Reihe nach',
+  'auftrag': 'Welcher Satz kommt als Nächstes?',
+  'aussehen': {'hair': '#8d857a', 'gender': 'm', 'feature': 'Brille'},
+  'zulang': 'Kürzer!',
+  'fehlt': ['Da fehlt etwas.'],
+  'weg': 'Es knackt.',
+  'wieder': 'Na endlich.',
+  'saetze': [
+    {'id': 'dolch', 'lang': 'Also, ich drücke so ganz nebenbei den Theaterdolch an, und er klickt sogar richtig nett.', 'kurz': 'Ich drücke den Theaterdolch an, er klickt.', 'gut': 'Er klickt.'},
+    {'id': 'tausch', 'lang': 'Jemand, weiß der Himmel wer, legt ganz heimlich den echten Brieföffner an seine Stelle.', 'kurz': 'Jemand legt den echten Brieföffner an seine Stelle.', 'frueh': 'An wessen Stelle?'},
+    {'id': 'hand', 'lang': 'Seine Hand, Chef, rutscht dann ganz langsam von der Lehne.', 'kurz': 'Seine Hand rutscht von der Lehne.', 'gut': 'Ich weiß.', 'frueh': 'Halt.'},
+  ],
+};
+
+const drahtschattenSzene = <String, Object?>{
+  'handgriff': 'drahtschatten',
+  'id': 'drahtschatten',
+  'titel': 'Donnerstag, der Reihe nach',
+  'auftrag': 'Dreh den Draht.',
+  'kopf': 'Protokoll',
+  'ordnung': 'Jetzt die Reihenfolge.',
+  'stimmt': 'Es stimmt.',
+  'figuren': [
+    {'id': 'hammer', 'motiv': 'hammer', 'text': 'Clara nimmt den Hammer.', 'gut': 'Der Hammer.'},
+    {'id': 'grammophon', 'motiv': 'grammophon', 'text': 'Sie stellt die Musik an.', 'frueh': 'Das Kissen war schon leer.'},
+    {'id': 'kurbel', 'motiv': 'kurbel', 'text': 'Sie dreht die Kurbel am Telefon.', 'gut': 'Das Telefon.', 'frueh': 'Noch nicht.'},
+    {'id': 'siegel', 'motiv': 'siegel', 'text': 'Sie schließt die Tür.', 'frueh': 'Erst klingelte es.'},
+  ],
+};
+
+const magnettafelSzene = <String, Object?>{
+  'handgriff': 'magnettafel',
+  'id': 'magnettafel',
+  'titel': 'Der Ablaufplan',
+  'auftrag': 'Häng die Magnete zurück.',
+  'tanz': 'Nicht an die Wand!',
+  'haengt': 'Alles hängt!',
+  'zettel': [
+    {'id': 'nachtisch', 'um': '21.00', 'text': 'Nachtisch', 'bild': 'eisbecher', 'spur': 'sahne', 'gut': 'Der zweite!', 'falsch': 'Da ist Sahne!'},
+    {'id': 'pause', 'um': '21.30', 'text': 'Pause zum Aufatmen', 'bild': 'teetasse'},
+    {'id': 'kerzen', 'um': '22.00', 'text': 'Herr Schneider zündet die Kerzen an', 'bild': 'kerze', 'spur': 'leuchter', 'falsch': 'Drei Arme!'},
+    {'id': 'kamin', 'um': '23.30', 'text': 'Kamin', 'bild': 'scheit', 'spur': 'russ'},
+    {'id': 'torte', 'um': '00.00', 'text': 'Torte', 'bild': 'torte', 'spur': 'hut', 'falsch': 'Da ist ein Hut!'},
+    {'id': 'aufraeumen', 'um': '00.30', 'text': 'Aufräumen', 'bild': 'muellsack'},
+  ],
+};
+
+const protokollSzene = <String, Object?>{
+  'handgriff': 'protokoll',
+  'id': 'protokoll',
+  'titel': 'Was wirklich war',
+  'auftrag': 'Tippe das Protokoll.',
+  'kopf': 'Punkt eins: Was wirklich war.',
+  'rand': 'Halt!',
+  'klemmt': 'Verhakt!',
+  'trocken': 'Das Band ist müde!',
+  'zart': 'Viel zu zart!',
+  'saetze': [
+    {'id': 'kiste', 'text': 'Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.', 'gut': 'Eingegraben!'},
+    {'id': 'fruehstueck', 'text': 'Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.', 'frueh': 'Noch nicht!'},
+    {'id': 'loch', 'text': 'Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.', 'frueh': 'Moment!'},
+    {'id': 'sitzung', 'text': 'Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.', 'gut': 'Elf Minuten!'},
+    {'id': 'frage', 'text': 'Jemand fragt.', 'gut': 'Der hält!', 'frueh': 'Nein!'},
+  ],
+};
+
 const diktatSzene = <String, Object?>{
   'handgriff': 'diktat',
   'id': 'diktat',

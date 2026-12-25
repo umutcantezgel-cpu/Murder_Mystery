@@ -16432,6 +16432,251 @@ class LDe extends L {
   String get bunt_tat_geist => 'das Gespenst';
 
   @override
+  String get handgriff_protokoll_auftrag =>
+      'Such den nächsten Satz aus und tipp ihn.';
+
+  @override
+  String get handgriff_protokoll_hilfe =>
+      'Such den nächsten Satz aus. Dann tippst du links und rechts im Wechsel.';
+
+  @override
+  String get handgriff_protokoll_tippe => 'Tipp links und rechts im Wechsel.';
+
+  @override
+  String get handgriff_protokoll_wagen => 'Schieb den Wagen nach rechts.';
+
+  @override
+  String get handgriff_protokoll_klemmt => 'Streich die Hebel nach unten.';
+
+  @override
+  String get handgriff_protokoll_band => 'Dreh an der Spule.';
+
+  @override
+  String get handgriff_protokoll_punkt =>
+      'Halt gedrückt, hol aus und lass los.';
+
+  @override
+  String get handgriff_protokoll_frueh => 'Der Satz ist noch nicht dran.';
+
+  @override
+  String get handgriff_protokoll_zart => 'Das war zu zart. Hol weiter aus.';
+
+  @override
+  String get handgriff_protokoll_tipp_satz =>
+      'Dieser Zettel ist als Nächstes dran.';
+
+  @override
+  String get handgriff_protokoll_tipp_selbst =>
+      'Sieh zu, der Satz tippt sich zu Ende.';
+
+  @override
+  String get handgriff_magnettafel_auftrag =>
+      'Häng die Zettel dahin, wo ihre Spuren sind.';
+
+  @override
+  String get handgriff_magnettafel_hilfe =>
+      'Zieh einen Zettel vom Boden an seinen Platz.';
+
+  @override
+  String get handgriff_magnettafel_tanz => 'Schieb hoch, was rutscht!';
+
+  @override
+  String get handgriff_magnettafel_noch => 'Ein paar liegen wieder unten.';
+
+  @override
+  String get handgriff_magnettafel_falsch => 'Der gehört woandershin.';
+
+  @override
+  String get handgriff_magnettafel_tipp_paar =>
+      'Dieser Zettel gehört an diesen Platz.';
+
+  @override
+  String get handgriff_magnettafel_tipp_halt =>
+      'Du hältst alles auf einmal fest.';
+
+  @override
+  String get handgriff_drahtschatten_auftrag =>
+      'Dreh den Draht im Licht, bis sein Schatten ein Bild wird.';
+
+  @override
+  String get handgriff_drahtschatten_hilfe =>
+      'Nimm ein Knäuel vom Tisch, dann dreh es im Licht.';
+
+  @override
+  String get handgriff_drahtschatten_ordnen =>
+      'Zieh die Zeilen in die richtige Reihenfolge, dann stemple.';
+
+  @override
+  String get handgriff_drahtschatten_frueh => 'Diese Zeile steht zu weit oben.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_dreh =>
+      'Der Draht dreht sich ein Stück von selbst.';
+
+  @override
+  String get handgriff_drahtschatten_tipp_zeile =>
+      'Eine Zeile rückt an ihren Platz.';
+
+  @override
+  String get handgriff_kuerzen_auftrag => 'Such den nächsten Satz aus.';
+
+  @override
+  String get handgriff_kuerzen_streich =>
+      'Streich alles durch, was keiner braucht.';
+
+  @override
+  String get handgriff_kuerzen_klopf =>
+      'Die Leitung ist weg. Klopf auf die Gabel.';
+
+  @override
+  String get handgriff_kuerzen_hilfe => 'Welcher Zettel kommt zuerst?';
+
+  @override
+  String get handgriff_kuerzen_zulang =>
+      'Das ist zu lang. Streich, was keiner braucht.';
+
+  @override
+  String get handgriff_kuerzen_frueh => 'Der kommt noch nicht dran.';
+
+  @override
+  String get handgriff_kuerzen_fehlt => 'Ohne das Wort versteht es keiner.';
+
+  @override
+  String get handgriff_kuerzen_tipp_zettel =>
+      'Dieser Zettel ist als Nächstes dran.';
+
+  @override
+  String get handgriff_kuerzen_tipp_streich =>
+      'Ein paar Wörter sind schon weg.';
+
+  @override
+  String get handgriff_fragestreifen_auftrag =>
+      'Zieh an den Streifen, bis die Frage stimmt.';
+
+  @override
+  String get handgriff_fragestreifen_hilfe =>
+      'Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.';
+
+  @override
+  String get handgriff_fragestreifen_tipp =>
+      'Auf diesem Streifen steht noch das falsche Stück.';
+
+  @override
+  String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
+
+  @override
+  String get handgriff_zeitraffer_dreh => 'Dreh an der Uhr.';
+
+  @override
+  String get handgriff_zeitraffer_hilfe =>
+      'Dreh an der Uhr und sieh zu, was am Tisch geschieht.';
+
+  @override
+  String get handgriff_zeitraffer_frueh => 'Diese Hand war noch nicht dran.';
+
+  @override
+  String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
+
+  @override
+  String get handgriff_doppellupe_auftrag =>
+      'Leg links und rechts denselben Buchstaben unter das Glas.';
+
+  @override
+  String get handgriff_doppellupe_frage =>
+      'Dieselbe Schrift? Schieb die Naht darüber.';
+
+  @override
+  String get handgriff_doppellupe_lies =>
+      'Tipp die Zeile an, die alles verrät.';
+
+  @override
+  String get handgriff_doppellupe_hilfe =>
+      'Zieh die Blätter unter dem Glas, oder tipp unten einen Buchstaben an. Dann liegt er in der Mitte.';
+
+  @override
+  String get handgriff_doppellupe_gewoehnlich =>
+      'Stimmt. Nur verrät dieser Buchstabe nichts.';
+
+  @override
+  String get handgriff_doppellupe_falsch =>
+      'Schieb die Naht noch einmal darüber.';
+
+  @override
+  String get handgriff_doppellupe_daneben => 'Diese Zeile verrät nichts.';
+
+  @override
+  String get handgriff_doppellupe_gleich => 'gleich';
+
+  @override
+  String get handgriff_doppellupe_anders => 'verschieden';
+
+  @override
+  String get handgriff_augen_auftrag =>
+      'Halte gedrückt, dann sind die Augen zu. Was ist anders?';
+
+  @override
+  String get handgriff_augen_hilfe =>
+      'Mit geschlossenen Augen siehst du, wie es vorher war. Kurz tippen heißt: Hier ist etwas anders.';
+
+  @override
+  String get handgriff_augen_weg => 'Hier lag vorhin noch etwas.';
+
+  @override
+  String get handgriff_augen_neu => 'Das lag vorhin noch nicht hier.';
+
+  @override
+  String get handgriff_augen_da => 'Das war vorhin auch schon da.';
+
+  @override
+  String get handgriff_augen_leer => 'Hier war auch vorhin nichts.';
+
+  @override
+  String get handgriff_klebelade_auftrag =>
+      'Kleb die Bänder zusammen. Was war zuerst?';
+
+  @override
+  String get handgriff_klebelade_zieh =>
+      'Zieh den gelben Strich in den Schlitz. Dann schneiden.';
+
+  @override
+  String get handgriff_klebelade_dreh => 'Dreh das Band um.';
+
+  @override
+  String get handgriff_klebelade_reib => 'Reib den Klebestreifen fest.';
+
+  @override
+  String get handgriff_klebelade_hoer => 'Es läuft. Hör kurz hinein.';
+
+  @override
+  String get handgriff_klebelade_hilfe =>
+      'An jeder Karte hängt ein Stück Tonband.';
+
+  @override
+  String get handgriff_klebelade_strich =>
+      'Zieh am Band, bis der gelbe Strich im Schlitz liegt. Dann nimm die Klinge.';
+
+  @override
+  String get handgriff_klebelade_verkehrt =>
+      'Die glänzende Seite liegt oben. Tipp das Band an, dann dreht es sich um.';
+
+  @override
+  String get handgriff_klebelade_zart => 'Langsam. Dieses Band ist alt.';
+
+  @override
+  String get handgriff_klebelade_daneben =>
+      'Halt. Der gelbe Strich liegt noch nicht im Schlitz.';
+
+  @override
+  String get handgriff_klebelade_reiben =>
+      'Jetzt reib über den Klebestreifen, bis er glatt ist.';
+
+  @override
+  String get handgriff_klebelade_frueh => 'Davor kommt noch etwas anderes.';
+
+  @override
+  String get handgriff_klebelade_tipp => 'Diese Karte ist als Nächste dran.';
+
+  @override
   String get unruh_titel => 'Das Haus Unruh';
 
   @override

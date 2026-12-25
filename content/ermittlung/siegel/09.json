@@ -1555,31 +1555,52 @@
  "raetsel": [
   {
    "id": "r_besuch",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Bitte nur, was stimmt",
-   "text": [
-    "Welche drei Antworten sind ganz und gar wahr?"
-   ],
+   "text": [],
    "hilfen": [
     "Du bist weder als Polizei hier noch mit leeren Händen.",
-    "Fünf Minuten werden für diesen Brief nicht reichen."
+    "Dazuschreiben darfst du nichts. Du kannst nur streichen, was geschwindelt ist."
    ],
    "geloest": [
     "Drei wahre Sätze auf einem Zettel. Vor zwei Wochen hat das schon einmal jemand geschafft, und keiner hat es gelesen."
    ],
-   "loesung": [
-    -1,
-    1,
-    4
-   ],
-   "optionen": [
-    "Beruf: heute keiner. Ich habe Urlaub.",
-    "Grund: dienstlich.",
-    "Mitgebracht: einen Brief. Er ist ganz.",
-    "Mitgebracht: nichts.",
-    "Dauer: höchstens fünf Minuten.",
-    "Verhältnis: Ich habe ihr etwas versprochen."
-   ]
+   "szene": {
+    "titel": "Bitte nur, was stimmt",
+    "auftrag": "Such dir eine Zeile aus. Es muss jede stimmen.",
+    "handgriff": "kuerzen",
+    "ort": "amt",
+    "wer": "hosni",
+    "beliebig": true,
+    "anfang": "Drei Zeilen, und in jeder steckt eine Ausrede. So füllst du sonst Formulare aus.",
+    "streich": "Streich alles, was geschwindelt ist.",
+    "zulang": "Da stimmt ja nur die Hälfte. Streichen Sie ruhig. Ich habe Zeit und zwei Brillen.",
+    "fehlt": [
+     "Halt. Das war doch wahr. So etwas bleibt bei mir stehen.",
+     "Moment, andere Brille. Nein, das stimmt. Stehen lassen."
+    ],
+    "saetze": [
+     {
+      "id": "beruf",
+      "lang": "Beruf: heute keiner außer Polizei. Ich habe selbstverständlich niemals Urlaub.",
+      "kurz": "Beruf: heute keiner. Ich habe Urlaub.",
+      "gut": "Urlaub, und dann zu uns. Das schreibe ich meiner Schwester."
+     },
+     {
+      "id": "brief",
+      "lang": "Mitgebracht: leider nur einen Brief. Er ist ganz unwichtig und furchtbar langweilig.",
+      "kurz": "Mitgebracht: einen Brief. Er ist ganz.",
+      "gut": "Ganze Briefe sind mir die liebsten. Die liest man bis zum Schluss vor."
+     },
+     {
+      "id": "versprochen",
+      "lang": "Verhältnis: keins. Ich habe ihr nur aus Versehen etwas versprochen.",
+      "kurz": "Verhältnis: Ich habe ihr etwas versprochen.",
+      "gut": "Oh. Das lese ich gleich noch einmal."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_gesicht",
