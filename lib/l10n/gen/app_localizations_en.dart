@@ -2238,7 +2238,10 @@ class LEn extends L {
   String get detektei_reihe_zwischendurch => 'Side jobs and puzzles';
 
   @override
-  String get detektei_reihe_abende => 'Mystery nights, solo or together';
+  String get detektei_reihe_abende => 'Mystery nights';
+
+  @override
+  String get detektei_reihe_party => 'Party games';
 
   @override
   String get detektei_sammlung => 'Collection';

@@ -3904,8 +3904,14 @@ abstract class L {
   /// No description provided for @detektei_reihe_abende.
   ///
   /// In de, this message translates to:
-  /// **'Krimiabende, allein oder zusammen'**
+  /// **'Krimiabende'**
   String get detektei_reihe_abende;
+
+  /// No description provided for @detektei_reihe_party.
+  ///
+  /// In de, this message translates to:
+  /// **'Partyspiele'**
+  String get detektei_reihe_party;
 
   /// No description provided for @detektei_sammlung.
   ///
