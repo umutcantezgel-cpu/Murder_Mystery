@@ -95,6 +95,13 @@ const Map<String, int> geraeuschNamen = {
   // Die Wand mit den roten Fäden
   'nadelstich': 3,
   'zettel': 3,
+  'zettel_weiter': 3,
+  'walze_sitzt': 2,
+  'buntstift': 6,
+  'geruecht_heil': 1,
+  'geruecht_halb': 1,
+  'geruecht_verdreht': 1,
+  'druckmaschine': 1,
   'faden_ab': 2,
   'faden_reisst': 2,
   'karte_ab': 3,

@@ -444,6 +444,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_unruh`, `…_spannung` | Die Uhr geht vor | Das Haus Unruh, zwei Spuren |
 | `musik_spiel_gericht`, `…_spannung` | Die andere Hälfte des Satzes | Vor Gericht, zwei Spuren |
 | `musik_spiel_buero`, `…_spannung` | Hier wird aufgemacht | Dein Büro, zwei Spuren (das Motiv der Detektei in Dur) |
+| `musik_spiel_geruecht` | Ich sag es nur dir | Das Gerücht: vier Takte wandern durch die Kapelle, und jeder versteht einen Ton falsch |
 | `musik_spiel_kasse` | Kassandra behält recht | Die Abendkasse: Foyer vor der Vorstellung, hinter der Saaltür stimmt das Orchester |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
