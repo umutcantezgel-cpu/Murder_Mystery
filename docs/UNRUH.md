@@ -33,6 +33,7 @@ Hebel und Rohrpost brauchen zwei Leute zugleich und kommen nur verbunden vor (`W
 - `hausabend.dart`: `Hausabend`, ein oder zwei Haustische mit verbundenen Geräten. Ihre Züge gehen als `h Lauf Mannschaft …` durch dieselbe Liste. Dazu `runde.dart` (aussuchen, Mannschaften, Ergebnis), `schranktisch.dart` (eine Mannschaft an ihrem Schrank) und `mannschaft.dart` (Karten und Stand).
 - `druck.dart`: das Handbuch als PDF. Eine Seite, die zu hoch wird, schrumpft, und `test/unruh/druck_test.dart` misst alle nach.
 - `hausspiel.dart`: die Seite, solange die Uhr läuft. `am_schrank/` zeichnet die Werke, `im_buch/` die Seiten des Handbuchs, `bild/` die Kleinteile aus Holz und Messing.
+- `hausstimmen.dart`: Papagei, Anselm und Wilhelmine aus dem Band `unruh`. Fehlt eine Aufnahme, krächzt der Papagei nur, und am Brief gibt es keinen Knopf zum Vorlesen. Uhrwerk und Musik stellt `_werke` in `hausspiel.dart`.
 - `uhr.dart`: Die Uhr am Schrank gilt. Alle drei Sekunden stellt sie die der anderen nach, damit beide Hebel zugleich fallen können.
 
 Ein neues Werk braucht: einen Wert in `Werk`, eine Datei in `werke/`, einen Teil in `Handbuch`, ein Bild in `am_schrank/werkbild.dart`, eine Seite in `im_buch/buchbild.dart`, seine vier Zeilen in `tool/unruh/seiten.txt` und einen Platz in `Bauplan.haus`.

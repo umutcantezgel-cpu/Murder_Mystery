@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../klang/klang.dart';
 import '../stil/stil.dart';
@@ -72,8 +73,11 @@ void _schabracke(Canvas c, double breite, double hoehe) {
 
 /// Die kleine Bühne über jeder Ansage: Der Vorhang ist zu, davor steht Philomena Samt im Licht.
 class Buehne extends StatelessWidget {
-  const Buehne({super.key, required this.hoehe, this.leer = false, this.ansagerin});
+  const Buehne({super.key, required this.hoehe, this.leer = false, this.ansagerin, this.look = philomena});
   final double hoehe;
+
+  /// Wer im Licht steht.
+  final LookDef look;
 
   /// Nur Vorhang und Rampe, für Bilder ohne die Ansagerin.
   final bool leer;
@@ -89,7 +93,7 @@ class Buehne extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: hoehe * 0.085,
-            child: Center(child: redet ? LebendesPortrait(look: philomena, size: hoehe * 0.72, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: philomena, size: hoehe * 0.72, background: false, stimmung: PortraitStimmung.freundlich)),
+            child: Center(child: redet ? LebendesPortrait(look: look, size: hoehe * 0.72, spricht: true, stimmung: PortraitStimmung.freundlich) : Portrait(look: look, size: hoehe * 0.72, background: false, stimmung: PortraitStimmung.freundlich)),
           );
     final alles = SizedBox(
       height: hoehe,

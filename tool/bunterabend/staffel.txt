@@ -1,0 +1,316 @@
+# „Hinter dem Vorhang“: zwölf Abende im Theater Nadelöhr. An jedem geht etwas schief, und eine Person aus dem Haus war es.
+# deutsch | englisch. Regeln der Fälle: docs/BUNTERABEND.md, Abschnitt „Hinter dem Vorhang“.
+#
+# ort <Ort> [<Bedingung>]: Fund. Die Bedingung sagt, wer danach noch infrage kommt:
+#   gross klein links rechts laut quietscht leise   nur, wer so ist
+#   -name,name                                      diese nicht
+#   name,name                                       nur diese
+# bauen.py prüft: Alle sieben Funde zusammen lassen nur die richtige Person übrig, und jede andere fällt durch mindestens zwei weg.
+#
+# Was die Runde erst nach und nach ahnt: L. ist Lambert Samt, Philomenas Mann. Vor zwanzig Jahren sollte er den ersten
+# Abend ansagen und kam fünf Minuten zu spät. Sie sprang ein und war besser. Seitdem sitzt er jeden Abend in Reihe neun,
+# kommt, wenn es dunkel ist, und klatscht als Erster. Das Ensemble hilft ihm, einmal pünktlich zu sein. Sie weiß es längst.
+
+== zylinder
+titel: Der Zylinder | The Top Hat
+vorspiel: Guten Abend im Theater Nadelöhr! Bitte schaut mir heute nicht auf den Kopf. | Good evening at the Needle's Eye Theatre! Please do not look at my head tonight.
+vorspiel: Mein Zylinder ist weg. Er hing um halb acht in meiner Garderobe, und um acht hing dort nur noch der Haken. | My top hat is gone. At half past seven it hung in my dressing room, and at eight there was only the hook.
+vorspiel: Das hier ist ein Ersatz von Don Zinnober. Darin wohnt ein Kaninchen, und es ist wach. | This one is a spare from Don Zinnober. A rabbit lives in it, and it is awake.
+vorspiel: Ich kann hier vorn nicht weg. Also schicke ich euch: Wer eine Nummer gewinnt, darf hinter den Vorhang und sich umsehen. | I cannot leave my post out here. So I am sending you: whoever wins an act may go behind the curtain and look around.
+tat: melusine
+sagt melusine: Ich war die ganze Zeit in der Maske. Fragt Purzel, seine Nase hält doch. | I was in the make-up room the whole time. Ask Purzel, his nose is staying on, is it not?
+sagt purzel: Ein Hut? Ich bin Clown. Ich habe genug Ärger mit meinen eigenen. | A hat? I am a clown. I have enough trouble with my own.
+sagt mirabelle: Ich hing kopfüber. Da hält kein Hut. | I was hanging upside down. No hat stays on like that.
+sagt zinnober: Mein Hut ist bewohnt. Einen zweiten würde mir das Kaninchen übel nehmen. | My hat is occupied. The rabbit would never forgive me a second one.
+sagt kassandra: Ich habe heute früh gesagt, dass etwas wegkommt. Auf mich hört ja niemand. | I said this morning that something would go missing. Nobody ever listens to me.
+ort garderobe [laut]: Der Haken ist leer. Nebenan hat sich Halbton ausgeruht und Absätze gehört: klack, klack, klack, sehr eilig, zur Tür hinaus. | The hook is empty. Halbton was resting next door and heard heels: click, click, click, in a great hurry, out of the door.
+ort maske [-purzel]: Purzel hat sich hier die Nase angeklebt, und drei Leute haben ihm zugesehen. Er musste es selbst machen, denn sonst war niemand da. | Purzel glued his nose on in here, and three people watched him. He had to do it himself, because nobody else was there.
+ort requisite [links]: Im Regal liegt eine Schere, unberührt. Die andere fehlt, und das ist die für Linkshänder. | A pair of scissors lies on the shelf, untouched. The other pair is missing, and that is the one for left-handers.
+ort kasse [-kassandra]: Kassandra hat von sieben bis acht Karten verkauft und dabei ohne Pause geredet. Vierzehn Leute haben sich beschwert. | Kassandra sold tickets from seven until eight and never stopped talking. Fourteen people complained.
+ort schnuerboden [-mirabelle]: Mirabelle hat ab halb acht am Seil geübt. Kurbel musste sie halten und wartet seitdem auf seine Pause. | Mirabelle practised on her rope from half past seven. Kurbel had to hold it and has been waiting for his break ever since.
+ort loge [klein]: Tante Adelgunde hat im Gang nur einen Hut gesehen. Er schwebte hinter dem Geländer entlang, und wer ihn trug, reichte nicht darüber. | Aunt Adelgunde only saw a hat in the corridor. It floated along behind the banister, and whoever carried it did not reach over the top.
+ort unterbuehne [-zinnober]: Don Zinnober steckte in seiner eigenen Kiste fest. Purzel hat ihm durch das Luftloch Mut zugesprochen. | Don Zinnober was stuck in his own trunk. Purzel kept his spirits up through the air hole.
+loesung melusine: Ja, ich war es. Das Band war durchgescheuert. So lässt man niemanden auf die Bühne. | Yes, it was me. The ribbon was worn through. You do not let anybody go on stage like that.
+loesung melusine: Ich habe ein blaues genommen. Früher war es nämlich blau, das stand auf dem Zettel. | I used a blue one. It used to be blue, you see, that is what the note said.
+loesung philomena: Auf welchem Zettel? | What note?
+loesung melusine: Ach. Irgendein Zettel. | Oh. Just some note.
+zettel: Das Band an ihrem Hut war früher blau. Sie vermisst es, aber sie sagt es nicht. L. | The ribbon on her hat used to be blue. She misses it, but she will not say so. L.
+
+== klingeln
+titel: Das dritte Klingeln | The Third Bell
+vorspiel: Mein Hut ist wieder da, mit einem neuen Band. Dafür fehlt uns heute etwas, das man sonst nur hört. | My hat is back, with a new ribbon. Instead we are missing something tonight that you normally only hear.
+vorspiel: Vor jeder Vorstellung klingelt es dreimal. Heute klingelte es zweimal, und beim dritten Mal hat die Glocke nur gehustet. | Before every show the bell rings three times. Tonight it rang twice, and the third time it only coughed.
+vorspiel: Der Klöppel ist weg. Jemand hat ihn zwischen dem zweiten und dem dritten Klingeln herausgeschraubt. | The clapper is gone. Somebody unscrewed it between the second bell and the third.
+vorspiel: Ohne das dritte Klingeln weiß hier niemand, wann er sich setzen soll. Bitte helft uns, einige stehen noch. | Without the third bell nobody here knows when to sit down. Please help us, some of them are still standing.
+tat: purzel
+sagt purzel: Ich? Mich hört man doch sofort, wenn ich irgendwo hingehe. Leider. | Me? You can hear me at once, wherever I go. Unfortunately.
+sagt hyazinth: Ich habe eine Birne gewechselt. Eine Glocke leuchtet nicht, was soll ich damit. | I was changing a bulb. A bell does not light up, so what would I want with it?
+sagt ludmilla: Ich habe nichts gehört. Das kommt bei mir selten vor. | I heard nothing. That does not happen to me often.
+sagt pankraz: Wenn hier etwas geschraubt wird, dann von mir. Aber das war ich nicht, und das kränkt mich. | If anything gets unscrewed around here, I do it. But this was not me, and I find that hurtful.
+sagt melusine: Ich hatte einen halben Bart in der Hand. Fragt nicht, zu wem er gehört. | I was holding half a beard. Do not ask who it belongs to.
+ort graben [quietscht]: Halbton hat kurz vor dem dritten Klingeln ein Quietschen gehört, schön im Takt. Er wollte es schon ins Stück aufnehmen. | Just before the third bell Halbton heard a squeaking, nicely in time. He was about to put it into the piece.
+ort schnuerboden [-pankraz]: Kurbel hat hier oben den Vorhang geflickt, mit beiden Händen und der Nadel im Mund. Die Naht ist fertig und sehr gerade. | Kurbel was up here mending the curtain, with both hands and the needle between his teeth. The seam is finished and very straight.
+ort licht [-hyazinth]: Funzel hat eine Birne gewechselt und dabei gesungen. Das ganze Haus kann es bezeugen und würde gern darauf verzichten. | Funzel was changing a bulb and singing. The whole house can confirm it and would rather not have to.
+ort unterbuehne [klein]: Der Gang zur Glocke ist niedrig wie ein Küchentisch. Wer groß ist, kommt mit einer Beule heraus, und heute hat niemand eine. | The passage to the bell is as low as a kitchen table. Tall people come out of it with a bump, and nobody has one today.
+ort souffleur [-ludmilla]: Im Kasten liegt Ludmillas Strickzeug, noch warm. Sie hat den ganzen Abend mitgeflüstert, auch bei den Nummern ohne Text. | Ludmilla's knitting is in the prompt box, still warm. She whispered along all evening, even in the acts that have no words.
+ort requisite [links]: Eine Feile liegt links vom Schraubstock, und links steht auch der Becher mit dem kalten Kakao. | A file lies to the left of the vice, and the mug of cold cocoa stands on the left as well.
+ort maske [-melusine]: Melusine hat Don Zinnober den Bart gefärbt. Das dauert eine Stunde, und weglaufen darf dabei keiner von beiden. | Melusine was dyeing Don Zinnober's beard. It takes an hour, and neither of them is allowed to run away.
+loesung purzel: Ich war es. Sie hat geschnarrt wie ein alter Wecker, und zwar schon seit Jahren. | It was me. It has been rattling like an old alarm clock, and for years now.
+loesung purzel: Jetzt ist der Klöppel glatt gefeilt. Hört ihr? Wie am allerersten Abend. | Now the clapper is filed smooth. Do you hear that? Just like on the very first night.
+loesung philomena: Woher weißt du, wie sie am allerersten Abend geklungen hat? Da warst du noch in der Schule. | How do you know what it sounded like on the very first night? You were still at school.
+loesung purzel: Das hat mir einer erzählt. Einer mit gutem Gehör. | Somebody told me. Somebody with good ears.
+zettel: Beim dritten Klingeln geht das Licht aus. Es schnarrt so, dass ich davor immer zusammenzucke. Kann man da etwas tun? L. | At the third bell the lights go down. It rattles so badly that I always jump. Can anything be done? L.
+
+== stuhl
+titel: Der Stuhl in Reihe neun | The Seat in Row Nine
+vorspiel: Heute haben wir einen Platz zu wenig. In Reihe neun, ganz außen, steht ein Küchenhocker. | We are one seat short tonight. In row nine, right at the end, there is a kitchen stool.
+vorspiel: Der richtige Stuhl war gestern noch da, mit rotem Samt und einer Schraube, die knarrt. | The proper seat was there yesterday, with red velvet and one screw that creaks.
+vorspiel: Man stiehlt doch keinen Stuhl. Man setzt sich darauf, dafür ist er gemacht. | Nobody steals a seat. You sit on it, that is what it is for.
+vorspiel: Findet heraus, wer ihn hat. Die Karte für diesen Platz ist nämlich verkauft. | Find out who has it. The ticket for that seat has been sold, you see.
+tat: pankraz
+sagt pankraz: Ein Stuhl? Welcher Stuhl? Wir haben zweihundert Stühle, die sehen alle gleich aus. | A seat? Which seat? We have two hundred seats, and they all look alike.
+sagt zinnober: Wenn ich etwas verschwinden lasse, taucht es wieder auf. Meistens. | When I make something vanish, it comes back again. Usually.
+sagt adelgunde: Es waren zweihundert Stühle. Jetzt sind es hundertneunundneunzig und ein Hocker. Ich habe mich nicht verzählt. | There were two hundred seats. Now there are a hundred and ninety-nine and a stool. I have not miscounted.
+sagt hyazinth: Mir ist es zuerst aufgefallen. Da war plötzlich ein Loch im Licht. | I noticed it first. Suddenly there was a hole in the light.
+sagt kassandra: Reihe neun ist verkauft. Mehr sage ich nicht, und das fällt mir schwer. | Row nine is sold. I will say no more, and that is hard for me.
+ort loge [quietscht]: Auf dem Gang zieht sich ein Streifen über den Boden. So einen macht nur Gummi, wenn jemand etwas Schweres rückwärts schleppt. | A streak runs along the corridor floor. Only rubber leaves a mark like that, when somebody drags something heavy backwards.
+ort kasse [-kassandra]: Kassandra hat das Kleingeld gestapelt. Der Turm reicht bis zum Fenster, und er steht nur, wenn man zwei Stunden lang nicht wackelt. | Kassandra has been stacking the small change. The tower reaches the window, and it only stands if you do not wobble for two hours.
+ort requisite [rechts]: Vier Schrauben liegen ordentlich in einer Schale. Der Schraubenzieher hat eine Mulde für den rechten Daumen, und sie ist noch warm. | Four screws lie neatly in a dish. The screwdriver has a hollow for the right thumb, and it is still warm.
+ort licht [-hyazinth]: Funzel hat die ganze Zeit das Loch in Reihe neun angeleuchtet, damit niemand hineinfällt. Man sah ihn von überall. | Funzel kept his light on the gap in row nine the whole time, so that nobody would fall in. You could see him from everywhere.
+ort garderobe [-zinnober]: Don Zinnober hat dem Kaninchen vorgelesen, drei Kapitel. Die Garderobenfrau hat zugehört und will jetzt wissen, wie es ausgeht. | Don Zinnober was reading to the rabbit, three chapters. The cloakroom lady listened in and now wants to know how it ends.
+ort schnuerboden [gross]: Am Flaschenzug hängt ein Gurt, breit genug für einen Stuhl. Er ist so hoch eingehakt, dass Kassandra eine Leiter bräuchte, und hier steht keine. | A strap hangs from the pulley, wide enough for a seat. It is hooked so high that Kassandra would need a ladder, and there is none.
+ort graben [-adelgunde]: Tante Adelgunde hat den Musikern Kekse gebracht, abgezählt. Einer fehlte, also hat sie dreimal von vorn angefangen. | Aunt Adelgunde brought the musicians biscuits, counted out. One was missing, so she started again three times.
+loesung pankraz: Gut. Ich war es. Er hat geknarrt, jedes Mal, wenn sich im Dunkeln einer gesetzt hat. | Fine. It was me. It creaked every time somebody sat down in the dark.
+loesung philomena: Im Dunkeln setzt sich bei uns niemand. Da sitzen alle schon. | Nobody sits down in the dark here. They are all sitting by then.
+loesung pankraz: Genau. Deshalb hört man es ja so gut. | Exactly. That is why you can hear it so well.
+loesung pankraz: Er steht wieder da. Neue Schraube, neuer Samt, und er knarrt nicht mehr. Leider, sagt Funzel, ihm hat es gefallen. | It is back in its place. New screw, new velvet, and no more creaking. A pity, says Funzel, who rather liked it.
+zettel: Reihe neun, ganz außen, knarrt. Das wird mich eines Tages verraten. L. | Row nine, the end seat, creaks. One day it will give me away. L.
+
+== plakat
+titel: Das alte Plakat | The Old Poster
+vorspiel: Im Foyer hängt eine Vitrine, und in der Vitrine hing unser allererstes Plakat. Jetzt hängt dort ein Nagel. | There is a glass case in the foyer, and in the case hung our very first poster. Now a nail hangs there.
+vorspiel: Es war nicht schön. Jemand hatte Theater ohne das erste E gedruckt, und der Elefant war gelogen. | It was not pretty. Somebody had printed Theatre without the first E, and the elephant was a lie.
+vorspiel: Aber es war vom ersten Abend. Damals habe ich noch die Mäntel angenommen. | But it was from the first night. In those days I was still taking the coats.
+vorspiel: Das Schloss ist heil, der Schlüssel hängt am Brett. Es war also jemand von uns. | The lock is intact, and the key is on its hook. So it was one of us.
+tat: kassandra
+sagt kassandra: Weg? Das habe ich kommen sehen. Aber ich sage ja nichts mehr. | Gone? I saw it coming. But I am not saying anything any more.
+sagt melusine: Ich male Gesichter, keine Plakate. Der Elefant war übrigens ein Pferd. | I paint faces, not posters. The elephant was a horse, by the way.
+sagt ludmilla: Ich habe gelesen. Leise. Meistens. | I was reading. Quietly. Mostly.
+sagt halbton: Ich habe Tuba geübt. Wer das nicht gehört hat, war nicht im Haus. | I was practising the tuba. Anyone who did not hear it was not in the building.
+sagt purzel: Ich habe geschlafen. Clowns schlafen viel, das ist die Erschöpfung vom Hinfallen. | I was asleep. Clowns sleep a lot, all that falling over wears you out.
+ort garderobe [laut]: Die Garderobenfrau hat nach dem zweiten Klingeln Schritte im Foyer gehört, hart wie Nüsse auf Stein. | After the second bell the cloakroom lady heard footsteps in the foyer, hard as nuts on stone.
+ort loge [klein]: Von hier sieht man die Vitrine. Davor steht ein Schemel, und der stand gestern noch in der Loge. | You can see the glass case from here. There is a footstool in front of it, and yesterday that stool was still in this box.
+ort requisite [rechts]: Der Schlüssel hängt am Brett, mit dem Bart nach rechts. Linkshänder hängen ihn andersherum, das ist der ewige Streit im Haus. | The key is on its hook with the teeth to the right. Left-handers hang it the other way round, it is the oldest quarrel in the house.
+ort maske [-melusine]: Melusine hat drei falsche Bärte gewaschen. Sie hängen nebeneinander auf der Leine und tropfen noch. | Melusine has washed three false beards. They hang side by side on the line and are still dripping.
+ort souffleur [-ludmilla]: Ludmilla hat im Kasten gelesen, mit der Taschenlampe. Vom Saal aus sah man das Licht, ohne eine einzige Pause. | Ludmilla was reading in the prompt box by torchlight. You could see the light from the hall, without a single break.
+ort graben [-halbton]: Halbton hat Tuba geübt. Niemand wollte es hören, alle haben es gehört, und es hat nicht aufgehört. | Halbton was practising the tuba. Nobody wanted to hear it, everybody heard it, and it did not stop.
+ort unterbuehne [-purzel]: Purzel schläft unter der Treppe auf einem Sack Konfetti. Bei jedem Schnarcher schneit es, und er liegt schon tief unter der Decke. | Purzel is asleep under the stairs on a sack of confetti. With every snore it snows, and he is well covered by now.
+loesung kassandra: Ich habe es in Sicherheit gebracht. Unten steht nämlich, wer damals durch den Abend führen sollte. | I took it somewhere safe. At the bottom, you see, it says who was meant to host the evening back then.
+loesung philomena: Das weiß ich doch. Der Ansager. Er kam zu spät, und auf einmal stand ich vor dem Vorhang. | I know that. The announcer. He was late, and suddenly there I was in front of the curtain.
+loesung kassandra: Die Ecke mit dem Namen hat jemand abgerissen. Sehr sauber, und schon vor langer Zeit. | Somebody has torn off the corner with the name. Very neatly, and a long time ago.
+loesung philomena: Ja. Das war ich. | Yes. That was me.
+zettel: Bitte hängt das alte Plakat ab. Mein Name stand darauf, und er hatte dort nichts verloren. L. | Please take down the old poster. My name used to be on it, and it had no business being there. L.
+
+== licht
+titel: Das Licht daneben | The Light Beside Her
+vorspiel: Habt ihr es gesehen? Ich stand im Licht, und neben mir stand auch ein Licht. Nur war darin niemand. | Did you see that? I was standing in the light, and next to me there was another light. Only nobody was in it.
+vorspiel: Die ganze Eröffnung über leuchtete der zweite Scheinwerfer auf ein leeres Stück Boden. | All through the opening the second spotlight shone on an empty bit of floor.
+vorspiel: Ich habe trotzdem Platz gelassen. Man weiß ja nie. | I left some room anyway. You never know.
+vorspiel: Der Scheinwerfer ist festgeschraubt, und zwar mit Absicht. Ich wüsste gern, mit wessen. | The spotlight has been screwed into place, and on purpose. I should like to know whose.
+tat: hyazinth
+sagt hyazinth: Ein Wackelkontakt. Das kommt vor. Das kommt sogar sehr genau an derselben Stelle vor. | A loose connection. It happens. It even happens in exactly the same spot.
+sagt halbton: Ich habe nach vorn geschaut, zu meinen Leuten. Hinter mir kann leuchten, wer will. | I was looking straight ahead, at my players. Behind me anyone may shine whatever they like.
+sagt pankraz: Oben ist mein Reich, Licht ist seines. Dazwischen liegt ein Kreidestrich. | Up there is my kingdom, light is his. There is a chalk line in between.
+sagt mirabelle: Hätte ich gewusst, dass da ein Licht frei ist, hätte ich mich hineingestellt. | Had I known there was a light going spare, I would have stood in it.
+sagt adelgunde: Zwei Lichter, eine Nichte. Das ist eines zu viel, das habe ich sofort gesehen. | Two lights, one niece. That is one too many, I saw it at once.
+ort licht [links]: Am Scheinwerfer hängt ein Handschuh gegen die Hitze. Es ist nur der linke, und er ist frisch angesengt. | A heatproof glove hangs on the spotlight. It is only the left one, and it is freshly singed.
+ort schnuerboden [-mirabelle,pankraz]: Mirabelle stand beim ersten Ton auf Kurbels Schultern. Damit weiß man von beiden, wo sie waren. | At the first note Mirabelle was standing on Kurbel's shoulders. So we know where both of them were.
+ort graben [-halbton]: Halbton hat dirigiert und sich dabei zweimal verbeugt. Von vorn konnte ihn niemand übersehen, und mehr will er auch nicht. | Halbton was conducting and bowed twice while doing it. Nobody could miss him from the front, and that is all he ever wants.
+ort unterbuehne [quietscht]: Unter der Leiter zum Licht liegt Staub. Darin steht der Abdruck einer Gummisohle, gestreift wie ein Zebra. | There is dust under the ladder to the lights. In it is the print of a rubber sole, striped like a zebra.
+ort kasse [-adelgunde]: Tante Adelgunde hat ihr Wechselgeld nachgezählt. Kassandra sagt, es war eine schöne Zeit, aber eine lange. | Aunt Adelgunde was checking her change. Kassandra says it was a lovely time, but a long one.
+ort souffleur [gross]: Ludmilla hat den Haken für den zweiten Scheinwerfer einmal selbst versucht. Mit kurzen Armen geht es nicht, sagt sie, auch nicht auf Zehenspitzen. | Ludmilla once tried the hook for the second spotlight herself. It cannot be done with short arms, she says, not even on tiptoe.
+ort garderobe [-pankraz]: Kurbels Jacke hängt hier, mit Leiterschein und Pausenbrot. Ohne beides steigt er nirgends hinauf, da ist er eigen. | Kurbel's jacket is hanging here, with his ladder licence and his sandwich. He climbs nothing without both, he is particular about that.
+loesung hyazinth: Es war kein Fehler. Ich habe geübt. | It was not a mistake. I was practising.
+loesung philomena: Was übt man an einem leeren Fleck? | What is there to practise on an empty spot?
+loesung hyazinth: Zwei Kegel nebeneinander, ohne dass sie sich schubsen. Für zwei Leute. | Two circles side by side without them shoving each other. For two people.
+loesung philomena: Wir sind aber nur eine. | But there is only one of me.
+loesung hyazinth: Ja. Noch. | Yes. So far.
+zettel: Ein Licht für sie. Und daneben ein kleines, nicht zu hell, für jemanden, der nur kurz stört. L. | One light for her. And beside it a small one, not too bright, for somebody who will only be in the way for a moment. L.
+
+== walzer
+titel: Der falsche Walzer | The Wrong Waltz
+vorspiel: Eigentlich beginnen wir mit einem Marsch. Heute kam aus dem Graben ein Walzer, und zwar ein alter. | We usually open with a march. Tonight a waltz came out of the pit, and an old one at that.
+vorspiel: Auf allen Pulten lagen andere Noten. Die Kapelle spielt, was vor ihr liegt, das ist ihre große Stärke. | There was different music on every stand. The band plays whatever is put in front of it, that is its great strength.
+vorspiel: Ich habe mich beim Ansagen ein wenig gewiegt. Das kommt sonst nicht vor. | I swayed a little while announcing. That does not normally happen.
+vorspiel: Wer hat die Noten vertauscht? Ich will nicht schimpfen. Ich will nur wissen, woher er dieses Stück hat. | Who swapped the music? I do not want to scold. I only want to know where they got that piece.
+tat: halbton
+sagt halbton: Mir hat jemand die Noten vertauscht! Mir! | Somebody swapped my music! Mine!
+sagt melusine: Ich habe Purzel die Tränen nachgemalt. Das ging nur langsam, er war so fröhlich. | I was touching up Purzel's tears. It took a while, he was in such a good mood.
+sagt zinnober: Ich habe das Kaninchen gesucht. Es ist besser im Verschwinden als ich. | I was looking for the rabbit. It is better at vanishing than I am.
+sagt hyazinth: Ich höre Musik nur mit den Augen. Walzer sind eher gelb. | I only hear music with my eyes. Waltzes are rather yellow.
+sagt kassandra: Ich habe einer Reisegruppe die Zukunft vorhergesagt. Danach wollte sie das Geld zurück. | I was telling a coach party their future. Afterwards they wanted their money back.
+ort graben [links]: Auf dem Pult sind Bleistiftnotizen, alle verwischt. So sieht es aus, wenn die linke Hand über das Geschriebene fährt. | There are pencil notes on the stand, all of them smudged. That is what happens when the left hand follows its own writing.
+ort requisite [laut]: Die Notenkiste steht auf Steinboden. Ludmilla hat von dort Absätze gehört, dann ein Summen, dann wieder Absätze. | The music chest stands on a stone floor. Ludmilla heard heels from there, then humming, then heels again.
+ort loge [gross]: Die alten Noten lagen oben auf dem Logenschrank. Dort liegt Staub, nur an einer Stelle nicht, und einen Stuhl gibt es hier nicht. | The old music was kept on top of the wardrobe in the box. There is dust up there, except in one spot, and there is no chair here.
+ort maske [-melusine]: Purzel hat drei Paar Tränen, und nur das letzte ist trocken. Melusine kam eine Stunde lang nicht von ihm los. | Purzel has three pairs of tears, and only the last pair is dry. Melusine could not get away from him for an hour.
+ort licht [-hyazinth]: Funzel hat zwölf Scheinwerfer geputzt, einen nach dem anderen. Alle zwölf glänzen, und in jedem spiegelt sich ein sehr müder Beleuchter. | Funzel has polished twelve spotlights, one after the other. All twelve are gleaming, and each one reflects a very tired lighting man.
+ort kasse [-kassandra]: Die Reisegruppe steht noch immer an der Kasse. Sie bestätigt alles, auch die Dinge, die erst nächste Woche passieren. | The coach party is still at the box office. They confirm everything, including the things that will not happen until next week.
+ort unterbuehne [-zinnober]: Don Zinnober hat das Kaninchen unter der Bühne gesucht und laut gerufen. Am Ende hat es ihn gefunden. | Don Zinnober was calling for the rabbit under the stage, very loudly. In the end it found him.
+loesung halbton: Ich habe mich selbst bestohlen. Da verdächtigt einen niemand, dachte ich. | I robbed myself. I thought nobody would suspect me then.
+loesung philomena: Woher hast du diesen Walzer, Florestan? | Where did you get that waltz, Florestan?
+loesung halbton: Zu dem haben hier einmal zwei Leute getanzt, bevor die Bühne fertig war. Auf losen Brettern, zwischen Farbeimern. | Two people once danced to it here, before the stage was finished. On loose boards, between pots of paint.
+loesung philomena: Das wissen nur zwei Leute. | Only two people know about that.
+loesung halbton: Drei. Einer musste ja spielen. | Three. Somebody had to play.
+zettel: Spielt einmal den alten Walzer. Ich möchte sehen, ob sie noch mit dem Fuß wippt. L. | Play the old waltz just once. I want to see whether she still taps her foot. L.
+
+== blumen
+titel: Blumen ohne Karte | Flowers Without a Card
+vorspiel: Jeden Abend liegt am Bühneneingang ein Strauß Kornblumen für mich. Nie steht dabei, von wem. | Every evening there is a bunch of cornflowers for me at the stage door. It never says who they are from.
+vorspiel: Heute steckte zum ersten Mal ein Umschlag darin. Die Garderobenfrau hat ihn gesehen, ich nicht mehr. | Tonight, for the first time, there was an envelope in it. The cloakroom lady saw it, but by the time I came it was gone.
+vorspiel: Zwanzig Jahre lang war es mir recht, dass ich es nicht weiß. Heute hätte ich gern selbst entschieden. | For twenty years I was happy not to know. Tonight I would have liked to decide for myself.
+vorspiel: Wer hat meine Post? | Who has my post?
+tat: ludmilla
+sagt ludmilla: Ich habe nichts gelesen. Also, nichts davon. Also, fast nichts. | I did not read anything. Well, none of it. Well, almost none.
+sagt mirabelle: Blumen wirft man mir hinauf. Umschläge kommen nicht so hoch. | People throw flowers up to me. Envelopes do not get that high.
+sagt adelgunde: Es sind immer elf Kornblumen. Ein gerader Strauß wäre ordentlicher, aber er meint es gut. | There are always eleven cornflowers. An even number would be tidier, but he means well.
+sagt kassandra: Ich weiß, von wem sie sind. Ich habe es vorhergesehen, und außerdem hat er bei mir gewechselt. | I know who they are from. I foresaw it, and besides, he got his change from me.
+sagt melusine: Ich habe Pinsel gewaschen. Von Post bekommt man nur trockene Hände. | I was washing brushes. Post only gives you dry hands.
+ort garderobe [leise]: Die Blumen standen neben der Garderobenfrau. Sie hat niemanden kommen hören, und sie hört sonst sogar, wenn jemand falsch atmet. | The flowers stood next to the cloakroom lady. She heard nobody coming, and she usually hears it when somebody breathes incorrectly.
+ort requisite [rechts]: Hier liegt der Umschlag, leer und sehr sauber aufgeschnitten. Die Schere daneben ist eine gewöhnliche, für die rechte Hand. | The envelope is here, empty and very neatly cut open. The scissors beside it are ordinary ones, for the right hand.
+ort loge [-adelgunde]: Tante Adelgunde hat den Saal gezählt, vor und nach dem Dunkelwerden. Beim zweiten Mal war es einer mehr, und das beschäftigt sie sehr. | Aunt Adelgunde counted the audience, before and after the lights went down. The second time there was one more, and it is troubling her.
+ort schnuerboden [-mirabelle]: Mirabelle hing am Seil und hat ein Kreuzworträtsel gelöst. Kurbel hat die Fragen hinaufgerufen und kann jetzt drei Flüsse mit O. | Mirabelle was hanging from her rope doing a crossword. Kurbel shouted up the questions and now knows three rivers beginning with O.
+ort kasse [-kassandra]: Kassandra hatte Abrechnung. Dabei darf niemand sprechen, auch sie nicht, und man hat sie in dieser Zeit sehr deutlich schweigen gehört. | Kassandra was doing the accounts. Nobody may speak then, not even she, and one could very clearly hear her being silent.
+ort licht [klein]: Auf der Treppe zum Licht sitzt man gut zum Lesen. In Funzels Kopfhöhe hängt ein Spinnennetz, und es ist heil. | The stairs to the lights are a good place to read. At the height of Funzel's head there is a cobweb, and it is unbroken.
+ort maske [-melusine]: Vierzig Pinsel liegen hier zum Trocknen, der Größe nach. Wer Melusine dabei stört, bekommt einen Schnurrbart, und Halbton hat jetzt einen. | Forty brushes are drying here, in order of size. Anyone who disturbs Melusine gets a moustache, and Halbton now has one.
+loesung ludmilla: Ich lese eben alles, das ist mein Beruf. Und dann stand da ein Name. | I read everything, it is my job. And then there was a name.
+loesung ludmilla: Ich hätte ihn dir gern vorgesagt. Aber du hast nicht gefragt. | I would gladly have prompted you. But you did not ask.
+loesung philomena: Weißt du, Ludmilla, manchmal fragt man nicht, weil man es schon weiß. | You know, Ludmilla, sometimes people do not ask because they already know.
+loesung ludmilla: Dann behalte ich den Umschlag und du die Blumen. | Then I shall keep the envelope and you the flowers.
+zettel: Zwanzig Jahre Kornblumen, und heute habe ich aus Versehen unterschrieben. Bitte lasst den Umschlag verschwinden. Schnell. L. | Twenty years of cornflowers, and today I signed my name by accident. Please make the envelope disappear. Quickly. L.
+
+== knopf
+titel: Ein Knopf zu viel | One Button Too Many
+vorspiel: Meine Tante hat ein Glas voller Knöpfe. Sie zählt es vor jeder Vorstellung, das beruhigt sie. | My aunt has a jar full of buttons. She counts them before every show, it calms her down.
+vorspiel: Heute ist sie nicht ruhig. Es ist nämlich kein Knopf zu wenig, es ist einer zu viel. | Tonight she is not calm. There is not a button missing, you see, there is one too many.
+vorspiel: Er ist aus Silber, und eine kleine Theatermaske ist darauf. Hier im Haus trägt niemand solche Knöpfe. | It is made of silver, with a tiny theatre mask on it. Nobody in this house wears buttons like that.
+vorspiel: Nicht mehr. Findet bitte heraus, wer ihn hineingeworfen hat. | Not any more. Please find out who dropped it in.
+tat: adelgunde
+sagt adelgunde: Hundertfünf! Ich habe mein Leben lang hundertvier. Hier geht es nicht mit rechten Dingen zu. | A hundred and five! I have had a hundred and four all my life. Something is not right here.
+sagt zinnober: Ich ziehe Münzen aus Ohren. Knöpfe sind mir zu persönlich. | I pull coins out of ears. Buttons are too personal for me.
+sagt ludmilla: Ich habe Halsweh. Bitte lest es von meinen Lippen. | I have a sore throat. Please read my lips.
+sagt purzel: Meine Knöpfe sind groß wie Untertassen. Die passen in kein Glas. | My buttons are the size of saucers. They would not fit into any jar.
+sagt pankraz: Ich habe Donner gemacht. Da hört man keinen Knopf fallen. | I was making thunder. You cannot hear a button drop through that.
+ort loge [leise]: Unter dem Glas schläft das Kaninchen. Es springt auf, sobald jemand mit harten oder quietschenden Schuhen kommt, und es schläft noch immer. | The rabbit is asleep under the jar. It leaps up whenever somebody comes in hard or squeaky shoes, and it is still asleep.
+ort requisite [rechts]: Der Deckel ist so fest zugedreht, wie es nur eine rechte Hand kann. Purzel hat es mit links versucht und dann das Glas beschimpft. | The lid is screwed on as tightly as only a right hand can. Purzel tried it with his left and then insulted the jar.
+ort schnuerboden [-pankraz]: Kurbel hat am Donnerblech ein Gewitter geprobt. Es war schwer, lang und ohne Unterbrechung, sagt der Regenschirm der Garderobenfrau. | Kurbel was rehearsing a storm on the thunder sheet. It was heavy, long and without a break, says the cloakroom lady's umbrella.
+ort souffleur [-ludmilla]: Ludmilla schreibt heute alles auf Kärtchen. Es sind neunzig, die Tinte ist frisch, und den Kasten hat sie nicht verlassen. | Ludmilla is writing everything on cards today. There are ninety, the ink is fresh, and she has not left her box.
+ort maske [-purzel]: Purzel klebt mit beiden Händen an seiner neuen Perücke. Melusine sagt, der Leim hält genau das, was auf der Dose steht. | Purzel is stuck to his new wig with both hands. Melusine says the glue does exactly what it says on the tin.
+ort garderobe [gross]: Am Nachmittag stand das Glas ganz oben auf dem Schrank, damit niemand herankommt. Es kam aber jemand heran, und eine Leiter gibt es hier nicht. | In the afternoon the jar was right on top of the wardrobe, so that nobody could reach it. Somebody did, and there is no ladder here.
+ort kasse [-zinnober]: Don Zinnober wollte Karten mit einem Taschentuchtrick bezahlen. Kassandra hat ihn festgehalten, bis echtes Geld kam. | Don Zinnober tried to pay for tickets with a handkerchief trick. Kassandra kept hold of him until real money appeared.
+loesung adelgunde: Natürlich war ich es. Wer sonst darf an mein Glas? | Of course it was me. Who else is allowed near my jar?
+loesung philomena: Und warum schlägst du dann Alarm? | Then why did you raise the alarm?
+loesung adelgunde: Weil du sonst nie gefragt hättest. Ich habe ihn in Reihe neun gefunden, unter dem Stuhl. | Because you would never have asked otherwise. I found it in row nine, under the seat.
+loesung philomena: Solche Knöpfe hatte nur ein einziger Frack in diesem Haus. | Only one tailcoat in this house ever had buttons like that.
+zettel: Mir fehlt ein Knopf vom Frack. Falls ihn jemand findet: Ich brauche den Frack noch ein einziges Mal. L. | I have lost a button from my tailcoat. If anyone finds it: I need that coat just one more time. L.
+
+== falltuer
+titel: Die Falltür | The Trapdoor
+vorspiel: Ich sage gerade guten Abend, da geht neben mir die Falltür auf. Ganz langsam. Dann geht sie wieder zu. | I am just saying good evening when the trapdoor next to me opens. Very slowly. Then it closes again.
+vorspiel: Es kam niemand heraus. Das Publikum hat geklatscht, denn das Publikum ist höflich. | Nobody came out. The audience clapped, because the audience is polite.
+vorspiel: Diese Klappe ist seit zwanzig Jahren nicht benutzt worden. Sie hat nicht einmal gequietscht. | That trapdoor has not been used for twenty years. It did not even squeak.
+vorspiel: Da unten war jemand. Ich möchte wissen, wer, und ich möchte wissen, wozu. | Somebody was down there. I want to know who, and I want to know what for.
+tat: zinnober
+sagt zinnober: Eine Falltür? Zauberer von Rang brauchen so etwas nicht. Fast nie. | A trapdoor? Magicians of standing do not need such things. Hardly ever.
+sagt pankraz: Ich hing im Mond. Wer einmal im Mond hängt, kommt so schnell nicht heraus. | I was stuck in the moon. Once you are stuck in the moon, you do not get out in a hurry.
+sagt halbton: Ich hatte Schluckauf. Es war der längste Marsch meines Lebens. | I had the hiccups. It was the longest march of my life.
+sagt kassandra: Ich habe mich gestritten, und zwar gern. | I was having an argument, and I enjoyed it.
+sagt mirabelle: Ich gehe nach oben, nie nach unten. Das ist eine Frage der Haltung. | I go up, never down. It is a matter of attitude.
+ort unterbuehne [laut]: Der Teppich ist weggerollt. Auf dem blanken Stein hat Purzel Schritte gehört, klack und klack, hin und zurück und wieder hin. | The carpet has been rolled away. On the bare stone Purzel heard footsteps, click and click, there and back and there again.
+ort requisite [rechts]: An der Kurbel der Falltür ist frisches Öl. Darin steht der Abdruck einer Hand, einer rechten, mit einem großen Ring. | There is fresh oil on the trapdoor crank. In it is the print of a hand, a right one, with a large ring.
+ort schnuerboden [-pankraz]: Der Mond hängt schief, und Kurbel hängt darin. Er repariert ihn von innen und bittet um eine Banane. | The moon is hanging crooked, and Kurbel is hanging inside it. He is repairing it from within and asks for a banana.
+ort graben [-halbton]: Halbton hatte Schluckauf, mitten im Marsch. Die Kapelle hat ihn mitgespielt, und man hört ihn auf jeder Eins. | Halbton had the hiccups in the middle of the march. The band played along, and you can hear them on every first beat.
+ort loge [gross]: Von oben sieht man, wie hoch der Riegel der Klappe sitzt. Mirabelle ist einmal gesprungen und hat danach das Seil verlangt. | From above you can see how high the bolt of the trapdoor is. Mirabelle once tried jumping and then asked for her rope.
+ort kasse [-kassandra]: Kassandra hat mit einem Herrn gestritten, der Reihe neun wollte. Die ist aber verkauft, und das ist sie jeden Abend. | Kassandra was arguing with a gentleman who wanted row nine. But it is sold, and it is sold every evening.
+ort garderobe [-mirabelle]: Mirabelle hat sich beim Spagat einen Schuh zerrissen und wartet auf Ersatz. Barfuß geht sie nirgendwohin, der Boden ist ihr zu ehrlich. | Mirabelle tore a shoe doing the splits and is waiting for another. She goes nowhere barefoot, the floor is too honest for her.
+loesung zinnober: Ein Zauberer verrät nie, wie es geht. Aber gut. Es gibt einen Gang. | A magician never reveals how it is done. But very well. There is a passage.
+loesung zinnober: Von Reihe neun unter der Bühne hindurch bis vor den Vorhang. Vierzig Sekunden. Mit Hut dreiundvierzig. | From row nine, under the stage, right up to the front of the curtain. Forty seconds. Forty-three with a hat.
+loesung philomena: Und wer soll da hindurch? | And who is supposed to use it?
+loesung zinnober: Jemand, der den Weg durch die Mitte nicht schafft, weil ihm die Knie zittern. Ich sage nicht, wer. Berufsgeheimnis. | Somebody who cannot manage the centre aisle because his knees are shaking. I shall not say who. Trade secret.
+zettel: Gibt es einen Weg nach vorn, auf dem mich niemand sieht, bevor ich da bin? L. | Is there a way to the front where nobody can see me until I have arrived? L.
+
+== zeile
+titel: Die falsche Zeile | The Wrong Line
+vorspiel: Ich lese meine Ansagen von Karten ab. Das ist kein Geheimnis, das ist Handwerk. | I read my announcements from cards. That is no secret, that is craftsmanship.
+vorspiel: Heute stand auf der zweiten Karte ein Satz, den ich nicht geschrieben habe. Ich habe ihn trotzdem vorgelesen. | Tonight the second card had a line on it that I did not write. I read it out all the same.
+vorspiel: Er hieß: Und nun begrüßt bitte meinen Mann. Der Saal hat geklatscht, und dann kam niemand. | It said: and now please welcome my husband. The audience clapped, and then nobody came.
+vorspiel: Meine Karten liegen vor der Vorstellung in meiner Garderobe. Wer war da drin? | Before the show my cards are in my dressing room. Who was in there?
+tat: mirabelle
+sagt mirabelle: Schreiben? Ich mache einen Handstand, mit den Händen habe ich da genug zu tun. | Writing? I do handstands, my hands are quite busy enough.
+sagt ludmilla: Ich sage vor, was da steht. Ich schreibe nicht vor, was da steht. | I prompt what is written. I do not write what is prompted.
+sagt melusine: Halbton bekam eine neue Stirnlocke. Er wollte sie kühner, dann wieder weniger kühn. | Halbton was getting a new forelock. He wanted it bolder, and then less bold again.
+sagt hyazinth: Ich habe Kurbel den Kurzschluss erklärt. Er hat ihn jetzt verstanden, wir alle haben ihn gesehen. | I was explaining short circuits to Kurbel. He understands them now, we all saw it.
+sagt adelgunde: Ich habe gestrickt. Fragt den Schal. | I was knitting. Ask the scarf.
+ort souffleur [links]: Hier liegt die Karte. Die Tinte ist verschmiert, wie bei allen, die mit der linken Hand über das Nasse wischen. | The card is here. The ink is smeared, as it is with everyone whose left hand wipes across the wet words.
+ort garderobe [leise]: Philomena saß selbst hinter dem Wandschirm. Sie hat nichts gehört, und hier knarrt sonst alles, sobald jemand richtig auftritt. | Philomena herself was sitting behind the screen. She heard nothing, and everything creaks in here as soon as anyone treads properly.
+ort schnuerboden [klein]: Vom Schnürboden führt ein Luftschacht zur Garderobe. Darin steckt eine Haarnadel, und breiter als ein Koffer ist er nicht. | An air duct leads from up here to the dressing room. There is a hairpin in it, and it is no wider than a suitcase.
+ort maske [-melusine]: Halbtons Stirnlocke hat vierzig Minuten gedauert. Er ist zufrieden, Melusine sitzt daneben und atmet in eine Papiertüte. | Halbton's forelock took forty minutes. He is satisfied, and Melusine is sitting next to him, breathing into a paper bag.
+ort licht [-hyazinth]: Funzel hat hier oben einen Kurzschluss vorgeführt, für Kurbel, mit Zeichnungen. Danach saßen beide lange im Dunkeln und haben sich entschuldigt. | Funzel demonstrated a short circuit up here, for Kurbel, with drawings. Afterwards the two sat in the dark for a long time and apologised.
+ort loge [-adelgunde]: Der Schal ist seit gestern um eine Elle gewachsen. Tante Adelgunde hat jede Masche gezählt und das Ergebnis angestickt. | The scarf has grown by a yard since yesterday. Aunt Adelgunde has counted every stitch and embroidered the total.
+ort graben [-ludmilla]: Ludmilla saß bei den Musikern und hat die Einsätze geflüstert. Der Paukist hat sich bedankt, laut und an der falschen Stelle. | Ludmilla sat with the musicians and whispered their cues. The drummer thanked her, loudly and in the wrong place.
+loesung mirabelle: Ich war es. Ich wollte sehen, was du für ein Gesicht machst. | It was me. I wanted to see what sort of face you would make.
+loesung philomena: Und? | And?
+loesung mirabelle: Du hast gelächelt. Eine Sekunde lang. Von oben sieht man so etwas. | You smiled. For one second. You can see that sort of thing from above.
+loesung philomena: Mein Mann arbeitet abends, seit zwanzig Jahren. Er hat noch keine einzige Vorstellung gesehen. Sagt er. | My husband works in the evenings, and has done for twenty years. He has never seen a single show. So he says.
+zettel: Ob sie meinen Namen wohl noch einmal vor allen Leuten sagen würde? Nein, vergesst es. Das war nur so ein Gedanke. L. | Would she ever say my name in front of everyone again, I wonder? No, forget it. It was only a thought. L.
+
+== reihe
+titel: Das Kassenbuch | The Ticket Ledger
+vorspiel: Heute wollte ich etwas nachschlagen. Nur eine Kleinigkeit: Wer sitzt eigentlich in Reihe neun, ganz außen? | Tonight I wanted to look something up. Just a detail: who actually sits in row nine, at the very end?
+vorspiel: Kassandra schreibt alles in ein dickes Buch, seit dem ersten Abend. Es lag immer unter dem Kassenfenster. | Kassandra writes everything down in a thick book, and has done since the first night. It was always under the box office window.
+vorspiel: Heute liegt dort eine Banane. | Tonight there is a banana.
+vorspiel: Auf einmal haben hier alle sehr viel zu tun, und niemand sieht mich an. Hilft wenigstens ihr mir? | All of a sudden everybody here is terribly busy, and nobody will look at me. Will at least you help me?
+tat: purzel
+sagt purzel: Ein Buch? Ich kann gar nicht lesen. Also, heute nicht. | A book? I cannot even read. Well, not today.
+sagt kassandra: Ich wusste, dass du das eines Tages fragst. Ich hatte allerdings auf morgen getippt. | I knew you would ask that one day. Mind you, I had put my money on tomorrow.
+sagt zinnober: Ich war unten und habe geprobt. Fragt nicht, was. Fragt überhaupt nicht. | I was downstairs, rehearsing. Do not ask what. Do not ask at all.
+sagt hyazinth: Ich habe zwei Lichter eingerichtet. Eines für dich. Und eines. | I was setting up two lights. One for you. And one.
+sagt mirabelle: Ich prüfe mein Seil. Bei Seilen zählt jeder Meter. | I am checking my rope. With ropes every yard counts.
+ort kasse [links]: Neben dem Fenstergriff klebt Schminke. Es ist der Abdruck eines Daumens, und zwar eines linken. | There is greasepaint next to the window handle. It is the print of a thumb, and a left one.
+ort garderobe [quietscht]: Die Garderobenfrau hat ein Quietschen gehört und auf die Tür geschoben. Die Tür ist aber seit gestern beim Schreiner. | The cloakroom lady heard a squeak and blamed the door. But the door has been at the joiner's since yesterday.
+ort licht [-hyazinth]: Funzel hat zwei Lichter eingestellt, und Kurbel stand Probe. Er musste zwanzig Minuten lang jemand anderes sein. | Funzel was adjusting two lights, and Kurbel stood in. He had to be somebody else for twenty minutes.
+ort requisite [klein]: Das Buch steckt ganz unten hinter den Pappbäumen. So tief kriecht nur hinein, wer dafür nicht in der Mitte klappen muss. | The book is right at the bottom, behind the cardboard trees. Only somebody who need not fold in the middle can crawl in there.
+ort schnuerboden [-mirabelle]: Mirabelle hat ihr Seil geprüft und jeden Meter laut gezählt. Bei sechzig kam Beifall aus dem Graben. | Mirabelle was checking her rope and counting every yard aloud. At sixty there was applause from the pit.
+ort loge [-kassandra]: Kassandra sitzt bei Tante Adelgunde und beichtet. Reihe neun, der Platz außen, jeden Abend verkauft, immer an denselben. | Kassandra is sitting with Aunt Adelgunde and confessing. Row nine, the end seat, sold every evening, always to the same person.
+ort unterbuehne [-zinnober]: Don Zinnober stoppt im Gang die Zeit. Achtunddreißig Sekunden, neuer Rekord. Das Kaninchen war schneller, aber es trägt keinen Frack. | Don Zinnober is timing himself in the passage. Thirty-eight seconds, a new record. The rabbit was faster, but it does not wear tails.
+loesung purzel: Ich bin Clown, ich kann nichts für mich behalten. Da habe ich lieber das Buch behalten. | I am a clown, I cannot keep anything to myself. So I kept the book instead.
+loesung philomena: Purzel. Wer sitzt da? | Purzel. Who sits there?
+loesung purzel: Einer, der erst kommt, wenn es dunkel ist. Und der immer als Erster klatscht. | Somebody who only comes once it is dark. And who is always the first to clap.
+loesung philomena: Einen halben Takt zu früh. Ja. Das ist mir aufgefallen. | Half a beat too early. Yes. I had noticed.
+zettel: Morgen sind es genau zwanzig Jahre. Drückt mir die Daumen, und stellt mir bitte einen Wecker. Am besten zwei. L. | Tomorrow it will be exactly twenty years. Keep your fingers crossed, and please set me an alarm. Preferably two. L.
+
+== uhren
+titel: Fünf Minuten | Five Minutes
+vorspiel: Heute vor zwanzig Jahren hat hier jemand gefehlt, und ich bin vor den Vorhang getreten. Fünf Minuten zu spät ging es los. | Twenty years ago tonight somebody was missing here, and I stepped out in front of the curtain. We started five minutes late.
+vorspiel: Heute stimmt wieder etwas nicht. Alle Uhren im Haus gehen fünf Minuten nach, jede einzelne, auf die Sekunde gleich. | Tonight something is wrong again. Every clock in the house is five minutes slow, every single one, exact to the second.
+vorspiel: Das kann kein Zufall sein. So einig waren sich unsere Uhren noch nie. | That cannot be a coincidence. Our clocks have never agreed on anything before.
+vorspiel: Schaut euch noch einmal um, ein letztes Mal. Und verdächtigt bitte alle. Wirklich alle. | Take one more look around, one last time. And please suspect everybody. Really everybody.
+tat: philomena
+sagt philomena: Ich stehe heute selbst auf der Liste. Das gehört sich so. | I am on the list myself tonight. It is only proper.
+sagt adelgunde: Ich zähle Knöpfe, keine Minuten. Minuten halten nicht still. | I count buttons, not minutes. Minutes will not keep still.
+sagt halbton: Eine Uhr anfassen? Ich bin die Uhr. Alle richten sich nach mir. | Touch a clock? I am the clock. Everybody follows me.
+sagt mirabelle: Fünf Minuten sind lang, wenn man sie auf einem Bein verbringt. | Five minutes are long if you spend them on one leg.
+sagt pankraz: Der Vorhang klemmt nicht mehr. Fragt mich etwas anderes, sonst werde ich weich. | The curtain does not jam any more. Ask me about something else, or I shall go soft.
+ort graben [links]: Auf dem Glas der Orchesteruhr sind Fingerspuren. Sie zeigen nach rechts, also kam die Hand von links. | There are fingermarks on the glass of the pit clock. They point to the right, so the hand came from the left.
+ort loge [gross]: Die Uhr über der Loge hängt sehr hoch. Klettern musste niemand, denn der Staub auf dem Geländer ist unberührt. | The clock above the box hangs very high. Nobody had to climb, because the dust on the railing is undisturbed.
+ort unterbuehne [leise]: Purzel hat genau unter der Uhr geschlafen. Ihn weckt jeder Absatz und jede Gummisohle, und er schläft noch immer. | Purzel was asleep right under the clock. Any heel and any rubber sole wakes him, and he is still sleeping.
+ort schnuerboden [-pankraz]: Kurbel hat den Vorhang geölt, Rolle für Rolle. Er läuft zum ersten Mal, und Kurbel sitzt daneben und schnieft. | Kurbel has oiled the curtain, pulley by pulley. It runs for the first time, and Kurbel is sitting beside it, sniffling.
+ort requisite [-adelgunde]: Tante Adelgunde hat Stühle für die Feier gezählt. Es soll einer mehr sein als sonst, und mehr sagt sie nicht. | Aunt Adelgunde has been counting chairs for the party. There must be one more than usual, and that is all she will say.
+ort souffleur [-halbton]: Halbton hat den alten Walzer geübt, nur gesummt. Ludmilla hat ihm die Töne vorgesagt, und beide hatten nasse Augen. | Halbton was practising the old waltz, just humming it. Ludmilla prompted him the notes, and both of them had tears in their eyes.
+ort garderobe [philomena,adelgunde]: Der Schlüssel zu allen Uhren hängt in Philomenas Garderobe. Hinein darf nur sie, und ihre Tante geht trotzdem hinein. | The key to all the clocks hangs in Philomena's dressing room. Only she may enter, and her aunt goes in regardless.
+loesung philomena: Ja, ich. Alle Uhren im Haus, fünf Minuten zurück. Das hat den ganzen Nachmittag gedauert. | Yes, me. Every clock in the house, back by five minutes. It took all afternoon.
+loesung philomena: Hier kommt nämlich jemand seit zwanzig Jahren fünf Minuten zu spät. Er denkt, ich merke es nicht. | You see, somebody has been coming here five minutes late for twenty years. He thinks I do not notice.
+loesung philomena: Heute soll er einmal pünktlich sein. | Tonight, for once, he shall be on time.
+loesung lambert: Guten Abend. Ich heiße Lambert Samt, ich bin der Ansager, und ich bin leider ein wenig … | Good evening. My name is Lambert Samt, I am the announcer, and I am afraid I am a little …
+loesung philomena: Du bist pünktlich, Lambert. | You are on time, Lambert.
+loesung lambert: Dann darf ich das jetzt sagen. Meine Damen und Herren, ich habe jede einzelne Vorstellung gesehen: Philomena Samt! | Then I may say this now. Ladies and gentlemen, I have seen every single show: Philomena Samt!
+zettel: Der Platz außen in Reihe neun ist ab morgen frei. Ich sitze jetzt hinter der Bühne und halte den Vorhang. Er klemmt nicht mehr, aber sicher ist sicher. L. | The end seat in row nine is free from tomorrow. I now sit backstage and hold the curtain. It no longer jams, but better safe than sorry. L.

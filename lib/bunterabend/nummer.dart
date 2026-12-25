@@ -48,10 +48,16 @@ enum Nummernart {
 enum Abendlaenge {
   kurz('kgkgg'),
   normal('kgkgkgkg'),
-  lang('kggkggkgkgkg');
+  lang('kggkggkgkgkg'),
+
+  /// Ein Abend der Staffel: Nach jeder Nummer außer der letzten geht jemand hinter den Vorhang.
+  staffel('kgkgkg');
 
   const Abendlaenge(this.muster);
   final String muster;
+
+  /// Was man frei wählen kann.
+  static const frei = [kurz, normal, lang];
 
   /// Grob geschätzt: Je mehr mitspielen, desto länger dauern die großen Nummern.
   int minuten(int leute) => muster.split('').fold(0, (n, m) => n + (m == 'g' ? 3 + leute : 2));

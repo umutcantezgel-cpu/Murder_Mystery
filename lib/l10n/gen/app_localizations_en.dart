@@ -16056,7 +16056,7 @@ class LEn extends L {
 
   @override
   String get bunt_text =>
-      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games, and in the end the stage belongs to one of you.';
+      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
 
   @override
   String get bunt_unter =>
@@ -17067,4 +17067,199 @@ class LEn extends L {
 
   @override
   String get unruh_vorlesen_halt => 'Stop reading';
+
+  @override
+  String get vorhang_titel => 'Behind the Curtain';
+
+  @override
+  String get vorhang_frei => 'Mixed programme';
+
+  @override
+  String get vorhang_was => 'What is on tonight?';
+
+  @override
+  String get vorhang_text =>
+      'Twelve nights at the Needle’s Eye Theatre. Every night something goes missing, and somebody in the house did it. Whoever wins an act looks around behind the curtain.';
+
+  @override
+  String vorhang_abend(int n, String titel) {
+    return 'Night $n: $titel';
+  }
+
+  @override
+  String get vorhang_zu => 'not open yet';
+
+  @override
+  String get vorhang_schon_richtig => 'You solved this case.';
+
+  @override
+  String get vorhang_schon_gespielt => 'You have played this night before.';
+
+  @override
+  String get vorhang_zettel_alle => 'Notes found so far';
+
+  @override
+  String get vorhang_helfen => 'We shall find out';
+
+  @override
+  String get vorhang_verdaechtig => 'Who was it?';
+
+  @override
+  String get vorhang_streichen_text =>
+      'Tap to rule somebody out. Only you can see it.';
+
+  @override
+  String vorhang_streichen(String name) {
+    return 'Rule out $name';
+  }
+
+  @override
+  String vorhang_zurueck(String name) {
+    return 'Suspect $name again';
+  }
+
+  @override
+  String get vorhang_funde => 'What we know';
+
+  @override
+  String get vorhang_keine_funde => 'Nobody has been behind the curtain yet.';
+
+  @override
+  String get vorhang_nur_du => 'Only you know this.';
+
+  @override
+  String vorhang_gezeigt(String name) {
+    return 'Found by $name';
+  }
+
+  @override
+  String get vorhang_du_darfst => 'You may go behind the curtain';
+
+  @override
+  String get vorhang_du_darfst_text =>
+      'Where would you like to look? At first only you will see what is there.';
+
+  @override
+  String vorhang_dort(String name) {
+    return '$name is behind the curtain';
+  }
+
+  @override
+  String get vorhang_dort_text =>
+      'We shall soon know if there is anything to tell.';
+
+  @override
+  String get vorhang_gefunden => 'This is what you found';
+
+  @override
+  String get vorhang_gefunden_text =>
+      'Show it to everyone and you get a point. Keep it and you know more than the others.';
+
+  @override
+  String get vorhang_zeigen => 'Show everyone';
+
+  @override
+  String get vorhang_behalten => 'Keep it to myself';
+
+  @override
+  String vorhang_fund_von(String name) {
+    return '$name found something';
+  }
+
+  @override
+  String vorhang_schweigt(String name) {
+    return '$name was behind the curtain and is saying nothing.';
+  }
+
+  @override
+  String get vorhang_verdacht => 'Whom do you suspect?';
+
+  @override
+  String vorhang_verdacht_text(int n) {
+    return 'Everyone decides alone. A correct answer earns $n points.';
+  }
+
+  @override
+  String vorhang_war_es(String name) {
+    return 'It was $name';
+  }
+
+  @override
+  String get vorhang_steht => 'Your answer is in';
+
+  @override
+  String vorhang_loesung(String name) {
+    return 'It was $name!';
+  }
+
+  @override
+  String vorhang_richtig(String namen) {
+    return 'Guessed right: $namen';
+  }
+
+  @override
+  String get vorhang_niemand => 'Nobody saw that coming.';
+
+  @override
+  String vorhang_behielt(String name) {
+    return '$name kept this quiet:';
+  }
+
+  @override
+  String get vorhang_zettel => 'And this note was with it:';
+
+  @override
+  String get vorhang_gross => 'tall';
+
+  @override
+  String get vorhang_klein => 'short';
+
+  @override
+  String get vorhang_links => 'left-handed';
+
+  @override
+  String get vorhang_rechts => 'right-handed';
+
+  @override
+  String get vorhang_laut => 'hard heels';
+
+  @override
+  String get vorhang_quietscht => 'rubber soles';
+
+  @override
+  String get vorhang_leise => 'felt soles';
+
+  @override
+  String get vorhang_ort_schnuerboden => 'Fly loft';
+
+  @override
+  String get vorhang_ort_licht => 'Lights';
+
+  @override
+  String get vorhang_ort_loge => 'Box seven';
+
+  @override
+  String get vorhang_ort_garderobe => 'Dressing room';
+
+  @override
+  String get vorhang_ort_maske => 'Make-up';
+
+  @override
+  String get vorhang_ort_souffleur => 'Prompt box';
+
+  @override
+  String get vorhang_ort_graben => 'Orchestra pit';
+
+  @override
+  String get vorhang_ort_requisite => 'Props';
+
+  @override
+  String get vorhang_ort_unterbuehne => 'Under the stage';
+
+  @override
+  String get vorhang_ort_kasse => 'Box office';
+
+  @override
+  String get vorhang_du_schweigst =>
+      'Only you know what you found behind the curtain.';
 }
