@@ -4167,6 +4167,7 @@
   "zeitung_sammel_teilen": "Mordakte, Frau Kiebitz and “{titel}”: right on {tag}.",
   "zeitung_sammel_neu": "Open",
   "zeitung_roman": "The Serial Novel",
+  "zeitung_roman_auch": "Also waiting for your letters:",
   "zeitung_roman_teil": "Part {n} of {m}",
   "zeitung_roman_von": "by {name}",
   "zeitung_roman_briefe": "Three letters are waiting. You decide which one gets printed.",

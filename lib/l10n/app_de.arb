@@ -10726,6 +10726,7 @@
   "@zeitung_sammel_teilen": {"placeholders": {"titel": {"type": "String"}, "tag": {"type": "String"}}},
   "zeitung_sammel_neu": "Aufschlagen",
   "zeitung_roman": "Der Fortsetzungsroman",
+  "zeitung_roman_auch": "Auch zum Mitschreiben:",
   "zeitung_roman_teil": "Teil {n} von {m}",
   "@zeitung_roman_teil": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
   "zeitung_roman_von": "von {name}",

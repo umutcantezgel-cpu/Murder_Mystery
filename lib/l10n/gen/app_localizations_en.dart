@@ -13612,6 +13612,9 @@ class LEn extends L {
   String get zeitung_roman => 'The Serial Novel';
 
   @override
+  String get zeitung_roman_auch => 'Also waiting for your letters:';
+
+  @override
   String zeitung_roman_teil(int n, int m) {
     return 'Part $n of $m';
   }

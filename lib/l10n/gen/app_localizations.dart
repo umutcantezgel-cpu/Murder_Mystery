@@ -22091,6 +22091,12 @@ abstract class L {
   /// **'Der Fortsetzungsroman'**
   String get zeitung_roman;
 
+  /// No description provided for @zeitung_roman_auch.
+  ///
+  /// In de, this message translates to:
+  /// **'Auch zum Mitschreiben:'**
+  String get zeitung_roman_auch;
+
   /// No description provided for @zeitung_roman_teil.
   ///
   /// In de, this message translates to:

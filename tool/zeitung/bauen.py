@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut content/zeitung/blatt.json aus blatt.txt und den beiden Wortlisten, krimi.json aus krimi.txt,
-roman.json aus roman.txt, und prüft die Texte.
+roman.json und roman2.json aus roman.txt und roman2.txt, und prüft die Texte.
 
     python3 tool/zeitung/bauen.py
 """
@@ -200,12 +200,12 @@ def lies_krimis():
     return aus
 
 
-def lies_roman():
-    """Der Fortsetzungsroman. Prüft auch, dass jeder Brief eine Folge hat und kein Wort vorkommt, bevor es gewählt ist."""
+def lies_roman(datei):
+    """Ein Fortsetzungsroman. Prüft auch, dass jeder Brief eine Folge hat und kein Wort vorkommt, bevor es gewählt ist."""
     roman = {'leser': {}, 'dank': {}, 'vergessen': {}, 'worte': {}, 'schluss': {}, 'teile': []}
     teile, gewaehlt = roman['teile'], {}
-    for nr, zeile in enumerate((HIER / 'roman.txt').read_text('utf8').splitlines(), 1):
-        zeile, wo = zeile.strip(), f'roman.txt:{nr}'
+    for nr, zeile in enumerate((HIER / f'{datei}.txt').read_text('utf8').splitlines(), 1):
+        zeile, wo = zeile.strip(), f'{datei}.txt:{nr}'
         if not zeile or zeile.startswith('#'):
             continue
         haelften = [h.strip() for h in zeile.split('||')]
@@ -271,13 +271,13 @@ def lies_roman():
                 fehler.append(f'{wo}: „{art}“ kenne ich nicht')
     leser = sorted(roman['leser'])
     for i, t in enumerate(teile):
-        name = f'Teil {i + 1}'
+        name = f'{datei}, Teil {i + 1}'
         if i and (sorted(t['notiz']) != leser or {a.get('brief') for a in t['absaetze']} - {None} != set(leser)):
             fehler.append(f'{name}: Nicht jeder Brief hat eine Folge')
         if sorted(t['brief']) != ([] if i == len(teile) - 1 else leser):
             fehler.append(f'{name}: Briefe von {sorted(t["brief"])}')
     if {a.get('schluss') for a in teile[-1]['absaetze']} - {None} != set(roman['schluss']) or set(gewaehlt) != set(roman['worte']):
-        fehler.append('Roman: Ein Schluss oder ein Wort fehlt')
+        fehler.append(f'{datei}: Ein Schluss oder ein Wort fehlt')
     return roman
 
 
@@ -291,11 +291,12 @@ def schreibe(name, inhalt):
 def main():
     kapitel = json.loads((WURZEL / 'content/ermittlung/index.json').read_text('utf8'))['kapitel']
     aus = {**lies_blatt(set(kapitel)), 'woerter': {s: lies_woerter(s) for s in ('de', 'en')}}
-    krimis, roman = lies_krimis(), lies_roman()
+    krimis, romane = lies_krimis(), {n: lies_roman(n) for n in ('roman', 'roman2')}
     if fehler:
         sys.exit('\n'.join(fehler))
     print(schreibe('krimi.json', krimis) + ',', len(krimis), 'Krimis')
-    print(schreibe('roman.json', roman) + ',', len(roman['teile']), 'Teile')
+    for name, roman in romane.items():
+        print(schreibe(f'{name}.json', roman) + ',', len(roman['teile']), 'Teile')
     print(schreibe('blatt.json', aus) + ',', ', '.join(f'{len(v)} {k}' for k, v in aus.items() if k != 'woerter'), ', '.join(f"{len(v)} Wörter {k}" for k, v in aus['woerter'].items()))
 
 

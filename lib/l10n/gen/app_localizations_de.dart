@@ -13662,6 +13662,9 @@ class LDe extends L {
   String get zeitung_roman => 'Der Fortsetzungsroman';
 
   @override
+  String get zeitung_roman_auch => 'Auch zum Mitschreiben:';
+
+  @override
   String zeitung_roman_teil(int n, int m) {
     return 'Teil $n von $m';
   }

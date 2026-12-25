@@ -10,15 +10,25 @@ typedef Leser = ({String kennung, String name, String wer, LookDef look});
 /// steht (null bis zwei) und welche Schlüsse schon gefunden sind.
 typedef Romanlauf = ({String briefe, Map<String, int> worte, List<String> schluesse});
 
-/// Der Fortsetzungsroman aus `content/zeitung/roman.json` (geschrieben in `tool/zeitung/roman.txt`). Nach jedem Teil wird einer von
+/// Ein Fortsetzungsroman aus `content/zeitung/roman.json` (geschrieben in `tool/zeitung/roman.txt`) oder `roman2.json`. Nach jedem Teil wird einer von
 /// drei Leserbriefen gedruckt, und der nächste Teil richtet sich danach. Teile zählen von null an.
 class Roman {
-  Roman(this._j, this._s) : leser = [
+  Roman(this._j, this._s, {this.nr = 0}) : leser = [
     for (final MapEntry(:key, :value) in (_j['leser'] as Map).entries)
       (kennung: '$key', name: (value[_s] as List)[0] as String, wer: (value[_s] as List)[1] as String, look: LookDef.fromJson((value['look'] as Map).cast())),
   ];
 
-  static Future<Roman> laden(String sprache, [AssetBundle? bundle]) async => Roman((jsonDecode(await (bundle ?? rootBundle).loadString('content/zeitung/roman.json')) as Map).cast(), sprache);
+  /// So viele Romane sind geschrieben. Jeder hat seine Datei, sein Band mit Stimmen und seinen Platz im Spielstand, und alle
+  /// drei heißen gleich: `roman`, `roman2` und so weiter.
+  static const zahl = 2;
+  static String name(int nr) => nr == 0 ? 'roman' : 'roman${nr + 1}';
+
+  static Future<Roman> laden(String sprache, {int nr = 0, AssetBundle? bundle}) async =>
+      Roman((jsonDecode(await (bundle ?? rootBundle).loadString('content/zeitung/${name(nr)}.json')) as Map).cast(), sprache, nr: nr);
+
+  static Future<List<Roman>> alle(String sprache) => Future.wait([for (var nr = 0; nr < zahl; nr++) laden(sprache, nr: nr)]);
+
+  final int nr;
 
   final Map<String, dynamic> _j;
   final String _s;
