@@ -26968,6 +26968,336 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nicht weiterlesen'**
   String get unruh_vorlesen_halt;
+
+  /// No description provided for @vorhang_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinter dem Vorhang'**
+  String get vorhang_titel;
+
+  /// No description provided for @vorhang_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Freies Programm'**
+  String get vorhang_frei;
+
+  /// No description provided for @vorhang_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wird gespielt?'**
+  String get vorhang_was;
+
+  /// No description provided for @vorhang_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende im Theater Nadelöhr. An jedem fehlt etwas, und jemand aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter dem Vorhang um.'**
+  String get vorhang_text;
+
+  /// No description provided for @vorhang_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Abend: {titel}'**
+  String vorhang_abend(int n, String titel);
+
+  /// No description provided for @vorhang_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'noch nicht offen'**
+  String get vorhang_zu;
+
+  /// No description provided for @vorhang_schon_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Fall hast du gelöst.'**
+  String get vorhang_schon_richtig;
+
+  /// No description provided for @vorhang_schon_gespielt.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Abend hast du schon gespielt.'**
+  String get vorhang_schon_gespielt;
+
+  /// No description provided for @vorhang_zettel_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefundene Zettel'**
+  String get vorhang_zettel_alle;
+
+  /// No description provided for @vorhang_helfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wir finden es heraus'**
+  String get vorhang_helfen;
+
+  /// No description provided for @vorhang_verdaechtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war es?'**
+  String get vorhang_verdaechtig;
+
+  /// No description provided for @vorhang_streichen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp an, wen du ausschließt. Das siehst nur du.'**
+  String get vorhang_streichen_text;
+
+  /// No description provided for @vorhang_streichen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ausschließen'**
+  String vorhang_streichen(String name);
+
+  /// No description provided for @vorhang_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wieder verdächtigen'**
+  String vorhang_zurueck(String name);
+
+  /// No description provided for @vorhang_funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wir wissen'**
+  String get vorhang_funde;
+
+  /// No description provided for @vorhang_keine_funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch war niemand hinter dem Vorhang.'**
+  String get vorhang_keine_funde;
+
+  /// No description provided for @vorhang_nur_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Das weißt nur du.'**
+  String get vorhang_nur_du;
+
+  /// No description provided for @vorhang_gezeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden von {name}'**
+  String vorhang_gezeigt(String name);
+
+  /// No description provided for @vorhang_du_darfst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du darfst hinter den Vorhang'**
+  String get vorhang_du_darfst;
+
+  /// No description provided for @vorhang_du_darfst_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo möchtest du dich umsehen? Den Fund siehst zuerst nur du.'**
+  String get vorhang_du_darfst_text;
+
+  /// No description provided for @vorhang_dort.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist hinter dem Vorhang'**
+  String vorhang_dort(String name);
+
+  /// No description provided for @vorhang_dort_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich wissen wir, ob es etwas zu erzählen gibt.'**
+  String get vorhang_dort_text;
+
+  /// No description provided for @vorhang_gefunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hast du gefunden'**
+  String get vorhang_gefunden;
+
+  /// No description provided for @vorhang_gefunden_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigst du es allen, bekommst du einen Punkt. Behältst du es, weißt du mehr als die anderen.'**
+  String get vorhang_gefunden_text;
+
+  /// No description provided for @vorhang_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Allen zeigen'**
+  String get vorhang_zeigen;
+
+  /// No description provided for @vorhang_behalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Für mich behalten'**
+  String get vorhang_behalten;
+
+  /// No description provided for @vorhang_fund_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat etwas gefunden'**
+  String vorhang_fund_von(String name);
+
+  /// No description provided for @vorhang_schweigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war hinter dem Vorhang und verrät nichts.'**
+  String vorhang_schweigt(String name);
+
+  /// No description provided for @vorhang_verdacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen hast du in Verdacht?'**
+  String get vorhang_verdacht;
+
+  /// No description provided for @vorhang_verdacht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle entscheiden für sich. Wer richtig liegt, bekommt {n} Punkte.'**
+  String vorhang_verdacht_text(int n);
+
+  /// No description provided for @vorhang_war_es.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war es'**
+  String vorhang_war_es(String name);
+
+  /// No description provided for @vorhang_steht.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Verdacht steht'**
+  String get vorhang_steht;
+
+  /// No description provided for @vorhang_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war es!'**
+  String vorhang_loesung(String name);
+
+  /// No description provided for @vorhang_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig vermutet: {namen}'**
+  String vorhang_richtig(String namen);
+
+  /// No description provided for @vorhang_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf ist niemand gekommen.'**
+  String get vorhang_niemand;
+
+  /// No description provided for @vorhang_behielt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat {name} für sich behalten:'**
+  String vorhang_behielt(String name);
+
+  /// No description provided for @vorhang_zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Und dieser Zettel lag dabei:'**
+  String get vorhang_zettel;
+
+  /// No description provided for @vorhang_gross.
+  ///
+  /// In de, this message translates to:
+  /// **'groß'**
+  String get vorhang_gross;
+
+  /// No description provided for @vorhang_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'klein'**
+  String get vorhang_klein;
+
+  /// No description provided for @vorhang_links.
+  ///
+  /// In de, this message translates to:
+  /// **'schreibt links'**
+  String get vorhang_links;
+
+  /// No description provided for @vorhang_rechts.
+  ///
+  /// In de, this message translates to:
+  /// **'schreibt rechts'**
+  String get vorhang_rechts;
+
+  /// No description provided for @vorhang_laut.
+  ///
+  /// In de, this message translates to:
+  /// **'harte Absätze'**
+  String get vorhang_laut;
+
+  /// No description provided for @vorhang_quietscht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gummisohlen'**
+  String get vorhang_quietscht;
+
+  /// No description provided for @vorhang_leise.
+  ///
+  /// In de, this message translates to:
+  /// **'Filzsohlen'**
+  String get vorhang_leise;
+
+  /// No description provided for @vorhang_ort_schnuerboden.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnürboden'**
+  String get vorhang_ort_schnuerboden;
+
+  /// No description provided for @vorhang_ort_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Lichtbrücke'**
+  String get vorhang_ort_licht;
+
+  /// No description provided for @vorhang_ort_loge.
+  ///
+  /// In de, this message translates to:
+  /// **'Loge sieben'**
+  String get vorhang_ort_loge;
+
+  /// No description provided for @vorhang_ort_garderobe.
+  ///
+  /// In de, this message translates to:
+  /// **'Garderobe'**
+  String get vorhang_ort_garderobe;
+
+  /// No description provided for @vorhang_ort_maske.
+  ///
+  /// In de, this message translates to:
+  /// **'Maske'**
+  String get vorhang_ort_maske;
+
+  /// No description provided for @vorhang_ort_souffleur.
+  ///
+  /// In de, this message translates to:
+  /// **'Souffleurkasten'**
+  String get vorhang_ort_souffleur;
+
+  /// No description provided for @vorhang_ort_graben.
+  ///
+  /// In de, this message translates to:
+  /// **'Orchestergraben'**
+  String get vorhang_ort_graben;
+
+  /// No description provided for @vorhang_ort_requisite.
+  ///
+  /// In de, this message translates to:
+  /// **'Requisite'**
+  String get vorhang_ort_requisite;
+
+  /// No description provided for @vorhang_ort_unterbuehne.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter der Bühne'**
+  String get vorhang_ort_unterbuehne;
+
+  /// No description provided for @vorhang_ort_kasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Kasse'**
+  String get vorhang_ort_kasse;
+
+  /// No description provided for @vorhang_du_schweigst.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du hinter dem Vorhang gefunden hast, weißt nur du.'**
+  String get vorhang_du_schweigst;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

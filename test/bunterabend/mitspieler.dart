@@ -12,6 +12,7 @@ import 'package:mordakte/augenzeuge/gemeinsam/tisch.dart';
 import 'package:mordakte/augenzeuge/vorrat.dart';
 import 'package:mordakte/bunterabend/nummer.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
+import 'package:mordakte/bunterabend/vorhang/staffel.dart';
 import 'package:mordakte/bunterabend/vorrat.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
@@ -24,7 +25,7 @@ import '../alibi/tischgast.dart';
 import '../unruh/hilfe.dart' show abendgriff;
 
 Bunterabendvorrat vorratVonPlatte(String sprache) {
-  Map<String, dynamic> lies(String was) => jsonDecode(File('content/$was/vorrat.json').readAsStringSync()) as Map<String, dynamic>;
+  Map<String, dynamic> lies(String was, [String datei = 'vorrat']) => jsonDecode(File('content/$was/$datei.json').readAsStringSync()) as Map<String, dynamic>;
   final zeugen = Zeugenvorrat(lies('augenzeuge'), sprache);
   return Bunterabendvorrat(
     lies('bunterabend'),
@@ -32,6 +33,7 @@ Bunterabendvorrat vorratVonPlatte(String sprache) {
     zeugen: zeugen,
     werkstatt: Werkstatt(lies('kabinett'), sprache),
     unruh: Unruhvorrat(lies('unruh'), zeugen, sprache),
+    staffel: Staffel(lies('bunterabend', 'staffel'), sprache),
     sprache: sprache,
   );
 }
@@ -59,6 +61,9 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
       nr,
       switch (t.art) { Nummernart.vonuns => w.nextInt(t.leute.length), Nummernart.glas => w.nextInt(Glas.hoechstens), Nummernart.zwoelf => w.nextInt(4000) - 2000, _ => 1500 + w.nextInt(6000) },
     ],
+    Buntertisch(phase: Buntphase.kulisse, ort: null) => ['schau', nr, t.offeneOrte[w.nextInt(t.offeneOrte.length)]],
+    Buntertisch(phase: Buntphase.kulisse) => ['zeig', nr, w.nextInt(2)],
+    Buntertisch(phase: Buntphase.verdacht) => ['verdacht', nr, w.nextInt(t.fall!.leute)],
     Buntertisch() => ['bereit', nr],
     Alibitisch(:final spiel?) => switch (spiel.phase) {
       Alibiphase.fragen => ['weiter', nr],
