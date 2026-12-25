@@ -17,11 +17,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mordakte/altstadt/stadt.dart' show Stadt;
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
+import 'package:mordakte/app/einmal.dart';
 import 'package:mordakte/app/router.dart';
-import 'package:mordakte/beschattung/auftrag.dart' show Beschattungen;
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart' show Ermittlungsrunde;
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -207,19 +206,14 @@ void affe({int teil = 0, int von = 1, int? saat, bool attrappe = true}) {
       final a = await PhoenixAttrappe.starten(port: relais.port);
       addTearDown(a.schliessen);
     }
-    // Was sich die App einmal für alle merkt, muss außerhalb der Testzeit entstehen. Sonst wartet die nächste Seite ewig darauf.
-    // In beiden Sprachen, denn der Affe findet auch den Sprachwähler.
-    for (final s in ['en', 'de']) {
-      sprache.value = s;
-      await Stadt.laden();
-      await Beschattungen.laden();
-    }
   });
 
   for (final (i, weg) in _wege.indexed) {
     if (i % von != teil || (nur != null && !nur.contains(weg))) continue;
     testWidgets(weg, (t) async {
+      // Was die Seite davor geladen hat, gehört zu deren Uhr, hier käme es nie an.
       rootBundle.clear();
+      Einmal.vergissAlles();
       SharedPreferences.setMockInitialValues({});
       sprache.value = _umgebung['SPRACHE'] ?? 'de';
       t.view.physicalSize = Size(breite, hoehe);
