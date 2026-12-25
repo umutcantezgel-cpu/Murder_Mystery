@@ -1462,8 +1462,8 @@
      "hair": "#8d857a",
      "build": "broad",
      "gender": "m",
-     "clothing": "Hausjacke mit Kordel",
-     "feature": "Brille, Schnurrbart"
+     "clothing": "Hausjacke,Kordel",
+     "feature": "Brille,Schnurrbart"
     },
     "anfang": "Sechs Zettel aus deinem Notizbuch. Was ist zuerst geschehen?",
     "zulang": "Kürzer, Lenz! Das ist ein Ferngespräch!",

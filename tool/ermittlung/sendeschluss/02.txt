@@ -886,7 +886,7 @@ Dein Chef will es kurz. Welcher Satz kommt als Nächstes?
 = The swap was made before the red light. After that nobody could get to the writer's room.
 $ handgriff: "kuerzen"
 $ wer: "chef"
-$ aussehen: {"coat": "#6d4a3a", "skin": "#dfb08e", "hair": "#8d857a", "build": "broad", "gender": "m", "clothing": "Hausjacke mit Kordel", "feature": "Brille, Schnurrbart"}
+$ aussehen: {"coat": "#6d4a3a", "skin": "#dfb08e", "hair": "#8d857a", "build": "broad", "gender": "m", "clothing": "Hausjacke,Kordel", "feature": "Brille,Schnurrbart"}
 +anfang
 Sechs Zettel aus deinem Notizbuch. Was ist zuerst geschehen?
 = Six pages from your notebook. What happened first?
