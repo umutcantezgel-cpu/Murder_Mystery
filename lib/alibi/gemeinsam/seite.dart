@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../klang/klang.dart';
@@ -60,7 +61,7 @@ class AlibirundeTisch extends StatefulWidget {
   State<AlibirundeTisch> createState() => AlibirundeTischState();
 }
 
-class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProviderStateMixin, AmTisch<AlibirundeTisch, Alibitisch> {
+class AlibirundeTischState extends State<AlibirundeTisch> with Inhaltholer<AlibirundeTisch>, SingleTickerProviderStateMixin, AmTisch<AlibirundeTisch, Alibitisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -100,10 +101,12 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       _vorrat = v;
       setzDich();
     } else {
-      unawaited(Alibivorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _vorrat = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Alibivorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _vorrat = v);
+        setzDich();
+      });
     }
   }
 
@@ -199,7 +202,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
 
   @override
   Widget build(BuildContext context) {
-    if (_vorrat == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_vorrat == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     final s = spiel;
     return MZurueck(
       onZurueck: _karteOffen ? () => setState(() => _karteOffen = false) : raus,

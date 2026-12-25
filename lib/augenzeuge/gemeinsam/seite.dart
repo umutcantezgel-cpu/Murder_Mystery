@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import '../../alibi/gemeinsam/leiste.dart';
 import '../../alibi/teile.dart' show Tischseite;
 import '../../alibi/zeichen.dart' show stiftfarben;
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../kabinett/siegerehrung.dart';
@@ -65,7 +65,7 @@ class ZeugenrundeTisch extends StatefulWidget {
 /// Wie weit die Person am Fenster auf ihrem eigenen Gerät ist.
 enum _Fenster { schranke, zug, regel }
 
-class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerProviderStateMixin, AmTisch<ZeugenrundeTisch, Zeugentisch> {
+class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<ZeugenrundeTisch>, SingleTickerProviderStateMixin, AmTisch<ZeugenrundeTisch, Zeugentisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -102,10 +102,12 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
       _vorrat = v;
       setzDich();
     } else {
-      unawaited(Zeugenvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _vorrat = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Zeugenvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _vorrat = v);
+        setzDich();
+      });
     }
   }
 
@@ -159,7 +161,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
 
   @override
   Widget build(BuildContext context) {
-    if (_vorrat == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_vorrat == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 

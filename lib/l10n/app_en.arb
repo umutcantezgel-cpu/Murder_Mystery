@@ -5236,6 +5236,8 @@
   "bunt_tat_katze": "the cat",
   "bunt_tat_oma": "the grandmother",
   "bunt_tat_geist": "the ghost",
+  "warte_laedt": "Just a moment …",
+  "warte_fehler": "Something’s missing here. The connection may have dropped for a moment.",
   "handgriff_protokoll_auftrag": "Pick the next sentence and type it.",
   "handgriff_protokoll_hilfe": "Pick the next sentence. Then type left and right in turn.",
   "handgriff_protokoll_tippe": "Tap left and right in turn.",

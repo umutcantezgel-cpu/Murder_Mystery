@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../ermittlung/gemeinsam/runde.dart';
 import '../klang/klang.dart';
@@ -35,7 +36,7 @@ class SendungsrundeSeite extends StatefulWidget {
   State<SendungsrundeSeite> createState() => _SendungsrundeSeiteState();
 }
 
-class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
+class _SendungsrundeSeiteState extends State<SendungsrundeSeite> with Inhaltholer<SendungsrundeSeite> {
   final Ermittlungsrunde? _r = Ermittlungsrunde.laufend.value;
   late final String? _lauf = _r?.kapitel?.lauf;
   late final int? _nr = RundenKapitel.sendungAus(_r?.kapitel?.id);
@@ -61,7 +62,7 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
     _r.beiFunk = _funk;
     _r.addListener(_leute);
     Ermittlungsrunde.laufend.addListener(_nochDa);
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -195,7 +196,7 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
 
   Widget _inhalt(BuildContext context) {
     final p = _programm;
-    if (p == null || _r == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (p == null || _r == null) return MZurueck(onZurueck: _weg, child: wartebild(_weg));
     if (_los && _plan != null) {
       return SendungSeite(
         programm: p,

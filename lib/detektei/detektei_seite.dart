@@ -157,7 +157,11 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         karten: katalog == null ? null : (katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
         neueste: katalog == null || meta.neuesteKarte == null ? null : katalog[meta.neuesteKarte!]?.titel,
         beenden: Rechner.aktiv ? _beenden : null,
-        fehler: snap.hasError ? () => setState(() => _programm = Programm.laden()) : null,
+        fehler: snap.hasError
+            ? () => setState(() {
+                _programm = Programm.laden();
+              })
+            : null,
       );
       final g = MediaQuery.sizeOf(context);
       final breit = g.width >= 900 && g.height >= 560 && g.width > g.height;

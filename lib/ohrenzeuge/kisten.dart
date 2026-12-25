@@ -3,6 +3,7 @@ import 'dart:ui' show Color;
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import '../app/einmal.dart';
 import 'band.dart';
 import 'figur.dart' show Gestalt;
 
@@ -10,13 +11,14 @@ import 'figur.dart' show Gestalt;
 abstract final class Kisten {
   static const namen = ['laden', 'stiege', 'theater', 'zug', 'hotel', 'uhren', 'schere', 'poldi'];
 
-  static Future<List<Kiste>>? _alle;
+  static final _alle = Einmal<List<Kiste>>();
 
   /// Alle Kisten der Reihe nach, einmal gelesen.
-  static Future<List<Kiste>> laden([AssetBundle? bundle]) => _alle ??= () async {
+  static Future<List<Kiste>> laden([AssetBundle? bundle]) => _alle.hole(() async {
         final b = bundle ?? rootBundle;
-        return [for (final (i, n) in namen.indexed) lies(await b.loadString('content/ohrenzeuge/$n.txt'), i)];
-      }();
+        final texte = await Future.wait([for (final n in namen) b.loadString('content/ohrenzeuge/$n.txt')]);
+        return [for (final (i, t) in texte.indexed) lies(t, i)];
+      });
 
   static Kiste lies(String text, int nr) {
     String id = '', jahr = '', atmo = 'atmo_buero';
