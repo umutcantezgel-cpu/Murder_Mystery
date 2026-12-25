@@ -55,13 +55,13 @@ extension _ImBrowser on MordakteGame {
           for (final d in dinge)
             if (d.feld.overlaps(feld)) d,
         for (final d in stehend)
-          if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: () => _drawStatic(c, d, scene, ruhig: !leben)),
+          if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: (c) => _drawStatic(c, d, scene, ruhig: !leben)),
       ]..sort((a, b) {
         final r = a.tiefe.compareTo(b.tiefe);
         return r != 0 ? r : a.rang.compareTo(b.rang);
       });
       for (final it in items) {
-        it.malen();
+        it.malen(c);
       }
       if (tag) _lighting!.tageslicht(c, weit, schleier: schleier, fenster: _fensterLicht(scene, weit), fensterFarbe: _fensterFarbe(scene, tag: true));
       _sonne
@@ -128,13 +128,38 @@ extension _ImBrowser on MordakteGame {
     gleicheAb();
     vorzeichnen(sb.vorrat);
     sb.zeichne(canvas);
+    _standfelder.beginne(_anlauf.zeichnet);
     for (final feld in sb.felder()) {
+      if (_feldRuht(scene, feld, dinge) case final stand?) {
+        void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables));
+        if (_standfelder.zeige(canvas, feld, stand, sb.dichte, still)) continue;
+      }
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
       male(canvas, feld, scene.drawables);
       canvas.restore();
     }
     return true;
+  }
+
+  /// Was in [feld] zu sehen ist, wenn sich dort niemand von der Stelle rührt; `null`, sobald jemand geht, spricht oder ein
+  /// Möbel sich bewegt.
+  List<Object?>? _feldRuht(StaticScene scene, Rect feld, List<_Ding> dinge) {
+    final stand = <Object?>[_phase, target.value, _tippMarke];
+    for (final d in dinge) {
+      if (!d.feld.overlaps(feld)) continue;
+      if (d.rang != 1 && !_ruhende.contains(d.malen)) return null;
+      stand
+        ..add(d.feld)
+        ..add(d.tiefe);
+    }
+    for (final d in scene.drawables) {
+      if (!d.feld.overlaps(feld)) continue;
+      final wie = _standVon(d);
+      if (wie == null) return null;
+      stand.add(wie);
+    }
+    return stand;
   }
 
   /// Alles, woraus die Stücke im Bild bestehen, einzeln und nacheinander: Umgebung, Böden,

@@ -33,6 +33,7 @@ import 'scene/kleintiere.dart';
 import 'scene/kulisse.dart' show KulissenStueck;
 import 'scene/lighting.dart';
 import 'schleichen.dart';
+import 'standfelder.dart';
 import 'standfiguren.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
@@ -186,7 +187,7 @@ class _Teilchen {
 
 /// Türblatt mit Feder: Winkel und Winkelgeschwindigkeit.
 /// Etwas Gezeichnetes mit seiner Tiefe; [feld] umschließt alles Gemalte.
-typedef _Ding = ({double tiefe, int rang, Rect feld, void Function() malen});
+typedef _Ding = ({double tiefe, int rang, Rect feld, void Function(Canvas c) malen});
 
 class _Tuer {
   double winkel = 0.32, tempo = 0;
@@ -323,6 +324,10 @@ class MordakteGame extends Game with KeyboardEvents {
 
   // Zwischenstände der Darstellung im Browser (siehe [_ImBrowser]).
   final Standfiguren _standfiguren = Standfiguren();
+  final Standfelder _standfelder = Standfelder();
+
+  /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler.
+  final Set<void Function(Canvas c)> _ruhende = {};
   int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
   final Map<(int, int), bool> _innenZellen = {};
@@ -1163,6 +1168,7 @@ class MordakteGame extends Game with KeyboardEvents {
     session.world.removeListener(_merkeSprung);
     _belebung?.dispose();
     _standfiguren.vergiss();
+    _standfelder.vergiss();
     _szenen.values.forEach(Ortslager.gib);
     _szenen.clear();
     if (_scene case final ort? when Schonung.an) {
@@ -1605,6 +1611,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _lighting = LightingRenderer(_pal);
     _belebung?.dispose();
     _standfiguren.vergiss();
+    _standfelder.vergiss();
     _belebung = Belebung(_pal);
     _weather = WeatherSystem(ThemeDef.weathers.contains(s.theme.weather) ? s.theme.weather : 'none', _pal);
     _tracks.clear();
@@ -4148,14 +4155,14 @@ class MordakteGame extends Game with KeyboardEvents {
       ...dinge,
       for (final d in scene.drawables)
         if (d.feld.overlaps(cull) && (beruehrt == null || beruehrt(d.feld)))
-          (tiefe: d.depth, rang: 0, feld: d.feld, malen: () => _drawStatic(c, d, scene)),
+          (tiefe: d.depth, rang: 0, feld: d.feld, malen: (c) => _drawStatic(c, d, scene)),
     ];
     items.sort((a, b) {
       final r = a.tiefe.compareTo(b.tiefe);
       return r != 0 ? r : a.rang.compareTo(b.rang);
     });
     for (final it in items) {
-      it.malen();
+      it.malen(c);
     }
   }
 
@@ -4388,11 +4395,17 @@ class MordakteGame extends Game with KeyboardEvents {
     // Im Browser wird, wer nur dasteht, nicht in jedem Bild neu gemalt.
     final sparen = Schonung.an && _foto == null;
     if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet);
-    void Function() steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) =>
-        sparen && ruhig ? () => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen) : () => malen(c);
+    _ruhende.clear();
+    void Function(Canvas c) steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) {
+      if (!sparen || !ruhig) return malen;
+      void zeige(Canvas c) => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
+      _ruhende.add(zeige);
+      return zeige;
+    }
+
     // Wer in vollem Schritt geht, wiederholt sich. In der Sonne bekommt er eine andere Farbe.
-    void Function()? geht(String id, Offset o, Rect feld, {required bool ruhig, required double move, required double walk, required double blick, required Object stand, required void Function(Canvas c, double walk) malen}) =>
-        sparen && ruhig && move > 0.97 ? () => _standfiguren.gehe(c, id, o, feld, walk: walk, blick: blick, stand: (stand, _fig.farbe?.call(o)), malen: malen) : null;
+    void Function(Canvas c)? geht(String id, Offset o, Rect feld, {required bool ruhig, required double move, required double walk, required double blick, required Object stand, required void Function(Canvas c, double walk) malen}) =>
+        sparen && ruhig && move > 0.97 ? (c) => _standfiguren.gehe(c, id, o, feld, walk: walk, blick: blick, stand: (stand, _fig.farbe?.call(o)), malen: malen) : null;
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
       final h = s.hotspotById[e.key];
@@ -4411,7 +4424,7 @@ class MordakteGame extends Game with KeyboardEvents {
             tiefe: platz.ort.dx + platz.ort.dy + (platz.z > 0 ? 0.02 : 0),
             rang: 1,
             feld: Rect.fromLTRB(o.dx - 9, o.dy - 17, o.dx + 12, o.dy + 5),
-            malen: () => WahlZeichen.tafel(c, o, auftritt: neu ? ((_ausgangT - 0.25) / 0.4).clamp(0.0, 1.0) : 1),
+            malen: (c) => WahlZeichen.tafel(c, o, auftritt: neu ? ((_ausgangT - 0.25) / 0.4).clamp(0.0, 1.0) : 1),
           ));
           continue;
         }
@@ -4425,7 +4438,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: h.x + h.y + 1.0 + (prop != null ? 0.01 : 0),
         rang: 1,
         feld: zeichen(o),
-        malen: () => _markers!.hotspot(c, o, e.value, h.kind, _time, seed),
+        malen: (c) => _markers!.hotspot(c, o, e.value, h.kind, _time, seed),
       ));
     }
     // Freiwillige Funkelstellen der Szene (offene Abstecher): kühles Funkeln,
@@ -4440,7 +4453,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: g.x + g.y + 1.0,
         rang: 1,
         feld: zeichen(o),
-        malen: () => _markers!.hotspot(c, o, 'fresh', 'lab', _time, seed),
+        malen: (c) => _markers!.hotspot(c, o, 'fresh', 'lab', _time, seed),
       ));
     }
     // Items (Spuren: nur der Rauchfaden steht im Raum)
@@ -4452,7 +4465,7 @@ class MordakteGame extends Game with KeyboardEvents {
             tiefe: it.x + it.y,
             rang: 1,
             feld: Rect.fromLTRB(o.dx - 12, o.dy - 36, o.dx + 12, o.dy + 2),
-            malen: () => _markers!.traceSmoke(c, it.x, it.y, _time, it.id.hashCode % 7),
+            malen: (c) => _markers!.traceSmoke(c, it.x, it.y, _time, it.id.hashCode % 7),
           ));
         }
         continue;
@@ -4464,7 +4477,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: it.x + it.y,
         rang: 1,
         feld: zeichen(o.translate(0, -12)),
-        malen: () => _markers!.item(c, o, it.type, _time, seed),
+        malen: (c) => _markers!.item(c, o, it.type, _time, seed),
       ));
     }
     // NPCs
@@ -4549,7 +4562,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: tiefe,
         rang: 2,
         feld: feld,
-        malen: () => RuhestattMaler.male(c, _fig, scene, r, FigureLook.fromLook(sus.look), moebel: (d) => _drawStatic(c, d, scene)),
+        malen: (c) => RuhestattMaler.male(c, _fig, scene, r, FigureLook.fromLook(sus.look), moebel: (d) => _drawStatic(c, d, scene)),
       ));
     }
     // Detektive
@@ -4579,7 +4592,7 @@ class MordakteGame extends Game with KeyboardEvents {
           tiefe: sp.depth + 0.004,
           rang: 1,
           feld: b.glas.getBounds(),
-          malen: () => Spiegelglas.male(c, b, (c) => _fig.standing(c, Offset.zero, look, facing: b.blick, walk: walk, moveAmt: move, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
+          malen: (c) => Spiegelglas.male(c, b, (c) => _fig.standing(c, Offset.zero, look, facing: b.blick, walk: walk, moveAmt: move, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
         ));
       }
       // Auf ein Möbel kommt man nur, wenn die Sitzung einen hinsetzt (Dein Büro).
@@ -4592,7 +4605,7 @@ class MordakteGame extends Game with KeyboardEvents {
           tiefe: platz.depth + 0.01,
           rang: 2,
           feld: figur(o).expandToInclude(platz.feld),
-          malen: () => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: kopf, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
+          malen: (c) => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: kopf, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
         ));
         continue;
       }
@@ -4613,15 +4626,15 @@ class MordakteGame extends Game with KeyboardEvents {
       final o = Iso.toScreen(k.x, k.y);
       if (k.bis case (final bx, final by, _)) {
         final feld = Kleintiere.feld(o, k);
-        if (cull.overlaps(feld)) items.add((tiefe: math.max(k.x + k.y, bx + by), rang: 2, feld: feld, malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+        if (cull.overlaps(feld)) items.add((tiefe: math.max(k.x + k.y, bx + by), rang: 2, feld: feld, malen: (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
         continue;
       }
       if (!cull.contains(o)) continue;
       final tiefe = switch (k.stuetze) { null => k.x + k.y, (final x, final y) => math.max(k.x + k.y, x + y + 1.02) };
-      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: (c) => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
       if (k.funkelt && !(_strasse?.nurBild ?? false)) {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
-        items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: () => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
+        items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: (c) => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
       }
     }
     // Was nach einer Berührung durch die Luft fliegt
@@ -4630,7 +4643,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (t < 0 || t >= r.art.dauer) continue;
       final o = Iso.toScreen(r.x + 0.5, r.y + 0.5), hoch = prop == null ? 0.0 : math.min(PropPainter.topZ(prop), 2.2) * Iso.unitZ;
       final feld = RegungsMaler.feld(o, hoch);
-      if (cull.overlaps(feld)) items.add((tiefe: r.x + r.y + 1.6, rang: 2, feld: feld, malen: () => RegungsMaler.male(c, o, hoch, r.art, t, r.nr * 31 + r.x)));
+      if (cull.overlaps(feld)) items.add((tiefe: r.x + r.y + 1.6, rang: 2, feld: feld, malen: (c) => RegungsMaler.male(c, o, hoch, r.art, t, r.nr * 31 + r.x)));
     }
     // Schatten
     final sh = w?.shadow;
@@ -4643,7 +4656,7 @@ class MordakteGame extends Game with KeyboardEvents {
           tiefe: st.x + st.y,
           rang: 2,
           feld: _smoke.fold(figur(o).inflate(12), (r, q) => r.expandToInclude(Rect.fromCircle(center: Offset(q.x, q.y), radius: q.r))),
-          malen: () {
+          malen: (c) {
             _drawSmoke(c, alpha);
             _fig.shadowFigure(c, o, _time, facing: st.facing, mode: sh.mode, alpha: alpha);
           },

@@ -31,6 +31,9 @@ class Standbild {
   final StaticScene scene;
   final int _pixel;
 
+  /// Bildpunkte der Stücke je Welt-Bildpunkt.
+  double get dichte => _pixel / kante;
+
   /// Für welches Licht und welche offenen Räume die Stücke gemalt sind (nur im Browser). Zeigt die nächste Seite
   /// denselben Ort im selben Licht, gelten sie weiter ([StaticScene.standbild]).
   Object? licht, offen;

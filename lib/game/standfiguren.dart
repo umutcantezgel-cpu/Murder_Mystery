@@ -39,16 +39,29 @@ class Standfiguren {
       ..addAll(([for (final e in _da.entries) if (!e.value.starr && _bild - e.value.gezeigt < 4) e]..sort((a, b) => a.value.gemalt.compareTo(b.value.gemalt))).take(frei).map((e) => e.key));
   }
 
+  bool _direkt = false;
+
+  /// Was in [malen] an Figuren vorkommt, wird gemalt statt aus aufgehobenen Bildern gelegt: Es wird selbst aufgehoben
+  /// ([Standfelder]).
+  void direkt(void Function() malen) {
+    _direkt = true;
+    malen();
+    _direkt = false;
+  }
+
   /// Zeigt [id] mit den Füßen bei [o]. [malen] malt die Figur in das Feld [feld] der Welt.
   ///
   /// [starr] heißt, dass sich an ihr sonst nichts regt. [stand] nennt, was man sofort sehen muss (womit jemand beschäftigt ist, was er trägt), [blick] die Richtung: Dreht sich
   /// jemand um, geht das nicht in Schritten.
   void zeige(Canvas c, String id, Offset o, Rect feld, {bool starr = false, required Object stand, required double blick, required void Function(Canvas c) malen}) {
-    final f = _da.putIfAbsent(id, _Standfigur.new)
+    if (_direkt) return malen(c);
+    final f = _da.putIfAbsent(id, _Standfigur.new);
+    // Stand sie eben noch in einem ruhigen Feld, ist ihr eigenes Bild von früher.
+    final alt = f.bild, frueher = f.gezeigt < _bild - 1;
+    f
       ..gezeigt = _bild
       ..starr = starr;
-    final alt = f.bild;
-    if (alt == null || (f.gemalt != _bild && (_dran.contains(id) || f.stand != stand || (f.blick - blick).abs() > (starr ? 0.001 : 0.09)))) {
+    if (alt == null || frueher || (f.gemalt != _bild && (_dran.contains(id) || f.stand != stand || (f.blick - blick).abs() > (starr ? 0.001 : 0.09)))) {
       final (neu, ecke) = _aufnahme(feld, malen);
       alt?.dispose();
       gemalt++;

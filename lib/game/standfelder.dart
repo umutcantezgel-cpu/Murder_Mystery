@@ -1,0 +1,93 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart' show listEquals, visibleForTesting;
+
+/// Stellen im Browser, an denen jemand steht, ohne sich von der Stelle zu rühren.
+///
+/// Um eine bewegte Figur entsteht die Welt in jedem Bild neu: Boden, Schatten, Ringe, Möbel dahinter und davor. Steht dort
+/// jemand nur da, sieht das von Bild zu Bild fast gleich aus. Solche Felder werden im Ganzen aufgehoben und der Reihe nach
+/// erneuert. Atmen, Blinzeln und das Pulsen der Ringe laufen dadurch auf einem langsamen Rechner etwas gröber.
+class Standfelder {
+  final Map<Rect, _Feld> _da = {};
+  final Set<Rect> _dran = {};
+  int _bild = 0;
+
+  /// So viele Felder wurden bisher gemalt (Tests).
+  @visibleForTesting
+  int gemalt = 0;
+
+  /// Ein neues Bild beginnt. [zeichnet] ist die Zeit in Millisekunden, die der Browser zuletzt für eines brauchte.
+  void beginne(double zeichnet) {
+    _bild++;
+    _da.removeWhere((_, f) {
+      final weg = f.gezeigt < _bild - 1;
+      if (weg) f.bild?.dispose();
+      return weg;
+    });
+    _dran
+      ..clear()
+      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet > 60 ? _bild % 2 : (zeichnet > 25 ? 1 : 2)));
+  }
+
+  /// Zeigt [feld] aus dem aufgehobenen Bild. [stand] nennt alles, was man sofort sehen muss, [dichte] die Bildpunkte je
+  /// Welt-Bildpunkt. `false` heißt, dass es noch keines gibt und der Aufrufer selbst malt: Erst im zweiten Bild steht fest,
+  /// dass das Feld an seinem Platz bleibt.
+  bool zeige(Canvas c, Rect feld, List<Object?> stand, double dichte, void Function(Canvas c) malen) {
+    final f = _da[feld];
+    if (f == null) {
+      _da[feld] = _Feld()..gezeigt = _bild;
+      return false;
+    }
+    f.gezeigt = _bild;
+    // Im selben Raster wie die Stücke des Ortes: So sieht man die Naht nicht.
+    final ecke = Offset((feld.left * dichte).floorToDouble(), (feld.top * dichte).floorToDouble()) / dichte;
+    if (f.bild == null || _dran.contains(feld) || !listEquals(f.stand, stand)) {
+      final aufnahme = PictureRecorder();
+      malen(
+        Canvas(aufnahme)
+          ..scale(dichte)
+          ..translate(-ecke.dx, -ecke.dy),
+      );
+      final p = aufnahme.endRecording();
+      f.bild?.dispose();
+      f.bild = null;
+      try {
+        f.bild = p.toImageSync(((feld.right - ecke.dx) * dichte).ceil(), ((feld.bottom - ecke.dy) * dichte).ceil());
+      } catch (_) {
+        // Dann malt es eben der Aufrufer.
+      } finally {
+        p.dispose();
+      }
+      gemalt++;
+      f
+        ..stand = stand
+        ..gemalt = _bild;
+    }
+    final b = f.bild;
+    if (b == null) return false;
+    c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), Rect.fromLTWH(ecke.dx, ecke.dy, b.width / dichte, b.height / dichte), _deckend);
+    return true;
+  }
+
+  static final _deckend = Paint()
+    ..blendMode = BlendMode.src
+    ..filterQuality = FilterQuality.low
+    ..isAntiAlias = false;
+
+  /// Vergisst alle, etwa an einem anderen Ort.
+  void vergiss() {
+    for (final f in _da.values) {
+      f.bild?.dispose();
+    }
+    _da.clear();
+    _dran.clear();
+  }
+}
+
+class _Feld {
+  Image? bild;
+
+  /// In welchem Bild zuletzt gemalt und gezeigt.
+  int gemalt = -1, gezeigt = 0;
+  List<Object?> stand = const [];
+}
