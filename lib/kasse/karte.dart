@@ -21,12 +21,14 @@ class Einlasskarte extends StatefulWidget {
   /// Eine andere Karte wird gerade abgerissen.
   final bool gesperrt;
 
+  static const tinte = Color(0xFF2B1B24);
+
   @override
   State<Einlasskarte> createState() => _EinlasskarteState();
 }
 
 class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderStateMixin {
-  static const tinte = Color(0xFF2B1B24), abschnitt = 58.0;
+  static const tinte = Einlasskarte.tinte, abschnitt = 58.0;
 
   /// Wie weit der Abschnitt ab ist: Bis [_naht] hält die Lochreihe, dahinter fliegt er davon.
   late final _riss = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
@@ -81,8 +83,8 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
               children: [
                 Expanded(
                   child: CustomPaint(
-                    painter: const _Papier(rechts: true),
-                    child: ClipPath(clipper: const _Rand(rechts: true), child: _haupt(context)),
+                    painter: const Kartenpapier(rechts: true),
+                    child: ClipPath(clipper: const Kartenrand(rechts: true), child: _haupt(context)),
                   ),
                 ),
                 AnimatedBuilder(
@@ -103,7 +105,7 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
                   child: SizedBox(
                     width: abschnitt,
                     child: CustomPaint(
-                      painter: const _Papier(rechts: false),
+                      painter: const Kartenpapier(rechts: false),
                       child: Center(
                         child: RotatedBox(
                           quarterTurns: 1,
@@ -146,7 +148,8 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
     );
     return LayoutBuilder(
       builder: (context, box) {
-        final bild = math.min(h * 0.56, box.maxWidth * 0.36);
+        // Auf einer schmalen Karte geht der eine Satz zum Spiel vor: Womit gespielt wird, hat man eben erst gesagt.
+        final bild = math.min(h * 0.56, box.maxWidth * 0.36), schmal = box.maxWidth < 230;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -178,13 +181,13 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
                           const SizedBox(height: 4),
                           Flexible(
                             flex: 4,
-                            child: Text(d.zeile, overflow: TextOverflow.fade, style: text),
+                            child: Text(d.zeile, overflow: TextOverflow.fade, style: schmal ? text.copyWith(fontSize: 14.5) : text),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Wrap(spacing: 12, runSpacing: 2, children: [angabe(Icons.group_rounded, d.leute), angabe(Icons.schedule_rounded, d.dauer), if (d.womit case final womit?) angabe(Icons.devices_rounded, womit)]),
+                    Wrap(spacing: 12, runSpacing: 2, children: [angabe(Icons.group_rounded, d.leute), angabe(Icons.schedule_rounded, d.dauer), if (d.womit case final womit? when !schmal) angabe(Icons.devices_rounded, womit)]),
                   ],
                 ),
               ),
@@ -213,17 +216,19 @@ Path _umriss(Size s, {required bool rechts}) {
   return p;
 }
 
-class _Rand extends CustomClipper<Path> {
-  const _Rand({required this.rechts});
+/// Schneidet den Inhalt einer Kartenhälfte zu.
+class Kartenrand extends CustomClipper<Path> {
+  const Kartenrand({required this.rechts});
   final bool rechts;
   @override
   Path getClip(Size size) => _umriss(size, rechts: rechts);
   @override
-  bool shouldReclip(_Rand alt) => alt.rechts != rechts;
+  bool shouldReclip(Kartenrand alt) => alt.rechts != rechts;
 }
 
-class _Papier extends CustomPainter {
-  const _Papier({required this.rechts});
+/// Das Papier einer Kartenhälfte, mit Schatten und Lochreihe.
+class Kartenpapier extends CustomPainter {
+  const Kartenpapier({required this.rechts});
 
   /// Liegt die Naht rechts?
   final bool rechts;
@@ -252,7 +257,7 @@ class _Papier extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Papier alt) => alt.rechts != rechts;
+  bool shouldRepaint(Kartenpapier alt) => alt.rechts != rechts;
 }
 
 /// Die kleine Karte auf der Startseite: Wer sich nicht entscheiden kann, geht damit an die Abendkasse.

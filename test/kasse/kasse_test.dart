@@ -10,6 +10,7 @@ import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/programm.dart';
 import 'package:mordakte/kasse/angebot.dart';
 import 'package:mordakte/kasse/karte.dart';
+import 'package:mordakte/kasse/dose.dart';
 import 'package:mordakte/kasse/kasse_seite.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -66,6 +67,20 @@ void main() {
         expect(Wunsch.ausText(unsinn).leute, inInclusiveRange(1, Wunsch.viele), reason: '$unsinn');
       }
     });
+  });
+
+  test('Ein Abschnitt übersteht den Spielstand, Unlesbares fällt weg, und die Dose läuft nicht über', () {
+    final meta = MetaStore.memory(), a = Abriss(karte: 'unruh:unruh:jeder', leute: 5, tag: DateTime(2026, 12, 25, 21, 40));
+    final b = Abriss.ausText(a.alsText)!;
+    expect((b.karte, b.leute, b.tag), (a.karte, 5, DateTime(2026, 12, 25)));
+    for (final unsinn in ['', 'gestern 3 alibi::jeder', '2026-12-25 0 alibi::jeder', '2026-12-25 3', '2026-12-25 3 ']) {
+      expect(Abriss.ausText(unsinn), isNull, reason: unsinn);
+    }
+    for (var i = 0; i < Abriss.hoechstens + 5; i++) {
+      meta.merkeAbriss(Abriss(karte: 'k$i', leute: 1, tag: DateTime(2026)).alsText, hoechstens: Abriss.hoechstens);
+    }
+    expect(meta.abrisse, hasLength(Abriss.hoechstens));
+    expect(meta.abrisse.first, endsWith('k${Abriss.hoechstens + 4}'));
   });
 
   group('An der Kasse', () {
@@ -131,6 +146,33 @@ void main() {
       await t.tap(find.byKey(const ValueKey('karte-1')));
       await warte(t);
       expect(pfad(t), isNot(Routes.kasse));
+      await t.pumpWidget(const SizedBox.shrink());
+      state.dispose();
+    });
+
+    testWidgets('Der Abschnitt kommt in die Keksdose, und von dort geht es noch einmal in dasselbe Spiel', (t) async {
+      final state = await starte(t, Routes.kasse, kasse: '5.kurz.lachen.0', groesse: const Size(1536, 730));
+      expect(find.byKey(const ValueKey('kasse-dose')), findsNothing);
+      final titel = t.widget<Einlasskarte>(find.byKey(const ValueKey('karte-0'))).druck.titel;
+      await t.tap(find.byKey(const ValueKey('karte-0')));
+      await warte(t);
+      final dort = pfad(t);
+      expect(dort, isNot(Routes.kasse));
+      GoRouter.of(t.element(find.byType(Navigator).first)).go(Routes.kasse);
+      await warte(t);
+      // Inzwischen steht jemand allein da: In der Dose bleibt es der Abend zu fünft.
+      await t.tap(find.byKey(const ValueKey('leute-1')));
+      await warte(t);
+      await t.tap(find.byKey(const ValueKey('kasse-dose')));
+      await warte(t);
+      expect(find.byKey(const ValueKey('abriss-1')), findsNothing);
+      expect(find.descendant(of: find.byKey(const ValueKey('abriss-0')), matching: find.textContaining('zu fünft')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('^${RegExp.escape(titel)}')), findsWidgets);
+      await t.tap(find.byKey(const ValueKey('abriss-0')));
+      await warte(t);
+      expect(pfad(t), dort);
+      expect(meta.abrisse, hasLength(2));
+      expect(find.byKey(const ValueKey('abriss-0')), findsNothing);
       await t.pumpWidget(const SizedBox.shrink());
       state.dispose();
     });

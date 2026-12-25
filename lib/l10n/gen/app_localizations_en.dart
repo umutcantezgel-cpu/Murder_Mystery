@@ -17722,4 +17722,26 @@ class LEn extends L {
   @override
   String get kasse_bunt_reihum =>
       'Philomena Samt announces, and the device goes round.';
+
+  @override
+  String get kasse_dose => 'The Biscuit Tin';
+
+  @override
+  String kasse_dose_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n stubs, not one thrown away. Tap any of them to go straight back in.',
+      one: 'One stub so far. Tap it to go straight back in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kasse_nochmal => 'Play again';
+
+  @override
+  String get kasse_spruch_wieder =>
+      'There you are again! Your stub is in the biscuit tin, with all the others.';
 }

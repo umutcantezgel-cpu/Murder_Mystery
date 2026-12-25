@@ -12620,5 +12620,10 @@
   "kasse_spruch_lauschen": "Zum Lauschen sind die Plätze an der Wand die besten.",
   "kasse_spruch_neu1": "Nicht das Richtige? Ich habe noch mehr in der Schublade.",
   "kasse_spruch_neu2": "Die hätte ich auch genommen. Aber bitte, hier sind andere.",
-  "kasse_bunt_reihum": "Philomena Samt sagt an, und das Gerät wandert reihum."
+  "kasse_bunt_reihum": "Philomena Samt sagt an, und das Gerät wandert reihum.",
+  "kasse_dose": "Die Keksdose",
+  "kasse_dose_text": "{n, plural, =1{Ein Abschnitt liegt schon drin. Tippt ihn an, und es geht noch einmal hinein.} other{{n} Abschnitte, keiner weggeworfen. Tippt einen an, und es geht noch einmal hinein.}}",
+  "@kasse_dose_text": {"placeholders": {"n": {"type": "int"}}},
+  "kasse_nochmal": "Noch einmal spielen",
+  "kasse_spruch_wieder": "Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen."
 }

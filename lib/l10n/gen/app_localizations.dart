@@ -28582,6 +28582,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Philomena Samt sagt an, und das Gerät wandert reihum.'**
   String get kasse_bunt_reihum;
+
+  /// No description provided for @kasse_dose.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Keksdose'**
+  String get kasse_dose;
+
+  /// No description provided for @kasse_dose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Abschnitt liegt schon drin. Tippt ihn an, und es geht noch einmal hinein.} other{{n} Abschnitte, keiner weggeworfen. Tippt einen an, und es geht noch einmal hinein.}}'**
+  String kasse_dose_text(int n);
+
+  /// No description provided for @kasse_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal spielen'**
+  String get kasse_nochmal;
+
+  /// No description provided for @kasse_spruch_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.'**
+  String get kasse_spruch_wieder;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

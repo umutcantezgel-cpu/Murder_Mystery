@@ -5602,5 +5602,10 @@
   "kasse_spruch_lauschen": "For listening in, the seats by the wall are best.",
   "kasse_spruch_neu1": "Not quite right? I have more in the drawer.",
   "kasse_spruch_neu2": "I’d have taken those myself. But here you are.",
-  "kasse_bunt_reihum": "Philomena Samt announces, and the device goes round."
+  "kasse_bunt_reihum": "Philomena Samt announces, and the device goes round.",
+  "kasse_dose": "The Biscuit Tin",
+  "kasse_dose_text": "{n, plural, =1{One stub so far. Tap it to go straight back in.} other{{n} stubs, not one thrown away. Tap any of them to go straight back in.}}",
+  "@kasse_dose_text": {"placeholders": {"n": {"type": "int"}}},
+  "kasse_nochmal": "Play again",
+  "kasse_spruch_wieder": "There you are again! Your stub is in the biscuit tin, with all the others."
 }
