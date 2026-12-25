@@ -520,6 +520,25 @@ def bunterabend(repo, arbeit):
     print('bunterabend', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+UNRUH = {'anselm': ['george', -2], 'wilhelmine': ['mary', -2], 'papagei': ['eve', 4, 'papagei']}
+
+
+def unruhzeilen(repo):
+    """Das Haus Unruh (content/unruh): Anselm und Wilhelmine lesen ihre halben Briefe, der Papagei plappert seine Wörter."""
+    v = json.loads((repo / 'content/unruh/vorrat.json').read_text())
+    briefe = [(wer, x[wer][KURZ]) for x in v['schraenke'] for wer in ('anselm', 'wilhelmine')] + [(wer, t[KURZ]) for wer, t in zip(('anselm', 'wilhelmine'), v['stimmen']['auftrag'])]
+    return [(wer, t, UNRUH[wer]) for wer, t in briefe + [('papagei', w) for w in v['papagei'][KURZ]]]
+
+
+def unruh(repo, arbeit):
+    """Was im Haus Unruh zu hören ist."""
+    z = unruhzeilen(repo)
+    alle = {'kapitel/unruh': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('unruh', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 def am_stueck(zeilen):
     """Die Zeilen eines Blatts als ein Text, wie `Poststimme.amStueck` in der App: Nur wo ein neuer Satz beginnt, kommt ein Punkt dazwischen."""
     text = zeilen[0]
@@ -1219,6 +1238,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
     if kennung == 'bunterabend':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
+    if kennung == 'unruh':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
     if kennung == 'peilwagen':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
@@ -1291,4 +1312,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

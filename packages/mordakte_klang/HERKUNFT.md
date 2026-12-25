@@ -423,7 +423,7 @@ Franzi (VCTK, `charles`, zweieinhalb Halbtöne höher).
 
 ## Musik der Spielteile
 
-`stuecke/spiele.dart`: dreizehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
+`stuecke/spiele.dart`: vierzehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
 stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `assets/klang/stimme/schauplatz/`, Handys laden sie nach.
 
 | Datei | Titel | Wo |
@@ -440,6 +440,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_ohr` | Zwei verschiedene Schuhe | Der Ohrenzeuge (derselbe Walzer am Klavier) |
 | `musik_spiel_peilwagen` | Links ist es leiser | Der Peilwagen |
 | `musik_spiel_jagd`, `…_spannung` | Zwei Wagen, ein Fuchs | Die Fuchsjagd, zwei Spuren |
+| `musik_spiel_unruh`, `…_spannung` | Die Uhr geht vor | Das Haus Unruh, zwei Spuren |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -448,3 +449,7 @@ Auch das Publikum ist gerechnet, niemand wurde dafür aufgenommen.
 
 Philomena Samt, die durch den bunten Abend führt, spricht mit `fantine` (VCTK), anderthalb Halbtöne tiefer. Ihr Band liegt in
 `assets/klang/stimme/bunterabend/`, gesprochen mit `werkstatt/stimme.py bunterabend`.
+
+`musik/unruh.dart`: sechs Klänge für das Haus Unruh (`unruh_kuckuck` bis `unruh_drueben_jubel`), dazu die Schleifen
+`quelle_unruh_werk` und `quelle_unruh_eile`, alle gerechnet. Anselm Unruh spricht mit `george`, Wilhelmine mit `mary`, der Papagei
+mit `eve` (alle VCTK), gesprochen mit `werkstatt/stimme.py unruh`.

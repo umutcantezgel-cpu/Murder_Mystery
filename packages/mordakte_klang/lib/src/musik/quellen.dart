@@ -129,6 +129,9 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_tisch_wecker': tischWecker,
   'quelle_tisch_telefon': tischTelefon,
   'quelle_tisch_saege': tischSaege,
+  // Das Haus Unruh
+  'quelle_unruh_werk': unruhWerk,
+  'quelle_unruh_eile': unruhEile,
 };
 
 int _n(double s) => (s * musikRate).round();
