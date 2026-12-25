@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show ChangeNotifier, listEquals;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
@@ -48,6 +48,29 @@ class Nebentisch {
   final VoidCallback raus;
 }
 
+/// Die Züge eines Spiels, das in einem größeren steckt: gelesen wird, was dessen Tisch dafür aufhebt, und was die Seite
+/// anmeldet, geht verpackt in die große Liste.
+class Innenfolge extends ChangeNotifier implements Tischfolge {
+  Innenfolge({required this.aussen, required this.lies, required this.huelle});
+  final Tischfolge Function() aussen;
+  final List<Zug> Function() lies;
+  final List<Object?> Function() huelle;
+
+  @override
+  List<Zug> get zuege => lies();
+  @override
+  int get laenge => zuege.length;
+  @override
+  int get fassung => aussen().fassung;
+  @override
+  bool Function() get leitet => aussen().leitet;
+  @override
+  void bestehe(List<Object?> was) => aussen().bestehe([...huelle(), ...was]);
+
+  /// Der große Tisch hat neue Züge.
+  void melde() => notifyListeners();
+}
+
 /// Was jede Seite braucht, an der alle mit dem eigenen Gerät am selben Tisch sitzen: Züge holen und schicken, aufschreiben,
 /// wer da ist, Zurufe zeigen und nach einer Weile nicht länger auf jemanden warten.
 mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
@@ -75,11 +98,13 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   /// Was jemand kurz herüberwinkt, außer Zurufen.
   void wink(String von, List<Object?> was) {}
 
+  /// Zurufe gehen an alle in der Runde. Wer nicht am selben Tisch sitzt, bleibt hier ungehört.
+  bool hoert(String von) => true;
+
   late final MetaStore meta = context.read<MetaStore>();
   late final RundenKapitel _lauf = runde.kapitel!;
   late T tisch;
   Tischfolge? _folge;
-  void Function(String von, Object? was)? _winkVorher;
   int _pos = 0, _fassung = 0, _schritt = -1;
 
   /// So lange wartet man höflich, dann darf man die anderen überspringen.
@@ -108,7 +133,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
         z.dispose();
       case final z?:
         z.removeListener(_zuegeNeu);
-        runde.beiWink = _winkVorher;
+        runde.hoereWeg(_wink);
       case null:
     }
     super.dispose();
@@ -121,10 +146,9 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
       final z = _folge = n.folge;
       _hole();
       z.addListener(_zuegeNeu);
-      _winkVorher = runde.beiWink;
       runde
         ..addListener(_rundeNeu)
-        ..beiWink = _wink;
+        ..hoereWinke(_wink);
       return _raeumeAuf();
     }
     final alt = meta.ermittlungsStand(rundenPlatz(_lauf.id));
@@ -139,7 +163,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     z.addListener(_zuegeNeu);
     runde
       ..addListener(_rundeNeu)
-      ..beiWink = _wink
+      ..hoereWinke(_wink)
       ..tut(spielId);
     _platziere();
     _raeumeAuf();
@@ -195,7 +219,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     if (!mounted) return;
     switch (was) {
       case ['ruf', final String ruf]:
-        _zeigeRuf(von, ruf);
+        if (hoert(von)) _zeigeRuf(von, ruf);
       case final List<Object?> w:
         wink(von, w);
     }

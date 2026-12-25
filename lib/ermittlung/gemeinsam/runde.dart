@@ -89,8 +89,8 @@ class RundenKapitel {
   static int? sendungAus(String? id) => id != null && id.startsWith(_funk) ? int.tryParse(id.substring(_funk.length)) : null;
   factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
-  /// So viele passen hinein.
-  static int plaetze(String? id) => switch (id) { bunterabend || alibi || augenzeuge || kabinett => 8, fuchsjagd => 5, _ => 4 };
+  /// So viele passen hinein. In der Fuchsjagd flieht einer, bis zu vier sitzen in den Peilwagen.
+  static int plaetze(String? id) => switch (id) { bunterabend || alibi || augenzeuge || kabinett || unruh => 8, fuchsjagd => 5, _ => 4 };
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);
@@ -100,6 +100,8 @@ class RundenKapitel {
 
 /// Ein Wurf entscheidet, wenn die Runde sich nicht einig ist.
 typedef Streitwurf = ({String ereignis, Map<String, int> augen, String option});
+
+typedef Winkhoerer = void Function(String von, Object? was);
 
 /// Leute, die zusammen spielen, jeder am eigenen Gerät: ein Kapitel zu viert, „Das falsche Alibi“ zu acht.
 /// Lebt über Seiten und Kapitel hinweg; [laufend] ist die Runde dieses Geräts.
@@ -270,7 +272,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     beiKommen = null;
     beiGehen = null;
     beiZuruf = null;
-    beiWink = null;
+    _winkhoerer.clear();
     _frage = null;
     _abgleich?.schliessen();
     _abgleich = null;
@@ -356,8 +358,10 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Schickt etwas, das nur jetzt zählt, zum Beispiel einen Strich, der gerade entsteht. Geht es verloren, fehlt es niemandem.
   void winke(Object? was) => _sende({'l': kapitel?.lauf, 'wink': was});
 
-  /// Ein Wink von jemand anderem aus demselben Spiel.
-  void Function(String von, Object? was)? beiWink;
+  /// Winke von jemand anderem aus demselben Spiel hört, wer zuletzt kam: eine Nummer vor dem Spiel, in dem sie steckt.
+  final List<Winkhoerer> _winkhoerer = [];
+  void hoereWinke(Winkhoerer wer) => _winkhoerer.add(wer);
+  void hoereWeg(Winkhoerer wer) => _winkhoerer.remove(wer);
 
   /// Zeigt den anderen eine Stelle auf dem Boden.
   void zeige(double x, double y) {
@@ -528,7 +532,7 @@ class Ermittlungsrunde extends ChangeNotifier {
       if (neu) notifyListeners();
     }
     if (p['f'] case final Map<Object?, Object?> f when p['l'] == kapitel?.lauf) beiFunk?.call(von, f.cast<String, Object?>());
-    if (p.containsKey('wink') && p['l'] == kapitel?.lauf) beiWink?.call(von, p['wink']);
+    if (p.containsKey('wink') && p['l'] == kapitel?.lauf) _winkhoerer.lastOrNull?.call(von, p['wink']);
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);
     if (p['wurf'] case {'e': final String e, 'w': final Map<Object?, Object?> w, 'o': final String o}) {
       _zeigeWurf((ereignis: e, augen: w.cast<String, int>(), option: o));

@@ -132,13 +132,13 @@ void main() {
           await loeseSelbst(3);
           await bis(() => zeigt('streich-fleck'), 'fertig');
           final bekommen = <Object?>[];
-          final zuvor = ole.runde.beiWink;
-          ole.runde.beiWink = (von, was) => bekommen.add(was);
+          void merke(String von, Object? was) => bekommen.add(was);
+          ole.runde.hoereWinke(merke);
           await tippe('streich-fleck');
           await tippe('streich-tier');
           expect(t.widget<MKnopf>(find.byKey(const ValueKey('streich-licht'))).onPressed, isNull, reason: 'zwei je Runde');
           await bis(() => bekommen.length == 2, 'Ole sieht sie');
-          ole.runde.beiWink = zuvor;
+          ole.runde.hoereWeg(merke);
           ole.ziehe('geloest', 1, 70);
           await weiter('alle fertig');
           expect((meta.kabinett.frisch(tisch.aufgabe.art), tisch.leute[tisch.platz(ich)!].zug?.guete), (tisch.aufgabe.stufe, 3));

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/augenzeuge/vorrat.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
+import 'package:mordakte/unruh/hausabend.dart';
 import 'package:mordakte/unruh/tisch.dart';
 import 'package:mordakte/unruh/vorrat.dart';
 import 'package:mordakte/unruh/werk.dart';
@@ -19,31 +20,44 @@ Unruhvorrat vorratVonPlatte(String sprache) {
   return Unruhvorrat(lies('unruh'), Zeugenvorrat(lies('augenzeuge'), sprache), sprache);
 }
 
+/// Der nächste richtige Zug für [wer] an diesem Schrank, falls er in dessen Zimmer liegt. [rest] ist die Uhr.
+List<Object?>? hausgriff(Haustisch t, String wer, int rest) {
+  if (t.phase == Hausphase.vorher && !t.bereit(wer)) return ['bereit', t.schritt];
+  if (t.phase != Hausphase.spielt) return null;
+  final (fach, seite, was) = t.schrank!.naechster(rest)!;
+  final f = t.schrank!.faecher[fach];
+  // Der Hebel im Handbuch wartet auf den am Schrank und fällt dann zugleich.
+  if ((seite == Seite.schrank) != (t.amSchrank == wer)) return null;
+  if (seite == Seite.buch && !t.seitenVon(wer).contains(f.werk)) return null;
+  if (f is Glockenfach && f.halten) {
+    while (rest > 0 && !f.steht(rest)) {
+      rest--;
+    }
+  }
+  return ['tu', t.schritt, t.taten(wer), fach, seite.index, rest, was];
+}
+
+/// Dasselbe am Tisch der eigenen Mannschaft, verpackt für den ganzen Abend.
+List<Object?>? abendgriff(Hausabend t, String wer, int rest) {
+  final m = t.mannschaft(wer), was = m == null || t.phase != Abendstand.laeuft ? null : hausgriff(t.tische[m], wer, rest);
+  return was == null ? null : ['h', t.lauf, m, ...was];
+}
+
 /// Jemand im Haus Unruh, ohne Oberfläche: Steht am Schrank oder hat ein paar Seiten des Handbuchs.
-class Hausgast extends Tischgast<Haustisch> {
-  Hausgast(Ermittlungsrunde runde) : super(runde, RundenKapitel.unruh, Haustisch.new);
+class Hausgast extends Tischgast<Hausabend> {
+  Hausgast(Ermittlungsrunde runde) : super(runde, RundenKapitel.unruh, Hausabend.new);
+
+  /// Der Tisch der eigenen Mannschaft.
+  Haustisch get haus => tisch.tische[tisch.mannschaft(id)!];
 
   /// Macht den nächsten richtigen Handgriff, falls er in diesem Zimmer liegt. [rest] ist die Uhr.
   bool hilf(int rest) {
-    final t = tisch;
-    if (t.phase == Hausphase.vorher && !t.bereit(id)) {
-      ziehe('bereit');
-      return true;
-    }
-    if (t.phase != Hausphase.spielt) return false;
-    final (fach, seite, was) = t.schrank!.naechster(rest)!;
-    final f = t.schrank!.faecher[fach];
-    // Der Hebel im Handbuch wartet auf den am Schrank und fällt dann zugleich.
-    if ((seite == Seite.schrank) != (t.amSchrank == id)) return false;
-    if (seite == Seite.buch && !t.seitenVon(id).contains(f.werk)) return false;
-    if (f is Glockenfach && f.halten) {
-      while (rest > 0 && !f.steht(rest)) {
-        rest--;
-      }
-    }
-    folge.bestehe(['tu', t.schritt, t.taten(id), fach, seite.index, rest, was]);
-    return true;
+    final was = abendgriff(tisch, id, rest);
+    if (was != null) folge.bestehe(was);
+    return was != null;
   }
+
+  void setzeAnDenSchrank() => folge.bestehe(['h', tisch.lauf, tisch.mannschaft(id), 'tausch', haus.schritt, id]);
 }
 
 /// Macht den nächsten richtigen Handgriff mit echten Tippern, wie eine Person vor dem Schrank. Gibt zurück, welches Werk

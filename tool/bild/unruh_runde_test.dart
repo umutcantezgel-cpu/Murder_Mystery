@@ -1,7 +1,7 @@
 // Bildwerkstatt: „Das Haus Unruh“, jede Person am eigenen Gerät, über ein Relais auf diesem Rechner. Zu sehen ist Bens Gerät.
 // Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/unruh_runde_test.dart   →  build/bild/unruh_r_<nr>_<was>[_pc][_klein][_en].png
-//   GERAET=pc quer, KLEIN=1 kleines Handy, LEUTE=2|3|4, SPRACHE=en, SCHRANK=22, AM=buch Ben hat das Handbuch.
+//   GERAET=pc quer, KLEIN=1 kleines Handy, LEUTE=2 bis 7, SPRACHE=en, SCHRANK=22, AM=buch Ben hat das Handbuch.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -18,6 +18,7 @@ import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte/unruh/haus.dart';
 import 'package:mordakte/unruh/runde.dart';
+import 'package:mordakte/unruh/schranktisch.dart';
 import 'package:mordakte/unruh/tisch.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -34,6 +35,9 @@ const _leute = [
   ('Mira', LookDef(coat: '#7A3B4E', skin: '#E3B48C', hair: '#2B1B14', gender: 'w', hat: 'bun')),
   ('Ole', LookDef(coat: '#3F6B4E', skin: '#F0C9A4', hair: '#B07A3A', gender: 'm')),
   ('Yusuf', LookDef(coat: '#8A5A2B', skin: '#B98055', hair: '#1D1410', gender: 'm')),
+  ('Dora', LookDef(coat: '#2F6F73', skin: '#F0C9A4', hair: '#A4472E', gender: 'w')),
+  ('Emil', LookDef(coat: '#6B4A2E', skin: '#D9A77C', hair: '#4A3524', gender: 'm', hat: 'cap')),
+  ('Hanne', LookDef(coat: '#7A6A2F', skin: '#EBC3A0', hair: '#C9C4BC', gender: 'w')),
 ];
 
 void main() {
@@ -100,22 +104,23 @@ void main() {
     }
     await warte(16);
     await bild('aussuchen');
-    final seite = t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)), tisch = seite.tisch;
+    final seite = t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch));
     seite.waehle(Bauplan.haus[int.parse(_umgebung['SCHRANK'] ?? '22') - 1]);
     await warte(12);
+    final m = seite.tisch.mannschaft(ich)!, tisch = seite.tisch.tische[m], freunde = [for (final g in gaeste) if (seite.tisch.mannschaft(g.id) == m) g];
     if ((tisch.amSchrank == ich) == buch) {
       if (buch) {
-        gaeste.first.ziehe('tausch', gaeste.first.id);
+        freunde.first.setzeAnDenSchrank();
       } else {
         await tippe('unruh-tausch');
       }
       await warte(12);
     }
-    gaeste.first.hilf(200);
+    if (freunde.length > 1 || freunde.length < gaeste.length) gaeste.firstWhere((g) => g != freunde.first).hilf(200);
     await warte(12);
     await bild('vorher');
-    for (final g in gaeste.skip(1)) {
-      g.hilf(200);
+    for (final g in gaeste) {
+      if (!seite.tisch.tische[seite.tisch.mannschaft(g.id)!].bereit(g.id)) g.hilf(200);
     }
     await tippe('unruh-bereit');
     await warte(12);
@@ -132,12 +137,16 @@ void main() {
         final (fach, wo, was) = tisch.schrank!.naechster(200)!;
         await tippe('reiter-${werk.name}');
         if (i < 60) await bild('buch_${werk.name}');
-        if (wo.index == 1) seite.ziehFrei(['tu', tisch.schritt, tisch.taten(ich), fach, 1, 200, was]);
+        if (wo.index == 1) t.state<SchranktischState>(find.byType(Schranktisch)).ziehFrei(['tu', tisch.schritt, tisch.taten(ich), fach, 1, 200, was]);
       } else if (!buch) {
-        await greifZu(t, tisch, stelle: (s) => seite.uhr.stelle(s * 1000));
+        await greifZu(t, tisch, stelle: (s) => t.state<SchranktischState>(find.byType(Schranktisch)).uhr.stelle(s * 1000));
       }
-      for (final g in gaeste) {
+      for (final g in freunde) {
         g.hilf(200);
+      }
+      // Die anderen sind ein wenig langsamer, mit VORN=1 schneller.
+      for (final g in gaeste.where((g) => !freunde.contains(g))) {
+        if (_umgebung['VORN'] == '1' || i % 3 == 0) g.hilf(200);
       }
       await warte(5);
       if (i == 3) await bild('unterwegs');

@@ -18,10 +18,12 @@ import '../meta/meta_store.dart' show MetaStore;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'briefe.dart';
+import 'druck.dart';
 import 'ergebnis.dart';
 import 'haus.dart';
 import 'hausplan.dart';
 import 'hausspiel.dart';
+import 'hausstimmen.dart';
 import 'stand.dart';
 import 'tisch.dart';
 import 'uhr.dart';
@@ -64,6 +66,7 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
   @override
   void initState() {
     super.initState();
+    Hausstimmen.instanz.bereite();
     uhr.beiNull = () {
       if (mounted && tisch?.phase == Hausphase.spielt) _zieh(['aus', tisch!.schritt]);
     };
@@ -78,6 +81,7 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
 
   @override
   void dispose() {
+    Hausstimmen.instanz.still();
     uhr.dispose();
     super.dispose();
   }
@@ -98,6 +102,7 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
   }
 
   void _baue() {
+    Hausstimmen.instanz.still();
     final plan = _plan!, saat = plan.saat ?? widget.saat ?? math.Random().nextInt(1 << 30);
     _zieh(['plan', tisch!.schritt, plan.kennung, saat, sprache.value, Haustisch.fassung, _ich]);
   }
@@ -125,7 +130,11 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
     Klang.instanz.spiele('erfolg', laut: 0.8, nach: const Duration(milliseconds: 500));
     final plan = t.schrank!.plan;
     _stand.merke(plan.kennung, t.sterne);
-    if (plan.nummer case final n?) _stand.lies(n, t.allein ? Seite.values : const [Seite.schrank]);
+    if (plan.nummer case final n?) {
+      _stand.lies(n, t.allein ? Seite.values : const [Seite.schrank]);
+      // Frisch aus dem Schrank lesen die beiden ihren Brief selbst vor.
+      Hausstimmen.instanz.sag([(Hausstimmen.anselm, _v!.anselm(n)), if (t.allein) (Hausstimmen.wilhelmine, _v!.wilhelmine(n))], warte: const Duration(milliseconds: 2600));
+    }
   }
 
   void _tu(int fach, Seite seite, List<int> was) => _zieh(['tu', tisch!.schritt, tisch!.taten(_ich), fach, seite.index, uhr.rest.value, was]);
@@ -138,6 +147,7 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
       if (!ja || !mounted) return;
     }
     uhr.halt();
+    Hausstimmen.instanz.still();
     setState(() {
       // Vor dem ersten Handgriff nur zurück zur Frage, mit wem man spielt.
       if (tisch?.phase != Hausphase.vorher) _wo = _Wo.haus;
@@ -254,6 +264,8 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
                     ],
                   ),
                 ),
+                const SizedBox(height: 22),
+                Druckknopf(auflage: schrank.buch.auflage, vorrat: v, papagei: t.sprache),
               ],
             ),
     );

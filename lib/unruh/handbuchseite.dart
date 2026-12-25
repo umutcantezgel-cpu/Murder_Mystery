@@ -11,6 +11,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import 'druck.dart';
 import 'handbuch.dart';
 import 'handbuchblatt.dart';
 import 'vorrat.dart';
@@ -121,6 +122,7 @@ class _HandbuchSeiteState extends State<HandbuchSeite> with WachBleiben {
           ),
           const SizedBox(height: 16),
           Text(l.unruh_buch_hinweis, style: s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.35)),
+          if (gueltig) ...[const SizedBox(height: 18), Druckknopf(auflage: int.parse(_feld.text), vorrat: v, papagei: widget.papagei)],
         ],
       ),
     );

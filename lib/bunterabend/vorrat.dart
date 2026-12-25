@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import '../alibi/vorrat.dart';
 import '../augenzeuge/vorrat.dart';
 import '../kabinett/werkstatt.dart';
+import '../unruh/vorrat.dart';
 import 'nummer.dart';
 import 'tisch.dart';
 
@@ -14,21 +15,22 @@ typedef _Json = Map<String, dynamic>;
 /// Philomena Samt sagt die Nummern an, seit der eigentliche Ansager einmal zu spät kam.
 const philomena = LookDef(coat: '#2F6F73', skin: '#F0C9A4', hair: '#A4472E', gender: 'w', hat: 'top', clothing: 'Frack mit Weste und Fliege');
 
-/// Alle Worte zum bunten Abend, dazu die Vorräte der drei großen Spiele. Die eigenen Texte kommen aus
+/// Alle Worte zum bunten Abend, dazu die Vorräte der großen Spiele. Die eigenen Texte kommen aus
 /// `content/bunterabend/vorrat.json` (geschrieben in `tool/bunterabend/`).
 class Bunterabendvorrat {
-  Bunterabendvorrat(this._j, {required this.alibi, required this.zeugen, required this.werkstatt, required this.sprache});
+  Bunterabendvorrat(this._j, {required this.alibi, required this.zeugen, required this.werkstatt, required this.unruh, required this.sprache});
 
   static Future<Bunterabendvorrat> laden(String sprache, [AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
-    final (j, alibi, zeugen, werkstatt) = await (b.loadString('content/bunterabend/vorrat.json'), Alibivorrat.laden(sprache, b), Zeugenvorrat.laden(sprache, b), Werkstatt.laden(sprache, b)).wait;
-    return Bunterabendvorrat(jsonDecode(j) as _Json, alibi: alibi, zeugen: zeugen, werkstatt: werkstatt, sprache: sprache);
+    final (j, alibi, zeugen, werkstatt, unruh) = await (b.loadString('content/bunterabend/vorrat.json'), Alibivorrat.laden(sprache, b), Zeugenvorrat.laden(sprache, b), Werkstatt.laden(sprache, b), Unruhvorrat.laden(sprache, b)).wait;
+    return Bunterabendvorrat(jsonDecode(j) as _Json, alibi: alibi, zeugen: zeugen, werkstatt: werkstatt, unruh: unruh, sprache: sprache);
   }
 
   final _Json _j;
   final Alibivorrat alibi;
   final Zeugenvorrat zeugen;
   final Werkstatt werkstatt;
+  final Unruhvorrat unruh;
   final String sprache;
 
   List<String> _texte(Object? liste) => [for (final t in liste! as List) (t as Map)[sprache == 'de' ? 'de' : 'en'] as String];

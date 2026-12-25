@@ -133,7 +133,7 @@ void main() {
         expect(a.sterne, a.geschafft ? inInclusiveRange(1, 3) : 0);
       }
       zuege.forEach(b.wende);
-      expect((b.schritt, b.offene, b.rest, b.schrank!.fehler), (a.schritt, a.offene, a.rest, a.schrank!.fehler));
+      expect((b.schritt, b.faecherOffen, b.rest, b.schrank!.fehler), (a.schritt, a.faecherOffen, a.rest, a.schrank!.fehler));
     }
   });
 }

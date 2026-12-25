@@ -15,8 +15,11 @@ import 'package:mordakte/unruh/briefe.dart';
 import 'package:mordakte/unruh/handbuchblatt.dart';
 import 'package:mordakte/unruh/handbuchseite.dart';
 import 'package:mordakte/unruh/haus.dart';
+import 'package:mordakte/unruh/hausabend.dart';
 import 'package:mordakte/unruh/hausspiel.dart';
+import 'package:mordakte/unruh/mannschaft.dart';
 import 'package:mordakte/unruh/runde.dart';
+import 'package:mordakte/unruh/schranktisch.dart';
 import 'package:mordakte/unruh/tisch.dart';
 import 'package:mordakte/unruh/unruh_seite.dart';
 import 'package:mordakte/unruh/werk.dart';
@@ -113,6 +116,7 @@ void main() {
           expect(n, lessThan(120), reason: plan.kennung);
           da.add((await greifZu(t, h, stelle: (s) => seite.uhr.stelle(s * 1000)))!);
           expect(h.schrank!.fehler, 0, reason: '${plan.kennung} ${da.last}');
+          if (h.letzte!.antwort == Antwort.fertig && h.phase == Hausphase.spielt) expect(find.byType(Hausruf), findsOneWidget, reason: 'schon das erste Fach wird angesagt');
         }
         expect(h.geschafft, isTrue);
         await t.pump(const Duration(seconds: 1));
@@ -292,50 +296,54 @@ void main() {
     await bis(() => gaeste.every((g) => g.tisch.sitze.length == 3), 'alle sitzen');
     final seite = t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch));
     final gemacht = <Werk>{};
+    Haustisch haus() => seite.tisch.tische.single;
+    SchranktischState schrank() => t.state(find.byType(Schranktisch));
     for (final (n, plan) in [Bauplan.haus[21], Bauplan.haus[22], Bauplan.haus[23]].indexed) {
       seite.waehle(plan);
-      await bis(() => seite.tisch.phase == Hausphase.vorher && gaeste.every((g) => g.tisch.phase == Hausphase.vorher), 'Schrank $n steht da');
-      if (n == 1 && seite.tisch.amSchrank != ich) {
+      await bis(() => seite.tisch.lauf == n + 1 && gaeste.every((g) => g.tisch.lauf == n + 1), 'Schrank $n steht da');
+      expect(haus().phase, Hausphase.vorher);
+      // Beim ersten Mal muss Ben selbst die Maus führen, beim dritten hat er das Buch.
+      if (n < 2 && haus().amSchrank != ich) {
         await tippe('unruh-tausch');
-        await bis(() => seite.tisch.amSchrank == ich && gaeste.every((g) => g.tisch.amSchrank == ich), 'Ben geht an den Schrank');
+        await bis(() => haus().amSchrank == ich && gaeste.every((g) => g.haus.amSchrank == ich), 'Ben geht an den Schrank');
       }
       for (final g in gaeste) {
         g.hilf(200);
       }
       await tippe('unruh-bereit');
-      await bis(() => seite.tisch.phase == Hausphase.spielt && gaeste.every((g) => g.tisch.phase == Hausphase.spielt), 'die Uhr läuft');
-      final h = seite.tisch, amSchrank = h.amSchrank == ich;
-      if (n == 1) expect(amSchrank, isTrue);
+      await bis(() => haus().phase == Hausphase.spielt && gaeste.every((g) => g.haus.phase == Hausphase.spielt), 'die Uhr läuft');
+      final h = haus(), amSchrank = h.amSchrank == ich;
+      if (n < 2) expect(amSchrank, isTrue);
       expect(find.byType(Hausspiel), findsOneWidget);
       // Wer nicht telefoniert, ruft hinüber.
       await tippe('unruh-rufen');
       await tippe('ruf-langsam');
       expect(zeigt('ruf-langsam'), isFalse);
-      while (seite.tisch.phase == Hausphase.spielt) {
+      while (h.phase == Hausphase.spielt) {
         final (fach, wo, _) = h.schrank!.naechster(200)!;
         final werk = h.schrank!.faecher[fach].werk, vorher = h.letzte?.nr;
         gemacht.add(werk);
         if (amSchrank) {
-          await greifZu(t, h, stelle: (s) => seite.uhr.stelle(s * 1000));
+          await greifZu(t, h, stelle: (s) => schrank().uhr.stelle(s * 1000));
         } else if (wo == Seite.buch && h.seitenVon(ich).contains(werk)) {
           await tippe('reiter-${werk.name}');
           if (werk == Werk.rohrpost) {
             await tippe('schluessel-${h.schrank!.naechster(200)!.$3.first}');
             await tippe('rohr-los');
           } else {
-            seite.uhr.stelle(h.schrank!.naechster(200)!.$3.first);
+            schrank().uhr.stelle(h.schrank!.naechster(200)!.$3.first);
             await tippe('hebel-buch');
           }
         }
         for (final g in gaeste) {
-          if (g.tisch.letzte?.nr == h.letzte?.nr) g.hilf(200);
+          if (g.haus.letzte?.nr == h.letzte?.nr) g.hilf(200);
         }
-        await bis(() => h.phase != Hausphase.spielt || h.letzte?.nr != vorher && gaeste.every((g) => g.tisch.letzte?.nr == h.letzte?.nr || g.tisch.phase != Hausphase.spielt), '$werk am ${plan.kennung}');
+        await bis(() => h.phase != Hausphase.spielt || h.letzte?.nr != vorher && gaeste.every((g) => g.haus.letzte?.nr == h.letzte?.nr || g.haus.phase != Hausphase.spielt), '$werk am ${plan.kennung}');
         expect(h.schrank!.fehler, 0, reason: '$werk am ${plan.kennung}');
       }
-      await bis(() => zeigt('unruh-danach') && gaeste.every((g) => g.tisch.phase == Hausphase.danach), 'offen');
+      await bis(() => zeigt('unruh-danach') && gaeste.every((g) => g.tisch.phase == Abendstand.danach), 'offen');
       expect(h.geschafft, isTrue);
-      expect(gaeste.every((g) => g.tisch.geschafft), isTrue);
+      expect(gaeste.every((g) => g.haus.geschafft), isTrue);
       expect(meta.unruh.sterne(plan.kennung), greaterThan(0));
       expect(meta.unruh.gelesen(plan.nummer!, amSchrank ? Seite.schrank : Seite.buch), isTrue);
       expect(meta.unruh.gelesen(plan.nummer!, amSchrank ? Seite.buch : Seite.schrank), isFalse, reason: 'die andere Hälfte erzählen die anderen');
@@ -343,6 +351,93 @@ void main() {
     }
     expect(gemacht, containsAll([Werk.hebel, Werk.rohrpost]));
     // Eine Person geht: Das Haus wartet nicht, zu zweit geht es weiter.
+    await raeumeAuf();
+    await t.runAsync(b.schliessen);
+  }, timeout: const Timeout(Duration(minutes: 4)));
+
+  testWidgets('Zu fünft in zwei Mannschaften: Köpfe tauschen, um die Wette öffnen, Revanche', (w) async {
+    bereite(w);
+    final b = (await t.runAsync(() => Bankrunde.starten(gaeste: const [('Mira', LookDef()), ('Ole', LookDef()), ('Yusuf', LookDef()), ('Dora', LookDef())])))!;
+    final gaeste = [for (final g in b.gaeste) Hausgast(g.runde)], ich = b.ben.ich;
+    final weg = await zeige(Routes.unruhTreffen);
+    b.ben.beiKapitel = (_) => weg.go(Routes.unruhRunde);
+    await tippe('ins-haus');
+    await bis(() => gaeste.every((g) => g.runde.kapitel?.id == RundenKapitel.unruh), 'alle wissen, wohin');
+    for (final g in gaeste) {
+      g.setzDich();
+    }
+    await bis(() => gaeste.every((g) => g.tisch.sitze.length == 5) && zeigt('unruh-mischen'), 'alle sitzen, und es sind zwei Mannschaften');
+    final seite = t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch));
+    final karten = t.widgetList<Mannschaftskarte>(find.byType(Mannschaftskarte)).toList();
+    List<String> wer(Mannschaftskarte k) => [for (final x in k.leute) x.id];
+    final drueben = wer(karten.firstWhere((k) => !wer(k).contains(ich))).first;
+    await tippe('kopf-$ich');
+    await tippe('kopf-$drueben');
+    final getauscht = t.widgetList<Mannschaftskarte>(find.byType(Mannschaftskarte)).toList();
+    expect(wer(getauscht[0]).contains(ich), !wer(karten[0]).contains(ich), reason: 'Ben ist drüben');
+    expect([wer(getauscht[0]).length, wer(getauscht[1]).length], [3, 2]);
+
+    seite.waehle(Bauplan.haus[3]);
+    await bis(() => seite.tisch.lauf == 1 && gaeste.every((g) => g.tisch.lauf == 1), 'zwei Schränke stehen da');
+    var m = seite.tisch.mannschaft(ich)!;
+    expect({for (final (id, _) in seite.tisch.tische[m].sitze) id}, wer(getauscht[m]).toSet());
+    for (final g in gaeste) {
+      g.hilf(200);
+    }
+    await tippe('unruh-bereit');
+    await bis(() => seite.tisch.tische.every((x) => x.phase == Hausphase.spielt), 'beide Uhren laufen');
+    // Die anderen öffnen ein Fach: Man sieht es, und hier ruft der Kuckuck.
+    final gegner = [for (final g in gaeste) if (seite.tisch.mannschaft(g.id) != m) g];
+    Future<void> gegnerHandgriff() async {
+      final vorher = gegner.first.haus.letzte?.nr;
+      for (final g in gegner) {
+        g.hilf(150);
+      }
+      await bis(() => seite.tisch.phase != Abendstand.laeuft || gegner.every((g) => g.haus.letzte?.nr != vorher), 'drüben geht es weiter');
+    }
+
+    while (seite.tisch.tische[1 - m].faecherOffen == 0) {
+      await gegnerHandgriff();
+    }
+    await bis(() => find.textContaining(' von ').evaluate().isNotEmpty, 'die Meldung von nebenan');
+    while (seite.tisch.phase == Abendstand.laeuft) {
+      await gegnerHandgriff();
+    }
+    await bis(() => zeigt('unruh-danach'), 'die anderen waren schneller');
+    expect(find.text('Die anderen waren schneller'), findsOneWidget);
+    expect((seite.tisch.sieger, meta.unruh.sterne('h4')), (1 - m, 1), reason: 'der Schrank zählt trotzdem als offen');
+
+    // Revanche in denselben Mannschaften, diesmal gewinnt Ben.
+    final teams = [for (final x in seite.tisch.tische) {for (final (id, _) in x.sitze) id}];
+    await tippe('unruh-nochmal');
+    await bis(() => seite.tisch.lauf == 2 && gaeste.every((g) => g.tisch.lauf == 2), 'Revanche');
+    expect([for (final x in seite.tisch.tische) {for (final (id, _) in x.sitze) id}], teams);
+    m = seite.tisch.mannschaft(ich)!;
+    final haus = seite.tisch.tische[m], freunde = [for (final g in gaeste) if (seite.tisch.mannschaft(g.id) == m) g];
+    for (final g in gaeste) {
+      g.hilf(200);
+    }
+    await tippe('unruh-bereit');
+    await bis(() => haus.phase == Hausphase.spielt, 'die Uhr läuft');
+    SchranktischState schrank() => t.state(find.byType(Schranktisch));
+    while (haus.phase == Hausphase.spielt) {
+      final (fach, _, _) = haus.schrank!.naechster(200)!;
+      final werk = haus.schrank!.faecher[fach].werk, vorher = haus.letzte?.nr;
+      if (haus.amSchrank == ich) {
+        await greifZu(t, haus, stelle: (s) => schrank().uhr.stelle(s * 1000));
+      } else if (werk == Werk.rohrpost && haus.seitenVon(ich).contains(werk) && haus.schrank!.naechster(200)!.$2 == Seite.buch) {
+        await tippe('reiter-${werk.name}');
+        await tippe('schluessel-${haus.schrank!.naechster(200)!.$3.first}');
+        await tippe('rohr-los');
+      }
+      for (final g in freunde) {
+        g.hilf(200);
+      }
+      await bis(() => haus.letzte?.nr != vorher && freunde.every((g) => g.haus.letzte?.nr == haus.letzte?.nr), '$werk');
+    }
+    await bis(() => zeigt('unruh-danach'), 'gewonnen');
+    expect(find.text('Ihr wart schneller!'), findsOneWidget);
+    expect(meta.unruh.sterne('h4'), 3);
     await raeumeAuf();
     await t.runAsync(b.schliessen);
   }, timeout: const Timeout(Duration(minutes: 4)));

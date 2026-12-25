@@ -256,7 +256,7 @@ void main() {
       for (var i = 0; i < 200 && seite.tisch.sitze.length < 4; i++) {
         await w.warte(1);
       }
-      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung]);
+      seite.ziehFrei(['los', 21, 1, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, sprache]);
       for (var i = 0; i < 200 && seite.tisch.nr < 1; i++) {
         await w.warte(1);
         for (final g in gaeste) {

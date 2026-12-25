@@ -26240,7 +26240,7 @@ abstract class L {
   /// No description provided for @unruh_unter_jeder.
   ///
   /// In de, this message translates to:
-  /// **'Zwei bis vier, jeder am eigenen Gerät'**
+  /// **'Zwei bis acht, jeder am eigenen Gerät'**
   String get unruh_unter_jeder;
 
   /// No description provided for @unruh_hin.
@@ -26846,19 +26846,19 @@ abstract class L {
   /// No description provided for @unruh_weg_runde_text.
   ///
   /// In de, this message translates to:
-  /// **'Zwei bis vier Leute, verbunden über einen Code. Nebeneinander oder am Telefon.'**
+  /// **'Zwei bis acht Leute, verbunden über einen Code. Ab vier auch in zwei Mannschaften um die Wette.'**
   String get unruh_weg_runde_text;
 
   /// No description provided for @unruh_weg_zweites.
   ///
   /// In de, this message translates to:
-  /// **'Handbuch auf einem zweiten Gerät'**
+  /// **'Handbuch auf einem zweiten Gerät oder auf Papier'**
   String get unruh_weg_zweites;
 
   /// No description provided for @unruh_weg_zweites_text.
   ///
   /// In de, this message translates to:
-  /// **'Ohne Verbindung und ohne Internet, zum Beispiel im Zug.'**
+  /// **'Ohne Verbindung und ohne Internet, zum Beispiel im Zug oder am Küchentisch.'**
   String get unruh_weg_zweites_text;
 
   /// No description provided for @unruh_weg_allein.
@@ -27184,6 +27184,210 @@ abstract class L {
   /// In de, this message translates to:
   /// **'anderes Zimmer'**
   String get unruh_taste_zimmer;
+
+  /// No description provided for @unruh_druck_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch ausdrucken'**
+  String get unruh_druck_knopf;
+
+  /// No description provided for @unruh_druck_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch, Auflage {n}'**
+  String unruh_druck_name(int n);
+
+  /// No description provided for @unruh_druck_oder.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein zweites Gerät zur Hand? Das Handbuch gibt es auch auf Papier.'**
+  String get unruh_druck_oder;
+
+  /// No description provided for @unruh_druck_von.
+  ///
+  /// In de, this message translates to:
+  /// **'geführt von Wilhelmine Unruh, und zwar gewissenhaft'**
+  String get unruh_druck_von;
+
+  /// No description provided for @unruh_druck_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt zu den Schränken {von} bis {bis}'**
+  String unruh_druck_haus(int von, int bis);
+
+  /// No description provided for @unruh_druck_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Nummer vorn muss dieselbe sein wie die am Schrank. Sonst stimmt hier kein einziges Wort.'**
+  String get unruh_druck_1;
+
+  /// No description provided for @unruh_druck_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer dieses Heft hat, sieht den Schrank nicht. Setzt euch Rücken an Rücken oder geht in zwei Zimmer.'**
+  String get unruh_druck_2;
+
+  /// No description provided for @unruh_druck_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu mehreren nimmt sich jeder ein paar Seiten. Beim Streit ist das Buch ohnehin auseinandergefallen.'**
+  String get unruh_druck_3;
+
+  /// No description provided for @unruh_druck_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Sucht das Wort, das er sagt. Lasst euch das Schild vorlesen, das an der roten Stelle hängt.'**
+  String get unruh_druck_platz;
+
+  /// No description provided for @unruh_druck_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Links steht das vorgelesene Schild. Das erste Wort der Reihe, das im Käfig hängt, wird gedrückt.'**
+  String get unruh_druck_reihe;
+
+  /// No description provided for @unruh_druck_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n}'**
+  String unruh_druck_seite(int n);
+
+  /// No description provided for @unruh_leute_anselm.
+  ///
+  /// In de, this message translates to:
+  /// **'Anselms Leute'**
+  String get unruh_leute_anselm;
+
+  /// No description provided for @unruh_leute_wilhelmine.
+  ///
+  /// In de, this message translates to:
+  /// **'Wilhelmines Leute'**
+  String get unruh_leute_wilhelmine;
+
+  /// No description provided for @unruh_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zusammen'**
+  String get unruh_zusammen;
+
+  /// No description provided for @unruh_zwei_mannschaften.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Mannschaften'**
+  String get unruh_zwei_mannschaften;
+
+  /// No description provided for @unruh_mannschaften_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei gleiche Schränke, zwei Mannschaften. Wer zuerst offen hat, gewinnt.'**
+  String get unruh_mannschaften_text;
+
+  /// No description provided for @unruh_mischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu mischen'**
+  String get unruh_mischen;
+
+  /// No description provided for @unruh_tausche.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer soll mit {name} tauschen?'**
+  String unruh_tausche(String name);
+
+  /// No description provided for @unruh_tauschen_so.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Tauschen zwei Köpfe antippen.'**
+  String get unruh_tauschen_so;
+
+  /// No description provided for @unruh_steht_vorn.
+  ///
+  /// In de, this message translates to:
+  /// **'am Schrank'**
+  String get unruh_steht_vorn;
+
+  /// No description provided for @unruh_wette_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebenan steht derselbe Schrank. Jedes Fach, das ihr öffnet, macht drüben Ärger.'**
+  String get unruh_wette_regel;
+
+  /// No description provided for @unruh_gegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen {name}'**
+  String unruh_gegen(String name);
+
+  /// No description provided for @unruh_gegner_fach.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {n} von {von} offen!'**
+  String unruh_gegner_fach(String name, int n, int von);
+
+  /// No description provided for @unruh_gegner_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Der Schrank klemmt!'**
+  String unruh_gegner_zu(String name);
+
+  /// No description provided for @unruh_noch_nicht_da.
+  ///
+  /// In de, this message translates to:
+  /// **'macht sich bereit'**
+  String get unruh_noch_nicht_da;
+
+  /// No description provided for @unruh_klemmt_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'verklemmt'**
+  String get unruh_klemmt_kurz;
+
+  /// No description provided for @unruh_warten_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Eurer ist zu. Drückt den anderen die Daumen, oder lieber nicht.'**
+  String get unruh_warten_andere;
+
+  /// No description provided for @unruh_zusehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Mannschaften sind voll. Beim nächsten Schrank bist du dabei.'**
+  String get unruh_zusehen;
+
+  /// No description provided for @unruh_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr wart schneller!'**
+  String get unruh_schneller;
+
+  /// No description provided for @unruh_langsamer.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen waren schneller'**
+  String get unruh_langsamer;
+
+  /// No description provided for @unruh_beide_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Schränke sind zu'**
+  String get unruh_beide_zu;
+
+  /// No description provided for @unruh_revanche.
+  ///
+  /// In de, this message translates to:
+  /// **'Revanche'**
+  String get unruh_revanche;
+
+  /// No description provided for @unruh_vorlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlesen lassen'**
+  String get unruh_vorlesen;
+
+  /// No description provided for @unruh_vorlesen_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht weiterlesen'**
+  String get unruh_vorlesen_halt;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -9,6 +9,7 @@ import '../stil/mappe/material.dart' show PapierArt, PapierMaler;
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
 import 'haus.dart';
+import 'hausstimmen.dart';
 import 'vorrat.dart';
 import 'werk.dart' show Seite;
 import 'zwillinge.dart';
@@ -42,6 +43,7 @@ class Briefhaelfte extends StatelessWidget {
                       const SizedBox(width: 10),
                     ],
                     Expanded(child: Text(von ?? (anselm ? l.unruh_anselm : l.unruh_wilhelmine), style: MDruckSchrift.leise.copyWith(fontSize: 16, fontWeight: FontWeight.w700))),
+                    if (von == null) _Vorlesen(wer: anselm ? Hausstimmen.anselm : Hausstimmen.wilhelmine, text: text),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -53,6 +55,27 @@ class Briefhaelfte extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Liest den Brief mit der Stimme vor, die ihn geschrieben hat. Ohne Aufnahme gibt es keinen Knopf.
+class _Vorlesen extends StatelessWidget {
+  const _Vorlesen({required this.wer, required this.text});
+  final String wer, text;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Hausstimmen.instanz,
+    builder: (context, _) {
+      final h = Hausstimmen.instanz, l = L.of(context), liest = h.liest(text);
+      if (!h.hat(wer, text)) return const SizedBox.shrink();
+      return IconButton(
+        tooltip: liest ? l.unruh_vorlesen_halt : l.unruh_vorlesen,
+        style: IconButton.styleFrom(foregroundColor: MDruck.tinte, minimumSize: const Size.square(MMass.tippflaeche)),
+        icon: Icon(liest ? Icons.stop_circle_rounded : Icons.volume_up_rounded, size: 28),
+        onPressed: () => liest ? h.still() : h.sag([(wer, text)]),
+      );
+    },
+  );
 }
 
 class _Riss extends CustomClipper<Path> {

@@ -12024,7 +12024,7 @@
   "@bunt_tat_geist": {"placeholders": {}},
   "unruh_titel": "Das Haus Unruh",
   "unruh_unter": "Einer steht vor dem Schrank, der andere hat das Handbuch. Redet miteinander, bevor die Uhr abläuft.",
-  "unruh_unter_jeder": "Zwei bis vier, jeder am eigenen Gerät",
+  "unruh_unter_jeder": "Zwei bis acht, jeder am eigenen Gerät",
   "unruh_hin": "Ins Haus Unruh",
   "unruh_jeder_text": "Eine Person steht vor einem verschlossenen Schrank, die anderen haben das Handbuch dazu. Keiner sieht, was der andere sieht.",
   "unruh_schnur": "Schnur {nr}, {farbe}",
@@ -12168,9 +12168,9 @@
   "unruh_zum_haus": "Zurück ins Haus",
   "unruh_wahl_text": "Wer hat das Handbuch?",
   "unruh_weg_runde": "Zusammen, jeder am eigenen Gerät",
-  "unruh_weg_runde_text": "Zwei bis vier Leute, verbunden über einen Code. Nebeneinander oder am Telefon.",
-  "unruh_weg_zweites": "Handbuch auf einem zweiten Gerät",
-  "unruh_weg_zweites_text": "Ohne Verbindung und ohne Internet, zum Beispiel im Zug.",
+  "unruh_weg_runde_text": "Zwei bis acht Leute, verbunden über einen Code. Ab vier auch in zwei Mannschaften um die Wette.",
+  "unruh_weg_zweites": "Handbuch auf einem zweiten Gerät oder auf Papier",
+  "unruh_weg_zweites_text": "Ohne Verbindung und ohne Internet, zum Beispiel im Zug oder am Küchentisch.",
   "unruh_weg_allein": "Allein",
   "unruh_weg_allein_text": "Du läufst zwischen Schrank und Handbuch hin und her und musst dir alles merken.",
   "unruh_zeile": "{faecher, plural, =1{Ein Fach} other{{faecher} Fächer}}, {zeit} auf der Uhr, nach {fehler} Fehlern ist er zu.",
@@ -12228,5 +12228,97 @@
   "unruh_taste_ab": "Bild ↓",
   "unruh_taste_seite": "blättern",
   "unruh_taste_fach": "anderes Fach",
-  "unruh_taste_zimmer": "anderes Zimmer"
+  "unruh_taste_zimmer": "anderes Zimmer",
+  "unruh_druck_knopf": "Handbuch ausdrucken",
+  "unruh_druck_name": "Handbuch, Auflage {n}",
+  "@unruh_druck_name": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unruh_druck_oder": "Kein zweites Gerät zur Hand? Das Handbuch gibt es auch auf Papier.",
+  "unruh_druck_von": "geführt von Wilhelmine Unruh, und zwar gewissenhaft",
+  "unruh_druck_haus": "Passt zu den Schränken {von} bis {bis}",
+  "@unruh_druck_haus": {
+    "placeholders": {
+      "von": {
+        "type": "int"
+      },
+      "bis": {
+        "type": "int"
+      }
+    }
+  },
+  "unruh_druck_1": "Die Nummer vorn muss dieselbe sein wie die am Schrank. Sonst stimmt hier kein einziges Wort.",
+  "unruh_druck_2": "Wer dieses Heft hat, sieht den Schrank nicht. Setzt euch Rücken an Rücken oder geht in zwei Zimmer.",
+  "unruh_druck_3": "Zu mehreren nimmt sich jeder ein paar Seiten. Beim Streit ist das Buch ohnehin auseinandergefallen.",
+  "unruh_druck_platz": "Sucht das Wort, das er sagt. Lasst euch das Schild vorlesen, das an der roten Stelle hängt.",
+  "unruh_druck_reihe": "Links steht das vorgelesene Schild. Das erste Wort der Reihe, das im Käfig hängt, wird gedrückt.",
+  "unruh_druck_seite": "Seite {n}",
+  "@unruh_druck_seite": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unruh_leute_anselm": "Anselms Leute",
+  "unruh_leute_wilhelmine": "Wilhelmines Leute",
+  "unruh_zusammen": "Alle zusammen",
+  "unruh_zwei_mannschaften": "Zwei Mannschaften",
+  "unruh_mannschaften_text": "Zwei gleiche Schränke, zwei Mannschaften. Wer zuerst offen hat, gewinnt.",
+  "unruh_mischen": "Neu mischen",
+  "unruh_tausche": "Wer soll mit {name} tauschen?",
+  "@unruh_tausche": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unruh_tauschen_so": "Zum Tauschen zwei Köpfe antippen.",
+  "unruh_steht_vorn": "am Schrank",
+  "unruh_wette_regel": "Nebenan steht derselbe Schrank. Jedes Fach, das ihr öffnet, macht drüben Ärger.",
+  "unruh_gegen": "Gegen {name}",
+  "@unruh_gegen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unruh_gegner_fach": "{name}: {n} von {von} offen!",
+  "@unruh_gegner_fach": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "unruh_gegner_zu": "{name}: Der Schrank klemmt!",
+  "@unruh_gegner_zu": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unruh_noch_nicht_da": "macht sich bereit",
+  "unruh_klemmt_kurz": "verklemmt",
+  "unruh_warten_andere": "Eurer ist zu. Drückt den anderen die Daumen, oder lieber nicht.",
+  "unruh_zusehen": "Beide Mannschaften sind voll. Beim nächsten Schrank bist du dabei.",
+  "unruh_schneller": "Ihr wart schneller!",
+  "unruh_langsamer": "Die anderen waren schneller",
+  "unruh_beide_zu": "Beide Schränke sind zu",
+  "unruh_revanche": "Revanche",
+  "unruh_vorlesen": "Vorlesen lassen",
+  "unruh_vorlesen_halt": "Nicht weiterlesen"
 }

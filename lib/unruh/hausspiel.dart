@@ -4,9 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../alibi/auftritt.dart' show Kopf;
 import '../alibi/gemeinsam/leiste.dart' show Tischruf;
 import '../ermittlung/bausteine.dart' show Wortkarte, ZuKnopf;
 import '../klang/klang.dart';
+import '../klang/regie.dart';
+import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
@@ -17,6 +20,7 @@ import 'am_schrank/teile.dart';
 import 'am_schrank/werkbild.dart';
 import 'bild/holz.dart';
 import 'handbuchblatt.dart';
+import 'mannschaft.dart';
 import 'schrank.dart';
 import 'tisch.dart';
 import 'uhr.dart';
@@ -26,7 +30,7 @@ import 'werk.dart';
 /// Solange die Uhr läuft: für eine Person der Schrank, für die anderen das Handbuch. Wer allein spielt, geht zwischen
 /// beiden Zimmern hin und her.
 class Hausspiel extends StatefulWidget {
-  const Hausspiel({super.key, required this.tisch, required this.vorrat, required this.uhr, required this.ich, required this.onTu, required this.onZu, this.kopf, this.rufe = const [], this.onRuf, this.namen = const {}});
+  const Hausspiel({super.key, required this.tisch, required this.vorrat, required this.uhr, required this.ich, required this.onTu, required this.onZu, this.kopf, this.rufe = const [], this.onRuf, this.namen = const {}, this.gegner});
   final Haustisch tisch;
   final Unruhvorrat vorrat;
   final Schrankuhr uhr;
@@ -44,6 +48,9 @@ class Hausspiel extends StatefulWidget {
   /// Wie die anderen heißen, je Kennung.
   final Map<String, String> namen;
 
+  /// Die andere Mannschaft an ihrem Schrank, wenn es um die Wette geht.
+  final (int, Haustisch)? gegner;
+
   @override
   State<Hausspiel> createState() => HausspielState();
 }
@@ -56,11 +63,13 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   int _fach = 0;
   bool _drueben = false;
   late Werk _seite = _seiten.firstOrNull ?? Werk.schnuere;
-  late int _gesehen = _t.letzte?.nr ?? 0;
-  late int _rest = widget.uhr.rest.value;
+
+  /// Was beim Hereinkommen schon geschehen war. Gehört in `initState`: Der Tisch ändert sich, ohne ein neuer zu werden.
+  late int _gesehen, _rest, _gegnerOffen, _gegnerFehler;
   final Set<int> _launen = {};
   final _knoten = FocusNode(debugLabel: 'Haus Unruh', skipTraversal: true);
   bool _dunkel = false, _kuckuck = false, _rufen = false;
+  double _druck = 0;
   Offset? _finger;
   String? _ruf;
   Timer? _rufuhr, _lichtuhr, _vogeluhr;
@@ -74,13 +83,19 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   @override
   void initState() {
     super.initState();
+    _gesehen = _t.letzte?.nr ?? 0;
+    _rest = widget.uhr.rest.value;
+    _gegnerOffen = widget.gegner?.$2.faecherOffen ?? 0;
+    _gegnerFehler = widget.gegner?.$2.schrank?.fehler ?? 0;
     widget.uhr.rest.addListener(_tickt);
+    _werke();
     _fach = math.max(0, _s.faecher.indexWhere((f) => !f.fertig));
   }
 
   @override
   void dispose() {
     widget.uhr.rest.removeListener(_tickt);
+    if (_amSchrank) Klang.instanz.dauertoene();
     _ruettel.dispose();
     _knoten.dispose();
     for (final t in [?_rufuhr, ?_lichtuhr, ?_vogeluhr, ..._spaeter]) {
@@ -100,6 +115,13 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
     if (_t.letzte case final t? when t.nr != _gesehen) {
       _gesehen = t.nr;
       _geschehen(t);
+    }
+    if (widget.gegner case (final m, final g) when g.faecherOffen > _gegnerOffen) {
+      _gegnerOffen = g.faecherOffen;
+      _gegnerWeiter(m, g);
+    } else if (widget.gegner case (_, final g) when (g.schrank?.fehler ?? 0) > _gegnerFehler) {
+      _gegnerFehler = g.schrank!.fehler;
+      Klang.instanz.spiele('unruh_drueben_fehler', laut: 0.6);
     }
     if (!_seiten.contains(_seite) && _seiten.isNotEmpty && !_t.seitenVon(widget.ich).contains(_seite)) _seite = _seiten.first;
   }
@@ -137,6 +159,15 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
     }
   }
 
+  /// Nebenan ging ein Fach auf. Das macht hier Ärger: abwechselnd Kuckuck, Licht und Wind.
+  void _gegnerWeiter(int m, Haustisch g) {
+    final l = L.of(context), n = g.faecherOffen, von = g.schrank!.faecher.length;
+    if (n == von) return;
+    Klang.instanz.spiele('unruh_drueben_fach', laut: 0.7);
+    _nach(300, () => _sage(l.unruh_gegner_fach(Mannschaft.name(l, m), n, von)));
+    _nach(2200, () => _kommt(const [Laune.kuckuck, Laune.licht, Laune.wind][(n - 1) % 3]));
+  }
+
   void _sage(String text) {
     _rufuhr?.cancel();
     _rufuhr = Timer(const Duration(milliseconds: 2600), () {
@@ -150,12 +181,27 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   void _tickt() {
     final jetzt = widget.uhr.rest.value, vorher = _rest;
     _rest = jetzt;
+    _werke();
     if (jetzt >= vorher || vorher - jetzt > 5) return;
-    if (jetzt <= 10 && jetzt > 0) Klang.instanz.spiele('ticken', laut: 0.9);
+    if (!_amSchrank && jetzt <= 10 && jetzt > 0) Klang.instanz.spiele('ticken', laut: 0.9);
     for (final MapEntry(key: bei, value: laune) in _s.launen.entries) {
       if (bei > vorher || bei <= jetzt - 1 || !_launen.add(bei)) continue;
       _kommt(laune);
     }
+  }
+
+  /// Das Uhrwerk tickt dort, wo der Schrank steht: mit jedem Fehler schneller, in der letzten halben Minute drängt ein
+  /// zweites Werk dazu. Wird die Zeit knapp, wacht auch die Musik auf.
+  void _werke() {
+    final uhr = widget.uhr, rest = uhr.rest.value, laeuft = uhr.laeuft && rest > 0, eile = (1 - rest / 30).clamp(0.0, 1.0);
+    final druck = ((1 - rest / 100).clamp(0.0, 1.0) * 10).round() / 10;
+    if (druck != _druck) Musikregie.instanz.spieldruck(_druck = druck);
+    if (!_amSchrank) return;
+    final nah = _drueben ? 0.45 : 1.0;
+    Klang.instanz.dauertoene({
+      if (laeuft) 'quelle_unruh_werk': (laut: 0.5 * nah, tonhoehe: uhr.tempo),
+      if (laeuft && eile > 0) 'quelle_unruh_eile': (laut: (0.2 + 0.6 * eile) * nah, tonhoehe: uhr.tempo),
+    });
   }
 
   void _kommt(Laune laune) {
@@ -166,6 +212,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
         k.spiele('lampen_aus');
         _sage(l.unruh_licht_aus);
         setState(() => _dunkel = true);
+        _lichtuhr?.cancel();
         _lichtuhr = Timer(const Duration(seconds: 9), () {
           if (!mounted) return;
           k.spiele('lampen_an');
@@ -185,11 +232,10 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
         setState(() => _kuckuck = true);
         _sage(widget.vorrat.stimme('kuckuck', 0));
         for (var i = 0; i < 3; i++) {
-          k
-            ..spiele('taste_rohr_75', nach: Duration(milliseconds: i * 900), streuung: 0)
-            ..spiele('taste_rohr_75', nach: Duration(milliseconds: i * 900 + 330), tonhoehe: 0.8, streuung: 0);
+          k.spiele('unruh_kuckuck', nach: Duration(milliseconds: i * 1050), streuung: 0);
         }
-        _vogeluhr = Timer(const Duration(milliseconds: 2900), () {
+        _vogeluhr?.cancel();
+        _vogeluhr = Timer(const Duration(milliseconds: 3400), () {
           if (mounted) setState(() => _kuckuck = false);
         });
     }
@@ -208,6 +254,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
       Klang.instanz.spiele('schritt_holz', varianten: 3, nach: Duration(milliseconds: i * 130), laut: 0.7);
     }
     setState(() => _drueben = !_drueben);
+    _werke();
     _haltFest();
   }
 
@@ -253,32 +300,35 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   @override
   Widget build(BuildContext context) {
     final buch = !_amSchrank || _drueben;
-    return Focus(
-      focusNode: _knoten,
-      autofocus: true,
-      onKeyEvent: _taste,
-      child: Scaffold(
-        backgroundColor: const Color(0xFF150D08),
-        body: Stack(
-          children: [
-            Positioned.fill(
-              child: Stack(
-                children: [
-                  // Wer allein spielt, findet auf beiden Seiten alles so vor, wie es war.
-                  if (_amSchrank) _zimmer(context, offen: !buch, von: -1, _schrank(context)),
-                  if (!_amSchrank || _t.allein) _zimmer(context, offen: buch, von: 1, _buch(context)),
-                ],
+    return SpielMusik(
+      ort: unruhAmSchrank,
+      child: Focus(
+        focusNode: _knoten,
+        autofocus: true,
+        onKeyEvent: _taste,
+        child: Scaffold(
+          backgroundColor: const Color(0xFF150D08),
+          body: Stack(
+            children: [
+              Positioned.fill(
+                child: Stack(
+                  children: [
+                    // Wer allein spielt, findet auf beiden Seiten alles so vor, wie es war.
+                    if (_amSchrank) _zimmer(context, offen: !buch, von: -1, _schrank(context)),
+                    if (!_amSchrank || _t.allein) _zimmer(context, offen: buch, von: 1, _buch(context)),
+                  ],
+                ),
               ),
-            ),
-            if (_klein(context)) ..._zurufe(context, buch: buch),
-            if (_ruf case final r?)
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: MediaQuery.paddingOf(context).bottom + 84,
-                child: IgnorePointer(child: Center(child: Hausruf(r))),
-              ),
-          ],
+              if (_klein(context)) ..._zurufe(context, buch: buch),
+              if (_ruf case final r?)
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: MediaQuery.paddingOf(context).bottom + 84,
+                  child: IgnorePointer(child: Center(child: Hausruf(r))),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -373,6 +423,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
                             Expanded(child: _faecher(context, breit: true)),
                             if (_t.allein) ...[const SizedBox(height: 10), _tuer(context)],
                             _tasten(context, buch: false),
+                            if (widget.gegner case final g?) Padding(padding: const EdgeInsets.only(top: 10), child: _gegnerstand(context, g)),
                             if (widget.kopf case final k?) ...[const SizedBox(height: 12), k],
                           ],
                         ),
@@ -386,6 +437,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
                   children: [
                     Padding(padding: const EdgeInsets.fromLTRB(10, 2, 10, 0), child: SizedBox(height: (hoch * 0.2).clamp(104, 168), width: double.infinity, child: krone)),
                     Expanded(child: Padding(padding: const EdgeInsets.fromLTRB(10, 0, 10, 8), child: werk)),
+                    if (widget.gegner case final g?) Padding(padding: const EdgeInsets.fromLTRB(12, 0, 12, 6), child: _gegnerstand(context, g)),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
                       child: Row(
@@ -512,6 +564,34 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
     );
   }
 
+  /// Eine schmale Zeile: wie weit die anderen sind.
+  Widget _gegnerstand(BuildContext context, (int, Haustisch) gegner) {
+    final (m, g) = gegner;
+    final l = L.of(context), n = g.schrank!.faecher.length, zu = g.phase == Hausphase.danach && !g.geschafft;
+    return Semantics(
+      label: zu ? l.unruh_gegner_zu(Mannschaft.name(l, m)) : '${Mannschaft.name(l, m)}, ${l.unruh_offene_faecher(g.faecherOffen, n)}',
+      excludeSemantics: true,
+      child: SizedBox(
+        height: 30,
+        child: Row(
+          children: [
+            Kopf((look: Mannschaft.bilder[m], name: ''), Mannschaft.farben[m], groesse: 30, name: false),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                Mannschaft.name(l, m),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: MSchrift.von(context).text.copyWith(fontSize: 16.5, height: 1.1, fontWeight: FontWeight.w700, color: Mannschaft.farben[m]),
+              ),
+            ),
+            if (zu) Icon(Icons.lock_rounded, size: 22, color: Mannschaft.farben[m]) else Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Lampenreihe(an: g.faecherOffen, von: n))),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Allein: hinüber ins andere Zimmer.
   Widget _tuer(BuildContext context, {bool klein = false}) {
     final l = L.of(context), wohin = _drueben ? l.unruh_zum_schrank : l.unruh_zum_buch, bild = _drueben ? Icons.door_sliding_rounded : Icons.menu_book_rounded;
@@ -565,7 +645,15 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
       uhr: widget.uhr.rest,
       kopf: widget.kopf,
       rand: _klein(context) ? 54 : 0,
-      fuss: MRahmen.doppelseite(context) ? Column(children: [if (_t.allein) _tuer(context), _tasten(context, buch: true)]) : (_t.allein ? _tuer(context) : null),
+      fuss: MRahmen.doppelseite(context)
+          ? Column(
+              children: [
+                if (_t.allein) _tuer(context),
+                _tasten(context, buch: true),
+                if (widget.gegner case final g?) Padding(padding: const EdgeInsets.only(top: 10), child: _gegnerstand(context, g)),
+              ],
+            )
+          : (_t.allein ? _tuer(context) : (widget.gegner == null ? null : _gegnerstand(context, widget.gegner!))),
       onZu: widget.onZu,
     );
   }

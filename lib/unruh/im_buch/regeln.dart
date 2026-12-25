@@ -253,6 +253,14 @@ class _GlockenseiteState extends State<Glockenseite> {
   }
 }
 
+/// Welche Schublade aufgeht.
+String ladensatz(L l, Ladenregel r) => switch (r.wahl) {
+  Wahl.stelle => l.unruh_lade_platz(r.wert + 1),
+  Wahl.nummer => l.unruh_lade_nummer(r.wert + 1),
+  Wahl.stelleWie => l.unruh_lade_platz_wie(r.wert + 1),
+  Wahl.nummerWie => l.unruh_lade_nummer_wie(r.wert + 1),
+};
+
 /// Vier Züge mit je vier Regeln, dazu ein Merkzettel: Platz und Nummer jeder Schublade, die aufging.
 class Kommodenseite extends Buchbild {
   const Kommodenseite({super.key, required super.buch, required super.vorrat, required super.papagei, super.fach, super.letzte, super.onTu});
@@ -262,13 +270,6 @@ class Kommodenseite extends Buchbild {
 
 class _KommodenseiteState extends State<Kommodenseite> {
   final List<int?> _platz = List.filled(Kommodenbuch.zuege, null), _nummer = List.filled(Kommodenbuch.zuege, null);
-
-  String _satz(L l, Ladenregel r) => switch (r.wahl) {
-    Wahl.stelle => l.unruh_lade_platz(r.wert + 1),
-    Wahl.nummer => l.unruh_lade_nummer(r.wert + 1),
-    Wahl.stelleWie => l.unruh_lade_platz_wie(r.wert + 1),
-    Wahl.nummerWie => l.unruh_lade_nummer_wie(r.wert + 1),
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -303,7 +304,7 @@ class _KommodenseiteState extends State<Kommodenseite> {
       children: [
         for (var zug = 0; zug < Kommodenbuch.zuege; zug++) ...[
           Zwischentitel(l.unruh_zug(zug + 1)),
-          for (final (i, r) in regeln[zug].indexed) Regelzeile(nr: i + 1, wenn: l.unruh_zeigt(i + 1), dann: _satz(l, r)),
+          for (final (i, r) in regeln[zug].indexed) Regelzeile(nr: i + 1, wenn: l.unruh_zeigt(i + 1), dann: ladensatz(l, r)),
           if (zug < Kommodenbuch.zuege - 1)
             Padding(
               padding: const EdgeInsets.only(top: 4),

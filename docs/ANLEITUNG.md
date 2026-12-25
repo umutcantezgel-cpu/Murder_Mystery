@@ -254,10 +254,13 @@ beschreibt, was sie sieht: Klingelzüge, Tasten, einen Papagei, eine Maus im Lab
 Regel dazu. Keine sieht den Bildschirm der anderen, und oben läuft die Uhr. Ein Fehler macht sie schneller, zu viele
 verklemmen den Schrank. So geht es los:
 
-- **Zusammen, jeder am eigenen Gerät:** zwei bis vier Leute über einen Rundencode, im selben Zimmer oder am Telefon. Zu
-  dritt und zu viert hat jeder andere Seiten des Handbuchs. Nur so gibt es die zwei Hebel und die Rohrpost.
+- **Zusammen, jeder am eigenen Gerät:** zwei bis acht Leute über einen Rundencode, im selben Zimmer oder am Telefon.
+  Haben mehrere das Handbuch, hat jeder andere Seiten. Nur so gibt es die zwei Hebel und die Rohrpost. Zu viert dürft ihr,
+  ab fünf müsst ihr in **zwei Mannschaften** antreten: Beide stehen vor dem gleichen Schrank, und jedes Fach, das die eine
+  öffnet, macht der anderen Ärger. Wer aussucht, tippt zwei Köpfe an, um sie zu tauschen.
 - **Handbuch auf einem zweiten Gerät:** ohne Verbindung und ohne Internet. Auf dem zweiten Gerät **Handbuch
-  aufschlagen** und die Auflage eintippen, die der Schrank zeigt, oder den Code abfotografieren.
+  aufschlagen** und die Auflage eintippen, die der Schrank zeigt, oder den Code abfotografieren. Mit **Handbuch
+  ausdrucken** gibt es dasselbe Handbuch als Heft auf Papier.
 - **Allein:** Du läufst zwischen Schrank und Handbuch hin und her und merkst dir, was du gesehen hast. Dafür gibt es
   mehr Zeit.
 
@@ -266,7 +269,8 @@ Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank d
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge** oder **Um die Wette**. Dazwischen kommen kurze:
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge** oder **Um die Wette** und ein Schrank aus dem **Haus Unruh**.
+Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.
