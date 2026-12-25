@@ -927,6 +927,35 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `dienst`: einen Abend mit fremden Händen nachgehen
+
+Eine Taschenuhr zeigt, wie spät es ist, und auf einem Blatt stehen acht Zeilen durcheinander. Man nimmt die Zeile, die zu dieser Stunde
+gehört, und dann geht das Zimmer dazu auf: Man sieht nur die eigenen Hände in weißen Handschuhen und tut, was in der Zeile steht. Danach
+steht sie mit Tinte und Uhrzeit oben auf dem Blatt, und die Uhr rückt weiter. Die Handschuhe behalten, was sie berührt haben. Regeln:
+`dienst_spiel.dart`, Bilder: `bild/dienst.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `kopf` | was über dem Blatt steht, etwa der Wochentag. Die Uhrzeit kommt von selbst dazu |
+| `zeilen` | in der richtigen Reihenfolge, drei bis acht: `id`, `was`: das Zimmer, `um`: die Uhrzeit wie `11.05`, `text`: was auf dem Blatt steht, `gut`: was dasteht, wenn es getan ist, `frueh`: wenn die Zeile noch nicht dran war, `nie`: wenn man nach dem greift, was liegen bleiben soll |
+| `anfang`, `klirrt`, `ende` | was zuerst dasteht, was, wenn jemand mit dem Schlüsselring zu schnell geht, und was zum Schluss auf einer Karte steht |
+
+| Zimmer | Was man tut | Was liegen bleibt |
+| --- | --- | --- |
+| `tee` | die Kanne zur Tasse tragen, eingießen, ein Stück Zucker | das Milchkännchen |
+| `loeffel` | zwölf Löffel nebeneinander auslegen | die Dose mit dem Lappen |
+| `schluessel` | mit dem Ring durch die Halle, langsam, sonst klirrt er | |
+| `donner` | stillhalten, bis es dunkel ist | |
+| `lampen` | eine Kerze zu vier von fünf Lampen führen | die Lampe in der Mitte |
+| `silber` | ein Messer blank reiben und zu den anderen legen | |
+| `kissen` | ein Kissen aufschütteln, vor das Feuer tragen, davor knien | |
+| `klopfen` | zweimal anklopfen, in neuen Handschuhen | |
+
+Ein neues Zimmer braucht eine Zeile in `Dienstmotiv` mit seinen Griffen (`Traegt`, `Reibt`, `Klopft`, `Wartet`, `Weckt`) und zwei
+Funktionen in `Dienstmaler`: was stillsteht (`zimmer`) und was sich rührt (`dinge`). Ein Zimmer ist 60 mal 46 Einheiten groß, alles
+Wichtige gehört zwischen 6 und 54, weil hohe Bildschirme die Ränder abschneiden. Der erste Tipp lässt die richtige Zeile leuchten, der
+zweite nimmt sie, und im Zimmer tun es die Hände von selbst.
+
 ## `souffleur`: flüstern und schweigen
 
 Jemand steht auf der Bühne, spielt eine Stelle vor und bleibt dann hängen. Man sitzt darunter im Kasten, und die Karten mit den Sätzen

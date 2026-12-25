@@ -90,6 +90,7 @@ FAECHER = {
     'faust': (['In der Faust', 'In the fist'], ['Augen zu, zugreifen, ziehen. Und dann zieht jemand zurück.', 'Eyes shut, grab it, pull. And then somebody pulls back.'], 'seil', '7A4F5E'),
     'blitz': (['Blitzfotos', 'Flash photos'], ['Im Dunkeln siehst du nur, was der Blitz zeigt.', 'In the dark you only see what the flash shows you.'], 'filmkamera', '4A5A7E'),
     'dunkelgang': (['Im Dunkeln', 'In the dark'], ['Links, rechts, und dann geht das Licht aus.', 'Left, right, and then the lights go out.'], 'handabdruck', '2F3450'),
+    'dienst': (['Butlerpflicht', 'Butler’s duties'], ['Weiße Handschuhe an, Uhr lesen, und den Abend eines Butlers Zeile für Zeile nachgehen.', 'White gloves on, read the watch, and walk through a butler’s evening line by line.'], 'glocke', '4A5570'),
     'souffleur': (['Souffleurkasten', 'Prompter’s box'], ['Flüstern, wenn jemand hängt. Schweigen, wenn es nur eine Pause ist.', 'Whisper when somebody dries. Keep quiet when it is only a pause.'], 'maske', '3E6A50'),
     'comic': (['Comicseite', 'Comic strip'], ['Kleb die Bilder ein und spiel jedes einmal nach.', 'Glue in the pictures and act out each one.'], 'schere', 'D66A30'),
     'knuell': (['Zerknülltes', 'Crumpled paper'], ['Was jemand weggeworfen hat, war manchmal der bessere Satz.', 'What somebody threw away was sometimes the better sentence.'], 'brief', 'E8D9B0'),

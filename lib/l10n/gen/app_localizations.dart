@@ -18185,6 +18185,96 @@ abstract class L {
   /// **'Hier kannst du nichts falsch machen. Geh einfach mit.'**
   String get handgriff_dunkelgang_tipp;
 
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh auf die Uhr. Welche Zeile gehört hierher?'**
+  String get handgriff_dienst_auftrag;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Such die Zeile, die zur Uhrzeit passt, und tu, was darin steht.'**
+  String get handgriff_dienst_hilfe;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Um diese Zeit war etwas anderes dran.'**
+  String get handgriff_dienst_frueh;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Das bleibt liegen.'**
+  String get handgriff_dienst_nie;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Es hat geklirrt. Warte einen Moment, dann geh langsamer.'**
+  String get handgriff_dienst_klirrt;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm es in die Hand und bring es hinüber.'**
+  String get handgriff_dienst_tragen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam, damit nichts klirrt.'**
+  String get handgriff_dienst_leise;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Reib, bis es glänzt.'**
+  String get handgriff_dienst_reiben;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe, bis es wieder rund ist.'**
+  String get handgriff_dienst_schuetteln;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe an die Tür.'**
+  String get handgriff_dienst_klopfen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte gedrückt und gieß ein.'**
+  String get handgriff_dienst_giessen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte gedrückt und bleib still.'**
+  String get handgriff_dienst_warten;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Führ die Kerze zu den Lampen.'**
+  String get handgriff_dienst_lampen;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile ist jetzt dran.'**
+  String get handgriff_dienst_tipp_zeile;
+
+  /// Handgriff Dienst (den Abend eines Butlers mit seinen weißen Handschuhen nachspielen: Zeile im Plan wählen, dann selbst tun)
+  ///
+  /// In de, this message translates to:
+  /// **'Die Hände wissen, was sie tun.'**
+  String get handgriff_dienst_tipp_tun;
+
   /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
   ///
   /// In de, this message translates to:

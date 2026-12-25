@@ -18,6 +18,7 @@ import 'chemie.dart';
 import 'comic.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
+import 'dienst.dart';
 import 'dunkelgang.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
@@ -183,6 +184,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.dienst => Dienstabend(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.souffleur => Souffleur(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.comic => Comicseite(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.knuell => Knuellpapiere(szene: szene, onFertig: onFertig, onZurueck: zurueck),
