@@ -1154,11 +1154,9 @@
   },
   {
    "id": "r_rolle",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Eine Nacht auf Zetteln",
-   "text": [
-    "Die Uhrzeiten sind verwischt. Was kam zuerst?"
-   ],
+   "text": [],
    "hilfen": [
     "Um neunzehn vor zwölf fing Dale an zu telefonieren. Das Fax kam um acht vor zwölf.",
     "Das Gespräch dauerte nur zwei Minuten. Danach war es schon vorbei.",
@@ -1167,14 +1165,25 @@
    "geloest": [
     "Zwei Dinge stehen auf diesen Zetteln. Dale hat keine Stunde telefoniert, sondern zwei Minuten. Und um acht nach zwölf saß niemand an der Vermittlung."
    ],
-   "teile": [
-    "Zimmer drei verlangt Houston. Verbunden.",
-    "Houston ist weg. Leitung tot.",
-    "Fax für Büro. Dringend.",
-    "Zimmer drei klingelt. Niemand hebt ab.",
-    "Strom weg, Strom da, dreimal.",
-    "Zimmer drei wählt noch einmal Houston."
-   ]
+   "szene": {
+    "titel": "Eine Nacht auf Zetteln",
+    "auftrag": "Die Uhrzeiten sind verwischt. Was kam zuerst?",
+    "handgriff": "streifen",
+    "bild": "rolle",
+    "anfang": "Jeder Zettel kam von derselben Rolle. Wo einer abgerissen wurde, fing der nächste an.",
+    "falsch": [
+     "Diese Kanten passen nicht zusammen. Dazwischen fehlt etwas."
+    ],
+    "zeilen": [
+     "Zimmer drei verlangt Houston. Verbunden.",
+     "Houston ist weg. Leitung tot.",
+     "Fax für Büro. Dringend.",
+     "Zimmer drei klingelt. Niemand hebt ab.",
+     "Strom weg, Strom da, dreimal.",
+     "Zimmer drei wählt noch einmal Houston."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_kiste",

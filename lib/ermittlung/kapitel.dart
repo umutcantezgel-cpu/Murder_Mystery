@@ -59,7 +59,7 @@ enum FaktArt { ding, aussage, schrift, gedanke }
 /// Was im Notizbuch steht. Ein Schriftstück hat [zeilen]; mit [pruefung] lässt
 /// sich darin eine Stelle anstreichen.
 class Fakt {
-  Fakt(Json j)
+  Fakt(Json j, {this.akte = ''})
       : id = j['id'] as String,
         titel = j['titel'] as String,
         text = j['text'] as String? ?? '',
@@ -69,6 +69,9 @@ class Fakt {
         bleibt = j['bleibt'] == true,
         amRand = j['amRand'] == true;
   final String id, titel, text;
+
+  /// Aus welcher Akte er stammt (`siegel`). Zwei Akten dürfen dieselbe Kennung benutzen.
+  final String akte;
   final FaktArt art;
   final List<String> zeilen;
   final Pruefung? pruefung;
@@ -395,7 +398,7 @@ class Kapitel {
         neue = _liste(j['neue'], NeuePerson.new),
         personen = plaetze(j['personen']),
         tot = _worte(j['tot']),
-        fakten = _liste(j['fakten'], Fakt.new),
+        fakten = _liste(j['fakten'], (x) => Fakt(x, akte: (j['id'] as String).replaceFirst(RegExp(r'_[^_]*$'), ''))),
         stellen = _liste(j['stellen'], Stelle.new),
         gespraeche = _liste(j['gespraeche'], Gespraech.new),
         verhoere = _liste(j['verhoere'], Verhoer.new),

@@ -9091,6 +9091,24 @@ abstract class L {
   /// **'Alle Befragungen dieser Runde sind geführt.'**
   String get streifzug_befragungen_fertig;
 
+  /// Streifzug (M7b): Hinweis, wenn die Runde nur noch auf „Dein Moment“ einzelner Personen wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Befragungen sind geführt. Jetzt fehlen noch geheime Züge.'**
+  String get streifzug_moment_fehlt;
+
+  /// Streifzug (M7b): Zeile unter „Dein Moment“ mit den Namen derer, die noch keinen geheimen Zug gemacht haben
+  ///
+  /// In de, this message translates to:
+  /// **'Noch offen: {namen}'**
+  String streifzug_moment_offen(String namen);
+
+  /// Streifzug (M7b): Knopf im Fuß, solange die Runde nur noch auf „Dein Moment“ wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Zu den geheimen Zügen'**
+  String get streifzug_zu_momenten;
+
   /// Streifzug (M7b): Karte eines Treffpunkts, etwa „Triff Ahmet am Brunnen“
   ///
   /// In de, this message translates to:
@@ -15274,7 +15292,7 @@ abstract class L {
   /// No description provided for @gemeinsam_warte_kapitel.
   ///
   /// In de, this message translates to:
-  /// **'{name} schlägt gleich ein Kapitel auf.'**
+  /// **'{name} sucht aus, was ihr spielt.'**
   String gemeinsam_warte_kapitel(String name);
 
   /// No description provided for @gemeinsam_kapitel.
@@ -15294,6 +15312,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ihr macht dort weiter, wo ihr aufgehört habt.'**
   String get gemeinsam_wieder;
+
+  /// No description provided for @gemeinsam_ab_zwei.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch bist du allein. Gib den Code weiter, ab zwei Leuten geht es los.'**
+  String get gemeinsam_ab_zwei;
 
   /// No description provided for @gemeinsam_allein.
   ///
@@ -17998,6 +18022,276 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an jedem Ding einmal.'**
+  String get handgriff_faust_auftrag;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Ding vom Tuch zur Hand hinüber, und dann zieh kräftig daran.'**
+  String get handgriff_faust_hilfe;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt halte das andere Ende fest und zieh.'**
+  String get handgriff_faust_zieh;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu doll. Ziehen, nicht reißen.'**
+  String get handgriff_faust_reisst;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Kopfschütteln. Das war es nicht.'**
+  String get handgriff_faust_falsch;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Ding war es? Gib es noch einmal in die Hand.'**
+  String get handgriff_faust_nochmal;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Da zieht jemand zurück! Halte den Knoten zwischen den Strichen.'**
+  String get handgriff_faust_kampf;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Weg ist es. Halte es fester und zieh gleich noch einmal.'**
+  String get handgriff_faust_entgleitet;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Beinahe wäre jemand vom Stuhl gefallen. Nur halten, nicht umreißen.'**
+  String get handgriff_faust_kippt;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eins, das noch niemand in der Hand hatte.'**
+  String get handgriff_faust_tipp_probier;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses war es bestimmt nicht. Eins weniger.'**
+  String get handgriff_faust_tipp_weniger;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt ist nur noch eins übrig.'**
+  String get handgriff_faust_tipp_dies;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte das lose Ende fest und zieh es langsam von der Hand weg, bis es spannt.'**
+  String get handgriff_faust_tipp_zieh;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
+  String get handgriff_faust_tipp_halte;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe alle einmal an, dann sagen sie, wo sie hinwollen. Zum Umstellen ziehen.'**
+  String get handgriff_kette_hilfe;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Anpacken'**
+  String get handgriff_kette_anpacken;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get handgriff_kette_dunkel;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'An Stelle {platz} greift jemand ins Leere.'**
+  String handgriff_kette_falsch(int platz);
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Über manchen Köpfen sind noch drei Punkte. Frag die zuerst.'**
+  String get handgriff_kette_tipp_frag;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Über manchen Figuren sind noch drei Punkte. Tippe die zuerst an.'**
+  String get handgriff_kette_tipp_figur;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'An Stelle {platz} gehört: {name}.'**
+  String handgriff_kette_tipp(int platz, String name);
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'So passt es. Jetzt alle zusammen.'**
+  String get handgriff_kette_tipp_fertig;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleiche jede Rinne mit dem Zettel.'**
+  String get handgriff_kasse_auftrag;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Häufchen an und wisch die Münzen in ihre Rinnen.'**
+  String get handgriff_kasse_hilfe;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'{nummer} von {von} gezählt'**
+  String handgriff_kasse_stand(int nummer, int von);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Passt jede Rinne zur Zahl auf dem Zettel? Wenn nicht, tippe die falsche Rinne an.'**
+  String get handgriff_kasse_vergleiche;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Alles stimmt'**
+  String get handgriff_kasse_stimmt;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Cent genau.'**
+  String get handgriff_kasse_gut;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt etwas: {wert}.'**
+  String handgriff_kasse_zuwenig(String wert);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas zu viel: {wert}.'**
+  String handgriff_kasse_zuviel(String wert);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'{menge} Cent'**
+  String handgriff_kasse_cent(String menge);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Rinne passt nicht zum Zettel. Zähl lieber noch einmal.'**
+  String get handgriff_kasse_falsch;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Rinne stimmt: {wert}. Zähl noch einmal nach.'**
+  String handgriff_kasse_rinne_stimmt(String wert);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe jemanden an und hör auf die Schritte.'**
+  String get handgriff_kasse_gang;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Schuh zeigen'**
+  String get handgriff_kasse_schuh;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Unter diesem Schuh klebt kein Geld.'**
+  String get handgriff_kasse_sauber;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Da klebt sie! Zieh fest daran.'**
+  String get handgriff_kasse_klebt;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Häufchen ist noch nicht gezählt.'**
+  String get handgriff_kasse_tipp_haufen;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.'**
+  String get handgriff_kasse_tipp_wische;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt steht an jeder Rinne, wie viele es sind. Vergleiche sie mit dem Zettel.'**
+  String get handgriff_kasse_tipp_vergleiche;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir diese Rinne an. Tippe sie an.'**
+  String get handgriff_kasse_tipp_rinne;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier passt jede Rinne zum Zettel.'**
+  String get handgriff_kasse_tipp_stimmt;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Lass erst einmal alle ein paar Schritte gehen.'**
+  String get handgriff_kasse_tipp_hoer;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Geräusch kommt vom Schuh. Bei den anderen kommt es woandersher.'**
+  String get handgriff_kasse_tipp_person;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Münze fest und zieh sie weit weg.'**
+  String get handgriff_kasse_tipp_zieh;
 
   /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
   ///
@@ -21878,7 +22172,7 @@ abstract class L {
   /// No description provided for @abzeichen_sendeschluss_text.
   ///
   /// In de, this message translates to:
-  /// **'Sende alle zehn Folgen von „Auf Sendung“.'**
+  /// **'Sende die ersten zehn Folgen von „Auf Sendung“.'**
   String get abzeichen_sendeschluss_text;
 
   /// No description provided for @send_leute.
@@ -22424,7 +22718,7 @@ abstract class L {
   /// No description provided for @send_marke.
   ///
   /// In de, this message translates to:
-  /// **'Zehn Live-Hörspiele'**
+  /// **'Zwanzig Live-Hörspiele'**
   String get send_marke;
 
   /// No description provided for @send_vorwort.
@@ -23675,11 +23969,701 @@ abstract class L {
   /// **'Ich sehe es genau vor mir.'**
   String get zeuge_ruf_klar;
 
+  /// No description provided for @zeitung_schein_sender.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Nacht funkt jemand. Wo?'**
+  String get zeitung_schein_sender;
+
+  /// No description provided for @zeitung_schein_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Krimi, und du machst den Ton'**
+  String get zeitung_schein_kurz;
+
   /// No description provided for @zeitung_schein_zug.
   ///
   /// In de, this message translates to:
   /// **'Augen auf: Wer saß am Fenster?'**
   String get zeitung_schein_zug;
+
+  /// No description provided for @ohr_fund_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Fund von {name}'**
+  String ohr_fund_von(Object name);
+
+  /// No description provided for @ohr_schicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Band verschicken'**
+  String get ohr_schicken;
+
+  /// No description provided for @ohr_schicken_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Band aus dem Karton, „{kiste}“: Wer geht da im Dunkeln? Ich habe {sterne}. Setz Kopfhörer auf und hör selbst.'**
+  String ohr_schicken_text(Object kiste, Object sterne);
+
+  /// No description provided for @ohr_schicken_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Band des Tages: Wer geht da im Dunkeln? Ich habe {sterne}. Setz Kopfhörer auf und hör selbst.'**
+  String ohr_schicken_tag(Object sterne);
+
+  /// No description provided for @abzeichen_weltreise.
+  ///
+  /// In de, this message translates to:
+  /// **'Weltreise'**
+  String get abzeichen_weltreise;
+
+  /// No description provided for @abzeichen_weltreise_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring Fräulein Fips wieder nach Hause.'**
+  String get abzeichen_weltreise_text;
+
+  /// No description provided for @send_takt_hoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören …'**
+  String get send_takt_hoer;
+
+  /// No description provided for @send_takt_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du, im selben Takt'**
+  String get send_takt_du;
+
+  /// No description provided for @send_staffel1.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommissar Nebel'**
+  String get send_staffel1;
+
+  /// No description provided for @send_staffel2.
+  ///
+  /// In de, this message translates to:
+  /// **'Fräulein Fips verreist'**
+  String get send_staffel2;
+
+  /// No description provided for @send_staffel2_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zweite Staffel, Herbst 1959 bis Frühling 1960'**
+  String get send_staffel2_unter;
+
+  /// No description provided for @send_staffel2_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Derselbe Tisch, aber nichts klingt mehr wie gelernt: Die Kokosnuss ist ein Herz, das Donnerblech ein Gletscher, und das Pferd fährt zur See. Zehn neue Fälle auf Reisen.'**
+  String get send_staffel2_text;
+
+  /// No description provided for @send_staffel2_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Beginnt, sobald Folge 10 gelaufen ist.'**
+  String get send_staffel2_zu;
+
+  /// No description provided for @send_band_schicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschnitt verschicken'**
+  String get send_band_schicken;
+
+  /// No description provided for @send_band_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich war auf Sendung! Hör dir „{titel}“ an, alle Geräusche sind von mir. Auch die falschen.'**
+  String send_band_gruss(String titel);
+
+  /// No description provided for @send_band.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschnitt'**
+  String get send_band;
+
+  /// No description provided for @send_band_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschnitt von {name}'**
+  String send_band_von(String name);
+
+  /// No description provided for @send_band_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war die Sendung'**
+  String get send_band_ende;
+
+  /// No description provided for @send_band_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Geräusch war von Hand gemacht, live und ohne zweiten Versuch. Kannst du das auch?'**
+  String get send_band_ende_text;
+
+  /// No description provided for @send_band_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst ins Studio'**
+  String get send_band_selbst;
+
+  /// No description provided for @send_band_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal anhören'**
+  String get send_band_nochmal;
+
+  /// No description provided for @send_band_fremd.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Band läuft hier nicht'**
+  String get send_band_fremd;
+
+  /// No description provided for @send_band_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Es stammt aus einer anderen Fassung des Spiels, oder beim Kopieren ging etwas verloren. Lass dir den Link noch einmal schicken.'**
+  String get send_band_fremd_text;
+
+  /// No description provided for @peil_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Peilwagen'**
+  String get peil_titel;
+
+  /// No description provided for @peil_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo es still wird, dort wohnt er'**
+  String get peil_unter;
+
+  /// No description provided for @peil_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wien, Herbst 1959. In der Landstraße senden Leute, die nicht senden dürfen. Ein Bub vom Dachboden, ein Bäcker um vier Uhr früh, jemand aus der Gondel des Riesenrads. Du bist das neue Paar Ohren im grauen Wagen der Post. Dreh den Rahmen, bis nichts mehr zu hören ist, zieh deine Striche in den Stadtplan und läute an der richtigen Tür.'**
+  String get peil_vorwort;
+
+  /// No description provided for @peil_kopfhoerer.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Ton am schönsten. Der Zeiger und die Mitschrift zeigen alles auch ohne.'**
+  String get peil_kopfhoerer;
+
+  /// No description provided for @peil_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einsteigen'**
+  String get peil_beginnen;
+
+  /// No description provided for @peil_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get peil_weiter;
+
+  /// No description provided for @peil_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get peil_ueberspringen;
+
+  /// No description provided for @peil_losfahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Losfahren'**
+  String get peil_losfahren;
+
+  /// No description provided for @peil_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Stadtplan. Pfeiltasten wählen ein Ziel.'**
+  String get peil_karte;
+
+  /// No description provided for @peil_rad.
+  ///
+  /// In de, this message translates to:
+  /// **'Peilrahmen'**
+  String get peil_rad;
+
+  /// No description provided for @peil_himmel.
+  ///
+  /// In de, this message translates to:
+  /// **'NOSW'**
+  String get peil_himmel;
+
+  /// No description provided for @peil_zeiger.
+  ///
+  /// In de, this message translates to:
+  /// **'Empfang'**
+  String get peil_zeiger;
+
+  /// No description provided for @peil_still.
+  ///
+  /// In de, this message translates to:
+  /// **'still'**
+  String get peil_still;
+
+  /// No description provided for @peil_laut.
+  ///
+  /// In de, this message translates to:
+  /// **'laut'**
+  String get peil_laut;
+
+  /// No description provided for @peil_welle.
+  ///
+  /// In de, this message translates to:
+  /// **'Welle'**
+  String get peil_welle;
+
+  /// No description provided for @peil_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'… Rauschen …'**
+  String get peil_nichts;
+
+  /// No description provided for @peil_vorher.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist nichts zu hören.'**
+  String get peil_vorher;
+
+  /// No description provided for @peil_ziel.
+  ///
+  /// In de, this message translates to:
+  /// **'Haus oder Ecke antippen'**
+  String get peil_ziel;
+
+  /// No description provided for @peil_ziel_ecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Ecke antippen'**
+  String get peil_ziel_ecke;
+
+  /// No description provided for @peil_hin_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinfahren'**
+  String get peil_hin_frei;
+
+  /// No description provided for @peil_laeuten_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuten'**
+  String get peil_laeuten_frei;
+
+  /// No description provided for @peil_strich_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich ziehen'**
+  String get peil_strich_frei;
+
+  /// No description provided for @peil_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis drei Uhr warten'**
+  String get peil_warten;
+
+  /// No description provided for @peil_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Morgen um dieselbe Zeit'**
+  String get peil_morgen;
+
+  /// No description provided for @peil_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Vrba fragen'**
+  String get peil_tipp;
+
+  /// No description provided for @peil_wischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich weg'**
+  String get peil_wischen;
+
+  /// No description provided for @peil_t_links.
+  ///
+  /// In de, this message translates to:
+  /// **'Rahmen links'**
+  String get peil_t_links;
+
+  /// No description provided for @peil_t_rechts.
+  ///
+  /// In de, this message translates to:
+  /// **'Rahmen rechts'**
+  String get peil_t_rechts;
+
+  /// No description provided for @peil_t_wechsel.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan oder Rahmen'**
+  String get peil_t_wechsel;
+
+  /// No description provided for @peil_lern_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt.'**
+  String get peil_lern_drehen;
+
+  /// No description provided for @peil_lern_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist es still: In dieser Richtung wohnt er. Zieh den Strich.'**
+  String get peil_lern_strich;
+
+  /// No description provided for @peil_lern_fahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Ecke, die weit neben dem Strich liegt, und fahr hin.'**
+  String get peil_lern_fahren;
+
+  /// No description provided for @peil_lern_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Striche kreuzen sich. Tipp auf das Haus dort und läute.'**
+  String get peil_lern_haus;
+
+  /// No description provided for @peil_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir eine Ecke aus, an der ihr um drei stehen sollt.'**
+  String get peil_platz;
+
+  /// No description provided for @peil_formular.
+  ///
+  /// In de, this message translates to:
+  /// **'Post- und Telegraphenverwaltung, Funküberwachung'**
+  String get peil_formular;
+
+  /// No description provided for @peil_genehmigt.
+  ///
+  /// In de, this message translates to:
+  /// **'Genehmigung'**
+  String get peil_genehmigt;
+
+  /// No description provided for @peil_genehmigt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Vrba hat noch alte Formulare. Der Sender darf weitersenden.'**
+  String get peil_genehmigt_text;
+
+  /// No description provided for @peil_warnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwarnung'**
+  String get peil_warnung;
+
+  /// No description provided for @peil_warnung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Akt, aber eine Bedingung.'**
+  String get peil_warnung_text;
+
+  /// No description provided for @peil_anzeige.
+  ///
+  /// In de, this message translates to:
+  /// **'Anzeige'**
+  String get peil_anzeige;
+
+  /// No description provided for @peil_anzeige_text.
+  ///
+  /// In de, this message translates to:
+  /// **'So steht es in der Vorschrift. Ingenieur Sperl schreibt mit.'**
+  String get peil_anzeige_text;
+
+  /// No description provided for @peil_gold.
+  ///
+  /// In de, this message translates to:
+  /// **'Goldener Kopfhörer: schnell, ohne falsche Tür und ohne zu fragen.'**
+  String get peil_gold;
+
+  /// No description provided for @peil_e_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden nach'**
+  String get peil_e_zeit;
+
+  /// No description provided for @peil_e_striche.
+  ///
+  /// In de, this message translates to:
+  /// **'Striche'**
+  String get peil_e_striche;
+
+  /// No description provided for @peil_e_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsche Türen'**
+  String get peil_e_falsch;
+
+  /// No description provided for @peil_e_tipps.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Vrba gefragt'**
+  String get peil_e_tipps;
+
+  /// No description provided for @peil_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Nacht'**
+  String get peil_naechste;
+
+  /// No description provided for @peil_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get peil_nochmal;
+
+  /// No description provided for @peil_heim.
+  ///
+  /// In de, this message translates to:
+  /// **'In die Garage'**
+  String get peil_heim;
+
+  /// No description provided for @peil_grad.
+  ///
+  /// In de, this message translates to:
+  /// **'{grad} Grad'**
+  String peil_grad(int grad);
+
+  /// No description provided for @peil_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinfahren, {min} Min.'**
+  String peil_hin(int min);
+
+  /// No description provided for @peil_laeuten.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuten, {min} Min.'**
+  String peil_laeuten(int min);
+
+  /// No description provided for @peil_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich ziehen, {min} Min.'**
+  String peil_strich(int min);
+
+  /// No description provided for @peil_rest.
+  ///
+  /// In de, this message translates to:
+  /// **'sendet noch {min} Min.'**
+  String peil_rest(int min);
+
+  /// No description provided for @peil_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'{nr}. Abend, noch {min} Min.'**
+  String peil_abend(int nr, int min);
+
+  /// No description provided for @peil_freund.
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh den Rahmen, bis der Strich genau durch „{ort}“ geht.'**
+  String peil_freund(String ort);
+
+  /// No description provided for @peil_akt.
+  ///
+  /// In de, this message translates to:
+  /// **'Akt {nr}'**
+  String peil_akt(int nr);
+
+  /// No description provided for @peil_minuten.
+  ///
+  /// In de, this message translates to:
+  /// **'{min} Minuten'**
+  String peil_minuten(int min);
+
+  /// No description provided for @peil_e_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Abenden'**
+  String peil_e_abende(int n);
+
+  /// No description provided for @peil_sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 3 Sternen'**
+  String peil_sterne(int n);
+
+  /// No description provided for @peil_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Wien bei Nacht'**
+  String get peil_marke;
+
+  /// No description provided for @peil_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Nächte'**
+  String get peil_alle;
+
+  /// No description provided for @peil_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Sender des Tages'**
+  String get peil_tag;
+
+  /// No description provided for @peil_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Nacht sendet jemand. Für alle derselbe, an derselben Tür.'**
+  String get peil_tag_text;
+
+  /// No description provided for @peil_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden. Morgen sendet jemand anderer.'**
+  String get peil_tag_fertig;
+
+  /// No description provided for @peil_lose.
+  ///
+  /// In de, this message translates to:
+  /// **'Lose Nächte'**
+  String get peil_lose;
+
+  /// No description provided for @peil_lose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleine Sender an gewürfelten Türen, so viele du willst.'**
+  String get peil_lose_text;
+
+  /// No description provided for @peil_noch_eine.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Nacht'**
+  String get peil_noch_eine;
+
+  /// No description provided for @peil_wohnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer alles sendet'**
+  String get peil_wohnen;
+
+  /// No description provided for @peil_wohnen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf ein Gesicht, um den Sender noch einmal in Ruhe zu hören.'**
+  String get peil_wohnen_text;
+
+  /// No description provided for @peil_wohnen_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch hängt hier niemand. Wen du findest, der bekommt sein Bild auf den Plan.'**
+  String get peil_wohnen_leer;
+
+  /// No description provided for @peil_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 16 Nächten'**
+  String peil_stand(int n);
+
+  /// No description provided for @peil_weiterfahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Nacht {nr}'**
+  String peil_weiterfahren(int nr);
+
+  /// No description provided for @peil_lose_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Lose Nacht {nr}'**
+  String peil_lose_nr(int nr);
+
+  /// No description provided for @peil_lose_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Lose Nacht von {name}'**
+  String peil_lose_von(String name);
+
+  /// No description provided for @peil_lose_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 gefunden} other{{n} gefunden}}'**
+  String peil_lose_stand(int n);
+
+  /// No description provided for @peil_nachhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachhören: {name}'**
+  String peil_nachhoeren(String name);
+
+  /// No description provided for @peil_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst Nacht {nr}'**
+  String peil_zu(int nr);
+
+  /// No description provided for @peil_schicken_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Peilwagen: Ich habe den Sender nach {min} Minuten gefunden. {sterne} Findest du ihn schneller?'**
+  String peil_schicken_text(int min, String sterne);
+
+  /// No description provided for @peil_schicken_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Peilwagen, Sender des Tages: gefunden nach {min} Minuten. {sterne}'**
+  String peil_schicken_tag(int min, String sterne);
+
+  /// No description provided for @peil_hin_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Hin, {min} Min.'**
+  String peil_hin_kurz(int min);
+
+  /// No description provided for @peil_ziel_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel antippen'**
+  String get peil_ziel_kurz;
+
+  /// No description provided for @abzeichen_antenne.
+  ///
+  /// In de, this message translates to:
+  /// **'Es zieht'**
+  String get abzeichen_antenne;
+
+  /// No description provided for @abzeichen_antenne_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde den ersten geheimen Sender.'**
+  String get abzeichen_antenne_text;
+
+  /// No description provided for @abzeichen_genehmigung.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer sieben'**
+  String get abzeichen_genehmigung;
+
+  /// No description provided for @abzeichen_genehmigung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erteile sieben Genehmigungen aus dem Jahr einunddreißig.'**
+  String get abzeichen_genehmigung_text;
+
+  /// No description provided for @abzeichen_haeferl.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Uhr früh'**
+  String get abzeichen_haeferl;
+
+  /// No description provided for @abzeichen_haeferl_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, wer jede Nacht zwei Häferl hinstellt.'**
+  String get abzeichen_haeferl_text;
+
+  /// No description provided for @abzeichen_nachtzulage.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtzulage'**
+  String get abzeichen_nachtzulage;
+
+  /// No description provided for @abzeichen_nachtzulage_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde fünfundzwanzig Sender in losen Nächten.'**
+  String get abzeichen_nachtzulage_text;
 
   /// No description provided for @wette_titel.
   ///

@@ -26,13 +26,7 @@ abstract final class RuhestattMaler {
 
   static void _liegend(Canvas c, FigurePainter figur, Ruhestatt r, FigureLook look) {
     final o = Iso.toScreen(r.x, r.y, r.hoehe);
-    // Schatten entlang des Körpers.
-    c.save();
-    c.translate(o.dx, o.dy + 1);
-    c.rotate(math.atan2(Iso.halfH, Iso.halfW));
-    c.scale(1, 0.27);
-    c.drawCircle(Offset.zero, 34, Paint()..shader = Gradient.radial(Offset.zero, 34, [withAlpha(_schwarz, 0.55), withAlpha(_schwarz, 0)], const [0.45, 1]));
-    c.restore();
+    schatten(c, o);
     RegieZeichen.inHaltung(c, o, 1, () {
       final decke = r.decke;
       if (decke == null) return figur.standing(c, o, look, facing: math.pi / 4, shadow: false, schlaeft: true);
@@ -41,6 +35,72 @@ abstract final class RuhestattMaler {
       _tuch(c, decke);
       c.restore();
     });
+  }
+
+  /// Schatten entlang des Körpers.
+  static void schatten(Canvas c, Offset o) {
+    c.save();
+    c.translate(o.dx, o.dy + 1);
+    c.rotate(math.atan2(Iso.halfH, Iso.halfW));
+    c.scale(1, 0.27);
+    c.drawCircle(Offset.zero, 34, Paint()..shader = Gradient.radial(Offset.zero, 34, [withAlpha(_schwarz, 0.55), withAlpha(_schwarz, 0)], const [0.45, 1]));
+    c.restore();
+  }
+
+  static const _wolle = [Color(0xFFA8453E), Color(0xFF3F6E8C), Color(0xFFC08A3A), Color(0xFF5B7D52), Color(0xFF80588F)];
+
+  /// Eine karierte Wolldecke bis zur Brust für alle, die nur schlafen: Sie hebt und senkt sich mit dem Atem.
+  /// Gemalt wird im gekippten Bild der liegenden Figur mit den Füßen bei [o].
+  static void zudecken(Canvas c, Offset o, int welche, double t) {
+    final f = _wolle[welche % _wolle.length], atem = math.sin(t * 1.2) * 0.7;
+    c.save();
+    c.translate(o.dx, o.dy);
+    final form = Path()
+      ..moveTo(12.5 + atem, -37)
+      ..cubicTo(14.5 + atem, -26, 11.5, -14, 11, -4)
+      ..cubicTo(11, 2, 8, 6, 3, 6)
+      ..cubicTo(-5, 8.5, -13, 8, -18, 5.5)
+      ..cubicTo(-16.5, 0, -20.5, -5, -18.5, -11)
+      ..cubicTo(-17, -17, -21, -23, -18.5, -29)
+      ..cubicTo(-17.5, -33, -18.5, -36, -16.5, -39)
+      ..cubicTo(-7, -42 - atem, 4, -41.5 - atem, 12.5 + atem, -37)
+      ..close();
+    c.drawPath(form, Paint()..shader = Gradient.linear(const Offset(13, 0), const Offset(-20, 0), [shade(f, 0.16), f, shade(f, -0.2), shade(f, -0.42)], const [0, 0.35, 0.62, 1]));
+    c.save();
+    c.clipPath(form);
+    final hell = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = withAlpha(shade(f, 0.6), 0.4);
+    final dunkel = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6
+      ..color = withAlpha(shade(f, -0.6), 0.35);
+    for (var y = -34.0; y < 8; y += 9) {
+      c.drawPath(Path()..moveTo(-22, y)..quadraticBezierTo(-4, y - 3 - atem, 16, y + 1), dunkel);
+      c.drawPath(Path()..moveTo(-22, y + 3)..quadraticBezierTo(-4, y - atem, 16, y + 4), hell);
+    }
+    for (final x in const [-12.0, -3.0, 6.0]) {
+      c.drawPath(Path()..moveTo(x, -42)..quadraticBezierTo(x + 2.5, -18, x, 9), dunkel);
+      c.drawPath(Path()..moveTo(x + 2.8, -42)..quadraticBezierTo(x + 5, -18, x + 2.6, 9), hell);
+    }
+    // Umgeschlagener Rand an der Brust.
+    c.drawPath(
+        Path()
+          ..moveTo(-20, -37.5)
+          ..quadraticBezierTo(-2, -41.5 - atem, 15, -35.5),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3.6
+          ..color = shade(f, 0.42));
+    c.restore();
+    c.drawPath(
+        form,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..color = withAlpha(shade(f, -0.75), 0.85));
+    c.restore();
   }
 
   /// Ein Tuch über der ganzen Person: Darunter zeichnen sich Kopf, Schultern und Füße ab.

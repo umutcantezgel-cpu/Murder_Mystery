@@ -1,0 +1,114 @@
+folge 14 | Donnerstag, 10. Dezember 1959 | Thursday, 10 December 1959
+titel Dünnes Eis | Thin Ice
+unter Drei Leute gehen über einen See. Einer geht schwerer zurück. | Three people walk across a lake. One of them walks back heavier.
+tisch saege sellerie staerke hupe blech besteck telefon korken zello
+heute saege | das Nordlicht | the northern lights
+heute sellerie | Eis | ice
+heute staerke | Schritte im Schnee | steps in the snow
+heute hupe | ein Seehund | a seal
+heute blech | ein Gletscher | a glacier
+heute besteck | Eiszapfen | icicles
+heute telefon | der Funkapparat | the wireless set
+heute korken | Punsch | punch
+heute zello | ein Ofen | a stove
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle baer pichler -3 | Kapitän Bär | Captain Bear
+rolle frost pichler 2 | Doktor Frost | Doctor Frost
+rolle nora kovacs 1 | Funkerin Nora Lys | Nora Lys, wireless operator
+
+> vor
+kovacs: Es hat siebzehn Grad in diesem Studio, und ich soll frieren. | It is seventeen degrees in this studio, and I am supposed to be freezing.
+wessely: Denk an deine Gage. | Think of your fee.
+poldi: Damals, beim Schuss im Wintergarten, hab ich den Sellerie gebrochen. Für den Stängel von der Orchidee. Heute ist es keine Blume. | Back then, for the shot in the conservatory, I broke the celery. For the stalk of the orchid. Tonight it isn't a flower.
+ferdl: Sondern? | What is it then?
+poldi: Horchen Sie. Und stellen Sie sich vor, Sie stehen drauf. | Listen. And imagine you are standing on it.
+lamprecht: Zehn Sekunden. Herr Navratil, darf ich Sie heute ansagen? | Ten seconds. Mr Navratil, may I announce you tonight?
+poldi: Ich bin gar nicht da. | I'm not even here.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Dünnes Eis. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: Thin Ice.
+ansage: Der achtzigste Breitengrad. Eine Station aus Holz, ein gefrorener See, und auf der anderen Seite ein Schiff, das seit zwei Wintern festsitzt. | The eightieth parallel. A wooden station, a frozen lake, and on the far side a ship that has been stuck for two winters.
+! saege 3s | Das Nordlicht. Drei Sekunden lang. Man hört es nur, wenn niemand redet. | The northern lights. For three seconds. One can hear them only when nobody speaks.
+nebel: Fips, der Himmel ist undicht. | Fips, the sky is leaking.
+fips: Das gehört so, Herr Kommissar. | It is meant to, Inspector.
+! hupe 2 | Ein Seehund. Er hat zweimal etwas einzuwenden. | A seal. It has two objections.
+nebel: Er hat gefragt, ob das mein ganzes Gepäck ist. | It wants to know whether that is all my luggage.
+! still 3s | Drei Sekunden. Diese Stelle bleibt frei. Es ist nur das Eis zu hören, und das schweigt. | Three seconds. This spot stays free. There is only the ice to hear, and it is silent.
+baer: Bär! Kapitän ohne Wasser! Kommt herein, bevor euch die Ohren abfallen! | Bear! A captain without water! Come in, before your ears drop off!
+! zello an | Drinnen brennt ein Ofen. Er knistert, solange man beisammensitzt. | Indoors a stove is burning. It crackles as long as they sit together.
+frost: Doktor Frost. Ich messe den Schnee. Er ist kalt. | Doctor Frost. I measure the snow. It is cold.
+nora: Nora Lys, Funk. Um neun kommt die Meldung aus Hammerfest: Drüben im Schiff liegt eine Kiste mit Goldbarren. Zwölf Stück. | Nora Lys, wireless. At nine we had a message from Hammerfest: over there on the ship is a chest of gold bars. Twelve of them.
+! telefon 1s | Der Funkapparat. Einmal, kurz. | The wireless set. Once, briefly.
+nora: Hammerfest noch einmal. Morgen kommt ein Flugzeug und holt sie ab. | Hammerfest again. A plane is coming tomorrow to collect them.
+baer: Dann gehen wir hinüber und zählen nach. Alle drei, einzeln, mit Abstand. Das Eis trägt nicht jeden. | Then we shall go across and count them. All three of us, one at a time, well apart. The ice will not carry just anyone.
+! zello aus | Der Ofen bleibt allein zurück. | The stove is left on its own.
+ansage: Der See ist vierhundert Schritte breit. Zuerst geht der Kapitän. Er wiegt so viel wie seine Mannschaft. | The lake is four hundred paces across. The Captain goes first. He weighs as much as his crew.
+! sellerie 3 | Das Eis unter Kapitän Bär. Es knackt dreimal. | The ice beneath Captain Bear. It cracks three times.
+nora: Jetzt ich. | My turn.
+! staerke 4 | Leichte Schritte im Schnee. Vier. Kein Knacken. | Light steps in the snow. Four. No cracking.
+frost: Und ich. Ich bin nur ein Strich in der Landschaft. | And I. I am a mere pencil line in the landscape.
+! staerke 4 | Schritte im Schnee. Vier. Auch hier kein Knacken. | Steps in the snow. Four. No cracking here either.
+nebel: Ich bleibe da und bewache den Seehund. | I shall stay here and guard the seal.
+! blech | Weit draußen bricht ein Stück vom Gletscher. Groß wie das Burgtheater. | Far out, a piece breaks off the glacier. It is the size of the Burgtheater.
+ansage: Nach einer Stunde kommen sie zurück. Einer nach dem anderen, mit Abstand, über dasselbe Eis. | An hour later they come back. One after the other, well apart, across the same ice.
+! sellerie 3 | Das Eis unter Kapitän Bär. Dreimal, so wie vorhin. | The ice beneath Captain Bear. Three times, just as before.
+! staerke 4 | Nora Lys. Vier leichte Schritte. | Nora Lys. Four light steps.
+! sellerie 2 | Doktor Frost. Es knackt zweimal. | Doctor Frost. It cracks twice.
+frost: Verzeihung. Das war mein Magen. | I beg your pardon. That was my stomach.
+baer: Elf Barren! Es sind nur noch elf! Drüben war es dunkel, wir haben alle drei in die Kiste gegriffen! | Eleven bars! There are only eleven left! It was dark over there, all three of us reached into the chest!
+nora: Ich habe Handschuhe an, da spürt man nichts. | I am wearing mittens, one feels nothing in those.
+frost: Ich spüre seit November nichts mehr. | I have felt nothing since November.
+fips: Ein Goldbarren wiegt zwölf Kilo. Man kann ihn unter den Mantel stecken. Man sieht ihn nicht. | A bar of gold weighs twenty-six pounds. One can hide it under a coat. One cannot see it.
+! besteck 3 | Drei Eiszapfen fallen vom Dach. | Three icicles drop from the roof.
+nebel: Fips, das Haus verliert Zähne. | Fips, the house is losing its teeth.
+! frei | Draußen auf dem See bewegt sich noch etwas. | Something is still moving out on the lake.
+  hupe nebel: Der Seehund. Er möchte eine Aussage machen. | The seal. It wishes to make a statement.
+  saege nora: Da singt der Himmel. Bei Föhn singt er tiefer. | That is the sky singing. When it thaws, it sings lower.
+  sellerie frost: Das war nicht ich! Ich stehe doch hier! Ganz leicht! | That was not me! I am standing here! Quite lightly!
+  korken baer: Wer macht da ohne mich eine Flasche auf? | Who is opening a bottle without me?
+fips: Der See hat sie alle zweimal gewogen. Einmal hin und einmal zurück. | The lake has weighed all of you twice. Once going, and once coming back.
+ansage: Das Eis hat es gemerkt. Haben Sie es auch gemerkt? | The ice noticed. Did you?
+
+> frage
+brandl: Ich hab beim Schreiben Fäustlinge angehabt. Sie werden es an den Tippfehlern erkennen. | I wore mittens while I wrote this. You can tell by the typing errors.
+frage Wer trägt den Goldbarren unter dem Mantel? | Who is carrying the gold bar under his coat?
+wer baer | Kapitän Bär | Captain Bear
+wer frost | Doktor Frost | Doctor Frost
+wer nora | Nora Lys | Nora Lys
+richtig frost
+
+> schluss frost
+fips: Herr Doktor Frost. Auf dem Hinweg hat das Eis Sie nicht bemerkt. | Doctor Frost. On the way out the ice did not notice you.
+frost: Ich bin eben zart gebaut. | I am delicately built.
+fips: Auf dem Rückweg hat es zweimal geknackt. Man nimmt am Nordpol nicht zu, Herr Doktor. Nicht in einer Stunde. | On the way back it cracked twice. Nobody puts on weight at the North Pole, Doctor. Not in an hour.
+! besteck | Etwas aus Metall fällt ihm aus dem Mantel. | Something made of metal drops out of his coat.
+baer: Der Zwölfte! | Number twelve!
+frost: Zwei Winter lang messe ich Schnee! Ich wollte einmal etwas in der Hand haben, das nicht schmilzt! | For two winters I have been measuring snow! Just once I wanted to hold something that does not melt!
+
+> schluss baer
+fips: Herr Kapitän. | Captain.
+baer: Unter mir knackt es immer, Fräulein! Hin wie her! Sogar im Bett! | It always cracks under me, miss! There and back! Even in bed!
+
+> schluss nora
+fips: Fräulein Lys. | Miss Lys.
+nora: Vier Schritte hin, vier Schritte her. Der See hat mich nicht einmal gegrüßt. | Four steps there, four steps back. The lake did not even say good evening.
+
+> falsch
+nebel: Lassen wir sie noch einmal zurückgehen. | Let us send them back once more.
+! sellerie 2 | Es knackt. Zweimal. Unter dem dünnsten Mann der Arktis. | It cracks. Twice. Beneath the thinnest man in the Arctic.
+fips: Hin war er leicht, zurück war er schwer. Doktor Frost! | Light on the way there, heavy on the way back. Doctor Frost!
+
+> abspann
+ansage: Das war: Dünnes Eis. In der Station gibt es jetzt Punsch, für alle, auch für den Seehund. | That was Thin Ice. There is punch at the station now, for everyone, the seal included.
+! korken | Ein Korken. | A cork.
+musik fipsschluss
+
+> nach
+poldi: Das vierte Blatt. „Der Sellerie war heute Eis. Der Poldi hat kalte Hände gehabt.“ | The fourth sheet. "Tonight the celery was ice. Poldi had cold hands."
+horn: Hatten Sie kalte Hände? | Did you have cold hands?
+poldi: An dem Abend war ich neben ihr gesessen und hab ihr die Hand gehalten. Wegen der verbrannten. Sie hat nichts gesagt. Sie hat es aufgeschrieben. | That evening I was sitting next to her and holding her hand. Because of the burnt one. She said nothing. She wrote it down.
+ferdl: Sie hat gewusst, dass sie nicht verbrannt ist. | She knew it wasn't burnt.
+poldi: Die Leni hat alles gewusst. Sie hat es nur nie wissen wollen. | Leni knew everything. She just never wanted to be told.

@@ -773,7 +773,7 @@ class _Gittervorschau extends CustomPainter {
   bool shouldRepaint(_Gittervorschau alt) => alt.k != k || alt.buchstaben != buchstaben || alt.geloest != geloest;
 }
 
-/// Gutscheine zum Einlösen: Fall, Nacht, Runde, Band, Zug und Schrank des Tages.
+/// Gutscheine zum Einlösen: Fall, Nacht, Runde, Band, Zug, Schrank und Sender des Tages, dazu der Kurzkrimi, sobald es ihn gibt.
 class _Gutscheine extends StatelessWidget {
   const _Gutscheine({required this.breit});
   final bool breit;
@@ -788,6 +788,8 @@ class _Gutscheine extends StatelessWidget {
       (l.ohr_tag, l.zeitung_schein_band, Icons.hearing_rounded, m.baender.containsKey(Nachtkalender.kennung(h)), '${Routes.ohrenzeuge}?tag=heute&aus=zeitung'),
       (l.zeuge_tag, l.zeitung_schein_zug, Icons.train_rounded, m.augenzeuge.tag(Nachtkalender.schreibe(h)) != null, '${Routes.augenzeuge}?tag=heute&aus=zeitung'),
       (l.unruh_tag, l.zeitung_schein_schrank, Icons.key_rounded, m.unruh.sterne(Bauplan.des(Nachtkalender.schreibe(h)).kennung) > 0, '${Routes.unruh}?tag=heute&aus=zeitung'),
+      (l.peil_tag, l.zeitung_schein_sender, Icons.settings_input_antenna_rounded, m.peilungen.containsKey(Nachtkalender.kennung(h)), '${Routes.peilwagen}?tag=heute&aus=zeitung'),
+      if (m.sendungen.isNotEmpty) (l.send_kurz, l.zeitung_schein_kurz, Icons.mic_rounded, m.kurzkrimis.containsKey(Nachtkalender.kennung(h)), '${Routes.aufSendung}?tag=heute&aus=zeitung'),
     ];
     return _Kasten(
       titel: l.zeitung_scheine,

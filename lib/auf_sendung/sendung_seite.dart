@@ -7,12 +7,14 @@ import 'package:provider/provider.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../geschichte/abzeichen.dart' show Abzeichen, AbzeichenZeilen, neueAbzeichen;
+import '../kabinett/verschicken.dart' show gibWeiter;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
+import 'bandpost.dart';
 import 'ding_bild.dart';
 import 'kurzkrimi.dart';
 import 'post.dart';
@@ -25,7 +27,7 @@ import 'tisch_bild.dart';
 
 /// Eine Folge, live: oben das Studio, dann das Manuskript, unten der Tisch.
 class SendungSeite extends StatefulWidget {
-  const SendungSeite({super.key, required this.programm, required this.folge, this.geduld = false, this.onWeiter, this.weiter, required this.onZu, this.regie, this.plan, this.neu, this.stimmen});
+  const SendungSeite({super.key, required this.programm, required this.folge, this.geduld = false, this.onWeiter, this.weiter, required this.onZu, this.regie, this.plan, this.neu, this.stimmen, this.ende, this.marke});
   final Programm programm;
   final Folge folge;
   final bool geduld;
@@ -46,6 +48,12 @@ class SendungSeite extends StatefulWidget {
 
   /// Wen die Leute an den anderen Geräten verdächtigen.
   final Map<String, String> Function()? stimmen;
+
+  /// Was nach dem Schluss statt der Sterne kommt, wenn niemand hier selbst gesendet hat.
+  final Widget Function(BuildContext context, VoidCallback nochmal)? ende;
+
+  /// Steht über dem Titel statt Folge und Datum.
+  final String? marke;
 
   @override
   State<SendungSeite> createState() => _SendungSeiteState();
@@ -72,7 +80,7 @@ class _SendungSeiteState extends State<SendungSeite> {
     unawaited(_lade());
   }
 
-  Vorgang _neuerVorgang() => widget.neu?.call() ?? Regie(_f, widget.programm.ensemble, Sprecher([_f.band, 'sendung_stegreif']), geduld: widget.geduld, dinge: widget.plan?.tisch);
+  Vorgang _neuerVorgang() => widget.neu?.call() ?? Regie(_f, widget.programm.fuer(_f), Sprecher([_f.band, 'sendung_stegreif']), geduld: widget.geduld, dinge: widget.plan?.tisch);
 
   Future<void> _lade() async {
     Klang.instanz.musikSpielen(null);
@@ -80,6 +88,7 @@ class _SendungSeiteState extends State<SendungSeite> {
     if (!mounted) return;
     unawaited(_r.tisch.laden());
     if (_r case final Regie r when widget.regie == null) unawaited(r.beginne());
+    if (_r case final Bandsendung b) unawaited(b.beginne());
   }
 
   @override
@@ -96,7 +105,7 @@ class _SendungSeiteState extends State<SendungSeite> {
   void _neu() {
     if (!mounted) return;
     if (_r.akt == Akt.vor) _gemerkt = false;
-    if ((_r.akt == Akt.nach || _r.akt == Akt.fertig) && !_gemerkt) {
+    if ((_r.akt == Akt.nach || _r.akt == Akt.fertig) && !_gemerkt && widget.ende == null) {
       _gemerkt = true;
       _briefe = hoererpost(widget.programm.post, _r);
       final meta = context.read<MetaStore>();
@@ -118,7 +127,7 @@ class _SendungSeiteState extends State<SendungSeite> {
     unawaited(_lade());
   }
 
-  bool get _spielbar => _r.akt != Akt.fertig && !_r.haelt;
+  bool get _spielbar => _r.spielbar && _r.akt != Akt.fertig && !_r.haelt;
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (e is KeyRepeatEvent) return KeyEventResult.ignored;
@@ -145,7 +154,7 @@ class _SendungSeiteState extends State<SendungSeite> {
             child: LayoutBuilder(
               builder: (context, box) {
                 final weit = box.maxWidth > box.maxHeight * 1.15 && box.maxWidth > 640;
-                if (_r.akt == Akt.fertig) return _ende(context, weit);
+                if (_r.akt == Akt.fertig) return widget.ende?.call(context, _nochmal) ?? _ende(context, weit);
                 return weit ? _weit(context, box) : _hoch(context, box);
               },
             ),
@@ -155,7 +164,10 @@ class _SendungSeiteState extends State<SendungSeite> {
     );
   }
 
-  Widget _studio(bool gross) => Studiobild(folge: _f, ensemble: widget.programm.ensemble, spricht: switch (_r.spricht) { final s? => _f.stimme(s.rolle), null => null }, rot: _r.rot, gross: gross);
+  Widget _studio(bool gross) => Studiobild(folge: _f, ensemble: widget.programm.ensemble, spricht: switch (_r.spricht) { final s? => _f.stimme(s.rolle), null => null }, rot: _r.rot, gross: gross, poldiFehlt: _poldiFehlt);
+
+  /// In Folge 19 kommt er erst mitten in der Sendung zur Tür herein.
+  bool get _poldiFehlt => _f.nr == 19 && (_r.akt == Akt.vor || _r.akt == Akt.sendung && !_r.zeilen.take(_r.stelle + 1).any((z) => z is Einsatzzeile && z.vonAlleine));
 
   Widget _tisch(BuildContext context) {
     final e = _r.einsatz;
@@ -163,7 +175,7 @@ class _SendungSeiteState extends State<SendungSeite> {
       ignoring: !_spielbar,
       child: TischBild(
         tisch: _r.tisch,
-        namen: widget.programm.dinge,
+        namen: widget.programm.dingeFuer(_f),
         zeige: e == null || e.ding.isEmpty || !(_f.nr == 1 || _r.frist < 0.5) ? null : e.ding,
         daempfe: e?.art == Einsatzart.aus ? e!.ding : null,
         ziffern: mitTastatur,
@@ -224,7 +236,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_f.kurz ? [_f.datum.text, if (_f.unter.text.isNotEmpty) _f.unter.text].join(', ') : '${l.send_folge(_f.nr)}, ${_f.datum.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
+              Text(widget.marke ?? (_f.kurz ? [_f.datum.text, if (_f.unter.text.isNotEmpty) _f.unter.text].join(', ') : '${l.send_folge(_f.nr)}, ${_f.datum.text}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
               Semantics(header: true, child: Text(_f.titel.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.ueberschrift.copyWith(fontSize: breit ? 34 : 22, height: 1.1))),
             ],
           ),
@@ -259,7 +271,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           )
         : _r.akt == Akt.frage
             ? _frage(context, breit)
-            : _Manuskript(regie: _r, plan: widget.plan, folge: _f, ensemble: widget.programm.ensemble, dinge: widget.programm.dinge, breit: breit, tastatur: mitTastatur);
+            : _Manuskript(regie: _r, plan: widget.plan, folge: _f, ensemble: widget.programm.ensemble, dinge: widget.programm.dingeFuer(_f), breit: breit, tastatur: mitTastatur && _r.spielbar);
     return DecoratedBox(
       decoration: const BoxDecoration(color: _papier, borderRadius: BorderRadius.all(Radius.circular(MMass.r6))),
       child: Column(
@@ -364,7 +376,7 @@ class _SendungSeiteState extends State<SendungSeite> {
     if (Dinge.art(d) != Dingart.tipp) return _r.tisch.tippe(d);
     for (var i = 0; i < w.zeile.mal && meine == _probe && mounted; i++) {
       _r.tisch.klopf(d);
-      await Future<void>.delayed(const Duration(milliseconds: 420));
+      await Future<void>.delayed(Duration(milliseconds: i < w.zeile.takt.length ? w.zeile.takt[i] * 100 : 420));
     }
   }
 
@@ -381,7 +393,7 @@ class _SendungSeiteState extends State<SendungSeite> {
         Text(_r.richtig ? l.send_richtig : l.send_falsch, style: text.copyWith(color: f.akzentHell)),
         const SizedBox(height: 4),
         Text(l.send_quote((_r.gelungen * 100).round()), style: text),
-        if (_f.nr != 10) Text(l.send_lacher(_r.lacher), style: text),
+        if (_f.mitLeni) Text(l.send_lacher(_r.lacher), style: text),
         if (_r.gold) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.send_gold, style: text.copyWith(color: f.messing, fontWeight: FontWeight.w700))),
         if (_abzeichen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: AbzeichenZeilen(_abzeichen)),
         if (widget.plan case final p? when p.sitze.length > 1) _platzliste(context, p, breit, text),
@@ -480,7 +492,7 @@ class _SendungSeiteState extends State<SendungSeite> {
   }
 
   Widget _mitschnitt(BuildContext context, bool breit, TextStyle text) {
-    final l = L.of(context), b = _band ??= Wiedergabe(_r.mitschnitt, _r.sprecher);
+    final l = L.of(context), b = _band ??= Wiedergabe(_r.mitschnitt, _r.sprecher, _r.tisch);
     return ListenableBuilder(
       listenable: b,
       builder: (context, _) => Column(
@@ -488,7 +500,23 @@ class _SendungSeiteState extends State<SendungSeite> {
         children: [
           Text(l.send_mitschnitt_text, style: text.copyWith(fontSize: breit ? 18 : 16)),
           const SizedBox(height: 8),
-          MKnopf(key: const ValueKey('send-mitschnitt'), text: b.laeuft ? l.send_mitschnitt_halt : l.send_mitschnitt, art: MKnopfArt.zweit, icon: b.laeuft ? Icons.stop_rounded : Icons.album_rounded, onPressed: b.laeuft ? b.halt : b.los),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              MKnopf(key: const ValueKey('send-mitschnitt'), text: b.laeuft ? l.send_mitschnitt_halt : l.send_mitschnitt, art: MKnopfArt.zweit, icon: b.laeuft ? Icons.stop_rounded : Icons.album_rounded, onPressed: b.laeuft ? b.halt : b.los),
+              if (_r.leitet)
+                Builder(
+                  builder: (knopf) => MKnopf(
+                    key: const ValueKey('send-band-schicken'),
+                    text: l.send_band_schicken,
+                    art: MKnopfArt.zweit,
+                    icon: Icons.ios_share_rounded,
+                    onPressed: () => unawaited(gibWeiter(knopf, '${l.send_band_gruss(_f.titel.text)}\n${bandAdresse(Bandpost.code(_f, _r.ensemble, _r.mitschnitt, _r.sprecher), von: context.read<MetaStore>().name)}', betreff: l.send_titel)),
+                  ),
+                ),
+            ],
+          ),
           if (b.rede case final r?)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -601,7 +629,7 @@ class _Manuskript extends StatelessWidget {
         if (!musik) return const SizedBox.shrink();
         return Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Icon(Icons.music_note_rounded, size: g * 1.2, color: jetzt ? _rot : _leise.withValues(alpha: 0.6)));
       case Einsatzzeile():
-        return _Einsatzzeile(regie: regie, plan: plan, zeile: z, jetzt: jetzt, vorbei: vorbei, groesse: g, taste: tastatur ? (plan?.meine ?? regie.tisch.dinge).indexOf(z.ding) + 1 : 0);
+        return _Einsatzzeile(regie: regie, name: dinge[z.ding]?.ist.text, plan: plan, zeile: z, jetzt: jetzt, vorbei: vorbei, groesse: g, taste: tastatur ? (plan?.meine ?? regie.tisch.dinge).indexOf(z.ding) + 1 : 0);
     }
   }
 }
@@ -624,7 +652,10 @@ class _Rund extends StatelessWidget {
 }
 
 class _Einsatzzeile extends StatelessWidget {
-  const _Einsatzzeile({required this.regie, this.plan, required this.zeile, required this.jetzt, required this.vorbei, required this.groesse, required this.taste});
+  const _Einsatzzeile({required this.regie, this.name, this.plan, required this.zeile, required this.jetzt, required this.vorbei, required this.groesse, required this.taste});
+
+  /// Wie das Ding heißt, für Vorleseprogramme.
+  final String? name;
   final Vorgang regie;
   final Sitzplan? plan;
   final Einsatzzeile zeile;
@@ -634,7 +665,7 @@ class _Einsatzzeile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), z = zeile, offen = jetzt && regie.einsatz == z;
+    final l = L.of(context), s = MSchrift.von(context), z = zeile, vor = jetzt ? regie.vorgemacht : null, offen = jetzt && (regie.einsatz == z || vor != null);
     final wie = z.vonAlleine
         ? l.send_selbst
         : switch (z.art) {
@@ -642,6 +673,7 @@ class _Einsatzzeile extends StatelessWidget {
             Einsatzart.frei => l.send_frei,
             Einsatzart.halten => l.send_halten,
             Einsatzart.aus => l.send_festhalten,
+            _ when z.takt.isNotEmpty => vor != null ? l.send_takt_hoer : l.send_takt_du,
             _ => null,
           };
     final zahl = regie.zahl;
@@ -650,7 +682,11 @@ class _Einsatzzeile extends StatelessWidget {
         ? SizedBox.square(dimension: groesse * 2.2, child: Icon(z.art == Einsatzart.still ? Icons.front_hand_outlined : Icons.shuffle_rounded, color: _rot, size: groesse * 1.6))
         : DingBild(z.ding, groesse: groesse * (offen ? 2.9 : 2));
     return Semantics(
+      container: true,
       liveRegion: offen,
+      // In einem Stück und mit dem Namen des Dings, damit man den Einsatz auch spielen kann, ohne ihn zu sehen.
+      label: [if (platz != null && plan!.sitze.length > 1) platz == plan!.meinPlatz ? l.gemeinsam_du : plan!.sitze[platz].name, if (name != null) taste > 0 ? '$name, $taste' : name!, z.text.text, ?wie].join('. '),
+      excludeSemantics: true,
       child: Opacity(
         opacity: vorbei ? 0.45 : (fremd ? 0.6 : 1),
         child: Container(
@@ -678,14 +714,19 @@ class _Einsatzzeile extends StatelessWidget {
                               Container(
                                 width: groesse * 0.62,
                                 height: groesse * 0.62,
-                                margin: const EdgeInsets.only(right: 4),
-                                decoration: BoxDecoration(shape: BoxShape.circle, color: offen && i < zahl ? _rot : null, border: Border.all(color: _rot, width: 1.6)),
+                                // Bei einem Takt stehen die Punkte so weit auseinander, wie die Schläge liegen.
+                                margin: EdgeInsets.only(right: i < z.takt.length ? groesse * 0.28 * z.takt[i] : 4),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: !offen ? null : (vor != null ? (i < vor ? _tinte : null) : (i < zahl ? _rot : null)),
+                                  border: Border.all(color: vor != null ? _tinte : _rot, width: 1.6),
+                                ),
                               ),
                             if (offen && zahl > z.mal) Text('+${zahl - z.mal}', style: s.marke.copyWith(fontSize: groesse * 0.8, color: _rot)),
                           ],
                         ),
                       ),
-                    if (offen) Padding(padding: const EdgeInsets.only(top: 5), child: _Frist(regie)),
+                    if (offen && vor == null && regie.spielbar) Padding(padding: const EdgeInsets.only(top: 5), child: _Frist(regie)),
                   ],
                 ),
               ),

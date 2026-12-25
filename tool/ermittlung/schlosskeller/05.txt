@@ -363,29 +363,74 @@ Auf der Bank im Kaminsaal
 ! Kein Strich deiner Zeichnung geht zur linken Seite der Theke.
 = Not one line on your drawing goes to the left side of the counter.
 
-@raetsel r_probe art=auswahl
+@raetsel r_probe art=handgriff
 # Die blinde Kuh, zweiter Teil
 = Blind man’s buff, part two
-Herr Schneider nimmt jedes Ding in die Faust und zieht daran. Er sagt: „Nicht rund. Nicht glatt. Nicht dünn. Breit wie drei Finger, und man spürt die Fäden.“ Was gibst du ihm noch einmal?
-= Mr. Schneider takes each thing in his fist and pulls on it. He says: “Not round. Not smooth. Not thin. As wide as three fingers, and you can feel the threads.” Which one do you hand him again?
-$ loesung: [5]
-+optionen
-Die Kapuzenkordel
-= The hood cord
-Den Ledergürtel
-= The leather belt
-Das Schürzenband
-= The apron string
-Das Stück Wimpelkette
-= The piece of bunting
-Den Tragegurt von Joannas Kamera
-= The strap from Joanna’s camera
+Gib ihm jedes Ding einmal in die Faust und zieh daran.
+= Put each thing in his fist once and pull on it.
 ? Nicht rund: also keine Kordel. Nicht glatt: also kein Leder.
 = Not round: so not the cord. Not smooth: so not leather.
 ? Etwas Breites, Gewebtes, das man über der Schulter trägt.
 = Something wide and woven that you wear over your shoulder.
 ! Er zieht. Dann hält er inne. „Das“, sagt er leise. „Das war es. So eins. Nur weicher. Und am anderen Ende hat jemand gezogen, der nicht loslassen konnte.“
 = He pulls. Then he stops. “That,” he says quietly. “That was it. One like that. Only softer. And at the other end somebody was pulling who couldn’t let go.”
+$ handgriff: "faust"
+$ wer: "schneider"
+$ loesung: "gurt"
+$ sekunden: 8
+$ staerke: 0.8
+$ samen: 5
++anfang
+Herr Schneider hält die Hand über den Tisch. Er sieht aus, als müsste er gleich einen Frosch anfassen.
+= Mr. Schneider holds his hand out over the table. He looks as if he were about to touch a frog.
++ding kordel form=kordel farbe=C9CFD6
+# Kapuzenkordel
+= Hood cord
+„Eine Schnur“, sagt er. „Damit zieht man bei mir zu Hause die Rollläden hoch.“
+= “A cord,” he says. “At home I pull the blinds up with one of these.”
+! „Zu rund“, sagt er. „Ich weiß doch, was eine Schnur ist.“
+= “Too round,” he says. “I do know what a cord is.”
++ding guertel form=leder miene=schief
+# Ledergürtel
+= Leather belt
+„Kühl“, sagt er. „Und es knarzt. Den hätte ich mir gemerkt.“
+= “Cool,” he says. “And it creaks. I would have remembered that one.”
+! „Zu glatt“, sagt er. „Der rutscht mir durch die Finger wie ein Aal.“
+= “Too smooth,” he says. “It slips through my fingers like an eel.”
++ding schuerze form=band miene=staunt
+# Schürzenband
+= Apron string
+„Ist da schon etwas?“, fragt er. Da ist schon etwas.
+= “Is there anything there yet?” he asks. There is something there.
+! „Zu dünn“, sagt er. „Daran hält sich doch niemand fest.“
+= “Too thin,” he says. “Nobody would hold on to that.”
++ding wimpel form=wimpel miene=froh
+# Wimpelkette
+= Bunting
+„Das kitzelt“, sagt er streng. Er lacht nicht. Man sieht ihm nur an, dass er es gerade nicht tut.
+= “That tickles,” he says sternly. He isn’t laughing. You can just see that he is busy not doing it.
+! „Nein“, sagt er. „In der Nacht hat gar nichts gekitzelt.“
+= “No,” he says. “Nothing tickled that night.”
++ding gurt form=gurt farbe=4A4F57 miene=traurig
+# Joannas Kameragurt
+= Joanna’s camera strap
+Er sagt gar nichts. Er lässt es nur nicht gleich wieder los.
+= He doesn’t say anything at all. He just doesn’t let go of it straight away.
++danach
+Herr Schneider nimmt jedes Ding in die Faust und zieht daran. Er sagt: „Nicht rund. Nicht glatt. Nicht dünn. Breit wie drei Finger, und man spürt die Fäden.“ Was gibst du ihm noch einmal?
+= Mr. Schneider takes each thing in his fist and pulls on it. He says: “Not round. Not smooth. Not thin. As wide as three fingers, and you can feel the threads.” Which one do you hand him again?
++kampf
+„Nicht loslassen“, sagt er. „So war das.“ Und dann zieht er wirklich.
+= “Don’t let go,” he says. “That’s how it was.” And then he really pulls.
++reisst
+„Ziehen“, sagt er. „Nicht reißen. Ich bin doch kein Zelt.“
+= “Pull,” he says. “Don’t yank. I’m not a tent.”
++entgleitet
+„Losgelassen“, sagt er. „In der Nacht hat niemand losgelassen. Noch einmal.“
+= “You let go,” he says. “That night nobody let go. Once more.”
++kippt
+Sein Stuhl kippelt. „Nur halten“, sagt er. „Umfallen kann ich allein.“
+= His chair wobbles. “Just hold on,” he says. “I can fall over by myself.”
 
 // ------------------------------------------------------------- Gespräche
 @gespraech olli

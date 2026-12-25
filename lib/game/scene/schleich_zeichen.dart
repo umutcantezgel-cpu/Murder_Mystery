@@ -282,10 +282,7 @@ abstract final class SchleichZeichen {
     c.translate(o.dx, o.dy);
     c.scale(massstab);
     if (w.tun == WachTun.schlaeft) {
-      for (var i = 0; i < 3; i++) {
-        final k = ruhig ? (i + 0.5) / 3 : (t * 0.32 + i / 3) % 1;
-        _schlaf(c, Offset(4 + k * 13 + math.sin(k * 6) * 2, 4 - k * 27), 2.6 + k * 3, withAlpha(_hell, math.sin(k * math.pi) * 0.95));
-      }
+      _traum(c, t, ruhig);
     } else if (jagt) {
       final huepf = ruhig ? 0.0 : math.sin(t * 9).abs() * 3;
       _scheibe(c, Offset(0, -12 - huepf), 11, _alarm);
@@ -315,6 +312,23 @@ abstract final class SchleichZeichen {
         _frage(c, Offset.zero, w.tun == WachTun.runde ? withAlpha(_hell, 0.6) : _hell);
       }
     }
+    c.restore();
+  }
+
+  /// Drei Z, die über dem Kopf eines Schlafenden aufsteigen.
+  static void _traum(Canvas c, double t, bool ruhig) {
+    for (var i = 0; i < 3; i++) {
+      final k = ruhig ? (i + 0.5) / 3 : (t * 0.32 + i / 3) % 1;
+      _schlaf(c, Offset(4 + k * 13 + math.sin(k * 6) * 2, 4 - k * 27), 2.6 + k * 3, withAlpha(_hell, math.sin(k * math.pi) * 0.95));
+    }
+  }
+
+  /// Wer außerhalb der Nachteinsätze schläft; [o] ist die Stelle über dem Kopf.
+  static void schlaeft(Canvas c, Offset o, double t, double massstab, bool ruhig) {
+    c.save();
+    c.translate(o.dx, o.dy);
+    c.scale(massstab);
+    _traum(c, t, ruhig);
     c.restore();
   }
 

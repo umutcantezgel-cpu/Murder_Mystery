@@ -4454,6 +4454,23 @@
   "@streifzug_befragungen_fertig": {
     "description": "Streifzug (M7b): Hinweis, wenn kein Treffpunkt mehr offen ist"
   },
+  "streifzug_moment_fehlt": "Alle Befragungen sind geführt. Jetzt fehlen noch geheime Züge.",
+  "@streifzug_moment_fehlt": {
+    "description": "Streifzug (M7b): Hinweis, wenn die Runde nur noch auf „Dein Moment“ einzelner Personen wartet"
+  },
+  "streifzug_moment_offen": "Noch offen: {namen}",
+  "@streifzug_moment_offen": {
+    "description": "Streifzug (M7b): Zeile unter „Dein Moment“ mit den Namen derer, die noch keinen geheimen Zug gemacht haben",
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "streifzug_zu_momenten": "Zu den geheimen Zügen",
+  "@streifzug_zu_momenten": {
+    "description": "Streifzug (M7b): Knopf im Fuß, solange die Runde nur noch auf „Dein Moment“ wartet"
+  },
   "streifzug_triff": "Triff {name} {ort}",
   "@streifzug_triff": {
     "description": "Streifzug (M7b): Karte eines Treffpunkts, etwa „Triff Ahmet am Brunnen“",
@@ -8420,7 +8437,7 @@
   "gemeinsam_wartet_text": "Wer die Runde eröffnet hat, muss dich noch hereinlassen.",
   "gemeinsam_abgelehnt": "Diesmal bleibt die Tür zu. Frag noch einmal nach, ob du dabei sein kannst.",
   "gemeinsam_voll": "Die Runde ist voll. In ein Kapitel passen vier Leute, an den Tisch mit dem falschen Alibi acht.",
-  "gemeinsam_warte_kapitel": "{name} schlägt gleich ein Kapitel auf.",
+  "gemeinsam_warte_kapitel": "{name} sucht aus, was ihr spielt.",
   "@gemeinsam_warte_kapitel": {
     "placeholders": {
       "name": {
@@ -8431,6 +8448,8 @@
   "gemeinsam_kapitel": "Was spielt ihr?",
   "gemeinsam_aufschlagen": "Kapitel aufschlagen",
   "gemeinsam_wieder": "Ihr macht dort weiter, wo ihr aufgehört habt.",
+  "gemeinsam_ab_zwei": "Noch bist du allein. Gib den Code weiter, ab zwei Leuten geht es los.",
+  "@gemeinsam_ab_zwei": {"placeholders": {}},
   "gemeinsam_allein": "Noch bist du allein. Fang ruhig an, die anderen kommen einfach dazu.",
   "gemeinsam_verlassen": "Runde verlassen",
   "gemeinsam_runde": "Eure Runde",
@@ -9481,6 +9500,96 @@
   "@handgriff_bilder_tipp": {"description": "Handgriff Bilderreihe (Bilder ordnen)", "placeholders": {"platz": {"type": "int"}}},
   "handgriff_bilder_tipp_fertig": "Schau sie noch einmal in Ruhe durch. Es stimmt alles.",
   "@handgriff_bilder_tipp_fertig": {"description": "Handgriff Bilderreihe (Bilder ordnen)"},
+  "handgriff_faust_auftrag": "Zieh an jedem Ding einmal.",
+  "@handgriff_faust_auftrag": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_hilfe": "Zieh ein Ding vom Tuch zur Hand hinüber, und dann zieh kräftig daran.",
+  "@handgriff_faust_hilfe": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_zieh": "Jetzt halte das andere Ende fest und zieh.",
+  "@handgriff_faust_zieh": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_reisst": "Zu doll. Ziehen, nicht reißen.",
+  "@handgriff_faust_reisst": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_falsch": "Kopfschütteln. Das war es nicht.",
+  "@handgriff_faust_falsch": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_nochmal": "Welches Ding war es? Gib es noch einmal in die Hand.",
+  "@handgriff_faust_nochmal": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_kampf": "Da zieht jemand zurück! Halte den Knoten zwischen den Strichen.",
+  "@handgriff_faust_kampf": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_entgleitet": "Weg ist es. Halte es fester und zieh gleich noch einmal.",
+  "@handgriff_faust_entgleitet": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_kippt": "Beinahe wäre jemand vom Stuhl gefallen. Nur halten, nicht umreißen.",
+  "@handgriff_faust_kippt": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_tipp_probier": "Nimm eins, das noch niemand in der Hand hatte.",
+  "@handgriff_faust_tipp_probier": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_tipp_weniger": "Dieses war es bestimmt nicht. Eins weniger.",
+  "@handgriff_faust_tipp_weniger": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_tipp_dies": "Jetzt ist nur noch eins übrig.",
+  "@handgriff_faust_tipp_dies": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_tipp_zieh": "Halte das lose Ende fest und zieh es langsam von der Hand weg, bis es spannt.",
+  "@handgriff_faust_tipp_zieh": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_faust_tipp_halte": "Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.",
+  "@handgriff_faust_tipp_halte": {"description": "Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)"},
+  "handgriff_kette_hilfe": "Tippe alle einmal an, dann sagen sie, wo sie hinwollen. Zum Umstellen ziehen.",
+  "@handgriff_kette_hilfe": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)"},
+  "handgriff_kette_anpacken": "Anpacken",
+  "@handgriff_kette_anpacken": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)"},
+  "handgriff_kette_dunkel": "Licht aus",
+  "@handgriff_kette_dunkel": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)"},
+  "handgriff_kette_falsch": "An Stelle {platz} greift jemand ins Leere.",
+  "@handgriff_kette_falsch": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)", "placeholders": {"platz": {"type": "int"}}},
+  "handgriff_kette_tipp_frag": "Über manchen Köpfen sind noch drei Punkte. Frag die zuerst.",
+  "@handgriff_kette_tipp_frag": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)"},
+  "handgriff_kette_tipp_figur": "Über manchen Figuren sind noch drei Punkte. Tippe die zuerst an.",
+  "@handgriff_kette_tipp_figur": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)"},
+  "handgriff_kette_tipp": "An Stelle {platz} gehört: {name}.",
+  "@handgriff_kette_tipp": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)", "placeholders": {"platz": {"type": "int"}, "name": {"type": "String"}}},
+  "handgriff_kette_tipp_fertig": "So passt es. Jetzt alle zusammen.",
+  "@handgriff_kette_tipp_fertig": {"description": "Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)"},
+  "handgriff_kasse_auftrag": "Vergleiche jede Rinne mit dem Zettel.",
+  "@handgriff_kasse_auftrag": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_hilfe": "Tippe ein Häufchen an und wisch die Münzen in ihre Rinnen.",
+  "@handgriff_kasse_hilfe": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_stand": "{nummer} von {von} gezählt",
+  "@handgriff_kasse_stand": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"nummer": {"type": "int"}, "von": {"type": "int"}}},
+  "handgriff_kasse_vergleiche": "Passt jede Rinne zur Zahl auf dem Zettel? Wenn nicht, tippe die falsche Rinne an.",
+  "@handgriff_kasse_vergleiche": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_stimmt": "Alles stimmt",
+  "@handgriff_kasse_stimmt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_gut": "Auf den Cent genau.",
+  "@handgriff_kasse_gut": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_zuwenig": "Hier fehlt etwas: {wert}.",
+  "@handgriff_kasse_zuwenig": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"wert": {"type": "String"}}},
+  "handgriff_kasse_zuviel": "Hier ist etwas zu viel: {wert}.",
+  "@handgriff_kasse_zuviel": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"wert": {"type": "String"}}},
+  "handgriff_kasse_cent": "{menge} Cent",
+  "@handgriff_kasse_cent": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"menge": {"type": "String"}}},
+  "handgriff_kasse_falsch": "Eine Rinne passt nicht zum Zettel. Zähl lieber noch einmal.",
+  "@handgriff_kasse_falsch": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_rinne_stimmt": "Diese Rinne stimmt: {wert}. Zähl noch einmal nach.",
+  "@handgriff_kasse_rinne_stimmt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)", "placeholders": {"wert": {"type": "String"}}},
+  "handgriff_kasse_gang": "Tippe jemanden an und hör auf die Schritte.",
+  "@handgriff_kasse_gang": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_schuh": "Schuh zeigen",
+  "@handgriff_kasse_schuh": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_sauber": "Unter diesem Schuh klebt kein Geld.",
+  "@handgriff_kasse_sauber": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_klebt": "Da klebt sie! Zieh fest daran.",
+  "@handgriff_kasse_klebt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_haufen": "Dieses Häufchen ist noch nicht gezählt.",
+  "@handgriff_kasse_tipp_haufen": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_wische": "Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.",
+  "@handgriff_kasse_tipp_wische": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_vergleiche": "Jetzt steht an jeder Rinne, wie viele es sind. Vergleiche sie mit dem Zettel.",
+  "@handgriff_kasse_tipp_vergleiche": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_rinne": "Sieh dir diese Rinne an. Tippe sie an.",
+  "@handgriff_kasse_tipp_rinne": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_stimmt": "Hier passt jede Rinne zum Zettel.",
+  "@handgriff_kasse_tipp_stimmt": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_hoer": "Lass erst einmal alle ein paar Schritte gehen.",
+  "@handgriff_kasse_tipp_hoer": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_person": "Dieses Geräusch kommt vom Schuh. Bei den anderen kommt es woandersher.",
+  "@handgriff_kasse_tipp_person": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
+  "handgriff_kasse_tipp_zieh": "Halte die Münze fest und zieh sie weit weg.",
+  "@handgriff_kasse_tipp_zieh": {"description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"},
   "handgriff_pantomime_auftrag": "Errate, was hier jemand ohne Worte zeigt.",
   "@handgriff_pantomime_auftrag": {"description": "Handgriff Pantomime (erraten, was jemand stumm zeigt)"},
   "handgriff_pantomime_hilfe": "Schau genau hin und halte dann die passende Karte hoch. Die Schilder am Tisch zeigen eine Geste noch einmal.",
@@ -10574,7 +10683,7 @@
   "abzeichen_mikrofon": "Goldenes Mikrofon",
   "abzeichen_mikrofon_text": "Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.",
   "abzeichen_sendeschluss": "Und der Nebel lichtet sich",
-  "abzeichen_sendeschluss_text": "Sende alle zehn Folgen von „Auf Sendung“.",
+  "abzeichen_sendeschluss_text": "Sende die ersten zehn Folgen von „Auf Sendung“.",
   "send_leute": "Wer steht am Tisch?",
   "send_leute_zahl": "{n, plural, =1{Eine Person} other{{n} Leute}}",
   "@send_leute_zahl": {
@@ -10753,7 +10862,7 @@
   "abzeichen_finger_text": "Schaffe fünfzig Griffe in einer Fingerübung.",
   "send_titel": "Auf Sendung",
   "send_unter": "Funkhaus Wien, 1958. Du machst die Geräusche.",
-  "send_marke": "Zehn Live-Hörspiele",
+  "send_marke": "Zwanzig Live-Hörspiele",
   "send_vorwort": "Kokosnüsse sind ein Pferd, ein Blech ist Donner. Was im Manuskript rot steht, machst du. Klingt es anders, spielen die Schauspieler weiter, als hätte es so sein sollen. Und jede Woche fehlt dieselbe Seite: die, auf der steht, wer es war. Du kommst trotzdem darauf, denn jedes Geräusch war von dir.",
   "send_beginnen": "Ins Studio",
   "send_folge": "Folge {nr}",
@@ -11093,8 +11202,295 @@
   "zeuge_ruf_haare": "Und die Haare?",
   "zeuge_ruf_nochmal": "Noch mal von vorn.",
   "zeuge_ruf_klar": "Ich sehe es genau vor mir.",
+  "zeitung_schein_sender": "Heute Nacht funkt jemand. Wo?",
+  "@zeitung_schein_sender": {"placeholders": {}},
+  "zeitung_schein_kurz": "Ein Krimi, und du machst den Ton",
+  "@zeitung_schein_kurz": {"placeholders": {}},
   "zeitung_schein_zug": "Augen auf: Wer saß am Fenster?",
   "@zeitung_schein_zug": {"placeholders": {}},
+  "ohr_fund_von": "Fund von {name}",
+  "ohr_schicken": "Band verschicken",
+  "ohr_schicken_text": "Ein Band aus dem Karton, „{kiste}“: Wer geht da im Dunkeln? Ich habe {sterne}. Setz Kopfhörer auf und hör selbst.",
+  "ohr_schicken_tag": "Das Band des Tages: Wer geht da im Dunkeln? Ich habe {sterne}. Setz Kopfhörer auf und hör selbst.",
+  "abzeichen_weltreise": "Weltreise",
+  "abzeichen_weltreise_text": "Bring Fräulein Fips wieder nach Hause.",
+  "send_takt_hoer": "Zuhören …",
+  "send_takt_du": "Jetzt du, im selben Takt",
+  "send_staffel1": "Kommissar Nebel",
+  "send_staffel2": "Fräulein Fips verreist",
+  "send_staffel2_unter": "Zweite Staffel, Herbst 1959 bis Frühling 1960",
+  "send_staffel2_text": "Derselbe Tisch, aber nichts klingt mehr wie gelernt: Die Kokosnuss ist ein Herz, das Donnerblech ein Gletscher, und das Pferd fährt zur See. Zehn neue Fälle auf Reisen.",
+  "send_staffel2_zu": "Beginnt, sobald Folge 10 gelaufen ist.",
+  "send_band_schicken": "Mitschnitt verschicken",
+  "send_band_gruss": "Ich war auf Sendung! Hör dir „{titel}“ an, alle Geräusche sind von mir. Auch die falschen.",
+  "@send_band_gruss": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "send_band": "Mitschnitt",
+  "send_band_von": "Mitschnitt von {name}",
+  "@send_band_von": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "send_band_ende": "Das war die Sendung",
+  "send_band_ende_text": "Jedes Geräusch war von Hand gemacht, live und ohne zweiten Versuch. Kannst du das auch?",
+  "send_band_selbst": "Selbst ins Studio",
+  "send_band_nochmal": "Noch einmal anhören",
+  "send_band_fremd": "Dieses Band läuft hier nicht",
+  "send_band_fremd_text": "Es stammt aus einer anderen Fassung des Spiels, oder beim Kopieren ging etwas verloren. Lass dir den Link noch einmal schicken.",
+  "peil_titel": "Der Peilwagen",
+  "peil_unter": "Wo es still wird, dort wohnt er",
+  "peil_vorwort": "Wien, Herbst 1959. In der Landstraße senden Leute, die nicht senden dürfen. Ein Bub vom Dachboden, ein Bäcker um vier Uhr früh, jemand aus der Gondel des Riesenrads. Du bist das neue Paar Ohren im grauen Wagen der Post. Dreh den Rahmen, bis nichts mehr zu hören ist, zieh deine Striche in den Stadtplan und läute an der richtigen Tür.",
+  "peil_kopfhoerer": "Mit Ton am schönsten. Der Zeiger und die Mitschrift zeigen alles auch ohne.",
+  "peil_beginnen": "Einsteigen",
+  "peil_weiter": "Weiter",
+  "peil_ueberspringen": "Überspringen",
+  "peil_losfahren": "Losfahren",
+  "peil_karte": "Stadtplan. Pfeiltasten wählen ein Ziel.",
+  "peil_rad": "Peilrahmen",
+  "peil_himmel": "NOSW",
+  "peil_zeiger": "Empfang",
+  "peil_still": "still",
+  "peil_laut": "laut",
+  "peil_welle": "Welle",
+  "peil_nichts": "… Rauschen …",
+  "peil_vorher": "Noch ist nichts zu hören.",
+  "peil_ziel": "Haus oder Ecke antippen",
+  "peil_ziel_ecke": "Ecke antippen",
+  "peil_hin_frei": "Hinfahren",
+  "peil_laeuten_frei": "Läuten",
+  "peil_strich_frei": "Strich ziehen",
+  "peil_warten": "Bis drei Uhr warten",
+  "peil_morgen": "Morgen um dieselbe Zeit",
+  "peil_tipp": "Frau Vrba fragen",
+  "peil_wischen": "Strich weg",
+  "peil_t_links": "Rahmen links",
+  "peil_t_rechts": "Rahmen rechts",
+  "peil_t_wechsel": "Plan oder Rahmen",
+  "peil_lern_drehen": "Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt.",
+  "peil_lern_strich": "Hier ist es still: In dieser Richtung wohnt er. Zieh den Strich.",
+  "peil_lern_fahren": "Tipp auf eine Ecke, die weit neben dem Strich liegt, und fahr hin.",
+  "peil_lern_haus": "Zwei Striche kreuzen sich. Tipp auf das Haus dort und läute.",
+  "peil_platz": "Such dir eine Ecke aus, an der ihr um drei stehen sollt.",
+  "peil_formular": "Post- und Telegraphenverwaltung, Funküberwachung",
+  "peil_genehmigt": "Genehmigung",
+  "peil_genehmigt_text": "Frau Vrba hat noch alte Formulare. Der Sender darf weitersenden.",
+  "peil_warnung": "Verwarnung",
+  "peil_warnung_text": "Kein Akt, aber eine Bedingung.",
+  "peil_anzeige": "Anzeige",
+  "peil_anzeige_text": "So steht es in der Vorschrift. Ingenieur Sperl schreibt mit.",
+  "peil_gold": "Goldener Kopfhörer: schnell, ohne falsche Tür und ohne zu fragen.",
+  "peil_e_zeit": "Gefunden nach",
+  "peil_e_striche": "Striche",
+  "peil_e_falsch": "Falsche Türen",
+  "peil_e_tipps": "Frau Vrba gefragt",
+  "peil_naechste": "Nächste Nacht",
+  "peil_nochmal": "Noch einmal",
+  "peil_heim": "In die Garage",
+  "peil_grad": "{grad} Grad",
+  "@peil_grad": {
+    "placeholders": {
+      "grad": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_hin": "Hinfahren, {min} Min.",
+  "@peil_hin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_laeuten": "Läuten, {min} Min.",
+  "@peil_laeuten": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_strich": "Strich ziehen, {min} Min.",
+  "@peil_strich": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_rest": "sendet noch {min} Min.",
+  "@peil_rest": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_abend": "{nr}. Abend, noch {min} Min.",
+  "@peil_abend": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_freund": "Dreh den Rahmen, bis der Strich genau durch „{ort}“ geht.",
+  "@peil_freund": {
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "peil_akt": "Akt {nr}",
+  "@peil_akt": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_minuten": "{min} Minuten",
+  "@peil_minuten": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_e_abende": "{n} Abenden",
+  "@peil_e_abende": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_sterne": "{n} von 3 Sternen",
+  "@peil_sterne": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_marke": "Wien bei Nacht",
+  "peil_alle": "Alle Nächte",
+  "peil_tag": "Der Sender des Tages",
+  "peil_tag_text": "Heute Nacht sendet jemand. Für alle derselbe, an derselben Tür.",
+  "peil_tag_fertig": "Gefunden. Morgen sendet jemand anderer.",
+  "peil_lose": "Lose Nächte",
+  "peil_lose_text": "Kleine Sender an gewürfelten Türen, so viele du willst.",
+  "peil_noch_eine": "Noch eine Nacht",
+  "peil_wohnen": "Wer alles sendet",
+  "peil_wohnen_text": "Tipp auf ein Gesicht, um den Sender noch einmal in Ruhe zu hören.",
+  "peil_wohnen_leer": "Noch hängt hier niemand. Wen du findest, der bekommt sein Bild auf den Plan.",
+  "peil_stand": "{n} von 16 Nächten",
+  "@peil_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_weiterfahren": "Weiter mit Nacht {nr}",
+  "@peil_weiterfahren": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_lose_nr": "Lose Nacht {nr}",
+  "@peil_lose_nr": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_lose_von": "Lose Nacht von {name}",
+  "@peil_lose_von": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "peil_lose_stand": "{n, plural, =1{1 gefunden} other{{n} gefunden}}",
+  "@peil_lose_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_nachhoeren": "Nachhören: {name}",
+  "@peil_nachhoeren": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "peil_zu": "Erst Nacht {nr}",
+  "@peil_zu": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_schicken_text": "Der Peilwagen: Ich habe den Sender nach {min} Minuten gefunden. {sterne} Findest du ihn schneller?",
+  "@peil_schicken_text": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "sterne": {
+        "type": "String"
+      }
+    }
+  },
+  "peil_schicken_tag": "Der Peilwagen, Sender des Tages: gefunden nach {min} Minuten. {sterne}",
+  "@peil_schicken_tag": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "sterne": {
+        "type": "String"
+      }
+    }
+  },
+  "peil_hin_kurz": "Hin, {min} Min.",
+  "@peil_hin_kurz": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "peil_ziel_kurz": "Ziel antippen",
+  "abzeichen_antenne": "Es zieht",
+  "abzeichen_antenne_text": "Finde den ersten geheimen Sender.",
+  "abzeichen_genehmigung": "Nummer sieben",
+  "abzeichen_genehmigung_text": "Erteile sieben Genehmigungen aus dem Jahr einunddreißig.",
+  "abzeichen_haeferl": "Drei Uhr früh",
+  "abzeichen_haeferl_text": "Finde heraus, wer jede Nacht zwei Häferl hinstellt.",
+  "abzeichen_nachtzulage": "Nachtzulage",
+  "abzeichen_nachtzulage_text": "Finde fünfundzwanzig Sender in losen Nächten.",
   "wette_titel": "Um die Wette",
   "@wette_titel": {"placeholders": {}},
   "wette_text": "Zwei bis acht Leute, jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe aus dem Rätselkabinett, und die Uhr läuft.",

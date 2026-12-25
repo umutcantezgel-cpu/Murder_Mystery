@@ -30,6 +30,7 @@ import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
+import '../peilwagen/peilwagen_seite.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
 import '../alibi/alibi_seite.dart';
@@ -129,6 +130,7 @@ abstract final class Routes {
   static const altstadt = '/altstadt';
   static const ohrenzeuge = '/ohrenzeuge';
   static const aufSendung = '/auf-sendung';
+  static const peilwagen = '/peilwagen';
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
@@ -302,8 +304,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.aufSendung,
       pageBuilder: (c, s) {
-        final q = s.uri.queryParameters;
-        return _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(key: ValueKey(q['fall']), los: q['los'] == '1', fall: q['fall'], von: q['von'], zurueck: Routes.detektei)));
+        final q = s.uri.queryParameters, zurueck = _woher(s);
+        return _fade(c, s, _zurueckNach(zurueck, AufSendungSeite(key: ValueKey(q['fall'] ?? q['band'] ?? q['tag']), los: q['los'] == '1', heute: q['tag'] == 'heute', fall: q['fall'], band: q['band'], von: q['von'], zurueck: zurueck)));
       },
     ),
     GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
@@ -311,7 +313,14 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.ohrenzeuge,
       pageBuilder: (c, s) {
         final q = s.uri.queryParameters, zurueck = _woher(s);
-        return _fade(c, s, OhrenzeugeSeite(los: q['los'] == '1', heute: q['tag'] == 'heute', zurueck: zurueck));
+        return _fade(c, s, OhrenzeugeSeite(key: ValueKey(q['fund']), los: q['los'] == '1', heute: q['tag'] == 'heute', fund: q['fund'], von: q['von'], zurueck: zurueck));
+      },
+    ),
+    GoRoute(
+      path: Routes.peilwagen,
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters, zurueck = _woher(s);
+        return _fade(c, s, PeilwagenSeite(key: ValueKey(q['fund']), los: q['los'] == '1', heute: q['tag'] == 'heute', fund: q['fund'], von: q['von'], zurueck: zurueck));
       },
     ),
     GoRoute(

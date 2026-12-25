@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/diashow_ansicht.dart';
+import 'package:mordakte/party/diashow_regie.dart';
 import 'package:mordakte/party/einleitungsbilder.dart';
 import 'package:mordakte/party/einstimmungsbilder.dart';
 import 'package:mordakte/party/rueckblendebilder.dart';
@@ -34,7 +35,7 @@ void main() {
     final daten = (await t.runAsync(() => PartyDaten.laden(rootBundle, fall: akte)))!;
     final show = switch (was) {
       'einstimmung' => einstimmungsbilder(daten),
-      'einleitung' => einleitungsbilder(akte),
+      'einleitung' => einleitungsbilder(akte) ?? mitRegie(daten.diashow!),
       _ => rueckblendebilder(daten, was),
     }!;
     final rahmen = GlobalKey(), bilder = <ui.Image>[];

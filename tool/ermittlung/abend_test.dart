@@ -1,7 +1,7 @@
 // Spielt einen ganzen Krimiabend allein mit Bots, von der Einrichtung bis zur Belohnung, nur mit den Tasten des Controllers.
 // Nennt Knöpfe, zu denen das Kreuz nicht hinführt, Flächen, die sich nur antippen lassen, und Stellen, an denen es nicht weitergeht.
 //   AKTE=ravensmoor,siegel flutter test --no-pub tool/ermittlung/abend_test.dart
-// Ohne AKTE kommen alle dran. LANG_FASSUNG=1 spielt die lange Fassung (Schlosskeller), SPRACHE=en, GROESSE=1280x720, SAAT=2 wählt anders,
+// Ohne AKTE kommen alle dran. REIHUM=1 spielt zu mehreren an einem Gerät, LANG_FASSUNG=1 die lange Fassung (Schlosskeller), SPRACHE=en, GROESSE=1280x720, SAAT=2 wählt anders,
 // SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
 import 'dart:io';
@@ -20,6 +20,7 @@ import 'package:mordakte/app/router.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/stil/eingabe.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte/stil/widgets/m_fokus_fang.dart';
@@ -34,10 +35,10 @@ const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue
 /// Damit verlässt man den Abend oder öffnet etwas, das ihn nicht weiterbringt.
 final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (beenden|verlassen|abbrechen)|Back|Cancel|Later|Leave|End evening|Speichern|Teilen|Drucken|Als PDF)', caseSensitive: false);
 
-final _lang = Platform.environment['LANG_FASSUNG'] != null;
+final _lang = Platform.environment['LANG_FASSUNG'] != null, _reihum = Platform.environment['REIHUM'] != null;
 
 /// Was in der Einrichtung gewählt wird.
-final _vorgabe = RegExp(!_lang ? '^(Solo mit Bots|Solo with bots)' : '^(Solo mit Bots|Solo with bots|Langer Abend|Long evening|Lang)');
+final _vorgabe = RegExp('^(${_reihum ? 'Ein Gerät reihum|One device' : 'Solo mit Bots|Solo with bots'}${_lang ? '|Langer Abend|Long evening' : ''})');
 
 void main() {
   final umgebung = Platform.environment;
@@ -62,6 +63,9 @@ class _Abend {
   final _gedrueckt = <String, int>{}, _funde = <String>{};
   var _bilder = 0, _druecke = 0, _zuletzt = '';
 
+  /// Eine aufgeklappte Karte heißt am Anfang wie die zugeklappte.
+  static String _kurz(String name) => name.length > 24 ? name.substring(0, 24) : name;
+
   String _name(Element e) {
     final worte = <String>[];
     void lies(Element x) {
@@ -75,8 +79,10 @@ class _Abend {
     return text.length > 60 ? '${text.substring(0, 60)} …' : text;
   }
 
+  PartySitzung? get _sitzung => t.element(find.byType(Navigator).first).read<AbendHalter>().sitzung;
+
   String get _lage {
-    final s = t.element(find.byType(Navigator).first).read<AbendHalter>().sitzung;
+    final s = _sitzung;
     if (s != null) return '${s.phase.name} ${s.runde}${s.rundgang == null ? '' : ' ${s.rundgang!.name}'}';
     return find.byType(BelohnungSeite).evaluate().isNotEmpty ? 'belohnung' : 'einrichtung';
   }
@@ -126,8 +132,8 @@ class _Abend {
         seit = n;
       }
       if (lage == 'belohnung') break;
-      // Im langen Abend gibt es je Runde viel mehr zu sehen, bis es weitergeht.
-      if (n - seit > (_lang ? 1200 : 260)) {
+      // Im langen Abend und am gemeinsamen Gerät gibt es je Runde viel mehr zu tun, bis es weitergeht.
+      if (n - seit > (_lang || _reihum ? 1200 : 260)) {
         final k = primaryFocus;
         await _fund('Hier geht es nicht weiter. Gewählt: ${k?.context is Element ? _name(k!.context! as Element) : k}. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
         break;
@@ -157,6 +163,10 @@ class _Abend {
       t.widget<HandgriffSzene>(aufgabe.last).onFertig(const HandgriffErgebnis(geschafft: true, guete: 3));
       return _warte(6);
     }
+    // Im Streifzug läuft der Detektiv erst hin; wer dabei weiterdrückt, schickt ihn woandershin.
+    for (var i = 0; i < 60 && _sitzung?.streifzug.unterwegs != null; i++) {
+      await _warte(5);
+    }
     final k = primaryFocus;
     if (k != null && MFokus.inSzene(k)) {
       await _taste(LogicalKeyboardKey.keyL);
@@ -179,7 +189,7 @@ class _Abend {
     var knoepfe = [for (final x in _knoepfe()) if (!_tabu.hasMatch(x.$2)) x];
     if (lage == 'einrichtung') {
       // Allein mit Bots, sonst so, wie es dasteht; LANG_FASSUNG=1 nimmt die lange Fassung dazu.
-      final wahl = [for (final x in knoepfe) if (_vorgabe.hasMatch(x.$2) && !_gedrueckt.containsKey('$lage|${x.$2}')) x];
+      final wahl = [for (final x in knoepfe) if (_vorgabe.hasMatch(x.$2) && !_gedrueckt.containsKey('$lage|${_kurz(x.$2)}')) x];
       knoepfe = wahl.isNotEmpty ? wahl : [for (final x in knoepfe) if (MFokus.istHaupt(x.$1)) x];
     }
     if (knoepfe.isEmpty) {
@@ -187,11 +197,13 @@ class _Abend {
       return _warte(3);
     }
     // Am liebsten, was noch nie dran war; der Hauptknopf darf öfter, Schließen und Vorlesen seltener.
-    double last(FocusNode x, String name) => (_gedrueckt['$lage|$name'] ?? 0) * (MFokus.istHaupt(x) ? 0.34 : 1) + (MFokus.nebensache(x) ? 1.5 : 0) + zufall.nextDouble() * 0.3;
+    double last(FocusNode x, String name) => ((_gedrueckt['$lage|${_kurz(name)}'] ?? 0) + 0.7 * (_gedrueckt[_kurz(name)] ?? 0)) * (MFokus.istHaupt(x) ? 0.34 : 1) + (MFokus.nebensache(x) ? 1.5 : 0) + zufall.nextDouble() * 0.3;
     final (knoten, name) = (knoepfe.map((x) => (last(x.$1, x.$2), x)).reduce((a, b) => a.$1 <= b.$1 ? a : b)).$2;
-    final oft = _gedrueckt['$lage|$name'] = (_gedrueckt['$lage|$name'] ?? 0) + 1;
+    // Was in einer früheren Runde schon dran war, lockt weniger.
+    _gedrueckt[_kurz(name)] = (_gedrueckt[_kurz(name)] ?? 0) + 1;
+    final oft = _gedrueckt['$lage|${_kurz(name)}'] = (_gedrueckt['$lage|${_kurz(name)}'] ?? 0) + 1;
     // Alles gesehen auf dieser Seite im Abend: mit B wieder hinaus.
-    if (oft > 3 && !MFokus.istHaupt(knoten) && _knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back')))) {
+    if (oft > 3 && !MFokus.istHaupt(knoten) && _knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')))) {
       if (_spur) stdout.writeln('  $lage: B');
       await _taste(LogicalKeyboardKey.escape);
       return _warte(3);
@@ -203,7 +215,7 @@ class _Abend {
       _druecke += 90;
       if (ziel.evaluate().isNotEmpty && knoten.context != null && !MFokus.gesperrt(knoten)) {
         await _fund('Kein Weg zu „$name“ (${knoten.rect})');
-        if (_spur) stdout.writeln('  ${wegBeschreibung.skip(60).join(' | ')}');
+        if (_spur) stdout.writeln('  ${wegBeschreibung.reversed.take(30).toList().reversed.join(' | ')}');
       }
       return;
     }

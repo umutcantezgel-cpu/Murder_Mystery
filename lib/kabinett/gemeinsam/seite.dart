@@ -338,7 +338,7 @@ class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTi
             children: [for (final (i, (id, name)) in tisch.sitze.indexed) Kopf((look: lookVon(id), name: name), stiftfarben[i % stiftfarben.length], groesse: breit ? 118 : 74)],
           ),
           const SizedBox(height: MMass.s12),
-          if (fehlt) Text(l.gemeinsam_allein, style: s.text.copyWith(fontSize: breit ? 20 : 17, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
+          if (fehlt) Text(l.gemeinsam_ab_zwei, style: s.text.copyWith(fontSize: breit ? 20 : 17, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
           const SizedBox(height: MMass.s20),
           Schritte([l.wette_1, l.wette_2, l.wette_3]),
           if (fuehrt) ...[

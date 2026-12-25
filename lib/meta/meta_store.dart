@@ -48,6 +48,9 @@ class Gesicht {
     schal: schal ?? this.schal,
   );
 
+  /// Noch nie eines gewählt: das Gesicht, mit dem jeder Spielstand anfängt.
+  bool get istVorgabe => toJson().toString() == const Gesicht().toJson().toString();
+
   /// Dieses Gesicht mit Mantelfarbe und Hut, so wie der Zeichner es braucht.
   LookDef look({required String mantel, required String hut}) => LookDef(
     coat: mantel,
@@ -617,6 +620,25 @@ class MetaStore extends ChangeNotifier {
   int get loseBaender => int.tryParse(_get('ohrenzeuge_lose') ?? '') ?? 0;
   void zaehleLosesBand() {
     _put('ohrenzeuge_lose', '${loseBaender + 1}');
+    notifyListeners();
+  }
+
+  /// Nächte im Peilwagen (`lib/peilwagen/`): Kennung wie `nacht.03` und die Sterne dafür (4 heißt goldener Kopfhörer).
+  Map<String, int> get peilungen => switch (_get('peilwagen')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+
+  /// Wie man dort zuletzt entschieden hat: `anzeige`, `warnung` oder `genehmigt`.
+  Map<String, String> get peilurteile => switch (_get('peilwagen_urteile')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void merkePeilung(String kennung, int sterne, String? urteil) {
+    final da = peilungen;
+    if ((da[kennung] ?? 0) < sterne) _put('peilwagen', jsonEncode({...da, kennung: sterne}));
+    if (urteil != null) _put('peilwagen_urteile', jsonEncode({...peilurteile, kennung: urteil}));
+    notifyListeners();
+  }
+
+  /// Lose Nächte im Peilwagen, die gefunden sind.
+  int get losePeilungen => int.tryParse(_get('peilwagen_lose') ?? '') ?? 0;
+  void zaehleLosePeilung() {
+    _put('peilwagen_lose', '${losePeilungen + 1}');
     notifyListeners();
   }
 

@@ -1678,25 +1678,59 @@
   },
   {
    "id": "r_nacht",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Halb gehört",
-   "text": [
-    "Bring deine Notizen in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Nagl fuhr um Mitternacht. Morel brachte den Tee um zwanzig nach zwölf.",
     "Greta tippte bis halb eins. Erst danach klopfte jemand, und um fünf vor eins kam der Ruck."
    ],
    "geloest": [],
-   "teile": [
-    "Skier klappern. Nagl fährt ins Tal.",
-    "Eine laute Männerstimme im Schlafwagen: „Neun Jahre!“",
-    "Teegeschirr geht vorbei, auf einem Tablett.",
-    "Die Schreibmaschine hört auf.",
-    "Jemand klopft an eine Tür. Ein Klirren, wie von Kerzenhaltern.",
-    "Der Ruck. Alles dunkel.",
-    "Eine Laterne schaukelt vorbei."
-   ]
+   "szene": {
+    "titel": "Halb gehört",
+    "auftrag": "Mach die Augen zu und hör dir die Nacht noch einmal an.",
+    "handgriff": "hoerfolge",
+    "bild": "notiz",
+    "vorspiel": true,
+    "anfang": "Sieben Notizen, und auf keiner steht eine Uhrzeit. Tippe sie an, dann hörst du es wieder.",
+    "bilder": [
+     {
+      "id": "ski",
+      "text": "Skier klappern. Nagl fährt ins Tal."
+     },
+     {
+      "id": "ruf",
+      "wer": "lindqvist",
+      "text": "Eine laute Männerstimme im Schlafwagen: „Neun Jahre!“",
+      "ruf": "Neun Jahre!"
+     },
+     {
+      "id": "tablett",
+      "text": "Teegeschirr geht vorbei, auf einem Tablett."
+     },
+     {
+      "id": "maschine",
+      "text": "Die Schreibmaschine hört auf."
+     },
+     {
+      "id": "klopft",
+      "text": "Jemand klopft an eine Tür. Ein Klirren, wie von Kerzenhaltern."
+     },
+     {
+      "id": "ruck",
+      "text": "Der Ruck. Alles dunkel."
+     },
+     {
+      "id": "laterne",
+      "text": "Eine Laterne schaukelt vorbei."
+     }
+    ],
+    "falsch": [
+     "Hier stolpert die Nacht. Dieses Geräusch kam erst später.",
+     "Du warst nur halb wach. Aber so herum hast du es nicht einmal geträumt."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_mappe",

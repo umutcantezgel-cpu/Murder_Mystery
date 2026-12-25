@@ -224,7 +224,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
             children: [for (final (i, (id, name)) in tisch.sitze.indexed) Kopf((look: lookVon(id), name: name), stiftfarben[i % stiftfarben.length], groesse: breit ? 118 : 74)],
           ),
           const SizedBox(height: MMass.s12),
-          if (fehlt) Text(l.gemeinsam_allein, style: s.text.copyWith(fontSize: breit ? 20 : 17, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
+          if (fehlt) Text(l.gemeinsam_ab_zwei, style: s.text.copyWith(fontSize: breit ? 20 : 17, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
           const SizedBox(height: MMass.s20),
           Schritte([l.zeuge_j_1, l.zeuge_j_2, l.zeuge_j_3]),
           if (fuehrt) ...[

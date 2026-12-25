@@ -821,30 +821,50 @@ Auf der letzten Seite stehen ein paar Wörter, die du nachts geschrieben haben m
 = Put the sounds of the night in order
 Das letzte Wort heißt „Klavier“. Du erinnerst dich genau. Es spielte im Dunkeln weiter. Oder erinnerst du dich nur, dass du dich erinnerst?
 = The last word is “piano”. You remember it clearly. It went on playing in the dark. Or do you only remember remembering?
-@raetsel r_nacht art=reihe
+@raetsel r_nacht art=handgriff
 # Halb gehört
 = Half heard
-Bring deine Notizen in die richtige Reihenfolge.
-= Put your notes in the right order.
-+teile
-Skier klappern. Nagl fährt ins Tal.
-= Skis clatter. Nagl sets off for the valley.
-Eine laute Männerstimme im Schlafwagen: „Neun Jahre!“
-= A loud man's voice in the sleeping car: “Nine years!”
-Teegeschirr geht vorbei, auf einem Tablett.
-= Tea things go past on a tray.
-Die Schreibmaschine hört auf.
-= The typewriter stops.
-Jemand klopft an eine Tür. Ein Klirren, wie von Kerzenhaltern.
-= Somebody knocks at a door. A clinking, as of candle holders.
-Der Ruck. Alles dunkel.
-= The jolt. Everything goes dark.
-Eine Laterne schaukelt vorbei.
-= A lantern sways past.
+Mach die Augen zu und hör dir die Nacht noch einmal an.
+= Close your eyes and listen to the night once more.
 ? Nagl fuhr um Mitternacht. Morel brachte den Tee um zwanzig nach zwölf.
 = Nagl left at midnight. Morel took the tea at twenty past twelve.
 ? Greta tippte bis halb eins. Erst danach klopfte jemand, und um fünf vor eins kam der Ruck.
 = Greta typed until half past twelve. Only after that did somebody knock, and at five to one came the jolt.
+$ handgriff: "hoerfolge"
+$ bild: "notiz"
+$ vorspiel: true
++anfang
+Sieben Notizen, und auf keiner steht eine Uhrzeit. Tippe sie an, dann hörst du es wieder.
+= Seven notes, and none of them has a time on it. Tap them and you will hear it again.
++ton ski
+Skier klappern. Nagl fährt ins Tal.
+= Skis clatter. Nagl sets off for the valley.
++ton ruf wer=lindqvist
+Eine laute Männerstimme im Schlafwagen: „Neun Jahre!“
+= A loud man's voice in the sleeping car: “Nine years!”
+! Neun Jahre!
+= Nine years!
++ton tablett
+Teegeschirr geht vorbei, auf einem Tablett.
+= Tea things go past on a tray.
++ton maschine
+Die Schreibmaschine hört auf.
+= The typewriter stops.
++ton klopft
+Jemand klopft an eine Tür. Ein Klirren, wie von Kerzenhaltern.
+= Somebody knocks at a door. A clinking, as of candle holders.
++ton ruck
+Der Ruck. Alles dunkel.
+= The jolt. Everything goes dark.
++ton laterne
+Eine Laterne schaukelt vorbei.
+= A lantern sways past.
++daneben
+Hier stolpert die Nacht. Dieses Geräusch kam erst später.
+= This is where the night stumbles. That sound came later.
++daneben
+Du warst nur halb wach. Aber so herum hast du es nicht einmal geträumt.
+= You were only half awake. But you didn't even dream it that way round.
 @fakt ne_nacht aussage bleibt
 # Die Nacht, halb gehört
 = The night, half heard
