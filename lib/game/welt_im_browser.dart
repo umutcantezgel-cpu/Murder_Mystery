@@ -316,6 +316,9 @@ class Anlauf {
   /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
   double zeichnet = 0;
 
+  /// Ein Schritt soll kaum auffallen: Davor liest jemand, und Text und Gesichter teilen sich denselben Zeichenfaden.
+  bool sanft = false;
+
   int? _laeuftSeit, _vorher;
 
   /// Bewegt sich die Welt gerade ohne Pause? Dann zeigt der Abstand der fertigen Bilder, ob der
@@ -343,7 +346,8 @@ class Anlauf {
     for (final z in zeiten) {
       if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
       final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
-      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 48);
+      final (kurz, lang) = sanft ? (14, 30) : (45, 120);
+      menge = ms > lang * 2 ? 1 : (ms < kurz ? menge * 2 : ms > lang ? menge ~/ 2 : menge).clamp(1, 48);
       _seit = null;
       weiter?.call();
       return;

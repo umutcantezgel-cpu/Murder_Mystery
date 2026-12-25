@@ -54,6 +54,7 @@ import 'scene/wahl_zeichen.dart';
 import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
 import 'scene/weather.dart';
 
+part 'mauszeiger.dart';
 part 'welt_im_browser.dart';
 
 /// Ziel des Aktionsknopfs.
@@ -263,6 +264,12 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Kennung des goldenen Zeichens, zu dem [triggerAction] führt, solange in Reichweite nichts zu tun ist.
   final ValueNotifier<String?> zumZiel = ValueNotifier(null);
+
+  /// Zeigt die Maus auf etwas, das ein Klick anspricht oder anfasst (PC)? Dann wird der Zeiger zur Hand.
+  final ValueNotifier<bool> greifbar = ValueNotifier(false);
+  Offset? _maus;
+  ActionTarget? _gezeigt;
+  double _mausGeprueft = 0;
 
   /// Fortschritt der eigenen Kanal-Aktion (0..1), für den Aktionsknopf.
   final ValueNotifier<double> channelProgress = ValueNotifier(0);
@@ -1170,6 +1177,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _text.dispose();
     target.dispose();
     zumZiel.dispose();
+    greifbar.dispose();
     bereit.dispose();
     gelaufen.dispose();
     gehandelt.dispose();
@@ -1258,6 +1266,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateNebel(frameDt);
     if (frameDt > 0) {
       _updateTarget();
+      _pruefeMaus();
       _sucheZumZiel();
     }
     _updateEffects(dt);
@@ -1378,6 +1387,7 @@ class MordakteGame extends Game with KeyboardEvents {
     pauseEngine();
     _letztesBild = null;
     _anlauf
+      ..sanft = stumm
       ..weiter = _wecke
       ..lausche(true);
     _wecke();
@@ -1532,7 +1542,8 @@ class MordakteGame extends Game with KeyboardEvents {
     // Ebenenwechsel: die alte Szene bleibt gebacken, die neue kommt aus dem Speicher.
     final wechsel = alt != null && altId != null && ebenen.contains(altId) && ebenen.contains(s.id);
     if (wechsel) {
-      _szenen[altId] = alt;
+      // Bis man zurückkommt, wirft der Browser vielleicht weg, was er davon gezeichnet hat.
+      _szenen[altId] = alt..gezeichnet.clear();
       while (_szenen.length > _szenenHalten) {
         Ortslager.gib(_szenen.remove(_szenen.keys.firstWhere((k) => k != s.id))!);
       }
@@ -2292,7 +2303,9 @@ class MordakteGame extends Game with KeyboardEvents {
     return t.id == e.$1 && t.id != _bevorzugtesZiel && _schleichen?.heimlich != true && _naechstesGold(scene) != null && !_wahlOrte(scene).any((w) => w.id == t.id);
   }
 
-  ActionTarget? _computeTarget() {
+  /// Was die eigene Figur gerade in Reichweite hat. Mit [nur] zählt allein das Ding, der Ort oder die Person dieser
+  /// Kennung, und zwar auch von fern.
+  ActionTarget? _computeTarget({String? nur}) {
     if (_fuehrung?.eingabeGesperrt == true) return null;
     final me = _me;
     final cv = session.caseView.value;
@@ -2301,6 +2314,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!_actionPhase) return null;
     final ch = me.channel;
     if (ch != null) {
+      if (nur != null) return null;
       return ActionTarget(id: '', label: oberflaeche.common_cancel, kind: 'cancel', x: _px, y: _py, name: '');
     }
     if (me.life == LifeState.downed) return null;
@@ -2308,7 +2322,7 @@ class MordakteGame extends Game with KeyboardEvents {
     ActionTarget? best;
     var bestD = double.infinity;
     void consider(ActionTarget t, double d, [double bias = 0]) {
-      if (d > range) return;
+      if (nur != null ? t.id != nur : d > range) return;
       // Was man angetippt hat, meint man, auch wenn jemand näher steht.
       if (t.id == _bevorzugtesZiel) bias -= range;
       if (d + bias < bestD) {
@@ -2421,10 +2435,11 @@ class MordakteGame extends Game with KeyboardEvents {
       if (k.aktion case final aktion?) consider(ActionTarget(id: k.id, label: aktion, kind: 'kleines', x: k.x, y: k.y, z: k.z + 0.3, name: k.name), dist(_px, _py, k.x, k.y));
     }
     // Freie Möbel und Türen nur, wenn sonst nichts in Reichweite ist oder man genau darauf getippt hat.
-    final gewollt = _bevorzugtesZiel == null ? null : _dingVon(_bevorzugtesZiel!);
+    final kennung = nur ?? _bevorzugtesZiel, gewollt = kennung == null ? null : _dingVon(kennung);
     if (_dingSzene case final dinge? when (best == null || gewollt != null) && me.life == LifeState.alive) {
-      for (var y = _py.floor() - 1; y <= _py.floor() + 1; y++) {
-        for (var x = _px.floor() - 1; x <= _px.floor() + 1; x++) {
+      final mitte = nur == null || gewollt == null ? Pt(_px.floor(), _py.floor()) : gewollt;
+      for (var y = mitte.y - 1; y <= mitte.y + 1; y++) {
+        for (var x = mitte.x - 1; x <= mitte.x + 1; x++) {
           final d = _scene?.propAt[Pt(x, y)] ?? _tuerAn(x, y);
           final aktion = d == null ? null : dinge.dingAktion(x, y);
           if (aktion == null) continue;
@@ -4079,6 +4094,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (tp != null && tg != null && !tg.isCancel) {
       _markers!.targetRing(c, tp.dx, tp.dy, _time);
     }
+    if (_gezeigterFuss case final p?) _markers!.zeigeRing(c, p.dx, p.dy);
   }
 
   /// Böden, Bodendekor und alles Stehende nach Tiefe; mit [beruehrt] nur, was
@@ -4233,6 +4249,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final tp = _targetPos;
     if (tp != null) yield _bodenFeld(tp.dx, tp.dy, 0.75);
+    if (_gezeigterFuss case final p?) yield _bodenFeld(p.dx, p.dy, 0.6);
     for (final f in _schatten) {
       for (final w in f.wuerfe) {
         yield* wurfFelder(f.x, f.y, w, f.breite);
@@ -5096,6 +5113,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final tr = _tracks['n:$id'];
       if (tr != null) m.bubble(c, _toView(Iso.toScreen(tr.x, tr.y)).translate(0, -headPx - 4 * _zoom), 'quick', '...', 0.95, (0.62 * _zoom).clamp(0.6, 1.1));
     }
+    _zeichneGezeigtes(c, scene, m, headPx);
     // Zielbeschriftung
     if (tg != null && targetAnchor != null) m.targetLabel(c, targetAnchor, tg.name, 1, bild: _zielBild(tg));
   }

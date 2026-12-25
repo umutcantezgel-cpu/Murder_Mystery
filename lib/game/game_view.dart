@@ -330,13 +330,17 @@ class _GameViewState extends State<GameView> {
             ),
             if (Schonung.an) _Vorhang(bereit: _game.bereit, child: ColoredBox(color: widget.umgebung?.rand ?? _game.backgroundColor(), child: widget.vorhang ?? _kulisse(context))),
             if (!widget.steuerung && widget.onWahl != null)
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (d) {
-                  if (_game.wahlBei(d.localPosition) case final id?) widget.onWahl!(id);
-                },
+              _Zeiger(
+                game: _game,
+                onHover: (p) => _game.greifbar.value = p != null && _game.wahlBei(p) != null,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: (d) {
+                    if (_game.wahlBei(d.localPosition) case final id?) widget.onWahl!(id);
+                  },
+                ),
               ),
-            if (widget.steuerung) Listener(
+            if (widget.steuerung) _Zeiger(game: _game, onHover: _game.zeige, child: Listener(
               behavior: HitTestBehavior.opaque,
               onPointerDown: (e) => _onDown(e, size),
               onPointerMove: _onMove,
@@ -354,7 +358,7 @@ class _GameViewState extends State<GameView> {
                   size: size,
                 ),
               ),
-            ),
+            )),
             if (widget.steuerung)
               Positioned(
                 right: _buttonMargin + pad.right,
@@ -407,6 +411,29 @@ class _Vorhang extends StatelessWidget {
     child: child,
     builder: (_, da, vorhang) => IgnorePointer(
       child: AnimatedOpacity(opacity: da ? 0 : 1, duration: Duration(milliseconds: da ? 450 : 0), child: vorhang),
+    ),
+  );
+}
+
+/// Die Maus am PC: Über allem, was ein Klick anspricht oder anfasst, wird der Zeiger zur Hand.
+class _Zeiger extends StatelessWidget {
+  const _Zeiger({required this.game, required this.onHover, required this.child});
+
+  final MordakteGame game;
+
+  /// Wo die Maus steht; `null`, sobald sie die Welt verlässt.
+  final ValueChanged<Offset?> onHover;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: game.greifbar,
+    child: child,
+    builder: (_, da, kind) => MouseRegion(
+      cursor: da ? SystemMouseCursors.click : MouseCursor.defer,
+      onHover: (e) => onHover(e.localPosition),
+      onExit: (_) => onHover(null),
+      child: kind,
     ),
   );
 }

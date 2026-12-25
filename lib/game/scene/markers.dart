@@ -464,6 +464,23 @@ class MarkerPainter {
     c.restore();
   }
 
+  /// Ruhiger Ring um die Füße der Person, auf die die Maus zeigt.
+  void zeigeRing(Canvas c, double wx, double wy) {
+    final o = Iso.toScreen(wx, wy);
+    c.save();
+    c.translate(o.dx, o.dy);
+    Iso.applyGround(c);
+    c.drawCircle(
+      Offset.zero,
+      0.42,
+      Paint()
+        ..color = withAlpha(mix(pal.accent, _white, 0.5), 0.8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.05,
+    );
+    c.restore();
+  }
+
   /// Namensschild (Bildschirm-Pixel, [anchor] = Unterkante Mitte).
   void nameTag(Canvas c, Offset anchor, String name, Color dot, {double alpha = 1}) {
     final tp = text.get(name, 11 * schrift, withAlpha(pal.text, alpha));
