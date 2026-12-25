@@ -784,7 +784,7 @@ wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen geh
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand), `kinder` (Wachsmalkreide) oder `tafel` (Fotos aus einem Drucker, der nur Schwarz kann) |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand), `kinder` (Wachsmalkreide), `tafel` (Fotos aus einem Drucker, der nur Schwarz kann) oder `hof` (Zettel mit dem, was durchs Fernrohr zu sehen war) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
 
@@ -792,7 +792,8 @@ Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `l
 `buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
 (eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Für `daumen`:
 `tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Für `tafel`:
-`glas`, `kerzen`, `ritter`, `russ`, `umschlag`, `samt` (der Teller mit dem Gebäck wird leerer). Neue Motive malt man in `lib/handgriffe/bild/reihe_*.dart`.
+`glas`, `kerzen`, `ritter`, `russ`, `umschlag`, `samt` (der Teller mit dem Gebäck wird leerer). Für `hof`: `kombi`, `spuren`, `gold`, `stuehle`, `schranke`, `probe`
+(die Spuren im Schnee werden mehr). Neue Motive malt man in `lib/handgriffe/bild/reihe_*.dart`.
 
 ## `hoerfolge`: was war zuerst zu hören?
 
@@ -925,6 +926,26 @@ Motive, und was man darin tut:
 Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, `Antippen`, `Reiben`, `Halten`), eine Funktion in
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
+
+## `souffleur`: flüstern und schweigen
+
+Jemand steht auf der Bühne, spielt eine Stelle vor und bleibt dann hängen. Man sitzt darunter im Kasten, und die Karten mit den Sätzen
+liegen durcheinander. Man sieht hin, was gespielt wird, nimmt die Karte dazu und hält den Finger ans Ohr, bis der ganze Satz angekommen
+ist. Das Ohr geht dabei auf und ab, und was danebengeht, fällt auf die Bretter. Nach ein paar Wörtern merkt man oben, ob der Satz
+hierhergehört. An einer Stelle hängt niemand: Da ist eine Pause, und wer flüstert, bekommt einen Finger auf den Lippen zu sehen.
+Regeln: `souffleur_spiel.dart`, Bilder: `bild/souffleur.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer spielt. Die Sätze spricht diese Stimme |
+| `karten` | in der richtigen Reihenfolge, drei bis acht: `id`, `text`: der Satz, `geste`: was dazu gespielt wird, `tut`: was dabei dasteht, `falsch`: was dasteht, wenn man diese Karte an der falschen Stelle flüstert, `pause`: danach schweigen alle |
+| `falsch` | Sätze für alle Karten ohne eigenes `falsch`, der Reihe nach |
+| `anfang`, `psst`, `ende` | was zuerst dasteht, was, wenn man in die Pause flüstert, und was zum Schluss auf einer Karte steht |
+
+Gesten: `fenster` (zwei Flügel aufdrücken und horchen), `drohen` (Faust oben, Finger auf alle), `werben` (Arme weit auf, niemand
+kommt), `ablegen` (etwas Unsichtbares weglegen, dann leere Hände), `krone` (die Papierkrone abnehmen, sie bleibt danach unten), `platz`
+(zur Seite rücken und auf die Mauer klopfen), `horchen`, `schwoeren`. Eine neue braucht eine Zeile in `Buehnengeste` und einen Fall in
+`_geste`. Der erste Tipp lässt die richtige Karte leuchten, der zweite flüstert sie.
 
 ## `dunkelgang`: jemandes Weg nachgehen
 

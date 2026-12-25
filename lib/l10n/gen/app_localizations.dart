@@ -18161,6 +18161,48 @@ abstract class L {
   /// **'Hier kannst du nichts falsch machen. Geh einfach mit.'**
   String get handgriff_dunkelgang_tipp;
 
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Flüstere den Satz, der zu dem passt, was gespielt wird.'**
+  String get handgriff_souffleur_auftrag;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine Karte und zieh dein Flüstern bis zum Ohr auf der Bühne.'**
+  String get handgriff_souffleur_hilfe;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Satz kommt an einer anderen Stelle.'**
+  String get handgriff_souffleur_falsch;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Pst. Hier fehlt kein Satz.'**
+  String get handgriff_souffleur_psst;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte passt. Halte sie fest und zieh das Flüstern bis zum Ohr.'**
+  String get handgriff_souffleur_tipp_karte;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Hör zu, so klingt es.'**
+  String get handgriff_souffleur_tipp_selbst;
+
+  /// Handgriff Souffleur (vom Souffleurkasten aus jemandem auf der Bühne den passenden Satz zuflüstern)
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade fehlt nichts. Bleib einfach still.'**
+  String get handgriff_souffleur_tipp_pause;
+
   /// Handgriff Comic (eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild nachspielen)
   ///
   /// In de, this message translates to:

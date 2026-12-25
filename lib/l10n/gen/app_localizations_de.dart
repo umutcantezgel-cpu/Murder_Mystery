@@ -11142,6 +11142,32 @@ class LDe extends L {
       'Hier kannst du nichts falsch machen. Geh einfach mit.';
 
   @override
+  String get handgriff_souffleur_auftrag =>
+      'Flüstere den Satz, der zu dem passt, was gespielt wird.';
+
+  @override
+  String get handgriff_souffleur_hilfe =>
+      'Nimm eine Karte und zieh dein Flüstern bis zum Ohr auf der Bühne.';
+
+  @override
+  String get handgriff_souffleur_falsch =>
+      'Dieser Satz kommt an einer anderen Stelle.';
+
+  @override
+  String get handgriff_souffleur_psst => 'Pst. Hier fehlt kein Satz.';
+
+  @override
+  String get handgriff_souffleur_tipp_karte =>
+      'Diese Karte passt. Halte sie fest und zieh das Flüstern bis zum Ohr.';
+
+  @override
+  String get handgriff_souffleur_tipp_selbst => 'Hör zu, so klingt es.';
+
+  @override
+  String get handgriff_souffleur_tipp_pause =>
+      'Gerade fehlt nichts. Bleib einfach still.';
+
+  @override
   String get handgriff_comic_hilfe =>
       'Sieh dir die losen Bilder an. Welches kommt zuerst?';
 

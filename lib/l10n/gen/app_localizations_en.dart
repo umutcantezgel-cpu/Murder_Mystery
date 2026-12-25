@@ -11099,6 +11099,32 @@ class LEn extends L {
       'You can’t do anything wrong here. Just go along with it.';
 
   @override
+  String get handgriff_souffleur_auftrag =>
+      'Whisper the line that goes with what is being acted.';
+
+  @override
+  String get handgriff_souffleur_hilfe =>
+      'Take a card and draw your whisper all the way to the ear on the stage.';
+
+  @override
+  String get handgriff_souffleur_falsch => 'That line belongs somewhere else.';
+
+  @override
+  String get handgriff_souffleur_psst => 'Shh. There is no line missing here.';
+
+  @override
+  String get handgriff_souffleur_tipp_karte =>
+      'This card fits. Hold on to it and draw the whisper up to the ear.';
+
+  @override
+  String get handgriff_souffleur_tipp_selbst =>
+      'Listen, this is how it sounds.';
+
+  @override
+  String get handgriff_souffleur_tipp_pause =>
+      'Nothing is missing just now. Simply stay quiet.';
+
+  @override
   String get handgriff_comic_hilfe =>
       'Have a look at the loose pictures. Which one comes first?';
 

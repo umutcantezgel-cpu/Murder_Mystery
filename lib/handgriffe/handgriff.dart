@@ -200,6 +200,9 @@ enum HandgriffArt {
   /// Jemandes Weg im Dunkeln noch einmal gehen, mit den eigenen Füßen und Händen (`DunkelgangSpiel`).
   dunkelgang,
 
+  /// Jemandem auf der Bühne den richtigen Satz ins Ohr flüstern, und an einer Stelle schweigen.
+  souffleur,
+
   /// Eine Geschichte Bild für Bild auf eine Comicseite kleben und jedes Bild selbst nachspielen (`ComicSpiel`).
   comic,
 
