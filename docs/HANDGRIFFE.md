@@ -927,6 +927,26 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `protokoll`: ein Protokoll auf der Schreibmaschine
+
+Vor einem steht eine Schreibmaschine mit einem Blatt, und die Sätze liegen auf Zetteln durcheinander. Man nimmt den, der als Nächstes dran
+ist. Er steckt dann am Halter, und zwei Hände tippen ihn: links tippen, rechts tippen, immer im Wechsel, mit zwei Daumen so schnell man
+will. Zweimal dieselbe Seite zu schnell, oder beide zugleich, und die Typenhebel verhaken sich. Die streicht man wieder herunter. Kurz vor
+dem Rand klingelt es, dann schiebt man den Wagen zurück. Irgendwann wird das Farbband blass, bis man an der Spule dreht. Der allerletzte
+Punkt braucht Kraft: gedrückt halten, ausholen, loslassen. Regeln: `protokoll_spiel.dart`, Bilder: `bild/protokoll.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wem die Maschine gehört. Diese Person spricht, und es sind ihre Hände |
+| `kopf` | was schon oben auf dem Blatt steht |
+| `saetze` | in der richtigen Reihenfolge, drei bis acht: `id`, `text`: der Satz, am Ende mit Punkt, kein Wort länger als 30 Zeichen, `gut`: was gesagt wird, wenn er dasteht, `frueh`: wenn er noch nicht dran ist. Der letzte ist am besten der kürzeste |
+| `anfang`, `rand`, `klemmt`, `trocken`, `zart`, `ende` | was zuerst dasteht, was gesagt wird, wenn man über den Rand tippt, wenn Hebel sich verhaken, wenn das Band blass ist und wenn der letzte Punkt zu zart war, und was zuletzt auf einer Karte steht |
+
+Das Blatt hat 34 Zeichen je Zeile, umbrochen wird von selbst. Ein Anschlag schreibt drei Zeichen. Das Band reicht für etwa zweihundert, es
+wird also bei sieben Sätzen einmal müde. Am PC darf man auf der richtigen Tastatur tippen: Jeder Buchstabe ist ein Anschlag, die
+Eingabetaste schiebt den Wagen. Mit Pfeilen oder einer einzigen Taste geht es auch. Der erste Tipp lässt den richtigen Zettel leuchten, der
+zweite tippt ihn, und mitten im Satz tippt ein Tipp ihn zu Ende.
+
 ## `diktat`: jemandem etwas diktieren, der langsam schreibt
 
 Oben sitzt jemand am Tisch und schreibt, darunter oder daneben liegt sein Blatt groß da, mit seiner Hand und dem Bleistift. Unten liegen

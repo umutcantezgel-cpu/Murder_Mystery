@@ -16387,6 +16387,43 @@ class LEn extends L {
   String get bunt_tat_geist => 'the ghost';
 
   @override
+  String get handgriff_protokoll_auftrag =>
+      'Pick the next sentence and type it.';
+
+  @override
+  String get handgriff_protokoll_hilfe =>
+      'Pick the next sentence. Then type left and right in turn.';
+
+  @override
+  String get handgriff_protokoll_tippe => 'Tap left and right in turn.';
+
+  @override
+  String get handgriff_protokoll_wagen => 'Push the carriage to the right.';
+
+  @override
+  String get handgriff_protokoll_klemmt => 'Stroke the type bars downwards.';
+
+  @override
+  String get handgriff_protokoll_band => 'Turn the spool.';
+
+  @override
+  String get handgriff_protokoll_punkt => 'Hold down, wind up and let go.';
+
+  @override
+  String get handgriff_protokoll_frueh => 'It is not that sentence’s turn yet.';
+
+  @override
+  String get handgriff_protokoll_zart =>
+      'That was too gentle. Wind up further.';
+
+  @override
+  String get handgriff_protokoll_tipp_satz => 'This slip is next.';
+
+  @override
+  String get handgriff_protokoll_tipp_selbst =>
+      'Watch, the sentence will finish itself.';
+
+  @override
   String get unruh_titel => 'The House of Unruh';
 
   @override

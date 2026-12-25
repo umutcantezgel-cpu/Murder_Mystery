@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Ein Protokoll auf der Schreibmaschine tippen, mit beiden Händen im Wechsel.
+  protokoll,
+
   /// Eine Stelle aus der Nähe absuchen: Lupe, Lampe, UV-Licht, Pinsel.
   nahaufnahme,
 
