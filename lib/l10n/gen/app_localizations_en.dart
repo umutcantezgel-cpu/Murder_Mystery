@@ -9516,6 +9516,9 @@ class LEn extends L {
   String get befragen_haelt => 'Do not let go …';
 
   @override
+  String get befragen_wartet => 'Not a word now. Just wait …';
+
+  @override
   String get befragen_weiter => 'Continue';
 
   @override
@@ -17722,4 +17725,35 @@ class LEn extends L {
   @override
   String get kasse_bunt_reihum =>
       'Philomena Samt announces, and the device goes round.';
+
+  @override
+  String get kasse_dose => 'The Biscuit Tin';
+
+  @override
+  String kasse_dose_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n stubs, not one thrown away. Tap any of them to go straight back in.',
+      one: 'One stub so far. Tap it to go straight back in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kasse_zusammen =>
+      'You investigate together, and the game plays the guests.';
+
+  @override
+  String abend_personen_dazu(int n) {
+    return 'Plus one person to investigate. That makes $n of you.';
+  }
+
+  @override
+  String get kasse_nochmal => 'Play again';
+
+  @override
+  String get kasse_spruch_wieder =>
+      'There you are again! Your stub is in the biscuit tin, with all the others.';
 }

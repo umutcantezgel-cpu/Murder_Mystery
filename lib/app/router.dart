@@ -199,7 +199,9 @@ abstract final class Routes {
 
   /// Assistent für einen neuen Abend; `?akte=<id>` wählt die Akte vor.
   static const abendNeu = '/abend/neu';
-  static String abendNeuMit(String id) => '/abend/neu?akte=$id';
+
+  /// Mit [weise] („solo“, „reihum“, „eigene“) ist auch die Spielweise schon gewählt.
+  static String abendNeuMit(String id, {String? weise}) => '/abend/neu?akte=$id${weise == null ? '' : '&weise=$weise'}';
 
   /// Der laufende Abend (Schlosskeller-Runden).
   static const abend = '/abend';
@@ -264,6 +266,9 @@ CustomTransitionPage<void> _fade(BuildContext context, GoRouterState state, Widg
 /// würde sonst die App schließen. Sie führt stattdessen nach [ziel]; liegt unter
 /// der Seite eine andere (Deck-Bau per `push`), schließt sie nur die Seite.
 /// Wohin es von einer Seite zurückgeht, die von mehreren Orten aus zu erreichen ist (`?aus=zeitung`).
+/// Wie viele heute mitspielen, wenn es an der Abendkasse schon jemand gesagt hat (`?leute=5`).
+int? _leute(GoRouterState s) => int.tryParse(s.uri.queryParameters['leute'] ?? '');
+
 String _woher(GoRouterState s) => switch (s.uri.queryParameters['aus']) { 'geschichte' => Routes.geschichte, 'zeitung' => Routes.zeitung, _ => Routes.detektei };
 
 Widget _zurueckNach(String ziel, Widget seite) => Builder(
@@ -350,14 +355,14 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.kabinett,
       pageBuilder: (c, s) {
         final q = s.uri.queryParameters;
-        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: _woher(s)));
+        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', leute: _leute(s), zurueck: _woher(s)));
       },
     ),
-    GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s)))),
+    GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s), leute: _leute(s)))),
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
-    GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, const BunterabendReihumSeite())),
+    GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(
       path: Routes.unruhBuch,
@@ -486,7 +491,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(
       path: Routes.abendNeu,
-      pageBuilder: (c, s) => _fade(c, s, AbendNeuSeite(akteId: s.uri.queryParameters['akte'])),
+      pageBuilder: (c, s) => _fade(c, s, AbendNeuSeite(akteId: s.uri.queryParameters['akte'], weise: Spielweise.values.asNameMap()[s.uri.queryParameters['weise']], leute: _leute(s))),
     ),
     GoRoute(
       path: Routes.abend,

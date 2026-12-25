@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -25,11 +27,17 @@ class Stuhlreihe extends StatefulWidget {
   final int mindestens, hoechstens;
   final VoidCallback onNeu;
 
-  /// Die Leute vom letzten Mal, sonst die ersten vier Gäste.
-  static List<Stuhl> zuletzt(Alibivorrat v, List<(String, String)> gemerkt, {required int mindestens, required int hoechstens}) {
+  /// Die Leute vom letzten Mal, sonst die ersten vier Gäste. Hat jemand an der Abendkasse schon gesagt, wie viele es
+  /// [heute] sind, stehen genau so viele Stühle da.
+  static List<Stuhl> zuletzt(Alibivorrat v, List<(String, String)> gemerkt, {required int mindestens, required int hoechstens, int? heute}) {
     final reihe = [for (final (gast, name) in gemerkt.take(hoechstens)) if (v.leute.containsKey(gast)) Stuhl(gast, name)];
-    for (final MapEntry(key: g, value: p) in v.leute.entries.take(4)) {
-      if (reihe.length < mindestens || gemerkt.isEmpty) reihe.add(Stuhl(g, p.name));
+    final zahl = heute?.clamp(mindestens, hoechstens) ?? (gemerkt.isEmpty ? math.min(4, hoechstens) : reihe.length.clamp(mindestens, hoechstens));
+    for (final MapEntry(key: g, value: p) in v.leute.entries) {
+      if (reihe.length >= zahl) break;
+      if (!reihe.any((s) => s.gast == g)) reihe.add(Stuhl(g, p.name));
+    }
+    while (reihe.length > zahl) {
+      reihe.removeLast().name.dispose();
     }
     return reihe;
   }

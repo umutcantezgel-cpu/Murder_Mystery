@@ -478,6 +478,10 @@ class MetaStore extends ChangeNotifier {
   String? get kasse => _get('kasse');
   void merkeKasse(String wunsch) => _put('kasse', wunsch);
 
+  /// Die Abschnitte in Kassandras Keksdose (`Abriss.alsText`), der neueste zuerst.
+  List<String> get abrisse => [for (final a in (_get('kasse_abrisse') ?? '').split('\n')) if (a.isNotEmpty) a];
+  void merkeAbriss(String abriss, {required int hoechstens}) => _put('kasse_abrisse', [abriss, ...abrisse].take(hoechstens).join('\n'));
+
   /// Wann das Fenster für eine Bewertung im Store zuletzt an der Reihe war (`lib/geraet/bewertung.dart`).
   DateTime? get bewertungGefragt => switch (int.tryParse(_get('bewertung') ?? '')) { null => null, final z => DateTime.fromMillisecondsSinceEpoch(z) };
   void merkeBewertung(DateTime wann) => _put('bewertung', '${wann.millisecondsSinceEpoch}');

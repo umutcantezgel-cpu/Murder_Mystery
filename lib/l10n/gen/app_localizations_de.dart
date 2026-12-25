@@ -9552,6 +9552,9 @@ class LDe extends L {
   String get befragen_haelt => 'Nicht loslassen …';
 
   @override
+  String get befragen_wartet => 'Kein Wort jetzt. Warte einfach ab …';
+
+  @override
   String get befragen_weiter => 'Weiter';
 
   @override
@@ -17775,4 +17778,35 @@ class LDe extends L {
   @override
   String get kasse_bunt_reihum =>
       'Philomena Samt sagt an, und das Gerät wandert reihum.';
+
+  @override
+  String get kasse_dose => 'Die Keksdose';
+
+  @override
+  String kasse_dose_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n Abschnitte, keiner weggeworfen. Tippt einen an, und es geht noch einmal hinein.',
+      one: 'Ein Abschnitt liegt schon drin. Tippt ihn an, und es geht noch einmal hinein.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kasse_zusammen =>
+      'Ihr ermittelt zusammen, und das Spiel spielt die Gäste.';
+
+  @override
+  String abend_personen_dazu(int n) {
+    return 'Dazu ermittelt eine Person. Zusammen seid ihr $n.';
+  }
+
+  @override
+  String get kasse_nochmal => 'Noch einmal spielen';
+
+  @override
+  String get kasse_spruch_wieder =>
+      'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 }

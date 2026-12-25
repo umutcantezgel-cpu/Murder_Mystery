@@ -15763,6 +15763,12 @@ abstract class L {
   /// **'Nicht loslassen …'**
   String get befragen_haelt;
 
+  /// Das Schweigen läuft nach einem kurzen Tipp von allein weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Wort jetzt. Warte einfach ab …'**
+  String get befragen_wartet;
+
   /// Nächster Schritt im Gespräch.
   ///
   /// In de, this message translates to:
@@ -28582,6 +28588,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Philomena Samt sagt an, und das Gerät wandert reihum.'**
   String get kasse_bunt_reihum;
+
+  /// No description provided for @kasse_dose.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Keksdose'**
+  String get kasse_dose;
+
+  /// No description provided for @kasse_dose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Abschnitt liegt schon drin. Tippt ihn an, und es geht noch einmal hinein.} other{{n} Abschnitte, keiner weggeworfen. Tippt einen an, und es geht noch einmal hinein.}}'**
+  String kasse_dose_text(int n);
+
+  /// No description provided for @kasse_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr ermittelt zusammen, und das Spiel spielt die Gäste.'**
+  String get kasse_zusammen;
+
+  /// No description provided for @abend_personen_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu ermittelt eine Person. Zusammen seid ihr {n}.'**
+  String abend_personen_dazu(int n);
+
+  /// No description provided for @kasse_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal spielen'**
+  String get kasse_nochmal;
+
+  /// No description provided for @kasse_spruch_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.'**
+  String get kasse_spruch_wieder;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

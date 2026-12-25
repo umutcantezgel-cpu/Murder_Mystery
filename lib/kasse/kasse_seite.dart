@@ -18,6 +18,7 @@ import '../stil/stil.dart';
 import '../ui/als_bild.dart';
 import '../ui/widgets/portrait.dart';
 import 'angebot.dart';
+import 'dose.dart';
 import 'karte.dart';
 import 'zeichnung.dart';
 
@@ -52,6 +53,9 @@ class KasseSeiteState extends State<KasseSeite> {
     _spruch = spruch;
     _stimme.sprecht([(wer: 'kassandra', text: spruch(L.of(context)))], warte: const Duration(milliseconds: 250));
   }
+
+  /// Wer schon einmal hier war, wird wiedererkannt.
+  late final _bekannt = context.read<MetaStore>().abrisse.isNotEmpty;
 
   @override
   void dispose() {
@@ -156,30 +160,33 @@ class KasseSeiteState extends State<KasseSeite> {
     final filme = {for (final (_, reihe) in p.gruppen(context, l, meta)) for (final f in reihe) f.id: f};
     final karten = [for (final a in _lege(p, meta)) if (filme.containsKey(a.film)) a];
     final breit = g.width >= 1000 && g.height >= 560;
-    final spruch = _spruch?.call(l) ?? l.kasse_spruch_hallo;
+    final spruch = _spruch?.call(l) ?? (_bekannt ? l.kasse_spruch_wieder : l.kasse_spruch_hallo);
     final zu = Positioned(top: MediaQuery.paddingOf(context).top + 8, right: 12, child: ZuKnopf(onZu: () => context.go(widget.zurueck)));
 
-    Kartendruck druck(Angebot a) {
+    Kartendruck druck(Angebot a, {int? leute}) {
       final f = filme[a.film]!, name = a.turnier ? l.kab_turnier : a.spiel?.titel(l) ?? f.titel;
       return (
         film: a.film,
         titel: name,
         zeile: switch (a) {
           _ when a.turnier => l.kasse_turnier,
+          _ when a.zusammen => l.kasse_zusammen,
           Angebot(film: 'bunterabend', womit: Womit.einGeraet) => l.kasse_bunt_reihum,
           Angebot(:final spiel?) when name != f.titel => spiel.unter(l),
           _ => f.zeile,
         },
-        leute: leuteWort(l, wunsch.leute),
+        leute: leuteWort(l, leute ?? wunsch.leute),
         dauer: switch (a.dauer(wunsch)) { Zeit.kurz => l.kasse_dauer_kurz, Zeit.stunde => l.kasse_dauer_stunde, Zeit.abend => l.kasse_dauer_abend },
         womit: switch (a.womit) { Womit.allein => null, Womit.einGeraet => l.kasse_womit_eins, Womit.jeder => l.kasse_womit_jeder },
       );
     }
 
-    void hinein(Angebot a) {
+    void hinein(Angebot a, int leute) {
       final f = filme[a.film]!;
-      meta.merkeGespielt(a.film);
-      a.weg == null ? f.spielen() : context.go(a.weg!);
+      meta
+        ..merkeGespielt(a.film)
+        ..merkeAbriss(Abriss(karte: a.id, leute: leute, tag: DateTime.now()).alsText, hoechstens: Abriss.hoechstens);
+      a.weg == null ? f.spielen() : context.go(a.zu(leute)!);
     }
 
     Widget karte(int i, double hoehe) {
@@ -194,13 +201,27 @@ class KasseSeiteState extends State<KasseSeite> {
           gesperrt: _reisst != null && _reisst != a.id,
           onEinlass: () {
             _reisst = a.id;
-            hinein(a);
+            hinein(a, wunsch.leute);
           },
         ),
       );
     }
 
-    final andere = MKnopf(key: const ValueKey('kasse-andere'), text: l.kasse_andere, art: MKnopfArt.leise, icon: Icons.refresh_rounded, onPressed: () => _andere(karten));
+    final handel = {for (final a in Kassenbuch.alle({for (final a in p.akten) a.id: a.maxRollen ?? 8})) if (filme.containsKey(a.film)) a.id: a};
+    final dose = <Dosenkarte>[
+      for (final text in meta.abrisse)
+        if (Abriss.ausText(text) case final abriss?)
+          if (handel[abriss.karte] case final a?) (abriss: abriss, druck: druck(a, leute: abriss.leute), nochmal: () => hinein(a, abriss.leute)),
+    ];
+    final andere = Wrap(
+      spacing: 10,
+      runSpacing: 6,
+      alignment: WrapAlignment.center,
+      children: [
+        if (dose.isNotEmpty) MKnopf(key: const ValueKey('kasse-dose'), text: l.kasse_dose, art: MKnopfArt.leise, icon: Icons.cookie_rounded, onPressed: () => unawaited(zeigeKeksdose(context, dose))),
+        MKnopf(key: const ValueKey('kasse-andere'), text: l.kasse_andere, art: MKnopfArt.leise, icon: Icons.refresh_rounded, onPressed: () => _andere(karten)),
+      ],
+    );
     final fragen = _Fragen(wunsch: wunsch, breit: breit, onLeute: _leute, onZeit: _zeit, onLust: _lust, onJeder: _jeder);
     final titel = Text(l.kasse_titel, style: MRohSchrift.titel.copyWith(fontSize: breit ? 64 : 42, height: 0.95, color: MFarben.von(context).papier));
 

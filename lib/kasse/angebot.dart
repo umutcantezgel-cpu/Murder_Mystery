@@ -54,7 +54,7 @@ class Wunsch {
 /// Ein Spiel, für das die Kasse eine Karte hat, für eine bestimmte Zahl von Leuten.
 @immutable
 class Angebot {
-  const Angebot(this.film, {required this.von, required this.bis, required this.zeiten, required this.lust, required this.womit, this.spiel, this.turnier = false, this.weg, this.wert = 0});
+  const Angebot(this.film, {required this.von, required this.bis, required this.zeiten, required this.lust, required this.womit, this.spiel, this.turnier = false, this.weg, this.zaehlt = false, this.zusammen = false, this.wert = 0});
 
   /// Kennung des Films auf der Startseite: Von dort kommen Plakat, Titel und der eine Satz.
   final String film;
@@ -74,11 +74,23 @@ class Angebot {
   /// Wohin die Karte führt. Ohne Angabe dorthin, wo auch „Spielen“ auf der Startseite hinführt.
   final String? weg;
 
+  /// Dort muss niemand mehr sagen, wie viele es sind: Die Seite nimmt `?leute=` entgegen.
+  final bool zaehlt;
+
+  /// Ein Krimiabend für zu wenige Leute: Alle ermitteln vor einem Bildschirm zusammen, und das Spiel spielt die Gäste.
+  final bool zusammen;
+
+  /// [weg] für so viele Leute.
+  String? zu(int leute) => switch (weg) {
+    final w? when zaehlt => '$w${w.contains('?') ? '&' : '?'}leute=$leute',
+    final w => w,
+  };
+
   /// Was für diese Runde besonders gut passt, kommt eher dran.
   final int wert;
 
   /// Unterscheidet die Karten eines Abends.
-  String get id => '$film:${spiel?.id ?? (turnier ? 'turnier' : '')}:${womit.name}';
+  String get id => '$film:${spiel?.id ?? (turnier ? 'turnier' : zusammen ? 'zusammen' : '')}:${womit.name}';
 
   bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == w.jeder);
 
@@ -116,10 +128,10 @@ abstract final class Kassenbuch {
     Angebot('ohrenzeuge', von: 2, bis: 4, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.knobeln}, womit: Womit.einGeraet),
     Angebot('zeitung', von: 2, bis: 2, zeiten: [Zeit.kurz], lust: {Lust.knobeln}, womit: Womit.einGeraet),
     Angebot('nacht', von: 2, bis: 3, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.einGeraet),
-    Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.alibi, wert: 2),
+    Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.alibi, zaehlt: true, wert: 2),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.augenzeuge),
-    Angebot('kabinett', turnier: true, von: 2, bis: 8, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, weg: '${Routes.kabinett}?turnier=1'),
-    Angebot('bunterabend', von: 3, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.bunterabendReihum, wert: 3),
+    Angebot('kabinett', turnier: true, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, weg: '${Routes.kabinett}?turnier=1', zaehlt: true),
+    Angebot('bunterabend', von: 3, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.bunterabendReihum, zaehlt: true, wert: 3),
   ];
 
   static const _jeder = [
@@ -134,20 +146,20 @@ abstract final class Kassenbuch {
     Angebot('bunterabend', von: 2, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.bunterabendTreffen, wert: 4),
   ];
 
-  /// Der große Krimiabend mit verteilten Rollen, je Akte und Spielweise eine Karte. Wer zu wenige ist, bekommt
-  /// Mitspieler vom Spiel dazu; bis zu [hoechstens] Rollen hat die Akte.
-  static List<Angebot> akte(String id, int hoechstens) => [
-    for (final womit in Womit.values)
-      Angebot(
-        id,
-        von: womit == Womit.allein ? 1 : 2,
-        bis: womit == Womit.allein ? 1 : (hoechstens > 8 ? Wunsch.viele : 8),
-        zeiten: const [Zeit.abend],
-        lust: const {Lust.erzaehlen, Lust.lachen},
-        womit: womit,
-        weg: Routes.abendNeuMit(id),
-      ),
-  ];
+  /// Der große Krimiabend mit verteilten Rollen, je Akte und Spielweise eine Karte. Bis zu [hoechstens] Rollen hat die
+  /// Akte. Geht das Gerät reihum, braucht es eine ermittelnde Person und mindestens vier Rollen. Sind es weniger, ermitteln
+  /// alle zusammen, und das Spiel spielt die Gäste; hat jeder ein eigenes Gerät, füllt es nur die freien Plätze.
+  static List<Angebot> akte(String id, int hoechstens) {
+    final bis = hoechstens > 8 ? Wunsch.viele : 8;
+    Angebot abend(int von, int bis, Womit womit, String weise, {bool zaehlt = false, bool zusammen = false}) =>
+        Angebot(id, von: von, bis: bis, zeiten: const [Zeit.abend], lust: const {Lust.erzaehlen, Lust.lachen}, womit: womit, weg: Routes.abendNeuMit(id, weise: weise), zaehlt: zaehlt, zusammen: zusammen);
+    return [
+      abend(1, 1, Womit.allein, 'solo'),
+      abend(2, 4, Womit.einGeraet, 'solo', zusammen: true),
+      abend(5, bis, Womit.einGeraet, 'reihum', zaehlt: true),
+      abend(2, bis, Womit.jeder, 'eigene'),
+    ];
+  }
 
   static List<Angebot> alle(Map<String, int> akten) => [..._allein, ..._einGeraet, ..._jeder, for (final e in akten.entries) ...akte(e.key, e.value)];
 

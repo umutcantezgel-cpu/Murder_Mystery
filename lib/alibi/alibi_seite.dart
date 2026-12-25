@@ -27,8 +27,11 @@ import 'zeichenblatt.dart';
 
 /// „Das falsche Alibi“ (Route `/alibi`): drei bis acht Leute, ein Gerät. Die Regeln stehen in [Alibispiel].
 class AlibiSeite extends StatefulWidget {
-  const AlibiSeite({super.key, required this.zurueck, this.saat, this.vorrat});
+  const AlibiSeite({super.key, required this.zurueck, this.leute, this.saat, this.vorrat});
   final String zurueck;
+
+  /// So viele sind es heute (`?leute=5`, von der Abendkasse).
+  final int? leute;
 
   /// Nur für Tests und Bilder: immer dasselbe Spiel.
   final int? saat;
@@ -74,7 +77,7 @@ class AlibiSeiteState extends State<AlibiSeite> with Inhaltholer<AlibiSeite>, Wa
   void _setzeAn(Alibivorrat v) {
     _vorrat = v;
     final stand = context.read<MetaStore>().alibi;
-    _stuehle = Stuhlreihe.zuletzt(v, stand.leute, mindestens: Alibispiel.mindestens, hoechstens: Alibispiel.hoechstens);
+    _stuehle = Stuhlreihe.zuletzt(v, stand.leute, mindestens: Alibispiel.mindestens, hoechstens: Alibispiel.hoechstens, heute: widget.leute);
     if (rundenWahl.contains(stand.runden)) _runden = stand.runden;
     if (stand.arten.isNotEmpty) _arten = stand.arten;
   }
