@@ -40,7 +40,7 @@ class _MauseseiteState extends State<Mauseseite> {
       an: gross,
       onTap: () => setState(() => _gross = gross ? null : i),
       innen: EdgeInsets.all(gross ? 12 : 8),
-      child: AspectRatio(aspectRatio: 1, child: AlsBild(child: CustomPaint(painter: _Plan(gaenge[i])))),
+      child: AspectRatio(aspectRatio: 1, child: AlsBild(child: CustomPaint(painter: Mauseplan(gaenge[i])))),
     );
     return Column(
       children: [
@@ -54,8 +54,9 @@ class _MauseseiteState extends State<Mauseseite> {
   }
 }
 
-class _Plan extends CustomPainter {
-  const _Plan(this.gang);
+/// Der Irrgarten von oben, mit allen Wänden und den beiden Reißnägeln.
+class Mauseplan extends CustomPainter {
+  const Mauseplan(this.gang);
   final Labyrinth gang;
 
   @override
@@ -75,7 +76,7 @@ class _Plan extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Plan alt) => alt.gang != gang;
+  bool shouldRepaint(Mauseplan alt) => alt.gang != gang;
 }
 
 /// Die Verwandtschaft in der Reihenfolge, in der sie gegrüßt werden will.
@@ -401,6 +402,9 @@ class _LiederseiteState extends State<Liederseite> {
   }
 }
 
+/// Wie falsch die Uhr an einem Tag geht.
+String uhrversatz(L l, int h) => switch (h) { 0 => l.unruh_uhr_stimmt, > 0 => l.unruh_uhr_dazu(h), _ => l.unruh_uhr_weg(-h) };
+
 /// Die Tafel mit Mond und Figur, darunter die Wochentage, an denen die Uhr falsch geht.
 class Wetterseite extends Buchbild {
   const Wetterseite({super.key, required super.buch, required super.vorrat, required super.papagei, super.fach, super.letzte, super.onTu});
@@ -488,7 +492,7 @@ class _WetterseiteState extends State<Wetterseite> {
             for (var t = 0; t < 7; t++)
               Merkfeld(
                 key: ValueKey('tag-$t'),
-                name: '${v.wort('wochentag', t)}: ${_versatz(l, buch.versatz[t])}',
+                name: '${v.wort('wochentag', t)}: ${uhrversatz(l, buch.versatz[t])}',
                 an: _tag == t,
                 onTap: () => setState(() => _tag = _tag == t ? null : t),
                 innen: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -496,7 +500,7 @@ class _WetterseiteState extends State<Wetterseite> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(v.wort('wochentag', t), style: MDruckSchrift.ueberschrift.copyWith(fontSize: 18, height: 1.15)),
-                    Text(_versatz(l, buch.versatz[t]), style: MDruckSchrift.text.copyWith(fontSize: 17, height: 1.25, color: buch.versatz[t] == 0 ? MDruck.tinteLeise : MDruck.rot)),
+                    Text(uhrversatz(l, buch.versatz[t]), style: MDruckSchrift.text.copyWith(fontSize: 17, height: 1.25, color: buch.versatz[t] == 0 ? MDruck.tinteLeise : MDruck.rot)),
                   ],
                 ),
               ),
@@ -506,5 +510,4 @@ class _WetterseiteState extends State<Wetterseite> {
     );
   }
 
-  String _versatz(L l, int h) => switch (h) { 0 => l.unruh_uhr_stimmt, > 0 => l.unruh_uhr_dazu(h), _ => l.unruh_uhr_weg(-h) };
 }

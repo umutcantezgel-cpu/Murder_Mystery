@@ -309,7 +309,16 @@ void maleWetterfigur(Canvas c, Rect r, int figur) {
   final s = r.height, o = Offset(r.center.dx, r.bottom);
   Offset p(double x, double y) => o + Offset(x * s, -y * s);
   final haut = Paint()..color = const Color(0xFFF0CDA6);
-  if (figur == 0) {
+  if (figur == 2) {
+    // Niemand draußen: beide Türen des Häuschens stehen leer.
+    c
+      ..drawRect(Rect.fromLTRB(p(-0.34, 0).dx, p(0, 0.5).dy, p(0.34, 0).dx, p(0, 0).dy), Paint()..color = const Color(0xFFB9854E))
+      ..drawPath(Path()..moveTo(p(-0.44, 0.46).dx, p(-0.44, 0.46).dy)..lineTo(p(0, 0.86).dx, p(0, 0.86).dy)..lineTo(p(0.44, 0.46).dx, p(0.44, 0.46).dy)..close(), Paint()..color = const Color(0xFF8A3B2C));
+    for (final x in const [-0.17, 0.17]) {
+      final t = Rect.fromLTRB(p(x - 0.11, 0).dx, p(0, 0.38).dy, p(x + 0.11, 0).dx, p(0, 0).dy);
+      c.drawRRect(RRect.fromRectAndCorners(t, topLeft: Radius.circular(t.width / 2), topRight: Radius.circular(t.width / 2)), Paint()..color = const Color(0xFF2A1A0E));
+    }
+  } else if (figur == 0) {
     c
       ..drawPath(Path()..moveTo(p(-0.2, 0).dx, p(-0.2, 0).dy)..lineTo(p(-0.06, 0.52).dx, p(-0.06, 0.52).dy)..lineTo(p(0.06, 0.52).dx, p(0.06, 0.52).dy)..lineTo(p(0.2, 0).dx, p(0.2, 0).dy)..close(), Paint()..color = const Color(0xFFD9584A))
       ..drawCircle(p(0, 0.63), s * 0.11, haut)

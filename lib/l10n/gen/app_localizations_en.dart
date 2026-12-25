@@ -15540,11 +15540,11 @@ class LEn extends L {
       'Two to four people, connected by a code. Side by side or over the phone.';
 
   @override
-  String get unruh_weg_zweites => 'Handbook on a second device';
+  String get unruh_weg_zweites => 'Handbook on a second device or on paper';
 
   @override
   String get unruh_weg_zweites_text =>
-      'No connection and no internet needed, on a train for example.';
+      'No connection and no internet needed, on a train or at the kitchen table.';
 
   @override
   String get unruh_weg_allein => 'Alone';
@@ -15743,4 +15743,50 @@ class LEn extends L {
 
   @override
   String get unruh_taste_zimmer => 'other room';
+
+  @override
+  String get unruh_druck_knopf => 'Print the handbook';
+
+  @override
+  String unruh_druck_name(int n) {
+    return 'Handbook, edition $n';
+  }
+
+  @override
+  String get unruh_druck_oder =>
+      'No second device at hand? The handbook also comes on paper.';
+
+  @override
+  String get unruh_druck_von =>
+      'kept by Wilhelmine Unruh, and conscientiously so';
+
+  @override
+  String unruh_druck_haus(int von, int bis) {
+    return 'Fits cabinets $von to $bis';
+  }
+
+  @override
+  String get unruh_druck_1 =>
+      'The number on the cover must match the one on the cabinet. Otherwise not a single word in here is true.';
+
+  @override
+  String get unruh_druck_2 =>
+      'Whoever holds this booklet does not see the cabinet. Sit back to back, or use two rooms.';
+
+  @override
+  String get unruh_druck_3 =>
+      'With more people, everyone takes a few pages. The book fell apart in the quarrel anyway.';
+
+  @override
+  String get unruh_druck_platz =>
+      'Find the word he says. Have them read out the sign that hangs in the red spot.';
+
+  @override
+  String get unruh_druck_reihe =>
+      'On the left is the sign that was read out. Press the first word in the row that hangs in the cage.';
+
+  @override
+  String unruh_druck_seite(int n) {
+    return 'Page $n';
+  }
 }

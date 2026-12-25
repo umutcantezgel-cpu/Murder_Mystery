@@ -18,6 +18,7 @@ import '../meta/meta_store.dart' show MetaStore;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'briefe.dart';
+import 'druck.dart';
 import 'ergebnis.dart';
 import 'haus.dart';
 import 'hausplan.dart';
@@ -254,6 +255,8 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
                     ],
                   ),
                 ),
+                const SizedBox(height: 22),
+                Druckknopf(auflage: schrank.buch.auflage, vorrat: v, papagei: t.sprache),
               ],
             ),
     );

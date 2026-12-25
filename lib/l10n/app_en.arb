@@ -4678,8 +4678,8 @@
   "unruh_wahl_text": "Who has the handbook?",
   "unruh_weg_runde": "Together, each on their own device",
   "unruh_weg_runde_text": "Two to four people, connected by a code. Side by side or over the phone.",
-  "unruh_weg_zweites": "Handbook on a second device",
-  "unruh_weg_zweites_text": "No connection and no internet needed, on a train for example.",
+  "unruh_weg_zweites": "Handbook on a second device or on paper",
+  "unruh_weg_zweites_text": "No connection and no internet needed, on a train or at the kitchen table.",
   "unruh_weg_allein": "Alone",
   "unruh_weg_allein_text": "You run back and forth between cabinet and handbook and have to remember everything.",
   "unruh_zeile": "{faecher, plural, =1{One compartment} other{{faecher} compartments}}, {zeit} on the clock, {fehler} mistakes and it jams.",
@@ -4733,5 +4733,16 @@
   "unruh_taste_ab": "PgDn",
   "unruh_taste_seite": "turn pages",
   "unruh_taste_fach": "other compartment",
-  "unruh_taste_zimmer": "other room"
+  "unruh_taste_zimmer": "other room",
+  "unruh_druck_knopf": "Print the handbook",
+  "unruh_druck_name": "Handbook, edition {n}",
+  "unruh_druck_oder": "No second device at hand? The handbook also comes on paper.",
+  "unruh_druck_von": "kept by Wilhelmine Unruh, and conscientiously so",
+  "unruh_druck_haus": "Fits cabinets {von} to {bis}",
+  "unruh_druck_1": "The number on the cover must match the one on the cabinet. Otherwise not a single word in here is true.",
+  "unruh_druck_2": "Whoever holds this booklet does not see the cabinet. Sit back to back, or use two rooms.",
+  "unruh_druck_3": "With more people, everyone takes a few pages. The book fell apart in the quarrel anyway.",
+  "unruh_druck_platz": "Find the word he says. Have them read out the sign that hangs in the red spot.",
+  "unruh_druck_reihe": "On the left is the sign that was read out. Press the first word in the row that hangs in the cage.",
+  "unruh_druck_seite": "Page {n}"
 }

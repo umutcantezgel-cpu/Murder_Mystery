@@ -24962,13 +24962,13 @@ abstract class L {
   /// No description provided for @unruh_weg_zweites.
   ///
   /// In de, this message translates to:
-  /// **'Handbuch auf einem zweiten Gerät'**
+  /// **'Handbuch auf einem zweiten Gerät oder auf Papier'**
   String get unruh_weg_zweites;
 
   /// No description provided for @unruh_weg_zweites_text.
   ///
   /// In de, this message translates to:
-  /// **'Ohne Verbindung und ohne Internet, zum Beispiel im Zug.'**
+  /// **'Ohne Verbindung und ohne Internet, zum Beispiel im Zug oder am Küchentisch.'**
   String get unruh_weg_zweites_text;
 
   /// No description provided for @unruh_weg_allein.
@@ -25294,6 +25294,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'anderes Zimmer'**
   String get unruh_taste_zimmer;
+
+  /// No description provided for @unruh_druck_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch ausdrucken'**
+  String get unruh_druck_knopf;
+
+  /// No description provided for @unruh_druck_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Handbuch, Auflage {n}'**
+  String unruh_druck_name(int n);
+
+  /// No description provided for @unruh_druck_oder.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein zweites Gerät zur Hand? Das Handbuch gibt es auch auf Papier.'**
+  String get unruh_druck_oder;
+
+  /// No description provided for @unruh_druck_von.
+  ///
+  /// In de, this message translates to:
+  /// **'geführt von Wilhelmine Unruh, und zwar gewissenhaft'**
+  String get unruh_druck_von;
+
+  /// No description provided for @unruh_druck_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt zu den Schränken {von} bis {bis}'**
+  String unruh_druck_haus(int von, int bis);
+
+  /// No description provided for @unruh_druck_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Nummer vorn muss dieselbe sein wie die am Schrank. Sonst stimmt hier kein einziges Wort.'**
+  String get unruh_druck_1;
+
+  /// No description provided for @unruh_druck_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer dieses Heft hat, sieht den Schrank nicht. Setzt euch Rücken an Rücken oder geht in zwei Zimmer.'**
+  String get unruh_druck_2;
+
+  /// No description provided for @unruh_druck_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu mehreren nimmt sich jeder ein paar Seiten. Beim Streit ist das Buch ohnehin auseinandergefallen.'**
+  String get unruh_druck_3;
+
+  /// No description provided for @unruh_druck_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Sucht das Wort, das er sagt. Lasst euch das Schild vorlesen, das an der roten Stelle hängt.'**
+  String get unruh_druck_platz;
+
+  /// No description provided for @unruh_druck_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Links steht das vorgelesene Schild. Das erste Wort der Reihe, das im Käfig hängt, wird gedrückt.'**
+  String get unruh_druck_reihe;
+
+  /// No description provided for @unruh_druck_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n}'**
+  String unruh_druck_seite(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -15586,11 +15586,12 @@ class LDe extends L {
       'Zwei bis vier Leute, verbunden über einen Code. Nebeneinander oder am Telefon.';
 
   @override
-  String get unruh_weg_zweites => 'Handbuch auf einem zweiten Gerät';
+  String get unruh_weg_zweites =>
+      'Handbuch auf einem zweiten Gerät oder auf Papier';
 
   @override
   String get unruh_weg_zweites_text =>
-      'Ohne Verbindung und ohne Internet, zum Beispiel im Zug.';
+      'Ohne Verbindung und ohne Internet, zum Beispiel im Zug oder am Küchentisch.';
 
   @override
   String get unruh_weg_allein => 'Allein';
@@ -15789,4 +15790,50 @@ class LDe extends L {
 
   @override
   String get unruh_taste_zimmer => 'anderes Zimmer';
+
+  @override
+  String get unruh_druck_knopf => 'Handbuch ausdrucken';
+
+  @override
+  String unruh_druck_name(int n) {
+    return 'Handbuch, Auflage $n';
+  }
+
+  @override
+  String get unruh_druck_oder =>
+      'Kein zweites Gerät zur Hand? Das Handbuch gibt es auch auf Papier.';
+
+  @override
+  String get unruh_druck_von =>
+      'geführt von Wilhelmine Unruh, und zwar gewissenhaft';
+
+  @override
+  String unruh_druck_haus(int von, int bis) {
+    return 'Passt zu den Schränken $von bis $bis';
+  }
+
+  @override
+  String get unruh_druck_1 =>
+      'Die Nummer vorn muss dieselbe sein wie die am Schrank. Sonst stimmt hier kein einziges Wort.';
+
+  @override
+  String get unruh_druck_2 =>
+      'Wer dieses Heft hat, sieht den Schrank nicht. Setzt euch Rücken an Rücken oder geht in zwei Zimmer.';
+
+  @override
+  String get unruh_druck_3 =>
+      'Zu mehreren nimmt sich jeder ein paar Seiten. Beim Streit ist das Buch ohnehin auseinandergefallen.';
+
+  @override
+  String get unruh_druck_platz =>
+      'Sucht das Wort, das er sagt. Lasst euch das Schild vorlesen, das an der roten Stelle hängt.';
+
+  @override
+  String get unruh_druck_reihe =>
+      'Links steht das vorgelesene Schild. Das erste Wort der Reihe, das im Käfig hängt, wird gedrückt.';
+
+  @override
+  String unruh_druck_seite(int n) {
+    return 'Seite $n';
+  }
 }
