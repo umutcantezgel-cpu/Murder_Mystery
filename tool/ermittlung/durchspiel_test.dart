@@ -244,9 +244,10 @@ class _Spieler {
     if (wild) await _hinein();
     await lies();
     for (var i = 0; i < 6 && !_frei; i++) {
-      final zu = find.byIcon(Icons.close_rounded), aufgabe = wild && find.byType(HandgriffSzene).evaluate().isNotEmpty;
-      if (zu.evaluate().isEmpty && !aufgabe) break;
-      tasten || aufgabe ? await taste(t, LogicalKeyboardKey.escape) : await t.tap(zu.last, warnIfMissed: false);
+      // Blind gerät man auch in den Rückblick und in Aufgaben; hinaus führt überall B.
+      final zu = find.byIcon(Icons.close_rounded);
+      if (zu.evaluate().isEmpty && !wild) break;
+      tasten || wild ? await taste(t, LogicalKeyboardKey.escape) : await t.tap(zu.last, warnIfMissed: false);
       await warte(3);
       await lies();
     }
@@ -389,6 +390,8 @@ class _Spieler {
       final h = stand.handgriffe(st).where((h) => !stand.griffGetan(st, h) && (h.braucht == null || stand.weiss(h.braucht!))).firstOrNull;
       if (h == null) break;
       wo = 'Stelle ${st.id}, ${h.id}';
+      // Blind steht man inzwischen vielleicht vor etwas anderem.
+      if (wild && find.byKey(ValueKey('griff-${h.id}')).evaluate().isEmpty) return hinaus();
       if (!await tippe(find.byKey(ValueKey('griff-${h.id}')), h.text)) return stand.greife(st, h).zeilen.clear();
       await warte(6);
       if (h.raetsel case final r? when !stand.raetselGeloest(r)) await _raetsel(stand.kapitel.raetselVon[r]!);
@@ -451,7 +454,10 @@ class _Spieler {
       return warte(16);
     }
     final szene = find.byType(HandgriffSzene);
-    if (szene.evaluate().isEmpty) return melde('die Aufgabe öffnet sich nicht');
+    if (szene.evaluate().isEmpty) {
+      if (wild) return hinaus();
+      return melde('die Aufgabe öffnet sich nicht');
+    }
     await lade(2);
     await warte(4, 300);
     await pruefe();
