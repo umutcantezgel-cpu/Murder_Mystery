@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/game_view.dart';
@@ -182,7 +183,8 @@ class _KleineUhr extends CustomPainter {
 }
 
 /// Zeitleiste unter dem Film: Wendepunkte der Nacht als Zeichen, dazu der
-/// Läufer. Ziehen oder Tippen springt an jede Stelle.
+/// Läufer. Ziehen oder Tippen springt an jede Stelle. Mit Tasten und Controller:
+/// links und rechts spulen, Eingabe springt zum nächsten Wendepunkt.
 class _Zeitleiste extends StatelessWidget {
   const _Zeitleiste({required this.session, required this.regie});
 
@@ -191,29 +193,54 @@ class _Zeitleiste extends StatelessWidget {
 
   static const _rand = 18.0;
 
+  void _spule(double weg) => session.springe((session.fortschritt.value + weg).clamp(0.0, 1.0));
+
+  void _naechsterMoment() {
+    final jetzt = session.fortschritt.value + 0.01;
+    final weiter = [for (final m in regie.momente.values) regie.echtZu(m) / regie.gesamt].where((x) => x > jetzt);
+    session.springe(weiter.isEmpty ? 0 : weiter.reduce(math.min));
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       double anteil(double x) => ((x - _rand) / math.max(1, box.maxWidth - 2 * _rand)).clamp(0.0, 1.0);
       return ExcludeSemantics(
-        child: GestureDetector(
-          key: const ValueKey('rueckblende-zeitleiste'),
-          behavior: HitTestBehavior.opaque,
-          onTapUp: (d) => session.springe(anteil(d.localPosition.dx)),
-          onHorizontalDragUpdate: (d) => session.springe(anteil(d.localPosition.dx), halten: true),
-          onHorizontalDragEnd: (_) => session.springe(session.fortschritt.value),
-          onHorizontalDragCancel: () => session.springe(session.fortschritt.value),
-          child: ValueListenableBuilder<double>(
-            valueListenable: session.fortschritt,
-            builder: (context, stand, _) => CustomPaint(
-              size: Size(box.maxWidth, 36),
-              painter: _ZeitleistenMaler(stand, {for (final m in regie.momente.entries) m.key: regie.echtZu(m.value) / regie.gesamt}, _rand),
+        child: FocusableActionDetector(
+          shortcuts: const {
+            SingleActivator(LogicalKeyboardKey.arrowLeft): _SpulIntent(-0.04),
+            SingleActivator(LogicalKeyboardKey.arrowRight): _SpulIntent(0.04),
+          },
+          actions: {
+            _SpulIntent: CallbackAction<_SpulIntent>(onInvoke: (i) => _spule(i.weg)),
+            ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => _naechsterMoment()),
+          },
+          child: GestureDetector(
+            key: const ValueKey('rueckblende-zeitleiste'),
+            behavior: HitTestBehavior.opaque,
+            onTapUp: (d) => session.springe(anteil(d.localPosition.dx)),
+            onHorizontalDragUpdate: (d) => session.springe(anteil(d.localPosition.dx), halten: true),
+            onHorizontalDragEnd: (_) => session.springe(session.fortschritt.value),
+            onHorizontalDragCancel: () => session.springe(session.fortschritt.value),
+            child: ValueListenableBuilder<double>(
+              valueListenable: session.fortschritt,
+              builder: (context, stand, _) => CustomPaint(
+                size: Size(box.maxWidth, 36),
+                painter: _ZeitleistenMaler(stand, {for (final m in regie.momente.entries) m.key: regie.echtZu(m.value) / regie.gesamt}, _rand),
+              ),
             ),
           ),
         ),
       );
     },
   );
+}
+
+class _SpulIntent extends Intent {
+  const _SpulIntent(this.weg);
+
+  /// Anteil der Vorführung, negativ zurück.
+  final double weg;
 }
 
 class _ZeitleistenMaler extends CustomPainter {

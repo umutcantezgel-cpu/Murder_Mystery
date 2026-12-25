@@ -36,14 +36,27 @@ bool _gewaehlt(WidgetTester t, Element ziel) {
   return r.width * r.height < bild.width * bild.height * 0.4 && _unter(ziel, e);
 }
 
+/// Wie weit alles um [c] herum gerollt ist; eine Reihe zum Blättern steckt oft in einer Seite, die selbst rollt. Ein Knopf
+/// in der Fußleiste rollt die Liste darüber, dort zählen alle.
+int _rollstand(WidgetTester t, BuildContext c) {
+  var stand = 0;
+  void dazu(ScrollableState r) => stand = (stand * 65537 + (r.position.hasPixels ? r.position.pixels.round() : 0)) & 0x3fffffffffff;
+  for (var r = Scrollable.maybeOf(c); r != null; r = Scrollable.maybeOf(r.context)) {
+    dazu(r);
+  }
+  if (Scrollable.maybeOf(c) == null) t.stateList<ScrollableState>(find.byType(Scrollable)).forEach(dazu);
+  return stand;
+}
+
 /// Wie oft [geheZu] zuletzt gedrückt hat.
 var gedrueckt = 0;
 
 /// Der Weg dorthin: jeder Druck und das Feld, das danach gewählt war.
 final wegBeschreibung = <String>[];
 
-/// Geht mit den Pfeilen zu [ziel]. Falsch, wenn man dort nicht hinkommt.
-Future<bool> geheZu(WidgetTester t, Finder ziel) async {
+/// Geht mit den Pfeilen zu [ziel]. Falsch, wenn man dort nicht hinkommt. Mit [zeilenZuerst] immer erst senkrecht, etwa zu
+/// einem Knopf unter einer langen Liste.
+Future<bool> geheZu(WidgetTester t, Finder ziel, {bool zeilenZuerst = false}) async {
   final versucht = <(FocusNode?, int, LogicalKeyboardKey), int>{};
   wegBeschreibung.clear();
   for (var n = 0; n < 90; n++) {
@@ -60,9 +73,11 @@ Future<bool> geheZu(WidgetTester t, Finder ziel) async {
     }
     final box = e.renderObject! as RenderBox, weg = box.localToGlobal(box.size.center(Offset.zero)) - (k is FocusScopeNode || k == null ? Offset.zero : k.rect.center);
     // Erst in die Richtung, in der das Ziel liegt; was von hier schon versucht ist, kommt zuletzt.
-    final ort = Scrollable.maybeOf(k?.context ?? e)?.position.pixels.round() ?? 0;
+    final ort = _rollstand(t, k?.context ?? e);
     int oft(LogicalKeyboardKey p) => versucht[(k, ort, p)] ?? 0;
-    double nutzen(LogicalKeyboardKey p) => weg.dx * _pfeile[p]!.dx + weg.dy * _pfeile[p]!.dy;
+    // In einer Liste erst zur richtigen Zeile: Seitwärts führt der Druck sonst weit weg, wenn dort nichts steht.
+    final zeile = weg.dy.abs() > 30 && (zeilenZuerst || weg.dx.abs() < 300);
+    double nutzen(LogicalKeyboardKey p) => weg.dx * _pfeile[p]!.dx * (zeile ? 0.1 : 1) + weg.dy * _pfeile[p]!.dy;
     final p = _pfeile.keys.reduce((a, b) => oft(a) != oft(b) ? (oft(a) < oft(b) ? a : b) : (nutzen(a) >= nutzen(b) ? a : b));
     versucht[(k, ort, p)] = oft(p) + 1;
     await taste(t, p);
@@ -79,7 +94,7 @@ Set<String> nurZumTippen(WidgetTester t, Finder bereich) {
     final g = e.widget as GestureDetector;
     if (g.onTap == null && g.onTapUp == null) continue;
     // Ein zweiter Weg zu etwas, das auch als Knopf dasteht; in einer Szene schlägt Pfeil hoch auf, was vorhin gesagt wurde.
-    if (g.child is ExcludeSemantics || e.findAncestorWidgetOfExactType<Lesung>() != null) continue;
+    if (g.excludeFromSemantics || g.child is ExcludeSemantics || e.findAncestorWidgetOfExactType<Lesung>() != null) continue;
     final box = e.renderObject! as RenderBox;
     // Wer irgendwohin tippt, um etwas zu schließen, nimmt am Controller B.
     if (box.size.width * box.size.height > bild.width * bild.height * 0.4) continue;
