@@ -15,7 +15,6 @@ import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
-import '../ermittlung/gemeinsam/zugfolge.dart';
 import '../kabinett/gemeinsam/seite.dart' show WettrundeTisch;
 import '../kabinett/siegerehrung.dart';
 import '../klang/klang.dart';
@@ -70,25 +69,6 @@ class BunterabendTisch extends StatefulWidget {
   State<BunterabendTisch> createState() => BunterabendTischState();
 }
 
-/// Reicht die Züge einer großen Nummer an deren eigene Seite weiter und verpackt, was von dort kommt.
-class _Nummernfolge extends ChangeNotifier implements Tischfolge {
-  _Nummernfolge(this._wir);
-  final BunterabendTischState _wir;
-
-  @override
-  List<Zug> get zuege => _wir.tisch.nummernzuege;
-  @override
-  int get laenge => zuege.length;
-  @override
-  int get fassung => _wir.folge.fassung;
-  @override
-  bool Function() get leitet => _wir.folge.leitet;
-  @override
-  void bestehe(List<Object?> was) => _wir.folge.bestehe(['n', _wir.tisch.nummernlauf, ...was]);
-
-  void melde() => notifyListeners();
-}
-
 class BunterabendTischState extends State<BunterabendTisch> with AmTisch<BunterabendTisch, Buntertisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
@@ -114,7 +94,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
   int _stufe = 1;
 
   /// Die Seite der laufenden Nummer hängt an der Folge, solange sie läuft.
-  late final _nummernfolge = _Nummernfolge(this);
+  late final _nummernfolge = Innenfolge(aussen: () => folge, lies: () => tisch.nummernzuege, huelle: () => ['n', tisch.nummernlauf]);
 
   /// Die eigene Antwort in der kurzen Nummer, schon bevor sie bei allen angekommen ist.
   int? _antwort;

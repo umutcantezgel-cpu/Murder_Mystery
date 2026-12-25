@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show ChangeNotifier, listEquals;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
@@ -45,6 +45,29 @@ class Nebentisch {
   /// Steht statt der Runde über jeder Seite.
   final String marke;
   final VoidCallback raus;
+}
+
+/// Die Züge eines Spiels, das in einem größeren steckt: gelesen wird, was dessen Tisch dafür aufhebt, und was die Seite
+/// anmeldet, geht verpackt in die große Liste.
+class Innenfolge extends ChangeNotifier implements Tischfolge {
+  Innenfolge({required this.aussen, required this.lies, required this.huelle});
+  final Tischfolge Function() aussen;
+  final List<Zug> Function() lies;
+  final List<Object?> Function() huelle;
+
+  @override
+  List<Zug> get zuege => lies();
+  @override
+  int get laenge => zuege.length;
+  @override
+  int get fassung => aussen().fassung;
+  @override
+  bool Function() get leitet => aussen().leitet;
+  @override
+  void bestehe(List<Object?> was) => aussen().bestehe([...huelle(), ...was]);
+
+  /// Der große Tisch hat neue Züge.
+  void melde() => notifyListeners();
 }
 
 /// Was jede Seite braucht, an der alle mit dem eigenen Gerät am selben Tisch sitzen: Züge holen und schicken, aufschreiben,

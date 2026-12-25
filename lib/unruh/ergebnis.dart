@@ -54,7 +54,7 @@ class _HausergebnisState extends State<Hausergebnis> {
               children: [
                 if (t.geschafft) Semantics(label: '${t.sterne}/3', child: Sterne(t.sterne, groesse: breit ? 60 : 44)),
                 const SizedBox(height: 4),
-                Text(t.geschafft ? l.unruh_rest(Uhrzeile.von(t.rest)) : l.unruh_offene_faecher(t.schrank!.faecher.where((f) => f.fertig).length, t.schrank!.faecher.length), style: text.copyWith(fontWeight: FontWeight.w700)),
+                Text(t.geschafft ? l.unruh_rest(Uhrzeile.von(t.rest)) : l.unruh_offene_faecher(t.faecherOffen, t.schrank!.faecher.length), style: text.copyWith(fontWeight: FontWeight.w700)),
                 Text(l.unruh_fehlerzahl(t.schrank!.fehler), style: text),
               ],
             ),
