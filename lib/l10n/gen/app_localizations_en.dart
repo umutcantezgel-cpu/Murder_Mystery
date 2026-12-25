@@ -1251,6 +1251,9 @@ class LEn extends L {
   String get ziel_aufheben => 'Pick up';
 
   @override
+  String get ziel_zum_ziel => 'Go there';
+
+  @override
   String get ziel_wiederbeleben => 'Revive';
 
   @override
@@ -7505,6 +7508,9 @@ class LEn extends L {
 
   @override
   String get ermittlung_neu_notiert => 'New in your notebook';
+
+  @override
+  String get ermittlung_weitergehen => 'Move on';
 
   @override
   String get ermittlung_zeigen => 'Show something';

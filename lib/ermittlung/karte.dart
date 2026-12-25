@@ -9,10 +9,12 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 import '../game/iso_math.dart';
 import '../game/nebenbei.dart';
 import '../game/scene/ding_oeffnung.dart';
+import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/scene/kleintiere.dart';
 import '../game/scene/prop_painter.dart';
 import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
+import '../game/tiere.dart';
 import '../game/welt_szene.dart';
 import '../handgriffe/bild/stift.dart' show farbeAus;
 import '../klang/geschichte.dart' show dingKlingt;
@@ -31,9 +33,10 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenKleines {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
+    _besiedle();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
     final (x, y) = alt != null ? _heraus(alt) : _daneben(_heraus(platz(stand.kapitel.start) ?? (detektivX, detektivY)));
@@ -124,7 +127,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
 
   @override
   double? blickVon(String npcId) {
-    if (_runde.isEmpty) return _horcht(_person(npcId)) ? (_laut!.ort - _ortVon(_person(npcId))!).direction : null;
+    if (_runde.isEmpty) return null;
     final ich = _person(npcId), o = _runde.contains(ich) ? _ortVon(ich) : null;
     if (o == null) return null;
     Offset? hin;
@@ -140,13 +143,12 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
   }
 
   /// Was der Text von der Person erzählt, bis man mit ihr redet.
-  Tat? _tat(String person) => _spricht == person ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
+  Tat? _tat(String person) => _spricht == person && !schlaeftFest(stand, person) ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
 
   @override
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
-    if (_runde.contains(p)) return p == _redner ? 'reden' : 'zuhoeren';
-    if (_laut?.lied case final schluss? when _horcht(p)) return schluss ? 'hurra' : 'zuhoeren';
+    if (_runde.contains(p) && !schlaeftFest(stand, p)) return p == _redner ? 'reden' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
@@ -513,6 +515,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
     // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
     if (!setEquals(_fort, stand.verborgen)) {
       _welt = _baue();
+      _besiedle();
       _dinge = _alleDinge();
     }
     zeigeFall();
@@ -531,7 +534,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final e in stand.personen.entries)
-            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key || _redner == e.key ? 'me' : null),
+            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: (_spricht == e.key || _redner == e.key) && !schlaeftFest(stand, e.key) ? 'me' : null),
         ],
         gehend: const {},
       );
@@ -728,19 +731,6 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
     return n;
   }
 
-  /// Was gerade zu hören war und wie lange man noch hinsieht. [lied]: Jemand spielt Klavier, `true` nach dem letzten Ton.
-  ({Offset ort, double noch, bool? lied})? _laut;
-
-  @override
-  void hoert(Nebenbei n, int x, int y, {required bool schluss}) =>
-      _laut = (ort: Offset(x + 0.5, y + 0.5), noch: schluss ? 4 : 2.4, lied: n.klang == Nebenbei.klavier ? schluss : null);
-
-  /// Wer in der Nähe steht und nicht schläft oder redet, sieht hin.
-  bool _horcht(String person) {
-    final l = _laut, o = l == null || _spricht == person || _tat(person)?.tut == 'schlafen' ? null : _ortVon(person);
-    return o != null && (o - l!.ort).distance < 6.5 && daten.szenario.map.roomAt(o.dx.floor(), o.dy.floor())?.id == daten.szenario.map.roomAt(l.ort.dx.floor(), l.ort.dy.floor())?.id;
-  }
-
   /// Auf jedem Stuhl sitzt nur einer.
   @override
   bool besetzt(int x, int y) => stand.personen.keys.any((p) => switch (_ortVon(p)) { null => false, final o => o.dx.floor() == x && o.dy.floor() == y });
@@ -810,8 +800,11 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
 
   // --- Was von den Handgriffen bleibt ----------------------------------------------
 
+  void _besiedle() => besiedle(_welt, samen: fnv32(stand.kapitel.id), meiden: [for (final o in stand.personen.values) ?_personPlatz(o)]);
+
   @override
   List<Kleines> get kleines => [
+        ...super.kleines,
         for (final b in bleibendes[stand.kapitel.id] ?? const <Bleibt>[])
           if (stand.weiss(b.nach))
             if (_ortZu(b) case final o?)
@@ -873,9 +866,9 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
   /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
   @override
   void szenenSchritt(double sekunden) {
-    if (_laut case final l?) _laut = l.noch <= sekunden ? null : (ort: l.ort, noch: l.noch - sekunden, lied: l.lied);
     if (entsorgt) return;
     _gehtHerein(sekunden);
+    tiereSchritt(sekunden);
     if (runde == null) return;
     var bewegt = false;
     for (final m in runde!.anwesend) {

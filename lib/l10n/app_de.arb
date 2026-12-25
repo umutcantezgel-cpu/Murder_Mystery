@@ -795,6 +795,10 @@
   "ziel_untersuchen": "Untersuchen",
   "ziel_spur": "Spur untersuchen",
   "ziel_aufheben": "Aufheben",
+  "ziel_zum_ziel": "Zum Ziel",
+  "@ziel_zum_ziel": {
+    "description": "Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten"
+  },
   "ziel_wiederbeleben": "Wiederbeleben",
   "topic_alibi": "Wo waren Sie zur Tatzeit?",
   "topic_victim": "Was wissen Sie über das Opfer?",
@@ -6921,6 +6925,10 @@
   "ermittlung_weiter": "Weiter",
   "ermittlung_schliessen": "Schließen",
   "ermittlung_neu_notiert": "Neu im Notizbuch",
+  "ermittlung_weitergehen": "Weitergehen",
+  "@ermittlung_weitergehen": {
+    "description": "Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt"
+  },
   "ermittlung_zeigen": "Etwas zeigen",
   "ermittlung_sprechen": "Ansprechen",
   "ermittlung_ding_oeffnen": "Öffnen",

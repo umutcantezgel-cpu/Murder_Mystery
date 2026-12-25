@@ -5,6 +5,8 @@
 /// wie alle anderen.
 library;
 
+import 'stand.dart';
+
 class Tat {
   const Tat({this.tut, this.traegt, this.sitzt, this.kniet = false});
 
@@ -17,6 +19,13 @@ class Tat {
   /// Name einer `Sitzgelegenheit`. Steht sie auf einem Stuhl oder Sofa der Karte, sitzt sie dort.
   final String? sitzt;
   final bool kniet;
+}
+
+/// Schläft die Person auch dann weiter, wenn man sie anspricht? Ja, solange sie in ihrer Begrüßung selbst kein Wort sagt:
+/// Dann beugt man sich über sie, und mehr als ein Murmeln kommt nicht.
+bool schlaeftFest(ErmittlungsStand stand, String person) {
+  final g = stand.gespraechMit(person);
+  return g != null && taten[stand.kapitel.id]?[g.id]?.tut == 'schlafen' && g.gruss.every((z) => z.wer != person);
 }
 
 const taten = <String, Map<String, Tat>>{

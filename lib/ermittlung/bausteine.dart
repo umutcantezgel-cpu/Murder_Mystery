@@ -339,7 +339,7 @@ class _WahlZeileState extends State<WahlZeile> {
 /// zuhört, im Halbdunkel daneben; die Plätze bleiben das ganze Gespräch über gleich. Unten steht
 /// der Satz. Am Ende zeigt die Szene, was neu im Notizbuch steht.
 class Lesung extends StatefulWidget {
-  const Lesung({super.key, this.titel, this.marke, this.bild, required this.zeilen, this.neu = const [], this.davor, this.stimme, this.kopf, this.quelle, this.onZeile, required this.sprecher, required this.ich, required this.onFertig});
+  const Lesung({super.key, this.titel, this.marke, this.bild, required this.zeilen, this.neu = const [], this.davor, this.stimme, this.kopf, this.quelle, this.onZeile, this.schlaeft, required this.sprecher, required this.ich, required this.onFertig});
 
   final String? titel;
 
@@ -364,6 +364,9 @@ class Lesung extends StatefulWidget {
   final Zeile? davor;
   final Sprecher? Function(String wer) sprecher;
   final Sprecher ich;
+
+  /// Murmelt jemand nur im Schlaf, bleiben die Augen zu.
+  final bool Function(String wer)? schlaeft;
 
   /// Eine neue Zeile ist dran, `null` bei den Funden danach.
   final ValueChanged<Zeile?>? onZeile;
@@ -498,10 +501,14 @@ class _LesungState extends State<Lesung> {
                   links: links == null ? null : (wer: links, look: _wer(links)?.look),
                   rechts: rechts == null ? null : (wer: rechts, look: _wer(rechts)?.look),
                   aktiv: jetzt?.wer,
-                  stimmung: jetzt?.wer == null ? PortraitStimmung.ruhig : stimmungZu(jetzt!.text),
+                  stimmung: switch (jetzt?.wer) {
+                    null => PortraitStimmung.ruhig,
+                    final w when widget.schlaeft?.call(w) ?? false => PortraitStimmung.schlafend,
+                    _ => stimmungZu(jetzt!.text),
+                  },
                   spricht: klingt || _redet,
                 ),
-          aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
+          aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiter)],
           text: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,

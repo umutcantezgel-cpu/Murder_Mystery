@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/app/tastatur.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
 import 'package:mordakte/ermittlung/fundstelle.dart';
 import 'package:mordakte/ermittlung/gespraech.dart';
@@ -75,6 +77,59 @@ void main() {
       expect(gegriffen, ['g5']);
     });
   }
+
+  testWidgets('Mit E allein kommt man durch jede Frage und jeden Handgriff und danach wieder hinaus', (t) async {
+    final s = stand();
+    final getan = <String>[];
+    var zu = 0;
+    Future<void> druecke(Widget fenster) async {
+      await zeigeImThema(t, (_) => Scaffold(body: Tastatur(zurueck: () async => false, child: fenster)), groesse: const Size(1280, 720));
+      await warte(t);
+      for (var i = 0; i < 24 && zu == 0; i++) {
+        await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+        await warte(t);
+      }
+    }
+
+    // Der erste Druck wählt, jeder weitere fragt; nach der achten Frage geht es hinaus statt im Kreis.
+    await druecke(
+      StatefulBuilder(
+        // Nach jeder Antwort öffnet die Seite das Fenster neu.
+        builder: (_, neu) => GespraechsFenster(
+          key: ValueKey(getan.length),
+          stand: s,
+          person: 'p',
+          sprecher: (name: 'Pell', rolle: 'Der Butler', look: LookDef.fromJson(const {})),
+          onThema: (x) => neu(() {
+            getan.add(x.id);
+            s.frage(x);
+          }),
+          onZeigen: () {},
+          onVerhoer: (_) {},
+          onZu: () => zu++,
+        ),
+      ),
+    );
+    expect((getan.toSet().length, getan.length, zu), (8, 8, 1));
+
+    getan.clear();
+    zu = 0;
+    await druecke(
+      StatefulBuilder(
+        builder: (_, neu) => StellenFenster(
+          key: ValueKey(getan.length),
+          stand: s,
+          stelle: kapitel.stellen.first,
+          onGriff: (h) => neu(() {
+            getan.add(h.id);
+            s.greife(kapitel.stellen.first, h);
+          }),
+          onZu: () => zu++,
+        ),
+      ),
+    );
+    expect((getan.toSet().length, getan.length, zu), (6, 6, 1));
+  });
 
   testWidgets('Ein falscher Bericht bleibt offen, ein richtiger wird gestempelt und geht dann weiter', (t) async {
     final k = Kapitel({

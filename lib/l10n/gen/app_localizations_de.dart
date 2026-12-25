@@ -1259,6 +1259,9 @@ class LDe extends L {
   String get ziel_aufheben => 'Aufheben';
 
   @override
+  String get ziel_zum_ziel => 'Zum Ziel';
+
+  @override
   String get ziel_wiederbeleben => 'Wiederbeleben';
 
   @override
@@ -7529,6 +7532,9 @@ class LDe extends L {
 
   @override
   String get ermittlung_neu_notiert => 'Neu im Notizbuch';
+
+  @override
+  String get ermittlung_weitergehen => 'Weitergehen';
 
   @override
   String get ermittlung_zeigen => 'Etwas zeigen';

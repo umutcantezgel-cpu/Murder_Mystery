@@ -12,7 +12,7 @@ import 'vorleser.dart';
 
 /// Tasten, die den Zeiger lenken, und Tasten, die wie ein Finger drücken.
 final handgriffPfeile = {LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown};
-final handgriffDruck = {LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space, LogicalKeyboardKey.gameButtonA};
+final handgriffDruck = {LogicalKeyboardKey.keyE, LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space, LogicalKeyboardKey.gameButtonA};
 
 /// Ein Werkzeug in der Leiste am unteren Rand.
 class HandgriffWerkzeug {
@@ -253,11 +253,14 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          IconButton(
-                            key: const Key('handgriff-zurueck'),
-                            onPressed: widget.auflage == null ? widget.onZurueck : null,
-                            tooltip: l.handgriff_zurueck,
-                            icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
+                          // Mit den Tasten beginnt man bei der Aufgabe, nicht beim Weggehen und nicht beim Tipp.
+                          MNebensache(
+                            child: IconButton(
+                              key: const Key('handgriff-zurueck'),
+                              onPressed: widget.auflage == null ? widget.onZurueck : null,
+                              tooltip: l.handgriff_zurueck,
+                              icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
+                            ),
                           ),
                           const SizedBox(width: MMass.s4),
                           Expanded(
@@ -298,9 +301,11 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                                   ),
                           ),
                           if (widget.onTipp != null)
-                            _Werkzeug(
-                              HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe),
-                              key: const Key('handgriff-tipp'),
+                            MNebensache(
+                              child: _Werkzeug(
+                                HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe),
+                                key: const Key('handgriff-tipp'),
+                              ),
                             ),
                           if (widget.fertig case final f?)
                             Padding(

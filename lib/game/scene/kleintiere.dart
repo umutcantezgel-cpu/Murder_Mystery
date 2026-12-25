@@ -11,6 +11,7 @@ import 'palette.dart';
 abstract final class Kleintiere {
   static const arten = {
     'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
+    'dohle', 'rotkehlchen', 'hase', 'maus', 'springmaus', 'eidechse', 'frosch', //
     'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
     'kaktus', 'tasse', 'topf', 'kerze',
   };
@@ -28,7 +29,9 @@ abstract final class Kleintiere {
     final t = zeit + k.id.hashCode % 17;
     if (k.bis != null) return _lichterkette(c, o.translate(0, -k.z * Iso.unitZ), k, t);
     if (k.gross != null) return _aufgestellt(c, o.translate(0, -k.z * Iso.unitZ), k, t);
-    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, o, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'taube' || 'spatz' => 5, _ => 9 }, k.z);
+    // Wer auf einem Möbel sitzt, wirft den Schatten dort.
+    final boden = k.stuetze == null ? o : o.translate(0, -k.z * Iso.unitZ);
+    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
     c.save();
     c.translate(o.dx, o.dy - k.z * Iso.unitZ);
     if (k.art.startsWith('ding:')) {
@@ -48,6 +51,20 @@ abstract final class Kleintiere {
         _vogel(c, k, t, const Color(0xFF8C93A0), const Color(0xFF5E7E78), 1);
       case 'spatz':
         _vogel(c, k, t, const Color(0xFF9A7350), const Color(0xFF6B4A30), 0.72);
+      case 'dohle':
+        _vogel(c, k, t, const Color(0xFF2B2E3A), const Color(0xFF7D8494), 1.08, fluegel: const Color(0xFF1C2030), schnabel: const Color(0xFF14161C));
+      case 'rotkehlchen':
+        _vogel(c, k, t, const Color(0xFF8A7660), const Color(0xFFD9692E), 0.7, fluegel: const Color(0xFF6E5A46));
+      case 'hase':
+        _hase(c, k, t);
+      case 'maus':
+        _maus(c, k, t, const Color(0xFF7C7068), lang: false);
+      case 'springmaus':
+        _maus(c, k, t, const Color(0xFFD2A56A), lang: true);
+      case 'eidechse':
+        _eidechse(c, k, t);
+      case 'frosch':
+        _frosch(c, k, t);
       case 'moewe':
         _vogel(c, k, t, const Color(0xFFF1F1EC), const Color(0xFFF1F1EC), 1.35, fluegel: const Color(0xFFA9B3BC), schnabel: const Color(0xFFE0A030));
       case 'reiher':
@@ -217,12 +234,16 @@ abstract final class Kleintiere {
     c.scale(g);
     final dunkel = fluegel ?? shade(leib, -0.28);
     if (k.tut == 'fliegt') {
-      final schlag = math.sin(t * 17);
+      // Der hintere Flügel, der Leib mit Schwanz und Schnabel, davor der andere Flügel.
+      final schlag = math.sin(t * 17), spitze = -4.6 - schlag * 9.5;
       c
-        ..drawOval(const Rect.fromLTRB(-6, -6.4, 5, -1.6), _f(leib))
-        ..drawPath(Path()..moveTo(-2, -4.6)..quadraticBezierTo(-6, -8 - schlag * 8, -9, -5 - schlag * 10)..quadraticBezierTo(-3, -5, 2, -3.6)..close(), _f(dunkel))
-        ..drawPath(Path()..moveTo(-1, -4.6)..quadraticBezierTo(2, -9 - schlag * 8, 1, -8 - schlag * 11)..quadraticBezierTo(4, -6, 3, -3.6)..close(), _f(shade(dunkel, 0.12)))
-        ..drawCircle(const Offset(5.6, -5.6), 2.2, _f(hals));
+        ..drawPath(Path()..moveTo(3, -5)..quadraticBezierTo(4.4, spitze * 0.7 - 3, 0.4, spitze - 2.4)..quadraticBezierTo(-1.6, spitze * 0.5 - 3, -1.6, -4.4)..close(), _f(shade(dunkel, -0.18)))
+        ..drawPath(Path()..moveTo(-4, -5)..lineTo(-10.4, -5.6)..lineTo(-9.4, -2.8)..close(), _f(dunkel))
+        ..drawPath(Path()..moveTo(-6, -4.4)..quadraticBezierTo(-1, -8, 5, -6.6)..quadraticBezierTo(4, -1.6, -1, -1.8)..quadraticBezierTo(-4, -2, -6, -4.4)..close(), _f(leib))
+        ..drawCircle(const Offset(5.6, -6), 2.1, _f(hals))
+        ..drawLine(const Offset(7.4, -5.8), const Offset(9.4, -5.3), _s(schnabel, 1.1))
+        ..drawCircle(const Offset(6.3, -6.5), 0.55, _f(const Color(0xFF1B1B22)))
+        ..drawPath(Path()..moveTo(2.8, -4.6)..quadraticBezierTo(0.6, spitze * 0.6 - 2, -6.4, spitze)..quadraticBezierTo(-5.4, spitze * 0.45 - 1.6, -3.2, -3.6)..close(), _f(shade(dunkel, 0.1)));
       return c.restore();
     }
     final pickt = k.tut != 'laeuft' && math.sin(t * 0.9) > 0.35 && math.sin(t * 5.2) > -0.2;
@@ -275,7 +296,99 @@ abstract final class Kleintiere {
     c.restore();
   }
 
+  /// Sitzt mit wachen Ohren; auf der Flucht streckt er sich.
+  static void _hase(Canvas c, Kleines k, double t) {
+    final fell = k.farbe ?? const Color(0xFFB49A7C), dunkel = shade(fell, -0.25), hell = shade(fell, 0.45);
+    final laeuft = k.tut == 'laeuft', p = laeuft ? math.sin(k.schritt * math.pi * 1.6) : 0.0;
+    c.save();
+    c.translate(0, -p.abs() * 5);
+    if (laeuft) c.rotate(-p * 0.12);
+    final ohr = laeuft ? -7.0 : math.sin(t * 0.7) > 0.8 ? -1.6 : 0.0;
+    c
+      ..drawCircle(const Offset(-8.6, -5), 2.4, _f(hell))
+      ..drawOval(laeuft ? const Rect.fromLTRB(-9.4, -9.6, 6, -1.6) : const Rect.fromLTRB(-8.6, -11, 3.6, 0), _f(fell))
+      ..drawOval(const Rect.fromLTRB(-7.6, -6.6, -0.6, 0), _f(shade(fell, -0.08)))
+      ..drawLine(Offset(4, laeuft ? -3.4 : -6), Offset(laeuft ? 8 + p * 3 : 4.6, -0.6), _s(dunkel, 2))
+      ..drawLine(Offset(-4, -1.4), Offset(laeuft ? -9 - p * 3 : 0.4, -0.6), _s(dunkel, 2.4))
+      ..drawPath(Path()..moveTo(4.4, -14)..quadraticBezierTo(2.4 + ohr, -20, 3.6 + ohr, -24)..quadraticBezierTo(6.6 + ohr * 0.7, -20, 6.4, -14)..close(), _f(dunkel))
+      ..drawPath(Path()..moveTo(5.6, -14)..quadraticBezierTo(5 + ohr, -20, 7 + ohr, -23.6)..quadraticBezierTo(9 + ohr * 0.7, -19, 7.8, -13.6)..close(), _f(fell))
+      ..drawOval(const Rect.fromLTRB(2, -15, 10.4, -8.4), _f(fell))
+      ..drawOval(const Rect.fromLTRB(6.4, -11.4, 10.6, -8.6), _f(hell))
+      ..drawCircle(const Offset(7.2, -12.6), 0.9, _f(const Color(0xFF17110D)))
+      ..drawCircle(const Offset(10.4, -11), 0.6, _f(const Color(0xFF5A3A34)));
+    c.restore();
+  }
+
+  /// [lang]: die Springmaus mit langen Hinterbeinen und einer Quaste am Schwanz.
+  static void _maus(Canvas c, Kleines k, double t, Color fell, {required bool lang}) {
+    final laeuft = k.tut == 'laeuft', p = laeuft ? math.sin(k.schritt * math.pi * (lang ? 2 : 6)) : 0.0;
+    c.save();
+    c.translate(0, lang ? -p.abs() * 8 : p * 0.5);
+    final schwanz = math.sin(t * 2.2) * 1.4;
+    c.drawPath(Path()..moveTo(-3.6, -2)..cubicTo(-8, -0.6, -10, -4 + schwanz, lang ? -15 : -12, lang ? -8 + schwanz : -1.6 + schwanz), _s(shade(fell, -0.3), 0.9));
+    if (lang) {
+      c
+        ..drawCircle(Offset(-15, -8 + schwanz), 1.5, _f(const Color(0xFFF1E8DA)))
+        ..drawPath(Path()..moveTo(-2, -3)..lineTo(-4 - p * 2, -0.8)..lineTo(1.6 - p * 3, 0), _s(shade(fell, -0.2), 1.3));
+    }
+    final h = lang ? 2.6 : 0.0;
+    c
+      ..drawOval(Rect.fromLTRB(-5, -6.4 - h, 4.4, -h * 0.3), _f(fell))
+      ..drawPath(Path()..moveTo(1.6, -6 - h)..quadraticBezierTo(6, -6.4 - h, 8, -2.6 - h)..quadraticBezierTo(5, -1 - h, 1.4, -1.4 - h)..close(), _f(fell))
+      ..drawCircle(Offset(2.2, -6.4 - h), lang ? 2.3 : 1.9, _f(shade(fell, -0.18)))
+      ..drawCircle(Offset(2.4, -6.3 - h), 1.1, _f(const Color(0xFFD9A79A)))
+      ..drawCircle(Offset(5, -4.2 - h), 0.75, _f(const Color(0xFF17110D)))
+      ..drawCircle(Offset(8, -2.8 - h), 0.6, _f(const Color(0xFF6A3E3A)));
+    c.restore();
+  }
+
+  static void _eidechse(Canvas c, Kleines k, double t) {
+    const leib = Color(0xFF8E9A4C), dunkel = Color(0xFF5E6A34);
+    final laeuft = k.tut == 'laeuft', w = laeuft ? math.sin(k.schritt * math.pi * 7) * 1.5 : 0.0;
+    // Im Sitzen hebt sie abwechselnd die Zehen: Der Boden ist heiß.
+    final zeh = laeuft ? 0.0 : math.max(0, math.sin(t * 1.7)) * 1.5;
+    c
+      ..drawPath(Path()..moveTo(-3, -2.4)..cubicTo(-7, -2.2 + w, -10, -0.6 - w, -15, -1.4 + w), _s(leib, 1.8))
+      ..drawLine(const Offset(-2.6, -2), Offset(-4.4 + w, -zeh * 0.4), _s(dunkel, 1.1))
+      ..drawLine(const Offset(3.4, -2), Offset(5 - w, -zeh), _s(dunkel, 1.1))
+      ..drawLine(const Offset(2.6, -2.4), Offset(1.4 + w, 0.8), _s(dunkel, 1.1))
+      ..drawPath(Path()..moveTo(-4.4, -2)..quadraticBezierTo(0, -5, 5, -3.8)..quadraticBezierTo(8.6, -5.8, 10.6, -3.6)..quadraticBezierTo(8, -2, 5, -1.8)..quadraticBezierTo(0, -0.4, -4.4, -2)..close(), _f(leib))
+      ..drawLine(const Offset(-3, -3), const Offset(4, -3.8), _s(dunkel, 0.7))
+      ..drawCircle(const Offset(8.2, -4.2), 0.6, _f(const Color(0xFF17110D)));
+  }
+
+  static void _frosch(Canvas c, Kleines k, double t) {
+    const leib = Color(0xFF6E9A4A), hell = Color(0xFFC7D08A), dunkel = Color(0xFF496B33);
+    final laeuft = k.tut == 'laeuft', p = laeuft ? math.sin(k.schritt * math.pi * 1.3).abs() : 0.0;
+    // Die Kehle geht auf und ab.
+    final kehle = 1 + math.max(0, math.sin(t * 3.1)) * 0.5;
+    c.save();
+    c.translate(0, -p * 9);
+    c
+      ..drawPath(Path()..moveTo(-3, -2)..lineTo(-6 - p * 5, -1 + p * 2)..lineTo(-2 - p * 7, 0.2 + p * 3), _s(dunkel, 1.9))
+      ..drawOval(const Rect.fromLTRB(-6, -5.6, 5, 0), _f(leib))
+      ..drawOval(Rect.fromCenter(center: const Offset(3.4, -1.8), width: 4.4 * kehle, height: 3 * kehle), _f(hell))
+      ..drawOval(const Rect.fromLTRB(-0.4, -7.4, 6.8, -2.4), _f(leib))
+      ..drawCircle(const Offset(3.6, -7.4), 1.6, _f(leib))
+      ..drawCircle(const Offset(4, -7.7), 0.8, _f(const Color(0xFF17110D)))
+      ..drawLine(const Offset(3, -1.4), Offset(4.6 + p * 2, 0.2), _s(dunkel, 1.3))
+      ..drawLine(const Offset(3.6, -3.8), const Offset(6.6, -4), _s(dunkel, 0.6));
+    c.restore();
+  }
+
+  /// Eingerollt ist er nur noch eine Kugel aus Stacheln.
+  static void _igelkugel(Canvas c, double t) {
+    c.drawCircle(const Offset(0, -5.4), 6.4, _f(const Color(0xFF6A5340)));
+    final stachel = _s(const Color(0xFFB79C78), 0.9);
+    final zittert = math.sin(t * 9) * 0.25;
+    for (var i = 0; i < 22; i++) {
+      final a = i * math.pi * 2 / 22 + 0.1, r = i.isEven ? 4.6 : 2.6;
+      c.drawLine(Offset(math.cos(a) * r, -5.4 + math.sin(a) * r), Offset(math.cos(a) * (r + 3.4 + zittert), -5.4 + math.sin(a) * (r + 3.2 + zittert)), stachel);
+    }
+  }
+
   static void _igel(Canvas c, Kleines k, double t) {
+    if (k.tut == 'kugel') return _igelkugel(c, t);
     final w = k.tut == 'laeuft' ? math.sin(k.schritt * math.pi * 6) * 0.6 : 0.0;
     c.save();
     c.translate(0, w);

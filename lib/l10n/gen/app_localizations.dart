@@ -2203,6 +2203,12 @@ abstract class L {
   /// **'Aufheben'**
   String get ziel_aufheben;
 
+  /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ziel'**
+  String get ziel_zum_ziel;
+
   /// No description provided for @ziel_wiederbeleben.
   ///
   /// In de, this message translates to:
@@ -12624,6 +12630,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Neu im Notizbuch'**
   String get ermittlung_neu_notiert;
+
+  /// Knopf im Gespräch und an einer Fundstelle, sobald alles gefragt oder angesehen ist: zurück in die Spielwelt
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergehen'**
+  String get ermittlung_weitergehen;
 
   /// No description provided for @ermittlung_zeigen.
   ///
