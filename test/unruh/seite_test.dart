@@ -124,6 +124,29 @@ void main() {
     });
   }
 
+  testWidgets('An der Schnur ziehen: Ein kleiner Ruck gibt nach, ein richtiger Zug zählt genau einmal', (w) async {
+    bereite(w);
+    await zeige(Routes.unruh);
+    await bis(() => zeigt('unruh-weiter'), 'das Haus');
+    final seite = t.state<UnruhSeiteState>(find.byType(UnruhSeite));
+    seite.waehle(Bauplan.haus.first);
+    await tippe('weg-allein');
+    await tippe('unruh-los');
+    final h = seite.tisch!;
+    await tippe('fach-0');
+    final (_, _, was) = h.schrank!.naechster(200)!;
+    final schnur = find.byKey(ValueKey('schnur-${was.first}'));
+    await t.timedDrag(schnur, const Offset(0, 40), const Duration(milliseconds: 200));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(h.phase, Hausphase.spielt);
+    expect(h.letzte, isNull);
+    await t.timedDrag(schnur, const Offset(0, 160), const Duration(milliseconds: 300));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(h.geschafft, isTrue);
+    expect(h.schrank!.fehler, 0);
+    await raeumeAuf();
+  });
+
   testWidgets('Allein: hinüber und zurück, Merkzeichen bleiben, Fehler verklemmen den Schrank, Zurück fragt nach', (w) async {
     bereite(w, const Size(390, 844));
     await zeige(Routes.unruh);
