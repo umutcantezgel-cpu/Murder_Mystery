@@ -11,6 +11,7 @@ import 'bausteine.dart';
 import 'beweiskarte.dart';
 import 'kapitel.dart';
 import 'laden.dart';
+import 'passtext.dart';
 import 'wand.dart' show herkunftVon;
 
 /// Ein Bild im Rückblick: ein Fakt und wer ihn gesagt oder wo man ihn gefunden hat.
@@ -169,8 +170,8 @@ class _RueckblickFensterState extends State<RueckblickFenster> with TickerProvid
           builder: (context, box) {
             final w = box.maxWidth, h = box.maxHeight;
             final oben = rand.top + (breit ? 116 : 112);
-            // Unter dem Bild braucht der Text auch auf einem kleinen Handy seinen Platz.
-            final bildH = breit ? math.min(h * 0.56, h - oben - 230) : math.min(h - oben - rand.bottom - 236, w * 1.3);
+            // Unter dem Bild braucht der Text auch auf einem kleinen Handy seinen Platz, ohne Ziel dazu der Knopf.
+            final bildH = breit ? math.min(h * 0.56, h - oben - 230) : math.min(h - oben - rand.bottom - (widget.ziel == null ? 312 : 236), w * 1.3);
             final bildB = breit ? math.min(bildH * 1.9, w * 0.72) : w - 60;
             return GestureDetector(
               key: const ValueKey('rueckblick-tippen'),
@@ -267,7 +268,12 @@ class _RueckblickFensterState extends State<RueckblickFenster> with TickerProvid
                             Flexible(
                               child: Padding(
                                 padding: const EdgeInsets.only(top: MMass.s8),
-                                child: Text(text, maxLines: breit ? 3 : 6, overflow: TextOverflow.ellipsis, textAlign: breit ? TextAlign.center : null, style: s.erzaehler.copyWith(fontSize: b?.fakt.art == FaktArt.gedanke ? (breit ? 28 : 22) : (breit ? 23 : 18), height: 1.3, color: b?.fakt.art == FaktArt.gedanke ? f.papier : f.papierLeise)),
+                                child: Passtext(
+                                  text,
+                                  textAlign: breit ? TextAlign.center : null,
+                                  stil: s.erzaehler.copyWith(height: 1.3, color: b?.fakt.art == FaktArt.gedanke ? f.papier : f.papierLeise),
+                                  stufen: breit ? [if (b?.fakt.art == FaktArt.gedanke) (28, 3), (23, 3), (20, 4), (18, 5)] : [if (b?.fakt.art == FaktArt.gedanke) (22, 6), (18, 6), (16, 8), (14.5, 10)],
+                                ),
                               ),
                             ),
                           if (_letztes) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: MKnopf(text: widget.schluss ?? l.ermittlung_rueck_weiter, icon: Icons.play_arrow_rounded, onPressed: widget.onFertig)),
