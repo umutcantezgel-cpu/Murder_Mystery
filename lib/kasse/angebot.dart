@@ -54,7 +54,7 @@ class Wunsch {
 /// Ein Spiel, für das die Kasse eine Karte hat, für eine bestimmte Zahl von Leuten.
 @immutable
 class Angebot {
-  const Angebot(this.film, {required this.von, required this.bis, required this.zeiten, required this.lust, required this.womit, this.spiel, this.turnier = false, this.weg, this.zaehlt = false, this.zusammen = false, this.wert = 0});
+  const Angebot(this.film, {required this.von, required this.bis, required this.zeiten, required this.lust, required this.womit, this.spiel, this.turnier = false, this.weg, this.zaehlt = false, this.zusammen = false, this.grosseRunde = false, this.wert = 0});
 
   /// Kennung des Films auf der Startseite: Von dort kommen Plakat, Titel und der eine Satz.
   final String film;
@@ -80,6 +80,9 @@ class Angebot {
   /// Ein Krimiabend für zu wenige Leute: Alle ermitteln vor einem Bildschirm zusammen, und das Spiel spielt die Gäste.
   final bool zusammen;
 
+  /// Ein Gerät genügt für jede Menge Leute. Ab neun liegt die Karte darum auch da, wenn jeder ein eigenes dabeihat.
+  final bool grosseRunde;
+
   /// [weg] für so viele Leute.
   String? zu(int leute) => switch (weg) {
     final w? when zaehlt => '$w${w.contains('?') ? '&' : '?'}leute=$leute',
@@ -92,7 +95,7 @@ class Angebot {
   /// Unterscheidet die Karten eines Abends.
   String get id => '$film:${spiel?.id ?? (turnier ? 'turnier' : zusammen ? 'zusammen' : '')}:${womit.name}';
 
-  bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == w.jeder);
+  bool fuer(Wunsch w) => w.leute >= von && w.leute <= bis && (womit == Womit.allein || (womit == Womit.jeder) == w.jeder || (grosseRunde && w.leute >= Wunsch.viele));
 
   /// 0 passt ganz, 1 passt in die Zeit, 2 passt zur Laune, 3 weder noch.
   int stufe(Wunsch w) {
@@ -120,6 +123,7 @@ abstract final class Kassenbuch {
     Angebot('kabinett', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln}, womit: Womit.allein),
     Angebot('unruh', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln}, womit: Womit.allein),
     Angebot('augenzeuge', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.allein),
+    Angebot('hotel', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 1),
   ];
 
   static const _einGeraet = [
@@ -131,6 +135,7 @@ abstract final class Kassenbuch {
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.alibi, zaehlt: true, wert: 2),
     Angebot('geruecht', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.geruecht, zaehlt: true, wert: 2),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.augenzeuge),
+    Angebot('hotel', von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.einGeraet, weg: Routes.hotelRunde, grosseRunde: true, wert: 1),
     Angebot('kabinett', turnier: true, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, weg: '${Routes.kabinett}?turnier=1', zaehlt: true),
     Angebot('bunterabend', von: 3, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.bunterabendReihum, zaehlt: true, wert: 3),
   ];
@@ -183,11 +188,10 @@ abstract final class Kassenbuch {
       }
     }
 
-    // Was weder in die Zeit noch zur Laune passt, legt sie nur hin, wenn sonst gar nichts da ist: Für neun Leute und zehn
-    // Minuten gibt es eben nichts.
+    // Was weder in die Zeit noch zur Laune passt, legt sie nur hin, wenn sonst höchstens eine Karte daläge.
     nimm((a) => a.stufe(w) < 3 && (!akten.contains(a.film) || karten.where((k) => akten.contains(k.film)).length < 2));
     nimm((a) => a.stufe(w) < 3);
-    if (karten.isEmpty) nimm((a) => true);
+    if (karten.length < 2) nimm((a) => true);
     return karten;
   }
 }

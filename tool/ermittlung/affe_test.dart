@@ -40,7 +40,7 @@ const _wege = [
   Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.geschichte, //
   Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.gemeinsam, Routes.bunterabendTreffen, //
   Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibi, Routes.augenzeuge, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, //
-  Routes.profile, '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
+  Routes.profile, Routes.geruecht, Routes.hotel, Routes.hotelRunde, Routes.unruh, Routes.kasse, '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
 ];
 
 final _umgebung = Platform.environment;

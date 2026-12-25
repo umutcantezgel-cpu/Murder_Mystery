@@ -1,0 +1,359 @@
+=== Ein Löffel mehr | One Spoon More
+? Jedes Mal, wenn Frau Lachmann abreiste, zählte die Küche nach. Und jedes Mal hatten wir einen Silberlöffel mehr als vorher. Warum?
+? Whenever Mrs. Lachmann left, the kitchen counted the silver. And every time we had one spoon more than before. Why?
+! Ihr Vater war hier Kellner und hatte über die Jahre zwölf Löffel mit nach Hause genommen. Als sie seine Wohnung ausräumte, fand sie die Löffel mit unserem Wappen. Alle auf einmal zurückzugeben, war ihr peinlich. Also kam sie zwölfmal und legte jedes Mal einen in die Schublade.
+! Her father was a waiter here and had taken twelve spoons home over the years. When she cleared out his flat, she found the spoons with our crest. She was too embarrassed to return them all at once. So she came twelve times and each time laid one in the drawer.
+* Die Löffel gehörten schon immer dem Hotel. | The spoons had always belonged to the hotel.
+* Ihr Vater hatte sie mitgenommen. | Her father had taken them.
+* Sie gab sie heimlich einzeln zurück. | She was secretly returning them one by one.
+~ Sehen Sie sich das Wappen auf dem Stiel an. | Look at the crest on the handle.
+~ Sie machte etwas gut, was ein anderer getan hatte. | She was making up for something someone else had done.
+@ Die Löffel | The spoons
+j1 Trugen sie unser Wappen? // Etwas abgegriffen. | Did they bear our crest? // A little worn.
+n Hatte sie die Löffel gekauft? | Had she bought them?
+n War etwas darin versteckt? // In einem Löffel? Suppe. | Was something hidden in them? // In a spoon? Soup.
+j Waren es am Ende genau zwölf? // Danach kam sie nicht wieder. Leider. | Were there exactly twelve in the end? // After that she did not come again. A pity.
+@ Frau Lachmann | Mrs. Lachmann
+j2>1 Hatte jemand aus ihrer Familie hier gearbeitet? // Ihr Vater, einundzwanzig Jahre. | Had somebody in her family worked here? // Her father, for twenty-one years.
+n War sie Silberschmiedin? | Was she a silversmith?
+j War ihr die Sache peinlich? // Sie wurde rot bis zum Hut. | Was she embarrassed about it? // She blushed up to her hat.
+n Vergaß sie immer ihren eigenen Löffel? | Did she keep forgetting her own spoon?
+@ Die Küche | The kitchen
+n Hatte sich die Küche verzählt? // Unsere Küche zählt sogar die Erbsen. | Had the kitchen miscounted? // Our kitchen even counts the peas.
+j3>1 Legte sie den Löffel hin, wenn keiner hinsah? // Ich habe weggesehen. So lange es nötig war. | Did she put it there when nobody was looking? // I looked away. For as long as she needed.
+n Tauschte sie ihn gegen etwas anderes? | Did she swap it for something else?
+e Aß sie gern Suppe? // Nur kalte. | Did she like soup? // Only cold.
++ Ihr Vater hatte früher Löffel mitgehen lassen, und sie brachte sie heimlich zurück. | Her father had once made off with spoons, and she secretly brought them back.
+- Sie ließ ihren eigenen Löffel aus Zerstreutheit liegen. // Zwölfmal? Und immer mit unserem Wappen? | She absent-mindedly left her own spoon behind. // Twelve times? And always with our crest?
+- Sie bezahlte damit ihre Rechnung. // Sie bezahlte bar und gab Trinkgeld. | She was paying her bill with them. // She paid in cash, and tipped.
+- Sie sammelte Punkte für eine Wette. // Mit Silber wettet nur, wer keins hat. | She was collecting points for a bet. // Only people without silver bet with it.
+
+=== Zwei Zimmer | Two Rooms
+? Das Ehepaar Weidlich ist sehr glücklich verheiratet. Trotzdem nehmen die beiden bei uns immer zwei Zimmer, an den entgegengesetzten Enden des Flurs. Warum?
+? Mr. and Mrs. Weidlich are very happily married. Yet with us they always take two rooms, at opposite ends of the corridor. Why?
+! So haben sie sich kennengelernt. Damals wohnte jeder für sich, und weil sich keiner traute, schoben sie einander nachts Briefe unter der Tür durch. Einmal im Jahr machen sie es wieder so. Der Teppich im Flur hat davon eine blanke Spur.
+! That is how they met. Each was staying alone, and because neither dared to speak, they pushed letters under each other's doors at night. Once a year they do it again. It has worn a shiny track in the corridor carpet.
+* Sie haben sich hier kennengelernt. | They met here.
+* Sie schreiben einander Briefe. | They write letters to each other.
+* Sie wiederholen den Anfang ihrer Liebe. | They are repeating the beginning of their love.
+~ Es war nicht ihr erster Besuch. | It was not their first visit.
+~ Achten Sie auf den Spalt unter der Tür. | Mind the gap beneath the door.
+@ Das Paar | The couple
+n Hatten sie Streit? // Nie länger als ein Ei kocht. | Had they quarrelled? // Never for longer than it takes to boil an egg.
+n Schnarcht einer von beiden? // Beide. Es stört keinen. | Does one of them snore? // Both. Neither minds.
+j1 Waren sie schon hier, bevor sie verheiratet waren? // Im selben Flur. | Were they here before they were married? // In this very corridor.
+e Haben sie Kinder? // Vier. | Do they have children? // Four.
+@ Der Flur | The corridor
+j2 Läuft nachts einer von beiden hin und her? // Auf Strümpfen. | Does one of them go back and forth at night? // In stockinged feet.
+n Reden sie auf dem Flur miteinander? // Kein Wort. Das ist ja das Schöne. | Do they talk to each other in the corridor? // Not a word. That is the beauty of it.
+j Müssen die Zimmer weit auseinander sein? // So weit wie damals. | Do the rooms have to be far apart? // As far as they were then.
+n Verstecken sie etwas voreinander? // Nur, wer als Erster geschrieben hat. | Are they hiding something from each other? // Only who wrote first.
+@ Der Besuch | The visit
+j3>1,2 Kommen sie jedes Jahr am selben Tag? // Im Oktober. Ich halte die Zimmer frei. | Do they come on the same day every year? // In October. I keep the rooms for them.
+n Ist es billiger so? // Es ist doppelt so teuer. | Is it cheaper that way? // It costs twice as much.
+n Arbeiten sie hier? | Are they here for work?
+n Bekommen sie getrennt Besuch? | Do they each have visitors?
++ Sie haben sich hier mit Briefen unter der Tür kennengelernt und spielen es jedes Jahr nach. | They met here through letters under the door and play it out again every year.
+- Er schnarcht, und sie braucht ihren Schlaf. // Sie schnarcht lauter. | He snores, and she needs her sleep. // She snores louder.
+- Sie wollen für eine Nacht Junggesellen sein. // Dann schreibt man einander keine zwölf Seiten. | They want to be single for one night. // Then one does not write each other twelve pages.
+- Einer bewacht die Treppe, der andere den Aufzug. // Das ist meine Aufgabe, und ich bin eifersüchtig. | One guards the stairs, the other the lift. // That is my job, and I am jealous of it.
+
+=== Tanz ohne Musik | Dancing Without Music
+? Zimmer fünfzehn liegt genau über dem Tanzsaal und ist unser lautestes. Das Ehepaar Osterloh verlangt immer genau dieses, hat sich nie beschwert und tanzt abends darin. Warum?
+? Room fifteen lies right above the ballroom and is our noisiest. Mr. and Mrs. Osterloh always insist on that very room, have never complained and dance in it every evening. Why?
+! Herr und Frau Osterloh hören beide nicht. Aber die große Trommel und der Kontrabass gehen durch den Boden bis in die Fußsohlen. Sie tanzen barfuß und immer genau im Takt. Unten im Saal wären sie nur zwei von vielen, sagte sie einmal mit den Händen.
+! Neither Mr. nor Mrs. Osterloh can hear. But the big drum and the double bass come up through the floor into the soles of their feet. They dance barefoot and always exactly in time. Down in the ballroom they would be just two among many, she once said with her hands.
+* Beide können nicht hören. | Neither of them can hear.
+* Sie spüren die Musik im Boden. | They feel the music in the floor.
+* Darum tanzen sie genau dort. | That is why they dance in that very room.
+~ Klopfen Sie an, und Sie warten lange. | Knock, and you will wait a long time.
+~ Sie tanzen barfuß. | They dance barefoot.
+@ Der Lärm | The noise
+n Haben sie Watte in den Ohren? // Die brauchen sie nicht. | Do they put cotton wool in their ears? // They do not need any.
+j1 Könnten sie auch bei einem Gewitter schlafen? // Mitten darin. | Could they sleep through a thunderstorm? // Right in the middle of it.
+n Zahlen sie weniger für das laute Zimmer? // Ich habe es angeboten. Sie waren beleidigt. | Do they pay less for the noisy room? // I offered. They were offended.
+j Würde ihnen ein leises Zimmer weniger gefallen? // Es wäre für sie leer. | Would they like a quiet room less? // To them it would be empty.
+@ Der Tanz | The dancing
+j2 Haben sie dabei die Schuhe aus? // Immer. | Do they take their shoes off for it? // Always.
+j3>2 Kommt der Takt von unten? // Vom Kontrabass bis in die Zehen. | Does the rhythm come from below? // From the double bass into their toes.
+n Üben sie für einen Wettbewerb? | Are they practising for a contest?
+n Läuft im Zimmer ein Radio? | Is there a radio in the room?
+@ Die Osterlohs | The Osterlohs
+n Waren sie früher Kellner im Tanzsaal? | Did they use to be waiters in the ballroom?
+j Unterhalten sie sich mit den Händen? // Schneller, als ich mit dem Mund. | Do they talk with their hands? // Faster than I do with my mouth.
+n Mögen sie die anderen Gäste nicht? // Sie winken jedem. | Do they dislike the other guests? // They wave to everybody.
+e Sind sie schon älter? | Are they elderly?
++ Sie sind gehörlos und spüren die Musik von unten durch den Fußboden. | They are deaf and feel the music from below through the floor.
+- Sie sparen sich so den Eintritt zum Ball. // Der Ball ist für Gäste umsonst. | They save the price of the ball that way. // The ball is free for guests.
+- Sie vermissen den Lärm einer großen Stadt. // Sie wohnen in einem Dorf mit einer Kuh. | They miss the noise of a big city. // They live in a village with one cow.
+- Sie wollen den Musikern unten zeigen, wie es geht. // Durch die Decke? Das hat nur einer versucht. | They want to show the musicians how it is done. // Through the ceiling? Only one person ever tried.
+
+=== Alle im Bademantel | Everyone in Bathrobes
+? An einem Dienstag saßen alle Gäste im Bademantel beim Frühstück. Es hatte nicht gebrannt, und die Wäscherei war pünktlich. Niemand sprach darüber. Warum?
+? One Tuesday all the guests sat at breakfast in their bathrobes. There had been no fire, and the laundry was on time. Nobody said a word about it. Why?
+! Am Montag war der alte Herr Rautenberg im Bademantel heruntergekommen. Er vergisst manchmal etwas, diesmal war es der Anzug. Er merkte es am Buffet und schämte sich sehr. Am Dienstag kam er wieder herunter, im Anzug, und war der Einzige. Da hat er zum ersten Mal seit Tagen gelacht.
+! On Monday old Mr. Rautenberg had come down in his bathrobe. He sometimes forgets things, and this time it was his suit. He noticed at the buffet and was dreadfully ashamed. On Tuesday he came down again, in his suit, and was the only one. He laughed for the first time in days.
+* Am Tag davor war ein Gast im Bademantel gekommen. | The day before, a guest had come in his bathrobe.
+* Er hatte sich deswegen geschämt. | He had been ashamed of it.
+* Die anderen wollten ihn trösten. | The others wanted to comfort him.
+~ Fragen Sie nach dem Montag. | Ask about the Monday.
+~ Einer trug an dem Dienstag einen Anzug. | One man wore a suit that Tuesday.
+@ Die Gäste | The guests
+j3>1,2 Taten sie es jemandem zuliebe? // Abgesprochen im Aufzug, in drei Minuten. | Did they do it for somebody's sake? // Arranged in the lift, in three minutes.
+n Waren sie zu müde zum Anziehen? | Were they too tired to get dressed?
+n Hatte jemand ihre Koffer gestohlen? | Had somebody stolen their suitcases?
+j Hatten sie es verabredet? // Sogar der Herr von Zimmer neun, und der verabredet sich nie. | Had they arranged it? // Even the gentleman in room nine, who never arranges anything.
+@ Der Tag davor | The day before
+j1 War am Montag schon einer so erschienen? // Ein einziger. | Had somebody come down like that on Monday? // Just one.
+j2>1 War ihm das unangenehm? // Er wollte abreisen. | Did he feel bad about it? // He wanted to leave.
+n Hatte es am Montag ein Fest gegeben? | Had there been a party on Monday?
+n War am Montag das Wasser kalt? | Was the water cold on Monday?
+@ Das Frühstück | The breakfast
+n War es eine neue Vorschrift vom Direktor? // Der kam auch im Bademantel. Gestreift. | Was it a new rule from the director? // He came in a bathrobe too. A striped one.
+n Drehte jemand einen Film? | Was somebody making a film?
+j Kam an dem Dienstag doch einer im Anzug? // Frisch rasiert, mit Fliege. | Did one person come in a suit that Tuesday after all? // Freshly shaved, with a bow tie.
+e Gab es Rührei? // Es gibt immer Rührei. | Were there scrambled eggs? // There are always scrambled eggs.
++ Ein alter Herr war am Tag zuvor aus Versehen so gekommen, und keiner sollte sich mehr schämen. | An old gentleman had come like that by mistake the day before, and nobody was to feel ashamed any more.
+- Die Heizung war ausgefallen, und Bademäntel sind warm. // Dann hätten sie Mäntel genommen. Richtige. | The heating had failed, and bathrobes are warm. // Then they would have worn coats. Proper ones.
+- Es war eine Wette unter Vertretern. // Vertreter wetten nicht vor neun. | It was a bet among salesmen. // Salesmen never bet before nine.
+- Der Direktor hatte Geburtstag. // Sein Geburtstag ist geheim. Er wird fünfzig, seit Jahren. | It was the director's birthday. // His birthday is a secret. He has been turning fifty for years.
+
+=== Jeden Abend ein anderer | A New Name Every Evening
+? Herr Blaschke trug sich jeden Abend unter einem anderen Namen ins Gästebuch ein. Morgens fragte er mich beiläufig, wer gestern alles gekommen sei. Warum?
+? Every evening Mr. Blaschke signed the guest book under a different name. In the morning he would casually ask me who had arrived the day before. Why?
+! Herr Blaschke schreibt Romane, und sein neuer Held hatte noch keinen Namen. Er wollte wissen, welcher im Gedächtnis bleibt. Am achten Morgen sagte ich, ohne nachzusehen: Balduin Sturmhut. Seitdem gibt es sieben Bände mit Balduin Sturmhut, und ich bekomme jeden umsonst.
+! Mr. Blaschke writes novels, and his new hero did not have a name yet. He wanted to know which one would stick. On the eighth morning I said, without looking it up: Balduin Stormhat. There are now seven volumes of Balduin Stormhat, and I get each one free.
+* Er war Schriftsteller. | He was a writer.
+* Er suchte einen Namen für seinen Helden. | He was looking for a name for his hero.
+* Er prüfte, welchen Namen ich mir merke. | He was testing which name I would remember.
+~ Er freute sich, als ich mich an einen Namen erinnerte. | He was delighted when I remembered one of the names.
+~ Unter seinem Bett lagen fünfhundert leere Seiten. | Five hundred blank pages lay under his bed.
+@ Die Namen | The names
+n Gehörten sie echten Leuten? // Ich habe im Telefonbuch nachgesehen. | Did they belong to real people? // I checked in the telephone directory.
+j3 Wollte er wissen, ob ich mir einen merke? // Einen einzigen von acht. | Did he want to know whether I would remember one? // One single name out of eight.
+n Waren es Namen von früheren Gästen? | Were they names of former guests?
+j2>1 Suchte er den besten von allen? // Für jemanden, den es noch nicht gab. | Was he looking for the best of them all? // For somebody who did not exist yet.
+@ Herr Blaschke | Mr. Blaschke
+n War er auf der Flucht? // Höchstens vor seinem Verleger. | Was he on the run? // At most from his publisher.
+j1 Saß er den ganzen Tag an der Schreibmaschine? // Bis das Farbband riss. | Did he sit at a typewriter all day? // Until the ribbon tore.
+n War er vergesslich? | Was he forgetful?
+n Kontrollierte er unser Hotel? // Das hat mich eine Nacht Schlaf gekostet. Nein. | Was he inspecting our hotel? // That cost me a night's sleep. No.
+@ Das Gästebuch | The guest book
+n Wollte er jemanden darin finden? | Was he looking for someone in it?
+n Verstellte er seine Schrift? | Did he disguise his handwriting?
+j Hätte es auch jedes andere Hotel sein können? // Aber keines mit so gutem Gedächtnis. | Could it have been any other hotel? // But none with such a good memory.
+e Zahlte er jeden Abend neu? | Did he pay again every evening?
++ Er war Schriftsteller und wollte wissen, welcher Name für seinen Helden hängen bleibt. | He was a writer and wanted to know which name for his hero would stick.
+- Er war ein Schwindler, der nie zahlte. // Er zahlte im Voraus. Mit Trinkgeld. | He was a swindler who never paid. // He paid in advance. With a tip.
+- Er suchte einen verschollenen Bruder. // Dann hätte er nach einem Namen gefragt, nicht nach allen. | He was looking for a long-lost brother. // Then he would have asked for one name, not all.
+- Er war Schauspieler und übte Rollen. // Er sprach mit allen Namen gleich. Leise und mit Husten. | He was an actor practising parts. // He spoke the same under every name. Softly, with a cough.
+
+=== Der Faden | The Thread
+? Jeden Morgen fand das Zimmermädchen in Zimmer achtzehn einen langen Faden, gespannt vom Bett zur Tür und weiter zum Waschtisch. Herr Thalbach bat, ihn hängen zu lassen. Warum?
+? Every morning the chambermaid found a long thread in room eighteen, stretched from the bed to the door and on to the washstand. Mr. Thalbach asked her to leave it up. Why?
+! Herr Thalbach ist blind. Zu Hause kennt er jeden Schritt, in einem fremden Zimmer nicht. Er spannte den Faden am ersten Abend und ließ die Hand daran entlanglaufen. Am letzten Tag brauchte er ihn nicht mehr. Er wickelte ihn auf und steckte ihn für das nächste Hotel ein.
+! Mr. Thalbach is blind. At home he knows every step, in a strange room he does not. He stretched the thread on the first evening and let his hand run along it. By the last day he no longer needed it. He wound it up and pocketed it for the next hotel.
+* Er konnte nicht sehen. | He could not see.
+* Der Faden zeigte ihm den Weg. | The thread showed him the way.
+* Das Zimmer war ihm fremd. | The room was strange to him.
+~ Er ließ nie das Licht brennen. | He never left the light on.
+~ Der Faden hing auf der Höhe seiner Hand. | The thread hung at the height of his hand.
+@ Der Faden | The thread
+n Sollte er jemanden zum Stolpern bringen? // Er hing viel zu hoch. | Was it meant to trip somebody up? // It hung far too high.
+j2>1 Fasste er ihn beim Gehen an? // Ganz leicht, mit zwei Fingern. | Did he touch it as he walked? // Very lightly, with two fingers.
+n Trocknete er Wäsche daran? // Ein Faden trägt kein Hemd. | Did he dry his washing on it? // A thread will not hold a shirt.
+n Hing eine Klingel daran? | Was there a bell on it?
+@ Das Zimmer | The room
+j3 Hätte er den Faden zu Hause nicht gebraucht? // Zu Hause kennt er jede Diele. | Would he not have needed the thread at home? // At home he knows every floorboard.
+n Fehlte etwas im Zimmer? | Was anything missing in the room?
+j Durfte niemand die Möbel verrücken? // Darum hat er gleich als Erstes gebeten. | Was nobody allowed to move the furniture? // It was the first thing he asked.
+e Gingen die Fenster zum Hof? | Did the windows look onto the yard?
+@ Herr Thalbach | Mr. Thalbach
+j1 War es ihm gleich, ob die Lampe brannte? // Völlig gleich. Er hat gespart. | Was it all the same to him whether the lamp was on? // Entirely. It saved us money.
+n War er Schneider? | Was he a tailor?
+n Hatte er Angst vor Einbrechern? | Was he afraid of burglars?
+n War er vergesslich? // Er kannte mich nach einem Jahr noch am Schritt. | Was he forgetful? // After a year he still knew me by my step.
++ Er war blind und fand sich an dem Faden im fremden Zimmer zurecht. | He was blind and found his way around the strange room along the thread.
+- Er wollte merken, ob jemand das Zimmer betritt. // Das Mädchen kam jeden Tag. Er bot ihr Bonbons an. | He wanted to know if anybody entered. // The maid came every day. He offered her sweets.
+- Er maß das Zimmer für eine neue Tapete aus. // Dafür nimmt man einen Zollstock. | He was measuring the room for new wallpaper. // One uses a yardstick for that.
+- Er züchtete eine Spinne. // Meine Knie sind weich geworden, nur weil Sie fragen. Nein. | He was breeding a spider. // My knees went weak just at the question. No.
+
+=== Schnee im Juli | Snow in July
+? Im Juli rief Herr Kipfel jeden Abend um sieben zu Hause an und erzählte, er stecke im Schnee. Manchmal war auch ein Bär dabei. Seine Frau wusste, dass es nicht stimmt, und freute sich. Warum?
+? In July Mr. Kipfel telephoned home at seven every evening and said that he was stuck in the snow. Sometimes there was a bear as well. His wife knew it was not true, and she was glad. Why?
+! Am anderen Ende hörte seine Tochter zu, sie ist fünf. Ohne eine Geschichte schläft sie nicht ein. Also reiste Herr Kipfel jeden Abend am Telefon ein Stück weiter durch das Eis. In Wahrheit verkaufte er Knöpfe. Den Bären habe ich gemacht, hinten am Pult, mit einem Kissen vor dem Mund.
+! His daughter was listening at the other end. She is five, and she will not fall asleep without a story. So every evening Mr. Kipfel travelled a little further through the ice by telephone. In truth he was selling buttons. I did the bear, behind the desk, with a pillow over my mouth.
+* Ein Kind hörte zu. | A child was listening.
+* Es war eine Gutenachtgeschichte. | It was a bedtime story.
+* Er war auf Reisen und nicht zu Hause. | He was travelling and not at home.
+~ Es war immer sieben Uhr abends. | It was always seven in the evening.
+~ Wer glaubt an Bären am Telefon? | Who believes in bears on the telephone?
+@ Der Schnee | The snow
+n Gab es im Juli wirklich Schnee? // Es waren dreißig Grad im Schatten. | Was there really snow in July? // It was ninety in the shade.
+j2>1 Dachte er sich alles aus? // Jeden Abend ein Stück weiter. | Did he make it all up? // A little further every evening.
+n War Schnee ein Geheimwort? | Was snow a code word?
+n War er Wetterforscher? | Was he a weather researcher?
+@ Der Anruf | The call
+j1 Hörte noch jemand anders zu als seine Frau? // Mit offenem Mund. | Was somebody listening besides his wife? // Open-mouthed.
+j Musste es um sieben sein? // Um halb acht wäre es zu spät. | Did it have to be at seven? // Half past would have been too late.
+n Wollte er etwas verheimlichen? | Did he want to conceal something?
+n Hörte die Polizei mit? // Nur ich. Aus Versehen, jeden Abend. | Were the police listening in? // Only I was. By accident, every evening.
+@ Herr Kipfel | Mr. Kipfel
+j3 Wäre er lieber zu Hause gewesen? // Er zählte die Tage am Kalender hinter mir. | Would he rather have been at home? // He counted the days on the calendar behind me.
+n Log er auch andere an? // Mir hat er sogar die Knöpfe gezeigt, die kaputt waren. | Did he lie to others too? // He even showed me the buttons that were broken.
+n Hatte er zu viel Sonne abbekommen? | Had he had too much sun?
+e Verkaufte er etwas? // Knöpfe. | Did he sell something? // Buttons.
++ Er erzählte seiner kleinen Tochter am Telefon jeden Abend eine Gutenachtgeschichte. | He was telling his little daughter a bedtime story over the telephone every evening.
+- Er wollte nicht nach Hause und suchte eine Ausrede. // Er hat vom ersten Tag an Heimweh gehabt. | He did not want to go home and needed an excuse. // He was homesick from the first day.
+- Er spielte mit seiner Frau ein Rätselspiel. // Sie kannte jede Lösung. | He was playing a guessing game with his wife. // She knew every answer.
+- Er las aus einem Buch vor, das er übersetzte. // Er hatte nur ein Buch dabei, und darin standen Knöpfe. | He was reading from a book he was translating. // He had only one book with him, and it was about buttons.
+
+=== Das warme Ei | The Warm Egg
+? Frau Bellmann ließ sich jeden Morgen ein frisch gekochtes Ei geben und nahm es mit hinaus. Mittags brachte sie es heil zurück. Am nächsten Tag wollte sie wieder eines. Warum?
+? Every morning Mrs. Bellmann asked for a freshly boiled egg and took it out with her. At noon she brought it back unbroken. The next day she wanted another. Why?
+! Frau Bellmann ist Geigerin und musste jeden Morgen durch die Kälte zur Probe laufen. Mit steifen Fingern kann man nicht spielen. Ein heißes Ei in der Manteltasche hält eine gute halbe Stunde warm. Mittags war es kalt, und unsere Katze bekam es.
+! Mrs. Bellmann is a violinist and had to walk to rehearsal through the cold every morning. You cannot play with stiff fingers. A hot egg in the coat pocket stays warm for a good half hour. By noon it was cold, and our cat had it.
+* Sie trug das Ei in der Manteltasche. | She carried the egg in her coat pocket.
+* Es wärmte ihre Hände. | It warmed her hands.
+* Sie spielte Geige und brauchte bewegliche Finger. | She played the violin and needed nimble fingers.
+~ Es war Winter, und sie ging zu Fuß. | It was winter, and she went on foot.
+~ Sie hatte einen schmalen Kasten unter dem Arm. | She had a slender case under her arm.
+@ Das Ei | The egg
+n Wollte sie es unterwegs essen? // Sie mochte keine Eier. | Did she mean to eat it on the way? // She did not care for eggs.
+j Musste es heiß sein? // Direkt aus dem Topf. | Did it have to be hot? // Straight from the pan.
+j1 Trug sie es in der Tasche? // Links. Rechts war der Schlüssel. | Did she carry it in her pocket? // On the left. The key was on the right.
+n Malte sie es an? | Did she paint it?
+@ Der Weg | The walk
+j2>1 War ihr unterwegs kalt? // Vor allem an einer Stelle. | Was she cold on the way? // In one place above all.
+n Fütterte sie damit ein Tier? // Erst mittags. Unsere Katze. | Did she feed it to an animal? // Only at noon. Our cat.
+n Gab sie das Ei jemandem? | Did she give the egg to anybody?
+e War es ein weiter Weg? // Eine gute halbe Stunde. | Was it a long way? // A good half hour.
+@ Frau Bellmann | Mrs. Bellmann
+j3 Brauchte sie für ihre Arbeit geschickte Hände? // Alle zehn Finger, und jeden für sich. | Did she need skilful hands for her work? // All ten fingers, each on its own.
+n War sie Köchin? | Was she a cook?
+n Übte sie Eierlaufen? // Dann hätte sie einen Löffel verlangt. | Was she training for an egg race? // Then she would have asked for a spoon.
+n Hatte sie Handschuhe verloren? // Sie trug sogar zwei Paar. | Had she lost her gloves? // She even wore two pairs.
++ Sie war Geigerin und wärmte sich auf dem Weg zur Probe die Finger daran. | She was a violinist and warmed her fingers on it on the way to rehearsal.
+- Sie legte es einer Henne ins Nest. // Gekocht? Die Henne hätte lange gewartet. | She put it in a hen's nest. // Boiled? The hen would have had a long wait.
+- Sie zeichnete Stillleben mit Ei. // Die Künstler nehmen den Obstkorb. | She drew still lifes with an egg. // The artists take the fruit bowl.
+- Der Arzt hatte ihr Eier verordnet, und sie schummelte. // Dann hätte sie es nicht zurückgebracht. | The doctor had prescribed eggs, and she was cheating. // Then she would not have brought it back.
+
+=== Zu leise | Too Quiet
+? Kammersänger Haberland wohnte vier Tage bei uns und machte kein Geräusch. Am dritten Tag beschwerten sich die Nachbarn bei mir. Worüber?
+? The celebrated tenor Haberland stayed with us for four days and did not make a sound. On the third day his neighbours came to me and complained. What about?
+! Über die Stille. Sie hatten die Zimmer neben ihm gebucht, um ihn üben zu hören, und zwar umsonst. Der Kammersänger aber schonte seine Stimme und schrieb sogar das Frühstück auf Zettel. Am letzten Morgen stellte er sich in den Flur und sang für alle ein Lied. Danach war niemand mehr böse.
+! About the silence. They had booked the rooms next to his so as to hear him practise, free of charge. But the tenor was resting his voice and even wrote his breakfast order on slips of paper. On the last morning he stood in the corridor and sang them all a song. After that nobody was cross.
+* Es war den Nachbarn zu still. | It was too quiet for the neighbours.
+* Sie wollten ihn umsonst singen hören. | They wanted to hear him sing for free.
+* Er schonte seine Stimme. | He was resting his voice.
+~ Es war wirklich vollkommen still. Das war das Schlimme. | It really was perfectly quiet. That was the trouble.
+~ Die Nachbarn hatten ihre Zimmer nicht zufällig genommen. | The neighbours had not taken those rooms by chance.
+@ Die Beschwerde | The complaint
+n Ging es um Lärm? // Um das Gegenteil. | Was it about noise? // About the opposite.
+j1 Waren sie enttäuscht? // Bitter enttäuscht. | Were they disappointed? // Bitterly.
+n Roch es auf dem Flur? | Was there a smell in the corridor?
+n Hatte er sie nicht gegrüßt? // Er verbeugte sich vor jedem. | Had he failed to greet them? // He bowed to everyone.
+@ Die Nachbarn | The neighbours
+j2>1 Hatten sie die Zimmer neben ihm mit Absicht genommen? // Und einen Aufpreis geboten. | Had they taken the rooms beside his on purpose? // And offered extra.
+n Waren sie auch Sänger? | Were they singers too?
+n Kannten sie ihn von früher? | Did they know him from the past?
+e Waren es viele? // Vier Zimmer, sechs Ohrenpaare. | Were there many of them? // Four rooms, six pairs of ears.
+@ Der Kammersänger | The tenor
+j3 Sprach er auch mit mir nicht? // Er schrieb Zettel. Sehr schöne Schrift. | Did he not speak to me either? // He wrote notes. Beautiful handwriting.
+n War er gar nicht der echte? // Seine Zettel habe ich aufgehoben. | Was he not the real one? // I have kept his notes.
+n War er abgereist? | Had he left?
+n War er böse auf die Nachbarn? | Was he angry with the neighbours?
++ Über die Stille, denn sie hatten gehofft, ihn umsonst singen zu hören. | About the silence, because they had hoped to hear him sing for free.
+- Über seine Schuhe, die nachts knarrten. // Er ging auf Socken. | About his shoes, which creaked at night. // He went about in socks.
+- Dass er allen den Aufzug wegnahm. // Er nahm die Treppe. Gut für die Lunge. | That he hogged the lift. // He took the stairs. Good for the lungs.
+- Dass ein Schwindler sich als er ausgab. // Er war es. Ich habe es am letzten Morgen gehört. | That an impostor was passing himself off as him. // It was him. I heard it on the last morning.
+
+=== Vier Geburtstage | Four Birthdays
+? Fräulein Sperling bestellte an vier Abenden hintereinander einen Geburtstagskuchen. Jedes Mal war es ihr eigener Geburtstag, und jedes Mal stimmte es fast. Warum?
+? Miss Sperling ordered a birthday cake on four evenings in a row. Each time it was her own birthday, and each time that was almost true. Why?
+! Fräulein Sperling ist am neunundzwanzigsten Februar geboren. Diesen Tag gibt es nur alle vier Jahre. In diesem Jahr war es so weit, und sie holte die anderen drei gleich mit nach. Am vierten Abend feierten schon elf Leute mit, und ich habe die Kerzen gezählt.
+! Miss Sperling was born on the twenty-ninth of February. That day comes only once in four years. This year it was due, and she caught up on the other three as well. By the fourth evening eleven people were celebrating with her, and I counted the candles.
+* Ihr Geburtstag ist nicht jedes Jahr. | Her birthday does not come every year.
+* Sie ist an einem Schalttag geboren. | She was born on a leap day.
+* Sie holte die ausgefallenen Feste nach. | She was making up for the missed parties.
+~ Sehen Sie in den Kalender. | Look at the calendar.
+~ Drei der Kuchen kamen zu spät. | Three of the cakes were late.
+@ Die Kuchen | The cakes
+n War jeder für jemand anderen? // Alle für sie. | Was each for somebody else? // All for her.
+j Standen verschieden viele Kerzen darauf? // Jeden Abend eine mehr. | Did they have different numbers of candles? // One more each evening.
+n Verkaufte sie die Kuchen? | Did she sell the cakes?
+e Waren es Schokoladenkuchen? // Der dritte war Zitrone. | Were they chocolate cakes? // The third was lemon.
+@ Der Geburtstag | The birthday
+j1 Musste sie sonst oft darauf verzichten? // Drei von vier Malen. | Did she usually have to go without? // Three times out of four.
+j2>1 Hatte es mit dem Kalender zu tun? // Mit dem Februar. | Did it have to do with the calendar? // With February.
+n Log sie, um Kuchen zu bekommen? // Kuchen bekommt man bei mir auch so. | Did she lie to get cake? // You can have cake from me without that.
+n Wusste sie nicht, wann sie geboren war? | Did she not know when she was born?
+@ Fräulein Sperling | Miss Sperling
+j3>1 Holte sie etwas nach? // Drei Jahre auf einmal. | Was she catching up on something? // Three years at once.
+n Hatte sie drei Schwestern? | Did she have three sisters?
+n Feierte sie allein? // Am ersten Abend noch. | Did she celebrate alone? // Only on the first evening.
+n Reiste sie um die Welt? | Was she travelling round the world?
++ Sie war am neunundzwanzigsten Februar geboren und feierte die ausgefallenen Jahre nach. | She was born on the twenty-ninth of February and celebrated the missed years as well.
+- Sie war Vierling, und ihre Geschwister kamen nicht. // Dann hätte ein großer Kuchen genügt. | She was a quadruplet, and the others did not come. // Then one big cake would have done.
+- Sie testete Kuchen für ein Backbuch. // Sie hat nicht einmal nach dem Rezept gefragt. Die Köchin schmollt noch. | She was testing cakes for a cookbook. // She did not even ask for the recipe. The cook is still sulking.
+- Sie wollte jeden Abend besungen werden. // Ich habe gesungen. Danach wollte sie nur noch Kuchen. | She wanted to be sung to every evening. // I sang. After that she only wanted cake.
+
+=== Die Zeitung von gestern | Yesterday's Paper
+? Herr Nestler wollte immer nur die Zeitung von gestern. Die von heute lag umsonst daneben, und er schob sie weg wie einen kalten Fisch. Warum?
+? Mr. Nestler only ever wanted yesterday's paper. Today's lay beside it for free, and he pushed it away like a cold fish. Why?
+! Herr Nestler regt sich leicht auf. Früher las er morgens die Nachrichten und machte sich den ganzen Tag Sorgen. Dann fiel ihm auf: Was gestern in der Zeitung stand, habe ich schon überlebt. Seitdem liest er mit einem Tag Abstand und schläft wie ein Kind.
+! Mr. Nestler is easily upset. He used to read the news in the morning and worry all day long. Then it struck him: whatever was in yesterday's paper, I have already survived. Since then he has read it one day late and slept like a child.
+* Nachrichten machten ihm Sorgen. | The news made him worry.
+* Was gestern war, ist schon überstanden. | Whatever happened yesterday is already over.
+* Er liest mit Absicht einen Tag später. | He reads a day late on purpose.
+~ Er las sie von vorn bis hinten und lächelte immer mehr. | He read it from front to back and smiled more and more.
+~ Fragen Sie nach seinen Nerven. | Ask about his nerves.
+@ Die Zeitung | The newspaper
+n Suchte er etwas Bestimmtes darin? // Er las alles, auch das Wetter. | Was he looking for something particular in it? // He read everything, even the weather.
+n Wollte er die Lösung vom Kreuzworträtsel? // Er löst nie. Zu aufregend. | Did he want the crossword solution? // He never does them. Too exciting.
+j2>1 Gefiel ihm, dass alles darin schon vorbei war? // Genau das. | Did he like that everything in it was over? // Precisely.
+n War sie billiger? // Die von heute ist umsonst. | Was it cheaper? // Today's is free.
+@ Die von heute | Today's paper
+j Fürchtete er, was darin steht? // Er sah nicht einmal die Überschrift an. | Was he afraid of what was in it? // He would not even look at the headline.
+j3>1 Las er sie doch noch, nur später? // Am nächsten Morgen, mit Genuss. | Did he read it after all, only later? // The next morning, with relish.
+n Hatte jemand sie schon zerknittert? // Ich bügle sie. | Had somebody crumpled it already? // I iron them.
+n Schrieb er selbst für die Zeitung? | Did he write for the paper himself?
+@ Herr Nestler | Mr. Nestler
+j1 Regte er sich schnell auf? // Einmal über einen Bericht vom Hagel. In China. | Was he easily upset? // Once over a report about hail. In China.
+n War er selbst von gestern? // Das wollte ich nie fragen. | Was he a man of yesterday himself? // I never liked to ask.
+n Sammelte er alte Zeitungen? // Er gab sie gefaltet zurück. | Did he collect old newspapers? // He gave them back folded.
+e War er Frühaufsteher? | Was he an early riser?
++ Neuigkeiten machten ihm Sorgen, und was gestern war, hatte er schon überstanden. | News worried him, and whatever happened yesterday he had already survived.
+- Er wollte die Lösungen der Rätsel vergleichen. // Rätsel regen ihn auf. | He wanted to compare the puzzle solutions. // Puzzles upset him.
+- Er war einen Tag lang bewusstlos gewesen und holte auf. // Dann hätte er irgendwann die von heute genommen. | He had been unconscious for a day and was catching up. // Then he would have reached today's at some point.
+- Er wickelte darin sein Brot ein. // Das Brot wickle ich ein. In frisches Papier. | He wrapped his sandwiches in it. // I wrap the sandwiches. In fresh paper.
+
+=== Der leere Käfig | The Empty Cage
+? Frau Wohlgemuth reiste mit einem leeren Vogelkäfig an. Sie stellte ihn auf den Balkon, die Tür weit offen, und wartete drei Tage. Warum?
+? Mrs. Wohlgemuth arrived with an empty birdcage. She set it on the balcony with its door wide open and waited for three days. Why?
+! Im Sommer davor war ihr hier der Kanarienvogel Karlchen vom Balkon geflogen. Sie glaubte, dass er zurückfindet, wenn der Käfig dasteht. Am dritten Morgen saß er darin. Was sie nicht wusste: Ich hatte ihn seit September gefüttert, und wir hatten uns beide an die Nachtschicht gewöhnt.
+! The summer before, her canary Charlie had flown off this very balcony. She believed that he would find his way back if the cage stood there. On the third morning he was sitting in it. What she did not know: I had been feeding him since September, and we had both got used to the night shift.
+* Ihr war hier ein Vogel entflogen. | A bird of hers had flown away here.
+* Sie hoffte, dass er zurückkommt. | She hoped he would come back.
+* Er war in der Nähe geblieben. | He had stayed nearby.
+~ Der Käfig war nicht immer leer. | The cage had not always been empty.
+~ Fragen Sie auch mich, was ich weiß. | Ask me what I know, too.
+@ Der Käfig | The cage
+j1 Hatte darin einmal jemand gewohnt? // Gelb, laut, eingebildet. | Had somebody once lived in it? // Yellow, loud, conceited.
+n Wollte sie einen wilden Vogel fangen? | Did she want to catch a wild bird?
+n War er ein Geschenk? | Was it a present?
+j Lag Futter darin? // Hanf und ein Stück Apfel. | Was there food in it? // Hemp seed and a piece of apple.
+@ Der Balkon | The balcony
+j Musste es genau dieser Balkon sein? // Sie hatte ihn seit einem Jahr vorbestellt. | Did it have to be this very balcony? // She had booked it a year ahead.
+j2>1 Wartete sie auf einen Bestimmten? // Er hieß Karlchen. | Was she waiting for a particular one? // His name was Charlie.
+n Wollte sie den Käfig lüften? | Did she want to air the cage?
+e War es warm draußen? | Was it warm outside?
+@ Der Nachtportier | The night porter
+j3>1 Hatte ich ihn in der Zwischenzeit gesehen? // Jeden Abend. Er saß auf dem Schlüsselbrett. | Had I seen him in the meantime? // Every evening. He sat on the key board.
+n Hatte ich ihn aus dem Käfig gelassen? // Wie können Sie so etwas denken. | Had I let him out of the cage? // How can you think such a thing.
+n War ich gegen Vögel im Haus? // Seit September nicht mehr. | Was I against birds in the house? // Not since September.
+n Habe ich ihr davon erzählt? // Erst heute Ihnen. | Did I tell her about it? // You are the first.
++ Ihr Vogel war im Jahr davor hier entflogen, und sie hoffte, dass er in den Käfig zurückkehrt. | Her bird had flown away here the year before, and she hoped it would return to the cage.
+- Sie war Zauberin, und der Vogel war gut versteckt. // Dann hätte ich Eintritt verlangt. | She was a magician, and the bird was well hidden. // Then I would have charged admission.
+- Sie wollte beweisen, dass Freiheit schöner ist. // Dafür braucht man keinen Balkon mit Frühstück. | She wanted to prove that freedom is better. // One does not need a balcony with breakfast for that.
+- Sie wollte im Käfig Blumen ziehen. // Bei der offenen Tür? Die Tauben hätten sich gefreut. | She wanted to grow flowers in it. // With the door open? The pigeons would have been delighted.

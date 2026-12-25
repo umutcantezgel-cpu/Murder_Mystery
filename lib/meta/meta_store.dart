@@ -10,6 +10,7 @@ import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
 import '../geruecht/stand.dart';
+import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
 import '../unruh/stand.dart';
 import '../zeitung/stand.dart';
@@ -767,8 +768,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Hotel Sonderbar“: welche Schlüssel golden sind, und was in der Runde schon erzählt wurde.
+  Hotelstand get hotel => Hotelstand(switch (_get('hotel')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('hotel', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht und dem Haus Unruh. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh und dem Hotel Sonderbar. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -786,6 +793,7 @@ class MetaStore extends ChangeNotifier {
       augenzeuge.sterne,
       geruecht.sterne,
       unruh.alleSterne,
+      hotel.alleSterne,
     ].fold(0, (n, s) => n + s);
   }
 

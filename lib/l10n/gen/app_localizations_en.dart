@@ -18014,4 +18014,268 @@ class LEn extends L {
   @override
   String get kasse_spruch_wieder =>
       'There you are again! Your stub is in the biscuit tin, with all the others.';
+
+  @override
+  String get hotel_titel => 'Hotel Peculiar';
+
+  @override
+  String get hotel_unter =>
+      'The night porter knows a strange story about every room. Question him: he only ever answers yes or no.';
+
+  @override
+  String get hotel_zeile =>
+      'Mrs. Findeisen had three pillows sent up every evening and slept on none of them. Why? The night porter knows, and he only says yes or no.';
+
+  @override
+  String get hotel_marke => 'On your own or with everyone at the table';
+
+  @override
+  String get hotel_hin => 'To the front desk';
+
+  @override
+  String get hotel_in_runde => 'As a group';
+
+  @override
+  String hotel_plakat_stand(int n) {
+    return '$n/49 rooms';
+  }
+
+  @override
+  String get hotel_gruss =>
+      'Good evening. Leise is the name, I am the night porter here. At three in the morning there is time for stories. You may ask me anything I can answer with yes or no.';
+
+  @override
+  String get hotel_wieder => 'There you are again. I have kept a key for you.';
+
+  @override
+  String get hotel_alle =>
+      'You know every room in the house now. And me as well.';
+
+  @override
+  String get hotel_stock_1 => 'First floor';
+
+  @override
+  String get hotel_stock_2 => 'Second floor';
+
+  @override
+  String get hotel_stock_3 => 'Third floor';
+
+  @override
+  String get hotel_stock_4 => 'Fourth floor';
+
+  @override
+  String hotel_zimmer(int n) {
+    return 'Room $n';
+  }
+
+  @override
+  String get hotel_erster => 'Take the first key';
+
+  @override
+  String hotel_weiter(int n) {
+    return 'Go on with room $n';
+  }
+
+  @override
+  String get hotel_letzter => 'The key without a room';
+
+  @override
+  String get hotel_letzter_zu =>
+      'That one? The carpenter put up one hook too many.';
+
+  @override
+  String get hotel_tee => 'A cup of tea with Mr. Leise';
+
+  @override
+  String hotel_tee_zu(int n) {
+    return 'Tea with Mr. Leise, $n more to go';
+  }
+
+  @override
+  String get hotel_tee_weiter => 'And then?';
+
+  @override
+  String get hotel_tee_ende => 'Good night, Mr. Leise';
+
+  @override
+  String get hotel_ja => 'Yes';
+
+  @override
+  String get hotel_nein => 'No';
+
+  @override
+  String get hotel_egal => 'Makes no difference';
+
+  @override
+  String get hotel_egal_kurz => 'Neither';
+
+  @override
+  String get hotel_buch => 'Guest book';
+
+  @override
+  String get hotel_buch_leer => 'Still blank';
+
+  @override
+  String hotel_notiert(String was) {
+    return 'Now in the guest book: $was';
+  }
+
+  @override
+  String get hotel_nochmal => 'Tell me again';
+
+  @override
+  String get hotel_ich_weiss => 'I know!';
+
+  @override
+  String get hotel_wink => 'Hint for one star';
+
+  @override
+  String get hotel_winke_aus => 'No more hints';
+
+  @override
+  String get hotel_nun => 'Well? What was going on?';
+
+  @override
+  String get hotel_sagen => 'That is it!';
+
+  @override
+  String get hotel_noch_fragen => 'Ask something else';
+
+  @override
+  String hotel_frei(int n) {
+    return '$n more questions for full stars';
+  }
+
+  @override
+  String get hotel_frei_1 => 'One more question for full stars';
+
+  @override
+  String get hotel_frei_0 => 'The next question costs a star';
+
+  @override
+  String hotel_gefragt(int n) {
+    return '$n questions asked';
+  }
+
+  @override
+  String get hotel_gefragt_1 => 'One question asked';
+
+  @override
+  String get hotel_fehlt => 'Something is still missing here';
+
+  @override
+  String get hotel_neu => 'new';
+
+  @override
+  String get hotel_so_wars => 'How it was';
+
+  @override
+  String hotel_naechstes(int n) {
+    return 'Next key: $n';
+  }
+
+  @override
+  String get hotel_brett => 'To the key board';
+
+  @override
+  String get hotel_wieder_fragen => 'Question him again';
+
+  @override
+  String get hotel_runde_unter =>
+      'One of you is the night porter and knows the answer. Everyone else asks.';
+
+  @override
+  String get hotel_runde_1 =>
+      'Whoever holds the device is the night porter, reads the riddle aloud, and is the only one to see the answer.';
+
+  @override
+  String get hotel_runde_2 =>
+      'Everyone else asks whatever they like. The porter only says yes, no or “makes no difference”, and taps along.';
+
+  @override
+  String get hotel_runde_3 =>
+      'Whoever is first to tell the whole story gets the device and the next key.';
+
+  @override
+  String get hotel_runde_auto =>
+      'Works in the car, too, and with any number of people.';
+
+  @override
+  String get hotel_drei => 'Which key shall it be?';
+
+  @override
+  String get hotel_drei_text =>
+      'From now on only the night porter looks at the device.';
+
+  @override
+  String get hotel_andere => 'Other keys';
+
+  @override
+  String get hotel_vorlesen => 'Read this out loud';
+
+  @override
+  String get hotel_aufloesung => 'The answer, for your eyes only';
+
+  @override
+  String get hotel_abhaken => 'Tick what they have found out';
+
+  @override
+  String get hotel_wink_vor => 'Read out a hint';
+
+  @override
+  String get hotel_geloest_knopf => 'Solved!';
+
+  @override
+  String get hotel_aufgeben => 'Give the answer';
+
+  @override
+  String hotel_runde_geschafft(int n) {
+    return 'Solved with $n questions';
+  }
+
+  @override
+  String hotel_runde_verraten(int n) {
+    return 'Told after $n questions';
+  }
+
+  @override
+  String get hotel_urteil_1 => 'Wide awake! Mr. Leise tips his cap.';
+
+  @override
+  String get hotel_urteil_2 => 'Well asked. The door opens.';
+
+  @override
+  String get hotel_urteil_3 => 'It took a while, but the night is long.';
+
+  @override
+  String get hotel_urteil_4 => 'This time Mr. Leise keeps the key.';
+
+  @override
+  String get hotel_vorlesen_loesung => 'Now read everyone what really happened';
+
+  @override
+  String get hotel_naechster_portier => 'Next night porter';
+
+  @override
+  String get hotel_heute => 'Told tonight';
+
+  @override
+  String get hotel_bild =>
+      'Behind the desk stands a small night porter with a moustache and a cap, the key board behind him.';
+
+  @override
+  String get hotel_glocke => 'Ring the bell';
+
+  @override
+  String get hotel_glocke_1 => 'I am standing right in front of you.';
+
+  @override
+  String get hotel_glocke_2 => 'Quietly, please. The house is asleep.';
+
+  @override
+  String get hotel_glocke_3 => 'The bell is for emergencies. And for children.';
+
+  @override
+  String get hotel_glocke_4 =>
+      'Now the cat is awake. She will hold it against you.';
 }

@@ -24,6 +24,9 @@ import 'package:mordakte/geruecht/seite.dart';
 import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
 import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
+import 'package:mordakte/hotel/hotel_seite.dart';
+import 'package:mordakte/hotel/nachtpult.dart';
+import 'package:mordakte/hotel/vorrat.dart';
 import 'package:mordakte/augenzeuge/gesicht.dart';
 import 'package:mordakte/augenzeuge/tischrunde.dart';
 import 'package:mordakte/augenzeuge/vorrat.dart';
@@ -316,6 +319,17 @@ void main() {
       }
       expect(find.byType(Tischrunde), findsOneWidget);
       await w.laufe(const Duration(milliseconds: 600));
+    });
+    // Die drei Kissen, nach zwei Fragen: Mehr als ein Schrank ist noch nicht verraten.
+    motiv('hotel', (w) async {
+      final vorrat = (await w.t.runAsync(() => Hotelvorrat.laden(sprache)))!;
+      await w.zeige(HotelSeite(zurueck: '/', vorrat: vorrat));
+      w.t.state<HotelSeiteState>(find.byType(HotelSeite)).nimm(1);
+      await w.laufe(const Duration(milliseconds: 600));
+      for (final i in const [0, 1]) {
+        w.t.state<NachtpultState>(find.byType(Nachtpult)).frage(i);
+        await w.laufe(const Duration(seconds: 1));
+      }
     });
     // Was aus der Gräfin in der Badewanne geworden ist, steht morgen in der Zeitung.
     motiv('geruecht', (w) async {

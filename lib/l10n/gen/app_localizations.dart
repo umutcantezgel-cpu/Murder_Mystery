@@ -29032,6 +29032,468 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.'**
   String get kasse_spruch_wieder;
+
+  /// No description provided for @hotel_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hotel Sonderbar'**
+  String get hotel_titel;
+
+  /// No description provided for @hotel_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nachtportier kennt zu jedem Zimmer eine seltsame Geschichte. Fragt ihn aus: Er antwortet nur mit Ja oder Nein.'**
+  String get hotel_unter;
+
+  /// No description provided for @hotel_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Findeisen ließ sich jeden Abend drei Kissen bringen und schlief auf keinem davon. Warum? Der Nachtportier weiß es und sagt nur Ja oder Nein.'**
+  String get hotel_zeile;
+
+  /// No description provided for @hotel_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein oder mit allen am Tisch'**
+  String get hotel_marke;
+
+  /// No description provided for @hotel_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Rezeption'**
+  String get hotel_hin;
+
+  /// No description provided for @hotel_in_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'In der Runde'**
+  String get hotel_in_runde;
+
+  /// No description provided for @hotel_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}/49 Zimmer'**
+  String hotel_plakat_stand(int n);
+
+  /// No description provided for @hotel_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Guten Abend. Leise mein Name, ich bin hier der Nachtportier. Nachts um drei hat man Zeit für Geschichten. Sie dürfen mich alles fragen, worauf ich mit Ja oder Nein antworten kann.'**
+  String get hotel_gruss;
+
+  /// No description provided for @hotel_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Da sind Sie ja wieder. Ich habe Ihnen einen Schlüssel zurückgelegt.'**
+  String get hotel_wieder;
+
+  /// No description provided for @hotel_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie kennen jetzt jedes Zimmer im Haus. Und mich dazu.'**
+  String get hotel_alle;
+
+  /// No description provided for @hotel_stock_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Erster Stock'**
+  String get hotel_stock_1;
+
+  /// No description provided for @hotel_stock_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Zweiter Stock'**
+  String get hotel_stock_2;
+
+  /// No description provided for @hotel_stock_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dritter Stock'**
+  String get hotel_stock_3;
+
+  /// No description provided for @hotel_stock_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Vierter Stock'**
+  String get hotel_stock_4;
+
+  /// No description provided for @hotel_zimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zimmer {n}'**
+  String hotel_zimmer(int n);
+
+  /// No description provided for @hotel_erster.
+  ///
+  /// In de, this message translates to:
+  /// **'Den ersten Schlüssel nehmen'**
+  String get hotel_erster;
+
+  /// No description provided for @hotel_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Zimmer {n}'**
+  String hotel_weiter(int n);
+
+  /// No description provided for @hotel_letzter.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schlüssel ohne Zimmer'**
+  String get hotel_letzter;
+
+  /// No description provided for @hotel_letzter_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Der da? Den hat der Schreiner zu viel aufgehängt.'**
+  String get hotel_letzter_zu;
+
+  /// No description provided for @hotel_tee.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Tasse Tee mit Herrn Leise'**
+  String get hotel_tee;
+
+  /// No description provided for @hotel_tee_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Tee mit Herrn Leise, noch {n} Zimmer'**
+  String hotel_tee_zu(int n);
+
+  /// No description provided for @hotel_tee_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Und dann?'**
+  String get hotel_tee_weiter;
+
+  /// No description provided for @hotel_tee_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Nacht, Herr Leise'**
+  String get hotel_tee_ende;
+
+  /// No description provided for @hotel_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja'**
+  String get hotel_ja;
+
+  /// No description provided for @hotel_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein'**
+  String get hotel_nein;
+
+  /// No description provided for @hotel_egal.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielt keine Rolle'**
+  String get hotel_egal;
+
+  /// No description provided for @hotel_egal_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Egal'**
+  String get hotel_egal_kurz;
+
+  /// No description provided for @hotel_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Gästebuch'**
+  String get hotel_buch;
+
+  /// No description provided for @hotel_buch_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer'**
+  String get hotel_buch_leer;
+
+  /// No description provided for @hotel_notiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Das steht jetzt im Gästebuch: {was}'**
+  String hotel_notiert(String was);
+
+  /// No description provided for @hotel_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal erzählen'**
+  String get hotel_nochmal;
+
+  /// No description provided for @hotel_ich_weiss.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß es!'**
+  String get hotel_ich_weiss;
+
+  /// No description provided for @hotel_wink.
+  ///
+  /// In de, this message translates to:
+  /// **'Wink für einen Stern'**
+  String get hotel_wink;
+
+  /// No description provided for @hotel_winke_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr Winke gibt es nicht'**
+  String get hotel_winke_aus;
+
+  /// No description provided for @hotel_nun.
+  ///
+  /// In de, this message translates to:
+  /// **'Nun? Was war da los?'**
+  String get hotel_nun;
+
+  /// No description provided for @hotel_sagen.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es!'**
+  String get hotel_sagen;
+
+  /// No description provided for @hotel_noch_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch etwas fragen'**
+  String get hotel_noch_fragen;
+
+  /// No description provided for @hotel_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch {n} Fragen für alle Sterne'**
+  String hotel_frei(int n);
+
+  /// No description provided for @hotel_frei_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Frage für alle Sterne'**
+  String get hotel_frei_1;
+
+  /// No description provided for @hotel_frei_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Die nächste Frage kostet einen Stern'**
+  String get hotel_frei_0;
+
+  /// No description provided for @hotel_gefragt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Fragen gestellt'**
+  String hotel_gefragt(int n);
+
+  /// No description provided for @hotel_gefragt_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Frage gestellt'**
+  String get hotel_gefragt_1;
+
+  /// No description provided for @hotel_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu fehlt noch etwas'**
+  String get hotel_fehlt;
+
+  /// No description provided for @hotel_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'neu'**
+  String get hotel_neu;
+
+  /// No description provided for @hotel_so_wars.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get hotel_so_wars;
+
+  /// No description provided for @hotel_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Schlüssel: {n}'**
+  String hotel_naechstes(int n);
+
+  /// No description provided for @hotel_brett.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Schlüsselbrett'**
+  String get hotel_brett;
+
+  /// No description provided for @hotel_wieder_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal ausfragen'**
+  String get hotel_wieder_fragen;
+
+  /// No description provided for @hotel_runde_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person ist der Nachtportier und kennt die Auflösung. Alle anderen fragen.'**
+  String get hotel_runde_unter;
+
+  /// No description provided for @hotel_runde_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer das Gerät hat, spielt den Nachtportier, liest das Rätsel laut vor und sieht ganz allein die Auflösung.'**
+  String get hotel_runde_1;
+
+  /// No description provided for @hotel_runde_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen fragen durcheinander, was sie wollen. Der Portier sagt nur Ja, Nein oder „Spielt keine Rolle“ und tippt mit.'**
+  String get hotel_runde_2;
+
+  /// No description provided for @hotel_runde_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer die Geschichte als Erstes ganz erzählen kann, bekommt das Gerät und den nächsten Schlüssel.'**
+  String get hotel_runde_3;
+
+  /// No description provided for @hotel_runde_auto.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auch im Auto und mit beliebig vielen Leuten.'**
+  String get hotel_runde_auto;
+
+  /// No description provided for @hotel_drei.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Schlüssel soll es sein?'**
+  String get hotel_drei;
+
+  /// No description provided for @hotel_drei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab jetzt schaut nur noch der Nachtportier auf das Gerät.'**
+  String get hotel_drei_text;
+
+  /// No description provided for @hotel_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Schlüssel'**
+  String get hotel_andere;
+
+  /// No description provided for @hotel_vorlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies das laut vor'**
+  String get hotel_vorlesen;
+
+  /// No description provided for @hotel_aufloesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösung, nur für dich'**
+  String get hotel_aufloesung;
+
+  /// No description provided for @hotel_abhaken.
+  ///
+  /// In de, this message translates to:
+  /// **'Hake ab, was sie herausgefunden haben'**
+  String get hotel_abhaken;
+
+  /// No description provided for @hotel_wink_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Wink vorlesen'**
+  String get hotel_wink_vor;
+
+  /// No description provided for @hotel_geloest_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelöst!'**
+  String get hotel_geloest_knopf;
+
+  /// No description provided for @hotel_aufgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösen'**
+  String get hotel_aufgeben;
+
+  /// No description provided for @hotel_runde_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelöst mit {n} Fragen'**
+  String hotel_runde_geschafft(int n);
+
+  /// No description provided for @hotel_runde_verraten.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach {n} Fragen verraten'**
+  String hotel_runde_verraten(int n);
+
+  /// No description provided for @hotel_urteil_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Hellwach! Herr Leise zieht die Mütze.'**
+  String get hotel_urteil_1;
+
+  /// No description provided for @hotel_urteil_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut gefragt. Die Tür geht auf.'**
+  String get hotel_urteil_2;
+
+  /// No description provided for @hotel_urteil_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Es hat gedauert, aber die Nacht ist ja lang.'**
+  String get hotel_urteil_3;
+
+  /// No description provided for @hotel_urteil_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal behält Herr Leise den Schlüssel.'**
+  String get hotel_urteil_4;
+
+  /// No description provided for @hotel_vorlesen_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt lies allen vor, wie es war'**
+  String get hotel_vorlesen_loesung;
+
+  /// No description provided for @hotel_naechster_portier.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Nachtportier'**
+  String get hotel_naechster_portier;
+
+  /// No description provided for @hotel_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Nacht erzählt'**
+  String get hotel_heute;
+
+  /// No description provided for @hotel_bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinter dem Pult steht ein kleiner Nachtportier mit Schnurrbart und Mütze, hinter ihm das Schlüsselbrett.'**
+  String get hotel_bild;
+
+  /// No description provided for @hotel_glocke.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Glocke läuten'**
+  String get hotel_glocke;
+
+  /// No description provided for @hotel_glocke_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich stehe doch direkt vor Ihnen.'**
+  String get hotel_glocke_1;
+
+  /// No description provided for @hotel_glocke_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte leise. Das Haus schläft.'**
+  String get hotel_glocke_2;
+
+  /// No description provided for @hotel_glocke_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Glocke ist für Notfälle. Und für Kinder.'**
+  String get hotel_glocke_3;
+
+  /// No description provided for @hotel_glocke_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt ist die Katze wach. Sie wird es Ihnen nachtragen.'**
+  String get hotel_glocke_4;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
