@@ -125,7 +125,7 @@ haus laende 81,36 | Erdberger Lände 40 | Erdberger Lände 40 | Vom Balkon sieht
 haus raben 63,37 | Rabenhof, Stiege 3 | Rabenhof, Staircase 3 | Gemeindebau. Auf dem Dachboden hängen Drähte. | Council block. Wires hang in the attic.
 haus fabrik 79,56 | Marmeladefabrik | Jam factory | Nachtschicht, es riecht nach Zwetschken | Night shift, it smells of plums
 haus remise 66,64 | Remise, Dienstzimmer | Tram depot, staff room | Die Straßenbahnen schlafen, einer passt auf | The trams are asleep, one man keeps watch
-haus erdberg 75,62 | Erdbergstraße 112 | Erdbergstrasse 112 | Unten ein Wirtshaus, oben wird gestritten | A tavern below, quarrels above
+haus erdberg 75,62 | Erdbergstraße 112 | Erdbergstrasse 112 | Unten ein Kaffeehaus, oben wird gestritten | A coffee house below, quarrels above
 haus schlacht 48,65 | Schlachthausgasse 20 | Schlachthausgasse 20 | Vor Tagesanbruch gehen die Rinder vorbei | Cattle pass by before dawn
 haus vieh 31,71 | Viehmarkt, Waaghaus | Cattle Market, weigh-house | Die Waage quietscht | The scales squeak
 haus baum 62,76 | Baumgasse 50 | Baumgasse 50 | Spedition mit eigener Garage | Haulage firm with its own garage
