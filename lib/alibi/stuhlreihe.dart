@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../kabinett/siegerehrung.dart';
 import '../l10n/lookup.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import 'vorrat.dart';
 import 'zeichen.dart';
@@ -67,6 +69,16 @@ class _StuhlreiheState extends State<Stuhlreihe> {
     if (g != null) _aendere(() => _stuehle.add(Stuhl(g, _name(g))));
   }
 
+  /// Das Kreuz zum Wegnehmen liegt auf dem Gesicht, von allein führt kein Pfeil dorthin: hoch hinein, runter zurück.
+  KeyEventResult _pfeil(FocusNode ecke, KeyEvent e) {
+    final hoch = e.logicalKey == LogicalKeyboardKey.arrowUp;
+    if (e is KeyUpEvent || !hoch && e.logicalKey != LogicalKeyboardKey.arrowDown) return KeyEventResult.ignored;
+    final knoepfe = ecke.traversalDescendants.toList()..sort((a, b) => b.size.width.compareTo(a.size.width));
+    if (knoepfe.length < 2 || !(hoch ? knoepfe.first : knoepfe.last).hasPrimaryFocus) return KeyEventResult.ignored;
+    FokusRahmen.waehle(hoch ? knoepfe.last : knoepfe.first);
+    return KeyEventResult.handled;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), text = MSchrift.von(context).text.copyWith(fontSize: MRahmen.doppelseite(context) ? 19 : 16.5);
@@ -113,29 +125,34 @@ class _StuhlreiheState extends State<Stuhlreihe> {
     OutlineInputBorder linie(Color c, double w) => OutlineInputBorder(borderRadius: BorderRadius.circular(3), borderSide: BorderSide(color: c, width: w));
     return Column(
       children: [
-        Stack(
-          children: [
-            Semantics(
-              button: true,
-              label: l.kab_turnier_gesicht(p.name.text),
-              excludeSemantics: true,
-              onTap: () => _tausche(p),
-              child: MTipp(onTap: () => _tausche(p), child: Brustbild(widget.vorrat.leute[p.gast]!.look, breite: b, hoehe: b * 0.86)),
-            ),
-            // Die Farbe des Stifts, mit dem jemand gleich zeichnet.
-            Positioned(left: 0, right: 0, bottom: 0, child: IgnorePointer(child: Container(height: 5, decoration: BoxDecoration(color: stiftfarben[i], borderRadius: const BorderRadius.vertical(bottom: Radius.circular(MMass.r6)))))),
-            if (_stuehle.length > widget.mindestens)
-              Positioned(
-                right: 0,
-                top: 0,
-                child: IconButton(
-                  tooltip: l.kab_turnier_weg(p.name.text),
-                  style: IconButton.styleFrom(backgroundColor: f.grund.withValues(alpha: 0.75), minimumSize: const Size.square(34), padding: EdgeInsets.zero),
-                  icon: Icon(Icons.close_rounded, size: 20, color: f.papier),
-                  onPressed: () => _aendere(() => _stuehle.remove(p)),
-                ),
+        Focus(
+          canRequestFocus: false,
+          skipTraversal: true,
+          onKeyEvent: _pfeil,
+          child: Stack(
+            children: [
+              Semantics(
+                button: true,
+                label: l.kab_turnier_gesicht(p.name.text),
+                excludeSemantics: true,
+                onTap: () => _tausche(p),
+                child: MTipp(onTap: () => _tausche(p), child: Brustbild(widget.vorrat.leute[p.gast]!.look, breite: b, hoehe: b * 0.86)),
               ),
-          ],
+              // Die Farbe des Stifts, mit dem jemand gleich zeichnet.
+              Positioned(left: 0, right: 0, bottom: 0, child: IgnorePointer(child: Container(height: 5, decoration: BoxDecoration(color: stiftfarben[i], borderRadius: const BorderRadius.vertical(bottom: Radius.circular(MMass.r6)))))),
+              if (_stuehle.length > widget.mindestens)
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: IconButton(
+                    tooltip: l.kab_turnier_weg(p.name.text),
+                    style: IconButton.styleFrom(backgroundColor: f.grund.withValues(alpha: 0.75), minimumSize: const Size.square(34), padding: EdgeInsets.zero),
+                    icon: Icon(Icons.close_rounded, size: 20, color: f.papier),
+                    onPressed: () => _aendere(() => _stuehle.remove(p)),
+                  ),
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: 6),
         TextField(

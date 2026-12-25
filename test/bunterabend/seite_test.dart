@@ -112,7 +112,8 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
         for (final g in gaeste) {
           g.spiele(w);
         }
-        await bis(() => tisch.ort != null || seite.tisch.schritt > nr, 'jemand sieht sich um');
+        // Erst wenn es auch am eigenen Gerät angekommen ist, kann jemand den Fund zeigen oder behalten.
+        await bis(() => [tisch, for (final g in gaeste) g.tisch].every((t) => t.ort != null || t.schritt > nr), 'jemand sieht sich um');
         for (final g in gaeste) {
           g.spiele(w);
         }
