@@ -11,6 +11,7 @@ Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeins
 | groß: Das Verhör, Zwei Geschichten, Die Skizze | eine Runde „Das falsche Alibi“, erst ab drei Leuten | 5, 3, 2, sonst 1 |
 | groß: Der Augenzeuge | zwei Leute sehen nacheinander einen Zug | 5, 3, 2, sonst 1 |
 | groß: Um die Wette | eine Schublade aus dem Rätselkabinett, wer hinten liegt, sucht aus | 5, 3, 2, sonst 1 |
+| groß: Das Haus Unruh | ein verschlossener Schrank, ab vier Leuten zwei gleiche für zwei Mannschaften | 5 für alle, die ihn aufbekommen, sonst 2 ab der Hälfte der Fächer, sonst 1 |
 | Wer von uns? | alle zeigen auf eine Person | 2, wenn die meisten es auch finden, 1 für die Person |
 | Das volle Glas | schätzen, was im Glas war | 3, 2, 1, genau getroffen einen mehr |
 | Punkt zwölf | tippen, wenn der unsichtbare Zeiger oben steht | 3, 2, 1 |
