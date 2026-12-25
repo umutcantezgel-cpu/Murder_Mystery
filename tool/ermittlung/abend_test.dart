@@ -2,7 +2,9 @@
 // Nennt Knöpfe, zu denen das Kreuz nicht hinführt, Flächen, die sich nur antippen lassen, und Stellen, an denen es nicht weitergeht.
 //   AKTE=ravensmoor,siegel flutter test --no-pub tool/ermittlung/abend_test.dart
 // Ohne AKTE kommen alle dran. REIHUM=1 spielt zu mehreren an einem Gerät, LANG_FASSUNG=1 die lange Fassung (Schlosskeller), SPRACHE=en, GROESSE=1280x720, SAAT=2 wählt anders,
-// SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/.
+// SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/, ALBUM=1 eines zu jedem Abschnitt.
+// Jeder am eigenen Gerät: tool/ermittlung/online_spielen.py startet je Gerät einen eigenen Lauf. NEUSTART=1 schließt dort an
+// jedem Gerät mitten im Abend die App und kehrt über die Startseite zurück, GERAETE=1 gibt den Gästen Handys und ein Tablet.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
 import 'dart:io';
 import 'dart:math';
@@ -14,6 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/belohnung_seite.dart';
+import 'package:mordakte/abend/online/online_halter.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
@@ -24,6 +27,7 @@ import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/stil/eingabe.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte/stil/widgets/m_fokus_fang.dart';
+import 'package:mordakte/stil/stil.dart' show MKnopf;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,32 +37,56 @@ import 'tasten.dart';
 const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
 
 /// Damit verlässt man den Abend oder öffnet etwas, das ihn nicht weiterbringt.
-final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (beenden|verlassen|abbrechen)|Back|Cancel|Later|Leave|End evening|Speichern|Teilen|Drucken|Als PDF)', caseSensitive: false);
+final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (beenden|verlassen|abbrechen)|Raum schließen|Verlassen$|Doch nicht bereit|Not ready after|Zur Detektei|To the agency|Close room|Back|Cancel|Later|Leave|End (the )?evening$|Speichern|Teilen|Drucken|Als PDF)', caseSensitive: false);
 
 final _lang = Platform.environment['LANG_FASSUNG'] != null, _reihum = Platform.environment['REIHUM'] != null;
 
-/// Was in der Einrichtung gewählt wird.
-final _vorgabe = RegExp('^(${_reihum ? 'Ein Gerät reihum|One device' : 'Solo mit Bots|Solo with bots'}${_lang ? '|Langer Abend|Long evening' : ''})');
-
 void main() {
-  final umgebung = Platform.environment;
-  final akten = umgebung['AKTE']?.split(',') ?? _akten;
+  _vorbereiten();
+  for (final akte in _umgebung['AKTE']?.split(',') ?? _akten) {
+    testWidgets(akte, (t) => _Abend(t, akte, Random(int.parse(_umgebung['SAAT'] ?? '1'))).spiele(), timeout: Timeout.none);
+  }
+}
+
+/// Ein Gerät eines Abends, an dem jeder am eigenen spielt: 0 ist der Gastgeber, 1 bis [gaeste] sind Gäste.
+/// Die Geräte sind eigene Läufe und finden sich über Dateien in [ordner].
+void onlineAbend(String akte, int platz, {required int gaeste, required String ordner}) {
+  _vorbereiten();
+  testWidgets('$akte Gerät $platz', (t) => _Abend(t, akte, Random(int.parse(_umgebung['SAAT'] ?? '1') * 10 + platz), platz: platz, gaeste: gaeste, ordner: ordner).spiele(), timeout: Timeout.none);
+}
+
+final _umgebung = Platform.environment;
+
+void _vorbereiten() {
+  final umgebung = _umgebung;
   setUpAll(() async {
     app.sprache.value = umgebung['SPRACHE'] ?? 'de';
     await ladeSchriften();
     final symbole = File('${umgebung['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
     if (symbole.existsSync()) await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
   });
-  for (final akte in akten) {
-    testWidgets(akte, (t) => _Abend(t, akte, Random(int.parse(umgebung['SAAT'] ?? '1'))).spiele(), timeout: Timeout.none);
-  }
 }
 
 class _Abend {
-  _Abend(this.t, this.akte, this.zufall);
+  _Abend(this.t, this.akte, this.zufall, {this.platz, this.gaeste = 0, this.ordner = ''});
   final WidgetTester t;
   final String akte;
   final Random zufall;
+
+  /// Am eigenen Gerät: 0 für den Gastgeber, sonst die Nummer des Gastes.
+  final int? platz;
+  final int gaeste;
+  final String ordner;
+
+  /// Was in der Einrichtung gewählt wird.
+  late final _vorgabe = RegExp('^(${platz != null ? 'Jeder am eigenen|Everyone on their own' : _reihum ? 'Ein Gerät reihum|One device' : 'Solo mit Bots|Solo with bots'}${_lang ? '|Langer Abend|Long evening' : ''})');
+  late final _wer = platz == null ? akte : '$akte ${platz == 0 ? 'Gastgeber' : 'Gast $platz'}';
+  late final _seitWann = Stopwatch()..start();
+
+  /// In diesen Abschnitten schließt sich mit NEUSTART=1 die App, an jedem Gerät woanders.
+  late final _schluesse = Platform.environment['NEUSTART'] == null || platz == null
+      ? <String>[]
+      : [...const [['entscheidungen 1', 'gruppenwahl 2', 'anklage'], ['rollen', 'entscheidungen 2', 'finale'], ['gespraeche 1', 'bonus 1', 'resuemee 2'], ['intro', 'gruppenwahl 3', 'ende']][platz! % 4]];
   final _spur = Platform.environment['SPUR'] != null;
   final _gedrueckt = <String, int>{}, _funde = <String>{};
   var _bilder = 0, _druecke = 0, _zuletzt = '';
@@ -80,8 +108,11 @@ class _Abend {
   }
 
   PartySitzung? get _sitzung => t.element(find.byType(Navigator).first).read<AbendHalter>().sitzung;
+  OnlineHalter get _online => t.element(find.byType(Navigator).first).read<OnlineHalter>();
 
   String get _lage {
+    if (_online.gast?.ansicht case final v?) return '${v['phase'] ?? 'beitritt'} ${v['runde'] ?? 0}${v['rundgang'] is Map ? ' ${(v['rundgang']! as Map)['teil']}' : ''}';
+    if (_online.dienst case final d? when !d.gestartet) return 'lobby';
     final s = _sitzung;
     if (s != null) return '${s.phase.name} ${s.runde}${s.rundgang == null ? '' : ' ${s.rundgang!.name}'}';
     return find.byType(BelohnungSeite).evaluate().isNotEmpty ? 'belohnung' : 'einrichtung';
@@ -89,27 +120,32 @@ class _Abend {
 
   Future<void> _fund(String was) async {
     if (!_funde.add(was)) return;
-    stdout.writeln('FUND $akte, $_lage: $was');
+    stdout.writeln('FUND $_wer, $_lage: $was');
     for (Object? f = t.takeException(); f != null; f = t.takeException()) {
       stdout.writeln('  $f');
     }
-    if (Platform.environment['BILD'] == null) return;
-    await t.runAsync(() async {
-      final b = await (t.renderObject(find.byType(RepaintBoundary).first) as RenderRepaintBoundary).toImage();
-      final datei = File('build/bild/abend/${akte}_${_bilder++}.png')..createSync(recursive: true);
-      datei.writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
-    });
+    if (Platform.environment['BILD'] != null) await _bild('${akte}_${platz ?? ''}_${_bilder++}');
   }
+
+  Future<void> _bild(String name) => t.runAsync(() async {
+        final b = await (t.renderObject(find.byType(RepaintBoundary).first) as RenderRepaintBoundary).toImage();
+        final datei = File('build/bild/abend/$name.png')..createSync(recursive: true);
+        datei.writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+      });
 
   Future<void> _warte(int n) async {
     for (var i = 0; i < n; i++) {
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 4)));
+      // Im Warteraum tippen alle zugleich, und die Uhr der App läuft hier viel schneller als die echte: Ohne längere Pausen
+      // fragten die Gäste so oft nach, dass der Gastgeber mit seinem Sendelimit nicht mehr hinterherkommt.
+      await t.runAsync(() => Future<void>.delayed(Duration(milliseconds: _imWarteraum ? 40 : 4)));
       await t.pump(const Duration(milliseconds: 120));
     }
   }
 
   Future<void> spiele() async {
-    final [breite, hoehe] = (Platform.environment['GROESSE'] ?? '1280x800').split('x').map(double.parse).toList();
+    // GERAETE=1: der Gastgeber am PC, die Gäste am Handy hochkant, am Handy quer und am Tablet.
+    final gemischt = Platform.environment['GERAETE'] != null && platz != null;
+    final [breite, hoehe] = (gemischt ? const ['1280x800', '390x844', '844x390', '820x1180'][platz! % 4] : Platform.environment['GROESSE'] ?? '1280x800').split('x').map(double.parse).toList();
     rootBundle.clear();
     SharedPreferences.setMockInitialValues({});
     t.view.physicalSize = Size(breite, hoehe);
@@ -121,17 +157,42 @@ class _Abend {
       FokusRahmen.verbergen();
     });
     t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    final stand = AppState(meta: MetaStore.memory()..name = 'Test', scenarios: const {});
-    await t.runAsync(() => t.pumpWidget(MordakteApp(app: stand, initialLocation: '${Routes.abendNeu}?akte=$akte')));
+    final stand = AppState(meta: MetaStore.memory()..name = const ['Test', 'Ben', 'Cleo', 'Dora', 'Emil', 'Frieda', 'Gustav', 'Hanne'][platz ?? 0], scenarios: const {});
+    var start = '${Routes.abendNeu}?akte=$akte';
+    if (platz != null) {
+      // Die Geräte sprechen über den nachgebauten Vermittler miteinander.
+      HttpOverrides.global = null;
+      if (platz! > 0) start = Routes.beitretenMit(await _lies('code'));
+    }
+    await t.runAsync(() => t.pumpWidget(MordakteApp(app: stand, initialLocation: start)));
     await _warte(20);
 
     var lage = '', seit = 0;
-    for (var n = 0; n < 4000; n++) {
+    for (var n = 0; platz != null || n < 4000; n++) {
       if (_lage != lage) {
-        stdout.writeln('$akte: ${lage = _lage} (nach $_druecke Drücken)');
+        stdout.writeln('$_wer: ${lage = _lage} (nach $_druecke Drücken)');
         seit = n;
+        _seitWann.reset();
+        if (lage == 'lobby') File('$ordner/code').writeAsStringSync(_online.dienst!.raumCode);
       }
+      if (n - seit == 2 && Platform.environment['ALBUM'] != null) await _bild('album/${akte}_${platz ?? ''}_${n.toString().padLeft(4, '0')}_${lage.replaceAll(' ', '-')}');
       if (lage == 'belohnung') break;
+      if (platz != null) {
+        // Hier wartet immer jemand auf die anderen; erst wenn lange an allen Geräten nichts geschieht, hängt es.
+        final halt = File('$ordner/halt').existsSync();
+        if (halt || _seitWann.elapsed > const Duration(minutes: 3)) {
+          if (!halt) File('$ordner/halt').writeAsStringSync(_wer);
+          await _fund('Hier geht es nicht weiter. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
+          break;
+        }
+        if (n - seit == 4 && _schluesse.any(lage.startsWith)) {
+          _schluesse.removeWhere(lage.startsWith);
+          await _neuStarten(stand);
+        }
+        await _schritt(lage);
+        if (t.takeException() case final f?) await _fund('$f');
+        continue;
+      }
       // Im langen Abend und am gemeinsamen Gerät gibt es je Runde viel mehr zu tun, bis es weitergeht.
       if (n - seit > (_lang || _reihum ? 1200 : 260)) {
         final k = primaryFocus;
@@ -141,9 +202,47 @@ class _Abend {
       await _schritt(lage);
       if (t.takeException() case final f?) await _fund('$f');
     }
-    stdout.writeln('$akte: ${lage == 'belohnung' ? 'geschafft' : 'NICHT geschafft'}, $_druecke Drücke, ${_funde.length} Funde');
+    stdout.writeln('$_wer: ${lage == 'belohnung' ? 'geschafft' : 'NICHT geschafft'}, $_druecke Drücke, ${_funde.length} Funde');
+    if (platz != null) {
+      // Der Gastgeber hält den Raum offen, bis alle fertig sind.
+      File('$ordner/fertig_$platz').writeAsStringSync('');
+      for (var i = 0; i < 3000 && platz == 0 && Iterable.generate(gaeste, (g) => File('$ordner/fertig_${g + 1}')).any((f) => !f.existsSync()); i++) {
+        await _warte(5);
+      }
+    }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 20));
+  }
+
+  bool get _imWarteraum => platz != null && find.byType(Navigator).evaluate().isNotEmpty && _lage.startsWith('lobby');
+
+  /// Schließt die App und kehrt über das Banner der Startseite in den Abend zurück.
+  Future<void> _neuStarten(AppState stand) async {
+    final vorher = _lage;
+    await t.pumpWidget(const SizedBox());
+    await _warte(5);
+    await t.runAsync(() => t.pumpWidget(MordakteApp(app: stand)));
+    final knopf = find.descendant(of: find.byKey(ValueKey(platz == 0 ? 'rueckkehr-gastgeber' : 'rueckkehr-gast')), matching: find.byType(MKnopf));
+    for (var i = 0; i < 40 && knopf.evaluate().isEmpty; i++) {
+      await _warte(5);
+    }
+    if (knopf.evaluate().isEmpty) return _fund('Nach dem Schließen in „$vorher“ bietet die Startseite keinen Weg zurück an');
+    if (!await geheZu(t, knopf.first)) await _fund('Nach dem Schließen in „$vorher“: kein Weg zum Knopf zurück');
+    await _taste(LogicalKeyboardKey.enter);
+    for (var i = 0; i < 60 && _lage == 'einrichtung'; i++) {
+      await _warte(5);
+    }
+    if (_lage == 'einrichtung') return _fund('Nach dem Schließen in „$vorher“ führt „Zurück“ nicht in den Abend');
+    stdout.writeln('$_wer: geschlossen in „$vorher“, zurück in „$_lage“');
+  }
+
+  /// Was ein anderes Gerät unter [name] hinterlegt hat; wartet darauf.
+  Future<String> _lies(String name) async {
+    final datei = File('$ordner/$name');
+    while (!datei.existsSync() || datei.lengthSync() == 0) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    }
+    return datei.readAsStringSync();
   }
 
   /// Alles, was sich gerade drücken lässt.
@@ -192,6 +291,11 @@ class _Abend {
       final wahl = [for (final x in knoepfe) if (_vorgabe.hasMatch(x.$2) && !_gedrueckt.containsKey('$lage|${_kurz(x.$2)}')) x];
       knoepfe = wahl.isNotEmpty ? wahl : [for (final x in knoepfe) if (MFokus.istHaupt(x.$1)) x];
     }
+    if (lage == 'lobby') {
+      // Erst wenn alle da sind, beginnt der Abend.
+      knoepfe = [for (final x in knoepfe) if (MFokus.istHaupt(x.$1)) x];
+      if (_online.dienst!.gaeste.length < gaeste || knoepfe.isEmpty) return _warte(10);
+    }
     if (knoepfe.isEmpty) {
       await _taste(LogicalKeyboardKey.enter);
       return _warte(3);
@@ -202,6 +306,8 @@ class _Abend {
     // Was in einer früheren Runde schon dran war, lockt weniger.
     _gedrueckt[_kurz(name)] = (_gedrueckt[_kurz(name)] ?? 0) + 1;
     final oft = _gedrueckt['$lage|${_kurz(name)}'] = (_gedrueckt['$lage|${_kurz(name)}'] ?? 0) + 1;
+    // Am eigenen Gerät ist hier gerade nichts mehr zu tun: warten, bis die anderen weiter sind.
+    if (platz != null && oft > 3 && knoepfe.length > 1 && !MFokus.istHaupt(knoten) && !_knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')))) return _warte(12);
     // Alles gesehen auf dieser Seite im Abend: mit B wieder hinaus.
     if (oft > 3 && !MFokus.istHaupt(knoten) && _knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')))) {
       if (_spur) stdout.writeln('  $lage: B');
@@ -211,11 +317,13 @@ class _Abend {
     final ort = knoten.context;
     if (ort == null) return;
     final ziel = find.byElementPredicate((e) => e == ort);
-    if (!await geheZu(t, ziel)) {
-      _druecke += 90;
-      if (ziel.evaluate().isNotEmpty && knoten.context != null && !MFokus.gesperrt(knoten)) {
+    if (!await geheZu(t, ziel) && !await geheZu(t, ziel, zeilenZuerst: true)) {
+      _druecke += gedrueckt;
+      // Ist unterwegs ein Fenster aufgegangen, liegt der Knopf dahinter.
+      final verdeckt = ort.mounted && !(ModalRoute.of(ort)?.isCurrent ?? true);
+      if (ziel.evaluate().isNotEmpty && knoten.context != null && !MFokus.gesperrt(knoten) && !verdeckt) {
         await _fund('Kein Weg zu „$name“ (${knoten.rect})');
-        if (_spur) stdout.writeln('  ${wegBeschreibung.reversed.take(30).toList().reversed.join(' | ')}');
+        if (_spur || platz != null) stdout.writeln('  ${wegBeschreibung.reversed.take(30).toList().reversed.join(' | ')}');
       }
       return;
     }

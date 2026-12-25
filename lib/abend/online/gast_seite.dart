@@ -140,8 +140,10 @@ class _GastSeiteState extends State<GastSeite> with WachBleiben {
   Future<void> _befehl(Map<String, Object?> nachricht) async {
     final d = _dienst;
     if (d == null) return;
+    final vorher = d.ansicht;
     final fehler = await d.befehl(nachricht);
-    if (fehler != null && mounted) {
+    if (fehler == null || await d.ueberholt(fehler, vorher)) return;
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(befehlsFehlerText(L.of(context), fehler))));
     }
   }
@@ -306,7 +308,8 @@ class GastFuss extends StatelessWidget {
             icon: Icons.badge_outlined,
             onPressed: () => zeigeDetektivKarte(context, karte),
           ),
-        RollenUebersichtKnopf(hervorheben: c.ich?.sitz, mitErzaehler: c.mitErzaehlerSitz, detektivWort: c.detektivWort, einfluss: c.v['einfluss'] is Map),
+        // In der Lobby steht er schon unter dem Tisch.
+        if (c.phase != 'lobby' || c.daten == null) RollenUebersichtKnopf(hervorheben: c.ich?.sitz, mitErzaehler: c.mitErzaehlerSitz, detektivWort: c.detektivWort, einfluss: c.v['einfluss'] is Map),
         const _MusikKnopf(),
         MKnopf(text: l.online_verlassen, art: MKnopfArt.leise, icon: Icons.logout_rounded, onPressed: onVerlassen),
       ],

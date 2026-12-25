@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart';
@@ -57,6 +60,21 @@ void main() {
     expect(k.haltungVon(opfer), Koerperhaltung.liegt);
     expect(k.wucht?.funken, isFalse);
     expect(k.naehe, 1);
+
+    // Mit Tasten und Controller: Pfeile spulen, Eingabe springt zum nächsten Wendepunkt.
+    Focus.of(t.element(find.byKey(const ValueKey('rueckblende-zeitleiste')))).requestFocus();
+    await t.pump();
+    k.springe(0.5);
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await t.pump(const Duration(milliseconds: 50));
+    expect(k.fortschritt.value, closeTo(0.54, 0.01));
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await t.pump(const Duration(milliseconds: 50));
+    expect(k.fortschritt.value, closeTo(0.5, 0.01));
+    k.springe(0);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump(const Duration(milliseconds: 50));
+    expect(k.fortschritt.value, closeTo([for (final m in r.momente.values) r.echtZu(m) / r.gesamt].reduce(min), 0.01));
 
     // Ende, dann von vorn.
     uhr = 1000;
