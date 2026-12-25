@@ -26014,6 +26014,84 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
+
+  /// Auftrag beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'Kleb die Bänder zusammen. Was war zuerst?'**
+  String get handgriff_klebelade_auftrag;
+
+  /// Das Tonband liegt in der Klebelade
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den gelben Strich in den Schlitz. Dann schneiden.'**
+  String get handgriff_klebelade_zieh;
+
+  /// Das Tonband liegt mit der falschen Seite nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh das Band um.'**
+  String get handgriff_klebelade_dreh;
+
+  /// Die beiden Enden des Tonbands liegen aneinander, darüber klebt ein Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Reib den Klebestreifen fest.'**
+  String get handgriff_klebelade_reib;
+
+  /// Das geklebte Stück Tonband läuft auf die Spule
+  ///
+  /// In de, this message translates to:
+  /// **'Es läuft. Hör kurz hinein.'**
+  String get handgriff_klebelade_hoer;
+
+  /// Erste Zeile beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'An jeder Karte hängt ein Stück Tonband.'**
+  String get handgriff_klebelade_hilfe;
+
+  /// Das erste Tonband liegt in der Klebelade
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh am Band, bis der gelbe Strich im Schlitz liegt. Dann nimm die Klinge.'**
+  String get handgriff_klebelade_strich;
+
+  /// Das Tonband liegt mit der falschen Seite nach oben
+  ///
+  /// In de, this message translates to:
+  /// **'Die glänzende Seite liegt oben. Tipp das Band an, dann dreht es sich um.'**
+  String get handgriff_klebelade_verkehrt;
+
+  /// Ein altes Tonband darf man nur langsam ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Dieses Band ist alt.'**
+  String get handgriff_klebelade_zart;
+
+  /// Zu früh geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Halt. Der gelbe Strich liegt noch nicht im Schlitz.'**
+  String get handgriff_klebelade_daneben;
+
+  /// Das Tonband ist geschnitten und muss geklebt werden
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt reib über den Klebestreifen, bis er glatt ist.'**
+  String get handgriff_klebelade_reiben;
+
+  /// Falsche Karte genommen
+  ///
+  /// In de, this message translates to:
+  /// **'Davor kommt noch etwas anderes.'**
+  String get handgriff_klebelade_frueh;
+
+  /// Tipp beim Kleben von Tonbändern
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte ist als Nächste dran.'**
+  String get handgriff_klebelade_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

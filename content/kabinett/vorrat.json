@@ -966,6 +966,18 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "klebelade": {
+   "name": [
+    "Der Bandschneider",
+    "The tape cutter"
+   ],
+   "text": [
+    "Schneiden, kleben, reiben, bis acht Bänder eins sind.",
+    "Cut, splice and rub until eight tapes are one."
+   ],
+   "was": "tonband",
+   "farbe": "4E5A66"
+  },
   "zeitraffer": {
    "name": [
     "Der Film mit Lücken",

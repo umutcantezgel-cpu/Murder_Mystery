@@ -5046,5 +5046,18 @@
   "handgriff_zeitraffer_dreh": "Turn the clock.",
   "handgriff_zeitraffer_hilfe": "Turn the clock and watch what happens at the desk.",
   "handgriff_zeitraffer_frueh": "It wasn’t that hand’s turn yet.",
-  "handgriff_zeitraffer_tipp": "This was the hand."
+  "handgriff_zeitraffer_tipp": "This was the hand.",
+  "handgriff_klebelade_auftrag": "Splice the tapes together. Which came first?",
+  "handgriff_klebelade_zieh": "Pull the yellow line into the slot. Then cut.",
+  "handgriff_klebelade_dreh": "Turn the tape over.",
+  "handgriff_klebelade_reib": "Rub the splicing tape down.",
+  "handgriff_klebelade_hoer": "It’s running. Listen for a moment.",
+  "handgriff_klebelade_hilfe": "A piece of tape hangs from every card.",
+  "handgriff_klebelade_strich": "Pull the tape until the yellow line sits in the slot. Then take the blade.",
+  "handgriff_klebelade_verkehrt": "The shiny side is facing up. Tap the tape to turn it over.",
+  "handgriff_klebelade_zart": "Slowly. This tape is old.",
+  "handgriff_klebelade_daneben": "Stop. The yellow line isn’t in the slot yet.",
+  "handgriff_klebelade_reiben": "Now rub the splicing tape until it is smooth.",
+  "handgriff_klebelade_frueh": "Something else comes before that.",
+  "handgriff_klebelade_tipp": "This card comes next."
 }

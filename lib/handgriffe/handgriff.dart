@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
+  klebelade,
+
   /// An der Uhr drehen: Ein Nachmittag am Schreibtisch läuft wie ein Film mit Lücken, und man sagt, wessen Hand es war.
   zeitraffer,
 

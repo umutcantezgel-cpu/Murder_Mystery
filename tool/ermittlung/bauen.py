@@ -144,6 +144,8 @@ class Drehbuch:
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn die Zeile noch nicht dran ist oder man nach dem Falschen greift
+        if zeichen == '!' and teil.typ == 'stueck' and any(w == 'handgriff' and 'klebelade' in t for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn das Stück noch nicht dran war
         if zeichen == '!' and teil.typ == 'schritt' and any(w == 'handgriff' and 'zeitraffer' in t for _, w, t in b.texte):
             return teil  # was gesagt wird, wenn die Hand noch nicht dran war
         if zeichen == '!' and teil.typ == 'satz' and any(w == 'handgriff' and 'kuerzen' in t for _, w, t in b.texte):
@@ -542,6 +544,26 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('karten', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': titel(t), 'tut': zusammen(d, zeilen)} | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             elif t.typ == 'daneben':
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('stueck', 'anfang', 'strich', 'verkehrt', 'zart', 'daneben', 'reiben') and szene['handgriff'] == 'klebelade':
+            if t.typ == 'stueck':
+                # `+stueck gabeln zeichen=gabel klang=tisch_besteck`, in der richtigen Reihenfolge. Erst, was auf der Karte steht, dann, was man
+                # hört, wenn es auf die Spule läuft. Mit `! `, was gesagt wird, wenn man es zu früh nimmt. Dazu `verkehrt=ja` und `zart=ja`
+                male = ('gabel', 'duene', 'note', 'fernseher', 'blume', 'mond', 'gespenst', 'palme')
+                klang = t.werte.get('klang', '')
+                if t.werte.get('zeichen') not in male or len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: `+stueck` braucht `zeichen=` ({", ".join(male)}) und zwei Texte')
+                if klang and not any((WURZEL / 'assets/klang').glob(f'{klang}*')):
+                    raise Fehler(f'Zeile {t.nr}: den Klang {klang} gibt es nicht in assets/klang')
+                x = {'id': t.id, 'zeichen': t.werte['zeichen'], 'klang': klang, 'text': zusammen(d, zeilen[:1]), 'gut': zusammen(d, zeilen[1:])}
+                for w in ('verkehrt', 'zart'):
+                    if t.werte.get(w) == 'ja':
+                        x[w] = True
+                if t.worte_text('!'):
+                    x['frueh'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('stuecke', []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

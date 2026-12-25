@@ -754,6 +754,23 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const klebeladeSzene = <String, Object?>{
+  'handgriff': 'klebelade',
+  'id': 'klebelade',
+  'titel': 'Der Sendeplan',
+  'auftrag': 'Was war zuerst?',
+  'verkehrt': 'Umdrehen, bitte.',
+  'zart': 'Langsam.',
+  'daneben': 'Halt.',
+  'stuecke': [
+    {'id': 'gabeln', 'zeichen': 'gabel', 'klang': 'tisch_besteck', 'text': 'Zwölf Gabeln für jeden. Radio gibt es noch nicht.', 'gut': 'Es klirrt.'},
+    {'id': 'wueste', 'zeichen': 'duene', 'klang': 'schritt_sand', 'text': 'Eine Woche in der Wüste.', 'gut': 'Sand.', 'verkehrt': true, 'frueh': 'Erst die Gabeln.'},
+    {'id': 'klavier', 'zeichen': 'note', 'klang': 'taste_klavier_69', 'text': 'Klavier im Schnee.', 'gut': 'Musik.'},
+    {'id': 'fernseher', 'zeichen': 'fernseher', 'klang': '', 'text': 'Bitte warten. Das ganze Land sitzt vor dem Fernseher.', 'gut': 'Schritte.'},
+    {'id': 'motel', 'zeichen': 'palme', 'klang': 'donner', 'text': 'Mein altes Band.', 'gut': 'Regen.', 'zart': true, 'frueh': 'Das kommt zuletzt.'},
+  ],
+};
+
 const zeitrafferSzene = <String, Object?>{
   'handgriff': 'zeitraffer',
   'id': 'zeitraffer',

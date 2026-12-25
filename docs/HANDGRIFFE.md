@@ -927,6 +927,22 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `klebelade`: Tonband schneiden und kleben
+
+Bis zu acht Karten hängen an der Schallwand, an jeder ein Röllchen Band. Man nimmt das Stück, das als Nächstes kommt, zieht es durch die
+Klebelade, bis der gelbe Strich im schrägen Schlitz liegt, fährt mit der Klinge durch und reibt den Klebestreifen glatt. Dann läuft es auf die
+Spule, man hört kurz hinein, und der Zeiger tanzt. Regeln: `klebelade_spiel.dart`, Bilder: `bild/klebelade.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer dabei zusieht und etwas dazu sagt |
+| `stuecke` | in der richtigen Reihenfolge, vier bis acht: `id`, `text`: was auf der Karte steht, `gut`: was man hört, `frueh`: wenn es noch nicht dran war, `zeichen`: was mit gelbem Stift darauf gemalt ist (`gabel`, `duene`, `note`, `fernseher`, `blume`, `mond`, `gespenst`, `palme`), `klang`: Name aus `assets/klang` ohne Zahl, `verkehrt`: die glänzende Seite liegt oben, erst antippen, `zart`: nur langsam ziehen |
+| `anfang`, `strich`, `reiben` | was zuerst dasteht, und was beim ersten Band in der Lade und beim ersten Kleben gesagt wird |
+| `verkehrt`, `zart`, `daneben`, `ende` | was zu diesen Bändern gesagt wird, was, wenn der Strich noch nicht im Schlitz liegt, und was zuletzt auf einer Karte steht |
+
+Die Klinge schneidet erst, wenn der Strich stimmt, kaputtgehen kann nichts. Antippen genügt auch: die Klinge schneidet, der Streifen wird fester.
+Der erste Tipp zeigt die richtige Karte, danach erledigt jeder einen Handgriff.
+
 ## `zeitraffer`: ein Tag am Schreibtisch, und es fehlen Stücke
 
 Ein Schreibtisch, dahinter ein Sekretär und ein Fenster, und das Ganze läuft wie ein alter Film, solange man an der Uhr dreht, vorwärts wie

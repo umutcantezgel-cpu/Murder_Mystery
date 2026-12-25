@@ -16173,4 +16173,50 @@ class LDe extends L {
 
   @override
   String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
+
+  @override
+  String get handgriff_klebelade_auftrag =>
+      'Kleb die Bänder zusammen. Was war zuerst?';
+
+  @override
+  String get handgriff_klebelade_zieh =>
+      'Zieh den gelben Strich in den Schlitz. Dann schneiden.';
+
+  @override
+  String get handgriff_klebelade_dreh => 'Dreh das Band um.';
+
+  @override
+  String get handgriff_klebelade_reib => 'Reib den Klebestreifen fest.';
+
+  @override
+  String get handgriff_klebelade_hoer => 'Es läuft. Hör kurz hinein.';
+
+  @override
+  String get handgriff_klebelade_hilfe =>
+      'An jeder Karte hängt ein Stück Tonband.';
+
+  @override
+  String get handgriff_klebelade_strich =>
+      'Zieh am Band, bis der gelbe Strich im Schlitz liegt. Dann nimm die Klinge.';
+
+  @override
+  String get handgriff_klebelade_verkehrt =>
+      'Die glänzende Seite liegt oben. Tipp das Band an, dann dreht es sich um.';
+
+  @override
+  String get handgriff_klebelade_zart => 'Langsam. Dieses Band ist alt.';
+
+  @override
+  String get handgriff_klebelade_daneben =>
+      'Halt. Der gelbe Strich liegt noch nicht im Schlitz.';
+
+  @override
+  String get handgriff_klebelade_reiben =>
+      'Jetzt reib über den Klebestreifen, bis er glatt ist.';
+
+  @override
+  String get handgriff_klebelade_frueh => 'Davor kommt noch etwas anderes.';
+
+  @override
+  String get handgriff_klebelade_tipp => 'Diese Karte ist als Nächste dran.';
 }

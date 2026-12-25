@@ -16122,4 +16122,50 @@ class LEn extends L {
 
   @override
   String get handgriff_zeitraffer_tipp => 'This was the hand.';
+
+  @override
+  String get handgriff_klebelade_auftrag =>
+      'Splice the tapes together. Which came first?';
+
+  @override
+  String get handgriff_klebelade_zieh =>
+      'Pull the yellow line into the slot. Then cut.';
+
+  @override
+  String get handgriff_klebelade_dreh => 'Turn the tape over.';
+
+  @override
+  String get handgriff_klebelade_reib => 'Rub the splicing tape down.';
+
+  @override
+  String get handgriff_klebelade_hoer => 'It’s running. Listen for a moment.';
+
+  @override
+  String get handgriff_klebelade_hilfe =>
+      'A piece of tape hangs from every card.';
+
+  @override
+  String get handgriff_klebelade_strich =>
+      'Pull the tape until the yellow line sits in the slot. Then take the blade.';
+
+  @override
+  String get handgriff_klebelade_verkehrt =>
+      'The shiny side is facing up. Tap the tape to turn it over.';
+
+  @override
+  String get handgriff_klebelade_zart => 'Slowly. This tape is old.';
+
+  @override
+  String get handgriff_klebelade_daneben =>
+      'Stop. The yellow line isn’t in the slot yet.';
+
+  @override
+  String get handgriff_klebelade_reiben =>
+      'Now rub the splicing tape until it is smooth.';
+
+  @override
+  String get handgriff_klebelade_frueh => 'Something else comes before that.';
+
+  @override
+  String get handgriff_klebelade_tipp => 'This card comes next.';
 }

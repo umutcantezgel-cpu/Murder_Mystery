@@ -45,6 +45,7 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
+import 'klebelade.dart';
 import 'kuerzen.dart';
 import 'pantomime.dart';
 import 'protokoll.dart';
@@ -191,6 +192,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeitraffer => Zeitraffer(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kuerzen => Kuerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.drahtschatten => Drahtschatten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
