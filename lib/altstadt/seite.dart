@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
@@ -175,9 +176,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void auf(Auflagenart a) {
     if (!mounted) return;
     setState(() => auflage = a);
-    _auflageSeit
-      ..reset()
-      ..start();
+    _auflageSeit = SchedulerBinding.instance.currentSystemFrameTimeStamp;
     if (a != Auflagenart.keine) _karte?.hebeKamera(false);
     _karte?.halte(a != Auflagenart.keine);
     if (a == Auflagenart.keine) {
@@ -336,11 +335,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   static final _laufen = {LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyS, LogicalKeyboardKey.keyD};
 
   /// Seit wann die Auflage steht: Wer beim Laufen etwas anklickt und noch die Richtung wechselt, soll sie auch sehen.
-  final _auflageSeit = Stopwatch();
+  /// Gemessen an den Bildern: Auf einem langsamen Rechner zählt, was wirklich zu sehen war.
+  Duration _auflageSeit = Duration.zero;
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     // Von einem Schild oder einem Blumenkübel geht man einfach weiter, dafür braucht es keinen Knopf.
-    if (auflage == Auflagenart.ansehen && e is KeyDownEvent && _laufen.contains(e.logicalKey) && _auflageSeit.elapsedMilliseconds > 500) {
+    if (auflage == Auflagenart.ansehen && e is KeyDownEvent && _laufen.contains(e.logicalKey) && SchedulerBinding.instance.currentSystemFrameTimeStamp - _auflageSeit > const Duration(milliseconds: 500)) {
       auf(Auflagenart.keine);
       return KeyEventResult.handled;
     }
