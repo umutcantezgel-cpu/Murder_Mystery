@@ -1,7 +1,10 @@
 // Am Spieleabend lässt sich anfassen, was herumsteht: hinsetzen, Schränke öffnen, Klavier spielen. Am Fall ändert das
 // nichts, und kein Möbel verrät, wo gesucht werden könnte.
+import 'package:flame/game.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/game/nebenbei.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart';
 import 'package:mordakte/l10n/sprache.dart';
@@ -15,12 +18,12 @@ import 'hilfe.dart';
 
 const _akten = ['ravensmoor', 'nachtexpress', 'schlosskeller', 'gewoelbe', 'abendfrieden', 'blue_palm', 'sendeschluss', 'siegel'];
 
-(PartySitzung, PartyKartenSession) _abend(String akte, [PartyDaten? daten]) {
+(PartySitzung, PartyKartenSession) _abend(String akte, {PartyDaten? daten, bool inWidget = false}) {
   final s = PartySitzung(daten ?? akteDaten(akte), wuerfel: const FesterWuerfel.neutral());
   s.einrichten(rollen: 6, detektiv: 'w', code: FallCode.fuerPfad(s.kanon.pfade.first, s.kanon.pfade).code);
   spieleBis(s, PartyPhase.entscheidungen);
   final k = PartyKartenSession(s);
-  addTearDown(k.dispose);
+  if (!inWidget) addTearDown(k.dispose);
   return (s, k);
 }
 
@@ -80,11 +83,51 @@ void main() {
     }
   });
 
+  testWidgets('Nur mit E: hinsetzen, aufstehen, dann zur nächsten Spur', (t) async {
+    final (s, k) = _abend('nachtexpress', inWidget: true);
+    final game = MordakteGame(session: k);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    Future<void> warte(int bilder) async {
+      for (var i = 0; i < bilder; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    await warte(120);
+    final sitz = [
+      for (final p in s.daten.szenario.map.props)
+        if (k.dingAktion(p.x, p.y)?.aktion == Nebenbei.hinsetzen.wort(oberflaeche)) p,
+    ];
+    // Eine Bank, vor der sonst nichts in Reichweite ist.
+    for (final p in sitz) {
+      final davor = k.raster.nearestWalkable(p.x, p.y)!;
+      k.move(davor.x + 0.5, davor.y + 0.5, 0);
+      await warte(20);
+      if (game.target.value?.label == Nebenbei.hinsetzen.wort(oberflaeche)) break;
+    }
+    expect(game.target.value?.label, Nebenbei.hinsetzen.wort(oberflaeche));
+    game.triggerAction();
+    await warte(60);
+    expect(game.target.value?.label, oberflaeche.buero_aufstehen);
+    game.triggerAction();
+    await warte(80);
+    expect(game.target.value, isNull);
+    expect(k.wahl, contains(game.zumZiel.value));
+    expect(game.freieWahl, isTrue);
+    game.triggerAction();
+    for (var i = 0; i < 100 && s.vorschlag == null; i++) {
+      await warte(20);
+    }
+    expect(s.vorschlag, isNotNull, reason: 'Bei der Spur angekommen, fragt die Akte nach');
+    await t.pumpWidget(const SizedBox());
+    await k.dispose();
+  });
+
   test('Nachts sind draußen nur die unterwegs, die nachts wach sind, und nie dort, wo gesucht wird', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final wer = <String>{};
     for (final akte in _akten) {
-      final (s, k) = _abend(akte, await PartyDaten.laden(rootBundle, fall: akte));
+      final (s, k) = _abend(akte, daten: await PartyDaten.laden(rootBundle, fall: akte));
       final aussen = [for (final r in s.daten.szenario.map.rooms) if (r.outdoor) r];
       for (var i = 0; i < 400; i++) {
         if (i % 40 == 0) {

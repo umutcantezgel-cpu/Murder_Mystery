@@ -454,7 +454,10 @@ class MordakteGame extends Game with KeyboardEvents {
       } else {
         if (_dingStand[(ding.x, ding.y)] == DingStand.verschlossen) _ruettle(ding);
         _greifeZu(Zugriff.greifen, ding.x, ding.y);
+        final sass = _grid?.canStand(_px, _py, 0.1) == false;
         _dingSzene?.benutzeDing(ding.x, ding.y);
+        // Wer aufsteht, will nicht mit derselben Taste gleich wieder sitzen.
+        if (sass) _erledigt = (t.id, null);
       }
     }
     _actionPulse = 1;
@@ -495,11 +498,15 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Das nächste goldene Zeichen. Nennt das Ziel keines beim Namen, bleibt das Suchen dem Spieler.
   (String, Offset)? _naechstesGold(StaticScene scene) {
+    if (_wahlSzene?.wahlZiele?.genannt == false) return null;
     final gold = [for (final w in _wahlOrte(scene)) if (w.wichtig) (w.id, w.ort)];
-    if (gold.isEmpty || !(_wahlSzene?.wahlZiele?.genannt ?? gold.length == 1)) return null;
+    if (gold.isEmpty) return null;
     double weit((String, Offset) z) => dist(_px, _py, z.$2.dx, z.$2.dy);
     return gold.reduce((a, b) => weit(b) < weit(a) ? b : a);
   }
+
+  /// Stehen mehrere Spuren gleich zur Wahl (Abend), ist die nächste noch nicht das Ziel.
+  bool get freieWahl => switch (_wahlSzene) { final w? => w.wahlZiele == null && w.wahl.length > 1, null => false };
 
   Offset _leerOrt = Offset.zero;
   double _leerSeit = 0, _leerSuche = 0;
@@ -2240,15 +2247,18 @@ class MordakteGame extends Game with KeyboardEvents {
 
   Offset? _targetPos;
 
-  /// Womit man zuletzt zu tun hatte, und wo man dabei stand.
-  (String, Offset)? _erledigt;
+  /// Womit man zuletzt zu tun hatte, und wo man dabei stand; ohne Ort steht man gerade erst auf.
+  (String, Offset?)? _erledigt;
 
   /// Gibt es bei [t] gerade nichts Neues mehr, und das Ziel wartet anderswo, macht es [zumZiel] Platz. Sonst
   /// spräche dieselbe Taste immer wieder dieselbe Person an. Ein Schritt zur Seite, und [t] steht wieder da.
   bool _istErledigt(ActionTarget t) {
     final e = _erledigt, scene = _scene;
     if (e == null || scene == null) return false;
-    if ((e.$2 - Offset(_px, _py)).distance > 0.3) {
+    final ort = Offset(_px, _py), da = e.$2;
+    if (da == null) {
+      if (_grid?.canStand(_px, _py, 0.1) == true) _erledigt = (e.$1, ort);
+    } else if ((da - ort).distance > 0.3) {
       _erledigt = null;
       return false;
     }

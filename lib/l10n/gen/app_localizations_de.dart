@@ -1259,6 +1259,9 @@ class LDe extends L {
   String get ziel_aufheben => 'Aufheben';
 
   @override
+  String get ziel_naechste_spur => 'Zur nächsten Spur';
+
+  @override
   String get ziel_zum_ziel => 'Zum Ziel';
 
   @override

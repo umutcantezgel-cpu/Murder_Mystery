@@ -2203,6 +2203,12 @@ abstract class L {
   /// **'Aufheben'**
   String get ziel_aufheben;
 
+  /// Knopf in der Spielwelt am Spieleabend, wenn nichts in Reichweite ist und mehrere Spuren zur Wahl stehen: Die Figur geht von selbst zur nächsten. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zur nächsten Spur'**
+  String get ziel_naechste_spur;
+
   /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
   ///
   /// In de, this message translates to:

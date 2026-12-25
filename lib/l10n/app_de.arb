@@ -795,6 +795,10 @@
   "ziel_untersuchen": "Untersuchen",
   "ziel_spur": "Spur untersuchen",
   "ziel_aufheben": "Aufheben",
+  "ziel_naechste_spur": "Zur nächsten Spur",
+  "@ziel_naechste_spur": {
+    "description": "Knopf in der Spielwelt am Spieleabend, wenn nichts in Reichweite ist und mehrere Spuren zur Wahl stehen: Die Figur geht von selbst zur nächsten. Kurz halten"
+  },
   "ziel_zum_ziel": "Zum Ziel",
   "@ziel_zum_ziel": {
     "description": "Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten"

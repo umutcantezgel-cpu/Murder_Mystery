@@ -3,7 +3,6 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
 import '../../handgriffe/befragen.dart';
-import '../../app/rechner.dart';
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
 import '../../karten/widgets/karten_ansicht.dart';
@@ -387,7 +386,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ),
         if (_hinweisOffen && entscheidung) ...[
           const SizedBox(height: MMass.s8),
-          Text(Rechner.aktiv ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: t.leise),
+          Text(Eingabe.tastatur ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: t.leise),
         ],
         if (breit && entscheidung) ...[
           const SizedBox(height: MMass.s16),
