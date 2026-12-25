@@ -97,21 +97,45 @@ class _JagdHausState extends State<JagdHaus> {
 
   Jagdfall? _naechster(Map<String, int> da) => _buch!.jagden.where((j) => !da.containsKey(JagdHaus.kennung(j.nr))).firstOrNull;
 
-  void _heim() => setState(() {
-    _art = null;
-    _tisch?.dispose();
-    _tisch = null;
-  });
+  void _heim() {
+    _merke();
+    setState(() {
+      _art = null;
+      _tisch?.dispose();
+      _tisch = null;
+    });
+  }
 
-  void _oeffne(Spielart a) {
+  int _fallNr = 1, _gemerkt = 0;
+
+  /// Eine Jagd dauert eine Viertelstunde: Wer mittendrin geht, jagt beim nächsten Mal an derselben Stelle weiter.
+  void _merke() {
+    final t = _tisch, a = _art;
+    if (t == null || a == null || _teil != _Teil.spiel || t.jagd.vorbei || t.jagd.runde < 2) return;
+    context.read<MetaStore>().merkeJagd({'fall': _fallNr, if (a is Fluchtart) 'stufe': a.stufe, ...t.stand()});
+  }
+
+  /// Nach jeder Runde, falls jemand die App einfach zumacht.
+  void _rundeUm() {
+    final j = _tisch?.jagd;
+    if (j == null || j.runde == _gemerkt) return;
+    _gemerkt = j.runde;
+    _merke();
+  }
+
+  void _weiter(Map<String, Object?> stand) => _oeffne(switch (stand['stufe']) { final int s => Fluchtart(s), _ => Fallart(_buch!.jagden[(stand['fall'] as int) - 1]) }, stand);
+
+  void _oeffne(Spielart a, [Map<String, Object?>? stand]) {
     final b = _buch!, z = widget.zufall ?? math.Random(), l = L.of(context);
     final (fall, wagen) = switch (a) {
       Fallart(:final fall) => (fall, fall.wagen),
-      Fluchtart(:final stufe) => (b.jagden[z.nextInt(b.jagden.length - 1)], stufe == 2 ? 3 : 2),
+      Fluchtart(:final stufe) => (b.jagden[stand == null ? z.nextInt(b.jagden.length - 1) : (stand['fall'] as int) - 1], stufe == 2 ? 3 : 2),
     };
     final teile = Jagdfall.teile(wagen), flucht = a is Fluchtart;
-    final jagd = Jagd.neu(b.stadt, wagen, z, teile: teile, vorrat: flucht ? null : {for (final k in Kniff.values) k: fall.kniffe[k.index]});
+    final jagd = stand != null ? Jagd.aus(b.stadt, (stand['jagd'] as Map).cast()) : Jagd.neu(b.stadt, wagen, z, teile: teile, vorrat: flucht ? null : {for (final k in Kniff.values) k: fall.kniffe[k.index]});
     final alt = _tisch;
+    _fallNr = fall.nr;
+    _gemerkt = jagd.runde;
     setState(() {
       _art = a;
       _spiele++;
@@ -125,8 +149,9 @@ class _JagdHausState extends State<JagdHaus> {
         kopf: Fuchskopf(mut: fall.mut, schlau: fall.schlau),
         fehler: switch (a) { Fluchtart(stufe: 0) => 0.5, Fluchtart(stufe: 1) => 0.12, _ => 0.05 },
         zufall: z,
-      );
-      _teil = flucht || context.read<MetaStore>().peilungen.containsKey(JagdHaus.kennung(fall.nr)) ? _Teil.spiel : _Teil.vor;
+        ahnung: (stand?['wo'] as Map?)?.map((e, v) => MapEntry(e as String, (v as num).toDouble())),
+      )..addListener(_rundeUm);
+      _teil = stand != null || flucht || context.read<MetaStore>().peilungen.containsKey(JagdHaus.kennung(fall.nr)) ? _Teil.spiel : _Teil.vor;
     });
     // Erst wenn die Seite den neuen Tisch hat, geht der alte.
     WidgetsBinding.instance.addPostFrameCallback((_) => alt?.dispose());
@@ -136,7 +161,7 @@ class _JagdHausState extends State<JagdHaus> {
   static int sterne(Jagd j) => j.ausgang == Ausgang.entwischt ? 1 : (j.gesendet * 2 <= j.teile ? 3 : 2);
 
   void _vorbei() {
-    final j = _tisch!.jagd, meta = context.read<MetaStore>();
+    final j = _tisch!.jagd, meta = context.read<MetaStore>()..merkeJagd(null);
     switch (_art!) {
       case Fallart(:final fall):
         meta.merkePeilung(JagdHaus.kennung(fall.nr), sterne(j), null);
@@ -216,7 +241,7 @@ class _JagdHausState extends State<JagdHaus> {
 
   Widget _uebersicht(BuildContext context, Peilbuch b) {
     final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), meta = context.watch<MetaStore>(), da = meta.peilungen;
-    final breit = MRahmen.doppelseite(context), rand = MediaQuery.paddingOf(context), naechster = _naechster(da), geschafft = b.jagden.where((j) => da.containsKey(JagdHaus.kennung(j.nr))).length;
+    final breit = MRahmen.doppelseite(context), rand = MediaQuery.paddingOf(context), naechster = _naechster(da), offen = meta.offeneJagd, geschafft = b.jagden.where((j) => da.containsKey(JagdHaus.kennung(j.nr))).length;
     Widget karte(String titel, String text, List<Widget> unten) => MTafelGrund(
       child: Padding(
         padding: EdgeInsets.all(breit ? 18 : 13),
@@ -271,7 +296,14 @@ class _JagdHausState extends State<JagdHaus> {
                                 runSpacing: 8,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
-                                  MKnopf(key: const ValueKey('jagd-beginnen'), text: l.jagd_jagen, icon: Icons.play_arrow_rounded, onPressed: () => _oeffne(Fallart(naechster ?? b.jagden.first))),
+                                  if (offen != null)
+                                    MKnopf(
+                                      key: const ValueKey('jagd-weiter'),
+                                      text: l.jagd_weiter(offen['stufe'] != null ? l.jagd_fliehen : b.jagden[(offen['fall'] as int) - 1].name.text, (offen['jagd'] as Map)['r'] as int),
+                                      icon: Icons.play_arrow_rounded,
+                                      onPressed: () => _weiter(offen),
+                                    ),
+                                  MKnopf(key: const ValueKey('jagd-beginnen'), text: l.jagd_jagen, icon: offen != null ? null : Icons.play_arrow_rounded, art: offen != null ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: () => _oeffne(Fallart(naechster ?? b.jagden.first))),
                                   if (geschafft > 0) stand(l.jagd_stand(geschafft)),
                                 ],
                               ),

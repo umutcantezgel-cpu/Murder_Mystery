@@ -24938,7 +24938,7 @@ abstract class L {
   /// No description provided for @bunt_text.
   ///
   /// In de, this message translates to:
-  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.'**
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.'**
   String get bunt_text;
 
   /// No description provided for @bunt_unter.
@@ -27298,6 +27298,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Was du hinter dem Vorhang gefunden hast, weißt nur du.'**
   String get vorhang_du_schweigst;
+
+  /// No description provided for @jagd_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterjagen: {name}, Runde {runde}'**
+  String jagd_weiter(String name, int runde);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

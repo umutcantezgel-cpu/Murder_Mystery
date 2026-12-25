@@ -59,7 +59,7 @@ klang lachen
 nebel: Wer? | Who?
 mira: Olga. Meine Taube. Ich habe nur die eine. Wir treten zusammen auf. | Olga. My dove. I have only the one. We work together.
 ! korken | Sie öffnet eine Flasche. | She opens a bottle.
-mira: Ein Gläschen? Der Herr Kommissar sieht aus, als hätte er heute viel gezählt. | A little glass? You look as if you have been counting all day, Inspector.
+mira: Ein Glas Limonade? Der Herr Kommissar sieht aus, als hätte er heute viel gezählt. | A glass of lemonade? You look as if you have been counting all day, Inspector.
 ! frei | Sie zaubert etwas aus dem Ärmel. | She conjures something out of her sleeve.
   hupe mira: Das war gestern noch ein Kaninchen. | Yesterday that was still a rabbit.
   kuebel mira: Der Trick gelingt an besseren Tagen. | On better days the trick works.

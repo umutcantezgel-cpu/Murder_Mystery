@@ -15523,7 +15523,7 @@ class LDe extends L {
 
   @override
   String get bunt_text =>
-      'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.';
+      'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.';
 
   @override
   String get bunt_unter =>
@@ -17034,4 +17034,9 @@ class LDe extends L {
   @override
   String get vorhang_du_schweigst =>
       'Was du hinter dem Vorhang gefunden hast, weißt nur du.';
+
+  @override
+  String jagd_weiter(String name, int runde) {
+    return 'Weiterjagen: $name, Runde $runde';
+  }
 }

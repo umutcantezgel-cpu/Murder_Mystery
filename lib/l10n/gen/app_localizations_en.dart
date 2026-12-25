@@ -15475,7 +15475,7 @@ class LEn extends L {
 
   @override
   String get bunt_text =>
-      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games, and in the end the stage belongs to one of you.';
+      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.';
 
   @override
   String get bunt_unter =>
@@ -16984,4 +16984,9 @@ class LEn extends L {
   @override
   String get vorhang_du_schweigst =>
       'Only you know what you found behind the curtain.';
+
+  @override
+  String jagd_weiter(String name, int runde) {
+    return 'Resume: $name, round $runde';
+  }
 }

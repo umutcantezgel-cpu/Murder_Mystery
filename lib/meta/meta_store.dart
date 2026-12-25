@@ -642,6 +642,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Eine angefangene Fuchsjagd: `fall`, `stufe` (nur auf der Flucht), dazu der Stand der Jagd.
+  Map<String, Object?>? get offeneJagd => switch (_get('peilwagen_jagd')) { null || '' => null, final v => (jsonDecode(v) as Map).cast() };
+  void merkeJagd(Map<String, Object?>? stand) {
+    if (stand == null && offeneJagd == null) return;
+    _put('peilwagen_jagd', stand == null ? '' : jsonEncode(stand));
+    notifyListeners();
+  }
+
   /// Lose Nächte im Peilwagen, die gefunden sind.
   int get losePeilungen => int.tryParse(_get('peilwagen_lose') ?? '') ?? 0;
   void zaehleLosePeilung() {

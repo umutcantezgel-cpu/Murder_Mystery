@@ -5849,7 +5849,7 @@
   "wette_kurz": "Everyone on their own phone. You all get the same task, and the clock is running.",
   "bunt_titel": "Variety Night",
   "bunt_marke": "A whole evening for your group",
-  "bunt_text": "Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games, and in the end the stage belongs to one of you.",
+  "bunt_text": "Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games. Plus twelve nights on which something goes missing behind the curtain.",
   "bunt_unter": "All the party games in one programme, with one score for everything",
   "bunt_hin": "To the stage",
   "bunt_1": "Big and small acts take turns. Guessing, drawing, bluffing, puzzling, it is all in there.",
@@ -6360,5 +6360,16 @@
   "vorhang_ort_requisite": "Props",
   "vorhang_ort_unterbuehne": "Under the stage",
   "vorhang_ort_kasse": "Box office",
-  "vorhang_du_schweigst": "Only you know what you found behind the curtain."
+  "vorhang_du_schweigst": "Only you know what you found behind the curtain.",
+  "jagd_weiter": "Resume: {name}, round {runde}",
+  "@jagd_weiter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "runde": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -71,9 +71,10 @@ class Jaeger {
     await druecke('jagd-senden');
   }
 
-  /// Spielt, bis der Film läuft.
-  Future<void> jage() async {
+  /// Spielt, bis der Film läuft oder die Runde [bis] anfängt.
+  Future<void> jage({int bis = 99}) async {
     for (var i = 0; i < 160 && !da('jagd-ergebnis'); i++) {
+      if (find.byType(JagdSeite).evaluate().isNotEmpty && _seite.tisch.jagd.runde >= bis && !_seite.tisch.unterwegs) return;
       if (da('peil-skip')) {
         await druecke('peil-skip');
       } else if (da('peil-weiter')) {
@@ -185,6 +186,34 @@ void main() {
     }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 12));
+  });
+
+  testWidgets('Wer mittendrin geht, jagt an derselben Stelle weiter', (t) async {
+    stelleEin(t, const Size(1280, 720));
+    final meta = MetaStore.memory();
+    for (final (los, bis) in [('jagd-beginnen', 3), ('fliehen-0', 2)]) {
+      await t.pumpWidget(app(meta, JagdHaus(key: UniqueKey(), zurueck: '/', zufall: math.Random(3))));
+      await _geladen(t);
+      final jaeger = Jaeger(t, gut: false);
+      expect(jaeger.da('jagd-weiter'), isFalse);
+      await jaeger.druecke(los);
+      await jaeger.jage(bis: bis);
+      final alt = t.widget<JagdSeite>(find.byType(JagdSeite)).tisch.jagd, wo = (alt.runde, alt.fuchs, '${alt.wagen}', alt.gesendet, alt.spur.length);
+      // Die App geht einfach zu.
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 12));
+      await t.pumpWidget(app(meta, JagdHaus(key: UniqueKey(), zurueck: '/', zufall: math.Random(8))));
+      await _geladen(t);
+      await jaeger.druecke('jagd-weiter');
+      await t.pump(const Duration(milliseconds: 100));
+      final neu = t.widget<JagdSeite>(find.byType(JagdSeite)).tisch.jagd;
+      expect((neu.runde, neu.fuchs, '${neu.wagen}', neu.gesendet, neu.spur.length), wo);
+      await jaeger.jage();
+      await jaeger.druecke('jagd-ergebnis');
+      expect(meta.offeneJagd, isNull);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 12));
+    }
   });
 
   for (final (i, g) in groessen.indexed) {

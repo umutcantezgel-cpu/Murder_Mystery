@@ -15102,7 +15102,7 @@
   "@bunt_marke": {
     "placeholders": {}
   },
-  "bunt_text": "Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.",
+  "bunt_text": "Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.",
   "@bunt_text": {
     "placeholders": {}
   },
@@ -16333,5 +16333,16 @@
   "vorhang_ort_requisite": "Requisite",
   "vorhang_ort_unterbuehne": "Unter der Bühne",
   "vorhang_ort_kasse": "Kasse",
-  "vorhang_du_schweigst": "Was du hinter dem Vorhang gefunden hast, weißt nur du."
+  "vorhang_du_schweigst": "Was du hinter dem Vorhang gefunden hast, weißt nur du.",
+  "jagd_weiter": "Weiterjagen: {name}, Runde {runde}",
+  "@jagd_weiter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "runde": {
+        "type": "int"
+      }
+    }
+  }
 }

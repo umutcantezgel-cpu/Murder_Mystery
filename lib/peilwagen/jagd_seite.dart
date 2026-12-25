@@ -418,7 +418,8 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
   }
 
   Widget _spiel(BuildContext context) {
-    final g = MediaQuery.sizeOf(context), rand = MediaQuery.paddingOf(context), quer = g.width > g.height * 1.15, fuchs = _t.binFuchs, hell = _erreichbar;
+    final g = MediaQuery.sizeOf(context), rand = MediaQuery.paddingOf(context), quer = g.width > g.height * 1.15, fuchs = _t.binFuchs, hell = _erreichbar, gross = quer && g.height >= 560, was = _hinweis(context);
+    final hinweis = was == null ? null : Positioned(left: 8, right: 8, top: gross ? 0 : 8, child: IgnorePointer(child: Center(child: Anleitung(was))));
     final karte = Stack(
       children: [
         Positioned.fill(
@@ -441,12 +442,11 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
         ),
         if (_ruf case final r?)
           Positioned(left: 8, right: 8, bottom: 8, child: Align(alignment: Alignment.bottomCenter, child: Zwischenruf(rede: r, name: widget.buch.stimmen[r.wer]?.name.text ?? '', onZu: _rufWeg)))
-        else if (_hinweis(context) case final h?)
-          Positioned(left: 8, right: 8, top: 8, child: IgnorePointer(child: Center(child: Anleitung(h)))),
+        else if (hinweis != null && !gross)
+          hinweis,
       ],
     );
     if (quer) {
-      final gross = g.height >= 560;
       final breite = (g.width - rand.horizontal - 44 - (g.height - rand.vertical - 26) * Karte.verhaeltnis).clamp(gross ? 340.0 : 300.0, gross ? 500.0 : 350.0);
       return Padding(
         padding: EdgeInsets.fromLTRB(rand.left + 14, rand.top + 12, rand.right + 14, rand.bottom + 14),
@@ -454,7 +454,17 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Hier zählt jede Ecke: Der Plan ist ganz zu sehen.
-            Expanded(child: gross ? Center(child: AspectRatio(aspectRatio: Karte.verhaeltnis, child: karte)) : karte),
+            Expanded(
+              child: gross
+                  ? Stack(
+                      children: [
+                        Positioned.fill(child: Center(child: AspectRatio(aspectRatio: Karte.verhaeltnis, child: karte))),
+                        // Über dem Plan ist meist noch Platz: Dort verdeckt der Hinweis nichts.
+                        if (hinweis != null && _ruf == null) hinweis,
+                      ],
+                    )
+                  : karte,
+            ),
             const SizedBox(width: 16),
             SizedBox(
               width: breite,
@@ -559,7 +569,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
     final l = L.of(context), f = _f, gross = hoch != null && hoch > 560, eng = hoch != null && hoch < 460;
     if (f == null) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_kopf(context, gross), Botschaft(stuecke: _stuecke, gesendet: _j.gesendet, titel: l.jagd_nachricht, gross: gross), _warten(context)]);
     final fertig = _j.fertig[_dran] || _unterwegs, strich = _j.striche[_dran] != null, hoert = _j.hoert(_dran);
-    final rad = eng ? 112.0 : (gross ? math.min(breite * 0.74, hoch * 0.33) : math.min(140.0, breite * 0.37));
+    final rad = eng ? 112.0 : (gross ? math.min(breite * 0.74, hoch * (hoch < 760 ? 0.285 : 0.33)) : math.min(140.0, breite * 0.37));
     final fahrwort = switch (_ziel) {
       null => l.jagd_bleiben,
       final z when z.id == _j.wagen[_dran] => l.jagd_bleiben,
@@ -571,7 +581,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
       MKnopf(key: const ValueKey('jagd-strich'), text: strich ? l.jagd_strich_neu : l.jagd_strich, icon: hoch == null || eng ? null : Icons.edit_rounded, breit: true, art: peilt && _ziel == null ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: fertig ? null : _strich),
       Knopfplatz(_haupt, MKnopf(key: const ValueKey('jagd-fahren'), text: fahrwort, icon: hoch == null || eng ? null : Icons.directions_car_rounded, breit: true, art: peilt && _ziel == null ? MKnopfArt.leise : MKnopfArt.haupt, onPressed: fertig ? null : _fahre)),
     ];
-    final zeiger = ListenableBuilder(listenable: f, builder: (context, _) => Zeiger(wert: fertig ? 0.04 : f.nadel, breite: gross ? math.min(breite * 0.56, hoch * 0.24) : math.min(140, breite * 0.38)));
+    final zeiger = ListenableBuilder(listenable: f, builder: (context, _) => Zeiger(wert: fertig ? 0.04 : f.nadel, breite: gross ? math.min(breite * 0.56, hoch * (hoch < 760 ? 0.2 : 0.24)) : math.min(140, breite * 0.38)));
     final radBild = PeilRad(key: ValueKey('rad $_dran'), fahrt: f, groesse: rad, fokus: _rad, onStrich: _strich);
     final text = Mitschrift(key: ValueKey('schrift $_dran'), fahrt: f, funk: _funk!, stimmen: widget.buch.stimmen, zeilen: 2, groesse: gross ? 17 : 15.5);
     final tipp = MKnopf(key: const ValueKey('jagd-tipp'), text: l.jagd_vrba, icon: Icons.lightbulb_outline_rounded, art: MKnopfArt.leise, onPressed: _tipp);

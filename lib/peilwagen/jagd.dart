@@ -293,7 +293,8 @@ class Jagd {
 /// Was sich die Wagen zusammenreimen: wie wahrscheinlich der Fuchs an welcher Ecke steht. Er kennt nur, was auch die
 /// Leute in den Wagen wissen.
 class Ahnung {
-  Ahnung(this.j) : wo = {for (final e in j.stadt.ecken.keys) e: 1.0} {
+  Ahnung(this.j, [Map<String, double>? bisher]) : wo = {for (final e in j.stadt.ecken.keys) e: bisher == null ? 1.0 : bisher[e] ?? 0} {
+    if (bisher != null) return;
     for (final w in j.wagen) {
       wo[w] = 0;
     }
