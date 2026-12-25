@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show Rng, RngRandom;
 
 import '../alibi/teile.dart' show Tischseite;
 import '../klang/klang.dart';
@@ -129,7 +130,7 @@ class LaufState extends State<Lauf> {
 
   Fahrt get _f => widget.fahrt;
   Vorbeifahrt get frage => _f.fahrten[_nr];
-  late final List<int> _gruende = [for (var i = 0; i < widget.vorrat.gesucht.length; i++) i]..shuffle(math.Random(_f.saat));
+  late final List<int> _gruende = [for (var i = 0; i < widget.vorrat.gesucht.length; i++) i]..shuffle(RngRandom(Rng(_f.saat)));
 
   void _geh(_Stelle wohin) => setState(() => _stelle = wohin);
 

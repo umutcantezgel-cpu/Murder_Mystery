@@ -1,0 +1,23 @@
+# Sätze aus dem Handbuch. deutsch | englisch. {farbe} ist „rot“, {farbige} ist „rote“.
+== frage
+keine: Keine {farbige} Schnur dabei | No {farbige} cord at all
+genauEine: Genau eine {farbige} Schnur | Exactly one {farbige} cord
+mehrere: Mindestens zwei {farbige} Schnüre | At least two {farbige} cords
+erste: Die erste Schnur ist {farbe} | The first cord is {farbe}
+letzte: Die letzte Schnur ist {farbe} | The last cord is {farbe}
+farbe: Der Knopf ist {farbe} | The button is {farbe}
+wort: Auf dem Knopf steht „{wort}“ | The button says “{wort}”
+ungerade: Die Nummer am Schrank ist ungerade | The number on the cabinet is odd
+kerzen1: Am Schrank brennt mehr als eine Kerze | More than one candle is lit on the cabinet
+kerzen2: Am Schrank brennen mehr als zwei Kerzen | More than two candles are lit on the cabinet
+wappen: Auf dem Schrank sitzt {tier} | On top of the cabinet sits {tier}
+sonst: Sonst | Otherwise
+== zieh
+stelle: die {zahl} ziehen | pull the {zahl}
+letzte: die letzte ziehen | pull the last
+einzige: die {farbige} ziehen | pull the {farbige} one
+ersteFarbe: die erste {farbige} ziehen | pull the first {farbige} one
+letzteFarbe: die letzte {farbige} ziehen | pull the last {farbige} one
+== glocke
+kurz: kurz drücken | press briefly
+halten: gedrückt halten | press and hold
