@@ -44,6 +44,7 @@ import 'maschine.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
 import 'pantomime.dart';
+import 'protokoll.dart';
 import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
@@ -185,6 +186,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.diktat => Diktat(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dienst => Dienstabend(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.souffleur => Souffleur(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

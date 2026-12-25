@@ -754,6 +754,25 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const protokollSzene = <String, Object?>{
+  'handgriff': 'protokoll',
+  'id': 'protokoll',
+  'titel': 'Was wirklich war',
+  'auftrag': 'Tippe das Protokoll.',
+  'kopf': 'Punkt eins: Was wirklich war.',
+  'rand': 'Halt!',
+  'klemmt': 'Verhakt!',
+  'trocken': 'Das Band ist müde!',
+  'zart': 'Viel zu zart!',
+  'saetze': [
+    {'id': 'kiste', 'text': 'Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.', 'gut': 'Eingegraben!'},
+    {'id': 'fruehstueck', 'text': 'Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.', 'frueh': 'Noch nicht!'},
+    {'id': 'loch', 'text': 'Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.', 'frueh': 'Moment!'},
+    {'id': 'sitzung', 'text': 'Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.', 'gut': 'Elf Minuten!'},
+    {'id': 'frage', 'text': 'Jemand fragt.', 'gut': 'Der hält!', 'frueh': 'Nein!'},
+  ],
+};
+
 const diktatSzene = <String, Object?>{
   'handgriff': 'diktat',
   'id': 'diktat',

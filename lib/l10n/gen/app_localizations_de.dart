@@ -16039,4 +16039,42 @@ class LDe extends L {
 
   @override
   String get bunt_tat_geist => 'das Gespenst';
+
+  @override
+  String get handgriff_protokoll_auftrag =>
+      'Such den nächsten Satz aus und tipp ihn.';
+
+  @override
+  String get handgriff_protokoll_hilfe =>
+      'Such den nächsten Satz aus. Dann tippst du links und rechts im Wechsel.';
+
+  @override
+  String get handgriff_protokoll_tippe => 'Tipp links und rechts im Wechsel.';
+
+  @override
+  String get handgriff_protokoll_wagen => 'Schieb den Wagen nach rechts.';
+
+  @override
+  String get handgriff_protokoll_klemmt => 'Streich die Hebel nach unten.';
+
+  @override
+  String get handgriff_protokoll_band => 'Dreh an der Spule.';
+
+  @override
+  String get handgriff_protokoll_punkt =>
+      'Halt gedrückt, hol aus und lass los.';
+
+  @override
+  String get handgriff_protokoll_frueh => 'Der Satz ist noch nicht dran.';
+
+  @override
+  String get handgriff_protokoll_zart => 'Das war zu zart. Hol weiter aus.';
+
+  @override
+  String get handgriff_protokoll_tipp_satz =>
+      'Dieser Zettel ist als Nächstes dran.';
+
+  @override
+  String get handgriff_protokoll_tipp_selbst =>
+      'Sieh zu, der Satz tippt sich zu Ende.';
 }

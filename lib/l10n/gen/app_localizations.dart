@@ -25786,6 +25786,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'das Gespenst'**
   String get bunt_tat_geist;
+
+  /// Auftrag an der Schreibmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus und tipp ihn.'**
+  String get handgriff_protokoll_auftrag;
+
+  /// Erste Zeile an der Schreibmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Such den nächsten Satz aus. Dann tippst du links und rechts im Wechsel.'**
+  String get handgriff_protokoll_hilfe;
+
+  /// Während man auf der Schreibmaschine tippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp links und rechts im Wechsel.'**
+  String get handgriff_protokoll_tippe;
+
+  /// Die Zeile ist zu Ende, der Wagen der Schreibmaschine muss zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Wagen nach rechts.'**
+  String get handgriff_protokoll_wagen;
+
+  /// Zwei Typenhebel der Schreibmaschine sind verhakt
+  ///
+  /// In de, this message translates to:
+  /// **'Streich die Hebel nach unten.'**
+  String get handgriff_protokoll_klemmt;
+
+  /// Das Farbband der Schreibmaschine ist leer
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh an der Spule.'**
+  String get handgriff_protokoll_band;
+
+  /// Der letzte Punkt auf der Schreibmaschine braucht Kraft
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt, hol aus und lass los.'**
+  String get handgriff_protokoll_punkt;
+
+  /// Falscher Satz an der Schreibmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Der Satz ist noch nicht dran.'**
+  String get handgriff_protokoll_frueh;
+
+  /// Der letzte Punkt war zu leicht angeschlagen
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu zart. Hol weiter aus.'**
+  String get handgriff_protokoll_zart;
+
+  /// Tipp an der Schreibmaschine: ein Zettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Zettel ist als Nächstes dran.'**
+  String get handgriff_protokoll_tipp_satz;
+
+  /// Tipp an der Schreibmaschine: der Rest des Satzes tippt sich von selbst
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh zu, der Satz tippt sich zu Ende.'**
+  String get handgriff_protokoll_tipp_selbst;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -966,6 +966,18 @@
    "was": "handabdruck",
    "farbe": "2F3450"
   },
+  "protokoll": {
+   "name": [
+    "Schreibmaschine",
+    "Typewriter"
+   ],
+   "text": [
+    "Links und rechts im Wechsel tippen, auf die Klingel hören und den letzten Punkt nicht zu zart setzen.",
+    "Type left and right in turn, listen for the bell, and don’t be too gentle with the last full stop."
+   ],
+   "was": "schreibmaschine",
+   "farbe": "7FA393"
+  },
   "diktat": {
    "name": [
     "Diktat",
