@@ -161,6 +161,9 @@ const klangDetektei = Klangbild(musik: 'detektei', atmosphaere: 'atmo_buero');
 /// Gastgeräte schweigen: In einem Raum spielt nur das Gerät des Gastgebers.
 const klangGast = Klangbild(musik: null, atmosphaere: null);
 
+/// Stille in einem Spielteil ([Musikregie.spielteil]). Anders als [klangGast] endet sie, sobald man ihn verlässt.
+const klangStill = Klangbild(musik: null, pegel: 0, atmosphaere: null);
+
 /// Wie es am Ort der Akte gerade klingt. Zwei Nächte ändern sich unterwegs: Der
 /// Nachtexpress bleibt im Schnee stecken, und am Blue Palm kommt der Hurrikan an.
 String abendOrt(String? akte, PartyPhase phase, int runde) => switch (akte) {
@@ -262,8 +265,33 @@ class Musikregie {
 
   Klangbild get _zuhause {
     final p = platte.value;
-    if (p == null) return klangDetektei;
+    if (p == null) return _spielteile.lastOrNull?.bild ?? klangDetektei;
     return Klangbild(musik: p, zweispurig: akteKlang.containsKey(p), spannung: 0.5, atmosphaere: klangDetektei.atmosphaere);
+  }
+
+  /// Die offenen Spielteile außerhalb der Akten, der oberste zuletzt. Sie ersetzen die
+  /// Titelmusik: Was sonst an die Detektei zurückfiele, fällt an den obersten zurück.
+  final _spielteile = <({Object wer, Klangbild bild})>[];
+
+  /// [wer] bringt sein Klangbild als neues Zuhause mit (`null`: geht wieder). Eine
+  /// aufgelegte Platte bleibt liegen.
+  void spielteil(Object wer, Klangbild? bild) {
+    final i = _spielteile.indexWhere((s) => identical(s.wer, wer));
+    if (bild == null) {
+      if (i < 0) return;
+      _spielteile.removeAt(i);
+    } else if (i < 0) {
+      _spielteile.add((wer: wer, bild: bild));
+    } else {
+      _spielteile[i] = (wer: wer, bild: bild);
+    }
+    if (_besitzer == null && !identical(_bild, klangGast) && _bild != _zuhause) _stelle(_zuhause);
+  }
+
+  /// Wie eng es im laufenden Spielteil wird, 0 bis 1: So laut ist seine zweite Spur.
+  void spieldruck(double wert) {
+    if (_besitzer != null || !_bild.zweispurig || _bild.musik != _zuhause.musik) return;
+    Klang.instanz.musikSpielen(_bild.musik, zweispurig: true, pegel: _bild.pegel, spannung: wert, blende: const Duration(milliseconds: 1600));
   }
 
   /// Legt in der Detektei eine Platte auf oder nimmt sie wieder herunter.

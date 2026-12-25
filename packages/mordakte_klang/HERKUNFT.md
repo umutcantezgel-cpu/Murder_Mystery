@@ -420,3 +420,31 @@ steht in `content/peilwagen/besetzung.txt`.
 
 „Die Fuchsjagd“ bringt zehn weitere Schleifen (`funk_fuchs_<wer>.ogg`), gemischt aus denselben Klängen. Neu ist nur Bertls Bruder
 Franzi (VCTK, `charles`, zweieinhalb Halbtöne höher).
+
+## Musik der Spielteile
+
+`stuecke/spiele.dart`: dreizehn Stücke für alles, was man außerhalb der Akten spielt. Alle sind für dieses Spiel geschrieben und
+stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `assets/klang/stimme/schauplatz/`, Handys laden sie nach.
+
+| Datei | Titel | Wo |
+| --- | --- | --- |
+| `musik_spiel_puppenhaus` | Wer steht im Salon? | Das Puppenhaus |
+| `musik_spiel_kabinett` | Lauter kleine Schubladen | Das Rätselkabinett |
+| `musik_spiel_zeitung` | Redaktionsschluss um sechs | Der Laternenbote |
+| `musik_spiel_alibi` | Ganz woanders gewesen | Das falsche Alibi |
+| `musik_spiel_augenzeuge` | Drei Sekunden Fenster | Der Augenzeuge |
+| `musik_spiel_wette` | Wer fertig ist, wird ungezogen | Um die Wette |
+| `musik_spiel_bunt` | Dieser Vorhang klemmt nur manchmal | Der bunte Abend |
+| `musik_spiel_bunt_ansage` | Bis der Hut sitzt | Der bunte Abend, unter den Ansagen |
+| `musik_spiel_sendung` | Studio B, bitte Ruhe | Auf Sendung (Poldis Walzer aus „Sendeschluss 1961“, neu gesetzt) |
+| `musik_spiel_ohr` | Zwei verschiedene Schuhe | Der Ohrenzeuge (derselbe Walzer am Klavier) |
+| `musik_spiel_peilwagen` | Links ist es leiser | Der Peilwagen |
+| `musik_spiel_jagd`, `…_spannung` | Zwei Wagen, ein Fuchs | Die Fuchsjagd, zwei Spuren |
+| `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
+
+Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
+den bunten Abend (`bunt_tusch1` bis `bunt_eile2`): Tusch, Trommelwirbel, Schlag auf Trommel und Becken, Beifall, Jubel und Zwischenrufe.
+Auch das Publikum ist gerechnet, niemand wurde dafür aufgenommen.
+
+Philomena Samt, die durch den bunten Abend führt, spricht mit `fantine` (VCTK), anderthalb Halbtöne tiefer. Ihr Band liegt in
+`assets/klang/stimme/bunterabend/`, gesprochen mit `werkstatt/stimme.py bunterabend`.

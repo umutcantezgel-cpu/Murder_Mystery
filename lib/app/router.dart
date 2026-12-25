@@ -30,6 +30,7 @@ import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
+import '../klang/spielmusik.dart';
 import '../peilwagen/jagd_haus.dart';
 import '../peilwagen/jagd_runde.dart';
 import '../peilwagen/peilwagen_seite.dart';
@@ -235,7 +236,7 @@ CustomTransitionPage<void> _fade(BuildContext context, GoRouterState state, Widg
   final ruhig = MBewegung.ruhig(context);
   return CustomTransitionPage<void>(
     key: state.pageKey,
-    child: child,
+    child: SpielMusik.um(state.matchedLocation, child),
     transitionDuration: ruhig ? Duration.zero : const Duration(milliseconds: 380),
     reverseTransitionDuration: ruhig ? Duration.zero : const Duration(milliseconds: 260),
     transitionsBuilder: (context, animation, secondary, child) {

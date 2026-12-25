@@ -8,6 +8,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../klang/musik_hier.dart';
 import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
@@ -307,33 +308,9 @@ class GastFuss extends StatelessWidget {
             onPressed: () => zeigeDetektivKarte(context, karte),
           ),
         RollenUebersichtKnopf(hervorheben: c.ich?.sitz, mitErzaehler: c.mitErzaehlerSitz, detektivWort: c.detektivWort, einfluss: c.v['einfluss'] is Map),
-        const _MusikKnopf(),
+        const MusikHierKnopf(),
         MKnopf(text: l.online_verlassen, art: MKnopfArt.leise, icon: Icons.logout_rounded, onPressed: onVerlassen),
       ],
-    );
-  }
-}
-
-/// Musik auf diesem Gerät, für Gäste, die nicht mit am Tisch sitzen.
-class _MusikKnopf extends StatelessWidget {
-  const _MusikKnopf();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final hoert = Musikregie.instanz.gastHoert;
-    return ValueListenableBuilder(
-      valueListenable: hoert,
-      builder: (context, an, _) => MKnopf(
-        key: const ValueKey('gast-musik'),
-        text: an ? l.online_musik_aus : l.online_musik_an,
-        art: MKnopfArt.leise,
-        icon: an ? Icons.music_off_rounded : Icons.music_note_rounded,
-        onPressed: () {
-          hoert.value = !an;
-          if (!an) ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(l.online_musik_hinweis)));
-        },
-      ),
     );
   }
 }

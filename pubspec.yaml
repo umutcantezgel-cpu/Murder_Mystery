@@ -120,6 +120,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/blue_palm_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/bunterabend/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/
@@ -377,6 +379,8 @@ flutter:
     - path: assets/klang/stimme/wachen_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/bunterabend/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_01/
       platforms: [windows, linux, macos]

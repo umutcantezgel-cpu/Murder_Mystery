@@ -764,7 +764,9 @@ class Klang {
     unawaited(() async {
       final basis = await _hole('musik_$name');
       final zweite = zwei ? await _hole('musik_${name}_spannung') : null;
-      if (basis == null || _musikName != name || !an.value || _lauf != null) return;
+      if (_musikName != name || !an.value || _lauf != null) return;
+      // Ein Handy ohne Netz hat die Musik der Spielteile vielleicht noch nicht.
+      if (basis == null) return name.startsWith('spiel_') ? musikSpielen('detektei', pegel: _musikPegel, blende: blende) : null;
       _versuche((s) {
         final b = s.play(basis, volume: 0, looping: true, paused: true);
         final z = zweite == null ? null : s.play(zweite, volume: 0, looping: true, paused: true);

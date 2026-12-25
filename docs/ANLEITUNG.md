@@ -118,16 +118,17 @@ von Hand.
 
 Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach deinem Namen.
 
-Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Plakate, dort blätterst du weiter:
+Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Plakate, dort blätterst du weiter. Die
+vier Schilder über der Reihe springen direkt zu ihrem Teil:
 
-- **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
-- **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
-- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus**, das **Rätselkabinett**, **Das Haus Unruh**, **Der bunte Abend** und die Partyspiele **Das falsche Alibi** und
-  **Der Augenzeuge** (Abschnitt 3.3).
-- **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
-  Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
-  **Eigenen Abend planen** steht daneben.
+- **Die Geschichte**: **Die andere Hälfte** mit **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
+- **Krimiabende**: die acht Akten für einen Abend. **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen**
+  die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
+  hinein, **Eigenen Abend planen** steht daneben.
+- **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
+  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus** und
+  das **Rätselkabinett** (Abschnitt 3.3).
+- **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 **Beitreten** bringt dich mit einem Raumcode in den Abend eines anderen Geräts (Abschnitt 5.3). Außerdem gibt es auf
 der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:

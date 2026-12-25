@@ -500,6 +500,26 @@ def peilwagen(repo, arbeit, band='peilwagen'):
     print(band, len(z), 'Zeilen,', sum(len(t.split()) for _, t, *_ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+PHILOMENA = ['fantine', -1.5]
+
+
+def buntzeilen(repo):
+    """Der bunte Abend (content/bunterabend): Philomena sagt die Nummern an, kommentiert die Tafel und liest die Fragen vor.
+    Wo ein Name eingesetzt wird (`{wer}`), bleibt sie stumm."""
+    v = json.loads((repo / 'content/bunterabend/vorrat.json').read_text())
+    alle = [t for teil in ('ansagen', 'tafel') for liste in v[teil].values() for t in liste] + v['fragen']
+    return [('philomena', t[KURZ], PHILOMENA) for t in alle if '{wer}' not in t[KURZ]]
+
+
+def bunterabend(repo, arbeit):
+    """Was Philomena Samt vor dem Vorhang sagt."""
+    z = buntzeilen(repo)
+    alle = {'kapitel/bunterabend': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('bunterabend', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 def am_stueck(zeilen):
     """Die Zeilen eines Blatts als ein Text, wie `Poststimme.amStueck` in der App: Nur wo ein neuer Satz beginnt, kommt ein Punkt dazwischen."""
     text = zeilen[0]
@@ -1197,6 +1217,8 @@ def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
+    if kennung == 'bunterabend':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
     if kennung == 'peilwagen':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
@@ -1269,4 +1291,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
