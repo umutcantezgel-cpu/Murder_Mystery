@@ -863,6 +863,19 @@ const Map<String, String> schauplatz = {
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
 const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'geschichte_22': 'alle_zehn', 'geschichte_23': 'angekommen', 'geschichte_24': 'zwoelf_karten', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
+/// Vor Gericht: Durchs Fenster kommt je Saal etwas anderes (`Saalart`), und die zweite Spur zählt,
+/// wie viele Stühle noch leer sind.
+Klangbild gerichtKlang(String saal, double druck) => Klangbild(
+  musik: 'spiel_gericht',
+  zweispurig: true,
+  pegel: 0.6,
+  spannung: 0.8 * druck,
+  atmosphaere: const {'ventilator': 'atmo_kairo', 'regen': 'atmo_regen', 'studio': 'atmo_studio', 'palme': 'atmo_pool', 'eisblumen': 'atmo_tauwetter', 'lichter': 'atmo_keller', 'eichentuer': 'atmo_burgjuni'}[saal] ?? 'atmo_saalstill',
+  ortGilt: true,
+  pausen: true,
+  wechsel: const ['raetsel_3'],
+);
+
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
@@ -1017,7 +1030,7 @@ const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
 /// sich Szene oder [druck], wandert die Musik mit. Liegt ein zweites Kapitelton-
 /// Feld darüber (etwa ein Rätsel im Kapitel), gibt es sie danach zurück.
 class KapitelMusik extends StatefulWidget {
-  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, this.tut, this.weiss, required this.child});
+  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, this.tut, this.weiss, this.saal, required this.child});
 
   final String? akte;
   final Kapitelszene szene;
@@ -1036,6 +1049,9 @@ class KapitelMusik extends StatefulWidget {
 
   /// Was der Spieler schon erreicht hat, für Orte, die sich unterwegs ändern.
   final bool Function(String merkmal)? weiss;
+
+  /// Vor Gericht: in welchem Saal ([gerichtKlang]).
+  final String? saal;
   final Widget child;
 
   @override
@@ -1052,6 +1068,10 @@ class _KapitelMusikState extends State<KapitelMusik> {
   void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
 
   void _stellen() {
+    if (widget.saal case final saal? when widget.szene == Kapitelszene.verhoer) {
+      Musikregie.instanz.kapitel(_offen, gerichtKlang(saal, widget.druck.clamp(0.0, 1.0)));
+      return _puls(null);
+    }
     Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, stuecke: _stuecke, verhoer: widget.tut?.split(':').last, druck: widget.druck.clamp(0.0, 1.0)));
     _puls(widget.szene == Kapitelszene.verhoer || widget.szene == Kapitelszene.schleichen ? pulsBei(widget.druck) : null);
   }

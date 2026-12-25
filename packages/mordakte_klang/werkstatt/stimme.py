@@ -539,6 +539,64 @@ def unruh(repo, arbeit):
     print('unruh', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+def gerichtszeilen(repo, akte):
+    """„Vor Gericht“ (content/verhandlung/<akte>.json): (Stelle, Person oder '', Text, Rolle, Rollen der Anführungen). Die eigenen Worte sagt niemand,
+    die liest man selbst. Wer aus den Kapiteln kommt, klingt wie dort, Gericht und Anklage stehen in der Besetzung unter `gericht_<akte>`."""
+    v, kennung = json.loads((repo / f'content/verhandlung/{akte}.json').read_text()), f'gericht_{akte}'
+    aus = {wer: x.get('aus') for wer, x in v['leute'].items()}
+    rolle = lambda wer: besetzt(kennung, akte, wer) or (besetzt(aus[wer][0], akte, aus[wer][1]) if aus.get(wer) else None)
+    namen, n = leute(repo)[akte], 0 if KURZ == 'de' else 1
+    texte = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+
+    def redner(text, davor):
+        """Wer die Anführungen im Erzähltext spricht: Steht jemand von der Bank auf, seine Stimme, sonst wie in den Kapiteln."""
+        sitz = next((x for x in v['stuehle'] if x['name'][0] in text), None)
+        wer = sprecher(text, namen, None, davor) if not sitz else [f"bank_{sitz['look'].get('gender', 'm')}"] * len(ZITAT.findall(text))
+        for i, rede in enumerate(ZITAT.findall(text)):
+            for z in KAPITELZITATE.get(kennung, ()):
+                if z['de'] in rede and z.get('im', '') in text:
+                    wer[i] = z['wer']
+                    break
+        return wer
+
+    def zeilen(wo, liste):
+        davor = []
+        for wer, *t in liste or ():
+            if wer != 'ich':
+                reden = [rolle(p) if p else None for p in redner(t[0], davor[-6:])] if not wer else []
+                yield wo, wer or '', t[n], [STIMME, 0] if not wer else rolle(wer), reden if any(reden) and len(ZITAT.findall(t[n])) == len(reden) else []
+            davor.append((wer or '', t[0]))
+
+    for szene in v['szenen'].values():
+        yield from zeilen('szene', szene)
+    yield from zeilen('szene', [(None, texte[f'gericht_{x}'], texte[f'gericht_{x}']) for x in ('verteilt', 'weitergeht')])
+    for h in v['halbe']:
+        yield from zeilen('punkt', [*h['auftakt'], ('anklage', *h['satz']), ('anklage', *h['falsch'])])
+        for a in h['antworten']:
+            yield from zeilen('punkt', a['zeilen'])
+    for z in v['zeugen']:
+        yield from zeilen('zeuge', z['auftakt'])
+        for f in z['fragen']:
+            yield from zeilen('zeuge', f['zeilen'])
+    for x in v['saetze'] + v['urteile']:
+        yield from zeilen('schluss', x['zeilen'])
+
+
+def gericht(repo, arbeit, *nur):
+    """Die Verhandlungen, je Akte ein Band `gericht_<akte>`."""
+    alle = {}
+    for akte in nur or [f.stem for f in sorted((repo / 'content/verhandlung').glob('*.json')) if f.stem != 'index']:
+        t = alle.setdefault(f'kapitel/gericht_{akte}', {})
+        for wo, wer, text, rolle, reden in gerichtszeilen(repo, akte):
+            if not rolle:
+                print('ohne Stimme in', akte, wer)
+            elif text not in {x for k, x in t.items() if k.split('|')[1] == wer}:
+                t['|'.join([wo, wer, str(len(t)), json.dumps(rolle), *map(json.dumps, reden)])] = text
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
 def am_stueck(zeilen):
     """Die Zeilen eines Blatts als ein Text, wie `Poststimme.amStueck` in der App: Nur wo ein neuer Satz beginnt, kommt ein Punkt dazwischen."""
     text = zeilen[0]
@@ -1240,6 +1298,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
     if kennung == 'unruh':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
+    if kennung.startswith('gericht_'):
+        return {str(pruefsumme(f'{wer}: {x}')) for _, wer, x, *_ in gerichtszeilen(repo, kennung.split('_', 1)[1])}
     if kennung == 'peilwagen':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
@@ -1312,4 +1372,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

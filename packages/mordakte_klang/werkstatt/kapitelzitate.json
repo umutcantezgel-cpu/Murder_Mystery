@@ -10,6 +10,14 @@
   {"de": "Einen hab ich noch", "wer": "walter"},
   {"de": "Vierzig Jahre Dienst", "wer": "walter"}
  ],
+ "gericht_abendfrieden": [{"de": "Das gehört wohl zum Rest", "wer": "anklage"}, {"de": "Das Wichtigste", "wer": "bank_m"}, {"de": "Den Rest haben wir abgerundet", "wer": "bank_m"}, {"de": "Und? Kommt noch was?", "wer": "swantje"}],
+ "gericht_blue_palm": [{"de": "Eins", "wer": "richter"}, {"de": "Zwei", "im": "Hammer", "wer": "richter"}, {"de": "Zwei. Drei.", "wer": "richter"}, {"de": "Drei.", "wer": "richter"}, {"de": "Drei!", "wer": "kind_band"}, {"de": "Du hast ja wirklich gewartet", "wer": "ruth_band"}, {"de": "Zehntausendeinundvierzig", "wer": "dottie"}, {"de": "Ich weiß es", "wer": null}, {"de": "Gefragt habe ich nicht", "wer": null}, {"de": "und weiter", "wer": null}, {"de": "Das meiste", "wer": "bank_m"}, {"de": "Zwei Gründe haben uns gereicht", "wer": "bank_m"}, {"de": "Dach dicht", "wer": null}, {"de": "Kuh vom Highway", "wer": null}],
+ "gericht_gewoelbe": [{"de": "Das, was oben lag", "wer": "bank_m"}],
+ "gericht_nachtexpress": [{"de": "Heiße Ziegel", "wer": "conductor"}, {"de": "Zwiebelsaft", "wer": "countess"}, {"de": "Kopf in den Schnee", "wer": "waiter"}, {"de": "Gesundheit", "im": "Präsidentin", "wer": "richterin"}, {"de": "Gesundheit", "wer": null}, {"de": "Muster ohne Wert", "wer": null}, {"de": "Weiter.", "wer": "bank_m"}, {"de": "Das meiste", "wer": "bank_w"}, {"de": "Es war sehr lang", "wer": "bank_w"}, {"de": "frei", "wer": null}, {"de": "vernichtet", "wer": null}, {"de": "Anwesend, zwei", "wer": null}],
+ "gericht_ravensmoor": [{"de": "Und jetzt die Rückseite", "wer": "bank_m"}, {"de": "Seite sechs", "wer": null}],
+ "gericht_schlosskeller": [{"de": "Waffeln gehen auf mich", "wer": "anklage"}, {"de": "Das, was zuerst kam", "wer": "bank_w"}, {"de": "Das andere stand so weit unten", "wer": "bank_w"}],
+ "gericht_sendeschluss": [{"de": "Doch.", "im": "Bruno sieht hinauf", "wer": "bruno"}, {"de": "Kassel", "wer": null}, {"de": "Sie sagt, es stimmt", "wer": null}, {"de": "Ich habe geklatscht", "wer": "bank_m"}, {"de": "Evelyn schreit nicht", "im": "Stoppuhr", "wer": "voss"}, {"de": "Gerät kaufen", "wer": "richter"}, {"de": "Das meiste", "wer": "bank_m"}, {"de": "Aus dem Fernsehen", "wer": "bank_m"}, {"de": "Und dann war ich es nicht", "wer": null}],
+ "gericht_siegel": [{"de": "Guten Morgen", "wer": "hosni"}, {"de": "Beeilen Sie sich", "wer": "hosni"}, {"de": "Die Platte bleibt gleich", "wer": "hosni"}, {"de": "Ich frage nur", "wer": "anklage"}, {"de": "Lies noch einmal", "wer": "bank_w"}, {"de": "Das meiste", "wer": "bank_m"}],
  "geschichte_01": [
   {"de": "Es ist offen. Es war immer offen.", "wer": "marlies"}, {"de": "Ich kann ihr ja die Leiter halten", "wer": "milo"}, {"de": "Nachher, wenn die Leute kommen", "wer": "milo"}, {"de": "Nur bis morgen", "wer": "milo"}
  ],
