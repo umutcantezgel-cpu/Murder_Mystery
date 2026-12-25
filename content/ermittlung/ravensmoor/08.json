@@ -534,7 +534,7 @@
      "text": "Einen Satz fallen lassen",
      "zeilen": [
       "Du sagst ihn laut und deutlich. In der Halle klappert kein Kleiderbügel mehr.",
-      "Es war kein falsches Wort dabei. Du hast nur eins weggelassen. Es ging erschreckend leicht."
+      "Es war kein falsches Wort dabei. Du hast nur ein paar weggelassen. Es ging erschreckend leicht."
      ],
      "gibt": [
       "m_falle"
@@ -1836,27 +1836,55 @@
   },
   {
    "id": "r_falle",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Ein wahrer Satz",
-   "text": [
-    "Mr Crane steht in der Halle und hört zu. Was sagst du, damit er sofort in den Keller geht? Lügen darfst du nicht."
-   ],
+   "text": [],
    "hilfen": [
-    "Zwei der Sätze sind gelogen. Einer ist wahr, aber dann wäre er gewarnt.",
+    "Alles auf den Zetteln ist wahr. Es darf ihn nur nicht warnen.",
     "Er muss glauben, dass ihm jemand zuvorkommt, der von nichts weiß."
    ],
    "geloest": [
     "Jedes Wort stimmt. Genau so macht er es auch."
    ],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Im Keller liegt überhaupt nichts.",
-    "Ich weiß, was hinter dem Pflaumenmus steckt.",
-    "Der Kahn kommt heute schon um drei.",
-    "Mrs Hobbs räumt gleich den Keller auf. Sie fängt beim Pflaumenmus an."
-   ]
+   "szene": {
+    "titel": "Ein wahrer Satz",
+    "auftrag": "Mr Crane lauscht. Welcher Satz geht als Nächstes durch die Tür?",
+    "handgriff": "kuerzen",
+    "ort": "halle",
+    "wer": "anwalt",
+    "stumm": true,
+    "anfang": "Lügen darfst du nicht. Weglassen schon. Du nimmst einen Bleistift und schreibst es dir vorher auf.",
+    "streich": "Streich alles, was ihn warnen würde.",
+    "zulang": "So weiß er sofort Bescheid. Lass weg, was ihn warnt.",
+    "fehlt": [
+     "Das muss er hören, sonst geht er nicht los.",
+     "Ohne dieses Wort wird er misstrauisch.",
+     "Wer zu viel weglässt, wird gefragt. Das weiß keiner besser als er."
+    ],
+    "saetze": [
+     {
+      "id": "hobbs",
+      "lang": "Mrs Hobbs räumt gleich den Keller auf, weil ich sie darum gebeten habe.",
+      "kurz": "Mrs Hobbs räumt gleich den Keller auf.",
+      "gut": "Draußen in der Halle klappert ein Kleiderbügel."
+     },
+     {
+      "id": "mus",
+      "lang": "Sie fängt beim Pflaumenmus an, denn dahinter steckt der versiegelte Umschlag.",
+      "kurz": "Sie fängt beim Pflaumenmus an.",
+      "gut": "Zwei Kleiderbügel. Jemand vergisst gerade, wie viele Handschuhe er hat.",
+      "frueh": "Wer denn, würde er sich fragen. Erst kommt Mrs Hobbs."
+     },
+     {
+      "id": "besen",
+      "lang": "Vorher holt sie noch einen Besen aus dem Garten, so langsam wie möglich.",
+      "kurz": "Vorher holt sie noch einen Besen aus dem Garten.",
+      "gut": "Es wird ganz still. Dann knackt ein Knie.",
+      "frueh": "Erst muss er wissen, was ihm droht. Dann darf er Zeit bekommen."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_keller",

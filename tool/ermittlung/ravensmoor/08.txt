@@ -875,29 +875,66 @@ Wenn man sie offen lässt, hört man in der Halle jedes Wort aus der Küche. Pel
 = Drop a sentence
 Du sagst ihn laut und deutlich. In der Halle klappert kein Kleiderbügel mehr.
 = You say it loud and clear. In the hall the coat hangers have stopped rattling.
-Es war kein falsches Wort dabei. Du hast nur eins weggelassen. Es ging erschreckend leicht.
-= There wasn't a false word in it. You just left one out. It was alarmingly easy.
-@raetsel r_falle art=auswahl
+Es war kein falsches Wort dabei. Du hast nur ein paar weggelassen. Es ging erschreckend leicht.
+= There wasn't a false word in it. You just left a few out. It was alarmingly easy.
+@raetsel r_falle art=handgriff
 # Ein wahrer Satz
 = A true sentence
-Mr Crane steht in der Halle und hört zu. Was sagst du, damit er sofort in den Keller geht? Lügen darfst du nicht.
-= Mr Crane is in the hall, listening. What do you say to make him go to the cellar at once? You mustn't lie.
-$ loesung: [4]
-+optionen
-Im Keller liegt überhaupt nichts.
-= There is nothing in the cellar at all.
-Ich weiß, was hinter dem Pflaumenmus steckt.
-= I know what is hidden behind the plum jam.
-Der Kahn kommt heute schon um drei.
-= The boat is coming as early as three today.
-Mrs Hobbs räumt gleich den Keller auf. Sie fängt beim Pflaumenmus an.
-= Mrs Hobbs is about to tidy the cellar. She will start with the plum jam.
-? Zwei der Sätze sind gelogen. Einer ist wahr, aber dann wäre er gewarnt.
-= Two of the sentences are lies. One is true, but then he would be warned.
+Mr Crane lauscht. Welcher Satz geht als Nächstes durch die Tür?
+= Mr Crane is listening. Which sentence goes through the door next?
+? Alles auf den Zetteln ist wahr. Es darf ihn nur nicht warnen.
+= Everything on the slips is true. It just mustn't warn him.
 ? Er muss glauben, dass ihm jemand zuvorkommt, der von nichts weiß.
 = He has to believe that somebody who knows nothing is about to get there first.
 ! Jedes Wort stimmt. Genau so macht er es auch.
 = Every word is true. That is exactly how he does it.
+$ handgriff: "kuerzen"
+$ ort: "halle"
+$ wer: "anwalt"
+$ stumm: true
++anfang
+Lügen darfst du nicht. Weglassen schon. Du nimmst einen Bleistift und schreibst es dir vorher auf.
+= You mustn't lie. But you may leave things out. You take a pencil and write it down first.
++streich
+Streich alles, was ihn warnen würde.
+= Cross out everything that would warn him.
++zulang
+So weiß er sofort Bescheid. Lass weg, was ihn warnt.
+= That would tell him everything at once. Leave out whatever warns him.
++fehlt
+Das muss er hören, sonst geht er nicht los.
+= He has to hear that, or he won't set off.
++fehlt
+Ohne dieses Wort wird er misstrauisch.
+= Without that word he will get suspicious.
++fehlt
+Wer zu viel weglässt, wird gefragt. Das weiß keiner besser als er.
+= Leave out too much and people ask. Nobody knows that better than he does.
++satz hobbs
+Mrs Hobbs räumt gleich den Keller auf, weil ich sie darum gebeten habe.
+= Mrs Hobbs is about to tidy the cellar because I begged her nicely.
+Mrs Hobbs räumt gleich den Keller auf.
+= Mrs Hobbs is about to tidy the cellar.
+Draußen in der Halle klappert ein Kleiderbügel.
+= Out in the hall a coat hanger rattles.
++satz mus
+Sie fängt beim Pflaumenmus an, denn dahinter steckt der versiegelte Umschlag.
+= She will start with the plum jam, because there is a sealed envelope hidden behind it.
+Sie fängt beim Pflaumenmus an.
+= She will start with the plum jam.
+Zwei Kleiderbügel. Jemand vergisst gerade, wie viele Handschuhe er hat.
+= Two coat hangers. Somebody is just forgetting how many gloves he has.
+! Wer denn, würde er sich fragen. Erst kommt Mrs Hobbs.
+= Who will, he would wonder. Mrs Hobbs comes first.
++satz besen
+Vorher holt sie noch einen Besen aus dem Garten, so langsam wie möglich.
+= First she is fetching a broom from the garden, as slowly as humanly possible.
+Vorher holt sie noch einen Besen aus dem Garten.
+= First she is fetching a broom from the garden.
+Es wird ganz still. Dann knackt ein Knie.
+= It goes very quiet. Then a knee cracks.
+! Erst muss er wissen, was ihm droht. Dann darf er Zeit bekommen.
+= First he has to know what he is up against. Then you can give him some time.
 
 @ereignis e_falle wenn=m_falle
 Mrs Hobbs marschiert durch die Halle in den Garten, um einen Besen zu suchen. Sie lässt sich Zeit. Sie singt sogar.
