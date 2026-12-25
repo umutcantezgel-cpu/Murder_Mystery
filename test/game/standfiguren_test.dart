@@ -66,6 +66,27 @@ void main() {
     s.vergiss();
   });
 
+  test('Wer geradeaus geht, wird nach dem ersten Doppelschritt nicht mehr gemalt', () {
+    final s = Standfiguren();
+    var walk = 0.0;
+    int geht(int bilder, {double blick = 0, double dreht = 0, Object stand = 0}) {
+      var gemalt = 0;
+      for (var i = 0; i < bilder; i++) {
+        final c = leinwand(), o = Offset(i * 3.0, 100);
+        s.beginne(c, 5);
+        s.gehe(c, 'a', o, feld(o), walk: walk += 2 * math.pi / Standfiguren.schritte, blick: blick += dreht, stand: stand, malen: (c, walk) => gemalt++);
+      }
+      return gemalt;
+    }
+
+    expect(geht(1), 1, reason: 'im ersten Bild weiß noch niemand, ob er sich dreht');
+    expect(geht(Standfiguren.schritte), Standfiguren.schritte);
+    expect(geht(100), 0);
+    expect(geht(10, dreht: 0.1), 10, reason: 'in der Drehung sieht jedes Bild anders aus');
+    expect(geht(Standfiguren.schritte + 1, stand: 'mit Koffer'), greaterThanOrEqualTo(Standfiguren.schritte));
+    s.vergiss();
+  });
+
   test('Das aufgehobene Bild sieht aus wie die Figur selbst', () async {
     const o = Offset(61.4, 95.2), groesse = Size(180, 180);
     final maler = FigurePainter(), look = FigureLook.fromLook(const LookDef());

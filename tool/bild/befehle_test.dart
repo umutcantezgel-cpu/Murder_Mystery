@@ -1,6 +1,6 @@
 // Was ein Bild der Spielwelt im Browser kostet: zählt die Zeichenbefehle eines lebenden Bildes nach Herkunft.
 //   KAPITEL=nachtexpress_08 flutter test --no-pub tool/bild/befehle_test.dart
-// Mit GEHT=1 läuft die eigene Figur, ORT=<raum> stellt sie in einen Raum. Im Browser ist jeder Pfad teuer, ein Bild fast umsonst.
+// Mit GEHT=1 läuft die eigene Figur. Im Browser ist jeder Pfad teuer, ein Bild fast umsonst.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:flame/game.dart' show GameWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
@@ -93,6 +94,16 @@ void main() {
       for (var i = 0; i < 90; i++) {
         await t.pump(const Duration(milliseconds: 17));
         melde();
+      }
+      if (env['GEHT'] == '1') {
+        for (final (taste, bilder) in [(LogicalKeyboardKey.keyA, 45), (LogicalKeyboardKey.keyD, 60)]) {
+          await t.sendKeyDownEvent(taste);
+          for (var i = 0; i < bilder; i++) {
+            await t.pump(const Duration(milliseconds: 17));
+            melde();
+          }
+          if (taste != LogicalKeyboardKey.keyD) await t.sendKeyUpEvent(taste);
+        }
       }
       final z = _Zaehler();
       game.render(z);

@@ -127,6 +127,8 @@ class FigurePainter {
   /// Mit [sitz] sitzt sie auf einer Fläche dieser Höhe (Bildpunkte bei Zoom 1);
   /// [kopf] ist dann die Blickrichtung des Kopfes.
   /// [traegt] geht vor dem, was die Kleidung der Figur ohnehin in der Hand hat.
+  /// Mit [handlungsZeit] unter null bleiben die Augen offen: Ein aufgehobener
+  /// Schritt mit einem Blinzeln darin blinzelte bei jedem Schritt wieder.
   void standing(
     Canvas c,
     Offset feet,

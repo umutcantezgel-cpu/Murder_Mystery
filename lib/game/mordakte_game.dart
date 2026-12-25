@@ -3433,7 +3433,9 @@ class MordakteGame extends Game with KeyboardEvents {
       _unruhig = false;
       s?.helligkeit = _helligkeitBei;
     }
-    _geduckt += ((s?.leise == true ? 1 : 0) - _geduckt) * math.min(1, dt * 7);
+    final tief = s?.leise == true ? 1.0 : 0.0;
+    _geduckt += (tief - _geduckt) * math.min(1, dt * 7);
+    if ((tief - _geduckt).abs() < 0.004) _geduckt = tief;
     if (s == null || !_hasPos || _fuehrung?.eingabeGesperrt == true && !s.laeuftWeiter || s.ende != null) return;
     s.schritt(dt, _px, _py);
     final unruhig = s is! Nachtwache && s.figuren.any((f) => f.unruhe > 0);
@@ -4388,6 +4390,9 @@ class MordakteGame extends Game with KeyboardEvents {
     if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet);
     void Function() steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) =>
         sparen && ruhig ? () => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen) : () => malen(c);
+    // Wer in vollem Schritt geht, wiederholt sich. In der Sonne bekommt er eine andere Farbe.
+    void Function()? geht(String id, Offset o, Rect feld, {required bool ruhig, required double move, required double walk, required double blick, required Object stand, required void Function(Canvas c, double walk) malen}) =>
+        sparen && ruhig && move > 0.97 ? () => _standfiguren.gehe(c, id, o, feld, walk: walk, blick: blick, stand: (stand, _fig.farbe?.call(o)), malen: malen) : null;
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
       final h = s.hotspotById[e.key];
@@ -4518,7 +4523,9 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: tr.x + tr.y,
         rang: 2,
         feld: ganz,
-        malen: steht(n.id, o, ganz, ruhig: ruhig, blick: tr.facing, stand: stand, malen: (c) {
+        malen: geht(n.id, o, ganz, ruhig: tat == Taetigkeit.keine && ruhe == 0 && deutlich == 1 && liegt == 0 && (haltung?.geduckt ?? 0) == 0 && scene.wassertiefe(tr.x, tr.y) == 0, move: tr.move, walk: tr.walk, blick: blick, stand: stand,
+                malen: (c, walk) => _fig.standing(c, o, look, facing: blick, walk: walk, moveAmt: 1, handlungsZeit: -1, traegt: traegt)) ??
+            steht(n.id, o, ganz, ruhig: ruhig, blick: tr.facing, stand: stand, malen: (c) {
           if (deutlich < 1) c.saveLayer(feld.inflate(26), Paint()..color = Color.fromRGBO(0, 0, 0, deutlich));
           final zugedeckt = liegt > 0.5 && tat == Taetigkeit.schlafen;
           if (zugedeckt) RuhestattMaler.schatten(c, o);
@@ -4595,7 +4602,9 @@ class MordakteGame extends Game with KeyboardEvents {
         rang: 2,
         feld: feld,
         // Die eigene Figur atmet nicht: Solange sie steht und nichts tut, ändert sich an ihr gar nichts.
-        malen: steht('ich', o, feld, ruhig: isMe && move < 0.02 && tief == 0 && !ghost && !d.hidden && _tutNichts, starr: true, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, _geduckt),
+        malen: geht(isMe ? 'ich' : 'd:${d.id}', o, feld, ruhig: tief == 0 && !ghost && !d.hidden && (!isMe || _tutNichts && (_geduckt == 0 || _geduckt == 1)), move: move, walk: walk, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, isMe ? _geduckt : 0),
+                malen: (c, walk) => _drawDetective(c, o, look, facing, walk, 1, ghost: false, hidden: false, isMe: isMe, hocke: isMe ? _geduckt : 0, augenOffen: true)) ??
+            steht('ich', o, feld, ruhig: isMe && move < 0.02 && tief == 0 && !ghost && !d.hidden && _tutNichts, starr: true, blick: facing, stand: (d.coat, d.hat, eigenesAussehen, _geduckt),
             malen: (c) => Becken.waten(c, o, tief, _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0))),
       ));
     }
@@ -4812,6 +4821,7 @@ class MordakteGame extends Game with KeyboardEvents {
     required bool hidden,
     required bool isMe,
     double hocke = 0,
+    bool augenOffen = false,
   }) {
     if (isMe && !ghost && !hidden && _foto == null) {
       // dezenter Ring unter dem eigenen Detektiv
@@ -4892,7 +4902,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     _fig.standing(c, o, look, facing: blick, walk: walk, moveAmt: move,
       suchen: pose == SzenenPose.suchen, befragen: pose == SzenenPose.befragen,
-      handlungsZeit: _fuehrung?.bewegungReduziert == true ? 0 : _time,
+      handlungsZeit: augenOffen ? -1 : (_fuehrung?.bewegungReduziert == true ? 0 : _time),
       taetigkeit: jubel > 0 ? Taetigkeit.jubel : Taetigkeit.keine, taetigkeitsGrad: jubel, taetigkeitsZeit: _ausgangT, hocke: hocke,
     );
   }
