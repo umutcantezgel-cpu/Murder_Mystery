@@ -12,6 +12,7 @@ import '../../ermittlung/gemeinsam/teile.dart';
 import '../../ermittlung/gemeinsam/zugfolge.dart';
 import '../../geraet/wach_bleiben.dart';
 import '../../klang/klang.dart';
+import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../stil/stil.dart';
@@ -200,9 +201,20 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     }
   }
 
+  /// Zurufe, die man nicht nur liest.
+  static const _rufklang = {'applaus': 'bunt_applaus', 'bravo': 'bunt_jubel', 'buh': 'bunt_buh', 'glueck': 'bunt_glueck', 'spannend': 'bunt_wirbel', 'schnell': 'bunt_eile'};
+
   void _zeigeRuf(String von, String ruf) {
     if (!zurufe(L.of(context)).any((r) => r.id == ruf)) return;
-    Klang.instanz.spiele('tippen', varianten: 3, laut: 0.6);
+    // Beifall und Buhrufe kommen von dem Platz, an dem jemand ruft. Die anderen hören sie
+    // nur leise mit, sonst klatschte in einem Zimmer jedes Handy.
+    final nah = von == meineId || Musikregie.instanz.gastHoert.value;
+    switch (_rufklang[ruf]) {
+      case final name? when nah || runde.gastgeber:
+        Klang.instanz.spiele(name, laut: nah ? 0.8 : 0.35);
+      case _:
+        Klang.instanz.spiele('tippen', varianten: 3, laut: 0.6);
+    }
     setState(() => _ruf = (von: von, ruf: ruf));
     _rufUhr?.cancel();
     _rufUhr = Timer(const Duration(milliseconds: 3600), () => setState(() => _ruf = null));
