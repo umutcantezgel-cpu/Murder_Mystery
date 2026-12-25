@@ -1586,11 +1586,9 @@
   },
   {
    "id": "r_buch9",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Ein Eintrag im Juni",
-   "text": [
-    "„Ein Haus voller guter Sätze. Man möchte sie alle zu Ende lesen. M. E.“ Was kannst du mit Sicherheit sagen?"
-   ],
+   "text": [],
    "hilfen": [
     "Schwarze Tinte, sehr gerade. Wo hast du das vor einer Woche gesehen?",
     "„Gute Sätze“, die man zu Ende lesen möchte. Wo hängen hier halbe Sätze?",
@@ -1599,17 +1597,51 @@
    "geloest": [
     "Sie hat nicht gelogen. Sie wollte sie wirklich zu Ende lesen. Sie wollte nur nicht, dass es jemand anderes tut."
    ],
-   "loesung": [
-    1,
-    2
-   ],
-   "optionen": [
-    "Marlies Engel war im Juni auf der Burg",
-    "Dieselbe Hand hat sich im Gästebuch des Schlosses eingetragen",
-    "Wer das schrieb, hatte die Zettel am Nagelbrett gelesen",
-    "Der Burgwart hat es selbst geschrieben",
-    "Der Eintrag ist eine Lüge"
-   ]
+   "szene": {
+    "titel": "Ein Eintrag im Juni",
+    "auftrag": "Links der Juni, rechts dein Foto aus dem Schloss. Ist das dieselbe Hand?",
+    "handgriff": "doppellupe",
+    "holz": "3E332C",
+    "blaetter": [
+     {
+      "name": "Das Besucherbuch der Burg",
+      "papier": "buch",
+      "fehler": "M:haken,.:strich",
+      "text": "Ein Haus voller guter Sätze.\nMan möchte sie alle\nzu Ende lesen.\nM. E.",
+      "schrift": "hand"
+     },
+     {
+      "name": "Dein Foto vom Gästebuch der Stiftung",
+      "papier": "foto",
+      "fehler": "M:haken,.:strich",
+      "text": "Ein Haus mit Profil.\nUnd sein Verwalter\nerst recht.\nM. E.",
+      "schrift": "hand"
+     }
+    ],
+    "anfang": "Das Foto hast du damals nur gemacht, weil dir die Schrift so gerade vorkam. Jetzt kommt beides unter Fatmas Glas.",
+    "paare": [
+     {
+      "zeichen": "M",
+      "gleich": true,
+      "gut": "Beide fangen mit demselben kleinen Haken an. Den macht niemand mit Absicht."
+     },
+     {
+      "zeichen": ".",
+      "gleich": true,
+      "gut": "Das sind gar keine Punkte. Das sind kleine Striche. Sie hebt die Feder, bevor der Satz zu Ende ist."
+     }
+    ],
+    "stelle": {
+     "blatt": "links",
+     "frage": "Welche Zeile verrät, dass sie die halben Zettel gelesen hat?",
+     "zeile": "zu Ende lesen.",
+     "gut": "Zu Ende lesen will nur, wer schon angefangen hat. Sie stand vor dem Nagelbrett."
+    },
+    "gewoehnlich": [
+     "Schön geschrieben. Das lernt man in der Schule."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schrauben9",

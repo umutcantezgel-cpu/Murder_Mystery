@@ -927,6 +927,23 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `doppellupe`: zwei Schriften vergleichen
+
+Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt
+sie, oder tippt unten auf den kleinen Blättern einen Buchstaben an, bis links und rechts derselbe in der Mitte liegt. Dann fügen sich zwei
+Hälften zu einem, die Naht fährt einmal darüber, und man sagt, ob beide gleich sind. Nur Buchstaben mit einem Fehler zählen. Zum Schluss
+darf noch eine Zeile zu finden sein, die etwas verrät. Regeln: `doppellupe_spiel.dart`, Bilder: `bild/doppellupe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer die Funde kommentiert, ohne: der Erzähler |
+| `blaetter` | zwei: `name`, `text` (Zeilen mit Umbruch, höchstens neun zu 28 Zeichen), `papier` (`bogen`, `schild` auf schwarzem Umschlag, `karte`, `laus`, `buch`, `foto`), `schrift`: `hand` statt Maschine, `fehler`: mit Komma, etwa `e:haengt,N:ecke,.:loch3` |
+| Fehler | `hoch`, `haengt`, `schief`, `ecke` (links oben abgebrochen), `loch` (Punkt durch das Papier), von Hand `haken` und `strich` (statt eines Punktes). Eine Zahl dahinter: nur jedes sovielte Mal |
+| `paare` | je `zeichen`, `gleich` (sonst `false`: nur eins von beiden hat den Fehler), `gut`: was gesagt wird |
+| `stelle` | `blatt` (`links`, `rechts`), `frage`, `zeile` (genau wie auf dem Blatt), `gut`; darf fehlen |
+| `gewoehnlich`, `falsch` | was gesagt wird, wenn ein Buchstabe nichts verrät und wenn die Antwort nicht stimmt, der Reihe nach |
+| `anfang`, `ende`, `holz` | was zuerst dasteht, was zuletzt auf einer Karte steht, Farbe des Tischs |
+
 ## `klebelade`: Tonband schneiden und kleben
 
 Bis zu acht Karten hängen an der Schallwand, an jeder ein Röllchen Band. Man nimmt das Stück, das als Nächstes kommt, zieht es durch die
