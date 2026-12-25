@@ -15763,6 +15763,12 @@ abstract class L {
   /// **'Nicht loslassen …'**
   String get befragen_haelt;
 
+  /// Das Schweigen läuft nach einem kurzen Tipp von allein weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Wort jetzt. Warte einfach ab …'**
+  String get befragen_wartet;
+
   /// Nächster Schritt im Gespräch.
   ///
   /// In de, this message translates to:

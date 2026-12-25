@@ -8687,6 +8687,8 @@
   "@befragen_halten": {"description": "Der runde Knopf."},
   "befragen_haelt": "Nicht loslassen …",
   "@befragen_haelt": {"description": "Während man hält."},
+  "befragen_wartet": "Kein Wort jetzt. Warte einfach ab …",
+  "@befragen_wartet": {"description": "Das Schweigen läuft nach einem kurzen Tipp von allein weiter."},
   "befragen_weiter": "Weiter",
   "@befragen_weiter": {"description": "Nächster Schritt im Gespräch."},
   "befragen_zuhoeren": "Zuhören",

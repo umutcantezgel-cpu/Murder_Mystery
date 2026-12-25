@@ -9552,6 +9552,9 @@ class LDe extends L {
   String get befragen_haelt => 'Nicht loslassen …';
 
   @override
+  String get befragen_wartet => 'Kein Wort jetzt. Warte einfach ab …';
+
+  @override
   String get befragen_weiter => 'Weiter';
 
   @override
