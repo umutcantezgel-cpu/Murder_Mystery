@@ -449,6 +449,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _flushPose();
       final ding = t.kind == 'ding' ? _dingVon(t.id) : null;
       if (ding == null) {
+        _erledigt = (t.id, Offset(_px, _py));
         session.send(Interact(t.id));
       } else {
         if (_dingStand[(ding.x, ding.y)] == DingStand.verschlossen) _ruettle(ding);
@@ -2222,7 +2223,8 @@ class MordakteGame extends Game with KeyboardEvents {
   void _updateTarget() {
     final prog = _me?.channel?.progress ?? 0.0;
     if ((prog - channelProgress.value).abs() > 0.005) channelProgress.value = prog;
-    final t = _computeTarget();
+    var t = _computeTarget();
+    if (t != null && _istErledigt(t)) t = null;
     final cur = target.value;
     if (t == null) {
       if (cur != null) target.value = null;
@@ -2237,6 +2239,21 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   Offset? _targetPos;
+
+  /// Womit man zuletzt zu tun hatte, und wo man dabei stand.
+  (String, Offset)? _erledigt;
+
+  /// Gibt es bei [t] gerade nichts Neues mehr, und das Ziel wartet anderswo, macht es [zumZiel] Platz. Sonst
+  /// spräche dieselbe Taste immer wieder dieselbe Person an. Ein Schritt zur Seite, und [t] steht wieder da.
+  bool _istErledigt(ActionTarget t) {
+    final e = _erledigt, scene = _scene;
+    if (e == null || scene == null) return false;
+    if ((e.$2 - Offset(_px, _py)).distance > 0.3) {
+      _erledigt = null;
+      return false;
+    }
+    return t.id == e.$1 && t.id != _bevorzugtesZiel && _schleichen == null && _naechstesGold(scene) != null && !_wahlOrte(scene).any((w) => w.id == t.id);
+  }
 
   ActionTarget? _computeTarget() {
     if (_fuehrung?.eingabeGesperrt == true) return null;

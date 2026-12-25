@@ -54,6 +54,22 @@ void main() {
     }
 
     await warte(120);
+    // Ist an einem Ort alles getan, macht er dem Ziel Platz, bis man einen Schritt tut.
+    final bueste = s.stellen.firstWhere((x) => x.id == 'bueste');
+    final (bx, by) = karte.platz(bueste.platz)!;
+    karte.stelleDetektiv(bx, by);
+    await warte(80);
+    expect(game.target.value?.id, 'bueste');
+    game.triggerAction();
+    s.untersuche(bueste);
+    for (final h in s.handgriffe(bueste)) {
+      s.greife(bueste, h);
+    }
+    await warte(100);
+    expect((game.target.value, game.zumZiel.value), (null, 'dein_schreibtisch'));
+    expect(erreicht, ['bueste']);
+    erreicht.clear();
+
     // Irgendwo im Haus, wo gerade nichts zu tun ist.
     final feld = karte.scenario!.map;
     suche:
