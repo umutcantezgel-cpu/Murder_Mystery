@@ -74,12 +74,17 @@ class Platte {
 }
 
 /// Ob [was] geschafft ist, was eine Platte aus der langen Geschichte verlangt: ein
-/// Kapitel, `altstadt` (jemandem einen Gefallen getan), `lichterfest` (gefeiert)
-/// oder `beschattung:<id>` (ein Auftrag erledigt).
+/// Kapitel, `altstadt` (jemandem einen Gefallen getan), `lichterfest` (gefeiert),
+/// `beschattung:<id>` (ein Auftrag erledigt) oder `spiel:<teil>` (in einem Spielteil
+/// außerhalb der Akten einmal bis zum Ende gekommen).
 bool geschafft(MetaStore meta, String was) => switch (was) {
       'altstadt' => (meta.altstadt?['erledigt'] as List?)?.isNotEmpty ?? false,
       'lichterfest' => (meta.altstadt?['merker'] as List?)?.contains('lichterfest') ?? false,
       _ when was.startsWith('beschattung:') => meta.beschattungErledigt(was.substring(12)),
+      'spiel:knobeln' => meta.naechte.isNotEmpty || meta.kabinett.sterne > 0 || meta.zeitung.sterne > 0,
+      'spiel:tisch' => meta.alibi.spiele + meta.augenzeuge.spiele > 0 || meta.augenzeuge.sterne > 0,
+      'spiel:hoeren' => meta.baender.isNotEmpty || meta.sendungen.isNotEmpty || meta.kurzkrimis.isNotEmpty,
+      'spiel:peilen' => meta.peilungen.isNotEmpty,
       _ => meta.ermittlungFertig(was) != null,
     };
 
@@ -128,6 +133,11 @@ const platten = [
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
   Platte('lichterfest', 'Wer fängt an?', Color(0xFFF0B27A), kapitel: 'lichterfest'),
+  // Aus den Spielteilen außerhalb der Akten.
+  Platte('spiel_puppenhaus', 'Wer steht im Salon?', Color(0xFFE59BB0), kapitel: 'spiel:knobeln', rueckseite: 'Lauter kleine Schubladen', rueckstueck: 'spiel_kabinett', zugabe: 'Redaktionsschluss um sechs', zugabestueck: 'spiel_zeitung'),
+  Platte('spiel_bunt', 'Dieser Vorhang klemmt nur manchmal', Color(0xFFC8423B), kapitel: 'spiel:tisch', rueckseite: 'Ganz woanders gewesen', rueckstueck: 'spiel_alibi', zugabe: 'Wer fertig ist, wird ungezogen', zugabestueck: 'spiel_wette'),
+  Platte('spiel_sendung', 'Studio B, bitte Ruhe', Color(0xFF4F8A6B), kapitel: 'spiel:hoeren', rueckseite: 'Zwei verschiedene Schuhe', rueckstueck: 'spiel_ohr', zugabe: 'Einer fehlt noch', zugabestueck: 'spiel_runde'),
+  Platte('spiel_peilwagen', 'Links ist es leiser', Color(0xFF6E86B8), kapitel: 'spiel:peilen', rueckseite: 'Zwei Wagen, ein Fuchs', rueckstueck: 'spiel_jagd', zugabe: 'Drei Sekunden Fenster', zugabestueck: 'spiel_augenzeuge'),
 ];
 
 /// Plattenkiste im Profil: die Musik der gespielten Akten zum Auflegen. Was noch

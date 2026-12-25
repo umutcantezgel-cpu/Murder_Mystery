@@ -40,6 +40,9 @@ class Tischleiste extends StatefulWidget {
   final List<bool> da;
   final Set<int> dran, fertig;
 
+  /// Der Rand um jedes Gesicht, je Platz.
+  final List<Color> farben;
+
   /// Der Tischruf von eben, wo in der Reihe Platz dafür ist.
   final Widget? blase;
   final List<Tischruf> rufe;

@@ -6,10 +6,12 @@ import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';
 import 'instrumente.dart';
+import 'menge.dart';
 import 'partitur.dart';
 import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
+part 'buehne.dart';
 part 'griffe.dart';
 part 'hand.dart';
 part 'ohr.dart';
@@ -65,6 +67,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._griffe,
   ..._ohr,
   ..._tisch,
+  ..._buehne,
   ..._hand,
 };
 

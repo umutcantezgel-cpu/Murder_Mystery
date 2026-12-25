@@ -11,7 +11,8 @@ enum Partyspiel {
   alibi(RundenKapitel.alibi, Icons.style_rounded, 'an-den-tisch', Routes.alibi, Routes.alibirunde),
   augenzeuge(RundenKapitel.augenzeuge, Icons.train_rounded, 'an-den-zug', Routes.augenzeuge, Routes.zeugenrunde),
   kabinett(RundenKapitel.kabinett, Icons.timer_rounded, 'an-den-schrank', Routes.kabinett, Routes.wettrunde),
-  unruh(RundenKapitel.unruh, Icons.key_rounded, 'ins-haus', Routes.unruh, Routes.unruhRunde);
+  unruh(RundenKapitel.unruh, Icons.key_rounded, 'ins-haus', Routes.unruh, Routes.unruhRunde),
+  fuchsjagd(RundenKapitel.fuchsjagd, Icons.cell_tower_rounded, 'ins-revier', Routes.fuchsjagd, Routes.jagdrunde);
 
   const Partyspiel(this.id, this.zeichen, this.knopf, this.woher, this.weg);
 
@@ -27,10 +28,10 @@ enum Partyspiel {
 
   static Partyspiel? von(String? id) => values.where((s) => s.id == id).firstOrNull;
 
-  String titel(L l) => switch (this) { puppenhaus => l.phaus_runde_titel, bunterabend => l.bunt_titel, alibi => l.alibi_titel, augenzeuge => l.zeuge_titel, kabinett => l.wette_titel, unruh => l.unruh_titel };
-  String unter(L l) => switch (this) { puppenhaus => l.phaus_runde_text, bunterabend => l.bunt_unter, alibi => l.alibi_unter_jeder, augenzeuge => l.zeuge_unter_jeder, kabinett => l.wette_unter, unruh => l.unruh_unter_jeder };
-  String hin(L l) => switch (this) { puppenhaus => l.phaus_runde_los, bunterabend => l.bunt_hin, alibi => l.alibi_spielen, augenzeuge => l.zeuge_hin, kabinett => l.wette_hin, unruh => l.unruh_hin };
+  String titel(L l) => switch (this) { puppenhaus => l.phaus_runde_titel, bunterabend => l.bunt_titel, alibi => l.alibi_titel, augenzeuge => l.zeuge_titel, kabinett => l.wette_titel, unruh => l.unruh_titel, fuchsjagd => l.jagd_titel };
+  String unter(L l) => switch (this) { puppenhaus => l.phaus_runde_text, bunterabend => l.bunt_unter, alibi => l.alibi_unter_jeder, augenzeuge => l.zeuge_unter_jeder, kabinett => l.wette_unter, unruh => l.unruh_unter_jeder, fuchsjagd => l.jagd_unter };
+  String hin(L l) => switch (this) { puppenhaus => l.phaus_runde_los, bunterabend => l.bunt_hin, alibi => l.alibi_spielen, augenzeuge => l.zeuge_hin, kabinett => l.wette_hin, unruh => l.unruh_hin, fuchsjagd => l.jagd_los };
 
   /// Worum es geht, für alle, die gleich mit diesem Ziel zum Treffpunkt kommen.
-  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, kabinett => l.wette_text, unruh => l.unruh_jeder_text };
+  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, kabinett => l.wette_text, unruh => l.unruh_jeder_text, fuchsjagd => l.jagd_runde_text };
 }

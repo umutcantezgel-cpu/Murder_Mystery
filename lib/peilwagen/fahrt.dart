@@ -129,7 +129,8 @@ class Fahrt extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<String> wegNach(String zu) => stadt.weg(ecke.id, zu, gesperrt: nacht.gesperrt);
+  List<String> wegVon(String von, String zu) => stadt.weg(von, zu, gesperrt: nacht.gesperrt);
+  List<String> wegNach(String zu) => wegVon(ecke.id, zu);
   int minutenNach(String zu) => stadt.minuten(wegNach(zu));
 
   void fahre(String zu) {

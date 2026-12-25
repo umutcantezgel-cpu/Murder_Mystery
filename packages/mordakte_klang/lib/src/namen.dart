@@ -181,6 +181,15 @@ const Map<String, int> geraeuschNamen = {
   'tisch_glocke': 2,
   'tisch_licht': 1,
   'tisch_tasche': 1,
+  // Der bunte Abend
+  'bunt_tusch': 2,
+  'bunt_wirbel': 1,
+  'bunt_schlag': 2,
+  'bunt_applaus': 3,
+  'bunt_jubel': 1,
+  'bunt_buh': 2,
+  'bunt_glueck': 2,
+  'bunt_eile': 2,
   // Was die Hände in den langen Kapiteln tun
   'hand_pinsel': 3,
   'hand_streichen': 3,
@@ -308,7 +317,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
 /// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.
@@ -331,10 +340,10 @@ const Set<String> immerDabei = {
   'szene_beifall', 'szene_flackern', 'szene_funk', 'szene_klimpern', 'szene_kuckuck', 'szene_nadeln', 'szene_poltern', 'szene_quietschen', 'szene_ruck', 'szene_sandsturm', 'szene_steintuer', 'szene_wind', 'szene_hufe', 'szene_glas',
 };
 
-/// Was nur in der langen Geschichte, den Beschattungen und der freien Altstadt
-/// klingt. PC und Web bringen es mit, Handys holen es beim Spielen wie die
+/// Was nur in der langen Geschichte, den Beschattungen, der freien Altstadt und den
+/// übrigen Spielteilen (`musik_spiel_…`) klingt. PC und Web bringen es mit, Handys holen es beim Spielen wie die
 /// Stimmen der Kapitel, darum liegt es neben ihnen.
-bool wirdNachgeladen(String name) => (name.startsWith('atmo_') || name.startsWith('quelle_') || name.startsWith('szene_')) && !immerDabei.contains(name);
+bool wirdNachgeladen(String name) => (name.startsWith('atmo_') || name.startsWith('quelle_') || name.startsWith('szene_') || name.startsWith('musik_spiel_')) && !immerDabei.contains(name);
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze,
 /// Atmosphären, Quellen und Szenen. `funk_<sender>_<sprache>` ist eine Sendung

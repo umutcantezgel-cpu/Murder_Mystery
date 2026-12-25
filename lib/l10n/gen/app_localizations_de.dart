@@ -15764,6 +15764,313 @@ class LDe extends L {
   String get bunt_tat_geist => 'das Gespenst';
 
   @override
+  String get jagd_titel => 'Die Fuchsjagd';
+
+  @override
+  String get jagd_unter => 'Einer flieht mit dem Sender, die anderen peilen';
+
+  @override
+  String get jagd_vorwort =>
+      'Der Fuchs funkt von Ecke zu Ecke seine Nachricht. Nach jedem Stück fahren alle gleichzeitig: Er höchstens zwei Ecken, jeder Wagen auch. Wer ihm in den Weg kommt, hat ihn. Hat er alles gesagt, ist er entwischt.';
+
+  @override
+  String get jagd_jagen => 'Den Fuchs jagen';
+
+  @override
+  String get jagd_jagen_text =>
+      'Zehn Füchse, einer schlauer als der andere. Allein oder zusammen vor einem Gerät.';
+
+  @override
+  String get jagd_fliehen => 'Selbst der Fuchs sein';
+
+  @override
+  String get jagd_fliehen_text =>
+      'Zwei oder drei Wagen vom Computer sind dir auf den Fersen.';
+
+  @override
+  String get jagd_runde => 'Jeder am eigenen Gerät';
+
+  @override
+  String get jagd_runde_text =>
+      'Zwei bis fünf Leute: Einer ist der Fuchs, die anderen sitzen in den Wagen und reden sich ab. Der Fuchs hört mit.';
+
+  @override
+  String get jagd_leicht => 'Zwei müde Wagen';
+
+  @override
+  String get jagd_mittel => 'Zwei wache Wagen';
+
+  @override
+  String get jagd_schwer => 'Drei wache Wagen';
+
+  @override
+  String get jagd_los => 'Auf die Jagd';
+
+  @override
+  String jagd_zu(int nr) {
+    return 'Erst Jagd $nr';
+  }
+
+  @override
+  String jagd_nr(int nr) {
+    return 'Jagd $nr';
+  }
+
+  @override
+  String jagd_von_nr(int nr) {
+    return 'Runde $nr';
+  }
+
+  @override
+  String jagd_wagen(int nr) {
+    return 'Wagen $nr';
+  }
+
+  @override
+  String get jagd_nachricht => 'Seine Nachricht';
+
+  @override
+  String get jagd_nachricht_du => 'Deine Nachricht';
+
+  @override
+  String jagd_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Stücke',
+      one: 'Noch ein Stück',
+      zero: 'Alles gesagt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jagd_strich => 'Strich ziehen';
+
+  @override
+  String get jagd_strich_neu => 'Strich neu ziehen';
+
+  @override
+  String jagd_hin(String ort) {
+    return 'Nach: $ort';
+  }
+
+  @override
+  String get jagd_bleiben => 'Hier stehen bleiben';
+
+  @override
+  String get jagd_waehle => 'Ecke antippen';
+
+  @override
+  String jagd_wartet(String wer) {
+    return 'Es fehlt noch: $wer';
+  }
+
+  @override
+  String get jagd_ohne => 'Nicht länger warten';
+
+  @override
+  String get jagd_unterwegs => 'Alle fahren …';
+
+  @override
+  String get jagd_lern_drehen =>
+      'Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt. Dann zieh den Strich.';
+
+  @override
+  String get jagd_lern_fahren =>
+      'Tipp auf eine helle Ecke. Dorthin fährt dieser Wagen, höchstens zwei Ecken weit.';
+
+  @override
+  String get jagd_lern_kreuz =>
+      'Wo sich die Striche kreuzen, war er eben. Stell ihm diesen Wagen dorthin, wo er jetzt hinwill.';
+
+  @override
+  String get jagd_lern_fuchs =>
+      'Du hast gesendet, jetzt wissen sie ungefähr, wo du bist. Tipp auf eine helle Ecke und verschwinde.';
+
+  @override
+  String get jagd_dach =>
+      'Auf einem goldenen Dach gehen zwei Stücke auf einmal hinaus.';
+
+  @override
+  String get jagd_senden => 'Dorthin und senden';
+
+  @override
+  String get jagd_senden_hier => 'Hier bleiben und senden';
+
+  @override
+  String get jagd_fluestern => 'Flüstern';
+
+  @override
+  String get jagd_fluestern_text => 'Nur wer nahe steht, hört dich.';
+
+  @override
+  String get jagd_vollgas => 'Vollgas';
+
+  @override
+  String get jagd_vollgas_text => 'Diesmal drei Ecken statt zwei.';
+
+  @override
+  String get jagd_doppel => 'Tonband';
+
+  @override
+  String get jagd_doppel_text =>
+      'Läuft dort, wo du eben warst. Ihr Strich zeigt genau zwischen euch.';
+
+  @override
+  String jagd_mal(int n) {
+    return 'noch $n×';
+  }
+
+  @override
+  String jagd_naechster(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Der nächste Wagen steht $n Ecken weit weg.',
+      one: 'Der nächste Wagen steht eine Ecke weit weg.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jagd_erwischt => 'Erwischt!';
+
+  @override
+  String get jagd_entwischt => 'Entwischt!';
+
+  @override
+  String jagd_erwischt_von(int nr, String wer) {
+    return '$wer hat den Fuchs in Runde $nr.';
+  }
+
+  @override
+  String jagd_entwischt_text(int nr) {
+    return 'Der Fuchs hat in $nr Runden alles gesagt.';
+  }
+
+  @override
+  String get jagd_film => 'So war es wirklich';
+
+  @override
+  String get jagd_film_weiter => 'Zum Ergebnis';
+
+  @override
+  String get jagd_e_runden => 'Runden';
+
+  @override
+  String get jagd_e_gesagt => 'Gesagt';
+
+  @override
+  String jagd_e_von(int alle, int n) {
+    return '$n von $alle';
+  }
+
+  @override
+  String get jagd_e_daecher => 'Hohe Dächer';
+
+  @override
+  String get jagd_e_knapp => 'Knapp vorbei';
+
+  @override
+  String get jagd_nochmal => 'Noch einmal jagen';
+
+  @override
+  String get jagd_naechste => 'Nächster Fuchs';
+
+  @override
+  String get jagd_wieder => 'Noch einmal fliehen';
+
+  @override
+  String get jagd_zurueck => 'Zurück';
+
+  @override
+  String get jagd_vrba => 'Frau Vrba fragen';
+
+  @override
+  String jagd_stand(int n) {
+    return '$n von 10 Füchsen';
+  }
+
+  @override
+  String jagd_flucht_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n-mal entwischt',
+      one: 'Einmal entwischt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jagd_fuchs => 'Fuchs';
+
+  @override
+  String get jagd_computer => 'Computer';
+
+  @override
+  String get jagd_du_bist => 'Du bist der Fuchs';
+
+  @override
+  String jagd_dein_wagen(int nr) {
+    return 'Du sitzt in Wagen $nr';
+  }
+
+  @override
+  String get jagd_wer_fuchs => 'Wer ist der Fuchs?';
+
+  @override
+  String get jagd_wer_fuchs_text =>
+      'Tipp auf den Namen. Leere Wagen lenkt der Computer, damit immer wenigstens zwei auf der Jagd sind.';
+
+  @override
+  String get jagd_beginnen => 'Bis hundert zählen';
+
+  @override
+  String jagd_warte(String name) {
+    return '$name teilt die Wagen ein.';
+  }
+
+  @override
+  String get jagd_reihum => 'Der Nächste ist der Fuchs';
+
+  @override
+  String get jagd_punkte => 'Punkte';
+
+  @override
+  String get jagd_punkte_text =>
+      'Der Fuchs bekommt einen Punkt für jedes gesendete Stück. Wer ihn fängt, bekommt fünf.';
+
+  @override
+  String get jagd_karte => 'Plan';
+
+  @override
+  String get jagd_wechsel => 'Plan oder Rahmen';
+
+  @override
+  String get jagd_frei => 'Fuchsjagd';
+
+  @override
+  String get peil_plan_ganz => 'Den ganzen Plan zeigen';
+
+  @override
+  String get peil_plan_nah => 'Näher heran';
+
+  @override
+  String get abzeichen_fuchsbau => 'Fuchsbau';
+
+  @override
+  String get abzeichen_fuchsbau_text => 'Such alle zehn Füchse der Fuchsjagd.';
+
+  @override
+  String get abzeichen_reineke => 'Reineke';
+
+  @override
+  String get abzeichen_reineke_text =>
+      'Entwisch in der Fuchsjagd fünfmal als Fuchs.';
+
+  @override
   String get unruh_titel => 'Das Haus Unruh';
 
   @override

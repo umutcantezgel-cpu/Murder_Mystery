@@ -623,7 +623,7 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Nächte im Peilwagen (`lib/peilwagen/`): Kennung wie `nacht.03` und die Sterne dafür (4 heißt goldener Kopfhörer).
+  /// Nächte im Peilwagen (`lib/peilwagen/`): Kennung wie `nacht.03` oder `jagd.03` und die Sterne dafür (4 heißt goldener Kopfhörer).
   Map<String, int> get peilungen => switch (_get('peilwagen')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
 
   /// Wie man dort zuletzt entschieden hat: `anzeige`, `warnung` oder `genehmigt`.
@@ -632,6 +632,13 @@ class MetaStore extends ChangeNotifier {
     final da = peilungen;
     if ((da[kennung] ?? 0) < sterne) _put('peilwagen', jsonEncode({...da, kennung: sterne}));
     if (urteil != null) _put('peilwagen_urteile', jsonEncode({...peilurteile, kennung: urteil}));
+    notifyListeners();
+  }
+
+  /// Wie oft man als Fuchs entwischt ist.
+  int get fluchten => int.tryParse(_get('peilwagen_fluchten') ?? '') ?? 0;
+  void zaehleFlucht() {
+    _put('peilwagen_fluchten', '${fluchten + 1}');
     notifyListeners();
   }
 
