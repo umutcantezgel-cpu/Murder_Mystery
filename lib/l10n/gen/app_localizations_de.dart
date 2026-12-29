@@ -18319,4 +18319,67 @@ class LDe extends L {
   @override
   String get schach_sonderregeln =>
       'Rochade: Stehen König und Turm noch am Anfang und ist zwischen ihnen frei, darf der König zwei Felder auf den Turm zu, und der Turm springt über ihn. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen, als wäre er nur eines gegangen.';
+
+  @override
+  String get kanal_leine => 'Eine Leine am Geländer';
+
+  @override
+  String get kanal_angeln => 'Angeln';
+
+  @override
+  String get kanal_hinunter => 'Den Magneten hinunterlassen';
+
+  @override
+  String get kanal_laterne => 'Die dreiundzwanzigste Laterne';
+
+  @override
+  String get kanal_titel => 'Magnetangeln';
+
+  @override
+  String get kanal_auftrag =>
+      'Hol heraus, was unten liegt. Je schwerer etwas ist, desto langsamer.';
+
+  @override
+  String get kanal_fang => 'Dein Fang';
+
+  @override
+  String get kanal_fehlt_jemandem =>
+      'Das fehlt bestimmt jemandem. Es ist in deiner Tasche.';
+
+  @override
+  String kanal_schrott(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stück Schrott',
+      one: 'Ein Stück Schrott',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kanal_schrott_laterne(int n, int alle) {
+    return 'Schrott für die Laterne: $n von $alle';
+  }
+
+  @override
+  String get kanal_post => 'Post vom Angelverein';
+
+  @override
+  String get kanal_aufmachen => 'Aufmachen';
+
+  @override
+  String get kanal_sammlung => 'Aus dem Kanal';
+
+  @override
+  String get kanal_noch_unten => 'Das liegt noch unten.';
+
+  @override
+  String kanal_zurueckgegeben(String name) {
+    return 'Zurückgegeben an $name.';
+  }
+
+  @override
+  String get kanal_tipp =>
+      'Drei Leinen hängen unten am Kanal am Geländer. Tippe ein Fundstück an, um es dir noch einmal anzusehen.';
 }

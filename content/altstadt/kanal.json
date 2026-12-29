@@ -1,0 +1,987 @@
+{
+ "schild": "Am Geländer hängt eine Leine mit einem Magneten. Auf dem Zettel daran steht: „Angelverein Altstadt. Wir fangen nichts. Mitglieder willkommen.“",
+ "wieder": "Die Leine hängt am Geländer. Unten im Wasser blinkt etwas.",
+ "leer": "Hier hast du eben schon alles herausgeholt. Das Wasser muss sich erst wieder beruhigen. Vielleicht an einer anderen Bank, oder später.",
+ "fertig": "Das Wasser ist leer und sehr zufrieden. Du lässt den Magneten trotzdem hinunter. Nur so.",
+ "sammlungen": [
+  {
+   "id": "haus",
+   "name": "Aus Haus und Garten",
+   "funde": [
+    {
+     "id": "k_pfanne",
+     "was": "halbe_pfanne",
+     "name": "Eine halbe Pfanne",
+     "text": "Genau in der Mitte durch. Hier haben sich zwei getrennt und alles gerecht geteilt.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_deckel",
+     "was": "topfdeckel",
+     "name": "Ein Topfdeckel",
+     "text": "Er passt auf keinen Topf. Das hat schon viele Deckel ins Wasser getrieben.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "hedwig",
+     "dank": [
+      [
+       "hedwig",
+       "Da ist er ja! Zwanzig Jahre koche ich die Kartoffeln mit einem Teller obendrauf."
+      ],
+      [
+       "ich",
+       "Wie kommt er in den Kanal?"
+      ],
+      [
+       "hedwig",
+       "Albert hat damit Schlittschuhlaufen gelernt. Auf einem Bein hat er es bis zur Brücke geschafft."
+      ]
+     ],
+     "falsch": {
+      "albert": "Den kenne ich nicht. Und bitte zeigen Sie ihn nicht meiner Frau."
+     }
+    },
+    {
+     "id": "k_gabel",
+     "was": "bratgabel",
+     "name": "Eine Bratgabel",
+     "text": "Zwei Zinken. Neptun in der Ausbildung.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_teedose",
+     "was": "teedose",
+     "name": "Eine Teedose",
+     "text": "Darin ist Tee. Sehr dünner, sehr langer Tee.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "lotte",
+     "dank": [
+      [
+       "lotte",
+       "Die war ein Geschenk von der blauen Tür! Und die blaue Tür sagt seit Jahren, sie sei nur geliehen gewesen."
+      ],
+      [
+       "",
+       "Sie riecht daran, überlegt und schreibt ein Schild: „Für alle. Bitte abwaschen.“"
+      ]
+     ],
+     "falsch": {
+      "tilo": "Das ist Tee? Ich habe Gäste schon mit weniger verloren."
+     }
+    },
+    {
+     "id": "k_trichter",
+     "was": "trichter",
+     "name": "Ein Trichter",
+     "text": "Den ganzen Tag ging der Kanal durch ihn hindurch. Er hat nichts davon behalten.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_krummloeffel",
+     "was": "loeffel",
+     "name": "Ein krummer Löffel",
+     "text": "Jemand hat versucht, ihn mit Gedanken zu verbiegen, und vor Schreck losgelassen.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_schere",
+     "was": "schere",
+     "name": "Eine Blumenschere",
+     "text": "Sie schneidet noch. Als Erstes schneidet sie deine Angelleine an.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "elli",
+     "dank": [
+      [
+       "elli",
+       "Meine Gute! Ich habe alles abgesucht. Den Stand, die Eimer, Pablo."
+      ],
+      [
+       "ich",
+       "Warum Pablo?"
+      ],
+      [
+       "elli",
+       "Weil er so unschuldig geguckt hat. Er guckt immer so. Er kann nichts dafür."
+      ]
+     ],
+     "falsch": {
+      "pablo": "Endlich! Können Sie ihr bitte sagen, dass ich es nicht war?"
+     }
+    },
+    {
+     "id": "k_kanne",
+     "was": "giesskanne",
+     "name": "Eine Gießkanne",
+     "text": "Sie ist voll. Das ist da unten keine Leistung.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "pablo",
+     "dank": [
+      [
+       "pablo",
+       "Die suche ich seit dem Sommer! Ich habe Elli erzählt, sie wäre in Reparatur."
+      ],
+      [
+       "ich",
+       "Was war denn kaputt?"
+      ],
+      [
+       "pablo",
+       "Ich. Ich war verliebt und habe das Geländer gegossen."
+      ]
+     ],
+     "falsch": {
+      "elli": "Nanu, die ist doch in Reparatur."
+     }
+    },
+    {
+     "id": "k_harke",
+     "was": "harke",
+     "name": "Eine Harke",
+     "text": "Sie liegt mit den Zinken nach oben. Sogar unter Wasser.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_oeffner",
+     "was": "oeffner",
+     "name": "Ein Dosenöffner",
+     "text": "Zwei Schritte weiter lag die Dose. Die beiden hätten nur miteinander reden müssen.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "berta",
+     "dank": [
+      [
+       "berta",
+       "Mein Öffner! Seit dem Hochwasser machen wir die Heringe mit gutem Zureden auf."
+      ],
+      [
+       "",
+       "Der schwarze Kater kommt um die Ecke, als hätte jemand gerufen."
+      ]
+     ],
+     "falsch": {
+      "timo": "Damit kann man bestimmt auch Tresore!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "werkstatt",
+   "name": "Aus der Werkstatt",
+   "funde": [
+    {
+     "id": "k_platte",
+     "was": "eisenplatte",
+     "name": "Eine kleine Eisenplatte",
+     "text": "Vier Schraubenlöcher, und in der Mitte eine Zahl: 23.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "wanda",
+     "dank": [
+      [
+       "wanda",
+       "Dreiundzwanzig. Das kann nicht sein. Es gibt zweiundzwanzig Laternen, ich kenne jede mit Vornamen."
+      ],
+      [
+       "",
+       "Sie dreht die Platte um, und dann noch einmal."
+      ],
+      [
+       "wanda",
+       "Am Kanal ist es zwischen der zweiten und der dritten Bank immer dunkler als sonst. Ich dachte, das liegt am Wasser."
+      ],
+      [
+       "ich",
+       "Da fehlt eine Laterne."
+      ],
+      [
+       "wanda",
+       "Dann baue ich sie. Bringen Sie mir Schrott, alles, was der Magnet hergibt. Den Rest macht das Feuer."
+      ]
+     ],
+     "falsch": {
+      "gustl": "Dreiundzwanzig? Fragen Sie Wanda. Bei Zahlen über zwanzig rufe ich immer Wanda.",
+      "emil": "Hausnummer dreiundzwanzig gibt es in keiner Straße. Ich müsste es wissen."
+     }
+    },
+    {
+     "id": "k_zahnrad",
+     "was": "zahnrad",
+     "name": "Ein Zahnrad",
+     "text": "Sechzehn Zähne, alle eigene.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_dreizehner",
+     "was": "schraubenschluessel",
+     "name": "Ein Dreizehnerschlüssel",
+     "text": "Der Dreizehner fehlt in jedem Werkzeugkasten der Welt. Jetzt weißt du, wo er ist.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "oskar",
+     "dank": [
+      [
+       "oskar",
+       "Der ist aus Wagen dreizehn! Ohne den ging damals die Tür nicht mehr zu. Wir sind einen ganzen Winter mit Schal gefahren."
+      ],
+      [
+       "ich",
+       "Und die Fahrgäste?"
+      ],
+      [
+       "oskar",
+       "Die haben gewunken. Bei geschlossener Tür winkt ja keiner."
+      ]
+     ],
+     "falsch": {
+      "wanda": "Schöner Schlüssel. Meiner ist es nicht, meiner fehlt auch."
+     }
+    },
+    {
+     "id": "k_kurbel",
+     "was": "kurbel",
+     "name": "Eine Kurbel",
+     "text": "Du drehst daran. Irgendwo in der Stadt geht eine Markise auf. Zufall.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_gewicht",
+     "was": "gewicht",
+     "name": "Ein Gewicht",
+     "text": "Fünf Kilo. Die Leine hat gestöhnt. Du auch.",
+     "schwer": 3,
+     "gross": 1.0,
+     "besitzer": "henk",
+     "dank": [
+      [
+       "henk",
+       "Das gehört auf meine Presse. Seit es weg ist, setzt sich der Lehrling aus dem Buchladen auf die frisch geleimten Bücher."
+      ],
+      [
+       "ich",
+       "Den ganzen Tag?"
+      ],
+      [
+       "henk",
+       "Er liest dabei. Ich muss ihm jetzt schonend beibringen, dass er ersetzt wurde."
+      ]
+     ],
+     "falsch": {
+      "jonas": "Bitte zeigen Sie das nicht Meister Henk. Ich sitze dort sehr gern."
+     }
+    },
+    {
+     "id": "k_karabiner",
+     "was": "karabiner",
+     "name": "Ein Karabinerhaken",
+     "text": "Er schnappt zu, sobald man ihn berührt. Er hat lange allein gelebt.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_spaten",
+     "was": "spaten",
+     "name": "Ein Spaten",
+     "text": "Jemand hat im Kanal gegraben. Es war eine kurze, sehr nasse Idee.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_lasthaken",
+     "was": "lasthaken",
+     "name": "Ein Haken, groß wie eine Hand",
+     "text": "Damit hat man früher Klaviere in den dritten Stock gehoben. Das Klavier hast du noch nicht gefunden.",
+     "schwer": 3,
+     "gross": 1.0
+    },
+    {
+     "id": "k_hammer",
+     "was": "silberhammer",
+     "name": "Ein silberner Hammer",
+     "text": "Zu schön zum Hämmern. Wer so etwas besitzt, bittet den Nagel.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_schloss",
+     "was": "zahlenschloss",
+     "name": "Ein Zahlenschloss",
+     "text": "Es steht auf viermal null. Da hat sich jemand nicht viel Mühe gegeben. Es geht trotzdem nicht auf.",
+     "schwer": 1,
+     "gross": 1.0
+    }
+   ]
+  },
+  {
+   "id": "buehne",
+   "name": "Von Bühnen und Festen",
+   "funde": [
+    {
+     "id": "k_krone",
+     "was": "krone",
+     "name": "Eine Krone aus Blech",
+     "text": "Innen steht „Kopfweite 12“. Ein sehr kleiner König.",
+     "schwer": 1,
+     "gross": 0.8,
+     "besitzer": "viktor",
+     "dank": [
+      [
+       "viktor",
+       "Die Krone! Der König trägt seit zwei Jahren einen Topfuntersetzer und redet sich ein, das sei jetzt Mode."
+      ],
+      [
+       "",
+       "Aus dem Koffer kommt ein König, bekommt seine Krone und verbeugt sich vor dir. Dann haut ihn der Kasper."
+      ]
+     ],
+     "falsch": {
+      "tilo": "Danke, wir haben schon eine. Sie hängt über der Tür."
+     }
+    },
+    {
+     "id": "k_dolch",
+     "was": "theaterdolch",
+     "name": "Ein Dolch aus dem Theater",
+     "text": "Die Klinge rutscht in den Griff, sobald es ernst wird. Der höflichste Dolch der Stadt.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_pokal",
+     "was": "pokal",
+     "name": "Ein Pokal",
+     "text": "„Dritter Platz“ steht darauf. Wofür, steht nicht da. Er lag sehr weit draußen, also vermutlich Weitwurf.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_spieluhr",
+     "was": "spieluhr",
+     "name": "Eine Spieluhr",
+     "text": "Sie spielt noch. Drei Töne, dann kommt Wasser.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "rosa",
+     "dank": [
+      [
+       "rosa",
+       "Nein. Das gibt es nicht."
+      ],
+      [
+       "",
+       "Sie dreht den Schlüssel. Drei Töne, ein Schluck Wasser, dann läuft der ganze Walzer."
+      ],
+      [
+       "rosa",
+       "Danach habe ich tanzen gelernt. Mit einem Küchenstuhl. Er war der beste Partner, den ich je hatte, er ist mir nie auf die Füße getreten."
+      ]
+     ],
+     "falsch": {
+      "ilja": "Ein bisschen feucht im Bass. Aber sie gehört jemandem, der auf drei zählt."
+     }
+    },
+    {
+     "id": "k_tresenglocke",
+     "was": "glocke",
+     "name": "Eine kleine Glocke",
+     "text": "Du klingelst. Zwei Enten kommen und möchten bedient werden.",
+     "schwer": 1,
+     "gross": 0.8,
+     "besitzer": "kolb",
+     "dank": [
+      [
+       "kolb",
+       "Die vom Tresen. Verloren gemeldet von mir, bei mir, vor vier Jahren."
+      ],
+      [
+       "ich",
+       "Und wie haben sich die Leute seitdem gemeldet?"
+      ],
+      [
+       "kolb",
+       "Gar nicht. Sie haben gehustet. Ich dachte die ganze Zeit, es geht etwas um."
+      ]
+     ],
+     "falsch": {
+      "gustl": "Die kenne ich vom Hören. Fundbüro, Tresen, links."
+     }
+    },
+    {
+     "id": "k_stimmgabel",
+     "was": "stimmgabel",
+     "name": "Eine Stimmgabel",
+     "text": "Du schlägst sie an und hältst sie ins Wasser. Der Kanal ist etwas zu tief.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "ilja",
+     "dank": [
+      [
+       "ilja",
+       "Sie haben mein A gefunden! Ich spiele seit Monaten nach der Straßenbahn."
+      ],
+      [
+       "",
+       "Er schlägt sie an und lauscht. Drüben auf der Mauer dreht die Katze ein Ohr."
+      ],
+      [
+       "ilja",
+       "Sehen Sie. Die hört es auch."
+      ]
+     ],
+     "falsch": {
+      "rosa": "Zum Tanzen braucht man keinen einzelnen Ton. Man braucht den nächsten."
+     }
+    },
+    {
+     "id": "k_mikrofon",
+     "was": "mikrofon",
+     "name": "Ein Mikrofon",
+     "text": "Du sagst „Eins, zwei“. Am anderen Ufer antwortet ein Frosch.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_leuchter",
+     "was": "leuchter",
+     "name": "Ein Kerzenleuchter",
+     "text": "Drei Arme, und mit keinem hat er sich festgehalten.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_puder",
+     "was": "puderdose",
+     "name": "Eine Puderdose",
+     "text": "Im Deckel ist ein Spiegel. Zum ersten Mal siehst du, wie du beim Angeln aussiehst.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_nadel",
+     "was": "krawattennadel",
+     "name": "Eine Krawattennadel",
+     "text": "Ein winziger silberner Dackel. Er schaut, als wäre das Wasser unter seiner Würde gewesen.",
+     "schwer": 1,
+     "gross": 1.5,
+     "besitzer": "wieland",
+     "dank": [
+      [
+       "wieland",
+       "Canis minimus! Die haben mir meine Schüler zum Abschied geschenkt. Achtundzwanzig Unterschriften und ein Dackel."
+      ],
+      [
+       "ich",
+       "Und dann ist sie Ihnen hineingefallen?"
+      ],
+      [
+       "wieland",
+       "Mir nicht. Baron hat sich im Wasser gesehen und den Kopf geschüttelt. Ich habe ihn dabei auf dem Arm gehabt."
+      ]
+     ],
+     "falsch": {
+      "mila": "Oh, ein Hund! Der ist ja noch kleiner als Baron!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "taschen",
+   "name": "Aus fremden Taschen",
+   "funde": [
+    {
+     "id": "k_ring",
+     "was": "silberring",
+     "name": "Ein Ring",
+     "text": "Innen steht: „Für immer. Oder bis Mittwoch.“",
+     "schwer": 1,
+     "gross": 1.3
+    },
+    {
+     "id": "k_taschenuhr",
+     "was": "uhr",
+     "name": "Eine Taschenuhr",
+     "text": "Sie ist um zehn nach vier stehen geblieben. Sie sieht erleichtert aus.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "anton",
+     "dank": [
+      [
+       "anton",
+       "Ah. Die habe ich nicht verloren, junger Mensch. Die habe ich geworfen."
+      ],
+      [
+       "ich",
+       "Warum denn das?"
+      ],
+      [
+       "anton",
+       "Sie ging immer vor. Ich war überall zu früh und musste mit allen reden. Und so habe ich in dieser Stadt sämtliche Leute kennengelernt."
+      ],
+      [
+       "",
+       "Er zieht sie auf. Sie geht vor. Er lächelt und steckt sie ein."
+      ]
+     ],
+     "falsch": {
+      "nora": "Die Uhr kenne ich von Fotos. Auf allen ist es schon später."
+     }
+    },
+    {
+     "id": "k_bund",
+     "was": "schluesselbund",
+     "name": "Ein Schlüsselbund",
+     "text": "Elf Schlüssel. Du probierst sie an der nächsten Tür. Keiner passt, aber der elfte sieht aus, als wüsste er, wohin er gehört.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_muenze",
+     "was": "muenze",
+     "name": "Eine Münze",
+     "text": "Jemand hat sich etwas gewünscht und dabei das falsche Gewässer erwischt.",
+     "schwer": 1,
+     "gross": 1.3
+    },
+    {
+     "id": "k_armbanduhr",
+     "was": "armbanduhr",
+     "name": "Eine Armbanduhr",
+     "text": "Wasserdicht bis fünfzig Meter. Der Kanal hat zwei. Sie ist aus Prinzip stehen geblieben.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_fingerhut",
+     "was": "fingerhut",
+     "name": "Ein Fingerhut",
+     "text": "Ein Helm für einen Finger, der viel erlebt hat.",
+     "schwer": 1,
+     "gross": 1.2
+    },
+    {
+     "id": "k_kamm",
+     "was": "kamm",
+     "name": "Ein Kamm aus Blech",
+     "text": "Drei Zinken fehlen. Die Haare dazu vermutlich auch.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_blechmarke",
+     "was": "anhaenger",
+     "name": "Ein Blechschild an einer Öse",
+     "text": "„Finderlohn: ein Lied“ steht darauf, und darunter eine Telefonnummer mit vier Ziffern. Du summst schon einmal.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_nassfilm",
+     "was": "filmdose",
+     "name": "Eine Filmdose",
+     "text": "Darin steckt ein Film. Darauf ist nur Wasser. Es ist aber sehr gut getroffen.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "konrad",
+     "dank": [
+      [
+       "konrad",
+       "Die ist mir vor dreißig Jahren aus der Manteltasche gerutscht. Der Fall war danach übrigens gelöst."
+      ],
+      [
+       "ich",
+       "Ohne Beweisbild?"
+      ],
+      [
+       "konrad",
+       "Der Täter hat mir beim Suchen geholfen. Nach zwei Stunden im kalten Wasser hat er alles gestanden."
+      ]
+     ],
+     "falsch": {
+      "marlies": "Fragen Sie Konrad. Wenn irgendwo ein nasser Film liegt, ist Konrad nicht weit."
+     }
+    },
+    {
+     "id": "k_koffergriff",
+     "was": "koffergriff",
+     "name": "Ein Koffergriff",
+     "text": "Den Rest vom Koffer hat jemand weitergetragen. Vermutlich im Arm.",
+     "schwer": 1,
+     "gross": 1.0
+    }
+   ]
+  },
+  {
+   "id": "raetsel",
+   "name": "Kann niemand erklären",
+   "funde": [
+    {
+     "id": "k_daumen",
+     "was": "messingdaumen",
+     "name": "Ein Daumen aus Messing",
+     "text": "Nur der Daumen. Er zeigt nach oben, egal, wie du ihn hinlegst.",
+     "schwer": 1,
+     "gross": 1.2
+    },
+    {
+     "id": "k_telefon",
+     "was": "telefon",
+     "name": "Ein Telefon",
+     "text": "Du gehst ran. Man weiß ja nie. Es rauscht wie eine Muschel.",
+     "schwer": 3,
+     "gross": 0.8,
+     "besitzer": "marlies",
+     "dank": [
+      [
+       "marlies",
+       "Ach du liebe Zeit. Das alte Telefon der Detektei."
+      ],
+      [
+       "ich",
+       "Wie kommt das in den Kanal?"
+      ],
+      [
+       "marlies",
+       "Ich habe es hineingeworfen. Es hat jeden Abend geklingelt, wenn der Kakao fertig war."
+      ],
+      [
+       "",
+       "Sie stellt es in den Schrank, ganz nach hinten, und legt vorsichtshalber eine Decke darüber."
+      ]
+     ],
+     "falsch": {
+      "konrad": "Das Telefon! Marlies hat behauptet, es sei gestohlen worden. Ich habe drei Wochen ermittelt."
+     }
+    },
+    {
+     "id": "k_schild",
+     "was": "ladenschild",
+     "name": "Ein Ladenschild",
+     "text": "„Bin gleich zurück.“ Es ist bewachsen.",
+     "schwer": 2,
+     "gross": 0.9
+    },
+    {
+     "id": "k_lampe",
+     "was": "grubenlampe",
+     "name": "Eine Grubenlampe",
+     "text": "Weit und breit gibt es kein Bergwerk. Vielleicht hat jemand sehr gründlich seinen Keller aufgeräumt.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_ritterhand",
+     "was": "panzerhandschuh",
+     "name": "Ein eiserner Handschuh",
+     "text": "Nur der linke. Irgendwo reitet ein Ritter mit einer kalten Hand.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_zwerg",
+     "was": "gartenzwerg",
+     "name": "Ein Gartenzwerg mit Angel",
+     "text": "Die Angel ist aus Eisen, und daran hängt ein Gummifisch. Er hat mehr gefangen als der ganze Verein.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_thermometer",
+     "was": "thermometer",
+     "name": "Ein Thermometer",
+     "text": "Vier Grad. Es zeigt sie an, als wollte es sich beschweren.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_klinke",
+     "was": "klinke",
+     "name": "Eine Türklinke",
+     "text": "Du drückst sie herunter. Der Wind hört auf. Du lässt los, und er weht wieder.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_helm",
+     "was": "grubenhelm",
+     "name": "Ein Helm mit Beule",
+     "text": "Die Beule ist innen. Darüber denkst du lieber nicht nach.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_schachbauer",
+     "was": "schachfigur",
+     "name": "Ein Bauer aus Eisen",
+     "text": "Zwei Felder vor, noch eins, noch eins, und dann war das Brett zu Ende.",
+     "schwer": 1,
+     "gross": 1.2,
+     "besitzer": "martha",
+     "dank": [
+      [
+       "martha",
+       "Der ist aus unserem Reisespiel. Ich habe ihn neunzehnmal geopfert, und beim zwanzigsten Mal ist er gesprungen."
+      ],
+      [
+       "",
+       "Sie stellt ihn auf ihre flache Hand und sieht ihn streng an."
+      ],
+      [
+       "martha",
+       "Willkommen zurück. Es ist dein Zug."
+      ]
+     ],
+     "falsch": {
+      "oskar": "Meiner ist es nicht, ich verliere immer nur ganze Partien.",
+      "timo": "Der ist ja schwer! Mit dem würde ich auch gewinnen."
+     }
+    }
+   ]
+  }
+ ],
+ "schrott": [
+  {
+   "was": "nagel",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Ein krummer Nagel. Er hat sich Mühe gegeben.",
+    "Ein Nagel. Gerade! Du hebst ihn trotzdem auf."
+   ]
+  },
+  {
+   "was": "schraube",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Eine Schraube. Locker war sie jedenfalls.",
+    "Eine Schraube, links herum. Sie wollte immer schon anders sein."
+   ]
+  },
+  {
+   "was": "blechdose",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Eine Blechdose. Leer, bis auf den, der darin wohnt. Du setzt ihn vorsichtig zurück.",
+    "Eine Blechdose ohne Deckel. Der Inhalt ist geflohen."
+   ]
+  },
+  {
+   "was": "draht",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Ein Stück Draht. Es hat die Form von einem Fragezeichen.",
+    "Draht. Viel Draht. Noch mehr Draht."
+   ]
+  },
+  {
+   "was": "buegel",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Ein Kleiderbügel. Das Wasser hatte wieder nichts anzuziehen."
+   ]
+  },
+  {
+   "was": "schlossblech",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Ein Schlossblech. Die Tür dazu ist weitergezogen."
+   ]
+  },
+  {
+   "was": "beschlag",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Ein Beschlag von einer Kiste. Er hat die Kiste überlebt und redet nicht darüber."
+   ]
+  },
+  {
+   "was": "eimer",
+   "schwer": 2,
+   "stueck": 2,
+   "texte": [
+    "Ein Eimer ohne Boden. Hier unten war er endlich einmal voll.",
+    "Ein Eimer mit einem Loch. Aus dem Loch schaut dich etwas an und schwimmt weg."
+   ]
+  },
+  {
+   "was": "stecker",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Ein Stecker. Gut, dass er hier nichts gefunden hat, wo er hineinpasst."
+   ]
+  },
+  {
+   "was": "batterie",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Eine alte Batterie. Die Enten schauen, als wollten sie Danke sagen."
+   ]
+  },
+  {
+   "was": "kette",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Eine Kette. Am anderen Ende hängt noch mehr Kette."
+   ]
+  },
+  {
+   "was": "gluehbirne",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "Eine Glühbirne. Du hattest auf eine Idee gehofft."
+   ]
+  }
+ ],
+ "laterne": [
+  {
+   "ab": 0,
+   "text": "Ein Kreidekreis auf dem Pflaster. Daneben steht: „Hier kommt sie hin. W.“"
+  },
+  {
+   "ab": 10,
+   "text": "Zwei lange Beine aus Rohr und Draht, sonst nichts. Der Reiher vom Kanal steht daneben und vergleicht."
+  },
+  {
+   "ab": 22,
+   "text": "Jetzt hat sie einen Bauch, aus zwei Eimern und einer Teekanne. Kein Zweifel: Das wird ein Vogel."
+  },
+  {
+   "ab": 36,
+   "text": "Flügel aus Topfdeckeln und Schlossblechen. Wenn der Wind weht, klappern sie leise. Nur der Kopf fehlt noch."
+  },
+  {
+   "ab": 50,
+   "text": "Ein Reiher aus lauter verlorenen Sachen. Im Schnabel hält er eine Laterne, und an seinem Fuß sitzt eine Platte mit vier Schrauben: 23."
+  }
+ ],
+ "verein": [
+  {
+   "ab": 1,
+   "text": "Sehr geehrtes neues Mitglied! Uns ist zu Ohren gekommen, dass Sie etwas gefangen haben. Das kann jedem einmal passieren. Machen Sie sich keine Vorwürfe."
+  },
+  {
+   "ab": 8,
+   "text": "Acht Stück! Im Verein wird geredet. Der Reiher hat sich beschwert. Er steht seit Jahren am Ufer, und so etwas hat er noch nicht erlebt."
+  },
+  {
+   "ab": 16,
+   "text": "Der Vorstand hat über Ihren Ausschluss abgestimmt. Einer war dafür, einer dagegen, der Reiher hat sich enthalten. Sie dürfen bleiben."
+  },
+  {
+   "ab": 25,
+   "text": "Hiermit ernennen wir Sie zum zweiten Vorsitzenden. Wir hoffen, dass Sie vor lauter Sitzungen nicht mehr zum Angeln kommen."
+  },
+  {
+   "ab": 36,
+   "text": "Unser Wanderpokal für den kleinsten Fang geht dieses Jahr an niemanden. Sie wissen, warum."
+  },
+  {
+   "ab": 50,
+   "text": "Der Kanal ist leer. So viel Nichts war noch nie darin, und das verdankt der Verein Ihnen. Eine Bitte noch: An der dritten Bank liegt etwas Eisernes, an dem unsere Haken seit Jahren hängen bleiben."
+  }
+ ],
+ "kassette": {
+  "was": "schatulle",
+  "name": "Eine eiserne Kassette",
+  "schwer": 3,
+  "gross": 1.1,
+  "text": "Sie ist verschlossen. Du holst den Schlüsselbund aus der Tasche. Zehn passen nicht. Der elfte hat auf diesen Augenblick gewartet.",
+  "blatt": [
+   "Gründung des Angelvereins. Anwesend: vier Leute und ein Reiher.",
+   "Regel eins: Wir fangen nichts. Wer etwas fängt, geht nach Hause, und wir wollen noch ein bisschen bleiben.",
+   "Regel zwei: Wer doch etwas fängt, bringt es dem, dem es fehlt.",
+   "Regel drei: Es ist immer noch Platz auf der Bank."
+  ],
+  "ende": "Unten im Kasten liegt ein gefalteter Hut mit elf Angelhaken und keinem einzigen Köder. Er passt dir.",
+  "fund": {
+   "id": "k_protokoll",
+   "was": "papiere",
+   "name": "Das Gründungsblatt",
+   "text": "Vier Unterschriften und der Abdruck von einem großen Vogelfuß.",
+   "schwer": 1,
+   "gross": 1.0,
+   "besitzer": "tilo",
+   "dank": [
+    [
+     "",
+     "Er liest das Blatt zweimal. Beim zweiten Mal setzt er sich hin."
+    ],
+    [
+     "tilo",
+     "Wer etwas fängt, geht nach Hause. Darum also."
+    ],
+    [
+     "ich",
+     "Haben Sie das nicht gewusst?"
+    ],
+    [
+     "tilo",
+     "Ich habe den Verein von einem alten Mann mit Besen übernommen. Er hat gesagt: Es ist ganz einfach, Tilo, du musst nur sitzen bleiben."
+    ],
+    [
+     "",
+     "Er rückt ein Stück zur Seite."
+    ],
+    [
+     "tilo",
+     "Montags, ab zehn. Ich bringe Kakao mit. Sie bringen bitte nichts mit."
+    ]
+   ],
+   "falsch": {
+    "gustl": "Den mit dem Besen kenne ich! Das ist der, der vor mir gefegt hat. Zeigen Sie das Tilo."
+   }
+  }
+ },
+ "kleid": {
+  "id": "angler",
+  "name": "Hut mit elf Haken",
+  "text": "Und eine Jacke, die nach Kanal riecht. Damit bist du offiziell ein Mitglied, das nichts fängt.",
+  "look": {
+   "coat": "#6a7350",
+   "skin": "#e8c2a4",
+   "hair": "#4a3524",
+   "hat": "cloche",
+   "build": "normal",
+   "outfit": "suit",
+   "gender": "m",
+   "clothing": "Olivgrüne Anglerjacke",
+   "headColor": "#7d7a55"
+  }
+ },
+ "stellen": [
+  [
+   10.4,
+   33.5
+  ],
+  [
+   16.6,
+   33.5
+  ],
+  [
+   27.6,
+   33.5
+  ]
+ ],
+ "reiher": [
+  24.6,
+  33.2
+ ]
+}

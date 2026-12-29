@@ -5744,5 +5744,21 @@
   "schach_verwandeln": "What shall the pawn become?",
   "schach_brett": "Chessboard",
   "schach_stein": "{figur, select, bauer{Pawn} springer{Knight} laeufer{Bishop} turm{Rook} dame{Queen} other{King}}, {farbe, select, weiss{light} other{dark}}, {feld}",
-  "schach_sonderregeln": "Castling: if king and rook are still on their starting squares and there is nothing between them, the king may move two squares towards the rook and the rook jumps over him. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move as if it had only gone one."
+  "schach_sonderregeln": "Castling: if king and rook are still on their starting squares and there is nothing between them, the king may move two squares towards the rook and the rook jumps over him. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move as if it had only gone one.",
+  "kanal_leine": "A line on the railing",
+  "kanal_angeln": "Fish",
+  "kanal_hinunter": "Lower the magnet",
+  "kanal_laterne": "The twenty-third lamp",
+  "kanal_titel": "Magnet fishing",
+  "kanal_auftrag": "Pull out whatever is down there. The heavier it is, the slower you go.",
+  "kanal_fang": "Your catch",
+  "kanal_fehlt_jemandem": "Somebody is surely missing this. It is in your bag.",
+  "kanal_schrott": "{n, plural, =1{One piece of scrap} other{{n} pieces of scrap}}",
+  "kanal_schrott_laterne": "Scrap for the lamp: {n} of {alle}",
+  "kanal_post": "A letter from the fishing club",
+  "kanal_aufmachen": "Open it",
+  "kanal_sammlung": "From the canal",
+  "kanal_noch_unten": "That is still down there.",
+  "kanal_zurueckgegeben": "Returned to {name}.",
+  "kanal_tipp": "Three lines hang from the railing down by the canal. Tap a find to look at it again."
 }

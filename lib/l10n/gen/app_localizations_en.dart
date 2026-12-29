@@ -18264,4 +18264,67 @@ class LEn extends L {
   @override
   String get schach_sonderregeln =>
       'Castling: if king and rook are still on their starting squares and there is nothing between them, the king may move two squares towards the rook and the rook jumps over him. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move as if it had only gone one.';
+
+  @override
+  String get kanal_leine => 'A line on the railing';
+
+  @override
+  String get kanal_angeln => 'Fish';
+
+  @override
+  String get kanal_hinunter => 'Lower the magnet';
+
+  @override
+  String get kanal_laterne => 'The twenty-third lamp';
+
+  @override
+  String get kanal_titel => 'Magnet fishing';
+
+  @override
+  String get kanal_auftrag =>
+      'Pull out whatever is down there. The heavier it is, the slower you go.';
+
+  @override
+  String get kanal_fang => 'Your catch';
+
+  @override
+  String get kanal_fehlt_jemandem =>
+      'Somebody is surely missing this. It is in your bag.';
+
+  @override
+  String kanal_schrott(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pieces of scrap',
+      one: 'One piece of scrap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kanal_schrott_laterne(int n, int alle) {
+    return 'Scrap for the lamp: $n of $alle';
+  }
+
+  @override
+  String get kanal_post => 'A letter from the fishing club';
+
+  @override
+  String get kanal_aufmachen => 'Open it';
+
+  @override
+  String get kanal_sammlung => 'From the canal';
+
+  @override
+  String get kanal_noch_unten => 'That is still down there.';
+
+  @override
+  String kanal_zurueckgegeben(String name) {
+    return 'Returned to $name.';
+  }
+
+  @override
+  String get kanal_tipp =>
+      'Three lines hang from the railing down by the canal. Tap a find to look at it again.';
 }

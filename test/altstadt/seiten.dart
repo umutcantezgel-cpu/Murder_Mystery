@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mordakte/altstadt/kanal.dart';
 import 'package:mordakte/altstadt/schach.dart';
 import 'package:mordakte/altstadt/seite.dart';
 import 'package:mordakte/altstadt/stadt.dart';
 import 'package:mordakte/altstadt/stand.dart';
+import 'package:mordakte/app/tastatur.dart';
 import 'package:mordakte/beschattung/auftrag.dart';
 import 'package:mordakte/beschattung/uebersicht.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -34,7 +36,7 @@ class Altstadtprobe {
 
   AltstadtSeiteState get seite => t.state(find.byType(AltstadtSeite));
 
-  static Future<Altstadtprobe> oeffne(WidgetTester t, {Stadtstand? stand, GlobalKey? rahmen, String ab = '/altstadt', String sprache = 'de', bool auftraege = true}) async {
+  static Future<Altstadtprobe> oeffne(WidgetTester t, {Stadtstand? stand, GlobalKey? rahmen, String ab = '/altstadt', String sprache = 'de', bool auftraege = true, bool tastatur = false}) async {
     SharedPreferences.setMockInitialValues({});
     final meta = (await t.runAsync(MetaStore.load))!;
     if (stand != null) meta.sichereAltstadt(stand.toJson());
@@ -54,6 +56,7 @@ class Altstadtprobe {
     Beschattungen.vergiss();
     Stadt.vergiss();
     Schachheft.vergiss();
+    Kanal.vergiss();
     await t.pumpWidget(
       RepaintBoundary(
         key: rahmen,
@@ -66,6 +69,7 @@ class Altstadtprobe {
             supportedLocales: L.supportedLocales,
             theme: buildMordakteTheme(),
             routerConfig: wege,
+            builder: tastatur ? (_, seite) => Tastatur(zurueck: wege.routerDelegate.popRoute, child: seite!) : null,
           ),
         ),
       ),

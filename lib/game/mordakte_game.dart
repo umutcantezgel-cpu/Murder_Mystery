@@ -1637,6 +1637,9 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   // --- Hinlenken bei Untätigkeit (M5) ---
+  /// Der Detektiv geht oder will gehen, auch wenn gerade eine Bank im Weg steht.
+  bool get _unterwegs => _moveAmt > 0.3 || _tempo > 0.3;
+
   double _untaetig = 0;
   Offset? _leuchtZiel;
 
@@ -4378,7 +4381,7 @@ class MordakteGame extends Game with KeyboardEvents {
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
     // Im Browser wird, wer nur dasteht, nicht in jedem Bild neu gemalt.
     final sparen = Schonung.an && _foto == null;
-    if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet, geht: _moveAmt > 0.3);
+    if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet, geht: _unterwegs);
     _ruhende.clear();
     // Was nur funkelt oder pulst, darf in einem aufgehobenen Feld liegen.
     void Function(Canvas c) ruht(void Function(Canvas c) malen) {

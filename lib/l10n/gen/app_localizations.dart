@@ -29422,6 +29422,102 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Rochade: Stehen König und Turm noch am Anfang und ist zwischen ihnen frei, darf der König zwei Felder auf den Turm zu, und der Turm springt über ihn. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen, als wäre er nur eines gegangen.'**
   String get schach_sonderregeln;
+
+  /// Name eines Dings am Kanal: Dort hängt ein Magnet an einer Leine.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Leine am Geländer'**
+  String get kanal_leine;
+
+  /// Aktion am Kanal: mit dem Magneten angeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Angeln'**
+  String get kanal_angeln;
+
+  /// Knopf am Kanal.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Magneten hinunterlassen'**
+  String get kanal_hinunter;
+
+  /// Eine Laterne, die nach und nach aus Schrott gebaut wird.
+  ///
+  /// In de, this message translates to:
+  /// **'Die dreiundzwanzigste Laterne'**
+  String get kanal_laterne;
+
+  /// Name der Aufgabe, bei der man alte Sachen aus dem Kanal zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'Magnetangeln'**
+  String get kanal_titel;
+
+  /// Anleitung beim Magnetangeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Hol heraus, was unten liegt. Je schwerer etwas ist, desto langsamer.'**
+  String get kanal_auftrag;
+
+  /// Überschrift: was man aus dem Kanal gezogen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Fang'**
+  String get kanal_fang;
+
+  /// Hinweis bei einem Fund, der jemandem in der Stadt gehört.
+  ///
+  /// In de, this message translates to:
+  /// **'Das fehlt bestimmt jemandem. Es ist in deiner Tasche.'**
+  String get kanal_fehlt_jemandem;
+
+  /// So viel Schrott ist heute dabei.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stück Schrott} other{{n} Stück Schrott}}'**
+  String kanal_schrott(int n);
+
+  /// Fortschritt: so viel Schrott hat Wanda schon für ihre Laterne.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrott für die Laterne: {n} von {alle}'**
+  String kanal_schrott_laterne(int n, int alle);
+
+  /// Überschrift über einem Brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Post vom Angelverein'**
+  String get kanal_post;
+
+  /// Knopf: eine eiserne Kassette öffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufmachen'**
+  String get kanal_aufmachen;
+
+  /// Überschrift im Notizbuch: die Sammlung der Funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus dem Kanal'**
+  String get kanal_sammlung;
+
+  /// Im Notizbuch bei einem Fund, den man noch nicht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Das liegt noch unten.'**
+  String get kanal_noch_unten;
+
+  /// Im Notizbuch bei einem Fund, den man zurückgebracht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgegeben an {name}.'**
+  String kanal_zurueckgegeben(String name);
+
+  /// Erklärung im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Leinen hängen unten am Kanal am Geländer. Tippe ein Fundstück an, um es dir noch einmal anzusehen.'**
+  String get kanal_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

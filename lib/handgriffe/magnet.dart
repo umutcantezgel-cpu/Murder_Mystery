@@ -12,6 +12,7 @@ import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
 import 'handgriff.dart';
 import 'magnet_spiel.dart';
+import 'magnet_ufer.dart';
 import 'rahmen.dart';
 
 /// Mit einem Magneten im trüben Wasser angeln ([MagnetSpiel]). Der Magnet folgt
@@ -32,6 +33,9 @@ class Magnet extends StatefulWidget {
 
 class _MagnetState extends AufgabeZustand<Magnet> {
   late final MagnetSpiel _spiel = MagnetSpiel(widget.szene)..uebernimm(widget.vorher);
+
+  /// Am Kanal in der Altstadt sieht es anders aus als auf dem See bei Nacht.
+  late final Ufer _ufer = Ufer(widget.szene['kanal'] as Map?);
   ui.Image? _grund;
   Size _grundMass = Size.zero;
   Rect _wasser = Rect.zero;
@@ -251,9 +255,10 @@ class _MagnetState extends AufgabeZustand<Magnet> {
     c.scale(k);
     final w = _wasser, z = math.Random(5);
     c
-      ..drawRect(Rect.fromLTRB(0, 0, g.width, w.top), Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, w.top), const [Color(0xFF070B1E), Color(0xFF1B2850)]))
-      ..drawRect(Rect.fromLTRB(0, w.top, g.width, g.height), Paint()..shader = ui.Gradient.linear(Offset(0, w.top), Offset(0, w.bottom), const [Color(0xFF2E6A78), Color(0xFF17424F), Color(0xFF0B2630), Color(0xFF07171C)], const [0, 0.3, 0.72, 1]));
-    for (var i = 0; i < 60; i++) {
+      ..drawRect(Rect.fromLTRB(0, 0, g.width, w.top), Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, w.top), _ufer.himmel))
+      ..drawRect(Rect.fromLTRB(0, w.top, g.width, g.height), Paint()..shader = ui.Gradient.linear(Offset(0, w.top), Offset(0, w.bottom), _ufer.wasser, const [0, 0.3, 0.72, 1]));
+    if (_ufer.stadt) _ufer.haeuser(c, g, w);
+    for (var i = 0; i < (_ufer.sterne ? 60 : 0); i++) {
       c.drawCircle(Offset(z.nextDouble() * g.width, z.nextDouble() * (w.top - 30)), 0.5 + z.nextDouble(), Paint()..color = Colors.white.withValues(alpha: 0.2 + 0.5 * z.nextDouble()));
     }
     // Licht der Laterne fällt in Streifen ins Wasser.
@@ -263,7 +268,7 @@ class _MagnetState extends AufgabeZustand<Magnet> {
         Path()..addPolygon([Offset(x - b, w.top), Offset(x + b, w.top), Offset(e + b * 3, w.bottom), Offset(e - b * 3, w.bottom)], true),
         Paint()
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9)
-          ..shader = ui.Gradient.linear(Offset(0, w.top), Offset(0, w.top + w.height * 0.75), const [Color(0x33FFE2A0), Color(0x00FFE2A0)]),
+          ..shader = ui.Gradient.linear(Offset(0, w.top), Offset(0, w.top + w.height * 0.75), [_ufer.strahl, _ufer.strahl.withValues(alpha: 0)]),
       );
     }
     // Schlamm und Steine.
@@ -284,6 +289,7 @@ class _MagnetState extends AufgabeZustand<Magnet> {
         ..drawOval(Rect.fromCenter(center: o.translate(0, r * 0.3), width: r * 2.3, height: r * 1.3), Paint()..color = const Color(0x66000000))
         ..drawOval(Rect.fromCenter(center: o, width: r * 2.1, height: r * 1.25), Paint()..shader = ui.Gradient.radial(o.translate(-r * 0.4, -r * 0.4), r * 1.6, [ton(f, 0.2), ton(f, -0.35)]));
     }
+    if (_ufer.stadt) _ufer.wrack(c, w, _bodenBei);
     // Wasserkraut in Büscheln.
     for (var b = 0; b < 9; b++) {
       final x = (b + 0.15 + 0.7 * z.nextDouble()) / 9 * g.width, n = 4 + z.nextInt(5), u = _bodenBei(x - w.left) + 5;
@@ -339,7 +345,7 @@ class _SeeMaler extends CustomPainter {
     final licht = math.max(96.0, w.shortestSide * 0.3);
     c.drawRect(
       Rect.fromLTRB(0, w.top, g.width, g.height),
-      Paint()..shader = ui.Gradient.radial(spitze.translate(0, 8), licht, const [Color(0x00030D12), Color(0x1A030D12), Color(0xB4030D12)], const [0, 0.5, 1]),
+      Paint()..shader = ui.Gradient.radial(spitze.translate(0, 8), licht, [const Color(0x00030D12), Color.fromRGBO(3, 13, 18, 0.1 * z._ufer.truebe), Color.fromRGBO(3, 13, 18, 0.7 * z._ufer.truebe)], const [0, 0.5, 1]),
     );
     c.drawCircle(spitze.translate(0, 8), licht, Paint()
       ..blendMode = BlendMode.plus
@@ -355,7 +361,7 @@ class _SeeMaler extends CustomPainter {
       final m = z._bild(Offset(x, 0)), r = 8 + a * 46;
       c.drawOval(Rect.fromCenter(center: m, width: r * 2, height: r * 0.34), Paint()..style = PaintingStyle.stroke..strokeWidth = 1.8..color = const Color(0xFFDDF2EE).withValues(alpha: (0.8 - a / 2).clamp(0, 1)));
     }
-    _bordwand(c, g, w, t);
+    z._ufer.stadt ? z._ufer.kaimauer(c, g, w, t) : _bordwand(c, g, w, t);
     _leine(c, w, spitze);
     _ablage(c, g, w, k);
   }

@@ -131,7 +131,7 @@ extension _ImBrowser on MordakteGame {
     if (_neuerBogen-- > 0) vorzeichnen(scene.boegen.last);
     gleicheAb();
     vorzeichnen(sb.vorrat);
-    _standfelder.beginne(_anlauf.zeichnet, geht: _moveAmt > 0.3);
+    _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs);
 
     // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
     final rege = sb.felder(), ruhig = [

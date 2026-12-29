@@ -297,7 +297,7 @@ class SchachspielState extends State<Schachspiel> {
           fit: StackFit.expand,
           children: [
             ColoredBox(color: f.grund, child: const Kulissenbild(akte: 'altstadt', bild: 1)),
-            ColoredBox(color: f.grund.withValues(alpha: 0.72)),
+            ColoredBox(color: f.grund.withValues(alpha: 0.8)),
             if (b != null)
               SafeArea(
                 child: LayoutBuilder(
@@ -326,7 +326,7 @@ class SchachspielState extends State<Schachspiel> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _gegenueber(context, bild: platz.maxHeight < 480 ? 72 : 150),
+                      _gegenueber(context, bild: platz.maxHeight < 480 ? 72 : (platz.maxHeight * 0.3).clamp(150, 300)),
                       Padding(padding: const EdgeInsets.symmetric(vertical: MMass.s12), child: _lage(context, b)),
                       _knoepfe(context),
                     ],
@@ -436,7 +436,7 @@ class SchachspielState extends State<Schachspiel> {
               MTipp(
                 onTap: mehr ? _weiter : null,
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: klein ? 50 : 88),
+                  constraints: BoxConstraints(minHeight: klein ? 50 : 96),
                   child: Semantics(
                     liveRegion: true,
                     child: Text(
@@ -444,7 +444,7 @@ class SchachspielState extends State<Schachspiel> {
                       key: const ValueKey('schach-satz'),
                       style: MRohSchrift.erzaehler.copyWith(
                         color: erzaehlt ? f.papierLeise : (ich ? f.akzentHell : f.papier),
-                        fontSize: klein ? 16 : 20,
+                        fontSize: klein ? 16 : 22,
                         height: 1.34,
                         fontStyle: erzaehlt ? MKlareSchrift.kursive : FontStyle.normal,
                       ),

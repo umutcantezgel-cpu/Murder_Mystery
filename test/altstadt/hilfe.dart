@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:mordakte/altstadt/kanal.dart';
 import 'package:mordakte/altstadt/leben.dart';
 import 'package:mordakte/altstadt/stadt.dart';
 import 'package:mordakte/altstadt/stand.dart';
@@ -30,5 +31,6 @@ Stadtleben neuesLeben(Stadt stadt, {Stadtstand? stand, int wahl = 0, bool auftra
   stand ?? Stadtstand(),
   auftragsMerker: {if (auftraege) for (final e in entscheidungen()) e[wahl % e.length]},
   auftraege: {if (auftraege) ...alleAuftraege()},
+  kanal: Kanal(_lies('content/altstadt/kanal.json')),
   sprueche: _sprueche,
 );
