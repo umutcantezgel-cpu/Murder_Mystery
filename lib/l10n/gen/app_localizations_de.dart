@@ -17183,6 +17183,107 @@ class LDe extends L {
       'Das ist die richtige Zeit. Siehst du unter dem Zettel dieselbe Form?';
 
   @override
+  String get handgriff_kantenprobe_auftrag =>
+      'Womit wurde das Papier abgetrennt? Probier es aus.';
+
+  @override
+  String get handgriff_kantenprobe_los => 'Nimm ein Werkzeug aus dem Kasten.';
+
+  @override
+  String get handgriff_kantenprobe_ziehen =>
+      'Zieh es auf dem Papier an der Linie entlang, von links nach rechts.';
+
+  @override
+  String get handgriff_kantenprobe_probe =>
+      'Deine Probe liegt im Fach. Leg sie unter die Lupe.';
+
+  @override
+  String get handgriff_kantenprobe_nochmal => 'Mach es noch einmal genauso.';
+
+  @override
+  String get handgriff_kantenprobe_schere => 'Schere';
+
+  @override
+  String get handgriff_kantenprobe_messer => 'Messer';
+
+  @override
+  String get handgriff_kantenprobe_lineal => 'Lineal';
+
+  @override
+  String get handgriff_kantenprobe_hand => 'Hand';
+
+  @override
+  String get handgriff_kantenprobe_falz => 'Falzbein';
+
+  @override
+  String get handgriff_kantenprobe_wasser => 'Pinsel';
+
+  @override
+  String get handgriff_kantenprobe_zacken => 'Zackenrad';
+
+  @override
+  String get handgriff_kantenprobe_zuglatt =>
+      'Deine Kante ist zu glatt. An der alten stehen Fasern hoch.';
+
+  @override
+  String get handgriff_kantenprobe_zupelzig =>
+      'Deine Kante hat Fasern. Die alte ist glatt.';
+
+  @override
+  String get handgriff_kantenprobe_zukrumm =>
+      'Deine Kante läuft krumm. Die alte ist gerade.';
+
+  @override
+  String get handgriff_kantenprobe_zugerade =>
+      'Deine Kante ist gerade. Die alte läuft krumm.';
+
+  @override
+  String get handgriff_kantenprobe_hatzacken =>
+      'Hübsch, aber die alte Kante hat keine Zacken.';
+
+  @override
+  String get handgriff_kantenprobe_keinezacken =>
+      'Die alte Kante hat Zacken. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatfalte =>
+      'Bei dir glänzt eine Falte. An der alten Kante ist keine.';
+
+  @override
+  String get handgriff_kantenprobe_keinefalte =>
+      'An der alten Kante glänzt eine Falte. Bei dir fehlt sie.';
+
+  @override
+  String get handgriff_kantenprobe_hopser =>
+      'Bei dir hopst die Kante zwischen zwei Schnitten. Die alte läuft durch.';
+
+  @override
+  String get handgriff_kantenprobe_keinhopser =>
+      'Die alte Kante hopst zwischen zwei Schnitten. Deine läuft durch.';
+
+  @override
+  String get handgriff_kantenprobe_faserlang =>
+      'Deine Fasern sind viel länger als die alten.';
+
+  @override
+  String get handgriff_kantenprobe_faserkurz =>
+      'Die alten Fasern sind viel länger als deine.';
+
+  @override
+  String get handgriff_kantenprobe_passt => 'Kante an Kante. Das ist dasselbe.';
+
+  @override
+  String get handgriff_kantenprobe_ganz =>
+      'Jetzt weißt du, womit das Papier abgetrennt wurde.';
+
+  @override
+  String get handgriff_kantenprobe_tippwerkzeug => 'Versuch es damit.';
+
+  @override
+  String get handgriff_kantenprobe_tippkarte =>
+      'Diese Probe solltest du noch einmal unter die Lupe legen.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

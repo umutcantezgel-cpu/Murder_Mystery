@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Papier schneiden, reißen und falten, bis die eigene Kante aussieht wie eine alte (`kantenprobe_spiel.dart`).
+  kantenprobe,
+
   /// Geräusche nachmachen und ihre Zacken auf einem alten Messstreifen suchen (`laermstreifen_spiel.dart`).
   laermstreifen,
 
