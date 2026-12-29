@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `kurbelrechner`: die Rechenmaschine
+
+Eine Maschine ohne Strom. Oben stellt man mit fünf Schiebern eine Zahl ein, jede Umdrehung der Kurbel zählt sie unten dazu, rückwärts zieht sie ab, und
+steht der Schlitten eine Stelle weiter, zählt eine Umdrehung zehn. Davor liegen Rechnungen. Auf genau einer steht weniger als bezahlt, als es kosten müsste:
+Ist die richtige Summe im Fenster, zieht man das Bezahlte ab, und übrig bleibt, was fehlt. Wer gut schätzt, muss nicht jede nachrechnen. Weniger als nichts
+geht nicht, dann sperrt die Kurbel. Mit `voll` statt `bezahlt` steht daneben eine Flasche, die mit jeder Umdrehung leerer wird. Regeln:
+`kurbelrechner_spiel.dart`, Bilder: `bild/kurbelrechner.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zettel` | eins bis sechs: `titel`, `ware` (etwa „Kisten“), `stueck`, `preis`, `bezahlt`. Statt `bezahlt` auch `voll`: So viel war es am Anfang, und `stueck` mal `preis` geht davon weg |
+| `komma`, `geld` | Stellen hinter dem Komma (Preise dann in Cent) und das Zeichen dazu |
+| `heute` | mit `voll`: wo der Kreidestrich auf der Flasche ist |
+| `farbe`, `marke` | Lack und Name der Maschine |
+| `anfang`, `stimmt`, `fehlt`, `ganz` | am Anfang, wenn eine Rechnung aufgeht, wenn sie es nicht tut (oder die Flasche voll ist), und am Schluss |
+
 ## `haelften`: Schnitt an Schnitt
 
 Links liegen halbe Sätze auf einem Leuchttisch, rechts oder darunter lose die anderen Hälften. Man legt jede an eine linke und liest gleich, was jetzt

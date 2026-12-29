@@ -1731,11 +1731,9 @@
   },
   {
    "id": "r_tropfen",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wie voll müsste die Flasche sein?",
-   "text": [
-    "Auf der Flasche steht: sechshundert Tropfen. Lord Edmund bekam jeden Morgen drei. Auf der Liste sind zehn Reihen mit je zehn Strichen, einer für jeden Tag."
-   ],
+   "text": [],
    "hilfen": [
     "Zehn mal zehn sind hundert Tage.",
     "Hundert Tage zu drei Tropfen sind dreihundert Tropfen."
@@ -1743,15 +1741,27 @@
    "geloest": [
     "Dreihundert von sechshundert. Kein Tropfen zu viel, kein Tropfen zu wenig."
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Leer bis auf den letzten Tropfen",
-    "Noch fast ganz voll",
-    "Genau halb voll",
-    "Nur noch ein Viertel voll"
-   ]
+   "szene": {
+    "titel": "Wie voll müsste die Flasche sein?",
+    "auftrag": "Füll sie auf. Dann zieh für jeden Strich drei Tropfen ab.",
+    "handgriff": "kurbelrechner",
+    "heute": 300,
+    "farbe": "2C2C34",
+    "marke": "PENWORTHY",
+    "anfang": "Sechshundert Tropfen, hundert Striche, jeden Morgen drei. Für so etwas hat Pell eine Maschine.",
+    "zettel": [
+     {
+      "titel": "Tropfen Seiner Lordschaft",
+      "ware": "",
+      "stueck": 100,
+      "preis": 3,
+      "voll": 600
+     }
+    ],
+    "fehlt": "So voll war sie am ersten Tag. Der Kreidestrich zeigt, wie voll sie heute ist.",
+    "ganz": "Der letzte Strich leuchtet, und die Flasche steht genau am Kreidestrich."
+   },
+   "funde": {}
   },
   {
    "id": "r_buch",

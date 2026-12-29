@@ -27221,6 +27221,88 @@ abstract class L {
   /// **'Diese beiden gehören zusammen.'**
   String get handgriff_haelften_tipp;
 
+  /// Mit einer alten Rechenmaschine Rechnungen prüfen
+  ///
+  /// In de, this message translates to:
+  /// **'Rechne nach, bis du den Fehler findest.'**
+  String get handgriff_kurbelrechner_auftrag;
+
+  /// Eine Zeile auf einer Rechnung, etwa: 11 Kisten zu je 12,02 €
+  ///
+  /// In de, this message translates to:
+  /// **'{stueck} {ware} zu je {preis}'**
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  );
+
+  /// Was auf einer Rechnung als bezahlt steht
+  ///
+  /// In de, this message translates to:
+  /// **'bezahlt: {summe}'**
+  String handgriff_kurbelrechner_bezahlt(String summe);
+
+  /// Von Hand auf eine Rechnung geschrieben: So viel wurde zu wenig bezahlt
+  ///
+  /// In de, this message translates to:
+  /// **'fehlt: {summe}'**
+  String handgriff_kurbelrechner_fehlt(String summe);
+
+  /// Vier Rechnungen liegen neben einer Rechenmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Leg eine Rechnung vor die Maschine. Antippen genügt.'**
+  String get handgriff_kurbelrechner_los;
+
+  /// Was auf der Rechenmaschine als Nächstes zu tun ist: dazuzählen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}}.'**
+  String handgriff_kurbelrechner_vor(String zahl, int mal);
+
+  /// Was auf der Rechenmaschine als Nächstes zu tun ist: abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}} rückwärts.'**
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal);
+
+  /// Hinweis für alle, die sonst sehr oft kurbeln müssten
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.'**
+  String get handgriff_kurbelrechner_schlitten;
+
+  /// Die Kurbel der Rechenmaschine blockiert
+  ///
+  /// In de, this message translates to:
+  /// **'Da sperrt sie. Weniger als nichts kann sie nicht.'**
+  String get handgriff_kurbelrechner_klemmt;
+
+  /// Eine Rechnung ist geprüft und richtig
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt genau. Die nächste.'**
+  String get handgriff_kurbelrechner_stimmt;
+
+  /// Die Anfangsmenge ist eingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'So voll war es am Anfang. Jetzt wird abgezogen.'**
+  String get handgriff_kurbelrechner_voll;
+
+  /// Die Summe einer Rechnung ist höher als der bezahlte Betrag
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.'**
+  String get handgriff_kurbelrechner_mehr;
+
+  /// Die falsche Rechnung ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist der Fehler.'**
+  String get handgriff_kurbelrechner_ganz;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

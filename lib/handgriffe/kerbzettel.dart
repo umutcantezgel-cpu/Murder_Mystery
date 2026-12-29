@@ -236,7 +236,7 @@ class _KerbzettelState extends HandgriffZustand<Kerbzettel> {
       case Kerbding.beisammen:
         Haptics.medium();
         klinge('hand_blatt', 0.6, 0.9);
-        klinge('klick', 0.35, 1.1);
+        klinge('knopf', 0.35, 1.1);
         _naht[i!] = 1;
         zeigeEffekt(_plan!.zu(s.stuecke[i].platz), funkeln: true);
         final sagt = s.stuecke[i].sagt;
@@ -267,7 +267,7 @@ class _KerbzettelState extends HandgriffZustand<Kerbzettel> {
           ruheTasten();
         }
       case Kerbding.licht:
-        klinge('lampe', 0.5, 0.9 + 0.1 * s.stufe);
+        klinge('lampen_an', 0.5, 0.9 + 0.1 * s.stufe);
         k.taste(60 + const [0, 4, 7, 12, 16][math.min(4, s.stufe)], art: 'klavier', laut: 0.35);
         final letzte = s.stufe == s.stationen.length - 1;
         if (s.stufe == 0 && s.stationen.length > 1) melde(szene.text('zuerst'));

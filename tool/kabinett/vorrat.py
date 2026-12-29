@@ -96,6 +96,7 @@ FAECHER = {
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
+    'kurbelrechner': (['Die Rechenmaschine', 'The adding machine'], ['Einstellen, kurbeln, schieben. Auf einer Rechnung fehlt etwas.', 'Set, crank and shift. One of the bills is short.'], 'quittung', '2F5A54'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
@@ -902,6 +903,44 @@ AUFGABEN['landkarte'] = dict(
         kirche=dict(text=['Turm: Kirche', 'Tower: church'], da=[['Sie schlägt. Auf dieser Karte ist es immer genau jetzt.', 'It strikes. On this map it is always exactly now.'], ['Der Hahn auf dem Turm zeigt nach Norden. Er zeigt immer nach Norden.', 'The weathercock on the tower points north. It always points north.']]),
         hirsch=dict(text=['Geweih: Wildwechsel', 'Antlers: deer crossing'], da=[['Er steht ganz still, damit man ihn gut zeichnen kann.', 'It stands quite still so that it is easy to draw.'], ['Er sieht dich an. Du bist auf seiner Karte nicht eingezeichnet.', 'It looks at you. You are not marked on its map.']]),
     ),
+)
+
+AUFGABEN['kurbelrechner'] = dict(
+    titel=[['Da fehlt doch etwas', 'Something is missing'], ['Kassensturz', 'Doing the accounts'], ['Auf Heller und Pfennig', 'To the last penny']],
+    auftrag=['Kurble nach. Auf einer Rechnung fehlt Geld.', 'Turn the crank. One of the bills is short.'],
+    hilfen=[['Du musst nicht jede nachrechnen. Sieh dir zuerst die letzten Ziffern an.', 'You don’t have to check every one. Look at the last digits first.'], ['Mit dem Schlitten zählt jede Umdrehung zehn. Für zwölf brauchst du dann nur drei.', 'With the carriage, every turn counts as ten. Then you only need three for twelve.'], ['Rückwärts kurbeln zieht ab. So siehst du, wie viel fehlt.', 'Cranking backwards takes away. That shows you how much is missing.']],
+    ende=[['Die Maschine hat nichts gesagt. Das ist das Schöne an ihr.', 'The machine didn’t say a word. That is the nice thing about it.'], ['Niemand wollte betrügen. Jemand hatte nur kalte Finger beim Schreiben.', 'Nobody meant to cheat. Somebody just had cold fingers while writing.'], ['Du kurbelst noch dreimal, einfach weil es so schön klickt.', 'You give the crank three more turns, simply because it clicks so nicely.']],
+    start=[['{A} schiebt dir einen Stapel hin. „Eine davon ist falsch. Ich sage nicht, welche. Ich weiß es nämlich nicht.“', '{A} pushes a pile towards you. “One of them is wrong. I’m not saying which. I don’t know, that’s why.”'], ['Die Kasse stimmt nicht, und {A} schläft schlecht.', 'The till doesn’t add up, and {A} isn’t sleeping well.'], ['{A} hat dreimal im Kopf gerechnet. Es kam dreimal etwas anderes heraus.', '{A} has worked it out three times without writing anything down. The answer was different every time.']],
+    stimmt=[['Auf den Cent.', 'To the cent.'], ['Die ist in Ordnung.', 'That one is fine.'], ['Stimmt. {A} macht einen Haken in die Luft.', 'Correct. {A} draws a tick in the air.']],
+    fehlt=[['Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.', 'That is more than was paid. Take away what was paid.'], ['{A} pfeift leise. Zieh ab, was bezahlt wurde, dann siehst du den Rest.', '{A} gives a low whistle. Take away what was paid, and you will see the rest.']],
+    ganz=[['Da steht es im Fenster. {A} legt es sofort aus der eigenen Tasche dazu.', 'There it is in the window. {A} makes up the difference on the spot.'], ['So wenig, und so viel Ärger. {A} atmet auf.', 'So little money and so much trouble. {A} breathes a sigh of relief.']],
+    # Was auf der Rechnung steht, wie es gezählt wird, und was eins davon kostet, von und bis, in Cent
+    waren=[
+        [['Regenschirme', 'Umbrellas'], ['Stück', 'pieces'], 890, 1990],
+        [['Kerzen fürs Treppenhaus', 'Candles for the stairs'], ['Schachteln', 'boxes'], 145, 680],
+        [['Futter für die Gans', 'Feed for the goose'], ['Säcke', 'sacks'], 620, 1840],
+        [['Lampions', 'Paper lanterns'], ['Stück', 'pieces'], 95, 460],
+        [['Klavier stimmen', 'Piano tuning'], ['Stunden', 'hours'], 2400, 4500],
+        [['Leim und Pinsel', 'Glue and brushes'], ['Dosen', 'tins'], 310, 990],
+        [['Taxi durch den Nebel', 'Taxi through the fog'], ['Fahrten', 'rides'], 740, 2350],
+        [['Pfefferminztee', 'Peppermint tea'], ['Kannen', 'pots'], 260, 540],
+        [['Zwiebelkuchen', 'Onion tart'], ['Stücke', 'slices'], 240, 420],
+        [['Ein Hund wurde gebadet', 'One dog, washed'], ['Handtücher', 'towels'], 330, 870],
+        [['Falsche Bärte', 'False beards'], ['Stück', 'pieces'], 560, 1480],
+        [['Nachschlüssel', 'Spare keys'], ['Stück', 'pieces'], 380, 950],
+        [['Kreide fürs Büro', 'Chalk for the office'], ['Päckchen', 'packets'], 85, 310],
+        [['Notenblätter', 'Sheet music'], ['Bögen', 'sheets'], 45, 210],
+        [['Glühbirnen', 'Light bulbs'], ['Stück', 'pieces'], 120, 590],
+        [['Miete für das Boot', 'Boat hire'], ['Tage', 'days'], 1450, 3900],
+        [['Fernrohr geputzt', 'Telescope cleaned'], ['Linsen', 'lenses'], 410, 1260],
+        [['Briefmarken', 'Stamps'], ['Bögen', 'sheets'], 850, 1950],
+        [['Suppe für alle', 'Soup for everybody'], ['Teller', 'bowls'], 310, 640],
+        [['Zaubertücher', 'Magic scarves'], ['Meter', 'metres'], 270, 1120],
+        [['Eintritt ins Museum', 'Museum tickets'], ['Karten', 'tickets'], 650, 1250],
+        [['Kekse, Vorrat', 'Biscuits, supplies'], ['Dosen', 'tins'], 420, 980],
+        [['Watte für die Ohren', 'Cotton wool for ears'], ['Beutel', 'bags'], 75, 240],
+        [['Zugabe des Orchesters', 'The orchestra’s encore'], ['Minuten', 'minutes'], 330, 1770],
+    ],
 )
 
 AUFGABEN['haelften'] = dict(

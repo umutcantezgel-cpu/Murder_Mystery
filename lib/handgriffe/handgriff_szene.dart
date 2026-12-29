@@ -43,6 +43,7 @@ import 'knoten.dart';
 import 'knuell.dart';
 import 'kochen.dart';
 import 'krapfen.dart';
+import 'kurbelrechner.dart';
 import 'kurve.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
@@ -215,6 +216,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.landkarte => Landkarte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.scherenschnitt => Scherenschnitt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kerbzettel => Kerbzettel(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kurbelrechner => Kurbelrechner(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

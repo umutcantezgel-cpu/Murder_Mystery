@@ -22,6 +22,7 @@ import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
+import 'package:mordakte/handgriffe/kurbelrechner_spiel.dart';
 import 'package:mordakte/handgriffe/scherenmotive.dart';
 import 'package:mordakte/handgriffe/sterne_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
@@ -303,6 +304,15 @@ void main() {
       }
     }
     expect({for (final (_, _, szene) in alle('scherenschnitt')) szene['motiv']}, {...Scherenmotiv.alle.keys}..remove('hedda'));
+    for (final (stufe, _, szene) in alle('kurbelrechner')) {
+      final s = RechenSpiel(szene), f = s.zettel.singleWhere((z) => z.falsch);
+      expect(s.zettel.length, const [3, 4, 4, 5, 6][stufe - 1]);
+      expect(f.bezahlt, inExclusiveRange(0, f.summe));
+      for (final z in s.zettel) {
+        expect(z.summe, lessThanOrEqualTo(99999));
+        expect(z.stueck, inInclusiveRange(2, 125));
+      }
+    }
     for (final (stufe, _, szene) in alle('haelften')) {
       final s = HaelftenSpiel(szene);
       expect(s.paare.length, const [3, 4, 5, 6, 6][stufe - 1]);

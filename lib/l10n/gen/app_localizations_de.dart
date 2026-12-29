@@ -16913,6 +16913,77 @@ class LDe extends L {
   String get handgriff_haelften_tipp => 'Diese beiden gehören zusammen.';
 
   @override
+  String get handgriff_kurbelrechner_auftrag =>
+      'Rechne nach, bis du den Fehler findest.';
+
+  @override
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  ) {
+    return '$stueck $ware zu je $preis';
+  }
+
+  @override
+  String handgriff_kurbelrechner_bezahlt(String summe) {
+    return 'bezahlt: $summe';
+  }
+
+  @override
+  String handgriff_kurbelrechner_fehlt(String summe) {
+    return 'fehlt: $summe';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_los =>
+      'Leg eine Rechnung vor die Maschine. Antippen genügt.';
+
+  @override
+  String handgriff_kurbelrechner_vor(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal Mal',
+      one: 'einmal',
+    );
+    return 'Stell oben $zahl ein und kurble $_temp0.';
+  }
+
+  @override
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal Mal',
+      one: 'einmal',
+    );
+    return 'Stell oben $zahl ein und kurble $_temp0 rückwärts.';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_schlitten =>
+      'Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.';
+
+  @override
+  String get handgriff_kurbelrechner_klemmt =>
+      'Da sperrt sie. Weniger als nichts kann sie nicht.';
+
+  @override
+  String get handgriff_kurbelrechner_stimmt => 'Stimmt genau. Die nächste.';
+
+  @override
+  String get handgriff_kurbelrechner_voll =>
+      'So voll war es am Anfang. Jetzt wird abgezogen.';
+
+  @override
+  String get handgriff_kurbelrechner_mehr =>
+      'Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.';
+
+  @override
+  String get handgriff_kurbelrechner_ganz => 'Da ist der Fehler.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

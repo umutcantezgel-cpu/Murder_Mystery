@@ -635,6 +635,13 @@ def handgriff(d, b, felder, kapitel):
                     stueck[feld] = zusammen(d, z)
             szene.setdefault('stuecke', []).append(stueck)
             continue
+        if t.typ in ('anfang', 'stimmt', 'fehlt', 'ganz', 'zettel') and szene['handgriff'] == 'kurbelrechner':
+            # `+zettel stueck=11 preis=1202 bezahlt=13220` mit `# Fracht` und darunter `Kisten`. Statt `bezahlt=` auch `voll=600`: So viel war es einmal
+            if t.typ == 'zettel':
+                szene.setdefault('zettel', []).append({'titel': titel(t), 'ware': zusammen(d, zeilen)} | {k: int(v) for k, v in t.werte.items()})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1183,6 +1190,12 @@ def handgriff(d, b, felder, kapitel):
         jahre = [int(j) for j in szene.get('jahre', '').split(',') if j]
         if not 2 <= len(szene.get('stuecke', ())) <= 9 or any('jahr' in s and s['jahr'] not in jahre for s in szene['stuecke']):
             raise Fehler(f'Zeile {b.nr}: zwei bis neun `+stueck`, und jedes `jahr=` steht auch in `$ jahre`')
+    if szene['handgriff'] == 'kurbelrechner':
+        w = szene.get('zettel', [])
+        if not 1 <= len(w) <= 6 or sum('voll' in z or z.get('bezahlt', z['stueck'] * z['preis']) != z['stueck'] * z['preis'] for z in w) != 1:
+            raise Fehler(f'Zeile {b.nr}: ein bis sechs `+zettel`, und auf genau einem fehlt etwas (`bezahlt=` weniger als `stueck` mal `preis`, oder `voll=`)')
+        if any(z['preis'] > 99999 or z.get('bezahlt', 0) > min(99999, z['stueck'] * z['preis']) or z['stueck'] > 999 or z['stueck'] * z['preis'] > z.get('voll', 9999999) for z in w):
+            raise Fehler(f'Zeile {b.nr}: Die Maschine hat oben fünf Stellen und unten sieben, und niemand hat zu viel bezahlt')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

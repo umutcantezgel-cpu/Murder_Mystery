@@ -214,7 +214,7 @@ class _HaelftenState extends HandgriffZustand<Haelften> {
       case Haelftending.vollstaendig:
         Haptics.selection();
         klinge('hand_blatt', 0.5, 0.9);
-        klinge('klick', 0.25, 1.2);
+        klinge('knopf', 0.3, 1.2);
         // Man liest laut, was jetzt dasteht. Auch wenn es Unsinn ist.
         melde(l.handgriff_haelften_satz(s.satz(z!)));
       case Haelftending.abgelegt:
@@ -222,8 +222,8 @@ class _HaelftenState extends HandgriffZustand<Haelften> {
         melde(null);
       case Haelftending.licht:
         Haptics.medium();
-        klinge('klick', 0.6, 0.8);
-        k.spiele('lampe', laut: 0.5, nach: const Duration(milliseconds: 160), spuerbar: false);
+        klinge('schalter', 0.6, 0.9);
+        k.spiele('lampen_an', laut: 0.5, nach: const Duration(milliseconds: 160), spuerbar: false);
         melde(null);
       case Haelftending.naht:
         Haptics.selection();

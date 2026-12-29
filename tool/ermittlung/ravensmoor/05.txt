@@ -341,27 +341,33 @@ Innen an der Tür hängt ein Blatt, mit dem Lineal gezogen. Überschrift: „Tro
 = Count the strokes and do the sum
 Neben dem letzten Strich steht in Pells kleiner Schrift: „Heute ohne Widerrede.“
 = Beside the last stroke, in Pell's small handwriting, it says: “Today without protest.”
-@raetsel r_tropfen art=auswahl
+@raetsel r_tropfen art=handgriff
 # Wie voll müsste die Flasche sein?
 = How full should the bottle be?
-Auf der Flasche steht: sechshundert Tropfen. Lord Edmund bekam jeden Morgen drei. Auf der Liste sind zehn Reihen mit je zehn Strichen, einer für jeden Tag.
-= The bottle says: six hundred drops. Lord Edmund was given three every morning. On the list there are ten rows of ten strokes, one for each day.
-$ loesung: [3]
-+optionen
-Leer bis auf den letzten Tropfen
-= Empty to the last drop
-Noch fast ganz voll
-= Still almost completely full
-Genau halb voll
-= Exactly half full
-Nur noch ein Viertel voll
-= Only a quarter full
+Füll sie auf. Dann zieh für jeden Strich drei Tropfen ab.
+= Fill it up. Then take away three drops for every stroke.
 ? Zehn mal zehn sind hundert Tage.
 = Ten times ten is a hundred days.
 ? Hundert Tage zu drei Tropfen sind dreihundert Tropfen.
 = A hundred days at three drops a day makes three hundred drops.
 ! Dreihundert von sechshundert. Kein Tropfen zu viel, kein Tropfen zu wenig.
 = Three hundred out of six hundred. Not a drop too many, not a drop too few.
+$ handgriff: "kurbelrechner"
+$ heute: 300
+$ farbe: "2C2C34"
+$ marke: "PENWORTHY"
++anfang
+Sechshundert Tropfen, hundert Striche, jeden Morgen drei. Für so etwas hat Pell eine Maschine.
+= Six hundred drops, a hundred strokes, three every morning. Pell has a machine for that sort of thing.
++zettel stueck=100 preis=3 voll=600
+# Tropfen Seiner Lordschaft
+= His Lordship's drops
++fehlt
+So voll war sie am ersten Tag. Der Kreidestrich zeigt, wie voll sie heute ist.
+= That is how full it was on the first day. The chalk line shows how full it is today.
++ganz
+Der letzte Strich leuchtet, und die Flasche steht genau am Kreidestrich.
+= The last stroke lights up, and the bottle is exactly at the chalk line.
 @fakt f_rechnung gedanke
 # Halb voll
 = Half full
