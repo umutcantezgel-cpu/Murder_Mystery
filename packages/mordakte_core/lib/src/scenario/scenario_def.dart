@@ -58,6 +58,7 @@ class ScenarioDef {
           weather: 'none',
           lightning: false,
           backdrop: theme.backdrop,
+          kutschen: theme.kutschen,
           dayAmbient: theme.dayAmbient,
           nightAmbient: theme.nightAmbient,
         ),
@@ -76,6 +77,7 @@ class ScenarioDef {
           weather: weather ?? theme.weather,
           lightning: weather == null && theme.lightning,
           backdrop: theme.backdrop,
+          kutschen: theme.kutschen,
           dayAmbient: theme.dayAmbient,
           nightAmbient: theme.nightAmbient,
         ),
@@ -172,6 +174,9 @@ class ThemeDef {
   /// (Kaimauer, Hafenbecken, Speicher, Kräne und ein Frachter).
   final String backdrop;
 
+  /// Vor der Zeit der Autos: Auf der Straße stehen Kutschen, und eine Telefonzelle gibt es noch nicht.
+  final bool kutschen;
+
   /// Helligkeit bei Tag (0..1) und Restlicht in der Nacht (0..1).
   final double dayAmbient;
   final double nightAmbient;
@@ -198,6 +203,7 @@ class ThemeDef {
     required this.weather,
     required this.lightning,
     this.backdrop = 'none',
+    this.kutschen = false,
     required this.dayAmbient,
     required this.nightAmbient,
   });
@@ -209,6 +215,7 @@ class ThemeDef {
         weather: j['weather'] as String? ?? 'none',
         lightning: j['lightning'] as bool? ?? false,
         backdrop: j['backdrop'] as String? ?? 'none',
+        kutschen: j['kutschen'] as bool? ?? false,
         dayAmbient: (j['dayAmbient'] as num? ?? 0.85).toDouble(),
         nightAmbient: (j['nightAmbient'] as num? ?? 0.1).toDouble(),
       );

@@ -36,7 +36,7 @@
         "b": 9,
         "l": 6
       },
-      "boden": "tiles",
+      "boden": "schokolade",
       "features": [
         "Zwei Kupferkessel",
         "Der Probierstuhl des Fabrikanten",
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "tafel_1",
-      "name": "Lange Tafel",
+      "name": "Lange Tafel mit Etageren",
       "typ": "table",
       "x": 24,
       "y": 14,
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "tafel_2",
-      "name": "Lange Tafel",
+      "name": "Lange Tafel mit Etageren",
       "typ": "table",
       "x": 25,
       "y": 14,
@@ -1151,7 +1151,7 @@
     },
     {
       "id": "tafel_3",
-      "name": "Lange Tafel",
+      "name": "Lange Tafel mit Etageren",
       "typ": "table",
       "x": 26,
       "y": 14,

@@ -65,6 +65,8 @@ class FloorPainter {
         return (mix(const Color(0xFF515962), p.floor, 0.1), mix(const Color(0xFF353B42), p.floorAlt, 0.1));
       case 'linoleum':
         return (mix(const Color(0xFF6E7A66), p.floor, 0.3), mix(const Color(0xFF545D4D), p.floorAlt, 0.3));
+      case 'schokolade':
+        return (const Color(0xFF4A2616), const Color(0xFF2C140A));
       case 'grass':
         return (mix(const Color(0xFF34502A), p.floor, 0.12), mix(const Color(0xFF233A1C), p.floorAlt, 0.12));
       case 'gravel' when kulisse == 'wueste':
@@ -116,6 +118,8 @@ class FloorPainter {
         _stone(c, g, base, alt, rng);
       case 'metal':
         _metal(c, g, base, alt, rng);
+      case 'schokolade':
+        _schokolade(c, g, base, alt, rng);
       case 'linoleum':
         _linoleum(c, g, base, alt, rng);
       case 'grass':
@@ -451,6 +455,52 @@ class FloorPainter {
         flor.color = withAlpha(rng.chance(0.5) ? _white : _black, 0.045);
         c.drawLine(Offset(x, y), Offset(x + 0.06, y + 0.02), flor);
       }
+    }
+  }
+
+  /// Ein Boden aus fest gewordener Schokolade: glatt, dunkel und an einigen Stellen noch in Wellen gelaufen.
+  void _schokolade(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
+    var feld = Rect.fromLTWH(g.tiles.first.x.toDouble(), g.tiles.first.y.toDouble(), 1, 1);
+    for (final t in g.tiles) {
+      feld = feld.expandToInclude(Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1));
+    }
+    c.drawRect(feld, Paint()..shader = Gradient.linear(feld.topLeft, feld.bottomRight, [shade(base, 0.16), base, alt], const [0, 0.5, 1]));
+    // Wellen, die beim Laufen stehen geblieben sind: Ringe um den Hahn hinten rechts, je ferner, desto flacher.
+    final quelle = feld.topRight + const Offset(-1.2, 0.4);
+    final weit = feld.longestSide;
+    for (var r = 0.7; r < weit; r += 0.42 + r * 0.05) {
+      final o = Rect.fromCenter(center: quelle, width: r * 2.2, height: r * 1.9);
+      final kraft = 0.2 * (1 - r / weit) + 0.03;
+      c.drawArc(
+        o,
+        rng.nextDouble() * 0.6 + 1.2,
+        1.4 + rng.nextDouble() * 0.9,
+        false,
+        Paint()
+          ..color = withAlpha(shade(base, 0.5), kraft)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 0.05,
+      );
+      c.drawArc(
+        o.inflate(0.05),
+        rng.nextDouble() * 0.6 + 1.2,
+        1.2 + rng.nextDouble() * 0.8,
+        false,
+        Paint()
+          ..color = withAlpha(_black, kraft * 0.9)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 0.05,
+      );
+    }
+    // Zwei breite Glanzstreifen wie auf einer Tafel.
+    for (final (d, b, k) in const [(0.34, 0.5, 0.13), (0.62, 0.22, 0.1)]) {
+      final x = feld.left + feld.width * d;
+      c.drawPath(
+        Path()..addPolygon([Offset(x, feld.top), Offset(x + b, feld.top), Offset(x + b - feld.height * 0.7, feld.bottom), Offset(x - feld.height * 0.7, feld.bottom)], true),
+        Paint()..color = withAlpha(const Color(0xFFFFE3C4), k),
+      );
     }
   }
 

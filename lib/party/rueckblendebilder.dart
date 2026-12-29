@@ -244,6 +244,7 @@ final Map<String, Map<String, List<Dia>>> _akten = {
       _dunkel('an_der_rechenmaschine', ['eugenie'], spiel: {'eugenie': DiaRolle.steht(['uhr'], geht: 5, tempo: 1.2)}),
       _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
       _nacht('am_grossen_kessel', ['eugenie'], spiel: {'eugenie': DiaRolle.steht(['geben', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'eugenie'),
       _hell('an_der_rechenmaschine', ['eugenie'], spiel: {'eugenie': DiaRolle.kommt(['notiz', ''])}),
     ],
     'kaspar': [
@@ -251,6 +252,7 @@ final Map<String, Map<String, List<Dia>>> _akten = {
       _dunkel('am_grossen_rad', ['kaspar'], spiel: {'kaspar': DiaRolle.steht(['geben'], geht: 5, tempo: 1.2)}),
       _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
       _nacht('am_grossen_kessel', ['kaspar'], spiel: {'kaspar': DiaRolle.steht(['bueckt', 'geben', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'kaspar'),
       _hell('am_grossen_rad', ['kaspar'], spiel: {'kaspar': DiaRolle.kommt(['geben', ''])}),
     ],
     'rosalie': [
@@ -258,6 +260,7 @@ final Map<String, Map<String, List<Dia>>> _akten = {
       _dunkel('am_sprachrohr', ['rosalie'], spiel: {'rosalie': DiaRolle.steht(['geben'], geht: 5, tempo: 1.2)}),
       _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
       _nacht('am_grossen_kessel', ['rosalie'], spiel: {'rosalie': DiaRolle.steht(['geben', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'rosalie'),
       _hell('am_sprachrohr', ['rosalie'], spiel: {'rosalie': DiaRolle.kommt(['geben', 'zuhoeren'])}),
     ],
     'valentin': [
@@ -265,6 +268,7 @@ final Map<String, Map<String, List<Dia>>> _akten = {
       _dunkel('am_marmortisch', ['valentin'], spiel: {'valentin': DiaRolle.steht(['geben'], geht: 5, tempo: 1.2)}),
       _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
       _nacht('am_grossen_kessel', ['valentin'], spiel: {'valentin': DiaRolle.steht(['geben', 'bueckt', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'valentin'),
       _hell('am_marmortisch', ['valentin'], spiel: {'valentin': DiaRolle.kommt(['geben', 'umsehen'])}),
     ],
   },
@@ -313,10 +317,10 @@ const Map<String, Map<String, List<int>>> _saetze = {
     'konrad': [0, 4, 6, 9, 10, 12],
   },
   'zartbitter': {
-    'eugenie': [0, 3, 6, 9, 12],
-    'kaspar': [0, 4, 7, 10, 13],
-    'rosalie': [0, 4, 6, 9, 13],
-    'valentin': [0, 4, 7, 10, 14],
+    'eugenie': [0, 3, 6, 9, 11, 12],
+    'kaspar': [0, 4, 7, 10, 11, 13],
+    'rosalie': [0, 4, 6, 9, 11, 13],
+    'valentin': [0, 4, 7, 10, 13, 14],
   },
 };
 

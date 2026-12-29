@@ -7,6 +7,7 @@
   ],
   "wetter": "snow",
   "kulisse": "altstadt",
+  "kutschen": true,
   "opfer": {
     "lage": "sitzt",
     "x": 13.5,
