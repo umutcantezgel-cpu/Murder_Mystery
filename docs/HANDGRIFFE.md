@@ -1014,6 +1014,36 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `haelften`: Schnitt an Schnitt
+
+Links liegen halbe Sätze auf einem Leuchttisch, rechts oder darunter lose die anderen Hälften. Man legt jede an eine linke und liest gleich, was jetzt
+dasteht, auch wenn es Unsinn ist. Jeder Schnitt ist ein wenig anders schräg: Passen zwei nicht, bleibt ein Keil offen. Liegt alles beieinander, zieht
+man an der Kette, und unter dem Glas geht das Licht an. Wo es durch den Schnitt fällt, muss die Hälfte zurück, wo nicht, wächst er golden zu, und im
+Papier schließt sich ein Wasserzeichen. Regeln: `haelften_spiel.dart`, Bilder: `bild/haelften.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `paare` | drei bis sechs, je `links` und `rechts`; Anführungszeichen und Pünktchen am Rand stehen nicht auf dem Papier |
+| `schrift` | `hand` (sonst), `maschine` oder `druck` |
+| `saat` | in welcher Reihenfolge die losen Hälften daliegen |
+| `anfang`, `falsch`, `ganz` | am Anfang, wenn nach dem Licht etwas zurückmuss, und wenn alles stimmt |
+
+## `kerbzettel`: in Wellen zerschnitten
+
+Ein alter Bogen, in Wellen zerschnitten, liegt auf einem weißen Tuch. Jeder Schnitt hat an einer Stelle einen Zacken, den es nur dort gibt. Man zieht
+die losen Stücke an ihren Platz und dreht sie durch Antippen. Mit `jahre` kommt danach ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch: Papier
+wird gelb, sobald Licht daran kommt, und über Papier von genau derselben Farbe sieht man das Loch nicht mehr. So bekommt jedes Stück sein Jahr. Am
+Ende geht das Licht aus, die Jahre laufen, und jedes Stück leuchtet auf, wenn es gefunden wird. Regeln: `kerbzettel_spiel.dart`, Bilder:
+`bild/kerbzettel.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stuecke` | zwei bis neun, von links oben: `text` steht darauf, `sagt` denkt man beim Anlegen, `jahr`: seit wann es am Licht ist (`0`: erst jetzt), `dazu` denkt man, wenn man das Jahr kennt |
+| `spalten`, `lose` | wie viele Stücke nebeneinander gehören, und wie viele (die letzten) noch lose sind, sonst alle |
+| `rest`, `wappen`, `gerade` | rechts und unten geht der Bogen noch weiter; auf dem ersten Stück ein Wappen; nichts ist verdreht |
+| `jahre` | freiwillig, die Blätter des Fächers vom ältesten zum neuesten, mit Kommas: `1891,1909,1927,0` |
+| `anfang`, `faecher`, `ganz`, `zuerst`, `zuletzt` | am Anfang, wenn der Fächer kommt, ohne Fächer am Ende, und wenn das erste und das letzte Jahr erreicht ist |
+
 ## `scherenschnitt`: in einem Zug
 
 Ein Bogen schwarzes Papier, darauf mit weißem Stift ein Umriss, und eine Schere. Man fasst sie an und fährt einmal herum. Die Klingen folgen dem

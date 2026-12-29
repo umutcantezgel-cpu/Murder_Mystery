@@ -2121,11 +2121,9 @@
   },
   {
    "id": "r_haelften11",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Sechs halbe Sätze",
-   "text": [
-    "Links steht, was die Leute mitgebracht haben. Rechts liegt, was hier oben im Regal stand."
-   ],
+   "text": [],
    "hilfen": [
     "Lies laut. Der Satz muss über den Schnitt laufen, ohne zu stolpern.",
     "Zu einer Einladung bringt man etwas mit. Und mancher liegt gern zu warm."
@@ -2133,22 +2131,42 @@
    "geloest": [
     "Fatma hält zwei Hälften gegen die Lampe. Der Schnitt ist so gerade, dass man ihn nicht mehr sieht. „Sie hat die richtig gut geschnitten“, sagt sie. „Das ist ja das Gemeine. Sie passen auch richtig gut wieder zusammen.“"
    ],
-   "links": [
-    "Ich kann nicht mehr mit dir",
-    "Bitte komm nicht zu meinem Geburtstag",
-    "Ihr Sohn ist mir leider heute wieder",
-    "So wie dich habe ich noch keine Schwester",
-    "Der Hund muss weg",
-    "Wir werden Sie nicht vermissen"
-   ],
-   "rechts": [
-    "Karten spielen. Du mogelst, und ich merke es immer erst im Bett.",
-    "mit leeren Händen. Bring deine Gitarre mit!",
-    "aufgefallen, weil er drei Kindern die Schuhe zugebunden hat.",
-    "so laut lachen gehört. Mach das bitte bei meiner Hochzeit auch.",
-    "von der Heizung. Er schwitzt so, und er traut sich nicht, es zu sagen.",
-    "müssen, denn wir kommen Sie jeden Sonntag besuchen."
-   ]
+   "szene": {
+    "titel": "Sechs halbe Sätze",
+    "auftrag": "Leg die Hälften zusammen. Dann mach das Licht an.",
+    "handgriff": "haelften",
+    "saat": 11,
+    "anfang": "Links steht, was die Leute mitgebracht haben. Rechts liegt, was hier oben im Regal stand.",
+    "falsch": "„Der stolpert noch“, sagt Fatma. „Wo es hell wird, gehört etwas anderes hin.“",
+    "ganz": "Sechs Blätter, sechs ganze Sätze. Von keinem Schnitt ist noch etwas zu sehen.",
+    "paare": [
+     {
+      "links": "Ich kann nicht mehr mit dir",
+      "rechts": "Karten spielen. Du mogelst, und ich merke es immer erst im Bett."
+     },
+     {
+      "links": "Bitte komm nicht zu meinem Geburtstag",
+      "rechts": "mit leeren Händen. Bring deine Gitarre mit!"
+     },
+     {
+      "links": "Ihr Sohn ist mir leider heute wieder",
+      "rechts": "aufgefallen, weil er drei Kindern die Schuhe zugebunden hat."
+     },
+     {
+      "links": "So wie dich habe ich noch keine Schwester",
+      "rechts": "so laut lachen gehört. Mach das bitte bei meiner Hochzeit auch."
+     },
+     {
+      "links": "Der Hund muss weg",
+      "rechts": "von der Heizung. Er schwitzt so, und er traut sich nicht, es zu sagen."
+     },
+     {
+      "links": "Wir werden Sie nicht vermissen",
+      "rechts": "müssen, denn wir kommen Sie jeden Sonntag besuchen."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schnipsel11",

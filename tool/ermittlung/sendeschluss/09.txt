@@ -450,35 +450,49 @@ Und unter jedem Streifen steht der letzte Satz aus einem Dienstbuch. Vale. Brand
 = And below each strip is the last sentence from a notebook. Vale. Brandt. Brandt again. It is the same three times over. “The case is solved. Something is missing.”
 Du hast gedacht, er wäre von dir.
 = You thought it was yours.
-@raetsel r_raender art=zuordnen
+@raetsel r_raender art=handgriff
 # Was fehlte?
 = What was missing?
-In der Vitrine liegen die Hälften, die jemand gelesen hat. In den Dienstbüchern daneben stehen die anderen. Leg sie zusammen.
-= In the display case are the halves that somebody read. The others are in the notebooks next to it. Put them together.
-+links
-„Pell ist nicht mein Sohn.“
-= “Pell is not my son.”
-„Titelblatt: Name streichen.“
-= “Title page: strike out the name.”
-„Ruth Kowalski gefunden, reist nach Paris.“
-= “Ruth Kowalski found, travelling to Paris.”
-„Evelyn schreit nicht.“
-= “Evelyn doesn't scream.”
-+rechts
-„Das habe ich dreißig Jahre lang gesagt. Es war gelogen.“
-= “That is what I said for thirty years. It was a lie.”
-„Und zwar meinen.“
-= “Mine, that is.”
-„Sie ist frei.“
-= “She is free.”
-„Sie schweigt, und das ist lauter.“
-= “She is silent, and that is louder.”
+Leg zu jedem Streifen seine andere Hälfte. Dann mach Licht.
+= Give every strip its other half. Then turn on the light.
 ? Der erste Satz stammt von einem Vater, der sich schämte.
 = The first sentence was written by a father who was ashamed.
 ? Auf dem Titelblatt sollte ein Name weg. Es fragt sich nur, welcher.
 = A name was to come off the title page. The only question is whose.
 ! Du legst Veras Streifen als vierten daneben. Vier Kanten, siebzig Jahre. An jeder derselbe winzige Zacken.
 = You put Vera's strip next to them as the fourth. Four edges, seventy years. Every one of them has the same tiny nick.
+$ handgriff: "haelften"
+$ saat: 2
++anfang
+In der Vitrine liegen die Hälften, die jemand gelesen hat. In den Dienstbüchern daneben stehen die anderen. Leg sie zusammen.
+= In the display case are the halves that somebody read. The others are in the notebooks next to it. Put them together.
++falsch
+Zwischen den beiden wird es hell. Da hat jemand anders weitergeschrieben.
+= It gets bright between those two. Somebody else wrote the rest of that one.
++ganz
+Jetzt ist kein Licht mehr dazwischen. Nur an jedem Rand derselbe Zacken.
+= No more light between them now. Only the same nick at every edge.
++paar
+# „Pell ist nicht mein Sohn.“
+= “Pell is not my son.”
+„Das habe ich dreißig Jahre lang gesagt. Es war gelogen.“
+= “That is what I said for thirty years. It was a lie.”
++paar
+# „Titelblatt: Name streichen.“
+= “Title page: strike out the name.”
+„Und zwar meinen.“
+= “Mine, that is.”
++paar
+# „Ruth Kowalski gefunden, reist nach Paris.“
+= “Ruth Kowalski found, travelling to Paris.”
+„Sie ist frei.“
+= “She is free.”
++paar
+# „Evelyn schreit nicht.“
+= “Evelyn doesn't scream.”
+„Sie schweigt, und das ist lauter.“
+= “She is silent, and that is louder.”
+
 @fakt sd_raender gedanke bleibt
 # Vier Ränder, siebzig Jahre
 = Four edges, seventy years

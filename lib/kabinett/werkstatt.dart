@@ -124,6 +124,8 @@ class Werkstatt {
         'stoppuhr' => _stoppuhr(r, s, v),
         'landkarte' => _landkarte(r, s, v),
         'scherenschnitt' => _scherenschnitt(r, s, v),
+        'kerbzettel' => _kerbzettel(r, s, v),
+        'haelften' => _haelften(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -607,6 +609,45 @@ class Werkstatt {
       'frage': _satz(v['frage'], a),
       'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
       'nein': _t(v['nein']),
+    };
+  }
+
+  /// Drei bis sechs halbe Sätze aus einer Runde.
+  Json _haelften(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, runde = [...r.pick(v['saetze']! as List) as List]..shuffleMit(r);
+    return {
+      'saat': r.nextInt(1000),
+      'schrift': r.pick(const ['hand', 'hand', 'maschine']),
+      'paare': [
+        for (final satz in runde.take(const [3, 4, 5, 6, 6][s]))
+          if ((satz as List)[sprache == 'de' ? 0 : 1] case [final String links, final String rechts]) {'links': links, 'rechts': rechts},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'falsch': _satz(r.pick(v['falsch']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Ein Satz in drei, vier oder sechs Stücken. Ab der dritten Stufe kommt der Fächer dazu, und zuletzt sind seine Farben fast gleich.
+  Json _kerbzettel(Rng r, int s, Json v) {
+    final satz = r.pick(v[const ['drei', 'vier', 'vier', 'sechs', 'sechs'][s]]! as List) as List, worte = (satz[sprache == 'de' ? 0 : 1] as List).cast<String>(), a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final alle = [for (var j = 1881 + r.nextInt(12); j < 1990; j += 9 + r.nextInt(12)) j]..shuffleMit(r), jahre = [...(alle.take(const [0, 0, 3, 4, 6][s]).toList()..sort()), 0], ganz = sprache == 'de' ? '„${worte.join(' ')}“' : '“${worte.join(' ')}”';
+    // Höchstens drei Funde, und der letzte ist von heute.
+    final funde = [...([...jahre]..removeLast()..shuffleMit(r)).take(2), 0];
+    final wann = [...funde, for (var i = funde.length; i < worte.length; i++) r.pick(funde)]..shuffleMit(r);
+    return {
+      if (s > 1) 'auftrag': _t(v['jahr']! as List),
+      'spalten': worte.length == 6 ? 3 : worte.length,
+      if (s == 0) 'gerade': true,
+      'saat': r.nextInt(1000),
+      if (s > 1) 'jahre': jahre.join(','),
+      'stuecke': [
+        for (final (i, w) in worte.indexed) {'text': w, if (s > 1) 'jahr': wann[i]},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ganz': ganz,
+      if (s > 1) 'zuerst': _satz(r.pick(v['zuerst']! as List), a),
+      if (s > 1) 'zuletzt': ganz,
     };
   }
 

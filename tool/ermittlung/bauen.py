@@ -622,6 +622,26 @@ def handgriff(d, b, felder, kapitel):
             # `+reihe` mit den Namen auf dem Foto von links, mit Kommas, und einem `?` dort, wo jemand fehlt
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'faecher', 'ganz', 'zuerst', 'zuletzt', 'stueck') and szene['handgriff'] == 'kerbzettel':
+            if t.typ != 'stueck':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            # `+stueck jahr=1891` (0: erst jetzt), `# Was darauf steht`, was man beim Anlegen denkt, `! ` was man denkt, wenn man das Jahr kennt
+            stueck = {'text': titel(t)}
+            if 'jahr' in t.werte:
+                stueck['jahr'] = int(t.werte['jahr'])
+            for feld, zeichen in (('sagt', ''), ('dazu', '!')):
+                if z := t.worte_text(zeichen):
+                    stueck[feld] = zusammen(d, z)
+            szene.setdefault('stuecke', []).append(stueck)
+            continue
+        if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
+            # `+paar` mit `# linke Hälfte` und darunter der rechten
+            if t.typ == 'paar':
+                szene.setdefault('paare', []).append({'links': titel(t), 'rechts': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1159,6 +1179,12 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'scherenschnitt':
         if szene.get('motiv') not in ('hedda', 'katze', 'ente', 'teekanne', 'glocke', 'fisch', 'tanne', 'schluessel') or 'reihe' in szene and szene['reihe'].count('?') != 1:
             raise Fehler(f'Zeile {b.nr}: `$ motiv` aus scherenmotive.dart, und in `+reihe` genau ein `?`')
+    if szene['handgriff'] == 'kerbzettel':
+        jahre = [int(j) for j in szene.get('jahre', '').split(',') if j]
+        if not 2 <= len(szene.get('stuecke', ())) <= 9 or any('jahr' in s and s['jahr'] not in jahre for s in szene['stuecke']):
+            raise Fehler(f'Zeile {b.nr}: zwei bis neun `+stueck`, und jedes `jahr=` steht auch in `$ jahre`')
+    if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
+        raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

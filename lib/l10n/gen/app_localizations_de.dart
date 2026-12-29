@@ -16846,6 +16846,76 @@ class LDe extends L {
       'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.';
 
   @override
+  String get handgriff_kerbzettel_auftrag =>
+      'Leg den zerschnittenen Bogen wieder zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_los =>
+      'Zieh ein Stück an seinen Platz. Antippen dreht es.';
+
+  @override
+  String get handgriff_kerbzettel_passtnicht =>
+      'Hier greifen die Wellen nicht ineinander.';
+
+  @override
+  String get handgriff_kerbzettel_verdreht =>
+      'Dreh es erst richtig herum. Antippen genügt.';
+
+  @override
+  String get handgriff_kerbzettel_faecher =>
+      'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.';
+
+  @override
+  String get handgriff_kerbzettel_hell =>
+      'Das Blatt ist zu hell. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_dunkel =>
+      'Das Blatt ist zu dunkel. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_jetzt => 'jetzt';
+
+  @override
+  String get handgriff_kerbzettel_ganz => 'So gehört es zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_tipp =>
+      'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.';
+
+  @override
+  String get handgriff_kerbzettel_tippfarbe =>
+      'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.';
+
+  @override
+  String get handgriff_haelften_auftrag =>
+      'Leg zu jeder linken Hälfte die rechte.';
+
+  @override
+  String get handgriff_haelften_los =>
+      'Zieh eine lose Hälfte neben eine linke. Dann lies laut.';
+
+  @override
+  String handgriff_haelften_satz(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get handgriff_haelften_kette =>
+      'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.';
+
+  @override
+  String get handgriff_haelften_spalt =>
+      'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.';
+
+  @override
+  String get handgriff_haelften_ganz =>
+      'Kein Spalt mehr. Jeder Satz ist wieder ganz.';
+
+  @override
+  String get handgriff_haelften_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

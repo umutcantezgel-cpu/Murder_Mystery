@@ -853,6 +853,44 @@ const faehrteSzene = <String, Object?>{
   ],
 };
 
+const haelftenSzene = <String, Object?>{
+  'handgriff': 'haelften',
+  'id': 'haelften',
+  'titel': 'Halbe Sätze',
+  'auftrag': 'Leg sie zusammen.',
+  'paare': [
+    {'links': '„Ich komme nicht …“', 'rechts': '„… ohne Kuchen.“'},
+    {'links': '„Der Hund muss weg …“', 'rechts': '„… von der Heizung.“'},
+    {'links': '„Lass mich nie wieder …“', 'rechts': '„… so lange auf dich warten.“'},
+    {'links': '„Du bist mir zu …“', 'rechts': '„… wenig hier.“'},
+  ],
+  'anfang': 'Vier Blätter liegen da.',
+  'falsch': 'Da stolpert etwas.',
+  'ganz': 'So war es gemeint.',
+};
+
+const kerbzettelSzene = <String, Object?>{
+  'handgriff': 'kerbzettel',
+  'id': 'kerbzettel',
+  'titel': 'Der Kerbzettel',
+  'auftrag': 'Leg die Stücke zusammen.',
+  'spalten': 4,
+  'lose': 2,
+  'rest': true,
+  'wappen': true,
+  'jahre': '1891,1927,1961,0',
+  'stuecke': [
+    {'text': 'We', 'jahr': 1927, 'dazu': 'Von damals.'},
+    {'text': 'never lie. We', 'jahr': 0, 'dazu': 'Ganz frisch.'},
+    {'text': 'only cut. What', 'jahr': 0, 'sagt': 'Das dritte Stück.', 'dazu': 'Auch frisch.'},
+    {'text': 'we leave out is no', 'jahr': 1891, 'sagt': 'Der Zacken greift.', 'dazu': 'Uralt.'},
+  ],
+  'anfang': 'Merle hält den Atem an.',
+  'faecher': 'Merle klappt einen Fächer auf.',
+  'zuerst': 'Das älteste stammt aus der Mitte.',
+  'zuletzt': 'Der Anfang kam zuletzt.',
+};
+
 const scherenschnittSzene = <String, Object?>{
   'handgriff': 'scherenschnitt',
   'id': 'scherenschnitt',

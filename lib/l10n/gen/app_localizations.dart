@@ -27119,6 +27119,114 @@ abstract class L {
   /// **'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.'**
   String get handgriff_scherenschnitt_tipp;
 
+  /// Ein in Wellen zerschnittenes Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den zerschnittenen Bogen wieder zusammen.'**
+  String get handgriff_kerbzettel_auftrag;
+
+  /// Lose Papierstücke liegen auf einem Tuch
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Stück an seinen Platz. Antippen dreht es.'**
+  String get handgriff_kerbzettel_los;
+
+  /// Ein Papierstück liegt am falschen Platz
+  ///
+  /// In de, this message translates to:
+  /// **'Hier greifen die Wellen nicht ineinander.'**
+  String get handgriff_kerbzettel_passtnicht;
+
+  /// Ein Papierstück liegt am richtigen Platz, aber verdreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh es erst richtig herum. Antippen genügt.'**
+  String get handgriff_kerbzettel_verdreht;
+
+  /// Ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch und eine Jahreszahl
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.'**
+  String get handgriff_kerbzettel_faecher;
+
+  /// Das Papier ist älter als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu hell. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_hell;
+
+  /// Das Papier ist jünger als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu dunkel. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_dunkel;
+
+  /// Steht statt einer Jahreszahl auf einem Blatt des Fächers, höchstens sechs Buchstaben
+  ///
+  /// In de, this message translates to:
+  /// **'jetzt'**
+  String get handgriff_kerbzettel_jetzt;
+
+  /// Alle Stücke liegen richtig
+  ///
+  /// In de, this message translates to:
+  /// **'So gehört es zusammen.'**
+  String get handgriff_kerbzettel_ganz;
+
+  /// Tipp beim Zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.'**
+  String get handgriff_kerbzettel_tipp;
+
+  /// Tipp beim Vergleichen der Papierfarbe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.'**
+  String get handgriff_kerbzettel_tippfarbe;
+
+  /// Halbe Sätze auf Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zu jeder linken Hälfte die rechte.'**
+  String get handgriff_haelften_auftrag;
+
+  /// Lose Papierhälften liegen da
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine lose Hälfte neben eine linke. Dann lies laut.'**
+  String get handgriff_haelften_los;
+
+  /// Ein Satz, wie er auf dem zusammengelegten Papier steht, in Anführungszeichen
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String handgriff_haelften_satz(String satz);
+
+  /// Jede Hälfte hat einen Platz, jetzt wird geprüft
+  ///
+  /// In de, this message translates to:
+  /// **'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.'**
+  String get handgriff_haelften_kette;
+
+  /// Einige Hälften passen nicht zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.'**
+  String get handgriff_haelften_spalt;
+
+  /// Alle Hälften passen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Spalt mehr. Jeder Satz ist wieder ganz.'**
+  String get handgriff_haelften_ganz;
+
+  /// Tipp bei den halben Sätzen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_haelften_tipp;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
