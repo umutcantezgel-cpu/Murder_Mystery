@@ -93,8 +93,9 @@ Set<String> nurZumTippen(WidgetTester t, Finder bereich) {
   for (final e in find.descendant(of: bereich, matching: find.byType(GestureDetector)).hitTestable().evaluate()) {
     final g = e.widget as GestureDetector;
     if (g.onTap == null && g.onTapUp == null) continue;
-    // Ein zweiter Weg zu etwas, das auch als Knopf dasteht; in einer Szene schlägt Pfeil hoch auf, was vorhin gesagt wurde.
-    if (g.excludeFromSemantics || g.child is ExcludeSemantics || e.findAncestorWidgetOfExactType<Lesung>() != null) continue;
+    // Ein zweiter Weg zu etwas, das auch als Knopf dasteht; in einer Szene schlägt Pfeil hoch auf, was vorhin gesagt wurde,
+    // und getippter Text ist auch ohne Antippen gleich fertig.
+    if (g.excludeFromSemantics || g.child is ExcludeSemantics || e.findAncestorWidgetOfExactType<Lesung>() != null || e.findAncestorWidgetOfExactType<MSchreibmaschine>() != null) continue;
     final box = e.renderObject! as RenderBox;
     // Wer irgendwohin tippt, um etwas zu schließen, nimmt am Controller B.
     if (box.size.width * box.size.height > bild.width * bild.height * 0.4) continue;
