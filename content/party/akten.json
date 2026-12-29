@@ -127,6 +127,22 @@
         "einstimmung"
       ],
       "inhalt": "3700ab361f401f79"
+    },
+    {
+      "id": "zartbitter",
+      "titel": "Zartbitter 1908",
+      "untertitel": "Mitten im frischen Schokoladenboden sitzt der Fabrikant. Rundherum ist keine einzige Fußspur.",
+      "ton": "humor",
+      "freiAb": 0,
+      "vorlage": "content/scenarios/ravensmoor.json",
+      "faehigkeiten": [
+        "druckspiel",
+        "steckbriefe",
+        "klassen",
+        "diashow",
+        "einstimmung"
+      ],
+      "inhalt": "b8726d301fb799e2"
     }
   ]
 }

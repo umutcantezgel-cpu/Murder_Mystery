@@ -1,0 +1,52 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung valentin.",
+  "eintraege": [
+    {
+      "rolle": "valentin",
+      "tarnung": "Du sagst: Du hast Schokolade geschabt, und wer es nicht glaubt, darf sie kosten. Bleib dabei ruhig und ein wenig müde. Lass den Spachtel am Gürtel und dreh dich so, dass man ihn nicht genau sieht.",
+      "tatwissen": [
+        {
+          "text": "Am Dienstag findest du einen Zettel in der Schrift des Fabrikanten."
+        },
+        {
+          "ref": "spur:spur_dose_zettel"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Goldenen Löffel vom Haken und schiebst ihn unter deine Schürze."
+        },
+        {
+          "text": "Im Nebel lässt du die Schokolade auf dem Marmortisch liegen und gehst zum Gießsaal. Der Fabrikant sitzt allein auf seinem Probierstuhl. Danach ist es im Gießsaal still."
+        },
+        {
+          "text": "Du nimmst das Rezeptbuch mit und drehst an der Tür den Hahn auf. Er klemmt, und du nimmst den Spachtel zu Hilfe."
+        },
+        {
+          "ref": "spur:spur_kessel_valentin"
+        },
+        {
+          "text": "Nach dem Nebel trägst du Säcke ins Kakaolager. In einem davon versteckst du das Buch."
+        },
+        {
+          "ref": "spur:spur_sack_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_valentin_dose"
+        },
+        {
+          "ref": "luege:luege_valentin_januar"
+        },
+        {
+          "ref": "nebendelikt:nd_gurken"
+        },
+        {
+          "text": "Kommt es heraus, rührt hier ab morgen jemand anderes, und Finchen muss es ihm erklären."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

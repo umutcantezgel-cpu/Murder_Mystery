@@ -1,17 +1,18 @@
 Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und die Detektivin oder der Detektiv muss es bis zum Morgen herausfinden.
 
-ACHT AKTEN
+NEUN AKTEN
 • Spuk im Schlosskeller – ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel
 • Spuk im Gewölbe – ein Geburtstag auf Burg Schartenfels
 • Ravensmoor – ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen
 • Nachtexpress 1931 – ein Toter im Schlafwagen, ein Zug, den niemand verlassen kann
 • Blue Palm Motel – Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7
-• Sendeschluss 1961 – das ganze Land sah den Toten im Fernsehen, und keiner merkte, dass er echt war
-• Mord im Abendfrieden – ein Sommerfest zwischen sehr geraden Hecken, zehn Minuten Stille, und einer bleibt für immer still
-• Das rote Siegel – Ägypten 1927, ein Sandsturm und ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist
+• Sendeschluss 1961 – das ganze Land sah den Toten, und keiner merkte, dass er echt war
+• Mord im Abendfrieden – zehn Minuten Stille zwischen sehr geraden Hecken, und einer bleibt für immer still
+• Das rote Siegel – Ägypten 1927, ein Toter in einer seit dreitausend Jahren versiegelten Kammer
+• Zartbitter 1908 – ein Toter mitten im Schokoladenboden, und nirgends eine Fußspur
 
 EINE LANGE GESCHICHTE
-„Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, und Entscheidungen trefft ihr zusammen. Ist eine Akte gelöst, geht es vor Gericht: Mit euren Beweisen überzeugt ihr zwölf Geschworene, einen nach dem anderen. Wer es schwerer mag, löst ein Kapitel unter goldenem Siegel: keine Hilfe, höchstens zwei Fehler.
+„Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, und Entscheidungen trefft ihr zusammen. Ist eine Akte gelöst, geht es vor Gericht: Mit euren Beweisen überzeugt ihr zwölf Geschworene. Wer es schwerer mag, löst ein Kapitel unter goldenem Siegel: keine Hilfe, höchstens zwei Fehler.
 
 SO SPIELT IHR
 • Solo: Du ermittelst allein, Bots übernehmen die Gäste.
@@ -30,10 +31,10 @@ PARTYSPIELE FÜR ZWISCHENDURCH
 • Die Stammrunde: ein Wanderpokal für alles, was ihr spielt
 
 ERMITTELN WIE IM FILM
-Jeder Fall liegt als Akte vor dir: Dossiers, Protokolle, Fundstücke, Stempel und Siegel. Du gehst durch den Schauplatz, befragst Verdächtige und durchsuchst Räume. Zeugen sprichst du freundlich an, drängend oder mit einem Bluff, und das entscheidet, was am Ende aus ihnen wird.
+Jeder Fall liegt als Akte vor dir: Dossiers, Protokolle und Fundstücke. Du gehst durch den Schauplatz, befragst Verdächtige und durchsuchst Räume. Zeugen sprichst du freundlich an, drängend oder mit einem Bluff, und das entscheidet, was am Ende aus ihnen wird.
 
 FAIR BIS ZUM SCHLUSS
-Jeder Fall ist lösbar. Sieben der acht Akten haben vier mögliche Täter: Ein neuer Abend bringt meistens jemand anderen. Am Ende klagst du an, und die Auflösung zeigt, wer es war und warum.
+Jeder Fall ist lösbar. Acht der neun Akten haben vier mögliche Täter: Ein neuer Abend bringt meistens jemand anderen. Am Ende klagst du an, und die Auflösung zeigt, wer es war und warum.
 
 JEDEN TAG ETWAS NEUES
 • Der Laternenbote: deine Zeitung mit Kreuzworträtsel, Suchbild, Wochenkrimi und einem Roman, bei dem du mitschreibst

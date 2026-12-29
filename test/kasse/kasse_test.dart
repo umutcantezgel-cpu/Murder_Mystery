@@ -17,7 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../schriften.dart';
 
-const _akten = {'schlosskeller': 20, 'gewoelbe': 20, 'ravensmoor': 8, 'nachtexpress': 8, 'blue_palm': 8, 'sendeschluss': 8, 'abendfrieden': 8, 'siegel': 8};
+const _akten = {'schlosskeller': 20, 'gewoelbe': 20, 'ravensmoor': 8, 'nachtexpress': 8, 'blue_palm': 8, 'sendeschluss': 8, 'abendfrieden': 8, 'siegel': 8, 'zartbitter': 8};
 
 /// Was auch neun und mehr Leute in einer halben Stunde spielen.
 const _kurz = {'hotel', 'gesucht'};

@@ -1,0 +1,498 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Bonus-Hinweise je Pfad, Runde und Qualität (E-024, E-025). Alle erscheinen im selben Rahmen ohne Quelle; je Runde haben die Hinweise möglichst dieselbe Satzform. Vor der Auflösung wird weder die Qualität noch die Stimmenzahl gezeigt. Wahr: ein wahrer Baustein, der nie allein ausschließt (W-1). Neutral: wahre, pfadgleiche Sätze ohne neuen Wert. Falsch: ein Gerücht über einen Unschuldigen, widerlegt durch eine im Pfad richtige Entscheidung.",
+  "hinweise": [
+    {
+      "id": "h_rosalie_1_wahr",
+      "pfad": "rosalie",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Nebel saß Rosalie nicht die ganze Zeit am Sprachrohr.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "quelle": [
+        "beobachtung:b_florentin_nebel_spaet"
+      ]
+    },
+    {
+      "id": "h_rosalie_1_neutral",
+      "pfad": "rosalie",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Nebel, und alle sollten zwanzig Minuten lang an ihrem Platz bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_nebel"
+      ]
+    },
+    {
+      "id": "h_rosalie_1_falsch",
+      "pfad": "rosalie",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Nebel stand Kaspar nicht die ganze Zeit am großen Rad.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "kaspar"
+      },
+      "widerlegtDurch": [
+        "e1_3_balduin"
+      ]
+    },
+    {
+      "id": "h_rosalie_2_wahr",
+      "pfad": "rosalie",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Rosalie steckt heimlich kleine Sprüche in die Pralinen.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "quelle": [
+        "beobachtung:b_florentin_sprueche"
+      ]
+    },
+    {
+      "id": "h_rosalie_2_neutral",
+      "pfad": "rosalie",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die Schokolade im großen Kessel bleibt die ganze Nacht warm und flüssig.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_valentin_kessel"
+      ]
+    },
+    {
+      "id": "h_rosalie_2_falsch",
+      "pfad": "rosalie",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Valentin versteckt hinter den Kohlen ein Schwein.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "valentin"
+      },
+      "widerlegtDurch": [
+        "e2_3_bretterwand"
+      ]
+    },
+    {
+      "id": "h_rosalie_3_wahr",
+      "pfad": "rosalie",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Nebel saß Eugenie an der Rechenmaschine und rechnete vierzig Summen.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "eugenie"
+      },
+      "quelle": [
+        "beobachtung:b_philippa_nebel_ruhig"
+      ]
+    },
+    {
+      "id": "h_rosalie_3_neutral",
+      "pfad": "rosalie",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Nebel trugen Kaspar und Valentin Säcke ins Kakaolager.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_balduin_danach"
+      ]
+    },
+    {
+      "id": "h_rosalie_3_falsch",
+      "pfad": "rosalie",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Eugenie hat das blaue Rezeptbuch zwischen ihren Kassenbüchern versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "eugenie"
+      },
+      "widerlegtDurch": [
+        "e3_1_malstube"
+      ]
+    },
+    {
+      "id": "h_kaspar_1_wahr",
+      "pfad": "kaspar",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Nebel stand Kaspar nicht die ganze Zeit am großen Rad.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "kaspar"
+      },
+      "quelle": [
+        "beobachtung:b_balduin_nebel_spaet"
+      ]
+    },
+    {
+      "id": "h_kaspar_1_neutral",
+      "pfad": "kaspar",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Nebel, und alle sollten zwanzig Minuten lang an ihrem Platz bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_nebel"
+      ]
+    },
+    {
+      "id": "h_kaspar_1_falsch",
+      "pfad": "kaspar",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Nebel saß Rosalie nicht die ganze Zeit am Sprachrohr.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "widerlegtDurch": [
+        "e1_2_florentin"
+      ]
+    },
+    {
+      "id": "h_kaspar_2_wahr",
+      "pfad": "kaspar",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Kaspar versteckt hinter den Kohlen ein Schwein.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "kaspar"
+      },
+      "quelle": [
+        "beobachtung:b_balduin_schwein"
+      ]
+    },
+    {
+      "id": "h_kaspar_2_neutral",
+      "pfad": "kaspar",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die Schokolade im großen Kessel bleibt die ganze Nacht warm und flüssig.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_valentin_kessel"
+      ]
+    },
+    {
+      "id": "h_kaspar_2_falsch",
+      "pfad": "kaspar",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Valentin versteckt hinter den Kohlen ein Schwein.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "valentin"
+      },
+      "widerlegtDurch": [
+        "e2_3_bretterwand"
+      ]
+    },
+    {
+      "id": "h_kaspar_3_wahr",
+      "pfad": "kaspar",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Nebel saß Eugenie an der Rechenmaschine und rechnete vierzig Summen.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "eugenie"
+      },
+      "quelle": [
+        "beobachtung:b_philippa_nebel_ruhig"
+      ]
+    },
+    {
+      "id": "h_kaspar_3_neutral",
+      "pfad": "kaspar",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Nebel trugen Kaspar und Valentin Säcke ins Kakaolager.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_balduin_danach"
+      ]
+    },
+    {
+      "id": "h_kaspar_3_falsch",
+      "pfad": "kaspar",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Eugenie hat das blaue Rezeptbuch zwischen ihren Kassenbüchern versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "eugenie"
+      },
+      "widerlegtDurch": [
+        "e3_1_kakaolager"
+      ]
+    },
+    {
+      "id": "h_valentin_1_wahr",
+      "pfad": "valentin",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Nebel stand Valentin nicht die ganze Zeit am Marmortisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "valentin"
+      },
+      "quelle": [
+        "beobachtung:b_finchen_nebel_spaet"
+      ]
+    },
+    {
+      "id": "h_valentin_1_neutral",
+      "pfad": "valentin",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Nebel, und alle sollten zwanzig Minuten lang an ihrem Platz bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_nebel"
+      ]
+    },
+    {
+      "id": "h_valentin_1_falsch",
+      "pfad": "valentin",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Nebel saß Rosalie nicht die ganze Zeit am Sprachrohr.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "widerlegtDurch": [
+        "e1_2_florentin"
+      ]
+    },
+    {
+      "id": "h_valentin_2_wahr",
+      "pfad": "valentin",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Der Schokoladenmeister Valentin mag überhaupt keine Schokolade.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "valentin"
+      },
+      "quelle": [
+        "beobachtung:b_finchen_gurken"
+      ]
+    },
+    {
+      "id": "h_valentin_2_neutral",
+      "pfad": "valentin",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die Schokolade im großen Kessel bleibt die ganze Nacht warm und flüssig.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_valentin_kessel"
+      ]
+    },
+    {
+      "id": "h_valentin_2_falsch",
+      "pfad": "valentin",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Rosalie versteckt hinter den Kohlen ein Schwein.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "widerlegtDurch": [
+        "e2_3_bretterwand"
+      ]
+    },
+    {
+      "id": "h_valentin_3_wahr",
+      "pfad": "valentin",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Nebel saß Eugenie an der Rechenmaschine und rechnete vierzig Summen.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "eugenie"
+      },
+      "quelle": [
+        "beobachtung:b_philippa_nebel_ruhig"
+      ]
+    },
+    {
+      "id": "h_valentin_3_neutral",
+      "pfad": "valentin",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Nebel trugen Kaspar und Valentin Säcke ins Kakaolager.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_balduin_danach"
+      ]
+    },
+    {
+      "id": "h_valentin_3_falsch",
+      "pfad": "valentin",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Eugenie hat das blaue Rezeptbuch zwischen ihren Kassenbüchern versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "eugenie"
+      },
+      "widerlegtDurch": [
+        "e3_1_kakaolager"
+      ]
+    },
+    {
+      "id": "h_eugenie_1_wahr",
+      "pfad": "eugenie",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Nebel saß Eugenie nicht die ganze Zeit an der Rechenmaschine.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "eugenie"
+      },
+      "quelle": [
+        "beobachtung:b_philippa_nebel_still"
+      ]
+    },
+    {
+      "id": "h_eugenie_1_neutral",
+      "pfad": "eugenie",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Nebel, und alle sollten zwanzig Minuten lang an ihrem Platz bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_nebel"
+      ]
+    },
+    {
+      "id": "h_eugenie_1_falsch",
+      "pfad": "eugenie",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Nebel stand Kaspar nicht die ganze Zeit am großen Rad.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "kaspar"
+      },
+      "widerlegtDurch": [
+        "e1_3_balduin"
+      ]
+    },
+    {
+      "id": "h_eugenie_2_wahr",
+      "pfad": "eugenie",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Eugenie lässt sich heimlich Nougat von der Konkurrenz bringen.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "eugenie"
+      },
+      "quelle": [
+        "beobachtung:b_philippa_nougat"
+      ]
+    },
+    {
+      "id": "h_eugenie_2_neutral",
+      "pfad": "eugenie",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die Schokolade im großen Kessel bleibt die ganze Nacht warm und flüssig.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_valentin_kessel"
+      ]
+    },
+    {
+      "id": "h_eugenie_2_falsch",
+      "pfad": "eugenie",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Rosalie versteckt hinter den Kohlen ein Schwein.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "widerlegtDurch": [
+        "e2_3_bretterwand"
+      ]
+    },
+    {
+      "id": "h_eugenie_3_wahr",
+      "pfad": "eugenie",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Nebel war Valentin nicht im Gießsaal, sondern auf dem Hof bei einem Schwein.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "valentin"
+      },
+      "quelle": [
+        "beobachtung:b_valentin_schwein"
+      ]
+    },
+    {
+      "id": "h_eugenie_3_neutral",
+      "pfad": "eugenie",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Nebel trugen Kaspar und Valentin Säcke ins Kakaolager.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_balduin_danach"
+      ]
+    },
+    {
+      "id": "h_eugenie_3_falsch",
+      "pfad": "eugenie",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Rosalie hat das blaue Rezeptbuch in ihrem Marzipanschloss versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "rosalie"
+      },
+      "widerlegtDurch": [
+        "e3_1_kontor"
+      ]
+    }
+  ]
+}

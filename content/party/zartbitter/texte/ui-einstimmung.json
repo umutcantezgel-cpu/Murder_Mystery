@@ -1,0 +1,39 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.staedtchen",
+      "text": "Ein Städtchen duftet"
+    },
+    {
+      "id": "ui.einstimmung.titel.fabrik",
+      "text": "Eine Fabrik voller Süßigkeiten"
+    },
+    {
+      "id": "ui.einstimmung.titel.ferdinand",
+      "text": "Ein Mann auf Zehenspitzen"
+    },
+    {
+      "id": "ui.einstimmung.titel.leute",
+      "text": "Süße und strenge Leute"
+    },
+    {
+      "id": "ui.einstimmung.titel.tag",
+      "text": "Ein ganz normaler Tag"
+    },
+    {
+      "id": "ui.einstimmung.titel.preis",
+      "text": "Das große Preisausschreiben"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Der Abend vor Nikolaus"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

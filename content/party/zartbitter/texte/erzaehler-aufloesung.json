@@ -1,0 +1,75 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Auflösung: aufloesung.gruppe.N und aufloesung.<rolle> bzw. aufloesung.<kernrolle>.<taeter|unschuldig>; bei eigenem Pfadverhalten aufloesung.<kernrolle>.unschuldig.<pfad>.",
+  "eintraege": [
+    {
+      "id": "aufloesung.gruppe.0",
+      "text": "Ihr habt in keiner der drei Runden zusammengehalten. Jeder hat aus seiner eigenen Schachtel genascht und den Deckel schnell wieder zugemacht."
+    },
+    {
+      "id": "aufloesung.gruppe.1",
+      "text": "Einmal habt ihr in den drei Runden zusammengehalten. Das ist ein Anfang. Auch die beste Schokolade braucht mehr als einmal Rühren."
+    },
+    {
+      "id": "aufloesung.gruppe.2",
+      "text": "Zweimal habt ihr in den drei Runden zusammengehalten. Mit euch könnte man eine Fabrik führen, wenn jemand anderes die Pralinen bewacht."
+    },
+    {
+      "id": "aufloesung.gruppe.3",
+      "text": "Dreimal habt ihr in den drei Runden zusammengehalten. So eine Mannschaft teilt sogar die letzte Praline. Und das kommt wirklich selten vor."
+    },
+    {
+      "id": "aufloesung.rosalie.taeter",
+      "text": "Rosalie hat den Fabrikanten getötet. Sie glaubte, eine Maschine solle ihre Rosen malen. Im Nebel steckte sie eine Pfeife in das Sprachrohr und ging zum Gießsaal. Florentin rief elfmal: „Stadt mit K!“"
+    },
+    {
+      "id": "aufloesung.rosalie.unschuldig",
+      "text": "Rosalie hat den Fabrikanten nicht getötet. Sie schreibt die kleinen Sprüche in den Pralinen, jeden mit der Hand. Im Nebel gewann sie siebenmal gegen Florentin. Den Fluss Quitte gibt es übrigens wirklich nicht."
+    },
+    {
+      "id": "aufloesung.kaspar.taeter",
+      "text": "Kaspar hat den Fabrikanten getötet. Er glaubte, der wolle ihm sein Zuhause abreißen. Im Nebel ließ er nach zwei Minuten das große Rad los. Ein Knopf mit einer kleinen Flamme blieb am Kessel zurück."
+    },
+    {
+      "id": "aufloesung.kaspar.unschuldig",
+      "text": "Kaspar hat den Fabrikanten nicht getötet. Hinter den Kohlen wohnt sein Schwein Trüffel, und es isst besser als die meisten Leute. Im Nebel drehte er zwanzig Minuten lang am Rad. Dabei redete er Trüffel gut zu."
+    },
+    {
+      "id": "aufloesung.valentin.taeter",
+      "text": "Valentin hat den Fabrikanten getötet. Er glaubte, nach dreiundzwanzig Jahren brauche ihn niemand mehr. Im Nebel legte er die Schokolade hin und nahm nur den Spachtel mit. Eine kleine Ecke davon blieb am Kessel."
+    },
+    {
+      "id": "aufloesung.valentin.unschuldig",
+      "text": "Valentin hat den Fabrikanten nicht getötet. Er macht die beste Schokolade des Landes und mag keine. Im Nebel schabte er am Marmortisch und summte seinen Walzer. Danach aß er zur Beruhigung eine Gurke."
+    },
+    {
+      "id": "aufloesung.valentin.unschuldig.eugenie",
+      "text": "Valentin hat den Fabrikanten nicht getötet. Der Marmorsaal war leer, weil er auf dem Hof im Nebel ein Schwein einfing. Gesagt hat er es niemandem, damit Kaspar keinen Ärger bekommt. Das Schwein hat seine Schürze angebissen, und genau das hat ihn gerettet."
+    },
+    {
+      "id": "aufloesung.eugenie.taeter",
+      "text": "Eugenie hat ihren Bruder getötet. Sie glaubte, er wolle ihr nach vierzig Jahren gar nichts geben. Im Nebel tippte sie drei Summen. Dann blieb die Rechenmaschine still, und sie ging zum Gießsaal."
+    },
+    {
+      "id": "aufloesung.eugenie.unschuldig",
+      "text": "Eugenie hat ihren Bruder nicht getötet. Die Mäuse in ihrem Kassenbuch sind erfunden, der Nougat ist echt. Im Nebel rechnete sie vierzig Summen und aß vierzig Stück. Die Rechnung geht also auf."
+    },
+    {
+      "id": "aufloesung.finchen",
+      "text": "Finchen hat die Formen verwechselt. Im Kühlraum stehen sechzig Nikoläuse mit Hasenohren. Am nächsten Tag sind sie als Erste ausverkauft. Über Valentin schwieg sie, weil er sogar ihre Senfpraline gelobt hat."
+    },
+    {
+      "id": "aufloesung.florentin",
+      "text": "Florentin war noch nie in Paris. Seine Reiseberichte schreibt er im Bahnhofscafé, und die Züge darin sind echt. Über Rosalie schwieg er, weil sie ihm einen Eiffelturm gemalt und nichts gefragt hat."
+    },
+    {
+      "id": "aufloesung.balduin",
+      "text": "Balduin fürchtet sich im Dunkeln und singt darum auf jeder Runde. Das halbe Städtchen schläft dabei ein und dankt ihm dafür. Über Kaspar schwieg er, weil Freunde einander nicht verpfeifen. Und weil das Schwein ihm so gern zuhört."
+    },
+    {
+      "id": "aufloesung.philippa",
+      "text": "Philippa kauft jeden Freitag Himmelreich-Schokolade, als Herr Schmidt, mit Bart. Der Fabrikant wusste es seit Jahren. Er ließ ihr immer die frischeste Tafel zurücklegen. Auf dem Zettel stand: „Für den netten Herrn mit den Damenschuhen.“"
+    }
+  ]
+}

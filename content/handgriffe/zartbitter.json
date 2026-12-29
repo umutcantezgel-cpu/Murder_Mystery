@@ -1,0 +1,394 @@
+{
+  "stellen": {
+    "e2_1_dose": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Dose mit der Politur",
+        "auftrag": "Der Deckel sitzt locker. Heb ihn an.",
+        "grund": "metall",
+        "rahmen": "dose",
+        "grundfarbe": "B9AE8C",
+        "funde": [
+          {"id": "gurken", "was": "gurke", "x": 34, "y": 36, "gross": 1.9, "dreh": -14, "name": "Elf saure Gurken", "text": "Es riecht nach Essig und nach gutem Mittagessen."},
+          {"id": "zettel", "was": "halbblatt", "x": 64, "y": 66, "fakt": "f_z_valentin", "gross": 1, "dreh": 8, "name": "Ein Zettel", "text": "In der Schrift des Fabrikanten. Hinten ist er abgerissen."},
+          {"id": "rezept", "was": "zettel", "x": 64, "y": 66, "ohne": "f_z_valentin", "gross": 1.1, "dreh": 8, "name": "Ein Rezept", "text": "Es ist für noch mehr Gurken."}
+        ],
+        "dinge": [
+          {"was": "topfdeckel", "lose": true, "x": 40, "y": 42, "gross": 1.7, "farbe": "B8A878", "text": "„Politur“ steht darauf, in schöner Schrift."},
+          {"was": "gurke", "lose": true, "x": 62, "y": 60, "gross": 1.8, "dreh": 30},
+          {"was": "gurke", "lose": true, "x": 68, "y": 70, "gross": 1.8, "dreh": -24},
+          {"was": "gurke", "lose": true, "x": 58, "y": 73, "gross": 1.7, "dreh": 74},
+          {"was": "gurke", "x": 34, "y": 72, "gross": 1.6, "dreh": 50}
+        ]
+      }
+    ],
+    "e2_1_kassenbuch": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Eugenies Kassenbuch",
+        "auftrag": "Alles liegt gerade. Verrück es vorsichtig.",
+        "grund": "schreibtisch",
+        "funde": [
+          {"id": "nougat", "was": "kruemel", "x": 30, "y": 38, "sicht": "lupe", "gross": 0.6, "farbe": "B07B4A", "name": "Ein Krümel Nougat", "text": "Er klebt genau neben dem Wort „Mäusefraß“."},
+          {"id": "entwurf", "was": "halbblatt", "x": 70, "y": 60, "fakt": "f_z_eugenie", "gross": 1.1, "dreh": -5, "name": "Ein Briefentwurf", "text": "An den Notar. Der letzte Teil fehlt."},
+          {"id": "kinder", "was": "foto", "x": 70, "y": 60, "ohne": "f_z_eugenie", "gross": 1, "dreh": -5, "name": "Ein altes Foto", "text": "Zwei Kinder mit Schokolade im Gesicht."}
+        ],
+        "dinge": [
+          {"was": "rezeptheft", "x": 32, "y": 42, "gross": 1.9, "text": "Alle Zahlen stehen in Reih und Glied."},
+          {"was": "buch", "lose": true, "x": 70, "y": 59, "gross": 1.35, "farbe": "34507E"},
+          {"was": "bleistift", "x": 50, "y": 88, "dreh": 0},
+          {"was": "bleistift", "x": 72, "y": 88, "dreh": 0, "text": "Genau so lang wie der andere."},
+          {"was": "tintenfass", "x": 86, "y": 20}
+        ]
+      }
+    ],
+    "e2_2_blechkasten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Rosalies Blechkasten",
+        "auftrag": "Bitte den Igel höflich zur Seite.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "grundfarbe": "A9707C",
+        "funde": [
+          {"id": "sprueche", "was": "spruchrollen", "x": 38, "y": 58, "gross": 1.8, "name": "Zweihundert kleine Papierrollen", "text": "„Seien Sie tapfer. Das war die letzte.“"},
+          {"id": "schein", "was": "halbblatt", "x": 72, "y": 28, "fakt": "f_z_rosalie", "gross": 0.95, "dreh": 6, "name": "Ein Bestellschein", "text": "Für eine Malmaschine. Unten ist er abgerissen."},
+          {"id": "brief", "was": "brief", "x": 72, "y": 28, "ohne": "f_z_rosalie", "gross": 0.8, "dreh": 6, "name": "Der Brief einer Kundin", "text": "Sie hat ihren Nachbarn wirklich geheiratet."}
+        ],
+        "dinge": [
+          {"was": "seidenpapier", "lose": true, "x": 38, "y": 57, "gross": 1.5, "farbe": "F0D6DC"},
+          {"was": "seidenpapier", "lose": true, "x": 71, "y": 30, "gross": 1.25, "dreh": 60, "farbe": "F0D6DC"},
+          {"was": "marzipanigel", "lose": true, "x": 40, "y": 50, "gross": 1.8, "text": "Er schaut, als hättest du nicht geklopft."},
+          {"was": "rose", "x": 78, "y": 74, "gross": 0.7, "farbe": "E58AA6"},
+          {"was": "pinsel", "x": 60, "y": 86, "dreh": 12}
+        ]
+      }
+    ],
+    "e2_2_tor": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Fabriktor",
+        "auftrag": "Räder, Mauer, Schnee. Sieh dir alles an.",
+        "grund": "stein",
+        "belag": "schnee",
+        "funde": [
+          {"id": "werk", "was": "zahnrad", "x": 34, "y": 44, "sicht": "pinsel", "gross": 3, "farbe": "C79A3F", "name": "Das große Uhrwerk", "text": "Es tickt ruhig weiter und fragt niemanden."},
+          {"id": "feder", "was": "feder", "x": 74, "y": 26, "sicht": "pinsel", "gross": 1.2, "dreh": 24, "name": "Eine kleine Feder", "text": "Mehr kam heute nicht über die Mauer."}
+        ],
+        "dinge": [
+          {"was": "zahnrad", "x": 54, "y": 64, "gross": 2, "farbe": "B06A3C"},
+          {"was": "zahnrad", "x": 66, "y": 78, "gross": 1.5},
+          {"was": "schraube", "x": 18, "y": 80}
+        ]
+      }
+    ],
+    "e2_3_loeffel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Schrank mit den Rührlöffeln",
+        "auftrag": "Lauter Holz. Und etwas, das nicht aus Holz ist.",
+        "grund": "leinen",
+        "rahmen": "schublade",
+        "grundfarbe": "D8C6A0",
+        "funde": [
+          {"id": "gold", "was": "goldloeffel", "x": 50, "y": 52, "gross": 2, "dreh": -4, "name": "Der Goldene Löffel", "text": "Blank geputzt. So sauber war er lange nicht."}
+        ],
+        "dinge": [
+          {"was": "loeffel", "lose": true, "x": 48, "y": 46, "gross": 3, "dreh": 4, "farbe": "A9743F"},
+          {"was": "loeffel", "lose": true, "x": 52, "y": 58, "gross": 3, "dreh": -8, "farbe": "8A5A30"},
+          {"was": "loeffel", "lose": true, "x": 50, "y": 52, "gross": 3.1, "dreh": 0, "farbe": "B98650"},
+          {"was": "tuch", "lose": true, "x": 50, "y": 53, "gross": 1.8, "farbe": "E6DCC6"},
+          {"was": "loeffel", "x": 48, "y": 22, "gross": 2.8, "dreh": 2, "farbe": "A9743F"},
+          {"was": "loeffel", "x": 52, "y": 82, "gross": 2.8, "dreh": 182, "farbe": "8A5A30"}
+        ]
+      }
+    ],
+    "e2_3_bretterwand": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Hinter den Brettern",
+        "auftrag": "Etwas schnauft gemütlich. Leuchte hinein.",
+        "grund": "stein",
+        "licht": "dunkel",
+        "grundfarbe": "5A4B44",
+        "funde": [
+          {"id": "trueffel", "was": "schwein", "x": 40, "y": 62, "gross": 1.7, "name": "Ein Schwein auf einem Kissen", "text": "Es kaut weiter. Es hat heute frei."},
+          {"id": "plan", "was": "plan", "x": 76, "y": 26, "fakt": "f_z_kaspar", "gross": 0.9, "dreh": 4, "name": "Ein Bauplan", "text": "Am Nagel. Jemand hat daran geknabbert."},
+          {"id": "medaille", "was": "pappmedaille", "x": 76, "y": 26, "ohne": "f_z_kaspar", "gross": 1.2, "dreh": 4, "name": "Eine Medaille aus Pappe", "text": "Für das schönste Schwein der Stadt."}
+        ],
+        "dinge": [
+          {"was": "stroh", "x": 22, "y": 84, "gross": 1.4},
+          {"was": "stroh", "x": 70, "y": 82, "gross": 1.5, "dreh": 40},
+          {"was": "praline", "x": 66, "y": 62, "gross": 1.2, "dreh": 20},
+          {"was": "praline", "x": 18, "y": 40, "gross": 1.2, "dreh": 70, "text": "Diese hier ist auch schief geworden."},
+          {"was": "kohle", "x": 48, "y": 20, "gross": 1.4},
+          {"was": "kohle", "x": 32, "y": 16, "gross": 1.6},
+          {"was": "nagel", "x": 76, "y": 12}
+        ]
+      }
+    ],
+    "e3_1_malstube": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Schloss aus Marzipan",
+        "auftrag": "Ein Turm steht schief. Heb ihn ganz sacht an.",
+        "grund": "tischchen",
+        "grundfarbe": "C9A46A",
+        "funde": [
+          {"id": "buch", "was": "buch", "x": 52, "y": 54, "fakt": "f_fundort_rosalie", "gross": 0.85, "dreh": -6, "farbe": "2F5FA8", "name": "Das blaue Rezeptbuch", "text": "Sauber in Pergament gewickelt."},
+          {"id": "prinzessin", "was": "zuckerprinzessin", "x": 52, "y": 54, "ohne": "f_fundort_rosalie", "gross": 1.5, "dreh": -6, "name": "Eine Prinzessin aus Zucker", "text": "Sie hat Rosalies Frisur."}
+        ],
+        "dinge": [
+          {"was": "seidenpapier", "lose": true, "x": 52, "y": 55, "gross": 1.2, "farbe": "EFE3C4"},
+          {"was": "marzipanturm", "lose": true, "x": 52, "y": 52, "gross": 1.55, "dreh": 9, "text": "Er wackelt, wenn du atmest."},
+          {"was": "marzipanturm", "x": 22, "y": 40, "gross": 1.2},
+          {"was": "marzipanturm", "x": 82, "y": 40, "gross": 1.2},
+          {"was": "marzipanturm", "x": 36, "y": 24, "gross": 0.95},
+          {"was": "marzipanturm", "x": 68, "y": 24, "gross": 0.95},
+          {"was": "rose", "x": 24, "y": 80, "gross": 0.6, "farbe": "E58AA6"},
+          {"was": "rose", "x": 80, "y": 80, "gross": 0.6, "farbe": "F2C25C"}
+        ]
+      }
+    ],
+    "e3_1_kakaolager": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Kiste mit den Ofenrohren",
+        "auftrag": "Schau ins dickste Rohr. Leise, wenn es geht.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "funde": [
+          {"id": "buch", "was": "buch", "x": 54, "y": 56, "fakt": "f_fundort_kaspar", "gross": 0.85, "dreh": 8, "farbe": "2F5FA8", "name": "Das blaue Rezeptbuch", "text": "In einen Putzlappen gewickelt."},
+          {"id": "moehre", "was": "moehre", "x": 54, "y": 56, "ohne": "f_fundort_kaspar", "gross": 1.3, "dreh": 78, "name": "Eine halbe Möhre", "text": "Jemand hebt sie für jemanden auf."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "x": 54, "y": 56, "gross": 1.2, "farbe": "8A7A5C"},
+          {"was": "ofenrohr", "lose": true, "x": 52, "y": 54, "gross": 1.7, "dreh": 4},
+          {"was": "ofenrohr", "lose": true, "x": 48, "y": 34, "gross": 1.4, "dreh": -6, "farbe": "6B5F56"},
+          {"was": "ofenrohr", "lose": true, "x": 54, "y": 78, "gross": 1.4, "dreh": 184},
+          {"was": "ofenrohr", "x": 46, "y": 18, "gross": 1.2, "dreh": 3},
+          {"was": "schraube", "x": 86, "y": 88}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Kakaosack Nummer sieben",
+        "auftrag": "Schieb die Bohnen beiseite, bis ganz unten.",
+        "grund": "leinen",
+        "rahmen": "tasche",
+        "grundfarbe": "B4935E",
+        "funde": [
+          {"id": "buch", "was": "buch", "x": 50, "y": 54, "fakt": "f_fundort_valentin", "gross": 0.85, "dreh": -10, "farbe": "2F5FA8", "name": "Das blaue Rezeptbuch", "text": "Es riecht jetzt noch besser als vorher."},
+          {"id": "kaffee", "was": "haselnuss", "x": 50, "y": 54, "ohne": "f_fundort_valentin", "gross": 0.8, "farbe": "4A2C1E", "name": "Eine Kaffeebohne", "text": "Sie tut so, als wäre nichts."}
+        ],
+        "dinge": [
+          {"was": "kakaobohnen", "lose": true, "x": 48, "y": 52, "gross": 2},
+          {"was": "kakaobohnen", "lose": true, "x": 58, "y": 60, "gross": 1.9, "dreh": 80},
+          {"was": "kakaobohnen", "lose": true, "x": 44, "y": 62, "gross": 1.8, "dreh": 160},
+          {"was": "kakaobohnen", "lose": true, "x": 58, "y": 44, "gross": 1.8, "dreh": 230},
+          {"was": "kakaobohnen", "x": 26, "y": 34, "gross": 1.4, "dreh": 30},
+          {"was": "kakaobohnen", "x": 76, "y": 78, "gross": 1.4, "dreh": 120},
+          {"was": "seil", "x": 74, "y": 24, "gross": 0.8}
+        ]
+      }
+    ],
+    "e3_1_kontor": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Regal mit den Kassenbüchern",
+        "auftrag": "Alle sind blau. Eines ist kleiner als die anderen.",
+        "grund": "samt",
+        "rahmen": "kiste",
+        "grundfarbe": "6B4A2E",
+        "funde": [
+          {"id": "buch", "was": "buch", "x": 60, "y": 56, "fakt": "f_fundort_eugenie", "gross": 0.8, "dreh": 3, "farbe": "2F5FA8", "name": "Das blaue Rezeptbuch", "text": "Es steht hier, als wäre es immer hier gewesen."},
+          {"id": "schulheft", "was": "notizbuch", "x": 60, "y": 56, "ohne": "f_fundort_eugenie", "gross": 0.9, "dreh": 3, "farbe": "34507E", "name": "Eugenies erstes Kassenbuch", "text": "Zehn Pfennige hinein. Neun hinaus, für Nougat."}
+        ],
+        "dinge": [
+          {"was": "buch", "lose": true, "x": 58, "y": 55, "gross": 1.3, "farbe": "34507E", "dreh": 0},
+          {"was": "buch", "lose": true, "x": 62, "y": 57, "gross": 1.3, "farbe": "2B4470", "dreh": 2},
+          {"was": "buch", "lose": true, "x": 26, "y": 56, "gross": 1.3, "farbe": "34507E", "dreh": 0},
+          {"was": "buch", "x": 26, "y": 22, "gross": 1.1, "farbe": "2B4470", "dreh": 90},
+          {"was": "buch", "x": 64, "y": 22, "gross": 1.1, "farbe": "34507E", "dreh": 90},
+          {"was": "lineal", "x": 50, "y": 88, "gross": 1.6, "text": "Damit wird der Abstand gemessen."}
+        ]
+      }
+    ],
+    "e3_2_kessel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Boden unter dem Hahn",
+        "auftrag": "Heb die harte Schokolade vorsichtig ab.",
+        "grund": "fliesen",
+        "grundfarbe": "9A8470",
+        "funde": [
+          {"id": "hinein", "was": "schuhabdruck", "x": 36, "y": 44, "gross": 1.3, "dreh": -12, "name": "Eine Fußspur", "text": "Sie führt hinein. Die Sohle ist verwischt."},
+          {"id": "hinaus", "was": "schuhabdruck", "x": 66, "y": 62, "gross": 1.3, "dreh": 168, "name": "Noch eine Fußspur", "text": "Und diese führt wieder hinaus."}
+        ],
+        "dinge": [
+          {"was": "schokoplatte", "lose": true, "x": 34, "y": 42, "gross": 1.3},
+          {"was": "schokoplatte", "lose": true, "x": 66, "y": 62, "gross": 1.35, "dreh": 160},
+          {"was": "schokoplatte", "lose": true, "x": 70, "y": 26, "gross": 1.1, "dreh": 40},
+          {"was": "schokoplatte", "lose": true, "x": 32, "y": 78, "gross": 1.1, "dreh": 220}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Rad am großen Hahn",
+        "auftrag": "Dahinter, dazwischen, darunter: Sieh genau hin.",
+        "grund": "metall",
+        "grundfarbe": "B87340",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "knopf", "was": "knopf", "x": 40, "y": 32, "fakt": "f_k_kaspar", "gross": 1, "farbe": "D0A040", "name": "Ein Messingknopf", "text": "Mit einer kleinen Flamme darauf."},
+          {"id": "nuss", "was": "haselnuss", "x": 40, "y": 32, "ohne": "f_k_kaspar", "gross": 0.8, "name": "Eine Haselnuss", "text": "Sie sieht aus, als hätte sie alles gesehen."},
+          {"id": "ecke", "was": "stahlecke", "x": 64, "y": 44, "fakt": "f_k_valentin", "sicht": "lupe", "gross": 0.8, "dreh": 24, "name": "Eine Ecke aus Stahl", "text": "Frisch abgebrochen. Sie blitzt noch."},
+          {"id": "faden", "was": "faden", "x": 64, "y": 44, "ohne": "f_k_valentin", "sicht": "lupe", "gross": 0.7, "name": "Ein Bindfaden", "text": "Er hält hier irgendetwas zusammen."},
+          {"id": "holz", "was": "linealstueck", "x": 44, "y": 84, "fakt": "f_k_eugenie", "sicht": "lupe", "gross": 0.9, "dreh": -8, "name": "Ein Stück Holz mit Zahlen", "text": "Zwölf und dreizehn. Der Rest fehlt."},
+          {"id": "bitte", "was": "zettel", "x": 44, "y": 84, "ohne": "f_k_eugenie", "sicht": "lupe", "gross": 0.5, "dreh": -8, "name": "Ein kleiner Zettel", "text": "„Bitte nicht ablecken!“ Er ist angeleckt."}
+        ],
+        "dinge": [
+          {"was": "absperrrad", "x": 50, "y": 46, "gross": 1.55, "text": "Es klemmt. Hier braucht man Kraft oder Werkzeug."},
+          {"was": "glocke", "x": 86, "y": 14, "gross": 1.1, "text": "Bim. Das war sie also."},
+          {"was": "fleck", "x": 80, "y": 86, "farbe": "3A2014", "gross": 0.9}
+        ]
+      }
+    ],
+    "e3_2_schuerze": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Rosalies Malschürze",
+        "auftrag": "Alle Farben sind dabei. Sieh dir den Saum an.",
+        "grund": "kittel",
+        "grundfarbe": "E8D8D2",
+        "funde": [
+          {"id": "braun", "was": "fleck", "x": 44, "y": 86, "fakt": "f_k_rosalie", "gross": 0.9, "farbe": "3A2014", "name": "Dunkle Schokolade", "text": "Frisch und noch weich. Mit Braun malt sie nie."},
+          {"id": "blatt", "was": "bluete", "x": 44, "y": 86, "ohne": "f_k_rosalie", "gross": 0.9, "farbe": "F2A6BE", "name": "Das Blatt einer Zuckerrose", "text": "So dünn, dass man hindurchsehen kann."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "x": 44, "y": 86, "gross": 1.2, "farbe": "DCC9C2"},
+          {"was": "tuch", "lose": true, "x": 64, "y": 84, "gross": 1.2, "farbe": "DCC9C2"},
+          {"was": "fleck", "x": 41, "y": 46, "farbe": "4A86B8", "gross": 0.8},
+          {"was": "fleck", "x": 57, "y": 30, "farbe": "E0A93C", "gross": 0.7},
+          {"was": "fleck", "x": 47, "y": 66, "farbe": "5E9A5A", "gross": 0.7},
+          {"was": "fleck", "x": 60, "y": 54, "farbe": "D8769A", "gross": 0.8},
+          {"was": "pinsel", "x": 40, "y": 24, "dreh": 70}
+        ]
+      }
+    ],
+    "e1_1_finchen": [
+      {
+        "handgriff": "befragen",
+        "person": "finchen",
+        "titel": "Mund auf, Augen zu",
+        "auftrag": "Finchen hält dir etwas hin. Sei ehrlich, aber nett.",
+        "satz": "Sie stellt den Teller weg und legt ein Ohr an die Wand zum Marmorsaal. „So stand ich da“, sagt sie. „Und jetzt erzähle ich Ihnen, was ich gehört habe.“",
+        "schritte": [
+          {"art": "ton", "text": "Finchen hält dir einen Löffel hin. „Ganz neu“, sagt sie. „Schokolade mit Gurke und Mut.“ Sie schaut dir sehr genau auf den Mund.", "miene": "freundlich", "antworten": [{"text": "Das schmeckt ja nach gar nichts, was es gibt.", "gut": 2, "antwort": "„Genau das wollte ich!“, ruft sie und umarmt erst dich und dann den Löffel.", "miene": "freundlich"}, {"text": "Danke, ich habe schon gegessen.", "gut": 1, "antwort": "„Das sagen alle“, sagt sie und stellt den Löffel zu vielen anderen.", "miene": "traurig"}, {"text": "Ist das noch Essen?", "gut": 0, "antwort": "Sie dreht den Löffel um und entschuldigt sich leise bei ihm.", "miene": "traurig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Vanille ist wie eine Decke, nur zum Essen.“", "miene": "freundlich"}, {"text": "„Meine Oma fand meine letzten Pralinen köstlich.“", "miene": "freundlich", "verrat": "traurig"}, {"text": "„Wer lange rührt, denkt auch lange nach.“", "miene": "ruhig"}], "antwort": "„Sie hat sie den Hühnern gegeben“, sagt Finchen. „Aber die Hühner waren begeistert. Eines hat danach gesungen.“"}
+        ]
+      }
+    ],
+    "e1_1_philippa": [
+      {
+        "handgriff": "befragen",
+        "person": "philippa",
+        "titel": "Nun ja",
+        "auftrag": "Philippa lobt nie. Bring sie trotzdem zum Reden.",
+        "schlussmiene": "ruhig",
+        "fund": "umschlag",
+        "satz": "Sie klappt ihre Tasche auf, genau so weit, dass ein Umschlag hindurchpasst. „Sie lesen es ja doch“, sagt sie. „Bitte ohne Schokolade an den Fingern.“",
+        "schritte": [
+          {"art": "ton", "text": "Philippa streicht über die Lehne vom Sofa und betrachtet ihren Handschuh. „Man lebt hier also mit Staub“, sagt sie.", "miene": "ruhig", "antworten": [{"text": "Das ist Puderzucker. Wir sind in einer Schokoladenfabrik.", "gut": 2, "antwort": "Sie kostet vorsichtig an ihrem Handschuh. „Nun ja“, sagt sie. Es ist das größte Lob des Abends.", "miene": "freundlich"}, {"text": "Ich habe heute wichtigere Fragen.", "gut": 1, "antwort": "„Dann stellen Sie sie im Stehen“, sagt sie. „Die Sessel sind mir zu weich.“", "miene": "ruhig"}, {"text": "Bei Ihnen drüben staubt es sicher nie.", "gut": 0, "antwort": "Ihre Augenbraue steigt so hoch, dass der Hut sich hebt.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Eine gute Praline macht beim Zubeißen ein Geräusch.“", "miene": "ruhig"}, {"text": "„Rot steht mir. Das ist einfach eine Tatsache.“", "miene": "freundlich"}, {"text": "„Diese Einladung hätte ich fast vergessen.“", "miene": "ruhig", "verrat": "erschrocken"}], "antwort": "„Ich habe sie jeden Abend gelesen“, sagt sie nach einer Weile. „Aus rein geschäftlichen Gründen. Einmal auch im Bett.“"}
+        ]
+      }
+    ],
+    "e1_2_florentin": [
+      {
+        "handgriff": "befragen",
+        "person": "florentin",
+        "titel": "Geschätzte Kundschaft",
+        "auftrag": "Florentin verkauft dir alles. Kauf ihm nichts ab.",
+        "satz": "Er setzt sich auf seinen Musterkoffer und ist auf einmal fast leise. „Also gut“, sagt er. „Ganz ohne Rabatt. Ich saß die ganze Zeit am Sprachrohr.“",
+        "schritte": [
+          {"art": "ton", "text": "Florentin klappt eine leere Schachtel auf. „Riechen Sie das? Der Duft der weiten Welt! Für Sie zum halben Preis.“", "miene": "freundlich", "antworten": [{"text": "Die Schachtel ist leer.", "gut": 0, "antwort": "Er schaut hinein, als hätte ihm das nie jemand gesagt. Der Schnurrbart hängt einen Moment lang.", "miene": "traurig"}, {"text": "Dann nehme ich die andere Hälfte vom Preis.", "gut": 2, "antwort": "Er rechnet, lacht laut und schüttelt dir die Hand. „Sie wären eine Gefahr für mein Geschäft! Fragen Sie, fragen Sie!“", "miene": "freundlich"}, {"text": "Heute bitte keine Schachteln.", "gut": 1, "antwort": "„Morgen dann“, sagt er und schreibt es sich wirklich auf.", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Bei Stadt, Land, Fluss kenne ich keine Gnade.“", "miene": "freundlich"}, {"text": "„Ich habe gegen Rosalie noch nie verloren.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„So ein Sprachrohr kitzelt am Ohr.“", "miene": "freundlich"}], "antwort": "„Heute“, sagt er. „Heute noch nie verloren. Also, seit eben. Es ist kompliziert, und ein Fluss namens Quitte kommt darin vor.“"}
+        ]
+      }
+    ],
+    "e1_2_eugenie": [
+      {
+        "handgriff": "befragen",
+        "person": "eugenie",
+        "titel": "Bitte gerade sitzen",
+        "auftrag": "Eugenie mag Ordnung. Deine Fragen auch?",
+        "schlussmiene": "ruhig",
+        "fund": "schachteldeckel",
+        "satz": "Sie zieht etwas aus dem Ärmelschoner, so klein gefaltet wie ein Geheimnis. „Das ist nur Altpapier“, sagt sie. „Ich hebe es auf, damit es nicht herumliegt.“",
+        "schritte": [
+          {"art": "ton", "text": "Eugenie rückt ihren Stuhl zurecht, dann deinen, dann dich. „Frage eins“, sagt sie und schreibt schon die Zahl hin.", "miene": "ruhig", "antworten": [{"text": "Ich habe drei Fragen, alle gleich lang.", "gut": 2, "antwort": "Ihr Lächeln ist so kurz, dass man es beinahe verpasst. „Endlich jemand, der sich vorbereitet“, sagt sie.", "miene": "freundlich"}, {"text": "Wo fange ich denn an?", "gut": 1, "antwort": "„Vorn“, sagt sie. „Dafür ist es da.“", "miene": "ruhig"}, {"text": "Ich frage, wie es mir gerade einfällt.", "gut": 0, "antwort": "Sie streicht die Zahl wieder durch. Mit dem Lineal.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Süßes habe ich nie besonders gemocht.“", "miene": "ruhig", "verrat": "traurig"}, {"text": "„Die dritte Stufe knarrt, und zwar seit dem Umbau.“", "miene": "ruhig"}, {"text": "„Pünktlichkeit ist die höflichste Art zu warten.“", "miene": "freundlich"}], "antwort": "„Man hat mich nie gefragt“, sagt sie und rückt den Bleistift gerade. „Als Kind schon. Danach hat man es wohl vergessen.“"}
+        ]
+      }
+    ],
+    "e1_3_rosalie": [
+      {
+        "handgriff": "befragen",
+        "person": "rosalie",
+        "titel": "Nur noch ein Blatt",
+        "auftrag": "Rosalie malt, während sie redet. Stör sie nicht.",
+        "schlussmiene": "ruhig",
+        "fund": "postkarte",
+        "satz": "Sie legt den Pinsel quer über das Glas. „Die Karte hängt sonst über meinem Tisch“, sagt sie. „Mit dem Bild nach vorn. Hinten schaue ich nicht mehr hin.“",
+        "schritte": [
+          {"art": "ton", "text": "Rosalie malt gerade eine Biene auf eine Praline. „Nicht bewegen“, flüstert sie. Es ist nicht klar, ob sie dich meint oder die Biene.", "miene": "ruhig", "antworten": [{"text": "Es ist doch nur eine Praline.", "gut": 0, "antwort": "Der Pinsel bleibt in der Luft stehen. „Nur“, sagt sie. Mehr sagt sie eine ganze Weile nicht.", "miene": "aergerlich"}, {"text": "Ich warte, bis sie losfliegt.", "gut": 2, "antwort": "Sie lacht so, dass der Tisch wackelt, und die Biene bekommt einen siebten Fuß. „Der bleibt“, sagt sie. „Zur Erinnerung an Sie.“", "miene": "freundlich"}, {"text": "Wie lange dauert das noch?", "gut": 1, "antwort": "„Fast fertig“, sagt sie. Das sagt sie immer.", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Blau ist Lila, das sich noch nicht traut.“", "miene": "freundlich"}, {"text": "„Mein Name muss nirgends draufstehen.“", "miene": "freundlich", "verrat": "traurig"}, {"text": "„Die schönsten Blumen isst man zuerst.“", "miene": "ruhig"}], "antwort": "„Ganz klein würde reichen“, sagt sie. „Unten, am Rand. Wo man ihn nur findet, wenn man wirklich hinschaut.“"}
+        ]
+      }
+    ],
+    "e1_3_balduin": [
+      {
+        "handgriff": "befragen",
+        "person": "balduin",
+        "titel": "Hier ist Licht",
+        "auftrag": "Balduin hat Zeit und Kakao. Hab du auch Zeit.",
+        "satz": "Er wischt mit dem Schalzipfel über das Glas vom Druckmesser. „Der Zeiger und ich“, sagt er, „wir haben heute gut aufeinander aufgepasst.“",
+        "schritte": [
+          {"art": "ton", "text": "Balduin schiebt dir einen Hocker hin und legt noch ein Kissen darauf. „Ist Ihnen warm genug?“, fragt er. „Man fragt so schlecht mit kalten Füßen.“", "miene": "freundlich", "antworten": [{"text": "Danke. Und wer fragt eigentlich Sie das?", "gut": 2, "antwort": "Er vergisst, den Kakao umzurühren. „Das hat noch keiner“, brummt er. „Mir ist warm. Jetzt schon.“", "miene": "freundlich"}, {"text": "Es geht schon.", "gut": 1, "antwort": "Er legt dir trotzdem eine Decke um. Sie riecht nach Hund und nach Winter.", "miene": "freundlich"}, {"text": "Kommen wir bitte zur Sache.", "gut": 0, "antwort": "Er nimmt das Kissen wieder weg, sehr höflich.", "miene": "traurig"}]},
+          {"art": "schweigen", "text": "„Der Kaspar ist ein guter Junge“, sagt er und schaut lange auf den Zeiger.", "miene": "ruhig", "sekunden": 6, "zeilen": ["„Er redet mit dem Kessel wie mit einem Pferd.“", "Sein Schlüsselbund klimpert, obwohl er ganz still sitzt.", "„Man schwärzt keinen an, der einem Kohlen bringt.“"], "antwort": "„Nichts für ungut“, sagt er und singt leise eine halbe Strophe.", "satz": "„Sie können gut warten“, sagt er. „Das lernt man sonst nur nachts. Dann sollen Sie es auch hören.“"}
+        ]
+      }
+    ],
+    "e3_3_finchen": [
+      {
+        "handgriff": "befragen",
+        "person": "finchen",
+        "titel": "Großes Ehrenwort",
+        "auftrag": "Finchen hat etwas versprochen. Es kitzelt sie sehr.",
+        "fund": "gurke",
+        "satz": "Sie holt so tief Luft, dass die Löffel klappern. „Es ist nichts Schlimmes“, sagt sie. „Es ist nur sauer.“",
+        "schritte": [
+          {"art": "ton", "text": "„Politur?“, fragt Finchen viel zu laut. „Welche Politur? Ich weiß nichts von Politur. Ich weiß nicht einmal, wie man es schreibt.“", "miene": "erschrocken", "antworten": [{"text": "Dann frage ich eben Valentin.", "gut": 0, "antwort": "„Nein!“, ruft sie und hält dich am Ärmel fest. An deinem Ärmel ist jetzt Honig.", "miene": "erschrocken"}, {"text": "Müssen Sie danach auch so lange die Hände waschen?", "gut": 2, "antwort": "Sie riecht an ihren Fingern und nickt. „Drei Tage“, flüstert sie. „Sogar der Vanille ist es aufgefallen.“", "miene": "freundlich"}, {"text": "Sie dürfen es mir ruhig sagen.", "gut": 1, "antwort": "„Das hat meine Oma auch immer gesagt“, sagt sie. „Und dann gab es Ärger.“", "miene": "misstrauisch"}]},
+          {"art": "schweigen", "text": "Finchen presst die Lippen zusammen und schaut überallhin, nur nicht zum Marmorsaal.", "miene": "misstrauisch", "sekunden": 7, "zeilen": ["„Schönes Wetter heute.“", "„Also, draußen. Unter dem Schnee.“", "„Montags ist übrigens Markt.“"], "antwort": "„Puh“, sagt sie. „Jetzt hätte ich es beinahe gesagt.“", "satz": "„Na gut!“, platzt sie heraus. „Aber nur, weil Sie so laut schweigen!“"}
+        ]
+      }
+    ],
+    "e3_3_philippa": [
+      {
+        "handgriff": "befragen",
+        "person": "philippa",
+        "titel": "Unter Fachleuten",
+        "auftrag": "Philippa weiß etwas über Mäuse. Bleib höflich.",
+        "schlussmiene": "ruhig",
+        "fund": "schokolade",
+        "fundfarbe": "B07B4A",
+        "satz": "Sie faltet ihre Handschuhe zusammen, Finger auf Finger. „Es bleibt unter uns und unter dem Sofa“, sagt sie. „Eugenie ist nämlich keine schlechte Kundin.“",
+        "schritte": [
+          {"art": "ton", "text": "„Über Freundinnen spreche ich nicht“, sagt Philippa. „Über Konkurrentinnen gern. Nur ist sie dummerweise beides.“", "miene": "ruhig", "antworten": [{"text": "Dann erzählen Sie mir von der Konkurrentin.", "gut": 2, "antwort": "Sie schaut dich zum ersten Mal richtig an. „Nun ja“, sagt sie. „So geht es natürlich.“", "miene": "freundlich"}, {"text": "Sie müssen aber aussagen.", "gut": 0, "antwort": "„Müssen muss ich nur zum Friseur“, sagt sie.", "miene": "aergerlich"}, {"text": "Ich verstehe. Freundschaft ist wichtig.", "gut": 1, "antwort": "„Unsinn“, sagt sie. „Nougat ist wichtig.“ Dann hält sie sich schnell den Handschuh vor den Mund.", "miene": "erschrocken"}]},
+          {"art": "gesicht", "saetze": [{"text": "„In meiner Fabrik wohnen drei Mäuse. Mit Vertrag.“", "miene": "freundlich"}, {"text": "„Eugenie und ich reden nur über das Wetter.“", "miene": "ruhig", "verrat": "erschrocken"}, {"text": "„Schulfreundinnen erkennt man am Pausenbrot.“", "miene": "ruhig"}], "antwort": "„Seit vierzig Jahren reden wir über das Wetter“, sagt sie leise. „Es war fast immer schön.“"}
+        ]
+      }
+    ]
+  }
+}

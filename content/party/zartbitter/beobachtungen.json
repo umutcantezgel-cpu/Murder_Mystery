@@ -1,0 +1,710 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Beobachtungen der Zeugen. Jede gehört zur Zeitleiste des Abends (beleg). Kanal: pflichtgespraech = darf am Tisch erzählt werden (nur pfadneutral, Regel P-1); verborgen = steht im Dossier unter „Was ich verberge“ und erreicht den Kommissar nur über eine Entscheidung oder den Bonus-Hinweis; erzaehler = kommt über den Erzähler. Ein Trenner unterscheidet den Pfad einer Kernperson; jede hat genau einen Zeugen. Im Pfad eugenie fehlt Valentin im Nebel aus einem harmlosen Grund: Borsten und eine angebissene Schürze verraten, wo er wirklich war.",
+  "beobachtungen": [
+    {
+      "id": "b_detektiv_nebel",
+      "wer": "detective",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "erzaehler",
+      "text": "Du weißt: Um halb zehn kam der Nebel, und zwanzig Minuten lang musste jeder an seinem Platz bleiben. Danach war der Fabrikant tot.",
+      "beleg": {
+        "zeitleiste": [
+          "z_nebel",
+          "z_fund"
+        ]
+      }
+    },
+    {
+      "id": "b_finchen_marmor",
+      "wer": "finchen",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Nebel goss Valentin im Marmorsaal Schokolade auf den Tisch und fing an zu schaben. Finchen stand nebenan, nur eine dünne Wand weiter.",
+      "duText": "Kurz vor dem Nebel goss Valentin im Marmorsaal Schokolade auf den Tisch und fing an zu schaben. Du hast nebenan gestanden, nur eine dünne Wand weiter.",
+      "beleg": {
+        "zeitleiste": [
+          "z_marmor"
+        ]
+      }
+    },
+    {
+      "id": "b_finchen_essig",
+      "wer": "finchen",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Valentin geht dreimal am Tag an die Dose mit der Politur. Danach riecht er nach Essig und sieht sehr zufrieden aus.",
+      "duText": "Du hast bemerkt: Valentin geht dreimal am Tag an die Dose mit der Politur. Danach riecht er nach Essig und sieht sehr zufrieden aus.",
+      "beleg": {
+        "gegenstand": [
+          "politurdose"
+        ]
+      }
+    },
+    {
+      "id": "b_finchen_nebel_frueh",
+      "wer": "finchen",
+      "pfade": [
+        "rosalie",
+        "kaspar"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel hörte sie nebenan die ganze Zeit Valentins Spachtel. Dazu summte er seinen Walzer, sechsmal von vorn.",
+      "duText": "Im Nebel hast du nebenan die ganze Zeit Valentins Spachtel gehört. Dazu summte er seinen Walzer, sechsmal von vorn.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "valentin",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "valentin"
+      ],
+      "trenner": "valentin",
+      "grundVerborgen": "Valentin probiert alles, was sie erfindet. Sie will ihn nicht verraten."
+    },
+    {
+      "id": "b_finchen_nebel_spaet",
+      "wer": "finchen",
+      "pfade": [
+        "valentin"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel verstummte Valentins Spachtel nach zwei Minuten. Er kam kurz vor dem Ende zurück. Danach fehlte an seinem Spachtel eine Ecke.",
+      "duText": "Im Nebel hast du gehört, wie Valentins Spachtel nach zwei Minuten verstummte. Er kam kurz vor dem Ende zurück. Danach fehlte an seinem Spachtel eine Ecke.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "valentin",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "valentin"
+      ],
+      "trenner": "valentin",
+      "grundVerborgen": "Valentin probiert alles, was sie erfindet. Sie will ihn nicht verraten."
+    },
+    {
+      "id": "b_finchen_nebel_borsten",
+      "wer": "finchen",
+      "pfade": [
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel verstummte Valentins Spachtel nach zwei Minuten. Er kam kurz vor dem Ende zurück. An seiner Hose klebten Borsten, und ein Stück seiner Schürze war angebissen.",
+      "duText": "Im Nebel hast du gehört, wie Valentins Spachtel nach zwei Minuten verstummte. Er kam kurz vor dem Ende zurück. An seiner Hose klebten Borsten, und ein Stück seiner Schürze war angebissen.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "valentin",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "valentin"
+      ],
+      "trenner": "valentin",
+      "grundVerborgen": "Valentin probiert alles, was sie erfindet. Sie will ihn nicht verraten."
+    },
+    {
+      "id": "b_finchen_gurken",
+      "wer": "finchen",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "In Valentins Dose mit der Politur sind saure Gurken. Finchen holt ihm jeden Montag neue vom Markt. Dafür hebt er im Kühlraum nie das weiße Tuch hoch.",
+      "duText": "In Valentins Dose mit der Politur sind saure Gurken. Du holst ihm jeden Montag neue vom Markt. Dafür hebt er im Kühlraum nie das weiße Tuch hoch.",
+      "beleg": {
+        "gegenstand": [
+          "politurdose"
+        ]
+      },
+      "belastet": [
+        "valentin"
+      ],
+      "widerlegt": [
+        "luege_valentin_dose",
+        "luege_finchen_tuch"
+      ],
+      "grundVerborgen": "Sonst hebt doch noch jemand das weiße Tuch hoch."
+    },
+    {
+      "id": "b_florentin_rohr",
+      "wer": "florentin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Nebel rief Rosalie durch das Sprachrohr: „Stadt, Land, Fluss!“ Florentin saß am anderen Ende, im Musterzimmer.",
+      "duText": "Kurz vor dem Nebel rief Rosalie durch das Sprachrohr: „Stadt, Land, Fluss!“ Du hast am anderen Ende gesessen, im Musterzimmer.",
+      "beleg": {
+        "zeitleiste": [
+          "z_rohr"
+        ]
+      }
+    },
+    {
+      "id": "b_florentin_igel",
+      "wer": "florentin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Auf Rosalies Blechkasten sitzt ein Igel aus Marzipan. Als Florentin am Nachmittag hineinschauen wollte, sagte sie: „Der beißt.“",
+      "duText": "Auf Rosalies Blechkasten sitzt ein Igel aus Marzipan. Als du am Nachmittag hineinschauen wolltest, sagte sie: „Der beißt.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_kasten"
+        ]
+      }
+    },
+    {
+      "id": "b_florentin_danach",
+      "wer": "florentin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Nebel setzte Rosalie ihrem Marzipanschloss einen Turm auf. Die Malstube verließ sie erst, als alle nach dem Fabrikanten suchten.",
+      "duText": "Nach dem Nebel hast du gesehen, wie Rosalie ihrem Marzipanschloss einen Turm aufsetzte. Die Malstube verließ sie erst, als alle nach dem Fabrikanten suchten.",
+      "beleg": {
+        "zeitleiste": [
+          "z_raeumen"
+        ]
+      }
+    },
+    {
+      "id": "b_florentin_nebel_frueh",
+      "wer": "florentin",
+      "pfade": [
+        "kaspar",
+        "valentin",
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel spielte Rosalie mit ihm durch das Sprachrohr, ohne eine Pause. Sie gewann siebenmal, einmal mit einem Fluss namens Quitte.",
+      "duText": "Im Nebel hast du durch das Sprachrohr mit Rosalie gespielt, ohne eine Pause. Sie gewann siebenmal, einmal mit einem Fluss namens Quitte.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "rosalie",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "rosalie"
+      ],
+      "trenner": "rosalie",
+      "grundVerborgen": "Rosalie hat ihm einen Eiffelturm gemalt und keine Fragen gestellt. Über den Nebel sagt er nur, dass gespielt wurde."
+    },
+    {
+      "id": "b_florentin_nebel_spaet",
+      "wer": "florentin",
+      "pfade": [
+        "rosalie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel kam aus dem Sprachrohr nur noch ein Pfeifen. Elfmal rief er: „Stadt mit K!“ Elfmal gab Rosalie keine Antwort.",
+      "duText": "Im Nebel hast du aus dem Sprachrohr nur noch ein Pfeifen gehört. Elfmal hast du gerufen: „Stadt mit K!“ Elfmal gab Rosalie keine Antwort.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "rosalie",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "rosalie"
+      ],
+      "trenner": "rosalie",
+      "grundVerborgen": "Rosalie hat ihm einen Eiffelturm gemalt und keine Fragen gestellt. Über den Nebel sagt er nur, dass gespielt wurde."
+    },
+    {
+      "id": "b_florentin_sprueche",
+      "wer": "florentin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Die kleinen Sprüche in den Pralinen schreibt Rosalie. Sie hat es ihm erzählt, und dafür weiß sie etwas über Paris.",
+      "duText": "Die kleinen Sprüche in den Pralinen schreibt Rosalie. Sie hat es dir erzählt, und dafür weiß sie etwas über dich und Paris.",
+      "beleg": {
+        "gegenstand": [
+          "blechkasten"
+        ]
+      },
+      "belastet": [
+        "rosalie"
+      ],
+      "widerlegt": [
+        "luege_rosalie_kasten"
+      ],
+      "grundVerborgen": "Dann müsste auch er etwas zugeben."
+    },
+    {
+      "id": "b_balduin_rad",
+      "wer": "balduin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Nebel ging Kaspar im Kesselhaus an das große Rad. Balduin saß vor dem Druckmesser, und dort sieht man jede Drehung.",
+      "duText": "Kurz vor dem Nebel ging Kaspar im Kesselhaus an das große Rad. Du hast vor dem Druckmesser gesessen, und dort sieht man jede Drehung.",
+      "beleg": {
+        "zeitleiste": [
+          "z_zeiger"
+        ]
+      }
+    },
+    {
+      "id": "b_balduin_glocke",
+      "wer": "balduin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Die kleine Glocke am großen Kessel bimmelte ein einziges Mal, sechs Minuten nach Beginn des Nebels. Sie bimmelt nur, wenn jemand den Hahn aufdreht.",
+      "duText": "Die kleine Glocke am großen Kessel hast du ein einziges Mal bimmeln gehört, sechs Minuten nach Beginn des Nebels. Sie bimmelt nur, wenn jemand den Hahn aufdreht.",
+      "beleg": {
+        "zeitleiste": [
+          "z_glocke"
+        ]
+      }
+    },
+    {
+      "id": "b_balduin_grunzen",
+      "wer": "balduin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Hinter den Kohlen im Kesselhaus grunzt es. Kaspar sagt, das sei der Kessel. Ein Kessel schmatzt aber nicht.",
+      "duText": "Hinter den Kohlen im Kesselhaus hast du es grunzen gehört. Kaspar sagt, das sei der Kessel. Ein Kessel schmatzt aber nicht.",
+      "beleg": {
+        "gegenstand": [
+          "bretterwand"
+        ]
+      }
+    },
+    {
+      "id": "b_balduin_danach",
+      "wer": "balduin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Nebel trugen Kaspar und Valentin Säcke ins Kakaolager. Beide blieben länger, als zwei Säcke brauchen.",
+      "duText": "Nach dem Nebel hast du Kaspar und Valentin Säcke ins Kakaolager tragen sehen. Beide blieben länger, als zwei Säcke brauchen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_raeumen"
+        ]
+      }
+    },
+    {
+      "id": "b_balduin_nebel_frueh",
+      "wer": "balduin",
+      "pfade": [
+        "rosalie",
+        "valentin",
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel sank der Zeiger am Druckmesser jede Minute um einen Strich. Das geht nur, wenn Kaspar am Rad steht, und zwar zwanzig Minuten lang.",
+      "duText": "Im Nebel hast du den Zeiger am Druckmesser jede Minute um einen Strich sinken sehen. Das geht nur, wenn Kaspar am Rad steht, und zwar zwanzig Minuten lang.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "kaspar",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "kaspar"
+      ],
+      "trenner": "kaspar",
+      "grundVerborgen": "Kaspar ist sein Freund. Er will erst sicher sein."
+    },
+    {
+      "id": "b_balduin_nebel_spaet",
+      "wer": "balduin",
+      "pfade": [
+        "kaspar"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel blieb der Zeiger am Druckmesser nach zwei Strichen stehen. Erst kurz vor dem Ende sank er weiter. Danach stand Kaspars Weste offen.",
+      "duText": "Im Nebel hast du den Zeiger am Druckmesser nach zwei Strichen stehen bleiben sehen. Erst kurz vor dem Ende sank er weiter. Danach stand Kaspars Weste offen.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "kaspar",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "kaspar"
+      ],
+      "trenner": "kaspar",
+      "grundVerborgen": "Kaspar ist sein Freund. Er will erst sicher sein."
+    },
+    {
+      "id": "b_balduin_schwein",
+      "wer": "balduin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Hinter den Kohlen wohnt ein Schwein namens Trüffel. Balduin nimmt es nachts auf seine Runde mit, denn zu zweit ist es nicht so dunkel.",
+      "duText": "Hinter den Kohlen wohnt ein Schwein namens Trüffel. Du nimmst es nachts auf deine Runde mit, denn zu zweit ist es nicht so dunkel.",
+      "beleg": {
+        "gegenstand": [
+          "bretterwand"
+        ]
+      },
+      "belastet": [
+        "kaspar"
+      ],
+      "widerlegt": [
+        "luege_kaspar_grunzen",
+        "luege_balduin_dunkel"
+      ],
+      "grundVerborgen": "Dann müsste er auch das mit der Dunkelheit erklären."
+    },
+    {
+      "id": "b_philippa_klingel",
+      "wer": "philippa",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Nebel setzte sich Eugenie im Kontor an die Rechenmaschine. Bei jeder Summe klingelt sie. Philippa saß nebenan im Salon.",
+      "duText": "Kurz vor dem Nebel setzte sich Eugenie im Kontor an die Rechenmaschine. Bei jeder Summe klingelt sie. Du hast nebenan im Salon gesessen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_rechnen"
+        ]
+      }
+    },
+    {
+      "id": "b_philippa_maeuse",
+      "wer": "philippa",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Eugenie klagt über Mäuse und schreibt sie jeden Monat ins Kassenbuch. In der ganzen Fabrik hat aber noch niemand eine Maus gesehen.",
+      "duText": "Du hast bemerkt: Eugenie klagt über Mäuse und schreibt sie jeden Monat ins Kassenbuch. In der ganzen Fabrik hat aber noch niemand eine Maus gesehen.",
+      "beleg": {
+        "gegenstand": [
+          "kassenbuch"
+        ]
+      }
+    },
+    {
+      "id": "b_philippa_danach",
+      "wer": "philippa",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Nebel stellte Eugenie ihre Kassenbücher neu auf. Dabei standen sie schon vorher auf den Millimeter genau.",
+      "duText": "Nach dem Nebel hast du Eugenie ihre Kassenbücher neu aufstellen sehen. Dabei standen sie schon vorher auf den Millimeter genau.",
+      "beleg": {
+        "zeitleiste": [
+          "z_raeumen"
+        ]
+      }
+    },
+    {
+      "id": "b_philippa_nebel_ruhig",
+      "wer": "philippa",
+      "pfade": [
+        "rosalie",
+        "kaspar",
+        "valentin"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel klingelte Eugenies Rechenmaschine zweimal in jeder Minute, insgesamt vierzigmal. Dazwischen kaute jemand.",
+      "duText": "Im Nebel hast du Eugenies Rechenmaschine zweimal in jeder Minute klingeln gehört, insgesamt vierzigmal. Dazwischen kaute jemand.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "eugenie",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "eugenie"
+      ],
+      "trenner": "eugenie",
+      "grundVerborgen": "Eugenie hat in der Schule neben ihr gesessen und sie nie verraten. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_philippa_nebel_still",
+      "wer": "philippa",
+      "pfade": [
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel klingelte Eugenies Rechenmaschine nur dreimal. Dann war es still, bis kurz vor dem Ende. Da klingelte sie zehnmal schnell hintereinander.",
+      "duText": "Im Nebel hast du Eugenies Rechenmaschine nur dreimal klingeln gehört. Dann war es still, bis kurz vor dem Ende. Da klingelte sie zehnmal schnell hintereinander.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "eugenie",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "eugenie"
+      ],
+      "trenner": "eugenie",
+      "grundVerborgen": "Eugenie hat in der Schule neben ihr gesessen und sie nie verraten. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_philippa_einladung",
+      "wer": "philippa",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "In ihrer Einladung schrieb der Fabrikant: „Ab morgen gehört die Fabrik nicht mehr mir.“ Wem sie dann gehört, schrieb er nicht.",
+      "duText": "In deiner Einladung schrieb der Fabrikant: „Ab morgen gehört die Fabrik nicht mehr mir.“ Wem sie dann gehört, schrieb er nicht.",
+      "beleg": {
+        "zeitleiste": [
+          "z_brief"
+        ]
+      },
+      "grundVerborgen": "Eine Konkurrentin gibt nicht zu, dass sie vor Neugier kaum schlafen konnte."
+    },
+    {
+      "id": "b_philippa_nougat",
+      "wer": "philippa",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Eugenie bekommt jeden Monat drei Pfund Nougat von der Firma Prinz. Philippa bringt es ihr am Freitag, wenn sie ohnehin mit ihrem falschen Bart unterwegs ist.",
+      "duText": "Eugenie bekommt jeden Monat drei Pfund Nougat von deiner Firma. Du bringst es ihr am Freitag, wenn du ohnehin mit deinem falschen Bart unterwegs bist.",
+      "beleg": {
+        "gegenstand": [
+          "kassenbuch"
+        ]
+      },
+      "belastet": [
+        "eugenie"
+      ],
+      "widerlegt": [
+        "luege_eugenie_maeuse",
+        "luege_philippa_bart"
+      ],
+      "grundVerborgen": "Eugenie hat in der Schule neben ihr gesessen und sie nie verraten. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_eugenie_haken",
+      "wer": "eugenie",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Um Viertel nach acht hing der Goldene Löffel noch über dem Kamin im Probiersaal. Dort kam jeder vorbei, und niemand passte auf.",
+      "duText": "Um Viertel nach acht hast du den Goldenen Löffel noch über dem Kamin im Probiersaal gesehen. Dort kam jeder vorbei, und niemand passte auf.",
+      "beleg": {
+        "zeitleiste": [
+          "z_haken"
+        ]
+      }
+    },
+    {
+      "id": "b_valentin_kessel",
+      "wer": "valentin",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Am Nachmittag wurde der große Kessel im Gießsaal gefüllt, mit vierhundert Litern dunkler Schokolade. Sie bleibt die ganze Nacht warm und flüssig.",
+      "duText": "Am Nachmittag hast du mit dem Fabrikanten den großen Kessel im Gießsaal gefüllt, mit vierhundert Litern dunkler Schokolade. Sie bleibt die ganze Nacht warm und flüssig.",
+      "beleg": {
+        "zeitleiste": [
+          "z_guss"
+        ]
+      }
+    },
+    {
+      "id": "b_rosalie_boden",
+      "wer": "rosalie",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Um fünf nach zehn öffnete sie die Tür zum Gießsaal. Der Boden war voll Schokolade, glatt wie ein Spiegel. In der Mitte saß der Fabrikant, und nirgends war eine Fußspur.",
+      "duText": "Um fünf nach zehn hast du die Tür zum Gießsaal geöffnet. Der Boden war voll Schokolade, glatt wie ein Spiegel. In der Mitte saß der Fabrikant, und nirgends war eine Fußspur.",
+      "beleg": {
+        "zeitleiste": [
+          "z_fund"
+        ]
+      }
+    },
+    {
+      "id": "b_kaspar_rede",
+      "wer": "kaspar",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Beim Essen hielt der Fabrikant sein blaues Rezeptbuch hoch. Er sagte: „Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.“",
+      "duText": "Beim Essen hielt der Fabrikant sein blaues Rezeptbuch hoch, genau über deiner Suppe. Er sagte: „Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_rede"
+        ]
+      }
+    },
+    {
+      "id": "b_rosalie_spiel",
+      "wer": "rosalie",
+      "pfade": [
+        "kaspar",
+        "valentin",
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel spielte sie mit Florentin durch das Sprachrohr. Den Fluss Quitte hat sie erfunden, und dazu steht sie.",
+      "duText": "Im Nebel hast du mit Florentin durch das Sprachrohr gespielt. Den Fluss Quitte hast du erfunden, und dazu stehst du.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "rosalie",
+          "ort": "am_sprachrohr",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Wer nach dem Spiel fragt, kommt in die Malstube und sieht den Igel."
+    },
+    {
+      "id": "b_kaspar_drehen",
+      "wer": "kaspar",
+      "pfade": [
+        "rosalie",
+        "valentin",
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel stand er am großen Rad und drehte, jede Minute ein Stück. Dabei sagte er immer wieder, dass alles gut wird.",
+      "duText": "Im Nebel hast du am großen Rad gestanden und gedreht, jede Minute ein Stück. Dabei hast du immer wieder gesagt, dass alles gut wird.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "kaspar",
+          "ort": "am_grossen_rad",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, zu wem er das gesagt hat."
+    },
+    {
+      "id": "b_eugenie_summen",
+      "wer": "eugenie",
+      "pfade": [
+        "rosalie",
+        "kaspar",
+        "valentin"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel saß sie an der Rechenmaschine und rechnete vierzig Summen. Nach jeder Summe aß sie ein Stück Nougat.",
+      "duText": "Im Nebel hast du an der Rechenmaschine gesessen und vierzig Summen gerechnet. Nach jeder Summe hast du ein Stück Nougat gegessen.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "eugenie",
+          "ort": "an_der_rechenmaschine",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, woher der Nougat kommt."
+    },
+    {
+      "id": "b_valentin_walzer",
+      "wer": "valentin",
+      "pfade": [
+        "rosalie",
+        "kaspar"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel schabte er Schokolade auf dem Marmortisch und summte seinen Walzer. Die Schokolade ist gelungen, und er durfte sie leider kosten.",
+      "duText": "Im Nebel hast du Schokolade auf dem Marmortisch geschabt und deinen Walzer gesummt. Die Schokolade ist gelungen, und du durftest sie leider kosten.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "valentin",
+          "ort": "am_marmortisch",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Wer sich im Marmorsaal umsieht, findet auch die Dose."
+    },
+    {
+      "id": "b_valentin_schwein",
+      "wer": "valentin",
+      "pfade": [
+        "eugenie"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Nebel lief er auf den Hof und fing ein Schwein ein, das sich losgerissen hatte. Zum Dank fraß es ein Stück von seiner Schürze.",
+      "duText": "Im Nebel bist du auf den Hof gelaufen und hast ein Schwein eingefangen, das sich losgerissen hatte. Zum Dank fraß es ein Stück von deiner Schürze.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "valentin",
+          "ort": "am_schneemann",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "eigenwissen": true,
+      "entlastet": [
+        "valentin"
+      ],
+      "grundVerborgen": "Das Schwein gehört Kaspar, und Valentin will ihn nicht verraten. Lieber sieht er selbst verdächtig aus."
+    }
+  ]
+}
