@@ -133,6 +133,9 @@ void main() {
       }
       expect(find.text('zu viert'), findsWidgets);
       expect(meta.kasse, '4.abend.lachen.1');
+      // Auch fett steht „Den ganzen Abend“ ganz in seiner Kachel.
+      final wort = t.renderObject<RenderBox>(find.descendant(of: find.byKey(const ValueKey('zeit-abend')), matching: find.byType(RichText)).last);
+      expect(wort.getMaxIntrinsicHeight(wort.size.width), lessThanOrEqualTo(wort.size.height));
       final karte = t.widget<Einlasskarte>(find.byKey(const ValueKey('karte-0')));
       expect(karte.druck.leute, 'zu viert');
       expect(karte.druck.womit, 'Jeder am eigenen');

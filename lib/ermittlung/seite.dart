@@ -25,6 +25,7 @@ import '../handgriffe/raetsel_szene.dart';
 import '../handgriffe/rahmen.dart' show HandgriffAuflage;
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -216,6 +217,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
     _uhr = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
+      if (_wach) _zaehleStillstand();
     });
     Stimmlager.instanz
       ..vorbereiten(_k.id, danach: widget.geladen.danach?.id)
@@ -281,6 +283,29 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   bool _holt = false;
+
+  /// Wie viele Sekunden man schon durch die Welt läuft, ohne dass etwas Neues dazukam. Dann schaut unter dem Zettel ein
+  /// Umschlag mit Hilfe hervor.
+  int _stillstand = 0, _bisher = 0;
+  static const _stocktNach = 75;
+
+  void _zaehleStillstand() {
+    if (_stand.fortschritt != _bisher) {
+      _bisher = _stand.fortschritt;
+      if (_stillstand >= _stocktNach) setState(() {});
+      _stillstand = 0;
+    } else if (_fenster == null && _szene == null && _gang == null && !_titelbild && ++_stillstand == _stocktNach) {
+      setState(() {});
+      if (_hilfeLiegtBereit) Klang.instanz.spiele('zettel', laut: 0.5);
+    }
+  }
+
+  /// Unter Siegel bleibt man mit seinem Rätsel allein, und wo der nächste Schritt schon dasteht, hilft kein Umschlag mehr.
+  bool get _hilfeLiegtBereit {
+    if (_stillstand < _stocktNach || _stand.siegelHeil) return false;
+    final z = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
+    return z != null && (_stand.mehrHilfe(z) || !_stand.gefuehrt(z));
+  }
 
   /// Lädt die Stimmen, sobald sie da sind.
   Future<void> _holeStimme() async {
@@ -1318,6 +1343,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                                         stand: _stand,
                                         merk: _zielMerk,
                                         onTap: _ziele,
+                                        hilfe: _hilfeLiegtBereit,
                                         sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : null,
                                       ),
                                     ),

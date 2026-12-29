@@ -2203,6 +2203,12 @@ abstract class L {
   /// **'Aufheben'**
   String get ziel_aufheben;
 
+  /// Knopf in der Spielwelt am Spieleabend, wenn nichts in Reichweite ist und mehrere Spuren zur Wahl stehen: Die Figur geht von selbst zur nächsten. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zur nächsten Spur'**
+  String get ziel_naechste_spur;
+
   /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
   ///
   /// In de, this message translates to:
@@ -3364,7 +3370,7 @@ abstract class L {
   /// No description provided for @party_zug_chancen.
   ///
   /// In de, this message translates to:
-  /// **'Vor dem Wurf · Bonus +{mod}'**
+  /// **'Vor dem Wurf · Bonus {mod}'**
   String party_zug_chancen(String mod);
 
   /// No description provided for @party_zug_garantie.
@@ -12726,6 +12732,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Noch eine Hilfe'**
   String get ermittlung_mehr_hilfe;
+
+  /// Umschlag unter dem Zettel mit dem Ziel, wenn man lange nichts Neues gefunden hat. Ein Druck öffnet die Ziele mit den Hilfen
+  ///
+  /// In de, this message translates to:
+  /// **'Steckst du fest? Hier liegt eine Hilfe.'**
+  String get ermittlung_stockt;
 
   /// No description provided for @ermittlung_nachhaken.
   ///
@@ -26662,6 +26674,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ein paar Wörter sind schon weg.'**
   String get handgriff_kuerzen_tipp_streich;
+
+  /// Man stellt aus drei Papierstreifen eine Frage zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an den Streifen, bis die Frage stimmt.'**
+  String get handgriff_fragestreifen_auftrag;
+
+  /// Erste Hilfe bei den Fragestreifen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.'**
+  String get handgriff_fragestreifen_hilfe;
+
+  /// Tipp bei den Fragestreifen, der Streifen leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Streifen steht noch das falsche Stück.'**
+  String get handgriff_fragestreifen_tipp;
 
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///

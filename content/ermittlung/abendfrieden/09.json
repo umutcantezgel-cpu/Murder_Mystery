@@ -309,7 +309,7 @@
     },
     {
      "id": "fragen9",
-     "text": "Vier Fragen auf einem Zettel",
+     "text": "Die Frage aufschreiben",
      "zeilen": [
       "Jutta setzt einen Haken dahinter. „Das ist gemein“, sagt sie anerkennend. „Das könnte von mir sein.“"
      ],
@@ -758,7 +758,7 @@
        "wer": "ich",
        "text": "Nur, wenn sie merkt, dass es eine ist."
       },
-      "Jutta nimmt den Stift. Ihre Augen werden sehr schmal und sehr wach. So sah sie aus, wenn jemand die Quittung vergessen hatte. „Schreib vier auf“, sagt sie. „Dann streichen wir drei.“"
+      "Jutta nimmt den Stift. Ihre Augen werden sehr schmal und sehr wach. So sah sie aus, wenn jemand die Quittung vergessen hatte. „Schreib es auf, wie es dir auf der Zunge liegt“, sagt sie. „Dann streichen wir.“"
      ],
      "wenn": [
       "ereignis:e_stuhl9"
@@ -1073,11 +1073,9 @@
   },
   {
    "id": "r_frage",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Was fragt man jemanden, der nie lügt?",
-   "text": [
-    "Marcy schneidet alles heraus, was ihr gefährlich wird. Welche Frage lässt sie trotzdem durch?"
-   ],
+   "text": [],
    "hilfen": [
     "Die Frage muss freundlich klingen. So freundlich, dass niemand zur Schere greift.",
     "Wer Ja oder Nein sagt, muss das Rätsel kennen. Und das Rätsel kannte nur, wer es bestellt hat."
@@ -1085,15 +1083,43 @@
    "geloest": [
     "Eine Frage wie ein Stück Kuchen. Man nimmt sie, bevor man nachdenkt. Und dann steht man mit Krümeln da."
    ],
-   "loesung": [
-    1
-   ],
-   "optionen": [
-    "„Arbeiten Sie für das Kontor?“",
-    "„Hat Jutta das Rätsel eigentlich gelöst?“",
-    "„Warum haben Sie Halms Zettel zerschnitten?“",
-    "„Wo sind Sie an Silvester?“"
-   ]
+   "szene": {
+    "titel": "Was fragt man jemanden, der nie lügt?",
+    "auftrag": "Jutta spielt Marcy. Was sagst du als Nächstes?",
+    "handgriff": "kuerzen",
+    "ort": "besuch",
+    "wer": "jutta",
+    "anfang": "Eine Schere darf hier keiner haben. Jutta nimmt zwei Finger.",
+    "streich": "Streich alles, was nach einer Falle klingt.",
+    "zulang": "Schnipp. Da hätte sie schon geschnitten. Mach es freundlicher.",
+    "fehlt": [
+     "Schnipp. Das hättest du behalten müssen.",
+     "Halt. Jetzt klingt es wie ein Verhör. Ich kenne Verhöre."
+    ],
+    "saetze": [
+     {
+      "id": "gruss",
+      "lang": "Guten Abend, ich höre Sie jede Nacht, leider, und mir wird jedes Mal kalt.",
+      "kurz": "Guten Abend, ich höre Sie jede Nacht.",
+      "gut": "Das hört sie gern. Und es stimmt sogar."
+     },
+     {
+      "id": "klein",
+      "lang": "Ich habe nur eine ganz kleine Frage, und Sie sollten sich dafür besser hinsetzen.",
+      "kurz": "Ich habe nur eine ganz kleine Frage.",
+      "gut": "Klein ist gut. Vor klein hat keiner Angst.",
+      "frueh": "Ohne Guten Abend legt sie sofort auf. Das würde ich auch."
+     },
+     {
+      "id": "frage",
+      "lang": "Hat Jutta das Rätsel, übrigens von Ihnen bestellt, eigentlich gelöst?",
+      "kurz": "Hat Jutta das Rätsel eigentlich gelöst?",
+      "gut": "Jetzt sagt sie Ja oder Nein. Und beides darf sie gar nicht wissen.",
+      "frueh": "Zu früh. Erst muss sie nicken und an Kuchen denken."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

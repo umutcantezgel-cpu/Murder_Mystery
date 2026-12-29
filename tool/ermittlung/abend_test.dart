@@ -45,10 +45,10 @@ final _lang = Platform.environment['LANG_FASSUNG'] != null, _reihum = Platform.e
 
 void main() => abende(_umgebung['AKTE']?.split(',') ?? _akten);
 
-void abende(List<String> akten) {
+void abende(List<String> akten, {int? saat}) {
   _vorbereiten();
   for (final akte in akten) {
-    testWidgets(akte, (t) => _Abend(t, akte, Random(int.parse(_umgebung['SAAT'] ?? '1'))).spiele(), timeout: Timeout.none);
+    testWidgets(akte, (t) => _Abend(t, akte, Random(saat ?? int.parse(_umgebung['SAAT'] ?? '1'))).spiele(), timeout: Timeout.none);
   }
 }
 
@@ -131,6 +131,29 @@ class _Abend {
     if (Platform.environment['BILD'] != null) await _bild('${akte}_${platz ?? ''}_${_bilder++}');
   }
 
+  final _spuren = <String>[];
+  int _leer = 0;
+
+  /// Merkt sich die letzten Schritte für den Fall, dass es gleich nicht weitergeht.
+  void _merke(String was) {
+    _spuren.add(was);
+    if (_spuren.length > 30) _spuren.removeAt(0);
+    if (_spur) stdout.writeln('  $was');
+  }
+
+  /// In welchem Fenster die Wahl liegt, von innen nach außen.
+  String _kette() {
+    final e = primaryFocus?.context;
+    if (e is! Element) return '$primaryFocus';
+    final namen = <String>[e.widget.runtimeType.toString()];
+    e.visitAncestorElements((a) {
+      final n = a.widget.runtimeType.toString();
+      if (!n.startsWith(RegExp('_|Focus|Actions|Shortcuts|Semantics|Builder|Listen|Default|Inherited|Media|Theme|Padding|Key|Repaint|Pointer|Ignore|Offstage|Ticker|Stack|Positioned|Animated'))) namen.add(n);
+      return namen.length < 40;
+    });
+    return namen.join(' < ');
+  }
+
   Future<void> _bild(String name) => t.runAsync(() async {
         final b = await (t.renderObject(find.byType(RepaintBoundary).first) as RenderRepaintBoundary).toImage();
         final datei = File('build/bild/abend/$name.png')..createSync(recursive: true);
@@ -202,12 +225,13 @@ class _Abend {
         continue;
       }
       // Im langen Abend und am gemeinsamen Gerät gibt es je Runde viel mehr zu tun, bis es weitergeht.
-      if (n - seit > (_lang || _reihum ? 1200 : 260)) {
+      if (n - seit > (_lang || _reihum ? 1200 : _wild ? 600 : 260)) {
         final k = primaryFocus;
+        stdout.writeln('  Zuletzt: ${_spuren.join(', ')}\n  Die Wahl liegt in: ${_kette()}');
         await _fund('Hier geht es nicht weiter. Gewählt: ${k?.context is Element ? _name(k!.context! as Element) : k}. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
         break;
       }
-      if (_wild && _sitzung != null && zufall.nextInt(5) == 0) await _blind();
+      if (_wild && _sitzung != null && lage != 'einrichtung' && zufall.nextInt(5) == 0) await _blind();
       await _schritt(lage);
       if (t.takeException() case final f? when !(_ohneNetz && '$f'.contains('Unable to load asset: "assets/'))) await _fund('$f');
     }
@@ -233,7 +257,7 @@ class _Abend {
       // Den Abend wegwerfen darf auch der Blindeste hier nicht.
       final gefahr = _knoepfe().any((x) => x.$2.startsWith(RegExp('Abend (beenden|verlassen|abbrechen)|End (the )?evening|Leave')));
       final wurf = gefahr ? 0 : zufall.nextInt(9);
-      if (_spur) stdout.writeln('  blind: $wurf');
+      _merke('blind $wurf');
       if (wurf < 6) {
         await _taste(const [LogicalKeyboardKey.escape, LogicalKeyboardKey.enter, LogicalKeyboardKey.keyL, LogicalKeyboardKey.keyN, LogicalKeyboardKey.pageDown, LogicalKeyboardKey.enter][wurf]);
       } else if (wurf < 8) {
@@ -380,9 +404,14 @@ class _Abend {
       if (_online.dienst!.gaeste.length < gaeste || knoepfe.isEmpty) return _warte(10);
     }
     if (knoepfe.isEmpty) {
-      await _taste(LogicalKeyboardKey.enter);
+      if (++_leer == 12) {
+        stdout.writeln('  Kein Knopf zu erreichen, zuletzt: ${_spuren.join(', ')}\n  Die Wahl liegt in: ${_kette()}');
+        await _fund('Kein Knopf zu erreichen');
+      }
+      await _taste(const [LogicalKeyboardKey.enter, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp][_leer % 3]);
       return _warte(3);
     }
+    _leer = 0;
     // Am liebsten, was noch nie dran war; der Hauptknopf darf öfter, Schließen und Vorlesen seltener.
     double last(FocusNode x, String name) => ((_gedrueckt['$lage|${_kurz(name)}'] ?? 0) + 0.7 * (_gedrueckt[_kurz(name)] ?? 0)) * (MFokus.istHaupt(x) ? 0.34 : 1) + (MFokus.nebensache(x) ? 1.5 : 0) + zufall.nextDouble() * 0.3;
     final (knoten, name) = (knoepfe.map((x) => (last(x.$1, x.$2), x)).reduce((a, b) => a.$1 <= b.$1 ? a : b)).$2;
@@ -393,7 +422,7 @@ class _Abend {
     if (platz != null && oft > 3 && knoepfe.length > 1 && !MFokus.istHaupt(knoten) && !_knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')))) return _warte(12);
     // Alles gesehen auf dieser Seite im Abend: mit B wieder hinaus.
     if (oft > 3 && !MFokus.istHaupt(knoten) && _knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')))) {
-      if (_spur) stdout.writeln('  $lage: B');
+      _merke('$lage: B');
       await _taste(LogicalKeyboardKey.escape);
       return _warte(3);
     }
@@ -411,7 +440,7 @@ class _Abend {
       return;
     }
     _druecke += gedrueckt;
-    if (_spur) stdout.writeln('  $lage: $name ($gedrueckt)');
+    _merke('$lage: $name ($gedrueckt)');
     await _taste(LogicalKeyboardKey.enter);
     // Steht danach dasselbe da, braucht vielleicht etwas seine Zeit.
     await _warte(name == _zuletzt ? 40 : 3);

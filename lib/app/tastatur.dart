@@ -266,8 +266,13 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
   }
 
   /// Hält eine ganze Fläche den Fokus, weil sie selbst auf Tasten hört (ein Gespräch, ein Spiel), liegt von ihr aus in
-  /// keiner Richtung etwas. Dann geht es hinein, zu ihrem ersten Knopf.
-  static FocusNode? _hinein(FocusNode k) => k is FocusScopeNode || MFokus.inSzene(k) ? null : MFokus.hauptknopf(k, szene: false);
+  /// keiner Richtung etwas. Dann geht es hinein, zu ihrem ersten Knopf. Eine Szene, in der gerade niemand läuft, lässt die
+  /// Tasten durch: Aus ihr geht es zu den Knöpfen davor, sonst hinge die Wahl hinter ihnen fest.
+  static FocusNode? _hinein(FocusNode k) => switch (k) {
+        FocusScopeNode() => null,
+        _ when MFokus.inSzene(k) => switch (k.enclosingScope) { final bereich? => MFokus.hauptknopf(bereich, szene: false), null => null },
+        _ => MFokus.hauptknopf(k, szene: false),
+      };
 
   /// Eingabe: drückt den gewählten Knopf. Ohne Wahl rückt erst der Hauptknopf in
   /// den Rahmen, damit ein zweiter Druck keine Seite ungelesen überspringt.

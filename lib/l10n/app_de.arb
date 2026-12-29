@@ -801,6 +801,10 @@
   "ziel_untersuchen": "Untersuchen",
   "ziel_spur": "Spur untersuchen",
   "ziel_aufheben": "Aufheben",
+  "ziel_naechste_spur": "Zur nächsten Spur",
+  "@ziel_naechste_spur": {
+    "description": "Knopf in der Spielwelt am Spieleabend, wenn nichts in Reichweite ist und mehrere Spuren zur Wahl stehen: Die Figur geht von selbst zur nächsten. Kurz halten"
+  },
   "ziel_zum_ziel": "Zum Ziel",
   "@ziel_zum_ziel": {
     "description": "Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten"
@@ -1101,7 +1105,7 @@
   "party_zug_werfen": "Würfeln",
   "party_zug_marke_einsetzen": "Eine Marke einsetzen · +1",
   "party_zug_marke_deckel": "Der Bonus liegt bereits bei +2. Keine Marke wird verbraucht.",
-  "party_zug_chancen": "Vor dem Wurf · Bonus +{mod}",
+  "party_zug_chancen": "Vor dem Wurf · Bonus {mod}",
   "@party_zug_chancen": {
     "placeholders": {
       "mod": {
@@ -7207,6 +7211,10 @@
   "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.",
   "ermittlung_hilfe": "Hilfe",
   "ermittlung_mehr_hilfe": "Noch eine Hilfe",
+  "ermittlung_stockt": "Steckst du fest? Hier liegt eine Hilfe.",
+  "@ermittlung_stockt": {
+    "description": "Umschlag unter dem Zettel mit dem Ziel, wenn man lange nichts Neues gefunden hat. Ein Druck öffnet die Ziele mit den Hilfen"
+  },
   "ermittlung_nachhaken": "Nachhaken",
   "ermittlung_widersprechen": "Widersprechen",
   "ermittlung_passt_nicht": "Daraus ergibt sich nichts. Etwas anderes gehört zusammen.",
@@ -16111,6 +16119,18 @@
   "handgriff_kuerzen_tipp_streich": "Ein paar Wörter sind schon weg.",
   "@handgriff_kuerzen_tipp_streich": {
     "description": "Tipp beim Kürzen einer Meldung"
+  },
+  "handgriff_fragestreifen_auftrag": "Zieh an den Streifen, bis die Frage stimmt.",
+  "@handgriff_fragestreifen_auftrag": {
+    "description": "Man stellt aus drei Papierstreifen eine Frage zusammen"
+  },
+  "handgriff_fragestreifen_hilfe": "Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.",
+  "@handgriff_fragestreifen_hilfe": {
+    "description": "Erste Hilfe bei den Fragestreifen"
+  },
+  "handgriff_fragestreifen_tipp": "Auf diesem Streifen steht noch das falsche Stück.",
+  "@handgriff_fragestreifen_tipp": {
+    "description": "Tipp bei den Fragestreifen, der Streifen leuchtet dabei"
   },
   "handgriff_zeitraffer_wer": "Wessen Hand war das?",
   "@handgriff_zeitraffer_wer": {

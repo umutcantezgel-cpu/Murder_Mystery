@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle, FontWeight, Shadow;
 
 import '../iso_math.dart';
+import 'flachbild.dart';
 import 'palette.dart';
 import 'wahl_zeichen.dart';
 
@@ -443,24 +444,49 @@ class MarkerPainter {
     c.save();
     c.translate(o.dx, o.dy);
     Iso.applyGround(c);
-    final r = 0.48 + 0.05 * pulse;
+    // Der Ring atmet, die vier Bögen darum wandern.
+    c.scale(1 + 0.1 * pulse);
+    _zielring.lege(c, deckung: 0.5 + 0.4 * pulse);
+    c.rotate(t * 0.8);
+    _zielboegen.lege(c, deckung: 0.85);
+    c.restore();
+  }
+
+  late final _zielring = Flachbild(Rect.fromCircle(center: Offset.zero, radius: 0.52), (c) {
     c.drawCircle(
       Offset.zero,
-      r,
+      0.48,
       Paint()
-        ..color = withAlpha(pal.accent, 0.5 + 0.4 * pulse)
+        ..color = pal.accent
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.045,
     );
-    c.rotate(t * 0.8);
-    final dash = Paint()
-      ..color = withAlpha(mix(pal.accent, _white, 0.4), 0.85)
+  });
+  late final _zielboegen = Flachbild(Rect.fromCircle(center: Offset.zero, radius: 0.64), (c) {
+    final strich = Paint()
+      ..color = mix(pal.accent, _white, 0.4)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.07
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 4; i++) {
-      c.drawArc(Rect.fromCircle(center: Offset.zero, radius: r + 0.1), i * math.pi / 2, math.pi / 5, false, dash);
+      c.drawArc(Rect.fromCircle(center: Offset.zero, radius: 0.58), i * math.pi / 2, math.pi / 5, false, strich);
     }
+  });
+
+  /// Ruhiger Ring um die Füße der Person, auf die die Maus zeigt.
+  void zeigeRing(Canvas c, double wx, double wy) {
+    final o = Iso.toScreen(wx, wy);
+    c.save();
+    c.translate(o.dx, o.dy);
+    Iso.applyGround(c);
+    c.drawCircle(
+      Offset.zero,
+      0.42,
+      Paint()
+        ..color = withAlpha(mix(pal.accent, _white, 0.5), 0.8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.05,
+    );
     c.restore();
   }
 
