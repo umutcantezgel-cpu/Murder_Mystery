@@ -466,29 +466,48 @@ Von links nach rechts: einer mit Zucker, einer mit Glasur, einer mit bunten Stre
 +griff raten14 raetsel=r_krapfen14
 # Den mit dem Senf suchen
 = Find the one with the mustard
-@raetsel r_krapfen14 art=auswahl
+@raetsel r_krapfen14 art=handgriff
 # In welchem ist der Senf?
 = Which one has the mustard in it?
-Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“
-= Milo gives you three clues, grinning as he does so: “It isn’t at either end. It isn’t next to the one with sugar. And it isn’t colourful, either.”
-$ loesung: [4]
-+optionen
-Der mit dem Zucker
-= The one with the sugar
-Der mit der Glasur
-= The one with the icing
-Der mit den bunten Streuseln
-= The one with the hundreds and thousands
-Der ohne alles
-= The one with nothing at all
-Der mit der Kirsche
-= The one with the cherry
+Iss alle, nur nicht den mit dem Senf.
+= Eat them all, except the one with mustard.
 ? Streich zuerst die beiden am Rand.
 = Cross out the two at the ends first.
 ? Neben dem Zucker liegt die Glasur.
 = The icing is next to the sugar.
+? Sieh Milo ins Gesicht, bevor du zubeißt. Zur Decke sieht er nur, wenn er etwas zu verbergen hat.
+= Look at Milo’s face before you bite. He only looks at the ceiling when he has something to hide.
 ! „Der ohne alles!“, ruft Milo. „Dem glaubt nämlich jeder.“ Er schiebt den Teller unauffällig zu dem Herrn mit dem Scheitel hinüber. Der isst ihn ganz auf. „Gut“, sagt er.
 = “The one with nothing on!” cries Milo. “Because everybody trusts that one.” He casually slides the plate over to the Man with the Parting, who eats the whole thing. “Good,” he says.
+$ handgriff: "krapfen"
+$ wer: "milo"
+$ aussehen: {"coat": "#24426b", "skin": "#f0cfb2", "hair": "#5b3a22", "hat": "cap", "headColor": "#22324a", "build": "child", "gender": "m", "clothing": "Jacke,Pullover", "feature": "bartlos,Sommersprossen"}
+$ senf: "ohne"
++anfang
+Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“
+= Milo gives you three clues, grinning as he does so: “It isn’t at either end. It isn’t next to the one with sugar. And it isn’t colourful, either.”
++krapfen zucker
+Zucker bis an die Ohren. Kein Senf.
+= Sugar up to your ears. No mustard.
++krapfen glasur
+Die Glasur knackt. Darunter ist Pflaumenmus, und es ist sehr gutes.
+= The icing cracks. Underneath is plum jam, and very good plum jam.
++krapfen streusel
+Bunte Streusel rieseln auf deinen Ärmel. Falls hier jemand ermittelt, bist du geliefert.
+= Hundreds and thousands trickle onto your sleeve. If anybody is investigating here, you’re done for.
++krapfen ohne
++krapfen kirsche
+Erst die Kirsche, dann der Rest. Milo nickt. So macht er es auch.
+= First the cherry, then the rest. Milo nods. That’s how he does it, too.
++pech
+Senf. Der scharfe. Milo freut sich bis in die Fingerspitzen.
+= Mustard. The hot kind. Milo is delighted right down to his fingertips.
++neu
+Er stellt ein neues Blech hin. „Dieselbe Reihenfolge“, sagt er. „Das ist auch Tradition.“
+= He puts down a new tray. “Same order,” he says. “That’s a tradition, too.”
++uebrig
+Vier gegessen, einer liegt noch da. Milo sieht dich an, als hättest du gezaubert.
+= Four eaten, one still there. Milo looks at you as if you had done magic.
 
 @stelle kasten14 ort=schaukasten wenn=f_karte14
 # Der Schaukasten
@@ -701,27 +720,69 @@ Fünf Leute haben heute Abend den Mond gesehen. Du schreibst sie untereinander. 
 +griff vergleichen14 raetsel=r_monde14
 # Die fünf Sichtungen vergleichen
 = Compare the five sightings
-@raetsel r_monde14 art=auswahl gibt=f_zwei_monde14
+@raetsel r_monde14 art=handgriff gibt=f_zwei_monde14
 # So schnell geht kein Mond
 = No moon moves that fast
-Welche zwei können nicht denselben Mond gesehen haben? Achte auf die Uhr.
-= Which two can’t have seen the same moon? Watch the clock.
-$ loesung: [4, 5]
-+optionen
-Das Aprilwetter, acht Uhr, im Fundus: der Bauch nach links
-= The April Weather, eight o’clock, costume store: belly on the left
-Walter, neun Uhr, am Kuchen: wie ein C
-= Walter, nine o’clock, by the cakes: like a C
-Enzo, Viertel nach neun, im Saal: wie ein D
-= Enzo, a quarter past nine, auditorium: like a D
-Der Briefumschlag, halb zehn, unter die Bühne: der Bauch nach links
-= The Envelope, half past nine, down under the stage: belly on the left
-Milo, halb zehn, draußen am Schaukasten: wie ein D
-= Milo, half past nine, outside by the display case: like a D
+Stell den Mond dahin, wo man ihn gesehen hat.
+= Put the Moon where he was seen.
 ? Einer war drinnen und einer draußen, zur selben Zeit.
 = One was indoors and one was outside, at the same time.
+? Um halb zehn hilft kein Schieben mehr. Zieh noch einmal am Mond, und zwar fest.
+= At half past nine, pushing him around won’t help. Pull at the Moon once more, and pull hard.
 ! Um neun nahm er ab, eine Viertelstunde später nahm er zu, dann wieder ab. Kein Mond macht das. Es sind zwei. Der eine sitzt vor dem Spiegel. Und der andere ging um halb zehn unter die Bühne und kam nicht mehr herauf.
 = At nine he was waning, a quarter of an hour later he was waxing, then waning again. No moon does that. There are two of them. One is sitting in front of the mirror. And the other went down under the stage at half past nine and never came up again.
+$ handgriff: "zweimonde"
++anfang
+Aus einem Kuchenkarton wird das Theater, aus dem Deckel ein Mond. Jetzt darf er noch einmal durch den Abend gehen.
+= A cake box becomes the theatre, and its lid becomes a moon. Now he can walk through the evening once more.
++sichtung wetter um=20.00 ort=fundus bauch=links
+Das Aprilwetter, acht Uhr, im Fundus: der Bauch nach links
+= The April Weather, eight o’clock, costume store: belly on the left
+++gut
+Acht Uhr, unter dem Dach. Von hier ist er aufgebrochen.
+= Eight o’clock, under the roof. This is where he set out from.
++sichtung walter um=21.00 ort=foyer bauch=links
+Walter, neun Uhr, am Kuchen: wie ein C
+= Walter, nine o’clock, by the cakes: like a C
+++gut
+Eine Stunde später am Kuchen. Das hätte jeder so gemacht.
+= An hour later he is by the cakes. Anybody would have done the same.
++sichtung enzo um=21.15 ort=saal bauch=rechts
+Enzo, Viertel nach neun, im Saal: wie ein D
+= Enzo, a quarter past nine, auditorium: like a D
+++gut
+Eine Viertelstunde, und schon nimmt er zu. Am Kuchen kann es nicht liegen. Oder doch?
+= A quarter of an hour, and he is waxing already. It can’t be the cake. Or can it?
++sichtung umschlag um=21.30 ort=unten bauch=links
+Der Briefumschlag, halb zehn, unter die Bühne: der Bauch nach links
+= The Envelope, half past nine, down under the stage: belly on the left
+++gut
+Halb zehn, die Treppe hinunter. Und wieder nimmt er ab.
+= Half past nine, down the stairs. And he is waning again.
++sichtung milo um=21.30 ort=strasse bauch=rechts
+Milo, halb zehn, draußen am Schaukasten: wie ein D
+= Milo, half past nine, outside by the display case: like a D
++falsch
+Dort hat ihn um diese Zeit niemand gesehen.
+= Nobody saw him there at that time.
++seite
+Der Ort stimmt. Aber sein Bauch zeigt in die falsche Richtung. Tipp ihn an.
+= The place is right. But his belly is facing the wrong way. Tap him.
++zugleich
+Halb zehn. Um halb zehn ist er doch schon unter der Bühne. Da wackelt etwas an der Pappe.
+= Half past nine. But at half past nine he is already under the stage. Something about the cardboard is wobbly.
++doppelt
+Die Pappe war doppelt. Rücken an Rücken, und keiner hat es gemerkt. Es sind zwei.
+= The cardboard was double. Back to back, and nobody noticed. There are two of them.
++welche
+Und wo hat man den anderen vorher schon gesehen, ohne es zu merken?
+= And where had the other one been seen before, without anybody noticing?
++nein
+Hier zeigte der Bauch nach links. Das war der, der jetzt unten ist.
+= Here the belly was on the left. That was the one who is downstairs now.
++zwei
+Der eine zählt im Saal die Sitze und geht dann vor die Tür. Der andere isst Kuchen und geht hinunter. Jeder hat seinen eigenen Abend.
+= One of them counts the seats in the auditorium and then goes outside. The other has some cake and goes downstairs. Each of them has an evening of his own.
 @fakt f_zwei_monde14 gedanke
 # Zwei Monde
 = Two moons

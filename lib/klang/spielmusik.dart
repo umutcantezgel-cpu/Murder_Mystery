@@ -17,8 +17,10 @@ const Map<String, Klangbild> spielKlang = {
   '/augenzeuge/runde': _augenzeuge,
   '/geruecht': _geruecht,
   '/geruecht/runde': _geruecht,
+  '/gesucht': Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null),
+  gesuchtAnDerStirn: Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.26, spannung: 0.4, atmosphaere: null),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
-  '/hotel': Klangbild(musik: 'spiel_kabinett', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel']),
+  '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
@@ -35,6 +37,8 @@ const Map<String, Klangbild> spielKlang = {
   unruhAmSchrank: Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.32, atmosphaere: null),
   '/gemeinsam': Klangbild(musik: 'spiel_runde', pegel: 0.6, atmosphaere: 'atmo_buero'),
   '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
+  // Einlass und Gespräche; sobald der Film läuft, spielt nur noch, wer am Klavier sitzt.
+  '/stummfilm': Klangbild(musik: 'spiel_kino', pegel: 0.5, atmosphaere: null),
 };
 
 /// Kein Ort, sondern ein Augenblick im bunten Abend: Jemand steht vor dem Vorhang und redet.
@@ -46,6 +50,10 @@ const bunteKulisse = 'bunterabend:kulisse';
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].
 const unruhAmSchrank = 'unruh:schrank';
+
+/// „Gesucht!“, solange jemand das Handy an der Stirn hat: leise, denn alle rufen durcheinander. Die Uhr in der zweiten
+/// Spur wird zum Schluss hin lauter ([Musikregie.spieldruck]).
+const gesuchtAnDerStirn = 'gesucht:stirn';
 
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);

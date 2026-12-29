@@ -16581,6 +16581,94 @@ class LDe extends L {
       'Auf diesem Streifen steht noch das falsche Stück.';
 
   @override
+  String get handgriff_milchglas_auftrag =>
+      'Stell dir vor, wie es von drinnen aussieht.';
+
+  @override
+  String get handgriff_milchglas_hilfe =>
+      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
+
+  @override
+  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
+
+  @override
+  String get handgriff_milchglas_fluestern =>
+      'Zieh den richtigen Zettel zum Schatten.';
+
+  @override
+  String get handgriff_milchglas_tipp =>
+      'Wer hier steht, den versteht man nicht.';
+
+  @override
+  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
+
+  @override
+  String get handgriff_steckdosen_hilfe =>
+      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
+
+  @override
+  String get handgriff_steckdosen_tipp_raus =>
+      'Dieser Stecker war nicht schuld.';
+
+  @override
+  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
+
+  @override
+  String handgriff_steckdosen_schild(String watt) {
+    return 'höchstens $watt W';
+  }
+
+  @override
+  String get handgriff_zweimonde_auftrag =>
+      'Stell die Figur dorthin, wo man sie gesehen hat.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
+
+  @override
+  String get handgriff_tischdecken_auftrag =>
+      'Deck den Tisch für alle, die kommen.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Alles steht. Läute die Glocke.';
+
+  @override
+  String get handgriff_krapfen_auftrag =>
+      'Iss alle, nur nicht den mit dem Senf.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
+
+  @override
+  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override
@@ -18205,6 +18293,281 @@ class LDe extends L {
       'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 
   @override
+  String get kino_kurbel => 'Kurbel';
+
+  @override
+  String get kino_saal => 'Saal';
+
+  @override
+  String get kino_klavier => 'Klavier';
+
+  @override
+  String kino_hinweis_taste(String taste) {
+    return 'Drück $taste, wenn die Note unten ankommt.';
+  }
+
+  @override
+  String get kino_hinweis_tipp =>
+      'Tipp auf die Taste, wenn die Note unten ankommt.';
+
+  @override
+  String get kino_pause => 'Pause';
+
+  @override
+  String get kino_waehle => 'Welches Blatt passt?';
+
+  @override
+  String get kino_anspielen => 'Anspielen';
+
+  @override
+  String get kino_weiterspielen => 'Weiterspielen';
+
+  @override
+  String get kino_gehen => 'Klavier zuklappen';
+
+  @override
+  String get kino_naechster => 'Weiter';
+
+  @override
+  String get kino_ueberspringen => 'Überspringen';
+
+  @override
+  String get kino_tisch_wo => 'Wo fehlt etwas?';
+
+  @override
+  String get kino_tisch_wo_text =>
+      'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.';
+
+  @override
+  String get kino_tisch_was => 'Was gehört hinein?';
+
+  @override
+  String get kino_tisch_was_text =>
+      'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.';
+
+  @override
+  String kino_tisch_da(String buchstabe) {
+    return 'In der Ecke steht ein $buchstabe';
+  }
+
+  @override
+  String get kino_tisch_da_text =>
+      'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.';
+
+  @override
+  String get kino_tisch_los => 'Laufen lassen';
+
+  @override
+  String get kino_tisch_hier => 'Hier fehlt etwas';
+
+  @override
+  String get kino_schnitt_nein =>
+      'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.';
+
+  @override
+  String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
+
+  @override
+  String get kino_stueck_nein => 'Das ruckt. Dieses Stück gehört woanders hin.';
+
+  @override
+  String kino_bild(int n) {
+    return 'Bild $n';
+  }
+
+  @override
+  String get kino_stueck => 'Ein Stück Film';
+
+  @override
+  String get kino_ort => 'Mondschein-Lichtspiele, Wien 1928';
+
+  @override
+  String get kino_titel => 'Kurbel und Klavier';
+
+  @override
+  String get kino_vorwort =>
+      'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
+
+  @override
+  String get kino_beginnen => 'Ans Klavier';
+
+  @override
+  String kino_abend_weiter(String titel) {
+    return 'Weiter: $titel';
+  }
+
+  @override
+  String get kino_wieder => 'Noch einmal von vorn';
+
+  @override
+  String kino_abend(int n) {
+    return '$n. Abend';
+  }
+
+  @override
+  String kino_abend_zu(int n) {
+    return '$n. Abend, noch nicht angelaufen';
+  }
+
+  @override
+  String get kino_ans_klavier => 'Ans Klavier';
+
+  @override
+  String get kino_an_tisch => 'An den Leuchttisch';
+
+  @override
+  String get kino_gute_nacht => 'Gute Nacht';
+
+  @override
+  String get kino_nochmal => 'Noch einmal spielen';
+
+  @override
+  String kino_sterne(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne',
+      one: 'Ein Stern',
+      zero: 'Kein Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_urteil_falsch =>
+      'Der Saal hat gelacht. Das war nicht die Stelle dafür.';
+
+  @override
+  String get kino_urteil_gross => 'Man hätte eine Stecknadel fallen hören.';
+
+  @override
+  String get kino_urteil_gut => 'Der Saal war ganz bei der Sache.';
+
+  @override
+  String get kino_urteil_schief => 'Schön gespielt, aber das Blatt saß schief.';
+
+  @override
+  String get kino_urteil_holprig =>
+      'Die Kurbel ging schwer, der Film ging mit.';
+
+  @override
+  String get kino_finger => 'Deine Finger';
+
+  @override
+  String get kino_stufe_1 => 'Zwei Tasten';
+
+  @override
+  String get kino_stufe_1_text =>
+      'Links und rechts, die Begleitung läuft von selbst mit.';
+
+  @override
+  String get kino_stufe_2 => 'Vier Tasten';
+
+  @override
+  String get kino_stufe_2_text => 'Für alle, die im Takt bleiben.';
+
+  @override
+  String get kino_stufe_3 => 'Virtuos';
+
+  @override
+  String get kino_stufe_3_text =>
+      'Vier Tasten, jede Note der Melodie, auch die schnellen.';
+
+  @override
+  String get kino_geduld => 'Geduldiger Saal';
+
+  @override
+  String get kino_geduld_text =>
+      'Der Film wartet, so lange du willst, und brennt nicht durch.';
+
+  @override
+  String get kino_walze => 'Walzenklavier';
+
+  @override
+  String get kino_walze_text =>
+      'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.';
+
+  @override
+  String get kino_schrank => 'Filmschrank';
+
+  @override
+  String get kino_schrank_zu =>
+      'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.';
+
+  @override
+  String get kino_schrank_text =>
+      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.';
+
+  @override
+  String get kino_unter =>
+      'Wien, 1928. Der Film läuft so schnell, wie du spielst.';
+
+  @override
+  String get kino_marke => 'Zwölf Abende im Stummfilmkino';
+
+  @override
+  String get kino_alle => 'Alle Abende';
+
+  @override
+  String kino_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abende gespielt',
+      one: 'Einen Abend gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_reste => 'Restefilm';
+
+  @override
+  String get kino_reste_text =>
+      'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.';
+
+  @override
+  String get kino_reste_zu =>
+      'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.';
+
+  @override
+  String get kino_reste_heute => 'Nur heute';
+
+  @override
+  String get kino_reste_los => 'Vorführen';
+
+  @override
+  String get kino_reste_noch => 'Andere Reste';
+
+  @override
+  String get abzeichen_klavier => 'Das neue Klavier';
+
+  @override
+  String get abzeichen_klavier_text =>
+      'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.';
+
+  @override
+  String get abzeichen_buchstaben => 'Zwölf Buchstaben';
+
+  @override
+  String get abzeichen_buchstaben_text =>
+      'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.';
+
+  @override
+  String get abzeichen_lichtspiel => 'Stecknadel im Saal';
+
+  @override
+  String get abzeichen_lichtspiel_text =>
+      'Spiel alle zwölf Abende mit drei Sternen.';
+
+  @override
+  String get abzeichen_reste => 'Resteessen';
+
+  @override
+  String get abzeichen_reste_text =>
+      'Spiel zu fünfundzwanzig Restefilmen Klavier.';
+
+  @override
   String get hotel_titel => 'Hotel Sonderbar';
 
   @override
@@ -18468,6 +18831,317 @@ class LDe extends L {
   @override
   String get hotel_glocke_4 =>
       'Jetzt ist die Katze wach. Sie wird es Ihnen nachtragen.';
+
+  @override
+  String get gesucht_titel => 'Gesucht!';
+
+  @override
+  String get gesucht_unter =>
+      'Eine Person sieht nicht, was auf ihrer Stirn steht. Alle anderen schon.';
+
+  @override
+  String get gesucht_1 => 'Handy an die Stirn, das Glas zu den anderen.';
+
+  @override
+  String get gesucht_2 =>
+      'Deine Bande beschreibt, was darauf steht. Ohne das Wort selbst zu sagen.';
+
+  @override
+  String get gesucht_3 => 'Erraten? Nicken. Zu schwer? Kopf in den Nacken.';
+
+  @override
+  String get gesucht_1_pc =>
+      'Eine Person setzt sich mit dem Rücken zum Bildschirm.';
+
+  @override
+  String get gesucht_3_pc =>
+      'Erraten? Pfeil nach rechts. Zu schwer? Pfeil nach links.';
+
+  @override
+  String get gesucht_faecher => 'Welche Schubladen sind dabei?';
+
+  @override
+  String get gesucht_alle => 'Alle';
+
+  @override
+  String get gesucht_keine => 'Mindestens eine Schublade muss offen sein.';
+
+  @override
+  String get gesucht_banden => 'Wie viele Banden?';
+
+  @override
+  String get gesucht_banden_eine => 'Alle zusammen';
+
+  @override
+  String gesucht_banden_n(int n) {
+    return '$n Banden';
+  }
+
+  @override
+  String get gesucht_banden_text =>
+      'Teilt euch auf, wie ihr mögt. Tippt auf eine Bande, und sie heißt anders.';
+
+  @override
+  String get gesucht_banden_text_eine =>
+      'Eine Bande gegen die eigene Bestleistung. Das geht schon zu zweit.';
+
+  @override
+  String get gesucht_zeit => 'Zeit je Runde';
+
+  @override
+  String get gesucht_runden => 'Runden je Bande';
+
+  @override
+  String get gesucht_auftraege => 'Sonderaufträge';
+
+  @override
+  String get gesucht_auftraege_text =>
+      'Vor manchen Runden gibt es einen. Wer ihn annimmt, bekommt für jeden Treffer zwei Punkte.';
+
+  @override
+  String get gesucht_los => 'An die Wand damit';
+
+  @override
+  String gesucht_best(int n) {
+    return 'Bestleistung: $n';
+  }
+
+  @override
+  String get gesucht_neu => 'Noch nie geöffnet';
+
+  @override
+  String get gesucht_art_erklaeren => 'Beschreiben';
+
+  @override
+  String get gesucht_art_vormachen => 'Vormachen, ohne zu reden';
+
+  @override
+  String get gesucht_art_geraeusche => 'Nur Geräusche';
+
+  @override
+  String get gesucht_art_mienen => 'Nur mit dem Gesicht';
+
+  @override
+  String gesucht_dran(String bande) {
+    return '$bande sind dran';
+  }
+
+  @override
+  String get gesucht_dran_alle => 'Ihr seid dran';
+
+  @override
+  String get gesucht_dran_text =>
+      'Wer aus der Bande hat eine Stirn frei? Sucht euch zusammen eine Schublade aus.';
+
+  @override
+  String gesucht_runde(int n, int von) {
+    return 'Runde $n von $von';
+  }
+
+  @override
+  String get gesucht_schublade => 'Eure Schublade';
+
+  @override
+  String get gesucht_auftrag => 'Sonderauftrag';
+
+  @override
+  String get gesucht_auftrag_an => 'Angenommen. Jeder Treffer zählt doppelt.';
+
+  @override
+  String get gesucht_auftrag_aus =>
+      'Antippen und annehmen: Jeder Treffer zählt doppelt.';
+
+  @override
+  String get gesucht_auftrag_stumm =>
+      'Hier gibt es keinen. Geredet wird in dieser Schublade nicht.';
+
+  @override
+  String get gesucht_start => 'Ich bin bereit';
+
+  @override
+  String get gesucht_anlegen => 'Handy an die Stirn';
+
+  @override
+  String get gesucht_anlegen_text =>
+      'Es geht los, sobald es still und aufrecht steht.';
+
+  @override
+  String get gesucht_ohne => 'Lieber tippen';
+
+  @override
+  String get gesucht_wegsehen => 'Nicht hinsehen!';
+
+  @override
+  String get gesucht_richtig => 'Richtig!';
+
+  @override
+  String get gesucht_weiter => 'Weiter';
+
+  @override
+  String get gesucht_zeitum => 'Zeit!';
+
+  @override
+  String gesucht_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: '$n Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_treffer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Treffer',
+      one: 'Ein Treffer',
+      zero: 'Kein Treffer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gesucht_note_0 => 'Spurlos verschwunden. Kommt vor.';
+
+  @override
+  String get gesucht_note_1 => 'Eine erste heiße Spur.';
+
+  @override
+  String get gesucht_note_2 => 'Auf frischer Tat ertappt.';
+
+  @override
+  String get gesucht_note_3 => 'So etwas sieht man auf dem Revier selten.';
+
+  @override
+  String get gesucht_note_4 => 'Das ganze Revier steht auf und klatscht.';
+
+  @override
+  String get gesucht_neubest => 'Neue Bestleistung in dieser Schublade!';
+
+  @override
+  String get gesucht_pruefen => 'Stimmt alles? Tippt an, was anders war.';
+
+  @override
+  String get gesucht_nichts =>
+      'Kein einziger Begriff. Das war eine sehr ruhige Runde.';
+
+  @override
+  String get gesucht_eintragen => 'Ins Protokoll';
+
+  @override
+  String get gesucht_stand => 'Zwischenstand';
+
+  @override
+  String get gesucht_pause => 'Kurze Pause';
+
+  @override
+  String get gesucht_pause_text => 'Die Uhr steht. Niemand guckt auf das Wort!';
+
+  @override
+  String get gesucht_weiterspielen => 'Weiter geht es';
+
+  @override
+  String get gesucht_runde_aus => 'Runde beenden';
+
+  @override
+  String get gesucht_ende => 'Aufgehängt!';
+
+  @override
+  String get gesucht_ende_text =>
+      'Der neue Steckbrief hängt. Antippen zeigt ihn groß, von dort könnt ihr ihn verschicken.';
+
+  @override
+  String get gesucht_nochmal => 'Noch ein Spiel';
+
+  @override
+  String get gesucht_steckbrief => 'Gesucht';
+
+  @override
+  String gesucht_wegen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'wegen $n Treffern an einem Abend',
+      one: 'wegen eines einzigen Treffers',
+      zero: 'wegen auffälliger Unauffälligkeit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_und(String a, String b) {
+    return '$a und $b';
+  }
+
+  @override
+  String get gesucht_alle_wir => 'Die ganze Bande';
+
+  @override
+  String gesucht_spezialitaet(String fach) {
+    return 'Spezialität: $fach';
+  }
+
+  @override
+  String gesucht_zuletzt(String wo) {
+    return 'Zuletzt gesehen: $wo';
+  }
+
+  @override
+  String get gesucht_belohnung => 'Belohnung';
+
+  @override
+  String get gesucht_stempel => 'Auf freiem Fuß';
+
+  @override
+  String get gesucht_teilen => 'Steckbrief verschicken';
+
+  @override
+  String get gesucht_bande_0 => 'Klinkenputzer';
+
+  @override
+  String get gesucht_bande_1 => 'Langfinger';
+
+  @override
+  String get gesucht_bande_2 => 'Leisetreter';
+
+  @override
+  String get gesucht_bande_3 => 'Spürnasen';
+
+  @override
+  String get gesucht_bande_4 => 'Plaudertaschen';
+
+  @override
+  String get gesucht_bande_5 => 'Nachteulen';
+
+  @override
+  String get gesucht_bande_6 => 'Schlitzohren';
+
+  @override
+  String get gesucht_bande_7 => 'Kichererbsen';
+
+  @override
+  String get gesucht_umstellen => 'Anders spielen';
+
+  @override
+  String get gesucht_zeile =>
+      'Handy an die Stirn, und alle anderen reden mit Händen und Füßen. Nicken heißt richtig, Kopf in den Nacken heißt weiter.';
+
+  @override
+  String get gesucht_marke => 'Ab zwei Leuten, ein Gerät';
+
+  @override
+  String gesucht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Steckbriefe hängen schon',
+      one: 'Ein Steckbrief hängt schon',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get schach_frage => 'Eine Partie Schach?';

@@ -1,0 +1,138 @@
+titel Ein Loch im Film // A Hole in the Film
+folge Die stumme Primadonna // The Silent Prima Donna
+plakat 3 20
+zeichen V
+leuchttisch 1 35 1 16 6 3
+falsch 1 46
+falsch 1 12
+
+== davor
+ort strasse
+erzaehler: Samstag, der sechste Oktober. In den Mondschein-Lichtspielen fehlt seit gestern jemand am Klavier. // Saturday, the sixth of October. Since yesterday, somebody has been missing from the piano at the Mondschein Picture House.
+ort kassa
+kment: Sie sind also das neue Klavier. Die alte ist mit einem Cellisten nach Triest. Sie mögen hoffentlich keine Cellisten. // So you are the new piano. The last one ran off to Trieste with a cellist. I do hope you have no feelings about cellists.
+leni: Ich bin die Leni. Ich zeige den Leuten ihre Plätze, und ich lache, wenn sonst keiner anfängt. // I'm Leni. I show people to their seats, and I laugh when nobody else will start.
+poldi: Poldi. Ich stehe hinter der Leinwand und mache Krach. Wenn vorne einer die Treppe herunterfällt, bin das ich. // Poldi. I stand behind the screen and make a racket. If somebody falls down the stairs up front, that's me.
+ort saal
+kratochwil: Der Projektor hat eine Kurbel, und die Kurbel hat Ohren. Ich drehe so schnell, wie Sie spielen. Spielen Sie nicht, drehe ich nicht. // The projector has a crank, and the crank has ears. I turn as fast as you play. If you don't play, I don't turn.
+kratochwil: Nur eines noch: Bleibt der Film zu lange stehen, brennt er mir durch. Das ist Nitrat, das ist nicht nachtragend, das ist gleich weg. // Just one more thing: if the film stands still too long, it burns. This is nitrate. It doesn't bear a grudge, it just goes.
+kment: Heute beginnt „Die Nachtigall oder Die gestohlenen Stimmen“, zwölf Folgen, jeden Samstag eine. Dreihundert Leute sitzen da drin. Bitte. // Tonight we start "The Nightingale, or The Stolen Voices", twelve episodes, one every Saturday. There are three hundred people in there. If you please.
+
+== szene oper rot
+karte In der Oper singt heute Abend Madame Pfau. // Tonight at the opera: Madame Pfau sings.
+laenge 64
+will liebe 3 fest 2 drama 2
+pult nachtigall cancan trauermarsch
+figur uhu 1.06 <
+ding falle=trichter 0.86 < y -0.4
+figur pfau 0.24 >
+0-6 pfau geht x 0.4
+6 pfau verbeugt
+10 pfau dirigiert
+20-28 uhu schleicht x 0.93
+28 uhu lauscht
+28-31 falle y 0
+32 uhu greift
+! 34 rasten
+34 pfau erschrickt
+nah 34-42 pfau 2.3
+42 pfau fuehlt
+44 uhu lacht
+48 pfau weint
+50-52 falle y -0.4
+52-60 uhu geht x 1.2 >
+blende pfau
+
+== szene oper lila
+karte Sie öffnet den Mund. Kein Ton kommt heraus. // She opens her mouth. Not a sound comes out.
+laenge 48
+will trauer 3 drama 2 gefahr 1
+pult trauermarsch cancan entertainer
+figur pfau 0.42 >
+figur habicht -0.1 >
+figur waechter=gaenserich 1.12 <
+0 pfau fuehlt
+6 pfau weint
+4-12 habicht geht x 0.24
+12 habicht denkt
+14-22 waechter laeuft x 0.68
+! 22 tisch_kuebel
+22-23 waechter faellt
+23 waechter liegt
+26 habicht zeigt >
+30 waechter steht
+32 waechter verbeugt
+36 pfau zeigt >
+38 habicht horcht
+blende habicht
+
+== szene dach nacht
+karte Über den Dächern aber wacht eine, die alles gehört hat. // But high above the roofs, someone has heard everything.
+laenge 72
+will schleichen 3 geheimnis 3 nacht 2 gefahr 2
+pult bergkoenig cancan donau
+kamera 0-40 1.2
+figur nachtigall -0.1 >
+figur elster 2.4 <
+ding kaestchen 0.5
+0-8 nachtigall schleicht x 0.3
+8 nachtigall horcht
+12-28 nachtigall schleicht x 1.0
+28-30 nachtigall springt x 1.28 y 0.12
+30-32 nachtigall springt x 1.5 y 0
+32 nachtigall lauscht
+0-72 elster haelt kaestchen
+30-40 elster geht x 1.94
+pause 42-46
+40 elster horcht
+46 elster zittert
+! 48 donner
+48 nachtigall droht
+48 elster erschrickt
+50-54 nachtigall laeuft x 1.8
+54-66 elster laeuft x 2.9 >
+56-68 nachtigall laeuft x 2.8 >
+blende nachtigall
+
+== szene gasse nacht
+karte Haltet sie! Nein, die andere! // Stop her! No, the other one!
+laenge 72
+will verfolgung 3 komisch 2 gewusel 2
+pult tell trauermarsch wiegenlied
+tempo 1.05
+tempo 40 1.25
+kamera 4-60 2
+figur elster 0.2 >
+figur nachtigall -0.15 >
+figur habicht -0.5 >
+figur waechter=gaenserich -0.8 >
+ding kaestchen 0.5
+ding katze 1.35 <
+0-64 elster haelt kaestchen
+0-60 elster laeuft x 2.9
+2-62 nachtigall laeuft x 2.6
+6-66 habicht laeuft x 2.25
+8-40 waechter laeuft x 1.32
+! 40 tisch_hupe
+40-41 waechter springt y 0.1
+41-42 waechter faellt y 0
+42 waechter liegt
+40-46 katze x 0.6
+52 waechter winkt
+blende nachtigall
+
+== danach
+ort saal
+leni: Haben Sie das gesehen? Auf dem Dach? Da steht sie, und auf einmal steht sie woanders. // Did you see that? On the roof? She was standing there, and then all at once she was standing somewhere else.
+poldi: Ich habe den Donner drei Schritte zu spät gemacht. Drei! Ich bin noch nie drei Schritte zu spät. // I was three steps late with the thunder. Three! I have never been three steps late in my life.
+kment: Herr Kratochwil, haben Sie an meinem Film geschnitten? // Mr. Kratochwil, have you been cutting my film?
+kratochwil: Gnädige Frau, ich schneide Brot, sonst nichts. Die Rolle kam schon so. Kommen Sie mit hinauf, ich zeige es Ihnen. // Madam, I cut bread and nothing else. The reel came like this. Come upstairs with me and I'll show you.
+
+== schluss
+ort leuchttisch
+kratochwil: Das Stück lag lose in der Dose, mit einem Zettel vom Verleih: beschädigt, bitte vernichten. Es ist aber gar nicht beschädigt. // That piece was lying loose in the can, with a note from the distributor: damaged, please destroy. Only it isn't damaged at all.
+leni: Da oben in der Ecke. Das ist kein Kratzer. Kratzer sind nicht so ordentlich. // Up there in the corner. That's no scratch. Scratches are never that tidy.
+poldi: Ein V. V wie Vogel? // A V. Like the way geese fly?
+kratochwil: Wer im Dunkeln sitzt, sieht nur ein Flackern. Den Buchstaben sieht nur, wer den Film anhält. Also ich. Und wer immer ihn hineingekratzt hat. // Anyone sitting in the dark sees a flicker. You only see the letter if you stop the film. That would be me. And whoever scratched it in.
+kment: Kleben Sie das wieder ein. In meinem Haus läuft der ganze Film oder gar keiner. // Put it back in. In my house we show the whole film or none at all.
+erzaehler: In Reihe drei liegt noch ein Fetzen schwarzes Papier. Edison, der Kater, trägt ihn davon wie eine Maus. // In row three there is still a scrap of black paper. Edison the cat carries it off like a mouse.

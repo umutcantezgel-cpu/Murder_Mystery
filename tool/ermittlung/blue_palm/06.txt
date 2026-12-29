@@ -433,25 +433,15 @@ Dass das Auge kommt.
 Der Mast vom Wetterdienst ist um zwei vor zwölf gebrochen. Bis halb vier konnte niemand etwas hören.
 = The weather service’s mast broke at two minutes to twelve. Until half past three nobody could hear a thing.
 
-@raetsel r_funkbuch art=auswahl
+@raetsel r_funkbuch art=handgriff
 # Alte Gewohnheit
 = Old habit
-Frank schreibt den Wetterfunk mit, alle paar Minuten. Eine saubere Schrift. Welche drei Zeilen kann er gar nicht gehört haben?
-= Frank writes down the weather radio every few minutes. Neat handwriting. Which three lines can he not have heard at all?
-$ loesung: [3, 4, 5]
-+optionen
-Zwanzig vor zwölf: Nordwind, Stärke zehn.
-= Twenty to twelve: north wind, force ten.
-Fünf vor zwölf: Stärke elf, dreht nach Westen.
-= Five to twelve: force eleven, veering west.
-Zehn nach zwölf: Nordwest, Stärke elf.
-= Ten past twelve: north-west, force eleven.
-Viertel nach zwölf: Nordwest, Stärke zwölf.
-= A quarter past twelve: north-west, force twelve.
-Zwanzig nach zwölf: unverändert.
-= Twenty past twelve: no change.
-Halb vier: Sender wieder da. Auge kommt.
-= Half past three: station back. Eye approaching.
+Reib über die nächste, leere Seite.
+= Rub over the next, blank page.
+$ handgriff: "schraffur"
+$ format: "quer"
+? Reib in ruhigen Bahnen. Nicht jede Zeile hat sich durchgedrückt.
+= Rub in steady strokes. Not every line has pressed through.
 ? Wann ist der Mast gebrochen, und wann haben sie wieder gesendet?
 = When did the mast break, and when did they start broadcasting again?
 ? Alles dazwischen hat er sich ausgedacht.
@@ -460,6 +450,33 @@ Halb vier: Sender wieder da. Auge kommt.
 = Ten, fifteen and twenty past twelve. The handwriting is the same. Only the pen was pressed down harder.
 ! Er hat gelogen, als er allein war. In ein Heft, das niemand liest. So lügt einer, der es nicht gewohnt ist.
 = He lied when he was alone. In a log that nobody reads. That is how somebody lies who isn’t used to it.
++text
+Zehn nach zwölf:
+= Ten past twelve:
+Stärke elf.
+= force eleven.
+Viertel nach:
+= Quarter past:
+Stärke zwölf.
+= force twelve.
+Zwanzig nach:
+= Twenty past:
+unverändert.
+= no change.
++stelle fest
+# Zehn nach zwölf
+= Ten past twelve
+Vorn im Heft steht der ganze Wetterfunk, alle paar Minuten eine Zeile, eine so sauber wie die andere. Durchgedrückt haben sich nur diese drei.
+= At the front of the log is the whole weather radio, one line every few minutes, each as neat as the next. Only these three have pressed through.
+- Zehn nach zwölf
+= Ten past twelve
++stelle still
+# Unverändert
+= No change
+Seit zwei Minuten vor zwölf kam nur noch Rauschen. Bis halb vier. Das war tatsächlich unverändert.
+= From two minutes to twelve there was nothing but static. Until half past three. That really was no change.
+- unverändert
+= no change
 @fakt bp_funkbuch schrift bleibt
 # Drei erfundene Zeilen
 = Three invented lines

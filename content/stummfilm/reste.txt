@@ -1,0 +1,97 @@
+// Der Restefilm: Drei Szenen aus dem Filmschrank, die nicht zusammengehören, mit neuen Tafeln dazwischen.
+// {wer} ist, wer in der Szene vorkommt, {wo} ist ihr Ort. Groß geschrieben ({Wer}, {Wo}) am Satzanfang. Format: docs/STUMMFILM.md
+
+wer nachtigall die Nachtigall // the Nightingale
+wer uhu der Graf // the Count
+wer habicht der Kommissar // the Inspector
+wer spatz der Spatz // the Sparrow
+wer pfau Madame Pfau // Madame Pfau
+wer elster die Elster // the Magpie
+wer dohle Meister Dohle // Master Jackdaw
+wer kuckuck der Kuckuck // the Cuckoo
+wer gaenserich der Gänserich // the Gander
+wer kranich der Kranich // the Crane
+
+wo oper in der Oper // at the opera
+wo dach auf dem Dach // on the roof
+wo gasse in der Gasse // in the alley
+wo atelier in der Werkstatt // in the workshop
+wo turm auf dem Turm // in the tower
+wo museum im Museum // at the museum
+wo salon im Salon // in the drawing room
+wo bruecke unter der Brücke // under the bridge
+wo bahnhof am Bahnhof // at the station
+wo zug im Nachtzug // on the night train
+wo wald im Wald // in the forest
+wo prater im Prater // at the funfair
+wo keller im Keller // in the cellar
+wo kanal im Kanal // in the sewers
+wo burg auf der Burg // at the castle
+wo himmel in den Wolken // up in the clouds
+wo gericht vor Gericht // in court
+wo hafen am Hafen // at the harbour
+
+titel {Wer} sucht einen Untermieter // {Wer} Seeks a Lodger
+titel Drei Tage ohne Suppe // Three Days Without Soup
+titel Was {wo} geschah // What Happened {wo}
+titel Der falsche Regenschirm // The Wrong Umbrella
+titel {Wer} und der verlorene Dienstag // {Wer} and the Lost Tuesday
+titel Die Rache der Zugehfrau // Revenge of the Cleaning Lady
+titel Niemand hat gelüftet // Nobody Opened a Window
+titel Ein Onkel aus Linz // An Uncle From Linz
+titel Das Geheimnis der dritten Semmel // The Secret of the Third Bread Roll
+titel {Wer} kommt ungelegen // {Wer} Calls at a Bad Time
+titel Liebe, Mord und Zentralheizung // Love, Murder and Central Heating
+titel Der Mann, der die Tür nicht fand // The Man Who Could Not Find the Door
+titel Zwei Herzen, ein Mantel // Two Hearts, One Overcoat
+titel Alles nur wegen der Katze // All Because of the Cat
+titel {Wer} hat Geburtstag // {Wer} Has a Birthday
+titel Morgen wird gewaschen // Tomorrow Is Washday
+
+anfang {Wer} hat seit drei Tagen nicht geschlafen. Der Hahn der Nachbarn auch nicht. // {Wer} has not slept for three days. Neither has the neighbours' rooster.
+anfang Es war einmal ein Schirm. Er kommt in diesem Film nicht vor. // Once upon a time there was an umbrella. It does not appear in this film.
+anfang {Wo} ist heute Waschtag. Man merkt es an der Stimmung. // It is washday {wo}. You can tell from the mood.
+anfang {Wer} hat eine Verabredung. Wenn nur jemand wüsste, mit wem. // {Wer} has an appointment. If only somebody knew with whom.
+anfang Heute Morgen kam ein Brief. Darin stand nur: „Schon wieder.“ // A letter came this morning. All it said was: "Again."
+anfang Alles begann mit einer Semmel, die niemand gekauft hatte. // It all began with a bread roll that nobody had bought.
+anfang {Wer} sagt immer die Wahrheit. Leider immer eine Woche später. // {Wer} always tells the truth. Unfortunately always one week later.
+anfang Vor sieben Jahren hat hier jemand das Licht angelassen. Heute kommt die Rechnung. // Seven years ago somebody left the light on here. Today the bill arrives.
+anfang {Wo} gilt eine Regel: Wer zuletzt kommt, bringt den Hund hinaus. // There is one rule {wo}: the last to arrive walks the dog.
+anfang „Vor allem Ruhe“, sagt der Arzt. Der Arzt kennt diese Stadt nicht. // "Above all, rest," says the doctor. The doctor does not know this city.
+anfang Niemand ahnte, dass Tante Mizzi schon im Zimmer war. // Nobody suspected that Aunt Mizzi was already in the room.
+anfang Dies ist die wahre Geschichte von einem Mann, der hier gerade nicht zu sehen ist. // This is the true story of a man who is not in the picture just now.
+
+mitte Inzwischen, ganz woanders: dasselbe Problem, nur mit weniger Platz. // Meanwhile, somewhere else entirely: the same problem, but with less room.
+mitte {Wer} hat das alles kommen sehen und trotzdem nichts gesagt. // {Wer} saw it all coming and still said nothing.
+mitte Zwei Stunden später. Oder zwei Jahre. Die Uhr ist beim Uhrmacher. // Two hours later. Or two years. The clock is being repaired.
+mitte Es stellt sich heraus: Der Schlüssel war die ganze Zeit in der Suppe. // It turns out that the key was in the soup the whole time.
+mitte {Wo} wartet schon die Schwiegermutter. Sie wartet gern. // The mother-in-law is already waiting {wo}. She enjoys waiting.
+mitte Hier fehlt ein Stück Film. Bitte denken Sie sich ein Pferd. // A piece of film is missing here. Please imagine a horse.
+mitte {Wer} hat nur kurz weggesehen. Das reicht in dieser Stadt. // {Wer} only looked away for a moment. In this city that is enough.
+mitte „Kennen wir uns nicht?“ Nein. Aber das macht die Sache leichter. // "Haven't we met?" No. But that makes it easier.
+mitte Zur selben Zeit denkt {wer} an ein belegtes Brot. Man sieht es am Blick. // At the same moment {wer} is thinking of a sandwich. You can see it in the eyes.
+mitte Das Testament! Es war im Klavier! Dieses hier ist nicht gemeint. // The will! It was inside the piano! Not this piano, you understand.
+mitte {Wo} ist es heute glatt. Das steht auch auf dem Schild, das umgefallen ist. // It is slippery {wo} today. It says so on the sign that fell over.
+mitte Der Bruder des Bruders war gar nicht der Bruder. Das ändert alles, vor allem Weihnachten. // The brother's brother was not the brother at all. This changes everything, especially Christmas.
+mitte {Wer} hat einen Plan. Der Plan hat einen Haken. Der Haken ist locker. // {Wer} has a plan. The plan has a catch. The catch is loose.
+mitte Es klopft. Es klopft noch einmal. Es war die Heizung. // A knock. Another knock. It was the radiator.
+
+finale {Wer} versteht endlich alles. Es ist nicht einmal schwer. // {Wer} finally understands everything. It is not even difficult.
+finale Am Ende trifft man sich immer {wo}. Das hat steuerliche Gründe. // In the end one always meets {wo}. There are tax reasons for it.
+finale Zuletzt kommt heraus, wem die Semmel gehörte. // At last we learn whose bread roll it was.
+finale Jetzt oder nie. Oder Donnerstag. // Now or never. Or Thursday.
+finale {Wer} hätte nur zu fragen brauchen. Aber dann wäre der Film kürzer. // {Wer} only had to ask. But then the film would be shorter.
+finale Drei Herzen schlagen. Eines davon ist eine Taschenuhr. // Three hearts are beating. One of them is a pocket watch.
+finale Nun wird alles gut. Der Vorführer besteht darauf. // Now all will be well. The projectionist insists.
+finale {Wo} fällt die Entscheidung. Sie fällt weich. // The decision falls {wo}. It lands softly.
+finale Und Tante Mizzi? Tante Mizzi hat die ganze Zeit zugesehen. // And Aunt Mizzi? Aunt Mizzi has been watching the whole time.
+finale Der wahre Täter sitzt übrigens im Publikum. Reihe vier. Er lächelt. // The real culprit is in the audience, by the way. Row four. Smiling.
+
+ende Ende. Das Pferd war gut. // The End. The horse was good.
+ende Ende. Fragen bitte an die Kassa. // The End. Questions to the box office, please.
+ende Ende. Gewaschen wird trotzdem. // The End. It is still washday.
+ende Ende. Es war ein Traum, aber nicht Ihrer. // The End. It was a dream, but not yours.
+ende Ende. Kein Regenschirm kam zu Schaden. // The End. No umbrella was harmed.
+ende Ende. Der Onkel aus Linz lässt grüßen. // The End. The uncle from Linz sends his regards.
+ende Ende. Oder jedenfalls das, was davon übrig war. // The End. Or at least what was left of it.
+ende Ende. Bitte nehmen Sie Ihre Katze mit. // The End. Please take your cat with you.
