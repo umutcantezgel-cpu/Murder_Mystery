@@ -68,6 +68,22 @@ void main() {
     expect((gedreht, blatt.offset), (1, 0));
   });
 
+  testWidgets('Rollt nichts auf und ab, rückt die Plakatreihe weiter', (t) async {
+    final reihe = ScrollController();
+    await t.pumpWidget(MaterialApp(
+      scrollBehavior: const MRollen(),
+      builder: (_, kind) => Mausrad(child: kind!),
+      home: Column(children: [
+        const Expanded(child: SizedBox.expand()),
+        SizedBox(height: 120, child: ListView(controller: reihe, scrollDirection: Axis.horizontal, children: const [SizedBox(width: 3000)])),
+      ]),
+    ));
+    await rad(t, const Offset(100, 200));
+    expect(reihe.offset, 120);
+    await rad(t, const Offset(100, 560));
+    expect(reihe.offset, 240);
+  });
+
   testWidgets('Hinter einem Fenster rollt nichts mit', (t) async {
     await seite(t, links: const Center(child: Text('Titel')));
     showDialog<void>(context: t.element(find.text('Titel')), builder: (_) => const AlertDialog(content: Text('Wirklich?')));

@@ -59,12 +59,14 @@ class RollFlaeche extends StatefulWidget {
   }
 
   /// Die größte Fläche unter [wurzel], die man sieht und rollen kann, wenn der Zeiger bei [ort] neben ihr steht. Steht er
-  /// über einer Liste, gehört ihr das Rad allein, auch wenn sie schon am Ende ist.
+  /// über einer Liste, gehört ihr das Rad allein, auch wenn sie schon am Ende ist. Rollt auf der ganzen Seite nichts auf
+  /// und ab, ist es die größte Reihe, die zur Seite rollt (die Plakate der Startseite).
   static ScrollableState? neben(BuildContext wurzel, Offset ort, int ansicht) {
-    final listen = <(ScrollableState, Rect)>[];
+    var listen = <(ScrollableState, Rect)>[];
+    var achse = Axis.vertical;
     void suche(Element e) {
       if (e.widget case Offstage(offstage: true)) return;
-      if (e case StatefulElement(state: final ScrollableState s) when s.position.axis == Axis.vertical && s.position.hasContentDimensions) {
+      if (e case StatefulElement(state: final ScrollableState s) when s.position.axis == achse && s.position.hasContentDimensions && s.position is! PageMetrics) {
         if (s.position.maxScrollExtent > s.position.minScrollExtent && s.position.physics.shouldAcceptUserOffset(s.position)) listen.add((s, _feld(s.context)));
       }
       e.visitChildren(suche);
@@ -77,8 +79,11 @@ class RollFlaeche extends StatefulWidget {
       return treffer.path.any((t) => t.target is RenderObject && _in(t.target as RenderObject, feld));
     }
 
-    wurzel.visitChildElements(suche);
-    listen.removeWhere((l) => !vorn(l.$1, l.$2.center));
+    for (achse in const [Axis.vertical, Axis.horizontal]) {
+      wurzel.visitChildElements(suche);
+      listen = [for (final l in listen) if (vorn(l.$1, l.$2.center)) l];
+      if (listen.isNotEmpty) break;
+    }
     if (listen.any((l) => l.$2.contains(ort))) return null;
     listen.sort((a, b) => (b.$2.width * b.$2.height).compareTo(a.$2.width * a.$2.height));
     return listen.firstOrNull?.$1;
