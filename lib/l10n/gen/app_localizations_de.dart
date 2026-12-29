@@ -17062,6 +17062,45 @@ class LDe extends L {
   String get handgriff_stofflupe_hier => 'Sieh hier einmal ganz genau hin.';
 
   @override
+  String get handgriff_packen_auftrag => 'Pack alles ein, was mitsoll.';
+
+  @override
+  String get handgriff_packen_los =>
+      'Zieh die Dinge in den Koffer. Antippen dreht sie.';
+
+  @override
+  String get handgriff_packen_klein =>
+      'Kleines sucht sich selbst eine Lücke. Einmal antippen genügt.';
+
+  @override
+  String get handgriff_packen_passt => 'Da ist kein Platz.';
+
+  @override
+  String get handgriff_packen_klemmt => 'Zum Drehen ist es hier zu eng.';
+
+  @override
+  String get handgriff_packen_nein => 'Das bleibt hier.';
+
+  @override
+  String get handgriff_packen_voll => 'Alles drin. Drück auf den Deckel!';
+
+  @override
+  String get handgriff_packen_auf => 'Er springt wieder auf. Noch einmal!';
+
+  @override
+  String get handgriff_packen_fast => 'Fast. Einmal noch, mit beiden Händen!';
+
+  @override
+  String get handgriff_packen_ganz => 'Zu! Und nichts schaut heraus.';
+
+  @override
+  String get handgriff_packen_tipp =>
+      'Fang mit dem Sperrigen an. Das Kleine findet später immer noch eine Lücke.';
+
+  @override
+  String get handgriff_packen_hier => 'Genau dorthin gehört es.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

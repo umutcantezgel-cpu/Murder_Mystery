@@ -659,6 +659,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'voll', 'ganz', 'zettel', 'ding') and szene['handgriff'] == 'packen':
+            # `+ding was=hemd farbe=e8e2d4 dreh=1 zahl=3`, mit `nein=1` will jemand nicht, dass es mitkommt. Darunter, was man beim Hineinlegen liest.
+            if t.typ == 'ding':
+                szene.setdefault('dinge', []).append({k: v if k == 'farbe' else wert(v) for k, v in t.werte.items() if k != 'nein'} | ({'nein': True} if t.werte.get('nein') else {}) | ({'text': z} if (z := zusammen(d, zeilen)) else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1222,6 +1229,14 @@ def handgriff(d, b, felder, kapitel):
         w, stoffe = szene.get('leute', []), {'strick', 'zopf', 'cord', 'baumwolle', 'jeans', 'leder', 'filz', 'daune', 'karo', 'fischgrat', 'glatt'}
         if not 4 <= len(w) <= 24 or not any(m.get('gesucht') for m in w) or any(m.get(k, 'cord') not in stoffe for m in [*w, *szene.get('proben', [])] for k in ('stoff', 'unterstoff', 'kopfstoff')) or any(not re.fullmatch('[0-9a-f]{6}', str(m[k])) for m in [*w, *szene.get('proben', [])] for k in ('farbe', 'unter', 'kopffarbe', 'tuch') if k in m):
             raise Fehler(f'Zeile {b.nr}: vier bis vierundzwanzig `+person`, mindestens eine mit `gesucht=1`, jede Farbe sechs Stellen mit mindestens einem Buchstaben, und als Stoff nur {", ".join(sorted(stoffe))}')
+    if szene['handgriff'] == 'packen':
+        formen = {k: ''.join(z).count('#') for k, z in re.findall(r"'(\w+)': Packform\(const \[(.*?)\]\)", (WURZEL / 'lib/handgriffe/packen_spiel.dart').read_text(encoding='utf-8'))}
+        w, platz = szene.get('dinge', []), szene.get('breite', 6) * szene.get('hoehe', 5)
+        if fremd := [x.get('was') for x in w if x.get('was') not in formen]:
+            raise Fehler(f'Zeile {b.nr}: „{fremd[0]}“ kann man nicht einpacken, nur {", ".join(sorted(formen))}')
+        voll = sum(formen[x['was']] * x.get('zahl', 1) for x in w if not x.get('nein'))
+        if not w or voll > platz or any(not re.fullmatch('[0-9a-f]{6}', str(x['farbe'])) for x in w if 'farbe' in x):
+            raise Fehler(f'Zeile {b.nr}: Die `+ding` brauchen zusammen {voll} Kästchen, der Koffer hat {platz}. Jede Farbe hat sechs Stellen mit mindestens einem Buchstaben')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

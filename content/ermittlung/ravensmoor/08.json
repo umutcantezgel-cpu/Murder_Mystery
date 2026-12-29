@@ -1757,30 +1757,76 @@
   },
   {
    "id": "r_koffer",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Drei kleine Dinge",
-   "text": [
-    "Was soll Pell bei sich haben? Wähle drei."
-   ],
+   "text": [],
    "hilfen": [
-    "Etwas für die Hände, etwas für die Tasche und etwas zum Geburtstag, auch wenn keiner ist."
+    "Etwas für die Hände, etwas für die Tasche und etwas zum Geburtstag, auch wenn keiner ist.",
+    "Leg zuerst die Hemden hinein. Die Socken passen danach in jede Lücke.",
+    "Die Rechnung, der Leuchter und der Pudding bleiben hier."
    ],
    "geloest": [
     "Putztuch, Zinnsoldat, Apfel. Mehr passt nicht hinein. Mehr muss auch nicht hinein."
    ],
-   "loesung": [
-    1,
-    3,
-    4
-   ],
-   "optionen": [
-    "Die Rechnung für die zerbrochene Tasse",
-    "Ein Putztuch, frisch gewaschen",
-    "Der silberne Leuchter, der große",
-    "Der Zinnsoldat „Für A.“",
-    "Ein Apfel, blank poliert",
-    "Mr Cranes Pudding"
-   ]
+   "szene": {
+    "titel": "Drei kleine Dinge",
+    "auftrag": "Pack zu Ende. Drei kleine Dinge passen noch.",
+    "handgriff": "packen",
+    "breite": 7,
+    "hoehe": 6,
+    "anfang": "Julian hat die Hemden gefaltet. Man sieht, dass es das erste Mal war.",
+    "zettel": "Pell",
+    "dinge": [
+     {
+      "was": "hemd",
+      "zahl": 3,
+      "farbe": "ece8de",
+      "dreh": 1,
+      "text": "Der Ärmel schaut heraus. „Das ist Absicht“, sagt Julian."
+     },
+     {
+      "was": "rechnung",
+      "nein": true,
+      "text": "Die Rechnung für die zerbrochene Tasse. Julian steckt sie ein. „Das zahle ich.“"
+     },
+     {
+      "was": "zahnbuerste",
+      "farbe": "b9854a",
+      "text": "„Die war das Erste, was mir eingefallen ist“, sagt Julian."
+     },
+     {
+      "was": "leuchter",
+      "nein": true,
+      "text": "Der silberne Leuchter, der große. Julian schüttelt den Kopf. „Den müsste er dort auch noch polieren.“"
+     },
+     {
+      "was": "tuch",
+      "farbe": "e2dccb",
+      "text": "Etwas für die Hände. Bis Montag glänzen dort die Gitterstäbe."
+     },
+     {
+      "was": "soldat",
+      "dreh": 1,
+      "text": "„Für A.“ steht auf dem Zettel. Jetzt bekommt A. ihn endlich."
+     },
+     {
+      "was": "pudding",
+      "nein": true,
+      "text": "„Pudding im Koffer“, sagt Julian, „ist nach einer Stunde Pudding im Hemd.“"
+     },
+     {
+      "was": "apfel",
+      "text": "Mrs Hobbs hat ihn poliert. Man sieht sich darin, nur runder."
+     },
+     {
+      "was": "socken",
+      "zahl": 11,
+      "text": "Elf Paar, alle gestopft. Nicht jedes mit der passenden Wolle."
+     }
+    ],
+    "ganz": "Unten! Jetzt darf nur keiner loslassen."
+   },
+   "funde": {}
   },
   {
    "id": "r_frage",

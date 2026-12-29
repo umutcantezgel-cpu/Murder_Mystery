@@ -11,6 +11,7 @@ import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
 import '../handgriffe/landkarte_spiel.dart' show Zeichen;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
+import '../handgriffe/packen_spiel.dart' show PackSpiel, Packform;
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
@@ -129,6 +130,7 @@ class Werkstatt {
         'kurbelrechner' => _kurbelrechner(r, s, v),
         'buecherwand' => _buecherwand(r, s, v),
         'stofflupe' => _stofflupe(r, s, v),
+        'packen' => _packen(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -644,6 +646,38 @@ class Werkstatt {
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
     };
+  }
+
+  /// Ein Koffer, der ganz voll wird. Erst liegt alles darin, dann wird es ausgepackt.
+  Json _packen(Rng r, int s, Json v) {
+    final (b, h) = const [(5, 4), (5, 5), (6, 5), (7, 5), (7, 6)][s];
+    final nein = const [0, 1, 1, 2, 2][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final weg = ([...v['nein']! as List]..shuffleMit(r)).take(nein).cast<List>().toList(), gern = {for (final x in (v['sagt']! as List).cast<List>()) x[0]: x[1]}, farben = v['farben']! as Json;
+    // Was nicht mitdarf, soll man nicht mit etwas verwechseln, das mitmuss.
+    final auswahl = {...Packform.alle.keys}..removeAll(['leuchter', 'pudding', 'rechnung', for (final x in weg) x[0]]);
+    var kleine = const [4, 4, 3, 3, 2][s];
+    late List<({String was, int x, int y, int dreh})> voll;
+    for (var i = 0; ; i++) {
+      final f = PackSpiel.fuelle(r.nextInt, b, h, kleine: kleine, ab: s < 2 ? 2 : 3, auswahl: auswahl);
+      if (f != null) {
+        voll = f;
+        break;
+      }
+      if (i % 6 == 5) kleine++;
+    }
+    final klein = ['apfel', 'wecker', 'ente', 'ball', for (var i = 0; i < 12; i++) 'socken']..shuffleMit(r);
+    final dinge = [
+      for (final (i, x) in voll.indexed)
+        {
+          'was': x.was == 'klein' ? klein[i] : x.was,
+          'dreh': x.was == 'klein' ? 0 : r.nextInt(4),
+          if (farben[x.was] case final List f) 'farbe': r.pick(f),
+          if (gern[x.was == 'klein' ? klein[i] : x.was] case final List t) 'text': _t(t),
+          'wo': [x.x, x.y, x.dreh],
+        },
+      for (final x in weg) {'was': x[0], 'nein': true, 'text': _t(x[1]), 'dreh': 0},
+    ]..shuffleMit(r);
+    return {'auftrag': _t((v['frage']! as List)[nein]), 'breite': b, 'hoehe': h, 'zettel': a['A'], 'dinge': dinge, 'anfang': _satz(r.pick(v['start']! as List), a), 'ende': _satz(r.pick(v['ende']! as List), a)};
   }
 
   /// Acht bis achtzehn Leute auf einem vergilbten Bild. Manche tragen den richtigen Stoff in der falschen Farbe, andere umgekehrt.

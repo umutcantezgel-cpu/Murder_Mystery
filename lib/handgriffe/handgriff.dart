@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Einen Koffer packen, bis alles hineinpasst, und den Deckel zudrücken (`packen_spiel.dart`).
+  packen,
+
   /// Auf einem vergilbten Gruppenbild mit Lupe und blauem Glas nachsehen, wer was trägt (`stofflupe_spiel.dart`).
   stofflupe,
 

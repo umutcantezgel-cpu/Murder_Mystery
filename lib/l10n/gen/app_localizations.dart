@@ -27429,6 +27429,78 @@ abstract class L {
   /// **'Sieh hier einmal ganz genau hin.'**
   String get handgriff_stofflupe_hier;
 
+  /// Einen Koffer packen, bis alles hineinpasst und der Deckel zugeht
+  ///
+  /// In de, this message translates to:
+  /// **'Pack alles ein, was mitsoll.'**
+  String get handgriff_packen_auftrag;
+
+  /// Wie man Dinge in den Koffer legt
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Dinge in den Koffer. Antippen dreht sie.'**
+  String get handgriff_packen_los;
+
+  /// Kleine Dinge springen beim Antippen in den Koffer
+  ///
+  /// In de, this message translates to:
+  /// **'Kleines sucht sich selbst eine Lücke. Einmal antippen genügt.'**
+  String get handgriff_packen_klein;
+
+  /// Das Ding passt an dieser Stelle nicht in den Koffer
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist kein Platz.'**
+  String get handgriff_packen_passt;
+
+  /// Ein Ding im Koffer lässt sich nicht drehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Drehen ist es hier zu eng.'**
+  String get handgriff_packen_klemmt;
+
+  /// Dieses Ding soll nicht mit in den Koffer
+  ///
+  /// In de, this message translates to:
+  /// **'Das bleibt hier.'**
+  String get handgriff_packen_nein;
+
+  /// Alles ist eingepackt, jetzt muss der Deckel zu
+  ///
+  /// In de, this message translates to:
+  /// **'Alles drin. Drück auf den Deckel!'**
+  String get handgriff_packen_voll;
+
+  /// Der Deckel geht nach dem ersten Drücken wieder auf
+  ///
+  /// In de, this message translates to:
+  /// **'Er springt wieder auf. Noch einmal!'**
+  String get handgriff_packen_auf;
+
+  /// Der Deckel ist fast zu
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Einmal noch, mit beiden Händen!'**
+  String get handgriff_packen_fast;
+
+  /// Der Koffer ist zu
+  ///
+  /// In de, this message translates to:
+  /// **'Zu! Und nichts schaut heraus.'**
+  String get handgriff_packen_ganz;
+
+  /// Tipp: zuerst die großen Dinge
+  ///
+  /// In de, this message translates to:
+  /// **'Fang mit dem Sperrigen an. Das Kleine findet später immer noch eine Lücke.'**
+  String get handgriff_packen_tipp;
+
+  /// Tipp: Der Umriss im Koffer zeigt, wohin ein Ding gehört
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dorthin gehört es.'**
+  String get handgriff_packen_hier;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
