@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -263,8 +262,7 @@ class _ZahlenschlossState extends AufgabeZustand<Zahlenschloss> {
                   _hand = null;
                 },
                 onPointerSignal: (e) {
-                  final i = e is PointerScrollEvent ? b.raedchen(e.localPosition) : null;
-                  if (i != null) _drehe(i, (e as PointerScrollEvent).scrollDelta.dy > 0 ? 1 : -1);
+                  if (b.raedchen(e.localPosition) case final i?) nimmRad(e, (e) => _drehe(i, e.scrollDelta.dy > 0 ? 1 : -1));
                 },
                 child: CustomPaint(painter: _SchlossMaler(this, b, hebt), size: Size.infinite),
               ),

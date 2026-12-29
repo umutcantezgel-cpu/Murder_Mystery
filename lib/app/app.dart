@@ -15,6 +15,7 @@ import '../stil/thema.dart';
 import 'anzeige_skala.dart';
 import 'app_state.dart';
 import 'aufwaermen.dart';
+import 'mausrad.dart';
 import 'router.dart';
 import 'tastatur.dart';
 
@@ -87,7 +88,7 @@ class _MordakteAppState extends State<MordakteApp> {
           builder: (context, child) => Aufwaermen(
             child: SymbolMenue(
               child: AnzeigeSkala(
-                child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+                child: Mausrad(child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink())),
               ),
             ),
           ),

@@ -11,6 +11,7 @@ import '../session/game_session.dart';
 import '../stil/schonung.dart';
 import '../stil/eingabe.dart';
 import '../stil/kino.dart' show MKulisse, MLadevorhang;
+import '../stil/rollen.dart' show nimmRad;
 import '../stil/tokens.dart' show MFarben;
 import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
@@ -293,11 +294,7 @@ class _GameViewState extends State<GameView> {
     if (_touches.isEmpty) _longPress?.cancel();
   }
 
-  void _onSignal(PointerSignalEvent e) {
-    if (e is PointerScrollEvent) {
-      _game.userZoom = (_game.userZoom * math.exp(-e.scrollDelta.dy * 0.0015)).clamp(0.6, 1.8);
-    }
-  }
+  void _onSignal(PointerSignalEvent e) => nimmRad(e, (e) => _game.userZoom = (_game.userZoom * math.exp(-e.scrollDelta.dy * 0.0015)).clamp(0.6, 1.8));
 
   @override
   Widget build(BuildContext context) {

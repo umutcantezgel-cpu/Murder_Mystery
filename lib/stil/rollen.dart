@@ -89,3 +89,8 @@ class _Mauszug extends HorizontalDragGestureRecognizer {
   @override
   bool isPointerAllowed(PointerEvent event) => darf() && super.isPointerAllowed(event);
 }
+
+/// Nimmt das Mausrad für sich, wenn es niemand weiter innen braucht. Danach rollt die Seite ringsum nicht zusätzlich mit.
+void nimmRad(PointerSignalEvent e, void Function(PointerScrollEvent e) tu) {
+  if (e is PointerScrollEvent) GestureBinding.instance.pointerSignalResolver.register(e, (_) => tu(e));
+}

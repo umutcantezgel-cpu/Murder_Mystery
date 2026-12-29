@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show HitTestResult;
 import 'package:flutter/material.dart';
 
 import '../tokens.dart';
@@ -55,6 +56,39 @@ class RollFlaeche extends StatefulWidget {
 
     seite.visitChildElements(suche);
     return beste;
+  }
+
+  /// Die größte Fläche unter [wurzel], die man sieht und rollen kann, wenn der Zeiger bei [ort] neben ihr steht. Steht er
+  /// über einer Liste, gehört ihr das Rad allein, auch wenn sie schon am Ende ist.
+  static ScrollableState? neben(BuildContext wurzel, Offset ort, int ansicht) {
+    final listen = <(ScrollableState, Rect)>[];
+    void suche(Element e) {
+      if (e.widget case Offstage(offstage: true)) return;
+      if (e case StatefulElement(state: final ScrollableState s) when s.position.axis == Axis.vertical && s.position.hasContentDimensions) {
+        if (s.position.maxScrollExtent > s.position.minScrollExtent && s.position.physics.shouldAcceptUserOffset(s.position)) listen.add((s, _feld(s.context)));
+      }
+      e.visitChildren(suche);
+    }
+
+    /// Liegt nichts darüber? Eine Seite hinter einem Fenster rollt nicht heimlich mit.
+    bool vorn(ScrollableState s, Offset stelle) {
+      final treffer = HitTestResult(), feld = s.context.findRenderObject();
+      WidgetsBinding.instance.hitTestInView(treffer, stelle, ansicht);
+      return treffer.path.any((t) => t.target is RenderObject && _in(t.target as RenderObject, feld));
+    }
+
+    wurzel.visitChildElements(suche);
+    listen.removeWhere((l) => !vorn(l.$1, l.$2.center));
+    if (listen.any((l) => l.$2.contains(ort))) return null;
+    listen.sort((a, b) => (b.$2.width * b.$2.height).compareTo(a.$2.width * a.$2.height));
+    return listen.firstOrNull?.$1;
+  }
+
+  static bool _in(RenderObject? r, RenderObject? feld) {
+    for (var x = r; x != null; x = x.parent) {
+      if (x == feld) return true;
+    }
+    return false;
   }
 
   @override
