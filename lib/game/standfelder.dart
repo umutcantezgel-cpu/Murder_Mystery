@@ -27,7 +27,7 @@ class Standfelder {
     });
     _dran
       ..clear()
-      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet <= 25 ? 2 : (geht ? (_bild % 4 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1))));
+      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet <= 25 ? 2 : (geht ? (_bild % 10 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1))));
   }
 
   /// Zeigt [feld] aus dem aufgehobenen Bild. [stand] nennt alles, was man sofort sehen muss, [dichte] die Bildpunkte je

@@ -25,7 +25,7 @@ void main() {
     expect(runde.expand((r) => r).toSet(), alle.toSet());
     expect(bild(s, alle, zeichnet: 40), hasLength(1));
     expect([for (var i = 0; i < 4; i++) bild(s, alle, zeichnet: 90).length], unorderedEquals([0, 0, 1, 1]));
-    expect([for (var i = 0; i < 8; i++) bild(s, alle, zeichnet: 40, geht: true).length].reduce((a, b) => a + b), 2, reason: 'erst die Schritte, dann der Atem der anderen');
+    expect([for (var i = 0; i < 20; i++) bild(s, alle, zeichnet: 40, geht: true).length].reduce((a, b) => a + b), 2, reason: 'erst die Schritte, dann der Atem der anderen');
     expect(bild(s, alle, stand: 'Tür auf'), alle.toSet(), reason: 'das muss man sofort sehen');
     s.vergiss();
   });

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -116,10 +117,9 @@ void main() {
     await p.schliesse();
   });
 
-  test('Jede Aufgabe im Heft hat genau einen richtigen ersten Zug, jeder Gegner spielt eine Partie zu Ende', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    Schachheft.vergiss();
-    final heft = await Schachheft.laden();
+  test('Jede Aufgabe im Heft hat genau einen richtigen ersten Zug, jeder Gegner spielt eine Partie zu Ende', () {
+    Object? lies(String pfad) => jsonDecode(File(pfad).readAsStringSync());
+    final heft = Schachheft((lies('content/altstadt/schach.json')! as Map).cast(), lies('content/schach/aufgaben.json')! as List);
     expect(heft.gegner.keys.toSet(), Schachheft.spieler);
     for (final a in heft.aufgaben) {
       expect(erzwingtMatt(Brett.aus(a.fen), a.matt), hasLength(1), reason: a.fen);

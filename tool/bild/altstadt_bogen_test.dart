@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/faelle.dart';
 import 'package:mordakte/altstadt/karte.dart';
 import 'package:mordakte/altstadt/seite.dart';
+import 'package:mordakte/schach/regeln.dart';
 import 'package:mordakte/altstadt/stand.dart';
 
 import '../../test/altstadt/hilfe.dart';
@@ -126,6 +127,11 @@ void main() {
             p.seite.rede(p.seite.leben!.sprich(wer));
             await t.pump();
             await p.hoereZu();
+          // schach:timo, schach:berta (Rätselheft), schach:martha:e2e4:… mit schon gemachten Zügen
+          case ['schach', final wer, ...final zuege]:
+            if (zuege.isNotEmpty) p.seite.leben!.stand.schach.partie = (gegner: wer, weiss: true, zuege: [for (final z in zuege) feldVon(z.substring(0, 2)) | feldVon(z.substring(2)) << 6]);
+            p.seite.spieleSchach(wer);
+            await p.warte(20);
           case ['sucher']:
             await t.tap(find.byKey(const ValueKey('kamera')));
           case ['buero']:
