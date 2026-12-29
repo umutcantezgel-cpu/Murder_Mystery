@@ -5,35 +5,43 @@ import '../einsatz/bausteine.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
+import 'buch.dart';
 import 'faelle.dart';
 import 'leben.dart';
 import 'notizbuch.dart';
 
 /// Der kleine Fall im Notizbuch: Hinweise, Verdächtige zum Streichen, die Bilanz.
 class Fallblatt extends StatelessWidget {
-  const Fallblatt({super.key, required this.leben});
+  const Fallblatt({super.key, required this.leben, this.rechts = false});
   final Stadtleben leben;
+
+  /// Links stehen die Hinweise, rechts die Verdächtigen und die gelösten Fälle.
+  final bool rechts;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), t = MSchrift.von(context), b = leben.faelle;
+    final l = L.of(context), b = leben.faelle, f = b.fall;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (b.fall case final f?)
-          ..._offen(context, f)
-        else
-          Text(leben.stand.erledigt.length < Fallbuch.abGefallen ? l.altstadt_fall_erst : (b.wartetJemand ? l.altstadt_fall_wartet : l.altstadt_fall_keiner), style: t.text.copyWith(fontSize: 18, height: 1.45)),
-        const SizedBox(height: MMass.s24),
-        ..._bilanz(context),
+        if (rechts) ...[
+          if (f != null) ...[..._verdaechtige(context, f), const SizedBox(height: MMass.s24)],
+          ..._bilanz(context),
+        ] else if (f != null)
+          ..._hinweise(context, f)
+        else ...[
+          Buchtitel(l.altstadt_fall),
+          Text(leben.stand.erledigt.length < Fallbuch.abGefallen ? l.altstadt_fall_erst : (b.wartetJemand ? l.altstadt_fall_wartet : l.altstadt_fall_keiner), style: MDruckSchrift.hand.copyWith(fontSize: MKlareSchrift.an ? 18 : 23, height: 1.28)),
+          const Leerbild(Icons.manage_search_rounded),
+        ],
       ],
     );
   }
 
-  List<Widget> _offen(BuildContext context, KleinerFall fall) {
-    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), b = leben.faelle;
+  List<Widget> _hinweise(BuildContext context, KleinerFall fall) {
+    final l = L.of(context), t = MSchrift.von(context), b = leben.faelle;
     return [
-      Text(b.vorfall.titel, style: t.titel.copyWith(color: f.akzentHell)),
+      Buchtitel(b.vorfall.titel),
       Row(
         children: [
           Flexible(child: Text(leben.stadt.leute[fall.klient]!.name, style: t.leise)),
@@ -47,16 +55,21 @@ class Fallblatt extends StatelessWidget {
         const SizedBox(height: MMass.s4),
         Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: f.akzentHell, size: 20),
+            const Icon(Icons.warning_amber_rounded, color: MDruck.rot, size: 20),
             const SizedBox(width: MMass.s8),
-            Expanded(child: Text(l.altstadt_fall_irrt, style: t.text.copyWith(fontSize: 17, color: f.akzentHell))),
+            Expanded(child: Text(l.altstadt_fall_irrt, style: t.text.copyWith(fontSize: 17, color: MDruck.rot))),
           ],
         ),
       ],
       const SizedBox(height: MMass.s8),
       Notizraster(ab: 330, gleichHoch: true, kinder: [for (final (i, h) in fall.hinweise.indexed) _Hinweiskarte(leben, h, bekannt: fall.gehoert.contains(i))]),
-      const SizedBox(height: MMass.s20),
-      Text(l.altstadt_fall_verdaechtige, style: t.zwischentitel),
+    ];
+  }
+
+  List<Widget> _verdaechtige(BuildContext context, KleinerFall fall) {
+    final l = L.of(context), t = MSchrift.von(context), b = leben.faelle;
+    return [
+      Buchtitel(l.altstadt_fall_verdaechtige),
       Text(l.altstadt_fall_streichen, style: t.leise),
       const SizedBox(height: MMass.s8),
       Notizraster(ab: 330, gleichHoch: true, kinder: [for (final w in fall.verdaechtige) _Verdaechtig(leben, w)]),
@@ -69,8 +82,7 @@ class Fallblatt extends StatelessWidget {
     final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), b = leben.faelle;
     final (:name, :naechster, kleid: _) = b.texte.ruf(b.geloest);
     return [
-      Text(l.altstadt_fall_ruf, style: t.zwischentitel),
-      const SizedBox(height: MMass.s8),
+      Buchtitel(l.altstadt_fall_ruf),
       Row(
         children: [
           Icon(Icons.military_tech_rounded, color: f.akzentHell, size: 34),
@@ -98,7 +110,7 @@ class Fallblatt extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: MMass.s8),
               child: Row(
                 children: [
-                  if (leben.stadt.leute[g.taeter] case final m?) ExcludeSemantics(child: Portrait(look: m.look, size: 40, circle: true)),
+                  if (leben.stadt.leute[g.taeter] case final m?) Passfoto(m.look, groesse: 38),
                   const SizedBox(width: MMass.s12),
                   Expanded(
                     child: Column(
@@ -144,7 +156,7 @@ class _Hinweiskarte extends StatelessWidget {
     final bild = switch (h.quelle) {
       Quelle.schatten when bekannt => Schattenriss(h.wert, groesse: 76, leben: leben),
       Quelle.spur when bekannt => ImLicht(b.texte.spur(h.wert)['was'] as String, farbe: b.texte.spur(h.wert)['farbe'] as String?, hoehe: 66),
-      _ when wer != null => ExcludeSemantics(child: Portrait(look: wer.look, size: 60, circle: true)),
+      _ when wer != null => Passfoto(wer.look, groesse: 56),
       _ => Icon(Icons.search_rounded, size: 40, color: f.akzentHell),
     };
     final String kopf, unten;
@@ -156,26 +168,23 @@ class _Hinweiskarte extends StatelessWidget {
       final wann = wer == null ? null : leben.naechstesMal(wer.id);
       unten = wann == null ? '' : wannText(l, leben, wann);
     }
-    return DecoratedBox(
-      decoration: BoxDecoration(color: bekannt ? f.flaecheHoch : f.flaeche, borderRadius: BorderRadius.circular(MMass.r20), border: Border.all(color: bekannt ? f.akzent : f.linie)),
-      child: Padding(
-        padding: const EdgeInsets.all(MMass.s12),
-        child: Row(
-          children: [
-            SizedBox(width: 76, child: Center(child: bild)),
-            const SizedBox(width: MMass.s12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(kopf, style: t.text.copyWith(fontSize: 18, height: 1.3, fontWeight: bekannt ? FontWeight.w700 : FontWeight.w400)),
-                  if (unten.isNotEmpty) Text(unten, style: t.leise),
-                ],
-              ),
+    return Zettel(
+      blass: !bekannt,
+      child: Row(
+        children: [
+          SizedBox(width: 76, child: Center(child: bild)),
+          const SizedBox(width: MMass.s12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(kopf, style: bekannt ? MDruckSchrift.hand.copyWith(fontSize: MKlareSchrift.an ? 18 : 23, height: 1.2) : t.text.copyWith(fontSize: 18, height: 1.3)),
+                if (unten.isNotEmpty) Text(unten, style: t.leise),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -196,8 +205,10 @@ class _Verdaechtig extends StatelessWidget {
       selected: weg,
       label: weg ? l.altstadt_fall_gestrichen(m.name) : null,
       child: Material(
-        color: f.flaeche,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MMass.r20), side: BorderSide(color: weg ? f.linie : f.linieStark)),
+        color: const Color(0xFFFCF8EE),
+        elevation: weg ? 0 : 2,
+        shadowColor: const Color(0x99513A22),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4), side: BorderSide(color: f.linie)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           key: ValueKey('verdacht-$wer'),
@@ -219,7 +230,7 @@ class _Verdaechtig extends StatelessWidget {
                           child: ColoredBox(color: f.flaecheHoch, child: ExcludeSemantics(child: Portrait(look: m.look, size: 104, background: false))),
                         ),
                       ),
-                      if (weg) CustomPaint(painter: _Strich(f.akzent)),
+                      if (weg) const CustomPaint(painter: _Strich(MDruck.rot)),
                     ],
                   ),
                 ),

@@ -16650,6 +16650,24 @@ abstract class L {
   /// **'Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.'**
   String get altstadt_keine_gefallen;
 
+  /// Leere rechte Seite im Notizbuch, Blatt Leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir links jemanden aus. Hier steht dann, was du schon weißt.'**
+  String get altstadt_buch_leute;
+
+  /// Leere rechte Seite im Notizbuch, Blatt Fotos.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.'**
+  String get altstadt_buch_fotos;
+
+  /// Überschrift über den Geschichten einer Person im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du gehört hast'**
+  String get altstadt_buch_gehoert;
+
   /// Dieser Gefallen steht oben im Bild (Bildschirmleser).
   ///
   /// In de, this message translates to:

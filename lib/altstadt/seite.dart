@@ -896,7 +896,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     children: [
       if (a.sache case final s?) Padding(padding: const EdgeInsets.only(right: MMass.s8), child: ImLicht(s.was, farbe: s.farbe, hoehe: 46)),
       Expanded(
-        child: MKnopf(key: ValueKey('antwort-$i'), text: a.text, breit: true, ganzeWorte: true, art: a.leise ? MKnopfArt.zweit : MKnopfArt.haupt, taste: '${i + 1}', onPressed: () => rede(a.wahl())),
+        child: MKnopf(key: ValueKey('antwort-$i'), text: a.text, breit: true, ganzeWorte: true, art: a.leise ? MKnopfArt.zweit : MKnopfArt.haupt, taste: Eingabe.pad.value ? null : '${i + 1}', onPressed: () => rede(a.wahl())),
       ),
     ],
   );

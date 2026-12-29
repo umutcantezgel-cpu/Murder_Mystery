@@ -10054,6 +10054,17 @@ class LEn extends L {
       'Nobody has asked you for anything at the moment. Whoever has something on their mind wears a small sign above their head.';
 
   @override
+  String get altstadt_buch_leute =>
+      'Pick someone on the left. What you already know will be written here.';
+
+  @override
+  String get altstadt_buch_fotos =>
+      'Your first picture will soon be stuck in here. Take the camera out with you.';
+
+  @override
+  String get altstadt_buch_gehoert => 'What you have heard';
+
+  @override
   String get altstadt_verfolgt => 'Shown on screen';
 
   @override

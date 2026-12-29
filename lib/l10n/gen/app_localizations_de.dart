@@ -10093,6 +10093,17 @@ class LDe extends L {
       'Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.';
 
   @override
+  String get altstadt_buch_leute =>
+      'Such dir links jemanden aus. Hier steht dann, was du schon weißt.';
+
+  @override
+  String get altstadt_buch_fotos =>
+      'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.';
+
+  @override
+  String get altstadt_buch_gehoert => 'Was du gehört hast';
+
+  @override
   String get altstadt_verfolgt => 'Wird im Bild gezeigt';
 
   @override
