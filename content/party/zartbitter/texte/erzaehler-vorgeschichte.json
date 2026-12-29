@@ -1,0 +1,35 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.staedtchen",
+      "text": "Macht es euch gemütlich und atmet einmal tief ein. Riecht ihr das? So riecht es in Mandelbruck, und zwar immer. Das Städtchen liegt zwischen zwei Hügeln, und wenn der Wind richtig steht, duftet sogar die Feuerwehr nach Vanille. Die Kinder dort sind ganz normal, nur ihre Taschen sind etwas klebrig. Besucher steigen am Bahnhof aus, bleiben stehen und schließen die Augen. Der Schaffner kennt das schon und pfeift für sie etwas leiser. Wir schreiben das Jahr neunzehnhundertacht. Es ist Winter, der Schnee liegt auf den Dächern wie Zuckerguss, und niemand hat vor, ihn wegzuräumen. Warum auch. Er passt so gut dazu."
+    },
+    {
+      "id": "vorgeschichte.fabrik",
+      "text": "Der Duft kommt aus einem hohen Haus aus rotem Stein, gleich hinter der Brücke. Über dem Eingang steht in goldenen Buchstaben: Himmelreich. Drinnen arbeiten hundert Leute, und keiner von ihnen isst zu Hause noch Nachtisch. In langen Reihen werden Bohnen geröstet, gemahlen, gerührt und in Form gebracht. Ein Band trägt alles durch den ganzen Flur, von einem Zimmer ins nächste. Manchmal bleibt es stehen. Dann steht auch der Flur voller Leute, die zufällig gerade vorbeikommen. Seit die Fabrik elektrisches Licht hat, leuchten nachts alle Fenster. Vom Hügel aus sieht sie aus wie eine Schachtel voller Sterne."
+    },
+    {
+      "id": "vorgeschichte.ferdinand",
+      "text": "In der Mitte von allem wippt ein kleiner runder Herr auf den Zehenspitzen. Das ist Ferdinand Himmelreich, sechsundsechzig Jahre alt und Fabrikant. In seinem weißen Backenbart hängt fast immer etwas Puderzucker. Er behauptet, der sei gewachsen. Am Zahltag stellt er eine Leiter vor den Laden, und jedes Kind darf ganz oben ins Regal greifen. Seine Fliegen sind mit Pralinen gemustert, für jeden Wochentag eine andere Sorte. Wer ihn etwas fragt, bekommt zuerst eine Kostprobe und dann eine Antwort. Meistens hat man die Frage bis dahin vergessen. Er merkt sich das alles und lächelt."
+    },
+    {
+      "id": "vorgeschichte.leute",
+      "text": "So ein Haus braucht viele Hände. Valentin, der Meister, hat die größten, und unter ihnen wird sogar Marmor warm. Rosalie malt Blumen, die man nicht gießen muss. Kaspar kümmert sich um alles, was zischt, klopft oder tropft, und redet ihm gut zu. Und dann ist da Eugenie, die Schwester des Chefs. Bei ihr stehen sogar die Büroklammern in einer Reihe. Mittags sitzen alle an einem Tisch und essen Suppe, denn irgendwann braucht der Mensch auch Salz. Gestritten wird selten. Wenn doch, dann schickt Ferdinand beiden eine Schachtel. Man kann schlecht schimpfen, wenn man den Mund voll hat."
+    },
+    {
+      "id": "vorgeschichte.tag",
+      "text": "Der Tag beginnt hier um vier. Da ist es draußen noch dunkel und drinnen schon süß. Zuerst wärmt Kaspar die Leitungen, und dann wacht die ganze Fabrik auf, Zimmer für Zimmer. Es gluckert, es brummt, und das Band setzt sich in Bewegung. Um neun fällt zum ersten Mal etwas herunter. Um zehn bringt Rosalie die ersten Rosen, und alle sagen: „Schade zum Essen.“ Um elf sind sie gegessen. Am Nachmittag geht Eugenie durch die Zimmer und zählt. Was sie zählt, weiß keiner so genau. Es stimmt aber immer. Und wenn abends das Licht ausgeht, riechen alle Mäntel an der Garderobe nach Karamell."
+    },
+    {
+      "id": "vorgeschichte.preis",
+      "text": "Im Herbst hatte Ferdinand eine Idee. Er wollte einem fremden Menschen eine Freude machen, einfach so. Also stand in der Zeitung ein Preisausschreiben. Zu gewinnen gab es einen ganzen Tag in der Fabrik, mit Naschen, so viel man will. Die Frage lautete: „Warum mögen Sie Schokolade?“ Eugenie rechnete aus, was das kosten kann. Danach musste sie sich hinlegen. Valentin putzte drei Tage lang seine Töpfe. Rosalie malte ein Schild mit dem Wort „Willkommen“, und um jeden Buchstaben wuchs eine andere Blume. Dann warteten alle auf die Post. Was in der Antwort stand, die gewonnen hat, verrät euch der Gast am besten selbst."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist der fünfte Dezember, der Abend vor Nikolaus. Es gibt keinen Abend im Jahr, an dem hier mehr los ist. Im Hof steht ein Christbaum, daneben ein Schneemann, und auf dem Schneemann sitzt ein Zylinder. Im Haus ist für alle gedeckt, sogar mit Stoffservietten. Im Brunnen fließt kein Wasser, sondern etwas viel Besseres. Draußen fällt der Schnee, drinnen beschlagen die Fenster, und irgendjemand übt schon ein Gedicht. Morgen früh stehen die Kinder vor dem Tor. Bis dahin gibt es noch viel zu tun. Nehmt euch einen warmen Becher, rückt zusammen und wischt euch die Finger ab. Fertig? Dann hinein."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "In dieser Fabrik stellt man sich nicht einfach vor, man wird herumgereicht wie eine Pralinenschachtel. Wer genannt wird, nickt einmal freundlich in die Runde. Zugreifen kommt später."
+    },
+    {
+      "id": "vorstellung.valentin",
+      "text": "Wer hier zuerst die Hände sieht und dann erst den Mann, hat Valentin getroffen. Er ist achtunddreißig, Schokoladenmeister, und seine Schürze ist morgens weiß und abends eine Landkarte. Sein Spachtel ist immer dabei, sogar beim Frühstück. Er redet nicht viel. Wenn er zufrieden ist, summt er einen Walzer. Man hört ihn oft summen, und dann wird die ganze Fabrik ein bisschen langsamer."
+    },
+    {
+      "id": "vorstellung.rosalie",
+      "text": "Bitte kurz stillhalten, Rosalie hat noch einen Pinsel in der Hand. Sie ist einunddreißig und malt Blumen auf Pralinen, und keine sieht aus wie die andere. Auf ihrer langen Schürze hat jede Farbe schon einmal Pause gemacht. Sie kann eine Biene so malen, dass man die Hand wegzieht. Ihr Lieblingswort ist „fast“. Fertig ist bei ihr nämlich erst etwas, wenn es jemand aufgegessen hat."
+    },
+    {
+      "id": "vorstellung.kaspar",
+      "text": "Wenn irgendwo etwas klopft, dann klopft Kaspar zurück. Er ist Maschinist, Ende vierzig, und seine Weste hat zwei Reihen blanker Knöpfe. In jeder seiner Taschen steckt Bindfaden. Damit, sagt er, hält die Welt zusammen, man sieht es nur nicht. Zu Maschinen ist er sehr höflich. Zu Menschen auch, aber da braucht er etwas länger. Wer friert, stellt sich einfach neben ihn."
+    },
+    {
+      "id": "vorstellung.eugenie",
+      "text": "Jetzt sitzen bitte alle gerade. Eugenie ist achtundfünfzig, führt die Bücher und ist die Schwester des Chefs. Ihre Brille hängt an einer Kette, und ihr Lineal hat sie immer dabei. Sie weiß, wie viele Stufen die Treppe hat und welche davon knarrt. Unpünktlich war sie genau einmal. Das war bei ihrer Geburt, und sie spricht nicht gern darüber. Wenn sie lächelt, dann schnell. Man muss also gut aufpassen."
+    },
+    {
+      "id": "vorstellung.finchen",
+      "text": "Mund auf, Augen zu! Nein, wartet, vielleicht lieber nicht. Finchen ist achtzehn, im ersten Lehrjahr, und hinter ihrem Ohr steckt ein Kochlöffel. Jeden Tag erfindet sie etwas Neues. Manches davon war schon beinahe essbar. Sie entschuldigt sich bei Töpfen, wenn sie anstößt, und umarmt Leute, die sie kaum kennt. Wer bei ihr kostet, hat einen Freund fürs Leben. Und danach sehr viel Durst."
+    },
+    {
+      "id": "vorstellung.florentin",
+      "text": "Meine Damen, meine Herren, geschätzte Kundschaft! So fängt bei Florentin jeder Satz an, auch der nach dem Salz. Er ist vierundvierzig, reist für Himmelreich durch die Lande, und sein Schnurrbart zeigt an beiden Enden nach oben. An seiner Tasche kleben mehr Bilder als in einem Album. Er kann eine leere Schachtel so beschreiben, dass man sie kaufen möchte. Ein paar von euch haben schon eine."
+    },
+    {
+      "id": "vorstellung.balduin",
+      "text": "Hört ihr es klimpern? Dann kommt gleich Balduin um die Ecke. Er ist zweiundsechzig, sitzt am Tor und geht nachts durch alle Zimmer. Seine Schuhe sind aus Filz, damit niemand aufwacht. Dafür singt er. Er hat eine sehr schöne Stimme und kennt sehr lange Lieder. Fremden gibt er Kakao, Freunden den mit Sahne. Unfreundlich hat ihn noch keiner erlebt, auch kein Hund."
+    },
+    {
+      "id": "vorstellung.philippa",
+      "text": "Den roten Mantel sieht man zuerst, dann den Hut, und dann schaut Philippa Prinz schon wieder woandershin. Sie ist neunundvierzig und leitet die andere Schokoladenfabrik, die auf der anderen Seite vom Hügel. Heute ist sie zu Gast. Sie betritt jedes Zimmer, als hätte sie es gerade gekauft. In der Hand hält sie eine kleine Tasche, und wenn ihr etwas gefällt, sagt sie: „Nun ja.“ Das ist bei ihr ein Kniefall."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Ein paar Leute aus der Fabrik sitzen heute nicht mit am Tisch. Sie haben nebenan noch zu tun. Macht ruhig die Tür auf, dann riecht ihr, wer es ist."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dann ist da noch der Gast vom Preisausschreiben. Er trägt einen vanillegelben Mantel und einen karierten Schal, und in seiner Brusttasche steckt eine eigene Serviette. Man hat das hier sofort sehr geschätzt. Von Beruf ist er Kommissar, aber das weiß bisher nur der Schneemann. Er hat heute nichts vor, außer zu kauen. Schiebt ihm ruhig die Schachtel hin. Er gibt sie auch zurück, nur eben leichter."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dann ist da noch der Gast vom Preisausschreiben. Sie trägt einen vanillegelben Mantel und einen karierten Schal, und in ihrer Brusttasche steckt eine eigene Serviette. Man hat das hier sofort sehr geschätzt. Von Beruf ist sie Kommissarin, aber das weiß bisher nur der Schneemann. Sie hat heute nichts vor, außer zu kauen. Schiebt ihr ruhig die Schachtel hin. Sie gibt sie auch zurück, nur eben leichter."
+    }
+  ]
+}

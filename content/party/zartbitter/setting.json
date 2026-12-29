@@ -1,0 +1,82 @@
+{
+  "settingId": "zartbitter",
+  "schauplatz": "Die Schokoladenfabrik Himmelreich im verschneiten Städtchen Mandelbruck: Kupferkessel, Marmortische, vierhundert Nikoläuse und ein Tor mit einem Uhrwerk. Gespielt wird in den Sälen, in der Malstube und rund um den Hof.",
+  "anlass": "Ein Todesfall am Abend vor Nikolaus. Ferdinand Himmelreich sitzt tot auf seinem Probierstuhl, mitten in einem spiegelglatten Boden aus Schokolade. Rundherum ist keine einzige Fußspur.",
+  "datum": "Samstag, 5. Dezember 1908; ein Winterabend mit viel Schnee",
+  "essen": "Auf der langen Tafel stehen Kartoffelsuppe, Käsebrote, Bratäpfel mit Marzipan und natürlich Pralinen. Obst gibt es auch, aber nur, um es in Schokolade zu tauchen.",
+  "getraenke": [
+    "Heiße Schokolade",
+    "Heißer Apfelsaft mit Zimt",
+    "Pfefferminztee",
+    "Kirschsaft",
+    "Wasser mit Orangenscheiben"
+  ],
+  "empfang": "Das Telefon beim Pförtner geht, aber es hilft nicht. Das Fabriktor hat ein Uhrwerk und öffnet erst um sechs Uhr früh. Die Polizei steht also draußen im Schnee, und alle anderen sind drinnen.",
+  "atmosphaere": [
+    "Es riecht nach Kakao, Vanille und warmem Kupfer.",
+    "Irgendwo klackt ein Laufband, obwohl niemand es angestellt hat.",
+    "Vor den Fenstern fällt der Schnee so dicht wie Puderzucker."
+  ],
+  "brandschutz": "Offenes Feuer gibt es nur im Kesselhaus hinter einer eisernen Klappe. Alle Lampen sind elektrisch, und darauf war der Fabrikant sehr stolz.",
+  "lacher": [
+    {
+      "id": "lacher_puder",
+      "zeit": "17:40",
+      "wer": "valentin",
+      "ort": "am_marmortisch",
+      "was": "Valentin niest in den Puderzucker. Danach ist der ganze Marmorsaal weiß, und drei Leute wünschen einem Schneemann Gesundheit.",
+      "traegt": "Stimmung: Im Marmorsaal bleibt nichts verborgen, jeder Schritt hinterlässt eine Spur."
+    },
+    {
+      "id": "lacher_senf",
+      "zeit": "18:40",
+      "wer": "finchen",
+      "ort": "am_versuchstisch",
+      "was": "Finchen lässt alle eine neue Praline probieren. Die Füllung ist Senf. Nur Balduin nimmt eine zweite, aus Höflichkeit.",
+      "traegt": "Stimmung: Finchen will unbedingt etwas erfinden."
+    },
+    {
+      "id": "lacher_bart",
+      "zeit": "19:10",
+      "wer": "florentin",
+      "ort": "im_probiersaal",
+      "was": "Florentin kommt als Nikolaus, mit einem Bart aus Zuckerwatte. Vor dem ersten Gedicht hat er ihn aufgegessen.",
+      "traegt": "Falsche Bärte gibt es in dieser Fabrik mehr als einen. Das wird später lustig."
+    }
+  ],
+  "ton": "Ein süßer Krimi mit warmem Licht und kaltem Schnee: Kupfer, Kakao, kleine Heimlichkeiten und trockener Witz. Spannung statt Gewalt. Der Fabrikant ist tot, aber die Tat bleibt im Nebel.",
+  "darstellung": {
+    "palette": {
+      "background": "#140b08",
+      "floor": "#7a5238",
+      "floorAlt": "#6a4630",
+      "wall": "#6b3f33",
+      "wallTop": "#c79a78",
+      "trim": "#e8c9a0",
+      "accent": "#d6336c",
+      "light": "#ffcf8f",
+      "danger": "#c9432f",
+      "text": "#f8ece0",
+      "fog": "#2b1a14"
+    },
+    "wetter": "snow",
+    "blitze": false,
+    "tagLicht": 0.82,
+    "nachtLicht": 0.12,
+    "ratsraum": "probiersaal",
+    "vorlage": "content/scenarios/ravensmoor.json"
+  },
+  "vorgeschichte": [
+    "staedtchen",
+    "fabrik",
+    "ferdinand",
+    "leute",
+    "tag",
+    "preis",
+    "heute"
+  ],
+  "vorstellung": true,
+  "introTeile": [
+    "boden"
+  ]
+}

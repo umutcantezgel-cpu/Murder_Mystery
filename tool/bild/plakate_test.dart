@@ -20,6 +20,7 @@ const _besetzung = {
   'sendeschluss': ['vera', 'enzo', 'hedda'],
   'abendfrieden': ['hilde', 'tarek', 'ruediger'],
   'siegel': ['harriet', 'idris', 'nadia'],
+  'zartbitter': ['finchen', 'balduin', 'philippa'],
 };
 
 /// Leute aus der Altstadt: die Plakate der Beschattungen und des freien Spaziergangs.

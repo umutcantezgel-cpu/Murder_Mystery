@@ -1,0 +1,284 @@
+part of 'fundstuecke.dart';
+
+const _kakao = Color(0xFF4A2A1C), _marzipan = Color(0xFFEBD3A0);
+
+/// Dinge aus der Schokoladenfabrik.
+final Map<String, Fundstueck> _schokolade = {
+  // Saure Gurke mit Warzen, nass vom Saft.
+  'gurke': Fundstueck(9, 4, (s) {
+    final f = s.wahl(const Color(0xFF6F8A3A));
+    final p = Path()
+      ..moveTo(-4.3, 0.5)
+      ..cubicTo(-4.5, -1.6, -1.8, -2, 0.6, -1.7)
+      ..cubicTo(3, -1.4, 4.6, -0.4, 4.3, 0.8)
+      ..cubicTo(4, 1.9, 1.6, 1.9, -0.6, 1.8)
+      ..cubicTo(-2.6, 1.7, -4.2, 1.8, -4.3, 0.5)
+      ..close();
+    s.koerper(p, f, h: 0.7, glanz: 0.4, tief: 0.4);
+    s.c.save();
+    s.c.clipPath(p);
+    for (final y in const [-0.9, 0.1, 1.0]) {
+      s.linie(Path()..moveTo(-4, y + 0.3)..quadraticBezierTo(0, y - 0.35, 4.2, y + 0.4), ton(f, 0.24).withValues(alpha: 0.6), 0.22);
+    }
+    for (var i = 0; i < 26; i++) {
+      final o = Offset(s.z.zwischen(-3.8, 3.8), s.z.zwischen(-1.4, 1.5));
+      s.kreis(o + const Offset(0.07, 0.08), 0.17, ton(f, -0.4));
+      s.kreis(o, 0.13, ton(f, 0.35));
+    }
+    s.c.restore();
+    s.linie(Path()..moveTo(-3, -0.9)..quadraticBezierTo(-0.6, -1.5, 1.8, -1.15), const Color(0xB3FFFFFF), 0.24);
+    s.kreis(const Offset(-4.2, 0.4), 0.34, ton(f, -0.35));
+  }),
+  // Praline mit heller Zierlinie, im Papierförmchen.
+  'praline': Fundstueck(5.4, 5.4, (s) {
+    final f = s.wahl(_kakao);
+    final foermchen = vieleck([for (var i = 0; i < 40; i++) Offset(math.cos(i * math.pi / 20), math.sin(i * math.pi / 20)) * (i.isEven ? 2.65 : 2.35)]);
+    s.koerper(foermchen, const Color(0xFFC7A06A), h: 0.35);
+    for (var i = 0; i < 20; i++) {
+      final r = Offset(math.cos(i * math.pi / 10), math.sin(i * math.pi / 10));
+      s.strich(r * 1.9, r * 2.6, const Color(0x55402410), 0.09);
+    }
+    s.koerper(kreisPfad(Offset.zero, 1.95), f, h: 0.3, glanz: 0.35, tief: 0.4);
+    s.linie(Path()..moveTo(-1.3, 0.5)..cubicTo(-0.7, -1.3, -0.3, 1.4, 0.1, -0.3)..cubicTo(0.4, -1.4, 0.8, 1.2, 1.3, -0.5), const Color(0xFFF3E3C6), 0.26);
+    s.hauch(const Offset(-0.7, -0.9), 0.7, const Color(0x80FFFFFF));
+  }),
+  'haselnuss': Fundstueck(4.4, 4.6, (s) {
+    final f = s.wahl(const Color(0xFFA5683A));
+    s.koerper(
+      Path()
+        ..moveTo(0, -2.2)
+        ..cubicTo(1.7, -2, 2.2, -0.4, 1.9, 0.9)
+        ..cubicTo(1.5, 2.2, -1.5, 2.2, -1.9, 0.9)
+        ..cubicTo(-2.2, -0.4, -1.7, -2, 0, -2.2)
+        ..close(),
+      f,
+      h: 0.6,
+      glanz: 0.5,
+      tief: 0.4,
+    );
+    for (final x in const [-1.1, -0.4, 0.4, 1.1]) {
+      s.linie(Path()..moveTo(x * 0.3, -1.9)..quadraticBezierTo(x * 1.5, -0.2, x * 1.1, 1), ton(f, -0.25), 0.09);
+    }
+    s.koerper(Path()..addArc(const Rect.fromLTRB(-1.75, 0.1, 1.75, 2.1), 0.1, math.pi - 0.2)..close(), const Color(0xFFD9B98C), h: 0, kante: 0.08);
+    s.hauch(const Offset(-0.8, -0.9), 0.6, const Color(0x99FFFFFF));
+  }),
+  // Kakaobohnen, eine Handvoll.
+  'kakaobohnen': Fundstueck(12, 9, (s) {
+    final f = s.wahl(const Color(0xFF7A4427));
+    for (var i = 0; i < 15; i++) {
+      final m = i == 14 ? Offset.zero : Offset(math.cos(i * 2.4) * (1.2 + i * 0.31), math.sin(i * 2.4) * (0.9 + i * 0.22)), w = s.z.zwischen(0, math.pi), g = ton(f, s.z.zwischen(-0.22, 0.16));
+      s.koerper(gedreht(ovalPfad(Offset.zero, 2.7, 1.5), w, m), g, h: 0.3, glanz: 0.3, tief: 0.35, kante: 0.08);
+      s.linie(gedreht(Path()..moveTo(-1, 0.05)..quadraticBezierTo(0, -0.3, 1, 0.05), w, m), ton(g, -0.35), 0.1);
+    }
+  }, deckt: true),
+  // Abgebrochene Ecke aus Stahl.
+  'stahlecke': Fundstueck(4, 3.6, (s) {
+    final f = s.wahl(_stahl);
+    final p = vieleck(const [Offset(-1.8, -1.6), Offset(1.7, -1.5), Offset(0.9, -0.5), Offset(1.0, 0.1), Offset(-0.1, 0.7), Offset(-0.5, 1.6), Offset(-1.7, 1.5)]);
+    s.metall(p, f, h: 0.35);
+    s.linie(Path()..moveTo(1.7, -1.5)..lineTo(0.9, -0.5)..lineTo(1.0, 0.1)..lineTo(-0.1, 0.7)..lineTo(-0.5, 1.6), ton(f, 0.7), 0.18);
+  }),
+  // Das Ende eines Holzlineals mit zwei Zahlen.
+  'linealstueck': Fundstueck(6.4, 2.6, (s) {
+    final f = s.wahl(const Color(0xFFD9B26A));
+    final p = vieleck(const [Offset(-3, -1.1), Offset(3, -1.1), Offset(3, 1.1), Offset(-2.2, 1.1), Offset(-2.7, 0.5), Offset(-1.9, 0.2), Offset(-2.9, -0.4)]);
+    s.koerper(p, f, h: 0.35, glanz: 0.3);
+    for (var i = 0; i < 11; i++) {
+      final x = -2.3 + i * 0.5;
+      s.strich(Offset(x, -1.05), Offset(x, i % 5 == 1 ? -0.3 : -0.65), _druck, 0.08);
+    }
+    void zahl(String t, double x) {
+      const strich = {
+        '1': [Offset(-0.12, -0.2), Offset(0.06, -0.36), Offset(0.06, 0.36)],
+        '2': [Offset(-0.2, -0.22), Offset(0.02, -0.36), Offset(0.2, -0.18), Offset(-0.2, 0.36), Offset(0.22, 0.36)],
+        '3': [Offset(-0.2, -0.34), Offset(0.18, -0.34), Offset(-0.02, -0.04), Offset(0.2, 0.14), Offset(0.02, 0.36), Offset(-0.2, 0.26)],
+      };
+      for (final (i, z) in t.split('').indexed) {
+        s.linie(Path()..addPolygon([for (final o in strich[z]!) o + Offset(x + i * 0.52, 0.45)], false), _druck, 0.1);
+      }
+    }
+
+    zahl('12', -1.7);
+    zahl('13', 0.8);
+  }),
+  // Winzige Papierrollen mit Sprüchen.
+  'spruchrollen': Fundstueck(12, 9, (s) {
+    final f = s.wahl(_papierton);
+    for (var i = 0; i < 13; i++) {
+      final m = Offset(math.cos(i * 2.4) * (0.6 + i * 0.36), math.sin(i * 2.4) * (0.5 + i * 0.26)), w = s.z.zwischen(-0.9, 0.9);
+      s.koerper(gedreht(eckPfad(Offset.zero, 3.6, 0.95, 0.4), w, m), ton(f, s.z.zwischen(-0.1, 0.12)), h: 0.28, glanz: 0.3, kante: 0.08);
+      s.linie(gedreht(ovalPfad(const Offset(1.7, 0), 0.32, 0.8), w, m), ton(f, -0.4), 0.1);
+      s.linie(gedreht(Path()..moveTo(-0.3, -0.5)..lineTo(-0.3, 0.5), w, m), _rot, 0.2);
+    }
+  }),
+  // Ein zufriedenes Schwein auf seinem Kissen.
+  'schwein': Fundstueck(26, 18, (s) {
+    final f = s.wahl(const Color(0xFFE9A8A0));
+    s.koerper(eckPfad(const Offset(0, 1.6), 25, 13.6, 4), const Color(0xFF5B7A8C), h: 1, glanz: 0.24);
+    for (var i = -2; i <= 2; i++) {
+      s.linie(Path()..moveTo(i * 5, -4.8)..quadraticBezierTo(i * 5 + 0.8, 1.6, i * 5, 8), const Color(0x33FFFFFF), 0.24);
+    }
+    s.koerper(ovalPfad(const Offset(2.4, 0.4), 17.6, 11), f, h: 1, glanz: 0.35, tief: 0.26);
+    // Ringelschwanz und Beine.
+    s.strang(Path()..moveTo(10.6, -1.2)..cubicTo(13, -2.6, 12.8, 0.4, 11.6, -0.4)..cubicTo(11, -1.4, 13.2, -2.6, 13.6, -0.8), f, 0.5);
+    for (final x in const [-1.4, 7.0]) {
+      s.koerper(eckPfad(Offset(x, 5.4), 4.2, 2.4, 1.1), ton(f, -0.06), h: 0.4);
+      s.koerper(eckPfad(Offset(x - 1.7, 5.5), 1.2, 2.1, 0.5), const Color(0xFF8A5A52), h: 0);
+    }
+    // Kopf mit Rüssel, geschlossenen Augen und Schlappohren.
+    s.koerper(ovalPfad(const Offset(-6.6, 0.6), 9.4, 8.6), f, h: 0.7, glanz: 0.4);
+    for (final (x, y, w) in const [(-9.4, -3.0, -0.5), (-3.6, -3.2, 0.5)]) {
+      s.koerper(gedreht(vieleck(const [Offset(-1.6, 0.6), Offset(0, -2.4), Offset(1.8, 0.8)]), w, Offset(x, y)), ton(f, -0.12), h: 0.3);
+    }
+    s.koerper(ovalPfad(const Offset(-7.4, 2.2), 4.2, 3), ton(f, -0.14), h: 0.25);
+    for (final x in const [-8.2, -6.6]) {
+      s.c.drawOval(Rect.fromCenter(center: Offset(x, 2.2), width: 0.6, height: 1), Paint()..color = const Color(0xFF7A3F3C));
+    }
+    for (final x in const [-9.4, -4.8]) {
+      s.linie(Path()..moveTo(x - 0.8, -0.6)..quadraticBezierTo(x, 0.3, x + 0.8, -0.6), const Color(0xFF4A2A2A), 0.3);
+    }
+    s.hauch(const Offset(-10, 1.6), 1.3, const Color(0x66E0605A));
+    s.hauch(const Offset(-3.6, 1.8), 1.3, const Color(0x66E0605A));
+    // Die schiefe Praline.
+    s.koerper(gedreht(eckPfad(Offset.zero, 2.4, 1.9, 0.6), 0.3, const Offset(-9.8, 5)), _kakao, h: 0.3, glanz: 0.3);
+  }),
+  // Medaille aus Pappe am Band.
+  'pappmedaille': Fundstueck(8, 13, (s) {
+    s.koerper(vieleck(const [Offset(-2.6, -6.2), Offset(-0.6, -6.2), Offset(1.6, 0.2), Offset(-0.2, 0.8)]), const Color(0xFF3C6E9E), h: 0.3);
+    s.koerper(vieleck(const [Offset(2.6, -6.2), Offset(0.6, -6.2), Offset(-1.6, 0.2), Offset(0.2, 0.8)]), const Color(0xFFB8433F), h: 0.3);
+    final zacken = vieleck([for (var i = 0; i < 28; i++) const Offset(0, 2.4) + Offset(math.cos(i * math.pi / 14), math.sin(i * math.pi / 14)) * (i.isEven ? 3.9 : 3.4)]);
+    s.koerper(zacken, const Color(0xFFE3B84E), h: 0.45);
+    s.koerper(kreisPfad(const Offset(0, 2.4), 2.6), const Color(0xFFF3E2B0), h: 0, kante: 0.12);
+    // Ein gemaltes Schwein: Kreis, Ohren, Rüssel.
+    s.linie(kreisPfad(const Offset(0, 2.6), 1.4), const Color(0xFFB4605A), 0.2);
+    s.linie(ovalPfad(const Offset(0, 3), 1.1, 0.8), const Color(0xFFB4605A), 0.18);
+    s.linie(Path()..moveTo(-1.2, 1.9)..lineTo(-1.1, 1)..lineTo(-0.4, 1.4)..moveTo(1.2, 1.9)..lineTo(1.1, 1)..lineTo(0.4, 1.4), const Color(0xFFB4605A), 0.2);
+  }),
+  // Dickes Ofenrohr mit Falz.
+  'ofenrohr': Fundstueck(26, 8, (s) {
+    final f = s.wahl(const Color(0xFF5A5E64));
+    final p = eckPfad(Offset.zero, 25, 6.8, 0.6);
+    s.schatten(p, h: 1);
+    s.c.drawPath(p, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [ton(f, -0.1), ton(f, 0.5), f, ton(f, -0.55)], stops: const [0, 0.24, 0.55, 1]).createShader(p.getBounds()));
+    s.linie(p, ton(f, -0.6), 0.14);
+    for (final x in const [-9.4, 0.6, 9.6]) {
+      s.strich(Offset(x, -3.3), Offset(x, 3.3), ton(f, -0.5), 0.3);
+      s.strich(Offset(x - 0.35, -3.3), Offset(x - 0.35, 3.3), ton(f, 0.55).withValues(alpha: 0.6), 0.16);
+    }
+    s.koerper(ovalPfad(const Offset(12.4, 0), 2, 6.8), const Color(0xFF1E1D20), h: 0, kante: 0.3);
+    s.koernung(p, 80, const Color(0x22FFFFFF), const Color(0x44000000));
+  }, deckt: true),
+  // Turm aus Marzipan mit Zinnen und Fähnchen.
+  'marzipanturm': Fundstueck(11, 19, (s) {
+    final f = s.wahl(_marzipan);
+    s.koerper(eckPfad(const Offset(0, 3), 7.6, 12, 0.6), f, h: 1, glanz: 0.3);
+    for (var y = 0; y < 5; y++) {
+      for (var x = 0; x < 3; x++) {
+        s.linie(eckPfad(Offset(-2.4 + x * 2.4 + (y.isOdd ? 0.7 : 0), -1.4 + y * 2.2), 2, 1.8, 0.3), ton(f, -0.18), 0.1);
+      }
+    }
+    s.koerper(eckPfad(const Offset(0, -3.8), 9.2, 2.4, 0.4), ton(f, 0.1), h: 0.4);
+    for (final x in const [-3.7, -1.25, 1.25, 3.7]) {
+      s.koerper(eckPfad(Offset(x, -5.6), 1.6, 1.9, 0.3), ton(f, 0.1), h: 0.2);
+    }
+    s.koerper(Path()..addRRect(RRect.fromRectAndCorners(const Rect.fromLTRB(-1.3, 4.8, 1.3, 9), topLeft: const Radius.circular(1.3), topRight: const Radius.circular(1.3))), _kakao, h: 0, kante: 0.16);
+    s.strich(const Offset(0, -5), const Offset(0, -9.2), const Color(0xFF8A5A34), 0.26);
+    s.koerper(vieleck(const [Offset(0.1, -9.2), Offset(3.4, -8.2), Offset(0.1, -7.1)]), const Color(0xFFD8567E), h: 0.2);
+  }, deckt: true),
+  // Prinzessin aus Zucker.
+  'zuckerprinzessin': Fundstueck(6, 10, (s) {
+    s.koerper(Path()..moveTo(-0.9, -0.8)..lineTo(0.9, -0.8)..quadraticBezierTo(1.4, 2, 2.8, 4.7)..lineTo(-2.8, 4.7)..quadraticBezierTo(-1.4, 2, -0.9, -0.8)..close(), const Color(0xFFF2B6CC), h: 0.5, glanz: 0.4);
+    for (final (x, y) in const [(-1.6, 3.7), (0.0, 3.9), (1.6, 3.7), (-0.7, 1.9), (0.8, 2.0)]) {
+      s.kreis(Offset(x, y), 0.28, const Color(0xFFFFF4F0));
+    }
+    s.koerper(kreisPfad(const Offset(0, -2.3), 1.75), const Color(0xFFB4562F), h: 0.3);
+    s.koerper(kreisPfad(const Offset(0, -2.1), 1.3), const Color(0xFFF8DFCB), h: 0);
+    s.kreis(const Offset(-0.45, -2.2), 0.14, _druck);
+    s.kreis(const Offset(0.45, -2.2), 0.14, _druck);
+    s.linie(Path()..moveTo(-0.4, -1.6)..quadraticBezierTo(0, -1.25, 0.4, -1.6), const Color(0xFFB4454A), 0.14);
+    s.metall(vieleck(const [Offset(-1.1, -3.4), Offset(-1.2, -4.6), Offset(-0.5, -4), Offset(0, -4.9), Offset(0.5, -4), Offset(1.2, -4.6), Offset(1.1, -3.4)]), _gold, h: 0.15);
+  }),
+  // Igel aus Marzipan, der streng schaut.
+  'marzipanigel': Fundstueck(9, 7, (s) {
+    s.koerper(ovalPfad(const Offset(0.8, -0.2), 7, 5.6), _kakao, h: 0.8, glanz: 0.2);
+    for (var i = 0; i < 46; i++) {
+      final w = s.z.zwischen(0, math.pi * 2), r = math.sqrt(s.z.naechste()), o = Offset(0.8 + math.cos(w) * r * 3.2, -0.2 + math.sin(w) * r * 2.5);
+      s.strich(o, o + Offset(0.55, -0.35), i.isEven ? const Color(0xFFD9B98C) : const Color(0xFF8A5A3A), 0.16);
+    }
+    s.koerper(Path()..moveTo(-1.2, -1.6)..quadraticBezierTo(-3.6, -1, -4.4, 0.6)..quadraticBezierTo(-3.4, 2.2, -1.2, 2)..close(), _marzipan, h: 0.3);
+    s.kreis(const Offset(-4.3, 0.5), 0.42, const Color(0xFF2A1A14));
+    s.kreis(const Offset(-2.5, -0.1), 0.24, const Color(0xFF2A1A14));
+    s.strich(const Offset(-3.2, -0.9), const Offset(-2.1, -0.4), const Color(0xFF2A1A14), 0.2);
+  }),
+  // Der Preis der Weltausstellung.
+  'goldloeffel': Fundstueck(21, 4.6, (s) {
+    final p = verschneide(
+      PathOperation.union,
+      ovalPfad(const Offset(-7.6, 0), 5.8, 4.2),
+      Path()
+        ..moveTo(-5.2, -0.5)
+        ..lineTo(6.8, -0.42)
+        ..cubicTo(8, -1.5, 10, -1.3, 10.2, 0)
+        ..cubicTo(10, 1.3, 8, 1.5, 6.8, 0.42)
+        ..lineTo(-5.2, 0.5)
+        ..close(),
+    );
+    s.metall(p, s.wahl(_gold), h: 0.6);
+    s.linie(ovalPfad(const Offset(-7.7, 0), 4.2, 2.8), ton(_gold, -0.35), 0.2);
+    s.hauch(const Offset(-8.4, -0.6), 1.1, const Color(0xB3FFFFFF));
+    for (var i = 0; i < 6; i++) {
+      s.linie(Path()..moveTo(-3.6 + i * 1.7, -0.36)..lineTo(-3 + i * 1.7, 0.36), ton(_gold, -0.45), 0.14);
+    }
+    s.kreis(const Offset(8.7, 0), 0.5, _rot);
+  }),
+  // Nikolaus aus Schokolade, rot verpackt.
+  'nikolaus': Fundstueck(8, 14, (s) {
+    s.koerper(Path()..moveTo(0, -6.6)..cubicTo(2.4, -5.8, 2.2, -3, 2.6, -1)..cubicTo(3.8, 1.6, 3.6, 5.4, 2.8, 6.6)..lineTo(-2.8, 6.6)..cubicTo(-3.6, 5.4, -3.8, 1.6, -2.6, -1)..cubicTo(-2.2, -3, -2.4, -5.8, 0, -6.6)..close(), const Color(0xFFC23A45), h: 0.8, glanz: 0.5, tief: 0.35);
+    s.koerper(ovalPfad(const Offset(0, -1.3), 3.6, 3), const Color(0xFFF6D6BA), h: 0, kante: 0);
+    s.koerper(Path()..moveTo(-2, -1)..quadraticBezierTo(0, 0.4, 2, -1)..quadraticBezierTo(2.2, 2.6, 0, 3.4)..quadraticBezierTo(-2.2, 2.6, -2, -1)..close(), const Color(0xFFFBF7EE), h: 0.1, kante: 0.06);
+    s.kreis(const Offset(-0.7, -1.8), 0.17, _druck);
+    s.kreis(const Offset(0.7, -1.8), 0.17, _druck);
+    s.linie(Path()..moveTo(-2, -3)..quadraticBezierTo(0, -3.8, 2, -3), const Color(0xFFF3D78A), 0.6);
+    s.metall(vieleck(const [Offset(-0.45, -5.8), Offset(0.45, -5.8), Offset(0.45, -4), Offset(-0.45, -4)]), _gold, h: 0);
+    s.linie(Path()..moveTo(-1.4, -4.8)..quadraticBezierTo(-2, 0.6, -2.6, 5.4), const Color(0x66FFFFFF), 0.3);
+  }),
+  // Eisernes Rad am großen Hahn.
+  'absperrrad': Fundstueck(38, 38, (s) {
+    final f = s.wahl(const Color(0xFF7E3B34));
+    for (final (r, b, h) in const [(17.0, 3.2, 1.3)]) {
+      final kranz = verschneide(PathOperation.difference, kreisPfad(Offset.zero, r + b / 2), kreisPfad(Offset.zero, r - b / 2));
+      s.koerper(kranz, f, h: h, glanz: 0.4, tief: 0.4);
+      s.linie(kreisPfad(const Offset(-0.2, -0.25), r), ton(f, 0.4).withValues(alpha: 0.7), 0.3);
+    }
+    for (var i = 0; i < 5; i++) {
+      final w = i * math.pi * 2 / 5 - math.pi / 2;
+      s.koerper(gedreht(vieleck(const [Offset(2.6, -1.3), Offset(15.6, -0.9), Offset(15.6, 0.9), Offset(2.6, 1.3)]), w), f, h: 0.9, glanz: 0.3, tief: 0.35);
+    }
+    s.metall(kreisPfad(Offset.zero, 3.8), _messing, h: 0.8);
+    s.koerper(vieleck([for (var i = 0; i < 6; i++) Offset(math.cos(i * math.pi / 3), math.sin(i * math.pi / 3)) * 1.7]), _stahl, h: 0.3);
+  }),
+  // Ein großes Stück vom Schokoladenboden, zum Abheben.
+  'schokoplatte': Fundstueck(26, 20, (s) {
+    final f = s.wahl(_kakao);
+    final p = s.klecks(Offset.zero, 12.6, 9.6, ecken: 11, unruhe: 0.12, eckig: true);
+    s.koerper(p, f, h: 0.9, glanz: 0.3, tief: 0.3, kante: 0.3);
+    s.c.save();
+    s.c.clipPath(p);
+    s.linie(Path()..moveTo(-11, -3)..quadraticBezierTo(-2, -8, 9, -7), const Color(0x59FFFFFF), 0.7);
+    s.linie(Path()..moveTo(-9, 1)..quadraticBezierTo(0, -4, 11, -3), const Color(0x26FFFFFF), 1.2);
+    s.c.restore();
+  }, deckt: true),
+  // Deckel einer Pralinenschachtel, mehrmals gefaltet, mit goldener Schrift.
+  'schachteldeckel': Fundstueck(14, 10, (s) {
+    final f = s.wahl(const Color(0xFF8E2F45));
+    s.koerper(eckPfad(Offset.zero, 13.6, 9.6, 0.4), f, h: 0.5, glanz: 0.25);
+    s.linie(eckPfad(Offset.zero, 12.2, 8.2, 0.3), _gold, 0.2);
+    for (final x in const [-2.3, 2.3]) {
+      s.strich(Offset(x, -4.8), Offset(x, 4.8), ton(f, -0.4), 0.18);
+      s.strich(Offset(x + 0.18, -4.8), Offset(x + 0.18, 4.8), ton(f, 0.3), 0.1);
+    }
+    s.linie(Path()..moveTo(-5, -1.6)..cubicTo(-4, -3.4, -3.4, 0, -2.6, -1.8)..cubicTo(-1.6, -3.2, -1, 0, 0, -1.7)..cubicTo(1, -3.2, 1.8, 0, 2.8, -1.8)..cubicTo(3.6, -3, 4.2, -0.4, 5, -1.7), _gold, 0.34);
+    s.linie(Path()..moveTo(-2.4, 1.6)..cubicTo(-1.6, 0.2, -1, 2.8, 0, 1.3)..cubicTo(0.8, 0.3, 1.4, 2.6, 2.4, 1.3), _gold, 0.3);
+    s.strich(const Offset(-3, 1.6), const Offset(3, 1.4), _druck, 0.3);
+  }),
+};

@@ -98,6 +98,7 @@ const Map<String, ({String atmosphaere, int halbtoene})> akteKlang = {
   'sendeschluss': (atmosphaere: 'atmo_studio', halbtoene: 3),
   'abendfrieden': (atmosphaere: 'atmo_garten', halbtoene: -5),
   'siegel': (atmosphaere: 'atmo_wueste', halbtoene: -4),
+  'zartbitter': (atmosphaere: 'atmo_salon', halbtoene: -3),
 };
 
 /// Wo die Kurzfälle des Tages spielen. Ein neuer Fall ohne Eintrag klingt nach

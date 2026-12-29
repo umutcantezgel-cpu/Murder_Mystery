@@ -238,6 +238,40 @@ final Map<String, Map<String, List<Dia>>> _akten = {
       _hell('am_grauen_kasten', ['konrad'], spiel: {'konrad': DiaRolle.kommt(['geben', ''])}),
     ],
   },
+  'zartbitter': {
+    'eugenie': [
+      _frueher('am_schreibtisch', ['eugenie'], spiel: {'eugenie': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _dunkel('an_der_rechenmaschine', ['eugenie'], spiel: {'eugenie': DiaRolle.steht(['uhr'], geht: 5, tempo: 1.2)}),
+      _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
+      _nacht('am_grossen_kessel', ['eugenie'], spiel: {'eugenie': DiaRolle.steht(['geben', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'eugenie'),
+      _hell('an_der_rechenmaschine', ['eugenie'], spiel: {'eugenie': DiaRolle.kommt(['notiz', ''])}),
+    ],
+    'kaspar': [
+      _frueher('an_der_bretterwand', ['kaspar'], spiel: {'kaspar': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _dunkel('am_grossen_rad', ['kaspar'], spiel: {'kaspar': DiaRolle.steht(['geben'], geht: 5, tempo: 1.2)}),
+      _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
+      _nacht('am_grossen_kessel', ['kaspar'], spiel: {'kaspar': DiaRolle.steht(['bueckt', 'geben', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'kaspar'),
+      _hell('am_grossen_rad', ['kaspar'], spiel: {'kaspar': DiaRolle.kommt(['geben', ''])}),
+    ],
+    'rosalie': [
+      _frueher('am_maltisch', ['rosalie'], spiel: {'rosalie': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _dunkel('am_sprachrohr', ['rosalie'], spiel: {'rosalie': DiaRolle.steht(['geben'], geht: 5, tempo: 1.2)}),
+      _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
+      _nacht('am_grossen_kessel', ['rosalie'], spiel: {'rosalie': DiaRolle.steht(['geben', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'rosalie'),
+      _hell('am_sprachrohr', ['rosalie'], spiel: {'rosalie': DiaRolle.kommt(['geben', 'zuhoeren'])}),
+    ],
+    'valentin': [
+      _frueher('am_putzbord', ['valentin'], spiel: {'valentin': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _dunkel('am_marmortisch', ['valentin'], spiel: {'valentin': DiaRolle.steht(['geben'], geht: 5, tempo: 1.2)}),
+      _frueher('bei_ferdinand', ['ferdinand'], spiel: {'ferdinand': DiaRolle.steht(['tasse', 'zuhoeren'], zu: '')}),
+      _nacht('am_grossen_kessel', ['valentin'], spiel: {'valentin': DiaRolle.steht(['geben', 'bueckt', 'umsehen'])}),
+      _still('bei_ferdinand', 'ferdinand', 'valentin'),
+      _hell('am_marmortisch', ['valentin'], spiel: {'valentin': DiaRolle.kommt(['geben', 'umsehen'])}),
+    ],
+  },
 };
 
 /// Je Akte und Täter der Satz, mit dem jedes Bild beginnt (ab 0 gezählt). Deutsch und Englisch
@@ -281,6 +315,12 @@ const Map<String, Map<String, List<int>>> _saetze = {
     'clara': [0, 3, 5, 8, 9, 10],
     'idris': [0, 4, 6, 9, 10, 12],
     'konrad': [0, 4, 6, 9, 10, 12],
+  },
+  'zartbitter': {
+    'eugenie': [0, 3, 6, 9, 11, 12],
+    'kaspar': [0, 4, 7, 10, 11, 13],
+    'rosalie': [0, 4, 6, 9, 11, 13],
+    'valentin': [0, 4, 7, 10, 13, 14],
   },
 };
 

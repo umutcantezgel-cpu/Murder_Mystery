@@ -97,7 +97,7 @@ void main() {
     state.dispose();
   });
 
-  const akten = ['Spuk im Schlosskeller', 'Spuk im Gewölbe', 'Ravensmoor', 'Nachtexpress 1931', 'Blue Palm Motel', 'Sendeschluss 1961', 'Mord im Abendfrieden', 'Das rote Siegel'];
+  const akten = ['Spuk im Schlosskeller', 'Spuk im Gewölbe', 'Ravensmoor', 'Nachtexpress 1931', 'Blue Palm Motel', 'Sendeschluss 1961', 'Mord im Abendfrieden', 'Das rote Siegel', 'Zartbitter 1908'];
 
   for (final (breite, hoehe) in [(320.0, 568.0), (390.0, 844.0), (820.0, 1180.0), (844.0, 390.0), (1280.0, 800.0)]) {
     for (final schrift in [1.0, 2.0]) {
@@ -188,7 +188,7 @@ void main() {
     final naechte = (await tester.runAsync(Einsaetze.kennungen))!;
     String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
     final state = await starte(tester);
-    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['siegel', 'nacht', 'strasse']));
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['zartbitter', 'nacht', 'strasse']));
     expect(find.text('24 Nächte zum Schleichen, allein'), findsOneWidget);
     await tester.tap(find.text('Hineinschleichen'));
     await warten(tester);
@@ -267,7 +267,7 @@ void main() {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     // Über den Schlüssel: Gerollt baut die Reihe nur noch die Plakate im Bild.
-    const ids = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+    const ids = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'];
     for (final (i, titel) in akten.skip(1).indexed) {
       await tester.tap(find.byKey(ValueKey('plakat-${ids[i]}')));
       await warten(tester);
@@ -277,7 +277,7 @@ void main() {
       expect(held, findsOneWidget, reason: titel);
       expect(find.text('Spielen'), findsOneWidget);
     }
-    await tester.tap(find.byKey(const ValueKey('plakat-siegel')));
+    await tester.tap(find.byKey(const ValueKey('plakat-zartbitter')));
     await warten(tester, find.text('Diese Akte spielen'));
     expect(find.text('Diese Akte spielen'), findsOneWidget);
     expect(tester.takeException(), isNull);

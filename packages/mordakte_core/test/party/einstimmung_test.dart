@@ -9,10 +9,10 @@ import 'package:test/test.dart';
 import 'einstimmung_hilfe.dart';
 import 'kanon_hilfe.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'];
 
 /// Akten neben dem Schlosskeller mit eigener Vorgeschichte und Vorstellung.
-const _mitEinstimmung = {'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
+const _mitEinstimmung = {'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'};
 
 void main() {
   group('Kanon und Einstimmung.aus', () {

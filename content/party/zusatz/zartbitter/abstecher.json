@@ -1,0 +1,60 @@
+{
+  "hinweis": "Abstecher der Akte „Zartbitter 1908“: freiwillige Erkundungsorte. Reine Stimmung und Nebenfunde, auf allen Pfaden gleich; kein Satz berührt Beweise, Alibis, Geheimnisse oder Verdächtige. Ein Erfolg oder Teilerfolg bringt die Sammelkarte dieses Fundorts (content/karten/zartbitter.json), Pech nur ein Missgeschick mit Glück im Unglück.",
+  "akte": "zartbitter",
+  "abstecher": [
+    {
+      "id": "schneemann_fabrikhof",
+      "ort": "am_schneemann",
+      "name": "Der Schneemann mit Zylinder",
+      "erfolg": "Du klopfst dem Schneemann den Schnee vom Hut. Darunter liegt eine Schneekugel, und darin steht eine winzige Fabrik, in der es auch schneit.",
+      "teilerfolg": "Du findest einen Knopf aus Schokolade und setzt ihn dem Schneemann wieder an. Er sieht gleich gesünder aus.",
+      "pech": "Du lehnst dich kurz an den Schneemann. Jetzt hat er deine Form, und du hast seine Nase im Kragen.",
+      "abRunde": 1
+    },
+    {
+      "id": "packtisch_packraum",
+      "ort": "am_packtisch",
+      "name": "Schleifen für alle",
+      "erfolg": "Zwischen den Schleifen liegt ein halber Bart aus Zuckerwatte, sorgfältig in Seidenpapier gewickelt. „Reserve“, steht darauf.",
+      "teilerfolg": "Du bindest eine Schleife, und sie wird erstaunlich schön. Leider ist dein Daumen mit drin.",
+      "pech": "Du ziehst am falschen Ende vom Band. Es sind achtzig Meter, und sie kommen alle.",
+      "abRunde": 1
+    },
+    {
+      "id": "mustertisch_musterzimmer",
+      "ort": "am_mustertisch",
+      "name": "Der Tisch der weiten Welt",
+      "erfolg": "Unter den Probeschachteln liegt ein Fahrplan mit vielen Eselsohren. Am Rand hat jemand neben jeden Zug eine kleine Blume gemalt.",
+      "teilerfolg": "Du findest eine Probeschachtel mit dem Zettel „Bitte nur ansehen“. Du siehst sie sehr lange an.",
+      "pech": "Du öffnest eine Schachtel, und elf andere rutschen hinterher. Es klingt wie Applaus.",
+      "abRunde": 2
+    },
+    {
+      "id": "sofa_salon",
+      "ort": "im_salon",
+      "name": "Das Sofa für wichtige Gäste",
+      "erfolg": "Hinter einem Kissen steckt eine rote Schachtel mit einer Schleife. Auf der Karte steht: „Für jemanden, der hinter Kissen schaut.“",
+      "teilerfolg": "Du setzt dich und fühlst dich sofort wichtig. Nach einer Minute lässt es wieder nach.",
+      "pech": "Du sinkst so tief ins Sofa, dass man dich zweimal bitten muss, wieder aufzustehen. Beim dritten Mal klappt es.",
+      "abRunde": 2
+    },
+    {
+      "id": "laufband_flur",
+      "ort": "im_flur",
+      "name": "Das Laufband",
+      "erfolg": "Das Laufband bringt ganz langsam einen langen roten Handschuh vorbei. Er winkt ein bisschen, wenn es ruckelt.",
+      "teilerfolg": "Das Laufband bringt eine einzelne Praline. Du nimmst sie und sagst Danke, man weiß ja nie.",
+      "pech": "Du legst dein Notizbuch kurz auf das Laufband. Es ist erstaunlich schnell, wenn man hinterherläuft.",
+      "abRunde": 3
+    },
+    {
+      "id": "nikolaeuse_kuehlraum",
+      "ort": "an_den_nikolaeusen",
+      "name": "Vierhundert Nikoläuse",
+      "erfolg": "Zwischen den Nikoläusen stehen zwei Filzschuhe zum Auskühlen. Daran hängt ein Zettel: „Vorsicht, nur kurz ausgezogen.“",
+      "teilerfolg": "Du zählst die Nikoläuse und kommst auf vierhundertundeinen. Beim zweiten Mal bemerkst du dein Spiegelbild.",
+      "pech": "Du niest, und in der ersten Reihe fällt einer um. Die anderen schauen dich sehr ernst an.",
+      "abRunde": 3
+    }
+  ]
+}

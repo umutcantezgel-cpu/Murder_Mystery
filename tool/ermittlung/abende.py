@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Spielt Abende allein mit Bots, je Akte ein eigener Lauf und mehrere zugleich (alle acht: rund fünf Minuten).
+"""Spielt Abende allein mit Bots, je Akte ein eigener Lauf und mehrere zugleich (alle neun: rund sechs Minuten).
 
-  python3 tool/ermittlung/abende.py                      alle acht Akten
+  python3 tool/ermittlung/abende.py                      alle neun Akten
   python3 tool/ermittlung/abende.py ravensmoor,siegel    nur diese
 
 MAL=4 spielt jeden Abend viermal anders. ZUGLEICH=2 schont kleine Rechner. Alles andere (SPRACHE, GROESSE, SAAT, BILD, REIHUM, OHNE_NETZ) steht in abend_test.dart.
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[2]
-AKTEN = ["schlosskeller", "gewoelbe", "ravensmoor", "nachtexpress", "blue_palm", "sendeschluss", "abendfrieden", "siegel"]
+AKTEN = ["schlosskeller", "gewoelbe", "ravensmoor", "nachtexpress", "blue_palm", "sendeschluss", "abendfrieden", "siegel", "zartbitter"]
 
 
 def main() -> int:

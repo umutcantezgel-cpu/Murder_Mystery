@@ -14,4 +14,5 @@ waehle blue_palm kueste theke motel delia
 waehle sendeschluss serie heute mittwoch quast
 waehle abendfrieden heute stille nachbarn halm
 waehle siegel heute lager welt suche
+waehle zartbitter heute tag fabrik staedtchen
 du -sh assets/kulissen

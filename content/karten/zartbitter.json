@@ -1,0 +1,403 @@
+{
+  "hinweis": "Sammelkarten der Akte „Zartbitter 1908“: je Rolle zwei Karten (eine gewöhnliche, eine seltene), die vier Pfad-Personen zusätzlich eine Täterkarte, dazu die legendäre Meisterkarte. Motive und Namen stammen aus Aussehen, Beruf und Alltag der Figuren, nie aus einem Beweisstück oder einem Geheimnis. Die Wirkung kommt allein aus dem geschlossenen Katalog (Komfort, nie Wissen). Abstecher-Karten gehören nur Rollen, die auf keinem Pfad die Täterrolle haben.",
+  "akte": "zartbitter",
+  "karten": [
+    {
+      "id": "zartbitter:rosalie:pinsel",
+      "akte": "zartbitter",
+      "figur": "rosalie",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Rosalies Pinsel",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "feiner pinsel mit rosa spitze",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:rosalie:haarband",
+      "akte": "zartbitter",
+      "figur": "rosalie",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Rosalies Haarband",
+      "text": "Ein himbeerrosa Haarband, nur fürs Aussehen.",
+      "motiv": "himbeerrosa band an einem fenstergriff",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:rosalie:ertappt",
+      "akte": "zartbitter",
+      "figur": "rosalie",
+      "seltenheit": "selten",
+      "art": "nochmal",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Ertappt: Rosalie",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:kaspar:taschenuhr",
+      "akte": "zartbitter",
+      "figur": "kaspar",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Kaspars Taschenuhr",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "taschenuhr an einem bindfaden",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:kaspar:oelkanne",
+      "akte": "zartbitter",
+      "figur": "kaspar",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Kaspars Ölkanne",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "kleine ölkanne mit langem hals",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:kaspar:ertappt",
+      "akte": "zartbitter",
+      "figur": "kaspar",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Ertappt: Kaspar",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:valentin:schneebesen",
+      "akte": "zartbitter",
+      "figur": "valentin",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Valentins Schneebesen",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "schneebesen in einer kupferschüssel",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:valentin:meistermuetze",
+      "akte": "zartbitter",
+      "figur": "valentin",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Valentins Meistermütze",
+      "text": "Eine hohe weiße Meistermütze, nur fürs Aussehen.",
+      "motiv": "hohe weiße mütze auf einem haken",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:valentin:ertappt",
+      "akte": "zartbitter",
+      "figur": "valentin",
+      "seltenheit": "selten",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Valentin",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:eugenie:bleistift",
+      "akte": "zartbitter",
+      "figur": "eugenie",
+      "seltenheit": "gewoehnlich",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Eugenies Bleistift",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "gespitzter bleistift auf papier",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:eugenie:brillenkette",
+      "akte": "zartbitter",
+      "figur": "eugenie",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Eugenies Brillenkette",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "brille an einer silbernen kette",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:eugenie:ertappt",
+      "akte": "zartbitter",
+      "figur": "eugenie",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Eugenie",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:philippa:hutnadel",
+      "akte": "zartbitter",
+      "figur": "philippa",
+      "seltenheit": "gewoehnlich",
+      "art": "nochmal",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Philippas Hutnadel",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "lange hutnadel mit roter perle",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:philippa:pralinenschachtel",
+      "akte": "zartbitter",
+      "figur": "philippa",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Philippas Pralinenschachtel",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "rote schachtel mit goldener schleife",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "sofa_salon"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:philippa:handschuh",
+      "akte": "zartbitter",
+      "figur": "philippa",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Philippas Handschuh",
+      "text": "Ein langer kirschroter Handschuh, nur fürs Aussehen.",
+      "motiv": "kirschroter handschuh auf einem laufband",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "laufband_flur"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:finchen:kochloeffel",
+      "akte": "zartbitter",
+      "figur": "finchen",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Finchens Kochlöffel",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "angebrannter kochlöffel mit gesicht",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:finchen:schneekugel",
+      "akte": "zartbitter",
+      "figur": "finchen",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Finchens Schneekugel",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "schneekugel mit einer kleinen fabrik",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "schneemann_fabrikhof"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:florentin:hut",
+      "akte": "zartbitter",
+      "figur": "florentin",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Florentins Hut",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "gelüfteter hut mit feder",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:florentin:fahrplan",
+      "akte": "zartbitter",
+      "figur": "florentin",
+      "seltenheit": "selten",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Florentins Fahrplan",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "alter fahrplan mit eselsohren",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "mustertisch_musterzimmer"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:florentin:zuckerwatte",
+      "akte": "zartbitter",
+      "figur": "florentin",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Florentins Zuckerwatte",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "halb gegessener bart aus zuckerwatte",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "packtisch_packraum"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:balduin:kakaotasse",
+      "akte": "zartbitter",
+      "figur": "balduin",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Balduins Kakaotasse",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "große tasse mit sahnehaube",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:balduin:filzschuhe",
+      "akte": "zartbitter",
+      "figur": "balduin",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Balduins Filzschuhe",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "filzschuhe mit schneerand",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "nikolaeuse_kuehlraum"
+        }
+      ]
+    },
+    {
+      "id": "zartbitter:ferdinand:fliege",
+      "akte": "zartbitter",
+      "figur": "ferdinand",
+      "seltenheit": "legendaer",
+      "art": "zeit",
+      "ladungen": 2,
+      "wert": 5,
+      "titel": "Ferdinands Fliege",
+      "text": "+5 Nachtminuten in dieser Runde.",
+      "motiv": "fliege mit pralinenmuster auf samt",
+      "quellen": [
+        {
+          "art": "meister"
+        }
+      ]
+    }
+  ]
+}

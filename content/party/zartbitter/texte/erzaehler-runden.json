@@ -1,0 +1,123 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Runden: runde.N.start, bonus.rahmen, resuemee.gruppe.N, resuemee.rest.*, resuemee.lage.N.*, anklage.start.",
+  "eintraege": [
+    {
+      "id": "runde.1.start",
+      "text": "Es ist zwanzig vor elf. Der Nebel ist fort, aber an den Fenstern laufen noch die Tropfen herunter. Die erste Runde heißt: Zwanzig Minuten Nebel. Zu sehen war gar nichts. Aber diese Fabrik klingelt, kratzt und pfeift an jeder Ecke. Jemand hat gemerkt, dass ein anderer nicht dort war, wo er sein sollte."
+    },
+    {
+      "id": "runde.2.start",
+      "text": "Es ist fünf nach elf. Auf der langen Tafel fehlen schon elf Pralinen, und niemand will es gewesen sein. Die zweite Runde heißt: Was in der Füllung steckt. In dieser Fabrik hat fast jeder etwas versteckt. Mit dem Mord hat das meiste nichts zu tun. Beißt vorsichtig hinein."
+    },
+    {
+      "id": "runde.3.start",
+      "text": "Es ist halb zwölf. Der Schnee liegt jetzt so hoch, dass der Schneemann nur noch aus Hut besteht. Die letzte Runde heißt: Das blaue Rezeptbuch. Jetzt zählt nur noch, wer beim Fabrikanten war und wo sein Buch steckt."
+    },
+    {
+      "id": "bonus.rahmen",
+      "text": "In deiner nächsten Praline steckt ein zusammengerollter Zettel …"
+    },
+    {
+      "id": "resuemee.gruppe.1",
+      "text": "In einer Praline steckte ein Zettel. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.gruppe.2",
+      "text": "Wieder steckte ein Zettel in einer Praline. Prüfe selbst, ob er stimmt."
+    },
+    {
+      "id": "resuemee.gruppe.3",
+      "text": "In der letzten Praline steckte noch ein Zettel. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.rest.alle",
+      "text": "Alle vier sind noch verdächtig. Die Schachtel ist noch voll."
+    },
+    {
+      "id": "resuemee.rest.eins",
+      "text": "Die Schachtel ist fast leer. Jetzt liegt es an dir."
+    },
+    {
+      "id": "resuemee.rest.rosalie_kaspar_valentin",
+      "text": "Rosalie, Kaspar und Valentin sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.rosalie_kaspar_eugenie",
+      "text": "Rosalie, Kaspar und Eugenie sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.rosalie_valentin_eugenie",
+      "text": "Rosalie, Valentin und Eugenie sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.kaspar_valentin_eugenie",
+      "text": "Kaspar, Valentin und Eugenie sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.rosalie_kaspar",
+      "text": "Rosalie und Kaspar sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.rosalie_valentin",
+      "text": "Rosalie und Valentin sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.rosalie_eugenie",
+      "text": "Rosalie und Eugenie sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.kaspar_valentin",
+      "text": "Kaspar und Valentin sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.kaspar_eugenie",
+      "text": "Kaspar und Eugenie sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.valentin_eugenie",
+      "text": "Valentin und Eugenie sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.lage.1.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Kau weiter."
+    },
+    {
+      "id": "resuemee.lage.1.spur",
+      "text": "Es gibt erste Spuren. Lass sie dir auf der Zunge zergehen."
+    },
+    {
+      "id": "resuemee.lage.1.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Behalte ihn gut im Kopf."
+    },
+    {
+      "id": "resuemee.lage.2.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Bleib dran."
+    },
+    {
+      "id": "resuemee.lage.2.spur",
+      "text": "Es gibt erste Spuren. Schau genau hin."
+    },
+    {
+      "id": "resuemee.lage.2.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt wird es spannend."
+    },
+    {
+      "id": "resuemee.lage.3.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Und bald ist Mitternacht."
+    },
+    {
+      "id": "resuemee.lage.3.spur",
+      "text": "Es gibt erste Spuren. Die Zeit wird knapp."
+    },
+    {
+      "id": "resuemee.lage.3.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt zählt jede Antwort."
+    },
+    {
+      "id": "anklage.start",
+      "text": "Es ist fünf vor zwölf. Um Mitternacht wollte der Fabrikant aus seinem Buch vorlesen. Alle sitzen im Probiersaal, und sein Stuhl an der langen Tafel ist leer. Vor dir sitzen die vier Verdächtigen. Klag eine Person an und sag laut, warum. Einen zweiten Versuch gibt es nicht. Nur der Schokoladenbrunnen plätschert noch."
+    }
+  ]
+}

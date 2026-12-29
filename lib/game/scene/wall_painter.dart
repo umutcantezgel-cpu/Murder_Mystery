@@ -57,7 +57,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (r.floor == 'metal') return WandStil.metall;
   if (_glashaus.hasMatch(r.id)) return WandStil.glas;
   if (kulisse == 'gleis') return WandStil.wagen;
-  if (r.floor == 'tiles' || r.floor == 'linoleum') return WandStil.kacheln;
+  if (r.floor == 'tiles' || r.floor == 'linoleum' || r.floor == 'schokolade') return WandStil.kacheln;
   if (kulisse == 'motel') return WandStil.neon;
   if (kulisse == 'wueste' && r.floor != 'stone') return WandStil.zelt;
   // Im Haus mit Garten sind nur Keller und Zellen gemauert; eine Halle mit Steinboden
