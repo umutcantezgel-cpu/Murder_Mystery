@@ -16673,6 +16673,45 @@ class LEn extends L {
   String get handgriff_faehrte_keller => 'Cellar steps';
 
   @override
+  String get handgriff_stoppuhr_auftrag =>
+      'Measure who is running late behind whom.';
+
+  @override
+  String get handgriff_stoppuhr_hilfe =>
+      'Tap something the moment it strikes. Then tap what strikes next.';
+
+  @override
+  String get handgriff_stoppuhr_start =>
+      'Wait for something to strike and tap it at once.';
+
+  @override
+  String get handgriff_stoppuhr_laeuft =>
+      'The stopwatch is running. Tap the next thing the moment it strikes.';
+
+  @override
+  String get handgriff_stoppuhr_daneben =>
+      'That isn’t striking just now. Wait for it.';
+
+  @override
+  String get handgriff_stoppuhr_vergessen =>
+      'Nobody stopped the watch. It will all strike again in a quarter of an hour.';
+
+  @override
+  String get handgriff_stoppuhr_nein => 'No. That strikes at a different time.';
+
+  @override
+  String get handgriff_stoppuhr_selbst =>
+      'A clock isn’t set by itself. Keep looking.';
+
+  @override
+  String get handgriff_stoppuhr_tipp =>
+      'Measure how late this one strikes. Start with something you already know.';
+
+  @override
+  String get handgriff_stoppuhr_tipp_wem =>
+      'This is what all the others are set by.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

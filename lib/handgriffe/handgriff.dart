@@ -44,6 +44,9 @@ enum HandgriffArt {
   /// Einen Tisch decken und in den Fenstern des Hauses nachsehen, für wie viele.
   tischdecken,
 
+  /// Mit der Stoppuhr messen, welche Uhr wem hinterhergeht (`stoppuhr_spiel.dart`).
+  stoppuhr,
+
   /// Nachts mit der Laterne Spuren im Schnee lesen (`faehrte_spiel.dart`).
   faehrte,
 

@@ -853,6 +853,27 @@ const faehrteSzene = <String, Object?>{
   ],
 };
 
+const stoppuhrSzene = <String, Object?>{
+  'handgriff': 'stoppuhr',
+  'id': 'stoppuhr',
+  'titel': 'Vierzig Uhren',
+  'auftrag': 'Miss nach.',
+  'anfang': 'Drück, wenn es schlägt.',
+  'gleich': 'Alle gleich spät.',
+  'frage': 'Nach wem gehen sie?',
+  'wem': 'radio',
+  'ja': 'Nach dem Radio.',
+  'nein': 'Dann wären sie pünktlich.',
+  'werke': [
+    {'id': 'kirche', 'nach': 0},
+    {'id': 'telefon', 'nach': 0, 'text': 'Pünktlich.'},
+    {'id': 'kuckuck', 'nach': 5, 'text': 'Der Kuckuck kommt spät.'},
+    {'id': 'mond', 'nach': 5, 'text': 'Der Mond auch.'},
+    {'id': 'standuhr', 'nach': 5, 'text': 'Das Rathaus auch.'},
+    {'id': 'radio', 'nach': 5, 'text': 'Und das Radio.'},
+  ],
+};
+
 const tischdeckenSzene = <String, Object?>{
   'handgriff': 'tischdecken',
   'id': 'tischdecken',

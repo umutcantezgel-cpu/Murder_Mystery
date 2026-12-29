@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `stoppuhr`: wer geht wem hinterher?
+
+Eine Wand voller Uhren, ein Fenster zur Kirche, ein Tisch mit Radio und Telefon, und vorn eine große Stoppuhr. Eine Viertelstunde nach der
+anderen vergeht im Flug, und jedes Mal schlägt alles, was hier steht, jedes zu seiner Zeit. Was man im richtigen Augenblick antippt, startet die
+Uhr, was man danach antippt, hält sie an (mehrere nacheinander gehen auch). An jedem Gemessenen hängt dann ein Schild mit den Sekunden. Es zählt
+auch über Umwege: Wer von A weiß und von A nach B misst, weiß auch von B. Sind alle gemessen, zeigt man auf das, wonach sich die Uhren richten.
+Regeln: `stoppuhr_spiel.dart`, Bilder: `bild/stoppuhr.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `werke` | was schlägt: `id`, `art` (`kirche`, `telefon`, `kuckuck`, `mond`, `standuhr`, `radio`, `wecker`; ohne Angabe wie `id`), `nach` (Sekunden zu spät, höchstens acht), `text` (wenn man es gemessen hat), `nein` (wenn man bei der Frage darauf zeigt). Das erste geht richtig. Jede Art nur einmal |
+| `wem` | wonach sich die anderen richten |
+| `wand`, `von` | freiwillig: mit wem die kleinen Uhren schlagen (ohne Angabe mit `wem`), und von wem am Ende ein Faden zur Antwort führt (frische Aufgaben: „Was schlägt genau drei Sekunden nach dem Kuckuck?“) |
+| `anfang`, `gleich`, `frage` | am Anfang, wenn alle gemessen sind, und die Frage |
+| `ja`, `nein`, `selbst` | richtig, falsch, und wenn man auf eine der Uhren zeigt, die ebenso spät geht |
+
 ## `tischdecken`: für wie viele?
 
 Eine lange Tafel von oben, acht Stühle, ein Tellerstapel, eine Glocke, und an der Wand ein Bild vom Haus. Wer in die Fenster sieht, sieht, wer
