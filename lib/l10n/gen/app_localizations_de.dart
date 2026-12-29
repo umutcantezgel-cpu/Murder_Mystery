@@ -1259,6 +1259,9 @@ class LDe extends L {
   String get ziel_aufheben => 'Aufheben';
 
   @override
+  String get ziel_naechste_spur => 'Zur nächsten Spur';
+
+  @override
   String get ziel_zum_ziel => 'Zum Ziel';
 
   @override
@@ -7585,6 +7588,9 @@ class LDe extends L {
 
   @override
   String get ermittlung_mehr_hilfe => 'Noch eine Hilfe';
+
+  @override
+  String get ermittlung_stockt => 'Steckst du fest? Hier liegt eine Hilfe.';
 
   @override
   String get ermittlung_nachhaken => 'Nachhaken';

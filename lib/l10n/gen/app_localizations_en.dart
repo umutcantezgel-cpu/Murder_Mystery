@@ -1251,6 +1251,9 @@ class LEn extends L {
   String get ziel_aufheben => 'Pick up';
 
   @override
+  String get ziel_naechste_spur => 'To the nearest lead';
+
+  @override
   String get ziel_zum_ziel => 'Go there';
 
   @override
@@ -7561,6 +7564,9 @@ class LEn extends L {
 
   @override
   String get ermittlung_mehr_hilfe => 'Another hint';
+
+  @override
+  String get ermittlung_stockt => 'Stuck? There is a hint in here.';
 
   @override
   String get ermittlung_nachhaken => 'Press further';

@@ -2203,6 +2203,12 @@ abstract class L {
   /// **'Aufheben'**
   String get ziel_aufheben;
 
+  /// Knopf in der Spielwelt am Spieleabend, wenn nichts in Reichweite ist und mehrere Spuren zur Wahl stehen: Die Figur geht von selbst zur nächsten. Kurz halten
+  ///
+  /// In de, this message translates to:
+  /// **'Zur nächsten Spur'**
+  String get ziel_naechste_spur;
+
   /// Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten
   ///
   /// In de, this message translates to:
@@ -12726,6 +12732,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Noch eine Hilfe'**
   String get ermittlung_mehr_hilfe;
+
+  /// Umschlag unter dem Zettel mit dem Ziel, wenn man lange nichts Neues gefunden hat. Ein Druck öffnet die Ziele mit den Hilfen
+  ///
+  /// In de, this message translates to:
+  /// **'Steckst du fest? Hier liegt eine Hilfe.'**
+  String get ermittlung_stockt;
 
   /// No description provided for @ermittlung_nachhaken.
   ///

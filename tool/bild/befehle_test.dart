@@ -1,0 +1,132 @@
+// Was ein Bild der Spielwelt im Browser kostet: zählt die Zeichenbefehle eines lebenden Bildes nach Herkunft.
+//   KAPITEL=nachtexpress_08 flutter test --no-pub tool/bild/befehle_test.dart
+// Mit GEHT=1 läuft die eigene Figur. Im Browser ist jeder Pfad teuer, ein Bild fast umsonst.
+// ignore_for_file: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flame/game.dart' show GameWidget;
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/karte.dart';
+import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/stil/schonung.dart';
+
+import '../../test/schriften.dart';
+
+/// Malt nichts, sondern schreibt mit, wer etwas malen wollte.
+class _Zaehler implements Canvas {
+  final Canvas _echt = Canvas(ui.PictureRecorder());
+  final Map<String, Map<String, int>> wer = {};
+
+  @override
+  void save() => _echt.save();
+  @override
+  void restore() => _echt.restore();
+  @override
+  void scale(double sx, [double? sy]) => _echt.scale(sx, sy);
+  @override
+  void translate(double dx, double dy) => _echt.translate(dx, dy);
+  @override
+  void rotate(double radians) => _echt.rotate(radians);
+  @override
+  getTransform() => _echt.getTransform();
+  @override
+  int getSaveCount() => _echt.getSaveCount();
+  @override
+  void restoreToCount(int count) => _echt.restoreToCount(count);
+  @override
+  void saveLayer(Rect? bounds, Paint paint) {
+    _merke('saveLayer');
+    _echt.saveLayer(bounds, paint);
+  }
+
+  void _merke(String was) {
+    final zeilen = StackTrace.current.toString().split('\n').where((z) => z.contains('package:mordakte/')).map((z) => z.replaceFirst(RegExp(r'^#\d+\s+'), '').split(' (').first.replaceAll('.<anonymous closure>', ''));
+    final kette = <String>[];
+    for (final z in zeilen) {
+      if (kette.isEmpty || kette.last != z) kette.add(z);
+    }
+    // Die Stelle im Spiel, die den Maler gerufen hat, und der Maler selbst.
+    final im = kette.indexWhere((z) => z.startsWith('MordakteGame') || z.startsWith('_ImBrowser'));
+    final n = im <= 0 ? kette.first : '${kette[im - 1]} <- ${kette[im]}';
+    final m = wer[n] ??= {};
+    m[was] = (m[was] ?? 0) + 1;
+  }
+
+  /// Ausschnitte, in denen etwas Bewegtes neu entsteht.
+  final List<Rect> felder = [];
+
+  @override
+  void clipRect(Rect rect, {ui.ClipOp clipOp = ui.ClipOp.intersect, bool doAntiAlias = true}) {
+    felder.add(rect);
+    _merke('clipRect');
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) {
+    _merke(i.memberName.toString().replaceAll(RegExp(r'Symbol\("|"\)'), ''));
+    return null;
+  }
+}
+
+void main() {
+  final env = Platform.environment;
+
+  testWidgets('Befehle', (t) async {
+    await t.runAsync(ladeSchriften);
+    Schonung.an = true;
+    t.view.physicalSize = const Size(1280, 720);
+    t.view.devicePixelRatio = 1;
+    final alle = (await t.runAsync(Ermittlungen.verzeichnis))!;
+    for (final id in (env['KAPITEL'] ?? 'nachtexpress_08').split(',')) {
+      final g = (await t.runAsync(() async => alle.lade(id, mitgenommen: const {})))!;
+      final stand = ErmittlungsStand(g.kapitel, gemeinsam: const {'m_vorspann'}, mitgebracht: g.mitgebracht);
+      final karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
+      final game = MordakteGame(session: karte);
+      await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(key: ValueKey(id), game: game)));
+      void melde() {
+        final jetzt = SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds;
+        t.binding.platformDispatcher.onReportTimings?.call([
+          FrameTiming(vsyncStart: jetzt, buildStart: jetzt, buildFinish: jetzt + 1000, rasterStart: jetzt + 1000, rasterFinish: jetzt + 5000, rasterFinishWallTime: jetzt + 5000),
+        ]);
+      }
+
+      for (var i = 0; i < 900 && !game.bereit.value; i++) {
+        await t.pump(const Duration(milliseconds: 17));
+        melde();
+      }
+      for (var i = 0; i < 90; i++) {
+        await t.pump(const Duration(milliseconds: 17));
+        melde();
+      }
+      if (env['GEHT'] == '1') {
+        for (final (taste, bilder) in [(LogicalKeyboardKey.keyA, 45), (LogicalKeyboardKey.keyD, 28)]) {
+          await t.sendKeyDownEvent(taste);
+          for (var i = 0; i < bilder; i++) {
+            await t.pump(const Duration(milliseconds: 17));
+            melde();
+          }
+          if (taste != LogicalKeyboardKey.keyD) await t.sendKeyUpEvent(taste);
+        }
+      }
+      final z = _Zaehler();
+      game.render(z);
+      final summe = {for (final e in z.wer.entries) e.key: e.value.values.fold(0, (a, b) => a + b)};
+      final reihe = summe.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+      debugPrint('$id: ${summe.values.fold(0, (a, b) => a + b)} Befehle');
+      debugPrint('  Felder: ${z.felder.map((f) => '${f.width.round()}x${f.height.round()} bei ${f.left.round()},${f.top.round()}').join('  ')}');
+      for (final e in reihe.take(24)) {
+        debugPrint('  ${e.value.toString().padLeft(5)}  ${e.key}  ${z.wer[e.key]}');
+      }
+      await t.pumpWidget(const SizedBox());
+      await karte.dispose();
+      stand.dispose();
+    }
+    Schonung.an = false;
+  }, timeout: Timeout.none);
+}

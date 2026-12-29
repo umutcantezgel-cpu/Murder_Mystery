@@ -795,6 +795,10 @@
   "ziel_untersuchen": "Untersuchen",
   "ziel_spur": "Spur untersuchen",
   "ziel_aufheben": "Aufheben",
+  "ziel_naechste_spur": "Zur nächsten Spur",
+  "@ziel_naechste_spur": {
+    "description": "Knopf in der Spielwelt am Spieleabend, wenn nichts in Reichweite ist und mehrere Spuren zur Wahl stehen: Die Figur geht von selbst zur nächsten. Kurz halten"
+  },
   "ziel_zum_ziel": "Zum Ziel",
   "@ziel_zum_ziel": {
     "description": "Knopf in der Spielwelt, wenn nichts in Reichweite ist: Die Figur geht von selbst zum goldenen Zeichen. Kurz halten"
@@ -6964,6 +6968,10 @@
   "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.",
   "ermittlung_hilfe": "Hilfe",
   "ermittlung_mehr_hilfe": "Noch eine Hilfe",
+  "ermittlung_stockt": "Steckst du fest? Hier liegt eine Hilfe.",
+  "@ermittlung_stockt": {
+    "description": "Umschlag unter dem Zettel mit dem Ziel, wenn man lange nichts Neues gefunden hat. Ein Druck öffnet die Ziele mit den Hilfen"
+  },
   "ermittlung_nachhaken": "Nachhaken",
   "ermittlung_widersprechen": "Widersprechen",
   "ermittlung_passt_nicht": "Daraus ergibt sich nichts. Etwas anderes gehört zusammen.",

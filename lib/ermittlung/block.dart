@@ -27,11 +27,14 @@ const _papier = MDruck.karteikarte;
 /// Der Zettel mit dem nächsten Ziel über der Karte. Ist eines geschafft, streicht der Stift es
 /// durch, der Zettel reißt ab, und der nächste liegt darunter. Danach kommt [sonst], wenn keines mehr offen ist.
 class ZielZettel extends StatefulWidget {
-  const ZielZettel({super.key, required this.ziel, required this.stand, required this.merk, required this.onTap, this.sonst});
+  const ZielZettel({super.key, required this.ziel, required this.stand, required this.merk, required this.onTap, this.hilfe = false, this.sonst});
   final Ziel? ziel;
   final ErmittlungsStand stand;
   final ZielMerk merk;
   final VoidCallback? onTap;
+
+  /// Kommt man lange nicht voran, schaut unten ein Umschlag mit Hilfe hervor.
+  final bool hilfe;
   final Widget? sonst;
 
   @override
@@ -84,7 +87,16 @@ class _ZielZettelState extends State<ZielZettel> with SingleTickerProviderStateM
     // Liegt darüber das alte Blatt, steht dieses eine Ebene tiefer; der Schlüssel behält ihm die Wahl am Controller.
     final neu = KeyedSubtree(key: _neu, child: widget.ziel == null ? (widget.sonst ?? const SizedBox.shrink()) : _Zettel(text: widget.ziel!.text, onTap: widget.onTap));
     final alt = _alt;
-    if (alt == null) return neu;
+    if (alt == null) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          neu,
+          if (widget.hilfe && widget.ziel != null) _Lasche(onTap: widget.onTap),
+        ],
+      );
+    }
     return AnimatedBuilder(
       animation: _lauf,
       builder: (context, _) {
@@ -112,6 +124,56 @@ class _ZielZettelState extends State<ZielZettel> with SingleTickerProviderStateM
     );
   }
 }
+
+/// Ein Umschlag, der unter dem Zettel hervorrutscht.
+class _Lasche extends StatelessWidget {
+  const _Lasche({required this.onTap});
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), breit = MRahmen.doppelseite(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 520),
+      curve: Curves.easeOutBack,
+      builder: (context, v, kind) => ClipRect(child: Align(alignment: Alignment.bottomLeft, heightFactor: v.clamp(0.0, 1.0), child: kind)),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 18, bottom: 6, right: 4),
+        child: Semantics(
+          button: true,
+          liveRegion: true,
+          child: Material(
+            color: _kraft,
+            elevation: 3,
+            child: InkWell(
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 6, 14, 6),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.mail_rounded, size: 20, color: f.signal),
+                      const SizedBox(width: 9),
+                      Flexible(
+                        child: Text(L.of(context).ermittlung_stockt, style: TextStyle(fontFamily: MSchriftFamilie.maschine, fontSize: breit ? 17 : 16, height: 1.15, fontWeight: FontWeight.w700, color: MDruck.tinte)),
+                      ),
+                      if (breit && Eingabe.tastatur) const Padding(padding: EdgeInsets.only(left: 12), child: MTaste('Z', pad: 'X', farbe: MDruck.tinte)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+const _kraft = Color(0xFFDCC394);
 
 /// Ein Blatt vom Block, mit Klebestreifen über der Karte befestigt.
 class _Zettel extends StatelessWidget {
@@ -555,7 +617,7 @@ class _UmschlagBild extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
     final koerper = Rect.fromLTWH(0, 0, w, h);
-    const kraft = Color(0xFFDCC394), kraftDunkel = Color(0xFFBE9F68);
+    const kraft = _kraft, kraftDunkel = Color(0xFFBE9F68);
     canvas
       ..drawRect(koerper.shift(const Offset(1, 3)), Paint()..color = Colors.black.withValues(alpha: nah ? 0.42 : 0.3)..maskFilter = MaskFilter.blur(BlurStyle.normal, nah ? 6 : 3))
       ..drawRect(koerper, Paint()..color = kraft);
