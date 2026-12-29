@@ -95,6 +95,8 @@ const ansichten = [
   ['39-gesucht', '#/gesucht', 14000, [[336, 1004], 3500, [336, 1004], 9000], fertig],
   // Zu Tisch, dann fünf Leuten zuhören. Wer keine Karte hat, sieht man dabei nicht.
   ['40-passagiere', '#/passagiere?tag=heute', 16000, [[960, 839], 1800, [385, 140], 900, [715, 140], 900, [150, 350], 900, [150, 670], 900, [935, 340], 1500], fertig],
+  // Fünf Leute sehen reihum ihre Karte an (gedrückt halten), dann schlägt Didi zwei von ihnen vor. Die Karten zeigt das Bild nicht.
+  ['41-maulwurf', '#/maulwurf', 14000, [[337, 1005], 3500, ...Array(5).fill([[337, 1005], 1700, [1240, 560, { delay: 1100 }], 700, [337, 1005], 2000]).flat(), [1465, 914], 600, [780, 914], 1500], fertig],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
 ];
