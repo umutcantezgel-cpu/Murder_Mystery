@@ -241,7 +241,7 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
 
   /// Die Walze. Klemmt der Film, steht darüber, was das Klavier jetzt tun kann.
   Widget _klavier(BuildContext context) {
-    final walze = ClipRRect(borderRadius: const BorderRadius.vertical(top: Radius.circular(10)), child: Walze(v: v, uhr: _hand, beschriftung: !Eingabe.tastatur ? const [] : v.stufe.bahnen == 4 ? const ['D', 'F', 'J', 'K'] : const ['F', 'J']));
+    final walze = ClipRRect(borderRadius: const BorderRadius.vertical(top: Radius.circular(10)), child: _walze(L.of(context)));
     if (v.kurbel == null) return walze;
     return Stack(
       children: [
@@ -267,6 +267,11 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
         ),
       ],
     );
+  }
+
+  Widget _walze(L l) {
+    final tasten = !Eingabe.tastatur ? const <String>[] : v.stufe.bahnen == 4 ? const ['D', 'F', 'J', 'K'] : const ['F', 'J'];
+    return Walze(v: v, uhr: _hand, beschriftung: tasten, name: l.kino_klavier, hinweis: !v.erstes || v.selbst || v.nr > 0 ? null : (b) => tasten.isEmpty ? l.kino_hinweis_tipp : l.kino_hinweis_taste(tasten[b]));
   }
 
   Widget _saal(BuildContext context, bool weit) => LayoutBuilder(

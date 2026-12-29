@@ -1,0 +1,18 @@
+import 'package:mordakte/app/router.dart';
+
+/// Alle Seiten, die die Prüfer abgehen: mit dem Kreuz (seiten_test.dart), blind (affe_test.dart) und ohne Netz
+/// (ohne_netz_test.dart). Eine neue Seite kommt nur hier dazu.
+const alleWege = [
+  Routes.start, Routes.kasse, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', //
+  '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', //
+  Routes.puppenhaus, '${Routes.puppenhaus}?los=1', Routes.puppenrunde, Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', Routes.peilwagen, //
+  '${Routes.peilwagen}?los=1', Routes.fuchsjagd, '${Routes.fuchsjagd}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, Routes.beschattungen, //
+  Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.profilErfolge, //
+  Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.unruh, //
+  '${Routes.unruh}?tag=heute', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87', Routes.alibi, Routes.augenzeuge, Routes.bunterabendReihum, //
+  Routes.geruecht, Routes.geruechtTreffen, Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
+  '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
+  Routes.bunterabendTreffen, Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibirundeTreffen, Routes.zeugenrundeTreffen, Routes.jagdrundeTreffen, //
+  Routes.unruhTreffen, Routes.puppenrundeTreffen, Routes.stummfilm, '${Routes.stummfilm}?los=1', '${Routes.stummfilm}?zuzweit=1', Routes.gesucht, Routes.hotel, Routes.hotelRunde, //
+  '${Routes.gemeinsam}?ziel=bunterabend', //
+];

@@ -770,15 +770,15 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Kurbel und Klavier: Sterne je Abend und wo es weitergeht.
-  Kinostand get kino => Kinostand(switch (_get('stummfilm')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
-    _put('stummfilm', jsonEncode(stand));
-    notifyListeners();
-  });
-
   /// „Hotel Sonderbar“: welche Schlüssel golden sind, und was in der Runde schon erzählt wurde.
   Hotelstand get hotel => Hotelstand(switch (_get('hotel')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('hotel', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Kurbel und Klavier: Sterne je Abend und wo es weitergeht.
+  Kinostand get kino => Kinostand(switch (_get('stummfilm')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('stummfilm', jsonEncode(stand));
     notifyListeners();
   });
 
@@ -789,7 +789,7 @@ class MetaStore extends ChangeNotifier {
   });
 
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Kinoklavier, dem Hotel Sonderbar und „Gesucht!“. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“ und dem Kinoklavier. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -807,8 +807,8 @@ class MetaStore extends ChangeNotifier {
       augenzeuge.sterne,
       geruecht.sterne,
       unruh.alleSterne,
-      kino.alleSterne,
       hotel.alleSterne,
+      kino.alleSterne,
       gesucht.sterne,
     ].fold(0, (n, s) => n + s);
   }

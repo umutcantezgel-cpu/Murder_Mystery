@@ -24,7 +24,7 @@ enum Regung { still, lacht, staunt, unruhig, klatscht }
 
 /// Ein Film von der ersten bis zur letzten Szene, mit dir am Klavier.
 class Vorstellung extends ChangeNotifier implements Kinoohr {
-  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false, bool zuZweit = false}) : kurbel = zuZweit ? Kurbel() : null;
+  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false, this.erstes = false, bool zuZweit = false}) : kurbel = zuZweit ? Kurbel() : null;
 
   final List<Szene> szenen;
   final Map<String, Blatt> blaetter;
@@ -33,6 +33,9 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
 
   /// Zu zweit: Jemand dreht, jemand spielt.
   final Kurbel? kurbel;
+
+  /// Zum ersten Mal am Kinoklavier: Bei den ersten Noten steht dabei, was zu tun ist.
+  final bool erstes;
 
   /// Für Proben: kein Klang.
   final bool stumm;

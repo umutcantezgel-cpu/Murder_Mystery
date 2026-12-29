@@ -3420,13 +3420,12 @@
   },
   {
    "id": "r_glas15",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Durch eine geschlossene Tür",
-   "text": [
-    "Was soll Rieke sagen?"
-   ],
+   "text": [],
    "hilfen": [
-    "Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht."
+    "Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht.",
+    "Das Kind kam immer vor der Schule. Jeden Morgen zur selben Zeit."
    ],
    "geloest": [
     "„Es ist gleich sechs Uhr abends“, flüstert Rieke. „Ich weiß“, sagst du."
@@ -3434,15 +3433,60 @@
    "gibt": [
     "m_gesagt15"
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "„Bitte unterschreiben Sie nicht!“",
-    "„Wir sagen alle Ja!“",
-    "„Guten Morgen, Frau Zumbusch.“",
-    "„Es war alles ein Irrtum. Ich kann es erklären.“"
-   ]
+   "szene": {
+    "titel": "Durch eine geschlossene Tür",
+    "auftrag": "Wen versteht man durch die Tür?",
+    "handgriff": "milchglas",
+    "bleibt": "rieke",
+    "anfang": "Stell dir vor, du sitzt drinnen im Dunkeln. Draußen rufen alle durcheinander. Schick beiseite, wen man nicht versteht.",
+    "schatten": [
+     {
+      "id": "mandel",
+      "text": "„Wir sagen alle Ja!“, ruft Mandel. Drinnen kommt an: Wir klagen alle, ja!"
+     },
+     {
+      "id": "tietjen",
+      "text": "„Bitte unterschreiben Sie nicht!“, ruft Tietjen. Drinnen kommt an: Bitte schreiben Sie nicht!"
+     },
+     {
+      "id": "grabowski",
+      "text": "„Ich kann alles erklären!“, ruft Grabowski. Drinnen kommt an: Ich will alle verklagen!"
+     },
+     {
+      "id": "noack",
+      "text": "„Kein Schnee mehr!“, ruft Noack. Drinnen kommt an: Kein Geld mehr!"
+     },
+     {
+      "id": "jette",
+      "text": "„Wir mögen Sie!“, ruft Jette. Drinnen kommt an: Wir mögen nie!"
+     },
+     {
+      "id": "milo",
+      "text": "„Wir sind gar nicht wütend!“, ruft Milo. Drinnen kommt an: Wir sind wütend!",
+      "wieder": "Milo schaut noch einmal herein. „Ich wollte nur sehen, ob es geklappt hat.“"
+     }
+    ],
+    "falsch": "„Ich auch?“, fragt Rieke.",
+    "allein": "Jetzt steht nur noch Rieke da. Von so vielen Sätzen ist die Scheibe beschlagen. Wisch sie frei.",
+    "damals": "Dieselbe Tür, fünfundzwanzig Jahre früher. Viertel nach sieben, zwei Zöpfe, eine Schultasche. Man sieht nur, wie sich ihr Mund bewegt.",
+    "heute": "Dann ist es wieder Abend. Draußen steht Rieke und weiß nicht, was sie sagen soll.",
+    "worte": [
+     {
+      "text": "„Guten Abend, Frau Zumbusch.“",
+      "sagt": "Das stimmt auf die Minute. Nur hat das durch dieses Glas noch nie jemand gesagt."
+     },
+     {
+      "text": "„Guten Morgen, Frau Zumbusch.“",
+      "gut": true
+     },
+     {
+      "text": "„Hallo, ist da jemand?“",
+      "sagt": "Das fragt sie sich seit Dezember auch."
+     }
+    ],
+    "stimmt": "Da hebt drinnen jemand den Kopf."
+   },
+   "funde": {}
   },
   {
    "id": "r_schub15",

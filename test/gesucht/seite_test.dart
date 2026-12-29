@@ -1,10 +1,12 @@
 // „Gesucht!“ über die echten Seiten: mit dem Handy an der Stirn, mit Tasten und mit einer Pause mittendrin.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/geraet/schwerkraft.dart';
 import 'package:mordakte/gesucht/gesucht_seite.dart';
 import 'package:mordakte/gesucht/runde.dart';
+import 'package:mordakte/gesucht/teile.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
@@ -58,6 +60,17 @@ void main() {
     }
     expect(k('gesucht-pruefen'), findsOneWidget);
   }
+
+  testWidgets('Das Riesenwort reißt kein Wort auseinander', (t) async {
+    for (final (wort, breite) in const [('EIN SELFIE MACHEN', 356.0), ('AUF ZEHENSPITZEN SCHLEICHEN', 356.0), ('MIT MMMM', 300.0), ('MIT IIIIII', 300.0)]) {
+      await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: breite, height: 620, child: Riesenwort(wort)))));
+      final absatz = t.renderObject<RenderParagraph>(find.descendant(of: find.byType(Riesenwort), matching: find.byType(RichText)));
+      for (final w in wort.split(' ')) {
+        final ab = wort.indexOf(w), kaesten = absatz.getBoxesForSelection(TextSelection(baseOffset: ab, extentOffset: ab + w.length));
+        expect({for (final k in kaesten) k.top.round()}, hasLength(1), reason: '$w steht auf zwei Zeilen');
+      }
+    }
+  });
 
   testWidgets('Ein ganzes Spiel mit dem Handy an der Stirn', (t) async {
     final handy = Handy();
