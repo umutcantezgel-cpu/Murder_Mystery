@@ -238,6 +238,8 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
           final k? when widget.onRadio == null && MediaQuery.textScalerOf(context).scale(10) <= 15 => _spaeter(
               0.74,
               GestureDetector(
+                // Vorgelesen wird nur der Knopf daneben.
+                excludeFromSemantics: true,
                 onTap: widget.onWeiter,
                 child: ExcludeSemantics(
                   child: AnimatedBuilder(

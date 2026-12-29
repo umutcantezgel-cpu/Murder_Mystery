@@ -8,6 +8,7 @@
 // OHNE_NETZ=1: Ab der Titelseite kommt keine Datei mehr an, kein Bild, kein Ton, kein Text.
 // WILD=1 drückt dazwischen immer wieder blind herum, auf der Karte, in Gesprächen, Verhören und Aufgaben, und geht auch
 // einmal hinaus. Danach muss sich das Kapitel trotzdem zu Ende spielen lassen.
+// FINGER=1 nennt am Ende, was unterwegs für den Finger zu klein war oder für Vorlesehilfen keinen Namen hatte.
 // ABGEBEN=1 löst keine Aufgabe, sondern drückt auf „Tipp“, bis jemand anders übernimmt.
 // Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
@@ -50,6 +51,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/schriften.dart';
 import 'blick.dart';
+import 'flaechen.dart';
 import 'tasten.dart';
 
 void main() {
@@ -157,11 +159,14 @@ class _Spieler {
       if (wild && s.contains('ragt hinaus')) continue;
       await melde(s);
     }
+    _flaechen?.miss();
     if (!tasten || find.byType(HandgriffSzene).evaluate().isNotEmpty) return;
     for (final s in nurZumTippen(t, find.byType(ErmittlungSeite))) {
       await melde(s);
     }
   }
+
+  late final Flaechen? _flaechen = Platform.environment['FINGER'] == null ? null : Flaechen(t);
 
   /// Tippt wie ein Finger: rollt hin und meldet, wenn etwas darüberliegt.
   Future<bool> tippe(Finder f, String was) async {
@@ -758,6 +763,7 @@ class _Spieler {
   }
 
   Future<void> spiele() async {
+    final horcher = Platform.environment['FINGER'] == null ? null : t.ensureSemantics();
     SharedPreferences.setMockInitialValues({});
     // Was das Kapitel davor geladen hat, gehört noch zu dessen Uhr.
     rootBundle.clear();
@@ -835,6 +841,10 @@ class _Spieler {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
     if (tasten) File('build/durchspiel/wege/${kapitel}_$geraet.txt')..createSync(recursive: true)..writeAsStringSync(_wege.join('\n'));
+    for (final f in _flaechen?.funde ?? const <String>[]) {
+      stdout.writeln('[$kapitel $geraet $sprache] $f');
+    }
+    horcher?.dispose();
     expect(funde.keys, isEmpty, reason: '${funde.length} Funde');
   }
 }
