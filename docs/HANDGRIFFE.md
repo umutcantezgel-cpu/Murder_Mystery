@@ -1014,6 +1014,20 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `haelften`: Schnitt an Schnitt
+
+Links liegen halbe Sätze auf einem Leuchttisch, rechts oder darunter lose die anderen Hälften. Man legt jede an eine linke und liest gleich, was jetzt
+dasteht, auch wenn es Unsinn ist. Jeder Schnitt ist ein wenig anders schräg: Passen zwei nicht, bleibt ein Keil offen. Liegt alles beieinander, zieht
+man an der Kette, und unter dem Glas geht das Licht an. Wo es durch den Schnitt fällt, muss die Hälfte zurück, wo nicht, wächst er golden zu, und im
+Papier schließt sich ein Wasserzeichen. Regeln: `haelften_spiel.dart`, Bilder: `bild/haelften.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `paare` | drei bis sechs, je `links` und `rechts`; Anführungszeichen und Pünktchen am Rand stehen nicht auf dem Papier |
+| `schrift` | `hand` (sonst), `maschine` oder `druck` |
+| `saat` | in welcher Reihenfolge die losen Hälften daliegen |
+| `anfang`, `falsch`, `ganz` | am Anfang, wenn nach dem Licht etwas zurückmuss, und wenn alles stimmt |
+
 ## `kerbzettel`: in Wellen zerschnitten
 
 Ein alter Bogen, in Wellen zerschnitten, liegt auf einem weißen Tuch. Jeder Schnitt hat an einer Stelle einen Zacken, den es nur dort gibt. Man zieht

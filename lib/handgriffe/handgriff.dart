@@ -50,6 +50,9 @@ enum HandgriffArt {
   /// Die Zeichen einer Legende auf einer alten Karte wiederfinden, bis eines übrig bleibt (`landkarte_spiel.dart`).
   landkarte,
 
+  /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
+  haelften,
+
   /// Einen in Wellen zerschnittenen Bogen zusammenlegen und an der Farbe des Papiers sein Alter ablesen (`kerbzettel_spiel.dart`).
   kerbzettel,
 

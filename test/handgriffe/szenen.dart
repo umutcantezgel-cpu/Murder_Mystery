@@ -853,6 +853,22 @@ const faehrteSzene = <String, Object?>{
   ],
 };
 
+const haelftenSzene = <String, Object?>{
+  'handgriff': 'haelften',
+  'id': 'haelften',
+  'titel': 'Halbe Sätze',
+  'auftrag': 'Leg sie zusammen.',
+  'paare': [
+    {'links': '„Ich komme nicht …“', 'rechts': '„… ohne Kuchen.“'},
+    {'links': '„Der Hund muss weg …“', 'rechts': '„… von der Heizung.“'},
+    {'links': '„Lass mich nie wieder …“', 'rechts': '„… so lange auf dich warten.“'},
+    {'links': '„Du bist mir zu …“', 'rechts': '„… wenig hier.“'},
+  ],
+  'anfang': 'Vier Blätter liegen da.',
+  'falsch': 'Da stolpert etwas.',
+  'ganz': 'So war es gemeint.',
+};
+
 const kerbzettelSzene = <String, Object?>{
   'handgriff': 'kerbzettel',
   'id': 'kerbzettel',

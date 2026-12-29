@@ -635,6 +635,13 @@ def handgriff(d, b, felder, kapitel):
                     stueck[feld] = zusammen(d, z)
             szene.setdefault('stuecke', []).append(stueck)
             continue
+        if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
+            # `+paar` mit `# linke Hälfte` und darunter der rechten
+            if t.typ == 'paar':
+                szene.setdefault('paare', []).append({'links': titel(t), 'rechts': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1176,6 +1183,8 @@ def handgriff(d, b, felder, kapitel):
         jahre = [int(j) for j in szene.get('jahre', '').split(',') if j]
         if not 2 <= len(szene.get('stuecke', ())) <= 9 or any('jahr' in s and s['jahr'] not in jahre for s in szene['stuecke']):
             raise Fehler(f'Zeile {b.nr}: zwei bis neun `+stueck`, und jedes `jahr=` steht auch in `$ jahre`')
+    if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
+        raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

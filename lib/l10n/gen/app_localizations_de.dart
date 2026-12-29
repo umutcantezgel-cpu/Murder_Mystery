@@ -16885,6 +16885,34 @@ class LDe extends L {
       'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.';
 
   @override
+  String get handgriff_haelften_auftrag =>
+      'Leg zu jeder linken Hälfte die rechte.';
+
+  @override
+  String get handgriff_haelften_los =>
+      'Zieh eine lose Hälfte neben eine linke. Dann lies laut.';
+
+  @override
+  String handgriff_haelften_satz(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get handgriff_haelften_kette =>
+      'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.';
+
+  @override
+  String get handgriff_haelften_spalt =>
+      'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.';
+
+  @override
+  String get handgriff_haelften_ganz =>
+      'Kein Spalt mehr. Jeder Satz ist wieder ganz.';
+
+  @override
+  String get handgriff_haelften_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

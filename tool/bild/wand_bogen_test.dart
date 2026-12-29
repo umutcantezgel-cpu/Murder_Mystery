@@ -73,6 +73,7 @@ import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/faehrte.dart';
 import 'package:mordakte/handgriffe/bild/landkarte.dart';
 import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
+import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
@@ -82,6 +83,8 @@ import 'package:mordakte/handgriffe/landkarte.dart';
 import 'package:mordakte/handgriffe/landkarte_spiel.dart';
 import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
+import 'package:mordakte/handgriffe/haelften.dart';
+import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr.dart';
@@ -946,6 +949,44 @@ void main() {
         await _ruhe(t, 14);
         await _bild(t, '${id}_05');
         await _ruhe(t, 90);
+        await _bild(t, '${id}_06');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'haelften') {
+        final zustand = t.state(find.byType(Haelften)) as dynamic, spiel = zustand.spiel as HaelftenSpiel, plan = zustand.plan as Haelftenplan, u = zustand.einheit as double, n = spiel.paare.length;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        Future<void> zieh(int r, int z, [String? bild]) async {
+          final war = spiel.zeileVon(r), von = war == null ? plan.lose[spiel.stapel.indexOf(r)] : plan.rechts(war, r), g = await t.startGesture(von * u);
+          for (var j = 1; j <= 6; j++) {
+            await g.moveTo(Offset.lerp(von, plan.rechts(z, z), j / 6)! * u);
+            await _ruhe(t, 2);
+            if (j == 4 && bild != null) await _bild(t, bild);
+          }
+          await g.up();
+          await _ruhe(t, 12);
+        }
+
+        for (var i = 0; i < n; i++) {
+          await zieh(i, i == 1 ? 2 : (i == 2 ? 1 : i), i == 1 ? '${id}_01' : null);
+          if (i == 1) await _bild(t, '${id}_02');
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_03');
+        await t.tapAt((plan.kette + Offset(0, plan.kettenlaenge)) * u);
+        await _ruhe(t, (HaelftenSpiel.vorher + n * HaelftenSpiel.je) * 25 ~/ 1 + 14);
+        await _bild(t, '${id}_04');
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_05');
+        await zieh(1, 1);
+        await zieh(2, 2);
+        await _ruhe(t, 30);
+        await t.tapAt((plan.kette + Offset(0, plan.kettenlaenge)) * u);
+        for (var j = 0; j < 400 && !spiel.fertig; j++) {
+          await _ruhe(t, 2);
+        }
+        await _ruhe(t, 10);
         await _bild(t, '${id}_06');
         expect(spiel.geschafft, isTrue);
         return;

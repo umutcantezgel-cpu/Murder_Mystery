@@ -16833,6 +16833,34 @@ class LEn extends L {
       'This leaf has the same colour as the paper above it.';
 
   @override
+  String get handgriff_haelften_auftrag =>
+      'Give every left half its right half.';
+
+  @override
+  String get handgriff_haelften_los =>
+      'Drag a loose half next to one on the left. Then read it aloud.';
+
+  @override
+  String handgriff_haelften_satz(String satz) {
+    return '“$satz”';
+  }
+
+  @override
+  String get handgriff_haelften_kette =>
+      'They all lie side by side. Pull the chain and the light goes on under the glass.';
+
+  @override
+  String get handgriff_haelften_spalt =>
+      'Where light shines through the cut, they don’t belong together.';
+
+  @override
+  String get handgriff_haelften_ganz =>
+      'No gaps left. Every sentence is whole again.';
+
+  @override
+  String get handgriff_haelften_tipp => 'These two belong together.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

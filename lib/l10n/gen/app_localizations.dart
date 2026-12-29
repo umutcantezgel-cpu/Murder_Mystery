@@ -27179,6 +27179,48 @@ abstract class L {
   /// **'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.'**
   String get handgriff_kerbzettel_tippfarbe;
 
+  /// Halbe Sätze auf Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zu jeder linken Hälfte die rechte.'**
+  String get handgriff_haelften_auftrag;
+
+  /// Lose Papierhälften liegen da
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine lose Hälfte neben eine linke. Dann lies laut.'**
+  String get handgriff_haelften_los;
+
+  /// Ein Satz, wie er auf dem zusammengelegten Papier steht, in Anführungszeichen
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String handgriff_haelften_satz(String satz);
+
+  /// Jede Hälfte hat einen Platz, jetzt wird geprüft
+  ///
+  /// In de, this message translates to:
+  /// **'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.'**
+  String get handgriff_haelften_kette;
+
+  /// Einige Hälften passen nicht zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.'**
+  String get handgriff_haelften_spalt;
+
+  /// Alle Hälften passen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Spalt mehr. Jeder Satz ist wieder ganz.'**
+  String get handgriff_haelften_ganz;
+
+  /// Tipp bei den halben Sätzen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_haelften_tipp;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

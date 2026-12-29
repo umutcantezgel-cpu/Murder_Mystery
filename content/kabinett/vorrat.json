@@ -1038,6 +1038,18 @@
    "was": "stiefelspur",
    "farbe": "4A5E92"
   },
+  "haelften": {
+   "name": [
+    "Halbe Sätze",
+    "Half sentences"
+   ],
+   "text": [
+    "Links hört es zu früh auf. Rechts steht, wie es gemeint war.",
+    "On the left it stops too soon. On the right is what was meant."
+   ],
+   "was": "zettel",
+   "farbe": "4A5A48"
+  },
   "kerbzettel": {
    "name": [
     "Der zerschnittene Bogen",
@@ -9592,6 +9604,462 @@
      ]
     }
    }
+  },
+  "haelften": {
+   "titel": [
+    [
+     "Wie es gemeint war",
+     "What was meant"
+    ],
+    [
+     "Zu früh aufgehört",
+     "It stopped too soon"
+    ],
+    [
+     "Die andere Hälfte",
+     "The other half"
+    ]
+   ],
+   "auftrag": [
+    "Leg zu jeder linken Hälfte die rechte. Dann mach Licht.",
+    "Give every left half its right half. Then turn on the light."
+   ],
+   "hilfen": [
+    [
+     "Lies laut. Der Satz muss über den Schnitt laufen, ohne zu stolpern.",
+     "Read aloud. The sentence has to run across the cut without stumbling."
+    ],
+    [
+     "Jeder Schnitt ist ein wenig anders schräg. Passen zwei Hälften, bleibt kein Spalt.",
+     "Every cut slants a little differently. If two halves match, there is no gap."
+    ],
+    [
+     "Was schon golden zugewachsen ist, stimmt.",
+     "Whatever has grown together in gold is right."
+    ]
+   ],
+   "ende": [
+    [
+     "Links klang es böse. Rechts stand nur, wie lieb es war.",
+     "The left side sounded unkind. The right side only said how kind it was."
+    ],
+    [
+     "Man sollte Leute immer ausreden lassen, auch auf Papier.",
+     "You should always let people finish, even on paper."
+    ],
+    [
+     "Hugo hat auf keiner Hälfte gelegen. Er nimmt gleich die ganzen.",
+     "Hugo didn’t lie down on any of the halves. He takes the whole ones."
+    ]
+   ],
+   "start": [
+    [
+     "{A} hat nur die linken Hälften gelesen und redet seit Tagen mit niemandem.",
+     "{A} only read the left halves and hasn’t spoken to anybody for days."
+    ],
+    [
+     "{A} hat einen Umschlag gefunden. Darauf steht: „Reste, bitte zustellen.“",
+     "{A} has found an envelope. On it is written: “Remainders, please deliver.”"
+    ],
+    [
+     "„Das kann so nicht gemeint sein“, sagt {A}. Es war auch nicht so gemeint.",
+     "“That can’t be what was meant,” says {A}. It wasn’t."
+    ]
+   ],
+   "falsch": [
+    [
+     "Da fällt Licht hindurch. {A} hat es auch gesehen.",
+     "Light is coming through. {A} saw it, too."
+    ],
+    [
+     "„Das klingt seltsam“, sagt {A}. „Aber schön.“",
+     "“That sounds odd,” says {A}. “But nice.”"
+    ]
+   ],
+   "ganz": [
+    [
+     "Kein Spalt mehr. {A} liest alles noch einmal vor, und zwar bis zum Ende.",
+     "No gaps left. {A} reads it all out once more, right to the end."
+    ],
+    [
+     "Jetzt ist es ein anderer Brief. {A} geht schon den Mantel holen.",
+     "It’s a different letter now. {A} is already fetching a coat."
+    ]
+   ],
+   "saetze": [
+    [
+     [
+      [
+       "Ich gehe nie wieder",
+       "ohne deinen Schal los. Er ist der wärmste."
+      ],
+      [
+       "I am never going out",
+       "without your scarf again. It is the warmest one."
+      ]
+     ],
+     [
+      [
+       "Der Kuchen ist mir",
+       "so gut gelungen, dass keiner mehr da ist."
+      ],
+      [
+       "My cake turned out",
+       "so well that there is none left."
+      ]
+     ],
+     [
+      [
+       "Bitte klopf nicht",
+       "so leise. Ich will doch aufmachen."
+      ],
+      [
+       "Please don’t knock",
+       "so quietly. I do want to open the door."
+      ]
+     ],
+     [
+      [
+       "Niemand darf wissen,",
+       "wo die Plätzchen sind. Außer dir. Blaue Dose."
+      ],
+      [
+       "Nobody must know",
+       "where the biscuits are. Except you. Blue tin."
+      ]
+     ],
+     [
+      [
+       "Die Pflanze hat",
+       "endlich geblüht. Du warst gerade Brot holen."
+      ],
+      [
+       "The plant has",
+       "finally flowered. You were out buying bread."
+      ]
+     ],
+     [
+      [
+       "Wir müssen dringend",
+       "mal wieder tanzen. Donnerstag, in der Küche."
+      ],
+      [
+       "We urgently need",
+       "to go dancing again. Thursday, in the kitchen."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "Ihre Musik kann ich",
+       "schon mitsingen. Mir fehlt nur die zweite Strophe."
+      ],
+      [
+       "Your music is something",
+       "I can sing along to by now. I only need the second verse."
+      ]
+     ],
+     [
+      [
+       "Ihr Hund hat mir die",
+       "schlechte Laune weggenommen. Darf er wiederkommen?"
+      ],
+      [
+       "Your dog took my",
+       "bad mood away with him. May he come again?"
+      ]
+     ],
+     [
+      [
+       "Sie parken immer",
+       "so schön gerade. Das wollte ich längst einmal sagen."
+      ],
+      [
+       "You always park",
+       "so beautifully straight. I have been meaning to say so."
+      ]
+     ],
+     [
+      [
+       "Ich habe Ihr Paket",
+       "gut versteckt. Ihre Frau hat doch am Freitag Geburtstag."
+      ],
+      [
+       "I have your parcel",
+       "safely hidden. It’s your wife’s birthday on Friday."
+      ]
+     ],
+     [
+      [
+       "Im Treppenhaus riecht es",
+       "seit Montag nach Waffeln. Bitte nie damit aufhören."
+      ],
+      [
+       "The stairwell has smelled",
+       "of waffles since Monday. Please never stop."
+      ]
+     ],
+     [
+      [
+       "Ich beschwere mich",
+       "nur, wenn Sie einmal nicht singen."
+      ],
+      [
+       "I will complain",
+       "only if you ever stop singing."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "Ihr Kind hat heute das",
+       "Pausenbrot geteilt. Durch sieben. Es ging auf."
+      ],
+      [
+       "Today your child divided",
+       "a sandwich. By seven. It came out even."
+      ]
+     ],
+     [
+      [
+       "Im Rechnen ist sie",
+       "schneller als ich. Bitte sagen Sie es nicht weiter."
+      ],
+      [
+       "At sums she is",
+       "faster than I am. Please don’t tell anybody."
+      ]
+     ],
+     [
+      [
+       "Er schläft oft",
+       "beim Vorlesen ein. Ich nehme das als Lob."
+      ],
+      [
+       "He often falls asleep",
+       "when I read aloud. I take it as praise."
+      ]
+     ],
+     [
+      [
+       "Die Fensterscheibe war",
+       "noch nie so sauber. Sie haben zu dritt gehaucht."
+      ],
+      [
+       "The window has never been",
+       "so clean. Three of them breathed on it."
+      ]
+     ],
+     [
+      [
+       "Sie redet ununterbrochen",
+       "mit dem Neuen, damit er sich nicht allein fühlt."
+      ],
+      [
+       "She never stops talking",
+       "to the new boy, so that he doesn’t feel alone."
+      ]
+     ],
+     [
+      [
+       "Ich muss Sie leider",
+       "zum Schulfest einladen. Leider, denn es gibt nur Kinderstühle."
+      ],
+      [
+       "I am sorry, but I must",
+       "invite you to the school fair. Sorry, because all the chairs are tiny."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "Wir brauchen Sie nicht",
+       "am Montag. Da ist Feiertag. Schlafen Sie aus."
+      ],
+      [
+       "We don’t need you",
+       "on Monday. It’s a holiday. Sleep in."
+      ]
+     ],
+     [
+      [
+       "Ihr Vorschlag ist im",
+       "ganzen Haus herumgegangen. Alle wollen ihn."
+      ],
+      [
+       "Your suggestion has gone",
+       "right round the building. Everybody wants it."
+      ]
+     ],
+     [
+      [
+       "So etwas habe ich seit dreißig",
+       "Jahren nicht gelesen. Ich musste mich setzen vor Freude."
+      ],
+      [
+       "In thirty years I have never",
+       "read anything like it. I was so happy I had to sit down."
+      ]
+     ],
+     [
+      [
+       "Ihr Schreibtisch steht jetzt",
+       "am Fenster. Da wollten Sie doch immer hin."
+      ],
+      [
+       "Your desk is now",
+       "by the window. You always wanted to sit there."
+      ]
+     ],
+     [
+      [
+       "Die Kasse stimmt",
+       "zum ersten Mal seit Ostern. Wer war das?"
+      ],
+      [
+       "The till is right",
+       "for the first time since Easter. Who did that?"
+      ]
+     ],
+     [
+      [
+       "Kommen Sie sofort",
+       "in die Küche. Es gibt noch genau ein Stück."
+      ],
+      [
+       "Come at once",
+       "to the kitchen. There is exactly one slice left."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "Ich denke nie",
+       "an etwas anderes, wenn du Klavier übst."
+      ],
+      [
+       "I never think",
+       "of anything else when you practise the piano."
+      ]
+     ],
+     [
+      [
+       "Mit dir wird es",
+       "sogar beim Zahnarzt lustig."
+      ],
+      [
+       "With you it gets",
+       "funny even at the dentist’s."
+      ]
+     ],
+     [
+      [
+       "Du hast keine Ahnung,",
+       "wie gern ich dir beim Suchen zusehe. Die Brille ist auf deinem Kopf."
+      ],
+      [
+       "You have no idea",
+       "how much I like to watch you searching. Your glasses are on your head."
+      ]
+     ],
+     [
+      [
+       "Es ist aus",
+       "Versehen passiert. Ich habe den ganzen Tag dein Hemd an."
+      ],
+      [
+       "It’s all over",
+       "my face again, that grin, as soon as you ring."
+      ]
+     ],
+     [
+      [
+       "Wag es nicht,",
+       "schon aufzustehen. Der Tee ist gleich so weit."
+      ],
+      [
+       "Don’t you dare",
+       "get up yet. The tea is almost ready."
+      ]
+     ],
+     [
+      [
+       "Du warst für mich immer nur",
+       "die mit der schönen Stimme von nebenan. Jetzt weiß ich deinen Namen."
+      ],
+      [
+       "To me you were only ever",
+       "the lovely voice next door. Now I know your name."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "Deine Suppe war",
+       "so gut, dass ich den Teller gezeichnet habe."
+      ],
+      [
+       "Your soup was",
+       "so good that I drew a picture of the plate."
+      ]
+     ],
+     [
+      [
+       "Onkel Theo ist leider",
+       "wieder gesund. Er singt schon im Bad."
+      ],
+      [
+       "I’m sorry to say Uncle Theo",
+       "is well again. He is already singing in the bath."
+      ]
+     ],
+     [
+      [
+       "Zu Weihnachten bekommst du nichts",
+       "als Socken. Aber in einer steckt etwas."
+      ],
+      [
+       "For Christmas you are getting nothing",
+       "but socks. There is something in one of them, though."
+      ]
+     ],
+     [
+      [
+       "Das Haus wird",
+       "am Sonntag so voll, dass wir auf der Treppe essen."
+      ],
+      [
+       "On Sunday the house will",
+       "be so full that we’ll be eating on the stairs."
+      ]
+     ],
+     [
+      [
+       "Oma hat dich",
+       "beim Mogeln gewinnen lassen. Sie sagt, du warst so froh."
+      ],
+      [
+       "Grandma let you",
+       "win by cheating. She says you were so happy."
+      ]
+     ],
+     [
+      [
+       "Das alte Sofa kommt",
+       "zu dir. Du hast darauf laufen gelernt."
+      ],
+      [
+       "The old sofa is going",
+       "to you. You learned to walk on it."
+      ]
+     ]
+    ]
+   ]
   },
   "kerbzettel": {
    "titel": [

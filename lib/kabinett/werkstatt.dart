@@ -125,6 +125,7 @@ class Werkstatt {
         'landkarte' => _landkarte(r, s, v),
         'scherenschnitt' => _scherenschnitt(r, s, v),
         'kerbzettel' => _kerbzettel(r, s, v),
+        'haelften' => _haelften(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -608,6 +609,22 @@ class Werkstatt {
       'frage': _satz(v['frage'], a),
       'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
       'nein': _t(v['nein']),
+    };
+  }
+
+  /// Drei bis sechs halbe Sätze aus einer Runde.
+  Json _haelften(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, runde = [...r.pick(v['saetze']! as List) as List]..shuffleMit(r);
+    return {
+      'saat': r.nextInt(1000),
+      'schrift': r.pick(const ['hand', 'hand', 'maschine']),
+      'paare': [
+        for (final satz in runde.take(const [3, 4, 5, 6, 6][s]))
+          if ((satz as List)[sprache == 'de' ? 0 : 1] case [final String links, final String rechts]) {'links': links, 'rechts': rechts},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'falsch': _satz(r.pick(v['falsch']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
     };
   }
 

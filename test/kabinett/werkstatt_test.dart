@@ -20,6 +20,7 @@ import 'package:mordakte/handgriffe/locken_spiel.dart';
 import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
+import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/scherenmotive.dart';
 import 'package:mordakte/handgriffe/sterne_spiel.dart';
@@ -302,6 +303,11 @@ void main() {
       }
     }
     expect({for (final (_, _, szene) in alle('scherenschnitt')) szene['motiv']}, {...Scherenmotiv.alle.keys}..remove('hedda'));
+    for (final (stufe, _, szene) in alle('haelften')) {
+      final s = HaelftenSpiel(szene);
+      expect(s.paare.length, const [3, 4, 5, 6, 6][stufe - 1]);
+      expect({for (final p in s.paare) p.rechts}.length, s.paare.length);
+    }
     for (final (stufe, _, szene) in alle('kerbzettel')) {
       final s = KerbSpiel(szene);
       expect(s.mitJahren, stufe > 2);
