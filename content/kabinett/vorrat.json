@@ -1026,6 +1026,18 @@
    "was": "mehrfachsteckdose",
    "farbe": "8A5E38"
   },
+  "zweimonde": {
+   "name": [
+    "Das Papptheater",
+    "The cardboard theatre"
+   ],
+   "text": [
+    "Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.",
+    "One figure, one evening, and a clock that won’t play along."
+   ],
+   "was": "maske",
+   "farbe": "3E4F7A"
+  },
   "krapfen": {
    "name": [
     "Der mit dem Senf",

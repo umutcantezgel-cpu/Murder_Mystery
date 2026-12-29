@@ -38,6 +38,9 @@ enum HandgriffArt {
   /// Eine Reihe Krapfen aufessen, nur nicht den mit dem Senf. Jemand weiß, welcher es ist, und kann schlecht lügen.
   krapfen,
 
+  /// Eine Pappfigur durch ein aufgeschnittenes Theater stellen, bis man merkt, dass es zwei sind.
+  zweimonde,
+
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,
 

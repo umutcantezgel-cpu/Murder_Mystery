@@ -586,6 +586,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
+            # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
+            if t.typ == 'sichtung':
+                szene.setdefault('sichtungen', []).append({'id': t.id} | t.werte | {'text': zusammen(d, zeilen)} | {u.typ: zusammen(d, u.worte_text('')) for u in t.kinder})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('krapfen', 'anfang', 'pech', 'neu', 'uebrig') and szene['handgriff'] == 'krapfen':
             # `+krapfen zucker`, darunter, was man denkt, wenn er aufgegessen ist. Der mit dem Senf hat keinen Text
             if t.typ == 'krapfen':
@@ -1091,6 +1098,12 @@ def handgriff(d, b, felder, kapitel):
             gebraucht.add(passt)
         if len(streifen) != 3 or len(gebraucht) != len(antworten):
             raise Fehler(f'Zeile {b.nr}: es braucht drei Streifen, und diese Antworten kommen nie vor: {[a["text"] for i, a in enumerate(antworten) if i not in gebraucht]}')
+    if szene['handgriff'] == 'zweimonde':
+        w = szene.get('sichtungen', [])
+        if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):
+            raise Fehler(f'Zeile {b.nr}: mindestens vier `+sichtung`, jede an einem anderen Ort, mit `bauch=links` oder `bauch=rechts`')
+        if [x['um'] for x in w] != sorted(x['um'] for x in w) or w[-1]['um'] != w[-2]['um'] or w[-1]['bauch'] == w[-2]['bauch'] or sum(x['bauch'] == w[-1]['bauch'] for x in w[:-1]) != 1:
+            raise Fehler(f'Zeile {b.nr}: Die letzten beiden Sichtungen sind zur selben Zeit und verschieden herum, und genau eine frühere war auch schon der andere')
     if szene['handgriff'] == 'krapfen':
         ids = [x['id'] for x in szene.get('krapfen', [])]
         if not 3 <= len(ids) == len(set(ids)) <= 7 or not set(ids) <= {'zucker', 'glasur', 'streusel', 'ohne', 'kirsche', 'schoko', 'kokos'} or [x['id'] for x in szene['krapfen'] if 'text' not in x] != [szene.get('senf')]:

@@ -992,6 +992,22 @@ Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, B
 
 `bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
 
+## `zweimonde`: eine Figur, zwei Orte
+
+Ein Theater aus Pappe steht offen wie ein Puppenhaus, davor eine Mondfigur im Frack. Wer sie wann gesehen hat, steht unten, und man stellt sie
+der Reihe nach dorthin (ziehen oder ins Zimmer tippen) und dreht sie um (antippen), bis der Bauch so zeigt, wie es jemand gesehen hat. An der
+Wand hängt dann ein Zettel, und eine Spur führt vom letzten Ort zum nächsten. Bei der letzten Beobachtung müsste sie zur selben Zeit an zwei
+Orten sein: Sie rutscht zurück und wackelt. Wer noch einmal zieht, zieht eine zweite von ihr ab. Zum Schluss tippt man den Ort an, an dem auch
+früher schon der andere war, und aus einer Spur werden zwei. Regeln: `zweimonde_spiel.dart`, Bilder: `bild/zweimonde.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `sichtungen` | mindestens vier nach der Zeit, je `id` (wer es war), `um` (`21.15`), `ort` (`fundus`, `foyer`, `garderobe`, `saal`, `buehne`, `heizung`, `unten`, `strasse`), `bauch` (`links`, `rechts`), `text` und `gut`, wenn sie dort richtig steht |
+| `anfang`, `falsch`, `seite` | am Anfang, am falschen Ort, falsch herum |
+| `zugleich`, `doppelt`, `welche`, `nein`, `zwei` | sie kann nicht an zwei Orten sein, es sind zwei, die letzte Frage, die falsche Antwort, wenn sich die Wege trennen |
+
+`bauen.py` prüft, dass die letzten beiden zur selben Zeit und verschieden herum sind und dass genau eine frühere auch schon der andere war.
+
 ## `krapfen`: in einem ist Senf
 
 Eine Reihe Krapfen liegt auf einem Blech, dahinter steht jemand und weiß, in welchem der Senf ist. Man legt einen nach dem anderen vor sich auf

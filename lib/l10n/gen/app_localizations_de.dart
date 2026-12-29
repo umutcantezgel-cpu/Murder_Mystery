@@ -16613,6 +16613,21 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_zweimonde_auftrag =>
+      'Stell die Figur dorthin, wo man sie gesehen hat.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

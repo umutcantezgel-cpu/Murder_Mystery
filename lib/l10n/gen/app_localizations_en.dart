@@ -16562,6 +16562,20 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_zweimonde_auftrag => 'Put the figure where it was seen.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Drag the figure into a room. Tap it and it turns round.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'This is the right place, but the figure is facing the wrong way. Tap it.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'This is where the figure belongs.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

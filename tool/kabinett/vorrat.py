@@ -95,6 +95,7 @@ FAECHER = {
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
+    'zweimonde': (['Das Papptheater', 'The cardboard theatre'], ['Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.', 'One figure, one evening, and a clock that won’t play along.'], 'maske', '3E4F7A'),
     'krapfen': (['Der mit dem Senf', 'The one with mustard'], ['Alle aufessen, bis auf einen. Und niemandem trauen, der pfeift.', 'Eat them all but one. And trust nobody who whistles.'], 'torte', '9A5A6E'),
     'milchglas': (['Wer steht da?', 'Who is there?'], ['Hinter Milchglas versteht man keine Sätze, nur Leute.', 'Through frosted glass you hear people, not sentences.'], 'schluessel', '6E7FA0'),
     'fragestreifen': (['Die richtige Frage', 'The right question'], ['Wer genau fragt, bekommt genau eine Antwort.', 'Ask exactly, and you get exactly one answer.'], 'zettel', '5C6E86'),

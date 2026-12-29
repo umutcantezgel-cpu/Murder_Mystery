@@ -63,12 +63,15 @@ import 'package:mordakte/handgriffe/augen.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fragestreifen.dart';
 import 'package:mordakte/handgriffe/bild/krapfen.dart';
+import 'package:mordakte/handgriffe/bild/zweimonde.dart';
 import 'package:mordakte/handgriffe/bild/milchglas.dart';
 import 'package:mordakte/handgriffe/bild/steckdosen.dart';
 import 'package:mordakte/handgriffe/fragestreifen.dart';
 import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
+import 'package:mordakte/handgriffe/zweimonde.dart';
+import 'package:mordakte/handgriffe/zweimonde_spiel.dart';
 import 'package:mordakte/handgriffe/milchglas.dart';
 import 'package:mordakte/handgriffe/milchglas_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen.dart';
@@ -795,6 +798,38 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'zweimonde') {
+        final zustand = t.state(find.byType(ZweiMonde)) as dynamic, spiel = zustand.spiel as MondSpiel, plan = zustand.plan as Mondplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (final x in spiel.sichtungen.take(spiel.sichtungen.length - 1)) {
+          await t.tapAt(plan.raum[x.ort]!.center * u);
+          await _ruhe(t, 24);
+          if (spiel.n == 0 || spiel.dran == x) {
+            await t.tapAt((plan.stand(x.ort) - Offset(0, plan.puppe * 0.5)) * u);
+            await _ruhe(t, 24);
+          }
+          if (spiel.n == 3) await _bild(t, '${id}_01');
+        }
+        final o = spiel.sichtungen.last.ort, von = plan.stand(spiel.ort!) - Offset(0, plan.puppe * 0.5), nach = plan.stand(o) - Offset(0, plan.puppe * 0.5);
+        await _ruhe(t, 90);
+        for (final n in const [2, 3]) {
+          final g = await t.startGesture(von * u);
+          await g.moveTo(Offset.lerp(von, nach, 0.3)! * u);
+          await _ruhe(t, 8);
+          await g.moveTo(Offset.lerp(von, nach, 0.6)! * u);
+          await _ruhe(t, 8);
+          if (n == 3) await _bild(t, '${id}_03');
+          await g.moveTo(nach * u);
+          await g.up();
+          await _ruhe(t, 24);
+          await _bild(t, '${id}_0${n == 2 ? 2 : 4}');
+        }
+        await t.tapAt(plan.raum['saal']!.center * u);
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_05');
         return;
       }
       if (s['handgriff'] == 'krapfen') {

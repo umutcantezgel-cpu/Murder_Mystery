@@ -26741,6 +26741,30 @@ abstract class L {
   /// **'höchstens {watt} W'**
   String handgriff_steckdosen_schild(String watt);
 
+  /// Pappfigur in ein aufgeschnittenes Theater stellen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell die Figur dorthin, wo man sie gesehen hat.'**
+  String get handgriff_zweimonde_auftrag;
+
+  /// Erste Hilfe bei der Pappfigur im Theater
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.'**
+  String get handgriff_zweimonde_hilfe;
+
+  /// Die Pappfigur steht im richtigen Zimmer, aber falsch herum
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.'**
+  String get handgriff_zweimonde_drehen;
+
+  /// Tipp bei der Pappfigur, ein Zimmer leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier muss die Figur stehen.'**
+  String get handgriff_zweimonde_tipp;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

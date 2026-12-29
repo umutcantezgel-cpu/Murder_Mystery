@@ -830,6 +830,28 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const zweimondeSzene = <String, Object?>{
+  'handgriff': 'zweimonde',
+  'id': 'zweimonde',
+  'titel': 'So schnell geht kein Mond',
+  'auftrag': 'Stell den Mond dahin, wo man ihn gesehen hat.',
+  'anfang': 'Ein Karton wird zum Theater.',
+  'falsch': 'Dort hat ihn niemand gesehen.',
+  'seite': 'Falsch herum.',
+  'zugleich': 'Er ist doch schon unten.',
+  'doppelt': 'Es sind zwei.',
+  'welche': 'Wo war der andere?',
+  'nein': 'Das war der erste.',
+  'zwei': 'Zwei Abende.',
+  'sichtungen': [
+    {'id': 'wetter', 'um': '20.00', 'ort': 'fundus', 'bauch': 'links', 'text': 'Acht Uhr, im Fundus.', 'gut': 'Unter dem Dach.'},
+    {'id': 'walter', 'um': '21.00', 'ort': 'foyer', 'bauch': 'links', 'text': 'Neun Uhr, am Kuchen.'},
+    {'id': 'enzo', 'um': '21.15', 'ort': 'saal', 'bauch': 'rechts', 'text': 'Viertel nach neun, im Saal.'},
+    {'id': 'umschlag', 'um': '21.30', 'ort': 'unten', 'bauch': 'links', 'text': 'Halb zehn, unter die Bühne.'},
+    {'id': 'milo', 'um': '21.30', 'ort': 'strasse', 'bauch': 'rechts', 'text': 'Halb zehn, draußen.'},
+  ],
+};
+
 const krapfenSzene = <String, Object?>{
   'handgriff': 'krapfen',
   'id': 'krapfen',
