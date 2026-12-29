@@ -118,7 +118,7 @@
     "de": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
     "en": "A party in the cellar, and nobody will tell you why you were invited."
    },
-   "minuten": 50
+   "minuten": 55
   },
   "schlosskeller_02": {
    "titel": {
@@ -349,7 +349,7 @@
     "de": "Ein Donnerschlag, zehn Minuten Dunkelheit, und Lord Edmund steht nicht mehr auf.",
     "en": "A clap of thunder, ten minutes of darkness, and Lord Edmund does not get up again."
    },
-   "minuten": 75
+   "minuten": 80
   },
   "ravensmoor_03": {
    "titel": {
@@ -415,7 +415,7 @@
     "de": "Fünf Wörter, von Lord Edmunds eigener Hand. Alle echt. Nur der Rand stimmt nicht.",
     "en": "Five words in Lord Edmund's own hand. All of them genuine. Only the edge is wrong."
    },
-   "minuten": 70
+   "minuten": 75
   },
   "ravensmoor_09": {
    "titel": {

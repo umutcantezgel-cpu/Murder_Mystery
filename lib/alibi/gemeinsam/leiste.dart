@@ -73,7 +73,8 @@ class _TischleisteState extends State<Tischleiste> {
               ),
             ),
             if (widget.blase case final b?) Flexible(child: Padding(padding: const EdgeInsets.only(right: 12), child: b)),
-            IconButton(
+            // An einem gemeinsamen Gerät ruft man einfach laut.
+            if (widget.rufe.isNotEmpty) IconButton(
               key: const ValueKey('alibi-rufen'),
               tooltip: l.gemeinsam_rufen,
               isSelected: _offen,

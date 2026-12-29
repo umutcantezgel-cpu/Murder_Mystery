@@ -351,29 +351,64 @@ Der Nebenweg ist leer. Irgendwo quietscht eine Tür, und irgendwo quietscht eine
 ? Lass ihm viel Vorsprung. An der Laubentür dreht er sich um.
 = Give him a good head start. He looks round at the summerhouse door.
 
-@raetsel r_schrift art=auswahl
+@raetsel r_schrift art=handgriff
 # Zwei Blätter, eine Maschine
 = Two sheets, one typewriter
-Links die „Blattlaus“, rechts das Protokoll. Welche beiden Merkmale haben sie gemeinsam?
-= On the left the “Greenfly”, on the right the minutes. Which two features do they have in common?
-$ loesung: [2, 4]
-+optionen
-Beide sind auf kariertem Papier getippt.
-= Both are typed on squared paper.
-Das kleine e steht ein Stück höher als alle anderen Buchstaben.
-= The small e stands a little higher than all the other letters.
-Der Rand ist bei beiden mit dem Lineal gezogen.
-= The margin of both was drawn with a ruler.
-Hinter jedem dritten Satz steht ein Punkt, der ein kleines Loch ins Papier schlägt.
-= After every third sentence there is a full stop that punches a tiny hole in the paper.
-Beide sind mit „Eine Freundin der Wahrheit“ unterschrieben.
-= Both are signed “A Friend of the Truth”.
+Links die „Blattlaus“, rechts das Protokoll. Was haben sie gemeinsam?
+= The “Greenfly” on the left, the minutes on the right. What do they share?
 ? Achte nicht auf den Inhalt. Achte auf die Buchstaben selbst.
 = Don’t look at the content. Look at the letters themselves.
 ? Ein Buchstabe steht zu hoch. Und ein Satzzeichen schlägt zu fest zu.
 = One letter stands too high. And one punctuation mark hits too hard.
 ! Dieselbe Maschine, dieselben Finger. Und hinter jedem dritten Satz jemand, der sich freut.
 = The same machine, the same fingers. And after every third sentence somebody who is enjoying it.
+$ handgriff: "doppellupe"
+$ holz: "6B5A3C"
++blatt links papier=laus fehler=e:hoch,.:loch3
+# Die „Blattlaus“
+= The “Greenfly”
+DIE BLATTLAUS
+= THE GREENFLY
+Eilmeldung. Der Zwerg K.
+= Breaking news. Gnome K.
+bekommt eine neue Mütze.
+= is getting a new cap.
+Der Vorsitzende H. ist
+= Chairman H. is moved.
+gerührt. Er bestreitet es.
+= He denies everything.
+Seite zwei gibt es nicht.
+= There is no page two.
++blatt rechts papier=bogen fehler=e:hoch,.:loch3
+# Das Protokoll
+= The minutes
+Protokoll vom August.
+= Minutes for August.
+Es wurde gegossen.
+= Somebody watered.
+Es war verboten.
+= It was not allowed.
+Niemand hat etwas gesehen.
+= Nobody saw anything.
+Alle haben genickt.
+= Everybody nodded.
+Es wurde spät.
+= It got late.
++anfang
+Im Geräteschuppen findest du eine alte Doppellupe für Blattläuse. Heute kommt eine ganze Zeitung darunter.
+= In the tool shed you find an old double magnifier for looking at greenfly. Today it gets a whole newspaper.
++paar zeichen=e gleich=ja
+Beide springen gleich hoch. Als wolle das kleine e über die Hecke sehen.
+= They both jump to the same height. As if the small e wanted to look over the hedge.
++paar zeichen=. gleich=ja
+Zwei Punkte, zwei Löcher. Hier freut sich jemand so sehr über einen Satz, dass das Papier nachgibt.
+= Two full stops, two holes. Somebody here enjoys a sentence so much that the paper gives way.
++gewoehnlich
+Ganz gewöhnlich. So tippt jede Maschine.
+= Perfectly ordinary. Any machine types like that.
++gewoehnlich
+Richtig. Nur verrät dir das nichts.
+= Right. It just doesn’t tell you anything.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech jutta

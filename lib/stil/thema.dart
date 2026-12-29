@@ -319,6 +319,18 @@ class AkteStil {
     sigel: 'HU',
   );
 
+  /// Das Gerücht: Petrol wie die Tinte in der Druckerei, dazu Koralle und gelbes Lampenlicht.
+  static const geruecht = AkteStil(
+    id: 'geruecht',
+    akzent: Color(0xFFFFCB5E),
+    akzentHell: Color(0xFFFFE8AE),
+    hintergrund: Color(0xFF14595C),
+    nacht: Color(0xFF071617),
+    signal: Color(0xFFD9512F),
+    akzent2: Color(0xFFF08A6B),
+    sigel: 'GR',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -463,6 +475,7 @@ class AkteStil {
         'augenzeuge' => augenzeuge,
         'bunterabend' => bunterabend,
         'unruh' => unruh,
+        'geruecht' => geruecht,
         _ => kerzenmessing,
       };
 

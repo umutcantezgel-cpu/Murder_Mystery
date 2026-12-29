@@ -332,29 +332,56 @@ Teures Papier mit Wasserzeichen, für Verträge gemacht
 ! Merle hat rote Wangen. Zum ersten Mal seit Stunden vergisst sie, dass sie Angst hat.
 = Merle’s cheeks are flushed. For the first time in hours she forgets that she is afraid.
 
-@raetsel r_deckel art=auswahl
+@raetsel r_deckel art=handgriff
 # Eine Karte unter dem Deckel
 = A card under the lid
-„Tausend Zettel, Fehldruck, zur freien Verwendung. Sie schreiben doch so gern. Ihre Stiftung.“ Getippt. Was verrät diese Karte?
-= “A thousand slips, misprints, to use as you please. We know how you like to write. Your foundation.” Typed. What does this card give away?
-$ loesung: [1, 4]
-+optionen
-Das kleine e hängt, genau wie auf den schwarzen Umschlägen
-= The small e hangs, just like on the black envelopes
-Die Stiftung hat zu viel Geld
-= The foundation has too much money
-Der Burgwart hat die Karte selbst getippt
-= The warden typed the card himself
-Der Absender wusste vorher, dass der Burgwart alles aufschreibt
-= The sender already knew that the warden writes everything down
-Der Drucker hat sich geirrt
-= The printer made a mistake
+Links die Karte, rechts Cans schwarzer Umschlag. Was verrät sie?
+= The card on the left, Can’s black envelope on the right. What does it tell you?
 ? Sieh dir die Buchstaben an. Einer davon hat einen alten Fehler, den du schon kennst.
 = Look at the letters. One of them has an old fault that you already know.
 ? „Sie schreiben doch so gern.“ Woher weiß die Stiftung das?
 = “We know how you like to write.” How does the foundation know that?
 ! Eine Schreibmaschine von sieben. Und jemand, der einen alten Mann sehr genau beobachtet hat.
 = One typewriter out of seven. And somebody who has watched an old man very closely.
+$ handgriff: "doppellupe"
+$ wer: "fatma"
+$ holz: "3E332C"
++blatt links papier=karte fehler=e:haengt
+# Die Karte unter dem Deckel
+= The card under the lid
+Tausend Zettel, Fehldruck,
+= A thousand slips,
+zur freien Verwendung.
+= misprints, to use freely.
+Sie schreiben doch so gern.
+= You do so like to write.
+Ihre Stiftung.
+= Your foundation.
++blatt rechts papier=schild fehler=e:haengt
+# Das Schildchen vom schwarzen Umschlag
+= The label from the black envelope
+Can, Nachteule
+= Can, Night Owl
+Hinter der Bühne
+= Behind the stage
+Bitte persönlich
+= Deliver in person
++anfang
+Fatma hat ihre Doppellupe immer dabei. Andere Leute nehmen Taschentücher mit.
+= Fatma always carries her double magnifier. Other people carry tissues.
++paar zeichen=e gleich=ja
+Da hängt es. Genau so tief wie auf Cans Umschlag. Dieselbe Maschine, dieselben Leute.
+= There it hangs. Exactly as low as on Can’s envelope. The same machine, the same people.
++stelle blatt=links
+# Welche Zeile konnte nur jemand schreiben, der ihn kennt?
+= Which line could only come from somebody who knows him?
+Sie schreiben doch so gern.
+= You do so like to write.
+> Das steht auf keiner Rechnung. Den haben sie beobachtet, wochenlang. Und dann haben sie ihm Papier geschenkt.
+= You don’t put that on an invoice. They watched him, for weeks. And then they gave him paper.
++gewoehnlich
+Sauber gedruckt. Das könnte jeder gewesen sein.
+= Neatly done. That could have been anybody.
 
 @raetsel r_plakat art=handgriff
 # Zwölf Rückseiten

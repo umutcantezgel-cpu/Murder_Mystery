@@ -876,6 +876,17 @@ Klangbild gerichtKlang(String saal, double druck) => Klangbild(
   wechsel: const ['raetsel_3'],
 );
 
+/// „Dein Büro“: Die zweite Spur sind die Leute. [fuelle] (0..1) sagt, wie viele von ihnen mitspielen.
+Klangbild bueroKlang(Kapitelszene s, double fuelle, {required bool tag}) => Klangbild(
+  musik: 'spiel_buero',
+  zweispurig: true,
+  pegel: s == Kapitelszene.gespraech ? 0.45 : 0.75,
+  spannung: 0.9 * fuelle,
+  atmosphaere: 'atmo_buero',
+  pausen: true,
+  wechsel: tag ? const ['detektei_spur', 'detektei'] : const ['detektei_abend', 'detektei_spur'],
+);
+
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
@@ -891,6 +902,7 @@ Klangbild gerichtKlang(String saal, double druck) => Klangbild(
 /// Lage der Stadt, siehe [Stadtklang.lage].
 Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende, List<String>? stuecke, String? verhoer}) {
   if (akte == 'altstadt') return Stadtklang.bild(kapitel, s);
+  if (akte == 'buero') return bueroKlang(s, druck, tag: tag);
   if (akte == 'beschattung' && s == Kapitelszene.schleichen) return Stadtklang.folgen(kapitel, druck);
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
   final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];

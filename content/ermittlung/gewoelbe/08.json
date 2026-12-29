@@ -1271,11 +1271,9 @@
   },
   {
    "id": "r_deckel",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Eine Karte unter dem Deckel",
-   "text": [
-    "„Tausend Zettel, Fehldruck, zur freien Verwendung. Sie schreiben doch so gern. Ihre Stiftung.“ Getippt. Was verrät diese Karte?"
-   ],
+   "text": [],
    "hilfen": [
     "Sieh dir die Buchstaben an. Einer davon hat einen alten Fehler, den du schon kennst.",
     "„Sie schreiben doch so gern.“ Woher weiß die Stiftung das?"
@@ -1283,17 +1281,45 @@
    "geloest": [
     "Eine Schreibmaschine von sieben. Und jemand, der einen alten Mann sehr genau beobachtet hat."
    ],
-   "loesung": [
-    0,
-    3
-   ],
-   "optionen": [
-    "Das kleine e hängt, genau wie auf den schwarzen Umschlägen",
-    "Die Stiftung hat zu viel Geld",
-    "Der Burgwart hat die Karte selbst getippt",
-    "Der Absender wusste vorher, dass der Burgwart alles aufschreibt",
-    "Der Drucker hat sich geirrt"
-   ]
+   "szene": {
+    "titel": "Eine Karte unter dem Deckel",
+    "auftrag": "Links die Karte, rechts Cans schwarzer Umschlag. Was verrät sie?",
+    "handgriff": "doppellupe",
+    "wer": "fatma",
+    "holz": "3E332C",
+    "blaetter": [
+     {
+      "name": "Die Karte unter dem Deckel",
+      "papier": "karte",
+      "fehler": "e:haengt",
+      "text": "Tausend Zettel, Fehldruck,\nzur freien Verwendung.\nSie schreiben doch so gern.\nIhre Stiftung."
+     },
+     {
+      "name": "Das Schildchen vom schwarzen Umschlag",
+      "papier": "schild",
+      "fehler": "e:haengt",
+      "text": "Can, Nachteule\nHinter der Bühne\nBitte persönlich"
+     }
+    ],
+    "anfang": "Fatma hat ihre Doppellupe immer dabei. Andere Leute nehmen Taschentücher mit.",
+    "paare": [
+     {
+      "zeichen": "e",
+      "gleich": true,
+      "gut": "Da hängt es. Genau so tief wie auf Cans Umschlag. Dieselbe Maschine, dieselben Leute."
+     }
+    ],
+    "stelle": {
+     "blatt": "links",
+     "frage": "Welche Zeile konnte nur jemand schreiben, der ihn kennt?",
+     "zeile": "Sie schreiben doch so gern.",
+     "gut": "Das steht auf keiner Rechnung. Den haben sie beobachtet, wochenlang. Und dann haben sie ihm Papier geschenkt."
+    },
+    "gewoehnlich": [
+     "Sauber gedruckt. Das könnte jeder gewesen sein."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_plakat",

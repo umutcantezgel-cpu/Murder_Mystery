@@ -29,6 +29,10 @@ class Ansagerin extends ChangeNotifier {
 
   bool get redet => _redet;
 
+  /// Wer gerade dran ist, nach seiner Kennung.
+  String? get wer => _wer;
+  String? _wer;
+
   Future<void> _holen() async {
     if (_holt || _weg || _band != null) return;
     _holt = true;
@@ -59,9 +63,16 @@ class Ansagerin extends ChangeNotifier {
     if (_weg || !Klang.instanz.an.value) return;
     if (_band == null) _wunsch = (zeilen, DateTime.now());
     if (!zeilen.every((z) => hat(z.text, wer: z.wer))) return;
+    _wer = zeilen.first.wer;
     _setze(true);
+    void dran(int i) {
+      if (_wer == zeilen[i].wer) return;
+      _wer = zeilen[i].wer;
+      if (!_weg) notifyListeners();
+    }
+
     // Unterbrochen hat sie nur [still], und das hat schon gemeldet.
-    if (await _band!.sprichAlle([for (final z in zeilen) (z.wer, z.text)])) _setze(false);
+    if (await _band!.sprichAlle([for (final z in zeilen) (z.wer, z.text)], vor: dran)) _setze(false);
   }
 
   void _setze(bool redet) {

@@ -110,12 +110,12 @@ class _ZeichenblattState extends State<Zeichenblatt> {
   }
 }
 
-/// Malt einen Strich wie mit einem weichen Buntstift.
-void maleStrich(Canvas canvas, List<Offset> punkte, Color farbe, double breite, {double deckt = 1}) {
-  final dick = breite * 0.0125;
+/// Malt einen Strich wie mit einem weichen Buntstift, [dick] mal so dick wie sonst. Ohne [weich] bleibt der helle Rand weg.
+void maleStrich(Canvas canvas, List<Offset> punkte, Color farbe, double breite, {double deckt = 1, double dick = 1, bool weich = true}) {
+  dick *= breite * 0.0125;
   if (punkte.isEmpty) return;
   if (punkte.length == 1 || (punkte.length == 2 && punkte[0] == punkte[1])) {
-    canvas.drawCircle(punkte.first * breite, dick * 0.9, Paint()..color = farbe.withValues(alpha: deckt));
+    canvas.drawCircle(punkte.first * breite, dick * (weich ? 0.9 : 0.5), Paint()..color = farbe.withValues(alpha: deckt));
     return;
   }
   final p = Path()..moveTo(punkte.first.dx * breite, punkte.first.dy * breite);
@@ -128,9 +128,8 @@ void maleStrich(Canvas canvas, List<Offset> punkte, Color farbe, double breite, 
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
-  canvas
-    ..drawPath(p, stift..strokeWidth = dick * 1.5..color = farbe.withValues(alpha: 0.28 * deckt))
-    ..drawPath(p, stift..strokeWidth = dick * 0.92..color = farbe.withValues(alpha: 0.94 * deckt));
+  if (weich) canvas.drawPath(p, stift..strokeWidth = dick * 1.5..color = farbe.withValues(alpha: 0.28 * deckt));
+  canvas.drawPath(p, stift..strokeWidth = dick * 0.92..color = farbe.withValues(alpha: 0.94 * deckt));
 }
 
 /// Papier mit Klebestreifen und allen fertigen Strichen.

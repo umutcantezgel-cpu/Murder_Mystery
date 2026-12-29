@@ -18,9 +18,9 @@ void main() {
   setUpAll(echteSchriften);
   tearDown(() => sprache.value = 'de');
 
-  for (final spr in ['de', 'en']) {
-    test('$spr: Jeder Weg durch den Roman geht auf', () async {
-      final r = await Roman.laden(spr), n = r.teile - 1, folgen = <String>{''};
+  for (final (spr, nr) in [for (final s in ['de', 'en']) for (var nr = 0; nr < Roman.zahl; nr++) (s, nr)]) {
+    test('$spr: Jeder Weg durch ${Roman.name(nr)} geht auf', () async {
+      final r = await Roman.laden(spr, nr: nr), n = r.teile - 1, folgen = <String>{''};
       for (var i = 0; i < 2; i++) {
         folgen.addAll([for (final f in folgen.toList()) for (final l in r.leser) f + l.kennung]);
       }
@@ -64,14 +64,18 @@ void main() {
 
   test('Was geschrieben ist, bleibt, und Schlüsse zählen einmal', () {
     Map<String, Object?> da = {};
-    final s = Zeitungsstand({}, (j) => da = j)..setzeWort('anhaenger', 2)..druckeBrief('t')..merkeSchluss('r')..merkeSchluss('r');
+    final s = Zeitungsstand({}, (j) => da = j)..setzeWort(0, 'anhaenger', 2)..druckeBrief(0, 't')..merkeSchluss(0, 'r')..merkeSchluss(0, 'r')..druckeBrief(1, 'z');
     expect(s.sterne, 3);
     final neu = Zeitungsstand(da, (j) => da = j);
-    expect((neu.roman.briefe, neu.roman.worte['anhaenger'], neu.roman.schluesse.single), ('t', 2, 'r'));
+    expect((neu.roman(0).briefe, neu.roman(0).worte['anhaenger'], neu.roman(0).schluesse.single), ('t', 2, 'r'));
+    expect((neu.roman(1).briefe, neu.roman(1).worte.isEmpty, neu.roman(1).schluesse.isEmpty), ('z', true, true));
     neu
-      ..beginneRomanNeu()
-      ..merkeSchluss('alle');
-    expect((neu.roman.briefe, neu.roman.worte.isEmpty, neu.sterne), ('', true, 5));
+      ..beginneRomanNeu(0)
+      ..merkeSchluss(0, 'alle');
+    expect((neu.roman(0).briefe, neu.roman(0).worte.isEmpty, neu.sterne), ('', true, 5));
+    // Jeder Roman zählt für sich.
+    neu.merkeSchluss(1, 'alle');
+    expect((neu.roman(1).briefe, neu.sterne), ('z', 8));
   });
 
   Future<void> warte(WidgetTester t, [int n = 12]) async {
@@ -81,14 +85,14 @@ void main() {
     }
   }
 
-  for (final (name, g, spr, schrift) in const [('Handy', Size(360, 740), 'de', 1.0), ('Handy mit großer Schrift', Size(360, 740), 'en', 1.6), ('PC', Size(1366, 768), 'de', 1.0)]) {
-    testWidgets('$name: den Roman bis zum Schluss schreiben', (t) async {
+  for (final (name, g, spr, schrift, nr) in const [('Handy', Size(360, 740), 'de', 1.0, 0), ('Handy mit großer Schrift', Size(360, 740), 'en', 1.6, 0), ('PC', Size(1366, 768), 'de', 1.0, 0), ('Handy mit großer Schrift', Size(360, 740), 'en', 1.6, 1), ('PC', Size(1366, 768), 'de', 1.0, 1)]) {
+    testWidgets('$name: ${Roman.name(nr)} bis zum Schluss schreiben', (t) async {
       rootBundle.clear();
       sprache.value = spr;
       t.view.physicalSize = g;
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
-      final meta = MetaStore.memory(), l = lookupL(Locale(spr)), r = (await t.runAsync(() => Roman.laden(spr)))!;
+      final meta = MetaStore.memory(), l = lookupL(Locale(spr)), r = (await t.runAsync(() => Roman.laden(spr, nr: nr)))!, leser = [for (final x in r.leser) x.kennung];
       rootBundle.clear();
       await t.pumpWidget(
         ChangeNotifierProvider.value(
@@ -111,21 +115,21 @@ void main() {
         await warte(t);
       }
 
-      await tippe('zeitung-roman');
+      await tippe(nr == 0 ? 'zeitung-roman' : 'zeitung-roman-$nr');
       // Ohne das fehlende Wort geht kein Brief in Druck.
-      await tippe('brief-k');
-      expect(meta.zeitung.roman.briefe, isEmpty);
-      for (final (i, b) in 'krtkrtkr'.split('').indexed) {
+      await tippe('brief-${leser[0]}');
+      expect(meta.zeitung.roman(nr).briefe, isEmpty);
+      for (var i = 0; i < r.teile - 1; i++) {
         expect(find.text(r.teiltitel(i)), findsOneWidget);
         if (r.luecke(i) != null) await tippe('wort-${i % 3}');
-        await tippe('brief-$b');
-        expect(meta.zeitung.roman.briefe, hasLength(i + 1));
+        await tippe('brief-${leser[i % 3]}');
+        expect(meta.zeitung.roman(nr).briefe, hasLength(i + 1));
       }
       expect(find.text(r.schlussname('alle')), findsWidgets);
-      expect((meta.zeitung.roman.schluesse.single, meta.zeitung.sterne), ('alle', 3));
+      expect((meta.zeitung.roman(nr).schluesse.single, meta.zeitung.sterne), ('alle', 3));
       // Zurückblättern zeigt den gedruckten Brief, ändern lässt sich nichts mehr.
       await tippe('roman-zurueck');
-      expect(find.byKey(const ValueKey('brief-k')), findsNothing);
+      expect(find.byKey(ValueKey('brief-${leser[0]}')), findsNothing);
       expect(find.byKey(const ValueKey('wort-0')), findsNothing);
       await tippe('roman-vor');
       await tippe('roman-neu');

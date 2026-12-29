@@ -214,7 +214,8 @@ Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
 
 **Der Laternenbote:** Jeden Tag liegt eine neue Zeitung da, mit Kreuzworträtsel, Suchbild und Meldungen aus der
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer
-es war. Im **Fortsetzungsroman** wählst du, wessen Leserbrief gedruckt wird: Danach richtet sich, wie es weitergeht.
+es war. In den zwei **Fortsetzungsromanen** wählst du, wessen
+Leserbrief gedruckt wird: Danach richtet sich, wie es weitergeht.
 
 **Auf Sendung:** Zwanzig Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
 mit den Dingen auf dem Tisch: antippen, gedrückt halten oder laufen lassen. Am Computer gehen auch die Tasten 1 bis 0.

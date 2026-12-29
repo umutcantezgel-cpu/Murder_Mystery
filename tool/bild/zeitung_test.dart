@@ -2,7 +2,7 @@
 // Bilder der Zeitung: NUR=titel,kreuzwort GERAET=pc SPRACHE=en TAG=2026-12-24 flutter test --no-pub tool/bild/zeitung_test.dart
 // titel: die Seite, wie sie morgens daliegt; gelesen: mit Stempeln und Löchern; fertig: nach dem Kreuzworträtsel; mappe;
 // sammelband: die Hefte im Regal; heft: das vierte davon, mitten im Lesen.
-// roman: der Fortsetzungsroman; BRIEFE=krt nimmt die gedruckten Briefe, acht davon zeigen den Schluss.
+// roman: der Fortsetzungsroman (ROMAN=1 der zweite); BRIEFE=krt nimmt die gedruckten Briefe, acht davon zeigen den Schluss.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -32,6 +32,8 @@ import '../../test/party_widgets/hilfe.dart';
 final _umgebung = Platform.environment;
 final _pc = _umgebung['GERAET'] == 'pc';
 final _rahmen = GlobalKey();
+
+final _roman = int.parse(_umgebung['ROMAN'] ?? '0');
 
 void main() {
   setUpAll(() async {
@@ -89,12 +91,12 @@ void main() {
         if (_umgebung['LOESUNG'] != null) meta.zeitung.loeseKrimi(woche, richtig: true);
       }
       if (was == 'roman') {
-        final j = Roman((jsonDecode(File('content/zeitung/roman.json').readAsStringSync()) as Map).cast(), spr), briefe = _umgebung['BRIEFE'] ?? '';
+        final j = Roman((jsonDecode(File('content/zeitung/${Roman.name(_roman)}.json').readAsStringSync()) as Map).cast(), spr, nr: _roman), briefe = _umgebung['BRIEFE'] ?? '';
         for (final (i, b) in briefe.split('').indexed) {
-          if (j.luecke(i) case final l?) meta.zeitung.setzeWort(l.name, (i + 1) % 3);
-          meta.zeitung.druckeBrief(b);
+          if (j.luecke(i) case final l?) meta.zeitung.setzeWort(_roman, l.name, (i + 1) % 3);
+          meta.zeitung.druckeBrief(_roman, b);
         }
-        if (j.schluss(meta.zeitung.roman) case final s?) meta.zeitung.merkeSchluss(s);
+        if (j.schluss(meta.zeitung.roman(_roman)) case final s?) meta.zeitung.merkeSchluss(_roman, s);
       }
       if (regal) {
         final band = Krimivorrat(jsonDecode(File('content/zeitung/krimi.json').readAsStringSync()).cast<Map<String, dynamic>>(), spr).sammelband(h);
@@ -115,7 +117,7 @@ void main() {
           localizationsDelegates: L.localizationsDelegates,
           supportedLocales: L.supportedLocales,
           home: seite
-              ? ZeitungSeite(spiel: regal ? 'sammelband' : (was == 'krimi' || was == 'roman' ? was : null), zurueck: '/')
+              ? ZeitungSeite(spiel: regal ? 'sammelband' : (was == 'krimi' ? was : (was == 'roman' ? Roman.name(_roman) : null)), zurueck: '/')
               : was == 'bild'
               ? FaelschungSpiel(bild: Faelschung.baue(int.parse(_umgebung['SAAT'] ?? '3')), titel: 'Original und Fälschung', text: 'Unser Fotograf war auf dem Flohmarkt.', onFertig: (_, _) {}, onZu: () {})
               : KreuzwortSpiel(raetsel: r, titel: 'Kreuzworträtsel', onStand: (_, _) {}, onFertig: (_) {}, onZu: () {}),
