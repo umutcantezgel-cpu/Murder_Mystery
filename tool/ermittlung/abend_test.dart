@@ -216,7 +216,7 @@ class _Abend {
       if (platz != null) {
         // Hier wartet immer jemand auf die anderen; erst wenn lange an allen Geräten nichts geschieht, hängt es.
         final halt = File('$ordner/halt').existsSync();
-        if (halt || _seitWann.elapsed > const Duration(minutes: 3)) {
+        if (halt || _seitWann.elapsed > Duration(minutes: _wild ? 10 : 3)) {
           if (!halt) File('$ordner/halt').writeAsStringSync(_wer);
           await _fund('Hier geht es nicht weiter. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
           break;
@@ -225,6 +225,7 @@ class _Abend {
           _schluesse.removeWhere(lage.startsWith);
           await _neuStarten(stand);
         }
+        if (_wild && lage != 'einrichtung' && lage != 'lobby' && lage != 'belohnung' && zufall.nextInt(5) == 0) await _blind();
         await _schritt(lage);
         if (t.takeException() case final f?) await _fund('$f');
         continue;
@@ -255,7 +256,13 @@ class _Abend {
   final bool _wild = Platform.environment['WILD'] != null;
 
   /// Womit getippt wird, wenn nicht mit Tasten gespielt wird.
-  final PointerDeviceKind? _zeiger = switch (Platform.environment['ZEIGER']) { 'maus' => PointerDeviceKind.mouse, 'finger' => PointerDeviceKind.touch, _ => null };
+  late final PointerDeviceKind? _zeiger = switch (Platform.environment['ZEIGER']) {
+    'maus' => PointerDeviceKind.mouse,
+    'finger' => PointerDeviceKind.touch,
+    // Jeder am eigenen Gerät: der Gastgeber mit der Maus, die Gäste mit dem Finger.
+    'gemischt' => platz == 0 ? PointerDeviceKind.mouse : PointerDeviceKind.touch,
+    _ => null,
+  };
 
   /// Was unter dem Finger liegt, wenn dort ein Knopf zu sehen ist, der nicht antwortet.
   String _darunter(FocusNode knoten) {
@@ -284,6 +291,11 @@ class _Abend {
         // In einem Fächer liegt die Mitte einer Karte manchmal unter der nächsten.
         for (final (x, y) in const [(0.5, 0.5), (0.2, 0.5), (0.8, 0.5), (0.5, 0.2), (0.5, 0.8), (0.1, 0.1), (0.9, 0.1)]) {
           final p = Offset(da.left + da.width * x, da.top + da.height * y);
+          // Eine kurze Meldung am unteren Rand geht nach vier Sekunden von selbst.
+          for (var w = 0; w < 30 && find.byType(SnackBar).evaluate().isNotEmpty; w++) {
+            await _warte(3);
+          }
+          if (!ort.mounted) return false;
           final treffer = HitTestResult();
           t.binding.hitTestInView(treffer, p, t.view.viewId);
           bool drin(HitTestTarget z) {
@@ -329,11 +341,14 @@ class _Abend {
 
   /// Drückt ein paarmal irgendetwas. Wer dabei aus dem Abend gerät, kommt über die Startseite zurück.
   Future<void> _blind() async {
+    // Am eigenen Gerät heißt der Rückweg anders, und die Runde läuft draußen weiter.
+    final rueckkehr = find.descendant(of: find.byKey(ValueKey(platz == null ? 'abend-fortsetzen' : platz == 0 ? 'rueckkehr-gastgeber' : 'rueckkehr-gast')), matching: find.byType(MKnopf));
+    bool draussen() => platz == null ? _sitzung == null : rueckkehr.evaluate().isNotEmpty;
     final flaeche = t.view.physicalSize;
     Offset irgendwo() => Offset(zufall.nextDouble() * (flaeche.width - 2) + 1, zufall.nextDouble() * (flaeche.height - 2) + 1);
-    for (var n = 0; n < 6 && _sitzung != null; n++) {
+    for (var n = 0; n < 6 && !draussen(); n++) {
       // Den Abend wegwerfen darf auch der Blindeste hier nicht.
-      final gefahr = _knoepfe().any((x) => x.$2.startsWith(RegExp('Abend (beenden|verlassen|abbrechen)|End (the )?evening|Leave')));
+      final gefahr = _knoepfe().any((x) => x.$2.startsWith(RegExp('Abend (beenden|verlassen|abbrechen)|Raum (schließen|verlassen)|Verlassen|End (the )?evening|Leave|Close room')));
       // Ohne Tasten bleiben Tippen, Ziehen und am Handy die Zurück-Geste.
       final wurf = gefahr ? 0 : _zeiger == null ? zufall.nextInt(9) : _zeiger == PointerDeviceKind.touch && zufall.nextInt(4) == 0 ? 0 : 6 + zufall.nextInt(3);
       _merke('blind $wurf');
@@ -349,22 +364,21 @@ class _Abend {
       await _warte(1 + zufall.nextInt(3));
       if (t.takeException() case final f?) await _fund('blind: $f');
     }
-    if (_sitzung != null || find.byType(BelohnungSeite).evaluate().isNotEmpty) return;
-    final zurueck = find.descendant(of: find.byKey(const ValueKey('abend-fortsetzen')), matching: find.byType(MKnopf));
-    for (var i = 0; i < 40 && zurueck.evaluate().isEmpty; i++) {
+    if (!draussen() || find.byType(BelohnungSeite).evaluate().isNotEmpty) return;
+    for (var i = 0; i < 40 && rueckkehr.evaluate().isEmpty; i++) {
       await _warte(3);
     }
-    if (zurueck.evaluate().isEmpty) return _fund('Blind hinausgeraten, und die Startseite bietet keinen Weg zurück an');
+    if (rueckkehr.evaluate().isEmpty) return _fund('Blind hinausgeraten, und die Startseite bietet keinen Weg zurück an');
     if (_zeiger != null) {
-      await t.tap(zurueck.first, kind: _zeiger);
+      await t.tap(rueckkehr.first, kind: _zeiger);
     } else {
-      if (!await geheZu(t, zurueck.first)) return _fund('Blind hinausgeraten, kein Weg zu „Abend fortsetzen“');
+      if (!await geheZu(t, rueckkehr.first)) return _fund('Blind hinausgeraten, kein Weg zurück in den Abend');
       await _taste(LogicalKeyboardKey.enter);
     }
-    for (var i = 0; i < 40 && _sitzung == null; i++) {
+    for (var i = 0; i < 40 && (platz == null ? _sitzung == null : rueckkehr.evaluate().isNotEmpty || _lage == 'einrichtung'); i++) {
       await _warte(3);
     }
-    if (_sitzung == null) return _fund('„Abend fortsetzen“ führt nicht in den Abend');
+    if (platz == null ? _sitzung == null : _lage == 'einrichtung') return _fund('Der Knopf zurück führt nicht in den Abend');
     stdout.writeln('$_wer: hinaus und wieder zurück in „$_lage“');
   }
 
@@ -419,8 +433,12 @@ class _Abend {
       await _warte(5);
     }
     if (knopf.evaluate().isEmpty) return _fund('Nach dem Schließen in „$vorher“ bietet die Startseite keinen Weg zurück an');
-    if (!await geheZu(t, knopf.first)) await _fund('Nach dem Schließen in „$vorher“: kein Weg zum Knopf zurück');
-    await _taste(LogicalKeyboardKey.enter);
+    if (_zeiger != null) {
+      await t.tap(knopf.first, kind: _zeiger);
+    } else {
+      if (!await geheZu(t, knopf.first)) await _fund('Nach dem Schließen in „$vorher“: kein Weg zum Knopf zurück');
+      await _taste(LogicalKeyboardKey.enter);
+    }
     for (var i = 0; i < 60 && _lage == 'einrichtung'; i++) {
       await _warte(5);
     }
@@ -505,6 +523,8 @@ class _Abend {
       knoepfe = [for (final x in knoepfe) if (MFokus.istHaupt(x.$1)) x];
       if (_online.dienst!.gaeste.length < gaeste || knoepfe.isEmpty) return _warte(10);
     }
+    // Beim Verbinden gibt es nur „Zurück“.
+    if (knoepfe.isEmpty && lage == 'einrichtung' && find.byKey(const ValueKey('beitreten-laeuft')).evaluate().isNotEmpty) return _warte(10);
     if (knoepfe.isEmpty) {
       if (++_leer == 12) {
         stdout.writeln('  Kein Knopf zu erreichen, zuletzt: ${_spuren.join(', ')}\n  Die Wahl liegt in: ${_kette()}');

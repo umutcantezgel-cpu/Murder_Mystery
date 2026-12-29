@@ -22,10 +22,13 @@ import 'online_teile.dart';
 /// `#/beitreten?raum=ABC-DEF` aus dem QR-Code): Raumcode und Name eingeben,
 /// „Beitreten“ tritt dem Raum bei und führt zur Gastseite (`/gast`).
 class BeitretenSeite extends StatefulWidget {
-  const BeitretenSeite({super.key, this.raum});
+  const BeitretenSeite({super.key, this.raum, this.beitritt = GastDienst.beitreten});
 
   /// Vorgegebener Raumcode (aus dem Link), in beliebiger Schreibweise.
   final String? raum;
+
+  /// Der Weg in den Raum; Tests geben einen eigenen, ohne Netz.
+  final Future<GastDienst> Function({required String code, required String name}) beitritt;
 
   @override
   State<BeitretenSeite> createState() => _BeitretenSeiteState();
@@ -70,9 +73,14 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
       _fehler = null;
     });
     try {
-      final g = await GastDienst.beitreten(code: code, name: name);
+      final g = await widget.beitritt(code: code, name: name);
+      if (!mounted) {
+        // Inzwischen zurückgegangen: Niemand sitzt dann ungefragt mit am Tisch.
+        unawaited(g.verlassen().whenComplete(g.dispose));
+        return;
+      }
       _halter.uebernehmeGast(g);
-      if (mounted) context.go(Routes.gast);
+      context.go(Routes.gast);
     } on AbendFehler catch (e) {
       if (mounted) setState(() => _fehler = beitrittsFehlerText(l, e.key));
     } catch (e) {
@@ -104,7 +112,8 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
             MKnopf(
               text: l.common_back,
               art: MKnopfArt.zweit,
-              onPressed: _laeuft ? null : () => context.go(Routes.start),
+              // Auch beim Verbinden: Ohne Netz dauert es bis zu 25 Sekunden.
+              onPressed: () => context.go(Routes.start),
             ),
             MKnopf(
               text: l.online_beitreten_los,

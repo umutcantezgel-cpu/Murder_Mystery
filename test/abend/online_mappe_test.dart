@@ -4,11 +4,14 @@
 // Folge wie Unschuldige (K-22, E-041). Lobby, Beitritt und die Wartebildschirme des
 // Gastgebers laufen ohne Überlauf; Bots tragen ihren Stempel. Die Taschenuhr steht bei
 // „Bewegung reduzieren“ still.
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/online/beitreten_seite.dart';
 import 'package:mordakte/abend/online/gast_ansicht.dart';
+import 'package:mordakte/abend/online/gast_dienst.dart';
 import 'package:mordakte/abend/online/gast_seite.dart';
 import 'package:mordakte/abend/online/gastgeber_ablauf.dart';
 import 'package:mordakte/abend/online/gastgeber_lobby.dart';
@@ -194,6 +197,30 @@ void main() {
     semantik.dispose();
   });
 
+  testWidgets('Beim Verbinden geht „Zurück“, und wer gegangen ist, sitzt nicht heimlich mit im Raum', (tester) async {
+    final halter = OnlineHalter(), da = Completer<GastDienst>(), gast = _GastDerGeht(ansichten['gespraeche']!);
+    final wege = GoRouter(initialLocation: '/beitreten', routes: [
+      GoRoute(path: '/', builder: (_, _) => const Text('Startseite')),
+      GoRoute(path: '/beitreten', builder: (_, _) => BeitretenSeite(raum: 'fehtxe', beitritt: ({required code, required name}) => da.future)),
+    ]);
+    addTearDown(wege.dispose);
+    await zeigeImThema(tester, (c) => Router.withConfig(config: wege), huelle: (kind) => MultiProvider(providers: [
+      ChangeNotifierProvider.value(value: halter),
+      ChangeNotifierProvider(create: (_) => MetaStore.memory()..name = 'Dora'),
+    ], child: kind));
+    await tester.tap(find.text(l.online_beitreten_los));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text(l.online_beitreten_laeuft), findsOneWidget);
+    await tester.tap(find.text(l.common_back));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Startseite'), findsOneWidget);
+    da.complete(gast);
+    await tester.pump();
+    expect(gast.gegangen, isTrue);
+    expect(halter.gast, isNull);
+  });
+
   testWidgets('Gastseite: Verbindungszustand als Telegramm, „Abend verlassen“ fragt mit einer Karteikarte', (tester) async {
     final halter = OnlineHalter()..uebernehmeGast(TestGast(ansichten['gespraeche']!, status: VerbindungsStatus.getrennt));
     await zeigeImThema(
@@ -284,4 +311,13 @@ void main() {
     }
     await tester.pumpWidget(const SizedBox.shrink());
   });
+}
+
+class _GastDerGeht extends TestGast {
+  _GastDerGeht(super.ansicht);
+
+  bool gegangen = false;
+
+  @override
+  Future<void> verlassen() async => gegangen = true;
 }

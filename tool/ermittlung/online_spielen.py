@@ -7,7 +7,8 @@
 Jedes Gerät ist ein eigener Lauf von abend_test.dart. Der Vermittler dazwischen ist die Attrappe aus mordakte_netz, der echte
 Server bleibt außen vor. GAESTE=5 für mehr Gäste, sonst dieselben Schalter wie dort (SPRACHE, GROESSE, SAAT, SPUR, BILD, LANG_FASSUNG).
 NEUSTART=1 schließt an jedem Gerät mitten im Abend die App und kehrt über die Startseite zurück, GERAETE=1 gibt den Gästen
-Handys und ein Tablet.
+Handys und ein Tablet. ZEIGER=gemischt spielt ohne Tasten, der Gastgeber mit der Maus, die Gäste mit dem Finger. WILD=1 drückt an
+jedem Gerät dazwischen blind herum.
 """
 import os
 import re
