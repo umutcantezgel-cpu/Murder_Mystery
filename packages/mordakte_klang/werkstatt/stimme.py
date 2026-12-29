@@ -722,6 +722,26 @@ def passagiere(repo, arbeit):
 
 
 # Notburga Zapf in der Nachtzentrale: eine ältere Dame am Telefon, die strickt, zuhört und mitzählt.
+# Willibald Zwirn, Schriftführer der Stammrunde: älter, höflich, trocken. Er freut sich und lässt es sich nicht anmerken.
+ZWIRN = ['charles', 1, 'alt']
+
+
+def stammrundenzeilen(repo):
+    """Die Stammrunde (content/stammrunde): was der Schriftführer sagt, wenn man hereinkommt, und was er an den Rand geschrieben hat."""
+    v = json.loads((repo / 'content/stammrunde/vorrat.json').read_text())
+    i = 0 if KURZ == 'de' else 1
+    return [('zwirn', x, ZWIRN) for x in dict.fromkeys([*(x[i] for liste in v['zwirn'].values() for x in liste), *(n['text'][i] for n in v['notizen'])])]
+
+
+def stammrunde(repo, arbeit):
+    """Was Willibald Zwirn sagt und schreibt."""
+    z = stammrundenzeilen(repo)
+    alle = {'kapitel/stammrunde': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('stammrunde', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 ZAPF = ['mary', -2, 'telefon', 'alt']
 
 
@@ -1756,6 +1776,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in passagierzeilen(repo)}
     if kennung == 'maulwurf':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in maulwurfzeilen(repo)}
+    if kennung == 'stammrunde':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in stammrundenzeilen(repo)}
     if kennung == 'stummfilm':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in kinozeilen(repo)}
     if kennung == 'unruh':
@@ -1834,4 +1856,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../klang/szenenstimmen.dart';
+import '../klang/vorleser.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
@@ -10,8 +12,9 @@ String langerTag(BuildContext context, String tag) => MaterialLocalizations.of(c
 
 /// Das Protokollbuch: ein Blatt je Abend, das neueste oben.
 class Buchseiten extends StatefulWidget {
-  const Buchseiten({super.key, required this.buch});
+  const Buchseiten({super.key, required this.buch, this.stimmen});
   final Protokollbuch buch;
+  final Szenenstimmen? stimmen;
 
   @override
   State<Buchseiten> createState() => _BuchseitenState();
@@ -28,7 +31,7 @@ class _BuchseitenState extends State<Buchseiten> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final s in seiten.take(_zeigt)) Padding(padding: const EdgeInsets.only(bottom: 22), child: Buchblatt(s, buch: widget.buch)),
+        for (final s in seiten.take(_zeigt)) Padding(padding: const EdgeInsets.only(bottom: 22), child: Buchblatt(s, buch: widget.buch, stimmen: widget.stimmen)),
         if (seiten.length > _zeigt) Center(child: MKnopf(key: const ValueKey('stamm-aelter'), text: l.stamm_buch_aelter, art: MKnopfArt.zweit, icon: Icons.menu_book_rounded, onPressed: () => setState(() => _zeigt += _je))),
       ],
     );
@@ -37,9 +40,10 @@ class _BuchseitenState extends State<Buchseiten> {
 
 /// Ein Blatt aus dem Buch: Datum, wer da war, und je Spiel ein Absatz. Randnotizen stehen in Blau daneben.
 class Buchblatt extends StatelessWidget {
-  const Buchblatt(this.seite, {super.key, required this.buch});
+  const Buchblatt(this.seite, {super.key, required this.buch, this.stimmen});
   final Protokollseite seite;
   final Protokollbuch buch;
+  final Szenenstimmen? stimmen;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,7 @@ class Buchblatt extends StatelessWidget {
                   Text(buch.titel(e.spiel), style: MDruckSchrift.maschine.copyWith(fontSize: breit ? 17 : 15.5, fontWeight: FontWeight.w700, color: const Color(0xFF9B2F1E))),
                   const SizedBox(height: 2),
                   Text(e.saetze.join(' '), style: text),
-                  if (e.notiz case final n?) Randnotiz(n, breit: breit),
+                  if (e.notiz case final n?) Randnotiz(n, breit: breit, stimmen: stimmen),
                 ],
                 const SizedBox(height: 14),
                 Text(seite.schluss, style: text),
@@ -80,10 +84,11 @@ class Buchblatt extends StatelessWidget {
   }
 }
 
-/// Was Zwirn mit dem Füller an den Rand schreibt.
+/// Was Zwirn mit dem Füller an den Rand schreibt. Mit [stimmen] liest er es auch vor.
 class Randnotiz extends StatelessWidget {
-  const Randnotiz(this.text, {super.key, this.breit = false});
+  const Randnotiz(this.text, {super.key, this.breit = false, this.stimmen});
   final String text;
+  final Szenenstimmen? stimmen;
   final bool breit;
 
   @override
@@ -92,7 +97,12 @@ class Randnotiz extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.only(left: 12),
       decoration: const BoxDecoration(border: Border(left: BorderSide(color: Color(0x885A7FB0), width: 2.5))),
-      child: Text(text, style: MDruckSchrift.hand.copyWith(fontSize: breit ? 23 : 20.5, height: 1.22)),
+      child: Row(
+        children: [
+          Expanded(child: Text(text, style: MDruckSchrift.hand.copyWith(fontSize: breit ? 23 : 20.5, height: 1.22))),
+          if (stimmen case final s?) Hoerknopf(stimmen: s, zeilen: [('zwirn', text)], farbe: const Color(0xFF3F5F92), farbeAn: const Color(0xFF9B2F1E)),
+        ],
+      ),
     ),
   );
 }

@@ -452,6 +452,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_passagiere` | Ohne Karte nach Süden | „Blinde Passagiere“ am Tag: ein Salonorchester an Deck |
 | `musik_spiel_passagiere_abend`, `…_spannung` | Kapitänsdinner | „Blinde Passagiere“ am Kapitänstisch, zwei Spuren (das Lied vom Vormittag als Mittelteil) |
 | `musik_spiel_maulwurf`, `…_spannung` | Alles sauber | „Maulwurf im Haus“: ein Fagott gräbt und tut unschuldig, die zweite Spur kommt mit jedem Hügel näher |
+| `musik_spiel_stammrunde`, `…_spannung` | Donnerstags um acht | „Die Stammrunde“: ein Ländler aus dem Bakelitradio, die zweite Spur holt Geige, Akkordeon und Bass ins Zimmer |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -476,6 +477,9 @@ weggewischte Karte (`gesucht_weiter`) und ein Wecker, dem am Ende die Feder hera
 
 `musik/maulwurf.dart`: acht Klänge für „Maulwurf im Haus“, alle gerechnet: ein Umschlag, ein Bleistifthaken (`maul_sauber`), zwei Pfoten und
 ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein Hügel bricht, und das Haustelefon der Nachtzentrale.
+
+`musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
+hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).
 
 `musik/passagiere.dart`: zehn Klänge für „Blinde Passagiere“ (`pass_ablegen` bis `pass_licht_an`), alle gerechnet: das Horn der Kormoran,
 eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das

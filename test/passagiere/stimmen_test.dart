@@ -1,4 +1,4 @@
-// Thora Mewes spricht selbst. Wer an ihren Sätzen in `content/passagiere/vorrat.json` oder in den ARB-Dateien etwas ändert,
+// Thora Mewes und ihre Gäste sprechen selbst. Wer an ihren Sätzen in `content/passagiere/vorrat.json` oder in den ARB-Dateien etwas ändert,
 // muss sie neu aufnehmen (`werkstatt/stimme.py passagiere`), sonst bleibt sie da still.
 import 'dart:convert';
 import 'dart:io';
@@ -10,7 +10,7 @@ import 'passagier_hilfe.dart';
 
 void main() {
   for (final s in ['de', 'en']) {
-    test('Die Kapitänin sagt alles, was von ihr auf der Seite steht ($s)', () {
+    test('Die Kapitänin und ihre Gäste sagen alles, was von ihnen auf der Seite steht ($s)', () {
       final band = Kapitelstimme.aus('passagiere', File('assets/klang/stimme/${s == 'de' ? '' : 'en/'}passagiere/zeilen.band').readAsBytesSync());
       final v = passagiervorrat(s), knoepfe = jsonDecode(File('lib/l10n/app_$s.arb').readAsStringSync()) as Map<String, Object?>;
       final alle = {
@@ -20,6 +20,8 @@ void main() {
       };
       expect(alle.length, greaterThan(60));
       expect([for (final t in alle) if (!band.hat('kapitaenin', t)) t], isEmpty, reason: s);
+      // Ihre Gäste reden für sich selbst: Ausrede, Geständnis, Postkarte.
+      expect([for (final p in v.leute) for (final t in [...v.empoert, ...v.ertappt, p.grund, p.karte]) if (!band.hat(p.stimme, t)) '${p.name}: $t'], isEmpty, reason: s);
       band.dispose();
     });
   }
