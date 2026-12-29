@@ -151,7 +151,11 @@ def kapitelzeilen(k):
         yield from zeilen('gang', r.get('entdeckt'))
         # Handgriffe zum Hören: ein Tonband mit Schnipseln, ein Anruf und die Stimmen zum Vergleich.
         h = r.get('szene') or {}
-        yield from zeilen('band', h.get('saetze'))
+        if h.get('handgriff') == 'kuerzen':
+            # Was nach dem Streichen übrig bleibt, wird vorgelesen.
+            yield from zeilen('band', [x['kurz'] for x in h['saetze']])
+        elif h.get('handgriff') != 'fragestreifen':
+            yield from zeilen('band', h.get('saetze'))
         yield from zeilen('band', h.get('schnipsel'))
         yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
         yield from zeilen('probe', [{'wer': x['id'], 'text': x['text']} for x in h.get('personen', ()) if h.get('anruf')])
@@ -551,6 +555,61 @@ def unruh(repo, arbeit):
     print('unruh', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+# Die Mondschein-Lichtspiele, Wien 1928. Poldi ist hier dreißig Jahre jünger als im Funkhaus.
+LICHTSPIELE = {
+    'erzaehler': [STIMME, 0], 'poldi': ['michael', 1], 'leni': ['jane', 0.5], 'kratochwil': ['george', -2], 'kment': ['mary', -1],
+    'novotny': ['paul', -2], 'melzer': ['paul', 1.5], 'kalmus': ['charles', 1.5], 'vilma': ['eponine', 0],
+}
+
+
+def kinozeilen(repo):
+    """Kurbel und Klavier (content/stummfilm): Was vor, nach und zwischen den Filmen geredet wird. Der Film selbst ist stumm."""
+    aus = []
+    for f in sorted((repo / 'content/stummfilm').glob('[0-9][0-9].txt')):
+        redet = False
+        for z in f.read_text().splitlines():
+            if z.startswith('=='):
+                redet = z.split()[1] in ('davor', 'danach', 'schluss')
+            elif redet and (m := re.match(r'(\w+): (.+?) // (.+)', z)):
+                wer = '' if m[1] == 'erzaehler' else m[1]
+                aus.append((wer, m[2 if KURZ == 'de' else 3].strip(), LICHTSPIELE[m[1]]))
+    return list({(wer, t): (wer, t, r) for wer, t, r in aus}.values())
+
+
+def stummfilm(repo, arbeit):
+    """Die Gespräche in den Mondschein-Lichtspielen, ein Band `stummfilm`."""
+    z = kinozeilen(repo)
+    alle = {'kapitel/stummfilm': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('stummfilm', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
+# Emmerich Leise, Nachtportier. Er spricht so, dass im ersten Stock niemand aufwacht.
+LEISE = ['charles', 0.5, 'leise']
+
+
+def hotelzeilen(repo):
+    """Hotel Sonderbar (content/hotel): alles, was der Nachtportier sagt. Die Fragen stellt, wer spielt."""
+    v = json.loads((repo / 'content/hotel/zimmer.json').read_text())
+    t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    alle = [t[f'hotel_{k}'] for k in ('gruss', 'wieder', 'alle', 'nun', 'letzter_zu', *(f'glocke_{i}' for i in range(1, 5)))] + [t[f'hotel_{k}'] + '.' for k in ('ja', 'nein', 'egal')]
+    for z in v['zimmer']:
+        alle += [z['raetsel'][KURZ], z['loesung'][KURZ], *(w[KURZ] for w in z['winke']), *(f['antwort'][KURZ] for f in z['falsch'])]
+        alle += [f['dazu'][KURZ] for th in z['themen'] for f in th['fragen'] if 'dazu' in f]
+    alle += [a for n in v['nacht'] for a in n['text'][KURZ]]
+    return [('leise', x, LEISE) for x in dict.fromkeys(alle)]
+
+
+def hotel(repo, arbeit):
+    """Was Emmerich Leise nachts um drei erzählt."""
+    z = hotelzeilen(repo)
+    alle = {'kapitel/hotel': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('hotel', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 def buerostimme(wer):
     """Wer ins Büro kommt, klingt wie zuletzt in der langen Geschichte, nur nie durchs Telefon."""
     k = BESETZUNG['kapitel']
@@ -872,6 +931,8 @@ def post(repo, arbeit, *nur):
 
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
+    # Kurbel und Klavier, Wien 1928.
+    'Sárkány': 'Scharkahnj', 'Vilma': 'Wilma', 'Vilmas': 'Wilmas', 'Sá': 'Schah', 'Sár': 'Schahr', 'Sárk': 'Schark', 'Sárká': 'Scharka',
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
     'Wojtek': 'Woitek', 'Wojteks': 'Woiteks', 'Kaan': 'Kahn', 'Kaans': 'Kahns', 'Tugba': 'Tuhba', 'Tugbas': 'Tuhbas', 'Diyar': 'Dijar', 'Diyars': 'Dijars',
     'Lejla': 'Leila', 'Tomasz': 'Tomasch', 'Zofia': 'Sofia', 'Clique': 'Klicke', 'Track': 'Träck', 'Trenchcoat': 'Trentschkoht', 'Tattoo': 'Tattu',
@@ -886,6 +947,7 @@ AUSSPRACHE = {
 }
 # Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.
 AUSSPRACHE_EN = {
+    'Sárkány': 'Sharkanny', 'Sá': 'Shah', 'Sár': 'Shar', 'Sárk': 'Shark', 'Sárká': 'Sharka', 'Kment': 'Kaymment', 'Kratochwil': 'Kratokvill', 'Leni': 'Laynie',
     'Cem': 'Jem', 'Zeynep': 'Zaynep', 'Rojda': 'Rozhda', 'Lejla': 'Layla', 'Rüdiger': 'Roodiger', 'Brändli': 'Brendly', 'Jutta': 'Yutta', 'Swantje': 'Svantya', 'Wojtek': 'Voytek',
     'Pawel': 'Pavel', 'Tomasz': 'Tomash', 'Harz': 'Harts', 'Merle': 'Merla', 'Szabó': 'Sabbo', 'Olli': 'Olly', 'Glück': 'Glook', 'Doktor': 'Doctor', 'Siegfried': 'Seegfreed', 'Kaan': 'Kahn', 'Nachtweih': 'Nahktvye', 'Winterfeld': 'Vinterfeld',
 }
@@ -1532,6 +1594,10 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in stadtzeilen(repo)[kennung]}
     if kennung in ('einsaetze', 'zeitung_roman', 'zeitung_krimi'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in {'einsaetze': einsatzzeilen, 'zeitung_roman': romanzeilen, 'zeitung_krimi': krimizeilen}[kennung](repo)[kennung]}
+    if kennung == 'hotel':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in hotelzeilen(repo)}
+    if kennung == 'stummfilm':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in kinozeilen(repo)}
     if kennung == 'unruh':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
     if kennung.startswith('gericht_'):
@@ -1608,4 +1674,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, stadt, vorlesen, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, buero, stadt, vorlesen, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
