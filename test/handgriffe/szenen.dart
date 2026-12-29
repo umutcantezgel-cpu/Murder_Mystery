@@ -754,6 +754,29 @@ const dunkelgangSzene = <String, Object?>{
   'fort': 'Nur Luft.',
 };
 
+const augenSzene = <String, Object?>{
+  'handgriff': 'augen',
+  'id': 'augen',
+  'titel': 'Was war am Abend noch da?',
+  'ort': 'arbeitszimmer',
+  'anfang': 'Schließ die Augen.',
+  'dinge': [
+    {'id': 'oeffner', 'wann': 'damals', 'text': 'Hier lag der Brieföffner.'},
+    {'id': 'soldat', 'wann': 'damals', 'text': 'Hier stand einer.'},
+    {'id': 'brief', 'wann': 'damals', 'text': 'Hier lag ein Bogen Papier.'},
+    {'id': 'hirsch', 'text': 'Er ist noch da.'},
+    {'id': 'soldaten', 'text': 'Zweiundzwanzig.'},
+    {'id': 'feuer'},
+    {'id': 'lampe'},
+    {'id': 'tinte'},
+    {'id': 'kassette'},
+    {'id': 'buch'},
+    {'id': 'kerzen'},
+    {'id': 'siegellack'},
+    {'id': 'fenster'},
+  ],
+};
+
 const doppellupeSzene = <String, Object?>{
   'handgriff': 'doppellupe',
   'id': 'doppellupe',

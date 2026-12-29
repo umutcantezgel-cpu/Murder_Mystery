@@ -927,6 +927,23 @@ Ein neues Motiv braucht eine Zeile in `Comicmotiv` mit seinem Griff (`Fuehren`, 
 `Comicmaler`, die es für jedes `t` von null bis eins zeichnet (ein Bild ist 40 mal 30 Einheiten groß), und eine Zeile in `_toene`.
 Der erste Tipp legt das richtige Bild bereit, der zweite klebt es ein, und beim dritten spielt es sich selbst.
 
+## `augen`: Augen zu, wie war es vorher
+
+Man sieht einen Raum, wie er jetzt ist. Hält man gedrückt, gehen die Lider zu, und man sieht ihn, wie er vorher war: warm und verschwommen,
+scharf nur dort, wohin man gerade denkt. Kurz angetippt heißt: Hier ist etwas anders. Der Knopf mit dem Auge hält die Augen auch ohne
+Finger zu. Regeln: `augen_spiel.dart`, Bilder: `bild/augen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `ort` | `arbeitszimmer` (Kamin, Sims und Schreibtisch, alles an festen Orten) oder `tablett` (lauter Fundstücke in Feldern) |
+| `dinge` | je `id`, `text`: was gesagt wird, `wann`: `damals` (fehlt jetzt), `jetzt` (ist neu), ohne: war immer da |
+| im Arbeitszimmer | `hirsch`, `soldaten`, `soldat`, `oeffner`, `kerzen`, `feuer`, `lampe`, `tinte`, `kassette`, `brief`, `buch`, `siegellack`, `fenster` (nur quer) |
+| auf dem Tablett | dazu `was`: ein Fundstück, `platz`: das wievielte Feld, `dreh`: in Grad; `felder`: wie viele es gibt (9 bis 20) |
+| `wer`, `anfang`, `ende` | wer spricht, was zuerst dasteht, was zuletzt auf einer Karte steht |
+
+Ein neuer Ort ist eine Klasse wie `Arbeitszimmer`: Sie weiß, wo jedes Ding steht (`stellen`), und malt sich zweimal (`male`, `damals`).
+Der erste Tipp zeigt eine Stelle, der zweite tippt sie an.
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt
