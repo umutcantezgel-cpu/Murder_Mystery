@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `scherenschnitt`: in einem Zug
+
+Ein Bogen schwarzes Papier, darauf mit weißem Stift ein Umriss, und eine Schere. Man fasst sie an und fährt einmal herum. Die Klingen folgen dem
+Finger, aber nie weiter als drei Einheiten neben der Linie: Was man schneidet, bleibt so, jedes Zittern und jedes Absetzen. Am Ende fällt das
+Stück heraus und steht an einem Stab vor der Lampe, und sein Schatten füllt die Wand. Kerben sind dort eingekreist. Mit `reihe` kommt vorher ein
+altes Foto: eine Reihe Schreibmaschinen, und an einem Platz ist nur ein Loch. Man zählt von links ab, wer da sitzt. Es liegt auch von hinten da, mit den
+Namen in blauer Tinte. Regeln: `scherenschnitt_spiel.dart`, Motive: `scherenmotive.dart`, Bilder: `bild/scherenschnitt.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `motiv` | `hedda`, `katze`, `ente`, `teekanne`, `glocke`, `fisch`, `tanne`, `schluessel` |
+| `reihe` | freiwillig: die Namen auf dem Foto von links, mit Kommas, und genau ein `?` dort, wo jemand fehlt (das Loch hat die Form des Motivs) |
+| `luecken` | freiwillig: So viele Stücke der Linie sind verwischt |
+| `anfang`, `loch`, `schere` | am Anfang, wenn man beim Loch angekommen ist, und wenn man die Schere bekommt |
+| `abgesetzt`, `glatt`, `kerben` | beim ersten Absetzen, und am Ende ohne oder mit Kerben |
+
 ## `landkarte`: wo die Karte aufhört
 
 Eine verblasste Karte im Rahmen, darunter (quer: daneben) die Schilder der Legende. Man zieht jedes Zeichen dorthin, wo man es wiederfindet

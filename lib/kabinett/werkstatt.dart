@@ -123,6 +123,7 @@ class Werkstatt {
         'faehrte' => _faehrte(r, s, v),
         'stoppuhr' => _stoppuhr(r, s, v),
         'landkarte' => _landkarte(r, s, v),
+        'scherenschnitt' => _scherenschnitt(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -606,6 +607,19 @@ class Werkstatt {
       'frage': _satz(v['frage'], a),
       'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
       'nein': _t(v['nein']),
+    };
+  }
+
+  /// Vom leichten Umriss zum schweren, und in den oberen Stufen ist die Linie an einigen Stellen verwischt.
+  Json _scherenschnitt(Rng r, int s, Json v) {
+    final motive = v['motive']! as Json, ids = motive.keys.toList(), m = ids[math.min(ids.length - 1, s + r.nextInt(3))], a = {'A': leute[r.pick(leute.keys.toList())]!.name}, schluss = _satz(r.pick(motive[m]! as List), a);
+    return {
+      'motiv': m,
+      if (s > 1) 'luecken': s + 1,
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'abgesetzt': _satz(r.pick(v['abgesetzt']! as List), a),
+      'glatt': schluss,
+      'kerben': schluss,
     };
   }
 

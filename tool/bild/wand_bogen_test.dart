@@ -72,12 +72,15 @@ import 'package:mordakte/handgriffe/krapfen.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/faehrte.dart';
 import 'package:mordakte/handgriffe/bild/landkarte.dart';
+import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
 import 'package:mordakte/handgriffe/faehrte.dart';
 import 'package:mordakte/handgriffe/faehrte_spiel.dart';
 import 'package:mordakte/handgriffe/landkarte.dart';
 import 'package:mordakte/handgriffe/landkarte_spiel.dart';
+import 'package:mordakte/handgriffe/scherenschnitt.dart';
+import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr.dart';
 import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischdecken.dart';
@@ -911,6 +914,36 @@ void main() {
         await h.up();
         await _ruhe(t, 40);
         await _bild(t, '${id}_08');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'scherenschnitt') {
+        final zustand = t.state(find.byType(Scherenschnitt)) as dynamic, spiel = zustand.spiel as ScherenSpiel, plan = zustand.plan as Scherenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (var i = 0; i < spiel.namen.length; i++) {
+          await t.tapAt(plan.sitz[i] * u);
+          await _ruhe(t, 12);
+          if (i == 4) await _bild(t, '${id}_01');
+        }
+        await _ruhe(t, 200);
+        await _bild(t, '${id}_02');
+        final n = spiel.umriss.length;
+        for (var teil = 0; teil < 3 && !spiel.geschafft; teil++) {
+          final g = await t.startGesture(plan.zu(spiel.schere) * u);
+          final bis = n * (teil + 1) ~/ 3;
+          for (var i = (spiel.weg / ScherenSpiel.je).floor(); i <= bis + 6 && !spiel.geschafft; i += 4) {
+            await g.moveTo(plan.zu(spiel.umriss[i % n] + Offset(1.4 * math.sin(i * 0.21), 1.4 * math.cos(i * 0.3))) * u);
+            await _ruhe(t, 4);
+          }
+          if (teil < 2) await _bild(t, '${id}_0${3 + teil}');
+          await g.up();
+          await _ruhe(t, 4);
+        }
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_05');
+        await _ruhe(t, 90);
+        await _bild(t, '${id}_06');
         expect(spiel.geschafft, isTrue);
         return;
       }

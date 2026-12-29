@@ -618,6 +618,10 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('reihe', 'anfang', 'loch', 'schere', 'abgesetzt', 'glatt', 'kerben') and szene['handgriff'] == 'scherenschnitt':
+            # `+reihe` mit den Namen auf dem Foto von links, mit Kommas, und einem `?` dort, wo jemand fehlt
+            szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1152,6 +1156,9 @@ def handgriff(d, b, felder, kapitel):
         w = szene.get('zeichen', [])
         if not 3 <= len(w) <= 8 or sum('wo' not in x for x in w) != 1 or any(x['art'] not in ('zug', 'wanderer', 'boot', 'seilbahn', 'huette', 'ente', 'kirche', 'hirsch') for x in w):
             raise Fehler(f'Zeile {b.nr}: drei bis acht `+zeichen`, genau eines davon ohne `wo`')
+    if szene['handgriff'] == 'scherenschnitt':
+        if szene.get('motiv') not in ('hedda', 'katze', 'ente', 'teekanne', 'glocke', 'fisch', 'tanne', 'schluessel') or 'reihe' in szene and szene['reihe'].count('?') != 1:
+            raise Fehler(f'Zeile {b.nr}: `$ motiv` aus scherenmotive.dart, und in `+reihe` genau ein `?`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

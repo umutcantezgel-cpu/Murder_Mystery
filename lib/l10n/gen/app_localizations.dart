@@ -27059,6 +27059,60 @@ abstract class L {
   /// **'Dieses Zeichen gehört dorthin, wo es leuchtet.'**
   String get handgriff_landkarte_tipp;
 
+  /// Mit der Schere einen Umriss ausschneiden
+  ///
+  /// In de, this message translates to:
+  /// **'Schneid den Umriss aus, möglichst in einem Zug.'**
+  String get handgriff_scherenschnitt_auftrag;
+
+  /// Die Schere liegt am Anfang der Linie
+  ///
+  /// In de, this message translates to:
+  /// **'Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.'**
+  String get handgriff_scherenschnitt_los;
+
+  /// Auf einem alten Foto die Plätze abzählen
+  ///
+  /// In de, this message translates to:
+  /// **'Zähl von links, einen Platz nach dem anderen.'**
+  String get handgriff_scherenschnitt_links;
+
+  /// Die Schere liegt da und wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm die Schere und führ sie an der Linie entlang.'**
+  String get handgriff_scherenschnitt_ansetzen;
+
+  /// Die Schere steckt mitten im Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Setz wieder an der Schere an und schneid weiter.'**
+  String get handgriff_scherenschnitt_weiter;
+
+  /// Der Finger hat die Schere losgelassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hast du abgesetzt. Das sieht man dem Papier an.'**
+  String get handgriff_scherenschnitt_abgesetzt;
+
+  /// Fertig, ohne abzusetzen
+  ///
+  /// In de, this message translates to:
+  /// **'In einem Zug geschnitten. Kein einziges Absetzen.'**
+  String get handgriff_scherenschnitt_glatt;
+
+  /// Fertig, mit Kerben
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist es. Wo du abgesetzt hast, sieht man es am Rand.'**
+  String get handgriff_scherenschnitt_kerben;
+
+  /// Tipp beim Scherenschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.'**
+  String get handgriff_scherenschnitt_tipp;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

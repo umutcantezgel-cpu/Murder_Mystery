@@ -16807,6 +16807,42 @@ class LDe extends L {
       'Dieses Zeichen gehört dorthin, wo es leuchtet.';
 
   @override
+  String get handgriff_scherenschnitt_auftrag =>
+      'Schneid den Umriss aus, möglichst in einem Zug.';
+
+  @override
+  String get handgriff_scherenschnitt_los =>
+      'Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.';
+
+  @override
+  String get handgriff_scherenschnitt_links =>
+      'Zähl von links, einen Platz nach dem anderen.';
+
+  @override
+  String get handgriff_scherenschnitt_ansetzen =>
+      'Nimm die Schere und führ sie an der Linie entlang.';
+
+  @override
+  String get handgriff_scherenschnitt_weiter =>
+      'Setz wieder an der Schere an und schneid weiter.';
+
+  @override
+  String get handgriff_scherenschnitt_abgesetzt =>
+      'Hier hast du abgesetzt. Das sieht man dem Papier an.';
+
+  @override
+  String get handgriff_scherenschnitt_glatt =>
+      'In einem Zug geschnitten. Kein einziges Absetzen.';
+
+  @override
+  String get handgriff_scherenschnitt_kerben =>
+      'Da ist es. Wo du abgesetzt hast, sieht man es am Rand.';
+
+  @override
+  String get handgriff_scherenschnitt_tipp =>
+      'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

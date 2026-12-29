@@ -2518,11 +2518,9 @@
   },
   {
    "id": "r_foto",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Was beweist ein Loch?",
-   "text": [
-    "Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zwischen Traudl und Rosi ist das Loch, und der Name ist mit hinausgeschnitten. Welche zwei Aussagen sind sicher?"
-   ],
+   "text": [],
    "hilfen": [
     "Zähl die Namen von links. Wo sitzt das Loch?",
     "Fatma hat etwas dahintergelegt. Sieh dir den Rand an: kein Absetzen, kein Zittern.",
@@ -2535,17 +2533,20 @@
     "a3_loch",
     "m_foto_gelesen"
    ],
-   "loesung": [
-    0,
-    3
-   ],
-   "optionen": [
-    "Die fehlende Frau saß an Maschine fünf, am Fenster",
-    "Marlies hat sie ausgeschnitten",
-    "Die Frau hat im Jahr danach gekündigt",
-    "Wer geschnitten hat, konnte Schattenrisse schneiden",
-    "Alle anderen waren mit dem Schnitt einverstanden"
-   ]
+   "szene": {
+    "titel": "Was beweist ein Loch?",
+    "auftrag": "Zähl ab, wo jemand fehlt. Dann nimm die Schere.",
+    "handgriff": "scherenschnitt",
+    "motiv": "hedda",
+    "reihe": "Gerda, Ilse, ich, Traudl, ?, Rosi, Annegret",
+    "anfang": "Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zähl sie ab.",
+    "loch": "Maschine fünf, am Fenster. Hier ist der Name mit hinausgeschnitten.",
+    "schere": "Fatma paust den Rand auf schwarzes Papier und hält dir die Schere hin. „In einem Zug. Versuch es mal.“",
+    "abgesetzt": "„Da sieht man jetzt für immer, dass du kurz überlegt hast“, sagt Fatma. „Weiter.“",
+    "glatt": "Kein einziges Absetzen, und am Rand des Lochs auch nicht. Wer das geschnitten hat, konnte es.",
+    "kerben": "Bei dir sieht man, wo du abgesetzt hast. Am Rand des Lochs sieht man nichts. Wer das geschnitten hat, konnte es."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

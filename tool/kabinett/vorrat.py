@@ -96,6 +96,7 @@ FAECHER = {
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
+    'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
     'landkarte': (['Die verblasste Karte', 'The faded map'], ['Wo der Zug fährt, kommt die Farbe zurück.', 'Wherever the train goes, the colour comes back.'], 'plan', '7A8A4E'),
     'stoppuhr': (['Alle zu spät', 'All of them late'], ['Drücken, wenn es schlägt. Und dann noch einmal.', 'Press when it strikes. And then once more.'], 'uhr', '3F6C78'),
     'tischdecken': (['Für wie viele?', 'For how many?'], ['Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.', 'A table, a house full of windows, and nobody names a number.'], 'teller', '7A5232'),
@@ -898,6 +899,25 @@ AUFGABEN['landkarte'] = dict(
         ente=dict(text=['Ente: Badesee', 'Duck: bathing lake'], da=[['Der See gehört der Ente. Du darfst zusehen.', 'The lake belongs to the duck. You may watch.'], ['Sie schwimmt im Kreis. Sie hat kein Ziel, aber gute Laune.', 'It swims in circles. It has nowhere to go, but it is in a good mood.']]),
         kirche=dict(text=['Turm: Kirche', 'Tower: church'], da=[['Sie schlägt. Auf dieser Karte ist es immer genau jetzt.', 'It strikes. On this map it is always exactly now.'], ['Der Hahn auf dem Turm zeigt nach Norden. Er zeigt immer nach Norden.', 'The weathercock on the tower points north. It always points north.']]),
         hirsch=dict(text=['Geweih: Wildwechsel', 'Antlers: deer crossing'], da=[['Er steht ganz still, damit man ihn gut zeichnen kann.', 'It stands quite still so that it is easy to draw.'], ['Er sieht dich an. Du bist auf seiner Karte nicht eingezeichnet.', 'It looks at you. You are not marked on its map.']]),
+    ),
+)
+
+AUFGABEN['scherenschnitt'] = dict(
+    titel=[['Einmal herum', 'Once around'], ['Schwarz auf Licht', 'Black on light'], ['Ohne abzusetzen', 'Without stopping']],
+    auftrag=['Schneid den Umriss aus, möglichst in einem Zug.', 'Cut out the outline, in one stroke if you can.'],
+    hilfen=[['Lass den Finger auf dem Papier, bis du wieder am Anfang bist.', 'Keep your finger on the paper until you are back at the beginning.'], ['An den Ecken langsam. Die Klingen kommen immer ein wenig später an als du.', 'Slow down at the corners. The blades always arrive a little later than you do.'], ['Wo die Linie verwischt ist, denk sie dir weiter.', 'Where the line is smudged, imagine how it goes on.']],
+    ende=[['Der Schatten verbeugt sich. Vielleicht war es auch nur die Lampe.', 'The shadow takes a bow. Or perhaps it was only the lamp.'], ['Hugo hält den Schatten für echt und geht sicherheitshalber aus dem Zimmer.', 'Hugo thinks the shadow is real and leaves the room, just to be safe.'], ['Der Rest vom Bogen ist auch schön. Man muss ihn nur andersherum ansehen.', 'What is left of the sheet is lovely, too. You just have to look at it the other way round.']],
+    start=[['{A} hat etwas vorgezeichnet und sagt nicht, was es ist.', '{A} has drawn an outline and won’t say what it is.'], ['Eine Lampe, eine leere Wand. {A} findet, da fehlt etwas.', 'A lamp and an empty wall. {A} thinks something is missing there.']],
+    abgesetzt=[['„Das sieht man“, sagt {A}, ohne hinzusehen.', '“That shows,” says {A} without looking.'], ['{A} hat es knistern hören. Hier hast du abgesetzt.', '{A} heard it crackle. You stopped here.']],
+    # Vom leichten zum schweren, und was man zum Schatten sagt
+    motive=dict(
+        teekanne=[['Eine Teekanne. Jetzt hat die Wand Durst.', 'A teapot. Now the wall is thirsty.'], ['Eine Teekanne, so groß wie ein Schrank. {A} holt Tassen.', 'A teapot the size of a wardrobe. {A} goes to fetch cups.']],
+        glocke=[['Eine Glocke. Sie läutet nicht, aber man wartet darauf.', 'A bell. It doesn’t ring, but you keep waiting for it.'], ['Eine Glocke. {A} hält sich vorsichtshalber die Ohren zu.', 'A bell. {A} covers both ears, just in case.']],
+        fisch=[['Ein Fisch. Er schwimmt sehr langsam über die Tapete.', 'A fish. It swims very slowly across the wallpaper.'], ['Ein Fisch. Auf der Fensterbank wird jemand mit Schnurrhaaren wach.', 'A fish. On the windowsill somebody with whiskers wakes up.']],
+        ente=[['Eine Ente. Sie sieht aus, als wüsste sie etwas.', 'A duck. It looks as if it knows something.'], ['Eine Ente. {A} hat gleich gesagt, dass es eine wird.', 'A duck. {A} said all along it would be one.']],
+        tanne=[['Eine Tanne. Jetzt riecht es fast nach Winter.', 'A fir tree. Now it almost smells of winter.'], ['Eine Tanne mit Kugeln. Die Löcher waren Absicht.', 'A fir tree with baubles. The holes were intended.']],
+        schluessel=[['Ein Schlüssel. Die passende Tür müsste man noch ausschneiden.', 'A key. Somebody still has to cut out a door to go with it.'], ['Ein Schlüssel. {A} sucht schon die Wand nach einem Schloss ab.', 'A key. {A} is already searching the wall for a lock.']],
+        katze=[['Eine Katze. Sie sieht an dir vorbei, wie es sich gehört.', 'A cat. It looks straight past you, as it should.'], ['Eine Katze. Hugo hat sich sofort daneben gesetzt.', 'A cat. Hugo sat down next to it at once.']],
     ),
 )
 

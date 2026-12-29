@@ -853,6 +853,21 @@ const faehrteSzene = <String, Object?>{
   ],
 };
 
+const scherenschnittSzene = <String, Object?>{
+  'handgriff': 'scherenschnitt',
+  'id': 'scherenschnitt',
+  'titel': 'Das Loch',
+  'auftrag': 'Zähl ab, wer fehlt.',
+  'motiv': 'hedda',
+  'reihe': 'Gerda, Ilse, ich, Traudl, ?, Rosi, Annegret',
+  'anfang': 'Von links nach rechts.',
+  'loch': 'Hier fehlt jemand.',
+  'schere': 'Jetzt du.',
+  'abgesetzt': 'Das sieht man.',
+  'glatt': 'In einem Zug.',
+  'kerben': 'Mit Kerben.',
+};
+
 const landkarteSzene = <String, Object?>{
   'handgriff': 'landkarte',
   'id': 'landkarte',
