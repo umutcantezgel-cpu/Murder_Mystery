@@ -128,8 +128,8 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, **Blinde
   Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge**
-  (Abschnitt 3.3).
+- **Partyspiele**: **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
+  falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
 Zeit habt und worauf ihr Lust habt. Dann legt sie drei Eintrittskarten hin. Reißt eine an der Lochreihe ab, und das Spiel
@@ -309,6 +309,20 @@ behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
 Person sieht nur dein Bild und stellt auf drei Walzen ein, was es wohl zeigt. Die übernächste zeichnet, was dabei herauskam.
 Am Ende lest ihr alles der Reihe nach vor, und **Der Laternenbote** druckt es als Extrablatt. Am eigenen Gerät sind alle
 gleichzeitig dran. An einem Gerät wandert ein einziger Zettel durch alle Hände, dafür braucht es mindestens drei.
+
+**Maulwurf im Haus:** Das große Spiel für fünf bis zwölf Leute, an einem Gerät oder jeder am eigenen. Alle erfahren
+heimlich, wer sie sind: Die meisten halten zur Laterne, mindestens zwei graben für die Gegenseite. Fünf Aufträge stehen für
+diese Nacht an. Wer die Lampe hat, schlägt vor, wer geht, und alle stimmen ab. Im Einsatz legt jeder heimlich eine Karte in
+den Umschlag, **Sauber gearbeitet** oder **Danebengegriffen**. Wer zur Laterne hält, kann gar nicht danebengreifen.
+
+- Glückt ein Auftrag, darf eine Person einen **Fund** ansehen und erzählt darüber, was sie will.
+- Geht einer schief, gibt es eine Frage zum Vorlesen. Antworten müssen alle selbst.
+- Nach drei geglückten Aufträgen dürfen die Maulwürfe noch raten, wer die **Quelle** war. Nach drei Hügeln darf der Tisch
+  noch auf alle Maulwürfe zeigen. Erst danach steht fest, wem das Haus gehört.
+- Drei Stufen: In der zweiten kommen **Zwillinge** und ein **Tollpatsch** dazu, in der dritten **Schatten** und
+  **Einzelgänger**.
+
+Am Ende verrät der **Nachtbericht**, wer wirklich danebengegriffen hat und was auf den Funden stand.
 
 **Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute, an einem Gerät oder jeder am eigenen. Alle waren am selben Ort, nur eine
 Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte

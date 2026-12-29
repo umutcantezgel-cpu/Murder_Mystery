@@ -300,6 +300,20 @@ class Programm {
     );
   }
 
+  /// „Maulwurf im Haus“: die große Runde, wer von euch gräbt?
+  Filmtitel _maulwurf(BuildContext context, L l, MetaStore meta) {
+    final spiele = meta.maulwurf.spiele;
+    return Filmtitel(
+      id: 'maulwurf',
+      titel: l.maul_titel,
+      zeile: l.maul_zeile,
+      marke: l.maul_marke,
+      spielen: () => context.go(Routes.maulwurf),
+      spielenText: l.maul_hin,
+      vermerk: spiele == 0 ? null : l.maul_plakat_stand(spiele),
+    );
+  }
+
   /// „Das Gerücht“: stille Post mit Buntstiften, an einem Gerät oder jeder am eigenen.
   Filmtitel _geruecht(BuildContext context, L l, MetaStore meta) {
     final spiele = meta.geruecht.spiele;
@@ -385,7 +399,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_gesucht(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

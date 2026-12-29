@@ -1,0 +1,57 @@
+# Was Notburga Zapf in der Nachtzentrale sagt. Sie strickt, trinkt Tee, zählt mit und duzt alle zusammen.
+# Diese Sätze werden eingesprochen: Wer einen ändert, sagt es dem Klang.
+
+[auftakt]
+Hier Zentrale, Notburga Zapf am Apparat. Fünf Aufträge bis zum Morgen, und bei uns im Haus gräbt jemand. | Control here, Notburga Zapf speaking. Five jobs before morning, and somebody is digging in our house.
+Guten Abend, ihr Lieben. Der Tee ist heiß, die Leitung ist schlecht, und nicht alle hier arbeiten für mich. | Good evening, my dears. The tea is hot, the line is bad, and not everyone here is working for me.
+Zentrale an alle. Im Parkett ist ein Hügel, und ich habe keinen Garten bestellt. | Control to everyone. There is a hill in the parquet, and I did not order a garden.
+Hier Zapf. Ich stricke, ich höre zu, und ich zähle mit. Fangt an. | Zapf here. I knit, I listen, and I keep count. Off you go.
+
+[gut]
+Sauber. Ich habe eine Laterne angezündet und eine Reihe gestrickt. | Nicely done. I have lit a lantern and knitted a row.
+So mag ich das. Alle wieder da, und alles noch dran. | That is how I like it. Everybody back, and in one piece.
+Ordentlich. Wer gepfiffen hat, pfeift beim nächsten Mal leiser. | Very tidy. Whoever was whistling will whistle more quietly next time.
+Erledigt und vermerkt. Das Haus steht noch, die Laterne brennt. | Done and noted. The house is still standing, the lantern is lit.
+Fein. Und jetzt schaut nicht so erleichtert, das macht mich misstrauisch. | Lovely. And do stop looking so relieved, it makes me suspicious.
+Geht doch. Ich melde mich erst wieder, wenn es etwas zu meckern gibt. | There you are. I shall ring again when there is something to grumble about.
+
+[schlecht]
+Da hat jemand gegraben. Ich merke es am Teelöffel, der wackelt. | Somebody has been digging. I can tell by my teaspoon, it is wobbling.
+Das war kein Pech. Pech klingt anders. | That was not bad luck. Bad luck sounds different.
+Schade. Ich trage es ein, mit dem roten Stift. | A pity. I am writing it down, with the red pencil.
+Wieder ein Hügel im Parkett. Den macht mir jemand weg. | Another hill in the parquet. Somebody is going to clear that up.
+Ich sage nichts. Ich schaue nur. Durch das Telefon. | I am saying nothing. I am merely looking at you. Down the telephone.
+Danebengegangen. Und nun will es natürlich niemand gewesen sein. | That went wrong. And now, of course, it was nobody.
+
+[abgelehnt]
+Abgelehnt. Die Lampe wandert weiter, und mein Tee wird kalt. | Turned down. The lamp moves on, and my tea is getting cold.
+Also nicht. Dann macht es jemand anderes besser. | No, then. Somebody else will have to do better.
+Kein Vertrauen heute. Kann ich verstehen. | No trust tonight. I quite understand.
+
+[zwang]
+Genug geredet. Der nächste Vorschlag gilt, ob es euch passt oder nicht. | That is enough talk. The next choice stands, whether you like it or not.
+Ich habe noch andere Leitungen. Jetzt entscheidet, wer die Lampe hat. | I have other lines to answer. Whoever holds the lamp decides now.
+Abgestimmt wird morgen wieder. Die Lampe bestimmt. | You may vote again tomorrow. The lamp decides.
+
+[fund]
+Da lag noch etwas. Eine Person darf es sich ansehen. Sucht jemanden aus, dem ihr glaubt. | There was something else lying there. One person may have a look. Choose somebody you believe.
+Ein Fund. Ansehen darf ihn nur eine Person, erzählen darf sie, was sie will. | A find. Only one person may see it, and that person may say whatever they like.
+Ich habe hier etwas für ein einziges Paar Augen. Entscheidet gut. | I have something here for a single pair of eyes. Choose wisely.
+
+[anklage]
+Drei Hügel, das reicht. Eine Gelegenheit habt ihr noch: Sagt mir die Namen, alle auf einmal. | Three hills, that will do. You have one last chance: give me the names, all of them at once.
+Das Haus ist untergraben, aber es steht noch. Zeigt auf die, die gegraben haben. | The house is undermined, but it is still standing. Point at the people who were digging.
+
+[jagd]
+Drei Laternen brennen. Aber jemand wusste von Anfang an Bescheid, und die Maulwürfe dürfen raten, wer. | Three lanterns are lit. But somebody knew all along, and the moles may guess who.
+Das Haus ist gerettet, beinahe. Maulwürfe, kommt herauf und zeigt mir, wer euch verraten hat. | The house is saved, very nearly. Moles, come up and show me who gave you away.
+
+[sieg_laterne]
+Es wird hell. Ihr könnt nach Hause, und die Schaufeln bleiben hier. | It is getting light. You may go home, and the shovels stay here.
+Alle Laternen an. Ich mache Feierabend und Frühstück. | All the lanterns are lit. I am off duty, and I am making breakfast.
+Gut gemacht. Wer das Parkett bezahlt, klären wir morgen. | Well done. We shall discuss who pays for the parquet tomorrow.
+
+[sieg_maulwurf]
+Das Haus ist ein Sieb. Ich ziehe um, mitsamt dem Telefon. | This house is a sieve. I am moving out, and taking the telephone.
+Gratuliere, meine Herrschaften unter Tage. Das war gründlich. | Congratulations, my friends below ground. That was thorough.
+Ich wusste es. Ich habe nur nichts gesagt, und das ärgert mich. | I knew it. I simply said nothing, and that is what annoys me.
