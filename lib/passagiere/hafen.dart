@@ -5,6 +5,7 @@ import '../stil/stil.dart';
 import 'fahrkarte.dart';
 import 'reise.dart';
 import 'stand.dart';
+import 'stimme.dart';
 import 'tafel.dart';
 import 'teile.dart';
 import 'vorrat.dart';
@@ -140,9 +141,9 @@ class Personenblatt extends StatelessWidget {
       children: [
         Fahrkarte(person: p, beruf: p.wer, ohne: false, hafen: l.pass_schiff, stempel: l.pass_stempel_nach),
         const SizedBox(height: 16),
-        Blatt(rand: Saal.ohne, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(l.pass_kartei_grund, style: klein), Text(p.grund, style: papierschrift(context, plus: 1))])),
+        Gastwort(p.stimme, [p.grund], leise: true, child: Blatt(rand: Saal.ohne, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Text(l.pass_kartei_grund, style: klein), Text(p.grund, style: papierschrift(context, plus: 1))]))),
         const SizedBox(height: 10),
-        Blatt(rand: Saal.mit, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(l.pass_kartei_karte, style: klein), Text(p.karte, style: papierschrift(context, plus: 1))])),
+        Gastwort(p.stimme, [p.karte], leise: true, child: Blatt(rand: Saal.mit, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Text(l.pass_kartei_karte, style: klein), Text(p.karte, style: papierschrift(context, plus: 1))]))),
         const SizedBox(height: 12),
         Bildzeile(bild: Kopf(p), titel: kann.name, text: kann.regel),
       ],

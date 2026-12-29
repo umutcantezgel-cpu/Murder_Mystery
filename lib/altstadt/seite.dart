@@ -341,8 +341,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   /// Schluss für diesmal; auch wer früher geht, behält, was schon oben ist.
   void _holEin() {
     if (_oben.isEmpty) return auf(Auflagenart.keine);
-    _fang = leben!.verbuche(_wurf!, _oben);
+    final fang = _fang = leben!.verbuche(_wurf!, _oben);
     auf(Auflagenart.fang);
+    unawaited(_stimmen.lies([for (final x in fang.funde) ('', x.text), if (fang.stufe case final s?) ('', s), if (fang.post case final p?) ('', p)]));
   }
 
   Widget _fangTafel(BuildContext context) {
@@ -703,7 +704,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         onZurueck: () => auf(Auflagenart.keine),
       ),
     ),
-    Auflagenart.schach => Schachspiel(leben: leben!, wer: _amBrett, onZu: () => auf(Auflagenart.keine)),
+    Auflagenart.schach => Schachspiel(leben: leben!, wer: _amBrett, stimmen: _stimmen, onZu: () => auf(Auflagenart.keine)),
     Auflagenart.angeln => ColoredBox(
       color: MFarben.von(context).grund,
       child: HandgriffSzene(szene: _wurf!.szene, onStand: (s) => _oben = {...(s as List).cast<int>()}, onFertig: (_) => _holEin(), onZurueck: _holEin),

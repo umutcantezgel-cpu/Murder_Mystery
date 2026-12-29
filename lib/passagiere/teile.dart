@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../bunterabend/ansagerin.dart' show Zeile;
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
@@ -102,9 +103,12 @@ class Blatt extends StatelessWidget {
 /// Kapitänin Mewes und was sie sagt, auch zum Hören. Was weiter unten auf der Seite noch von ihr steht, kommt in [danach].
 /// Mit [einmal] sagt sie einen Satz nur beim ersten Mal, etwa Hinweise, die am Tisch immer wieder dastehen.
 class Kapitaenswort extends StatefulWidget {
-  const Kapitaenswort(this.text, {super.key, this.streng = false, this.einmal = false, this.danach = const [], this.unten});
+  const Kapitaenswort(this.text, {super.key, this.streng = false, this.einmal = false, this.davor = const [], this.danach = const [], this.unten});
   final String text;
   final bool streng, einmal;
+
+  /// Was jemand anderes gesagt hat, bevor sie das Wort nimmt.
+  final List<Zeile> davor;
   final List<String> danach;
   final Widget? unten;
 
@@ -135,7 +139,11 @@ class _KapitaenswortState extends State<Kapitaenswort> {
   }
 
   // Wer streng schaut, räuspert sich erst: Das Signalhorn soll vorbei sein.
-  void _sag() => _stimme?.sag(this, [widget.text, ...widget.danach], einmal: widget.einmal, warte: Duration(milliseconds: widget.streng ? 900 : 350));
+  void _sag() {
+    final warte = Duration(milliseconds: widget.streng ? 900 : 350), saetze = [widget.text, ...widget.danach];
+    if (widget.davor.isEmpty || _stimme?.hat(widget.davor) != true) return _stimme?.sag(this, saetze, einmal: widget.einmal, warte: warte);
+    _stimme?.reden(this, [...widget.davor, for (final s in saetze) (wer: 'kapitaenin', text: s)], warte: warte);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -79,13 +79,15 @@ def leute():
                          "hat": "bun" if frisur == "h" and hut == "-" and w else {"-": "none", "stroh": "none", "tropen": "none"}.get(hut, hut),
                          "clothing": KLEIDER[kleid],
                          "feature": ", ".join([FRISUREN[frisur], *({"stroh": ["Strohhut"], "tropen": ["Tropenhelm"]}.get(hut, [])), "runde Brille" if brille == "B" else "ohne Brille", zier])}})
+        elif z[0] == "s":
+            alle[-1]["stimme"] = z[1:].strip()
         else:
             alle[-1][{"w": "wer", "g": "grund", "k": "karte"}[z[0]]] = paar(z[1:].strip(), wo)
     namen = [p["name"].split()[0] for p in alle]
     if len(set(namen)) != len(namen):
         fehler.append("leute.txt: ein Vorname kommt zweimal vor")
     for p in alle:
-        if not {"wer", "grund", "karte"} <= p.keys():
+        if not {"wer", "grund", "karte", "stimme"} <= p.keys():
             fehler.append(f"leute.txt: {p['name']} ist nicht fertig")
     return alle
 

@@ -6,6 +6,7 @@ import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'orte.dart';
 import 'reise.dart';
+import 'stimme.dart';
 import 'tafel.dart';
 import 'teile.dart';
 import 'vorrat.dart';
@@ -205,7 +206,7 @@ class StationsseiteState extends State<Stationsseite> {
           children: [
             Kopf(von, groesse: 72),
             const SizedBox(width: 12),
-            Expanded(child: Blatt(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(von.karte, style: papierschrift(context, plus: 1)), const SizedBox(height: 4), Text(von.name, style: papierschrift(context).copyWith(fontWeight: FontWeight.w800))]))),
+            Expanded(child: Gastwort(von.stimme, [von.karte], child: Blatt(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(von.karte, style: papierschrift(context, plus: 1)), const SizedBox(height: 4), Text(von.name, style: papierschrift(context).copyWith(fontWeight: FontWeight.w800))])))),
           ],
         ),
       const SizedBox(height: 14),
