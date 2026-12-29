@@ -18205,6 +18205,269 @@ class LDe extends L {
       'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 
   @override
+  String get kino_kurbel => 'Kurbel';
+
+  @override
+  String get kino_saal => 'Saal';
+
+  @override
+  String get kino_pause => 'Pause';
+
+  @override
+  String get kino_waehle => 'Welches Blatt passt?';
+
+  @override
+  String get kino_anspielen => 'Anspielen';
+
+  @override
+  String get kino_weiterspielen => 'Weiterspielen';
+
+  @override
+  String get kino_gehen => 'Klavier zuklappen';
+
+  @override
+  String get kino_naechster => 'Weiter';
+
+  @override
+  String get kino_ueberspringen => 'Überspringen';
+
+  @override
+  String get kino_tisch_wo => 'Wo fehlt etwas?';
+
+  @override
+  String get kino_tisch_wo_text =>
+      'Gehen Sie den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wählen Sie das erste Bild nach dem Schnitt.';
+
+  @override
+  String get kino_tisch_was => 'Was gehört hinein?';
+
+  @override
+  String get kino_tisch_was_text =>
+      'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.';
+
+  @override
+  String kino_tisch_da(String buchstabe) {
+    return 'In der Ecke steht ein $buchstabe';
+  }
+
+  @override
+  String get kino_tisch_da_text =>
+      'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.';
+
+  @override
+  String get kino_tisch_los => 'Laufen lassen';
+
+  @override
+  String get kino_tisch_hier => 'Hier fehlt etwas';
+
+  @override
+  String get kino_schnitt_nein =>
+      'Nein, hier geht es glatt weiter. Achten Sie auf Arme, Beine und Abstände.';
+
+  @override
+  String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
+
+  @override
+  String get kino_stueck_nein => 'Das ruckt. Dieses Stück gehört woanders hin.';
+
+  @override
+  String kino_bild(int n) {
+    return 'Bild $n';
+  }
+
+  @override
+  String get kino_stueck => 'Ein Stück Film';
+
+  @override
+  String get kino_ort => 'Mondschein-Lichtspiele, Wien 1928';
+
+  @override
+  String get kino_titel => 'Kurbel und Klavier';
+
+  @override
+  String get kino_vorwort =>
+      'Der Film ist stumm, das Klavier sind Sie. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie Sie spielen, und wenn Sie aufhören, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
+
+  @override
+  String get kino_beginnen => 'Ans Klavier';
+
+  @override
+  String kino_abend_weiter(String titel) {
+    return 'Weiter: $titel';
+  }
+
+  @override
+  String get kino_wieder => 'Noch einmal von vorn';
+
+  @override
+  String kino_abend(int n) {
+    return '$n. Abend';
+  }
+
+  @override
+  String kino_abend_zu(int n) {
+    return '$n. Abend, noch nicht angelaufen';
+  }
+
+  @override
+  String get kino_ans_klavier => 'Ans Klavier';
+
+  @override
+  String get kino_an_tisch => 'An den Leuchttisch';
+
+  @override
+  String get kino_gute_nacht => 'Gute Nacht';
+
+  @override
+  String get kino_nochmal => 'Noch einmal spielen';
+
+  @override
+  String kino_sterne(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne',
+      one: 'Ein Stern',
+      zero: 'Kein Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_urteil_falsch =>
+      'Der Saal hat gelacht. Das war nicht die Stelle dafür.';
+
+  @override
+  String get kino_urteil_gross => 'Man hätte eine Stecknadel fallen hören.';
+
+  @override
+  String get kino_urteil_gut => 'Der Saal war ganz bei der Sache.';
+
+  @override
+  String get kino_urteil_schief => 'Schön gespielt, aber das Blatt saß schief.';
+
+  @override
+  String get kino_urteil_holprig =>
+      'Die Kurbel ging schwer, der Film ging mit.';
+
+  @override
+  String get kino_finger => 'Ihre Finger';
+
+  @override
+  String get kino_stufe_1 => 'Zwei Tasten';
+
+  @override
+  String get kino_stufe_1_text =>
+      'Links und rechts, die Begleitung läuft von selbst mit.';
+
+  @override
+  String get kino_stufe_2 => 'Vier Tasten';
+
+  @override
+  String get kino_stufe_2_text => 'Für alle, die im Takt bleiben.';
+
+  @override
+  String get kino_stufe_3 => 'Virtuos';
+
+  @override
+  String get kino_stufe_3_text =>
+      'Vier Tasten, jede Note der Melodie, auch die schnellen.';
+
+  @override
+  String get kino_geduld => 'Geduldiger Saal';
+
+  @override
+  String get kino_geduld_text =>
+      'Der Film wartet, so lange Sie wollen, und brennt nicht durch.';
+
+  @override
+  String get kino_walze => 'Walzenklavier';
+
+  @override
+  String get kino_walze_text =>
+      'Das Klavier spielt allein. Sie wählen nur die Blätter und sehen zu.';
+
+  @override
+  String get kino_schrank => 'Filmschrank';
+
+  @override
+  String get kino_schrank_zu =>
+      'Nach dem ersten Abend liegt hier jede Szene, die Sie begleitet haben.';
+
+  @override
+  String get kino_schrank_text =>
+      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn Sie wissen wollen, was dann passiert.';
+
+  @override
+  String get kino_unter =>
+      'Wien, 1928. Der Film läuft so schnell, wie du spielst.';
+
+  @override
+  String get kino_marke => 'Zwölf Abende im Stummfilmkino';
+
+  @override
+  String get kino_alle => 'Alle Abende';
+
+  @override
+  String kino_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abende gespielt',
+      one: 'Einen Abend gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_reste => 'Restefilm';
+
+  @override
+  String get kino_reste_text =>
+      'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.';
+
+  @override
+  String get kino_reste_zu =>
+      'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.';
+
+  @override
+  String get kino_reste_heute => 'Nur heute';
+
+  @override
+  String get kino_reste_los => 'Vorführen';
+
+  @override
+  String get kino_reste_noch => 'Andere Reste';
+
+  @override
+  String get abzeichen_klavier => 'Das neue Klavier';
+
+  @override
+  String get abzeichen_klavier_text =>
+      'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.';
+
+  @override
+  String get abzeichen_buchstaben => 'Zwölf Buchstaben';
+
+  @override
+  String get abzeichen_buchstaben_text =>
+      'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.';
+
+  @override
+  String get abzeichen_lichtspiel => 'Stecknadel im Saal';
+
+  @override
+  String get abzeichen_lichtspiel_text =>
+      'Spiel alle zwölf Abende mit drei Sternen.';
+
+  @override
+  String get abzeichen_reste => 'Resteessen';
+
+  @override
+  String get abzeichen_reste_text =>
+      'Spiel zu fünfundzwanzig Restefilmen Klavier.';
+
+  @override
   String get hotel_titel => 'Hotel Sonderbar';
 
   @override

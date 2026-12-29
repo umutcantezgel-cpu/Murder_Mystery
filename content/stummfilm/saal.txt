@@ -1,0 +1,38 @@
+// Leute und Wörter für „Kurbel und Klavier“. Format: docs/STUMMFILM.md
+
+wer poldi Poldi // Poldi
+wer leni Leni // Leni
+wer kratochwil Herr Kratochwil // Mr. Kratochwil
+wer kment Frau Kment // Mrs. Kment
+wer kalmus Dr. Kalmus // Dr. Kalmus
+wer vilma Die Dame aus Reihe drei // The lady in row three
+wer melzer Direktor Melzer // Director Melzer
+wer novotny Novotny // Novotny
+wer edison Edison // Edison
+
+wort ende Ende der Folge. Fortsetzung am nächsten Abend. // End of the episode. To be continued tomorrow night.
+wort aus Ende // The End
+
+// Wofür ein Notenblatt gut ist. Das „Für“ davor steht schon auf dem Pult.
+stimmung abschied Abschied // farewells
+stimmung drama große Gefühle // high drama
+stimmung erinnerung Erinnerungen // memories
+stimmung fest Feste // parties
+stimmung freude Übermut // high spirits
+stimmung gefahr Gefahr // danger
+stimmung geheimnis Geheimnisse // secrets
+stimmung gewusel Gewusel // hustle and bustle
+stimmung gruft Grüfte // crypts
+stimmung hochzeit Hochzeiten // weddings
+stimmung kampf Kämpfe // fights
+stimmung komisch Missgeschicke // mishaps
+stimmung liebe Liebe // love
+stimmung morgen Sonnenaufgänge // sunrises
+stimmung nacht Mondnächte // moonlit nights
+stimmung ritt Reiter // riders
+stimmung schleichen leise Sohlen // tiptoeing
+stimmung sturm Unwetter // storms
+stimmung trauer Kummer // sorrow
+stimmung triumph Triumphe // triumphs
+stimmung verfolgung Verfolgungen // chases
+stimmung wiege Wiegenlieder // lullabies

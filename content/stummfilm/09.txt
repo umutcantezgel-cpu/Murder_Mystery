@@ -1,0 +1,165 @@
+titel Vier Minuten Weiß // Four Minutes of White
+folge Das Luftschiff // The Airship
+plakat 2 30
+zeichen K
+leuchttisch 3 52 1 16 9 3
+falsch 3 70
+falsch 3 30
+
+== davor
+ort strasse
+erzaehler: Samstag, der erste Dezember. Die Dose mit Folge neun ist da. Sie ist leichter als sonst. // Saturday, the first of December. The can with episode nine has arrived. It is lighter than usual.
+ort kabine
+kratochwil: Drei Szenen. Statt vier. Die letzte fehlt, und ein Zettel liegt dabei: Mit Bedauern, der Verleih. // Three scenes. Instead of four. The last one is missing, and there is a note: With regrets, the distributor.
+kment: Dreihundert Leute, ein Luftschiff, und am Schluss vier Minuten weiße Leinwand. // Three hundred people, one airship, and at the end four minutes of white screen.
+poldi: Ich kann vier Minuten Donner machen. // I can do four minutes of thunder.
+leni: Nein. Ich gehe jetzt zu Reihe drei. // No. I'm going down to row three.
+ort saal
+vilma: Setzen Sie sich, Fräulein Leni. Wie lange brennt so eine Projektorlampe, wenn man etwas davorhält? // Sit down, Miss Leni. How long does a projector lamp last if one holds something in front of it?
+leni: So lange das Klavier spielt. // As long as the piano plays.
+vilma: Dann habe ich heute meine Schere nicht umsonst mitgebracht. // Then I haven't brought my scissors for nothing tonight.
+
+== szene burg sepia
+karte Der Graf verreist. Er nimmt mit, was ihm nicht gehört, also ziemlich viel. // The Count is going away. He is taking everything that is not his, so there is rather a lot.
+laenge 64
+will triumph 3 ritt 2 drama 2 gefahr 1
+pult tell gymnopedie wiegenlied
+figur uhu 0.62 >
+figur diener=kranich 0.1 >
+figur elster 0.36 >
+ding schiff=luftschiff 0.9 y 0.42 g 0.8
+ding eins=kaestchen 0.5
+ding truhe 0.5
+0 uhu dirigiert
+0-20 diener haelt truhe
+0-20 diener traegt x 0.76
+6 elster denkt
+20 diener verbeugt
+! 20 ding_kiste
+24-34 elster haelt eins
+24-34 elster geht x 0.56
+34 elster denkt
+! 36 stock
+36 uhu droht <
+36-50 uhu haelt eins
+38 elster erschrickt
+44 elster fuehlt
+50-56 uhu geht x 0.9
+! 52 bunt_tusch
+54-64 schiff y 0.6
+56 diener winkt
+56 elster droht >
+blende elster
+
+== szene himmel gold
+karte Oben ein Luftschiff, unten eine Stadt, dazwischen ein Seil und eine Nachtigall. // Above, an airship. Below, a city. In between, a rope and a nightingale.
+laenge 80
+will freude 3 triumph 2 sturm 1 morgen 2
+pult morgen trauermarsch toccata
+kamera 0-80 1
+figur nachtigall 0.5 > y 0.2
+ding schiff=luftschiff 0.5 y 0.5 g 1.2
+ding seil 0.5 y 0.42
+voegel 16-60
+0-80 schiff x 1.5
+0-80 seil x 1.5
+0-24 nachtigall haengt x 0.8 y 0.2
+! 16 eigen_pfiff
+24-28 nachtigall erschrickt x 0.85 y 0.18
+28-44 nachtigall haengt x 1.05 y 0.22
+! 36 regung_seide
+44-70 nachtigall klettert x 1.375 y 0.4
+70-80 nachtigall haengt x 1.5 y 0.42
+nah 52-62 nachtigall 1.8
+! 72 rasten
+blende nachtigall
+
+== szene himmel gruen
+karte Zweitausend Meter über der Stadt steht jemand auf dem Dach, der dort nichts verloren hat. // Two thousand metres above the city, somebody is on the roof who has no business being there.
+laenge 80
+will kampf 3 sturm 3 gefahr 2 drama 2
+pult ungarisch wiegenlied gymnopedie
+funken 40-70
+regen 0-80
+ding schiff=luftschiff 0.5 y -0.17 g 1.9
+figur uhu 0.62 < y 0.29
+figur nachtigall 0.24 > y 0.24
+ding trichter 0.5
+0-60 uhu haelt trichter
+0 uhu lacht
+! 6 klopfen
+6 uhu horcht
+10-18 nachtigall schleicht x 0.36 y 0.28
+18 uhu erschrickt
+20 nachtigall droht
+24 uhu droht
+! 28 hand_eisen
+28-34 nachtigall greift x 0.46 y 0.29
+30-36 uhu greift x 0.58
+! 36 donner
+36-40 nachtigall springt x 0.4 y 0.44
+40-42 nachtigall springt x 0.34 y 0.28
+44 uhu lauscht
+! 48 hand_eisen
+48 nachtigall greift
+48 uhu erschrickt
+wirbel 54-60
+60-80 trichter y -0.6 dreh 900
+! 60 tisch_blech
+62 uhu weint
+62 nachtigall lacht
+66-80 schiff dreh 3
+blende uhu
+
+== szene himmel nacht
+karte Hier ist der Film zu Ende. Hier fängt etwas anderes an. // This is where the film ends. This is where something else begins.
+laenge 80
+will nacht 3 liebe 3 erinnerung 3 wiege 2 freude 1
+pult gymnopedie automobil graf
+ding schere 0.5 y 1.3 g 1.6
+ding mond=blume 0.76 y 0.6 g 0.01
+ding katze -0.1 >
+ding hund 1.1 <
+figur nachtigall 0.42 > g 0.02
+figur habicht 0.62 < g 0.02
+0-10 schere y 0.5
+! 10 ding_schnitt
+10-14 schere dreh 20
+14-18 schere dreh -10
+! 16 ding_schnitt
+12-24 nachtigall g 1
+18-30 habicht g 1
+24 nachtigall tanzt
+30 habicht tanzt
+30-40 schere y 1.4
+! 34 ding_schnitt
+34-46 katze x 0.2
+! 40 ding_schnitt
+40-52 hund x 0.84
+federn 30-80
+nah 46-58 nachtigall 1.8
+58-66 mond g 1
+60 nachtigall fuehlt
+64 habicht verbeugt
+voegel 60-80
+! 72 bunt_glueck
+72 nachtigall verbeugt
+72 habicht verbeugt
+blende nachtigall
+
+== danach
+ort saal
+kalmus: Das. Das eben. Das war nicht auf Film. // That. Just now. That was not on film.
+novotny: Nein. Das war Papier vor einer Lampe, und eine Frau, die beim Schneiden den Atem anhält. // No. That was paper in front of a lamp, and a woman holding her breath as she cut.
+leni: Sie haben geklatscht. Elf Minuten. Und sie wissen nicht einmal, wofür. // They clapped. For eleven minutes. And they don't even know what for.
+vilma: Das Klavier hat gewartet, wenn ich gewartet habe. Das hat noch niemand für mich getan. // The piano waited whenever I waited. Nobody has ever done that for me.
+kment: Kommen Sie mit hinauf, Frau Vilma. Es liegt etwas von Ihnen in einer Keksdose. // Come upstairs with us, Miss Vilma. There is something of yours in a biscuit tin.
+
+== schluss
+ort leuchttisch
+vilma: Sie haben sie aufgehoben. Alle. // You kept them. All of them.
+kratochwil: Es sind Ihre. Ich habe nur darauf gesessen. // They're yours. I have only been sitting on them.
+poldi: K. Vilma Sárk. Darf ich weiterraten? // K. Vilma Sárk. May I keep guessing?
+vilma: Raten Sie bitte weiter. Drei Jahre habe ich mich darauf gefreut, dass es jemand errät. // Please do keep guessing. I have looked forward to somebody guessing for three years.
+leni: Sie könnten es uns einfach sagen. // You could just tell us.
+vilma: Ja. Aber dann hätte ich es gesagt. So sagt es der Film. // Yes. But then I would have said it. This way the film says it.

@@ -28,7 +28,7 @@ const _wege = [
   Routes.start, '/titel', '/ermittlung/geschichte/01', '/ermittlung/ravensmoor/01', '/beschattung/mittwoch', '/geschichte/radio/1', Routes.klassik, Routes.cases, Routes.collection, Routes.online, //
   Routes.zeitung, '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', //
   Routes.puppenhaus, Routes.puppenrunde, Routes.ohrenzeuge, Routes.peilwagen, '${Routes.peilwagen}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, //
-  '/einsatz/ravensmoor_1', Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', //
+  '/einsatz/ravensmoor_1', Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.stummfilm, '${Routes.stummfilm}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', //
   Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.gemeinsam, //
   Routes.bunterabendTreffen, Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibi, Routes.augenzeuge, Routes.abendNeu, Routes.beitreten, //
   Routes.sammlung, Routes.sammlungDeck, Routes.profile, '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', //

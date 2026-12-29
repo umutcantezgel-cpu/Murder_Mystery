@@ -102,6 +102,25 @@ const Map<String, int> geraeuschNamen = {
   'geruecht_halb': 1,
   'geruecht_verdreht': 1,
   'druckmaschine': 1,
+  // Kurbel und Klavier.
+  'taste_kino_33': 1,
+  'taste_kino_39': 1,
+  'taste_kino_45': 1,
+  'taste_kino_51': 1,
+  'taste_kino_57': 1,
+  'taste_kino_63': 1,
+  'taste_kino_69': 1,
+  'taste_kino_75': 1,
+  'taste_kino_81': 1,
+  'taste_kino_87': 1,
+  'taste_kino_93': 1,
+  'kino_brennt': 1,
+  'kino_klebt': 1,
+  'kino_an': 1,
+  'kino_lacht': 3,
+  'kino_raunt': 2,
+  'kino_staunt': 2,
+  'kino_klatscht': 2,
   'faden_ab': 2,
   'faden_reisst': 2,
   'karte_ab': 3,
@@ -250,6 +269,9 @@ const Map<String, int> geraeuschNamen = {
 
 /// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`, `taste_rohr_<n>`, `taste_faden_<n>`).
 const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
+
+/// Dasselbe für das Kinoklavier (`taste_kino_<n>`): Es hat auch eine linke Hand.
+const List<int> kinotastenMitte = [33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].
 List<String> geraeuschDateien(String name) {

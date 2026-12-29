@@ -37,7 +37,7 @@ import 'tasten.dart';
 const _wege = [
   Routes.start, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', //
   Routes.puppenhaus, Routes.puppenrunde, Routes.ohrenzeuge, Routes.peilwagen, '${Routes.peilwagen}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, //
-  Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.geschichte, //
+  Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.stummfilm, '${Routes.stummfilm}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.geschichte, //
   Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.gemeinsam, Routes.bunterabendTreffen, //
   Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibi, Routes.augenzeuge, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, //
   Routes.profile, Routes.geruecht, Routes.hotel, Routes.hotelRunde, Routes.unruh, Routes.kasse, '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //

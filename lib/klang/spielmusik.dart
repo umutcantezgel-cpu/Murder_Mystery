@@ -35,6 +35,8 @@ const Map<String, Klangbild> spielKlang = {
   unruhAmSchrank: Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.32, atmosphaere: null),
   '/gemeinsam': Klangbild(musik: 'spiel_runde', pegel: 0.6, atmosphaere: 'atmo_buero'),
   '/kasse': Klangbild(musik: 'spiel_kasse', pegel: 0.6, atmosphaere: null),
+  // Einlass und Gespräche; sobald der Film läuft, spielt nur noch, wer am Klavier sitzt.
+  '/stummfilm': Klangbild(musik: 'spiel_kino', pegel: 0.5, atmosphaere: null),
 };
 
 /// Kein Ort, sondern ein Augenblick im bunten Abend: Jemand steht vor dem Vorhang und redet.

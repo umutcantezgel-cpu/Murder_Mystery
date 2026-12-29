@@ -15,6 +15,7 @@ import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
 import '../bunterabend/reihum_seite.dart';
 import '../bunterabend/seite.dart';
+import '../stummfilm/kino_seite.dart';
 import '../geruecht/geruecht_seite.dart';
 import '../geruecht/seite.dart';
 import '../hotel/hotel_seite.dart';
@@ -141,6 +142,9 @@ abstract final class Routes {
   static const altstadt = '/altstadt';
   static const ohrenzeuge = '/ohrenzeuge';
   static const aufSendung = '/auf-sendung';
+
+  /// Kurbel und Klavier: ein Stummfilmkino, Wien 1928.
+  static const stummfilm = '/stummfilm';
   static const peilwagen = '/peilwagen';
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
@@ -333,6 +337,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         final q = s.uri.queryParameters, zurueck = _woher(s);
         return _fade(c, s, _zurueckNach(zurueck, AufSendungSeite(key: ValueKey(q['fall'] ?? q['band'] ?? q['tag']), los: q['los'] == '1', heute: q['tag'] == 'heute', fall: q['fall'], band: q['band'], von: q['von'], zurueck: zurueck)));
       },
+    ),
+    GoRoute(
+      path: Routes.stummfilm,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(_woher(s), KinoSeite(los: s.uri.queryParameters['los'] == '1', zurueck: _woher(s)))),
     ),
     GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(

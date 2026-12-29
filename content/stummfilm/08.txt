@@ -1,0 +1,165 @@
+titel Post vom Verleih // A Letter from the Distributor
+folge Unter der Stadt // Beneath the City
+plakat 1 36
+zeichen R
+leuchttisch 4 24 1 16 9 3
+falsch 4 44
+falsch 4 12
+
+== davor
+ort strasse
+erzaehler: Samstag, der vierundzwanzigste November. Der erste Schnee, und im Briefkasten ein Kuvert mit Goldrand. // Saturday, the twenty-fourth of November. The first snow, and in the letter box an envelope with a gold edge.
+ort kassa
+kment: „Uns ist zu Ohren gekommen, dass die Folgen bei Ihnen länger dauern als anderswo. Kleben Sie etwa beschädigte Bilder wieder ein?“ // "It has come to our ears that our episodes run longer at your house than elsewhere. Are you by any chance splicing damaged frames back in?"
+kratochwil: Nicht etwa. Mit bestem Leim. // By no chance. With the best glue.
+kment: „Sollte das zutreffen, sehen wir uns gezwungen, die letzten Folgen zurückzuhalten. Hochachtungsvoll.“ // "Should this be the case, we shall be forced to withhold the final episodes. Yours faithfully."
+poldi: Und jetzt? // So now what?
+kment: Jetzt lege ich den Brief unter das kurze Bein vom Klavier. Das wackelt seit Jahren. // Now I put this letter under the short leg of the piano. It has been wobbling for years.
+ort saal
+leni: Reihe drei, Platz eins. Heute hat sie den Hut abgenommen. // Row three, seat one. Tonight she took off her hat.
+
+== szene kanal gruen
+karte Unter der Stadt fließt noch eine Stadt. Dort unten gehört jedes Echo dem Grafen. // Beneath the city flows another city. Down there every echo belongs to the Count.
+laenge 80
+will geheimnis 3 schleichen 2 gruft 2 nacht 2
+pult mondschein automobil cancan
+kamera 8-72 1.2
+figur nachtigall 0.36 >
+figur spatz 0.22 >
+ding boot 0.3 y -0.02
+ding laterne 0.5
+0-80 spatz haelt laterne
+0-80 boot x 1.5
+0-80 nachtigall sitzt x 1.56 y 0.05
+0-24 spatz steht x 0.58 y 0.05
+! 24 tisch_wanne
+24-48 spatz horcht x 0.94 y 0.05
+30-40 nachtigall lauscht
+40-60 nachtigall sitzt
+48-64 spatz zeigt x 1.18 y 0.05
+! 56 aufhorchen
+60-80 nachtigall fuehlt
+64-80 spatz winkt x 1.42 y 0.05
+blende spatz
+
+== szene keller sepia
+karte Der Wächter der Stimmen hat einen leichten Schlaf. Bitte ganz, ganz sanft. // The guardian of the voices is a light sleeper. Very, very gently, please.
+laenge 80
+will wiege 3 nacht 2 erinnerung 2 schleichen 1
+pult wiegenlied tell cancan
+figur diener=kranich 0.62 <
+figur spatz 0.06 >
+figur nachtigall -0.1 >
+ding stuhl 0.62
+ding kerze 0.76
+ding eins=kaestchen 0.86 y 0
+ding zwei=kaestchen 0.92 y 0
+0 diener sitzt
+6 diener dirigiert
+12 diener sitzt
+0-16 spatz schleicht x 0.3
+8-24 nachtigall schleicht x 0.2
+! 24 eigen_schnief
+24 spatz erschrickt
+26 nachtigall horcht
+30 diener horcht
+pause 34-38
+38 diener sitzt
+40-54 spatz schleicht x 0.8 y 0
+40-56 nachtigall schleicht x 0.5
+56 nachtigall lauscht
+! 60 eigen_seufzt
+60 diener lacht
+64 diener sitzt
+64 spatz greift
+66-80 spatz haelt eins
+68-80 spatz schleicht x 0.3 <
+70-80 nachtigall schleicht x 0.1 <
+blende diener
+
+== szene keller rot
+karte Das achte Kästchen klemmt. Das achte Kästchen klemmt immer. // The eighth box is stuck. The eighth box is always stuck.
+laenge 64
+will komisch 3 gewusel 2 gefahr 2 verfolgung 1
+pult entertainer trauermarsch schwanensee
+figur spatz 0.4 >
+figur nachtigall 0.24 >
+figur diener=kranich 1.1 <
+ding kaestchen 0.56 y 0
+0 spatz greift
+! 4 ruettel
+8 spatz denkt
+10 nachtigall greift
+! 14 ruettel
+16 nachtigall denkt
+20-22 spatz springt x 0.54 y 0.12
+22 spatz springt y 0.1
+! 24 ruettel
+26 nachtigall lacht
+30-32 spatz faellt x 0.44 y 0
+32 spatz liegt
+! 34 hand_schnalle
+34 kaestchen dreh 20
+voegel 34-64
+36 spatz erschrickt
+36 nachtigall fuehlt
+40-48 diener laeuft x 0.8
+48 diener erschrickt
+! 50 scheppern
+50 diener droht
+52-62 nachtigall laeuft x -0.3 <
+54-64 spatz laeuft x -0.2 <
+blende diener
+
+== szene kanal nacht
+karte Die Elster öffnet das Wehr. Dann sieht sie, wer im Boot sitzt. // Magpie opens the sluice. Then she sees who is in the boat.
+laenge 88
+will sturm 3 gefahr 3 verfolgung 3 drama 2
+pult gewitter donau elise
+kamera 10-70 1.4
+figur elster 0.7 <
+figur nachtigall 0.24 >
+figur spatz 0.08 >
+ding boot 0.16 y -0.02
+0 elster greift
+! 6 tisch_kette
+6 elster zeigt <
+8-60 boot x 1.3
+0-8 nachtigall steht y 0.05
+0-8 spatz sitzt y 0.05
+8-60 nachtigall droht x 1.38 y 0.05
+8-60 spatz sitzt x 1.22 y 0.05
+16-20 elster erschrickt
+20-50 elster laeuft x 1.6 >
+! 24 tisch_wanne
+! 40 hand_platsch
+40-44 boot dreh 12
+44-48 boot dreh -8
+48-52 boot dreh 0
+52 elster greift <
+wirbel 58-64
+60-66 boot x 1.42
+60-66 nachtigall greift x 1.5 y 0.05
+60-66 spatz zittert x 1.34 y 0.05
+66 elster fuehlt
+66 nachtigall steht y 0.05
+72 elster zeigt >
+74-88 boot x 2.7
+74-88 nachtigall winkt x 2.78 y 0.05
+74-88 spatz winkt x 2.62 y 0.05
+blende elster
+
+== danach
+ort saal
+novotny: Beim Wiegenlied sind in Reihe sieben drei Leute eingeschlafen. Das ist ein Kompliment. // Three people in row seven fell asleep during the lullaby. That is a compliment.
+leni: Jetzt sage ich etwas, und Sie lachen nicht. Ich glaube, der Film erzählt, was wirklich passiert ist. // I'm going to say something, and you mustn't laugh. I think the film is telling us what really happened.
+poldi: Dass Vögel Boot fahren? // Birds in a boat?
+leni: Dass jemand einem anderen die Stimme wegnimmt und in eine Kiste sperrt. Und dann mit ihr angibt. // Somebody taking another person's voice and locking it in a box. And then showing off with it.
+kment: Der Graf Uhu trägt übrigens einen Pelzkragen. Ist das noch niemandem aufgefallen? // Count Owl wears a fur collar, by the way. Has nobody noticed?
+
+== schluss
+ort leuchttisch
+kratochwil: R. Vilma Sár. // R. Vilma Sár.
+kalmus: Und er hat es nicht bemerkt! Er hat sich selbst gesehen, acht Folgen lang, und hat gefragt, wer der gut aussehende Herr mit den Ohren ist. // And he never noticed! He watched himself for eight episodes and asked who the handsome gentleman with the ears was.
+leni: Deshalb hat er die Buchstaben schneiden lassen, aber den Uhu nicht. // That's why he had the letters cut out, but not the owl.
+kment: Folge neun soll am Donnerstag mit der Bahn kommen. Wenn sie kommt. // Episode nine is due by rail on Thursday. If it comes.
