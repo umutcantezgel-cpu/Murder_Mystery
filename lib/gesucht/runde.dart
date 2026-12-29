@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import '../geraet/schwerkraft.dart';
 import '../geraet/wach_bleiben.dart';
 import '../klang/klang.dart';
+import '../klang/regie.dart';
+import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
@@ -143,6 +145,7 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
     final jetzt = _rest.value.ceil();
     // So fein wie die Uhr zählt, bleibt am Ende kein Rest stehen.
     if (_rest.value < 0.001) return _ende();
+    if (jetzt < vorher) Musikregie.instanz.spieldruck(jetzt > 30 ? 0.4 : 1 - 0.02 * jetzt);
     if (jetzt < vorher && jetzt <= 10) {
       Klang.instanz.spiele('ticken', laut: jetzt <= 3 ? 1 : 0.7);
       Haptics.selection();
@@ -152,7 +155,7 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
   void _entscheide(bool richtig) {
     if (_lauf != _Lauf.laeuft || _pause || _blitz != null) return;
     treffer.add((nr: begriff, richtig: richtig));
-    Klang.instanz.spiele(richtig ? 'stempel' : 'blatt', laut: richtig ? 0.9 : 0.7);
+    Klang.instanz.spiele(richtig ? 'gesucht_richtig' : 'gesucht_weiter');
     richtig ? Haptics.heavy() : Haptics.light();
     setState(() => _blitz = richtig);
     _blitzt = Timer(_blitzdauer, () {
@@ -170,7 +173,7 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
     _blitzt?.cancel();
     // Was gerade noch auf der Stirn stand, kommt mit auf die Liste: Vielleicht rief es jemand im letzten Augenblick.
     if (_blitz == null) treffer.add((nr: begriff, richtig: false));
-    Klang.instanz.spiele('glocke', laut: 0.9);
+    Klang.instanz.spiele('gesucht_aus');
     Haptics.heavy();
     setState(() {
       _lauf = _Lauf.aus;
@@ -218,28 +221,31 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
   @override
   Widget build(BuildContext context) {
     final farbe = fachbild(widget.fach.id).farbe;
-    return MZurueck(
-      onZurueck: _halt,
-      child: Focus(
-        skipTraversal: true,
-        autofocus: true,
-        onKeyEvent: _taste,
-        child: Scaffold(
-          backgroundColor: Color.lerp(farbe, Colors.black, 0.35),
-          body: Stack(
-            children: [
-              Positioned.fill(
-                child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(radius: 1.1, colors: [Color.lerp(farbe, Colors.white, 0.1)!, Color.lerp(farbe, Colors.black, 0.45)!]))),
-              ),
-              Positioned.fill(
-                child: SafeArea(
-                  child: RotatedBox(
-                    quarterTurns: _drehung,
-                    child: Padding(padding: const EdgeInsets.all(14), child: _pause ? _pausiert(context) : _bild(context)),
+    return SpielMusik(
+      ort: gesuchtAnDerStirn,
+      child: MZurueck(
+        onZurueck: _halt,
+        child: Focus(
+          skipTraversal: true,
+          autofocus: true,
+          onKeyEvent: _taste,
+          child: Scaffold(
+            backgroundColor: Color.lerp(farbe, Colors.black, 0.35),
+            body: Stack(
+              children: [
+                Positioned.fill(
+                  child: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(radius: 1.1, colors: [Color.lerp(farbe, Colors.white, 0.1)!, Color.lerp(farbe, Colors.black, 0.45)!]))),
+                ),
+                Positioned.fill(
+                  child: SafeArea(
+                    child: RotatedBox(
+                      quarterTurns: _drehung,
+                      child: Padding(padding: const EdgeInsets.all(14), child: _pause ? _pausiert(context) : _bild(context)),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
