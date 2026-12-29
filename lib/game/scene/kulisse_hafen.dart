@@ -8,6 +8,7 @@ import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
 
+part 'kulisse_kanal.dart';
 part 'kulisse_see.dart';
 
 /// Räume, die schwimmen. Sie liegen im Wasser vor der Kaimauer.
@@ -25,9 +26,10 @@ final _mitRumpf = RegExp('barkasse|schlepper|kahn|faehre|boot|schiff');
 class Hafen {
   Hafen(this.map, this.reichweite, this.pal, this.deckkraft);
 
-  static Hafen? aus(MapDef map, String kulisse, ScenePalette pal, {int reichweite = 16, double Function(num d)? deckkraft}) => switch (kulisse) {
+  static Hafen? aus(MapDef map, String kulisse, ScenePalette pal, {int reichweite = 16, double Function(num d)? deckkraft, bool schnee = false}) => switch (kulisse) {
         'hafen' => Hafen(map, reichweite, pal, deckkraft ?? (_) => 1),
         'see' => See(map, reichweite, pal, deckkraft ?? (_) => 1),
+        'altstadt' when Stadtkanal.passt(map) => Stadtkanal(map, reichweite, pal, deckkraft ?? (_) => 1, schnee: schnee),
         _ => null,
       };
 
@@ -116,6 +118,7 @@ class Hafen {
   static void maleGelaender(Canvas c, int x, int y, int bits) {
     final pen = IsoPen(c, x.toDouble(), y.toDouble());
     if (bits & See.niedrig != 0) return See.maleBordrand(pen, bits);
+    if (bits & Stadtkanal.eisen != 0) return Stadtkanal.maleEisen(pen, bits);
     const lack = Color(0xFFD5DAD9), dunkel = Color(0xFF2A3238), rost = Color(0xFF8A5236);
     void lauf(double u0, double v0, double u1, double v1) {
       c.drawLine(pen.p(u0 + 0.12, v0 + 0.2, 0), pen.p(u1 + 0.12, v1 + 0.2, 0), pen.stroke(const Color(0x40000000), 3));
@@ -244,21 +247,24 @@ class Hafen {
     }
   }
 
-  /// Wasserfarbe als Netz: dunkel an den Mauern, draußen spiegelt sich der helle Himmel.
+  /// Wasserfarbe: dunkel an den Mauern, draußen spiegelt sich der helle Himmel.
+  Color _farbe(double x, double y) {
+    final t = (_weg(x, y) / 6.5).clamp(0.0, 1.0);
+    final q = x - y, s = x + y;
+    final wolke = 0.5 + 0.5 * math.sin(s * 0.62 + 1.3 * math.sin(q * 0.13)) * math.sin(q * 0.21 + s * 0.09);
+    var farbe = mix(_nah, _weit, 0.12 + 0.66 * math.sqrt(t));
+    farbe = mix(farbe, _himmel, (0.10 + 0.30 * wolke) * t);
+    farbe = mix(farbe, _gold, 0.42 * _sonne(x, y));
+    return mix(farbe, pal.fog, 0.1);
+  }
+
+  /// Malt die Kacheln als Netz in den Farben von [_farbe].
   void _flaeche(Canvas c, List<Pt> tiles) {
     const n = 2;
     final pos = Float32List(tiles.length * 12 * n * n);
     final farben = Int32List(tiles.length * 6 * n * n);
     var k = 0, f = 0;
-    int ecke(double x, double y) {
-      final t = (_weg(x, y) / 6.5).clamp(0.0, 1.0);
-      final q = x - y, s = x + y;
-      final wolke = 0.5 + 0.5 * math.sin(s * 0.62 + 1.3 * math.sin(q * 0.13)) * math.sin(q * 0.21 + s * 0.09);
-      var farbe = mix(_nah, _weit, 0.12 + 0.66 * math.sqrt(t));
-      farbe = mix(farbe, _himmel, (0.10 + 0.30 * wolke) * t);
-      farbe = mix(farbe, _gold, 0.42 * _sonne(x, y));
-      return mix(farbe, pal.fog, 0.1).toARGB32();
-    }
+    int ecke(double x, double y) => _farbe(x, y).toARGB32();
 
     for (final t in tiles) {
       for (var j = 0; j < n; j++) {
@@ -326,19 +332,19 @@ class Hafen {
     // Deckstein ringsum, auch am Fleet.
     final stein = mix(const Color(0xFF9A958B), pal.fog, 0.1);
     final rng = Rng(0x6b6169);
-    void deckstein(Rect f, bool laengs) {
-      c.drawRect(f.shift(laengs ? const Offset(0, -0.06) : const Offset(-0.06, 0)), Paint()..color = withAlpha(_schwarz, 0.3));
-      final bis = laengs ? f.width : f.height;
-      for (var s = 0.0; s < bis; s += 1.2) {
-        final e = math.min(bis, s + 1.17);
-        final q = laengs ? Rect.fromLTRB(f.left + s, f.top, f.left + e, f.bottom) : Rect.fromLTRB(f.left, f.top + s, f.right, f.top + e);
-        c.drawRect(q, Paint()..color = shade(stein, (rng.nextDouble() - 0.5) * 0.16));
-      }
-    }
+    _deckstein(c, Rect.fromLTRB(fleetOst.toDouble(), kaiSued - 0.34, kaiOst.toDouble(), kaiSued.toDouble()), true, stein, rng);
+    _deckstein(c, Rect.fromLTRB(kaiOst - 0.34, -r, kaiOst.toDouble(), kaiSued.toDouble()), false, stein, rng);
+    _deckstein(c, Rect.fromLTRB(fleetOst.toDouble(), fleetNord.toDouble(), fleetOst + 0.34, kaiSued.toDouble()), false, stein, rng);
+  }
 
-    deckstein(Rect.fromLTRB(fleetOst.toDouble(), kaiSued - 0.34, kaiOst.toDouble(), kaiSued.toDouble()), true);
-    deckstein(Rect.fromLTRB(kaiOst - 0.34, -r, kaiOst.toDouble(), kaiSued.toDouble()), false);
-    deckstein(Rect.fromLTRB(fleetOst.toDouble(), fleetNord.toDouble(), fleetOst + 0.34, kaiSued.toDouble()), false);
+  static void _deckstein(Canvas c, Rect f, bool laengs, Color stein, Rng rng) {
+    c.drawRect(f.shift(laengs ? const Offset(0, -0.06) : const Offset(-0.06, 0)), Paint()..color = withAlpha(_schwarz, 0.3));
+    final bis = laengs ? f.width : f.height;
+    for (var s = 0.0; s < bis; s += 1.2) {
+      final e = math.min(bis, s + 1.17);
+      final q = laengs ? Rect.fromLTRB(f.left + s, f.top, f.left + e, f.bottom) : Rect.fromLTRB(f.left, f.top + s, f.right, f.top + e);
+      c.drawRect(q, Paint()..color = shade(stein, (rng.nextDouble() - 0.5) * 0.16));
+    }
   }
 
   /// Quadermauer mit Reibhölzern, Leitern, Ringen und einem Streifen Tang.
@@ -616,6 +622,17 @@ class Hafen {
 
   /// Sonne auf dem Wasser, leises Schwappen an der Mauer und Möwen darüber.
   void leben(Canvas c, Rect cull, double t, {bool nacht = false}) {
+    _glitzern(c, cull, t, nacht);
+    for (var i = 0; i < kaiOst - fleetOst; i++) {
+      _schwapp(c, cull, t, fleetOst + i + 0.6, kaiSued.toDouble(), false, i, nacht);
+    }
+    for (var i = -reichweite; i < kaiSued; i++) {
+      _schwapp(c, cull, t, kaiOst.toDouble(), i + 0.4, true, i, nacht);
+    }
+    _kreisen(c, cull, t, nacht);
+  }
+
+  void _glitzern(Canvas c, Rect cull, double t, bool nacht) {
     final p = Paint();
     for (final (o, k, ph, gold) in _glitzer) {
       if (!cull.contains(o)) continue;
@@ -624,25 +641,26 @@ class Hafen {
       p.color = withAlpha(gold ? const Color(0xFFFFE9BE) : const Color(0xFFD5EBEE), (a - 0.35) * k * (nacht ? 0.5 : 1.1));
       c.drawOval(Rect.fromCenter(center: o, width: gold ? 9 : 7, height: gold ? 1.9 : 1.4), p);
     }
-    p
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
-      ..strokeCap = StrokeCap.round;
-    void schwapp(double x, double y, bool ost, int i) {
-      final a = math.sin(t * 1.1 + i * 1.7), k = deckkraft(_abstand(x, y));
-      if (a <= 0.1 || k < 0.2) return;
-      final o = Iso.toScreen(x, y, -tief - 0.03 - 0.05 * a);
-      if (!cull.contains(o)) return;
-      final l = 6 + 7 * a;
-      c.drawLine(o - Offset(l, ost ? -l / 2 : l / 2), o + Offset(l, ost ? -l / 2 : l / 2), p..color = withAlpha(const Color(0xFFE6F2F1), 0.32 * a * k * (nacht ? 0.5 : 1)));
-    }
+  }
 
-    for (var i = 0; i < kaiOst - fleetOst; i++) {
-      schwapp(fleetOst + i + 0.6, kaiSued.toDouble(), false, i);
-    }
-    for (var i = -reichweite; i < kaiSued; i++) {
-      schwapp(kaiOst.toDouble(), i + 0.4, true, i);
-    }
+  void _schwapp(Canvas c, Rect cull, double t, double x, double y, bool ost, int i, bool nacht) {
+    final a = math.sin(t * 1.1 + i * 1.7), k = deckkraft(_abstand(x, y));
+    if (a <= 0.1 || k < 0.2) return;
+    final o = Iso.toScreen(x, y, -tief - 0.03 - 0.05 * a);
+    if (!cull.contains(o)) return;
+    final l = 6 + 7 * a;
+    c.drawLine(
+      o - Offset(l, ost ? -l / 2 : l / 2),
+      o + Offset(l, ost ? -l / 2 : l / 2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..strokeCap = StrokeCap.round
+        ..color = withAlpha(const Color(0xFFE6F2F1), 0.32 * a * k * (nacht ? 0.5 : 1)),
+    );
+  }
+
+  void _kreisen(Canvas c, Rect cull, double t, bool nacht) {
     for (final (i, (x, y, r, um, ph)) in _moewen.indexed) {
       final w = t * 2 * math.pi / um + ph;
       final o = Iso.toScreen(x + r * math.cos(w), y + r * math.sin(w), 0.3 * math.sin(t * 0.5 + i));

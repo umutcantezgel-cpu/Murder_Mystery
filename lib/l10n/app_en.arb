@@ -3329,7 +3329,7 @@
   "@handgriff_magnet_hilfe": {
     "description": "Handgriff Magnet (im See angeln)"
   },
-  "handgriff_magnet_hilfe_suchen": "Put your finger in the water and guide the magnet across the bottom.",
+  "handgriff_magnet_hilfe_suchen": "Guide the magnet slowly across the bottom.",
   "@handgriff_magnet_hilfe_suchen": {
     "description": "Handgriff Magnet (im See angeln)"
   },
@@ -3753,7 +3753,7 @@
   "@handgriff_wandschrift_hilfe": {
     "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"
   },
-  "handgriff_wandschrift_staub": "There is dust on it. Wipe it off with your finger.",
+  "handgriff_wandschrift_staub": "There is dust on it. Wipe it off.",
   "@handgriff_wandschrift_staub": {
     "description": "Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)"
   },
@@ -4260,7 +4260,7 @@
   "@handgriff_kasse_tipp_haufen": {
     "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
   },
-  "handgriff_kasse_tipp_wische": "Drag your finger across the coins and they jump into their slots.",
+  "handgriff_kasse_tipp_wische": "Swipe across the coins and they jump into their slots.",
   "@handgriff_kasse_tipp_wische": {
     "description": "Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)"
   },
@@ -7030,6 +7030,51 @@
   "gesucht_zeile": "Phone to your forehead while everybody else waves their arms. Nod if you got it, tip your head back to skip.",
   "gesucht_marke": "Two people or more, one device",
   "gesucht_plakat_stand": "{n, plural, one{One poster is up already} other{{n} posters are up already}}",
+  "schach_frage": "A game of chess?",
+  "schach_frage_weiter": "Shall we finish our game?",
+  "schach_frage_heft": "May I see the chess corner?",
+  "schach_ecke": "The Chess Corner",
+  "schach_nummer": "Number {n} of {alle}",
+  "schach_matt_in": "{n, plural, =1{White to move and mate at once.} other{White to move and mate in {n}.}}",
+  "schach_naechste": "Next puzzle",
+  "schach_noch": "Another game",
+  "schach_rat": "Ask for advice",
+  "schach_zurueck": "Take back move",
+  "schach_figuren": "How the pieces move",
+  "schach_aufgeben": "Resign",
+  "schach_aufstehen": "Stand up",
+  "schach_stehen_lassen": "Continue later",
+  "schach_dran": "{farbe, select, weiss{Your move, with the light pieces.} other{Your move, with the dark pieces.}}",
+  "schach_denkt": "{name} is thinking.",
+  "schach_im_schach": "Check! Get your king to safety.",
+  "schach_matt_gewonnen": "Checkmate. You win.",
+  "schach_matt_verloren": "Checkmate. {name} wins.",
+  "schach_patt": "Stalemate. There is no move left, so nobody wins.",
+  "schach_zuwenig": "A draw. Nobody can mate with so few pieces.",
+  "schach_dreimal": "A draw. The same position has been on the board three times.",
+  "schach_lange": "A draw. Nothing has been captured for fifty moves.",
+  "schach_abgebrochen": "This game is over.",
+  "schach_bilanz": "Won {siege}, lost {niederlagen}, drawn {remis}",
+  "schach_verwandeln": "What shall the pawn become?",
+  "schach_brett": "Chessboard",
+  "schach_stein": "{figur, select, bauer{Pawn} springer{Knight} laeufer{Bishop} turm{Rook} dame{Queen} other{King}}, {farbe, select, weiss{light} other{dark}}, {feld}",
+  "schach_sonderregeln": "Castling: if king and rook are still on their starting squares, the king may move two squares towards the rook. The rook then jumps over him. There must be nothing between the two. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move. It then acts as if the other had only gone one square.",
+  "kanal_leine": "A line on the railing",
+  "kanal_angeln": "Fish",
+  "kanal_hinunter": "Lower the magnet",
+  "kanal_laterne": "The twenty-third lamp",
+  "kanal_titel": "Magnet fishing",
+  "kanal_auftrag": "Pull out whatever is down there. The heavier it is, the slower you go.",
+  "kanal_fang": "Your catch",
+  "kanal_fehlt_jemandem": "Somebody is surely missing this. It is in your bag.",
+  "kanal_schrott": "{n, plural, =1{One piece of scrap} other{{n} pieces of scrap}}",
+  "kanal_schrott_laterne": "Scrap for the lamp: {n} of {alle}",
+  "kanal_post": "A letter from the fishing club",
+  "kanal_aufmachen": "Open it",
+  "kanal_sammlung": "From the canal",
+  "kanal_noch_unten": "That is still down there.",
+  "kanal_zurueckgegeben": "Returned to {name}.",
+  "kanal_tipp": "Three lines hang from the railing down by the canal. Tap a find to look at it again.",
   "pass_titel": "Stowaways",
   "pass_unter": "There are guests without tickets at the captain’s table. Whoever lies gives themselves away.",
   "pass_zum_hafen": "To the harbour",

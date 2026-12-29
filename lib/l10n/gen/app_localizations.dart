@@ -17126,7 +17126,7 @@ abstract class L {
   /// Handgriff Magnet (im See angeln)
   ///
   /// In de, this message translates to:
-  /// **'Halt den Finger ins Wasser und führ den Magneten über den Grund.'**
+  /// **'Führ den Magneten langsam über den Grund.'**
   String get handgriff_magnet_hilfe_suchen;
 
   /// Handgriff Magnet (im See angeln)
@@ -17624,7 +17624,7 @@ abstract class L {
   /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
   ///
   /// In de, this message translates to:
-  /// **'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.'**
+  /// **'Da liegt Staub darüber. Wisch ihn weg.'**
   String get handgriff_wandschrift_staub;
 
   /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
@@ -18758,7 +18758,7 @@ abstract class L {
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
   ///
   /// In de, this message translates to:
-  /// **'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.'**
+  /// **'Wisch quer über die Münzen, dann springen sie in ihre Rinnen.'**
   String get handgriff_kasse_tipp_wische;
 
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
@@ -31126,6 +31126,276 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, one{Ein Steckbrief hängt schon} other{{n} Steckbriefe hängen schon}}'**
   String gesucht_plakat_stand(int n);
+
+  /// Antwort im Gespräch in der Altstadt: sich zusammen ans Schachbrett setzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Partie Schach?'**
+  String get schach_frage;
+
+  /// Antwort im Gespräch: eine angefangene Schachpartie fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen wir unsere Partie weiter?'**
+  String get schach_frage_weiter;
+
+  /// Antwort im Gespräch mit der Kioskfrau: Schachaufgaben in ihrem Rätselheft lösen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigen Sie mir die Schachecke?'**
+  String get schach_frage_heft;
+
+  /// Name der Seite mit Schachaufgaben im Rätselheft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schachecke'**
+  String get schach_ecke;
+
+  /// Welche Schachaufgabe gerade dran ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {alle}'**
+  String schach_nummer(int n, int alle);
+
+  /// Schachaufgabe: in so vielen Zügen matt setzen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Weiß zieht und setzt sofort matt.} other{Weiß zieht und setzt in {n} Zügen matt.}}'**
+  String schach_matt_in(int n);
+
+  /// Knopf: die nächste Schachaufgabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Aufgabe'**
+  String get schach_naechste;
+
+  /// Knopf nach einer Schachpartie: gleich noch eine spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Partie'**
+  String get schach_noch;
+
+  /// Knopf beim Schach: einen guten Zug gezeigt bekommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Um Rat fragen'**
+  String get schach_rat;
+
+  /// Knopf beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug zurücknehmen'**
+  String get schach_zurueck;
+
+  /// Knopf und Überschrift: Regeln für Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'So ziehen die Figuren'**
+  String get schach_figuren;
+
+  /// Knopf beim Schach: die Partie aufgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeben'**
+  String get schach_aufgeben;
+
+  /// Knopf: das Schachbrett verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get schach_aufstehen;
+
+  /// Knopf: das Schachbrett verlassen, die Partie bleibt stehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Später weiterspielen'**
+  String get schach_stehen_lassen;
+
+  /// Beim Schach: der Spieler ist an der Reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'{farbe, select, weiss{Du bist am Zug, mit den hellen Figuren.} other{Du bist am Zug, mit den dunklen Figuren.}}'**
+  String schach_dran(String farbe);
+
+  /// Beim Schach: der Gegner ist an der Reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} denkt nach.'**
+  String schach_denkt(String name);
+
+  /// Beim Schach: der eigene König ist bedroht.
+  ///
+  /// In de, this message translates to:
+  /// **'Schach! Bring deinen König in Sicherheit.'**
+  String get schach_im_schach;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt. Du hast gewonnen.'**
+  String get schach_matt_gewonnen;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt. {name} hat gewonnen.'**
+  String schach_matt_verloren(String name);
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Patt. Niemand kann mehr ziehen, also gewinnt niemand.'**
+  String get schach_patt;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Mit so wenigen Figuren setzt niemand mehr matt.'**
+  String get schach_zuwenig;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Dieselbe Stellung stand jetzt dreimal auf dem Brett.'**
+  String get schach_dreimal;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Fünfzig Züge lang wurde nichts geschlagen.'**
+  String get schach_lange;
+
+  /// Nach dem Aufgeben beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Partie ist zu Ende.'**
+  String get schach_abgebrochen;
+
+  /// Bilanz mit einem Schachgegner.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen {siege}, verloren {niederlagen}, unentschieden {remis}'**
+  String schach_bilanz(int siege, int niederlagen, int remis);
+
+  /// Beim Schach: Auswahl, wenn ein Bauer die letzte Reihe erreicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wird aus dem Bauern?'**
+  String get schach_verwandeln;
+
+  /// Für Bildschirmleser.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachbrett'**
+  String get schach_brett;
+
+  /// Für Bildschirmleser: eine Schachfigur und ihr Feld.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur, select, bauer{Bauer} springer{Springer} laeufer{Läufer} turm{Turm} dame{Dame} other{König}}, {farbe, select, weiss{hell} other{dunkel}}, {feld}'**
+  String schach_stein(String figur, String farbe, String feld);
+
+  /// Besondere Regeln beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Rochade: Stehen König und Turm noch am Anfang, darf der König zwei Felder auf den Turm zu. Der Turm springt dann über ihn. Zwischen den beiden muss alles frei sein. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen. Er tut dann so, als wäre der andere nur ein Feld gegangen.'**
+  String get schach_sonderregeln;
+
+  /// Name eines Dings am Kanal: Dort hängt ein Magnet an einer Leine.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Leine am Geländer'**
+  String get kanal_leine;
+
+  /// Aktion am Kanal: mit dem Magneten angeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Angeln'**
+  String get kanal_angeln;
+
+  /// Knopf am Kanal.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Magneten hinunterlassen'**
+  String get kanal_hinunter;
+
+  /// Eine Laterne, die nach und nach aus Schrott gebaut wird.
+  ///
+  /// In de, this message translates to:
+  /// **'Die dreiundzwanzigste Laterne'**
+  String get kanal_laterne;
+
+  /// Name der Aufgabe, bei der man alte Sachen aus dem Kanal zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'Magnetangeln'**
+  String get kanal_titel;
+
+  /// Anleitung beim Magnetangeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Hol heraus, was unten liegt. Je schwerer etwas ist, desto langsamer.'**
+  String get kanal_auftrag;
+
+  /// Überschrift: was man aus dem Kanal gezogen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Fang'**
+  String get kanal_fang;
+
+  /// Hinweis bei einem Fund, der jemandem in der Stadt gehört.
+  ///
+  /// In de, this message translates to:
+  /// **'Das fehlt bestimmt jemandem. Es ist in deiner Tasche.'**
+  String get kanal_fehlt_jemandem;
+
+  /// So viel Schrott ist heute dabei.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stück Schrott} other{{n} Stück Schrott}}'**
+  String kanal_schrott(int n);
+
+  /// Fortschritt: so viel Schrott hat Wanda schon für ihre Laterne.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrott für die Laterne: {n} von {alle}'**
+  String kanal_schrott_laterne(int n, int alle);
+
+  /// Überschrift über einem Brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Post vom Angelverein'**
+  String get kanal_post;
+
+  /// Knopf: eine eiserne Kassette öffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufmachen'**
+  String get kanal_aufmachen;
+
+  /// Überschrift im Notizbuch: die Sammlung der Funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus dem Kanal'**
+  String get kanal_sammlung;
+
+  /// Im Notizbuch bei einem Fund, den man noch nicht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Das liegt noch unten.'**
+  String get kanal_noch_unten;
+
+  /// Im Notizbuch bei einem Fund, den man zurückgebracht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgegeben an {name}.'**
+  String kanal_zurueckgegeben(String name);
+
+  /// Erklärung im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Leinen hängen unten am Kanal am Geländer. Tippe ein Fundstück an, um es dir noch einmal anzusehen.'**
+  String get kanal_tipp;
 
   /// No description provided for @pass_titel.
   ///

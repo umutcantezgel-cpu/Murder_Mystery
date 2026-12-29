@@ -10,6 +10,7 @@ import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
 import '../stil/widgets/m_abschnitt.dart';
 import '../stil/widgets/m_fokus_fang.dart';
+import '../stil/widgets/m_knopf.dart';
 import '../stil/widgets/roll_flaeche.dart';
 import 'rechner.dart';
 import 'schreibmaschine.dart';
@@ -298,7 +299,10 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
       return;
     }
     FokusRahmen.zeigen();
-    MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt)?.requestFocus();
+    final haupt = MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt), ziel = haupt?.context;
+    haupt?.requestFocus();
+    // Steht die Taste schon auf dem Knopf, gilt gleich der erste Druck.
+    if (ziel != null && ziel.findAncestorWidgetOfExactType<MKnopf>()?.taste == 'E') Actions.maybeInvoke(ziel, const ActivateIntent());
   }
 
   void _zurueck() {

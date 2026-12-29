@@ -98,7 +98,7 @@ class See extends Hafen {
         final linie = _uferlinie(_hang);
         c.clipPath(Path()..addPolygon([...linie, Offset(linie.last.dx, h + reichweite + 4.0), Offset(linie.first.dx, h + reichweite + 4.0)], true));
       }
-      _wasserflaeche(c, nah);
+      _flaeche(c, nah);
       for (final t in nah) {
         _wellen(c, t);
       }
@@ -118,37 +118,15 @@ class See extends Hafen {
     }
   }
 
-  void _wasserflaeche(Canvas c, List<Pt> tiles) {
-    const n = 2;
-    final pos = Float32List(tiles.length * 12 * n * n);
-    final farben = Int32List(tiles.length * 6 * n * n);
-    var k = 0, f = 0;
-    int ecke(double x, double y) {
-      final t = (_weg(x, y) / 5).clamp(0.0, 1.0);
-      final q = x - y, s = x + y;
-      final wolke = 0.5 + 0.5 * math.sin(s * 0.31 + 1.1 * math.sin(q * 0.11)) * math.sin(q * 0.17 + s * 0.07);
-      var farbe = mix(_flach, _tiefblau, math.sqrt(t));
-      farbe = mix(farbe, _spiegel, (0.05 + 0.2 * wolke) * t);
-      farbe = mix(farbe, _abendrot, 0.3 * _sonne(x, y));
-      return mix(farbe, pal.fog, 0.08).toARGB32();
-    }
-
-    for (final t in tiles) {
-      for (var j = 0; j < n; j++) {
-        for (var i = 0; i < n; i++) {
-          final x0 = t.x + i / n, y0 = t.y + j / n, x1 = x0 + 1 / n, y1 = y0 + 1 / n;
-          final a = ecke(x0, y0), b = ecke(x1, y0), d = ecke(x1, y1), e = ecke(x0, y1);
-          for (final (x, y, col) in [(x0 - 0.02, y0 - 0.02, a), (x1 + 0.02, y0 - 0.02, b), (x1 + 0.02, y1 + 0.02, d), (x0 - 0.02, y0 - 0.02, a), (x1 + 0.02, y1 + 0.02, d), (x0 - 0.02, y1 + 0.02, e)]) {
-            pos[k++] = x;
-            pos[k++] = y;
-            farben[f++] = col;
-          }
-        }
-      }
-    }
-    final v = Vertices.raw(VertexMode.triangles, pos, colors: farben);
-    c.drawVertices(v, BlendMode.dst, Paint());
-    v.dispose();
+  @override
+  Color _farbe(double x, double y) {
+    final t = (_weg(x, y) / 5).clamp(0.0, 1.0);
+    final q = x - y, s = x + y;
+    final wolke = 0.5 + 0.5 * math.sin(s * 0.31 + 1.1 * math.sin(q * 0.11)) * math.sin(q * 0.17 + s * 0.07);
+    var farbe = mix(_flach, _tiefblau, math.sqrt(t));
+    farbe = mix(farbe, _spiegel, (0.05 + 0.2 * wolke) * t);
+    farbe = mix(farbe, _abendrot, 0.3 * _sonne(x, y));
+    return mix(farbe, pal.fog, 0.08);
   }
 
   /// Windstille: wenige lange, flache Streifen statt Wellen.

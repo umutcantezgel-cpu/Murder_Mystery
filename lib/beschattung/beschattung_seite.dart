@@ -249,7 +249,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
       untertitel: a.untertitel,
       aktionen: [
         MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _raus),
-        MKnopf(key: const ValueKey('los'), text: l.beschattung_los, icon: Icons.directions_walk_rounded, ganzeWorte: true, onPressed: _los),
+        MKnopf(key: const ValueKey('los'), text: l.beschattung_los, icon: Icons.directions_walk_rounded, ganzeWorte: true, taste: 'E', onPressed: _los),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

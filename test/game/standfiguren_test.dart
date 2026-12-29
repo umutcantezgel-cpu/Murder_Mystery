@@ -15,10 +15,10 @@ void main() {
   Rect feld(Offset o) => Rect.fromLTRB(o.dx - 24, o.dy - 80, o.dx + 24, o.dy + 10);
 
   /// Ein Bild mit [leute]; gibt zurück, wer dabei neu gemalt wurde.
-  Set<String> bild(Standfiguren s, Iterable<String> leute, {double zeichnet = 5, Object stand = 0, double blick = 0, bool starr = false}) {
+  Set<String> bild(Standfiguren s, Iterable<String> leute, {double zeichnet = 5, bool geht = false, Object stand = 0, double blick = 0, bool starr = false}) {
     final neu = <String>{};
     final c = leinwand();
-    s.beginne(c, zeichnet);
+    s.beginne(c, zeichnet, geht: geht);
     for (final (i, id) in leute.indexed) {
       final o = Offset(i * 40, 100);
       // Zwei bewegte Stellen können dieselbe Figur zeigen.
@@ -43,6 +43,7 @@ void main() {
     }
     expect(bild(s, alle, zeichnet: 40), hasLength(1), reason: 'ein langsamer Rechner malt weniger');
     expect([for (var i = 0; i < 4; i++) bild(s, alle, zeichnet: 90).length], unorderedEquals([0, 0, 1, 1]));
+    expect([for (var i = 0; i < 10; i++) bild(s, alle, zeichnet: 40, geht: true).length].reduce((a, b) => a + b), 2, reason: 'erst die eigenen Schritte');
     s.vergiss();
   });
 

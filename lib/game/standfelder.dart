@@ -22,21 +22,22 @@ class Standfelder {
     _bild++;
     _da.removeWhere((_, f) {
       final weg = f.gezeigt < _bild - 1;
-      if (weg) f.bild?.dispose();
+      if (weg) f.loesche();
       return weg;
     });
     _dran
       ..clear()
-      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet <= 25 ? 2 : (geht ? (_bild % 4 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1))));
+      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet <= 25 ? 2 : (geht ? (_bild % 10 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1))));
   }
 
   /// Zeigt [feld] aus dem aufgehobenen Bild. [stand] nennt alles, was man sofort sehen muss, [dichte] die Bildpunkte je
-  /// Welt-Bildpunkt. `false` heißt, dass keines entstehen konnte und der Aufrufer selbst malt.
-  bool zeige(Canvas c, Rect feld, List<Object?> stand, double dichte, void Function(Canvas c) malen) {
+  /// Welt-Bildpunkt. Mit [licht] liegt gleich das feste Licht der Nacht darauf. `false` heißt, dass keines entstehen konnte
+  /// und der Aufrufer selbst malt.
+  bool zeige(Canvas c, Rect feld, List<Object?> stand, double dichte, void Function(Canvas c) malen, {({int stand, void Function(Canvas c) lege})? licht}) {
     final f = (_da[feld] ??= _Feld())..gezeigt = _bild;
     // Im selben Raster wie die Stücke des Ortes: So sieht man die Naht nicht.
     final ecke = Offset((feld.left * dichte).floorToDouble(), (feld.top * dichte).floorToDouble()) / dichte;
-    if (f.bild == null || _dran.contains(feld) || !listEquals(f.stand, stand)) {
+    Image? bild(void Function(Canvas c) malen) {
       final aufnahme = PictureRecorder();
       malen(
         Canvas(aufnahme)
@@ -44,15 +45,20 @@ class Standfelder {
           ..translate(-ecke.dx, -ecke.dy),
       );
       final p = aufnahme.endRecording();
-      f.bild?.dispose();
-      f.bild = null;
       try {
-        f.bild = p.toImageSync(((feld.right - ecke.dx) * dichte).ceil(), ((feld.bottom - ecke.dy) * dichte).ceil());
+        return p.toImageSync(((feld.right - ecke.dx) * dichte).ceil(), ((feld.bottom - ecke.dy) * dichte).ceil());
       } catch (_) {
-        // Dann malt es eben der Aufrufer.
+        return null; // Dann malt es eben der Aufrufer.
       } finally {
         p.dispose();
       }
+    }
+
+    void lege(Canvas c, Image b) => c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), Rect.fromLTWH(ecke.dx, ecke.dy, b.width / dichte, b.height / dichte), _deckend);
+
+    if (f.bild == null || _dran.contains(feld) || !listEquals(f.stand, stand)) {
+      f.loesche();
+      f.bild = bild(malen);
       gemalt++;
       f
         ..stand = stand
@@ -60,8 +66,20 @@ class Standfelder {
     }
     final b = f.bild;
     if (b == null) return false;
-    c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), Rect.fromLTWH(ecke.dx, ecke.dy, b.width / dichte, b.height / dichte), _deckend);
-    return true;
+    if (licht == null) {
+      lege(c, b);
+      return true;
+    }
+    if (f.hell == null || f.hellFuer != licht.stand) {
+      f.hell?.dispose();
+      f.hellFuer = licht.stand;
+      f.hell = bild((c) {
+        lege(c, b);
+        licht.lege(c);
+      });
+    }
+    if (f.hell case final hell?) lege(c, hell);
+    return f.hell != null;
   }
 
   static final _deckend = Paint()
@@ -72,7 +90,7 @@ class Standfelder {
   /// Vergisst alle, etwa an einem anderen Ort.
   void vergiss() {
     for (final f in _da.values) {
-      f.bild?.dispose();
+      f.loesche();
     }
     _da.clear();
     _dran.clear();
@@ -82,7 +100,17 @@ class Standfelder {
 class _Feld {
   Image? bild;
 
+  /// Dasselbe im Licht der Nacht und für welches.
+  Image? hell;
+  int hellFuer = 0;
+
   /// In welchem Bild zuletzt gemalt und gezeigt.
   int gemalt = -1, gezeigt = 0;
   List<Object?> stand = const [];
+
+  void loesche() {
+    bild?.dispose();
+    hell?.dispose();
+    bild = hell = null;
+  }
 }

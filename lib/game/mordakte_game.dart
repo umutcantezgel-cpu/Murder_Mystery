@@ -330,6 +330,8 @@ class MordakteGame extends Game with KeyboardEvents {
   final Set<void Function(Canvas c)> _ruhende = {};
   int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
+  _Nachtlicht? _nacht;
+  bool _lichtLiegt = false;
   final Map<(int, int), bool> _innenZellen = {};
   double _lichtGeprueft = -1, _wuenscheErfuellt = -1;
 
@@ -552,7 +554,8 @@ class MordakteGame extends Game with KeyboardEvents {
   bool _geheHin(TileGrid grid, (String, Offset)? ziel, Offset w) {
     // Eigene Zeichen der Szene: Sie führt den Detektiv selbst hin.
     if (_wegzeichen case final z? when ziel != null && z.wegzeichen.any((x) => x.id == ziel.$1 && !x.laufen)) return z.wegzeichenGewaehlt(ziel.$1);
-    final weg = _wegZu(grid, w, nah: ziel != null);
+    var weg = ziel == null ? null : _wegZu(grid, w, nah: true);
+    if (ziel == null) (w, weg) = _zuFuss(grid, w);
     if (weg == null) return false;
     _tippWeg = weg;
     _tippAktion = ziel?.$1;
@@ -567,6 +570,37 @@ class MordakteGame extends Game with KeyboardEvents {
     if (weg.isEmpty && ziel != null) _tippAnkunft();
     return true;
   }
+
+  /// Der Weg zum angeklickten Boden. Wer eine Hauswand, ein Dach oder ein Möbel anklickt, meint den Boden davor: Von dort
+  /// geht es auf dem Bildschirm senkrecht nach unten, bis man stehen kann. Beim Wasser hinter der Kaimauer oder der Wand vor
+  /// der eigenen Stube zählt der Boden darüber, wenn der Weg dorthin deutlich kürzer ist.
+  (Offset, List<Offset>?) _zuFuss(TileGrid grid, Offset w) {
+    if (grid.canStand(w.dx, w.dy, Tuning.playerRadius)) return (w, _wegZu(grid, w, nah: false));
+    (Offset, List<Offset>, double)? bester;
+    for (final (richtung, umweg) in const [(1.0, 0.0), (-1.0, 3.0)]) {
+      for (var t = 0.25; t <= _wandhoch; t += 0.25) {
+        final p = w.translate(t * richtung, t * richtung);
+        if (!grid.canStand(p.dx, p.dy, Tuning.playerRadius)) continue;
+        final weg = _wegZu(grid, p, nah: false);
+        // Ein verschlossener Raum dazwischen: gleich eine Kachel weiter.
+        if (weg == null) {
+          t += 0.75;
+          continue;
+        }
+        var laenge = umweg, von = Offset(_px, _py);
+        for (final q in weg) {
+          laenge += (q - von).distance;
+          von = q;
+        }
+        if (bester == null || laenge < bester.$3) bester = (p, weg, laenge);
+        break;
+      }
+    }
+    return bester == null ? (w, _wegZu(grid, w, nah: false)) : (bester.$1, bester.$2);
+  }
+
+  /// So weit reicht die höchste Hauswand über ihren Fuß hinaus, in Kacheln.
+  static const _wandhoch = 9.0;
 
   // --- Hinterhergehen -------------------------------------------------------
 
@@ -1036,20 +1070,43 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Ein Schritt der frei gesteuerten Figur um ([dx], [dy]) mit Kollision.
-  /// An einer Kante gleitet sie nur, wenn die gesperrte Komponente klein ist
-  /// (unter 30 %); sonst geht sie bis an die Kante heran und bleibt stehen.
+  /// „Hoch“ und „rechts“ auf dem Bildschirm sind Diagonalen der Karte, jede Wand
+  /// liegt also schräg dazu: Statt an ihr zu kleben, läuft die Figur an ihr
+  /// entlang. Wer gerade auf eine Tür oder Hausecke zuhält und sie knapp
+  /// verfehlt, rückt von selbst auf die Öffnung.
   (double, double) _gehe(TileGrid grid, double dx, double dy) {
     const r = Tuning.playerRadius;
     final len = math.sqrt(dx * dx + dy * dy);
     if (len < 1e-9) return (_px, _py);
     if (grid.freieBahn(_px, _py, _px + dx, _py + dy, r)) return (_px + dx, _py + dy);
-    if (dy.abs() / len < 0.3 && grid.freieBahn(_px, _py, _px + dx, _py, r)) return (_px + dx, _py);
-    if (dx.abs() / len < 0.3 && grid.freieBahn(_px, _py, _px, _py + dy, r)) return (_px, _py + dy);
+    final ax = dx.abs() / len, ay = dy.abs() / len;
+    // An einer Ecke, wo beides ginge, bleibt sie auf ihrer Seite.
+    for (final quer in _entlangX ? const [false, true] : const [true, false]) {
+      final a = quer ? ay : ax;
+      if (a < 0.3) continue;
+      final weit = len * math.max(a, 0.85);
+      final nx = quer ? _px : _px + weit * dx.sign, ny = quer ? _py + weit * dy.sign : _py;
+      if (!grid.freieBahn(_px, _py, nx, ny, r)) continue;
+      _entlangX = !quer;
+      return (nx, ny);
+    }
+    if (math.min(ax, ay) < 0.1) {
+      final laengsX = ax > ay;
+      final vx = laengsX ? dx.sign * 0.5 : 0.0, vy = laengsX ? 0.0 : dy.sign * 0.5;
+      for (final o in const [0.08, -0.08, 0.16, -0.16, 0.24, -0.24, 0.32, -0.32, 0.4, -0.4]) {
+        final ox = laengsX ? 0.0 : o, oy = laengsX ? o : 0.0;
+        if (!grid.freieBahn(_px, _py, _px + ox, _py + oy, r) || !grid.freieBahn(_px + ox, _py + oy, _px + ox + vx, _py + oy + vy, r)) continue;
+        final k = math.min(1.0, len * 0.85 / o.abs());
+        return (_px + ox * k, _py + oy * k);
+      }
+    }
     for (var k = 0.5; k > 0.05; k /= 2) {
       if (grid.freieBahn(_px, _py, _px + dx * k, _py + dy * k, r)) return (_px + dx * k, _py + dy * k);
     }
     return (_px, _py);
   }
+
+  bool _entlangX = true;
 
   /// Steht die eigene Figur nicht frei (Entwicklerposition, Korrektur in eine
   /// Wand), rückt sie auf die Mitte der nächsten begehbaren Kachel. Sie läuft
@@ -1636,6 +1693,9 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   // --- Hinlenken bei Untätigkeit (M5) ---
+  /// Der Detektiv geht oder will gehen, auch wenn gerade eine Bank im Weg steht.
+  bool get _unterwegs => _moveAmt > 0.3 || _tempo > 0.3;
+
   double _untaetig = 0;
   Offset? _leuchtZiel;
 
@@ -1987,9 +2047,11 @@ class MordakteGame extends Game with KeyboardEvents {
         final step = speed * dt;
         final (nx, ny) = weg != null ? _folgeWeg(grid, weg, step) : _gehe(grid, dir.dx / dl * step, dir.dy / dl * step);
         moved = dist(nx, ny, _px, _py);
+        // An einer Wand entlang schaut sie dorthin, wo sie läuft.
+        final (bx, by) = weg == null && moved > step * 0.6 ? (nx - _px, ny - _py) : (dir.dx, dir.dy);
         _px = nx;
         _py = ny;
-        _pf = _lerpAngle(_pf, math.atan2(dir.dy, dir.dx), math.min(1.0, dt * 16));
+        _pf = _lerpAngle(_pf, math.atan2(by, bx), math.min(1.0, dt * 16));
       }
     }
     _pruefeHaengen(grid, dt, aktiv: canMove && weg != null);
@@ -2793,6 +2855,8 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;
+    _nacht = fertig ? _nachtlicht(scene, szLicht, phase, cull, t, aussen: umgUnten) : null;
+    _lichtLiegt = false;
     if (fertig) {
       final steht = _zeichneFertig(canvas, sb, scene, cv, view, cull, dinge, umg: umg == null ? null : rand, randUnten: umgUnten, tag: tag, schleier: tag ? _tagschleier(szLicht, s) : 0);
       if (!steht) return canvas.restore();
@@ -3221,30 +3285,7 @@ class MordakteGame extends Game with KeyboardEvents {
         ? LightMode.council
         : LightMode.day;
     final fertig = mitStandbild && (_standbild?.fertig ?? false);
-    if (fertig && lightMode != LightMode.day) {
-      _zeichneRuhigesLicht(
-        canvas,
-        view.inflate(4),
-        scene,
-        mode: lightMode,
-        darkness: lightMode == LightMode.night ? (1 - s.theme.nightAmbient).clamp(0.3, 0.97) : 0.42,
-        lights: _lights(lightMode),
-        glows: _glows(scene, cull, t),
-        flash: _flash,
-        aussen: aussen != null,
-        festes: (alles) => (
-          lights: const [],
-          litRooms: [
-            for (final r in s.map.rooms)
-              if (r.lit) r,
-          ],
-          glows: _glows(scene, alles, 0),
-          fenster: _fensterLicht(scene, alles),
-          fensterFarbe: _fensterFarbe(scene, tag: false),
-        ),
-      );
-      return;
-    }
+    if (_nacht case final nacht? when fertig) return _zeichneRuhigesLicht(canvas, view.inflate(4), scene, nacht);
     _lighting!.render(
       canvas,
       view.inflate(4),
@@ -3723,51 +3764,21 @@ class MordakteGame extends Game with KeyboardEvents {
 
   void _renderSzenenLicht(Canvas canvas, Rect view, StaticScene scene, SzenenLicht l, Rect cull, double t, void Function(Canvas)? aussen) {
     final modus = szenenLichtModus(l);
-    final lights = <SceneLight>[];
-    if (modus.taschenlampe && _hasPos) {
-      lights.add(SceneLight(_px, _py, Tuning.nightLightRadius, cone: _pf));
-      lights.add(SceneLight(_px, _py, 1.2, strength: 0.75));
-    }
-    // Tagsüber sind Laternen und das Glühen der Kulisse aus (M7b); die Lichtpunkte der Szene bleiben.
-    final glows = modus.laternen ? _glows(scene, cull, t) : <GlowLight>[];
-    laternenGezeichnet = glows.length;
-    for (final p in l.punkte) {
-      final seed = (p.x * 3 + p.y * 7).round();
-      final fl = 1 - p.flackern * 0.3 * (0.5 + 0.5 * math.sin(t * 7 + seed) * math.sin(t * 4.1 + seed * 2));
-      lights.add(SceneLight(p.x, p.y, p.radius, strength: 0.85 * fl, farbe: p.farbe, fest: true));
-      glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl, grundRadius: p.radius * 0.55));
-    }
     final fertig = mitStandbild && (_standbild?.fertig ?? false);
-    final helle = [
-      for (final r in scene.scenario.map.rooms)
-        if (l.helleRaeume.contains(r.id)) r,
-    ];
-    if (fertig && modus.mode != LightMode.day) {
-      _zeichneRuhigesLicht(
-        canvas,
-        view.inflate(4),
-        scene,
-        mode: modus.mode,
-        darkness: modus.darkness,
-        lights: [for (final q in lights) if (!q.fest) q],
-        glows: glows,
-        aussen: aussen != null,
-        festes: (alles) => (
-          lights: [for (final p in l.punkte) SceneLight(p.x, p.y, p.radius, strength: 0.85 * (1 - p.flackern * 0.12), farbe: p.farbe, fest: true)],
-          litRooms: helle,
-          glows: [..._glows(scene, alles, 0), for (final p in l.punkte) GlowLight(p.x, p.y, p.z, p.radius * 0.55, p.farbe, 1 - p.flackern * 0.12)],
-          fenster: [..._fensterLicht(scene, alles), if (l.wandlampen) ..._wandLicht(scene, alles)],
-          fensterFarbe: _fensterFarbe(scene, tag: false),
-        ),
-      );
+    if (_nacht case final nacht? when fertig) {
+      _zeichneRuhigesLicht(canvas, view.inflate(4), scene, nacht);
     } else {
+      final (lights, glows) = _szenenLichter(scene, l, cull, t);
       _lighting!.render(
         canvas,
         view.inflate(4),
         mode: modus.mode,
         darkness: modus.darkness,
         lights: lights,
-        litRooms: helle,
+        litRooms: [
+          for (final r in scene.scenario.map.rooms)
+            if (l.helleRaeume.contains(r.id)) r,
+        ],
         glows: glows,
         flash: 0,
         dayTint: fertig ? 0 : modus.dayTint,
@@ -3813,6 +3824,26 @@ class MordakteGame extends Game with KeyboardEvents {
       _inHaltung(canvas, n.id, o, (hocke) => _fig.standing(canvas, o, look, facing: tr.facing, walk: tr.walk, moveAmt: tr.move, shadow: false, hocke: hocke));
       canvas.restore();
     }
+  }
+
+  /// Die Lichter der Szene ([SzenenLicht]) und ihre Höfe.
+  (List<SceneLight>, List<GlowLight>) _szenenLichter(StaticScene scene, SzenenLicht l, Rect cull, double t) {
+    final modus = szenenLichtModus(l);
+    final lights = <SceneLight>[];
+    if (modus.taschenlampe && _hasPos) {
+      lights.add(SceneLight(_px, _py, Tuning.nightLightRadius, cone: _pf));
+      lights.add(SceneLight(_px, _py, 1.2, strength: 0.75));
+    }
+    // Tagsüber sind Laternen und das Glühen der Kulisse aus (M7b); die Lichtpunkte der Szene bleiben.
+    final glows = modus.laternen ? _glows(scene, cull, t) : <GlowLight>[];
+    laternenGezeichnet = glows.length;
+    for (final p in l.punkte) {
+      final seed = (p.x * 3 + p.y * 7).round();
+      final fl = 1 - p.flackern * 0.3 * (0.5 + 0.5 * math.sin(t * 7 + seed) * math.sin(t * 4.1 + seed * 2));
+      lights.add(SceneLight(p.x, p.y, p.radius, strength: 0.85 * fl, farbe: p.farbe, fest: true));
+      glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl, grundRadius: p.radius * 0.55));
+    }
+    return (lights, glows);
   }
 
   // ---------------------------------------------------------------------------
@@ -4408,7 +4439,7 @@ class MordakteGame extends Game with KeyboardEvents {
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
     // Im Browser wird, wer nur dasteht, nicht in jedem Bild neu gemalt.
     final sparen = Schonung.an && _foto == null;
-    if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet);
+    if (sparen) _standfiguren.beginne(c, _anlauf.zeichnet, geht: _unterwegs);
     _ruhende.clear();
     // Was nur funkelt oder pulst, darf in einem aufgehobenen Feld liegen.
     void Function(Canvas c) ruht(void Function(Canvas c) malen) {

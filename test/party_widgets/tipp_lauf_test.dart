@@ -8,6 +8,7 @@ import 'dart:math' as math;
 
 import 'package:flame/game.dart' show Vector2;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/iso_math.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/party/karte_session.dart';
 import 'package:mordakte/party/sitzung.dart';
@@ -164,31 +165,97 @@ void main() {
     expect(geprueft, greaterThan(2));
   });
 
-  test('Joystick rastet auf Weltrichtungen und bleibt an der Wand stehen statt zu gleiten', () {
+  test('Wer schräg gegen eine Wand läuft, geht an ihr entlang und steht erst in der Ecke', () {
     final s = _sitzung('schlosskeller');
     final k = PartyKartenSession(s);
     addTearDown(k.dispose);
     final game = MordakteGame(session: k)..onGameResize(Vector2(390, 844));
     addTearDown(game.dispose);
     game.update(1 / 60);
-    final raster = TileGrid(s.daten.szenario.map);
-    // Bildschirm „hoch“ ist die Weltdiagonale (−1, −1): Die Figur läuft schräg,
-    // bis sie anstößt, und rutscht dann nicht an der Wand entlang.
-    game.stick = const Offset(0, -1);
-    final spur = <Offset>[game.eigenePosition];
-    for (var i = 0; i < 600; i++) {
+    final raster = TileGrid(s.daten.szenario.map), start = game.eigenePosition;
+    for (final stick in const [Offset(0, -1), Offset(1, 0), Offset(0, 1), Offset(-1, 0)]) {
+      k.setzeDetektiv(start.dx, start.dy);
       game.update(1 / 60);
-      final p = game.eigenePosition;
-      expect(raster.canStand(p.dx, p.dy, Tuning.playerRadius), isTrue, reason: 'Frame $i bei $p');
-      spur.add(p);
+      game.stick = stick;
+      final spur = <Offset>[start];
+      for (var i = 0; i < 900; i++) {
+        game.update(1 / 60);
+        final p = game.eigenePosition;
+        expect(raster.canStand(p.dx, p.dy, Tuning.playerRadius), isTrue, reason: 'Frame $i bei $p');
+        spur.add(p);
+      }
+      var gerade = 0;
+      for (var i = 1; i < spur.length; i++) {
+        final d = spur[i] - spur[i - 1];
+        if (d.distance < 1e-9) continue;
+        final schraeg = (d.dx.abs() - d.dy.abs()).abs() < 1e-9;
+        expect(schraeg || d.dx.abs() < 1e-9 || d.dy.abs() < 1e-9, isTrue, reason: 'Schritt $i: $d liegt auf keiner der acht Richtungen');
+        if (!schraeg) gerade++;
+        // Zurück geht es an der Wand nie.
+        expect((Iso.worldDirToScreen(d.dx, d.dy).dx * stick.dx + Iso.worldDirToScreen(d.dx, d.dy).dy * stick.dy), greaterThan(0));
+      }
+      expect(gerade, greaterThan(20), reason: '$stick: an der Wand geht es weiter');
+      expect(spur.last, spur[spur.length - 30], reason: '$stick: in der Ecke steht sie still und zittert nicht');
     }
-    for (var i = 1; i < spur.length; i++) {
-      final d = spur[i] - spur[i - 1];
-      if (d.distance < 1e-9) continue;
-      expect((d.dx - d.dy).abs(), lessThan(1e-9), reason: 'Schritt $i: $d ist nicht diagonal (Gleiten)');
+  });
+
+  test('Wer eine Tür knapp verfehlt, kommt trotzdem hindurch', () {
+    final s = _sitzung('schlosskeller');
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    final game = MordakteGame(session: k)..onGameResize(Vector2(1280, 720));
+    addTearDown(game.dispose);
+    game.update(1 / 60);
+    final map = s.daten.szenario.map, raster = TileGrid(map);
+    var durch = 0;
+    for (var y = 2; y < map.height - 2; y++) {
+      for (var x = 2; x < map.width - 2; x++) {
+        if (map.charAt(x, y) != TileChar.door) continue;
+        for (final (dx, dy) in const [(1, 0), (0, 1), (-1, 0), (0, -1)]) {
+          for (final o in const [-0.35, 0.35]) {
+            final von = Offset(x + 0.5 - dx * 1.1 + dy * o, y + 0.5 - dy * 1.1 + dx * o), nach = Offset(x + 0.5 + dx, y + 0.5 + dy);
+            if (!raster.canStand(von.dx, von.dy, Tuning.playerRadius) || !raster.freieBahn(x + 0.5 - dx, y + 0.5 - dy, nach.dx, nach.dy, Tuning.playerRadius)) continue;
+            k.setzeDetektiv(von.dx, von.dy);
+            game.stick = Offset.zero;
+            game.update(1 / 60);
+            game.stick = Iso.worldDirToScreen(dx.toDouble(), dy.toDouble()) / Iso.worldDirToScreen(dx.toDouble(), dy.toDouble()).distance;
+            for (var i = 0; i < 90; i++) {
+              game.update(1 / 60);
+            }
+            final p = game.eigenePosition;
+            expect((p.dx - x - 0.5) * dx + (p.dy - y - 0.5) * dy, greaterThan(0.45), reason: 'Tür ($x, $y) nach ($dx, $dy), $o daneben: steht bei $p');
+            durch++;
+          }
+        }
+      }
     }
-    expect(spur.last, isNot(spur.first), reason: 'die Figur ist gelaufen');
-    expect(spur[spur.length - 1], spur[spur.length - 30], reason: 'an der Wand steht sie still');
+    expect(durch, greaterThan(8));
+  });
+
+  test('Ein Klick auf Wand oder Möbel führt auf den Boden davor, kein Klick bleibt ohne Antwort', () {
+    final s = _sitzung('schlosskeller');
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    final game = MordakteGame(session: k)..onGameResize(Vector2(1280, 720));
+    addTearDown(game.dispose);
+    game.update(1 / 60);
+    final map = s.daten.szenario.map, raster = TileGrid(map), start = game.eigenePosition;
+    var geprueft = 0;
+    for (var y = 0; y < map.height; y++) {
+      for (var x = 0; x < map.width; x++) {
+        final w = Offset(x + 0.5, y + 0.5), punkt = game.worldToScreen(w.dx, w.dy);
+        if (raster.walkable(x, y) || game.zielUnter(punkt) != null || (w - start).distance > 8) continue;
+        k.setzeDetektiv(start.dx, start.dy);
+        game.update(1 / 60);
+        if (!game.tippen(game.worldToScreen(w.dx, w.dy))) fail('($x, $y): kein Weg');
+        final ende = game.tippWeg?.lastOrNull;
+        if (ende == null || game.zielUnter(game.worldToScreen(w.dx, w.dy)) != null) continue;
+        final d = ende - w;
+        expect((d.dx - d.dy).abs(), lessThan(1e-6), reason: '($x, $y): $ende liegt auf dem Bildschirm nicht darunter oder darüber');
+        geprueft++;
+      }
+    }
+    expect(geprueft, greaterThan(20));
   });
 
   test('aus einer Wand rückt die Figur auf freien Boden, statt ohne Kollision zu laufen', () {

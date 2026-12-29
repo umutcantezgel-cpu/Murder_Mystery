@@ -10466,7 +10466,7 @@ class LDe extends L {
 
   @override
   String get handgriff_magnet_hilfe_suchen =>
-      'Halt den Finger ins Wasser und führ den Magneten über den Grund.';
+      'Führ den Magneten langsam über den Grund.';
 
   @override
   String get handgriff_magnet_hilfe_hoch =>
@@ -10812,7 +10812,7 @@ class LDe extends L {
 
   @override
   String get handgriff_wandschrift_staub =>
-      'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.';
+      'Da liegt Staub darüber. Wisch ihn weg.';
 
   @override
   String get handgriff_wandschrift_falsch =>
@@ -11506,7 +11506,7 @@ class LDe extends L {
 
   @override
   String get handgriff_kasse_tipp_wische =>
-      'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.';
+      'Wisch quer über die Münzen, dann springen sie in ihre Rinnen.';
 
   @override
   String get handgriff_kasse_tipp_vergleiche =>
@@ -19333,6 +19333,197 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get schach_frage => 'Eine Partie Schach?';
+
+  @override
+  String get schach_frage_weiter => 'Spielen wir unsere Partie weiter?';
+
+  @override
+  String get schach_frage_heft => 'Zeigen Sie mir die Schachecke?';
+
+  @override
+  String get schach_ecke => 'Die Schachecke';
+
+  @override
+  String schach_nummer(int n, int alle) {
+    return 'Nummer $n von $alle';
+  }
+
+  @override
+  String schach_matt_in(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Weiß zieht und setzt in $n Zügen matt.',
+      one: 'Weiß zieht und setzt sofort matt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schach_naechste => 'Nächste Aufgabe';
+
+  @override
+  String get schach_noch => 'Noch eine Partie';
+
+  @override
+  String get schach_rat => 'Um Rat fragen';
+
+  @override
+  String get schach_zurueck => 'Zug zurücknehmen';
+
+  @override
+  String get schach_figuren => 'So ziehen die Figuren';
+
+  @override
+  String get schach_aufgeben => 'Aufgeben';
+
+  @override
+  String get schach_aufstehen => 'Aufstehen';
+
+  @override
+  String get schach_stehen_lassen => 'Später weiterspielen';
+
+  @override
+  String schach_dran(String farbe) {
+    String _temp0 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'Du bist am Zug, mit den hellen Figuren.',
+      'other': 'Du bist am Zug, mit den dunklen Figuren.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String schach_denkt(String name) {
+    return '$name denkt nach.';
+  }
+
+  @override
+  String get schach_im_schach => 'Schach! Bring deinen König in Sicherheit.';
+
+  @override
+  String get schach_matt_gewonnen => 'Schachmatt. Du hast gewonnen.';
+
+  @override
+  String schach_matt_verloren(String name) {
+    return 'Schachmatt. $name hat gewonnen.';
+  }
+
+  @override
+  String get schach_patt =>
+      'Patt. Niemand kann mehr ziehen, also gewinnt niemand.';
+
+  @override
+  String get schach_zuwenig =>
+      'Unentschieden. Mit so wenigen Figuren setzt niemand mehr matt.';
+
+  @override
+  String get schach_dreimal =>
+      'Unentschieden. Dieselbe Stellung stand jetzt dreimal auf dem Brett.';
+
+  @override
+  String get schach_lange =>
+      'Unentschieden. Fünfzig Züge lang wurde nichts geschlagen.';
+
+  @override
+  String get schach_abgebrochen => 'Diese Partie ist zu Ende.';
+
+  @override
+  String schach_bilanz(int siege, int niederlagen, int remis) {
+    return 'Gewonnen $siege, verloren $niederlagen, unentschieden $remis';
+  }
+
+  @override
+  String get schach_verwandeln => 'Was wird aus dem Bauern?';
+
+  @override
+  String get schach_brett => 'Schachbrett';
+
+  @override
+  String schach_stein(String figur, String farbe, String feld) {
+    String _temp0 = intl.Intl.selectLogic(figur, {
+      'bauer': 'Bauer',
+      'springer': 'Springer',
+      'laeufer': 'Läufer',
+      'turm': 'Turm',
+      'dame': 'Dame',
+      'other': 'König',
+    });
+    String _temp1 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'hell',
+      'other': 'dunkel',
+    });
+    return '$_temp0, $_temp1, $feld';
+  }
+
+  @override
+  String get schach_sonderregeln =>
+      'Rochade: Stehen König und Turm noch am Anfang, darf der König zwei Felder auf den Turm zu. Der Turm springt dann über ihn. Zwischen den beiden muss alles frei sein. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen. Er tut dann so, als wäre der andere nur ein Feld gegangen.';
+
+  @override
+  String get kanal_leine => 'Eine Leine am Geländer';
+
+  @override
+  String get kanal_angeln => 'Angeln';
+
+  @override
+  String get kanal_hinunter => 'Den Magneten hinunterlassen';
+
+  @override
+  String get kanal_laterne => 'Die dreiundzwanzigste Laterne';
+
+  @override
+  String get kanal_titel => 'Magnetangeln';
+
+  @override
+  String get kanal_auftrag =>
+      'Hol heraus, was unten liegt. Je schwerer etwas ist, desto langsamer.';
+
+  @override
+  String get kanal_fang => 'Dein Fang';
+
+  @override
+  String get kanal_fehlt_jemandem =>
+      'Das fehlt bestimmt jemandem. Es ist in deiner Tasche.';
+
+  @override
+  String kanal_schrott(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stück Schrott',
+      one: 'Ein Stück Schrott',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kanal_schrott_laterne(int n, int alle) {
+    return 'Schrott für die Laterne: $n von $alle';
+  }
+
+  @override
+  String get kanal_post => 'Post vom Angelverein';
+
+  @override
+  String get kanal_aufmachen => 'Aufmachen';
+
+  @override
+  String get kanal_sammlung => 'Aus dem Kanal';
+
+  @override
+  String get kanal_noch_unten => 'Das liegt noch unten.';
+
+  @override
+  String kanal_zurueckgegeben(String name) {
+    return 'Zurückgegeben an $name.';
+  }
+
+  @override
+  String get kanal_tipp =>
+      'Drei Leinen hängen unten am Kanal am Geländer. Tippe ein Fundstück an, um es dir noch einmal anzusehen.';
 
   @override
   String get pass_titel => 'Blinde Passagiere';
