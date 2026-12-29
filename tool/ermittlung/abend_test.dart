@@ -284,7 +284,12 @@ class _Abend {
           return true;
         }
       }
-      final liste = Scrollable.maybeOf(ort);
+      // Eine Reihe zum Wischen liegt oft selbst in einer Liste: die äußere rollen, wenn die ganze Reihe draußen ist.
+      var liste = Scrollable.maybeOf(ort);
+      for (var l = liste; l != null; l = Scrollable.maybeOf(l.context)) {
+        final s = l.context.findRenderObject()! as RenderBox, sicht = s.localToGlobal(Offset.zero) & s.size;
+        if (l.position.axis == Axis.vertical ? r.center.dy < sicht.top || r.center.dy > sicht.bottom : r.center.dx < sicht.left || r.center.dx > sicht.right) liste = l;
+      }
       if (liste == null) {
         // Noch in Bewegung oder unter einem Fenster, das gerade aufgeht.
         if (n > 8) return false;
