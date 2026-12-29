@@ -17126,7 +17126,7 @@ abstract class L {
   /// Handgriff Magnet (im See angeln)
   ///
   /// In de, this message translates to:
-  /// **'Halt den Finger ins Wasser und führ den Magneten über den Grund.'**
+  /// **'Führ den Magneten langsam über den Grund.'**
   String get handgriff_magnet_hilfe_suchen;
 
   /// Handgriff Magnet (im See angeln)
@@ -17624,7 +17624,7 @@ abstract class L {
   /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
   ///
   /// In de, this message translates to:
-  /// **'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.'**
+  /// **'Da liegt Staub darüber. Wisch ihn weg.'**
   String get handgriff_wandschrift_staub;
 
   /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
@@ -18758,7 +18758,7 @@ abstract class L {
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
   ///
   /// In de, this message translates to:
-  /// **'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.'**
+  /// **'Wisch quer über die Münzen, dann springen sie in ihre Rinnen.'**
   String get handgriff_kasse_tipp_wische;
 
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
@@ -29900,7 +29900,7 @@ abstract class L {
   /// Besondere Regeln beim Schach.
   ///
   /// In de, this message translates to:
-  /// **'Rochade: Stehen König und Turm noch am Anfang und ist zwischen ihnen frei, darf der König zwei Felder auf den Turm zu, und der Turm springt über ihn. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen, als wäre er nur eines gegangen.'**
+  /// **'Rochade: Stehen König und Turm noch am Anfang, darf der König zwei Felder auf den Turm zu. Der Turm springt dann über ihn. Zwischen den beiden muss alles frei sein. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen. Er tut dann so, als wäre der andere nur ein Feld gegangen.'**
   String get schach_sonderregeln;
 
   /// Name eines Dings am Kanal: Dort hängt ein Magnet an einer Leine.

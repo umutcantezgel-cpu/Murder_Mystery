@@ -10426,7 +10426,7 @@ class LEn extends L {
 
   @override
   String get handgriff_magnet_hilfe_suchen =>
-      'Put your finger in the water and guide the magnet across the bottom.';
+      'Guide the magnet slowly across the bottom.';
 
   @override
   String get handgriff_magnet_hilfe_hoch =>
@@ -10769,8 +10769,7 @@ class LEn extends L {
       'Drag the lantern across the wall. Tap what you are looking for.';
 
   @override
-  String get handgriff_wandschrift_staub =>
-      'There is dust on it. Wipe it off with your finger.';
+  String get handgriff_wandschrift_staub => 'There is dust on it. Wipe it off.';
 
   @override
   String get handgriff_wandschrift_falsch => 'That isn’t it. Look closely.';
@@ -11463,7 +11462,7 @@ class LEn extends L {
 
   @override
   String get handgriff_kasse_tipp_wische =>
-      'Drag your finger across the coins and they jump into their slots.';
+      'Swipe across the coins and they jump into their slots.';
 
   @override
   String get handgriff_kasse_tipp_vergleiche =>
@@ -18539,7 +18538,7 @@ class LEn extends L {
 
   @override
   String get schach_sonderregeln =>
-      'Castling: if king and rook are still on their starting squares and there is nothing between them, the king may move two squares towards the rook and the rook jumps over him. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move as if it had only gone one.';
+      'Castling: if king and rook are still on their starting squares, the king may move two squares towards the rook. The rook then jumps over him. There must be nothing between the two. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move. It then acts as if the other had only gone one square.';
 
   @override
   String get kanal_leine => 'A line on the railing';

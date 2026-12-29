@@ -304,6 +304,24 @@ class _MagnetState extends AufgabeZustand<Magnet> {
         c.drawPath(p, Paint()..color = f.withValues(alpha: 0.82));
       }
     }
+    // Was nicht bis zum Grund gesunken ist, hängt in einer langen Wasserpflanze.
+    for (final f in _spiel.funde.where((f) => f.ort.dy < 88)) {
+      final o = _bild(f.ort), u = Offset(o.dx - 5, _bodenBei(o.dx - w.left) + 6), h = (u.dy - o.dy) * 1.14;
+      final farbe = Color.lerp(const Color(0xFF2B6A44), const Color(0xFF6B9648), z.nextDouble())!;
+      Offset stiel(double t) => Offset(u.dx + 7 * math.sin(t * 5.2 + f.ort.dx) * t + 5 * t, u.dy - h * t);
+      final p = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..color = farbe.withValues(alpha: 0.9);
+      final n = (h / 9).ceil();
+      for (var i = 0; i < n; i++) {
+        final a = stiel(i / n), b = stiel((i + 1) / n), l = 13 * (1 - 0.55 * i / n);
+        c.drawLine(a, b, p..strokeWidth = 2.4 - 1.2 * i / n);
+        for (final seite in const [-1.0, 1.0]) {
+          c.drawLine(a, a + Offset(seite * l, -l * 0.55), p..strokeWidth = 1.5);
+        }
+      }
+    }
     // Seerosen von unten.
     for (var i = 0; i < 6; i++) {
       final links = i.isEven, x = links ? w.width * 0.02 + z.nextDouble() * w.width * 0.17 : w.width * 0.98 - z.nextDouble() * w.width * 0.17, r = 12 + z.nextDouble() * 13;

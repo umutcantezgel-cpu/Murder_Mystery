@@ -1037,20 +1037,43 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Ein Schritt der frei gesteuerten Figur um ([dx], [dy]) mit Kollision.
-  /// An einer Kante gleitet sie nur, wenn die gesperrte Komponente klein ist
-  /// (unter 30 %); sonst geht sie bis an die Kante heran und bleibt stehen.
+  /// „Hoch“ und „rechts“ auf dem Bildschirm sind Diagonalen der Karte, jede Wand
+  /// liegt also schräg dazu: Statt an ihr zu kleben, läuft die Figur an ihr
+  /// entlang. Wer gerade auf eine Tür oder Hausecke zuhält und sie knapp
+  /// verfehlt, rückt von selbst auf die Öffnung.
   (double, double) _gehe(TileGrid grid, double dx, double dy) {
     const r = Tuning.playerRadius;
     final len = math.sqrt(dx * dx + dy * dy);
     if (len < 1e-9) return (_px, _py);
     if (grid.freieBahn(_px, _py, _px + dx, _py + dy, r)) return (_px + dx, _py + dy);
-    if (dy.abs() / len < 0.3 && grid.freieBahn(_px, _py, _px + dx, _py, r)) return (_px + dx, _py);
-    if (dx.abs() / len < 0.3 && grid.freieBahn(_px, _py, _px, _py + dy, r)) return (_px, _py + dy);
+    final ax = dx.abs() / len, ay = dy.abs() / len;
+    // An einer Ecke, wo beides ginge, bleibt sie auf ihrer Seite.
+    for (final quer in _entlangX ? const [false, true] : const [true, false]) {
+      final a = quer ? ay : ax;
+      if (a < 0.3) continue;
+      final weit = len * math.max(a, 0.85);
+      final nx = quer ? _px : _px + weit * dx.sign, ny = quer ? _py + weit * dy.sign : _py;
+      if (!grid.freieBahn(_px, _py, nx, ny, r)) continue;
+      _entlangX = !quer;
+      return (nx, ny);
+    }
+    if (math.min(ax, ay) < 0.1) {
+      final laengsX = ax > ay;
+      final vx = laengsX ? dx.sign * 0.5 : 0.0, vy = laengsX ? 0.0 : dy.sign * 0.5;
+      for (final o in const [0.08, -0.08, 0.16, -0.16, 0.24, -0.24, 0.32, -0.32, 0.4, -0.4]) {
+        final ox = laengsX ? 0.0 : o, oy = laengsX ? o : 0.0;
+        if (!grid.freieBahn(_px, _py, _px + ox, _py + oy, r) || !grid.freieBahn(_px + ox, _py + oy, _px + ox + vx, _py + oy + vy, r)) continue;
+        final k = math.min(1.0, len * 0.85 / o.abs());
+        return (_px + ox * k, _py + oy * k);
+      }
+    }
     for (var k = 0.5; k > 0.05; k /= 2) {
       if (grid.freieBahn(_px, _py, _px + dx * k, _py + dy * k, r)) return (_px + dx * k, _py + dy * k);
     }
     return (_px, _py);
   }
+
+  bool _entlangX = true;
 
   /// Steht die eigene Figur nicht frei (Entwicklerposition, Korrektur in eine
   /// Wand), rückt sie auf die Mitte der nächsten begehbaren Kachel. Sie läuft
@@ -1991,9 +2014,11 @@ class MordakteGame extends Game with KeyboardEvents {
         final step = speed * dt;
         final (nx, ny) = weg != null ? _folgeWeg(grid, weg, step) : _gehe(grid, dir.dx / dl * step, dir.dy / dl * step);
         moved = dist(nx, ny, _px, _py);
+        // An einer Wand entlang schaut sie dorthin, wo sie läuft.
+        final (bx, by) = weg == null && moved > step * 0.6 ? (nx - _px, ny - _py) : (dir.dx, dir.dy);
         _px = nx;
         _py = ny;
-        _pf = _lerpAngle(_pf, math.atan2(dir.dy, dir.dx), math.min(1.0, dt * 16));
+        _pf = _lerpAngle(_pf, math.atan2(by, bx), math.min(1.0, dt * 16));
       }
     }
     _pruefeHaengen(grid, dt, aktiv: canMove && weg != null);

@@ -10466,7 +10466,7 @@ class LDe extends L {
 
   @override
   String get handgriff_magnet_hilfe_suchen =>
-      'Halt den Finger ins Wasser und führ den Magneten über den Grund.';
+      'Führ den Magneten langsam über den Grund.';
 
   @override
   String get handgriff_magnet_hilfe_hoch =>
@@ -10812,7 +10812,7 @@ class LDe extends L {
 
   @override
   String get handgriff_wandschrift_staub =>
-      'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.';
+      'Da liegt Staub darüber. Wisch ihn weg.';
 
   @override
   String get handgriff_wandschrift_falsch =>
@@ -11506,7 +11506,7 @@ class LDe extends L {
 
   @override
   String get handgriff_kasse_tipp_wische =>
-      'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.';
+      'Wisch quer über die Münzen, dann springen sie in ihre Rinnen.';
 
   @override
   String get handgriff_kasse_tipp_vergleiche =>
@@ -18595,7 +18595,7 @@ class LDe extends L {
 
   @override
   String get schach_sonderregeln =>
-      'Rochade: Stehen König und Turm noch am Anfang und ist zwischen ihnen frei, darf der König zwei Felder auf den Turm zu, und der Turm springt über ihn. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen, als wäre er nur eines gegangen.';
+      'Rochade: Stehen König und Turm noch am Anfang, darf der König zwei Felder auf den Turm zu. Der Turm springt dann über ihn. Zwischen den beiden muss alles frei sein. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen. Er tut dann so, als wäre der andere nur ein Feld gegangen.';
 
   @override
   String get kanal_leine => 'Eine Leine am Geländer';
