@@ -29,6 +29,7 @@ enum HandgriffArt {
 
   /// Papierstreifen ziehen, bis die richtige Frage dasteht, und sie jemandem stellen, der alles wörtlich nimmt.
   fragestreifen,
+  milchglas,
 
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,

@@ -16562,6 +16562,25 @@ class LDe extends L {
       'Auf diesem Streifen steht noch das falsche Stück.';
 
   @override
+  String get handgriff_milchglas_auftrag =>
+      'Stell dir vor, wie es von drinnen aussieht.';
+
+  @override
+  String get handgriff_milchglas_hilfe =>
+      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
+
+  @override
+  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
+
+  @override
+  String get handgriff_milchglas_fluestern =>
+      'Zieh den richtigen Zettel zum Schatten.';
+
+  @override
+  String get handgriff_milchglas_tipp =>
+      'Wer hier steht, den versteht man nicht.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override

@@ -1014,6 +1014,18 @@
    "was": "uhr",
    "farbe": "5A6B4F"
   },
+  "milchglas": {
+   "name": [
+    "Wer steht da?",
+    "Who is there?"
+   ],
+   "text": [
+    "Hinter Milchglas versteht man keine Sätze, nur Leute.",
+    "Through frosted glass you hear people, not sentences."
+   ],
+   "was": "schluessel",
+   "farbe": "6E7FA0"
+  },
   "fragestreifen": {
    "name": [
     "Die richtige Frage",

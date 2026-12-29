@@ -586,6 +586,20 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('schatten', 'wort', 'anfang', 'allein', 'damals', 'heute', 'falsch', 'stimmt') and szene['handgriff'] == 'milchglas':
+            if t.typ == 'schatten':
+                # `+schatten mandel`, darunter, was gerufen wird und was drinnen ankommt. `++wieder`: schaut noch einmal herein und sagt das
+                wieder = [zusammen(d, w.worte_text('')) for w in t.kinder if w.typ == 'wieder']
+                szene.setdefault('schatten', []).append({'id': t.id, 'text': zusammen(d, zeilen)} | ({'wieder': wieder[0]} if wieder else {}))
+            elif t.typ == 'wort':
+                # `+wort gut=ja` mit `# ` dem Satz auf dem Zettel. Unter einem falschen steht, warum er nichts nützt
+                gut = t.werte.get('gut') == 'ja'
+                if gut == bool(zeilen):
+                    raise Fehler(f'Zeile {t.nr}: `+wort` braucht `# ` und entweder gut=ja oder darunter, warum es nicht der Satz ist')
+                szene.setdefault('worte', []).append({'text': titel(t)} | ({'gut': True} if gut else {'sagt': zusammen(d, zeilen)}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('ding', 'anfang') and szene['handgriff'] == 'augen':
             # `+ding oeffner wann=damals`: Das fehlt jetzt. `wann=jetzt`: Das ist neu. Ohne `wann`: Es war immer da. Darunter, was gesagt wird
             if t.typ == 'anfang':
@@ -1063,6 +1077,12 @@ def handgriff(d, b, felder, kapitel):
             gebraucht.add(passt)
         if len(streifen) != 3 or len(gebraucht) != len(antworten):
             raise Fehler(f'Zeile {b.nr}: es braucht drei Streifen, und diese Antworten kommen nie vor: {[a["text"] for i, a in enumerate(antworten) if i not in gebraucht]}')
+    if szene['handgriff'] == 'milchglas':
+        ids = [s['id'] for s in szene.get('schatten', [])] + [szene.get('bleibt')]
+        if not 4 <= len(set(ids)) == len(ids) <= 8 or None in ids:
+            raise Fehler(f'Zeile {b.nr}: das Milchglas braucht drei bis sieben verschiedene `+schatten` und `$ bleibt`: {ids}')
+        if not 2 <= len(szene.get('worte', [])) <= 3 or sum('gut' in w for w in szene['worte']) != 1 or not szene.get('damals'):
+            raise Fehler(f'Zeile {b.nr}: das Milchglas braucht `+damals` und zwei oder drei `+wort`, genau eins davon mit gut=ja')
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')

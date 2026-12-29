@@ -1704,25 +1704,71 @@ Rieke Immel steht ganz hinten, den Brief in der Hand, den ganzen.
 +griff leise15 raetsel=r_glas15
 # Ihr etwas ins Ohr sagen
 = Whisper something in her ear
-@raetsel r_glas15 art=auswahl gibt=m_gesagt15
+@raetsel r_glas15 art=handgriff gibt=m_gesagt15
 # Durch eine geschlossene Tür
 = Through a closed door
-Was soll Rieke sagen?
-= What should Rieke say?
-$ loesung: [3]
-+optionen
-„Bitte unterschreiben Sie nicht!“
-= “Please don’t sign!”
-„Wir sagen alle Ja!“
-= “We’re all saying yes!”
-„Guten Morgen, Frau Zumbusch.“
-= “Good morning, Mrs. Zumbusch.”
-„Es war alles ein Irrtum. Ich kann es erklären.“
-= “It was all a mistake. I can explain.”
+Wen versteht man durch die Tür?
+= Who can you make out through the door?
 ? Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht.
 = You can’t make out sentences through a door. You can only make out who is standing there.
+? Das Kind kam immer vor der Schule. Jeden Morgen zur selben Zeit.
+= The child always came before school. Every morning at the same time.
 ! „Es ist gleich sechs Uhr abends“, flüstert Rieke. „Ich weiß“, sagst du.
 = “It’s nearly six in the evening,” Rieke whispers. “I know,” you say.
+$ handgriff: "milchglas"
+$ bleibt: "rieke"
++anfang
+Stell dir vor, du sitzt drinnen im Dunkeln. Draußen rufen alle durcheinander. Schick beiseite, wen man nicht versteht.
+= Imagine you are sitting inside in the dark. Outside they are all shouting at once. Send away anyone you can’t make out.
++schatten mandel
+„Wir sagen alle Ja!“, ruft Mandel. Drinnen kommt an: Wir klagen alle, ja!
+= “We’re all saying yes!” calls Mandel. What gets through is: We’re all paying less!
++schatten tietjen
+„Bitte unterschreiben Sie nicht!“, ruft Tietjen. Drinnen kommt an: Bitte schreiben Sie nicht!
+= “Please don’t sign!” calls Tietjen. What gets through is: Please resign!
++schatten grabowski
+„Ich kann alles erklären!“, ruft Grabowski. Drinnen kommt an: Ich will alle verklagen!
+= “I can explain!” calls Grabowski. What gets through is: I shall complain!
++schatten noack
+„Kein Schnee mehr!“, ruft Noack. Drinnen kommt an: Kein Geld mehr!
+= “No more snow!” calls Noack. What gets through is: Now you go!
++schatten jette
+„Wir mögen Sie!“, ruft Jette. Drinnen kommt an: Wir mögen nie!
+= “We like you!” calls Jette. What gets through is: Unlike you!
++schatten milo
+„Wir sind gar nicht wütend!“, ruft Milo. Drinnen kommt an: Wir sind wütend!
+= “We’re not angry at all!” calls Milo. What gets through is: We’re angry, all!
+++wieder
+Milo schaut noch einmal herein. „Ich wollte nur sehen, ob es geklappt hat.“
+= Milo looks in once more. “I only wanted to see if it worked.”
++falsch
+„Ich auch?“, fragt Rieke.
+= “Me too?” asks Rieke.
++allein
+Jetzt steht nur noch Rieke da. Von so vielen Sätzen ist die Scheibe beschlagen. Wisch sie frei.
+= Now only Rieke is standing there. All those sentences have fogged up the pane. Wipe it clear.
++damals
+Dieselbe Tür, fünfundzwanzig Jahre früher. Viertel nach sieben, zwei Zöpfe, eine Schultasche. Man sieht nur, wie sich ihr Mund bewegt.
+= The same door, twenty-five years earlier. A quarter past seven, two plaits, a school bag. All you can see is her mouth moving.
++heute
+Dann ist es wieder Abend. Draußen steht Rieke und weiß nicht, was sie sagen soll.
+= Then it is evening again. Outside stands Rieke, not knowing what to say.
++wort
+# „Guten Abend, Frau Zumbusch.“
+= “Good evening, Mrs. Zumbusch.”
+Das stimmt auf die Minute. Nur hat das durch dieses Glas noch nie jemand gesagt.
+= That is right to the minute. But nobody has ever said it through this glass.
++wort gut=ja
+# „Guten Morgen, Frau Zumbusch.“
+= “Good morning, Mrs. Zumbusch.”
++wort
+# „Hallo, ist da jemand?“
+= “Hello, is anybody there?”
+Das fragt sie sich seit Dezember auch.
+= She has been wondering about that herself since December.
++stimmt
+Da hebt drinnen jemand den Kopf.
+= And inside, somebody raises her head.
 
 @ereignis tuer15 wenn=m_gesagt15
 # Guten Morgen

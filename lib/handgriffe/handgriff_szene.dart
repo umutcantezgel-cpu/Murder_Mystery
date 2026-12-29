@@ -45,6 +45,7 @@ import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
 import 'maschine.dart';
+import 'milchglas.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
@@ -197,6 +198,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.augen => Augen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeitraffer => Zeitraffer(szene: szene, onFertig: onFertig, onZurueck: zurueck),

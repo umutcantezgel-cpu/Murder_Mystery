@@ -26657,6 +26657,36 @@ abstract class L {
   /// **'Auf diesem Streifen steht noch das falsche Stück.'**
   String get handgriff_fragestreifen_tipp;
 
+  /// Man sieht von innen auf das Milchglas einer Haustür, draußen stehen viele Leute
+  ///
+  /// In de, this message translates to:
+  /// **'Stell dir vor, wie es von drinnen aussieht.'**
+  String get handgriff_milchglas_auftrag;
+
+  /// Erste Hilfe beim Milchglas
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.'**
+  String get handgriff_milchglas_hilfe;
+
+  /// Die Scheibe ist beschlagen, man wischt sie mit dem Finger frei
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch die Scheibe frei.'**
+  String get handgriff_milchglas_wischen;
+
+  /// Auf Zetteln stehen Sätze, einen davon flüstert man dem Menschen hinter der Scheibe ins Ohr
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den richtigen Zettel zum Schatten.'**
+  String get handgriff_milchglas_fluestern;
+
+  /// Tipp beim Milchglas, der Schatten leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hier steht, den versteht man nicht.'**
+  String get handgriff_milchglas_tipp;
+
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///
   /// In de, this message translates to:

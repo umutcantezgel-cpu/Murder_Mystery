@@ -830,6 +830,32 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const milchglasSzene = <String, Object?>{
+  'handgriff': 'milchglas',
+  'id': 'milchglas',
+  'titel': 'Durch eine geschlossene Tür',
+  'bleibt': 'rieke',
+  'aussehen': {
+    'rieke': {'coat': '#6b5a3a', 'hair': '#3a2a22', 'gender': 'w'},
+    'milo': {'coat': '#a8542f', 'hair': '#b06a2c', 'build': 'child', 'gender': 'm'},
+  },
+  'falsch': 'Ich auch?',
+  'allein': 'Jetzt steht nur noch eine da.',
+  'damals': 'Dieselbe Tür, früher.',
+  'heute': 'Dann ist wieder Abend.',
+  'stimmt': 'Drinnen hebt jemand den Kopf.',
+  'schatten': [
+    {'id': 'mandel', 'text': 'Drinnen kommt an: Wir klagen alle!'},
+    {'id': 'noack', 'text': 'Drinnen kommt an: Kein Geld mehr!'},
+    {'id': 'milo', 'text': 'Drinnen kommt an: Wir sind wütend!', 'wieder': 'Milo schaut noch einmal herein.'},
+  ],
+  'worte': [
+    {'text': 'Guten Abend.', 'sagt': 'Das stimmt auf die Minute.'},
+    {'text': 'Guten Morgen.', 'gut': true},
+    {'text': 'Ist da jemand?', 'sagt': 'Das fragt sie sich auch.'},
+  ],
+};
+
 const fragestreifenSzene = <String, Object?>{
   'handgriff': 'fragestreifen',
   'id': 'fragestreifen',
