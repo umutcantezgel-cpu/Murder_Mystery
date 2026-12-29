@@ -1,0 +1,5 @@
+# Vier Gesichter mehr für große Runden. Die ersten acht sind die Stammgäste vom falschen Alibi.
+ilse | Ilse | Ilse | {"skin": "#d9a27c", "hair": "#5a3320", "coat": "#3f6d8c", "gender": "w", "hat": "none", "feature": "lange Locken", "clothing": "Blauer Pullover"}
+juri | Juri | Yuri | {"skin": "#8a5a3c", "hair": "#1a1412", "coat": "#6c7a2f", "gender": "m", "hat": "none", "feature": "kurzes Haar, Vollbart", "clothing": "Olivgrüne Jacke"}
+klara | Klara | Clara | {"skin": "#f0cdb0", "hair": "#b5482a", "coat": "#5b3a6e", "gender": "w", "hat": "none", "feature": "kurzer Haarschnitt, Brille", "clothing": "Violette Weste über weißer Bluse"}
+leopold | Leopold | Leopold | {"skin": "#e6bd98", "hair": "#8d8a86", "coat": "#7a2f2a", "gender": "m", "hat": "none", "feature": "Schnurrbart, Brille", "clothing": "Rotbraunes Sakko mit Fliege"}

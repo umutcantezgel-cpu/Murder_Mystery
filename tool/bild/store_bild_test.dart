@@ -26,6 +26,9 @@ import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
 import 'package:mordakte/gesucht/gesucht_seite.dart';
 import 'package:mordakte/gesucht/vorrat.dart';
+import 'package:mordakte/maulwurf/seite.dart';
+import 'package:mordakte/maulwurf/tisch.dart' show Maulwurfphase;
+import 'package:mordakte/maulwurf/vorrat.dart';
 import 'package:mordakte/passagiere/passagiere_seite.dart';
 import 'package:mordakte/passagiere/reise.dart' show Zeichen;
 import 'package:mordakte/passagiere/vorrat.dart';
@@ -390,6 +393,40 @@ void main() {
         await tippe('gesucht-abbruch');
         await tippe('gesucht-eintragen', 800);
       }
+    });
+    // Zwei saubere Karten und eine, bei der es rumpelt: Jemand am Tisch gräbt.
+    motiv('maulwurf', (w) async {
+      final (vorrat, alibi) = (await w.t.runAsync(() async => (await Maulwurfvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+      final wer = Grossetafel(alibi, vorrat).leute.entries.skip(2).take(7).toList(), runde = Reihumrunde([for (final (i, g) in wer.indexed) (id: 'platz$i', name: g.value.name, look: g.value.look)], spiel: RundenKapitel.spiel(RundenKapitel.maulwurf));
+      await w.zeige(AkteThema(akte: 'maulwurf', child: MaulwurfTisch(runde: runde, vorrat: vorrat)));
+      final seite = w.t.state<MaulwurfTischState>(find.byType(MaulwurfTisch)), t = seite.tisch;
+      Future<void> tut(String was, [List<Object?> mit = const []]) async {
+        if (t.laeuft && t.fehlen.isNotEmpty) runde.gibWeiter(t.leute[t.fehlen.first].id);
+        seite.ziehFrei([was, t.schritt, ...mit]);
+        await w.laufe(const Duration(milliseconds: 60));
+      }
+
+      int ort(String id) => vorrat.orte.indexWhere((o) => o.id == id);
+      seite.ziehFrei(['los', 6, 0, 1, [ort('rummel'), ort('uhrturm'), ort('schokolade'), ort('oper'), ort('hausboot')], vorrat.fassung]);
+      await w.laufe(const Duration(milliseconds: 60));
+      while (t.phase == Maulwurfphase.rollen) {
+        await tut('fertig');
+      }
+      final graebt = t.graeber.toList(), sauber = [for (var i = 0; i < 7; i++) if (!t.graeber.contains(i)) i];
+      for (final (nacht, team) in [sauber.take(2).toList(), [graebt.first, ...sauber.take(2)]].indexed) {
+        await tut('team', team..sort());
+        await tut('haende');
+        while (t.phase == Maulwurfphase.einsatz) {
+          await tut('tat', [t.rollen[t.fehlen.first].graebt ? 1 : 0]);
+        }
+        if (nacht == 1) break;
+        while (t.phase == Maulwurfphase.ergebnis) {
+          await tut('fertig');
+        }
+        await tut('leser', [Iterable<int>.generate(7).firstWhere(t.darfLesen)]);
+        await tut('fertig');
+      }
+      await w.laufe(const Duration(seconds: 8));
     });
     // Was aus der Gräfin in der Badewanne geworden ist, steht morgen in der Zeitung.
     motiv('geruecht', (w) async {

@@ -17,6 +17,8 @@ const Map<String, Klangbild> spielKlang = {
   '/augenzeuge/runde': _augenzeuge,
   '/geruecht': _geruecht,
   '/geruecht/runde': _geruecht,
+  '/maulwurf': _maulwurf,
+  '/maulwurf/runde': _maulwurf,
   '/gesucht': Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null),
   gesuchtAnDerStirn: Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.26, spannung: 0.4, atmosphaere: null),
   // Die Kormoran: am Tag an Deck, abends im Speisesaal. Da wird gelesen und nachgedacht, darum leise.
@@ -68,6 +70,8 @@ const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaer
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
 const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
+/// Hier wird geflüstert und gestritten: leise, mit Pausen.
+const _maulwurf = Klangbild(musik: 'spiel_alibi', pegel: 0.45, atmosphaere: 'atmo_buero', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _wette = Klangbild(musik: 'spiel_wette', pegel: 0.65, atmosphaere: null);
 const _sendung = Klangbild(musik: 'spiel_sendung', pegel: 0.75, atmosphaere: null);
 const _unruh = Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.7, atmosphaere: null);

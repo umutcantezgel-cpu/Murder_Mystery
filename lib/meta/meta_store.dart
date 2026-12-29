@@ -11,6 +11,7 @@ import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
 import '../geruecht/stand.dart';
 import '../gesucht/stand.dart';
+import '../maulwurf/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
@@ -789,6 +790,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Maulwurf im Haus“: wie viele Nächte, welche Orte zuletzt dran waren, die Schwierigkeit.
+  Maulwurfstand get maulwurf => Maulwurfstand(switch (_get('maulwurf')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('maulwurf', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// „Blinde Passagiere“: die laufende Überfahrt, Kartei, Logbuch und Windstärken.
   Passagierstand get passagiere => Passagierstand(switch (_get('passagiere')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('passagiere', jsonEncode(stand));
@@ -796,7 +803,7 @@ class MetaStore extends ChangeNotifier {
   });
 
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“ den blinden Passagieren und dem Kinoklavier. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren und dem Maulwurf. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -818,6 +825,7 @@ class MetaStore extends ChangeNotifier {
       kino.alleSterne,
       gesucht.sterne,
       passagiere.sterne,
+      maulwurf.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

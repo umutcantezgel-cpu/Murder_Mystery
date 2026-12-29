@@ -20,6 +20,8 @@ import '../geruecht/geruecht_seite.dart';
 import '../geruecht/seite.dart';
 import '../gesucht/gesucht_seite.dart';
 import '../hotel/hotel_seite.dart';
+import '../maulwurf/maulwurf_seite.dart';
+import '../maulwurf/seite.dart';
 import '../unruh/handbuchseite.dart';
 import '../unruh/runde.dart';
 import '../unruh/unruh_seite.dart';
@@ -155,6 +157,9 @@ abstract final class Routes {
   static const bunterabend = '/bunterabend';
   static const bunterabendReihum = '/bunterabend/reihum';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
+  static const maulwurf = '/maulwurf';
+  static const maulwurfrunde = '/maulwurf/runde';
+  static const maulwurfTreffen = '/gemeinsam?ziel=${RundenKapitel.maulwurf}';
   static const geruecht = '/geruecht';
   static const geruechtrunde = '/geruecht/runde';
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
@@ -384,6 +389,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
+    GoRoute(path: Routes.maulwurf, pageBuilder: (c, s) => _fade(c, s, MaulwurfSeite(zurueck: _woher(s), heute: _leute(s)))),
+    GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
     GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), heute: _leute(s)))),

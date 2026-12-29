@@ -16581,6 +16581,94 @@ class LDe extends L {
       'Auf diesem Streifen steht noch das falsche Stück.';
 
   @override
+  String get handgriff_milchglas_auftrag =>
+      'Stell dir vor, wie es von drinnen aussieht.';
+
+  @override
+  String get handgriff_milchglas_hilfe =>
+      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
+
+  @override
+  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
+
+  @override
+  String get handgriff_milchglas_fluestern =>
+      'Zieh den richtigen Zettel zum Schatten.';
+
+  @override
+  String get handgriff_milchglas_tipp =>
+      'Wer hier steht, den versteht man nicht.';
+
+  @override
+  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
+
+  @override
+  String get handgriff_steckdosen_hilfe =>
+      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
+
+  @override
+  String get handgriff_steckdosen_tipp_raus =>
+      'Dieser Stecker war nicht schuld.';
+
+  @override
+  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
+
+  @override
+  String handgriff_steckdosen_schild(String watt) {
+    return 'höchstens $watt W';
+  }
+
+  @override
+  String get handgriff_zweimonde_auftrag =>
+      'Stell die Figur dorthin, wo man sie gesehen hat.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
+
+  @override
+  String get handgriff_tischdecken_auftrag =>
+      'Deck den Tisch für alle, die kommen.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Alles steht. Läute die Glocke.';
+
+  @override
+  String get handgriff_krapfen_auftrag =>
+      'Iss alle, nur nicht den mit dem Senf.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
+
+  @override
+  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override
@@ -18205,6 +18293,281 @@ class LDe extends L {
       'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 
   @override
+  String get kino_kurbel => 'Kurbel';
+
+  @override
+  String get kino_saal => 'Saal';
+
+  @override
+  String get kino_klavier => 'Klavier';
+
+  @override
+  String kino_hinweis_taste(String taste) {
+    return 'Drück $taste, wenn die Note unten ankommt.';
+  }
+
+  @override
+  String get kino_hinweis_tipp =>
+      'Tipp auf die Taste, wenn die Note unten ankommt.';
+
+  @override
+  String get kino_pause => 'Pause';
+
+  @override
+  String get kino_waehle => 'Welches Blatt passt?';
+
+  @override
+  String get kino_anspielen => 'Anspielen';
+
+  @override
+  String get kino_weiterspielen => 'Weiterspielen';
+
+  @override
+  String get kino_gehen => 'Klavier zuklappen';
+
+  @override
+  String get kino_naechster => 'Weiter';
+
+  @override
+  String get kino_ueberspringen => 'Überspringen';
+
+  @override
+  String get kino_tisch_wo => 'Wo fehlt etwas?';
+
+  @override
+  String get kino_tisch_wo_text =>
+      'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.';
+
+  @override
+  String get kino_tisch_was => 'Was gehört hinein?';
+
+  @override
+  String get kino_tisch_was_text =>
+      'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.';
+
+  @override
+  String kino_tisch_da(String buchstabe) {
+    return 'In der Ecke steht ein $buchstabe';
+  }
+
+  @override
+  String get kino_tisch_da_text =>
+      'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.';
+
+  @override
+  String get kino_tisch_los => 'Laufen lassen';
+
+  @override
+  String get kino_tisch_hier => 'Hier fehlt etwas';
+
+  @override
+  String get kino_schnitt_nein =>
+      'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.';
+
+  @override
+  String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
+
+  @override
+  String get kino_stueck_nein => 'Das ruckt. Dieses Stück gehört woanders hin.';
+
+  @override
+  String kino_bild(int n) {
+    return 'Bild $n';
+  }
+
+  @override
+  String get kino_stueck => 'Ein Stück Film';
+
+  @override
+  String get kino_ort => 'Mondschein-Lichtspiele, Wien 1928';
+
+  @override
+  String get kino_titel => 'Kurbel und Klavier';
+
+  @override
+  String get kino_vorwort =>
+      'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
+
+  @override
+  String get kino_beginnen => 'Ans Klavier';
+
+  @override
+  String kino_abend_weiter(String titel) {
+    return 'Weiter: $titel';
+  }
+
+  @override
+  String get kino_wieder => 'Noch einmal von vorn';
+
+  @override
+  String kino_abend(int n) {
+    return '$n. Abend';
+  }
+
+  @override
+  String kino_abend_zu(int n) {
+    return '$n. Abend, noch nicht angelaufen';
+  }
+
+  @override
+  String get kino_ans_klavier => 'Ans Klavier';
+
+  @override
+  String get kino_an_tisch => 'An den Leuchttisch';
+
+  @override
+  String get kino_gute_nacht => 'Gute Nacht';
+
+  @override
+  String get kino_nochmal => 'Noch einmal spielen';
+
+  @override
+  String kino_sterne(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne',
+      one: 'Ein Stern',
+      zero: 'Kein Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_urteil_falsch =>
+      'Der Saal hat gelacht. Das war nicht die Stelle dafür.';
+
+  @override
+  String get kino_urteil_gross => 'Man hätte eine Stecknadel fallen hören.';
+
+  @override
+  String get kino_urteil_gut => 'Der Saal war ganz bei der Sache.';
+
+  @override
+  String get kino_urteil_schief => 'Schön gespielt, aber das Blatt saß schief.';
+
+  @override
+  String get kino_urteil_holprig =>
+      'Die Kurbel ging schwer, der Film ging mit.';
+
+  @override
+  String get kino_finger => 'Deine Finger';
+
+  @override
+  String get kino_stufe_1 => 'Zwei Tasten';
+
+  @override
+  String get kino_stufe_1_text =>
+      'Links und rechts, die Begleitung läuft von selbst mit.';
+
+  @override
+  String get kino_stufe_2 => 'Vier Tasten';
+
+  @override
+  String get kino_stufe_2_text => 'Für alle, die im Takt bleiben.';
+
+  @override
+  String get kino_stufe_3 => 'Virtuos';
+
+  @override
+  String get kino_stufe_3_text =>
+      'Vier Tasten, jede Note der Melodie, auch die schnellen.';
+
+  @override
+  String get kino_geduld => 'Geduldiger Saal';
+
+  @override
+  String get kino_geduld_text =>
+      'Der Film wartet, so lange du willst, und brennt nicht durch.';
+
+  @override
+  String get kino_walze => 'Walzenklavier';
+
+  @override
+  String get kino_walze_text =>
+      'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.';
+
+  @override
+  String get kino_schrank => 'Filmschrank';
+
+  @override
+  String get kino_schrank_zu =>
+      'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.';
+
+  @override
+  String get kino_schrank_text =>
+      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.';
+
+  @override
+  String get kino_unter =>
+      'Wien, 1928. Der Film läuft so schnell, wie du spielst.';
+
+  @override
+  String get kino_marke => 'Zwölf Abende im Stummfilmkino';
+
+  @override
+  String get kino_alle => 'Alle Abende';
+
+  @override
+  String kino_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abende gespielt',
+      one: 'Einen Abend gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_reste => 'Restefilm';
+
+  @override
+  String get kino_reste_text =>
+      'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.';
+
+  @override
+  String get kino_reste_zu =>
+      'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.';
+
+  @override
+  String get kino_reste_heute => 'Nur heute';
+
+  @override
+  String get kino_reste_los => 'Vorführen';
+
+  @override
+  String get kino_reste_noch => 'Andere Reste';
+
+  @override
+  String get abzeichen_klavier => 'Das neue Klavier';
+
+  @override
+  String get abzeichen_klavier_text =>
+      'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.';
+
+  @override
+  String get abzeichen_buchstaben => 'Zwölf Buchstaben';
+
+  @override
+  String get abzeichen_buchstaben_text =>
+      'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.';
+
+  @override
+  String get abzeichen_lichtspiel => 'Stecknadel im Saal';
+
+  @override
+  String get abzeichen_lichtspiel_text =>
+      'Spiel alle zwölf Abende mit drei Sternen.';
+
+  @override
+  String get abzeichen_reste => 'Resteessen';
+
+  @override
+  String get abzeichen_reste_text =>
+      'Spiel zu fünfundzwanzig Restefilmen Klavier.';
+
+  @override
   String get hotel_titel => 'Hotel Sonderbar';
 
   @override
@@ -19497,367 +19860,617 @@ class LDe extends L {
   String get pass_einsetzen => 'Jetzt einsetzen';
 
   @override
-  String get handgriff_milchglas_auftrag =>
-      'Stell dir vor, wie es von drinnen aussieht.';
+  String get maul_titel => 'Maulwurf im Haus';
 
   @override
-  String get handgriff_milchglas_hilfe =>
-      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
+  String get maul_unter =>
+      'Fünf Aufträge in einer Nacht, und jemand am Tisch gräbt für die Gegenseite.';
 
   @override
-  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
+  String get maul_unter_jeder =>
+      'Für fünf bis zwölf: Wem vertraut ihr, wenn einer gräbt?';
 
   @override
-  String get handgriff_milchglas_fluestern =>
-      'Zieh den richtigen Zettel zum Schatten.';
+  String get maul_zeile =>
+      'Schickt nur Leute los, denen ihr traut. Mindestens zwei von euch graben.';
 
   @override
-  String get handgriff_milchglas_tipp =>
-      'Wer hier steht, den versteht man nicht.';
+  String get maul_marke => '5 bis 12 Leute';
 
   @override
-  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
+  String get maul_hin => 'An die Arbeit';
 
   @override
-  String get handgriff_steckdosen_hilfe =>
-      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
+  String get maul_1 =>
+      'Alle erfahren heimlich, wer sie sind. Die meisten halten zur Laterne. Die Maulwürfe graben für die Gegenseite.';
 
   @override
-  String get handgriff_steckdosen_tipp_raus =>
-      'Dieser Stecker war nicht schuld.';
+  String get maul_2 =>
+      'Für jeden Auftrag schlägt eine Person ein paar Leute vor, und alle stimmen ab. Im Einsatz kann ein Maulwurf heimlich danebengreifen.';
 
   @override
-  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
+  String get maul_3 =>
+      'Drei geglückte Aufträge retten das Haus, drei Hügel untergraben es. Danach hat die andere Seite noch eine letzte Gelegenheit.';
 
   @override
-  String handgriff_steckdosen_schild(String watt) {
-    return 'höchstens $watt W';
+  String get maul_ein_text =>
+      'Das Gerät liegt in der Mitte. Wird es geheim, geht es von Hand zu Hand.';
+
+  @override
+  String get maul_jeder_text =>
+      'Jeder sieht die eigene Rolle auf dem eigenen Gerät und stimmt dort ab. Geredet wird am Tisch, denn da sieht man die Gesichter.';
+
+  @override
+  String get maul_besetzung => 'Wer spielt mit?';
+
+  @override
+  String get maul_stufe_0 => 'Zum Kennenlernen';
+
+  @override
+  String get maul_stufe_1 => 'Mit Pannen';
+
+  @override
+  String get maul_stufe_2 => 'Für alte Hasen';
+
+  @override
+  String get maul_stufe_0_text =>
+      'Laterne, Maulwürfe und die Quelle, die alles weiß und nichts sagen darf.';
+
+  @override
+  String get maul_stufe_1_text =>
+      'Dazu ein Tollpatsch, der nichts dafür kann, und ab sechs Leuten die Zwillinge.';
+
+  @override
+  String get maul_stufe_2_text =>
+      'Dazu der Schatten, den nicht einmal die Quelle sieht, und ab sieben Leuten ein Einzelgänger.';
+
+  @override
+  String maul_graben(int leute, int zahl) {
+    return 'Bei $leute Leuten graben $zahl.';
   }
 
   @override
-  String get handgriff_zweimonde_auftrag =>
-      'Stell die Figur dorthin, wo man sie gesehen hat.';
+  String get maul_seite_laterne => 'Seite der Laterne';
 
   @override
-  String get handgriff_zweimonde_hilfe =>
-      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
+  String get maul_seite_maulwurf => 'Seite der Maulwürfe';
 
   @override
-  String get handgriff_zweimonde_drehen =>
-      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
+  String get maul_r_laterne => 'Laterne';
 
   @override
-  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
+  String get maul_r_quelle => 'Die Quelle';
 
   @override
-  String get handgriff_tischdecken_auftrag =>
-      'Deck den Tisch für alle, die kommen.';
+  String get maul_r_zwilling => 'Zwilling';
 
   @override
-  String get handgriff_tischdecken_hilfe =>
-      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
+  String get maul_r_tollpatsch => 'Tollpatsch';
 
   @override
-  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
+  String get maul_r_maulwurf => 'Maulwurf';
 
   @override
-  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
+  String get maul_r_schatten => 'Der Schatten';
 
   @override
-  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
+  String get maul_r_einzelgaenger => 'Einzelgänger';
 
   @override
-  String get handgriff_tischdecken_tipp_glocke =>
-      'Alles steht. Läute die Glocke.';
+  String get maul_k_laterne =>
+      'Du arbeitest sauber. Finde heraus, wer es nicht tut.';
 
   @override
-  String get handgriff_krapfen_auftrag =>
-      'Iss alle, nur nicht den mit dem Senf.';
-
-  @override
-  String get handgriff_krapfen_hilfe =>
-      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
-
-  @override
-  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
-
-  @override
-  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
-
-  @override
-  String get kino_kurbel => 'Kurbel';
-
-  @override
-  String get kino_saal => 'Saal';
-
-  @override
-  String get kino_klavier => 'Klavier';
-
-  @override
-  String kino_hinweis_taste(String taste) {
-    return 'Drück $taste, wenn die Note unten ankommt.';
+  String maul_k_quelle(String namen) {
+    return 'Du weißt, wer gräbt: $namen. Hilf dem Tisch, aber lass dir nichts anmerken.';
   }
 
   @override
-  String get kino_hinweis_tipp =>
-      'Tipp auf die Taste, wenn die Note unten ankommt.';
+  String get maul_k_quelle_fuss =>
+      'Erraten die Maulwürfe dich am Ende, gehört das Haus ihnen.';
 
   @override
-  String get kino_pause => 'Pause';
+  String get maul_k_schatten_da =>
+      'Einer gräbt im Schatten. Den siehst auch du nicht.';
 
   @override
-  String get kino_waehle => 'Welches Blatt passt?';
-
-  @override
-  String get kino_anspielen => 'Anspielen';
-
-  @override
-  String get kino_weiterspielen => 'Weiterspielen';
-
-  @override
-  String get kino_gehen => 'Klavier zuklappen';
-
-  @override
-  String get kino_naechster => 'Weiter';
-
-  @override
-  String get kino_ueberspringen => 'Überspringen';
-
-  @override
-  String get kino_tisch_wo => 'Wo fehlt etwas?';
-
-  @override
-  String get kino_tisch_wo_text =>
-      'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.';
-
-  @override
-  String get kino_tisch_was => 'Was gehört hinein?';
-
-  @override
-  String get kino_tisch_was_text =>
-      'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.';
-
-  @override
-  String kino_tisch_da(String buchstabe) {
-    return 'In der Ecke steht ein $buchstabe';
+  String maul_k_zwilling(String name) {
+    return '$name arbeitet sauber, genau wie du. Das wisst nur ihr beide.';
   }
 
   @override
-  String get kino_tisch_da_text =>
-      'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.';
+  String get maul_k_tollpatsch =>
+      'Du meinst es gut. Aber bei deinem ersten Einsatz geht etwas schief, ob du willst oder nicht.';
 
   @override
-  String get kino_tisch_los => 'Laufen lassen';
-
-  @override
-  String get kino_tisch_hier => 'Hier fehlt etwas';
-
-  @override
-  String get kino_schnitt_nein =>
-      'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.';
-
-  @override
-  String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
-
-  @override
-  String get kino_stueck_nein => 'Das ruckt. Dieses Stück gehört woanders hin.';
-
-  @override
-  String kino_bild(int n) {
-    return 'Bild $n';
+  String maul_k_maulwurf(String namen) {
+    return 'Mit dir graben: $namen. Sorgt dafür, dass drei Aufträge schiefgehen.';
   }
 
   @override
-  String get kino_stueck => 'Ein Stück Film';
+  String get maul_k_maulwurf_allein =>
+      'Du weißt von niemandem, der mit dir gräbt. Sorg dafür, dass drei Aufträge schiefgehen.';
 
   @override
-  String get kino_ort => 'Mondschein-Lichtspiele, Wien 1928';
+  String get maul_k_noch_einer => 'Irgendwo gräbt noch jemand allein.';
 
   @override
-  String get kino_titel => 'Kurbel und Klavier';
-
-  @override
-  String get kino_vorwort =>
-      'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
-
-  @override
-  String get kino_beginnen => 'Ans Klavier';
-
-  @override
-  String kino_abend_weiter(String titel) {
-    return 'Weiter: $titel';
+  String maul_k_schatten(String namen) {
+    return 'Die Quelle sieht dich nicht. Mit dir graben: $namen.';
   }
 
   @override
-  String get kino_wieder => 'Noch einmal von vorn';
+  String get maul_k_einzelgaenger =>
+      'Du gräbst allein. Die anderen Maulwürfe kennen dich nicht, und du kennst sie nicht.';
 
   @override
-  String kino_abend(int n) {
-    return '$n. Abend';
+  String get maul_o_laterne => 'Weiß nichts, arbeitet sauber.';
+
+  @override
+  String get maul_o_quelle => 'Weiß, wer gräbt, und darf es nicht zeigen.';
+
+  @override
+  String get maul_o_zwilling =>
+      'Zwei, die wissen, dass sie einander trauen können.';
+
+  @override
+  String get maul_o_tollpatsch =>
+      'Greift beim ersten Einsatz daneben, ohne Absicht.';
+
+  @override
+  String get maul_o_maulwurf =>
+      'Kennt die anderen Maulwürfe und kann danebengreifen.';
+
+  @override
+  String get maul_o_schatten => 'Ein Maulwurf, den die Quelle nicht sieht.';
+
+  @override
+  String get maul_o_einzelgaenger => 'Ein Maulwurf, von dem niemand weiß.';
+
+  @override
+  String get maul_wer_bist_du => 'Wer bist du heute Nacht?';
+
+  @override
+  String get maul_wer_text =>
+      'Halt die Karte fest, solange du liest. Zeig sie niemandem.';
+
+  @override
+  String get maul_bescheid => 'Ich weiß Bescheid';
+
+  @override
+  String maul_auftrag(int n, int m) {
+    return 'Auftrag $n von $m';
   }
 
   @override
-  String kino_abend_zu(int n) {
-    return '$n. Abend, noch nicht angelaufen';
+  String maul_lampe(String name) {
+    return '$name hat die Lampe';
   }
 
   @override
-  String get kino_ans_klavier => 'Ans Klavier';
+  String maul_wahl_text(int zahl, String name) {
+    return '$zahl Leute übernehmen den Auftrag. Beratet euch, dann entscheidet $name. Selbst mitgehen ist erlaubt.';
+  }
 
   @override
-  String get kino_an_tisch => 'An den Leuchttisch';
+  String maul_wahl_warten(String name) {
+    return '$name sucht aus. Redet ruhig mit.';
+  }
 
   @override
-  String get kino_gute_nacht => 'Gute Nacht';
+  String get maul_vorschlagen => 'Diese Leute vorschlagen';
 
   @override
-  String get kino_nochmal => 'Noch einmal spielen';
+  String get maul_schicken => 'Losschicken';
 
   @override
-  String kino_sterne(int n) {
+  String maul_noch(int zahl) {
+    return 'Noch $zahl';
+  }
+
+  @override
+  String get maul_gilt_sofort =>
+      'Zweimal abgelehnt: Dieser Vorschlag gilt ohne Abstimmung.';
+
+  @override
+  String get maul_zwei_patzer => 'Heute geht es erst bei zwei Patzern schief.';
+
+  @override
+  String get maul_vor_zettel => 'Wenn es glückt: ein Zettel über drei Leute';
+
+  @override
+  String get maul_vor_foto => 'Wenn es glückt: ein Foto von zwei Leuten';
+
+  @override
+  String get maul_vor_kartei => 'Wenn es glückt: eine Karteikarte';
+
+  @override
+  String get maul_abst_titel => 'Sollen sie gehen?';
+
+  @override
+  String get maul_abst_ein =>
+      'Auf drei halten alle den Daumen hoch oder runter. Tippt an, wer dagegen ist.';
+
+  @override
+  String get maul_abst_jeder =>
+      'Die Stimmen liegen erst offen, wenn alle gewählt haben.';
+
+  @override
+  String get maul_dafuer => 'Dafür';
+
+  @override
+  String get maul_dagegen => 'Dagegen';
+
+  @override
+  String maul_zaehlt(int ja, int nein) {
+    return '$ja dafür, $nein dagegen';
+  }
+
+  @override
+  String get maul_angenommen => 'Angenommen';
+
+  @override
+  String get maul_abgelehnt => 'Abgelehnt';
+
+  @override
+  String get maul_gestimmt => 'Deine Stimme liegt auf dem Tisch.';
+
+  @override
+  String get maul_einsatz => 'Im Einsatz';
+
+  @override
+  String get maul_einsatz_text =>
+      'Leg eine der beiden Karten in den Umschlag. Niemand erfährt, welche deine war.';
+
+  @override
+  String get maul_sauber => 'Sauber gearbeitet';
+
+  @override
+  String get maul_sauber_text => 'Alles nach Plan.';
+
+  @override
+  String get maul_daneben => 'Danebengegriffen';
+
+  @override
+  String get maul_daneben_text => 'Huch. Wie konnte das nur passieren?';
+
+  @override
+  String get maul_geht_nicht =>
+      'Das bringst du nicht übers Herz. Du hältst zur Laterne.';
+
+  @override
+  String get maul_stolpert =>
+      'Dir rutscht heute etwas aus der Hand. Leg die saubere Karte hinein, schiefgehen wird es trotzdem.';
+
+  @override
+  String get maul_abgeben => 'In den Umschlag';
+
+  @override
+  String get maul_unterwegs => 'Sie sind unterwegs';
+
+  @override
+  String get maul_unterwegs_text =>
+      'Schau dir in Ruhe die Gesichter an, die noch da sind.';
+
+  @override
+  String get maul_umschlaege => 'Die Umschläge kommen zurück';
+
+  @override
+  String get maul_geglueckt => 'Geglückt';
+
+  @override
+  String get maul_schief => 'Schiefgegangen';
+
+  @override
+  String maul_patzer(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n Sterne',
-      one: 'Ein Stern',
-      zero: 'Kein Stern',
+      other: '$n Patzer',
+      one: 'Ein Patzer',
+      zero: 'Kein Patzer',
     );
     return '$_temp0';
   }
 
   @override
-  String get kino_urteil_falsch =>
-      'Der Saal hat gelacht. Das war nicht die Stelle dafür.';
+  String get maul_nachfrage => 'Zum Vorlesen';
 
   @override
-  String get kino_urteil_gross => 'Man hätte eine Stecknadel fallen hören.';
+  String get maul_fund => 'Ein Fund';
 
   @override
-  String get kino_urteil_gut => 'Der Saal war ganz bei der Sache.';
+  String maul_leser_text(String name) {
+    return '$name sucht aus, wer ihn ansehen darf. Erzählen darf diese Person, was sie will, auch Unsinn.';
+  }
 
   @override
-  String get kino_urteil_schief => 'Schön gespielt, aber das Blatt saß schief.';
+  String maul_soll_ansehen(String name) {
+    return '$name soll ihn ansehen';
+  }
 
   @override
-  String get kino_urteil_holprig =>
-      'Die Kurbel ging schwer, der Film ging mit.';
+  String get maul_wer_ansehen => 'Wer soll ihn ansehen?';
 
   @override
-  String get kino_finger => 'Deine Finger';
+  String get maul_zettel => 'Ein Zettel';
 
   @override
-  String get kino_stufe_1 => 'Zwei Tasten';
+  String get maul_foto => 'Ein Foto';
 
   @override
-  String get kino_stufe_1_text =>
-      'Links und rechts, die Begleitung läuft von selbst mit.';
+  String get maul_kartei => 'Eine Karteikarte';
 
   @override
-  String get kino_stufe_2 => 'Vier Tasten';
+  String maul_zettel_0(String namen) {
+    return '$namen: Von ihnen gräbt niemand.';
+  }
 
   @override
-  String get kino_stufe_2_text => 'Für alle, die im Takt bleiben.';
+  String maul_zettel_1(String namen) {
+    return '$namen: Genau eine Person davon gräbt.';
+  }
 
   @override
-  String get kino_stufe_3 => 'Virtuos';
+  String maul_zettel_2(String namen) {
+    return '$namen: Genau zwei davon graben.';
+  }
 
   @override
-  String get kino_stufe_3_text =>
-      'Vier Tasten, jede Note der Melodie, auch die schnellen.';
+  String maul_zettel_3(String namen) {
+    return '$namen: Sie graben alle drei.';
+  }
 
   @override
-  String get kino_geduld => 'Geduldiger Saal';
+  String get maul_foto_wahl =>
+      'Zwei Leute sind darauf. Such aus, welche zwei. Dann siehst du, ob sie auf derselben Seite stehen.';
 
   @override
-  String get kino_geduld_text =>
-      'Der Film wartet, so lange du willst, und brennt nicht durch.';
+  String maul_foto_gleich(String namen) {
+    return '$namen stehen auf derselben Seite.';
+  }
 
   @override
-  String get kino_walze => 'Walzenklavier';
+  String maul_foto_anders(String namen) {
+    return '$namen stehen auf verschiedenen Seiten.';
+  }
 
   @override
-  String get kino_walze_text =>
-      'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.';
+  String get maul_kartei_wahl => 'Eine Karte darfst du ziehen. Von wem?';
 
   @override
-  String get kino_schrank => 'Filmschrank';
+  String maul_kartei_gut(String namen) {
+    return '$namen hält zur Laterne.';
+  }
 
   @override
-  String get kino_schrank_zu =>
-      'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.';
+  String maul_kartei_boese(String namen) {
+    return '$namen gräbt.';
+  }
 
   @override
-  String get kino_schrank_text =>
-      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.';
+  String get maul_ansehen => 'Ansehen';
 
   @override
-  String get kino_unter =>
-      'Wien, 1928. Der Film läuft so schnell, wie du spielst.';
+  String get maul_fund_text =>
+      'Halt die Karte fest, solange du liest. Danach erzählst du, was du für richtig hältst.';
 
   @override
-  String get kino_marke => 'Zwölf Abende im Stummfilmkino';
+  String get maul_gelesen => 'Gelesen';
 
   @override
-  String get kino_alle => 'Alle Abende';
+  String maul_liest(String name) {
+    return '$name sieht sich den Fund an';
+  }
 
   @override
-  String kino_stand(int n) {
+  String maul_hat_gesehen(String name) {
+    return '$name hat den Fund gesehen. Fragt nach.';
+  }
+
+  @override
+  String get maul_anklage => 'Wer hat gegraben?';
+
+  @override
+  String maul_anklage_ein(int zahl, String name) {
+    return 'Einigt euch auf $zahl Namen und zeigt auf drei. $name trägt sie ein. Stimmen alle, ist das Haus doch noch gerettet.';
+  }
+
+  @override
+  String maul_anklage_jeder(int zahl) {
+    return 'Wähl $zahl Namen. Es zählt, wen die meisten nennen. Stimmen alle, ist das Haus doch noch gerettet.';
+  }
+
+  @override
+  String get maul_das_sind_sie => 'Das sind sie';
+
+  @override
+  String get maul_jagd => 'Wer war die Quelle?';
+
+  @override
+  String maul_jagd_text(String namen) {
+    return '$namen: Kommt herauf und beratet laut. Trefft ihr die Quelle, gehört das Haus doch euch.';
+  }
+
+  @override
+  String get maul_jagd_warten =>
+      'Die Quelle verzieht jetzt besser keine Miene.';
+
+  @override
+  String get maul_das_ist_sie => 'Das ist die Quelle';
+
+  @override
+  String get maul_gerettet => 'Das Haus ist gerettet';
+
+  @override
+  String get maul_untergraben => 'Das Haus ist untergraben';
+
+  @override
+  String maul_ende_verkannt(String name, String quelle) {
+    return '$name war gar nicht die Quelle. Das war $quelle.';
+  }
+
+  @override
+  String maul_ende_entdeckt(String name) {
+    return '$name wusste alles, und die Maulwürfe haben es gemerkt.';
+  }
+
+  @override
+  String get maul_ende_erwischt =>
+      'Im letzten Moment habt ihr sie alle erwischt.';
+
+  @override
+  String maul_ende_daneben(String namen) {
+    return 'Ihr habt auf $namen gezeigt. Das war knapp daneben.';
+  }
+
+  @override
+  String get maul_ende_geschwiegen =>
+      'Drei Laternen brennen, und niemand hat die Quelle verraten.';
+
+  @override
+  String get maul_wahrheit => 'So war es wirklich';
+
+  @override
+  String maul_b_team(String namen) {
+    return 'Im Einsatz: $namen';
+  }
+
+  @override
+  String maul_b_patzer(String namen) {
+    return 'Danebengegriffen: $namen';
+  }
+
+  @override
+  String maul_b_vorher(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n Abende gespielt',
-      one: 'Einen Abend gespielt',
+      other: '$n Vorschläge wurden vorher abgelehnt.',
+      one: 'Ein Vorschlag wurde vorher abgelehnt.',
     );
     return '$_temp0';
   }
 
   @override
-  String get kino_reste => 'Restefilm';
+  String maul_b_fund(String name) {
+    return 'Was $name gesehen hat:';
+  }
 
   @override
-  String get kino_reste_text =>
-      'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.';
+  String get maul_urkunden => 'Urkunden';
 
   @override
-  String get kino_reste_zu =>
-      'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.';
+  String get maul_u_durchschaut => 'Zu schlau';
 
   @override
-  String get kino_reste_heute => 'Nur heute';
+  String get maul_u_durchschaut_text => 'wusste alles, und das sah man';
 
   @override
-  String get kino_reste_los => 'Vorführen';
+  String get maul_u_verkannt => 'Falsche Quelle';
 
   @override
-  String get kino_reste_noch => 'Andere Reste';
+  String get maul_u_verkannt_text =>
+      'hat so klug geschaut, dass die Maulwürfe darauf hereinfielen';
 
   @override
-  String get abzeichen_klavier => 'Das neue Klavier';
+  String get maul_u_schaufel => 'Goldene Schaufel';
 
   @override
-  String get abzeichen_klavier_text =>
-      'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.';
+  String get maul_u_schaufel_text => 'hat am fleißigsten gegraben';
 
   @override
-  String get abzeichen_buchstaben => 'Zwölf Buchstaben';
+  String get maul_u_unschuld => 'Unschuldsmiene';
 
   @override
-  String get abzeichen_buchstaben_text =>
-      'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.';
+  String get maul_u_unschuld_text =>
+      'hat gegraben und kein einziges Mal danebengegriffen';
 
   @override
-  String get abzeichen_lichtspiel => 'Stecknadel im Saal';
+  String get maul_u_pech => 'Zwei linke Hände';
 
   @override
-  String get abzeichen_lichtspiel_text =>
-      'Spiel alle zwölf Abende mit drei Sternen.';
+  String get maul_u_pech_text => 'hat gepatzt, ganz ohne böse Absicht';
 
   @override
-  String get abzeichen_reste => 'Resteessen';
+  String get maul_u_nase => 'Spürnase';
 
   @override
-  String get abzeichen_reste_text =>
-      'Spiel zu fünfundzwanzig Restefilmen Klavier.';
+  String get maul_u_nase_text =>
+      'hat am besten gewusst, wen man lieber zu Hause lässt';
+
+  @override
+  String get maul_u_weste => 'Weiße Weste';
+
+  @override
+  String get maul_u_weste_text =>
+      'war bei den meisten geglückten Aufträgen dabei';
+
+  @override
+  String get maul_u_vertrauen => 'Herz aus Gold';
+
+  @override
+  String get maul_u_vertrauen_text => 'hat den Maulwürfen am öftesten vertraut';
+
+  @override
+  String get maul_nochmal => 'Noch eine Nacht';
+
+  @override
+  String get maul_teilen => 'Bericht verschicken';
+
+  @override
+  String get maul_bericht => 'Nachtbericht';
+
+  @override
+  String get maul_ab_fuenf => 'Ihr braucht mindestens fünf Leute.';
+
+  @override
+  String get maul_ruht_text =>
+      'Zum Graben braucht es mindestens vier Leute am Tisch.';
+
+  @override
+  String maul_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Nächte gespielt',
+      one: 'Eine Nacht gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maul_ruf_unschuldig => 'Ich war es nicht!';
+
+  @override
+  String get maul_ruf_verdacht => 'Sehr verdächtig.';
+
+  @override
+  String get maul_ruf_vertrau => 'Vertraut mir!';
+
+  @override
+  String get maul_ruf_nein => 'Bloß nicht!';
+
+  @override
+  String get maul_ruf_gut => 'Gute Leute.';
+
+  @override
+  String maul_laterne_an(int n) {
+    return 'Auftrag $n: geglückt';
+  }
+
+  @override
+  String maul_laterne_aus(int n) {
+    return 'Auftrag $n: schiefgegangen';
+  }
+
+  @override
+  String maul_laterne_offen(int n, int zahl) {
+    return 'Auftrag $n: $zahl Leute';
+  }
+
+  @override
+  String get maul_zentrale => 'Nachtzentrale';
 
   @override
   String get kino_zuzweit => 'Zu zweit';
