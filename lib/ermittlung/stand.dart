@@ -43,6 +43,9 @@ class ErmittlungsStand extends ChangeNotifier {
   // --- Wissen ------------------------------------------------------------------
 
   bool weiss(String merkmal) => _merkmale.contains(merkmal) || _gemeinsam.contains(merkmal);
+
+  /// Wächst mit allem, was man in diesem Kapitel erfährt oder nachliest. Bleibt es stehen, kommt man gerade nicht voran.
+  int get fortschritt => _merkmale.length + hilfenGesamt;
   bool _gilt(List<String> wenn) => gilt(wenn, weiss);
 
   Fakt? fakt(String id) => kapitel.faktVon[id] ?? _mitgebracht[id];

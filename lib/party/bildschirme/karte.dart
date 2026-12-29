@@ -3,7 +3,6 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
 import '../../handgriffe/befragen.dart';
-import '../../app/rechner.dart';
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
 import '../../karten/widgets/karten_ansicht.dart';
@@ -17,6 +16,7 @@ import '../karte_session.dart';
 import '../karten_figur.dart';
 import '../karten_teile.dart';
 import '../ersthinweis.dart';
+import '../ort_des_abends.dart';
 import '../frage_teile.dart';
 import '../gespraechsbuehne.dart';
 import '../klasse_wirkung.dart';
@@ -63,9 +63,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   double _leisteHoehe = 150;
   /// Fokus der Szene. Fenster über der Karte nehmen ihn und geben ihn zurück.
   final _szene = FocusNode(debugLabel: 'MordakteScene');
-
-  /// Breite der Papiere am linken Rand auf dem PC, samt Rand.
-  static const _dock = 440.0;
 
   /// Eingesetzte Gründlich-Karte der Entscheidung, die gerade bestätigt wird.
   String? _gruendlichKarte;
@@ -154,7 +151,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           final vorschlag = s.vorschlag;
           final zug = s.zug;
           final aktiveFrage = zug != null && !zug.istAuftakt && !zug.istAbstecher ? s.spiel.ermittlung.entscheidung(zug.id) : e;
-          final f = MFarben.von(context);
           final rand = MediaQuery.paddingOf(context);
           final aktion = zug?.phase == RundenZugPhase.aktion;
           // Auf dem PC liegen Auftrag und Weg links; die Szene bekommt die ganze Höhe.
@@ -174,22 +170,22 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 sichtRand: szene
                     ? SzenenRand(oben: rand.top + (breit ? 90 : 48), unten: rand.bottom + box.maxHeight * 0.45)
                     : breit
-                        ? SzenenRand(links: (s.gespraech != null ? box.maxWidth * 0.4 : _dock) + rand.left, oben: rand.top + 24, unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.4 : 40))
+                        ? SzenenRand(links: (s.gespraech != null ? box.maxWidth * 0.4 : KartenAusschnitt.dock) + rand.left, oben: rand.top + 24, unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.4 : 40))
                         : SzenenRand(
                             oben: rand.top + (s.gespraech != null ? 12 : _kopfHoehe),
                             // Im Randgespräch liegt der Text über der unteren Hälfte.
                             unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.45 : aktion ? _leisteHoehe + 12 : 56),
                           ),
-                umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+                umgebung: KartenAusschnitt.umgebung(context),
               )),
               // Der Auftrag steht wie ein Untertitel auf der Nacht der Akte: links am PC, sonst oben.
               if (s.gespraech == null && !szene) breit
-                  ? Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 220, child: const KartenNacht(von: Alignment.centerLeft, bis: Alignment.centerRight))
+                  ? Positioned(left: 0, top: 0, bottom: 0, width: KartenAusschnitt.dock + rand.left + 220, child: const KartenNacht(von: Alignment.centerLeft, bis: Alignment.centerRight))
                   : Positioned(left: 0, right: 0, top: 0, height: rand.top + _kopfHoehe + 56, child: const KartenNacht(von: Alignment.topCenter, bis: Alignment.bottomCenter)),
               if (s.gespraech == null && !szene) Positioned(
                 left: breit ? 20 : 0,
                 right: breit ? null : 0,
-                width: breit ? _dock : null,
+                width: breit ? KartenAusschnitt.dock : null,
                 top: breit ? 8 : 0,
                 child: SafeArea(
                   child: Center(
@@ -233,7 +229,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               if (aktion && !breit) Positioned(left: 0, right: 0, bottom: 0, height: rand.bottom + _leisteHoehe + 72, child: const KartenNacht(von: Alignment.bottomCenter, bis: Alignment.topCenter)),
               if (aktion) Positioned(
                 left: breit ? 32 : 20, right: breit ? null : 20, bottom: breit ? 28 : 16,
-                width: breit ? _dock - 12 : null,
+                width: breit ? KartenAusschnitt.dock - 12 : null,
                 child: SafeArea(top: false, child: Misst(
                   onSize: (g) {
                     if (mounted && (g.height - _leisteHoehe).abs() > 0.5) setState(() => _leisteHoehe = g.height);
@@ -386,7 +382,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ),
         if (_hinweisOffen && entscheidung) ...[
           const SizedBox(height: MMass.s8),
-          Text(Rechner.aktiv ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: t.leise),
+          Text(Eingabe.tastatur ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: t.leise),
         ],
         if (breit && entscheidung) ...[
           const SizedBox(height: MMass.s16),

@@ -267,31 +267,57 @@ Frau Hosni liest. Sie wechselt die Brille und liest noch einmal.
 = Mrs Hosni reads. She changes her glasses and reads it again.
 hosni: „Verhältnis zur Gefangenen: Ich habe ihr etwas versprochen.“ Zweiundzwanzig Jahre mache ich das. Das hat noch keiner hingeschrieben.
 = “Relationship to prisoner: I made her a promise.” I've been doing this for twenty-two years. Nobody has ever written that before.
-@raetsel r_besuch art=auswahl
+@raetsel r_besuch art=handgriff
 # Bitte nur, was stimmt
 = Only what is true, please
-Welche drei Antworten sind ganz und gar wahr?
-= Which three answers are completely and utterly true?
-$ loesung: [1, 3, 6]
-+optionen
-Beruf: heute keiner. Ich habe Urlaub.
-= Profession: none today. I'm on holiday.
-Grund: dienstlich.
-= Reason: official business.
-Mitgebracht: einen Brief. Er ist ganz.
-= Brought with you: one letter. It is whole.
-Mitgebracht: nichts.
-= Brought with you: nothing.
-Dauer: höchstens fünf Minuten.
-= Duration: five minutes at the most.
-Verhältnis: Ich habe ihr etwas versprochen.
-= Relationship: I made her a promise.
+Such dir eine Zeile aus. Es muss jede stimmen.
+= Pick a line. Every one of them has to be true.
 ? Du bist weder als Polizei hier noch mit leeren Händen.
 = You are here neither as the police nor empty-handed.
-? Fünf Minuten werden für diesen Brief nicht reichen.
-= Five minutes won't be enough for this letter.
+? Dazuschreiben darfst du nichts. Du kannst nur streichen, was geschwindelt ist.
+= You mustn't add anything. You can only cross out what is a fib.
 ! Drei wahre Sätze auf einem Zettel. Vor zwei Wochen hat das schon einmal jemand geschafft, und keiner hat es gelesen.
 = Three true statements on one form. Two weeks ago somebody else managed that, and nobody read them.
+$ handgriff: "kuerzen"
+$ ort: "amt"
+$ wer: "hosni"
+$ beliebig: true
++anfang
+Drei Zeilen, und in jeder steckt eine Ausrede. So füllst du sonst Formulare aus.
+= Three lines, and there is an excuse in each of them. That is how you usually fill in forms.
++streich
+Streich alles, was geschwindelt ist.
+= Cross out everything that is a fib.
++zulang
+Da stimmt ja nur die Hälfte. Streichen Sie ruhig. Ich habe Zeit und zwei Brillen.
+= Only half of that is true. Do cross it out. I have time and two pairs of glasses.
++fehlt
+Halt. Das war doch wahr. So etwas bleibt bei mir stehen.
+= Stop. That bit was true. In my house, that sort of thing stays in.
++fehlt
+Moment, andere Brille. Nein, das stimmt. Stehen lassen.
+= One moment, other glasses. No, that is true. Leave it in.
++satz beruf
+Beruf: heute keiner außer Polizei. Ich habe selbstverständlich niemals Urlaub.
+= Profession: none today except police. I'm certainly never on holiday.
+Beruf: heute keiner. Ich habe Urlaub.
+= Profession: none today. I'm on holiday.
+Urlaub, und dann zu uns. Das schreibe ich meiner Schwester.
+= On holiday, and you come to us. I shall write and tell my sister.
++satz brief
+Mitgebracht: leider nur einen Brief. Er ist ganz unwichtig und furchtbar langweilig.
+= Brought with you: just one letter. It is whole pages of dull nonsense.
+Mitgebracht: einen Brief. Er ist ganz.
+= Brought with you: one letter. It is whole.
+Ganze Briefe sind mir die liebsten. Die liest man bis zum Schluss vor.
+= Whole letters are my favourites. Those you read out right to the end.
++satz versprochen
+Verhältnis: keins. Ich habe ihr nur aus Versehen etwas versprochen.
+= Relationship: none. I only made her a promise by mistake.
+Verhältnis: Ich habe ihr etwas versprochen.
+= Relationship: I made her a promise.
+Oh. Das lese ich gleich noch einmal.
+= Oh. I am going to read that again right away.
 @ereignis e_eingelassen wenn=raetsel:r_besuch
 # Erster Schlüssel
 = First Key

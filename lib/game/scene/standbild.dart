@@ -30,6 +30,16 @@ class Standbild {
 
   final StaticScene scene;
   final int _pixel;
+
+  /// Bildpunkte der Stücke je Welt-Bildpunkt.
+  double get dichte => _pixel / kante;
+
+  /// Für welches Licht und welche offenen Räume die Stücke gemalt sind (nur im Browser). Zeigt die nächste Seite
+  /// denselben Ort im selben Licht, gelten sie weiter ([StaticScene.standbild]).
+  Object? licht, offen;
+
+  /// Liegt die Morgensonne auf den Stücken?
+  bool sonnig = false;
   final Map<(int, int), _Stueck> _stuecke = {};
   final List<_Stueck> _sichtbar = [];
 
@@ -37,7 +47,7 @@ class Standbild {
   int _x0 = 0, _y0 = 0, _w = 0, _h = 0, _belegt = 0;
   int _bild = 0;
   Rect _sicht = Rect.zero;
-  final List<Rect> _felder = [];
+  final List<Rect> _felder = [], _ruhige = [];
 
   /// So viele sichtbare Stücke fehlen noch ([abgleichen]).
   int fehlen = 0;
@@ -58,11 +68,19 @@ class Standbild {
   /// Neu gemalte Stücke seit dem Bau (Tests, Messung).
   int gemalt = 0;
 
+  /// Eine andere Seite zeigt den Ort weiter. Ihre Uhr beginnt von vorn.
+  void uebernehmen() {
+    for (final s in _stuecke.values) {
+      s.anders = null;
+    }
+  }
+
   /// Beginnt ein Bild: [sicht] ist der sichtbare Ausschnitt der Welt.
   void beginne(Rect sicht) {
     _bild++;
     _sicht = sicht;
     _felder.clear();
+    _ruhige.clear();
     _x0 = (sicht.left / zelle).floor();
     _y0 = (sicht.top / zelle).floor();
     _w = (sicht.right / zelle).ceil() - _x0;
@@ -76,10 +94,16 @@ class Standbild {
     _sichtbar.clear();
   }
 
-  /// Meldet eine Stelle, an der sich in diesem Bild etwas bewegt.
-  void bewegt(Rect r) {
+  /// Meldet eine Stelle, an der sich in diesem Bild etwas bewegt. Was dabei [ruht], also nur atmet oder pulst, bleibt im
+  /// Browser für sich ([felder]) und behält sein ganzes Rechteck, auch wenn die Kamera weiterzieht.
+  void bewegt(Rect r, {bool ruht = false}) {
     if (fertig) {
-      if (r.overlaps(_sicht)) _felder.add(r.intersect(_sicht));
+      if (!r.overlaps(_sicht)) return;
+      if (ruht && r.width <= _sicht.width / 2 && r.height <= _sicht.height / 2) {
+        _ruhige.add(r);
+      } else {
+        (ruht ? _ruhige : _felder).add(r.intersect(_sicht));
+      }
       return;
     }
     _zellen(r, (i) {
@@ -94,15 +118,19 @@ class Standbild {
   /// So viel Fläche darf ein Rechteck mehr füllen, um ein zweites zu sparen.
   static const _zuschlag = 72.0 * 72.0;
 
-  /// Die bewegten Stellen als wenige Rechtecke. Regt sich fast überall etwas, ist es eines.
-  List<Rect> felder() {
+  /// Ruhiges bleibt eher für sich: Wächst ein Feld, weil daneben etwas dazukommt, entsteht es ganz neu.
+  static const _zuschlagRuhe = 40.0 * 40.0;
+
+  /// Die bewegten Stellen als wenige Rechtecke, auf Wunsch die, an denen alles [ruht]. Regt sich fast überall etwas, ist es
+  /// eines.
+  List<Rect> felder({bool ruht = false}) {
     double flaeche(Rect r) => r.width * r.height;
     final f = <Rect>[];
-    for (var r in _felder) {
+    for (var r in ruht ? _ruhige : _felder) {
       // Wächst das neue Rechteck beim Zusammenlegen, passt vielleicht auch wieder ein früheres dazu.
       for (var i = 0; i < f.length;) {
         final beide = f[i].expandToInclude(r);
-        if (flaeche(beide) > flaeche(f[i]) + flaeche(r) + _zuschlag) {
+        if (flaeche(beide) > flaeche(f[i]) + flaeche(r) + (ruht ? _zuschlagRuhe : _zuschlag)) {
           i++;
           continue;
         }

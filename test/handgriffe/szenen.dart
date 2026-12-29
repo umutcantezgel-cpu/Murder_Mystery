@@ -830,6 +830,37 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const fragestreifenSzene = <String, Object?>{
+  'handgriff': 'fragestreifen',
+  'id': 'fragestreifen',
+  'titel': 'Die richtige Frage',
+  'wer': 'zofe',
+  'aussehen': {'coat': '#9BB0C4', 'hair': '#a04a2c', 'gender': 'w', 'hat': 'bun'},
+  'stimmt': 'Die Schlüssel klirren nicht mehr.',
+  'streifen': [
+    {'id': 'wort', 'worte': [
+      {'id': 'papier', 'text': 'Welches Papier', 'richtig': true},
+      {'id': 'womit', 'text': 'Womit'},
+      {'id': 'oft', 'text': 'Wie oft'},
+      {'id': 'warum', 'text': 'Warum'},
+    ]},
+    {'id': 'wer', 'worte': [
+      {'id': 'crane', 'text': 'hat Mr Crane', 'richtig': true},
+      {'id': 'katze', 'text': 'hat die Katze'},
+      {'id': 'lord', 'text': 'hat Seine Lordschaft'},
+    ]},
+    {'id': 'tat', 'worte': [
+      {'id': 'geschnitten', 'text': 'am Mittwoch geschnitten?', 'richtig': true},
+      {'id': 'gefressen', 'text': 'am Mittwoch gefressen?'},
+    ]},
+  ],
+  'sagt': [
+    {'wenn': {'wort': 'papier', 'wer': 'katze', 'tat': 'gefressen'}, 'text': 'Den Speiseplan. Nur die Ecke mit dem Fisch.'},
+    {'wenn': {'wer': 'katze'}, 'text': 'Das sagt sie keinem.'},
+    {'wenn': {}, 'text': 'Das hat noch niemand gefragt.'},
+  ],
+};
+
 const kuerzenSzene = <String, Object?>{
   'handgriff': 'kuerzen',
   'id': 'kuerzen',

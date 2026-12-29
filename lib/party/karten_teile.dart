@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderProxyBox;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
-import '../app/rechner.dart';
 import '../stil/stil.dart';
 import 'party_stil.dart';
 
@@ -232,7 +231,7 @@ class KartenKnopf extends StatelessWidget {
       textStyle: MRohSchrift.schreibmaschine.copyWith(fontSize: 16),
     ),
     icon: Icon(icon, size: 17),
-    label: Rechner.aktiv
+    label: Eingabe.tastatur
         ? Row(
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -237,8 +237,8 @@ Du liest es laut vor, bis zum letzten Wort. Frau Adeyemi hat aufgehört zu räts
 Jutta hat nicht geatmet, während du gelegt hast. Jetzt atmet sie.
 = Jutta hasn’t been breathing while you were doing it. Now she breathes.
 +griff fragen9 wenn=thema:jutta_marcy9 raetsel=r_frage gibt=af_frage_plan
-# Vier Fragen auf einem Zettel
-= Four questions on a list
+# Die Frage aufschreiben
+= Write the question down
 Jutta setzt einen Haken dahinter. „Das ist gemein“, sagt sie anerkennend. „Das könnte von mir sein.“
 = Jutta puts a tick next to it. “That’s mean,” she says appreciatively. “That could have been one of mine.”
 
@@ -490,27 +490,60 @@ Welche Zeile wollte er am liebsten selbst sagen?
 Jutta liest. Dann liest sie noch einmal, und diesmal liest sie bis ganz unten.
 = Jutta reads. Then she reads again, and this time she reads all the way to the bottom.
 
-@raetsel r_frage art=auswahl
+@raetsel r_frage art=handgriff
 # Was fragt man jemanden, der nie lügt?
 = What do you ask somebody who never lies?
-Marcy schneidet alles heraus, was ihr gefährlich wird. Welche Frage lässt sie trotzdem durch?
-= Marcy cuts out anything that could be dangerous to her. Which question will she let through all the same?
-$ loesung: [2]
-+optionen
-„Arbeiten Sie für das Kontor?“
-= “Do you work for the Counting House?”
-„Hat Jutta das Rätsel eigentlich gelöst?“
-= “Did Jutta ever solve the puzzle?”
-„Warum haben Sie Halms Zettel zerschnitten?“
-= “Why did you cut up Halm’s note?”
-„Wo sind Sie an Silvester?“
-= “Where will you be on New Year’s Eve?”
+Jutta spielt Marcy. Was sagst du als Nächstes?
+= Jutta is playing Marcy. What do you say next?
 ? Die Frage muss freundlich klingen. So freundlich, dass niemand zur Schere greift.
 = The question has to sound friendly. So friendly that nobody reaches for the scissors.
 ? Wer Ja oder Nein sagt, muss das Rätsel kennen. Und das Rätsel kannte nur, wer es bestellt hat.
 = Anyone who says yes or no has to know the puzzle. And the only person who knew the puzzle is the one who ordered it.
 ! Eine Frage wie ein Stück Kuchen. Man nimmt sie, bevor man nachdenkt. Und dann steht man mit Krümeln da.
 = A question like a piece of cake. You take it before you think. And then you’re standing there with crumbs on you.
+$ handgriff: "kuerzen"
+$ ort: "besuch"
+$ wer: "jutta"
++anfang
+Eine Schere darf hier keiner haben. Jutta nimmt zwei Finger.
+= Nobody is allowed scissors in here. Jutta uses two fingers.
++streich
+Streich alles, was nach einer Falle klingt.
+= Cross out everything that sounds like a trap.
++zulang
+Schnipp. Da hätte sie schon geschnitten. Mach es freundlicher.
+= Snip. She’d have cut you off by now. Make it friendlier.
++fehlt
+Schnipp. Das hättest du behalten müssen.
+= Snip. You should have kept that bit.
++fehlt
+Halt. Jetzt klingt es wie ein Verhör. Ich kenne Verhöre.
+= Stop. Now it sounds like an interrogation. I know about interrogations.
++satz gruss
+Guten Abend, ich höre Sie jede Nacht, leider, und mir wird jedes Mal kalt.
+= Good evening, I listen to you every night, unfortunately, and it gives me the shivers.
+Guten Abend, ich höre Sie jede Nacht.
+= Good evening, I listen to you every night.
+Das hört sie gern. Und es stimmt sogar.
+= She’ll like hearing that. And it’s even true.
++satz klein
+Ich habe nur eine ganz kleine Frage, und Sie sollten sich dafür besser hinsetzen.
+= I only have one very small question, and you had better sit down for it.
+Ich habe nur eine ganz kleine Frage.
+= I only have one very small question.
+Klein ist gut. Vor klein hat keiner Angst.
+= Small is good. Nobody’s afraid of small.
+! Ohne Guten Abend legt sie sofort auf. Das würde ich auch.
+= Without a good evening she’ll hang up at once. So would I.
++satz frage
+Hat Jutta das Rätsel, übrigens von Ihnen bestellt, eigentlich gelöst?
+= Did Jutta ever solve the puzzle you so kindly ordered?
+Hat Jutta das Rätsel eigentlich gelöst?
+= Did Jutta ever solve the puzzle?
+Jetzt sagt sie Ja oder Nein. Und beides darf sie gar nicht wissen.
+= Now she’ll say yes or no. And she isn’t supposed to know either.
+! Zu früh. Erst muss sie nicken und an Kuchen denken.
+= Too soon. First she has to be nodding and thinking of cake.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech adeyemi
@@ -664,8 +697,8 @@ jutta: Und sie schneidet sie heraus.
 = And she’ll cut it out.
 ich: Nur, wenn sie merkt, dass es eine ist.
 = Only if she notices that it is one.
-Jutta nimmt den Stift. Ihre Augen werden sehr schmal und sehr wach. So sah sie aus, wenn jemand die Quittung vergessen hatte. „Schreib vier auf“, sagt sie. „Dann streichen wir drei.“
-= Jutta picks up her pen. Her eyes go very narrow and very bright. That’s how she used to look when somebody had forgotten a receipt. “Write down four,” she says. “Then we’ll cross out three.”
+Jutta nimmt den Stift. Ihre Augen werden sehr schmal und sehr wach. So sah sie aus, wenn jemand die Quittung vergessen hatte. „Schreib es auf, wie es dir auf der Zunge liegt“, sagt sie. „Dann streichen wir.“
+= Jutta picks up her pen. Her eyes go very narrow and very bright. That’s how she used to look when somebody had forgotten a receipt. “Write it down the way it’s on the tip of your tongue,” she says. “Then we’ll cross things out.”
 +thema pudding8 wenn=g_af_pudding
 # Der Pudding war ein Geburtstagsgeschenk.
 = The pudding was a birthday present.
