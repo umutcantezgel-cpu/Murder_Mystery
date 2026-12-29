@@ -929,6 +929,33 @@ const buecherwandSzene = <String, Object?>{
   'ganz': 'Etwas segelt heraus.',
 };
 
+const stofflupeSzene = <String, Object?>{
+  'handgriff': 'stofflupe',
+  'id': 'stofflupe',
+  'titel': 'Wer trägt grüne Wolle?',
+  'auftrag': 'Zwei müssen es sein.',
+  'anfang': 'Alles ist golden.',
+  'zettel': 'Um sieben, vor der Suppe',
+  'proben': [
+    {'name': 'Wolle, glatt', 'stoff': 'strick'},
+    {'name': 'Wolle, Zopf', 'stoff': 'zopf'},
+    {'name': 'Cord', 'stoff': 'cord'},
+    {'name': 'Filz', 'stoff': 'filz'},
+  ],
+  'leute': [
+    {'name': 'Ada', 'stueck': 'pulli', 'stoff': 'strick', 'farbe': '6b7a35', 'gesucht': true, 'tut': 'ruft', 'text': 'Glatt wie ein Blatt.'},
+    {'name': 'Bo', 'stueck': 'weste', 'stoff': 'cord', 'farbe': '4a6b3a', 'unter': 'd8d2c4', 'text': 'Das ist Cord.'},
+    {'name': 'Cem', 'stueck': 'latzhose', 'stoff': 'jeans', 'farbe': 'd0a03a', 'unter': '5b7f9c'},
+    {'name': 'Dora', 'stueck': 'blazer', 'stoff': 'fischgrat', 'farbe': '55585f', 'beiwerk': 'einstecktuch,brosche'},
+    {'name': 'Emil', 'stueck': 'jacke', 'stoff': 'daune', 'farbe': '2e4a7a', 'kopf': 'muetze', 'kopfstoff': 'strick', 'kopffarbe': '8a8d92', 'blick': 'kopf'},
+    {'name': 'Fee', 'stueck': 'kleid', 'stoff': 'baumwolle', 'farbe': '34558a', 'tuch': 'c8662e', 'muster': 'fuchs', 'blick': 'tuch'},
+    {'name': 'Gus', 'stueck': 'hemd', 'stoff': 'karo', 'farbe': '4f7a4a', 'kopf': 'hut', 'kopfstoff': 'filz', 'kopffarbe': '5a4630'},
+    {'name': 'Hanna', 'stueck': 'strickjacke', 'stoff': 'zopf', 'farbe': '2f5d43', 'gesucht': true, 'tut': 'schreibt'},
+    {'name': 'Ivo', 'stueck': 'kapuze', 'stoff': 'baumwolle', 'farbe': '2a2a2e', 'beiwerk': 'kopfhoerer', 'tut': 'schlaeft'},
+  ],
+  'ganz': 'Zwei Kringel.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

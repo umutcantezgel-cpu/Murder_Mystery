@@ -21,6 +21,7 @@ import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
+import 'package:mordakte/handgriffe/stofflupe_spiel.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/kurbelrechner_spiel.dart';
@@ -311,6 +312,16 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, _, szene) in alle('stofflupe')) {
+      final s = StofflupeSpiel(szene), z = s.ziele.first;
+      expect(s.ziele.length, const [1, 2, 2, 3, 3][stufe - 1]);
+      expect(s.leute.length, const [8, 10, 12, 15, 18][stufe - 1]);
+      expect({for (final m in s.leute) m.name}.length, s.leute.length);
+      // Niemand sonst passt, und der gesuchte Stoff ist auf der Karte.
+      expect(s.leute.where((m) => m.stoff == z.stoff && m.farbe == z.farbe), hasLength(s.ziele.length));
+      expect(s.proben.map((p) => p.stoff), contains(z.stoff));
+      expect((szene['auftrag']! as String).length, lessThanOrEqualTo(60), reason: '${szene['auftrag']}');
     }
     for (final (stufe, _, szene) in alle('kurbelrechner')) {
       final s = RechenSpiel(szene), f = s.zettel.singleWhere((z) => z.falsch);

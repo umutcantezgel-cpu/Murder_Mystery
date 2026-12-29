@@ -1014,6 +1014,27 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `stofflupe`: wer trägt was?
+
+Ein Gruppenbild, das vom Licht ganz golden geworden ist: Grün, Braun und Grau sehen darauf gleich aus. Durch die Lupe erkennt man, woraus etwas gemacht ist,
+unter dem blauen Glas bekommt es seine echte Farbe zurück. Liegt das eine auf dem anderen, sieht man beides. Lupe und Glas lassen sich ziehen; tippt man
+jemanden an, gleitet die Lupe hin, und tippt man das Glas an, schiebt es sich darunter und geht mit. Ein Tipp in die Lupe kreist jemanden mit dem Fettstift ein.
+Hinten stehen die Ersten der Liste, vorn die Letzten. Regeln: `stofflupe_spiel.dart`, Bilder: `bild/stofflupe.dart`, Leute: `bild/fotoleute.dart`, Gewebe:
+`bild/stoffe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `leute` | vier bis vierundzwanzig, von hinten nach vorn: `wer` (Person der Akte) oder `name` und `look`, `stueck`, `stoff`, `farbe` (sechs Stellen), `text` (was man liest, wenn man sie einkreist), `gesucht` |
+| ` stueck` | `pulli`, `strickjacke`, `blazer`, `jacke`, `weste`, `latzhose`, `schuerze`, `hemd`, `kleid`, `kapuze`; darunter `unter` (Farbe) und `unterstoff` |
+| ` stoff` | `strick`, `zopf`, `cord`, `baumwolle`, `jeans`, `leder`, `filz`, `daune`, `karo`, `fischgrat`, `glatt` |
+| ` kopf` | `muetze`, `hut`, `detektiv`, dazu `kopfstoff` und `kopffarbe`; ein Halstuch mit `tuch` (Farbe) und `muster` (`fuchs`) |
+| ` blick` | wohin die Lupe geht, wenn es nicht der Leib ist: `kopf` oder `tuch` |
+| ` tut` | `ruft`, `schreibt`, `schlaeft` (Augen zu), `grummelt` |
+| ` beiwerk` | mit Komma: `kragen`, `anstecker`, `brosche`, `einspruch`, `einstecktuch`, `stift`, `saturn`, `taschen`, `kopfhoerer`, `kopflampe` |
+| `proben` | Karte mit Stoffproben: `name`, `stoff`, `farbe`. Höchstens sechs |
+| `zettel` | was von Hand unter dem Bild steht |
+| `anfang`, `ganz` | Text am Anfang; `ganz` am Schluss, wenn die letzte Person keinen eigenen `text` hat |
+
 ## `buecherwand`: auf der Leiter
 
 Eine Wand voller Bücher, davor eine Leiter auf Rollen, an der eine Laterne hängt. Ziehen schiebt die Leiter und lässt einen steigen, Antippen fährt von

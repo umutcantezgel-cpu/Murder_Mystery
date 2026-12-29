@@ -128,6 +128,7 @@ class Werkstatt {
         'haelften' => _haelften(r, s, v),
         'kurbelrechner' => _kurbelrechner(r, s, v),
         'buecherwand' => _buecherwand(r, s, v),
+        'stofflupe' => _stofflupe(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -642,6 +643,44 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Acht bis achtzehn Leute auf einem vergilbten Bild. Manche tragen den richtigen Stoff in der falschen Farbe, andere umgekehrt.
+  Json _stofflupe(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, n = const [8, 10, 12, 15, 18][s], wie = const [1, 2, 2, 3, 3][s];
+    final stoffe = ([...v['stoffe']! as List]..shuffleMit(r)).take(const [4, 5, 6, 6, 6][s]).cast<List>().toList(), farben = [...v['farben']! as List]..shuffleMit(r);
+    final namen = [...v['namen']! as List]..shuffleMit(r), stoff = stoffe.first, farbe = farben.first as List;
+    const haut = ['#f2dcc4', '#e9c7a5', '#d9a983', '#c28f68', '#a06f4a', '#7a5136'], haar = ['#16110e', '#3b2a20', '#6b4a2e', '#9a7a52', '#c9a35a', '#b9b4aa', '#8a4a2a'];
+    Json mensch(int i, List st, List fa, {bool gesucht = false}) => {
+      'name': namen[i],
+      'stueck': r.pick((st[4] as String).split(',')),
+      'stoff': st[0],
+      'farbe': fa[1],
+      'unter': r.pick(const ['ece6d8', 'ddd6c6', 'cfd4d6']),
+      'look': {
+        'skin': r.pick(haut),
+        'hair': r.pick(haar),
+        'hat': r.nextInt(5) == 0 ? 'bun' : 'none',
+        'build': r.pick(const ['slim', 'normal', 'normal', 'broad', 'small', 'tall']),
+        'gender': r.pick(const ['w', 'm', 'd']),
+      },
+      if (r.nextInt(9) == 0) 'tut': 'schlaeft',
+      if (gesucht) 'gesucht': true,
+    };
+    final bild = [for (var i = 0; i < wie; i++) mensch(i, stoff, farbe, gesucht: true)];
+    for (var i = wie; i < n; i++) {
+      // Abwechselnd stimmt nur der Stoff oder nur die Farbe, der Rest ist bunt.
+      final andererStoff = stoffe[1 + r.nextInt(stoffe.length - 1)], andereFarbe = farben[1 + r.nextInt(farben.length - 1)] as List;
+      bild.add(switch ((i - wie) % 3) { 0 => mensch(i, stoff, andereFarbe), 1 => mensch(i, andererStoff, farbe), _ => mensch(i, andererStoff, andereFarbe) });
+    }
+    final wort = _t(farbe[0]), f = {'F': sprache == 'de' ? '$wort${stoff[3]}' : wort, 'S': _t(stoff[2])};
+    return {
+      'auftrag': _satz((v['frage']! as List)[wie - 1], f),
+      'zettel': _t(r.pick(v['zettel']! as List)),
+      'proben': [for (final x in stoffe..shuffleMit(r)) {'name': _t(x[1]), 'stoff': x[0], 'farbe': const {'leder': 'a9825a', 'daune': 'b9bcc0', 'cord': 'c9b48e'}[x[0]] ?? 'd9cfb8'}],
+      'leute': bild..shuffleMit(r),
+      'anfang': _satz(r.pick(v['start']! as List), a),
     };
   }
 

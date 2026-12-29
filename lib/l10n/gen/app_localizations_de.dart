@@ -17022,6 +17022,43 @@ class LDe extends L {
       'Sehr schwer, sehr klug, sehr leer.';
 
   @override
+  String get handgriff_stofflupe_auftrag =>
+      'Find die richtigen Leute auf dem Bild.';
+
+  @override
+  String get handgriff_stofflupe_los =>
+      'Zieh die Lupe über das Bild. Das blaue Glas zeigt die echten Farben.';
+
+  @override
+  String get handgriff_stofflupe_kreis =>
+      'Tipp in die Lupe, um jemanden einzukreisen.';
+
+  @override
+  String get handgriff_stofflupe_richtig => 'Genau. So jemand war gesucht.';
+
+  @override
+  String get handgriff_stofflupe_farbe =>
+      'Der Stoff würde passen. Die Farbe nicht.';
+
+  @override
+  String get handgriff_stofflupe_stoff =>
+      'Nein. Sieh dir noch einmal an, woraus es ist.';
+
+  @override
+  String get handgriff_stofflupe_schon => 'Hier ist schon ein Kringel.';
+
+  @override
+  String get handgriff_stofflupe_ganz =>
+      'Alle gefunden. Und das Bild hat seine Farben zurück.';
+
+  @override
+  String get handgriff_stofflupe_tipp =>
+      'Leg das blaue Glas unter die Lupe. Dann siehst du Stoff und Farbe zugleich.';
+
+  @override
+  String get handgriff_stofflupe_hier => 'Sieh hier einmal ganz genau hin.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

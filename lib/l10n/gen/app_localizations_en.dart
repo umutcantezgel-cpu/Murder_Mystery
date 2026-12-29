@@ -16970,6 +16970,44 @@ class LEn extends L {
       'Very heavy, very clever, very empty.';
 
   @override
+  String get handgriff_stofflupe_auftrag =>
+      'Find the right people in the picture.';
+
+  @override
+  String get handgriff_stofflupe_los =>
+      'Pull the magnifying glass across the picture. The blue pane shows the true colours.';
+
+  @override
+  String get handgriff_stofflupe_kreis =>
+      'Tap inside the magnifying glass to circle somebody.';
+
+  @override
+  String get handgriff_stofflupe_richtig =>
+      'Exactly. That is who we were after.';
+
+  @override
+  String get handgriff_stofflupe_farbe =>
+      'The cloth would be right. The colour isn’t.';
+
+  @override
+  String get handgriff_stofflupe_stoff =>
+      'No. Take another look at what it is made of.';
+
+  @override
+  String get handgriff_stofflupe_schon => 'There is a ring here already.';
+
+  @override
+  String get handgriff_stofflupe_ganz =>
+      'Found them all. And the picture has its colours back.';
+
+  @override
+  String get handgriff_stofflupe_tipp =>
+      'Put the blue pane under the magnifying glass. Then you can see cloth and colour at once.';
+
+  @override
+  String get handgriff_stofflupe_hier => 'Take a really close look here.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

@@ -27363,6 +27363,66 @@ abstract class L {
   /// **'Sehr schwer, sehr klug, sehr leer.'**
   String get handgriff_buecherwand_leer_c;
 
+  /// Auf einem vergilbten Gruppenbild mit Lupe und blauem Glas nachsehen, wer was trägt
+  ///
+  /// In de, this message translates to:
+  /// **'Find die richtigen Leute auf dem Bild.'**
+  String get handgriff_stofflupe_auftrag;
+
+  /// Ein vergilbtes Gruppenbild, darauf eine Lupe und eine blaue Glasscheibe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Lupe über das Bild. Das blaue Glas zeigt die echten Farben.'**
+  String get handgriff_stofflupe_los;
+
+  /// Wie man jemanden auf dem Bild markiert
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp in die Lupe, um jemanden einzukreisen.'**
+  String get handgriff_stofflupe_kreis;
+
+  /// Die eingekreiste Person ist richtig
+  ///
+  /// In de, this message translates to:
+  /// **'Genau. So jemand war gesucht.'**
+  String get handgriff_stofflupe_richtig;
+
+  /// Die eingekreiste Person trägt die falsche Farbe
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stoff würde passen. Die Farbe nicht.'**
+  String get handgriff_stofflupe_farbe;
+
+  /// Die eingekreiste Person trägt den falschen Stoff
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Sieh dir noch einmal an, woraus es ist.'**
+  String get handgriff_stofflupe_stoff;
+
+  /// Die Person ist bereits eingekreist
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist schon ein Kringel.'**
+  String get handgriff_stofflupe_schon;
+
+  /// Alle gesuchten Personen sind eingekreist
+  ///
+  /// In de, this message translates to:
+  /// **'Alle gefunden. Und das Bild hat seine Farben zurück.'**
+  String get handgriff_stofflupe_ganz;
+
+  /// Tipp: beide Gläser zusammen benutzen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg das blaue Glas unter die Lupe. Dann siehst du Stoff und Farbe zugleich.'**
+  String get handgriff_stofflupe_tipp;
+
+  /// Tipp: Die Lupe liegt jetzt über einer gesuchten Person
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh hier einmal ganz genau hin.'**
+  String get handgriff_stofflupe_hier;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
