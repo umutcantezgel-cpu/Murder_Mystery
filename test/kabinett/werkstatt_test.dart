@@ -15,6 +15,7 @@ import 'package:mordakte/handgriffe/klavier_spiel.dart';
 import 'package:mordakte/handgriffe/drahtmotive.dart';
 import 'package:mordakte/handgriffe/klopfen_spiel.dart';
 import 'package:mordakte/handgriffe/lampen_spiel.dart';
+import 'package:mordakte/handgriffe/landkarte_spiel.dart';
 import 'package:mordakte/handgriffe/locken_spiel.dart';
 import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
@@ -282,6 +283,20 @@ void main() {
       expect((mit.single.drucke.first.ort - FaehrteSpiel.tueren[s.wo]!).distance, greaterThan(12), reason: 'Vorn und hinten sind verschiedene Türen.');
       for (final x in s.spuren) {
         expect(x.drucke.every((a) => FaehrteSpiel.hof.contains(a.ort)), isTrue, reason: '${x.id} ${szene['spuren']}');
+      }
+    }
+    for (final (_, _, szene) in alle('landkarte')) {
+      final s = LandkarteSpiel(szene);
+      expect([for (final z in s.zeichen) if (z.fehlt) z.id].length, 1);
+      for (final z in s.zeichen) {
+        for (final o in [...z.orte, if (z.weg.isNotEmpty) ...[z.weg.first, z.weg.last]]) {
+          expect(o.dx > 3 && o.dx < 61 && o.dy > 17 && o.dy < 55, isTrue, reason: '${z.id} $o');
+          // An jedem Ort ist eindeutig, was dort eingezeichnet ist.
+          for (final x in s.zeichen) {
+            if (x != z && !x.fehlt) expect(x.abstand(o), greaterThan(4), reason: '${z.id} und ${x.id}: ${szene['zeichen']}');
+          }
+        }
+        if (z.weg.isNotEmpty) expect(z.lang, greaterThan(40));
       }
     }
     for (final (_, _, szene) in alle('stoppuhr')) {

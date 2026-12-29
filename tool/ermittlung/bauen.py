@@ -611,6 +611,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('zeichen', 'anfang', 'falsch', 'nirgends', 'rest', 'fetzen', 'wort', 'fertig') and szene['handgriff'] == 'landkarte':
+            # `+zeichen bahn art=zug wo=66,16;56,20;36,49`, darunter, was in der Legende steht, und mit `++da`, was man denkt, wenn es seinen Platz hat. Eines ohne `wo`
+            if t.typ == 'zeichen':
+                szene.setdefault('zeichen', []).append({'id': t.id, 'art': t.werte.get('art', t.id)} | ({'wo': t.werte['wo']} if 'wo' in t.werte else {}) | {'text': zusammen(d, zeilen)} | {u.typ: zusammen(d, u.worte_text('')) for u in t.kinder})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1141,6 +1148,10 @@ def handgriff(d, b, felder, kapitel):
         w = szene.get('werke', [])
         if len(w) < 3 or any(x.get('art', x['id']) not in ('kirche', 'telefon', 'kuckuck', 'mond', 'standuhr', 'radio', 'wecker') or not 0 <= x['nach'] <= 8 for x in w) or w[0]['nach'] != 0 or szene.get('wem') not in [x['id'] for x in w] or 'frage' not in szene:
             raise Fehler(f'Zeile {b.nr}: mindestens drei `+werk`, das erste mit nach=0, keines später als acht Sekunden, dazu `$ wem` und `+frage`')
+    if szene['handgriff'] == 'landkarte':
+        w = szene.get('zeichen', [])
+        if not 3 <= len(w) <= 8 or sum('wo' not in x for x in w) != 1 or any(x['art'] not in ('zug', 'wanderer', 'boot', 'seilbahn', 'huette', 'ente', 'kirche', 'hirsch') for x in w):
+            raise Fehler(f'Zeile {b.nr}: drei bis acht `+zeichen`, genau eines davon ohne `wo`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

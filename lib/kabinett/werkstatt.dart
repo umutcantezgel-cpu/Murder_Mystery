@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
+import '../handgriffe/landkarte_spiel.dart' show Zeichen;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
@@ -121,6 +122,7 @@ class Werkstatt {
         'krapfen' => _krapfen(r, s, v),
         'faehrte' => _faehrte(r, s, v),
         'stoppuhr' => _stoppuhr(r, s, v),
+        'landkarte' => _landkarte(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -605,6 +607,60 @@ class Werkstatt {
       'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
       'nein': _t(v['nein']),
     };
+  }
+
+  /// Eine Karte mit Wegen, die einander nicht zu nahe kommen, und Orten dazwischen. Ein Zeichen der Legende gibt es darauf nicht.
+  Json _landkarte(Rng r, int s, Json v) {
+    final alle = v['zeichen']! as Json, n = const [4, 5, 5, 6, 7][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    String punkt(Offset o) => '${o.dx.toStringAsFixed(1)},${o.dy.toStringAsFixed(1)}';
+    // Drei Bänder von oben nach unten: In jedem läuft höchstens eine Linie, so kreuzen sie sich nicht.
+    for (;;) {
+      final arten = ([...alle.keys]..shuffleMit(r)).take(n).toList(), fehlt = r.pick(arten), ort = Offset(12 + r.nextDouble() * 40, 46 + r.nextDouble() * 4);
+      final linien = [for (final x in arten) if (Zeichen.linien.contains(x) && x != fehlt) x], stellen = [for (final x in arten) if (!Zeichen.linien.contains(x) && x != fehlt) x];
+      if (linien.isEmpty || linien.length > 3 || stellen.isEmpty) continue;
+      final baender = [0, 1, 2]..shuffleMit(r), wo = <String, String>{}, belegt = <Zeichen>[];
+      for (final (i, x) in linien.indexed) {
+        final mitte = 24.0 + baender[i] * 10.5, rechts = r.nextInt(2) == 0, m = 4 + r.nextInt(2);
+        final p = [for (var k = 0; k <= m; k++) Offset(4 + 56 * k / m, mitte + (r.nextDouble() - 0.5) * 6)];
+        wo[x] = (rechts ? p : p.reversed.toList()).map(punkt).join(';');
+        belegt.add(Zeichen({'id': x, 'art': x, 'wo': wo[x]}));
+      }
+      final orte = <Offset>[];
+      bool passt(Offset o, double weit) => belegt.every((b) => b.abstand(o) > weit) && orte.every((x) => (x - o).distance > 11) && ((o - ort).dy.abs() > 8 || (o - ort).dx.abs() > 14);
+      var gut = belegt.every((b) => b.abstand(ort) > 3);
+      for (final x in stellen) {
+        final wieviele = x == 'ente' || s == 0 ? 1 : 1 + r.nextInt(2), hier = <Offset>[];
+        for (var i = 0; i < 160 && hier.length < wieviele; i++) {
+          final o = x == 'ente' ? Offset(12 + r.nextDouble() * 40, 26 + r.nextDouble() * 23) : Offset(6 + r.nextDouble() * 52, 21 + r.nextDouble() * 31);
+          if (!passt(o, x == 'ente' ? 6.6 : 4.6)) continue;
+          hier.add(o);
+          orte.add(o);
+        }
+        gut = gut && hier.isNotEmpty;
+        wo[x] = hier.map(punkt).join(';');
+      }
+      if (!gut) continue;
+      return {
+        'samen': r.nextInt(900),
+        'ort': '${punkt(ort)},${_t(r.pick(v['orte']! as List))}',
+        'wald': [for (var i = 0; i < 2 + r.nextInt(2); i++) '${punkt(Offset(6 + r.nextDouble() * 52, 22 + r.nextDouble() * 30))},${6 + r.nextInt(6)}'].join(';'),
+        'wort': _t(r.pick(v['woerter']! as List)),
+        'zeichen': [
+          for (final x in arten..shuffleMit(r))
+            {
+              'id': x,
+              'art': x,
+              if (x != fehlt) 'wo': wo[x],
+              'text': _t((alle[x]! as Json)['text']),
+              if (x != fehlt) 'da': _t(r.pick((alle[x]! as Json)['da']! as List)),
+            },
+        ],
+        'anfang': _satz(r.pick(v['start']! as List), a),
+        'rest': _satz(r.pick(v['rest']! as List), a),
+        'nirgends': _t(v['nirgends']),
+        'fetzen': _t(v['fetzen']),
+      };
+    }
   }
 
   Json _drahtschatten(Rng r, int s, Json v) {

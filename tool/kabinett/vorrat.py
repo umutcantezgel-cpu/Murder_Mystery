@@ -96,6 +96,7 @@ FAECHER = {
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
+    'landkarte': (['Die verblasste Karte', 'The faded map'], ['Wo der Zug fährt, kommt die Farbe zurück.', 'Wherever the train goes, the colour comes back.'], 'plan', '7A8A4E'),
     'stoppuhr': (['Alle zu spät', 'All of them late'], ['Drücken, wenn es schlägt. Und dann noch einmal.', 'Press when it strikes. And then once more.'], 'uhr', '3F6C78'),
     'tischdecken': (['Für wie viele?', 'For how many?'], ['Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.', 'A table, a house full of windows, and nobody names a number.'], 'teller', '7A5232'),
     'zweimonde': (['Das Papptheater', 'The cardboard theatre'], ['Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.', 'One figure, one evening, and a clock that won’t play along.'], 'maske', '3E4F7A'),
@@ -874,6 +875,30 @@ AUFGABEN['stoppuhr'] = dict(
     sekunden=[['eine Sekunde', 'one second'], ['zwei Sekunden', 'two seconds'], ['drei Sekunden', 'three seconds'], ['vier Sekunden', 'four seconds'], ['fünf Sekunden', 'five seconds'], ['sechs Sekunden', 'six seconds'], ['sieben Sekunden', 'seven seconds']],
     # So heißt es nach dem Wort „nach“
     werke=dict(telefon=['dem Telefon', 'the phone'], kuckuck=['dem Kuckuck', 'the cuckoo clock'], mond=['der Monduhr', 'the moon clock'], standuhr=['der Standuhr', 'the grandfather clock'], radio=['dem Radio', 'the radio'], wecker=['dem Wecker', 'the alarm clock']),
+)
+
+AUFGABEN['landkarte'] = dict(
+    titel=[['Ein Zeichen zu viel', 'One symbol too many'], ['Die Karte aus dem Wartesaal', 'The map from the waiting room'], ['Hier hört die Welt auf', 'This is where the world stops']],
+    auftrag=['Leg jedes Zeichen dorthin, wo es hingehört.', 'Put every symbol where it belongs.'],
+    hilfen=[['Auf Linien fährt oder geht etwas. Zieh es bis zum Ende.', 'Something travels along every line. Drag it all the way to the end.'], ['Manches gibt es zweimal. Dann liegt das Zeichen noch in deiner Hand.', 'Some things appear twice. Then the symbol stays in your hand.'], ['Was nirgends passt, gehört nach oben an die Kante.', 'Whatever fits nowhere belongs at the top edge.']],
+    ende=[['Jemand hat die Karte wieder zugedeckt. Darunter hört man leise eine Ente.', 'Somebody has covered the map again. Very quietly, you can hear a duck underneath.'], ['Der Zug fährt noch. Er weiß nicht, dass die Aufgabe vorbei ist.', 'The train is still running. It doesn’t know that the puzzle is over.'], ['Hugo hat lange auf die Karte gesehen. Dann hat er sich auf das Dorf gelegt.', 'Hugo looked at the map for a long time. Then he lay down on the village.']],
+    start=[['{A} hat die Karte auf dem Dachboden gefunden. Die Farbe ist dort geblieben.', '{A} found the map in the attic. The colour stayed up there.'], ['Sie hing vierzig Jahre in der Sonne. {A} findet, man sieht noch genug.', 'It hung in the sun for forty years. {A} thinks you can still see enough.']],
+    rest=[['Eins bleibt übrig. {A} hat es vermutlich dazugemalt.', 'One is left over. {A} probably painted it in.'], ['Eins bleibt übrig. Wo hört die Karte eigentlich auf?', 'One is left over. Where does the map stop, anyway?']],
+    nirgends=['Das hat hier niemand eingezeichnet.', 'Nobody has drawn that in here.'],
+    fetzen=['Oben klemmt ein Stück Papier. Zieh es herunter.', 'A piece of paper is stuck at the top. Pull it down.'],
+    orte=[['Krähwinkel', 'Crow’s Nook'], ['Hinterwald', 'Backwoods'], ['Oberunterdorf', 'Upper Lower End'], ['Kleinlaut', 'Smalltalk'], ['Nebelstetten', 'Mistleton'], ['Vorderhinten', 'Frontback']],
+    woerter=[['fast', 'nearly'], ['oben', 'above'], ['ach so', 'oh, I see'], ['weiter', 'further'], ['hier nicht', 'not here'], ['Suppe', 'soup']],
+    # Was in der Legende steht, und was man denkt, wenn es seinen Platz hat
+    zeichen=dict(
+        zug=dict(text=['Dicke Linie: Eisenbahn', 'Thick line: railway'], da=[['Pünktlich. Auf Karten sind Züge immer pünktlich.', 'On time. On maps, trains are always on time.'], ['Er hält nirgends. Es ist ja auch niemand eingestiegen.', 'It doesn’t stop anywhere. Then again, nobody got on.']]),
+        wanderer=dict(text=['Gestrichelte Linie: Wanderweg', 'Dotted line: footpath'], da=[['Angekommen. Jetzt müsste es hier nur noch Kuchen geben.', 'Arrived. All it needs now is some cake.'], ['Der Weg ist schön. Die Schuhe sind neu. Das ist zu viel auf einmal.', 'The path is lovely. The boots are new. That is too much at once.']]),
+        boot=dict(text=['Blaue Linie: Fluss', 'Blue line: river'], da=[['Stromabwärts geht alles von selbst. Zurück muss jemand rudern.', 'Downstream everything goes by itself. Somebody will have to row it back.'], ['Der Fluss kennt den Weg. Er hat ihn selbst gemacht.', 'The river knows the way. It made it itself.']]),
+        seilbahn=dict(text=['Linie mit Kästchen: Seilbahn', 'Line with little boxes: ropeway'], da=[['Oben. Die Knie glauben es noch nicht.', 'At the top. Your knees don’t believe it yet.'], ['Es schaukelt nur ein wenig. Sagt der, der unten steht.', 'It only sways a little. So says the person standing at the bottom.']]),
+        huette=dict(text=['Kleines Haus: Berghütte', 'Little house: mountain hut'], da=[['Da ist Licht. Also ist jemand da. Oder jemand ist vergesslich.', 'There is a light. So somebody is in. Or somebody is forgetful.'], ['Die Tür ist offen, und es riecht nach Suppe.', 'The door is open, and it smells of soup.']]),
+        ente=dict(text=['Ente: Badesee', 'Duck: bathing lake'], da=[['Der See gehört der Ente. Du darfst zusehen.', 'The lake belongs to the duck. You may watch.'], ['Sie schwimmt im Kreis. Sie hat kein Ziel, aber gute Laune.', 'It swims in circles. It has nowhere to go, but it is in a good mood.']]),
+        kirche=dict(text=['Turm: Kirche', 'Tower: church'], da=[['Sie schlägt. Auf dieser Karte ist es immer genau jetzt.', 'It strikes. On this map it is always exactly now.'], ['Der Hahn auf dem Turm zeigt nach Norden. Er zeigt immer nach Norden.', 'The weathercock on the tower points north. It always points north.']]),
+        hirsch=dict(text=['Geweih: Wildwechsel', 'Antlers: deer crossing'], da=[['Er steht ganz still, damit man ihn gut zeichnen kann.', 'It stands quite still so that it is easy to draw.'], ['Er sieht dich an. Du bist auf seiner Karte nicht eingezeichnet.', 'It looks at you. You are not marked on its map.']]),
+    ),
 )
 
 AUFGABEN['krapfen'] = dict(
