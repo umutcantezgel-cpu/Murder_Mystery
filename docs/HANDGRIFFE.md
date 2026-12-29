@@ -992,6 +992,21 @@ Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, B
 
 `bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
 
+## `tischdecken`: für wie viele?
+
+Eine lange Tafel von oben, acht Stühle, ein Tellerstapel, eine Glocke, und an der Wand ein Bild vom Haus. Wer in die Fenster sieht, sieht, wer
+da wohnt (und was dort steht, aber nicht mitisst). Teller zieht man vom Stapel oder tippt den Platz an; ein Teller, der schon steht, kommt
+durch Antippen wieder weg. Neben den Stühlen gibt es zwei Plätze mehr: die Mitte und den Klavierhocker. Wer glaubt, dass es stimmt, läutet.
+Dann nehmen alle Platz, und man fährt mit der Hand um den Tisch, einmal für die Löffel, einmal für die Servietten. Jeder Teller gibt dabei einen
+Ton von „Stille Nacht“. Regeln: `tischdecken_spiel.dart`, Bilder: `bild/tischdecken.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gaeste` | acht, in der Reihenfolge der Stühle; `ich` bekommt einen Hut statt eines Gesichts |
+| `fenster` | je `id` (`dritter`, `zweiter`, `links`, `rechts`, `unten`, `keller`), `leute`, `ding` (`klavier`, `kessel`) und `text` |
+| `anfang`, `zuwenig`, `mitte`, `hocker`, `stimmt` | am Anfang, wenn jemand fehlt, wenn nur die Mitte leer ist, wenn einer am Hocker steht, wenn es stimmt |
+| `loeffel`, `servietten`, `gedeckt` | was als Nächstes dran ist, und wenn alles liegt |
+
 ## `zweimonde`: eine Figur, zwei Orte
 
 Ein Theater aus Pappe steht offen wie ein Puppenhaus, davor eine Mondfigur im Frack. Wer sie wann gesehen hat, steht unten, und man stellt sie

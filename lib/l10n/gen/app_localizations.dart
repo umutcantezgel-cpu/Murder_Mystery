@@ -26765,6 +26765,42 @@ abstract class L {
   /// **'Hier muss die Figur stehen.'**
   String get handgriff_zweimonde_tipp;
 
+  /// Einen Tisch decken
+  ///
+  /// In de, this message translates to:
+  /// **'Deck den Tisch für alle, die kommen.'**
+  String get handgriff_tischdecken_auftrag;
+
+  /// Erste Hilfe beim Tischdecken
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.'**
+  String get handgriff_tischdecken_hilfe;
+
+  /// Tipp beim Tischdecken, ein Fenster leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh nach, wer hier wohnt.'**
+  String get handgriff_tischdecken_tipp_fenster;
+
+  /// Tipp beim Tischdecken, ein Platz leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt noch ein Teller.'**
+  String get handgriff_tischdecken_tipp_hin;
+
+  /// Tipp beim Tischdecken, ein Teller leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Teller ist zu viel.'**
+  String get handgriff_tischdecken_tipp_weg;
+
+  /// Tipp beim Tischdecken, die Glocke leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Alles steht. Läute die Glocke.'**
+  String get handgriff_tischdecken_tipp_glocke;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

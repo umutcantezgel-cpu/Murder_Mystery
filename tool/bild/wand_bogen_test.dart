@@ -70,6 +70,9 @@ import 'package:mordakte/handgriffe/fragestreifen.dart';
 import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/tischdecken.dart';
+import 'package:mordakte/handgriffe/tischdecken.dart';
+import 'package:mordakte/handgriffe/tischdecken_spiel.dart';
 import 'package:mordakte/handgriffe/zweimonde.dart';
 import 'package:mordakte/handgriffe/zweimonde_spiel.dart';
 import 'package:mordakte/handgriffe/milchglas.dart';
@@ -798,6 +801,45 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'tischdecken') {
+        final zustand = t.state(find.byType(TischDecken)) as dynamic, spiel = zustand.spiel as DeckSpiel, plan = zustand.plan as Deckplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (final f in plan.scheibe) {
+          await t.tapAt(f.center * u);
+          await _ruhe(t, 12);
+        }
+        for (var i = 0; i < 6; i++) {
+          await t.tapAt(plan.platz[i] * u);
+          await _ruhe(t, 6);
+        }
+        final zug = await t.startGesture(plan.stapel * u);
+        await zug.moveTo(plan.platz[6] * u + const Offset(8, 8));
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_01');
+        await zug.up();
+        for (final i in const [7, 8]) {
+          await t.tapAt(plan.platz[i] * u);
+          await _ruhe(t, 6);
+        }
+        await t.tapAt(plan.glocke * u);
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_02');
+        for (var runde = 0; runde < 2; runde++) {
+          final g = await t.startGesture(plan.platz[0] * u);
+          for (final i in const [0, 2, 4, 7, 5, 3, 1, 6, 8]) {
+            await g.moveTo(plan.platz[i] * u);
+            await _ruhe(t, 3);
+            if (i == 5 && runde == 1) await _bild(t, '${id}_03');
+          }
+          await g.up();
+          await _ruhe(t, 6);
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_04');
+        expect(spiel.geschafft, isTrue);
         return;
       }
       if (s['handgriff'] == 'zweimonde') {

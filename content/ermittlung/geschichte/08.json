@@ -2725,27 +2725,86 @@
  "raetsel": [
   {
    "id": "r_teller8",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wie viele Teller?",
-   "text": [
-    "Im ersten Stock wohnen links Herr Petersen und rechts eine Ärztin. Im zweiten wohnt ein Klavier mit einer Dame. Im dritten wohnen eine Mutter und ihr Sohn. Unten wohnt Herr Kubin. Der Heizkessel isst nicht mit. Dazu Marlies, dazu du. Und dann einen mehr."
-   ],
+   "text": [],
    "hilfen": [
+    "Im ersten Stock wohnen links Herr Petersen und rechts eine Ärztin. Im zweiten wohnt ein Klavier mit einer Dame. Im dritten wohnen eine Mutter und ihr Sohn. Unten wohnt Herr Kubin. Der Heizkessel isst nicht mit. Dazu Marlies, dazu du. Und dann einen mehr.",
     "Sechs Leute wohnen im Haus. Das Klavier zählt nicht, obwohl Frau Sommerfeld das anders sieht.",
     "Sechs im Haus, dazu ihr beide. Und einen mehr."
    ],
    "geloest": [
     "Neun Teller, neun Löffel, neun warme Servietten. Den letzten Teller stellst du in die Mitte, denn du weißt ja nicht, für wen er ist."
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Sieben Teller",
-    "Acht Teller",
-    "Neun Teller",
-    "Zehn Teller"
-   ]
+   "szene": {
+    "titel": "Wie viele Teller?",
+    "auftrag": "Deck die Tafel. Für jeden, und dann einen mehr.",
+    "handgriff": "tischdecken",
+    "gaeste": [
+     "petersen",
+     "yilmaz",
+     "sommerfeld",
+     "brenner",
+     "milo",
+     "kubin",
+     "marlies",
+     "ich"
+    ],
+    "anfang": "Du gehst in Gedanken durchs Haus, Stock für Stock. Wer wohnt da eigentlich?",
+    "fenster": [
+     {
+      "id": "dritter",
+      "leute": [
+       "brenner",
+       "milo"
+      ],
+      "text": "Im dritten Stock Frau Brenner und Milo. Bei ihnen brennt noch die Lampe am Tisch."
+     },
+     {
+      "id": "zweiter",
+      "leute": [
+       "sommerfeld"
+      ],
+      "ding": "klavier",
+      "text": "Im zweiten Frau Sommerfeld mit dem Klavier. Sie sagt, es gehört zur Familie."
+     },
+     {
+      "id": "links",
+      "leute": [
+       "petersen"
+      ],
+      "text": "Im ersten Stock links Herr Petersen. Auf seinem Herd steht ein Topf für eine Person."
+     },
+     {
+      "id": "rechts",
+      "leute": [
+       "yilmaz"
+      ],
+      "text": "Rechts Frau Doktor Yilmaz. Die Tasche steht gepackt neben der Tür, wie immer."
+     },
+     {
+      "id": "unten",
+      "leute": [
+       "kubin"
+      ],
+      "text": "Unten Herr Kubin. Voriges Jahr hat er den Gummibaum mitgebracht."
+     },
+     {
+      "id": "keller",
+      "leute": [],
+      "ding": "kessel",
+      "text": "Und im Keller der Heizkessel. Er gluckert, wenn man ihn zählt."
+     }
+    ],
+    "zuwenig": "Marlies sieht über die Tafel und zählt stumm mit den Fingern. Da fehlt noch jemand.",
+    "mitte": "„Und dann einen mehr“, sagt Marlies. Alle Stühle sind besetzt. Aber in der Mitte ist noch Platz.",
+    "hocker": "Der Hocker gehört zum Klavier. Und das Klavier isst nicht mit.",
+    "stimmt": "Marlies zählt nach. Dann noch einmal, weil es so schön ist.",
+    "loeffel": "Jetzt die Löffel. Fahr mit der Hand einmal um die Tafel.",
+    "servietten": "Und die Servietten, solange sie noch warm sind.",
+    "gedeckt": "Marlies hat aufgehört zu rühren. Sie summt das Lied zu Ende."
+   },
+   "funde": {}
   },
   {
    "id": "r_karte8",

@@ -16628,6 +16628,27 @@ class LDe extends L {
   String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
 
   @override
+  String get handgriff_tischdecken_auftrag =>
+      'Deck den Tisch für alle, die kommen.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Alles steht. Läute die Glocke.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

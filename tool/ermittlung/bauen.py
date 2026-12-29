@@ -586,6 +586,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('fenster', 'anfang', 'zuwenig', 'mitte', 'hocker', 'stimmt', 'loeffel', 'servietten', 'gedeckt') and szene['handgriff'] == 'tischdecken':
+            # `+fenster dritter leute=brenner,milo`, `+fenster keller ding=kessel`, darunter, was man dort sieht
+            if t.typ == 'fenster':
+                szene.setdefault('fenster', []).append({'id': t.id, 'leute': [x for x in t.werte.get('leute', '').split(',') if x]} | ({'ding': t.werte['ding']} if 'ding' in t.werte else {}) | {'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1098,6 +1105,10 @@ def handgriff(d, b, felder, kapitel):
             gebraucht.add(passt)
         if len(streifen) != 3 or len(gebraucht) != len(antworten):
             raise Fehler(f'Zeile {b.nr}: es braucht drei Streifen, und diese Antworten kommen nie vor: {[a["text"] for i, a in enumerate(antworten) if i not in gebraucht]}')
+    if szene['handgriff'] == 'tischdecken':
+        wohnt = [x for f in szene.get('fenster', []) for x in f['leute']]
+        if len(szene.get('gaeste', [])) != 8 or not set(wohnt) <= set(szene['gaeste']) or len(set(wohnt)) != len(wohnt) or not {f['id'] for f in szene['fenster']} <= {'dritter', 'zweiter', 'links', 'rechts', 'unten', 'keller'}:
+            raise Fehler(f'Zeile {b.nr}: acht `$ gaeste`, und wer in einem `+fenster` steht, sitzt auch am Tisch')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

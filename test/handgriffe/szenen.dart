@@ -830,6 +830,30 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const tischdeckenSzene = <String, Object?>{
+  'handgriff': 'tischdecken',
+  'id': 'tischdecken',
+  'titel': 'Wie viele Teller?',
+  'auftrag': 'Deck die Tafel.',
+  'gaeste': ['petersen', 'yilmaz', 'sommerfeld', 'brenner', 'milo', 'kubin', 'marlies', 'ich'],
+  'anfang': 'Wer wohnt da eigentlich?',
+  'fenster': [
+    {'id': 'dritter', 'leute': ['brenner', 'milo'], 'text': 'Oben wohnen zwei.'},
+    {'id': 'zweiter', 'leute': ['sommerfeld'], 'ding': 'klavier', 'text': 'Ein Klavier mit einer Dame.'},
+    {'id': 'links', 'leute': ['petersen'], 'text': 'Links Petersen.'},
+    {'id': 'rechts', 'leute': ['yilmaz'], 'text': 'Rechts Yilmaz.'},
+    {'id': 'unten', 'leute': ['kubin'], 'text': 'Unten Kubin.'},
+    {'id': 'keller', 'leute': <String>[], 'ding': 'kessel', 'text': 'Der Kessel.'},
+  ],
+  'zuwenig': 'Da fehlt noch jemand.',
+  'mitte': 'Und dann einen mehr.',
+  'hocker': 'Das Klavier isst nicht mit.',
+  'stimmt': 'Stimmt.',
+  'loeffel': 'Jetzt die Löffel.',
+  'servietten': 'Und die Servietten.',
+  'gedeckt': 'Gedeckt.',
+};
+
 const zweimondeSzene = <String, Object?>{
   'handgriff': 'zweimonde',
   'id': 'zweimonde',

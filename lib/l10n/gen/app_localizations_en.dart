@@ -16576,6 +16576,29 @@ class LEn extends L {
   String get handgriff_zweimonde_tipp => 'This is where the figure belongs.';
 
   @override
+  String get handgriff_tischdecken_auftrag =>
+      'Lay the table for everyone who is coming.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Look in the windows to see who lives there. Then put out plates and ring the bell.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster =>
+      'Have a look who lives here.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin =>
+      'There is still a plate missing here.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'This plate is one too many.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Everything is in place. Ring the bell.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

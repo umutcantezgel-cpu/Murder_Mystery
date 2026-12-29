@@ -1026,6 +1026,18 @@
    "was": "mehrfachsteckdose",
    "farbe": "8A5E38"
   },
+  "tischdecken": {
+   "name": [
+    "Für wie viele?",
+    "For how many?"
+   ],
+   "text": [
+    "Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.",
+    "A table, a house full of windows, and nobody names a number."
+   ],
+   "was": "teller",
+   "farbe": "7A5232"
+  },
   "zweimonde": {
    "name": [
     "Das Papptheater",
