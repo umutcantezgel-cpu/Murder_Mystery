@@ -18731,4 +18731,315 @@ class LDe extends L {
   @override
   String get hotel_glocke_4 =>
       'Jetzt ist die Katze wach. Sie wird es Ihnen nachtragen.';
+
+  @override
+  String get gesucht_titel => 'Gesucht!';
+
+  @override
+  String get gesucht_unter =>
+      'Eine Person sieht nicht, was auf ihrer Stirn steht. Alle anderen schon.';
+
+  @override
+  String get gesucht_1 => 'Handy an die Stirn, das Glas zu den anderen.';
+
+  @override
+  String get gesucht_2 =>
+      'Deine Bande beschreibt, was darauf steht. Ohne das Wort selbst zu sagen.';
+
+  @override
+  String get gesucht_3 => 'Erraten? Nicken. Zu schwer? Kopf in den Nacken.';
+
+  @override
+  String get gesucht_1_pc =>
+      'Eine Person setzt sich mit dem Rücken zum Bildschirm.';
+
+  @override
+  String get gesucht_3_pc =>
+      'Erraten? Pfeil nach rechts. Zu schwer? Pfeil nach links.';
+
+  @override
+  String get gesucht_faecher => 'Welche Schubladen sind dabei?';
+
+  @override
+  String get gesucht_alle => 'Alle';
+
+  @override
+  String get gesucht_keine => 'Mindestens eine Schublade muss offen sein.';
+
+  @override
+  String get gesucht_banden => 'Wie viele Banden?';
+
+  @override
+  String get gesucht_banden_eine => 'Alle zusammen';
+
+  @override
+  String gesucht_banden_n(int n) {
+    return '$n Banden';
+  }
+
+  @override
+  String get gesucht_banden_text =>
+      'Teilt euch auf, wie ihr mögt. Tippt auf eine Bande, und sie heißt anders.';
+
+  @override
+  String get gesucht_banden_text_eine =>
+      'Eine Bande gegen die eigene Bestleistung. Das geht schon zu zweit.';
+
+  @override
+  String get gesucht_zeit => 'Zeit je Runde';
+
+  @override
+  String get gesucht_runden => 'Runden je Bande';
+
+  @override
+  String get gesucht_auftraege => 'Sonderaufträge';
+
+  @override
+  String get gesucht_auftraege_text =>
+      'Vor manchen Runden gibt es einen. Wer ihn annimmt, bekommt für jeden Treffer zwei Punkte.';
+
+  @override
+  String get gesucht_los => 'An die Wand damit';
+
+  @override
+  String gesucht_best(int n) {
+    return 'Bestleistung: $n';
+  }
+
+  @override
+  String get gesucht_neu => 'Noch nie geöffnet';
+
+  @override
+  String get gesucht_art_erklaeren => 'Beschreiben';
+
+  @override
+  String get gesucht_art_vormachen => 'Vormachen, ohne zu reden';
+
+  @override
+  String get gesucht_art_geraeusche => 'Nur Geräusche';
+
+  @override
+  String get gesucht_art_mienen => 'Nur mit dem Gesicht';
+
+  @override
+  String gesucht_dran(String bande) {
+    return '$bande sind dran';
+  }
+
+  @override
+  String get gesucht_dran_alle => 'Ihr seid dran';
+
+  @override
+  String get gesucht_dran_text =>
+      'Wer aus der Bande hat eine Stirn frei? Sucht euch zusammen eine Schublade aus.';
+
+  @override
+  String gesucht_runde(int n, int von) {
+    return 'Runde $n von $von';
+  }
+
+  @override
+  String get gesucht_schublade => 'Eure Schublade';
+
+  @override
+  String get gesucht_auftrag => 'Sonderauftrag';
+
+  @override
+  String get gesucht_auftrag_an => 'Angenommen. Jeder Treffer zählt doppelt.';
+
+  @override
+  String get gesucht_auftrag_aus =>
+      'Antippen und annehmen: Jeder Treffer zählt doppelt.';
+
+  @override
+  String get gesucht_auftrag_stumm =>
+      'Hier gibt es keinen. Geredet wird in dieser Schublade nicht.';
+
+  @override
+  String get gesucht_start => 'Ich bin bereit';
+
+  @override
+  String get gesucht_anlegen => 'Handy an die Stirn';
+
+  @override
+  String get gesucht_anlegen_text =>
+      'Es geht los, sobald es still und aufrecht steht.';
+
+  @override
+  String get gesucht_ohne => 'Lieber tippen';
+
+  @override
+  String get gesucht_wegsehen => 'Nicht hinsehen!';
+
+  @override
+  String get gesucht_richtig => 'Richtig!';
+
+  @override
+  String get gesucht_weiter => 'Weiter';
+
+  @override
+  String get gesucht_zeitum => 'Zeit!';
+
+  @override
+  String gesucht_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: '$n Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_treffer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Treffer',
+      one: 'Ein Treffer',
+      zero: 'Kein Treffer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gesucht_note_0 => 'Spurlos verschwunden. Kommt vor.';
+
+  @override
+  String get gesucht_note_1 => 'Eine erste heiße Spur.';
+
+  @override
+  String get gesucht_note_2 => 'Auf frischer Tat ertappt.';
+
+  @override
+  String get gesucht_note_3 => 'So etwas sieht man auf dem Revier selten.';
+
+  @override
+  String get gesucht_note_4 => 'Das ganze Revier steht auf und klatscht.';
+
+  @override
+  String get gesucht_neubest => 'Neue Bestleistung in dieser Schublade!';
+
+  @override
+  String get gesucht_pruefen => 'Stimmt alles? Tippt an, was anders war.';
+
+  @override
+  String get gesucht_nichts =>
+      'Kein einziger Begriff. Das war eine sehr ruhige Runde.';
+
+  @override
+  String get gesucht_eintragen => 'Ins Protokoll';
+
+  @override
+  String get gesucht_stand => 'Zwischenstand';
+
+  @override
+  String get gesucht_pause => 'Kurze Pause';
+
+  @override
+  String get gesucht_pause_text => 'Die Uhr steht. Niemand guckt auf das Wort!';
+
+  @override
+  String get gesucht_weiterspielen => 'Weiter geht es';
+
+  @override
+  String get gesucht_runde_aus => 'Runde beenden';
+
+  @override
+  String get gesucht_ende => 'Aufgehängt!';
+
+  @override
+  String get gesucht_ende_text =>
+      'Der neue Steckbrief hängt. Antippen zeigt ihn groß, von dort könnt ihr ihn verschicken.';
+
+  @override
+  String get gesucht_nochmal => 'Noch ein Spiel';
+
+  @override
+  String get gesucht_steckbrief => 'Gesucht';
+
+  @override
+  String gesucht_wegen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'wegen $n Treffern an einem Abend',
+      one: 'wegen eines einzigen Treffers',
+      zero: 'wegen auffälliger Unauffälligkeit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_und(String a, String b) {
+    return '$a und $b';
+  }
+
+  @override
+  String get gesucht_alle_wir => 'Die ganze Bande';
+
+  @override
+  String gesucht_spezialitaet(String fach) {
+    return 'Spezialität: $fach';
+  }
+
+  @override
+  String gesucht_zuletzt(String wo) {
+    return 'Zuletzt gesehen: $wo';
+  }
+
+  @override
+  String get gesucht_belohnung => 'Belohnung';
+
+  @override
+  String get gesucht_stempel => 'Auf freiem Fuß';
+
+  @override
+  String get gesucht_teilen => 'Steckbrief verschicken';
+
+  @override
+  String get gesucht_bande_0 => 'Klinkenputzer';
+
+  @override
+  String get gesucht_bande_1 => 'Langfinger';
+
+  @override
+  String get gesucht_bande_2 => 'Leisetreter';
+
+  @override
+  String get gesucht_bande_3 => 'Spürnasen';
+
+  @override
+  String get gesucht_bande_4 => 'Plaudertaschen';
+
+  @override
+  String get gesucht_bande_5 => 'Nachteulen';
+
+  @override
+  String get gesucht_bande_6 => 'Schlitzohren';
+
+  @override
+  String get gesucht_bande_7 => 'Kichererbsen';
+
+  @override
+  String get gesucht_umstellen => 'Anders spielen';
+
+  @override
+  String get gesucht_zeile =>
+      'Handy an die Stirn, und alle anderen reden mit Händen und Füßen. Nicken heißt richtig, Kopf in den Nacken heißt weiter.';
+
+  @override
+  String get gesucht_marke => 'Ab zwei Leuten, ein Gerät';
+
+  @override
+  String gesucht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Steckbriefe hängen schon',
+      one: 'Ein Steckbrief hängt schon',
+    );
+    return '$_temp0';
+  }
 }

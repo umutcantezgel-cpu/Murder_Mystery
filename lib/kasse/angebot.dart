@@ -136,6 +136,7 @@ abstract final class Kassenbuch {
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.alibi, zaehlt: true, wert: 2),
     Angebot('geruecht', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.geruecht, zaehlt: true, wert: 2),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.augenzeuge),
+    Angebot('gesucht', von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen}, womit: Womit.einGeraet, weg: Routes.gesucht, zaehlt: true, grosseRunde: true, wert: 3),
     Angebot('hotel', von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.einGeraet, weg: Routes.hotelRunde, grosseRunde: true, wert: 1),
     Angebot('kabinett', turnier: true, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, weg: '${Routes.kabinett}?turnier=1', zaehlt: true),
     Angebot('bunterabend', von: 3, bis: 8, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.bunterabendReihum, zaehlt: true, wert: 3),

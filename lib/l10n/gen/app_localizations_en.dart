@@ -18679,4 +18679,313 @@ class LEn extends L {
   @override
   String get hotel_glocke_4 =>
       'Now the cat is awake. She will hold it against you.';
+
+  @override
+  String get gesucht_titel => 'Wanted!';
+
+  @override
+  String get gesucht_unter =>
+      'One person cannot see what is on their forehead. Everybody else can.';
+
+  @override
+  String get gesucht_1 => 'Phone to your forehead, screen facing the others.';
+
+  @override
+  String get gesucht_2 =>
+      'Your gang describes what it says. Without using the word itself.';
+
+  @override
+  String get gesucht_3 => 'Got it? Nod. Too hard? Tip your head back.';
+
+  @override
+  String get gesucht_1_pc => 'One person sits with their back to the screen.';
+
+  @override
+  String get gesucht_3_pc => 'Got it? Right arrow. Too hard? Left arrow.';
+
+  @override
+  String get gesucht_faecher => 'Which drawers are in?';
+
+  @override
+  String get gesucht_alle => 'All of them';
+
+  @override
+  String get gesucht_keine => 'At least one drawer has to be open.';
+
+  @override
+  String get gesucht_banden => 'How many gangs?';
+
+  @override
+  String get gesucht_banden_eine => 'All together';
+
+  @override
+  String gesucht_banden_n(int n) {
+    return '$n gangs';
+  }
+
+  @override
+  String get gesucht_banden_text =>
+      'Split up however you like. Tap a gang to give it another name.';
+
+  @override
+  String get gesucht_banden_text_eine =>
+      'One gang against its own best score. Two people are enough.';
+
+  @override
+  String get gesucht_zeit => 'Time per round';
+
+  @override
+  String get gesucht_runden => 'Rounds per gang';
+
+  @override
+  String get gesucht_auftraege => 'Special orders';
+
+  @override
+  String get gesucht_auftraege_text =>
+      'Some rounds come with one. Accept it, and every hit counts double.';
+
+  @override
+  String get gesucht_los => 'Pin them up';
+
+  @override
+  String gesucht_best(int n) {
+    return 'Best so far: $n';
+  }
+
+  @override
+  String get gesucht_neu => 'Never opened';
+
+  @override
+  String get gesucht_art_erklaeren => 'Describe';
+
+  @override
+  String get gesucht_art_vormachen => 'Act it out, no talking';
+
+  @override
+  String get gesucht_art_geraeusche => 'Sounds only';
+
+  @override
+  String get gesucht_art_mienen => 'Faces only';
+
+  @override
+  String gesucht_dran(String bande) {
+    return '$bande, your turn';
+  }
+
+  @override
+  String get gesucht_dran_alle => 'Your turn';
+
+  @override
+  String get gesucht_dran_text =>
+      'Whose forehead is free? Pick a drawer together.';
+
+  @override
+  String gesucht_runde(int n, int von) {
+    return 'Round $n of $von';
+  }
+
+  @override
+  String get gesucht_schublade => 'Your drawer';
+
+  @override
+  String get gesucht_auftrag => 'Special order';
+
+  @override
+  String get gesucht_auftrag_an => 'Accepted. Every hit counts double.';
+
+  @override
+  String get gesucht_auftrag_aus => 'Tap to accept: every hit counts double.';
+
+  @override
+  String get gesucht_auftrag_stumm =>
+      'Not here. There is no talking in this drawer.';
+
+  @override
+  String get gesucht_start => 'I am ready';
+
+  @override
+  String get gesucht_anlegen => 'Phone to your forehead';
+
+  @override
+  String get gesucht_anlegen_text =>
+      'It starts as soon as the phone is upright and still.';
+
+  @override
+  String get gesucht_ohne => 'Tap instead';
+
+  @override
+  String get gesucht_wegsehen => 'Look away!';
+
+  @override
+  String get gesucht_richtig => 'Got it!';
+
+  @override
+  String get gesucht_weiter => 'Skip';
+
+  @override
+  String get gesucht_zeitum => 'Time!';
+
+  @override
+  String gesucht_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '$n point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_treffer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hits',
+      one: 'One hit',
+      zero: 'No hits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gesucht_note_0 => 'Vanished without a trace. It happens.';
+
+  @override
+  String get gesucht_note_1 => 'A first hot lead.';
+
+  @override
+  String get gesucht_note_2 => 'Caught in the act.';
+
+  @override
+  String get gesucht_note_3 => 'The station rarely sees work like this.';
+
+  @override
+  String get gesucht_note_4 => 'The whole station is on its feet, clapping.';
+
+  @override
+  String get gesucht_neubest => 'A new record for this drawer!';
+
+  @override
+  String get gesucht_pruefen => 'All correct? Tap anything that was not.';
+
+  @override
+  String get gesucht_nichts =>
+      'Not a single word. That was a very quiet round.';
+
+  @override
+  String get gesucht_eintragen => 'Into the records';
+
+  @override
+  String get gesucht_stand => 'Standings';
+
+  @override
+  String get gesucht_pause => 'Short break';
+
+  @override
+  String get gesucht_pause_text =>
+      'The clock has stopped. Nobody peeks at the word!';
+
+  @override
+  String get gesucht_weiterspielen => 'Carry on';
+
+  @override
+  String get gesucht_runde_aus => 'End the round';
+
+  @override
+  String get gesucht_ende => 'Pinned up!';
+
+  @override
+  String get gesucht_ende_text =>
+      'The new poster is up. Tap it to enlarge it and send it on.';
+
+  @override
+  String get gesucht_nochmal => 'Another game';
+
+  @override
+  String get gesucht_steckbrief => 'Wanted';
+
+  @override
+  String gesucht_wegen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'for $n hits in one evening',
+      one: 'for a single hit',
+      zero: 'for being suspiciously unsuspicious',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_und(String a, String b) {
+    return '$a and $b';
+  }
+
+  @override
+  String get gesucht_alle_wir => 'The Whole Gang';
+
+  @override
+  String gesucht_spezialitaet(String fach) {
+    return 'Speciality: $fach';
+  }
+
+  @override
+  String gesucht_zuletzt(String wo) {
+    return 'Last seen: $wo';
+  }
+
+  @override
+  String get gesucht_belohnung => 'Reward';
+
+  @override
+  String get gesucht_stempel => 'At large';
+
+  @override
+  String get gesucht_teilen => 'Send the poster';
+
+  @override
+  String get gesucht_bande_0 => 'Door Knockers';
+
+  @override
+  String get gesucht_bande_1 => 'Light Fingers';
+
+  @override
+  String get gesucht_bande_2 => 'Tiptoers';
+
+  @override
+  String get gesucht_bande_3 => 'Bloodhounds';
+
+  @override
+  String get gesucht_bande_4 => 'Chatterboxes';
+
+  @override
+  String get gesucht_bande_5 => 'Night Owls';
+
+  @override
+  String get gesucht_bande_6 => 'Sly Foxes';
+
+  @override
+  String get gesucht_bande_7 => 'Gigglers';
+
+  @override
+  String get gesucht_umstellen => 'Change the setup';
+
+  @override
+  String get gesucht_zeile =>
+      'Phone to your forehead while everybody else waves their arms. Nod if you got it, tip your head back to skip.';
+
+  @override
+  String get gesucht_marke => 'Two people or more, one device';
+
+  @override
+  String gesucht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posters are up already',
+      one: 'One poster is up already',
+    );
+    return '$_temp0';
+  }
 }
