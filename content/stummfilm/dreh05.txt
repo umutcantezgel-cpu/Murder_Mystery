@@ -1,0 +1,206 @@
+titel Fremde Haare // Somebody Else's Fur
+folge Fünfter Teil: Applaus für niemanden // Part Five: Applause for Nobody
+plakat 2 32
+zuviel 2 nachtigall 14 4 8 5 0.14 0.36 0.4
+
+== davor
+ort strasse
+erzaehler: Freitag, der zwölfte April. Der Flieder blüht, und Edison niest seit dem Frühstück. // Friday, the twelfth of April. The lilac is in bloom, and Edison has been sneezing since breakfast.
+ort kassa
+leni: Schauen Sie sich den Kater an. Er ist grau. Und das hier ist braun, lang und glänzend. // Look at this cat. He is grey. And this here is brown, long and glossy.
+kment: Er wird sich verliebt haben. // He must have fallen in love.
+leni: In einen Biber? // With a beaver?
+kratochwil: Das ist kein Tier. Das ist ein Kragen. Er ist die halbe Nacht auf jemandem gesessen, dem kalt war. // That isn't an animal. That is a collar. He spent half the night sitting on someone who was cold.
+ort dahinter
+vilma: Edison setzt sich nicht zu jedem. Zu mir hat er sich im Winter erst nach vier Filmen gesetzt. // Edison doesn't sit with just anyone. Last winter it took him four films to sit with me.
+vilma: Heute bekommt der Schatten endlich eine Bühne. Er kann ja alles sein. Er hat es nur nie dazugesagt. // Today the shadow gets a stage at last. He can be anything, you see. He just never mentioned it.
+
+== danach
+ort saal
+poldi: Der Saal hat für einen Schatten geklatscht. Das versendet kein Funkhaus der Welt. // The audience applauded a shadow. No radio station in the world can broadcast that.
+kalmus: Wissen Sie, was mich gestochen hat? Dass sie wissen wollten, wem er gehört. // Do you know what stung me? That they wanted to know whom he belonged to.
+vilma: Das haben sie mich auch immer gefragt. // They always used to ask me that, too.
+
+== schluss
+ort leuchttisch
+vilma: Er steht auf beiden Beinen. Und schauen Sie, er hat ein Auge bekommen. // He is standing on both legs. And look, he has been given an eye.
+kratochwil: Das Auge ist mit der Nadel gestochen. Dreimal daneben, dann getroffen. // The eye was pricked with a needle. Three misses, then a hit.
+leni: Ich könnte einmal über Nacht bleiben. Und nachsehen. // I could stay overnight one time. And find out.
+vilma: Nein. Wer beobachtet wird, schneidet schief. // No. People who are watched cut crooked.
+kment: Hauptsache, er füttert den Kater nicht. Der Kater hat schon drei Familien. // As long as he doesn't feed the cat. That cat has three families already.
+
+== szene prater gold
+auftrag Im Prater sucht eine Schaubude ein neues Wunder. Der Schatten stellt sich an, hinter einem Zauberer und einem Hund. // In the Prater a sideshow is looking for a new marvel. The shadow joins the queue, behind a magician and a dog.
+karte „Wunder gesucht. Kleine bevorzugt, der Platz ist eng.“ // “Marvel wanted. Small ones preferred, space is limited.”
+laenge 58
+figur dohle 0.84 <
+figur kuckuck 0.6 >
+ding hund 0.42 >
+figur schatten=konsul -0.12 schatten
+blende dohle
+klappe tuerkisch
+kurz Der Hund hat Talent // The Dog Has Talent
+sagt Der Hund hat ihn ausgestochen! Jetzt müssen wir für den Hund einen Vertrag schreiben. // The dog has beaten him to it! Now we shall have to write a contract for the dog.
+2-14 schatten geht x 0.24
+14 kuckuck verbeugt
+18-24 kuckuck dirigiert x 0.7
+! 24 bunt_buh
+26 kuckuck weint
+28-34 hund x 0.6 y 0.2 dreh 360
+34-38 hund x 0.68 y 0
+! 38 bunt_applaus
+38 dohle lacht
+40 schatten tanzt
+42-50 hund x 0.52 y 0.24 dreh 0
+50 dohle verbeugt
+51 schatten weint
+klappe trauermarsch
+kurz Abgelehnt // Turned Down
+sagt Jetzt haben sie alle drei fortgeschickt. Und dann nimmt der Schatten den Hund mit. Das stand nirgends. // Now all three have been sent away. And then the shadow takes the dog along. That wasn't written anywhere.
+2-16 schatten geht x 0.26
+18 kuckuck verbeugt
+22 dohle droht
+24 kuckuck weint
+26-38 kuckuck geht x 1.3
+34 schatten verbeugt
+38 dohle zeigt <
+40 schatten weint
+44 schatten fuehlt
+46-56 schatten geht x 0.05
+47-57 hund x 0.18
+klappe tell
+kurz Der Sprung nach vorn // Jumping the Queue
+sagt Er ist über alle drüber gesprungen. Mit Hut! Das ist sein erster Auftritt, und ich wusste nichts davon. Im Kasten. // He jumped right over everyone. Hat and all! That is his first performance, and I knew nothing about it. In the can.
+gut
+2-10 schatten laeuft x 0.2
+10 kuckuck droht <
+14-20 schatten springt x 0.42 y 0.5
+20-26 schatten springt x 0.7 y 0
+18 kuckuck erschrickt
+! 26 bunt_tusch
+26 dohle erschrickt
+28 schatten verbeugt
+34 dohle denkt
+38 kuckuck lacht
+! 44 bunt_applaus
+42 dohle verbeugt
+46 schatten tanzt
+52 dohle lacht
+
+== szene oper rot
+auftrag Der große Auftritt. Eine Lampe, eine leere Bühne. Der Schatten zeigt, was er alles sein kann. // The big performance. One lamp, one empty stage. The shadow shows everything he can be.
+karte Er hatte nichts zum Anziehen. Also zog er alles an. // He had nothing to wear. So he wore everything.
+laenge 64
+figur schatten=konsul 0.5 schatten
+blende schatten
+klappe nachtigall
+kurz Der Vogel // The Bird
+sagt Das ist kein Kunststück mehr. Das ist einfach ein Vogel. Fragen Sie mich nicht, wie Sie das gemacht haben. Im Kasten. // That isn't a trick any more. That is simply a bird. Don't ask me how you did it. In the can.
+gut
+ding flug=vogel 0.5 y 0.2 schatten
+2 schatten verbeugt
+10 schatten fuehlt
+14-20 schatten dirigiert g 0.02
+18 flug da
+20-32 flug x 0.76 y 0.6 g 1.2
+32-44 flug x 0.24 y 0.68
+voegel 34-48
+44-54 flug x 0.5 y 0.2 g 0.6
+54 flug weg
+53-57 schatten verbeugt g 1
+klappe toccata
+kurz Das Riesentier // The Giant Beast
+sagt Das war einmal eine Katze. In der dritten Reihe ist der echte Kater unter den Sessel gegangen. // That used to be a cat. In row three the real one has gone under the seat.
+ding tier=katze 0.5 schatten
+2 schatten verbeugt
+10-15 schatten droht g 0.02
+13 tier da
+14-34 tier g 3.4
+! 34 donner
+36-46 tier x 0.7 g 3.8
+46-54 tier x 0.5 g 0.8
+55 tier weg
+53-58 schatten lacht g 1
+klappe cancan
+kurz Alles auf einmal // Everything at Once
+sagt Eine Katze, eine Kutsche, ein Vogel, und alles in einer Minute. Ich habe jetzt sechs Finger. // A cat, a carriage, a bird, and all within a minute. I now have six fingers.
+ding tier=katze 0.5 schatten
+ding wagen=kutsche 0.5 schatten
+ding flug=vogel 0.5 y 0.2 schatten
+2 schatten tanzt
+8-11 schatten tanzt g 0.02
+! 10 bunt_schlag
+10 tier da
+10-20 tier x 0.8 g 1.5
+! 20 bunt_schlag
+20 tier weg
+20 wagen da
+20-32 wagen x 0.2 g 1.2
+! 32 bunt_schlag
+32 wagen weg
+32 flug da
+32-44 flug x 0.7 y 0.6
+! 44 bunt_tusch
+44 flug weg
+43-46 schatten tanzt g 1
+52 schatten verbeugt
+
+== szene oper lila
+auftrag Riesiger Beifall. Und dann rufen alle, wem dieser großartige Schatten eigentlich gehört. // Thunderous applause. And then everyone calls out, asking whom this magnificent shadow actually belongs to.
+karte „Bravo! Und wo ist der Herr, der dazugehört?“ // “Bravo! And where is the gentleman he belongs to?”
+laenge 58
+figur dohle -0.12 >
+figur pfau 1.12 <
+figur schatten=konsul 0.5 schatten
+ding blume 1.12
+0-58 pfau haelt blume
+blende schatten
+klappe elise
+kurz Eine Blume bleibt // One Flower Remains
+sagt Eine Einzige hat nicht gefragt. Sie hat ihm die Blume hingehalten. Mehr braucht die Szene nicht. Im Kasten. // Only one of them didn't ask. She held out her flower to him. The scene needs nothing more. In the can.
+gut
+0 schatten verbeugt
+4-16 dohle geht x 0.24
+16 dohle zeigt
+20 schatten erschrickt
+24 schatten weint
+28-40 pfau geht x 0.68
+36-48 dohle geht x -0.2
+40 pfau verbeugt
+44 schatten steht >
+46-58 schatten haelt blume
+50 schatten fuehlt
+52 pfau winkt
+klappe brautchor
+kurz Der falsche Herr // The Wrong Gentleman
+sagt Jetzt behauptet der Kleine, es sei seiner! Und alle glauben es ihm. Ich habe diesen Film schon einmal erlebt. // Now the little one claims it is his! And they all believe him. I have lived through this film before.
+0 schatten verbeugt
+4-14 pfau geht x 0.8
+8-20 dohle geht x 0.32
+20 dohle verbeugt
+! 22 bunt_applaus
+26 schatten erschrickt <
+30 schatten droht
+34 pfau verbeugt
+38 dohle winkt
+konfetti 38-58
+44 schatten denkt
+48-56 schatten geht x 0.6 >
+klappe hummel
+kurz Durch die Mitte // Exit, Centre Stage
+blende dohle
+sagt Er ist davongelaufen, bevor jemand den Satz fertig hatte. Kluger Schatten. Ich bin damals geblieben. // He ran off before anyone could finish the sentence. Clever shadow. In my day I stayed.
+0 schatten verbeugt
+4-12 dohle geht x 0.2
+6-14 pfau geht x 0.8
+14 dohle zeigt
+14 pfau zeigt
+16 schatten erschrickt
+18-24 schatten laeuft x 0.7
+24-30 schatten laeuft x 0.3
+26 dohle greift
+30-36 schatten springt x 0.5 y 0.3
+36-44 schatten springt x 1.3 y 0.5
+40 pfau erschrickt
+46-56 dohle laeuft x 0.7
+50 pfau lacht

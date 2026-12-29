@@ -357,7 +357,7 @@ class _Stueck extends StatelessWidget {
     ];
     final feld = Row(
       children: [
-        Expanded(child: _Feld(key: ValueKey('kleben-karte-$nr'), regler: regler, hinweis: l.kino_kleben_karte, lang: Eigenfilm.karteLang, zeilen: 3, stil: s.text.copyWith(fontSize: breit ? 19 : 17, height: 1.25, color: _hell), onChanged: onKarte)),
+        Expanded(child: _Feld(key: ValueKey('kleben-karte-$nr'), regler: regler, hinweis: l.kino_kleben_karte, lang: Eigenfilm.karteLang, zeilen: 6, stil: s.text.copyWith(fontSize: breit ? 19 : 17, height: 1.25, color: _hell), onChanged: onKarte)),
         knopf(Icons.casino_rounded, l.kino_kleben_tafel, onWuerfeln, 'tafel'),
       ],
     );

@@ -13,6 +13,7 @@ und auf dem Rand steht ein eingeritzter Buchstabe. Zwölf Buchstaben ergeben, we
 | Datei | Inhalt |
 |---|---|
 | `content/stummfilm/01.txt` bis `12.txt` | ein Abend: Gespräche, Filmszenen, Schneiderätsel |
+| `content/stummfilm/dreh01.txt` bis `dreh12.txt` | Vilmas Film: ein Drehtag |
 | `content/stummfilm/noten.txt` | die Notenblätter |
 | `content/stummfilm/saal.txt` | Namen und wiederkehrende Wörter |
 | `lib/stummfilm/spielwerk.dart` | die Kurbel: Takt, Treffer, Tempo, Publikum, Brand (ohne Bild und Ton) |
@@ -119,15 +120,47 @@ zählen in der Note gleich viel.
   halbe Umdrehung zurück löst ihn. Wer spielt, hält den Saal solange mit zwei Tasten im Wechsel bei Laune, sonst brennt der Film durch.
 - Der geduldige Saal und das Walzenklavier gehen auch zu zweit: Dann kurbelt man zu fertiger Musik.
 
+## Vilmas Film (die Drehtage)
+
+Nach dem zwölften Abend: Frühling 1929, zwölf Vormittage, `content/stummfilm/dreh01.txt` bis `dreh12.txt`. Vilma Sárkány steht hinter der
+Leinwand und bewegt ihre Figuren nach Gehör. Jede Szene hat eine Seite im Drehbuch und drei Blätter, und **jedes Blatt ergibt eine andere
+Klappe**. Danach sagt Vilma etwas dazu, und man nimmt die Klappe oder dreht noch eine. Falsch ist keine, eine ist die aus dem Drehbuch.
+
+Der Film heißt „Der Schatten, der kündigte“: Der Schatten von Kommerzialrat Frack kündigt, sucht Arbeit, verschwindet im Nebel, wird von der
+Laternenputzerin Lerche gerettet, gewinnt vor Gericht und bekommt am Ende ein eigenes Licht und damit eine Farbe.
+
+Die Geschichte im Kino: Auf jeder entwickelten Rolle ist ein Bild zu viel, darauf ein ausgeschnittener Vogel, jedes Mal ein wenig besser.
+Direktor Melzer kommt nachts und lernt heimlich schneiden („Schneiden Sie ihr einen Vogel“, zwölfter Abend). Am elften Drehtag fragt das Spiel
+„Wer war es?“. Vorher nirgends verraten, auch nicht in Werbetexten. Die gefundenen Vögel sind ein Daumenkino.
+
+Der zwölfte Tag ist die Premiere: aus jedem Drehtag läuft die Szene von seinem `plakat`, in der Klappe, die man genommen hat, und die letzte
+Szene entsteht vor vollem Saal (`Kinoprogramm.premiere`).
+
+```
+zuviel 1 tuerkisch 10 4 8 6 0.8 0.36 0.5   Szene, Blatt, erster Schlag, Schläge je Bild, Bilder, welches; Platz und Größe des Vogels darauf
+== wer melzer                               „Wer war es?“: je Zeile eine Person und was gegen sie spricht
+== szene gasse gold
+auftrag …                                   die Seite im Drehbuch
+figur, ding, wetter …                       gilt für alle drei Klappen
+klappe hummel                               ab hier nur mit diesem Notenblatt, bis zur nächsten `klappe`
+kurz …                                      wie die Klappe heißt
+sagt …                                      Vilma dazu
+gut                                         so stand es im Drehbuch (genau eine)
+```
+
+Dazu bei Figuren: `schatten` (halb durchsichtig), `bunt`, `ohne` (wirft keinen Schatten), `flach 1` (liegt am Boden). `wurf` in der Szene: alle
+werfen Schatten. Ein Schatten braucht einen hellen Grund, vor Regalen und Bänken sieht man ihn schlecht.
+
 ## Prüfen und ansehen
 
 ```
 flutter test --no-pub test/stummfilm                            ein Roboter spielt jeden Abend, Sprachregeln, Schneiderätsel sichtbar genug
 FOLGE=3 SZENE=2 BILDER=12 flutter test --no-pub tool/bild/stummfilm_szene_test.dart    Bilder einer Szene nach build/stummfilm/
+DREH=1 FOLGE=3 BILDER=10 flutter test --no-pub tool/bild/stummfilm_szene_test.dart     alle neun Klappen eines Drehtags
 ZWEI=1 SZENE=2 SEK=9 flutter test --no-pub tool/bild/stummfilm_seite_test.dart  die Spielseite mit der Kurbel, auch geklemmt
-NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende, kleben, geschickt; pc, hoch, quer)
+NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende, kleben, geschickt, plan, dreh; pc, hoch, quer)
 flutter test --no-pub tool/bild/stummfilm_schnitt_test.dart     sucht gute Stellen für das Schneiderätsel
 ```
 
-Die Gespräche sind eingesprochen (Band `stummfilm`, `packages/mordakte_klang/werkstatt/stimme.py stummfilm`). Ein geänderter Satz bleibt
+Die Gespräche sind eingesprochen (Band `stummfilm`, `packages/mordakte_klang/werkstatt/stimme.py stummfilm`, mit `NUR=dreh` nur Vilmas Film). Ein geänderter Satz bleibt
 stumm, bis er neu aufgenommen ist.

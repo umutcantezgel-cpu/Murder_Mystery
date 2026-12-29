@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'dinge.dart';
@@ -128,7 +129,32 @@ class Filmbild {
     _koernung(c, s, p);
   }
 
+  /// Wie weit ein Schatten liegt: 0 steht aufrecht, 1 fällt schräg nach links über den Boden.
+  static Float64List _liegt(double f) => Float64List.fromList([1, 0, 0, 0, 1.0 * f, 1 - 0.68 * f, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+
+  static final Rect _ebene = Rect.fromLTRB(-190, -190, 190, 60);
+
   void _figur(Canvas c, Darsteller d, Stand st, double t, Papier p, List<(Darsteller, Stand)> alle) {
+    // In der Luft wirft niemand einen Schatten vor die eigenen Füße.
+    if (szene.wurf && t < d.ohne && !d.schatten && st.y < 0.12) {
+      c.save();
+      c.transform(_liegt(1));
+      c.saveLayer(_ebene, Paint()..color = const Color(0x4D000000));
+      _gestalt(c, d, st, t, p, alle);
+      c.restore();
+      c.restore();
+    }
+    if (!d.schatten) return _gestalt(c, d, st, t, p, alle);
+    c.save();
+    c.transform(_liegt(st.flach));
+    // Halb durchsichtig, und zwar als Ganzes: Arme und Beine sollen sich nicht abzeichnen.
+    c.saveLayer(_ebene, Paint()..color = Color.fromRGBO(0, 0, 0, 0.62 - 0.16 * st.flach));
+    _gestalt(c, d, st, t, p, alle);
+    c.restore();
+    c.restore();
+  }
+
+  void _gestalt(Canvas c, Darsteller d, Stand st, double t, Papier p, List<(Darsteller, Stand)> alle) {
     final puppe = puppen[d.wer] ?? (throw FormatException('Puppe: ${d.wer}'));
     if (st.links) c.scale(-1, 1);
     c.scale(st.g * 1.04);
@@ -142,7 +168,7 @@ class Filmbild {
     if (st.misch < 1 && st.vorher != st.was) h = haltung(st.vorher, phase(st.vorher)).zu(h, Curves.weich(st.misch));
     if (st.dreh != 0) h = h.zu(Haltung(rumpf: h.rumpf, kopf: h.kopf, arm: h.arm, ell: h.ell, armH: h.armH, ellH: h.ellH, bein: h.bein, knie: h.knie, beinH: h.beinH, knieH: h.knieH, hoch: h.hoch + 30, dreh: st.dreh), 1);
     final wind = const {'springt', 'faellt', 'fliegt', 'haengt'}.contains(st.was) ? 0.75 : (st.fahrt.abs() * 6).clamp(0.0, 1.0) + (szene.kulisse == 'zug' || szene.kulisse == 'himmel' ? 0.45 : 0);
-    final griffe = male_(c, puppe, h, wehen: wind.clamp(0.0, 1.0), zeit: t * 0.5);
+    final griffe = male_(c, puppe, h, wehen: wind.clamp(0.0, 1.0), zeit: t * 0.5, farbe: d.bunt ? const Color(0xFFE4702C) : const Color(0xFF0A0708));
     for (final (ding, dst) in alle) {
       if (!ding.gehalten.any((g) => g.$3 == d.id && t >= g.$1 && t < g.$2)) continue;
       c.save();
@@ -260,4 +286,4 @@ abstract final class Curves {
 }
 
 /// `male` aus `schatten.dart`, damit [Filmbild.male] so heißen darf.
-Griffe male_(Canvas c, Puppe f, Haltung h, {double wehen = 0, double zeit = 0}) => male(c, f, h, wehen: wehen, zeit: zeit);
+Griffe male_(Canvas c, Puppe f, Haltung h, {double wehen = 0, double zeit = 0, required Color farbe}) => male(c, f, h, wehen: wehen, zeit: zeit, farbe: farbe);

@@ -29,6 +29,7 @@ import functools
 import hashlib
 import itertools
 import json
+import os
 import re
 import subprocess
 import sys
@@ -562,23 +563,28 @@ LICHTSPIELE = {
 }
 
 
-def kinozeilen(repo):
-    """Kurbel und Klavier (content/stummfilm): Was vor, nach und zwischen den Filmen geredet wird. Der Film selbst ist stumm."""
-    aus = []
-    for f in sorted((repo / 'content/stummfilm').glob('[0-9][0-9].txt')):
-        redet = False
+def kinozeilen(repo, welche='*'):
+    """Kurbel und Klavier (content/stummfilm): Was vor, nach und zwischen den Filmen geredet wird. Der Film selbst ist stumm.
+    Beim Dreh (dreh*.txt) sagt Vilma etwas zu jeder Klappe, und unter „wer“ steht, was gegen wen spricht."""
+    aus, sp = [], 2 if KURZ == 'de' else 3
+    for f in sorted((repo / 'content/stummfilm').glob(f'{welche}[0-9][0-9].txt')):
+        was = ''
         for z in f.read_text().splitlines():
             if z.startswith('=='):
-                redet = z.split()[1] in ('davor', 'danach', 'schluss')
-            elif redet and (m := re.match(r'(\w+): (.+?) // (.+)', z)):
+                was = z.split()[1]
+            elif was in ('davor', 'danach', 'schluss') and (m := re.match(r'(\w+): (.+?) // (.+)', z)):
                 wer = '' if m[1] == 'erzaehler' else m[1]
-                aus.append((wer, m[2 if KURZ == 'de' else 3].strip(), LICHTSPIELE[m[1]]))
+                aus.append((wer, m[sp].strip(), LICHTSPIELE[m[1]]))
+            elif was == 'szene' and (m := re.match(r'(sagt) (.+?) // (.+)', z)):
+                aus.append(('vilma', m[sp].strip(), LICHTSPIELE['vilma']))
+            elif was == 'wer' and (m := re.match(r'(\w+) (.+?) // (.+)', z)):
+                aus.append(('', m[sp].strip(), LICHTSPIELE['erzaehler']))
     return list({(wer, t): (wer, t, r) for wer, t, r in aus}.values())
 
 
 def stummfilm(repo, arbeit):
-    """Die Gespräche in den Mondschein-Lichtspielen, ein Band `stummfilm`."""
-    z = kinozeilen(repo)
+    """Die Gespräche in den Mondschein-Lichtspielen, ein Band `stummfilm`. Mit NUR=dreh nur Vilmas Film."""
+    z = kinozeilen(repo, os.environ.get('NUR', '*'))
     alle = {'kapitel/stummfilm': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
@@ -608,6 +614,28 @@ def hotel(repo, arbeit):
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print('hotel', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
+# Thora Mewes, Kapitänin der Kormoran: trocken, warm, nie laut. Sie muss über keinen Sturm hinwegrufen, der Sturm wartet.
+MEWES = ['vera', -1.5, 'nah']
+
+
+def passagierzeilen(repo):
+    """Blinde Passagiere (content/passagiere): was die Kapitänin sagt und in ihr Logbuch schreibt. Die Leute am Tisch liest man selbst."""
+    v = json.loads((repo / 'content/passagiere/vorrat.json').read_text())
+    t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    knoepfe = ('willkommen', 'wieder_da', 'neue_seite', 'kombuese_text', 'schaelen_danach', 'schlafen_danach', 'suppe_danach', 'anfang', 'weiter_tippen', 'zu_dunkel', 'rat_mehr', 'rat_nichts', 'geschuetzt', 'ende_gut')
+    alle = [t[f'pass_{k}'] for k in knoepfe] + [x[KURZ] for liste in v['kapitaenin'].values() for x in liste] + [a[KURZ] for s in v['logbuch'] for a in s['absaetze']]
+    return [('kapitaenin', x, MEWES) for x in dict.fromkeys(alle)]
+
+
+def passagiere(repo, arbeit):
+    """Was Thora Mewes am Kapitänstisch sagt."""
+    z = passagierzeilen(repo)
+    alle = {'kapitel/passagiere': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('passagiere', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
 def buerostimme(wer):
@@ -693,8 +721,27 @@ def stadtzeilen(repo):
     gesehen += [('', t, [STIMME, 0], []) for t in (*(f['text'] for f in stadt['fundsachen']), *(k['satz'] for k in stadt['kalender']), *(knoepfe[f'altstadt_{k}'] for k in ('willkommen', 'es_daemmert', 'es_wird_nacht')))]
     vorbei = [(wer, t, rolle[wer], []) for t in stadt['passanten'] for wer in rolle if wer.startswith('passant_')]
     menschen = {'', 'klient', *(p['id'] for p in stadt['leute'])}
+
+    def dazu(datei):
+        weg = repo / f'content/altstadt/{ordner}{datei}.json'
+        return json.loads(weg.read_text()) if weg.exists() else None
+
+    brett, kanal = [], []
+    if schach := dazu('schach'):
+        # `>` fragt man selbst, `#` sieht man.
+        for g in schach['gegner']:
+            for t in (t for v in g.values() if isinstance(v, list) for satz in v for t in ([satz] if isinstance(satz, str) else satz)):
+                if not t.startswith('>'):
+                    brett.append(('', t[2:]) if t.startswith('# ') else (g['id'], t))
+        brett += [('timo', t) for t in schach['lehre'].values()]
+        h = schach['heft']
+        brett += [(h['wer'], t) for k in ('start', 'richtig', 'falsch') for t in h[k]] + [(h['wer'], h[k]) for k in ('vierzehn', 'fertig')]
+    if k := dazu('kanal'):
+        kanal = [*(k[x] for x in ('schild', 'wieder', 'leer', 'fertig')), *(f['text'] for g in k['sammlungen'] for f in g['funde']), *(t for x in k['schrott'] for t in x['texte'])]
+        kanal += [*(x['text'] for w in ('laterne', 'verein') for x in k[w]), k['kassette']['text'], *k['kassette']['blatt'], k['kassette']['ende'], k['kleid']['text']]
+    neues = [(wer, t, rolle[wer] if wer else [STIMME, 0], []) for wer, t in brett] + [('', t, [STIMME, 0], []) for t in kanal]
     return {
-        'altstadt': [*geh([stadt[k] for k in ('leute', 'fundsachen', 'gefallen', 'vorfaelle')], menschen), *zeugen, *falsch, *gesehen, *vorbei],
+        'altstadt': [*geh([stadt[k] for k in ('leute', 'fundsachen', 'gefallen', 'vorfaelle')], menschen), *zeugen, *falsch, *gesehen, *vorbei, *neues],
         'beschattung': list(geh(auftraege['auftraege'], {'', *(p['id'] for a in auftraege['auftraege'] for p in a['leute'])})),
     }
 
@@ -1603,6 +1650,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in {'einsaetze': einsatzzeilen, 'zeitung_krimi': krimizeilen}[kennung](repo)[kennung]}
     if kennung == 'hotel':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in hotelzeilen(repo)}
+    if kennung == 'passagiere':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in passagierzeilen(repo)}
     if kennung == 'stummfilm':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in kinozeilen(repo)}
     if kennung == 'unruh':
@@ -1681,4 +1730,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
