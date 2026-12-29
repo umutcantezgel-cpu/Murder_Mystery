@@ -1014,6 +1014,23 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `packen`: der Koffer
+
+Ein offener Koffer mit Kästchen im Futter, davor lauter Dinge, von denen jedes eine eigene Form hat. Ziehen legt etwas hinein und rückt es auf den nächsten
+freien Platz, Antippen dreht es (Mausrad oder R auch), und Kleines springt beim Antippen von selbst in die engste Lücke. Manches soll gar nicht mit und kommt
+wieder heraus, mit einer Bemerkung. Ist alles drin, klappt der Deckel herunter und will dreimal zugedrückt werden. Ein Tipp zeigt den Umriss, wo etwas
+hingehört, der nächste legt es hin; was im Weg liegt, kommt dabei wieder heraus. Regeln und Formen: `packen_spiel.dart`, Koffer: `bild/packen.dart`, die
+Dinge: `bild/packdinge.dart` (ein Kästchen ist dort zehn Einheiten breit).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `breite`, `hoehe` | Kästchen im Koffer, höchstens 9 mal 8. Übersichtlich bleibt es bis 7 mal 6 |
+| `dinge` | `was`, dazu `farbe` (sechs Stellen), `dreh` (0 bis 3, wie es anfangs liegt), `zahl`, `text` (was man beim Hineinlegen liest, bei gleichen Dingen einmal) und `nein` (kommt nicht mit). Zusammen höchstens so viele Kästchen, wie der Koffer hat |
+| ` was` | `hemd`, `pullover`, `hose`, `stiefel`, `stiefel2`, `schirm`, `hut`, `tuch`, `buch`, `pudding`, `rechnung`, `zahnbuerste`, `taschenlampe`, `floete`, `kamm`, `soldat`, `flasche`, `teekanne`, `kopfhoerer`, `ukulele`, `schal`, `leuchter`, `teddy`, `kaktus`, `banane`, `bumerang`; ein Kästchen klein: `socken`, `apfel`, `wecker`, `ente`, `ball` |
+| ` wo` | `[x, y, dreh]`: wie es sicher passt. Nur nötig, wenn kaum etwas Kleines dabei ist, sonst findet der Tipp selbst einen Weg |
+| `zettel` | Name auf dem Schild am Deckel |
+| `anfang`, `voll`, `ganz` | am Anfang, wenn alles drin ist, und wenn der Deckel zu ist |
+
 ## `stofflupe`: wer trägt was?
 
 Ein Gruppenbild, das vom Licht ganz golden geworden ist: Grün, Braun und Grau sehen darauf gleich aus. Durch die Lupe erkennt man, woraus etwas gemacht ist,

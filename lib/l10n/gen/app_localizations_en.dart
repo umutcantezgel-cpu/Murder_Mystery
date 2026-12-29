@@ -17008,6 +17008,46 @@ class LEn extends L {
   String get handgriff_stofflupe_hier => 'Take a really close look here.';
 
   @override
+  String get handgriff_packen_auftrag =>
+      'Pack everything that is coming along.';
+
+  @override
+  String get handgriff_packen_los =>
+      'Drag the things into the suitcase. Tap to turn them.';
+
+  @override
+  String get handgriff_packen_klein =>
+      'Little things find a gap by themselves. One tap will do.';
+
+  @override
+  String get handgriff_packen_passt => 'There is no room there.';
+
+  @override
+  String get handgriff_packen_klemmt => 'It is too tight to turn it here.';
+
+  @override
+  String get handgriff_packen_nein => 'That stays here.';
+
+  @override
+  String get handgriff_packen_voll => 'Everything is in. Press down the lid!';
+
+  @override
+  String get handgriff_packen_auf => 'It springs open again. Once more!';
+
+  @override
+  String get handgriff_packen_fast => 'Nearly. Once more, with both hands!';
+
+  @override
+  String get handgriff_packen_ganz => 'Shut! And nothing is sticking out.';
+
+  @override
+  String get handgriff_packen_tipp =>
+      'Start with the bulky things. The little ones will still find a gap later.';
+
+  @override
+  String get handgriff_packen_hier => 'That is exactly where it goes.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

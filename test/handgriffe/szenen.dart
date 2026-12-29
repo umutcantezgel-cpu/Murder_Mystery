@@ -956,6 +956,27 @@ const stofflupeSzene = <String, Object?>{
   'ganz': 'Zwei Kringel.',
 };
 
+const packenSzene = <String, Object?>{
+  'handgriff': 'packen',
+  'id': 'packen',
+  'titel': 'Alles muss mit',
+  'auftrag': 'Pack den Koffer.',
+  'anfang': 'Wer hat das gefaltet?',
+  'zettel': 'Ada',
+  'breite': 5,
+  'hoehe': 5,
+  'dinge': [
+    {'was': 'hemd', 'farbe': 'cfe0ea', 'dreh': 1, 'text': 'Der Ärmel schaut heraus.'},
+    {'was': 'pullover', 'farbe': '7a4038'},
+    {'was': 'schirm', 'dreh': 2},
+    {'was': 'zahnbuerste', 'dreh': 1},
+    {'was': 'leuchter', 'nein': true, 'text': 'Viel zu schwer.'},
+    {'was': 'socken', 'zahl': 3, 'text': 'Drei Paar.'},
+    {'was': 'apfel'},
+  ],
+  'ganz': 'Der Deckel ist unten.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

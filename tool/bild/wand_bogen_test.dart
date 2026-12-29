@@ -74,6 +74,7 @@ import 'package:mordakte/handgriffe/bild/faehrte.dart';
 import 'package:mordakte/handgriffe/bild/landkarte.dart';
 import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/bild/buecherwand.dart';
+import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
@@ -87,6 +88,8 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/packen.dart';
+import 'package:mordakte/handgriffe/packen_spiel.dart';
 import 'package:mordakte/handgriffe/stofflupe.dart';
 import 'package:mordakte/handgriffe/stofflupe_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand.dart';
@@ -1064,6 +1067,58 @@ void main() {
         await _ruhe(t, 60);
         await _bild(t, '${id}_11');
         expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'packen') {
+        final zustand = t.state(find.byType(Packen)) as dynamic, spiel = zustand.spiel as PackSpiel, plan = zustand.plan as Packplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        final wege = spiel.weg!, gross = spiel.noetig.where((d) => !d.klein).toList();
+        Future<TestGesture> trage(Packding d, Packlage l) async {
+          for (var i = 0; i < 4 && d.dreh != l.dreh; i++) {
+            await t.tapAt((zustand.griffpunkt(d) as Offset) * u);
+            await _ruhe(t, 12);
+          }
+          final hin = zustand.fingerziel(d, plan.mitte(d, l.x, l.y, l.dreh)) as Offset, g = await t.startGesture((zustand.griffpunkt(d) as Offset) * u);
+          await g.moveTo(hin * u);
+          await _ruhe(t, 14);
+          return g;
+        }
+
+        for (final (i, d) in gross.indexed) {
+          final g = await trage(d, wege[d]!);
+          if (i == 1) await _bild(t, '${id}_01');
+          await g.up();
+          await _ruhe(t, 12);
+          if (i == 0) await _bild(t, '${id}_02');
+        }
+        await _bild(t, '${id}_03');
+        if (spiel.dinge.where((d) => d.nein).firstOrNull case final d?) {
+          final g = await trage(d, (x: 1, y: 1, dreh: 0));
+          await g.up();
+          await _ruhe(t, 5);
+          await _bild(t, '${id}_04');
+        }
+        for (final d in spiel.noetig.where((d) => d.klein).toList()) {
+          await t.tapAt((zustand.ort(d) as Offset) * u);
+          await _ruhe(t, 3);
+        }
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_05');
+        expect(spiel.voll, isTrue);
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_06');
+        for (var i = 0; i < 3; i++) {
+          await t.tapAt(plan.kasten.center * u);
+          await _ruhe(t, 3);
+          if (i == 0) await _bild(t, '${id}_07');
+          if (i < 2) await _ruhe(t, 40);
+          if (i == 1) await _bild(t, '${id}_08');
+        }
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_09');
+        await _ruhe(t, 60);
+        expect(spiel.fertig, isTrue);
         return;
       }
       if (s['handgriff'] == 'haelften') {
