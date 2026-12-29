@@ -241,7 +241,7 @@ void main() {
       final semantik = tester.ensureSemantics();
       final state = await starte(tester);
       for (final (schild, plakat, id) in const [
-        ('Partyspiele', 'Das Haus Unruh', 'unruh'),
+        ('Partyspiele', 'Gesucht!', 'gesucht'),
         ('Krimiabende', 'Spuk im Schlosskeller', 'schlosskeller'),
         ('Für zwischendurch', 'Nachteinsätze', 'nacht'),
         ('Die Geschichte', 'Die andere Hälfte', 'haelfte'),
