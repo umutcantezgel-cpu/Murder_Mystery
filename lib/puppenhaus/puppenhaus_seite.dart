@@ -324,6 +324,8 @@ class _Hauskarte extends StatelessWidget {
         Expanded(
           flex: 5,
           child: GestureDetector(
+            // Ein zweiter Weg zur nächsten Nacht: Vorgelesen werden die Nächte daneben.
+            excludeFromSemantics: true,
             onTap: zu || naechste == null ? null : () => onNacht(naechste),
             child: Opacity(
               opacity: zu ? 0.35 : 1,
