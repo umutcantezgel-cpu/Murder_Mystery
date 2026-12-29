@@ -7,12 +7,15 @@ import '../stil/stil.dart';
 /// die Breite (große Schrift, schmales Handy), wird die Schrift gerade so weit
 /// verkleinert, dass es passt (höchstens auf 40 Prozent). Sonst ein gewöhnlicher [Text].
 class GanzeWorte extends StatelessWidget {
-  const GanzeWorte(this.text, {super.key, required this.style, this.textAlign, this.maxLines});
+  const GanzeWorte(this.text, {super.key, required this.style, this.textAlign, this.maxLines, this.zeilen});
 
   final String text;
   final TextStyle style;
   final TextAlign? textAlign;
   final int? maxLines;
+
+  /// So viele Zeilen hat der Text Platz. Braucht er mehr, wird er kleiner statt abgeschnitten.
+  final int? zeilen;
 
   static final _trenner = RegExp(r'\s+|(?<=-)');
 
@@ -39,6 +42,20 @@ class GanzeWorte extends StatelessWidget {
     return style.copyWith(fontSize: groesse * faktor, letterSpacing: (wirksam.letterSpacing ?? 0) * faktor);
   }
 
+  /// Wie [passend], und zusätzlich so klein, dass [text] in [zeilen] Zeilen steht.
+  static TextStyle inZeilen(BuildContext context, String text, TextStyle style, double breite, int zeilen) {
+    var s = passend(context, text, style, breite);
+    final wirksam = DefaultTextStyle.of(context).style.merge(s), scaler = MediaQuery.textScalerOf(context);
+    for (var faktor = 1.0; faktor > 0.6; faktor -= 0.04) {
+      s = s.copyWith(fontSize: (wirksam.fontSize ?? 14) * faktor, letterSpacing: (wirksam.letterSpacing ?? 0) * faktor);
+      final tp = TextPainter(text: TextSpan(text: text, style: wirksam.merge(s)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: zeilen)..layout(maxWidth: breite - 1);
+      final passt = !tp.didExceedMaxLines;
+      tp.dispose();
+      if (passt) break;
+    }
+    return s;
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) => Text(
@@ -46,7 +63,11 @@ class GanzeWorte extends StatelessWidget {
           textAlign: textAlign,
           maxLines: maxLines,
           overflow: maxLines == null ? null : TextOverflow.ellipsis,
-          style: box.hasBoundedWidth ? passend(context, text, style, box.maxWidth) : style,
+          style: !box.hasBoundedWidth
+              ? style
+              : zeilen == null
+                  ? passend(context, text, style, box.maxWidth)
+                  : inZeilen(context, text, style, box.maxWidth, zeilen!),
         ),
       );
 }

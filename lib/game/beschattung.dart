@@ -135,6 +135,7 @@ class Beschattung extends Schleichen {
     this.verlustweite = 11,
     this.film = 12,
     this.art = AbschnittArt.folgen,
+    this.heimlich = true,
     super.sichtweite = 6.2,
     super.oeffnung = 1.5,
     super.nachsicht = 1.5,
@@ -154,6 +155,9 @@ class Beschattung extends Schleichen {
   Iterable<Laeufer> get alle => [ziel, ...andere];
 
   final AbschnittArt art;
+
+  @override
+  final bool heimlich;
 
   /// Wohin der Detektiv gerade schaut (Bogenmaß), und wo er zuletzt ging.
   double blickDetektiv = 0;

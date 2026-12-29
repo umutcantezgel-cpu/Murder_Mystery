@@ -7,7 +7,10 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
+import '../game/nebenbei.dart';
+import '../game/scene/figur_rig.dart' show fnv32;
 import '../game/szenen_erweiterung.dart';
+import '../game/tiere.dart';
 import '../game/welt_szene.dart';
 import '../l10n/sprache.dart';
 import 'daten.dart';
@@ -39,7 +42,10 @@ import 'karten_quelle.dart';
 /// Nachtminuten oder Würfel. Unterklassen (Streifzug, Vorspiel, Morgen)
 /// ergänzen Figuren ([figurenAufEbene]), Handlungen ([npcAktion],
 /// [hotspotAktion]) und Interaktionen ([onInteraktion]).
-class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
+///
+/// Auf jeder Ebene lässt sich anfassen, was herumsteht, und unter freiem Himmel
+/// wohnen Tiere, wie auf der Karte am Tisch.
+class AbendKarte extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene, TiereSzene implements SzenenEbenen, GefuehrteSzene {
   /// [szenarien] sind die Renderer-Szenarien je Ebene (`partyEbenenSzenarien`,
   /// siehe [laden]); [start] ist der Startpunkt auf [ebene], ohne Angabe der
   /// Ermittlungsort des Detektivs im Keller ([kellerStart]).
@@ -67,6 +73,7 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     detektivY = p.$2;
     zeigeFall();
     stelleDetektiv(p.$1, p.$2, facing: detektivBlick);
+    _belebe();
   }
 
   /// Lädt die Welt-Ebenen der Akte (`welt.json` → `langfassung`) und baut die
@@ -182,8 +189,10 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   /// Keller zurück.
   void wechsleLage(WeltLage lage) {
     if (entsorgt) return;
+    final morgens = _morgens;
     _stand = lage;
     _raster.clear();
+    if (_morgens != morgens) _belebe();
     // Erst Portale und Türen der neuen Lage, dann ein Sprung: Das letzte Bild
     // der Welt trägt die Korrektur für den Renderer.
     zeigeFall();
@@ -215,7 +224,10 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     _ebene = ebene;
     _letzterRaumHier = null;
     _amOrt = null;
-    if (neu) zeigeFall();
+    if (neu) {
+      zeigeFall();
+      _belebe();
+    }
     stelleDetektiv(p.$1, p.$2, facing: detektivBlick);
     if (ort != null) {
       _melde(ebene, ort);
@@ -282,14 +294,15 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   /// Beginnt einen geführten Weg; `null` ohne offenen Weg (dann bleibt alles stehen).
   _Lauf? _laufe(String ebene, (double, double) ziel, {required String ort}) {
     if (entsorgt) return null;
-    final plan = planeWeg(ebene, ziel);
-    if (plan == null) return null;
+    stehAuf();
+    final weg = planeWeg(ebene, ziel);
+    if (weg == null) return null;
     final alt = _lauf;
     _lauf = null;
     alt?.beenden(false);
-    final lauf = _Lauf(plan, ebene: ebene, ziel: ziel, ort: ort, tempo: Tuning.playerSpeed * tempoFaktor);
+    final lauf = _Lauf(weg, ebene: ebene, ziel: ziel, ort: ort, tempo: Tuning.playerSpeed * tempoFaktor);
     _lauf = lauf;
-    if (bewegungReduziert || plan.every((a) => a.punkte.isEmpty && a.portal == null)) {
+    if (bewegungReduziert || weg.every((a) => a.punkte.isEmpty && a.portal == null)) {
       _kurzblende(lauf);
     } else {
       _ohneSchritt = Duration.zero;
@@ -487,8 +500,10 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
 
   @override
   void szenenSchritt(double sekunden) {
+    if (entsorgt || !sekunden.isFinite || sekunden <= 0) return;
+    tiereSchritt(sekunden);
     final l = _lauf;
-    if (l == null || entsorgt || !sekunden.isFinite || sekunden <= 0) return;
+    if (l == null) return;
     _ohneSchritt = Duration.zero;
     var rest = math.min(sekunden, 0.25) * l.tempo;
     while (rest > 1e-9 && identical(_lauf, l)) {
@@ -531,6 +546,26 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     zeigeWelt();
     _pruefeAnkunft();
   }
+
+  // ---------------------------------------------------------------------------
+  // Was sich anfassen lässt, und wer draußen wohnt
+
+  @override
+  ScenarioDef get hier => _jeEbene[_ebene]!;
+
+  @override
+  RaumGraph get plan => graphVon(_ebene);
+
+  @override
+  bool besetzt(int x, int y) => figurenAnsicht().npcs.any((n) => n.x.floor() == x && n.y.floor() == y);
+
+  @override
+  bool get haendeFrei => !eingabeGesperrt;
+
+  bool get _morgens => welt.offen(Oeffnung.nieInRunden, _stand);
+
+  /// Erst am Morgen kommen die Vögel.
+  void _belebe() => besiedle(hier, samen: fnv32(hier.id), nachts: !_morgens, meiden: [for (final o in plan.orte.values) (o.x, o.y)]);
 
   // ---------------------------------------------------------------------------
   // Ankunft an Orten
@@ -635,7 +670,7 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   /// Himmel (Hof, Garten, Wehrgang, Außenwelt); der Keller und die Räume
   /// drinnen bleiben beim Licht der Nacht.
   bool get tageslicht {
-    if (_ebene == kellerEbene || !welt.offen(Oeffnung.nieInRunden, _stand)) return false;
+    if (_ebene == kellerEbene || !_morgens) return false;
     final e = welt.ebenen[_ebene]!;
     final raum = e.graph.raumAn(detektivX, detektivY)?.id ?? _letzterRaumHier;
     if (raum != null) _letzterRaumHier = raum;

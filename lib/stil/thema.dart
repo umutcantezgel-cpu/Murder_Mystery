@@ -331,6 +331,18 @@ class AkteStil {
     sigel: 'GR',
   );
 
+  /// Hotel Sonderbar: Weinrot wie die Uniform des Nachtportiers, Messing und die grüne Lampe.
+  static const hotel = AkteStil(
+    id: 'hotel',
+    akzent: Color(0xFFF0B750),
+    akzentHell: Color(0xFFFFE6AC),
+    hintergrund: Color(0xFF6E1F2C),
+    nacht: Color(0xFF18080C),
+    signal: Color(0xFFCB4630),
+    akzent2: Color(0xFF6FC29B),
+    sigel: 'HS',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -476,6 +488,7 @@ class AkteStil {
         'bunterabend' => bunterabend,
         'unruh' => unruh,
         'geruecht' => geruecht,
+        'hotel' => hotel,
         _ => kerzenmessing,
       };
 

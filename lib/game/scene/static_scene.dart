@@ -20,6 +20,7 @@ import 'party_props.dart';
 import 'prop_painter.dart';
 import 'schatten.dart';
 import 'stadtmoebel.dart';
+import 'standbild.dart';
 import 'wall_painter.dart';
 import 'wasserlauf.dart';
 import 'zug.dart';
@@ -175,6 +176,12 @@ class StaticScene {
   /// Bildbögen: Wände, Türen und Möbel einmal gerastert. Gleiche Wandkacheln
   /// teilen sich ein Bild. So kostet reiche Zeichnung im Spiel nichts.
   final List<Image> boegen = [];
+
+  /// Bilder dieses Orts, die der Browser schon einmal wirklich gezeichnet hat. Erst dann sind sie fertig.
+  final Set<Image> gezeichnet = Set.identity();
+
+  /// Die fertigen Stücke der letzten Seite, solange der Ort im [Ortslager] liegt (nur im Browser).
+  Standbild? standbild;
   Set<Pt> _openDoors = {};
   late final Rect worldBounds;
 
@@ -1204,6 +1211,9 @@ class StaticScene {
   }
 
   void dispose() {
+    gezeichnet.clear();
+    standbild?.dispose();
+    standbild = null;
     kulisse?.dispose();
     for (final f in floors) {
       f.dispose();

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals, visibleForTesting;
 
 import 'package:mordakte_core/mordakte_core.dart';
 
@@ -81,7 +81,7 @@ class LightingRenderer {
   static const _scheinRes = 0.5;
 
   /// Die ganze Lichtkarte entsteht je Bild klein und wird weich vergrößert. Im
-  /// Browser kostet ein Bild je Bild mehr als die Ebene, dort bleibt sie groß.
+  /// Browser geht es noch sparsamer, siehe [renderRuhig].
   static bool kleineKarte = !kIsWeb;
   static const _karteRes = 0.5;
 
@@ -137,40 +137,96 @@ class LightingRenderer {
         );
       }
     }
-    c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
-    if (_ruhe case final b?) {
-      final ziel = Rect.fromLTWH(_ruheFeld.left, _ruheFeld.top, b.width / _karteRes, b.height / _karteRes);
-      if (!(ziel.contains(view.topLeft) && ziel.contains(view.bottomRight))) c.drawRect(view, Paint()..color = aussen == null ? grund : const Color(0xFFFFFFFF));
-      c.drawImageRect(
-        b,
-        Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
-        ziel,
-        Paint()
-          ..blendMode = BlendMode.src
-          ..isAntiAlias = false
-          ..filterQuality = FilterQuality.low,
-      );
+    final ruhe = _ruhe, bewegt = lights.isNotEmpty || flash > 0.01;
+    final karte = ruhe == null || !bewegt ? ruhe : _bewegteKarte(view, ruhe, aussen == null ? grund : const Color(0xFFFFFFFF), lights, raeume, flash);
+    if (karte == null) {
+      c.drawRect(view, Paint()..blendMode = _mal..color = grund);
     } else {
-      c.drawRect(view, Paint()..color = grund);
+      _legeKarte(c, karte, identical(karte, ruhe) ? _ruheFeld : _karteFeld, _mal);
     }
-    if (flash > 0.01) {
-      c.drawRect(
-        view,
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..color = withAlpha(const Color(0xFFE6EEFF), flash * 0.75),
-      );
-    }
-    final p = Paint()..blendMode = BlendMode.plus;
-    for (final l in lights) {
-      if (l.cone != null) _kegel(c, l, p);
-      _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p);
-    }
-    c.restore();
     _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
   }
 
+  /// Das feste Licht [ruhe] und dazu, was sich bewegt: Taschenlampe und Blitz. Das Bild ist klein, denn Licht hat keine
+  /// Kanten, und es gilt, bis sich jemand rührt. Eine Ebene in voller Größe kostete ein Drittel der Zeit je Bild.
+  Image? _bewegteKarte(Rect view, Image ruhe, Color grund, List<SceneLight> lights, List<RoomDef> raeume, double flash) {
+    final fuer = [ruhe, flash, for (final l in lights) ...[l.x, l.y, l.radius, l.cone, l.strength, l.farbe]];
+    if (_karte != null && _karteFeld.contains(view.topLeft) && _karteFeld.contains(view.bottomRight) && listEquals(fuer, _karteFuer)) return _karte;
+    _karte?.dispose();
+    _karteFuer = fuer;
+    final feld = _karteFeld = view.inflate(24);
+    karten++;
+    return _karte = rastern(feld, _karteRes, (c) {
+      c.drawRect(feld, Paint()..color = grund);
+      _legeKarte(c, ruhe, _ruheFeld, BlendMode.src);
+      final p = Paint()..blendMode = BlendMode.plus;
+      if (flash > 0.01) c.drawRect(feld, p..color = withAlpha(const Color(0xFFE6EEFF), flash * 0.75));
+      p.color = const Color(0xFF000000);
+      for (final l in lights) {
+        if (l.cone != null) _legeKegel(c, l);
+        _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p, ausBildern: true);
+      }
+    });
+  }
+
+  /// Runde Verläufe mit dem Radius [_hofRadius] in Weiß: der Schein auf dem Boden und der in der Luft ([_schein]).
+  static final Image? _bodenschein = _verlauf(const [1, 0.72, 0.26, 0], const [0, 0.34, 0.7, 1]), _luftschein = _verlauf(const [0.55, 0.2, 0], const [0, 0.5, 1]);
+
+  static Image? _verlauf(List<double> deckung, List<double> stellen) => rastern(
+    Rect.fromCircle(center: Offset.zero, radius: _hofRadius),
+    1,
+    (c) => c.drawCircle(Offset.zero, _hofRadius, Paint()..shader = Gradient.radial(Offset.zero, _hofRadius, [for (final d in deckung) withAlpha(const Color(0xFFFFFFFF), d)], stellen)),
+  );
+
+  /// Der Kegel einer Taschenlampe, nach rechts gerichtet und flach auf dem Boden, 24 Bildpunkte je Kachel.
+  final Map<(double, Color, double), Image?> _kegelbilder = {};
+  static const _kegelRes = 24.0;
+
+  /// Wie [_kegel], aber aus einem fertigen Bild, das nur noch gedreht wird.
+  void _legeKegel(Canvas c, SceneLight l) {
+    final len = l.radius * _kegellaenge, feld = Rect.fromLTRB(0, -len * 0.55, len, len * 0.55);
+    final bild = _kegelbilder[(l.radius, l.farbe, l.strength)] ??= rastern(feld, _kegelRes, (c) => _kegel(c, SceneLight(0, 0, l.radius, cone: 0, farbe: l.farbe, strength: l.strength), Paint()..blendMode = BlendMode.plus, flach: true));
+    if (bild == null) return _kegel(c, l, Paint()..blendMode = BlendMode.plus);
+    final o = Iso.toScreen(l.x, l.y);
+    c
+      ..save()
+      ..translate(o.dx, o.dy);
+    Iso.applyGround(c);
+    c
+      ..rotate(l.cone!)
+      ..drawImageRect(
+        bild,
+        Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+        Rect.fromLTWH(feld.left, feld.top, bild.width / _kegelRes, bild.height / _kegelRes),
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..filterQuality = FilterQuality.low,
+      )
+      ..restore();
+  }
+
+  /// So oft entstand im Browser eine neue Lichtkarte (Tests).
+  @visibleForTesting
+  int karten = 0;
+
+  static void _legeKarte(Canvas c, Image karte, Rect feld, BlendMode wie) => c.drawImageRect(
+    karte,
+    Rect.fromLTWH(0, 0, karte.width.toDouble(), karte.height.toDouble()),
+    Rect.fromLTWH(feld.left, feld.top, karte.width / _karteRes, karte.height / _karteRes),
+    Paint()
+      ..blendMode = wie
+      ..isAntiAlias = false
+      ..filterQuality = FilterQuality.low,
+  );
+
+  /// Das Bild mal dem Licht. Beides deckt, da ist `multiply` dasselbe, müsste das Bild darunter aber erst kopieren.
+  static const _mal = BlendMode.modulate;
+
   void dispose() {
+    for (final b in _kegelbilder.values) {
+      b?.dispose();
+    }
+    _kegelbilder.clear();
     _ruhe?.dispose();
     _ruhe = null;
     _karte?.dispose();
@@ -260,11 +316,11 @@ class LightingRenderer {
         Rect.fromLTWH(0, 0, karte.width.toDouble(), karte.height.toDouble()),
         Rect.fromLTWH(_karteFeld.left, _karteFeld.top, karte.width / _karteRes, karte.height / _karteRes),
         Paint()
-          ..blendMode = BlendMode.multiply
+          ..blendMode = _mal
           ..filterQuality = FilterQuality.low,
       );
     } else {
-      c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
+      c.saveLayer(view, Paint()..blendMode = _mal);
       licht(c, view);
       c.restore();
     }
@@ -383,13 +439,27 @@ class LightingRenderer {
   /// Lichtschein einer Lampe: ein Kreis auf dem Boden und ein Schein in Höhe
   /// der Lampe, der Wände und Figuren trifft. Im Innenraum endet er zum
   /// größten Teil an den eigenen Wänden.
-  void _schein(Canvas c, double x, double y, double z, double radius, Color farbe, double k, RoomDef? raum, Paint p) {
+  void _schein(Canvas c, double x, double y, double z, double radius, Color farbe, double k, RoomDef? raum, Paint p, {bool ausBildern = false}) {
     final innen = raum != null && !raum.outdoor;
+    void lege(Image bild, Offset mitte, double r, double a) => c.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+      Rect.fromCircle(center: mitte, radius: r),
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..filterQuality = FilterQuality.low
+        ..colorFilter = ColorFilter.mode(withAlpha(farbe, a), BlendMode.modulate),
+    );
     void malen(double a) {
-      final o = Iso.toScreen(x, y);
+      final o = Iso.toScreen(x, y), boden = ausBildern ? _bodenschein : null, luft = ausBildern ? _luftschein : null;
       c.save();
       c.translate(o.dx, o.dy);
       Iso.applyGround(c);
+      if (boden != null && luft != null) {
+        lege(boden, Offset.zero, radius, a);
+        c.restore();
+        return lege(luft, Iso.toScreen(x, y, z + 0.25), radius * 30, a);
+      }
       p.shader = Gradient.radial(
         Offset.zero,
         radius,
@@ -416,12 +486,17 @@ class LightingRenderer {
     }
   }
 
-  void _kegel(Canvas c, SceneLight l, Paint p) {
+  static const _kegellaenge = 1.75;
+
+  /// Lichtkegel auf dem Boden; mit [flach] von oben gesehen, die Lampe im Ursprung.
+  void _kegel(Canvas c, SceneLight l, Paint p, {bool flach = false}) {
     final o = Iso.toScreen(l.x, l.y);
     c.save();
-    c.translate(o.dx, o.dy);
-    Iso.applyGround(c);
-    final len = l.radius * 1.75;
+    if (!flach) {
+      c.translate(o.dx, o.dy);
+      Iso.applyGround(c);
+    }
+    final len = l.radius * _kegellaenge;
     // Drei Kegel ineinander: weicher Rand ohne Weichzeichner.
     for (final (halb, a) in const [(0.56, 0.2), (0.46, 0.26), (0.34, 0.32)]) {
       final path = Path()..moveTo(0, 0);
@@ -536,20 +611,44 @@ class LightingRenderer {
     p.color = _black;
   }
 
+  /// Ein Hof für alle Lampen, einmal gemalt.
+  static const _hofRadius = 64.0;
+  static final Image? _hof = rastern(
+    Rect.fromCircle(center: Offset.zero, radius: _hofRadius),
+    1,
+    (c) => c.drawCircle(
+      Offset.zero,
+      _hofRadius,
+      Paint()
+        ..shader = Gradient.radial(
+          Offset.zero,
+          _hofRadius,
+          const [Color(0xFFFFFFFF), Color.fromRGBO(255, 255, 255, 0.15 / 0.42), Color.fromRGBO(255, 255, 255, 0.04 / 0.42), Color(0x00FFFFFF)],
+          const [0, 0.22, 0.55, 1],
+        ),
+    ),
+  );
+
+  /// Alle Höfe zusammen sind ein einziger Zeichenbefehl.
   void _glows(Canvas c, List<GlowLight> glows, double k) {
-    if (glows.isEmpty) return;
-    final p = Paint()..blendMode = BlendMode.plus;
-    for (final g in glows) {
-      final o = Iso.toScreen(g.x, g.y, g.z);
-      final r = g.radius * 26;
-      p.shader = Gradient.radial(
-        o,
-        r,
-        [withAlpha(g.color, 0.42 * k * g.strength), withAlpha(g.color, 0.15 * k * g.strength), withAlpha(g.color, 0.04 * k * g.strength), withAlpha(g.color, 0)],
-        const [0, 0.22, 0.55, 1],
-      );
-      c.drawCircle(o, r, p);
-    }
+    final hof = _hof;
+    if (glows.isEmpty || hof == null) return;
+    const ganz = Rect.fromLTWH(0, 0, _hofRadius * 2, _hofRadius * 2);
+    c.drawAtlas(
+      hof,
+      [
+        for (final g in glows)
+          if (Iso.toScreen(g.x, g.y, g.z) case final o)
+            RSTransform.fromComponents(rotation: 0, scale: g.radius * 26 / _hofRadius, anchorX: _hofRadius, anchorY: _hofRadius, translateX: o.dx, translateY: o.dy),
+      ],
+      [for (final _ in glows) ganz],
+      [for (final g in glows) withAlpha(g.color, (0.42 * k * g.strength).clamp(0.0, 1.0))],
+      BlendMode.modulate,
+      null,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..filterQuality = FilterQuality.low,
+    );
   }
 }
 
