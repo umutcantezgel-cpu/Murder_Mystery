@@ -19004,17 +19004,6 @@ class LDe extends L {
   String get pass_sack_voll => 'Dein Seesack ist voll.';
 
   @override
-  String pass_kaufen(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Knöpfe',
-      one: '1 Knopf',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String pass_knoepfe(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -19473,4 +19462,37 @@ class LDe extends L {
   String pass_tag_teilen(String tag, String sterne, int n) {
     return 'Blinde Passagiere, $tag: $sterne. Ich habe $n Leuten zugehört. Und du?';
   }
+
+  @override
+  String get pass_zeile =>
+      'Beim Abendessen auf der Kormoran sitzen Leute ohne Fahrkarte. Hör zu, wer sich verplappert.';
+
+  @override
+  String get pass_marke => 'Allein auf See';
+
+  @override
+  String get pass_an_bord => 'An Bord gehen';
+
+  @override
+  String get pass_zurueck_an_bord => 'Zurück an Bord';
+
+  @override
+  String pass_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute ohne Karte gefunden',
+      one: '1 Person ohne Karte gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_kurz_mit => 'Karte';
+
+  @override
+  String get pass_kurz_ohne => 'Keine';
+
+  @override
+  String get pass_einsetzen => 'Jetzt einsetzen';
 }

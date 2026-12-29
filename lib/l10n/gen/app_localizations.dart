@@ -30593,12 +30593,6 @@ abstract class L {
   /// **'Dein Seesack ist voll.'**
   String get pass_sack_voll;
 
-  /// No description provided for @pass_kaufen.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, one{1 Knopf} other{{n} Knöpfe}}'**
-  String pass_kaufen(int n);
-
   /// No description provided for @pass_knoepfe.
   ///
   /// In de, this message translates to:
@@ -31234,6 +31228,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Blinde Passagiere, {tag}: {sterne}. Ich habe {n} Leuten zugehört. Und du?'**
   String pass_tag_teilen(String tag, String sterne, int n);
+
+  /// No description provided for @pass_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Abendessen auf der Kormoran sitzen Leute ohne Fahrkarte. Hör zu, wer sich verplappert.'**
+  String get pass_zeile;
+
+  /// No description provided for @pass_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein auf See'**
+  String get pass_marke;
+
+  /// No description provided for @pass_an_bord.
+  ///
+  /// In de, this message translates to:
+  /// **'An Bord gehen'**
+  String get pass_an_bord;
+
+  /// No description provided for @pass_zurueck_an_bord.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück an Bord'**
+  String get pass_zurueck_an_bord;
+
+  /// No description provided for @pass_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{1 Person ohne Karte gefunden} other{{n} Leute ohne Karte gefunden}}'**
+  String pass_plakat_stand(int n);
+
+  /// No description provided for @pass_kurz_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte'**
+  String get pass_kurz_mit;
+
+  /// No description provided for @pass_kurz_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine'**
+  String get pass_kurz_ohne;
+
+  /// No description provided for @pass_einsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt einsetzen'**
+  String get pass_einsetzen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

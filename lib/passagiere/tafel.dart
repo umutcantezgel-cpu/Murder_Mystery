@@ -25,14 +25,14 @@ class Tafelmass {
   Tafelmass(this.flaeche, this.n) {
     final w = flaeche.width, h = flaeche.height;
     // Erst schätzen, wie groß die Bilder werden, dann den Tisch dazwischen ausmessen.
-    var g = math.min(w, h) * 0.24;
+    var g = math.min(w, h) * 0.225;
     for (var i = 0; i < 4; i++) {
-      final a = (w - g * 1.18) / 2, b = (h - g * 1.46) / 2, umfang = math.pi * (3 * (a + b) - math.sqrt((3 * a + b) * (a + 3 * b)));
-      g = math.min(math.min(w, h) * 0.24, umfang / n * 0.74);
+      final a = (w - g * 1.36) / 2, b = (h - g * 1.46) / 2, umfang = math.pi * (3 * (a + b) - math.sqrt((3 * a + b) * (a + 3 * b)));
+      g = math.min(math.min(w, h) * 0.225, umfang / n * 0.74);
     }
     groesse = g.clamp(38.0, 128.0);
     mitte = Offset(w / 2, h / 2 - groesse * 0.12);
-    halb = Size(math.min((w - groesse * 1.18) / 2, h * 0.62), (h - groesse * 1.46) / 2);
+    halb = Size(math.min((w - groesse * 1.36) / 2, h * 0.62), (h - groesse * 1.46) / 2);
     _winkel = _gleichweit();
   }
 
@@ -183,8 +183,9 @@ class _Faeden extends CustomPainter {
         }
       }
 
-      faerbe(a.plaetze, a.zahl < 0 ? Saal.mit : Saal.ohne);
-      faerbe(a.gegen, a.zahl > 0 ? Saal.mit : Saal.ohne);
+      // Rot heißt: hier sitzen mehr. Steht es gleich, sind es nur zwei verschiedene Hälften.
+      faerbe(a.plaetze, a.zahl == 0 ? Saal.gold : (a.zahl < 0 ? Saal.mit : Saal.ohne));
+      faerbe(a.gegen, a.zahl == 0 ? const Color(0xFF2C7F8C) : (a.zahl > 0 ? Saal.mit : Saal.ohne));
       return;
     }
     final von = m.teller(a.wer), farbe = switch (a.art) {

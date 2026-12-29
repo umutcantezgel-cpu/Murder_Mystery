@@ -137,7 +137,7 @@ class Schiffbild extends CustomPainter {
     for (final x in const [-52.0, -8.0, 36.0]) {
       final kamin = Path()..addPolygon([Offset(x - 9, -70), Offset(x - 13, -112), Offset(x + 6, -112), Offset(x + 10, -70)], true);
       c
-        ..drawPath(kamin, Paint()..shader = ui.Gradient.linear(Offset(x - 13, 0), Offset(x + 10, 0), const [Color(0xFFB8432B), koralle, Color(0xFFF08A66)]))
+        ..drawPath(kamin, Paint()..shader = ui.Gradient.linear(Offset(x - 13, 0), Offset(x + 10, 0), const [Color(0xFFB8432B), koralle, Color(0xFFF08A66)], const [0, 0.5, 1]))
         ..drawPath(Path()..addPolygon([Offset(x - 13, -112), Offset(x - 12.2, -103), Offset(x + 6.9, -103), Offset(x + 6, -112)], true), f(blau))
         ..drawPath(Path()..addPolygon([Offset(x - 11.4, -96), Offset(x - 11, -92), Offset(x + 8, -92), Offset(x + 7.6, -96)], true), f(weiss));
     }

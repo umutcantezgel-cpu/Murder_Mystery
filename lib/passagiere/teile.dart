@@ -216,15 +216,18 @@ String notiztext(L l, Abend a, Notiz x) {
 
 /// Fragt so lange nach, bis jemand etwas anderes antippt: Bild und Name einer Hilfe als Knopf am Tisch.
 class Helferknopf extends StatelessWidget {
-  const Helferknopf({super.key, required this.helfer, required this.vorrat, required this.geht, required this.onTap});
+  const Helferknopf({super.key, required this.helfer, required this.vorrat, required this.geht, required this.onTap, this.ohneNamen = false});
   final Helfer helfer;
+
+  /// Auf niedrigen Handys zählt jede Zeile.
+  final bool ohneNamen;
   final Passagiervorrat vorrat;
   final bool geht;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context), h = helfer.kann, an = helfer.bereit && geht, breit = MRahmen.doppelseite(context), g = breit ? 62.0 : 50.0;
+    final l = L.of(context), f = MFarben.von(context), h = helfer.kann, an = helfer.bereit && geht, breit = MRahmen.doppelseite(context), g = breit ? 62.0 : (ohneNamen ? 46.0 : 50.0);
     final name = helfer.person == null ? vorrat.sachen[h]! : vorrat.leute[helfer.person!].vorname, wort = vorrat.hilfen[h]!;
     final wer = helfer.person;
     return Opacity(
@@ -257,8 +260,8 @@ class Helferknopf extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 3),
-                FittedBox(fit: BoxFit.scaleDown, child: Text(name, maxLines: 1, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 15.5 : 14, height: 1.15))),
+                SizedBox(height: ohneNamen ? 2 : 3),
+                if (!ohneNamen) FittedBox(fit: BoxFit.scaleDown, child: Text(name, maxLines: 1, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 15.5 : 14, height: 1.15))),
               ],
             ),
           ),

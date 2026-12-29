@@ -11,6 +11,7 @@ import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
 import '../geruecht/stand.dart';
 import '../gesucht/stand.dart';
+import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
 import '../unruh/stand.dart';
@@ -781,8 +782,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Blinde Passagiere“: die laufende Überfahrt, Kartei, Logbuch und Windstärken.
+  Passagierstand get passagiere => Passagierstand(switch (_get('passagiere')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('passagiere', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar und „Gesucht!“. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“ und den blinden Passagieren. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -802,6 +809,7 @@ class MetaStore extends ChangeNotifier {
       unruh.alleSterne,
       hotel.alleSterne,
       gesucht.sterne,
+      passagiere.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

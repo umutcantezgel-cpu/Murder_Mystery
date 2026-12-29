@@ -123,6 +123,7 @@ abstract final class Kassenbuch {
     Angebot('kabinett', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln}, womit: Womit.allein),
     Angebot('unruh', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln}, womit: Womit.allein),
     Angebot('augenzeuge', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.allein),
+    Angebot('passagiere', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('hotel', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 1),
   ];
 

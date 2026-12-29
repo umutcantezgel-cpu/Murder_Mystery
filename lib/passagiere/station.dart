@@ -4,8 +4,8 @@ import '../alibi/teile.dart' show Tischseite;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import 'orte.dart';
 import 'reise.dart';
-import 'schiff.dart';
 import 'tafel.dart';
 import 'teile.dart';
 import 'vorrat.dart';
@@ -76,14 +76,14 @@ class StationsseiteState extends State<Stationsseite> {
       onZu: widget.onZu,
       knoepfe: [
         if (!offen)
-          MKnopf(key: const ValueKey('pass-zu-tisch'), text: l.pass_zu_tisch, gross: true, icon: Icons.dinner_dining_rounded, onPressed: widget.onTisch),
+          MKnopf(key: const ValueKey('pass-zu-tisch'), text: l.pass_zu_tisch, gross: art != Stationsart.kaffee || r.getan != null, art: art == Stationsart.kaffee && r.getan == null ? MKnopfArt.zweit : MKnopfArt.haupt, icon: Icons.dinner_dining_rounded, onPressed: widget.onTisch),
         if (art == Stationsart.kaffee && r.getan == null)
           MKnopf(key: const ValueKey('pass-kaffee'), text: l.pass_kaffee_los, gross: true, icon: Icons.coffee_rounded, onPressed: widget.onKaffee),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(height: breit ? 210 : 136, child: CustomPaint(painter: Schiffbild(wetter: r.halt.wetter == Wetter.sturm ? Wetter.sturm : Wetter.klar, hafen: art == Stationsart.insel)))),
+          ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(height: breit ? 210 : 136, child: CustomPaint(painter: Ortsbild(art)))),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -148,14 +148,10 @@ class StationsseiteState extends State<Stationsseite> {
               hilfebild(h),
               v.sachen[h]!,
               h == Hilfe.geduld ? l.pass_blumen : v.hilfen[h]!.regel,
-              leise: weg,
-              hinten: MKnopf(
-                key: ValueKey('pass-kauf-${h.name}'),
-                text: weg ? l.pass_gekauft : l.pass_kaufen(r.preis(h)),
-                semantik: '${v.sachen[h]!}, ${l.pass_knoepfe(r.preis(h))}',
-                art: geht ? MKnopfArt.haupt : MKnopfArt.zweit,
-                onPressed: geht ? () => kaufe(h) : null,
-              ),
+              key: ValueKey('pass-kauf-${h.name}'),
+              leise: !geht,
+              onTap: geht ? () => kaufe(h) : null,
+              hinten: weg ? Icon(Icons.check_rounded, size: 28, semanticLabel: l.pass_gekauft, color: MFarben.von(context).akzentHell) : Knopfgeld(r.preis(h), groesse: 24),
             ),
           );
         }(),

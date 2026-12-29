@@ -5940,7 +5940,6 @@
   "pass_kojen_frei": "{n, plural, one{One berth is free. Anyone caught without a ticket may sign on.} other{{n} berths are free. Anyone caught without a ticket may sign on.}}",
   "pass_sachen": "In your kitbag",
   "pass_sack_voll": "Your kitbag is full.",
-  "pass_kaufen": "{n, plural, one{1 button} other{{n} buttons}}",
   "pass_knoepfe": "{n, plural, one{1 brass button} other{{n} brass buttons}}",
   "pass_geduld": "{n, plural, one{The captain has patience for 1 more mistake} other{The captain has patience for {n} more mistakes}}",
   "pass_gekauft": "Bought",
@@ -6046,5 +6045,13 @@
   "pass_neue_berufe": "Now on board, too",
   "pass_verschicken": "Share",
   "pass_verschicken_text": "Arrived: {route}, force {wind}. Found {n, plural, one{one person} other{{n} people}} without a ticket, and every one had a good reason.",
-  "pass_tag_teilen": "Stowaways, {tag}: {sterne}. I listened to {n} people. How about you?"
+  "pass_tag_teilen": "Stowaways, {tag}: {sterne}. I listened to {n} people. How about you?",
+  "pass_zeile": "At dinner aboard the Kormoran there are guests without tickets. Listen for who slips up.",
+  "pass_marke": "Solo at sea",
+  "pass_an_bord": "Go aboard",
+  "pass_zurueck_an_bord": "Back on board",
+  "pass_plakat_stand": "{n, plural, one{1 stowaway found} other{{n} stowaways found}}",
+  "pass_kurz_mit": "Ticket",
+  "pass_kurz_ohne": "None",
+  "pass_einsetzen": "Use it now"
 }

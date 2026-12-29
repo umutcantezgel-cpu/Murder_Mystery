@@ -33,7 +33,7 @@ kiosk = Bordkiosk // Hier gibt es nützliche Kleinigkeiten gegen Knöpfe. | Ship
 begegnung = Begegnung an Deck // Jemand spricht dich an. | Meeting on deck // Someone wants a word with you.
 kombuese = Kombüse // Fiete kocht, und die Kapitänin schält mit. | Galley // Fiete is cooking, and the captain is helping with the peeling.
 insel = Landgang // Ein paar Stunden an Land. Du darfst eine Sache mitnehmen. | Going ashore // A few hours on land. You may bring one thing back.
-kaffee = Kaffeetafel // Fünf Leute, einer ohne Karte. Wer ihn findet, bekommt Knöpfe. | Coffee table // Five people, one without a ticket. Find them and earn some buttons.
+kaffee = Kaffeetafel // Fünf Leute und nur vier Karten. Wer richtig fragt, bekommt Knöpfe. | Coffee table // Five people and only four tickets. Ask the right one and earn some buttons.
 post = Postboot // Jemand von früher hat geschrieben. | Mail boat // Someone from an earlier crossing has written.
 === routen
 # Name // Zeile dazu // Häfen in Reihenfolge, mit Komma

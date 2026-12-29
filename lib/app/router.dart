@@ -37,6 +37,7 @@ import '../kasse/kasse_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
+import '../passagiere/passagiere_seite.dart';
 import '../peilwagen/jagd_haus.dart';
 import '../peilwagen/jagd_runde.dart';
 import '../peilwagen/peilwagen_seite.dart';
@@ -58,6 +59,7 @@ import '../kabinett/kabinett_seite.dart';
 import '../zeitung/zeitung_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
 import '../puppenhaus/puppenhaus_seite.dart';
+import '../puppenhaus/tage.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
 import '../geschichte/asservate.dart';
@@ -153,6 +155,7 @@ abstract final class Routes {
   static const geruechtrunde = '/geruecht/runde';
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
   static const gesucht = '/gesucht';
+  static const passagiere = '/passagiere';
   static const hotel = '/hotel';
   static const hotelRunde = '/hotel?runde=1';
   static const unruh = '/unruh';
@@ -376,6 +379,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
     GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), heute: _leute(s)))),
+    GoRoute(
+      path: Routes.passagiere,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, PassagiereSeite(key: ValueKey(tag), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
     GoRoute(path: Routes.hotel, pageBuilder: (c, s) => _fade(c, s, HotelSeite(key: ValueKey(s.uri.queryParameters['runde']), zurueck: _woher(s), runde: s.uri.queryParameters['runde'] == '1'))),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(

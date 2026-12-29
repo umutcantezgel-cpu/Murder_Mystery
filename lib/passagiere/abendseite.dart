@@ -74,6 +74,9 @@ class AbendseiteState extends State<Abendseite> {
 
   /// Was die Kapitänin gerade sagt, statt jemandem am Tisch.
   String? _wort;
+
+  /// Wer gerade helfen will, aber noch auf das Zeichen wartet. Danach ist die Sache weg oder die Person müde.
+  Helfer? _vor;
   static bool _regeln = true;
 
   Abend get a => widget.abend;
@@ -85,6 +88,7 @@ class AbendseiteState extends State<Abendseite> {
   }
 
   void tippe(int platz) {
+    _vor = null;
     final k = Klang.instanz, suchte = a.sucht, notizen = a.stand.notizen.length;
     if (!a.darf(platz)) return k.spiele('pech', laut: 0.5);
     if (suchte == null && !a.gehoert(platz) && a.dunkel) {
@@ -135,12 +139,17 @@ class AbendseiteState extends State<Abendseite> {
       Klang.instanz.spiele('pech', laut: 0.5);
       return setState(() {
         a.waehle(null);
+        _vor = null;
         _wort = h.bereit ? wort.regel : '${wort.regel} ${l.pass_ruht}';
       });
     }
     Klang.instanz.spiele('knopf', laut: 0.7);
-    final vorher = a.stand.notizen.length;
-    setState(() => _wort = null);
+    final vorher = a.stand.notizen.length, erst = h.kann.zeigt == 0 && _vor != h;
+    setState(() {
+      _wort = null;
+      _vor = erst ? h : null;
+    });
+    if (erst) return a.brichAb();
     a.hilfe(h.kann, h.person);
     if (h.kann.zeigt == 0) {
       a.waehle(a.stand.notizen.length > vorher && h.kann == Hilfe.ehrlicher ? a.gewaehlt : null);
@@ -150,6 +159,7 @@ class AbendseiteState extends State<Abendseite> {
   }
 
   void rat() {
+    _vor = null;
     final l = L.of(context);
     if ((widget.knoepfe ?? 99) < widget.ratKostet) {
       Klang.instanz.spiele('pech', laut: 0.5);
@@ -218,15 +228,15 @@ class AbendseiteState extends State<Abendseite> {
   );
 
   Widget _hoch(BuildContext context, BoxConstraints box) {
-    final oben = MediaQuery.paddingOf(context).top, unten = MediaQuery.paddingOf(context).bottom, h = box.maxHeight - oben - unten;
+    final oben = MediaQuery.paddingOf(context).top, unten = MediaQuery.paddingOf(context).bottom, h = box.maxHeight - oben - unten, knapp = h < 730, mitHelfern = widget.helfer.isNotEmpty;
     return Column(
       children: [
         SizedBox(height: oben + 4),
         _kopf(context, 16, 6),
-        SizedBox(height: (h * 0.46).clamp(270.0, 460.0), width: double.infinity, child: _tafel()),
-        if (widget.helfer.isNotEmpty) _helferreihe(const EdgeInsets.fromLTRB(10, 8, 10, 0)),
+        SizedBox(height: (h * (knapp && mitHelfern ? 0.37 : (knapp ? 0.42 : 0.46))).clamp(230.0, 460.0), width: double.infinity, child: _tafel()),
+        if (mitHelfern) _helferreihe(EdgeInsets.fromLTRB(10, knapp ? 5 : 8, 10, 0), knapp: knapp),
         Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(14, 10, 14, 6), child: _feld(context))),
-        _leiste(context, EdgeInsets.fromLTRB(14, 6, 14, 10 + unten)),
+        _leiste(context, EdgeInsets.fromLTRB(14, 6, 14, 10 + unten), knapp: knapp),
       ],
     );
   }
@@ -328,7 +338,7 @@ class AbendseiteState extends State<Abendseite> {
     );
   }
 
-  Widget _helferreihe(EdgeInsets rand) => Padding(
+  Widget _helferreihe(EdgeInsets rand, {bool knapp = false}) => Padding(
     padding: rand,
     child: SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -336,7 +346,7 @@ class AbendseiteState extends State<Abendseite> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final (i, h) in widget.helfer.indexed)
-            if (!h.kann.still || h.person == null) Padding(padding: const EdgeInsets.only(right: 6), child: Helferknopf(key: ValueKey('pass-helfer-$i'), helfer: h, vorrat: a.vorrat, geht: a.geht(h.kann), onTap: () => hilfe(h))),
+            if (!h.kann.still || h.person == null) Padding(padding: const EdgeInsets.only(right: 6), child: Helferknopf(key: ValueKey('pass-helfer-$i'), helfer: h, vorrat: a.vorrat, ohneNamen: knapp, geht: a.geht(h.kann), onTap: () => hilfe(h))),
         ],
       ),
     ),
@@ -356,6 +366,19 @@ class AbendseiteState extends State<Abendseite> {
           Text(wer, style: text),
           const SizedBox(height: 12),
           MKnopf(key: const ValueKey('pass-abbruch'), text: l.pass_doch_nicht, art: MKnopfArt.zweit, icon: Icons.undo_rounded, onPressed: a.brichAb),
+        ],
+      );
+    }
+    if (_vor case final h?) {
+      final wort = a.vorrat.hilfen[h.kann]!, wer = h.person == null ? null : a.vorrat.leute[h.person!];
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(wer == null ? a.vorrat.sachen[h.kann]! : '${wer.vorname}: ${wort.name}', style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.15)),
+          const SizedBox(height: 6),
+          Text(wort.regel, style: text),
+          const SizedBox(height: 12),
+          MKnopf(key: const ValueKey('pass-einsetzen'), text: l.pass_einsetzen, icon: hilfebild(h.kann), onPressed: () => hilfe(h)),
         ],
       );
     }
@@ -387,7 +410,6 @@ class AbendseiteState extends State<Abendseite> {
               ),
           ],
         ),
-        if (gehoert && _regeln) Padding(padding: const EdgeInsets.only(top: 2, bottom: 4), child: Text(a.vorrat.regel(a.tisch.berufe[p]), style: text.copyWith(fontSize: text.fontSize! - 1, color: MFarben.von(context).papier.withValues(alpha: 0.82)))),
         const SizedBox(height: 6),
         if (!gehoert) Text(l.pass_noch_nicht_gehoert, style: text) else if (a.heiser(p)) Blatt(child: Text(l.pass_heiser(a.name(p)), style: papierschrift(context))),
         for (final z in saetze)
@@ -398,6 +420,7 @@ class AbendseiteState extends State<Abendseite> {
         if (saetze.any((z) => passt[z] == false)) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(l.pass_streit, style: text.copyWith(color: const Color(0xFFFFA48C)))),
         if (a.willFragen(p))
           MKnopf(key: const ValueKey('pass-zeigen'), text: l.pass_leute_zeigen(a.tisch.berufe[p].fragt), icon: Icons.touch_app_rounded, onPressed: () => a.sucheFuerPlatz(p)),
+        if (gehoert && _regeln) Padding(padding: const EdgeInsets.only(top: 4), child: Text(a.vorrat.regel(a.tisch.berufe[p]), style: text.copyWith(fontSize: text.fontSize! - 1, color: MFarben.von(context).papier.withValues(alpha: 0.82)))),
       ],
     );
   }
@@ -425,6 +448,7 @@ class AbendseiteState extends State<Abendseite> {
             onTap: () {
               setState(() {
                 _wort = null;
+                _vor = null;
                 _drauf = _Drauf.nichts;
               });
               a.waehle(z.satz.wer);
@@ -448,7 +472,7 @@ class AbendseiteState extends State<Abendseite> {
     ];
   }
 
-  Widget _leiste(BuildContext context, EdgeInsets rand) {
+  Widget _leiste(BuildContext context, EdgeInsets rand, {bool knapp = false}) {
     final l = L.of(context), p = a.gewaehlt, breit = MRahmen.doppelseite(context), kennt = p != null && (a.stand.mitKarte.contains(p) || a.stand.ohneKarte.contains(p)), zeigen = p != null && !kennt && a.sucht == null;
     return Padding(
       padding: rand,
@@ -458,11 +482,11 @@ class AbendseiteState extends State<Abendseite> {
         children: [
           Row(
             children: [
-              for (final (z, icon, wort, farbe) in [(Zeichen.karte, Icons.confirmation_number_rounded, l.pass_zeichen_mit, Saal.mit), (Zeichen.fraglich, Icons.question_mark_rounded, l.pass_zeichen_fraglich, const Color(0xFF8A7748)), (Zeichen.ohne, Icons.no_accounts_rounded, l.pass_zeichen_ohne, Saal.ohne)])
+              for (final (z, icon, wort, kurz, farbe) in [(Zeichen.karte, Icons.confirmation_number_rounded, l.pass_zeichen_mit, l.pass_kurz_mit, Saal.mit), (Zeichen.fraglich, Icons.question_mark_rounded, l.pass_zeichen_fraglich, l.pass_zeichen_fraglich, const Color(0xFF8A7748)), (Zeichen.ohne, Icons.no_accounts_rounded, l.pass_zeichen_ohne, l.pass_kurz_ohne, Saal.ohne)])
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(right: 6),
-                    child: _zeichenknopf(context, z, icon, wort, farbe, zeigen ? () {
+                    child: _zeichenknopf(context, z, icon, wort, kurz, farbe, zeigen ? () {
                       Klang.instanz.spiele('stift', laut: 0.6);
                       a.schreibe(p, z);
                     } : null, zeigen && a.stand.zeichen[p] == z),
@@ -477,7 +501,7 @@ class AbendseiteState extends State<Abendseite> {
           MKnopf(
             key: const ValueKey('pass-karte'),
             text: p == null ? l.pass_karte_bitte : l.pass_karte_von(a.name(p)),
-            gross: true,
+            gross: !knapp,
             icon: Icons.confirmation_number_rounded,
             onPressed: zeigen ? () => frage(p) : null,
           ),
@@ -486,7 +510,7 @@ class AbendseiteState extends State<Abendseite> {
     );
   }
 
-  Widget _zeichenknopf(BuildContext context, Zeichen z, IconData icon, String wort, Color farbe, VoidCallback? tun, bool an) {
+  Widget _zeichenknopf(BuildContext context, Zeichen z, IconData icon, String wort, String kurz, Color farbe, VoidCallback? tun, bool an) {
     final f = MFarben.von(context), breit = MRahmen.doppelseite(context);
     return Opacity(
       opacity: tun == null ? 0.4 : 1,
@@ -510,7 +534,7 @@ class AbendseiteState extends State<Abendseite> {
                 children: [
                   Icon(icon, size: 21, color: an ? const Color(0xFFFFFFFF) : Color.lerp(farbe, const Color(0xFFFFFFFF), 0.45)),
                   const SizedBox(width: 5),
-                  Text(wort, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 17 : 15.5, height: 1.1, fontWeight: FontWeight.w700, color: an ? const Color(0xFFFFFFFF) : f.papier)),
+                  Text(kurz, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 18 : 17, height: 1.1, fontWeight: FontWeight.w700, color: an ? const Color(0xFFFFFFFF) : f.papier)),
                 ],
               ),
             ),

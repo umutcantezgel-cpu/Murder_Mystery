@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/passagiere/aussage.dart';
 import 'package:mordakte/passagiere/beruf.dart';
@@ -18,8 +16,6 @@ void main() {
     ('zwoelf', Vorgabe(plaetze: 12, tricks: const [Trick.baron, Trick.nachahmer, Trick.schwindler, Trick.treuherz], seekrank: 1, vielleicht: true, berufe: Beruf.values.skip(6).take(16).toList())),
   ]) {
     test('Jeder Tisch hat genau eine Lösung: $name', () {
-      final uhr = Stopwatch()..start();
-      var gehoert = 0;
       const wieoft = 25;
       for (var saat = 0; saat < wieoft; saat++) {
         final t = loseTisch(v, RngRandom(Rng(saat)), kartei: 48, merkmale: merkmale);
@@ -27,15 +23,7 @@ void main() {
         expect({for (final s in rest) s.blind}, {maske(t.blinde)});
         expect(rest, contains(t.wahrheit));
         expect(t.leute.toSet(), hasLength(v.plaetze));
-        final w = math.Random(saat), reihe = [for (final a in t.aussagen) ?a]..shuffle(w);
-        for (var k = 1; k <= reihe.length; k++) {
-          if ({for (final s in t.uebrig(reihe.take(k))) s.blind}.length == 1) {
-            gehoert += k;
-            break;
-          }
-        }
       }
-      print('$name: ${uhr.elapsedMilliseconds / wieoft} ms, gelöst nach ${gehoert / wieoft} von ${v.plaetze}');
     });
   }
 }

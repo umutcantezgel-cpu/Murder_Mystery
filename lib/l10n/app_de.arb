@@ -13043,8 +13043,6 @@
   "@pass_kojen_frei": {"placeholders": {"n": {"type": "int"}}},
   "pass_sachen": "In deinem Seesack",
   "pass_sack_voll": "Dein Seesack ist voll.",
-  "pass_kaufen": "{n, plural, one{1 Knopf} other{{n} Knöpfe}}",
-  "@pass_kaufen": {"placeholders": {"n": {"type": "int"}}},
   "pass_knoepfe": "{n, plural, one{1 Messingknopf} other{{n} Messingknöpfe}}",
   "@pass_knoepfe": {"placeholders": {"n": {"type": "int"}}},
   "pass_geduld": "{n, plural, one{Die Geduld der Kapitänin reicht noch für 1 Fehler} other{Die Geduld der Kapitänin reicht noch für {n} Fehler}}",
@@ -13180,5 +13178,14 @@
   "pass_verschicken_text": "Angekommen: {route}, Windstärke {wind}. {n, plural, one{Eine Person} other{{n} Leute}} ohne Fahrkarte gefunden, alle hatten einen guten Grund.",
   "@pass_verschicken_text": {"placeholders": {"route": {"type": "String"}, "wind": {"type": "int"}, "n": {"type": "int"}}},
   "pass_tag_teilen": "Blinde Passagiere, {tag}: {sterne}. Ich habe {n} Leuten zugehört. Und du?",
-  "@pass_tag_teilen": {"placeholders": {"tag": {"type": "String"}, "sterne": {"type": "String"}, "n": {"type": "int"}}}
+  "@pass_tag_teilen": {"placeholders": {"tag": {"type": "String"}, "sterne": {"type": "String"}, "n": {"type": "int"}}},
+  "pass_zeile": "Beim Abendessen auf der Kormoran sitzen Leute ohne Fahrkarte. Hör zu, wer sich verplappert.",
+  "pass_marke": "Allein auf See",
+  "pass_an_bord": "An Bord gehen",
+  "pass_zurueck_an_bord": "Zurück an Bord",
+  "pass_plakat_stand": "{n, plural, one{1 Person ohne Karte gefunden} other{{n} Leute ohne Karte gefunden}}",
+  "@pass_plakat_stand": {"placeholders": {"n": {"type": "int"}}},
+  "pass_kurz_mit": "Karte",
+  "pass_kurz_ohne": "Keine",
+  "pass_einsetzen": "Jetzt einsetzen"
 }

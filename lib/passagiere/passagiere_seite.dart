@@ -446,7 +446,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
   // --- Seiten ---
 
   Widget _hafen(BuildContext context, Passagiervorrat v) {
-    final l = L.of(context), stand = context.watch<MetaStore>().passagiere, r = reise, heute = DateTime.now(), sterne = stand.tag(Nachtkalender.schreibe(heute));
+    final l = L.of(context), stand = context.watch<MetaStore>().passagiere, r = reise, heute = DateTime.now(), sterne = stand.tag(Nachtkalender.schreibe(heute)) ?? 0;
     return Tischseite(
       key: const ValueKey('pass-hafen'),
       titel: l.pass_titel,
@@ -466,10 +466,10 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
           const SizedBox(height: 14),
           Kapitaenswort(stand.fahrten == 0 ? l.pass_willkommen : (stand.logbuch > stand.gelesen ? l.pass_neue_seite : l.pass_wieder_da)),
           const SizedBox(height: 16),
-          Bildzeile.icon(Icons.today_rounded, l.pass_tagestisch, sterne == null ? l.pass_tagestisch_text : l.pass_tagestisch_fertig, key: const ValueKey('pass-heute'), onTap: () {
+          Bildzeile.icon(Icons.today_rounded, l.pass_tagestisch, sterne == 0 ? l.pass_tagestisch_text : l.pass_tagestisch_fertig, key: const ValueKey('pass-heute'), onTap: () {
             Klang.instanz.spiele('tisch_glocke', varianten: 2, laut: 0.7);
             setState(() => _tagestisch(DateTime(heute.year, heute.month, heute.day)));
-          }, hinten: sterne == null ? null : Sterne(sterne, groesse: 22)),
+          }, hinten: sterne == 0 ? null : Sterne(sterne, groesse: 22)),
           const SizedBox(height: 9),
           Bildzeile.icon(Icons.table_restaurant_rounded, l.pass_einzeln, l.pass_einzeln_text, key: const ValueKey('pass-einzeln'), onTap: () => _hin(_Wo.tische)),
           const SizedBox(height: 9),

@@ -234,7 +234,7 @@ class Abend extends ChangeNotifier {
     final als = tisch.berufe[wer] == Beruf.dichter || tisch.berufe[wer].fragt > 0 ? Beruf.buchhalter : tisch.berufe[wer];
     final w = RngRandom(Rng(Rng.hashString('$saat noch $wer ${stand.dazu.length}')));
     final merk = {for (final m in Merkmal.values) m: [for (var i = 0; i < n; i++) if (person(i).merkmale.contains(m)) i]};
-    final wahr = tisch.wahrheit, soll = !tisch.sagtFalsches(wer), bisher = _rest();
+    final wahr = tisch.wahrheit, soll = !tisch.sagtFalsches(wer), bisher = nochMoeglich();
     (Aussage, int)? beste;
     for (final b in {als, Beruf.buchhalter}) {
       for (final a in saetze(b, wer, n, tisch.blinde.length, merk, w)..shuffle(w)) {
@@ -265,7 +265,8 @@ class Abend extends ChangeNotifier {
     return [for (final s in tisch.moeglich) if (s.blind & mit == 0 && s.blind & ohne == ohne && stand.notizen.every((x) => _notizGilt(x, s))) s];
   }
 
-  List<Stand> _rest() {
+  /// Was nach allem Gehörten und Notierten noch möglich ist.
+  List<Stand> nochMoeglich() {
     final p = [for (final z in alleSaetze) if (z.satz.art != Satzart.stumm) (z.satz.wer, z.satz.pruefer(n))];
     return [for (final s in _sicher()) if (p.every((x) => x.$2(s.blind, s.falsch) == (s.falsch >> x.$1 & 1 == 0))) s];
   }
