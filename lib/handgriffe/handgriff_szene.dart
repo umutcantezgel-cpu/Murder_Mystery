@@ -25,6 +25,7 @@ import 'drahtschatten.dart';
 import 'dunkelgang.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
+import 'faehrte.dart';
 import 'faust.dart';
 import 'fernrohr.dart';
 import 'fragestreifen.dart';
@@ -204,6 +205,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.steckdosen => Steckdosen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zweimonde => ZweiMonde(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.faehrte => Faehrte(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

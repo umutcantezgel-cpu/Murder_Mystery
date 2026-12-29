@@ -16605,6 +16605,74 @@ class LEn extends L {
       'Everything is in place. Ring the bell.';
 
   @override
+  String get handgriff_faehrte_auftrag =>
+      'Follow the trail and read what happened.';
+
+  @override
+  String get handgriff_faehrte_hilfe =>
+      'Drag the lantern across the yard. You can only see the prints in its light.';
+
+  @override
+  String get handgriff_faehrte_lupe =>
+      'Tap a print. You can see more from close up.';
+
+  @override
+  String handgriff_faehrte_schild(int nummer) {
+    return 'Drag sign number $nummer to its trail. The oldest one gets number 1.';
+  }
+
+  @override
+  String get handgriff_faehrte_oben =>
+      'No. Look where the trails meet. The print on top is the later one.';
+
+  @override
+  String get handgriff_faehrte_spitzen =>
+      'No. Notice which way the toes are pointing.';
+
+  @override
+  String get handgriff_faehrte_rechts =>
+      'A right boot. All the studs are there.';
+
+  @override
+  String get handgriff_faehrte_links => 'A left boot. All the studs are there.';
+
+  @override
+  String get handgriff_faehrte_luecke =>
+      'A left boot. One stud is missing at the back.';
+
+  @override
+  String get handgriff_faehrte_schuh => 'A smooth sole with a heel.';
+
+  @override
+  String get handgriff_faehrte_pfote => 'A paw with fine claws.';
+
+  @override
+  String get handgriff_faehrte_tipp => 'This is where the trail goes on.';
+
+  @override
+  String get handgriff_faehrte_tipp_tuer => 'This is where the trail ends.';
+
+  @override
+  String get handgriff_faehrte_tipp_schild =>
+      'This is the trail the sign belongs to.';
+
+  @override
+  String get handgriff_faehrte_tipp_dunkel =>
+      'You haven’t shone your light here yet.';
+
+  @override
+  String get handgriff_faehrte_torhaus => 'Gatehouse';
+
+  @override
+  String get handgriff_faehrte_tor => 'Castle gate';
+
+  @override
+  String get handgriff_faehrte_turm => 'Tower';
+
+  @override
+  String get handgriff_faehrte_keller => 'Cellar steps';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

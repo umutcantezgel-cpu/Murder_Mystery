@@ -95,6 +95,7 @@ FAECHER = {
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
+    'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
     'tischdecken': (['Für wie viele?', 'For how many?'], ['Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.', 'A table, a house full of windows, and nobody names a number.'], 'teller', '7A5232'),
     'zweimonde': (['Das Papptheater', 'The cardboard theatre'], ['Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.', 'One figure, one evening, and a clock that won’t play along.'], 'maske', '3E4F7A'),
     'krapfen': (['Der mit dem Senf', 'The one with mustard'], ['Alle aufessen, bis auf einen. Und niemandem trauen, der pfeift.', 'Eat them all but one. And trust nobody who whistles.'], 'torte', '9A5A6E'),
@@ -849,6 +850,16 @@ AUFGABEN['steckdosen'] = dict(
 )
 
 # --- Ein Blech Krapfen, in einem ist Senf. Jemand gibt Hinweise, die zusammen genau einen übrig lassen ---
+AUFGABEN['faehrte'] = dict(
+    titel=[['Die Spur mit der Lücke', 'The trail with the gap'], ['Nachts im Hof', 'In the yard at night'], ['Wo hört es auf?', 'Where does it stop?']],
+    auftrag=['Finde die Tür, bei der die richtige Spur aufhört.', 'Find the door where the right trail ends.'],
+    hilfen=[['Tipp einen linken Abdruck an. Fehlt hinten ein Stollen, bist du richtig.', 'Tap a left print. If a stud is missing at the back, you are on the right trail.'], ['Eine Spur hat zwei Enden. Die Spitzen zeigen, wo es hingeht.', 'A trail has two ends. The toes show which way it goes.'], ['Wo sich zwei Spuren kreuzen, sieh dir den nächsten linken Abdruck noch einmal an.', 'Where two trails cross, take another look at the next left print.']],
+    ende=[['Hugo hat im Schnee gelegen. Seine Spur ist sehr breit und hat keine Füße.', 'Hugo has been lying in the snow. His trail is very wide and has no feet.'], ['Morgen taut es. Dann war niemand jemals hier.', 'It will thaw tomorrow. Then nobody was ever here.'], ['Der Stollen findet sich im Frühling. In der Regenrinne.', 'The stud turns up in spring. In the gutter.']],
+    start=[['Unter dem linken Stiefel von {A} fehlt hinten ein Stollen. Mehr weißt du nicht.', 'A stud is missing at the back of {A}’s left boot. That is all you know.'], ['{A} war heute Nacht im Hof. Links hinten fehlt ein Stollen, das hört man bei jedem Schritt.', '{A} was in the yard tonight. A stud is missing at the back left, and you can hear it at every step.']],
+    frage=['Zu welcher Tür ist {A} gegangen?', 'Which door did {A} go to?'],
+    da=[['Hier hört die Spur auf. {A} macht die Tür auf und fragt, ob etwas ist.', 'This is where the trail ends. {A} opens the door and asks if anything is the matter.'], ['Richtig. {A} hat nur frische Luft gebraucht. Sehr viel davon.', 'Right. {A} only needed some fresh air. Quite a lot of it.']],
+)
+
 AUFGABEN['krapfen'] = dict(
     titel=[['In einem ist Senf', 'One of them has mustard'], ['Bitte bedient euch', 'Please help yourselves'], ['Süß, süß, scharf', 'Sweet, sweet, hot']],
     auftrag=['Iss alle, nur nicht den mit dem Senf.', 'Eat them all, except the one with mustard.'],

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
+import 'package:mordakte/handgriffe/faehrte_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/blinken_spiel.dart';
@@ -272,6 +273,15 @@ void main() {
       });
       expect([for (var i = 0; i < n; i++) if (passt(i)) i], [s.senf], reason: '${szene['anfang']} ${[for (final k in s.reihe) k.id]}');
       expect([for (final (i, k) in s.reihe.indexed) k.text.isEmpty == (i == s.senf)], everyElement(isTrue));
+    }
+    for (final (_, _, szene) in alle('faehrte')) {
+      final s = FaehrteSpiel(szene), mit = [for (final x in s.spuren) if (x.luecke) x];
+      expect(mit.length, 1);
+      expect((mit.single.drucke.last.ort - FaehrteSpiel.tueren[s.wo]!).distance, lessThan(7), reason: '${szene['spuren']}');
+      expect((mit.single.drucke.first.ort - FaehrteSpiel.tueren[s.wo]!).distance, greaterThan(12), reason: 'Vorn und hinten sind verschiedene Türen.');
+      for (final x in s.spuren) {
+        expect(x.drucke.every((a) => FaehrteSpiel.hof.contains(a.ort)), isTrue, reason: '${x.id} ${szene['spuren']}');
+      }
     }
     for (final (_, _, szene) in alle('drahtschatten')) {
       expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));

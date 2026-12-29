@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/painting.dart' show Offset;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
+import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
@@ -117,6 +119,7 @@ class Werkstatt {
         'augen' => _augen(r, s, v),
         'steckdosen' => _steckdosen(r, s, v),
         'krapfen' => _krapfen(r, s, v),
+        'faehrte' => _faehrte(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -534,6 +537,48 @@ class Werkstatt {
       'senf': reihe[senf],
       'anfang': [_satz(r.pick(v['start']! as List), a), for (final (art, id, _) in wahl) _satz(texte[art], {'X': id.isEmpty ? '' : _t((sorten[id]! as Json)['name'])})].join(' '),
       for (final w in const ['pech', 'neu', 'uebrig']) w: _satz(r.pick(v[w]! as List), a),
+    };
+  }
+
+  /// Mehrere Spuren kreuz und quer über den Hof. Nur bei einer fehlt links hinten ein Stollen, und gefragt ist, bei welcher Tür sie aufhört.
+  Json _faehrte(Rng r, int s, Json v) {
+    const vor = {'torhaus': (17.5, 15.8), 'tor': (50.5, 16.0), 'turm': (71.4, 18.2), 'keller': (17.6, 42.2)};
+    const brunnen = Offset(37.5, 28.5);
+    final leuteIds = [...leute.keys]..shuffleMit(r), n = const [2, 3, 3, 4, 4][s], a = {'A': leute[leuteIds.first]!.name};
+    String punkt(double x, double y) => '${x.toStringAsFixed(1)},${y.toStringAsFixed(1)}';
+    // Ein Weg von Tür zu Tür, der nicht durch den Brunnen führt und lang genug ist.
+    Json spur(int i, {required bool gesucht}) {
+      final art = gesucht || r.nextInt(3) > 0 ? 'stiefel' : 'schuh';
+      for (var versuch = 0; ; versuch++) {
+        final tueren = [...vor.keys]..shuffleMit(r), umwege = 1 + r.nextInt(s < 2 ? 2 : 3);
+        final mitte = [for (var k = 0; k < umwege; k++) (10 + r.nextDouble() * 60, 19 + r.nextDouble() * 21)];
+        final steht = s > 0 && r.nextInt(3) == 0 ? r.nextInt(umwege) : -1, von = vor[tueren[0]]!, nach = vor[tueren[1]]!;
+        final d = <String, Object?>{
+          'id': 'spur$i',
+          'art': art,
+          'gross': (0.88 + r.nextInt(4) * 0.08).toDouble(),
+          'punkte': [punkt(von.$1, von.$2), for (final (k, p) in mitte.indexed) punkt(p.$1, p.$2) + (k == steht ? '*${4 + r.nextInt(4)}' : ''), punkt(nach.$1, nach.$2)].join(';'),
+          if (s > 2) 'verweht': r.pick(const ['0.3,0.42', '0.45,0.58', '0.55,0.68']),
+        };
+        final x = Spur(d);
+        final gut = x.drucke.length >= 12 && x.drucke.length <= 34 && x.drucke.every((b) => FaehrteSpiel.hof.contains(b.ort) && (b.ort - brunnen).distance > 4.8);
+        if (!gut && versuch < 400) continue;
+        return {...d, if (gesucht) ...{'luecke': 1, 'wer': leuteIds.first, 'nach': tueren[1]} else 'muss': 0};
+      }
+    }
+
+    final gesucht = spur(0, gesucht: true), wo = gesucht.remove('nach')! as String;
+    final alle = [gesucht, for (var i = 1; i < n; i++) spur(i, gesucht: false)]..shuffleMit(r);
+    if (s > 1) alle.insert(r.nextInt(alle.length + 1), {...spur(9, gesucht: false), 'art': 'pfote', 'gross': 1.0});
+    return {
+      'boden': r.pick(const ['schnee', 'schnee', 'reif']),
+      'start': r.pick(vor.keys.toList()),
+      'spuren': alle,
+      'frei': 1,
+      'wo': wo,
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'frage': _satz(v['frage'], a),
+      'da': _satz(r.pick(v['da']! as List), a),
     };
   }
 
