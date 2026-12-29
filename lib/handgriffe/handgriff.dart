@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Auf einer Rechenmaschine mit Kurbel nachrechnen (`kurbelrechner_spiel.dart`).
+  kurbelrechner,
+
   /// Einen in Wellen zerschnittenen Bogen zusammenlegen und an der Farbe des Papiers sein Alter ablesen (`kerbzettel_spiel.dart`).
   kerbzettel,
 

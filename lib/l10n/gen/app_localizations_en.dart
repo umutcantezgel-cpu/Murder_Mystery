@@ -16864,6 +16864,77 @@ class LEn extends L {
   String get handgriff_haelften_tipp => 'These two belong together.';
 
   @override
+  String get handgriff_kurbelrechner_auftrag =>
+      'Check the sums until you find the mistake.';
+
+  @override
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  ) {
+    return '$stueck $ware at $preis each';
+  }
+
+  @override
+  String handgriff_kurbelrechner_bezahlt(String summe) {
+    return 'paid: $summe';
+  }
+
+  @override
+  String handgriff_kurbelrechner_fehlt(String summe) {
+    return 'missing: $summe';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_los =>
+      'Put a bill in front of the machine. A tap will do.';
+
+  @override
+  String handgriff_kurbelrechner_vor(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal times',
+      one: 'once',
+    );
+    return 'Set $zahl at the top and turn the crank $_temp0.';
+  }
+
+  @override
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal times',
+      one: 'once',
+    );
+    return 'Set $zahl at the top and turn the crank backwards $_temp0.';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_schlitten =>
+      'Slide the carriage along at the bottom. Then every turn counts as ten.';
+
+  @override
+  String get handgriff_kurbelrechner_klemmt =>
+      'It won’t budge. It can’t do less than nothing.';
+
+  @override
+  String get handgriff_kurbelrechner_stimmt => 'Exactly right. Next one.';
+
+  @override
+  String get handgriff_kurbelrechner_voll =>
+      'That is how full it was at the start. Now take away.';
+
+  @override
+  String get handgriff_kurbelrechner_mehr =>
+      'That is more than was paid. Take away what was paid.';
+
+  @override
+  String get handgriff_kurbelrechner_ganz => 'There is the mistake.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

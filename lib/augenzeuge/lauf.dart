@@ -160,7 +160,7 @@ class LaufState extends State<Lauf> {
   void _weiter() {
     if (_f.fertig) {
       widget.onFertig();
-      Klang.instanz.spiele('szene_anfahrt', laut: 0.6);
+      Klang.instanz.einmal('szene_anfahrt', laut: 0.6);
     }
     setState(() {
       _nr++;

@@ -324,27 +324,52 @@ Bleibt am Pult und wird gründlich probiert
 ! „Sehr ordentlich“, sagt Frau Adeyemi. „Sie sind bestimmt mit Frau Pfennig befreundet.“ Du überlegst kurz. „Ja“, sagst du.
 = “Very tidy,” says Ms. Adeyemi. “You must be a friend of Ms. Pfennig’s.” You think for a moment. “Yes,” you say.
 
-@raetsel r_fracht art=auswahl
+@raetsel r_fracht art=handgriff
 # Vier Rechnungen von Blattgold
 = Four bills from Goldleaf
-Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Bei welcher Rechnung?
-= Jutta has written next to them: “Two cents are missing here. Not my doing.” On which bill?
-$ loesung: [3]
-+optionen
-Miete für den Wagen, vier Wochen zu je neunzig Euro. Bezahlt: dreihundertsechzig Euro.
-= Van hire, four weeks at ninety euros each. Paid: three hundred and sixty euros.
-Schwarze Umschläge, hundert Stück zu je zwanzig Cent. Bezahlt: zwanzig Euro.
-= Black envelopes, one hundred at twenty cents each. Paid: twenty euros.
-Fracht, elf Kisten zu je zwölf Euro und zwei Cent. Bezahlt: hundertzweiunddreißig Euro und zwanzig Cent.
-= Freight, eleven crates at twelve euros and two cents each. Paid: one hundred and thirty-two euros and twenty cents.
-Lilien, zwölf Stück zu je drei Euro. Bezahlt: sechsunddreißig Euro.
-= Lilies, twelve at three euros each. Paid: thirty-six euros.
+Kurble nach. Auf einer Rechnung fehlen zwei Cent.
+= Turn the crank. One of the bills is two cents short.
 ? Rechne jede nach. Drei gehen glatt auf.
 = Check every sum. Three of them work out exactly.
 ? Elfmal zwölf Euro sind hundertzweiunddreißig. Und elfmal zwei Cent?
 = Eleven times twelve euros is a hundred and thirty-two. And eleven times two cents?
 ! Zweiundzwanzig, nicht zwanzig. Und unter der Summe klebt eine Briefmarke. Jemand konnte die zwei Cent auch nicht stehen lassen.
 = Twenty-two, not twenty. And there is a stamp stuck below the total. Somebody else couldn’t leave those two cents alone either.
+$ handgriff: "kurbelrechner"
+$ komma: 2
+$ geld: "€"
++anfang
+Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Daneben steht ihre Rechenmaschine. Strom braucht sie keinen, nur einen Arm.
+= Jutta has written next to them: “Two cents are missing here. Not my doing.” Beside them stands her adding machine. It doesn’t need electricity, only an arm.
++zettel stueck=4 preis=9000 bezahlt=36000
+# Miete für den Wagen
+= Van hire
+Wochen
+= weeks
++zettel stueck=100 preis=20 bezahlt=2000
+# Schwarze Umschläge
+= Black envelopes
+Stück
+= pieces
++zettel stueck=11 preis=1202 bezahlt=13220
+# Fracht
+= Freight
+Kisten
+= crates
++zettel stueck=12 preis=300 bezahlt=3600
+# Lilien
+= Lilies
+Stiele
+= stems
++stimmt
+Auf den Cent. Bruno hat die Umdrehungen leise mitgezählt.
+= To the cent. Bruno was quietly counting the turns.
++fehlt
+Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab, dann siehst du, was fehlt.
+= That is more than was paid. Take away what was paid, and you will see what is missing.
++ganz
+Zwei Cent. Das ganze Fenster ist leer, bis auf sie.
+= Two cents. The whole window is empty except for them.
 
 @raetsel r_pudding art=gitter
 # Vier Alibis und ein Löffel

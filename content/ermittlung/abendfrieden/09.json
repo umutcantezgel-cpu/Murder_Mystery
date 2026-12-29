@@ -888,11 +888,9 @@
   },
   {
    "id": "r_fracht",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Vier Rechnungen von Blattgold",
-   "text": [
-    "Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Bei welcher Rechnung?"
-   ],
+   "text": [],
    "hilfen": [
     "Rechne jede nach. Drei gehen glatt auf.",
     "Elfmal zwölf Euro sind hundertzweiunddreißig. Und elfmal zwei Cent?"
@@ -900,15 +898,48 @@
    "geloest": [
     "Zweiundzwanzig, nicht zwanzig. Und unter der Summe klebt eine Briefmarke. Jemand konnte die zwei Cent auch nicht stehen lassen."
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Miete für den Wagen, vier Wochen zu je neunzig Euro. Bezahlt: dreihundertsechzig Euro.",
-    "Schwarze Umschläge, hundert Stück zu je zwanzig Cent. Bezahlt: zwanzig Euro.",
-    "Fracht, elf Kisten zu je zwölf Euro und zwei Cent. Bezahlt: hundertzweiunddreißig Euro und zwanzig Cent.",
-    "Lilien, zwölf Stück zu je drei Euro. Bezahlt: sechsunddreißig Euro."
-   ]
+   "szene": {
+    "titel": "Vier Rechnungen von Blattgold",
+    "auftrag": "Kurble nach. Auf einer Rechnung fehlen zwei Cent.",
+    "handgriff": "kurbelrechner",
+    "komma": 2,
+    "geld": "€",
+    "anfang": "Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Daneben steht ihre Rechenmaschine. Strom braucht sie keinen, nur einen Arm.",
+    "zettel": [
+     {
+      "titel": "Miete für den Wagen",
+      "ware": "Wochen",
+      "stueck": 4,
+      "preis": 9000,
+      "bezahlt": 36000
+     },
+     {
+      "titel": "Schwarze Umschläge",
+      "ware": "Stück",
+      "stueck": 100,
+      "preis": 20,
+      "bezahlt": 2000
+     },
+     {
+      "titel": "Fracht",
+      "ware": "Kisten",
+      "stueck": 11,
+      "preis": 1202,
+      "bezahlt": 13220
+     },
+     {
+      "titel": "Lilien",
+      "ware": "Stiele",
+      "stueck": 12,
+      "preis": 300,
+      "bezahlt": 3600
+     }
+    ],
+    "stimmt": "Auf den Cent. Bruno hat die Umdrehungen leise mitgezählt.",
+    "fehlt": "Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab, dann siehst du, was fehlt.",
+    "ganz": "Zwei Cent. Das ganze Fenster ist leer, bis auf sie."
+   },
+   "funde": {}
   },
   {
    "id": "r_pudding",

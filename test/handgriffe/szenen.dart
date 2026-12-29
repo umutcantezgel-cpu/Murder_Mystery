@@ -853,6 +853,38 @@ const faehrteSzene = <String, Object?>{
   ],
 };
 
+const kurbelrechnerSzene = <String, Object?>{
+  'handgriff': 'kurbelrechner',
+  'id': 'kurbelrechner',
+  'titel': 'Vier Rechnungen',
+  'auftrag': 'Kurble nach.',
+  'komma': 2,
+  'geld': '€',
+  'zettel': [
+    {'titel': 'Miete', 'ware': 'Wochen', 'stueck': 4, 'preis': 9000, 'bezahlt': 36000},
+    {'titel': 'Schwarze Umschläge', 'ware': 'Stück', 'stueck': 100, 'preis': 20, 'bezahlt': 2000},
+    {'titel': 'Fracht', 'ware': 'Kisten', 'stueck': 11, 'preis': 1202, 'bezahlt': 13220},
+    {'titel': 'Lilien', 'ware': 'Stück', 'stueck': 12, 'preis': 300, 'bezahlt': 3600},
+  ],
+  'anfang': 'Irgendwo fehlen zwei Cent.',
+  'stimmt': 'Die stimmt.',
+  'fehlt': 'Das ist mehr als bezahlt.',
+  'ganz': 'Zwei Cent!',
+};
+
+/// Dieselbe Maschine rechnet auch rückwärts: Was müsste heute noch in der Flasche sein?
+const kurbelrechnerFlasche = <String, Object?>{
+  'handgriff': 'kurbelrechner',
+  'id': 'kurbelrechner_flasche',
+  'titel': 'Die Flasche',
+  'auftrag': 'Zieh drei Tropfen für jeden Tag ab.',
+  'heute': 300,
+  'zettel': [
+    {'titel': 'Tropfen', 'stueck': 100, 'preis': 3, 'voll': 600},
+  ],
+  'ganz': 'Genau am Strich.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

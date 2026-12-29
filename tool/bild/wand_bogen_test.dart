@@ -74,6 +74,7 @@ import 'package:mordakte/handgriffe/bild/faehrte.dart';
 import 'package:mordakte/handgriffe/bild/landkarte.dart';
 import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
+import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
@@ -85,6 +86,8 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/kurbelrechner.dart';
+import 'package:mordakte/handgriffe/kurbelrechner_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr.dart';
@@ -950,6 +953,44 @@ void main() {
         await _bild(t, '${id}_05');
         await _ruhe(t, 90);
         await _bild(t, '${id}_06');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kurbelrechner') {
+        final zustand = t.state(find.byType(Kurbelrechner)) as dynamic, spiel = zustand.spiel as RechenSpiel, plan = zustand.plan as Rechenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 0;
+        // Erst eine, die stimmt, dann die mit dem Fehler.
+        Future<void> rechne(int i) async {
+          if (spiel.liegt != i) await t.tapAt(plan.zettel[i].center * u);
+          await _ruhe(t, 12);
+          for (final schritt in spiel.zettel[i].schritte) {
+            spiel.stelleAlle(schritt.setz);
+            await _ruhe(t, 12);
+            for (var st = RechenSpiel.schlittenMax; st >= 0; st--) {
+              for (var j = 0; j < schritt.mal.abs() ~/ [1, 10, 100][st] % 10; j++) {
+                spiel.schiebe(st);
+                await _ruhe(t, 10);
+                final r = schritt.mal.sign, g = await t.startGesture(plan.welt(Rechenplan.griff(0)) * u);
+                for (var w = 1; w <= 24; w++) {
+                  await g.moveTo(plan.welt(Rechenplan.griff(r * w / 23.5)) * u);
+                  await _ruhe(t, 1);
+                  if (w == 14 && j == 0) await _bild(t, '${id}_${'${++n}'.padLeft(2, '0')}');
+                }
+                await g.up();
+                await _ruhe(t, 4);
+              }
+            }
+            await _ruhe(t, 20);
+            await _bild(t, '${id}_${'${++n}'.padLeft(2, '0')}');
+          }
+        }
+
+        if (spiel.zettel.length > 1) await rechne(spiel.zettel.indexWhere((z) => !z.falsch));
+        await rechne(spiel.zettel.indexWhere((z) => z.falsch));
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_${'${++n}'.padLeft(2, '0')}');
         expect(spiel.geschafft, isTrue);
         return;
       }
