@@ -6,6 +6,7 @@
 // Er drückt auch „Runde eröffnen“. Ohne die Adresse der Attrappe ginge das an den echten Server, darum läuft er nur mit ihr.
 // NUR=/bunterabend,/alibi nennt einzelne Seiten, SCHRITTE=400 (sonst 150), SAAT=2, SPRACHE=en, GROESSE=390x844 (sonst wie am
 // Steam Deck, 1280x800), SCHRIFT=1.3, SPUR=1 schreibt jeden Druck mit. Bilder der Funde liegen in build/bild/affe/.
+// FINGER=1 (mit GROESSE=360x760) nennt unterwegs, was für den Finger zu klein ist oder für Vorlesehilfen keinen Namen hat.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
 import 'dart:async';
 import 'dart:io';
@@ -32,6 +33,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show RelayParameter;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/schriften.dart';
+import 'flaechen.dart';
 import 'tasten.dart';
 import 'wege.dart';
 
@@ -125,7 +127,10 @@ class _Affe {
     if (_umgebung['SPUR'] != null) stdout.writeln('$ort: $name');
     await taste(t, k);
     await warte(3);
+    flaechen?.miss(Uri.parse(ort).path);
   }
+
+  late final Flaechen? flaechen = _umgebung['FINGER'] == null ? null : Flaechen(t);
 
   Future<void> lauf(int schritte) async {
     await warte(24);
@@ -137,7 +142,13 @@ class _Affe {
         // Karten laden in echter Zeit.
         await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
         await druecke(const [LogicalKeyboardKey.enter, LogicalKeyboardKey.keyL, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.enter, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.keyN, LogicalKeyboardKey.escape][_leer % 7], 'frei ${_leer % 7}');
-        if (_leer == 40) await fund('Seit vierzig Drücken kein Knopf zu sehen');
+        if (_leer == 40) {
+          // Mit der Kamera in der Hand gehören alle Tasten ihr. Hinaus führt B, dann ist nichts verloren.
+          for (var i = 0; i < 3 && knoepfe().isEmpty; i++) {
+            await druecke(LogicalKeyboardKey.escape, 'B');
+          }
+          if (knoepfe().isEmpty) await fund('Seit vierzig Drücken kein Knopf zu sehen, und B hilft nicht');
+        }
         continue;
       }
       _leer = 0;
@@ -222,12 +233,17 @@ void affe({int teil = 0, int von = 1, int? saat, bool attrappe = true}) {
       t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final app = AppState(meta: MetaStore.memory()..name = 'Test', scenarios: const {});
       await t.runAsync(() => t.pumpWidget(MordakteApp(app: app, initialLocation: weg)));
+      final horcher = _umgebung['FINGER'] == null ? null : t.ensureSemantics();
       final affe = _Affe(t, weg, Random(saat ?? int.parse(_umgebung['SAAT'] ?? '1')));
       try {
         await affe.lauf(schritte);
       } catch (e, s) {
         stdout.writeln('ABBRUCH $weg an ${affe.ort}: $e\n${'$s'.split('\n').take(6).join('\n')}\n  zuletzt: ${affe._zuletzt()}');
       }
+      for (final f in affe.flaechen?.funde ?? const <String>[]) {
+        stdout.writeln('FINGER $f');
+      }
+      horcher?.dispose();
       stdout.writeln('$weg: ${affe.gedrueckt.length} verschiedene Knöpfe, ${affe.funde.length} Funde');
       // Eine Runde lebt über Seiten hinweg, aber nicht über Läufe.
       unawaited(Ermittlungsrunde.laufend.value?.verlassen());

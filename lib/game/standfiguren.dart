@@ -22,8 +22,9 @@ class Standfiguren {
   int gemalt = 0;
 
   /// Ein neues Bild beginnt. [c] zeigt schon den Ausschnitt der Welt, [zeichnet] ist die Zeit in Millisekunden, die der
-  /// Browser zuletzt für ein Bild brauchte.
-  void beginne(Canvas c, double zeichnet) {
+  /// Browser zuletzt für ein Bild brauchte. Jede neue Aufnahme kostet dort fast so viel wie ein Zehntel des Bildes. Solange
+  /// der Detektiv [geht], schaut niemand auf den Atem der anderen.
+  void beginne(Canvas c, double zeichnet, {bool geht = false}) {
     _bild++;
     final m = c.getTransform();
     _mass = m[0].abs().clamp(0.5, 6.0);
@@ -33,7 +34,7 @@ class Standfiguren {
       if (weg) f.bild?.dispose();
       return weg;
     });
-    final frei = zeichnet > 60 ? _bild % 2 : (zeichnet > 25 ? 1 : 2);
+    final frei = zeichnet <= 25 ? 2 : (geht ? (_bild % 5 == 2 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1));
     _dran
       ..clear()
       ..addAll(([for (final e in _da.entries) if (!e.value.starr && _bild - e.value.gezeigt < 4) e]..sort((a, b) => a.value.gemalt.compareTo(b.value.gemalt))).take(frei).map((e) => e.key));

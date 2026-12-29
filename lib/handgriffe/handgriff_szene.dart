@@ -25,6 +25,7 @@ import 'drahtschatten.dart';
 import 'dunkelgang.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
+import 'faehrte.dart';
 import 'faust.dart';
 import 'fernrohr.dart';
 import 'fragestreifen.dart';
@@ -42,6 +43,7 @@ import 'kochen.dart';
 import 'krapfen.dart';
 import 'kurve.dart';
 import 'lampen.dart';
+import 'landkarte.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
@@ -58,6 +60,7 @@ import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
 import 'scheibe.dart';
+import 'scherenschnitt.dart';
 import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
@@ -88,6 +91,7 @@ import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
 import 'zwerge.dart';
+import 'stoppuhr.dart';
 import 'tischdecken.dart';
 import 'zweimonde.dart';
 import 'zwinkern.dart';
@@ -204,6 +208,10 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.steckdosen => Steckdosen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zweimonde => ZweiMonde(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.faehrte => Faehrte(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.stoppuhr => Stoppuhr(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.landkarte => Landkarte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.scherenschnitt => Scherenschnitt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

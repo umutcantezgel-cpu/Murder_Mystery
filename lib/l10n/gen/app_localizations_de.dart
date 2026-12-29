@@ -10466,7 +10466,7 @@ class LDe extends L {
 
   @override
   String get handgriff_magnet_hilfe_suchen =>
-      'Halt den Finger ins Wasser und führ den Magneten über den Grund.';
+      'Führ den Magneten langsam über den Grund.';
 
   @override
   String get handgriff_magnet_hilfe_hoch =>
@@ -10812,7 +10812,7 @@ class LDe extends L {
 
   @override
   String get handgriff_wandschrift_staub =>
-      'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.';
+      'Da liegt Staub darüber. Wisch ihn weg.';
 
   @override
   String get handgriff_wandschrift_falsch =>
@@ -11506,7 +11506,7 @@ class LDe extends L {
 
   @override
   String get handgriff_kasse_tipp_wische =>
-      'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.';
+      'Wisch quer über die Münzen, dann springen sie in ihre Rinnen.';
 
   @override
   String get handgriff_kasse_tipp_vergleiche =>
@@ -15296,6 +15296,9 @@ class LDe extends L {
   String get zeitung_schein_sender => 'Heute Nacht funkt jemand. Wo?';
 
   @override
+  String get zeitung_schein_tisch => 'Beim Essen lügt jemand ohne Fahrkarte';
+
+  @override
   String get zeitung_schein_kurz => 'Ein Krimi, und du machst den Ton';
 
   @override
@@ -16653,6 +16656,194 @@ class LDe extends L {
   @override
   String get handgriff_tischdecken_tipp_glocke =>
       'Alles steht. Läute die Glocke.';
+
+  @override
+  String get handgriff_faehrte_auftrag =>
+      'Geh der Spur nach und lies, was geschehen ist.';
+
+  @override
+  String get handgriff_faehrte_hilfe =>
+      'Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.';
+
+  @override
+  String get handgriff_faehrte_lupe =>
+      'Tipp einen Abdruck an. Aus der Nähe sieht man mehr.';
+
+  @override
+  String handgriff_faehrte_schild(int nummer) {
+    return 'Zieh das Schild mit der $nummer an seine Spur. Die älteste bekommt die 1.';
+  }
+
+  @override
+  String get handgriff_faehrte_oben =>
+      'Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.';
+
+  @override
+  String get handgriff_faehrte_spitzen =>
+      'Nein. Achte darauf, wohin die Spitzen zeigen.';
+
+  @override
+  String get handgriff_faehrte_rechts =>
+      'Ein rechter Stiefel. Alle Stollen sind da.';
+
+  @override
+  String get handgriff_faehrte_links =>
+      'Ein linker Stiefel. Alle Stollen sind da.';
+
+  @override
+  String get handgriff_faehrte_luecke =>
+      'Ein linker Stiefel. Hinten fehlt ein Stollen.';
+
+  @override
+  String get handgriff_faehrte_schuh => 'Eine glatte Sohle mit einem Absatz.';
+
+  @override
+  String get handgriff_faehrte_pfote => 'Eine Pfote mit feinen Krallen.';
+
+  @override
+  String get handgriff_faehrte_tipp => 'Hier geht die Spur weiter.';
+
+  @override
+  String get handgriff_faehrte_tipp_tuer => 'Hier hört die Spur auf.';
+
+  @override
+  String get handgriff_faehrte_tipp_schild =>
+      'An diese Spur gehört das Schild.';
+
+  @override
+  String get handgriff_faehrte_tipp_dunkel =>
+      'Hierhin hast du noch nicht geleuchtet.';
+
+  @override
+  String get handgriff_faehrte_torhaus => 'Torhaus';
+
+  @override
+  String get handgriff_faehrte_tor => 'Burgtor';
+
+  @override
+  String get handgriff_faehrte_turm => 'Turm';
+
+  @override
+  String get handgriff_faehrte_keller => 'Kellerhals';
+
+  @override
+  String get handgriff_stoppuhr_auftrag => 'Miss nach, wer wem hinterhergeht.';
+
+  @override
+  String get handgriff_stoppuhr_hilfe =>
+      'Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.';
+
+  @override
+  String get handgriff_stoppuhr_start =>
+      'Warte, bis etwas schlägt, und tipp es sofort an.';
+
+  @override
+  String get handgriff_stoppuhr_laeuft =>
+      'Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.';
+
+  @override
+  String get handgriff_stoppuhr_daneben =>
+      'Das schlägt gerade nicht. Warte auf den Schlag.';
+
+  @override
+  String get handgriff_stoppuhr_vergessen =>
+      'Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.';
+
+  @override
+  String get handgriff_stoppuhr_nein =>
+      'Nein. Das schlägt zu einer anderen Zeit.';
+
+  @override
+  String get handgriff_stoppuhr_selbst =>
+      'Eine Uhr stellt sich nicht nach sich selbst. Such weiter.';
+
+  @override
+  String get handgriff_stoppuhr_tipp =>
+      'Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.';
+
+  @override
+  String get handgriff_stoppuhr_tipp_wem => 'Danach richten sich alle anderen.';
+
+  @override
+  String get handgriff_landkarte_auftrag =>
+      'Leg jedes Zeichen dorthin, wo es hingehört.';
+
+  @override
+  String get handgriff_landkarte_hilfe =>
+      'Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.';
+
+  @override
+  String get handgriff_landkarte_nimm => 'Nimm das nächste Zeichen.';
+
+  @override
+  String get handgriff_landkarte_wohin =>
+      'Wo auf der Karte findest du das wieder?';
+
+  @override
+  String get handgriff_landkarte_fahr =>
+      'Zieh weiter, immer die Linie entlang.';
+
+  @override
+  String get handgriff_landkarte_falsch =>
+      'Hier ist etwas anderes eingezeichnet.';
+
+  @override
+  String get handgriff_landkarte_leer => 'Hier ist nichts eingezeichnet.';
+
+  @override
+  String get handgriff_landkarte_nirgends =>
+      'Das gibt es auf dieser Karte nirgends.';
+
+  @override
+  String get handgriff_landkarte_nochmal => 'Davon gibt es noch eins.';
+
+  @override
+  String get handgriff_landkarte_rest =>
+      'Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.';
+
+  @override
+  String get handgriff_landkarte_fetzen =>
+      'Unter dem Rahmen klemmt etwas. Zieh es herunter.';
+
+  @override
+  String get handgriff_landkarte_tipp =>
+      'Dieses Zeichen gehört dorthin, wo es leuchtet.';
+
+  @override
+  String get handgriff_scherenschnitt_auftrag =>
+      'Schneid den Umriss aus, möglichst in einem Zug.';
+
+  @override
+  String get handgriff_scherenschnitt_los =>
+      'Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.';
+
+  @override
+  String get handgriff_scherenschnitt_links =>
+      'Zähl von links, einen Platz nach dem anderen.';
+
+  @override
+  String get handgriff_scherenschnitt_ansetzen =>
+      'Nimm die Schere und führ sie an der Linie entlang.';
+
+  @override
+  String get handgriff_scherenschnitt_weiter =>
+      'Setz wieder an der Schere an und schneid weiter.';
+
+  @override
+  String get handgriff_scherenschnitt_abgesetzt =>
+      'Hier hast du abgesetzt. Das sieht man dem Papier an.';
+
+  @override
+  String get handgriff_scherenschnitt_glatt =>
+      'In einem Zug geschnitten. Kein einziges Absetzen.';
+
+  @override
+  String get handgriff_scherenschnitt_kerben =>
+      'Da ist es. Wo du abgesetzt hast, sieht man es am Rand.';
+
+  @override
+  String get handgriff_scherenschnitt_tipp =>
+      'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.';
 
   @override
   String get handgriff_krapfen_auftrag =>
@@ -19144,6 +19335,197 @@ class LDe extends L {
   }
 
   @override
+  String get schach_frage => 'Eine Partie Schach?';
+
+  @override
+  String get schach_frage_weiter => 'Spielen wir unsere Partie weiter?';
+
+  @override
+  String get schach_frage_heft => 'Zeigen Sie mir die Schachecke?';
+
+  @override
+  String get schach_ecke => 'Die Schachecke';
+
+  @override
+  String schach_nummer(int n, int alle) {
+    return 'Nummer $n von $alle';
+  }
+
+  @override
+  String schach_matt_in(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Weiß zieht und setzt in $n Zügen matt.',
+      one: 'Weiß zieht und setzt sofort matt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schach_naechste => 'Nächste Aufgabe';
+
+  @override
+  String get schach_noch => 'Noch eine Partie';
+
+  @override
+  String get schach_rat => 'Um Rat fragen';
+
+  @override
+  String get schach_zurueck => 'Zug zurücknehmen';
+
+  @override
+  String get schach_figuren => 'So ziehen die Figuren';
+
+  @override
+  String get schach_aufgeben => 'Aufgeben';
+
+  @override
+  String get schach_aufstehen => 'Aufstehen';
+
+  @override
+  String get schach_stehen_lassen => 'Später weiterspielen';
+
+  @override
+  String schach_dran(String farbe) {
+    String _temp0 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'Du bist am Zug, mit den hellen Figuren.',
+      'other': 'Du bist am Zug, mit den dunklen Figuren.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String schach_denkt(String name) {
+    return '$name denkt nach.';
+  }
+
+  @override
+  String get schach_im_schach => 'Schach! Bring deinen König in Sicherheit.';
+
+  @override
+  String get schach_matt_gewonnen => 'Schachmatt. Du hast gewonnen.';
+
+  @override
+  String schach_matt_verloren(String name) {
+    return 'Schachmatt. $name hat gewonnen.';
+  }
+
+  @override
+  String get schach_patt =>
+      'Patt. Niemand kann mehr ziehen, also gewinnt niemand.';
+
+  @override
+  String get schach_zuwenig =>
+      'Unentschieden. Mit so wenigen Figuren setzt niemand mehr matt.';
+
+  @override
+  String get schach_dreimal =>
+      'Unentschieden. Dieselbe Stellung stand jetzt dreimal auf dem Brett.';
+
+  @override
+  String get schach_lange =>
+      'Unentschieden. Fünfzig Züge lang wurde nichts geschlagen.';
+
+  @override
+  String get schach_abgebrochen => 'Diese Partie ist zu Ende.';
+
+  @override
+  String schach_bilanz(int siege, int niederlagen, int remis) {
+    return 'Gewonnen $siege, verloren $niederlagen, unentschieden $remis';
+  }
+
+  @override
+  String get schach_verwandeln => 'Was wird aus dem Bauern?';
+
+  @override
+  String get schach_brett => 'Schachbrett';
+
+  @override
+  String schach_stein(String figur, String farbe, String feld) {
+    String _temp0 = intl.Intl.selectLogic(figur, {
+      'bauer': 'Bauer',
+      'springer': 'Springer',
+      'laeufer': 'Läufer',
+      'turm': 'Turm',
+      'dame': 'Dame',
+      'other': 'König',
+    });
+    String _temp1 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'hell',
+      'other': 'dunkel',
+    });
+    return '$_temp0, $_temp1, $feld';
+  }
+
+  @override
+  String get schach_sonderregeln =>
+      'Rochade: Stehen König und Turm noch am Anfang, darf der König zwei Felder auf den Turm zu. Der Turm springt dann über ihn. Zwischen den beiden muss alles frei sein. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen. Er tut dann so, als wäre der andere nur ein Feld gegangen.';
+
+  @override
+  String get kanal_leine => 'Eine Leine am Geländer';
+
+  @override
+  String get kanal_angeln => 'Angeln';
+
+  @override
+  String get kanal_hinunter => 'Den Magneten hinunterlassen';
+
+  @override
+  String get kanal_laterne => 'Die dreiundzwanzigste Laterne';
+
+  @override
+  String get kanal_titel => 'Magnetangeln';
+
+  @override
+  String get kanal_auftrag =>
+      'Hol heraus, was unten liegt. Je schwerer etwas ist, desto langsamer.';
+
+  @override
+  String get kanal_fang => 'Dein Fang';
+
+  @override
+  String get kanal_fehlt_jemandem =>
+      'Das fehlt bestimmt jemandem. Es ist in deiner Tasche.';
+
+  @override
+  String kanal_schrott(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stück Schrott',
+      one: 'Ein Stück Schrott',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kanal_schrott_laterne(int n, int alle) {
+    return 'Schrott für die Laterne: $n von $alle';
+  }
+
+  @override
+  String get kanal_post => 'Post vom Angelverein';
+
+  @override
+  String get kanal_aufmachen => 'Aufmachen';
+
+  @override
+  String get kanal_sammlung => 'Aus dem Kanal';
+
+  @override
+  String get kanal_noch_unten => 'Das liegt noch unten.';
+
+  @override
+  String kanal_zurueckgegeben(String name) {
+    return 'Zurückgegeben an $name.';
+  }
+
+  @override
+  String get kanal_tipp =>
+      'Drei Leinen hängen unten am Kanal am Geländer. Tippe ein Fundstück an, um es dir noch einmal anzusehen.';
+
+  @override
   String get pass_titel => 'Blinde Passagiere';
 
   @override
@@ -20837,4 +21219,205 @@ class LDe extends L {
 
   @override
   String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
+
+  @override
+  String get kino_zuzweit => 'Zu zweit';
+
+  @override
+  String get kino_zuzweit_text =>
+      'Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.';
+
+  @override
+  String get kino_kurbel_los => 'Drehen!';
+
+  @override
+  String get kino_kurbel_schneller => 'Schneller!';
+
+  @override
+  String get kino_kurbel_ruhiger => 'Ruhiger!';
+
+  @override
+  String get kino_kurbel_gut => 'Genau so!';
+
+  @override
+  String get kino_kurbel_klemmt => 'Klemmt! Zurück!';
+
+  @override
+  String get kino_kurbel_tasten => 'Oder ↑ → ↓ ← im Kreis';
+
+  @override
+  String get kino_bruecke =>
+      'Der Film klemmt! Halte den Saal bei Laune: links, rechts, links, rechts!';
+
+  @override
+  String get kino_kleben => 'Selbst geklebt';
+
+  @override
+  String get kino_kleben_karte_text =>
+      'Kleb aus alten Szenen einen neuen Film, schreib die Tafeln dazu und schick ihn weiter. Wer ihn bekommt, setzt sich ans Klavier und rät, welche Musik du gemeint hast.';
+
+  @override
+  String get kino_kleben_zu =>
+      'Nach dem ersten Abend darfst du an den Klebetisch.';
+
+  @override
+  String get kino_kleben_text =>
+      'Zwei bis sechs Stücke, dazwischen deine eigenen Tafeln. Such zu jedem das Blatt aus, das du meinst: Wer den Film begleitet, findet es zwischen zwei falschen auf dem Pult.';
+
+  @override
+  String get kino_kleben_neu => 'Neuen Film kleben';
+
+  @override
+  String get kino_kleben_fremd => 'Film von jemandem';
+
+  @override
+  String get kino_kleben_vor => 'Vorführen';
+
+  @override
+  String get kino_kleben_schicken => 'Verschicken';
+
+  @override
+  String get kino_kleben_wuerfeln => 'Alles neu würfeln';
+
+  @override
+  String get kino_kleben_titel => 'Wie heißt der Film?';
+
+  @override
+  String get kino_kleben_ohne => 'Ein Film ohne Titel';
+
+  @override
+  String get kino_kleben_karte => 'Was steht auf der Tafel?';
+
+  @override
+  String get kino_kleben_tafel => 'Tafel würfeln';
+
+  @override
+  String get kino_kleben_leer =>
+      'Noch zu kurz. Nimm mindestens zwei Stücke aus der Dose.';
+
+  @override
+  String get kino_kleben_dose => 'Filmdose';
+
+  @override
+  String get kino_kleben_dose_text =>
+      'Jede Szene, die du begleitet hast. Tipp eine an, und sie klebt hinten dran.';
+
+  @override
+  String get kino_kleben_voll => 'Mehr als sechs Stücke hält der Kleber nicht.';
+
+  @override
+  String get kino_kleben_musik => 'Musik';
+
+  @override
+  String get kino_kleben_musik_text => 'Welches Blatt meinst du?';
+
+  @override
+  String get kino_kleben_farbe => 'Farbe';
+
+  @override
+  String get kino_kleben_gang_0 => 'Gemächlich';
+
+  @override
+  String get kino_kleben_gang_1 => 'Wie gedreht';
+
+  @override
+  String get kino_kleben_gang_2 => 'Flott';
+
+  @override
+  String get kino_kleben_gang_3 => 'Immer schneller';
+
+  @override
+  String get kino_kleben_hoch => 'Weiter nach vorn';
+
+  @override
+  String get kino_kleben_runter => 'Weiter nach hinten';
+
+  @override
+  String get kino_kleben_weg => 'Herausschneiden';
+
+  @override
+  String kino_kleben_gruss(String titel) {
+    return '„$titel“, ein Stummfilm von mir. Setz dich ans Klavier und rate, welche Musik ich gemeint habe:';
+  }
+
+  @override
+  String kino_kleben_stuecke(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stücke',
+      one: 'Ein Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_kleben_loeschen => 'Film wegwerfen';
+
+  @override
+  String kino_kleben_loeschen_frage(String titel) {
+    return '„$titel“ ist dann weg. Verschickte Links gehen weiter.';
+  }
+
+  @override
+  String get kino_fremd_frage =>
+      'Füg hier den ganzen Link ein oder nur den Code.';
+
+  @override
+  String get kino_fremd_feld => 'Link oder Code';
+
+  @override
+  String get kino_fremd_falsch =>
+      'Dieser Film ist unterwegs gerissen. Lass dir den Link noch einmal schicken und nimm ihn ganz.';
+
+  @override
+  String get kino_fremd_los => 'Einlegen';
+
+  @override
+  String kino_fremd_zeigt(String name) {
+    return '$name zeigt';
+  }
+
+  @override
+  String get kino_fremd_jemand => 'Jemand zeigt';
+
+  @override
+  String kino_fremd_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Szenen',
+    );
+    return '$_temp0, frisch geklebt. Vor jeder liegen drei Blätter auf dem Pult, und nur eins davon war gemeint.';
+  }
+
+  @override
+  String get kino_fremd_welches => 'Welches Blatt war gemeint?';
+
+  @override
+  String kino_fremd_getroffen(int n, int alle) {
+    return '$n von $alle getroffen';
+  }
+
+  @override
+  String get kino_fremd_genau => 'Genau das war gemeint.';
+
+  @override
+  String kino_fremd_gemeint(String titel) {
+    return 'Gemeint war: $titel';
+  }
+
+  @override
+  String get kino_fremd_zurueck => 'Ergebnis zurückschicken';
+
+  @override
+  String kino_fremd_gruss(String titel, int n, int alle, int sterne) {
+    return '„$titel“ ist gelaufen. $n von $alle Blättern habe ich erraten, $sterne von 3 Sternen gab es vom Saal.';
+  }
+
+  @override
+  String get kino_fremd_selbst => 'Selbst einen kleben';
+
+  @override
+  String get kino_eigen_ende => 'Ende';
 }

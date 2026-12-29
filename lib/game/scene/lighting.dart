@@ -99,52 +99,92 @@ class LightingRenderer {
   List<Object?> _ruheFuer = const [];
 
 
-  /// Wie [render] bei Nacht, für den Browser: Laternen, Fenster und helle Räume liegen als ein
-  /// Bild von [feld] (größer als [view]) bereit, je Bild kommt nur das Licht dazu, das sich bewegt ([lights]).
-  /// Die Lampen flackern dort nur noch in ihrem Hof ([glows]), nicht im ganzen Raum.
-  ///
-  /// [festes] liefert neues Festes samt dem Zustand, für den es gilt; `null` heißt unverändert.
-  void renderRuhig(
-    Canvas c,
-    Rect view, {
+  /// Zählt weiter, sobald sich am festen Licht etwas ändert: Eine Lampe geht aus, ein Raum wird bekannt. Zieht nur der
+  /// Ausschnitt weiter, bleibt die Zahl.
+  int festStand = 0;
+  Color _grund = _black;
+  bool _bisAussen = false;
+
+  /// Sorgt für das feste Licht von [feld]: Laternen, Fenster und helle Räume als ein Bild. [festes] liefert alles Feste des
+  /// ganzen Ortes; `null` heißt unverändert. `false`, wenn es kein Bild gibt.
+  bool bereite({
     required LightMode mode,
     required double darkness,
-    required List<SceneLight> lights,
-    required List<GlowLight> glows,
     required List<RoomDef> raeume,
     required Rect feld,
     required FestesLicht? Function() festes,
-    double flash = 0,
     void Function(Canvas c)? aussen,
   }) {
-    final grund = umgebungslicht(mode, darkness);
+    final grund = _grund = umgebungslicht(mode, darkness);
+    _bisAussen = aussen != null;
     if (festes() case final f?) {
       final fuer = [
-        mode, darkness, aussen != null, feld, //
+        mode, darkness, aussen != null, //
         for (final r in f.litRooms) r.id,
         for (final l in f.lights) ...[l.x, l.y, l.radius, l.farbe],
         for (final g in f.glows) ...[g.x, g.y, g.grundRadius, g.color],
         for (final w in f.fenster) ...[w.x, w.y, w.farbe],
       ];
-      if (_ruhe == null || !listEquals(fuer, _ruheFuer)) {
+      final neu = !listEquals(fuer, _ruheFuer);
+      if (neu) festStand++;
+      if (_ruhe == null || neu || feld != _ruheFeld) {
         _ruhe?.dispose();
         _ruheFuer = fuer;
         _ruheFeld = feld;
+        final nah = feld.inflate(200);
+        bool da(double x, double y) => nah.contains(Iso.toScreen(x, y));
         _ruhe = rastern(
           feld,
           _karteRes,
-          (b) => _lichtkarte(b, feld, mode: mode, grund: grund, lights: f.lights, litRooms: f.litRooms, glows: f.glows, raeume: raeume, fenster: f.fenster, fensterFarbe: f.fensterFarbe, aussen: aussen),
+          (b) => _lichtkarte(
+            b,
+            feld,
+            mode: mode,
+            grund: grund,
+            lights: f.lights,
+            litRooms: f.litRooms,
+            glows: [for (final g in f.glows) if (da(g.x, g.y)) g],
+            raeume: raeume,
+            fenster: [for (final w in f.fenster) if (da(w.x, w.y)) w],
+            fensterFarbe: f.fensterFarbe,
+            aussen: aussen,
+          ),
         );
       }
     }
-    final ruhe = _ruhe, bewegt = lights.isNotEmpty || flash > 0.01;
-    final karte = ruhe == null || !bewegt ? ruhe : _bewegteKarte(view, ruhe, aussen == null ? grund : const Color(0xFFFFFFFF), lights, raeume, flash);
-    if (karte == null) {
-      c.drawRect(view, Paint()..blendMode = _mal..color = grund);
-    } else {
-      _legeKarte(c, karte, identical(karte, ruhe) ? _ruheFeld : _karteFeld, _mal);
+    return _ruhe != null;
+  }
+
+  /// Taucht das Bild in das feste Licht ([bereite]).
+  void legeFestes(Canvas c) => _legeKarte(c, _ruhe!, _ruheFeld, _mal);
+
+  /// Dasselbe für [feld], in dem sich auch Licht bewegt.
+  void legeBewegtes(Canvas c, Rect feld, List<SceneLight> lights, List<RoomDef> raeume, {double flash = 0}) {
+    final ruhe = _ruhe;
+    if (ruhe == null) {
+      c.drawRect(feld, Paint()..blendMode = _mal..color = _grund);
+    } else if (lights.isEmpty && flash <= 0.01) {
+      legeFestes(c);
+    } else if (_bewegteKarte(feld, ruhe, _bisAussen ? const Color(0xFFFFFFFF) : _grund, lights, raeume, flash) case final karte?) {
+      _legeKarte(c, karte, _karteFeld, _mal);
     }
-    _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+  }
+
+  /// Der Hof um jede Lampe. Nur er flackert im Browser, nicht der ganze Raum.
+  void hoefe(Canvas c, LightMode mode, List<GlowLight> glows) => _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+
+  /// So weit reicht ein bewegtes Licht.
+  static Rect reichweite(SceneLight l) {
+    final o = Iso.toScreen(l.x, l.y), len = l.radius * _kegellaenge;
+    var r = Rect.fromCenter(center: o, width: l.radius * Iso.groundScale * 2, height: l.radius * Iso.groundScale)
+        .expandToInclude(Rect.fromCircle(center: Iso.toScreen(l.x, l.y, 0.95), radius: l.radius * 30));
+    if (l.cone case final k?) {
+      for (var i = -3; i <= 3; i++) {
+        final w = k + i * 0.2;
+        r = r.expandToInclude(Rect.fromCircle(center: Iso.toScreen(l.x + math.cos(w) * len, l.y + math.sin(w) * len), radius: 4));
+      }
+    }
+    return r.inflate(2);
   }
 
   /// Das feste Licht [ruhe] und dazu, was sich bewegt: Taschenlampe und Blitz. Das Bild ist klein, denn Licht hat keine

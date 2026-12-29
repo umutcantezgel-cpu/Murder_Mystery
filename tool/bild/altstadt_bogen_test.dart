@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/faelle.dart';
 import 'package:mordakte/altstadt/karte.dart';
 import 'package:mordakte/altstadt/seite.dart';
+import 'package:mordakte/schach/regeln.dart';
 import 'package:mordakte/altstadt/stand.dart';
 
 import '../../test/altstadt/hilfe.dart';
@@ -126,6 +127,32 @@ void main() {
             p.seite.rede(p.seite.leben!.sprich(wer));
             await t.pump();
             await p.hoereZu();
+          // schach:timo, schach:berta (Rätselheft), schach:martha:e2e4:… mit schon gemachten Zügen
+          case ['schach', final wer, ...final zuege]:
+            if (zuege.isNotEmpty) p.seite.leben!.stand.schach.partie = (gegner: wer, weiss: true, zuege: [for (final z in zuege) feldVon(z.substring(0, 2)) | feldVon(z.substring(2)) << 6]);
+            p.seite.spieleSchach(wer);
+            await p.warte(20);
+          // angel:0 (Schild), wurf:2 (im Wasser), fang:1 (alles oben), kanal:36 (Schrott für Wandas Laterne), sammlung:20
+          case ['angel', final n]:
+            p.seite.angle(int.parse(n));
+          case ['wurf' || 'fang', final n]:
+            p.seite.angle(int.parse(n));
+            await p.warte();
+            await p.tippe('ansehen-mehr');
+            await p.warte(10);
+            if (art == 'fang') p.seite.fange({0, 1, 2, 3, 4});
+          case ['kanal', final n]:
+            p.seite.leben!.stand
+              ..zurueck.add('k_platte')
+              ..kanal.schrott = int.parse(n);
+            p.seite.leben!.gesichert();
+          case ['sammlung', final n]:
+            for (final (i, f) in p.seite.leben!.kanal!.funde.values.take(int.parse(n)).indexed) {
+              if (i % 3 > 0) p.seite.leben!.stand.kanal.gefunden.add(f.id);
+            }
+            p.seite.auf(Auflagenart.notizbuch);
+            await p.warte();
+            await p.tippe('blatt-3');
           case ['sucher']:
             await t.tap(find.byKey(const ValueKey('kamera')));
           case ['buero']:

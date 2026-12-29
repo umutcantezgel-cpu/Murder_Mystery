@@ -593,6 +593,35 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('spur', 'ding', 'anfang', 'suchen', 'leer', 'frage', 'da', 'nein', 'falsch', 'gereiht') and szene['handgriff'] == 'faehrte':
+            # `+spur hin wer=burgwart art=stiefel punkte=17.5,42;31,33*3;18,16`, darunter, was man denkt, wenn man sie ganz gegangen ist. `*3`: dort
+            # stand jemand drei Schritte lang, dazu passt `++halt`. `++lupe`: ein Abdruck aus der Nähe. luecke=1: links hinten fehlt ein Stollen
+            zahl = lambda w: {k: (float(v) if k in ('x', 'y', 'gross', 'dreh', 'schritt', 'luecke', 'muss') else v) for k, v in w.items()}
+            if t.typ == 'spur':
+                szene.setdefault('spuren', []).append({'id': t.id} | zahl(t.werte) | ({'text': zusammen(d, zeilen)} if zeilen else {}) | {u.typ: zusammen(d, u.worte_text('')) for u in t.kinder})
+            elif t.typ == 'ding':
+                szene.setdefault('dinge', []).append({'was': t.id} | zahl(t.werte))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('werk', 'anfang', 'gleich', 'frage', 'ja', 'nein', 'selbst') and szene['handgriff'] == 'stoppuhr':
+            # `+werk kuckuck nach=5`, darunter, was man denkt, wenn man es gemessen hat. `++nein`: wenn man bei der Frage darauf zeigt. Das erste geht richtig
+            if t.typ == 'werk':
+                szene.setdefault('werke', []).append({'id': t.id, 'nach': float(t.werte.get('nach', 0))} | ({'art': t.werte['art']} if 'art' in t.werte else {}) | ({'text': zusammen(d, zeilen)} if zeilen else {}) | {u.typ: zusammen(d, u.worte_text('')) for u in t.kinder})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('zeichen', 'anfang', 'falsch', 'nirgends', 'rest', 'fetzen', 'wort', 'fertig') and szene['handgriff'] == 'landkarte':
+            # `+zeichen bahn art=zug wo=66,16;56,20;36,49`, darunter, was in der Legende steht, und mit `++da`, was man denkt, wenn es seinen Platz hat. Eines ohne `wo`
+            if t.typ == 'zeichen':
+                szene.setdefault('zeichen', []).append({'id': t.id, 'art': t.werte.get('art', t.id)} | ({'wo': t.werte['wo']} if 'wo' in t.werte else {}) | {'text': zusammen(d, zeilen)} | {u.typ: zusammen(d, u.worte_text('')) for u in t.kinder})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('reihe', 'anfang', 'loch', 'schere', 'abgesetzt', 'glatt', 'kerben') and szene['handgriff'] == 'scherenschnitt':
+            # `+reihe` mit den Namen auf dem Foto von links, mit Kommas, und einem `?` dort, wo jemand fehlt
+            szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1109,6 +1138,27 @@ def handgriff(d, b, felder, kapitel):
         wohnt = [x for f in szene.get('fenster', []) for x in f['leute']]
         if len(szene.get('gaeste', [])) != 8 or not set(wohnt) <= set(szene['gaeste']) or len(set(wohnt)) != len(wohnt) or not {f['id'] for f in szene['fenster']} <= {'dritter', 'zweiter', 'links', 'rechts', 'unten', 'keller'}:
             raise Fehler(f'Zeile {b.nr}: acht `$ gaeste`, und wer in einem `+fenster` steht, sitzt auch am Tisch')
+    if szene['handgriff'] == 'faehrte':
+        w = szene.get('spuren', [])
+        for x in w:
+            if x.get('art', 'stiefel') not in ('stiefel', 'schuh', 'pfote') or not re.fullmatch(r'[\d.]+,[\d.]+(\*\d+)?(;[\d.]+,[\d.]+(\*\d+)?)+', x.get('punkte', '')):
+                raise Fehler(f'Zeile {b.nr}: `+spur {x["id"]}` braucht `punkte=x,y;x,y;…` und als `art` stiefel, schuh oder pfote')
+        ids = [x['id'] for x in w]
+        if not ids or len(set(ids)) != len(ids) or not set(szene.get('folge', [])) <= set(ids) or szene.get('folge', []) != [i for i in ids if i in szene.get('folge', [])]:
+            raise Fehler(f'Zeile {b.nr}: `$ folge` nennt Spuren in der Reihenfolge, in der sie auch dastehen: {ids}')
+        if 'wo' in szene and (szene['wo'] not in ('torhaus', 'tor', 'turm', 'keller') or 'frage' not in szene) or 'suche' in szene and not {'suchen', 'leer'} <= set(szene):
+            raise Fehler(f'Zeile {b.nr}: zu `$ wo` gehört `+frage`, zu `$ suche` gehören `+suchen` und `+leer`')
+    if szene['handgriff'] == 'stoppuhr':
+        w = szene.get('werke', [])
+        if len(w) < 3 or any(x.get('art', x['id']) not in ('kirche', 'telefon', 'kuckuck', 'mond', 'standuhr', 'radio', 'wecker') or not 0 <= x['nach'] <= 8 for x in w) or w[0]['nach'] != 0 or szene.get('wem') not in [x['id'] for x in w] or 'frage' not in szene:
+            raise Fehler(f'Zeile {b.nr}: mindestens drei `+werk`, das erste mit nach=0, keines später als acht Sekunden, dazu `$ wem` und `+frage`')
+    if szene['handgriff'] == 'landkarte':
+        w = szene.get('zeichen', [])
+        if not 3 <= len(w) <= 8 or sum('wo' not in x for x in w) != 1 or any(x['art'] not in ('zug', 'wanderer', 'boot', 'seilbahn', 'huette', 'ente', 'kirche', 'hirsch') for x in w):
+            raise Fehler(f'Zeile {b.nr}: drei bis acht `+zeichen`, genau eines davon ohne `wo`')
+    if szene['handgriff'] == 'scherenschnitt':
+        if szene.get('motiv') not in ('hedda', 'katze', 'ente', 'teekanne', 'glocke', 'fisch', 'tanne', 'schluessel') or 'reihe' in szene and szene['reihe'].count('?') != 1:
+            raise Fehler(f'Zeile {b.nr}: `$ motiv` aus scherenmotive.dart, und in `+reihe` genau ein `?`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

@@ -729,23 +729,11 @@ Sie hat hundert Jahre lang im Rathaus gestanden. Dann kam eine neue, auf der jet
 # Nachdenken, warum alle gleich spät dran sind
 = Think about why they are all late by the same amount
 
-@raetsel r_uhren art=auswahl gibt=a5_fuenf
+@raetsel r_uhren art=handgriff gibt=a5_fuenf
 # Vierzig Uhren, ein Fehler
 = Forty clocks, one mistake
-Erst schlug die Kirche. Fünf Sekunden danach schlugen alle vierzig, auf die Sekunde gleichzeitig. Merles Telefon gibt der Kirche recht. Welche zwei Aussagen erklären das?
-= First the church struck. Five seconds later all forty of them struck, on exactly the same second. Merle’s phone agrees with the church. Which two statements explain that?
-$ loesung: [2, 4]
-+optionen
-Alte Uhren gehen im Winter langsamer
-= Old clocks run slower in winter
-Alle vierzig werden nach demselben Zeichen gestellt
-= All forty are set by the same signal
-Herr Nachtweih ist zu langsam auf den Beinen
-= Mr. Nachtweih is too slow on his feet
-Das Zeichen selbst kommt fünf Sekunden zu spät
-= The signal itself comes five seconds late
-Die Eule im Rathaus sitzt auf dem Zeiger
-= The owl in the town hall is sitting on the hand
+Miss nach, wer wem hinterhergeht.
+= Measure who is running late behind whom.
 ? Vierzig alte Uhren machen vierzig verschiedene Fehler. Hier machen alle denselben.
 = Forty old clocks make forty different mistakes. Here they all make the same one.
 ? „Es ist Mitternacht. Ihr hört das Nachtradio.“ Wer sagt das, und wann kommt es an?
@@ -754,6 +742,45 @@ Die Eule im Rathaus sitzt auf dem Zeiger
 = One shared cause and one shared delay.
 ! Es ist gar nicht die Zeit, die hier an der Wand hängt. Es ist Marcys Zeit. Fünf Sekunden, in denen noch niemand etwas gehört hat und sie schon alles.
 = It isn’t the time at all that is hanging on the wall here. It is Marcy’s time. Five seconds in which nobody has heard a thing yet, and she has heard it all.
+$ handgriff: "stoppuhr"
+$ wem: "radio"
++anfang
+Merle hält dir eine Stoppuhr hin. „Tipp an, was schlägt. Dann tipp an, was danach schlägt.“
+= Merle holds out a stopwatch. “Tap whatever strikes. Then tap whatever strikes after it.”
++werk kirche nach=0
+++nein
+Nach der Kirche? Dann wären sie pünktlich.
+= By the church? Then they would be on time.
++werk telefon nach=0
+Merles Telefon und die Kirche sind sich einig. Auf die Sekunde.
+= Merle’s phone and the church agree with each other. To the second.
+++nein
+Nach dem Telefon? Dann wären sie pünktlich, und jede zweite hätte einen Sprung.
+= By the phone? Then they would be on time, and every other one would have a crack in it.
++werk kuckuck nach=5
+Fünf Sekunden zu spät. Der Kuckuck sieht aus, als wüsste er es.
+= Five seconds late. The cuckoo looks as if it knows.
++werk mond nach=5
+Fünf Sekunden zu spät. Der Mond lächelt trotzdem.
+= Five seconds late. The moon is smiling all the same.
++werk standuhr nach=5
+Fünf Sekunden zu spät. Und das nach hundert Jahren im Rathaus.
+= Five seconds late. And that after a hundred years in the town hall.
++werk radio nach=5
+„Wieder eine Viertelstunde“, sagt Marcy im Radio. Das stimmt. Seit fünf Sekunden.
+= “Another quarter of an hour,” says Marcy on the radio. That is true. It has been for five seconds.
++gleich
+Vierzig alte Uhren machen vierzig verschiedene Fehler. Hier machen alle denselben.
+= Forty old clocks make forty different mistakes. Here they all make the same one.
++frage
+Jeden Abend stellt Herr Nachtweih alle vierzig neu. Tipp an, wonach er sie stellt.
+= Every evening Mr. Nachtweih sets all forty again. Tap what he sets them by.
++selbst
+Die Uhren stellen sich nicht gegenseitig. Sie hören alle auf etwas anderes.
+= The clocks don’t set one another. They are all listening to something else.
++ja
+Nach dem Nachtradio. Und das kommt fünf Sekunden zu spät an.
+= By Night Radio. And that arrives five seconds late.
 
 @stelle vitrine_vorher5 ort=briefvitrine wenn=!ereignis:erzaehlt5
 # Eine Vitrine im Tal des Mondes

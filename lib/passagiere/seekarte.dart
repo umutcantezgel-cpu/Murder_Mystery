@@ -169,7 +169,8 @@ class _Kartenblatt extends CustomPainter {
       punkte(hier, hin, const Color(0xFFB8402B), voll: true);
       hier = hin;
     }
-    _boot(c, hier + const Offset(0, 30));
+    // Unter der letzten Stelle, beim Ablegen am Anfang des Weges, sonst läge es unter dem Kartenrand.
+    _boot(c, weg.isEmpty ? hier : hier + const Offset(0, 30));
     c
       ..drawRect((Offset.zero & s).deflate(9), Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = const Color(0x88734A22))
       ..restore();
