@@ -131,6 +131,19 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
       'heute': _b('an_der_langen_tafel', 1.5, _heran, {'konrad': DiaRolle.steht(['reden', 'geben']), 'adelheid': DiaRolle.kommt(['lachen', 'reden']), 'idris': DiaRolle.steht(['tasse', 'verschraenkt'])}),
     },
   ),
+  'zartbitter': (
+    runde: 'an_der_langen_tafel',
+    zoom: 1.6,
+    kapitel: {
+      'staedtchen': _b('am_schneemann', 1.2, _heran),
+      'fabrik': _b('im_flur', 1.35, _schwenk),
+      'ferdinand': _b('im_probiersaal', 1.8, _heran, {'ferdinand': DiaRolle.kommt(['winken', 'lachen', 'tasse'], zu: '')}),
+      'leute': _b('an_der_giesstuer', 1.5, _schwenk, {'valentin': DiaRolle.steht(['geben', 'verschraenkt']), 'rosalie': DiaRolle.steht(['notiz', 'lachen']), 'kaspar': DiaRolle.kommt(['bueckt', 'umsehen']), 'eugenie': DiaRolle.steht(['uhr', 'verschraenkt'])}),
+      'tag': _b('an_den_nikolaeusen', 1.5, _zurueck, {'kaspar': DiaRolle.steht(['geben', 'umsehen']), 'rosalie': DiaRolle.kommt(['geben', 'lachen'])}),
+      'preis': _b('im_salon', 1.65, _heran, {'ferdinand': DiaRolle.steht(['zeitung', 'jubel']), 'eugenie': DiaRolle.kommt(['notiz', 'verschraenkt'])}, true),
+      'heute': _b('an_der_langen_tafel', 1.5, _heran, {'valentin': DiaRolle.kommt(['geben', 'umsehen']), 'eugenie': DiaRolle.steht(['uhr', 'reden']), 'rosalie': DiaRolle.steht(['lachen', 'geben']), 'kaspar': DiaRolle.steht(['tasse', 'zuhoeren'])}),
+    },
+  ),
 };
 
 /// Die Bilder zur Einstimmung der Akte, je Kapitel und Vorstellung eines;

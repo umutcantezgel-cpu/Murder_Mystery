@@ -32,6 +32,12 @@ const _rollen = <String, Map<String, Map<String, DiaRolle>>>{
     'zepter': {'pip': DiaRolle.steht(['bueckt', 'jubel'], zu: '')},
     'hut': {'adelheid': DiaRolle.kommt(['hurra', 'verschraenkt'], tempo: 2.4)},
   },
+  'zartbitter': {
+    'start': {'florentin': DiaRolle.kommt(['winken', 'reden'], tempo: 2.2, zu: 'balduin'), 'balduin': DiaRolle.steht(['uhr', 'verschraenkt'], zu: 'florentin'), 'finchen': DiaRolle.steht(['hurra', 'lachen'], zu: 'philippa'), 'philippa': DiaRolle.steht(['lachen', 'zuhoeren'], zu: 'finchen')},
+    'puder': {'valentin': DiaRolle.steht(['geben', 'bueckt', 'umsehen'], zu: DiaRolle.moebel)},
+    'senf': {'finchen': DiaRolle.steht(['geben', 'jubel', 'notiz'], zu: DiaRolle.moebel)},
+    'bart': {'florentin': DiaRolle.kommt(['umsehen', 'bueckt'], tempo: 2.2)},
+  },
 };
 
 /// Die Diashow [show] mit Regie: dieselben Bilder, in denen die Personen etwas tun.

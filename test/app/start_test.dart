@@ -188,7 +188,7 @@ void main() {
     final naechte = (await tester.runAsync(Einsaetze.kennungen))!;
     String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
     final state = await starte(tester);
-    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['siegel', 'nacht', 'strasse']));
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['zartbitter', 'nacht', 'strasse']));
     expect(find.text('24 Nächte zum Schleichen, allein'), findsOneWidget);
     await tester.tap(find.text('Hineinschleichen'));
     await warten(tester);
@@ -267,7 +267,7 @@ void main() {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     // Über den Schlüssel: Gerollt baut die Reihe nur noch die Plakate im Bild.
-    const ids = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+    const ids = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'];
     for (final (i, titel) in akten.skip(1).indexed) {
       await tester.tap(find.byKey(ValueKey('plakat-${ids[i]}')));
       await warten(tester);

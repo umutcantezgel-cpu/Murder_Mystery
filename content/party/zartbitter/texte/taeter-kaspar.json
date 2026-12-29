@@ -1,0 +1,52 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung kaspar.",
+  "eintraege": [
+    {
+      "rolle": "kaspar",
+      "tarnung": "Du sagst: Du hast am großen Rad gedreht, zwanzig Minuten lang, sonst wäre der Kessel geplatzt. Bleib dabei gemütlich. Wenn jemand nach deiner Weste fragt, sag, du hättest beim Essen zu viel genommen.",
+      "tatwissen": [
+        {
+          "text": "Am Donnerstag findest du einen Bauplan des Fabrikanten."
+        },
+        {
+          "ref": "spur:spur_wand_plan"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Goldenen Löffel vom Haken und steckst ihn hinter deine Weste."
+        },
+        {
+          "text": "Im Nebel lässt du nach zwei Minuten das große Rad los und gehst zum Gießsaal. Der Fabrikant sitzt allein auf seinem Probierstuhl. Danach ist es im Gießsaal still."
+        },
+        {
+          "text": "Du nimmst das Rezeptbuch mit und stemmst dich an der Tür gegen den Hahn. Die Schokolade fließt über deine Spuren."
+        },
+        {
+          "ref": "spur:spur_kessel_kaspar"
+        },
+        {
+          "text": "Nach dem Nebel trägst du Säcke ins Kakaolager. Dort steckst du das Buch in ein Ofenrohr."
+        },
+        {
+          "ref": "spur:spur_rohr_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_kaspar_grunzen"
+        },
+        {
+          "ref": "luege:luege_kaspar_plan"
+        },
+        {
+          "ref": "nebendelikt:nd_schwein"
+        },
+        {
+          "text": "Kommt es heraus, fragt morgen niemand, wer Trüffel füttert."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

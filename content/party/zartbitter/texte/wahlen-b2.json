@@ -1,0 +1,67 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der Zeugen.",
+  "eintraege": [
+    {
+      "id": "gw_philippa_1",
+      "a": "Ich gestehe dem Kommissar, dass ich Himmelreichs Schokolade besser kenne, als ich sage. Danach glaubt er mir hoffentlich den Rest.",
+      "b": "Ich schweige und schließe meine Handtasche. Zweimal."
+    },
+    {
+      "id": "gw_philippa_2",
+      "a": "Ich sage dem Kommissar, wie oft die Rechenmaschine im Nebel geklingelt hat. Damit bringe ich Eugenie in eine schwierige Lage.",
+      "b": "Eugenie hat mich nach der Sache mit dem Tintenfass nicht verraten. Ich halte zu ihr und verrate auch nichts."
+    },
+    {
+      "id": "gw_philippa_3",
+      "a": "Ich gebe zu: Der nette Herr Schmidt, der jeden Freitag im Laden steht, bin ich. Der Bart kratzt furchtbar.",
+      "b": "Ich rümpfe die Nase und sage nichts. Das kann ich sehr gut."
+    },
+    {
+      "id": "gw_finchen_1",
+      "a": "Ich gestehe dem Kommissar, dass sich Osterhasen und Nikoläuse im Dunkeln sehr ähnlich sehen. Mehr sage ich nicht.",
+      "b": "Ich sage nichts und stelle mich vorsichtshalber vor die Tür zum Kühlraum."
+    },
+    {
+      "id": "gw_finchen_2",
+      "a": "Ich sage dem Kommissar, was ich im Nebel durch die Wand gehört habe. Damit bringe ich Valentin in eine schwierige Lage.",
+      "b": "Valentin hat jede meiner Pralinen gekostet, auch die mit Zwiebel. Ich halte zu ihm und schaue auf meine Schuhe."
+    },
+    {
+      "id": "gw_finchen_3",
+      "a": "Ich gebe zu: Unter dem Tuch stehen sechzig Nikoläuse mit Hasenohren. Einer hat sogar ein Osterei.",
+      "b": "Ich schweige und halte beide Hände hinter den Rücken. Da ist noch Senf dran."
+    },
+    {
+      "id": "gw_florentin_1",
+      "a": "Ich gestehe dem Kommissar, dass meine Reisen manchmal kürzer sind als meine Berichte.",
+      "b": "Ich schweige. Das ist für mich sehr ungewohnt, und mein Schnurrbart zittert."
+    },
+    {
+      "id": "gw_florentin_2",
+      "a": "Ich sage dem Kommissar, was im Nebel aus dem Sprachrohr kam. Damit bringe ich Rosalie in eine schwierige Lage.",
+      "b": "Rosalie hat mir einen Eiffelturm gemalt und nichts gefragt. Ich halte zu ihr und verkaufe dem Kommissar lieber eine Schachtel."
+    },
+    {
+      "id": "gw_florentin_3",
+      "a": "Ich gebe zu: Ich war noch nie in Paris. Aber am Bahnhof fährt jeden Tag ein Zug dorthin ab, und ich winke.",
+      "b": "Ich wechsle das Thema. Hat jemand den Schneemann gesehen?"
+    },
+    {
+      "id": "gw_balduin_1",
+      "a": "Ich gestehe dem Kommissar, dass vier Laternen für eine Runde eigentlich zu viel sind. Dann muss er mir zuhören.",
+      "b": "Ich zähle meine Schlüssel und schweige. Es sind achtundsechzig, das reicht für eine Weile."
+    },
+    {
+      "id": "gw_balduin_2",
+      "a": "Ich sage dem Kommissar, was der Zeiger im Nebel gemacht hat. Damit bringe ich Kaspar in eine schwierige Lage.",
+      "b": "Kaspar lässt nachts ein Licht für mich brennen. Ich halte zu ihm und spreche nur über den Schnee."
+    },
+    {
+      "id": "gw_balduin_3",
+      "a": "Ich gebe zu: Im Dunkeln fürchte ich mich, und darum singe ich. Bei Gewitter auch zweistimmig.",
+      "b": "Ich summe leise vor mich hin und schweige. Wer Ohren hat, versteht das."
+    }
+  ]
+}

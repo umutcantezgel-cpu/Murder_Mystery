@@ -39,7 +39,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../test/schriften.dart';
 import 'tasten.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'];
 
 /// Damit verlässt man den Abend oder öffnet etwas, das ihn nicht weiterbringt.
 final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (beenden|verlassen|abbrechen)|Raum schließen|Verlassen$|Doch nicht bereit|Not ready after|Zur Detektei|To the agency|Close room|Back|Cancel|Later|Leave|End (the )?evening$|Speichern|Teilen|Drucken|Als PDF)', caseSensitive: false);
@@ -200,6 +200,8 @@ class _Abend {
     await _warte(20);
 
     var lage = '', seit = 0;
+    // Blind gedrückt verlässt jemand den Abend auch erst nach dem Schluss, ohne die Belohnung anzusehen.
+    var zuEnde = false, gegangen = false;
     for (var n = 0; platz != null || n < 4000; n++) {
       if (_lage != lage) {
         stdout.writeln('$_wer: ${lage = _lage} (nach $_druecke Drücken)');
@@ -211,6 +213,11 @@ class _Abend {
       if (n - seit == 2 && Platform.environment['ALBUM'] != null) await _bild('album/${akte}_${platz ?? ''}_${n.toString().padLeft(4, '0')}_${lage.replaceAll(' ', '-')}');
       if (lage == 'belohnung') {
         if (_ohneNetz) await _belohnungNachholen();
+        break;
+      }
+      if (lage.startsWith('ende')) zuEnde = true;
+      if (_wild && platz != null && zuEnde && (lage == 'einrichtung' || lage == 'lobby')) {
+        gegangen = true;
         break;
       }
       if (platz != null) {
@@ -241,7 +248,7 @@ class _Abend {
       await _schritt(lage);
       if (t.takeException() case final f? when !(_ohneNetz && '$f'.contains('Unable to load asset: "assets/'))) await _fund('$f');
     }
-    stdout.writeln('$_wer: ${lage == 'belohnung' ? 'geschafft' : 'NICHT geschafft'}, $_druecke Drücke, ${_funde.length} Funde');
+    stdout.writeln('$_wer: ${gegangen ? 'geschafft und gegangen' : lage == 'belohnung' ? 'geschafft' : 'NICHT geschafft'}, $_druecke Drücke, ${_funde.length} Funde');
     if (platz != null) {
       // Der Gastgeber hält den Raum offen, bis alle fertig sind.
       File('$ordner/fertig_$platz').writeAsStringSync('');

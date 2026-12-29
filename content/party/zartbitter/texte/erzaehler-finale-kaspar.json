@@ -1,0 +1,27 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad kaspar: finale.kaspar.<ende> (4) und rueckblende.kaspar.",
+  "eintraege": [
+    {
+      "id": "finale.kaspar.ende_meister",
+      "text": "Du klagst Kaspar an, und es stimmt. Hinter dem Hahn liegt sein Knopf mit der kleinen Flamme. Im dicksten Ofenrohr steckt das blaue Buch, in einen Putzlappen gewickelt. Kaspar knöpft die Weste zu, und oben bleibt eine Lücke. Er wollte uns abreißen, sagt er, mich und den Kessel und noch jemanden. Du öffnest das blaue Buch. Auf der ersten Seite steht: „Ich schmecke seit neun Jahren nichts mehr.“ Jedes Rezept darin haben die anderen erfunden, und über jedem steht ein Name. Ab morgen sollte die Fabrik allen gehören, die in diesem Buch stehen. Um Mitternacht wollte er es vorlesen. Hinten liegt derselbe Bauplan noch einmal, diesmal nicht angefressen: „Abreißen und neu bauen, mit großen Fenstern. Und mit einem Stall! Kaspar glaubt, ich höre das Grunzen nicht.“ Kaspar liest das Wort „Stall“ und setzt sich auf den Boden. Die letzte Seite ist für dich: „Für unseren Gast vom Preisausschreiben. Es gab nur eine einzige Einsendung. Ich habe mich trotzdem sehr gefreut.“"
+    },
+    {
+      "id": "finale.kaspar.ende_teilerfolg",
+      "text": "Du klagst Kaspar an, und es stimmt. Deine Beweise halten aber nur mit Bindfaden. Kaspar gesteht trotzdem, denn mit Bindfaden kennt er sich aus. Er wollte uns das Dach wegnehmen, sagt er. Das blaue Buch fällt erst im Frühling aus einem Ofenrohr, mit sehr viel Ruß. Darin liegt ein Bauplan. Das neue Kesselhaus steht heute noch. Es hat große Fenster, und durch eines davon schaut ein Schwein."
+    },
+    {
+      "id": "finale.kaspar.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still, dass man den Schokoladenbrunnen hört. Jemand hebt die Hände und findet keine Worte. Am Morgen geht eine Unschuldige oder ein Unschuldiger durch das Fabriktor hinaus in den Schnee. Kaspar schaufelt vorher noch den Weg frei, bis zur Straße. Danach näht er sich einen neuen Knopf an. Er glänzt mehr als die anderen, und Kaspar hält jetzt immer die Hand davor. Trüffel isst an diesem Tag keine einzige Praline."
+    },
+    {
+      "id": "finale.kaspar.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war die Konkurrenz!“ Ein anderer ruft: „Es war bestimmt der Nikolaus!“ Dabei kommt der erst morgen. Um sechs geht das Tor auf, und alle laufen in den Schnee hinaus. Die Akte bleibt offen. Im Kesselhaus sinkt der Druck, ganz langsam, Strich für Strich. Balduin sieht es am Zeiger und weiß, dass jetzt jemand am Rad steht. In der Nacht war das anders. Er nimmt ein Tuch und hängt es über den Druckmesser."
+    },
+    {
+      "id": "rueckblende.kaspar",
+      "text": "Am Donnerstag findet Kaspar einen Bauplan. Auf seinem Kesselhaus steht: „Abreißen“. Den Rest der Zeile hat Trüffel gefressen. Nach dem Essen steckt der Goldene Löffel hinter seiner Weste. Um halb zehn kommt der Nebel. Kaspar dreht zwei Minuten lang am großen Rad und lässt es dann los. Er geht an den warmen Leitungen entlang, die kennt er alle. Im Gießsaal sitzt der Fabrikant allein auf seinem Probierstuhl und kostet. Er kostet jeden Abend, und seit neun Jahren schmeckt er dabei nichts. Heute um Mitternacht will er es endlich sagen. Sechs Minuten nach halb zehn bimmelt am großen Kessel die kleine Glocke, ein einziges Mal. Kaspar hat sich gegen den Hahn gestemmt, und die Schokolade fließt über seine Spuren. Etwas Kleines springt ab und rollt davon, aber im Nebel sieht er es nicht. Kurz vor dem Ende dreht er wieder am Rad. Der Zeiger beim Pförtner sinkt weiter."
+    }
+  ]
+}

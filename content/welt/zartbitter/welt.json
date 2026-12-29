@@ -1,0 +1,16 @@
+{
+  "format": "welt/1",
+  "akte": "zartbitter",
+  "hinweis": "Der Fabrikhof im dichten Schnee; drinnen ist die Luft nach dem Nebel wieder klar.",
+  "aussen": [
+    "fabrikhof"
+  ],
+  "wetter": "snow",
+  "kulisse": "altstadt",
+  "opfer": {
+    "lage": "sitzt",
+    "x": 13.5,
+    "y": 3.5
+  },
+  "geruechte": "geruechte.json"
+}
