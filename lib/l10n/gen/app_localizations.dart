@@ -28624,6 +28624,438 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.'**
   String get kasse_spruch_wieder;
+
+  /// No description provided for @kino_kurbel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurbel'**
+  String get kino_kurbel;
+
+  /// No description provided for @kino_saal.
+  ///
+  /// In de, this message translates to:
+  /// **'Saal'**
+  String get kino_saal;
+
+  /// No description provided for @kino_pause.
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get kino_pause;
+
+  /// No description provided for @kino_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Blatt passt?'**
+  String get kino_waehle;
+
+  /// No description provided for @kino_anspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anspielen'**
+  String get kino_anspielen;
+
+  /// No description provided for @kino_weiterspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get kino_weiterspielen;
+
+  /// No description provided for @kino_gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Klavier zuklappen'**
+  String get kino_gehen;
+
+  /// No description provided for @kino_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get kino_naechster;
+
+  /// No description provided for @kino_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get kino_ueberspringen;
+
+  /// No description provided for @kino_tisch_wo.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo fehlt etwas?'**
+  String get kino_tisch_wo;
+
+  /// No description provided for @kino_tisch_wo_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gehen Sie den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wählen Sie das erste Bild nach dem Schnitt.'**
+  String get kino_tisch_wo_text;
+
+  /// No description provided for @kino_tisch_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was gehört hinein?'**
+  String get kino_tisch_was;
+
+  /// No description provided for @kino_tisch_was_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.'**
+  String get kino_tisch_was_text;
+
+  /// No description provided for @kino_tisch_da.
+  ///
+  /// In de, this message translates to:
+  /// **'In der Ecke steht ein {buchstabe}'**
+  String kino_tisch_da(String buchstabe);
+
+  /// No description provided for @kino_tisch_da_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.'**
+  String get kino_tisch_da_text;
+
+  /// No description provided for @kino_tisch_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Laufen lassen'**
+  String get kino_tisch_los;
+
+  /// No description provided for @kino_tisch_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt etwas'**
+  String get kino_tisch_hier;
+
+  /// No description provided for @kino_schnitt_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein, hier geht es glatt weiter. Achten Sie auf Arme, Beine und Abstände.'**
+  String get kino_schnitt_nein;
+
+  /// No description provided for @kino_schnitt_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Vor dem ersten Bild ist nur der Vorspann.'**
+  String get kino_schnitt_anfang;
+
+  /// No description provided for @kino_stueck_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ruckt. Dieses Stück gehört woanders hin.'**
+  String get kino_stueck_nein;
+
+  /// No description provided for @kino_bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild {n}'**
+  String kino_bild(int n);
+
+  /// No description provided for @kino_stueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Stück Film'**
+  String get kino_stueck;
+
+  /// No description provided for @kino_ort.
+  ///
+  /// In de, this message translates to:
+  /// **'Mondschein-Lichtspiele, Wien 1928'**
+  String get kino_ort;
+
+  /// No description provided for @kino_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurbel und Klavier'**
+  String get kino_titel;
+
+  /// No description provided for @kino_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Film ist stumm, das Klavier sind Sie. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie Sie spielen, und wenn Sie aufhören, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.'**
+  String get kino_vorwort;
+
+  /// No description provided for @kino_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ans Klavier'**
+  String get kino_beginnen;
+
+  /// No description provided for @kino_abend_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter: {titel}'**
+  String kino_abend_weiter(String titel);
+
+  /// No description provided for @kino_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal von vorn'**
+  String get kino_wieder;
+
+  /// No description provided for @kino_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Abend'**
+  String kino_abend(int n);
+
+  /// No description provided for @kino_abend_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Abend, noch nicht angelaufen'**
+  String kino_abend_zu(int n);
+
+  /// No description provided for @kino_ans_klavier.
+  ///
+  /// In de, this message translates to:
+  /// **'Ans Klavier'**
+  String get kino_ans_klavier;
+
+  /// No description provided for @kino_an_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Leuchttisch'**
+  String get kino_an_tisch;
+
+  /// No description provided for @kino_gute_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Nacht'**
+  String get kino_gute_nacht;
+
+  /// No description provided for @kino_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal spielen'**
+  String get kino_nochmal;
+
+  /// No description provided for @kino_sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Kein Stern} =1{Ein Stern} other{{n} Sterne}}'**
+  String kino_sterne(int n);
+
+  /// No description provided for @kino_urteil_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Saal hat gelacht. Das war nicht die Stelle dafür.'**
+  String get kino_urteil_falsch;
+
+  /// No description provided for @kino_urteil_gross.
+  ///
+  /// In de, this message translates to:
+  /// **'Man hätte eine Stecknadel fallen hören.'**
+  String get kino_urteil_gross;
+
+  /// No description provided for @kino_urteil_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Saal war ganz bei der Sache.'**
+  String get kino_urteil_gut;
+
+  /// No description provided for @kino_urteil_schief.
+  ///
+  /// In de, this message translates to:
+  /// **'Schön gespielt, aber das Blatt saß schief.'**
+  String get kino_urteil_schief;
+
+  /// No description provided for @kino_urteil_holprig.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Kurbel ging schwer, der Film ging mit.'**
+  String get kino_urteil_holprig;
+
+  /// No description provided for @kino_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihre Finger'**
+  String get kino_finger;
+
+  /// No description provided for @kino_stufe_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Tasten'**
+  String get kino_stufe_1;
+
+  /// No description provided for @kino_stufe_1_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Links und rechts, die Begleitung läuft von selbst mit.'**
+  String get kino_stufe_1_text;
+
+  /// No description provided for @kino_stufe_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Tasten'**
+  String get kino_stufe_2;
+
+  /// No description provided for @kino_stufe_2_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle, die im Takt bleiben.'**
+  String get kino_stufe_2_text;
+
+  /// No description provided for @kino_stufe_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Virtuos'**
+  String get kino_stufe_3;
+
+  /// No description provided for @kino_stufe_3_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Tasten, jede Note der Melodie, auch die schnellen.'**
+  String get kino_stufe_3_text;
+
+  /// No description provided for @kino_geduld.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduldiger Saal'**
+  String get kino_geduld;
+
+  /// No description provided for @kino_geduld_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Film wartet, so lange Sie wollen, und brennt nicht durch.'**
+  String get kino_geduld_text;
+
+  /// No description provided for @kino_walze.
+  ///
+  /// In de, this message translates to:
+  /// **'Walzenklavier'**
+  String get kino_walze;
+
+  /// No description provided for @kino_walze_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Klavier spielt allein. Sie wählen nur die Blätter und sehen zu.'**
+  String get kino_walze_text;
+
+  /// No description provided for @kino_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Filmschrank'**
+  String get kino_schrank;
+
+  /// No description provided for @kino_schrank_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach dem ersten Abend liegt hier jede Szene, die Sie begleitet haben.'**
+  String get kino_schrank_zu;
+
+  /// No description provided for @kino_schrank_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn Sie wissen wollen, was dann passiert.'**
+  String get kino_schrank_text;
+
+  /// No description provided for @kino_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Wien, 1928. Der Film läuft so schnell, wie du spielst.'**
+  String get kino_unter;
+
+  /// No description provided for @kino_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende im Stummfilmkino'**
+  String get kino_marke;
+
+  /// No description provided for @kino_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Abende'**
+  String get kino_alle;
+
+  /// No description provided for @kino_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einen Abend gespielt} other{{n} Abende gespielt}}'**
+  String kino_stand(int n);
+
+  /// No description provided for @kino_reste.
+  ///
+  /// In de, this message translates to:
+  /// **'Restefilm'**
+  String get kino_reste;
+
+  /// No description provided for @kino_reste_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.'**
+  String get kino_reste_text;
+
+  /// No description provided for @kino_reste_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.'**
+  String get kino_reste_zu;
+
+  /// No description provided for @kino_reste_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur heute'**
+  String get kino_reste_heute;
+
+  /// No description provided for @kino_reste_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorführen'**
+  String get kino_reste_los;
+
+  /// No description provided for @kino_reste_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Reste'**
+  String get kino_reste_noch;
+
+  /// No description provided for @abzeichen_klavier.
+  ///
+  /// In de, this message translates to:
+  /// **'Das neue Klavier'**
+  String get abzeichen_klavier;
+
+  /// No description provided for @abzeichen_klavier_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.'**
+  String get abzeichen_klavier_text;
+
+  /// No description provided for @abzeichen_buchstaben.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Buchstaben'**
+  String get abzeichen_buchstaben;
+
+  /// No description provided for @abzeichen_buchstaben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.'**
+  String get abzeichen_buchstaben_text;
+
+  /// No description provided for @abzeichen_lichtspiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Stecknadel im Saal'**
+  String get abzeichen_lichtspiel;
+
+  /// No description provided for @abzeichen_lichtspiel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel alle zwölf Abende mit drei Sternen.'**
+  String get abzeichen_lichtspiel_text;
+
+  /// No description provided for @abzeichen_reste.
+  ///
+  /// In de, this message translates to:
+  /// **'Resteessen'**
+  String get abzeichen_reste;
+
+  /// No description provided for @abzeichen_reste_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel zu fünfundzwanzig Restefilmen Klavier.'**
+  String get abzeichen_reste_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

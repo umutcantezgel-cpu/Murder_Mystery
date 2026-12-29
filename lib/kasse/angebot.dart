@@ -114,6 +114,7 @@ abstract final class Kassenbuch {
     Angebot('zeitung', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.knobeln}, womit: Womit.allein),
     Angebot('peilwagen', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.schleichen, Lust.erzaehlen}, womit: Womit.allein),
     Angebot('peilwagen', spiel: Partyspiel.fuchsjagd, von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.allein, weg: Routes.fuchsjagd),
+    Angebot('stummfilm', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.lachen, Lust.erzaehlen}, womit: Womit.allein, wert: 1),
     Angebot('auf_sendung', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.lachen, Lust.erzaehlen}, womit: Womit.allein, wert: 1),
     Angebot('ohrenzeuge', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.knobeln}, womit: Womit.allein),
     Angebot('puppenhaus', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln}, womit: Womit.allein),

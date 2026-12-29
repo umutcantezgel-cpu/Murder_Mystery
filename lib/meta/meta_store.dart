@@ -10,6 +10,7 @@ import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
 import '../kabinett/stand.dart';
+import '../stummfilm/stand.dart';
 import '../unruh/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
@@ -760,8 +761,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Kurbel und Klavier: Sterne je Abend und wo es weitergeht.
+  Kinostand get kino => Kinostand(switch (_get('stummfilm')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('stummfilm', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen und dem Haus Unruh. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Haus Unruh und dem Kinoklavier. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -778,6 +785,7 @@ class MetaStore extends ChangeNotifier {
       alibi.sterne,
       augenzeuge.sterne,
       unruh.alleSterne,
+      kino.alleSterne,
     ].fold(0, (n, s) => n + s);
   }
 

@@ -1,0 +1,167 @@
+titel Kisten im Foyer // Crates in the Foyer
+folge Der stumme Prozess // The Silent Trial
+plakat 2 16
+zeichen N
+leuchttisch 4 25 1 16 7 3
+falsch 4 48
+falsch 4 10
+
+== davor
+ort strasse
+erzaehler: Samstag, der fünfzehnte Dezember. Vier Männer tragen Kisten in die Mondschein-Lichtspiele. Darauf steht: Lautsprecher. // Saturday, the fifteenth of December. Four men are carrying crates into the Mondschein Picture House. They are marked: Loudspeakers.
+ort kassa
+kment: Ab Jänner kommt der Tonfilm. Das Haus gegenüber hat schon bestellt. Wer nicht mitredet, macht zu. // Sound film arrives in January. The house across the street has already ordered. If we don't talk, we close.
+poldi: Und wer macht dann den Donner? // And who makes the thunder then?
+kment: Der Film, Poldi. // The film does, Poldi.
+leni: Und das Klavier? // And the piano?
+kment: Darüber rede ich nach der Vorstellung. Jetzt rede ich von heute. Heute ist ausverkauft. // I will talk about that after the show. Now I am talking about tonight. Tonight is sold out.
+ort saal
+melzer: Meine Damen und Herren, nächsten Samstag, zum Finale, komme ich persönlich. Mit der Presse und einer Ansprache! // Ladies and gentlemen, next Saturday, for the finale, I shall come in person. With the press and a speech!
+vilma: Das trifft sich. Ich auch. // How convenient. So shall I.
+
+== szene gericht sepia
+karte Die Stadt gegen die Nachtigall. Niemand kann etwas sagen. Es fehlen ja allen die Stimmen. // The City versus Nightingale. Nobody can say a thing. They have all lost their voices.
+laenge 72
+will drama 3 trauer 2 gruft 1 geheimnis 1
+pult schwanensee automobil entertainer
+figur richter=dohle 0.78 <
+figur nachtigall 0.42 >
+figur waechter=gaenserich 0.28 >
+figur dame=pfau 0.1 >
+ding pult 0.78
+0 waechter zeigt >
+6 richter greift
+! 8 hand_scheit
+8 dame erschrickt
+12 nachtigall verbeugt
+18 richter dirigiert
+24 richter fuehlt
+! 28 hand_scheit
+28 waechter dirigiert
+34 waechter fuehlt
+38 dame zeigt >
+44 dame weint
+nah 46-56 nachtigall 2
+48 nachtigall zeigt <
+56 richter denkt
+! 60 hand_scheit
+60 waechter erschrickt
+64 nachtigall fuehlt
+blende nachtigall
+
+== szene gericht rot
+karte Nur einer hat noch eine Stimme. Genau genommen hat er vierhundert. // Only one man still has a voice. Four hundred of them, strictly speaking.
+laenge 72
+will gefahr 3 gruft 3 kampf 1 triumph 1
+pult graf wiegenlied tuerkisch
+figur uhu 0.2 >
+figur nachtigall 0.52 <
+figur richter=dohle 0.84 <
+figur waechter=gaenserich 0.68 <
+ding megafon 0.5
+ding pult 0.84
+0-72 uhu haelt megafon
+0-6 uhu geht x 0.3
+6 uhu dirigiert
+! 8 bunt_buh
+8 richter erschrickt
+10 waechter zittert
+16 uhu zeigt >
+! 24 bunt_buh
+24 waechter verbeugt
+28 richter verbeugt
+32 nachtigall steht
+36 uhu droht
+! 40 bunt_buh
+40 richter zittert
+pause 44-48
+48 nachtigall lacht
+52 uhu erschrickt
+56 uhu droht
+wirbel 60-66
+! 66 hand_scheit
+66 richter zeigt <
+blende uhu
+
+== szene gericht gold
+karte Ein Zeuge wird aufgerufen: der Kuckuck. Er hat viel zu erzählen und nur Hände dafür. // A witness is called: the Cuckoo. He has plenty to tell, and only his hands to tell it with.
+laenge 80
+will komisch 3 gewusel 2 freude 1
+pult tuerkisch toccata trauermarsch
+figur zeuge=kuckuck -0.1 >
+figur richter=dohle 0.82 <
+figur waechter=gaenserich 0.62 <
+figur uhu 0.12 >
+ding maske 0.5
+ding geldsack 0.5
+ding pult 0.82
+0-10 zeuge geht x 0.4
+10 zeuge verbeugt
+14-24 zeuge haelt maske
+14 zeuge schleicht
+18 richter denkt
+24-40 zeuge haelt geldsack
+! 24 muenze
+24 zeuge tanzt
+30 zeuge zeigt <
+32 uhu erschrickt
+36 zeuge fuehlt
+40 zeuge winkt
+! 44 tisch_ballon
+44 zeuge faellt
+45 zeuge liegt
+50 zeuge steht
+50 waechter lacht
+54 richter lacht
+56 zeuge verbeugt
+! 60 bunt_applaus
+60 waechter tanzt
+62 uhu droht
+66-76 uhu laeuft x -0.3 <
+blende zeuge
+
+== szene gericht nacht
+karte Der Graf flieht mit dem letzten Kästchen. Darin wohnt eine einzige Stimme. Ihre. // The Count flees with the last box. A single voice lives inside. Hers.
+laenge 80
+will verfolgung 3 gefahr 3 drama 2 sturm 2 kampf 2
+pult hummel gymnopedie donau
+kamera 10-60 1.3
+figur uhu 0.4 >
+figur nachtigall 0.1 >
+figur habicht -0.05 >
+figur elster -0.2 >
+figur spatz -0.32 >
+ding kaestchen 0.5
+0-80 uhu haelt kaestchen
+0 uhu lacht
+4-50 uhu laeuft x 1.8
+6-52 nachtigall laeuft x 1.48
+8-54 habicht laeuft x 1.36
+10-56 elster laeuft x 1.22
+12-60 spatz laeuft x 1.1
+! 24 tisch_stock
+! 36 hand_porzellan
+! 50 tuer_eisen
+50 uhu droht <
+54 nachtigall droht
+56 habicht greift
+58-70 uhu laeuft x 2.6 >
+! 64 donner
+64 spatz erschrickt
+66 nachtigall zeigt >
+70-80 nachtigall laeuft x 2.5
+blende habicht
+
+== danach
+ort saal
+kment: Also gut. Das Klavier bleibt stehen. Nur wird es unter der Woche keiner mehr brauchen. // Very well. The piano stays where it is. Only nobody will need it on weekdays any more.
+novotny: Lautsprecher kann man nicht stimmen. Ich habe an einem gehorcht. Er klingt wie ein Mann in einem Eimer. // You can't tune a loudspeaker. I listened to one. It sounds like a man in a bucket.
+leni: Die Leute werden reden hören wollen. Das verstehe ich ja. Ich rede selber gern. // People will want to hear them talk. I understand that. I like talking myself.
+vilma: Stumm war es nie. Sie haben ja gespielt. // It was never silent. You were playing.
+
+== schluss
+ort leuchttisch
+kratochwil: N. Und nächste Woche der letzte. Ich werde nicht gern fertig. // N. And next week the last one. I don't like finishing things.
+kalmus: Ich habe die Kritik für Sonntag schon geschrieben. Es fehlt nur noch der Name. Und zwar an zwölf Stellen. // I have already written the review for Sunday. Only the name is missing. In twelve places.
+kment: Herr Kratochwil, wie viele Folgen haben Sie geklebt? // Mr. Kratochwil, how many episodes have you spliced?
+kratochwil: Alle elf. Mit jedem Bild, das hineingehört. Und die zwölfte klebe ich vor dem ganzen Saal, wenn es sein muss. // All eleven. With every frame that belongs in them. And I'll splice the twelfth in front of the whole house if I have to.

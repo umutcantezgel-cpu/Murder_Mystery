@@ -19,7 +19,7 @@ void main() {
     Routes.augenzeuge, '${Routes.augenzeuge}?tag=heute', '${Routes.augenzeuge}?aus=gemeinsam', '${Routes.augenzeuge}?tag=heute&aus=zeitung', //
     Routes.unruh, '${Routes.unruh}?tag=heute&aus=zeitung', '${Routes.unruh}?aus=gemeinsam', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87&papagei=en', Routes.unruhTreffen, //
     Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', '${Routes.ohrenzeuge}?tag=heute&aus=zeitung', '${Routes.peilwagen}?tag=heute&aus=zeitung', '${Routes.aufSendung}?tag=heute&aus=zeitung', //
-    Routes.aufSendung, '${Routes.aufSendung}?los=1', //
+    Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.stummfilm, '${Routes.stummfilm}?los=1', //
     Routes.buero, Routes.tagesfall, '${Routes.tagesfall}?aus=zeitung', Routes.einsaetze, Routes.beschattungen, //
     Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteAbzeichenAusProfil, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, //
     Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
