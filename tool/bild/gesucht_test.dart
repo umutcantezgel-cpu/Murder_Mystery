@@ -2,6 +2,7 @@
 // Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/gesucht_test.dart   →  build/bild/gesucht_<nr>_<was>[_pc][_en].png
 //   GERAET=pc quer und ohne Sensor, KLEIN=1 kleines Handy, SPRACHE=en, BANDEN=4, SAAT=3.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
 
