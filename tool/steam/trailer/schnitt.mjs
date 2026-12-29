@@ -14,8 +14,10 @@ const blende = 0.3;
 /// Nimmt die Szenen auf. Drei Läufe nebeneinander, versetzt gestartet: Zwei zugleich bauen sonst dieselben Bibliotheken.
 export async function nimmAuf(offen) {
   const warte = (s) => new Promise((r) => setTimeout(r, s * 1000));
-  await Promise.all([0, 1, 2].map(async (k) => {
-    const teil = offen.filter((_, i) => i % 3 === k);
+  // Drei Aufnahmen nebeneinander brauchen gut 6 GB Speicher. NEBENEINANDER=1, wenn daneben noch gebaut wird.
+  const reihen = Number(process.env.NEBENEINANDER ?? 3);
+  await Promise.all(Array.from({ length: reihen }, async (_, k) => {
+    const teil = offen.filter((_, i) => i % reihen === k);
     if (!teil.length) return;
     await warte(k * 12);
     await lauf('flutter', ['test', '--no-pub', 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SPRACHE: sprache, SZENE: teil.join(','), ZIEL: ziel }, maxBuffer: 1 << 26 });
