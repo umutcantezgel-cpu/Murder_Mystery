@@ -16759,6 +16759,42 @@ class LEn extends L {
       'This symbol belongs where it is glowing.';
 
   @override
+  String get handgriff_scherenschnitt_auftrag =>
+      'Cut out the outline, in one stroke if you can.';
+
+  @override
+  String get handgriff_scherenschnitt_los =>
+      'Place the scissors where it glows and take them round once.';
+
+  @override
+  String get handgriff_scherenschnitt_links =>
+      'Count from the left, one seat at a time.';
+
+  @override
+  String get handgriff_scherenschnitt_ansetzen =>
+      'Take hold of the scissors and guide them along the line.';
+
+  @override
+  String get handgriff_scherenschnitt_weiter =>
+      'Take hold of the scissors again and keep cutting.';
+
+  @override
+  String get handgriff_scherenschnitt_abgesetzt =>
+      'You stopped here. The paper will always show it.';
+
+  @override
+  String get handgriff_scherenschnitt_glatt =>
+      'Cut in one stroke. Not a single stop.';
+
+  @override
+  String get handgriff_scherenschnitt_kerben =>
+      'There it is. Wherever you stopped, the edge shows it.';
+
+  @override
+  String get handgriff_scherenschnitt_tipp =>
+      'The scissors point the way. Keep your finger on the paper.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

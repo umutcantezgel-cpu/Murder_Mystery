@@ -60,6 +60,7 @@ import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
 import 'scheibe.dart';
+import 'scherenschnitt.dart';
 import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
@@ -210,6 +211,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.faehrte => Faehrte(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stoppuhr => Stoppuhr(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.landkarte => Landkarte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.scherenschnitt => Scherenschnitt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
