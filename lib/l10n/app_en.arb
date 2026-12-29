@@ -7614,7 +7614,7 @@
   "stamm_dafuer": "For it: {ding}",
   "stamm_neu_im_zimmer": "New in the room: {ding}",
   "stamm_pokal": "The Cup",
-  "stamm_pokal_bei": "It stands with {name}.",
+  "stamm_pokal_bei": "{name} has it.",
   "stamm_pokal_frei": "It used to be a coffee pot and is waiting for somebody to win.",
   "stamm_pokal_wege": "Who has held it",
   "stamm_pokal_daran": "What is attached",

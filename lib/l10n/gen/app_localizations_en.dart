@@ -21621,7 +21621,7 @@ class LEn extends L {
 
   @override
   String stamm_pokal_bei(String name) {
-    return 'It stands with $name.';
+    return '$name has it.';
   }
 
   @override
