@@ -126,7 +126,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
-  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus**,
+  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus**,
   das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
 - **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge**
   (Abschnitt 3.3).
@@ -228,6 +228,12 @@ Geht etwas daneben, reagieren alle darauf. Zum Schluss fragt der Kommissar dich,
 es immer schneller. **Nebel in drei Minuten** bringt jeden Tag einen kurzen Fall, und unter **Dein eigener Fall** stellst
 du selbst einen zusammen und schickst ihn Freunden. Bis zu vier Leute teilen sich einen Tisch, oder jeder spielt am
 eigenen Gerät mit.
+
+**Kurbel und Klavier:** Wien, 1928. Du sitzt im Kino am Klavier unter der Leinwand und begleitest einen Stummfilm. Vor jeder
+Szene suchst du eines von drei Notenblättern aus, dann kommen die Noten auf der Rolle an. Der Film läuft so schnell, wie du
+spielst. Hörst du auf, bleibt er stehen und kann durchbrennen. Nach der Vorstellung liegt am Leuchttisch ein Streifen, in
+dem ein Stück fehlt: Finde die Stelle und setz das richtige Stück ein. Zwölf Abende gehören zusammen, dazu kommt jeden Tag
+ein **Restefilm**.
 
 **Der Peilwagen:** Wien, 1959. Irgendwo sendet jemand ohne Genehmigung, und du sitzt mit den Kopfhörern im Wagen. Drehe
 den Rahmen, bis der Sender am leisesten ist: In dieser Richtung steht er. Ziehe dort einen Strich auf dem Stadtplan, fahre

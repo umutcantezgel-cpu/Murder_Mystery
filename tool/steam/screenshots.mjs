@@ -91,6 +91,7 @@ const ansichten = [
   ['35-bunter-abend', '#/bunterabend/reihum?leute=6', 14000, [[336, 1005], 5000, [336, 1005], 7000], fertig],
   ['36-geruecht', '#/geruecht?leute=6', 16000, [], fertig],
   ['37-hotel', '#/hotel', 14000, [], fertig],
+  ['38-stummfilm', '#/stummfilm?los=1', 14000, [], fertig],
 ];
 
 const nur = process.argv.slice(2);
