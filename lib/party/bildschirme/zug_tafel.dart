@@ -14,6 +14,7 @@ import '../aufloesungsblatt.dart' show Urteilsbalken;
 import '../ersthinweis.dart';
 import '../karten_figur.dart';
 import '../karten_teile.dart' show KartenStand;
+import '../ohne_warten.dart';
 import '../party_stil.dart';
 import '../runden_texte.dart';
 import '../sitzung.dart';
@@ -92,8 +93,10 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
           if (handarbeit)
             MKnopf(key: const Key('selbst-suchen'), text: s.selbstFragen ? oberflaeche.befragen_knopf : oberflaeche.selbst_knopf, icon: s.selbstFragen ? Icons.forum_rounded : Icons.search_rounded, gross: true, onPressed: s.selbstFragen && widget.onFragen != null ? widget.onFragen : () => selbstSuchen(context, s)),
           MKnopf(text: s.ui('ui.zug.werfen'), gross: !handarbeit, art: handarbeit ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: wirf),
-        ] else
+        ] else ...[
           Text(oberflaeche.online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
+          if (s.langeGewartetAuf.isNotEmpty) OhneWartenKnopf(sitzung: s, wurf: true),
+        ],
       ],
       text: Column(
         mainAxisSize: MainAxisSize.min,
