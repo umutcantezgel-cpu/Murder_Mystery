@@ -992,6 +992,52 @@ Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, B
 
 `bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
 
+## `tischdecken`: für wie viele?
+
+Eine lange Tafel von oben, acht Stühle, ein Tellerstapel, eine Glocke, und an der Wand ein Bild vom Haus. Wer in die Fenster sieht, sieht, wer
+da wohnt (und was dort steht, aber nicht mitisst). Teller zieht man vom Stapel oder tippt den Platz an; ein Teller, der schon steht, kommt
+durch Antippen wieder weg. Neben den Stühlen gibt es zwei Plätze mehr: die Mitte und den Klavierhocker. Wer glaubt, dass es stimmt, läutet.
+Dann nehmen alle Platz, und man fährt mit der Hand um den Tisch, einmal für die Löffel, einmal für die Servietten. Jeder Teller gibt dabei einen
+Ton von „Stille Nacht“. Regeln: `tischdecken_spiel.dart`, Bilder: `bild/tischdecken.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gaeste` | acht, in der Reihenfolge der Stühle; `ich` bekommt einen Hut statt eines Gesichts |
+| `fenster` | je `id` (`dritter`, `zweiter`, `links`, `rechts`, `unten`, `keller`), `leute`, `ding` (`klavier`, `kessel`) und `text` |
+| `anfang`, `zuwenig`, `mitte`, `hocker`, `stimmt` | am Anfang, wenn jemand fehlt, wenn nur die Mitte leer ist, wenn einer am Hocker steht, wenn es stimmt |
+| `loeffel`, `servietten`, `gedeckt` | was als Nächstes dran ist, und wenn alles liegt |
+
+## `zweimonde`: eine Figur, zwei Orte
+
+Ein Theater aus Pappe steht offen wie ein Puppenhaus, davor eine Mondfigur im Frack. Wer sie wann gesehen hat, steht unten, und man stellt sie
+der Reihe nach dorthin (ziehen oder ins Zimmer tippen) und dreht sie um (antippen), bis der Bauch so zeigt, wie es jemand gesehen hat. An der
+Wand hängt dann ein Zettel, und eine Spur führt vom letzten Ort zum nächsten. Bei der letzten Beobachtung müsste sie zur selben Zeit an zwei
+Orten sein: Sie rutscht zurück und wackelt. Wer noch einmal zieht, zieht eine zweite von ihr ab. Zum Schluss tippt man den Ort an, an dem auch
+früher schon der andere war, und aus einer Spur werden zwei. Regeln: `zweimonde_spiel.dart`, Bilder: `bild/zweimonde.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `sichtungen` | mindestens vier nach der Zeit, je `id` (wer es war), `um` (`21.15`), `ort` (`fundus`, `foyer`, `garderobe`, `saal`, `buehne`, `heizung`, `unten`, `strasse`), `bauch` (`links`, `rechts`), `text` und `gut`, wenn sie dort richtig steht |
+| `anfang`, `falsch`, `seite` | am Anfang, am falschen Ort, falsch herum |
+| `zugleich`, `doppelt`, `welche`, `nein`, `zwei` | sie kann nicht an zwei Orten sein, es sind zwei, die letzte Frage, die falsche Antwort, wenn sich die Wege trennen |
+
+`bauen.py` prüft, dass die letzten beiden zur selben Zeit und verschieden herum sind und dass genau eine frühere auch schon der andere war.
+
+## `krapfen`: in einem ist Senf
+
+Eine Reihe Krapfen liegt auf einem Blech, dahinter steht jemand und weiß, in welchem der Senf ist. Man legt einen nach dem anderen vor sich auf
+die Serviette (antippen oder ziehen) und isst ihn in drei Bissen; beim ersten sieht man die Füllung. Wer in den falschen beißt, dem laufen die
+Augen, und es kommt ein neues Blech in derselben Reihenfolge. Zwei Wege führen hin: die Hinweise, und das Gesicht dahinter, denn sobald man den
+falschen in der Hand hat, sieht es zur Decke. Geschafft ist es, wenn nur noch der eine daliegt. Ein Tipp auf die Person wiederholt die Hinweise.
+Regeln: `krapfen_spiel.dart`, Bilder: `bild/krapfen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer dahinter steht; `aussehen` geht vor, wenn er heute etwas anderes trägt |
+| `krapfen` | drei bis sieben, je `id` (zugleich das Bild: `zucker`, `glasur`, `streusel`, `ohne`, `kirsche`, `schoko`, `kokos`) und `text`, wenn er aufgegessen ist |
+| `senf` | in welchem er ist; nur dieser hat keinen `text` |
+| `anfang`, `pech`, `neu`, `uebrig` | die Hinweise, der Biss in den Senf, das neue Blech, wenn nur noch einer daliegt |
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt

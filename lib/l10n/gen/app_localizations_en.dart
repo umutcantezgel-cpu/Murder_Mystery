@@ -16568,6 +16568,58 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_zweimonde_auftrag => 'Put the figure where it was seen.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Drag the figure into a room. Tap it and it turns round.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'This is the right place, but the figure is facing the wrong way. Tap it.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'This is where the figure belongs.';
+
+  @override
+  String get handgriff_tischdecken_auftrag =>
+      'Lay the table for everyone who is coming.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Look in the windows to see who lives there. Then put out plates and ring the bell.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster =>
+      'Have a look who lives here.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin =>
+      'There is still a plate missing here.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'This plate is one too many.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Everything is in place. Ring the bell.';
+
+  @override
+  String get handgriff_krapfen_auftrag =>
+      'Eat them all, except the one with mustard.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tap a doughnut and it is in front of you. Tap again and you take a bite.';
+
+  @override
+  String get handgriff_krapfen_erst =>
+      'Finish the one you have bitten into first.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'This one is safe to eat.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Whose hand was that?';
 
   @override

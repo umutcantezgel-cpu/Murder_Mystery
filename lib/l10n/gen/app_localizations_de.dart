@@ -16619,6 +16619,56 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_zweimonde_auftrag =>
+      'Stell die Figur dorthin, wo man sie gesehen hat.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
+
+  @override
+  String get handgriff_tischdecken_auftrag =>
+      'Deck den Tisch für alle, die kommen.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Alles steht. Läute die Glocke.';
+
+  @override
+  String get handgriff_krapfen_auftrag =>
+      'Iss alle, nur nicht den mit dem Senf.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
+
+  @override
+  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override

@@ -62,10 +62,19 @@ import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
 import 'package:mordakte/handgriffe/augen.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fragestreifen.dart';
+import 'package:mordakte/handgriffe/bild/krapfen.dart';
+import 'package:mordakte/handgriffe/bild/zweimonde.dart';
 import 'package:mordakte/handgriffe/bild/milchglas.dart';
 import 'package:mordakte/handgriffe/bild/steckdosen.dart';
 import 'package:mordakte/handgriffe/fragestreifen.dart';
 import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
+import 'package:mordakte/handgriffe/krapfen.dart';
+import 'package:mordakte/handgriffe/krapfen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/tischdecken.dart';
+import 'package:mordakte/handgriffe/tischdecken.dart';
+import 'package:mordakte/handgriffe/tischdecken_spiel.dart';
+import 'package:mordakte/handgriffe/zweimonde.dart';
+import 'package:mordakte/handgriffe/zweimonde_spiel.dart';
 import 'package:mordakte/handgriffe/milchglas.dart';
 import 'package:mordakte/handgriffe/milchglas_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen.dart';
@@ -792,6 +801,115 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'tischdecken') {
+        final zustand = t.state(find.byType(TischDecken)) as dynamic, spiel = zustand.spiel as DeckSpiel, plan = zustand.plan as Deckplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (final f in plan.scheibe) {
+          await t.tapAt(f.center * u);
+          await _ruhe(t, 12);
+        }
+        for (var i = 0; i < 6; i++) {
+          await t.tapAt(plan.platz[i] * u);
+          await _ruhe(t, 6);
+        }
+        final zug = await t.startGesture(plan.stapel * u);
+        await zug.moveTo(plan.platz[6] * u + const Offset(8, 8));
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_01');
+        await zug.up();
+        for (final i in const [7, 8]) {
+          await t.tapAt(plan.platz[i] * u);
+          await _ruhe(t, 6);
+        }
+        await t.tapAt(plan.glocke * u);
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_02');
+        for (var runde = 0; runde < 2; runde++) {
+          final g = await t.startGesture(plan.platz[0] * u);
+          for (final i in const [0, 2, 4, 7, 5, 3, 1, 6, 8]) {
+            await g.moveTo(plan.platz[i] * u);
+            await _ruhe(t, 3);
+            if (i == 5 && runde == 1) await _bild(t, '${id}_03');
+          }
+          await g.up();
+          await _ruhe(t, 6);
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_04');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'zweimonde') {
+        final zustand = t.state(find.byType(ZweiMonde)) as dynamic, spiel = zustand.spiel as MondSpiel, plan = zustand.plan as Mondplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (final x in spiel.sichtungen.take(spiel.sichtungen.length - 1)) {
+          await t.tapAt(plan.raum[x.ort]!.center * u);
+          await _ruhe(t, 24);
+          if (spiel.n == 0 || spiel.dran == x) {
+            await t.tapAt((plan.stand(x.ort) - Offset(0, plan.puppe * 0.5)) * u);
+            await _ruhe(t, 24);
+          }
+          if (spiel.n == 3) await _bild(t, '${id}_01');
+        }
+        final o = spiel.sichtungen.last.ort, von = plan.stand(spiel.ort!) - Offset(0, plan.puppe * 0.5), nach = plan.stand(o) - Offset(0, plan.puppe * 0.5);
+        await _ruhe(t, 90);
+        for (final n in const [2, 3]) {
+          final g = await t.startGesture(von * u);
+          await g.moveTo(Offset.lerp(von, nach, 0.3)! * u);
+          await _ruhe(t, 8);
+          await g.moveTo(Offset.lerp(von, nach, 0.6)! * u);
+          await _ruhe(t, 8);
+          if (n == 3) await _bild(t, '${id}_03');
+          await g.moveTo(nach * u);
+          await g.up();
+          await _ruhe(t, 24);
+          await _bild(t, '${id}_0${n == 2 ? 2 : 4}');
+        }
+        await t.tapAt(plan.raum['saal']!.center * u);
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_05');
+        return;
+      }
+      if (s['handgriff'] == 'krapfen') {
+        final zustand = t.state(find.byType(KrapfenEssen)) as dynamic, spiel = zustand.spiel as KrapfenSpiel, plan = zustand.plan as Krapfenplan, u = zustand.einheit as double;
+        Future<void> iss(int i, {int bisse = 3}) async {
+          await t.tapAt(plan.platz(i) * u);
+          await _ruhe(t, 14);
+          for (var n = 0; n < bisse; n++) {
+            await t.tapAt(plan.serviette * u);
+            await _ruhe(t, 10);
+          }
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await iss(0, bisse: 1);
+        await _bild(t, '${id}_01');
+        await t.tapAt(plan.serviette * u);
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_02');
+        await t.tapAt(plan.serviette * u);
+        await _ruhe(t, 10);
+        final g = await t.startGesture(plan.platz(spiel.senf) * u);
+        await g.moveTo((plan.platz(spiel.senf) + const Offset(0, 9)) * u);
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_03');
+        await g.moveTo(plan.serviette * u);
+        await g.up();
+        await _ruhe(t, 14);
+        await t.tapAt(plan.serviette * u);
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_04');
+        await _ruhe(t, 90);
+        for (var i = 0; i < spiel.reihe.length; i++) {
+          if (i != spiel.senf) await iss(i);
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_05');
         return;
       }
       if (s['handgriff'] == 'steckdosen') {

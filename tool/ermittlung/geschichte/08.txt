@@ -317,27 +317,63 @@ Ein weißes Tuch, frisch gebügelt, und acht Stühle. Es sieht aus wie eine Büh
 # Die Teller hinstellen
 = Put out the plates
 
-@raetsel r_teller8 art=auswahl
+@raetsel r_teller8 art=handgriff
 # Wie viele Teller?
 = How many plates?
-Im ersten Stock wohnen links Herr Petersen und rechts eine Ärztin. Im zweiten wohnt ein Klavier mit einer Dame. Im dritten wohnen eine Mutter und ihr Sohn. Unten wohnt Herr Kubin. Der Heizkessel isst nicht mit. Dazu Marlies, dazu du. Und dann einen mehr.
+Deck die Tafel. Für jeden, und dann einen mehr.
+= Lay the table. One for everybody, and then one more.
+? Im ersten Stock wohnen links Herr Petersen und rechts eine Ärztin. Im zweiten wohnt ein Klavier mit einer Dame. Im dritten wohnen eine Mutter und ihr Sohn. Unten wohnt Herr Kubin. Der Heizkessel isst nicht mit. Dazu Marlies, dazu du. Und dann einen mehr.
 = On the first floor there is Mr. Petersen on the left and a doctor on the right. On the second floor lives a piano with a lady. On the third live a mother and her son. Downstairs lives Mr. Kubin. The boiler won’t be eating. Then Marlies, then you. And then one more.
-$ loesung: [3]
-+optionen
-Sieben Teller
-= Seven plates
-Acht Teller
-= Eight plates
-Neun Teller
-= Nine plates
-Zehn Teller
-= Ten plates
 ? Sechs Leute wohnen im Haus. Das Klavier zählt nicht, obwohl Frau Sommerfeld das anders sieht.
 = Six people live in the building. The piano doesn’t count, although Mrs. Sommerfeld sees that differently.
 ? Sechs im Haus, dazu ihr beide. Und einen mehr.
 = Six in the building, plus the two of you. And one more.
 ! Neun Teller, neun Löffel, neun warme Servietten. Den letzten Teller stellst du in die Mitte, denn du weißt ja nicht, für wen er ist.
 = Nine plates, nine spoons, nine warm napkins. You put the last plate in the middle, because you don’t know who it is for.
+$ handgriff: "tischdecken"
+$ gaeste: ["petersen","yilmaz","sommerfeld","brenner","milo","kubin","marlies","ich"]
++anfang
+Du gehst in Gedanken durchs Haus, Stock für Stock. Wer wohnt da eigentlich?
+= In your mind you walk through the building, floor by floor. Who actually lives here?
++fenster dritter leute=brenner,milo
+Im dritten Stock Frau Brenner und Milo. Bei ihnen brennt noch die Lampe am Tisch.
+= On the third floor, Mrs. Brenner and Milo. The lamp on their table is still on.
++fenster zweiter leute=sommerfeld ding=klavier
+Im zweiten Frau Sommerfeld mit dem Klavier. Sie sagt, es gehört zur Familie.
+= On the second, Mrs. Sommerfeld and her piano. She says it’s part of the family.
++fenster links leute=petersen
+Im ersten Stock links Herr Petersen. Auf seinem Herd steht ein Topf für eine Person.
+= On the first floor, on the left, Mr. Petersen. On his stove there is a pot for one.
++fenster rechts leute=yilmaz
+Rechts Frau Doktor Yilmaz. Die Tasche steht gepackt neben der Tür, wie immer.
+= On the right, Doctor Yilmaz. Her bag is packed and standing by the door, as always.
++fenster unten leute=kubin
+Unten Herr Kubin. Voriges Jahr hat er den Gummibaum mitgebracht.
+= Downstairs, Mr. Kubin. Last year he brought the rubber plant along.
++fenster keller ding=kessel
+Und im Keller der Heizkessel. Er gluckert, wenn man ihn zählt.
+= And in the cellar, the boiler. It gurgles when you count it.
++zuwenig
+Marlies sieht über die Tafel und zählt stumm mit den Fingern. Da fehlt noch jemand.
+= Marlies looks along the table, counting silently on her fingers. Somebody is still missing.
++mitte
+„Und dann einen mehr“, sagt Marlies. Alle Stühle sind besetzt. Aber in der Mitte ist noch Platz.
+= “And then one more,” says Marlies. Every chair is taken. But there is still room in the middle.
++hocker
+Der Hocker gehört zum Klavier. Und das Klavier isst nicht mit.
+= The stool belongs to the piano. And the piano won’t be eating.
++stimmt
+Marlies zählt nach. Dann noch einmal, weil es so schön ist.
+= Marlies counts them. Then she counts them again, because it’s so nice.
++loeffel
+Jetzt die Löffel. Fahr mit der Hand einmal um die Tafel.
+= Now the spoons. Run your hand once around the table.
++servietten
+Und die Servietten, solange sie noch warm sind.
+= And the napkins, while they’re still warm.
++gedeckt
+Marlies hat aufgehört zu rühren. Sie summt das Lied zu Ende.
+= Marlies has stopped stirring. She hums the song to the end.
 
 @ereignis sechs8 wenn=raetsel:r_teller8,gruss:marlies gibt=f_satz8 zu=vor_der_tafel
 # Sechs Uhr

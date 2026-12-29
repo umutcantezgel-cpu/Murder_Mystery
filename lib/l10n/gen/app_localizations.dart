@@ -26753,6 +26753,90 @@ abstract class L {
   /// **'höchstens {watt} W'**
   String handgriff_steckdosen_schild(String watt);
 
+  /// Pappfigur in ein aufgeschnittenes Theater stellen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell die Figur dorthin, wo man sie gesehen hat.'**
+  String get handgriff_zweimonde_auftrag;
+
+  /// Erste Hilfe bei der Pappfigur im Theater
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.'**
+  String get handgriff_zweimonde_hilfe;
+
+  /// Die Pappfigur steht im richtigen Zimmer, aber falsch herum
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.'**
+  String get handgriff_zweimonde_drehen;
+
+  /// Tipp bei der Pappfigur, ein Zimmer leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier muss die Figur stehen.'**
+  String get handgriff_zweimonde_tipp;
+
+  /// Einen Tisch decken
+  ///
+  /// In de, this message translates to:
+  /// **'Deck den Tisch für alle, die kommen.'**
+  String get handgriff_tischdecken_auftrag;
+
+  /// Erste Hilfe beim Tischdecken
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.'**
+  String get handgriff_tischdecken_hilfe;
+
+  /// Tipp beim Tischdecken, ein Fenster leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh nach, wer hier wohnt.'**
+  String get handgriff_tischdecken_tipp_fenster;
+
+  /// Tipp beim Tischdecken, ein Platz leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt noch ein Teller.'**
+  String get handgriff_tischdecken_tipp_hin;
+
+  /// Tipp beim Tischdecken, ein Teller leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Teller ist zu viel.'**
+  String get handgriff_tischdecken_tipp_weg;
+
+  /// Tipp beim Tischdecken, die Glocke leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Alles steht. Läute die Glocke.'**
+  String get handgriff_tischdecken_tipp_glocke;
+
+  /// Krapfen in einer Reihe, in einem ist Senf
+  ///
+  /// In de, this message translates to:
+  /// **'Iss alle, nur nicht den mit dem Senf.'**
+  String get handgriff_krapfen_auftrag;
+
+  /// Erste Hilfe bei den Krapfen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.'**
+  String get handgriff_krapfen_hilfe;
+
+  /// Man tippt einen anderen Krapfen an, obwohl schon einer angebissen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Erst aufessen, was angebissen ist.'**
+  String get handgriff_krapfen_erst;
+
+  /// Tipp bei den Krapfen, einer leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Den hier kannst du essen.'**
+  String get handgriff_krapfen_tipp;
+
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///
   /// In de, this message translates to:

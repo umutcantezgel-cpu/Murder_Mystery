@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
+import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/blinken_spiel.dart';
 import 'package:mordakte/handgriffe/gebote_spiel.dart';
@@ -253,6 +254,24 @@ void main() {
       final zuviel = [for (final a in frei) for (final b in frei) if (a < b && fest + s.geraete[a].watt + s.geraete[b].watt > s.grenze) {a, b}];
       expect(zuviel, [s.loesung], reason: '${szene['grenze']} ${szene['geraete']}');
       expect(s.geraete.every((g) => g.watt > 0 && (g.fest || g.text.isNotEmpty) && fest + (g.fest ? 0 : g.watt) <= s.grenze), isTrue, reason: '${szene['geraete']}');
+    }
+    for (final (_, _, szene) in alle('krapfen')) {
+      final s = KrapfenSpiel(szene), n = s.reihe.length, saetze = szene.text('anfang').split(RegExp(r'(?<=[.:“]) (?=[A-Z])')).map((x) => x.toLowerCase());
+      int wo(String satz) => s.reihe.indexWhere((k) => satz.contains(const {'zucker': 'mit zucker', 'glasur': 'der weiße', 'schoko': 'mit schokolade', 'streusel': 'der bunte', 'ohne': 'ohne alles', 'kirsche': 'der kirsche', 'kokos': 'mit kokos'}[k.id]!));
+      bool passt(int i) => saetze.every((x) {
+        final j = wo(x), rand = i == 0 || i == n - 1;
+        if (x.startsWith('er liegt am rand')) return rand;
+        if (x.startsWith('er liegt nicht am rand')) return !rand;
+        if (j < 0) return true;
+        if (x.startsWith('neben ihm')) return (i - j).abs() == 1;
+        if (x.contains('nicht neben ihm')) return i != j && (i - j).abs() != 1;
+        if (x.endsWith('ist es nicht.')) return i != j;
+        if (x.contains('weiter links als')) return i < j;
+        if (x.contains('weiter rechts als')) return i > j;
+        return true;
+      });
+      expect([for (var i = 0; i < n; i++) if (passt(i)) i], [s.senf], reason: '${szene['anfang']} ${[for (final k in s.reihe) k.id]}');
+      expect([for (final (i, k) in s.reihe.indexed) k.text.isEmpty == (i == s.senf)], everyElement(isTrue));
     }
     for (final (_, _, szene) in alle('drahtschatten')) {
       expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));
