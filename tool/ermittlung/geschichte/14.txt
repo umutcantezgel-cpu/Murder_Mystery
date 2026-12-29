@@ -481,7 +481,7 @@ Iss alle, nur nicht den mit dem Senf.
 = “The one with nothing on!” cries Milo. “Because everybody trusts that one.” He casually slides the plate over to the Man with the Parting, who eats the whole thing. “Good,” he says.
 $ handgriff: "krapfen"
 $ wer: "milo"
-$ aussehen: {"coat": "#24426b", "skin": "#f0cfb2", "hair": "#5b3a22", "hat": "cap", "headColor": "#22324a", "build": "child", "gender": "m", "clothing": "Blaue Jacke, Pullover", "feature": "bartlos, Sommersprossen"}
+$ aussehen: {"coat": "#24426b", "skin": "#f0cfb2", "hair": "#5b3a22", "hat": "cap", "headColor": "#22324a", "build": "child", "gender": "m", "clothing": "Jacke,Pullover", "feature": "bartlos,Sommersprossen"}
 $ senf: "ohne"
 +anfang
 Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“
