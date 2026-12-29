@@ -126,8 +126,8 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
-  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus**,
-  das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
+  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf Sendung**, **Ohrenzeuge**,
+  **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
 - **Partyspiele**: **Gesucht!**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge**
   (Abschnitt 3.3).
 
@@ -250,6 +250,15 @@ Tonband, das die Wagen in die Irre führt. Zwei bis fünf Leute spielen es am ei
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
 Fragen. Mit Kopfhörern hörst du auch, ob jemand links oder rechts geht. Stimmt alles, geht das Licht an. Ist der Ton
 aus, steht unter dem Raum, was gerade zu hören wäre.
+
+**Blinde Passagiere:** Du bist Zahlmeister auf dem Dampfer Kormoran. Beim Abendessen sitzen Leute ohne Fahrkarte am Tisch,
+und wer keine Karte hat, sagt etwas Falsches. Tippe die Gäste an und höre ihnen zu: Jeder Beruf weiß etwas anderes, der
+Pianist über seine Nachbarn, die Wahrsagerin über alle. Schreib dir an die Plätze, was du glaubst, und sag **Die Fahrkarte,
+bitte!**, wenn du sicher bist. Jeder Tisch ist neu ausgelost und geht ohne Raten auf. Wer erwischt wird, gesteht, warum, und
+darf anheuern: Dann hilft dir das Talent dieser Person an den nächsten Abenden. Zwischen den Abenden legst du auf der
+Seekarte den Kurs fest, kaufst am Kiosk ein, schälst Kartoffeln oder gehst an Land. Zu Unrecht gefragt kostet einen Anker
+Geduld, sind alle weg, geht es ab in die Kombüse. Vier Routen zwischen drei und zwölf Abenden, zwölf Windstärken, dazu der
+**Tisch des Tages** und einzelne Tische für zwischendurch.
 
 **Das Puppenhaus:** Sechs Zimmer, vier Uhrzeiten, und eine Puppe lügt. Finde heraus, wer es war. Du kannst auch selbst
 eine Nacht planen und sie Freunden schicken.
