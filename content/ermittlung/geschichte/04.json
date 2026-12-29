@@ -2427,33 +2427,59 @@
   },
   {
    "id": "r_bogen4",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Vier Stücke, vier Zeiten",
-   "text": [
-    "Unter jedem Stück steht jetzt, wann es ans Licht kam. „We leave out is no“ lag achtzehnhunderteinundneunzig unter einer Serviette. „We“ bekam Brandt. „Never lie. We“ und „only cut. What“ kamen erst in diesem Herbst. Welche zwei Aussagen sind sicher?"
-   ],
+   "text": [],
    "hilfen": [
+    "Papier wird am Licht gelb. Halt ein Blatt aus dem Fächer darüber: Beim richtigen Jahr siehst du das Loch nicht mehr.",
     "Lies den Bogen von links nach rechts und dann die Zeiten darunter. Passt die Reihenfolge zusammen?",
     "„We never lie. We only cut.“ Wann kam dieser Satz zum ersten Mal ganz ans Licht?",
     "Sicher ist, was man an den Stücken ablesen kann: die Mitte zuerst und der Wahlspruch zuletzt."
    ],
    "geloest": [
-    "„Wir lügen nie. Wir schneiden nur“, liest Merle. „So etwas hängt man sich ins Büro. So etwas verschenkt man nicht.“ Sie rückt das Tuch gerade. „Außer, man macht den Laden zu.“"
+    "„Wir lügen nie. Wir schneiden nur“, liest Merle. „So etwas hängt man sich ins Büro. So etwas verschenkt man nicht.“ Sie rückt das Tuch gerade. „Außer, man macht den Laden zu.“",
+    "Neunzehnhundertsiebenundzwanzig. Da bekam Brandt den eigenen Schattenriss, mit Sonnenbrand. Und mit ihm das erste Wort.",
+    "Noch ganz hell. Dieses Stück lag bis zu diesem Herbst in einem Ritterhelm.",
+    "Auch wie neu. Unter Samt wird man nicht alt.",
+    "Das gelbste von allen. Achtzehnhunderteinundneunzig lag es unter einer Serviette, und seitdem ist es am Licht."
    ],
    "gibt": [
     "a4_wahlspruch"
    ],
-   "loesung": [
-    0,
-    2
-   ],
-   "optionen": [
-    "Das älteste Stück stammt aus der Mitte des Bogens",
-    "Mr Crane hat sich beim Schneiden vertan",
-    "Den Wahlspruch hat das Kontor bis zu diesem Herbst für sich behalten",
-    "Die Stücke, die noch fehlen, sind verbrannt",
-    "Vale hatte die anderen Stücke und hat sie verloren"
-   ]
+   "szene": {
+    "titel": "Vier Stücke, vier Zeiten",
+    "auftrag": "Leg das vierte Stück an. Dann frag das Papier nach seinem Alter.",
+    "handgriff": "kerbzettel",
+    "spalten": 4,
+    "lose": 1,
+    "rest": true,
+    "wappen": true,
+    "jahre": "1891,1909,1927,1961,0",
+    "anfang": "Merle hält den Atem an. „Dreh es, bis der Zacken passt“, sagt sie. „Und bitte nicht niesen.“",
+    "stuecke": [
+     {
+      "text": "We",
+      "jahr": 1927
+     },
+     {
+      "text": "never lie. We",
+      "jahr": 0
+     },
+     {
+      "text": "only cut. What",
+      "jahr": 0
+     },
+     {
+      "text": "we leave out is no",
+      "jahr": 1891,
+      "sagt": "Der Zacken greift. Merle atmet wieder."
+     }
+    ],
+    "faecher": "Merle klappt einen Fächer aus altem Papier auf. „Am Licht wird Papier gelb“, sagt sie. „Halt die Löcher darüber. Wenn du das Loch nicht mehr siehst, stimmt das Jahr.“",
+    "zuerst": "Das älteste Stück stammt aus der Mitte des Bogens.",
+    "zuletzt": "Den Wahlspruch hat das Kontor bis zu diesem Herbst für sich behalten."
+   },
+   "funde": {}
   },
   {
    "id": "r_block",

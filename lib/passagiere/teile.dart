@@ -9,6 +9,7 @@ import '../ui/widgets/portrait.dart';
 import '../unruh/bild/holz.dart';
 import 'abend.dart';
 import 'reise.dart';
+import 'stimme.dart';
 import 'tafel.dart';
 import 'tisch.dart';
 import 'vorrat.dart';
@@ -98,15 +99,47 @@ class Blatt extends StatelessWidget {
   );
 }
 
-/// Kapitänin Mewes und was sie sagt.
-class Kapitaenswort extends StatelessWidget {
-  const Kapitaenswort(this.text, {super.key, this.streng = false, this.unten});
+/// Kapitänin Mewes und was sie sagt, auch zum Hören. Was weiter unten auf der Seite noch von ihr steht, kommt in [danach].
+/// Mit [einmal] sagt sie einen Satz nur beim ersten Mal, etwa Hinweise, die am Tisch immer wieder dastehen.
+class Kapitaenswort extends StatefulWidget {
+  const Kapitaenswort(this.text, {super.key, this.streng = false, this.einmal = false, this.danach = const [], this.unten});
   final String text;
-  final bool streng;
+  final bool streng, einmal;
+  final List<String> danach;
   final Widget? unten;
 
   @override
+  State<Kapitaenswort> createState() => _KapitaenswortState();
+}
+
+class _KapitaenswortState extends State<Kapitaenswort> {
+  KapitaensstimmeState? _stimme;
+
+  @override
+  void initState() {
+    super.initState();
+    _stimme = Kapitaensstimme.von(context);
+    _sag();
+  }
+
+  @override
+  void didUpdateWidget(Kapitaenswort alt) {
+    super.didUpdateWidget(alt);
+    if (alt.text != widget.text) _sag();
+  }
+
+  @override
+  void dispose() {
+    _stimme?.fertig(this);
+    super.dispose();
+  }
+
+  // Wer streng schaut, räuspert sich erst: Das Signalhorn soll vorbei sein.
+  void _sag() => _stimme?.sag(this, [widget.text, ...widget.danach], einmal: widget.einmal, warte: Duration(milliseconds: widget.streng ? 900 : 350));
+
+  @override
   Widget build(BuildContext context) {
+    final Kapitaenswort(:streng, :text, :unten) = widget;
     final breit = MRahmen.doppelseite(context), g = breit ? 92.0 : 64.0;
     return Semantics(
       liveRegion: true,

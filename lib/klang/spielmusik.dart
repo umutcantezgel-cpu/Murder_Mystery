@@ -24,6 +24,8 @@ const Map<String, Klangbild> spielKlang = {
   passagiereAmTisch: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersaal', pausen: true),
   passagiereImSturm: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersturm', pausen: true),
   passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
+  '/maulwurf': _maulwurf,
+  '/maulwurf/runde': _maulwurf,
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -68,6 +70,8 @@ const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaer
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
 const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
+/// Hier wird geflüstert und gestritten: leise, mit Pausen.
+const _maulwurf = Klangbild(musik: 'spiel_alibi', pegel: 0.45, atmosphaere: 'atmo_buero', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _wette = Klangbild(musik: 'spiel_wette', pegel: 0.65, atmosphaere: null);
 const _sendung = Klangbild(musik: 'spiel_sendung', pegel: 0.75, atmosphaere: null);
 const _unruh = Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.7, atmosphaere: null);

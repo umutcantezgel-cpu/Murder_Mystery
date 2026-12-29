@@ -228,7 +228,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
           if (widget.onRadio != null)
             MKnopf(text: l.geschichte_einschalten, icon: Icons.radio_rounded, onPressed: widget.onRadio)
           else if (widget.onWeiter != null)
-            MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: widget.onWeiter),
+            MKnopf(text: l.ermittlung_naechstes, taste: 'E', icon: Icons.chevron_right_rounded, onPressed: widget.onWeiter),
         ],
       ),
     );
@@ -238,6 +238,8 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
           final k? when widget.onRadio == null && MediaQuery.textScalerOf(context).scale(10) <= 15 => _spaeter(
               0.74,
               GestureDetector(
+                // Vorgelesen wird nur der Knopf daneben.
+                excludeFromSemantics: true,
                 onTap: widget.onWeiter,
                 child: ExcludeSemantics(
                   child: AnimatedBuilder(

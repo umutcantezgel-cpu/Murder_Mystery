@@ -146,8 +146,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
     _nachVorn((_vorn.value + v * 0.16).round(), schwung: v);
   }
 
-  void _drehe(PointerSignalEvent e) {
-    if (e is! PointerScrollEvent) return;
+  void _drehe(PointerScrollEvent e) {
     _rad += e.scrollDelta.dx.abs() > e.scrollDelta.dy.abs() ? e.scrollDelta.dx : e.scrollDelta.dy;
     if (_rad.abs() < 40) return;
     _nachVorn(_nummer + (_rad > 0 ? 1 : -1));
@@ -411,7 +410,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
                   top: _handOben - 20,
                   bottom: 0,
                   child: Listener(
-                    onPointerSignal: _drehe,
+                    onPointerSignal: (e) => nimmRad(e, _drehe),
                     child: GestureDetector(
                       key: const ValueKey('hand'),
                       behavior: HitTestBehavior.opaque,
@@ -448,7 +447,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
                 Positioned.fill(
                   child: Listener(
                     behavior: HitTestBehavior.deferToChild,
-                    onPointerSignal: _drehe,
+                    onPointerSignal: (e) => nimmRad(e, _drehe),
                     child: AnimatedBuilder(
                       animation: _vorn,
                       builder: (context, _) {

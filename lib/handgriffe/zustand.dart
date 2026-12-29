@@ -211,11 +211,7 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
             _unten = null;
             verwerfe();
           },
-          onPointerSignal: onRad == null
-              ? null
-              : (e) {
-                  if (e is PointerScrollEvent) onRad(e.scrollDelta.dy);
-                },
+          onPointerSignal: onRad == null ? null : (e) => nimmRad(e, (e) => onRad(e.scrollDelta.dy)),
           child: RepaintBoundary(child: CustomPaint(key: flaechenKey, painter: maler(), size: Size.infinite)),
         ),
       );

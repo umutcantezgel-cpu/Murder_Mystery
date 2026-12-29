@@ -150,7 +150,7 @@ class _FundeTischState extends State<FundeTisch> with SingleTickerProviderStateM
             child: Center(
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: breit ? 360 : double.infinity),
-                child: MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, breit: true, onPressed: _weiter),
+                child: MKnopf(text: l.ermittlung_weiter, taste: 'E', icon: Icons.chevron_right_rounded, breit: true, onPressed: _weiter),
               ),
             ),
           ),

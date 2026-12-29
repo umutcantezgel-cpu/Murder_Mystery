@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../ohrenzeuge/band.dart' show Satz;
 import 'film.dart';
 import 'noten.dart' show satz;
@@ -46,7 +48,15 @@ class Abend {
   /// Szene (ab 0) und Schlag, die auf dem Plakat zu sehen sind.
   (int, double) plakat = (0, 8);
 
-  static Abend lies(int nr, String text) {
+  /// Wo sich ein Bild eingeschlichen hat, das niemand gedreht hat: Streifen, Blatt, welches Bild, Platz und Größe des Vogels darauf.
+  ({Streifen streifen, String blatt, int nr, double x, double y, double g})? zuviel;
+
+  /// „Wer war es?“: wen man fragen kann und was dagegen spricht. Nur bei [taeter] stimmt es.
+  final List<(String, Satz)> verdacht = [];
+  String taeter = '';
+
+  /// Beim Dreh ([dreh]) steht in jeder Szene ein Drehbuch mit Klappen.
+  static Abend lies(int nr, String text, {bool dreh = false}) {
     final a = Abend(nr);
     List<Rede>? rede;
     var ort = Ort.saal;
@@ -56,6 +66,7 @@ class Abend {
     }
 
     Szenenleser? leser;
+    var fragt = false;
     for (final roh in text.split('\n')) {
       final z = roh.trim();
       if (z.isEmpty || z.startsWith('//')) continue;
@@ -63,6 +74,7 @@ class Abend {
         final t = z.substring(3).split(' ');
         rede = null;
         leser = null;
+        fragt = false;
         switch (t.first) {
           case 'davor':
             rede = a.davor;
@@ -70,6 +82,9 @@ class Abend {
             rede = a.danach;
           case 'schluss':
             rede = a.schluss;
+          case 'wer':
+            a.taeter = t[1];
+            fragt = true;
           case 'szene':
             final s = Szene(t[1], t[2]);
             a.film.add(s);
@@ -80,7 +95,12 @@ class Abend {
         continue;
       }
       if (leser != null) {
-        leser.lies(z);
+        dreh ? leser.merke(z) : leser.lies(z);
+        continue;
+      }
+      if (fragt) {
+        final i = z.indexOf(' ');
+        a.verdacht.add((z.substring(0, i), satz(z.substring(i + 1))));
         continue;
       }
       if (rede != null) {
@@ -111,12 +131,29 @@ class Abend {
           // leuchttisch <Szene> <ab> <weite> <Bilder> <Schnitt vor Bild> <fehlt>
           final t = z.split(' ');
           a.tisch = Leuchttisch(stueck(t, int.parse(t[4]), double.parse(t[3])), int.parse(t[5]), int.parse(t[6]));
+        case 'zuviel':
+          // zuviel <Szene> <Blatt> <ab> <weite> <Bilder> <welches> <x> <y> <Größe>
+          final t = rest.split(' ');
+          a.zuviel = (
+            streifen: (szene: int.parse(t[0]) - 1, ab: double.parse(t[2]), weite: double.parse(t[3]), zahl: int.parse(t[4]), verkehrt: false),
+            blatt: t[1],
+            nr: int.parse(t[5]) - 1,
+            x: double.parse(t[6]),
+            y: double.parse(t[7]),
+            g: double.parse(t[8]),
+          );
         case 'falsch':
           // falsch <Szene> <ab> [verkehrt]
           final t = z.split(' '), l = a.tisch!;
           l.falsche.add(stueck(t, l.fehlt, l.streifen.weite));
         default:
           throw FormatException('Abend $nr: $z');
+      }
+    }
+    // In der Datei steht das Blatt, das am besten passt, zuerst. Auf dem Pult soll man es suchen.
+    if (!dreh) {
+      for (final (i, s) in a.film.indexed) {
+        s.pult = [...s.pult]..shuffle(math.Random(nr * 31 + i * 7));
       }
     }
     return a;

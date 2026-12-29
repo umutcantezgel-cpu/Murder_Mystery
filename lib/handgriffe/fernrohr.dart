@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -207,7 +206,7 @@ class _FernrohrState extends AufgabeZustand<Fernrohr> {
         _ => null,
       },
       szene: Listener(
-        onPointerSignal: (e) => e is PointerScrollEvent ? _stelle(-e.scrollDelta.dy / 1400) : null,
+        onPointerSignal: (e) => nimmRad(e, (e) => _stelle(-e.scrollDelta.dy / 1400)),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onPanUpdate: (d) {

@@ -64,4 +64,9 @@ const stiftfarben = [
   Color(0xFF128787),
   Color(0xFFCB3F78),
   Color(0xFF6E4A2B),
+  // Ab hier nur an der großen Tafel (`lib/maulwurf/`).
+  Color(0xFF8C8F1C),
+  Color(0xFF55616E),
+  Color(0xFF4F9FCB),
+  Color(0xFF8E1F45),
 ];

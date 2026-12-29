@@ -1,0 +1,196 @@
+titel Der warme Ofen // The Warm Stove
+folge Zweiter Teil: Alle Schatten sind da // Part Two: All the Shadows Are In
+plakat 2 30
+zuviel 2 donau 20 3 8 3 0.86 0.3 0.42
+
+== davor
+ort strasse
+erzaehler: Donnerstag, der vierzehnte März. Es hat die ganze Nacht geregnet, und im Kino ist es warm. // Thursday, the fourteenth of March. It has rained all night, and the cinema is warm.
+ort kassa
+kment: Wer hat hier geheizt? Kohle wächst nicht auf dem Teppich. // Who lit the stove? Coal does not grow on the carpet.
+leni: Ich bin seit zehn Minuten da. Der Ofen ist seit Stunden an. // I have been here for ten minutes. The stove has been on for hours.
+kratochwil: Seit Mitternacht. Das sieht man an der Asche. Jemand hat nachgelegt, zweimal, und sehr ungeschickt. // Since midnight. You can tell by the ashes. Someone put more coal on, twice, and very clumsily.
+ort dahinter
+poldi: Ich bin offiziell beim Zahnarzt. Im Funkhaus haben alle sehr schlechte Zähne, seit Sie hier drehen. // Officially I am at the dentist. Everyone at the radio station has had terrible teeth since you started shooting here.
+vilma: Heute brauche ich eine Nacht. Eine Nacht ist leicht. Ich nehme weniger Lampe, und Sie nehmen weniger Tasten. // Today I need a night. A night is easy. I use less lamp, and you use fewer keys.
+leni: Und was macht ein Schatten in der Nacht? // And what does a shadow do at night?
+vilma: Das hat er sich auch gefragt. // That is just what he wondered.
+
+== danach
+ort saal
+kalmus: Ich habe mir erlaubt, Ihre Zwischentitel zu verbessern. Dieser hier hat jetzt elf Zeilen und ein Komma von Rang. // I have taken the liberty of improving your title cards. This one now has eleven lines and a comma of some distinction.
+vilma: Herr Doktor, wie viele Wörter braucht ein Schatten? // Doctor, how many words does a shadow need?
+kalmus: Keines. Ich verstehe. Ich streiche. // None. I see. I shall cross them out.
+novotny: Heute Nacht war jemand da. Er hat das Klavier nicht angerührt, aber er ist davor gestanden. Lange. Der Teppich ist dort noch flach. // Someone was here last night. He didn't touch the piano, but he stood in front of it. For a long time. The carpet is still flat there.
+
+== schluss
+ort leuchttisch
+leni: Wieder ein Vogel. Der hier hat schon zwei Flügel! // Another bird. This one has two wings already!
+vilma: Beide auf derselben Seite. // Both on the same side.
+poldi: Vielleicht will uns jemand etwas sagen. // Maybe someone is trying to tell us something.
+vilma: Nein. Wer etwas sagen will, übt vorher nicht. Hier übt jemand. // No. People who want to say something don't practise first. Someone here is practising.
+kment: Dann soll er wenigstens die Kohle bezahlen. // Then he might at least pay for the coal.
+
+== szene gasse nacht
+auftrag Die erste Nacht allein. Der Schatten weiß nicht, wohin mit seinen Händen. Unter der Laterne merkt er: Es sind seine. // The first night alone. The shadow doesn't know what to do with his hands. Under the street lamp he notices: they are his own.
+karte In der ersten Nacht wusste er nicht, wohin. Dann wusste er, dass das niemand wissen muss. // On the first night he did not know where to go. Then he knew that nobody has to know.
+laenge 56
+figur lerche 1.2 <
+ding laterne 1.2
+figur schatten=konsul -0.1 schatten
+0-56 lerche haelt laterne
+blende schatten
+klappe mondschein
+kurz Eigene Hände // Hands of His Own
+sagt Er schaut seine Hände an wie zwei Leute, die er lange nicht gesehen hat. Bitte nichts mehr ändern. Im Kasten. // He looks at his hands like two people he hasn't seen for years. Please don't change a thing. In the can.
+gut
+2-16 schatten geht x 0.36
+16 schatten fuehlt
+22 schatten denkt
+nah 24-34 schatten 1.9
+34 schatten dirigiert
+40 schatten winkt
+46 schatten verbeugt
+klappe stufe
+kurz Allein im Dunkeln // Alone in the Dark
+sagt Er hat Angst vor seinem eigenen Schatten. Er hat ja gar keinen! Das ist das Traurigste und das Lustigste, was ich je gedreht habe. // He is afraid of his own shadow. And he hasn't even got one! That is the saddest and the funniest thing I have ever shot.
+2-14 schatten schleicht x 0.3
+! 16 ding_fenster
+16 schatten erschrickt
+20-28 schatten schleicht x 0.46
+! 30 diele
+30 schatten erschrickt <
+34-40 schatten laeuft x 0.3
+40 schatten zittert
+46 schatten horcht >
+50 schatten lacht
+klappe gewitter
+kurz Vom Winde verweht // Blown Away
+sagt So viel Wind war nicht geplant. Er hängt an der Laterne wie nasse Wäsche. Ich behalte das. // That much wind was not planned. He is hanging from the lamp like wet washing. I am keeping that.
+regen 0-56
+2-12 schatten laeuft x 0.34
+! 14 donner
+14 schatten erschrickt
+18-26 schatten springt x 0.62 y 0.18
+26 schatten haengt
+! 34 donner
+34-40 schatten haengt x 0.6 y 0.24 dreh 20
+44-50 schatten faellt x 0.7 y 0 dreh 0
+51 schatten sitzt
+
+== szene dach nacht
+auftrag Auf den Dächern treffen sich alle Schatten der Stadt. Jede Nacht ist Ball. // All the shadows of the city meet on the rooftops. There is a ball every night.
+karte Wenn es dunkel ist, gehören die Schatten niemandem. Dann gehen sie aus. // When it is dark, the shadows belong to nobody. Then they go out.
+laenge 60
+figur dame=pfau 0.64 < schatten
+figur langer=kranich 0.86 < schatten
+figur kleiner=spatz 0.2 > schatten
+figur schatten=konsul -0.1 schatten
+blende schatten
+klappe ungarisch
+kurz Der wilde Ball // The Wild Ball
+sagt Gute Güte. Da fliegt einer! Herr Kratochwil, sagen Sie, dass Sie das haben. // Goodness me. One of them is flying! Mr. Kratochwil, tell me you got that.
+0 dame tanzt
+0 langer tanzt
+0 kleiner tanzt
+4-12 schatten laeuft x 0.42
+12 schatten tanzt
+18-26 langer springt x 0.6 y 0.3
+26-30 langer springt x 0.4 y 0
+! 30 bunt_tusch
+30 langer tanzt
+32-40 kleiner springt x 0.5 y 0.36 dreh 360
+40-44 kleiner springt x 0.7 y 0 dreh 0
+44 kleiner lacht
+46 schatten dirigiert
+50 dame lacht
+klappe donau
+kurz Der Ball der Schatten // The Shadows' Ball
+sagt Haben Sie gesehen, wie sie ihm die Hand gibt? So habe ich mir das vorgestellt, im Winter, in dem Keller ohne Ofen. Im Kasten. // Did you see her give him her hand? That is how I imagined it, in winter, in that cellar without a stove. In the can.
+gut
+0 dame tanzt
+0 langer dirigiert
+0 kleiner lauscht
+4-14 schatten geht x 0.4
+14 schatten verbeugt
+18 dame verbeugt
+22-32 schatten tanzt x 0.56 g 1.05
+22 dame tanzt
+26-36 kleiner tanzt x 0.3
+34-44 dame tanzt x 0.7
+36-46 schatten tanzt x 0.5
+nah 40-50 dame 1.7
+50 dame fuehlt
+50 schatten fuehlt
+klappe toccata
+kurz Das Ungeheuer // The Monster
+sagt Sie sind übereinandergestiegen! Drei Schatten und ein Hut, und halb Wien traut sich nicht mehr aus dem Haus. // They have climbed on top of each other! Three shadows and one hat, and half of Vienna is afraid to leave the house.
+0 dame droht
+0 langer droht
+4-12 schatten schleicht x 0.4
+12 schatten erschrickt
+16-24 dame droht x 0.5 g 1.7
+18-26 langer droht x 0.56 g 1.9
+20-28 schatten droht x 0.46 g 1.6
+! 28 donner
+24 kleiner zittert
+30-36 kleiner laeuft x -0.3
+40-46 langer lacht g 1
+42-48 dame lacht g 1
+44-50 schatten lacht g 1
+
+== szene bruecke lila
+auftrag Es wird hell. Alle Schatten laufen nach Hause, einer nicht. Die Laternenputzerin löscht die Lichter und sieht ihn. // Day is breaking. All the shadows run home, except one. The lamplighter puts out the lights and sees him.
+karte Beim ersten Licht muss jeder zurück an seine Füße. Fast jeder. // At first light everyone has to be back at their feet. Almost everyone.
+laenge 60
+licht 30 gold
+wurf
+figur dame=pfau 0.3 > schatten
+figur kleiner=spatz 0.12 > schatten
+figur schatten=konsul 0.46 schatten
+figur lerche 1.2 <
+ding laterne 1.2
+0-60 lerche haelt laterne
+blende lerche
+klappe hummel
+kurz Zu spät! // Too Late!
+sagt Alle rennen, und die arme Lerche steht mittendrin. Ich habe drei Figuren zugleich geworfen. Mit zwei Händen! // Everyone is running, and the poor Lark is standing in the middle of it. I threw three figures at once. With two hands!
+4-16 dame laeuft x 1.3
+6-20 kleiner laeuft x 1.3
+8-16 lerche geht x 0.8
+12 schatten erschrickt
+16 lerche erschrickt
+18-26 schatten laeuft x 0.1
+26 schatten steht
+28 lerche denkt
+30-40 lerche laeuft x 0.34
+34 schatten zittert
+40 lerche winkt
+44 schatten winkt
+50 lerche lacht
+klappe gymnopedie
+kurz Zwei auf der Brücke // Two on the Bridge
+sagt Sie setzt sich neben ihn und fragt nichts. Das ist das Beste, was man für jemanden tun kann, der gerade gekündigt hat. // She sits down beside him and asks nothing. That is the best thing you can do for someone who has just quit.
+4-24 dame geht x 1.4
+6-26 kleiner geht x 1.4
+8 schatten weint
+22-36 lerche geht x 0.64
+36 lerche lauscht
+38 schatten sitzt
+40 lerche sitzt
+46 schatten fuehlt
+50 lerche fuehlt
+klappe morgen
+kurz Der Erste, der bleibt // The First One to Stay
+sagt Da geht die Sonne auf, und er steht einfach da. Und sie grüßt ihn, als wäre er jemand. Im Kasten. // The sun comes up, and he simply stands there. And she greets him as if he were someone. In the can.
+gut
+4-22 dame geht x 1.4
+4 schatten winkt
+8-26 kleiner geht x 1.4
+20 schatten steht
+26-38 lerche geht x 0.72
+30 schatten fuehlt
+38 lerche erschrickt
+42 lerche verbeugt
+46 schatten verbeugt
+52 lerche lacht

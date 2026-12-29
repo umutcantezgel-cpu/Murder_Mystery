@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -217,9 +216,7 @@ class _GeheimscheibeState extends AufgabeZustand<Geheimscheibe> {
                 onPointerMove: _bewege,
                 onPointerUp: (_) => _lasse(),
                 onPointerCancel: (_) => _lasse(),
-                onPointerSignal: (e) {
-                  if (e is PointerScrollEvent) _drehe(e.scrollDelta.dy > 0 ? 1 : -1);
-                },
+                onPointerSignal: (e) => nimmRad(e, (e) => _drehe(e.scrollDelta.dy > 0 ? 1 : -1)),
                 child: CustomPaint(painter: _ScheibenMaler(this, bild), size: Size.infinite),
               ),
               if (blatt > 0) Positioned(left: links, top: oben, width: b, height: blatt, child: IgnorePointer(child: AufgabenBlatt(texte, const [], gross: quer))),
