@@ -137,15 +137,29 @@ class Kapitelstimme extends ChangeNotifier {
       final meiner = _auftrag + 1;
       final gesprochen = await sprich(wer, text);
       if (meiner != _auftrag || _weg) return false;
-      await Future<void>.delayed(gesprochen ? const Duration(milliseconds: 220) : lesezeit(text));
+      await _warte(gesprochen ? const Duration(milliseconds: 220) : lesezeit(text));
       if (meiner != _auftrag || _weg) return false;
     }
     return true;
   }
 
+  /// Die Luft zwischen zwei Zeilen. Wer abbricht, wartet sie nicht mehr ab.
+  (Timer, Completer<void>)? _luft;
+
+  Future<void> _warte(Duration dauer) {
+    final c = Completer<void>();
+    _luft = (Timer(dauer, c.complete), c);
+    return c.future;
+  }
+
   /// Bricht ab, etwa wenn jemand weiterblättert.
   void stopp() {
     _auftrag++;
+    if (_luft case (final uhr, final c)? when !c.isCompleted) {
+      uhr.cancel();
+      c.complete();
+    }
+    _luft = null;
     _still();
   }
 

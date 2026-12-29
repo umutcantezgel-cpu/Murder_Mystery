@@ -68,7 +68,11 @@ enum Abzeichen {
   haeferl(Icons.coffee_rounded),
   nachtzulage(Icons.airport_shuttle_rounded),
   fuchsbau(Icons.radar_rounded),
-  reineke(Icons.directions_run_rounded);
+  reineke(Icons.directions_run_rounded),
+  klavier(Icons.piano_rounded),
+  buchstaben(Icons.abc_rounded),
+  lichtspiel(Icons.theaters_rounded),
+  reste(Icons.local_movies_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -124,6 +128,10 @@ enum Abzeichen {
         nachtzulage => l.abzeichen_nachtzulage,
         fuchsbau => l.abzeichen_fuchsbau,
         reineke => l.abzeichen_reineke,
+        klavier => l.abzeichen_klavier,
+        buchstaben => l.abzeichen_buchstaben,
+        lichtspiel => l.abzeichen_lichtspiel,
+        reste => l.abzeichen_reste,
       };
 
   String text(L l) => switch (this) {
@@ -173,6 +181,10 @@ enum Abzeichen {
         nachtzulage => l.abzeichen_nachtzulage_text,
         fuchsbau => l.abzeichen_fuchsbau_text,
         reineke => l.abzeichen_reineke_text,
+        klavier => l.abzeichen_klavier_text,
+        buchstaben => l.abzeichen_buchstaben_text,
+        lichtspiel => l.abzeichen_lichtspiel_text,
+        reste => l.abzeichen_reste_text,
       };
 }
 
@@ -235,6 +247,10 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.nachtzulage => zahl(m.losePeilungen, 25),
         Abzeichen.fuchsbau => zahl(m.peilungen.keys.where((k) => k.startsWith('jagd.')).length, 10),
         Abzeichen.reineke => zahl(m.fluchten, 5),
+        Abzeichen.klavier => zahl(m.kino.fertig, 1),
+        Abzeichen.buchstaben => zahl(m.kino.fertig, 12),
+        Abzeichen.lichtspiel => zahl([for (var i = 1; i <= 12; i++) if (m.kino.sterne(i) == 3) i].length, 12),
+        Abzeichen.reste => zahl(m.kino.restefilme, 25),
         Abzeichen.finger => zahl(m.uebungRekord, 50),
         Abzeichen.stammhoerer => zahl(m.kurzkrimisGeloest, 20),
         _ => tat(a),

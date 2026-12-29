@@ -94,6 +94,11 @@ FAECHER = {
     'doppellupe': (['Der Buchstabenvergleich', 'The letter match'], ['Zwei halbe Buchstaben unter einem Glas, bis sie einer sind.', 'Two half letters under one glass, until they are one.'], 'schreibmaschine', '5C4A38'),
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
+    'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
+    'tischdecken': (['Für wie viele?', 'For how many?'], ['Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.', 'A table, a house full of windows, and nobody names a number.'], 'teller', '7A5232'),
+    'zweimonde': (['Das Papptheater', 'The cardboard theatre'], ['Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.', 'One figure, one evening, and a clock that won’t play along.'], 'maske', '3E4F7A'),
+    'krapfen': (['Der mit dem Senf', 'The one with mustard'], ['Alle aufessen, bis auf einen. Und niemandem trauen, der pfeift.', 'Eat them all but one. And trust nobody who whistles.'], 'torte', '9A5A6E'),
+    'milchglas': (['Wer steht da?', 'Who is there?'], ['Hinter Milchglas versteht man keine Sätze, nur Leute.', 'Through frosted glass you hear people, not sentences.'], 'schluessel', '6E7FA0'),
     'fragestreifen': (['Die richtige Frage', 'The right question'], ['Wer genau fragt, bekommt genau eine Antwort.', 'Ask exactly, and you get exactly one answer.'], 'zettel', '5C6E86'),
     'kuerzen': (['Weglassen', 'Leave it out'], ['Alles durchstreichen, was hier keiner hören soll.', 'Cross out everything nobody here is meant to hear.'], 'bleistift', '4F6B5A'),
     'drahtschatten': (['Drahtschatten', 'Wire shadows'], ['Ein Knäuel aus Draht vor der Lampe drehen, bis sein Schatten ein Bild wird.', 'Turn a tangle of wire in front of the lamp until its shadow makes a picture.'], 'draht', 'A8763A'),
@@ -821,6 +826,58 @@ AUFGABEN['augen'] = dict(
     fort=[['Hier lag vorhin noch etwas.', 'Something was lying here a moment ago.'], ['Weg. Und niemand war es.', 'Gone. And nobody did it.'], ['Eben noch da. Jetzt nur noch Tablett.', 'Here a moment ago. Now there is only tray.'], ['Das vermisst bestimmt schon jemand.', 'Somebody is surely missing that already.']],
     neu=[['Das lag vorhin noch nicht hier.', 'That wasn’t here a moment ago.'], ['Jemand hat etwas dazugelegt. Sehr diskret war das nicht.', 'Somebody added something. It wasn’t very discreet.'], ['Dafür hat jemand Platz gemacht.', 'Somebody made room for that.']],
     dinge=['schluessel', 'muenze', 'uhr', 'brille', 'schere', 'loeffel', 'knopf', 'kerze', 'tasse', 'zahnrad', 'gluehbirne', 'filmrolle', 'lippenstift', 'kamm', 'streichholzschachtel', 'schraube', 'muschel', 'feder', 'ahornblatt', 'rose', 'zwiebel', 'erdbeere', 'stempel', 'tintenfass', 'zinnsoldat', 'fingerhut', 'schachfigur', 'glocke', 'krone', 'strohhut', 'koffer', 'telefon', 'spieluhr', 'papierkranich', 'gartenzwerg', 'garnrolle', 'zahlenschloss', 'flaeschchen', 'handschuh', 'teetasse', 'herzbube', 'umschlag', 'schraubenzieher', 'radiergummi', 'salzstreuer', 'flamingo'],
+)
+
+# --- Eine Steckdosenleiste, an der genau zwei Dinge zusammen zu viel sind ---
+AUFGABEN['steckdosen'] = dict(
+    titel=[['Wer macht das Licht aus?', 'Who puts the lights out?'], ['Eine Dose ist noch frei', 'One socket left'], ['Nur kurz einstecken', 'Just plugging this in']],
+    auftrag=['Welche zwei sind zusammen zu viel?', 'Which two together are too much?'],
+    hilfen=[['Rechne erst aus, wie viel neben dem ersten Gerät noch Platz hat.', 'First work out how much room is left beside the first one.'], ['Zieh ab, statt zusammenzuzählen. Dann bleibt bei jedem eine kleine Zahl übrig.', 'Subtract instead of adding. That leaves a small number for each of them.']],
+    ende=[['Im ganzen Haus ist es dunkel. Jemand sagt: „Ich war es nicht.“ Es waren alle.', 'The whole house is dark. Somebody says: “It wasn’t me.” It was everybody.'], ['Gundula kommt mit einer Kerze und einer Liste, wer hier was einstecken darf.', 'Gundula arrives with a candle and a list of who may plug in what.'], ['Hugo hat nichts bemerkt. Bei ihm war es vorher schon dunkel.', 'Hugo noticed nothing. It was already dark where he was.']],
+    anfang=[['Alles soll laufen, sagt Gundula. Die Leiste sieht das anders.', 'Everything should be running, says Gundula. The power strip sees it differently.'], ['Fridolin hat nur nachgesehen, ob es passt. Es passte nicht.', 'Fridolin only checked whether it would fit. It didn’t.'], ['Gestern Abend ist im Haus das Licht ausgegangen. Zwei Stecker haben es getan.', 'Last night the lights went out in the house. Two plugs did it.']],
+    hell=[['Es bleibt hell. Diese beiden vertragen sich.', 'The light stays on. These two get along.'], ['Nichts geschieht. Die zwei waren es nicht.', 'Nothing happens. It wasn’t these two.']],
+    zuviel=[['Dunkel. Aber einer von den dreien ist unschuldig.', 'Dark. But one of the three is innocent.'], ['Zu dritt geht es aus. Zwei hätten genügt.', 'With three it goes out. Two would have been enough.']],
+    wieder=[['Balduin zieht alles heraus und dreht eine neue Sicherung hinein. Er seufzt dabei.', 'Balduin pulls everything out and screws in a new fuse. He sighs while doing it.'], ['Es wird wieder hell. Noch einmal, bitte.', 'The light comes back on. Once more, please.']],
+    knall=[['Ein Knall, ein paar Funken, dann ist es dunkel. Die beiden waren es.', 'A bang, a few sparks, then it is dark. It was those two.'], ['Alles aus. Irgendwo ruft jemand: „Na, danke.“', 'Everything is off. Somewhere somebody calls: “Well, thank you.”']],
+    geraete=dict(
+        teekocher=['Alwines Teekocher läuft an. Er braucht für eine Tasse so lange wie für vierzig.', 'Alwine’s tea urn starts up. It takes as long for one cup as for forty.'],
+        kaffee=['Die Kaffeemaschine gurgelt. Hugo hört das im Schlaf und lächelt.', 'The coffee machine gurgles. Hugo hears it in his sleep and smiles.'],
+        handy=['Elfis Handy leuchtet auf. Das Ladegerät hat Fridolin selbst gebaut.', 'Elfi’s phone lights up. Fridolin built the charger himself.'],
+        verstaerker=['Carlottas Verstärker brummt. Die Nachbarn legen schon Watte bereit.', 'Carlotta’s amplifier hums. The neighbours are already getting out the cotton wool.'],
+        kette=['Die Lichterkette geht an. Gundula hat sie um ein paar Birnen verlängert.', 'The fairy lights come on. Gundula has extended them by a few bulbs.'],
+    ),
+)
+
+# --- Ein Blech Krapfen, in einem ist Senf. Jemand gibt Hinweise, die zusammen genau einen übrig lassen ---
+AUFGABEN['krapfen'] = dict(
+    titel=[['In einem ist Senf', 'One of them has mustard'], ['Bitte bedient euch', 'Please help yourselves'], ['Süß, süß, scharf', 'Sweet, sweet, hot']],
+    auftrag=['Iss alle, nur nicht den mit dem Senf.', 'Eat them all, except the one with mustard.'],
+    hilfen=[['Nimm einen Hinweis nach dem anderen und streich, was nicht mehr geht.', 'Take one clue at a time and cross off what is no longer possible.'], ['Halt einen Krapfen in der Hand und sieh dir das Gesicht dahinter an.', 'Hold a doughnut in your hand and look at the face behind it.']],
+    ende=[['Den letzten Krapfen will niemand. Er bekommt einen Platz im Schrank.', 'Nobody wants the last doughnut. It gets a place in the cabinet.'], ['Hugo wacht auf, nimmt den letzten und isst ihn. Er hat nichts bemerkt.', 'Hugo wakes up, takes the last one and eats it. He didn’t notice a thing.'], ['Nächstes Jahr backt Alwine. Dann ist in allen Tee.', 'Next year Alwine will do the baking. Then there will be tea in all of them.']],
+    start=[['{A} hat gebacken und gibt Hinweise:', '{A} has been baking and gives you clues:'], ['„In einem ist Senf“, sagt {A}.', '“One of them has mustard in it,” says {A}.'], ['{A} hält das Blech hin und lächelt zu freundlich.', '{A} holds out the tray and smiles too kindly.']],
+    pech=[['Senf. {A} hat den ganzen Tag darauf gewartet.', 'Mustard. {A} has been waiting for this all day.'], ['Scharf. Sehr scharf. Du siehst kurz durch die Wand.', 'Hot. Very hot. For a moment you can see through the wall.']],
+    neu=[['Ein neues Blech, dieselbe Reihenfolge. {A} ist da sehr ordentlich.', 'A new tray, the same order. {A} is very tidy about such things.'], ['„Noch einmal?“, fragt {A} und stellt schon hin.', '“Once more?” asks {A}, already putting it down.']],
+    uebrig=[['Einer liegt noch da. {A} auch, aber nur vor Staunen.', 'One is left lying there. So is {A}, but only out of amazement.'], ['Alle anderen sind weg. {A} isst den letzten jedenfalls nicht.', 'All the others are gone. {A} certainly isn’t going to eat the last one.']],
+    # Name im Satz, und was man denkt, wenn er aufgegessen ist
+    sorten=dict(
+        zucker=dict(name=['der mit Zucker', 'the sugared one'], text=[['Man kann ihn nicht essen, ohne dass es alle sehen.', 'You can’t eat it without everybody noticing.'], ['Zucker am Kinn. Das steht dir.', 'Sugar on your chin. It suits you.']]),
+        glasur=dict(name=['der weiße', 'the white one'], text=[['Er knackt, dann ist er weich, dann ist er weg.', 'It cracks, then it is soft, then it is gone.'], ['Außen glatt, innen Pflaume. Manche Leute sind auch so.', 'Smooth outside, plum inside. Some people are like that, too.']]),
+        schoko=dict(name=['der mit Schokolade', 'the chocolate one'], text=[['Deine Finger verraten ab jetzt alles, was du berührst.', 'From now on your fingers give away everything you touch.'], ['Schokolade. Der Beweis ist vernichtet.', 'Chocolate. The evidence has been destroyed.']]),
+        streusel=dict(name=['der bunte', 'the colourful one'], text=[['Drei Streusel sind geflohen. Man findet sie im Frühjahr.', 'Three sprinkles have escaped. They will be found in spring.'], ['Er schmeckt nach allen Farben, vor allem nach Rosa.', 'It tastes of every colour, but mostly of pink.']]),
+        ohne=dict(name=['der ohne alles', 'the plain one'], text=[['Schlicht, ehrlich, gut. Und ohne Senf.', 'Plain, honest, good. And no mustard.'], ['Niemand hat ihn beachtet. Ein Fehler.', 'Nobody paid it any attention. A mistake.']]),
+        kirsche=dict(name=['der mit der Kirsche', 'the cherry one'], text=[['Die Kirsche zuerst. Alles andere wäre unhöflich.', 'The cherry first. Anything else would be rude.'], ['Der Stiel bleibt übrig und sieht aus wie ein Fragezeichen.', 'The stalk is left over and looks like a question mark.']]),
+        kokos=dict(name=['der mit Kokos', 'the coconut one'], text=[['Es schneit ein wenig auf deinen Pullover.', 'It snows a little on your jumper.'], ['Kokos bis hinter die Ohren. Niemand weiß, wie.', 'Coconut all the way behind your ears. Nobody knows how.']]),
+    ),
+    # {X} ist der Name von oben
+    hinweise=dict(
+        rand=['Er liegt am Rand.', 'It is at one end.'],
+        nichtrand=['Er liegt nicht am Rand.', 'It isn’t at either end.'],
+        neben=['Neben ihm liegt {X}.', 'Next to it is {X}.'],
+        nichtneben=['{X} liegt nicht neben ihm.', '{X} is not next to it.'],
+        nicht=['{X} ist es nicht.', 'It isn’t {X}.'],
+        links=['Er liegt weiter links als {X}.', 'It is further left than {X}.'],
+        rechts=['Er liegt weiter rechts als {X}.', 'It is further right than {X}.'],
+    ),
 )
 
 # --- Drahtknäuel im Lampenlicht: ein Motiv aus `lib/handgriffe/drahtmotive.dart` und was unter dem Schatten steht ---

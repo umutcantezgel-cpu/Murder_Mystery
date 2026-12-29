@@ -830,6 +830,116 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const tischdeckenSzene = <String, Object?>{
+  'handgriff': 'tischdecken',
+  'id': 'tischdecken',
+  'titel': 'Wie viele Teller?',
+  'auftrag': 'Deck die Tafel.',
+  'gaeste': ['petersen', 'yilmaz', 'sommerfeld', 'brenner', 'milo', 'kubin', 'marlies', 'ich'],
+  'anfang': 'Wer wohnt da eigentlich?',
+  'fenster': [
+    {'id': 'dritter', 'leute': ['brenner', 'milo'], 'text': 'Oben wohnen zwei.'},
+    {'id': 'zweiter', 'leute': ['sommerfeld'], 'ding': 'klavier', 'text': 'Ein Klavier mit einer Dame.'},
+    {'id': 'links', 'leute': ['petersen'], 'text': 'Links Petersen.'},
+    {'id': 'rechts', 'leute': ['yilmaz'], 'text': 'Rechts Yilmaz.'},
+    {'id': 'unten', 'leute': ['kubin'], 'text': 'Unten Kubin.'},
+    {'id': 'keller', 'leute': <String>[], 'ding': 'kessel', 'text': 'Der Kessel.'},
+  ],
+  'zuwenig': 'Da fehlt noch jemand.',
+  'mitte': 'Und dann einen mehr.',
+  'hocker': 'Das Klavier isst nicht mit.',
+  'stimmt': 'Stimmt.',
+  'loeffel': 'Jetzt die Löffel.',
+  'servietten': 'Und die Servietten.',
+  'gedeckt': 'Gedeckt.',
+};
+
+const zweimondeSzene = <String, Object?>{
+  'handgriff': 'zweimonde',
+  'id': 'zweimonde',
+  'titel': 'So schnell geht kein Mond',
+  'auftrag': 'Stell den Mond dahin, wo man ihn gesehen hat.',
+  'anfang': 'Ein Karton wird zum Theater.',
+  'falsch': 'Dort hat ihn niemand gesehen.',
+  'seite': 'Falsch herum.',
+  'zugleich': 'Er ist doch schon unten.',
+  'doppelt': 'Es sind zwei.',
+  'welche': 'Wo war der andere?',
+  'nein': 'Das war der erste.',
+  'zwei': 'Zwei Abende.',
+  'sichtungen': [
+    {'id': 'wetter', 'um': '20.00', 'ort': 'fundus', 'bauch': 'links', 'text': 'Acht Uhr, im Fundus.', 'gut': 'Unter dem Dach.'},
+    {'id': 'walter', 'um': '21.00', 'ort': 'foyer', 'bauch': 'links', 'text': 'Neun Uhr, am Kuchen.'},
+    {'id': 'enzo', 'um': '21.15', 'ort': 'saal', 'bauch': 'rechts', 'text': 'Viertel nach neun, im Saal.'},
+    {'id': 'umschlag', 'um': '21.30', 'ort': 'unten', 'bauch': 'links', 'text': 'Halb zehn, unter die Bühne.'},
+    {'id': 'milo', 'um': '21.30', 'ort': 'strasse', 'bauch': 'rechts', 'text': 'Halb zehn, draußen.'},
+  ],
+};
+
+const krapfenSzene = <String, Object?>{
+  'handgriff': 'krapfen',
+  'id': 'krapfen',
+  'titel': 'In welchem ist der Senf?',
+  'auftrag': 'Iss alle, nur nicht den mit dem Senf.',
+  'wer': 'milo',
+  'aussehen': {'coat': '#2f5a8a', 'hair': '#5b3a22', 'hat': 'cap', 'build': 'child', 'gender': 'm'},
+  'senf': 'ohne',
+  'anfang': 'Er liegt nicht am Rand.',
+  'pech': 'Senf.',
+  'neu': 'Ein neues Blech.',
+  'uebrig': 'Einer liegt noch da.',
+  'krapfen': [
+    {'id': 'zucker', 'text': 'Zucker bis an die Ohren.'},
+    {'id': 'glasur', 'text': 'Die Glasur knackt.'},
+    {'id': 'ohne'},
+    {'id': 'kirsche', 'text': 'Erst die Kirsche.'},
+  ],
+};
+
+const steckdosenSzene = <String, Object?>{
+  'handgriff': 'steckdosen',
+  'id': 'steckdosen',
+  'titel': 'Zu viel für eine Steckdose',
+  'grenze': 3500,
+  'hell': 'Es bleibt hell.',
+  'zuviel': 'Einer von den dreien ist unschuldig.',
+  'wieder': 'Noch einmal.',
+  'knall': 'Genau wie um zwei vor zwölf.',
+  'geraete': [
+    {'id': 'teekocher', 'watt': 1800, 'fest': true},
+    {'id': 'kaffee', 'watt': 1400, 'text': 'Sie gurgelt.'},
+    {'id': 'handy', 'watt': 20, 'text': 'Drei Prozent.'},
+    {'id': 'verstaerker', 'watt': 600, 'text': 'Er brummt.'},
+    {'id': 'kette', 'watt': 40, 'text': 'Sie gibt sich Mühe.'},
+  ],
+};
+
+const milchglasSzene = <String, Object?>{
+  'handgriff': 'milchglas',
+  'id': 'milchglas',
+  'titel': 'Durch eine geschlossene Tür',
+  'bleibt': 'rieke',
+  'aussehen': {
+    'rieke': {'coat': '#6b5a3a', 'hair': '#3a2a22', 'gender': 'w'},
+    'milo': {'coat': '#a8542f', 'hair': '#b06a2c', 'build': 'child', 'gender': 'm'},
+  },
+  'falsch': 'Ich auch?',
+  'allein': 'Jetzt steht nur noch eine da.',
+  'damals': 'Dieselbe Tür, früher.',
+  'heute': 'Dann ist wieder Abend.',
+  'stimmt': 'Drinnen hebt jemand den Kopf.',
+  'schatten': [
+    {'id': 'mandel', 'text': 'Drinnen kommt an: Wir klagen alle!'},
+    {'id': 'noack', 'text': 'Drinnen kommt an: Kein Geld mehr!'},
+    {'id': 'milo', 'text': 'Drinnen kommt an: Wir sind wütend!', 'wieder': 'Milo schaut noch einmal herein.'},
+  ],
+  'worte': [
+    {'text': 'Guten Abend.', 'sagt': 'Das stimmt auf die Minute.'},
+    {'text': 'Guten Morgen.', 'gut': true},
+    {'text': 'Ist da jemand?', 'sagt': 'Das fragt sie sich auch.'},
+  ],
+};
+
 const fragestreifenSzene = <String, Object?>{
   'handgriff': 'fragestreifen',
   'id': 'fragestreifen',
