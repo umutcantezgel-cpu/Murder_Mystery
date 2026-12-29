@@ -21195,4 +21195,107 @@ class LDe extends L {
 
   @override
   String get kino_eigen_ende => 'Ende';
+
+  @override
+  String kino_drehtag(int nr) {
+    return 'Drehtag $nr';
+  }
+
+  @override
+  String get kino_dreh_titel => 'Vilmas Film';
+
+  @override
+  String get kino_dreh_text =>
+      'Frühling 1929. Vilma steht hinter der Leinwand und bewegt ihre Figuren nach Gehör: Was du spielst, entscheidet, was sie tun. In jeder Szene stecken drei verschiedene Filme.';
+
+  @override
+  String get kino_dreh_zu =>
+      'Wenn alle zwölf Buchstaben beisammen sind, dreht hier jemand einen eigenen Film. Und du führst Regie, vom Klavier aus.';
+
+  @override
+  String kino_dreh_klappen(int n, int von) {
+    return '$n von $von Klappen gedreht';
+  }
+
+  @override
+  String kino_dreh_weiter(int nr, String titel) {
+    return 'Drehtag $nr: $titel';
+  }
+
+  @override
+  String get kino_dreh_wieder => 'Die Premiere noch einmal';
+
+  @override
+  String kino_dreh_seite(int nr) {
+    return 'Drehbuch, Seite $nr';
+  }
+
+  @override
+  String get kino_dreh_frage => 'Was spielst du?';
+
+  @override
+  String kino_dreh_szene(int s, int k) {
+    return 'Szene $s, Klappe $k';
+  }
+
+  @override
+  String get kino_dreh_wie => 'So stand es im Drehbuch';
+
+  @override
+  String get kino_dreh_anders => 'Stand nicht im Drehbuch';
+
+  @override
+  String get kino_dreh_offen => 'Noch nicht gedreht';
+
+  @override
+  String get kino_dreh_nimm => 'Die nehmen wir';
+
+  @override
+  String get kino_dreh_noch => 'Noch eine Klappe';
+
+  @override
+  String get kino_zuviel => 'Ein Bild zu viel';
+
+  @override
+  String get kino_zuviel_text =>
+      'Auf einem dieser Bilder sitzt jemand, der im Drehbuch nicht vorkommt.';
+
+  @override
+  String get kino_zuviel_nein =>
+      'Auf diesem Bild spielen alle mit, die mitspielen sollen.';
+
+  @override
+  String get kino_zuviel_hier => 'Auf diesem Bild';
+
+  @override
+  String get kino_zuviel_ja => 'Da sitzt er';
+
+  @override
+  String kino_zuviel_ja_text(int nr) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nr,
+      locale: localeName,
+      other: 'Schon wieder der Vogel. Bild $nr für das Daumenkino.',
+      one: 'Ein Vogel aus schwarzem Papier. Das erste Bild für das Daumenkino.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_daumenkino => 'Daumenkino';
+
+  @override
+  String kino_daumenkino_text(int n) {
+    return '$n von 12 Bildern';
+  }
+
+  @override
+  String get kino_daumenkino_los => 'Durchblättern';
+
+  @override
+  String get kino_wer_frage => 'Wer war es?';
+
+  @override
+  String get kino_wer_text =>
+      'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?';
 }

@@ -1,0 +1,199 @@
+titel Ein Kuvert mit Goldrand // An Envelope with a Gold Edge
+folge Achter Teil: Ersatz // Part Eight: A Replacement
+plakat 3 30
+zuviel 2 bergkoenig 14 4 8 3 0.5 0.4 0.42
+
+== davor
+ort strasse
+erzaehler: Mittwoch, der achte Mai. Seit drei Wochen hat Frau Kment die Stromrechnung nicht mehr laut vorgelesen. // Wednesday, the eighth of May. For three weeks Mrs. Kment hasn't read the electricity bill aloud.
+ort kassa
+kment: Ich habe sie verlegt. Das macht man so mit Rechnungen, die man nicht bezahlen kann. // I mislaid it. That is what one does with bills one can't pay.
+leni: Und jetzt ist sie bezahlt. Der Mann vom Elektrizitätswerk hat sich bei mir bedankt. Bei mir! // And now it has been paid. The man from the electricity works thanked me. Me!
+kratochwil: Das Geld ist in einem Kuvert gekommen. Ohne Absender. Mit Goldrand. // The money came in an envelope. No sender. With a gold edge.
+kment: Ich kenne niemanden mit Goldrand. // I don't know anybody with a gold edge.
+leni: Doch, Frau Kment. Denken Sie an Reihe eins. // You do, Mrs. Kment. Think of row one.
+kment: Unsinn. Der hat sein Lebtag noch nichts bezahlt. // Nonsense. That one has never paid for anything in his life.
+ort dahinter
+vilma: Heute kauft sich der Kommerzialrat einen neuen Schatten. Er sucht ihn aus wie ein Paar Schuhe. Spielen Sie, wo er drückt. // Today the Councillor buys himself a new shadow. He chooses it like a pair of shoes. Play me where it pinches.
+
+== danach
+ort saal
+kalmus: Meine Zeitung fragt, wann der Film fertig ist. Ich habe gesagt: Wenn der Vogel fliegt. // My newspaper asks when the film will be finished. I said: when the bird flies.
+kment: Welche Zeitung? Haben Sie das geschrieben? // What newspaper? Did you write that?
+kalmus: Nur eine halbe Seite. Heute früh standen acht Leute draußen und wollten den Vogel sehen. // Only half a page. This morning there were eight people outside who wanted to see the bird.
+vilma: Schicken Sie die Leute weg. Er ist noch nicht so weit. // Send them away. He isn't ready yet.
+
+== schluss
+ort leuchttisch
+leni: Er übt jetzt das Fliegen. Schauen Sie, er hat ihn schräg gestellt. // He is practising the flying now. Look, he has tilted it.
+vilma: Und das Papier ist besser geworden. Das ist kein Packpapier mehr. Das ist teurer Karton. // And the paper has improved. That isn't wrapping paper any more. That is expensive card.
+kratochwil: Mit Goldrand. Hier, wo er ihn abgeschnitten hat. Man sieht es noch. // With a gold edge. Here, where he cut it off. You can still see it.
+kment: Reihe eins. Du lieber Himmel. // Row one. Good heavens.
+vilma: Wir sagen nichts. Er soll glauben, dass wir dumm sind. Das hat ihm früher immer geholfen. // We shall say nothing. Let him think we are stupid. That always used to help him.
+
+== szene museum lila
+auftrag Beim Schattenhändler. Er hat sie auf Lager: kleine, große, gebrauchte. Umtausch ausgeschlossen. // At the shadow dealer's. He has them all in stock: small ones, large ones, second hand. No returns.
+karte „Einmal Schatten, bitte. Etwas Repräsentatives.“ // “One shadow, please. Something distinguished.”
+laenge 60
+figur uhu 0.84 <
+figur klein=spatz 0.62 schatten g 0.8
+figur lang=kranich 0.5 schatten g 1.1
+figur konsul -0.12 > ohne
+blende konsul
+klappe elise
+kurz Zu klein // Too Small
+sagt Er nimmt den kleinsten, weil der so freundlich geschaut hat. Der Kommerzialrat hat ein Herz! Wer hätte das gedacht. // He takes the smallest one because it looked so friendly. The Councillor has a heart! Who would have thought it.
+2-14 konsul geht x 0.24
+14 konsul verbeugt
+18 uhu zeigt
+20 lang verbeugt
+24 konsul denkt
+28 klein winkt
+32 klein lacht
+36-44 konsul geht x 0.4
+44 konsul zeigt
+46 uhu erschrickt
+48 klein tanzt
+52 konsul fuehlt
+klappe stufe
+kurz Zu lebendig // Too Lively
+sagt Der hat eigene Pläne, der Große. Sehen Sie, wie er hinter ihm steht? Ich würde ihn nicht kaufen. // That big one has plans of his own. Do you see the way he is standing behind him? I wouldn't buy him.
+2-14 konsul geht x 0.26
+14 uhu zeigt
+18 klein zittert
+22-32 lang schleicht x 0.36 g 1.5
+24 konsul horcht
+32 konsul erschrickt <
+36 lang droht
+42 uhu lacht
+44 konsul verbeugt
+48-58 konsul geht x 0.1
+48-58 lang schleicht x 0.2
+klappe tango
+kurz Die Anprobe // The Fitting
+sagt Er probiert sie an wie Hosen. Einer zwickt, einer schlottert. Und beide tanzen besser als er. Im Kasten. // He tries them on like trousers. One pinches, one flaps. And both of them dance better than he does. In the can.
+gut
+2-12 konsul geht x 0.3
+12 konsul verbeugt
+14 uhu dirigiert
+16-24 klein tanzt x 0.38
+18 konsul tanzt
+24 konsul erschrickt
+26-32 klein tanzt x 0.62
+34-42 lang tanzt x 0.38
+36 konsul tanzt
+44-50 lang tanzt x 0.52
+44 konsul denkt
+50 konsul zeigt
+52 lang verbeugt
+54 uhu lacht
+
+== szene gasse gold
+auftrag Der erste Spaziergang mit dem neuen Schatten. Er ist zwei Nummern zu groß und kennt den Weg nicht. // The first walk with the new shadow. He is two sizes too big and doesn't know the way.
+karte Der neue Schatten hatte eigene Gewohnheiten. // The new shadow had habits of his own.
+laenge 58
+wurf
+figur dohle 0.76 <
+figur lang=kranich -0.24 schatten g 1.25
+figur konsul -0.12 > ohne
+ding laterne 0.5 y 0.1
+blende konsul
+klappe bergkoenig
+kurz Der Taschendieb // The Pickpocket
+sagt Er stiehlt! Der Schatten stiehlt dem Herrn den Hut, und der Kommerzialrat muss sich entschuldigen. Im Kasten. // He steals! The shadow steals the gentleman's hat, and the Councillor has to apologise. In the can.
+gut
+2-16 konsul geht x 0.46
+2-18 lang geht x 0.34
+18 dohle verbeugt
+20 konsul verbeugt
+22-30 lang schleicht x 0.64
+30 lang greift
+32 dohle erschrickt
+34 dohle droht
+36 konsul erschrickt
+38-46 lang laeuft x 1.3
+42 konsul verbeugt
+48-57 konsul laeuft x -0.2
+klappe cancan
+kurz Er tanzt aus der Reihe // Dancing out of Line
+sagt Der Herr geht rechts, der Schatten geht links, und in der Mitte steht die Laterne. Ich lache sonst nie beim Arbeiten. // The gentleman goes right, the shadow goes left, and the lamp stands in the middle. I never laugh at work as a rule.
+2-14 konsul geht x 0.36
+2-14 lang tanzt x 0.24
+16-26 lang tanzt x 0.62
+18 konsul droht
+24 dohle lacht
+28-34 konsul laeuft x 0.6
+30-36 lang tanzt x 0.3
+36-42 konsul laeuft x 0.34
+38-44 lang tanzt x 0.64
+! 44 bunt_schlag
+44 konsul sitzt
+48 dohle tanzt
+52 lang verbeugt
+klappe trauermarsch
+kurz Hundert Schritte zurück // A Hundred Paces Behind
+sagt Der will auch nicht. Zwei, die nicht wollen, gehen zusammen heim. Das ist fast eine Ehe. // He doesn't want to, either. Two people who don't want to, walking home together. That is almost a marriage.
+2-26 konsul geht x 0.62
+8-38 lang geht x 0.3
+20 dohle verbeugt
+26 konsul steht <
+30 konsul winkt
+38 lang weint
+42 konsul weint
+46-57 konsul geht x 0.44
+50 lang fuehlt
+
+== szene salon sepia
+auftrag Zu Hause. Der Kommerzialrat setzt sich in den Lehnstuhl. Zum ersten Mal vermisst er jemanden. // At home. The Councillor sits down in his armchair. For the first time he misses someone.
+karte Es passte. Es passte nur nicht zu ihm. // It fitted. It just didn't fit him.
+laenge 60
+wurf
+ding stuhl 0.56
+ding kerze 0.76
+figur lang=kranich 0.3 schatten g 1.2
+figur konsul 0.42 > ohne
+blende konsul
+klappe wiegenlied
+kurz Der leere Boden // The Empty Floor
+sagt Er schaut auf den Boden, dorthin, wo früher einer war. Leni, Taschentuch. Nein, für mich. Im Kasten. // He looks at the floor, at the place where someone used to be. Leni, a handkerchief. No, for me. In the can.
+gut
+4-12 konsul geht x 0.56
+12 konsul sitzt
+16 lang verbeugt
+20-32 lang geht x -0.3
+24 konsul winkt
+34 konsul horcht <
+nah 38-50 konsul 1.9
+38 konsul denkt
+46 konsul weint
+54 konsul fuehlt
+klappe toccata
+kurz Der Untermieter // The Lodger
+sagt Jetzt sitzt der Schatten im Lehnstuhl, und der Kommerzialrat liegt darunter. Das haben Sie davon, Herr Kommerzialrat. // Now the shadow is sitting in the armchair, and the Councillor is lying underneath. Serves you right, Councillor.
+4-12 konsul geht x 0.54
+12 konsul sitzt
+14-26 lang droht g 2
+! 26 donner
+26 konsul erschrickt
+30-36 konsul schleicht x 0.4
+36 konsul liegt
+38-48 lang geht x 0.56 g 1.4
+48 lang sitzt
+52 konsul zittert
+klappe ungarisch
+kurz Der Möbeltanz // The Furniture Dance
+sagt Er wirft ihn hinaus, und wie! Der Stuhl hat mitgemacht, die Kerze auch. Nur der Teppich ist liegen geblieben. // He is throwing him out, and how! The chair joined in, and so did the candle. Only the carpet stayed where it was.
+2 konsul droht <
+8 lang tanzt
+10-18 konsul laeuft x 0.3
+12-22 lang springt x 0.7 y 0.3
+22-26 lang springt x 0.8 y 0
+24-30 konsul laeuft x 0.7
+26-34 stuhl x 0.3 dreh 360
+30-38 lang laeuft x 0.2
+36-42 konsul laeuft x 0.3 <
+40-46 lang springt x -0.3 y 0.4
+! 46 scheppern
+46 konsul verbeugt
+50 konsul lacht
+54 konsul denkt

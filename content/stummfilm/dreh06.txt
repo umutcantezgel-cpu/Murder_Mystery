@@ -1,0 +1,174 @@
+titel Vierzig Vögel im Papierkorb // Forty Birds in the Wastebasket
+folge Sechster Teil: Nebel // Part Six: Fog
+plakat 3 34
+zuviel 1 stufe 12 5 8 3 0.86 0.36 0.4
+
+== davor
+ort strasse
+erzaehler: Montag, der zweiundzwanzigste April. Der Nebel steht in der Gasse, und Leni hat ihr eigenes Kino erst beim zweiten Mal gefunden. // Monday, the twenty-second of April. The alley is full of fog, and it took Leni two tries to find her own cinema.
+ort dahinter
+leni: Ich habe den Papierkorb ausgeleert. Wollen Sie raten? // I emptied the wastebasket. Would you like to guess?
+vilma: Zehn? // Ten?
+leni: Vierzig. Vierzig Vögel in einer Nacht. Ich habe sie auf der Kassa aufgelegt, es sieht aus wie ein Unfall. // Forty. Forty birds in one night. I laid them out in the box office, it looks like an accident.
+kratochwil: Auf einem steht hinten etwas. Eine Unterschrift. Durchgestrichen. // There is something on the back of one. A signature. Crossed out.
+kment: Von wem? // Whose?
+kratochwil: Sehr gründlich durchgestrichen. // Crossed out very thoroughly.
+vilma: Vierzig. In meiner ersten Nacht waren es dreiundzwanzig. Und ich war neun. // Forty. On my first night it was twenty-three. And I was nine.
+vilma: Heute ist Nebel im Buch und Nebel vor der Tür. Das spart uns den Rauch. // There is fog in the script today and fog outside the door. That saves us the smoke.
+
+== danach
+ort saal
+novotny: Im Nebel sind alle gleich. Ich kenne das. Ich finde ihn sehr gemütlich. // In the fog everybody is equal. I know the feeling. I find it very cosy.
+leni: Und ich habe Angst gehabt um einen Schatten. Bei hellem Tag! // And I was frightened for a shadow. In broad daylight!
+kalmus: Ich schreibe: Fräulein Lerche ist die Entdeckung des Jahres. Darf man fragen, wer sie spielt? // I shall write: Miss Lark is the discovery of the year. May one ask who plays her?
+vilma: Schwarzer Karton. Und Sie, Herr Doktor, wenn Sie so schauen. // Black cardboard. And you, Doctor, when you look like that.
+
+== schluss
+ort leuchttisch
+kment: Der hat Schwung. Der hat ja richtig Schwung! // This one has swing. This one really has swing!
+vilma: Aber der Flügel hängt. Er ist zu schwer. So einer kommt nicht vom Fleck. // But the wing droops. It is too heavy. A bird like that won't get off the ground.
+leni: Dann sagen Sie es ihm. // Then tell him.
+vilma: Wie denn? // How?
+leni: Schreiben Sie ihm einen Zettel. Und lassen Sie das Licht an. // Write him a note. And leave the light on.
+
+== szene hafen lila
+auftrag Nebel am Hafen. Ohne Licht gibt es keinen Schatten. Er wird kleiner, mit jedem Schritt. // Fog in the harbour. Without light there is no shadow. He gets smaller with every step.
+karte Dann kam der Nebel. Im Nebel ist niemand ein Schatten. // Then came the fog. In the fog nobody is a shadow.
+laenge 60
+rauch 0-60
+ding boot 0.8
+figur schatten=konsul 0.1 schatten
+blende schatten
+klappe stufe
+kurz Immer kleiner // Smaller and Smaller
+sagt Man sieht ihn kaum noch, und trotzdem schaut der ganze Saal nur dorthin. Bitte, das behalten wir. Im Kasten. // You can hardly see him any more, and yet the whole house is looking at nothing else. Please, we are keeping that. In the can.
+gut
+2-14 schatten geht x 0.3 g 0.85
+! 16 turmglocke
+16 schatten horcht
+22-34 schatten geht x 0.46 g 0.6
+34 schatten zittert
+40-50 schatten geht x 0.54 g 0.36
+50 schatten sitzt
+54 schatten weint
+klappe gymnopedie
+kurz Er löst sich auf // Dissolving
+sagt Er hat gar keine Angst. Er legt sich hin und wird Nebel. Frau Kment, haben Sie ein Taschentuch? // He isn't afraid at all. He lies down and turns into fog. Mrs. Kment, do you have a handkerchief?
+2-18 schatten geht x 0.44 g 0.9
+18 schatten fuehlt
+24-32 schatten sitzt g 0.8
+34-40 schatten liegt
+40-58 schatten liegt flach 1 g 0.5
+48-60 boot x 0.95
+klappe tell
+kurz Mit dem Boot davon // Off in the Boat
+sagt Er rudert! Gegen den Nebel! Das ist völlig sinnlos und sehr schön. // He is rowing! Against the fog! It is completely pointless and very beautiful.
+2-10 schatten laeuft x 0.34 g 0.8
+10 schatten droht
+16-24 schatten laeuft x 0.6
+24-30 schatten springt x 0.78 y 0.08
+30 schatten dirigiert
+! 32 hand_platsch
+34-56 boot x 0.3
+34-56 schatten dirigiert x 0.28 y 0.08
+! 44 hand_platsch
+56 schatten winkt
+
+== szene bruecke nacht
+auftrag Die Laternenputzerin sucht ihn im Nebel. Sie hat eine einzige Laterne und viele Brücken. // The lamplighter looks for him in the fog. She has one single lantern and a great many bridges.
+karte „Ich suche jemanden, den man nicht sieht.“ // “I am looking for someone nobody can see.”
+laenge 60
+rauch 0-60
+figur spatz 0.76 <
+figur schatten=konsul 0.3 schatten g 0.3
+figur lerche -0.12 >
+ding laterne -0.12
+0-60 lerche haelt laterne
+blende lerche
+klappe wiegenlied
+kurz Leise rufen // Calling Softly
+sagt Sie ruft ihn so leise, wie man eine Katze ruft. Und er wächst dabei. Haben Sie das gesehen? Im Kasten. // She calls him as softly as you call a cat. And he grows as she does it. Did you see that? In the can.
+gut
+2-14 lerche geht x 0.16
+14 lerche winkt
+18 spatz zeigt
+22 lerche lauscht
+26-34 lerche kniet x 0.18
+30-50 schatten steht g 0.9
+40 schatten winkt <
+46 lerche lacht
+50 schatten verbeugt
+54 spatz lacht
+klappe gewitter
+kurz Beinahe die Laterne // The Lantern, Very Nearly
+sagt Wenn das Licht ausgeht, ist er weg. Kratochwil hat die Luft angehalten, der Film hat gewackelt. // If the light goes out, he is gone. Kratochwil held his breath, the film wobbled.
+regen 0-60
+2-12 lerche laeuft x 0.14
+! 14 donner
+14 lerche erschrickt
+18 spatz zittert
+20-30 lerche geht x 0.2
+! 32 donner
+32-36 lerche faellt x 0.22
+36 lerche kniet
+38 schatten erschrickt
+40-50 schatten laeuft x 0.34 g 0.8
+44 lerche fuehlt
+52 schatten fuehlt
+klappe donau
+kurz Tanz im Nebel // A Dance in the Fog
+sagt Sie sucht ihn, und dabei tanzt sie. Man darf beim Suchen tanzen, das hat mir nur nie jemand gesagt. // She is searching for him, and she dances while she does it. You may dance while searching, only nobody ever told me.
+2-16 lerche tanzt x 0.2
+12 spatz tanzt
+18-30 lerche tanzt x 0.6
+24-36 schatten tanzt x 0.44 g 0.9
+32-44 lerche tanzt x 0.5
+38-48 schatten tanzt x 0.36 g 1
+46 lerche verbeugt
+50 schatten verbeugt
+52 spatz lacht
+
+== szene gasse gold
+auftrag Sie stellt die Laterne auf den Boden. Er steht davor, und an der Wand wird er größer als je zuvor. // She puts the lantern on the ground. He stands in front of it, and on the wall he grows bigger than ever.
+karte Man braucht nicht viel Licht. Man muss nur nah genug dran sein. // You don't need much light. You just have to be close enough.
+laenge 60
+figur lerche 0.2 >
+ding laterne 0.32 y 0.1
+figur schatten=konsul 0.46 schatten g 0.7
+blende schatten
+klappe graf
+kurz Zu groß geworden // Grown Too Big
+sagt Jetzt fürchtet er sich vor sich selbst. Das passiert den Besten. Der Hut ist aus dem Bild gewachsen! // Now he is frightened of himself. It happens to the best. His hat has grown right out of the picture!
+2 lerche zeigt
+4-24 schatten droht g 2.3
+24 lerche erschrickt
+! 28 donner
+30 schatten erschrickt
+34 schatten zittert
+38-48 lerche geht x 0.26
+46-54 schatten weint g 1
+54 lerche fuehlt
+klappe nachtigall
+kurz Groß und leise // Big and Quiet
+sagt So groß, und so vorsichtig. Er beugt sich zu ihr herunter wie ein Haus, das zuhört. Im Kasten. // So big, and so careful. He bends down to her like a house that is listening. In the can.
+gut
+2 lerche verbeugt
+8-28 schatten steht g 1.9
+28 lerche lauscht
+32 schatten verbeugt <
+nah 36-46 lerche 1.6
+46 lerche fuehlt
+48 schatten fuehlt
+54 schatten winkt
+klappe cancan
+kurz Der längste Tänzer von Wien // The Tallest Dancer in Vienna
+sagt Beine bis zum dritten Stock! Leni, machen Sie die Tür zu, sonst will das der Lichtpalast auch. // Legs up to the third floor! Leni, shut the door, or the Palace of Light will want one too.
+2 lerche dirigiert
+4-16 schatten tanzt g 1.8
+16-28 schatten tanzt x 0.7 g 2
+20 lerche tanzt
+! 28 bunt_tusch
+28-40 schatten tanzt x 0.5
+40-50 schatten tanzt x 0.42 g 1
+50 schatten verbeugt
+50 lerche lacht

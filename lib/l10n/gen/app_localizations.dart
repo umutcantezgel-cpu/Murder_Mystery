@@ -33926,6 +33926,162 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ende'**
   String get kino_eigen_ende;
+
+  /// No description provided for @kino_drehtag.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehtag {nr}'**
+  String kino_drehtag(int nr);
+
+  /// No description provided for @kino_dreh_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vilmas Film'**
+  String get kino_dreh_titel;
+
+  /// No description provided for @kino_dreh_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Frühling 1929. Vilma steht hinter der Leinwand und bewegt ihre Figuren nach Gehör: Was du spielst, entscheidet, was sie tun. In jeder Szene stecken drei verschiedene Filme.'**
+  String get kino_dreh_text;
+
+  /// No description provided for @kino_dreh_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn alle zwölf Buchstaben beisammen sind, dreht hier jemand einen eigenen Film. Und du führst Regie, vom Klavier aus.'**
+  String get kino_dreh_zu;
+
+  /// No description provided for @kino_dreh_klappen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Klappen gedreht'**
+  String kino_dreh_klappen(int n, int von);
+
+  /// No description provided for @kino_dreh_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehtag {nr}: {titel}'**
+  String kino_dreh_weiter(int nr, String titel);
+
+  /// No description provided for @kino_dreh_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Premiere noch einmal'**
+  String get kino_dreh_wieder;
+
+  /// No description provided for @kino_dreh_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehbuch, Seite {nr}'**
+  String kino_dreh_seite(int nr);
+
+  /// No description provided for @kino_dreh_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Was spielst du?'**
+  String get kino_dreh_frage;
+
+  /// No description provided for @kino_dreh_szene.
+  ///
+  /// In de, this message translates to:
+  /// **'Szene {s}, Klappe {k}'**
+  String kino_dreh_szene(int s, int k);
+
+  /// No description provided for @kino_dreh_wie.
+  ///
+  /// In de, this message translates to:
+  /// **'So stand es im Drehbuch'**
+  String get kino_dreh_wie;
+
+  /// No description provided for @kino_dreh_anders.
+  ///
+  /// In de, this message translates to:
+  /// **'Stand nicht im Drehbuch'**
+  String get kino_dreh_anders;
+
+  /// No description provided for @kino_dreh_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gedreht'**
+  String get kino_dreh_offen;
+
+  /// No description provided for @kino_dreh_nimm.
+  ///
+  /// In de, this message translates to:
+  /// **'Die nehmen wir'**
+  String get kino_dreh_nimm;
+
+  /// No description provided for @kino_dreh_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Klappe'**
+  String get kino_dreh_noch;
+
+  /// No description provided for @kino_zuviel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Bild zu viel'**
+  String get kino_zuviel;
+
+  /// No description provided for @kino_zuviel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem dieser Bilder sitzt jemand, der im Drehbuch nicht vorkommt.'**
+  String get kino_zuviel_text;
+
+  /// No description provided for @kino_zuviel_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Bild spielen alle mit, die mitspielen sollen.'**
+  String get kino_zuviel_nein;
+
+  /// No description provided for @kino_zuviel_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Bild'**
+  String get kino_zuviel_hier;
+
+  /// No description provided for @kino_zuviel_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Da sitzt er'**
+  String get kino_zuviel_ja;
+
+  /// No description provided for @kino_zuviel_ja_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{nr, plural, one{Ein Vogel aus schwarzem Papier. Das erste Bild für das Daumenkino.} other{Schon wieder der Vogel. Bild {nr} für das Daumenkino.}}'**
+  String kino_zuviel_ja_text(int nr);
+
+  /// No description provided for @kino_daumenkino.
+  ///
+  /// In de, this message translates to:
+  /// **'Daumenkino'**
+  String get kino_daumenkino;
+
+  /// No description provided for @kino_daumenkino_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 12 Bildern'**
+  String kino_daumenkino_text(int n);
+
+  /// No description provided for @kino_daumenkino_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchblättern'**
+  String get kino_daumenkino_los;
+
+  /// No description provided for @kino_wer_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war es?'**
+  String get kino_wer_frage;
+
+  /// No description provided for @kino_wer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?'**
+  String get kino_wer_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

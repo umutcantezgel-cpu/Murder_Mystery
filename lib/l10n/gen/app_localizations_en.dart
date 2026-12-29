@@ -21131,4 +21131,107 @@ class LEn extends L {
 
   @override
   String get kino_eigen_ende => 'The End';
+
+  @override
+  String kino_drehtag(int nr) {
+    return 'Shooting day $nr';
+  }
+
+  @override
+  String get kino_dreh_titel => 'Vilma’s Film';
+
+  @override
+  String get kino_dreh_text =>
+      'Spring 1929. Vilma stands behind the screen and moves her figures by ear: whatever you play decides what they do. There are three different films hidden in every scene.';
+
+  @override
+  String get kino_dreh_zu =>
+      'Once all twelve letters are together, someone will shoot a film of their own here. And you will direct it from the piano.';
+
+  @override
+  String kino_dreh_klappen(int n, int von) {
+    return '$n of $von takes shot';
+  }
+
+  @override
+  String kino_dreh_weiter(int nr, String titel) {
+    return 'Day $nr: $titel';
+  }
+
+  @override
+  String get kino_dreh_wieder => 'The premiere once more';
+
+  @override
+  String kino_dreh_seite(int nr) {
+    return 'Script, page $nr';
+  }
+
+  @override
+  String get kino_dreh_frage => 'What will you play?';
+
+  @override
+  String kino_dreh_szene(int s, int k) {
+    return 'Scene $s, take $k';
+  }
+
+  @override
+  String get kino_dreh_wie => 'Just as the script says';
+
+  @override
+  String get kino_dreh_anders => 'Not in the script';
+
+  @override
+  String get kino_dreh_offen => 'Not shot yet';
+
+  @override
+  String get kino_dreh_nimm => 'That’s the one';
+
+  @override
+  String get kino_dreh_noch => 'One more take';
+
+  @override
+  String get kino_zuviel => 'One picture too many';
+
+  @override
+  String get kino_zuviel_text =>
+      'On one of these pictures there is someone who isn’t in the script.';
+
+  @override
+  String get kino_zuviel_nein =>
+      'Everyone on this picture is supposed to be there.';
+
+  @override
+  String get kino_zuviel_hier => 'On this picture';
+
+  @override
+  String get kino_zuviel_ja => 'There it is';
+
+  @override
+  String kino_zuviel_ja_text(int nr) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nr,
+      locale: localeName,
+      other: 'The bird again. Picture $nr for the flip book.',
+      one: 'A bird cut from black paper. The first picture for the flip book.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_daumenkino => 'Flip book';
+
+  @override
+  String kino_daumenkino_text(int n) {
+    return '$n of 12 pictures';
+  }
+
+  @override
+  String get kino_daumenkino_los => 'Flip through';
+
+  @override
+  String get kino_wer_frage => 'Who was it?';
+
+  @override
+  String get kino_wer_text =>
+      'Eleven nights, eleven birds. You have seen everything there was to see. Who do you point at?';
 }
