@@ -21,6 +21,7 @@ Allein spielbar, Seite `/altstadt`, Eingang über den Aufträgen auf `/beschattu
 | `lib/altstadt/faelle.dart` | kleine Fälle: `Fallwerk` setzt sie zusammen, `Fallbuch` führt durch den laufenden |
 | `lib/altstadt/fallblatt.dart` | der laufende Fall im Notizbuch: Hinweise, Verdächtige, Bilanz |
 | `lib/altstadt/schach.dart`, `schachspiel.dart` | Schach mit fünf Leuten und Bertas Rätselheft; Regeln und Gegner in `lib/schach` |
+| `lib/altstadt/boule.dart`, `boulespiel.dart` | Boule im Stadtpark mit fünf Leuten; Kugeln, Partie und Bild des Platzes in `lib/boule` |
 | `lib/altstadt/kanal.dart` | Magnetangeln: was unten liegt, was gefunden ist, Laterne und Vereinspost |
 | `lib/game/scene/kulisse_kanal.dart` | der Kanal vor dem Kai: Wasser, Mauer, Geländer, Brücke |
 | `lib/altstadt/stand.dart` | der Spielstand, gespeichert unter `altstadt` im `MetaStore` |
@@ -35,6 +36,7 @@ Quelle ist Python in `tool/altstadt/`, jeder Text als „Deutsch // English“:
 - `welt.py`: Tiere, Motive, Fundsachen, Dinge zum Ansehen
 - `faelle.py`: Vorfälle, Steckbriefe und Aussagen der kleinen Fälle
 - `schach.py`: was die fünf Schachspieler sagen und erzählen (`content/altstadt/schach.json`)
+- `boule.py`: was die fünf Mitspieler beim Werfen sagen und nach der Partie erzählen (`content/altstadt/boule.json`)
 - `kanal.py`: Fundstücke, Schrott, Laterne und Briefe vom Angelverein (`content/altstadt/kanal.json`)
 
 ```
@@ -98,6 +100,17 @@ Wer in den `STECKBRIEFE` steht, muss auch so aussehen: `test/altstadt/faelle_tes
 Fünf Leute spielen mit, von Timo (Stufe 1) bis Martha (Stufe 5): `Schachgegner` in `lib/altstadt/schach.dart` hält ihre `Spielweise`. Nach jeder zu Ende gespielten Partie erzählt der Gegner eine seiner Geschichten, gleich wie sie ausging. Eine Partie bleibt stehen, wenn man aufsteht. Beim ersten Anfassen einer Figur erklärt Timo, wie sie zieht.
 
 Am Kiosk liegt Bertas Rätselheft mit 220 Aufgaben (Matt in einem bis drei Zügen). `dart run tool/schach/raetsel.dart` sucht neue und schreibt `content/schach/aufgaben.json`. Ein Test rechnet nach, dass jede genau einen richtigen ersten Zug hat.
+
+## Boule
+
+Neben der Bank am Denkmal liegt ein Kiesplatz, an der Kiste mit den Kugeln wählt man, wer mitspielt: Mila (Stufe 1), Albert, Gustl, Rosa, Emil (Stufe 5). Gespielt wird bis sieben, jeder hat drei Kugeln. Eine angefangene Partie bleibt stehen.
+
+- `lib/boule/regeln.dart` rechnet die Kugeln: Wurf, Aufprall, Ausrollen, Stöße. Der Platz fällt ein wenig nach einer Seite ab, nach Regen und im Schnee rollt es kürzer (`Platz.bei`).
+- `lib/boule/partie.dart` zählt und lässt die Gegner denken. `Boulegegner.haende` sagt, wie ruhig jemand wirft und wie gern geschossen wird.
+- Gezielt wird mit Maus, Pfeilen oder Finger. Halten holt aus, der Ring wird im Takt klein und groß, Loslassen wirft. Gezählt wird Bild für Bild: Es gilt der Ring, den man sieht, auch wenn der Rechner einmal hängt.
+- Drei Würfe: Rollen, Legen, Schießen.
+
+`test/altstadt/boule_test.dart` spielt eine ganze Partie nur mit der Taste E, eine Runde mit der Maus und zielt mit dem Finger auf drei Handygrößen. Bilder: `SZENEN="0/0/43.5,28.6/strasse 0/0/tuer_nord_2/boule 0/0/tuer_nord_2/boule:gustl"`, das Spielfeld allein mit `flutter test --no-pub tool/bild/boule_bogen_test.dart`.
 
 ## Magnetangeln
 

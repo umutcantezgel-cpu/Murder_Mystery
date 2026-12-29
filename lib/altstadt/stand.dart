@@ -1,4 +1,5 @@
 import 'faelle.dart';
+import 'boule.dart';
 import 'kanal.dart';
 import 'schach.dart';
 
@@ -48,6 +49,9 @@ class Stadtstand {
   /// Das Schachspiel mit den Leuten und Bertas Rätselheft.
   Schachstand schach = Schachstand();
 
+  /// Boule im Stadtpark.
+  Boulestand boule = Boulestand();
+
   /// Magnetangeln am Kanal.
   Kanalstand kanal = Kanalstand();
 
@@ -62,6 +66,7 @@ class Stadtstand {
       ..fallZeit = j['fallZeit'] as int? ?? -1
       ..fallGemeldet = j['fallGemeldet'] as int? ?? -1
       ..schach = switch (j['schach']) { final Map m => Schachstand.ausJson(m.cast()), _ => Schachstand() }
+      ..boule = switch (j['boule']) { final Map m => Boulestand.ausJson(m.cast()), _ => Boulestand() }
       ..kanal = switch (j['kanal']) { final Map m => Kanalstand.ausJson(m.cast()), _ => Kanalstand() }
       ..fall = switch (j['fall']) { final Map f => KleinerFall.ausJson(f.cast()), _ => null };
     void lies(String feld, dynamic ziel) => ziel.addAll([for (final x in j[feld] as List? ?? const []) x as String]);
@@ -100,6 +105,7 @@ class Stadtstand {
     'verfolgt': ?verfolgt,
     'fall': ?fall?.toJson(),
     'schach': schach.toJson(),
+    'boule': boule.toJson(),
     'kanal': kanal.toJson(),
     'fallZeit': fallZeit,
     'fallGemeldet': fallGemeldet,

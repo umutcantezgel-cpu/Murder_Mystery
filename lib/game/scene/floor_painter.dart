@@ -1238,6 +1238,48 @@ class FloorPainter {
     }
   }
 
+  /// Der Bouleplatz im Stadtpark: geharkter Kies zwischen Eichenbalken, der Wurfkreis, vom letzten Spiel noch ein paar Spuren.
+  void _bouleplatz(Canvas c, double mx, double my, Rng rng) {
+    final feld = Rect.fromCenter(center: Offset(mx, my), width: 5.5, height: 1.7);
+    final kies = mix(const Color(0xFFC4AA80), pal.fog, 0.12), holz = mix(const Color(0xFF7C5634), pal.fog, 0.1);
+    c
+      ..drawRect(feld.inflate(0.11).shift(const Offset(0.05, 0.05)), Paint()..color = withAlpha(_black, 0.35))
+      ..drawRect(feld.inflate(0.11), Paint()..color = shade(holz, -0.2))
+      ..drawRect(feld.inflate(0.09), Paint()..color = holz)
+      ..drawRect(feld, Paint()..color = shade(kies, -0.25))
+      ..drawRect(Rect.fromLTRB(feld.left + 0.05, feld.top + 0.05, feld.right, feld.bottom), Paint()..color = kies)
+      ..save()
+      ..clipRect(feld);
+    for (var i = 0; i < 260; i++) {
+      final o = Offset(feld.left + rng.nextDouble() * feld.width, feld.top + rng.nextDouble() * feld.height);
+      c.drawCircle(o, 0.008 + rng.nextDouble() * 0.017, Paint()..color = i.isEven ? shade(kies, -0.28) : shade(kies, 0.3));
+    }
+    // Der Rechen zieht seine Linien immer gleich, die Kugeln ihre nicht.
+    for (var i = 0; i < 9; i++) {
+      final y = feld.top + 0.12 + i * 0.18;
+      c.drawLine(Offset(feld.left, y), Offset(feld.right, y), Paint()..color = withAlpha(shade(kies, -0.3), 0.22)..strokeWidth = 0.02);
+    }
+    final spur = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.035
+      ..strokeCap = StrokeCap.round
+      ..color = withAlpha(shade(kies, -0.42), 0.5);
+    for (final (ab, bis, hoch) in const [(1.4, 4.1, 0.5), (1.9, 4.5, 0.95), (1.6, 3.7, 1.2)]) {
+      c.drawPath(Path()..moveTo(feld.left + ab, feld.top + 0.85)..quadraticBezierTo(feld.left + (ab + bis) / 2, feld.top + hoch, feld.left + bis, feld.top + hoch + 0.12), spur);
+    }
+    c
+      ..drawCircle(Offset(feld.left + 0.55, my), 0.26, spur..strokeWidth = 0.045)
+      ..restore();
+    // Fünf Kugeln und das Schweinchen liegen noch da.
+    for (final (u, v, f, r) in const [(4.1, 0.62, Color(0xFFD9A441), 0.075), (4.5, 1.07, Color(0xFF6D8296), 0.075), (3.7, 1.32, Color(0xFFD9A441), 0.075), (4.24, 0.98, Color(0xFFF28DA0), 0.045)]) {
+      final o = Offset(feld.left + u, feld.top + v);
+      c
+        ..drawCircle(o.translate(0.03, 0.03), r, Paint()..color = withAlpha(_black, 0.4))
+        ..drawCircle(o, r, Paint()..color = f)
+        ..drawCircle(o.translate(-r * 0.3, -r * 0.3), r * 0.35, Paint()..color = withAlpha(_white, 0.7));
+    }
+  }
+
   void paintDecor(Canvas c, PropDef p, Rng rng) {
     final x = p.x.toDouble(), y = p.y.toDouble();
     final custom = parseHex(p.color);
@@ -1268,6 +1310,8 @@ class FloorPainter {
             ..drawCircle(m, 0.075, Paint()..color = const Color(0xFFB08A3C))
             ..drawCircle(m, 0.05, Paint()..color = const Color(0xFF15161A));
         }
+      case 'puddle' when p.gestalt == 'stadt_boule':
+        _bouleplatz(c, x + 0.5, y + 1, rng);
       case 'papers':
         for (var i = 0; i < 4; i++) {
           c.save();

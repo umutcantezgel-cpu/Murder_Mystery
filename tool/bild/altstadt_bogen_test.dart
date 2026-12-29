@@ -127,6 +127,10 @@ void main() {
             p.seite.rede(p.seite.leben!.sprich(wer));
             await t.pump();
             await p.hoereZu();
+          // boule: die Kiste, boule:rosa: vor dem ersten Wurf
+          case ['boule', ...final wer]:
+            p.seite.spieleBoule(wer.firstOrNull);
+            await p.warte(40);
           // schach:timo, schach:berta (Rätselheft), schach:martha:e2e4:… mit schon gemachten Zügen
           case ['schach', final wer, ...final zuege]:
             if (zuege.isNotEmpty) p.seite.leben!.stand.schach.partie = (gegner: wer, weiss: true, zuege: [for (final z in zuege) feldVon(z.substring(0, 2)) | feldVon(z.substring(2)) << 6]);

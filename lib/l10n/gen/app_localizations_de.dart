@@ -22037,6 +22037,166 @@ class LDe extends L {
   String get kino_eigen_ende => 'Ende';
 
   @override
+  String get boule_frage => 'Eine Runde Boule?';
+
+  @override
+  String get boule_frage_weiter => 'Spielen wir unsere Partie Boule weiter?';
+
+  @override
+  String get boule_titel => 'Boule im Stadtpark';
+
+  @override
+  String get boule_kiste => 'Kiste mit den Kugeln';
+
+  @override
+  String get boule_spielen => 'Boule spielen';
+
+  @override
+  String get boule_regel =>
+      'Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.';
+
+  @override
+  String get boule_wer => 'Wer spielt mit?';
+
+  @override
+  String get boule_keiner =>
+      'Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.';
+
+  @override
+  String get boule_andere => 'Die anderen sind gerade nicht unterwegs.';
+
+  @override
+  String boule_stufe(int n) {
+    return 'Wirft mit Stufe $n von fünf';
+  }
+
+  @override
+  String boule_bilanz(int a, int b) {
+    return 'Bisher $a gewonnen, $b verloren';
+  }
+
+  @override
+  String get boule_ich => 'Du';
+
+  @override
+  String boule_stand(int ich, String name, int er) {
+    return 'Punkte: du $ich, $name $er. Gespielt wird bis sieben.';
+  }
+
+  @override
+  String get boule_rollen => 'Rollen';
+
+  @override
+  String get boule_legen => 'Legen';
+
+  @override
+  String get boule_schiessen => 'Schießen';
+
+  @override
+  String get boule_naeher => 'Näher hinsehen';
+
+  @override
+  String get boule_werfen => 'Werfen';
+
+  @override
+  String get boule_tipp_rollen =>
+      'Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.';
+
+  @override
+  String get boule_tipp_legen =>
+      'Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.';
+
+  @override
+  String get boule_tipp_schiessen =>
+      'Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.';
+
+  @override
+  String get boule_hilfe_pc =>
+      'Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String get boule_hilfe_finger =>
+      'Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String get boule_sau_du => 'Du wirfst das Schweinchen, die kleine Zielkugel.';
+
+  @override
+  String boule_sau_er(String name) {
+    return '$name wirft das Schweinchen.';
+  }
+
+  @override
+  String get boule_sau_kurz =>
+      'Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.';
+
+  @override
+  String get boule_du => 'Du bist dran.';
+
+  @override
+  String boule_er(String name) {
+    return '$name ist dran.';
+  }
+
+  @override
+  String get boule_ruhig => 'Ruhige Hand!';
+
+  @override
+  String get boule_frueh => 'Ein wenig zu früh losgelassen';
+
+  @override
+  String get boule_spaet => 'Ein wenig zu spät losgelassen';
+
+  @override
+  String get boule_vorn_ich => 'Deine Kugel liegt vorn.';
+
+  @override
+  String boule_vorn_er(String name) {
+    return '$name liegt vorn.';
+  }
+
+  @override
+  String boule_runde_ich(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte für dich',
+      one: 'Ein Punkt für dich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_runde_er(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte für $name',
+      one: 'Ein Punkt für $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_cm(int n) {
+    return '$n cm';
+  }
+
+  @override
+  String get boule_gewonnen => 'Gewonnen!';
+
+  @override
+  String boule_verloren(String name) {
+    return '$name gewinnt.';
+  }
+
+  @override
+  String get boule_noch => 'Noch eine Partie';
+
+  @override
+  String get boule_platz_verlassen => 'Platz verlassen';
+
+  @override
   String kino_drehtag(int nr) {
     return 'Drehtag $nr';
   }

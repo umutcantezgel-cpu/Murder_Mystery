@@ -1,0 +1,937 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' show PointerDeviceKind;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../boule/partie.dart';
+import '../boule/platz_bild.dart';
+import '../boule/regeln.dart';
+import '../einsatz/bausteine.dart' show RundKnopf;
+import '../game/scene/figure_painter.dart' show FigureLook;
+import '../klang/klang.dart';
+import '../l10n/lookup.dart';
+import '../schach/brett_ansicht.dart' show SchachbrettState;
+import '../stil/stil.dart';
+import '../ui/widgets/portrait.dart';
+import 'boule.dart';
+import 'leben.dart';
+
+/// Was auf dem Platz gerade geschieht.
+enum Boulephase { laedt, wahl, zielen, holtAus, denkt, fliegt, liegt, gezaehlt, aus }
+
+/// Auf dem Bouleplatz im Stadtpark: eine Partie bis sieben mit [wer]. Ohne [wer] sucht man sich an der Kiste jemanden aus.
+class Boulespiel extends StatefulWidget {
+  const Boulespiel({super.key, required this.leben, required this.wer, required this.onZu, this.ich = const LookDef(), this.zufall});
+  final Stadtleben leben;
+  final String? wer;
+
+  /// Der eigene Detektiv: Sein Ärmel ist beim Werfen zu sehen.
+  final LookDef ich;
+  final VoidCallback onZu;
+
+  /// Für Tests: So ist jede Partie dieselbe.
+  final math.Random? zufall;
+
+  @override
+  State<Boulespiel> createState() => BoulespielState();
+}
+
+class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMixin {
+  Bouleheft? heft;
+  Boulepartie? partie;
+  String? wer;
+  Boulephase phase = Boulephase.laedt;
+
+  late final math.Random _r = widget.zufall ?? math.Random();
+  late final Ticker _uhr = createTicker(_tick);
+  Duration _zuletzt = Duration.zero;
+  final Platzbild bild = Platzbild();
+  Platzkulisse? _kulisse;
+  final FocusNode _kies = FocusNode(debugLabel: 'Kies');
+
+  /// Wohin gezielt wird, und wie lange die Hand schon ausgeholt hat. Gezählt wird Bild für Bild: Es gilt der Ring, den man sieht.
+  Wurfart art = Wurfart.legen;
+  double zielX = 0, zielY = 7;
+  double _schwung = 0;
+  bool _nah = false, _tippt = false;
+  final Set<LogicalKeyboardKey> _pfeile = {};
+  double _pfeilZeit = 0;
+
+  Blick _blickZiel = Blick.werfen;
+  Kugel? _wurf;
+  Wurfziel? _gewollt;
+  double _armZiel = 0, _seit = 0, _ruhe = 0;
+
+  /// Die beste Kugel des anderen vor dem Wurf: Wurde sie weggeschossen?
+  (Kugel, double, double)? _vorher;
+
+  final List<String> _saetze = [];
+  String? _meldung;
+  PortraitStimmung _miene = PortraitStimmung.ruhig;
+  bool _spricht = false;
+  Timer? _mund, _naechster;
+  int _n = 0;
+
+  Boulestand get _stand => widget.leben.stand.boule;
+  Boulegegner get gegner => heft!.gegner[wer]!;
+  String get _name => widget.leben.stadt.leute[wer]!.name;
+  Platzlicht get _licht => Platzlicht(widget.leben.zeit, widget.leben.wetter);
+
+  /// Wie groß der Ring ist, wenn man so lange ausgeholt hat: Er schließt sich und geht wieder auf.
+  static double ring(double s) => 0.03 + 0.5 * (0.5 + 0.5 * math.cos(2 * math.pi * s / umlauf));
+  static const umlauf = 1.8;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_lade());
+  }
+
+  Future<void> _lade() async {
+    final h = await Bouleheft.laden();
+    if (!mounted) return;
+    heft = h;
+    _kulisse = Platzkulisse(_licht);
+    final ich = FigureLook.fromLook(widget.ich);
+    bild.ich = (aermel: ich.coat, haut: ich.skin);
+    unawaited(_uhr.start());
+    widget.wer == null ? setState(() => phase = Boulephase.wahl) : beginne(widget.wer!);
+  }
+
+  @override
+  void dispose() {
+    _mund?.cancel();
+    _naechster?.cancel();
+    _uhr.dispose();
+    _kies.dispose();
+    _kulisse?.dispose();
+    bild.dispose();
+    super.dispose();
+  }
+
+  // --- Ablauf ------------------------------------------------------------------------------
+
+  void beginne(String mit) {
+    wer = mit;
+    final alt = _stand.partie, weiter = alt != null && alt.gegner == mit;
+    final p = partie = Boulepartie(Platz.bei(widget.leben.wetter), anwurf: weiter ? alt.anwurf : (_stand.gespielt(mit).isEven ? Seite.ich : Seite.gegner), zufall: _r);
+    if (weiter) {
+      p
+        ..punkte[Seite.ich] = alt.ich
+        ..punkte[Seite.gegner] = alt.er
+        ..runde = alt.runde;
+    }
+    final er = FigureLook.fromLook(widget.leben.stadt.leute[mit]!.look);
+    bild
+      ..er = (aermel: er.coat, haut: er.skin)
+      ..welt = p.welt;
+    _raeume();
+    _sage(gegner.satz('start', _stand.gespielt(mit)), PortraitStimmung.freundlich);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _kies.requestFocus();
+    });
+    _reihum();
+  }
+
+  void _raeume() {
+    bild
+      ..spuren.clear()
+      ..staub.clear()
+      ..zaehlt = const {}
+      ..band = null;
+  }
+
+  /// Wer jetzt wirft.
+  void _reihum() {
+    final p = partie!;
+    _naechster?.cancel();
+    bild
+      ..hand = p.dran
+      ..handSau = p.ohneSau
+      ..arm = -0.6;
+    _armZiel = 0;
+    _nah = false;
+    _blickZiel = Blick.werfen;
+    if (p.dran == Seite.ich) {
+      final sau = p.welt.sau;
+      art = Wurfart.legen;
+      zielX = sau?.x ?? 0;
+      zielY = sau == null ? 7 : sau.y - 0.12;
+      setState(() => phase = Boulephase.zielen);
+      _zeigeZiel();
+    } else {
+      setState(() => phase = Boulephase.denkt);
+      bild.ziel = null;
+      if (p.ohneSau) _sage(gegner.satz('sau', p.runde), PortraitStimmung.freundlich);
+      unawaited(_gegnerWirft(p));
+    }
+  }
+
+  Future<void> _gegnerWirft(Boulepartie p) async {
+    final uhr = Stopwatch()..start();
+    final z = await Boulekopf(p, gegner.hand).denke(pause: () => Future<void>.delayed(Duration.zero));
+    if (!mounted || !identical(p, partie)) return;
+    _armZiel = -1;
+    _naechster = Timer(Duration(milliseconds: math.max(350, 1300 - uhr.elapsedMilliseconds)), () => _werfe(z));
+  }
+
+  /// Die Hand geht zurück, der Ring schließt sich.
+  void holeAus() {
+    if (phase != Boulephase.zielen) return;
+    _schwung = 0;
+    _armZiel = -1;
+    setState(() => phase = Boulephase.holtAus);
+  }
+
+  /// Losgelassen: Wie groß der Ring gerade ist, so weit kann die Kugel danebengehen.
+  void lassLos() {
+    if (phase != Boulephase.holtAus) return;
+    final s = _schwung, daneben = math.max(0.0, ring(s) - 0.05) * (partie!.ohneSau ? 0.6 : 1), a = _r.nextDouble() * 2 * math.pi, l = L.of(context);
+    _stand.kann = true;
+    _meldung = ring(s) < 0.12 ? l.boule_ruhig : (s % umlauf < umlauf / 2 ? l.boule_frueh : l.boule_spaet);
+    _werfe((art: art, x: zielX + math.cos(a) * daneben * 0.62, y: zielY + math.sin(a) * daneben));
+  }
+
+  void _werfe(Wurfziel z) {
+    final p = partie!, w = p.welt;
+    final besser = w.sau == null ? null : w.reihe(Boulepartie.andere(p.dran)).firstOrNull;
+    _vorher = besser == null ? null : (besser, besser.x, besser.y);
+    _gewollt = z;
+    _seit = 0;
+    _armZiel = 1;
+    bild.ziel = null;
+    setState(() => phase = Boulephase.fliegt);
+  }
+
+  /// Der Arm ist vorn, die Kugel verlässt die Hand.
+  void _los() {
+    final p = partie!, k = _wurf = p.wirf(_gewollt!);
+    _gewollt = null;
+    bild
+      ..spuren.add([])
+      ..arm = 1;
+    if (bild.spuren.length > 10) bild.spuren.removeAt(0);
+    Klang.instanz.spiele('regung_stoff', laut: k.istSau ? 0.2 : 0.35);
+  }
+
+  void _stoss(Stoss was, double fest) {
+    final k = _wurf;
+    switch (was) {
+      case Stoss.boden:
+        Klang.instanz.spiele(_licht.schnee ? 'schritt_schnee' : 'schritt_kies', laut: 0.3 + fest * 0.6, tonhoehe: k != null && k.istSau ? 1.3 : 0.85);
+        if (k != null) bild.staub.add((x: k.x, y: k.y, kraft: fest, seit: 0));
+      case Stoss.kugel:
+        Klang.instanz.spiele('hand_amboss', laut: 0.2 + fest * 0.8, tonhoehe: 1.5);
+      case Stoss.sau:
+        Klang.instanz.spiele('klopfen', laut: 0.2 + fest * 0.5, tonhoehe: 1.6);
+      case Stoss.balken:
+        Klang.instanz.spiele('schritt_holz', laut: 0.3 + fest * 0.7, tonhoehe: 0.8);
+    }
+  }
+
+  /// Alles liegt still: Was sagt der andere dazu, und wer ist dran?
+  void _ausgerollt() {
+    final p = partie!, k = _wurf!, ich = !k.istSau && k.seite == Seite.ich, l = L.of(context);
+    _wurf = null;
+    final gut = p.liegt();
+    bild
+      ..hand = null
+      ..neu();
+    String? satz;
+    var miene = PortraitStimmung.ruhig;
+    if (k.istSau) {
+      _meldung = gut ? null : l.boule_sau_kurz;
+    } else {
+      final st = p.welt.stand!, weit = k.bis(p.welt.sau!), vorn = st.seite == k.seite && p.welt.reihe(k.seite!).first == k;
+      final weg = switch (_vorher) { (final b, final x, final y) => math.sqrt(math.pow(b.x - x, 2) + math.pow(b.y - y, 2)) > 0.4, _ => false };
+      _n++;
+      if (weg && st.seite == k.seite) {
+        satz = gegner.satz(ich ? 'weg' : 'schuss', _n);
+        miene = ich ? PortraitStimmung.erschrocken : PortraitStimmung.freundlich;
+      } else if (vorn && (weit < 0.35 || _n.isEven)) {
+        satz = gegner.satz(ich ? 'lob' : 'gut', _n);
+        miene = PortraitStimmung.freundlich;
+      } else if (weit > 1.1 || !vorn && !ich && _n % 3 == 0) {
+        satz = gegner.satz(ich ? 'trost' : 'schlecht', _n);
+        miene = ich ? PortraitStimmung.freundlich : PortraitStimmung.erschrocken;
+      }
+      _meldung = st.seite == Seite.ich ? l.boule_vorn_ich : l.boule_vorn_er(_name);
+    }
+    setState(() => phase = Boulephase.liegt);
+    if (satz != null) _sage(satz, miene);
+    _naechster = Timer(Duration(milliseconds: p.rundeAus ? 1100 : (k.istSau ? 700 : 1500)), () => p.rundeAus ? _zaehle() : _reihum());
+  }
+
+  void _zaehle() {
+    final p = partie!, w = p.welt, ich = w.reihe(Seite.ich), er = w.reihe(Seite.gegner), sau = w.sau!;
+    final eng = (ich.first.bis(sau) - er.first.bis(sau)).abs() < 0.06, z = p.zaehle(), l = L.of(context);
+    final gut = (z.seite == Seite.ich ? ich : er).take(z.punkte).toList();
+    _blickZiel = Blick.auf(sau.x, sau.y);
+    bild
+      ..zaehlt = {for (final k in gut) k.nr}
+      ..band = (kugel: gut.first, text: l.boule_cm((gut.first.bis(sau) * 100 - (gut.first.r + sau.r) * 100).clamp(0, 999).round()))
+      ..hand = null;
+    _meldung = z.seite == Seite.ich ? l.boule_runde_ich(z.punkte) : l.boule_runde_er(z.punkte, _name);
+    Klang.instanz.spiele(z.seite == Seite.ich ? 'erfolg' : 'glocke', laut: 0.5);
+    if (p.sieger case final s?) {
+      final gewonnen = s == Seite.ich, n = _stand.gespielt(wer!);
+      _stand.mit(wer!)[gewonnen ? 0 : 1]++;
+      _stand.partie = null;
+      setState(() => phase = Boulephase.aus);
+      _sageAlle([gegner.satz(gewonnen ? 'gewonnen' : 'verloren', n), if (n < gegner.geschichten.length) ...gegner.geschichten[n]], PortraitStimmung.freundlich);
+    } else {
+      _stand.partie = (gegner: wer!, ich: p.punkte[Seite.ich]!, er: p.punkte[Seite.gegner]!, anwurf: p.anwurf, runde: p.runde + 1);
+      setState(() => phase = Boulephase.gezaehlt);
+      _sage(eng ? gegner.satz('messen', p.runde) : gegner.satz(z.seite == Seite.ich ? 'runde_ich' : 'runde_er', p.runde), PortraitStimmung.freundlich);
+    }
+    widget.leben.gesichert();
+  }
+
+  /// Weiter zuhören, die nächste Runde oder noch eine Partie.
+  void weiter() {
+    if (_saetze.length > 1) {
+      setState(() => _saetze.removeAt(0));
+      return _rede();
+    }
+    if (phase == Boulephase.aus) return beginne(wer!);
+    if (phase != Boulephase.gezaehlt) return;
+    final p = partie!..naechsteRunde();
+    bild.welt = p.welt;
+    _raeume();
+    _meldung = null;
+    _reihum();
+  }
+
+  // --- Bild für Bild -----------------------------------------------------------------------
+
+  void _tick(Duration jetzt) {
+    final dt = math.min((jetzt - _zuletzt).inMicroseconds / 1e6, 0.1);
+    _zuletzt = jetzt;
+    var neu = false;
+    if (phase == Boulephase.fliegt) {
+      neu = true;
+      _seit += dt;
+      if (_gewollt != null && _seit > 0.16) _los();
+      final k = _wurf, p = partie!;
+      if (k != null) {
+        p.welt.weiter(dt, _stoss);
+        final s = bild.spuren.last;
+        if (k.z < k.r + 0.03 && k.y > 0.5 && (s.isEmpty || (s.last.$1 - k.x).abs() + (s.last.$2 - k.y).abs() > 0.09)) s.add((k.x, k.y));
+        // Der Blick geht mit, sobald sie halb da ist.
+        final sau = p.welt.sau!;
+        if (k.y > sau.y * 0.42 || k.istSau && k.y > 3) _blickZiel = Blick.zwischen(Blick.werfen, Blick.auf(k.istSau ? k.x : sau.x, k.istSau ? math.max(k.y, 5) : sau.y), 0.72);
+        if (_seit > 0.45) bild.hand = null;
+        _ruhe = p.welt.ruhig ? _ruhe + dt : 0;
+        if (_ruhe > 0.25 || _seit > Boulewelt.hoechstens) {
+          p.welt.zuEnde();
+          _ruhe = 0;
+          _ausgerollt();
+        }
+      }
+    }
+    if (phase == Boulephase.zielen || phase == Boulephase.holtAus) {
+      if (_pfeile.isNotEmpty) {
+        _pfeilZeit += dt;
+        final v = math.min(0.35 + _pfeilZeit * 1.8, 2.4) * dt;
+        double richtung(LogicalKeyboardKey plus, LogicalKeyboardKey minus) => (_pfeile.contains(plus) ? 1.0 : 0) - (_pfeile.contains(minus) ? 1.0 : 0);
+        _ziele(zielX + richtung(LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowLeft) * v, zielY + richtung(LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown) * v * 1.3);
+        neu = true;
+      } else {
+        _pfeilZeit = 0;
+      }
+      if (phase == Boulephase.holtAus) {
+        _schwung += dt;
+        _zeigeZiel();
+        neu = true;
+      }
+    }
+    if ((bild.arm - _armZiel).abs() > 0.004 && bild.hand != null) {
+      final schritt = dt * (_armZiel > 0 ? 9 : 3.2);
+      bild.arm += (_armZiel - bild.arm).clamp(-schritt, schritt);
+      neu = true;
+    }
+    final b = bild.blick, z = _nah && (phase == Boulephase.zielen || phase == Boulephase.holtAus) ? Blick.auf(zielX, zielY) : _blickZiel;
+    if ((b.y - z.y).abs() + (b.z - z.z).abs() + (b.x - z.x).abs() + (b.neig - z.neig).abs() > 0.004) {
+      bild.blick = Blick.zwischen(b, z, 1 - math.exp(-dt * 5));
+      neu = true;
+    }
+    if (bild.staub.isNotEmpty) {
+      final alt = [...bild.staub];
+      bild.staub
+        ..clear()
+        ..addAll([for (final s in alt) if (s.seit + dt < 0.7) (x: s.x, y: s.y, kraft: s.kraft, seit: s.seit + dt)]);
+      neu = true;
+    }
+    if (neu) bild.neu();
+  }
+
+  void _ziele(double x, double y) {
+    zielX = x.clamp(-Platz.breite / 2 + 0.1, Platz.breite / 2 - 0.1);
+    zielY = y.clamp(3.0, Platz.laenge - 0.2);
+    _zeigeZiel();
+  }
+
+  void _zeigeZiel() {
+    bild
+      ..ziel = (ziel: (art: art, x: zielX, y: zielY), ring: phase == Boulephase.holtAus ? ring(_schwung) : 0.5, holtAus: phase == Boulephase.holtAus)
+      ..neu();
+  }
+
+  void waehle(Wurfart a) {
+    if (phase != Boulephase.zielen || partie!.ohneSau) return;
+    setState(() => art = a);
+    _zeigeZiel();
+  }
+
+  void _naeher() {
+    if (phase != Boulephase.zielen) return;
+    setState(() => _nah = !_nah);
+  }
+
+  // --- Reden -------------------------------------------------------------------------------
+
+  void _sage(String satz, PortraitStimmung miene) => _sageAlle([satz], miene);
+
+  void _sageAlle(List<String> saetze, PortraitStimmung miene) {
+    setState(() {
+      _saetze
+        ..clear()
+        ..addAll(saetze);
+      _miene = miene;
+    });
+    _rede();
+  }
+
+  void _rede() {
+    _mund?.cancel();
+    final s = _saetze.first;
+    setState(() => _spricht = !s.startsWith('# ') && !s.startsWith('> '));
+    _mund = Timer(Duration(milliseconds: 500 + s.length * 45), () {
+      if (mounted) setState(() => _spricht = false);
+    });
+  }
+
+  // --- Eingabe -----------------------------------------------------------------------------
+
+  static final _richtungen = {
+    LogicalKeyboardKey.keyA: LogicalKeyboardKey.arrowLeft,
+    LogicalKeyboardKey.keyD: LogicalKeyboardKey.arrowRight,
+    LogicalKeyboardKey.keyW: LogicalKeyboardKey.arrowUp,
+    LogicalKeyboardKey.keyS: LogicalKeyboardKey.arrowDown,
+  };
+
+  KeyEventResult _taste(FocusNode n, KeyEvent e) {
+    final k = _richtungen[e.logicalKey] ?? e.logicalKey, zielt = _zielt;
+    if (_richtungen.containsValue(k)) {
+      e is KeyUpEvent ? _pfeile.remove(k) : _pfeile.add(k);
+      return zielt || e is KeyUpEvent ? KeyEventResult.handled : KeyEventResult.ignored;
+    }
+    if (SchachbrettState.druck(k)) {
+      if (!_kies.hasPrimaryFocus) return KeyEventResult.ignored;
+      if (e is KeyDownEvent) {
+        // Wer nur tippt, statt zu halten, holt mit dem ersten Druck aus und wirft mit dem zweiten.
+        if (phase == Boulephase.holtAus) {
+          lassLos();
+        } else if (phase == Boulephase.zielen) {
+          holeAus();
+        } else {
+          weiter();
+        }
+      } else if (e is KeyUpEvent && phase == Boulephase.holtAus && _schwung > 0.26) {
+        lassLos();
+      }
+      return KeyEventResult.handled;
+    }
+    if (e is! KeyDownEvent) return KeyEventResult.ignored;
+    switch (k) {
+      case LogicalKeyboardKey.digit1 || LogicalKeyboardKey.numpad1:
+        waehle(Wurfart.rollen);
+      case LogicalKeyboardKey.digit2 || LogicalKeyboardKey.numpad2:
+        waehle(Wurfart.legen);
+      case LogicalKeyboardKey.digit3 || LogicalKeyboardKey.numpad3:
+        waehle(Wurfart.schiessen);
+      case LogicalKeyboardKey.keyN:
+        waehle(Wurfart.values[(art.index + 1) % 3]);
+      case LogicalKeyboardKey.keyL:
+        _naeher();
+      default:
+        return KeyEventResult.ignored;
+    }
+    return KeyEventResult.handled;
+  }
+
+  void _zeigt(Offset o, Size s) {
+    if (phase != Boulephase.zielen && phase != Boulephase.holtAus) return;
+    // Aus der Nähe wandert der Blick mit, da zöge die Maus sonst sich selbst hinterher.
+    if (_nah && !_tippt) return;
+    if (bild.blick.fuer(s).boden(o) case (final x, final y)) _ziele(x, y);
+  }
+
+  // --- Aufbau ------------------------------------------------------------------------------
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return Actions(
+      actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => widget.onZu())},
+      child: ColoredBox(
+        color: f.grund,
+        child: switch (phase) {
+          Boulephase.laedt => const SizedBox.expand(),
+          Boulephase.wahl => _Wahl(leben: widget.leben, heft: heft!, onMit: beginne, onZu: widget.onZu),
+          _ => Focus(
+            focusNode: _kies,
+            onKeyEvent: _taste,
+            child: LayoutBuilder(builder: (context, platz) => platz.maxWidth > platz.maxHeight * 1.05 ? _quer(context, platz) : _hoch(context, platz)),
+          ),
+        },
+      ),
+    );
+  }
+
+  Widget _feld(BuildContext context) {
+    final f = MFarben.von(context), t = MSchrift.von(context);
+    return LayoutBuilder(
+      builder: (context, p) {
+        final s = p.biggest;
+        return MouseRegion(
+          cursor: phase == Boulephase.zielen || phase == Boulephase.holtAus ? SystemMouseCursors.precise : MouseCursor.defer,
+          onHover: (e) => _zeigt(e.localPosition, s),
+          child: Listener(
+            key: const ValueKey('boule-kies'),
+            behavior: HitTestBehavior.opaque,
+            onPointerDown: (e) {
+              _kies.requestFocus();
+              final maus = e.kind == PointerDeviceKind.mouse;
+              _tippt = !maus;
+              _zeigt(e.localPosition, s);
+              if (maus) phase == Boulephase.holtAus ? lassLos() : holeAus();
+            },
+            onPointerMove: (e) => _zeigt(e.localPosition, s),
+            onPointerUp: (e) {
+              if (!_tippt && _schwung > 0.26) lassLos();
+              _tippt = false;
+            },
+            child: RepaintBoundary(
+              child: CustomPaint(
+                size: Size.infinite,
+                painter: Platzmaler(bild, _kulisse!, schrift: t.text.copyWith(fontSize: 19, fontWeight: FontWeight.w700, color: f.papier), akzent: f.akzentHell),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _quer(BuildContext context, BoxConstraints platz) {
+    // Ein quer gehaltenes Handy: Alles Reden und Wählen steht rechts, der Kies bleibt frei.
+    if (platz.maxHeight < 480) {
+      return SafeArea(
+        minimum: const EdgeInsets.all(MMass.s8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ClipRRect(borderRadius: BorderRadius.circular(MMass.r10), child: _feld(context)),
+                  Positioned(left: MMass.s8, top: MMass.s8, child: _tafel(context, true)),
+                ],
+              ),
+            ),
+            const SizedBox(width: MMass.s8),
+            SizedBox(
+              width: (platz.maxWidth * 0.4).clamp(216.0, 330.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [_gegenueber(context, bild: 56), const SizedBox(height: MMass.s8), ..._ansage(context, true)],
+                      ),
+                    ),
+                  ),
+                  ..._griffe(context),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    const rand = MMass.s20;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        _feld(context),
+        SafeArea(
+          minimum: const EdgeInsets.all(rand),
+          child: Stack(
+            children: [
+              Align(alignment: Alignment.topLeft, child: _tafel(context, false)),
+              Align(
+                alignment: Alignment.topRight,
+                child: ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(platz.maxWidth * 0.42, 470)), child: _gegenueber(context, bild: 124)),
+              ),
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: ConstrainedBox(constraints: BoxConstraints(maxWidth: platz.maxWidth * 0.5), child: _leiste(context, false)),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _hoch(BuildContext context, BoxConstraints platz) => SafeArea(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(padding: const EdgeInsets.all(MMass.s8), child: _tafel(context, true)),
+        Expanded(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _feld(context),
+              Positioned(left: MMass.s8, right: MMass.s8, top: MMass.s8, child: _gegenueber(context, bild: 72)),
+            ],
+          ),
+        ),
+        Padding(padding: const EdgeInsets.all(MMass.s8), child: _leiste(context, true)),
+      ],
+    ),
+  );
+
+  /// Wie es steht und wie viele Kugeln jeder noch hat.
+  Widget _tafel(BuildContext context, bool klein) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), p = partie!;
+    Widget zeile(Seite s, String name) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(width: klein ? 24 : 30, child: Text('${p.punkte[s]}', key: ValueKey('boule-punkte-${s.name}'), textAlign: TextAlign.center, style: t.zwischentitel.copyWith(fontSize: klein ? 22 : 28, color: f.akzentHell))),
+        const SizedBox(width: MMass.s8),
+        SizedBox(width: klein ? 92 : 128, child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.text.copyWith(fontSize: klein ? 16 : 18, fontWeight: p.dran == s && phase != Boulephase.aus ? FontWeight.w700 : FontWeight.w400))),
+        SizedBox(width: 66, height: 22, child: CustomPaint(painter: _Vorrat(s, p.rest[s]!, _licht))),
+      ],
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RundKnopf(key: const ValueKey('boule-zu'), icon: Icons.arrow_back_rounded, text: l.boule_platz_verlassen, onTap: widget.onZu),
+        const SizedBox(width: MMass.s8),
+        Semantics(
+          container: true,
+          label: l.boule_stand(p.punkte[Seite.ich]!, _name, p.punkte[Seite.gegner]!),
+          excludeSemantics: true,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
+            decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(MMass.r10)),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [zeile(Seite.ich, l.boule_ich), zeile(Seite.gegner, _name)]),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _gegenueber(BuildContext context, {required double bild}) {
+    final f = MFarben.von(context), t = MSchrift.von(context), m = widget.leben.stadt.leute[wer]!, klein = bild < 100;
+    final satz = _saetze.firstOrNull ?? '', erzaehlt = satz.startsWith('# '), ich = satz.startsWith('> '), mehr = _saetze.length > 1;
+    return Container(
+      padding: const EdgeInsets.all(MMass.s8),
+      decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(MMass.r10)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(MMass.r10),
+              child: ColoredBox(color: f.flaecheHoch, child: LebendesPortrait(look: m.look, size: bild, spricht: _spricht, stimmung: _miene, kante: f.akzent, accent: f.akzent)),
+            ),
+          ),
+          const SizedBox(width: MMass.s12),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (!klein) Text(m.name, style: t.zwischentitel.copyWith(color: f.akzentHell)),
+                MTipp(
+                  onTap: mehr ? weiter : null,
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      ich || erzaehlt ? satz.substring(2) : satz,
+                      key: const ValueKey('boule-satz'),
+                      style: MRohSchrift.erzaehler.copyWith(color: erzaehlt ? f.papierLeise : (ich ? f.akzentHell : f.papier), fontSize: klein ? 16 : 19, height: 1.3, fontStyle: erzaehlt ? MKlareSchrift.kursive : FontStyle.normal),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _dran(L l) {
+    final p = partie!;
+    return switch (phase) {
+      Boulephase.zielen || Boulephase.holtAus => p.ohneSau ? l.boule_sau_du : l.boule_du,
+      Boulephase.denkt => p.ohneSau ? l.boule_sau_er(_name) : l.boule_er(_name),
+      Boulephase.aus => p.sieger == Seite.ich ? l.boule_gewonnen : l.boule_verloren(_name),
+      _ => _meldung ?? '',
+    };
+  }
+
+  Widget _leiste(BuildContext context, bool klein) => Container(
+    padding: EdgeInsets.all(klein ? MMass.s8 : MMass.s12),
+    decoration: BoxDecoration(color: MFarben.von(context).flaeche.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(MMass.r10)),
+    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [..._ansage(context, klein), ..._griffe(context)]),
+  );
+
+  bool get _zielt => phase == Boulephase.zielen || phase == Boulephase.holtAus;
+
+  /// Wer dran ist, und beim ersten Mal, wie man wirft.
+  List<Widget> _ansage(BuildContext context, bool klein) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), p = partie!;
+    final hilfe = !_zielt
+        ? null
+        : !_stand.kann
+        ? (Eingabe.tastatur ? l.boule_hilfe_pc : l.boule_hilfe_finger)
+        : p.ohneSau
+        ? null
+        : switch (art) { Wurfart.rollen => l.boule_tipp_rollen, Wurfart.legen => l.boule_tipp_legen, Wurfart.schiessen => l.boule_tipp_schiessen };
+    return [
+      Semantics(
+        liveRegion: true,
+        child: Text(_dran(l), key: const ValueKey('boule-dran'), style: t.zwischentitel.copyWith(fontSize: klein ? 18 : 22, color: phase == Boulephase.gezaehlt || phase == Boulephase.aus ? f.akzentHell : f.papier)),
+      ),
+      if (hilfe != null) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: Text(hilfe, style: t.text.copyWith(fontSize: klein ? 15 : 17, height: 1.3))),
+    ];
+  }
+
+  /// Wurfart, Blick, Werfen und Weiter.
+  List<Widget> _griffe(BuildContext context) {
+    final l = L.of(context), reden = _saetze.length > 1;
+    return [
+      if (_zielt)
+        Padding(
+          padding: const EdgeInsets.only(top: MMass.s8),
+          child: Wrap(
+            spacing: MMass.s8,
+            runSpacing: MMass.s8,
+            children: [
+              if (!partie!.ohneSau)
+                for (final (i, (a, name)) in [(Wurfart.rollen, l.boule_rollen), (Wurfart.legen, l.boule_legen), (Wurfart.schiessen, l.boule_schiessen)].indexed)
+                  _Wahlknopf(key: ValueKey('boule-${a.name}'), text: name, taste: '${i + 1}', an: art == a, onTap: () => waehle(a)),
+              _Wahlknopf(key: const ValueKey('boule-nah'), text: l.boule_naeher, taste: 'L', an: _nah, onTap: _naeher),
+            ],
+          ),
+        ),
+      if (_zielt && !Eingabe.tastatur)
+        Padding(
+          padding: const EdgeInsets.only(top: MMass.s8),
+          child: Listener(
+            onPointerDown: (_) => phase == Boulephase.holtAus ? lassLos() : holeAus(),
+            onPointerUp: (_) {
+              if (_schwung > 0.26) lassLos();
+            },
+            child: MKnopf(key: const ValueKey('boule-werfen'), text: l.boule_werfen, icon: Icons.sports_handball_rounded, breit: true, onPressed: () {}),
+          ),
+        ),
+      if (phase == Boulephase.gezaehlt || phase == Boulephase.aus || reden)
+        Padding(
+          padding: const EdgeInsets.only(top: MMass.s8),
+          child: Wrap(
+            spacing: MMass.s8,
+            runSpacing: MMass.s8,
+            children: [
+              MKnopf(key: const ValueKey('boule-weiter'), text: phase == Boulephase.aus && !reden ? l.boule_noch : l.beschattung_weiter, icon: phase == Boulephase.aus && !reden ? Icons.replay_rounded : Icons.chevron_right_rounded, taste: 'E', onPressed: weiter),
+              if (phase == Boulephase.aus) MKnopf(key: const ValueKey('boule-gehen'), text: l.boule_platz_verlassen, icon: Icons.directions_walk_rounded, art: MKnopfArt.leise, taste: 'Esc', onPressed: widget.onZu),
+            ],
+          ),
+        ),
+    ];
+  }
+}
+
+/// Eine Wurfart oder der nähere Blick: Text, Taste, und ob es gerade gilt.
+class _Wahlknopf extends StatelessWidget {
+  const _Wahlknopf({super.key, required this.text, required this.taste, required this.an, required this.onTap});
+  final String text, taste;
+  final bool an;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), t = MSchrift.von(context);
+    return Semantics(
+      button: true,
+      selected: an,
+      label: text,
+      excludeSemantics: true,
+      onTap: onTap,
+      // Die Pfeile gehören dem Zielen, deshalb nimmt der Knopf keinen Fokus an.
+      child: ExcludeFocus(
+        child: MTipp(
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+            padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
+            decoration: BoxDecoration(
+              color: an ? f.akzent : f.flaecheHoch,
+              borderRadius: BorderRadius.circular(MMass.r10),
+              border: Border.all(color: an ? f.akzentHell : f.linieStark),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(text, style: t.text.copyWith(fontSize: 17, fontWeight: FontWeight.w600, color: an ? f.akzentAuf : f.papier)),
+                if (Eingabe.tastatur) ...[const SizedBox(width: MMass.s8), MTaste(taste, pad: taste == 'L' ? 'X' : null, farbe: an ? f.akzentAuf : f.papier)],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Die Kugeln, die noch in der Hand sind.
+class _Vorrat extends CustomPainter {
+  const _Vorrat(this.seite, this.rest, this.licht);
+  final Seite seite;
+  final int rest;
+  final Platzlicht licht;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (var i = 0; i < rest; i++) {
+      Platzmaler.kugel(canvas, Offset(11 + i * 21.0, size.height / 2), 9, seite, const Platzlicht('tag', 'clear'));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Vorrat alt) => alt.rest != rest || alt.seite != seite;
+}
+
+/// An der Kiste: Wer von denen, die gerade unterwegs sind, spielt mit?
+class _Wahl extends StatelessWidget {
+  const _Wahl({required this.leben, required this.heft, required this.onMit, required this.onZu});
+  final Stadtleben leben;
+  final Bouleheft heft;
+  final ValueChanged<String> onMit;
+  final VoidCallback onZu;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), stand = leben.stand.boule;
+    final alle = [for (final g in heft.gegner.values) if (leben.kennt(g.id)) g], da = [for (final g in alle) if (leben.planVon(g.id) != null) g];
+    return CallbackShortcuts(
+      bindings: {
+        for (final (i, g) in da.indexed) ...{
+          SingleActivator(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i)): () => onMit(g.id),
+          SingleActivator(LogicalKeyboardKey(LogicalKeyboardKey.numpad1.keyId + i)): () => onMit(g.id),
+        },
+      },
+      child: MFokusFang(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const Kulissenbild(akte: 'altstadt', bild: 2),
+            ColoredBox(color: f.grund.withValues(alpha: 0.82)),
+            SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(MMass.s20),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 760),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(l.boule_titel, style: t.titel),
+                        const SizedBox(height: MMass.s8),
+                        Text(heft.kiste, style: t.text),
+                        const SizedBox(height: MMass.s8),
+                        Text(l.boule_regel, style: t.leise.copyWith(fontSize: 17, height: 1.35)),
+                        const SizedBox(height: MMass.s16),
+                        Text(da.isEmpty ? l.boule_keiner : l.boule_wer, style: t.zwischentitel.copyWith(color: f.akzentHell)),
+                        const SizedBox(height: MMass.s8),
+                        for (final (i, g) in da.indexed)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: MMass.s8),
+                            child: MTipp(
+                              key: ValueKey('boule-mit-${g.id}'),
+                              onTap: () => onMit(g.id),
+                              child: Container(
+                                padding: const EdgeInsets.all(MMass.s8),
+                                decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(MMass.r10), border: Border.all(color: f.linieStark)),
+                                child: Row(
+                                  children: [
+                                    ExcludeSemantics(child: Portrait(look: leben.stadt.leute[g.id]!.look, size: 64, circle: true)),
+                                    const SizedBox(width: MMass.s12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(leben.stadt.leute[g.id]!.name, style: t.text.copyWith(fontSize: 19, fontWeight: FontWeight.w700)),
+                                          Text(g.art, style: t.leise),
+                                          if (stand.gespielt(g.id) > 0) Text(l.boule_bilanz(stand.mit(g.id)[0], stand.mit(g.id)[1]), style: t.leise),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: MMass.s8),
+                                    Semantics(
+                                      label: l.boule_stufe(g.stufe),
+                                      child: SizedBox(width: 5 * 19, height: 20, child: CustomPaint(painter: _Staerke(g.stufe, f.linieStark))),
+                                    ),
+                                    if (Eingabe.tastatur) ...[const SizedBox(width: MMass.s12), MTaste('${i + 1}', farbe: f.papier)],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (da.length < alle.length) Text(l.boule_andere, style: t.leise),
+                        const SizedBox(height: MMass.s12),
+                        Align(alignment: Alignment.centerLeft, child: MKnopf(key: const ValueKey('boule-doch-nicht'), text: l.boule_platz_verlassen, icon: Icons.directions_walk_rounded, art: MKnopfArt.leise, taste: 'Esc', onPressed: onZu)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Eine bis fünf Kugeln: wie gut jemand wirft.
+class _Staerke extends CustomPainter {
+  const _Staerke(this.n, this.leer);
+  final int n;
+  final Color leer;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (var i = 0; i < 5; i++) {
+      final o = Offset(9 + i * 19.0, size.height / 2);
+      i < n ? Platzmaler.kugel(canvas, o, 8, Seite.ich, const Platzlicht('tag', 'clear')) : canvas.drawCircle(o, 6.5, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = leer);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Staerke alt) => alt.n != n || alt.leer != leer;
+}

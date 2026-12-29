@@ -35325,6 +35325,246 @@ abstract class L {
   /// **'Ende'**
   String get kino_eigen_ende;
 
+  /// Antwort im Gespräch in der Altstadt: zusammen auf den Bouleplatz gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Runde Boule?'**
+  String get boule_frage;
+
+  /// Antwort im Gespräch: eine angefangene Boulepartie fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen wir unsere Partie Boule weiter?'**
+  String get boule_frage_weiter;
+
+  /// Titel der Seite, auf der man sich jemanden zum Boulespielen aussucht.
+  ///
+  /// In de, this message translates to:
+  /// **'Boule im Stadtpark'**
+  String get boule_titel;
+
+  /// Name der Holzkiste am Bouleplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kiste mit den Kugeln'**
+  String get boule_kiste;
+
+  /// Knopf an der Kiste am Bouleplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Boule spielen'**
+  String get boule_spielen;
+
+  /// Spielregeln von Boule in drei Sätzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.'**
+  String get boule_regel;
+
+  /// Überschrift über der Liste der Leute, die gerade Boule spielen könnten.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer spielt mit?'**
+  String get boule_wer;
+
+  /// Steht statt der Liste, wenn niemand da ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.'**
+  String get boule_keiner;
+
+  /// Steht unter der Liste, wenn manche Mitspieler zu Hause sind.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen sind gerade nicht unterwegs.'**
+  String get boule_andere;
+
+  /// Vorlesetext: wie gut jemand Boule spielt.
+  ///
+  /// In de, this message translates to:
+  /// **'Wirft mit Stufe {n} von fünf'**
+  String boule_stufe(int n);
+
+  /// Bilanz der eigenen Boulepartien gegen eine Person.
+  ///
+  /// In de, this message translates to:
+  /// **'Bisher {a} gewonnen, {b} verloren'**
+  String boule_bilanz(int a, int b);
+
+  /// Die eigene Zeile auf der Punktetafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get boule_ich;
+
+  /// Vorlesetext der Punktetafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Punkte: du {ich}, {name} {er}. Gespielt wird bis sieben.'**
+  String boule_stand(int ich, String name, int er);
+
+  /// Wurfart: flach werfen, die Kugel rollt fast den ganzen Weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Rollen'**
+  String get boule_rollen;
+
+  /// Wurfart: in hohem Bogen, die Kugel rollt nur noch ein Stück.
+  ///
+  /// In de, this message translates to:
+  /// **'Legen'**
+  String get boule_legen;
+
+  /// Wurfart: hart und gerade auf eine Kugel, die weg soll.
+  ///
+  /// In de, this message translates to:
+  /// **'Schießen'**
+  String get boule_schiessen;
+
+  /// Knopf: beim Zielen dichter an die Kugeln herangehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher hinsehen'**
+  String get boule_naeher;
+
+  /// Knopf auf dem Handy: gedrückt halten und loslassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Werfen'**
+  String get boule_werfen;
+
+  /// Erklärung der Wurfart Rollen.
+  ///
+  /// In de, this message translates to:
+  /// **'Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.'**
+  String get boule_tipp_rollen;
+
+  /// Erklärung der Wurfart Legen.
+  ///
+  /// In de, this message translates to:
+  /// **'Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.'**
+  String get boule_tipp_legen;
+
+  /// Erklärung der Wurfart Schießen.
+  ///
+  /// In de, this message translates to:
+  /// **'Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.'**
+  String get boule_tipp_schiessen;
+
+  /// Anleitung vor dem ersten Wurf am Rechner.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.'**
+  String get boule_hilfe_pc;
+
+  /// Anleitung vor dem ersten Wurf auf dem Handy.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.'**
+  String get boule_hilfe_finger;
+
+  /// Steht unten, wenn man selbst die Zielkugel wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirfst das Schweinchen, die kleine Zielkugel.'**
+  String get boule_sau_du;
+
+  /// Steht unten, wenn der andere die Zielkugel wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wirft das Schweinchen.'**
+  String boule_sau_er(String name);
+
+  /// Die Zielkugel lag außerhalb der erlaubten Strecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.'**
+  String get boule_sau_kurz;
+
+  /// Steht unten, wenn man selbst wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran.'**
+  String get boule_du;
+
+  /// Steht unten, wenn der andere wirft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran.'**
+  String boule_er(String name);
+
+  /// Kurzes Lob, wenn man genau im richtigen Augenblick losgelassen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhige Hand!'**
+  String get boule_ruhig;
+
+  /// Kurze Rückmeldung nach dem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein wenig zu früh losgelassen'**
+  String get boule_frueh;
+
+  /// Kurze Rückmeldung nach dem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein wenig zu spät losgelassen'**
+  String get boule_spaet;
+
+  /// Zwischenstand nach einem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kugel liegt vorn.'**
+  String get boule_vorn_ich;
+
+  /// Zwischenstand nach einem Wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} liegt vorn.'**
+  String boule_vorn_er(String name);
+
+  /// Ergebnis einer Runde.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Punkt für dich} other{{n} Punkte für dich}}'**
+  String boule_runde_ich(int n);
+
+  /// Ergebnis einer Runde.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Punkt für {name}} other{{n} Punkte für {name}}}'**
+  String boule_runde_er(int n, String name);
+
+  /// Abstand am Maßband.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} cm'**
+  String boule_cm(int n);
+
+  /// Ende der Boulepartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen!'**
+  String get boule_gewonnen;
+
+  /// Ende der Boulepartie.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gewinnt.'**
+  String boule_verloren(String name);
+
+  /// Knopf nach der Boulepartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Partie'**
+  String get boule_noch;
+
+  /// Knopf: vom Bouleplatz zurück in den Park.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz verlassen'**
+  String get boule_platz_verlassen;
+
   /// No description provided for @kino_drehtag.
   ///
   /// In de, this message translates to:
