@@ -15296,6 +15296,9 @@ class LDe extends L {
   String get zeitung_schein_sender => 'Heute Nacht funkt jemand. Wo?';
 
   @override
+  String get zeitung_schein_tisch => 'Beim Essen lügt jemand ohne Fahrkarte';
+
+  @override
   String get zeitung_schein_kurz => 'Ein Krimi, und du machst den Ton';
 
   @override

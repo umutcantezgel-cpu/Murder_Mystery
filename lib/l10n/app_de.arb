@@ -11405,6 +11405,8 @@
   "zeuge_ruf_klar": "Ich sehe es genau vor mir.",
   "zeitung_schein_sender": "Heute Nacht funkt jemand. Wo?",
   "@zeitung_schein_sender": {"placeholders": {}},
+  "zeitung_schein_tisch": "Beim Essen lügt jemand ohne Fahrkarte",
+  "@zeitung_schein_tisch": {"placeholders": {}},
   "zeitung_schein_kurz": "Ein Krimi, und du machst den Ton",
   "@zeitung_schein_kurz": {"placeholders": {}},
   "zeitung_schein_zug": "Augen auf: Wer saß am Fenster?",

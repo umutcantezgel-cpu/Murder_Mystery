@@ -15252,6 +15252,10 @@ class LEn extends L {
   String get zeitung_schein_sender => 'Someone is on the air tonight. Where?';
 
   @override
+  String get zeitung_schein_tisch =>
+      'Someone at dinner is lying about a ticket';
+
+  @override
   String get zeitung_schein_kurz => 'A thriller, and you make the sounds';
 
   @override

@@ -24635,6 +24635,12 @@ abstract class L {
   /// **'Heute Nacht funkt jemand. Wo?'**
   String get zeitung_schein_sender;
 
+  /// No description provided for @zeitung_schein_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Essen lügt jemand ohne Fahrkarte'**
+  String get zeitung_schein_tisch;
+
   /// No description provided for @zeitung_schein_kurz.
   ///
   /// In de, this message translates to:

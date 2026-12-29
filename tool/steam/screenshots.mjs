@@ -92,6 +92,7 @@ const ansichten = [
   ['36-geruecht', '#/geruecht?leute=6', 16000, [], fertig],
   ['37-hotel', '#/hotel', 14000, [], fertig],
   ['39-gesucht', '#/gesucht', 14000, [], fertig],
+  ['40-passagiere', '#/passagiere?tag=heute', 16000, [], fertig],
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [], fertig],
 ];
 
