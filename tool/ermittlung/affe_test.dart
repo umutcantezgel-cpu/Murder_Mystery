@@ -33,15 +33,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/schriften.dart';
 import 'tasten.dart';
-
-const _wege = [
-  Routes.start, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=krimi', Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', //
-  Routes.puppenhaus, Routes.puppenrunde, Routes.ohrenzeuge, Routes.peilwagen, '${Routes.peilwagen}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, //
-  Routes.beschattungen, Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.stummfilm, '${Routes.stummfilm}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.geschichte, //
-  Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.gemeinsam, Routes.bunterabendTreffen, //
-  Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibi, Routes.augenzeuge, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, //
-  Routes.profile, Routes.geruecht, Routes.gesucht, Routes.hotel, Routes.hotelRunde, Routes.unruh, Routes.kasse, '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
-];
+import 'wege.dart';
 
 final _umgebung = Platform.environment;
 
@@ -208,7 +200,7 @@ void affe({int teil = 0, int von = 1, int? saat, bool attrappe = true}) {
     }
   });
 
-  for (final (i, weg) in _wege.indexed) {
+  for (final (i, weg) in alleWege.indexed) {
     if (i % von != teil || (nur != null && !nur.contains(weg))) continue;
     testWidgets(weg, (t) async {
       // Was die Seite davor geladen hat, gehört zu deren Uhr, hier käme es nie an.
