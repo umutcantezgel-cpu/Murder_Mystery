@@ -791,7 +791,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                       ),
                       const SizedBox(height: MMass.s24),
                       _geladen
-                          ? MFokusFang(child: MKnopf(key: const ValueKey('los'), text: l.altstadt_hinaus, icon: Icons.directions_walk_rounded, onPressed: () => auf(Auflagenart.keine)))
+                          ? MFokusFang(child: MKnopf(key: const ValueKey('los'), text: l.altstadt_hinaus, icon: Icons.directions_walk_rounded, taste: 'E', onPressed: () => auf(Auflagenart.keine)))
                           : Text(l.beschattung_laedt, style: t.leise),
                     ],
                   ],

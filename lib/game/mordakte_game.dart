@@ -554,7 +554,8 @@ class MordakteGame extends Game with KeyboardEvents {
   bool _geheHin(TileGrid grid, (String, Offset)? ziel, Offset w) {
     // Eigene Zeichen der Szene: Sie führt den Detektiv selbst hin.
     if (_wegzeichen case final z? when ziel != null && z.wegzeichen.any((x) => x.id == ziel.$1 && !x.laufen)) return z.wegzeichenGewaehlt(ziel.$1);
-    final weg = _wegZu(grid, w, nah: ziel != null);
+    var weg = ziel == null ? null : _wegZu(grid, w, nah: true);
+    if (ziel == null) (w, weg) = _zuFuss(grid, w);
     if (weg == null) return false;
     _tippWeg = weg;
     _tippAktion = ziel?.$1;
@@ -569,6 +570,37 @@ class MordakteGame extends Game with KeyboardEvents {
     if (weg.isEmpty && ziel != null) _tippAnkunft();
     return true;
   }
+
+  /// Der Weg zum angeklickten Boden. Wer eine Hauswand, ein Dach oder ein Möbel anklickt, meint den Boden davor: Von dort
+  /// geht es auf dem Bildschirm senkrecht nach unten, bis man stehen kann. Beim Wasser hinter der Kaimauer oder der Wand vor
+  /// der eigenen Stube zählt der Boden darüber, wenn der Weg dorthin deutlich kürzer ist.
+  (Offset, List<Offset>?) _zuFuss(TileGrid grid, Offset w) {
+    if (grid.canStand(w.dx, w.dy, Tuning.playerRadius)) return (w, _wegZu(grid, w, nah: false));
+    (Offset, List<Offset>, double)? bester;
+    for (final (richtung, umweg) in const [(1.0, 0.0), (-1.0, 3.0)]) {
+      for (var t = 0.25; t <= _wandhoch; t += 0.25) {
+        final p = w.translate(t * richtung, t * richtung);
+        if (!grid.canStand(p.dx, p.dy, Tuning.playerRadius)) continue;
+        final weg = _wegZu(grid, p, nah: false);
+        // Ein verschlossener Raum dazwischen: gleich eine Kachel weiter.
+        if (weg == null) {
+          t += 0.75;
+          continue;
+        }
+        var laenge = umweg, von = Offset(_px, _py);
+        for (final q in weg) {
+          laenge += (q - von).distance;
+          von = q;
+        }
+        if (bester == null || laenge < bester.$3) bester = (p, weg, laenge);
+        break;
+      }
+    }
+    return bester == null ? (w, _wegZu(grid, w, nah: false)) : (bester.$1, bester.$2);
+  }
+
+  /// So weit reicht die höchste Hauswand über ihren Fuß hinaus, in Kacheln.
+  static const _wandhoch = 9.0;
 
   // --- Hinterhergehen -------------------------------------------------------
 

@@ -232,6 +232,32 @@ void main() {
     expect(durch, greaterThan(8));
   });
 
+  test('Ein Klick auf Wand oder Möbel führt auf den Boden davor, kein Klick bleibt ohne Antwort', () {
+    final s = _sitzung('schlosskeller');
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    final game = MordakteGame(session: k)..onGameResize(Vector2(1280, 720));
+    addTearDown(game.dispose);
+    game.update(1 / 60);
+    final map = s.daten.szenario.map, raster = TileGrid(map), start = game.eigenePosition;
+    var geprueft = 0;
+    for (var y = 0; y < map.height; y++) {
+      for (var x = 0; x < map.width; x++) {
+        final w = Offset(x + 0.5, y + 0.5), punkt = game.worldToScreen(w.dx, w.dy);
+        if (raster.walkable(x, y) || game.zielUnter(punkt) != null || (w - start).distance > 8) continue;
+        k.setzeDetektiv(start.dx, start.dy);
+        game.update(1 / 60);
+        if (!game.tippen(game.worldToScreen(w.dx, w.dy))) fail('($x, $y): kein Weg');
+        final ende = game.tippWeg?.lastOrNull;
+        if (ende == null || game.zielUnter(game.worldToScreen(w.dx, w.dy)) != null) continue;
+        final d = ende - w;
+        expect((d.dx - d.dy).abs(), lessThan(1e-6), reason: '($x, $y): $ende liegt auf dem Bildschirm nicht darunter oder darüber');
+        geprueft++;
+      }
+    }
+    expect(geprueft, greaterThan(20));
+  });
+
   test('aus einer Wand rückt die Figur auf freien Boden, statt ohne Kollision zu laufen', () {
     final s = _sitzung('schlosskeller');
     final k = PartyKartenSession(s);
