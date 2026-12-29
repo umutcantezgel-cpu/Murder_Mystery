@@ -10,12 +10,13 @@ export const akten = [
   { id: 'sendeschluss', titel: { de: 'Sende-|schluss|1961', en: 'Sign-Off|1961' }, de: 'Das ganze Land sah den Toten im Fernsehen. Keiner merkte, dass er echt war.', en: 'The whole country saw the dead man on television. Nobody noticed he was real.' },
   { id: 'abendfrieden', titel: { de: 'Mord im|Abend-|frieden', en: 'Murder at|Evenrest|Gardens' }, de: 'Ein Sommerfest, zehn Minuten Stille, und einer bleibt für immer still.', en: 'A summer party, ten minutes of silence, and one man who never speaks again.' },
   { id: 'siegel', titel: { de: 'Das rote|Siegel', en: 'The Red|Seal' }, de: 'Ägypten 1927. Ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist.', en: 'Egypt 1927. A dead man in a chamber that has been sealed for three thousand years.' },
+  { id: 'zartbitter', titel: { de: 'Zartbitter|1908', en: 'Bittersweet|1908' }, de: 'Ein Toter mitten im frischen Schokoladenboden. Und nirgends eine Fußspur.', en: 'A dead man in the middle of a fresh chocolate floor. And not a single footprint.' },
 ];
 
 export const texte = {
   de: {
     titel: 'Mordakte: Einer von euch war es',
-    beschreibung: 'Mordakte macht aus eurem Abend einen Krimi. Acht lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.',
+    beschreibung: 'Mordakte macht aus eurem Abend einen Krimi. Neun lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.',
     andere: 'English',
     einladung: { titel: 'Mordakte: Einer von euch war es', text: 'Ein Krimi-Abend für 4 bis 20 Personen. Öffnen, Namen eintragen, mitspielen. Ohne Installation.' },
     spielen: 'Im Browser spielen',
@@ -26,10 +27,10 @@ export const texte = {
     held: ['Einer von euch', 'war es.'],
     einstieg: 'Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und bis zum Morgen muss die Wahrheit auf dem Tisch liegen.',
     bald: 'Für Android, iPhone, iPad und Steam in Vorbereitung.',
-    aktenTitel: 'Acht Akten, jede lösbar',
-    aktenText: 'Sieben der acht Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
+    aktenTitel: 'Neun Akten, jede lösbar',
+    aktenText: 'Acht der neun Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
     haelfteTitel: 'Die andere Hälfte',
-    haelfteText: 'Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Mehr als {kapitel} Kapitel, über {stunden} Stunden Ermittlung.',
+    haelfteText: 'Hinter den Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Mehr als {kapitel} Kapitel, über {stunden} Stunden Ermittlung.',
     haelfte: [
       ['Verhören', 'Hör dir jeden Satz an und sieh der Person ins Gesicht. Einer ist gelogen. Leg das Beweisstück auf den Tisch, das ihn widerlegt.'],
       ['Alles an die Wand hängen', 'Fotos, Funde und Briefe hängen an deiner Fallwand. Zieh einen Faden zwischen zwei Dingen, die zusammengehören, und du weißt mehr als vorher.'],
@@ -108,7 +109,7 @@ export const texte = {
   },
   en: {
     titel: 'Mordakte: One of you did it',
-    beschreibung: 'Mordakte turns your evening into a murder mystery. Eight solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device.',
+    beschreibung: 'Mordakte turns your evening into a murder mystery. Nine solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device.',
     andere: 'Deutsch',
     spielen: 'Play in the browser',
     vorschau: 'A murder mystery night for 4 to 20',
@@ -118,10 +119,10 @@ export const texte = {
     held: ['One of you', 'did it.'],
     einstieg: 'Mordakte turns your evening into a murder mystery. You play the guests, one of you did it, and the truth has to be on the table by morning.',
     bald: 'Coming to Android, iPhone, iPad and Steam.',
-    aktenTitel: 'Eight cases, all of them solvable',
-    aktenText: 'Seven of the eight cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
+    aktenTitel: 'Nine cases, all of them solvable',
+    aktenText: 'Eight of the nine cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
     haelfteTitel: 'The Other Half',
-    haelfteText: 'Behind the eight cases lies one long story that you uncover chapter by chapter. More than {kapitel} chapters, over {stunden} hours of detective work.',
+    haelfteText: 'Behind the cases lies one long story that you uncover chapter by chapter. More than {kapitel} chapters, over {stunden} hours of detective work.',
     haelfte: [
       ['Question suspects', 'Listen to every line and watch the face. One of them is a lie. Put down the piece of evidence that breaks it.'],
       ['Pin it all to the wall', 'Photos, finds and letters hang on your case wall. Pull a thread between two things that belong together and you know more than before.'],
