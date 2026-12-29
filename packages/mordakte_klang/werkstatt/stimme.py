@@ -723,10 +723,10 @@ def einsatzzeilen(repo):
     return {'einsaetze': [('', t, [STIMME, 0], []) for t in alle]}
 
 
-def romanzeilen(repo):
-    """Der Fortsetzungsroman in jeder Fassung, die er haben kann. Die Leser lesen ihre Briefe selbst vor, die Autorin sagt, was
+def romanzeilen(repo, name='roman'):
+    """Der Fortsetzungsroman [name] in jeder Fassung, die er haben kann. Die Leser lesen ihre Briefe selbst vor, die Autorin sagt, was
     sie davon hält. Vor einer Lücke hört der Erzähler auf (Text bis zur Lücke mit `…`), bis ein Wort eingesetzt ist."""
-    r, rolle = json.loads((repo / 'content/zeitung/roman.json').read_text()), BESETZUNG['kapitel']['zeitung']
+    r, rolle = json.loads((repo / f'content/zeitung/{name}.json').read_text()), BESETZUNG['kapitel']['zeitung']
     stelle, loch = re.compile(r'\{(\w+)(?:\.(\d))?\}'), re.compile(r'\[(\w+)\]')
     formen = {w: x[KURZ] for w, x in r['worte'].items()}
 
@@ -754,7 +754,7 @@ def romanzeilen(repo):
                     erzaehlt.append(x)
     for art in ('dank', 'vergessen'):
         gesagt += [(k, x[KURZ]) for k, liste_ in r[art].items() for x in liste_]
-    return {'zeitung_roman': [('', t, [STIMME, 0], []) for t in erzaehlt] + [(k, t, rolle[k], []) for k, t in gesagt]}
+    return {f'zeitung_{name}': [('', t, [STIMME, 0], []) for t in erzaehlt] + [(k, t, rolle[k], []) for k, t in gesagt]}
 
 
 def krimizeilen(repo, zeige=False):
@@ -810,6 +810,11 @@ def krimizeilen(repo, zeige=False):
 def vorlesen(repo, arbeit):
     """Was sich im Spiel vorlesen lässt: die Nachteinsätze, der Fortsetzungsroman und die Wochenkrimis der Zeitung."""
     bandtexte(arbeit, einsatzzeilen(repo) | romanzeilen(repo) | krimizeilen(repo))
+
+
+def roman(repo, arbeit, name='roman2'):
+    """Ein einzelner Fortsetzungsroman der Zeitung."""
+    bandtexte(arbeit, romanzeilen(repo, name))
 
 
 def bandtexte(arbeit, baender):
@@ -1592,8 +1597,10 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in buerozeilen(repo)[kennung]}
     if kennung in ('altstadt', 'beschattung'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in stadtzeilen(repo)[kennung]}
-    if kennung in ('einsaetze', 'zeitung_roman', 'zeitung_krimi'):
-        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in {'einsaetze': einsatzzeilen, 'zeitung_roman': romanzeilen, 'zeitung_krimi': krimizeilen}[kennung](repo)[kennung]}
+    if kennung.startswith('zeitung_roman'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in romanzeilen(repo, kennung.split('_')[1])[kennung]}
+    if kennung in ('einsaetze', 'zeitung_krimi'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in {'einsaetze': einsatzzeilen, 'zeitung_krimi': krimizeilen}[kennung](repo)[kennung]}
     if kennung == 'hotel':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in hotelzeilen(repo)}
     if kennung == 'stummfilm':
@@ -1674,4 +1681,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, buero, stadt, vorlesen, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
