@@ -110,9 +110,12 @@ class Schiffbild extends CustomPainter {
     Paint f(Color x) => Paint()..color = x;
     // Rauch aus den Schornsteinen
     for (final (i, x) in const [-52.0, -8.0, 36.0].indexed) {
-      for (var k = 0; k < 6; k++) {
-        c.drawCircle(Offset(x - 6 - k * 13, -118 - k * 4.5 - i * 1.5), 5.0 + k * 2.6, f(Color.fromRGBO(215, 205, 190, 0.26 - k * 0.035)));
+      // Als eine Wolke gemalt, damit sich die Ballen nicht überlagern.
+      final fahne = Path()..fillType = PathFillType.nonZero;
+      for (var k = 0; k < 7; k++) {
+        fahne.addOval(Rect.fromCenter(center: Offset(x - 5 - k * 11.5, -118 - k * 4.6 - i * 1.5 + (k.isOdd ? 2.5 : 0)), width: 9.0 + k * 5.4, height: 8.0 + k * 3.6));
       }
+      c.drawPath(fahne, Paint()..shader = ui.Gradient.linear(Offset(x, -118), Offset(x - 92, -146), const [Color(0x66E6DCC8), Color(0x05E6DCC8)]));
     }
     // Masten und Lichterkette
     final leine = Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0xFF3B2B20);
