@@ -190,7 +190,7 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
       untertitel: e.untertitel,
       aktionen: [
         MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _raus),
-        MKnopf(text: l.einsatz_beginnen, icon: Icons.nightlight_round, ganzeWorte: true, onPressed: _los),
+        MKnopf(text: l.einsatz_beginnen, icon: Icons.nightlight_round, ganzeWorte: true, taste: 'E', onPressed: _los),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

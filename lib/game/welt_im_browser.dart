@@ -131,25 +131,75 @@ extension _ImBrowser on MordakteGame {
     if (_neuerBogen-- > 0) vorzeichnen(scene.boegen.last);
     gleicheAb();
     vorzeichnen(sb.vorrat);
-    sb.zeichne(canvas);
-    _standfelder.beginne(_anlauf.zeichnet, geht: _moveAmt > 0.3);
-    void direkt(Rect feld, {bool nurRuhe = false}) {
+    _standfelder.beginne(_anlauf.zeichnet, geht: _unterwegs);
+
+    // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
+    final rege = sb.felder(), ruhig = [
+      for (final f in sb.felder(ruht: true))
+        if (!rege.any((r) => r.expandToInclude(f.intersect(view)) == r)) f,
+    ];
+    final nachtlicht = _lighting!, lampe = _lampenfeld(scene, view, [...rege, ...ruhig]);
+    void malFeld(Rect feld, {required bool ruht, required bool hell}) {
+      if (ruht) {
+        void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables, nurRuhe: true));
+        if (_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null)) return;
+      }
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
-      male(canvas, feld, scene.drawables, nurRuhe: nurRuhe);
+      male(canvas, feld, scene.drawables, nurRuhe: ruht);
+      if (hell) nachtlicht.legeFestes(canvas);
       canvas.restore();
     }
 
-    // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
-    final rege = sb.felder();
-    for (final feld in sb.felder(ruht: true)) {
-      final sichtbar = feld.intersect(view);
-      if (rege.any((r) => r.expandToInclude(sichtbar) == r)) continue;
-      void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables, nurRuhe: true));
-      if (!_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still)) direkt(feld, nurRuhe: true);
+    void malFelder(bool Function(Rect) wo, {required bool hell}) {
+      for (final f in ruhig) {
+        if (wo(f)) malFeld(f, ruht: true, hell: hell);
+      }
+      for (final f in rege) {
+        if (wo(f)) malFeld(f, ruht: false, hell: hell);
+      }
     }
-    rege.forEach(direkt);
+
+    if (lampe == null) {
+      sb.zeichne(canvas);
+      malFelder((_) => true, hell: false);
+      return true;
+    }
+    // Nachts liegt das feste Licht schon auf allem. Nur um die Taschenlampe entsteht das Bild wie sonst: erst dunkel, dann ihr Licht.
+    _lichtLiegt = true;
+    sb.zeichneHell(canvas, nachtlicht.festStand, nachtlicht.legeFestes);
+    malFelder((f) => !f.overlaps(lampe), hell: true);
+    if (lampe.isEmpty) return true;
+    canvas.save();
+    canvas.clipRect(lampe, doAntiAlias: false);
+    sb.zeichne(canvas);
+    malFelder((f) => f.overlaps(lampe), hell: false);
+    nachtlicht.legeBewegtes(canvas, lampe, _nacht!.lights, scene.scenario.map.rooms);
+    canvas.restore();
     return true;
+  }
+
+  /// Wo sich nachts das Licht bewegt, samt allen [felder]n, die dort hineinragen. Leer ohne Taschenlampe, `null`, wenn das
+  /// Licht besser im Ganzen über das Bild kommt: am Tag nie, beim Blitz und wenn die Lampe fast überall hinreicht.
+  Rect? _lampenfeld(StaticScene scene, Rect view, List<Rect> felder) {
+    final nacht = _nacht;
+    if (nacht == null || nacht.flash > 0.01 || !_bereiteLicht(scene, view.inflate(4), nacht)) return null;
+    Rect? lampe;
+    for (final l in nacht.lights) {
+      final r = LightingRenderer.reichweite(l);
+      lampe = lampe?.expandToInclude(r) ?? r;
+    }
+    if (lampe == null || !lampe.overlaps(view)) return Rect.zero;
+    var feld = lampe.intersect(view);
+    for (var i = 0; i < felder.length; i++) {
+      final f = felder[i];
+      if (!f.overlaps(feld)) continue;
+      final beide = feld.expandToInclude(f.intersect(view));
+      if (beide == feld) continue;
+      feld = beide;
+      i = -1; // Jetzt reicht vielleicht auch ein früheres hinein.
+    }
+    return feld.width * feld.height > view.width * view.height * 0.7 ? null : feld;
   }
 
   /// Was in [feld] ruht und wie es gerade aussieht. Wer dort geht oder sich bewegt, zählt nicht: Er kommt darüber.
@@ -242,46 +292,87 @@ extension _ImBrowser on MordakteGame {
     return true;
   }
 
-  /// Das Licht der Nacht: Festes als ein Bild, dazu [lights] und der Schein der Lampen.
-  void _zeichneRuhigesLicht(
-    Canvas canvas,
-    Rect view,
-    StaticScene scene, {
-    required LightMode mode,
-    required double darkness,
-    required List<SceneLight> lights,
-    required List<GlowLight> glows,
-    required FestesLicht Function(Rect alles) festes,
-    required bool aussen,
-    double flash = 0,
-  }) {
-    // Etwas mehr als zu sehen ist: So reicht ein Bild ein paar Schritte weit.
-    if (!identical(_lichtSzene, scene) || !_lichtFeld.contains(view.topLeft) || !_lichtFeld.contains(view.bottomRight)) {
+  /// Alles Licht dieses Bildes, wenn es Nacht ist.
+  _Nachtlicht? _nachtlicht(StaticScene scene, SzenenLicht? l, Phase? phase, Rect cull, double t, {required bool aussen}) {
+    final s = scene.scenario;
+    if (l != null) {
+      final modus = MordakteGame.szenenLichtModus(l);
+      if (modus.mode == LightMode.day) return null;
+      final (lights, glows) = _szenenLichter(scene, l, cull, t);
+      return (
+        mode: modus.mode,
+        darkness: modus.darkness,
+        lights: [for (final q in lights) if (!q.fest) q],
+        glows: glows,
+        flash: 0,
+        aussen: aussen,
+        festes: () => (
+          lights: [for (final p in l.punkte) SceneLight(p.x, p.y, p.radius, strength: 0.85 * (1 - p.flackern * 0.12), farbe: p.farbe, fest: true)],
+          litRooms: [for (final r in s.map.rooms) if (l.helleRaeume.contains(r.id)) r],
+          glows: [..._glows(scene, Rect.largest, 0), for (final p in l.punkte) GlowLight(p.x, p.y, p.z, p.radius * 0.55, p.farbe, 1 - p.flackern * 0.12)],
+          fenster: [..._fensterLicht(scene, Rect.largest), if (l.wandlampen) ..._wandLicht(scene, Rect.largest)],
+          fensterFarbe: _fensterFarbe(scene, tag: false),
+        ),
+      );
+    }
+    final nachts = phase == Phase.night;
+    if (!nachts && phase != Phase.council && phase != Phase.accusation) return null;
+    final mode = nachts ? LightMode.night : LightMode.council;
+    return (
+      mode: mode,
+      darkness: nachts ? (1 - s.theme.nightAmbient).clamp(0.3, 0.97) : 0.42,
+      lights: _lights(mode),
+      glows: _glows(scene, cull, t),
+      flash: _flash,
+      aussen: aussen,
+      festes: () => (
+        lights: const [],
+        litRooms: [for (final r in s.map.rooms) if (r.lit) r],
+        glows: _glows(scene, Rect.largest, 0),
+        fenster: _fensterLicht(scene, Rect.largest),
+        fensterFarbe: _fensterFarbe(scene, tag: false),
+      ),
+    );
+  }
+
+  /// Sorgt für das feste Licht rund um [view].
+  bool _bereiteLicht(StaticScene scene, Rect view, _Nachtlicht nacht) {
+    // Es liegt auch auf den Stücken am Rand, die weit über das Bild hinausragen. Etwas mehr reicht dann ein paar Schritte weit.
+    const k = Standbild.kante;
+    final stuecke = Rect.fromLTRB((view.left / k).floor() * k, (view.top / k).floor() * k, (view.right / k).ceil() * k, (view.bottom / k).ceil() * k);
+    if (!identical(_lichtSzene, scene) || _lichtFeld.expandToInclude(stuecke) != _lichtFeld) {
       _lichtSzene = scene;
-      _lichtFeld = view.inflate(math.max(160, view.longestSide * 0.3));
+      _lichtFeld = stuecke.inflate(math.max(96, view.longestSide * 0.15));
       _lichtGeprueft = -1;
     }
-    final alles = _lichtFeld;
-    _lighting!.renderRuhig(
-      canvas,
-      view,
-      mode: mode,
-      darkness: darkness,
-      lights: lights,
-      glows: glows,
+    final feld = _lichtFeld;
+    return _lighting!.bereite(
+      mode: nacht.mode,
+      darkness: nacht.darkness,
       raeume: scene.scenario.map.rooms,
-      flash: flash,
-      feld: alles,
-      aussen: aussen ? (c) => _lichtUmland(c, scene, alles, alles, Paint()..color = const Color(0xFFFFFFFF)) : null,
+      feld: feld,
+      aussen: nacht.aussen ? (c) => _lichtUmland(c, scene, feld, feld, Paint()..color = const Color(0xFFFFFFFF)) : null,
       // Lampen gehen selten an oder aus: Fünfmal in der Sekunde nachsehen reicht.
       festes: () {
         if (_lichtGeprueft >= 0 && (_time - _lichtGeprueft).abs() < 0.2) return null;
         _lichtGeprueft = _time;
-        return festes(alles);
+        return nacht.festes();
       },
     );
   }
+
+  /// Das Licht der Nacht über das ganze Bild, falls es nicht schon in den Stücken liegt, und die Höfe der Lampen.
+  void _zeichneRuhigesLicht(Canvas canvas, Rect view, StaticScene scene, _Nachtlicht nacht) {
+    if (!_lichtLiegt) {
+      _bereiteLicht(scene, view, nacht);
+      _lighting!.legeBewegtes(canvas, view, nacht.lights, scene.scenario.map.rooms, flash: nacht.flash);
+    }
+    _lighting!.hoefe(canvas, nacht.mode, nacht.glows);
+  }
 }
+
+/// Alles Licht eines Bildes bei Nacht: was sich bewegt, die Höfe der Lampen und auf Nachfrage alles, was fest leuchtet.
+typedef _Nachtlicht = ({LightMode mode, double darkness, List<SceneLight> lights, List<GlowLight> glows, double flash, bool aussen, FestesLicht Function() festes});
 
 /// Der Takt, in dem ein Ort entsteht: Der nächste Schritt kommt erst, wenn das Bild mit dem
 /// letzten wirklich gezeichnet ist. Ein schneller Rechner bekommt bald mehr auf einmal.

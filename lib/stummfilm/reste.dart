@@ -33,6 +33,9 @@ class Restekiste {
     return Restekiste._(leute, orte, saetze);
   }
 
+  /// Eine Tafel für [s], als stünde sie an dieser Stelle in einem Restefilm.
+  Satz tafel(String teil, Szene s, math.Random z) => _fuelle(saetze(teil)[z.nextInt(saetze(teil).length)], _held(s), ort(s.kulisse) ?? Satz.leer);
+
   static String _gross(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
   Satz _fuelle(Satz s, Satz wer, Satz wo) {

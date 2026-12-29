@@ -13,12 +13,12 @@ abstract final class Kleintiere {
     'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
     'dohle', 'rotkehlchen', 'hase', 'maus', 'springmaus', 'eidechse', 'frosch', //
     'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
-    'kaktus', 'tasse', 'topf', 'kerze',
+    'kaktus', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher',
   };
 
   /// Was gemalt wird, passt hier hinein.
   static Rect feld(Offset o, Kleines k) {
-    final (b, h) = switch (k.art) { 'reiher' => (22.0, 44.0), 'schneemann' => (24.0, 54.0), 'ballon' || 'drachen' => (26.0, 60.0), 'entenfamilie' => (46.0, 26.0), 'blumentisch' => (36.0, 44.0), 'buehne' => (44.0, 104.0), 'lichterbaum' => (48.0, 132.0), _ => (22.0, 34.0) };
+    final (b, h) = switch (k.art) { 'reiher' => (22.0, 44.0), 'schneemann' => (24.0, 54.0), 'ballon' || 'drachen' => (26.0, 60.0), 'entenfamilie' => (46.0, 26.0), 'blumentisch' => (36.0, 44.0), 'buehne' => (44.0, 104.0), 'lichterbaum' => (48.0, 132.0), 'angelwinde' => (34.0, 34.0), 'schrottreiher' => (44.0, 116.0), _ => (22.0, 34.0) };
     final fuss = o.translate(0, -k.z * Iso.unitZ);
     if (k.bis case (final x, final y, final z)) return Rect.fromPoints(fuss, Iso.toScreen(x, y, z)).inflate(_durchhang + 8);
     return Rect.fromLTRB(o.dx - b, fuss.dy - h, o.dx + b, o.dy + 10);
@@ -31,7 +31,7 @@ abstract final class Kleintiere {
     if (k.gross != null) return _aufgestellt(c, o.translate(0, -k.z * Iso.unitZ), k, t);
     // Wer auf einem Möbel sitzt, wirft den Schatten dort.
     final boden = k.stuetze == null ? o : o.translate(0, -k.z * Iso.unitZ);
-    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
+    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'angelwinde' => 8, 'schrottreiher' => k.schritt < 1 ? 0 : 11, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
     c.save();
     c.translate(o.dx, o.dy - k.z * Iso.unitZ);
     if (k.art.startsWith('ding:')) {
@@ -105,6 +105,10 @@ abstract final class Kleintiere {
         _buehne(c, t);
       case 'lichterbaum':
         _lichterbaum(c, t);
+      case 'angelwinde':
+        _angelwinde(c, t);
+      case 'schrottreiher':
+        _schrottreiher(c, k, t);
     }
     c.restore();
   }
@@ -511,6 +515,101 @@ abstract final class Kleintiere {
       ..drawPath(Path()..moveTo(-6.6, -14.6)..lineTo(0, -20)..lineTo(6.6, -14.6)..close(), _f(blech))
       ..drawLine(const Offset(-6, -14.8), const Offset(0, -19.6), _s(kante, 0.9))
       ..drawArc(const Rect.fromLTRB(-3.4, -25, 3.4, -18), math.pi, math.pi, false, _s(kante, 1.1));
+  }
+
+  /// Eine Winde am Geländer mit Leine ins Wasser, daneben ein Eimer für den Fang.
+  static void _angelwinde(Canvas c, double t) {
+    const holz = Color(0xFF6E4B2E), eisen = Color(0xFF3A4046), leine = Color(0xFFE6DDC4);
+    c
+      ..drawPath(Path()..moveTo(3, -21)..quadraticBezierTo(17, -21, 27 + math.sin(t * 1.3) * 0.8, 8), _s(leine, 1))
+      ..drawLine(const Offset(0, 0), const Offset(0, -23), _s(holz, 3.6))
+      ..drawLine(const Offset(-0.8, -1), const Offset(-0.8, -22), _s(shade(holz, 0.25), 1))
+      ..drawCircle(const Offset(1, -20), 5, _f(eisen))
+      ..drawCircle(const Offset(1, -20), 3.6, _f(shade(leine, -0.12)))
+      ..drawCircle(const Offset(1, -20), 1.3, _f(eisen))
+      ..drawLine(const Offset(1, -20), const Offset(-5, -24), _s(eisen, 1.5))
+      ..drawCircle(const Offset(-5.4, -24.4), 1.5, _f(const Color(0xFFB4442F)))
+      ..drawPath(Path()..moveTo(-15, -9)..lineTo(-13.4, 0.6)..lineTo(-6.6, 0.6)..lineTo(-5, -9)..close(), _f(const Color(0xFF7F8A90)))
+      ..drawOval(const Rect.fromLTRB(-15, -10.6, -5, -7.4), _f(const Color(0xFF333A3E)))
+      ..drawArc(const Rect.fromLTRB(-14.6, -16, -5.4, -4), math.pi, math.pi, false, _s(const Color(0xFF59636A), 0.9));
+  }
+
+  /// Wandas dreiundzwanzigste Laterne: ein Reiher aus Schrott, der mit jeder Stufe ([Kleines.schritt], 0 bis 4) wächst.
+  static void _schrottreiher(Canvas c, Kleines k, double t) {
+    const rost = Color(0xFF8A5234), stahl = Color(0xFF7D868E), dunkel = Color(0xFF3E4348), messing = Color(0xFFC79A3F);
+    final stufe = k.schritt.round();
+    if (stufe < 4) {
+      // Der Kreidekreis, und solange gebaut wird, Werkzeug daneben.
+      c.drawOval(Rect.fromCenter(center: const Offset(0, 0), width: 40, height: 18), _s(const Color(0xCCF2EFE6), 1.5));
+      if (stufe == 0) {
+        c
+          ..drawLine(const Offset(-5, -2.4), const Offset(5, 2.4), _s(const Color(0xCCF2EFE6), 1.4))
+          ..drawLine(const Offset(5, -2.4), const Offset(-5, 2.4), _s(const Color(0xCCF2EFE6), 1.4));
+        return;
+      }
+      c
+        ..drawRect(const Rect.fromLTRB(17, -6, 29, 0), _f(const Color(0xFFA3382C)))
+        ..drawLine(const Offset(19, -6.6), const Offset(27, -6.6), _s(dunkel, 1.4));
+    }
+    // Beine aus Rohr, mit Muffen an den Knien.
+    c
+      ..drawLine(const Offset(-3, 0), const Offset(-2, -40), _s(stahl, 2.6))
+      ..drawPath(Path()..moveTo(3, -40)..lineTo(9, -24)..lineTo(4, -15), _s(stahl, 2.6))
+      ..drawLine(const Offset(-9, 1), const Offset(4, 0.4), _s(dunkel, 2.4))
+      ..drawCircle(const Offset(-2.5, -20), 2.6, _f(rost))
+      ..drawCircle(const Offset(9, -24), 2.6, _f(rost));
+    if (stufe == 4) {
+      c
+        ..drawRect(const Rect.fromLTRB(-7, -9, 2, -4), _f(messing))
+        ..drawRect(const Rect.fromLTRB(-5.6, -7.6, 0.6, -5.4), _f(shade(messing, -0.35)));
+    }
+    if (stufe < 2) return;
+    // Bauch aus zwei Eimern, eine Tülle als Schwanz.
+    c
+      ..drawPath(Path()..moveTo(-16, -48)..lineTo(-27, -42)..lineTo(-25, -38)..lineTo(-14, -42)..close(), _f(shade(stahl, -0.2)))
+      ..drawOval(const Rect.fromLTRB(-18, -57, 12, -37), _f(stahl))
+      ..drawPath(Path()..moveTo(-6, -57)..quadraticBezierTo(-3, -47, -6, -37.4), _s(dunkel, 1.2))
+      ..drawPath(Path()..moveTo(-14, -52)..quadraticBezierTo(-4, -57, 6, -53), _s(shade(stahl, 0.4), 1.6));
+    for (final o in const [Offset(-3, -53), Offset(-1.8, -47), Offset(-3, -41)]) {
+      c.drawCircle(o, 0.9, _f(dunkel));
+    }
+    if (stufe < 3) return;
+    // Flügel aus Deckeln und Blechen, sie klappern im Wind.
+    final w = math.sin(t * 2.3) * 0.05;
+    for (final (i, (o, r, f)) in const [(Offset(-15, -46), 7.0, rost), (Offset(-7, -48), 8.0, messing), (Offset(1, -50), 7.0, Color(0xFF5F7F86))].indexed) {
+      c
+        ..save()
+        ..translate(o.dx, o.dy)
+        ..rotate(w * (i + 1))
+        ..drawCircle(Offset.zero, r, _f(shade(f, -0.25)))
+        ..drawCircle(const Offset(-0.6, -0.8), r - 1.5, _f(f))
+        ..drawCircle(const Offset(-0.6, -0.8), r * 0.34, _s(shade(f, -0.3), 1))
+        ..restore();
+    }
+    if (stufe < 4) return;
+    // Hals aus Kette, Kopf aus einer Kanne, im Schnabel die Laterne.
+    final n = math.sin(t * 0.7) * 0.8, hals = Path()..moveTo(9, -52)..cubicTo(20, -60, 2 + n, -72, 9 + n, -87);
+    for (final m in hals.computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 4) {
+        final p = m.getTangentForOffset(d)!.position;
+        c
+          ..drawCircle(p, 2.7, _f(dunkel))
+          ..drawCircle(p, 1.7, _f(stahl));
+      }
+    }
+    final kopf = Offset(11 + n, -90), an = k.tut == 'an', licht = Offset(kopf.dx + 21, kopf.dy + 15 + math.sin(t * 1.6) * 0.6);
+    c
+      ..drawPath(Path()..moveTo(kopf.dx - 3, kopf.dy - 4)..lineTo(kopf.dx - 14, kopf.dy - 1)..lineTo(kopf.dx - 3, kopf.dy)..close(), _f(rost))
+      ..drawOval(Rect.fromCenter(center: kopf, width: 13, height: 10.6), _f(stahl))
+      ..drawPath(Path()..moveTo(kopf.dx + 5, kopf.dy - 2.6)..lineTo(kopf.dx + 24, kopf.dy + 1)..lineTo(kopf.dx + 5, kopf.dy + 2.4)..close(), _f(messing))
+      ..drawCircle(kopf.translate(1.8, -1.2), 1.9, _f(const Color(0xFFF4EBD0)))
+      ..drawCircle(kopf.translate(2.2, -1.2), 0.9, _f(const Color(0xFF14181C)))
+      ..drawLine(Offset(licht.dx, kopf.dy + 1), licht.translate(0, -6), _s(dunkel, 1.1));
+    if (an) c.drawCircle(licht, 30, Paint()..shader = Gradient.radial(licht, 30, const [Color(0x80FFC469), Color(0x00FFC469)]));
+    c
+      ..drawRect(Rect.fromCenter(center: licht.translate(0, 1), width: 9, height: 10), _f(an ? const Color(0xFFFFE9B0) : const Color(0xFFAFC0C0)))
+      ..drawRect(Rect.fromCenter(center: licht.translate(0, 1), width: 9, height: 10), _s(dunkel, 1.4))
+      ..drawPath(Path()..moveTo(licht.dx - 6.4, licht.dy - 4)..lineTo(licht.dx, licht.dy - 9)..lineTo(licht.dx + 6.4, licht.dy - 4)..close(), _f(dunkel));
   }
 
   /// Klapptisch mit Blumeneimern.

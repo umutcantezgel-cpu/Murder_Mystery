@@ -593,23 +593,11 @@ Eine Karte vom ganzen Tal, handgemalt, hinter Glas. Unterschartental ist ein rot
 # Die Zeichen mit der Karte vergleichen
 = Compare the symbols with the map
 
-@raetsel r_plan art=auswahl gibt=a6_zeichen
+@raetsel r_plan art=handgriff gibt=a6_zeichen
 # Fünf Zeichen
 = Five symbols
-Auf der Karte siehst du eine dicke Linie, die ins Tal hinunterläuft. Eine gestrichelte Linie führt in den Wald. Es gibt zwei kleine Häuser und eine Ente auf blauem Grund. Unten in der Ecke werden fünf Zeichen erklärt. Welches kommt auf der Karte nicht vor?
-= On the map you can see a thick line running down the valley. A dotted line leads into the forest. There are two little houses, and a duck on a blue background. Down in the corner five symbols are explained. Which one doesn’t appear on the map?
-$ loesung: [4]
-+optionen
-Dicke Linie: Eisenbahn
-= Thick line: railway
-Gestrichelte Linie: Wanderweg
-= Dotted line: footpath
-Kleines Haus: Schutzhütte
-= Little house: shelter
-Linie mit Kästchen: Materialseilbahn
-= Line with little boxes: goods ropeway
-Ente: Badesee, im Winter geschlossen
-= Duck: bathing lake, closed in winter
+Leg jedes Zeichen dorthin, wo es hingehört.
+= Put every symbol where it belongs.
 ? Nimm jedes Zeichen einzeln und such es auf der Karte.
 = Take the symbols one at a time and look for each one on the map.
 ? Die Ente ist da. Die Häuser auch.
@@ -620,6 +608,54 @@ Ente: Badesee, im Winter geschlossen
 = “Who paints a symbol they don’t need?” asks Merle. Nobody. You need it further up. And further up the map stops, in a very straight cut.
 ! Unter dem Rahmen klemmt noch eine Ecke vom fehlenden Stück. Darauf steht ein einziges halbes Wort: „höhe“.
 = Under the frame a corner of the missing piece is still stuck. It has one single half of a name on it: “Hill”.
+$ handgriff: "landkarte"
+$ ort: "33,49,Unterschartental"
+$ wald: "12,32,12;9,46,9;24,24,6"
++anfang
+Hinter dem Glas ist fast alles verblasst. Merle klopft auf die Zeichen darunter. „Fangen wir mit der Eisenbahn an.“
+= Behind the glass almost everything has faded. Merle taps the symbols below it. “Let’s start with the railway.”
++zeichen bahn art=zug wo=65,18;56,21;50,28;55,35;48,40;40,42;35,48
+Dicke Linie: Eisenbahn
+= Thick line: railway
+++da
+Unterschartental, Endstation. Und wo der Zug gefahren ist, hat das Tal wieder Farbe.
+= Unterschartental, end of the line. And wherever the train has been, the valley has its colour back.
++zeichen pfad art=wanderer wo=31,49;25,45;20,40;13,39;9,33;14,27;12,20
+Gestrichelte Linie: Wanderweg
+= Dotted line: footpath
+++da
+Der Weg führt in den Wald. Dort wird er immer schmaler und tut so, als wäre er keiner.
+= The path leads into the forest. There it gets narrower and narrower and pretends not to be one.
++zeichen haus art=huette wo=22,32;40,25
+Kleines Haus: Schutzhütte
+= Little house: shelter
+++da
+Zwei Hütten, zwei Lichter. Jetzt müsste nur noch jemand Suppe hinaufbringen.
+= Two shelters, two lights. Now all it needs is somebody to carry some soup up there.
++zeichen kasten art=seilbahn
+Linie mit Kästchen: Materialseilbahn
+= Line with little boxes: goods ropeway
+++da
+Hier geht es weiter, über die Kante hinaus. Und unter dem Rahmen klemmt etwas.
+= This is where it goes on, out over the edge. And something is stuck under the frame.
++zeichen ente art=ente wo=52,49
+Ente: Badesee, im Winter geschlossen
+= Duck: bathing lake, closed in winter
+++da
+Im Winter geschlossen. Die Ente weiß das und ist trotzdem da.
+= Closed in winter. The duck knows that and is there anyway.
++nirgends
+Auf der Karte gibt es zwei Linien. Erklärt werden drei.
+= There are two lines on the map. Three are explained.
++rest
+Ein Zeichen bleibt übrig, und auf der Karte ist kein Platz dafür. Wo hört sie eigentlich auf?
+= One symbol is left over, and there is no place for it on the map. Where does the map stop, anyway?
++fetzen
+Ganz oben klemmt noch ein Stück Papier. Zieh es herunter.
+= Right at the top a piece of paper is still stuck. Pull it down.
++wort
+höhe
+= Hill
 
 @stelle durchreiche6 ort=am_schalter wenn=ereignis:fort6
 # Die Durchreiche zur Küche

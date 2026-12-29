@@ -1385,11 +1385,9 @@
   },
   {
    "id": "r_reif",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wer war auf dem Hof?",
-   "text": [
-    "Zwei Spuren im Weiß. Was kannst du sicher sagen?"
-   ],
+   "text": [],
    "hilfen": [
     "Schau nur auf das, was da ist. Zehenspitzen siehst du nirgends.",
     "Eine Spur geht vom Kellerhals zum Torhaus. Wohin geht die andere?",
@@ -1398,16 +1396,43 @@
    "geloest": [
     "Er ist also ins Bett gegangen und nach ein paar Minuten wieder aufgestanden. Leise, über den Hof, in den Turm. Sonst war hier niemand. Kein Fuchs, kein Dieb, kein Geist."
    ],
-   "loesung": [
-    0,
-    3
-   ],
-   "optionen": [
-    "Beide Spuren sind gleich breit und haben dieselben schweren Sohlen",
-    "Eine Spur führt vom Turm direkt zum Burgtor",
-    "Neben der zweiten Spur ist jemand auf Zehenspitzen gegangen",
-    "Die zweite Spur kommt aus dem Torhaus zurück und endet an der Hoftür des Turms"
-   ]
+   "szene": {
+    "titel": "Wer war auf dem Hof?",
+    "auftrag": "Zwei Spuren im Weiß. Was kannst du sicher sagen?",
+    "handgriff": "faehrte",
+    "boden": "reif",
+    "start": "keller",
+    "suche": "50.5,17.5,7.5",
+    "folge": [
+     "hin",
+     "her"
+    ],
+    "anfang": "Du gehst mit der Laterne am Rand entlang. Nur in ihrem Licht werfen die Abdrücke Schatten.",
+    "spuren": [
+     {
+      "id": "hin",
+      "wer": "burgwart",
+      "gross": 1.12,
+      "punkte": "17.6,42.5;23,38.5;32,33.4*3;27,24.5;18.2,15.8",
+      "text": "Vom Kellerhals zum Torhaus, mit einem kleinen Umweg am Brunnen vorbei. Schwere Schritte, ohne Eile.",
+      "halt": "Am Brunnen stehen die Füße nebeneinander. Er hat noch einmal nach dem Geleucht gesehen.",
+      "lupe": "Breit und schwer. Rundherum sitzen alle Stollen, links wie rechts."
+     },
+     {
+      "id": "her",
+      "wer": "burgwart",
+      "gross": 1.12,
+      "schritt": 2.7,
+      "punkte": "17.2,15.6;22,20;34,22.6;50,28.5;63,25;71.6,18.2",
+      "text": "Vom Torhaus quer über den Hof zur Hoftür. Kurze Schritte. So geht, wer leise sein will.",
+      "lupe": "Dieselbe breite Sohle, dieselben Stollen. Das ist derselbe Mann."
+     }
+    ],
+    "suchen": "Und sonst? Leuchte einmal vor das Burgtor.",
+    "leer": "Nichts. Vor dem Tor liegt der Reif wie Zucker auf einem Kuchen, den noch keiner angeschnitten hat.",
+    "gereiht": "An der Schwelle liegt ein Abdruck auf dem anderen. Erst ging es hinein, dann wieder hinaus."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

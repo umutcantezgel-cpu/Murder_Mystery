@@ -103,6 +103,10 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/abendfrieden_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/altstadt/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/beschattung/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/blue_palm_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/blue_palm_02/
@@ -208,6 +212,8 @@ flutter:
     - path: assets/klang/stimme/gewoelbe_08/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_09/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/hotel/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtexpress_01/
       platforms: [web, windows, linux, macos]
@@ -648,6 +654,7 @@ flutter:
     - content/geruecht/
     - content/gesucht/
     - content/hotel/
+    - content/passagiere/
     - content/unruh/
     - content/zeitung/
     - content/puppenhaus/
@@ -735,6 +742,7 @@ flutter:
     - content/beschattung/altstadt/
     - content/altstadt/
     - content/altstadt/en/
+    - content/schach/
     - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/

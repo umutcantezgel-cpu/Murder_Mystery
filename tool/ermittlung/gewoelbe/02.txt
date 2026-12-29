@@ -468,21 +468,11 @@ Am äußeren Rand fehlt ein Stollen. Das Wachs ist dort ganz glatt.
 Die Spitze zeigt zur Eisentür. Hinaus also. Und das wenige Sekunden nach dem Schlag.
 = The toe points to the iron door. Out, then. And only seconds after the blow.
 
-@raetsel r_reif art=auswahl
+@raetsel r_reif art=handgriff
 # Wer war auf dem Hof?
 = Who was in the courtyard?
 Zwei Spuren im Weiß. Was kannst du sicher sagen?
 = Two trails in the white. What can you say for certain?
-$ loesung: [1, 4]
-+optionen
-Beide Spuren sind gleich breit und haben dieselben schweren Sohlen
-= Both trails are equally broad and have the same heavy soles
-Eine Spur führt vom Turm direkt zum Burgtor
-= One trail leads from the tower straight to the castle gate
-Neben der zweiten Spur ist jemand auf Zehenspitzen gegangen
-= Somebody walked on tiptoe beside the second trail
-Die zweite Spur kommt aus dem Torhaus zurück und endet an der Hoftür des Turms
-= The second trail comes back from the gatehouse and ends at the courtyard door of the tower
 ? Schau nur auf das, was da ist. Zehenspitzen siehst du nirgends.
 = Look only at what is there. You can’t see any tiptoes anywhere.
 ? Eine Spur geht vom Kellerhals zum Torhaus. Wohin geht die andere?
@@ -491,6 +481,38 @@ Die zweite Spur kommt aus dem Torhaus zurück und endet an der Hoftür des Turms
 = The same soles, and the second trail ends at the tower.
 ! Er ist also ins Bett gegangen und nach ein paar Minuten wieder aufgestanden. Leise, über den Hof, in den Turm. Sonst war hier niemand. Kein Fuchs, kein Dieb, kein Geist.
 = So he went to bed and got up again after a few minutes. Quietly, across the courtyard, into the tower. Nobody else was here. No fox, no thief, no ghost.
+$ handgriff: "faehrte"
+$ boden: "reif"
+$ start: "keller"
+$ suche: "50.5,17.5,7.5"
+$ folge: ["hin","her"]
++anfang
+Du gehst mit der Laterne am Rand entlang. Nur in ihrem Licht werfen die Abdrücke Schatten.
+= You walk along the edge with the lantern. Only in its light do the prints cast shadows.
++spur hin wer=burgwart gross=1.12 punkte=17.6,42.5;23,38.5;32,33.4*3;27,24.5;18.2,15.8
+Vom Kellerhals zum Torhaus, mit einem kleinen Umweg am Brunnen vorbei. Schwere Schritte, ohne Eile.
+= From the cellar steps to the gatehouse, with a small detour past the well. Heavy steps, in no hurry.
+++halt
+Am Brunnen stehen die Füße nebeneinander. Er hat noch einmal nach dem Geleucht gesehen.
+= By the well the feet are side by side. He checked on the miner’s lamp one last time.
+++lupe
+Breit und schwer. Rundherum sitzen alle Stollen, links wie rechts.
+= Broad and heavy. All the studs are there right round the edge, left and right alike.
++spur her wer=burgwart gross=1.12 schritt=2.7 punkte=17.2,15.6;22,20;34,22.6;50,28.5;63,25;71.6,18.2
+Vom Torhaus quer über den Hof zur Hoftür. Kurze Schritte. So geht, wer leise sein will.
+= From the gatehouse right across the yard to the courtyard door. Short steps. That is how you walk when you want to be quiet.
+++lupe
+Dieselbe breite Sohle, dieselben Stollen. Das ist derselbe Mann.
+= The same broad sole, the same studs. This is the same man.
++suchen
+Und sonst? Leuchte einmal vor das Burgtor.
+= And anyone else? Shine your light in front of the castle gate.
++leer
+Nichts. Vor dem Tor liegt der Reif wie Zucker auf einem Kuchen, den noch keiner angeschnitten hat.
+= Nothing. In front of the gate the frost is like sugar on a cake nobody has cut into yet.
++gereiht
+An der Schwelle liegt ein Abdruck auf dem anderen. Erst ging es hinein, dann wieder hinaus.
+= On the threshold one print is on top of the other. First in, then out again.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech adnan wenn=!ereignis:knall

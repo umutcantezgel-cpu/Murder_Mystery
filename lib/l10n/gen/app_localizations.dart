@@ -17126,7 +17126,7 @@ abstract class L {
   /// Handgriff Magnet (im See angeln)
   ///
   /// In de, this message translates to:
-  /// **'Halt den Finger ins Wasser und führ den Magneten über den Grund.'**
+  /// **'Führ den Magneten langsam über den Grund.'**
   String get handgriff_magnet_hilfe_suchen;
 
   /// Handgriff Magnet (im See angeln)
@@ -17624,7 +17624,7 @@ abstract class L {
   /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
   ///
   /// In de, this message translates to:
-  /// **'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.'**
+  /// **'Da liegt Staub darüber. Wisch ihn weg.'**
   String get handgriff_wandschrift_staub;
 
   /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
@@ -18758,7 +18758,7 @@ abstract class L {
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
   ///
   /// In de, this message translates to:
-  /// **'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.'**
+  /// **'Wisch quer über die Münzen, dann springen sie in ihre Rinnen.'**
   String get handgriff_kasse_tipp_wische;
 
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
@@ -24635,6 +24635,12 @@ abstract class L {
   /// **'Heute Nacht funkt jemand. Wo?'**
   String get zeitung_schein_sender;
 
+  /// No description provided for @zeitung_schein_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Essen lügt jemand ohne Fahrkarte'**
+  String get zeitung_schein_tisch;
+
   /// No description provided for @zeitung_schein_kurz.
   ///
   /// In de, this message translates to:
@@ -26812,6 +26818,306 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Alles steht. Läute die Glocke.'**
   String get handgriff_tischdecken_tipp_glocke;
+
+  /// Mit der Laterne nachts Spuren im Schnee lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Geh der Spur nach und lies, was geschehen ist.'**
+  String get handgriff_faehrte_auftrag;
+
+  /// Erste Hilfe beim Spurenlesen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.'**
+  String get handgriff_faehrte_hilfe;
+
+  /// Alle Abdrücke sind gefunden, jetzt soll man einen durch die Lupe ansehen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Abdruck an. Aus der Nähe sieht man mehr.'**
+  String get handgriff_faehrte_lupe;
+
+  /// Nummernschilder an Spuren stecken, der Reihe nach, wie sie entstanden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Schild mit der {nummer} an seine Spur. Die älteste bekommt die 1.'**
+  String handgriff_faehrte_schild(int nummer);
+
+  /// Das Schild steckt an der falschen Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.'**
+  String get handgriff_faehrte_oben;
+
+  /// Falsche Tür beim Spurenlesen. Gemeint sind die Schuhspitzen
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Achte darauf, wohin die Spitzen zeigen.'**
+  String get handgriff_faehrte_spitzen;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein rechter Stiefel. Alle Stollen sind da.'**
+  String get handgriff_faehrte_rechts;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein linker Stiefel. Alle Stollen sind da.'**
+  String get handgriff_faehrte_links;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein linker Stiefel. Hinten fehlt ein Stollen.'**
+  String get handgriff_faehrte_luecke;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine glatte Sohle mit einem Absatz.'**
+  String get handgriff_faehrte_schuh;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Pfote mit feinen Krallen.'**
+  String get handgriff_faehrte_pfote;
+
+  /// Tipp beim Spurenlesen, eine Stelle leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier geht die Spur weiter.'**
+  String get handgriff_faehrte_tipp;
+
+  /// Tipp beim Spurenlesen, eine Tür leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hört die Spur auf.'**
+  String get handgriff_faehrte_tipp_tuer;
+
+  /// Tipp beim Spurenlesen, eine Spur leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'An diese Spur gehört das Schild.'**
+  String get handgriff_faehrte_tipp_schild;
+
+  /// Tipp beim Spurenlesen, eine Stelle leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hierhin hast du noch nicht geleuchtet.'**
+  String get handgriff_faehrte_tipp_dunkel;
+
+  /// Gebäude am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Torhaus'**
+  String get handgriff_faehrte_torhaus;
+
+  /// Tor am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Burgtor'**
+  String get handgriff_faehrte_tor;
+
+  /// Turm am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Turm'**
+  String get handgriff_faehrte_turm;
+
+  /// Treppe vom Burghof in den Keller, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kellerhals'**
+  String get handgriff_faehrte_keller;
+
+  /// Mit einer Stoppuhr messen, wie weit Uhren nachgehen
+  ///
+  /// In de, this message translates to:
+  /// **'Miss nach, wer wem hinterhergeht.'**
+  String get handgriff_stoppuhr_auftrag;
+
+  /// Erste Hilfe bei der Stoppuhr
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.'**
+  String get handgriff_stoppuhr_hilfe;
+
+  /// Die Stoppuhr steht
+  ///
+  /// In de, this message translates to:
+  /// **'Warte, bis etwas schlägt, und tipp es sofort an.'**
+  String get handgriff_stoppuhr_start;
+
+  /// Die Stoppuhr läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.'**
+  String get handgriff_stoppuhr_laeuft;
+
+  /// Im falschen Augenblick angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Das schlägt gerade nicht. Warte auf den Schlag.'**
+  String get handgriff_stoppuhr_daneben;
+
+  /// Die Stoppuhr lief, aber nichts wurde angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.'**
+  String get handgriff_stoppuhr_vergessen;
+
+  /// Falsche Antwort, nach wem sich die Uhren richten
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Das schlägt zu einer anderen Zeit.'**
+  String get handgriff_stoppuhr_nein;
+
+  /// Angetippt wurde eine der Uhren, um die es geht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Uhr stellt sich nicht nach sich selbst. Such weiter.'**
+  String get handgriff_stoppuhr_selbst;
+
+  /// Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.'**
+  String get handgriff_stoppuhr_tipp;
+
+  /// Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Danach richten sich alle anderen.'**
+  String get handgriff_stoppuhr_tipp_wem;
+
+  /// Zeichen der Legende auf eine alte Karte legen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg jedes Zeichen dorthin, wo es hingehört.'**
+  String get handgriff_landkarte_auftrag;
+
+  /// Erste Hilfe bei der alten Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.'**
+  String get handgriff_landkarte_hilfe;
+
+  /// Kein Zeichen in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm das nächste Zeichen.'**
+  String get handgriff_landkarte_nimm;
+
+  /// Ein Zeichen in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wo auf der Karte findest du das wieder?'**
+  String get handgriff_landkarte_wohin;
+
+  /// Etwas fährt oder geht auf einer Linie der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh weiter, immer die Linie entlang.'**
+  String get handgriff_landkarte_fahr;
+
+  /// Ein Zeichen liegt an der falschen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas anderes eingezeichnet.'**
+  String get handgriff_landkarte_falsch;
+
+  /// Ein Zeichen liegt im Leeren
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist nichts eingezeichnet.'**
+  String get handgriff_landkarte_leer;
+
+  /// Das übrige Zeichen, irgendwo auf der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt es auf dieser Karte nirgends.'**
+  String get handgriff_landkarte_nirgends;
+
+  /// Eines von mehreren gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Davon gibt es noch eins.'**
+  String get handgriff_landkarte_nochmal;
+
+  /// Nur das übrige Zeichen fehlt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.'**
+  String get handgriff_landkarte_rest;
+
+  /// Ein Stück Papier klemmt oben im Rahmen
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Rahmen klemmt etwas. Zieh es herunter.'**
+  String get handgriff_landkarte_fetzen;
+
+  /// Tipp bei der alten Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Zeichen gehört dorthin, wo es leuchtet.'**
+  String get handgriff_landkarte_tipp;
+
+  /// Mit der Schere einen Umriss ausschneiden
+  ///
+  /// In de, this message translates to:
+  /// **'Schneid den Umriss aus, möglichst in einem Zug.'**
+  String get handgriff_scherenschnitt_auftrag;
+
+  /// Die Schere liegt am Anfang der Linie
+  ///
+  /// In de, this message translates to:
+  /// **'Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.'**
+  String get handgriff_scherenschnitt_los;
+
+  /// Auf einem alten Foto die Plätze abzählen
+  ///
+  /// In de, this message translates to:
+  /// **'Zähl von links, einen Platz nach dem anderen.'**
+  String get handgriff_scherenschnitt_links;
+
+  /// Die Schere liegt da und wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm die Schere und führ sie an der Linie entlang.'**
+  String get handgriff_scherenschnitt_ansetzen;
+
+  /// Die Schere steckt mitten im Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Setz wieder an der Schere an und schneid weiter.'**
+  String get handgriff_scherenschnitt_weiter;
+
+  /// Der Finger hat die Schere losgelassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hast du abgesetzt. Das sieht man dem Papier an.'**
+  String get handgriff_scherenschnitt_abgesetzt;
+
+  /// Fertig, ohne abzusetzen
+  ///
+  /// In de, this message translates to:
+  /// **'In einem Zug geschnitten. Kein einziges Absetzen.'**
+  String get handgriff_scherenschnitt_glatt;
+
+  /// Fertig, mit Kerben
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist es. Wo du abgesetzt hast, sieht man es am Rand.'**
+  String get handgriff_scherenschnitt_kerben;
+
+  /// Tipp beim Scherenschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.'**
+  String get handgriff_scherenschnitt_tipp;
 
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
@@ -30820,6 +31126,1656 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, one{Ein Steckbrief hängt schon} other{{n} Steckbriefe hängen schon}}'**
   String gesucht_plakat_stand(int n);
+
+  /// Antwort im Gespräch in der Altstadt: sich zusammen ans Schachbrett setzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Partie Schach?'**
+  String get schach_frage;
+
+  /// Antwort im Gespräch: eine angefangene Schachpartie fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen wir unsere Partie weiter?'**
+  String get schach_frage_weiter;
+
+  /// Antwort im Gespräch mit der Kioskfrau: Schachaufgaben in ihrem Rätselheft lösen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigen Sie mir die Schachecke?'**
+  String get schach_frage_heft;
+
+  /// Name der Seite mit Schachaufgaben im Rätselheft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schachecke'**
+  String get schach_ecke;
+
+  /// Welche Schachaufgabe gerade dran ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {alle}'**
+  String schach_nummer(int n, int alle);
+
+  /// Schachaufgabe: in so vielen Zügen matt setzen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Weiß zieht und setzt sofort matt.} other{Weiß zieht und setzt in {n} Zügen matt.}}'**
+  String schach_matt_in(int n);
+
+  /// Knopf: die nächste Schachaufgabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Aufgabe'**
+  String get schach_naechste;
+
+  /// Knopf nach einer Schachpartie: gleich noch eine spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Partie'**
+  String get schach_noch;
+
+  /// Knopf beim Schach: einen guten Zug gezeigt bekommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Um Rat fragen'**
+  String get schach_rat;
+
+  /// Knopf beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug zurücknehmen'**
+  String get schach_zurueck;
+
+  /// Knopf und Überschrift: Regeln für Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'So ziehen die Figuren'**
+  String get schach_figuren;
+
+  /// Knopf beim Schach: die Partie aufgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeben'**
+  String get schach_aufgeben;
+
+  /// Knopf: das Schachbrett verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get schach_aufstehen;
+
+  /// Knopf: das Schachbrett verlassen, die Partie bleibt stehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Später weiterspielen'**
+  String get schach_stehen_lassen;
+
+  /// Beim Schach: der Spieler ist an der Reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'{farbe, select, weiss{Du bist am Zug, mit den hellen Figuren.} other{Du bist am Zug, mit den dunklen Figuren.}}'**
+  String schach_dran(String farbe);
+
+  /// Beim Schach: der Gegner ist an der Reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} denkt nach.'**
+  String schach_denkt(String name);
+
+  /// Beim Schach: der eigene König ist bedroht.
+  ///
+  /// In de, this message translates to:
+  /// **'Schach! Bring deinen König in Sicherheit.'**
+  String get schach_im_schach;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt. Du hast gewonnen.'**
+  String get schach_matt_gewonnen;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt. {name} hat gewonnen.'**
+  String schach_matt_verloren(String name);
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Patt. Niemand kann mehr ziehen, also gewinnt niemand.'**
+  String get schach_patt;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Mit so wenigen Figuren setzt niemand mehr matt.'**
+  String get schach_zuwenig;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Dieselbe Stellung stand jetzt dreimal auf dem Brett.'**
+  String get schach_dreimal;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Fünfzig Züge lang wurde nichts geschlagen.'**
+  String get schach_lange;
+
+  /// Nach dem Aufgeben beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Partie ist zu Ende.'**
+  String get schach_abgebrochen;
+
+  /// Bilanz mit einem Schachgegner.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen {siege}, verloren {niederlagen}, unentschieden {remis}'**
+  String schach_bilanz(int siege, int niederlagen, int remis);
+
+  /// Beim Schach: Auswahl, wenn ein Bauer die letzte Reihe erreicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wird aus dem Bauern?'**
+  String get schach_verwandeln;
+
+  /// Für Bildschirmleser.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachbrett'**
+  String get schach_brett;
+
+  /// Für Bildschirmleser: eine Schachfigur und ihr Feld.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur, select, bauer{Bauer} springer{Springer} laeufer{Läufer} turm{Turm} dame{Dame} other{König}}, {farbe, select, weiss{hell} other{dunkel}}, {feld}'**
+  String schach_stein(String figur, String farbe, String feld);
+
+  /// Besondere Regeln beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Rochade: Stehen König und Turm noch am Anfang, darf der König zwei Felder auf den Turm zu. Der Turm springt dann über ihn. Zwischen den beiden muss alles frei sein. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen. Er tut dann so, als wäre der andere nur ein Feld gegangen.'**
+  String get schach_sonderregeln;
+
+  /// Name eines Dings am Kanal: Dort hängt ein Magnet an einer Leine.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Leine am Geländer'**
+  String get kanal_leine;
+
+  /// Aktion am Kanal: mit dem Magneten angeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Angeln'**
+  String get kanal_angeln;
+
+  /// Knopf am Kanal.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Magneten hinunterlassen'**
+  String get kanal_hinunter;
+
+  /// Eine Laterne, die nach und nach aus Schrott gebaut wird.
+  ///
+  /// In de, this message translates to:
+  /// **'Die dreiundzwanzigste Laterne'**
+  String get kanal_laterne;
+
+  /// Name der Aufgabe, bei der man alte Sachen aus dem Kanal zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'Magnetangeln'**
+  String get kanal_titel;
+
+  /// Anleitung beim Magnetangeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Hol heraus, was unten liegt. Je schwerer etwas ist, desto langsamer.'**
+  String get kanal_auftrag;
+
+  /// Überschrift: was man aus dem Kanal gezogen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Fang'**
+  String get kanal_fang;
+
+  /// Hinweis bei einem Fund, der jemandem in der Stadt gehört.
+  ///
+  /// In de, this message translates to:
+  /// **'Das fehlt bestimmt jemandem. Es ist in deiner Tasche.'**
+  String get kanal_fehlt_jemandem;
+
+  /// So viel Schrott ist heute dabei.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stück Schrott} other{{n} Stück Schrott}}'**
+  String kanal_schrott(int n);
+
+  /// Fortschritt: so viel Schrott hat Wanda schon für ihre Laterne.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrott für die Laterne: {n} von {alle}'**
+  String kanal_schrott_laterne(int n, int alle);
+
+  /// Überschrift über einem Brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Post vom Angelverein'**
+  String get kanal_post;
+
+  /// Knopf: eine eiserne Kassette öffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufmachen'**
+  String get kanal_aufmachen;
+
+  /// Überschrift im Notizbuch: die Sammlung der Funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus dem Kanal'**
+  String get kanal_sammlung;
+
+  /// Im Notizbuch bei einem Fund, den man noch nicht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Das liegt noch unten.'**
+  String get kanal_noch_unten;
+
+  /// Im Notizbuch bei einem Fund, den man zurückgebracht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgegeben an {name}.'**
+  String kanal_zurueckgegeben(String name);
+
+  /// Erklärung im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Leinen hängen unten am Kanal am Geländer. Tippe ein Fundstück an, um es dir noch einmal anzusehen.'**
+  String get kanal_tipp;
+
+  /// No description provided for @pass_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Blinde Passagiere'**
+  String get pass_titel;
+
+  /// No description provided for @pass_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte. Wer lügt, verrät sich.'**
+  String get pass_unter;
+
+  /// No description provided for @pass_zum_hafen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Hafen'**
+  String get pass_zum_hafen;
+
+  /// No description provided for @pass_erste.
+  ///
+  /// In de, this message translates to:
+  /// **'Die erste Überfahrt'**
+  String get pass_erste;
+
+  /// No description provided for @pass_neue.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Überfahrt'**
+  String get pass_neue;
+
+  /// No description provided for @pass_weiterfahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterfahren: {route}, Abend {tag}'**
+  String pass_weiterfahren(int tag, String route);
+
+  /// No description provided for @pass_willkommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Willkommen an Bord der Kormoran. Sie sind ab heute mein Zahlmeister, und beim Abendessen sitzen mehr Leute am Tisch als auf meiner Liste.'**
+  String get pass_willkommen;
+
+  /// No description provided for @pass_wieder_da.
+  ///
+  /// In de, this message translates to:
+  /// **'Da sind Sie ja wieder. Die Kormoran liegt unter Dampf, Fiete hat Suppe gekocht.'**
+  String get pass_wieder_da;
+
+  /// No description provided for @pass_neue_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'In meinem Logbuch steht eine neue Seite. Lesen Sie ruhig, ich schaue so lange aufs Wasser.'**
+  String get pass_neue_seite;
+
+  /// No description provided for @pass_kapitaenstisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Tisch der Kapitänin'**
+  String get pass_kapitaenstisch;
+
+  /// No description provided for @pass_schiff.
+  ///
+  /// In de, this message translates to:
+  /// **'Dampfschiff Kormoran'**
+  String get pass_schiff;
+
+  /// No description provided for @pass_tagestisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Tisch des Tages'**
+  String get pass_tagestisch;
+
+  /// No description provided for @pass_tagestisch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute für alle derselbe Tisch. Drei Sterne ohne Fehler und ohne Rat.'**
+  String get pass_tagestisch_text;
+
+  /// No description provided for @pass_tagestisch_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute gelöst. Morgen ist neu gedeckt.'**
+  String get pass_tagestisch_fertig;
+
+  /// No description provided for @pass_einzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einzelner Tisch'**
+  String get pass_einzeln;
+
+  /// No description provided for @pass_einzeln_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Abend ohne Überfahrt, von klein bis Kapitänsdinner.'**
+  String get pass_einzeln_text;
+
+  /// No description provided for @pass_einzeln_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Tisch ist neu ausgelost und geht immer auf.'**
+  String get pass_einzeln_unter;
+
+  /// No description provided for @pass_tisch_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'Sechs am Tisch'**
+  String get pass_tisch_klein;
+
+  /// No description provided for @pass_tisch_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Acht am Tisch'**
+  String get pass_tisch_mittel;
+
+  /// No description provided for @pass_tisch_gross.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn am Tisch'**
+  String get pass_tisch_gross;
+
+  /// No description provided for @pass_tisch_dinner.
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitänsdinner'**
+  String get pass_tisch_dinner;
+
+  /// No description provided for @pass_groesse_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person hat keine Karte. Fünf Minuten.'**
+  String get pass_groesse_klein;
+
+  /// No description provided for @pass_groesse_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei haben keine Karte, und jemand spielt einen fremden Beruf.'**
+  String get pass_groesse_mittel;
+
+  /// No description provided for @pass_groesse_gross.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei haben keine Karte. Manchmal schaukelt es dabei.'**
+  String get pass_groesse_gross;
+
+  /// No description provided for @pass_groesse_dinner.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Plätze, vier ohne Karte, darunter ein großer Name.'**
+  String get pass_groesse_dinner;
+
+  /// No description provided for @pass_noch_ein_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Tisch'**
+  String get pass_noch_ein_tisch;
+
+  /// No description provided for @pass_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get pass_nochmal;
+
+  /// No description provided for @pass_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Passagierkartei'**
+  String get pass_kartei;
+
+  /// No description provided for @pass_kartei_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Leuten ohne Karte gefunden'**
+  String pass_kartei_stand(int da, int alle);
+
+  /// No description provided for @pass_kartei_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gefunden'**
+  String get pass_kartei_leer;
+
+  /// No description provided for @pass_kartei_grund.
+  ///
+  /// In de, this message translates to:
+  /// **'Warum ohne Karte?'**
+  String get pass_kartei_grund;
+
+  /// No description provided for @pass_kartei_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Postkarte'**
+  String get pass_kartei_karte;
+
+  /// No description provided for @pass_stempel_nach.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachgelöst'**
+  String get pass_stempel_nach;
+
+  /// No description provided for @pass_stempel_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Gültig'**
+  String get pass_stempel_mit;
+
+  /// No description provided for @pass_stempel_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Karte'**
+  String get pass_stempel_ohne;
+
+  /// No description provided for @pass_logbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Logbuch'**
+  String get pass_logbuch;
+
+  /// No description provided for @pass_logbuch_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Seiten. Jede geschaffte Überfahrt bringt eine neue.'**
+  String pass_logbuch_stand(int da, int alle);
+
+  /// No description provided for @pass_logbuch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitänin Mewes schreibt nicht viel. Aber sie schreibt alles auf.'**
+  String get pass_logbuch_text;
+
+  /// No description provided for @pass_logbuch_lesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Seite im Logbuch'**
+  String get pass_logbuch_lesen;
+
+  /// No description provided for @pass_ungelesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gelesen'**
+  String get pass_ungelesen;
+
+  /// No description provided for @pass_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n} von {alle}'**
+  String pass_seite(int n, int alle);
+
+  /// No description provided for @pass_seite_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Seite {n}'**
+  String pass_seite_zu(int n);
+
+  /// No description provided for @pass_seite_zu_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der nächsten geschafften Überfahrt'**
+  String get pass_seite_zu_text;
+
+  /// No description provided for @pass_umblaettern.
+  ///
+  /// In de, this message translates to:
+  /// **'Umblättern'**
+  String get pass_umblaettern;
+
+  /// No description provided for @pass_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin soll es gehen?'**
+  String get pass_wohin;
+
+  /// No description provided for @pass_alte_endet.
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn du ablegst, ist deine angefangene Überfahrt zu Ende.'**
+  String get pass_alte_endet;
+
+  /// No description provided for @pass_ablegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ablegen'**
+  String get pass_ablegen;
+
+  /// No description provided for @pass_route_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst in „{route}“ ankommen'**
+  String pass_route_zu(String route);
+
+  /// No description provided for @pass_wind.
+  ///
+  /// In de, this message translates to:
+  /// **'Windstärke {n}'**
+  String pass_wind(int n);
+
+  /// No description provided for @pass_windstille.
+  ///
+  /// In de, this message translates to:
+  /// **'Windstille'**
+  String get pass_windstille;
+
+  /// No description provided for @pass_windstille_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Es gelten nur die üblichen Regeln.'**
+  String get pass_windstille_text;
+
+  /// No description provided for @pass_wind_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr Wind'**
+  String get pass_wind_mehr;
+
+  /// No description provided for @pass_wind_weniger.
+  ///
+  /// In de, this message translates to:
+  /// **'Weniger Wind'**
+  String get pass_wind_weniger;
+
+  /// No description provided for @pass_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Abend {n} von {alle}'**
+  String pass_tag(int n, int alle);
+
+  /// No description provided for @pass_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir aus, wo wir heute anlegen. Du siehst auch, wie das Wetter am Abend wird.'**
+  String get pass_karte_text;
+
+  /// No description provided for @pass_kurs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurs setzen'**
+  String get pass_kurs;
+
+  /// No description provided for @pass_wetter_abends.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Abend: {wetter}'**
+  String pass_wetter_abends(String wetter);
+
+  /// No description provided for @pass_mannschaft.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Mannschaft'**
+  String get pass_mannschaft;
+
+  /// No description provided for @pass_kojen_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Koje ist frei. Wer ohne Karte erwischt wird, darf anheuern.} other{{n} Kojen sind frei. Wer ohne Karte erwischt wird, darf anheuern.}}'**
+  String pass_kojen_frei(int n);
+
+  /// No description provided for @pass_sachen.
+  ///
+  /// In de, this message translates to:
+  /// **'In deinem Seesack'**
+  String get pass_sachen;
+
+  /// No description provided for @pass_sack_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Seesack ist voll.'**
+  String get pass_sack_voll;
+
+  /// No description provided for @pass_knoepfe.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{1 Messingknopf} other{{n} Messingknöpfe}}'**
+  String pass_knoepfe(int n);
+
+  /// No description provided for @pass_geduld.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Die Geduld der Kapitänin reicht noch für 1 Fehler} other{Die Geduld der Kapitänin reicht noch für {n} Fehler}}'**
+  String pass_geduld(int n);
+
+  /// No description provided for @pass_gekauft.
+  ///
+  /// In de, this message translates to:
+  /// **'Gekauft'**
+  String get pass_gekauft;
+
+  /// No description provided for @pass_blumen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal mehr Geduld bei der Kapitänin.'**
+  String get pass_blumen;
+
+  /// No description provided for @pass_kombuese_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Setzen Sie sich. Hier unten fragt niemand nach Fahrkarten, hier fragt nur Fiete, wer Kartoffeln schält.'**
+  String get pass_kombuese_text;
+
+  /// No description provided for @pass_schaelen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kartoffeln schälen'**
+  String get pass_schaelen;
+
+  /// No description provided for @pass_schaelen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Kapitänin sieht es und freut sich: einmal mehr Geduld.'**
+  String get pass_schaelen_text;
+
+  /// No description provided for @pass_schaelen_danach.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Eimer, und nur ein Pflaster. Ich habe schon Schlimmeres eingestellt.'**
+  String get pass_schaelen_danach;
+
+  /// No description provided for @pass_schlafen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Mannschaft ausschlafen lassen'**
+  String get pass_schlafen;
+
+  /// No description provided for @pass_schlafen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Danach können alle ihr Talent gleich wieder einsetzen.'**
+  String get pass_schlafen_text;
+
+  /// No description provided for @pass_schlafen_danach.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis Mittag kein Mucks aus den Kojen. Jetzt sind alle wieder zu gebrauchen.'**
+  String get pass_schlafen_danach;
+
+  /// No description provided for @pass_suppe.
+  ///
+  /// In de, this message translates to:
+  /// **'Suppe austeilen'**
+  String get pass_suppe;
+
+  /// No description provided for @pass_suppe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Gäste geben Trinkgeld: drei Knöpfe.'**
+  String get pass_suppe_text;
+
+  /// No description provided for @pass_suppe_danach.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles leer, sogar der Topf vom Personal. Hier sind Ihre Knöpfe.'**
+  String get pass_suppe_danach;
+
+  /// No description provided for @pass_insel_danach.
+  ///
+  /// In de, this message translates to:
+  /// **'{sache} liegt jetzt in deinem Seesack.'**
+  String pass_insel_danach(String sache);
+
+  /// No description provided for @pass_kaffee_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Leute am Kuchentisch, jemand hat keine Karte. Du darfst einmal fragen. Liegst du richtig, gibt es fünf Knöpfe.'**
+  String get pass_kaffee_text;
+
+  /// No description provided for @pass_kaffee_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Setz dich dazu'**
+  String get pass_kaffee_los;
+
+  /// No description provided for @pass_kaffee_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig gefragt. Fünf Knöpfe liegen auf der Untertasse, und ein Stück Kuchen gibt es auch.'**
+  String get pass_kaffee_gut;
+
+  /// No description provided for @pass_kaffee_schlecht.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch gefragt. Kuchen gibt es trotzdem, nur eben ohne Knöpfe.'**
+  String get pass_kaffee_schlecht;
+
+  /// No description provided for @pass_post_knoepfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Knöpfe im Umschlag'**
+  String get pass_post_knoepfe;
+
+  /// No description provided for @pass_post_danach.
+  ///
+  /// In de, this message translates to:
+  /// **'Du steckst alles ein und heftest die Karte über deine Koje.'**
+  String get pass_post_danach;
+
+  /// No description provided for @pass_zu_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu Tisch'**
+  String get pass_zu_tisch;
+
+  /// No description provided for @pass_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get pass_weiter;
+
+  /// No description provided for @pass_und.
+  ///
+  /// In de, this message translates to:
+  /// **'und'**
+  String get pass_und;
+
+  /// No description provided for @pass_vorspann.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, other{Heute sitzen {n} Leute am Tisch.}}'**
+  String pass_vorspann(int n);
+
+  /// No description provided for @pass_grundregel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer eine Karte hat, sagt die Wahrheit. Tippe die Leute an und höre ihnen zu. Wen du erwischen willst, fragst du nach der Fahrkarte.'**
+  String get pass_grundregel;
+
+  /// No description provided for @pass_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen Sie jemanden an und hören Sie zu. Und lächeln Sie dabei.'**
+  String get pass_anfang;
+
+  /// No description provided for @pass_weiter_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hören Sie weiter zu. Früher oder später passen zwei Geschichten nicht zusammen.'**
+  String get pass_weiter_tippen;
+
+  /// No description provided for @pass_ohne_am_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Karte am Tisch:'**
+  String get pass_ohne_am_tisch;
+
+  /// No description provided for @pass_noch_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'ohne Karte'**
+  String get pass_noch_ohne;
+
+  /// No description provided for @pass_noch_nicht_gehoert.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast noch nicht mit dieser Person gesprochen.'**
+  String get pass_noch_nicht_gehoert;
+
+  /// No description provided for @pass_stumm_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'noch nicht angehört'**
+  String get pass_stumm_noch;
+
+  /// No description provided for @pass_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'hat eine Karte'**
+  String get pass_mit;
+
+  /// No description provided for @pass_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'hat keine Karte'**
+  String get pass_ohne;
+
+  /// No description provided for @pass_fraglich.
+  ///
+  /// In de, this message translates to:
+  /// **'fraglich'**
+  String get pass_fraglich;
+
+  /// No description provided for @pass_du_glaubst.
+  ///
+  /// In de, this message translates to:
+  /// **'dein Zeichen: {was}'**
+  String pass_du_glaubst(String was);
+
+  /// No description provided for @pass_passt_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'passt nicht zu deinen Zeichen'**
+  String get pass_passt_nicht;
+
+  /// No description provided for @pass_streit.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt nicht zu deinen Zeichen.'**
+  String get pass_streit;
+
+  /// No description provided for @pass_heiser.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat heute keine Stimme und winkt nur freundlich.'**
+  String pass_heiser(String name);
+
+  /// No description provided for @pass_vielleicht.
+  ///
+  /// In de, this message translates to:
+  /// **'vielleicht {name}'**
+  String pass_vielleicht(String name);
+
+  /// No description provided for @pass_leute_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Auf jemanden zeigen} other{Auf {n} Leute zeigen}}'**
+  String pass_leute_zeigen(int n);
+
+  /// No description provided for @pass_zeige.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Tippe die Person an.} other{Tippe noch {n} Leute an.}}'**
+  String pass_zeige(int n);
+
+  /// No description provided for @pass_doch_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Doch nicht'**
+  String get pass_doch_nicht;
+
+  /// No description provided for @pass_regel_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Was dieser Beruf kann'**
+  String get pass_regel_zeigen;
+
+  /// No description provided for @pass_notizblock.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizblock'**
+  String get pass_notizblock;
+
+  /// No description provided for @pass_notizblock_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist alles leer. Hier steht später, wer was gesagt hat.'**
+  String get pass_notizblock_leer;
+
+  /// No description provided for @pass_zeichen_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat eine Karte'**
+  String get pass_zeichen_mit;
+
+  /// No description provided for @pass_zeichen_fraglich.
+  ///
+  /// In de, this message translates to:
+  /// **'Fraglich'**
+  String get pass_zeichen_fraglich;
+
+  /// No description provided for @pass_zeichen_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat keine Karte'**
+  String get pass_zeichen_ohne;
+
+  /// No description provided for @pass_karte_bitte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fahrkarte, bitte!'**
+  String get pass_karte_bitte;
+
+  /// No description provided for @pass_karte_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, die Fahrkarte, bitte!'**
+  String pass_karte_von(String name);
+
+  /// No description provided for @pass_mit_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine gültige Karte'**
+  String get pass_mit_titel;
+
+  /// No description provided for @pass_ohne_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Fahrkarte!'**
+  String get pass_ohne_titel;
+
+  /// No description provided for @pass_geschuetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war nichts. Aber jemand aus Ihrer Mannschaft hat es mit einem Witz gerettet, und ich habe gelacht.'**
+  String get pass_geschuetzt;
+
+  /// No description provided for @pass_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruht sich noch aus.'**
+  String get pass_ruht;
+
+  /// No description provided for @pass_zu_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht reicht für kein weiteres Gespräch. Jetzt müssen Sie mit dem auskommen, was Sie wissen.'**
+  String get pass_zu_dunkel;
+
+  /// No description provided for @pass_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Kein Licht mehr} one{Licht für 1 Gespräch} other{Licht für {n} Gespräche}}'**
+  String pass_licht(int n);
+
+  /// No description provided for @pass_rat.
+  ///
+  /// In de, this message translates to:
+  /// **'Rat der Kapitänin'**
+  String get pass_rat;
+
+  /// No description provided for @pass_rat_preis.
+  ///
+  /// In de, this message translates to:
+  /// **'Rat der Kapitänin für {n} Knöpfe'**
+  String pass_rat_preis(int n);
+
+  /// No description provided for @pass_rat_zu_teuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Rat kostet {n} Knöpfe. So viele klimpern bei Ihnen gerade nicht.'**
+  String pass_rat_zu_teuer(int n);
+
+  /// No description provided for @pass_rat_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus dem, was Sie bis jetzt wissen, folgt noch nichts Sicheres. Hören Sie erst noch jemandem zu.'**
+  String get pass_rat_mehr;
+
+  /// No description provided for @pass_rat_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr verraten die Sätze nicht. Jetzt hilft nur noch Ihre Nase.'**
+  String get pass_rat_nichts;
+
+  /// No description provided for @pass_rat_allen.
+  ///
+  /// In de, this message translates to:
+  /// **'allen zusammen'**
+  String get pass_rat_allen;
+
+  /// No description provided for @pass_rat_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Hören Sie noch einmal genau hin, was von {namen} kam.'**
+  String pass_rat_aus(String namen, int n);
+
+  /// No description provided for @pass_rat_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann kann {name} gar keine Karte haben.'**
+  String pass_rat_ohne(String name);
+
+  /// No description provided for @pass_rat_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann hat {name} ganz sicher eine Karte.'**
+  String pass_rat_mit(String name);
+
+  /// No description provided for @pass_notiz_tasche_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'In der Tasche von {name} steckt eine Karte.'**
+  String pass_notiz_tasche_mit(String name);
+
+  /// No description provided for @pass_notiz_tasche_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'In der Tasche von {name} steckt keine Karte.'**
+  String pass_notiz_tasche_ohne(String name);
+
+  /// No description provided for @pass_notiz_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'{namen}: beide gleich.'**
+  String pass_notiz_gleich(String namen);
+
+  /// No description provided for @pass_notiz_verschieden.
+  ///
+  /// In de, this message translates to:
+  /// **'{namen}: eine Karte, eine keine.'**
+  String pass_notiz_verschieden(String namen);
+
+  /// No description provided for @pass_notiz_dreier_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'{namen}: mindestens eine Person ohne Karte.'**
+  String pass_notiz_dreier_ja(String namen);
+
+  /// No description provided for @pass_notiz_dreier_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'{namen}: alle mit Karte.'**
+  String pass_notiz_dreier_nein(String namen);
+
+  /// No description provided for @pass_notiz_ehrlicher.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat ganz sicher eine Karte.'**
+  String pass_notiz_ehrlicher(String name);
+
+  /// No description provided for @pass_notiz_falsche.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Bisher hat niemand etwas Falsches gesagt.} one{Bisher war 1 Satz falsch.} other{Bisher waren {n} Sätze falsch.}}'**
+  String pass_notiz_falsche(int n);
+
+  /// No description provided for @pass_notiz_verwirrt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Durcheinander, aber mit Karte: {namen}.} other{Durcheinander, aber mit Karte: {namen}.}}'**
+  String pass_notiz_verwirrt(int n, String namen);
+
+  /// No description provided for @pass_notiz_verwirrt_keiner.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand am Tisch ist durcheinander.'**
+  String get pass_notiz_verwirrt_keiner;
+
+  /// No description provided for @pass_merkmal_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut'**
+  String get pass_merkmal_hut;
+
+  /// No description provided for @pass_merkmal_brille.
+  ///
+  /// In de, this message translates to:
+  /// **'Brille'**
+  String get pass_merkmal_brille;
+
+  /// No description provided for @pass_merkmal_bart.
+  ///
+  /// In de, this message translates to:
+  /// **'Bart'**
+  String get pass_merkmal_bart;
+
+  /// No description provided for @pass_merkmal_rot.
+  ///
+  /// In de, this message translates to:
+  /// **'rotes Haar'**
+  String get pass_merkmal_rot;
+
+  /// No description provided for @pass_merkmal_grau.
+  ///
+  /// In de, this message translates to:
+  /// **'graues Haar'**
+  String get pass_merkmal_grau;
+
+  /// No description provided for @pass_heuern.
+  ///
+  /// In de, this message translates to:
+  /// **'An Bord behalten'**
+  String get pass_heuern;
+
+  /// No description provided for @pass_heuern_statt.
+  ///
+  /// In de, this message translates to:
+  /// **'Statt {name} ({kann})'**
+  String pass_heuern_statt(String name, String kann);
+
+  /// No description provided for @pass_in_kombuese.
+  ///
+  /// In de, this message translates to:
+  /// **'In die Kombüse, gegen drei Knöpfe'**
+  String get pass_in_kombuese;
+
+  /// No description provided for @pass_alle_gefunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle gefunden'**
+  String get pass_alle_gefunden;
+
+  /// No description provided for @pass_anlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anlegen'**
+  String get pass_anlegen;
+
+  /// No description provided for @pass_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum nächsten Morgen'**
+  String get pass_morgen;
+
+  /// No description provided for @pass_trinkgeld.
+  ///
+  /// In de, this message translates to:
+  /// **'Trinkgeld'**
+  String get pass_trinkgeld;
+
+  /// No description provided for @pass_posten_grund.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ruhiger Abend'**
+  String get pass_posten_grund;
+
+  /// No description provided for @pass_posten_ungehoert.
+  ///
+  /// In de, this message translates to:
+  /// **'Leute, die du nicht stören musstest'**
+  String get pass_posten_ungehoert;
+
+  /// No description provided for @pass_posten_wetter.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlechtes Wetter'**
+  String get pass_posten_wetter;
+
+  /// No description provided for @pass_posten_sauber.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemanden zu Unrecht gefragt'**
+  String get pass_posten_sauber;
+
+  /// No description provided for @pass_posten_mannschaft.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Mannschaft'**
+  String get pass_posten_mannschaft;
+
+  /// No description provided for @pass_posten_summe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen'**
+  String get pass_posten_summe;
+
+  /// No description provided for @pass_so_war_es.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es wirklich'**
+  String get pass_so_war_es;
+
+  /// No description provided for @pass_war_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'hatte eine Karte'**
+  String get pass_war_mit;
+
+  /// No description provided for @pass_war_seekrank.
+  ///
+  /// In de, this message translates to:
+  /// **'hatte eine Karte und war seekrank'**
+  String get pass_war_seekrank;
+
+  /// No description provided for @pass_war_verwirrt.
+  ///
+  /// In de, this message translates to:
+  /// **'hatte eine Karte und war durcheinander'**
+  String get pass_war_verwirrt;
+
+  /// No description provided for @pass_ende_kombuese.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab in die Kombüse'**
+  String get pass_ende_kombuese;
+
+  /// No description provided for @pass_ende_da.
+  ///
+  /// In de, this message translates to:
+  /// **'Angekommen in {ort}'**
+  String pass_ende_da(String ort);
+
+  /// No description provided for @pass_ende_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Leute an Bord haben jetzt eine Karte, und alle hatten Suppe. Mehr kann man von einem Schiff nicht verlangen.'**
+  String get pass_ende_gut;
+
+  /// No description provided for @pass_ende_gefunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Person ohne Karte gefunden} other{{n} Leute ohne Karte gefunden}}'**
+  String pass_ende_gefunden(int n);
+
+  /// No description provided for @pass_neue_berufe.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab jetzt auch an Bord'**
+  String get pass_neue_berufe;
+
+  /// No description provided for @pass_verschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitersagen'**
+  String get pass_verschicken;
+
+  /// No description provided for @pass_verschicken_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Angekommen: {route}, Windstärke {wind}. {n, plural, one{Eine Person} other{{n} Leute}} ohne Fahrkarte gefunden, alle hatten einen guten Grund.'**
+  String pass_verschicken_text(String route, int wind, int n);
+
+  /// No description provided for @pass_tag_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Blinde Passagiere, {tag}: {sterne}. Ich habe {n} Leuten zugehört. Und du?'**
+  String pass_tag_teilen(String tag, String sterne, int n);
+
+  /// No description provided for @pass_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Abendessen auf der Kormoran sitzen Leute ohne Fahrkarte. Hör zu, wer sich verplappert.'**
+  String get pass_zeile;
+
+  /// No description provided for @pass_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein auf See'**
+  String get pass_marke;
+
+  /// No description provided for @pass_an_bord.
+  ///
+  /// In de, this message translates to:
+  /// **'An Bord gehen'**
+  String get pass_an_bord;
+
+  /// No description provided for @pass_zurueck_an_bord.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück an Bord'**
+  String get pass_zurueck_an_bord;
+
+  /// No description provided for @pass_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{1 Person ohne Karte gefunden} other{{n} Leute ohne Karte gefunden}}'**
+  String pass_plakat_stand(int n);
+
+  /// No description provided for @pass_kurz_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte'**
+  String get pass_kurz_mit;
+
+  /// No description provided for @pass_kurz_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine'**
+  String get pass_kurz_ohne;
+
+  /// No description provided for @pass_einsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt einsetzen'**
+  String get pass_einsetzen;
+
+  /// No description provided for @kino_zuzweit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit'**
+  String get kino_zuzweit;
+
+  /// No description provided for @kino_zuzweit_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.'**
+  String get kino_zuzweit_text;
+
+  /// No description provided for @kino_kurbel_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehen!'**
+  String get kino_kurbel_los;
+
+  /// No description provided for @kino_kurbel_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneller!'**
+  String get kino_kurbel_schneller;
+
+  /// No description provided for @kino_kurbel_ruhiger.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhiger!'**
+  String get kino_kurbel_ruhiger;
+
+  /// No description provided for @kino_kurbel_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so!'**
+  String get kino_kurbel_gut;
+
+  /// No description provided for @kino_kurbel_klemmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Klemmt! Zurück!'**
+  String get kino_kurbel_klemmt;
+
+  /// No description provided for @kino_kurbel_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Oder ↑ → ↓ ← im Kreis'**
+  String get kino_kurbel_tasten;
+
+  /// No description provided for @kino_bruecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Film klemmt! Halte den Saal bei Laune: links, rechts, links, rechts!'**
+  String get kino_bruecke;
+
+  /// No description provided for @kino_kleben.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst geklebt'**
+  String get kino_kleben;
+
+  /// No description provided for @kino_kleben_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleb aus alten Szenen einen neuen Film, schreib die Tafeln dazu und schick ihn weiter. Wer ihn bekommt, setzt sich ans Klavier und rät, welche Musik du gemeint hast.'**
+  String get kino_kleben_karte_text;
+
+  /// No description provided for @kino_kleben_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach dem ersten Abend darfst du an den Klebetisch.'**
+  String get kino_kleben_zu;
+
+  /// No description provided for @kino_kleben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Stücke, dazwischen deine eigenen Tafeln. Such zu jedem das Blatt aus, das du meinst: Wer den Film begleitet, findet es zwischen zwei falschen auf dem Pult.'**
+  String get kino_kleben_text;
+
+  /// No description provided for @kino_kleben_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuen Film kleben'**
+  String get kino_kleben_neu;
+
+  /// No description provided for @kino_kleben_fremd.
+  ///
+  /// In de, this message translates to:
+  /// **'Film von jemandem'**
+  String get kino_kleben_fremd;
+
+  /// No description provided for @kino_kleben_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorführen'**
+  String get kino_kleben_vor;
+
+  /// No description provided for @kino_kleben_schicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschicken'**
+  String get kino_kleben_schicken;
+
+  /// No description provided for @kino_kleben_wuerfeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles neu würfeln'**
+  String get kino_kleben_wuerfeln;
+
+  /// No description provided for @kino_kleben_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie heißt der Film?'**
+  String get kino_kleben_titel;
+
+  /// No description provided for @kino_kleben_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Film ohne Titel'**
+  String get kino_kleben_ohne;
+
+  /// No description provided for @kino_kleben_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht auf der Tafel?'**
+  String get kino_kleben_karte;
+
+  /// No description provided for @kino_kleben_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Tafel würfeln'**
+  String get kino_kleben_tafel;
+
+  /// No description provided for @kino_kleben_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu kurz. Nimm mindestens zwei Stücke aus der Dose.'**
+  String get kino_kleben_leer;
+
+  /// No description provided for @kino_kleben_dose.
+  ///
+  /// In de, this message translates to:
+  /// **'Filmdose'**
+  String get kino_kleben_dose;
+
+  /// No description provided for @kino_kleben_dose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Szene, die du begleitet hast. Tipp eine an, und sie klebt hinten dran.'**
+  String get kino_kleben_dose_text;
+
+  /// No description provided for @kino_kleben_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr als sechs Stücke hält der Kleber nicht.'**
+  String get kino_kleben_voll;
+
+  /// No description provided for @kino_kleben_musik.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get kino_kleben_musik;
+
+  /// No description provided for @kino_kleben_musik_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Blatt meinst du?'**
+  String get kino_kleben_musik_text;
+
+  /// No description provided for @kino_kleben_farbe.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe'**
+  String get kino_kleben_farbe;
+
+  /// No description provided for @kino_kleben_gang_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemächlich'**
+  String get kino_kleben_gang_0;
+
+  /// No description provided for @kino_kleben_gang_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gedreht'**
+  String get kino_kleben_gang_1;
+
+  /// No description provided for @kino_kleben_gang_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Flott'**
+  String get kino_kleben_gang_2;
+
+  /// No description provided for @kino_kleben_gang_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Immer schneller'**
+  String get kino_kleben_gang_3;
+
+  /// No description provided for @kino_kleben_hoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter nach vorn'**
+  String get kino_kleben_hoch;
+
+  /// No description provided for @kino_kleben_runter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter nach hinten'**
+  String get kino_kleben_runter;
+
+  /// No description provided for @kino_kleben_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Herausschneiden'**
+  String get kino_kleben_weg;
+
+  /// No description provided for @kino_kleben_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“, ein Stummfilm von mir. Setz dich ans Klavier und rate, welche Musik ich gemeint habe:'**
+  String kino_kleben_gruss(String titel);
+
+  /// No description provided for @kino_kleben_stuecke.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stück} other{{n} Stücke}}'**
+  String kino_kleben_stuecke(int n);
+
+  /// No description provided for @kino_kleben_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Film wegwerfen'**
+  String get kino_kleben_loeschen;
+
+  /// No description provided for @kino_kleben_loeschen_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist dann weg. Verschickte Links gehen weiter.'**
+  String kino_kleben_loeschen_frage(String titel);
+
+  /// No description provided for @kino_fremd_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Füg hier den ganzen Link ein oder nur den Code.'**
+  String get kino_fremd_frage;
+
+  /// No description provided for @kino_fremd_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Link oder Code'**
+  String get kino_fremd_feld;
+
+  /// No description provided for @kino_fremd_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Film ist unterwegs gerissen. Lass dir den Link noch einmal schicken und nimm ihn ganz.'**
+  String get kino_fremd_falsch;
+
+  /// No description provided for @kino_fremd_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Einlegen'**
+  String get kino_fremd_los;
+
+  /// No description provided for @kino_fremd_zeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeigt'**
+  String kino_fremd_zeigt(String name);
+
+  /// No description provided for @kino_fremd_jemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand zeigt'**
+  String get kino_fremd_jemand;
+
+  /// No description provided for @kino_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, other{{n} Szenen}}, frisch geklebt. Vor jeder liegen drei Blätter auf dem Pult, und nur eins davon war gemeint.'**
+  String kino_fremd_text(int n);
+
+  /// No description provided for @kino_fremd_welches.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Blatt war gemeint?'**
+  String get kino_fremd_welches;
+
+  /// No description provided for @kino_fremd_getroffen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} getroffen'**
+  String kino_fremd_getroffen(int n, int alle);
+
+  /// No description provided for @kino_fremd_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau das war gemeint.'**
+  String get kino_fremd_genau;
+
+  /// No description provided for @kino_fremd_gemeint.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemeint war: {titel}'**
+  String kino_fremd_gemeint(String titel);
+
+  /// No description provided for @kino_fremd_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis zurückschicken'**
+  String get kino_fremd_zurueck;
+
+  /// No description provided for @kino_fremd_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist gelaufen. {n} von {alle} Blättern habe ich erraten, {sterne} von 3 Sternen gab es vom Saal.'**
+  String kino_fremd_gruss(String titel, int n, int alle, int sterne);
+
+  /// No description provided for @kino_fremd_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst einen kleben'**
+  String get kino_fremd_selbst;
+
+  /// No description provided for @kino_eigen_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Ende'**
+  String get kino_eigen_ende;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

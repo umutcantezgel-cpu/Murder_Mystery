@@ -830,6 +830,86 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const faehrteSzene = <String, Object?>{
+  'handgriff': 'faehrte',
+  'id': 'faehrte',
+  'titel': 'Wer war auf dem Hof?',
+  'auftrag': 'Zwei Spuren im Weiß.',
+  'boden': 'schnee',
+  'start': 'keller',
+  'anfang': 'Leuchte.',
+  'suche': '50.5,18,8',
+  'suchen': 'War sonst noch jemand hier?',
+  'leer': 'Nichts.',
+  'folge': ['hin', 'her'],
+  'gereiht': 'Erst ins Torhaus, dann in den Turm.',
+  'frage': 'Wo ist er jetzt?',
+  'wo': 'turm',
+  'da': 'Da oben.',
+  'spuren': [
+    {'id': 'hin', 'wer': 'nora', 'luecke': 1, 'punkte': '17.5,42;24,38;32,33*3;26,24;18,16', 'text': 'Zum Torhaus.', 'halt': 'Hier stand jemand.', 'lupe': 'Eine Lücke.'},
+    {'id': 'her', 'wer': 'nora', 'luecke': 1, 'punkte': '17.6,15.6;25,21;40,22.5;56,25;71.5,18', 'text': 'Zum Turm.', 'lupe': 'Dieselbe Lücke.'},
+    {'id': 'fuchs', 'art': 'pfote', 'muss': 0, 'punkte': '72,41;40,37;28,32;6,28', 'text': 'Pfoten.'},
+  ],
+};
+
+const scherenschnittSzene = <String, Object?>{
+  'handgriff': 'scherenschnitt',
+  'id': 'scherenschnitt',
+  'titel': 'Das Loch',
+  'auftrag': 'Zähl ab, wer fehlt.',
+  'motiv': 'hedda',
+  'reihe': 'Gerda, Ilse, ich, Traudl, ?, Rosi, Annegret',
+  'anfang': 'Von links nach rechts.',
+  'loch': 'Hier fehlt jemand.',
+  'schere': 'Jetzt du.',
+  'abgesetzt': 'Das sieht man.',
+  'glatt': 'In einem Zug.',
+  'kerben': 'Mit Kerben.',
+};
+
+const landkarteSzene = <String, Object?>{
+  'handgriff': 'landkarte',
+  'id': 'landkarte',
+  'titel': 'Fünf Zeichen',
+  'auftrag': 'Leg jedes Zeichen an seinen Platz.',
+  'anfang': 'Fast alles ist verblasst.',
+  'ort': '33,49,Unterschartental',
+  'wald': '12,32,12;10,46,9',
+  'wort': 'höhe',
+  'nirgends': 'Hier fährt nichts mit Kästchen.',
+  'rest': 'Eins bleibt übrig.',
+  'fetzen': 'Da klemmt etwas.',
+  'zeichen': [
+    {'id': 'bahn', 'art': 'zug', 'wo': '65,18;56,21;50,28;55,35;48,40;40,42;35,48', 'text': 'Dicke Linie: Eisenbahn', 'da': 'Endstation.'},
+    {'id': 'weg', 'art': 'wanderer', 'wo': '31,49;25,45;20,40;13,39;9,33;14,27;12,20', 'text': 'Gestrichelt: Wanderweg', 'da': 'In den Wald.'},
+    {'id': 'haus', 'art': 'huette', 'wo': '22,32;40,24', 'text': 'Kleines Haus: Schutzhütte', 'da': 'Zwei Lichter.'},
+    {'id': 'kasten', 'art': 'seilbahn', 'text': 'Mit Kästchen: Materialseilbahn', 'da': 'Über die Kante.'},
+    {'id': 'ente', 'art': 'ente', 'wo': '52,49', 'text': 'Ente: Badesee, geschlossen', 'da': 'Sie ist da.'},
+  ],
+};
+
+const stoppuhrSzene = <String, Object?>{
+  'handgriff': 'stoppuhr',
+  'id': 'stoppuhr',
+  'titel': 'Vierzig Uhren',
+  'auftrag': 'Miss nach.',
+  'anfang': 'Drück, wenn es schlägt.',
+  'gleich': 'Alle gleich spät.',
+  'frage': 'Nach wem gehen sie?',
+  'wem': 'radio',
+  'ja': 'Nach dem Radio.',
+  'nein': 'Dann wären sie pünktlich.',
+  'werke': [
+    {'id': 'kirche', 'nach': 0},
+    {'id': 'telefon', 'nach': 0, 'text': 'Pünktlich.'},
+    {'id': 'kuckuck', 'nach': 5, 'text': 'Der Kuckuck kommt spät.'},
+    {'id': 'mond', 'nach': 5, 'text': 'Der Mond auch.'},
+    {'id': 'standuhr', 'nach': 5, 'text': 'Das Rathaus auch.'},
+    {'id': 'radio', 'nach': 5, 'text': 'Und das Radio.'},
+  ],
+};
+
 const tischdeckenSzene = <String, Object?>{
   'handgriff': 'tischdecken',
   'id': 'tischdecken',

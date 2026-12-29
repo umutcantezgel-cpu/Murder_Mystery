@@ -2451,11 +2451,9 @@
   },
   {
    "id": "r_plan",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Fünf Zeichen",
-   "text": [
-    "Auf der Karte siehst du eine dicke Linie, die ins Tal hinunterläuft. Eine gestrichelte Linie führt in den Wald. Es gibt zwei kleine Häuser und eine Ente auf blauem Grund. Unten in der Ecke werden fünf Zeichen erklärt. Welches kommt auf der Karte nicht vor?"
-   ],
+   "text": [],
    "hilfen": [
     "Nimm jedes Zeichen einzeln und such es auf der Karte.",
     "Die Ente ist da. Die Häuser auch.",
@@ -2468,16 +2466,55 @@
    "gibt": [
     "a6_zeichen"
    ],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Dicke Linie: Eisenbahn",
-    "Gestrichelte Linie: Wanderweg",
-    "Kleines Haus: Schutzhütte",
-    "Linie mit Kästchen: Materialseilbahn",
-    "Ente: Badesee, im Winter geschlossen"
-   ]
+   "szene": {
+    "titel": "Fünf Zeichen",
+    "auftrag": "Leg jedes Zeichen dorthin, wo es hingehört.",
+    "handgriff": "landkarte",
+    "ort": "33,49,Unterschartental",
+    "wald": "12,32,12;9,46,9;24,24,6",
+    "anfang": "Hinter dem Glas ist fast alles verblasst. Merle klopft auf die Zeichen darunter. „Fangen wir mit der Eisenbahn an.“",
+    "zeichen": [
+     {
+      "id": "bahn",
+      "art": "zug",
+      "wo": "65,18;56,21;50,28;55,35;48,40;40,42;35,48",
+      "text": "Dicke Linie: Eisenbahn",
+      "da": "Unterschartental, Endstation. Und wo der Zug gefahren ist, hat das Tal wieder Farbe."
+     },
+     {
+      "id": "pfad",
+      "art": "wanderer",
+      "wo": "31,49;25,45;20,40;13,39;9,33;14,27;12,20",
+      "text": "Gestrichelte Linie: Wanderweg",
+      "da": "Der Weg führt in den Wald. Dort wird er immer schmaler und tut so, als wäre er keiner."
+     },
+     {
+      "id": "haus",
+      "art": "huette",
+      "wo": "22,32;40,25",
+      "text": "Kleines Haus: Schutzhütte",
+      "da": "Zwei Hütten, zwei Lichter. Jetzt müsste nur noch jemand Suppe hinaufbringen."
+     },
+     {
+      "id": "kasten",
+      "art": "seilbahn",
+      "text": "Linie mit Kästchen: Materialseilbahn",
+      "da": "Hier geht es weiter, über die Kante hinaus. Und unter dem Rahmen klemmt etwas."
+     },
+     {
+      "id": "ente",
+      "art": "ente",
+      "wo": "52,49",
+      "text": "Ente: Badesee, im Winter geschlossen",
+      "da": "Im Winter geschlossen. Die Ente weiß das und ist trotzdem da."
+     }
+    ],
+    "nirgends": "Auf der Karte gibt es zwei Linien. Erklärt werden drei.",
+    "rest": "Ein Zeichen bleibt übrig, und auf der Karte ist kein Platz dafür. Wo hört sie eigentlich auf?",
+    "fetzen": "Ganz oben klemmt noch ein Stück Papier. Zieh es herunter.",
+    "wort": "höhe"
+   },
+   "funde": {}
   },
   {
    "id": "r_wand6",

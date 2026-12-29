@@ -30,8 +30,11 @@ import 'faelle.dart';
 import 'fallblatt.dart';
 import 'jpeg.dart';
 import 'karte.dart';
+import 'kanal.dart';
 import 'leben.dart';
 import 'notizbuch.dart';
+import 'schach.dart';
+import 'schachspiel.dart';
 import 'stadt.dart';
 import 'stand.dart';
 
@@ -45,7 +48,10 @@ class AltstadtSeite extends StatefulWidget {
 }
 
 /// Was gerade über der Straße liegt.
-enum Auflagenart { keine, blende, gespraech, ansehen, buero, notizbuch, handgriff, gehen }
+/// Was man an einem Ding der Stadt noch tun kann.
+typedef Mehr = ({String text, IconData icon, VoidCallback tun, bool haupt});
+
+enum Auflagenart { keine, blende, gespraech, ansehen, buero, notizbuch, handgriff, schach, angeln, fang, gehen }
 
 class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserver, MitKamera {
   Stadtleben? leben;
@@ -64,7 +70,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   /// Die Leute der Altstadt reden (`werkstatt/stimme.py stadt`).
   final _stimmen = Szenenstimmen(const ['altstadt']);
 
-  ({String titel, String text, bool sitz})? _tafel;
+  ({String titel, String text, bool sitz, Mehr? mehr})? _tafel;
 
   /// Der Handgriff, der gerade offen ist, und was danach zu sagen ist.
   ({Map<String, Object?> szene, Gespraech? Function() danach})? _griff;
@@ -94,12 +100,13 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
 
   Future<void> _lade() async {
     try {
-      final stadt = await Stadt.laden();
+      final stadt = await Stadt.laden(), kanal = await Kanal.laden();
       if (!mounted) return;
       final meta = context.read<MetaStore>(), l = L.of(context), alt = meta.altstadt;
       leben = Stadtleben(
         stadt,
         alt == null ? Stadtstand() : Stadtstand.ausJson(alt),
+        kanal: kanal,
         auftragsMerker: meta.beschattungMerker,
         auftraege: {for (final id in await Beschattungen.kennungen()) if (meta.beschattungErledigt(id)) id},
         sprueche: Stadtsprueche(
@@ -110,6 +117,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           spaeter: l.altstadt_spaeter,
           gehoertIhnen: l.altstadt_gehoert_ihnen,
           keineZeit: l.altstadt_keine_zeit,
+          schach: l.schach_frage,
+          schachWeiter: l.schach_frage_weiter,
+          schachheft: l.schach_frage_heft,
           abwinken: [l.altstadt_abwinken_1, l.altstadt_abwinken_2, l.altstadt_abwinken_3],
           fallAnnehmen: l.altstadt_fall_annehmen,
           fallFangAn: l.altstadt_fall_fang_an,
@@ -229,7 +239,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         }
         rede(leben!.sprich(wer));
       case Ansehen(:final was):
-        _betrachte(was.name, leben!.ansehen(was), sitz: was.sitz);
+        _betrachte(was.name, leben!.ansehen(was), sitz: was.sitz, mehr: _mehrMit(was));
       case TierAnsehen(:final tier):
         final n = _tierBlick[tier.id] = (_tierBlick[tier.id] ?? leben!.stand.tag) + 1;
         _betrachte(tier.name, tier.texte[n % tier.texte.length]);
@@ -249,6 +259,11 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       case Spurensuche():
         _griff = (szene: leben!.faelle.spurSzene(), danach: leben!.faelle.spurGefunden);
         auf(Auflagenart.handgriff);
+      case Magnetangeln(:final stelle):
+        angle(stelle);
+      case Laternenblick():
+        final k = leben!.kanal!, l = L.of(context), stufe = leben!.laternenstufe;
+        _betrachte(l.kanal_laterne, k.laterne[stufe].text, dazu: stufe < k.laterne.length - 1 ? l.kanal_schrott_laterne(leben!.stand.kanal.schrott, k.laterne.last.ab) : null);
       case Heimgehen():
         auf(Auflagenart.buero);
     }
@@ -262,6 +277,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       _stimmen.still();
       return auf(Auflagenart.keine);
     }
+    if (g.schach case final wer?) return spieleSchach(wer);
     if (g.zeilen.isEmpty && g.antworten.isEmpty) return rede(g.danach?.call());
     _gespraech = g;
     _zeile = 0;
@@ -278,10 +294,115 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   String _wessen(String wer) => _karte?.istPassant(wer) ?? false ? 'passant_${_person(wer)?.$2.gender == 'w' ? 'w' : 'm'}${wer.hashCode % 2}' : wer;
 
   /// Zeigt, was man sich ansieht. Der Erzähler liest es vor.
-  void _betrachte(String titel, String text, {String? dazu, bool sitz = false}) {
-    _tafel = (titel: titel, text: dazu == null ? text : '$text\n$dazu', sitz: sitz);
+  void _betrachte(String titel, String text, {String? dazu, bool sitz = false, Mehr? mehr}) {
+    _tafel = (titel: titel, text: dazu == null ? text : '$text\n$dazu', sitz: sitz, mehr: mehr);
     _stimmen.sprich('', text);
     auf(Auflagenart.ansehen);
+  }
+
+  /// Manches kann man nicht nur ansehen.
+  Mehr? _mehrMit(Sehenswertes was) => switch (was.id) {
+    'kiosk' when leben!.planVon(Schachheft.kiosk) != null => (text: L.of(context).schach_ecke, icon: Icons.extension_rounded, tun: () => spieleSchach(Schachheft.kiosk), haupt: false),
+    _ => null,
+  };
+
+  // --- Am Kanal ------------------------------------------------------------------------------
+
+  Wurf? _wurf;
+  Set<int> _oben = {};
+  Fang? _fang;
+
+  /// An der Leine: ein Blick ins Wasser, und wenn dort etwas liegt, geht der Magnet hinunter.
+  void angle(int stelle) {
+    final b = leben!, k = b.kanal!, l = L.of(context);
+    if (b.ruhtStelle(stelle)) return _betrachte(l.kanal_leine, k.satz('leer'));
+    _betrachte(
+      l.kanal_leine,
+      k.satz(b.stand.kanal.gefunden.isEmpty ? 'schild' : (b.kanalLeer ? 'fertig' : 'wieder')),
+      mehr: (
+        text: l.kanal_hinunter,
+        icon: Icons.phishing_rounded,
+        haupt: true,
+        tun: () {
+          _wurf = b.wirf(stelle, titel: l.kanal_titel, auftrag: l.kanal_auftrag);
+          _oben = {};
+          auf(Auflagenart.angeln);
+        },
+      ),
+    );
+  }
+
+  /// Als wären die Funde [oben] schon heraufgeholt (Tests, Bilder).
+  void fange(Set<int> oben) {
+    _oben = oben;
+    _holEin();
+  }
+
+  /// Schluss für diesmal; auch wer früher geht, behält, was schon oben ist.
+  void _holEin() {
+    if (_oben.isEmpty) return auf(Auflagenart.keine);
+    _fang = leben!.verbuche(_wurf!, _oben);
+    auf(Auflagenart.fang);
+  }
+
+  Widget _fangTafel(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), fang = _fang!, b = leben!;
+    return _tafelRahmen(key: const ValueKey('fang'), breite: 640, [
+      Text(l.kanal_fang, style: t.titel),
+      const SizedBox(height: MMass.s12),
+      for (final x in fang.funde)
+        Padding(
+          padding: const EdgeInsets.only(bottom: MMass.s16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ImLicht(x.was, farbe: x.sache?.farbe, hoehe: 84),
+              const SizedBox(width: MMass.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(x.name, style: t.zwischentitel.copyWith(color: f.akzentHell)),
+                    Text(x.text, style: t.text.copyWith(fontSize: 18, height: 1.4)),
+                    if (x.sache != null) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: Text(l.kanal_fehlt_jemandem, style: t.text.copyWith(fontSize: 16, color: f.akzentHell))),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      if (fang.schrott.isNotEmpty) ...[
+        Row(
+          children: [
+            for (final s in fang.schrott) Padding(padding: const EdgeInsets.only(right: MMass.s8), child: ImLicht(s.was, hoehe: 44)),
+            Expanded(
+              child: Text(
+                b.laternenstufe < 0 ? l.kanal_schrott(fang.schrott.length) : l.kanal_schrott_laterne(b.stand.kanal.schrott, b.kanal!.laterne.last.ab),
+                style: t.text.copyWith(fontSize: 17),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: MMass.s12),
+      ],
+      if (fang.stufe case final s?) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: Text(s, style: t.text.copyWith(fontSize: 18, height: 1.4, color: f.akzentHell))),
+      if (fang.post case final p?) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: Vereinspost(titel: l.kanal_post, text: p)),
+      MKnopf(
+        key: const ValueKey('fang-weiter'),
+        text: fang.kassette ? l.kanal_aufmachen : l.beschattung_weiter,
+        breit: true,
+        taste: 'E',
+        onPressed: () => fang.kassette ? rede(b.kassettenblatt) : auf(Auflagenart.keine),
+      ),
+    ]);
+  }
+
+  String _amBrett = '';
+
+  /// Setzt sich mit [wer] ans Schachbrett, bei Berta vor ihr Rätselheft.
+  void spieleSchach(String wer) {
+    _amBrett = wer;
+    auf(Auflagenart.schach);
   }
 
   void _weiterReden() {
@@ -582,6 +703,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         onZurueck: () => auf(Auflagenart.keine),
       ),
     ),
+    Auflagenart.schach => Schachspiel(leben: leben!, wer: _amBrett, onZu: () => auf(Auflagenart.keine)),
+    Auflagenart.angeln => ColoredBox(
+      color: MFarben.von(context).grund,
+      child: HandgriffSzene(szene: _wurf!.szene, onStand: (s) => _oben = {...(s as List).cast<int>()}, onFertig: (_) => _holEin(), onZurueck: _holEin),
+    ),
+    Auflagenart.fang => _fangTafel(context),
     Auflagenart.keine => const SizedBox.shrink(),
   };
 
@@ -664,7 +791,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                       ),
                       const SizedBox(height: MMass.s24),
                       _geladen
-                          ? MFokusFang(child: MKnopf(key: const ValueKey('los'), text: l.altstadt_hinaus, icon: Icons.directions_walk_rounded, onPressed: () => auf(Auflagenart.keine)))
+                          ? MFokusFang(child: MKnopf(key: const ValueKey('los'), text: l.altstadt_hinaus, icon: Icons.directions_walk_rounded, taste: 'E', onPressed: () => auf(Auflagenart.keine)))
                           : Text(l.beschattung_laedt, style: t.leise),
                     ],
                   ],
@@ -776,7 +903,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
 
   Widget _ansehTafel(BuildContext context) {
     final l = L.of(context), t = MSchrift.von(context);
-    final (:titel, :text, :sitz) = _tafel!;
+    final (:titel, :text, :sitz, :mehr) = _tafel!;
     return _tafelRahmen(key: ValueKey(('ansehen', titel, text)), unten: true, [
       Text(titel, style: t.zwischentitel.copyWith(color: MFarben.von(context).akzentHell)),
       const SizedBox(height: MMass.s8),
@@ -793,8 +920,13 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           breit: true,
           onPressed: leben!.stand.zeit == 2 ? schlafe : bleibSitzen,
         ),
-      ] else
-        MKnopf(text: l.beschattung_weiter, breit: true, taste: 'E', onPressed: () => auf(Auflagenart.keine)),
+      ] else ...[
+        if (mehr != null) ...[
+          MKnopf(key: const ValueKey('ansehen-mehr'), text: mehr.text, icon: mehr.icon, breit: true, art: mehr.haupt ? MKnopfArt.haupt : MKnopfArt.zweit, taste: mehr.haupt ? 'E' : null, onPressed: mehr.tun),
+          const SizedBox(height: MMass.s8),
+        ],
+        MKnopf(text: l.beschattung_weiter, breit: true, art: mehr?.haupt ?? false ? MKnopfArt.leise : MKnopfArt.haupt, taste: mehr?.haupt ?? false ? null : 'E', onPressed: () => auf(Auflagenart.keine)),
+      ],
     ]);
   }
 

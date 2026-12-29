@@ -61,6 +61,10 @@ def gegenden_eintragen(d):
             p['gegend'] = next(z['id'] for z in r['rooms'] for q in [z['rechteck']] if q['x'] <= x < q['x'] + q['b'] and q['y'] <= y < q['y'] + q['l'])
 
 
+def zeichnungen():
+    return set(re.findall(r"'([a-z_]+)'", '\n'.join(p.read_text() for p in (WURZEL / 'lib/handgriffe/bild').glob('fundstuecke*.dart'))))
+
+
 def pruefe(d):
     fehler = []
     raeume = json.loads((WURZEL / 'content/beschattung/altstadt/raeume.json').read_text())
@@ -68,7 +72,7 @@ def pruefe(d):
     orte = {o['id'] for o in raeume['orte']} | moebel
     auftraege = set(json.loads((WURZEL / 'content/beschattung/index.json').read_text())['auftraege'])
     entschieden = {w['id'] for a in json.loads((WURZEL / 'content/beschattung/auftraege.json').read_text())['auftraege'] for w in (a.get('wahl') or {}).get('optionen', [])}
-    zeichenbar = set(re.findall(r"'([a-z_]+)'", '\n'.join(p.read_text() for p in (WURZEL / 'lib/handgriffe/bild').glob('fundstuecke*.dart'))))
+    zeichenbar = zeichnungen()
     leute = {m['id'] for m in d['leute']}
     gefallen = {g['id'] for g in d['gefallen']}
     merker = {f'gruen_{a}' for a in auftraege} | entschieden | {g['merker'] for g in d['gefallen'] if g.get('merker')} | {a['merker'] for g in d['gefallen'] for s in g['schritte'] for a in s.get('antworten', []) if a.get('merker')}
@@ -275,10 +279,52 @@ def pruefe(d):
     return fehler
 
 
+def pruefe_schach(d, leute):
+    """Texte des Schachspiels (`schach.py`)."""
+    fehler = []
+    felder = 'start denkt schlaegt verliert dameweg schach imschach zurueck rat gewonnen verloren remis aufgegeben'.split()
+    for g in d['gegner']:
+        if g['id'] not in leute:
+            fehler.append(f"Schach: {g['id']} kennt niemand")
+        fehler += [f"Schach {g['id']}: {f} fehlt" for f in felder if not g.get(f)]
+        if not 1 <= g['stufe'] <= 5 or not g['geschichten']:
+            fehler.append(f"Schach {g['id']}: Stufe oder Geschichten")
+    if set(d['lehre']) != set('bauer springer laeufer turm dame koenig'.split()):
+        fehler.append('Schach: Die Lehre braucht alle sechs Figuren')
+
+    return fehler + zweisprachig(d, 'Schach')
+
+
+def pruefe_kanal(d, leute, kennungen):
+    """Was der Magnet aus dem Kanal holt (`kanal.py`)."""
+    zeichenbar = zeichnungen()
+    funde = [f for s in d['sammlungen'] for f in s['funde']] + [d['kassette']['fund']]
+    fehler = [f"Kanal: {i} doppelt" for i in {f['id'] for f in funde} if sum(f['id'] == i for f in funde) > 1 or i in kennungen]
+    fehler += [f"Kanal: {f['was']} lässt sich nicht zeichnen" for f in [*funde, *d['schrott'], d['kassette']] if f['was'] not in zeichenbar]
+    for f in funde:
+        if 'besitzer' in f and f['besitzer'] not in leute:
+            fehler.append(f"Kanal {f['id']}: {f['besitzer']} kennt niemand")
+        fehler += [f"Kanal {f['id']}: {w} kennt niemand" for w in f.get('falsch', {}) if w not in leute]
+    return fehler + zweisprachig(d, 'Kanal')
+
+
+def zweisprachig(o, wo):
+    """Jeder Text braucht beide Sprachen und die richtigen Zeichen."""
+    if isinstance(o, str) and ' ' in o:
+        t = o.split(' // ')
+        return [f'{wo}: {o}'] if len(t) != 2 or not all(x.strip() for x in t) or any(z in o for z in '–—"') or "'" in o or '„' in t[-1] or '”' in t[0] else []
+    if isinstance(o, (dict, list)):
+        return [x for v in ([w for k, w in o.items() if k != 'look'] if isinstance(o, dict) else o) for x in zweisprachig(v, wo)]
+    return []
+
+
 def main():
     d = json.loads(json.dumps(sammle()))
+    schach = json.loads(json.dumps(importlib.import_module('schach').SCHACH))
     gegenden_eintragen(d)
-    fehler = pruefe(d)
+    kanal = json.loads(json.dumps(importlib.import_module('kanal').KANAL))
+    leute = {m['id'] for m in d['leute']}
+    fehler = pruefe(d) + pruefe_schach(schach, leute) + pruefe_kanal(kanal, leute, {*d['sachen'], *(f['id'] for f in d['fundsachen'])})
     for f in fehler:
         print(f)
     if fehler:
@@ -286,6 +332,8 @@ def main():
     for i, pfad in enumerate([ZIEL / 'stadt.json', ZIEL / 'en/stadt.json']):
         pfad.parent.mkdir(parents=True, exist_ok=True)
         pfad.write_text(json.dumps(sprache(d, i), ensure_ascii=False, indent=1) + '\n')
+        for name, was in (('schach', schach), ('kanal', kanal)):
+            pfad.with_name(f'{name}.json').write_text(json.dumps(sprache(was, i), ensure_ascii=False, indent=1) + '\n')
 
     def worte(o):
         return len(o.split()) if isinstance(o, str) else sum(worte(v) for k, v in o.items() if k != 'look') if isinstance(o, dict) else sum(map(worte, o)) if isinstance(o, list) else 0

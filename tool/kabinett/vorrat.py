@@ -95,6 +95,10 @@ FAECHER = {
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
+    'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
+    'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
+    'landkarte': (['Die verblasste Karte', 'The faded map'], ['Wo der Zug fährt, kommt die Farbe zurück.', 'Wherever the train goes, the colour comes back.'], 'plan', '7A8A4E'),
+    'stoppuhr': (['Alle zu spät', 'All of them late'], ['Drücken, wenn es schlägt. Und dann noch einmal.', 'Press when it strikes. And then once more.'], 'uhr', '3F6C78'),
     'tischdecken': (['Für wie viele?', 'For how many?'], ['Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.', 'A table, a house full of windows, and nobody names a number.'], 'teller', '7A5232'),
     'zweimonde': (['Das Papptheater', 'The cardboard theatre'], ['Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.', 'One figure, one evening, and a clock that won’t play along.'], 'maske', '3E4F7A'),
     'krapfen': (['Der mit dem Senf', 'The one with mustard'], ['Alle aufessen, bis auf einen. Und niemandem trauen, der pfeift.', 'Eat them all but one. And trust nobody who whistles.'], 'torte', '9A5A6E'),
@@ -849,6 +853,74 @@ AUFGABEN['steckdosen'] = dict(
 )
 
 # --- Ein Blech Krapfen, in einem ist Senf. Jemand gibt Hinweise, die zusammen genau einen übrig lassen ---
+AUFGABEN['faehrte'] = dict(
+    titel=[['Die Spur mit der Lücke', 'The trail with the gap'], ['Nachts im Hof', 'In the yard at night'], ['Wo hört es auf?', 'Where does it stop?']],
+    auftrag=['Finde die Tür, bei der die richtige Spur aufhört.', 'Find the door where the right trail ends.'],
+    hilfen=[['Tipp einen linken Abdruck an. Fehlt hinten ein Stollen, bist du richtig.', 'Tap a left print. If a stud is missing at the back, you are on the right trail.'], ['Eine Spur hat zwei Enden. Die Spitzen zeigen, wo es hingeht.', 'A trail has two ends. The toes show which way it goes.'], ['Wo sich zwei Spuren kreuzen, sieh dir den nächsten linken Abdruck noch einmal an.', 'Where two trails cross, take another look at the next left print.']],
+    ende=[['Hugo hat im Schnee gelegen. Seine Spur ist sehr breit und hat keine Füße.', 'Hugo has been lying in the snow. His trail is very wide and has no feet.'], ['Morgen taut es. Dann war niemand jemals hier.', 'It will thaw tomorrow. Then nobody was ever here.'], ['Der Stollen findet sich im Frühling. In der Regenrinne.', 'The stud turns up in spring. In the gutter.']],
+    start=[['Unter dem linken Stiefel von {A} fehlt hinten ein Stollen. Mehr weißt du nicht.', 'A stud is missing at the back of {A}’s left boot. That is all you know.'], ['{A} war heute Nacht im Hof. Links hinten fehlt ein Stollen, das hört man bei jedem Schritt.', '{A} was in the yard tonight. A stud is missing at the back left, and you can hear it at every step.']],
+    frage=['Zu welcher Tür ist {A} gegangen?', 'Which door did {A} go to?'],
+    da=[['Hier hört die Spur auf. {A} macht die Tür auf und fragt, ob etwas ist.', 'This is where the trail ends. {A} opens the door and asks if anything is the matter.'], ['Richtig. {A} hat nur frische Luft gebraucht. Sehr viel davon.', 'Right. {A} only needed some fresh air. Quite a lot of it.']],
+)
+
+AUFGABEN['stoppuhr'] = dict(
+    titel=[['Die Wand der Zuspätkommer', 'The wall of latecomers'], ['Auf die Sekunde', 'To the second'], ['Alles schlägt, nichts stimmt', 'Everything strikes, nothing is right']],
+    auftrag=['Miss nach, wie spät hier alles schlägt.', 'Measure how late everything strikes.'],
+    hilfen=[['Die Kirche geht richtig. Fang mit ihr an und tipp dann an, was danach schlägt.', 'The church is right. Start with it, then tap whatever strikes next.'], ['Solange die Uhr läuft, darfst du mehrere nacheinander antippen.', 'While the watch is running, you may tap several things one after another.'], ['Zieh am Ende die Zahlen auf den Schildern voneinander ab.', 'At the end, subtract the numbers on the tags from each other.']],
+    ende=[['Der Kuckuck hat die ganze Zeit zugesehen und nichts verraten.', 'The cuckoo watched the whole time and gave nothing away.'], ['Morgen stellt sie jemand. Übermorgen gehen sie wieder, wie sie wollen.', 'Somebody will set them tomorrow. By the day after, they will do as they please again.'], ['Die Stoppuhr geht richtig. Sie ist sehr stolz darauf.', 'The stopwatch is right. It is very proud of that.']],
+    start=[['{A} hat alle Uhren selbst gestellt. Nach Gefühl. Wart ab, was schlägt, und tipp es an.', '{A} set all the clocks. By feel. Wait for something to strike and tap it.'], ['„Sie gehen alle richtig“, sagt {A}, „nur nicht gleichzeitig.“ Wart ab, was schlägt, und tipp es an.', '“They are all right,” says {A}, “just not at the same time.” Wait for something to strike and tap it.']],
+    gleich=[['Jetzt hängt an allem ein Schild. {A} liest sie und wird sehr still.', 'Now everything has a tag. {A} reads them and goes very quiet.'], ['Alles gemessen. {A} möchte jetzt über etwas anderes reden.', 'Everything has been measured. {A} would like to talk about something else now.']],
+    frage=['Was schlägt genau {N} nach {B}?', 'What strikes exactly {N} after {B}?'],
+    ja=[['Genau. {N} nach {B}, jede Viertelstunde wieder.', 'Exactly. {N} after {B}, every quarter of an hour.'], ['Stimmt. {A} nennt das ein Gespräch.', 'Correct. {A} calls that a conversation.']],
+    nein=['Nein. Sieh noch einmal auf die Schilder.', 'No. Take another look at the tags.'],
+    sekunden=[['eine Sekunde', 'one second'], ['zwei Sekunden', 'two seconds'], ['drei Sekunden', 'three seconds'], ['vier Sekunden', 'four seconds'], ['fünf Sekunden', 'five seconds'], ['sechs Sekunden', 'six seconds'], ['sieben Sekunden', 'seven seconds']],
+    # So heißt es nach dem Wort „nach“
+    werke=dict(telefon=['dem Telefon', 'the phone'], kuckuck=['dem Kuckuck', 'the cuckoo clock'], mond=['der Monduhr', 'the moon clock'], standuhr=['der Standuhr', 'the grandfather clock'], radio=['dem Radio', 'the radio'], wecker=['dem Wecker', 'the alarm clock']),
+)
+
+AUFGABEN['landkarte'] = dict(
+    titel=[['Ein Zeichen zu viel', 'One symbol too many'], ['Die Karte aus dem Wartesaal', 'The map from the waiting room'], ['Hier hört die Welt auf', 'This is where the world stops']],
+    auftrag=['Leg jedes Zeichen dorthin, wo es hingehört.', 'Put every symbol where it belongs.'],
+    hilfen=[['Auf Linien fährt oder geht etwas. Zieh es bis zum Ende.', 'Something travels along every line. Drag it all the way to the end.'], ['Manches gibt es zweimal. Dann liegt das Zeichen noch in deiner Hand.', 'Some things appear twice. Then the symbol stays in your hand.'], ['Was nirgends passt, gehört nach oben an die Kante.', 'Whatever fits nowhere belongs at the top edge.']],
+    ende=[['Jemand hat die Karte wieder zugedeckt. Darunter hört man leise eine Ente.', 'Somebody has covered the map again. Very quietly, you can hear a duck underneath.'], ['Der Zug fährt noch. Er weiß nicht, dass die Aufgabe vorbei ist.', 'The train is still running. It doesn’t know that the puzzle is over.'], ['Hugo hat lange auf die Karte gesehen. Dann hat er sich auf das Dorf gelegt.', 'Hugo looked at the map for a long time. Then he lay down on the village.']],
+    start=[['{A} hat die Karte auf dem Dachboden gefunden. Die Farbe ist dort geblieben.', '{A} found the map in the attic. The colour stayed up there.'], ['Sie hing vierzig Jahre in der Sonne. {A} findet, man sieht noch genug.', 'It hung in the sun for forty years. {A} thinks you can still see enough.']],
+    rest=[['Eins bleibt übrig. {A} hat es vermutlich dazugemalt.', 'One is left over. {A} probably painted it in.'], ['Eins bleibt übrig. Wo hört die Karte eigentlich auf?', 'One is left over. Where does the map stop, anyway?']],
+    nirgends=['Das hat hier niemand eingezeichnet.', 'Nobody has drawn that in here.'],
+    fetzen=['Oben klemmt ein Stück Papier. Zieh es herunter.', 'A piece of paper is stuck at the top. Pull it down.'],
+    orte=[['Krähwinkel', 'Crow’s Nook'], ['Hinterwald', 'Backwoods'], ['Oberunterdorf', 'Upper Lower End'], ['Kleinlaut', 'Smalltalk'], ['Nebelstetten', 'Mistleton'], ['Vorderhinten', 'Frontback']],
+    woerter=[['fast', 'nearly'], ['oben', 'above'], ['ach so', 'oh, I see'], ['weiter', 'further'], ['hier nicht', 'not here'], ['Suppe', 'soup']],
+    # Was in der Legende steht, und was man denkt, wenn es seinen Platz hat
+    zeichen=dict(
+        zug=dict(text=['Dicke Linie: Eisenbahn', 'Thick line: railway'], da=[['Pünktlich. Auf Karten sind Züge immer pünktlich.', 'On time. On maps, trains are always on time.'], ['Er hält nirgends. Es ist ja auch niemand eingestiegen.', 'It doesn’t stop anywhere. Then again, nobody got on.']]),
+        wanderer=dict(text=['Gestrichelte Linie: Wanderweg', 'Dotted line: footpath'], da=[['Angekommen. Jetzt müsste es hier nur noch Kuchen geben.', 'Arrived. All it needs now is some cake.'], ['Der Weg ist schön. Die Schuhe sind neu. Das ist zu viel auf einmal.', 'The path is lovely. The boots are new. That is too much at once.']]),
+        boot=dict(text=['Blaue Linie: Fluss', 'Blue line: river'], da=[['Stromabwärts geht alles von selbst. Zurück muss jemand rudern.', 'Downstream everything goes by itself. Somebody will have to row it back.'], ['Der Fluss kennt den Weg. Er hat ihn selbst gemacht.', 'The river knows the way. It made it itself.']]),
+        seilbahn=dict(text=['Linie mit Kästchen: Seilbahn', 'Line with little boxes: ropeway'], da=[['Oben. Die Knie glauben es noch nicht.', 'At the top. Your knees don’t believe it yet.'], ['Es schaukelt nur ein wenig. Sagt der, der unten steht.', 'It only sways a little. So says the person standing at the bottom.']]),
+        huette=dict(text=['Kleines Haus: Berghütte', 'Little house: mountain hut'], da=[['Da ist Licht. Also ist jemand da. Oder jemand ist vergesslich.', 'There is a light. So somebody is in. Or somebody is forgetful.'], ['Die Tür ist offen, und es riecht nach Suppe.', 'The door is open, and it smells of soup.']]),
+        ente=dict(text=['Ente: Badesee', 'Duck: bathing lake'], da=[['Der See gehört der Ente. Du darfst zusehen.', 'The lake belongs to the duck. You may watch.'], ['Sie schwimmt im Kreis. Sie hat kein Ziel, aber gute Laune.', 'It swims in circles. It has nowhere to go, but it is in a good mood.']]),
+        kirche=dict(text=['Turm: Kirche', 'Tower: church'], da=[['Sie schlägt. Auf dieser Karte ist es immer genau jetzt.', 'It strikes. On this map it is always exactly now.'], ['Der Hahn auf dem Turm zeigt nach Norden. Er zeigt immer nach Norden.', 'The weathercock on the tower points north. It always points north.']]),
+        hirsch=dict(text=['Geweih: Wildwechsel', 'Antlers: deer crossing'], da=[['Er steht ganz still, damit man ihn gut zeichnen kann.', 'It stands quite still so that it is easy to draw.'], ['Er sieht dich an. Du bist auf seiner Karte nicht eingezeichnet.', 'It looks at you. You are not marked on its map.']]),
+    ),
+)
+
+AUFGABEN['scherenschnitt'] = dict(
+    titel=[['Einmal herum', 'Once around'], ['Schwarz auf Licht', 'Black on light'], ['Ohne abzusetzen', 'Without stopping']],
+    auftrag=['Schneid den Umriss aus, möglichst in einem Zug.', 'Cut out the outline, in one stroke if you can.'],
+    hilfen=[['Lass den Finger auf dem Papier, bis du wieder am Anfang bist.', 'Keep your finger on the paper until you are back at the beginning.'], ['An den Ecken langsam. Die Klingen kommen immer ein wenig später an als du.', 'Slow down at the corners. The blades always arrive a little later than you do.'], ['Wo die Linie verwischt ist, denk sie dir weiter.', 'Where the line is smudged, imagine how it goes on.']],
+    ende=[['Der Schatten verbeugt sich. Vielleicht war es auch nur die Lampe.', 'The shadow takes a bow. Or perhaps it was only the lamp.'], ['Hugo hält den Schatten für echt und geht sicherheitshalber aus dem Zimmer.', 'Hugo thinks the shadow is real and leaves the room, just to be safe.'], ['Der Rest vom Bogen ist auch schön. Man muss ihn nur andersherum ansehen.', 'What is left of the sheet is lovely, too. You just have to look at it the other way round.']],
+    start=[['{A} hat etwas vorgezeichnet und sagt nicht, was es ist.', '{A} has drawn an outline and won’t say what it is.'], ['Eine Lampe, eine leere Wand. {A} findet, da fehlt etwas.', 'A lamp and an empty wall. {A} thinks something is missing there.']],
+    abgesetzt=[['„Das sieht man“, sagt {A}, ohne hinzusehen.', '“That shows,” says {A} without looking.'], ['{A} hat es knistern hören. Hier hast du abgesetzt.', '{A} heard it crackle. You stopped here.']],
+    # Vom leichten zum schweren, und was man zum Schatten sagt
+    motive=dict(
+        teekanne=[['Eine Teekanne. Jetzt hat die Wand Durst.', 'A teapot. Now the wall is thirsty.'], ['Eine Teekanne, so groß wie ein Schrank. {A} holt Tassen.', 'A teapot the size of a wardrobe. {A} goes to fetch cups.']],
+        glocke=[['Eine Glocke. Sie läutet nicht, aber man wartet darauf.', 'A bell. It doesn’t ring, but you keep waiting for it.'], ['Eine Glocke. {A} hält sich vorsichtshalber die Ohren zu.', 'A bell. {A} covers both ears, just in case.']],
+        fisch=[['Ein Fisch. Er schwimmt sehr langsam über die Tapete.', 'A fish. It swims very slowly across the wallpaper.'], ['Ein Fisch. Auf der Fensterbank wird jemand mit Schnurrhaaren wach.', 'A fish. On the windowsill somebody with whiskers wakes up.']],
+        ente=[['Eine Ente. Sie sieht aus, als wüsste sie etwas.', 'A duck. It looks as if it knows something.'], ['Eine Ente. {A} hat gleich gesagt, dass es eine wird.', 'A duck. {A} said all along it would be one.']],
+        tanne=[['Eine Tanne. Jetzt riecht es fast nach Winter.', 'A fir tree. Now it almost smells of winter.'], ['Eine Tanne mit Kugeln. Die Löcher waren Absicht.', 'A fir tree with baubles. The holes were intended.']],
+        schluessel=[['Ein Schlüssel. Die passende Tür müsste man noch ausschneiden.', 'A key. Somebody still has to cut out a door to go with it.'], ['Ein Schlüssel. {A} sucht schon die Wand nach einem Schloss ab.', 'A key. {A} is already searching the wall for a lock.']],
+        katze=[['Eine Katze. Sie sieht an dir vorbei, wie es sich gehört.', 'A cat. It looks straight past you, as it should.'], ['Eine Katze. Hugo hat sich sofort daneben gesetzt.', 'A cat. Hugo sat down next to it at once.']],
+    ),
+)
+
 AUFGABEN['krapfen'] = dict(
     titel=[['In einem ist Senf', 'One of them has mustard'], ['Bitte bedient euch', 'Please help yourselves'], ['Süß, süß, scharf', 'Sweet, sweet, hot']],
     auftrag=['Iss alle, nur nicht den mit dem Senf.', 'Eat them all, except the one with mustard.'],

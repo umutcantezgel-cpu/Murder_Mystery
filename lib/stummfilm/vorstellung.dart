@@ -8,6 +8,20 @@ import 'noten.dart';
 import 'partie.dart';
 import 'spielwerk.dart';
 
+final Stopwatch _uhr = Stopwatch()..start();
+double _spieltAnBis = 0;
+
+/// Die ersten Takte eines Blatts, leise. Was schon klingt, darf ausklingen.
+void spieleBlattAn(Blatt b) {
+  final jetzt = _uhr.elapsedMilliseconds / 1000;
+  if (jetzt < _spieltAnBis) return;
+  final je = 60 / b.tempo, bis = math.max(b.takt * 2, 4 / je).clamp(0, b.laenge);
+  _spieltAnBis = jetzt + bis * je;
+  for (final (t, laut) in [for (final t in b.rechts) (t, 0.42), for (final t in b.links) (t, 0.24)]) {
+    if (t.schlag < bis) Klang.instanz.taste(t.midi, art: 'kino', laut: laut * t.laut, nach: Duration(milliseconds: (t.schlag * je * 1000).round()));
+  }
+}
+
 /// Wo die Vorstellung gerade ist.
 enum Akt {
   /// Der Zwischentitel steht auf der Leinwand, drei Blätter liegen auf dem Pult.
@@ -24,12 +38,15 @@ enum Regung { still, lacht, staunt, unruhig, klatscht }
 
 /// Ein Film von der ersten bis zur letzten Szene, mit dir am Klavier.
 class Vorstellung extends ChangeNotifier implements Kinoohr {
-  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false, this.erstes = false});
+  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false, this.erstes = false, bool zuZweit = false}) : kurbel = zuZweit ? Kurbel() : null;
 
   final List<Szene> szenen;
   final Map<String, Blatt> blaetter;
   final Stufe stufe;
   final bool geduldig, selbst;
+
+  /// Zu zweit: Jemand dreht, jemand spielt.
+  final Kurbel? kurbel;
 
   /// Zum ersten Mal am Kinoklavier: Bei den ersten Noten steht dabei, was zu tun ist.
   final bool erstes;
@@ -72,19 +89,10 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
     if (!stumm) Klang.instanz.spiele(name, laut: laut, lage: lage);
   }
 
-  double _spieltAnBis = -1;
-  final _uhr = Stopwatch()..start();
 
   /// Die ersten Takte leise anspielen, um zu hören, was das für ein Blatt ist.
   void spieleAn(int i) {
-    if (akt != Akt.blaettern || stumm) return;
-    final jetzt = _uhr.elapsedMilliseconds / 1000;
-    if (jetzt < _spieltAnBis) return;
-    final b = pult[i], je = 60 / b.tempo, bis = math.max(b.takt * 2, 4 / je).clamp(0, b.laenge);
-    _spieltAnBis = jetzt + bis * je;
-    for (final (t, laut) in [for (final t in b.rechts) (t, 0.42), for (final t in b.links) (t, 0.24)]) {
-      if (t.schlag < bis) Klang.instanz.taste(t.midi, art: 'kino', laut: laut * t.laut, nach: Duration(milliseconds: (t.schlag * je * 1000).round()));
-    }
+    if (akt == Akt.blaettern && !stumm) spieleBlattAn(pult[i]);
   }
 
   /// Ein Blatt kommt aufs Pult, und es geht los.
@@ -93,7 +101,7 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
     final b = pult[i];
     _ton('blatt');
     _publikum = publikum;
-    werk = Spielwerk(Partie(szene, b, stufe), this, geduldig: geduldig, selbst: selbst, publikum: math.max(0.35, _publikum * 0.7 + 0.18));
+    werk = Spielwerk(Partie(szene, b, stufe), this, geduldig: geduldig, selbst: selbst, kurbel: kurbel?..ruhe(), hakt: nr > 0, publikum: math.max(0.35, _publikum * 0.7 + 0.18));
     _urteil = false;
     akt = Akt.spielt;
     notifyListeners();
@@ -162,6 +170,16 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
     _ton(ton, laut: laut);
   }
 
+  /// Um so viele Umdrehungen gedreht.
+  void drehe(double um) {
+    if (!pause && akt == Akt.spielt) kurbel?.drehe(um);
+  }
+
+  /// Die Kurbel mit Tasten: 0 oben, 1 rechts, 2 unten, 3 links.
+  void richtung(int wohin) {
+    if (!pause && akt == Akt.spielt) kurbel?.richtung(wohin);
+  }
+
   void druecke(int bahn) {
     if (pause) return;
     gedrueckt.add(bahn);
@@ -220,7 +238,16 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
 
   @override
   void weiter() {
+    kurbel?.lassLos();
     _ton('kino_an');
+    notifyListeners();
+  }
+
+  @override
+  void klemmt() {
+    regung = Regung.unruhig;
+    regungSeit = zeit;
+    _ton('kino_klebt', laut: 0.9);
     notifyListeners();
   }
 }

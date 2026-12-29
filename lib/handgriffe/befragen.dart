@@ -95,7 +95,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => mounted && !_fokus.hasFocus ? _fokus.requestFocus() : null);
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted && _vorn && !_fokus.hasFocus ? _fokus.requestFocus() : null);
   }
 
   @override
@@ -154,12 +154,16 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     _fuehre();
   }
 
+  /// Die Person redet weiter, auch wenn gerade die Pause oder das Notizbuch offen ist. Dann bleibt die Wahl dort.
+  bool get _vorn => ModalRoute.of(context)?.isCurrent ?? true;
+
   /// Am Controller steht die Wahl nach jeder Antwort auf „Weiter“, nicht auf „Überspringen“ daneben. Neue Antworten
   /// sind noch nicht gewählt, sonst nähme ein zweiter Druck die erste ungelesen; das Kreuz führt hinein ([hinein]).
   void _fuehre({bool hinein = false}) {
+    if (!_vorn) return;
     if (!FokusRahmen.sichtbar) return _fokus.requestFocus();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!mounted || !_vorn) return;
       FokusRahmen.waehle(hinein || _antwort != null || spiel.fertig ? MFokus.hauptknopf(_fokus, szene: false) : _fokus);
     });
   }

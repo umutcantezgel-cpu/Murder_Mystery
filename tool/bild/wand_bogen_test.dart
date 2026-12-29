@@ -70,7 +70,19 @@ import 'package:mordakte/handgriffe/fragestreifen.dart';
 import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/faehrte.dart';
+import 'package:mordakte/handgriffe/bild/landkarte.dart';
+import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
+import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
+import 'package:mordakte/handgriffe/faehrte.dart';
+import 'package:mordakte/handgriffe/faehrte_spiel.dart';
+import 'package:mordakte/handgriffe/landkarte.dart';
+import 'package:mordakte/handgriffe/landkarte_spiel.dart';
+import 'package:mordakte/handgriffe/scherenschnitt.dart';
+import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
+import 'package:mordakte/handgriffe/stoppuhr.dart';
+import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischdecken.dart';
 import 'package:mordakte/handgriffe/tischdecken_spiel.dart';
 import 'package:mordakte/handgriffe/zweimonde.dart';
@@ -801,6 +813,171 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'faehrte') {
+        final zustand = t.state(find.byType(Faehrte)) as dynamic, spiel = zustand.spiel as FaehrteSpiel, plan = zustand.plan as Hofplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        final maus = await t.startGesture(plan.zu(spiel.licht) * u);
+        for (final (i, spur) in spiel.spuren.indexed) {
+          for (final (k, a) in spur.drucke.indexed) {
+            await maus.moveTo((plan.zu(a.ort) + const Offset(0, 4)) * u);
+            await _ruhe(t, 4);
+            if (i == 0 && k == spur.drucke.length * 2 ~/ 3) await _bild(t, '${id}_01');
+          }
+          await _ruhe(t, 12);
+        }
+        await _bild(t, '${id}_02');
+        await maus.up();
+        for (final (i, spur) in spiel.spuren.indexed) {
+          if (!spur.muss) continue;
+          final d = spur.drucke, m = d.length ~/ 5, k = m + (d[m].links ? 0 : 1);
+          await t.tapAt(plan.zu(d[k].ort) * u);
+          await _ruhe(t, 14);
+          if (i == 0) await _bild(t, '${id}_03');
+          await t.tapAt(plan.zu(d[k].ort) * u);
+          await _ruhe(t, 6);
+        }
+        if (spiel.phase == Faehrtenphase.suche) {
+          final such = await t.startGesture(plan.zu(spiel.zellen.first) * u);
+          for (final (i, o) in spiel.zellen.indexed) {
+            await such.moveTo((plan.zu(o) + const Offset(0, 4)) * u);
+            await _ruhe(t, 4);
+            if (i == spiel.zellen.length ~/ 2) await _bild(t, '${id}_04');
+          }
+          await such.up();
+          await _ruhe(t, 6);
+        }
+        if (spiel.phase == Faehrtenphase.folge) {
+          final schild = await t.startGesture((zustand.schildplatz(0) as Offset) * u);
+          await schild.moveBy(const Offset(12, 0));
+          await schild.moveTo(plan.zu(spiel.spuren[0].drucke[3].ort) * u);
+          await _ruhe(t, 12);
+          await _bild(t, '${id}_05');
+          await schild.up();
+          await _ruhe(t, 6);
+        }
+        if (spiel.phase == Faehrtenphase.wo) {
+          await _ruhe(t, 20);
+          await _bild(t, '${id}_06');
+          await t.tapAt(plan.zu(FaehrteSpiel.tueren[spiel.wo]!) * u);
+        }
+        for (var i = 0; i < 12; i++) {
+          await _ruhe(t, 10);
+          if (spiel.laufspur == spiel.laeufe.length - 1 && spiel.schritte > 7) break;
+        }
+        await _bild(t, '${id}_07');
+        for (var i = 0; i < 40 && !spiel.fertig; i++) {
+          await _ruhe(t, 20);
+        }
+        await _bild(t, '${id}_08');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'landkarte') {
+        final zustand = t.state(find.byType(Landkarte)) as dynamic, spiel = zustand.spiel as LandkarteSpiel, plan = zustand.plan as Kartenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final (i, z) in spiel.zeichen.indexed) {
+          if (z.fehlt) continue;
+          for (final (j, o) in (z.weg.isEmpty ? z.orte : [z.weg.first]).indexed) {
+            final g = await t.startGesture(plan.schilder[i].center * u);
+            await _ruhe(t, 2);
+            await g.moveTo(plan.zu(o) * u);
+            await _ruhe(t, 6);
+            if (j == 0) await _bild(t, '${id}_0${n++}');
+            await g.up();
+            await _ruhe(t, 6);
+          }
+          if (z.weg.isEmpty) continue;
+          final g = await t.startGesture(plan.zu(z.weg.first) * u);
+          for (var s = 0.0; spiel.unterwegs != null; s += 3) {
+            await g.moveTo(plan.zu(z.bei(s)) * u);
+            await _ruhe(t, 5);
+          }
+          await g.up();
+          await _ruhe(t, 6);
+        }
+        await _ruhe(t, 60);
+        final g = await t.startGesture(plan.schilder[spiel.zeichen.indexOf(spiel.uebrig)].center * u);
+        await g.moveTo(plan.zu(const Offset(26, 1)) * u);
+        await g.up();
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_07');
+        final oben = zustand.fetzenort as Offset, h = await t.startGesture(plan.zu(oben + const Offset(0, 2)) * u);
+        for (var i = 1; i < 14; i++) {
+          await h.moveTo(plan.zu(oben + Offset(0, 2.0 + i)) * u);
+          await _ruhe(t, 2);
+        }
+        await h.up();
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_08');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'scherenschnitt') {
+        final zustand = t.state(find.byType(Scherenschnitt)) as dynamic, spiel = zustand.spiel as ScherenSpiel, plan = zustand.plan as Scherenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (var i = 0; i < spiel.namen.length; i++) {
+          await t.tapAt(plan.sitz[i] * u);
+          await _ruhe(t, 12);
+          if (i == 4) await _bild(t, '${id}_01');
+        }
+        await _ruhe(t, 200);
+        await _bild(t, '${id}_02');
+        final n = spiel.umriss.length;
+        for (var teil = 0; teil < 3 && !spiel.geschafft; teil++) {
+          final g = await t.startGesture(plan.zu(spiel.schere) * u);
+          final bis = n * (teil + 1) ~/ 3;
+          for (var i = (spiel.weg / ScherenSpiel.je).floor(); i <= bis + 6 && !spiel.geschafft; i += 4) {
+            await g.moveTo(plan.zu(spiel.umriss[i % n] + Offset(1.4 * math.sin(i * 0.21), 1.4 * math.cos(i * 0.3))) * u);
+            await _ruhe(t, 4);
+          }
+          if (teil < 2) await _bild(t, '${id}_0${3 + teil}');
+          await g.up();
+          await _ruhe(t, 4);
+        }
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_05');
+        await _ruhe(t, 90);
+        await _bild(t, '${id}_06');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'stoppuhr') {
+        final zustand = t.state(find.byType(Stoppuhr)) as dynamic, spiel = zustand.spiel as StoppuhrSpiel, plan = zustand.plan as Wandplan, u = zustand.einheit as double;
+        Future<void> bis(double wann) async {
+          for (var i = 0; i < 400 && (spiel.t < wann || spiel.t > wann + 1); i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        await bis(StoppuhrSpiel.vorlauf + 0.1);
+        await t.tapAt(plan.ort[spiel.werke.first.art]!.center * u);
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_01');
+        for (final (i, w) in spiel.werke.skip(1).indexed) {
+          if (i == 2) {
+            await _ruhe(t, 40);
+            await bis(StoppuhrSpiel.vorlauf + 0.1);
+            await t.tapAt(plan.ort[spiel.werke.first.art]!.center * u);
+          }
+          await bis(StoppuhrSpiel.vorlauf + w.nach + 0.1);
+          await t.tapAt(plan.ort[w.art]!.center * u);
+          await _ruhe(t, 4);
+          await _bild(t, '${id}_0${i + 2}');
+        }
+        await _ruhe(t, 200);
+        await _bild(t, '${id}_08');
+        await t.tapAt(plan.ort[spiel.werk(spiel.wem).art]!.center * u);
+        await _ruhe(t, 80);
+        await _bild(t, '${id}_09');
+        expect(spiel.geschafft, isTrue);
         return;
       }
       if (s['handgriff'] == 'tischdecken') {

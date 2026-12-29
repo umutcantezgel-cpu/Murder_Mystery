@@ -44,6 +44,18 @@ enum HandgriffArt {
   /// Einen Tisch decken und in den Fenstern des Hauses nachsehen, für wie viele.
   tischdecken,
 
+  /// Mit der Stoppuhr messen, welche Uhr wem hinterhergeht (`stoppuhr_spiel.dart`).
+  stoppuhr,
+
+  /// Die Zeichen einer Legende auf einer alten Karte wiederfinden, bis eines übrig bleibt (`landkarte_spiel.dart`).
+  landkarte,
+
+  /// Einen Umriss aus schwarzem Papier schneiden, möglichst ohne abzusetzen (`scherenschnitt_spiel.dart`).
+  scherenschnitt,
+
+  /// Nachts mit der Laterne Spuren im Schnee lesen (`faehrte_spiel.dart`).
+  faehrte,
+
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,
 
