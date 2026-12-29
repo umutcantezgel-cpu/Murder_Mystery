@@ -198,9 +198,20 @@ class Stadtleben extends ChangeNotifier {
     }
   }
 
+  /// Wen der Detektiv gerade besuchen will, im Notizbuch ausgesucht. Geht jedem Gefallen vor, bis man miteinander
+  /// gesprochen hat oder die Person nicht mehr unterwegs ist.
+  String? get besuch => _besuch != null && planVon(_besuch!) == null ? null : _besuch;
+  String? _besuch;
+  void besuche(String? wer) {
+    if (_besuch == wer) return;
+    _besuch = wer;
+    notifyListeners();
+  }
+
   Gefallen? get verfolgt => stand.verfolgt == null ? offene.firstOrNull : offene.where((g) => g.id == stand.verfolgt).firstOrNull ?? offene.firstOrNull;
 
   void verfolge(String id) {
+    _besuch = null;
     stand.verfolgt = id;
     _sichere();
   }
@@ -212,6 +223,7 @@ class Stadtleben extends ChangeNotifier {
   Gefallen? bitteVon(String wer) => !kennt(wer) || stand.bittenTag == stand.tag && stand.bitten >= bittenAmTag ? null : stadt.gefallen.where((g) => g.von == wer && !stand.offen.containsKey(g.id) && !stand.erledigt.contains(g.id) && alle(g.wenn)).firstOrNull;
 
   void nimmAn(Gefallen g) {
+    _besuch = null;
     stand
       ..bitten = stand.bittenTag == stand.tag ? stand.bitten + 1 : 1
       ..bittenTag = stand.tag

@@ -87,6 +87,32 @@ void main() {
     await p.schliesse();
   });
 
+  testWidgets('Aus dem Notizbuch zu einer Person hingehen', (t) async {
+    t.view.physicalSize = const Size(1280, 720);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final p = await Altstadtprobe.oeffne(t);
+    await p.warteAuf(find.byKey(const ValueKey('los')));
+    MordakteGame spiel() => t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
+    await bisDerOrtSteht(t, spiel);
+    await p.hinaus();
+    p.seite.notizbuch();
+    await p.warte();
+    await p.tippe('blatt-1');
+    await p.tippe('wer-berta');
+    await p.tippe('hingehen');
+    expect(p.seite.auflage, Auflagenart.keine);
+    expect(find.byKey(const ValueKey('besuch')), findsOneWidget);
+    expect(spiel().tippWeg, isNotNull, reason: 'die Figur läuft gleich los');
+    final gespraech = find.byKey(const ValueKey('gespraech-weiter'));
+    for (var i = 0; i < 900 && gespraech.evaluate().isEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(gespraech, findsOneWidget);
+    expect(p.seite.leben!.besuch, isNull);
+    await p.schliesse();
+  });
+
   testWidgets('Antworten mit Ziffern, umblättern mit Ziffern, eine gehörte Geschichte nachlesen', (t) async {
     t.view.physicalSize = const Size(1280, 720);
     t.view.devicePixelRatio = 1;

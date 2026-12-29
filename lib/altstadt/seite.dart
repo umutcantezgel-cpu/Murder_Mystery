@@ -181,6 +181,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     unawaited(_karte?.dispose());
     leben?.dispose();
     _stimmen.dispose();
+    _losgehen.dispose();
     super.dispose();
   }
 
@@ -188,6 +189,15 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void notizbuch() {
     _blatt = leben!.faelle.verfolgt ? Notizbuch.fallblatt : 0;
     auf(Auflagenart.notizbuch);
+  }
+
+  final _losgehen = ValueNotifier(0);
+
+  /// Notizbuch zu und hin zu [wer].
+  void _besuche(String wer) {
+    leben!.besuche(wer);
+    auf(Auflagenart.keine);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _losgehen.value++);
   }
 
   void auf(Auflagenart a) {
@@ -238,6 +248,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           final s = leben!.stadt.passanten;
           return rede(Gespraech([(wer: wer, text: s[(wer.hashCode + leben!.stand.tag * 5 + leben!.stand.zeit) % s.length], wenn: null)]));
         }
+        if (leben!.besuch == wer) leben!.besuche(null);
         rede(leben!.sprich(wer));
       case Ansehen(:final was):
         _betrachte(was.name, leben!.ansehen(was), sitz: was.sitz, mehr: _mehrMit(was));
@@ -570,6 +581,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                           : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                       umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                       ersteSchritte: true,
+                      losgehen: _losgehen,
                       vorhang: MLadevorhang(akte: _stadtbild.$1, bild: _stadtbild.$2, text: _frei ? L.of(context).beschattung_laedt : null),
                     ),
                   ),
@@ -603,6 +615,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           onHinaus: _zurueck,
           zettel: _zettel != null
               ? KopfZettel([_zettel!], key: ValueKey(_zettel))
+              : b.besuch != null
+              ? KopfZettel([l.altstadt_besuch(Fallbuch.gebeugt(b.stadt.leute[b.besuch]!.name))], key: const ValueKey('besuch'), onTap: notizbuch)
               : b.faelle.verfolgt
               ? _Fallzeile(b, onTap: notizbuch)
               : b.verfolgt == null
@@ -700,7 +714,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     Auflagenart.ansehen => _ansehTafel(context),
     Auflagenart.buero => _buero(context),
     Auflagenart.gehen => _gehen(context),
-    Auflagenart.notizbuch => Notizbuch(leben: leben!, blatt: _blatt, onZu: () => auf(Auflagenart.keine)),
+    Auflagenart.notizbuch => Notizbuch(leben: leben!, blatt: _blatt, onZu: () => auf(Auflagenart.keine), onHin: _besuche),
     Auflagenart.handgriff => ColoredBox(
       color: MFarben.von(context).grund,
       child: HandgriffSzene(

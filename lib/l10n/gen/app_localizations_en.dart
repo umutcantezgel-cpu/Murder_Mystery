@@ -10062,6 +10062,22 @@ class LEn extends L {
       'Your first picture will soon be stuck in here. Take the camera out with you.';
 
   @override
+  String get altstadt_buch_noch_nichts =>
+      'No story yet. Have a chat, and what you hear will be written down here.';
+
+  @override
+  String get altstadt_buch_nichts_erledigt =>
+      'This is where you note down what is done.';
+
+  @override
+  String get altstadt_hingehen => 'Go there';
+
+  @override
+  String altstadt_besuch(String wer) {
+    return 'You want to see $wer.';
+  }
+
+  @override
   String get altstadt_buch_gehoert => 'What you have heard';
 
   @override

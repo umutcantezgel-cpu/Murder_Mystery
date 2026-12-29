@@ -10101,6 +10101,22 @@ class LDe extends L {
       'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.';
 
   @override
+  String get altstadt_buch_noch_nichts =>
+      'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.';
+
+  @override
+  String get altstadt_buch_nichts_erledigt =>
+      'Hier trägst du ein, was geschafft ist.';
+
+  @override
+  String get altstadt_hingehen => 'Hingehen';
+
+  @override
+  String altstadt_besuch(String wer) {
+    return 'Du willst zu $wer.';
+  }
+
+  @override
   String get altstadt_buch_gehoert => 'Was du gehört hast';
 
   @override

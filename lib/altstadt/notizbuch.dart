@@ -46,9 +46,12 @@ class TagSchild extends StatelessWidget {
 
 /// Was der Detektiv sich merkt: Gefallen, Leute, das Stadtalbum und die Tasche.
 class Notizbuch extends StatefulWidget {
-  const Notizbuch({super.key, required this.leben, required this.onZu, this.blatt = 0});
+  const Notizbuch({super.key, required this.leben, required this.onZu, this.onHin, this.blatt = 0});
   final Stadtleben leben;
   final VoidCallback onZu;
+
+  /// Schickt den Detektiv zu einer Person, die gerade unterwegs ist.
+  final void Function(String wer)? onHin;
 
   /// Womit es aufgeht (Bildwerkstatt).
   final int blatt;
@@ -201,6 +204,7 @@ class _NotizbuchState extends State<Notizbuch> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Buchtitel(l.altstadt_erledigt(b.stadt.gefallen.length, fertig.length)),
+        if (fertig.isEmpty) Text(l.altstadt_buch_nichts_erledigt, style: _hand.copyWith(color: MDruck.tinteBlau.withValues(alpha: 0.7))),
         for (final g in fertig.reversed)
           Padding(
             padding: const EdgeInsets.only(bottom: MMass.s8),
@@ -318,6 +322,15 @@ class _NotizbuchState extends State<Notizbuch> {
             ),
           ],
         ),
+        if (kennt && wann != null && wann.tage == 0 && wann.zeit == b.stand.zeit)
+          if (widget.onHin case final hin?) ...[
+            const SizedBox(height: MMass.s16),
+            MKnopf(key: const ValueKey('hingehen'), text: l.altstadt_hingehen, icon: Icons.directions_walk_rounded, art: MKnopfArt.zweit, onPressed: () => hin(m.id)),
+          ],
+        if (kennt && gehoert.isEmpty) ...[
+          const SizedBox(height: MMass.s24),
+          Text(l.altstadt_buch_noch_nichts, style: _hand.copyWith(color: MDruck.tinteBlau.withValues(alpha: 0.7))),
+        ],
         if (gehoert.isNotEmpty) ...[
           const SizedBox(height: MMass.s20),
           Buchtitel(l.altstadt_buch_gehoert),
