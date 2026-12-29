@@ -6,7 +6,7 @@ Der Weg vom Konto bis zur Veröffentlichung. Alles, was ohne Konto geht, liegt f
 |---|---|
 | Bilder für Shop und Bibliothek | `steam/bilder/` (neu zeichnen: `tool/steam/bilder.mjs`) |
 | Screenshots, 1920 × 1080 | `node tool/steam/screenshots.mjs` nach einem Web-Build |
-| Trailer, 1920 × 1080, 59 Sekunden | `node tool/steam/trailer/bauen.mjs`, Ergebnis in `build/trailer/` |
+| Drei Filme, 1920 × 1080: Trailer (59 s), Spielszenen (53 s), Partyspiele (51 s) | `node tool/steam/trailer/bauen.mjs`, `spielszenen.mjs`, `partyspiele.mjs`, Ergebnis in `build/trailer/` |
 | Texte für die Shopseite, Deutsch und Englisch | `steam/texte/` |
 | Antworten für Inhaltsumfrage, KI-Angabe und Alter | `steam/inhaltsumfrage.md` |
 | Builds für Windows, Linux/Steam Deck und macOS | Lauf „PC-Builds (Steam)“ in GitHub Actions |
@@ -65,7 +65,7 @@ Shop filtern können). Ankreuzen, was wirklich stimmt:
 | Camera Comfort | ja | „Weniger Bewegung“ kürzt Blenden und Fahrten und schaltet das Flackern ab. Wackelnde Kamera gibt es nicht. |
 | Keyboard Only, Mouse Only | ja | Beides trägt durch einen ganzen Abend |
 | Touch Only | ja | Dieselbe Bedienung wie am Handy; einmal am Steam Deck nachsehen |
-| Playable without Quick Time Events | ja | Es gibt keine |
+| Playable without Quick Time Events | ja | Im Krimi gibt es keine. „Auf Sendung“ und „Kurbel und Klavier“ gehen nach Takt, lassen sich aber geduldig stellen, das Klavier spielt auf Wunsch von selbst |
 | Playable at Your Own Pace | ja | Die Rundenuhr erinnert nur und lässt sich anhalten |
 | Narrated Game Menus, Playable without Vision | nein | Knöpfe sind für Bildschirmleser beschriftet, mit einem echten hat es am PC aber noch niemand geprüft |
 | Color Alternatives, Contrast Controls, Captions, Subtitle Options | nein | Nicht einstellbar. Alles Gesprochene steht immer auch als Text da. |
@@ -93,7 +93,9 @@ unter Community → Events & Announcements einsetzen.
 60 Bilder je Sekunde, H.264 mit AAC und mindestens 5.000 Kbit/s. `bauen.mjs` spielt dreizehn Szenen im echten Spiel nach, Bild
 für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten stehen in `tool/steam/trailer/szenen.dart`;
 `node tool/steam/trailer/bauen.mjs 11_anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Für Englisch steht `SPRACHE=en` davor. Der Täter darf nie zu
-sehen sein.
+sehen sein. `spielszenen.mjs` und `partyspiele.mjs` arbeiten genauso, ihre Szenen stehen in den gleichnamigen `.dart`-Dateien.
+Reihenfolge auf der Shopseite: Trailer, Spielszenen, Partyspiele. `NEBENEINANDER=1` davor nimmt eine Szene nach der anderen auf,
+wenn nur wenig Speicher frei ist.
 
 **Soundtrack (freiwillig):** Drei Teile mit 22, 20 und 27 Stücken liegen als MP3 und FLAC fertig bereit. Steam führt es als eigene
 [Soundtrack-App](https://partner.steamgames.com/doc/store/application/soundtrackapp), angelegt über das Spiel in Steamworks.

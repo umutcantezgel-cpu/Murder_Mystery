@@ -1,0 +1,190 @@
+titel Der letzte Buchstabe // The Last Letter
+folge Das erste Lied // The First Song
+plakat 4 50
+zeichen Y
+ende Geschnitten, bewegt und erfunden von Vilma Sárkány // Cut, moved and imagined by Vilma Sárkány
+leuchttisch 3 36 1 16 8 3
+falsch 3 68
+falsch 3 14
+
+== davor
+ort strasse
+erzaehler: Samstag, der zweiundzwanzigste Dezember. Es schneit auf die Lichterkette, und die Leute stehen bis zur Kirche. // Saturday, the twenty-second of December. Snow is falling on the string of lights, and the queue reaches the church.
+ort kassa
+melzer: Reihe eins, die Mitte, für mich. Die Presse links, der Blumenkorb rechts. // Row one, centre, for me. The press on the left, the flowers on the right.
+kment: Reihe eins ist für Kinder, Herr Direktor. Die Mitte ist schon vergeben. An einen Kater. // Row one is for children, Director. The centre is taken. By a cat.
+ort kabine
+kratochwil: Der letzte Schnipsel. Wir kleben ihn heute vor der Vorstellung ein, nicht danach. Es ist Weihnachten. // The last snippet. Tonight we splice it in before the show, not after. It's Christmas.
+leni: Und wenn der Direktor aufspringt? // And if the Director jumps up?
+kratochwil: Dann ist es dunkel, und ich habe die Tür zugesperrt. // Then it will be dark, and I will have locked the door.
+ort dahinter
+poldi: Hören Sie. Es ist das letzte Mal, dass ich hinter dieser Leinwand stehe. Spielen Sie so, dass man es bis zum Radio hört. // Listen. This is the last time I'll be standing behind this screen. Play so they can hear it all the way to the radio station.
+
+== szene turm nacht
+karte Zuletzt führt jede Treppe auf denselben Turm. // In the end, every staircase leads up the same tower.
+laenge 88
+will kampf 3 drama 3 gefahr 2 sturm 2
+pult gewitter entertainer morgen
+schnee 0-88
+figur uhu 0.76 <
+figur nachtigall -0.05 >
+ding letztes=kaestchen 0.5
+0-70 uhu haelt letztes
+0-10 nachtigall schleicht x 0.24
+10 nachtigall droht
+12 uhu lacht
+! 16 donner
+18-24 nachtigall laeuft x 0.56
+22 uhu droht
+24 nachtigall greift
+! 28 hand_eisen
+28-32 nachtigall springt x 0.7 y 0.3
+32-34 nachtigall springt x 0.92 y 0 <
+34 uhu erschrickt >
+36 nachtigall greift <
+! 40 hand_eisen
+40 uhu greift
+44-50 uhu geht x 0.5 <
+50 uhu droht >
+50 nachtigall kniet
+! 54 donner
+56 uhu lacht
+60 nachtigall steht
+wirbel 64-70
+70-78 letztes x 0.7 y 0.4 dreh 360
+70 uhu erschrickt
+70 nachtigall greift
+78-80 letztes x 0.8 y 0.2
+! 80 rasten
+80-88 nachtigall haelt letztes
+82 uhu kniet
+blende nachtigall
+
+== szene turm gruen
+karte Vierhundert Kästchen und ein Schlüssel. // Four hundred little boxes and one key.
+laenge 72
+will triumph 3 freude 2 drama 2 liebe 1
+pult tell trauermarsch graf
+figur dohle 0.1 >
+figur spatz 0.26 >
+figur elster 0.9 <
+figur nachtigall 0.52 >
+figur uhu 1.05 <
+ding schluessel 0.5
+ding eins=kaestchen 0.62 y 0
+ding zwei=kaestchen 0.7 y 0
+ding drei=kaestchen 0.66 y 0.09
+0-30 nachtigall haelt schluessel
+0 nachtigall kniet
+! 6 schlossauf
+6 eins weg
+voegel 6-72
+10 spatz springt
+12 spatz tanzt
+! 14 schlossauf
+14 zwei weg
+16 elster fuehlt
+! 22 schlossauf
+22 drei weg
+22 dohle dirigiert
+24 nachtigall steht
+wirbel 28-34
+34 elster dirigiert
+! 34 bunt_tusch
+36 uhu greift
+38 uhu weint
+44 spatz lacht
+48 elster tanzt
+52 nachtigall lauscht
+58-70 uhu geht x 1.4 >
+60 nachtigall fuehlt
+blende elster
+
+== szene dach gold
+karte Und am Morgen hat die ganze Stadt etwas zu sagen. // And in the morning, the whole city has something to say.
+laenge 80
+will morgen 3 freude 3 gewusel 1 fest 2
+pult morgen erlkoenig toccata
+kamera 0-70 1.2
+voegel 0-80
+figur dame=pfau 0.3 >
+figur herr=kranich 0.62 <
+figur waechter=gaenserich 1.0 >
+figur spatz 1.3 <
+figur habicht 1.7 <
+ding zeitung 0.5
+0 dame dirigiert
+! 4 bunt_glueck
+8 herr lacht
+12 dame tanzt
+12 herr tanzt
+20 waechter dirigiert
+! 24 eigen_pfiff
+24 waechter lacht
+24 spatz tanzt
+30-60 spatz haelt zeitung
+32-44 spatz laeuft x 1.5
+44 spatz winkt
+48 habicht lacht
+! 52 turmglocke
+54 habicht horcht
+60 habicht fuehlt
+66 spatz zeigt >
+blende habicht
+
+== szene oper rot
+karte Zuletzt singt sie selbst. Es ist ihr erstes Lied. Es hat zwölf Buchstaben. // At last she sings herself. It is her first song. It has twelve letters.
+laenge 96
+will triumph 3 liebe 3 freude 3 fest 2
+pult nachtigall trauermarsch bergkoenig
+figur nachtigall 0.5 >
+figur habicht 0.14 >
+figur elster 0.86 <
+figur spatz 0.26 >
+figur dohle 0.74 <
+0 nachtigall verbeugt
+6 nachtigall fuehlt
+pause 10-14
+14 nachtigall dirigiert
+! 14 bunt_glueck
+voegel 14-96
+20 habicht lauscht
+24 elster fuehlt
+28 spatz tanzt
+nah 32-48 nachtigall 1.9
+48 dohle weint
+52 spatz fuehlt
+56 habicht verbeugt
+wirbel 60-68
+68 nachtigall dirigiert
+! 68 bunt_tusch
+konfetti 68-96
+70 spatz tanzt
+70 elster tanzt
+70 dohle tanzt
+74 habicht tanzt
+80 nachtigall lacht
+88 nachtigall verbeugt
+! 88 bunt_applaus
+blende nachtigall
+
+== danach
+ort saal
+melzer: Da stand ein Name! In meinem Film! Zwölfmal ein Buchstabe, die ganze Leinwand voll! // There was a name! In my film! Twelve letters, one after another, all over the screen!
+kalmus: Dreihundert Leute haben ihn laut mitgelesen, Herr Direktor. Im Chor. Ich habe mitgeschrieben. // Three hundred people read it out loud, Director. In chorus. I wrote it down.
+melzer: Es gibt einen Vertrag! Paragraf sieben! // There is a contract! Paragraph seven!
+kment: Schneiden Sie ihr einen Vogel, Herr Direktor. Hier ist Papier, hier ist eine Schere. Dann reden wir über Paragrafen. // Cut her a bird, Director. Here is paper, here are scissors. Then we will talk about paragraphs.
+erzaehler: Es wird sehr still. Man hört nur, wie ein Pelzkragen den Mittelgang hinaufgeht. // It becomes very quiet. All you can hear is a fur collar walking up the aisle.
+vilma: Darf ich aufstehen? Ich sitze jetzt seit zwölf Wochen. // May I stand up? I have been sitting for twelve weeks.
+erzaehler: Reihe drei, Platz eins, steht auf. Und dann steht der ganze Saal. // Row three, seat one, stands up. And then the whole house is standing.
+
+== schluss
+ort dahinter
+poldi: Leni, warte. Ich muss dir etwas vorspielen. Es ist eine Säge. // Leni, wait. I have to play you something. It's a saw.
+leni: Um Gottes willen, ist da ein Hund eingeklemmt? // Good heavens, has a dog got stuck somewhere?
+poldi: Nein. Das war ein Antrag. // No. That was a proposal.
+leni: Dann spiel ihn noch einmal. Aber langsamer, damit ich Ja sagen kann. // Then play it again. But slower, so I can say yes.
+ort saal
+kratochwil: Herr Poldi, nehmen Sie die Dose mit zum Radio. Da passt etwas hinein, das man nicht wegwerfen kann. // Mr. Poldi, take the tin with you to the radio. There is room in it for something you can't throw away.
+vilma: Ich mache im Frühjahr einen eigenen Film. Mit meinem Namen vorne drauf. Er braucht ein Klavier, das wartet, wenn ich warte. // I am making a film of my own in the spring. With my name at the front. It needs a piano that waits when I wait.
+kment: Unter der Woche wird bei uns geredet. Samstags nicht. Samstags spielen Sie. // On weekdays we have talking. Not on Saturdays. On Saturdays, you play.

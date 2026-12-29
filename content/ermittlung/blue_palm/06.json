@@ -861,12 +861,11 @@
   },
   {
    "id": "r_funkbuch",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Alte Gewohnheit",
-   "text": [
-    "Frank schreibt den Wetterfunk mit, alle paar Minuten. Eine saubere Schrift. Welche drei Zeilen kann er gar nicht gehört haben?"
-   ],
+   "text": [],
    "hilfen": [
+    "Reib in ruhigen Bahnen. Nicht jede Zeile hat sich durchgedrückt.",
     "Wann ist der Mast gebrochen, und wann haben sie wieder gesendet?",
     "Alles dazwischen hat er sich ausgedacht."
    ],
@@ -874,19 +873,28 @@
     "Zehn, fünfzehn und zwanzig nach zwölf. Die Schrift ist dieselbe. Nur der Stift hat fester aufgedrückt.",
     "Er hat gelogen, als er allein war. In ein Heft, das niemand liest. So lügt einer, der es nicht gewohnt ist."
    ],
-   "loesung": [
-    2,
-    3,
-    4
-   ],
-   "optionen": [
-    "Zwanzig vor zwölf: Nordwind, Stärke zehn.",
-    "Fünf vor zwölf: Stärke elf, dreht nach Westen.",
-    "Zehn nach zwölf: Nordwest, Stärke elf.",
-    "Viertel nach zwölf: Nordwest, Stärke zwölf.",
-    "Zwanzig nach zwölf: unverändert.",
-    "Halb vier: Sender wieder da. Auge kommt."
-   ]
+   "szene": {
+    "titel": "Alte Gewohnheit",
+    "auftrag": "Reib über die nächste, leere Seite.",
+    "handgriff": "schraffur",
+    "format": "quer",
+    "text": "Zehn nach zwölf:\nStärke elf.\nViertel nach:\nStärke zwölf.\nZwanzig nach:\nunverändert.",
+    "stellen": [
+     {
+      "id": "fest",
+      "name": "Zehn nach zwölf",
+      "text": "Vorn im Heft steht der ganze Wetterfunk, alle paar Minuten eine Zeile, eine so sauber wie die andere. Durchgedrückt haben sich nur diese drei.",
+      "worte": "Zehn nach zwölf"
+     },
+     {
+      "id": "still",
+      "name": "Unverändert",
+      "text": "Seit zwei Minuten vor zwölf kam nur noch Rauschen. Bis halb vier. Das war tatsächlich unverändert.",
+      "worte": "unverändert"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schloss",

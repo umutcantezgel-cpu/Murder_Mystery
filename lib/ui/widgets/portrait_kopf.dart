@@ -110,7 +110,7 @@ extension _PortraetKopf on PortraitPainter {
       }
       _fleck(c, Offset(m.mitte, m.augenY - 4), 3.4, 2.4, warm, 0.3 * zorn);
     }
-    if (stirn > 0.3 || kummer > 0.3) {
+    if (!a.kind && (stirn > 0.3 || kummer > 0.3)) {
       final p = _stift(warm.withValues(alpha: 0.4 * math.max(stirn, kummer * 0.8)), 0.45);
       for (var i = 0; i < 3; i++) {
         final y = m.oben + 11.4 + i * 2.1, b = (kummer > stirn ? 3.4 : 6.4) - i * 0.5;
@@ -126,7 +126,9 @@ extension _PortraetKopf on PortraitPainter {
       for (final s in const [-1.0, 1.0]) {
         // Wangen schieben sich hoch, vom Nasenflügel läuft die Lachfalte.
         _fleck(c, Offset(m.mitte + s * m.abstand * 1.15, m.nasenY - 2.4), 4.4, 2.6, PortraitPainter._weiss, 0.15 * lachen * (s < 0 ? 1.2 : 0.5));
-        _falte(c, Offset(m.mitte + s * 3.7, m.nasenY - 0.6), Offset(m.mitte + s * 6.6, m.nasenY + 0.8), Offset(m.mitte + s * 7.0, m.mundY + 0.6), 0.34, warm.withValues(alpha: 0.6 * lachen));
+        _falte(c, Offset(m.mitte + s * 3.7, m.nasenY - 0.6), Offset(m.mitte + s * 6.6, m.nasenY + 0.8), Offset(m.mitte + s * 7.0, m.mundY + 0.6), 0.34, warm.withValues(alpha: (a.kind ? 0.2 : 0.6) * lachen));
+        // Kinder haben keine Krähenfüße.
+        if (a.kind) continue;
         final x = m.mitte + s * (m.abstand + 4.2);
         for (final d in const [-0.7, 0.5]) {
           c.drawLine(Offset(x, m.augenY + d), Offset(x + s * 1.5, m.augenY + d * 2.0), _stift(warm.withValues(alpha: 0.32 * lachen), 0.35));

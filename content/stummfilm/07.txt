@@ -1,0 +1,191 @@
+titel Mit Akzent // With an Accent
+folge Der Maskenball // The Masked Ball
+plakat 2 30
+zeichen Á
+leuchttisch 2 34 1 16 5 3
+falsch 2 16
+falsch 2 58
+
+== davor
+ort strasse
+erzaehler: Samstag, der siebzehnte November. Jemand hat die Tür zu Reihe drei mit einem Klavierhocker offen gehalten. // Saturday, the seventeenth of November. Somebody has propped open the door to row three with a piano stool.
+ort kassa
+leni: Sie ist da. Ich habe ihr das Programm gegeben und gesagt: Gute Unterhaltung, gnädige Frau. // She's here. I gave her the programme and said: Enjoy the film, madam.
+poldi: Und? // And?
+leni: Sie hat gesagt: Wir werden sehen, ob er mir noch gehört. Mehr nicht. // She said: We shall see whether it still belongs to me. Nothing more.
+kment: Sie hat „er“ gesagt. Der Film. // She meant the film.
+ort saal
+kalmus: Verzeihung. Ich sitze heute zum siebenten Mal hier und sehe zum siebenten Mal eine Figur, die denkt. Papier denkt nicht. Wer macht das? // Excuse me. This is my seventh evening here, and for the seventh time I am watching a figure think. Paper does not think. Who does this?
+kment: Bleiben Sie nach der Vorstellung, Herr Doktor. Und lesen Sie Buchstaben. // Stay after the show, Doctor. And read some letters.
+
+== szene salon gold
+karte Der Graf lädt zum Ball. Wer keine Maske trägt, fällt auf. // The Count is giving a ball. Anyone without a mask will be noticed.
+laenge 72
+will fest 3 liebe 2 freude 2
+pult donau graf erlkoenig
+figur dame=pfau 0.24 >
+figur herr=kranich 0.36 <
+figur habicht -0.1 >
+figur nachtigall 1.12 <
+figur uhu 0.86 <
+ding maske 0.5
+0-72 nachtigall haelt maske
+0-40 dame tanzt x 0.4
+0-40 herr tanzt x 0.52
+4 uhu verbeugt
+6-16 nachtigall geht x 0.74
+16 nachtigall verbeugt
+20-32 habicht geht x 0.24
+24 uhu lacht
+32 habicht horcht
+! 36 bunt_tusch
+40 dame verbeugt
+40 herr verbeugt
+40 habicht zeigt >
+44-60 dame tanzt x 0.3
+44-60 herr tanzt x 0.42
+48 nachtigall lacht
+56 habicht denkt
+60-70 nachtigall tanzt x 0.56
+konfetti 36-72
+blende nachtigall
+
+== szene salon rot
+karte Er kennt diese Schritte. Er ist ihnen über vierzig Dächer nachgelaufen. // He knows those steps. He has followed them over forty rooftops.
+laenge 80
+will liebe 3 geheimnis 3 kampf 1
+pult tango tell trauermarsch
+figur habicht 0.36 >
+figur nachtigall 0.62 <
+figur uhu 1.1 <
+ding maske 0.5
+0-60 nachtigall haelt maske
+0 habicht verbeugt
+4 nachtigall verbeugt
+8-28 habicht tanzt x 0.46
+8-28 nachtigall tanzt x 0.58
+28 habicht horcht
+28 nachtigall lauscht
+nah 28-40 habicht 2
+32-52 habicht tanzt x 0.36
+32-52 nachtigall tanzt x 0.48
+! 44 regung_seide
+52 habicht greift
+pause 54-58
+60 nachtigall fuehlt
+60-64 maske x 0.5 y 0
+64 habicht fuehlt
+68-76 uhu schleicht x 0.9
+70 nachtigall erschrickt
+! 70 bunt_schlag
+74-80 nachtigall laeuft x -0.2 <
+blende habicht
+
+== szene keller gruen
+karte Der Diener zeigt ihr den Weg in den Keller. Diener sind höflich. Falltüren auch. // The butler shows her the way to the cellar. Butlers are polite. So are trapdoors.
+laenge 72
+will gruft 3 gefahr 3 schleichen 2 geheimnis 2
+pult toccata cancan morgen
+figur diener=kranich 0.3 >
+figur nachtigall 0.08 >
+ding laterne 0.5
+ding falle=falltuer 0.78
+ding tisch 1.02
+0-72 diener haelt laterne
+0-16 diener geht x 0.6
+2-18 nachtigall schleicht x 0.4
+! 12 tuer_quietsch
+18 nachtigall horcht
+20 diener verbeugt
+26 diener zeigt >
+30-40 nachtigall schleicht x 0.78
+40 nachtigall denkt
+wirbel 42-46
+! 46 tisch_kette
+46 nachtigall erschrickt
+46-48 nachtigall faellt y -0.5
+48 diener lacht
+52 diener verbeugt
+56-68 diener geht x -0.2 <
+blende diener
+
+== szene keller nacht
+karte Ganz unten steht ein Regal bis zur Decke. Darin wohnt eine ganze Stadt und schweigt. // At the very bottom stands a shelf up to the ceiling. A whole city lives in it and keeps silent.
+laenge 72
+will drama 3 trauer 2 nacht 2 erinnerung 2
+pult schwanensee automobil entertainer
+figur nachtigall 0.3 >
+figur spatz 1.05 <
+ding eins=kaestchen 0.56 y 0
+ding zwei=kaestchen 0.64 y 0
+ding drei=kaestchen 0.6 y 0.09
+ding vier=kaestchen 0.76 y 0
+ding laterne 0.5
+0 nachtigall liegt
+8 nachtigall sitzt
+14 nachtigall steht
+16-24 nachtigall geht x 0.44
+24 nachtigall lauscht
+! 28 aufhorchen
+nah 28-38 nachtigall 2
+30 nachtigall fuehlt
+40 nachtigall horcht
+40-52 spatz schleicht x 0.84
+40-72 spatz haelt laterne
+! 46 klopfen
+46 nachtigall erschrickt
+52 spatz winkt
+56-60 nachtigall geht x 0.52
+60 nachtigall kniet
+64 spatz zeigt >
+66-72 nachtigall traegt x 0.6
+blende nachtigall
+
+== szene salon rot
+karte Mitternacht. Alle Masken fallen, und eine Diebin steht im Licht. // Midnight. Every mask comes off, and a thief is standing in the light.
+laenge 72
+will verfolgung 3 drama 2 gewusel 2 kampf 2
+pult hummel wiegenlied gymnopedie
+figur nachtigall 0.46 >
+figur uhu 0.8 <
+figur habicht 0.2 >
+figur waechter=gaenserich 1.15 <
+figur dame=pfau 0.06 >
+wirbel 0-6
+6 uhu zeigt <
+! 6 bunt_schlag
+6 dame erschrickt
+8 nachtigall erschrickt
+12 habicht denkt
+14-22 waechter laeuft x 0.92
+20 uhu droht
+24-32 nachtigall laeuft x 0.3 <
+32 habicht greift
+36 habicht verbeugt
+36-38 nachtigall springt x 0.14 y 0.2
+38-40 nachtigall springt x 0.02 y 0
+40-52 nachtigall laeuft x -0.3
+40-46 waechter laeuft x 0.4
+46-47 waechter faellt
+! 47 hand_porzellan
+47 waechter liegt
+48 habicht lacht
+54 uhu droht
+60 dame lacht
+konfetti 40-72
+blende habicht
+
+== danach
+ort saal
+leni: Sie hat mich etwas gefragt. Ob ich den Schnitt beim Tanzen gesehen habe. Ich habe Ja gesagt. Da hat sie sich bedankt. // She asked me something. Whether I saw the cut in the dance. I said yes. And she thanked me.
+novotny: Ihre Stimme ist aus Ungarn und wohnt seit zehn Jahren in der Leopoldstadt. // Her voice comes from Hungary and has lived across the canal for ten years.
+kalmus: Man hat mir einen Leuchttisch versprochen. // I was promised a light table.
+kratochwil: Hier entlang. Und bitte nichts loben, die Leiter ist wackelig. // This way. And please don't praise anything, the ladder is unsteady.
+
+== schluss
+ort leuchttisch
+kalmus: Ein A mit einem Strich darüber. Das ist kein Kratzer? // An A with a stroke above it. That is not a scratch?
+novotny: Das ist ein ungarisches Á. Lang und offen. Vilma Sá. // That is a Hungarian Á. Long and open. Vilma Sá.
+kalmus: Ich habe vierzig Zeilen über die Finger des Herrn Melzer geschrieben. Vierzig! // I have written forty lines about Mr. Melzer's fingers. Forty!
+kment: Sie dürfen neue schreiben, Herr Doktor. Aber erst, wenn wir den ganzen Namen haben. // You may write new ones, Doctor. But not until we have the whole name.
+kalmus: Ich werde warten. Das wird mir niemand glauben. // I shall wait. Nobody will ever believe that of me.

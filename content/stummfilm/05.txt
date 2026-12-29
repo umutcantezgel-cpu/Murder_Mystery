@@ -1,0 +1,167 @@
+titel Ein Vorname // A First Name
+folge Das Riesenrad // The Giant Wheel
+plakat 2 40
+zeichen A
+leuchttisch 1 35 1 16 9 3
+falsch 1 12
+falsch 1 54
+
+== davor
+ort strasse
+erzaehler: Samstag, der dritte November. Es regnet in Wien, und wer kein Dach hat, kauft eine Kinokarte. // Saturday, the third of November. It is raining in Vienna, and anyone without a roof buys a cinema ticket.
+ort kassa
+kment: Die Herrschaften tropfen mir den Teppich voll. Heute spielt der Film im Prater, vielleicht trocknen sie dabei. // They are dripping all over my carpet. Tonight's film is set in the amusement park, perhaps that will dry them.
+poldi: Ich bin heute ein Karussell, zwei Drehorgeln und ein Gewitter. Ich bräuchte vier Hände. // Tonight I am a carousel, two barrel organs and a thunderstorm. I could do with four hands.
+leni: Du hast zwei Füße. // You've got two feet.
+poldi: Mit den Füßen bin ich der Regen. // My feet are the rain.
+leni: Dann halte ich dir das Blech. Ich habe zwei Hände frei, solange keiner zu spät kommt. // Then I'll hold the tin sheet for you. My hands are free as long as nobody comes in late.
+ort saal
+kratochwil: Merken Sie etwas? Seit sie ihm hilft, kommen seine Donner pünktlich. // Have you noticed? Ever since she started helping him, his thunder has been on time.
+
+== szene prater gold
+karte Sonntag im Prater. Ganz Wien ist da, und der Rest verkauft Zuckerwatte. // Sunday at the fair. All of Vienna is here, and the rest is selling candyfloss.
+laenge 72
+will fest 3 freude 3 gewusel 2 komisch 2
+pult donau toccata trauermarsch
+kamera 10-60 0.8
+figur spatz 0.2 >
+figur waechter=gaenserich 0.7 <
+figur dame=pfau 1.5 <
+figur herr=habicht 1.72 <
+ding torte 0.5
+ding hund 0.02 >
+ding megafon 1.0 y 0.1
+0-30 waechter haelt torte
+0 spatz lacht
+4-14 spatz tanzt x 0.4
+8-20 hund x 0.46
+14 waechter verbeugt
+18-26 waechter tanzt x 0.86
+! 28 tisch_hupe
+28 waechter erschrickt
+30-60 hund haelt torte
+30-46 hund x 1.4
+32-44 waechter laeuft x 1.2
+34 spatz lacht
+40-56 spatz laeuft x 1.1
+44-46 waechter faellt
+! 46 tisch_kuebel
+46 waechter liegt
+48-60 dame tanzt x 1.36
+50 herr verbeugt
+52-60 herr tanzt x 1.52
+60 dame lacht
+64 waechter sitzt
+blende spatz
+
+== szene prater sepia
+karte Oben in der Gondel ist man ungestört. Meint der Graf. // Up in the gondola one is undisturbed. Or so the Count believes.
+laenge 80
+will geheimnis 3 gefahr 3 schleichen 2
+pult tango cancan entertainer
+figur uhu 0.66 <
+figur elster 0.86 <
+figur nachtigall 0.2 >
+ding kaestchen 0.5
+ding leiter 0.3
+0-50 elster haelt kaestchen
+0 uhu zeigt <
+6 elster verbeugt
+4-14 nachtigall schleicht x 0.3
+14-30 nachtigall klettert y 0.34
+20 uhu lacht
+30-40 nachtigall schleicht x 0.46
+! 34 ding_leiter
+34 uhu horcht
+36 nachtigall haengt
+pause 38-42
+42 uhu denkt
+46 elster greift
+50-80 uhu haelt kaestchen
+52 nachtigall lauscht
+56 uhu dirigiert
+nah 56-66 nachtigall 2
+68 elster zeigt <
+! 70 bunt_schlag
+70 uhu erschrickt
+70 nachtigall erschrickt
+74-80 nachtigall faellt y 0.1
+blende nachtigall
+
+== szene prater gruen
+karte Dann kommt das Gewitter, und das Rad bleibt stehen. Ganz oben. // Then the storm comes, and the wheel stops. At the very top.
+laenge 80
+will sturm 3 drama 3 kampf 2 gefahr 2
+pult gewitter donau brautchor
+regen 0-80
+figur nachtigall 0.42 > y 0.42
+figur uhu 0.86 < y 0.3
+figur habicht 0.1 >
+0 nachtigall haengt
+4 uhu lacht
+! 8 donner
+8-12 nachtigall haengt x 0.46
+14-22 habicht laeuft x 0.3
+22 habicht erschrickt
+24 habicht greift
+26-50 habicht klettert y 0.3
+! 28 donner
+28 uhu droht <
+32 nachtigall zittert
+36-40 nachtigall haengt x 0.4 y 0.36
+! 44 donner
+44 uhu lacht
+50-56 habicht klettert x 0.36 y 0.34
+wirbel 56-62
+62 habicht greift
+62-64 nachtigall steht y 0.34 <
+! 62 donner
+66 uhu droht
+70 uhu weg
+72 nachtigall fuehlt
+blende habicht
+
+== szene prater nacht
+karte Ein Kommissar reicht einer Diebin die Hand. Das steht in keiner Dienstvorschrift. // An inspector offers a thief his hand. There is no regulation covering that.
+laenge 72
+will liebe 3 nacht 2 abschied 2 erinnerung 1
+pult schwanensee automobil bergkoenig
+figur nachtigall 0.6 <
+figur habicht 0.36 >
+ding feder 0.5
+federn 30-72
+0 habicht greift
+6 nachtigall fuehlt
+10-16 habicht geht x 0.44
+14-20 nachtigall geht x 0.54 <
+20 nachtigall tanzt
+20 habicht tanzt
+20-36 nachtigall tanzt x 0.62
+20-36 habicht tanzt x 0.52
+nah 24-36 nachtigall 2
+40 habicht horcht <
+! 40 eigen_pfiff
+44 nachtigall erschrickt
+46-60 nachtigall laeuft x 1.2 >
+48-72 habicht haelt feder
+48 habicht erschrickt >
+56 habicht fuehlt
+66 habicht denkt
+blende habicht
+
+== danach
+ort saal
+leni: Die Dame hat geweint. Bei der Hand. Ganz ordentlich, mit Taschentuch. // The lady was crying. At the bit with the hand. Very properly, with a handkerchief.
+novotny: Und gelacht hat sie auch. Als der Hund die Torte genommen hat. Als hätte sie den Hund persönlich gekannt. // And she laughed as well. When the dog took the cake. As if she had known the dog personally.
+kment: Edison sitzt seit einer Stunde auf ihrem Sessel und rührt sich nicht. Der Kater sitzt sonst bei niemandem. // Edison has been on her seat for an hour and won't budge. That cat never sits with anyone.
+kratochwil: Fünfter Abend, fünfter Schnipsel. Gehen wir hinauf, bevor ich es ohne Sie tue. // Fifth evening, fifth snippet. Let us go upstairs before I do it without you.
+
+== schluss
+ort leuchttisch
+leni: A! V, I, L, M, A. Vilma! // A! V, I, L, M, A. Vilma!
+poldi: Eine Frau. // A woman.
+kment: Auf dem Plakat steht Melzer. Im Vorspann steht Melzer. Auf der Rechnung steht erst recht Melzer. // The poster says Melzer. The titles say Melzer. The invoice certainly says Melzer.
+kratochwil: Und auf dem Film steht Vilma. Ein Buchstabe je Folge, damit es keiner merkt. Außer dem, der ihn schneiden muss. // And the film says Vilma. One letter per episode, so that nobody notices. Except the man who has to cut it.
+novotny: Zwölf Folgen, fünf Buchstaben. Da kommt noch ein Nachname. // Twelve episodes, five letters. There is a surname still to come.
+leni: Soll ich sie einfach fragen? // Shall I just ask her?
+kment: Nein. Wer sich so gut versteckt, den fragt man nicht. Dem hält man die Tür auf. // No. When someone hides that well, you don't ask. You hold the door open.

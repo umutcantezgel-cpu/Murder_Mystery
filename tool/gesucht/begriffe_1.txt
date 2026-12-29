@@ -1,0 +1,251 @@
+=== tatort e | Am Tatort | At the Scene
+? Was in jedem Krimi herumliegt. | The things lying about in every mystery.
+Lupe | magnifying glass
+Fingerabdruck | fingerprint
+Kerzenleuchter | candlestick
+Fußspur | footprint
+Alibi | alibi
+Handschellen | handcuffs
+Geheimtür | secret door
+Schlüsselloch | keyhole
+Erpresserbrief | ransom note
+Testament | last will
+Lösegeld | ransom
+Taschenlampe | torch
+Zeugin | witness
+Phantombild | identikit picture
+Perücke | wig
+falscher Bart | false beard
+Tresor | safe
+Dietrich | skeleton key
+Sirene | siren
+Lügendetektor | lie detector
+Geheimschrift | secret code
+Zaubertinte | invisible ink
+Mausefalle | mousetrap
+Tagebuch | diary
+Beweis | evidence
+Verdacht | suspicion
+Versteck | hiding place
+Fluchtwagen | getaway car
+Strickleiter | rope ladder
+Trenchcoat | trench coat
+Sonnenbrille | sunglasses
+Fernglas | binoculars
+Kronleuchter | chandelier
+Standuhr | grandfather clock
+Ritterrüstung | suit of armour
+Gemälde | painting
+Perlenkette | pearl necklace
+Diamant | diamond
+Koffer | suitcase
+Telefonzelle | phone box
+Schreibmaschine | typewriter
+Brieföffner | letter opener
+Siegelring | signet ring
+Landkarte | map
+Kompass | compass
+Taschenuhr | pocket watch
+Spazierstock | walking stick
+Handschuh | glove
+Taschentuch | handkerchief
+Mantelknopf | coat button
+Schnürsenkel | shoelace
+Alarmanlage | burglar alarm
+Stromausfall | power cut
+Dachboden | attic
+Wendeltreppe | spiral staircase
+Zeitungsausschnitt | newspaper cutting
+Regenschirm | umbrella
+Schlüsselbund | bunch of keys
+Teppich | carpet
+Briefmarke | postage stamp
+
+=== leute e | Wer war es? | Whodunnit?
+? Leute, die immer verdächtig sind. | People who are always under suspicion.
+Butler | butler
+Gärtnerin | gardener
+Kommissar | inspector
+Taschendieb | pickpocket
+Detektivin | detective
+Richter | judge
+Anwältin | lawyer
+Nachtwächter | night watchman
+Briefträgerin | postwoman
+Schornsteinfeger | chimney sweep
+Leuchtturmwärter | lighthouse keeper
+Zahnärztin | dentist
+Uhrmacher | watchmaker
+Kapitänin | sea captain
+Pirat | pirate
+Königin | queen
+Hofnarr | court jester
+Ritter | knight
+Zauberer | magician
+Bauchrednerin | ventriloquist
+Clown | clown
+Seiltänzerin | tightrope walker
+Dirigent | conductor
+Opernsängerin | opera singer
+Schaffner | ticket inspector
+Lokführerin | train driver
+Pilot | pilot
+Astronautin | astronaut
+Taucher | diver
+Feuerwehrfrau | firefighter
+Bäcker | baker
+Köchin | cook
+Kellner | waiter
+Schneiderin | tailor
+Schuster | cobbler
+Friseurin | hairdresser
+Bürgermeister | mayor
+Lehrerin | teacher
+Bibliothekar | librarian
+Archäologin | archaeologist
+Imker | beekeeper
+Hebamme | midwife
+Tierärztin | vet
+Torwart | goalkeeper
+Schiedsrichterin | referee
+Babysitter | babysitter
+Schwiegermutter | mother-in-law
+Zwillinge | twins
+Nachbarin | neighbour
+Erbtante | rich aunt
+Geist | ghost
+Vampir | vampire
+Hexe | witch
+Meerjungfrau | mermaid
+Wahrsagerin | fortune teller
+Doppelgänger | double
+Spion | spy
+Schatzsucherin | treasure hunter
+Schlafwandler | sleepwalker
+Müllmann | bin man
+
+=== tiere e | Zeugen mit Fell | Furry Witnesses
+? Haben alles gesehen, sagen aber nichts. Manche haben auch Federn. | They saw everything and say nothing. Some have feathers.
+Kater | tomcat
+Papagei | parrot
+Eule | owl
+Fledermaus | bat
+Igel | hedgehog
+Eichhörnchen | squirrel
+Fuchs | fox
+Dachs | badger
+Maulwurf | mole
+Hamster | hamster
+Schildkröte | tortoise
+Schnecke | snail
+Regenwurm | earthworm
+Spinne | spider
+Elster | magpie
+Rabe | raven
+Taube | pigeon
+Specht | woodpecker
+Pfau | peacock
+Schwan | swan
+Gans | goose
+Pinguin | penguin
+Flamingo | flamingo
+Strauß | ostrich
+Elefant | elephant
+Giraffe | giraffe
+Nilpferd | hippo
+Nashorn | rhino
+Zebra | zebra
+Löwe | lion
+Affe | monkey
+Faultier | sloth
+Känguru | kangaroo
+Koala | koala
+Schnabeltier | platypus
+Eisbär | polar bear
+Walross | walrus
+Robbe | seal
+Delfin | dolphin
+Blauwal | blue whale
+Hai | shark
+Tintenfisch | octopus
+Seepferdchen | seahorse
+Krebs | crab
+Frosch | frog
+Krokodil | crocodile
+Chamäleon | chameleon
+Kamel | camel
+Lama | llama
+Esel | donkey
+Ziege | goat
+Schaf | sheep
+Dackel | sausage dog
+Pudel | poodle
+Meerschweinchen | guinea pig
+Stinktier | skunk
+Wildschwein | wild boar
+Glühwürmchen | firefly
+Mücke | mosquito
+Schmetterling | butterfly
+
+=== orte e | Fluchtorte | Hideouts
+? Irgendwo muss man sich ja verstecken. | You have to hide somewhere.
+Leuchtturm | lighthouse
+Burg | castle
+Bahnhof | railway station
+Flughafen | airport
+Speisewagen | dining car
+Zirkuszelt | circus tent
+Museum | museum
+Bibliothek | library
+Friedhof | graveyard
+Geisterbahn | ghost train
+Schwimmbad | swimming pool
+Sauna | sauna
+Aufzug | lift
+Heuboden | hayloft
+Baumhaus | treehouse
+Iglu | igloo
+Pyramide | pyramid
+Dschungel | jungle
+Wüste | desert
+einsame Insel | desert island
+U-Boot | submarine
+Heißluftballon | hot air balloon
+Riesenrad | Ferris wheel
+Zoo | zoo
+Bauernhof | farm
+Windmühle | windmill
+Brunnen | well
+Höhle | cave
+Vulkan | volcano
+Wasserfall | waterfall
+Campingplatz | campsite
+Jugendherberge | youth hostel
+Skilift | ski lift
+Berghütte | mountain hut
+Eisdiele | ice cream parlour
+Bäckerei | bakery
+Supermarkt | supermarket
+Flohmarkt | flea market
+Postamt | post office
+Rathaus | town hall
+Wartezimmer | waiting room
+Turnhalle | gym
+Klassenzimmer | classroom
+Fußballstadion | football stadium
+Opernhaus | opera house
+Kino | cinema
+Tonstudio | recording studio
+Fundbüro | lost property office
+Gefängnis | prison
+Kleiderschrank | wardrobe
+Badewanne | bathtub
+Hundehütte | kennel
+Speisekammer | pantry
+Gewächshaus | greenhouse
+Irrgarten | maze
+Tiefgarage | underground car park
+Autobahn | motorway
+Nordpol | North Pole
+Mond | Moon
+Kreuzfahrtschiff | cruise ship

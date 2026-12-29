@@ -89,12 +89,13 @@ class NachtpultState extends State<Nachtpult> {
       k.spiele('stift', laut: 0.7, nach: const Duration(milliseconds: 380));
       Haptics.medium();
     }
-    widget.stimme.sag([?f.dazu], warte: const Duration(milliseconds: 500));
+    final wort = '${switch (f.antwort) { Antwort.ja => l.hotel_ja, Antwort.nein => l.hotel_nein, Antwort.egal => l.hotel_egal }}.';
+    widget.stimme.sag([wort, ?f.dazu], warte: const Duration(milliseconds: 500));
     setState(() {
       _regung = (zahl: ++_zahl, antwort: f.antwort);
       _sage(
         f.dazu ?? '',
-        kopf: '${switch (f.antwort) { Antwort.ja => l.hotel_ja, Antwort.nein => l.hotel_nein, Antwort.egal => l.hotel_egal }}.',
+        kopf: wort,
         notiz: neu ? l.hotel_notiert(_z.funde[f.fund!]) : null,
         stimmung: neu ? PortraitStimmung.erschrocken : (f.antwort == Antwort.nein ? PortraitStimmung.ruhig : PortraitStimmung.freundlich),
       );
@@ -133,6 +134,7 @@ class NachtpultState extends State<Nachtpult> {
 
   void rate({bool los = true}) {
     Klang.instanz.spiele('blatt', varianten: 4, laut: 0.7);
+    if (los) widget.stimme.sag([L.of(context).hotel_nun], warte: const Duration(milliseconds: 300));
     setState(() {
       _raten = los;
       _wahl = null;

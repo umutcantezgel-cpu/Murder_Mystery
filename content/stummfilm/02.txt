@@ -1,0 +1,194 @@
+titel Die Keksdose // The Biscuit Tin
+folge Über den Dächern // Across the Rooftops
+plakat 2 30
+zeichen I
+leuchttisch 2 28 1 16 5 3
+falsch 2 48
+falsch 2 38
+
+== davor
+ort strasse
+erzaehler: Samstag, der dreizehnte Oktober. Vor den Mondschein-Lichtspielen steht die Schlange bis zur Bäckerei. // Saturday, the thirteenth of October. The queue outside the Mondschein Picture House reaches the bakery.
+ort kassa
+kment: Ausverkauft. Die Hälfte will den Film sehen, die andere Hälfte will sehen, ob er wieder durchbrennt. // Sold out. Half of them want to see the film. The other half want to see whether it burns again.
+leni: Die Dame aus Reihe drei ist auch wieder da. Immer Platz eins, immer der rote Hut, und den nimmt sie nicht ab. // The lady in row three is back too. Always seat one, always the red hat, and she won't take it off.
+ort dahinter
+poldi: Ich habe heute eine Kokosnuss dabei. Wenn Pferde kommen, bin ich ein Pferd. // I've brought a coconut tonight. If there are horses, I am a horse.
+kratochwil: Es kommen keine Pferde. // There are no horses.
+poldi: Dann esse ich sie. // Then I'll eat it.
+ort saal
+kment: Ein guter Rat für das Klavier: Lesen Sie den Zwischentitel, dann erst greifen Sie zum Blatt. Das Publikum verzeiht falsche Töne, aber keine falschen Gefühle. // A word of advice for the piano: read the title card first, then reach for the sheet. An audience forgives wrong notes, but never wrong feelings.
+
+== szene atelier gold
+karte Kommissar Habicht hat eine Feder gefunden. Und eine Feder hat immer einen Vogel. // Inspector Habicht has found a feather. And where there is a feather, there is a bird.
+laenge 64
+will geheimnis 3 schleichen 2 nacht 2 komisch 1
+pult elise cancan brautchor
+figur habicht 0.2 >
+figur waechter=gaenserich 1.15 <
+ding lupe 0.5
+ding feder 0.62 y 0.02
+ding lampe=laterne 0.88
+0-64 habicht haelt lupe
+0-8 habicht schleicht x 0.4
+8 habicht denkt
+14-20 habicht schleicht x 0.55
+20 habicht kniet
+! 24 hand_feder
+24-60 habicht haelt feder
+nah 24-34 habicht 2.2
+30 habicht steht
+30-40 waechter geht x 0.8
+40 waechter verbeugt
+44 habicht zeigt >
+! 48 tisch_kuebel
+48-49 waechter faellt
+49 waechter liegt
+52 habicht horcht
+58 waechter steht
+58-64 habicht laeuft x 1.2
+blende waechter
+
+== szene dach nacht
+karte Zwischen zwei Häusern hängt nur eine Wäscheleine. Das muss reichen. // Between two houses there is nothing but a washing line. It will have to do.
+laenge 80
+will schleichen 3 geheimnis 2 gefahr 2 nacht 1
+pult stufe tell hummel
+kamera 8-70 1.1
+figur elster 0.62 >
+figur nachtigall -0.08 >
+ding kaestchen 0.5
+0-80 elster haelt kaestchen
+0-6 elster horcht
+6-30 elster schleicht x 1.4
+0-10 nachtigall schleicht x 0.24
+10 nachtigall lauscht
+16-30 nachtigall schleicht x 0.8 y 0.1
+30 nachtigall zittert
+! 34 ruettel
+34-36 nachtigall haengt y 0.02
+40-46 nachtigall klettert y 0.12
+pause 46-50
+50-66 nachtigall schleicht x 1.62 y 0.04
+30-34 elster denkt
+34-60 elster geht x 1.86
+60 elster erschrickt
+! 60 knall
+66 nachtigall zeigt >
+70-78 elster laeuft x 2.6
+72-80 nachtigall laeuft x 2.5
+blende nachtigall
+
+== szene turm gruen
+karte Hoch über der Stadt wohnt einer, der sammelt. Er sammelt Stimmen. // High above the city lives a collector. What he collects is voices.
+laenge 64
+will gruft 3 gefahr 3 drama 2 geheimnis 1
+pult graf entertainer wiegenlied
+figur uhu 0.3 >
+figur diener=kranich 1.12 <
+ding tisch 0.62
+ding offen=kaestchen 0.62 y 0.17
+ding trichter 0.5
+rauch 0-64
+0-8 uhu geht x 0.46
+8 uhu lauscht
+12-20 diener geht x 0.86
+20 diener verbeugt
+24 uhu greift
+24 offen weg
+! 24 schlossauf
+24-60 uhu haelt trichter
+28 uhu dirigiert
+voegel 28-46
+nah 30-42 uhu 2
+wirbel 44-48
+48 uhu lacht
+! 48 bunt_schlag
+50 diener zittert
+56 diener weg
+blende uhu
+
+== szene dach sepia
+karte Zwei Diebinnen, ein Kästchen, sehr wenig Dach. // Two thieves, one little box, and very little roof.
+laenge 72
+will kampf 3 verfolgung 2 gewusel 2 komisch 1
+pult ungarisch trauermarsch gymnopedie
+figur nachtigall 0.12 >
+figur elster 0.84 <
+ding kaestchen 0.5
+0-30 elster haelt kaestchen
+0-6 nachtigall droht
+6 elster droht <
+8-14 nachtigall laeuft x 0.42
+10-14 elster laeuft x 0.58
+14 nachtigall greift
+14 elster greift
+18-22 nachtigall springt x 0.62 y 0.14
+22-24 nachtigall springt x 0.8 y 0 <
+20-26 elster geht x 0.4 >
+26 nachtigall greift <
+28 elster haengt
+! 30 hand_eisen
+30-44 kaestchen x 0.6 y 0.3 dreh 400
+44-52 kaestchen y -0.4 dreh 700
+32 elster erschrickt
+32 nachtigall erschrickt
+44 elster lauscht
+44 nachtigall lauscht
+56 elster zeigt >
+58 nachtigall droht <
+62-72 elster laeuft x -0.3 <
+64-72 nachtigall springt x 1.2 y 0.1 >
+blende nachtigall
+
+== szene gasse gold
+karte Unten steht der Spatz und schaut in die Luft. Das lohnt sich manchmal. // Down below, Sparrow is staring into the air. Sometimes it pays.
+laenge 72
+will freude 3 komisch 3 triumph 2 liebe 1
+pult entertainer toccata erlkoenig
+figur spatz 0.36 >
+figur waechter=gaenserich 1.2 <
+figur pfau 1.4 <
+ding kaestchen 0.5 y 0.95
+ding hund 0.18 >
+0 spatz denkt
+0-10 kaestchen x 0.42 y 0.35 dreh 300
+8 spatz springt
+! 10 ding_kiste
+10-34 spatz haelt kaestchen
+12 spatz tanzt
+12-20 hund x 0.3
+20-28 waechter geht x 0.76
+28 waechter droht
+30 spatz zeigt >
+34 waechter horcht
+! 36 hand_schnalle
+36 kaestchen weg
+voegel 36-60
+36 spatz winkt
+38 waechter erschrickt
+40-50 pfau laeuft x 0.6
+50 pfau fuehlt
+wirbel 54-58
+58 pfau dirigiert
+! 58 bunt_tusch
+58 waechter tanzt
+60 spatz tanzt
+blende pfau
+
+== danach
+ort saal
+leni: Es war wieder so. Auf dem Dach. Erst ringen sie, dann ringen sie nicht mehr, und dazwischen ist nichts. // It happened again. On the roof. First they're wrestling, then they're not wrestling, and in between there's nothing.
+kment: Herr Kratochwil. Ich frage Sie jetzt nicht als Chefin, ich frage Sie als Frau, die Ihnen seit elf Jahren das Mittagessen aufhebt. // Mr. Kratochwil. I am not asking as your employer. I am asking as the woman who has kept your lunch warm for eleven years.
+kratochwil: Es liegt jede Woche derselbe Zettel bei. Diese und diese Bilder entfernen und vernichten. Unterschrift: Direktor Melzer, Melzer-Film. // There is the same note with every reel. Remove such and such frames and destroy them. Signed: Director Melzer, Melzer Pictures.
+poldi: Und Sie haben sie vernichtet? // And you destroyed them?
+kratochwil: Ich habe in meinem Leben noch kein Bild weggeworfen. Kommen Sie hinauf. Und bringen Sie Ihre Augen mit. // I have never thrown away a picture in my life. Come upstairs. And bring your eyes.
+
+== schluss
+ort kabine
+kratochwil: Das ist meine Keksdose. Kekse waren zuletzt neunzehnhundertvierzehn drin. // This is my biscuit tin. The last time it held biscuits was nineteen fourteen.
+leni: Da liegen ja lauter Schnipsel! Von allen zwölf Folgen? // It's full of snippets! From all twelve episodes?
+kratochwil: Von jeder, die ankommt. Ich schneide, weil ich muss, und dann hebe ich auf, weil ich nicht anders kann. // From every one that arrives. I cut because I must, and then I keep, because I can't help myself.
+kment: Ein V und ein I. Das ist vielleicht der Anfang von etwas. // A V and an I. Perhaps that is the beginning of something.
+poldi: Oder das Ende von etwas. Kaviar hört so ähnlich auf. // Or the end of something. Caviar ends a bit like that.
+kratochwil: Wer Buchstaben versteckt, will gefunden werden. Wer Buchstaben herausschneidet, will das nicht. // Whoever hides letters wants to be found. Whoever cuts them out does not.

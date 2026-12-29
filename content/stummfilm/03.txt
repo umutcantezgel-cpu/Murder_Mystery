@@ -1,0 +1,194 @@
+titel Reihe drei, Platz eins // Row Three, Seat One
+folge Der Kuckuck // The Cuckoo
+plakat 4 22
+zeichen L
+leuchttisch 5 3 1 16 6 3
+falsch 5 32
+falsch 5 20
+
+== davor
+ort strasse
+erzaehler: Samstag, der zwanzigste Oktober. In der Abendzeitung steht eine Kritik, und Frau Kment liest sie im Stehen. // Saturday, the twentieth of October. There is a review in the evening paper, and Mrs. Kment is reading it standing up.
+ort kassa
+kment: „Direktor Melzer schneidet jede Figur mit eigener Hand. In diesen Fingern wohnt ein Genie.“ Gezeichnet, Dr. Kalmus. // "Director Melzer cuts every figure with his own hand. Genius lives in those fingers." Signed, Dr. Kalmus.
+leni: Dr. Kalmus lobt? Der hat doch letztes Jahr den Sonnenuntergang verrissen. // Dr. Kalmus is praising something? Last year he panned the sunset.
+kalmus: Er war zu lang, mein Fräulein. Einen Platz in der Mitte, bitte. Und keinen neben Kindern, Hunden oder Begeisterten. // It went on too long, miss. A seat in the middle, please. And not next to children, dogs or enthusiasts.
+kment: Und das Klavier, Herr Doktor? // And the piano, Doctor?
+kalmus: Man hört, es sei neu. Man wird hören, ob es auch gut ist. // One hears it is new. One will hear whether it is any good.
+ort dahinter
+poldi: Nicht nervös werden. Der schreibt im Dunkeln mit, der kann nachher seine eigene Schrift nicht lesen. // Don't get nervous. He takes notes in the dark and can't read his own writing afterwards.
+
+== szene museum gold
+karte Mitternacht im Museum. Diese Nachtigall singt nicht. Diese Nachtigall steckt ein. // Midnight at the museum. This nightingale does not sing. This nightingale pockets things.
+laenge 72
+will schleichen 3 gefahr 2 geheimnis 3 komisch 1
+pult bergkoenig donau brautchor
+figur falsch=kuckuck -0.08 >
+figur waechter=gaenserich 0.82 >
+ding stuhl 0.82
+ding glocke 0.52 y 0.12
+ding maske 0.5
+0 waechter sitzt
+0-72 falsch haelt maske
+0-14 falsch schleicht x 0.3
+14 falsch horcht
+! 16 eigen_schnief
+18-24 falsch schleicht x 0.45
+24 falsch denkt
+30 falsch greift
+! 32 tisch_glocke
+32 falsch erschrickt
+33 waechter zittert
+pause 34-38
+38 waechter sitzt
+40-60 falsch haelt glocke
+40-46 falsch verbeugt
+46-58 falsch schleicht x -0.2 <
+58 waechter steht
+! 60 kino_raunt
+60 waechter erschrickt
+64-70 waechter laeuft x -0.1 <
+blende waechter
+
+== szene gasse sepia
+karte Extrablatt! Die Nachtigall ist eine Diebin! // Extra! The Nightingale is a thief!
+laenge 72
+will gewusel 3 komisch 2 verfolgung 2
+pult tuerkisch mondschein trauermarsch
+kamera 10-50 0.8
+figur spatz 0.3 >
+figur dame=pfau 0.9 <
+figur waechter=gaenserich -0.1 >
+figur herr=kranich 1.7 <
+ding zeitung 0.5
+ding schirm 1.7
+0-72 spatz haelt zeitung
+20-72 herr haelt schirm
+0 spatz winkt
+4-16 dame laeuft x 0.5
+16 dame erschrickt
+! 16 blatt
+12-24 spatz laeuft x 1.0
+20-30 herr geht x 1.3
+22-34 waechter laeuft x 0.8
+34 waechter droht
+! 36 tisch_hupe
+36 dame droht <
+38-44 waechter laeuft x 1.2
+44 waechter greift
+! 46 tisch_stock
+46 herr droht
+47-48 waechter faellt
+48 waechter liegt
+50-60 spatz laeuft x 1.5
+56 herr verbeugt
+60 dame lacht
+64 spatz tanzt
+blende spatz
+
+== szene salon rot
+karte Der Graf bezahlt gern. Er zahlt nur nie mit eigenem Geld. // The Count is a generous man. He is just never generous with his own money.
+laenge 64
+will gefahr 3 geheimnis 3 gruft 2
+pult tango cancan morgen
+figur uhu 0.72 <
+figur falsch=kuckuck -0.1 >
+figur nachtigall 1.2 <
+ding stuhl 0.8
+ding geldsack 0.5
+0 uhu sitzt
+0-40 uhu haelt geldsack
+0-14 falsch geht x 0.46
+14 falsch verbeugt
+20 uhu lacht
+24-34 nachtigall schleicht x 0.96
+34 nachtigall lauscht
+! 40 muenze
+40-64 falsch haelt geldsack
+40 falsch tanzt
+nah 42-50 nachtigall 2.2
+48 nachtigall droht
+52 uhu zeigt <
+52-62 falsch laeuft x -0.3 <
+56 nachtigall schleicht
+56-64 nachtigall schleicht x 1.3 >
+blende uhu
+
+== szene dach nacht
+karte Zwei Nachtigallen und ein Kommissar. Es gibt nur eine Frage, die hilft: Singen Sie! // Two nightingales and one inspector. Only one question will help: Sing!
+laenge 80
+will geheimnis 3 nacht 2 drama 2 liebe 2
+pult elise automobil stufe
+figur habicht 0.5 >
+figur nachtigall 0.14 >
+figur falsch=kuckuck 0.86 <
+ding maske 0.5
+0-60 falsch haelt maske
+0 habicht erschrickt
+6 habicht denkt
+10 nachtigall zeigt >
+14 falsch zeigt <
+20 habicht zeigt <
+26 habicht zeigt >
+32 habicht steht
+36 habicht droht >
+! 38 stock
+38 falsch erschrickt
+42 falsch dirigiert
+pause 44-50
+50 falsch zittert
+54 habicht lauscht <
+wirbel 56-62
+56 nachtigall fuehlt
+voegel 62-80
+62 nachtigall dirigiert
+! 62 bunt_tusch
+nah 62-72 nachtigall 2
+66 falsch erschrickt
+72 habicht verbeugt <
+74-80 falsch laeuft x 1.3 >
+blende nachtigall
+
+== szene bruecke gruen
+karte Ein Kuckuck kennt immer ein fremdes Nest. Heute ist es ein Boot. // A cuckoo can always find somebody else's nest. Tonight it is a boat.
+laenge 64
+will verfolgung 3 gewusel 2 komisch 2
+pult automobil gymnopedie elise
+kamera 4-40 1
+figur falsch=kuckuck 0.3 >
+figur waechter=gaenserich -0.1 >
+figur habicht -0.35 >
+ding boot 1.62 y -0.16
+0-24 falsch laeuft x 1.3
+2-30 waechter laeuft x 1.2
+2-32 habicht laeuft x 1.0
+24-28 falsch springt x 1.5 y 0.24
+28-32 falsch springt x 1.62 y -0.08
+! 32 hand_platsch
+32 falsch sitzt
+32-60 boot x 2.6
+32-60 falsch sitzt x 2.6
+30-32 waechter springt x 1.36 y 0.1
+32-34 waechter faellt x 1.44 y -0.3
+! 34 tisch_wanne
+36 habicht erschrickt
+42 habicht lacht
+42 waechter winkt
+50 habicht verbeugt
+blende habicht
+
+== danach
+ort saal
+kalmus: Zwei Nachtigallen, und nur eine kann singen. Das ist gescheit. Das ist für einen Direktor beinahe zu gescheit. // Two nightingales, and only one can sing. That is clever. That is almost too clever for a director.
+leni: Ich habe unter Reihe drei gekehrt. Schauen Sie. Lauter schwarzes Papier. // I swept under row three. Look. It's all black paper.
+poldi: Das ist ein Vogel. Und das ist eine Katze. Die hat sie im Dunkeln geschnitten, ohne hinzusehen. // That's a bird. And that's a cat. She cut those in the dark without looking.
+leni: Es ist unsere Katze. Es ist Edison! Sogar der weiße Fleck fehlt an der richtigen Stelle. // It's our cat. It's Edison! Even the white patch is missing in the right place.
+kratochwil: An den Leuchttisch, bitte. Heute war es auf der Brücke. // To the light table, please. Tonight it was on the bridge.
+
+== schluss
+ort leuchttisch
+kratochwil: Ein L. Ich habe es mir gedacht. // An L. I thought as much.
+poldi: V, I, L. Das kann noch alles werden. Villach. Village. Viel. // V, I, L. That could still be anything. Village. Vile. Villain.
+leni: Oder jemand heißt so. // Or somebody's name.
+kment: Leni, wenn die Dame nächste Woche kommt, geben Sie ihr das Programmheft persönlich. Und schauen Sie auf die Hände. // Leni, when the lady comes next week, hand her the programme yourself. And look at her hands.
+leni: Das habe ich schon. Schwarze Fingerspitzen. Wie vom Kohlenschaufeln, nur sauber. // I already have. Black fingertips. As if she shovelled coal, only cleaner.

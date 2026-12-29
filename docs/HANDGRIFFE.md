@@ -960,6 +960,84 @@ jedem Stück, das stimmt, rückt die Person eine Stufe näher. Regeln: `fragestr
 `bauen.py` rechnet jede Frage durch: Jede braucht eine Antwort, und jede Antwort muss vorkommen können. Steht das Wort `katze` in einem
 Fenster, macht die Katze auf der Treppe die Augen auf. Der erste Tipp zeigt einen Streifen, der zweite zieht ihn richtig.
 
+## `milchglas`: durch eine geschlossene Tür
+
+Man sitzt drinnen und sieht auf die Scheibe der Haustür. Draußen rufen alle durcheinander, und drinnen kommt etwas anderes an. Man schickt
+die Schatten einen nach dem anderen beiseite, bis nur noch der eine dasteht. Dann wischt man die beschlagene Scheibe frei und sieht, wer
+früher dort stand, und flüstert dem Schatten den Satz ins Ohr, der dazu passt. Regeln: `milchglas_spiel.dart`, Bilder: `bild/milchglas.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `schatten` | drei bis sieben, je `id` (Person des Kapitels), `text` (was gerufen wird und was ankommt); mit `wieder` schaut er am Ende noch einmal herein und sagt das |
+| `bleibt` | wer stehen bleibt |
+| `worte` | zwei oder drei Zettel: `text`, einer davon `gut`, die anderen mit `sagt` (warum der Satz nichts nützt) |
+| `anfang`, `falsch`, `allein`, `damals`, `heute`, `stimmt` | was dasteht: am Anfang, wenn man den Falschen wegschickt, vor dem Wischen, beim Blick zurück, danach und zuletzt |
+
+Der Blick zurück zeigt immer das Kind mit den zwei Zöpfen. Es entsteht aus sechzehn kleinen Bildern, eines je Bild des Spiels, damit nichts
+stockt. Der erste Tipp zeigt einen Schatten, der zweite schickt ihn weg; beim Wischen wischt er eine Bahn, am Ende nimmt er einen Zettel weg.
+
+## `steckdosen`: zu viel für eine Leiste
+
+Hinter der Theke hängen Stecker an Kabeln, die wirklich baumeln (`Kabel`, dreizehn kurze Stücke). Man zieht sie in eine alte Leiste oder tippt
+sie an; auf ein Gerät tippen geht auch. Jedes Gerät läuft an, die Leiste wird warm, und auf einem Zettel steht die Rechnung. Gesucht sind genau
+die zwei, die zusammen zu viel waren: Dann knallt es, und es bleibt dunkel. Mit allen dreien knallt es auch, aber dann kommt eine neue
+Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, Bilder: `bild/steckdosen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `grenze` | so viel Watt hält die Leiste aus |
+| `geraete` | fünf, je `id` (zugleich das Bild: `teekocher`, `kaffee`, `handy`, `verstaerker`, `kette`), `watt`, `text` beim ersten Einstecken; eines davon `fest`, das läuft schon |
+| `anfang`, `hell`, `zuviel`, `wieder`, `knall` | was dasteht: am Anfang, wenn zwei sich vertragen, wenn es zu dritt dunkel wird, wenn es wieder hell wird, wenn es die richtigen zwei waren |
+| `summe` | `false`: Der Zettel rechnet nicht mit |
+
+`bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
+
+## `tischdecken`: für wie viele?
+
+Eine lange Tafel von oben, acht Stühle, ein Tellerstapel, eine Glocke, und an der Wand ein Bild vom Haus. Wer in die Fenster sieht, sieht, wer
+da wohnt (und was dort steht, aber nicht mitisst). Teller zieht man vom Stapel oder tippt den Platz an; ein Teller, der schon steht, kommt
+durch Antippen wieder weg. Neben den Stühlen gibt es zwei Plätze mehr: die Mitte und den Klavierhocker. Wer glaubt, dass es stimmt, läutet.
+Dann nehmen alle Platz, und man fährt mit der Hand um den Tisch, einmal für die Löffel, einmal für die Servietten. Jeder Teller gibt dabei einen
+Ton von „Stille Nacht“. Regeln: `tischdecken_spiel.dart`, Bilder: `bild/tischdecken.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gaeste` | acht, in der Reihenfolge der Stühle; `ich` bekommt einen Hut statt eines Gesichts |
+| `fenster` | je `id` (`dritter`, `zweiter`, `links`, `rechts`, `unten`, `keller`), `leute`, `ding` (`klavier`, `kessel`) und `text` |
+| `anfang`, `zuwenig`, `mitte`, `hocker`, `stimmt` | am Anfang, wenn jemand fehlt, wenn nur die Mitte leer ist, wenn einer am Hocker steht, wenn es stimmt |
+| `loeffel`, `servietten`, `gedeckt` | was als Nächstes dran ist, und wenn alles liegt |
+
+## `zweimonde`: eine Figur, zwei Orte
+
+Ein Theater aus Pappe steht offen wie ein Puppenhaus, davor eine Mondfigur im Frack. Wer sie wann gesehen hat, steht unten, und man stellt sie
+der Reihe nach dorthin (ziehen oder ins Zimmer tippen) und dreht sie um (antippen), bis der Bauch so zeigt, wie es jemand gesehen hat. An der
+Wand hängt dann ein Zettel, und eine Spur führt vom letzten Ort zum nächsten. Bei der letzten Beobachtung müsste sie zur selben Zeit an zwei
+Orten sein: Sie rutscht zurück und wackelt. Wer noch einmal zieht, zieht eine zweite von ihr ab. Zum Schluss tippt man den Ort an, an dem auch
+früher schon der andere war, und aus einer Spur werden zwei. Regeln: `zweimonde_spiel.dart`, Bilder: `bild/zweimonde.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `sichtungen` | mindestens vier nach der Zeit, je `id` (wer es war), `um` (`21.15`), `ort` (`fundus`, `foyer`, `garderobe`, `saal`, `buehne`, `heizung`, `unten`, `strasse`), `bauch` (`links`, `rechts`), `text` und `gut`, wenn sie dort richtig steht |
+| `anfang`, `falsch`, `seite` | am Anfang, am falschen Ort, falsch herum |
+| `zugleich`, `doppelt`, `welche`, `nein`, `zwei` | sie kann nicht an zwei Orten sein, es sind zwei, die letzte Frage, die falsche Antwort, wenn sich die Wege trennen |
+
+`bauen.py` prüft, dass die letzten beiden zur selben Zeit und verschieden herum sind und dass genau eine frühere auch schon der andere war.
+
+## `krapfen`: in einem ist Senf
+
+Eine Reihe Krapfen liegt auf einem Blech, dahinter steht jemand und weiß, in welchem der Senf ist. Man legt einen nach dem anderen vor sich auf
+die Serviette (antippen oder ziehen) und isst ihn in drei Bissen; beim ersten sieht man die Füllung. Wer in den falschen beißt, dem laufen die
+Augen, und es kommt ein neues Blech in derselben Reihenfolge. Zwei Wege führen hin: die Hinweise, und das Gesicht dahinter, denn sobald man den
+falschen in der Hand hat, sieht es zur Decke. Geschafft ist es, wenn nur noch der eine daliegt. Ein Tipp auf die Person wiederholt die Hinweise.
+Regeln: `krapfen_spiel.dart`, Bilder: `bild/krapfen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer dahinter steht; `aussehen` geht vor, wenn er heute etwas anderes trägt |
+| `krapfen` | drei bis sieben, je `id` (zugleich das Bild: `zucker`, `glasur`, `streusel`, `ohne`, `kirsche`, `schoko`, `kokos`) und `text`, wenn er aufgegessen ist |
+| `senf` | in welchem er ist; nur dieser hat keinen `text` |
+| `anfang`, `pech`, `neu`, `uebrig` | die Hinweise, der Biss in den Senf, das neue Blech, wenn nur noch einer daliegt |
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt

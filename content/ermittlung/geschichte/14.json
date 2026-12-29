@@ -2742,28 +2742,61 @@
  "raetsel": [
   {
    "id": "r_krapfen14",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "In welchem ist der Senf?",
-   "text": [
-    "Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“"
-   ],
+   "text": [],
    "hilfen": [
     "Streich zuerst die beiden am Rand.",
-    "Neben dem Zucker liegt die Glasur."
+    "Neben dem Zucker liegt die Glasur.",
+    "Sieh Milo ins Gesicht, bevor du zubeißt. Zur Decke sieht er nur, wenn er etwas zu verbergen hat."
    ],
    "geloest": [
     "„Der ohne alles!“, ruft Milo. „Dem glaubt nämlich jeder.“ Er schiebt den Teller unauffällig zu dem Herrn mit dem Scheitel hinüber. Der isst ihn ganz auf. „Gut“, sagt er."
    ],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Der mit dem Zucker",
-    "Der mit der Glasur",
-    "Der mit den bunten Streuseln",
-    "Der ohne alles",
-    "Der mit der Kirsche"
-   ]
+   "szene": {
+    "titel": "In welchem ist der Senf?",
+    "auftrag": "Iss alle, nur nicht den mit dem Senf.",
+    "handgriff": "krapfen",
+    "wer": "milo",
+    "aussehen": {
+     "coat": "#24426b",
+     "skin": "#f0cfb2",
+     "hair": "#5b3a22",
+     "hat": "cap",
+     "headColor": "#22324a",
+     "build": "child",
+     "gender": "m",
+     "clothing": "Jacke,Pullover",
+     "feature": "bartlos,Sommersprossen"
+    },
+    "senf": "ohne",
+    "anfang": "Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“",
+    "krapfen": [
+     {
+      "id": "zucker",
+      "text": "Zucker bis an die Ohren. Kein Senf."
+     },
+     {
+      "id": "glasur",
+      "text": "Die Glasur knackt. Darunter ist Pflaumenmus, und es ist sehr gutes."
+     },
+     {
+      "id": "streusel",
+      "text": "Bunte Streusel rieseln auf deinen Ärmel. Falls hier jemand ermittelt, bist du geliefert."
+     },
+     {
+      "id": "ohne"
+     },
+     {
+      "id": "kirsche",
+      "text": "Erst die Kirsche, dann der Rest. Milo nickt. So macht er es auch."
+     }
+    ],
+    "pech": "Senf. Der scharfe. Milo freut sich bis in die Fingerspitzen.",
+    "neu": "Er stellt ein neues Blech hin. „Dieselbe Reihenfolge“, sagt er. „Das ist auch Tradition.“",
+    "uebrig": "Vier gegessen, einer liegt noch da. Milo sieht dich an, als hättest du gezaubert."
+   },
+   "funde": {}
   },
   {
    "id": "r_masken14",
@@ -2798,13 +2831,12 @@
   },
   {
    "id": "r_monde14",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "So schnell geht kein Mond",
-   "text": [
-    "Welche zwei können nicht denselben Mond gesehen haben? Achte auf die Uhr."
-   ],
+   "text": [],
    "hilfen": [
-    "Einer war drinnen und einer draußen, zur selben Zeit."
+    "Einer war drinnen und einer draußen, zur selben Zeit.",
+    "Um halb zehn hilft kein Schieben mehr. Zieh noch einmal am Mond, und zwar fest."
    ],
    "geloest": [
     "Um neun nahm er ab, eine Viertelstunde später nahm er zu, dann wieder ab. Kein Mond macht das. Es sind zwei. Der eine sitzt vor dem Spiegel. Und der andere ging um halb zehn unter die Bühne und kam nicht mehr herauf."
@@ -2812,17 +2844,61 @@
    "gibt": [
     "f_zwei_monde14"
    ],
-   "loesung": [
-    3,
-    4
-   ],
-   "optionen": [
-    "Das Aprilwetter, acht Uhr, im Fundus: der Bauch nach links",
-    "Walter, neun Uhr, am Kuchen: wie ein C",
-    "Enzo, Viertel nach neun, im Saal: wie ein D",
-    "Der Briefumschlag, halb zehn, unter die Bühne: der Bauch nach links",
-    "Milo, halb zehn, draußen am Schaukasten: wie ein D"
-   ]
+   "szene": {
+    "titel": "So schnell geht kein Mond",
+    "auftrag": "Stell den Mond dahin, wo man ihn gesehen hat.",
+    "handgriff": "zweimonde",
+    "anfang": "Aus einem Kuchenkarton wird das Theater, aus dem Deckel ein Mond. Jetzt darf er noch einmal durch den Abend gehen.",
+    "sichtungen": [
+     {
+      "id": "wetter",
+      "um": "20.00",
+      "ort": "fundus",
+      "bauch": "links",
+      "text": "Das Aprilwetter, acht Uhr, im Fundus: der Bauch nach links",
+      "gut": "Acht Uhr, unter dem Dach. Von hier ist er aufgebrochen."
+     },
+     {
+      "id": "walter",
+      "um": "21.00",
+      "ort": "foyer",
+      "bauch": "links",
+      "text": "Walter, neun Uhr, am Kuchen: wie ein C",
+      "gut": "Eine Stunde später am Kuchen. Das hätte jeder so gemacht."
+     },
+     {
+      "id": "enzo",
+      "um": "21.15",
+      "ort": "saal",
+      "bauch": "rechts",
+      "text": "Enzo, Viertel nach neun, im Saal: wie ein D",
+      "gut": "Eine Viertelstunde, und schon nimmt er zu. Am Kuchen kann es nicht liegen. Oder doch?"
+     },
+     {
+      "id": "umschlag",
+      "um": "21.30",
+      "ort": "unten",
+      "bauch": "links",
+      "text": "Der Briefumschlag, halb zehn, unter die Bühne: der Bauch nach links",
+      "gut": "Halb zehn, die Treppe hinunter. Und wieder nimmt er ab."
+     },
+     {
+      "id": "milo",
+      "um": "21.30",
+      "ort": "strasse",
+      "bauch": "rechts",
+      "text": "Milo, halb zehn, draußen am Schaukasten: wie ein D"
+     }
+    ],
+    "falsch": "Dort hat ihn um diese Zeit niemand gesehen.",
+    "seite": "Der Ort stimmt. Aber sein Bauch zeigt in die falsche Richtung. Tipp ihn an.",
+    "zugleich": "Halb zehn. Um halb zehn ist er doch schon unter der Bühne. Da wackelt etwas an der Pappe.",
+    "doppelt": "Die Pappe war doppelt. Rücken an Rücken, und keiner hat es gemerkt. Es sind zwei.",
+    "welche": "Und wo hat man den anderen vorher schon gesehen, ohne es zu merken?",
+    "nein": "Hier zeigte der Bauch nach links. Das war der, der jetzt unten ist.",
+    "zwei": "Der eine zählt im Saal die Sitze und geht dann vor die Tür. Der andere isst Kuchen und geht hinunter. Jeder hat seinen eigenen Abend."
+   },
+   "funde": {}
   },
   {
    "id": "r_lauschen14",
