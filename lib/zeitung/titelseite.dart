@@ -3,14 +3,15 @@ part of 'zeitung_seite.dart';
 /// Die Titelseite: Kopf mit zwei Laternen, Aufmacher, Rätsel, Meldungen, Kleinanzeigen zum Ausschneiden und Gutscheine
 /// für alles, was es sonst noch täglich gibt.
 class _Titelseite extends StatelessWidget {
-  const _Titelseite({super.key, required this.ausgabe, required this.gestern, required this.krimi, required this.stand, required this.aelteste, required this.onKreuzwort, required this.onBild, required this.onTag, required this.onMappe, required this.onKrimi, required this.offeneFaelle, required this.onSammelband, required this.roman, required this.onRoman, required this.onZu});
+  const _Titelseite({super.key, required this.ausgabe, required this.gestern, required this.krimi, required this.stand, required this.aelteste, required this.onKreuzwort, required this.onBild, required this.onTag, required this.onMappe, required this.onKrimi, required this.offeneFaelle, required this.onSammelband, required this.romane, required this.onRoman, required this.onZu});
   final Ausgabe ausgabe;
   final Loesungswort? gestern;
   final Wochenkrimi krimi;
-  final Roman roman;
+  final List<Roman> romane;
+  final ValueChanged<Roman> onRoman;
   final Zeitungsstand stand;
   final DateTime aelteste;
-  final VoidCallback onKreuzwort, onBild, onMappe, onKrimi, onSammelband, onRoman, onZu;
+  final VoidCallback onKreuzwort, onBild, onMappe, onKrimi, onSammelband, onZu;
   final int offeneFaelle;
   final ValueChanged<DateTime> onTag;
 
@@ -61,7 +62,16 @@ class _Titelseite extends StatelessWidget {
         _Randknopf(key: const ValueKey('zeitung-sammelband'), text: l.zeitung_sammel_link(offeneFaelle), icon: Icons.auto_stories_rounded, breit: breit, onTap: onSammelband),
       ],
     );
-    final romankasten = _Romankasten(roman: roman, lauf: stand.roman, breit: breit, onTap: onRoman);
+    // Vorn steht der erste, von dem noch kein Schluss gefunden ist. Die anderen warten darunter.
+    final vorn = romane.firstWhere((r) => stand.roman(r.nr).schluesse.isEmpty, orElse: () => romane.last);
+    final romankasten = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Romankasten(roman: vorn, lauf: stand.roman(vorn.nr), breit: breit, onTap: () => onRoman(vorn)),
+        for (final r in romane)
+          if (r != vorn) ...[const SizedBox(height: 10), _Romanzeile(roman: r, lauf: stand.roman(r.nr), breit: breit, onTap: () => onRoman(r))],
+      ],
+    );
     final wetter = AlsBild(rand: 4, child: _Wetter(text: a.wetter, monat: a.tag.month, breit: breit));
     final gutscheine = _Gutscheine(breit: breit);
     final aufloesung = gestern == null ? null : _Aufloesung(wort: gestern!, breit: breit);
@@ -627,7 +637,7 @@ class _Raetselecke extends StatelessWidget {
   }
 }
 
-/// Der Roman: das Schlüsselbrett, wie weit er ist und was als Nächstes ansteht.
+/// Der Roman: sein Foto, wie weit er ist und was als Nächstes ansteht.
 class _Romankasten extends StatelessWidget {
   const _Romankasten({required this.roman, required this.lauf, required this.breit, required this.onTap});
   final Roman roman;
@@ -638,7 +648,7 @@ class _Romankasten extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), teil = roman.neuester(lauf), schluss = roman.schluss(lauf);
-    final wieWeit = schluss == null ? l.zeitung_roman_teil(teil + 1, roman.teile) : l.zeitung_roman_schluesse(lauf.schluesse.length, roman.schluesse.length);
+    final wieWeit = _wieWeit(l, roman, lauf);
     final text = schluss == null ? l.zeitung_roman_briefe : roman.schlussname(schluss);
     return Semantics(
       button: true,
@@ -659,12 +669,54 @@ class _Romankasten extends StatelessWidget {
                   Text(l.zeitung_roman, style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 24 : 21, height: 1.15)),
                   const Druckstrich(luft: 6),
                   const SizedBox(height: 6),
-                  AspectRatio(aspectRatio: 2.2, child: Nachgereicht(nach: 9, child: CustomPaint(size: Size.infinite, painter: Schluesselbrett(teil: teil, anhaenger: lauf.worte['anhaenger'], reihen: 2)))),
+                  AspectRatio(aspectRatio: 2.2, child: Nachgereicht(nach: 9, child: CustomPaint(size: Size.infinite, painter: romanfoto(roman, teil, lauf, reihen: 2)))),
                   const SizedBox(height: 10),
                   Text(roman.titel, style: _schlagzeile(breit ? 29 : 25)),
                   Text('${l.zeitung_roman_von(roman.von)}  ·  $wieWeit', style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15, height: 1.3, fontWeight: FontWeight.w600, color: MDruck.tinteLeiseKlar)),
                   const SizedBox(height: 7),
                   Text(text, style: _lesetext(breit)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+String _wieWeit(L l, Roman roman, Romanlauf lauf) =>
+    roman.schluss(lauf) == null ? l.zeitung_roman_teil(roman.neuester(lauf) + 1, roman.teile) : l.zeitung_roman_schluesse(lauf.schluesse.length, roman.schluesse.length);
+
+/// Der andere Roman: nur Titel und Stand, unter dem großen Kasten.
+class _Romanzeile extends StatelessWidget {
+  const _Romanzeile({required this.roman, required this.lauf, required this.breit, required this.onTap});
+  final Roman roman;
+  final Romanlauf lauf;
+  final bool breit;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), wieWeit = _wieWeit(l, roman, lauf);
+    return Semantics(
+      button: true,
+      label: '${l.zeitung_roman_auch} ${roman.titel}, $wieWeit',
+      excludeSemantics: true,
+      child: MTipp(
+        key: ValueKey('zeitung-roman-${roman.nr}'),
+        onTap: onTap,
+        child: AlsBild(
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: const Color(0x44FFFFFF), border: Border.all(color: MDruck.tinte, width: 1.2)),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: breit ? 16 : 13, vertical: 11),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l.zeitung_roman_auch, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15, height: 1.3, fontWeight: FontWeight.w600, color: MDruck.tinteLeiseKlar)),
+                  Text(roman.titel, style: _schlagzeile(breit ? 22 : 20)),
+                  Text(wieWeit, style: _lesetext(breit)),
                 ],
               ),
             ),

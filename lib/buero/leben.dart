@@ -49,6 +49,10 @@ class Bueroleben {
     };
   }
 
+  /// Wie voll es hier geworden ist, 0 bis 1: wer schon alles da war und was seit dem Einzug dazukam.
+  /// Danach richtet sich, wie viele in der Musik mitspielen.
+  double get fuelle => ((2 * buero.besucht.length + buero.steht.where((s) => s.moebel.heim == null).length) / 70).clamp(0.0, 1.0);
+
   /// Wer heute im Haus ist: Marlies fast immer, von den anderen jeden halben Tag andere drei.
   late final List<Bekannter> hausleute = () {
     final da = [for (final p in buch.leute.values) if (p.plaetze.isNotEmpty && alle(p.wenn)) p];

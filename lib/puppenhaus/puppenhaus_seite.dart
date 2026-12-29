@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -42,7 +43,7 @@ class PuppenhausSeite extends StatefulWidget {
   State<PuppenhausSeite> createState() => _PuppenhausSeiteState();
 }
 
-class _PuppenhausSeiteState extends State<PuppenhausSeite> {
+class _PuppenhausSeiteState extends State<PuppenhausSeite> with Inhaltholer<PuppenhausSeite> {
   Puppenwelt? _welt;
   bool _kaputt = false;
 
@@ -53,7 +54,7 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -124,7 +125,7 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
 
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), w = _welt;
-    if (w == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (w == null) return wartebild(() => context.go(widget.zurueck));
     if (_plant && _offen == null) return PlanerSeite(welt: w, onProbe: (n) => setState(() => _offen = (nacht: n, haus: null, nr: -2, tag: null)), onZu: () => setState(() => _plant = false));
     if (_offen case final o?) {
       return KnobelSeite(

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../app/einmal.dart';
 import '../beschattung/auftrag.dart' show Felder, Strassenperson, Zeile;
 import '../l10n/sprache.dart';
 
@@ -413,14 +414,14 @@ class Stadt {
   final Map<String, Vorfall> vorfaelle;
   final Falltexte falltexte;
 
-  static final Map<String, Future<Stadt>> _geladen = {};
+  static final _geladen = Einmal<Stadt>();
 
   static Future<Stadt> laden([AssetBundle? bundle]) {
     final pfad = sprache.value == 'de' ? 'content/altstadt/stadt.json' : 'content/altstadt/${sprache.value}/stadt.json';
     Future<Stadt> lies() async => Stadt(jsonDecode(await (bundle ?? rootBundle).loadString(pfad)) as Felder);
-    return bundle != null ? lies() : _geladen[pfad] ??= lies();
+    return bundle != null ? lies() : _geladen.hole(lies, pfad);
   }
 
   @visibleForTesting
-  static void vergiss() => _geladen.clear();
+  static void vergiss() => _geladen.vergiss();
 }

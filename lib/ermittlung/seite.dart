@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' hide Fakt, Ziel;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
@@ -84,10 +85,14 @@ class _Laden extends StatefulWidget {
 }
 
 class _LadenState extends State<_Laden> {
-  late final Future<GeladenesKapitel> _geladen = () async {
+  late Future<GeladenesKapitel> _geladen = _lade();
+
+  Future<GeladenesKapitel> _lade() async {
     final mitgenommen = widget.runde?.kapitel?.mitgenommen ?? context.read<MetaStore>().mitgenommen;
     return (await Ermittlungen.verzeichnis()).lade(widget.kapitel, mitgenommen: mitgenommen);
-  }();
+  }
+
+  void _raus() => context.go(Routes.detektei);
 
   static Widget _kulisse(Kapitel k, Widget child) {
     final (:akte, :bild) = titelkulisse(k);
@@ -97,35 +102,15 @@ class _LadenState extends State<_Laden> {
   /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
     return Scaffold(
       backgroundColor: MFarben.von(context).grund,
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
           final g? => AkteThema(akte: kulisseZu(g.kapitel), child: _kulisse(g.kapitel, _Spiel(g, runde: widget.runde))),
-          // Erst dunkel wie im Kino. Nur wer wirklich wartet, liest etwas und kann zurück.
           null => MZurueck(
-            onZurueck: () => context.go(Routes.detektei),
-            child: Center(
-              child: TweenAnimationBuilder(
-                tween: Tween(begin: 0.0, end: 1.0),
-                duration: const Duration(milliseconds: 1400),
-                curve: const Interval(0.6, 1),
-                builder: (context, sicht, kind) => Opacity(opacity: snap.hasError ? 1 : sicht, child: kind),
-                child: Padding(
-                  padding: const EdgeInsets.all(MMass.s24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).text, textAlign: TextAlign.center),
-                      const SizedBox(height: MMass.s24),
-                      MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            onZurueck: _raus,
+            child: Wartebild(onZurueck: _raus, nochmal: snap.hasError && snap.connectionState == ConnectionState.done ? () => setState(() { _geladen = _lade(); }) : null),
           ),
         },
       ),

@@ -12,6 +12,7 @@ import '../../abend/online/nacht_seite.dart';
 import '../../abend/online/online_teile.dart' show CodeFeld, raumCodeSchoen;
 import '../../abend/online/qr_bild.dart';
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../auf_sendung/kurzkrimi.dart';
 import '../../auf_sendung/stueck.dart' show Folge, Programm;
 import '../../detektei/dienstausweis.dart' show detektivAussehen;
@@ -54,7 +55,7 @@ class GemeinsamSeite extends StatefulWidget {
   State<GemeinsamSeite> createState() => _GemeinsamSeiteState();
 }
 
-class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
+class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<GemeinsamSeite>, WachBleiben {
   late final MetaStore _meta = context.read<MetaStore>();
   late final _code = TextEditingController(text: raumCodeSchoen(widget.raum ?? ''));
   late final _name = TextEditingController(text: _meta.name ?? '');
@@ -87,7 +88,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   @override
   void initState() {
     super.initState();
-    unawaited(() async {
+    hole(() async {
       final (a, g, v, p, b) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen(), Programm.laden(), Kurzbuch.laden()).wait;
       if (!mounted) return;
       setState(() {
@@ -100,7 +101,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       });
       // Wer über eine Einladung kommt und schon einen Namen hat, klopft gleich an.
       if (widget.raum != null && _runde == null && _name.text.trim().isNotEmpty) unawaited(_beitreten());
-    }());
+    });
   }
 
   @override
@@ -116,6 +117,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     final l = L.of(context);
     final name = String.fromCharCodes(_name.text.trim().runes.take(24));
     final a = _ablage;
+    if (gescheitert) return nochmalHolen();
     if (_verbindet || a == null) return;
     if (name.isEmpty) {
       setState(() => _fehler = l.online_fehler_name);
@@ -228,7 +230,12 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_fehler case final e?) _hinweis(context, e),
+          if (_fehler ?? (gescheitert ? l.warte_fehler : null) case final e?) _hinweis(context, e),
+          if (!eingeladen && Partyspiel.von(widget.ziel)?.einGeraet != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: MMass.s20),
+              child: Align(alignment: Alignment.centerLeft, child: MKnopf(key: const ValueKey('ein-geraet'), text: l.reihum_titel, icon: Icons.table_restaurant_rounded, art: MKnopfArt.zweit, onPressed: () => context.go(Partyspiel.von(widget.ziel)!.einGeraet!))),
+            ),
           if (_verbindet) Padding(padding: const EdgeInsets.only(bottom: MMass.s20), child: LinearProgressIndicator(color: f.akzent, backgroundColor: f.flaeche)),
           ExcludeSemantics(child: Text(l.online_name_feld, style: s.marke)),
           TextField(

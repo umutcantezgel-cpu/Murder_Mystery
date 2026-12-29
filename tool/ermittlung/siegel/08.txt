@@ -783,7 +783,7 @@ nadia: Das habe ich gestempelt. Am Mittwoch. Ich hätte es ihm am selben Abend s
 = Which paper is the new contract?
 Drücke den Stempel auf das richtige Papier.
 = Press the stamp on the right paper.
-$ loesung: [2]
+$ loesung: [3]
 +optionen
 Hiermit wird beantragt, einen Antrag stellen zu dürfen. Drei Seiten.
 = Hereby permission is requested to submit a request. Three pages.

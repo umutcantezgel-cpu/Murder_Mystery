@@ -388,7 +388,8 @@
    ],
    "titel": "Nadias Protokoll",
    "text": [
-    "Sechs Zeilen, durcheinander auf sechs Zettel geschrieben. Ihre Schrift ist zum ersten Mal nicht gerade."
+    "Sechs Zeilen, durcheinander auf sechs Zettel geschrieben. Ihre Schrift ist zum ersten Mal nicht gerade.",
+    "Daneben stehen sechs Knäuel aus Dosendraht. Pip hat sie gebogen, weil ihm die Wörter ausgegangen sind."
    ],
    "wenn": [
     "ereignis:e_kante"
@@ -1739,11 +1740,9 @@
   },
   {
    "id": "r_protokoll",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Donnerstag, der Reihe nach",
-   "text": [
-    "Was geschah zuerst, was zuletzt?"
-   ],
+   "text": [],
    "hilfen": [
     "Der Hammer lag nach dem Sturm schon nicht mehr auf dem Kissen.",
     "Yusuf hörte erst das Klingeln und danach den Pinsel."
@@ -1751,14 +1750,61 @@
    "geloest": [
     "Sechs Zeilen. So kurz ist ein Unglück, wenn man es ordentlich aufschreibt."
    ],
-   "teile": [
-    "Clara nimmt den Hammer vom Samtkissen.",
-    "Sie stellt die Musik an und geht am Seil hinaus.",
-    "Der Professor sagt einen halben Satz und holt Luft.",
-    "Sie dreht die Kurbel am Telefon.",
-    "Sie schließt die Tür und streicht das Siegel.",
-    "Sie gibt der Platte einen Schubs."
-   ]
+   "szene": {
+    "titel": "Donnerstag, der Reihe nach",
+    "auftrag": "Dreh Pips Draht im Lampenlicht, bis sein Schatten ein Bild wird.",
+    "handgriff": "drahtschatten",
+    "wer": "pip",
+    "amt": "nadia",
+    "kopf": "Protokoll, Donnerstag",
+    "anfang": "Von vorn ist es nur Draht. Nimm ein Knäuel und dreh es vor der Lampe.",
+    "ordnung": "Jetzt die Reihenfolge, bitte. Und dann der Stempel.",
+    "stimmt": "Es stimmt. Ich hätte so gern einen Fehler gefunden.",
+    "figuren": [
+     {
+      "id": "hammer",
+      "motiv": "hammer",
+      "text": "Clara nimmt den Hammer vom Samtkissen.",
+      "gut": "Der Hammer. Der war am schwersten zu biegen."
+     },
+     {
+      "id": "grammophon",
+      "motiv": "grammophon",
+      "text": "Sie stellt die Musik an und geht am Seil hinaus.",
+      "gut": "Das Grammophon. Damit alle denken, sie ist da.",
+      "frueh": "Als der Sturm kam, war das Kissen schon leer. Es steht in meiner Liste."
+     },
+     {
+      "id": "professor",
+      "motiv": "professor",
+      "text": "Der Professor sagt einen halben Satz und holt Luft.",
+      "gut": "Der Professor. Ich habe ihn so gebogen, wie er immer war. Mitten im Satz.",
+      "frueh": "So weit ist sie noch nicht. Erst kommt das Seil und dann das Grab."
+     },
+     {
+      "id": "kurbel",
+      "motiv": "kurbel",
+      "text": "Sie dreht die Kurbel am Telefon.",
+      "gut": "Das Telefon. Sie hat wirklich jemanden gerufen. Das finde ich wichtig.",
+      "frueh": "Da hat er noch gesprochen. Man ruft erst an, wenn es still ist."
+     },
+     {
+      "id": "siegel",
+      "motiv": "siegel",
+      "text": "Sie schließt die Tür und streicht das Siegel.",
+      "gut": "Die Tür mit dem Siegel. Alle Striche sind gleich lang.",
+      "frueh": "Yusuf hat zuerst das Klingeln gehört. Danach den Pinsel."
+     },
+     {
+      "id": "platte",
+      "motiv": "platte",
+      "text": "Sie gibt der Platte einen Schubs.",
+      "gut": "Die Platte. Mehr hat sie danach nicht geschafft.",
+      "frueh": "Die Platte steht im Zeichenzelt. Da war sie noch nicht zurück."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "ziele": [

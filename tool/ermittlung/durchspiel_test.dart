@@ -5,6 +5,9 @@
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
 // jedem Fund ein Bild nach build/bild/durchspiel/, NEUSTART=1 beendet die App mitten in Szenen, TASTEN=1 nimmt nur die
 // Tasten, die auch der Controller hat, und schreibt nach build/durchspiel/wege/, wie viele es bis zu jedem Knopf waren.
+// OHNE_NETZ=1: Ab der Titelseite kommt keine Datei mehr an, kein Bild, kein Ton, kein Text.
+// WILD=1 drückt dazwischen immer wieder blind herum, auf der Karte, in Gesprächen, Verhören und Aufgaben, und geht auch
+// einmal hinaus. Danach muss sich das Kapitel trotzdem zu Ende spielen lassen.
 // ABGEBEN=1 löst keine Aufgabe, sondern drückt auf „Tipp“, bis jemand anders übernimmt.
 // Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
@@ -18,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mordakte/app/tastatur.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/block.dart';
@@ -83,6 +87,18 @@ class _Spieler {
   /// Spielt mit den Tasten, die auch der Controller hat, und tippt nirgends (`TASTEN=1`).
   final bool tasten = Platform.environment['TASTEN'] != null;
 
+  /// Ab der Titelseite scheitert jeder Abruf (`OHNE_NETZ=1`). Das Kapitel ist da schon geladen und muss bis zum Ende gehen.
+  final bool ohneNetz = Platform.environment['OHNE_NETZ'] != null;
+
+  /// Drückt zwischen den Zügen blind herum (`WILD=1`).
+  final bool wild = Platform.environment['WILD'] != null;
+
+  /// Aufgaben, an denen schon blind gedrückt wurde.
+  final _versucht = <String>{};
+
+  /// Die letzten blinden Drücke, für die Meldungen.
+  final _spur = <String>[];
+
   final _rahmen = GlobalKey();
   final funde = <String, int>{};
   final _gezeigt = <String>{};
@@ -119,6 +135,7 @@ class _Spieler {
     if (!neu) return;
     final satz = '$wo: ${was.replaceAll('\n', ' ')}';
     stdout.writeln('[$kapitel $geraet $sprache] $satz');
+    if (_spur.isNotEmpty) stdout.writeln('  zuletzt blind: ${_spur.skip(max(0, _spur.length - 14)).join(' | ')}');
     if (!bilder || funde.length > 40) return;
     await t.runAsync(() async {
       final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
@@ -134,6 +151,10 @@ class _Spieler {
   Future<void> pruefe() async {
     await t.pump(const Duration(milliseconds: 16));
     for (final s in blicke(t, t.renderObject(find.byType(ErmittlungSeite)))) {
+      // Ein Bild, das fehlt, bleibt leer. Nur was das Spiel zum Weitergehen braucht, ist ein Fund.
+      if (ohneNetz && s.contains('Unable to load asset: "assets/')) continue;
+      // Blind gedrückt wird auch mitten im Blättern.
+      if (wild && s.contains('ragt hinaus')) continue;
       await melde(s);
     }
     if (!tasten || find.byType(HandgriffSzene).evaluate().isNotEmpty) return;
@@ -199,6 +220,8 @@ class _Spieler {
 
   /// Entscheidungen, die sich von selbst öffnen.
   Future<void> _beruhige() async {
+    // Ein blinder Druck kann schon gewählt haben, dann fallen die Karten noch.
+    if (wild) await warte(8);
     if (find.byType(WahlFenster).evaluate().isEmpty) return;
     final vorher = wo;
     final e = stand.offeneWahl;
@@ -218,14 +241,108 @@ class _Spieler {
 
   /// Schließt alles, bis die Karte frei ist.
   Future<void> hinaus() async {
+    if (wild) await _hinein();
     await lies();
     for (var i = 0; i < 6 && !_frei; i++) {
+      // Blind gerät man auch in den Rückblick und in Aufgaben; hinaus führt überall B.
       final zu = find.byIcon(Icons.close_rounded);
-      if (zu.evaluate().isEmpty) break;
-      tasten ? await taste(t, LogicalKeyboardKey.escape) : await t.tap(zu.last, warnIfMissed: false);
+      if (zu.evaluate().isEmpty && !wild) break;
+      tasten || wild ? await taste(t, LogicalKeyboardKey.escape) : await t.tap(zu.last, warnIfMissed: false);
       await warte(3);
       await lies();
     }
+  }
+
+  // --- Blind drücken ---------------------------------------------------------------
+
+  Finder get _draussen => find.byKey(const ValueKey('draussen'));
+
+  static String _name(Element e) {
+    final worte = <String>[];
+    void lies(Element x) {
+      if (x.widget case final Text w) worte.add(w.data ?? w.textSpan?.toPlainText() ?? '');
+      if (x.widget case final Icon w when worte.isEmpty) worte.add('Zeichen ${w.icon?.codePoint.toRadixString(16)}');
+      x.visitChildren(lies);
+    }
+
+    lies(e);
+    final text = worte.join(' ').replaceAll('\n', ' ').trim();
+    return text.length > 40 ? '${text.substring(0, 40)} …' : text;
+  }
+
+  /// Drückt [mal] irgendetwas, wie jemand, der nicht liest: Knöpfe, leere Flächen, Tasten, und zieht quer über das Bild.
+  Future<void> _blind(int mal) async {
+    for (var n = 0; n < mal && !_ende && _draussen.evaluate().isEmpty; n++) {
+      final wurf = zufall.nextInt(12), groesse = t.view.physicalSize;
+      Offset irgendwo() => Offset(zufall.nextDouble() * (groesse.width - 2) + 1, zufall.nextDouble() * (groesse.height - 2) + 1);
+      if (wurf == 0) {
+        _spur.add('B');
+        await t.sendKeyEvent(LogicalKeyboardKey.escape);
+      } else if (wurf == 1) {
+        final k = const [LogicalKeyboardKey.enter, LogicalKeyboardKey.keyL, LogicalKeyboardKey.keyN, LogicalKeyboardKey.space, LogicalKeyboardKey.arrowDown][zufall.nextInt(5)];
+        _spur.add('Taste ${k.keyLabel}');
+        await t.sendKeyEvent(k, character: '');
+      } else if (wurf == 2) {
+        final ort = irgendwo();
+        _spur.add('Fläche ${ort.dx.round()},${ort.dy.round()}');
+        await t.tapAt(ort);
+      } else if (wurf == 3) {
+        _spur.add('ziehen');
+        await t.dragFrom(irgendwo(), irgendwo() - irgendwo());
+      } else {
+        final da = primaryFocus, bereich = da is FocusScopeNode ? da : da?.enclosingScope;
+        final knoepfe = [
+          for (final x in bereich?.traversalDescendants ?? const <FocusNode>[])
+            if (x.context case final Element e when e.mounted && x is! FocusScopeNode && !MFokus.inSzene(x) && !MFokus.gesperrt(x) && Actions.maybeFind<ActivateIntent>(e) != null) (x, _name(e)),
+        ];
+        if (knoepfe.isEmpty) {
+          _spur.add('Mitte');
+          await t.tapAt(groesse.center(Offset.zero));
+        } else {
+          final (knoten, name) = knoepfe[zufall.nextInt(knoepfe.length)];
+          _spur.add('„$name“');
+          if (tasten) {
+            knoten.requestFocus();
+            await t.pump(const Duration(milliseconds: 40));
+            await t.sendKeyEvent(LogicalKeyboardKey.enter);
+          } else if ((Offset.zero & groesse).contains(knoten.rect.center)) {
+            await t.tapAt(knoten.rect.center);
+          }
+        }
+      }
+      await warte(1 + zufall.nextInt(3));
+      if (_draussen.evaluate().isEmpty) await pruefe();
+    }
+  }
+
+  /// Wer hinausgeraten ist, öffnet das Kapitel wieder.
+  Future<void> _hinein() async {
+    if (_draussen.evaluate().isEmpty) return;
+    _spur.add('draußen');
+    _router!.go('/');
+    for (var i = 0; i < 200 && find.byType(GameView).evaluate().isEmpty; i++) {
+      await lade();
+    }
+    if (find.byType(GameView).evaluate().isEmpty) return melde('nach dem Hinausgehen öffnet sich das Kapitel nicht');
+    await lade(20);
+    _halteWelt();
+  }
+
+  /// Blind herumdrücken, danach mit B zurück auf die Karte. Wer ganz hinausgeraten ist, kommt wieder.
+  Future<void> _wild() async {
+    final vorher = wo;
+    wo = 'Blind';
+    await _blind(8 + zufall.nextInt(16));
+    await _hinein();
+    await lies();
+    for (var i = 0; i < 14 && !_ende && !_frei; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.escape);
+      await warte(6);
+      if (_draussen.evaluate().isNotEmpty) return melde('B führt aus einem Fenster ganz hinaus');
+      await lies();
+    }
+    if (!_ende && !_frei) await melde('B führt nicht zurück auf die Karte');
+    wo = vorher;
   }
 
   bool get _frei => t.widget<GameView>(find.byType(GameView)).steuerung;
@@ -243,7 +360,7 @@ class _Spieler {
         if (s.gespraechMit(p) != null || s.verhoerMit(p) != null) ...[
           if (!s.gegruesst(p) || s.themen(p).any((x) => !s.gefragt(x))) () => _person(p),
           for (final (i, r) in (s.gespraechMit(p)?.reaktionen ?? const <Reaktion>[]).indexed)
-            if (r.fakten.where(s.weiss).firstOrNull case final f? when gilt(r.wenn, s.weiss) && !_gezeigt.contains('${s.gespraechMit(p)?.id}:$i'))
+            if (r.fakten.where(s.weiss).firstOrNull case final f? when gilt(r.wenn, s.weiss) && !s.weiss('reaktion:${s.gespraechMit(p)?.id}:$i:$f') && !_gezeigt.contains('${s.gespraechMit(p)?.id}:$i'))
               () async {
                 final was = '${s.gespraechMit(p)?.id}:$i';
                 _gezeigt.add(was);
@@ -273,6 +390,8 @@ class _Spieler {
       final h = stand.handgriffe(st).where((h) => !stand.griffGetan(st, h) && (h.braucht == null || stand.weiss(h.braucht!))).firstOrNull;
       if (h == null) break;
       wo = 'Stelle ${st.id}, ${h.id}';
+      // Blind steht man inzwischen vielleicht vor etwas anderem.
+      if (wild && find.byKey(ValueKey('griff-${h.id}')).evaluate().isEmpty) return hinaus();
       if (!await tippe(find.byKey(ValueKey('griff-${h.id}')), h.text)) return stand.greife(st, h).zeilen.clear();
       await warte(6);
       if (h.raetsel case final r? when !stand.raetselGeloest(r)) await _raetsel(stand.kapitel.raetselVon[r]!);
@@ -335,10 +454,18 @@ class _Spieler {
       return warte(16);
     }
     final szene = find.byType(HandgriffSzene);
-    if (szene.evaluate().isEmpty) return melde('die Aufgabe öffnet sich nicht');
+    if (szene.evaluate().isEmpty) {
+      if (wild) return hinaus();
+      return melde('die Aufgabe öffnet sich nicht');
+    }
     await lade(2);
     await warte(4, 300);
     await pruefe();
+    // Nur beim ersten Mal, sonst drückt sich der Blinde immer wieder hinaus, bevor sie gelöst ist.
+    if (wild && _versucht.add(r.id)) {
+      await _blind(6 + zufall.nextInt(20));
+      if (szene.evaluate().isEmpty || _draussen.evaluate().isNotEmpty) return lies();
+    }
     // Mit ABGEBEN=1 so, wie es jemand macht, der nicht weiterkommt: Tipps, bis jemand anders übernimmt.
     if (Platform.environment['ABGEBEN'] != null && r.daten['handgriff'] != 'befragen') {
       final ja = find.byKey(const Key('handgriff-knopf')), nein = find.byKey(const Key('handgriff-lieber'));
@@ -379,6 +506,11 @@ class _Spieler {
     wo = 'Gespräch $p';
     if (!await _hin(p)) return;
     for (var n = 0; n < 24 && find.byType(GespraechsFenster).evaluate().isNotEmpty; n++) {
+      if (wild && zufall.nextInt(3) == 0) {
+        await _blind(8);
+        await lies();
+        if (find.byType(GespraechsFenster).evaluate().isEmpty || find.byType(VorlegenFenster).evaluate().isNotEmpty) return;
+      }
       final x = stand.themen(p).where((x) => !stand.gefragt(x)).firstOrNull;
       if (x == null) break;
       wo = 'Gespräch $p, ${x.id}';
@@ -433,6 +565,11 @@ class _Spieler {
       await lies();
       await warte(6);
       if (find.byType(VerhoerFenster).evaluate().isEmpty) return;
+      if (wild && zufall.nextInt(2) == 0) {
+        await _blind(8);
+        await lies();
+        if (find.byType(VerhoerFenster).evaluate().isEmpty || find.byType(VorlegenFenster).evaluate().isNotEmpty) return;
+      }
       final runde = stand.verhoerStand(v).runde;
       wo = 'Verhör ${v.id}, Runde ${runde + 1}';
       await pruefe();
@@ -573,7 +710,7 @@ class _Spieler {
       key: _rahmen,
       child: ChangeNotifierProvider<MetaStore>.value(
         value: meta,
-        child: MaterialApp(
+        child: wild ? _mitWegen() : MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: buildMordakteTheme(),
           locale: Locale(sprache),
@@ -585,6 +722,22 @@ class _Spieler {
       ),
     );
   }
+
+  GoRouter? _router;
+
+  /// Mit einem Draußen, damit man das Kapitel auch verlassen kann.
+  Widget _mitWegen() => MaterialApp.router(
+    debugShowCheckedModeBanner: false,
+    theme: buildMordakteTheme(),
+    locale: Locale(sprache),
+    supportedLocales: L.supportedLocales,
+    localizationsDelegates: L.localizationsDelegates,
+    builder: (context, kind) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(schrift)), child: Tastatur(zurueck: () async => false, child: kind!)),
+    routerConfig: _router = GoRouter(
+      routes: [GoRoute(path: '/', builder: (_, _) => ErmittlungSeite(kapitel: kapitel))],
+      errorBuilder: (_, _) => const Scaffold(key: ValueKey('draussen')),
+    ),
+  );
 
   /// Die Spielwelt steht still: Sie neu zu malen, kostet mehr als alles andere, und hier zählt, was davor liegt.
   void _halteWelt() => (t.widget<GameWidget>(find.byWidgetPredicate((w) => w is GameWidget)).game! as MordakteGame).pauseEngine();
@@ -628,6 +781,18 @@ class _Spieler {
     }
     await warte(10, 200);
     await pruefe();
+    if (ohneNetz) {
+      final gefragt = <String>{};
+      t.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', (m) async {
+        final name = Uri.decodeFull(const StringCodec().decodeMessage(m)!);
+        if (gefragt.add(name) && !name.startsWith('assets/')) stdout.writeln('ohne Netz gefragt: $name');
+        return null;
+      });
+      rootBundle.clear();
+      imageCache
+        ..clear()
+        ..clearLiveImages();
+    }
     await tippe(weiter, 'Weiter');
     await warte(12);
     _halteWelt();
@@ -644,6 +809,7 @@ class _Spieler {
         continue;
       }
       if (n % 9 == 4) await _umsehen();
+      if (wild && n % 4 == 2) await _wild();
       if (_ende) break;
       if (!_frei) await hinaus();
       final jetzt = _zuege();

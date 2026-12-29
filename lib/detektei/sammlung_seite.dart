@@ -85,7 +85,7 @@ class _SammlungSeiteState extends State<SammlungSeite> {
     return _Daten(katalog, akten, await ladeAlleKartenFiguren(katalog));
   }
 
-  void _nochmal() => setState(() => _laden = _ladeDaten());
+  void _nochmal() => setState(() { _laden = _ladeDaten(); });
 
   @override
   Widget build(BuildContext context) {

@@ -85,6 +85,11 @@ const ansichten = [
   ['30-laternenbote', '#/zeitung', 24000, [], fertig],
   ['31-peilwagen', '#/peilwagen?los=1', 20000, [[1740, 1018], 6000], fertig],
   ['32-augenzeuge', '#/augenzeuge', 14000, [[1240, 825], 6000, [355, 1003], 14000, [1570, 750], 2500], fertig],
+  ['33-abendkasse', '#/kasse', 16000, [[1130, 262], 900, [1550, 480], 6000], { ...fertig, kasse: '5.stunde.lachen.0' }],
+  // Ein Schrank aus der Mitte des Hauses, damit mehrere Fächer daran sind. Allein, sonst fragt das Spiel nach einem zweiten Gerät.
+  ['34-haus-unruh', '#/unruh', 14000, [[336, 1005], 3000, [1236, 640], 4000, [336, 1005], 7000], { ...fertig, unruh: { sterne: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`h${i + 1}`, 3])) } }],
+  ['35-bunter-abend', '#/bunterabend/reihum?leute=6', 14000, [[336, 1005], 5000, [336, 1005], 7000], fertig],
+  ['36-geruecht', '#/geruecht?leute=6', 16000, [], fertig],
 ];
 
 const nur = process.argv.slice(2);

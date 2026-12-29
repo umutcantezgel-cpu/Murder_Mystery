@@ -30,10 +30,15 @@ typedef StimmHolen = Future<Uint8List?> Function(Uri adresse);
 /// Im Ordner `schauplatz` liegen Orte und Geräusche, die in vielen Kapiteln
 /// vorkommen. Davon kommt nur, was gebraucht wird ([einzeln]).
 ///
+/// Gibt es eine eigene Ablage ([stimmenAdresse]), kommen sie von dort, dazu auch
+/// die englischen Kapitelstimmen, die der Web-Fassung fehlen (`ablage.json`). Dort
+/// trägt jede Datei ihre Prüfsumme im Namen (`tool/stimmen/ablage.py`): Neue
+/// Aufnahmen legen sich daneben, und eine ältere App findet ihre weiterhin.
+///
 /// Fehlt eine Datei oder das Netz, liest wie bei jedem Text ohne Aufnahme die
 /// Stimme des Geräts. Nichts hier hält das Spiel auf.
 class Stimmlager extends ChangeNotifier {
-  Stimmlager({this._platz, StimmHolen? holen, bool? aktiv})
+  Stimmlager({this._platz, StimmHolen? holen, bool? aktiv, this.ablage = stimmenAdresse})
       : _holen = holen ?? ausDemNetz,
         _aktiv = aktiv ?? (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS));
 
@@ -47,11 +52,17 @@ class Stimmlager extends ChangeNotifier {
   static const _klaenge = 'schauplatz';
 
   final StimmHolen _holen;
+
+  /// Adresse der eigenen Ablage, leer ohne.
+  final String ablage;
   final bool _aktiv;
   Lagerplatz? _platz;
 
   /// Ordner → Datei → Größe und Prüfsumme.
   Map<String, Map<String, ({int bytes, int summe})>> _liste = const {};
+
+  /// Ordner, die es nur in der Ablage gibt.
+  final _nurAblage = <String>{};
 
   /// Was auf dem Gerät liegt, als `ordner/datei`.
   final _da = <String>{};
@@ -95,10 +106,15 @@ class Stimmlager extends ChangeNotifier {
   }
 
   /// Liest beim Start die Liste und was schon auf dem Gerät liegt.
-  Future<void> laden({String? liste}) async {
+  Future<void> laden({String? liste, String? nurAblage}) async {
     if (!_aktiv) return;
     try {
       final roh = jsonDecode(liste ?? await rootBundle.loadString('${_wurzel}nachladen.json')) as Map<String, dynamic>;
+      if (ablage.isNotEmpty) {
+        final dazu = jsonDecode(nurAblage ?? (liste == null ? await rootBundle.loadString('${_wurzel}ablage.json') : '{}')) as Map<String, dynamic>;
+        _nurAblage.addAll(dazu.keys);
+        roh.addAll(dazu);
+      }
       _liste = {
         for (final MapEntry(key: ordner, value: dateien) in roh.entries)
           ordner: {
@@ -297,17 +313,26 @@ class Stimmlager extends ChangeNotifier {
     final angabe = _angabe(kurz);
     Uint8List? bytes;
     var netz = true;
-    try {
-      bytes = await _holen(Uri.parse('$webAdresse/assets/$_wurzel$kurz'));
-    } catch (e) {
-      debugPrint('STIMMEN $kurz: $e');
-      netz = false;
+    // Erst die eigene Ablage. Hat sie die Aufnahme nicht oder ist sie gestört, die Web-Fassung.
+    for (final adresse in [
+      if (ablage.isNotEmpty) '$ablage/${_ablage(kurz)}',
+      if (!_nurAblage.contains(kurz.substring(0, kurz.lastIndexOf('/')))) '$webAdresse/assets/$_wurzel$kurz',
+    ]) {
+      try {
+        final roh = await _holen(Uri.parse(adresse));
+        if (roh == null || roh.length != angabe.bytes || pruefsumme(roh) != angabe.summe) continue;
+        bytes = roh;
+        break;
+      } catch (e) {
+        debugPrint('STIMMEN $kurz: $e');
+        netz = false;
+      }
     }
     _unterwegs.remove(kurz);
     if (runde != _runde) return;
-    if (!netz) {
+    if (bytes == null && !netz) {
       _spaeter(kurz);
-    } else if (bytes == null || bytes.length != angabe.bytes || pruefsumme(bytes) != angabe.summe) {
+    } else if (bytes == null) {
       // Die Web-Fassung ist neuer oder älter als diese App: Aufnahme und Text passen nicht zusammen.
       _gibtEsNicht.add(kurz);
     } else {

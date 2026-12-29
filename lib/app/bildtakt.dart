@@ -1,13 +1,16 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../stil/schonung.dart';
+import 'nachholbote.dart';
 
 /// Begrenzt die Bilder je Sekunde im Browser auf [Schonung.hoechstrate].
 ///
 /// Ein Monitor mit 144 oder 240 Hertz ließe das Spiel sonst zwei- bis viermal so oft zeichnen,
-/// ohne dass es jemand sähe. Die Zeit der Animationen läuft unverändert weiter.
+/// ohne dass es jemand sähe. Die Zeit der Animationen läuft unverändert weiter. Dateien, die das Netz
+/// verschluckt, holt der [Nachholbote].
 class Bildtakt extends WidgetsFlutterBinding {
   static Bildtakt? _da;
 
@@ -22,6 +25,9 @@ class Bildtakt extends WidgetsFlutterBinding {
 
   final _seit = Stopwatch()..start();
   Timer? _spaeter;
+
+  @override
+  BinaryMessenger createBinaryMessenger() => Nachholbote(super.createBinaryMessenger());
 
   @override
   void scheduleFrame() {

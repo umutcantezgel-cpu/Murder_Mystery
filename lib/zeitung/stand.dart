@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'roman.dart' show Romanlauf;
+import 'roman.dart' show Roman, Romanlauf;
 
 /// Wie weit jemand mit dem Krimi einer Woche ist: der Tipp (`-1` für keinen), an welchem Tag er fiel, wer durchgestrichen ist
 /// und ob die Auflösung gelesen ist.
@@ -86,33 +86,30 @@ class Zeitungsstand {
 
   int get krimisRichtig => _krimis.values.where((l) => l[3] == 2).length;
 
-  /// Wie weit der Fortsetzungsroman geschrieben ist.
-  late Romanlauf _roman = switch (_j['roman']) {
+  /// Wie weit die Fortsetzungsromane geschrieben sind.
+  late final List<Romanlauf> _romane = [for (var nr = 0; nr < Roman.zahl; nr++) _liesLauf(_j[Roman.name(nr)])];
+
+  static Romanlauf _liesLauf(Object? j) => switch (j) {
     {'briefe': final String b, 'worte': final Map w, 'schluesse': final List s} => (briefe: b, worte: {for (final e in w.entries) if (e.value case final num n) '${e.key}': n.toInt()}, schluesse: [...s.whereType<String>()]),
     _ => (briefe: '', worte: const {}, schluesse: const []),
   };
-  Romanlauf get roman => _roman;
+  Romanlauf roman(int nr) => _romane[nr];
 
-  void setzeWort(String luecke, int wort) {
-    _roman = (briefe: _roman.briefe, worte: {..._roman.worte, luecke: wort}, schluesse: _roman.schluesse);
+  void _schreibe(int nr, {String? briefe, Map<String, int>? worte, List<String>? schluesse}) {
+    final r = _romane[nr];
+    _romane[nr] = (briefe: briefe ?? r.briefe, worte: worte ?? r.worte, schluesse: schluesse ?? r.schluesse);
     _merke();
   }
 
-  void druckeBrief(String leser) {
-    _roman = (briefe: _roman.briefe + leser, worte: _roman.worte, schluesse: _roman.schluesse);
-    _merke();
+  void setzeWort(int nr, String luecke, int wort) => _schreibe(nr, worte: {...roman(nr).worte, luecke: wort});
+
+  void druckeBrief(int nr, String leser) => _schreibe(nr, briefe: roman(nr).briefe + leser);
+
+  void merkeSchluss(int nr, String schluss) {
+    if (!roman(nr).schluesse.contains(schluss)) _schreibe(nr, schluesse: [...roman(nr).schluesse, schluss]);
   }
 
-  void merkeSchluss(String schluss) {
-    if (_roman.schluesse.contains(schluss)) return;
-    _roman = (briefe: _roman.briefe, worte: _roman.worte, schluesse: [..._roman.schluesse, schluss]);
-    _merke();
-  }
-
-  void beginneRomanNeu() {
-    _roman = (briefe: '', worte: const {}, schluesse: _roman.schluesse);
-    _merke();
-  }
+  void beginneRomanNeu(int nr) => _schreibe(nr, briefe: '', worte: const {});
 
   /// Der erste Schluss bringt drei Sterne, jeder weitere noch zwei.
   static int romansterne(int schluesse) => schluesse == 0 ? 0 : 1 + 2 * schluesse;
@@ -138,7 +135,8 @@ class Zeitungsstand {
     'tage': _tage,
     'schnipsel': schnipsel,
     if (_krimis.isNotEmpty) 'krimi': _krimis,
-    if (_roman.briefe.isNotEmpty || _roman.worte.isNotEmpty || _roman.schluesse.isNotEmpty) 'roman': {'briefe': _roman.briefe, 'worte': _roman.worte, 'schluesse': _roman.schluesse},
+    for (final (nr, r) in _romane.indexed)
+      if (r.briefe.isNotEmpty || r.worte.isNotEmpty || r.schluesse.isNotEmpty) Roman.name(nr): {'briefe': r.briefe, 'worte': r.worte, 'schluesse': r.schluesse},
     'entwurf': {for (final e in _entwurf.entries) e.key: [e.value.$1, e.value.$2, e.value.$3]},
   });
 
@@ -171,7 +169,9 @@ class Zeitungsstand {
   }
 
   /// Für das Büro: ein Stern je gelöstem Rätsel, noch einer, wenn an einem Tag beide ohne Hilfe gelangen, dazu die aus den
-  /// Wochenkrimis und dem Roman.
+  /// Wochenkrimis und den Romanen.
   int get sterne =>
-      _tage.values.fold(0, (n, l) => n + (l[0] > 0 ? 1 : 0) + (l[2] > 0 ? 1 : 0) + (l[0] == 3 && l[2] == 3 ? 1 : 0)) + _krimis.values.where((l) => l[3] == 2).fold<int>(0, (n, l) => n + krimisterne(l[1])) + romansterne(_roman.schluesse.length);
+      _tage.values.fold(0, (n, l) => n + (l[0] > 0 ? 1 : 0) + (l[2] > 0 ? 1 : 0) + (l[0] == 3 && l[2] == 3 ? 1 : 0)) +
+      _krimis.values.where((l) => l[3] == 2).fold<int>(0, (n, l) => n + krimisterne(l[1])) +
+      _romane.fold<int>(0, (n, r) => n + romansterne(r.schluesse.length));
 }
