@@ -25,6 +25,20 @@ const ravensmoor1 = (stelle, merkmale = []) => ({
   },
 });
 
+// Eine Stammrunde, die sich seit Wochen trifft. Die letzten Spiele waren heute, darum sitzen alle noch am Tisch.
+const stammrunde = async () => {
+  const { leute } = JSON.parse(await fs.readFile(path.join(repo, 'content/alibi/vorrat.json'), 'utf8'));
+  const da = leute.slice(0, 6).map((p) => ({ id: p.name[sprache].toLowerCase(), name: p.name[sprache], look: p.look }));
+  const tag = (her) => new Date(Date.now() - her * 864e5).toLocaleDateString('sv');
+  const spiele = ['alibi', 'geruecht', 'gesucht', 'maulwurf', 'augenzeuge', 'bunterabend', 'unruh', 'alibi', 'gesucht', 'geruecht', 'maulwurf', 'bunterabend', 'augenzeuge', 'gesucht'];
+  const glanz = ['spuernase', 'unschuld', 'feder', 'buehne', 'auge', 'zunge', 'beliebt'];
+  const runden = spiele.map((s, i) => {
+    const l = da.map((_, j) => da[(i * 5 + j + (i % 3)) % da.length].id);
+    return { t: tag(((spiele.length - 1 - i) >> 1) * 6), h: 20 + (i % 3), s, l, ...(s === 'unruh' ? { g: true } : { w: [l[0]], b: { [glanz[i % 7]]: [l[0]], [glanz[(i * 3) % 7]]: [l[1]] } }) };
+  });
+  return { name: sprache === 'de' ? 'Die Donnerstagsrunde' : 'The Thursday Lot', leute: da, runden, gefeiert: runden.length, heute: { tag: tag(0), leute: da.map((p) => p.id) } };
+};
+
 // Alle Kapitel gelöst und das Büro eingerichtet, wie man es nach einem Winter hat: Möbel, Kachel, Farbe.
 const kapitel = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8')).kapitel;
 const fertig = { ermittlungen: { fertig: Object.fromEntries(kapitel.map((k) => [k, [3, 60]])), merker: [], mitgenommen: [] } };
@@ -97,6 +111,7 @@ const ansichten = [
   ['40-passagiere', '#/passagiere?tag=heute', 16000, [[960, 839], 1800, [385, 140], 900, [715, 140], 900, [150, 350], 900, [150, 670], 900, [935, 340], 1500], fertig],
   // Fünf Leute sehen reihum ihre Karte an (gedrückt halten), dann schlägt Didi zwei von ihnen vor. Die Karten zeigt das Bild nicht.
   ['41-maulwurf', '#/maulwurf', 14000, [[337, 1005], 3500, ...Array(5).fill([[337, 1005], 1700, [1240, 560, { delay: 1100 }], 700, [337, 1005], 2000]).flat(), [1465, 914], 600, [780, 914], 1500], fertig],
+  ['42-stammrunde', '#/stammrunde', 16000, [], { ...fertig, stammrunde: await stammrunde() }],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
 ];
