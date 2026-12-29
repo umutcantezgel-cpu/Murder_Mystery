@@ -1062,6 +1062,18 @@
    "was": "buch",
    "farbe": "5A3A28"
   },
+  "stofflupe": {
+   "name": [
+    "Das Gruppenbild",
+    "The group picture"
+   ],
+   "text": [
+    "Eine Lupe, ein blaues Glas und lauter Leute, die lachen.",
+    "A magnifying glass, a blue pane and a crowd of people laughing."
+   ],
+   "was": "foto",
+   "farbe": "6B4A2A"
+  },
   "haelften": {
    "name": [
     "Halbe Sätze",
@@ -10269,6 +10281,279 @@
       ]
      ]
     }
+   ]
+  },
+  "stofflupe": {
+   "titel": [
+    [
+     "Wer trägt was?",
+     "Who is wearing what?"
+    ],
+    [
+     "Bitte alle lachen",
+     "Everybody smile"
+    ],
+    [
+     "Das Bild vom Fest",
+     "The picture from the party"
+    ]
+   ],
+   "hilfen": [
+    [
+     "Lange Zeit in der Sonne, und alles auf dem Bild ist golden geworden. Das blaue Glas zeigt die echten Farben.",
+     "After a long time in the sun everything in the picture has turned golden. The blue pane shows the true colours."
+    ],
+    [
+     "Leg das blaue Glas unter die Lupe. Ein Tipp darauf genügt.",
+     "Put the blue pane under the magnifying glass. One tap on it will do."
+    ],
+    [
+     "Vergleich den Stoff mit den Proben auf der Karte.",
+     "Compare the cloth with the samples on the card."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle auf dem Bild lachen weiter. Es ist ja auch ein schönes Fest gewesen.",
+     "Everybody in the picture goes on laughing. It was a lovely party, after all."
+    ],
+    [
+     "Du legst die Lupe weg. Deine eigene Jacke sieht plötzlich sehr interessant aus.",
+     "You put the magnifying glass down. Your own jacket suddenly looks very interesting."
+    ],
+    [
+     "Auf der Rückseite steht: „Bitte zurückgeben.“ Das Datum ist zwölf Jahre her.",
+     "On the back it says: “Please return.” The date is twelve years ago."
+    ]
+   ],
+   "start": [
+    [
+     "{A} hat ein Bild vom Fest gefunden. Es lag sehr lange in der Sonne.",
+     "{A} has found a picture from the party. It spent a very long time in the sun."
+    ],
+    [
+     "„Einer von denen hat meine Jacke“, sagt {A}. „Oder zwei.“",
+     "“One of them has my jacket,” says {A}. “Or two.”"
+    ],
+    [
+     "{A} weiß noch genau, was jemand trug. Nur nicht mehr, wer.",
+     "{A} remembers exactly what somebody was wearing. Just not who."
+    ]
+   ],
+   "zettel": [
+    [
+     "Das Fest. Alle da, sogar Onkel Theo.",
+     "The party. Everybody came, even Uncle Theo."
+    ],
+    [
+     "Drittes Bild. Auf den ersten zwei hat jemand geniest.",
+     "Third picture. Somebody sneezed in the first two."
+    ],
+    [
+     "Fünf Minuten vor dem Regen",
+     "Five minutes before the rain"
+    ],
+    [
+     "Bitte lächeln! (Bruno hat es versucht.)",
+     "Smile, please! (Bruno tried.)"
+    ]
+   ],
+   "frage": [
+    [
+     "Wer trägt {F} {S}? Nur eine Person.",
+     "Who is wearing {F} {S}? Just one person."
+    ],
+    [
+     "Wer trägt {F} {S}? Es sind zwei.",
+     "Who is wearing {F} {S}? There are two."
+    ],
+    [
+     "Wer trägt {F} {S}? Es sind drei.",
+     "Who is wearing {F} {S}? There are three."
+    ]
+   ],
+   "namen": [
+    "Ada",
+    "Bela",
+    "Cem",
+    "Dilan",
+    "Edda",
+    "Finn",
+    "Gesa",
+    "Hakan",
+    "Ida",
+    "Jale",
+    "Kalle",
+    "Lina",
+    "Malte",
+    "Nele",
+    "Ole",
+    "Pina",
+    "Rosa",
+    "Sami",
+    "Tilda",
+    "Uwe",
+    "Vera",
+    "Yusuf",
+    "Zoe",
+    "Bruno"
+   ],
+   "farben": [
+    [
+     [
+      "grün",
+      "green"
+     ],
+     "3f7048"
+    ],
+    [
+     [
+      "blau",
+      "blue"
+     ],
+     "33589c"
+    ],
+    [
+     [
+      "rot",
+      "red"
+     ],
+     "96403c"
+    ],
+    [
+     [
+      "braun",
+      "brown"
+     ],
+     "6e4c30"
+    ],
+    [
+     [
+      "grau",
+      "grey"
+     ],
+     "666b72"
+    ],
+    [
+     [
+      "violett",
+      "purple"
+     ],
+     "6b4a86"
+    ],
+    [
+     [
+      "gelb",
+      "yellow"
+     ],
+     "c2982f"
+    ]
+   ],
+   "stoffe": [
+    [
+     "strick",
+     [
+      "Wolle, glatt",
+      "Wool, plain"
+     ],
+     [
+      "glatte Wolle",
+      "plain knit"
+     ],
+     "e",
+     "pulli,strickjacke,weste"
+    ],
+    [
+     "zopf",
+     [
+      "Wolle, Zopf",
+      "Wool, cable"
+     ],
+     [
+      "Wolle mit Zopf",
+      "cable knit"
+     ],
+     "e",
+     "pulli,strickjacke,weste"
+    ],
+    [
+     "cord",
+     [
+      "Cord",
+      "Corduroy"
+     ],
+     [
+      "Cord",
+      "corduroy"
+     ],
+     "en",
+     "weste,blazer,latzhose"
+    ],
+    [
+     "baumwolle",
+     [
+      "Baumwolle",
+      "Cotton"
+     ],
+     [
+      "Baumwolle",
+      "cotton"
+     ],
+     "e",
+     "pulli,kapuze,kleid,hemd"
+    ],
+    [
+     "leder",
+     [
+      "Leder",
+      "Leather"
+     ],
+     [
+      "Leder",
+      "leather"
+     ],
+     "es",
+     "jacke,weste"
+    ],
+    [
+     "daune",
+     [
+      "Daunen",
+      "Down"
+     ],
+     [
+      "Daunen",
+      "down"
+     ],
+     "e",
+     "jacke,weste"
+    ],
+    [
+     "karo",
+     [
+      "Karo",
+      "Checks"
+     ],
+     [
+      "Karo",
+      "checks"
+     ],
+     "es",
+     "hemd"
+    ],
+    [
+     "filz",
+     [
+      "Filz",
+      "Felt"
+     ],
+     [
+      "Filz",
+      "felt"
+     ],
+     "en",
+     "blazer,weste"
+    ]
    ]
   },
   "kurbelrechner": {
