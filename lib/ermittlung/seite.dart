@@ -1298,7 +1298,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               ),
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
-          MKnopf(text: l.ermittlung_weiter, icon: _beginnt ? Icons.hourglass_top_rounded : Icons.chevron_right_rounded, onPressed: _beginnt ? null : _beginne),
+          MKnopf(text: l.ermittlung_weiter, taste: 'E', icon: _beginnt ? Icons.hourglass_top_rounded : Icons.chevron_right_rounded, onPressed: _beginnt ? null : _beginne),
         ],
       ),
     );
