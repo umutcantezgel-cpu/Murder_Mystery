@@ -63,10 +63,10 @@ class _BeifallmesserState extends State<Beifallmesser> {
   void _klatsche() {
     _uhr ??= Timer(const Duration(seconds: Beifallmesser.sekunden), () {
       final n = Beifallmesser.stufe(_zahl);
-      Klang.instanz.spiele(n >= 2 ? 'bunt_applaus' : 'szene_klatschen', laut: const [0.2, 0.4, 0.7, 1.0][n]);
+      Klang.instanz.spiele(n >= 2 ? 'bunt_applaus' : 'kino_klatscht', laut: const [0.2, 0.4, 0.7, 1.0][n]);
       widget.onFertig(n);
     });
-    if (_zahl % 6 == 0) Klang.instanz.spiele('szene_klatschen', laut: math.min(0.9, 0.25 + _zahl * 0.015));
+    if (_zahl % 6 == 0) Klang.instanz.spiele('kino_klatscht', laut: math.min(0.9, 0.25 + _zahl * 0.015));
     setState(() => _zahl++);
   }
 

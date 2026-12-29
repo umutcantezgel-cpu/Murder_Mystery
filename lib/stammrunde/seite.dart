@@ -188,7 +188,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
         if (_dabei.contains(p.id)) (name: p.name, look: p.look),
       for (final (gast, name) in neue) (name: name, look: _tafel!.leute[gast]!.look),
     ]);
-    Klang.instanz.spiele('stuhl', laut: 0.6);
+    Klang.instanz.spiele('regung_stuhl', laut: 0.6);
     _mische();
     _geh(_offenesSpiel != null ? _Wo.fremd : _Wo.wahl);
   }
@@ -353,7 +353,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
           art: MKnopfArt.leise,
           onPressed: () {
             _spruch++;
-            Klang.instanz.spiele('tuer_zu', laut: 0.6);
+            Klang.instanz.spiele('tuer', laut: 0.6);
             s.schlussFuerHeute();
           },
         ),
