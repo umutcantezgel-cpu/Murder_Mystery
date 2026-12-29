@@ -1,0 +1,161 @@
+# Was jeder Beruf am Tisch bemerkt. Reihenfolge wie `Beruf` in lib/passagiere/beruf.dart.
+# @ kennung | Name für Frauen / für Männer | englisch
+# r die Regel in einem Satz, danach je Zahl ein Satz oder mehrere. {A} bis {E} sind Namen, bei Listen steht {alle}.
+@ pianist | Pianistin / Pianist | Pianist
+r Hört, wer links und rechts von sich falsch summt, und weiß, wie viele der beiden keine Karte haben. | Hears who is humming out of tune on either side, and knows how many of the two have no ticket.
+0 Links und rechts von mir haben beide eine Karte. | The people on my left and right both have tickets.
+1 Von den beiden neben mir hat genau einer keine Karte. | Exactly one of the two next to me has no ticket.
+2 Neben mir hat niemand eine Karte, weder links noch rechts. | Nobody next to me has a ticket, neither left nor right.
+@ buchhalter | Buchhalterin / Buchhalter | Bookkeeper
+r Rechnet drei Leute zusammen und weiß, wie viele von ihnen keine Karte haben. | Adds up three people and knows how many of them have no ticket.
+0 {A}, {B} und {C} haben alle drei eine Karte. | {A}, {B} and {C} all have tickets.
+1 Von {A}, {B} und {C} hat genau einer keine Karte. | Exactly one of {A}, {B} and {C} has no ticket.
+2 Von {A}, {B} und {C} haben genau zwei keine Karte. | Exactly two of {A}, {B} and {C} have no ticket.
+3 {A}, {B} und {C} haben alle drei keine Karte. | None of the three, {A}, {B} and {C}, has a ticket.
+@ gouvernante | Gouvernante / Hauslehrer | Governess / Tutor
+r Kennt eine Person am Tisch von früher und legt für sie die Hand ins Feuer. | Knows one person at the table from the old days and will vouch for them.
+0 {A} kenne ich seit Jahren und habe die Karte gesehen. | I have known {A} for years, and I have seen the ticket.
+0 Für {A} lege ich die Hand ins Feuer, die Karte ist echt. | I will vouch for {A}. The ticket is genuine.
+@ sterndeuter | Sterndeuterin / Sterndeuter | Stargazer
+r Spürt, wie viele Plätze weiter der nächste ohne Karte sitzt, aber nicht in welcher Richtung. | Senses how many seats away the nearest person without a ticket is, but not in which direction.
+1 Direkt neben mir sitzt jemand ohne Karte. | Someone without a ticket is sitting right next to me.
+2 Der Nächste ohne Karte sitzt zwei Plätze von mir. | The nearest person without a ticket is two seats from me.
+3 Der Nächste ohne Karte sitzt drei Plätze von mir. | The nearest person without a ticket is three seats from me.
+4 Der Nächste ohne Karte sitzt vier Plätze von mir. | The nearest person without a ticket is four seats from me.
+5 Der Nächste ohne Karte sitzt fünf Plätze von mir. | The nearest person without a ticket is five seats from me.
+6 Der Nächste ohne Karte sitzt mir genau gegenüber, und sonst keiner. | The nearest person without a ticket is directly opposite me.
+@ zoellner | Zöllnerin / Zöllner | Customs officer
+r Hat zwei Leute im Auge und weiß, dass genau einer von ihnen keine Karte hat. | Is watching two people and knows that exactly one of them has no ticket.
+1 Entweder {A} oder {B} hat keine Karte, aber nicht beide. | Either {A} or {B} has no ticket, but not both.
+@ lotse | Lotsin / Lotse | Pilot
+r Weiß, ob backbord oder steuerbord mehr Leute ohne Karte sitzen, also links oder rechts am Tisch. | Knows whether more people without tickets sit to port or to starboard, the left or right half of the table.
+1 Backbord, auf der linken Tischseite, sitzen mehr ohne Karte. | There are more without tickets to port, on the left side of the table.
+-1 Steuerbord, auf der rechten Tischseite, sitzen mehr ohne Karte. | There are more without tickets to starboard, on the right side of the table.
+0 Backbord und steuerbord sitzen gleich viele ohne Karte. | There are as many without tickets to port as to starboard.
+@ schneider | Schneiderin / Schneider | Tailor
+r Schaut auf das Äußere: Hüte, Brillen, Bärte, rote Kleidung oder graues Haar. Sich selbst zählt sie oder er nie mit. | Looks at appearances: hats, glasses, beards, red clothes or grey hair. Never counts themselves.
+hut0 Alle anderen mit Hut haben eine Karte. | Everyone else with a hat has a ticket.
+hut1 Von allen anderen mit Hut hat genau einer keine Karte. | Of everyone else with a hat, exactly one has no ticket.
+hut2 Von allen anderen mit Hut haben genau zwei keine Karte. | Of everyone else with a hat, exactly two have no ticket.
+hut3 Von allen anderen mit Hut haben genau drei keine Karte. | Of everyone else with a hat, exactly three have no ticket.
+hut4 Von allen anderen mit Hut haben genau vier keine Karte. | Of everyone else with a hat, exactly four have no ticket.
+brille0 Alle anderen mit Brille haben eine Karte. | Everyone else with glasses has a ticket.
+brille1 Von allen anderen mit Brille hat genau einer keine Karte. | Of everyone else with glasses, exactly one has no ticket.
+brille2 Von allen anderen mit Brille haben genau zwei keine Karte. | Of everyone else with glasses, exactly two have no ticket.
+brille3 Von allen anderen mit Brille haben genau drei keine Karte. | Of everyone else with glasses, exactly three have no ticket.
+brille4 Von allen anderen mit Brille haben genau vier keine Karte. | Of everyone else with glasses, exactly four have no ticket.
+bart0 Alle anderen mit Bart haben eine Karte. | Everyone else with a beard or moustache has a ticket.
+bart1 Von allen anderen mit Bart hat genau einer keine Karte. | Of everyone else with a beard or moustache, exactly one has no ticket.
+bart2 Von allen anderen mit Bart haben genau zwei keine Karte. | Of everyone else with a beard or moustache, exactly two have no ticket.
+bart3 Von allen anderen mit Bart haben genau drei keine Karte. | Of everyone else with a beard or moustache, exactly three have no ticket.
+bart4 Von allen anderen mit Bart haben genau vier keine Karte. | Of everyone else with a beard or moustache, exactly four have no ticket.
+rot0 Alle anderen, die Rot tragen, haben eine Karte. | Everyone else wearing red has a ticket.
+rot1 Von allen anderen in Rot hat genau einer keine Karte. | Of everyone else in red, exactly one has no ticket.
+rot2 Von allen anderen in Rot haben genau zwei keine Karte. | Of everyone else in red, exactly two have no ticket.
+rot3 Von allen anderen in Rot haben genau drei keine Karte. | Of everyone else in red, exactly three have no ticket.
+rot4 Von allen anderen in Rot haben genau vier keine Karte. | Of everyone else in red, exactly four have no ticket.
+grau0 Alle anderen mit grauem oder weißem Haar haben eine Karte. | Everyone else with grey or white hair has a ticket.
+grau1 Von allen anderen mit grauem oder weißem Haar hat genau einer keine Karte. | Of everyone else with grey or white hair, exactly one has no ticket.
+grau2 Von allen anderen mit grauem oder weißem Haar haben genau zwei keine Karte. | Of everyone else with grey or white hair, exactly two have no ticket.
+grau3 Von allen anderen mit grauem oder weißem Haar haben genau drei keine Karte. | Of everyone else with grey or white hair, exactly three have no ticket.
+grau4 Von allen anderen mit grauem oder weißem Haar haben genau vier keine Karte. | Of everyone else with grey or white hair, exactly four have no ticket.
+@ taenzer | Tanzlehrerin / Tanzlehrer | Dancing master
+r Sieht Paare und weiß, ob irgendwo zwei ohne Karte nebeneinander sitzen. | Sees couples, and knows whether two people without tickets are sitting side by side anywhere.
+1 Irgendwo am Tisch sitzen zwei ohne Karte nebeneinander. | Somewhere at the table two people without tickets are sitting side by side.
+0 Nirgends am Tisch sitzen zwei ohne Karte nebeneinander. | Nowhere at the table are two people without tickets sitting side by side.
+p0 Links und rechts von mir haben beide eine Karte. | The people on my left and right both have tickets.
+p1 Von den beiden neben mir hat genau einer keine Karte. | Exactly one of the two next to me has no ticket.
+@ fotograf | Fotografin / Fotograf | Photographer
+r Hat ein Bild von vier Leuten, die nebeneinander sitzen, und weiß, wie viele darauf keine Karte haben. | Has a picture of four people sitting in a row, and knows how many of them have no ticket.
+0 Auf meinem Bild sind {A}, {B}, {C} und {D}, und alle vier haben eine Karte. | My picture shows {A}, {B}, {C} and {D}, and all four have tickets.
+1 Auf meinem Bild sind {A}, {B}, {C} und {D}. Genau einer davon hat keine Karte. | My picture shows {A}, {B}, {C} and {D}. Exactly one of them has no ticket.
+2 Auf meinem Bild sind {A}, {B}, {C} und {D}. Genau zwei davon haben keine Karte. | My picture shows {A}, {B}, {C} and {D}. Exactly two of them have no ticket.
+3 Auf meinem Bild sind {A}, {B}, {C} und {D}. Genau drei davon haben keine Karte. | My picture shows {A}, {B}, {C} and {D}. Exactly three of them have no ticket.
+4 Auf meinem Bild sind {A}, {B}, {C} und {D}, und keiner davon hat eine Karte. | My picture shows {A}, {B}, {C} and {D}, and none of them has a ticket.
+@ feinschmecker | Feinschmeckerin / Feinschmecker | Gourmet
+r Merkt, dass unter drei Leuten jemand viel zu hungrig isst: Mindestens einer hat keine Karte. | Notices that someone among three people is eating far too hungrily: at least one has no ticket.
+1 {A}, {B} oder {C}: Mindestens einer davon hat keine Karte, vielleicht auch mehrere. | {A}, {B} or {C}: at least one of them has no ticket, perhaps more.
+@ dolmetscher | Dolmetscherin / Dolmetscher | Interpreter
+r Hört, ob zwei Leute dieselbe Sprache sprechen: beide mit Karte, beide ohne, oder verschieden. | Hears whether two people speak the same language: both with tickets, both without, or one of each.
+1 {A} und {B} sind vom gleichen Schlag. Entweder haben beide eine Karte oder keiner. | {A} and {B} are two of a kind. Either both have tickets or neither does.
+0 {A} und {B} passen nicht zusammen. Einer hat eine Karte, der andere nicht. | {A} and {B} do not match. One has a ticket, the other does not.
+@ detektiv | Detektivin / Detektiv | Detective
+r Prüft zwei Leute, die du aussuchst, und sagt, wie viele von ihnen keine Karte haben. | Checks two people of your choice and says how many of them have no ticket.
+frage Zeigen Sie mir zwei Leute, und ich sage Ihnen, wie viele davon keine Karte haben. | Point out two people and I will tell you how many of them have no ticket.
+0 {A} und {B}? Beide haben eine Karte. | {A} and {B}? They both have tickets.
+1 {A} und {B}? Genau einer von beiden hat keine. | {A} and {B}? Exactly one of them has none.
+2 {A} und {B}? Beide haben keine Karte. | {A} and {B}? Neither of them has a ticket.
+@ anwalt | Anwältin / Anwalt | Lawyer
+r Verdächtigt eine Person am Tisch und behauptet, dass sie keine Karte hat. | Suspects one person at the table and claims they have no ticket.
+1 Ich klage {A} an. Da ist keine Karte. | I accuse {A}. There is no ticket.
+1 Fragen Sie {A} nach der Karte. Sie werden staunen. | Ask {A} for a ticket. You will be surprised.
+@ landvermesser | Landvermesserin / Landvermesser | Surveyor
+r Weiß, ob der nächste ohne Karte links herum oder rechts herum näher sitzt. Rechts herum heißt im Uhrzeigersinn. | Knows whether the nearest person without a ticket is closer clockwise or anticlockwise.
+1 Von mir aus sitzt der Nächste ohne Karte rechts herum näher, also im Uhrzeigersinn. | From where I sit, the nearest one without a ticket is closer going clockwise.
+-1 Von mir aus sitzt der Nächste ohne Karte links herum näher, also gegen den Uhrzeigersinn. | From where I sit, the nearest one without a ticket is closer going anticlockwise.
+0 Von mir aus ist es zum Nächsten ohne Karte in beide Richtungen gleich weit. | From where I sit, the nearest one without a ticket is just as far in both directions.
+@ dichter | Dichterin / Dichter | Poet
+r Hört beim Essen niemandem zu und sagt nur ein Gedicht auf. Das hilft dir nicht weiter. | Listens to nobody at dinner and only recites a poem. It will not help you.
+@ uhrmacher | Uhrmacherin / Uhrmacher | Watchmaker
+r Beobachtet die Leute gegenüber und weiß, wie viele von ihnen keine Karte haben. | Watches the people opposite and knows how many of them have no ticket.
+0 Mir gegenüber, bei {alle}, haben alle eine Karte. | Opposite me, among {alle}, everyone has a ticket.
+1 Mir gegenüber, bei {alle}, hat genau einer keine Karte. | Opposite me, among {alle}, exactly one has no ticket.
+2 Mir gegenüber, bei {alle}, haben genau zwei keine Karte. | Opposite me, among {alle}, exactly two have no ticket.
+3 Mir gegenüber, bei {alle}, hat keiner eine Karte. | Opposite me, among {alle}, nobody has a ticket.
+@ schachmeister | Schachmeisterin / Schachmeister | Chess master
+r Achtet auf die Stühle, die hell und dunkel im Wechsel stehen, und weiß, auf welchen mehr ohne Karte sitzen. | Watches the chairs, which alternate light and dark, and knows which kind seats more people without tickets.
+1 Auf den hellen Stühlen sitzen mehr ohne Karte als auf den dunklen. | There are more without tickets on the light chairs than on the dark ones.
+-1 Auf den dunklen Stühlen sitzen mehr ohne Karte als auf den hellen. | There are more without tickets on the dark chairs than on the light ones.
+0 Auf hellen und dunklen Stühlen sitzen gleich viele ohne Karte. | There are as many without tickets on the light chairs as on the dark ones.
+@ standesbeamter | Standesbeamtin / Standesbeamter | Registrar
+r Hat zwei Leute am Tisch getraut und kennt ihre Papiere: Beide haben eine Karte. | Has married two people at the table and knows their papers: both have tickets.
+0 {A} und {B} haben beide eine Karte, das ist amtlich. | {A} and {B} both have tickets, and that is official.
+@ philosoph | Philosophin / Philosoph | Philosopher
+r Denkt in Bedingungen: Wenn der eine keine Karte hat, dann der andere auch nicht. | Thinks in conditions: if one has no ticket, then neither does the other.
+0 Wenn {A} keine Karte hat, dann hat {B} auch keine. | If {A} has no ticket, then {B} has none either.
+@ hellseher | Hellseherin / Hellseher | Clairvoyant
+r Schaut einer Person, die du aussuchst, in die Tasche und sagt, ob dort eine Karte steckt. | Looks into the pocket of one person of your choice and says whether there is a ticket in it.
+frage Zeigen Sie mir jemanden, und ich schaue in Gedanken in die Tasche. | Point someone out, and I shall look into their pocket in my mind.
+0 {A} hat eine Karte. Ich sehe sie deutlich vor mir. | {A} has a ticket. I can see it clearly.
+1 {A} hat keine Karte. Da steckt nur ein Taschentuch. | {A} has no ticket. There is only a handkerchief.
+@ postbote | Postbotin / Postbote | Postal carrier
+r Zählt die Plätze im Uhrzeigersinn, bis jemand ohne Karte kommt. | Counts the seats clockwise until someone without a ticket comes along.
+1 Rechts herum sitzt der Nächste ohne Karte gleich neben mir. | Going clockwise, the next one without a ticket is right beside me.
+2 Rechts herum sitzt der Nächste ohne Karte zwei Plätze weiter. | Going clockwise, the next one without a ticket is two seats along.
+3 Rechts herum sitzt der Nächste ohne Karte drei Plätze weiter. | Going clockwise, the next one without a ticket is three seats along.
+4 Rechts herum sitzt der Nächste ohne Karte vier Plätze weiter. | Going clockwise, the next one without a ticket is four seats along.
+5 Rechts herum sitzt der Nächste ohne Karte fünf Plätze weiter. | Going clockwise, the next one without a ticket is five seats along.
+6 Rechts herum sitzt der Nächste ohne Karte sechs Plätze weiter. | Going clockwise, the next one without a ticket is six seats along.
+7 Rechts herum sitzt der Nächste ohne Karte sieben Plätze weiter. | Going clockwise, the next one without a ticket is seven seats along.
+8 Rechts herum sitzt der Nächste ohne Karte acht Plätze weiter. | Going clockwise, the next one without a ticket is eight seats along.
+9 Rechts herum sitzt der Nächste ohne Karte neun Plätze weiter. | Going clockwise, the next one without a ticket is nine seats along.
+10 Rechts herum sitzt der Nächste ohne Karte zehn Plätze weiter. | Going clockwise, the next one without a ticket is ten seats along.
+11 Rechts herum sitzt der Nächste ohne Karte elf Plätze weiter, also gleich links von mir. | Going clockwise, the next one without a ticket is eleven seats along, so right on my other side.
+@ rechenkuenstler | Rechenkünstlerin / Rechenkünstler | Mental arithmetician
+r Weiß bei mehreren Leuten nur, ob die Zahl derer ohne Karte gerade oder ungerade ist. Null ist gerade. | Knows only whether the number without tickets among several people is even or odd. Nought is even.
+0 Unter {alle} ist die Zahl derer ohne Karte gerade, vielleicht auch null. | Among {alle}, the number without tickets is even, perhaps nought.
+1 Unter {alle} ist die Zahl derer ohne Karte ungerade. | Among {alle}, the number without tickets is odd.
+@ oberin | Oberin / Abt | Mother Superior / Abbot
+r Diesen Beruf wagt niemand vorzutäuschen, also sitzt hier immer jemand mit Karte. Weiß bei vier Leuten, wie viele keine haben. | Nobody dares to pretend to this calling, so whoever holds it always has a ticket. Knows how many of four people have none.
+0 Gott sei Dank, {alle} haben alle eine Karte. | Thank goodness, {alle} all have tickets.
+1 Unter {alle} ist genau ein verlorenes Schaf ohne Karte. | Among {alle} there is exactly one lost sheep without a ticket.
+2 Unter {alle} sind genau zwei ohne Karte, ich bete für sie. | Among {alle} there are exactly two without tickets. I am praying for them.
+3 Unter {alle} sind genau drei ohne Karte, ich bete lauter. | Among {alle} there are exactly three without tickets. I am praying louder.
+4 Unter {alle} hat keine Seele eine Karte. | Among {alle}, not one soul has a ticket.
+@ lehrer | Lehrerin / Lehrer | Teacher
+r Merkt bei drei Leuten, wie viele von ihnen am Tisch etwas Falsches sagen, ob mit Karte oder ohne. | Can tell how many of three people are saying something untrue at the table, ticket or no ticket.
+0 {A}, {B} und {C} sagen heute alle die Wahrheit. | {A}, {B} and {C} are all telling the truth tonight.
+1 Von {A}, {B} und {C} sagt genau einer etwas Falsches. | Exactly one of {A}, {B} and {C} is saying something untrue.
+2 Von {A}, {B} und {C} sagen genau zwei etwas Falsches. | Exactly two of {A}, {B} and {C} are saying something untrue.
+3 {A}, {B} und {C} sagen alle drei etwas Falsches. | {A}, {B} and {C} are all three saying something untrue.
+=== gedichte
+O Suppe, die du dampfst im Teller, du machst den Abend etwas heller. | O soup that steams upon my plate, you make the evening worth the wait.
+Ein Fisch schwamm einst an mir vorbei. Er hatte einen Freund dabei. | A fish swam by me in the bay. He had a friend with him that day.
+Das Meer ist groß, der Löffel klein. So wird es wohl für immer sein. | The sea is vast, the spoon is small. That is the way of things, that is all.
+Die Möwe ruft, die Möwe schreit. Sie meint es gut, doch geht sie weit. | The seagull calls, the seagull cries. She means it well, but is not wise.
+Mein Herz, es klopft an Deck und Tür. Ein Steward sagt: Kein Zutritt hier. | My heart comes knocking at the door. A steward says: Not here, once more.
+Der Mond hängt über Schiff und See. Ich trinke lauwarm meinen Tee. | The moon hangs over ship and sea. I drink my slightly tepid tea.
+Es knarrt das Holz, es singt der Wind. Der Nachtisch kommt, ich hoffe, geschwind. | The timbers creak, the breezes sing. I wonder what dessert will bring.
+Ich schrieb ein Lied auf diese Nacht. Mein Hut hat dabei leise gelacht. | I wrote a song about tonight. My hat laughed softly out of sight.
+Was ist die Zeit? Was ist das Brot? Was ist das Rettungsboot, so rot? | What is time? And what is bread? And why is that small lifeboat red?
+Wer reist, der bleibt nicht, wo er war. Das ist mir erst seit heute klar. | Who travels will not stay for tea. That only just occurred to me.

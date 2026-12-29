@@ -1,0 +1,198 @@
+# Die Passagierkartei. Jede Person sitzt mal mit und mal ohne Fahrkarte am Tisch.
+# @ Name | w oder m | Können | Haut Haarfarbe Frisur Hut Brille Bart Kleidung Farbe
+#   Haut 0 bis 5; Haar s schwarz b braun r rot d blond g grau w weiß; Frisur k kurz s Scheitel l Locken L lang z Zopf h hinten g Glatze
+#   Hut - oder bowler fedora cap top beret cloche stroh tropen; Brille - oder B; Bart - s Schnurrbart v Vollbart (Damen: - b Brosche m Medaillon)
+#   Kleidung mantel frack rolli strick latz uniform weste kapuze karo schuerze; Farbe rot blau gruen gelb braun grau lila hell
+# w wer das ist, g warum ohne Karte, k was später auf der Postkarte steht
+@ Cleo Rabenau | w | tasche | 1 s k - - - rolli rot
+w Zauberkünstlerin ohne Hut | Conjuror without a hat
+g Mein Hut ist mit dem Kaninchen durchgebrannt, und beide sind auf diesem Schiff. Eine Karte für mich war im Hut. | My hat has run off with the rabbit, and both of them are on this ship. My ticket was in the hat.
+k Das Kaninchen ist wieder da. Es hat jetzt vier Kinder, und alle passen in den Hut. | The rabbit is back. It now has four children, and they all fit in the hat.
+@ Caspar Nebel | m | nachreden | 0 b s bowler B - mantel grau
+w Vertreter für Regenschirme | Umbrella salesman
+g Ich verkaufe Schirme in einer Stadt, in der es seit einem Jahr nicht regnet. Ich dachte, auf See ist wenigstens Wetter. | I sell umbrellas in a town where it has not rained for a year. I thought at least there would be weather at sea.
+k In meinem neuen Hafen regnet es jeden Tag. Ich war noch nie so glücklich. | It rains every day in my new harbour. I have never been so happy.
+@ Gritt Sommerfeld | w | trinkgeld | 2 d z - - - latz blau
+w Bootsbauerin | Boatbuilder
+g Ich habe dieses Rettungsboot gebaut, in dem ich wohne. Ich wollte nur sehen, ob es dicht ist. | I built the lifeboat I am living in. I only wanted to see whether it was watertight.
+k Es war dicht. Ich baue jetzt eins mit Vorhängen. | It was watertight. I am now building one with curtains.
+@ Dirk Holler | m | schutz | 1 r l - - v karo rot
+w Holzfäller mit Heimweh | Homesick lumberjack
+g Im Wald habe ich mich nie verlaufen, im Hafen sofort. Als ich merkte, dass das hier kein Wirtshaus ist, fuhr es schon. | I never got lost in the forest, but I did at once in the harbour. By the time I noticed this was no inn, it was moving.
+k Ich habe einen Baum gepflanzt, damit ich hier auch einen kenne. | I have planted a tree, so that I know one here too.
+@ Hilke Brandung | w | geduld | 0 g h - B b strick lila
+w Großmutter von elf Enkeln | Grandmother of eleven
+g Alle elf haben mir zum Geburtstag eine Reise versprochen. Jeder dachte, ein anderer kauft die Karte. | All eleven promised me a voyage for my birthday. Each of them thought another one was buying the ticket.
+k Zum nächsten Geburtstag bekam ich elf Karten. Ich fahre jetzt fast immer. | For my next birthday I was given eleven tickets. I am at sea most of the time now.
+@ Gereon Pfau | m | gleich | 3 s h fedora - s frack blau
+w Tenor | Tenor
+g Ich sollte beim Ablegen vom Kai singen. Der Ton war so lang, dass ich zum Luftholen an Bord gehen musste. | I was meant to sing from the quay as you cast off. The note was so long that I had to come aboard to breathe.
+k Ich habe den Ton inzwischen zu Ende gesungen. Es gab Applaus von zwei Schiffen. | I have now finished singing that note. Two ships applauded.
+@ Kaja Winterstein | w | dreier | 0 d L cap - - kapuze gruen
+w Eisverkäuferin | Ice cream seller
+g Ich bin dem kältesten Kühlraum der Stadt gefolgt, und der war leider Ihrer. Das Erdbeereis steht hinter dem Fisch. | I followed the coldest storeroom in town, and unfortunately it was yours. The strawberry ice cream is behind the fish.
+k Mein neues Eis heißt Blinder Passagier. Man schmeckt erst am Ende, was drin ist. | My new flavour is called Stowaway. You only find out at the end what is in it.
+@ Knut Ohlsen | m | verwirrt | 0 w g - - v rolli blau
+w Leuchtturmwärter in Rente | Retired lighthouse keeper
+g Vierzig Jahre lang habe ich Schiffe vorbeifahren sehen. Einmal wollte ich wissen, wie mein Turm von hier aussieht. | For forty years I watched ships go by. Just once I wanted to know what my tower looks like from here.
+k Er sieht klein aus. Das hat mir gutgetan. | It looks small. That did me good.
+@ Lioba Klee | w | ehrlicher | 1 b z beret - b mantel gruen
+w Botanikerin | Botanist
+g Zwischen den Bananen im Laderaum sitzt eine Pflanze, die noch niemand beschrieben hat. Ich konnte sie doch nicht allein reisen lassen. | Among the bananas in the hold there is a plant nobody has ever described. I could hardly let it travel alone.
+k Sie blüht. Ich habe sie nach der Kapitänin benannt, sie ist auch nur abends freundlich. | It is in flower. I have named it after the captain, since it is only friendly in the evenings too.
+@ Malte Vierkant | m | luegenzahl | 1 b k - B - weste braun
+w Erfinder | Inventor
+g Mein Fahrkartenautomat sollte am Hafen vorgeführt werden. Er hat mir eine Karte verkauft, aber für eine Straßenbahn. | My ticket machine was to be demonstrated at the harbour. It did sell me a ticket, but for a tram.
+k Der Automat gibt jetzt immer das richtige Wechselgeld. Nur eben Knöpfe. | The machine now always gives the right change. Only it gives it in buttons.
+@ Mieke van Dorp | w | tasche | 0 r L cloche - m mantel gelb
+w Tänzerin vom Jahrmarkt | Fairground dancer
+g Der Jahrmarkt ist ohne mich weitergezogen, weil ich beim Karussell eingeschlafen war. Ich dachte, auf dem Schiff hole ich ihn ein. | The fair moved on without me because I had fallen asleep on the merry-go-round. I thought I would catch up by ship.
+k Ich habe ihn eingeholt. Mein Pferd auf dem Karussell war noch frei. | I caught up with it. My horse on the merry-go-round was still free.
+@ Nepomuk Zier | m | trinkgeld | 1 g s top B s frack grau
+w Adeliger ohne Schloss | Nobleman without a castle
+g Das Schloss ist verkauft, der Hut ist geblieben. Mit so einem Hut fragt einen niemand nach der Karte, dachte ich. | The castle has been sold, the hat remains. In a hat like this, I thought, nobody asks to see your ticket.
+k Ich vermiete jetzt den Hut an Leute, die Eindruck machen müssen. Das Geschäft läuft. | I now hire out the hat to people who need to make an impression. Business is brisk.
+@ Orla Finnegan | w | nachreden | 0 r l - - - karo gruen
+w Geschichtenerzählerin | Storyteller
+g Ich habe dem Mann an der Treppe die Geschichte von meiner Karte erzählt. Er hat so geweint, dass er vergaß, sie zu sehen. | I told the man on the gangway the story of my ticket. He wept so much that he forgot to look at it.
+k Der Mann von der Treppe hat mir geschrieben. Er will wissen, wie es weitergeht. | The man from the gangway has written to me. He wants to know what happens next.
+@ Olaf Brink | m | geduld | 0 d k cap - v uniform blau
+w Schaffner in Urlaub | Conductor on holiday
+g Ich kontrolliere seit zwanzig Jahren anderer Leute Karten. Dass man selbst eine braucht, ist mir erst nach dem Ablegen eingefallen. | I have checked other people's tickets for twenty years. That I need one myself only struck me after we had cast off.
+k Ich habe mich nachträglich selbst kontrolliert und mir verziehen. | I have since inspected myself and let myself off.
+@ Pippa Lerch | w | ehrlicher | 2 d z stroh - - latz rot
+w Wettläuferin | Runner
+g Es war ein Wettrennen bis zum Kai. Ich war so schnell, dass ich nicht rechtzeitig bremsen konnte. | It was a race to the quay. I was so fast that I could not stop in time.
+k Den Pokal haben sie mir nachgeschickt. Ich hatte mit einer Schiffslänge gewonnen. | They sent the cup on after me. I had won by a ship's length.
+@ Pelle Lindqvist | m | gleich | 0 d l - B - strick gelb
+w Puppenspieler | Puppeteer
+g Meine Puppen haben eine Karte, alle sieben. Für den, der sie hält, war kein Geld mehr da. | My puppets have tickets, all seven of them. There was no money left for the one who holds them.
+k Die Puppen lassen grüßen. Die mit dem roten Mantel hat Heimweh nach Ihrer Kombüse. | The puppets send their love. The one in the red coat is homesick for your galley.
+@ Quirina Stern | w | verwirrt | 3 s h - - b frack lila
+w Opernsouffleuse | Opera prompter
+g Ich flüstere seit Jahren anderen ihren Text zu. Als der Schaffner mich fragte, wusste ich zum ersten Mal selbst nicht weiter. | For years I have whispered other people's lines to them. When the conductor asked me, I was lost for words for the first time.
+k Ich habe jetzt eine eigene Rolle. Sie ist klein, aber laut. | I have a part of my own now. It is small, but loud.
+@ Rufus Amsel | m | dreier | 4 s l - - s weste gruen
+w Vogelstimmenimitator | Bird impressionist
+g Eine Möwe hat mir geantwortet, und wir kamen ins Gespräch. Sie wohnt auf Ihrem Schornstein. | A seagull answered me and we got talking. She lives on your funnel.
+k Die Möwe hat mich besucht. Sie spricht jetzt mit Akzent. | The seagull came to visit. She speaks with an accent now.
+@ Xenia Morosow | w | luegenzahl | 0 g h - B m mantel rot
+w Schachspielerin | Chess player
+g Ich spiele seit sechs Jahren eine Partie per Post. Der Gegner antwortet so langsam, dass ich lieber selbst hinfahre. | I have been playing a game by post for six years. My opponent is so slow that I would rather go there myself.
+k Wir haben die Partie beendet. Danach haben wir geheiratet, das ging schneller. | We have finished the game. Then we got married, which was quicker.
+@ Sepp Hinterholzer | m | schutz | 1 w g stroh - s karo gruen
+w Almhirte | Alpine herdsman
+g Meine Kuh Resi wurde aus Versehen verladen. Sie hat ein ordentliches Papier am Ohr, ich leider nicht. | My cow Resi was put aboard by mistake. She has proper papers on her ear, unlike me.
+k Resi gibt seit der Reise ein wenig salzige Milch. Der Käse ist berühmt. | Since the voyage Resi's milk has been slightly salty. The cheese is famous.
+@ Yvette Dubois | w | tasche | 1 b h fedora - - mantel grau
+w Romanautorin | Novelist
+g Mein Held ist blinder Passagier, und ich beschreibe nur, was ich kenne. Das Kapitel im Wäschekorb ist sehr gut geworden. | My hero is a stowaway, and I only write what I know. The chapter in the laundry basket turned out very well.
+k Das Buch ist erschienen. Die Zahlmeisterei kommt darin sehr klug weg. | The book is out. The purser's office comes across as very clever.
+@ Urs Zumstein | m | nachreden | 1 b s - - v strick braun
+w Uhrensammler | Collector of clocks
+g Alle meine Uhren gingen nach. So kam ich zu spät zum Schalter und zu früh aufs Schiff. | All my clocks were slow. So I was too late for the ticket office and too early for the ship.
+k Ich habe jetzt nur noch eine Uhr. Sie steht, und damit kann man planen. | I only have one clock now. It has stopped, and you can plan around that.
+@ Zilla Funke | w | trinkgeld | 5 s k - B - latz gelb
+w Funkerin | Wireless operator
+g Ich habe nachts Ihre Funksprüche gehört. Der Rhythmus war so schlecht, dass ich helfen wollte. | I heard your signals at night. The rhythm was so poor that I wanted to help.
+k Ihr Funker hat mir geschrieben, mit Punkten und Strichen. Es war fast fehlerfrei. | Your wireless operator has written to me in dots and dashes. It was almost without mistakes.
+@ Yorick Blum | m | gleich | 0 b L beret - - rolli lila
+w Maler | Painter
+g Ich wollte das Schiff nur malen. Dann brauchte ich das Meer von der anderen Seite. | I only wanted to paint the ship. Then I needed the sea from the other side.
+k Das Bild ist fertig. Leider sieht man darauf nur mich, wie ich male. | The picture is finished. Unfortunately, all it shows is me painting.
+@ Gunda Obermoser | w | geduld | 1 w h - - - schuerze hell
+w Köchin | Cook
+g Ich habe am Kai Ihre Suppe gerochen. Mit Verlaub, da fehlte Majoran. | I smelled your soup from the quay. With respect, it needed marjoram.
+k Ich lege Majoran bei. Er reicht für ein Jahr oder für eine ordentliche Suppe. | I enclose some marjoram. It will last a year, or one decent soup.
+@ Zeno Caldera | m | luegenzahl | 3 g h - B v mantel gelb
+w Vulkanforscher | Volcanologist
+g Mein Vulkan soll am Donnerstag ausbrechen, und das nächste Schiff fährt am Freitag. Da muss man Prioritäten setzen. | My volcano is due to erupt on Thursday, and the next ship leaves on Friday. One has to set priorities.
+k Er ist erst am Samstag ausgebrochen. Trotzdem danke. | It did not erupt until Saturday. Thank you all the same.
+@ Marlis Tau | w | dreier | 0 d s - - m strick blau
+w Schlafwandlerin | Sleepwalker
+g Eingeschlafen bin ich zu Hause, aufgewacht in Kabine neun. Der Mann dort war sehr höflich. | I went to sleep at home and woke up in cabin nine. The man there was very polite.
+k Ich schlafe jetzt mit Schuhen. Falls es wieder weiter wird. | I sleep with my shoes on now, in case I go far again.
+@ Ivo Pfennig | m | trinkgeld | 1 r k bowler B s weste grau
+w Sparkassenlehrling | Bank apprentice
+g Ich habe ausgerechnet, dass sich eine Karte erst ab der dritten Überfahrt lohnt. Das hier ist meine erste. | I worked out that a ticket only pays off from the third crossing. This is my first.
+k Ich habe es noch einmal gerechnet. Ich schulde Ihnen acht Knöpfe und einen Dank. | I have done the sums again. I owe you eight buttons and a thank you.
+@ Romy Feuerstein | w | schutz | 1 r L cap - - uniform rot
+w Feuerwehrfrau | Firefighter
+g Aus Ihrem Schornstein kam Rauch. Ich bin mit dem Eimer hinauf, und da legte das Schiff ab. | There was smoke coming out of your funnel. I went up with my bucket, and then the ship cast off.
+k Ich habe inzwischen gelernt, welcher Rauch in Ordnung ist. Den Eimer behalte ich trotzdem. | I have since learnt which smoke is all right. I am keeping the bucket anyway.
+@ Hinnerk Meer | m | verwirrt | 0 g k cap - v rolli grau
+w Fischer | Fisherman
+g Mein Kutter heißt genau wie Ihr Schiff. Es war neblig, und ich bin eben eingestiegen. | My cutter has the same name as your ship. It was foggy, so I just climbed in.
+k Ich habe den Kutter umbenannt. Er heißt jetzt Der Andere. | I have renamed the cutter. It is now called The Other One.
+@ Henny Kranich | w | ehrlicher | 0 w h - B b mantel lila
+w Lehrerin in Rente | Retired teacher
+g Meine ganze dritte Klasse ist zur See gegangen. Ich wollte sehen, ob sie sich warm anziehen. | My entire third form went to sea. I wanted to see whether they are dressing warmly.
+k Drei von ihnen tragen jetzt Schals. Es ist ein Anfang. | Three of them are wearing scarves now. It is a start.
+@ Tamino Vogel | m | tasche | 2 b l - - - frack rot
+w Flötist | Flautist
+g Das Orchester ist durch den Vordereingang gegangen, ich durch den hinteren. Dort wurde nur nach der Flöte gefragt. | The orchestra went in at the front, and I went in at the back. There they only asked about the flute.
+k Ich spiele jetzt jeden Abend Ihr Nebelhorn nach. Die Nachbarn halten mich für ein Schiff. | I play your foghorn every evening now. The neighbours think I am a ship.
+@ Smilla Frost | w | gleich | 0 d L - B - kapuze blau
+w Schneeforscherin | Snow scientist
+g Ich habe eine Schneeflocke dabei, die noch nie geschmolzen ist. Die Bahn wollte sie nicht mitnehmen. | I have a snowflake with me that has never melted. The railway would not take it.
+k Sie ist geschmolzen, aber sehr würdevoll. Ich suche jetzt die nächste. | It has melted, but with great dignity. I am now looking for the next one.
+@ Bosse Karlsson | m | dreier | 0 d s stroh - - karo blau
+w Käsehändler | Cheesemonger
+g Mein Käse lag schon im Laderaum, und man lässt einen Käse in dem Alter nicht allein. | My cheese was already in the hold, and you do not leave a cheese of that age alone.
+k Der Käse hat einen Preis gewonnen. In der Rede habe ich Ihren Laderaum erwähnt. | The cheese has won a prize. I mentioned your hold in my speech.
+@ Runa Eikland | w | luegenzahl | 0 r z - - m rolli gruen
+w Runenleserin | Reader of runes
+g Die Runen sagten: Geh an Bord, frag nicht. Also habe ich auch nicht nach einer Karte gefragt. | The runes said: Go aboard and ask nothing. So I did not ask for a ticket either.
+k Die Runen sagen, Sie bekommen Post. Ich finde, sie werden immer besser. | The runes say you will receive a letter. I think they are getting better all the time.
+@ Harro Donner | m | schutz | 4 s g - - v weste rot
+w Kraftsportler | Strongman
+g Ich habe beim Beladen geholfen, weil die Kisten so leicht aussahen. Bei der letzten war ich schon auf See. | I helped with the loading because the crates looked so light. By the last one I was already at sea.
+k Ich habe geübt, etwas Schweres abzusetzen. Es war mein Koffer. | I have been practising putting something heavy down. It was my suitcase.
+@ Ella Winkelmann | w | nachreden | 1 b k beret B - strick gelb
+w Rätselmacherin | Puzzle setter
+g Drei Buchstaben, sieben waagerecht: Hat sie eine Karte? Ich fürchte, es passt nur Nein, wenn man schummelt. | Three letters, seven across: has she got a ticket? I am afraid the answer only fits if you cheat.
+k Ihr Name ist jetzt in einem meiner Rätsel. Niemand hat ihn erraten. | Your name is in one of my puzzles now. Nobody has got it.
+@ Ingmar Sund | m | ehrlicher | 0 w s - B - mantel blau
+w Pfarrer auf Reisen | Travelling vicar
+g Ich habe dem Herrn an der Treppe die Wahrheit gesagt, nämlich dass ich keine Karte habe. Er hielt es für ein Gleichnis. | I told the gentleman on the gangway the truth, that I have no ticket. He took it for a parable.
+k Ich habe darüber gepredigt. Die Kollekte liegt bei, für eine Karte. | I preached a sermon on it. The collection is enclosed, for a ticket.
+@ Tomke Harms | w | verwirrt | 2 b z - - b schuerze blau
+w Krankenschwester | Nurse
+g Vor dem Ablegen klagte ein Herr über Schwindel, und ich habe ihn bis in die Kabine begleitet. Schwindlig war dann mir. | Before we cast off a gentleman felt giddy, and I saw him to his cabin. After that I was the giddy one.
+k Dem Herrn geht es gut. Er schreibt mir jede Woche, wie ihm nicht mehr schwindlig ist. | The gentleman is well. He writes to me every week about how giddy he no longer is.
+@ Detlev Maus | m | tasche | 0 b h - B - kapuze grau
+w Buchhalter auf der Flucht vor Zahlen | Accountant on the run from figures
+g Ich wollte einmal irgendwo sein, wo nichts gezählt wird. Dann fingen Sie an, die Leute am Tisch zu zählen. | For once I wanted to be somewhere where nothing is counted. Then you started counting the people at the table.
+k Ich zähle jetzt Schafe, beruflich. Es sind sehr viele. | I count sheep now, professionally. There are a great many.
+@ Ulla Specht | w | trinkgeld | 1 g k - - - karo braun
+w Schreinerin | Joiner
+g Der Tisch hier wackelt. Ich höre so etwas bis auf den Kai. | This table wobbles. I can hear that sort of thing from the quay.
+k Unter dem kurzen Bein liegt jetzt mein Fahrkartenantrag. Bitte nicht herausnehmen. | Under the short leg you will find my application for a ticket. Please do not take it out.
+@ Odo Kupfer | m | geduld | 1 r g - - v schuerze braun
+w Glockengießer | Bell founder
+g Ihre Schiffsglocke ist von meinem Großvater. Sie klang traurig, und da bin ich mitgefahren. | Your ship's bell was made by my grandfather. It sounded sad, so I came along.
+k Schlagen Sie sie abends einmal extra. Das mochte er. | Strike it once more than you need to of an evening. He liked that.
+@ Svea Nordström | w | dreier | 0 d h fedora B - uniform grau
+w Privatdetektivin | Private detective
+g Ich beschatte seit Wochen jemanden, der sehr gut im Verschwinden ist. Vielleicht sitzt er an diesem Tisch. Vielleicht bin ich es. | For weeks I have been shadowing someone who is very good at vanishing. Perhaps he is at this table. Perhaps it is me.
+k Ich habe ihn gefunden. Er war die ganze Zeit hinter mir. | I found him. He was behind me the whole time.
+@ Mats Eriksen | m | gleich | 0 r s cap - - latz gruen
+w Kartoffelbauer | Potato farmer
+g Ich bin in der Kartoffelkiste eingeschlafen, wie jeden Mittwoch. Dass sie verkauft war, hat mir keiner gesagt. | I fell asleep in the potato crate, as I do every Wednesday. Nobody told me it had been sold.
+k Meine Kartoffeln heißen jetzt Seefahrer. Sie schmecken genauso, aber die Leute zahlen mehr. | My potatoes are called Seafarers now. They taste the same, but people pay more.
+@ Ines Almeida | w | nachreden | 3 s l - - b mantel rot
+w Fadosängerin | Fado singer
+g In meinem Lied fährt einer fort und kommt nicht wieder. Ich wollte wissen, ob das stimmt. | In my song someone sails away and never returns. I wanted to know whether that is true.
+k Das Lied hat jetzt eine letzte Strophe. Darin kommt er zurück und hat Fisch dabei. | The song has a last verse now. In it he comes back, and he has brought fish.
+@ Wim de Boer | m | ehrlicher | 1 g l - B s strick gruen
+w Tulpenzüchter | Tulip grower
+g Meine Zwiebeln wurden versehentlich als Speisezwiebeln verladen. Ich bitte Sie, essen Sie nichts mit Zwiebeln. | My bulbs were loaded as cooking onions by mistake. I beg you, eat nothing with onions in it.
+k Im Kübel vor Ihrem Büro müsste jetzt etwas Gelbes stehen. Es war die letzte Zwiebel. | There should be something yellow in the tub outside your office by now. It was the last bulb.
+@ Elke Zunder | w | schutz | 1 d k - - m weste lila
+w Boxtrainerin | Boxing coach
+g Mein Schützling hatte eine Karte und Lampenfieber. Ich habe ihn an Bord geschoben, und zwar etwas zu weit. | My young boxer had a ticket and stage fright. I pushed him aboard, and pushed a little too far.
+k Er hat gewonnen, nach Punkten. Er sagt, das Schieben war das Schlimmste. | He won, on points. He says the pushing was the worst part.
+@ Rasmus Lykke | m | verwirrt | 0 d L - - s mantel lila
+w Glückskeksschreiber | Writer of fortune cookies
+g In meinem eigenen Keks stand: Reise heute, zahle später. Ich hatte es selbst geschrieben, aber es klang so überzeugend. | My own cookie said: Travel today, pay later. I had written it myself, but it sounded so convincing.
+k Heute stand darin: Jemand an Bord denkt an dich. Den habe ich nicht geschrieben. | Today it said: Someone aboard is thinking of you. That one I did not write.
