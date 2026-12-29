@@ -327,9 +327,12 @@ class _KabinettSeiteState extends State<KabinettSeite> with Inhaltholer<Kabinett
         if (serie > 1) Text(l.kab_tag_serie(serie), style: s.text.copyWith(fontSize: breit ? 19 : 16, color: f.akzentHell)),
         const SizedBox(height: MMass.s12),
         LayoutBuilder(
-          builder: (context, box) => MTipp(
-            onTap: fertig ? null : los,
-            child: Tablett(dinge: [for (final a in Tagesrunde.vom(heute)) w.fach(a.art)], stempel: stempel, breite: math.min(box.maxWidth, 560)),
+          // Ein zweiter Weg zum Knopf darunter: Vorgelesen wird nur der.
+          builder: (context, box) => ExcludeSemantics(
+            child: MTipp(
+              onTap: fertig ? null : los,
+              child: Tablett(dinge: [for (final a in Tagesrunde.vom(heute)) w.fach(a.art)], stempel: stempel, breite: math.min(box.maxWidth, 560)),
+            ),
           ),
         ),
         const SizedBox(height: MMass.s16),

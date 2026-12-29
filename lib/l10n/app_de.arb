@@ -14960,6 +14960,10 @@
   "@zeitung_schein_sender": {
     "placeholders": {}
   },
+  "zeitung_schein_tisch": "Beim Essen lügt jemand ohne Fahrkarte",
+  "@zeitung_schein_tisch": {
+    "placeholders": {}
+  },
   "zeitung_schein_kurz": "Ein Krimi, und du machst den Ton",
   "@zeitung_schein_kurz": {
     "placeholders": {}
@@ -16216,6 +16220,422 @@
   "handgriff_tischdecken_tipp_glocke": "Alles steht. Läute die Glocke.",
   "@handgriff_tischdecken_tipp_glocke": {
     "description": "Tipp beim Tischdecken, die Glocke leuchtet dabei"
+  },
+  "handgriff_faehrte_auftrag": "Geh der Spur nach und lies, was geschehen ist.",
+  "@handgriff_faehrte_auftrag": {
+    "description": "Mit der Laterne nachts Spuren im Schnee lesen"
+  },
+  "handgriff_faehrte_hilfe": "Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.",
+  "@handgriff_faehrte_hilfe": {
+    "description": "Erste Hilfe beim Spurenlesen"
+  },
+  "handgriff_faehrte_lupe": "Tipp einen Abdruck an. Aus der Nähe sieht man mehr.",
+  "@handgriff_faehrte_lupe": {
+    "description": "Alle Abdrücke sind gefunden, jetzt soll man einen durch die Lupe ansehen"
+  },
+  "handgriff_faehrte_schild": "Zieh das Schild mit der {nummer} an seine Spur. Die älteste bekommt die 1.",
+  "@handgriff_faehrte_schild": {
+    "description": "Nummernschilder an Spuren stecken, der Reihe nach, wie sie entstanden sind",
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_faehrte_oben": "Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.",
+  "@handgriff_faehrte_oben": {
+    "description": "Das Schild steckt an der falschen Spur"
+  },
+  "handgriff_faehrte_spitzen": "Nein. Achte darauf, wohin die Spitzen zeigen.",
+  "@handgriff_faehrte_spitzen": {
+    "description": "Falsche Tür beim Spurenlesen. Gemeint sind die Schuhspitzen"
+  },
+  "handgriff_faehrte_rechts": "Ein rechter Stiefel. Alle Stollen sind da.",
+  "@handgriff_faehrte_rechts": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_faehrte_links": "Ein linker Stiefel. Alle Stollen sind da.",
+  "@handgriff_faehrte_links": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_faehrte_luecke": "Ein linker Stiefel. Hinten fehlt ein Stollen.",
+  "@handgriff_faehrte_luecke": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_faehrte_schuh": "Eine glatte Sohle mit einem Absatz.",
+  "@handgriff_faehrte_schuh": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_faehrte_pfote": "Eine Pfote mit feinen Krallen.",
+  "@handgriff_faehrte_pfote": {
+    "description": "Blick durch die Lupe auf einen Abdruck"
+  },
+  "handgriff_faehrte_tipp": "Hier geht die Spur weiter.",
+  "@handgriff_faehrte_tipp": {
+    "description": "Tipp beim Spurenlesen, eine Stelle leuchtet dabei"
+  },
+  "handgriff_faehrte_tipp_tuer": "Hier hört die Spur auf.",
+  "@handgriff_faehrte_tipp_tuer": {
+    "description": "Tipp beim Spurenlesen, eine Tür leuchtet dabei"
+  },
+  "handgriff_faehrte_tipp_schild": "An diese Spur gehört das Schild.",
+  "@handgriff_faehrte_tipp_schild": {
+    "description": "Tipp beim Spurenlesen, eine Spur leuchtet dabei"
+  },
+  "handgriff_faehrte_tipp_dunkel": "Hierhin hast du noch nicht geleuchtet.",
+  "@handgriff_faehrte_tipp_dunkel": {
+    "description": "Tipp beim Spurenlesen, eine Stelle leuchtet dabei"
+  },
+  "handgriff_faehrte_torhaus": "Torhaus",
+  "@handgriff_faehrte_torhaus": {
+    "description": "Gebäude am Burghof, kurzes Schild"
+  },
+  "handgriff_faehrte_tor": "Burgtor",
+  "@handgriff_faehrte_tor": {
+    "description": "Tor am Burghof, kurzes Schild"
+  },
+  "handgriff_faehrte_turm": "Turm",
+  "@handgriff_faehrte_turm": {
+    "description": "Turm am Burghof, kurzes Schild"
+  },
+  "handgriff_faehrte_keller": "Kellerhals",
+  "@handgriff_faehrte_keller": {
+    "description": "Treppe vom Burghof in den Keller, kurzes Schild"
+  },
+  "handgriff_stoppuhr_auftrag": "Miss nach, wer wem hinterhergeht.",
+  "@handgriff_stoppuhr_auftrag": {
+    "description": "Mit einer Stoppuhr messen, wie weit Uhren nachgehen"
+  },
+  "handgriff_stoppuhr_hilfe": "Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.",
+  "@handgriff_stoppuhr_hilfe": {
+    "description": "Erste Hilfe bei der Stoppuhr"
+  },
+  "handgriff_stoppuhr_start": "Warte, bis etwas schlägt, und tipp es sofort an.",
+  "@handgriff_stoppuhr_start": {
+    "description": "Die Stoppuhr steht"
+  },
+  "handgriff_stoppuhr_laeuft": "Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.",
+  "@handgriff_stoppuhr_laeuft": {
+    "description": "Die Stoppuhr läuft"
+  },
+  "handgriff_stoppuhr_daneben": "Das schlägt gerade nicht. Warte auf den Schlag.",
+  "@handgriff_stoppuhr_daneben": {
+    "description": "Im falschen Augenblick angetippt"
+  },
+  "handgriff_stoppuhr_vergessen": "Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.",
+  "@handgriff_stoppuhr_vergessen": {
+    "description": "Die Stoppuhr lief, aber nichts wurde angetippt"
+  },
+  "handgriff_stoppuhr_nein": "Nein. Das schlägt zu einer anderen Zeit.",
+  "@handgriff_stoppuhr_nein": {
+    "description": "Falsche Antwort, nach wem sich die Uhren richten"
+  },
+  "handgriff_stoppuhr_selbst": "Eine Uhr stellt sich nicht nach sich selbst. Such weiter.",
+  "@handgriff_stoppuhr_selbst": {
+    "description": "Angetippt wurde eine der Uhren, um die es geht"
+  },
+  "handgriff_stoppuhr_tipp": "Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.",
+  "@handgriff_stoppuhr_tipp": {
+    "description": "Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei"
+  },
+  "handgriff_stoppuhr_tipp_wem": "Danach richten sich alle anderen.",
+  "@handgriff_stoppuhr_tipp_wem": {
+    "description": "Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei"
+  },
+  "handgriff_landkarte_auftrag": "Leg jedes Zeichen dorthin, wo es hingehört.",
+  "@handgriff_landkarte_auftrag": {
+    "description": "Zeichen der Legende auf eine alte Karte legen"
+  },
+  "handgriff_landkarte_hilfe": "Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.",
+  "@handgriff_landkarte_hilfe": {
+    "description": "Erste Hilfe bei der alten Karte"
+  },
+  "handgriff_landkarte_nimm": "Nimm das nächste Zeichen.",
+  "@handgriff_landkarte_nimm": {
+    "description": "Kein Zeichen in der Hand"
+  },
+  "handgriff_landkarte_wohin": "Wo auf der Karte findest du das wieder?",
+  "@handgriff_landkarte_wohin": {
+    "description": "Ein Zeichen in der Hand"
+  },
+  "handgriff_landkarte_fahr": "Zieh weiter, immer die Linie entlang.",
+  "@handgriff_landkarte_fahr": {
+    "description": "Etwas fährt oder geht auf einer Linie der Karte"
+  },
+  "handgriff_landkarte_falsch": "Hier ist etwas anderes eingezeichnet.",
+  "@handgriff_landkarte_falsch": {
+    "description": "Ein Zeichen liegt an der falschen Stelle"
+  },
+  "handgriff_landkarte_leer": "Hier ist nichts eingezeichnet.",
+  "@handgriff_landkarte_leer": {
+    "description": "Ein Zeichen liegt im Leeren"
+  },
+  "handgriff_landkarte_nirgends": "Das gibt es auf dieser Karte nirgends.",
+  "@handgriff_landkarte_nirgends": {
+    "description": "Das übrige Zeichen, irgendwo auf der Karte"
+  },
+  "handgriff_landkarte_nochmal": "Davon gibt es noch eins.",
+  "@handgriff_landkarte_nochmal": {
+    "description": "Eines von mehreren gefunden"
+  },
+  "handgriff_landkarte_rest": "Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.",
+  "@handgriff_landkarte_rest": {
+    "description": "Nur das übrige Zeichen fehlt noch"
+  },
+  "handgriff_landkarte_fetzen": "Unter dem Rahmen klemmt etwas. Zieh es herunter.",
+  "@handgriff_landkarte_fetzen": {
+    "description": "Ein Stück Papier klemmt oben im Rahmen"
+  },
+  "handgriff_landkarte_tipp": "Dieses Zeichen gehört dorthin, wo es leuchtet.",
+  "@handgriff_landkarte_tipp": {
+    "description": "Tipp bei der alten Karte"
+  },
+  "handgriff_scherenschnitt_auftrag": "Schneid den Umriss aus, möglichst in einem Zug.",
+  "@handgriff_scherenschnitt_auftrag": {
+    "description": "Mit der Schere einen Umriss ausschneiden"
+  },
+  "handgriff_scherenschnitt_los": "Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.",
+  "@handgriff_scherenschnitt_los": {
+    "description": "Die Schere liegt am Anfang der Linie"
+  },
+  "handgriff_scherenschnitt_links": "Zähl von links, einen Platz nach dem anderen.",
+  "@handgriff_scherenschnitt_links": {
+    "description": "Auf einem alten Foto die Plätze abzählen"
+  },
+  "handgriff_scherenschnitt_ansetzen": "Nimm die Schere und führ sie an der Linie entlang.",
+  "@handgriff_scherenschnitt_ansetzen": {
+    "description": "Die Schere liegt da und wartet"
+  },
+  "handgriff_scherenschnitt_weiter": "Setz wieder an der Schere an und schneid weiter.",
+  "@handgriff_scherenschnitt_weiter": {
+    "description": "Die Schere steckt mitten im Papier"
+  },
+  "handgriff_scherenschnitt_abgesetzt": "Hier hast du abgesetzt. Das sieht man dem Papier an.",
+  "@handgriff_scherenschnitt_abgesetzt": {
+    "description": "Der Finger hat die Schere losgelassen"
+  },
+  "handgriff_scherenschnitt_glatt": "In einem Zug geschnitten. Kein einziges Absetzen.",
+  "@handgriff_scherenschnitt_glatt": {
+    "description": "Fertig, ohne abzusetzen"
+  },
+  "handgriff_scherenschnitt_kerben": "Da ist es. Wo du abgesetzt hast, sieht man es am Rand.",
+  "@handgriff_scherenschnitt_kerben": {
+    "description": "Fertig, mit Kerben"
+  },
+  "handgriff_scherenschnitt_tipp": "Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.",
+  "@handgriff_scherenschnitt_tipp": {
+    "description": "Tipp beim Scherenschnitt"
+  },
+  "handgriff_kerbzettel_auftrag": "Leg den zerschnittenen Bogen wieder zusammen.",
+  "@handgriff_kerbzettel_auftrag": {
+    "description": "Ein in Wellen zerschnittenes Papier zusammenlegen"
+  },
+  "handgriff_kerbzettel_los": "Zieh ein Stück an seinen Platz. Antippen dreht es.",
+  "@handgriff_kerbzettel_los": {
+    "description": "Lose Papierstücke liegen auf einem Tuch"
+  },
+  "handgriff_kerbzettel_passtnicht": "Hier greifen die Wellen nicht ineinander.",
+  "@handgriff_kerbzettel_passtnicht": {
+    "description": "Ein Papierstück liegt am falschen Platz"
+  },
+  "handgriff_kerbzettel_verdreht": "Dreh es erst richtig herum. Antippen genügt.",
+  "@handgriff_kerbzettel_verdreht": {
+    "description": "Ein Papierstück liegt am richtigen Platz, aber verdreht"
+  },
+  "handgriff_kerbzettel_faecher": "Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.",
+  "@handgriff_kerbzettel_faecher": {
+    "description": "Ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch und eine Jahreszahl"
+  },
+  "handgriff_kerbzettel_hell": "Das Blatt ist zu hell. Man sieht das Loch noch.",
+  "@handgriff_kerbzettel_hell": {
+    "description": "Das Papier ist älter als das Blatt aus dem Fächer"
+  },
+  "handgriff_kerbzettel_dunkel": "Das Blatt ist zu dunkel. Man sieht das Loch noch.",
+  "@handgriff_kerbzettel_dunkel": {
+    "description": "Das Papier ist jünger als das Blatt aus dem Fächer"
+  },
+  "handgriff_kerbzettel_jetzt": "jetzt",
+  "@handgriff_kerbzettel_jetzt": {
+    "description": "Steht statt einer Jahreszahl auf einem Blatt des Fächers, höchstens sechs Buchstaben"
+  },
+  "handgriff_kerbzettel_ganz": "So gehört es zusammen.",
+  "@handgriff_kerbzettel_ganz": {
+    "description": "Alle Stücke liegen richtig"
+  },
+  "handgriff_kerbzettel_tipp": "Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.",
+  "@handgriff_kerbzettel_tipp": {
+    "description": "Tipp beim Zusammenlegen"
+  },
+  "handgriff_kerbzettel_tippfarbe": "Dieses Blatt hat dieselbe Farbe wie das Papier darüber.",
+  "@handgriff_kerbzettel_tippfarbe": {
+    "description": "Tipp beim Vergleichen der Papierfarbe"
+  },
+  "handgriff_haelften_auftrag": "Leg zu jeder linken Hälfte die rechte.",
+  "@handgriff_haelften_auftrag": {
+    "description": "Halbe Sätze auf Papier zusammenlegen"
+  },
+  "handgriff_haelften_los": "Zieh eine lose Hälfte neben eine linke. Dann lies laut.",
+  "@handgriff_haelften_los": {
+    "description": "Lose Papierhälften liegen da"
+  },
+  "handgriff_haelften_satz": "„{satz}“",
+  "@handgriff_haelften_satz": {
+    "description": "Ein Satz, wie er auf dem zusammengelegten Papier steht, in Anführungszeichen",
+    "placeholders": {
+      "satz": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_haelften_kette": "Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.",
+  "@handgriff_haelften_kette": {
+    "description": "Jede Hälfte hat einen Platz, jetzt wird geprüft"
+  },
+  "handgriff_haelften_spalt": "Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.",
+  "@handgriff_haelften_spalt": {
+    "description": "Einige Hälften passen nicht zusammen"
+  },
+  "handgriff_haelften_ganz": "Kein Spalt mehr. Jeder Satz ist wieder ganz.",
+  "@handgriff_haelften_ganz": {
+    "description": "Alle Hälften passen"
+  },
+  "handgriff_haelften_tipp": "Diese beiden gehören zusammen.",
+  "@handgriff_haelften_tipp": {
+    "description": "Tipp bei den halben Sätzen"
+  },
+  "handgriff_kurbelrechner_auftrag": "Rechne nach, bis du den Fehler findest.",
+  "@handgriff_kurbelrechner_auftrag": {
+    "description": "Mit einer alten Rechenmaschine Rechnungen prüfen"
+  },
+  "handgriff_kurbelrechner_posten": "{stueck} {ware} zu je {preis}",
+  "@handgriff_kurbelrechner_posten": {
+    "description": "Eine Zeile auf einer Rechnung, etwa: 11 Kisten zu je 12,02 €",
+    "placeholders": {
+      "stueck": {
+        "type": "String"
+      },
+      "ware": {
+        "type": "String"
+      },
+      "preis": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kurbelrechner_bezahlt": "bezahlt: {summe}",
+  "@handgriff_kurbelrechner_bezahlt": {
+    "description": "Was auf einer Rechnung als bezahlt steht",
+    "placeholders": {
+      "summe": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kurbelrechner_fehlt": "fehlt: {summe}",
+  "@handgriff_kurbelrechner_fehlt": {
+    "description": "Von Hand auf eine Rechnung geschrieben: So viel wurde zu wenig bezahlt",
+    "placeholders": {
+      "summe": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_kurbelrechner_los": "Leg eine Rechnung vor die Maschine. Antippen genügt.",
+  "@handgriff_kurbelrechner_los": {
+    "description": "Vier Rechnungen liegen neben einer Rechenmaschine"
+  },
+  "handgriff_kurbelrechner_vor": "Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}}.",
+  "@handgriff_kurbelrechner_vor": {
+    "description": "Was auf der Rechenmaschine als Nächstes zu tun ist: dazuzählen",
+    "placeholders": {
+      "zahl": {
+        "type": "String"
+      },
+      "mal": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_kurbelrechner_zurueck": "Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}} rückwärts.",
+  "@handgriff_kurbelrechner_zurueck": {
+    "description": "Was auf der Rechenmaschine als Nächstes zu tun ist: abziehen",
+    "placeholders": {
+      "zahl": {
+        "type": "String"
+      },
+      "mal": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_kurbelrechner_schlitten": "Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.",
+  "@handgriff_kurbelrechner_schlitten": {
+    "description": "Hinweis für alle, die sonst sehr oft kurbeln müssten"
+  },
+  "handgriff_kurbelrechner_klemmt": "Da sperrt sie. Weniger als nichts kann sie nicht.",
+  "@handgriff_kurbelrechner_klemmt": {
+    "description": "Die Kurbel der Rechenmaschine blockiert"
+  },
+  "handgriff_kurbelrechner_stimmt": "Stimmt genau. Die nächste.",
+  "@handgriff_kurbelrechner_stimmt": {
+    "description": "Eine Rechnung ist geprüft und richtig"
+  },
+  "handgriff_kurbelrechner_voll": "So voll war es am Anfang. Jetzt wird abgezogen.",
+  "@handgriff_kurbelrechner_voll": {
+    "description": "Die Anfangsmenge ist eingestellt"
+  },
+  "handgriff_kurbelrechner_mehr": "Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.",
+  "@handgriff_kurbelrechner_mehr": {
+    "description": "Die Summe einer Rechnung ist höher als der bezahlte Betrag"
+  },
+  "handgriff_kurbelrechner_ganz": "Da ist der Fehler.",
+  "@handgriff_kurbelrechner_ganz": {
+    "description": "Die falsche Rechnung ist gefunden"
+  },
+  "handgriff_buecherwand_auftrag": "Such das richtige Buch.",
+  "@handgriff_buecherwand_auftrag": {
+    "description": "Auf einer Leiter an einer dunklen Bücherwand entlangfahren"
+  },
+  "handgriff_buecherwand_los": "Schieb die Leiter, oder tipp dorthin, wo du hinwillst.",
+  "@handgriff_buecherwand_los": {
+    "description": "Eine Bücherwand, davor eine Leiter auf Rollen mit einer Laterne"
+  },
+  "handgriff_buecherwand_titel": "„{titel}“",
+  "@handgriff_buecherwand_titel": {
+    "description": "Der Titel eines Buchs in Anführungszeichen, sobald man es aus dem Regal zieht",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_buecherwand_klemmt": "Es klemmt. Zieh noch einmal.",
+  "@handgriff_buecherwand_klemmt": {
+    "description": "Das gesuchte Buch steckt fest"
+  },
+  "handgriff_buecherwand_ganz": "Da ist es.",
+  "@handgriff_buecherwand_ganz": {
+    "description": "Das gesuchte Buch ist gefunden"
+  },
+  "handgriff_buecherwand_tipp": "In diesem Regal steht es. Das Schild leuchtet.",
+  "@handgriff_buecherwand_tipp": {
+    "description": "Tipp: In welchem Regal das Buch steht"
+  },
+  "handgriff_buecherwand_staub": "Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.",
+  "@handgriff_buecherwand_staub": {
+    "description": "Tipp: Vor dem gesuchten Buch fehlt der Staub"
+  },
+  "handgriff_buecherwand_leer_a": "Ein Buch ohne Titel. Es schweigt darüber.",
+  "@handgriff_buecherwand_leer_a": {
+    "description": "Man zieht irgendein Buch ohne Aufschrift heraus"
+  },
+  "handgriff_buecherwand_leer_b": "Nur Zahlen. Jemand hat sie alle nachgezählt.",
+  "@handgriff_buecherwand_leer_b": {
+    "description": "Man zieht irgendein Buch ohne Aufschrift heraus"
+  },
+  "handgriff_buecherwand_leer_c": "Sehr schwer, sehr klug, sehr leer.",
+  "@handgriff_buecherwand_leer_c": {
+    "description": "Man zieht irgendein Buch ohne Aufschrift heraus"
   },
   "handgriff_krapfen_auftrag": "Iss alle, nur nicht den mit dem Senf.",
   "@handgriff_krapfen_auftrag": {
@@ -18137,462 +18557,6 @@
   "@kanal_tipp": {
     "description": "Erklärung im Notizbuch."
   },
-  "handgriff_faehrte_auftrag": "Geh der Spur nach und lies, was geschehen ist.",
-  "@handgriff_faehrte_auftrag": {
-    "description": "Mit der Laterne nachts Spuren im Schnee lesen"
-  },
-  "handgriff_faehrte_hilfe": "Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.",
-  "@handgriff_faehrte_hilfe": {
-    "description": "Erste Hilfe beim Spurenlesen"
-  },
-  "handgriff_faehrte_lupe": "Tipp einen Abdruck an. Aus der Nähe sieht man mehr.",
-  "@handgriff_faehrte_lupe": {
-    "description": "Alle Abdrücke sind gefunden, jetzt soll man einen durch die Lupe ansehen"
-  },
-  "handgriff_faehrte_schild": "Zieh das Schild mit der {nummer} an seine Spur. Die älteste bekommt die 1.",
-  "@handgriff_faehrte_schild": {
-    "description": "Nummernschilder an Spuren stecken, der Reihe nach, wie sie entstanden sind",
-    "placeholders": {
-      "nummer": {
-        "type": "int"
-      }
-    }
-  },
-  "handgriff_faehrte_oben": "Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.",
-  "@handgriff_faehrte_oben": {
-    "description": "Das Schild steckt an der falschen Spur"
-  },
-  "handgriff_faehrte_spitzen": "Nein. Achte darauf, wohin die Spitzen zeigen.",
-  "@handgriff_faehrte_spitzen": {
-    "description": "Falsche Tür beim Spurenlesen. Gemeint sind die Schuhspitzen"
-  },
-  "handgriff_faehrte_rechts": "Ein rechter Stiefel. Alle Stollen sind da.",
-  "@handgriff_faehrte_rechts": {
-    "description": "Blick durch die Lupe auf einen Abdruck"
-  },
-  "handgriff_faehrte_links": "Ein linker Stiefel. Alle Stollen sind da.",
-  "@handgriff_faehrte_links": {
-    "description": "Blick durch die Lupe auf einen Abdruck"
-  },
-  "handgriff_faehrte_luecke": "Ein linker Stiefel. Hinten fehlt ein Stollen.",
-  "@handgriff_faehrte_luecke": {
-    "description": "Blick durch die Lupe auf einen Abdruck"
-  },
-  "handgriff_faehrte_schuh": "Eine glatte Sohle mit einem Absatz.",
-  "@handgriff_faehrte_schuh": {
-    "description": "Blick durch die Lupe auf einen Abdruck"
-  },
-  "handgriff_faehrte_pfote": "Eine Pfote mit feinen Krallen.",
-  "@handgriff_faehrte_pfote": {
-    "description": "Blick durch die Lupe auf einen Abdruck"
-  },
-  "handgriff_faehrte_tipp": "Hier geht die Spur weiter.",
-  "@handgriff_faehrte_tipp": {
-    "description": "Tipp beim Spurenlesen, eine Stelle leuchtet dabei"
-  },
-  "handgriff_faehrte_tipp_tuer": "Hier hört die Spur auf.",
-  "@handgriff_faehrte_tipp_tuer": {
-    "description": "Tipp beim Spurenlesen, eine Tür leuchtet dabei"
-  },
-  "handgriff_faehrte_tipp_schild": "An diese Spur gehört das Schild.",
-  "@handgriff_faehrte_tipp_schild": {
-    "description": "Tipp beim Spurenlesen, eine Spur leuchtet dabei"
-  },
-  "handgriff_faehrte_tipp_dunkel": "Hierhin hast du noch nicht geleuchtet.",
-  "@handgriff_faehrte_tipp_dunkel": {
-    "description": "Tipp beim Spurenlesen, eine Stelle leuchtet dabei"
-  },
-  "handgriff_faehrte_torhaus": "Torhaus",
-  "@handgriff_faehrte_torhaus": {
-    "description": "Gebäude am Burghof, kurzes Schild"
-  },
-  "handgriff_faehrte_tor": "Burgtor",
-  "@handgriff_faehrte_tor": {
-    "description": "Tor am Burghof, kurzes Schild"
-  },
-  "handgriff_faehrte_turm": "Turm",
-  "@handgriff_faehrte_turm": {
-    "description": "Turm am Burghof, kurzes Schild"
-  },
-  "handgriff_faehrte_keller": "Kellerhals",
-  "@handgriff_faehrte_keller": {
-    "description": "Treppe vom Burghof in den Keller, kurzes Schild"
-  },
-  "handgriff_stoppuhr_auftrag": "Miss nach, wer wem hinterhergeht.",
-  "@handgriff_stoppuhr_auftrag": {
-    "description": "Mit einer Stoppuhr messen, wie weit Uhren nachgehen"
-  },
-  "handgriff_stoppuhr_hilfe": "Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.",
-  "@handgriff_stoppuhr_hilfe": {
-    "description": "Erste Hilfe bei der Stoppuhr"
-  },
-  "handgriff_stoppuhr_start": "Warte, bis etwas schlägt, und tipp es sofort an.",
-  "@handgriff_stoppuhr_start": {
-    "description": "Die Stoppuhr steht"
-  },
-  "handgriff_stoppuhr_laeuft": "Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.",
-  "@handgriff_stoppuhr_laeuft": {
-    "description": "Die Stoppuhr läuft"
-  },
-  "handgriff_stoppuhr_daneben": "Das schlägt gerade nicht. Warte auf den Schlag.",
-  "@handgriff_stoppuhr_daneben": {
-    "description": "Im falschen Augenblick angetippt"
-  },
-  "handgriff_stoppuhr_vergessen": "Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.",
-  "@handgriff_stoppuhr_vergessen": {
-    "description": "Die Stoppuhr lief, aber nichts wurde angetippt"
-  },
-  "handgriff_stoppuhr_nein": "Nein. Das schlägt zu einer anderen Zeit.",
-  "@handgriff_stoppuhr_nein": {
-    "description": "Falsche Antwort, nach wem sich die Uhren richten"
-  },
-  "handgriff_stoppuhr_selbst": "Eine Uhr stellt sich nicht nach sich selbst. Such weiter.",
-  "@handgriff_stoppuhr_selbst": {
-    "description": "Angetippt wurde eine der Uhren, um die es geht"
-  },
-  "handgriff_stoppuhr_tipp": "Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.",
-  "@handgriff_stoppuhr_tipp": {
-    "description": "Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei"
-  },
-  "handgriff_stoppuhr_tipp_wem": "Danach richten sich alle anderen.",
-  "@handgriff_stoppuhr_tipp_wem": {
-    "description": "Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei"
-  },
-  "handgriff_landkarte_auftrag": "Leg jedes Zeichen dorthin, wo es hingehört.",
-  "@handgriff_landkarte_auftrag": {
-    "description": "Zeichen der Legende auf eine alte Karte legen"
-  },
-  "handgriff_landkarte_hilfe": "Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.",
-  "@handgriff_landkarte_hilfe": {
-    "description": "Erste Hilfe bei der alten Karte"
-  },
-  "handgriff_landkarte_nimm": "Nimm das nächste Zeichen.",
-  "@handgriff_landkarte_nimm": {
-    "description": "Kein Zeichen in der Hand"
-  },
-  "handgriff_landkarte_wohin": "Wo auf der Karte findest du das wieder?",
-  "@handgriff_landkarte_wohin": {
-    "description": "Ein Zeichen in der Hand"
-  },
-  "handgriff_landkarte_fahr": "Zieh weiter, immer die Linie entlang.",
-  "@handgriff_landkarte_fahr": {
-    "description": "Etwas fährt oder geht auf einer Linie der Karte"
-  },
-  "handgriff_landkarte_falsch": "Hier ist etwas anderes eingezeichnet.",
-  "@handgriff_landkarte_falsch": {
-    "description": "Ein Zeichen liegt an der falschen Stelle"
-  },
-  "handgriff_landkarte_leer": "Hier ist nichts eingezeichnet.",
-  "@handgriff_landkarte_leer": {
-    "description": "Ein Zeichen liegt im Leeren"
-  },
-  "handgriff_landkarte_nirgends": "Das gibt es auf dieser Karte nirgends.",
-  "@handgriff_landkarte_nirgends": {
-    "description": "Das übrige Zeichen, irgendwo auf der Karte"
-  },
-  "handgriff_landkarte_nochmal": "Davon gibt es noch eins.",
-  "@handgriff_landkarte_nochmal": {
-    "description": "Eines von mehreren gefunden"
-  },
-  "handgriff_landkarte_rest": "Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.",
-  "@handgriff_landkarte_rest": {
-    "description": "Nur das übrige Zeichen fehlt noch"
-  },
-  "handgriff_landkarte_fetzen": "Unter dem Rahmen klemmt etwas. Zieh es herunter.",
-  "@handgriff_landkarte_fetzen": {
-    "description": "Ein Stück Papier klemmt oben im Rahmen"
-  },
-  "handgriff_landkarte_tipp": "Dieses Zeichen gehört dorthin, wo es leuchtet.",
-  "@handgriff_landkarte_tipp": {
-    "description": "Tipp bei der alten Karte"
-  },
-  "handgriff_scherenschnitt_auftrag": "Schneid den Umriss aus, möglichst in einem Zug.",
-  "@handgriff_scherenschnitt_auftrag": {
-    "description": "Mit der Schere einen Umriss ausschneiden"
-  },
-  "handgriff_scherenschnitt_los": "Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.",
-  "@handgriff_scherenschnitt_los": {
-    "description": "Die Schere liegt am Anfang der Linie"
-  },
-  "handgriff_scherenschnitt_links": "Zähl von links, einen Platz nach dem anderen.",
-  "@handgriff_scherenschnitt_links": {
-    "description": "Auf einem alten Foto die Plätze abzählen"
-  },
-  "handgriff_scherenschnitt_ansetzen": "Nimm die Schere und führ sie an der Linie entlang.",
-  "@handgriff_scherenschnitt_ansetzen": {
-    "description": "Die Schere liegt da und wartet"
-  },
-  "handgriff_scherenschnitt_weiter": "Setz wieder an der Schere an und schneid weiter.",
-  "@handgriff_scherenschnitt_weiter": {
-    "description": "Die Schere steckt mitten im Papier"
-  },
-  "handgriff_scherenschnitt_abgesetzt": "Hier hast du abgesetzt. Das sieht man dem Papier an.",
-  "@handgriff_scherenschnitt_abgesetzt": {
-    "description": "Der Finger hat die Schere losgelassen"
-  },
-  "handgriff_scherenschnitt_glatt": "In einem Zug geschnitten. Kein einziges Absetzen.",
-  "@handgriff_scherenschnitt_glatt": {
-    "description": "Fertig, ohne abzusetzen"
-  },
-  "handgriff_scherenschnitt_kerben": "Da ist es. Wo du abgesetzt hast, sieht man es am Rand.",
-  "@handgriff_scherenschnitt_kerben": {
-    "description": "Fertig, mit Kerben"
-  },
-  "handgriff_scherenschnitt_tipp": "Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.",
-  "@handgriff_scherenschnitt_tipp": {
-    "description": "Tipp beim Scherenschnitt"
-  },
-  "handgriff_kerbzettel_auftrag": "Leg den zerschnittenen Bogen wieder zusammen.",
-  "@handgriff_kerbzettel_auftrag": {
-    "description": "Ein in Wellen zerschnittenes Papier zusammenlegen"
-  },
-  "handgriff_kerbzettel_los": "Zieh ein Stück an seinen Platz. Antippen dreht es.",
-  "@handgriff_kerbzettel_los": {
-    "description": "Lose Papierstücke liegen auf einem Tuch"
-  },
-  "handgriff_kerbzettel_passtnicht": "Hier greifen die Wellen nicht ineinander.",
-  "@handgriff_kerbzettel_passtnicht": {
-    "description": "Ein Papierstück liegt am falschen Platz"
-  },
-  "handgriff_kerbzettel_verdreht": "Dreh es erst richtig herum. Antippen genügt.",
-  "@handgriff_kerbzettel_verdreht": {
-    "description": "Ein Papierstück liegt am richtigen Platz, aber verdreht"
-  },
-  "handgriff_kerbzettel_faecher": "Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.",
-  "@handgriff_kerbzettel_faecher": {
-    "description": "Ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch und eine Jahreszahl"
-  },
-  "handgriff_kerbzettel_hell": "Das Blatt ist zu hell. Man sieht das Loch noch.",
-  "@handgriff_kerbzettel_hell": {
-    "description": "Das Papier ist älter als das Blatt aus dem Fächer"
-  },
-  "handgriff_kerbzettel_dunkel": "Das Blatt ist zu dunkel. Man sieht das Loch noch.",
-  "@handgriff_kerbzettel_dunkel": {
-    "description": "Das Papier ist jünger als das Blatt aus dem Fächer"
-  },
-  "handgriff_kerbzettel_jetzt": "jetzt",
-  "@handgriff_kerbzettel_jetzt": {
-    "description": "Steht statt einer Jahreszahl auf einem Blatt des Fächers, höchstens sechs Buchstaben"
-  },
-  "handgriff_kerbzettel_ganz": "So gehört es zusammen.",
-  "@handgriff_kerbzettel_ganz": {
-    "description": "Alle Stücke liegen richtig"
-  },
-  "handgriff_kerbzettel_tipp": "Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.",
-  "@handgriff_kerbzettel_tipp": {
-    "description": "Tipp beim Zusammenlegen"
-  },
-  "handgriff_kerbzettel_tippfarbe": "Dieses Blatt hat dieselbe Farbe wie das Papier darüber.",
-  "@handgriff_kerbzettel_tippfarbe": {
-    "description": "Tipp beim Vergleichen der Papierfarbe"
-  },
-  "handgriff_haelften_auftrag": "Leg zu jeder linken Hälfte die rechte.",
-  "@handgriff_haelften_auftrag": {
-    "description": "Halbe Sätze auf Papier zusammenlegen"
-  },
-  "handgriff_haelften_los": "Zieh eine lose Hälfte neben eine linke. Dann lies laut.",
-  "@handgriff_haelften_los": {
-    "description": "Lose Papierhälften liegen da"
-  },
-  "handgriff_haelften_satz": "„{satz}“",
-  "@handgriff_haelften_satz": {
-    "description": "Ein Satz, wie er auf dem zusammengelegten Papier steht, in Anführungszeichen",
-    "placeholders": {
-      "satz": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_haelften_kette": "Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.",
-  "@handgriff_haelften_kette": {
-    "description": "Jede Hälfte hat einen Platz, jetzt wird geprüft"
-  },
-  "handgriff_haelften_spalt": "Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.",
-  "@handgriff_haelften_spalt": {
-    "description": "Einige Hälften passen nicht zusammen"
-  },
-  "handgriff_haelften_ganz": "Kein Spalt mehr. Jeder Satz ist wieder ganz.",
-  "@handgriff_haelften_ganz": {
-    "description": "Alle Hälften passen"
-  },
-  "handgriff_haelften_tipp": "Diese beiden gehören zusammen.",
-  "@handgriff_haelften_tipp": {
-    "description": "Tipp bei den halben Sätzen"
-  },
-  "handgriff_kurbelrechner_auftrag": "Rechne nach, bis du den Fehler findest.",
-  "@handgriff_kurbelrechner_auftrag": {
-    "description": "Mit einer alten Rechenmaschine Rechnungen prüfen"
-  },
-  "handgriff_kurbelrechner_posten": "{stueck} {ware} zu je {preis}",
-  "@handgriff_kurbelrechner_posten": {
-    "description": "Eine Zeile auf einer Rechnung, etwa: 11 Kisten zu je 12,02 €",
-    "placeholders": {
-      "stueck": {
-        "type": "String"
-      },
-      "ware": {
-        "type": "String"
-      },
-      "preis": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_kurbelrechner_bezahlt": "bezahlt: {summe}",
-  "@handgriff_kurbelrechner_bezahlt": {
-    "description": "Was auf einer Rechnung als bezahlt steht",
-    "placeholders": {
-      "summe": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_kurbelrechner_fehlt": "fehlt: {summe}",
-  "@handgriff_kurbelrechner_fehlt": {
-    "description": "Von Hand auf eine Rechnung geschrieben: So viel wurde zu wenig bezahlt",
-    "placeholders": {
-      "summe": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_kurbelrechner_los": "Leg eine Rechnung vor die Maschine. Antippen genügt.",
-  "@handgriff_kurbelrechner_los": {
-    "description": "Vier Rechnungen liegen neben einer Rechenmaschine"
-  },
-  "handgriff_kurbelrechner_vor": "Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}}.",
-  "@handgriff_kurbelrechner_vor": {
-    "description": "Was auf der Rechenmaschine als Nächstes zu tun ist: dazuzählen",
-    "placeholders": {
-      "zahl": {
-        "type": "String"
-      },
-      "mal": {
-        "type": "int"
-      }
-    }
-  },
-  "handgriff_kurbelrechner_zurueck": "Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}} rückwärts.",
-  "@handgriff_kurbelrechner_zurueck": {
-    "description": "Was auf der Rechenmaschine als Nächstes zu tun ist: abziehen",
-    "placeholders": {
-      "zahl": {
-        "type": "String"
-      },
-      "mal": {
-        "type": "int"
-      }
-    }
-  },
-  "handgriff_kurbelrechner_schlitten": "Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.",
-  "@handgriff_kurbelrechner_schlitten": {
-    "description": "Hinweis für alle, die sonst sehr oft kurbeln müssten"
-  },
-  "handgriff_kurbelrechner_klemmt": "Da sperrt sie. Weniger als nichts kann sie nicht.",
-  "@handgriff_kurbelrechner_klemmt": {
-    "description": "Die Kurbel der Rechenmaschine blockiert"
-  },
-  "handgriff_kurbelrechner_stimmt": "Stimmt genau. Die nächste.",
-  "@handgriff_kurbelrechner_stimmt": {
-    "description": "Eine Rechnung ist geprüft und richtig"
-  },
-  "handgriff_kurbelrechner_voll": "So voll war es am Anfang. Jetzt wird abgezogen.",
-  "@handgriff_kurbelrechner_voll": {
-    "description": "Die Anfangsmenge ist eingestellt"
-  },
-  "handgriff_kurbelrechner_mehr": "Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.",
-  "@handgriff_kurbelrechner_mehr": {
-    "description": "Die Summe einer Rechnung ist höher als der bezahlte Betrag"
-  },
-  "handgriff_kurbelrechner_ganz": "Da ist der Fehler.",
-  "@handgriff_kurbelrechner_ganz": {
-    "description": "Die falsche Rechnung ist gefunden"
-  },
-  "handgriff_buecherwand_auftrag": "Such das richtige Buch.",
-  "@handgriff_buecherwand_auftrag": {
-    "description": "Auf einer Leiter an einer dunklen Bücherwand entlangfahren"
-  },
-  "handgriff_buecherwand_los": "Schieb die Leiter, oder tipp dorthin, wo du hinwillst.",
-  "@handgriff_buecherwand_los": {
-    "description": "Eine Bücherwand, davor eine Leiter auf Rollen mit einer Laterne"
-  },
-  "handgriff_buecherwand_titel": "„{titel}“",
-  "@handgriff_buecherwand_titel": {
-    "description": "Der Titel eines Buchs in Anführungszeichen, sobald man es aus dem Regal zieht",
-    "placeholders": {
-      "titel": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_buecherwand_klemmt": "Es klemmt. Zieh noch einmal.",
-  "@handgriff_buecherwand_klemmt": {
-    "description": "Das gesuchte Buch steckt fest"
-  },
-  "handgriff_buecherwand_ganz": "Da ist es.",
-  "@handgriff_buecherwand_ganz": {
-    "description": "Das gesuchte Buch ist gefunden"
-  },
-  "handgriff_buecherwand_tipp": "In diesem Regal steht es. Das Schild leuchtet.",
-  "@handgriff_buecherwand_tipp": {
-    "description": "Tipp: In welchem Regal das Buch steht"
-  },
-  "handgriff_buecherwand_staub": "Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.",
-  "@handgriff_buecherwand_staub": {
-    "description": "Tipp: Vor dem gesuchten Buch fehlt der Staub"
-  },
-  "handgriff_buecherwand_leer_a": "Ein Buch ohne Titel. Es schweigt darüber.",
-  "@handgriff_buecherwand_leer_a": {
-    "description": "Man zieht irgendein Buch ohne Aufschrift heraus"
-  },
-  "handgriff_buecherwand_leer_b": "Nur Zahlen. Jemand hat sie alle nachgezählt.",
-  "@handgriff_buecherwand_leer_b": {
-    "description": "Man zieht irgendein Buch ohne Aufschrift heraus"
-  },
-  "handgriff_buecherwand_leer_c": "Sehr schwer, sehr klug, sehr leer.",
-  "@handgriff_buecherwand_leer_c": {
-    "description": "Man zieht irgendein Buch ohne Aufschrift heraus"
-  },
-  "handgriff_stofflupe_auftrag": "Find die richtigen Leute auf dem Bild.",
-  "@handgriff_stofflupe_auftrag": {
-    "description": "Auf einem vergilbten Gruppenbild mit Lupe und blauem Glas nachsehen, wer was trägt"
-  },
-  "handgriff_stofflupe_los": "Zieh die Lupe über das Bild. Das blaue Glas zeigt die echten Farben.",
-  "@handgriff_stofflupe_los": {
-    "description": "Ein vergilbtes Gruppenbild, darauf eine Lupe und eine blaue Glasscheibe"
-  },
-  "handgriff_stofflupe_kreis": "Tipp in die Lupe, um jemanden einzukreisen.",
-  "@handgriff_stofflupe_kreis": {
-    "description": "Wie man jemanden auf dem Bild markiert"
-  },
-  "handgriff_stofflupe_richtig": "Genau. So jemand war gesucht.",
-  "@handgriff_stofflupe_richtig": {
-    "description": "Die eingekreiste Person ist richtig"
-  },
-  "handgriff_stofflupe_farbe": "Der Stoff würde passen. Die Farbe nicht.",
-  "@handgriff_stofflupe_farbe": {
-    "description": "Die eingekreiste Person trägt die falsche Farbe"
-  },
-  "handgriff_stofflupe_stoff": "Nein. Sieh dir noch einmal an, woraus es ist.",
-  "@handgriff_stofflupe_stoff": {
-    "description": "Die eingekreiste Person trägt den falschen Stoff"
-  },
-  "handgriff_stofflupe_schon": "Hier ist schon ein Kringel.",
-  "@handgriff_stofflupe_schon": {
-    "description": "Die Person ist bereits eingekreist"
-  },
-  "handgriff_stofflupe_ganz": "Alle gefunden. Und das Bild hat seine Farben zurück.",
-  "@handgriff_stofflupe_ganz": {
-    "description": "Alle gesuchten Personen sind eingekreist"
-  },
-  "handgriff_stofflupe_tipp": "Leg das blaue Glas unter die Lupe. Dann siehst du Stoff und Farbe zugleich.",
-  "@handgriff_stofflupe_tipp": {
-    "description": "Tipp: beide Gläser zusammen benutzen"
-  },
-  "handgriff_stofflupe_hier": "Sieh hier einmal ganz genau hin.",
-  "@handgriff_stofflupe_hier": {
-    "description": "Tipp: Die Lupe liegt jetzt über einer gesuchten Person"
-  },
   "pass_titel": "Blinde Passagiere",
   "pass_unter": "Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte. Wer lügt, verrät sich.",
   "pass_zum_hafen": "Zum Hafen",
@@ -19744,5 +19708,45 @@
   },
   "kino_daumenkino_los": "Durchblättern",
   "kino_wer_frage": "Wer war es?",
-  "kino_wer_text": "Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?"
+  "kino_wer_text": "Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?",
+  "handgriff_stofflupe_auftrag": "Find die richtigen Leute auf dem Bild.",
+  "@handgriff_stofflupe_auftrag": {
+    "description": "Auf einem vergilbten Gruppenbild mit Lupe und blauem Glas nachsehen, wer was trägt"
+  },
+  "handgriff_stofflupe_los": "Zieh die Lupe über das Bild. Das blaue Glas zeigt die echten Farben.",
+  "@handgriff_stofflupe_los": {
+    "description": "Ein vergilbtes Gruppenbild, darauf eine Lupe und eine blaue Glasscheibe"
+  },
+  "handgriff_stofflupe_kreis": "Tipp in die Lupe, um jemanden einzukreisen.",
+  "@handgriff_stofflupe_kreis": {
+    "description": "Wie man jemanden auf dem Bild markiert"
+  },
+  "handgriff_stofflupe_richtig": "Genau. So jemand war gesucht.",
+  "@handgriff_stofflupe_richtig": {
+    "description": "Die eingekreiste Person ist richtig"
+  },
+  "handgriff_stofflupe_farbe": "Der Stoff würde passen. Die Farbe nicht.",
+  "@handgriff_stofflupe_farbe": {
+    "description": "Die eingekreiste Person trägt die falsche Farbe"
+  },
+  "handgriff_stofflupe_stoff": "Nein. Sieh dir noch einmal an, woraus es ist.",
+  "@handgriff_stofflupe_stoff": {
+    "description": "Die eingekreiste Person trägt den falschen Stoff"
+  },
+  "handgriff_stofflupe_schon": "Hier ist schon ein Kringel.",
+  "@handgriff_stofflupe_schon": {
+    "description": "Die Person ist bereits eingekreist"
+  },
+  "handgriff_stofflupe_ganz": "Alle gefunden. Und das Bild hat seine Farben zurück.",
+  "@handgriff_stofflupe_ganz": {
+    "description": "Alle gesuchten Personen sind eingekreist"
+  },
+  "handgriff_stofflupe_tipp": "Leg das blaue Glas unter die Lupe. Dann siehst du Stoff und Farbe zugleich.",
+  "@handgriff_stofflupe_tipp": {
+    "description": "Tipp: beide Gläser zusammen benutzen"
+  },
+  "handgriff_stofflupe_hier": "Sieh hier einmal ganz genau hin.",
+  "@handgriff_stofflupe_hier": {
+    "description": "Tipp: Die Lupe liegt jetzt über einer gesuchten Person"
+  }
 }

@@ -96,10 +96,13 @@ class _SchnurbildState extends State<Schnurbild> with SingleTickerProviderStateM
                         onVerticalDragUpdate: f.fertig ? null : (d) => _weiter(d.delta.dy),
                         onVerticalDragEnd: (_) => _los(),
                         onVerticalDragCancel: _los,
-                        child: MTipp(
-                          key: ValueKey('schnur-$i'),
-                          onTap: f.fertig ? null : () => _zieh(i),
-                          child: CustomPaint(painter: _Zug(f.schnuere[i], i, f.fertig && widget.letzte?.was.first == i, _an == i ? _zug : null, _hand == i ? _weg : null)),
+                        // Vorgelesen wird nur die beschriftete Fläche darüber.
+                        child: ExcludeSemantics(
+                          child: MTipp(
+                            key: ValueKey('schnur-$i'),
+                            onTap: f.fertig ? null : () => _zieh(i),
+                            child: CustomPaint(painter: _Zug(f.schnuere[i], i, f.fertig && widget.letzte?.was.first == i, _an == i ? _zug : null, _hand == i ? _weg : null)),
+                          ),
                         ),
                       ),
                     ),

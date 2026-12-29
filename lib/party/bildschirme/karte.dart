@@ -358,9 +358,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
             if (entscheidung) IconButton(
               tooltip: _hinweisOffen ? oberflaeche.karte_hinweis_zu : oberflaeche.karte_hinweis_auf,
               onPressed: () => setState(() => _hinweisOffen = !_hinweisOffen),
-              visualDensity: VisualDensity.compact,
               padding: EdgeInsets.zero,
-              constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+              constraints: const BoxConstraints.tightFor(width: 44, height: 48),
               icon: Icon(_hinweisOffen ? Icons.expand_less : Icons.help_outline_rounded, size: 21, color: context.farben.papierLeise),
             ),
           ],

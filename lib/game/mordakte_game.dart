@@ -1034,7 +1034,8 @@ class MordakteGame extends Game with KeyboardEvents {
       weg.removeAt(0);
     }
     if (weg.isEmpty) {
-      _tippAnkunft();
+      // Beim Umbau der Oberfläche kommt update(0): Wer da ankommt, meldet sich erst im nächsten Bild.
+      if (_lastDt > 0) _tippAnkunft();
       return Offset.zero;
     }
     final z = weg.first;

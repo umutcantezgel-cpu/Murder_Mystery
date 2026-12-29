@@ -461,9 +461,7 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
                     _stelleAb();
                   },
                   builder: (context, _, _) => Listener(
-                    onPointerSignal: (e) {
-                      if (e is PointerScrollEvent) _zoome(math.exp(-e.scrollDelta.dy / 500), e.localPosition);
-                    },
+                    onPointerSignal: (e) => nimmRad(e, (e) => _zoome(math.exp(-e.scrollDelta.dy / 500), e.localPosition)),
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onScaleStart: _anfassen,
