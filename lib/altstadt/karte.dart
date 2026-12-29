@@ -15,6 +15,7 @@ import '../klang/klang.dart';
 import '../klang/quellen.dart';
 import '../klang/stadtklang.dart';
 import '../l10n/sprache.dart';
+import 'kanal.dart';
 import 'leben.dart';
 import 'stadt.dart';
 
@@ -62,6 +63,17 @@ class Erledigen extends Stadttat {
 /// Am Ort eines kleinen Falls nach einer Spur suchen.
 class Spurensuche extends Stadttat {
   const Spurensuche();
+}
+
+/// Den Magneten ins Wasser lassen, an der so vielten Stelle am Geländer.
+class Magnetangeln extends Stadttat {
+  const Magnetangeln(this.stelle);
+  final int stelle;
+}
+
+/// Wandas dreiundzwanzigste Laterne ansehen.
+class Laternenblick extends Stadttat {
+  const Laternenblick();
 }
 
 class Heimgehen extends Stadttat {
@@ -360,6 +372,15 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
         aus.add(Kleines('sicht:${s.id}', 'stelle', x, y, name: s.name, aktion: s.aktion ?? l.altstadt_ansehen));
       }
     }
+    if (leben.kanal case final k?) {
+      for (final (i, (x, y)) in k.stellen.indexed) {
+        aus.add(Kleines('angel:$i', 'angelwinde', x, y, blick: math.pi / 2, name: l.kanal_leine, aktion: l.kanal_angeln, funkelt: !leben.ruhtStelle(i) && dist(x, y, detektivX, detektivY) < 5));
+      }
+      if (leben.laternenstufe case final stufe when stufe >= 0) {
+        final (x, y) = k.reiher;
+        aus.add(Kleines('laterne23', 'schrottreiher', x, y, blick: math.pi / 2, schritt: stufe.toDouble(), tut: zeit == 'tag' ? 'aus' : 'an', name: l.kanal_laterne, aktion: l.altstadt_ansehen));
+      }
+    }
     for (final (g, s) in leben.laufend) {
       final nr = leben.stand.offen[g.id];
       switch (s.art) {
@@ -544,6 +565,8 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
     }
     if (_tiere[id] case final t?) return onTat(TierAnsehen(t.def));
     if (id == 'tuer') return onTat(const Heimgehen());
+    if (id.startsWith('angel:')) return onTat(Magnetangeln(int.parse(id.substring(6))));
+    if (id == 'laterne23') return onTat(const Laternenblick());
     if (id == 'fallspur') return onTat(const Spurensuche());
     if (id.startsWith('sache:')) return onTat(Aufheben(id.substring(6)));
     if (id.startsWith('sicht:')) return onTat(Ansehen(leben.stadt.sehenswertes.firstWhere((s) => s.id == id.substring(6))));
@@ -657,6 +680,8 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
         for (final k in _kleines)
           if (k.bis case (final x, final y, _)) ...[
             if (k.tut == 'an') SzenenLichtpunkt((k.x + x) / 2, (k.y + y) / 2, z: 1.6, radius: 3.4, farbe: const ui.Color(0xFFFFC26A)),
+          ] else if (k.art == 'schrottreiher') ...[
+            if (k.schritt > 3) SzenenLichtpunkt(k.x - 0.4, k.y + 0.2, z: 1.7, radius: 4.4, farbe: const ui.Color(0xFFFFC26A)),
           ] else if (_leuchtet[k.art] case (final radius, final z))
             SzenenLichtpunkt(k.x, k.y, z: k.z + z, radius: radius, farbe: k.farbe ?? const ui.Color(0xFFFFB45A), flackern: bewegungReduziert ? 0 : 0.2),
       ],

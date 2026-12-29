@@ -206,7 +206,7 @@ class _Plan {
   }();
 
   /// Hafenbecken, Fleet und Kaimauer, dazu alles, was dort steht.
-  late final Hafen? hafen = Hafen.aus(map, art, pal, reichweite: reichweite, deckkraft: deckkraft);
+  late final Hafen? hafen = Hafen.aus(map, art, pal, reichweite: reichweite, deckkraft: deckkraft, schnee: schnee);
   late final HafenBauten bauten = HafenBauten(pal);
 
   /// Strand und Meer um das Motel.
@@ -268,6 +268,7 @@ class _Plan {
         'motel' => 'sand',
         'wueste' => 'wuestensand',
         'hoehe' => 'tiefe',
+        'altstadt' when hafen?.nass(t.x, t.y) ?? false => 'becken',
         // Auf dem Markt bleibt der Schnee liegen, die Gassen sind geräumt.
         'altstadt' when schnee && math.min(t.x, t.y) >= Altstadt.gehweg && (t.x >= w || t.y >= h) => 'schnee',
         'altstadt' => 'kopfstein',
@@ -393,6 +394,7 @@ class _Plan {
     if (d == null || deckkraft(d) < (a == 'laterne' ? 0.7 : 0.2)) return false;
     final hoehe = (_hoehen[a] ?? 1) * groesse;
     if (alpen?.belegt(x + 0.5, y + 0.5) ?? false) return false;
+    if (hafen is Stadtkanal && !_schwimmend.contains(a) && [for (var i = 0; i < (a == 'stadthaus' && farbe!.startsWith('o') ? int.parse(farbe[1]) : 1); i++) _imKanal(x, y + i)].contains(true)) return false;
     if (moor case final m? when !_imMoor.contains(a) && m.tiefe(x + 0.5, y + 0.5) > -0.5) return false;
     if (meer case final m? when a != 'sperre' && a != 'auto' && m.tiefe(x + 0.5, y + 0.5) > -0.7) return false;
     final erlaubt = hoehe > 1.0 && !_schlank.contains(a) ? _hinten(x, y) : _niedrig(x, y, hoehe);
@@ -414,11 +416,14 @@ class _Plan {
     return true;
   }
 
+  bool _imKanal(int x, int y) => hafen is Stadtkanal && hafen!.nass(x, y);
+  static const _schwimmend = {'schute', 'schwan', 'seerosen', 'jolle', 'dalben'};
+
   void _flaeche(String stil, int x0, int y0, int x1, int y1) {
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
         final t = Pt(x, y);
-        if (abstand.containsKey(t)) boden[t] = stil;
+        if (abstand.containsKey(t) && !_imKanal(x, y)) boden[t] = stil;
       }
     }
   }
@@ -831,6 +836,28 @@ class _Plan {
     }
   }
 
+  /// Vor dem Kai liegen Boote im Wasser, am anderen Ufer stehen Laternen und Bänke.
+  void _kanal(Stadtkanal k, Rng rng) {
+    final r = reichweite, a = k.kaiSued, b = k.jenseits;
+    _flaeche('platten', Altstadt.gehweg, k.kante, w + r, k.kante);
+    _flaeche('platten', -r, b, w + r, b + 1);
+    for (final x in k.lampen) {
+      lichter.add(GlowLight(x + 0.9, a + 0.9, 0, 3.0, const Color(0xFFFFD08A), 0.8));
+    }
+    setze('schute', (w * 0.74).round(), a, rng);
+    setze('jolle', (w * 0.46).round(), a + 5, rng, rand: 1);
+    for (final (x, y) in [(7, a + 4), (8, a + 5), ((w * 0.62).round(), a + 3)]) {
+      setze('schwan', x, y, rng);
+    }
+    for (final (x, y) in schnee ? const <(int, int)>[] : [(2, a + 2), (3, a + 3), (2, a + 4), (24, a + 3), (25, a + 2), (32, a + 5), (33, a + 5), (w - 4, a + 4), (w - 3, a + 3)]) {
+      setze('seerosen', x, y, rng);
+    }
+    for (var x = 1; x < w + 8; x += 7) {
+      if (setze('kandelaber', x, b + 1, rng)) lichter.add(GlowLight(x + 0.5, b + 1.5, 1.8, 3.6, const Color(0xFFFFDDA4), 1));
+      setze(x % 2 == 0 ? 'bank' : 'kuebel', x + 3, b + 1, rng);
+    }
+  }
+
   /// Zwei Gassen mit Häuserzeilen gegenüber, davor der Marktplatz.
   void _altstadt(Rng rng) {
     final s = stadt!, r = reichweite;
@@ -841,6 +868,7 @@ class _Plan {
     // Rings um das Haus läuft auch vorn ein schmaler Gehweg.
     _flaeche('platten', 0, h, w, h);
     _flaeche('platten', w, 0, w, h);
+    if (hafen case final Stadtkanal k) _kanal(k, rng);
     final spiegel = <({double x, double y, double z, Color farbe})>[];
     void leuchte(double x, double y, double z, Color f) => spiegel.add((x: x, y: y, z: z, farbe: f));
     if (setze('kirchturm', -11, -11, rng)) lichter.add(const GlowLight(-9.3, -9.3, 5.2, 4.2, Color(0xFFFFC777), 0.7));
@@ -1318,12 +1346,14 @@ class _Plan {
     if (blick == null && zug == null) _kontaktschatten(c, tiles);
     meer?.male(c, tiles);
     moor?.male(c, tiles);
-    hafen?.male(c, tiles);
+    if (hafen is! Stadtkanal) hafen?.male(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
       z(c);
     }
+    // Der Kanal schneidet durch Gleise und Pfützen, die schon liegen.
+    if (hafen case final Stadtkanal k) k.male(c, tiles);
     c.restore();
     _ausblenden(c, tiles, maske);
     alpen?.male(c);

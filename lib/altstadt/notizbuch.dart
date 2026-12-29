@@ -11,6 +11,7 @@ import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'fallblatt.dart';
+import 'kanal.dart';
 import 'leben.dart';
 import 'stadt.dart';
 
@@ -311,11 +312,12 @@ class _NotizbuchState extends State<Notizbuch> {
           ab: 330,
           kinder: [
             for (final id in b.stand.tasche)
-              if (b.stadt.fundsachen[id] case final f?) _Sache(was: f.was, farbe: f.farbe, name: f.name, text: f.text) else if (b.stadt.sachen[id] case final s?) _Sache(was: s.was, farbe: s.farbe, name: s.name, text: ''),
+              if (b.fundsache(id) case final f?) _Sache(was: f.was, farbe: f.farbe, name: f.name, text: f.text) else if (b.stadt.sachen[id] case final s?) _Sache(was: s.was, farbe: s.farbe, name: s.name, text: ''),
           ],
         ),
         const SizedBox(height: MMass.s16),
-        Text(l.altstadt_zurueckgebracht(b.stadt.fundsachen.length, b.stand.zurueck.length), style: t.text.copyWith(fontSize: 17)),
+        Text(l.altstadt_zurueckgebracht(b.stadt.fundsachen.length, b.stand.zurueck.where(b.stadt.fundsachen.containsKey).length), style: t.text.copyWith(fontSize: 17)),
+        if (b.stand.kanal.gefunden.isNotEmpty) ...[const SizedBox(height: MMass.s20), Kanalsammlung(leben: b)],
         const SizedBox(height: MMass.s20),
         Text(l.altstadt_garderobe, style: t.zwischentitel),
         const SizedBox(height: MMass.s8),
@@ -510,4 +512,102 @@ class _GarderobeState extends State<Garderobe> {
       ],
     );
   }
+}
+
+/// Alles, was der Magnet je heraufgeholt hat, in Kästchen; was noch unten liegt, bleibt leer.
+class Kanalsammlung extends StatefulWidget {
+  const Kanalsammlung({super.key, required this.leben});
+  final Stadtleben leben;
+
+  @override
+  State<Kanalsammlung> createState() => _KanalsammlungState();
+}
+
+class _KanalsammlungState extends State<Kanalsammlung> {
+  Kanalfund? _wahl;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), b = widget.leben, k = b.kanal!, da = b.stand.kanal.gefunden;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.kanal_sammlung, style: t.zwischentitel),
+        const SizedBox(height: MMass.s4),
+        Text(l.kanal_tipp, style: t.leise),
+        const SizedBox(height: MMass.s12),
+        for (final s in k.sammlungen) ...[
+          Text('${s.name}, ${s.funde.where((x) => da.contains(x.id)).length}/${s.funde.length}', style: t.text.copyWith(fontSize: 17, color: f.akzentHell)),
+          const SizedBox(height: MMass.s8),
+          Wrap(
+            spacing: MMass.s8,
+            runSpacing: MMass.s8,
+            children: [
+              for (final x in s.funde)
+                Semantics(
+                  button: true,
+                  selected: _wahl == x,
+                  label: da.contains(x.id) ? x.name : l.kanal_noch_unten,
+                  child: Material(
+                    color: _wahl == x ? f.akzent.withValues(alpha: 0.3) : f.flaeche,
+                    borderRadius: BorderRadius.circular(MMass.r10),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      key: ValueKey('kanal-${x.id}'),
+                      onTap: () => setState(() => _wahl = _wahl == x ? null : x),
+                      child: SizedBox.square(
+                        dimension: 62,
+                        child: Center(
+                          child: ExcludeSemantics(child: da.contains(x.id) ? ImLicht(x.was, farbe: x.sache?.farbe, hoehe: 50) : Icon(Icons.water_rounded, size: 22, color: f.papierLeise.withValues(alpha: 0.4))),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (_wahl case final x? when s.funde.contains(x))
+            Padding(
+              padding: const EdgeInsets.only(top: MMass.s8),
+              child: Text(
+                !da.contains(x.id)
+                    ? l.kanal_noch_unten
+                    : '${x.name}. ${x.text}${b.stand.zurueck.contains(x.id) ? '\n${l.kanal_zurueckgegeben(b.stadt.leute[x.sache!.besitzer]!.name)}' : ''}',
+                style: t.text.copyWith(fontSize: 17, height: 1.4),
+              ),
+            ),
+          const SizedBox(height: MMass.s16),
+        ],
+      ],
+    );
+  }
+}
+
+/// Ein Brief auf dem Papier des Angelvereins.
+class Vereinspost extends StatelessWidget {
+  const Vereinspost({super.key, required this.titel, required this.text});
+  final String titel, text;
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: -0.012,
+    child: Container(
+      padding: const EdgeInsets.all(MMass.s16),
+      decoration: const BoxDecoration(color: Color(0xFFF1EAD8), boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 10, offset: Offset(0, 4))]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.phishing_rounded, size: 20, color: Color(0xFF3B5A62)),
+              const SizedBox(width: MMass.s8),
+              Expanded(child: Text(titel, style: MSchrift.von(context).zwischentitel.copyWith(color: const Color(0xFF3B5A62)))),
+            ],
+          ),
+          const SizedBox(height: MMass.s8),
+          Text(text, style: MRohSchrift.erzaehler.copyWith(fontSize: 18, height: 1.4, color: const Color(0xFF2A2420))),
+        ],
+      ),
+    ),
+  );
 }
