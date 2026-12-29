@@ -425,6 +425,10 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_08/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/altstadt/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/beschattung/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/buero/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/buero_besuch/
