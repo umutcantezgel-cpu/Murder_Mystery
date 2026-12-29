@@ -26741,6 +26741,30 @@ abstract class L {
   /// **'höchstens {watt} W'**
   String handgriff_steckdosen_schild(String watt);
 
+  /// Krapfen in einer Reihe, in einem ist Senf
+  ///
+  /// In de, this message translates to:
+  /// **'Iss alle, nur nicht den mit dem Senf.'**
+  String get handgriff_krapfen_auftrag;
+
+  /// Erste Hilfe bei den Krapfen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.'**
+  String get handgriff_krapfen_hilfe;
+
+  /// Man tippt einen anderen Krapfen an, obwohl schon einer angebissen ist
+  ///
+  /// In de, this message translates to:
+  /// **'Erst aufessen, was angebissen ist.'**
+  String get handgriff_krapfen_erst;
+
+  /// Tipp bei den Krapfen, einer leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Den hier kannst du essen.'**
+  String get handgriff_krapfen_tipp;
+
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///
   /// In de, this message translates to:

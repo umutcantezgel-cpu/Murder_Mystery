@@ -62,10 +62,13 @@ import 'package:mordakte/handgriffe/drahtschatten_spiel.dart';
 import 'package:mordakte/handgriffe/augen.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fragestreifen.dart';
+import 'package:mordakte/handgriffe/bild/krapfen.dart';
 import 'package:mordakte/handgriffe/bild/milchglas.dart';
 import 'package:mordakte/handgriffe/bild/steckdosen.dart';
 import 'package:mordakte/handgriffe/fragestreifen.dart';
 import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
+import 'package:mordakte/handgriffe/krapfen.dart';
+import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/milchglas.dart';
 import 'package:mordakte/handgriffe/milchglas_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen.dart';
@@ -792,6 +795,44 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'krapfen') {
+        final zustand = t.state(find.byType(KrapfenEssen)) as dynamic, spiel = zustand.spiel as KrapfenSpiel, plan = zustand.plan as Krapfenplan, u = zustand.einheit as double;
+        Future<void> iss(int i, {int bisse = 3}) async {
+          await t.tapAt(plan.platz(i) * u);
+          await _ruhe(t, 14);
+          for (var n = 0; n < bisse; n++) {
+            await t.tapAt(plan.serviette * u);
+            await _ruhe(t, 10);
+          }
+        }
+
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await iss(0, bisse: 1);
+        await _bild(t, '${id}_01');
+        await t.tapAt(plan.serviette * u);
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_02');
+        await t.tapAt(plan.serviette * u);
+        await _ruhe(t, 10);
+        final g = await t.startGesture(plan.platz(spiel.senf) * u);
+        await g.moveTo((plan.platz(spiel.senf) + const Offset(0, 9)) * u);
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_03');
+        await g.moveTo(plan.serviette * u);
+        await g.up();
+        await _ruhe(t, 14);
+        await t.tapAt(plan.serviette * u);
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_04');
+        await _ruhe(t, 90);
+        for (var i = 0; i < spiel.reihe.length; i++) {
+          if (i != spiel.senf) await iss(i);
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_05');
         return;
       }
       if (s['handgriff'] == 'steckdosen') {

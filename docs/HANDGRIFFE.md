@@ -992,6 +992,21 @@ Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, B
 
 `bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
 
+## `krapfen`: in einem ist Senf
+
+Eine Reihe Krapfen liegt auf einem Blech, dahinter steht jemand und weiß, in welchem der Senf ist. Man legt einen nach dem anderen vor sich auf
+die Serviette (antippen oder ziehen) und isst ihn in drei Bissen; beim ersten sieht man die Füllung. Wer in den falschen beißt, dem laufen die
+Augen, und es kommt ein neues Blech in derselben Reihenfolge. Zwei Wege führen hin: die Hinweise, und das Gesicht dahinter, denn sobald man den
+falschen in der Hand hat, sieht es zur Decke. Geschafft ist es, wenn nur noch der eine daliegt. Ein Tipp auf die Person wiederholt die Hinweise.
+Regeln: `krapfen_spiel.dart`, Bilder: `bild/krapfen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer dahinter steht; `aussehen` geht vor, wenn er heute etwas anderes trägt |
+| `krapfen` | drei bis sieben, je `id` (zugleich das Bild: `zucker`, `glasur`, `streusel`, `ohne`, `kirsche`, `schoko`, `kokos`) und `text`, wenn er aufgegessen ist |
+| `senf` | in welchem er ist; nur dieser hat keinen `text` |
+| `anfang`, `pech`, `neu`, `uebrig` | die Hinweise, der Biss in den Senf, das neue Blech, wenn nur noch einer daliegt |
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt

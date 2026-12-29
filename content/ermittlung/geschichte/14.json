@@ -2742,28 +2742,61 @@
  "raetsel": [
   {
    "id": "r_krapfen14",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "In welchem ist der Senf?",
-   "text": [
-    "Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“"
-   ],
+   "text": [],
    "hilfen": [
     "Streich zuerst die beiden am Rand.",
-    "Neben dem Zucker liegt die Glasur."
+    "Neben dem Zucker liegt die Glasur.",
+    "Sieh Milo ins Gesicht, bevor du zubeißt. Zur Decke sieht er nur, wenn er etwas zu verbergen hat."
    ],
    "geloest": [
     "„Der ohne alles!“, ruft Milo. „Dem glaubt nämlich jeder.“ Er schiebt den Teller unauffällig zu dem Herrn mit dem Scheitel hinüber. Der isst ihn ganz auf. „Gut“, sagt er."
    ],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "Der mit dem Zucker",
-    "Der mit der Glasur",
-    "Der mit den bunten Streuseln",
-    "Der ohne alles",
-    "Der mit der Kirsche"
-   ]
+   "szene": {
+    "titel": "In welchem ist der Senf?",
+    "auftrag": "Iss alle, nur nicht den mit dem Senf.",
+    "handgriff": "krapfen",
+    "wer": "milo",
+    "aussehen": {
+     "coat": "#24426b",
+     "skin": "#f0cfb2",
+     "hair": "#5b3a22",
+     "hat": "cap",
+     "headColor": "#22324a",
+     "build": "child",
+     "gender": "m",
+     "clothing": "Blaue Jacke, Pullover",
+     "feature": "bartlos, Sommersprossen"
+    },
+    "senf": "ohne",
+    "anfang": "Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“",
+    "krapfen": [
+     {
+      "id": "zucker",
+      "text": "Zucker bis an die Ohren. Kein Senf."
+     },
+     {
+      "id": "glasur",
+      "text": "Die Glasur knackt. Darunter ist Pflaumenmus, und es ist sehr gutes."
+     },
+     {
+      "id": "streusel",
+      "text": "Bunte Streusel rieseln auf deinen Ärmel. Falls hier jemand ermittelt, bist du geliefert."
+     },
+     {
+      "id": "ohne"
+     },
+     {
+      "id": "kirsche",
+      "text": "Erst die Kirsche, dann der Rest. Milo nickt. So macht er es auch."
+     }
+    ],
+    "pech": "Senf. Der scharfe. Milo freut sich bis in die Fingerspitzen.",
+    "neu": "Er stellt ein neues Blech hin. „Dieselbe Reihenfolge“, sagt er. „Das ist auch Tradition.“",
+    "uebrig": "Vier gegessen, einer liegt noch da. Milo sieht dich an, als hättest du gezaubert."
+   },
+   "funde": {}
   },
   {
    "id": "r_masken14",

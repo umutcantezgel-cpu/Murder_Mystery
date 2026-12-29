@@ -586,6 +586,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('krapfen', 'anfang', 'pech', 'neu', 'uebrig') and szene['handgriff'] == 'krapfen':
+            # `+krapfen zucker`, darunter, was man denkt, wenn er aufgegessen ist. Der mit dem Senf hat keinen Text
+            if t.typ == 'krapfen':
+                szene.setdefault('krapfen', []).append({'id': t.id} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('geraet', 'anfang', 'hell', 'zuviel', 'wieder', 'knall') and szene['handgriff'] == 'steckdosen':
             # `+geraet kaffee watt=1400`, darunter, was man merkt, wenn es zum ersten Mal läuft. fest=ja: steckt schon und bleibt
             if t.typ == 'geraet':
@@ -1084,6 +1091,10 @@ def handgriff(d, b, felder, kapitel):
             gebraucht.add(passt)
         if len(streifen) != 3 or len(gebraucht) != len(antworten):
             raise Fehler(f'Zeile {b.nr}: es braucht drei Streifen, und diese Antworten kommen nie vor: {[a["text"] for i, a in enumerate(antworten) if i not in gebraucht]}')
+    if szene['handgriff'] == 'krapfen':
+        ids = [x['id'] for x in szene.get('krapfen', [])]
+        if not 3 <= len(ids) == len(set(ids)) <= 7 or not set(ids) <= {'zucker', 'glasur', 'streusel', 'ohne', 'kirsche', 'schoko', 'kokos'} or [x['id'] for x in szene['krapfen'] if 'text' not in x] != [szene.get('senf')]:
+            raise Fehler(f'Zeile {b.nr}: drei bis sieben verschiedene `+krapfen`, und nur der aus `$ senf` hat keinen Text: {ids}')
     if szene['handgriff'] == 'steckdosen':
         g = szene.get('geraete', [])
         fest, frei = sum(x['watt'] for x in g if x.get('fest')), [x for x in g if not x.get('fest')]

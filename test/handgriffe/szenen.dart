@@ -830,6 +830,26 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const krapfenSzene = <String, Object?>{
+  'handgriff': 'krapfen',
+  'id': 'krapfen',
+  'titel': 'In welchem ist der Senf?',
+  'auftrag': 'Iss alle, nur nicht den mit dem Senf.',
+  'wer': 'milo',
+  'aussehen': {'coat': '#2f5a8a', 'hair': '#5b3a22', 'hat': 'cap', 'build': 'child', 'gender': 'm'},
+  'senf': 'ohne',
+  'anfang': 'Er liegt nicht am Rand.',
+  'pech': 'Senf.',
+  'neu': 'Ein neues Blech.',
+  'uebrig': 'Einer liegt noch da.',
+  'krapfen': [
+    {'id': 'zucker', 'text': 'Zucker bis an die Ohren.'},
+    {'id': 'glasur', 'text': 'Die Glasur knackt.'},
+    {'id': 'ohne'},
+    {'id': 'kirsche', 'text': 'Erst die Kirsche.'},
+  ],
+};
+
 const steckdosenSzene = <String, Object?>{
   'handgriff': 'steckdosen',
   'id': 'steckdosen',

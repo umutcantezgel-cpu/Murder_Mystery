@@ -16562,6 +16562,21 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_krapfen_auftrag =>
+      'Eat them all, except the one with mustard.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tap a doughnut and it is in front of you. Tap again and you take a bite.';
+
+  @override
+  String get handgriff_krapfen_erst =>
+      'Finish the one you have bitten into first.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'This one is safe to eat.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Whose hand was that?';
 
   @override

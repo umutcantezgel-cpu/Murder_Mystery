@@ -39,6 +39,7 @@ import 'klopfen.dart';
 import 'knoten.dart';
 import 'knuell.dart';
 import 'kochen.dart';
+import 'krapfen.dart';
 import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
@@ -200,6 +201,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.steckdosen => Steckdosen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.augen => Augen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),

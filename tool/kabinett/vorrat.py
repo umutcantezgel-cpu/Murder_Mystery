@@ -95,6 +95,7 @@ FAECHER = {
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
+    'krapfen': (['Der mit dem Senf', 'The one with mustard'], ['Alle aufessen, bis auf einen. Und niemandem trauen, der pfeift.', 'Eat them all but one. And trust nobody who whistles.'], 'torte', '9A5A6E'),
     'milchglas': (['Wer steht da?', 'Who is there?'], ['Hinter Milchglas versteht man keine Sätze, nur Leute.', 'Through frosted glass you hear people, not sentences.'], 'schluessel', '6E7FA0'),
     'fragestreifen': (['Die richtige Frage', 'The right question'], ['Wer genau fragt, bekommt genau eine Antwort.', 'Ask exactly, and you get exactly one answer.'], 'zettel', '5C6E86'),
     'kuerzen': (['Weglassen', 'Leave it out'], ['Alles durchstreichen, was hier keiner hören soll.', 'Cross out everything nobody here is meant to hear.'], 'bleistift', '4F6B5A'),
@@ -842,6 +843,38 @@ AUFGABEN['steckdosen'] = dict(
         handy=['Elfis Handy leuchtet auf. Das Ladegerät hat Fridolin selbst gebaut.', 'Elfi’s phone lights up. Fridolin built the charger himself.'],
         verstaerker=['Carlottas Verstärker brummt. Die Nachbarn legen schon Watte bereit.', 'Carlotta’s amplifier hums. The neighbours are already getting out the cotton wool.'],
         kette=['Die Lichterkette geht an. Gundula hat sie um ein paar Birnen verlängert.', 'The fairy lights come on. Gundula has extended them by a few bulbs.'],
+    ),
+)
+
+# --- Ein Blech Krapfen, in einem ist Senf. Jemand gibt Hinweise, die zusammen genau einen übrig lassen ---
+AUFGABEN['krapfen'] = dict(
+    titel=[['In einem ist Senf', 'One of them has mustard'], ['Bitte bedient euch', 'Please help yourselves'], ['Süß, süß, scharf', 'Sweet, sweet, hot']],
+    auftrag=['Iss alle, nur nicht den mit dem Senf.', 'Eat them all, except the one with mustard.'],
+    hilfen=[['Nimm einen Hinweis nach dem anderen und streich, was nicht mehr geht.', 'Take one clue at a time and cross off what is no longer possible.'], ['Halt einen Krapfen in der Hand und sieh dir das Gesicht dahinter an.', 'Hold a doughnut in your hand and look at the face behind it.']],
+    ende=[['Den letzten Krapfen will niemand. Er bekommt einen Platz im Schrank.', 'Nobody wants the last doughnut. It gets a place in the cabinet.'], ['Hugo wacht auf, nimmt den letzten und isst ihn. Er hat nichts bemerkt.', 'Hugo wakes up, takes the last one and eats it. He didn’t notice a thing.'], ['Nächstes Jahr backt Alwine. Dann ist in allen Tee.', 'Next year Alwine will do the baking. Then there will be tea in all of them.']],
+    start=[['{A} hat gebacken und gibt Hinweise:', '{A} has been baking and gives you clues:'], ['„In einem ist Senf“, sagt {A}.', '“One of them has mustard in it,” says {A}.'], ['{A} hält das Blech hin und lächelt zu freundlich.', '{A} holds out the tray and smiles too kindly.']],
+    pech=[['Senf. {A} hat den ganzen Tag darauf gewartet.', 'Mustard. {A} has been waiting for this all day.'], ['Scharf. Sehr scharf. Du siehst kurz durch die Wand.', 'Hot. Very hot. For a moment you can see through the wall.']],
+    neu=[['Ein neues Blech, dieselbe Reihenfolge. {A} ist da sehr ordentlich.', 'A new tray, the same order. {A} is very tidy about such things.'], ['„Noch einmal?“, fragt {A} und stellt schon hin.', '“Once more?” asks {A}, already putting it down.']],
+    uebrig=[['Einer liegt noch da. {A} auch, aber nur vor Staunen.', 'One is left lying there. So is {A}, but only out of amazement.'], ['Alle anderen sind weg. {A} isst den letzten jedenfalls nicht.', 'All the others are gone. {A} certainly isn’t going to eat the last one.']],
+    # Name im Satz, und was man denkt, wenn er aufgegessen ist
+    sorten=dict(
+        zucker=dict(name=['der mit Zucker', 'the sugared one'], text=[['Man kann ihn nicht essen, ohne dass es alle sehen.', 'You can’t eat it without everybody noticing.'], ['Zucker am Kinn. Das steht dir.', 'Sugar on your chin. It suits you.']]),
+        glasur=dict(name=['der weiße', 'the white one'], text=[['Er knackt, dann ist er weich, dann ist er weg.', 'It cracks, then it is soft, then it is gone.'], ['Außen glatt, innen Pflaume. Manche Leute sind auch so.', 'Smooth outside, plum inside. Some people are like that, too.']]),
+        schoko=dict(name=['der mit Schokolade', 'the chocolate one'], text=[['Deine Finger verraten ab jetzt alles, was du berührst.', 'From now on your fingers give away everything you touch.'], ['Schokolade. Der Beweis ist vernichtet.', 'Chocolate. The evidence has been destroyed.']]),
+        streusel=dict(name=['der bunte', 'the colourful one'], text=[['Drei Streusel sind geflohen. Man findet sie im Frühjahr.', 'Three sprinkles have escaped. They will be found in spring.'], ['Er schmeckt nach allen Farben, vor allem nach Rosa.', 'It tastes of every colour, but mostly of pink.']]),
+        ohne=dict(name=['der ohne alles', 'the plain one'], text=[['Schlicht, ehrlich, gut. Und ohne Senf.', 'Plain, honest, good. And no mustard.'], ['Niemand hat ihn beachtet. Ein Fehler.', 'Nobody paid it any attention. A mistake.']]),
+        kirsche=dict(name=['der mit der Kirsche', 'the cherry one'], text=[['Die Kirsche zuerst. Alles andere wäre unhöflich.', 'The cherry first. Anything else would be rude.'], ['Der Stiel bleibt übrig und sieht aus wie ein Fragezeichen.', 'The stalk is left over and looks like a question mark.']]),
+        kokos=dict(name=['der mit Kokos', 'the coconut one'], text=[['Es schneit ein wenig auf deinen Pullover.', 'It snows a little on your jumper.'], ['Kokos bis hinter die Ohren. Niemand weiß, wie.', 'Coconut all the way behind your ears. Nobody knows how.']]),
+    ),
+    # {X} ist der Name von oben
+    hinweise=dict(
+        rand=['Er liegt am Rand.', 'It is at one end.'],
+        nichtrand=['Er liegt nicht am Rand.', 'It isn’t at either end.'],
+        neben=['Neben ihm liegt {X}.', 'Next to it is {X}.'],
+        nichtneben=['{X} liegt nicht neben ihm.', '{X} is not next to it.'],
+        nicht=['{X} ist es nicht.', 'It isn’t {X}.'],
+        links=['Er liegt weiter links als {X}.', 'It is further left than {X}.'],
+        rechts=['Er liegt weiter rechts als {X}.', 'It is further right than {X}.'],
     ),
 )
 

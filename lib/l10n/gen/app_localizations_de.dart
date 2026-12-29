@@ -16613,6 +16613,20 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_krapfen_auftrag =>
+      'Iss alle, nur nicht den mit dem Senf.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
+
+  @override
+  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override
