@@ -510,26 +510,25 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
   }
 
   Widget _karte(BuildContext context, Passagiervorrat v) {
-    final l = L.of(context), r = reise!, i = _stelle, halt = i == null ? null : r.karte[r.tag][i];
+    // Eine Stelle ist immer schon gewählt, sonst rutscht die Karte beim ersten Antippen unter dem Finger weg.
+    final l = L.of(context), r = reise!, i = _stelle ?? r.moeglich.first, halt = r.karte[r.tag][i];
     return Tischseite(
       key: ValueKey('pass-karte-${r.tag}'),
       marke: r.wind == 0 ? l.pass_tag(r.tag + 1, r.route.abende) : '${l.pass_tag(r.tag + 1, r.route.abende)} · ${l.pass_wind(r.wind)}',
       titel: v.routen[r.route]!.name,
-      text: halt == null ? l.pass_karte_text : null,
+      text: r.tag == 0 ? l.pass_karte_text : null,
       onZu: _zurueck,
-      kopf: halt == null
-          ? null
-          : Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Column(
-                children: [
-                  Bildzeile.icon(stationsbild(halt.art), v.stationen[halt.art]!.name, v.stationen[halt.art]!.regel),
-                  const SizedBox(height: 7),
-                  Bildzeile.icon(wetterbild(halt.wetter), l.pass_wetter_abends(v.wetter[halt.wetter]!.name), v.wetter[halt.wetter]!.regel, farbe: const Color(0xFF6FB3BF)),
-                ],
-              ),
-            ),
-      knoepfe: [MKnopf(key: const ValueKey('pass-kurs'), text: l.pass_kurs, gross: true, icon: Icons.explore_rounded, onPressed: i == null ? null : () => steuere(i))],
+      kopf: Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Column(
+          children: [
+            Bildzeile.icon(stationsbild(halt.art), v.stationen[halt.art]!.name, v.stationen[halt.art]!.regel),
+            const SizedBox(height: 7),
+            Bildzeile.icon(wetterbild(halt.wetter), l.pass_wetter_abends(v.wetter[halt.wetter]!.name), v.wetter[halt.wetter]!.regel, farbe: const Color(0xFF6FB3BF)),
+          ],
+        ),
+      ),
+      knoepfe: [MKnopf(key: const ValueKey('pass-kurs'), text: l.pass_kurs, gross: true, icon: Icons.explore_rounded, onPressed: () => steuere(i))],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
