@@ -12429,6 +12429,30 @@
   "@handgriff_stofflupe_tipp": {"description": "Tipp: beide Gläser zusammen benutzen"},
   "handgriff_stofflupe_hier": "Sieh hier einmal ganz genau hin.",
   "@handgriff_stofflupe_hier": {"description": "Tipp: Die Lupe liegt jetzt über einer gesuchten Person"},
+  "handgriff_packen_auftrag": "Pack alles ein, was mitsoll.",
+  "@handgriff_packen_auftrag": {"description": "Einen Koffer packen, bis alles hineinpasst und der Deckel zugeht"},
+  "handgriff_packen_los": "Zieh die Dinge in den Koffer. Antippen dreht sie.",
+  "@handgriff_packen_los": {"description": "Wie man Dinge in den Koffer legt"},
+  "handgriff_packen_klein": "Kleines sucht sich selbst eine Lücke. Einmal antippen genügt.",
+  "@handgriff_packen_klein": {"description": "Kleine Dinge springen beim Antippen in den Koffer"},
+  "handgriff_packen_passt": "Da ist kein Platz.",
+  "@handgriff_packen_passt": {"description": "Das Ding passt an dieser Stelle nicht in den Koffer"},
+  "handgriff_packen_klemmt": "Zum Drehen ist es hier zu eng.",
+  "@handgriff_packen_klemmt": {"description": "Ein Ding im Koffer lässt sich nicht drehen"},
+  "handgriff_packen_nein": "Das bleibt hier.",
+  "@handgriff_packen_nein": {"description": "Dieses Ding soll nicht mit in den Koffer"},
+  "handgriff_packen_voll": "Alles drin. Drück auf den Deckel!",
+  "@handgriff_packen_voll": {"description": "Alles ist eingepackt, jetzt muss der Deckel zu"},
+  "handgriff_packen_auf": "Er springt wieder auf. Noch einmal!",
+  "@handgriff_packen_auf": {"description": "Der Deckel geht nach dem ersten Drücken wieder auf"},
+  "handgriff_packen_fast": "Fast. Einmal noch, mit beiden Händen!",
+  "@handgriff_packen_fast": {"description": "Der Deckel ist fast zu"},
+  "handgriff_packen_ganz": "Zu! Und nichts schaut heraus.",
+  "@handgriff_packen_ganz": {"description": "Der Koffer ist zu"},
+  "handgriff_packen_tipp": "Fang mit dem Sperrigen an. Das Kleine findet später immer noch eine Lücke.",
+  "@handgriff_packen_tipp": {"description": "Tipp: zuerst die großen Dinge"},
+  "handgriff_packen_hier": "Genau dorthin gehört es.",
+  "@handgriff_packen_hier": {"description": "Tipp: Der Umriss im Koffer zeigt, wohin ein Ding gehört"},
   "handgriff_krapfen_auftrag": "Iss alle, nur nicht den mit dem Senf.",
   "@handgriff_krapfen_auftrag": {"description": "Krapfen in einer Reihe, in einem ist Senf"},
   "handgriff_krapfen_hilfe": "Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.",
@@ -13656,12 +13680,12 @@
   "maul_k_zwilling": "{name} arbeitet sauber, genau wie du. Das wisst nur ihr beide.",
   "@maul_k_zwilling": {"placeholders": {"name": {"type": "String"}}},
   "maul_k_tollpatsch": "Du meinst es gut. Aber bei deinem ersten Einsatz geht etwas schief, ob du willst oder nicht.",
-  "maul_k_maulwurf": "Mit dir graben: {namen}. Sorgt dafür, dass drei Aufträge schiefgehen.",
-  "@maul_k_maulwurf": {"placeholders": {"namen": {"type": "String"}}},
+  "maul_k_maulwurf": "{zahl, plural, =1{Mit dir gräbt {namen}.} other{Mit dir graben {namen}.}} Sorgt dafür, dass drei Aufträge schiefgehen.",
+  "@maul_k_maulwurf": {"placeholders": {"zahl": {"type": "int"}, "namen": {"type": "String"}}},
   "maul_k_maulwurf_allein": "Du weißt von niemandem, der mit dir gräbt. Sorg dafür, dass drei Aufträge schiefgehen.",
   "maul_k_noch_einer": "Irgendwo gräbt noch jemand allein.",
-  "maul_k_schatten": "Die Quelle sieht dich nicht. Mit dir graben: {namen}.",
-  "@maul_k_schatten": {"placeholders": {"namen": {"type": "String"}}},
+  "maul_k_schatten": "Die Quelle sieht dich nicht. {zahl, plural, =1{Mit dir gräbt {namen}.} other{Mit dir graben {namen}.}}",
+  "@maul_k_schatten": {"placeholders": {"zahl": {"type": "int"}, "namen": {"type": "String"}}},
   "maul_k_einzelgaenger": "Du gräbst allein. Die anderen Maulwürfe kennen dich nicht, und du kennst sie nicht.",
   "maul_o_laterne": "Weiß nichts, arbeitet sauber.",
   "maul_o_quelle": "Weiß, wer gräbt, und darf es nicht zeigen.",
@@ -13972,5 +13996,439 @@
   "@kino_daumenkino_text": {"placeholders": {"n": {"type": "int"}}},
   "kino_daumenkino_los": "Durchblättern",
   "kino_wer_frage": "Wer war es?",
-  "kino_wer_text": "Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?"
+  "kino_wer_text": "Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?",
+  "stamm_titel": "Die Stammrunde",
+  "@stamm_titel": {
+    "placeholders": {}
+  },
+  "stamm_unter": "Eure Leute, euer Pokal, euer Buch.",
+  "@stamm_unter": {
+    "placeholders": {}
+  },
+  "stamm_zeile": "Alle Partyspiele, ein Pokal: Wer gewinnt, nimmt ihn mit, und im Buch steht, wie es wirklich war.",
+  "@stamm_zeile": {
+    "placeholders": {}
+  },
+  "stamm_marke": "Für eure Runde · ab 2 Personen",
+  "@stamm_marke": {
+    "placeholders": {}
+  },
+  "stamm_plakat_stand": "{spiele, plural, =1{Ein Spiel im Buch} other{{spiele} Spiele im Buch}}",
+  "@stamm_plakat_stand": {
+    "placeholders": {
+      "spiele": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_rein": "Ins Hinterzimmer",
+  "@stamm_rein": {
+    "placeholders": {}
+  },
+  "stamm_1": "Spielt, was ihr wollt. Jedes Partyspiel trägt sich hier von selbst ein.",
+  "@stamm_1": {
+    "placeholders": {}
+  },
+  "stamm_2": "Wer gewinnt, bekommt den Wanderpokal. Mit jeder Übergabe hängt etwas mehr daran.",
+  "@stamm_2": {
+    "placeholders": {}
+  },
+  "stamm_3": "Vierundzwanzig Vorhaben füllen das Zimmer: Uhr, Kuchen, Kronleuchter und eine ungeladene Katze.",
+  "@stamm_3": {
+    "placeholders": {}
+  },
+  "stamm_wer": "Wer ist heute da?",
+  "@stamm_wer": {
+    "placeholders": {}
+  },
+  "stamm_wer_text": "Tippt an, wer mitspielt. Neue Leute setzt ihr unten dazu.",
+  "@stamm_wer_text": {
+    "placeholders": {}
+  },
+  "stamm_wer_erste": "Setzt euch! Gesicht antippen zum Tauschen, Namen eintragen, fertig.",
+  "@stamm_wer_erste": {
+    "placeholders": {}
+  },
+  "stamm_neue": "Neu dabei",
+  "@stamm_neue": {
+    "placeholders": {}
+  },
+  "stamm_name": "Wie heißt eure Runde?",
+  "@stamm_name": {
+    "placeholders": {}
+  },
+  "stamm_name_vorschlag": "Vorschlag",
+  "@stamm_name_vorschlag": {
+    "placeholders": {}
+  },
+  "stamm_sitzen": "Alle sitzen",
+  "@stamm_sitzen": {
+    "placeholders": {}
+  },
+  "stamm_zahl": "{n, plural, =0{Noch niemand} =1{Eine Person, es fehlt noch jemand} other{{n} Leute am Tisch}}",
+  "@stamm_zahl": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_was": "Was spielen wir?",
+  "@stamm_was": {
+    "placeholders": {}
+  },
+  "stamm_sucht_aus": "{name} sucht aus",
+  "@stamm_sucht_aus": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_sucht_aus_text": "Wer hinten liegt, darf aussuchen. Reißt eine Karte ab.",
+  "@stamm_sucht_aus_text": {
+    "placeholders": {}
+  },
+  "stamm_ein_geraet": "Ein Gerät für alle",
+  "@stamm_ein_geraet": {
+    "placeholders": {}
+  },
+  "stamm_jeder": "Jeder am eigenen",
+  "@stamm_jeder": {
+    "placeholders": {}
+  },
+  "stamm_andere": "Andere Karten",
+  "@stamm_andere": {
+    "placeholders": {}
+  },
+  "stamm_fremd": "Etwas anderes gespielt",
+  "@stamm_fremd": {
+    "placeholders": {}
+  },
+  "stamm_fremd_text": "Auch fremde Spiele kommen ins Buch. Wer hat gewonnen?",
+  "@stamm_fremd_text": {
+    "placeholders": {}
+  },
+  "stamm_fremd_name": "Wie hieß das Spiel?",
+  "@stamm_fremd_name": {
+    "placeholders": {}
+  },
+  "stamm_fremd_ohne": "ein fremdes Spiel",
+  "@stamm_fremd_ohne": {
+    "placeholders": {}
+  },
+  "stamm_fremd_zusammen": "Alle zusammen geschafft",
+  "@stamm_fremd_zusammen": {
+    "placeholders": {}
+  },
+  "stamm_eintragen": "Ins Buch damit",
+  "@stamm_eintragen": {
+    "placeholders": {}
+  },
+  "stamm_umsetzen": "Es fehlt jemand",
+  "@stamm_umsetzen": {
+    "placeholders": {}
+  },
+  "stamm_schluss": "Schluss für heute",
+  "@stamm_schluss": {
+    "placeholders": {}
+  },
+  "stamm_zurueck": "Zurück ins Zimmer",
+  "@stamm_zurueck": {
+    "placeholders": {}
+  },
+  "stamm_buch": "Das Protokollbuch",
+  "@stamm_buch": {
+    "placeholders": {}
+  },
+  "stamm_buch_text": "Geführt von Willibald Zwirn, Schriftführer.",
+  "@stamm_buch_text": {
+    "placeholders": {}
+  },
+  "stamm_buch_leer": "Noch steht nichts darin.",
+  "@stamm_buch_leer": {
+    "placeholders": {}
+  },
+  "stamm_buch_aelter": "Weiter zurückblättern",
+  "@stamm_buch_aelter": {
+    "placeholders": {}
+  },
+  "stamm_leute": "Wer dazugehört",
+  "@stamm_leute": {
+    "placeholders": {}
+  },
+  "stamm_leute_text": "Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.",
+  "@stamm_leute_text": {
+    "placeholders": {}
+  },
+  "stamm_spiele": "{n, plural, =1{ein Spiel} other{{n} Spiele}}",
+  "@stamm_spiele": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_siege": "{n, plural, =0{noch kein Sieg} =1{ein Sieg} other{{n} Siege}}",
+  "@stamm_siege": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_pokale": "{n, plural, =0{Der Pokal war noch nie hier} =1{Einmal den Pokal geholt} other{{n} Mal den Pokal geholt}}",
+  "@stamm_pokale": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_gern": "Am liebsten: {spiel}",
+  "@stamm_gern": {
+    "placeholders": {
+      "spiel": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_gegner": "Verliert am häufigsten gegen {name}",
+  "@stamm_gegner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_schild_frei": "Noch zu vergeben",
+  "@stamm_schild_frei": {
+    "placeholders": {}
+  },
+  "stamm_ruht": "Setzt aus",
+  "@stamm_ruht": {
+    "placeholders": {}
+  },
+  "stamm_ruht_tun": "{name} aussetzen lassen",
+  "@stamm_ruht_tun": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_ruht_da": "{name} zurückholen",
+  "@stamm_ruht_da": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_vorhaben": "Was wir vorhaben",
+  "@stamm_vorhaben": {
+    "placeholders": {}
+  },
+  "stamm_vorhaben_text": "{da} von {alle} geschafft. Jedes bringt etwas ins Zimmer.",
+  "@stamm_vorhaben_text": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_dafuer": "Dafür: {ding}",
+  "@stamm_dafuer": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_neu_im_zimmer": "Neu im Zimmer: {ding}",
+  "@stamm_neu_im_zimmer": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_pokal": "Der Wanderpokal",
+  "@stamm_pokal": {
+    "placeholders": {}
+  },
+  "stamm_pokal_bei": "Er steht bei {name}.",
+  "@stamm_pokal_bei": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_pokal_frei": "Er war einmal eine Kaffeekanne und wartet auf jemanden, der gewinnt.",
+  "@stamm_pokal_frei": {
+    "placeholders": {}
+  },
+  "stamm_pokal_wege": "Wer ihn schon hatte",
+  "@stamm_pokal_wege": {
+    "placeholders": {}
+  },
+  "stamm_pokal_daran": "Was daran hängt",
+  "@stamm_pokal_daran": {
+    "placeholders": {}
+  },
+  "stamm_umdrehen": "Umdrehen",
+  "@stamm_umdrehen": {
+    "placeholders": {}
+  },
+  "stamm_zurueckdrehen": "Wieder hinstellen",
+  "@stamm_zurueckdrehen": {
+    "placeholders": {}
+  },
+  "stamm_geht_an": "Der Pokal geht an {name}",
+  "@stamm_geht_an": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_bleibt_bei": "{name} behält den Pokal",
+  "@stamm_bleibt_bei": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_mal": "{n} Mal hintereinander",
+  "@stamm_mal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_zusammen_ja": "Zusammen geschafft!",
+  "@stamm_zusammen_ja": {
+    "placeholders": {}
+  },
+  "stamm_zusammen_nein": "Diesmal nicht",
+  "@stamm_zusammen_nein": {
+    "placeholders": {}
+  },
+  "stamm_steht_im_buch": "Steht im Buch",
+  "@stamm_steht_im_buch": {
+    "placeholders": {}
+  },
+  "stamm_ding_neu": "Neu daran: {ding}",
+  "@stamm_ding_neu": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_rede": "{name}, ein paar Worte!",
+  "@stamm_rede": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_rede_text": "Die Dankesrede dauert eine halbe Minute. Diese drei Wörter müssen vorkommen:",
+  "@stamm_rede_text": {
+    "placeholders": {}
+  },
+  "stamm_rede_los": "Rede halten",
+  "@stamm_rede_los": {
+    "placeholders": {}
+  },
+  "stamm_rede_nein": "Lieber nicht",
+  "@stamm_rede_nein": {
+    "placeholders": {}
+  },
+  "stamm_rede_fertig": "Beifall bitte!",
+  "@stamm_rede_fertig": {
+    "placeholders": {}
+  },
+  "stamm_klatschen": "Klatscht!",
+  "@stamm_klatschen": {
+    "placeholders": {}
+  },
+  "stamm_klatschen_text": "Tippt, so schnell ihr könnt, alle zusammen.",
+  "@stamm_klatschen_text": {
+    "placeholders": {}
+  },
+  "stamm_beifall_0": "Verlegenes Hüsteln",
+  "@stamm_beifall_0": {
+    "placeholders": {}
+  },
+  "stamm_beifall_1": "Höflicher Beifall",
+  "@stamm_beifall_1": {
+    "placeholders": {}
+  },
+  "stamm_beifall_2": "Kräftiger Beifall",
+  "@stamm_beifall_2": {
+    "placeholders": {}
+  },
+  "stamm_beifall_3": "Der ganze Tisch steht!",
+  "@stamm_beifall_3": {
+    "placeholders": {}
+  },
+  "stamm_weiter": "Weiter",
+  "@stamm_weiter": {
+    "placeholders": {}
+  },
+  "stamm_bild": "Bild vom Abend",
+  "@stamm_bild": {
+    "placeholders": {}
+  },
+  "stamm_bild_knopf": "Bild verschicken",
+  "@stamm_bild_knopf": {
+    "placeholders": {}
+  },
+  "stamm_bild_pokal": "Mit dem Pokal nach Hause: {name}",
+  "@stamm_bild_pokal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_zur_runde": "Zur Stammrunde",
+  "@stamm_zur_runde": {
+    "placeholders": {}
+  },
+  "stamm_steht": "Eingetragen ins Buch der Stammrunde",
+  "@stamm_steht": {
+    "placeholders": {}
+  },
+  "stamm_mehr_leute": "Mindestens zwei Leute",
+  "@stamm_mehr_leute": {
+    "placeholders": {}
+  },
+  "stamm_spiel_krimi": "Der Krimiabend",
+  "@stamm_spiel_krimi": {
+    "placeholders": {}
+  },
+  "stamm_versteckt": "Das verrät Zwirn erst ganz am Schluss.",
+  "@stamm_versteckt": {
+    "placeholders": {}
+  },
+  "stamm_seite_dabei": "Dabei: {namen}",
+  "@stamm_seite_dabei": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_wer_gewann": "Wer hat gewonnen?",
+  "stamm_wer_gewann_text": "Sagt es Zwirn, er wartet mit dem Stift.",
+  "stamm_wer_gewann_seite": "Tippt an, wer in der Siegerbande war."
 }

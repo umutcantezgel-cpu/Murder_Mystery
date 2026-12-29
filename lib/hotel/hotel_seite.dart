@@ -13,6 +13,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart' show MetaStore;
+import '../stammrunde/melden.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'empfang.dart';
@@ -139,6 +140,16 @@ class HotelSeiteState extends State<HotelSeite> with Inhaltholer<HotelSeite> {
     _wo = _Wo.brett;
   });
 
+  /// So viele Zimmer von heute stehen schon im Buch der Stammrunde.
+  int _imBuch = 0;
+
+  void _insBuch() {
+    final neu = _heute.skip(_imBuch);
+    if (neu.isEmpty) return;
+    meldeHeutige(context.read<MetaStore>(), spiel: 'hotel', geschafft: neu.any((z) => z.geloest));
+    _imBuch = _heute.length;
+  }
+
   void _zurRunde() => setState(() {
     stimme.still();
     _wo = _Wo.runde;
@@ -181,7 +192,10 @@ class HotelSeiteState extends State<HotelSeite> with Inhaltholer<HotelSeite> {
           _heute.add(z);
         },
         onNaechster: () => setState(() => _portiere++),
-        onSchluss: _zurRunde,
+        onSchluss: () {
+          _insBuch();
+          _zurRunde();
+        },
       ),
     };
   }
@@ -324,6 +338,7 @@ class HotelSeiteState extends State<HotelSeite> with Inhaltholer<HotelSeite> {
           Schritte([l.hotel_runde_1, l.hotel_runde_2, l.hotel_runde_3]),
           Text(l.hotel_runde_auto, style: text.copyWith(color: f.akzentHell)),
           if (_heute.isNotEmpty) ...[const SizedBox(height: 18), Nachtliste(vorrat: _v!, heute: _heute)],
+          if (_imBuch > 0) const Pokalzeile(spiel: 'hotel'),
         ],
       ),
     );

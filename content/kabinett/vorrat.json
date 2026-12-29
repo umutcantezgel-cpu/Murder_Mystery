@@ -1074,6 +1074,18 @@
    "was": "foto",
    "farbe": "6B4A2A"
   },
+  "packen": {
+   "name": [
+    "Der Koffer",
+    "The suitcase"
+   ],
+   "text": [
+    "Lauter Dinge, ein Koffer und ein Deckel, der nicht will.",
+    "A heap of things, a suitcase and a lid that would rather not."
+   ],
+   "was": "koffer",
+   "farbe": "7A4A2A"
+  },
   "haelften": {
    "name": [
     "Halbe Sätze",
@@ -10282,6 +10294,309 @@
      ]
     }
    ]
+  },
+  "packen": {
+   "titel": [
+    [
+     "Das muss alles mit",
+     "All of this has to go in"
+    ],
+    [
+     "Der Zug geht in zehn Minuten",
+     "The train leaves in ten minutes"
+    ],
+    [
+     "Nur das Nötigste",
+     "Only the bare essentials"
+    ],
+    [
+     "Der Koffer ist zu klein",
+     "The suitcase is too small"
+    ]
+   ],
+   "auftrag": [
+    "Pack den Koffer.",
+    "Pack the suitcase."
+   ],
+   "frage": [
+    [
+     "Pack den Koffer. Alles muss hinein.",
+     "Pack the suitcase. Everything has to go in."
+    ],
+    [
+     "Pack den Koffer. Eins davon bleibt hier.",
+     "Pack the suitcase. One thing stays here."
+    ],
+    [
+     "Pack den Koffer. Zwei Dinge bleiben hier.",
+     "Pack the suitcase. Two things stay here."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Fang mit dem Sperrigen an, am besten in einer Ecke.",
+     "Start with the bulky things, ideally in a corner."
+    ],
+    [
+     "Antippen dreht ein Ding. Kleines findet beim Antippen von selbst eine Lücke.",
+     "Tapping turns a thing. Tap the little ones and they find a gap by themselves."
+    ],
+    [
+     "Such zuerst einen Platz für alles, was drei Kästchen lang ist oder länger.",
+     "First find a place for everything that is three squares long or longer."
+    ]
+   ],
+   "ende": [
+    [
+     "Zu! {A} trägt ihn zur Tür. Dort fällt {A} ein, dass der Fahrschein im Koffer liegt.",
+     "Shut! {A} carries it to the door. There {A} remembers that the ticket is in the suitcase."
+    ],
+    [
+     "Der Deckel ist zu. Er wölbt sich ein wenig, wie nach einem guten Essen.",
+     "The lid is shut. It bulges a little, as if after a good meal."
+    ],
+    [
+     "Alles drin. „Und wo ist mein Hut?“, fragt {A}.",
+     "Everything is in. “And where is my hat?” asks {A}."
+    ]
+   ],
+   "start": [
+    [
+     "{A} verreist. Nur ganz kurz, sagt {A}.",
+     "{A} is going away. Only very briefly, says {A}."
+    ],
+    [
+     "„Das passt alles“, sagt {A}. „Es hat noch immer gepasst.“",
+     "“It will all fit,” says {A}. “It has always fitted.”"
+    ],
+    [
+     "{A} hat dreimal gepackt. Dreimal blieb etwas übrig.",
+     "{A} has packed three times. Three times something was left over."
+    ],
+    [
+     "Der Koffer ist geliehen. Die Dinge sind es zum Teil auch.",
+     "The suitcase is borrowed. So are some of the things."
+    ]
+   ],
+   "nein": [
+    [
+     "leuchter",
+     [
+      "Der Leuchter ist aus dem Speisesaal. Das würde auffallen.",
+      "The candlestick is from the dining room. Somebody would notice."
+     ]
+    ],
+    [
+     "pudding",
+     [
+      "Pudding im Koffer ist nach einer Stunde Pudding im Hemd.",
+      "Pudding in a suitcase is pudding in a shirt an hour later."
+     ]
+    ],
+    [
+     "rechnung",
+     [
+      "Die Rechnung kommt sonst immer mit. Diesmal bleibt sie hier.",
+      "The bill usually comes along. This time it stays here."
+     ]
+    ],
+    [
+     "teekanne",
+     [
+      "In der Kanne ist noch Tee.",
+      "There is still tea in the pot."
+     ]
+    ],
+    [
+     "kaktus",
+     [
+      "Der Kaktus bleibt. Ihn hat noch niemand gern ausgepackt.",
+      "The cactus stays. Nobody has ever enjoyed unpacking it."
+     ]
+    ],
+    [
+     "bumerang",
+     [
+      "Der Bumerang kommt sowieso wieder zurück.",
+      "The boomerang will come back anyway."
+     ]
+    ],
+    [
+     "buch",
+     [
+      "Das Buch ist seit zwei Jahren überfällig. Es geht in die andere Richtung.",
+      "The book is two years overdue. It is going the other way."
+     ]
+    ]
+   ],
+   "sagt": [
+    [
+     "hemd",
+     [
+      "Der Ärmel schaut heraus. Das muss so.",
+      "The sleeve is sticking out. It is meant to."
+     ]
+    ],
+    [
+     "pullover",
+     [
+      "Der Pullover kratzt schon beim Hinsehen.",
+      "That jumper is scratchy just to look at."
+     ]
+    ],
+    [
+     "schirm",
+     [
+      "Der Schirm. Jetzt regnet es bestimmt nicht.",
+      "The umbrella. Now it is certain not to rain."
+     ]
+    ],
+    [
+     "hut",
+     [
+      "Ein Hut im Koffer ist ein Hut, der nicht davonfliegt.",
+      "A hat in a suitcase is a hat that can’t blow away."
+     ]
+    ],
+    [
+     "floete",
+     [
+      "Die Flöte. Das Abteil wird sich freuen.",
+      "The recorder. The compartment will be delighted."
+     ]
+    ],
+    [
+     "ukulele",
+     [
+      "Die Ukulele hat vier Saiten und kennt drei Lieder.",
+      "The ukulele has four strings and knows three songs."
+     ]
+    ],
+    [
+     "teddy",
+     [
+      "Der Bär will ans Fenster.",
+      "The bear would like the window seat."
+     ]
+    ],
+    [
+     "kaktus",
+     [
+      "Vorsichtig. Er meint es nicht so.",
+      "Careful. It doesn’t mean it."
+     ]
+    ],
+    [
+     "banane",
+     [
+      "Die Banane ist für unterwegs. Sie weiß es noch nicht.",
+      "The banana is for the journey. It doesn’t know yet."
+     ]
+    ],
+    [
+     "bumerang",
+     [
+      "Der war schon oft verreist. Er kam immer wieder.",
+      "It has often been away. It always came back."
+     ]
+    ],
+    [
+     "teekanne",
+     [
+      "Eine Kanne ohne Tassen. Das wird ein stiller Nachmittag.",
+      "A teapot without cups. It will be a quiet afternoon."
+     ]
+    ],
+    [
+     "kopfhoerer",
+     [
+      "Damit wird jede Reise leiser.",
+      "They make any journey quieter."
+     ]
+    ],
+    [
+     "stiefel",
+     [
+      "Der linke Stiefel. Oder der rechte.",
+      "The left boot. Or the right one."
+     ]
+    ],
+    [
+     "stiefel2",
+     [
+      "Und der andere Stiefel.",
+      "And the other boot."
+     ]
+    ],
+    [
+     "ente",
+     [
+      "Die Ente schwimmt vor. Sie kennt den Weg.",
+      "The duck goes ahead. It knows the way."
+     ]
+    ],
+    [
+     "wecker",
+     [
+      "Der Wecker tickt. Bitte nicht im Bahnhof stehen lassen.",
+      "The alarm clock is ticking. Please don’t leave it at the station."
+     ]
+    ]
+   ],
+   "farben": {
+    "hemd": [
+     "ece8de",
+     "cfe0ea",
+     "e9d3c4",
+     "d6e2cd"
+    ],
+    "pullover": [
+     "7a4038",
+     "3d5a80",
+     "4f6b45",
+     "a06c2e"
+    ],
+    "hose": [
+     "45536e",
+     "5c4a3a",
+     "4a4f55"
+    ],
+    "schal": [
+     "3f6a5a",
+     "8c4a3a",
+     "5a4a7e"
+    ],
+    "hut": [
+     "3a3438",
+     "5a4630",
+     "3e4a3c"
+    ],
+    "schirm": [
+     "2f4a5e",
+     "7a3b46",
+     "3c5a40"
+    ],
+    "buch": [
+     "7a3b2c",
+     "2f4a6e",
+     "3f5e44"
+    ],
+    "teekanne": [
+     "e4dcc8",
+     "c9d8de",
+     "d9b8a4"
+    ],
+    "taschenlampe": [
+     "9a3f33",
+     "3a5a7a",
+     "c2982f"
+    ],
+    "teddy": [
+     "b07c46",
+     "8a5c3a",
+     "c9a878"
+    ]
+   }
   },
   "stofflupe": {
    "titel": [

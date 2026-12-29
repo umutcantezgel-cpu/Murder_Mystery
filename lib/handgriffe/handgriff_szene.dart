@@ -58,6 +58,7 @@ import 'kasse.dart';
 import 'doppellupe.dart';
 import 'klebelade.dart';
 import 'kuerzen.dart';
+import 'packen.dart';
 import 'pantomime.dart';
 import 'protokoll.dart';
 import 'regler.dart';
@@ -221,6 +222,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kurbelrechner => Kurbelrechner(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.buecherwand => Buecherwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stofflupe => Stofflupe(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.packen => Packen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

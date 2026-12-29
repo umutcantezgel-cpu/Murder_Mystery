@@ -138,6 +138,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
         final m = t.mannschaft(meineId), sieger = t.sieger, gewonnen = sieger != null && (m == sieger || m == null);
         klang.spiele(sieger == null ? 'riegel' : gewonnen ? 'tresorauf' : 'unruh_drueben_jubel');
         klang.spiele(gewonnen ? 'erfolg' : 'pech', laut: 0.7, nach: const Duration(milliseconds: 500));
+        _insBuch(t, sieger);
         if (sieger == null || m == null) return;
         // Offen ist offen: Auch die langsamere Mannschaft kommt im Haus weiter und liest den Brief.
         final plan = t.tische[sieger].schrank!.plan;
@@ -149,6 +150,12 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
 
   @override
   void neuerSchritt() {}
+
+  /// Mit einem Schrank schaffen es alle zusammen, mit zweien gewinnt eine Mannschaft.
+  void _insBuch(Hausabend t, int? sieger) {
+    final wett = t.wettlauf, reihe = [for (final (i, h) in t.tische.indexed) if (!wett || i == sieger) ...h.sitze, if (wett) for (final (i, h) in t.tische.indexed) if (i != sieger) ...h.sitze];
+    insBuch(reihe, sieger: wett && sieger != null ? [for (var i = 0; i < t.tische[sieger].sitze.length; i++) i] : const [], geschafft: wett && sieger != null ? null : sieger != null);
+  }
 
   /// In welchem Zimmer man selbst war.
   Seite _seite(int m) => tisch.tische[m].amSchrank == meineId ? Seite.schrank : Seite.buch;
@@ -367,6 +374,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
               andere: eigene == null ? '' : [for (final (id, _) in eigene.sitze) if ((id == eigene.amSchrank) != (meineId == eigene.amSchrank)) _platz(id).name].join(', '),
               nurBrief: t.wettlauf,
             ),
+          pokalzeile,
           if (!fuehrt && neben == null) Padding(padding: const EdgeInsets.only(top: 18), child: Text(l.unruh_sucht(wirt), style: MSchrift.von(context).text.copyWith(fontSize: 18))),
         ],
       ),

@@ -29,6 +29,9 @@ import 'package:mordakte/gesucht/vorrat.dart';
 import 'package:mordakte/maulwurf/seite.dart';
 import 'package:mordakte/maulwurf/tisch.dart' show Maulwurfphase;
 import 'package:mordakte/maulwurf/vorrat.dart';
+import 'package:mordakte/stammrunde/melden.dart';
+import 'package:mordakte/stammrunde/seite.dart';
+import 'package:mordakte/stammrunde/vorrat.dart';
 import 'package:mordakte/passagiere/passagiere_seite.dart';
 import 'package:mordakte/passagiere/reise.dart' show Zeichen;
 import 'package:mordakte/passagiere/vorrat.dart';
@@ -82,6 +85,7 @@ import 'package:mordakte/stummfilm/vorstellung.dart' show Vorstellung;
 import '../../test/auf_sendung/spieler.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
+import '../../test/stammrunde/stamm_hilfe.dart' show fuelleBuch;
 import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
 
@@ -260,6 +264,18 @@ void main() {
       await w.t.runAsync(detektei.Programm.laden);
       w.meta.merkeKasse('5.stunde.lachen.0');
       await w.zeige(const KasseSeite(zurueck: Routes.start, saat: 3));
+      await w.laufe(const Duration(milliseconds: 900));
+    });
+    // Ein paar Wochen nach dem ersten Abend: Das Zimmer füllt sich.
+    motiv('stammrunde', (w) async {
+      rundenuhr = () => DateTime(2027, 1, 9, 21);
+      addTearDown(() => rundenuhr = DateTime.now);
+      final (stamm, vorrat, alibi) = (await w.t.runAsync(() async => (await Stammrundenvorrat.laden(sprache), await Maulwurfvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+      final tafel = Grossetafel(alibi, vorrat);
+      w.meta.stammrunde.nenne(stamm.namen.first);
+      fuelleBuch(w.meta, tafel, 34, leute: 5);
+      w.meta.stammrunde.merkeGefeiert(w.meta.stammrunde.runden.length);
+      await w.zeige(StammrundeSeite(zurueck: Routes.start, tafel: tafel, vorrat: stamm, saat: 5));
       await w.laufe(const Duration(milliseconds: 900));
     });
     motiv('bunterabend', (w) async {

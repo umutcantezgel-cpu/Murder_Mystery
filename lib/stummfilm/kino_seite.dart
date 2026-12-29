@@ -286,13 +286,30 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
       children: [
         ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: Text(l.kino_vorwort, style: s.text.copyWith(fontSize: breit ? 21 : 17.5, height: 1.35))),
         const SizedBox(height: 16),
-        MKnopf(
-          key: const ValueKey('kino-beginnen'),
-          text: alles ? l.kino_wieder : (n.nr == 1 && n.teil == 0 ? l.kino_beginnen : l.kino_abend_weiter(p.abende[n.nr - 1].titel.text)),
-          icon: Icons.piano_rounded,
-          gross: breit,
-          onPressed: () => alles ? _oeffne(1) : _spieleWeiter(),
-        ),
+        // Nach dem zwölften Abend geht es mit dem Dreh weiter, nicht von vorn.
+        if (alles && k.drehFertig < p.drehtage.length)
+          Wrap(
+            spacing: 14,
+            runSpacing: 10,
+            children: [
+              MKnopf(
+                key: const ValueKey('kino-beginnen'),
+                text: l.kino_dreh_weiter(k.drehFertig + 1, p.drehtage[k.drehFertig].titel.text),
+                icon: Icons.movie_creation_rounded,
+                gross: breit,
+                onPressed: () => _oeffne(k.drehFertig + 1, switch (k.drehMitten) { (final nr, final t) when nr == k.drehFertig + 1 => t, _ => 0 }, true),
+              ),
+              MKnopf(key: const ValueKey('kino-wieder'), text: l.kino_wieder, art: MKnopfArt.zweit, icon: Icons.replay_rounded, onPressed: () => _oeffne(1)),
+            ],
+          )
+        else
+          MKnopf(
+            key: const ValueKey('kino-beginnen'),
+            text: alles ? l.kino_wieder : (n.nr == 1 && n.teil == 0 ? l.kino_beginnen : l.kino_abend_weiter(p.abende[n.nr - 1].titel.text)),
+            icon: Icons.piano_rounded,
+            gross: breit,
+            onPressed: () => alles ? _oeffne(1) : _spieleWeiter(),
+          ),
       ],
     );
     final front = ClipRRect(

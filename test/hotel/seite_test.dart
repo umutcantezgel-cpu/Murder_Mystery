@@ -9,7 +9,9 @@ import 'package:mordakte/hotel/stand.dart';
 import 'package:mordakte/hotel/vorrat.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stammrunde/melden.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -143,7 +145,9 @@ void main() {
     expect(pult().auswahl.contains(nr), isFalse);
     await tippe(t, 'hotel-wahl-${pult().auswahl.last}');
     await tippe(t, 'hotel-aufgeben');
+    meta.stammrunde.merkeHeute(rundentag, [for (final n in ['Mia', 'Ben']) (name: n, look: const LookDef())]);
     await tippe(t, 'hotel-runde-schluss');
+    expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.geschafft), ('hotel', true), reason: 'wer heute im Hinterzimmer sitzt, war dabei');
     // Beide Geschichten stehen auf der Liste der Nacht.
     expect(find.byType(Nachtliste), findsOneWidget);
     expect(meta.hotel.bekannte, 2);

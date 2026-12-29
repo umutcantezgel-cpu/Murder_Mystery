@@ -1,0 +1,232 @@
+# Aus diesen Sätzen setzt der Schriftführer das Protokoll zusammen: Auftakt, Spiel, Sieg, Glanz, Pokal, Beifall, Schluss.
+# {alle} die Leute, {wer} wer gewonnen hat (auch mehrere), {n} eine Person, {alt} wer den Pokal vorher hatte, {zahl} eine Zahl als Wort,
+# {ding} was neu am Pokal hängt, {spiel} der Name des Spiels.
+# Keine Ziffern, keine Gedankenstriche, höchstens 25 Wörter je Satz. deutsch | englisch
+
+[auftakt]
+Anwesend: {alle}. Entschuldigt fehlte nur die Vernunft. | Present: {alle}. Only good sense sent its apologies.
+Am Tisch saßen {alle}. Der Tisch hat es überstanden. | At the table sat {alle}. The table survived.
+Es kamen {alle}, und alle taten so, als wären sie rein zufällig vorbeigekommen. | Along came {alle}, all pretending they had just been passing.
+Erschienen sind {alle}. Pünktlich war allein die Uhr. | In attendance: {alle}. The only one on time was the clock.
+Um den Tisch: {alle}. Unter dem Tisch: ein einzelner Handschuh, Herkunft ungeklärt. | Around the table: {alle}. Under the table: a single glove, origin unknown.
+Heute dabei: {alle}. Die Stühle knarrten vor Freude. | With us today: {alle}. The chairs creaked with joy.
+Zusammengekommen sind {alle}. Der Kaffee reichte gerade so. | Gathered here were {alle}. The coffee only just went round.
+Es tagten {alle}. Beschlossen wurde nichts, gelacht wurde viel. | In session: {alle}. Nothing was resolved and a great deal was laughed at.
+Platz genommen haben {alle}, nach kurzem Streit um den Stuhl am Ofen. | Seated, after a short dispute about the chair by the stove, were {alle}.
+Anwesend waren {alle}. Alle haben ihre Mäntel auf denselben Haken gehängt. | Present were {alle}. Every one of them hung their coat on the same hook.
+Die Runde: {alle}. Die Nachbarn: wach. | The company: {alle}. The neighbours: awake.
+Gezählt wurden {alle}. Einmal habe ich mich verzählt und fing von vorn an. | I counted {alle}. I lost count once and started again.
+Es spielten {alle}. Die Regeln wurden erklärt, vergessen und noch einmal erklärt. | The players were {alle}. The rules were explained, forgotten and explained again.
+Am Tisch: {alle}. Auf dem Tisch: Krümel, die niemand gewesen sein will. | At the table: {alle}. On the table: crumbs, for which nobody will take the blame.
+
+[spiel.alibi]
+Es ging um das falsche Alibi. Selten wurde in diesem Zimmer so schlecht und so schön gelogen. | The game was the false alibi. Seldom has anyone lied so badly and so beautifully in this room.
+Gespielt wurde das falsche Alibi. Drei Leute haben sich an Orte erinnert, an denen sie nie waren. | The false alibi was played. Three people remembered places they had never been.
+Beim falschen Alibi hat jemand so lange geredet, dass am Ende niemand mehr wusste, worum es ging. | During the false alibi somebody talked for so long that nobody could remember what it was about.
+Das falsche Alibi lag auf dem Tisch. Alle sahen verdächtig aus, auch die Lampe. | The false alibi was on the table. Everyone looked suspicious, the lamp included.
+
+[spiel.augenzeuge]
+Gespielt wurde der Augenzeuge. Die Gesichter im Zug waren am Ende kaum noch als Gesichter zu erkennen. | We played the Eyewitness. By the end the faces on the train could barely be called faces.
+Beim Augenzeugen hieß es: Nase wie ein Türgriff. Alle haben etwas anderes gezeichnet, und alle hatten recht. | In the Eyewitness the word was: a nose like a door handle. Everyone built something different, and everyone was right.
+Der Augenzeuge fuhr ein und fuhr wieder ab. Gesehen haben ihn alle, erkannt hat ihn niemand. | The Eyewitness came in and pulled out again. Everybody saw it and nobody recognised a thing.
+Im Zug des Augenzeugen saß angeblich ein Mann mit zwei Hüten. Er hatte keinen. | On the Eyewitness train there was said to be a man in two hats. He had none.
+
+[spiel.geruecht]
+Es ging ein Gerücht um. Hinten kam es mit einem Pferd an, vorn war noch keins. | A rumour went round. It arrived with a horse, though there had been none at the start.
+Das Gerücht hat die Runde gemacht. Die Zeitung hat es trotzdem gedruckt. | The rumour made its rounds. The paper printed it all the same.
+Beim Gerücht wurde gezeichnet. Ein Blatt zeigt wahlweise einen Bürgermeister oder eine Kartoffel. | The rumour called for drawing. One sheet shows either a mayor or a potato.
+Das Gerücht begann harmlos und endete auf der Titelseite, wie immer. | The rumour began harmlessly and ended on the front page, as always.
+
+[spiel.maulwurf]
+Im Haus war ein Maulwurf. Verdächtigt wurden alle, zeitweise auch der Schriftführer. | There was a mole in the house. Everyone was suspected, for a while even the club secretary.
+Fünf Aufträge, eine Nacht und viel zu viel Gerede am Tisch. Der Maulwurf saß die ganze Zeit dabei. | Five jobs, one night and far too much talk. The mole sat there the entire time.
+Der Maulwurf ging um. Zwei Leute haben einander so lange angestarrt, bis beide lachen mussten. | The mole was about. Two people stared at each other until both of them had to laugh.
+Beim Maulwurf im Haus wurde abgestimmt, bis niemand mehr wusste, wer eigentlich dafür war. | With a mole in the house we voted until nobody knew who had been in favour in the first place.
+
+[spiel.gesucht]
+Gesucht wurde, mit dem Zettel an der Stirn. Einer hat gequakt. Es ging nicht um eine Ente. | Somebody was wanted, with the note on their forehead. There was quacking. It was not about a duck.
+Bei Gesucht wurde geschrien, gefuchtelt und gequakt. Das Bild an der Wand hängt seitdem schief. | Wanted meant shouting, flapping and quacking. The picture on the wall has hung crooked since.
+Gesucht wurde alles, was sich nicht erklären lässt. Gefunden wurde erstaunlich viel davon. | We were looking for everything that defies explanation. A surprising amount of it was found.
+Bei Gesucht stand jemand auf dem Stuhl und war eine Giraffe. Erraten wurde: ein Kran. | In Wanted somebody stood on a chair and was a giraffe. The guess was: a crane.
+
+[spiel.bunterabend]
+Der bunte Abend ging über die Bühne. Der Vorhang klemmte, die Runde nicht. | The variety show took the stage. The curtain got stuck, the company did not.
+Ein bunter Abend mit allen Nummern. Bei der letzten hat sogar die Garderobe geklatscht. | A variety show with every act on the bill. For the last one even the cloakroom applauded.
+Beim bunten Abend wurde alles gegeben, auch Dinge, die niemand verlangt hatte. | At the variety show everybody gave everything, including things nobody had asked for.
+Der bunte Abend begann vornehm. Das legte sich nach der ersten Nummer. | The variety show began in great dignity. That wore off after the first act.
+
+[spiel.kabinett]
+Geknobelt wurde um die Wette. Man hörte die Köpfe arbeiten, einer davon quietschte. | There was puzzling against the clock. You could hear the heads at work, and one of them squeaked.
+Das Rätselkabinett stand offen. Alle wollten zuerst fertig sein, manche waren es sogar richtig. | The puzzle cabinet stood open. Everyone wanted to finish first, and some even finished correctly.
+Um die Wette gerätselt haben alle, still wie im Lesesaal, bis zum ersten Aufschrei. | Everyone puzzled against the clock, quiet as a reading room, until the first scream.
+Beim Wettknobeln fiel ein Stift herunter. Er liegt noch dort, niemand hatte Zeit. | During the puzzle race a pencil fell on the floor. It is still there, nobody had the time.
+
+[spiel.hotel]
+Im Hotel Sonderbar wurde gefragt, bis der Portier heiser war. Es half trotzdem. | At the Hotel Peculiar we asked until the porter was hoarse. It helped all the same.
+Eine Geschichte aus dem Hotel Sonderbar. Die erste Vermutung lautete: ein Elefant. Es war keiner. | A story from the Hotel Peculiar. The first guess was: an elephant. It was not.
+Das Hotel Sonderbar gab ein Rätsel auf. Gelöst hat es, wer eigentlich nur den Zucker wollte. | The Hotel Peculiar set us a riddle. It was solved by somebody who only wanted the sugar.
+
+[spiel.unruh]
+Das Haus Unruh stand voller Schlösser. Eine Hälfte sah nichts, die andere verstand nichts. | The Unruh house was full of locks. One half saw nothing, the other half understood nothing.
+Im Haus Unruh hieß es links, gemeint war das andere Links. | In the Unruh house the word was left, and what was meant was the other left.
+Haus Unruh, Schrank um Schrank. Nie zuvor wurde in diesem Zimmer so laut buchstabiert. | The Unruh house, cabinet by cabinet. Never has there been such loud spelling in this room.
+
+[spiel.krimi]
+Ein ganzer Krimiabend. Am Büfett standen Verdächtige und nahmen sich zweimal. | A whole crime evening. Suspects stood at the buffet and helped themselves twice.
+Es wurde ermittelt, verhört und verdächtigt. Danach gab es Nachtisch, auch für die Verdächtigen. | There was investigating, questioning and suspecting. Then came pudding, for the suspects as well.
+Ein Krimiabend mit verteilten Rollen. Manche haben ihre bis zum Mantelanziehen nicht abgelegt. | A crime evening with roles for all. Some did not drop theirs until they had their coats on.
+
+[spiel.fuchsjagd]
+Gejagt wurde ein Fuchs mit einem Sender. Er war näher, als alle dachten. | The quarry was a fox with a transmitter. It was closer than anyone thought.
+Die Fuchsjagd ging quer durch die Stadt, ohne dass jemand den Stuhl verlassen hätte. | The fox hunt went right across town without anyone leaving their chair.
+
+[spiel.puppenhaus]
+Im Puppenhaus wurde eine Nacht nachgestellt, Zimmer für Zimmer und mit spitzen Fingern. | A night was pieced together in the doll's house, room by room and with careful fingers.
+Alle beugten sich über das Puppenhaus. Von oben sieht jede Nacht einfacher aus. | Everyone bent over the doll's house. From above every night looks simpler.
+
+[spiel.fremd]
+Heute kam ein fremdes Spiel auf den Tisch: {spiel}. Das Buch ist da nicht eitel. | A stranger came to the table today: {spiel}. This book is not proud.
+Gespielt wurde {spiel}, mitgebracht von draußen. Es hat sich gut benommen. | The game was {spiel}, brought in from outside. It behaved itself.
+{spiel} stand auf dem Plan. Die Anleitung haben wir gemeinsam missverstanden. | {spiel} was on the programme. We misunderstood the rules together.
+
+[sieg]
+Der Sieg ging an {wer}. | Victory went to {wer}.
+Gewonnen: {wer}. Einspruch wurde erhoben und abgelehnt. | The winner's name: {wer}. An objection was raised and overruled.
+An {wer} führte heute kein Weg vorbei. | There was no getting past {wer} today.
+Gegen {wer} war kein Kraut gewachsen. | Nobody found an answer to {wer}.
+Ganz oben stand am Ende: {wer}. | At the very top in the end: {wer}.
+Der Rest der Runde gratulierte {wer} mit zusammengebissenen Zähnen. | The rest of the company congratulated {wer} through gritted teeth.
+Das letzte Wort hatte {wer}, und das vorletzte auch. | The last word went to {wer}, and so did the one before.
+Nach Auszählung aller Punkte und einiger Krümel: Glückwunsch an {wer}. | After counting all the points and a few of the crumbs: congratulations to {wer}.
+Es wurde knapp, dann wurde es deutlich, dann war es {wer}. | It was close, then it was clear, then it was {wer}.
+Der Tisch verneigt sich vor {wer}. Er knarrt dabei. | The table bows to {wer}. It creaks as it does so.
+Für die Nachwelt: Es war {wer}, und es war verdient, sagt {wer}. | For posterity: it was {wer}, and it was well earned, says {wer}.
+Niemand hat es kommen sehen, außer {wer}. | Nobody saw it coming, except {wer}.
+
+[gemeinsam.ja]
+Alle zusammen haben es geschafft. Es gab keinen Verlierer, das war ungewohnt still. | Everybody made it, together. There was no loser, which felt oddly quiet.
+Geschafft, und zwar gemeinsam. Das Buch vermerkt es mit einem Sternchen. | Done, and done together. The book marks it with a little star.
+Die Runde hat gewonnen, als Ganzes. Man klopfte einander auf die Schultern, auch auf fremde. | The company won, as a whole. Shoulders were patted, including the wrong ones.
+Zusammen ging es auf. Allein, da sind sich alle einig, wäre es peinlich geworden. | Together it worked out. Alone, all agree, it would have been embarrassing.
+
+[gemeinsam.nein]
+Geschafft haben sie es nicht. Schuld war, nach langer Beratung, der Stuhl am Fenster. | They did not make it. After long deliberation the blame fell on the chair by the window.
+Es hat nicht gereicht. Beim nächsten Mal reicht es, das wurde per Handzeichen beschlossen. | It was not enough. Next time it will be, as resolved by a show of hands.
+Verloren haben alle zusammen. Das ist die angenehmste Art. | Everyone lost together. That is the nicest way to do it.
+Knapp daneben. Das Buch schreibt trotzdem: gut gespielt. | A near miss. The book writes it down all the same: well played.
+
+[niemand]
+Gewonnen hat niemand. Gelacht haben alle, das zählt hier doppelt. | Nobody won. Everybody laughed, and in here that counts double.
+Punkte gab es keine. Es hat sie auch niemand vermisst. | There were no points. Nobody missed them either.
+
+[glanz.spuernase]
+Die beste Nase hatte {n}. Sie wurde überall hineingesteckt. | The best nose belonged to {n}. It was poked into everything.
+{n} lag mit jedem Verdacht richtig und hat es jedem erzählt. | {n} was right about every suspicion and told everybody so.
+{n} wusste es sofort. Behauptet {n}. | {n} knew at once. So {n} claims.
+
+[glanz.unschuld]
+{n} hat gelogen, ohne rot zu werden. Ich rücke meinen Stuhl ein Stück weg. | {n} lied without blushing. I am moving my chair a little further off.
+Niemand hätte es {n} zugetraut. Das ist ja das Schlimme. | Nobody would have thought it of {n}. That is the worrying part.
+{n} sah die ganze Zeit aus wie ein Sonntagmorgen. Es war alles geschwindelt. | {n} looked like a Sunday morning throughout. Every bit of it was a fib.
+
+[glanz.pech]
+{n} wurde zu Unrecht beschuldigt und bekam zum Trost das größte Stück Kuchen. | {n} was wrongly accused and got the largest slice of cake by way of comfort.
+Alle zeigten auf {n}. Alle irrten sich. Entschuldigt haben sich zwei. | Everyone pointed at {n}. Everyone was wrong. Two of them apologised.
+{n} war unschuldig und hat es laut gesagt. Genau das kam verdächtig vor. | {n} was innocent and said so loudly. That was exactly what seemed suspicious.
+
+[glanz.auge]
+{n} hat Augen wie ein Uhrmacher. | {n} has the eyes of a watchmaker.
+Was {n} einmal gesehen hat, bleibt gesehen. | What {n} has seen once stays seen.
+{n} hat jedes Ohr am richtigen Kopf untergebracht. | {n} put every ear on the right head.
+
+[glanz.zunge]
+{n} beschreibt eine Nase so, dass man sie anfassen möchte. | {n} can describe a nose so well that you want to touch it.
+Wenn {n} erzählt, sehen alle dasselbe Bild. Das können nicht viele. | When {n} tells it, everybody sees the same picture. Not many can do that.
+{n} fand Worte, wo andere nur gefuchtelt haben. | {n} found words where others merely waved their arms.
+
+[glanz.feder]
+Die Zeichnungen von {n} konnte man erkennen. Das wird hier ausdrücklich festgehalten. | The drawings by {n} were recognisable. This is hereby put on record.
+{n} zeichnet mit drei Strichen, wozu andere ein ganzes Blatt brauchen. | {n} needs three strokes where others need a whole sheet.
+Bei {n} blieb der Hund ein Hund. | With {n} a dog remained a dog.
+
+[glanz.geheim]
+{n} wusste alles und hat keine Miene verzogen. Fast keine. | {n} knew everything and did not move a muscle. Well, hardly one.
+{n} hatte das Geheimnis in der Hand und hat nur gelächelt. | {n} held the secret in one hand and merely smiled.
+Auf {n} kann man ein Haus bauen, und zwar ein schweigsames. | You could build a house on {n}, and a discreet one too.
+
+[glanz.buehne]
+Die Bühne gehörte {n}. Man bekam sie auch nur schwer zurück. | The stage belonged to {n}. Getting it back was not easy.
+{n} hat sich verbeugt, bevor überhaupt jemand klatschte. | {n} took a bow before anybody had started clapping.
+{n} und das Rampenlicht kennen sich inzwischen mit Vornamen. | {n} and the limelight are on first name terms by now.
+
+[glanz.beliebt]
+Wer von uns? Fast immer hieß es: {n}. | Which one of us? Almost every time the answer was {n}.
+Alle Finger zeigten auf {n}. Es war lieb gemeint. | Every finger pointed at {n}. It was meant kindly.
+{n} kam in jeder Antwort vor, auch in denen, die gar nicht gefragt waren. | {n} came up in every answer, even in those nobody had asked for.
+
+[glanz.flink]
+{n} war fertig, da suchten andere noch die Brille. | {n} had finished while others were still looking for their glasses.
+{n} hat so schnell gelöst, dass die Uhr nachgehen musste. | {n} solved it so fast that the clock had to run to keep up.
+Am schnellsten war {n}. Der Stift raucht nicht, er ist nur warm. | The fastest was {n}. The pencil is fine, merely a little warm.
+
+[glanz.sauber]
+{n} brauchte keine Hilfe und hat das mehrmals erwähnt. | {n} needed no help and mentioned it several times.
+Kein Fleck, kein Fehler: {n}. | Not a blot, not a mistake: {n}.
+{n} hat sauber gearbeitet. Das Löschblatt ist beleidigt. | {n} did a clean job. The blotting paper feels insulted.
+
+[pokal.erst]
+Der Pokal hat zum ersten Mal ein Zuhause: bei {n}. | For the first time the cup has a home: with {n}.
+Jemand musste die Erste oder der Erste sein. {n} hat den Pokal mit beiden Händen genommen. | Somebody had to be the first. {n} took the cup with both hands.
+
+[pokal.neu]
+Der Pokal zog um, von {alt} zu {n}. | The cup moved house, from {alt} to {n}.
+{alt} hat den Pokal herausgerückt, langsam und mit vielen Ratschlägen. | {alt} handed over the cup, slowly and with a good deal of advice.
+{n} trägt jetzt den Pokal. {alt} trägt es mit Fassung. | {n} is now the bearer of the cup. {alt} is bearing up.
+Der Pokal steht neuerdings bei {n}. Bei {alt} bleibt ein runder Abdruck im Staub. | The cup now stands with {n}. With {alt} there remains a round mark in the dust.
+Übergabe des Pokals an {n}. {alt} hat ihn vorher noch schnell poliert. | The cup was handed to {n}. {alt} gave it one last quick polish.
+{n} hat {alt} den Pokal abgenommen. Beide haben dabei gelächelt, eine Person echt. | {n} took the cup from {alt}. Both were smiling, one of them sincerely.
+Der Pokal wechselt den Platz am Tisch. {alt} zieht die Hand erst nach dem zweiten Bitten weg. | The cup changes places at the table. {alt} lets go when asked a second time.
+{alt} sagt, der Pokal sei ohnehin schwer. {n} sagt, er sei federleicht. | {alt} says the cup was heavy anyway. {n} says it is as light as a feather.
+
+[pokal.bleibt]
+Der Pokal bleibt, wo er ist: bei {n}. | The cup stays where it is: with {n}.
+{n} hat den Pokal verteidigt und ihn dabei nicht einmal angesehen. | {n} defended the cup without so much as a glance at it.
+Der Pokal hat bei {n} schon einen eigenen Platz auf der Fensterbank. | With {n} the cup already has a spot of its own on the window sill.
+{n} gibt den Pokal nicht her. Es wurde höflich gefragt. | {n} is not giving up the cup. We did ask nicely.
+Wieder {n}. Der Pokal hat den Mantel gar nicht erst angezogen. | {n} again. The cup did not even bother to put its coat on.
+
+[pokal.serie]
+Zum {zahl} Mal hintereinander: {n}. Es wird Zeit, dass jemand etwas unternimmt. | {zahl} in a row for {n}. It is time somebody did something about it.
+{n} hält den Pokal zum {zahl} Mal. Der Rest der Runde hat sich zur Beratung zurückgezogen. | {n} holds the cup, {zahl} in a row. The rest of the company has withdrawn to confer.
+
+[ding]
+Neu am Pokal: {ding}. | New on the cup: {ding}.
+Dazugekommen ist {ding}. Niemand hat gefragt, warum. | Now attached: {ding}. Nobody asked why.
+Am Pokal hängt jetzt auch {ding}. Es steht ihm. | The cup now also wears {ding}. It suits it.
+
+[beifall.null]
+Die Dankesrede wurde mit Schweigen aufgenommen. Es war ein freundliches Schweigen. | The speech of thanks was met with silence. It was a friendly silence.
+Nach der Dankesrede räusperte sich die Heizung. | After the speech of thanks the radiator cleared its throat.
+[beifall.eins]
+Die Dankesrede bekam höflichen Beifall und einen Zwischenruf. | The speech of thanks drew polite applause and one heckle.
+Für die Dankesrede wurde geklatscht, in Wollhandschuhen. | There was clapping for the speech of thanks, in woollen gloves.
+[beifall.zwei]
+Die Dankesrede bekam kräftigen Beifall. Zwei wischten sich die Augen, einer die Brille. | The speech of thanks drew hearty applause. Two people wiped their eyes, one wiped their glasses.
+Nach der Dankesrede wackelten die Löffel in den Tassen. | After the speech of thanks the spoons rattled in the cups.
+[beifall.drei]
+Nach der Dankesrede stand der ganze Tisch, auch der Tisch. | After the speech of thanks the entire table rose, including the table.
+Die Dankesrede war ein Ereignis. Die Nachbarn haben mitgeklatscht. | The speech of thanks was an event. The neighbours joined in the applause.
+
+[schluss]
+Das Licht ging spät aus. | The light went out late.
+Die Stühle stehen wieder gerade. Fast alle. | The chairs are straight again. Nearly all of them.
+Vergessen wurde ein Schirm. Es hat nicht geregnet. | An umbrella was left behind. It had not been raining.
+Das Fenster wurde geöffnet, der Lärm ging nur ungern hinaus. | The window was opened, and the noise was reluctant to leave.
+Alles Weitere bleibt unter uns. | Everything else stays between us.
+Ich habe die Tassen gezählt. Es ist eine mehr als vorher. | I counted the cups. There is one more than before.
+Der Schriftführer bittet um deutlicheres Lachen beim nächsten Mal. | The secretary kindly requests more distinct laughter next time.
+Unterschrieben, gelocht und mit einem Kaffeering versehen. | Signed, punched and provided with one coffee ring.
+Die Straße war schon still, als die Letzten gingen. Dann nicht mehr. | The street was already quiet when the last of them left. Then it was not.
+Beim Aufräumen fand sich ein Knopf. Er liegt im Pokal. | A button turned up during the clearing away. It is in the cup.
+Die Uhr sagt, es war spät. Die Uhr hat keine Freunde. | The clock says it was late. The clock has no friends.
+Fortsetzung folgt, das wurde im Treppenhaus dreimal versprochen. | To be continued, as promised three times on the stairs.

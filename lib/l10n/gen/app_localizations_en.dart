@@ -17011,6 +17011,46 @@ class LEn extends L {
   String get handgriff_stofflupe_hier => 'Take a really close look here.';
 
   @override
+  String get handgriff_packen_auftrag =>
+      'Pack everything that is coming along.';
+
+  @override
+  String get handgriff_packen_los =>
+      'Drag the things into the suitcase. Tap to turn them.';
+
+  @override
+  String get handgriff_packen_klein =>
+      'Little things find a gap by themselves. One tap will do.';
+
+  @override
+  String get handgriff_packen_passt => 'There is no room there.';
+
+  @override
+  String get handgriff_packen_klemmt => 'It is too tight to turn it here.';
+
+  @override
+  String get handgriff_packen_nein => 'That stays here.';
+
+  @override
+  String get handgriff_packen_voll => 'Everything is in. Press down the lid!';
+
+  @override
+  String get handgriff_packen_auf => 'It springs open again. Once more!';
+
+  @override
+  String get handgriff_packen_fast => 'Nearly. Once more, with both hands!';
+
+  @override
+  String get handgriff_packen_ganz => 'Shut! And nothing is sticking out.';
+
+  @override
+  String get handgriff_packen_tipp =>
+      'Start with the bulky things. The little ones will still find a gap later.';
+
+  @override
+  String get handgriff_packen_hier => 'That is exactly where it goes.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 
@@ -20522,8 +20562,14 @@ class LEn extends L {
       'You mean well. But on your first job something goes wrong, whether you like it or not.';
 
   @override
-  String maul_k_maulwurf(String namen) {
-    return 'Digging with you: $namen. See to it that three jobs go wrong.';
+  String maul_k_maulwurf(int zahl, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$namen are digging with you.',
+      one: '$namen is digging with you.',
+    );
+    return '$_temp0 See to it that three jobs go wrong.';
   }
 
   @override
@@ -20534,8 +20580,14 @@ class LEn extends L {
   String get maul_k_noch_einer => 'Somewhere, one more is digging alone.';
 
   @override
-  String maul_k_schatten(String namen) {
-    return 'The Source cannot see you. Digging with you: $namen.';
+  String maul_k_schatten(int zahl, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$namen are digging with you.',
+      one: '$namen is digging with you.',
+    );
+    return 'The Source cannot see you. $_temp0';
   }
 
   @override
@@ -21310,4 +21362,358 @@ class LEn extends L {
   @override
   String get kino_wer_text =>
       'Eleven nights, eleven birds. You have seen everything there was to see. Who do you point at?';
+
+  @override
+  String get stamm_titel => 'The Regulars';
+
+  @override
+  String get stamm_unter => 'Your people, your cup, your book.';
+
+  @override
+  String get stamm_zeile =>
+      'All the party games, one cup: whoever wins takes it home, and the book tells how it really was.';
+
+  @override
+  String get stamm_marke => 'For your group · 2 players or more';
+
+  @override
+  String stamm_plakat_stand(int spiele) {
+    String _temp0 = intl.Intl.pluralLogic(
+      spiele,
+      locale: localeName,
+      other: '$spiele games in the book',
+      one: 'One game in the book',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stamm_rein => 'Into the back room';
+
+  @override
+  String get stamm_1 =>
+      'Play whatever you like. Every party game enters itself in the book.';
+
+  @override
+  String get stamm_2 =>
+      'The winner gets the cup. Every time it changes hands, something new is attached to it.';
+
+  @override
+  String get stamm_3 =>
+      'Twenty-four goals fill the room: a clock, a cake, a chandelier and an uninvited cat.';
+
+  @override
+  String get stamm_wer => 'Who is here today?';
+
+  @override
+  String get stamm_wer_text =>
+      'Tap everyone who is playing. Add new people below.';
+
+  @override
+  String get stamm_wer_erste =>
+      'Take a seat! Tap a face to swap it, type in the names, done.';
+
+  @override
+  String get stamm_neue => 'New here';
+
+  @override
+  String get stamm_name => 'What is your group called?';
+
+  @override
+  String get stamm_name_vorschlag => 'Suggest one';
+
+  @override
+  String get stamm_sitzen => 'Everyone is seated';
+
+  @override
+  String stamm_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people at the table',
+      one: 'One person, somebody is missing',
+      zero: 'Nobody yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stamm_was => 'What shall we play?';
+
+  @override
+  String stamm_sucht_aus(String name) {
+    return '$name gets to choose';
+  }
+
+  @override
+  String get stamm_sucht_aus_text =>
+      'Whoever is trailing picks the game. Tear off a ticket.';
+
+  @override
+  String get stamm_ein_geraet => 'One device for all';
+
+  @override
+  String get stamm_jeder => 'Everyone on their own';
+
+  @override
+  String get stamm_andere => 'Other tickets';
+
+  @override
+  String get stamm_fremd => 'Played something else';
+
+  @override
+  String get stamm_fremd_text =>
+      'Other people\'s games go in the book too. Who won?';
+
+  @override
+  String get stamm_fremd_name => 'What was the game called?';
+
+  @override
+  String get stamm_fremd_ohne => 'somebody else\'s game';
+
+  @override
+  String get stamm_fremd_zusammen => 'We did it together';
+
+  @override
+  String get stamm_eintragen => 'Put it in the book';
+
+  @override
+  String get stamm_umsetzen => 'Somebody is missing';
+
+  @override
+  String get stamm_schluss => 'Call it a night';
+
+  @override
+  String get stamm_zurueck => 'Back to the room';
+
+  @override
+  String get stamm_buch => 'The Minute Book';
+
+  @override
+  String get stamm_buch_text => 'Kept by Willibald Zwirn, secretary.';
+
+  @override
+  String get stamm_buch_leer => 'Nothing in it yet.';
+
+  @override
+  String get stamm_buch_aelter => 'Turn further back';
+
+  @override
+  String get stamm_leute => 'Who belongs here';
+
+  @override
+  String get stamm_leute_text =>
+      'Nameplates hang beneath each face. They belong to whoever deserves them right now.';
+
+  @override
+  String stamm_spiele(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n games',
+      one: 'one game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stamm_siege(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n wins',
+      one: 'one win',
+      zero: 'no wins yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stamm_pokale(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Took the cup $n times',
+      one: 'Took the cup once',
+      zero: 'Has never held the cup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stamm_gern(String spiel) {
+    return 'Favourite: $spiel';
+  }
+
+  @override
+  String stamm_gegner(String name) {
+    return 'Loses most often to $name';
+  }
+
+  @override
+  String get stamm_schild_frei => 'Still up for grabs';
+
+  @override
+  String get stamm_ruht => 'Taking a break';
+
+  @override
+  String stamm_ruht_tun(String name) {
+    return 'Give $name a break';
+  }
+
+  @override
+  String stamm_ruht_da(String name) {
+    return 'Bring $name back';
+  }
+
+  @override
+  String get stamm_vorhaben => 'What We Are Up To';
+
+  @override
+  String stamm_vorhaben_text(int da, int alle) {
+    return '$da of $alle done. Each one brings something into the room.';
+  }
+
+  @override
+  String stamm_dafuer(String ding) {
+    return 'For it: $ding';
+  }
+
+  @override
+  String stamm_neu_im_zimmer(String ding) {
+    return 'New in the room: $ding';
+  }
+
+  @override
+  String get stamm_pokal => 'The Cup';
+
+  @override
+  String stamm_pokal_bei(String name) {
+    return 'It stands with $name.';
+  }
+
+  @override
+  String get stamm_pokal_frei =>
+      'It used to be a coffee pot and is waiting for somebody to win.';
+
+  @override
+  String get stamm_pokal_wege => 'Who has held it';
+
+  @override
+  String get stamm_pokal_daran => 'What is attached';
+
+  @override
+  String get stamm_umdrehen => 'Turn it over';
+
+  @override
+  String get stamm_zurueckdrehen => 'Put it back';
+
+  @override
+  String stamm_geht_an(String name) {
+    return 'The cup goes to $name';
+  }
+
+  @override
+  String stamm_bleibt_bei(String name) {
+    return '$name keeps the cup';
+  }
+
+  @override
+  String stamm_mal(int n) {
+    return '$n in a row';
+  }
+
+  @override
+  String get stamm_zusammen_ja => 'Done, together!';
+
+  @override
+  String get stamm_zusammen_nein => 'Not this time';
+
+  @override
+  String get stamm_steht_im_buch => 'It is in the book';
+
+  @override
+  String stamm_ding_neu(String ding) {
+    return 'New on it: $ding';
+  }
+
+  @override
+  String stamm_rede(String name) {
+    return '$name, a few words!';
+  }
+
+  @override
+  String get stamm_rede_text =>
+      'The speech of thanks lasts half a minute. These three words must be in it:';
+
+  @override
+  String get stamm_rede_los => 'Give the speech';
+
+  @override
+  String get stamm_rede_nein => 'Rather not';
+
+  @override
+  String get stamm_rede_fertig => 'Applause, please!';
+
+  @override
+  String get stamm_klatschen => 'Clap!';
+
+  @override
+  String get stamm_klatschen_text => 'Tap as fast as you can, all together.';
+
+  @override
+  String get stamm_beifall_0 => 'An embarrassed cough';
+
+  @override
+  String get stamm_beifall_1 => 'Polite applause';
+
+  @override
+  String get stamm_beifall_2 => 'Hearty applause';
+
+  @override
+  String get stamm_beifall_3 => 'The whole table is on its feet!';
+
+  @override
+  String get stamm_weiter => 'Go on';
+
+  @override
+  String get stamm_bild => 'Picture of the evening';
+
+  @override
+  String get stamm_bild_knopf => 'Send the picture';
+
+  @override
+  String stamm_bild_pokal(String name) {
+    return 'Going home with the cup: $name';
+  }
+
+  @override
+  String get stamm_zur_runde => 'To the Regulars';
+
+  @override
+  String get stamm_steht => 'Entered in the Regulars\' book';
+
+  @override
+  String get stamm_mehr_leute => 'At least two people';
+
+  @override
+  String get stamm_spiel_krimi => 'The Crime Evening';
+
+  @override
+  String get stamm_versteckt => 'Zwirn will only tell at the very end.';
+
+  @override
+  String stamm_seite_dabei(String namen) {
+    return 'Present: $namen';
+  }
+
+  @override
+  String get stamm_wer_gewann => 'Who won?';
+
+  @override
+  String get stamm_wer_gewann_text => 'Tell Zwirn, he has his pen ready.';
+
+  @override
+  String get stamm_wer_gewann_seite =>
+      'Tap everyone who was in the winning gang.';
 }
