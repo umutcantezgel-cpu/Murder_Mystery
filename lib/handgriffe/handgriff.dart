@@ -47,6 +47,9 @@ enum HandgriffArt {
   /// Mit der Stoppuhr messen, welche Uhr wem hinterhergeht (`stoppuhr_spiel.dart`).
   stoppuhr,
 
+  /// Die Zeichen einer Legende auf einer alten Karte wiederfinden, bis eines übrig bleibt (`landkarte_spiel.dart`).
+  landkarte,
+
   /// Nachts mit der Laterne Spuren im Schnee lesen (`faehrte_spiel.dart`).
   faehrte,
 

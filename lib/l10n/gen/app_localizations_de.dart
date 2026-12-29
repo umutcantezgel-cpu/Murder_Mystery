@@ -16765,6 +16765,51 @@ class LDe extends L {
   String get handgriff_stoppuhr_tipp_wem => 'Danach richten sich alle anderen.';
 
   @override
+  String get handgriff_landkarte_auftrag =>
+      'Leg jedes Zeichen dorthin, wo es hingehört.';
+
+  @override
+  String get handgriff_landkarte_hilfe =>
+      'Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.';
+
+  @override
+  String get handgriff_landkarte_nimm => 'Nimm das nächste Zeichen.';
+
+  @override
+  String get handgriff_landkarte_wohin =>
+      'Wo auf der Karte findest du das wieder?';
+
+  @override
+  String get handgriff_landkarte_fahr =>
+      'Zieh weiter, immer die Linie entlang.';
+
+  @override
+  String get handgriff_landkarte_falsch =>
+      'Hier ist etwas anderes eingezeichnet.';
+
+  @override
+  String get handgriff_landkarte_leer => 'Hier ist nichts eingezeichnet.';
+
+  @override
+  String get handgriff_landkarte_nirgends =>
+      'Das gibt es auf dieser Karte nirgends.';
+
+  @override
+  String get handgriff_landkarte_nochmal => 'Davon gibt es noch eins.';
+
+  @override
+  String get handgriff_landkarte_rest =>
+      'Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.';
+
+  @override
+  String get handgriff_landkarte_fetzen =>
+      'Unter dem Rahmen klemmt etwas. Zieh es herunter.';
+
+  @override
+  String get handgriff_landkarte_tipp =>
+      'Dieses Zeichen gehört dorthin, wo es leuchtet.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

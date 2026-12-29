@@ -71,10 +71,13 @@ import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/faehrte.dart';
+import 'package:mordakte/handgriffe/bild/landkarte.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
 import 'package:mordakte/handgriffe/faehrte.dart';
 import 'package:mordakte/handgriffe/faehrte_spiel.dart';
+import 'package:mordakte/handgriffe/landkarte.dart';
+import 'package:mordakte/handgriffe/landkarte_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr.dart';
 import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischdecken.dart';
@@ -865,6 +868,48 @@ void main() {
         for (var i = 0; i < 40 && !spiel.fertig; i++) {
           await _ruhe(t, 20);
         }
+        await _bild(t, '${id}_08');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'landkarte') {
+        final zustand = t.state(find.byType(Landkarte)) as dynamic, spiel = zustand.spiel as LandkarteSpiel, plan = zustand.plan as Kartenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final (i, z) in spiel.zeichen.indexed) {
+          if (z.fehlt) continue;
+          for (final (j, o) in (z.weg.isEmpty ? z.orte : [z.weg.first]).indexed) {
+            final g = await t.startGesture(plan.schilder[i].center * u);
+            await _ruhe(t, 2);
+            await g.moveTo(plan.zu(o) * u);
+            await _ruhe(t, 6);
+            if (j == 0) await _bild(t, '${id}_0${n++}');
+            await g.up();
+            await _ruhe(t, 6);
+          }
+          if (z.weg.isEmpty) continue;
+          final g = await t.startGesture(plan.zu(z.weg.first) * u);
+          for (var s = 0.0; spiel.unterwegs != null; s += 3) {
+            await g.moveTo(plan.zu(z.bei(s)) * u);
+            await _ruhe(t, 5);
+          }
+          await g.up();
+          await _ruhe(t, 6);
+        }
+        await _ruhe(t, 60);
+        final g = await t.startGesture(plan.schilder[spiel.zeichen.indexOf(spiel.uebrig)].center * u);
+        await g.moveTo(plan.zu(const Offset(26, 1)) * u);
+        await g.up();
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_07');
+        final oben = zustand.fetzenort as Offset, h = await t.startGesture(plan.zu(oben + const Offset(0, 2)) * u);
+        for (var i = 1; i < 14; i++) {
+          await h.moveTo(plan.zu(oben + Offset(0, 2.0 + i)) * u);
+          await _ruhe(t, 2);
+        }
+        await h.up();
+        await _ruhe(t, 40);
         await _bild(t, '${id}_08');
         expect(spiel.geschafft, isTrue);
         return;

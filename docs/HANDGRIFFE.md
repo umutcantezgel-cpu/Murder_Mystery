@@ -1014,6 +1014,23 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `landkarte`: wo die Karte aufhört
+
+Eine verblasste Karte im Rahmen, darunter (quer: daneben) die Schilder der Legende. Man zieht jedes Zeichen dorthin, wo man es wiederfindet
+(oder tippt erst das Schild an, dann die Karte). Auf Linien fährt oder geht dann etwas, solange man den Finger weiterzieht, dazu spielt eine
+Spieluhr, und wo es war, hat die Karte wieder Farbe. An Orten geht ein Licht an, auf dem See schwimmt eine Ente. Ein Zeichen kommt auf der Karte
+nicht vor: Es gehört an die obere Kante, wo die Karte abgeschnitten ist. Danach klemmt unter dem Rahmen ein Stück Papier, das man herunterzieht.
+Regeln: `landkarte_spiel.dart`, Bilder: `bild/landkarte.dart`. Die Karte ist 64 breit und 58 hoch, die Berge reichen bis etwa 18.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeichen` | drei bis acht: `id`, `art` (Linien: `zug`, `wanderer`, `boot`, `seilbahn`; Orte: `huette`, `ente`, `kirche`, `hirsch`), `wo` (`x,y;x,y;…`: bei Linien der Weg vom Anfang bis zum Ende, sonst jeder Ort; fehlt bei genau einem), `text` (was in der Legende steht; auf dem Schild steht davon, was hinter dem Doppelpunkt und vor dem Komma kommt), `da` (wenn es seinen Platz hat) |
+| `ort` | `x,y,Name` eines Punktes auf der Karte |
+| `wald` | `x,y,r;…`, wo die Bäume dicht stehen |
+| `samen` | freiwillig: eine andere Landschaft |
+| `anfang`, `falsch`, `nirgends`, `rest`, `fetzen`, `fertig` | am Anfang, an der falschen Stelle, das übrige Zeichen irgendwo auf der Karte, wenn nur noch dieses fehlt, wenn etwas unter dem Rahmen klemmt, am Ende |
+| `wort` | was auf dem Stück Papier steht |
+
 ## `stoppuhr`: wer geht wem hinterher?
 
 Eine Wand voller Uhren, ein Fenster zur Kirche, ein Tisch mit Radio und Telefon, und vorn eine große Stoppuhr. Eine Viertelstunde nach der

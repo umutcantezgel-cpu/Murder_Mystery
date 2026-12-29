@@ -853,6 +853,27 @@ const faehrteSzene = <String, Object?>{
   ],
 };
 
+const landkarteSzene = <String, Object?>{
+  'handgriff': 'landkarte',
+  'id': 'landkarte',
+  'titel': 'Fünf Zeichen',
+  'auftrag': 'Leg jedes Zeichen an seinen Platz.',
+  'anfang': 'Fast alles ist verblasst.',
+  'ort': '33,49,Unterschartental',
+  'wald': '12,32,12;10,46,9',
+  'wort': 'höhe',
+  'nirgends': 'Hier fährt nichts mit Kästchen.',
+  'rest': 'Eins bleibt übrig.',
+  'fetzen': 'Da klemmt etwas.',
+  'zeichen': [
+    {'id': 'bahn', 'art': 'zug', 'wo': '65,18;56,21;50,28;55,35;48,40;40,42;35,48', 'text': 'Dicke Linie: Eisenbahn', 'da': 'Endstation.'},
+    {'id': 'weg', 'art': 'wanderer', 'wo': '31,49;25,45;20,40;13,39;9,33;14,27;12,20', 'text': 'Gestrichelt: Wanderweg', 'da': 'In den Wald.'},
+    {'id': 'haus', 'art': 'huette', 'wo': '22,32;40,24', 'text': 'Kleines Haus: Schutzhütte', 'da': 'Zwei Lichter.'},
+    {'id': 'kasten', 'art': 'seilbahn', 'text': 'Mit Kästchen: Materialseilbahn', 'da': 'Über die Kante.'},
+    {'id': 'ente', 'art': 'ente', 'wo': '52,49', 'text': 'Ente: Badesee, geschlossen', 'da': 'Sie ist da.'},
+  ],
+};
+
 const stoppuhrSzene = <String, Object?>{
   'handgriff': 'stoppuhr',
   'id': 'stoppuhr',

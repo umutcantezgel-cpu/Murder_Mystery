@@ -43,6 +43,7 @@ import 'kochen.dart';
 import 'krapfen.dart';
 import 'kurve.dart';
 import 'lampen.dart';
+import 'landkarte.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
@@ -208,6 +209,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zweimonde => ZweiMonde(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.faehrte => Faehrte(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stoppuhr => Stoppuhr(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.landkarte => Landkarte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

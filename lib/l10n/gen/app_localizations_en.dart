@@ -16716,6 +16716,49 @@ class LEn extends L {
       'This is what all the others are set by.';
 
   @override
+  String get handgriff_landkarte_auftrag =>
+      'Put every symbol where it belongs.';
+
+  @override
+  String get handgriff_landkarte_hilfe =>
+      'Drag a symbol onto the map, to the place where you can find it again.';
+
+  @override
+  String get handgriff_landkarte_nimm => 'Pick up the next symbol.';
+
+  @override
+  String get handgriff_landkarte_wohin => 'Where on the map can you find this?';
+
+  @override
+  String get handgriff_landkarte_fahr =>
+      'Keep dragging, all the way along the line.';
+
+  @override
+  String get handgriff_landkarte_falsch => 'Something else is drawn here.';
+
+  @override
+  String get handgriff_landkarte_leer => 'Nothing is drawn here.';
+
+  @override
+  String get handgriff_landkarte_nirgends =>
+      'This is nowhere to be found on this map.';
+
+  @override
+  String get handgriff_landkarte_nochmal => 'There is another one of these.';
+
+  @override
+  String get handgriff_landkarte_rest =>
+      'One symbol is left over. Drag it to where the map has been cut off.';
+
+  @override
+  String get handgriff_landkarte_fetzen =>
+      'Something is stuck under the frame. Pull it down.';
+
+  @override
+  String get handgriff_landkarte_tipp =>
+      'This symbol belongs where it is glowing.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

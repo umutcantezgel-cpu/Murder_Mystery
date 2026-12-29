@@ -26993,6 +26993,78 @@ abstract class L {
   /// **'Danach richten sich alle anderen.'**
   String get handgriff_stoppuhr_tipp_wem;
 
+  /// Zeichen der Legende auf eine alte Karte legen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg jedes Zeichen dorthin, wo es hingehört.'**
+  String get handgriff_landkarte_auftrag;
+
+  /// Erste Hilfe bei der alten Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.'**
+  String get handgriff_landkarte_hilfe;
+
+  /// Kein Zeichen in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm das nächste Zeichen.'**
+  String get handgriff_landkarte_nimm;
+
+  /// Ein Zeichen in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wo auf der Karte findest du das wieder?'**
+  String get handgriff_landkarte_wohin;
+
+  /// Etwas fährt oder geht auf einer Linie der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh weiter, immer die Linie entlang.'**
+  String get handgriff_landkarte_fahr;
+
+  /// Ein Zeichen liegt an der falschen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas anderes eingezeichnet.'**
+  String get handgriff_landkarte_falsch;
+
+  /// Ein Zeichen liegt im Leeren
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist nichts eingezeichnet.'**
+  String get handgriff_landkarte_leer;
+
+  /// Das übrige Zeichen, irgendwo auf der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt es auf dieser Karte nirgends.'**
+  String get handgriff_landkarte_nirgends;
+
+  /// Eines von mehreren gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Davon gibt es noch eins.'**
+  String get handgriff_landkarte_nochmal;
+
+  /// Nur das übrige Zeichen fehlt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.'**
+  String get handgriff_landkarte_rest;
+
+  /// Ein Stück Papier klemmt oben im Rahmen
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Rahmen klemmt etwas. Zieh es herunter.'**
+  String get handgriff_landkarte_fetzen;
+
+  /// Tipp bei der alten Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Zeichen gehört dorthin, wo es leuchtet.'**
+  String get handgriff_landkarte_tipp;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
