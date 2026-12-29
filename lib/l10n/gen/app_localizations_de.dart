@@ -18191,4 +18191,132 @@ class LDe extends L {
   @override
   String get kasse_spruch_wieder =>
       'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
+
+  @override
+  String get schach_frage => 'Eine Partie Schach?';
+
+  @override
+  String get schach_frage_weiter => 'Spielen wir unsere Partie weiter?';
+
+  @override
+  String get schach_frage_heft => 'Zeigen Sie mir die Schachecke?';
+
+  @override
+  String get schach_ecke => 'Die Schachecke';
+
+  @override
+  String schach_nummer(int n, int alle) {
+    return 'Nummer $n von $alle';
+  }
+
+  @override
+  String schach_matt_in(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Weiß zieht und setzt in $n Zügen matt.',
+      one: 'Weiß zieht und setzt sofort matt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schach_naechste => 'Nächste Aufgabe';
+
+  @override
+  String get schach_noch => 'Noch eine Partie';
+
+  @override
+  String get schach_rat => 'Um Rat fragen';
+
+  @override
+  String get schach_zurueck => 'Zug zurücknehmen';
+
+  @override
+  String get schach_figuren => 'So ziehen die Figuren';
+
+  @override
+  String get schach_aufgeben => 'Aufgeben';
+
+  @override
+  String get schach_aufstehen => 'Aufstehen';
+
+  @override
+  String get schach_stehen_lassen => 'Später weiterspielen';
+
+  @override
+  String schach_dran(String farbe) {
+    String _temp0 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'Du bist am Zug, mit den hellen Figuren.',
+      'other': 'Du bist am Zug, mit den dunklen Figuren.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String schach_denkt(String name) {
+    return '$name denkt nach.';
+  }
+
+  @override
+  String get schach_im_schach => 'Schach! Bring deinen König in Sicherheit.';
+
+  @override
+  String get schach_matt_gewonnen => 'Schachmatt. Du hast gewonnen.';
+
+  @override
+  String schach_matt_verloren(String name) {
+    return 'Schachmatt. $name hat gewonnen.';
+  }
+
+  @override
+  String get schach_patt =>
+      'Patt. Niemand kann mehr ziehen, also gewinnt niemand.';
+
+  @override
+  String get schach_zuwenig =>
+      'Unentschieden. Mit so wenigen Figuren setzt niemand mehr matt.';
+
+  @override
+  String get schach_dreimal =>
+      'Unentschieden. Dieselbe Stellung stand jetzt dreimal auf dem Brett.';
+
+  @override
+  String get schach_lange =>
+      'Unentschieden. Fünfzig Züge lang wurde nichts geschlagen.';
+
+  @override
+  String get schach_abgebrochen => 'Diese Partie ist zu Ende.';
+
+  @override
+  String schach_bilanz(int siege, int niederlagen, int remis) {
+    return 'Gewonnen $siege, verloren $niederlagen, unentschieden $remis';
+  }
+
+  @override
+  String get schach_verwandeln => 'Was wird aus dem Bauern?';
+
+  @override
+  String get schach_brett => 'Schachbrett';
+
+  @override
+  String schach_stein(String figur, String farbe, String feld) {
+    String _temp0 = intl.Intl.selectLogic(figur, {
+      'bauer': 'Bauer',
+      'springer': 'Springer',
+      'laeufer': 'Läufer',
+      'turm': 'Turm',
+      'dame': 'Dame',
+      'other': 'König',
+    });
+    String _temp1 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'hell',
+      'other': 'dunkel',
+    });
+    return '$_temp0, $_temp1, $feld';
+  }
+
+  @override
+  String get schach_sonderregeln =>
+      'Rochade: Stehen König und Turm noch am Anfang und ist zwischen ihnen frei, darf der König zwei Felder auf den Turm zu, und der Turm springt über ihn. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen, als wäre er nur eines gegangen.';
 }

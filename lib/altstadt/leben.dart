@@ -6,13 +6,18 @@ import '../beschattung/auftrag.dart' show Zeile;
 import '../game/scene/figure_painter.dart' show fnv32;
 import '../klang/stadtklang.dart';
 import 'faelle.dart';
+import 'schach.dart';
 import 'stadt.dart';
 import 'stand.dart';
 
 /// Ein Gespräch: Zeilen, danach Antworten oder einfach das Ende.
 class Gespraech {
-  Gespraech(this.zeilen, {this.antworten = const [], this.danach, this.schatten});
+  Gespraech(this.zeilen, {this.antworten = const [], this.danach, this.schatten}) : schach = null;
+
+  /// Statt zu reden, setzt man sich mit [wer] ans Schachbrett.
+  Gespraech.amBrett(String wer) : zeilen = const [], antworten = const [], danach = null, schatten = null, schach = wer;
   final List<Zeile> zeilen;
+  final String? schach;
 
   /// Zur letzten Zeile gibt es einen Schattenriss zu sehen: `hut`, `muetze`, …
   final String? schatten;
@@ -297,6 +302,8 @@ class Stadtleben extends ChangeNotifier {
     if (!nurZeigen) ...[
       ...faelle.antworten(wer),
       if (bitteVon(wer) case final g?) Antwort(sprueche.helfen, () => _bitte(g)),
+      if (Schachheft.spieler.contains(wer)) Antwort(stand.schach.partie?.gegner == wer ? sprueche.schachWeiter : sprueche.schach, () => Gespraech.amBrett(wer)),
+      if (wer == Schachheft.kiosk) Antwort(sprueche.schachheft, () => Gespraech.amBrett(wer)),
     ],
     if (stand.tasche.any(stadt.fundsachen.containsKey)) Antwort(sprueche.zeigen, () => _zeige(wer), leise: true),
     Antwort(sprueche.gehen, () => null, leise: true),
@@ -432,7 +439,9 @@ class Stadtsprueche {
   const Stadtsprueche({
     required this.fallAnnehmen, required this.fallFangAn, required this.fallGesehen, required this.fallWoWaren, required this.fallSieWaren, required this.fallSicher, required this.fallJa, required this.fallNochNicht,
     required this.fallSpurAuftrag, required this.fallZuHause, required this.fallWartet, required this.und,
-    required this.helfen, required this.zeigen, required this.gehen, required this.annehmen, required this.spaeter, required this.gehoertIhnen, required this.keineZeit, required this.abwinken});
+    required this.helfen, required this.zeigen, required this.gehen, required this.annehmen, required this.spaeter, required this.gehoertIhnen, required this.keineZeit, required this.abwinken,
+    required this.schach, required this.schachWeiter, required this.schachheft});
+  final String schach, schachWeiter, schachheft;
   final String helfen, zeigen, gehen, annehmen, spaeter, gehoertIhnen, keineZeit;
   final List<String> abwinken;
 

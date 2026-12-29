@@ -29248,6 +29248,180 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.'**
   String get kasse_spruch_wieder;
+
+  /// Antwort im Gespräch in der Altstadt: sich zusammen ans Schachbrett setzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Partie Schach?'**
+  String get schach_frage;
+
+  /// Antwort im Gespräch: eine angefangene Schachpartie fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen wir unsere Partie weiter?'**
+  String get schach_frage_weiter;
+
+  /// Antwort im Gespräch mit der Kioskfrau: Schachaufgaben in ihrem Rätselheft lösen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigen Sie mir die Schachecke?'**
+  String get schach_frage_heft;
+
+  /// Name der Seite mit Schachaufgaben im Rätselheft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schachecke'**
+  String get schach_ecke;
+
+  /// Welche Schachaufgabe gerade dran ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {alle}'**
+  String schach_nummer(int n, int alle);
+
+  /// Schachaufgabe: in so vielen Zügen matt setzen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Weiß zieht und setzt sofort matt.} other{Weiß zieht und setzt in {n} Zügen matt.}}'**
+  String schach_matt_in(int n);
+
+  /// Knopf: die nächste Schachaufgabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Aufgabe'**
+  String get schach_naechste;
+
+  /// Knopf nach einer Schachpartie: gleich noch eine spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Partie'**
+  String get schach_noch;
+
+  /// Knopf beim Schach: einen guten Zug gezeigt bekommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Um Rat fragen'**
+  String get schach_rat;
+
+  /// Knopf beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug zurücknehmen'**
+  String get schach_zurueck;
+
+  /// Knopf und Überschrift: Regeln für Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'So ziehen die Figuren'**
+  String get schach_figuren;
+
+  /// Knopf beim Schach: die Partie aufgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeben'**
+  String get schach_aufgeben;
+
+  /// Knopf: das Schachbrett verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get schach_aufstehen;
+
+  /// Knopf: das Schachbrett verlassen, die Partie bleibt stehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Später weiterspielen'**
+  String get schach_stehen_lassen;
+
+  /// Beim Schach: der Spieler ist an der Reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'{farbe, select, weiss{Du bist am Zug, mit den hellen Figuren.} other{Du bist am Zug, mit den dunklen Figuren.}}'**
+  String schach_dran(String farbe);
+
+  /// Beim Schach: der Gegner ist an der Reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} denkt nach.'**
+  String schach_denkt(String name);
+
+  /// Beim Schach: der eigene König ist bedroht.
+  ///
+  /// In de, this message translates to:
+  /// **'Schach! Bring deinen König in Sicherheit.'**
+  String get schach_im_schach;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt. Du hast gewonnen.'**
+  String get schach_matt_gewonnen;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt. {name} hat gewonnen.'**
+  String schach_matt_verloren(String name);
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Patt. Niemand kann mehr ziehen, also gewinnt niemand.'**
+  String get schach_patt;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Mit so wenigen Figuren setzt niemand mehr matt.'**
+  String get schach_zuwenig;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Dieselbe Stellung stand jetzt dreimal auf dem Brett.'**
+  String get schach_dreimal;
+
+  /// Ende einer Schachpartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Unentschieden. Fünfzig Züge lang wurde nichts geschlagen.'**
+  String get schach_lange;
+
+  /// Nach dem Aufgeben beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Partie ist zu Ende.'**
+  String get schach_abgebrochen;
+
+  /// Bilanz mit einem Schachgegner.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen {siege}, verloren {niederlagen}, unentschieden {remis}'**
+  String schach_bilanz(int siege, int niederlagen, int remis);
+
+  /// Beim Schach: Auswahl, wenn ein Bauer die letzte Reihe erreicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wird aus dem Bauern?'**
+  String get schach_verwandeln;
+
+  /// Für Bildschirmleser.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachbrett'**
+  String get schach_brett;
+
+  /// Für Bildschirmleser: eine Schachfigur und ihr Feld.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur, select, bauer{Bauer} springer{Springer} laeufer{Läufer} turm{Turm} dame{Dame} other{König}}, {farbe, select, weiss{hell} other{dunkel}}, {feld}'**
+  String schach_stein(String figur, String farbe, String feld);
+
+  /// Besondere Regeln beim Schach.
+  ///
+  /// In de, this message translates to:
+  /// **'Rochade: Stehen König und Turm noch am Anfang und ist zwischen ihnen frei, darf der König zwei Felder auf den Turm zu, und der Turm springt über ihn. Erreicht ein Bauer die letzte Reihe, wird er zu einer anderen Figur. Zieht ein Bauer zwei Felder an einem fremden Bauern vorbei, darf der ihn gleich im nächsten Zug schlagen, als wäre er nur eines gegangen.'**
+  String get schach_sonderregeln;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

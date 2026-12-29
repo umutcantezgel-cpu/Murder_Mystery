@@ -1,0 +1,403 @@
+{
+ "gegner": [
+  {
+   "id": "timo",
+   "stufe": 1,
+   "art": "Is still learning, but loves to explain",
+   "start": [
+    "I have Grandpa’s board. Two pawns are missing, so we will use buttons. No, wait, they were in my shoe.",
+    "I can do everything already. Except losing, I am still practising that.",
+    "Today I am going to win. Mila dreamed it."
+   ],
+   "denkt": [
+    "Wait. I am calculating. Four.",
+    "Do not look where I am looking!",
+    "He tilts his head so far that his cap falls off. He is not wearing a cap."
+   ],
+   "schlaegt": [
+    "Gotcha!",
+    "Well, it was in the way.",
+    "I will put it with the others so it is not lonely."
+   ],
+   "verliert": [
+    "Oh, bother.",
+    "It wanted to go home anyway.",
+    "That was on purpose. I think."
+   ],
+   "dameweg": [
+    "The queen! Oh well. She needs the loo now."
+   ],
+   "schach": [
+    "Check! Am I allowed to shout it? CHECK!",
+    "Your king has a problem. I am the problem."
+   ],
+   "imschach": [
+    "Oh. My king has to pop out.",
+    "Run, king, run!"
+   ],
+   "zurueck": [
+    "Go on, take it back. I always do that when nobody is looking."
+   ],
+   "rat": [
+    "Shall I help you? But only if I still win.",
+    "That one! I would use that one."
+   ],
+   "gewonnen": [
+    "Checkmate. That means we play again.",
+    "You won, but I had the nicer moves."
+   ],
+   "verloren": [
+    "I won! I beat a detective! Nobody is going to believe me again.",
+    "He runs once round the fountain and comes back out of breath."
+   ],
+   "remis": [
+    "A draw? Then we both won. That is how it works with me."
+   ],
+   "aufgegeben": [
+    "Giving up does not count as losing. It counts as dinner time."
+   ],
+   "geschichten": [
+    [
+     "Grandpa said in chess you always have to think three moves ahead. But I think of trams. Of the One, the Two and the Four.",
+     "And the Three?",
+     "That one does not come any more. Everybody knows that. Except the professor, but we are not telling him."
+    ],
+    [
+     "Mila plays too. But with her the pieces talk. Yesterday the bishop married the rook, and that was the end of the game.",
+     "Who won?",
+     "The wedding."
+    ],
+    [
+     "I used to knock the board over when I lost. Grandpa would set everything up again. Very slowly. Every single piece.",
+     "He straightens the king, which is already straight.",
+     "Now I set them up. And he watches. From where he is now."
+    ]
+   ]
+  },
+  {
+   "id": "wieland",
+   "stufe": 2,
+   "art": "Plays as a pair: with his dachshund",
+   "start": [
+    "A game? With pleasure. Baron commands the black pieces. I only move them.",
+    "Take a seat. Baron, our guest begins. Sede.",
+    "Alea iacta est. That is about dice, admittedly, but it sounds so good."
+   ],
+   "denkt": [
+    "Baron asks for a moment.",
+    "The dachshund looks at the board for a long time. Then he yawns. Mr Wieland nods.",
+    "Festina lente."
+   ],
+   "schlaegt": [
+    "I beg your pardon. That was Baron’s idea.",
+    "Veni, vidi. You know the rest.",
+    "He never fetches anything otherwise."
+   ],
+   "verliert": [
+    "O tempora.",
+    "Baron, we talked about this.",
+    "A sacrifice. I hope."
+   ],
+   "dameweg": [
+    "The queen. Baron stands up and sits down again. He never shows more emotion than that."
+   ],
+   "schach": [
+    "Check. Baron wags his tail. Once.",
+    "Check, if you will allow me."
+   ],
+   "imschach": [
+    "Aha. We shall have to step aside a little.",
+    "Come along, Baron. You too, king."
+   ],
+   "zurueck": [
+    "By all means. Errare humanum est. Dogs are never wrong, that is what makes them so exhausting."
+   ],
+   "rat": [
+    "May an old teacher whisper the answer?",
+    "Baron keeps looking over there. I am sure it means something."
+   ],
+   "gewonnen": [
+    "Mate. Our congratulations. Baron will give you his paw. No. He is thinking it over.",
+    "You win! Sit down, very good."
+   ],
+   "verloren": [
+    "Mate. Baron wishes to stress that it was close. It was not, but he is polite.",
+    "Vicimus! He gets the bigger half of the cheese today."
+   ],
+   "remis": [
+    "A draw. The Romans would have shaken hands. Baron thinks it is time to go home."
+   ],
+   "aufgegeben": [
+    "An honourable retreat. Xenophon wrote seven books about one."
+   ],
+   "geschichten": [
+    [
+     "My pupils once asked me what Latin is good for. I said: nothing. It is the only subject where nothing has to be good for anything.",
+     "And what did they say?",
+     "When I retired they gave me a chess set. With a card: “Also good for nothing.”"
+    ],
+    [
+     "My wife never played. But she always stood behind me and breathed out very quietly whenever I was about to make a mistake.",
+     "And now?",
+     "He looks down at the dachshund.",
+     "Now he sighs. He has it from her."
+    ],
+    [
+     "Her name was Elfriede. I always handed her the queen and said: you may do anything. So she took the queen and put it on the windowsill. In the sun.",
+     "Is it still there?",
+     "Baron and I have been playing with a salt cellar for four years."
+    ]
+   ]
+  },
+  {
+   "id": "anton",
+   "stufe": 3,
+   "art": "Likes to play as long as the tram is not coming",
+   "start": [
+    "But gladly. We still have time. Line three is not here yet.",
+    "Sixty-four squares. That is how many stars you can see from here when the lamp is off.",
+    "Have we played before? Then you know my mistakes. I am afraid I do not."
+   ],
+   "denkt": [
+    "Has the tram been yet? Oh, it is my turn.",
+    "One moment. The answer is on its way, it just needs a while. Like starlight.",
+    "He looks for his glasses and finds them on his nose."
+   ],
+   "schlaegt": [
+    "There. A small eclipse.",
+    "It is out of sight now. That does not mean it is gone.",
+    "Forgive me. It was in my orbit."
+   ],
+   "verliert": [
+    "Oh. I did not see that one coming. And I have been looking all my life.",
+    "What was its name? Never mind. It was brave.",
+    "Stars set too. The next evening they are back."
+   ],
+   "dameweg": [
+    "The queen. Well. Then I shall wait for the next one. I am good at waiting."
+   ],
+   "schach": [
+    "Check. I hope I am not intruding.",
+    "Check. It came to me suddenly, like a comet."
+   ],
+   "imschach": [
+    "A check, indeed. Then we shall move along a little.",
+    "The king is cold anyway. Exercise will do him good."
+   ],
+   "zurueck": [
+    "Take it back? Naturally. I have already forgotten what you just played."
+   ],
+   "rat": [
+    "If I may point something out: up there, to the left of the rook, something is shining.",
+    "Look a little to one side. That is how you find the faint stars."
+   ],
+   "gewonnen": [
+    "Mate! Splendid. I shall write that down. Where is my pen? Ah, I am writing with it.",
+    "You have won, and the tram has still not come. A perfect afternoon."
+   ],
+   "verloren": [
+    "Mate, I believe. You had better check.",
+    "I won? Me? I must tell my wife."
+   ],
+   "remis": [
+    "A draw. Like day and night in March."
+   ],
+   "aufgegeben": [
+    "You have to go? Is that your tram? Give my regards to whomever you meet."
+   ],
+   "geschichten": [
+    [
+     "Do you know what a black hole is? A star that will not let anyone leave. I had colleagues like that.",
+     "He laughs so hard that his scarf laughs too."
+    ],
+    [
+     "I once discovered a minor planet. A very minor one. You were allowed to name it.",
+     "What is it called?",
+     "“Half past six.” The committee asked twice whether I was sure."
+    ],
+    [
+     "She was better than me, my wife. In forty years I won twice. Once she had a fever.",
+     "And the other time?",
+     "He looks along the rails.",
+     "That time she wanted me to be in a good mood. She had left her queen standing there and pretended to look out of the window. I never told her I knew."
+    ]
+   ]
+  },
+  {
+   "id": "oskar",
+   "stufe": 4,
+   "art": "Used to be a tram driver. Plays by the canal, usually against himself",
+   "start": [
+    "A game? With somebody? Push the rook aside, then it will fit on the bench.",
+    "Good. So far the same man has always won here. I was also the one who lost.",
+    "All aboard, please."
+   ],
+   "denkt": [
+    "Shh. The bishop is thinking.",
+    "He looks at the water as if the same game were lying there again.",
+    "The signal is at stop. Just a moment."
+   ],
+   "schlaegt": [
+    "Last stop. All change.",
+    "I will take that one along.",
+    "I am sorry. I say that every time, and every time I mean it."
+   ],
+   "verliert": [
+    "Hm. I should have seen that. Thirty-one years with a clear view ahead, and then this.",
+    "A good move. I do not say that often. I do not say anything often.",
+    "And what of it."
+   ],
+   "dameweg": [
+    "The queen. All right. The board is growing quieter."
+   ],
+   "schach": [
+    "Check. Please stand clear.",
+    "Check. In all friendliness."
+   ],
+   "imschach": [
+    "That struck home. The king is changing trams.",
+    "Aha. A diversion."
+   ],
+   "zurueck": [
+    "Take it back. I once insisted on a move like that. It took eleven years."
+   ],
+   "rat": [
+    "I am not saying anything. But if I were, I would be looking over there.",
+    "On rails there would be only one way now. Here too."
+   ],
+   "gewonnen": [
+    "Mate. I saw it three moves ago and wanted to know whether you would see it too. Lovely.",
+    "He lays the king on its side, very gently, as if it had fallen asleep."
+   ],
+   "verloren": [
+    "Mate. You played well. I have only practised longer, and always with the most difficult opponent.",
+    "Mate. Stay where you are. It is still light."
+   ],
+   "remis": [
+    "A draw. Two people who both stay seated. There are worse afternoons."
+   ],
+   "aufgegeben": [
+    "Next stop: next time."
+   ],
+   "geschichten": [
+    [
+     "I drove the last run of line three. There was only one woman on board. I rang the bell at every stop, although nobody was standing there.",
+     "Why?",
+     "So that the stops would know."
+    ],
+    [
+     "I have written down all the games I played here against myself. Nine notebooks.",
+     "Who is ahead?",
+     "The one on the left side of the bench. He has the sun behind him."
+    ],
+    [
+     "Today, for the first time, I am writing two names in the notebook. Yours and mine.",
+     "He writes slowly. Then he blows on the ink, for much longer than he needs to.",
+     "It looks good. Do you not think? Side by side like that."
+    ]
+   ]
+  },
+  {
+   "id": "martha",
+   "stufe": 5,
+   "art": "Taught mathematics and usually wins",
+   "start": [
+    "Sit up straight. And do not be afraid. Fear is bad at sums.",
+    "A game? Lovely. You may giggle when something works out.",
+    "I am not playing against you. I am playing with you. I shall win all the same."
+   ],
+   "denkt": [
+    "One moment. This works out.",
+    "She giggles quietly. That is not a good sign.",
+    "I know already. I only did not want to rush the moment."
+   ],
+   "schlaegt": [
+    "Minus one.",
+    "That one has been left over for a while.",
+    "You took your eyes off it. It happens to the best, and exactly once."
+   ],
+   "verliert": [
+    "Well, well. Full marks.",
+    "I put that one there for you. Or did I? Check your working.",
+    "Hm. That was not in my formula."
+   ],
+   "dameweg": [
+    "The queen. Very good. Now it is getting interesting, for both of us."
+   ],
+   "schach": [
+    "Check. Proof by looking.",
+    "Check. Take your time. I have tea."
+   ],
+   "imschach": [
+    "A check! How lively.",
+    "I was hoping for that. As they say."
+   ],
+   "zurueck": [
+    "You did not move it. You were only comforting it. That does not count."
+   ],
+   "rat": [
+    "You know it. You just do not dare. There.",
+    "Start with what you are sure of. It is the same with every problem."
+   ],
+   "gewonnen": [
+    "Mate. I have lost. Let me say that again, I have had so little practice: I have lost.",
+    "She laughs so loudly that a window opens in Domgasse."
+   ],
+   "verloren": [
+    "Mate. A gold star for move eleven. It was almost right.",
+    "I do not lose. I teach. And you pay attention."
+   ],
+   "remis": [
+    "A draw. Both sides equal. That is the whole idea of an equation."
+   ],
+   "aufgegeben": [
+    "You may put a problem down. You only have to pick it up again."
+   ],
+   "geschichten": [
+    [
+     "There was once a boy in the third row who could not do sums. But every day he wiped the board before I came in. In circles. You could still see them when the sun was low.",
+     "What became of him?",
+     "He makes pretzels. Very round ones."
+    ],
+    [
+     "I have giggled at sums since I was six. My father said it was not proper, a sum was not a joke.",
+     "I said: but it is. You wait, and at the end something comes out that nobody had counted on."
+    ],
+    [
+     "For eleven years I did not play at a table with anyone. I thought it was the others’ fault.",
+     "She puts a white pawn back on E four and lets her finger rest on it for a moment.",
+     "It is only a game. I told every child that for thirty-eight years. I ought to have listened once."
+    ]
+   ]
+  }
+ ],
+ "lehre": {
+  "bauer": "The pawn walks straight ahead, two steps on its first go. It may only capture diagonally. Nobody knows why.",
+  "springer": "The horse! Two forward, one to the side. And it can jump over everybody.",
+  "laeufer": "The bishop only runs diagonally. He is always in a hurry.",
+  "turm": "The rook goes straight, as far as it likes. Like the tram.",
+  "dame": "The queen can do everything. Except jump.",
+  "koenig": "The king only goes one step. When he has nowhere left to go, it is over. You have to look after him like a little sister."
+ },
+ "heft": {
+  "wer": "berta",
+  "start": [
+   "The chess corner, page twelve. White moves and wins. If you work it out, do not tell me. I buy the magazine myself.",
+   "Another one? If you like. But the magazine stays on the counter, people read along.",
+   "Mrs Lund solved the last one while counting her change. Just so you know."
+  ],
+  "richtig": [
+   "Mate! And I could have sworn it was the rook.",
+   "Correct. It says so at the back, I looked.",
+   "Bravo. You get a pretzel for that. A crooked one.",
+   "The gentleman behind you clapped. Very quietly, but I heard it."
+  ],
+  "falsch": [
+   "He slips away like that. Once more from the top.",
+   "Almost. The king still has a bolt-hole.",
+   "That was my first thought too. That is exactly why they put it in."
+  ],
+  "vierzehn": "Number fourteen. I will tell you now: the answer at the back of the magazine is wrong. But there is one.",
+  "fertig": "That was the last one. You have solved the whole magazine. I am going to hang you up next to the till. Your name, I mean."
+ }
+}

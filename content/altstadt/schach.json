@@ -1,0 +1,403 @@
+{
+ "gegner": [
+  {
+   "id": "timo",
+   "stufe": 1,
+   "art": "Lernt es gerade, erklärt es aber gern",
+   "start": [
+    "Ich habe das Brett von Opa. Zwei Bauern fehlen, da nehmen wir Knöpfe. Nein, doch nicht, sie waren im Schuh.",
+    "Ich kann schon alles. Außer verlieren, das übe ich noch.",
+    "Heute gewinne ich. Mila hat es geträumt."
+   ],
+   "denkt": [
+    "Moment. Ich rechne. Vier.",
+    "Nicht gucken, wo ich hingucke!",
+    "# Er legt den Kopf so schief, dass die Mütze herunterfällt. Er hat gar keine Mütze auf."
+   ],
+   "schlaegt": [
+    "Happs!",
+    "Der war aber auch im Weg.",
+    "Den setze ich zu den anderen, dann ist er nicht allein."
+   ],
+   "verliert": [
+    "Ach Menno.",
+    "Der wollte sowieso nach Hause.",
+    "Das war mit Absicht. Glaube ich."
+   ],
+   "dameweg": [
+    "Die Dame! Na gut. Sie muss jetzt aufs Klo."
+   ],
+   "schach": [
+    "Schach! Darf ich das laut rufen? SCHACH!",
+    "Ihr König hat ein Problem. Ich bin das Problem."
+   ],
+   "imschach": [
+    "Oh. Mein König muss kurz weg.",
+    "Rennen, König, rennen!"
+   ],
+   "zurueck": [
+    "Machen Sie ruhig zurück. Ich mache das auch immer, wenn keiner guckt."
+   ],
+   "rat": [
+    "Soll ich Ihnen helfen? Aber nur, wenn ich trotzdem gewinne.",
+    "Den da! Den würde ich nehmen."
+   ],
+   "gewonnen": [
+    "Schachmatt. Das heißt, wir spielen noch mal.",
+    "Sie haben gewonnen, aber ich hatte die schöneren Züge."
+   ],
+   "verloren": [
+    "Gewonnen! Ich habe einen Detektiv besiegt! Das glaubt mir wieder keiner.",
+    "# Er rennt einmal um den Brunnen und kommt außer Atem zurück."
+   ],
+   "remis": [
+    "Unentschieden? Dann haben wir beide gewonnen. So geht das bei mir."
+   ],
+   "aufgegeben": [
+    "Aufgeben gilt nicht als Verlieren. Es gilt als Abendessen."
+   ],
+   "geschichten": [
+    [
+     "Opa hat gesagt, beim Schach muss man immer drei Züge vorausdenken. Ich denke immer an drei Züge. An die Eins, die Zwei und die Vier.",
+     "> Und die Drei?",
+     "Die kommt nicht mehr. Das weiß doch jeder. Außer dem Professor, aber dem sagen wir es nicht."
+    ],
+    [
+     "Mila spielt auch mit. Aber bei ihr reden die Figuren. Gestern hat der Läufer den Turm geheiratet, und dann war die Partie vorbei.",
+     "> Wer hat gewonnen?",
+     "Die Hochzeit."
+    ],
+    [
+     "Früher habe ich das Brett umgeworfen, wenn ich verloren habe. Opa hat dann alles wieder aufgestellt. Ganz langsam. Jede Figur.",
+     "# Er stellt den König gerade, der schon gerade steht.",
+     "Jetzt stelle ich sie auf. Er guckt dann zu. Von da, wo er jetzt ist."
+    ]
+   ]
+  },
+  {
+   "id": "wieland",
+   "stufe": 2,
+   "art": "Spielt zu zweit: mit seinem Dackel",
+   "start": [
+    "Eine Partie? Mit Vergnügen. Baron führt die schwarzen Steine. Ich bewege sie nur.",
+    "Setzen Sie sich. Baron, der Gast fängt an. Sede.",
+    "Alea iacta est. Das ist zwar ein Würfelspiel, aber es klingt so gut."
+   ],
+   "denkt": [
+    "Baron bittet um einen Augenblick.",
+    "# Der Dackel sieht lange auf das Brett. Dann gähnt er. Herr Wieland nickt.",
+    "Festina lente."
+   ],
+   "schlaegt": [
+    "Verzeihung. Das war Barons Idee.",
+    "Veni, vidi. Den Rest kennen Sie.",
+    "Er apportiert sonst nie etwas."
+   ],
+   "verliert": [
+    "O tempora.",
+    "Baron, wir hatten doch darüber gesprochen.",
+    "Ein Bauernopfer. Hoffe ich."
+   ],
+   "dameweg": [
+    "Die Dame. Baron steht auf und setzt sich wieder. Mehr Gefühl zeigt er nie."
+   ],
+   "schach": [
+    "Schach. Baron wedelt. Einmal.",
+    "Schach, wenn Sie gestatten."
+   ],
+   "imschach": [
+    "Aha. Da müssen wir ein wenig beiseite.",
+    "Baron, komm. Der König auch."
+   ],
+   "zurueck": [
+    "Aber bitte. Errare humanum est. Hunde irren sich nie, das macht sie so anstrengend."
+   ],
+   "rat": [
+    "Darf ein alter Lehrer etwas vorsagen?",
+    "Baron sieht die ganze Zeit dorthin. Das hat sicher etwas zu bedeuten."
+   ],
+   "gewonnen": [
+    "Matt. Wir gratulieren. Baron gibt Ihnen die Pfote. Nein. Er überlegt es sich.",
+    "Gewonnen! Setzen, sehr gut."
+   ],
+   "verloren": [
+    "Matt. Baron möchte betonen, dass es knapp war. Das stimmt nicht, aber er ist höflich.",
+    "Vicimus! Er bekommt heute die größere Hälfte vom Käse."
+   ],
+   "remis": [
+    "Remis. Von remittere, zurückschicken. Baron schickt uns nach Hause, meint er."
+   ],
+   "aufgegeben": [
+    "Ein ehrenvoller Rückzug. Xenophon hat darüber sieben Bücher geschrieben."
+   ],
+   "geschichten": [
+    [
+     "Meine Schüler haben mich einmal gefragt, wozu man Latein braucht. Ich habe gesagt: für nichts. Es ist das einzige Fach, in dem man nichts brauchen muss.",
+     "> Und was haben sie gesagt?",
+     "Sie haben mir zum Abschied ein Schachspiel geschenkt. Mit einer Karte: „Auch für nichts.“"
+    ],
+    [
+     "Meine Frau hat nie gespielt. Aber sie stand immer hinter mir und hat leise ausgeatmet, wenn ich einen Fehler machen wollte.",
+     "> Und jetzt?",
+     "# Er sieht zu dem Dackel hinunter.",
+     "Jetzt seufzt er. Er hat es von ihr."
+    ],
+    [
+     "Elfriede hieß sie. Auf dem Brett habe ich ihr immer die Dame gegeben und gesagt: Du darfst alles. Da hat sie die Dame genommen und mitten auf die Fensterbank gestellt. In die Sonne.",
+     "> Ist sie noch da?",
+     "Baron und ich spielen seit vier Jahren mit einem Salzstreuer."
+    ]
+   ]
+  },
+  {
+   "id": "anton",
+   "stufe": 3,
+   "art": "Spielt gern, solange die Bahn nicht kommt",
+   "start": [
+    "Aber gern. Wir haben ja noch Zeit. Die Linie drei ist noch nicht da.",
+    "Vierundsechzig Felder. So viele Sterne sehen Sie von hier, wenn die Laterne aus ist.",
+    "Haben wir schon einmal gespielt? Dann kennen Sie meine Fehler. Ich leider nicht."
+   ],
+   "denkt": [
+    "War die Bahn schon da? Ach so, ich bin dran.",
+    "Augenblick. Die Lösung ist unterwegs, sie braucht nur etwas. Wie das Licht.",
+    "# Er sucht seine Brille und findet sie auf der Nase."
+   ],
+   "schlaegt": [
+    "So. Eine kleine Finsternis.",
+    "Der ist jetzt außer Sichtweite. Weg ist er deshalb nicht.",
+    "Verzeihen Sie. Er stand auf meiner Umlaufbahn."
+   ],
+   "verliert": [
+    "Oh. Den habe ich nicht kommen sehen. Und ich habe mein Leben lang geschaut.",
+    "Wie hieß er noch? Gleichviel. Er war tapfer.",
+    "Auch Sterne gehen unter. Am nächsten Abend sind sie wieder da."
+   ],
+   "dameweg": [
+    "Die Dame. Nun. Dann warte ich eben auf die nächste. Warten kann ich."
+   ],
+   "schach": [
+    "Schach. Ich hoffe, ich störe nicht.",
+    "Schach. Es kam mir plötzlich, wie ein Komet."
+   ],
+   "imschach": [
+    "Ein Schach, wahrhaftig. Dann rücken wir ein wenig weiter.",
+    "Der König friert ohnehin. Bewegung tut ihm gut."
+   ],
+   "zurueck": [
+    "Zurück? Selbstverständlich. Ich habe schon vergessen, was Sie eben gezogen haben."
+   ],
+   "rat": [
+    "Wenn ich etwas zeigen darf: Dort oben, links vom Turm, leuchtet etwas.",
+    "Schauen Sie ein wenig daneben. So findet man die schwachen Sterne."
+   ],
+   "gewonnen": [
+    "Matt! Großartig. Das schreibe ich auf. Wo ist mein Stift? Ach, ich schreibe ja damit.",
+    "Sie haben gewonnen, und die Bahn war trotzdem nicht da. Ein vollkommener Nachmittag."
+   ],
+   "verloren": [
+    "Matt, glaube ich. Schauen Sie lieber noch einmal nach.",
+    "Gewonnen? Ich? Das muss ich meiner Frau erzählen."
+   ],
+   "remis": [
+    "Unentschieden. Wie Tag und Nacht im März."
+   ],
+   "aufgegeben": [
+    "Sie müssen los? Ist das Ihre Bahn? Grüßen Sie, wen immer Sie treffen."
+   ],
+   "geschichten": [
+    [
+     "Wissen Sie, was ein schwarzes Loch ist? Ein Stern, der niemanden mehr weglässt. Ich habe Kollegen gehabt, die waren so.",
+     "# Er lacht so, dass sein Schal mitlacht."
+    ],
+    [
+     "Ich habe einmal einen kleinen Planeten entdeckt. Einen sehr kleinen. Man durfte ihm einen Namen geben.",
+     "> Wie heißt er?",
+     "„Halb sieben.“ Die Kommission hat zweimal nachgefragt."
+    ],
+    [
+     "Sie war besser als ich, meine Frau. In vierzig Jahren habe ich zweimal gewonnen. Einmal hatte sie Fieber.",
+     "> Und das andere Mal?",
+     "# Er sieht die Schienen entlang.",
+     "Da wollte sie, dass ich gut gelaunt bin. Sie hatte die Dame stehen lassen und so getan, als sähe sie aus dem Fenster. Ich habe es ihr nie gesagt."
+    ]
+   ]
+  },
+  {
+   "id": "oskar",
+   "stufe": 4,
+   "art": "War Lokführer. Spielt am Kanal, sonst gegen sich selbst",
+   "start": [
+    "Eine Partie? Mit jemandem? Rücken Sie den Turm beiseite, dann passt es auf die Bank.",
+    "Gut. Bisher hat hier immer derselbe gewonnen. Ich war auch der, der verloren hat.",
+    "Einsteigen, bitte."
+   ],
+   "denkt": [
+    "Pst. Der Läufer denkt nach.",
+    "# Er sieht auf das Wasser, als läge die Partie dort noch einmal.",
+    "Signal steht auf Halt. Gleich."
+   ],
+   "schlaegt": [
+    "Endstation. Alle aussteigen.",
+    "Den nehme ich mit.",
+    "Es tut mir leid. Das sage ich jedes Mal, und ich meine es jedes Mal."
+   ],
+   "verliert": [
+    "Hm. Den hätte ich sehen müssen. Einunddreißig Jahre freie Sicht nach vorn, und dann das.",
+    "Ein guter Zug. Ich sage das nicht oft. Ich sage überhaupt nicht oft etwas.",
+    "Und wenn schon."
+   ],
+   "dameweg": [
+    "Die Dame. Gut. Es wird stiller auf dem Brett."
+   ],
+   "schach": [
+    "Schach. Bitte zurücktreten.",
+    "Schach. In aller Freundlichkeit."
+   ],
+   "imschach": [
+    "Das hat gesessen. Der König steigt um.",
+    "Aha. Umleitung."
+   ],
+   "zurueck": [
+    "Nehmen Sie ihn zurück. Ich habe einmal auf so einem Zug bestanden. Es hat elf Jahre gedauert."
+   ],
+   "rat": [
+    "Ich sage nichts. Aber wenn ich etwas sagte, sähe ich dorthin.",
+    "Auf Schienen gäbe es jetzt nur einen Weg. Hier auch."
+   ],
+   "gewonnen": [
+    "Matt. Ich habe es drei Züge vorher gesehen und wollte wissen, ob Sie es auch sehen. Schön.",
+    "# Er legt den König sehr behutsam auf die Seite, als wäre er eingeschlafen."
+   ],
+   "verloren": [
+    "Matt. Sie haben gut gespielt. Ich habe nur länger geübt, und immer mit dem schwierigsten Gegner.",
+    "Matt. Bleiben Sie sitzen. Es ist noch hell."
+   ],
+   "remis": [
+    "Unentschieden. Zwei, die beide sitzen bleiben. Es gibt schlechtere Nachmittage."
+   ],
+   "aufgegeben": [
+    "Nächster Halt: nächstes Mal."
+   ],
+   "geschichten": [
+    [
+     "Die letzte Fahrt der Linie drei bin ich gefahren. Es saß nur eine Frau darin. An jeder Haltestelle habe ich geklingelt, obwohl niemand stand.",
+     "> Warum?",
+     "Damit die Haltestellen es wissen."
+    ],
+    [
+     "Ich habe alle Partien aufgeschrieben, die ich hier gegen mich gespielt habe. Neun Hefte.",
+     "> Wer führt?",
+     "Der auf der linken Seite der Bank. Er hat die Sonne im Rücken."
+    ],
+    [
+     "Heute schreibe ich in das Heft zum ersten Mal zwei Namen. Ihren und meinen.",
+     "# Er schreibt langsam. Danach bläst er auf die Tinte, viel länger als nötig.",
+     "Es sieht gut aus. Finden Sie nicht? So nebeneinander."
+    ]
+   ]
+  },
+  {
+   "id": "martha",
+   "stufe": 5,
+   "art": "Hat Mathematik unterrichtet und gewinnt meistens",
+   "start": [
+    "Setzen Sie sich gerade hin. Und keine Angst. Angst rechnet schlecht.",
+    "Eine Partie? Schön. Sie dürfen kichern, wenn etwas aufgeht.",
+    "Ich spiele nicht gegen Sie. Ich spiele mit Ihnen. Gewinnen werde ich trotzdem."
+   ],
+   "denkt": [
+    "Augenblick. Das geht auf.",
+    "# Sie kichert leise. Das ist kein gutes Zeichen.",
+    "Ich weiß es schon. Ich wollte nur den Moment nicht drängen."
+   ],
+   "schlaegt": [
+    "Minus eins.",
+    "Der war schon lange übrig.",
+    "Sie haben ihn aus den Augen gelassen. Das passiert den Besten, und zwar genau einmal."
+   ],
+   "verliert": [
+    "Sieh an. Volle Punktzahl.",
+    "Den habe ich Ihnen hingestellt. Oder habe ich das? Rechnen Sie nach.",
+    "Hm. Das stand nicht in meiner Formel."
+   ],
+   "dameweg": [
+    "Die Dame. Sehr gut. Jetzt wird es interessant, für uns beide."
+   ],
+   "schach": [
+    "Schach. Beweis durch Hinsehen.",
+    "Schach. Nehmen Sie sich Zeit. Ich habe Tee."
+   ],
+   "imschach": [
+    "Ein Schach! Wie lebendig.",
+    "Darauf habe ich gehofft. Sagt man so."
+   ],
+   "zurueck": [
+    "Sie haben ihn nicht gezogen. Sie haben ihn nur getröstet. Das zählt nicht."
+   ],
+   "rat": [
+    "Sie wissen es. Sie trauen sich nur nicht. Dort.",
+    "Fangen Sie bei dem an, was sicher ist. Das ist bei jeder Aufgabe so."
+   ],
+   "gewonnen": [
+    "Matt. Ich habe verloren. Lassen Sie mich das noch einmal sagen, ich habe so wenig Übung: Ich habe verloren.",
+    "# Sie lacht so laut, dass in der Domgasse ein Fenster aufgeht."
+   ],
+   "verloren": [
+    "Matt. Eins mit Stern für den elften Zug. Der war fast richtig.",
+    "Ich verliere nicht. Ich gebe Unterricht. Und Sie passen auf."
+   ],
+   "remis": [
+    "Unentschieden. Beide Seiten gleich. Das ist der Grundgedanke jeder Gleichung."
+   ],
+   "aufgegeben": [
+    "Man darf eine Aufgabe weglegen. Man muss sie nur wieder aufnehmen."
+   ],
+   "geschichten": [
+    [
+     "In der dritten Bank saß einmal ein Junge, der konnte nicht rechnen. Aber er hat jeden Tag die Tafel gewischt, ehe ich hereinkam. In Kreisen. Man sah sie noch, wenn die Sonne schräg stand.",
+     "> Was ist aus ihm geworden?",
+     "Er macht Brezeln. Sehr runde."
+    ],
+    [
+     "Ich kichere beim Rechnen, seit ich sechs bin. Mein Vater hat gesagt, das gehöre sich nicht, eine Rechnung sei kein Witz.",
+     "Ich habe gesagt: doch. Man wartet, und am Ende kommt etwas heraus, womit keiner gerechnet hat."
+    ],
+    [
+     "Elf Jahre habe ich mit niemandem an einem Tisch gespielt. Ich dachte, es läge an den anderen.",
+     "# Sie stellt einen weißen Bauern zurück auf E vier und lässt den Finger einen Augenblick darauf liegen.",
+     "Es ist nur ein Spiel. Das habe ich achtunddreißig Jahre lang jedem Kind gesagt. Ich hätte einmal zuhören sollen."
+    ]
+   ]
+  }
+ ],
+ "lehre": {
+  "bauer": "Der Bauer geht geradeaus, am Anfang auch zwei Schritte. Schlagen darf er nur schräg. Warum, weiß keiner.",
+  "springer": "Das Pferd! Zwei vor, eins zur Seite. Und es darf über alle drüberhüpfen.",
+  "laeufer": "Der Läufer rennt nur schräg. Er hat es immer eilig.",
+  "turm": "Der Turm fährt geradeaus, so weit er will. Wie die Straßenbahn.",
+  "dame": "Die Dame darf alles. Außer hüpfen.",
+  "koenig": "Der König geht nur einen Schritt. Wenn er nirgends mehr hinkann, ist Schluss. Man muss auf ihn aufpassen wie auf eine kleine Schwester."
+ },
+ "heft": {
+  "wer": "berta",
+  "start": [
+   "Die Schachecke, Seite zwölf. Weiß zieht und gewinnt. Wenn Sie es herausbekommen, sagen Sie es mir nicht. Ich kaufe das Heft selbst.",
+   "Noch eine? Von mir aus. Aber das Heft bleibt auf der Theke, die Leute lesen mit.",
+   "Die letzte hat Frau Lund gelöst, während sie das Wechselgeld gezählt hat. Nur damit Sie Bescheid wissen."
+  ],
+  "richtig": [
+   "Matt! Und ich hätte schwören können, es ist der Turm.",
+   "Stimmt. Es steht hinten drin, ich habe nachgesehen.",
+   "Bravo. Dafür gibt es eine Brezel. Eine krumme.",
+   "Der Herr hinter Ihnen hat geklatscht. Ganz leise, aber ich habe es gehört."
+  ],
+  "falsch": [
+   "So entwischt er. Noch einmal von vorn.",
+   "Fast. Der König hat noch ein Schlupfloch.",
+   "Das habe ich auch zuerst gedacht. Genau dafür haben die das hineingeschrieben."
+  ],
+  "vierzehn": "Nummer vierzehn. Ich sage es gleich: Die Lösung hinten im Heft stimmt nicht. Es gibt aber eine.",
+  "fertig": "Das war die letzte. Sie haben das ganze Heft leer gelöst. Ich hänge Sie neben die Kasse. Also, Ihren Namen."
+ }
+}

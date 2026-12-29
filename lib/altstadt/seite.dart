@@ -32,6 +32,8 @@ import 'jpeg.dart';
 import 'karte.dart';
 import 'leben.dart';
 import 'notizbuch.dart';
+import 'schach.dart';
+import 'schachspiel.dart';
 import 'stadt.dart';
 import 'stand.dart';
 
@@ -45,7 +47,10 @@ class AltstadtSeite extends StatefulWidget {
 }
 
 /// Was gerade über der Straße liegt.
-enum Auflagenart { keine, blende, gespraech, ansehen, buero, notizbuch, handgriff, gehen }
+/// Was man an einem Ding der Stadt noch tun kann.
+typedef Mehr = ({String text, IconData icon, VoidCallback tun});
+
+enum Auflagenart { keine, blende, gespraech, ansehen, buero, notizbuch, handgriff, schach, gehen }
 
 class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserver, MitKamera {
   Stadtleben? leben;
@@ -64,7 +69,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   /// Die Leute der Altstadt reden (`werkstatt/stimme.py stadt`).
   final _stimmen = Szenenstimmen(const ['altstadt']);
 
-  ({String titel, String text, bool sitz})? _tafel;
+  ({String titel, String text, bool sitz, Mehr? mehr})? _tafel;
 
   /// Der Handgriff, der gerade offen ist, und was danach zu sagen ist.
   ({Map<String, Object?> szene, Gespraech? Function() danach})? _griff;
@@ -110,6 +115,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           spaeter: l.altstadt_spaeter,
           gehoertIhnen: l.altstadt_gehoert_ihnen,
           keineZeit: l.altstadt_keine_zeit,
+          schach: l.schach_frage,
+          schachWeiter: l.schach_frage_weiter,
+          schachheft: l.schach_frage_heft,
           abwinken: [l.altstadt_abwinken_1, l.altstadt_abwinken_2, l.altstadt_abwinken_3],
           fallAnnehmen: l.altstadt_fall_annehmen,
           fallFangAn: l.altstadt_fall_fang_an,
@@ -229,7 +237,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         }
         rede(leben!.sprich(wer));
       case Ansehen(:final was):
-        _betrachte(was.name, leben!.ansehen(was), sitz: was.sitz);
+        _betrachte(was.name, leben!.ansehen(was), sitz: was.sitz, mehr: _mehrMit(was));
       case TierAnsehen(:final tier):
         final n = _tierBlick[tier.id] = (_tierBlick[tier.id] ?? leben!.stand.tag) + 1;
         _betrachte(tier.name, tier.texte[n % tier.texte.length]);
@@ -262,6 +270,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       _stimmen.still();
       return auf(Auflagenart.keine);
     }
+    if (g.schach case final wer?) return spieleSchach(wer);
     if (g.zeilen.isEmpty && g.antworten.isEmpty) return rede(g.danach?.call());
     _gespraech = g;
     _zeile = 0;
@@ -278,10 +287,24 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   String _wessen(String wer) => _karte?.istPassant(wer) ?? false ? 'passant_${_person(wer)?.$2.gender == 'w' ? 'w' : 'm'}${wer.hashCode % 2}' : wer;
 
   /// Zeigt, was man sich ansieht. Der Erzähler liest es vor.
-  void _betrachte(String titel, String text, {String? dazu, bool sitz = false}) {
-    _tafel = (titel: titel, text: dazu == null ? text : '$text\n$dazu', sitz: sitz);
+  void _betrachte(String titel, String text, {String? dazu, bool sitz = false, Mehr? mehr}) {
+    _tafel = (titel: titel, text: dazu == null ? text : '$text\n$dazu', sitz: sitz, mehr: mehr);
     _stimmen.sprich('', text);
     auf(Auflagenart.ansehen);
+  }
+
+  /// Manches kann man nicht nur ansehen.
+  Mehr? _mehrMit(Sehenswertes was) => switch (was.id) {
+    'kiosk' when leben!.planVon(Schachheft.kiosk) != null => (text: L.of(context).schach_ecke, icon: Icons.extension_rounded, tun: () => spieleSchach(Schachheft.kiosk)),
+    _ => null,
+  };
+
+  String _amBrett = '';
+
+  /// Setzt sich mit [wer] ans Schachbrett, bei Berta vor ihr Rätselheft.
+  void spieleSchach(String wer) {
+    _amBrett = wer;
+    auf(Auflagenart.schach);
   }
 
   void _weiterReden() {
@@ -582,6 +605,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         onZurueck: () => auf(Auflagenart.keine),
       ),
     ),
+    Auflagenart.schach => Schachspiel(leben: leben!, wer: _amBrett, onZu: () => auf(Auflagenart.keine)),
     Auflagenart.keine => const SizedBox.shrink(),
   };
 
@@ -776,7 +800,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
 
   Widget _ansehTafel(BuildContext context) {
     final l = L.of(context), t = MSchrift.von(context);
-    final (:titel, :text, :sitz) = _tafel!;
+    final (:titel, :text, :sitz, :mehr) = _tafel!;
     return _tafelRahmen(key: ValueKey(('ansehen', titel, text)), unten: true, [
       Text(titel, style: t.zwischentitel.copyWith(color: MFarben.von(context).akzentHell)),
       const SizedBox(height: MMass.s8),
@@ -793,8 +817,13 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           breit: true,
           onPressed: leben!.stand.zeit == 2 ? schlafe : bleibSitzen,
         ),
-      ] else
+      ] else ...[
+        if (mehr != null) ...[
+          MKnopf(key: const ValueKey('ansehen-mehr'), text: mehr.text, icon: mehr.icon, breit: true, art: MKnopfArt.zweit, onPressed: mehr.tun),
+          const SizedBox(height: MMass.s8),
+        ],
         MKnopf(text: l.beschattung_weiter, breit: true, taste: 'E', onPressed: () => auf(Auflagenart.keine)),
+      ],
     ]);
   }
 

@@ -275,10 +275,36 @@ def pruefe(d):
     return fehler
 
 
+def pruefe_schach(d, leute):
+    """Texte des Schachspiels (`schach.py`)."""
+    fehler = []
+    felder = 'start denkt schlaegt verliert dameweg schach imschach zurueck rat gewonnen verloren remis aufgegeben'.split()
+    for g in d['gegner']:
+        if g['id'] not in leute:
+            fehler.append(f"Schach: {g['id']} kennt niemand")
+        fehler += [f"Schach {g['id']}: {f} fehlt" for f in felder if not g.get(f)]
+        if not 1 <= g['stufe'] <= 5 or not g['geschichten']:
+            fehler.append(f"Schach {g['id']}: Stufe oder Geschichten")
+    if set(d['lehre']) != set('bauer springer laeufer turm dame koenig'.split()):
+        fehler.append('Schach: Die Lehre braucht alle sechs Figuren')
+
+    def texte(o):
+        if isinstance(o, str) and ' ' in o:
+            t = o.split(' // ')
+            if len(t) != 2 or not all(x.strip() for x in t) or '–' in o or '—' in o or '"' in o or "'" in o or '„' in t[-1] or '”' in t[0]:
+                fehler.append(f'Schach: {o}')
+        elif isinstance(o, (dict, list)):
+            for v in o.values() if isinstance(o, dict) else o:
+                texte(v)
+    texte(d)
+    return fehler
+
+
 def main():
     d = json.loads(json.dumps(sammle()))
+    schach = json.loads(json.dumps(importlib.import_module('schach').SCHACH))
     gegenden_eintragen(d)
-    fehler = pruefe(d)
+    fehler = pruefe(d) + pruefe_schach(schach, {m['id'] for m in d['leute']})
     for f in fehler:
         print(f)
     if fehler:
@@ -286,6 +312,7 @@ def main():
     for i, pfad in enumerate([ZIEL / 'stadt.json', ZIEL / 'en/stadt.json']):
         pfad.parent.mkdir(parents=True, exist_ok=True)
         pfad.write_text(json.dumps(sprache(d, i), ensure_ascii=False, indent=1) + '\n')
+        pfad.with_name('schach.json').write_text(json.dumps(sprache(schach, i), ensure_ascii=False, indent=1) + '\n')
 
     def worte(o):
         return len(o.split()) if isinstance(o, str) else sum(worte(v) for k, v in o.items() if k != 'look') if isinstance(o, dict) else sum(map(worte, o)) if isinstance(o, list) else 0

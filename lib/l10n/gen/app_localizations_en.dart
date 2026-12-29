@@ -18138,4 +18138,130 @@ class LEn extends L {
   @override
   String get kasse_spruch_wieder =>
       'There you are again! Your stub is in the biscuit tin, with all the others.';
+
+  @override
+  String get schach_frage => 'A game of chess?';
+
+  @override
+  String get schach_frage_weiter => 'Shall we finish our game?';
+
+  @override
+  String get schach_frage_heft => 'May I see the chess corner?';
+
+  @override
+  String get schach_ecke => 'The Chess Corner';
+
+  @override
+  String schach_nummer(int n, int alle) {
+    return 'Number $n of $alle';
+  }
+
+  @override
+  String schach_matt_in(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'White to move and mate in $n.',
+      one: 'White to move and mate at once.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get schach_naechste => 'Next puzzle';
+
+  @override
+  String get schach_noch => 'Another game';
+
+  @override
+  String get schach_rat => 'Ask for advice';
+
+  @override
+  String get schach_zurueck => 'Take back move';
+
+  @override
+  String get schach_figuren => 'How the pieces move';
+
+  @override
+  String get schach_aufgeben => 'Resign';
+
+  @override
+  String get schach_aufstehen => 'Stand up';
+
+  @override
+  String get schach_stehen_lassen => 'Continue later';
+
+  @override
+  String schach_dran(String farbe) {
+    String _temp0 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'Your move, with the light pieces.',
+      'other': 'Your move, with the dark pieces.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String schach_denkt(String name) {
+    return '$name is thinking.';
+  }
+
+  @override
+  String get schach_im_schach => 'Check! Get your king to safety.';
+
+  @override
+  String get schach_matt_gewonnen => 'Checkmate. You win.';
+
+  @override
+  String schach_matt_verloren(String name) {
+    return 'Checkmate. $name wins.';
+  }
+
+  @override
+  String get schach_patt => 'Stalemate. There is no move left, so nobody wins.';
+
+  @override
+  String get schach_zuwenig => 'A draw. Nobody can mate with so few pieces.';
+
+  @override
+  String get schach_dreimal =>
+      'A draw. The same position has been on the board three times.';
+
+  @override
+  String get schach_lange =>
+      'A draw. Nothing has been captured for fifty moves.';
+
+  @override
+  String get schach_abgebrochen => 'This game is over.';
+
+  @override
+  String schach_bilanz(int siege, int niederlagen, int remis) {
+    return 'Won $siege, lost $niederlagen, drawn $remis';
+  }
+
+  @override
+  String get schach_verwandeln => 'What shall the pawn become?';
+
+  @override
+  String get schach_brett => 'Chessboard';
+
+  @override
+  String schach_stein(String figur, String farbe, String feld) {
+    String _temp0 = intl.Intl.selectLogic(figur, {
+      'bauer': 'Pawn',
+      'springer': 'Knight',
+      'laeufer': 'Bishop',
+      'turm': 'Rook',
+      'dame': 'Queen',
+      'other': 'King',
+    });
+    String _temp1 = intl.Intl.selectLogic(farbe, {
+      'weiss': 'light',
+      'other': 'dark',
+    });
+    return '$_temp0, $_temp1, $feld';
+  }
+
+  @override
+  String get schach_sonderregeln =>
+      'Castling: if king and rook are still on their starting squares and there is nothing between them, the king may move two squares towards the rook and the rook jumps over him. A pawn that reaches the last row becomes another piece. If a pawn moves two squares past an enemy pawn, that pawn may capture it on the very next move as if it had only gone one.';
 }
