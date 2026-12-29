@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard, KeyEvent, MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, liederMitWorten, musikDatei, tastenMitte;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, kinotastenMitte, liederMitWorten, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -174,7 +174,7 @@ class Klang {
     // Wer eine Taste anschlägt, schlägt gleich die nächste an.
     if (name.startsWith('taste_')) {
       final art = name.substring(0, name.lastIndexOf('_') + 1);
-      for (final m in tastenMitte) {
+      for (final m in art == 'taste_kino_' ? kinotastenMitte : tastenMitte) {
         if (geraeuschNamen.containsKey('$art$m')) unawaited(_geraeusch('$art$m'));
       }
     }
@@ -369,9 +369,10 @@ class Klang {
   }
 
   /// Eine Taste anschlagen: [midi] ist der Ton (69 ist A4), [art] `klavier`,
-  /// `spieluhr` oder `faden`. Gut zwischen 54 und 90. [nach] wartet.
+  /// `spieluhr` oder `faden`. Gut zwischen 54 und 90; das Kinoklavier (`kino`) geht von
+  /// 30 bis 98. [nach] wartet.
   void taste(int midi, {String art = 'klavier', double laut = 1, double lage = 0, Duration nach = Duration.zero}) {
-    final mitte = tastenMitte.reduce((a, b) => (midi - a).abs() <= (midi - b).abs() ? a : b);
+    final mitte = (art == 'kino' ? kinotastenMitte : tastenMitte).reduce((a, b) => (midi - a).abs() <= (midi - b).abs() ? a : b);
     spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), lage: lage, nach: nach, spuerbar: false);
   }
 

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
@@ -114,6 +115,8 @@ class Werkstatt {
         'schraffur' => _schraffur(r, s, v),
         'doppellupe' => _doppellupe(r, s, v),
         'augen' => _augen(r, s, v),
+        'steckdosen' => _steckdosen(r, s, v),
+        'krapfen' => _krapfen(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -466,6 +469,71 @@ class Werkstatt {
             if (i < fort) ...{'wann': 'damals', 'text': _t(weg[i % weg.length])} else if (i < fort + neu) ...{'wann': 'jetzt', 'text': _t(dazu[i % dazu.length])},
           },
       ]..shuffleMit(r),
+    };
+  }
+
+  /// Eine Leiste, an der schon etwas hängt. Genau zwei von den anderen sind zusammen zu viel, je schwerer, desto knapper.
+  Json _steckdosen(Rng r, int s, Json v) {
+    final je = const [100, 50, 50, 10, 10][s], grenze = r.pick(const [2300, 3000, 3500]), fest = (grenze * (0.36 + 0.14 * r.nextDouble()) / je).round() * je, frei = grenze - fest;
+    // Zwei, die zusammen gerade nicht mehr gehen, und zwei, die mit jedem von ihnen noch gehen.
+    final drueber = je * (1 + r.nextInt(const [4, 4, 3, 6, 3][s])), a = (frei * (0.5 + 0.2 * r.nextDouble()) / je).round() * je, b = frei + drueber - a, klein = math.min(a, b) - drueber;
+    int neben() => math.max(je, klein - je * r.nextInt(const [6, 6, 4, 8, 4][s]));
+    final watt = [a, b, neben(), neben()]..shuffleMit(r), was = ['teekocher', 'kaffee', 'handy', 'verstaerker', 'kette']..shuffleMit(r), texte = v['geraete']! as Json;
+    return {
+      'grenze': grenze,
+      if (s > 1) 'summe': false,
+      for (final w in const ['anfang', 'hell', 'zuviel', 'wieder', 'knall']) w: _t(r.pick(v[w]! as List)),
+      'geraete': [
+        {'id': was[0], 'watt': fest, 'fest': true},
+        for (final (i, w) in watt.indexed) {'id': was[i + 1], 'watt': w, 'text': _t(texte[was[i + 1]])},
+      ],
+    };
+  }
+
+  /// Hinweise, bis nur einer übrig ist. Keiner davon ist überflüssig, und keiner nennt ihn allein.
+  Json _krapfen(Rng r, int s, Json v) {
+    final sorten = v['sorten']! as Json, texte = v['hinweise']! as Json, n = const [4, 5, 5, 6, 7][s];
+    final reihe = ([...sorten.keys]..shuffleMit(r)).take(n).toList(), senf = r.nextInt(n), wer = r.pick(leute.keys.toList());
+    bool rand(int i) => i == 0 || i == n - 1;
+    final alle = <(String, String, bool Function(int))>[
+      ('rand', '', rand),
+      ('nichtrand', '', (i) => !rand(i)),
+      for (final (x, id) in reihe.indexed) ...[
+        ('neben', id, (i) => (i - x).abs() == 1),
+        ('nichtneben', id, (i) => i != x && (i - x).abs() != 1),
+        ('nicht', id, (i) => i != x),
+        ('links', id, (i) => i < x),
+        ('rechts', id, (i) => i > x),
+      ],
+    ].where((h) => h.$3(senf)).toList();
+    late List<(String, String, bool Function(int))> wahl;
+    bool genau(Iterable<(String, String, bool Function(int))> h) => [for (var i = 0; i < n; i++) if (h.every((x) => x.$3(i))) i].length == 1;
+    // Nicht jeder Platz lässt sich in genau drei Hinweisen beschreiben. Dann reichen auch zwei.
+    var versuche = 0;
+    do {
+      versuche++;
+      alle.shuffleMit(r);
+      wahl = [];
+      final arten = <String>{};
+      for (final h in alle) {
+        // Jede Art höchstens einmal, sonst wird es eine Aufzählung.
+        if (genau(wahl)) break;
+        if (arten.add(h.$1)) wahl.add(h);
+      }
+      for (var i = wahl.length - 1; i >= 0; i--) {
+        final ohne = [...wahl]..removeAt(i);
+        if (genau(ohne)) wahl = ohne;
+      }
+    } while (!genau(wahl) || wahl.length < 2 || versuche < 60 && wahl.length != const [2, 2, 3, 3, 3][s]);
+    final a = {'A': leute[wer]!.name};
+    return {
+      'wer': wer,
+      'krapfen': [
+        for (final (i, id) in reihe.indexed) {'id': id, if (i != senf) 'text': _t(r.pick((sorten[id]! as Json)['text']! as List))},
+      ],
+      'senf': reihe[senf],
+      'anfang': [_satz(r.pick(v['start']! as List), a), for (final (art, id, _) in wahl) _satz(texte[art], {'X': id.isEmpty ? '' : _t((sorten[id]! as Json)['name'])})].join(' '),
+      for (final w in const ['pech', 'neu', 'uebrig']) w: _satz(r.pick(v[w]! as List), a),
     };
   }
 

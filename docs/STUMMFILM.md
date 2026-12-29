@@ -1,0 +1,110 @@
+# Kurbel und Klavier (`/stummfilm`)
+
+Wien, Oktober bis Dezember 1928, Mondschein-Lichtspiele. Man sitzt am Klavier unter der Leinwand und begleitet den Fortsetzungsfilm
+„Die Nachtigall oder Die gestohlenen Stimmen“. Der Vorführer dreht die Kurbel so schnell, wie gespielt wird: Wer schleppt, lässt die
+Leute schleichen, wer hetzt, bringt sie zum Rennen, und wer aufhört, riskiert, dass der Film durchbrennt.
+
+Zwölf Abende, 53 Filmszenen, 25 Notenblätter. Vor jeder Szene steht ein Zwischentitel, dann sucht man eines von drei Blättern aus.
+Nach dem Film liegt am Leuchttisch ein Streifen, in dem Bilder fehlen: Schnitt finden, das richtige Stück aus der Keksdose einsetzen,
+und auf dem Rand steht ein eingeritzter Buchstabe. Zwölf Buchstaben ergeben, wer den Film wirklich gemacht hat.
+
+## Wo was liegt
+
+| Datei | Inhalt |
+|---|---|
+| `content/stummfilm/01.txt` bis `12.txt` | ein Abend: Gespräche, Filmszenen, Schneiderätsel |
+| `content/stummfilm/noten.txt` | die Notenblätter |
+| `content/stummfilm/saal.txt` | Namen und wiederkehrende Wörter |
+| `lib/stummfilm/spielwerk.dart` | die Kurbel: Takt, Treffer, Tempo, Publikum, Brand (ohne Bild und Ton) |
+| `lib/stummfilm/walze.dart` | die Notenrolle, auf der die Noten ankommen |
+| `lib/stummfilm/film.dart`, `filmbild.dart` | Szenen lesen und zeichnen |
+| `lib/stummfilm/puppen.dart`, `schatten.dart`, `dinge.dart`, `kulissen.dart` | Scherenschnitte: Figuren, Haltungen, Dinge, Orte |
+| `lib/stummfilm/gesichter.dart`, `orte.dart`, `gespraech.dart` | das Kino und seine Leute zwischen den Filmen |
+| `lib/stummfilm/leuchttisch_seite.dart` | das Schneiderätsel |
+
+Der **Restefilm** (`lib/stummfilm/reste.dart`, `content/stummfilm/reste.txt`) klebt jeden Tag drei Szenen aus den gespielten Abenden zusammen, mit
+neuen Tafeln und anderen Blättern. Neue Tafeln sind eine Zeile in `reste.txt`.
+
+Texte stehen immer als `Deutsch // English`. Leerzeilen und Zeilen mit `//` am Anfang zählen nicht (in `noten.txt`: `#`).
+
+## Ein Abend
+
+```
+titel Ein Loch im Film // A Hole in the Film
+folge Die stumme Primadonna // The Silent Prima Donna
+plakat 3 20                 Bild fürs kleine Plakat: Szene, Schlag
+zeichen V                   Buchstabe auf dem Streifen
+leuchttisch 1 35 1 16 6 3   Szene, erster Schlag, Schläge je Bild, Bilder, Schnitt vor Bild, wie viele fehlen
+falsch 1 46                 falsches Stück in der Dose: Szene, erster Schlag (mit `verkehrt`: rückwärts)
+ende …                      nur wenn die letzte Tafel anders heißen soll als „Ende der Folge“
+
+== davor                    Gespräch vor dem Film, ebenso `danach` und `schluss` (nach dem Leuchttisch)
+ort kassa                   strasse, kassa, saal, kabine, dahinter, leuchttisch
+kment: Deutsch // English
+```
+
+Im Kino siezt man sich, auch Sie am Klavier. Höchstens 25 Wörter je Satz, keine Gedankenstriche, kein Alkohol.
+
+## Eine Filmszene
+
+Alle Zeiten sind Schläge der Musik, keine Sekunden. `10-20` heißt von bis, `10` heißt ab da.
+
+```
+== szene <kulisse> <farbe>
+```
+
+- Kulissen: `dach bruecke gasse hafen turm salon oper gericht atelier museum bahnhof zug prater wald burg keller kanal himmel`
+- Farben: `nacht gold rot gruen rosa sepia lila`; mit `licht 40 rot` wechselt sie mittendrin
+
+| Zeile | Bedeutung |
+|---|---|
+| `karte …` | Zwischentitel davor |
+| `laenge 64` | Schläge |
+| `will liebe 3 fest 2` | welche Stimmung passt, 1 bis 3 (Stimmungen: `saal.txt`) |
+| `pult nachtigall cancan trauermarsch` | die drei Blätter zur Wahl; mindestens eines muss gut passen |
+| `tempo 1.1`, `tempo 40 1.3` | Wunschtempo von Anfang an oder ab einem Schlag |
+| `figur uhu 1.06 <` | Figur, Platz in Bildbreiten, Blick nach links; dazu `y 0.2`, `g 1.2` (Größe), `vorn` |
+| `figur wache=gaenserich 0.4` | dieselbe Puppe unter anderem Namen |
+| `ding falle=trichter 0.86 y -0.4` | ein Ding |
+| `6-20 uhu schleicht x 0.4` | Haltung und Weg; auch `y`, `g`, `dreh`, `<`, `>` |
+| `8-20 spatz haelt laterne` | trägt ein Ding |
+| `12 uhu da`, `40 uhu weg` | taucht auf, ist weg |
+| `! 34 rasten` | Geräusch hinter der Leinwand, genau auf den Schlag |
+| `pause 30-34` | Stille: Hier darf niemand spielen |
+| `wirbel 40-44` | Taste halten, bis der Wirbel um ist |
+| `kamera 10-20 0.3` | Schwenk |
+| `nah 34-42 pfau 2.3` | Nahaufnahme |
+| `schnee`, `regen 10-30`, auch `funken federn voegel konfetti rauch` | was durchs Bild fliegt |
+| `blende pfau` | worauf sich am Ende die Blende schließt |
+| `schnitt 36` | hier springt der Film, weil Bilder fehlen |
+
+- Haltungen: `steht geht laeuft schleicht tanzt klettert winkt lacht weint zittert horcht zeigt greift erschrickt droht verbeugt kniet sitzt liegt traegt springt faellt haengt fliegt lauscht denkt dirigiert fuehlt`
+- Die Zeilen einer Figur müssen der Reihe nach stehen. Was zuletzt galt, gilt weiter.
+
+## Ein Notenblatt
+
+```
+blatt tell
+titel Wilhelm Tell, Finale // William Tell, Finale
+von Gioachino Rossini, 1829
+passt verfolgung ritt triumph
+tempo 138
+takt 2
+l galopp | C | C | G7 | C          linke Hand: Muster, dann ein Akkord je Takt
+r g4/8 g4/16 g4 g4/8 g4/16 g4 | …  rechte Hand: Note/Länge, die Länge gilt weiter
+```
+
+Muster: `walzer galopp stride marsch schleich glocken halten orgel wiege wiege6 wiegenlied gymno harfe staccato ritt stampf tango tremolo`.
+Nur gemeinfreie Melodien oder eigene.
+
+## Prüfen und ansehen
+
+```
+flutter test --no-pub test/stummfilm                            ein Roboter spielt jeden Abend, Sprachregeln, Schneiderätsel sichtbar genug
+FOLGE=3 SZENE=2 BILDER=12 flutter test --no-pub tool/bild/stummfilm_szene_test.dart    Bilder einer Szene nach build/stummfilm/
+NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende; pc, hoch, quer)
+flutter test --no-pub tool/bild/stummfilm_schnitt_test.dart     sucht gute Stellen für das Schneiderätsel
+```
+
+Die Gespräche sind eingesprochen (Band `stummfilm`, `packages/mordakte_klang/werkstatt/stimme.py stummfilm`). Ein geänderter Satz bleibt
+stumm, bis er neu aufgenommen ist.

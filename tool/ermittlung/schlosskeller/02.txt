@@ -817,27 +817,47 @@ Tugba hat sie umgedreht und einen Strich quer darüber gezogen. Links steht: Lic
 Jetzt haben die zwei Minuten ein Gerippe. Fehlt nur noch das Fleisch, würde Marek sagen.
 = Now the two minutes have a skeleton. All that’s missing is the meat, as Marek would say.
 
-@raetsel r_strom art=auswahl gibt=m_strom_klar
+@raetsel r_strom art=handgriff gibt=m_strom_klar
 # Zu viel für eine Steckdose
 = Too much for one socket
-Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Kaffeemaschine tausendvierhundert, Teekocher tausendachthundert, Ladegerät zwanzig, Verstärker sechshundert. Welche zwei Geräte haben sie gemeinsam zu Fall gebracht, als der Teekocher schon lief?
-= On the strip it says, barely legible: maximum three thousand five hundred watts. Coffee machine one thousand four hundred, tea urn one thousand eight hundred, charger twenty, amplifier six hundred. With the tea urn already running, which two appliances brought it down between them?
-$ loesung: [1, 3]
-+optionen
-Die Kaffeemaschine
-= The coffee machine
-Das Ladegerät
-= The charger
-Der Verstärker
-= The amplifier
-Barans Lichterkette
-= Baran’s fairy lights
+Welche zwei waren zusammen zu viel?
+= Which two together were too much?
 ? Der Teekocher lief den ganzen Abend. Was kam kurz vor zwölf dazu?
 = The tea urn ran all evening. What was added shortly before twelve?
 ? Teekocher und Kaffeemaschine allein hätten gerade noch gepasst. Mit dem lauten Verstärker war es zu viel.
 = The tea urn and coffee machine alone would just about have been fine. With the loud amplifier it was too much.
 ! Zusammen sind es dreitausendachthundert. Dreihundert Watt haben entschieden, dass es dunkel wurde. Niemand hat das ausgerechnet. Jedenfalls nicht vorher.
 = Together it comes to three thousand eight hundred. Three hundred watts decided that it would go dark. Nobody worked that out. At least not beforehand.
+$ handgriff: "steckdosen"
+$ grenze: 3500
++anfang
+Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Der Teekocher läuft schon. Was kam dazu?
+= On the strip it says, barely legible: maximum three thousand five hundred watts. The tea urn is already running. What was added?
++geraet teekocher watt=1800 fest=ja
++geraet kaffee watt=1400
+Die Kaffeemaschine gurgelt los. Es klingt, als räuspere sich jemand und sage dann doch nichts.
+= The coffee machine starts to gurgle. It sounds like somebody clearing their throat and then saying nothing after all.
++geraet handy watt=20
+Tims Handy leuchtet auf. Drei Prozent. Es hofft noch.
+= Tim’s phone lights up. Three per cent. It still has hope.
++geraet verstaerker watt=600
+Barans Verstärker brummt. Man hört ihn weniger, als man ihn in den Zähnen spürt.
+= Baran’s amplifier hums. You don’t so much hear it as feel it in your teeth.
++geraet kette watt=40
+Barans Lichterkette geht an. Sie braucht fast nichts und gibt sich große Mühe.
+= Baran’s fairy lights come on. They need next to nothing and try very hard.
++hell
+Es bleibt hell. An diesen beiden lag es nicht.
+= The light stays on. It wasn’t these two.
++zuviel
+Dunkel. Aber einer von den dreien ist unschuldig.
+= Dark. But one of the three is innocent.
++wieder
+Tim zieht alles heraus und dreht eine neue Sicherung hinein. Noch einmal.
+= Tim pulls everything out and screws in a new fuse. Once more.
++knall
+Ein Knall, ein paar Funken, dann ist es dunkel. Genau wie um zwei Minuten vor zwölf.
+= A bang, a few sparks, then it is dark. Just like at two minutes to twelve.
 
 @stelle leiste_rechnen ort=17.5/8.5 wenn=f_steckdose_tot,f_baran_kabel
 # Das Typenschild der Leiste

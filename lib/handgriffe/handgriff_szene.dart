@@ -39,12 +39,14 @@ import 'klopfen.dart';
 import 'knoten.dart';
 import 'knuell.dart';
 import 'kochen.dart';
+import 'krapfen.dart';
 import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
 import 'maschine.dart';
+import 'milchglas.dart';
 import 'nahaufnahme.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
@@ -62,6 +64,7 @@ import 'schritte.dart';
 import 'sicherungen.dart';
 import 'souffleur.dart';
 import 'stempel.dart';
+import 'steckdosen.dart';
 import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
@@ -85,6 +88,8 @@ import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
 import 'zwerge.dart';
+import 'tischdecken.dart';
+import 'zweimonde.dart';
 import 'zwinkern.dart';
 
 export 'handgriff.dart';
@@ -197,6 +202,11 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fragestreifen => Fragestreifen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.steckdosen => Steckdosen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zweimonde => ZweiMonde(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.augen => Augen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klebelade => Klebelade(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeitraffer => Zeitraffer(szene: szene, onFertig: onFertig, onZurueck: zurueck),

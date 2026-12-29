@@ -193,6 +193,21 @@ class Programm {
     );
   }
 
+  Filmtitel _stummfilm(BuildContext context, L l, MetaStore meta) {
+    final gespielt = meta.kino.fertig;
+    return Filmtitel(
+      id: 'stummfilm',
+      titel: l.kino_titel,
+      zeile: l.kino_unter,
+      marke: l.kino_marke,
+      spielen: () => context.go('${Routes.stummfilm}?los=1'),
+      spielenText: l.kino_beginnen,
+      ansehen: () => context.go(Routes.stummfilm),
+      ansehenText: l.kino_alle,
+      vermerk: gespielt == 0 ? null : l.kino_stand(gespielt),
+    );
+  }
+
   Filmtitel _ohrenzeuge(BuildContext context, L l, MetaStore meta) {
     final beschriftet = meta.baender.length;
     return Filmtitel(
@@ -392,6 +407,7 @@ class Programm {
           if (geschichte?.kapitel.isNotEmpty ?? false) _buero(context, l, meta),
           _zeitung(context, l, meta),
           _peilwagen(context, l, meta),
+          _stummfilm(context, l, meta),
           _aufSendung(context, l, meta),
           _ohrenzeuge(context, l, meta),
           _passagiere(context, l, meta),

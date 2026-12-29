@@ -74,6 +74,11 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/altstadt/hilfe.dart';
 import '../../test/altstadt/seiten.dart';
+import 'package:mordakte/stummfilm/abend.dart';
+import 'package:mordakte/stummfilm/film_seite.dart';
+import 'package:mordakte/stummfilm/noten.dart' show Stufe, leseBlaetter;
+import 'package:mordakte/stummfilm/saal.dart';
+import 'package:mordakte/stummfilm/vorstellung.dart' show Vorstellung;
 import '../../test/auf_sendung/spieler.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
@@ -458,6 +463,16 @@ void main() {
         await w.t.pump(const Duration(milliseconds: 60));
         if (r.bereit && r.akt == Akt.vor) r.aufSendung();
         hand.schritt();
+      }
+    });
+    // Die Oper auf der Leinwand, die Noten auf der Walze.
+    motiv('stummfilm', (w) async {
+      String lies(String name) => File('content/stummfilm/$name.txt').readAsStringSync();
+      final v = Vorstellung(szenen: Abend.lies(1, lies('01')).film, blaetter: leseBlaetter(lies('noten')), stufe: Stufe.alle[1], selbst: true, stumm: true)..nr = 0;
+      await w.zeige(AkteThema(akte: 'stummfilm', child: FilmSeite(v: v, worte: Kinoworte.lies(lies('saal')), titel: Abend.lies(1, lies('01')).folge.text, onZu: () {}, ende: (_, _) => const SizedBox())));
+      v.waehle(0);
+      for (var i = 0; i < 14 * 30; i++) {
+        await w.t.pump(const Duration(milliseconds: 33));
       }
     });
     // Das Rätselkabinett nach vielen Abenden: Manche Knäufe glänzen schon.

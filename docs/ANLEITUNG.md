@@ -126,8 +126,8 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
-  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, **Blinde
-  Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
+  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
+  Sendung**, **Ohrenzeuge**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
 - **Partyspiele**: **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
   falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
@@ -229,6 +229,12 @@ es immer schneller. **Nebel in drei Minuten** bringt jeden Tag einen kurzen Fall
 du selbst einen zusammen und schickst ihn Freunden. Bis zu vier Leute teilen sich einen Tisch, oder jeder spielt am
 eigenen Gerät mit.
 
+**Kurbel und Klavier:** Wien, 1928. Du sitzt im Kino am Klavier unter der Leinwand und begleitest einen Stummfilm. Vor jeder
+Szene suchst du eines von drei Notenblättern aus, dann kommen die Noten auf der Rolle an. Der Film läuft so schnell, wie du
+spielst. Hörst du auf, bleibt er stehen und kann durchbrennen. Nach der Vorstellung liegt am Leuchttisch ein Streifen, in
+dem ein Stück fehlt: Finde die Stelle und setz das richtige Stück ein. Zwölf Abende gehören zusammen, dazu kommt jeden Tag
+ein **Restefilm**.
+
 **Der Peilwagen:** Wien, 1959. Irgendwo sendet jemand ohne Genehmigung, und du sitzt mit den Kopfhörern im Wagen. Drehe
 den Rahmen, bis der Sender am leisesten ist: In dieser Richtung steht er. Ziehe dort einen Strich auf dem Stadtplan, fahre
 an eine andere Ecke und peile noch einmal. Wo sich die Striche kreuzen, läutest du an und entscheidest, ob es eine Anzeige,
@@ -268,6 +274,13 @@ Geschichte, und du fragst ihn aus. Er antwortet nur mit **Ja**, **Nein** oder **
 stehen danach im Gästebuch und bringen neue Fragen. Weißt du es, tippe auf **Ich weiß es!** Drei Sterne gibt es, wenn du
 wenig fragst und keinen Wink brauchst. **In der Runde** spielt eine Person den Portier: Sie liest das Rätsel vor, sieht als
 Einzige die Auflösung, und alle anderen fragen durcheinander. Das geht mit beliebig vielen Leuten, auch im Auto.
+
+**Gesucht!** Halte dir das Handy an die Stirn. Alle anderen sehen, was darauf steht, und verraten es dir: mit Worten, mit
+Händen und Füßen oder nur mit dem Gesicht, je nachdem, welche Schublade ihr zieht. Nicken heißt richtig, Kopf in den Nacken
+heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusammen gegen eure Bestleistung. Wer einen
+**Sonderauftrag** annimmt, darf zum Beispiel nur flüstern und bekommt für jeden Treffer zwei Punkte. Am Rechner setzt sich
+eine Person mit dem Rücken zum Bildschirm, und die anderen drücken Pfeil nach rechts oder links. Ab zwei Leuten, nach oben
+offen.
 
 **Das Haus Unruh:** Anselm Unruh baut verschlossene Schränke, seine Schwester Wilhelmine schreibt nebenan das Handbuch
 dazu, und miteinander reden sie seit vierzig Jahren nicht. Also müsst ihr es tun. Eine Person steht vor dem Schrank und

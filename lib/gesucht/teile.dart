@@ -257,11 +257,12 @@ class Riesenwort extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final stil = MRohSchrift.titel.copyWith(height: 1.04, color: farbe), laengstes = text.split(' ').reduce((a, b) => b.length > a.length ? b : a);
+      // Jedes Wort auf seiner eigenen Zeile: So zählt das breiteste, nicht das mit den meisten Buchstaben.
+      final stil = MRohSchrift.titel.copyWith(height: 1.04, color: farbe), worte = text.replaceAll(' ', '\n');
       TextPainter mal(String t, double g) => TextPainter(text: TextSpan(text: t, style: stil.copyWith(fontSize: g)), textAlign: TextAlign.center, textDirection: TextDirection.ltr);
       var g = math.min(box.maxHeight * 0.8, 300.0);
       while (g > 16) {
-        final wort = mal(laengstes, g)..layout(), ganz = mal(text, g)..layout(maxWidth: box.maxWidth);
+        final wort = mal(worte, g)..layout(), ganz = mal(text, g)..layout(maxWidth: box.maxWidth);
         final passt = wort.width <= box.maxWidth && ganz.height <= box.maxHeight;
         wort.dispose();
         ganz.dispose();

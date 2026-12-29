@@ -1,0 +1,192 @@
+titel Hoher Besuch // A Distinguished Visitor
+folge Die Uhr, die lügt // The Clock That Lies
+plakat 4 30
+zeichen S
+leuchttisch 1 36 1 16 9 3
+falsch 1 54
+falsch 1 14
+
+== davor
+ort strasse
+erzaehler: Samstag, der zehnte November. Vor dem Kino hält ein Automobil, das länger ist als die Schlange. // Saturday, the tenth of November. A motor car longer than the queue pulls up outside the cinema.
+ort kassa
+melzer: Melzer. Von Melzer-Film. Ich darf annehmen, man kennt mich vom Plakat. // Melzer. Of Melzer Pictures. I may assume you know me from the poster.
+kment: Vom Plakat kenne ich Ihren Namen, Herr Direktor. In der Größe hat er sonst nirgends Platz. // From the poster I know your name, Director. At that size it would not fit anywhere else.
+melzer: Zehntausend Figuren, gnädige Frau! Jede mit diesen Händen geschnitten. In einsamen Nächten. // Ten thousand figures, madam! Every one cut with these hands. In lonely nights.
+leni: Könnten Sie mir einen Vogel schneiden, Herr Direktor? Nur einen kleinen? // Could you cut me a bird, Director? Just a little one?
+melzer: Mein Kind, diese Hände sind versichert. // My dear child, these hands are insured.
+ort saal
+melzer: Wien! Heute Abend sitze ich unter Ihnen, als wäre ich einer von Ihnen! // Vienna! Tonight I shall sit among you as though I were one of you!
+
+== szene atelier sepia
+karte Meister Dohle baut Uhren. Diese hier hat man bei ihm bestellt, ohne zu sagen, wofür. // Master Jackdaw builds clocks. This one was ordered without a word about its purpose.
+laenge 64
+will geheimnis 3 erinnerung 2 nacht 1
+pult elise hummel donau
+figur dohle 0.3 >
+figur uhu 1.15 <
+ding tisch 0.52
+ding taschenuhr 0.52 y 0.2
+ding stuhl 0.26
+0 dohle sitzt
+0-8 dohle greift
+! 8 ding_pendel
+8 dohle horcht
+14 dohle dirigiert
+20-32 uhu geht x 0.78
+24 dohle erschrickt
+32 uhu greift
+36 dohle verbeugt
+! 40 regung_uhr
+40-64 uhu haelt taschenuhr
+40 uhu lauscht
+46 uhu lacht
+nah 46-54 dohle 2.2
+48 dohle fuehlt
+54-64 uhu geht x 1.3 >
+56 dohle weint
+blende dohle
+
+== szene turm gruen
+karte Um Mitternacht schlägt sie dreizehn. Beim dreizehnten Schlag ist die ganze Stadt still. // At midnight it strikes thirteen. On the thirteenth stroke, the whole city falls silent.
+laenge 64
+will gruft 3 gefahr 3 drama 2
+pult toccata entertainer automobil
+figur uhu 0.5 >
+figur diener=kranich 0.16 >
+ding glocke 0.7 y 0.4
+0 uhu zeigt >
+4 diener verbeugt
+! 8 turmglocke
+8-10 glocke dreh 18
+10-14 glocke dreh -18
+! 16 turmglocke
+16-18 glocke dreh 18
+18-22 glocke dreh -18
+! 24 turmglocke
+24-26 glocke dreh 18
+26-30 glocke dreh 0
+24 diener zittert
+32 uhu dirigiert
+wirbel 36-42
+42 uhu greift
+! 42 turmglocke
+pause 44-52
+52 diener greift
+54 diener erschrickt
+56 uhu lacht
+blende uhu
+
+== szene gasse sepia
+karte Am Morgen streitet der ganze Markt. Man versteht kein Wort. Es kommt nämlich keines heraus. // In the morning the whole market is quarrelling. You cannot hear a word, because there are none.
+laenge 72
+will komisch 3 gewusel 3
+pult tuerkisch mondschein toccata
+figur dame=pfau 0.3 >
+figur herr=kranich 0.6 <
+figur waechter=gaenserich 1.15 <
+figur spatz -0.1 >
+ding torte 0.5
+ding schirm 0.5
+0-40 dame haelt torte
+0-72 herr haelt schirm
+0 dame droht
+4 herr droht
+10 dame erschrickt
+12 herr erschrickt
+14 dame fuehlt
+18-28 waechter geht x 0.86
+28 waechter dirigiert
+! 32 blatt
+32 waechter erschrickt
+34 waechter weint
+36 herr zeigt <
+38 dame droht
+! 40 hand_teig
+40-42 torte x 0.8 y 0.3 dreh 200
+42 waechter faellt
+43 waechter liegt
+44-54 spatz laeuft x 0.46
+54 spatz horcht
+58 spatz erschrickt
+62 dame lacht
+62 herr lacht
+66 spatz zeigt >
+blende spatz
+
+== szene turm nacht
+karte Wer die Zeit anhalten will, muss am Zeiger hängen. // To stop time, somebody has to hang on to the hand.
+laenge 88
+will gefahr 3 kampf 3 sturm 2 schleichen 1
+pult graf donau brautchor
+figur nachtigall 0.12 >
+figur elster 0.98 <
+ding leiter 0.36
+ding seil 0.6 y 0.4
+0-8 nachtigall schleicht x 0.34
+8-26 nachtigall klettert y 0.32
+! 12 ticken
+26-34 nachtigall schleicht x 0.5 y 0.34
+34-36 nachtigall springt x 0.6 y 0.44
+36 nachtigall haengt
+! 40 ruettel
+40-50 nachtigall haengt x 0.7 y 0.34
+50-60 nachtigall haengt x 0.62 y 0.22
+44-52 elster laeuft x 0.82
+52 elster droht
+56 elster greift
+! 62 tisch_kette
+62 elster erschrickt
+wirbel 66-72
+72 nachtigall springt
+72-76 nachtigall springt x 0.44 y 0
+! 76 hand_eisen
+76 nachtigall droht >
+78-86 elster laeuft x 1.3 >
+blende nachtigall
+
+== szene atelier gold
+karte Meister Dohle hat eine zweite Uhr gebaut. Diese geht rückwärts. // Master Jackdaw has built a second clock. This one runs backwards.
+laenge 64
+will freude 3 triumph 2 erinnerung 1 liebe 2
+pult nachtigall bergkoenig graf
+figur dohle 0.36 >
+figur nachtigall 1.1 <
+figur spatz 0.12 >
+ding taschenuhr 0.5
+ding schluessel 0.5
+0-30 dohle haelt taschenuhr
+0-14 nachtigall geht x 0.64
+14 dohle verbeugt
+18 nachtigall verbeugt
+22 dohle greift
+! 24 regung_uhr
+24 dohle dirigiert
+voegel 24-50
+26 spatz erschrickt
+30 spatz lacht
+34 spatz tanzt
+! 40 eigen_schluessel
+40-64 nachtigall haelt schluessel
+40 nachtigall fuehlt
+46 dohle lacht
+50-62 nachtigall laeuft x 1.3 >
+52 dohle winkt
+52 spatz winkt
+blende dohle
+
+== danach
+ort saal
+melzer: Reizend. Ganz reizend. Der Hund mit der Torte war mein Einfall. // Charming. Quite charming. The dog with the cake was my idea.
+leni: Der Hund war vorige Woche, Herr Direktor. // The dog was last week, Director.
+melzer: Natürlich. Man verliert den Überblick bei so viel Eigenem. // Of course. One loses track, with so much of one's own work.
+poldi: Er hat mir ein Autogramm gegeben. Mit rechts. // He gave me his autograph. With his right hand.
+kratochwil: Dann kommen Sie mit hinauf. Ich zeige Ihnen etwas, das man nur mit links kann. // Then come upstairs. I'll show you something that can only be done with the left.
+
+== schluss
+ort leuchttisch
+kratochwil: Sehen Sie den Rand der Figur? Der Grat liegt innen. Das passiert nur, wenn die Schere links gehalten wird. // Do you see the edge of the figure? The burr is on the inside. That only happens when the scissors are held in the left hand.
+kment: Und der Herr Direktor unterschreibt mit rechts. // And the Director signs with his right.
+leni: Die Dame in Reihe drei nimmt das Programmheft mit links. // The lady in row three takes her programme with the left.
+poldi: Vilma S. S wie Schere? // Vilma S. S for scissors?
+kment: S wie Samstag. Nächste Woche halten wir ihr die Tür auf. Aber leise. // S for Saturday. Next week we hold the door open for her. But quietly.

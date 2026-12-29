@@ -1,0 +1,53 @@
+import 'dart:math' as math;
+
+/// Wie weit jemand am Kinoklavier ist. Liegt als eine Angabe im Spielstand (`MetaStore.kino`).
+class Kinostand {
+  Kinostand(this._j, [this._sichern]);
+
+  final Map<String, Object?> _j;
+  final void Function(Map<String, Object?>)? _sichern;
+
+  static Map<String, int> _zahlen(Object? v, int hoechstens) => {
+        if (v is Map)
+          for (final e in v.entries)
+            if (e.value case final num n) '${e.key}': n.toInt().clamp(0, hoechstens),
+      };
+
+  /// Sterne je Abend (`3`) und je Kurzfilm des Tages (`tag.2026-12-24`). Ein gespielter Abend ohne Stern steht mit 0 da.
+  late final Map<String, int> _sterne = _zahlen(_j['sterne'], 3);
+
+  int? sterne(int nr) => _sterne['$nr'];
+  int? tag(String kennung) => _sterne['tag.$kennung'];
+  Map<String, int> get tage => {for (final e in _sterne.entries) if (e.key.startsWith('tag.')) e.key.substring(4): e.value};
+  int get alleSterne => _sterne.values.fold(0, (a, b) => a + b);
+
+  /// Bis zu welchem Abend alles erzählt ist.
+  int get fertig => switch (_j['fertig']) { final num n => n.toInt(), _ => 0 };
+
+  /// Wo ein angefangener Abend stehen blieb: Nummer und Abschnitt.
+  (int, int)? get mitten => switch (_j['mitten']) { [final num a, final num b] => (a.toInt(), b.toInt()), _ => null };
+
+  int get stufe => switch (_j['stufe']) { final num n => n.toInt().clamp(1, 3), _ => 2 };
+  bool get geduldig => _j['geduldig'] == true;
+  bool get selbst => _j['selbst'] == true;
+
+  /// Wie viele Filme überhaupt begleitet wurden.
+  int get filme => switch (_j['filme']) { final num n => n.toInt(), _ => 0 };
+
+  int get restefilme => switch (_j['reste']) { final num n => n.toInt(), _ => 0 };
+
+  void _setze(Map<String, Object?> neu) => _sichern?.call({..._j, ...neu});
+
+  void setze({int? stufe, bool? geduldig, bool? selbst}) => _setze({'stufe': ?stufe, 'geduldig': ?geduldig, 'selbst': ?selbst});
+
+  void merkeFilm(String kennung, int sterne) => _setze({'sterne': {..._sterne, kennung: math.max(_sterne[kennung] ?? 0, sterne)}, 'filme': filme + 1});
+
+  /// Ein Restefilm: der des Tages mit Sternen, sonst zählt nur, dass er lief.
+  void merkeReste(String? tag, int sterne) => _setze({if (tag != null) 'sterne': {..._sterne, tag: math.max(_sterne[tag] ?? 0, sterne)}, 'filme': filme + 1, 'reste': restefilme + 1});
+
+  void merkeStelle(int nr, int abschnitt) {
+    if (nr > fertig) _setze({'mitten': [nr, abschnitt]});
+  }
+
+  void merkeAbend(int nr) => _setze({'fertig': math.max(fertig, nr), 'mitten': null});
+}

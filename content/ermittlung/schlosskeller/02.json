@@ -1942,11 +1942,9 @@
   },
   {
    "id": "r_strom",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Zu viel für eine Steckdose",
-   "text": [
-    "Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Kaffeemaschine tausendvierhundert, Teekocher tausendachthundert, Ladegerät zwanzig, Verstärker sechshundert. Welche zwei Geräte haben sie gemeinsam zu Fall gebracht, als der Teekocher schon lief?"
-   ],
+   "text": [],
    "hilfen": [
     "Der Teekocher lief den ganzen Abend. Was kam kurz vor zwölf dazu?",
     "Teekocher und Kaffeemaschine allein hätten gerade noch gepasst. Mit dem lauten Verstärker war es zu viel."
@@ -1957,16 +1955,45 @@
    "gibt": [
     "m_strom_klar"
    ],
-   "loesung": [
-    0,
-    2
-   ],
-   "optionen": [
-    "Die Kaffeemaschine",
-    "Das Ladegerät",
-    "Der Verstärker",
-    "Barans Lichterkette"
-   ]
+   "szene": {
+    "titel": "Zu viel für eine Steckdose",
+    "auftrag": "Welche zwei waren zusammen zu viel?",
+    "handgriff": "steckdosen",
+    "grenze": 3500,
+    "anfang": "Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Der Teekocher läuft schon. Was kam dazu?",
+    "geraete": [
+     {
+      "id": "teekocher",
+      "watt": 1800,
+      "fest": true
+     },
+     {
+      "id": "kaffee",
+      "watt": 1400,
+      "text": "Die Kaffeemaschine gurgelt los. Es klingt, als räuspere sich jemand und sage dann doch nichts."
+     },
+     {
+      "id": "handy",
+      "watt": 20,
+      "text": "Tims Handy leuchtet auf. Drei Prozent. Es hofft noch."
+     },
+     {
+      "id": "verstaerker",
+      "watt": 600,
+      "text": "Barans Verstärker brummt. Man hört ihn weniger, als man ihn in den Zähnen spürt."
+     },
+     {
+      "id": "kette",
+      "watt": 40,
+      "text": "Barans Lichterkette geht an. Sie braucht fast nichts und gibt sich große Mühe."
+     }
+    ],
+    "hell": "Es bleibt hell. An diesen beiden lag es nicht.",
+    "zuviel": "Dunkel. Aber einer von den dreien ist unschuldig.",
+    "wieder": "Tim zieht alles heraus und dreht eine neue Sicherung hinein. Noch einmal.",
+    "knall": "Ein Knall, ein paar Funken, dann ist es dunkel. Genau wie um zwei Minuten vor zwölf."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [
