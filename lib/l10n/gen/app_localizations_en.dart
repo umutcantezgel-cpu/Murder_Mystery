@@ -16935,6 +16935,44 @@ class LEn extends L {
   String get handgriff_kurbelrechner_ganz => 'There is the mistake.';
 
   @override
+  String get handgriff_buecherwand_auftrag => 'Find the right book.';
+
+  @override
+  String get handgriff_buecherwand_los =>
+      'Push the ladder, or tap where you want to go.';
+
+  @override
+  String handgriff_buecherwand_titel(String titel) {
+    return '“$titel”';
+  }
+
+  @override
+  String get handgriff_buecherwand_klemmt => 'It is stuck. Pull again.';
+
+  @override
+  String get handgriff_buecherwand_ganz => 'There it is.';
+
+  @override
+  String get handgriff_buecherwand_tipp =>
+      'It is in this bookcase. The sign is lit.';
+
+  @override
+  String get handgriff_buecherwand_staub =>
+      'There is dust on the shelves. Look for the spot where there isn’t any.';
+
+  @override
+  String get handgriff_buecherwand_leer_a =>
+      'A book without a title. It won’t say why.';
+
+  @override
+  String get handgriff_buecherwand_leer_b =>
+      'Nothing but numbers. Somebody has counted them all.';
+
+  @override
+  String get handgriff_buecherwand_leer_c =>
+      'Very heavy, very clever, very empty.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

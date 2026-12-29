@@ -127,6 +127,7 @@ class Werkstatt {
         'kerbzettel' => _kerbzettel(r, s, v),
         'haelften' => _haelften(r, s, v),
         'kurbelrechner' => _kurbelrechner(r, s, v),
+        'buecherwand' => _buecherwand(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -610,6 +611,37 @@ class Werkstatt {
       'frage': _satz(v['frage'], a),
       'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
       'nein': _t(v['nein']),
+    };
+  }
+
+  /// Drei bis sechs Regale mit Schildern. Später steht alles durcheinander, und die Schilder fehlen.
+  Json _buecherwand(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, regale = ([...v['regale']! as List]..shuffleMit(r)).take(const [3, 4, 5, 5, 6][s]).cast<Json>().toList();
+    final baende = [for (final x in regale) [for (final b in x['baende']! as List) [...b as List, x['bild']]]..shuffleMit(r)], gemischt = s >= 3;
+    if (gemischt) {
+      final alle = [for (final b in baende) ...b]..shuffleMit(r);
+      for (var i = 0; i < baende.length; i++) {
+        baende[i] = alle.sublist(i * 6, i * 6 + 6);
+      }
+    }
+    // Zwei gesuchte stehen nie im selben Regal.
+    final ziele = ([for (var i = 0; i < regale.length; i++) i]..shuffleMit(r)).take(const [1, 2, 2, 3, 3][s]).toList();
+    return {
+      'saat': r.nextInt(1000),
+      'start': 20 + r.nextInt(60),
+      'fragen': [for (final z in ziele) _t(baende[z].first[1])],
+      'faecher': [
+        for (final (i, x) in regale.indexed)
+          {
+            'name': gemischt ? '' : _t(x['name']),
+            'baende': [
+              for (final (j, b) in baende[i].indexed) {'titel': _t(b[0]), 'text': _t(b[2]), 'bild': b[3], if (j == 0 && ziele.contains(i)) 'gesucht': ziele.indexOf(i)},
+            ],
+          },
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
     };
   }
 

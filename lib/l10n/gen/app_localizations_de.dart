@@ -16987,6 +16987,44 @@ class LDe extends L {
   String get handgriff_kurbelrechner_ganz => 'Da ist der Fehler.';
 
   @override
+  String get handgriff_buecherwand_auftrag => 'Such das richtige Buch.';
+
+  @override
+  String get handgriff_buecherwand_los =>
+      'Schieb die Leiter, oder tipp dorthin, wo du hinwillst.';
+
+  @override
+  String handgriff_buecherwand_titel(String titel) {
+    return '„$titel“';
+  }
+
+  @override
+  String get handgriff_buecherwand_klemmt => 'Es klemmt. Zieh noch einmal.';
+
+  @override
+  String get handgriff_buecherwand_ganz => 'Da ist es.';
+
+  @override
+  String get handgriff_buecherwand_tipp =>
+      'In diesem Regal steht es. Das Schild leuchtet.';
+
+  @override
+  String get handgriff_buecherwand_staub =>
+      'Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.';
+
+  @override
+  String get handgriff_buecherwand_leer_a =>
+      'Ein Buch ohne Titel. Es schweigt darüber.';
+
+  @override
+  String get handgriff_buecherwand_leer_b =>
+      'Nur Zahlen. Jemand hat sie alle nachgezählt.';
+
+  @override
+  String get handgriff_buecherwand_leer_c =>
+      'Sehr schwer, sehr klug, sehr leer.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

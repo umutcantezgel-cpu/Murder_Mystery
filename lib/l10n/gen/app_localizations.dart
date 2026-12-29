@@ -27309,6 +27309,66 @@ abstract class L {
   /// **'Da ist der Fehler.'**
   String get handgriff_kurbelrechner_ganz;
 
+  /// Auf einer Leiter an einer dunklen Bücherwand entlangfahren
+  ///
+  /// In de, this message translates to:
+  /// **'Such das richtige Buch.'**
+  String get handgriff_buecherwand_auftrag;
+
+  /// Eine Bücherwand, davor eine Leiter auf Rollen mit einer Laterne
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Leiter, oder tipp dorthin, wo du hinwillst.'**
+  String get handgriff_buecherwand_los;
+
+  /// Der Titel eines Buchs in Anführungszeichen, sobald man es aus dem Regal zieht
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“'**
+  String handgriff_buecherwand_titel(String titel);
+
+  /// Das gesuchte Buch steckt fest
+  ///
+  /// In de, this message translates to:
+  /// **'Es klemmt. Zieh noch einmal.'**
+  String get handgriff_buecherwand_klemmt;
+
+  /// Das gesuchte Buch ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist es.'**
+  String get handgriff_buecherwand_ganz;
+
+  /// Tipp: In welchem Regal das Buch steht
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Regal steht es. Das Schild leuchtet.'**
+  String get handgriff_buecherwand_tipp;
+
+  /// Tipp: Vor dem gesuchten Buch fehlt der Staub
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.'**
+  String get handgriff_buecherwand_staub;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Buch ohne Titel. Es schweigt darüber.'**
+  String get handgriff_buecherwand_leer_a;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Zahlen. Jemand hat sie alle nachgezählt.'**
+  String get handgriff_buecherwand_leer_b;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr schwer, sehr klug, sehr leer.'**
+  String get handgriff_buecherwand_leer_c;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

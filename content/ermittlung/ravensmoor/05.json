@@ -1765,27 +1765,134 @@
   },
   {
    "id": "r_buch",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Tausend Bücher",
-   "text": [
-    "Welches Buch meinte Mr Crane?"
-   ],
+   "text": [],
    "hilfen": [
-    "Er sagte nicht Moor. Er sagte nicht Pudding."
+    "Er sagte nicht Moor. Er sagte nicht Pudding.",
+    "Papier will zurück in den Wald. Und vor genau einem Buch fehlt der Staub."
    ],
    "geloest": [
     "Das Buch klemmt. Dann gibt es nach, und ein schmaler Papierstreifen segelt dir auf den Schuh."
    ],
-   "loesung": [
-    3
-   ],
-   "optionen": [
-    "„Recht und Ordnung“, neun Bände",
-    "„Husten und wie man ihn loswird“",
-    "„Vögel, die im Moor nicht singen“",
-    "„Unsere alten Wälder“",
-    "„Pudding für jeden Anlass“"
-   ]
+   "szene": {
+    "titel": "Tausend Bücher",
+    "auftrag": "Welches Buch meinte Mr Crane?",
+    "handgriff": "buecherwand",
+    "saat": 9,
+    "streifen": true,
+    "anfang": "Tausend Bücher, eine Leiter auf Rollen und eine Laterne. Der Staub liegt hier seit Jahren. Fast überall.",
+    "klemmt": "Es will nicht. Jemand hat zu viel hineingesteckt.",
+    "ganz": "Eiche, Buche, Erle, Esche. Und dazwischen etwas, das nicht hineingehört.",
+    "faecher": [
+     {
+      "name": "Gesetze",
+      "baende": [
+       {
+        "titel": "Recht und Ordnung",
+        "text": "Neun Bände. Der dritte fehlt, und das ist vermutlich verboten."
+       },
+       {
+        "titel": "Wem gehört der Zaun?",
+        "text": "Innen steht: „Geliehen vom Nachbarn.“ Das Jahr ist schon verblasst."
+       },
+       {
+        "titel": "Testamente für Anfänger",
+        "text": "Auf Seite eins wird davor gewarnt, es vor der Familie aufzuschlagen."
+       },
+       {
+        "titel": "Ich war es nicht",
+        "text": "Ausgewählte Reden. Die kürzeste besteht aus dem Titel."
+       }
+      ]
+     },
+     {
+      "name": "Gesundheit",
+      "baende": [
+       {
+        "titel": "Husten und wie man ihn loswird",
+        "text": "Beim Aufschlagen musst du husten. Es ist der Staub."
+       },
+       {
+        "titel": "Gesund durch Nebel",
+        "text": "Der Verfasser ist hundertvier geworden. Gesehen hat ihn selten jemand."
+       },
+       {
+        "titel": "Warum Ärzte so schreiben",
+        "text": "Von Hand geschrieben. Man kann kein Wort davon lesen."
+       },
+       {
+        "titel": "Kalte Füße",
+        "text": "Zwischen den Seiten liegt eine Socke, als Lesezeichen."
+       }
+      ]
+     },
+     {
+      "name": "Moor und Vögel",
+      "baende": [
+       {
+        "titel": "Vögel, die im Moor nicht singen",
+        "text": "Ein sehr leises Buch."
+       },
+       {
+        "titel": "Der Nebel, ein Bildband",
+        "text": "Alle Seiten sind grau. Die letzte ist ein wenig grauer."
+       },
+       {
+        "titel": "Gummistiefel im Wandel der Zeit",
+        "text": "Viel gewandelt hat sich offenbar nicht."
+       },
+       {
+        "titel": "Wanderwege in Ravensmoor",
+        "text": "Die Karte zum Ausklappen fehlt. Vielleicht ist noch jemand unterwegs."
+       }
+      ]
+     },
+     {
+      "name": "Holz",
+      "baende": [
+       {
+        "titel": "Unsere alten Wälder",
+        "gesucht": 0
+       },
+       {
+        "titel": "Eichentische und ihre Beine",
+        "text": "Beinahe. Das war auch einmal ein Wald."
+       },
+       {
+        "titel": "Treppen, die knarren",
+        "text": "Mit einem Anhang für Leute, die nachts Hunger bekommen."
+       },
+       {
+        "titel": "Das Klavier von innen",
+        "text": "Zwei Seiten sind verstimmt und kleben aneinander."
+       }
+      ]
+     },
+     {
+      "name": "Küche",
+      "baende": [
+       {
+        "titel": "Pudding für jeden Anlass",
+        "text": "Das Kapitel über Trauerfälle hat die meisten Flecken."
+       },
+       {
+        "titel": "Gurken, der Größe nach",
+        "text": "Drei Lesezeichen. Hier meint es jemand ernst."
+       },
+       {
+        "titel": "Was noch gut ist",
+        "text": "Leider ist gerade diese Seite nicht mehr gut."
+       },
+       {
+        "titel": "Suppe, eine Verteidigung",
+        "text": "Vorn steht eine Widmung: „Für alle, die gegangen sind, bevor sie fertig war.“"
+       }
+      ]
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_seite",

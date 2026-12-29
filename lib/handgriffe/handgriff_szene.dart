@@ -15,6 +15,7 @@ import 'blindekuh.dart';
 import 'blinken.dart';
 import 'blitz.dart';
 import 'brief.dart';
+import 'buecherwand.dart';
 import 'chemie.dart';
 import 'comic.dart';
 import 'daneben.dart';
@@ -217,6 +218,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.scherenschnitt => Scherenschnitt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kerbzettel => Kerbzettel(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurbelrechner => Kurbelrechner(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.buecherwand => Buecherwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

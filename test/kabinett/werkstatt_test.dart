@@ -20,6 +20,7 @@ import 'package:mordakte/handgriffe/locken_spiel.dart';
 import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
+import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/kurbelrechner_spiel.dart';
@@ -304,6 +305,13 @@ void main() {
       }
     }
     expect({for (final (_, _, szene) in alle('scherenschnitt')) szene['motiv']}, {...Scherenmotiv.alle.keys}..remove('hedda'));
+    for (final (stufe, _, szene) in alle('buecherwand')) {
+      final s = WandSpiel(szene);
+      expect(s.ziele.length, const [1, 2, 2, 3, 3][stufe - 1]);
+      expect((szene['fragen']! as List).length, s.ziele.length);
+      expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
+      expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
     for (final (stufe, _, szene) in alle('kurbelrechner')) {
       final s = RechenSpiel(szene), f = s.zettel.singleWhere((z) => z.falsch);
       expect(s.zettel.length, const [3, 4, 4, 5, 6][stufe - 1]);

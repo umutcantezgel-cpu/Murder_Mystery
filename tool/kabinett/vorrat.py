@@ -97,6 +97,7 @@ FAECHER = {
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
     'kurbelrechner': (['Die Rechenmaschine', 'The adding machine'], ['Einstellen, kurbeln, schieben. Auf einer Rechnung fehlt etwas.', 'Set, crank and shift. One of the bills is short.'], 'quittung', '2F5A54'),
+    'buecherwand': (['Die Bücherwand', 'The wall of books'], ['Eine Leiter auf Rollen, eine Laterne und sehr viele Bücher.', 'A ladder on wheels, a lantern and a great many books.'], 'buch', '5A3A28'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
@@ -903,6 +904,67 @@ AUFGABEN['landkarte'] = dict(
         kirche=dict(text=['Turm: Kirche', 'Tower: church'], da=[['Sie schlägt. Auf dieser Karte ist es immer genau jetzt.', 'It strikes. On this map it is always exactly now.'], ['Der Hahn auf dem Turm zeigt nach Norden. Er zeigt immer nach Norden.', 'The weathercock on the tower points north. It always points north.']]),
         hirsch=dict(text=['Geweih: Wildwechsel', 'Antlers: deer crossing'], da=[['Er steht ganz still, damit man ihn gut zeichnen kann.', 'It stands quite still so that it is easy to draw.'], ['Er sieht dich an. Du bist auf seiner Karte nicht eingezeichnet.', 'It looks at you. You are not marked on its map.']]),
     ),
+)
+
+AUFGABEN['buecherwand'] = dict(
+    titel=[['Auf der Leiter', 'Up the ladder'], ['Bücher bei Nacht', 'Books by night'], ['Wo steht das bloß?', 'Where on earth is it?']],
+    auftrag=['Such das richtige Buch.', 'Find the right book.'],
+    hilfen=[['Lies den Wunsch noch einmal. Der Titel sagt es meistens anders.', 'Read the request again. The title usually puts it differently.'], ['Auf den Brettern liegt Staub. Vor den gesuchten Büchern liegt keiner.', 'There is dust on the shelves. There isn’t any in front of the books you want.'], ['Tipp ein Buch an, dann fährt die Leiter von selbst hin.', 'Tap a book, and the ladder will roll there by itself.']],
+    ende=[['Du stellst alles zurück. Die Leiter rollt noch ein Stück allein weiter.', 'You put everything back. The ladder rolls on a little by itself.'], ['Gelesen wird heute nichts mehr. Aber jetzt weiß man, wo es steht.', 'There will be no more reading tonight. But at least one knows where it is.'], ['Unten wartet jemand mit Tee und sehr vielen Fragen zu Kapitel zwei.', 'Down below somebody is waiting with tea and a great many questions about chapter two.']],
+    start=[['{A} hat eine Laterne an die Leiter gehängt. „Du steigst, ich halte fest“, sagt {A} und setzt sich.', '{A} has hung a lantern on the ladder. “You climb, I’ll hold on,” says {A} and sits down.'], ['{A} kann nicht schlafen und sucht etwas zum Lesen. Etwas sehr Bestimmtes.', '{A} can’t sleep and wants something to read. Something very particular.'], ['Das Licht ist ausgefallen, und {A} will trotzdem genau dieses Buch.', 'The lights have gone out, and {A} still wants exactly that book.']],
+    gefunden=[['Das ist es. {A} hat aber noch einen Wunsch.', 'That’s it. But {A} has one more request.'], ['„Genau das!“, ruft {A} von unten. „Und jetzt noch etwas.“', '“That’s the one!” {A} calls from below. “And now for something else.”']],
+    ganz=[['{A} liest schon die erste Seite, im Stehen.', '{A} is already reading the first page, standing up.'], ['„Danke“, flüstert {A}. In einer Bibliothek flüstert man auch nachts.', '“Thank you,” whispers {A}. In a library one whispers even at night.']],
+    # Je Regal ein Schild und sechs Bücher: Titel, wie jemand danach fragt, und was man beim Herausziehen denkt
+    regale=[
+        dict(bild='teekanne', name=['Küche', 'Kitchen'], baende=[
+            [['Der Toast und ich', 'Me and My Toast'], ['Such das Buch über das Warten vor dem Toaster.', 'Find the book about waiting for the toaster.'], ['Der Verfasser ist beim letzten Kapitel eingeschlafen.', 'The author fell asleep during the final chapter.']],
+            [['Zwiebeln, ein trauriges Buch', 'Onions, a Sad Book'], ['Such das Buch, bei dem alle weinen.', 'Find the book that makes everybody cry.'], ['Die Seiten sind gewellt. Man weiß, warum.', 'The pages have gone wavy. One knows why.']],
+            [['Wer hat den letzten Keks?', 'Who Took the Last Biscuit?'], ['Such den Krimi mit den Krümeln.', 'Find the mystery with the crumbs.'], ['Auf der letzten Seite fehlt ein Stück. Es war rund.', 'There is a piece missing from the last page. It was round.']],
+            [['Kochen ohne Topf', 'Cooking Without a Pot'], ['Such Rezepte für jemanden, dem etwas fehlt.', 'Find recipes for somebody who is missing something.'], ['Es sind vor allem Salate.', 'It is mostly salads.']],
+            [['Löffel, die ich kannte', 'Spoons I Have Known'], ['Such die Erinnerungen einer Suppenliebe.', 'Find the memoirs of a soup lover.'], ['Mit vielen Spiegelbildern.', 'With a great many reflections.']],
+            [['Hefe, Geduld und Hefe', 'Yeast, Patience and Yeast'], ['Such das Buch, das über Nacht dicker wird.', 'Find the book that gets thicker overnight.'], ['Gestern stand es noch zwischen den schmalen.', 'Yesterday it was still standing among the thin ones.']],
+        ]),
+        dict(bild='katze', name=['Tiere', 'Animals'], baende=[
+            [['Die Gans als Nachbarin', 'The Goose Next Door'], ['Such das Buch für Leute mit lauten Nachbarn.', 'Find the book for people with noisy neighbours.'], ['Kapitel drei besteht nur aus Geschrei.', 'Chapter three is nothing but honking.']],
+            [['Katzen besitzen nichts', 'Cats Own Nothing'], ['Such das Buch über Tiere, denen alles gehört.', 'Find the book about animals that own everything.'], ['Der Titel wurde offenbar von einem Hund gewählt.', 'The title was evidently chosen by a dog.']],
+            [['Schnecken, eine Eilmeldung', 'Snails, Breaking News'], ['Such die langsamste Nachricht der Welt.', 'Find the slowest news in the world.'], ['Sie ist vor vierzig Jahren losgekrochen.', 'It set off forty years ago.']],
+            [['Igel umarmen', 'Hugging Hedgehogs'], ['Such das Buch über Nähe mit Abstand.', 'Find the book about keeping close at a distance.'], ['Der Einband ist aus Samt, zum Ausgleich.', 'The cover is velvet, to make up for it.']],
+            [['Das Schaf im Schlaf', 'Sheep in Your Sleep'], ['Such das Buch zum Einschlafen.', 'Find the book that helps you fall asleep.'], ['Weiter als bis Seite acht ist noch niemand gekommen.', 'Nobody has ever got past page eight.']],
+            [['Papageien sagen aus', 'Parrots Give Evidence'], ['Such das Buch über Zeugen, die alles zweimal sagen.', 'Find the book about witnesses who repeat everything.'], ['Papageien sagen aus. Papageien sagen aus.', 'Parrots give evidence. Parrots give evidence.']],
+        ]),
+        dict(bild='fisch', name=['Reisen', 'Travel'], baende=[
+            [['Mit dem Sofa um die Welt', 'Around the World by Sofa'], ['Such eine Reise, bei der man sitzen bleibt.', 'Find a journey you can stay seated for.'], ['Zwischen den Seiten steckt eine Fahrkarte ins Wohnzimmer.', 'There is a ticket to the living room between the pages.']],
+            [['Regen in sieben Ländern', 'Rain in Seven Countries'], ['Such das Buch für den Urlaub ohne Sonne.', 'Find the book for a holiday without sunshine.'], ['Es ist überall derselbe.', 'It is the same rain everywhere.']],
+            [['Der falsche Zug', 'The Wrong Train'], ['Such das Buch für alle, die gern woanders ankommen.', 'Find the book for people who like ending up elsewhere.'], ['Das Ende spielt in einem ganz anderen Buch.', 'The ending takes place in a different book.']],
+            [['Koffer packen, Koffer suchen', 'Packing Bags, Losing Bags'], ['Such das Buch über etwas, das nie mit ankommt.', 'Find the book about something that never arrives.'], ['Der zweite Band ist noch in Lissabon.', 'The second volume is still in Lisbon.']],
+            [['Gipfel, die ich von unten sah', 'Peaks I Saw from Below'], ['Such das Buch für Leute mit Höhenangst.', 'Find the book for people afraid of heights.'], ['Schöne Bilder von Wanderschuhen.', 'Lovely pictures of walking boots.']],
+            [['Einmal Nordpol und zurück', 'North Pole and Back'], ['Such das kälteste Buch der ganzen Wand.', 'Find the coldest book on the whole wall.'], ['Du ziehst kurz die Hand zurück.', 'You snatch your hand back for a moment.']],
+        ]),
+        dict(bild='glocke', name=['Musik', 'Music'], baende=[
+            [['Triangel für Fortgeschrittene', 'Advanced Triangle'], ['Such das Buch über das kleinste Instrument im Saal.', 'Find the book about the smallest instrument in the hall.'], ['Auf jeder zweiten Seite steht: „Jetzt.“', 'Every other page says: “Now.”']],
+            [['Singen in der Wanne', 'Singing in the Bath'], ['Such das Buch über Konzerte mit Schaum.', 'Find the book about concerts with foam.'], ['Die hohen Töne sind etwas aufgeweicht.', 'The high notes have gone a little soggy.']],
+            [['Der Bass wartet', 'The Bass Is Waiting'], ['Such das Buch über jemanden, der nie die Melodie hat.', 'Find the book about somebody who never gets the tune.'], ['Erst nach neunzig Seiten kommt der erste Ton.', 'The first note comes after ninety pages.']],
+            [['Leise Lieder für laute Leute', 'Quiet Songs for Loud People'], ['Such das Buch, das den Nachbarn helfen würde.', 'Find the book that would help the neighbours.'], ['Die Widmung ist in Großbuchstaben.', 'The dedication is all in capitals.']],
+            [['Falsch, aber mit Gefühl', 'Wrong, but with Feeling'], ['Such den Ratgeber für schiefe Töne.', 'Find the guide to wrong notes.'], ['Man möchte sofort anfangen.', 'It makes you want to start at once.']],
+            [['Pfeifen im Dunkeln', 'Whistling in the Dark'], ['Such das Buch für alle, die sich nicht fürchten. Gar nicht.', 'Find the book for people who aren’t scared. Not at all.'], ['Du pfeifst die erste Zeile. Etwas pfeift zurück.', 'You whistle the first line. Something whistles back.']],
+        ]),
+        dict(bild='schluessel', name=['Haus', 'Home'], baende=[
+            [['Der Tisch, eine Biografie', 'The Table, a Biography'], ['Such das Buch über etwas mit vier Beinen, das nie wegläuft.', 'Find the book about something four-legged that never runs off.'], ['Auf Seite zwölf wackelt es.', 'It wobbles on page twelve.']],
+            [['Schlüssel und wo sie nicht sind', 'Keys and Where They Aren’t'], ['Such das Buch für alle, die jetzt schon zu spät sind.', 'Find the book for everyone who is already late.'], ['Innen liegt ein Schlüssel. Niemand weiß, wofür.', 'There is a key inside. Nobody knows what for.']],
+            [['Türen richtig zuschlagen', 'How to Slam a Door'], ['Such den Ratgeber für schlechte Laune.', 'Find the guide to being in a bad mood.'], ['Man bekommt es kaum wieder zu.', 'It is hard to get it shut again.']],
+            [['Die zweite Socke', 'The Other Sock'], ['Such das Buch über ein ungelöstes Verschwinden.', 'Find the book about an unsolved disappearance.'], ['Es gibt nur einen von zwei Bänden.', 'Only one of the two volumes is here.']],
+            [['Staub, ein Freund', 'Dust, a Friend'], ['Such das Buch, das hier drin alle kennen müssten.', 'Find the book everyone in here ought to know.'], ['Ausgerechnet dieses ist blitzblank.', 'This one, of all things, is spotless.']],
+            [['Bett oder nicht Bett', 'To Bed or Not to Bed'], ['Such das Buch über die schwerste Frage am Morgen.', 'Find the book about the hardest question of the morning.'], ['Es klappt von selbst wieder zu und seufzt.', 'It closes itself again and sighs.']],
+        ]),
+        dict(bild='tanne', name=['Wetter', 'Weather'], baende=[
+            [['Schirme und ihre Schicksale', 'Umbrellas and Their Fates'], ['Such das Buch über Dinge, die man im Zug vergisst.', 'Find the book about things people leave on trains.'], ['Das Vorwort ist umgeklappt.', 'The foreword has blown inside out.']],
+            [['Nebel, leicht erklärt', 'Fog Made Simple'], ['Such das Buch, in dem man nichts erkennt.', 'Find the book in which you can’t make anything out.'], ['Jetzt ist alles viel unklarer.', 'Everything is much less clear now.']],
+            [['Wolken, die aussehen wie Onkel', 'Clouds That Look Like Uncles'], ['Such das Buch über Verwandte am Himmel.', 'Find the book about relatives in the sky.'], ['Onkel Theo ist gut getroffen.', 'It’s a very good likeness of Uncle Theo.']],
+            [['Der Wind war es', 'It Was the Wind'], ['Such das Buch mit der ältesten Ausrede der Welt.', 'Find the book with the oldest excuse in the world.'], ['Einige Seiten sind schon weg.', 'A few of the pages have already gone.']],
+            [['Schnee von gestern', 'Yesterday’s Snow'], ['Such das Buch über etwas, das keinen mehr kümmert.', 'Find the book about something nobody cares about any more.'], ['Der Rücken ist noch feucht.', 'The spine is still damp.']],
+            [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
+        ]),
+    ],
 )
 
 AUFGABEN['kurbelrechner'] = dict(
