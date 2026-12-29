@@ -16581,94 +16581,6 @@ class LDe extends L {
       'Auf diesem Streifen steht noch das falsche Stück.';
 
   @override
-  String get handgriff_milchglas_auftrag =>
-      'Stell dir vor, wie es von drinnen aussieht.';
-
-  @override
-  String get handgriff_milchglas_hilfe =>
-      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
-
-  @override
-  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
-
-  @override
-  String get handgriff_milchglas_fluestern =>
-      'Zieh den richtigen Zettel zum Schatten.';
-
-  @override
-  String get handgriff_milchglas_tipp =>
-      'Wer hier steht, den versteht man nicht.';
-
-  @override
-  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
-
-  @override
-  String get handgriff_steckdosen_hilfe =>
-      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
-
-  @override
-  String get handgriff_steckdosen_tipp_raus =>
-      'Dieser Stecker war nicht schuld.';
-
-  @override
-  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
-
-  @override
-  String handgriff_steckdosen_schild(String watt) {
-    return 'höchstens $watt W';
-  }
-
-  @override
-  String get handgriff_zweimonde_auftrag =>
-      'Stell die Figur dorthin, wo man sie gesehen hat.';
-
-  @override
-  String get handgriff_zweimonde_hilfe =>
-      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
-
-  @override
-  String get handgriff_zweimonde_drehen =>
-      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
-
-  @override
-  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
-
-  @override
-  String get handgriff_tischdecken_auftrag =>
-      'Deck den Tisch für alle, die kommen.';
-
-  @override
-  String get handgriff_tischdecken_hilfe =>
-      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
-
-  @override
-  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
-
-  @override
-  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
-
-  @override
-  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
-
-  @override
-  String get handgriff_tischdecken_tipp_glocke =>
-      'Alles steht. Läute die Glocke.';
-
-  @override
-  String get handgriff_krapfen_auftrag =>
-      'Iss alle, nur nicht den mit dem Senf.';
-
-  @override
-  String get handgriff_krapfen_hilfe =>
-      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
-
-  @override
-  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
-
-  @override
-  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
-
-  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override
@@ -18293,281 +18205,6 @@ class LDe extends L {
       'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 
   @override
-  String get kino_kurbel => 'Kurbel';
-
-  @override
-  String get kino_saal => 'Saal';
-
-  @override
-  String get kino_klavier => 'Klavier';
-
-  @override
-  String kino_hinweis_taste(String taste) {
-    return 'Drück $taste, wenn die Note unten ankommt.';
-  }
-
-  @override
-  String get kino_hinweis_tipp =>
-      'Tipp auf die Taste, wenn die Note unten ankommt.';
-
-  @override
-  String get kino_pause => 'Pause';
-
-  @override
-  String get kino_waehle => 'Welches Blatt passt?';
-
-  @override
-  String get kino_anspielen => 'Anspielen';
-
-  @override
-  String get kino_weiterspielen => 'Weiterspielen';
-
-  @override
-  String get kino_gehen => 'Klavier zuklappen';
-
-  @override
-  String get kino_naechster => 'Weiter';
-
-  @override
-  String get kino_ueberspringen => 'Überspringen';
-
-  @override
-  String get kino_tisch_wo => 'Wo fehlt etwas?';
-
-  @override
-  String get kino_tisch_wo_text =>
-      'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.';
-
-  @override
-  String get kino_tisch_was => 'Was gehört hinein?';
-
-  @override
-  String get kino_tisch_was_text =>
-      'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.';
-
-  @override
-  String kino_tisch_da(String buchstabe) {
-    return 'In der Ecke steht ein $buchstabe';
-  }
-
-  @override
-  String get kino_tisch_da_text =>
-      'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.';
-
-  @override
-  String get kino_tisch_los => 'Laufen lassen';
-
-  @override
-  String get kino_tisch_hier => 'Hier fehlt etwas';
-
-  @override
-  String get kino_schnitt_nein =>
-      'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.';
-
-  @override
-  String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
-
-  @override
-  String get kino_stueck_nein => 'Das ruckt. Dieses Stück gehört woanders hin.';
-
-  @override
-  String kino_bild(int n) {
-    return 'Bild $n';
-  }
-
-  @override
-  String get kino_stueck => 'Ein Stück Film';
-
-  @override
-  String get kino_ort => 'Mondschein-Lichtspiele, Wien 1928';
-
-  @override
-  String get kino_titel => 'Kurbel und Klavier';
-
-  @override
-  String get kino_vorwort =>
-      'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
-
-  @override
-  String get kino_beginnen => 'Ans Klavier';
-
-  @override
-  String kino_abend_weiter(String titel) {
-    return 'Weiter: $titel';
-  }
-
-  @override
-  String get kino_wieder => 'Noch einmal von vorn';
-
-  @override
-  String kino_abend(int n) {
-    return '$n. Abend';
-  }
-
-  @override
-  String kino_abend_zu(int n) {
-    return '$n. Abend, noch nicht angelaufen';
-  }
-
-  @override
-  String get kino_ans_klavier => 'Ans Klavier';
-
-  @override
-  String get kino_an_tisch => 'An den Leuchttisch';
-
-  @override
-  String get kino_gute_nacht => 'Gute Nacht';
-
-  @override
-  String get kino_nochmal => 'Noch einmal spielen';
-
-  @override
-  String kino_sterne(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Sterne',
-      one: 'Ein Stern',
-      zero: 'Kein Stern',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get kino_urteil_falsch =>
-      'Der Saal hat gelacht. Das war nicht die Stelle dafür.';
-
-  @override
-  String get kino_urteil_gross => 'Man hätte eine Stecknadel fallen hören.';
-
-  @override
-  String get kino_urteil_gut => 'Der Saal war ganz bei der Sache.';
-
-  @override
-  String get kino_urteil_schief => 'Schön gespielt, aber das Blatt saß schief.';
-
-  @override
-  String get kino_urteil_holprig =>
-      'Die Kurbel ging schwer, der Film ging mit.';
-
-  @override
-  String get kino_finger => 'Deine Finger';
-
-  @override
-  String get kino_stufe_1 => 'Zwei Tasten';
-
-  @override
-  String get kino_stufe_1_text =>
-      'Links und rechts, die Begleitung läuft von selbst mit.';
-
-  @override
-  String get kino_stufe_2 => 'Vier Tasten';
-
-  @override
-  String get kino_stufe_2_text => 'Für alle, die im Takt bleiben.';
-
-  @override
-  String get kino_stufe_3 => 'Virtuos';
-
-  @override
-  String get kino_stufe_3_text =>
-      'Vier Tasten, jede Note der Melodie, auch die schnellen.';
-
-  @override
-  String get kino_geduld => 'Geduldiger Saal';
-
-  @override
-  String get kino_geduld_text =>
-      'Der Film wartet, so lange du willst, und brennt nicht durch.';
-
-  @override
-  String get kino_walze => 'Walzenklavier';
-
-  @override
-  String get kino_walze_text =>
-      'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.';
-
-  @override
-  String get kino_schrank => 'Filmschrank';
-
-  @override
-  String get kino_schrank_zu =>
-      'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.';
-
-  @override
-  String get kino_schrank_text =>
-      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.';
-
-  @override
-  String get kino_unter =>
-      'Wien, 1928. Der Film läuft so schnell, wie du spielst.';
-
-  @override
-  String get kino_marke => 'Zwölf Abende im Stummfilmkino';
-
-  @override
-  String get kino_alle => 'Alle Abende';
-
-  @override
-  String kino_stand(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Abende gespielt',
-      one: 'Einen Abend gespielt',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get kino_reste => 'Restefilm';
-
-  @override
-  String get kino_reste_text =>
-      'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.';
-
-  @override
-  String get kino_reste_zu =>
-      'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.';
-
-  @override
-  String get kino_reste_heute => 'Nur heute';
-
-  @override
-  String get kino_reste_los => 'Vorführen';
-
-  @override
-  String get kino_reste_noch => 'Andere Reste';
-
-  @override
-  String get abzeichen_klavier => 'Das neue Klavier';
-
-  @override
-  String get abzeichen_klavier_text =>
-      'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.';
-
-  @override
-  String get abzeichen_buchstaben => 'Zwölf Buchstaben';
-
-  @override
-  String get abzeichen_buchstaben_text =>
-      'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.';
-
-  @override
-  String get abzeichen_lichtspiel => 'Stecknadel im Saal';
-
-  @override
-  String get abzeichen_lichtspiel_text =>
-      'Spiel alle zwölf Abende mit drei Sternen.';
-
-  @override
-  String get abzeichen_reste => 'Resteessen';
-
-  @override
-  String get abzeichen_reste_text =>
-      'Spiel zu fünfundzwanzig Restefilmen Klavier.';
-
-  @override
   String get hotel_titel => 'Hotel Sonderbar';
 
   @override
@@ -19142,6 +18779,1085 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pass_titel => 'Blinde Passagiere';
+
+  @override
+  String get pass_unter =>
+      'Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte. Wer lügt, verrät sich.';
+
+  @override
+  String get pass_zum_hafen => 'Zum Hafen';
+
+  @override
+  String get pass_erste => 'Die erste Überfahrt';
+
+  @override
+  String get pass_neue => 'Neue Überfahrt';
+
+  @override
+  String pass_weiterfahren(int tag, String route) {
+    return 'Weiterfahren: $route, Abend $tag';
+  }
+
+  @override
+  String get pass_willkommen =>
+      'Willkommen an Bord der Kormoran. Sie sind ab heute mein Zahlmeister, und beim Abendessen sitzen mehr Leute am Tisch als auf meiner Liste.';
+
+  @override
+  String get pass_wieder_da =>
+      'Da sind Sie ja wieder. Die Kormoran liegt unter Dampf, Fiete hat Suppe gekocht.';
+
+  @override
+  String get pass_neue_seite =>
+      'In meinem Logbuch steht eine neue Seite. Lesen Sie ruhig, ich schaue so lange aufs Wasser.';
+
+  @override
+  String get pass_kapitaenstisch => 'Tisch der Kapitänin';
+
+  @override
+  String get pass_schiff => 'Dampfschiff Kormoran';
+
+  @override
+  String get pass_tagestisch => 'Tisch des Tages';
+
+  @override
+  String get pass_tagestisch_text =>
+      'Heute für alle derselbe Tisch. Drei Sterne ohne Fehler und ohne Rat.';
+
+  @override
+  String get pass_tagestisch_fertig =>
+      'Für heute gelöst. Morgen ist neu gedeckt.';
+
+  @override
+  String get pass_einzeln => 'Ein einzelner Tisch';
+
+  @override
+  String get pass_einzeln_text =>
+      'Ein Abend ohne Überfahrt, von klein bis Kapitänsdinner.';
+
+  @override
+  String get pass_einzeln_unter =>
+      'Jeder Tisch ist neu ausgelost und geht immer auf.';
+
+  @override
+  String get pass_tisch_klein => 'Sechs am Tisch';
+
+  @override
+  String get pass_tisch_mittel => 'Acht am Tisch';
+
+  @override
+  String get pass_tisch_gross => 'Zehn am Tisch';
+
+  @override
+  String get pass_tisch_dinner => 'Kapitänsdinner';
+
+  @override
+  String get pass_groesse_klein => 'Eine Person hat keine Karte. Fünf Minuten.';
+
+  @override
+  String get pass_groesse_mittel =>
+      'Zwei haben keine Karte, und jemand spielt einen fremden Beruf.';
+
+  @override
+  String get pass_groesse_gross =>
+      'Drei haben keine Karte. Manchmal schaukelt es dabei.';
+
+  @override
+  String get pass_groesse_dinner =>
+      'Zwölf Plätze, vier ohne Karte, darunter ein großer Name.';
+
+  @override
+  String get pass_noch_ein_tisch => 'Noch ein Tisch';
+
+  @override
+  String get pass_nochmal => 'Noch einmal';
+
+  @override
+  String get pass_kartei => 'Passagierkartei';
+
+  @override
+  String pass_kartei_stand(int da, int alle) {
+    return '$da von $alle Leuten ohne Karte gefunden';
+  }
+
+  @override
+  String get pass_kartei_leer => 'Noch nicht gefunden';
+
+  @override
+  String get pass_kartei_grund => 'Warum ohne Karte?';
+
+  @override
+  String get pass_kartei_karte => 'Die Postkarte';
+
+  @override
+  String get pass_stempel_nach => 'Nachgelöst';
+
+  @override
+  String get pass_stempel_mit => 'Gültig';
+
+  @override
+  String get pass_stempel_ohne => 'Keine Karte';
+
+  @override
+  String get pass_logbuch => 'Logbuch';
+
+  @override
+  String pass_logbuch_stand(int da, int alle) {
+    return '$da von $alle Seiten. Jede geschaffte Überfahrt bringt eine neue.';
+  }
+
+  @override
+  String get pass_logbuch_text =>
+      'Kapitänin Mewes schreibt nicht viel. Aber sie schreibt alles auf.';
+
+  @override
+  String get pass_logbuch_lesen => 'Neue Seite im Logbuch';
+
+  @override
+  String get pass_ungelesen => 'Noch nicht gelesen';
+
+  @override
+  String pass_seite(int n, int alle) {
+    return 'Seite $n von $alle';
+  }
+
+  @override
+  String pass_seite_zu(int n) {
+    return 'Seite $n';
+  }
+
+  @override
+  String get pass_seite_zu_text => 'Nach der nächsten geschafften Überfahrt';
+
+  @override
+  String get pass_umblaettern => 'Umblättern';
+
+  @override
+  String get pass_wohin => 'Wohin soll es gehen?';
+
+  @override
+  String get pass_alte_endet =>
+      'Wenn du ablegst, ist deine angefangene Überfahrt zu Ende.';
+
+  @override
+  String get pass_ablegen => 'Ablegen';
+
+  @override
+  String pass_route_zu(String route) {
+    return 'Erst in „$route“ ankommen';
+  }
+
+  @override
+  String pass_wind(int n) {
+    return 'Windstärke $n';
+  }
+
+  @override
+  String get pass_windstille => 'Windstille';
+
+  @override
+  String get pass_windstille_text => 'Es gelten nur die üblichen Regeln.';
+
+  @override
+  String get pass_wind_mehr => 'Mehr Wind';
+
+  @override
+  String get pass_wind_weniger => 'Weniger Wind';
+
+  @override
+  String pass_tag(int n, int alle) {
+    return 'Abend $n von $alle';
+  }
+
+  @override
+  String get pass_karte_text =>
+      'Such dir aus, wo wir heute anlegen. Du siehst auch, wie das Wetter am Abend wird.';
+
+  @override
+  String get pass_kurs => 'Kurs setzen';
+
+  @override
+  String pass_wetter_abends(String wetter) {
+    return 'Heute Abend: $wetter';
+  }
+
+  @override
+  String get pass_mannschaft => 'Deine Mannschaft';
+
+  @override
+  String pass_kojen_frei(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kojen sind frei. Wer ohne Karte erwischt wird, darf anheuern.',
+      one: 'Eine Koje ist frei. Wer ohne Karte erwischt wird, darf anheuern.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_sachen => 'In deinem Seesack';
+
+  @override
+  String get pass_sack_voll => 'Dein Seesack ist voll.';
+
+  @override
+  String pass_knoepfe(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Messingknöpfe',
+      one: '1 Messingknopf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_geduld(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Die Geduld der Kapitänin reicht noch für $n Fehler',
+      one: 'Die Geduld der Kapitänin reicht noch für 1 Fehler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_gekauft => 'Gekauft';
+
+  @override
+  String get pass_blumen => 'Einmal mehr Geduld bei der Kapitänin.';
+
+  @override
+  String get pass_kombuese_text =>
+      'Setzen Sie sich. Hier unten fragt niemand nach Fahrkarten, hier fragt nur Fiete, wer Kartoffeln schält.';
+
+  @override
+  String get pass_schaelen => 'Kartoffeln schälen';
+
+  @override
+  String get pass_schaelen_text =>
+      'Die Kapitänin sieht es und freut sich: einmal mehr Geduld.';
+
+  @override
+  String get pass_schaelen_danach =>
+      'Zwei Eimer, und nur ein Pflaster. Ich habe schon Schlimmeres eingestellt.';
+
+  @override
+  String get pass_schlafen => 'Die Mannschaft ausschlafen lassen';
+
+  @override
+  String get pass_schlafen_text =>
+      'Danach können alle ihr Talent gleich wieder einsetzen.';
+
+  @override
+  String get pass_schlafen_danach =>
+      'Bis Mittag kein Mucks aus den Kojen. Jetzt sind alle wieder zu gebrauchen.';
+
+  @override
+  String get pass_suppe => 'Suppe austeilen';
+
+  @override
+  String get pass_suppe_text => 'Die Gäste geben Trinkgeld: drei Knöpfe.';
+
+  @override
+  String get pass_suppe_danach =>
+      'Alles leer, sogar der Topf vom Personal. Hier sind Ihre Knöpfe.';
+
+  @override
+  String pass_insel_danach(String sache) {
+    return '$sache liegt jetzt in deinem Seesack.';
+  }
+
+  @override
+  String get pass_kaffee_text =>
+      'Fünf Leute am Kuchentisch, jemand hat keine Karte. Du darfst einmal fragen. Liegst du richtig, gibt es fünf Knöpfe.';
+
+  @override
+  String get pass_kaffee_los => 'Setz dich dazu';
+
+  @override
+  String get pass_kaffee_gut =>
+      'Richtig gefragt. Fünf Knöpfe liegen auf der Untertasse, und ein Stück Kuchen gibt es auch.';
+
+  @override
+  String get pass_kaffee_schlecht =>
+      'Falsch gefragt. Kuchen gibt es trotzdem, nur eben ohne Knöpfe.';
+
+  @override
+  String get pass_post_knoepfe => 'Vier Knöpfe im Umschlag';
+
+  @override
+  String get pass_post_danach =>
+      'Du steckst alles ein und heftest die Karte über deine Koje.';
+
+  @override
+  String get pass_zu_tisch => 'Zu Tisch';
+
+  @override
+  String get pass_weiter => 'Weiter';
+
+  @override
+  String get pass_und => 'und';
+
+  @override
+  String pass_vorspann(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Heute sitzen $n Leute am Tisch.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_grundregel =>
+      'Wer eine Karte hat, sagt die Wahrheit. Tippe die Leute an und höre ihnen zu. Wen du erwischen willst, fragst du nach der Fahrkarte.';
+
+  @override
+  String get pass_anfang =>
+      'Tippen Sie jemanden an und hören Sie zu. Und lächeln Sie dabei.';
+
+  @override
+  String get pass_weiter_tippen =>
+      'Hören Sie weiter zu. Früher oder später passen zwei Geschichten nicht zusammen.';
+
+  @override
+  String get pass_ohne_am_tisch => 'Ohne Karte am Tisch:';
+
+  @override
+  String get pass_noch_ohne => 'ohne Karte';
+
+  @override
+  String get pass_noch_nicht_gehoert =>
+      'Du hast noch nicht mit dieser Person gesprochen.';
+
+  @override
+  String get pass_stumm_noch => 'noch nicht angehört';
+
+  @override
+  String get pass_mit => 'hat eine Karte';
+
+  @override
+  String get pass_ohne => 'hat keine Karte';
+
+  @override
+  String get pass_fraglich => 'fraglich';
+
+  @override
+  String pass_du_glaubst(String was) {
+    return 'dein Zeichen: $was';
+  }
+
+  @override
+  String get pass_passt_nicht => 'passt nicht zu deinen Zeichen';
+
+  @override
+  String get pass_streit => 'Das passt nicht zu deinen Zeichen.';
+
+  @override
+  String pass_heiser(String name) {
+    return '$name hat heute keine Stimme und winkt nur freundlich.';
+  }
+
+  @override
+  String pass_vielleicht(String name) {
+    return 'vielleicht $name';
+  }
+
+  @override
+  String pass_leute_zeigen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Auf $n Leute zeigen',
+      one: 'Auf jemanden zeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_zeige(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tippe noch $n Leute an.',
+      one: 'Tippe die Person an.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_doch_nicht => 'Doch nicht';
+
+  @override
+  String get pass_regel_zeigen => 'Was dieser Beruf kann';
+
+  @override
+  String get pass_notizblock => 'Notizblock';
+
+  @override
+  String get pass_notizblock_leer =>
+      'Noch ist alles leer. Hier steht später, wer was gesagt hat.';
+
+  @override
+  String get pass_zeichen_mit => 'Hat eine Karte';
+
+  @override
+  String get pass_zeichen_fraglich => 'Fraglich';
+
+  @override
+  String get pass_zeichen_ohne => 'Hat keine Karte';
+
+  @override
+  String get pass_karte_bitte => 'Die Fahrkarte, bitte!';
+
+  @override
+  String pass_karte_von(String name) {
+    return '$name, die Fahrkarte, bitte!';
+  }
+
+  @override
+  String get pass_mit_titel => 'Eine gültige Karte';
+
+  @override
+  String get pass_ohne_titel => 'Keine Fahrkarte!';
+
+  @override
+  String get pass_geschuetzt =>
+      'Das war nichts. Aber jemand aus Ihrer Mannschaft hat es mit einem Witz gerettet, und ich habe gelacht.';
+
+  @override
+  String get pass_ruht => 'Ruht sich noch aus.';
+
+  @override
+  String get pass_zu_dunkel =>
+      'Das Licht reicht für kein weiteres Gespräch. Jetzt müssen Sie mit dem auskommen, was Sie wissen.';
+
+  @override
+  String pass_licht(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Licht für $n Gespräche',
+      one: 'Licht für 1 Gespräch',
+      zero: 'Kein Licht mehr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_rat => 'Rat der Kapitänin';
+
+  @override
+  String pass_rat_preis(int n) {
+    return 'Rat der Kapitänin für $n Knöpfe';
+  }
+
+  @override
+  String pass_rat_zu_teuer(int n) {
+    return 'Mein Rat kostet $n Knöpfe. So viele klimpern bei Ihnen gerade nicht.';
+  }
+
+  @override
+  String get pass_rat_mehr =>
+      'Aus dem, was Sie bis jetzt wissen, folgt noch nichts Sicheres. Hören Sie erst noch jemandem zu.';
+
+  @override
+  String get pass_rat_nichts =>
+      'Mehr verraten die Sätze nicht. Jetzt hilft nur noch Ihre Nase.';
+
+  @override
+  String get pass_rat_allen => 'allen zusammen';
+
+  @override
+  String pass_rat_aus(String namen, int n) {
+    return 'Hören Sie noch einmal genau hin, was von $namen kam.';
+  }
+
+  @override
+  String pass_rat_ohne(String name) {
+    return 'Dann kann $name gar keine Karte haben.';
+  }
+
+  @override
+  String pass_rat_mit(String name) {
+    return 'Dann hat $name ganz sicher eine Karte.';
+  }
+
+  @override
+  String pass_notiz_tasche_mit(String name) {
+    return 'In der Tasche von $name steckt eine Karte.';
+  }
+
+  @override
+  String pass_notiz_tasche_ohne(String name) {
+    return 'In der Tasche von $name steckt keine Karte.';
+  }
+
+  @override
+  String pass_notiz_gleich(String namen) {
+    return '$namen: beide gleich.';
+  }
+
+  @override
+  String pass_notiz_verschieden(String namen) {
+    return '$namen: eine Karte, eine keine.';
+  }
+
+  @override
+  String pass_notiz_dreier_ja(String namen) {
+    return '$namen: mindestens eine Person ohne Karte.';
+  }
+
+  @override
+  String pass_notiz_dreier_nein(String namen) {
+    return '$namen: alle mit Karte.';
+  }
+
+  @override
+  String pass_notiz_ehrlicher(String name) {
+    return '$name hat ganz sicher eine Karte.';
+  }
+
+  @override
+  String pass_notiz_falsche(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bisher waren $n Sätze falsch.',
+      one: 'Bisher war 1 Satz falsch.',
+      zero: 'Bisher hat niemand etwas Falsches gesagt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_notiz_verwirrt(int n, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Durcheinander, aber mit Karte: $namen.',
+      one: 'Durcheinander, aber mit Karte: $namen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_notiz_verwirrt_keiner =>
+      'Niemand am Tisch ist durcheinander.';
+
+  @override
+  String get pass_merkmal_hut => 'Hut';
+
+  @override
+  String get pass_merkmal_brille => 'Brille';
+
+  @override
+  String get pass_merkmal_bart => 'Bart';
+
+  @override
+  String get pass_merkmal_rot => 'rotes Haar';
+
+  @override
+  String get pass_merkmal_grau => 'graues Haar';
+
+  @override
+  String get pass_heuern => 'An Bord behalten';
+
+  @override
+  String pass_heuern_statt(String name, String kann) {
+    return 'Statt $name ($kann)';
+  }
+
+  @override
+  String get pass_in_kombuese => 'In die Kombüse, gegen drei Knöpfe';
+
+  @override
+  String get pass_alle_gefunden => 'Alle gefunden';
+
+  @override
+  String get pass_anlegen => 'Anlegen';
+
+  @override
+  String get pass_morgen => 'Zum nächsten Morgen';
+
+  @override
+  String get pass_trinkgeld => 'Trinkgeld';
+
+  @override
+  String get pass_posten_grund => 'Ein ruhiger Abend';
+
+  @override
+  String get pass_posten_ungehoert => 'Leute, die du nicht stören musstest';
+
+  @override
+  String get pass_posten_wetter => 'Schlechtes Wetter';
+
+  @override
+  String get pass_posten_sauber => 'Niemanden zu Unrecht gefragt';
+
+  @override
+  String get pass_posten_mannschaft => 'Deine Mannschaft';
+
+  @override
+  String get pass_posten_summe => 'Zusammen';
+
+  @override
+  String get pass_so_war_es => 'So war es wirklich';
+
+  @override
+  String get pass_war_mit => 'hatte eine Karte';
+
+  @override
+  String get pass_war_seekrank => 'hatte eine Karte und war seekrank';
+
+  @override
+  String get pass_war_verwirrt => 'hatte eine Karte und war durcheinander';
+
+  @override
+  String get pass_ende_kombuese => 'Ab in die Kombüse';
+
+  @override
+  String pass_ende_da(String ort) {
+    return 'Angekommen in $ort';
+  }
+
+  @override
+  String get pass_ende_gut =>
+      'Alle Leute an Bord haben jetzt eine Karte, und alle hatten Suppe. Mehr kann man von einem Schiff nicht verlangen.';
+
+  @override
+  String pass_ende_gefunden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute ohne Karte gefunden',
+      one: 'Eine Person ohne Karte gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_neue_berufe => 'Ab jetzt auch an Bord';
+
+  @override
+  String get pass_verschicken => 'Weitersagen';
+
+  @override
+  String pass_verschicken_text(String route, int wind, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute',
+      one: 'Eine Person',
+    );
+    return 'Angekommen: $route, Windstärke $wind. $_temp0 ohne Fahrkarte gefunden, alle hatten einen guten Grund.';
+  }
+
+  @override
+  String pass_tag_teilen(String tag, String sterne, int n) {
+    return 'Blinde Passagiere, $tag: $sterne. Ich habe $n Leuten zugehört. Und du?';
+  }
+
+  @override
+  String get pass_zeile =>
+      'Beim Abendessen auf der Kormoran sitzen Leute ohne Fahrkarte. Hör zu, wer sich verplappert.';
+
+  @override
+  String get pass_marke => 'Allein auf See';
+
+  @override
+  String get pass_an_bord => 'An Bord gehen';
+
+  @override
+  String get pass_zurueck_an_bord => 'Zurück an Bord';
+
+  @override
+  String pass_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute ohne Karte gefunden',
+      one: '1 Person ohne Karte gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_kurz_mit => 'Karte';
+
+  @override
+  String get pass_kurz_ohne => 'Keine';
+
+  @override
+  String get pass_einsetzen => 'Jetzt einsetzen';
+
+  @override
+  String get handgriff_milchglas_auftrag =>
+      'Stell dir vor, wie es von drinnen aussieht.';
+
+  @override
+  String get handgriff_milchglas_hilfe =>
+      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
+
+  @override
+  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
+
+  @override
+  String get handgriff_milchglas_fluestern =>
+      'Zieh den richtigen Zettel zum Schatten.';
+
+  @override
+  String get handgriff_milchglas_tipp =>
+      'Wer hier steht, den versteht man nicht.';
+
+  @override
+  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
+
+  @override
+  String get handgriff_steckdosen_hilfe =>
+      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
+
+  @override
+  String get handgriff_steckdosen_tipp_raus =>
+      'Dieser Stecker war nicht schuld.';
+
+  @override
+  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
+
+  @override
+  String handgriff_steckdosen_schild(String watt) {
+    return 'höchstens $watt W';
+  }
+
+  @override
+  String get handgriff_zweimonde_auftrag =>
+      'Stell die Figur dorthin, wo man sie gesehen hat.';
+
+  @override
+  String get handgriff_zweimonde_hilfe =>
+      'Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.';
+
+  @override
+  String get handgriff_zweimonde_drehen =>
+      'Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.';
+
+  @override
+  String get handgriff_zweimonde_tipp => 'Hier muss die Figur stehen.';
+
+  @override
+  String get handgriff_tischdecken_auftrag =>
+      'Deck den Tisch für alle, die kommen.';
+
+  @override
+  String get handgriff_tischdecken_hilfe =>
+      'Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.';
+
+  @override
+  String get handgriff_tischdecken_tipp_fenster => 'Sieh nach, wer hier wohnt.';
+
+  @override
+  String get handgriff_tischdecken_tipp_hin => 'Hier fehlt noch ein Teller.';
+
+  @override
+  String get handgriff_tischdecken_tipp_weg => 'Dieser Teller ist zu viel.';
+
+  @override
+  String get handgriff_tischdecken_tipp_glocke =>
+      'Alles steht. Läute die Glocke.';
+
+  @override
+  String get handgriff_krapfen_auftrag =>
+      'Iss alle, nur nicht den mit dem Senf.';
+
+  @override
+  String get handgriff_krapfen_hilfe =>
+      'Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.';
+
+  @override
+  String get handgriff_krapfen_erst => 'Erst aufessen, was angebissen ist.';
+
+  @override
+  String get handgriff_krapfen_tipp => 'Den hier kannst du essen.';
+
+  @override
+  String get kino_kurbel => 'Kurbel';
+
+  @override
+  String get kino_saal => 'Saal';
+
+  @override
+  String get kino_klavier => 'Klavier';
+
+  @override
+  String kino_hinweis_taste(String taste) {
+    return 'Drück $taste, wenn die Note unten ankommt.';
+  }
+
+  @override
+  String get kino_hinweis_tipp =>
+      'Tipp auf die Taste, wenn die Note unten ankommt.';
+
+  @override
+  String get kino_pause => 'Pause';
+
+  @override
+  String get kino_waehle => 'Welches Blatt passt?';
+
+  @override
+  String get kino_anspielen => 'Anspielen';
+
+  @override
+  String get kino_weiterspielen => 'Weiterspielen';
+
+  @override
+  String get kino_gehen => 'Klavier zuklappen';
+
+  @override
+  String get kino_naechster => 'Weiter';
+
+  @override
+  String get kino_ueberspringen => 'Überspringen';
+
+  @override
+  String get kino_tisch_wo => 'Wo fehlt etwas?';
+
+  @override
+  String get kino_tisch_wo_text =>
+      'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.';
+
+  @override
+  String get kino_tisch_was => 'Was gehört hinein?';
+
+  @override
+  String get kino_tisch_was_text =>
+      'Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.';
+
+  @override
+  String kino_tisch_da(String buchstabe) {
+    return 'In der Ecke steht ein $buchstabe';
+  }
+
+  @override
+  String get kino_tisch_da_text =>
+      'Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.';
+
+  @override
+  String get kino_tisch_los => 'Laufen lassen';
+
+  @override
+  String get kino_tisch_hier => 'Hier fehlt etwas';
+
+  @override
+  String get kino_schnitt_nein =>
+      'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.';
+
+  @override
+  String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
+
+  @override
+  String get kino_stueck_nein => 'Das ruckt. Dieses Stück gehört woanders hin.';
+
+  @override
+  String kino_bild(int n) {
+    return 'Bild $n';
+  }
+
+  @override
+  String get kino_stueck => 'Ein Stück Film';
+
+  @override
+  String get kino_ort => 'Mondschein-Lichtspiele, Wien 1928';
+
+  @override
+  String get kino_titel => 'Kurbel und Klavier';
+
+  @override
+  String get kino_vorwort =>
+      'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
+
+  @override
+  String get kino_beginnen => 'Ans Klavier';
+
+  @override
+  String kino_abend_weiter(String titel) {
+    return 'Weiter: $titel';
+  }
+
+  @override
+  String get kino_wieder => 'Noch einmal von vorn';
+
+  @override
+  String kino_abend(int n) {
+    return '$n. Abend';
+  }
+
+  @override
+  String kino_abend_zu(int n) {
+    return '$n. Abend, noch nicht angelaufen';
+  }
+
+  @override
+  String get kino_ans_klavier => 'Ans Klavier';
+
+  @override
+  String get kino_an_tisch => 'An den Leuchttisch';
+
+  @override
+  String get kino_gute_nacht => 'Gute Nacht';
+
+  @override
+  String get kino_nochmal => 'Noch einmal spielen';
+
+  @override
+  String kino_sterne(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne',
+      one: 'Ein Stern',
+      zero: 'Kein Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_urteil_falsch =>
+      'Der Saal hat gelacht. Das war nicht die Stelle dafür.';
+
+  @override
+  String get kino_urteil_gross => 'Man hätte eine Stecknadel fallen hören.';
+
+  @override
+  String get kino_urteil_gut => 'Der Saal war ganz bei der Sache.';
+
+  @override
+  String get kino_urteil_schief => 'Schön gespielt, aber das Blatt saß schief.';
+
+  @override
+  String get kino_urteil_holprig =>
+      'Die Kurbel ging schwer, der Film ging mit.';
+
+  @override
+  String get kino_finger => 'Deine Finger';
+
+  @override
+  String get kino_stufe_1 => 'Zwei Tasten';
+
+  @override
+  String get kino_stufe_1_text =>
+      'Links und rechts, die Begleitung läuft von selbst mit.';
+
+  @override
+  String get kino_stufe_2 => 'Vier Tasten';
+
+  @override
+  String get kino_stufe_2_text => 'Für alle, die im Takt bleiben.';
+
+  @override
+  String get kino_stufe_3 => 'Virtuos';
+
+  @override
+  String get kino_stufe_3_text =>
+      'Vier Tasten, jede Note der Melodie, auch die schnellen.';
+
+  @override
+  String get kino_geduld => 'Geduldiger Saal';
+
+  @override
+  String get kino_geduld_text =>
+      'Der Film wartet, so lange du willst, und brennt nicht durch.';
+
+  @override
+  String get kino_walze => 'Walzenklavier';
+
+  @override
+  String get kino_walze_text =>
+      'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.';
+
+  @override
+  String get kino_schrank => 'Filmschrank';
+
+  @override
+  String get kino_schrank_zu =>
+      'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.';
+
+  @override
+  String get kino_schrank_text =>
+      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.';
+
+  @override
+  String get kino_unter =>
+      'Wien, 1928. Der Film läuft so schnell, wie du spielst.';
+
+  @override
+  String get kino_marke => 'Zwölf Abende im Stummfilmkino';
+
+  @override
+  String get kino_alle => 'Alle Abende';
+
+  @override
+  String kino_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abende gespielt',
+      one: 'Einen Abend gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_reste => 'Restefilm';
+
+  @override
+  String get kino_reste_text =>
+      'Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.';
+
+  @override
+  String get kino_reste_zu =>
+      'Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.';
+
+  @override
+  String get kino_reste_heute => 'Nur heute';
+
+  @override
+  String get kino_reste_los => 'Vorführen';
+
+  @override
+  String get kino_reste_noch => 'Andere Reste';
+
+  @override
+  String get abzeichen_klavier => 'Das neue Klavier';
+
+  @override
+  String get abzeichen_klavier_text =>
+      'Begleite deinen ersten Abend in den Mondschein-Lichtspielen.';
+
+  @override
+  String get abzeichen_buchstaben => 'Zwölf Buchstaben';
+
+  @override
+  String get abzeichen_buchstaben_text =>
+      'Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.';
+
+  @override
+  String get abzeichen_lichtspiel => 'Stecknadel im Saal';
+
+  @override
+  String get abzeichen_lichtspiel_text =>
+      'Spiel alle zwölf Abende mit drei Sternen.';
+
+  @override
+  String get abzeichen_reste => 'Resteessen';
+
+  @override
+  String get abzeichen_reste_text =>
+      'Spiel zu fünfundzwanzig Restefilmen Klavier.';
 
   @override
   String get kino_zuzweit => 'Zu zweit';

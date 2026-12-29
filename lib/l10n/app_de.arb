@@ -16132,107 +16132,6 @@
   "@handgriff_fragestreifen_tipp": {
     "description": "Tipp bei den Fragestreifen, der Streifen leuchtet dabei"
   },
-  "handgriff_milchglas_auftrag": "Stell dir vor, wie es von drinnen aussieht.",
-  "@handgriff_milchglas_auftrag": {
-    "description": "Man sieht von innen auf das Milchglas einer Haustür, draußen stehen viele Leute"
-  },
-  "handgriff_milchglas_hilfe": "Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.",
-  "@handgriff_milchglas_hilfe": {
-    "description": "Erste Hilfe beim Milchglas"
-  },
-  "handgriff_milchglas_wischen": "Wisch die Scheibe frei.",
-  "@handgriff_milchglas_wischen": {
-    "description": "Die Scheibe ist beschlagen, man wischt sie mit dem Finger frei"
-  },
-  "handgriff_milchglas_fluestern": "Zieh den richtigen Zettel zum Schatten.",
-  "@handgriff_milchglas_fluestern": {
-    "description": "Auf Zetteln stehen Sätze, einen davon flüstert man dem Menschen hinter der Scheibe ins Ohr"
-  },
-  "handgriff_milchglas_tipp": "Wer hier steht, den versteht man nicht.",
-  "@handgriff_milchglas_tipp": {
-    "description": "Tipp beim Milchglas, der Schatten leuchtet dabei"
-  },
-  "handgriff_steckdosen_auftrag": "Was war zusammen zu viel?",
-  "@handgriff_steckdosen_auftrag": {
-    "description": "Man steckt Geräte in eine alte Steckdosenleiste, bis es dunkel wird"
-  },
-  "handgriff_steckdosen_hilfe": "Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.",
-  "@handgriff_steckdosen_hilfe": {
-    "description": "Erste Hilfe bei der Steckdosenleiste"
-  },
-  "handgriff_steckdosen_tipp_raus": "Dieser Stecker war nicht schuld.",
-  "@handgriff_steckdosen_tipp_raus": {
-    "description": "Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei"
-  },
-  "handgriff_steckdosen_tipp_rein": "Dieser Stecker gehört dazu.",
-  "@handgriff_steckdosen_tipp_rein": {
-    "description": "Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei"
-  },
-  "handgriff_steckdosen_schild": "höchstens {watt} W",
-  "@handgriff_steckdosen_schild": {
-    "description": "Steht klein auf einer Steckdosenleiste",
-    "placeholders": {
-      "watt": {
-        "type": "String"
-      }
-    }
-  },
-  "handgriff_zweimonde_auftrag": "Stell die Figur dorthin, wo man sie gesehen hat.",
-  "@handgriff_zweimonde_auftrag": {
-    "description": "Pappfigur in ein aufgeschnittenes Theater stellen"
-  },
-  "handgriff_zweimonde_hilfe": "Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.",
-  "@handgriff_zweimonde_hilfe": {
-    "description": "Erste Hilfe bei der Pappfigur im Theater"
-  },
-  "handgriff_zweimonde_drehen": "Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.",
-  "@handgriff_zweimonde_drehen": {
-    "description": "Die Pappfigur steht im richtigen Zimmer, aber falsch herum"
-  },
-  "handgriff_zweimonde_tipp": "Hier muss die Figur stehen.",
-  "@handgriff_zweimonde_tipp": {
-    "description": "Tipp bei der Pappfigur, ein Zimmer leuchtet dabei"
-  },
-  "handgriff_tischdecken_auftrag": "Deck den Tisch für alle, die kommen.",
-  "@handgriff_tischdecken_auftrag": {
-    "description": "Einen Tisch decken"
-  },
-  "handgriff_tischdecken_hilfe": "Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.",
-  "@handgriff_tischdecken_hilfe": {
-    "description": "Erste Hilfe beim Tischdecken"
-  },
-  "handgriff_tischdecken_tipp_fenster": "Sieh nach, wer hier wohnt.",
-  "@handgriff_tischdecken_tipp_fenster": {
-    "description": "Tipp beim Tischdecken, ein Fenster leuchtet dabei"
-  },
-  "handgriff_tischdecken_tipp_hin": "Hier fehlt noch ein Teller.",
-  "@handgriff_tischdecken_tipp_hin": {
-    "description": "Tipp beim Tischdecken, ein Platz leuchtet dabei"
-  },
-  "handgriff_tischdecken_tipp_weg": "Dieser Teller ist zu viel.",
-  "@handgriff_tischdecken_tipp_weg": {
-    "description": "Tipp beim Tischdecken, ein Teller leuchtet dabei"
-  },
-  "handgriff_tischdecken_tipp_glocke": "Alles steht. Läute die Glocke.",
-  "@handgriff_tischdecken_tipp_glocke": {
-    "description": "Tipp beim Tischdecken, die Glocke leuchtet dabei"
-  },
-  "handgriff_krapfen_auftrag": "Iss alle, nur nicht den mit dem Senf.",
-  "@handgriff_krapfen_auftrag": {
-    "description": "Krapfen in einer Reihe, in einem ist Senf"
-  },
-  "handgriff_krapfen_hilfe": "Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.",
-  "@handgriff_krapfen_hilfe": {
-    "description": "Erste Hilfe bei den Krapfen"
-  },
-  "handgriff_krapfen_erst": "Erst aufessen, was angebissen ist.",
-  "@handgriff_krapfen_erst": {
-    "description": "Man tippt einen anderen Krapfen an, obwohl schon einer angebissen ist"
-  },
-  "handgriff_krapfen_tipp": "Den hier kannst du essen.",
-  "@handgriff_krapfen_tipp": {
-    "description": "Tipp bei den Krapfen, einer leuchtet dabei"
-  },
   "handgriff_zeitraffer_wer": "Wessen Hand war das?",
   "@handgriff_zeitraffer_wer": {
     "description": "Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand"
@@ -17445,137 +17344,6 @@
   },
   "kasse_nochmal": "Noch einmal spielen",
   "kasse_spruch_wieder": "Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.",
-  "kino_kurbel": "Kurbel",
-  "kino_saal": "Saal",
-  "kino_klavier": "Klavier",
-  "kino_hinweis_taste": "Drück {taste}, wenn die Note unten ankommt.",
-  "@kino_hinweis_taste": {
-    "placeholders": {
-      "taste": {
-        "type": "String"
-      }
-    }
-  },
-  "kino_hinweis_tipp": "Tipp auf die Taste, wenn die Note unten ankommt.",
-  "kino_pause": "Pause",
-  "kino_waehle": "Welches Blatt passt?",
-  "kino_anspielen": "Anspielen",
-  "kino_weiterspielen": "Weiterspielen",
-  "kino_gehen": "Klavier zuklappen",
-  "kino_naechster": "Weiter",
-  "kino_ueberspringen": "Überspringen",
-  "kino_tisch_wo": "Wo fehlt etwas?",
-  "kino_tisch_wo_text": "Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.",
-  "kino_tisch_was": "Was gehört hinein?",
-  "kino_tisch_was_text": "Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.",
-  "kino_tisch_da": "In der Ecke steht ein {buchstabe}",
-  "@kino_tisch_da": {
-    "placeholders": {
-      "buchstabe": {
-        "type": "String"
-      }
-    }
-  },
-  "kino_tisch_da_text": "Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.",
-  "kino_tisch_los": "Laufen lassen",
-  "kino_tisch_hier": "Hier fehlt etwas",
-  "kino_schnitt_nein": "Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.",
-  "kino_schnitt_anfang": "Vor dem ersten Bild ist nur der Vorspann.",
-  "kino_stueck_nein": "Das ruckt. Dieses Stück gehört woanders hin.",
-  "kino_bild": "Bild {n}",
-  "@kino_bild": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "kino_stueck": "Ein Stück Film",
-  "kino_ort": "Mondschein-Lichtspiele, Wien 1928",
-  "kino_titel": "Kurbel und Klavier",
-  "kino_vorwort": "Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.",
-  "kino_beginnen": "Ans Klavier",
-  "kino_abend_weiter": "Weiter: {titel}",
-  "@kino_abend_weiter": {
-    "placeholders": {
-      "titel": {
-        "type": "String"
-      }
-    }
-  },
-  "kino_wieder": "Noch einmal von vorn",
-  "kino_abend": "{n}. Abend",
-  "@kino_abend": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "kino_abend_zu": "{n}. Abend, noch nicht angelaufen",
-  "@kino_abend_zu": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "kino_ans_klavier": "Ans Klavier",
-  "kino_an_tisch": "An den Leuchttisch",
-  "kino_gute_nacht": "Gute Nacht",
-  "kino_nochmal": "Noch einmal spielen",
-  "kino_sterne": "{n, plural, =0{Kein Stern} =1{Ein Stern} other{{n} Sterne}}",
-  "@kino_sterne": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "kino_urteil_falsch": "Der Saal hat gelacht. Das war nicht die Stelle dafür.",
-  "kino_urteil_gross": "Man hätte eine Stecknadel fallen hören.",
-  "kino_urteil_gut": "Der Saal war ganz bei der Sache.",
-  "kino_urteil_schief": "Schön gespielt, aber das Blatt saß schief.",
-  "kino_urteil_holprig": "Die Kurbel ging schwer, der Film ging mit.",
-  "kino_finger": "Deine Finger",
-  "kino_stufe_1": "Zwei Tasten",
-  "kino_stufe_1_text": "Links und rechts, die Begleitung läuft von selbst mit.",
-  "kino_stufe_2": "Vier Tasten",
-  "kino_stufe_2_text": "Für alle, die im Takt bleiben.",
-  "kino_stufe_3": "Virtuos",
-  "kino_stufe_3_text": "Vier Tasten, jede Note der Melodie, auch die schnellen.",
-  "kino_geduld": "Geduldiger Saal",
-  "kino_geduld_text": "Der Film wartet, so lange du willst, und brennt nicht durch.",
-  "kino_walze": "Walzenklavier",
-  "kino_walze_text": "Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.",
-  "kino_schrank": "Filmschrank",
-  "kino_schrank_zu": "Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.",
-  "kino_schrank_text": "Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.",
-  "kino_unter": "Wien, 1928. Der Film läuft so schnell, wie du spielst.",
-  "kino_marke": "Zwölf Abende im Stummfilmkino",
-  "kino_alle": "Alle Abende",
-  "kino_stand": "{n, plural, =1{Einen Abend gespielt} other{{n} Abende gespielt}}",
-  "@kino_stand": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "kino_reste": "Restefilm",
-  "kino_reste_text": "Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.",
-  "kino_reste_zu": "Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.",
-  "kino_reste_heute": "Nur heute",
-  "kino_reste_los": "Vorführen",
-  "kino_reste_noch": "Andere Reste",
-  "abzeichen_klavier": "Das neue Klavier",
-  "abzeichen_klavier_text": "Begleite deinen ersten Abend in den Mondschein-Lichtspielen.",
-  "abzeichen_buchstaben": "Zwölf Buchstaben",
-  "abzeichen_buchstaben_text": "Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.",
-  "abzeichen_lichtspiel": "Stecknadel im Saal",
-  "abzeichen_lichtspiel_text": "Spiel alle zwölf Abende mit drei Sternen.",
-  "abzeichen_reste": "Resteessen",
-  "abzeichen_reste_text": "Spiel zu fünfundzwanzig Restefilmen Klavier.",
   "hotel_titel": "Hotel Sonderbar",
   "hotel_unter": "Der Nachtportier kennt zu jedem Zimmer eine seltsame Geschichte. Fragt ihn aus: Er antwortet nur mit Ja oder Nein.",
   "hotel_zeile": "Frau Findeisen ließ sich jeden Abend drei Kissen bringen und schlief auf keinem davon. Warum? Der Nachtportier weiß es und sagt nur Ja oder Nein.",
@@ -17889,6 +17657,736 @@
       }
     }
   },
+  "pass_titel": "Blinde Passagiere",
+  "pass_unter": "Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte. Wer lügt, verrät sich.",
+  "pass_zum_hafen": "Zum Hafen",
+  "pass_erste": "Die erste Überfahrt",
+  "pass_neue": "Neue Überfahrt",
+  "pass_weiterfahren": "Weiterfahren: {route}, Abend {tag}",
+  "@pass_weiterfahren": {
+    "placeholders": {
+      "tag": {
+        "type": "int"
+      },
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_willkommen": "Willkommen an Bord der Kormoran. Sie sind ab heute mein Zahlmeister, und beim Abendessen sitzen mehr Leute am Tisch als auf meiner Liste.",
+  "pass_wieder_da": "Da sind Sie ja wieder. Die Kormoran liegt unter Dampf, Fiete hat Suppe gekocht.",
+  "pass_neue_seite": "In meinem Logbuch steht eine neue Seite. Lesen Sie ruhig, ich schaue so lange aufs Wasser.",
+  "pass_kapitaenstisch": "Tisch der Kapitänin",
+  "pass_schiff": "Dampfschiff Kormoran",
+  "pass_tagestisch": "Tisch des Tages",
+  "pass_tagestisch_text": "Heute für alle derselbe Tisch. Drei Sterne ohne Fehler und ohne Rat.",
+  "pass_tagestisch_fertig": "Für heute gelöst. Morgen ist neu gedeckt.",
+  "pass_einzeln": "Ein einzelner Tisch",
+  "pass_einzeln_text": "Ein Abend ohne Überfahrt, von klein bis Kapitänsdinner.",
+  "pass_einzeln_unter": "Jeder Tisch ist neu ausgelost und geht immer auf.",
+  "pass_tisch_klein": "Sechs am Tisch",
+  "pass_tisch_mittel": "Acht am Tisch",
+  "pass_tisch_gross": "Zehn am Tisch",
+  "pass_tisch_dinner": "Kapitänsdinner",
+  "pass_groesse_klein": "Eine Person hat keine Karte. Fünf Minuten.",
+  "pass_groesse_mittel": "Zwei haben keine Karte, und jemand spielt einen fremden Beruf.",
+  "pass_groesse_gross": "Drei haben keine Karte. Manchmal schaukelt es dabei.",
+  "pass_groesse_dinner": "Zwölf Plätze, vier ohne Karte, darunter ein großer Name.",
+  "pass_noch_ein_tisch": "Noch ein Tisch",
+  "pass_nochmal": "Noch einmal",
+  "pass_kartei": "Passagierkartei",
+  "pass_kartei_stand": "{da} von {alle} Leuten ohne Karte gefunden",
+  "@pass_kartei_stand": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_kartei_leer": "Noch nicht gefunden",
+  "pass_kartei_grund": "Warum ohne Karte?",
+  "pass_kartei_karte": "Die Postkarte",
+  "pass_stempel_nach": "Nachgelöst",
+  "pass_stempel_mit": "Gültig",
+  "pass_stempel_ohne": "Keine Karte",
+  "pass_logbuch": "Logbuch",
+  "pass_logbuch_stand": "{da} von {alle} Seiten. Jede geschaffte Überfahrt bringt eine neue.",
+  "@pass_logbuch_stand": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_logbuch_text": "Kapitänin Mewes schreibt nicht viel. Aber sie schreibt alles auf.",
+  "pass_logbuch_lesen": "Neue Seite im Logbuch",
+  "pass_ungelesen": "Noch nicht gelesen",
+  "pass_seite": "Seite {n} von {alle}",
+  "@pass_seite": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_seite_zu": "Seite {n}",
+  "@pass_seite_zu": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_seite_zu_text": "Nach der nächsten geschafften Überfahrt",
+  "pass_umblaettern": "Umblättern",
+  "pass_wohin": "Wohin soll es gehen?",
+  "pass_alte_endet": "Wenn du ablegst, ist deine angefangene Überfahrt zu Ende.",
+  "pass_ablegen": "Ablegen",
+  "pass_route_zu": "Erst in „{route}“ ankommen",
+  "@pass_route_zu": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_wind": "Windstärke {n}",
+  "@pass_wind": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_windstille": "Windstille",
+  "pass_windstille_text": "Es gelten nur die üblichen Regeln.",
+  "pass_wind_mehr": "Mehr Wind",
+  "pass_wind_weniger": "Weniger Wind",
+  "pass_tag": "Abend {n} von {alle}",
+  "@pass_tag": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_karte_text": "Such dir aus, wo wir heute anlegen. Du siehst auch, wie das Wetter am Abend wird.",
+  "pass_kurs": "Kurs setzen",
+  "pass_wetter_abends": "Heute Abend: {wetter}",
+  "@pass_wetter_abends": {
+    "placeholders": {
+      "wetter": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_mannschaft": "Deine Mannschaft",
+  "pass_kojen_frei": "{n, plural, one{Eine Koje ist frei. Wer ohne Karte erwischt wird, darf anheuern.} other{{n} Kojen sind frei. Wer ohne Karte erwischt wird, darf anheuern.}}",
+  "@pass_kojen_frei": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_sachen": "In deinem Seesack",
+  "pass_sack_voll": "Dein Seesack ist voll.",
+  "pass_knoepfe": "{n, plural, one{1 Messingknopf} other{{n} Messingknöpfe}}",
+  "@pass_knoepfe": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_geduld": "{n, plural, one{Die Geduld der Kapitänin reicht noch für 1 Fehler} other{Die Geduld der Kapitänin reicht noch für {n} Fehler}}",
+  "@pass_geduld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_gekauft": "Gekauft",
+  "pass_blumen": "Einmal mehr Geduld bei der Kapitänin.",
+  "pass_kombuese_text": "Setzen Sie sich. Hier unten fragt niemand nach Fahrkarten, hier fragt nur Fiete, wer Kartoffeln schält.",
+  "pass_schaelen": "Kartoffeln schälen",
+  "pass_schaelen_text": "Die Kapitänin sieht es und freut sich: einmal mehr Geduld.",
+  "pass_schaelen_danach": "Zwei Eimer, und nur ein Pflaster. Ich habe schon Schlimmeres eingestellt.",
+  "pass_schlafen": "Die Mannschaft ausschlafen lassen",
+  "pass_schlafen_text": "Danach können alle ihr Talent gleich wieder einsetzen.",
+  "pass_schlafen_danach": "Bis Mittag kein Mucks aus den Kojen. Jetzt sind alle wieder zu gebrauchen.",
+  "pass_suppe": "Suppe austeilen",
+  "pass_suppe_text": "Die Gäste geben Trinkgeld: drei Knöpfe.",
+  "pass_suppe_danach": "Alles leer, sogar der Topf vom Personal. Hier sind Ihre Knöpfe.",
+  "pass_insel_danach": "{sache} liegt jetzt in deinem Seesack.",
+  "@pass_insel_danach": {
+    "placeholders": {
+      "sache": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_kaffee_text": "Fünf Leute am Kuchentisch, jemand hat keine Karte. Du darfst einmal fragen. Liegst du richtig, gibt es fünf Knöpfe.",
+  "pass_kaffee_los": "Setz dich dazu",
+  "pass_kaffee_gut": "Richtig gefragt. Fünf Knöpfe liegen auf der Untertasse, und ein Stück Kuchen gibt es auch.",
+  "pass_kaffee_schlecht": "Falsch gefragt. Kuchen gibt es trotzdem, nur eben ohne Knöpfe.",
+  "pass_post_knoepfe": "Vier Knöpfe im Umschlag",
+  "pass_post_danach": "Du steckst alles ein und heftest die Karte über deine Koje.",
+  "pass_zu_tisch": "Zu Tisch",
+  "pass_weiter": "Weiter",
+  "pass_und": "und",
+  "pass_vorspann": "{n, plural, other{Heute sitzen {n} Leute am Tisch.}}",
+  "@pass_vorspann": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_grundregel": "Wer eine Karte hat, sagt die Wahrheit. Tippe die Leute an und höre ihnen zu. Wen du erwischen willst, fragst du nach der Fahrkarte.",
+  "pass_anfang": "Tippen Sie jemanden an und hören Sie zu. Und lächeln Sie dabei.",
+  "pass_weiter_tippen": "Hören Sie weiter zu. Früher oder später passen zwei Geschichten nicht zusammen.",
+  "pass_ohne_am_tisch": "Ohne Karte am Tisch:",
+  "pass_noch_ohne": "ohne Karte",
+  "pass_noch_nicht_gehoert": "Du hast noch nicht mit dieser Person gesprochen.",
+  "pass_stumm_noch": "noch nicht angehört",
+  "pass_mit": "hat eine Karte",
+  "pass_ohne": "hat keine Karte",
+  "pass_fraglich": "fraglich",
+  "pass_du_glaubst": "dein Zeichen: {was}",
+  "@pass_du_glaubst": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_passt_nicht": "passt nicht zu deinen Zeichen",
+  "pass_streit": "Das passt nicht zu deinen Zeichen.",
+  "pass_heiser": "{name} hat heute keine Stimme und winkt nur freundlich.",
+  "@pass_heiser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_vielleicht": "vielleicht {name}",
+  "@pass_vielleicht": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_leute_zeigen": "{n, plural, one{Auf jemanden zeigen} other{Auf {n} Leute zeigen}}",
+  "@pass_leute_zeigen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_zeige": "{n, plural, one{Tippe die Person an.} other{Tippe noch {n} Leute an.}}",
+  "@pass_zeige": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_doch_nicht": "Doch nicht",
+  "pass_regel_zeigen": "Was dieser Beruf kann",
+  "pass_notizblock": "Notizblock",
+  "pass_notizblock_leer": "Noch ist alles leer. Hier steht später, wer was gesagt hat.",
+  "pass_zeichen_mit": "Hat eine Karte",
+  "pass_zeichen_fraglich": "Fraglich",
+  "pass_zeichen_ohne": "Hat keine Karte",
+  "pass_karte_bitte": "Die Fahrkarte, bitte!",
+  "pass_karte_von": "{name}, die Fahrkarte, bitte!",
+  "@pass_karte_von": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_mit_titel": "Eine gültige Karte",
+  "pass_ohne_titel": "Keine Fahrkarte!",
+  "pass_geschuetzt": "Das war nichts. Aber jemand aus Ihrer Mannschaft hat es mit einem Witz gerettet, und ich habe gelacht.",
+  "pass_ruht": "Ruht sich noch aus.",
+  "pass_zu_dunkel": "Das Licht reicht für kein weiteres Gespräch. Jetzt müssen Sie mit dem auskommen, was Sie wissen.",
+  "pass_licht": "{n, plural, =0{Kein Licht mehr} one{Licht für 1 Gespräch} other{Licht für {n} Gespräche}}",
+  "@pass_licht": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_rat": "Rat der Kapitänin",
+  "pass_rat_preis": "Rat der Kapitänin für {n} Knöpfe",
+  "@pass_rat_preis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_rat_zu_teuer": "Mein Rat kostet {n} Knöpfe. So viele klimpern bei Ihnen gerade nicht.",
+  "@pass_rat_zu_teuer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_rat_mehr": "Aus dem, was Sie bis jetzt wissen, folgt noch nichts Sicheres. Hören Sie erst noch jemandem zu.",
+  "pass_rat_nichts": "Mehr verraten die Sätze nicht. Jetzt hilft nur noch Ihre Nase.",
+  "pass_rat_allen": "allen zusammen",
+  "pass_rat_aus": "Hören Sie noch einmal genau hin, was von {namen} kam.",
+  "@pass_rat_aus": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_rat_ohne": "Dann kann {name} gar keine Karte haben.",
+  "@pass_rat_ohne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_rat_mit": "Dann hat {name} ganz sicher eine Karte.",
+  "@pass_rat_mit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_tasche_mit": "In der Tasche von {name} steckt eine Karte.",
+  "@pass_notiz_tasche_mit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_tasche_ohne": "In der Tasche von {name} steckt keine Karte.",
+  "@pass_notiz_tasche_ohne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_gleich": "{namen}: beide gleich.",
+  "@pass_notiz_gleich": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_verschieden": "{namen}: eine Karte, eine keine.",
+  "@pass_notiz_verschieden": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_dreier_ja": "{namen}: mindestens eine Person ohne Karte.",
+  "@pass_notiz_dreier_ja": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_dreier_nein": "{namen}: alle mit Karte.",
+  "@pass_notiz_dreier_nein": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_ehrlicher": "{name} hat ganz sicher eine Karte.",
+  "@pass_notiz_ehrlicher": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_falsche": "{n, plural, =0{Bisher hat niemand etwas Falsches gesagt.} one{Bisher war 1 Satz falsch.} other{Bisher waren {n} Sätze falsch.}}",
+  "@pass_notiz_falsche": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_notiz_verwirrt": "{n, plural, one{Durcheinander, aber mit Karte: {namen}.} other{Durcheinander, aber mit Karte: {namen}.}}",
+  "@pass_notiz_verwirrt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_notiz_verwirrt_keiner": "Niemand am Tisch ist durcheinander.",
+  "pass_merkmal_hut": "Hut",
+  "pass_merkmal_brille": "Brille",
+  "pass_merkmal_bart": "Bart",
+  "pass_merkmal_rot": "rotes Haar",
+  "pass_merkmal_grau": "graues Haar",
+  "pass_heuern": "An Bord behalten",
+  "pass_heuern_statt": "Statt {name} ({kann})",
+  "@pass_heuern_statt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kann": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_in_kombuese": "In die Kombüse, gegen drei Knöpfe",
+  "pass_alle_gefunden": "Alle gefunden",
+  "pass_anlegen": "Anlegen",
+  "pass_morgen": "Zum nächsten Morgen",
+  "pass_trinkgeld": "Trinkgeld",
+  "pass_posten_grund": "Ein ruhiger Abend",
+  "pass_posten_ungehoert": "Leute, die du nicht stören musstest",
+  "pass_posten_wetter": "Schlechtes Wetter",
+  "pass_posten_sauber": "Niemanden zu Unrecht gefragt",
+  "pass_posten_mannschaft": "Deine Mannschaft",
+  "pass_posten_summe": "Zusammen",
+  "pass_so_war_es": "So war es wirklich",
+  "pass_war_mit": "hatte eine Karte",
+  "pass_war_seekrank": "hatte eine Karte und war seekrank",
+  "pass_war_verwirrt": "hatte eine Karte und war durcheinander",
+  "pass_ende_kombuese": "Ab in die Kombüse",
+  "pass_ende_da": "Angekommen in {ort}",
+  "@pass_ende_da": {
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "pass_ende_gut": "Alle Leute an Bord haben jetzt eine Karte, und alle hatten Suppe. Mehr kann man von einem Schiff nicht verlangen.",
+  "pass_ende_gefunden": "{n, plural, one{Eine Person ohne Karte gefunden} other{{n} Leute ohne Karte gefunden}}",
+  "@pass_ende_gefunden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_neue_berufe": "Ab jetzt auch an Bord",
+  "pass_verschicken": "Weitersagen",
+  "pass_verschicken_text": "Angekommen: {route}, Windstärke {wind}. {n, plural, one{Eine Person} other{{n} Leute}} ohne Fahrkarte gefunden, alle hatten einen guten Grund.",
+  "@pass_verschicken_text": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "wind": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_tag_teilen": "Blinde Passagiere, {tag}: {sterne}. Ich habe {n} Leuten zugehört. Und du?",
+  "@pass_tag_teilen": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "sterne": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_zeile": "Beim Abendessen auf der Kormoran sitzen Leute ohne Fahrkarte. Hör zu, wer sich verplappert.",
+  "pass_marke": "Allein auf See",
+  "pass_an_bord": "An Bord gehen",
+  "pass_zurueck_an_bord": "Zurück an Bord",
+  "pass_plakat_stand": "{n, plural, one{1 Person ohne Karte gefunden} other{{n} Leute ohne Karte gefunden}}",
+  "@pass_plakat_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pass_kurz_mit": "Karte",
+  "pass_kurz_ohne": "Keine",
+  "pass_einsetzen": "Jetzt einsetzen",
+  "handgriff_milchglas_auftrag": "Stell dir vor, wie es von drinnen aussieht.",
+  "@handgriff_milchglas_auftrag": {
+    "description": "Man sieht von innen auf das Milchglas einer Haustür, draußen stehen viele Leute"
+  },
+  "handgriff_milchglas_hilfe": "Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.",
+  "@handgriff_milchglas_hilfe": {
+    "description": "Erste Hilfe beim Milchglas"
+  },
+  "handgriff_milchglas_wischen": "Wisch die Scheibe frei.",
+  "@handgriff_milchglas_wischen": {
+    "description": "Die Scheibe ist beschlagen, man wischt sie mit dem Finger frei"
+  },
+  "handgriff_milchglas_fluestern": "Zieh den richtigen Zettel zum Schatten.",
+  "@handgriff_milchglas_fluestern": {
+    "description": "Auf Zetteln stehen Sätze, einen davon flüstert man dem Menschen hinter der Scheibe ins Ohr"
+  },
+  "handgriff_milchglas_tipp": "Wer hier steht, den versteht man nicht.",
+  "@handgriff_milchglas_tipp": {
+    "description": "Tipp beim Milchglas, der Schatten leuchtet dabei"
+  },
+  "handgriff_steckdosen_auftrag": "Was war zusammen zu viel?",
+  "@handgriff_steckdosen_auftrag": {
+    "description": "Man steckt Geräte in eine alte Steckdosenleiste, bis es dunkel wird"
+  },
+  "handgriff_steckdosen_hilfe": "Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.",
+  "@handgriff_steckdosen_hilfe": {
+    "description": "Erste Hilfe bei der Steckdosenleiste"
+  },
+  "handgriff_steckdosen_tipp_raus": "Dieser Stecker war nicht schuld.",
+  "@handgriff_steckdosen_tipp_raus": {
+    "description": "Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei"
+  },
+  "handgriff_steckdosen_tipp_rein": "Dieser Stecker gehört dazu.",
+  "@handgriff_steckdosen_tipp_rein": {
+    "description": "Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei"
+  },
+  "handgriff_steckdosen_schild": "höchstens {watt} W",
+  "@handgriff_steckdosen_schild": {
+    "description": "Steht klein auf einer Steckdosenleiste",
+    "placeholders": {
+      "watt": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_zweimonde_auftrag": "Stell die Figur dorthin, wo man sie gesehen hat.",
+  "@handgriff_zweimonde_auftrag": {
+    "description": "Pappfigur in ein aufgeschnittenes Theater stellen"
+  },
+  "handgriff_zweimonde_hilfe": "Zieh die Figur in ein Zimmer. Tipp sie an, dann dreht sie sich um.",
+  "@handgriff_zweimonde_hilfe": {
+    "description": "Erste Hilfe bei der Pappfigur im Theater"
+  },
+  "handgriff_zweimonde_drehen": "Hier ist es richtig, aber die Figur sieht in die falsche Richtung. Tipp sie an.",
+  "@handgriff_zweimonde_drehen": {
+    "description": "Die Pappfigur steht im richtigen Zimmer, aber falsch herum"
+  },
+  "handgriff_zweimonde_tipp": "Hier muss die Figur stehen.",
+  "@handgriff_zweimonde_tipp": {
+    "description": "Tipp bei der Pappfigur, ein Zimmer leuchtet dabei"
+  },
+  "handgriff_tischdecken_auftrag": "Deck den Tisch für alle, die kommen.",
+  "@handgriff_tischdecken_auftrag": {
+    "description": "Einen Tisch decken"
+  },
+  "handgriff_tischdecken_hilfe": "Sieh in die Fenster, wer da wohnt. Dann stell Teller hin und läute die Glocke.",
+  "@handgriff_tischdecken_hilfe": {
+    "description": "Erste Hilfe beim Tischdecken"
+  },
+  "handgriff_tischdecken_tipp_fenster": "Sieh nach, wer hier wohnt.",
+  "@handgriff_tischdecken_tipp_fenster": {
+    "description": "Tipp beim Tischdecken, ein Fenster leuchtet dabei"
+  },
+  "handgriff_tischdecken_tipp_hin": "Hier fehlt noch ein Teller.",
+  "@handgriff_tischdecken_tipp_hin": {
+    "description": "Tipp beim Tischdecken, ein Platz leuchtet dabei"
+  },
+  "handgriff_tischdecken_tipp_weg": "Dieser Teller ist zu viel.",
+  "@handgriff_tischdecken_tipp_weg": {
+    "description": "Tipp beim Tischdecken, ein Teller leuchtet dabei"
+  },
+  "handgriff_tischdecken_tipp_glocke": "Alles steht. Läute die Glocke.",
+  "@handgriff_tischdecken_tipp_glocke": {
+    "description": "Tipp beim Tischdecken, die Glocke leuchtet dabei"
+  },
+  "handgriff_krapfen_auftrag": "Iss alle, nur nicht den mit dem Senf.",
+  "@handgriff_krapfen_auftrag": {
+    "description": "Krapfen in einer Reihe, in einem ist Senf"
+  },
+  "handgriff_krapfen_hilfe": "Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.",
+  "@handgriff_krapfen_hilfe": {
+    "description": "Erste Hilfe bei den Krapfen"
+  },
+  "handgriff_krapfen_erst": "Erst aufessen, was angebissen ist.",
+  "@handgriff_krapfen_erst": {
+    "description": "Man tippt einen anderen Krapfen an, obwohl schon einer angebissen ist"
+  },
+  "handgriff_krapfen_tipp": "Den hier kannst du essen.",
+  "@handgriff_krapfen_tipp": {
+    "description": "Tipp bei den Krapfen, einer leuchtet dabei"
+  },
+  "kino_kurbel": "Kurbel",
+  "kino_saal": "Saal",
+  "kino_klavier": "Klavier",
+  "kino_hinweis_taste": "Drück {taste}, wenn die Note unten ankommt.",
+  "@kino_hinweis_taste": {
+    "placeholders": {
+      "taste": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_hinweis_tipp": "Tipp auf die Taste, wenn die Note unten ankommt.",
+  "kino_pause": "Pause",
+  "kino_waehle": "Welches Blatt passt?",
+  "kino_anspielen": "Anspielen",
+  "kino_weiterspielen": "Weiterspielen",
+  "kino_gehen": "Klavier zuklappen",
+  "kino_naechster": "Weiter",
+  "kino_ueberspringen": "Überspringen",
+  "kino_tisch_wo": "Wo fehlt etwas?",
+  "kino_tisch_wo_text": "Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.",
+  "kino_tisch_was": "Was gehört hinein?",
+  "kino_tisch_was_text": "Drei Stücke liegen in der Keksdose. Nur eines schließt die Lücke, ohne dass jemand springt.",
+  "kino_tisch_da": "In der Ecke steht ein {buchstabe}",
+  "@kino_tisch_da": {
+    "placeholders": {
+      "buchstabe": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_tisch_da_text": "Mit einer Nadel in die Schicht geritzt. Wer das Bild nicht anhält, sieht nur ein Flackern.",
+  "kino_tisch_los": "Laufen lassen",
+  "kino_tisch_hier": "Hier fehlt etwas",
+  "kino_schnitt_nein": "Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.",
+  "kino_schnitt_anfang": "Vor dem ersten Bild ist nur der Vorspann.",
+  "kino_stueck_nein": "Das ruckt. Dieses Stück gehört woanders hin.",
+  "kino_bild": "Bild {n}",
+  "@kino_bild": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_stueck": "Ein Stück Film",
+  "kino_ort": "Mondschein-Lichtspiele, Wien 1928",
+  "kino_titel": "Kurbel und Klavier",
+  "kino_vorwort": "Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.",
+  "kino_beginnen": "Ans Klavier",
+  "kino_abend_weiter": "Weiter: {titel}",
+  "@kino_abend_weiter": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_wieder": "Noch einmal von vorn",
+  "kino_abend": "{n}. Abend",
+  "@kino_abend": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_abend_zu": "{n}. Abend, noch nicht angelaufen",
+  "@kino_abend_zu": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_ans_klavier": "Ans Klavier",
+  "kino_an_tisch": "An den Leuchttisch",
+  "kino_gute_nacht": "Gute Nacht",
+  "kino_nochmal": "Noch einmal spielen",
+  "kino_sterne": "{n, plural, =0{Kein Stern} =1{Ein Stern} other{{n} Sterne}}",
+  "@kino_sterne": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_urteil_falsch": "Der Saal hat gelacht. Das war nicht die Stelle dafür.",
+  "kino_urteil_gross": "Man hätte eine Stecknadel fallen hören.",
+  "kino_urteil_gut": "Der Saal war ganz bei der Sache.",
+  "kino_urteil_schief": "Schön gespielt, aber das Blatt saß schief.",
+  "kino_urteil_holprig": "Die Kurbel ging schwer, der Film ging mit.",
+  "kino_finger": "Deine Finger",
+  "kino_stufe_1": "Zwei Tasten",
+  "kino_stufe_1_text": "Links und rechts, die Begleitung läuft von selbst mit.",
+  "kino_stufe_2": "Vier Tasten",
+  "kino_stufe_2_text": "Für alle, die im Takt bleiben.",
+  "kino_stufe_3": "Virtuos",
+  "kino_stufe_3_text": "Vier Tasten, jede Note der Melodie, auch die schnellen.",
+  "kino_geduld": "Geduldiger Saal",
+  "kino_geduld_text": "Der Film wartet, so lange du willst, und brennt nicht durch.",
+  "kino_walze": "Walzenklavier",
+  "kino_walze_text": "Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.",
+  "kino_schrank": "Filmschrank",
+  "kino_schrank_zu": "Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.",
+  "kino_schrank_text": "Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.",
+  "kino_unter": "Wien, 1928. Der Film läuft so schnell, wie du spielst.",
+  "kino_marke": "Zwölf Abende im Stummfilmkino",
+  "kino_alle": "Alle Abende",
+  "kino_stand": "{n, plural, =1{Einen Abend gespielt} other{{n} Abende gespielt}}",
+  "@kino_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_reste": "Restefilm",
+  "kino_reste_text": "Beim Kleben fällt immer etwas auf den Boden. Jeden Tag klebt Herr Kratochwil drei Stücke zusammen, die nicht zusammengehören, und schreibt neue Tafeln dazu.",
+  "kino_reste_zu": "Beim Kleben fällt immer etwas auf den Boden. Nach dem ersten Abend reicht es für einen ganzen Film.",
+  "kino_reste_heute": "Nur heute",
+  "kino_reste_los": "Vorführen",
+  "kino_reste_noch": "Andere Reste",
+  "abzeichen_klavier": "Das neue Klavier",
+  "abzeichen_klavier_text": "Begleite deinen ersten Abend in den Mondschein-Lichtspielen.",
+  "abzeichen_buchstaben": "Zwölf Buchstaben",
+  "abzeichen_buchstaben_text": "Finde heraus, wer „Die Nachtigall“ wirklich gedreht hat.",
+  "abzeichen_lichtspiel": "Stecknadel im Saal",
+  "abzeichen_lichtspiel_text": "Spiel alle zwölf Abende mit drei Sternen.",
+  "abzeichen_reste": "Resteessen",
+  "abzeichen_reste_text": "Spiel zu fünfundzwanzig Restefilmen Klavier.",
   "kino_zuzweit": "Zu zweit",
   "kino_zuzweit_text": "Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.",
   "kino_kurbel_los": "Drehen!",
