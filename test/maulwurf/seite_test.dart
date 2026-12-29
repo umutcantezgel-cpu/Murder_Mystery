@@ -44,6 +44,15 @@ void main() {
         : MaterialApp(theme: buildMordakteTheme(), locale: const Locale('de'), supportedLocales: L.supportedLocales, localizationsDelegates: L.localizationsDelegates, home: seite),
   );
 
+  testWidgets('Zum allerersten Mal: Es sitzen gleich genug Leute am Tisch', (t) async {
+    buehne(t);
+    await t.pumpWidget(app(MetaStore.memory(), seite: MaulwurfSeite(zurueck: '/', leute: alibi, vorrat: vorrat, saat: 8)));
+    await t.pump(const Duration(milliseconds: 400));
+    final s = Maulwurfspiel(t, math.Random(8));
+    await s.tippe('maul-los');
+    expect((s.tisch.leute.length, s.tisch.laeuft), (Maulwurftisch.mindestens, true));
+  });
+
   testWidgets('Zu sechst an einem Gerät: Geheimes sieht nur, wer dran ist, und nach dem Bericht geht es an neue Orte', (t) async {
     buehne(t);
     final meta = MetaStore.memory();
