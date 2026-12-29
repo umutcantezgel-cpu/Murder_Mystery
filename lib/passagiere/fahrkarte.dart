@@ -9,6 +9,7 @@ import '../ui/als_bild.dart';
 import '../ui/widgets/portrait.dart';
 import 'abend.dart';
 import 'reise.dart';
+import 'stimme.dart';
 import 'tafel.dart';
 import 'teile.dart';
 import 'vorrat.dart';
@@ -118,11 +119,12 @@ class Kartenszene extends StatelessWidget {
           Blatt(rand: ohne ? Saal.ohne : Saal.mit, child: Text(spruch, style: papierschrift(context, plus: 1).copyWith(fontWeight: FontWeight.w700))),
           const SizedBox(height: 10),
           if (ohne)
-            Blatt(rand: Saal.ohne, child: Text(p.grund, style: papierschrift(context, plus: 1)))
+            Gastwort(p.stimme, [spruch, p.grund], child: Blatt(rand: Saal.ohne, child: Text(p.grund, style: papierschrift(context, plus: 1))))
           else
             Kapitaenswort(
               wie == Frage.geschuetzt ? l.pass_geschuetzt : (a.geduld <= 0 ? v.kapitaeninSagt['aus']!.first : (a.geduld == 1 ? v.kapitaeninSagt['letzte']!.first : eins(v.kapitaeninSagt['falsch']!))),
               streng: wie != Frage.geschuetzt,
+              davor: [(wer: p.stimme, text: spruch)],
               unten: wie == Frage.geschuetzt
                   ? null
                   : Padding(

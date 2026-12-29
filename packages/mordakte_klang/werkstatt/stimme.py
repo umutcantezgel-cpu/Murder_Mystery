@@ -619,18 +619,30 @@ def hotel(repo, arbeit):
 # Thora Mewes, Kapitänin der Kormoran: trocken, warm, nie laut. Sie muss über keinen Sturm hinwegrufen, der Sturm wartet.
 MEWES = ['vera', -1.5, 'nah']
 
+# Wer bei ihr am Tisch sitzt (tool/passagiere/leute.txt, Zeile `s`): Meist teilen sich zwei eine Stimme, und die sitzen selten beisammen.
+PASSAGIERSTIMMEN = {
+    'azelma+': ['azelma', 1], 'azelma-': ['azelma', -1.5], 'eponine+': ['eponine', 0.5], 'eponine-': ['eponine', -1.5], 'eve+': ['eve', 0.5], 'eve-': ['eve', -2.5, 'alt'],
+    'fantine+': ['fantine', 0.5, 'leise'], 'fantine-': ['fantine', -1.5], 'fluestert': ['fantine', 0, 'fluestert'], 'jane+': ['jane', 0.5], 'jane-': ['jane', -2, 'alt'], 'anna+': ['anna', 1], 'anna-': ['anna', -1.5],
+    'charles': ['charles', 0], 'charles-': ['charles', -2, 'langsam'], 'charles+': ['charles', 2], 'george': ['george', 0], 'george-': ['george', -2.5], 'george+': ['george', 1.5],
+    'michael': ['michael', 0], 'michael-': ['michael', -2.5, 'alt'], 'michael+': ['michael', 1.5], 'paul': ['paul', 0], 'paul-': ['paul', -2], 'paul+': ['paul', 2],
+}
+
 
 def passagierzeilen(repo):
-    """Blinde Passagiere (content/passagiere): was die Kapitänin sagt und in ihr Logbuch schreibt. Die Leute am Tisch liest man selbst."""
+    """Blinde Passagiere (content/passagiere): was die Kapitänin sagt und in ihr Logbuch schreibt, dazu Ausreden, Geständnisse und Postkarten der Gäste. Was sie am Tisch übereinander sagen, liest man selbst: Da stehen Namen darin."""
     v = json.loads((repo / 'content/passagiere/vorrat.json').read_text())
     t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
     knoepfe = ('willkommen', 'wieder_da', 'neue_seite', 'kombuese_text', 'schaelen_danach', 'schlafen_danach', 'suppe_danach', 'anfang', 'weiter_tippen', 'zu_dunkel', 'rat_mehr', 'rat_nichts', 'geschuetzt', 'ende_gut')
     alle = [t[f'pass_{k}'] for k in knoepfe] + [x[KURZ] for liste in v['kapitaenin'].values() for x in liste] + [a[KURZ] for s in v['logbuch'] for a in s['absaetze']]
-    return [('kapitaenin', x, MEWES) for x in dict.fromkeys(alle)]
+    zeilen = [('kapitaenin', x, MEWES) for x in dict.fromkeys(alle)]
+    for wer in dict.fromkeys(p['stimme'] for p in v['leute']):
+        eigene = [p[k][KURZ] for p in v['leute'] if p['stimme'] == wer for k in ('grund', 'karte')]
+        zeilen += [(wer, x, PASSAGIERSTIMMEN[wer]) for x in [*(x[KURZ] for k in ('empoert', 'ertappt') for x in v[k]), *eigene]]
+    return zeilen
 
 
 def passagiere(repo, arbeit):
-    """Was Thora Mewes am Kapitänstisch sagt."""
+    """Was am Kapitänstisch gesagt wird."""
     z = passagierzeilen(repo)
     alle = {'kapitel/passagiere': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
     arbeit.mkdir(parents=True, exist_ok=True)
