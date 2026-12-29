@@ -67,7 +67,9 @@ class HotelSeiteState extends State<HotelSeite> with Inhaltholer<HotelSeite> {
     } else {
       hole(() async {
         final v = await Hotelvorrat.laden(sprache.value);
-        if (mounted) setState(() => _v = v);
+        if (!mounted) return;
+        setState(() => _v = v);
+        if (_wo == _Wo.brett) stimme.sag([_begruessung(L.of(context))], warte: const Duration(milliseconds: 900));
       });
     }
   }
@@ -196,9 +198,11 @@ class HotelSeiteState extends State<HotelSeite> with Inhaltholer<HotelSeite> {
     ];
   }
 
+  String _begruessung(L l) => _stand.bekannte == 0 ? l.hotel_gruss : ((_stand.angefangen ?? _stand.naechstes()) == null ? l.hotel_alle : l.hotel_wieder);
+
   Widget _brett(BuildContext context, Hotelvorrat v) {
     final l = L.of(context), stand = context.watch<MetaStore>().hotel, neu = stand.bekannte == 0, angefangen = stand.angefangen, naechstes = angefangen ?? stand.naechstes(), tee = stand.wartenderTee;
-    final gruss = _gruss ?? (neu ? l.hotel_gruss : (naechstes == null ? l.hotel_alle : l.hotel_wieder)), breit = MRahmen.doppelseite(context);
+    final gruss = _gruss ?? _begruessung(l), breit = MRahmen.doppelseite(context);
     return Tischseite(
       key: const ValueKey('hotel-brett'),
       titel: l.hotel_titel,

@@ -343,6 +343,18 @@ class AkteStil {
     sigel: 'HS',
   );
 
+  /// Gesucht!: Kork und Packpapier wie die Wand mit den Steckbriefen, dazu das Grün der Schreibtischlampe.
+  static const gesucht = AkteStil(
+    id: 'gesucht',
+    akzent: Color(0xFFFFCF66),
+    akzentHell: Color(0xFFFFEBB8),
+    hintergrund: Color(0xFF8E4C17),
+    nacht: Color(0xFF190D05),
+    signal: Color(0xFF1C7A68),
+    akzent2: Color(0xFF9CCB7A),
+    sigel: 'GE',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -462,6 +474,18 @@ class AkteStil {
     sigel: 'RS',
   );
 
+  /// Kurbel und Klavier: roter Samt, Messing, das Licht des Projektors.
+  static const stummfilm = AkteStil(
+    id: 'stummfilm',
+    akzent: Color(0xFFE8A83E),
+    akzentHell: Color(0xFFFFDD9A),
+    hintergrund: Color(0xFF6E1E1C),
+    nacht: Color(0xFF120605),
+    signal: Color(0xFFC8322A),
+    akzent2: Color(0xFF7FB9B0),
+    sigel: 'KK',
+  );
+
   /// Stil einer Akte nach Kennung; unbekannte Akten bekommen den leeren Saal.
   static AkteStil fuer(String akteId) => switch (akteId) {
         'schlosskeller' => schlosskeller,
@@ -487,8 +511,10 @@ class AkteStil {
         'augenzeuge' => augenzeuge,
         'bunterabend' => bunterabend,
         'unruh' => unruh,
+        'stummfilm' => stummfilm,
         'geruecht' => geruecht,
         'hotel' => hotel,
+        'gesucht' => gesucht,
         _ => kerzenmessing,
       };
 

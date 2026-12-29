@@ -18391,6 +18391,283 @@ class LEn extends L {
       'There you are again! Your stub is in the biscuit tin, with all the others.';
 
   @override
+  String get kino_kurbel => 'Crank';
+
+  @override
+  String get kino_saal => 'House';
+
+  @override
+  String get kino_klavier => 'Piano';
+
+  @override
+  String kino_hinweis_taste(String taste) {
+    return 'Press $taste when the note reaches the bottom.';
+  }
+
+  @override
+  String get kino_hinweis_tipp =>
+      'Tap the key when the note reaches the bottom.';
+
+  @override
+  String get kino_pause => 'Paused';
+
+  @override
+  String get kino_waehle => 'Which sheet fits?';
+
+  @override
+  String get kino_anspielen => 'Try a few bars';
+
+  @override
+  String get kino_weiterspielen => 'Play on';
+
+  @override
+  String get kino_gehen => 'Close the piano';
+
+  @override
+  String get kino_naechster => 'Next';
+
+  @override
+  String get kino_ueberspringen => 'Skip';
+
+  @override
+  String get kino_tisch_wo => 'Where is something missing?';
+
+  @override
+  String get kino_tisch_wo_text =>
+      'Go through the strip. Somewhere a movement is over before it is over. Pick the first frame after the cut.';
+
+  @override
+  String get kino_tisch_was => 'What belongs in the gap?';
+
+  @override
+  String get kino_tisch_was_text =>
+      'Three pieces lie in the biscuit tin. Only one closes the gap without anyone jumping.';
+
+  @override
+  String kino_tisch_da(String buchstabe) {
+    return 'There is a $buchstabe in the corner';
+  }
+
+  @override
+  String get kino_tisch_da_text =>
+      'Scratched into the film with a needle. Unless you stop the picture, all you see is a flicker.';
+
+  @override
+  String get kino_tisch_los => 'Run it';
+
+  @override
+  String get kino_tisch_hier => 'Something is missing here';
+
+  @override
+  String get kino_schnitt_nein =>
+      'No, it runs smoothly here. Watch the arms, the legs and the distances.';
+
+  @override
+  String get kino_schnitt_anfang =>
+      'Before the first frame there is only the title.';
+
+  @override
+  String get kino_stueck_nein =>
+      'That jumps. This piece belongs somewhere else.';
+
+  @override
+  String kino_bild(int n) {
+    return 'Frame $n';
+  }
+
+  @override
+  String get kino_stueck => 'A piece of film';
+
+  @override
+  String get kino_ort => 'Mondschein Picture House, Vienna 1928';
+
+  @override
+  String get kino_titel => 'Crank and Keys';
+
+  @override
+  String get kino_vorwort =>
+      'The film is silent. You are the piano. Everything on the screen runs, creeps and soars exactly as fast as you play, and when you stop, time stands still. Only one thing does not add up: a few frames are missing from every reel. Somebody cut them out.';
+
+  @override
+  String get kino_beginnen => 'To the piano';
+
+  @override
+  String kino_abend_weiter(String titel) {
+    return 'Continue: $titel';
+  }
+
+  @override
+  String get kino_wieder => 'Once more from the start';
+
+  @override
+  String kino_abend(int n) {
+    return 'Evening $n';
+  }
+
+  @override
+  String kino_abend_zu(int n) {
+    return 'Evening $n, not showing yet';
+  }
+
+  @override
+  String get kino_ans_klavier => 'To the piano';
+
+  @override
+  String get kino_an_tisch => 'To the light table';
+
+  @override
+  String get kino_gute_nacht => 'Good night';
+
+  @override
+  String get kino_nochmal => 'Play it again';
+
+  @override
+  String kino_sterne(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars',
+      one: 'One star',
+      zero: 'No star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_urteil_falsch =>
+      'The house laughed. It was not that kind of scene.';
+
+  @override
+  String get kino_urteil_gross => 'You could have heard a pin drop.';
+
+  @override
+  String get kino_urteil_gut => 'The house was with you all the way.';
+
+  @override
+  String get kino_urteil_schief =>
+      'Nicely played, but it was the wrong sort of sheet.';
+
+  @override
+  String get kino_urteil_holprig =>
+      'The crank turned hard, and so did the film.';
+
+  @override
+  String get kino_finger => 'Your fingers';
+
+  @override
+  String get kino_stufe_1 => 'Two keys';
+
+  @override
+  String get kino_stufe_1_text =>
+      'Left and right, the accompaniment plays itself.';
+
+  @override
+  String get kino_stufe_2 => 'Four keys';
+
+  @override
+  String get kino_stufe_2_text => 'For everyone who can keep a beat.';
+
+  @override
+  String get kino_stufe_3 => 'Virtuoso';
+
+  @override
+  String get kino_stufe_3_text =>
+      'Four keys and every note of the tune, even the fast ones.';
+
+  @override
+  String get kino_geduld => 'Patient house';
+
+  @override
+  String get kino_geduld_text =>
+      'The film waits as long as you like and never burns.';
+
+  @override
+  String get kino_walze => 'Player piano';
+
+  @override
+  String get kino_walze_text =>
+      'The piano plays by itself. You choose the sheets and watch.';
+
+  @override
+  String get kino_schrank => 'Film cabinet';
+
+  @override
+  String get kino_schrank_zu =>
+      'After the first evening, every scene you have played is kept here.';
+
+  @override
+  String get kino_schrank_text =>
+      'Every scene once more. Even with the wrong sheet, if you want to see what happens.';
+
+  @override
+  String get kino_unter => 'Vienna, 1928. The film runs as fast as you play.';
+
+  @override
+  String get kino_marke => 'Twelve nights at the silent cinema';
+
+  @override
+  String get kino_alle => 'All evenings';
+
+  @override
+  String kino_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n evenings played',
+      one: 'One evening played',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_reste => 'Film of Leftovers';
+
+  @override
+  String get kino_reste_text =>
+      'Something always lands on the floor when you splice. Every day Mr. Kratochwil glues together three pieces that do not belong together, and writes new title cards.';
+
+  @override
+  String get kino_reste_zu =>
+      'Something always lands on the floor when you splice. After the first evening there will be enough for a whole film.';
+
+  @override
+  String get kino_reste_heute => 'Today only';
+
+  @override
+  String get kino_reste_los => 'Roll the film';
+
+  @override
+  String get kino_reste_noch => 'Other leftovers';
+
+  @override
+  String get abzeichen_klavier => 'The New Piano';
+
+  @override
+  String get abzeichen_klavier_text =>
+      'Play for your first evening at the Mondschein Picture House.';
+
+  @override
+  String get abzeichen_buchstaben => 'Twelve Letters';
+
+  @override
+  String get abzeichen_buchstaben_text =>
+      'Find out who really made \"The Nightingale\".';
+
+  @override
+  String get abzeichen_lichtspiel => 'You Could Hear a Pin Drop';
+
+  @override
+  String get abzeichen_lichtspiel_text =>
+      'Play all twelve evenings with three stars.';
+
+  @override
+  String get abzeichen_reste => 'Leftovers for Dinner';
+
+  @override
+  String get abzeichen_reste_text =>
+      'Play the piano for twenty-five films of leftovers.';
+
+  @override
   String get hotel_titel => 'Hotel Peculiar';
 
   @override
@@ -18653,4 +18930,313 @@ class LEn extends L {
   @override
   String get hotel_glocke_4 =>
       'Now the cat is awake. She will hold it against you.';
+
+  @override
+  String get gesucht_titel => 'Wanted!';
+
+  @override
+  String get gesucht_unter =>
+      'One person cannot see what is on their forehead. Everybody else can.';
+
+  @override
+  String get gesucht_1 => 'Phone to your forehead, screen facing the others.';
+
+  @override
+  String get gesucht_2 =>
+      'Your gang describes what it says. Without using the word itself.';
+
+  @override
+  String get gesucht_3 => 'Got it? Nod. Too hard? Tip your head back.';
+
+  @override
+  String get gesucht_1_pc => 'One person sits with their back to the screen.';
+
+  @override
+  String get gesucht_3_pc => 'Got it? Right arrow. Too hard? Left arrow.';
+
+  @override
+  String get gesucht_faecher => 'Which drawers are in?';
+
+  @override
+  String get gesucht_alle => 'All of them';
+
+  @override
+  String get gesucht_keine => 'At least one drawer has to be open.';
+
+  @override
+  String get gesucht_banden => 'How many gangs?';
+
+  @override
+  String get gesucht_banden_eine => 'All together';
+
+  @override
+  String gesucht_banden_n(int n) {
+    return '$n gangs';
+  }
+
+  @override
+  String get gesucht_banden_text =>
+      'Split up however you like. Tap a gang to give it another name.';
+
+  @override
+  String get gesucht_banden_text_eine =>
+      'One gang against its own best score. Two people are enough.';
+
+  @override
+  String get gesucht_zeit => 'Time per round';
+
+  @override
+  String get gesucht_runden => 'Rounds per gang';
+
+  @override
+  String get gesucht_auftraege => 'Special orders';
+
+  @override
+  String get gesucht_auftraege_text =>
+      'Some rounds come with one. Accept it, and every hit counts double.';
+
+  @override
+  String get gesucht_los => 'Pin them up';
+
+  @override
+  String gesucht_best(int n) {
+    return 'Best so far: $n';
+  }
+
+  @override
+  String get gesucht_neu => 'Never opened';
+
+  @override
+  String get gesucht_art_erklaeren => 'Describe';
+
+  @override
+  String get gesucht_art_vormachen => 'Act it out, no talking';
+
+  @override
+  String get gesucht_art_geraeusche => 'Sounds only';
+
+  @override
+  String get gesucht_art_mienen => 'Faces only';
+
+  @override
+  String gesucht_dran(String bande) {
+    return '$bande, your turn';
+  }
+
+  @override
+  String get gesucht_dran_alle => 'Your turn';
+
+  @override
+  String get gesucht_dran_text =>
+      'Whose forehead is free? Pick a drawer together.';
+
+  @override
+  String gesucht_runde(int n, int von) {
+    return 'Round $n of $von';
+  }
+
+  @override
+  String get gesucht_schublade => 'Your drawer';
+
+  @override
+  String get gesucht_auftrag => 'Special order';
+
+  @override
+  String get gesucht_auftrag_an => 'Accepted. Every hit counts double.';
+
+  @override
+  String get gesucht_auftrag_aus => 'Tap to accept: every hit counts double.';
+
+  @override
+  String get gesucht_auftrag_stumm =>
+      'Not here. There is no talking in this drawer.';
+
+  @override
+  String get gesucht_start => 'I am ready';
+
+  @override
+  String get gesucht_anlegen => 'Phone to your forehead';
+
+  @override
+  String get gesucht_anlegen_text =>
+      'It starts as soon as the phone is upright and still.';
+
+  @override
+  String get gesucht_ohne => 'Tap instead';
+
+  @override
+  String get gesucht_wegsehen => 'Look away!';
+
+  @override
+  String get gesucht_richtig => 'Got it!';
+
+  @override
+  String get gesucht_weiter => 'Skip';
+
+  @override
+  String get gesucht_zeitum => 'Time!';
+
+  @override
+  String gesucht_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '$n point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_treffer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hits',
+      one: 'One hit',
+      zero: 'No hits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gesucht_note_0 => 'Vanished without a trace. It happens.';
+
+  @override
+  String get gesucht_note_1 => 'A first hot lead.';
+
+  @override
+  String get gesucht_note_2 => 'Caught in the act.';
+
+  @override
+  String get gesucht_note_3 => 'The station rarely sees work like this.';
+
+  @override
+  String get gesucht_note_4 => 'The whole station is on its feet, clapping.';
+
+  @override
+  String get gesucht_neubest => 'A new record for this drawer!';
+
+  @override
+  String get gesucht_pruefen => 'All correct? Tap anything that was not.';
+
+  @override
+  String get gesucht_nichts =>
+      'Not a single word. That was a very quiet round.';
+
+  @override
+  String get gesucht_eintragen => 'Into the records';
+
+  @override
+  String get gesucht_stand => 'Standings';
+
+  @override
+  String get gesucht_pause => 'Short break';
+
+  @override
+  String get gesucht_pause_text =>
+      'The clock has stopped. Nobody peeks at the word!';
+
+  @override
+  String get gesucht_weiterspielen => 'Carry on';
+
+  @override
+  String get gesucht_runde_aus => 'End the round';
+
+  @override
+  String get gesucht_ende => 'Pinned up!';
+
+  @override
+  String get gesucht_ende_text =>
+      'The new poster is up. Tap it to enlarge it and send it on.';
+
+  @override
+  String get gesucht_nochmal => 'Another game';
+
+  @override
+  String get gesucht_steckbrief => 'Wanted';
+
+  @override
+  String gesucht_wegen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'for $n hits in one evening',
+      one: 'for a single hit',
+      zero: 'for being suspiciously unsuspicious',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_und(String a, String b) {
+    return '$a and $b';
+  }
+
+  @override
+  String get gesucht_alle_wir => 'The Whole Gang';
+
+  @override
+  String gesucht_spezialitaet(String fach) {
+    return 'Speciality: $fach';
+  }
+
+  @override
+  String gesucht_zuletzt(String wo) {
+    return 'Last seen: $wo';
+  }
+
+  @override
+  String get gesucht_belohnung => 'Reward';
+
+  @override
+  String get gesucht_stempel => 'At large';
+
+  @override
+  String get gesucht_teilen => 'Send the poster';
+
+  @override
+  String get gesucht_bande_0 => 'Door Knockers';
+
+  @override
+  String get gesucht_bande_1 => 'Light Fingers';
+
+  @override
+  String get gesucht_bande_2 => 'Tiptoers';
+
+  @override
+  String get gesucht_bande_3 => 'Bloodhounds';
+
+  @override
+  String get gesucht_bande_4 => 'Chatterboxes';
+
+  @override
+  String get gesucht_bande_5 => 'Night Owls';
+
+  @override
+  String get gesucht_bande_6 => 'Sly Foxes';
+
+  @override
+  String get gesucht_bande_7 => 'Gigglers';
+
+  @override
+  String get gesucht_umstellen => 'Change the setup';
+
+  @override
+  String get gesucht_zeile =>
+      'Phone to your forehead while everybody else waves their arms. Nod if you got it, tip your head back to skip.';
+
+  @override
+  String get gesucht_marke => 'Two people or more, one device';
+
+  @override
+  String gesucht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posters are up already',
+      one: 'One poster is up already',
+    );
+    return '$_temp0';
+  }
 }

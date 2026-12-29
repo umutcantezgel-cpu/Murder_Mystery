@@ -193,6 +193,21 @@ class Programm {
     );
   }
 
+  Filmtitel _stummfilm(BuildContext context, L l, MetaStore meta) {
+    final gespielt = meta.kino.fertig;
+    return Filmtitel(
+      id: 'stummfilm',
+      titel: l.kino_titel,
+      zeile: l.kino_unter,
+      marke: l.kino_marke,
+      spielen: () => context.go('${Routes.stummfilm}?los=1'),
+      spielenText: l.kino_beginnen,
+      ansehen: () => context.go(Routes.stummfilm),
+      ansehenText: l.kino_alle,
+      vermerk: gespielt == 0 ? null : l.kino_stand(gespielt),
+    );
+  }
+
   Filmtitel _ohrenzeuge(BuildContext context, L l, MetaStore meta) {
     final beschriftet = meta.baender.length;
     return Filmtitel(
@@ -267,6 +282,20 @@ class Programm {
       ansehen: () => context.go(Routes.hotelRunde),
       ansehenText: l.hotel_in_runde,
       vermerk: zimmer == 0 ? null : l.hotel_plakat_stand(zimmer),
+    );
+  }
+
+  /// „Gesucht!“: Handy an die Stirn, beliebig viele Leute.
+  Filmtitel _gesucht(BuildContext context, L l, MetaStore meta) {
+    final spiele = meta.gesucht.spiele;
+    return Filmtitel(
+      id: 'gesucht',
+      titel: l.gesucht_titel,
+      zeile: l.gesucht_zeile,
+      marke: l.gesucht_marke,
+      spielen: () => context.go(Routes.gesucht),
+      spielenText: l.gesucht_los,
+      vermerk: spiele == 0 ? null : l.gesucht_plakat_stand(spiele),
     );
   }
 
@@ -348,13 +377,14 @@ class Programm {
           if (geschichte?.kapitel.isNotEmpty ?? false) _buero(context, l, meta),
           _zeitung(context, l, meta),
           _peilwagen(context, l, meta),
+          _stummfilm(context, l, meta),
           _aufSendung(context, l, meta),
           _ohrenzeuge(context, l, meta),
           _puppenhaus(context, l, meta),
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_gesucht(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

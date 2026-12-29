@@ -1,0 +1,192 @@
+titel Der Mann, der alles hört // The Man Who Hears Everything
+folge Nachtzug // Night Train
+plakat 3 20
+zeichen M
+leuchttisch 5 17 1 16 9 3
+falsch 5 36
+falsch 5 6
+
+== davor
+ort strasse
+erzaehler: Samstag, der siebenundzwanzigste Oktober. Im leeren Saal schlägt jemand immer wieder denselben Ton an. // Saturday, the twenty-seventh of October. In the empty hall somebody keeps striking the same note.
+ort saal
+novotny: Guten Abend. Novotny, ich stimme das Klavier. Sie spielen mit zu viel Daumen und haben heute Zwiebel gegessen. // Good evening. Novotny, I tune the piano. You play with too much thumb, and you had onions today.
+kment: Herr Novotny ist blind. Er stimmt seit drei Jahren bei uns, und noch nie hat ihn jemand hereinkommen sehen. // Mr. Novotny is blind. He has tuned for us for three years, and nobody has ever seen him come in.
+novotny: Ich sie auch nicht. // Nor have I seen them.
+novotny: Darf ich heute bleiben? Ich gehe gern in stumme Filme. Da ist endlich einmal Ruhe im Bild. // May I stay tonight? I like silent films. At last a picture that keeps quiet.
+leni: Neben Reihe drei ist etwas frei. // There's a seat free next to row three.
+novotny: Dann nehme ich das. Dort riecht es nach Leim. // Then I'll take that one. It smells of glue over there.
+
+== szene bahnhof sepia
+karte Madame Pfau reist nach Paris. Ihre Stimme reist im Handgepäck. // Madame Pfau is off to Paris. Her voice travels as hand luggage.
+laenge 64
+will abschied 3 erinnerung 2 liebe 2
+pult brief cancan bergkoenig
+figur pfau 0.2 >
+figur habicht 0.42 <
+figur elster 1.12 <
+figur schaffner=gaenserich 0.86 <
+ding koffer 0.5
+ding laterne 0.96
+rauch 0-64
+0-40 pfau haelt koffer
+0 pfau winkt
+6 habicht verbeugt
+12 pfau fuehlt
+18 habicht winkt
+22-30 pfau geht x 0.6
+26 schaffner winkt
+! 30 tisch_glocke
+30-44 elster schleicht x 0.72
+40-64 elster haelt koffer
+! 44 eigen_pfiff
+44 schaffner dirigiert
+44-54 pfau geht x 1.2
+48-56 elster schleicht x 1.2
+52 habicht horcht
+56 habicht zeigt >
+56-62 habicht laeuft x 1.2
+blende habicht
+
+== szene zug nacht
+karte Der Speisewagen schläft. Der Koffer nicht. // The dining car is asleep. The suitcase is not.
+laenge 72
+will schleichen 3 komisch 2 geheimnis 2 nacht 2
+pult stufe tell trauermarsch
+figur elster 0.1 >
+figur schaffner=gaenserich 1.1 <
+figur dienerin=pfau 0.82 <
+ding koffer 0.5
+ding stuhl 0.82
+0-72 elster haelt koffer
+0 dienerin sitzt
+0-14 elster schleicht x 0.4
+14 elster horcht
+! 18 eigen_schnief
+20-28 schaffner geht x 0.62
+24-28 elster kniet
+28 schaffner denkt
+! 34 hand_porzellan
+34 schaffner erschrickt
+36 schaffner horcht
+pause 38-42
+42 schaffner lacht
+44-54 schaffner geht x -0.2 <
+50 elster steht
+54-64 elster schleicht x 0.7
+! 64 rasten
+64 dienerin zittert
+66-72 elster laeuft x 1.3
+blende elster
+
+== szene zug sepia
+karte Auf dem Dach des Zuges gibt es keine Fahrkarten. Nur Wind. // There are no tickets for the roof of a train. Only wind.
+laenge 80
+will kampf 3 sturm 3 verfolgung 2 gefahr 2
+pult gewitter wiegenlied entertainer
+regen 20-80
+figur elster 0.8 <
+figur nachtigall -0.08 >
+ding koffer 0.5
+0-56 elster haelt koffer
+0-14 nachtigall schleicht x 0.28
+6 elster horcht
+14 nachtigall droht
+16 elster erschrickt
+! 20 donner
+20-26 nachtigall laeuft x 0.52
+24-28 elster geht x 0.92
+28-30 nachtigall springt x 0.7 y 0.16
+30-32 nachtigall springt x 0.8 y 0
+34 nachtigall greift
+34 elster greift
+38-42 elster springt x 0.5 y 0.18
+42-44 elster springt x 0.34 y 0
+44 elster droht >
+44 nachtigall droht <
+! 48 donner
+48 nachtigall kniet
+48-50 elster haengt
+wirbel 50-55
+55 elster steht
+55 nachtigall steht
+56-80 nachtigall haelt koffer
+56 nachtigall lacht
+60 elster droht
+66-74 nachtigall laeuft x -0.3
+70-78 elster laeuft x -0.2
+blende nachtigall
+
+== szene wald nacht
+karte Eine Weiche, ein Hebel, ein sehr kleiner Spatz. // A set of points, a lever, and a very small sparrow.
+laenge 64
+will gefahr 3 sturm 2 verfolgung 2 drama 2
+pult erlkoenig morgen brautchor
+figur spatz 0.2 >
+figur dohle 1.1 <
+ding laterne 0.5
+ding hebel=leiter 0.62 g 0.6
+0-64 spatz haelt laterne
+0-8 spatz laeuft x 0.46
+8 spatz winkt
+14 spatz horcht
+! 16 tisch_kette
+20 spatz greift
+26 spatz zittert
+30-38 dohle laeuft x 0.72
+38 dohle greift
+! 42 hand_bremse
+funken 42-60
+42-46 hebel dreh -40
+42 dohle erschrickt
+46 spatz erschrickt
+52 dohle verbeugt
+56 spatz tanzt
+blende spatz
+
+== szene bahnhof gold
+karte Der Morgen kommt pünktlich. Der Koffer ist leer. Nur eine Feder liegt darin. // Morning is on time. The suitcase is empty, except for one feather.
+laenge 64
+will morgen 3 freude 2 liebe 2 erinnerung 1
+pult morgen graf hummel
+figur pfau 0.3 >
+figur habicht 1.1 <
+figur schaffner=gaenserich 0.1 >
+ding koffer 0.46
+ding feder 0.5
+voegel 40-64
+0 pfau sitzt
+4-10 schaffner geht x 0.18
+10 schaffner winkt
+12 pfau steht
+16 pfau greift
+! 18 hand_schnalle
+18 koffer dreh 0
+20-50 pfau haelt feder
+20 pfau erschrickt
+24-36 habicht geht x 0.6
+36 habicht denkt
+nah 28-38 pfau 2.2
+40 pfau dirigiert
+! 40 bunt_glueck
+44 schaffner tanzt
+50-64 habicht haelt feder
+50 habicht fuehlt
+58 pfau lacht
+blende habicht
+
+== danach
+ort saal
+novotny: Die Frau neben mir. Sie macht schnipp, schnipp, immer auf die Eins. Und sie summt die Melodie, bevor Sie sie spielen. // The woman beside me. She goes snip, snip, always on the first beat. And she hums the tune before you play it.
+kment: Bevor? // Before?
+novotny: Einen halben Takt. Sie weiß, was kommt. Bei der Bremse hat sie die Luft angehalten, da war das Bild noch gar nicht dran. // Half a bar. She knows what is coming. She held her breath for the brake before it was even on the screen.
+leni: Wir zeigen die Folge heute zum ersten Mal. Sie kann sie nicht kennen. // We're showing this episode for the first time tonight. She can't know it.
+novotny: Dann hat sie sehr gut geraten. Dreimal hintereinander. // Then she guessed very well. Three times in a row.
+
+== schluss
+ort kabine
+kratochwil: M. V, I, L, M. // M. V, I, L, M.
+poldi: Film! Fast Film! Nur dass jemand nicht schreiben kann. // Film! Nearly film! Only somebody can't spell.
+novotny: Warten Sie auf den nächsten Buchstaben. Beim Stimmen ist es genauso. Man erkennt das Lied erst beim fünften Ton. // Wait for the next letter. It's the same with tuning. You only recognise the song on the fifth note.
+leni: Sie hat etwas liegen lassen. Eine Eintrittskarte, hinten draufgeschrieben: Der Donner war heute richtig. // She left something behind. A ticket, with writing on the back: The thunder was right tonight.
+poldi: Der Donner war ich! Den Zettel behalte ich. // I was the thunder! I'm keeping that.

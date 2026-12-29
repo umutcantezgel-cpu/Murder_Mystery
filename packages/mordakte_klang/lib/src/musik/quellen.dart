@@ -46,6 +46,7 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_bienen': quelleBienen,
   'quelle_regentonne': quelleRegentonne,
   'quelle_kurbel': quelleKurbel,
+  'quelle_projektor': quelleProjektor,
   'quelle_puls': quellePuls,
   'quelle_faden': quelleFaden,
   'quelle_seilrad': seilradSummt,
@@ -557,6 +558,26 @@ Bus quelleBrummen() {
     b.r[i] += 0.2 * x;
   }
   return b..pegele(-30, decke: 0.8);
+}
+
+/// Der Kinoprojektor: sechzehnmal in der Sekunde greift die Klaue in den Film,
+/// dazu Zahnräder und die Lüftung der Lampe. Läuft so schnell, wie gespielt wird.
+Bus quelleProjektor() {
+  const dauer = 3.0, takt = 16;
+  final n = _n(dauer), z = KlangZufall(5197), b = Bus(n);
+  _bett(b, z, [() => Filter.tief(420)], (i) => 0.42);
+  _bett(b, z, [() => Filter.band(2300, q: 0.8)], (i) => 0.1 + 0.5 * math.pow(0.5 + 0.5 * math.sin(zweiPi * takt * dauer * i / n), 9));
+  const zahl = takt * 3;
+  for (var k = 0; k < zahl; k++) {
+    final p = Float64List(_n(0.05)), a = 0.3 * (k.isEven ? 1 : 0.8) * (0.9 + 0.2 * z.naechste());
+    for (final (f, g, t60) in const [(430.0, 1.0, 0.03), (1050.0, 0.6, 0.018), (2350.0, 0.4, 0.01)]) {
+      mode(p, f * (1 + 0.02 * z.rauschen()), a * g, t60);
+    }
+    // Der Greifer zieht, dann setzt der Film auf.
+    b.mische(Probe.mono(p), (n * k / zahl).round(), lage: 0.1);
+    b.mische(Probe.mono(p), (n * (k + 0.38) / zahl).round() % n, g: 0.35, lage: -0.1);
+  }
+  return b..pegele(-31, decke: 0.8);
 }
 
 /// Umspulen, solange die Taste gedrückt ist: Das Band sirrt vorbei.

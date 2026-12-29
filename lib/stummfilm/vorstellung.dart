@@ -1,0 +1,226 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+
+import '../klang/klang.dart';
+import 'film.dart';
+import 'noten.dart';
+import 'partie.dart';
+import 'spielwerk.dart';
+
+/// Wo die Vorstellung gerade ist.
+enum Akt {
+  /// Der Zwischentitel steht auf der Leinwand, drei Blätter liegen auf dem Pult.
+  blaettern,
+  spielt,
+
+  /// Der letzte Akkord klingt aus.
+  klingtAus,
+  vorbei,
+}
+
+/// Was der Saal gerade zeigt.
+enum Regung { still, lacht, staunt, unruhig, klatscht }
+
+/// Ein Film von der ersten bis zur letzten Szene, mit dir am Klavier.
+class Vorstellung extends ChangeNotifier implements Kinoohr {
+  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false, this.erstes = false});
+
+  final List<Szene> szenen;
+  final Map<String, Blatt> blaetter;
+  final Stufe stufe;
+  final bool geduldig, selbst;
+
+  /// Zum ersten Mal am Kinoklavier: Bei den ersten Noten steht dabei, was zu tun ist.
+  final bool erstes;
+
+  /// Für Proben: kein Klang.
+  final bool stumm;
+
+  int nr = 0;
+  Akt akt = Akt.blaettern;
+  Spielwerk? werk;
+
+  /// Blatt und Note je Szene.
+  final List<(String, double)> zeugnis = [];
+
+  /// Welche Taste zuletzt wie getroffen wurde und wann ([zeit]).
+  final Map<int, (double, Guete)> letzte = {};
+  final Set<int> gedrueckt = {};
+
+  /// Sekunden seit dem Anfang; steht, solange [pause] gilt.
+  double zeit = 0;
+  bool pause = false;
+
+  Regung regung = Regung.still;
+  double regungSeit = -9;
+
+  /// Wann im Film zuletzt etwas geschah.
+  double akzentSeit = -9;
+  double _publikum = 0.55, _seitKarte = 0, _aus = 0;
+  bool _gemurrt = false, _urteil = false;
+
+  Szene get szene => szenen[nr];
+  double get publikum => werk?.publikum ?? _publikum;
+
+  /// Der Schlag, den der Film gerade zeigt.
+  double get filmschlag => werk == null ? 0 : werk!.partie.film(werk!.pos);
+
+  List<Blatt> get pult => [for (final b in szene.pult) blaetter[b] ?? (throw FormatException('Blatt: $b'))];
+
+  void _ton(String name, {double laut = 1, double lage = 0}) {
+    if (!stumm) Klang.instanz.spiele(name, laut: laut, lage: lage);
+  }
+
+  double _spieltAnBis = -1;
+  final _uhr = Stopwatch()..start();
+
+  /// Die ersten Takte leise anspielen, um zu hören, was das für ein Blatt ist.
+  void spieleAn(int i) {
+    if (akt != Akt.blaettern || stumm) return;
+    final jetzt = _uhr.elapsedMilliseconds / 1000;
+    if (jetzt < _spieltAnBis) return;
+    final b = pult[i], je = 60 / b.tempo, bis = math.max(b.takt * 2, 4 / je).clamp(0, b.laenge);
+    _spieltAnBis = jetzt + bis * je;
+    for (final (t, laut) in [for (final t in b.rechts) (t, 0.42), for (final t in b.links) (t, 0.24)]) {
+      if (t.schlag < bis) Klang.instanz.taste(t.midi, art: 'kino', laut: laut * t.laut, nach: Duration(milliseconds: (t.schlag * je * 1000).round()));
+    }
+  }
+
+  /// Ein Blatt kommt aufs Pult, und es geht los.
+  void waehle(int i) {
+    if (akt != Akt.blaettern || i < 0 || i >= szene.pult.length) return;
+    final b = pult[i];
+    _ton('blatt');
+    _publikum = publikum;
+    werk = Spielwerk(Partie(szene, b, stufe), this, geduldig: geduldig, selbst: selbst, publikum: math.max(0.35, _publikum * 0.7 + 0.18));
+    _urteil = false;
+    akt = Akt.spielt;
+    notifyListeners();
+  }
+
+  void ticke(double dt) {
+    if (pause) return;
+    zeit += dt;
+    final w = werk;
+    switch (akt) {
+      case Akt.blaettern:
+        _seitKarte += dt;
+        if (_seitKarte > 14 && !geduldig && !_gemurrt) {
+          _gemurrt = true;
+          _rege(Regung.unruhig, 'kino_raunt');
+        }
+      case Akt.spielt when w != null:
+        w.ticke(dt);
+        // Nach zwei Takten weiß der Saal, ob die Musik zum Bild passt.
+        if (!_urteil && w.pos > w.partie.blatt.takt * 2.5) {
+          _urteil = true;
+          switch (w.partie.passung) {
+            case 0:
+              _rege(Regung.lacht, 'kino_lacht');
+            case 3:
+              _rege(Regung.staunt, 'kino_staunt', laut: 0.6);
+          }
+          notifyListeners();
+        }
+        if (w.fertig) {
+          akt = Akt.klingtAus;
+          _aus = 0;
+          final p = w.partie, grund = p.griffe.isEmpty ? 48 : p.blatt.links.last.midi;
+          for (final (i, d) in const [0, 12, 19, 24].indexed) {
+            if (!stumm) Klang.instanz.taste(grund + d, art: 'kino', laut: 0.6 - i * 0.08);
+          }
+          zeugnis.add((p.blatt.id, w.note));
+          _publikum = w.publikum;
+          if (w.note > 0.8 && w.partie.passung > 1) _rege(Regung.klatscht, 'kino_klatscht');
+          notifyListeners();
+        }
+      case Akt.klingtAus:
+        _aus += dt;
+        if (_aus > (regung == Regung.klatscht ? 2.4 : 1.5)) {
+          if (nr + 1 < szenen.length) {
+            nr++;
+            akt = Akt.blaettern;
+            _seitKarte = 0;
+            _gemurrt = false;
+            werk = null;
+          } else {
+            akt = Akt.vorbei;
+            _ton(note > 0.55 ? 'bunt_applaus' : 'kino_klatscht');
+          }
+          letzte.clear();
+          notifyListeners();
+        }
+      default:
+        break;
+    }
+  }
+
+  void _rege(Regung r, String ton, {double laut = 0.9}) {
+    regung = r;
+    regungSeit = zeit;
+    _ton(ton, laut: laut);
+  }
+
+  void druecke(int bahn) {
+    if (pause) return;
+    gedrueckt.add(bahn);
+    if (akt == Akt.spielt) werk?.druecke(bahn);
+  }
+
+  void lasse(int bahn) {
+    gedrueckt.remove(bahn);
+    werk?.lasse(bahn);
+  }
+
+  /// Mittel aller Szenen, 0 bis 1.
+  double get note => zeugnis.isEmpty ? 0 : zeugnis.map((z) => z.$2).reduce((a, b) => a + b) / zeugnis.length;
+
+  /// Drei Sterne für einen Abend, an dem fast alles stimmt.
+  int get sterne => note >= 0.86 ? 3 : note >= 0.7 ? 2 : note >= 0.45 ? 1 : 0;
+
+  // --- Kinoohr ---------------------------------------------------------------------
+
+  @override
+  void klinge(int midi, double laut) {
+    if (!stumm) Klang.instanz.taste(midi, art: 'kino', laut: laut * 0.58, lage: ((midi - 62) / 60).clamp(-0.4, 0.4));
+  }
+
+  @override
+  void anschlag(Griff g, Guete was) {
+    letzte[g.bahn] = (zeit, was);
+    if (g.akzent case final a?) {
+      akzentSeit = zeit;
+      // Hinter der Leinwand steht Poldi mit seinen Dingen.
+      if (a != 'still') _ton(a, laut: 0.9);
+    }
+  }
+
+  @override
+  void daneben(int bahn) {
+    letzte[bahn] = (zeit, Guete.daneben);
+    if (!stumm) {
+      Klang.instanz.taste(54 + bahn * 5, art: 'kino', laut: 0.4);
+      Klang.instanz.taste(55 + bahn * 5, art: 'kino', laut: 0.34);
+    }
+  }
+
+  @override
+  void inDieStille() {
+    if (zeit - regungSeit > 2) _rege(Regung.lacht, 'kino_lacht');
+  }
+
+  @override
+  void brennt() {
+    regung = Regung.unruhig;
+    regungSeit = zeit;
+    _ton('kino_brennt');
+    notifyListeners();
+  }
+
+  @override
+  void weiter() {
+    _ton('kino_an');
+    notifyListeners();
+  }
+}

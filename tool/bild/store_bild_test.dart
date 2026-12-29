@@ -24,6 +24,8 @@ import 'package:mordakte/geruecht/seite.dart';
 import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
 import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
+import 'package:mordakte/gesucht/gesucht_seite.dart';
+import 'package:mordakte/gesucht/vorrat.dart';
 import 'package:mordakte/hotel/hotel_seite.dart';
 import 'package:mordakte/hotel/nachtpult.dart';
 import 'package:mordakte/hotel/vorrat.dart';
@@ -66,6 +68,11 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/altstadt/hilfe.dart';
 import '../../test/altstadt/seiten.dart';
+import 'package:mordakte/stummfilm/abend.dart';
+import 'package:mordakte/stummfilm/film_seite.dart';
+import 'package:mordakte/stummfilm/noten.dart' show Stufe, leseBlaetter;
+import 'package:mordakte/stummfilm/saal.dart';
+import 'package:mordakte/stummfilm/vorstellung.dart' show Vorstellung;
 import '../../test/auf_sendung/spieler.dart';
 import '../../test/bunterabend/mitspieler.dart';
 import '../../test/geschichte/bank_hilfe.dart';
@@ -339,6 +346,30 @@ void main() {
         await w.laufe(const Duration(seconds: 1));
       }
     });
+    // Der frische Steckbrief der Klinkenputzer.
+    motiv('gesucht', (w) async {
+      final (vorrat, leute) = (await w.t.runAsync(() async => (await Gesuchtvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+      await w.zeige(GesuchtSeite(zurueck: '/', vorrat: vorrat, leute: leute, heute: 6, saat: 1));
+      Future<void> tippe(String key, [int danach = 300]) async {
+        final f = find.byKey(ValueKey(key));
+        await w.t.ensureVisible(f);
+        await w.laufe(const Duration(milliseconds: 100));
+        await w.t.tap(f);
+        await w.laufe(Duration(milliseconds: danach));
+      }
+
+      await tippe('gesucht-runden-1');
+      await tippe('gesucht-los');
+      for (final treffer in const [14, 9]) {
+        await tippe('gesucht-bereit-los', 3900);
+        for (var i = 0; i < treffer; i++) {
+          await tippe('gesucht-richtig', 600);
+        }
+        await tippe('gesucht-pause');
+        await tippe('gesucht-abbruch');
+        await tippe('gesucht-eintragen', 800);
+      }
+    });
     // Was aus der Gräfin in der Badewanne geworden ist, steht morgen in der Zeitung.
     motiv('geruecht', (w) async {
       final (vorrat, leute) = (await w.t.runAsync(() async => (await Geruechtvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
@@ -374,6 +405,16 @@ void main() {
         await w.t.pump(const Duration(milliseconds: 60));
         if (r.bereit && r.akt == Akt.vor) r.aufSendung();
         hand.schritt();
+      }
+    });
+    // Die Oper auf der Leinwand, die Noten auf der Walze.
+    motiv('stummfilm', (w) async {
+      String lies(String name) => File('content/stummfilm/$name.txt').readAsStringSync();
+      final v = Vorstellung(szenen: Abend.lies(1, lies('01')).film, blaetter: leseBlaetter(lies('noten')), stufe: Stufe.alle[1], selbst: true, stumm: true)..nr = 0;
+      await w.zeige(AkteThema(akte: 'stummfilm', child: FilmSeite(v: v, worte: Kinoworte.lies(lies('saal')), titel: Abend.lies(1, lies('01')).folge.text, onZu: () {}, ende: (_, _) => const SizedBox())));
+      v.waehle(0);
+      for (var i = 0; i < 14 * 30; i++) {
+        await w.t.pump(const Duration(milliseconds: 33));
       }
     });
     // Das Rätselkabinett nach vielen Abenden: Manche Knäufe glänzen schon.

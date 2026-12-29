@@ -10,7 +10,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
-import 'package:mordakte/app/router.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/eingabe.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
@@ -19,19 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/schriften.dart';
 import 'tasten.dart';
-
-const _wege = [
-  Routes.start, Routes.kasse, '/titel', Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', //
-  Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', //
-  Routes.puppenhaus, '${Routes.puppenhaus}?los=1', Routes.puppenrunde, Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', Routes.peilwagen, '${Routes.peilwagen}?los=1', Routes.fuchsjagd, '${Routes.fuchsjagd}?los=1', //
-  Routes.buero, Routes.tagesfall, Routes.einsaetze, Routes.beschattungen, //
-  Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.profilErfolge, //
-  Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, //
-  Routes.unruh, '${Routes.unruh}?tag=heute', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87', //
-  Routes.alibi, Routes.augenzeuge, Routes.bunterabendReihum, '${Routes.gemeinsam}?ziel=bunterabend', Routes.geruecht, Routes.geruechtTreffen, Routes.hotel, Routes.hotelRunde, //
-  Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
-  '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
-];
+import 'wege.dart';
 
 String _name(Element e) {
   final worte = <String>[];
@@ -51,7 +38,7 @@ void main() {
   final [breite, hoehe] = (umgebung['GROESSE'] ?? '1280x800').split('x').map(double.parse).toList();
   setUpAll(ladeSchriften);
 
-  for (final weg in _wege) {
+  for (final weg in alleWege) {
     if (nur != null && !nur.contains(weg)) continue;
     testWidgets(weg, (t) async {
       rootBundle.clear();
