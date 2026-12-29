@@ -46,6 +46,7 @@ import 'kochen.dart';
 import 'krapfen.dart';
 import 'kurbelrechner.dart';
 import 'kurve.dart';
+import 'laermstreifen.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
 import 'locken.dart';
@@ -223,6 +224,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.buecherwand => Buecherwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stofflupe => Stofflupe(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.packen => Packen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.laermstreifen => Laermstreifen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

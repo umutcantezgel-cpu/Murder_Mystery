@@ -27495,6 +27495,144 @@ abstract class L {
   /// **'Genau dorthin gehört es.'**
   String get handgriff_packen_hier;
 
+  /// Auftrag: Geräusche nachmachen und auf einem alten Messstreifen suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach die Geräusche noch einmal und such sie auf dem Streifen.'**
+  String get handgriff_laermstreifen_auftrag;
+
+  /// Wie man anfängt: ein Ding zum Klingen bringen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Ding und lass es klingen. Die Feder schreibt mit.'**
+  String get handgriff_laermstreifen_los;
+
+  /// Der Zettel liegt auf dem Streifen, jetzt den Streifen verschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Streifen unter dem Zettel durch, bis zur richtigen Zeit.'**
+  String get handgriff_laermstreifen_zettel;
+
+  /// So klingt das Ding: schütteln
+  ///
+  /// In de, this message translates to:
+  /// **'Hin und her schütteln.'**
+  String get handgriff_laermstreifen_schuetteln;
+
+  /// So klingt das Ding: rühren
+  ///
+  /// In de, this message translates to:
+  /// **'Immer im Kreis rühren.'**
+  String get handgriff_laermstreifen_ruehren;
+
+  /// So klingt das Ding: fallen lassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hochheben und loslassen.'**
+  String get handgriff_laermstreifen_fallen;
+
+  /// So klingt das Ding: gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Den Finger darauf lassen.'**
+  String get handgriff_laermstreifen_halten;
+
+  /// So klingt das Ding: dreimal antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreimal klopfen.'**
+  String get handgriff_laermstreifen_klopfen;
+
+  /// Schildchen am grünen Stempel: Das Geräusch steht auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'ist da'**
+  String get handgriff_laermstreifen_da;
+
+  /// Schildchen am Rotstift: Das Geräusch fehlt auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'fehlt'**
+  String get handgriff_laermstreifen_fehlt;
+
+  /// Das Geräusch steht wirklich auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Zacken auf Zacken. Das hat das Gerät gehört.'**
+  String get handgriff_laermstreifen_passt;
+
+  /// Das Geräusch fehlt wirklich auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Eine glatte Linie, sonst nichts. Das hat das Gerät nicht gehört.'**
+  String get handgriff_laermstreifen_glatt;
+
+  /// Falsche Minute auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Zettel steht eine andere Zeit.'**
+  String get handgriff_laermstreifen_zeit;
+
+  /// An dieser Minute steht ein ähnliches Geräusch, es ist aber nicht gemeint
+  ///
+  /// In de, this message translates to:
+  /// **'Dieselbe Form, nur zur falschen Zeit.'**
+  String get handgriff_laermstreifen_echo;
+
+  /// Gestempelt, obwohl auf dem Streifen nichts steht
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist doch nur eine glatte Linie.'**
+  String get handgriff_laermstreifen_nurlinie;
+
+  /// Rot angestrichen, obwohl das Geräusch auf dem Streifen steht
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh durch den Zettel. Da steht es doch.'**
+  String get handgriff_laermstreifen_dochda;
+
+  /// Werkzeug benutzt, ohne dass ein Zettel auf dem Streifen liegt
+  ///
+  /// In de, this message translates to:
+  /// **'Erst ein Geräusch machen. Dann hast du etwas zum Vergleichen.'**
+  String get handgriff_laermstreifen_ohne;
+
+  /// Letzter Schritt: die Stelle finden, ab der das Gerät nichts mehr hört
+  ///
+  /// In de, this message translates to:
+  /// **'Ab wann ist die Linie ganz glatt? Zieh sie dorthin und nimm den Rotstift.'**
+  String get handgriff_laermstreifen_frage;
+
+  /// Die gesuchte Stelle liegt weiter links
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist sie schon glatt. Wo fängt das an?'**
+  String get handgriff_laermstreifen_schonglatt;
+
+  /// Die gesuchte Stelle liegt woanders, hier hört das Gerät noch etwas
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zittert die Linie noch.'**
+  String get handgriff_laermstreifen_nochnicht;
+
+  /// Alles ist verglichen
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt steht fest, was das Gerät gehört hat und was nicht.'**
+  String get handgriff_laermstreifen_ganz;
+
+  /// Tipp: die Stelle, ab der die Linie glatt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hört das Zittern auf. Nimm den Rotstift.'**
+  String get handgriff_laermstreifen_tippanfang;
+
+  /// Tipp: Der Streifen liegt richtig, jetzt vergleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist die richtige Zeit. Siehst du unter dem Zettel dieselbe Form?'**
+  String get handgriff_laermstreifen_tipphier;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

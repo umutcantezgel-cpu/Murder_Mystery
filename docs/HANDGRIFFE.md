@@ -1014,6 +1014,28 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `laermstreifen`: was das Messgerät gehört hat
+
+Quer über den Tisch läuft der Papierstreifen eines Messgeräts, darauf hat eine Feder einen ganzen Abend lang mitgeschrieben. Davor liegen Dinge, die klingen:
+Man schüttelt die Glocke, rührt im Topf, lässt den Bleistift fallen, hält den Finger darauf oder klopft. Ein zweites Gerät schreibt jedes Geräusch auf einen
+durchsichtigen Zettel, der sich auf den Streifen legt. Den Streifen zieht man darunter durch, bis zu der Zeit, die auf dem Zettel steht; er rastet auf vollen
+Minuten ein (Mausrad oder Bild auf und ab auch). Liegt Zacken auf Zacken, kommt der grüne Stempel, ist dort nur eine glatte Linie, der Rotstift. Dieselbe Form
+kann anderswo noch einmal stehen, es zählt die Zeit. Zuletzt sucht man die Minute, ab der die Linie nicht mehr zittert. Regeln und Formen:
+`laermstreifen_spiel.dart`, Bild: `bild/laermstreifen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `uhr`, `von`, `bis` | die volle Stunde, von der aus alle Minuten zählen, und der Anfang und das Ende des Streifens (`-10` bis `16`) |
+| `anfangs` | diese Minute liegt am Anfang in der Mitte |
+| `laute` | zwei bis sechs: `name` (Schildchen), `zettel` (was es war und wann, höchstens zwei kurze Zeilen), `text` (was man liest, wenn es verglichen ist), `minute`, bei etwas Langem auch `ende`, `fehlt` (steht nicht auf dem Streifen), dazu `bild`, `geste`, `form`, `klang` |
+| ` bild` | ein Fundstück, außerdem `kragen` (der eigene Hals). Bei `ruehren` wird aus `loeffel` ein Suppentopf und aus `teetasse` eine Tasse Tee |
+| ` geste` | `schuetteln`, `ruehren`, `fallen`, `halten`, `klopfen` |
+| ` form` | `glocke`, `ruehren`, `klack`, `schniefen`, `raeuspern`, `klimpern`, `muenze`, `scheppern`, `plumps`, `klopfen`, `kichern`, `quietschen`, `niesen`, `zacken`. Jede nur bei einem Geräusch |
+| `echos` | `laut` (Nummer ab null) und `minute`: dieselbe Form noch einmal, zur falschen Zeit |
+| `andere` | `form` und `minute`: was sonst noch zu hören war |
+| `taub` | `[von, bis]`: Dazwischen hat das Gerät nichts gehört. Was fehlt, liegt darin. Ohne das Feld entfällt der letzte Schritt |
+| `anfang`, `frage`, `ganz` | am Anfang, vor dem letzten Schritt und am Schluss |
+
 ## `packen`: der Koffer
 
 Ein offener Koffer mit Kästchen im Futter, davor lauter Dinge, von denen jedes eine eigene Form hat. Ziehen legt etwas hinein und rückt es auf den nächsten

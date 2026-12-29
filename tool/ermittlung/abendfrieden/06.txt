@@ -236,29 +236,76 @@ Auf der Bank liegt ein nasses Kreuzworträtsel. Sieben waagerecht: „Was man ü
 = There is a wet crossword on the bench. Seven across: “What you don’t hear if you think too loudly.” Hilde has left it blank.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_fehlt art=auswahl
+@raetsel r_fehlt art=handgriff
 # Was auf dem Streifen fehlt
 = What is missing from the strip
-Fünf Geräusche von gestern Abend. Welche drei müssten hinter dem Zacken stehen und tun es nicht?
-= Five sounds from last night. Which three ought to come after the spike but don’t?
-$ loesung: [2, 3, 5]
-+optionen
-Die Glocke um zehn Uhr
-= The bell at ten o’clock
-Swantje legt ihren Bleistift hin, sieben nach zehn
-= Swantje puts down her pencil, seven minutes past ten
-Hannes zieht die Nase hoch, etwa acht nach zehn
-= Hannes sniffs, about eight minutes past ten
-Der Löffel im Suppentopf, gleich zu Beginn
-= The spoon in the soup pot, right at the start
-Jemand räuspert sich und erschrickt, elf nach zehn
-= Somebody clears their throat and is startled, eleven minutes past ten
+Fünf Geräusche von gestern. Welche fehlen auf dem Papier?
+= Five sounds from last night. Which are missing from the paper?
+$ handgriff: "laermstreifen"
+$ uhr: 22
+$ von: -10
+$ bis: 16
+$ anfangs: 1
 ? Die Glocke und der Löffel kamen vor dem Zacken. Sie sind auf dem Papier zu sehen.
 = The bell and the spoon came before the spike. You can see them on the paper.
 ? Drei Geräusche kamen später als fünf nach zehn.
 = Three sounds came later than five past ten.
 ! Ein Bleistift, eine Nase, ein Räuspern. Das Gerät hört jedes Flüstern. Diese drei hat es nicht gehört. Und einen Schlag also auch nicht.
 = A pencil, a nose, a throat. The meter hears every whisper. It didn’t hear these three. And so it wouldn’t have heard a blow either.
++anfang
+Halms zweites Gerät, nur zum Nachmessen. Lass etwas klingen, dann schreibt es mit.
+= Halm’s second meter, just for checking the first. Make something sound and it will write along.
++laut bild=glocke geste=schuetteln form=glocke klang=glocke minute=0
+# Glocke
+= Bell
+Die Glocke um zehn Uhr
+= The bell at ten o’clock
+Der große Bogen. Um zehn war das Gerät noch hellwach.
+= The big curve. At ten the meter was still wide awake.
++laut bild=loeffel geste=ruehren form=ruehren klang=szene_ruehren minute=1 ende=3
+# Löffel
+= Spoon
+Der Löffel im Suppentopf, gleich zu Beginn
+= The spoon in the soup pot, right at the start
+Welle auf Welle. Hannes hat gerührt, immer im Kreis, und das Gerät hat jede Runde gezählt.
+= Wave upon wave. Hannes was stirring, round and round, and the meter counted every lap.
++laut bild=bleistift geste=fallen form=klack klang=stiftfall minute=7 fehlt=1
+# Bleistift
+= Pencil
+Swantje legt ihren Bleistift hin, sieben nach zehn
+= Swantje puts down her pencil, seven minutes past ten
+Du hast ihn bis auf die Festwiese gehört. Das Gerät nicht.
+= You heard it all the way out on the party lawn. The meter didn’t.
++laut bild=taschentuch geste=halten form=schniefen klang=eigen_schnief minute=8 fehlt=1
+# Nase
+= Nose
+Hannes zieht die Nase hoch, etwa acht nach zehn
+= Hannes sniffs, about eight minutes past ten
+Die Linie ist glatt. Hannes hätte sich gar nicht schämen müssen.
+= The line is smooth. Hannes needn’t have been ashamed at all.
++laut bild=kragen geste=halten form=raeuspern klang=eigen_raeusper minute=11 fehlt=1
+# Räuspern
+= Throat
+Jemand räuspert sich und erschrickt, elf nach zehn
+= Somebody clears their throat and is startled, eleven minutes past ten
+Jemand ist vor sich selbst erschrocken. Nur die Feder nicht.
+= Somebody was startled by themselves. The pen wasn’t.
++echo laut=3 minute=-5
++echo laut=4 minute=-3
++echo laut=5 minute=-7
++geraeusch form=kichern minute=-8
++geraeusch form=scheppern minute=-6
++geraeusch form=plumps minute=-4
++geraeusch form=niesen minute=-1.6
++geraeusch form=zacken minute=4
++geraeusch form=klopfen minute=15
++taub von=4.6 bis=14.2
++frage
+Drei fehlen. Ab wann ist die Linie glatt? Zieh sie dorthin und nimm den Rotstift.
+= Three are missing. From when on is the line smooth? Pull it there and take the red pencil.
++ganz
+Kurz nach dem Zacken ist das Gerät taub geworden. Ganz plötzlich.
+= Shortly after the spike the meter went deaf. All at once.
 
 @raetsel r_hut art=handgriff
 # Der Hut und die Feder

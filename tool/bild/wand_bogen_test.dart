@@ -76,6 +76,7 @@ import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
+import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
@@ -88,6 +89,8 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/laermstreifen.dart';
+import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen.dart';
 import 'package:mordakte/handgriffe/packen_spiel.dart';
 import 'package:mordakte/handgriffe/stofflupe.dart';
@@ -1118,6 +1121,59 @@ void main() {
         await _ruhe(t, 24);
         await _bild(t, '${id}_09');
         await _ruhe(t, 60);
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'laermstreifen') {
+        final zustand = t.state(find.byType(Laermstreifen)) as dynamic, spiel = zustand.spiel as LaermSpiel, plan = zustand.plan as Laermplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final l in spiel.laute) {
+          final o = plan.ding(l.nr) * u, g = await t.startGesture(o);
+          final zeigt = l.nr < 3;
+          for (var i = 0; i < 90 && !l.geschrieben; i++) {
+            final p = switch (l.geste) {
+              Lautgeste.schuetteln => o + Offset(math.sin(i * 0.9) * plan.gross * 0.4 * u, 0),
+              Lautgeste.ruehren => o + Offset.fromDirection(i * 0.35, plan.gross * 0.24 * u),
+              Lautgeste.fallen => o - Offset(0, math.min(i, 9) * plan.m * u),
+              _ => o,
+            };
+            await g.moveTo(p);
+            await t.pump(const Duration(milliseconds: 16));
+            if (i == 14 && zeigt) await _bild(t, '${id}_0$n');
+            if (i == 20 && l.geste == Lautgeste.fallen) await g.up();
+            if (l.geste == Lautgeste.klopfen && i % 12 == 11) {
+              if (i == 11) await g.up();
+              await t.tapAt(o);
+            }
+          }
+          if (l.geste != Lautgeste.fallen && l.geste != Lautgeste.klopfen) await g.up();
+          await _ruhe(t, 40);
+          expect(l.geschrieben, isTrue, reason: l.name);
+          if (zeigt) await _bild(t, '${id}_0${n + 1}');
+          spiel.rolleZu(l.minute);
+          await _ruhe(t, 70);
+          if (zeigt) await _bild(t, '${id}_0${n + 2}');
+          if (zeigt) n += 3;
+          await t.tapAt((l.da ? plan.stempel : plan.rotstift) * u);
+          await _ruhe(t, 14);
+          if (l.nr == 2) await _bild(t, '${id}_10');
+          await _ruhe(t, 30);
+          expect(l.erledigt, isTrue, reason: l.name);
+        }
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_11');
+        if (spiel.suchtAnfang) {
+          spiel.rolleZu(spiel.taubVon!);
+          await _ruhe(t, 90);
+          await _bild(t, '${id}_12');
+          await t.tapAt(plan.rotstift * u);
+          await _ruhe(t, 12);
+          await _bild(t, '${id}_13');
+        }
+        await _ruhe(t, 110);
+        await _bild(t, '${id}_14');
         expect(spiel.fertig, isTrue);
         return;
       }
