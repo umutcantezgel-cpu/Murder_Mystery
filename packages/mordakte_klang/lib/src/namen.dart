@@ -125,7 +125,8 @@ const Map<String, int> geraeuschNamen = {
   'gesucht_weiter': 2,
   'gesucht_aus': 1,
   // Blinde Passagiere
-  'pass_horn': 2,
+  'pass_ablegen': 1,
+  'pass_ankommen': 1,
   'pass_knips': 2,
   'pass_schreck': 2,
   'pass_anker': 1,

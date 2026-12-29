@@ -19,8 +19,11 @@ const Map<String, Klangbild> spielKlang = {
   '/geruecht/runde': _geruecht,
   '/gesucht': Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null),
   gesuchtAnDerStirn: Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.26, spannung: 0.4, atmosphaere: null),
-  // Der Speisesaal der Kormoran: Es wird gegessen und viel geredet, darum mit Pausen.
-  '/passagiere': Klangbild(musik: 'spiel_kabinett', pegel: 0.6, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel', 'raetsel_2']),
+  // Die Kormoran: am Tag an Deck, abends im Speisesaal. Da wird gelesen und nachgedacht, darum leise.
+  '/passagiere': Klangbild(musik: 'spiel_passagiere', pegel: 0.6, atmosphaere: 'atmo_dampfer', pausen: true, wechsel: ['raetsel_2']),
+  passagiereAmTisch: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersaal', pausen: true),
+  passagiereImSturm: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersturm', pausen: true),
+  passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -56,6 +59,10 @@ const unruhAmSchrank = 'unruh:schrank';
 /// „Gesucht!“, solange jemand das Handy an der Stirn hat: leise, denn alle rufen durcheinander. Die Uhr in der zweiten
 /// Spur wird zum Schluss hin lauter ([Musikregie.spieldruck]).
 const gesuchtAnDerStirn = 'gesucht:stirn';
+
+/// „Blinde Passagiere“, abends am Kapitänstisch, je nach Wetter. Die zweite Spur kommt dazu, wenn die Kapitänin kaum
+/// noch Geduld hat ([Musikregie.spieldruck]).
+const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:sturm', passagiereImNebel = 'passagiere:nebel';
 
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);

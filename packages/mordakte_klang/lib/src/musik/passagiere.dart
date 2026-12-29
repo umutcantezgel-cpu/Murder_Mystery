@@ -4,7 +4,8 @@ part of 'geraeusche.dart';
 // erschrecken, der gerade nachdenkt, auch der Schreck nicht.
 
 final Map<String, (Bus Function(int v), double)> _passagiere = {
-  'pass_horn': (_passHorn, -17),
+  'pass_ablegen': (_passHorn, -17),
+  'pass_ankommen': ((v) => _passHorn(2), -17),
   'pass_knips': (_passKnips, -19),
   'pass_schreck': (_passSchreck, -18.5),
   'pass_anker': (_passAnker, -20),

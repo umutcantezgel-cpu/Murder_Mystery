@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
@@ -85,6 +86,23 @@ class AbendseiteState extends State<Abendseite> {
   void initState() {
     super.initState();
     _drauf = widget.erklaeren ? _Drauf.vorspann : _Drauf.nichts;
+    a.addListener(_draengt);
+    _draengt();
+    if (widget.wetter == Wetter.sturm) Klang.instanz.spiele('pass_sturm', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 900));
+  }
+
+  @override
+  void dispose() {
+    a.removeListener(_draengt);
+    super.dispose();
+  }
+
+  double _druck = -1;
+
+  /// Je weniger Anker die Kapitänin noch hat, desto unruhiger wird die Musik.
+  void _draengt() {
+    final druck = switch (a.geduld) { <= 1 => 0.8, 2 => 0.45, _ => 0.15 };
+    if (druck != _druck) Musikregie.instanz.spieldruck(_druck = druck);
   }
 
   void tippe(int platz) {
@@ -98,6 +116,8 @@ class AbendseiteState extends State<Abendseite> {
     }
     final neu = a.tippe(platz);
     k.spiele(neu ? 'regung_geschirr' : 'blatt', varianten: neu ? 1 : 4, laut: neu ? 0.7 : 0.45);
+    // Das war das letzte Gespräch bei Licht.
+    if (neu && a.dunkel) k.spiele('pass_licht_aus', nach: const Duration(milliseconds: 600));
     _nachHilfe(notizen, suchte != null && a.sucht == null);
     if (suchte == null) setState(() => _wort = null);
   }
@@ -116,7 +136,9 @@ class AbendseiteState extends State<Abendseite> {
     final wie = a.frage(platz);
     Klang.instanz
       ..spiele('glocke', laut: 0.7)
-      ..spiele(wie == Frage.ohneKarte ? 'erfolg' : 'stempel', nach: const Duration(milliseconds: 420));
+      ..spiele(wie == Frage.ohneKarte ? 'pass_schreck' : 'pass_knips', varianten: 2, nach: const Duration(milliseconds: 420));
+    if (wie == Frage.mitKarte) Klang.instanz.spiele('pass_anker', laut: 0.8, nach: const Duration(milliseconds: 1150));
+    if (wie == Frage.ohneKarte && a.fertig) Klang.instanz.spiele('erfolg', laut: 0.8, nach: const Duration(milliseconds: 1900));
     wie == Frage.ohneKarte ? Haptics.heavy() : Haptics.medium();
     setState(() {
       _platz = platz;
@@ -128,6 +150,7 @@ class AbendseiteState extends State<Abendseite> {
 
   void nachKarte() {
     Klang.instanz.spiele('blatt', varianten: 4, laut: 0.6);
+    if (a.fertig && a.dunkel) Klang.instanz.spiele('pass_licht_an');
     if (a.fertig) return widget.onFertig();
     if (a.geduld <= 0) return widget.onAus();
     setState(() => _drauf = _Drauf.nichts);
