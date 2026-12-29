@@ -126,9 +126,14 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   die Seite der Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen
   hinein, **Eigenen Abend planen** steht daneben.
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
-  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus** und
-  das **Rätselkabinett** (Abschnitt 3.3).
-- **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
+  Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus**,
+  das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
+- **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge**
+  (Abschnitt 3.3).
+
+Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
+Zeit habt und worauf ihr Lust habt. Dann legt sie drei Eintrittskarten hin. Reißt eine an der Lochreihe ab, und das Spiel
+geht los. Die Abschnitte sammeln sich in der **Keksdose**: Ein Tipp darauf führt noch einmal in dasselbe Spiel.
 
 **Beitreten** bringt dich mit einem Raumcode in den Abend eines anderen Geräts (Abschnitt 5.3). Außerdem gibt es auf
 der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
@@ -249,6 +254,12 @@ und alle lösen daraus eine eigene Aufgabe. **Um die Wette** geht es zu zweit bi
 bekommen im selben Moment dieselbe Aufgabe. Hat jemand die Lösung, läuft für die anderen die Zeit, und wer fertig ist,
 schickt ihnen eine Gans übers Bild, macht das Licht aus oder verschüttet Kaffee. Wer das nicht mag, stellt Streiche ab.
 
+**Hotel Sonderbar:** Nachts um drei an der Rezeption. Herr Leise, der Nachtportier, kennt zu jedem Zimmer eine seltsame
+Geschichte, und du fragst ihn aus. Er antwortet nur mit **Ja**, **Nein** oder **Spielt keine Rolle**. Wichtige Antworten
+stehen danach im Gästebuch und bringen neue Fragen. Weißt du es, tippe auf **Ich weiß es!** Drei Sterne gibt es, wenn du
+wenig fragst und keinen Wink brauchst. **In der Runde** spielt eine Person den Portier: Sie liest das Rätsel vor, sieht als
+Einzige die Auflösung, und alle anderen fragen durcheinander. Das geht mit beliebig vielen Leuten, auch im Auto.
+
 **Das Haus Unruh:** Anselm Unruh baut verschlossene Schränke, seine Schwester Wilhelmine schreibt nebenan das Handbuch
 dazu, und miteinander reden sie seit vierzig Jahren nicht. Also müsst ihr es tun. Eine Person steht vor dem Schrank und
 beschreibt, was sie sieht: Klingelzüge, Tasten, einen Papagei, eine Maus im Labyrinth. Die andere sucht im Handbuch die
@@ -270,7 +281,8 @@ Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank d
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge** oder **Um die Wette** und ein Schrank aus dem **Haus Unruh**.
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht** oder **Um die Wette** und ein Schrank aus
+dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht, wer dran ist.
 Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
@@ -279,6 +291,15 @@ Dazwischen kommen kurze:
 - **Auf frischer Tat.** Neun dunkle Fenster. Tippe auf den Einbrecher, nicht auf die Großmutter.
 
 Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
+
+Mit **Hinter dem Vorhang** wird daraus eine Geschichte in zwölf Abenden: Im Theater Nadelöhr verschwindet jedes Mal etwas,
+und eine Person aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter der Bühne um und zeigt den Fund allen oder
+behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
+
+**Das Gerücht:** Stille Post mit Buntstiften, für zwei bis acht Leute. Du bekommst einen Satz und zeichnest ihn. Die nächste
+Person sieht nur dein Bild und stellt auf drei Walzen ein, was es wohl zeigt. Die übernächste zeichnet, was dabei herauskam.
+Am Ende lest ihr alles der Reihe nach vor, und **Der Laternenbote** druckt es als Extrablatt. Am eigenen Gerät sind alle
+gleichzeitig dran. An einem Gerät wandert ein einziger Zettel durch alle Hände, dafür braucht es mindestens drei.
 
 **Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute, an einem Gerät oder jeder am eigenen. Alle waren am selben Ort, nur eine
 Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte

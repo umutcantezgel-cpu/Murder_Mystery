@@ -370,7 +370,9 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   /// Ein ganzes Spiel läuft als Nummer mit: dieselben Seiten wie sonst, nur mit unserer Zugfolge.
   Widget _nummer(BuildContext context) {
     final l = L.of(context), t = tisch, schluessel = ValueKey('bunt-nummer-${t.nummernlauf}');
-    final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · ${t.art.titel(l)}', raus: raus);
+    // Beim falschen Alibi heißt schon die Seite darunter wie die Runde.
+    final name = t.art.alibi == null ? t.art.titel(l) : l.alibi_titel;
+    final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · $name', raus: raus);
     // Zu jedem Spiel läuft seine eigene Musik.
     final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, _ => Routes.alibirunde };
     return AkteThema(

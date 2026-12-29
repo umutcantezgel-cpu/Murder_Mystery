@@ -286,7 +286,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   /// den Knöpfen zurück an die Szene.
   Widget _tasten(Entscheidung? e, Widget kind) => SzenenTasten(
         szene: _szene,
-        frei: e != null && s.zug == null && s.gespraech == null && s.vorschlag == null && s.letzterFund == null && _abstecher == null && s.phase == PartyPhase.entscheidungen,
+        frei: e != null && !s.folgenOffen && s.zug == null && s.gespraech == null && s.vorschlag == null && s.letzterFund == null && _abstecher == null && s.phase == PartyPhase.entscheidungen,
         liste: e == null ? null : () => _liste(e),
         notizbuch: _notizbuch,
         child: kind,
