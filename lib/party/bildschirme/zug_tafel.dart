@@ -83,7 +83,7 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
       durchsichtig: true,
       ueberKnoepfen: breit ? hand : null,
       figurenTippbar: darf,
-      marke: s.ui('ui.zug.chancen', {'mod': '${v.mod}'}),
+      marke: s.ui('ui.zug.chancen', {'mod': v.mod < 0 ? '−${-v.mod}' : '+${v.mod}'}),
       titel: s.ui('ui.zug.wuerfel'),
       figuren: Wuerfelbuehne(onWurf: darf ? wirf : null),
       aktionen: [

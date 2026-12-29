@@ -1897,7 +1897,7 @@ class LDe extends L {
 
   @override
   String party_zug_chancen(String mod) {
-    return 'Vor dem Wurf · Bonus +$mod';
+    return 'Vor dem Wurf · Bonus $mod';
   }
 
   @override

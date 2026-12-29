@@ -525,7 +525,7 @@
   "party_zug_werfen": "Roll the dice",
   "party_zug_marke_einsetzen": "Use a token · +1",
   "party_zug_marke_deckel": "The bonus is already at +2. No token is used.",
-  "party_zug_chancen": "Before the roll · Bonus +{mod}",
+  "party_zug_chancen": "Before the roll · Bonus {mod}",
   "party_zug_garantie": "Bad-luck guarantee: this attempt succeeds at least partly.",
   "party_zug_garantie_kurz": "Guarantee",
   "party_zug_erfolg": "Success",
