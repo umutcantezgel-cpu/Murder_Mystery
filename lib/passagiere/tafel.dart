@@ -265,6 +265,8 @@ class Tafel extends StatelessWidget {
                   maske: wetter == Wetter.masken,
                   passt: [for (final e in passt.entries) if (e.key.satz.wer == i) e.value],
                   betroffen: saetze.isNotEmpty && saetze.last.satz.betrifft(n).contains(i),
+                  // Oben nach außen, unten nach innen: So liegt kein Zeichen auf dem Namen daneben.
+                  links: (m.sitz(i).dx >= m.mitte.dx) == (m.sitz(i).dy > m.mitte.dy + 1),
                   onTap: () => onTipp(i),
                 ),
               ),
@@ -291,7 +293,7 @@ class _Schatten extends CustomPainter {
 
 /// Jemand am Tisch: Gesicht, Tischkarte mit Namen, und als kleines Zeichen, was gesagt wurde.
 class Platz extends StatelessWidget {
-  const Platz({super.key, required this.abend, required this.platz, required this.groesse, required this.passt, this.maske = false, this.betroffen = false, required this.onTap});
+  const Platz({super.key, required this.abend, required this.platz, required this.groesse, required this.passt, this.maske = false, this.betroffen = false, this.links = false, required this.onTap});
   final Abend abend;
   final int platz;
   final double groesse;
@@ -299,6 +301,9 @@ class Platz extends StatelessWidget {
   /// Je Satz, ob er zu den eigenen Zeichen passt.
   final List<bool?> passt;
   final bool maske, betroffen;
+
+  /// Auf welcher Seite das Zeichen für das Gesagte sitzt.
+  final bool links;
   final VoidCallback onTap;
 
   @override
@@ -327,10 +332,11 @@ class Platz extends StatelessWidget {
           child: AlsBild(child: Portrait(look: p.look, size: g, circle: true, stimmung: ohne ? PortraitStimmung.erschrocken : PortraitStimmung.freundlich)),
         ),
         if (maske && !ohne && !mit) Positioned(left: g * 0.2, right: g * 0.2, top: g * 0.3, height: g * 0.24, child: CustomPaint(painter: _Maske(platz))),
-        if (!gehoert && !ohne && !mit && !sucht) Positioned(right: -g * 0.08, top: -g * 0.06, child: _kreis(Icons.chat_bubble_rounded, null, Saal.tinte, const Color(0xFFFFF7E2))),
+        if (!gehoert && !ohne && !mit && !sucht) Positioned(right: links ? null : -g * 0.08, left: links ? -g * 0.08 : null, top: -g * 0.06, child: _kreis(Icons.chat_bubble_rounded, null, Saal.tinte, const Color(0xFFFFF7E2))),
         if (gehoert)
           Positioned(
-            right: -g * 0.12,
+            right: links ? null : -g * 0.12,
+            left: links ? -g * 0.12 : null,
             top: -g * 0.08,
             child: Row(
               mainAxisSize: MainAxisSize.min,

@@ -26,6 +26,9 @@ import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
 import 'package:mordakte/gesucht/gesucht_seite.dart';
 import 'package:mordakte/gesucht/vorrat.dart';
+import 'package:mordakte/passagiere/passagiere_seite.dart';
+import 'package:mordakte/passagiere/reise.dart' show Zeichen;
+import 'package:mordakte/passagiere/vorrat.dart';
 import 'package:mordakte/hotel/hotel_seite.dart';
 import 'package:mordakte/hotel/nachtpult.dart';
 import 'package:mordakte/hotel/vorrat.dart';
@@ -340,6 +343,24 @@ void main() {
         w.t.state<NachtpultState>(find.byType(Nachtpult)).frage(i);
         await w.laufe(const Duration(seconds: 1));
       }
+    });
+    // Mitten am Abend: Die Hälfte hat schon geredet, und zwei passen nicht zusammen.
+    motiv('passagiere', (w) async {
+      final vorrat = (await w.t.runAsync(() => Passagiervorrat.laden(sprache)))!;
+      await w.zeige(PassagiereSeite(zurueck: '/', vorrat: vorrat));
+      w.t.state<PassagiereSeiteState>(find.byType(PassagiereSeite)).spieleEinzeln(Tischgroesse.mittel, 8);
+      await w.laufe(const Duration(milliseconds: 400));
+      await w.t.tap(find.byKey(const ValueKey('pass-vorspann-zu')));
+      await w.laufe(const Duration(milliseconds: 400));
+      final a = w.t.state<PassagiereSeiteState>(find.byType(PassagiereSeite)).abend!;
+      for (final p in const [0, 2, 3, 5]) {
+        a.tippe(p);
+      }
+      a
+        ..schreibe(6, Zeichen.karte)
+        ..schreibe(4, Zeichen.fraglich)
+        ..waehle(2);
+      await w.laufe(const Duration(seconds: 1));
     });
     // Der frische Steckbrief der Klinkenputzer.
     motiv('gesucht', (w) async {
