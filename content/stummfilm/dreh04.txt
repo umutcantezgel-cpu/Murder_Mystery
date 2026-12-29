@@ -1,0 +1,198 @@
+titel Fünfzehn Schritte hin // Fifteen Paces There
+folge Vierter Teil: Der Mann ohne Schatten // Part Four: The Man Without a Shadow
+plakat 1 34
+zuviel 3 tango 20 4 8 4 0.5 0.2 0.38
+
+== davor
+ort strasse
+erzaehler: Mittwoch, der dritte April. Vor dem Lichtpalast steht eine Schlange. Vor den Mondschein-Lichtspielen steht ein Klavierstimmer. // Wednesday, the third of April. There is a queue outside the Palace of Light. Outside the Moonlight Picture House there is a piano tuner.
+ort saal
+novotny: Es riecht nach Kölnisch Wasser, nach Fischleim und nach nassem Pelz. Eines davon gehört nicht hierher. // It smells of eau de cologne, of fish glue and of wet fur. One of those doesn't belong here.
+leni: Der Leim gehört uns. // The glue is ours.
+novotny: Jemand ist hier auf und ab gegangen. Fünfzehn Schritte hin, fünfzehn zurück. Ein schwerer Mensch mit leichten Schuhen. // Someone has been walking up and down here. Fifteen paces there, fifteen back. A heavy person in light shoes.
+kment: Wie wollen Sie das hören? // How can you possibly hear that?
+novotny: Ich höre es nicht. Ich bin heute in fünfzehn Mulden gestiegen. // I can't. I have stepped into fifteen dents today.
+ort dahinter
+vilma: Heute geht der Kommerzialrat ohne Schatten aus dem Haus. Spielen Sie, was man fühlt, wenn einen niemand grüßt. // Today the Councillor leaves the house without his shadow. Play what it feels like when nobody says hello.
+
+== danach
+ort saal
+kalmus: Als Kritiker frage ich: Mit wem soll man da halten? Mit dem Schatten? Mir hat zuletzt der Dicke leidgetan. // As a critic I ask: whose side should one be on? The shadow's? In the end I felt sorry for the fat one.
+vilma: Das ist mir beim Schneiden auch passiert. Ich war sehr ärgerlich. // That happened to me while I was cutting. I was very annoyed.
+leni: Jeder ist einmal der Dicke. // Everybody is the fat one some time.
+kment: Leni, darüber reden wir noch. // Leni, we shall talk about that later.
+
+== schluss
+ort leuchttisch
+kratochwil: Der vierte. Er sitzt nicht mehr, er steht. // The fourth. He isn't sitting any more, he is standing.
+vilma: Der Fuß ist gut. Den Fuß hat er abgeschaut, von meiner Elster. // The foot is good. He copied that foot from my magpie.
+leni: Dann muss er Ihre Filme kennen. // Then he must know your films.
+vilma: Oder er hat lange davor gestanden und so getan. // Or he stood in front of them for a long time and pretended to.
+
+== szene gasse gold
+auftrag Der Kommerzialrat geht aus wie immer. Aber wer keinen Schatten hat, den sieht man nicht. // The Councillor goes out as usual. But without a shadow, nobody sees you.
+karte Ohne Schatten ist man nicht da. Man merkt es nur selbst zuletzt. // Without a shadow you are not there. You are just the last to notice.
+laenge 60
+wurf
+figur kranich 0.42 <
+figur spatz 0.78 <
+figur konsul -0.12 > ohne
+blende konsul
+klappe automobil
+kurz Um ein Haar // By a Whisker
+sagt Das Automobil hat nicht einmal gehupt. Der Chauffeur hat nichts gesehen, und er hat recht. Im Kasten. // The motor car didn't even sound its horn. The driver saw nothing, and he is right. In the can.
+gut
+ding auto 1.4 g 1.1
+2-12 konsul geht x 0.26
+12 konsul verbeugt
+14 kranich denkt >
+18-28 konsul geht x 0.56
+24 konsul winkt
+30-46 auto x -0.5
+! 34 tisch_hupe
+33 konsul erschrickt
+35-39 konsul springt y 0.36
+39-44 konsul faellt y 0
+44 konsul sitzt
+46 spatz lacht >
+50 konsul weint
+klappe schwanensee
+kurz Die Blume für niemanden // A Flower for Nobody
+sagt Er hält die Hand auf, und der Bub geht mitten durch ihn hindurch. Ich glaube, ich habe das Drehbuch zu streng geschrieben. // He holds out his hand, and the boy walks right through him. I think I wrote that script too harshly.
+ding blume 0.78
+0-60 spatz haelt blume
+2-16 konsul geht x 0.3
+18 konsul greift
+22 kranich lauscht >
+26-40 spatz geht x -0.2
+30 konsul erschrickt <
+36 konsul weint >
+44 konsul kniet
+50 konsul fuehlt
+klappe graf
+kurz Der Wüterich // The Fury
+sagt Er tobt. Und weil ihn niemand sieht, rennen alle vor nichts davon. Der Bub hat seine Mütze verloren, sehen Sie? // He is raging. And because nobody can see him, everyone is running away from nothing. The boy has lost his cap, did you see?
+2-12 konsul geht x 0.24
+12 konsul droht
+! 14 hand_scheit
+16 kranich horcht >
+18-28 konsul droht x 0.5 g 1.2
+! 24 scheppern
+24 kranich erschrickt
+28-36 kranich laeuft x 1.4
+30 spatz erschrickt
+34-42 spatz laeuft x 1.4
+42 konsul dirigiert
+48-54 konsul weint g 1
+
+== szene salon rot
+auftrag Im Kaffeehaus. Der Ober bedient den Tisch, die Luft und die Topfpflanze. Nur ihn nicht. // At the coffee house. The waiter serves the table, the air and the potted plant. Just not him.
+karte Er bestellte Melange. Der Ober notierte: Tisch frei. // He ordered a milky coffee. The waiter wrote down: table free.
+laenge 60
+wurf
+ding tisch 0.52
+ding stuhl 0.4
+figur kranich 1.12 <
+figur konsul 0 > ohne
+ding torte 1.12
+0-60 kranich haelt torte
+blende konsul
+klappe bergkoenig
+kurz Der verhexte Tisch // The Haunted Table
+sagt Eine Torte schwebt durch das Lokal, und der Ober kündigt. Das ist ansteckend, das Kündigen. // A cake floats through the café, and the waiter quits. It is contagious, quitting.
+2-14 konsul schleicht x 0.4
+14 konsul sitzt
+16-28 kranich geht x 0.72
+30-60 konsul haelt torte
+30 kranich erschrickt
+34 kranich zittert
+38 konsul steht
+40-48 konsul tanzt x 0.5
+42-50 kranich laeuft x 1.4
+50 konsul lacht
+klappe donau
+kurz Der Herr und die Torte // The Gentleman and the Cake
+sagt Wenn einen niemand sieht, darf man endlich tanzen. Schauen Sie, er ist glücklich! Nur kurz. Aber das haben wir. // When nobody can see you, you may dance at last. Look, he is happy! Only for a moment. But we have got it.
+2-12 konsul geht x 0.36
+12 konsul sitzt
+16-26 kranich geht x 0.74
+26 kranich steht
+28-56 konsul haelt torte
+28 konsul steht
+30-40 konsul tanzt x 0.24
+32 kranich denkt >
+40-50 konsul tanzt x 0.44
+50 konsul fuehlt
+52 kranich verbeugt
+klappe entertainer
+kurz Tisch frei // Table Free
+sagt Er setzt sich auf ihn! Mit Schwung! Der arme Kommerzialrat ist jetzt ein Sessel. Im Kasten. // He sits down on him! With gusto! The poor Councillor is a chair now. In the can.
+gut
+2-12 konsul geht x 0.4
+12 konsul sitzt
+14 konsul winkt
+16-26 kranich geht x 0.56
+26 konsul zeigt
+28 kranich horcht >
+32 kranich denkt
+36-40 kranich geht x 0.44 >
+40 kranich sitzt
+! 41 tisch_ballon
+41 konsul erschrickt
+44 konsul zittert
+48 kranich erschrickt
+50-58 kranich laeuft x 1.3
+54 konsul droht
+
+== szene atelier sepia
+auftrag Er schneidet sich einen neuen Schatten, aus Pappe. Er ist sehr stolz darauf. Man soll es nicht sein müssen. // He cuts himself a new shadow, out of cardboard. He is very proud of it. The audience shouldn't be able to share the feeling.
+karte Was man nicht mehr hat, das kann man immer noch ausschneiden. // Whatever you have lost, you can always cut out of cardboard.
+laenge 60
+figur pappe=kuckuck 0.62 < ohne
+ding schere 0.3
+figur konsul 0.3 > ohne
+0-20 konsul haelt schere
+blende konsul
+klappe brautchor
+kurz Bis dass der Regen euch scheidet // Till Rain Do You Part
+sagt Er heiratet die Pappe. Frau Kment, hören Sie auf zu lachen, die Kamera wackelt. // He is marrying the cardboard. Mrs. Kment, stop laughing, the camera is shaking.
+0 konsul denkt
+12 konsul verbeugt
+18 konsul kniet
+24-34 konsul geht x 0.52
+34 konsul fuehlt
+38-54 pappe steht x 0.9 >
+38-54 konsul geht x 0.8 >
+konfetti 38-60
+klappe tango
+kurz Tanz mit Pappe // Dancing with Cardboard
+sagt Leni, schauen Sie, die Pappe knickt! Und er tut, als hätte sie sich verbeugt. Im Kasten, im Kasten, im Kasten. // Leni, look, the cardboard is buckling! And he pretends it has taken a bow. In the can, in the can, in the can.
+gut
+0 konsul greift
+! 6 ding_schnitt
+! 12 ding_schnitt
+14 konsul verbeugt
+18-24 konsul tanzt x 0.48
+24-34 pappe steht x 0.72
+24-34 konsul tanzt x 0.58
+34-44 pappe steht x 0.5
+34-44 konsul tanzt x 0.36
+46-50 pappe steht dreh 40
+50 konsul verbeugt
+54-58 pappe steht dreh 86
+klappe gewitter
+kurz Das Dach ist undicht // The Roof Leaks
+sagt Pappe und Wasser. Ich habe es kommen sehen. Er nicht. Er hält ihm noch den Hut über den Kopf. // Cardboard and water. I saw it coming. He didn't. He is still holding his hat over its head.
+regen 12-60
+0 konsul verbeugt
+! 14 donner
+14 konsul horcht
+20 konsul erschrickt
+24-30 konsul laeuft x 0.5
+30 konsul winkt
+! 32 donner
+34-50 pappe steht g 0.4
+40 konsul greift
+48 konsul kniet
+52-58 pappe steht g 0.15
+54 konsul weint

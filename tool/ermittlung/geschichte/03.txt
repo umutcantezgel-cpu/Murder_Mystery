@@ -849,29 +849,11 @@ $ loesung: "CAFE"
 ! Vier Töne, vier Buchstaben, ein Getränk. Marlies schließt kurz die Augen. „Lenz hat vom ganzen Fernsehhaus nur die Kantine gemocht“, sagt sie.
 = Four notes, four letters, one drink. Marlies closes her eyes for a moment. “The only part of the Television House Lenz ever liked was the canteen,” she says.
 
-@raetsel r_bogen art=zuordnen gibt=a3_anfang
+@raetsel r_bogen art=handgriff gibt=a3_anfang
 # Drei Stücke eines alten Bogens
 = Three pieces of an old sheet
-Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase. Welches Stück gehört wohin?
-= Three backs, three jagged edges. Merle lays them on a white cloth and breathes through her nose. Which piece goes where?
-+links
-Eine Jahreszahl und „We“, oben ein Stück Wappen, links ein glatter Rand
-= A year and “We”, a bit of a crest at the top, a straight edge on the left
-„never lie. We“, links und rechts gezackt
-= “never lie. We”, jagged on the left and right
-„only cut. What“, rechts ein tiefer Zacken, unten der nächste
-= “only cut. What”, a deep notch on the right, another at the bottom
-Ein Rand, zu dem noch kein Stück passt
-= An edge that no piece fits yet
-+rechts
-Der Anfang. Er lag bei Brandt.
-= The beginning. It was with Brandt.
-Das zweite Stück. Es lag im Helm bei Herrn Schneider.
-= The second piece. It was in the helmet at Mr. Schneider’s.
-Das dritte Stück. Es lag unter dem Samt auf der Burg.
-= The third piece. It was under the velvet at the castle.
-Was noch fehlt. Es liegt in fünf versiegelten Akten, und irgendwo noch einmal.
-= What is still missing. It is in five sealed files, and once more somewhere else.
+Leg die drei Rückseiten aneinander, bis die Wellen passen.
+= Fit the three backs together until the waves match.
 ? Ein Bogen fängt links oben an. Dort sitzt auch das Wappen.
 = A sheet begins at the top left. That is where the crest is too.
 ? Lies laut: Wir lügen nie. Wir schneiden nur. Was ergibt sich in welcher Reihenfolge?
@@ -880,6 +862,32 @@ Was noch fehlt. Es liegt in fünf versiegelten Akten, und irgendwo noch einmal.
 = Brandt has the beginning, Mr. Schneider the second piece, the warden the third.
 ! „Achtzehnhunderteinundneunzig. Wir lügen nie. Wir schneiden nur. Was“, liest Merle vor. „Es ist kein Brief“, sagt sie dann. „Das ist eine Gründungsurkunde. So etwas schreiben Leute, die vorhaben zu bleiben.“
 = “Eighteen ninety-one. We never lie. We only cut. What,” Merle reads out. “It isn’t a letter,” she says then. “It’s a founding deed. People write that sort of thing when they are planning to stay.”
+$ handgriff: "kerbzettel"
+$ spalten: 3
+$ rest: true
+$ wappen: true
+$ saat: 3
++anfang
+Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase.
+= Three backs, three jagged edges. Merle lays them on a white cloth and breathes through her nose.
++stueck
+# We
+= We
+Der Anfang. Er lag bei Brandt.
+= The beginning. It was with Brandt.
++stueck
+# never lie. We
+= never lie. We
+Das zweite Stück. Es lag im Helm bei Herrn Schneider.
+= The second piece. It was in the helmet at Mr. Schneider’s.
++stueck
+# only cut. What
+= only cut. What
+Das dritte Stück. Es lag unter dem Samt auf der Burg.
+= The third piece. It was under the velvet at the castle.
++ganz
+Rechts ist ein Rand, zu dem noch kein Stück passt. Der Rest liegt in fünf versiegelten Akten, und irgendwo noch einmal.
+= On the right there is an edge that no piece fits yet. The rest is in five sealed files, and once more somewhere else.
 
 @raetsel r_licht art=handgriff gibt=a3_ueberklebt,a3_nummer
 # Das letzte Blatt von neunzehnhunderteinundsechzig

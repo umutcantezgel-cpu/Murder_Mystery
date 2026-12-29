@@ -12,12 +12,18 @@ class Alibistand {
   final Map<String, Object?> _j;
   final void Function(Map<String, Object?>)? _sichern;
 
-  /// Gesicht und Name.
-  List<(String, String)> get leute => [
-    if (_j['leute'] case final List l)
+  static List<(String, String)> _reihe(Object? j) => [
+    if (j case final List l)
       for (final p in l)
         if (p case [final String gast, final String name]) (gast, name),
   ];
+
+  /// Gesicht und Name.
+  List<(String, String)> get leute => _reihe(_j['leute']);
+
+  /// Wer am Tisch saß, als [spiel] zuletzt begann. Ein unterbrochener Abend geht mit denselben Leuten weiter, auch wenn
+  /// inzwischen in anderer Runde etwas anderes gespielt wurde.
+  List<(String, String)> tischVon(String spiel) => switch (_j['tische']) { final Map m when m[spiel] != null => _reihe(m[spiel]), _ => leute };
   int get runden => _j['runden'] as int? ?? 3;
   Set<Rundenart> get arten => {
     if (_j['arten'] case final List l)
@@ -33,9 +39,10 @@ class Alibistand {
   /// Drei Sterne für jeden Tag, an dem ein Spiel bis zum Ende ging.
   int get sterne => tage.length * 3;
 
-  void merkeTisch(List<(String, String)> leute, int runden, Set<Rundenart> arten) => _sichern?.call({
+  void merkeTisch(List<(String, String)> leute, int runden, Set<Rundenart> arten, {String? spiel}) => _sichern?.call({
     ..._j,
     'leute': [for (final (g, n) in leute) [g, n]],
+    if (spiel != null) 'tische': {...?_j['tische'] as Map?, spiel: [for (final (g, n) in leute) [g, n]]},
     'runden': runden,
     'arten': [for (final a in arten) a.name],
   });

@@ -1,0 +1,197 @@
+titel Die Autodecke // The Travelling Rug
+folge Zehnter Teil: Frack gegen Schatten // Part Ten: Tailcoat Versus Shadow
+plakat 1 30
+zuviel 3 elise 16 4 8 4 0.44 0.26 0.44
+
+== davor
+ort strasse
+erzaehler: Montag, der siebenundzwanzigste Mai. Leni und Poldi sind seit neun Tagen verheiratet. Heute kommt Leni nicht zur Tür herein. Sie ist schon da. // Monday, the twenty-seventh of May. Leni and Poldi have been married for nine days. Today Leni doesn't come in through the door. She is already there.
+ort saal
+leni: Ich wollte ihn erwischen. Ich habe mich in Reihe vier gesetzt, mit Edison und einem Regenschirm. // I wanted to catch him. I sat down in row four, with Edison and an umbrella.
+kment: Und? // And?
+leni: Ich bin eingeschlafen. Um halb zwei. Und aufgewacht bin ich unter dieser Decke. // I fell asleep. At half past one. And I woke up under this rug.
+kratochwil: Eine Autodecke. So etwas liegt in Wagen, die einen Chauffeur haben. // A travelling rug. You find those in motor cars that come with a chauffeur.
+leni: Er hat das Licht heruntergedreht, damit ich weiterschlafen kann. Er hat im Halbdunkel geschnitten. // He turned the light down so I could go on sleeping. He was cutting in the half dark.
+vilma: Dann machen wir es ihm heute auch nicht zu hell. Das Gericht, bitte. Der Kommerzialrat klagt. // Then we won't make it too bright for him today, either. The courtroom, please. The Councillor is suing.
+
+== danach
+ort saal
+kalmus: Zwischentitel fallen mir heute keine ein. Der Bub im Zeugenstand hat alles gesagt, und er hat den Mund nicht aufgemacht. // I can't think of any title cards today. The boy on the witness stand said everything, and he never opened his mouth.
+kment: Wer hat denn jetzt recht, der Dicke oder der Dünne? // So who is in the right, the fat one or the thin one?
+vilma: Der eine hat einen Vertrag. Der andere hat die Arbeit gemacht. Ich habe zwanzig Jahre gebraucht, um diesen Satz zu schreiben. // One has a contract. The other did the work. It took me twenty years to write that sentence.
+novotny: Er sitzt übrigens auch am Vormittag hier. Hinterste Reihe, ganz links. Seit drei Drehtagen. Er atmet durch den Mund, wenn es spannend wird. // He sits here in the mornings too, by the way. Back row, far left. For three shooting days now. He breathes through his mouth when it gets exciting.
+
+== schluss
+ort leuchttisch
+leni: Der ist schön. Der ist wirklich schön. // This one is beautiful. It really is.
+vilma: Bis auf den Schwanz. Der Schwanz ist feig. // Except for the tail. The tail is timid.
+kratochwil: Wie kann ein Schwanz feig sein? // How can a tail be timid?
+vilma: Er hat vor dem letzten Schnitt aufgehört. Er hat Angst gehabt, dass er alles verdirbt. Ich kenne das. Man muss den letzten Schnitt machen. // He stopped before the last cut. He was afraid of spoiling everything. I know the feeling. You have to make the last cut.
+kment: Das nächste Mal schlafe ich hier. Mich deckt sonst niemand zu. // Next time I shall sleep here. Nobody ever tucks me in at home.
+
+== szene gericht rot
+auftrag Vor Gericht. Der Kommerzialrat verlangt seinen Schatten zurück. Er hat eine Quittung. // In court. The Councillor demands his shadow back. He has a receipt.
+karte „Er ist an mir festgewachsen, Hohes Gericht!“ „Aber nur an den Füßen.“ // “He grew on me, Your Honour!” “But only at the feet.”
+laenge 60
+figur uhu 0.77 < y 0.27
+figur konsul 0.12 > ohne
+figur schatten=konsul 0.52 < schatten
+figur dohle 0.3 >
+blende uhu
+klappe toccata
+kurz Der Donnerrichter // The Thunder Judge
+sagt Dieser Richter war einmal ein ganz kleiner Uhu. Was tun Sie mit meinen Figuren! // That judge used to be a very small owl. What are you doing to my figures!
+4 konsul droht
+10 schatten zittert
+12-22 uhu droht g 1.7
+! 22 donner
+22 konsul erschrickt
+24 dohle erschrickt
+28-36 konsul kniet x 0.18
+32 schatten kniet
+38-46 uhu zeigt g 1.7
+46 dohle laeuft
+46-54 dohle laeuft x -0.3
+50 uhu lacht g 1.4
+klappe entertainer
+kurz Der falsche Mandant // The Wrong Client
+sagt Der Anwalt redet mit dem falschen Herrn! Und keiner merkt es, nicht einmal der Anwalt. Im Kasten. // The lawyer is talking to the wrong gentleman! And nobody notices, not even the lawyer. In the can.
+gut
+2 konsul zeigt
+6-14 dohle geht x 0.38
+14 dohle verbeugt
+18 uhu denkt
+22 schatten zeigt
+24 konsul droht
+28-36 dohle geht x 0.28 <
+36 dohle zeigt >
+38 konsul erschrickt
+42 schatten lacht
+44 uhu lacht
+48 dohle erschrickt
+52 konsul weint
+klappe elise
+kurz Ganz leise vor Gericht // Very Quietly in Court
+sagt Er spricht nicht laut, und trotzdem ist es still geworden. Sogar der Kommerzialrat hat die Hand hinter das Ohr gelegt. // He doesn't raise his voice, and yet it has gone quiet. Even the Councillor has put his hand behind his ear.
+2 konsul droht
+10 uhu denkt
+14 schatten verbeugt
+20-30 schatten geht x 0.6
+30 schatten fuehlt
+32 konsul horcht
+36 uhu lauscht
+40 schatten zeigt
+46 konsul denkt
+50 dohle weint
+54 uhu fuehlt
+
+== szene gericht lila
+auftrag Eine Zeugin für den Schatten: die Laternenputzerin. Sie hat ihre Laterne mitgebracht, als Beweis. // A witness for the shadow: the lamplighter. She has brought her lantern along, as evidence.
+karte „Ich habe ihn im Nebel gesehen. Da war er ganz allein.“ // “I saw him in the fog. He was all by himself.”
+laenge 60
+figur uhu 0.77 < y 0.27
+figur spatz 0.12 >
+figur schatten=konsul 0.3 schatten g 0.8
+figur lerche -0.12 >
+ding laterne -0.12
+0-60 lerche haelt laterne
+blende lerche
+klappe brautchor
+kurz Fast ein Antrag // Almost a Proposal
+sagt Für einen Moment habe ich geglaubt, der Richter traut sie. Leni, das kommt davon, wenn man vor neun Tagen geheiratet hat. // For a moment I thought the judge was going to marry them. Leni, that is what comes of having a wedding nine days ago.
+2-16 lerche geht x 0.5
+16 lerche verbeugt
+20 uhu zeigt
+22-30 schatten geht x 0.4 g 1
+30 schatten verbeugt
+34 lerche fuehlt
+38 schatten fuehlt
+konfetti 40-60
+42 spatz tanzt
+46 uhu dirigiert
+52 lerche lacht
+klappe morgen
+kurz Der Beweis // The Evidence
+sagt Sie stellt nur das Licht hin, und er wird größer als der Richter. Mehr muss man vor Gericht nicht sagen. Im Kasten. // She just puts the light there, and he grows taller than the judge. There is nothing more to say in court. In the can.
+gut
+licht 26 gold
+2-16 lerche geht x 0.52
+16 lerche verbeugt
+22 lerche zeigt <
+26-42 schatten steht x 0.32 g 1.9
+34 uhu erschrickt
+38 spatz lacht
+44 uhu verbeugt
+48 schatten verbeugt
+54 lerche fuehlt
+klappe gewitter
+kurz Licht aus im Gericht // Lights Out in Court
+sagt Donner im Gerichtssaal, und der Richter unter dem Pult! Wer schreibt so etwas? Sie. Gerade eben. // Thunder in the courtroom, and the judge under his desk! Who writes such things? You did. Just now.
+licht 14 nacht
+2-12 lerche geht x 0.46
+! 14 donner
+14 lerche erschrickt
+16 spatz erschrickt
+18-24 uhu kniet y 0
+! 30 donner
+30 schatten zittert
+34 lerche kniet
+38 schatten greift
+40-50 schatten geht x 0.4 g 1.1
+46 lerche fuehlt
+52 uhu zittert
+
+== szene gericht gold
+auftrag Das Urteil. Der Uhu schaut in ein dickes Buch, dann schaut er den Schatten an, und dann macht er das Buch zu. // The verdict. The owl looks into a thick book, then he looks at the shadow, and then he shuts the book.
+karte „Im Namen des Lichts!“ // “In the name of the light!”
+laenge 60
+figur uhu 0.77 < y 0.27
+figur konsul 0.12 > ohne
+figur schatten=konsul 0.52 < schatten
+figur lerche 0.34 >
+blende schatten
+klappe trauermarsch
+kurz Gewonnen und verloren // Won and Lost
+sagt Er hat gewonnen, und er geht trotzdem mit hängendem Kopf hinaus. Und der andere schaut ihm nach. Das tut mir mehr weh als eine Niederlage. // He has won, and still he walks out with his head hanging. And the other one watches him go. That hurts more than losing.
+4 uhu denkt
+12 uhu zeigt <
+18 konsul weint
+22 schatten verbeugt
+30 schatten denkt
+34-50 schatten geht x -0.3
+36 lerche weint
+44 konsul winkt
+52 konsul sitzt
+klappe elise
+kurz Frei // Free
+sagt Er darf gehen, wohin er will. Und er schaut zuerst, ob der andere allein nach Hause findet. Im Kasten. // He may go wherever he likes. And first he looks to see whether the other one can find his way home. In the can.
+gut
+4 uhu denkt
+10 uhu horcht
+16 uhu fuehlt
+22 uhu zeigt <
+24 schatten erschrickt
+26 lerche lacht
+30 konsul weint
+34-42 schatten geht x 0.44 <
+42 schatten winkt
+46 konsul winkt
+50 schatten verbeugt
+54 lerche fuehlt
+klappe cancan
+kurz Freispruch mit Ballett // Acquittal with Ballet
+sagt Der Richter tanzt! Mein Uhu! Er hat seit dem Kaiser nicht mehr getanzt. // The judge is dancing! My owl! He hasn't danced since the Emperor's day.
+4 uhu denkt
+10 uhu zeigt
+! 14 bunt_tusch
+14 uhu tanzt
+16 schatten tanzt
+18-28 lerche tanzt x 0.38
+22 konsul droht
+30 konsul tanzt
+! 32 bunt_applaus
+34-44 schatten springt x 0.58 y 0.26
+44-48 schatten springt x 0.5 y 0
+48 schatten tanzt
+50 uhu verbeugt
+54 konsul erschrickt

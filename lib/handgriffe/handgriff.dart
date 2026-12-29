@@ -50,6 +50,18 @@ enum HandgriffArt {
   /// Die Zeichen einer Legende auf einer alten Karte wiederfinden, bis eines übrig bleibt (`landkarte_spiel.dart`).
   landkarte,
 
+  /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
+  haelften,
+
+  /// Auf einer Leiter mit Laterne an einer Bücherwand entlangfahren und das richtige Buch finden (`buecherwand_spiel.dart`).
+  buecherwand,
+
+  /// Auf einer Rechenmaschine mit Kurbel nachrechnen (`kurbelrechner_spiel.dart`).
+  kurbelrechner,
+
+  /// Einen in Wellen zerschnittenen Bogen zusammenlegen und an der Farbe des Papiers sein Alter ablesen (`kerbzettel_spiel.dart`).
+  kerbzettel,
+
   /// Einen Umriss aus schwarzem Papier schneiden, möglichst ohne abzusetzen (`scherenschnitt_spiel.dart`).
   scherenschnitt,
 

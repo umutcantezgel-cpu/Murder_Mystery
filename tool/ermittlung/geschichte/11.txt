@@ -890,43 +890,58 @@ Sechs Blätter liegen unter der Lampe. Merle ist außer Atem und sehr glücklich
 +griff paaren11 raetsel=r_haelften11
 # Die Hälften zusammenlegen
 = Put the halves together
-@raetsel r_haelften11 art=zuordnen
+@raetsel r_haelften11 art=handgriff
 # Sechs halbe Sätze
 = Six half sentences
-Links steht, was die Leute mitgebracht haben. Rechts liegt, was hier oben im Regal stand.
-= On the left is what people have brought with them. On the right is what was on the shelves up here.
-+links
-Ich kann nicht mehr mit dir
-= I can’t go on with you
-Bitte komm nicht zu meinem Geburtstag
-= Please don’t come to my birthday party
-Ihr Sohn ist mir leider heute wieder
-= I’m sorry to say that today your son once again
-So wie dich habe ich noch keine Schwester
-= I have never known a sister who
-Der Hund muss weg
-= The dog has to go
-Wir werden Sie nicht vermissen
-= We shall not miss you
-+rechts
-Karten spielen. Du mogelst, und ich merke es immer erst im Bett.
-= playing cards. You cheat, and I only ever notice in bed.
-mit leeren Händen. Bring deine Gitarre mit!
-= empty-handed. Bring your guitar!
-aufgefallen, weil er drei Kindern die Schuhe zugebunden hat.
-= caught my eye, because he tied three children’s shoelaces.
-so laut lachen gehört. Mach das bitte bei meiner Hochzeit auch.
-= laughs as loudly as you. Please do that at my wedding too.
-von der Heizung. Er schwitzt so, und er traut sich nicht, es zu sagen.
-= and lie somewhere else. The radiator is too hot, and he doesn’t dare to say so.
-müssen, denn wir kommen Sie jeden Sonntag besuchen.
-= because we are coming to visit you every Sunday.
+Leg die Hälften zusammen. Dann mach das Licht an.
+= Put the halves together. Then turn on the light.
 ? Lies laut. Der Satz muss über den Schnitt laufen, ohne zu stolpern.
 = Read aloud. The sentence has to run across the cut without stumbling.
 ? Zu einer Einladung bringt man etwas mit. Und mancher liegt gern zu warm.
 = You bring something along to a party. And some like to lie where it’s too warm.
 ! Fatma hält zwei Hälften gegen die Lampe. Der Schnitt ist so gerade, dass man ihn nicht mehr sieht. „Sie hat die richtig gut geschnitten“, sagt sie. „Das ist ja das Gemeine. Sie passen auch richtig gut wieder zusammen.“
 = Fatma holds two halves up to the lamp. The cut is so straight that you can’t see it any more. “She really cut these well,” she says. “That’s the mean thing about it. They go back together really well too.”
+$ handgriff: "haelften"
+$ saat: 11
++anfang
+Links steht, was die Leute mitgebracht haben. Rechts liegt, was hier oben im Regal stand.
+= On the left is what people have brought with them. On the right is what was on the shelves up here.
++falsch
+„Der stolpert noch“, sagt Fatma. „Wo es hell wird, gehört etwas anderes hin.“
+= “That one still trips over itself,” says Fatma. “Where it gets bright, something else belongs.”
++ganz
+Sechs Blätter, sechs ganze Sätze. Von keinem Schnitt ist noch etwas zu sehen.
+= Six pages, six whole sentences. You can’t see a single one of the cuts any more.
++paar
+# Ich kann nicht mehr mit dir
+= I can’t go on with you
+Karten spielen. Du mogelst, und ich merke es immer erst im Bett.
+= playing cards. You cheat, and I only ever notice in bed.
++paar
+# Bitte komm nicht zu meinem Geburtstag
+= Please don’t come to my birthday party
+mit leeren Händen. Bring deine Gitarre mit!
+= empty-handed. Bring your guitar!
++paar
+# Ihr Sohn ist mir leider heute wieder
+= I’m sorry to say that today your son once again
+aufgefallen, weil er drei Kindern die Schuhe zugebunden hat.
+= caught my eye, because he tied three children’s shoelaces.
++paar
+# So wie dich habe ich noch keine Schwester
+= I have never known a sister who
+so laut lachen gehört. Mach das bitte bei meiner Hochzeit auch.
+= laughs as loudly as you. Please do that at my wedding too.
++paar
+# Der Hund muss weg
+= The dog has to go
+von der Heizung. Er schwitzt so, und er traut sich nicht, es zu sagen.
+= and lie somewhere else. The radiator is too hot, and he doesn’t dare to say so.
++paar
+# Wir werden Sie nicht vermissen
+= We shall not miss you
+müssen, denn wir kommen Sie jeden Sonntag besuchen.
+= because we are coming to visit you every Sunday.
 
 @gespraech merle wenn=ereignis:saal11,!ereignis:luecke6
 Merle hat Staub auf der Nase und eine Trittleiter unter dem Arm.

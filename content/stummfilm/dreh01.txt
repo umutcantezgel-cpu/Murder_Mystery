@@ -1,0 +1,226 @@
+titel Punkt zwölf // Noon Sharp
+folge Der Schatten, der kündigte // The Shadow Who Quit
+plakat 3 30
+zuviel 1 tuerkisch 10 4 8 6 0.8 0.36 0.5
+
+== davor
+ort strasse
+erzaehler: Montag, der vierte März. An der Tür der Mondschein-Lichtspiele hängt ein Zettel: Heute wird nichts gezeigt, heute wird gedreht. // Monday, the fourth of March. There is a note on the door of the Moonlight Picture House: Nothing showing today, today we are shooting.
+ort kassa
+kment: Vormittags gehört das Haus Ihnen. Abends wird hier geredet, aus zwei Kisten, und zwar lauter als bei mir zu Hause. // In the mornings the house is yours. In the evenings it talks, out of two crates, and louder than my family does.
+leni: Ich verkaufe jetzt Karten und Watte. Die Watte ist für die Ohren. // I sell tickets and cotton wool now. The cotton wool is for the ears.
+ort dahinter
+vilma: Ich stehe hinter der Leinwand, mit meinen Figuren und einer Lampe. Herr Kratochwil steht vorne und kurbelt. Und Sie sitzen am Klavier. // I stand behind the screen, with my figures and a lamp. Mr. Kratochwil stands in front and cranks. And you sit at the piano.
+kratochwil: Diesmal kommt der Film nicht aus der Dose. Diesmal geht er hinein. // This time the film doesn't come out of the can. This time it goes in.
+vilma: Früher habe ich jedes Bild einzeln geschoben. Jetzt schiebe ich nach Gehör. Was Sie spielen, das machen meine Hände. // I used to push every picture one by one. Now I push by ear. Whatever you play, my hands will do.
+leni: Und wenn das Klavier traurig wird? // And if the piano turns sad?
+vilma: Dann weint der Kommerzialrat. Ob er will oder nicht. // Then the Councillor weeps. Whether he likes it or not.
+vilma: Es gibt ein Drehbuch. Aber ein Drehbuch ist nur ein Vorschlag. // There is a script. But a script is only a suggestion.
+
+== danach
+ort saal
+vilma: Drei Szenen an einem Vormittag. Für Melzer habe ich an so etwas sechs Wochen gesessen. // Three scenes in one morning. For Melzer I would have spent six weeks on that.
+kment: Und worum geht es in dem Film, wenn man fragen darf? // And what is the film about, if one may ask?
+vilma: Um jemanden, der die ganze Arbeit macht und den niemand sieht. Ich habe lange nachgedacht, woher ich den Einfall habe. // About someone who does all the work and whom nobody sees. I have been wondering for a long time where I got the idea.
+kratochwil: Kommen Sie an den Leuchttisch. Ich habe entwickelt, und ich habe mich verzählt. Oder der Film. // Come to the light table. I have developed it, and I have miscounted. Or the film has.
+
+== schluss
+ort leuchttisch
+kratochwil: Ein Bild zu viel. Mitten in der Szene. Das haben wir nicht gedreht. // One picture too many. In the middle of the scene. We never shot that.
+leni: Da sitzt ja etwas. Ist das ein Vogel? // There is something sitting there. Is that a bird?
+vilma: Das soll einer werden. Der Hals ist zu kurz, und der Flügel ist auf der falschen Seite. // It is meant to become one. The neck is too short, and the wing is on the wrong side.
+kment: Edison kann nicht mit der Schere umgehen. Ich habe ihn heuer schon zweimal gefragt. // Edison can't handle scissors. I have asked him twice this year already.
+vilma: Jemand war in der Nacht an meinem Tisch. Jemand hat eine Lampe angezündet, einen Vogel geschnitten und ein einziges Bild gemacht. // Someone was at my table last night. Someone lit a lamp, cut out a bird and took one single picture.
+kratochwil: Einbrecher nehmen sonst etwas mit. // Burglars usually take things away.
+
+== szene gasse gold
+auftrag Der Kommerzialrat geht spazieren und ist sehr wichtig. Alle grüßen ihn. Sein Schatten kommt kaum nach. // The Councillor goes for a walk and is very important. Everyone greets him. His shadow can barely keep up.
+karte Kommerzialrat Frack hat alles: ein Haus, einen Hut und einen Schatten. // Councillor Tailcoat has everything: a house, a hat and a shadow.
+laenge 56
+wurf
+figur kranich 0.42 <
+figur spatz 0.74 <
+figur schatten=konsul -0.12 schatten flach 1
+figur konsul -0.12 > ohne
+ding zeitung 0.7
+0-56 spatz haelt zeitung
+blende konsul
+klappe hummel
+kurz Der eilige Kommerzialrat // The Councillor in a Hurry
+sagt Er rennt! Ich habe ihn noch nie rennen sehen. Der Schatten braucht jetzt ein Bad. // He is running! I have never seen him run. The shadow will need a bath now.
+2-16 konsul laeuft x 0.5
+3-19 schatten laeuft x 0.5
+12 kranich erschrickt
+16 konsul steht
+17 konsul denkt
+19 schatten zittert
+24-32 konsul laeuft x 0.14
+26-35 schatten laeuft x 0.14
+30 spatz lacht
+34-52 konsul laeuft x 1.2
+37-56 schatten laeuft x 1.1
+! 44 stock
+44 kranich faellt
+46 kranich liegt
+klappe tuerkisch
+kurz Der wichtige Kommerzialrat // The Important Councillor
+sagt Genau so. Bei jedem Gruß wächst er, und der Schatten wird immer müder. Im Kasten. // Just like that. With every greeting he grows, and the shadow gets more and more tired. In the can.
+gut
+2-14 konsul geht x 0.26
+4-16 schatten geht x 0.26
+12 kranich verbeugt
+14 konsul dirigiert g 1.05
+16 schatten dirigiert
+! 18 bunt_glueck
+22-34 konsul geht x 0.56 g 1.1
+25-38 schatten schleicht x 0.56
+20 kranich steht
+32 spatz verbeugt
+34 konsul winkt
+38 schatten weint
+42 konsul droht <
+44 schatten erschrickt
+46-56 konsul geht x 0.9 >
+48-56 schatten laeuft x 0.84
+klappe trauermarsch
+kurz Die falsche Beerdigung // The Wrong Funeral
+sagt Jetzt nehmen alle den Hut ab. Sie glauben, er trägt jemanden zu Grabe. Und der Schatten geht mit wie ein Witwer. // Now they are all taking their hats off. They think he is burying someone. And the shadow walks along like a widower.
+2-22 konsul geht x 0.36
+3-23 schatten weint x 0.36
+14 kranich weint
+20 spatz kniet
+23 konsul erschrickt
+26 konsul denkt <
+30 konsul droht
+32-52 konsul geht x 0.8 >
+33-53 schatten geht x 0.8
+40 kranich verbeugt
+44 spatz weint
+
+== szene oper sepia
+auftrag Der Schatten muss alles mitmachen: grüßen, sitzen, klatschen. Er tut es, aber er mag nicht mehr. // The shadow has to join in with everything: bow, sit, clap. He does it, but he has had enough.
+karte Der Schatten grüßt, wen er grüßt. Er klatscht, wann er klatscht. Gefragt hat ihn nie jemand. // The shadow bows when he bows. He claps when he claps. Nobody has ever asked him.
+laenge 56
+wurf
+figur pfau 0.8 <
+ding stuhl 0.3
+figur schatten=konsul 0.02 schatten flach 1
+figur konsul 0.02 > ohne
+blende schatten
+klappe donau
+kurz Der Walzer zu dritt // A Waltz for Three
+sagt Er tanzt! Der Schatten tanzt mit der Sängerin, und der Kommerzialrat merkt nichts. So gut war das Drehbuch nicht. // He is dancing! The shadow is dancing with the singer, and the Councillor doesn't notice. The script wasn't that good.
+2-12 konsul geht x 0.3
+3-13 schatten geht x 0.3
+4 pfau dirigiert
+12 konsul sitzt
+14 schatten sitzt
+20 konsul lauscht
+22 schatten steht flach 1
+22-28 schatten steht flach 0
+28-36 schatten tanzt x 0.62
+30 pfau tanzt
+36-44 schatten tanzt x 0.7 <
+44 pfau winkt
+46-52 schatten laeuft x 0.3
+52-55 schatten sitzt flach 1
+klappe schwanensee
+kurz Zwei Tränen, ein Taschentuch // Two Tears, One Handkerchief
+sagt Der Kommerzialrat weint in der Oper, der Schatten weint über den Kommerzialrat. Man glaubt ihm alles. Im Kasten. // The Councillor weeps at the opera, the shadow weeps about the Councillor. You believe every bit of it. In the can.
+gut
+2-12 konsul geht x 0.3
+3-14 schatten geht x 0.3
+4 pfau dirigiert
+12 konsul sitzt
+14 schatten sitzt
+18 pfau fuehlt
+22 konsul weint
+24 schatten weint
+nah 24-34 konsul 1.9
+34 konsul dirigiert
+35 schatten dirigiert
+! 38 bunt_applaus
+38 pfau verbeugt
+42 schatten steht
+43 konsul droht <
+44 schatten kniet
+48 konsul lacht >
+49 schatten weint
+klappe wiegenlied
+kurz Schläft jemand? // Is Anyone Asleep?
+sagt Jetzt schläft er. In der Oper! Und der Schatten steht auf und geht eine Runde an die Luft. // Now he is asleep. At the opera! And the shadow gets up and takes a turn in the fresh air.
+2-12 konsul geht x 0.3
+3-14 schatten geht x 0.3
+4 pfau dirigiert
+12 konsul sitzt
+14 schatten sitzt
+20 konsul weint
+22-30 schatten steht flach 0
+30-40 schatten schleicht x 0.62
+34 pfau erschrickt
+40 schatten verbeugt
+42 pfau verbeugt
+46-52 schatten schleicht x 0.3
+52-55 schatten sitzt flach 1
+
+== szene dach gold
+auftrag Punkt zwölf. Der Schatten steht auf, zieht den Hut und kündigt. // Noon sharp. The shadow stands up, raises his hat and hands in his notice.
+karte Zu Mittag ist ein Schatten am kleinsten. An diesem Mittag nicht. // At noon a shadow is at its smallest. Not at this noon.
+laenge 64
+wurf
+figur schatten=konsul 0.4 schatten flach 1 g 0.6
+figur konsul 0.4 > ohne
+ding brief 0.5
+! 2 turmglocke
+! 6 turmglocke
+! 10 turmglocke
+blende schatten
+klappe tell
+kurz Mit Pauken und Trompeten // With Drums and Trumpets
+sagt Das ist keine Kündigung, das ist eine Revolution! Er ist gewachsen. Haben Sie gesehen, wie er gewachsen ist? // That isn't a notice, that is a revolution! He has grown. Did you see how he has grown?
+0 konsul dirigiert
+12-20 schatten steht flach 0 g 1
+20 schatten droht <
+22 konsul erschrickt
+! 24 donner
+26-34 schatten droht g 1.5
+30 konsul zittert
+34 konsul kniet
+38 schatten winkt
+40-58 schatten laeuft x 1.0 > g 1
+44 konsul greift
+50 konsul faellt
+klappe brief
+kurz Hochachtungsvoll // Yours Faithfully
+sagt Er hat einen Brief geschrieben. Natürlich hat er einen Brief geschrieben. Jahrelang hat er an diesem Satz gefeilt. Im Kasten. // He wrote a letter. Of course he wrote a letter. He has been polishing that sentence for years. In the can.
+gut
+0 konsul denkt
+12-22 schatten steht flach 0 g 1
+22-64 schatten haelt brief
+24 schatten zeigt <
+26 konsul erschrickt
+30 konsul horcht <
+nah 32-42 schatten 1.8
+42 schatten verbeugt
+46 konsul droht
+48-62 schatten geht x 0.92 >
+56 konsul fuehlt
+klappe entertainer
+kurz Der Hut muss mit // The Hat Comes Too
+sagt Er hat ihm auf die Schulter getippt und ist um ihn herumgelaufen! Ich habe es kommen sehen und trotzdem gelacht. // He tapped him on the shoulder and ran round him! I saw it coming and I laughed all the same.
+0 konsul denkt
+12-18 schatten steht flach 0 g 1
+18-22 schatten schleicht x 0.28 >
+22 schatten greift
+24 konsul erschrickt <
+26-32 schatten schleicht x 0.52 <
+32 schatten greift
+! 33 eigen_pfiff
+34 konsul erschrickt >
+36 konsul denkt
+38-44 schatten schleicht x 0.28 >
+44 schatten lacht
+46 konsul droht <
+48-62 schatten laeuft x 1.0 >
+54 konsul faellt
+56 konsul liegt

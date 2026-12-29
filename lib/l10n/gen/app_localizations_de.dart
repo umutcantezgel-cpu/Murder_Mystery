@@ -16846,6 +16846,185 @@ class LDe extends L {
       'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.';
 
   @override
+  String get handgriff_kerbzettel_auftrag =>
+      'Leg den zerschnittenen Bogen wieder zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_los =>
+      'Zieh ein Stück an seinen Platz. Antippen dreht es.';
+
+  @override
+  String get handgriff_kerbzettel_passtnicht =>
+      'Hier greifen die Wellen nicht ineinander.';
+
+  @override
+  String get handgriff_kerbzettel_verdreht =>
+      'Dreh es erst richtig herum. Antippen genügt.';
+
+  @override
+  String get handgriff_kerbzettel_faecher =>
+      'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.';
+
+  @override
+  String get handgriff_kerbzettel_hell =>
+      'Das Blatt ist zu hell. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_dunkel =>
+      'Das Blatt ist zu dunkel. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_jetzt => 'jetzt';
+
+  @override
+  String get handgriff_kerbzettel_ganz => 'So gehört es zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_tipp =>
+      'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.';
+
+  @override
+  String get handgriff_kerbzettel_tippfarbe =>
+      'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.';
+
+  @override
+  String get handgriff_haelften_auftrag =>
+      'Leg zu jeder linken Hälfte die rechte.';
+
+  @override
+  String get handgriff_haelften_los =>
+      'Zieh eine lose Hälfte neben eine linke. Dann lies laut.';
+
+  @override
+  String handgriff_haelften_satz(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get handgriff_haelften_kette =>
+      'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.';
+
+  @override
+  String get handgriff_haelften_spalt =>
+      'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.';
+
+  @override
+  String get handgriff_haelften_ganz =>
+      'Kein Spalt mehr. Jeder Satz ist wieder ganz.';
+
+  @override
+  String get handgriff_haelften_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
+  String get handgriff_kurbelrechner_auftrag =>
+      'Rechne nach, bis du den Fehler findest.';
+
+  @override
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  ) {
+    return '$stueck $ware zu je $preis';
+  }
+
+  @override
+  String handgriff_kurbelrechner_bezahlt(String summe) {
+    return 'bezahlt: $summe';
+  }
+
+  @override
+  String handgriff_kurbelrechner_fehlt(String summe) {
+    return 'fehlt: $summe';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_los =>
+      'Leg eine Rechnung vor die Maschine. Antippen genügt.';
+
+  @override
+  String handgriff_kurbelrechner_vor(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal Mal',
+      one: 'einmal',
+    );
+    return 'Stell oben $zahl ein und kurble $_temp0.';
+  }
+
+  @override
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal Mal',
+      one: 'einmal',
+    );
+    return 'Stell oben $zahl ein und kurble $_temp0 rückwärts.';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_schlitten =>
+      'Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.';
+
+  @override
+  String get handgriff_kurbelrechner_klemmt =>
+      'Da sperrt sie. Weniger als nichts kann sie nicht.';
+
+  @override
+  String get handgriff_kurbelrechner_stimmt => 'Stimmt genau. Die nächste.';
+
+  @override
+  String get handgriff_kurbelrechner_voll =>
+      'So voll war es am Anfang. Jetzt wird abgezogen.';
+
+  @override
+  String get handgriff_kurbelrechner_mehr =>
+      'Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.';
+
+  @override
+  String get handgriff_kurbelrechner_ganz => 'Da ist der Fehler.';
+
+  @override
+  String get handgriff_buecherwand_auftrag => 'Such das richtige Buch.';
+
+  @override
+  String get handgriff_buecherwand_los =>
+      'Schieb die Leiter, oder tipp dorthin, wo du hinwillst.';
+
+  @override
+  String handgriff_buecherwand_titel(String titel) {
+    return '„$titel“';
+  }
+
+  @override
+  String get handgriff_buecherwand_klemmt => 'Es klemmt. Zieh noch einmal.';
+
+  @override
+  String get handgriff_buecherwand_ganz => 'Da ist es.';
+
+  @override
+  String get handgriff_buecherwand_tipp =>
+      'In diesem Regal steht es. Das Schild leuchtet.';
+
+  @override
+  String get handgriff_buecherwand_staub =>
+      'Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.';
+
+  @override
+  String get handgriff_buecherwand_leer_a =>
+      'Ein Buch ohne Titel. Es schweigt darüber.';
+
+  @override
+  String get handgriff_buecherwand_leer_b =>
+      'Nur Zahlen. Jemand hat sie alle nachgezählt.';
+
+  @override
+  String get handgriff_buecherwand_leer_c =>
+      'Sehr schwer, sehr klug, sehr leer.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 
@@ -20242,6 +20421,619 @@ class LDe extends L {
   String get pass_einsetzen => 'Jetzt einsetzen';
 
   @override
+  String get maul_titel => 'Maulwurf im Haus';
+
+  @override
+  String get maul_unter =>
+      'Fünf Aufträge in einer Nacht, und jemand am Tisch gräbt für die Gegenseite.';
+
+  @override
+  String get maul_unter_jeder =>
+      'Für fünf bis zwölf: Wem vertraut ihr, wenn einer gräbt?';
+
+  @override
+  String get maul_zeile =>
+      'Schickt nur Leute los, denen ihr traut. Mindestens zwei von euch graben.';
+
+  @override
+  String get maul_marke => '5 bis 12 Leute';
+
+  @override
+  String get maul_hin => 'An die Arbeit';
+
+  @override
+  String get maul_1 =>
+      'Alle erfahren heimlich, wer sie sind. Die meisten halten zur Laterne. Die Maulwürfe graben für die Gegenseite.';
+
+  @override
+  String get maul_2 =>
+      'Für jeden Auftrag schlägt eine Person ein paar Leute vor, und alle stimmen ab. Im Einsatz kann ein Maulwurf heimlich danebengreifen.';
+
+  @override
+  String get maul_3 =>
+      'Drei geglückte Aufträge retten das Haus, drei Hügel untergraben es. Danach hat die andere Seite noch eine letzte Gelegenheit.';
+
+  @override
+  String get maul_ein_text =>
+      'Das Gerät liegt in der Mitte. Wird es geheim, geht es von Hand zu Hand.';
+
+  @override
+  String get maul_jeder_text =>
+      'Jeder sieht die eigene Rolle auf dem eigenen Gerät und stimmt dort ab. Geredet wird am Tisch, denn da sieht man die Gesichter.';
+
+  @override
+  String get maul_besetzung => 'Wer spielt mit?';
+
+  @override
+  String get maul_stufe_0 => 'Zum Kennenlernen';
+
+  @override
+  String get maul_stufe_1 => 'Mit Pannen';
+
+  @override
+  String get maul_stufe_2 => 'Für alte Hasen';
+
+  @override
+  String get maul_stufe_0_text =>
+      'Laterne, Maulwürfe und die Quelle, die alles weiß und nichts sagen darf.';
+
+  @override
+  String get maul_stufe_1_text =>
+      'Dazu ein Tollpatsch, der nichts dafür kann, und ab sechs Leuten die Zwillinge.';
+
+  @override
+  String get maul_stufe_2_text =>
+      'Dazu der Schatten, den nicht einmal die Quelle sieht, und ab sieben Leuten ein Einzelgänger.';
+
+  @override
+  String maul_graben(int leute, int zahl) {
+    return 'Bei $leute Leuten graben $zahl.';
+  }
+
+  @override
+  String get maul_seite_laterne => 'Seite der Laterne';
+
+  @override
+  String get maul_seite_maulwurf => 'Seite der Maulwürfe';
+
+  @override
+  String get maul_r_laterne => 'Laterne';
+
+  @override
+  String get maul_r_quelle => 'Die Quelle';
+
+  @override
+  String get maul_r_zwilling => 'Zwilling';
+
+  @override
+  String get maul_r_tollpatsch => 'Tollpatsch';
+
+  @override
+  String get maul_r_maulwurf => 'Maulwurf';
+
+  @override
+  String get maul_r_schatten => 'Der Schatten';
+
+  @override
+  String get maul_r_einzelgaenger => 'Einzelgänger';
+
+  @override
+  String get maul_k_laterne =>
+      'Du arbeitest sauber. Finde heraus, wer es nicht tut.';
+
+  @override
+  String maul_k_quelle(String namen) {
+    return 'Du weißt, wer gräbt: $namen. Hilf dem Tisch, aber lass dir nichts anmerken.';
+  }
+
+  @override
+  String get maul_k_quelle_fuss =>
+      'Erraten die Maulwürfe dich am Ende, gehört das Haus ihnen.';
+
+  @override
+  String get maul_k_schatten_da =>
+      'Einer gräbt im Schatten. Den siehst auch du nicht.';
+
+  @override
+  String maul_k_zwilling(String name) {
+    return '$name arbeitet sauber, genau wie du. Das wisst nur ihr beide.';
+  }
+
+  @override
+  String get maul_k_tollpatsch =>
+      'Du meinst es gut. Aber bei deinem ersten Einsatz geht etwas schief, ob du willst oder nicht.';
+
+  @override
+  String maul_k_maulwurf(String namen) {
+    return 'Mit dir graben: $namen. Sorgt dafür, dass drei Aufträge schiefgehen.';
+  }
+
+  @override
+  String get maul_k_maulwurf_allein =>
+      'Du weißt von niemandem, der mit dir gräbt. Sorg dafür, dass drei Aufträge schiefgehen.';
+
+  @override
+  String get maul_k_noch_einer => 'Irgendwo gräbt noch jemand allein.';
+
+  @override
+  String maul_k_schatten(String namen) {
+    return 'Die Quelle sieht dich nicht. Mit dir graben: $namen.';
+  }
+
+  @override
+  String get maul_k_einzelgaenger =>
+      'Du gräbst allein. Die anderen Maulwürfe kennen dich nicht, und du kennst sie nicht.';
+
+  @override
+  String get maul_o_laterne => 'Weiß nichts, arbeitet sauber.';
+
+  @override
+  String get maul_o_quelle => 'Weiß, wer gräbt, und darf es nicht zeigen.';
+
+  @override
+  String get maul_o_zwilling =>
+      'Zwei, die wissen, dass sie einander trauen können.';
+
+  @override
+  String get maul_o_tollpatsch =>
+      'Greift beim ersten Einsatz daneben, ohne Absicht.';
+
+  @override
+  String get maul_o_maulwurf =>
+      'Kennt die anderen Maulwürfe und kann danebengreifen.';
+
+  @override
+  String get maul_o_schatten => 'Ein Maulwurf, den die Quelle nicht sieht.';
+
+  @override
+  String get maul_o_einzelgaenger => 'Ein Maulwurf, von dem niemand weiß.';
+
+  @override
+  String get maul_wer_bist_du => 'Wer bist du heute Nacht?';
+
+  @override
+  String get maul_wer_text =>
+      'Halt die Karte fest, solange du liest. Zeig sie niemandem.';
+
+  @override
+  String get maul_bescheid => 'Ich weiß Bescheid';
+
+  @override
+  String maul_auftrag(int n, int m) {
+    return 'Auftrag $n von $m';
+  }
+
+  @override
+  String maul_lampe(String name) {
+    return '$name hat die Lampe';
+  }
+
+  @override
+  String maul_wahl_text(int zahl, String name) {
+    return '$zahl Leute übernehmen den Auftrag. Beratet euch, dann entscheidet $name. Selbst mitgehen ist erlaubt.';
+  }
+
+  @override
+  String maul_wahl_warten(String name) {
+    return '$name sucht aus. Redet ruhig mit.';
+  }
+
+  @override
+  String get maul_vorschlagen => 'Diese Leute vorschlagen';
+
+  @override
+  String get maul_schicken => 'Losschicken';
+
+  @override
+  String maul_noch(int zahl) {
+    return 'Noch $zahl';
+  }
+
+  @override
+  String get maul_gilt_sofort =>
+      'Zweimal abgelehnt: Dieser Vorschlag gilt ohne Abstimmung.';
+
+  @override
+  String get maul_zwei_patzer => 'Heute geht es erst bei zwei Patzern schief.';
+
+  @override
+  String get maul_vor_zettel => 'Wenn es glückt: ein Zettel über drei Leute';
+
+  @override
+  String get maul_vor_foto => 'Wenn es glückt: ein Foto von zwei Leuten';
+
+  @override
+  String get maul_vor_kartei => 'Wenn es glückt: eine Karteikarte';
+
+  @override
+  String get maul_abst_titel => 'Sollen sie gehen?';
+
+  @override
+  String get maul_abst_ein =>
+      'Auf drei halten alle den Daumen hoch oder runter. Tippt an, wer dagegen ist.';
+
+  @override
+  String get maul_abst_jeder =>
+      'Die Stimmen liegen erst offen, wenn alle gewählt haben.';
+
+  @override
+  String get maul_dafuer => 'Dafür';
+
+  @override
+  String get maul_dagegen => 'Dagegen';
+
+  @override
+  String maul_zaehlt(int ja, int nein) {
+    return '$ja dafür, $nein dagegen';
+  }
+
+  @override
+  String get maul_angenommen => 'Angenommen';
+
+  @override
+  String get maul_abgelehnt => 'Abgelehnt';
+
+  @override
+  String get maul_gestimmt => 'Deine Stimme liegt auf dem Tisch.';
+
+  @override
+  String get maul_einsatz => 'Im Einsatz';
+
+  @override
+  String get maul_einsatz_text =>
+      'Leg eine der beiden Karten in den Umschlag. Niemand erfährt, welche deine war.';
+
+  @override
+  String get maul_sauber => 'Sauber gearbeitet';
+
+  @override
+  String get maul_sauber_text => 'Alles nach Plan.';
+
+  @override
+  String get maul_daneben => 'Danebengegriffen';
+
+  @override
+  String get maul_daneben_text => 'Huch. Wie konnte das nur passieren?';
+
+  @override
+  String get maul_geht_nicht =>
+      'Das bringst du nicht übers Herz. Du hältst zur Laterne.';
+
+  @override
+  String get maul_stolpert =>
+      'Dir rutscht heute etwas aus der Hand. Leg die saubere Karte hinein, schiefgehen wird es trotzdem.';
+
+  @override
+  String get maul_abgeben => 'In den Umschlag';
+
+  @override
+  String get maul_unterwegs => 'Sie sind unterwegs';
+
+  @override
+  String get maul_unterwegs_text =>
+      'Schau dir in Ruhe die Gesichter an, die noch da sind.';
+
+  @override
+  String get maul_umschlaege => 'Die Umschläge kommen zurück';
+
+  @override
+  String get maul_geglueckt => 'Geglückt';
+
+  @override
+  String get maul_schief => 'Schiefgegangen';
+
+  @override
+  String maul_patzer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Patzer',
+      one: 'Ein Patzer',
+      zero: 'Kein Patzer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maul_nachfrage => 'Zum Vorlesen';
+
+  @override
+  String get maul_fund => 'Ein Fund';
+
+  @override
+  String maul_leser_text(String name) {
+    return '$name sucht aus, wer ihn ansehen darf. Erzählen darf diese Person, was sie will, auch Unsinn.';
+  }
+
+  @override
+  String maul_soll_ansehen(String name) {
+    return '$name soll ihn ansehen';
+  }
+
+  @override
+  String get maul_wer_ansehen => 'Wer soll ihn ansehen?';
+
+  @override
+  String get maul_zettel => 'Ein Zettel';
+
+  @override
+  String get maul_foto => 'Ein Foto';
+
+  @override
+  String get maul_kartei => 'Eine Karteikarte';
+
+  @override
+  String maul_zettel_0(String namen) {
+    return '$namen: Von ihnen gräbt niemand.';
+  }
+
+  @override
+  String maul_zettel_1(String namen) {
+    return '$namen: Genau eine Person davon gräbt.';
+  }
+
+  @override
+  String maul_zettel_2(String namen) {
+    return '$namen: Genau zwei davon graben.';
+  }
+
+  @override
+  String maul_zettel_3(String namen) {
+    return '$namen: Sie graben alle drei.';
+  }
+
+  @override
+  String get maul_foto_wahl =>
+      'Zwei Leute sind darauf. Such aus, welche zwei. Dann siehst du, ob sie auf derselben Seite stehen.';
+
+  @override
+  String maul_foto_gleich(String namen) {
+    return '$namen stehen auf derselben Seite.';
+  }
+
+  @override
+  String maul_foto_anders(String namen) {
+    return '$namen stehen auf verschiedenen Seiten.';
+  }
+
+  @override
+  String get maul_kartei_wahl => 'Eine Karte darfst du ziehen. Von wem?';
+
+  @override
+  String maul_kartei_gut(String namen) {
+    return '$namen hält zur Laterne.';
+  }
+
+  @override
+  String maul_kartei_boese(String namen) {
+    return '$namen gräbt.';
+  }
+
+  @override
+  String get maul_ansehen => 'Ansehen';
+
+  @override
+  String get maul_fund_text =>
+      'Halt die Karte fest, solange du liest. Danach erzählst du, was du für richtig hältst.';
+
+  @override
+  String get maul_gelesen => 'Gelesen';
+
+  @override
+  String maul_liest(String name) {
+    return '$name sieht sich den Fund an';
+  }
+
+  @override
+  String maul_hat_gesehen(String name) {
+    return '$name hat den Fund gesehen. Fragt nach.';
+  }
+
+  @override
+  String get maul_anklage => 'Wer hat gegraben?';
+
+  @override
+  String maul_anklage_ein(int zahl, String name) {
+    return 'Einigt euch auf $zahl Namen und zeigt auf drei. $name trägt sie ein. Stimmen alle, ist das Haus doch noch gerettet.';
+  }
+
+  @override
+  String maul_anklage_jeder(int zahl) {
+    return 'Wähl $zahl Namen. Es zählt, wen die meisten nennen. Stimmen alle, ist das Haus doch noch gerettet.';
+  }
+
+  @override
+  String get maul_das_sind_sie => 'Das sind sie';
+
+  @override
+  String get maul_jagd => 'Wer war die Quelle?';
+
+  @override
+  String maul_jagd_text(String namen) {
+    return '$namen: Kommt herauf und beratet laut. Trefft ihr die Quelle, gehört das Haus doch euch.';
+  }
+
+  @override
+  String get maul_jagd_warten =>
+      'Die Quelle verzieht jetzt besser keine Miene.';
+
+  @override
+  String get maul_das_ist_sie => 'Das ist die Quelle';
+
+  @override
+  String get maul_gerettet => 'Das Haus ist gerettet';
+
+  @override
+  String get maul_untergraben => 'Das Haus ist untergraben';
+
+  @override
+  String maul_ende_verkannt(String name, String quelle) {
+    return '$name war gar nicht die Quelle. Das war $quelle.';
+  }
+
+  @override
+  String maul_ende_entdeckt(String name) {
+    return '$name wusste alles, und die Maulwürfe haben es gemerkt.';
+  }
+
+  @override
+  String get maul_ende_erwischt =>
+      'Im letzten Moment habt ihr sie alle erwischt.';
+
+  @override
+  String maul_ende_daneben(String namen) {
+    return 'Ihr habt auf $namen gezeigt. Das war knapp daneben.';
+  }
+
+  @override
+  String get maul_ende_geschwiegen =>
+      'Drei Laternen brennen, und niemand hat die Quelle verraten.';
+
+  @override
+  String get maul_wahrheit => 'So war es wirklich';
+
+  @override
+  String maul_b_team(String namen) {
+    return 'Im Einsatz: $namen';
+  }
+
+  @override
+  String maul_b_patzer(String namen) {
+    return 'Danebengegriffen: $namen';
+  }
+
+  @override
+  String maul_b_vorher(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Vorschläge wurden vorher abgelehnt.',
+      one: 'Ein Vorschlag wurde vorher abgelehnt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String maul_b_fund(String name) {
+    return 'Was $name gesehen hat:';
+  }
+
+  @override
+  String get maul_urkunden => 'Urkunden';
+
+  @override
+  String get maul_u_durchschaut => 'Zu schlau';
+
+  @override
+  String get maul_u_durchschaut_text => 'wusste alles, und das sah man';
+
+  @override
+  String get maul_u_verkannt => 'Falsche Quelle';
+
+  @override
+  String get maul_u_verkannt_text =>
+      'hat so klug geschaut, dass die Maulwürfe darauf hereinfielen';
+
+  @override
+  String get maul_u_schaufel => 'Goldene Schaufel';
+
+  @override
+  String get maul_u_schaufel_text => 'hat am fleißigsten gegraben';
+
+  @override
+  String get maul_u_unschuld => 'Unschuldsmiene';
+
+  @override
+  String get maul_u_unschuld_text =>
+      'hat gegraben und kein einziges Mal danebengegriffen';
+
+  @override
+  String get maul_u_pech => 'Zwei linke Hände';
+
+  @override
+  String get maul_u_pech_text => 'hat gepatzt, ganz ohne böse Absicht';
+
+  @override
+  String get maul_u_nase => 'Spürnase';
+
+  @override
+  String get maul_u_nase_text =>
+      'hat am besten gewusst, wen man lieber zu Hause lässt';
+
+  @override
+  String get maul_u_weste => 'Weiße Weste';
+
+  @override
+  String get maul_u_weste_text =>
+      'war bei den meisten geglückten Aufträgen dabei';
+
+  @override
+  String get maul_u_vertrauen => 'Herz aus Gold';
+
+  @override
+  String get maul_u_vertrauen_text => 'hat den Maulwürfen am öftesten vertraut';
+
+  @override
+  String get maul_nochmal => 'Noch eine Nacht';
+
+  @override
+  String get maul_teilen => 'Bericht verschicken';
+
+  @override
+  String get maul_bericht => 'Nachtbericht';
+
+  @override
+  String get maul_ab_fuenf => 'Ihr braucht mindestens fünf Leute.';
+
+  @override
+  String get maul_ruht_text =>
+      'Zum Graben braucht es mindestens vier Leute am Tisch.';
+
+  @override
+  String maul_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Nächte gespielt',
+      one: 'Eine Nacht gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maul_ruf_unschuldig => 'Ich war es nicht!';
+
+  @override
+  String get maul_ruf_verdacht => 'Sehr verdächtig.';
+
+  @override
+  String get maul_ruf_vertrau => 'Vertraut mir!';
+
+  @override
+  String get maul_ruf_nein => 'Bloß nicht!';
+
+  @override
+  String get maul_ruf_gut => 'Gute Leute.';
+
+  @override
+  String maul_laterne_an(int n) {
+    return 'Auftrag $n: geglückt';
+  }
+
+  @override
+  String maul_laterne_aus(int n) {
+    return 'Auftrag $n: schiefgegangen';
+  }
+
+  @override
+  String maul_laterne_offen(int n, int zahl) {
+    return 'Auftrag $n: $zahl Leute';
+  }
+
+  @override
+  String get maul_zentrale => 'Nachtzentrale';
+
+  @override
   String get kino_zuzweit => 'Zu zweit';
 
   @override
@@ -20441,4 +21233,107 @@ class LDe extends L {
 
   @override
   String get kino_eigen_ende => 'Ende';
+
+  @override
+  String kino_drehtag(int nr) {
+    return 'Drehtag $nr';
+  }
+
+  @override
+  String get kino_dreh_titel => 'Vilmas Film';
+
+  @override
+  String get kino_dreh_text =>
+      'Frühling 1929. Vilma steht hinter der Leinwand und bewegt ihre Figuren nach Gehör: Was du spielst, entscheidet, was sie tun. In jeder Szene stecken drei verschiedene Filme.';
+
+  @override
+  String get kino_dreh_zu =>
+      'Wenn alle zwölf Buchstaben beisammen sind, dreht hier jemand einen eigenen Film. Und du führst Regie, vom Klavier aus.';
+
+  @override
+  String kino_dreh_klappen(int n, int von) {
+    return '$n von $von Klappen gedreht';
+  }
+
+  @override
+  String kino_dreh_weiter(int nr, String titel) {
+    return 'Drehtag $nr: $titel';
+  }
+
+  @override
+  String get kino_dreh_wieder => 'Die Premiere noch einmal';
+
+  @override
+  String kino_dreh_seite(int nr) {
+    return 'Drehbuch, Seite $nr';
+  }
+
+  @override
+  String get kino_dreh_frage => 'Was spielst du?';
+
+  @override
+  String kino_dreh_szene(int s, int k) {
+    return 'Szene $s, Klappe $k';
+  }
+
+  @override
+  String get kino_dreh_wie => 'So stand es im Drehbuch';
+
+  @override
+  String get kino_dreh_anders => 'Stand nicht im Drehbuch';
+
+  @override
+  String get kino_dreh_offen => 'Noch nicht gedreht';
+
+  @override
+  String get kino_dreh_nimm => 'Die nehmen wir';
+
+  @override
+  String get kino_dreh_noch => 'Noch eine Klappe';
+
+  @override
+  String get kino_zuviel => 'Ein Bild zu viel';
+
+  @override
+  String get kino_zuviel_text =>
+      'Auf einem dieser Bilder sitzt jemand, der im Drehbuch nicht vorkommt.';
+
+  @override
+  String get kino_zuviel_nein =>
+      'Auf diesem Bild spielen alle mit, die mitspielen sollen.';
+
+  @override
+  String get kino_zuviel_hier => 'Auf diesem Bild';
+
+  @override
+  String get kino_zuviel_ja => 'Da sitzt er';
+
+  @override
+  String kino_zuviel_ja_text(int nr) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nr,
+      locale: localeName,
+      other: 'Schon wieder der Vogel. Bild $nr für das Daumenkino.',
+      one: 'Ein Vogel aus schwarzem Papier. Das erste Bild für das Daumenkino.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_daumenkino => 'Daumenkino';
+
+  @override
+  String kino_daumenkino_text(int n) {
+    return '$n von 12 Bildern';
+  }
+
+  @override
+  String get kino_daumenkino_los => 'Durchblättern';
+
+  @override
+  String get kino_wer_frage => 'Wer war es?';
+
+  @override
+  String get kino_wer_text =>
+      'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?';
 }

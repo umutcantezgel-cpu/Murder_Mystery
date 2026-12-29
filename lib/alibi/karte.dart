@@ -15,11 +15,14 @@ import 'zeichen.dart';
 
 /// Was auf einer geheimen Karte steht.
 class Kartentext {
-  const Kartentext({required this.zeichen, required this.farbe, required this.titel, required this.text, this.fuss, this.marke});
+  const Kartentext({required this.zeichen, required this.farbe, required this.titel, required this.text, this.fuss, this.marke, this.bild});
   final IconData zeichen;
   final Color farbe;
   final String titel, text;
   final String? fuss, marke;
+
+  /// Ein gemaltes Bild statt des Zeichens, quadratisch mit dieser Kantenlänge.
+  final Widget Function(double groesse)? bild;
 
   static const leer = Color(0xFF4A4038);
 
@@ -191,7 +194,7 @@ class Eintrittskarte extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (text.marke case final m?) Text(m, textAlign: TextAlign.center, maxLines: 2, style: MDruckSchrift.leise.copyWith(color: hell, fontSize: b * 0.058, height: 1.15, fontWeight: FontWeight.w600)),
-                    Expanded(child: FittedBox(child: Icon(text.zeichen, color: hell, size: 100))),
+                    Expanded(child: FittedBox(child: text.bild?.call(200) ?? Icon(text.zeichen, color: hell, size: 100))),
                     const SizedBox(height: 4),
                     MGanzeWorte(text.titel, stil: MRohSchrift.titel.copyWith(color: hell, fontSize: b * 0.125, height: 1), minimum: 15, textAlign: TextAlign.center),
                   ],

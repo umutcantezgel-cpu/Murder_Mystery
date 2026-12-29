@@ -80,6 +80,16 @@ void main() {
     expect(fehler, isEmpty, reason: fehler.join('\n'));
   });
 
+  test('Das beste Blatt liegt mal oben, mal in der Mitte, mal unten', () {
+    final wo = [0, 0, 0];
+    for (final a in programm.abende) {
+      for (final s in a.film) {
+        wo[s.pult.indexWhere((b) => s.passung(blaetter[b]!.passt) == 3)]++;
+      }
+    }
+    expect(wo.every((n) => n >= 13), isTrue, reason: '$wo');
+  });
+
   test('Gespräche: nur Leute aus dem Haus, kurze Sätze, keine Ziffern, beide Sprachen', () {
     final fehler = <String>[];
     for (final a in programm.abende) {

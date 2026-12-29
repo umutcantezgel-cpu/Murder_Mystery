@@ -100,9 +100,9 @@ class GeruechtSeiteState extends State<GeruechtSeite> with Inhaltholer<GeruechtS
 
   void _los({bool weiter = false}) {
     MFokus.loslassen();
-    final alibi = _meta.alibi, leute = weiter ? alibi.leute : Stuhlreihe.leute(_leute!, _stuehle);
+    final alibi = _meta.alibi, leute = weiter ? alibi.tischVon(_spiel.id) : Stuhlreihe.leute(_leute!, _stuehle);
     if (!weiter) {
-      alibi.merkeTisch(leute, alibi.runden, alibi.arten);
+      alibi.merkeTisch(leute, alibi.runden, alibi.arten, spiel: _spiel.id);
       _meta.merkeErmittlung(rundenPlatz(_spiel.id), null);
     }
     _weiter = weiter;

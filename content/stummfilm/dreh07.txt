@@ -1,0 +1,195 @@
+titel Der Flügel ist zu schwer // The Wing Is Too Heavy
+folge Siebenter Teil: Nach Süden // Part Seven: Southward
+plakat 2 30
+zuviel 3 morgen 14 4 8 6 0.14 0.44 0.4
+
+== davor
+ort strasse
+erzaehler: Dienstag, der dreißigste April. Zum ersten Mal in diesem Jahr stehen im Kino die Fenster offen. // Tuesday, the thirtieth of April. For the first time this year the cinema windows are open.
+ort dahinter
+vilma: Ich habe gestern Abend das Licht angelassen. Und einen Zettel daneben gelegt. // I left the light on last night. And I put a note beside it.
+leni: Und was steht darauf? // And what does it say?
+vilma: Der Flügel ist zu schwer. Schneiden Sie ihn dünner. V. // The wing is too heavy. Cut it thinner. V.
+kment: Sie geben Einbrechern Unterricht. In meinem Haus. Auf meinen Strom. // You are giving burglars lessons. In my house. On my electricity.
+leni: Der Zettel ist jedenfalls weg. // Well, the note is gone.
+kratochwil: Und an seiner Stelle liegt ein Bleistift. Frisch gespitzt. Ich glaube, das heißt danke. // And there is a pencil in its place. Freshly sharpened. I think that means thank you.
+vilma: Heute fährt der Schatten nach Süden. Dort scheint die Sonne, und wo die Sonne scheint, ist Arbeit für Schatten. // Today the shadow travels south. The sun shines there, and where the sun shines there is work for shadows.
+
+== danach
+ort saal
+leni: Ich war noch nie am Meer. // I have never been to the sea.
+poldi: Es klingt wie Reis in einem Sieb. Ich habe es letzte Woche dreimal gemacht. // It sounds like rice in a sieve. I did it three times last week.
+leni: Und wie sieht es aus? // And what does it look like?
+poldi: Das weiß ich nicht. Aber wir könnten ja einmal hinfahren. Zu zweit. Nachher. // I don't know. But we could go there one day. The two of us. Afterwards.
+kment: Nachher? Nach was? // Afterwards? After what?
+leni: Nach der Hochzeit, Frau Kment. Am achtzehnten Mai. Sie sitzen vorn. // After the wedding, Mrs. Kment. On the eighteenth of May. You are sitting in front.
+
+== schluss
+ort leuchttisch
+vilma: Da. // There.
+kratochwil: Dünner. Er hat ihn wirklich dünner geschnitten. // Thinner. He really did cut it thinner.
+vilma: Nicht nur dünner. Er hat ihn angehoben. Das stand nicht auf dem Zettel. Das ist ihm selbst eingefallen. // Not only thinner. He raised it. That wasn't in the note. He thought of that by himself.
+leni: Sie freuen sich ja! // You are pleased!
+vilma: Ich hatte noch nie einen Schüler. // I have never had a pupil before.
+
+== szene zug sepia
+auftrag Im Nachtzug. Der Schatten hat keine Fahrkarte. Der Schaffner sieht ihn genau an und weiß nicht, was er sagen soll. // On the night train. The shadow has no ticket. The conductor looks him straight in the eye and doesn't know what to say.
+karte „Zahlen Schatten die Hälfte?“ Das stand in keiner Vorschrift. // “Do shadows travel half price?” There was nothing about it in the regulations.
+laenge 58
+figur schatten=konsul 0.3 schatten
+figur spatz 0.62 <
+ding koffer 0.5
+figur kranich 1.14 <
+blende schatten
+klappe entertainer
+kurz Unter dem Sitz // Under the Seat
+sagt Er versteckt sich unter dem Schatten vom Koffer! Das ist, als würde man sich in der eigenen Tasche verstecken. Im Kasten. // He is hiding under the suitcase's shadow! That is like hiding in your own pocket. In the can.
+gut
+0 schatten sitzt
+2 spatz sitzt
+4-18 kranich geht x 0.84
+16 schatten erschrickt
+18-26 schatten schleicht x 0.5
+26-32 schatten liegt flach 1
+22 kranich denkt
+28-38 kranich geht x 0.7
+38 kranich greift
+44 kranich denkt
+46-56 kranich geht x 1.2
+52-56 schatten winkt flach 0
+klappe stufe
+kurz Die Kontrolle // The Inspection
+sagt So ein Schaffner kommt mir heute Nacht im Traum. Sie haben ihn mit zwei Tönen gemacht. Mit zwei! // I am going to dream of that conductor tonight. You made him with two notes. Two!
+0 schatten sitzt
+4-26 kranich schleicht x 0.8
+! 12 diele
+14 schatten horcht
+22 spatz erschrickt
+26 kranich droht
+30 schatten zittert
+34-44 kranich schleicht x 0.52
+40 schatten erschrickt
+46 kranich zeigt
+50 schatten verbeugt
+54 kranich verbeugt
+klappe ungarisch
+kurz Tanz im Abteil // Dancing in the Compartment
+sagt Der ganze Zug tanzt, und niemand hat mehr nach der Karte gefragt. So kommt man durchs Leben. // The whole train is dancing, and nobody asked about the ticket again. That is how you get through life.
+0 schatten sitzt
+4-14 kranich geht x 0.8
+14 kranich droht
+18 schatten tanzt
+20-28 schatten tanzt x 0.42
+24 spatz tanzt
+! 28 bunt_tusch
+30 kranich denkt
+34-44 kranich tanzt x 0.6
+38 spatz lacht
+40-50 schatten tanzt x 0.3
+52 kranich lacht
+
+== szene hafen gold
+auftrag Am Meer. So viel Sonne! Alle liegen im Schatten. Und plötzlich ist er der wichtigste Mann am Strand. // By the sea. So much sun! Everyone is lying in the shade. And suddenly he is the most important man on the beach.
+karte Im Süden wird ein Schatten nicht gefragt, wem er gehört. Man bittet ihn herein. // In the south nobody asks a shadow whom he belongs to. They invite him in.
+laenge 60
+wurf
+figur pfau 0.72 <
+figur gaenserich 0.9 <
+ding schirm 0.72
+0-60 pfau haelt schirm
+figur schatten=konsul -0.12 schatten
+blende schatten
+klappe donau
+kurz Der Sonnenschirm // The Parasol
+sagt Sie klappt den Schirm zu! Sie braucht ihn nicht mehr, sie hat ja ihn. Im Kasten. // She is folding her parasol! She doesn't need it any more, she has got him. In the can.
+gut
+2-14 schatten geht x 0.4
+14 schatten verbeugt
+18 pfau fuehlt
+22-30 schatten steht x 0.6 g 1.4
+26-60 gaenserich haelt schirm
+30 gaenserich erschrickt
+34-44 pfau tanzt x 0.5
+36-46 schatten tanzt x 0.36 g 1.2
+46 gaenserich lacht
+50 pfau lacht
+52 schatten fuehlt
+klappe gewitter
+kurz Ein Schirm geht baden // The Parasol Goes for a Swim
+sagt Ausgerechnet heute regnet es am Meer. Frau Kment, das waren bestimmt Sie mit Ihrer Wäsche. // Today of all days it is raining by the sea. Mrs. Kment, I am sure that was you and your washing.
+2-12 schatten geht x 0.38
+12 pfau winkt
+regen 16-60
+! 16 donner
+16 gaenserich erschrickt
+18-60 pfau haelt schirm
+20-28 gaenserich laeuft x 1.3
+! 30 donner
+30-40 pfau fliegt x 0.6 y 0.6
+40 schatten greift
+44-52 pfau fliegt x 0.9 y 0.9
+50 schatten winkt
+klappe tuerkisch
+kurz Schatten zu vermieten // Shade for Hire
+sagt Er hat ein Geschäft aufgemacht. Zehn Minuten Schatten, bitte hinten anstellen. Der wird reicher als wir alle. // He has opened a business. Ten minutes of shade, please join the queue. He will be richer than all of us.
+2-10 schatten laeuft x 0.46
+10 schatten verbeugt
+14-20 gaenserich laeuft x 0.6
+14-22 schatten steht g 1.5
+20 gaenserich verbeugt
+24-30 pfau geht x 0.4
+30 gaenserich droht
+34 pfau droht >
+38 schatten dirigiert
+40-46 gaenserich geht x 0.7
+46 gaenserich tanzt
+48 pfau tanzt
+50 schatten lacht
+
+== szene himmel rosa
+auftrag Er könnte bleiben. Aber von hier oben sieht er den ganzen Strand, und jeder dort unten hat jemanden an den Füßen. // He could stay. But from up here he can see the whole beach, and everybody down there has someone at their feet.
+karte Es ging ihm gut. Das war das Seltsame daran. // He was doing well. That was the odd thing about it.
+laenge 58
+ding luftschiff 0.3 y 0.4
+figur schatten=konsul 0.3 y 0.24 schatten g 0.8
+blende schatten
+klappe hummel
+kurz Der Wind dreht // The Wind Turns
+sagt Diesem Luftschiff ist die frische Luft zu Kopf gestiegen. Mir ist schwindlig. Bitte noch einmal, irgendwann. // The fresh air has gone to that airship's head. I feel dizzy. Once more, please, some other day.
+2-10 luftschiff x 0.7 y 0.6
+2-10 schatten zittert x 0.7 y 0.44
+10-18 luftschiff x 0.4 y 0.3
+10-18 schatten haengt x 0.4 y 0.14
+18 schatten erschrickt
+20-30 luftschiff x 0.74 y 0.5
+20-30 schatten haengt x 0.74 y 0.34
+30-42 luftschiff x 0.2 y 0.6
+30-42 schatten zittert x 0.2 y 0.44
+42-56 luftschiff x 0.5 y 0.4
+42-56 schatten fuehlt x 0.5 y 0.24
+klappe morgen
+kurz Von oben // From Above
+sagt Er winkt. Und keiner winkt zurück, weil alle auf die Sonne schauen. Das ist genau richtig. Im Kasten. // He waves. And nobody waves back, because everyone is looking at the sun. That is exactly right. In the can.
+gut
+voegel 4-30
+2-34 luftschiff x 0.6 y 0.5
+2-34 schatten steht x 0.6 y 0.34
+14 schatten winkt
+26 schatten horcht
+nah 34-44 schatten 1.7
+34 schatten denkt
+44-58 luftschiff x 0.4 y 0.44
+44-58 schatten fuehlt x 0.4 y 0.28
+klappe brief
+kurz Post nach Hause // A Letter Home
+sagt Er schreibt dem Kommerzialrat. Und dann wirft er den Brief hinunter, statt ihn abzuschicken. Das kenne ich. // He is writing to the Councillor. And then he drops the letter overboard instead of posting it. I know the feeling.
+ding brief 0.3
+2-30 luftschiff x 0.54
+2-30 schatten sitzt x 0.54
+8 brief da
+8-38 schatten haelt brief
+20 schatten denkt
+32 schatten weint
+38-56 brief x 0.4 y -0.2 dreh 300
+40 schatten greift
+46 schatten winkt

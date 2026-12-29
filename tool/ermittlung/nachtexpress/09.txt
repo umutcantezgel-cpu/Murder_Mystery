@@ -1051,43 +1051,60 @@ Sechs Abschriften liegen in einer Reihe. Jede hört zu früh auf. Daneben steht 
 = Put the halves together
 Du liest jeden Satz einmal ganz vor, von vorn bis hinten. Es ist ja niemand da. Dann steckst du die sechs Streifen ein. Nagl hat heute frei und langweilt sich.
 = You read every sentence out once, all of it, from beginning to end. There is nobody here, after all. Then you put the six strips in your pocket. Nagl has the day off and is bored.
-@raetsel r_haelften art=zuordnen
+@raetsel r_haelften art=handgriff
 # Sechs halbe Sätze
 = Six half sentences
-Welcher Rest gehört wohin?
-= Which remainder belongs where?
-+links
-„Ich heirate dich nicht …“
-= “I will not marry you …”
-„Der Koch hat das Rezept gestohlen …“
-= “The cook stole that recipe …”
-„Geh nicht an Bord …“
-= “Do not go on board …”
-„Der Arzt sagt, es ist vorbei …“
-= “The doctor says it is over …”
-„Ich habe dich nie geliebt …“
-= “I have never loved you …”
-„Verkaufen Sie alles …“
-= “Sell everything …”
-+rechts
-„… vor dem Frühling. Dann aber sofort.“
-= “… before the spring. But then at once.”
-„… sagt der Neid. Ich war dabei, es ist seins.“
-= “… says envy. I was there, it is his own.”
-„… ohne deinen Schal. Es wird kalt.“
-= “… without your scarf. It will be cold.”
-„… mit dem Husten. Du kannst wieder singen.“
-= “… with that cough. You can sing again.”
-„… wie heute.“
-= “… as much as today.”
-„… außer der Geige.“
-= “… except the violin.”
+Leg an jede Abschrift den Rest. Dann mach das Licht an.
+= Put the rest next to each copy. Then turn on the light.
 ? Lies jede linke Hälfte laut und warte einen Augenblick. Meistens fällt einem der Rest von selbst ein.
 = Read each left half aloud and wait a moment. Usually the rest comes to you by itself.
 ? Den Schal braucht man auf See. Husten hat man beim Arzt. Eine Jahreszeit gehört zu einer Hochzeit.
 = You need a scarf at sea. You take a cough to the doctor. A season goes with a wedding.
 ! Wer nur die linke Seite bekommt, weint. Wer beide bekommt, holt einen Schal.
 = Those who only get the left side cry. Those who get both fetch a scarf.
+$ handgriff: "haelften"
+$ saat: 4
+$ schrift: "maschine"
++anfang
+Links die Abschriften, rechts die schmalen Streifen. Welcher Rest gehört wohin?
+= The copies on the left, the narrow strips on the right. Which remainder belongs where?
++falsch
+Da fällt Licht hindurch. Lies es noch einmal laut, dann hörst du, wo es stolpert.
+= Light is coming through. Read it aloud once more and you'll hear where it stumbles.
++ganz
+Sechs Sätze, und in keinem ist mehr eine Lücke. So klingen sie, wenn man sie ausreden lässt.
+= Six sentences, and not one of them has a gap any more. That is how they sound when you let them finish.
++paar
+# „Ich heirate dich nicht …“
+= “I will not marry you …”
+„… vor dem Frühling. Dann aber sofort.“
+= “… before the spring. But then at once.”
++paar
+# „Der Koch hat das Rezept gestohlen …“
+= “The cook stole that recipe …”
+„… sagt der Neid. Ich war dabei, es ist seins.“
+= “… says envy. I was there, it is his own.”
++paar
+# „Geh nicht an Bord …“
+= “Do not go on board …”
+„… ohne deinen Schal. Es wird kalt.“
+= “… without your scarf. It will be cold.”
++paar
+# „Der Arzt sagt, es ist vorbei …“
+= “The doctor says it is over …”
+„… mit dem Husten. Du kannst wieder singen.“
+= “… with that cough. You can sing again.”
++paar
+# „Ich habe dich nie geliebt …“
+= “I have never loved you …”
+„… wie heute.“
+= “… as much as today.”
++paar
+# „Verkaufen Sie alles …“
+= “Sell everything …”
+„… außer der Geige.“
+= “… except the violin.”
+
 @fakt ne_sechs_reste ding bleibt
 # Sechs schmale Streifen
 = Six narrow strips

@@ -19,6 +19,7 @@ import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'abend.dart';
 import 'abend_seite.dart';
+import 'drehplan.dart';
 import 'eigenfilm.dart';
 import 'film_seite.dart';
 import 'film.dart';
@@ -58,6 +59,7 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
 
   /// Der Abend, der gerade läuft, und wo er anfängt.
   (int, int)? _offen;
+  bool _dreht = false;
 
   /// Eine einzelne Szene aus dem Filmschrank oder ein ganzer [_reste].
   Vorstellung? _frei;
@@ -120,9 +122,12 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
     _oeffne(n.nr, n.teil);
   }
 
-  void _oeffne(int nr, [int teil = 0]) {
+  void _oeffne(int nr, [int teil = 0, bool dreh = false]) {
     Klang.instanz.spiele('kino_an');
-    setState(() => _offen = (nr, teil));
+    setState(() {
+      _offen = (nr, teil);
+      _dreht = dreh;
+    });
   }
 
   void _zu() {
@@ -194,7 +199,7 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
   Widget _inhalt(BuildContext context) {
     final p = _p;
     if (p == null) return wartebild(() => context.go(widget.zurueck));
-    if (_offen case (final nr, final teil)?) return AbendSeite(key: ValueKey('abend-$nr'), programm: p, nr: nr, abschnitt: teil, onZu: _zu);
+    if (_offen case (final nr, final teil)?) return AbendSeite(key: ValueKey('${_dreht ? 'dreh' : 'abend'}-$nr'), programm: p, nr: nr, abschnitt: teil, dreh: _dreht, onZu: _zu);
     if (_eigen case (film: final f, von: final von?)? when _frei == null) return Filmansage(film: f, von: von, onLos: () => _spieleEigenen(f, von), onZu: _zu);
     if (_frei case final v?) {
       if (_eigen case (film: final f, von: final von)?) {
@@ -327,6 +332,7 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
     final einstellungen = _Einstellungen(breit: breit);
     final reste = _Reste(programm: p, breit: breit, bis: k.fertig, onSpiel: _spieleReste);
     final kleben = _Eigene(programm: p, breit: breit, bis: k.fertig, onNeu: _klebe, onOeffnen: _klebe, onFremd: _frageFilm);
+    final dreh = p.drehtage.isEmpty ? const SizedBox.shrink() : Drehplan(programm: p, breit: breit, onTag: (nr, teil) => _oeffne(nr, teil, true));
     final schrank = _Schrank(programm: p, breit: breit, bis: k.fertig, onSpiel: _spieleFrei);
     return Scaffold(
       backgroundColor: f.grund,
@@ -352,6 +358,8 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
                                 ],
                               ),
                               const SizedBox(height: 30),
+                              dreh,
+                              const SizedBox(height: 24),
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -364,7 +372,7 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
                           )
                         : Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [ConstrainedBox(constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.6), child: AspectRatio(aspectRatio: 1.3, child: front)), const SizedBox(height: 12), vorspann, const SizedBox(height: 20), plakate, const SizedBox(height: 20), reste, const SizedBox(height: 14), kleben, const SizedBox(height: 14), schrank, const SizedBox(height: 14), einstellungen],
+                            children: [ConstrainedBox(constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.6), child: AspectRatio(aspectRatio: 1.3, child: front)), const SizedBox(height: 12), vorspann, const SizedBox(height: 20), plakate, const SizedBox(height: 20), dreh, const SizedBox(height: 20), reste, const SizedBox(height: 14), kleben, const SizedBox(height: 14), schrank, const SizedBox(height: 14), einstellungen],
                           ),
                   ),
                 ),
@@ -441,13 +449,16 @@ class _Plakat extends StatelessWidget {
 
 /// Ein stehendes Bild aus dem Film eines Abends. Wird erst gemalt, wenn die Seite schon steht, eines nach dem anderen.
 class Standbild extends StatefulWidget {
-  const Standbild({super.key, required this.abend, this.szene, this.schlag, this.ton});
+  const Standbild({super.key, required this.abend, this.szene, this.schlag, this.ton, this.blatt});
   final Abend abend;
   final int? szene;
   final double? schlag;
 
   /// Eine andere Farbe als im Film. Beim Wechsel braucht es einen neuen Schlüssel.
   final String? ton;
+
+  /// Bei einem Drehtag: welche Klappe zu sehen ist.
+  final String? blatt;
 
   static final Map<(int, int, double, String?), ui.Image> _fertig = {};
   static Future<void> _reihe = Future.value();
@@ -461,7 +472,7 @@ class _StandbildState extends State<Standbild> {
 
   (int, int, double, String?) get _was {
     final a = widget.abend, sz = widget.szene ?? a.plakat.$1;
-    return (a.nr, sz, widget.schlag ?? (widget.szene == null ? a.plakat.$2 : a.film[sz].laenge * 0.5), widget.ton);
+    return (widget.blatt == null ? a.nr : 100 + a.nr, sz, widget.schlag ?? (widget.szene == null ? a.plakat.$2 : a.film[sz].laenge * 0.5), widget.ton ?? widget.blatt);
   }
 
   @override
@@ -472,8 +483,8 @@ class _StandbildState extends State<Standbild> {
       Standbild._reihe = Standbild._reihe.then((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 24));
         if (!mounted) return;
-        final (_, sz, t, ton) = _was;
-        final szene = widget.abend.film[sz];
+        final (_, sz, t, _) = _was;
+        final ton = widget.ton, szene = widget.blatt == null ? widget.abend.film[sz] : widget.abend.film[sz].gedreht(widget.blatt!);
         final rec = ui.PictureRecorder(), c = Canvas(rec), film = Filmbild(ton == null ? szene : szene.umgeklebt(szene.karte, szene.pult, ton: ton), schaerfe: 1);
         c.clipRect(Offset.zero & buehne);
         film.male(c, t);

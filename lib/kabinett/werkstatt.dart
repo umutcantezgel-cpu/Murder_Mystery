@@ -124,6 +124,10 @@ class Werkstatt {
         'stoppuhr' => _stoppuhr(r, s, v),
         'landkarte' => _landkarte(r, s, v),
         'scherenschnitt' => _scherenschnitt(r, s, v),
+        'kerbzettel' => _kerbzettel(r, s, v),
+        'haelften' => _haelften(r, s, v),
+        'kurbelrechner' => _kurbelrechner(r, s, v),
+        'buecherwand' => _buecherwand(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -607,6 +611,119 @@ class Werkstatt {
       'frage': _satz(v['frage'], a),
       'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
       'nein': _t(v['nein']),
+    };
+  }
+
+  /// Drei bis sechs Regale mit Schildern. Später steht alles durcheinander, und die Schilder fehlen.
+  Json _buecherwand(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, regale = ([...v['regale']! as List]..shuffleMit(r)).take(const [3, 4, 5, 5, 6][s]).cast<Json>().toList();
+    final baende = [for (final x in regale) [for (final b in x['baende']! as List) [...b as List, x['bild']]]..shuffleMit(r)], gemischt = s >= 3;
+    if (gemischt) {
+      final alle = [for (final b in baende) ...b]..shuffleMit(r);
+      for (var i = 0; i < baende.length; i++) {
+        baende[i] = alle.sublist(i * 6, i * 6 + 6);
+      }
+    }
+    // Zwei gesuchte stehen nie im selben Regal.
+    final ziele = ([for (var i = 0; i < regale.length; i++) i]..shuffleMit(r)).take(const [1, 2, 2, 3, 3][s]).toList();
+    return {
+      'saat': r.nextInt(1000),
+      'start': 20 + r.nextInt(60),
+      'fragen': [for (final z in ziele) _t(baende[z].first[1])],
+      'faecher': [
+        for (final (i, x) in regale.indexed)
+          {
+            'name': gemischt ? '' : _t(x['name']),
+            'baende': [
+              for (final (j, b) in baende[i].indexed) {'titel': _t(b[0]), 'text': _t(b[2]), 'bild': b[3], if (j == 0 && ziele.contains(i)) 'gesucht': ziele.indexOf(i)},
+            ],
+          },
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Rechnungen, auf einer steht zu wenig als bezahlt.
+  Json _kurbelrechner(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, waren = [...v['waren']! as List]..shuffleMit(r), n = const [3, 4, 4, 5, 6][s], falsch = r.nextInt(n);
+    final zettel = <Json>[];
+    for (var i = 0; i < n; i++) {
+      final [List titel, List ware, int von, int bis] = waren[i] as List;
+      final (ab, auf) = const [(2, 6), (3, 12), (11, 25), (12, 48), (21, 125)][s];
+      // Oben hat die Maschine fünf Stellen, mehr darf auch die Summe nicht haben.
+      var preis = von + r.nextInt(bis - von + 1);
+      preis -= preis % const [10, 5, 1, 1, 1][s];
+      final stueck = ab + r.nextInt(math.max(1, math.min(auf, 99999 ~/ preis) - ab + 1)), summe = stueck * preis;
+      zettel.add({'titel': _t(titel), 'ware': _t(ware), 'stueck': stueck, 'preis': preis, 'bezahlt': i == falsch ? _zuWenig(r, summe, s) : summe});
+    }
+    return {
+      'komma': 2,
+      'geld': '€',
+      'farbe': r.pick(const ['1F4A44', '2C2C34', '3A2F4C', '4A3222', '27405C']),
+      'zettel': zettel,
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'stimmt': _satz(r.pick(v['stimmt']! as List), a),
+      'fehlt': _satz(r.pick(v['fehlt']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Zuerst fehlen ein paar Cent hinten. Später sind zwei Ziffern vertauscht, dann sieht man es an der letzten nicht mehr.
+  int _zuWenig(Rng r, int summe, int s) {
+    if (s >= 3) {
+      final z = '$summe'.split(''), tausch = [
+        for (var i = 0; i < z.length - 2; i++)
+          if (z[i].compareTo(z[i + 1]) > 0 && (i > 0 || z[1] != '0')) i,
+      ];
+      if (tausch.isNotEmpty) {
+        final i = r.pick(tausch), weg = z[i];
+        z[i] = z[i + 1];
+        z[i + 1] = weg;
+        return int.parse(z.join());
+      }
+    }
+    final weg = r.pick(const [[10, 20, 50], [5, 10, 15], [1, 2, 3, 7], [10, 20, 30], [10, 20, 100]][s]);
+    return weg < summe ? summe - weg : summe - 1;
+  }
+
+  /// Drei bis sechs halbe Sätze aus einer Runde.
+  Json _haelften(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, runde = [...r.pick(v['saetze']! as List) as List]..shuffleMit(r);
+    return {
+      'saat': r.nextInt(1000),
+      'schrift': r.pick(const ['hand', 'hand', 'maschine']),
+      'paare': [
+        for (final satz in runde.take(const [3, 4, 5, 6, 6][s]))
+          if ((satz as List)[sprache == 'de' ? 0 : 1] case [final String links, final String rechts]) {'links': links, 'rechts': rechts},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'falsch': _satz(r.pick(v['falsch']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Ein Satz in drei, vier oder sechs Stücken. Ab der dritten Stufe kommt der Fächer dazu, und zuletzt sind seine Farben fast gleich.
+  Json _kerbzettel(Rng r, int s, Json v) {
+    final satz = r.pick(v[const ['drei', 'vier', 'vier', 'sechs', 'sechs'][s]]! as List) as List, worte = (satz[sprache == 'de' ? 0 : 1] as List).cast<String>(), a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final alle = [for (var j = 1881 + r.nextInt(12); j < 1990; j += 9 + r.nextInt(12)) j]..shuffleMit(r), jahre = [...(alle.take(const [0, 0, 3, 4, 6][s]).toList()..sort()), 0], ganz = sprache == 'de' ? '„${worte.join(' ')}“' : '“${worte.join(' ')}”';
+    // Höchstens drei Funde, und der letzte ist von heute.
+    final funde = [...([...jahre]..removeLast()..shuffleMit(r)).take(2), 0];
+    final wann = [...funde, for (var i = funde.length; i < worte.length; i++) r.pick(funde)]..shuffleMit(r);
+    return {
+      if (s > 1) 'auftrag': _t(v['jahr']! as List),
+      'spalten': worte.length == 6 ? 3 : worte.length,
+      if (s == 0) 'gerade': true,
+      'saat': r.nextInt(1000),
+      if (s > 1) 'jahre': jahre.join(','),
+      'stuecke': [
+        for (final (i, w) in worte.indexed) {'text': w, if (s > 1) 'jahr': wann[i]},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ganz': ganz,
+      if (s > 1) 'zuerst': _satz(r.pick(v['zuerst']! as List), a),
+      if (s > 1) 'zuletzt': ganz,
     };
   }
 
