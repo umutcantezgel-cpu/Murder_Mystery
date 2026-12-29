@@ -19,6 +19,9 @@ import '../schriften.dart';
 
 const _akten = {'schlosskeller': 20, 'gewoelbe': 20, 'ravensmoor': 8, 'nachtexpress': 8, 'blue_palm': 8, 'sendeschluss': 8, 'abendfrieden': 8, 'siegel': 8};
 
+/// Was auch neun und mehr Leute in einer halben Stunde spielen.
+const _kurz = {'hotel', 'gesucht'};
+
 void main() {
   setUpAll(ladeSchriften);
 
@@ -34,7 +37,9 @@ void main() {
       for (final w in wuensche) {
         for (var saat = 0; saat < 5; saat++) {
           final karten = Kassenbuch.lege(w, alle, saat: saat, akten: _akten.keys.toSet());
-          expect(karten.length, w.leute < Wunsch.viele ? inInclusiveRange(2, 3) : 2, reason: '${w.alsText}: Ab neun gehen nur noch die beiden großen Abende');
+          expect(karten.length, inInclusiveRange(2, 3), reason: w.alsText);
+          // Ab neun Leuten gibt es die großen Abende, und wer keinen ganzen Abend hat, geht zum Nachtportier oder hält sich das Handy an die Stirn.
+          if (w.leute == Wunsch.viele && w.zeit != Zeit.abend) expect({for (final k in karten) k.film}.intersection(_kurz), isNotEmpty, reason: w.alsText);
           expect({for (final k in karten) k.film}, hasLength(karten.length), reason: w.alsText);
           for (final k in karten) {
             expect(k.fuer(w), isTrue, reason: '${w.alsText} ${k.id}');
@@ -46,8 +51,8 @@ void main() {
       }
     });
 
-    test('Bis acht Leute ist die erste Karte immer eine, die in die Zeit passt', () {
-      for (final w in wuensche.where((w) => w.leute < Wunsch.viele)) {
+    test('Die erste Karte ist immer eine, die in die Zeit passt', () {
+      for (final w in wuensche) {
         expect(Kassenbuch.lege(w, alle, saat: 1, akten: _akten.keys.toSet()).first.zeiten, contains(w.zeit), reason: w.alsText);
       }
     });

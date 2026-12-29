@@ -18187,6 +18187,582 @@ class LDe extends L {
       'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 
   @override
+  String get hotel_titel => 'Hotel Sonderbar';
+
+  @override
+  String get hotel_unter =>
+      'Der Nachtportier kennt zu jedem Zimmer eine seltsame Geschichte. Fragt ihn aus: Er antwortet nur mit Ja oder Nein.';
+
+  @override
+  String get hotel_zeile =>
+      'Frau Findeisen ließ sich jeden Abend drei Kissen bringen und schlief auf keinem davon. Warum? Der Nachtportier weiß es und sagt nur Ja oder Nein.';
+
+  @override
+  String get hotel_marke => 'Allein oder mit allen am Tisch';
+
+  @override
+  String get hotel_hin => 'Zur Rezeption';
+
+  @override
+  String get hotel_in_runde => 'In der Runde';
+
+  @override
+  String hotel_plakat_stand(int n) {
+    return '$n/49 Zimmer';
+  }
+
+  @override
+  String get hotel_gruss =>
+      'Guten Abend. Leise mein Name, ich bin hier der Nachtportier. Nachts um drei hat man Zeit für Geschichten. Sie dürfen mich alles fragen, worauf ich mit Ja oder Nein antworten kann.';
+
+  @override
+  String get hotel_wieder =>
+      'Da sind Sie ja wieder. Ich habe Ihnen einen Schlüssel zurückgelegt.';
+
+  @override
+  String get hotel_alle =>
+      'Sie kennen jetzt jedes Zimmer im Haus. Und mich dazu.';
+
+  @override
+  String get hotel_stock_1 => 'Erster Stock';
+
+  @override
+  String get hotel_stock_2 => 'Zweiter Stock';
+
+  @override
+  String get hotel_stock_3 => 'Dritter Stock';
+
+  @override
+  String get hotel_stock_4 => 'Vierter Stock';
+
+  @override
+  String hotel_zimmer(int n) {
+    return 'Zimmer $n';
+  }
+
+  @override
+  String get hotel_erster => 'Den ersten Schlüssel nehmen';
+
+  @override
+  String hotel_weiter(int n) {
+    return 'Weiter mit Zimmer $n';
+  }
+
+  @override
+  String get hotel_letzter => 'Der Schlüssel ohne Zimmer';
+
+  @override
+  String get hotel_letzter_zu =>
+      'Der da? Den hat der Schreiner zu viel aufgehängt.';
+
+  @override
+  String get hotel_tee => 'Eine Tasse Tee mit Herrn Leise';
+
+  @override
+  String hotel_tee_zu(int n) {
+    return 'Tee mit Herrn Leise, noch $n Zimmer';
+  }
+
+  @override
+  String get hotel_tee_weiter => 'Und dann?';
+
+  @override
+  String get hotel_tee_ende => 'Gute Nacht, Herr Leise';
+
+  @override
+  String get hotel_ja => 'Ja';
+
+  @override
+  String get hotel_nein => 'Nein';
+
+  @override
+  String get hotel_egal => 'Spielt keine Rolle';
+
+  @override
+  String get hotel_egal_kurz => 'Egal';
+
+  @override
+  String get hotel_buch => 'Gästebuch';
+
+  @override
+  String get hotel_buch_leer => 'Noch leer';
+
+  @override
+  String hotel_notiert(String was) {
+    return 'Das steht jetzt im Gästebuch: $was';
+  }
+
+  @override
+  String get hotel_nochmal => 'Noch einmal erzählen';
+
+  @override
+  String get hotel_ich_weiss => 'Ich weiß es!';
+
+  @override
+  String get hotel_wink => 'Wink für einen Stern';
+
+  @override
+  String get hotel_winke_aus => 'Mehr Winke gibt es nicht';
+
+  @override
+  String get hotel_nun => 'Nun? Was war da los?';
+
+  @override
+  String get hotel_sagen => 'So war es!';
+
+  @override
+  String get hotel_noch_fragen => 'Noch etwas fragen';
+
+  @override
+  String hotel_frei(int n) {
+    return 'Noch $n Fragen für alle Sterne';
+  }
+
+  @override
+  String get hotel_frei_1 => 'Noch eine Frage für alle Sterne';
+
+  @override
+  String get hotel_frei_0 => 'Die nächste Frage kostet einen Stern';
+
+  @override
+  String hotel_gefragt(int n) {
+    return '$n Fragen gestellt';
+  }
+
+  @override
+  String get hotel_gefragt_1 => 'Eine Frage gestellt';
+
+  @override
+  String get hotel_fehlt => 'Dazu fehlt noch etwas';
+
+  @override
+  String get hotel_neu => 'neu';
+
+  @override
+  String get hotel_so_wars => 'So war es';
+
+  @override
+  String hotel_naechstes(int n) {
+    return 'Nächster Schlüssel: $n';
+  }
+
+  @override
+  String get hotel_brett => 'Zum Schlüsselbrett';
+
+  @override
+  String get hotel_wieder_fragen => 'Noch einmal ausfragen';
+
+  @override
+  String get hotel_runde_unter =>
+      'Eine Person ist der Nachtportier und kennt die Auflösung. Alle anderen fragen.';
+
+  @override
+  String get hotel_runde_1 =>
+      'Wer das Gerät hat, spielt den Nachtportier, liest das Rätsel laut vor und sieht ganz allein die Auflösung.';
+
+  @override
+  String get hotel_runde_2 =>
+      'Alle anderen fragen durcheinander, was sie wollen. Der Portier sagt nur Ja, Nein oder „Spielt keine Rolle“ und tippt mit.';
+
+  @override
+  String get hotel_runde_3 =>
+      'Wer die Geschichte als Erstes ganz erzählen kann, bekommt das Gerät und den nächsten Schlüssel.';
+
+  @override
+  String get hotel_runde_auto =>
+      'Geht auch im Auto und mit beliebig vielen Leuten.';
+
+  @override
+  String get hotel_drei => 'Welcher Schlüssel soll es sein?';
+
+  @override
+  String get hotel_drei_text =>
+      'Ab jetzt schaut nur noch der Nachtportier auf das Gerät.';
+
+  @override
+  String get hotel_andere => 'Andere Schlüssel';
+
+  @override
+  String get hotel_vorlesen => 'Lies das laut vor';
+
+  @override
+  String get hotel_aufloesung => 'Auflösung, nur für dich';
+
+  @override
+  String get hotel_abhaken => 'Hake ab, was sie herausgefunden haben';
+
+  @override
+  String get hotel_wink_vor => 'Einen Wink vorlesen';
+
+  @override
+  String get hotel_geloest_knopf => 'Gelöst!';
+
+  @override
+  String get hotel_aufgeben => 'Auflösen';
+
+  @override
+  String hotel_runde_geschafft(int n) {
+    return 'Gelöst mit $n Fragen';
+  }
+
+  @override
+  String hotel_runde_verraten(int n) {
+    return 'Nach $n Fragen verraten';
+  }
+
+  @override
+  String get hotel_urteil_1 => 'Hellwach! Herr Leise zieht die Mütze.';
+
+  @override
+  String get hotel_urteil_2 => 'Gut gefragt. Die Tür geht auf.';
+
+  @override
+  String get hotel_urteil_3 => 'Es hat gedauert, aber die Nacht ist ja lang.';
+
+  @override
+  String get hotel_urteil_4 => 'Diesmal behält Herr Leise den Schlüssel.';
+
+  @override
+  String get hotel_vorlesen_loesung => 'Jetzt lies allen vor, wie es war';
+
+  @override
+  String get hotel_naechster_portier => 'Nächster Nachtportier';
+
+  @override
+  String get hotel_heute => 'Heute Nacht erzählt';
+
+  @override
+  String get hotel_bild =>
+      'Hinter dem Pult steht ein kleiner Nachtportier mit Schnurrbart und Mütze, hinter ihm das Schlüsselbrett.';
+
+  @override
+  String get hotel_glocke => 'Die Glocke läuten';
+
+  @override
+  String get hotel_glocke_1 => 'Ich stehe doch direkt vor Ihnen.';
+
+  @override
+  String get hotel_glocke_2 => 'Bitte leise. Das Haus schläft.';
+
+  @override
+  String get hotel_glocke_3 => 'Die Glocke ist für Notfälle. Und für Kinder.';
+
+  @override
+  String get hotel_glocke_4 =>
+      'Jetzt ist die Katze wach. Sie wird es Ihnen nachtragen.';
+
+  @override
+  String get gesucht_titel => 'Gesucht!';
+
+  @override
+  String get gesucht_unter =>
+      'Eine Person sieht nicht, was auf ihrer Stirn steht. Alle anderen schon.';
+
+  @override
+  String get gesucht_1 => 'Handy an die Stirn, das Glas zu den anderen.';
+
+  @override
+  String get gesucht_2 =>
+      'Deine Bande beschreibt, was darauf steht. Ohne das Wort selbst zu sagen.';
+
+  @override
+  String get gesucht_3 => 'Erraten? Nicken. Zu schwer? Kopf in den Nacken.';
+
+  @override
+  String get gesucht_1_pc =>
+      'Eine Person setzt sich mit dem Rücken zum Bildschirm.';
+
+  @override
+  String get gesucht_3_pc =>
+      'Erraten? Pfeil nach rechts. Zu schwer? Pfeil nach links.';
+
+  @override
+  String get gesucht_faecher => 'Welche Schubladen sind dabei?';
+
+  @override
+  String get gesucht_alle => 'Alle';
+
+  @override
+  String get gesucht_keine => 'Mindestens eine Schublade muss offen sein.';
+
+  @override
+  String get gesucht_banden => 'Wie viele Banden?';
+
+  @override
+  String get gesucht_banden_eine => 'Alle zusammen';
+
+  @override
+  String gesucht_banden_n(int n) {
+    return '$n Banden';
+  }
+
+  @override
+  String get gesucht_banden_text =>
+      'Teilt euch auf, wie ihr mögt. Tippt auf eine Bande, und sie heißt anders.';
+
+  @override
+  String get gesucht_banden_text_eine =>
+      'Eine Bande gegen die eigene Bestleistung. Das geht schon zu zweit.';
+
+  @override
+  String get gesucht_zeit => 'Zeit je Runde';
+
+  @override
+  String get gesucht_runden => 'Runden je Bande';
+
+  @override
+  String get gesucht_auftraege => 'Sonderaufträge';
+
+  @override
+  String get gesucht_auftraege_text =>
+      'Vor manchen Runden gibt es einen. Wer ihn annimmt, bekommt für jeden Treffer zwei Punkte.';
+
+  @override
+  String get gesucht_los => 'An die Wand damit';
+
+  @override
+  String gesucht_best(int n) {
+    return 'Bestleistung: $n';
+  }
+
+  @override
+  String get gesucht_neu => 'Noch nie geöffnet';
+
+  @override
+  String get gesucht_art_erklaeren => 'Beschreiben';
+
+  @override
+  String get gesucht_art_vormachen => 'Vormachen, ohne zu reden';
+
+  @override
+  String get gesucht_art_geraeusche => 'Nur Geräusche';
+
+  @override
+  String get gesucht_art_mienen => 'Nur mit dem Gesicht';
+
+  @override
+  String gesucht_dran(String bande) {
+    return '$bande sind dran';
+  }
+
+  @override
+  String get gesucht_dran_alle => 'Ihr seid dran';
+
+  @override
+  String get gesucht_dran_text =>
+      'Wer aus der Bande hat eine Stirn frei? Sucht euch zusammen eine Schublade aus.';
+
+  @override
+  String gesucht_runde(int n, int von) {
+    return 'Runde $n von $von';
+  }
+
+  @override
+  String get gesucht_schublade => 'Eure Schublade';
+
+  @override
+  String get gesucht_auftrag => 'Sonderauftrag';
+
+  @override
+  String get gesucht_auftrag_an => 'Angenommen. Jeder Treffer zählt doppelt.';
+
+  @override
+  String get gesucht_auftrag_aus =>
+      'Antippen und annehmen: Jeder Treffer zählt doppelt.';
+
+  @override
+  String get gesucht_auftrag_stumm =>
+      'Hier gibt es keinen. Geredet wird in dieser Schublade nicht.';
+
+  @override
+  String get gesucht_start => 'Ich bin bereit';
+
+  @override
+  String get gesucht_anlegen => 'Handy an die Stirn';
+
+  @override
+  String get gesucht_anlegen_text =>
+      'Es geht los, sobald es still und aufrecht steht.';
+
+  @override
+  String get gesucht_ohne => 'Lieber tippen';
+
+  @override
+  String get gesucht_wegsehen => 'Nicht hinsehen!';
+
+  @override
+  String get gesucht_richtig => 'Richtig!';
+
+  @override
+  String get gesucht_weiter => 'Weiter';
+
+  @override
+  String get gesucht_zeitum => 'Zeit!';
+
+  @override
+  String gesucht_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: '$n Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_treffer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Treffer',
+      one: 'Ein Treffer',
+      zero: 'Kein Treffer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gesucht_note_0 => 'Spurlos verschwunden. Kommt vor.';
+
+  @override
+  String get gesucht_note_1 => 'Eine erste heiße Spur.';
+
+  @override
+  String get gesucht_note_2 => 'Auf frischer Tat ertappt.';
+
+  @override
+  String get gesucht_note_3 => 'So etwas sieht man auf dem Revier selten.';
+
+  @override
+  String get gesucht_note_4 => 'Das ganze Revier steht auf und klatscht.';
+
+  @override
+  String get gesucht_neubest => 'Neue Bestleistung in dieser Schublade!';
+
+  @override
+  String get gesucht_pruefen => 'Stimmt alles? Tippt an, was anders war.';
+
+  @override
+  String get gesucht_nichts =>
+      'Kein einziger Begriff. Das war eine sehr ruhige Runde.';
+
+  @override
+  String get gesucht_eintragen => 'Ins Protokoll';
+
+  @override
+  String get gesucht_stand => 'Zwischenstand';
+
+  @override
+  String get gesucht_pause => 'Kurze Pause';
+
+  @override
+  String get gesucht_pause_text => 'Die Uhr steht. Niemand guckt auf das Wort!';
+
+  @override
+  String get gesucht_weiterspielen => 'Weiter geht es';
+
+  @override
+  String get gesucht_runde_aus => 'Runde beenden';
+
+  @override
+  String get gesucht_ende => 'Aufgehängt!';
+
+  @override
+  String get gesucht_ende_text =>
+      'Der neue Steckbrief hängt. Antippen zeigt ihn groß, von dort könnt ihr ihn verschicken.';
+
+  @override
+  String get gesucht_nochmal => 'Noch ein Spiel';
+
+  @override
+  String get gesucht_steckbrief => 'Gesucht';
+
+  @override
+  String gesucht_wegen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'wegen $n Treffern an einem Abend',
+      one: 'wegen eines einzigen Treffers',
+      zero: 'wegen auffälliger Unauffälligkeit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gesucht_und(String a, String b) {
+    return '$a und $b';
+  }
+
+  @override
+  String get gesucht_alle_wir => 'Die ganze Bande';
+
+  @override
+  String gesucht_spezialitaet(String fach) {
+    return 'Spezialität: $fach';
+  }
+
+  @override
+  String gesucht_zuletzt(String wo) {
+    return 'Zuletzt gesehen: $wo';
+  }
+
+  @override
+  String get gesucht_belohnung => 'Belohnung';
+
+  @override
+  String get gesucht_stempel => 'Auf freiem Fuß';
+
+  @override
+  String get gesucht_teilen => 'Steckbrief verschicken';
+
+  @override
+  String get gesucht_bande_0 => 'Klinkenputzer';
+
+  @override
+  String get gesucht_bande_1 => 'Langfinger';
+
+  @override
+  String get gesucht_bande_2 => 'Leisetreter';
+
+  @override
+  String get gesucht_bande_3 => 'Spürnasen';
+
+  @override
+  String get gesucht_bande_4 => 'Plaudertaschen';
+
+  @override
+  String get gesucht_bande_5 => 'Nachteulen';
+
+  @override
+  String get gesucht_bande_6 => 'Schlitzohren';
+
+  @override
+  String get gesucht_bande_7 => 'Kichererbsen';
+
+  @override
+  String get gesucht_umstellen => 'Anders spielen';
+
+  @override
+  String get gesucht_zeile =>
+      'Handy an die Stirn, und alle anderen reden mit Händen und Füßen. Nicken heißt richtig, Kopf in den Nacken heißt weiter.';
+
+  @override
+  String get gesucht_marke => 'Ab zwei Leuten, ein Gerät';
+
+  @override
+  String gesucht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Steckbriefe hängen schon',
+      one: 'Ein Steckbrief hängt schon',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get kino_kurbel => 'Kurbel';
 
   @override

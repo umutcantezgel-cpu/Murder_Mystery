@@ -10,6 +10,8 @@ import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
 import '../bunterabend/stand.dart';
 import '../geruecht/stand.dart';
+import '../gesucht/stand.dart';
+import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
 import '../stummfilm/stand.dart';
 import '../unruh/stand.dart';
@@ -774,8 +776,20 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Hotel Sonderbar“: welche Schlüssel golden sind, und was in der Runde schon erzählt wurde.
+  Hotelstand get hotel => Hotelstand(switch (_get('hotel')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('hotel', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// „Gesucht!“: Bestleistungen je Schublade und welche Begriffe hier schon jemand auf der Stirn hatte.
+  Gesuchtstand get gesucht => Gesuchtstand(switch (_get('gesucht')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('gesucht', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh und dem Kinoklavier. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Kinoklavier, dem Hotel Sonderbar und „Gesucht!“. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -794,6 +808,8 @@ class MetaStore extends ChangeNotifier {
       geruecht.sterne,
       unruh.alleSterne,
       kino.alleSterne,
+      hotel.alleSterne,
+      gesucht.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

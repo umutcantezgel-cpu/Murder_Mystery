@@ -24,6 +24,11 @@ import 'package:mordakte/geruecht/seite.dart';
 import 'package:mordakte/geruecht/teile.dart' show Geruechtekueche;
 import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
+import 'package:mordakte/gesucht/gesucht_seite.dart';
+import 'package:mordakte/gesucht/vorrat.dart';
+import 'package:mordakte/hotel/hotel_seite.dart';
+import 'package:mordakte/hotel/nachtpult.dart';
+import 'package:mordakte/hotel/vorrat.dart';
 import 'package:mordakte/augenzeuge/gesicht.dart';
 import 'package:mordakte/augenzeuge/tischrunde.dart';
 import 'package:mordakte/augenzeuge/vorrat.dart';
@@ -324,6 +329,41 @@ void main() {
       }
       expect(find.byType(Tischrunde), findsOneWidget);
       await w.laufe(const Duration(milliseconds: 600));
+    });
+    // Die drei Kissen, nach zwei Fragen: Mehr als ein Schrank ist noch nicht verraten.
+    motiv('hotel', (w) async {
+      final vorrat = (await w.t.runAsync(() => Hotelvorrat.laden(sprache)))!;
+      await w.zeige(HotelSeite(zurueck: '/', vorrat: vorrat));
+      w.t.state<HotelSeiteState>(find.byType(HotelSeite)).nimm(1);
+      await w.laufe(const Duration(milliseconds: 600));
+      for (final i in const [0, 1]) {
+        w.t.state<NachtpultState>(find.byType(Nachtpult)).frage(i);
+        await w.laufe(const Duration(seconds: 1));
+      }
+    });
+    // Der frische Steckbrief der Klinkenputzer.
+    motiv('gesucht', (w) async {
+      final (vorrat, leute) = (await w.t.runAsync(() async => (await Gesuchtvorrat.laden(sprache), await Alibivorrat.laden(sprache))))!;
+      await w.zeige(GesuchtSeite(zurueck: '/', vorrat: vorrat, leute: leute, heute: 6, saat: 1));
+      Future<void> tippe(String key, [int danach = 300]) async {
+        final f = find.byKey(ValueKey(key));
+        await w.t.ensureVisible(f);
+        await w.laufe(const Duration(milliseconds: 100));
+        await w.t.tap(f);
+        await w.laufe(Duration(milliseconds: danach));
+      }
+
+      await tippe('gesucht-runden-1');
+      await tippe('gesucht-los');
+      for (final treffer in const [14, 9]) {
+        await tippe('gesucht-bereit-los', 3900);
+        for (var i = 0; i < treffer; i++) {
+          await tippe('gesucht-richtig', 600);
+        }
+        await tippe('gesucht-pause');
+        await tippe('gesucht-abbruch');
+        await tippe('gesucht-eintragen', 800);
+      }
     });
     // Was aus der Gräfin in der Badewanne geworden ist, steht morgen in der Zeitung.
     motiv('geruecht', (w) async {

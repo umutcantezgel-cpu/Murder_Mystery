@@ -331,6 +331,30 @@ class AkteStil {
     sigel: 'GR',
   );
 
+  /// Hotel Sonderbar: Weinrot wie die Uniform des Nachtportiers, Messing und die grüne Lampe.
+  static const hotel = AkteStil(
+    id: 'hotel',
+    akzent: Color(0xFFF0B750),
+    akzentHell: Color(0xFFFFE6AC),
+    hintergrund: Color(0xFF6E1F2C),
+    nacht: Color(0xFF18080C),
+    signal: Color(0xFFCB4630),
+    akzent2: Color(0xFF6FC29B),
+    sigel: 'HS',
+  );
+
+  /// Gesucht!: Kork und Packpapier wie die Wand mit den Steckbriefen, dazu das Grün der Schreibtischlampe.
+  static const gesucht = AkteStil(
+    id: 'gesucht',
+    akzent: Color(0xFFFFCF66),
+    akzentHell: Color(0xFFFFEBB8),
+    hintergrund: Color(0xFF8E4C17),
+    nacht: Color(0xFF190D05),
+    signal: Color(0xFF1C7A68),
+    akzent2: Color(0xFF9CCB7A),
+    sigel: 'GE',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -489,6 +513,8 @@ class AkteStil {
         'unruh' => unruh,
         'stummfilm' => stummfilm,
         'geruecht' => geruecht,
+        'hotel' => hotel,
+        'gesucht' => gesucht,
         _ => kerzenmessing,
       };
 

@@ -644,6 +644,8 @@ flutter:
     - content/augenzeuge/
     - content/bunterabend/
     - content/geruecht/
+    - content/gesucht/
+    - content/hotel/
     - content/unruh/
     - content/zeitung/
     - content/puppenhaus/

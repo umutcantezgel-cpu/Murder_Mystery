@@ -269,6 +269,36 @@ class Programm {
     );
   }
 
+  /// „Hotel Sonderbar“: das nächste Zimmer beim Nachtportier, daneben das Pult für die ganze Runde.
+  Filmtitel _hotel(BuildContext context, L l, MetaStore meta) {
+    final zimmer = meta.hotel.bekannte;
+    return Filmtitel(
+      id: 'hotel',
+      titel: l.hotel_titel,
+      zeile: l.hotel_zeile,
+      marke: l.hotel_marke,
+      spielen: () => context.go(Routes.hotel),
+      spielenText: l.hotel_hin,
+      ansehen: () => context.go(Routes.hotelRunde),
+      ansehenText: l.hotel_in_runde,
+      vermerk: zimmer == 0 ? null : l.hotel_plakat_stand(zimmer),
+    );
+  }
+
+  /// „Gesucht!“: Handy an die Stirn, beliebig viele Leute.
+  Filmtitel _gesucht(BuildContext context, L l, MetaStore meta) {
+    final spiele = meta.gesucht.spiele;
+    return Filmtitel(
+      id: 'gesucht',
+      titel: l.gesucht_titel,
+      zeile: l.gesucht_zeile,
+      marke: l.gesucht_marke,
+      spielen: () => context.go(Routes.gesucht),
+      spielenText: l.gesucht_los,
+      vermerk: spiele == 0 ? null : l.gesucht_plakat_stand(spiele),
+    );
+  }
+
   /// „Das Gerücht“: stille Post mit Buntstiften, an einem Gerät oder jeder am eigenen.
   Filmtitel _geruecht(BuildContext context, L l, MetaStore meta) {
     final spiele = meta.geruecht.spiele;
@@ -354,7 +384,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_unruh(context, l, meta), _bunterabend(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_gesucht(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];
