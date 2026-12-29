@@ -455,6 +455,9 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
 
   /// Wohin der verfolgte Gefallen gerade zeigt.
   Wegzeichen? get _ziel {
+    if (leben.besuch case final wer?) {
+      if (leute[wer] case final l? when l.zuSehen) return Wegzeichen(wer, l.x, l.y, Handlungsbild.sprechen, laufen: true);
+    }
     if (leben.faelle.verfolgt) return _fallziel;
     final g = leben.verfolgt, s = g == null ? null : leben.schrittVon(g);
     if (s == null || s.ohneZeichen || !leben.alle(s.wenn)) return null;

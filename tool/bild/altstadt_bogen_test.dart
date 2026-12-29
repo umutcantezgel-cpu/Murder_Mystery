@@ -47,7 +47,7 @@ void main() {
       stand
         ..tag = int.parse(tag)
         ..zeit = int.parse(zeit);
-      if (was.startsWith('buch') || was == 'buero') {
+      if (was.startsWith('buch') && !was.startsWith('buch5') || was == 'buero') {
         stand
           ..offen.addAll({for (final g in stadt.gefallen.take(4)) g.id: 0})
           ..erledigt.addAll([for (final g in stadt.gefallen.skip(4).take(9)) g.id])
@@ -164,7 +164,12 @@ void main() {
           case [final b] when b.startsWith('buch'):
             p.seite.auf(Auflagenart.notizbuch);
             await p.warte();
-            await p.tippe('blatt-${b.substring(4)}');
+            await p.tippe('blatt-${b[4] == '5' ? 0 : b[4]}');
+            // buch1.berta: Berta aufgeschlagen, dazu ihre erste Geschichte.
+            if (b.length > 6) {
+              await p.tippe('wer-${b.substring(6)}');
+              await p.tippe('geschichte-${p.seite.leben!.stand.gehoert.firstWhere((g) => g.startsWith(b.substring(6)))}');
+            }
         }
         for (var i = 0; i < 12; i++) {
           await t.pump(const Duration(milliseconds: 33));

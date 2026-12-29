@@ -16650,6 +16650,48 @@ abstract class L {
   /// **'Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.'**
   String get altstadt_keine_gefallen;
 
+  /// Leere rechte Seite im Notizbuch, Blatt Leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir links jemanden aus. Hier steht dann, was du schon weißt.'**
+  String get altstadt_buch_leute;
+
+  /// Leere rechte Seite im Notizbuch, Blatt Fotos.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.'**
+  String get altstadt_buch_fotos;
+
+  /// Person im Notizbuch, von der man noch nichts gehört hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.'**
+  String get altstadt_buch_noch_nichts;
+
+  /// Leere rechte Seite im Notizbuch, Blatt Gefallen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier trägst du ein, was geschafft ist.'**
+  String get altstadt_buch_nichts_erledigt;
+
+  /// Knopf im Notizbuch: Der Detektiv geht zu dieser Person.
+  ///
+  /// In de, this message translates to:
+  /// **'Hingehen'**
+  String get altstadt_hingehen;
+
+  /// Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Du willst zu {wer}.'**
+  String altstadt_besuch(String wer);
+
+  /// Überschrift über den Geschichten einer Person im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du gehört hast'**
+  String get altstadt_buch_gehoert;
+
   /// Dieser Gefallen steht oben im Bild (Bildschirmleser).
   ///
   /// In de, this message translates to:

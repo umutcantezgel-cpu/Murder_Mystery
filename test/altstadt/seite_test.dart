@@ -163,7 +163,7 @@ void main() {
       // Im Notizbuch liegt der Fall gleich oben. Wer nicht passt, wird gestrichen.
       p.seite.notizbuch();
       await p.warte();
-      expect(find.byType(Fallblatt), findsOneWidget);
+      expect(find.byType(Fallblatt), findsNWidgets(2), reason: 'links die Hinweise, rechts die Verdächtigen');
       final weg = f.verdaechtige.firstWhere((w) => w != f.taeter);
       await p.tippe('verdacht-$weg');
       expect(f.gestrichen, {weg});

@@ -47,6 +47,7 @@ class GameView extends StatefulWidget {
     this.stumm = false,
     this.ersteSchritte = false,
     this.wem,
+    this.losgehen,
   });
 
   final GameSession session;
@@ -92,6 +93,9 @@ class GameView extends StatefulWidget {
   /// Name der Person, der man hier hinterhergehen soll, für den Hinweis dazu.
   final String? wem;
 
+  /// Meldet er sich, geht die Figur zum Ziel ([MordakteGame.geheZumZiel]).
+  final Listenable? losgehen;
+
   /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
   final FocusNode? fokus;
 
@@ -126,7 +130,10 @@ class _GameViewState extends State<GameView> {
     _joy.addListener(_onJoy);
     MFokus.alsSzene(_focus);
     HardwareKeyboard.instance.addHandler(_verirrteTaste);
+    widget.losgehen?.addListener(_losgehen);
   }
+
+  void _losgehen() => _game.geheZumZiel();
 
   /// Die Einblendung der Seite ([MordakteGame.wartet]).
   Animation<double>? _einblendung;
@@ -172,6 +179,10 @@ class _GameViewState extends State<GameView> {
       ..sichtRand = widget.sichtRand
       ..umgebung = widget.umgebung;
     if (old.regung != widget.regung) _game.ruehre();
+    if (old.losgehen != widget.losgehen) {
+      old.losgehen?.removeListener(_losgehen);
+      widget.losgehen?.addListener(_losgehen);
+    }
     if (!identical(old.session, widget.session)) {
       final prev = _game;
       _game = _createGame(widget.session);
@@ -201,6 +212,7 @@ class _GameViewState extends State<GameView> {
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_verirrteTaste);
+    widget.losgehen?.removeListener(_losgehen);
     _longPress?.cancel();
     _einblendung?.removeStatusListener(_eingeblendet);
     _joy.removeListener(_onJoy);

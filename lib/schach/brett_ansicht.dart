@@ -19,6 +19,7 @@ class Schachbrett extends StatefulWidget {
     this.onZug,
     this.rat,
     this.onGewaehlt,
+    this.ruht = false,
     required this.beschreibung,
     required this.name,
     required this.verwandeln,
@@ -38,6 +39,9 @@ class Schachbrett extends StatefulWidget {
 
   /// Eine eigene Figur wurde in die Hand genommen.
   final ValueChanged<Figur>? onGewaehlt;
+
+  /// E, Eingabe und Leertaste gelten gerade nicht dem Brett, sondern dem, was daneben steht.
+  final bool ruht;
 
   /// Für Bildschirmleser: das ganze Brett und jede Figur auf ihrem Feld.
   final String beschreibung;
@@ -145,7 +149,7 @@ class SchachbrettState extends State<Schachbrett> with SingleTickerProviderState
       if (e is! KeyDownEvent) return KeyEventResult.handled;
       if (dx != 0) {
         setState(() => _wahl = dx == s ? [..._wahl.skip(1), _wahl.first] : [_wahl.last, ..._wahl.take(_wahl.length - 1)]);
-      } else if (_druck(k)) {
+      } else if (druck(k)) {
         _ziehe(_wahl.first);
       } else {
         setState(_lass);
@@ -163,7 +167,8 @@ class SchachbrettState extends State<Schachbrett> with SingleTickerProviderState
       return KeyEventResult.handled;
     }
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
-    if (_druck(k)) {
+    if (druck(k)) {
+      if (widget.ruht) return KeyEventResult.ignored;
       if (!_mitTasten) {
         setState(() => _mitTasten = true);
       } else {
@@ -178,7 +183,8 @@ class SchachbrettState extends State<Schachbrett> with SingleTickerProviderState
     return KeyEventResult.ignored;
   }
 
-  static bool _druck(LogicalKeyboardKey k) => k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.keyE || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.numpadEnter;
+  /// Eine Taste, mit der man etwas anfasst.
+  static bool druck(LogicalKeyboardKey k) => k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.keyE || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.numpadEnter;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
