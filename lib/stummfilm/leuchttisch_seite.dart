@@ -321,7 +321,7 @@ class LeuchttischSeiteState extends State<LeuchttischSeite> {
                     SizedBox(
                       width: w,
                       height: w * 0.75 + 4,
-                      child: _Einzelbild(key: ValueKey('tisch-bild-$i'), bild: b[i], nr: i + 1, gewaehlt: i == _zeigt, neu: _stand == _Stand.fertig && i >= _t.schnitt && i < _t.schnitt + _t.fehlt, onTap: () => _tippe(i)),
+                      child: Einzelbild(key: ValueKey('tisch-bild-$i'), bild: b[i], nr: i + 1, gewaehlt: i == _zeigt, neu: _stand == _Stand.fertig && i >= _t.schnitt && i < _t.schnitt + _t.fehlt, onTap: () => _tippe(i)),
                     ),
                 ],
               ),
@@ -331,9 +331,12 @@ class LeuchttischSeiteState extends State<LeuchttischSeite> {
 }
 
 /// Ein Bild im Streifen, mit Löchern an beiden Rändern.
-class _Einzelbild extends StatelessWidget {
-  const _Einzelbild({super.key, required this.bild, required this.nr, required this.gewaehlt, required this.neu, required this.onTap});
+class Einzelbild extends StatelessWidget {
+  const Einzelbild({super.key, required this.bild, required this.nr, required this.gewaehlt, this.neu = false, this.drauf, required this.onTap});
   final ui.Image bild;
+
+  /// Was noch auf dem Bild sitzt.
+  final CustomPainter? drauf;
   final int nr;
   final bool gewaehlt, neu;
   final VoidCallback onTap;
@@ -350,7 +353,7 @@ class _Einzelbild extends StatelessWidget {
             child: CustomPaint(
               painter: const _Loecher(),
               foregroundPainter: gewaehlt || neu ? _Rand(gewaehlt ? const Color(0xFFFFA24A) : const Color(0xFFFFF3D6)) : null,
-              child: Padding(padding: const EdgeInsets.fromLTRB(3, 11, 3, 11), child: ClipRRect(borderRadius: BorderRadius.circular(3), child: RawImage(image: bild, fit: BoxFit.cover, width: double.infinity, height: double.infinity))),
+              child: Padding(padding: const EdgeInsets.fromLTRB(3, 11, 3, 11), child: ClipRRect(borderRadius: BorderRadius.circular(3), child: CustomPaint(foregroundPainter: drauf, child: RawImage(image: bild, fit: BoxFit.cover, width: double.infinity, height: double.infinity)))),
             ),
           ),
         ),

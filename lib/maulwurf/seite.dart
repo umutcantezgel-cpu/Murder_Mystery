@@ -671,7 +671,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
               sofort: MediaQuery.disableAnimationsOf(context),
               onOffen: () {
                 if (_offen || !mounted) return;
-                Klang.instanz.spiele(gut ? 'kap_zuendholz' : 'regung_geschirr', laut: 0.7);
+                Klang.instanz.spiele(gut ? 'streichholz' : 'regung_geschirr', laut: 0.7);
                 setState(() => _offen = true);
                 _sage(_wort(), nach: const Duration(milliseconds: 600));
               },

@@ -27119,6 +27119,256 @@ abstract class L {
   /// **'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.'**
   String get handgriff_scherenschnitt_tipp;
 
+  /// Ein in Wellen zerschnittenes Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den zerschnittenen Bogen wieder zusammen.'**
+  String get handgriff_kerbzettel_auftrag;
+
+  /// Lose Papierstücke liegen auf einem Tuch
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Stück an seinen Platz. Antippen dreht es.'**
+  String get handgriff_kerbzettel_los;
+
+  /// Ein Papierstück liegt am falschen Platz
+  ///
+  /// In de, this message translates to:
+  /// **'Hier greifen die Wellen nicht ineinander.'**
+  String get handgriff_kerbzettel_passtnicht;
+
+  /// Ein Papierstück liegt am richtigen Platz, aber verdreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh es erst richtig herum. Antippen genügt.'**
+  String get handgriff_kerbzettel_verdreht;
+
+  /// Ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch und eine Jahreszahl
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.'**
+  String get handgriff_kerbzettel_faecher;
+
+  /// Das Papier ist älter als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu hell. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_hell;
+
+  /// Das Papier ist jünger als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu dunkel. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_dunkel;
+
+  /// Steht statt einer Jahreszahl auf einem Blatt des Fächers, höchstens sechs Buchstaben
+  ///
+  /// In de, this message translates to:
+  /// **'jetzt'**
+  String get handgriff_kerbzettel_jetzt;
+
+  /// Alle Stücke liegen richtig
+  ///
+  /// In de, this message translates to:
+  /// **'So gehört es zusammen.'**
+  String get handgriff_kerbzettel_ganz;
+
+  /// Tipp beim Zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.'**
+  String get handgriff_kerbzettel_tipp;
+
+  /// Tipp beim Vergleichen der Papierfarbe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.'**
+  String get handgriff_kerbzettel_tippfarbe;
+
+  /// Halbe Sätze auf Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zu jeder linken Hälfte die rechte.'**
+  String get handgriff_haelften_auftrag;
+
+  /// Lose Papierhälften liegen da
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine lose Hälfte neben eine linke. Dann lies laut.'**
+  String get handgriff_haelften_los;
+
+  /// Ein Satz, wie er auf dem zusammengelegten Papier steht, in Anführungszeichen
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String handgriff_haelften_satz(String satz);
+
+  /// Jede Hälfte hat einen Platz, jetzt wird geprüft
+  ///
+  /// In de, this message translates to:
+  /// **'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.'**
+  String get handgriff_haelften_kette;
+
+  /// Einige Hälften passen nicht zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.'**
+  String get handgriff_haelften_spalt;
+
+  /// Alle Hälften passen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Spalt mehr. Jeder Satz ist wieder ganz.'**
+  String get handgriff_haelften_ganz;
+
+  /// Tipp bei den halben Sätzen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_haelften_tipp;
+
+  /// Mit einer alten Rechenmaschine Rechnungen prüfen
+  ///
+  /// In de, this message translates to:
+  /// **'Rechne nach, bis du den Fehler findest.'**
+  String get handgriff_kurbelrechner_auftrag;
+
+  /// Eine Zeile auf einer Rechnung, etwa: 11 Kisten zu je 12,02 €
+  ///
+  /// In de, this message translates to:
+  /// **'{stueck} {ware} zu je {preis}'**
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  );
+
+  /// Was auf einer Rechnung als bezahlt steht
+  ///
+  /// In de, this message translates to:
+  /// **'bezahlt: {summe}'**
+  String handgriff_kurbelrechner_bezahlt(String summe);
+
+  /// Von Hand auf eine Rechnung geschrieben: So viel wurde zu wenig bezahlt
+  ///
+  /// In de, this message translates to:
+  /// **'fehlt: {summe}'**
+  String handgriff_kurbelrechner_fehlt(String summe);
+
+  /// Vier Rechnungen liegen neben einer Rechenmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Leg eine Rechnung vor die Maschine. Antippen genügt.'**
+  String get handgriff_kurbelrechner_los;
+
+  /// Was auf der Rechenmaschine als Nächstes zu tun ist: dazuzählen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}}.'**
+  String handgriff_kurbelrechner_vor(String zahl, int mal);
+
+  /// Was auf der Rechenmaschine als Nächstes zu tun ist: abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}} rückwärts.'**
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal);
+
+  /// Hinweis für alle, die sonst sehr oft kurbeln müssten
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.'**
+  String get handgriff_kurbelrechner_schlitten;
+
+  /// Die Kurbel der Rechenmaschine blockiert
+  ///
+  /// In de, this message translates to:
+  /// **'Da sperrt sie. Weniger als nichts kann sie nicht.'**
+  String get handgriff_kurbelrechner_klemmt;
+
+  /// Eine Rechnung ist geprüft und richtig
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt genau. Die nächste.'**
+  String get handgriff_kurbelrechner_stimmt;
+
+  /// Die Anfangsmenge ist eingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'So voll war es am Anfang. Jetzt wird abgezogen.'**
+  String get handgriff_kurbelrechner_voll;
+
+  /// Die Summe einer Rechnung ist höher als der bezahlte Betrag
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.'**
+  String get handgriff_kurbelrechner_mehr;
+
+  /// Die falsche Rechnung ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist der Fehler.'**
+  String get handgriff_kurbelrechner_ganz;
+
+  /// Auf einer Leiter an einer dunklen Bücherwand entlangfahren
+  ///
+  /// In de, this message translates to:
+  /// **'Such das richtige Buch.'**
+  String get handgriff_buecherwand_auftrag;
+
+  /// Eine Bücherwand, davor eine Leiter auf Rollen mit einer Laterne
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Leiter, oder tipp dorthin, wo du hinwillst.'**
+  String get handgriff_buecherwand_los;
+
+  /// Der Titel eines Buchs in Anführungszeichen, sobald man es aus dem Regal zieht
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“'**
+  String handgriff_buecherwand_titel(String titel);
+
+  /// Das gesuchte Buch steckt fest
+  ///
+  /// In de, this message translates to:
+  /// **'Es klemmt. Zieh noch einmal.'**
+  String get handgriff_buecherwand_klemmt;
+
+  /// Das gesuchte Buch ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist es.'**
+  String get handgriff_buecherwand_ganz;
+
+  /// Tipp: In welchem Regal das Buch steht
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Regal steht es. Das Schild leuchtet.'**
+  String get handgriff_buecherwand_tipp;
+
+  /// Tipp: Vor dem gesuchten Buch fehlt der Staub
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.'**
+  String get handgriff_buecherwand_staub;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Buch ohne Titel. Es schweigt darüber.'**
+  String get handgriff_buecherwand_leer_a;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Zahlen. Jemand hat sie alle nachgezählt.'**
+  String get handgriff_buecherwand_leer_b;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr schwer, sehr klug, sehr leer.'**
+  String get handgriff_buecherwand_leer_c;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:
@@ -34270,6 +34520,162 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ende'**
   String get kino_eigen_ende;
+
+  /// No description provided for @kino_drehtag.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehtag {nr}'**
+  String kino_drehtag(int nr);
+
+  /// No description provided for @kino_dreh_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vilmas Film'**
+  String get kino_dreh_titel;
+
+  /// No description provided for @kino_dreh_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Frühling 1929. Vilma steht hinter der Leinwand und bewegt ihre Figuren nach Gehör: Was du spielst, entscheidet, was sie tun. In jeder Szene stecken drei verschiedene Filme.'**
+  String get kino_dreh_text;
+
+  /// No description provided for @kino_dreh_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn alle zwölf Buchstaben beisammen sind, dreht hier jemand einen eigenen Film. Und du führst Regie, vom Klavier aus.'**
+  String get kino_dreh_zu;
+
+  /// No description provided for @kino_dreh_klappen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Klappen gedreht'**
+  String kino_dreh_klappen(int n, int von);
+
+  /// No description provided for @kino_dreh_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehtag {nr}: {titel}'**
+  String kino_dreh_weiter(int nr, String titel);
+
+  /// No description provided for @kino_dreh_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Premiere noch einmal'**
+  String get kino_dreh_wieder;
+
+  /// No description provided for @kino_dreh_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehbuch, Seite {nr}'**
+  String kino_dreh_seite(int nr);
+
+  /// No description provided for @kino_dreh_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Was spielst du?'**
+  String get kino_dreh_frage;
+
+  /// No description provided for @kino_dreh_szene.
+  ///
+  /// In de, this message translates to:
+  /// **'Szene {s}, Klappe {k}'**
+  String kino_dreh_szene(int s, int k);
+
+  /// No description provided for @kino_dreh_wie.
+  ///
+  /// In de, this message translates to:
+  /// **'So stand es im Drehbuch'**
+  String get kino_dreh_wie;
+
+  /// No description provided for @kino_dreh_anders.
+  ///
+  /// In de, this message translates to:
+  /// **'Stand nicht im Drehbuch'**
+  String get kino_dreh_anders;
+
+  /// No description provided for @kino_dreh_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gedreht'**
+  String get kino_dreh_offen;
+
+  /// No description provided for @kino_dreh_nimm.
+  ///
+  /// In de, this message translates to:
+  /// **'Die nehmen wir'**
+  String get kino_dreh_nimm;
+
+  /// No description provided for @kino_dreh_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Klappe'**
+  String get kino_dreh_noch;
+
+  /// No description provided for @kino_zuviel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Bild zu viel'**
+  String get kino_zuviel;
+
+  /// No description provided for @kino_zuviel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem dieser Bilder sitzt jemand, der im Drehbuch nicht vorkommt.'**
+  String get kino_zuviel_text;
+
+  /// No description provided for @kino_zuviel_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Bild spielen alle mit, die mitspielen sollen.'**
+  String get kino_zuviel_nein;
+
+  /// No description provided for @kino_zuviel_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Bild'**
+  String get kino_zuviel_hier;
+
+  /// No description provided for @kino_zuviel_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Da sitzt er'**
+  String get kino_zuviel_ja;
+
+  /// No description provided for @kino_zuviel_ja_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{nr, plural, one{Ein Vogel aus schwarzem Papier. Das erste Bild für das Daumenkino.} other{Schon wieder der Vogel. Bild {nr} für das Daumenkino.}}'**
+  String kino_zuviel_ja_text(int nr);
+
+  /// No description provided for @kino_daumenkino.
+  ///
+  /// In de, this message translates to:
+  /// **'Daumenkino'**
+  String get kino_daumenkino;
+
+  /// No description provided for @kino_daumenkino_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 12 Bildern'**
+  String kino_daumenkino_text(int n);
+
+  /// No description provided for @kino_daumenkino_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchblättern'**
+  String get kino_daumenkino_los;
+
+  /// No description provided for @kino_wer_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war es?'**
+  String get kino_wer_frage;
+
+  /// No description provided for @kino_wer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?'**
+  String get kino_wer_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

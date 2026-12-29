@@ -622,6 +622,40 @@ def handgriff(d, b, felder, kapitel):
             # `+reihe` mit den Namen auf dem Foto von links, mit Kommas, und einem `?` dort, wo jemand fehlt
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'faecher', 'ganz', 'zuerst', 'zuletzt', 'stueck') and szene['handgriff'] == 'kerbzettel':
+            if t.typ != 'stueck':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            # `+stueck jahr=1891` (0: erst jetzt), `# Was darauf steht`, was man beim Anlegen denkt, `! ` was man denkt, wenn man das Jahr kennt
+            stueck = {'text': titel(t)}
+            if 'jahr' in t.werte:
+                stueck['jahr'] = int(t.werte['jahr'])
+            for feld, zeichen in (('sagt', ''), ('dazu', '!')):
+                if z := t.worte_text(zeichen):
+                    stueck[feld] = zusammen(d, z)
+            szene.setdefault('stuecke', []).append(stueck)
+            continue
+        if t.typ in ('anfang', 'stimmt', 'fehlt', 'ganz', 'zettel') and szene['handgriff'] == 'kurbelrechner':
+            # `+zettel stueck=11 preis=1202 bezahlt=13220` mit `# Fracht` und darunter `Kisten`. Statt `bezahlt=` auch `voll=600`: So viel war es einmal
+            if t.typ == 'zettel':
+                szene.setdefault('zettel', []).append({'titel': titel(t), 'ware': zusammen(d, zeilen)} | {k: int(v) for k, v in t.werte.items()})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'klemmt', 'gefunden', 'ganz', 'fach') and szene['handgriff'] == 'buecherwand':
+            # `+fach` mit `# Schild`, darin je Buch ein `++band` (das gesuchte `++band gesucht=0`) mit `# Titel` und darunter, was man denkt, wenn man es herauszieht
+            if t.typ == 'fach':
+                szene.setdefault('faecher', []).append({'name': titel(t), 'baende': [{'titel': titel(u)} | ({'text': zusammen(d, z)} if (z := u.worte_text('')) else {}) | {k: int(v) for k, v in u.werte.items()} for u in t.kinder]})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
+            # `+paar` mit `# linke Hälfte` und darunter der rechten
+            if t.typ == 'paar':
+                szene.setdefault('paare', []).append({'links': titel(t), 'rechts': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1159,6 +1193,23 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'scherenschnitt':
         if szene.get('motiv') not in ('hedda', 'katze', 'ente', 'teekanne', 'glocke', 'fisch', 'tanne', 'schluessel') or 'reihe' in szene and szene['reihe'].count('?') != 1:
             raise Fehler(f'Zeile {b.nr}: `$ motiv` aus scherenmotive.dart, und in `+reihe` genau ein `?`')
+    if szene['handgriff'] == 'kerbzettel':
+        jahre = [int(j) for j in szene.get('jahre', '').split(',') if j]
+        if not 2 <= len(szene.get('stuecke', ())) <= 9 or any('jahr' in s and s['jahr'] not in jahre for s in szene['stuecke']):
+            raise Fehler(f'Zeile {b.nr}: zwei bis neun `+stueck`, und jedes `jahr=` steht auch in `$ jahre`')
+    if szene['handgriff'] == 'kurbelrechner':
+        w = szene.get('zettel', [])
+        if not 1 <= len(w) <= 6 or sum('voll' in z or z.get('bezahlt', z['stueck'] * z['preis']) != z['stueck'] * z['preis'] for z in w) != 1:
+            raise Fehler(f'Zeile {b.nr}: ein bis sechs `+zettel`, und auf genau einem fehlt etwas (`bezahlt=` weniger als `stueck` mal `preis`, oder `voll=`)')
+        if any(z['preis'] > 99999 or z.get('bezahlt', 0) > min(99999, z['stueck'] * z['preis']) or z['stueck'] > 999 or z['stueck'] * z['preis'] > z.get('voll', 9999999) for z in w):
+            raise Fehler(f'Zeile {b.nr}: Die Maschine hat oben fünf Stellen und unten sieben, und niemand hat zu viel bezahlt')
+    if szene['handgriff'] == 'buecherwand':
+        w = szene.get('faecher', [])
+        nummern = sorted(b_['gesucht'] for f in w for b_ in f['baende'] if 'gesucht' in b_)
+        if not 2 <= len(w) <= 7 or not nummern or nummern != list(range(len(nummern))) or any(len(f['baende']) > 2 * szene.get('reihen', 5) for f in w):
+            raise Fehler(f'Zeile {b.nr}: zwei bis sieben `+fach`, darin höchstens zwei `++band` je Reihe, und die gesuchten zählen `gesucht=0`, `gesucht=1` …')
+    if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
+        raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

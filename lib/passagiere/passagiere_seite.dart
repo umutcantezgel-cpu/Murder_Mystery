@@ -27,6 +27,7 @@ import 'schiff.dart';
 import 'seekarte.dart';
 import 'stand.dart';
 import 'station.dart';
+import 'stimme.dart';
 import 'tafel.dart';
 import 'teile.dart';
 import 'tisch.dart';
@@ -363,7 +364,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
   @override
   Widget build(BuildContext context) => MZurueck(
     onZurueck: _zurueck,
-    child: AkteThema(akte: 'passagiere', child: Builder(builder: _inhalt)),
+    child: AkteThema(akte: 'passagiere', child: Kapitaensstimme(child: Builder(builder: _inhalt))),
   );
 
   Wetter get _einzelwetter => abend!.tisch.vorgabe.seekrank > 0 ? Wetter.sturm : Wetter.klar;
@@ -680,7 +681,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (i, a) in s.absaetze.indexed) Padding(padding: const EdgeInsets.only(bottom: 12), child: i == 0 ? Kapitaenswort(a) : Blatt(rand: const Color(0xFF1F2E4A), child: Text(a, style: papierschrift(context, plus: 1)))),
+          for (final (i, a) in s.absaetze.indexed) Padding(padding: const EdgeInsets.only(bottom: 12), child: i == 0 ? Kapitaenswort(a, danach: s.absaetze.sublist(1)) : Blatt(rand: const Color(0xFF1F2E4A), child: Text(a, style: papierschrift(context, plus: 1)))),
         ],
       ),
     );

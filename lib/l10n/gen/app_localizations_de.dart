@@ -16846,6 +16846,185 @@ class LDe extends L {
       'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.';
 
   @override
+  String get handgriff_kerbzettel_auftrag =>
+      'Leg den zerschnittenen Bogen wieder zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_los =>
+      'Zieh ein Stück an seinen Platz. Antippen dreht es.';
+
+  @override
+  String get handgriff_kerbzettel_passtnicht =>
+      'Hier greifen die Wellen nicht ineinander.';
+
+  @override
+  String get handgriff_kerbzettel_verdreht =>
+      'Dreh es erst richtig herum. Antippen genügt.';
+
+  @override
+  String get handgriff_kerbzettel_faecher =>
+      'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.';
+
+  @override
+  String get handgriff_kerbzettel_hell =>
+      'Das Blatt ist zu hell. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_dunkel =>
+      'Das Blatt ist zu dunkel. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_jetzt => 'jetzt';
+
+  @override
+  String get handgriff_kerbzettel_ganz => 'So gehört es zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_tipp =>
+      'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.';
+
+  @override
+  String get handgriff_kerbzettel_tippfarbe =>
+      'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.';
+
+  @override
+  String get handgriff_haelften_auftrag =>
+      'Leg zu jeder linken Hälfte die rechte.';
+
+  @override
+  String get handgriff_haelften_los =>
+      'Zieh eine lose Hälfte neben eine linke. Dann lies laut.';
+
+  @override
+  String handgriff_haelften_satz(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get handgriff_haelften_kette =>
+      'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.';
+
+  @override
+  String get handgriff_haelften_spalt =>
+      'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.';
+
+  @override
+  String get handgriff_haelften_ganz =>
+      'Kein Spalt mehr. Jeder Satz ist wieder ganz.';
+
+  @override
+  String get handgriff_haelften_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
+  String get handgriff_kurbelrechner_auftrag =>
+      'Rechne nach, bis du den Fehler findest.';
+
+  @override
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  ) {
+    return '$stueck $ware zu je $preis';
+  }
+
+  @override
+  String handgriff_kurbelrechner_bezahlt(String summe) {
+    return 'bezahlt: $summe';
+  }
+
+  @override
+  String handgriff_kurbelrechner_fehlt(String summe) {
+    return 'fehlt: $summe';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_los =>
+      'Leg eine Rechnung vor die Maschine. Antippen genügt.';
+
+  @override
+  String handgriff_kurbelrechner_vor(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal Mal',
+      one: 'einmal',
+    );
+    return 'Stell oben $zahl ein und kurble $_temp0.';
+  }
+
+  @override
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal Mal',
+      one: 'einmal',
+    );
+    return 'Stell oben $zahl ein und kurble $_temp0 rückwärts.';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_schlitten =>
+      'Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.';
+
+  @override
+  String get handgriff_kurbelrechner_klemmt =>
+      'Da sperrt sie. Weniger als nichts kann sie nicht.';
+
+  @override
+  String get handgriff_kurbelrechner_stimmt => 'Stimmt genau. Die nächste.';
+
+  @override
+  String get handgriff_kurbelrechner_voll =>
+      'So voll war es am Anfang. Jetzt wird abgezogen.';
+
+  @override
+  String get handgriff_kurbelrechner_mehr =>
+      'Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.';
+
+  @override
+  String get handgriff_kurbelrechner_ganz => 'Da ist der Fehler.';
+
+  @override
+  String get handgriff_buecherwand_auftrag => 'Such das richtige Buch.';
+
+  @override
+  String get handgriff_buecherwand_los =>
+      'Schieb die Leiter, oder tipp dorthin, wo du hinwillst.';
+
+  @override
+  String handgriff_buecherwand_titel(String titel) {
+    return '„$titel“';
+  }
+
+  @override
+  String get handgriff_buecherwand_klemmt => 'Es klemmt. Zieh noch einmal.';
+
+  @override
+  String get handgriff_buecherwand_ganz => 'Da ist es.';
+
+  @override
+  String get handgriff_buecherwand_tipp =>
+      'In diesem Regal steht es. Das Schild leuchtet.';
+
+  @override
+  String get handgriff_buecherwand_staub =>
+      'Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.';
+
+  @override
+  String get handgriff_buecherwand_leer_a =>
+      'Ein Buch ohne Titel. Es schweigt darüber.';
+
+  @override
+  String get handgriff_buecherwand_leer_b =>
+      'Nur Zahlen. Jemand hat sie alle nachgezählt.';
+
+  @override
+  String get handgriff_buecherwand_leer_c =>
+      'Sehr schwer, sehr klug, sehr leer.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 
@@ -21420,4 +21599,107 @@ class LDe extends L {
 
   @override
   String get kino_eigen_ende => 'Ende';
+
+  @override
+  String kino_drehtag(int nr) {
+    return 'Drehtag $nr';
+  }
+
+  @override
+  String get kino_dreh_titel => 'Vilmas Film';
+
+  @override
+  String get kino_dreh_text =>
+      'Frühling 1929. Vilma steht hinter der Leinwand und bewegt ihre Figuren nach Gehör: Was du spielst, entscheidet, was sie tun. In jeder Szene stecken drei verschiedene Filme.';
+
+  @override
+  String get kino_dreh_zu =>
+      'Wenn alle zwölf Buchstaben beisammen sind, dreht hier jemand einen eigenen Film. Und du führst Regie, vom Klavier aus.';
+
+  @override
+  String kino_dreh_klappen(int n, int von) {
+    return '$n von $von Klappen gedreht';
+  }
+
+  @override
+  String kino_dreh_weiter(int nr, String titel) {
+    return 'Drehtag $nr: $titel';
+  }
+
+  @override
+  String get kino_dreh_wieder => 'Die Premiere noch einmal';
+
+  @override
+  String kino_dreh_seite(int nr) {
+    return 'Drehbuch, Seite $nr';
+  }
+
+  @override
+  String get kino_dreh_frage => 'Was spielst du?';
+
+  @override
+  String kino_dreh_szene(int s, int k) {
+    return 'Szene $s, Klappe $k';
+  }
+
+  @override
+  String get kino_dreh_wie => 'So stand es im Drehbuch';
+
+  @override
+  String get kino_dreh_anders => 'Stand nicht im Drehbuch';
+
+  @override
+  String get kino_dreh_offen => 'Noch nicht gedreht';
+
+  @override
+  String get kino_dreh_nimm => 'Die nehmen wir';
+
+  @override
+  String get kino_dreh_noch => 'Noch eine Klappe';
+
+  @override
+  String get kino_zuviel => 'Ein Bild zu viel';
+
+  @override
+  String get kino_zuviel_text =>
+      'Auf einem dieser Bilder sitzt jemand, der im Drehbuch nicht vorkommt.';
+
+  @override
+  String get kino_zuviel_nein =>
+      'Auf diesem Bild spielen alle mit, die mitspielen sollen.';
+
+  @override
+  String get kino_zuviel_hier => 'Auf diesem Bild';
+
+  @override
+  String get kino_zuviel_ja => 'Da sitzt er';
+
+  @override
+  String kino_zuviel_ja_text(int nr) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nr,
+      locale: localeName,
+      other: 'Schon wieder der Vogel. Bild $nr für das Daumenkino.',
+      one: 'Ein Vogel aus schwarzem Papier. Das erste Bild für das Daumenkino.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_daumenkino => 'Daumenkino';
+
+  @override
+  String kino_daumenkino_text(int n) {
+    return '$n von 12 Bildern';
+  }
+
+  @override
+  String get kino_daumenkino_los => 'Durchblättern';
+
+  @override
+  String get kino_wer_frage => 'Wer war es?';
+
+  @override
+  String get kino_wer_text =>
+      'Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?';
 }

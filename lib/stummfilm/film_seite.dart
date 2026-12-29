@@ -10,6 +10,8 @@ import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../ohrenzeuge/band.dart' show Satz;
 import '../stil/stil.dart';
+import 'dreh.dart';
+import 'film.dart';
 import 'filmbild.dart';
 import 'kurbelrad.dart';
 import 'leinwand.dart';
@@ -49,7 +51,7 @@ int? kurbelTaste(LogicalKeyboardKey k) => switch (k) {
 
 /// Ein Abend am Klavier: links die Leinwand, rechts die Walze, bis der Film zu Ende ist.
 class FilmSeite extends StatefulWidget {
-  const FilmSeite({super.key, required this.v, required this.worte, required this.titel, this.schluss, this.frage, required this.onZu, required this.ende});
+  const FilmSeite({super.key, required this.v, required this.worte, required this.titel, this.schluss, this.frage, this.dreh, required this.onZu, required this.ende});
   final Vorstellung v;
   final Kinoworte worte;
 
@@ -61,6 +63,9 @@ class FilmSeite extends StatefulWidget {
 
   /// Was über den Blättern steht, sonst „Welches Blatt passt?“.
   final String? frage;
+
+  /// Beim Dreh für Vilmas Film.
+  final Drehregie? dreh;
   final VoidCallback onZu;
 
   /// Was nach dem letzten Bild statt der Tasten kommt.
@@ -78,7 +83,8 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
   Duration _zuletzt = Duration.zero;
   double _seitBild = 1, _lief = -1;
   Filmbild? _bild;
-  int _bildNr = -1;
+  Szene? _bildSzene;
+  Akt? _zuletztAkt;
 
   Vorstellung get v => widget.v;
 
@@ -116,11 +122,13 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
 
   void _neu() {
     if (!mounted) return;
-    if (v.akt != Akt.blaettern && v.akt != Akt.vorbei && _bildNr != v.nr) {
+    if (v.akt != Akt.blaettern && v.akt != Akt.vorbei && !identical(_bildSzene, v.szene)) {
       _bild?.dispose();
       _bild = Filmbild(v.szene, schaerfe: MediaQuery.devicePixelRatioOf(context) * 1.6);
-      _bildNr = v.nr;
+      _bildSzene = v.szene;
     }
+    if (v.akt != _zuletztAkt && v.akt == Akt.klappe) widget.dreh?.fertig(v.nr, v.zeugnis.last.$1);
+    _zuletztAkt = v.akt;
     if (_bewegt && !_ticker.isActive) {
       _zuletzt = Duration.zero;
       _ticker.start();
@@ -291,12 +299,14 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
                 width: b,
                 height: h,
                 child: switch (v.akt) {
+                  Akt.blaettern when v.dreht => Semantics(liveRegion: true, child: Drehbuchblatt(nr: v.nr + 1, auftrag: v.szenen[v.nr].auftrag, titel: v.nr == 0 ? widget.titel : null)),
+                  Akt.klappe => Klappentafel(szene: v.nr + 1, wievielte: v.gespielt.where((g) => g.$1 == v.nr).length, klappe: v.klappe),
                   Akt.blaettern => Semantics(liveRegion: true, child: Zwischentitel(text: v.szene.karte, oben: v.nr == 0 ? widget.titel : null)),
                   Akt.vorbei => Zwischentitel(text: widget.schluss ?? widget.worte.ende),
                   _ => Semantics(label: v.szene.karte.text, child: Leinwand(v: v, bild: _bild, uhr: _film)),
                 },
               ),
-              Positioned(left: 0, right: 0, bottom: 0, height: kopf, child: Saalreihe(v: v, uhr: _film)),
+              Positioned(left: 0, right: 0, bottom: 0, height: kopf, child: Saalreihe(v: v, uhr: _film, leer: widget.dreh != null && v.dreht && v.szenen.length < 4)),
             ],
           );
         },
@@ -337,7 +347,8 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
           child: Padding(
             padding: EdgeInsets.fromLTRB(weit ? 10 : 4, 0, weit ? 10 : 4, weit ? 10 : 0),
             child: switch (v.akt) {
-              Akt.blaettern => _Pult(v: v, worte: widget.worte, frage: widget.frage, onWahl: _waehle, weit: weit),
+              Akt.klappe => Klappenpult(key: ObjectKey(v.klappe), v: v, klappe: v.klappe, regie: widget.dreh!, weit: weit),
+              Akt.blaettern => _Pult(v: v, worte: widget.worte, frage: v.dreht ? l.kino_dreh_frage : widget.frage, onWahl: _waehle, weit: weit),
               _ when v.pause => _Pause(onWeiter: () => _halte(false), onZu: widget.onZu),
               _ when hoch && v.kurbel != null => Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(flex: 43, child: _rad()), const SizedBox(width: 4), Expanded(flex: 57, child: _klavier(context))]),
               _ => _klavier(context),

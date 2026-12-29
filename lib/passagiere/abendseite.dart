@@ -406,12 +406,12 @@ class AbendseiteState extends State<Abendseite> {
       );
     }
     final p = a.gewaehlt;
-    if (p == null) return Kapitaenswort(_wort ?? (a.stand.gehoert.isEmpty ? l.pass_anfang : l.pass_weiter_tippen));
+    if (p == null) return Kapitaenswort(_wort ?? (a.stand.gehoert.isEmpty ? l.pass_anfang : l.pass_weiter_tippen), einmal: true);
     final saetze = a.saetzeVon(p), passt = a.passt(), wer = a.person(p), gehoert = a.gehoert(p);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_wort case final w?) Padding(padding: const EdgeInsets.only(bottom: 10), child: Kapitaenswort(w)),
+        if (_wort case final w?) Padding(padding: const EdgeInsets.only(bottom: 10), child: Kapitaenswort(w, einmal: true)),
         Row(
           children: [
             Expanded(

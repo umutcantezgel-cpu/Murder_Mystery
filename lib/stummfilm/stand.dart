@@ -27,6 +27,24 @@ class Kinostand {
   /// Wo ein angefangener Abend stehen blieb: Nummer und Abschnitt.
   (int, int)? get mitten => switch (_j['mitten']) { [final num a, final num b] => (a.toInt(), b.toInt()), _ => null };
 
+  /// Vilmas Film: bis zu welchem Drehtag alles erzählt ist, und wo ein angefangener stehen blieb.
+  int get drehFertig => switch (_j['dreh']) { final num n => n.toInt(), _ => 0 };
+  (int, int)? get drehMitten => switch (_j['drehMitten']) { [final num a, final num b] => (a.toInt(), b.toInt()), _ => null };
+
+  Map<String, Object?> get _klappen => switch (_j['klappen']) { final Map<Object?, Object?> m => m.cast(), _ => const {} };
+
+  /// Alle Blätter, mit denen die Szene schon gedreht wurde. Das letzte ist im Film.
+  List<String> klappen(int tag, int szene) => switch (_klappen['$tag.$szene']) { final List<Object?> l => [for (final x in l) if (x is String) x], _ => const [] };
+  int klappenAm(int tag) => [for (final e in _klappen.entries) if (e.key.startsWith('$tag.') && e.value is List) (e.value! as List).length].fold(0, (a, b) => a + b);
+
+  void merkeKlappe(int tag, int szene, String blatt) => _setze({'klappen': {..._klappen, '$tag.$szene': [...klappen(tag, szene).where((b) => b != blatt), blatt]}});
+
+  void merkeDrehstelle(int nr, int abschnitt) {
+    if (nr > drehFertig) _setze({'drehMitten': [nr, abschnitt]});
+  }
+
+  void merkeDrehtag(int nr) => _setze({'dreh': math.max(drehFertig, nr), 'drehMitten': null});
+
   int get stufe => switch (_j['stufe']) { final num n => n.toInt().clamp(1, 3), _ => 2 };
   bool get geduldig => _j['geduldig'] == true;
   bool get selbst => _j['selbst'] == true;

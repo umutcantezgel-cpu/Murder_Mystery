@@ -17,8 +17,6 @@ const Map<String, Klangbild> spielKlang = {
   '/augenzeuge/runde': _augenzeuge,
   '/geruecht': _geruecht,
   '/geruecht/runde': _geruecht,
-  '/maulwurf': _maulwurf,
-  '/maulwurf/runde': _maulwurf,
   '/gesucht': Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null),
   gesuchtAnDerStirn: Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.26, spannung: 0.4, atmosphaere: null),
   // Die Kormoran: am Tag an Deck, abends im Speisesaal. Da wird gelesen und nachgedacht, darum leise.
@@ -26,6 +24,8 @@ const Map<String, Klangbild> spielKlang = {
   passagiereAmTisch: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersaal', pausen: true),
   passagiereImSturm: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_dampfersturm', pausen: true),
   passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
+  '/maulwurf': _maulwurf,
+  '/maulwurf/runde': _maulwurf,
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,

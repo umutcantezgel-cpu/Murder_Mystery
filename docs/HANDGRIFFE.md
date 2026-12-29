@@ -1014,6 +1014,67 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `buecherwand`: auf der Leiter
+
+Eine Wand voller Bücher, davor eine Leiter auf Rollen, an der eine Laterne hängt. Ziehen schiebt die Leiter und lässt einen steigen, Antippen fährt von
+selbst hin und zieht das Buch heraus. Zu sehen und zu greifen ist nur, was nah an der Laterne ist. Die Rücken tragen Titel, und bei jedem Buch denkt man sich
+etwas. Vor dem gesuchten fehlt auf dem Brett der Staub, und es klemmt: dreimal ziehen. Regeln: `buecherwand_spiel.dart`, Bilder: `bild/buecherwand.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `faecher` | zwei bis sieben Regale: `name` (Messingschild, höchstens 15 Zeichen, darf leer sein) und `baende` mit `titel`, `text` (was man denkt), `gesucht` (0, 1, 2 …: in dieser Reihenfolge), `bild` (was am Schluss auf der Seite zu sehen ist, ein Motiv aus `scherenschnitt`, sonst ein Baum) |
+| `reihen` | 3 bis 6 Bretter, sonst 5. Je Regal passen höchstens zwei Bücher mit Titel auf ein Brett |
+| `fragen` | bei mehreren gesuchten: was oben als Auftrag steht, eins je Buch |
+| `streifen` | `true`: Zum Schluss segelt ein Papierstreifen aus dem Buch |
+| `saat`, `start` | wie die Bücher stehen, und wo die Leiter anfangs steht (0 bis 100) |
+| `anfang`, `klemmt`, `gefunden`, `ganz` | Texte am Anfang, beim Ziehen am richtigen Buch, wenn noch eins fehlt, und am Schluss |
+
+## `kurbelrechner`: die Rechenmaschine
+
+Eine Maschine ohne Strom. Oben stellt man mit fünf Schiebern eine Zahl ein, jede Umdrehung der Kurbel zählt sie unten dazu, rückwärts zieht sie ab, und
+steht der Schlitten eine Stelle weiter, zählt eine Umdrehung zehn. Davor liegen Rechnungen. Auf genau einer steht weniger als bezahlt, als es kosten müsste:
+Ist die richtige Summe im Fenster, zieht man das Bezahlte ab, und übrig bleibt, was fehlt. Wer gut schätzt, muss nicht jede nachrechnen. Weniger als nichts
+geht nicht, dann sperrt die Kurbel. Mit `voll` statt `bezahlt` steht daneben eine Flasche, die mit jeder Umdrehung leerer wird. Regeln:
+`kurbelrechner_spiel.dart`, Bilder: `bild/kurbelrechner.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zettel` | eins bis sechs: `titel`, `ware` (etwa „Kisten“), `stueck`, `preis`, `bezahlt`. Statt `bezahlt` auch `voll`: So viel war es am Anfang, und `stueck` mal `preis` geht davon weg |
+| `komma`, `geld` | Stellen hinter dem Komma (Preise dann in Cent) und das Zeichen dazu |
+| `heute` | mit `voll`: wo der Kreidestrich auf der Flasche ist |
+| `farbe`, `marke` | Lack und Name der Maschine |
+| `anfang`, `stimmt`, `fehlt`, `ganz` | am Anfang, wenn eine Rechnung aufgeht, wenn sie es nicht tut (oder die Flasche voll ist), und am Schluss |
+
+## `haelften`: Schnitt an Schnitt
+
+Links liegen halbe Sätze auf einem Leuchttisch, rechts oder darunter lose die anderen Hälften. Man legt jede an eine linke und liest gleich, was jetzt
+dasteht, auch wenn es Unsinn ist. Jeder Schnitt ist ein wenig anders schräg: Passen zwei nicht, bleibt ein Keil offen. Liegt alles beieinander, zieht
+man an der Kette, und unter dem Glas geht das Licht an. Wo es durch den Schnitt fällt, muss die Hälfte zurück, wo nicht, wächst er golden zu, und im
+Papier schließt sich ein Wasserzeichen. Regeln: `haelften_spiel.dart`, Bilder: `bild/haelften.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `paare` | drei bis sechs, je `links` und `rechts`; Anführungszeichen und Pünktchen am Rand stehen nicht auf dem Papier |
+| `schrift` | `hand` (sonst), `maschine` oder `druck` |
+| `saat` | in welcher Reihenfolge die losen Hälften daliegen |
+| `anfang`, `falsch`, `ganz` | am Anfang, wenn nach dem Licht etwas zurückmuss, und wenn alles stimmt |
+
+## `kerbzettel`: in Wellen zerschnitten
+
+Ein alter Bogen, in Wellen zerschnitten, liegt auf einem weißen Tuch. Jeder Schnitt hat an einer Stelle einen Zacken, den es nur dort gibt. Man zieht
+die losen Stücke an ihren Platz und dreht sie durch Antippen. Mit `jahre` kommt danach ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch: Papier
+wird gelb, sobald Licht daran kommt, und über Papier von genau derselben Farbe sieht man das Loch nicht mehr. So bekommt jedes Stück sein Jahr. Am
+Ende geht das Licht aus, die Jahre laufen, und jedes Stück leuchtet auf, wenn es gefunden wird. Regeln: `kerbzettel_spiel.dart`, Bilder:
+`bild/kerbzettel.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stuecke` | zwei bis neun, von links oben: `text` steht darauf, `sagt` denkt man beim Anlegen, `jahr`: seit wann es am Licht ist (`0`: erst jetzt), `dazu` denkt man, wenn man das Jahr kennt |
+| `spalten`, `lose` | wie viele Stücke nebeneinander gehören, und wie viele (die letzten) noch lose sind, sonst alle |
+| `rest`, `wappen`, `gerade` | rechts und unten geht der Bogen noch weiter; auf dem ersten Stück ein Wappen; nichts ist verdreht |
+| `jahre` | freiwillig, die Blätter des Fächers vom ältesten zum neuesten, mit Kommas: `1891,1909,1927,0` |
+| `anfang`, `faecher`, `ganz`, `zuerst`, `zuletzt` | am Anfang, wenn der Fächer kommt, ohne Fächer am Ende, und wenn das erste und das letzte Jahr erreicht ist |
+
 ## `scherenschnitt`: in einem Zug
 
 Ein Bogen schwarzes Papier, darauf mit weißem Stift ein Umriss, und eine Schere. Man fasst sie an und fährt einmal herum. Die Klingen folgen dem

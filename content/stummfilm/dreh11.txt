@@ -1,0 +1,200 @@
+titel Wer war es? // Who Was It?
+folge Elfter Teil: Am Zeiger // Part Eleven: On the Clock Hand
+plakat 2 34
+zuviel 2 tell 22 3 8 6 0.16 0.44 0.46
+
+== davor
+ort strasse
+erzaehler: Mittwoch, der fünfte Juni. Die Kastanien haben fertig geblüht, und es fehlen noch vier Szenen. // Wednesday, the fifth of June. The chestnut trees have finished flowering, and there are four scenes still to go.
+ort saal
+kment: Heute wird das aufgeklärt. Ich will wissen, wer in der Nacht mein Haus heizt, meinen Strom zahlt und meine Kassierin zudeckt. // Today we clear this up. I want to know who heats my house at night, pays for my electricity and tucks in my cashier.
+kratochwil: Die Schere rechts. Fischleim und Kölnisch Wasser. Ein Pelzkragen. Ein Kuvert mit Goldrand. Eine Autodecke. // The scissors on the right. Fish glue and eau de cologne. A fur collar. An envelope with a gold edge. A travelling rug.
+leni: Und hinten links atmet jemand. // And someone is breathing at the back, on the left.
+vilma: Erst drehen. Dann fragen. Heute hängt der Kommerzialrat an einem Uhrzeiger, und ich möchte ihn dort nicht warten lassen. // Shooting first. Questions afterwards. Today the Councillor is hanging from a clock hand, and I shouldn't like to keep him waiting there.
+poldi: Im Funkhaus habe ich heute gesagt, ich hätte die Masern. // Today I told the radio station I have the measles.
+
+== danach
+ort saal
+erzaehler: Nach der letzten Klappe sagt niemand etwas. Ganz hinten links schnäuzt sich jemand, sehr leise, in etwas sehr Teures. // After the last take nobody says a word. At the very back, on the left, someone blows his nose, very quietly, into something very expensive.
+kment: So. Und jetzt an den Leuchttisch. Alle. Auch Reihe zehn. // Right. And now to the light table. Everyone. That includes row ten.
+
+== wer melzer
+novotny Novotny? Er war es, der die Schritte gezählt hat. Und eine Schere erkennt er nur, wenn er sich hineinsetzt. // Novotny? He was the one who counted the steps. And he only recognises scissors when he sits on them.
+poldi Poldi ist Rechtshänder, das stimmt. Aber er hätte einen Hund gemacht. Und er hätte dabei gepfiffen. // Poldi is right-handed, that is true. But he would have made a dog. And he would have whistled.
+kalmus Dr. Kalmus? Er hätte unter jeden Vogel vierzig Zeilen geschrieben. // Dr. Kalmus? He would have written forty lines under every bird.
+melzer Kölnisch Wasser, Goldrand, ein Pelz und ein Chauffeur. Und jemand hat einmal zu ihm gesagt: Schneiden Sie ihr einen Vogel. // Eau de cologne, a gold edge, a fur and a chauffeur. And someone once told him: cut her a bird.
+kratochwil Herr Kratochwil hat die Bilder gefunden. Und er würde nie, niemals einen Film beim Einlegen verkanten. // Mr. Kratochwil found the pictures. And he would never, ever put a film in crooked.
+edison Edison war jede Nacht dabei. Er weiß alles. Er sagt nur nichts, er ist bestochen worden. Mit einem Pelzkragen. // Edison was there every night. He knows everything. He just isn't talking, he has been bribed. With a fur collar.
+
+== schluss
+ort leuchttisch
+erzaehler: Er kommt nach vorn. Ohne Kragen sieht er kleiner aus. An jedem Finger der rechten Hand klebt ein Pflaster. // He comes forward. Without his collar he looks smaller. There is a plaster on every finger of his right hand.
+kment: Herr Direktor. // Director.
+melzer: Zehntausend Figuren, habe ich immer gesagt. Mit diesen Händen. Ich habe keine einzige geschnitten. Sie wissen das ja. // Ten thousand figures, I always said. With these hands. I never cut a single one. But you know that.
+melzer: Im Dezember hat Frau Kment gesagt: Schneiden Sie ihr einen Vogel. Ich bin heimgegangen und habe es versucht. Es ist eine Kartoffel geworden. // In December Mrs. Kment said: cut her a bird. I went home and I tried. It turned out as a potato.
+leni: Und warum in der Nacht? // And why at night?
+melzer: Bei Tag hätte mir jemand zusehen können. // In the daytime someone might have watched me.
+vilma: Wie viele waren es? // How many were there?
+melzer: Eintausendzweihundertsechs. Die meisten sind bei mir zu Hause. Man kann bei mir nicht mehr sitzen. // One thousand two hundred and six. Most of them are at home. There is nowhere left to sit.
+vilma: Und warum? // And why?
+melzer: Ich wollte nur wissen, ob ich es kann. // I only wanted to know whether I could do it.
+erzaehler: Vilma Sárkány hält den elften Vogel gegen das Licht. Sie lässt sich Zeit. // Vilma Sárkány holds the eleventh bird up to the light. She takes her time.
+vilma: Nein. Sie können es nicht. Aber der hier kann fliegen. // No. You can't. But this one can fly.
+melzer: Den Vertrag habe ich auch zerschnitten. Paragraf sieben ist ein Flügel geworden. Es ist wirklich sehr guter Karton. // I cut up the contract as well. Paragraph seven turned into a wing. It really is very good card.
+vilma: In der letzten Szene fehlt mir noch ein Vogel. Bis zum zweiundzwanzigsten. Und nehmen Sie die Schere andersherum. Der Grat gehört nach innen. // I still need a bird for the last scene. By the twenty-second. And turn the scissors round. The burr belongs on the inside.
+
+== szene dach nacht
+auftrag Der Kommerzialrat sucht seinen Schatten. Er hat eine Kerze, einen Schlafrock und keine Ahnung von Dächern. // The Councillor is looking for his shadow. He has a candle, a dressing gown and no idea about rooftops.
+karte Einer, der alles hatte, ging etwas suchen, das er nie bemerkt hatte. // A man who had everything went looking for something he had never noticed.
+laenge 60
+figur konsul -0.12 > ohne
+ding kerze -0.12
+0-60 konsul haelt kerze
+ding katze 0.8
+blende konsul
+klappe stufe
+kurz Schritt für Schritt // Step by Step
+sagt Mir ist beim Schieben kalt geworden. Ein Schritt, ein Ziegel. Ein Schritt, kein Ziegel. Im Kasten. // I went cold while I was pushing. One step, one tile. One step, no tile. In the can.
+gut
+2-14 konsul schleicht x 0.2
+! 15 diele
+15 konsul erschrickt
+20-30 konsul schleicht x 0.4
+30 konsul horcht
+! 36 ding_schnitt
+36 konsul erschrickt
+38 katze x 0.8
+40-48 katze x 1.2
+44 konsul winkt
+50-58 konsul schleicht x 0.6
+klappe mondschein
+kurz Lieber Mond // Dear Moon
+sagt Jetzt redet er mit dem Mond. Und er verbeugt sich. Vor mir hat er sich noch nie verbeugt, und ich habe ihn geschnitten. // Now he is talking to the moon. And he bows. He has never once bowed to me, and I was the one who cut him.
+2-18 konsul geht x 0.36
+18 konsul fuehlt
+24 konsul verbeugt
+32 konsul sitzt
+38-46 katze x 0.5
+44 konsul weint
+52 konsul fuehlt
+klappe hummel
+kurz Der Kater war schneller // The Cat Was Faster
+sagt Die Katze jagt ihn über drei Dächer! Edison sitzt neben mir und tut, als kenne er sie nicht. // The cat chases him across three roofs! Edison is sitting next to me, pretending not to know her.
+2-10 konsul geht x 0.4
+8-14 katze x 0.56
+14 konsul erschrickt
+16-24 konsul laeuft x 0.1
+18-26 katze x 0.24
+26-32 konsul springt x 0.4 y 0.4
+32-36 konsul springt x 0.6 y 0
+30-38 katze x 0.46
+38-46 konsul laeuft x 0.86
+40-48 katze x 0.72
+48-56 konsul klettert y 0.36
+52 katze x 0.8
+
+== szene turm lila
+auftrag Er rutscht ab und hängt am Zeiger der Turmuhr. Es ist fünf vor zwölf. Und jemand sieht es. // He slips and hangs from the hand of the tower clock. It is five to twelve. And someone sees it.
+karte Um zwölf wird der Schatten am kürzesten. Aber noch war es nicht zwölf. // At noon a shadow is at its shortest. But it was not noon yet.
+laenge 64
+figur konsul 0.52 y 0.52 ohne
+figur schatten=konsul -0.12 schatten
+blende konsul
+klappe tell
+kurz In letzter Sekunde // At the Last Second
+sagt Er hat ihn! Er hat ihn! Entschuldigen Sie, ich habe diese Szene selbst geschrieben, ich weiß auch nicht, was ich habe. Im Kasten. // He has got him! He has got him! Forgive me, I wrote this scene myself, I don't know what has come over me. In the can.
+gut
+0 konsul haengt
+2-12 schatten laeuft x 0.3
+12 schatten erschrickt
+14-28 schatten klettert x 0.42 y 0.4
+! 30 turmglocke
+30 konsul haengt dreh 20
+34-38 konsul faellt y 0.36 dreh 0
+38 schatten greift
+40 konsul haengt x 0.5 y 0.34
+44-56 konsul klettert x 0.36 y 0
+44-56 schatten klettert x 0.5 y 0
+56 konsul sitzt
+58 schatten fuehlt
+klappe gewitter
+kurz Der Blitz // Lightning
+sagt Nein, nein, nein! Er fällt! Und dann fängt er ihn doch, unten, mit den Armen, die er gar nicht hat. Ich muss mich setzen. // No, no, no! He is falling! And then he does catch him, down below, in the arms he hasn't even got. I must sit down.
+regen 0-64
+0 konsul haengt
+4-14 schatten laeuft x 0.34
+! 16 donner
+16 konsul haengt dreh 30
+18 schatten erschrickt
+24-30 schatten laeuft x 0.52
+! 32 donner
+32-40 konsul faellt y 0.1 dreh 60
+36 schatten greift
+40 schatten traegt
+44-48 konsul liegt y 0 dreh 0
+48 schatten kniet
+56 konsul fuehlt
+58 schatten weint
+klappe schwanensee
+kurz Als wäre es leicht // As If It Weighed Nothing
+sagt Er holt ihn herunter wie eine Tänzerin. Hundert Kilo Kommerzialrat, und er schwebt. Wie haben Sie das gemacht? // He brings him down like a ballerina. Sixteen stone of Councillor, and he floats. How did you do that?
+0 konsul haengt
+4-18 schatten geht x 0.36
+18 schatten verbeugt
+22-32 schatten springt x 0.44 y 0.4
+32-48 konsul fliegt x 0.6 y 0.1
+32-48 schatten fliegt x 0.44 y 0.06
+48-52 konsul steht y 0
+48-52 schatten steht y 0
+54 konsul verbeugt <
+56 schatten verbeugt >
+
+== szene dach gold
+auftrag Der Morgen danach. Die beiden sitzen nebeneinander auf dem Dach. Keiner ist an den Füßen des anderen festgewachsen. // The morning after. The two of them sit side by side on the roof. Neither is attached to the other's feet.
+karte „Kommen Sie zurück?“ „Nein.“ „Bleiben Sie noch ein bisschen sitzen?“ „Ja.“ // “Will you come back?” “No.” “Will you stay and sit a while?” “Yes.”
+laenge 60
+wurf
+figur konsul 0.42 > ohne
+figur schatten=konsul 0.6 < schatten
+blende schatten
+klappe brief
+kurz Eine Entschuldigung // An Apology
+sagt Er sucht das Wort und findet es nicht, und der andere hilft ihm. So habe ich mir das nicht zu wünschen getraut. // He is looking for the word and can't find it, and the other one helps him out. I hadn't dared to wish for that.
+0 konsul sitzt
+0 schatten sitzt
+8 konsul denkt
+16 konsul zeigt
+22 konsul weint
+26 schatten horcht
+32-38 schatten steht x 0.54
+38 schatten fuehlt
+44 konsul verbeugt
+52 schatten verbeugt
+klappe gymnopedie
+kurz Nebeneinander // Side by Side
+sagt Sie sagen gar nichts. Sie schauen in dieselbe Richtung. Bitte keinen Ton mehr. Im Kasten. // They don't say anything. They look in the same direction. Not another note, please. In the can.
+gut
+0 konsul sitzt
+0 schatten sitzt >
+voegel 14-44
+14 konsul zeigt
+22 konsul sitzt
+26 schatten lauscht >
+nah 32-46 schatten 1.6
+34 schatten sitzt >
+48 konsul fuehlt
+52 schatten fuehlt >
+klappe donau
+kurz Ein Tanz zu zweit // A Dance for Two
+sagt Der Kommerzialrat führt. Nein, jetzt führt der andere. Sie treten sich nicht auf die Füße, sie kennen sich ja. // The Councillor is leading. No, now the other one is. They don't step on each other's feet, they know each other, after all.
+0 konsul sitzt
+0 schatten sitzt
+8 konsul verbeugt
+14 schatten verbeugt
+18-30 konsul tanzt x 0.52
+18-30 schatten tanzt x 0.7
+30-42 konsul tanzt x 0.36
+30-42 schatten tanzt x 0.5
+44-52 schatten tanzt x 0.62
+52 konsul verbeugt
+54 schatten lacht

@@ -1,0 +1,200 @@
+titel Eine Lampe im Pelz // A Lamp in a Fur Collar
+folge Neunter Teil: Die Burg der verlorenen Schatten // Part Nine: The Castle of Lost Shadows
+plakat 2 32
+zuviel 3 tell 26 3 8 5 0.86 0.4 0.44
+
+== davor
+ort strasse
+erzaehler: Donnerstag, der sechzehnte Mai. Übermorgen wird geheiratet. Und in der Nacht ist hinter der Leinwand die Lampe geplatzt. // Thursday, the sixteenth of May. The wedding is the day after tomorrow. And last night the lamp behind the screen burst.
+ort dahinter
+kratochwil: Scherben, sauber zusammengekehrt. Und vor der Tür ein Paket. // Shards, neatly swept up. And a parcel outside the door.
+leni: Eine neue Lampe! Eine viel bessere. Und eingewickelt ist sie in einen Pelzkragen. // A new lamp! A much better one. And it is wrapped in a fur collar.
+kment: Der Kragen kostet mehr als meine erste Reihe. // That collar costs more than my entire front row.
+vilma: Er hat nichts anderes dabeigehabt. Er ist im Hemd heimgegangen, mitten in der Nacht. // He had nothing else with him. He walked home in his shirt, in the middle of the night.
+leni: Wir wissen doch alle, wer es ist. // But we all know who it is.
+vilma: Wir wissen gar nichts. Heute geht es auf eine Burg, mitten in der Nacht, und jetzt habe ich endlich genug Licht für eine Nacht. // We know nothing at all. Today we go to a castle in the middle of the night, and now at last I have enough light for a night.
+
+== danach
+ort saal
+poldi: Leni, ich habe die Ringe. Und ich habe sie auch schon wieder verlegt. // Leni, I have the rings. And I have already mislaid them again.
+novotny: Zweite Reihe, Platz vier. Sie sind vorhin zwischen den Sesseln durchgefallen. Es hat sehr schön geklungen, ein A und ein Cis. // Second row, seat four. They fell between the seats just now. It sounded lovely, an A and a C sharp.
+vilma: Das hier ist für Samstag. Schwarzer Karton. Sie beide, und eine Säge. // This is for Saturday. Black cardboard. The two of you, and a saw.
+leni: Wir halten uns an der Hand. // We are holding hands.
+vilma: Aus einem Stück geschnitten. Das geht nicht mehr auseinander. // Cut from a single piece. It won't come apart again.
+
+== schluss
+ort leuchttisch
+vilma: Er schneidet jetzt jede Feder einzeln. Mit einer Nagelschere, das sieht man an den kleinen Bögen. // He is cutting every feather one by one now. With nail scissors, you can tell by the little curves.
+kratochwil: Das dauert eine ganze Nacht. Für ein einziges Bild. // That takes a whole night. For one single picture.
+vilma: Ja. So lange dauert das. // Yes. That is how long it takes.
+kment: Und Sie haben das zwanzig Jahre gemacht, und oben ist ein anderer Name gestanden. // And you did that for twenty years, with somebody else's name at the top.
+vilma: Heute Nacht hat er es zum ersten Mal ausgerechnet, glaube ich. // Last night he worked it out for the first time, I think.
+
+== szene gasse nacht
+auftrag Der Schattenhändler schleicht mit einem Sack nach Hause. Der Sack bewegt sich. Unser Schatten geht ihm nach. // The shadow dealer creeps home with a sack. The sack is moving. Our shadow follows him.
+karte Woher hatte der Händler nur so viele Schatten? // Where did the dealer get so many shadows?
+laenge 58
+figur uhu -0.12 >
+ding sack -0.12
+0-58 uhu haelt sack
+figur schatten=konsul -0.3 schatten
+blende schatten
+klappe tango
+kurz Der Verfolger // The Pursuer
+sagt Schritt, Schritt, Drehung! Er versteckt sich hinter einem Tango. Das wird man nicht mehr los. Im Kasten. // Step, step, turn! He is hiding behind a tango. You can't get rid of that again. In the can.
+gut
+2-16 uhu schleicht x 0.4
+10-20 schatten schleicht x 0.16
+20 uhu horcht <
+21 schatten steht
+26-36 uhu schleicht x 0.64
+28-38 schatten schleicht x 0.4
+38 uhu erschrickt <
+39 schatten tanzt
+44-54 uhu laeuft x 1.3
+46-56 schatten schleicht x 0.72
+klappe automobil
+kurz Die Verfolgungsjagd // The Chase
+sagt So schnell ist noch nie jemand auf Zehenspitzen gegangen. Mir ist eine Feder vom Uhu abgebrochen. // Nobody has ever tiptoed that fast. I broke a feather off the owl.
+2-10 uhu laeuft x 0.5
+6-14 schatten laeuft x 0.3
+14 uhu erschrickt <
+18-26 uhu laeuft x 0.8
+20-28 schatten laeuft x 0.6
+28-34 uhu laeuft x 0.3
+32-38 schatten laeuft x 0.14
+! 38 tisch_kuebel
+38 uhu springt
+40-50 uhu laeuft x 1.4
+44-55 schatten laeuft x 0.94
+klappe wiegenlied
+kurz Der Sack schläft // The Sack Is Sleeping
+sagt Er wiegt den Sack! Der Händler hat auch einmal klein angefangen. Ich muss aufpassen, sonst wird der mir noch sympathisch. // He is rocking the sack! The dealer started small once, too. I must be careful, or I shall end up liking him.
+2-16 uhu geht x 0.44
+14-26 schatten schleicht x 0.18
+20 uhu fuehlt
+26 uhu sitzt
+32 schatten lauscht
+38 uhu dirigiert
+44-56 uhu geht x 0.8
+48-57 schatten schleicht x 0.4
+
+== szene burg lila
+auftrag Die Burg des Händlers. Auf der Mauer stehen sie alle, Reihe um Reihe: verlorene, vergessene und gestohlene Schatten. // The dealer's castle. Here they all stand on the wall, row upon row: lost, forgotten and stolen shadows.
+karte „Meiner ist beim Umziehen verloren gegangen.“ „Meiner hat nur kurz gewartet.“ // “Mine got lost when we moved house.” “Mine was only waiting for a moment.”
+laenge 62
+figur dame=pfau 0.46 < schatten
+figur langer=kranich 0.62 < schatten
+figur kleiner=spatz 0.76 < schatten
+figur wirt=gaenserich 0.9 < schatten
+figur schatten=konsul -0.12 schatten
+blende dame
+klappe gymnopedie
+kurz Das große Warten // The Great Waiting
+sagt Keiner rührt sich, bis er ihnen die Hand gibt. Einem nach dem anderen. Ich habe noch nie so langsam geschoben. Im Kasten. // None of them stirs until he shakes hands with them. One after the other. I have never pushed so slowly. In the can.
+gut
+2-16 schatten geht x 0.3
+18 schatten verbeugt
+24 dame fuehlt
+26-34 schatten geht x 0.42
+34 langer verbeugt
+40 kleiner winkt
+44 wirt weint
+50 dame lacht
+54 schatten fuehlt
+klappe mondschein
+kurz Der Mond über der Mauer // The Moon Above the Wall
+sagt Der Mond kommt hinter dem Turm hervor, und alle drehen sich hin. Wie Blumen. Das bin ich, im vorigen Winter. // The moon comes out from behind the tower, and they all turn towards it. Like flowers. That is me, last winter.
+licht 20 nacht
+2-14 schatten schleicht x 0.24
+14 schatten horcht
+20 dame steht >
+22 langer steht >
+24 kleiner steht >
+26 wirt steht >
+30 schatten zeigt
+36 dame fuehlt
+38 langer fuehlt
+42 kleiner sitzt
+46 wirt weint
+52 schatten sitzt
+klappe tuerkisch
+kurz Exerzieren // Drill
+sagt Die haben zu lange stillgestanden, jetzt marschieren sie im Kreis und wissen nicht, wohin. Ein sehr kleines Heer. // They have stood still too long, now they are marching in circles and don't know where to go. A very small army.
+2-10 schatten laeuft x 0.3
+10 schatten dirigiert
+14-22 dame geht x 0.7
+14-22 langer geht x 0.86
+14-22 kleiner geht x 0.96
+14-22 wirt geht x 0.5
+24-34 dame geht x 0.4
+24-34 langer geht x 0.54
+24-34 kleiner geht x 0.68
+24-34 wirt geht x 0.86
+! 34 bunt_schlag
+34 kleiner faellt
+36 dame lacht
+40 wirt droht
+44-54 dame tanzt x 0.5
+46 langer tanzt
+50 schatten verbeugt
+
+== szene burg nacht
+auftrag Er macht das Burgtor auf. Draußen wird es hell, und zum ersten Mal seit Jahren weiß jeder, wohin. // He opens the castle gate. Outside it is getting light, and for the first time in years everyone knows where to go.
+karte „Lauft! Irgendwo steht jemand in der Sonne und wundert sich.“ // “Run! Somewhere there is someone standing in the sun and wondering.”
+laenge 60
+licht 24 gold
+figur dame=pfau 0.5 > schatten
+figur langer=kranich 0.34 > schatten
+figur kleiner=spatz 0.2 > schatten
+figur schatten=konsul 0.72 schatten
+figur uhu -0.14 >
+blende schatten
+klappe tell
+kurz Hinaus! // Out!
+sagt Haben Sie gesehen, wie der Kleine umgedreht hat, um den Hut zu holen? Ich auch nicht. Das hat er selbst gemacht. Im Kasten. // Did you see how the little one turned back for his hat? Neither did I. He did that by himself. In the can.
+gut
+2 schatten greift
+! 10 tuer_eisen
+12 schatten zeigt
+16-28 dame laeuft x 1.4
+20-32 langer laeuft x 1.4
+22-30 kleiner laeuft x 0.8
+30-36 kleiner laeuft x 0.3
+38-48 kleiner laeuft x 1.4
+40 schatten lacht
+44-52 uhu laeuft x 0.3
+52 uhu weint
+54 schatten winkt
+klappe erlkoenig
+kurz Der Händler kommt // Here Comes the Dealer
+sagt Der war zu früh dran, und Ihr Klavier hat ihn hereingelassen. Der Kleine hängt jetzt an der Fahnenstange. Wir haben gar keine Fahnenstange! // He came too early, and your piano let him in. The little one is hanging from the flagpole. We haven't even got a flagpole!
+2 schatten greift
+8-18 uhu laeuft x 0.12
+! 18 donner
+18 uhu droht g 1.5
+20 dame erschrickt <
+22-30 kleiner klettert y 0.5
+30 kleiner haengt
+24-32 langer laeuft x 0.6
+34 schatten droht <
+36-44 schatten geht x 0.4 g 1.6
+44 uhu zittert g 1
+48-57 uhu laeuft x -0.3
+50 dame lacht
+54 kleiner winkt
+klappe morgen
+kurz Einer nach dem anderen // One by One
+sagt Jeder gibt ihm die Hand, bevor er geht. Und er bleibt übrig und macht das Licht aus. Das ist ein Wirt. // Everyone shakes his hand before they leave. And he stays behind and turns out the light. That is a proper host.
+2 schatten greift
+10 schatten verbeugt
+14-22 dame geht x 0.6
+22 dame verbeugt
+26-36 dame geht x 1.4
+24-32 langer geht x 0.6
+32 langer verbeugt
+36-46 langer geht x 1.4
+34-42 kleiner geht x 0.62
+42 kleiner winkt
+46-56 kleiner laeuft x 1.3
+50 schatten fuehlt

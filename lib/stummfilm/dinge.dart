@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'kulissen.dart' show Papier;
 import 'schatten.dart' show schnitt;
+import 'vogel.dart';
 
 /// Dinge aus Papier. Was steht, hat seinen Ursprung unten in der Mitte, was man in der
 /// Hand hält, am Griff. `*` davor heißt: Licht statt Schatten.
@@ -73,6 +74,15 @@ List<(Path, double?)> _teile(String id) => _fertig[id] ??= [
 
 /// Malt das Ding [id]. [zeit] in Schlägen: Räder rollen, Flügel schlagen, Trichter zittern.
 void maleDing(Canvas c, String id, Papier p, double zeit, {double fahrt = 0}) {
+  // Der Vogel, der nicht von Vilma ist: im Film ist es immer der letzte.
+  if (id == 'papiervogel') {
+    c.save();
+    c.translate(0, -18);
+    c.scale(0.5, 0.5 * (0.62 + 0.5 * math.sin(zeit * 3).abs()));
+    maleUebungsvogel(c, 12, farbe: p.nah, auge: p.licht);
+    c.restore();
+    return;
+  }
   final farbe = Paint()..isAntiAlias = true;
   if (id == 'vogel') c.scale(1, 0.55 + 0.6 * math.sin(zeit * 9).abs());
   if (id == 'luftschiff' || id == 'boot') c.translate(0, math.sin(zeit * 0.6) * 3);

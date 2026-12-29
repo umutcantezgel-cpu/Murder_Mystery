@@ -1,0 +1,195 @@
+titel Die Schere liegt falsch // The Scissors Are Wrong
+folge Dritter Teil: Anstellung gesucht // Part Three: Position Wanted
+plakat 3 30
+zuviel 1 brief 12 4 8 7 0.13 0.34 0.4
+
+== davor
+ort strasse
+erzaehler: Montag, der fünfundzwanzigste März. Gegenüber wird eine Leuchtschrift aufgehängt. Man sieht sie noch zwei Gassen weiter. // Monday, the twenty-fifth of March. A neon sign is going up across the road. You can see it two streets away.
+ort kassa
+kment: Lichtpalast. So heißt das Haus gegenüber jetzt. Vier Lautsprecher, Klappsitze und ein Portier mit mehr Knöpfen als ich Gäste. // Palace of Light. That is what the house across the road is called now. Four loudspeakers, folding seats and a doorman with more buttons than I have guests.
+leni: Der Portier hat mich gefragt, ob ich hinüber will. Sie zahlen das Doppelte. // The doorman asked me whether I'd like to come over. They pay double.
+kment: Und? // And?
+leni: Ich habe gesagt, ich kann nicht. Ich drehe gerade. // I said I couldn't. I am in the middle of shooting.
+ort dahinter
+vilma: Wer war an meiner Schere? // Who has touched my scissors?
+leni: Niemand. Warum? // Nobody. Why?
+vilma: Ich lege sie links hin. Immer. Seit dreißig Jahren. Heute lag sie rechts. // I put them down on the left. Always. For thirty years. Today they were on the right.
+
+== danach
+ort saal
+kratochwil: Ich habe den letzten Vogel unter die Lupe gelegt. Der Grat vom Schnitt liegt außen. // I have put the last bird under the magnifying glass. The burr of the cut is on the outside.
+kment: Und das heißt? // Which means?
+kratochwil: Rechtshänder. Und nicht sehr geübt. Er schneidet, wie andere Leute Schnitzel schneiden. // Right-handed. And not very practised. He cuts the way other people cut a schnitzel.
+poldi: Ich bin Rechtshänder! Aber ich war es nicht. Ich hätte einen Hund gemacht. // I am right-handed! But it wasn't me. I would have made a dog.
+
+== schluss
+ort leuchttisch
+vilma: Er hat gestern gelernt, dass ein Vogel einen Hals hat. // Yesterday he learned that a bird has a neck.
+leni: Sie sagen er. // You say he.
+vilma: Eine Frau hätte den Tisch danach zusammengekehrt. // A woman would have swept the table afterwards.
+kment: Da kennen Sie meine Schwester nicht. // You haven't met my sister.
+kratochwil: Drei Vögel. Wenn das so weitergeht, haben wir im Sommer einen ganzen Schwarm. // Three birds. If this goes on, we shall have a whole flock by summer.
+
+== szene salon sepia
+auftrag Beim Stellenvermittler. Der Schatten legt sein Zeugnis vor: vierzig Jahre treu, immer dabei, nie im Weg. // At the employment office. The shadow presents his reference: forty years of loyal service, always there, never in the way.
+karte „Was können Sie?“ „Alles, was jemand anderer schon kann.“ // “What can you do?” “Anything someone else can already do.”
+laenge 56
+figur dohle 0.78 <
+ding pult 0.66
+figur schatten=konsul -0.1 schatten
+ding brief 0
+ding lupe 0
+0-56 schatten haelt brief
+0-56 dohle haelt lupe
+blende dohle
+klappe trauermarsch
+kurz Vierzig Jahre // Forty Years
+sagt Jetzt weinen sie beide. Der Vermittler hat auch einen Chef. Man vergisst das immer. // Now they are both weeping. The agent has a boss, too. One always forgets that.
+2-20 schatten geht x 0.4
+20 schatten weint
+24 dohle erschrickt
+28 dohle weint
+38-46 dohle geht x 0.62
+46 dohle fuehlt
+48 schatten fuehlt
+klappe brief
+kurz Das Zeugnis // The Reference
+sagt Wie er das Papier dreht und sucht, wo der Name steht. Da steht keiner! Ich kenne solche Zeugnisse. Im Kasten. // The way he turns the paper over and looks for the name. There isn't one! I know references like that. In the can.
+gut
+2-14 schatten geht x 0.42
+14 schatten verbeugt
+20 schatten zeigt
+22 dohle horcht
+nah 24-34 dohle 1.9
+34 dohle erschrickt
+38 dohle denkt
+44 dohle zeigt >
+46 schatten erschrickt
+50 schatten verbeugt
+klappe entertainer
+kurz Das Vorsprechen // The Audition
+sagt Er macht dem Mann alles nach. Alles! Und der Mann merkt erst beim Niesen, wer hier wen spielt. // He copies everything the man does. Everything! And it takes the man a sneeze to notice who is playing whom.
+2-12 schatten geht x 0.42
+14 dohle winkt
+15 schatten winkt
+20 dohle denkt
+21 schatten denkt
+26 dohle droht
+27 schatten droht
+! 32 eigen_schnief
+32 dohle erschrickt
+33 schatten erschrickt
+38 dohle lacht
+39 schatten lacht
+46 dohle tanzt
+47 schatten tanzt
+
+== szene oper rot
+auftrag Probezeit bei der Ballerina. Sie ist leicht wie eine Feder. Ihr neuer Schatten ist es nicht. // Trial period with the ballerina. She is as light as a feather. Her new shadow is not.
+karte Eine Tänzerin suchte einen Schatten. Er sagte, er lerne schnell. // A dancer was looking for a shadow. He said he was a quick learner.
+laenge 60
+wurf
+figur pfau 0.44 > ohne
+figur schatten=konsul 0.3 schatten
+blende schatten
+klappe schwanensee
+kurz Beinahe leicht // Almost Weightless
+sagt Beim zweiten Sprung war er wirklich leicht. Einen halben Takt lang. Dann hat er daran gedacht. Im Kasten. // On the second leap he really was weightless. For half a bar. Then he thought about it. In the can.
+gut
+0 pfau tanzt
+2 schatten tanzt
+10-18 pfau springt x 0.64 y 0.2
+18-22 pfau springt x 0.72 y 0
+22 pfau verbeugt
+20-26 schatten springt x 0.44 y 0.1
+26-30 schatten faellt x 0.5 y 0
+! 30 bunt_schlag
+30 schatten sitzt
+34 pfau dirigiert <
+38-46 schatten springt x 0.36 y 0.26
+46-50 schatten springt x 0.3 y 0
+50 schatten verbeugt
+52 pfau fuehlt
+klappe cancan
+kurz Der Hinterteil // The Hind Legs
+sagt Das Publikum will nur noch den Schatten sehen. Und jetzt tanzt sie ihm nach! So herum habe ich es nie bedacht. // The audience only wants to see the shadow. And now she is copying him! I never thought of it that way round.
+0 pfau tanzt
+2 schatten tanzt
+! 12 bunt_tusch
+12-20 schatten tanzt x 0.62
+16 pfau droht >
+24 pfau erschrickt
+28 schatten verbeugt
+! 30 bunt_applaus
+32 pfau tanzt
+34 schatten tanzt
+40-50 schatten tanzt x 0.74 g 1.15
+44 pfau lacht
+klappe graf
+kurz Das Gespenst der Oper // The Phantom at the Opera
+sagt Der arme Kerl wollte nur lockerer werden. Jetzt ist er vier Meter groß, und die Ballerina sitzt im Kronleuchter. // The poor fellow only wanted to loosen up. Now he is twelve feet tall, and the ballerina is sitting in the chandelier.
+0 pfau tanzt
+4-20 schatten droht g 1.9
+18 pfau horcht <
+! 22 donner
+22 pfau erschrickt
+26-34 pfau laeuft x 0.8
+34-40 pfau klettert y 0.42
+40 pfau haengt
+42 schatten denkt
+46-54 schatten weint g 1
+
+== szene wald gruen
+auftrag Letzter Versuch: Schatten eines Baums. Man muss nur daliegen. Jemand legt sich hinein und schläft. // Last attempt: a tree's shadow. All you have to do is lie there. Someone lies down in it and goes to sleep.
+karte Der Baum zahlte schlecht, aber er stellte keine Fragen. // The tree paid badly, but it asked no questions.
+laenge 60
+ding baum 0.6
+figur schatten=konsul 0.6 schatten flach 1 g 1.6
+figur lerche -0.12 >
+ding leiter -0.12
+blende lerche
+klappe wiegenlied
+kurz Ein guter Platz // A Good Place
+sagt Zum ersten Mal ist jemand froh, dass er da ist. Hören Sie das? Leni schnieft. Im Kasten. // For the first time someone is glad he is there. Do you hear that? Leni is sniffling. In the can.
+gut
+2-16 lerche geht x 0.34
+16 lerche weint
+20 lerche fuehlt
+24 lerche sitzt
+30 lerche liegt
+34 schatten dirigiert
+40 schatten fuehlt
+voegel 36-60
+klappe hummel
+kurz Es juckt // It Itches
+sagt Eine Hummel! Ich habe gar keine Hummel geschnitten. Das haben alles Ihre Finger gemacht. // A bumblebee! I never cut out a bumblebee. Your fingers did all that.
+ding biene=vogel 1.1 y 0.5 g 0.5
+2-12 lerche geht x 0.34
+4-16 biene x 0.6 y 0.4
+16-24 biene x 0.4 y 0.2
+14 lerche liegt
+18 schatten zittert
+24-32 biene x 0.7 y 0.5
+28 schatten tanzt
+32-40 biene x 0.36 y 0.3
+34 lerche erschrickt
+40-50 lerche laeuft x 1.3
+42-54 biene x 1.4 y 0.4
+46 schatten lacht
+klappe erlkoenig
+kurz Der Baum geht // The Tree Leaves
+sagt Der Baum fällt um! Und er steht noch da, als Schatten von gar nichts. Eigentlich ist das der ganze Film in einem Bild. // The tree is falling over! And he is still there, the shadow of nothing at all. That is really the whole film in one picture.
+regen 0-60
+2-10 lerche laeuft x 0.3
+! 12 donner
+12 lerche erschrickt
+16 schatten zittert
+! 26 donner
+26-34 baum dreh 80 x 0.7
+! 34 hand_scheit
+34-42 lerche laeuft x -0.3
+38-46 schatten steht flach 0 g 1
+48 schatten denkt
+54 schatten fuehlt
+blende schatten

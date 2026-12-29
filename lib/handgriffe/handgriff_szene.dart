@@ -15,6 +15,7 @@ import 'blindekuh.dart';
 import 'blinken.dart';
 import 'blitz.dart';
 import 'brief.dart';
+import 'buecherwand.dart';
 import 'chemie.dart';
 import 'comic.dart';
 import 'daneben.dart';
@@ -33,7 +34,9 @@ import 'funk.dart';
 import 'gebote.dart';
 import 'geraeusche.dart';
 import 'gluehbirnen.dart';
+import 'haelften.dart';
 import 'handgriff.dart';
+import 'kerbzettel.dart';
 import 'kette.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
@@ -41,6 +44,7 @@ import 'knoten.dart';
 import 'knuell.dart';
 import 'kochen.dart';
 import 'krapfen.dart';
+import 'kurbelrechner.dart';
 import 'kurve.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
@@ -212,6 +216,10 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.stoppuhr => Stoppuhr(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.landkarte => Landkarte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.scherenschnitt => Scherenschnitt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kerbzettel => Kerbzettel(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kurbelrechner => Kurbelrechner(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.buecherwand => Buecherwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.milchglas => Milchglas(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
