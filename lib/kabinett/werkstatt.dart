@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
@@ -114,6 +115,7 @@ class Werkstatt {
         'schraffur' => _schraffur(r, s, v),
         'doppellupe' => _doppellupe(r, s, v),
         'augen' => _augen(r, s, v),
+        'steckdosen' => _steckdosen(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -466,6 +468,24 @@ class Werkstatt {
             if (i < fort) ...{'wann': 'damals', 'text': _t(weg[i % weg.length])} else if (i < fort + neu) ...{'wann': 'jetzt', 'text': _t(dazu[i % dazu.length])},
           },
       ]..shuffleMit(r),
+    };
+  }
+
+  /// Eine Leiste, an der schon etwas hängt. Genau zwei von den anderen sind zusammen zu viel, je schwerer, desto knapper.
+  Json _steckdosen(Rng r, int s, Json v) {
+    final je = const [100, 50, 50, 10, 10][s], grenze = r.pick(const [2300, 3000, 3500]), fest = (grenze * (0.36 + 0.14 * r.nextDouble()) / je).round() * je, frei = grenze - fest;
+    // Zwei, die zusammen gerade nicht mehr gehen, und zwei, die mit jedem von ihnen noch gehen.
+    final drueber = je * (1 + r.nextInt(const [4, 4, 3, 6, 3][s])), a = (frei * (0.5 + 0.2 * r.nextDouble()) / je).round() * je, b = frei + drueber - a, klein = math.min(a, b) - drueber;
+    int neben() => math.max(je, klein - je * r.nextInt(const [6, 6, 4, 8, 4][s]));
+    final watt = [a, b, neben(), neben()]..shuffleMit(r), was = ['teekocher', 'kaffee', 'handy', 'verstaerker', 'kette']..shuffleMit(r), texte = v['geraete']! as Json;
+    return {
+      'grenze': grenze,
+      if (s > 1) 'summe': false,
+      for (final w in const ['anfang', 'hell', 'zuviel', 'wieder', 'knall']) w: _t(r.pick(v[w]! as List)),
+      'geraete': [
+        {'id': was[0], 'watt': fest, 'fest': true},
+        for (final (i, w) in watt.indexed) {'id': was[i + 1], 'watt': w, 'text': _t(texte[was[i + 1]])},
+      ],
     };
   }
 

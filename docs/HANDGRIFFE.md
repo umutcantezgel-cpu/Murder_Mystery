@@ -960,6 +960,38 @@ jedem Stück, das stimmt, rückt die Person eine Stufe näher. Regeln: `fragestr
 `bauen.py` rechnet jede Frage durch: Jede braucht eine Antwort, und jede Antwort muss vorkommen können. Steht das Wort `katze` in einem
 Fenster, macht die Katze auf der Treppe die Augen auf. Der erste Tipp zeigt einen Streifen, der zweite zieht ihn richtig.
 
+## `milchglas`: durch eine geschlossene Tür
+
+Man sitzt drinnen und sieht auf die Scheibe der Haustür. Draußen rufen alle durcheinander, und drinnen kommt etwas anderes an. Man schickt
+die Schatten einen nach dem anderen beiseite, bis nur noch der eine dasteht. Dann wischt man die beschlagene Scheibe frei und sieht, wer
+früher dort stand, und flüstert dem Schatten den Satz ins Ohr, der dazu passt. Regeln: `milchglas_spiel.dart`, Bilder: `bild/milchglas.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `schatten` | drei bis sieben, je `id` (Person des Kapitels), `text` (was gerufen wird und was ankommt); mit `wieder` schaut er am Ende noch einmal herein und sagt das |
+| `bleibt` | wer stehen bleibt |
+| `worte` | zwei oder drei Zettel: `text`, einer davon `gut`, die anderen mit `sagt` (warum der Satz nichts nützt) |
+| `anfang`, `falsch`, `allein`, `damals`, `heute`, `stimmt` | was dasteht: am Anfang, wenn man den Falschen wegschickt, vor dem Wischen, beim Blick zurück, danach und zuletzt |
+
+Der Blick zurück zeigt immer das Kind mit den zwei Zöpfen. Es entsteht aus sechzehn kleinen Bildern, eines je Bild des Spiels, damit nichts
+stockt. Der erste Tipp zeigt einen Schatten, der zweite schickt ihn weg; beim Wischen wischt er eine Bahn, am Ende nimmt er einen Zettel weg.
+
+## `steckdosen`: zu viel für eine Leiste
+
+Hinter der Theke hängen Stecker an Kabeln, die wirklich baumeln (`Kabel`, dreizehn kurze Stücke). Man zieht sie in eine alte Leiste oder tippt
+sie an; auf ein Gerät tippen geht auch. Jedes Gerät läuft an, die Leiste wird warm, und auf einem Zettel steht die Rechnung. Gesucht sind genau
+die zwei, die zusammen zu viel waren: Dann knallt es, und es bleibt dunkel. Mit allen dreien knallt es auch, aber dann kommt eine neue
+Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, Bilder: `bild/steckdosen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `grenze` | so viel Watt hält die Leiste aus |
+| `geraete` | fünf, je `id` (zugleich das Bild: `teekocher`, `kaffee`, `handy`, `verstaerker`, `kette`), `watt`, `text` beim ersten Einstecken; eines davon `fest`, das läuft schon |
+| `anfang`, `hell`, `zuviel`, `wieder`, `knall` | was dasteht: am Anfang, wenn zwei sich vertragen, wenn es zu dritt dunkel wird, wenn es wieder hell wird, wenn es die richtigen zwei waren |
+| `summe` | `false`: Der Zettel rechnet nicht mit |
+
+`bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt

@@ -26693,6 +26693,66 @@ abstract class L {
   /// **'Auf diesem Streifen steht noch das falsche Stück.'**
   String get handgriff_fragestreifen_tipp;
 
+  /// Man sieht von innen auf das Milchglas einer Haustür, draußen stehen viele Leute
+  ///
+  /// In de, this message translates to:
+  /// **'Stell dir vor, wie es von drinnen aussieht.'**
+  String get handgriff_milchglas_auftrag;
+
+  /// Erste Hilfe beim Milchglas
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.'**
+  String get handgriff_milchglas_hilfe;
+
+  /// Die Scheibe ist beschlagen, man wischt sie mit dem Finger frei
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch die Scheibe frei.'**
+  String get handgriff_milchglas_wischen;
+
+  /// Auf Zetteln stehen Sätze, einen davon flüstert man dem Menschen hinter der Scheibe ins Ohr
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den richtigen Zettel zum Schatten.'**
+  String get handgriff_milchglas_fluestern;
+
+  /// Tipp beim Milchglas, der Schatten leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hier steht, den versteht man nicht.'**
+  String get handgriff_milchglas_tipp;
+
+  /// Man steckt Geräte in eine alte Steckdosenleiste, bis es dunkel wird
+  ///
+  /// In de, this message translates to:
+  /// **'Was war zusammen zu viel?'**
+  String get handgriff_steckdosen_auftrag;
+
+  /// Erste Hilfe bei der Steckdosenleiste
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.'**
+  String get handgriff_steckdosen_hilfe;
+
+  /// Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stecker war nicht schuld.'**
+  String get handgriff_steckdosen_tipp_raus;
+
+  /// Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stecker gehört dazu.'**
+  String get handgriff_steckdosen_tipp_rein;
+
+  /// Steht klein auf einer Steckdosenleiste
+  ///
+  /// In de, this message translates to:
+  /// **'höchstens {watt} W'**
+  String handgriff_steckdosen_schild(String watt);
+
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///
   /// In de, this message translates to:

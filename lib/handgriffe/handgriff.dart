@@ -29,6 +29,11 @@ enum HandgriffArt {
 
   /// Papierstreifen ziehen, bis die richtige Frage dasteht, und sie jemandem stellen, der alles wörtlich nimmt.
   fragestreifen,
+  /// Von drinnen auf das Milchglas der Haustür sehen: Leute beiseiteschicken, die Scheibe freiwischen, einen Satz flüstern.
+  milchglas,
+
+  /// Stecker mit baumelnden Kabeln in eine alte Leiste stecken, bis es dunkel wird.
+  steckdosen,
 
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,

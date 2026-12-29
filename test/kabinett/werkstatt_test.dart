@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
+import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/blinken_spiel.dart';
 import 'package:mordakte/handgriffe/gebote_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
@@ -246,6 +247,12 @@ void main() {
       expect({for (final d in s.dinge) d.platz}, hasLength(s.dinge.length));
       expect(s.dinge.every((d) => fundstuecke.containsKey(d.was) && d.platz < szene.zahl('felder')), isTrue);
       expect(s.gesucht, isNotEmpty);
+    }
+    for (final (_, _, szene) in alle('steckdosen')) {
+      final s = SteckdosenSpiel(szene), frei = [for (var i = 0; i < s.geraete.length; i++) if (!s.geraete[i].fest) i], fest = s.last;
+      final zuviel = [for (final a in frei) for (final b in frei) if (a < b && fest + s.geraete[a].watt + s.geraete[b].watt > s.grenze) {a, b}];
+      expect(zuviel, [s.loesung], reason: '${szene['grenze']} ${szene['geraete']}');
+      expect(s.geraete.every((g) => g.watt > 0 && (g.fest || g.text.isNotEmpty) && fest + (g.fest ? 0 : g.watt) <= s.grenze), isTrue, reason: '${szene['geraete']}');
     }
     for (final (_, _, szene) in alle('drahtschatten')) {
       expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));

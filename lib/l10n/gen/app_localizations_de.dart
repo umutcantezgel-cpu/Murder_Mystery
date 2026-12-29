@@ -16581,6 +16581,44 @@ class LDe extends L {
       'Auf diesem Streifen steht noch das falsche Stück.';
 
   @override
+  String get handgriff_milchglas_auftrag =>
+      'Stell dir vor, wie es von drinnen aussieht.';
+
+  @override
+  String get handgriff_milchglas_hilfe =>
+      'Tipp einen Schatten an oder schieb ihn zur Seite. Zuletzt darf nur noch einer dastehen.';
+
+  @override
+  String get handgriff_milchglas_wischen => 'Wisch die Scheibe frei.';
+
+  @override
+  String get handgriff_milchglas_fluestern =>
+      'Zieh den richtigen Zettel zum Schatten.';
+
+  @override
+  String get handgriff_milchglas_tipp =>
+      'Wer hier steht, den versteht man nicht.';
+
+  @override
+  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
+
+  @override
+  String get handgriff_steckdosen_hilfe =>
+      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
+
+  @override
+  String get handgriff_steckdosen_tipp_raus =>
+      'Dieser Stecker war nicht schuld.';
+
+  @override
+  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
+
+  @override
+  String handgriff_steckdosen_schild(String watt) {
+    return 'höchstens $watt W';
+  }
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override
