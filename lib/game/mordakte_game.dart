@@ -330,6 +330,8 @@ class MordakteGame extends Game with KeyboardEvents {
   final Set<void Function(Canvas c)> _ruhende = {};
   int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
+  _Nachtlicht? _nacht;
+  bool _lichtLiegt = false;
   final Map<(int, int), bool> _innenZellen = {};
   double _lichtGeprueft = -1, _wuenscheErfuellt = -1;
 
@@ -2792,6 +2794,8 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;
+    _nacht = fertig ? _nachtlicht(scene, szLicht, phase, cull, t, aussen: umgUnten) : null;
+    _lichtLiegt = false;
     if (fertig) {
       final steht = _zeichneFertig(canvas, sb, scene, cv, view, cull, dinge, umg: umg == null ? null : rand, randUnten: umgUnten, tag: tag, schleier: tag ? _tagschleier(szLicht, s) : 0);
       if (!steht) return canvas.restore();
@@ -3220,30 +3224,7 @@ class MordakteGame extends Game with KeyboardEvents {
         ? LightMode.council
         : LightMode.day;
     final fertig = mitStandbild && (_standbild?.fertig ?? false);
-    if (fertig && lightMode != LightMode.day) {
-      _zeichneRuhigesLicht(
-        canvas,
-        view.inflate(4),
-        scene,
-        mode: lightMode,
-        darkness: lightMode == LightMode.night ? (1 - s.theme.nightAmbient).clamp(0.3, 0.97) : 0.42,
-        lights: _lights(lightMode),
-        glows: _glows(scene, cull, t),
-        flash: _flash,
-        aussen: aussen != null,
-        festes: (alles) => (
-          lights: const [],
-          litRooms: [
-            for (final r in s.map.rooms)
-              if (r.lit) r,
-          ],
-          glows: _glows(scene, alles, 0),
-          fenster: _fensterLicht(scene, alles),
-          fensterFarbe: _fensterFarbe(scene, tag: false),
-        ),
-      );
-      return;
-    }
+    if (_nacht case final nacht? when fertig) return _zeichneRuhigesLicht(canvas, view.inflate(4), scene, nacht);
     _lighting!.render(
       canvas,
       view.inflate(4),
@@ -3722,51 +3703,21 @@ class MordakteGame extends Game with KeyboardEvents {
 
   void _renderSzenenLicht(Canvas canvas, Rect view, StaticScene scene, SzenenLicht l, Rect cull, double t, void Function(Canvas)? aussen) {
     final modus = szenenLichtModus(l);
-    final lights = <SceneLight>[];
-    if (modus.taschenlampe && _hasPos) {
-      lights.add(SceneLight(_px, _py, Tuning.nightLightRadius, cone: _pf));
-      lights.add(SceneLight(_px, _py, 1.2, strength: 0.75));
-    }
-    // Tagsüber sind Laternen und das Glühen der Kulisse aus (M7b); die Lichtpunkte der Szene bleiben.
-    final glows = modus.laternen ? _glows(scene, cull, t) : <GlowLight>[];
-    laternenGezeichnet = glows.length;
-    for (final p in l.punkte) {
-      final seed = (p.x * 3 + p.y * 7).round();
-      final fl = 1 - p.flackern * 0.3 * (0.5 + 0.5 * math.sin(t * 7 + seed) * math.sin(t * 4.1 + seed * 2));
-      lights.add(SceneLight(p.x, p.y, p.radius, strength: 0.85 * fl, farbe: p.farbe, fest: true));
-      glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl, grundRadius: p.radius * 0.55));
-    }
     final fertig = mitStandbild && (_standbild?.fertig ?? false);
-    final helle = [
-      for (final r in scene.scenario.map.rooms)
-        if (l.helleRaeume.contains(r.id)) r,
-    ];
-    if (fertig && modus.mode != LightMode.day) {
-      _zeichneRuhigesLicht(
-        canvas,
-        view.inflate(4),
-        scene,
-        mode: modus.mode,
-        darkness: modus.darkness,
-        lights: [for (final q in lights) if (!q.fest) q],
-        glows: glows,
-        aussen: aussen != null,
-        festes: (alles) => (
-          lights: [for (final p in l.punkte) SceneLight(p.x, p.y, p.radius, strength: 0.85 * (1 - p.flackern * 0.12), farbe: p.farbe, fest: true)],
-          litRooms: helle,
-          glows: [..._glows(scene, alles, 0), for (final p in l.punkte) GlowLight(p.x, p.y, p.z, p.radius * 0.55, p.farbe, 1 - p.flackern * 0.12)],
-          fenster: [..._fensterLicht(scene, alles), if (l.wandlampen) ..._wandLicht(scene, alles)],
-          fensterFarbe: _fensterFarbe(scene, tag: false),
-        ),
-      );
+    if (_nacht case final nacht? when fertig) {
+      _zeichneRuhigesLicht(canvas, view.inflate(4), scene, nacht);
     } else {
+      final (lights, glows) = _szenenLichter(scene, l, cull, t);
       _lighting!.render(
         canvas,
         view.inflate(4),
         mode: modus.mode,
         darkness: modus.darkness,
         lights: lights,
-        litRooms: helle,
+        litRooms: [
+          for (final r in scene.scenario.map.rooms)
+            if (l.helleRaeume.contains(r.id)) r,
+        ],
         glows: glows,
         flash: 0,
         dayTint: fertig ? 0 : modus.dayTint,
@@ -3812,6 +3763,26 @@ class MordakteGame extends Game with KeyboardEvents {
       _inHaltung(canvas, n.id, o, (hocke) => _fig.standing(canvas, o, look, facing: tr.facing, walk: tr.walk, moveAmt: tr.move, shadow: false, hocke: hocke));
       canvas.restore();
     }
+  }
+
+  /// Die Lichter der Szene ([SzenenLicht]) und ihre Höfe.
+  (List<SceneLight>, List<GlowLight>) _szenenLichter(StaticScene scene, SzenenLicht l, Rect cull, double t) {
+    final modus = szenenLichtModus(l);
+    final lights = <SceneLight>[];
+    if (modus.taschenlampe && _hasPos) {
+      lights.add(SceneLight(_px, _py, Tuning.nightLightRadius, cone: _pf));
+      lights.add(SceneLight(_px, _py, 1.2, strength: 0.75));
+    }
+    // Tagsüber sind Laternen und das Glühen der Kulisse aus (M7b); die Lichtpunkte der Szene bleiben.
+    final glows = modus.laternen ? _glows(scene, cull, t) : <GlowLight>[];
+    laternenGezeichnet = glows.length;
+    for (final p in l.punkte) {
+      final seed = (p.x * 3 + p.y * 7).round();
+      final fl = 1 - p.flackern * 0.3 * (0.5 + 0.5 * math.sin(t * 7 + seed) * math.sin(t * 4.1 + seed * 2));
+      lights.add(SceneLight(p.x, p.y, p.radius, strength: 0.85 * fl, farbe: p.farbe, fest: true));
+      glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl, grundRadius: p.radius * 0.55));
+    }
+    return (lights, glows);
   }
 
   // ---------------------------------------------------------------------------
