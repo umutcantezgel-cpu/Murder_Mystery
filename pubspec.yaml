@@ -607,6 +607,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/siegel_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/stummfilm/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/unruh/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/

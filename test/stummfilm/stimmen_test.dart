@@ -11,7 +11,7 @@ void main() {
   String lies(String n) => File('content/stummfilm/$n.txt').readAsStringSync();
   final programm = Kinoprogramm.aus(lies('saal'), lies('noten'), lies('reste'), [for (var i = 1; i <= Kinoprogramm.anzahl; i++) lies('$i'.padLeft(2, '0'))]);
 
-  for (final (s, ordner) in const [('de', '')]) {
+  for (final (s, ordner) in const [('de', ''), ('en', 'en/')]) {
     test('Jeder Satz im Kino ist eingesprochen ($s)', () {
       sprache.value = s;
       addTearDown(() => sprache.value = 'de');
