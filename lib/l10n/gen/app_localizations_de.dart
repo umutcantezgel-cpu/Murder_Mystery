@@ -18249,6 +18249,18 @@ class LDe extends L {
   String get kino_saal => 'Saal';
 
   @override
+  String get kino_klavier => 'Klavier';
+
+  @override
+  String kino_hinweis_taste(String taste) {
+    return 'Drück $taste, wenn die Note unten ankommt.';
+  }
+
+  @override
+  String get kino_hinweis_tipp =>
+      'Tipp auf die Taste, wenn die Note unten ankommt.';
+
+  @override
   String get kino_pause => 'Pause';
 
   @override
@@ -18274,7 +18286,7 @@ class LDe extends L {
 
   @override
   String get kino_tisch_wo_text =>
-      'Gehen Sie den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wählen Sie das erste Bild nach dem Schnitt.';
+      'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.';
 
   @override
   String get kino_tisch_was => 'Was gehört hinein?';
@@ -18300,7 +18312,7 @@ class LDe extends L {
 
   @override
   String get kino_schnitt_nein =>
-      'Nein, hier geht es glatt weiter. Achten Sie auf Arme, Beine und Abstände.';
+      'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.';
 
   @override
   String get kino_schnitt_anfang => 'Vor dem ersten Bild ist nur der Vorspann.';
@@ -18324,7 +18336,7 @@ class LDe extends L {
 
   @override
   String get kino_vorwort =>
-      'Der Film ist stumm, das Klavier sind Sie. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie Sie spielen, und wenn Sie aufhören, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
+      'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.';
 
   @override
   String get kino_beginnen => 'Ans Klavier';
@@ -18389,7 +18401,7 @@ class LDe extends L {
       'Die Kurbel ging schwer, der Film ging mit.';
 
   @override
-  String get kino_finger => 'Ihre Finger';
+  String get kino_finger => 'Deine Finger';
 
   @override
   String get kino_stufe_1 => 'Zwei Tasten';
@@ -18416,25 +18428,25 @@ class LDe extends L {
 
   @override
   String get kino_geduld_text =>
-      'Der Film wartet, so lange Sie wollen, und brennt nicht durch.';
+      'Der Film wartet, so lange du willst, und brennt nicht durch.';
 
   @override
   String get kino_walze => 'Walzenklavier';
 
   @override
   String get kino_walze_text =>
-      'Das Klavier spielt allein. Sie wählen nur die Blätter und sehen zu.';
+      'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.';
 
   @override
   String get kino_schrank => 'Filmschrank';
 
   @override
   String get kino_schrank_zu =>
-      'Nach dem ersten Abend liegt hier jede Szene, die Sie begleitet haben.';
+      'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.';
 
   @override
   String get kino_schrank_text =>
-      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn Sie wissen wollen, was dann passiert.';
+      'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.';
 
   @override
   String get kino_unter =>

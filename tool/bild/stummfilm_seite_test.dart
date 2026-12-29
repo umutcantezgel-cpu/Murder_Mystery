@@ -31,7 +31,7 @@ void main() {
         ..devicePixelRatio = dpr;
       addTearDown(t.view.reset);
       final blaetter = leseBlaetter(File('content/stummfilm/noten.txt').readAsStringSync()), abend = Abend.lies(nr, File('content/stummfilm/${'$nr'.padLeft(2, '0')}.txt').readAsStringSync());
-      final v = Vorstellung(szenen: abend.film, blaetter: blaetter, stufe: Stufe.alle[1], selbst: u['HAND'] == null, stumm: true)..nr = szene;
+      final v = Vorstellung(szenen: abend.film, blaetter: blaetter, stufe: Stufe.alle[1], selbst: u['HAND'] == null, erstes: u['HAND'] != null, stumm: true)..nr = szene;
       final key = GlobalKey();
       await t.pumpWidget(RepaintBoundary(
         key: key,

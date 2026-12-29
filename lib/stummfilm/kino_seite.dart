@@ -103,7 +103,7 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
 
   Vorstellung _vorstellung(List<Szene> szenen) {
     final k = context.read<MetaStore>().kino;
-    return Vorstellung(szenen: szenen, blaetter: _p!.blaetter, stufe: Stufe.alle[k.stufe - 1], geduldig: k.geduldig, selbst: k.selbst);
+    return Vorstellung(szenen: szenen, blaetter: _p!.blaetter, stufe: Stufe.alle[k.stufe - 1], geduldig: k.geduldig, selbst: k.selbst, erstes: k.filme == 0);
   }
 
   void _spieleReste(Restefilm film, String? tag) {

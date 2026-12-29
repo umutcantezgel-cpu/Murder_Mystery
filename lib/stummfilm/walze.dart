@@ -12,7 +12,7 @@ const _papier = Color(0xFFF1E5C8), _linie = Color(0x337A5414), _tinte = Color(0x
 /// Die Papierwalze über den Tasten: Löcher laufen herunter, unten warten die Tasten.
 /// Alles auf einer Fläche, damit jeder Finger irgendwo in seiner Bahn treffen darf.
 class Walze extends StatelessWidget {
-  const Walze({super.key, required this.v, required this.uhr, required this.beschriftung});
+  const Walze({super.key, required this.v, required this.uhr, required this.beschriftung, required this.name, this.hinweis});
   final Vorstellung v;
 
   /// Meldet jedes Bild.
@@ -20,6 +20,12 @@ class Walze extends StatelessWidget {
 
   /// Was auf den Tasten steht, leer ohne Tastatur.
   final List<String> beschriftung;
+
+  /// Wie das Klavier vorgelesen wird.
+  final String name;
+
+  /// Was bei den ersten Noten dabeisteht, je Bahn.
+  final String Function(int bahn)? hinweis;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -33,8 +39,9 @@ class Walze extends StatelessWidget {
             onPointerUp: (e) => _weg(finger, e.pointer),
             onPointerCancel: (e) => _weg(finger, e.pointer),
             child: Semantics(
-              label: 'Klavier',
-              child: RepaintBoundary(child: CustomPaint(size: box.biggest, painter: _Maler(v, uhr, beschriftung, MediaQuery.textScalerOf(context).scale(1)))),
+              label: name,
+              hint: hinweis?.call(v.werk?.naechster?.bahn ?? 0),
+              child: RepaintBoundary(child: CustomPaint(size: box.biggest, painter: _Maler(v, uhr, beschriftung, hinweis, MediaQuery.textScalerOf(context).scale(1)))),
             ),
           );
         },
@@ -46,9 +53,10 @@ class Walze extends StatelessWidget {
 }
 
 class _Maler extends CustomPainter {
-  _Maler(this.v, Listenable uhr, this.beschriftung, this.schrift) : super(repaint: uhr);
+  _Maler(this.v, Listenable uhr, this.beschriftung, this.hinweis, this.schrift) : super(repaint: uhr);
   final Vorstellung v;
   final List<String> beschriftung;
+  final String Function(int)? hinweis;
   final double schrift;
 
   static final Paint _f = Paint()..isAntiAlias = true;
@@ -81,6 +89,22 @@ class _Maler extends CustomPainter {
           ..style = PaintingStyle.fill
           ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFF140806).withValues(alpha: 0.75), const Color(0x00140806)]).createShader(Rect.fromLTWH(0, 0, g.width, y0 * 0.2)));
     _f.shader = null;
+    if (hinweis != null && w0 != null && w0.treffer < 4) _hinweis(c, g, w0, y0);
+  }
+
+  /// Ein Zettel über den Noten, bis die ersten vier sitzen.
+  void _hinweis(Canvas c, Size g, Spielwerk s, double y0) {
+    if (s.naechster case final n?) {
+      final t = TextPainter(
+          text: TextSpan(text: hinweis!(n.bahn), style: TextStyle(fontFamily: MRohSchrift.text, fontSize: math.min(21, y0 * 0.08) * schrift.clamp(1.0, 1.4), height: 1.2, fontWeight: FontWeight.w700, color: const Color(0xFFF7E9CF))),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr)
+        ..layout(maxWidth: math.min(g.width - 44, 320));
+      final r = Rect.fromCenter(center: Offset(g.width / 2, y0 * 0.3), width: t.width + 28, height: t.height + 18);
+      c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(8)), _voll(const Color(0xF02A1B12)));
+      t.paint(c, r.topLeft + const Offset(14, 9));
+      t.dispose();
+    }
   }
 
   void _noten(Canvas c, Spielwerk s, double w, double y0, double je, double pos) {
@@ -159,6 +183,10 @@ class _Maler extends CustomPainter {
       // Die Vorderkante der Taste, dann ihre Fläche.
       c.drawRRect(r.shift(const Offset(0, 7)), _voll(const Color(0xFFB9A67E)));
       c.drawRRect(r, _voll(unten ? const Color(0xFFE6D8B4) : const Color(0xFFFBF5E4)));
+      // Der Film wartet auf diese Taste: Sie glüht, bis jemand sie drückt.
+      if (v.werk case final s? when s.steht && s.brand == 0 && s.naechster?.bahn == i) {
+        c.drawRRect(r, _voll(_messing.withValues(alpha: (s.wartet * 2).clamp(0.0, 1.0) * (0.42 + 0.26 * math.sin(v.zeit * 6)))));
+      }
       if (last != null && her < 0.42) {
         final a = 1 - her / 0.42, farbe = switch (last.$2) { Guete.glatt => _messing, Guete.gut => const Color(0xFF7FB07A), Guete.holprig => const Color(0xFFB9A67E), Guete.daneben => _rot };
         c.drawRRect(r, _voll(farbe.withValues(alpha: 0.62 * a)));

@@ -18195,6 +18195,18 @@ class LEn extends L {
   String get kino_saal => 'House';
 
   @override
+  String get kino_klavier => 'Piano';
+
+  @override
+  String kino_hinweis_taste(String taste) {
+    return 'Press $taste when the note reaches the bottom.';
+  }
+
+  @override
+  String get kino_hinweis_tipp =>
+      'Tap the key when the note reaches the bottom.';
+
+  @override
   String get kino_pause => 'Paused';
 
   @override

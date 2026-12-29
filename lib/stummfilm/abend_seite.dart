@@ -74,7 +74,7 @@ class _AbendSeiteState extends State<AbendSeite> {
       _teil++;
     }
     final kino = context.read<MetaStore>().kino;
-    if (_teil == 1 && _v == null) _v = Vorstellung(szenen: _a.film, blaetter: widget.programm.blaetter, stufe: Stufe.alle[kino.stufe - 1], geduldig: kino.geduldig, selbst: kino.selbst);
+    if (_teil == 1 && _v == null) _v = Vorstellung(szenen: _a.film, blaetter: widget.programm.blaetter, stufe: Stufe.alle[kino.stufe - 1], geduldig: kino.geduldig, selbst: kino.selbst, erstes: kino.filme == 0);
     if (_teil > 4) {
       kino.merkeAbend(widget.nr);
       return widget.onZu();

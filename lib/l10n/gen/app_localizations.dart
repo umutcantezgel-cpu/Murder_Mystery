@@ -29339,6 +29339,24 @@ abstract class L {
   /// **'Saal'**
   String get kino_saal;
 
+  /// No description provided for @kino_klavier.
+  ///
+  /// In de, this message translates to:
+  /// **'Klavier'**
+  String get kino_klavier;
+
+  /// No description provided for @kino_hinweis_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück {taste}, wenn die Note unten ankommt.'**
+  String kino_hinweis_taste(String taste);
+
+  /// No description provided for @kino_hinweis_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf die Taste, wenn die Note unten ankommt.'**
+  String get kino_hinweis_tipp;
+
   /// No description provided for @kino_pause.
   ///
   /// In de, this message translates to:
@@ -29390,7 +29408,7 @@ abstract class L {
   /// No description provided for @kino_tisch_wo_text.
   ///
   /// In de, this message translates to:
-  /// **'Gehen Sie den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wählen Sie das erste Bild nach dem Schnitt.'**
+  /// **'Geh den Streifen durch. Irgendwo ist die Bewegung zu Ende, bevor sie zu Ende ist. Wähl das erste Bild nach dem Schnitt.'**
   String get kino_tisch_wo_text;
 
   /// No description provided for @kino_tisch_was.
@@ -29432,7 +29450,7 @@ abstract class L {
   /// No description provided for @kino_schnitt_nein.
   ///
   /// In de, this message translates to:
-  /// **'Nein, hier geht es glatt weiter. Achten Sie auf Arme, Beine und Abstände.'**
+  /// **'Nein, hier geht es glatt weiter. Achte auf Arme, Beine und Abstände.'**
   String get kino_schnitt_nein;
 
   /// No description provided for @kino_schnitt_anfang.
@@ -29474,7 +29492,7 @@ abstract class L {
   /// No description provided for @kino_vorwort.
   ///
   /// In de, this message translates to:
-  /// **'Der Film ist stumm, das Klavier sind Sie. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie Sie spielen, und wenn Sie aufhören, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.'**
+  /// **'Der Film ist stumm, das Klavier bist du. Auf der Leinwand rennt, schleicht und schwebt alles genau so schnell, wie du spielst, und wenn du aufhörst, bleibt die Zeit stehen. Nur eines passt nicht: In jeder Rolle fehlen ein paar Bilder. Jemand hat sie herausgeschnitten.'**
   String get kino_vorwort;
 
   /// No description provided for @kino_beginnen.
@@ -29570,7 +29588,7 @@ abstract class L {
   /// No description provided for @kino_finger.
   ///
   /// In de, this message translates to:
-  /// **'Ihre Finger'**
+  /// **'Deine Finger'**
   String get kino_finger;
 
   /// No description provided for @kino_stufe_1.
@@ -29618,7 +29636,7 @@ abstract class L {
   /// No description provided for @kino_geduld_text.
   ///
   /// In de, this message translates to:
-  /// **'Der Film wartet, so lange Sie wollen, und brennt nicht durch.'**
+  /// **'Der Film wartet, so lange du willst, und brennt nicht durch.'**
   String get kino_geduld_text;
 
   /// No description provided for @kino_walze.
@@ -29630,7 +29648,7 @@ abstract class L {
   /// No description provided for @kino_walze_text.
   ///
   /// In de, this message translates to:
-  /// **'Das Klavier spielt allein. Sie wählen nur die Blätter und sehen zu.'**
+  /// **'Das Klavier spielt allein. Du wählst nur die Blätter und siehst zu.'**
   String get kino_walze_text;
 
   /// No description provided for @kino_schrank.
@@ -29642,13 +29660,13 @@ abstract class L {
   /// No description provided for @kino_schrank_zu.
   ///
   /// In de, this message translates to:
-  /// **'Nach dem ersten Abend liegt hier jede Szene, die Sie begleitet haben.'**
+  /// **'Nach dem ersten Abend liegt hier jede Szene, die du begleitet hast.'**
   String get kino_schrank_zu;
 
   /// No description provided for @kino_schrank_text.
   ///
   /// In de, this message translates to:
-  /// **'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn Sie wissen wollen, was dann passiert.'**
+  /// **'Jede Szene noch einmal. Auch mit dem falschen Blatt, wenn du wissen willst, was dann passiert.'**
   String get kino_schrank_text;
 
   /// No description provided for @kino_unter.

@@ -209,7 +209,8 @@ class Filmbild {
     final l = szene.laenge;
     double? auf;
     var m = const Offset(200, 160);
-    if (t < 2) auf = Curves.weich((t / 2).clamp(0.0, 1.0));
+    // Der Film steht, bis die erste Note fällt: Ein Guckloch ist da schon offen, damit niemand vor Schwarz sitzt.
+    if (t < 2) auf = 0.27 * Curves.weich((t / 3 + 4 / 3).clamp(0.0, 1.0)) + 0.73 * Curves.weich((t / 2).clamp(0.0, 1.0));
     if (t > l - 4) {
       auf = 1 - Curves.weich(((t - l + 4) / 3.4).clamp(0.0, 1.0));
       final wer = da.where((x) => x.$1.id == szene.blende).firstOrNull;
