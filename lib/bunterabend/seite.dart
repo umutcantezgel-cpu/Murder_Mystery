@@ -28,6 +28,8 @@ import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
+import '../stammrunde/melden.dart';
+import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import '../geruecht/seite.dart' show GeruechtrundeTisch;
 import '../unruh/runde.dart' show UnruhrundeTisch;
@@ -218,6 +220,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         _sagt([_v!.tafel(t.lage, t.saat, t.rangfolge.first.name)], warte: const Duration(milliseconds: 1800));
       case Buntphase.ende:
         meta.bunterabend.merkeEnde(gewonnen: !t.einGeraet && t.rangfolge.first.id == meineId);
+        final rang = t.rangfolge;
+        insBuch([for (final p in rang) (p.id, p.name)], sieger: spitze(rang, (p) => p.punkte).take(1), glanz: {Glanz.buehne: spitze(rang, (p) => p.siege), Glanz.beliebt: spitze(rang, (p) => p.stimmen)});
         if (!saal) return klang.einmal('szene_klatschen');
         klang
           ..spiele('bunt_tusch', laut: 0.8)
@@ -795,6 +799,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
                 ],
               ),
             ),
+          const SizedBox(height: MMass.s16),
+          pokalzeile,
           const SizedBox(height: MMass.s16),
           Programmzettel(programm: t.programm, jetzt: t.programm.length, vorn: {for (final e in t.vorn.entries) e.key: [for (final id in e.value) t.leute[t.platz(id)!].name]}),
           const SizedBox(height: MMass.s24),

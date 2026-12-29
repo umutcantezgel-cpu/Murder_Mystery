@@ -19,6 +19,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart';
+import '../stammrunde/melden.dart';
 import '../stil/stil.dart';
 import '../ui/icons.dart';
 import '../ui/widgets/meters.dart' show RankBadge;
@@ -77,6 +78,7 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
         umstand: a.umstand,
         alleAkten: {for (final akte in akten) akte.id},
       );
+      if (!a.umstand.solo) meldeHeutige(_meta, spiel: 'krimi', geschafft: a.ergebnis.anklageRichtig, jeder: a.umstand.online, kennung: a.abendId);
       // Gebucht: Der abgelegte Abend hat seinen Zweck erfüllt.
       unawaited(AbendSpeicher.loeschen());
       if (!mounted) return;
@@ -219,6 +221,7 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
             },
           ),
         AbendNachspiel(ergebnis: _abschluss!.ergebnis),
+        if (!_abschluss.umstand.solo) const Pokalzeile(spiel: 'krimi'),
         if (b.erfolge.isNotEmpty) ...[const SizedBox(height: MMass.s32), _NeueErfolge(erfolge: b.erfolge)],
       ],
     );

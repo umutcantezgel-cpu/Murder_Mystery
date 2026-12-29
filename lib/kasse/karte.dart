@@ -206,7 +206,7 @@ class _EinlasskarteState extends State<Einlasskarte> with SingleTickerProviderSt
   }
 }
 
-/// Zeigt so viele ganze Sätze, wie Platz haben. Nur ein einzelner zu langer Satz blendet unten aus.
+/// Zeigt so viele ganze Sätze, wie Platz haben. Nach „Mrs.“ geht ein Satz weiter. Nur ein einzelner zu langer Satz blendet unten aus.
 class _Satzweise extends StatelessWidget {
   const _Satzweise(this.text, {required this.style});
   final String text;
@@ -215,7 +215,7 @@ class _Satzweise extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final saetze = text.split(RegExp(r'(?<=[.!?])\s+(?=[A-ZÄÖÜ])')), stift = TextPainter(textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context));
+      final saetze = text.split(RegExp(r'(?<=[.!?])(?<!\b(?:Mr|Mrs|Dr)\.)\s+(?=[A-ZÄÖÜ])')), stift = TextPainter(textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context));
       var stil = style;
       bool passt() {
         stift

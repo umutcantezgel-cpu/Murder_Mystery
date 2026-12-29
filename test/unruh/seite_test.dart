@@ -345,6 +345,7 @@ void main() {
       expect(h.geschafft, isTrue);
       expect(gaeste.every((g) => g.haus.geschafft), isTrue);
       expect(meta.unruh.sterne(plan.kennung), greaterThan(0));
+      expect((meta.stammrunde.runden.last.spiel, meta.stammrunde.runden.last.geschafft, meta.stammrunde.lauf.halter), ('unruh', true, null), reason: 'alle zusammen, also kein Pokal');
       expect(meta.unruh.gelesen(plan.nummer!, amSchrank ? Seite.schrank : Seite.buch), isTrue);
       expect(meta.unruh.gelesen(plan.nummer!, amSchrank ? Seite.buch : Seite.schrank), isFalse, reason: 'die andere Hälfte erzählen die anderen');
       await t.pump(const Duration(seconds: 1));
@@ -438,6 +439,7 @@ void main() {
     await bis(() => zeigt('unruh-danach'), 'gewonnen');
     expect(find.text('Ihr wart schneller!'), findsOneWidget);
     expect(meta.unruh.sterne('h4'), 3);
+    expect((meta.stammrunde.runden.length, meta.stammrunde.runden.last.geschafft, meta.stammrunde.runden.last.sieger.length), (2, null, haus.sitze.length));
     await raeumeAuf();
     await t.runAsync(b.schliessen);
   }, timeout: const Timeout(Duration(minutes: 4)));

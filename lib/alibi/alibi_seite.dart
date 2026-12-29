@@ -13,6 +13,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/tage.dart';
+import '../stammrunde/melden.dart';
 import '../stil/stil.dart';
 import 'auftritt.dart';
 import 'skizzenbuch.dart';
@@ -150,7 +151,9 @@ class AlibiSeiteState extends State<AlibiSeite> with Inhaltholer<AlibiSeite>, Wa
     _schritt(s.weiter);
     if (s.phase != Alibiphase.ende) return;
     Klang.instanz.spiele('erfolg', laut: 0.8);
-    context.read<MetaStore>().alibi.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
+    final meta = context.read<MetaStore>(), rang = s.rangfolge;
+    meta.alibi.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
+    meldeRunde(meta, spiel: 'alibi', leute: [for (final t in rang) (name: t.name, look: t.look)], sieger: spitze(rang, (t) => t.punkte).take(1), glanz: alibiglanz(rang));
   }
 
   // --- Seiten ---
@@ -466,7 +469,7 @@ class AlibiSeiteState extends State<AlibiSeite> with Inhaltholer<AlibiSeite>, Wa
         ErgebnisTeilen(s),
         MKnopf(key: const ValueKey('alibi-tisch'), text: l.alibi_neuer_tisch, art: MKnopfArt.leise, onPressed: () => _schritt(() => spiel = null)),
       ],
-      child: Ehrenblatt(s),
+      child: Column(children: [Ehrenblatt(s), const Pokalzeile()]),
     );
   }
 }

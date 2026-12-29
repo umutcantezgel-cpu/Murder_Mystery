@@ -12,6 +12,7 @@ import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../puppenhaus/tage.dart';
+import '../../stammrunde/melden.dart';
 import '../../stil/stil.dart';
 import '../auftritt.dart';
 import '../skizzenkarte.dart';
@@ -145,6 +146,8 @@ class AlibirundeTischState extends State<AlibirundeTisch> with Inhaltholer<Alibi
       case Alibiphase.ende:
         Klang.instanz.spiele('erfolg', laut: 0.8);
         meta.alibi.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
+        final rang = s.rangfolge;
+        insBuch([for (final t in rang) (t.gast, t.name)], sieger: spitze(rang, (t) => t.punkte).take(1), glanz: alibiglanz(rang));
       case Alibiphase.karten || Alibiphase.beraten:
         Klang.instanz.spiele('blatt', laut: 0.7);
       default:
@@ -568,7 +571,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with Inhaltholer<Alibi
         ErgebnisTeilen(s),
         MKnopf(text: l.gemeinsam_runde, art: MKnopfArt.leise, icon: Icons.groups_rounded, onPressed: raus),
       ],
-      child: Ehrenblatt(s),
+      child: Column(children: [Ehrenblatt(s), pokalzeile]),
     );
   }
 }

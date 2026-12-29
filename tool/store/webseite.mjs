@@ -19,7 +19,7 @@ const seiten = { de: 'spiel.html', en: 'game.html' };
 
 // Handybilder der Seite: Szenen aus tool/bild/store_bild_test.dart. Kein Ende und keine Auflösung: Sie zeigen den Täter.
 const blatt = { links: 60, oben: 26, breite: 1320, hoehe: { de: 1546, en: 1512 } }; // Der Bogen Papier auf der Aufnahme `blatt`.
-const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'kasse', 'altstadt', 'buero', 'puppenhaus', 'stummfilm', 'auf_sendung', 'peilwagen', 'kabinett', 'passagiere', 'unruh', 'bunterabend', 'gesucht', 'maulwurf', 'hotel', 'geruecht', 'alibi', 'augenzeuge', 'rollen', 'burg', 'anklage'];
+const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'kasse', 'altstadt', 'buero', 'puppenhaus', 'stummfilm', 'auf_sendung', 'peilwagen', 'kabinett', 'passagiere', 'unruh', 'stammrunde', 'bunterabend', 'gesucht', 'maulwurf', 'hotel', 'geruecht', 'alibi', 'augenzeuge', 'rollen', 'burg', 'anklage'];
 
 // Umfang der langen Geschichte, abgerundet: Die Zahlen bleiben wahr, wenn Kapitel dazukommen.
 const verzeichnis = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8'));

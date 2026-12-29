@@ -172,6 +172,8 @@ void main() {
     expect((arten.length, geraten, gezeichnet, zugesehen), (3, 3, 3, 6));
     await bis(() => zeigt('alibi-ende'), 'Siegerehrung');
     expect(meta.alibi.sterne, 3);
+    expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.jeder), ('alibi', true));
+    expect({for (final m in meta.stammrunde.mitglieder) m.name}, {'Ben', 'Mira', 'Ole'});
     expect((await Skizzenbuch.lies()).single.leute.map((l) => l.$2), containsAll(['Ben', 'Mira', 'Ole']));
 
     // Ein Zuruf steht eine Weile da, dann nicht mehr.
