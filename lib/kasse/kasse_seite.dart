@@ -465,7 +465,7 @@ class _Fragen extends StatelessWidget {
                 // Immer Platz für zwei Zeilen, damit alle Kacheln gleich hoch sind.
                 SizedBox(
                   height: MediaQuery.textScalerOf(context).scale(15.5) * 2.3,
-                  child: Center(child: GanzeWorte(wort, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: 15.5, height: 1.12, fontWeight: an ? FontWeight.w700 : FontWeight.w500, color: an ? f.papier : f.papierLeise))),
+                  child: Center(child: GanzeWorte(wort, zeilen: 2, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: 15.5, height: 1.12, fontWeight: an ? FontWeight.w700 : FontWeight.w500, color: an ? f.papier : f.papierLeise))),
                 ),
               ],
             ],

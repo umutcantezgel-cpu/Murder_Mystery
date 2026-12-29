@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../iso_math.dart';
+import 'flachbild.dart';
 import 'palette.dart';
 
 /// Eine Lampe, wie der Schattenwurf sie sieht: Ort auf dem Boden (Kacheln),
@@ -72,21 +73,28 @@ final Shader _figurVerlauf = Gradient.linear(
   const [0, 0.45, 1],
 );
 
+void _maleFigurSchatten(Canvas c) {
+  final p = Paint()..shader = _figurVerlauf;
+  c.drawPath(_figurForm, p);
+  // Weicher Rand ohne Weichzeichner: derselbe Umriss etwas größer.
+  p.color = const Color.fromRGBO(0, 0, 0, 0.4);
+  c.scale(1.05, 1.35);
+  c.drawPath(_figurForm, p);
+}
+
+const _schattenFeld = Rect.fromLTRB(-0.1, -1.5, 1.14, 1.5);
+
+/// Ein Schatten für alle, einmal gemalt: Je Figur und Lampe zwei Pfade in jedem Bild sind im Browser zu viel.
+final _schattenBild = Flachbild(_schattenFeld, _maleFigurSchatten, dichte: const Offset(200, 50));
+
 /// Legt den Schatten einer Figur bei ([x], [y]) auf den Boden (Canvas mit
 /// `Iso.applyGround`). [breite] ist die halbe Schulterbreite in Kacheln.
 void figurSchatten(Canvas c, double x, double y, Wurf w, double breite) {
   c.save();
   c.translate(x, y);
   c.rotate(math.atan2(w.dy, w.dx));
-  final p = Paint()
-    ..shader = _figurVerlauf
-    ..color = Color.fromRGBO(0, 0, 0, w.kraft.clamp(0.0, 1.0));
   c.scale(w.laenge, breite);
-  c.drawPath(_figurForm, p);
-  // Weicher Rand ohne Weichzeichner: derselbe Umriss etwas größer.
-  p.color = Color.fromRGBO(0, 0, 0, (w.kraft * 0.4).clamp(0.0, 1.0));
-  c.scale(1.05, 1.35);
-  c.drawPath(_figurForm, p);
+  _schattenBild.lege(c, deckung: w.kraft, guete: FilterQuality.low);
   c.restore();
 }
 

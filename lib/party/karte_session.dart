@@ -110,7 +110,7 @@ class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene
 
   @override
   bool get eingabeGesperrt => zuschauer || rueckblendeModus || sitzung.phase != PartyPhase.entscheidungen ||
-      sitzung.zug != null || sitzung.vorschlag != null || sitzung.letzterFund != null || sitzung.gespraech != null;
+      sitzung.zug != null || sitzung.vorschlag != null || sitzung.letzterFund != null || sitzung.gespraech != null || sitzung.folgenOffen;
 
   @override
   bool get haendeFrei => !eingabeGesperrt && !entsorgt;

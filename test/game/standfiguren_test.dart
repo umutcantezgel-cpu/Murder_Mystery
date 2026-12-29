@@ -1,0 +1,123 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/scene/figure_painter.dart';
+import 'package:mordakte/game/standfiguren.dart';
+import 'package:mordakte_core/mordakte_core.dart';
+
+/// Im Browser werden Leute, die nur dastehen, der Reihe nach neu gemalt.
+void main() {
+  Canvas leinwand() => Canvas(PictureRecorder())
+    ..scale(1.5)
+    ..translate(10.3, 7.7);
+  Rect feld(Offset o) => Rect.fromLTRB(o.dx - 24, o.dy - 80, o.dx + 24, o.dy + 10);
+
+  /// Ein Bild mit [leute]; gibt zurück, wer dabei neu gemalt wurde.
+  Set<String> bild(Standfiguren s, Iterable<String> leute, {double zeichnet = 5, Object stand = 0, double blick = 0, bool starr = false}) {
+    final neu = <String>{};
+    final c = leinwand();
+    s.beginne(c, zeichnet);
+    for (final (i, id) in leute.indexed) {
+      final o = Offset(i * 40, 100);
+      // Zwei bewegte Stellen können dieselbe Figur zeigen.
+      for (var k = 0; k < 2; k++) {
+        s.zeige(c, id, o, feld(o), starr: starr, stand: stand, blick: blick, malen: (c) {
+          expect(neu.add(id), isTrue, reason: 'höchstens einmal je Bild');
+          c.drawRect(feld(o), Paint());
+        });
+      }
+    }
+    return neu;
+  }
+
+  test('Zwei Leute je Bild, und jeder kommt dran', () {
+    final s = Standfiguren();
+    final alle = {'a', 'b', 'c', 'd', 'e'};
+    expect(bild(s, alle), alle, reason: 'beim ersten Mal alle');
+    for (var runde = 0; runde < 4; runde++) {
+      final dran = [for (var i = 0; i < 3; i++) bild(s, alle)];
+      expect(dran.every((d) => d.length == 2), isTrue);
+      expect(dran.expand((d) => d).toSet(), alle);
+    }
+    expect(bild(s, alle, zeichnet: 40), hasLength(1), reason: 'ein langsamer Rechner malt weniger');
+    expect([for (var i = 0; i < 4; i++) bild(s, alle, zeichnet: 90).length], unorderedEquals([0, 0, 1, 1]));
+    s.vergiss();
+  });
+
+  test('Wer etwas anderes tut oder sich umdreht, ist sofort zu sehen', () {
+    final s = Standfiguren();
+    final alle = {'a', 'b', 'c', 'd', 'e'};
+    bild(s, alle);
+    expect(bild(s, alle, stand: 'liest'), alle);
+    expect(bild(s, alle, stand: 'liest', blick: 0.4), alle);
+    expect(bild(s, alle, stand: 'liest', blick: 0.42), hasLength(2));
+    s.vergiss();
+  });
+
+  test('Eine Figur, an der sich nichts regt, wird nur einmal gemalt', () {
+    final s = Standfiguren();
+    expect(bild(s, ['ich'], starr: true), {'ich'});
+    for (var i = 0; i < 5; i++) {
+      expect(bild(s, ['ich'], starr: true), isEmpty);
+    }
+    expect(bild(s, ['ich'], starr: true, blick: 0.01), {'ich'});
+    s.vergiss();
+  });
+
+  test('Wer geradeaus geht, wird nach dem ersten Doppelschritt nicht mehr gemalt', () {
+    final s = Standfiguren();
+    var walk = 0.0;
+    int geht(int bilder, {double blick = 0, double dreht = 0, Object stand = 0}) {
+      var gemalt = 0;
+      for (var i = 0; i < bilder; i++) {
+        final c = leinwand(), o = Offset(i * 3.0, 100);
+        s.beginne(c, 5);
+        s.gehe(c, 'a', o, feld(o), walk: walk += 2 * math.pi / Standfiguren.schritte, blick: blick += dreht, stand: stand, malen: (c, walk) => gemalt++);
+      }
+      return gemalt;
+    }
+
+    expect(geht(1), 1, reason: 'im ersten Bild weiß noch niemand, ob er sich dreht');
+    expect(geht(Standfiguren.schritte), Standfiguren.schritte);
+    expect(geht(100), 0);
+    expect(geht(10, dreht: 0.1), 10, reason: 'in der Drehung sieht jedes Bild anders aus');
+    expect(geht(Standfiguren.schritte + 1, stand: 'mit Koffer'), greaterThanOrEqualTo(Standfiguren.schritte));
+    s.vergiss();
+  });
+
+  test('Das aufgehobene Bild sieht aus wie die Figur selbst', () async {
+    const o = Offset(61.4, 95.2), groesse = Size(180, 180);
+    final maler = FigurePainter(), look = FigureLook.fromLook(const LookDef());
+    Future<ByteData> male(void Function(Canvas c) figur) async {
+      final r = PictureRecorder();
+      final c = Canvas(r)
+        ..drawColor(const Color(0xFF806040), BlendMode.src)
+        ..scale(1.5)
+        ..translate(-3.35, 6.6);
+      figur(c);
+      final b = r.endRecording().toImageSync(groesse.width.round(), groesse.height.round());
+      final d = (await b.toByteData())!;
+      b.dispose();
+      return d;
+    }
+
+    void figur(Canvas c) => maler.standing(c, o, look, facing: 0.8);
+    final direkt = await male(figur);
+    final s = Standfiguren();
+    final gehoben = await male((c) {
+      s.beginne(c, 5);
+      s.zeige(c, 'a', o, feld(o), stand: 0, blick: 0, malen: figur);
+    });
+    var weit = 0, summe = 0;
+    for (var i = 0; i < direkt.lengthInBytes; i++) {
+      final d = (direkt.getUint8(i) - gehoben.getUint8(i)).abs();
+      weit = math.max(weit, d);
+      summe += d;
+    }
+    expect(summe / direkt.lengthInBytes, lessThan(0.3));
+    expect(weit, lessThan(24), reason: 'nur Rundung an den Rändern');
+    s.vergiss();
+  });
+}

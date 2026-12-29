@@ -226,7 +226,9 @@ class _ButtonPainter extends CustomPainter {
 
 /// Ein Schrank ist ein Möbel wie jedes andere, bis man sich darin verstecken kann.
 /// Was die Taste gerade täte: das Ziel in Reichweite, sonst der Weg zum goldenen Zeichen.
-ActionTarget? _angebot(MordakteGame game) => game.target.value ?? (game.zumZiel.value == null ? null : ActionTarget(id: '', label: oberflaeche.ziel_zum_ziel, kind: 'weg', x: 0, y: 0));
+ActionTarget? _angebot(MordakteGame game) =>
+    game.target.value ??
+    (game.zumZiel.value == null ? null : ActionTarget(id: '', label: game.freieWahl ? oberflaeche.ziel_naechste_spur : oberflaeche.ziel_zum_ziel, kind: 'weg', x: 0, y: 0));
 
 String _artVon(ActionTarget z) => z.label == oberflaeche.ziel_verstecken ? 'hide' : z.kind;
 

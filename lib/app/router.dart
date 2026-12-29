@@ -17,6 +17,7 @@ import '../bunterabend/reihum_seite.dart';
 import '../bunterabend/seite.dart';
 import '../geruecht/geruecht_seite.dart';
 import '../geruecht/seite.dart';
+import '../hotel/hotel_seite.dart';
 import '../unruh/handbuchseite.dart';
 import '../unruh/runde.dart';
 import '../unruh/unruh_seite.dart';
@@ -150,6 +151,8 @@ abstract final class Routes {
   static const geruecht = '/geruecht';
   static const geruechtrunde = '/geruecht/runde';
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
+  static const hotel = '/hotel';
+  static const hotelRunde = '/hotel?runde=1';
   static const unruh = '/unruh';
   static const unruhBuch = '/unruh/handbuch';
   static const unruhRunde = '/unruh/runde';
@@ -370,6 +373,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
+    GoRoute(path: Routes.hotel, pageBuilder: (c, s) => _fade(c, s, HotelSeite(key: ValueKey(s.uri.queryParameters['runde']), zurueck: _woher(s), runde: s.uri.queryParameters['runde'] == '1'))),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(
       path: Routes.unruhBuch,

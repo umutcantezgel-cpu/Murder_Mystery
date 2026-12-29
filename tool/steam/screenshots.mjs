@@ -90,6 +90,7 @@ const ansichten = [
   ['34-haus-unruh', '#/unruh', 14000, [[336, 1005], 3000, [1236, 640], 4000, [336, 1005], 7000], { ...fertig, unruh: { sterne: Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`h${i + 1}`, 3])) } }],
   ['35-bunter-abend', '#/bunterabend/reihum?leute=6', 14000, [[336, 1005], 5000, [336, 1005], 7000], fertig],
   ['36-geruecht', '#/geruecht?leute=6', 16000, [], fertig],
+  ['37-hotel', '#/hotel', 14000, [], fertig],
 ];
 
 const nur = process.argv.slice(2);

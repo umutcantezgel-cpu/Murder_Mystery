@@ -4,7 +4,7 @@
   python3 tool/ermittlung/abende.py                      alle acht Akten
   python3 tool/ermittlung/abende.py ravensmoor,siegel    nur diese
 
-ZUGLEICH=2 schont kleine Rechner. Alles andere (SPRACHE, GROESSE, SAAT, BILD, REIHUM, OHNE_NETZ) steht in abend_test.dart.
+MAL=4 spielt jeden Abend viermal anders. ZUGLEICH=2 schont kleine Rechner. Alles andere (SPRACHE, GROESSE, SAAT, BILD, REIHUM, OHNE_NETZ) steht in abend_test.dart.
 """
 import os
 import re
@@ -18,12 +18,15 @@ AKTEN = ["schlosskeller", "gewoelbe", "ravensmoor", "nachtexpress", "blue_palm",
 
 def main() -> int:
     akten = sys.argv[1].split(",") if len(sys.argv) > 1 else AKTEN
+    mal = int(os.environ.get("MAL", "1"))
     ordner = WURZEL / "build/abende"
     ordner.mkdir(parents=True, exist_ok=True)
     for alt in ordner.glob("*_test.dart"):
         alt.unlink()
     for a in akten:
-        (ordner / f"{a}_test.dart").write_text(f"import '../../tool/ermittlung/abend_test.dart';\n\nvoid main() => abende(['{a}']);\n")
+        for n in range(mal):
+            saat = f", saat: {n + 1}" if mal > 1 else ""
+            (ordner / f"{a}_{n + 1}_test.dart").write_text(f"import '../../tool/ermittlung/abend_test.dart';\n\nvoid main() => abende(['{a}']{saat});\n")
     lauf = subprocess.Popen(
         ["flutter", "test", "--no-pub", f"--concurrency={os.environ.get('ZUGLEICH', '4')}", *sorted(str(d.relative_to(WURZEL)) for d in ordner.glob("*_test.dart"))],
         cwd=WURZEL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
@@ -38,8 +41,8 @@ def main() -> int:
                 funde += "FUND" in treffer[1] or "[E]" in treffer[1]
                 geschafft += ": geschafft" in treffer[1]
     lauf.wait()
-    print(f"{geschafft} von {len(akten)} Abenden geschafft, {funde} Funde, Protokoll: {ordner / 'protokoll.txt'}")
-    return 1 if funde or geschafft < len(akten) or lauf.returncode else 0
+    print(f"{geschafft} von {len(akten) * mal} Abenden geschafft, {funde} Funde, Protokoll: {ordner / 'protokoll.txt'}")
+    return 1 if funde or geschafft < len(akten) * mal or lauf.returncode else 0
 
 
 if __name__ == "__main__":

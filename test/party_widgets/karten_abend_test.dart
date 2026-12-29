@@ -87,11 +87,11 @@ void main() {
     await zeige(t, s);
 
     expect(find.byType(WuerfelTafel), findsOneWidget);
-    expect(find.text(s.ui('ui.zug.chancen', {'mod': '0'})), findsOneWidget);
+    expect(find.text(s.ui('ui.zug.chancen', {'mod': '+0'})), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Stirnlampe.*Jetzt spielbar')), findsOneWidget);
 
     await tippen(t, find.byKey(const ValueKey('hand-$stirnlampe')));
-    expect(find.text(s.ui('ui.zug.chancen', {'mod': '1'})), findsOneWidget);
+    expect(find.text(s.ui('ui.zug.chancen', {'mod': '+1'})), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Stirnlampe.*Eingesetzt')), findsOneWidget);
     expect(s.wuerfelVorschau(werkzeug: true).mod, 1);
     expect(s.vorrat.rest(stirnlampe), 1, reason: 'Vorschau verbraucht noch keine Ladung');

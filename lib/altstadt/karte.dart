@@ -79,7 +79,7 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
     ]);
     final (x, y) = platz(bei ?? tuer) ?? (detektivX, detektivY);
     stelleDetektiv(x, y, facing: blick ?? math.pi / 2);
-    gang = Beschattung(raster, ziel: Laeufer('niemand', (x, y), const [Station()], erst: '-'), andere: _alle, glas: glas);
+    gang = Beschattung(raster, ziel: Laeufer('niemand', (x, y), const [Station()], erst: '-'), andere: _alle, glas: glas, heimlich: false);
     for (final p in _passanten) {
       _stelleHin(laeufer(p));
     }

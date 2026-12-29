@@ -32,7 +32,7 @@ const _wege = [
   Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.gemeinsam, //
   Routes.bunterabendTreffen, Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibi, Routes.augenzeuge, Routes.abendNeu, Routes.beitreten, //
   Routes.sammlung, Routes.sammlungDeck, Routes.profile, '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', //
-  '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
+  '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', Routes.geruecht, Routes.hotel, Routes.hotelRunde, Routes.unruh, Routes.kasse, //
 ];
 
 enum _Netz { da, haengt, weg }
