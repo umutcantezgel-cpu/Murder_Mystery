@@ -451,6 +451,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_gesucht` | Ich hab nur kurz geschaut | „Gesucht!“, die zweite Spur ist die Uhr in der laufenden Runde |
 | `musik_spiel_passagiere` | Ohne Karte nach Süden | „Blinde Passagiere“ am Tag: ein Salonorchester an Deck |
 | `musik_spiel_passagiere_abend`, `…_spannung` | Kapitänsdinner | „Blinde Passagiere“ am Kapitänstisch, zwei Spuren (das Lied vom Vormittag als Mittelteil) |
+| `musik_spiel_maulwurf`, `…_spannung` | Alles sauber | „Maulwurf im Haus“: ein Fagott gräbt und tut unschuldig, die zweite Spur kommt mit jedem Hügel näher |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -472,6 +473,9 @@ sind eigens dafür gesetzt: gemeinfreie Melodien (bei jeder steht, von wem sie i
 
 `musik/gesucht.dart`: drei Klänge für „Gesucht!“, alle gerechnet: ein Stempel mit zwei Glöckchen (`gesucht_richtig`), eine
 weggewischte Karte (`gesucht_weiter`) und ein Wecker, dem am Ende die Feder herausspringt (`gesucht_aus`).
+
+`musik/maulwurf.dart`: acht Klänge für „Maulwurf im Haus“, alle gerechnet: ein Umschlag, ein Bleistifthaken (`maul_sauber`), zwei Pfoten und
+ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein Hügel bricht, und das Haustelefon der Nachtzentrale.
 
 `musik/passagiere.dart`: zehn Klänge für „Blinde Passagiere“ (`pass_ablegen` bis `pass_licht_an`), alle gerechnet: das Horn der Kormoran,
 eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das

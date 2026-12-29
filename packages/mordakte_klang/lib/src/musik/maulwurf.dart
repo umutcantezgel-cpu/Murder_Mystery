@@ -7,7 +7,9 @@ final Map<String, (Bus Function(int v), double)> _maulwurf = {
   'maul_umschlag': (_maulUmschlag, -22),
   'maul_sauber': (_maulSauber, -20),
   'maul_patzer': (_maulPatzer, -18.5),
-  'maul_laterne': (_maulLaterne, -19),
+  'maul_laterne_eins': ((v) => _maulLaterne(0), -19),
+  'maul_laterne_zwei': ((v) => _maulLaterne(1), -19),
+  'maul_laterne_drei': ((v) => _maulLaterne(2), -19),
   'maul_huegel': (_maulHuegel, -18),
   'maul_zentrale': (_maulZentrale, -19.5),
 };
@@ -27,9 +29,10 @@ Bus _maulUmschlag(int v) {
   return _raum(p, raum: _kammer, hall: 0.12, nach: 0.2, ziel: 0.7);
 }
 
-/// Eine saubere Karte: Notburgas Bleistift macht einen Haken, und die Lampe daneben nickt.
+/// Eine saubere Karte: Notburgas Bleistift macht einen Haken, und die Lampe daneben nickt. Im Spiel wird der Ton
+/// mit jeder Karte höher.
 Bus _maulSauber(int v) {
-  final z = KlangZufall(9210 + v), p = Float64List(_n(1.1)), f = const [659.3, 784.0, 880.0][v % 3];
+  final z = KlangZufall(9210 + v), p = Float64List(_n(1.1)), f = 622.3;
   _streift(p, z, 0.005, 0.07, 0.4, [Filter.band(3100, q: 1.2)], unruhe: 0.6, rau: 120);
   _streift(p, z, 0.085, 0.13, 0.5, [Filter.band(3700, q: 1.2)], unruhe: 0.6, rau: 140, steil: 0.6);
   _stoss(p, z, 0.215, 0.2, 0.002, [Filter.band(1700, q: 0.8)]);
@@ -64,8 +67,8 @@ Bus _maulPatzer(int v) {
 }
 
 /// Eine Laterne geht an. Von der ersten bis zur dritten steigt der Ton, und die dritte bleibt stehen.
-Bus _maulLaterne(int v) {
-  final z = KlangZufall(9230 + v), p = Float64List(_n(2.0)), stufe = (v - 1) % 3;
+Bus _maulLaterne(int stufe) {
+  final z = KlangZufall(9231 + stufe), p = Float64List(_n(2.0));
   // Türchen auf, Zündholz, Gas.
   _koerper(p, z, 0.01, 0.3, const [(1850, 1, 0.05), (3120, 0.7, 0.035), (820, 0.5, 0.04)]);
   _streift(p, z, 0.12, 0.13, 0.5, [Filter.band(3500, q: 0.9)], unruhe: 0.8, rau: 170, steil: 0.7);

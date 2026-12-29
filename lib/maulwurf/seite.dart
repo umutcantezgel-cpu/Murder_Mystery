@@ -20,6 +20,7 @@ import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
 import '../klang/klang.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../puppenhaus/tage.dart' show Nachtkalender;
@@ -149,13 +150,15 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
     final klang = Klang.instanz, t = tisch;
     _offen = false;
     _lampeHoltGeraet();
+    _graebt();
     switch (t.phase) {
       case Maulwurfphase.rollen:
         _stelltAuf = false;
         klang.spiele('karte', laut: 0.7);
       case Maulwurfphase.wahl:
-        klang.spiele(t.nacht == 0 && t.versuch == 0 ? 'telefon' : 'rasten', laut: 0.6);
-        _sage(_wort(), nach: const Duration(milliseconds: 700));
+        final ruftAn = t.nacht == 0 && t.versuch == 0;
+        klang.spiele(ruftAn ? 'maul_zentrale' : 'rasten', laut: ruftAn ? 0.8 : 0.6, streuung: 0);
+        _sage(_wort(), nach: Duration(milliseconds: ruftAn ? 1500 : 700));
       case Maulwurfphase.einsatz:
         klang.spiele('regung_stoff', laut: 0.7);
       case Maulwurfphase.leser:
@@ -170,6 +173,21 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
         meta.maulwurf.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute), laterne: t.laterneSiegt!);
       default:
     }
+  }
+
+  double _druck = -1;
+
+  /// Mit jedem Hügel gräbt die Musik ein Stück näher. Solange die Umschläge zu sind, verrät sie nichts.
+  void _graebt() {
+    final t = tisch, zu = t.phase == Maulwurfphase.ergebnis && !_offen;
+    if (zu) return;
+    final druck = switch (t.phase) {
+      Maulwurfphase.rollen => 0.0,
+      Maulwurfphase.anklage || Maulwurfphase.jagd => 1.0,
+      Maulwurfphase.ende => t.laterneSiegt! ? 0.0 : 0.6,
+      _ => const [0.12, 0.45, 0.8, 1.0][t.huegel.clamp(0, 3)],
+    };
+    if (druck != _druck) Musikregie.instanz.spieldruck(_druck = druck);
   }
 
   @override
@@ -665,9 +683,11 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
               sofort: MediaQuery.disableAnimationsOf(context),
               onOffen: () {
                 if (_offen || !mounted) return;
-                Klang.instanz.spiele(gut ? 'kap_zuendholz' : 'regung_geschirr', laut: 0.7);
+                final laterne = const ['eins', 'zwei', 'drei'][(t.laternen - 1).clamp(0, 2)];
+                Klang.instanz.spiele(gut ? 'maul_laterne_$laterne' : 'maul_huegel', varianten: gut ? 0 : 2, laut: 0.8, streuung: gut ? 0 : 0.04);
                 setState(() => _offen = true);
-                _sage(_wort(), nach: const Duration(milliseconds: 600));
+                _graebt();
+                _sage(_wort(), nach: Duration(milliseconds: gut ? 1300 : 1700));
               },
             ),
           ),

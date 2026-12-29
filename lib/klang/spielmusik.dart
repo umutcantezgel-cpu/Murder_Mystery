@@ -70,8 +70,9 @@ const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaer
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
 const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
-/// Hier wird geflüstert und gestritten: leise, mit Pausen.
-const _maulwurf = Klangbild(musik: 'spiel_alibi', pegel: 0.45, atmosphaere: 'atmo_buero', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
+/// Hier wird geflüstert und gestritten: leise, mit Pausen. Mit jedem Hügel gräbt die zweite Spur näher
+/// ([Musikregie.spieldruck]).
+const _maulwurf = Klangbild(musik: 'spiel_maulwurf', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_buero', pausen: true);
 const _wette = Klangbild(musik: 'spiel_wette', pegel: 0.65, atmosphaere: null);
 const _sendung = Klangbild(musik: 'spiel_sendung', pegel: 0.75, atmosphaere: null);
 const _unruh = Klangbild(musik: 'spiel_unruh', zweispurig: true, pegel: 0.7, atmosphaere: null);
