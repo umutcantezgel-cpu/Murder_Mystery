@@ -18,7 +18,7 @@ class Weiterreichen extends StatelessWidget {
     tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? 1.0 : 0.0, end: 1.0),
     duration: const Duration(milliseconds: 1100),
     curve: Curves.easeInOutCubic,
-    builder: (context, t, _) => Tafelrunde(leute: leute, maler: (orte, kopf) => _Wegmaler(t, orte, kopf, ausser == null ? {zu} : {for (var i = 0; i < orte.length; i++) if (i != ausser) i}, ausser == null)),
+    builder: (context, t, _) => Tafelrunde(leute: leute, wichtig: zu, maler: (orte, kopf) => _Wegmaler(t, orte, kopf, ausser == null ? {zu} : {for (var i = 0; i < orte.length; i++) if (i != ausser) i}, ausser == null)),
   );
 }
 

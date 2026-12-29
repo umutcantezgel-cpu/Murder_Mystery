@@ -20183,6 +20183,615 @@ class LEn extends L {
   String get pass_einsetzen => 'Use it now';
 
   @override
+  String get maul_titel => 'A Mole in the House';
+
+  @override
+  String get maul_unter =>
+      'Five jobs in one night, and somebody at the table is digging for the other side.';
+
+  @override
+  String get maul_unter_jeder =>
+      'For five to twelve: who do you trust when somebody is digging?';
+
+  @override
+  String get maul_zeile =>
+      'Only send people you trust. At least two of you are digging.';
+
+  @override
+  String get maul_marke => '5 to 12 people';
+
+  @override
+  String get maul_hin => 'Get to work';
+
+  @override
+  String get maul_1 =>
+      'Everyone learns in secret who they are. Most of you are with the lantern. The moles dig for the other side.';
+
+  @override
+  String get maul_2 =>
+      'For each job one person proposes a few people, and everybody votes. On the job a mole may secretly botch it.';
+
+  @override
+  String get maul_3 =>
+      'Three good jobs save the house, three hills undermine it. After that, the other side gets one last chance.';
+
+  @override
+  String get maul_ein_text =>
+      'The device lies in the middle. When it gets secret, it goes from hand to hand.';
+
+  @override
+  String get maul_jeder_text =>
+      'Everyone sees their own role and votes on their own device. The talking happens at the table, because that is where the faces are.';
+
+  @override
+  String get maul_besetzung => 'Who is in the cast?';
+
+  @override
+  String get maul_stufe_0 => 'First evening';
+
+  @override
+  String get maul_stufe_1 => 'With mishaps';
+
+  @override
+  String get maul_stufe_2 => 'For old hands';
+
+  @override
+  String get maul_stufe_0_text =>
+      'The lantern, the moles, and the Source, who knows everything and must not say so.';
+
+  @override
+  String get maul_stufe_1_text =>
+      'Plus a klutz who cannot help it and, from six people, the twins.';
+
+  @override
+  String get maul_stufe_2_text =>
+      'Plus the Shadow, whom even the Source cannot see and, from seven people, a loner.';
+
+  @override
+  String maul_graben(int leute, int zahl) {
+    return 'With $leute people, $zahl are digging.';
+  }
+
+  @override
+  String get maul_seite_laterne => 'Side of the lantern';
+
+  @override
+  String get maul_seite_maulwurf => 'Side of the moles';
+
+  @override
+  String get maul_r_laterne => 'Lantern';
+
+  @override
+  String get maul_r_quelle => 'The Source';
+
+  @override
+  String get maul_r_zwilling => 'Twin';
+
+  @override
+  String get maul_r_tollpatsch => 'Klutz';
+
+  @override
+  String get maul_r_maulwurf => 'Mole';
+
+  @override
+  String get maul_r_schatten => 'The Shadow';
+
+  @override
+  String get maul_r_einzelgaenger => 'The Loner';
+
+  @override
+  String get maul_k_laterne => 'You do honest work. Find out who does not.';
+
+  @override
+  String maul_k_quelle(String namen) {
+    return 'You know who is digging: $namen. Help the table, but do not let it show.';
+  }
+
+  @override
+  String get maul_k_quelle_fuss =>
+      'If the moles guess who you are at the end, the house is theirs.';
+
+  @override
+  String get maul_k_schatten_da =>
+      'One is digging in the shadow. Not even you can see that one.';
+
+  @override
+  String maul_k_zwilling(String name) {
+    return '$name does honest work, just like you. Only the two of you know.';
+  }
+
+  @override
+  String get maul_k_tollpatsch =>
+      'You mean well. But on your first job something goes wrong, whether you like it or not.';
+
+  @override
+  String maul_k_maulwurf(String namen) {
+    return 'Digging with you: $namen. See to it that three jobs go wrong.';
+  }
+
+  @override
+  String get maul_k_maulwurf_allein =>
+      'You know of nobody digging with you. See to it that three jobs go wrong.';
+
+  @override
+  String get maul_k_noch_einer => 'Somewhere, one more is digging alone.';
+
+  @override
+  String maul_k_schatten(String namen) {
+    return 'The Source cannot see you. Digging with you: $namen.';
+  }
+
+  @override
+  String get maul_k_einzelgaenger =>
+      'You dig alone. The other moles do not know you, and you do not know them.';
+
+  @override
+  String get maul_o_laterne => 'Knows nothing, does honest work.';
+
+  @override
+  String get maul_o_quelle => 'Knows who is digging and must not show it.';
+
+  @override
+  String get maul_o_zwilling => 'Two who know they can trust each other.';
+
+  @override
+  String get maul_o_tollpatsch => 'Botches their first job, quite by accident.';
+
+  @override
+  String get maul_o_maulwurf => 'Knows the other moles and can botch a job.';
+
+  @override
+  String get maul_o_schatten => 'A mole the Source cannot see.';
+
+  @override
+  String get maul_o_einzelgaenger => 'A mole nobody knows about.';
+
+  @override
+  String get maul_wer_bist_du => 'Who are you tonight?';
+
+  @override
+  String get maul_wer_text =>
+      'Hold the card while you read. Show it to nobody.';
+
+  @override
+  String get maul_bescheid => 'I know who I am';
+
+  @override
+  String maul_auftrag(int n, int m) {
+    return 'Job $n of $m';
+  }
+
+  @override
+  String maul_lampe(String name) {
+    return '$name holds the lamp';
+  }
+
+  @override
+  String maul_wahl_text(int zahl, String name) {
+    return '$zahl people take the job. Talk it over, then $name decides. Going along yourself is allowed.';
+  }
+
+  @override
+  String maul_wahl_warten(String name) {
+    return '$name is choosing. Feel free to interfere.';
+  }
+
+  @override
+  String get maul_vorschlagen => 'Propose these people';
+
+  @override
+  String get maul_schicken => 'Send them';
+
+  @override
+  String maul_noch(int zahl) {
+    return '$zahl more';
+  }
+
+  @override
+  String get maul_gilt_sofort =>
+      'Turned down twice: this choice stands without a vote.';
+
+  @override
+  String get maul_zwei_patzer => 'Tonight it takes two blunders to fail.';
+
+  @override
+  String get maul_vor_zettel => 'If it works: a note about three people';
+
+  @override
+  String get maul_vor_foto => 'If it works: a photo of two people';
+
+  @override
+  String get maul_vor_kartei => 'If it works: a file card';
+
+  @override
+  String get maul_abst_titel => 'Shall they go?';
+
+  @override
+  String get maul_abst_ein =>
+      'On three, everybody shows thumbs up or thumbs down. Tap everyone who is against.';
+
+  @override
+  String get maul_abst_jeder =>
+      'The votes stay face down until everyone has chosen.';
+
+  @override
+  String get maul_dafuer => 'In favour';
+
+  @override
+  String get maul_dagegen => 'Against';
+
+  @override
+  String maul_zaehlt(int ja, int nein) {
+    return '$ja in favour, $nein against';
+  }
+
+  @override
+  String get maul_angenommen => 'Carried';
+
+  @override
+  String get maul_abgelehnt => 'Turned down';
+
+  @override
+  String get maul_gestimmt => 'Your vote is on the table.';
+
+  @override
+  String get maul_einsatz => 'On the job';
+
+  @override
+  String get maul_einsatz_text =>
+      'Put one of the two cards in the envelope. Nobody will learn which one was yours.';
+
+  @override
+  String get maul_sauber => 'Job well done';
+
+  @override
+  String get maul_sauber_text => 'All according to plan.';
+
+  @override
+  String get maul_daneben => 'Botched it';
+
+  @override
+  String get maul_daneben_text => 'Oops. However did that happen?';
+
+  @override
+  String get maul_geht_nicht =>
+      'You cannot bring yourself to do it. You are with the lantern.';
+
+  @override
+  String get maul_stolpert =>
+      'Something will slip through your fingers tonight. Put in the good card, it will go wrong all the same.';
+
+  @override
+  String get maul_abgeben => 'Into the envelope';
+
+  @override
+  String get maul_unterwegs => 'They are on their way';
+
+  @override
+  String get maul_unterwegs_text =>
+      'Take your time and study the faces that stayed behind.';
+
+  @override
+  String get maul_umschlaege => 'The envelopes are back';
+
+  @override
+  String get maul_geglueckt => 'It worked';
+
+  @override
+  String get maul_schief => 'It went wrong';
+
+  @override
+  String maul_patzer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n blunders',
+      one: 'One blunder',
+      zero: 'No blunders',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maul_nachfrage => 'Read this aloud';
+
+  @override
+  String get maul_fund => 'A find';
+
+  @override
+  String maul_leser_text(String name) {
+    return '$name decides who may look at it. That person may tell you anything they like, nonsense included.';
+  }
+
+  @override
+  String maul_soll_ansehen(String name) {
+    return 'Let $name look at it';
+  }
+
+  @override
+  String get maul_wer_ansehen => 'Who shall look at it?';
+
+  @override
+  String get maul_zettel => 'A note';
+
+  @override
+  String get maul_foto => 'A photo';
+
+  @override
+  String get maul_kartei => 'A file card';
+
+  @override
+  String maul_zettel_0(String namen) {
+    return '$namen: none of them is digging.';
+  }
+
+  @override
+  String maul_zettel_1(String namen) {
+    return '$namen: exactly one of them is digging.';
+  }
+
+  @override
+  String maul_zettel_2(String namen) {
+    return '$namen: exactly two of them are digging.';
+  }
+
+  @override
+  String maul_zettel_3(String namen) {
+    return '$namen: all three of them are digging.';
+  }
+
+  @override
+  String get maul_foto_wahl =>
+      'There are two people in it. Choose which two, and you will see whether they are on the same side.';
+
+  @override
+  String maul_foto_gleich(String namen) {
+    return '$namen are on the same side.';
+  }
+
+  @override
+  String maul_foto_anders(String namen) {
+    return '$namen are on different sides.';
+  }
+
+  @override
+  String get maul_kartei_wahl => 'You may draw one card. Whose?';
+
+  @override
+  String maul_kartei_gut(String namen) {
+    return '$namen is with the lantern.';
+  }
+
+  @override
+  String maul_kartei_boese(String namen) {
+    return '$namen is digging.';
+  }
+
+  @override
+  String get maul_ansehen => 'Have a look';
+
+  @override
+  String get maul_fund_text =>
+      'Hold the card while you read. Afterwards, tell them whatever you think best.';
+
+  @override
+  String get maul_gelesen => 'I have read it';
+
+  @override
+  String maul_liest(String name) {
+    return '$name is looking at the find';
+  }
+
+  @override
+  String maul_hat_gesehen(String name) {
+    return '$name has seen the find. Go ahead and ask.';
+  }
+
+  @override
+  String get maul_anklage => 'Who was digging?';
+
+  @override
+  String maul_anklage_ein(int zahl, String name) {
+    return 'Agree on $zahl names and point on three. $name enters them. If all of them are right, the house is saved after all.';
+  }
+
+  @override
+  String maul_anklage_jeder(int zahl) {
+    return 'Choose $zahl names. The ones named most often count. If all of them are right, the house is saved after all.';
+  }
+
+  @override
+  String get maul_das_sind_sie => 'It was them';
+
+  @override
+  String get maul_jagd => 'Who was the Source?';
+
+  @override
+  String maul_jagd_text(String namen) {
+    return '$namen: come up and talk it over aloud. If you find the Source, the house is yours after all.';
+  }
+
+  @override
+  String get maul_jagd_warten =>
+      'The Source had better keep a straight face now.';
+
+  @override
+  String get maul_das_ist_sie => 'That is the Source';
+
+  @override
+  String get maul_gerettet => 'The house is saved';
+
+  @override
+  String get maul_untergraben => 'The house is undermined';
+
+  @override
+  String maul_ende_verkannt(String name, String quelle) {
+    return '$name was not the Source at all. That was $quelle.';
+  }
+
+  @override
+  String maul_ende_entdeckt(String name) {
+    return '$name knew everything, and the moles noticed.';
+  }
+
+  @override
+  String get maul_ende_erwischt =>
+      'At the very last moment you caught them all.';
+
+  @override
+  String maul_ende_daneben(String namen) {
+    return 'You pointed at $namen. That was a near miss.';
+  }
+
+  @override
+  String get maul_ende_geschwiegen =>
+      'Three lanterns are lit, and nobody gave the Source away.';
+
+  @override
+  String get maul_wahrheit => 'What really happened';
+
+  @override
+  String maul_b_team(String namen) {
+    return 'On the job: $namen';
+  }
+
+  @override
+  String maul_b_patzer(String namen) {
+    return 'Botched by: $namen';
+  }
+
+  @override
+  String maul_b_vorher(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n proposals were turned down first.',
+      one: 'One proposal was turned down first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String maul_b_fund(String name) {
+    return 'What $name saw:';
+  }
+
+  @override
+  String get maul_urkunden => 'Certificates';
+
+  @override
+  String get maul_u_durchschaut => 'Too clever';
+
+  @override
+  String get maul_u_durchschaut_text => 'knew everything, and it showed';
+
+  @override
+  String get maul_u_verkannt => 'False Source';
+
+  @override
+  String get maul_u_verkannt_text =>
+      'looked so knowing that the moles fell for it';
+
+  @override
+  String get maul_u_schaufel => 'The Golden Shovel';
+
+  @override
+  String get maul_u_schaufel_text => 'dug more than anybody';
+
+  @override
+  String get maul_u_unschuld => 'Face of Innocence';
+
+  @override
+  String get maul_u_unschuld_text =>
+      'was a mole and never botched a single job';
+
+  @override
+  String get maul_u_pech => 'Two Left Hands';
+
+  @override
+  String get maul_u_pech_text => 'botched it, without meaning any harm';
+
+  @override
+  String get maul_u_nase => 'The Nose';
+
+  @override
+  String get maul_u_nase_text =>
+      'had the best sense of who should stay at home';
+
+  @override
+  String get maul_u_weste => 'Clean Hands';
+
+  @override
+  String get maul_u_weste_text => 'was there for most of the good jobs';
+
+  @override
+  String get maul_u_vertrauen => 'Heart of Gold';
+
+  @override
+  String get maul_u_vertrauen_text =>
+      'trusted the moles more often than anybody';
+
+  @override
+  String get maul_nochmal => 'Another night';
+
+  @override
+  String get maul_teilen => 'Send the report';
+
+  @override
+  String get maul_bericht => 'Night Report';
+
+  @override
+  String get maul_ab_fuenf => 'You need at least five people.';
+
+  @override
+  String get maul_ruht_text =>
+      'Digging takes at least four people at the table.';
+
+  @override
+  String maul_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights played',
+      one: 'One night played',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get maul_ruf_unschuldig => 'It was not me!';
+
+  @override
+  String get maul_ruf_verdacht => 'Very suspicious.';
+
+  @override
+  String get maul_ruf_vertrau => 'Trust me!';
+
+  @override
+  String get maul_ruf_nein => 'Certainly not!';
+
+  @override
+  String get maul_ruf_gut => 'Good people.';
+
+  @override
+  String maul_laterne_an(int n) {
+    return 'Job $n: it worked';
+  }
+
+  @override
+  String maul_laterne_aus(int n) {
+    return 'Job $n: it went wrong';
+  }
+
+  @override
+  String maul_laterne_offen(int n, int zahl) {
+    return 'Job $n: $zahl people';
+  }
+
+  @override
+  String get maul_zentrale => 'Night control';
+
+  @override
   String get kino_zuzweit => 'Two of you';
 
   @override

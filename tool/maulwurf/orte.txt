@@ -1,0 +1,146 @@
+# Wohin es in der Nacht geht. Je Ort: Kennung, Haus (siehe Hausart in lib/maulwurf/nachtbild.dart) und Zeichen, dann vier Zeilen.
+# Neue Orte ans Ende, der Spielstand merkt sich die Kennung.
+
+[museum] saeulen saeule
+name: Das Stadtmuseum | The Town Museum
+auftrag: Jemand will heute Nacht den ausgestopften Dachs stehlen. Stellt euch daneben und haltet still. | Somebody means to steal the stuffed badger tonight. Stand next to it and keep perfectly still.
+gut: Der Dieb zählte vier Dachse statt einem und ging verwirrt nach Hause. | The thief counted four badgers instead of one and went home confused.
+schlecht: Jemand von euch hat geniest. Der Dachs ist weg, der Sockel auch. | One of you sneezed. The badger is gone, and so is its plinth.
+
+[bank] saeulen tresor
+name: Die Bank am Markt | The Bank on the Square
+auftrag: Im Tresor liegt ein Zettel, den niemand lesen darf. Holt ihn heraus, ohne ihn zu lesen. | There is a note in the safe that nobody may read. Fetch it without reading it.
+gut: Der Zettel ist da, und alle schwören, sie hätten nur die Rückseite gesehen. | We have the note, and everybody swears they only saw the back of it.
+schlecht: Der Tresor war offen, der Zettel fort. Dafür lag ein Butterbrot darin, einmal abgebissen. | The safe was open and the note was gone. There was a sandwich inside, with one bite missing.
+
+[oper] saeulen note
+name: Die Oper | The Opera House
+auftrag: In der zweiten Geige steckt ein Schlüssel. Tauscht sie aus, bevor der Vorhang aufgeht. | There is a key inside the second violin. Swap the instrument before the curtain rises.
+gut: Die Geige ist getauscht. Das Publikum fand den Abend ungewöhnlich schön. | The violin has been swapped. The audience thought it an unusually lovely evening.
+schlecht: Jemand hat die Pauke getauscht. Das haben dann doch alle gemerkt. | Somebody swapped the kettledrum. That, in the end, was noticed by everyone.
+
+[bahnhof] bahnhof koffer
+name: Der Hauptbahnhof | The Central Station
+auftrag: Um Mitternacht fährt ein Koffer ohne Besitzer ab. Ihr steigt ein, der Koffer steigt aus. | At midnight a suitcase leaves without its owner. You get on, the suitcase gets off.
+gut: Der Koffer steht bei uns im Flur. Er tickt, aber das ist nur der Wecker. | The suitcase is standing in our hall. It is ticking, but that is only the alarm clock.
+schlecht: Jemand hat die Fahrpläne vertauscht. Der Koffer ist jetzt in Buxtehude, und ihr wart es fast auch. | Somebody mixed up the timetables. The suitcase is now in Crewe, and you very nearly were too.
+
+[postzug] bahnhof brief
+name: Der Postzug | The Mail Train
+auftrag: Im dritten Wagen liegt ein Brief mit grünem Siegel. Fischt ihn heraus, solange der Zug in der Kurve langsam fährt. | There is a letter with a green seal in the third carriage. Fish it out while the train is slow on the bend.
+gut: Der Brief ist da, und niemand ist aus dem Zug gefallen. Das ist mehr als beim letzten Mal. | We have the letter, and nobody fell off the train. That is better than last time.
+schlecht: Jemand hat die Notbremse gezogen und danach sehr unschuldig gepfiffen. | Somebody pulled the emergency brake and then whistled very innocently.
+
+[strassenbahn] bahnhof bahn
+name: Die letzte Straßenbahn | The Last Tram
+auftrag: In der letzten Bahn sitzt ein Mann mit zwei Hüten. Setzt euch dazu und findet heraus, warum. | There is a man wearing two hats on the last tram. Sit down next to him and find out why.
+gut: Unter dem oberen Hut lag die Liste. Unter dem unteren war nur Kopf. | The list was under the upper hat. Under the lower one there was only head.
+schlecht: Jemand hat an der falschen Haltestelle gerufen. Ausgestiegen sind alle, nur der Mann nicht. | Somebody called out the wrong stop. Everybody got off, except the man.
+
+[fischmarkt] hafen fisch
+name: Der Fischmarkt | The Fish Market
+auftrag: Unter dem Eis liegt eine Dose, in der kein Fisch ist. Bringt sie her, bevor der erste Händler kommt. | Under the ice lies a tin with no fish in it. Bring it here before the first trader arrives.
+gut: Dose gefunden, Inhalt trocken. Ihr riecht, aber ihr riecht nach Erfolg. | Tin found, contents dry. You smell, but you smell of success.
+schlecht: Jemand hat alle Schilder abgekratzt. Wir besitzen jetzt vierzig Dosen Hering. | Somebody scraped off all the labels. We are now the owners of forty tins of herring.
+
+[zollhaus] hafen stempel
+name: Das Zollhaus | The Customs House
+auftrag: Drei Kisten, zwei Stempel, ein müder Zöllner. Sorgt dafür, dass die richtige Kiste gestempelt wird. | Three crates, two stamps, one tired customs officer. Make sure the right crate gets stamped.
+gut: Kiste gestempelt, Zöllner zugedeckt, Licht aus. | Crate stamped, customs officer tucked in, lights out.
+schlecht: Gestempelt wurde alles Mögliche, auch der Zöllner. Nur nicht die Kiste. | All sorts of things were stamped, the customs officer among them. Not the crate, though.
+
+[hausboot] hafen anker
+name: Das Hausboot | The Houseboat
+auftrag: Die Fälscher schlafen an Bord. Holt ihre Druckplatten, und zwar auf Socken. | The forgers are asleep on board. Fetch their printing plates, and do it in your socks.
+gut: Die Platten sind da. Zwei Paar Socken werden nicht mehr trocken. | We have the plates. Two pairs of socks will never be dry again.
+schlecht: Jemand hatte Holzschuhe an. Das Boot hat abgelegt, mit den Platten und eurem Proviant. | Somebody was wearing clogs. The boat has cast off, with the plates and your packed supper.
+
+[villa] villa kette
+name: Die Villa am Hang | The Villa on the Hill
+auftrag: Beim Empfang trägt die Gastgeberin eine falsche Kette. Findet heraus, wo die echte ist. | The hostess is wearing a false necklace at the reception. Find out where the real one is.
+gut: Die echte Kette trug der Hund. Der Hund hat gestanden. | The dog was wearing the real necklace. The dog has confessed.
+schlecht: Jemand hat den Hund gewarnt. Jetzt fehlen die Kette und der Hund. | Somebody warned the dog. Now the necklace is missing, and so is the dog.
+
+[internat] villa buch
+name: Das Internat | The Boarding School
+auftrag: Im Schlafsaal flüstert man über eine Falltür. Findet sie, ohne jemanden zu wecken. | They are whispering about a trapdoor in the dormitory. Find it without waking anybody.
+gut: Falltür gefunden. Darunter lagen die Beweise und neunzehn Tafeln Schokolade. | Trapdoor found. Under it were the evidence and nineteen bars of chocolate.
+schlecht: Jemand hat die Schulglocke geläutet. Danach half auch Flüstern nichts mehr. | Somebody rang the school bell. After that, even whispering was no use.
+
+[gasthof] villa brezel
+name: Der Gasthof zur Post | The Coach Inn
+auftrag: Am Stammtisch trifft sich nachher eine Bande. Versteckt das Abhörgerät im Brezelkorb. | A gang is meeting at the big table later. Hide the microphone in the pretzel basket.
+gut: Jedes Wort ist zu hören, dazwischen knuspert es. | We can hear every word, with some crunching in between.
+schlecht: Jemand hat die Brezel mit dem Gerät gegessen. Wir hören jetzt eine Verdauung. | Somebody ate the pretzel with the microphone in it. We are now listening to a digestion.
+
+[leuchtturm] turm licht
+name: Der Leuchtturm | The Lighthouse
+auftrag: Seit gestern blinkt er einmal zu viel. Geht hinauf und seht nach, wem er zuzwinkert. | Since yesterday it has flashed once too often. Go up and see who it is winking at.
+gut: Das Zeichen galt einem Boot. Es liegt jetzt vor der Polizeiwache. | The signal was meant for a boat. The boat is now moored outside the police station.
+schlecht: Jemand hat das Licht ausgemacht, um besser sehen zu können. | Somebody switched off the light in order to see better.
+
+[sternwarte] kuppel stern
+name: Die Sternwarte | The Observatory
+auftrag: Das große Fernrohr zeigt seit Tagen nicht zum Himmel. Findet heraus, in wessen Fenster. | For days the great telescope has not been pointing at the sky. Find out whose window it is looking into.
+gut: Es zeigte auf unser Büro. Wir haben gewinkt und die Vorhänge zugezogen. | It was pointing at our office. We waved and drew the curtains.
+schlecht: Jemand hat die Linse geputzt, und zwar mit Marmelade. | Somebody polished the lens, with marmalade.
+
+[uhrturm] uhr uhr
+name: Der Uhrturm | The Clock Tower
+auftrag: Um Mitternacht will jemand die Stadtuhr verstellen. Haltet den Zeiger fest, bis es vorbei ist. | At midnight somebody means to change the town clock. Hold on to the hand until it is over.
+gut: Es schlug zwölf, und zwar genau zwölf Mal. Wir haben mitgezählt. | It struck twelve, exactly twelve times. We counted.
+schlecht: Es schlug siebzehn. Die halbe Stadt ist zur Arbeit gegangen. | It struck seventeen. Half the town has gone to work.
+
+[rummel] kirmes rad
+name: Der Rummelplatz | The Funfair
+auftrag: Im Riesenrad werden heute Nacht Umschläge getauscht. Nehmt die Gondel dazwischen. | Envelopes will be swapped on the big wheel tonight. Take the gondola in between.
+gut: Umschlag geschnappt, dazu eine Tüte gebrannte Mandeln. | Envelope caught, along with a bag of roasted almonds.
+schlecht: Jemand hat das Rad angehalten, als ihr ganz oben wart. Unten wurde in aller Ruhe getauscht. | Somebody stopped the wheel when you were at the very top. Down below they swapped at their leisure.
+
+[zirkus] kirmes zelt
+name: Der Zirkus | The Circus
+auftrag: Der Zauberer lässt Dinge verschwinden, die ihm nicht gehören. Meldet euch freiwillig. | The conjuror makes things vanish that do not belong to him. Volunteer.
+gut: Ihr seid verschwunden und mit dem Diebesgut wieder aufgetaucht. Großer Beifall. | You vanished and reappeared with the stolen goods. Thunderous applause.
+schlecht: Jemand hat den Trick verraten. Der Zauberer ist verschwunden, diesmal richtig. | Somebody gave away the trick. The conjuror has vanished, properly this time.
+
+[geisterbahn] kirmes geist
+name: Die Geisterbahn | The Ghost Train
+auftrag: Hinter dem vierten Gespenst ist ein Lager. Seht nach, was darin liegt. | There is a storeroom behind the fourth ghost. Have a look at what is in it.
+gut: Darin lagen vierzig gestohlene Regenschirme. Das Gespenst hat alles zugegeben. | It held forty stolen umbrellas. The ghost has admitted everything.
+schlecht: Jemand hat das Gespenst vorher angerufen. Das Lager war leer und sehr gründlich gefegt. | Somebody rang the ghost beforehand. The storeroom was empty and very thoroughly swept.
+
+[druckerei] fabrik schein
+name: Die Druckerei | The Printing Works
+auftrag: Hier wird Falschgeld gedruckt, das man riechen kann. Folgt der Nase und holt eine Probe. | They are printing false money here, and you can smell it. Follow your nose and fetch a sample.
+gut: Probe gesichert. Auf dem Schein ist ein Dichter, und er schielt. | Sample secured. There is a poet on the banknote, and he has a squint.
+schlecht: Jemand hat die Maschine verstellt. Auf jedem Schein steht jetzt unsere Adresse. | Somebody changed the settings. Every banknote now bears our address.
+
+[schokolade] fabrik praline
+name: Die Schokoladenfabrik | The Chocolate Factory
+auftrag: In einer der Pralinen steckt ein Mikrofilm. Findet sie, bevor sie verpackt wird. | There is a microfilm in one of the chocolates. Find it before it is wrapped.
+gut: Film gefunden, nach nur elf Kisten. Das Abendessen entfällt. | Film found, after a mere eleven boxes. Supper is cancelled.
+schlecht: Jemand hat die richtige Praline gegessen und dabei sehr unschuldig geschaut. | Somebody ate the right chocolate and looked very innocent doing it.
+
+[kraftwerk] fabrik blitz
+name: Das Elektrizitätswerk | The Power Station
+auftrag: Für zehn Sekunden muss in der Gasse das Licht ausgehen. Nur in der Gasse. | For ten seconds the lights in the alley must go out. Only in the alley.
+gut: Zehn Sekunden Dunkelheit, auf den Punkt. Der Bote hat sein Paket uns gegeben. | Ten seconds of darkness, to the dot. The courier handed his parcel to us.
+schlecht: Jemand hat den großen Hebel genommen. Die ganze Stadt saß im Dunkeln, bis auf die Gasse. | Somebody pulled the big lever. The whole town sat in the dark, except for the alley.
+
+[garten] glashaus blume
+name: Der Botanische Garten | The Botanical Garden
+auftrag: Die Königin der Nacht blüht nur heute, und in ihrem Topf liegt ein Schlüssel. Gießt unauffällig. | The queen of the night blooms only tonight, and there is a key in her pot. Water her discreetly.
+gut: Schlüssel geborgen, Blüte bewundert, Schuhe nass. | Key recovered, blossom admired, shoes wet.
+schlecht: Jemand hat den Topf verwechselt. Wir besitzen jetzt einen Kaktus und etwas Erfahrung. | Somebody mixed up the pots. We now own a cactus and a little experience.
+
+[schwimmbad] glashaus welle
+name: Das Hallenbad | The Swimming Baths
+auftrag: Auf dem Grund des Beckens liegt eine wasserdichte Röhre. Wer taucht, taucht bitte leise. | A watertight tube is lying at the bottom of the pool. If you dive, please dive quietly.
+gut: Röhre geborgen. Der Bademeister hält euch für einen Kunstverein. | Tube recovered. The pool attendant takes you for an art society.
+schlecht: Jemand hat das Wasser abgelassen. Die Röhre ist weg, die Badekappen sind es auch. | Somebody let the water out. The tube is gone, and so are the bathing caps.
+
+[markthalle] glashaus melone
+name: Die Markthalle | The Market Hall
+auftrag: Zwischen den Melonen wechselt heute Nacht ein Stadtplan den Besitzer. Klopft auf alles, was hohl klingt. | A map of the town will change hands among the melons tonight. Knock on anything that sounds hollow.
+gut: Der Plan steckte in der Melone, die nicht nach Melone klang. | The map was inside the melon that did not sound like a melon.
+schlecht: Jemand hat Obstsalat gemacht. Der Plan ist nicht mehr zu lesen, aber süß. | Somebody made a fruit salad. The map can no longer be read, but it is sweet.
