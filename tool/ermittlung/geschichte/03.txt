@@ -849,29 +849,11 @@ $ loesung: "CAFE"
 ! Vier Töne, vier Buchstaben, ein Getränk. Marlies schließt kurz die Augen. „Lenz hat vom ganzen Fernsehhaus nur die Kantine gemocht“, sagt sie.
 = Four notes, four letters, one drink. Marlies closes her eyes for a moment. “The only part of the Television House Lenz ever liked was the canteen,” she says.
 
-@raetsel r_bogen art=zuordnen gibt=a3_anfang
+@raetsel r_bogen art=handgriff gibt=a3_anfang
 # Drei Stücke eines alten Bogens
 = Three pieces of an old sheet
-Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase. Welches Stück gehört wohin?
-= Three backs, three jagged edges. Merle lays them on a white cloth and breathes through her nose. Which piece goes where?
-+links
-Eine Jahreszahl und „We“, oben ein Stück Wappen, links ein glatter Rand
-= A year and “We”, a bit of a crest at the top, a straight edge on the left
-„never lie. We“, links und rechts gezackt
-= “never lie. We”, jagged on the left and right
-„only cut. What“, rechts ein tiefer Zacken, unten der nächste
-= “only cut. What”, a deep notch on the right, another at the bottom
-Ein Rand, zu dem noch kein Stück passt
-= An edge that no piece fits yet
-+rechts
-Der Anfang. Er lag bei Brandt.
-= The beginning. It was with Brandt.
-Das zweite Stück. Es lag im Helm bei Herrn Schneider.
-= The second piece. It was in the helmet at Mr. Schneider’s.
-Das dritte Stück. Es lag unter dem Samt auf der Burg.
-= The third piece. It was under the velvet at the castle.
-Was noch fehlt. Es liegt in fünf versiegelten Akten, und irgendwo noch einmal.
-= What is still missing. It is in five sealed files, and once more somewhere else.
+Leg die drei Rückseiten aneinander, bis die Wellen passen.
+= Fit the three backs together until the waves match.
 ? Ein Bogen fängt links oben an. Dort sitzt auch das Wappen.
 = A sheet begins at the top left. That is where the crest is too.
 ? Lies laut: Wir lügen nie. Wir schneiden nur. Was ergibt sich in welcher Reihenfolge?
@@ -880,6 +862,32 @@ Was noch fehlt. Es liegt in fünf versiegelten Akten, und irgendwo noch einmal.
 = Brandt has the beginning, Mr. Schneider the second piece, the warden the third.
 ! „Achtzehnhunderteinundneunzig. Wir lügen nie. Wir schneiden nur. Was“, liest Merle vor. „Es ist kein Brief“, sagt sie dann. „Das ist eine Gründungsurkunde. So etwas schreiben Leute, die vorhaben zu bleiben.“
 = “Eighteen ninety-one. We never lie. We only cut. What,” Merle reads out. “It isn’t a letter,” she says then. “It’s a founding deed. People write that sort of thing when they are planning to stay.”
+$ handgriff: "kerbzettel"
+$ spalten: 3
+$ rest: true
+$ wappen: true
+$ saat: 3
++anfang
+Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase.
+= Three backs, three jagged edges. Merle lays them on a white cloth and breathes through her nose.
++stueck
+# We
+= We
+Der Anfang. Er lag bei Brandt.
+= The beginning. It was with Brandt.
++stueck
+# never lie. We
+= never lie. We
+Das zweite Stück. Es lag im Helm bei Herrn Schneider.
+= The second piece. It was in the helmet at Mr. Schneider’s.
++stueck
+# only cut. What
+= only cut. What
+Das dritte Stück. Es lag unter dem Samt auf der Burg.
+= The third piece. It was under the velvet at the castle.
++ganz
+Rechts ist ein Rand, zu dem noch kein Stück passt. Der Rest liegt in fünf versiegelten Akten, und irgendwo noch einmal.
+= On the right there is an edge that no piece fits yet. The rest is in five sealed files, and once more somewhere else.
 
 @raetsel r_licht art=handgriff gibt=a3_ueberklebt,a3_nummer
 # Das letzte Blatt von neunzehnhunderteinundsechzig
@@ -910,23 +918,11 @@ Nicht geschnitten. Am Lineal abgerissen, sehr gerade. In diesem Büro gibt es ke
 Der Streifen ist kein Jahrzehnt alt. Und wer ihn aufgeklebt hat, konnte diesen Schrank öffnen.
 = The strip is less than ten years old. And whoever stuck it on was able to open this cabinet.
 
-@raetsel r_foto art=auswahl gibt=a3_loch,m_foto_gelesen
+@raetsel r_foto art=handgriff gibt=a3_loch,m_foto_gelesen
 # Was beweist ein Loch?
 = What does a hole prove?
-Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zwischen Traudl und Rosi ist das Loch, und der Name ist mit hinausgeschnitten. Welche zwei Aussagen sind sicher?
-= On the back it says in blue ink: “From the left: Gerda, Ilse, me, Traudl, Rosi, Annegret.” The hole is between Traudl and Rosi, and the name has been cut out with it. Which two statements are certain?
-$ loesung: [1, 4]
-+optionen
-Die fehlende Frau saß an Maschine fünf, am Fenster
-= The missing woman sat at machine five, by the window
-Marlies hat sie ausgeschnitten
-= Marlies cut her out
-Die Frau hat im Jahr danach gekündigt
-= The woman resigned the following year
-Wer geschnitten hat, konnte Schattenrisse schneiden
-= Whoever did the cutting knew how to cut silhouettes
-Alle anderen waren mit dem Schnitt einverstanden
-= All the others agreed to the cut
+Zähl ab, wo jemand fehlt. Dann nimm die Schere.
+= Count off the seats to see who is missing. Then take the scissors.
 ? Zähl die Namen von links. Wo sitzt das Loch?
 = Count the names from the left. Where is the hole?
 ? Fatma hat etwas dahintergelegt. Sieh dir den Rand an: kein Absetzen, kein Zittern.
@@ -935,6 +931,29 @@ Alle anderen waren mit dem Schnitt einverstanden
 = Only the seat and the kind of cut are certain. Everything else is guesswork.
 ! Fatma schiebt schwarzes Papier hinter das Foto. Aus dem Loch wird eine Frau. Hochgestecktes Haar, ein kleines Kinn, ein Kopfhörer am Ohr. „Guten Abend“, flüstert Fatma.
 = Fatma slides black paper behind the photograph. The hole becomes a woman. Hair pinned up, a small chin, a headphone over her ear. “Good evening,” whispers Fatma.
+$ handgriff: "scherenschnitt"
+$ motiv: "hedda"
++reihe
+Gerda, Ilse, ich, Traudl, ?, Rosi, Annegret
+= Gerda, Ilse, me, Traudl, ?, Rosi, Annegret
++anfang
+Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zähl sie ab.
+= On the back it says in blue ink: “From the left: Gerda, Ilse, me, Traudl, Rosi, Annegret.” Count them off.
++loch
+Maschine fünf, am Fenster. Hier ist der Name mit hinausgeschnitten.
+= Machine five, by the window. Here the name has been cut out as well.
++schere
+Fatma paust den Rand auf schwarzes Papier und hält dir die Schere hin. „In einem Zug. Versuch es mal.“
+= Fatma traces the edge onto black paper and holds out the scissors to you. “In one stroke. You try it.”
++abgesetzt
+„Da sieht man jetzt für immer, dass du kurz überlegt hast“, sagt Fatma. „Weiter.“
+= “Now everybody will see forever that you stopped to think there,” says Fatma. “Go on.”
++glatt
+Kein einziges Absetzen, und am Rand des Lochs auch nicht. Wer das geschnitten hat, konnte es.
+= Not a single stop, and none on the edge of the hole either. Whoever cut that knew how.
++kerben
+Bei dir sieht man, wo du abgesetzt hast. Am Rand des Lochs sieht man nichts. Wer das geschnitten hat, konnte es.
+= On yours you can see where you stopped. On the edge of the hole you can see nothing. Whoever cut that knew how.
 
 @schluss a3_karte27,a3_karte31 gibt=a3_rechnung
 @schluss a3_foto,gw_dame gibt=a3_hingelegt

@@ -623,23 +623,13 @@ $ schloss: "messing"
 Sie geht auf, ganz leicht, als hätte sie nie geklemmt. Darin liegt fast nichts. Nur ein Vogel, so klein wie dein Daumen. Und unter ihm ein Zettel.
 = It opens, quite easily, as if it had never been stuck. There is almost nothing in it. Only a bird, as small as your thumb. And under it, a note.
 
-@raetsel r_bogen4 art=auswahl gibt=a4_wahlspruch
+@raetsel r_bogen4 art=handgriff gibt=a4_wahlspruch
 # Vier Stücke, vier Zeiten
 = Four pieces, four times
-Unter jedem Stück steht jetzt, wann es ans Licht kam. „We leave out is no“ lag achtzehnhunderteinundneunzig unter einer Serviette. „We“ bekam Brandt. „Never lie. We“ und „only cut. What“ kamen erst in diesem Herbst. Welche zwei Aussagen sind sicher?
-= Below each piece is a note of when it came to light. “We leave out is no” lay under a napkin in eighteen ninety-one. “We” went to Brandt. “Never lie. We” and “only cut. What” only came this autumn. Which two statements are certain?
-$ loesung: [1, 3]
-+optionen
-Das älteste Stück stammt aus der Mitte des Bogens
-= The oldest piece comes from the middle of the sheet
-Mr Crane hat sich beim Schneiden vertan
-= Mr Crane made a mistake when cutting
-Den Wahlspruch hat das Kontor bis zu diesem Herbst für sich behalten
-= The Counting House kept its motto to itself until this autumn
-Die Stücke, die noch fehlen, sind verbrannt
-= The pieces still missing have been burnt
-Vale hatte die anderen Stücke und hat sie verloren
-= Vale had the other pieces and lost them
+Leg das vierte Stück an. Dann frag das Papier nach seinem Alter.
+= Add the fourth piece. Then ask the paper how old it is.
+? Papier wird am Licht gelb. Halt ein Blatt aus dem Fächer darüber: Beim richtigen Jahr siehst du das Loch nicht mehr.
+= Paper turns yellow in the light. Hold a leaf of the fan over it: with the right year you can’t see the hole any more.
 ? Lies den Bogen von links nach rechts und dann die Zeiten darunter. Passt die Reihenfolge zusammen?
 = Read the sheet from left to right, and then the times below. Do the two orders match?
 ? „We never lie. We only cut.“ Wann kam dieser Satz zum ersten Mal ganz ans Licht?
@@ -648,6 +638,46 @@ Vale hatte die anderen Stücke und hat sie verloren
 = What is certain is what you can read off the pieces: the middle first, and the motto last.
 ! „Wir lügen nie. Wir schneiden nur“, liest Merle. „So etwas hängt man sich ins Büro. So etwas verschenkt man nicht.“ Sie rückt das Tuch gerade. „Außer, man macht den Laden zu.“
 = “We never lie. We only cut,” reads Merle. “You hang something like that in your office. You don’t give it away.” She straightens the cloth. “Unless you’re closing the shop.”
+$ handgriff: "kerbzettel"
+$ spalten: 4
+$ lose: 1
+$ rest: true
+$ wappen: true
+$ jahre: "1891,1909,1927,1961,0"
++anfang
+Merle hält den Atem an. „Dreh es, bis der Zacken passt“, sagt sie. „Und bitte nicht niesen.“
+= Merle holds her breath. “Turn it until the spike fits,” she says. “And please don’t sneeze.”
++stueck jahr=1927
+# We
+= We
+! Neunzehnhundertsiebenundzwanzig. Da bekam Brandt den eigenen Schattenriss, mit Sonnenbrand. Und mit ihm das erste Wort.
+= Nineteen twenty-seven. That’s when Brandt was given a silhouette of Brandt, sunburn and all. And with it the first word.
++stueck jahr=0
+# never lie. We
+= never lie. We
+! Noch ganz hell. Dieses Stück lag bis zu diesem Herbst in einem Ritterhelm.
+= Still quite pale. This piece was lying in a knight’s helmet until this autumn.
++stueck jahr=0
+# only cut. What
+= only cut. What
+! Auch wie neu. Unter Samt wird man nicht alt.
+= As good as new, too. Nobody grows old under velvet.
++stueck jahr=1891
+# we leave out is no
+= we leave out is no
+Der Zacken greift. Merle atmet wieder.
+= The spike fits. Merle starts breathing again.
+! Das gelbste von allen. Achtzehnhunderteinundneunzig lag es unter einer Serviette, und seitdem ist es am Licht.
+= The yellowest of them all. In eighteen ninety-one it lay under a napkin, and it has been out in the light ever since.
++faecher
+Merle klappt einen Fächer aus altem Papier auf. „Am Licht wird Papier gelb“, sagt sie. „Halt die Löcher darüber. Wenn du das Loch nicht mehr siehst, stimmt das Jahr.“
+= Merle opens a fan of old paper. “Paper turns yellow in the light,” she says. “Hold the holes over it. When you can’t see the hole any more, the year is right.”
++zuerst
+Das älteste Stück stammt aus der Mitte des Bogens.
+= The oldest piece comes from the middle of the sheet.
++zuletzt
+Den Wahlspruch hat das Kontor bis zu diesem Herbst für sich behalten.
+= The Counting House kept its motto to itself until this autumn.
 
 @raetsel r_block art=handgriff gibt=a4_durchdruck
 # Ein weißes Blatt, das nicht weiß ist

@@ -2420,11 +2420,9 @@
   },
   {
    "id": "r_bogen",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Drei Stücke eines alten Bogens",
-   "text": [
-    "Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase. Welches Stück gehört wohin?"
-   ],
+   "text": [],
    "hilfen": [
     "Ein Bogen fängt links oben an. Dort sitzt auch das Wappen.",
     "Lies laut: Wir lügen nie. Wir schneiden nur. Was ergibt sich in welcher Reihenfolge?",
@@ -2436,18 +2434,32 @@
    "gibt": [
     "a3_anfang"
    ],
-   "links": [
-    "Eine Jahreszahl und „We“, oben ein Stück Wappen, links ein glatter Rand",
-    "„never lie. We“, links und rechts gezackt",
-    "„only cut. What“, rechts ein tiefer Zacken, unten der nächste",
-    "Ein Rand, zu dem noch kein Stück passt"
-   ],
-   "rechts": [
-    "Der Anfang. Er lag bei Brandt.",
-    "Das zweite Stück. Es lag im Helm bei Herrn Schneider.",
-    "Das dritte Stück. Es lag unter dem Samt auf der Burg.",
-    "Was noch fehlt. Es liegt in fünf versiegelten Akten, und irgendwo noch einmal."
-   ]
+   "szene": {
+    "titel": "Drei Stücke eines alten Bogens",
+    "auftrag": "Leg die drei Rückseiten aneinander, bis die Wellen passen.",
+    "handgriff": "kerbzettel",
+    "spalten": 3,
+    "rest": true,
+    "wappen": true,
+    "saat": 3,
+    "anfang": "Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase.",
+    "stuecke": [
+     {
+      "text": "We",
+      "sagt": "Der Anfang. Er lag bei Brandt."
+     },
+     {
+      "text": "never lie. We",
+      "sagt": "Das zweite Stück. Es lag im Helm bei Herrn Schneider."
+     },
+     {
+      "text": "only cut. What",
+      "sagt": "Das dritte Stück. Es lag unter dem Samt auf der Burg."
+     }
+    ],
+    "ganz": "Rechts ist ein Rand, zu dem noch kein Stück passt. Der Rest liegt in fünf versiegelten Akten, und irgendwo noch einmal."
+   },
+   "funde": {}
   },
   {
    "id": "r_licht",
@@ -2518,11 +2530,9 @@
   },
   {
    "id": "r_foto",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Was beweist ein Loch?",
-   "text": [
-    "Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zwischen Traudl und Rosi ist das Loch, und der Name ist mit hinausgeschnitten. Welche zwei Aussagen sind sicher?"
-   ],
+   "text": [],
    "hilfen": [
     "Zähl die Namen von links. Wo sitzt das Loch?",
     "Fatma hat etwas dahintergelegt. Sieh dir den Rand an: kein Absetzen, kein Zittern.",
@@ -2535,17 +2545,20 @@
     "a3_loch",
     "m_foto_gelesen"
    ],
-   "loesung": [
-    0,
-    3
-   ],
-   "optionen": [
-    "Die fehlende Frau saß an Maschine fünf, am Fenster",
-    "Marlies hat sie ausgeschnitten",
-    "Die Frau hat im Jahr danach gekündigt",
-    "Wer geschnitten hat, konnte Schattenrisse schneiden",
-    "Alle anderen waren mit dem Schnitt einverstanden"
-   ]
+   "szene": {
+    "titel": "Was beweist ein Loch?",
+    "auftrag": "Zähl ab, wo jemand fehlt. Dann nimm die Schere.",
+    "handgriff": "scherenschnitt",
+    "motiv": "hedda",
+    "reihe": "Gerda, Ilse, ich, Traudl, ?, Rosi, Annegret",
+    "anfang": "Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zähl sie ab.",
+    "loch": "Maschine fünf, am Fenster. Hier ist der Name mit hinausgeschnitten.",
+    "schere": "Fatma paust den Rand auf schwarzes Papier und hält dir die Schere hin. „In einem Zug. Versuch es mal.“",
+    "abgesetzt": "„Da sieht man jetzt für immer, dass du kurz überlegt hast“, sagt Fatma. „Weiter.“",
+    "glatt": "Kein einziges Absetzen, und am Rand des Lochs auch nicht. Wer das geschnitten hat, konnte es.",
+    "kerben": "Bei dir sieht man, wo du abgesetzt hast. Am Rand des Lochs sieht man nichts. Wer das geschnitten hat, konnte es."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

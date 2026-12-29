@@ -270,23 +270,11 @@ Rund, bis auf das Pflaster durchgeschmolzen. Vom Dach kann es nicht sein, das Da
 Links weich, rechts hart. So klingt ein Klavier mit einem kurzen Bein, wenn es im Schnee läuft.
 = Soft on the left, hard on the right. That is what a piano with one short leg sounds like when it walks in the snow.
 
-@raetsel r_weg7 art=auswahl
+@raetsel r_weg7 art=handgriff
 # Der Weg über den Hof
 = The way across the yard
-Die Stiefel führen vom Kellerhals geradewegs zum Burgtor. Dort sind viele Abdrücke auf einem Fleck, alle übereinander. Dann gehen sie zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Torhaustür hören sie auf. Was ist damit bewiesen?
-= The boots lead from the cellar steps straight to the castle gate. There are a lot of prints in one spot there, all on top of each other. Then they go to the gatehouse, with small, even steps. They end at the gatehouse door. What does that prove?
-$ loesung: [2, 5]
-+optionen
-Merle ist in den Wald gelaufen
-= Merle ran into the forest
-Merle stand lange am Tor und ist umgekehrt
-= Merle stood at the gate for a long time and turned back
-Jemand ist ihr gefolgt, der größere Füße hat
-= Somebody with bigger feet followed her
-Merle ist um ihr Leben gerannt
-= Merle was running for her life
-Merle ist noch im Torhaus
-= Merle is still in the gatehouse
+Geh der Spur nach, bis sie aufhört.
+= Follow the trail until it stops.
 ? Wer rennt, macht große Schritte.
 = Somebody who runs takes long strides.
 ? Es gibt eine Spur hin. Such die Spur zurück.
@@ -295,6 +283,42 @@ Merle ist noch im Torhaus
 = Many prints in one spot means somebody stood there shifting from one foot to the other.
 ! Kein Schritt führt zurück. Sie ist da drin.
 = No step leads back. She is in there.
+$ handgriff: "faehrte"
+$ boden: "schnee"
+$ start: "keller"
+$ suche: "19,19.5,9"
+$ wo: "torhaus"
++anfang
+Die Abdrücke fangen am Kellerhals an. Nimm die Laterne und bleib neben der Spur.
+= The prints begin at the cellar steps. Take the lantern and stay beside the trail.
++spur merle7 wer=merle luecke=1 gross=0.88 schritt=2.7 punkte=18.4,42;29,39;43.4,31;50,19*9;43,18.4;30,20.6;18.4,15.8
+Vom Tor zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Tür hören sie auf.
+= From the gate to the gatehouse, with small, even steps. They end at the door.
+++halt
+Viele Abdrücke auf einem Fleck heißt: Da stand jemand und trat von einem Fuß auf den anderen.
+= Many prints in one spot means somebody stood there shifting from one foot to the other.
+++lupe
+Hinten fehlt ein Stollen. An dieser Stelle ist der Schnee glatt und rund, wie ein kleiner Mond.
+= One stud is missing at the back. In that spot the snow is smooth and round, like a small moon.
++spur fuchs7 art=pfote muss=0 punkte=73,41.5;60,37.4;44,37.6;25,40;21.6,34.6;27.4,32.6;17,31;6,29
+Pfoten, schmal, mit feinen Krallen. Am Brunnen hat jemand etwas abgelegt und ist über die Mauer verschwunden.
+= Paws, narrow, with fine claws. Somebody put something down by the well and disappeared over the wall.
++ding handschuh x=28.6 y=30.8 gross=0.2 dreh=62 farbe=4F7A4A
++suchen
+Es gibt eine Spur hin. Such die Spur zurück.
+= There is a trail leading there. Look for the one leading back.
++leer
+Nichts. Der Schnee vor dem Torhaus liegt da wie ein frisch bezogenes Bett.
+= Nothing. The snow outside the gatehouse looks like a freshly made bed.
++frage
+Wo ist Merle jetzt?
+= Where is Merle now?
++da
+Am Tor stand sie lange. Dann ist sie umgekehrt.
+= She stood at the gate for a long time. Then she turned back.
++nein
+Dort hören die Schritte nicht auf.
+= That is not where the steps end.
 
 @raetsel r_dosenbuch art=zuordnen
 # Was in der Dose lag

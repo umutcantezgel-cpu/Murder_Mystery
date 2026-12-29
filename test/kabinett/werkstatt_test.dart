@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
+import 'package:mordakte/handgriffe/faehrte_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/blinken_spiel.dart';
@@ -14,11 +15,18 @@ import 'package:mordakte/handgriffe/klavier_spiel.dart';
 import 'package:mordakte/handgriffe/drahtmotive.dart';
 import 'package:mordakte/handgriffe/klopfen_spiel.dart';
 import 'package:mordakte/handgriffe/lampen_spiel.dart';
+import 'package:mordakte/handgriffe/landkarte_spiel.dart';
 import 'package:mordakte/handgriffe/locken_spiel.dart';
 import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
+import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
+import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
+import 'package:mordakte/handgriffe/kurbelrechner_spiel.dart';
+import 'package:mordakte/handgriffe/scherenmotive.dart';
 import 'package:mordakte/handgriffe/sterne_spiel.dart';
+import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischordnung_spiel.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 
@@ -272,6 +280,67 @@ void main() {
       });
       expect([for (var i = 0; i < n; i++) if (passt(i)) i], [s.senf], reason: '${szene['anfang']} ${[for (final k in s.reihe) k.id]}');
       expect([for (final (i, k) in s.reihe.indexed) k.text.isEmpty == (i == s.senf)], everyElement(isTrue));
+    }
+    for (final (_, _, szene) in alle('faehrte')) {
+      final s = FaehrteSpiel(szene), mit = [for (final x in s.spuren) if (x.luecke) x];
+      expect(mit.length, 1);
+      expect((mit.single.drucke.last.ort - FaehrteSpiel.tueren[s.wo]!).distance, lessThan(7), reason: '${szene['spuren']}');
+      expect((mit.single.drucke.first.ort - FaehrteSpiel.tueren[s.wo]!).distance, greaterThan(12), reason: 'Vorn und hinten sind verschiedene Türen.');
+      for (final x in s.spuren) {
+        expect(x.drucke.every((a) => FaehrteSpiel.hof.contains(a.ort)), isTrue, reason: '${x.id} ${szene['spuren']}');
+      }
+    }
+    for (final (_, _, szene) in alle('landkarte')) {
+      final s = LandkarteSpiel(szene);
+      expect([for (final z in s.zeichen) if (z.fehlt) z.id].length, 1);
+      for (final z in s.zeichen) {
+        for (final o in [...z.orte, if (z.weg.isNotEmpty) ...[z.weg.first, z.weg.last]]) {
+          expect(o.dx > 3 && o.dx < 61 && o.dy > 17 && o.dy < 55, isTrue, reason: '${z.id} $o');
+          // An jedem Ort ist eindeutig, was dort eingezeichnet ist.
+          for (final x in s.zeichen) {
+            if (x != z && !x.fehlt) expect(x.abstand(o), greaterThan(4), reason: '${z.id} und ${x.id}: ${szene['zeichen']}');
+          }
+        }
+        if (z.weg.isNotEmpty) expect(z.lang, greaterThan(40));
+      }
+    }
+    expect({for (final (_, _, szene) in alle('scherenschnitt')) szene['motiv']}, {...Scherenmotiv.alle.keys}..remove('hedda'));
+    for (final (stufe, _, szene) in alle('buecherwand')) {
+      final s = WandSpiel(szene);
+      expect(s.ziele.length, const [1, 2, 2, 3, 3][stufe - 1]);
+      expect((szene['fragen']! as List).length, s.ziele.length);
+      expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
+      expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, _, szene) in alle('kurbelrechner')) {
+      final s = RechenSpiel(szene), f = s.zettel.singleWhere((z) => z.falsch);
+      expect(s.zettel.length, const [3, 4, 4, 5, 6][stufe - 1]);
+      expect(f.bezahlt, inExclusiveRange(0, f.summe));
+      for (final z in s.zettel) {
+        expect(z.summe, lessThanOrEqualTo(99999));
+        expect(z.stueck, inInclusiveRange(2, 125));
+      }
+    }
+    for (final (stufe, _, szene) in alle('haelften')) {
+      final s = HaelftenSpiel(szene);
+      expect(s.paare.length, const [3, 4, 5, 6, 6][stufe - 1]);
+      expect({for (final p in s.paare) p.rechts}.length, s.paare.length);
+    }
+    for (final (stufe, _, szene) in alle('kerbzettel')) {
+      final s = KerbSpiel(szene);
+      expect(s.mitJahren, stufe > 2);
+      expect(s.stuecke.every((x) => stufe < 3 || s.jahre.contains(x.jahr)), isTrue);
+      if (stufe > 2) expect(s.stationen.length, 3);
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+      }
+      expect(s.geschafft, isTrue);
+    }
+    for (final (_, _, szene) in alle('stoppuhr')) {
+      final s = StoppuhrSpiel(szene), abstand = s.werk(s.wem).nach - s.werk(s.von).nach;
+      expect(s.werke.map((w) => w.nach).toSet().length, s.werke.length, reason: 'Jede geht verschieden spät.');
+      expect([for (final a in s.werke) if (a.nach - s.werk(s.von).nach == abstand) a.id], [s.wem]);
+      expect(abstand, inInclusiveRange(1, 7));
     }
     for (final (_, _, szene) in alle('drahtschatten')) {
       expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));

@@ -68,6 +68,9 @@ Path _ballenstollen() {
   return p;
 }
 
+/// Die ganze linke Sohle für die Spuren im Hof ([_stiefelumriss] und alle Stollen).
+({Path umriss, Path stollen}) stiefelsohle({required bool luecke}) => (umriss: _stiefelumriss(), stollen: _ballenstollen()..addPath(_absatzstollen(luecke: luecke), Offset.zero));
+
 /// Ein Profil, das sich eingedrückt hat: flach die Sohle, tief die Stollen.
 void _eindruck(Stift s, Path umriss, Path tief) {
   final f = s.wahl(const Color(0xFF3A281A));

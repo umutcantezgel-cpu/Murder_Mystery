@@ -1286,11 +1286,9 @@
   },
   {
    "id": "r_weg7",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Der Weg über den Hof",
-   "text": [
-    "Die Stiefel führen vom Kellerhals geradewegs zum Burgtor. Dort sind viele Abdrücke auf einem Fleck, alle übereinander. Dann gehen sie zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Torhaustür hören sie auf. Was ist damit bewiesen?"
-   ],
+   "text": [],
    "hilfen": [
     "Wer rennt, macht große Schritte.",
     "Es gibt eine Spur hin. Such die Spur zurück.",
@@ -1299,17 +1297,52 @@
    "geloest": [
     "Kein Schritt führt zurück. Sie ist da drin."
    ],
-   "loesung": [
-    1,
-    4
-   ],
-   "optionen": [
-    "Merle ist in den Wald gelaufen",
-    "Merle stand lange am Tor und ist umgekehrt",
-    "Jemand ist ihr gefolgt, der größere Füße hat",
-    "Merle ist um ihr Leben gerannt",
-    "Merle ist noch im Torhaus"
-   ]
+   "szene": {
+    "titel": "Der Weg über den Hof",
+    "auftrag": "Geh der Spur nach, bis sie aufhört.",
+    "handgriff": "faehrte",
+    "boden": "schnee",
+    "start": "keller",
+    "suche": "19,19.5,9",
+    "wo": "torhaus",
+    "anfang": "Die Abdrücke fangen am Kellerhals an. Nimm die Laterne und bleib neben der Spur.",
+    "spuren": [
+     {
+      "id": "merle7",
+      "wer": "merle",
+      "luecke": 1.0,
+      "gross": 0.88,
+      "schritt": 2.7,
+      "punkte": "18.4,42;29,39;43.4,31;50,19*9;43,18.4;30,20.6;18.4,15.8",
+      "text": "Vom Tor zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Tür hören sie auf.",
+      "halt": "Viele Abdrücke auf einem Fleck heißt: Da stand jemand und trat von einem Fuß auf den anderen.",
+      "lupe": "Hinten fehlt ein Stollen. An dieser Stelle ist der Schnee glatt und rund, wie ein kleiner Mond."
+     },
+     {
+      "id": "fuchs7",
+      "art": "pfote",
+      "muss": 0.0,
+      "punkte": "73,41.5;60,37.4;44,37.6;25,40;21.6,34.6;27.4,32.6;17,31;6,29",
+      "text": "Pfoten, schmal, mit feinen Krallen. Am Brunnen hat jemand etwas abgelegt und ist über die Mauer verschwunden."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "handschuh",
+      "x": 28.6,
+      "y": 30.8,
+      "gross": 0.2,
+      "dreh": 62.0,
+      "farbe": "4F7A4A"
+     }
+    ],
+    "suchen": "Es gibt eine Spur hin. Such die Spur zurück.",
+    "leer": "Nichts. Der Schnee vor dem Torhaus liegt da wie ein frisch bezogenes Bett.",
+    "frage": "Wo ist Merle jetzt?",
+    "da": "Am Tor stand sie lange. Dann ist sie umgekehrt.",
+    "nein": "Dort hören die Schritte nicht auf."
+   },
+   "funde": {}
   },
   {
    "id": "r_dosenbuch",

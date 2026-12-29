@@ -192,7 +192,8 @@ void main() {
         await t.pump(const Duration(milliseconds: 16));
       }
       expect(bilder.evaluate().length, lessThan(5));
-      for (var i = 0; i < 85; i++) {
+      // Je Bild ungefähr eine Lade, und es werden immer mehr.
+      for (var i = 0; i < laden.evaluate().length; i++) {
         await t.pump(const Duration(milliseconds: 16));
       }
       expect(bilder.evaluate().length, laden.evaluate().length);

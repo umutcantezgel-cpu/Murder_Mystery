@@ -992,6 +992,138 @@ Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, B
 
 `bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
 
+## `faehrte`: was der Schnee aufgeschrieben hat
+
+Ein Burghof bei Nacht, von oben, weiß von Reif oder Schnee. Man führt eine Laterne, und nur in ihrem Schein werden Abdrücke sichtbar, einer nach dem
+anderen, jeder mit seinem Knirschen (fehlt links ein Stollen, klingt links weicher). Ein Abdruck, den man antippt, erscheint unter der Lupe. Danach
+kommt, was die Szene davon verlangt, immer in dieser Reihenfolge: eine dunkle Gegend absuchen (`suche`), nummerierte Schilder an die Spuren stecken,
+die älteste zuerst (`folge`; wo sich zwei treffen, liegt der jüngere Abdruck oben), und auf die Tür zeigen, hinter der jemand ist (`wo`). Zum
+Schluss geht, wer es war, den Weg noch einmal. Regeln: `faehrte_spiel.dart`, Bilder: `bild/faehrte.dart`.
+
+Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 und von 13,5 bis 45. Türen: `torhaus` (17.5, 12.6), `tor` (50.5, 12.6),
+`turm` (74.4, 18), `keller` (17.5, 45.4), der Brunnen steht bei (37.5, 28.5). Am hochkant gehaltenen Handy liegt der Hof eine Vierteldrehung gedreht.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `boden` | `schnee` oder `reif` |
+| `start` | bei welcher Tür die Laterne anfängt |
+| `spuren` | in der Reihenfolge, in der sie entstanden sind: `id`, `art` (`stiefel`, `schuh`, `pfote`), `wer` (Gesicht im Nachspiel), `punkte` (`x,y;x,y*8;…`, `*8`: dort trat jemand acht Schritte auf der Stelle), `luecke` (1: links hinten fehlt ein Stollen), `schritt`, `gross`, `muss` (0: Zugabe), `verweht` (`0.4,0.55`: dort hat der Wind die Spur weggefegt), `text`, `halt`, `lupe` |
+| `suche`, `suchen`, `leer` | `x,y,r` der Gegend, was man dort sucht, und was man denkt, wenn da nichts ist |
+| `folge`, `gereiht`, `falsch` | die Spuren vom ältesten zum jüngsten, und was dazu gesagt wird |
+| `wo`, `frage`, `da`, `nein` | die Tür, die Frage dazu, richtig, falsch |
+| `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
+| `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
+
+## `buecherwand`: auf der Leiter
+
+Eine Wand voller Bücher, davor eine Leiter auf Rollen, an der eine Laterne hängt. Ziehen schiebt die Leiter und lässt einen steigen, Antippen fährt von
+selbst hin und zieht das Buch heraus. Zu sehen und zu greifen ist nur, was nah an der Laterne ist. Die Rücken tragen Titel, und bei jedem Buch denkt man sich
+etwas. Vor dem gesuchten fehlt auf dem Brett der Staub, und es klemmt: dreimal ziehen. Regeln: `buecherwand_spiel.dart`, Bilder: `bild/buecherwand.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `faecher` | zwei bis sieben Regale: `name` (Messingschild, höchstens 15 Zeichen, darf leer sein) und `baende` mit `titel`, `text` (was man denkt), `gesucht` (0, 1, 2 …: in dieser Reihenfolge), `bild` (was am Schluss auf der Seite zu sehen ist, ein Motiv aus `scherenschnitt`, sonst ein Baum) |
+| `reihen` | 3 bis 6 Bretter, sonst 5. Je Regal passen höchstens zwei Bücher mit Titel auf ein Brett |
+| `fragen` | bei mehreren gesuchten: was oben als Auftrag steht, eins je Buch |
+| `streifen` | `true`: Zum Schluss segelt ein Papierstreifen aus dem Buch |
+| `saat`, `start` | wie die Bücher stehen, und wo die Leiter anfangs steht (0 bis 100) |
+| `anfang`, `klemmt`, `gefunden`, `ganz` | Texte am Anfang, beim Ziehen am richtigen Buch, wenn noch eins fehlt, und am Schluss |
+
+## `kurbelrechner`: die Rechenmaschine
+
+Eine Maschine ohne Strom. Oben stellt man mit fünf Schiebern eine Zahl ein, jede Umdrehung der Kurbel zählt sie unten dazu, rückwärts zieht sie ab, und
+steht der Schlitten eine Stelle weiter, zählt eine Umdrehung zehn. Davor liegen Rechnungen. Auf genau einer steht weniger als bezahlt, als es kosten müsste:
+Ist die richtige Summe im Fenster, zieht man das Bezahlte ab, und übrig bleibt, was fehlt. Wer gut schätzt, muss nicht jede nachrechnen. Weniger als nichts
+geht nicht, dann sperrt die Kurbel. Mit `voll` statt `bezahlt` steht daneben eine Flasche, die mit jeder Umdrehung leerer wird. Regeln:
+`kurbelrechner_spiel.dart`, Bilder: `bild/kurbelrechner.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zettel` | eins bis sechs: `titel`, `ware` (etwa „Kisten“), `stueck`, `preis`, `bezahlt`. Statt `bezahlt` auch `voll`: So viel war es am Anfang, und `stueck` mal `preis` geht davon weg |
+| `komma`, `geld` | Stellen hinter dem Komma (Preise dann in Cent) und das Zeichen dazu |
+| `heute` | mit `voll`: wo der Kreidestrich auf der Flasche ist |
+| `farbe`, `marke` | Lack und Name der Maschine |
+| `anfang`, `stimmt`, `fehlt`, `ganz` | am Anfang, wenn eine Rechnung aufgeht, wenn sie es nicht tut (oder die Flasche voll ist), und am Schluss |
+
+## `haelften`: Schnitt an Schnitt
+
+Links liegen halbe Sätze auf einem Leuchttisch, rechts oder darunter lose die anderen Hälften. Man legt jede an eine linke und liest gleich, was jetzt
+dasteht, auch wenn es Unsinn ist. Jeder Schnitt ist ein wenig anders schräg: Passen zwei nicht, bleibt ein Keil offen. Liegt alles beieinander, zieht
+man an der Kette, und unter dem Glas geht das Licht an. Wo es durch den Schnitt fällt, muss die Hälfte zurück, wo nicht, wächst er golden zu, und im
+Papier schließt sich ein Wasserzeichen. Regeln: `haelften_spiel.dart`, Bilder: `bild/haelften.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `paare` | drei bis sechs, je `links` und `rechts`; Anführungszeichen und Pünktchen am Rand stehen nicht auf dem Papier |
+| `schrift` | `hand` (sonst), `maschine` oder `druck` |
+| `saat` | in welcher Reihenfolge die losen Hälften daliegen |
+| `anfang`, `falsch`, `ganz` | am Anfang, wenn nach dem Licht etwas zurückmuss, und wenn alles stimmt |
+
+## `kerbzettel`: in Wellen zerschnitten
+
+Ein alter Bogen, in Wellen zerschnitten, liegt auf einem weißen Tuch. Jeder Schnitt hat an einer Stelle einen Zacken, den es nur dort gibt. Man zieht
+die losen Stücke an ihren Platz und dreht sie durch Antippen. Mit `jahre` kommt danach ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch: Papier
+wird gelb, sobald Licht daran kommt, und über Papier von genau derselben Farbe sieht man das Loch nicht mehr. So bekommt jedes Stück sein Jahr. Am
+Ende geht das Licht aus, die Jahre laufen, und jedes Stück leuchtet auf, wenn es gefunden wird. Regeln: `kerbzettel_spiel.dart`, Bilder:
+`bild/kerbzettel.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stuecke` | zwei bis neun, von links oben: `text` steht darauf, `sagt` denkt man beim Anlegen, `jahr`: seit wann es am Licht ist (`0`: erst jetzt), `dazu` denkt man, wenn man das Jahr kennt |
+| `spalten`, `lose` | wie viele Stücke nebeneinander gehören, und wie viele (die letzten) noch lose sind, sonst alle |
+| `rest`, `wappen`, `gerade` | rechts und unten geht der Bogen noch weiter; auf dem ersten Stück ein Wappen; nichts ist verdreht |
+| `jahre` | freiwillig, die Blätter des Fächers vom ältesten zum neuesten, mit Kommas: `1891,1909,1927,0` |
+| `anfang`, `faecher`, `ganz`, `zuerst`, `zuletzt` | am Anfang, wenn der Fächer kommt, ohne Fächer am Ende, und wenn das erste und das letzte Jahr erreicht ist |
+
+## `scherenschnitt`: in einem Zug
+
+Ein Bogen schwarzes Papier, darauf mit weißem Stift ein Umriss, und eine Schere. Man fasst sie an und fährt einmal herum. Die Klingen folgen dem
+Finger, aber nie weiter als drei Einheiten neben der Linie: Was man schneidet, bleibt so, jedes Zittern und jedes Absetzen. Am Ende fällt das
+Stück heraus und steht an einem Stab vor der Lampe, und sein Schatten füllt die Wand. Kerben sind dort eingekreist. Mit `reihe` kommt vorher ein
+altes Foto: eine Reihe Schreibmaschinen, und an einem Platz ist nur ein Loch. Man zählt von links ab, wer da sitzt. Es liegt auch von hinten da, mit den
+Namen in blauer Tinte. Regeln: `scherenschnitt_spiel.dart`, Motive: `scherenmotive.dart`, Bilder: `bild/scherenschnitt.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `motiv` | `hedda`, `katze`, `ente`, `teekanne`, `glocke`, `fisch`, `tanne`, `schluessel` |
+| `reihe` | freiwillig: die Namen auf dem Foto von links, mit Kommas, und genau ein `?` dort, wo jemand fehlt (das Loch hat die Form des Motivs) |
+| `luecken` | freiwillig: So viele Stücke der Linie sind verwischt |
+| `anfang`, `loch`, `schere` | am Anfang, wenn man beim Loch angekommen ist, und wenn man die Schere bekommt |
+| `abgesetzt`, `glatt`, `kerben` | beim ersten Absetzen, und am Ende ohne oder mit Kerben |
+
+## `landkarte`: wo die Karte aufhört
+
+Eine verblasste Karte im Rahmen, darunter (quer: daneben) die Schilder der Legende. Man zieht jedes Zeichen dorthin, wo man es wiederfindet
+(oder tippt erst das Schild an, dann die Karte). Auf Linien fährt oder geht dann etwas, solange man den Finger weiterzieht, dazu spielt eine
+Spieluhr, und wo es war, hat die Karte wieder Farbe. An Orten geht ein Licht an, auf dem See schwimmt eine Ente. Ein Zeichen kommt auf der Karte
+nicht vor: Es gehört an die obere Kante, wo die Karte abgeschnitten ist. Danach klemmt unter dem Rahmen ein Stück Papier, das man herunterzieht.
+Regeln: `landkarte_spiel.dart`, Bilder: `bild/landkarte.dart`. Die Karte ist 64 breit und 58 hoch, die Berge reichen bis etwa 18.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeichen` | drei bis acht: `id`, `art` (Linien: `zug`, `wanderer`, `boot`, `seilbahn`; Orte: `huette`, `ente`, `kirche`, `hirsch`), `wo` (`x,y;x,y;…`: bei Linien der Weg vom Anfang bis zum Ende, sonst jeder Ort; fehlt bei genau einem), `text` (was in der Legende steht; auf dem Schild steht davon, was hinter dem Doppelpunkt und vor dem Komma kommt), `da` (wenn es seinen Platz hat) |
+| `ort` | `x,y,Name` eines Punktes auf der Karte |
+| `wald` | `x,y,r;…`, wo die Bäume dicht stehen |
+| `samen` | freiwillig: eine andere Landschaft |
+| `anfang`, `falsch`, `nirgends`, `rest`, `fetzen`, `fertig` | am Anfang, an der falschen Stelle, das übrige Zeichen irgendwo auf der Karte, wenn nur noch dieses fehlt, wenn etwas unter dem Rahmen klemmt, am Ende |
+| `wort` | was auf dem Stück Papier steht |
+
+## `stoppuhr`: wer geht wem hinterher?
+
+Eine Wand voller Uhren, ein Fenster zur Kirche, ein Tisch mit Radio und Telefon, und vorn eine große Stoppuhr. Eine Viertelstunde nach der
+anderen vergeht im Flug, und jedes Mal schlägt alles, was hier steht, jedes zu seiner Zeit. Was man im richtigen Augenblick antippt, startet die
+Uhr, was man danach antippt, hält sie an (mehrere nacheinander gehen auch). An jedem Gemessenen hängt dann ein Schild mit den Sekunden. Es zählt
+auch über Umwege: Wer von A weiß und von A nach B misst, weiß auch von B. Sind alle gemessen, zeigt man auf das, wonach sich die Uhren richten.
+Regeln: `stoppuhr_spiel.dart`, Bilder: `bild/stoppuhr.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `werke` | was schlägt: `id`, `art` (`kirche`, `telefon`, `kuckuck`, `mond`, `standuhr`, `radio`, `wecker`; ohne Angabe wie `id`), `nach` (Sekunden zu spät, höchstens acht), `text` (wenn man es gemessen hat), `nein` (wenn man bei der Frage darauf zeigt). Das erste geht richtig. Jede Art nur einmal |
+| `wem` | wonach sich die anderen richten |
+| `wand`, `von` | freiwillig: mit wem die kleinen Uhren schlagen (ohne Angabe mit `wem`), und von wem am Ende ein Faden zur Antwort führt (frische Aufgaben: „Was schlägt genau drei Sekunden nach dem Kuckuck?“) |
+| `anfang`, `gleich`, `frage` | am Anfang, wenn alle gemessen sind, und die Frage |
+| `ja`, `nein`, `selbst` | richtig, falsch, und wenn man auf eine der Uhren zeigt, die ebenso spät geht |
+
 ## `tischdecken`: für wie viele?
 
 Eine lange Tafel von oben, acht Stühle, ein Tellerstapel, eine Glocke, und an der Wand ein Bild vom Haus. Wer in die Fenster sieht, sieht, wer

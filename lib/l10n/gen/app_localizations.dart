@@ -26813,6 +26813,556 @@ abstract class L {
   /// **'Alles steht. Läute die Glocke.'**
   String get handgriff_tischdecken_tipp_glocke;
 
+  /// Mit der Laterne nachts Spuren im Schnee lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Geh der Spur nach und lies, was geschehen ist.'**
+  String get handgriff_faehrte_auftrag;
+
+  /// Erste Hilfe beim Spurenlesen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.'**
+  String get handgriff_faehrte_hilfe;
+
+  /// Alle Abdrücke sind gefunden, jetzt soll man einen durch die Lupe ansehen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Abdruck an. Aus der Nähe sieht man mehr.'**
+  String get handgriff_faehrte_lupe;
+
+  /// Nummernschilder an Spuren stecken, der Reihe nach, wie sie entstanden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Schild mit der {nummer} an seine Spur. Die älteste bekommt die 1.'**
+  String handgriff_faehrte_schild(int nummer);
+
+  /// Das Schild steckt an der falschen Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.'**
+  String get handgriff_faehrte_oben;
+
+  /// Falsche Tür beim Spurenlesen. Gemeint sind die Schuhspitzen
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Achte darauf, wohin die Spitzen zeigen.'**
+  String get handgriff_faehrte_spitzen;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein rechter Stiefel. Alle Stollen sind da.'**
+  String get handgriff_faehrte_rechts;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein linker Stiefel. Alle Stollen sind da.'**
+  String get handgriff_faehrte_links;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein linker Stiefel. Hinten fehlt ein Stollen.'**
+  String get handgriff_faehrte_luecke;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine glatte Sohle mit einem Absatz.'**
+  String get handgriff_faehrte_schuh;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Pfote mit feinen Krallen.'**
+  String get handgriff_faehrte_pfote;
+
+  /// Tipp beim Spurenlesen, eine Stelle leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier geht die Spur weiter.'**
+  String get handgriff_faehrte_tipp;
+
+  /// Tipp beim Spurenlesen, eine Tür leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hört die Spur auf.'**
+  String get handgriff_faehrte_tipp_tuer;
+
+  /// Tipp beim Spurenlesen, eine Spur leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'An diese Spur gehört das Schild.'**
+  String get handgriff_faehrte_tipp_schild;
+
+  /// Tipp beim Spurenlesen, eine Stelle leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hierhin hast du noch nicht geleuchtet.'**
+  String get handgriff_faehrte_tipp_dunkel;
+
+  /// Gebäude am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Torhaus'**
+  String get handgriff_faehrte_torhaus;
+
+  /// Tor am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Burgtor'**
+  String get handgriff_faehrte_tor;
+
+  /// Turm am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Turm'**
+  String get handgriff_faehrte_turm;
+
+  /// Treppe vom Burghof in den Keller, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kellerhals'**
+  String get handgriff_faehrte_keller;
+
+  /// Mit einer Stoppuhr messen, wie weit Uhren nachgehen
+  ///
+  /// In de, this message translates to:
+  /// **'Miss nach, wer wem hinterhergeht.'**
+  String get handgriff_stoppuhr_auftrag;
+
+  /// Erste Hilfe bei der Stoppuhr
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.'**
+  String get handgriff_stoppuhr_hilfe;
+
+  /// Die Stoppuhr steht
+  ///
+  /// In de, this message translates to:
+  /// **'Warte, bis etwas schlägt, und tipp es sofort an.'**
+  String get handgriff_stoppuhr_start;
+
+  /// Die Stoppuhr läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.'**
+  String get handgriff_stoppuhr_laeuft;
+
+  /// Im falschen Augenblick angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Das schlägt gerade nicht. Warte auf den Schlag.'**
+  String get handgriff_stoppuhr_daneben;
+
+  /// Die Stoppuhr lief, aber nichts wurde angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.'**
+  String get handgriff_stoppuhr_vergessen;
+
+  /// Falsche Antwort, nach wem sich die Uhren richten
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Das schlägt zu einer anderen Zeit.'**
+  String get handgriff_stoppuhr_nein;
+
+  /// Angetippt wurde eine der Uhren, um die es geht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Uhr stellt sich nicht nach sich selbst. Such weiter.'**
+  String get handgriff_stoppuhr_selbst;
+
+  /// Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.'**
+  String get handgriff_stoppuhr_tipp;
+
+  /// Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Danach richten sich alle anderen.'**
+  String get handgriff_stoppuhr_tipp_wem;
+
+  /// Zeichen der Legende auf eine alte Karte legen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg jedes Zeichen dorthin, wo es hingehört.'**
+  String get handgriff_landkarte_auftrag;
+
+  /// Erste Hilfe bei der alten Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Zeichen auf die Karte, dorthin, wo du es wiederfindest.'**
+  String get handgriff_landkarte_hilfe;
+
+  /// Kein Zeichen in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm das nächste Zeichen.'**
+  String get handgriff_landkarte_nimm;
+
+  /// Ein Zeichen in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wo auf der Karte findest du das wieder?'**
+  String get handgriff_landkarte_wohin;
+
+  /// Etwas fährt oder geht auf einer Linie der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh weiter, immer die Linie entlang.'**
+  String get handgriff_landkarte_fahr;
+
+  /// Ein Zeichen liegt an der falschen Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas anderes eingezeichnet.'**
+  String get handgriff_landkarte_falsch;
+
+  /// Ein Zeichen liegt im Leeren
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist nichts eingezeichnet.'**
+  String get handgriff_landkarte_leer;
+
+  /// Das übrige Zeichen, irgendwo auf der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt es auf dieser Karte nirgends.'**
+  String get handgriff_landkarte_nirgends;
+
+  /// Eines von mehreren gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Davon gibt es noch eins.'**
+  String get handgriff_landkarte_nochmal;
+
+  /// Nur das übrige Zeichen fehlt noch
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zeichen ist übrig. Zieh es dahin, wo die Karte abgeschnitten ist.'**
+  String get handgriff_landkarte_rest;
+
+  /// Ein Stück Papier klemmt oben im Rahmen
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Rahmen klemmt etwas. Zieh es herunter.'**
+  String get handgriff_landkarte_fetzen;
+
+  /// Tipp bei der alten Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Zeichen gehört dorthin, wo es leuchtet.'**
+  String get handgriff_landkarte_tipp;
+
+  /// Mit der Schere einen Umriss ausschneiden
+  ///
+  /// In de, this message translates to:
+  /// **'Schneid den Umriss aus, möglichst in einem Zug.'**
+  String get handgriff_scherenschnitt_auftrag;
+
+  /// Die Schere liegt am Anfang der Linie
+  ///
+  /// In de, this message translates to:
+  /// **'Setz die Schere an, wo es leuchtet, und fahr mit ihr einmal herum.'**
+  String get handgriff_scherenschnitt_los;
+
+  /// Auf einem alten Foto die Plätze abzählen
+  ///
+  /// In de, this message translates to:
+  /// **'Zähl von links, einen Platz nach dem anderen.'**
+  String get handgriff_scherenschnitt_links;
+
+  /// Die Schere liegt da und wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm die Schere und führ sie an der Linie entlang.'**
+  String get handgriff_scherenschnitt_ansetzen;
+
+  /// Die Schere steckt mitten im Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Setz wieder an der Schere an und schneid weiter.'**
+  String get handgriff_scherenschnitt_weiter;
+
+  /// Der Finger hat die Schere losgelassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hast du abgesetzt. Das sieht man dem Papier an.'**
+  String get handgriff_scherenschnitt_abgesetzt;
+
+  /// Fertig, ohne abzusetzen
+  ///
+  /// In de, this message translates to:
+  /// **'In einem Zug geschnitten. Kein einziges Absetzen.'**
+  String get handgriff_scherenschnitt_glatt;
+
+  /// Fertig, mit Kerben
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist es. Wo du abgesetzt hast, sieht man es am Rand.'**
+  String get handgriff_scherenschnitt_kerben;
+
+  /// Tipp beim Scherenschnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.'**
+  String get handgriff_scherenschnitt_tipp;
+
+  /// Ein in Wellen zerschnittenes Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den zerschnittenen Bogen wieder zusammen.'**
+  String get handgriff_kerbzettel_auftrag;
+
+  /// Lose Papierstücke liegen auf einem Tuch
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Stück an seinen Platz. Antippen dreht es.'**
+  String get handgriff_kerbzettel_los;
+
+  /// Ein Papierstück liegt am falschen Platz
+  ///
+  /// In de, this message translates to:
+  /// **'Hier greifen die Wellen nicht ineinander.'**
+  String get handgriff_kerbzettel_passtnicht;
+
+  /// Ein Papierstück liegt am richtigen Platz, aber verdreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh es erst richtig herum. Antippen genügt.'**
+  String get handgriff_kerbzettel_verdreht;
+
+  /// Ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch und eine Jahreszahl
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.'**
+  String get handgriff_kerbzettel_faecher;
+
+  /// Das Papier ist älter als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu hell. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_hell;
+
+  /// Das Papier ist jünger als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu dunkel. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_dunkel;
+
+  /// Steht statt einer Jahreszahl auf einem Blatt des Fächers, höchstens sechs Buchstaben
+  ///
+  /// In de, this message translates to:
+  /// **'jetzt'**
+  String get handgriff_kerbzettel_jetzt;
+
+  /// Alle Stücke liegen richtig
+  ///
+  /// In de, this message translates to:
+  /// **'So gehört es zusammen.'**
+  String get handgriff_kerbzettel_ganz;
+
+  /// Tipp beim Zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.'**
+  String get handgriff_kerbzettel_tipp;
+
+  /// Tipp beim Vergleichen der Papierfarbe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.'**
+  String get handgriff_kerbzettel_tippfarbe;
+
+  /// Halbe Sätze auf Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zu jeder linken Hälfte die rechte.'**
+  String get handgriff_haelften_auftrag;
+
+  /// Lose Papierhälften liegen da
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine lose Hälfte neben eine linke. Dann lies laut.'**
+  String get handgriff_haelften_los;
+
+  /// Ein Satz, wie er auf dem zusammengelegten Papier steht, in Anführungszeichen
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String handgriff_haelften_satz(String satz);
+
+  /// Jede Hälfte hat einen Platz, jetzt wird geprüft
+  ///
+  /// In de, this message translates to:
+  /// **'Alle liegen beieinander. Zieh an der Kette, dann geht unter dem Glas das Licht an.'**
+  String get handgriff_haelften_kette;
+
+  /// Einige Hälften passen nicht zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Wo Licht durch den Schnitt fällt, gehören sie nicht zusammen.'**
+  String get handgriff_haelften_spalt;
+
+  /// Alle Hälften passen
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Spalt mehr. Jeder Satz ist wieder ganz.'**
+  String get handgriff_haelften_ganz;
+
+  /// Tipp bei den halben Sätzen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_haelften_tipp;
+
+  /// Mit einer alten Rechenmaschine Rechnungen prüfen
+  ///
+  /// In de, this message translates to:
+  /// **'Rechne nach, bis du den Fehler findest.'**
+  String get handgriff_kurbelrechner_auftrag;
+
+  /// Eine Zeile auf einer Rechnung, etwa: 11 Kisten zu je 12,02 €
+  ///
+  /// In de, this message translates to:
+  /// **'{stueck} {ware} zu je {preis}'**
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  );
+
+  /// Was auf einer Rechnung als bezahlt steht
+  ///
+  /// In de, this message translates to:
+  /// **'bezahlt: {summe}'**
+  String handgriff_kurbelrechner_bezahlt(String summe);
+
+  /// Von Hand auf eine Rechnung geschrieben: So viel wurde zu wenig bezahlt
+  ///
+  /// In de, this message translates to:
+  /// **'fehlt: {summe}'**
+  String handgriff_kurbelrechner_fehlt(String summe);
+
+  /// Vier Rechnungen liegen neben einer Rechenmaschine
+  ///
+  /// In de, this message translates to:
+  /// **'Leg eine Rechnung vor die Maschine. Antippen genügt.'**
+  String get handgriff_kurbelrechner_los;
+
+  /// Was auf der Rechenmaschine als Nächstes zu tun ist: dazuzählen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}}.'**
+  String handgriff_kurbelrechner_vor(String zahl, int mal);
+
+  /// Was auf der Rechenmaschine als Nächstes zu tun ist: abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Stell oben {zahl} ein und kurble {mal, plural, =1{einmal} other{{mal} Mal}} rückwärts.'**
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal);
+
+  /// Hinweis für alle, die sonst sehr oft kurbeln müssten
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb unten den Schlitten weiter. Dann zählt jede Umdrehung zehn.'**
+  String get handgriff_kurbelrechner_schlitten;
+
+  /// Die Kurbel der Rechenmaschine blockiert
+  ///
+  /// In de, this message translates to:
+  /// **'Da sperrt sie. Weniger als nichts kann sie nicht.'**
+  String get handgriff_kurbelrechner_klemmt;
+
+  /// Eine Rechnung ist geprüft und richtig
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt genau. Die nächste.'**
+  String get handgriff_kurbelrechner_stimmt;
+
+  /// Die Anfangsmenge ist eingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'So voll war es am Anfang. Jetzt wird abgezogen.'**
+  String get handgriff_kurbelrechner_voll;
+
+  /// Die Summe einer Rechnung ist höher als der bezahlte Betrag
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist mehr, als bezahlt wurde. Zieh das Bezahlte ab.'**
+  String get handgriff_kurbelrechner_mehr;
+
+  /// Die falsche Rechnung ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist der Fehler.'**
+  String get handgriff_kurbelrechner_ganz;
+
+  /// Auf einer Leiter an einer dunklen Bücherwand entlangfahren
+  ///
+  /// In de, this message translates to:
+  /// **'Such das richtige Buch.'**
+  String get handgriff_buecherwand_auftrag;
+
+  /// Eine Bücherwand, davor eine Leiter auf Rollen mit einer Laterne
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Leiter, oder tipp dorthin, wo du hinwillst.'**
+  String get handgriff_buecherwand_los;
+
+  /// Der Titel eines Buchs in Anführungszeichen, sobald man es aus dem Regal zieht
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“'**
+  String handgriff_buecherwand_titel(String titel);
+
+  /// Das gesuchte Buch steckt fest
+  ///
+  /// In de, this message translates to:
+  /// **'Es klemmt. Zieh noch einmal.'**
+  String get handgriff_buecherwand_klemmt;
+
+  /// Das gesuchte Buch ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist es.'**
+  String get handgriff_buecherwand_ganz;
+
+  /// Tipp: In welchem Regal das Buch steht
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Regal steht es. Das Schild leuchtet.'**
+  String get handgriff_buecherwand_tipp;
+
+  /// Tipp: Vor dem gesuchten Buch fehlt der Staub
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Brettern liegt Staub. Such die Stelle, wo keiner liegt.'**
+  String get handgriff_buecherwand_staub;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Buch ohne Titel. Es schweigt darüber.'**
+  String get handgriff_buecherwand_leer_a;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Zahlen. Jemand hat sie alle nachgezählt.'**
+  String get handgriff_buecherwand_leer_b;
+
+  /// Man zieht irgendein Buch ohne Aufschrift heraus
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr schwer, sehr klug, sehr leer.'**
+  String get handgriff_buecherwand_leer_c;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

@@ -1664,11 +1664,9 @@
   },
   {
    "id": "r_raender",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was fehlte?",
-   "text": [
-    "In der Vitrine liegen die Hälften, die jemand gelesen hat. In den Dienstbüchern daneben stehen die anderen. Leg sie zusammen."
-   ],
+   "text": [],
    "hilfen": [
     "Der erste Satz stammt von einem Vater, der sich schämte.",
     "Auf dem Titelblatt sollte ein Name weg. Es fragt sich nur, welcher."
@@ -1676,18 +1674,34 @@
    "geloest": [
     "Du legst Veras Streifen als vierten daneben. Vier Kanten, siebzig Jahre. An jeder derselbe winzige Zacken."
    ],
-   "links": [
-    "„Pell ist nicht mein Sohn.“",
-    "„Titelblatt: Name streichen.“",
-    "„Ruth Kowalski gefunden, reist nach Paris.“",
-    "„Evelyn schreit nicht.“"
-   ],
-   "rechts": [
-    "„Das habe ich dreißig Jahre lang gesagt. Es war gelogen.“",
-    "„Und zwar meinen.“",
-    "„Sie ist frei.“",
-    "„Sie schweigt, und das ist lauter.“"
-   ]
+   "szene": {
+    "titel": "Was fehlte?",
+    "auftrag": "Leg zu jedem Streifen seine andere Hälfte. Dann mach Licht.",
+    "handgriff": "haelften",
+    "saat": 2,
+    "anfang": "In der Vitrine liegen die Hälften, die jemand gelesen hat. In den Dienstbüchern daneben stehen die anderen. Leg sie zusammen.",
+    "falsch": "Zwischen den beiden wird es hell. Da hat jemand anders weitergeschrieben.",
+    "ganz": "Jetzt ist kein Licht mehr dazwischen. Nur an jedem Rand derselbe Zacken.",
+    "paare": [
+     {
+      "links": "„Pell ist nicht mein Sohn.“",
+      "rechts": "„Das habe ich dreißig Jahre lang gesagt. Es war gelogen.“"
+     },
+     {
+      "links": "„Titelblatt: Name streichen.“",
+      "rechts": "„Und zwar meinen.“"
+     },
+     {
+      "links": "„Ruth Kowalski gefunden, reist nach Paris.“",
+      "rechts": "„Sie ist frei.“"
+     },
+     {
+      "links": "„Evelyn schreit nicht.“",
+      "rechts": "„Sie schweigt, und das ist lauter.“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_tropfen",

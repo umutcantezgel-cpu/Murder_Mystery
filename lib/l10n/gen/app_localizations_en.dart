@@ -16605,6 +16605,371 @@ class LEn extends L {
       'Everything is in place. Ring the bell.';
 
   @override
+  String get handgriff_faehrte_auftrag =>
+      'Follow the trail and read what happened.';
+
+  @override
+  String get handgriff_faehrte_hilfe =>
+      'Drag the lantern across the yard. You can only see the prints in its light.';
+
+  @override
+  String get handgriff_faehrte_lupe =>
+      'Tap a print. You can see more from close up.';
+
+  @override
+  String handgriff_faehrte_schild(int nummer) {
+    return 'Drag sign number $nummer to its trail. The oldest one gets number 1.';
+  }
+
+  @override
+  String get handgriff_faehrte_oben =>
+      'No. Look where the trails meet. The print on top is the later one.';
+
+  @override
+  String get handgriff_faehrte_spitzen =>
+      'No. Notice which way the toes are pointing.';
+
+  @override
+  String get handgriff_faehrte_rechts =>
+      'A right boot. All the studs are there.';
+
+  @override
+  String get handgriff_faehrte_links => 'A left boot. All the studs are there.';
+
+  @override
+  String get handgriff_faehrte_luecke =>
+      'A left boot. One stud is missing at the back.';
+
+  @override
+  String get handgriff_faehrte_schuh => 'A smooth sole with a heel.';
+
+  @override
+  String get handgriff_faehrte_pfote => 'A paw with fine claws.';
+
+  @override
+  String get handgriff_faehrte_tipp => 'This is where the trail goes on.';
+
+  @override
+  String get handgriff_faehrte_tipp_tuer => 'This is where the trail ends.';
+
+  @override
+  String get handgriff_faehrte_tipp_schild =>
+      'This is the trail the sign belongs to.';
+
+  @override
+  String get handgriff_faehrte_tipp_dunkel =>
+      'You haven’t shone your light here yet.';
+
+  @override
+  String get handgriff_faehrte_torhaus => 'Gatehouse';
+
+  @override
+  String get handgriff_faehrte_tor => 'Castle gate';
+
+  @override
+  String get handgriff_faehrte_turm => 'Tower';
+
+  @override
+  String get handgriff_faehrte_keller => 'Cellar steps';
+
+  @override
+  String get handgriff_stoppuhr_auftrag =>
+      'Measure who is running late behind whom.';
+
+  @override
+  String get handgriff_stoppuhr_hilfe =>
+      'Tap something the moment it strikes. Then tap what strikes next.';
+
+  @override
+  String get handgriff_stoppuhr_start =>
+      'Wait for something to strike and tap it at once.';
+
+  @override
+  String get handgriff_stoppuhr_laeuft =>
+      'The stopwatch is running. Tap the next thing the moment it strikes.';
+
+  @override
+  String get handgriff_stoppuhr_daneben =>
+      'That isn’t striking just now. Wait for it.';
+
+  @override
+  String get handgriff_stoppuhr_vergessen =>
+      'Nobody stopped the watch. It will all strike again in a quarter of an hour.';
+
+  @override
+  String get handgriff_stoppuhr_nein => 'No. That strikes at a different time.';
+
+  @override
+  String get handgriff_stoppuhr_selbst =>
+      'A clock isn’t set by itself. Keep looking.';
+
+  @override
+  String get handgriff_stoppuhr_tipp =>
+      'Measure how late this one strikes. Start with something you already know.';
+
+  @override
+  String get handgriff_stoppuhr_tipp_wem =>
+      'This is what all the others are set by.';
+
+  @override
+  String get handgriff_landkarte_auftrag =>
+      'Put every symbol where it belongs.';
+
+  @override
+  String get handgriff_landkarte_hilfe =>
+      'Drag a symbol onto the map, to the place where you can find it again.';
+
+  @override
+  String get handgriff_landkarte_nimm => 'Pick up the next symbol.';
+
+  @override
+  String get handgriff_landkarte_wohin => 'Where on the map can you find this?';
+
+  @override
+  String get handgriff_landkarte_fahr =>
+      'Keep dragging, all the way along the line.';
+
+  @override
+  String get handgriff_landkarte_falsch => 'Something else is drawn here.';
+
+  @override
+  String get handgriff_landkarte_leer => 'Nothing is drawn here.';
+
+  @override
+  String get handgriff_landkarte_nirgends =>
+      'This is nowhere to be found on this map.';
+
+  @override
+  String get handgriff_landkarte_nochmal => 'There is another one of these.';
+
+  @override
+  String get handgriff_landkarte_rest =>
+      'One symbol is left over. Drag it to where the map has been cut off.';
+
+  @override
+  String get handgriff_landkarte_fetzen =>
+      'Something is stuck under the frame. Pull it down.';
+
+  @override
+  String get handgriff_landkarte_tipp =>
+      'This symbol belongs where it is glowing.';
+
+  @override
+  String get handgriff_scherenschnitt_auftrag =>
+      'Cut out the outline, in one stroke if you can.';
+
+  @override
+  String get handgriff_scherenschnitt_los =>
+      'Place the scissors where it glows and take them round once.';
+
+  @override
+  String get handgriff_scherenschnitt_links =>
+      'Count from the left, one seat at a time.';
+
+  @override
+  String get handgriff_scherenschnitt_ansetzen =>
+      'Take hold of the scissors and guide them along the line.';
+
+  @override
+  String get handgriff_scherenschnitt_weiter =>
+      'Take hold of the scissors again and keep cutting.';
+
+  @override
+  String get handgriff_scherenschnitt_abgesetzt =>
+      'You stopped here. The paper will always show it.';
+
+  @override
+  String get handgriff_scherenschnitt_glatt =>
+      'Cut in one stroke. Not a single stop.';
+
+  @override
+  String get handgriff_scherenschnitt_kerben =>
+      'There it is. Wherever you stopped, the edge shows it.';
+
+  @override
+  String get handgriff_scherenschnitt_tipp =>
+      'The scissors point the way. Keep your finger on the paper.';
+
+  @override
+  String get handgriff_kerbzettel_auftrag =>
+      'Put the cut-up sheet back together.';
+
+  @override
+  String get handgriff_kerbzettel_los =>
+      'Drag a piece to its place. Tap to turn it.';
+
+  @override
+  String get handgriff_kerbzettel_passtnicht =>
+      'The waves don’t fit together here.';
+
+  @override
+  String get handgriff_kerbzettel_verdreht =>
+      'Turn it the right way round first. A tap will do.';
+
+  @override
+  String get handgriff_kerbzettel_faecher =>
+      'Hold a leaf over a piece. With the right one you can’t see the hole any more.';
+
+  @override
+  String get handgriff_kerbzettel_hell =>
+      'That leaf is too light. You can still see the hole.';
+
+  @override
+  String get handgriff_kerbzettel_dunkel =>
+      'That leaf is too dark. You can still see the hole.';
+
+  @override
+  String get handgriff_kerbzettel_jetzt => 'now';
+
+  @override
+  String get handgriff_kerbzettel_ganz => 'That is how it belongs together.';
+
+  @override
+  String get handgriff_kerbzettel_tipp =>
+      'This piece belongs where it glows. Turn it until its edge fits.';
+
+  @override
+  String get handgriff_kerbzettel_tippfarbe =>
+      'This leaf has the same colour as the paper above it.';
+
+  @override
+  String get handgriff_haelften_auftrag =>
+      'Give every left half its right half.';
+
+  @override
+  String get handgriff_haelften_los =>
+      'Drag a loose half next to one on the left. Then read it aloud.';
+
+  @override
+  String handgriff_haelften_satz(String satz) {
+    return '“$satz”';
+  }
+
+  @override
+  String get handgriff_haelften_kette =>
+      'They all lie side by side. Pull the chain and the light goes on under the glass.';
+
+  @override
+  String get handgriff_haelften_spalt =>
+      'Where light shines through the cut, they don’t belong together.';
+
+  @override
+  String get handgriff_haelften_ganz =>
+      'No gaps left. Every sentence is whole again.';
+
+  @override
+  String get handgriff_haelften_tipp => 'These two belong together.';
+
+  @override
+  String get handgriff_kurbelrechner_auftrag =>
+      'Check the sums until you find the mistake.';
+
+  @override
+  String handgriff_kurbelrechner_posten(
+    String stueck,
+    String ware,
+    String preis,
+  ) {
+    return '$stueck $ware at $preis each';
+  }
+
+  @override
+  String handgriff_kurbelrechner_bezahlt(String summe) {
+    return 'paid: $summe';
+  }
+
+  @override
+  String handgriff_kurbelrechner_fehlt(String summe) {
+    return 'missing: $summe';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_los =>
+      'Put a bill in front of the machine. A tap will do.';
+
+  @override
+  String handgriff_kurbelrechner_vor(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal times',
+      one: 'once',
+    );
+    return 'Set $zahl at the top and turn the crank $_temp0.';
+  }
+
+  @override
+  String handgriff_kurbelrechner_zurueck(String zahl, int mal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mal,
+      locale: localeName,
+      other: '$mal times',
+      one: 'once',
+    );
+    return 'Set $zahl at the top and turn the crank backwards $_temp0.';
+  }
+
+  @override
+  String get handgriff_kurbelrechner_schlitten =>
+      'Slide the carriage along at the bottom. Then every turn counts as ten.';
+
+  @override
+  String get handgriff_kurbelrechner_klemmt =>
+      'It won’t budge. It can’t do less than nothing.';
+
+  @override
+  String get handgriff_kurbelrechner_stimmt => 'Exactly right. Next one.';
+
+  @override
+  String get handgriff_kurbelrechner_voll =>
+      'That is how full it was at the start. Now take away.';
+
+  @override
+  String get handgriff_kurbelrechner_mehr =>
+      'That is more than was paid. Take away what was paid.';
+
+  @override
+  String get handgriff_kurbelrechner_ganz => 'There is the mistake.';
+
+  @override
+  String get handgriff_buecherwand_auftrag => 'Find the right book.';
+
+  @override
+  String get handgriff_buecherwand_los =>
+      'Push the ladder, or tap where you want to go.';
+
+  @override
+  String handgriff_buecherwand_titel(String titel) {
+    return '“$titel”';
+  }
+
+  @override
+  String get handgriff_buecherwand_klemmt => 'It is stuck. Pull again.';
+
+  @override
+  String get handgriff_buecherwand_ganz => 'There it is.';
+
+  @override
+  String get handgriff_buecherwand_tipp =>
+      'It is in this bookcase. The sign is lit.';
+
+  @override
+  String get handgriff_buecherwand_staub =>
+      'There is dust on the shelves. Look for the spot where there isn’t any.';
+
+  @override
+  String get handgriff_buecherwand_leer_a =>
+      'A book without a title. It won’t say why.';
+
+  @override
+  String get handgriff_buecherwand_leer_b =>
+      'Nothing but numbers. Somebody has counted them all.';
+
+  @override
+  String get handgriff_buecherwand_leer_c =>
+      'Very heavy, very clever, very empty.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

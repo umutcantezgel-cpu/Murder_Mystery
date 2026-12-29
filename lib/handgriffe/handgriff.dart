@@ -44,6 +44,30 @@ enum HandgriffArt {
   /// Einen Tisch decken und in den Fenstern des Hauses nachsehen, für wie viele.
   tischdecken,
 
+  /// Mit der Stoppuhr messen, welche Uhr wem hinterhergeht (`stoppuhr_spiel.dart`).
+  stoppuhr,
+
+  /// Die Zeichen einer Legende auf einer alten Karte wiederfinden, bis eines übrig bleibt (`landkarte_spiel.dart`).
+  landkarte,
+
+  /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
+  haelften,
+
+  /// Auf einer Leiter mit Laterne an einer Bücherwand entlangfahren und das richtige Buch finden (`buecherwand_spiel.dart`).
+  buecherwand,
+
+  /// Auf einer Rechenmaschine mit Kurbel nachrechnen (`kurbelrechner_spiel.dart`).
+  kurbelrechner,
+
+  /// Einen in Wellen zerschnittenen Bogen zusammenlegen und an der Farbe des Papiers sein Alter ablesen (`kerbzettel_spiel.dart`).
+  kerbzettel,
+
+  /// Einen Umriss aus schwarzem Papier schneiden, möglichst ohne abzusetzen (`scherenschnitt_spiel.dart`).
+  scherenschnitt,
+
+  /// Nachts mit der Laterne Spuren im Schnee lesen (`faehrte_spiel.dart`).
+  faehrte,
+
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,
 

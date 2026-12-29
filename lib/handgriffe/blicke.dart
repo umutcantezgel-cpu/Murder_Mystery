@@ -115,7 +115,7 @@ class _BlickeState extends AufgabeZustand<Blicke> {
   void feiere(VoidCallback danach) {
     _schluss = 0;
     _danach = danach;
-    if (_spiel.rand) Klang.instanz.spiele('stich_enthuellung', laut: 0.5);
+    if (_spiel.rand) Klang.instanz.stich('stich_enthuellung', laut: 0.7);
   }
 
   // --- Fäden --------------------------------------------------------------------------

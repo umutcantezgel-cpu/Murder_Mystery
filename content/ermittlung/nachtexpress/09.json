@@ -2346,11 +2346,9 @@
   },
   {
    "id": "r_haelften",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Sechs halbe Sätze",
-   "text": [
-    "Welcher Rest gehört wohin?"
-   ],
+   "text": [],
    "hilfen": [
     "Lies jede linke Hälfte laut und warte einen Augenblick. Meistens fällt einem der Rest von selbst ein.",
     "Den Schal braucht man auf See. Husten hat man beim Arzt. Eine Jahreszeit gehört zu einer Hochzeit."
@@ -2358,22 +2356,43 @@
    "geloest": [
     "Wer nur die linke Seite bekommt, weint. Wer beide bekommt, holt einen Schal."
    ],
-   "links": [
-    "„Ich heirate dich nicht …“",
-    "„Der Koch hat das Rezept gestohlen …“",
-    "„Geh nicht an Bord …“",
-    "„Der Arzt sagt, es ist vorbei …“",
-    "„Ich habe dich nie geliebt …“",
-    "„Verkaufen Sie alles …“"
-   ],
-   "rechts": [
-    "„… vor dem Frühling. Dann aber sofort.“",
-    "„… sagt der Neid. Ich war dabei, es ist seins.“",
-    "„… ohne deinen Schal. Es wird kalt.“",
-    "„… mit dem Husten. Du kannst wieder singen.“",
-    "„… wie heute.“",
-    "„… außer der Geige.“"
-   ]
+   "szene": {
+    "titel": "Sechs halbe Sätze",
+    "auftrag": "Leg an jede Abschrift den Rest. Dann mach das Licht an.",
+    "handgriff": "haelften",
+    "saat": 4,
+    "schrift": "maschine",
+    "anfang": "Links die Abschriften, rechts die schmalen Streifen. Welcher Rest gehört wohin?",
+    "falsch": "Da fällt Licht hindurch. Lies es noch einmal laut, dann hörst du, wo es stolpert.",
+    "ganz": "Sechs Sätze, und in keinem ist mehr eine Lücke. So klingen sie, wenn man sie ausreden lässt.",
+    "paare": [
+     {
+      "links": "„Ich heirate dich nicht …“",
+      "rechts": "„… vor dem Frühling. Dann aber sofort.“"
+     },
+     {
+      "links": "„Der Koch hat das Rezept gestohlen …“",
+      "rechts": "„… sagt der Neid. Ich war dabei, es ist seins.“"
+     },
+     {
+      "links": "„Geh nicht an Bord …“",
+      "rechts": "„… ohne deinen Schal. Es wird kalt.“"
+     },
+     {
+      "links": "„Der Arzt sagt, es ist vorbei …“",
+      "rechts": "„… mit dem Husten. Du kannst wieder singen.“"
+     },
+     {
+      "links": "„Ich habe dich nie geliebt …“",
+      "rechts": "„… wie heute.“"
+     },
+     {
+      "links": "„Verkaufen Sie alles …“",
+      "rechts": "„… außer der Geige.“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_greta",

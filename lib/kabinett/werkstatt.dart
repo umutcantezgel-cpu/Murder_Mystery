@@ -2,10 +2,13 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/painting.dart' show Offset;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
+import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
+import '../handgriffe/landkarte_spiel.dart' show Zeichen;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
@@ -117,6 +120,14 @@ class Werkstatt {
         'augen' => _augen(r, s, v),
         'steckdosen' => _steckdosen(r, s, v),
         'krapfen' => _krapfen(r, s, v),
+        'faehrte' => _faehrte(r, s, v),
+        'stoppuhr' => _stoppuhr(r, s, v),
+        'landkarte' => _landkarte(r, s, v),
+        'scherenschnitt' => _scherenschnitt(r, s, v),
+        'kerbzettel' => _kerbzettel(r, s, v),
+        'haelften' => _haelften(r, s, v),
+        'kurbelrechner' => _kurbelrechner(r, s, v),
+        'buecherwand' => _buecherwand(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -535,6 +546,252 @@ class Werkstatt {
       'anfang': [_satz(r.pick(v['start']! as List), a), for (final (art, id, _) in wahl) _satz(texte[art], {'X': id.isEmpty ? '' : _t((sorten[id]! as Json)['name'])})].join(' '),
       for (final w in const ['pech', 'neu', 'uebrig']) w: _satz(r.pick(v[w]! as List), a),
     };
+  }
+
+  /// Mehrere Spuren kreuz und quer über den Hof. Nur bei einer fehlt links hinten ein Stollen, und gefragt ist, bei welcher Tür sie aufhört.
+  Json _faehrte(Rng r, int s, Json v) {
+    const vor = {'torhaus': (17.5, 15.8), 'tor': (50.5, 16.0), 'turm': (71.4, 18.2), 'keller': (17.6, 42.2)};
+    const brunnen = Offset(37.5, 28.5);
+    final leuteIds = [...leute.keys]..shuffleMit(r), n = const [2, 3, 3, 4, 4][s], a = {'A': leute[leuteIds.first]!.name};
+    String punkt(double x, double y) => '${x.toStringAsFixed(1)},${y.toStringAsFixed(1)}';
+    // Ein Weg von Tür zu Tür, der nicht durch den Brunnen führt und lang genug ist.
+    Json spur(int i, {required bool gesucht}) {
+      final art = gesucht || r.nextInt(3) > 0 ? 'stiefel' : 'schuh';
+      for (var versuch = 0; ; versuch++) {
+        final tueren = [...vor.keys]..shuffleMit(r), umwege = 1 + r.nextInt(s < 2 ? 2 : 3);
+        final mitte = [for (var k = 0; k < umwege; k++) (10 + r.nextDouble() * 60, 19 + r.nextDouble() * 21)];
+        final steht = s > 0 && r.nextInt(3) == 0 ? r.nextInt(umwege) : -1, von = vor[tueren[0]]!, nach = vor[tueren[1]]!;
+        final d = <String, Object?>{
+          'id': 'spur$i',
+          'art': art,
+          'gross': (0.88 + r.nextInt(4) * 0.08).toDouble(),
+          'punkte': [punkt(von.$1, von.$2), for (final (k, p) in mitte.indexed) punkt(p.$1, p.$2) + (k == steht ? '*${4 + r.nextInt(4)}' : ''), punkt(nach.$1, nach.$2)].join(';'),
+          if (s > 2) 'verweht': r.pick(const ['0.3,0.42', '0.45,0.58', '0.55,0.68']),
+        };
+        final x = Spur(d);
+        final gut = x.drucke.length >= 12 && x.drucke.length <= 34 && x.drucke.every((b) => FaehrteSpiel.hof.contains(b.ort) && (b.ort - brunnen).distance > 4.8);
+        if (!gut && versuch < 400) continue;
+        return {...d, if (gesucht) ...{'luecke': 1, 'wer': leuteIds.first, 'nach': tueren[1]} else 'muss': 0};
+      }
+    }
+
+    final gesucht = spur(0, gesucht: true), wo = gesucht.remove('nach')! as String;
+    final alle = [gesucht, for (var i = 1; i < n; i++) spur(i, gesucht: false)]..shuffleMit(r);
+    if (s > 1) alle.insert(r.nextInt(alle.length + 1), {...spur(9, gesucht: false), 'art': 'pfote', 'gross': 1.0});
+    return {
+      'boden': r.pick(const ['schnee', 'schnee', 'reif']),
+      'start': r.pick(vor.keys.toList()),
+      'spuren': alle,
+      'frei': 1,
+      'wo': wo,
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'frage': _satz(v['frage'], a),
+      'da': _satz(r.pick(v['da']! as List), a),
+    };
+  }
+
+  /// Jede Uhr geht verschieden spät. Gefragt ist nicht, wie spät eine ist, sondern was um so und so viel nach einer anderen schlägt.
+  Json _stoppuhr(Rng r, int s, Json v) {
+    final namen = v['werke']! as Json, arten = [...namen.keys]..shuffleMit(r), n = const [3, 4, 4, 5, 6][s];
+    final zeiten = [1, 2, 3, 4, 5, 6, 7, 8]..shuffleMit(r), werke = [for (var i = 0; i < n; i++) (arten[i], zeiten[i])]..sort((a, b) => a.$2 - b.$2);
+    // Von einer zur anderen, möglichst nicht zur nächsten.
+    final von = r.nextInt(n - (s < 2 ? 1 : 2)), nach = von + 1 + (s < 2 ? 0 : 1) + (s > 3 && von < n - 3 ? r.nextInt(2) : 0);
+    final wer = leute[r.pick(leute.keys.toList())]!.name, sekunden = _t((v['sekunden']! as List)[werke[nach].$2 - werke[von].$2 - 1]);
+    final a = {'A': wer, 'B': _t(namen[werke[von].$1]), 'N': sekunden};
+    return {
+      'werke': [
+        {'id': 'kirche', 'nach': 0},
+        for (final (art, spaet) in werke) {'id': art, 'nach': spaet},
+      ],
+      'wem': werke[nach].$1,
+      'von': werke[von].$1,
+      'wand': 'kirche',
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'gleich': _satz(r.pick(v['gleich']! as List), a),
+      'frage': _satz(v['frage'], a),
+      'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
+      'nein': _t(v['nein']),
+    };
+  }
+
+  /// Drei bis sechs Regale mit Schildern. Später steht alles durcheinander, und die Schilder fehlen.
+  Json _buecherwand(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, regale = ([...v['regale']! as List]..shuffleMit(r)).take(const [3, 4, 5, 5, 6][s]).cast<Json>().toList();
+    final baende = [for (final x in regale) [for (final b in x['baende']! as List) [...b as List, x['bild']]]..shuffleMit(r)], gemischt = s >= 3;
+    if (gemischt) {
+      final alle = [for (final b in baende) ...b]..shuffleMit(r);
+      for (var i = 0; i < baende.length; i++) {
+        baende[i] = alle.sublist(i * 6, i * 6 + 6);
+      }
+    }
+    // Zwei gesuchte stehen nie im selben Regal.
+    final ziele = ([for (var i = 0; i < regale.length; i++) i]..shuffleMit(r)).take(const [1, 2, 2, 3, 3][s]).toList();
+    return {
+      'saat': r.nextInt(1000),
+      'start': 20 + r.nextInt(60),
+      'fragen': [for (final z in ziele) _t(baende[z].first[1])],
+      'faecher': [
+        for (final (i, x) in regale.indexed)
+          {
+            'name': gemischt ? '' : _t(x['name']),
+            'baende': [
+              for (final (j, b) in baende[i].indexed) {'titel': _t(b[0]), 'text': _t(b[2]), 'bild': b[3], if (j == 0 && ziele.contains(i)) 'gesucht': ziele.indexOf(i)},
+            ],
+          },
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Rechnungen, auf einer steht zu wenig als bezahlt.
+  Json _kurbelrechner(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, waren = [...v['waren']! as List]..shuffleMit(r), n = const [3, 4, 4, 5, 6][s], falsch = r.nextInt(n);
+    final zettel = <Json>[];
+    for (var i = 0; i < n; i++) {
+      final [List titel, List ware, int von, int bis] = waren[i] as List;
+      final (ab, auf) = const [(2, 6), (3, 12), (11, 25), (12, 48), (21, 125)][s];
+      // Oben hat die Maschine fünf Stellen, mehr darf auch die Summe nicht haben.
+      var preis = von + r.nextInt(bis - von + 1);
+      preis -= preis % const [10, 5, 1, 1, 1][s];
+      final stueck = ab + r.nextInt(math.max(1, math.min(auf, 99999 ~/ preis) - ab + 1)), summe = stueck * preis;
+      zettel.add({'titel': _t(titel), 'ware': _t(ware), 'stueck': stueck, 'preis': preis, 'bezahlt': i == falsch ? _zuWenig(r, summe, s) : summe});
+    }
+    return {
+      'komma': 2,
+      'geld': '€',
+      'farbe': r.pick(const ['1F4A44', '2C2C34', '3A2F4C', '4A3222', '27405C']),
+      'zettel': zettel,
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'stimmt': _satz(r.pick(v['stimmt']! as List), a),
+      'fehlt': _satz(r.pick(v['fehlt']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Zuerst fehlen ein paar Cent hinten. Später sind zwei Ziffern vertauscht, dann sieht man es an der letzten nicht mehr.
+  int _zuWenig(Rng r, int summe, int s) {
+    if (s >= 3) {
+      final z = '$summe'.split(''), tausch = [
+        for (var i = 0; i < z.length - 2; i++)
+          if (z[i].compareTo(z[i + 1]) > 0 && (i > 0 || z[1] != '0')) i,
+      ];
+      if (tausch.isNotEmpty) {
+        final i = r.pick(tausch), weg = z[i];
+        z[i] = z[i + 1];
+        z[i + 1] = weg;
+        return int.parse(z.join());
+      }
+    }
+    final weg = r.pick(const [[10, 20, 50], [5, 10, 15], [1, 2, 3, 7], [10, 20, 30], [10, 20, 100]][s]);
+    return weg < summe ? summe - weg : summe - 1;
+  }
+
+  /// Drei bis sechs halbe Sätze aus einer Runde.
+  Json _haelften(Rng r, int s, Json v) {
+    final a = {'A': leute[r.pick(leute.keys.toList())]!.name}, runde = [...r.pick(v['saetze']! as List) as List]..shuffleMit(r);
+    return {
+      'saat': r.nextInt(1000),
+      'schrift': r.pick(const ['hand', 'hand', 'maschine']),
+      'paare': [
+        for (final satz in runde.take(const [3, 4, 5, 6, 6][s]))
+          if ((satz as List)[sprache == 'de' ? 0 : 1] case [final String links, final String rechts]) {'links': links, 'rechts': rechts},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'falsch': _satz(r.pick(v['falsch']! as List), a),
+      'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Ein Satz in drei, vier oder sechs Stücken. Ab der dritten Stufe kommt der Fächer dazu, und zuletzt sind seine Farben fast gleich.
+  Json _kerbzettel(Rng r, int s, Json v) {
+    final satz = r.pick(v[const ['drei', 'vier', 'vier', 'sechs', 'sechs'][s]]! as List) as List, worte = (satz[sprache == 'de' ? 0 : 1] as List).cast<String>(), a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final alle = [for (var j = 1881 + r.nextInt(12); j < 1990; j += 9 + r.nextInt(12)) j]..shuffleMit(r), jahre = [...(alle.take(const [0, 0, 3, 4, 6][s]).toList()..sort()), 0], ganz = sprache == 'de' ? '„${worte.join(' ')}“' : '“${worte.join(' ')}”';
+    // Höchstens drei Funde, und der letzte ist von heute.
+    final funde = [...([...jahre]..removeLast()..shuffleMit(r)).take(2), 0];
+    final wann = [...funde, for (var i = funde.length; i < worte.length; i++) r.pick(funde)]..shuffleMit(r);
+    return {
+      if (s > 1) 'auftrag': _t(v['jahr']! as List),
+      'spalten': worte.length == 6 ? 3 : worte.length,
+      if (s == 0) 'gerade': true,
+      'saat': r.nextInt(1000),
+      if (s > 1) 'jahre': jahre.join(','),
+      'stuecke': [
+        for (final (i, w) in worte.indexed) {'text': w, if (s > 1) 'jahr': wann[i]},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ganz': ganz,
+      if (s > 1) 'zuerst': _satz(r.pick(v['zuerst']! as List), a),
+      if (s > 1) 'zuletzt': ganz,
+    };
+  }
+
+  /// Vom leichten Umriss zum schweren, und in den oberen Stufen ist die Linie an einigen Stellen verwischt.
+  Json _scherenschnitt(Rng r, int s, Json v) {
+    final motive = v['motive']! as Json, ids = motive.keys.toList(), m = ids[math.min(ids.length - 1, s + r.nextInt(3))], a = {'A': leute[r.pick(leute.keys.toList())]!.name}, schluss = _satz(r.pick(motive[m]! as List), a);
+    return {
+      'motiv': m,
+      if (s > 1) 'luecken': s + 1,
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'abgesetzt': _satz(r.pick(v['abgesetzt']! as List), a),
+      'glatt': schluss,
+      'kerben': schluss,
+    };
+  }
+
+  /// Eine Karte mit Wegen, die einander nicht zu nahe kommen, und Orten dazwischen. Ein Zeichen der Legende gibt es darauf nicht.
+  Json _landkarte(Rng r, int s, Json v) {
+    final alle = v['zeichen']! as Json, n = const [4, 5, 5, 6, 7][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    String punkt(Offset o) => '${o.dx.toStringAsFixed(1)},${o.dy.toStringAsFixed(1)}';
+    // Drei Bänder von oben nach unten: In jedem läuft höchstens eine Linie, so kreuzen sie sich nicht.
+    for (;;) {
+      final arten = ([...alle.keys]..shuffleMit(r)).take(n).toList(), fehlt = r.pick(arten), ort = Offset(12 + r.nextDouble() * 40, 46 + r.nextDouble() * 4);
+      final linien = [for (final x in arten) if (Zeichen.linien.contains(x) && x != fehlt) x], stellen = [for (final x in arten) if (!Zeichen.linien.contains(x) && x != fehlt) x];
+      if (linien.isEmpty || linien.length > 3 || stellen.isEmpty) continue;
+      final baender = [0, 1, 2]..shuffleMit(r), wo = <String, String>{}, belegt = <Zeichen>[];
+      for (final (i, x) in linien.indexed) {
+        final mitte = 24.0 + baender[i] * 10.5, rechts = r.nextInt(2) == 0, m = 4 + r.nextInt(2);
+        final p = [for (var k = 0; k <= m; k++) Offset(4 + 56 * k / m, mitte + (r.nextDouble() - 0.5) * 6)];
+        wo[x] = (rechts ? p : p.reversed.toList()).map(punkt).join(';');
+        belegt.add(Zeichen({'id': x, 'art': x, 'wo': wo[x]}));
+      }
+      final orte = <Offset>[];
+      bool passt(Offset o, double weit) => belegt.every((b) => b.abstand(o) > weit) && orte.every((x) => (x - o).distance > 11) && ((o - ort).dy.abs() > 8 || (o - ort).dx.abs() > 14);
+      var gut = belegt.every((b) => b.abstand(ort) > 3);
+      for (final x in stellen) {
+        final wieviele = x == 'ente' || s == 0 ? 1 : 1 + r.nextInt(2), hier = <Offset>[];
+        for (var i = 0; i < 160 && hier.length < wieviele; i++) {
+          final o = x == 'ente' ? Offset(12 + r.nextDouble() * 40, 26 + r.nextDouble() * 23) : Offset(6 + r.nextDouble() * 52, 21 + r.nextDouble() * 31);
+          if (!passt(o, x == 'ente' ? 6.6 : 4.6)) continue;
+          hier.add(o);
+          orte.add(o);
+        }
+        gut = gut && hier.isNotEmpty;
+        wo[x] = hier.map(punkt).join(';');
+      }
+      if (!gut) continue;
+      return {
+        'samen': r.nextInt(900),
+        'ort': '${punkt(ort)},${_t(r.pick(v['orte']! as List))}',
+        'wald': [for (var i = 0; i < 2 + r.nextInt(2); i++) '${punkt(Offset(6 + r.nextDouble() * 52, 22 + r.nextDouble() * 30))},${6 + r.nextInt(6)}'].join(';'),
+        'wort': _t(r.pick(v['woerter']! as List)),
+        'zeichen': [
+          for (final x in arten..shuffleMit(r))
+            {
+              'id': x,
+              'art': x,
+              if (x != fehlt) 'wo': wo[x],
+              'text': _t((alle[x]! as Json)['text']),
+              if (x != fehlt) 'da': _t(r.pick((alle[x]! as Json)['da']! as List)),
+            },
+        ],
+        'anfang': _satz(r.pick(v['start']! as List), a),
+        'rest': _satz(r.pick(v['rest']! as List), a),
+        'nirgends': _t(v['nirgends']),
+        'fetzen': _t(v['fetzen']),
+      };
+    }
   }
 
   Json _drahtschatten(Rng r, int s, Json v) {

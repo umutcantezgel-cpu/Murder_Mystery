@@ -83,7 +83,7 @@ class AugenzeugeSeiteState extends State<AugenzeugeSeite> with Inhaltholer<Augen
   }
 
   void _los(Zugart zug, {String? tag}) {
-    Klang.instanz.spiele('pfiff', laut: 0.6);
+    Klang.instanz.spiele('eigen_pfiff', laut: 0.6);
     setState(() => _fahr(zug, tag: tag));
   }
 

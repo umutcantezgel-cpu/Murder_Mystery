@@ -92,7 +92,7 @@ class BahnuebergangState extends State<Bahnuebergang> with SingleTickerProviderS
   }
 
   void _los() {
-    Klang.instanz.spiele(widget.zug == Zugart.nacht ? 'szene_vorbei' : 'szene_einfahrt', laut: 0.7);
+    Klang.instanz.einmal(widget.zug == Zugart.nacht ? 'szene_vorbei' : 'szene_einfahrt', laut: 0.7);
     _uhr.forward();
   }
 
