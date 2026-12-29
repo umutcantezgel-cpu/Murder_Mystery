@@ -2414,8 +2414,14 @@ class MordakteGame extends Game with KeyboardEvents {
     const range = Tuning.interactRange;
     ActionTarget? best;
     var bestD = double.infinity;
+    // Wohin das Ziel gerade führt, geht vor: Der Dackel läuft Herrn Wieland sonst immer in die Taste.
+    final scene = _scene;
+    final gold = nur != null || _bevorzugtesZiel != null || scene == null || _wahlSzene?.wahlZiele?.genannt == false
+        ? const <String>{}
+        : {for (final w in _wahlOrte(scene)) if (w.wichtig && dist(_px, _py, w.ort.dx, w.ort.dy) <= range) w.id};
     void consider(ActionTarget t, double d, [double bias = 0]) {
       if (nur != null ? t.id != nur : d > range) return;
+      if (gold.contains(t.id)) bias -= range;
       // Was man angetippt hat, meint man, auch wenn jemand näher steht.
       if (t.id == _bevorzugtesZiel) bias -= range;
       if (d + bias < bestD) {

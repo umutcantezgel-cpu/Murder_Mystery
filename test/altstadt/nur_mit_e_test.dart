@@ -5,7 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/altstadt/seite.dart';
+import 'package:mordakte/altstadt/stand.dart';
+import 'package:mordakte/game/iso_math.dart';
 import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/game/szenen_erweiterung.dart';
 
 import '../party_widgets/hilfe.dart';
 import 'seiten.dart';
@@ -36,6 +39,51 @@ void main() {
       await t.pump(const Duration(milliseconds: 50));
     }
     expect(gespraech, findsOneWidget, reason: 'bei $wer angekommen');
+    await p.schliesse();
+  });
+
+  testWidgets('Bei Herrn Wieland meint die Taste Herrn Wieland, nicht den Dackel davor', (t) async {
+    t.view.physicalSize = const Size(1280, 720);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final p = await Altstadtprobe.oeffne(
+      t,
+      stand: Stadtstand()
+        ..merker.addAll({'kennt_berta', 'kennt_wieland'})
+        ..offen['wechselgeld'] = 0
+        ..verfolgt = 'wechselgeld',
+    );
+    await p.warteAuf(find.byKey(const ValueKey('los')));
+    MordakteGame spiel() => t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
+    await bisDerOrtSteht(t, spiel);
+    await p.hinaus();
+    // Erst hin, dann dicht an den Dackel heran, bis er näher ist als sein Herr. Und jetzt E.
+    Offset? klein(String id) => switch ((spiel().session as SzenenKleines).kleines.where((k) => k.id == id).firstOrNull) { final k? => Offset(k.x, k.y), _ => null };
+    var dackelNaeher = false;
+    for (var i = 0; i < 1500 && !dackelNaeher; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+      final ich = spiel().eigenePosition, herr = spiel().figurPosition('wieland'), hund = klein('tier:baron');
+      if (herr == null || hund == null) continue;
+      final weit = (herr - ich).distance;
+      if (weit > 3) {
+        spiel().stick = Offset.zero;
+        if (i % 10 == 0) spiel().geheZumZiel();
+        continue;
+      }
+      final d = Iso.toScreen(hund.dx, hund.dy) - Iso.toScreen(ich.dx, ich.dy);
+      spiel().stick = d.distance < 1 ? Offset.zero : d / d.distance;
+      dackelNaeher = weit < 1.4 && (hund - ich).distance < weit - 0.1;
+    }
+    expect(dackelNaeher, isTrue);
+    spiel().stick = Offset.zero;
+    expect(spiel().target.value?.id, 'wieland');
+    spiel().triggerAction();
+    await p.warte();
+    expect(find.byKey(const ValueKey('gespraech-weiter')), findsOneWidget);
+    await p.hoereZu();
+    p.seite.auf(Auflagenart.keine);
+    await p.warte();
+    expect(p.seite.leben!.stand.offen['wechselgeld'], 1);
     await p.schliesse();
   });
 
