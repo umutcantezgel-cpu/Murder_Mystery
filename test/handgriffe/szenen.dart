@@ -885,6 +885,50 @@ const kurbelrechnerFlasche = <String, Object?>{
   'ganz': 'Genau am Strich.',
 };
 
+const buecherwandSzene = <String, Object?>{
+  'handgriff': 'buecherwand',
+  'id': 'buecherwand',
+  'titel': 'Tausend Bücher',
+  'auftrag': 'Such das Buch über Wälder.',
+  'saat': 3,
+  'streifen': true,
+  'faecher': [
+    {
+      'name': 'Gesetze',
+      'baende': [
+        {'titel': 'Recht und Ordnung', 'text': 'Der dritte Band fehlt.'},
+        {'titel': 'Wem gehört der Zaun?'},
+      ],
+    },
+    {
+      'name': 'Gesundheit',
+      'baende': [
+        {'titel': 'Husten und wie man ihn loswird'},
+        {'titel': 'Gesund durch Nebel'},
+      ],
+    },
+    {
+      'name': 'Holz',
+      'baende': [
+        {'titel': 'Eichentische und ihre Beine'},
+        {'titel': 'Unsere alten Wälder', 'gesucht': 0},
+        {'titel': 'Das Klavier von innen', 'gesucht': 1},
+      ],
+    },
+    {
+      'name': 'Küche',
+      'baende': [
+        {'titel': 'Pudding für jeden Anlass'},
+        {'titel': 'Was noch gut ist'},
+      ],
+    },
+  ],
+  'fragen': ['Such das Buch über Wälder.', 'Und jetzt das über Klaviere.'],
+  'anfang': 'Eine Leiter, eine Laterne.',
+  'klemmt': 'Es klemmt.',
+  'ganz': 'Etwas segelt heraus.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

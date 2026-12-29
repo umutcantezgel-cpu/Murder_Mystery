@@ -1014,6 +1014,21 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `buecherwand`: auf der Leiter
+
+Eine Wand voller Bücher, davor eine Leiter auf Rollen, an der eine Laterne hängt. Ziehen schiebt die Leiter und lässt einen steigen, Antippen fährt von
+selbst hin und zieht das Buch heraus. Zu sehen und zu greifen ist nur, was nah an der Laterne ist. Die Rücken tragen Titel, und bei jedem Buch denkt man sich
+etwas. Vor dem gesuchten fehlt auf dem Brett der Staub, und es klemmt: dreimal ziehen. Regeln: `buecherwand_spiel.dart`, Bilder: `bild/buecherwand.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `faecher` | zwei bis sieben Regale: `name` (Messingschild, höchstens 15 Zeichen, darf leer sein) und `baende` mit `titel`, `text` (was man denkt), `gesucht` (0, 1, 2 …: in dieser Reihenfolge), `bild` (was am Schluss auf der Seite zu sehen ist, ein Motiv aus `scherenschnitt`, sonst ein Baum) |
+| `reihen` | 3 bis 6 Bretter, sonst 5. Je Regal passen höchstens zwei Bücher mit Titel auf ein Brett |
+| `fragen` | bei mehreren gesuchten: was oben als Auftrag steht, eins je Buch |
+| `streifen` | `true`: Zum Schluss segelt ein Papierstreifen aus dem Buch |
+| `saat`, `start` | wie die Bücher stehen, und wo die Leiter anfangs steht (0 bis 100) |
+| `anfang`, `klemmt`, `gefunden`, `ganz` | Texte am Anfang, beim Ziehen am richtigen Buch, wenn noch eins fehlt, und am Schluss |
+
 ## `kurbelrechner`: die Rechenmaschine
 
 Eine Maschine ohne Strom. Oben stellt man mit fünf Schiebern eine Zahl ein, jede Umdrehung der Kurbel zählt sie unten dazu, rückwärts zieht sie ab, und

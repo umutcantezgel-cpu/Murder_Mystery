@@ -73,6 +73,7 @@ import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/faehrte.dart';
 import 'package:mordakte/handgriffe/bild/landkarte.dart';
 import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
+import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
@@ -86,6 +87,8 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/buecherwand.dart';
+import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/kurbelrechner_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel.dart';
@@ -991,6 +994,36 @@ void main() {
         await rechne(spiel.zettel.indexWhere((z) => z.falsch));
         await _ruhe(t, 60);
         await _bild(t, '${id}_${'${++n}'.padLeft(2, '0')}');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'buecherwand') {
+        final zustand = t.state(find.byType(Buecherwand)) as dynamic, spiel = zustand.spiel as WandSpiel, plan = zustand.plan as Buecherplan, u = zustand.einheit as double;
+        Offset wo(Offset q) => plan.flaeche(q, zustand.kamera as Offset) * u;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        // Irgendein Buch mit Titel in der Nähe, dann einmal quer hinauf.
+        final nah = spiel.baende.firstWhere((b) => b.titel.isNotEmpty && b.gesucht < 0 && spiel.nah(spiel.ort(b)), orElse: () => spiel.baende.firstWhere((b) => spiel.nah(spiel.ort(b))));
+        await t.tapAt(wo(spiel.ort(nah)));
+        await _ruhe(t, 16);
+        await _bild(t, '${id}_01');
+        spiel.gehe(Offset(spiel.breite * 0.2, 20));
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_02');
+        for (final (i, b) in spiel.ziele.indexed) {
+          spiel.gehe(spiel.neben(b));
+          await _ruhe(t, 70);
+          await _bild(t, '${id}_${'${3 + i * 3}'.padLeft(2, '0')}');
+          for (var j = 0; j < 3; j++) {
+            await t.tapAt(wo(spiel.ort(b)));
+            await _ruhe(t, 6);
+            if (j == 1) await _bild(t, '${id}_${'${4 + i * 3}'.padLeft(2, '0')}');
+          }
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_12');
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_13');
         expect(spiel.geschafft, isTrue);
         return;
       }

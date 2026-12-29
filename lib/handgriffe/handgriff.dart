@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Auf einer Leiter mit Laterne an einer Bücherwand entlangfahren und das richtige Buch finden (`buecherwand_spiel.dart`).
+  buecherwand,
+
   /// Auf einer Rechenmaschine mit Kurbel nachrechnen (`kurbelrechner_spiel.dart`).
   kurbelrechner,
 

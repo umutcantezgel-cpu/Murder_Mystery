@@ -489,27 +489,142 @@ Zwischen den Seiten stecken schmale Streifen, jeder als Lesezeichen in einem and
 = Piece the strips together
 Du liest die Seite zweimal. Dann hörst du es selbst: die Knie, die Tür, neun Minuten Puls.
 = You read the page twice. Then you can hear it yourself: the knees, the door, nine minutes of pulse.
-@raetsel r_buch art=auswahl
+@raetsel r_buch art=handgriff
 # Tausend Bücher
 = A thousand books
 Welches Buch meinte Mr Crane?
 = Which book did Mr Crane mean?
-$ loesung: [4]
-+optionen
-„Recht und Ordnung“, neun Bände
-= “Law and Order”, in nine volumes
-„Husten und wie man ihn loswird“
-= “Coughs and How to Be Rid of Them”
-„Vögel, die im Moor nicht singen“
-= “Birds That Do Not Sing on the Moor”
-„Unsere alten Wälder“
-= “Our Ancient Forests”
-„Pudding für jeden Anlass“
-= “Puddings for Every Occasion”
 ? Er sagte nicht Moor. Er sagte nicht Pudding.
 = He didn't say moor. He didn't say pudding.
+? Papier will zurück in den Wald. Und vor genau einem Buch fehlt der Staub.
+= Paper wants to go back to the forest. And the dust is missing in front of exactly one book.
 ! Das Buch klemmt. Dann gibt es nach, und ein schmaler Papierstreifen segelt dir auf den Schuh.
 = The book sticks. Then it gives, and a narrow strip of paper comes sailing down on to your shoe.
+$ handgriff: "buecherwand"
+$ saat: 9
+$ streifen: true
++anfang
+Tausend Bücher, eine Leiter auf Rollen und eine Laterne. Der Staub liegt hier seit Jahren. Fast überall.
+= A thousand books, a ladder on wheels and a lantern. The dust has been lying here for years. Almost everywhere.
++klemmt
+Es will nicht. Jemand hat zu viel hineingesteckt.
+= It doesn't want to. Somebody has put too much inside.
++ganz
+Eiche, Buche, Erle, Esche. Und dazwischen etwas, das nicht hineingehört.
+= Oak, beech, alder, ash. And in between, something that doesn't belong there.
++fach
+# Gesetze
+= Law
+++band
+# Recht und Ordnung
+= Law and Order
+Neun Bände. Der dritte fehlt, und das ist vermutlich verboten.
+= Nine volumes. The third is missing, which is probably against the law.
+++band
+# Wem gehört der Zaun?
+= Whose Fence Is It?
+Innen steht: „Geliehen vom Nachbarn.“ Das Jahr ist schon verblasst.
+= Inside it says: “Borrowed from next door.” The year has already faded.
+++band
+# Testamente für Anfänger
+= Wills for Beginners
+Auf Seite eins wird davor gewarnt, es vor der Familie aufzuschlagen.
+= Page one warns you not to open it in front of the family.
+++band
+# Ich war es nicht
+= It Wasn't Me
+Ausgewählte Reden. Die kürzeste besteht aus dem Titel.
+= Selected speeches. The shortest one is just the title.
++fach
+# Gesundheit
+= Health
+++band
+# Husten und wie man ihn loswird
+= Coughs and How to Be Rid of Them
+Beim Aufschlagen musst du husten. Es ist der Staub.
+= You have to cough when you open it. It's the dust.
+++band
+# Gesund durch Nebel
+= Healthy Thanks to Fog
+Der Verfasser ist hundertvier geworden. Gesehen hat ihn selten jemand.
+= The author lived to be a hundred and four. People rarely saw him.
+++band
+# Warum Ärzte so schreiben
+= Why Doctors Write Like That
+Von Hand geschrieben. Man kann kein Wort davon lesen.
+= Handwritten. You can't read a single word of it.
+++band
+# Kalte Füße
+= Cold Feet
+Zwischen den Seiten liegt eine Socke, als Lesezeichen.
+= There is a sock between the pages, by way of a bookmark.
++fach
+# Moor und Vögel
+= Moor and Birds
+++band
+# Vögel, die im Moor nicht singen
+= Birds That Do Not Sing on the Moor
+Ein sehr leises Buch.
+= A very quiet book.
+++band
+# Der Nebel, ein Bildband
+= Fog, a Picture Book
+Alle Seiten sind grau. Die letzte ist ein wenig grauer.
+= All the pages are grey. The last one is slightly greyer.
+++band
+# Gummistiefel im Wandel der Zeit
+= Wellingtons Through the Ages
+Viel gewandelt hat sich offenbar nicht.
+= They don't seem to have changed very much.
+++band
+# Wanderwege in Ravensmoor
+= Footpaths of Ravensmoor
+Die Karte zum Ausklappen fehlt. Vielleicht ist noch jemand unterwegs.
+= The fold-out map is missing. Perhaps somebody is still out there.
++fach
+# Holz
+= Wood
+++band gesucht=0
+# Unsere alten Wälder
+= Our Ancient Forests
+++band
+# Eichentische und ihre Beine
+= Oak Tables and Their Legs
+Beinahe. Das war auch einmal ein Wald.
+= Nearly. That was a forest once, too.
+++band
+# Treppen, die knarren
+= Stairs That Creak
+Mit einem Anhang für Leute, die nachts Hunger bekommen.
+= With an appendix for people who get hungry at night.
+++band
+# Das Klavier von innen
+= Inside the Piano
+Zwei Seiten sind verstimmt und kleben aneinander.
+= Two of the pages have fallen out and are stuck together.
++fach
+# Küche
+= Kitchen
+++band
+# Pudding für jeden Anlass
+= Puddings for Every Occasion
+Das Kapitel über Trauerfälle hat die meisten Flecken.
+= The chapter on bereavements has the most stains.
+++band
+# Gurken, der Größe nach
+= Cucumbers in Order of Size
+Drei Lesezeichen. Hier meint es jemand ernst.
+= Three bookmarks. Somebody takes this seriously.
+++band
+# Was noch gut ist
+= What Is Still All Right to Eat
+Leider ist gerade diese Seite nicht mehr gut.
+= Unfortunately this very page no longer is.
+++band
+# Suppe, eine Verteidigung
+= In Defence of Soup
+Vorn steht eine Widmung: „Für alle, die gegangen sind, bevor sie fertig war.“
+= There is a dedication at the front: “For everyone who left before it was ready.”
 @raetsel r_seite art=handgriff
 # Die letzte Seite
 = The last page
