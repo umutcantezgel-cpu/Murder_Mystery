@@ -49,7 +49,7 @@ int? kurbelTaste(LogicalKeyboardKey k) => switch (k) {
 
 /// Ein Abend am Klavier: links die Leinwand, rechts die Walze, bis der Film zu Ende ist.
 class FilmSeite extends StatefulWidget {
-  const FilmSeite({super.key, required this.v, required this.worte, required this.titel, this.schluss, required this.onZu, required this.ende});
+  const FilmSeite({super.key, required this.v, required this.worte, required this.titel, this.schluss, this.frage, required this.onZu, required this.ende});
   final Vorstellung v;
   final Kinoworte worte;
 
@@ -58,6 +58,9 @@ class FilmSeite extends StatefulWidget {
 
   /// Der letzte Zwischentitel, sonst „Fortsetzung folgt“.
   final Satz? schluss;
+
+  /// Was über den Blättern steht, sonst „Welches Blatt passt?“.
+  final String? frage;
   final VoidCallback onZu;
 
   /// Was nach dem letzten Bild statt der Tasten kommt.
@@ -334,7 +337,7 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
           child: Padding(
             padding: EdgeInsets.fromLTRB(weit ? 10 : 4, 0, weit ? 10 : 4, weit ? 10 : 0),
             child: switch (v.akt) {
-              Akt.blaettern => _Pult(v: v, worte: widget.worte, onWahl: _waehle, weit: weit),
+              Akt.blaettern => _Pult(v: v, worte: widget.worte, frage: widget.frage, onWahl: _waehle, weit: weit),
               _ when v.pause => _Pause(onWeiter: () => _halte(false), onZu: widget.onZu),
               _ when hoch && v.kurbel != null => Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(flex: 43, child: _rad()), const SizedBox(width: 4), Expanded(flex: 57, child: _klavier(context))]),
               _ => _klavier(context),
@@ -348,9 +351,10 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
 
 /// Drei Blätter auf dem Pult. Welches passt zu dem, was gleich kommt?
 class _Pult extends StatelessWidget {
-  const _Pult({required this.v, required this.worte, required this.onWahl, required this.weit});
+  const _Pult({required this.v, required this.worte, this.frage, required this.onWahl, required this.weit});
   final Vorstellung v;
   final Kinoworte worte;
+  final String? frage;
   final void Function(int) onWahl;
   final bool weit;
 
@@ -364,7 +368,7 @@ class _Pult extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(padding: EdgeInsets.only(bottom: weit ? 12 : 5), child: Text(l.kino_waehle, textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: weit ? 26 : 19, color: const Color(0xFFF7E9CF)))),
+              Padding(padding: EdgeInsets.only(bottom: weit ? 12 : 5), child: Text(frage ?? l.kino_waehle, textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: weit ? 26 : 19, color: const Color(0xFFF7E9CF)))),
               for (final (i, b) in blaetter.indexed)
                 Padding(
                   padding: EdgeInsets.only(bottom: weit ? 12 : 7),

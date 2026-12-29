@@ -184,7 +184,7 @@ class _Maler extends CustomPainter {
       c.drawRRect(r.shift(const Offset(0, 7)), _voll(const Color(0xFFB9A67E)));
       c.drawRRect(r, _voll(unten ? const Color(0xFFE6D8B4) : const Color(0xFFFBF5E4)));
       // Der Film wartet auf diese Taste: Sie glüht, bis jemand sie drückt.
-      if (v.werk case final s? when s.steht && s.brand == 0 && s.naechster?.bahn == i) {
+      if (v.werk case final s? when s.steht && s.kurbel == null && s.brand == 0 && s.naechster?.bahn == i) {
         c.drawRRect(r, _voll(_messing.withValues(alpha: (s.wartet * 2).clamp(0.0, 1.0) * (0.42 + 0.26 * math.sin(v.zeit * 6)))));
       }
       if (last != null && her < 0.42) {

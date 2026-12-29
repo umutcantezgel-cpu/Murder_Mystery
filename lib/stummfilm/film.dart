@@ -117,13 +117,13 @@ class Szene {
   double? schnitt;
 
   /// Dasselbe Bild mit einer anderen Tafel davor und anderen Blättern auf dem Pult.
-  Szene umgeklebt(Satz karte, List<String> pult) => Szene(kulisse, ton)
+  Szene umgeklebt(Satz karte, List<String> pult, {String? ton, Map<String, int>? will, List<(double, double)>? fahrt}) => Szene(kulisse, ton ?? this.ton)
     ..karte = karte
     ..pult = pult
     ..laenge = laenge
-    ..will.addAll(will)
-    ..fahrt.setAll(0, fahrt.take(1))
-    ..fahrt.addAll(fahrt.skip(1))
+    ..will.addAll(will ?? this.will)
+    ..fahrt.setAll(0, (fahrt ?? this.fahrt).take(1))
+    ..fahrt.addAll((fahrt ?? this.fahrt).skip(1))
     ..leute.addAll(leute)
     ..akzente.addAll(akzente)
     ..pausen.addAll(pausen)

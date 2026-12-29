@@ -8,6 +8,20 @@ import 'noten.dart';
 import 'partie.dart';
 import 'spielwerk.dart';
 
+final Stopwatch _uhr = Stopwatch()..start();
+double _spieltAnBis = 0;
+
+/// Die ersten Takte eines Blatts, leise. Was schon klingt, darf ausklingen.
+void spieleBlattAn(Blatt b) {
+  final jetzt = _uhr.elapsedMilliseconds / 1000;
+  if (jetzt < _spieltAnBis) return;
+  final je = 60 / b.tempo, bis = math.max(b.takt * 2, 4 / je).clamp(0, b.laenge);
+  _spieltAnBis = jetzt + bis * je;
+  for (final (t, laut) in [for (final t in b.rechts) (t, 0.42), for (final t in b.links) (t, 0.24)]) {
+    if (t.schlag < bis) Klang.instanz.taste(t.midi, art: 'kino', laut: laut * t.laut, nach: Duration(milliseconds: (t.schlag * je * 1000).round()));
+  }
+}
+
 /// Wo die Vorstellung gerade ist.
 enum Akt {
   /// Der Zwischentitel steht auf der Leinwand, drei Blätter liegen auf dem Pult.
@@ -75,19 +89,10 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
     if (!stumm) Klang.instanz.spiele(name, laut: laut, lage: lage);
   }
 
-  double _spieltAnBis = -1;
-  final _uhr = Stopwatch()..start();
 
   /// Die ersten Takte leise anspielen, um zu hören, was das für ein Blatt ist.
   void spieleAn(int i) {
-    if (akt != Akt.blaettern || stumm) return;
-    final jetzt = _uhr.elapsedMilliseconds / 1000;
-    if (jetzt < _spieltAnBis) return;
-    final b = pult[i], je = 60 / b.tempo, bis = math.max(b.takt * 2, 4 / je).clamp(0, b.laenge);
-    _spieltAnBis = jetzt + bis * je;
-    for (final (t, laut) in [for (final t in b.rechts) (t, 0.42), for (final t in b.links) (t, 0.24)]) {
-      if (t.schlag < bis) Klang.instanz.taste(t.midi, art: 'kino', laut: laut * t.laut, nach: Duration(milliseconds: (t.schlag * je * 1000).round()));
-    }
+    if (akt == Akt.blaettern && !stumm) spieleBlattAn(pult[i]);
   }
 
   /// Ein Blatt kommt aufs Pult, und es geht los.

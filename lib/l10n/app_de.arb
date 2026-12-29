@@ -17897,5 +17897,119 @@
   "kino_kurbel_gut": "Genau so!",
   "kino_kurbel_klemmt": "Klemmt! Zurück!",
   "kino_kurbel_tasten": "Oder ↑ → ↓ ← im Kreis",
-  "kino_bruecke": "Der Film klemmt! Halte den Saal bei Laune: links, rechts, links, rechts!"
+  "kino_bruecke": "Der Film klemmt! Halte den Saal bei Laune: links, rechts, links, rechts!",
+  "kino_kleben": "Selbst geklebt",
+  "kino_kleben_karte_text": "Kleb aus alten Szenen einen neuen Film, schreib die Tafeln dazu und schick ihn weiter. Wer ihn bekommt, setzt sich ans Klavier und rät, welche Musik du gemeint hast.",
+  "kino_kleben_zu": "Nach dem ersten Abend darfst du an den Klebetisch.",
+  "kino_kleben_text": "Zwei bis sechs Stücke, dazwischen deine eigenen Tafeln. Such zu jedem das Blatt aus, das du meinst: Wer den Film begleitet, findet es zwischen zwei falschen auf dem Pult.",
+  "kino_kleben_neu": "Neuen Film kleben",
+  "kino_kleben_fremd": "Film von jemandem",
+  "kino_kleben_vor": "Vorführen",
+  "kino_kleben_schicken": "Verschicken",
+  "kino_kleben_wuerfeln": "Alles neu würfeln",
+  "kino_kleben_titel": "Wie heißt der Film?",
+  "kino_kleben_ohne": "Ein Film ohne Titel",
+  "kino_kleben_karte": "Was steht auf der Tafel?",
+  "kino_kleben_tafel": "Tafel würfeln",
+  "kino_kleben_leer": "Noch zu kurz. Nimm mindestens zwei Stücke aus der Dose.",
+  "kino_kleben_dose": "Filmdose",
+  "kino_kleben_dose_text": "Jede Szene, die du begleitet hast. Tipp eine an, und sie klebt hinten dran.",
+  "kino_kleben_voll": "Mehr als sechs Stücke hält der Kleber nicht.",
+  "kino_kleben_musik": "Musik",
+  "kino_kleben_musik_text": "Welches Blatt meinst du?",
+  "kino_kleben_farbe": "Farbe",
+  "kino_kleben_gang_0": "Gemächlich",
+  "kino_kleben_gang_1": "Wie gedreht",
+  "kino_kleben_gang_2": "Flott",
+  "kino_kleben_gang_3": "Immer schneller",
+  "kino_kleben_hoch": "Weiter nach vorn",
+  "kino_kleben_runter": "Weiter nach hinten",
+  "kino_kleben_weg": "Herausschneiden",
+  "kino_kleben_gruss": "„{titel}“, ein Stummfilm von mir. Setz dich ans Klavier und rate, welche Musik ich gemeint habe:",
+  "@kino_kleben_gruss": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_kleben_stuecke": "{n, plural, =1{Ein Stück} other{{n} Stücke}}",
+  "@kino_kleben_stuecke": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_kleben_loeschen": "Film wegwerfen",
+  "kino_kleben_loeschen_frage": "„{titel}“ ist dann weg. Verschickte Links gehen weiter.",
+  "@kino_kleben_loeschen_frage": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_fremd_frage": "Füg hier den ganzen Link ein oder nur den Code.",
+  "kino_fremd_feld": "Link oder Code",
+  "kino_fremd_falsch": "Dieser Film ist unterwegs gerissen. Lass dir den Link noch einmal schicken und nimm ihn ganz.",
+  "kino_fremd_los": "Einlegen",
+  "kino_fremd_zeigt": "{name} zeigt",
+  "@kino_fremd_zeigt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_fremd_jemand": "Jemand zeigt",
+  "kino_fremd_text": "{n, plural, other{{n} Szenen}}, frisch geklebt. Vor jeder liegen drei Blätter auf dem Pult, und nur eins davon war gemeint.",
+  "@kino_fremd_text": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_fremd_welches": "Welches Blatt war gemeint?",
+  "kino_fremd_getroffen": "{n} von {alle} getroffen",
+  "@kino_fremd_getroffen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_fremd_genau": "Genau das war gemeint.",
+  "kino_fremd_gemeint": "Gemeint war: {titel}",
+  "@kino_fremd_gemeint": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "kino_fremd_zurueck": "Ergebnis zurückschicken",
+  "kino_fremd_gruss": "„{titel}“ ist gelaufen. {n} von {alle} Blättern habe ich erraten, {sterne} von 3 Sternen gab es vom Saal.",
+  "@kino_fremd_gruss": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      },
+      "sterne": {
+        "type": "int"
+      }
+    }
+  },
+  "kino_fremd_selbst": "Selbst einen kleben",
+  "kino_eigen_ende": "Ende"
 }

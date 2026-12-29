@@ -13,7 +13,10 @@ import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/stummfilm/abend_seite.dart';
+import 'package:mordakte/stummfilm/eigenfilm.dart';
+import 'package:mordakte/stummfilm/geschickt.dart';
 import 'package:mordakte/stummfilm/gespraech.dart';
+import 'package:mordakte/stummfilm/klebetisch_seite.dart';
 import 'package:mordakte/stummfilm/kino_seite.dart';
 import 'package:mordakte/stummfilm/leuchttisch_seite.dart';
 import 'package:mordakte/stummfilm/noten.dart';
@@ -38,7 +41,7 @@ void main() {
   });
   for (final MapEntry(key: name, value: g) in _geraete.entries) {
     if (!geraet.contains(name)) continue;
-    for (final was in const ['uebersicht', 'rede', 'tisch', 'ende']) {
+    for (final was in const ['uebersicht', 'rede', 'tisch', 'ende', 'kleben', 'geschickt']) {
       if (nur != null && !nur.contains(was)) continue;
       testWidgets('$name $was', (t) async {
         final dpr = g.width > 1000 ? 1.0 : 2.0;
@@ -106,6 +109,38 @@ void main() {
             await zeige(Scaffold(backgroundColor: const Color(0xFF120605), body: Filmende(v: v, worte: p.worte, blaetter: p.blaetter, onNochmal: () {}, onWeiter: () {})));
             await t.pump(const Duration(milliseconds: 100));
             await bild('');
+          case 'kleben':
+            final f = Eigenfilm.wuerfle(p, bis: 3, samen: nr);
+            f.stuecke[1]
+              ..farbe = 6
+              ..gang = 3;
+            meta.kino.merkeEigenen(Eigenfilm.wuerfle(p, bis: 3, samen: 77).code);
+            await zeige(KlebetischSeite(programm: p, bis: 3, film: f, onVorfuehren: (_) {}, onZu: () {}));
+            for (var i = 0; i < 60; i++) {
+              await t.pump(const Duration(milliseconds: 30));
+            }
+            await bild('oben');
+            await t.tap(find.byKey(const ValueKey('kleben-blatt-0')));
+            await t.pump(const Duration(milliseconds: 100));
+            await t.pump(const Duration(milliseconds: 500));
+            await bild('musik');
+            await t.tap(find.byKey(ValueKey('blatt-${f.stuecke.first.blatt}')));
+            await t.pump(const Duration(milliseconds: 500));
+            await t.drag(find.byType(Scrollable).first, const Offset(0, -620));
+            await t.pump(const Duration(milliseconds: 500));
+            await bild('unten');
+          case 'geschickt':
+            final f = Eigenfilm.wuerfle(p, bis: 3, samen: nr);
+            await zeige(KinoSeite(programm: p, film: f.code, von: 'Alwine', zurueck: '/'));
+            await t.pump(const Duration(milliseconds: 300));
+            await bild('ansage');
+            await t.tap(find.byKey(const ValueKey('fremd-los')));
+            await t.pump(const Duration(milliseconds: 300));
+            await bild('pult');
+            final szenen = f.szenen(p), v = Vorstellung(szenen: szenen, blaetter: p.blaetter, stufe: Stufe.alle[1], stumm: true)..zeugnis.addAll([(f.stuecke[0].blatt, 0.9), (szenen[1].pult.firstWhere((b) => b != f.stuecke[1].blatt), 0.6), (f.stuecke[2].blatt, 0.95)]);
+            await zeige(Scaffold(backgroundColor: const Color(0xFF120605), body: Fremdende(v: v, film: f, gemeint: f.gemeint(p), blaetter: p.blaetter, onNochmal: () {}, selbst: true, onWeiter: () {})));
+            await t.pump(const Duration(milliseconds: 100));
+            await bild('ende');
         }
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 3));

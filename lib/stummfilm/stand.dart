@@ -39,6 +39,15 @@ class Kinostand {
 
   int get restefilme => switch (_j['reste']) { final num n => n.toInt(), _ => 0 };
 
+  /// Selbst geklebte Filme als Codes (`Eigenfilm.code`), der jüngste zuerst.
+  List<String> get eigene => switch (_j['eigene']) { final List<Object?> l => [for (final x in l) if (x is String) x], _ => const [] };
+  static const eigeneHoechstens = 12;
+
+  /// Legt [code] nach vorn. [statt] ist die Fassung davor, sie verschwindet.
+  void merkeEigenen(String code, {String? statt}) => _setze({'eigene': [code, ...eigene.where((c) => c != code && c != statt)].take(eigeneHoechstens).toList()});
+
+  void vergissEigenen(String code) => _setze({'eigene': [...eigene.where((c) => c != code)]});
+
   void _setze(Map<String, Object?> neu) => _sichern?.call({..._j, ...neu});
 
   void setze({int? stufe, bool? geduldig, bool? selbst, bool? zuZweit}) => _setze({'stufe': ?stufe, 'geduldig': ?geduldig, 'selbst': ?selbst, 'zuZweit': ?zuZweit});
