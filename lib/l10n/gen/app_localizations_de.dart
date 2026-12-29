@@ -19211,4 +19211,205 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kino_zuzweit => 'Zu zweit';
+
+  @override
+  String get kino_zuzweit_text =>
+      'Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.';
+
+  @override
+  String get kino_kurbel_los => 'Drehen!';
+
+  @override
+  String get kino_kurbel_schneller => 'Schneller!';
+
+  @override
+  String get kino_kurbel_ruhiger => 'Ruhiger!';
+
+  @override
+  String get kino_kurbel_gut => 'Genau so!';
+
+  @override
+  String get kino_kurbel_klemmt => 'Klemmt! Zurück!';
+
+  @override
+  String get kino_kurbel_tasten => 'Oder ↑ → ↓ ← im Kreis';
+
+  @override
+  String get kino_bruecke =>
+      'Der Film klemmt! Halte den Saal bei Laune: links, rechts, links, rechts!';
+
+  @override
+  String get kino_kleben => 'Selbst geklebt';
+
+  @override
+  String get kino_kleben_karte_text =>
+      'Kleb aus alten Szenen einen neuen Film, schreib die Tafeln dazu und schick ihn weiter. Wer ihn bekommt, setzt sich ans Klavier und rät, welche Musik du gemeint hast.';
+
+  @override
+  String get kino_kleben_zu =>
+      'Nach dem ersten Abend darfst du an den Klebetisch.';
+
+  @override
+  String get kino_kleben_text =>
+      'Zwei bis sechs Stücke, dazwischen deine eigenen Tafeln. Such zu jedem das Blatt aus, das du meinst: Wer den Film begleitet, findet es zwischen zwei falschen auf dem Pult.';
+
+  @override
+  String get kino_kleben_neu => 'Neuen Film kleben';
+
+  @override
+  String get kino_kleben_fremd => 'Film von jemandem';
+
+  @override
+  String get kino_kleben_vor => 'Vorführen';
+
+  @override
+  String get kino_kleben_schicken => 'Verschicken';
+
+  @override
+  String get kino_kleben_wuerfeln => 'Alles neu würfeln';
+
+  @override
+  String get kino_kleben_titel => 'Wie heißt der Film?';
+
+  @override
+  String get kino_kleben_ohne => 'Ein Film ohne Titel';
+
+  @override
+  String get kino_kleben_karte => 'Was steht auf der Tafel?';
+
+  @override
+  String get kino_kleben_tafel => 'Tafel würfeln';
+
+  @override
+  String get kino_kleben_leer =>
+      'Noch zu kurz. Nimm mindestens zwei Stücke aus der Dose.';
+
+  @override
+  String get kino_kleben_dose => 'Filmdose';
+
+  @override
+  String get kino_kleben_dose_text =>
+      'Jede Szene, die du begleitet hast. Tipp eine an, und sie klebt hinten dran.';
+
+  @override
+  String get kino_kleben_voll => 'Mehr als sechs Stücke hält der Kleber nicht.';
+
+  @override
+  String get kino_kleben_musik => 'Musik';
+
+  @override
+  String get kino_kleben_musik_text => 'Welches Blatt meinst du?';
+
+  @override
+  String get kino_kleben_farbe => 'Farbe';
+
+  @override
+  String get kino_kleben_gang_0 => 'Gemächlich';
+
+  @override
+  String get kino_kleben_gang_1 => 'Wie gedreht';
+
+  @override
+  String get kino_kleben_gang_2 => 'Flott';
+
+  @override
+  String get kino_kleben_gang_3 => 'Immer schneller';
+
+  @override
+  String get kino_kleben_hoch => 'Weiter nach vorn';
+
+  @override
+  String get kino_kleben_runter => 'Weiter nach hinten';
+
+  @override
+  String get kino_kleben_weg => 'Herausschneiden';
+
+  @override
+  String kino_kleben_gruss(String titel) {
+    return '„$titel“, ein Stummfilm von mir. Setz dich ans Klavier und rate, welche Musik ich gemeint habe:';
+  }
+
+  @override
+  String kino_kleben_stuecke(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stücke',
+      one: 'Ein Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_kleben_loeschen => 'Film wegwerfen';
+
+  @override
+  String kino_kleben_loeschen_frage(String titel) {
+    return '„$titel“ ist dann weg. Verschickte Links gehen weiter.';
+  }
+
+  @override
+  String get kino_fremd_frage =>
+      'Füg hier den ganzen Link ein oder nur den Code.';
+
+  @override
+  String get kino_fremd_feld => 'Link oder Code';
+
+  @override
+  String get kino_fremd_falsch =>
+      'Dieser Film ist unterwegs gerissen. Lass dir den Link noch einmal schicken und nimm ihn ganz.';
+
+  @override
+  String get kino_fremd_los => 'Einlegen';
+
+  @override
+  String kino_fremd_zeigt(String name) {
+    return '$name zeigt';
+  }
+
+  @override
+  String get kino_fremd_jemand => 'Jemand zeigt';
+
+  @override
+  String kino_fremd_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Szenen',
+    );
+    return '$_temp0, frisch geklebt. Vor jeder liegen drei Blätter auf dem Pult, und nur eins davon war gemeint.';
+  }
+
+  @override
+  String get kino_fremd_welches => 'Welches Blatt war gemeint?';
+
+  @override
+  String kino_fremd_getroffen(int n, int alle) {
+    return '$n von $alle getroffen';
+  }
+
+  @override
+  String get kino_fremd_genau => 'Genau das war gemeint.';
+
+  @override
+  String kino_fremd_gemeint(String titel) {
+    return 'Gemeint war: $titel';
+  }
+
+  @override
+  String get kino_fremd_zurueck => 'Ergebnis zurückschicken';
+
+  @override
+  String kino_fremd_gruss(String titel, int n, int alle, int sterne) {
+    return '„$titel“ ist gelaufen. $n von $alle Blättern habe ich erraten, $sterne von 3 Sternen gab es vom Saal.';
+  }
+
+  @override
+  String get kino_fremd_selbst => 'Selbst einen kleben';
+
+  @override
+  String get kino_eigen_ende => 'Ende';
 }

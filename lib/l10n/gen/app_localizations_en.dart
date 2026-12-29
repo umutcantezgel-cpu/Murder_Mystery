@@ -19157,4 +19157,204 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get kino_zuzweit => 'Two of you';
+
+  @override
+  String get kino_zuzweit_text =>
+      'One of you turns the crank, the other plays. And now and then the film jams.';
+
+  @override
+  String get kino_kurbel_los => 'Turn it!';
+
+  @override
+  String get kino_kurbel_schneller => 'Faster!';
+
+  @override
+  String get kino_kurbel_ruhiger => 'Easy now!';
+
+  @override
+  String get kino_kurbel_gut => 'Just like that!';
+
+  @override
+  String get kino_kurbel_klemmt => 'Jammed! Go back!';
+
+  @override
+  String get kino_kurbel_tasten => 'Or ↑ → ↓ ← in a circle';
+
+  @override
+  String get kino_bruecke =>
+      'The film\'s stuck! Keep the house happy: left, right, left, right!';
+
+  @override
+  String get kino_kleben => 'Splice your own';
+
+  @override
+  String get kino_kleben_karte_text =>
+      'Splice old scenes into a new film, write the title cards and send it on. Whoever gets it sits down at the piano and guesses which music you had in mind.';
+
+  @override
+  String get kino_kleben_zu =>
+      'After the first night you may use the splicing table.';
+
+  @override
+  String get kino_kleben_text =>
+      'Two to six pieces with your own title cards in between. Pick the sheet you mean for each one: whoever plays along will find it on the stand between two wrong ones.';
+
+  @override
+  String get kino_kleben_neu => 'Splice a new film';
+
+  @override
+  String get kino_kleben_fremd => 'A film from someone';
+
+  @override
+  String get kino_kleben_vor => 'Show it';
+
+  @override
+  String get kino_kleben_schicken => 'Send it';
+
+  @override
+  String get kino_kleben_wuerfeln => 'Roll a new one';
+
+  @override
+  String get kino_kleben_titel => 'What\'s the film called?';
+
+  @override
+  String get kino_kleben_ohne => 'A film without a title';
+
+  @override
+  String get kino_kleben_karte => 'What does the card say?';
+
+  @override
+  String get kino_kleben_tafel => 'Roll a card';
+
+  @override
+  String get kino_kleben_leer =>
+      'Still too short. Take at least two pieces from the tin.';
+
+  @override
+  String get kino_kleben_dose => 'Film tin';
+
+  @override
+  String get kino_kleben_dose_text =>
+      'Every scene you have played. Tap one to splice it onto the end.';
+
+  @override
+  String get kino_kleben_voll => 'Six pieces is all the glue will hold.';
+
+  @override
+  String get kino_kleben_musik => 'Music';
+
+  @override
+  String get kino_kleben_musik_text => 'Which sheet do you have in mind?';
+
+  @override
+  String get kino_kleben_farbe => 'Tint';
+
+  @override
+  String get kino_kleben_gang_0 => 'Leisurely';
+
+  @override
+  String get kino_kleben_gang_1 => 'As filmed';
+
+  @override
+  String get kino_kleben_gang_2 => 'Brisk';
+
+  @override
+  String get kino_kleben_gang_3 => 'Faster and faster';
+
+  @override
+  String get kino_kleben_hoch => 'Move up';
+
+  @override
+  String get kino_kleben_runter => 'Move down';
+
+  @override
+  String get kino_kleben_weg => 'Cut it out';
+
+  @override
+  String kino_kleben_gruss(String titel) {
+    return '“$titel”, a silent film by me. Sit down at the piano and guess which music I had in mind:';
+  }
+
+  @override
+  String kino_kleben_stuecke(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pieces',
+      one: 'One piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kino_kleben_loeschen => 'Throw this film away';
+
+  @override
+  String kino_kleben_loeschen_frage(String titel) {
+    return '“$titel” will be gone. Links you have sent keep working.';
+  }
+
+  @override
+  String get kino_fremd_frage => 'Paste the whole link here, or just the code.';
+
+  @override
+  String get kino_fremd_feld => 'Link or code';
+
+  @override
+  String get kino_fremd_falsch =>
+      'This film tore on the way. Ask for the link again and copy all of it.';
+
+  @override
+  String get kino_fremd_los => 'Load it';
+
+  @override
+  String kino_fremd_zeigt(String name) {
+    return '$name presents';
+  }
+
+  @override
+  String get kino_fremd_jemand => 'Someone presents';
+
+  @override
+  String kino_fremd_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scenes',
+    );
+    return '$_temp0, freshly spliced. Before each one there are three sheets on the stand, and only one of them was meant.';
+  }
+
+  @override
+  String get kino_fremd_welches => 'Which sheet was meant?';
+
+  @override
+  String kino_fremd_getroffen(int n, int alle) {
+    return '$n of $alle right';
+  }
+
+  @override
+  String get kino_fremd_genau => 'That\'s the one.';
+
+  @override
+  String kino_fremd_gemeint(String titel) {
+    return 'It was meant to be: $titel';
+  }
+
+  @override
+  String get kino_fremd_zurueck => 'Send the result back';
+
+  @override
+  String kino_fremd_gruss(String titel, int n, int alle, int sterne) {
+    return '“$titel” has been shown. I guessed $n of $alle sheets, and the house gave it $sterne of 3 stars.';
+  }
+
+  @override
+  String get kino_fremd_selbst => 'Splice one myself';
+
+  @override
+  String get kino_eigen_ende => 'The End';
 }

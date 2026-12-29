@@ -97,12 +97,35 @@ r g4/8 g4/16 g4 g4/8 g4/16 g4 | …  rechte Hand: Note/Länge, die Länge gilt w
 Muster: `walzer galopp stride marsch schleich glocken halten orgel wiege wiege6 wiegenlied gymno harfe staccato ritt stampf tango tremolo`.
 Nur gemeinfreie Melodien oder eigene.
 
+## Selbst geklebt
+
+Aus gespielten Szenen wird am Klebetisch (`klebetisch_seite.dart`) ein eigener Film: zwei bis sechs Stücke, zu jedem eine eigene Tafel, das
+gemeinte Notenblatt, eine Farbe und ein Tempo. Der ganze Film (`Eigenfilm` in `eigenfilm.dart`) steckt als Code in einem Link
+(`/stummfilm?film=<Code>&von=<Name>`), es braucht keinen Server. Wer ihn öffnet, bekommt eine Ansage, spielt ihn und rät, welches Blatt
+gemeint war (`geschickt.dart`). Im Regal liegen bis zu zwölf Filme (`Kinostand.eigene`).
+
+Damit verschickte Filme weiter laufen: Szenen nicht umsortieren, Abende nur hinten anfügen, Namen von Notenblättern (`blatt …`) nicht
+ändern, `Eigenfilm.farben` nur hinten ergänzen.
+
+## Zu zweit
+
+Schalter „Zu zweit“ auf der Eingangsseite (`Kinostand.zuZweit`). Eine Person dreht die Kurbel (`Kurbel` in `spielwerk.dart`, das Rad in
+`kurbelrad.dart`), die andere spielt. Der Film läuft dann so schnell, wie gekurbelt wird, und verpasste Noten sind vorbei. Kurbel und Klavier
+zählen in der Note gleich viel.
+
+- Drehen: ein Finger oder die Maus im Kreis, oder die Pfeile ↑ → ↓ ← der Reihe nach. Am Controller kurbelt das Steuerkreuz, X und A spielen.
+  Der Lichtpunkt läuft im gewünschten Tempo voraus.
+- Ab der zweiten Szene klemmt der Film etwa alle zwanzig Sekunden, nie bei einem Geräusch, einer Pause oder einem Wirbel (`_verhaken`). Eine gute
+  halbe Umdrehung zurück löst ihn. Wer spielt, hält den Saal solange mit zwei Tasten im Wechsel bei Laune, sonst brennt der Film durch.
+- Der geduldige Saal und das Walzenklavier gehen auch zu zweit: Dann kurbelt man zu fertiger Musik.
+
 ## Prüfen und ansehen
 
 ```
 flutter test --no-pub test/stummfilm                            ein Roboter spielt jeden Abend, Sprachregeln, Schneiderätsel sichtbar genug
 FOLGE=3 SZENE=2 BILDER=12 flutter test --no-pub tool/bild/stummfilm_szene_test.dart    Bilder einer Szene nach build/stummfilm/
-NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende; pc, hoch, quer)
+ZWEI=1 SZENE=2 SEK=9 flutter test --no-pub tool/bild/stummfilm_seite_test.dart  die Spielseite mit der Kurbel, auch geklemmt
+NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende, kleben, geschickt; pc, hoch, quer)
 flutter test --no-pub tool/bild/stummfilm_schnitt_test.dart     sucht gute Stellen für das Schneiderätsel
 ```
 

@@ -30934,6 +30934,336 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, one{Ein Steckbrief hängt schon} other{{n} Steckbriefe hängen schon}}'**
   String gesucht_plakat_stand(int n);
+
+  /// No description provided for @kino_zuzweit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit'**
+  String get kino_zuzweit;
+
+  /// No description provided for @kino_zuzweit_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.'**
+  String get kino_zuzweit_text;
+
+  /// No description provided for @kino_kurbel_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehen!'**
+  String get kino_kurbel_los;
+
+  /// No description provided for @kino_kurbel_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneller!'**
+  String get kino_kurbel_schneller;
+
+  /// No description provided for @kino_kurbel_ruhiger.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhiger!'**
+  String get kino_kurbel_ruhiger;
+
+  /// No description provided for @kino_kurbel_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so!'**
+  String get kino_kurbel_gut;
+
+  /// No description provided for @kino_kurbel_klemmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Klemmt! Zurück!'**
+  String get kino_kurbel_klemmt;
+
+  /// No description provided for @kino_kurbel_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Oder ↑ → ↓ ← im Kreis'**
+  String get kino_kurbel_tasten;
+
+  /// No description provided for @kino_bruecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Film klemmt! Halte den Saal bei Laune: links, rechts, links, rechts!'**
+  String get kino_bruecke;
+
+  /// No description provided for @kino_kleben.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst geklebt'**
+  String get kino_kleben;
+
+  /// No description provided for @kino_kleben_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleb aus alten Szenen einen neuen Film, schreib die Tafeln dazu und schick ihn weiter. Wer ihn bekommt, setzt sich ans Klavier und rät, welche Musik du gemeint hast.'**
+  String get kino_kleben_karte_text;
+
+  /// No description provided for @kino_kleben_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach dem ersten Abend darfst du an den Klebetisch.'**
+  String get kino_kleben_zu;
+
+  /// No description provided for @kino_kleben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Stücke, dazwischen deine eigenen Tafeln. Such zu jedem das Blatt aus, das du meinst: Wer den Film begleitet, findet es zwischen zwei falschen auf dem Pult.'**
+  String get kino_kleben_text;
+
+  /// No description provided for @kino_kleben_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuen Film kleben'**
+  String get kino_kleben_neu;
+
+  /// No description provided for @kino_kleben_fremd.
+  ///
+  /// In de, this message translates to:
+  /// **'Film von jemandem'**
+  String get kino_kleben_fremd;
+
+  /// No description provided for @kino_kleben_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorführen'**
+  String get kino_kleben_vor;
+
+  /// No description provided for @kino_kleben_schicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschicken'**
+  String get kino_kleben_schicken;
+
+  /// No description provided for @kino_kleben_wuerfeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles neu würfeln'**
+  String get kino_kleben_wuerfeln;
+
+  /// No description provided for @kino_kleben_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie heißt der Film?'**
+  String get kino_kleben_titel;
+
+  /// No description provided for @kino_kleben_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Film ohne Titel'**
+  String get kino_kleben_ohne;
+
+  /// No description provided for @kino_kleben_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht auf der Tafel?'**
+  String get kino_kleben_karte;
+
+  /// No description provided for @kino_kleben_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Tafel würfeln'**
+  String get kino_kleben_tafel;
+
+  /// No description provided for @kino_kleben_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu kurz. Nimm mindestens zwei Stücke aus der Dose.'**
+  String get kino_kleben_leer;
+
+  /// No description provided for @kino_kleben_dose.
+  ///
+  /// In de, this message translates to:
+  /// **'Filmdose'**
+  String get kino_kleben_dose;
+
+  /// No description provided for @kino_kleben_dose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Szene, die du begleitet hast. Tipp eine an, und sie klebt hinten dran.'**
+  String get kino_kleben_dose_text;
+
+  /// No description provided for @kino_kleben_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr als sechs Stücke hält der Kleber nicht.'**
+  String get kino_kleben_voll;
+
+  /// No description provided for @kino_kleben_musik.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get kino_kleben_musik;
+
+  /// No description provided for @kino_kleben_musik_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Blatt meinst du?'**
+  String get kino_kleben_musik_text;
+
+  /// No description provided for @kino_kleben_farbe.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe'**
+  String get kino_kleben_farbe;
+
+  /// No description provided for @kino_kleben_gang_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemächlich'**
+  String get kino_kleben_gang_0;
+
+  /// No description provided for @kino_kleben_gang_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gedreht'**
+  String get kino_kleben_gang_1;
+
+  /// No description provided for @kino_kleben_gang_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Flott'**
+  String get kino_kleben_gang_2;
+
+  /// No description provided for @kino_kleben_gang_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Immer schneller'**
+  String get kino_kleben_gang_3;
+
+  /// No description provided for @kino_kleben_hoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter nach vorn'**
+  String get kino_kleben_hoch;
+
+  /// No description provided for @kino_kleben_runter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter nach hinten'**
+  String get kino_kleben_runter;
+
+  /// No description provided for @kino_kleben_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Herausschneiden'**
+  String get kino_kleben_weg;
+
+  /// No description provided for @kino_kleben_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“, ein Stummfilm von mir. Setz dich ans Klavier und rate, welche Musik ich gemeint habe:'**
+  String kino_kleben_gruss(String titel);
+
+  /// No description provided for @kino_kleben_stuecke.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stück} other{{n} Stücke}}'**
+  String kino_kleben_stuecke(int n);
+
+  /// No description provided for @kino_kleben_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Film wegwerfen'**
+  String get kino_kleben_loeschen;
+
+  /// No description provided for @kino_kleben_loeschen_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist dann weg. Verschickte Links gehen weiter.'**
+  String kino_kleben_loeschen_frage(String titel);
+
+  /// No description provided for @kino_fremd_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Füg hier den ganzen Link ein oder nur den Code.'**
+  String get kino_fremd_frage;
+
+  /// No description provided for @kino_fremd_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Link oder Code'**
+  String get kino_fremd_feld;
+
+  /// No description provided for @kino_fremd_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Film ist unterwegs gerissen. Lass dir den Link noch einmal schicken und nimm ihn ganz.'**
+  String get kino_fremd_falsch;
+
+  /// No description provided for @kino_fremd_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Einlegen'**
+  String get kino_fremd_los;
+
+  /// No description provided for @kino_fremd_zeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeigt'**
+  String kino_fremd_zeigt(String name);
+
+  /// No description provided for @kino_fremd_jemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand zeigt'**
+  String get kino_fremd_jemand;
+
+  /// No description provided for @kino_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, other{{n} Szenen}}, frisch geklebt. Vor jeder liegen drei Blätter auf dem Pult, und nur eins davon war gemeint.'**
+  String kino_fremd_text(int n);
+
+  /// No description provided for @kino_fremd_welches.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Blatt war gemeint?'**
+  String get kino_fremd_welches;
+
+  /// No description provided for @kino_fremd_getroffen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} getroffen'**
+  String kino_fremd_getroffen(int n, int alle);
+
+  /// No description provided for @kino_fremd_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau das war gemeint.'**
+  String get kino_fremd_genau;
+
+  /// No description provided for @kino_fremd_gemeint.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemeint war: {titel}'**
+  String kino_fremd_gemeint(String titel);
+
+  /// No description provided for @kino_fremd_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis zurückschicken'**
+  String get kino_fremd_zurueck;
+
+  /// No description provided for @kino_fremd_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist gelaufen. {n} von {alle} Blättern habe ich erraten, {sterne} von 3 Sternen gab es vom Saal.'**
+  String kino_fremd_gruss(String titel, int n, int alle, int sterne);
+
+  /// No description provided for @kino_fremd_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst einen kleben'**
+  String get kino_fremd_selbst;
+
+  /// No description provided for @kino_eigen_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Ende'**
+  String get kino_eigen_ende;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
