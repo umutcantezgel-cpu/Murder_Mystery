@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
@@ -21,6 +22,7 @@ import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
+import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen_spiel.dart';
 import 'package:mordakte/handgriffe/stofflupe_spiel.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
@@ -313,6 +315,25 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, saat, szene) in alle('laermstreifen')) {
+      final s = LaermSpiel(szene), grund = '$stufe $saat';
+      expect(s.laute, hasLength(const [3, 4, 4, 5, 6][stufe - 1]));
+      expect(s.laute.where((l) => !l.da), hasLength(const [1, 2, 2, 3, 3][stufe - 1]));
+      expect({for (final l in s.laute) l.form}, hasLength(s.laute.length), reason: 'Jede Form nur einmal. $grund');
+      expect({for (final l in s.laute) l.minute, for (final e in szene['echos']! as List) (e as Map)['minute'], for (final e in szene['andere']! as List) (e as Map)['minute']}, hasLength(s.laute.length + (szene['echos']! as List).length + (szene['andere']! as List).length), reason: 'Zu jeder Minute nur eines. $grund');
+      for (final l in s.laute) {
+        expect(s.istTaub(l.minute - 0.4), !l.da, reason: grund);
+        final hoch = [for (var x = -0.5; x < 0.5; x += 0.01) s.wert(l.minute + x).abs()].reduce(math.max);
+        expect(hoch, l.da ? greaterThan(0.14) : 0, reason: '${l.form} $grund');
+      }
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+        for (var j = 0; j < 60; j++) {
+          s.schritt(0.05, (_) {});
+        }
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('packen')) {
       final s = PackSpiel(szene), grund = '$stufe $saat';

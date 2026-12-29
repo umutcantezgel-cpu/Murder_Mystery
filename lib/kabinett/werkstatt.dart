@@ -131,6 +131,7 @@ class Werkstatt {
         'buecherwand' => _buecherwand(r, s, v),
         'stofflupe' => _stofflupe(r, s, v),
         'packen' => _packen(r, s, v),
+        'laermstreifen' => _laermstreifen(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -645,6 +646,43 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Geräusche an einem Abend. Von einer Minute an hat das Gerät nichts mehr gehört.
+  Json _laermstreifen(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], fehlen = const [1, 2, 2, 3, 3][s], echos = const [0, 0, 1, 2, 3][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final stunde = r.pick(v['stunden']! as List) as List, minuten = v['minuten']! as List, zeiten = v['zeiten']! as List, taub = r.nextInt(4) + 2.6;
+    // Jede Form nur einmal, sonst wüsste man nicht, welcher Zacken wem gehört.
+    final formen = <Object?>{}, alle = [...v['laute']! as List]..shuffleMit(r);
+    final gewaehlt = [
+      for (final l in alle.cast<List>())
+        if (formen.length < n && formen.add(l[2])) l,
+    ];
+    final vorher = [for (var m = -8; m < taub - 0.5; m++) m]..shuffleMit(r), nachher = [for (var m = (taub + 0.5).ceil(); m <= 13; m++) m]..shuffleMit(r);
+    final laute = <Json>[
+      for (final (i, l) in gewaehlt.indexed)
+        () {
+          final m = i < fehlen ? nachher.removeLast() : vorher.removeLast();
+          final zeit = _satz(zeiten[m < 0 ? 0 : (m == 0 ? 1 : 2)] as List, {'was': _t(l[5] as List), 'h': _t(stunde[1] as List), if (m != 0) 'm': _t(minuten[m.abs() - 1] as List)});
+          return {'bild': l[0], 'geste': l[1], 'form': l[2], 'klang': l[3], 'name': _t(l[4] as List), 'zettel': zeit, 'minute': m, if (i < fehlen) 'fehlt': true};
+        }(),
+    ]..shuffleMit(r);
+    final fremd = ['zacken', 'niesen', 'kichern', for (final l in alle.cast<List>()) if (!formen.contains(l[2])) l[2]]..shuffleMit(r);
+    return {
+      'uhr': int.parse('${stunde[0]}'),
+      'von': -10,
+      'bis': 16,
+      'anfangs': 0,
+      'taub': [taub, 14.4],
+      'laute': laute,
+      'echos': [for (var i = 0; i < echos; i++) {'laut': i, 'minute': vorher.removeLast()}],
+      'andere': [
+        for (final f in fremd.take(math.min(const [2, 3, 3, 4, 4][s], vorher.length))) {'form': f, 'minute': vorher.removeLast()},
+        {'form': r.pick(fremd), 'minute': 15},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

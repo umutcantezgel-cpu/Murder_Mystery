@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Geräusche nachmachen und ihre Zacken auf einem alten Messstreifen suchen (`laermstreifen_spiel.dart`).
+  laermstreifen,
+
   /// Einen Koffer packen, bis alles hineinpasst, und den Deckel zudrücken (`packen_spiel.dart`).
   packen,
 

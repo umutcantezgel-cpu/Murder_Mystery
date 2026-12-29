@@ -666,6 +666,23 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'frage', 'ganz', 'laut', 'echo', 'geraeusch', 'taub') and szene['handgriff'] == 'laermstreifen':
+            # `+laut bild=glocke geste=schuetteln form=glocke klang=glocke minute=0`, mit `fehlt=1` steht es nicht auf dem Streifen.
+            # Darunter: `# Schildchen` am Ding, eine Zeile für den Zettel, danach was man liest, wenn es verglichen ist.
+            if t.typ == 'laut':
+                if len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: Unter `+laut` stehen `# Schildchen`, der Satz auf dem Zettel und was man danach liest')
+                w = {k: v if k in ('bild', 'geste', 'form', 'klang') else wert(v) for k, v in t.werte.items() if k != 'fehlt'}
+                szene.setdefault('laute', []).append(w | ({'fehlt': True} if t.werte.get('fehlt') else {}) | {'name': titel(t), 'zettel': zeilen[0], 'text': zusammen(d, zeilen[1:])})
+            elif t.typ == 'echo':
+                szene.setdefault('echos', []).append({'laut': wert(t.werte['laut']) - 1, 'minute': wert(t.werte['minute'])})
+            elif t.typ == 'geraeusch':
+                szene.setdefault('andere', []).append({'form': t.werte['form'], 'minute': wert(t.werte['minute'])})
+            elif t.typ == 'taub':
+                szene['taub'] = [wert(t.werte['von']), wert(t.werte['bis'])]
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1237,6 +1254,16 @@ def handgriff(d, b, felder, kapitel):
         voll = sum(formen[x['was']] * x.get('zahl', 1) for x in w if not x.get('nein'))
         if not w or voll > platz or any(not re.fullmatch('[0-9a-f]{6}', str(x['farbe'])) for x in w if 'farbe' in x):
             raise Fehler(f'Zeile {b.nr}: Die `+ding` brauchen zusammen {voll} Kästchen, der Koffer hat {platz}. Jede Farbe hat sechs Stellen mit mindestens einem Buchstaben')
+    if szene['handgriff'] == 'laermstreifen':
+        w, dart = szene.get('laute', []), (WURZEL / 'lib/handgriffe/laermstreifen_spiel.dart').read_text(encoding='utf-8')
+        formen = set(re.findall(r"^  '(\w+)': _\w+,$", dart, re.M))
+        if not 2 <= len(w) <= 6 or {x['form'] for x in w + szene.get('andere', [])} - formen or any(x['geste'] not in ('schuetteln', 'ruehren', 'fallen', 'halten', 'klopfen') for x in w):
+            raise Fehler(f'Zeile {b.nr}: Zwei bis sechs `+laut`, jedes mit einer Geste und einer Form aus {", ".join(sorted(formen))}')
+        if len({x['form'] for x in w}) < len(w) or not all(x.get('fehlt') or x.get('ende', x['minute']) >= x['minute'] for x in w):
+            raise Fehler(f'Zeile {b.nr}: Jedes `+laut` braucht seine eigene Form')
+        a, e = szene.get('taub', [99, 99])
+        if any(bool(x.get('fehlt')) != (a <= x['minute'] - 0.4 and x['minute'] + 0.4 <= e) for x in w):
+            raise Fehler(f'Zeile {b.nr}: Was fehlt, muss mitten in `+taub von=… bis=…` liegen, alles andere davor')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

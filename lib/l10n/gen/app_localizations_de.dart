@@ -17101,6 +17101,91 @@ class LDe extends L {
   String get handgriff_packen_hier => 'Genau dorthin gehört es.';
 
   @override
+  String get handgriff_laermstreifen_auftrag =>
+      'Mach die Geräusche noch einmal und such sie auf dem Streifen.';
+
+  @override
+  String get handgriff_laermstreifen_los =>
+      'Nimm ein Ding und lass es klingen. Die Feder schreibt mit.';
+
+  @override
+  String get handgriff_laermstreifen_zettel =>
+      'Zieh den Streifen unter dem Zettel durch, bis zur richtigen Zeit.';
+
+  @override
+  String get handgriff_laermstreifen_schuetteln => 'Hin und her schütteln.';
+
+  @override
+  String get handgriff_laermstreifen_ruehren => 'Immer im Kreis rühren.';
+
+  @override
+  String get handgriff_laermstreifen_fallen => 'Hochheben und loslassen.';
+
+  @override
+  String get handgriff_laermstreifen_halten => 'Den Finger darauf lassen.';
+
+  @override
+  String get handgriff_laermstreifen_klopfen => 'Dreimal klopfen.';
+
+  @override
+  String get handgriff_laermstreifen_da => 'ist da';
+
+  @override
+  String get handgriff_laermstreifen_fehlt => 'fehlt';
+
+  @override
+  String get handgriff_laermstreifen_passt =>
+      'Zacken auf Zacken. Das hat das Gerät gehört.';
+
+  @override
+  String get handgriff_laermstreifen_glatt =>
+      'Eine glatte Linie, sonst nichts. Das hat das Gerät nicht gehört.';
+
+  @override
+  String get handgriff_laermstreifen_zeit =>
+      'Auf dem Zettel steht eine andere Zeit.';
+
+  @override
+  String get handgriff_laermstreifen_echo =>
+      'Dieselbe Form, nur zur falschen Zeit.';
+
+  @override
+  String get handgriff_laermstreifen_nurlinie =>
+      'Hier ist doch nur eine glatte Linie.';
+
+  @override
+  String get handgriff_laermstreifen_dochda =>
+      'Sieh durch den Zettel. Da steht es doch.';
+
+  @override
+  String get handgriff_laermstreifen_ohne =>
+      'Erst ein Geräusch machen. Dann hast du etwas zum Vergleichen.';
+
+  @override
+  String get handgriff_laermstreifen_frage =>
+      'Ab wann ist die Linie ganz glatt? Zieh sie dorthin und nimm den Rotstift.';
+
+  @override
+  String get handgriff_laermstreifen_schonglatt =>
+      'Hier ist sie schon glatt. Wo fängt das an?';
+
+  @override
+  String get handgriff_laermstreifen_nochnicht =>
+      'Hier zittert die Linie noch.';
+
+  @override
+  String get handgriff_laermstreifen_ganz =>
+      'Jetzt steht fest, was das Gerät gehört hat und was nicht.';
+
+  @override
+  String get handgriff_laermstreifen_tippanfang =>
+      'Hier hört das Zittern auf. Nimm den Rotstift.';
+
+  @override
+  String get handgriff_laermstreifen_tipphier =>
+      'Das ist die richtige Zeit. Siehst du unter dem Zettel dieselbe Form?';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

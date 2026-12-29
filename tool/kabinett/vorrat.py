@@ -100,6 +100,7 @@ FAECHER = {
     'buecherwand': (['Die Bücherwand', 'The wall of books'], ['Eine Leiter auf Rollen, eine Laterne und sehr viele Bücher.', 'A ladder on wheels, a lantern and a great many books.'], 'buch', '5A3A28'),
     'stofflupe': (['Das Gruppenbild', 'The group picture'], ['Eine Lupe, ein blaues Glas und lauter Leute, die lachen.', 'A magnifying glass, a blue pane and a crowd of people laughing.'], 'foto', '6B4A2A'),
     'packen': (['Der Koffer', 'The suitcase'], ['Lauter Dinge, ein Koffer und ein Deckel, der nicht will.', 'A heap of things, a suitcase and a lid that would rather not.'], 'koffer', '7A4A2A'),
+    'laermstreifen': (['Der Lärmschreiber', 'The noise meter'], ['Klingeln, rühren, fallen lassen. Die Feder schreibt alles auf.', 'Ring, stir, drop. The pen writes everything down.'], 'glocke', '4F6B62'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
@@ -966,6 +967,32 @@ AUFGABEN['buecherwand'] = dict(
             [['Schnee von gestern', 'Yesterday’s Snow'], ['Such das Buch über etwas, das keinen mehr kümmert.', 'Find the book about something nobody cares about any more.'], ['Der Rücken ist noch feucht.', 'The spine is still damp.']],
             [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
         ]),
+    ],
+)
+
+AUFGABEN['laermstreifen'] = dict(
+    titel=[['Zehn stille Minuten', 'Ten quiet minutes'], ['Was das Gerät gehört hat', 'What the meter heard'], ['Die Feder hat gezuckt', 'The pen has twitched'], ['Wer war hier laut?', 'Who was loud here?']],
+    auftrag=['Was fehlt auf dem Streifen?', 'What is missing from the strip?'],
+    hilfen=[['Auf dem Streifen steht alle fünf Minuten die Uhrzeit. Dazwischen zählst du die Striche.', 'The strip shows the time every five minutes. Count the lines in between.'], ['Dieselbe Form kann öfter vorkommen. Es zählt nur die Zeit auf dem Zettel.', 'The same shape can turn up more than once. Only the time on the slip counts.'], ['Solange die Linie zittert, hört das Gerät noch zu.', 'As long as the line trembles, the meter is still listening.']],
+    start=[['Zehn Minuten Ruhe. {A} hatte es versprochen.', 'Ten minutes of quiet. {A} had promised.'], ['{A} schwört: „Man hat nichts gehört.“ Das Gerät sieht das anders.', '{A} swears: “Nobody heard a thing.” The meter takes a different view.'], ['Das Gerät schreibt alles auf. Meistens jedenfalls.', 'The meter writes everything down. Most of the time, anyway.'], ['{A} wollte in Ruhe lesen. Es wurden sehr lange zehn Minuten.', '{A} wanted to read in peace. They were ten very long minutes.']],
+    ende=[['Auf dem Ohr des Geräts lag ein Topflappen. {A} möchte dazu nichts sagen.', 'There was an oven glove on the meter’s ear. {A} would rather not comment.'], ['Die Katze hatte sich auf das Gerät gesetzt. Sie fand es angenehm warm.', 'The cat had sat down on the meter. She found it pleasantly warm.'], ['{A} hatte ein Kissen auf das Gerät gelegt. „Es sah so müde aus.“', '{A} had put a cushion on the meter. “It looked so tired.”'], ['Jemand hatte dem Gerät eine Mütze aufgesetzt. Damit es nicht friert.', 'Somebody had put a woolly hat on the meter. So that it wouldn’t be cold.']],
+    stunden=[['19', ['sieben', 'seven']], ['20', ['acht', 'eight']], ['21', ['neun', 'nine']], ['22', ['zehn', 'ten']], ['23', ['elf', 'eleven']]],
+    minuten=[['eine Minute', 'one minute'], ['zwei', 'two minutes'], ['drei', 'three minutes'], ['vier', 'four minutes'], ['fünf', 'five'], ['sechs', 'six minutes'], ['sieben', 'seven minutes'], ['acht', 'eight minutes'], ['neun', 'nine minutes'], ['zehn', 'ten'], ['elf', 'eleven minutes'], ['zwölf', 'twelve minutes'], ['dreizehn', 'thirteen minutes']],
+    zeiten=[['{was}, {m} vor {h}', '{was}, {m} to {h}'], ['{was}, genau um {h}', '{was}, at {h} sharp'], ['{was}, {m} nach {h}', '{was}, {m} past {h}']],
+    # Bild, Geste, Form, Klang, Schildchen und was auf dem Zettel steht
+    laute=[
+        ['glocke', 'schuetteln', 'glocke', 'glocke', ['Glocke', 'Bell'], ['Jemand läutet zum Essen', 'Somebody rings for dinner']],
+        ['loeffel', 'ruehren', 'ruehren', 'szene_ruehren', ['Suppe', 'Soup'], ['Jemand rührt die Suppe um', 'Somebody stirs the soup']],
+        ['teetasse', 'ruehren', 'ruehren', 'szene_ruehren', ['Tee', 'Tea'], ['Jemand rührt im Tee', 'Somebody stirs their tea']],
+        ['bleistift', 'fallen', 'klack', 'stiftfall', ['Bleistift', 'Pencil'], ['Ein Bleistift fällt hin', 'A pencil falls down']],
+        ['taschentuch', 'halten', 'schniefen', 'eigen_schnief', ['Nase', 'Nose'], ['Jemand zieht die Nase hoch', 'Somebody sniffs']],
+        ['kragen', 'halten', 'raeuspern', 'eigen_raeusper', ['Räuspern', 'Throat'], ['Jemand räuspert sich', 'Somebody clears their throat']],
+        ['schluesselbund', 'schuetteln', 'klimpern', 'eigen_schluessel', ['Schlüssel', 'Keys'], ['Jemand sucht den Schlüssel', 'Somebody looks for a key']],
+        ['muenze', 'fallen', 'muenze', 'muenze', ['Münze', 'Coin'], ['Eine Münze fällt und kreiselt', 'A coin drops and spins']],
+        ['topfdeckel', 'fallen', 'scheppern', 'hand_topfdeckel', ['Deckel', 'Lid'], ['Ein Topfdeckel fällt hin', 'A saucepan lid falls down']],
+        ['buch', 'fallen', 'plumps', 'ding_buch', ['Buch', 'Book'], ['Ein dickes Buch fällt um', 'A fat book falls over']],
+        ['tuerchen', 'klopfen', 'klopfen', 'klopfen', ['Tür', 'Door'], ['Es klopft dreimal', 'There are three knocks']],
+        ['tuerklinke', 'schuetteln', 'quietschen', 'tuer_quietsch', ['Klinke', 'Handle'], ['Eine Klinke quietscht', 'A door handle squeaks']],
     ],
 )
 
