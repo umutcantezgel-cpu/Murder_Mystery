@@ -17,7 +17,7 @@ Brush the sand off a shard, open locks, piece torn letters back together and lis
 [img]{STEAM_APP_IMAGE}/extras/fallwand.gif[/img]
 Everything you know hangs on your case wall. Connect two finds that belong together and something new comes out of it.
 
-[h2]Eight cases[/h2]
+[h2]Nine cases[/h2]
 [img]{STEAM_APP_IMAGE}/extras/akten.gif[/img]
 [list]
 [*][b]Spooks in the Castle Cellar[/b]: a party behind thick castle walls, a bang, then darkness
@@ -28,6 +28,7 @@ Everything you know hangs on your case wall. Connect two finds that belong toget
 [*][b]Sign-Off 1961[/b]: the whole country saw the dead man on live television, and nobody noticed he was real
 [*][b]Murder at Evenrest Gardens[/b]: ten minutes of perfect silence on the allotments, and the chairman never rings the bell again
 [*][b]The Red Seal[/b]: a tomb nobody has opened, and the professor is sitting in it
+[*][b]Bittersweet 1908[/b]: a dead man in the middle of a chocolate floor, and not one footprint
 [/list]
 
 [h2]A murder mystery night for 1 to 20 people[/h2]
@@ -60,7 +61,7 @@ The Regulars meet in the back room. Say once who is here, and every game enters 
 [*][b]Crank and Keys:[/b] Vienna, 1928. The film is silent, and you sit at the piano beneath it. Everything on the screen moves exactly as fast as you play: rush, and people run. Stop, and the film burns. Twelve evenings, alone or as a pair.
 [*][b]Stowaways:[/b] There are people without a ticket at the captain’s table, and anyone without a ticket lies. Every table is drawn afresh and can always be solved without guessing. Four crossings, twelve wind forces.
 [*][b]On the Air:[/b] Vienna in the late fifties, twenty radio plays performed live. You make the sounds: coconuts turn into horses, dried peas into rain. If something goes wrong, the actors have to talk their way out of it. Play alone or with up to four.
-[*][b]The Detector Van:[/b] Vienna, 1959. Somewhere in the city, someone is broadcasting without a licence. You turn the aerial until it goes quiet, draw a line on the map and drive on, for sixteen nights. After that comes the fox hunt: one player flees with the transmitter, and up to four others give chase.
+[*][b]The Detector Van:[/b] Vienna, 1959. Somewhere in the city, someone is broadcasting without a licence. You turn the aerial until it goes quiet, draw a line on the map and drive on, for sixteen nights. After that comes the fox hunt for up to five.
 [*][b]Earwitness:[/b] a tape, a dark room, and nothing but footsteps. Recognise people by the way they walk and work out what happened. 48 tapes left behind by a sound effects artist.
 [*][b]The Puzzle Cabinet:[/b] an old cupboard with a drawer for every kind of puzzle, from safes to secret writing. A new round every day, plus a tournament for two to six people on one device. In the Puzzle Race everyone solves on their own phone, and whoever finishes plays pranks on the others.
 [*][b]Night missions:[/b] quietly through dark houses, past torches and over creaking floorboards.

@@ -17,7 +17,7 @@ Pinsle Sand von einer Scherbe, öffne Schlösser, setz zerrissene Briefe zusamme
 [img]{STEAM_APP_IMAGE}/extras/fallwand.gif[/img]
 Alles, was du weißt, hängt an deiner Fallwand. Verbinde zwei Funde, die zusammengehören, und es kommt etwas Neues heraus.
 
-[h2]Acht Akten[/h2]
+[h2]Neun Akten[/h2]
 [img]{STEAM_APP_IMAGE}/extras/akten.gif[/img]
 [list]
 [*][b]Spuk im Schlosskeller[/b]: ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel
@@ -28,6 +28,7 @@ Alles, was du weißt, hängt an deiner Fallwand. Verbinde zwei Funde, die zusamm
 [*][b]Sendeschluss 1961[/b]: Das ganze Land sah den Toten im Fernsehen, und keiner merkte, dass er echt war
 [*][b]Mord im Abendfrieden[/b]: zehn Minuten Ruheprobe im Kleingarten, und der Vorsitzende läutet die Glocke nie wieder
 [*][b]Das rote Siegel[/b]: ein Grab, das niemand geöffnet hat, und der Professor sitzt darin
+[*][b]Zartbitter 1908[/b]: ein Toter mitten im Schokoladenboden, und nirgends eine Fußspur
 [/list]
 
 [h2]Ein Krimiabend für 1 bis 20 Leute[/h2]
@@ -60,7 +61,7 @@ Im Hinterzimmer tagt die Stammrunde. Ihr sagt einmal, wer da ist, und jedes Spie
 [*][b]Kurbel und Klavier:[/b] Wien, 1928. Der Film ist stumm, und du sitzt am Klavier darunter. Auf der Leinwand läuft alles genau so schnell, wie du spielst: Wer hetzt, bringt die Leute zum Rennen, und wer aufhört, dem brennt der Film durch. Zwölf Abende, allein oder zu zweit.
 [*][b]Blinde Passagiere:[/b] Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte, und wer keine hat, lügt. Jeder Tisch ist neu ausgelost und geht immer ohne Raten auf. Vier Überfahrten, zwölf Windstärken.
 [*][b]Auf Sendung:[/b] Wien, Ende der Fünfziger, zwanzig Hörspiele live im Funkhaus. Du machst die Geräusche: Kokosnüsse werden Pferde, trockene Erbsen werden Regen. Geht etwas daneben, müssen die Schauspieler es retten. Allein oder zu viert.
-[*][b]Der Peilwagen:[/b] Wien, 1959. Irgendwo funkt jemand ohne Genehmigung. Du drehst den Rahmen, bis es still wird, ziehst einen Strich auf dem Stadtplan und fährst weiter, sechzehn Nächte lang. Danach die Fuchsjagd: Einer flieht mit dem Sender, bis zu vier andere jagen hinterher.
+[*][b]Der Peilwagen:[/b] Wien, 1959. Irgendwo funkt jemand ohne Genehmigung. Du drehst den Rahmen, bis es still wird, ziehst einen Strich auf dem Stadtplan und fährst weiter, sechzehn Nächte lang. Danach die Fuchsjagd zu fünft.
 [*][b]Ohrenzeuge:[/b] Ein Tonband, ein dunkler Raum, und du hörst nur Schritte. Erkenne die Leute am Gang und finde heraus, was passiert ist. 48 Bänder aus dem Nachlass eines Geräuschemachers.
 [*][b]Das Rätselkabinett:[/b] ein alter Schrank mit einer Schublade für jede Art Rätsel, vom Tresor bis zur Geheimschrift. Jeden Tag eine neue Runde, dazu ein Turnier für zwei bis sechs Leute an einem Gerät. „Um die Wette“ löst jeder am eigenen Handy, und wer fertig ist, spielt den anderen Streiche.
 [*][b]Nachteinsätze:[/b] leise durch dunkle Häuser, vorbei an Taschenlampen und über knarrende Dielen.
