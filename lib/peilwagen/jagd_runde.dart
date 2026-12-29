@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../ermittlung/gemeinsam/runde.dart';
 import '../klang/kapitelstimme.dart';
@@ -34,7 +35,7 @@ class JagdrundeSeite extends StatefulWidget {
   State<JagdrundeSeite> createState() => _JagdrundeSeiteState();
 }
 
-class _JagdrundeSeiteState extends State<JagdrundeSeite> {
+class _JagdrundeSeiteState extends State<JagdrundeSeite> with Inhaltholer<JagdrundeSeite> {
   final Ermittlungsrunde? _r = Ermittlungsrunde.laufend.value;
   late final String? _lauf = _r?.kapitel?.lauf;
   late final math.Random _z = widget.zufall ?? math.Random();
@@ -66,7 +67,7 @@ class _JagdrundeSeiteState extends State<JagdrundeSeite> {
     _r.beiFunk = _funk;
     _r.addListener(_leute);
     Ermittlungsrunde.laufend.addListener(_nochDa);
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -228,7 +229,7 @@ class _JagdrundeSeiteState extends State<JagdrundeSeite> {
 
   Widget _inhalt(BuildContext context) {
     final b = _buch, l = L.of(context), t = _tisch;
-    if (b == null || _r == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (b == null || _r == null) return wartebild(_weg);
     if (t == null) return _einteilung(context, b);
     final fall = b.jagden[_welcher], nachricht = Jagdfall.stuecke(fall.nachricht, t.jagd.teile);
     if (_blatt) return _ergebnis(context, t, nachricht);

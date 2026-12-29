@@ -96,7 +96,7 @@ class GastgeberSeite extends StatefulWidget {
 
 class _GastgeberSeiteState extends State<GastgeberSeite> {
   late final Future<(AkteInfo?, int, Gastgeberzettel?)> _daten = () async {
-    final akten = await AktenKatalog.laden().catchError((Object _) => const <AkteInfo>[]);
+    final akten = await AktenKatalog.laden();
     final i = akten.indexWhere((a) => a.id == widget.akteId);
     return (i < 0 ? null : akten[i], i, await Gastgeberzettel.laden(widget.akteId));
   }();
@@ -145,7 +145,7 @@ class _GastgeberSeiteState extends State<GastgeberSeite> {
                   child: _Deckel(akteId: widget.akteId, akte: akte, index: index, einleitung: zettel?.einleitung),
                 ),
                 child: zettel == null
-                    ? Text(snap.connectionState == ConnectionState.done ? l.detektei_akte_unbekannt : l.abend_laedt, style: MSchrift.von(context).leise)
+                    ? Text(snap.hasError ? l.detektei_akten_fehler : snap.connectionState == ConnectionState.done ? l.detektei_akte_unbekannt : l.abend_laedt, style: MSchrift.von(context).leise)
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [

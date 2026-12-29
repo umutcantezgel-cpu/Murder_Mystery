@@ -183,10 +183,10 @@ class _KarteiSeiteState extends State<KarteiSeite> {
                               children: [for (final r in reihen) Kastenreiter(key: ValueKey('reihe-${r.$1}'), text: name(r), an: r.$1 == reihe, onTap: () => setState(() => _reihe = r.$1))],
                             ),
                           ),
-                    child: !fertig
-                        ? Text(l.abend_laedt, style: s.leise)
-                        : snap.hasError || da.hasError
-                            ? Text(l.geschichte_fehler, style: s.leise)
+                    child: snap.hasError || (fertig && da.hasError)
+                        ? Text(l.geschichte_fehler, style: s.leise)
+                        : !fertig
+                            ? Text(l.abend_laedt, style: s.leise)
                             : LayoutBuilder(
                                 key: ValueKey(reihe),
                                 builder: (context, box) {

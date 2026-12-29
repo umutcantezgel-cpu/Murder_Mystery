@@ -1222,11 +1222,9 @@
   },
   {
    "id": "r_schrift",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Zwei Blätter, eine Maschine",
-   "text": [
-    "Links die „Blattlaus“, rechts das Protokoll. Welche beiden Merkmale haben sie gemeinsam?"
-   ],
+   "text": [],
    "hilfen": [
     "Achte nicht auf den Inhalt. Achte auf die Buchstaben selbst.",
     "Ein Buchstabe steht zu hoch. Und ein Satzzeichen schlägt zu fest zu."
@@ -1234,17 +1232,44 @@
    "geloest": [
     "Dieselbe Maschine, dieselben Finger. Und hinter jedem dritten Satz jemand, der sich freut."
    ],
-   "loesung": [
-    1,
-    3
-   ],
-   "optionen": [
-    "Beide sind auf kariertem Papier getippt.",
-    "Das kleine e steht ein Stück höher als alle anderen Buchstaben.",
-    "Der Rand ist bei beiden mit dem Lineal gezogen.",
-    "Hinter jedem dritten Satz steht ein Punkt, der ein kleines Loch ins Papier schlägt.",
-    "Beide sind mit „Eine Freundin der Wahrheit“ unterschrieben."
-   ]
+   "szene": {
+    "titel": "Zwei Blätter, eine Maschine",
+    "auftrag": "Links die „Blattlaus“, rechts das Protokoll. Was haben sie gemeinsam?",
+    "handgriff": "doppellupe",
+    "holz": "6B5A3C",
+    "blaetter": [
+     {
+      "name": "Die „Blattlaus“",
+      "papier": "laus",
+      "fehler": "e:hoch,.:loch3",
+      "text": "DIE BLATTLAUS\nEilmeldung. Der Zwerg K.\nbekommt eine neue Mütze.\nDer Vorsitzende H. ist\ngerührt. Er bestreitet es.\nSeite zwei gibt es nicht."
+     },
+     {
+      "name": "Das Protokoll",
+      "papier": "bogen",
+      "fehler": "e:hoch,.:loch3",
+      "text": "Protokoll vom August.\nEs wurde gegossen.\nEs war verboten.\nNiemand hat etwas gesehen.\nAlle haben genickt.\nEs wurde spät."
+     }
+    ],
+    "anfang": "Im Geräteschuppen findest du eine alte Doppellupe für Blattläuse. Heute kommt eine ganze Zeitung darunter.",
+    "paare": [
+     {
+      "zeichen": "e",
+      "gleich": true,
+      "gut": "Beide springen gleich hoch. Als wolle das kleine e über die Hecke sehen."
+     },
+     {
+      "zeichen": ".",
+      "gleich": true,
+      "gut": "Zwei Punkte, zwei Löcher. Hier freut sich jemand so sehr über einen Satz, dass das Papier nachgibt."
+     }
+    ],
+    "gewoehnlich": [
+     "Ganz gewöhnlich. So tippt jede Maschine.",
+     "Richtig. Nur verrät dir das nichts."
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

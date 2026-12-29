@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app/einmal.dart';
 import '../l10n/lookup.dart';
 import '../party/datei_knopf.dart';
 import '../stil/stil.dart';
@@ -29,13 +30,13 @@ class EinladungKnopf extends StatefulWidget {
     return 'assets/klang/einladung/${s == 'de' ? '' : '$s/'}$akte.mp3';
   }
 
-  static Future<Set<String>>? _alle;
+  static final _alle = Einmal<Set<String>>();
 
   /// Alle Einladungen, die in der App liegen.
-  static Future<Set<String>> alle() => _alle ??= AssetManifest.loadFromAssetBundle(rootBundle).then((m) => {
+  static Future<Set<String>> alle() => _alle.hole(() => AssetManifest.loadFromAssetBundle(rootBundle).then((m) => {
         for (final a in m.listAssets())
           if (a.startsWith('assets/klang/einladung/')) a,
-      });
+      }));
 
   @override
   State<EinladungKnopf> createState() => _EinladungKnopfState();

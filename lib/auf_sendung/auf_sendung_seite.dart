@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
@@ -49,7 +50,7 @@ class AufSendungSeite extends StatefulWidget {
   State<AufSendungSeite> createState() => _AufSendungSeiteState();
 }
 
-class _AufSendungSeiteState extends State<AufSendungSeite> {
+class _AufSendungSeiteState extends State<AufSendungSeite> with Inhaltholer<AufSendungSeite> {
   Programm? _programm;
   Zettel? _zettel;
   Kurzbuch? _kurzbuch;
@@ -68,7 +69,7 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   Future<void> _lade() async {
@@ -170,7 +171,7 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
 
   Widget _inhalt(BuildContext context) {
     final p = _programm;
-    if (p == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (p == null) return wartebild(() => context.go(widget.zurueck));
     if (_band case (final f, final band)?) {
       final wer = _name(widget.von), l = L.of(context);
       return SendungSeite(

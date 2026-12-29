@@ -3344,11 +3344,9 @@
   },
   {
    "id": "r_reihe17",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Was wirklich war",
-   "text": [
-    "Sieben Sätze für ein Protokoll. In welcher Reihenfolge ist es geschehen?"
-   ],
+   "text": [],
    "hilfen": [
     "Zuerst der Herbst mit der Kiste, dann der Frühling mit dem Loch.",
     "Im April war Rüdiger bei Hedda. Die Sitzung war erst im Mai."
@@ -3356,15 +3354,62 @@
    "geloest": [
     "Swantje tippt den letzten Satz und schlägt den Punkt so fest an, dass er ein Loch macht. „Nur zwei Wörter“, sagt sie. „Und die haben zwölf Jahre gefehlt.“"
    ],
-   "teile": [
-    "Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.",
-    "Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.",
-    "Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.",
-    "Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.",
-    "Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.",
-    "Halm vergräbt eine Dose und ruft Nummer eins an.",
-    "Jemand fragt."
-   ]
+   "szene": {
+    "titel": "Was wirklich war",
+    "auftrag": "Such den nächsten Satz aus und tipp ihn mit beiden Händen.",
+    "handgriff": "protokoll",
+    "wer": "swantje",
+    "kopf": "Punkt eins: Was wirklich war.",
+    "anfang": "Swantjes Finger zittern. Links und rechts im Wechsel, dann geht es.",
+    "rand": "Halt! Da ist der Rand! Der Wagen muss zurück!",
+    "klemmt": "Verhakt! Streich die Hebel herunter! Das ist nichts Persönliches!",
+    "trocken": "Das Band ist müde! Dreh an der Spule, dann wird es wieder schwarz!",
+    "zart": "Viel zu zart! Zwölf Jahre brauchen einen richtigen Punkt!",
+    "saetze": [
+     {
+      "id": "kiste",
+      "text": "Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.",
+      "gut": "Eingegraben! Für den Winter! Das muss dazu, sonst ruft jemand die Polizei!"
+     },
+     {
+      "id": "fruehstueck",
+      "text": "Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.",
+      "gut": "Zwölf Jahre Trauer! Und er war frühstücken!",
+      "frueh": "Aufwachen kann nur, wer vorher eingeschlafen ist!"
+     },
+     {
+      "id": "loch",
+      "text": "Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.",
+      "gut": "Eine Zeile! Eine einzige! Und genau die hat gefehlt!",
+      "frueh": "Moment! Wer hat denn das Loch gemacht?"
+     },
+     {
+      "id": "sitzung",
+      "text": "Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.",
+      "gut": "Dauer: elf Minuten! Die habe ich abgezogen!",
+      "frueh": "So weit ist die Sitzung noch nicht! Erst kommt der April!"
+     },
+     {
+      "id": "pacht",
+      "text": "Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.",
+      "gut": "Neun Umschläge! Alle feucht! Das hätte mir auffallen müssen!",
+      "frueh": "Neun Jahre? Die haben noch gar nicht angefangen!"
+     },
+     {
+      "id": "dose",
+      "text": "Halm vergräbt eine Dose und ruft Nummer eins an.",
+      "gut": "Nummer eins! Das bist du, falls du es vergessen hast!",
+      "frueh": "Die Dose kommt später! Davor hat noch jemand sehr lange bezahlt!"
+     },
+     {
+      "id": "frage",
+      "text": "Jemand fragt.",
+      "gut": "So! Der hält!",
+      "frueh": "Nein, nein, nein! Das ist der Schluss!"
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

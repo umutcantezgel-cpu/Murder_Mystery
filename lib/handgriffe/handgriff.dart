@@ -23,6 +23,28 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Zwei Blätter unter einem Glas mit Naht verschieben, bis sich zwei halbe Buchstaben zu einem fügen, und sagen, ob sie gleich sind.
+  doppellupe,
+  augen,
+
+  /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
+  klebelade,
+
+  /// An der Uhr drehen: Ein Nachmittag am Schreibtisch läuft wie ein Film mit Lücken, und man sagt, wessen Hand es war.
+  zeitraffer,
+
+  /// Am Telefon eine Meldung machen und mit dem Bleistift alles streichen, was keiner braucht.
+  kuerzen,
+
+  /// Drahtknäuel im Lampenlicht drehen, bis ihr Schatten ein Bild wird, und die Bilder in die richtige Reihenfolge bringen.
+  drahtschatten,
+
+  /// Zettel mit Magneten an eine Tafel hängen, dahin, wo ihre Spuren sind, und sie festhalten, wenn jemand dagegentanzt.
+  magnettafel,
+
+  /// Ein Protokoll auf der Schreibmaschine tippen, mit beiden Händen im Wechsel.
+  protokoll,
+
   /// Eine Stelle aus der Nähe absuchen: Lupe, Lampe, UV-Licht, Pinsel.
   nahaufnahme,
 

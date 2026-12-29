@@ -26,9 +26,8 @@ Future<KrimiKanon> _lade(AssetBundle bundle) async {
     return !name.contains('/') && istKanonDatei(name);
   }).toList()
     ..sort();
-  final inhalte = <String, String>{
-    for (final pfad in pfade) pfad.substring(kanonOrdner.length): await bundle.loadString(pfad),
-  };
+  final texte = await Future.wait([for (final pfad in pfade) bundle.loadString(pfad)]);
+  final inhalte = <String, String>{for (final (i, pfad) in pfade.indexed) pfad.substring(kanonOrdner.length): texte[i]};
   if (inhalte.isEmpty) throw StateError('Im Asset-Bündel fehlt der Kanon unter $kanonOrdner.');
   return KrimiKanon.ausText(inhalte);
 }

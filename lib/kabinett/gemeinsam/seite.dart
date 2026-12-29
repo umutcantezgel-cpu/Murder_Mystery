@@ -10,6 +10,7 @@ import '../../alibi/gemeinsam/leiste.dart';
 import '../../alibi/teile.dart' show Tischseite;
 import '../../alibi/zeichen.dart' show stiftfarben;
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../augenzeuge/tischrunde.dart' show Schritte;
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
@@ -64,7 +65,7 @@ class WettrundeTisch extends StatefulWidget {
   State<WettrundeTisch> createState() => WettrundeTischState();
 }
 
-class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTisch, Wetttisch> {
+class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<WettrundeTisch>, AmTisch<WettrundeTisch, Wetttisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -118,10 +119,12 @@ class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTi
       _w = w;
       setzDich();
     } else {
-      unawaited(Werkstatt.laden(sprache.value).then((w) {
-        if (mounted) setState(() => _w = w);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final w = await Werkstatt.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _w = w);
+        setzDich();
+      });
     }
   }
 
@@ -253,7 +256,7 @@ class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTi
 
   @override
   Widget build(BuildContext context) {
-    if (_w == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_w == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     return MZurueck(onZurueck: () => _knobelt && _gleich == 0 ? unawaited(_gibAuf()) : raus(), child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 

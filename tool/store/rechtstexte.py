@@ -32,20 +32,22 @@ OFFEN = {"de": "[wird vor der Veröffentlichung ergänzt]", "en": "[to be added 
 
 
 def fehlende(betreiber):
-    return [feld for feld in PFLICHT if not str(betreiber.get(feld, "")).strip()]
+    pflicht = PFLICHT + (("stimmen_hoster",) if betreiber.get("stimmenadresse") else ())
+    return [feld for feld in pflicht if not str(betreiber.get(feld, "")).strip()]
 
 
 def fuellen(text, betreiber, sprache):
     def wert(feld):
         return str(betreiber.get(feld, "")).strip() or OFFEN[sprache]
-    if fehlende({**betreiber, "email": "x", "webseite_hoster": "x"}):
+    if fehlende({**betreiber, "email": "x", "webseite_hoster": "x", "stimmen_hoster": "x"}):
         anschrift = OFFEN[sprache]
     else:
         anschrift = "  \n".join(wert(f) for f in ("name", "strasse", "ort", "land"))
     stand = wert("stand")
     if sprache == "en":
         stand = re.sub(r"^(\d+)\. (\w+) ", lambda m: f"{m[1]} {MONATE.get(m[2], m[2])} ", stand)
-    ersatz = {"stand": stand, "anschrift": anschrift, "email": wert("email"), "hoster": wert("webseite_hoster")}
+    ersatz = {"stand": stand, "anschrift": anschrift, "email": wert("email"), "hoster": wert("webseite_hoster"),
+              "stimmenhoster": wert("stimmen_hoster" if betreiber.get("stimmenadresse") else "webseite_hoster")}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: ersatz[m.group(1)], text)
 
 
@@ -115,11 +117,15 @@ def ergebnisse():
         dateien[WURZEL / "web" / seite] = als_html(text, sprache, titel, gegenstueck)
         endung = "" if sprache == "de" else f".{sprache}"
         dateien[WURZEL / "assets" / "recht" / f"{art}{endung}.md"] = text
-    adresse = str(betreiber.get("webadresse", "")).strip().rstrip("/")
+    adresse, stimmen = (str(betreiber.get(feld, "")).strip().rstrip("/") for feld in ("webadresse", "stimmenadresse"))
     dateien[WURZEL / "lib" / "netz" / "web_adresse.dart"] = f"""/// Adresse der Web-Fassung ohne Schrägstrich am Ende, leer ohne Webseite. Gäste
 /// öffnen sie über den QR-Code und brauchen dafür keine installierte App.
 /// Erzeugt von tool/store/rechtstexte.py aus store/recht/betreiber.json.
 const webAdresse = '{adresse}';
+
+/// Eigene Ablage für die Stimmen, die Handys nachladen (tool/stimmen/ablage.py), ohne Schrägstrich am Ende.
+/// Leer: Sie kommen von der Web-Fassung.
+const stimmenAdresse = '{stimmen}';
 """
     if adresse:
         for ordner, spiel, datenschutz in (("de-DE", "spiel.html", "datenschutz.html"), ("en-US", "game.html", "privacy.html")):

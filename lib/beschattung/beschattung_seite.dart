@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../einsatz/dahinter.dart';
 import '../klang/geschichte.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -77,9 +78,12 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
     _album = null;
   }
 
+  final _stimmen = Szenenstimmen(const ['beschattung']);
+
   @override
   void dispose() {
     _wirfWeg();
+    _stimmen.dispose();
     super.dispose();
   }
 
@@ -163,6 +167,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
               auftrag: a,
               daten: (i) => snap.data!.$2[i],
               wartet: wartet,
+              stimmen: _stimmen,
               onFertig: (b) => setState(() {
                 _bilanz = b;
                 _teil = _Teil.wand;
@@ -193,7 +198,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
   Widget _seite(BuildContext context, Beschattungsauftrag a, List<Beschattungsauftrag> alle) {
     final l = L.of(context), marke = '${l.beschattung_nr(a.nr)}  ·  ${a.titel}';
     return switch (_teil) {
-      _Teil.anfang => Szenengespraech(key: const ValueKey('anfang'), zeilen: _gesagt(a.anfang), leute: a.leute, marke: marke, onFertig: () => _geh(_Teil.bereit), onZurueck: _raus),
+      _Teil.anfang => Szenengespraech(key: const ValueKey('anfang'), zeilen: _gesagt(a.anfang), leute: a.leute, marke: marke, stimmen: _stimmen, onFertig: () => _geh(_Teil.bereit), onZurueck: _raus),
       _Teil.bereit || _Teil.strasse => _bereit(context, a),
       _Teil.wand => Fotowand(
         auftrag: a,
@@ -214,7 +219,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
       ),
       _Teil.folge => switch (_schluss(a)) {
         [] => _ErgebnisSprung(() => _fertig(a)),
-        final zeilen => Szenengespraech(key: const ValueKey('folge'), zeilen: zeilen, leute: a.leute, marke: marke, onFertig: () => _fertig(a)),
+        final zeilen => Szenengespraech(key: const ValueKey('folge'), zeilen: zeilen, leute: a.leute, marke: marke, stimmen: _stimmen, onFertig: () => _fertig(a)),
       },
       _Teil.ergebnis => _danach(context, a, alle.where((x) => x.nr == a.nr + 1).firstOrNull),
     };

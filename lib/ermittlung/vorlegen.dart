@@ -69,8 +69,9 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
   double _rad = 0;
   bool _da = false;
 
-  /// Die Karte, die gerade nicht im Fächer liegt, und wo ihre Mitte ist.
-  String? _gezogen;
+  /// Die Karte, die gerade nicht im Fächer liegt, und wo ihre Mitte ist. Sie bleibt in der Luft, auch wenn der
+  /// Fächer darunter inzwischen andere Karten zeigt.
+  Fakt? _gezogen;
   final _ort = ValueNotifier<({Offset mitte, double neigung, double groesse, double deckung})>((mitte: Offset.zero, neigung: 0, groesse: 1, deckung: 1));
   Offset _griff = Offset.zero, _von = Offset.zero, _nach = Offset.zero;
   bool _drueben = false, _gibt = false;
@@ -155,7 +156,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
 
   // --- Hochziehen ------------------------------------------------------------------
 
-  void _hebe(String id, Offset finger, Offset mitte) {
+  void _hebe(Fakt f, Offset finger, Offset mitte) {
     if (_gibt) return;
     _flug.stop();
     _griff = mitte - finger;
@@ -163,7 +164,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
     _ort.value = (mitte: mitte, neigung: 0, groesse: 1.04, deckung: 1);
     Haptics.light();
     setState(() {
-      _gezogen = id;
+      _gezogen = f;
       _drueben = false;
     });
   }
@@ -217,8 +218,8 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
 
   void _gelandet() {
     if (!mounted) return;
-    final id = _gezogen;
-    if (_gibt && id != null) return widget.onWahl(id);
+    final f = _gezogen;
+    if (_gibt && f != null) return widget.onWahl(f.id);
     setState(() {
       _gezogen = null;
       _drueben = false;
@@ -226,15 +227,15 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
   }
 
   /// Die Karte geht über den Tisch.
-  void _gib(String id) {
+  void _gib(Fakt f) {
     if (_gibt) return;
     Klang.instanz.spiele('karte');
     if (_gezogen == null) {
-      final h = _hoehe(_karten.firstWhere((f) => f.id == id));
+      final h = _hoehe(f);
       _ort.value = (mitte: Offset(_feld.width / 2, _obenVon(0, h) + h / 2), neigung: 0, groesse: 1, deckung: 1);
     }
     setState(() {
-      _gezogen = id;
+      _gezogen = f;
       _gibt = true;
     });
     _starte(_gesicht + Offset(0, _feld.height * 0.13), const Duration(milliseconds: 420));
@@ -285,7 +286,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
     final oben = _obenVon(d, h);
     final mitte = Offset(_feld.width / 2 + d * _schritt * (1 - 0.012 * d.abs().clamp(0, 8)), oben + h / 2);
     Offset lokal(Offset global) => (context.findRenderObject()! as RenderBox).globalToLocal(global);
-    void hebe(DragStartDetails e) => _hebe(f.id, lokal(e.globalPosition), mitte);
+    void hebe(DragStartDetails e) => _hebe(f, lokal(e.globalPosition), mitte);
     void ziehe(DragUpdateDetails e) => _ziehe(e, lokal(e.globalPosition));
     void lasse(DragEndDetails e) => _lassLos(e.velocity);
     void ab() => _lassLos(Velocity.zero);
@@ -294,7 +295,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
       left: mitte.dx - _breite / 2,
       top: oben,
       child: Visibility.maintain(
-        visible: _gezogen != f.id,
+        visible: _gezogen?.id != f.id,
         child: Transform.rotate(
           angle: (d * 0.052).clamp(-0.27, 0.27),
           alignment: const Alignment(0, 2.2),
@@ -468,7 +469,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
                     ),
                   ),
                 ),
-                if (_gezogen case final id?) IgnorePointer(child: _inDerLuft(_karten.firstWhere((x) => x.id == id), l, s, f)),
+                if (_gezogen case final x?) IgnorePointer(child: _inDerLuft(x, l, s, f)),
                 Positioned(
                   top: rand.top + (breit ? MMass.s20 : MMass.s8),
                   right: breit ? MMass.s20 : MMass.s8,
@@ -540,7 +541,7 @@ class _VorlegenFensterState extends State<VorlegenFenster> with TickerProviderSt
           spacing: MMass.s8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            MKnopf(key: const ValueKey('hand-vorlegen'), text: l.ermittlung_hand_zeigen, taste: 'E', icon: Icons.keyboard_double_arrow_up_rounded, onPressed: () => _gib(x.id)),
+            MKnopf(key: const ValueKey('hand-vorlegen'), text: l.ermittlung_hand_zeigen, taste: 'E', icon: Icons.keyboard_double_arrow_up_rounded, onPressed: () => _gib(x)),
             ?widget.wechsel,
           ],
         ),

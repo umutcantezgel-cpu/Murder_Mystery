@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/laden.dart';
 import '../klang/geschichte.dart';
 import '../klang/nachtradio.dart';
@@ -66,7 +67,7 @@ class NachtradioSeite extends StatefulWidget {
   State<NachtradioSeite> createState() => _NachtradioSeiteState();
 }
 
-class _NachtradioSeiteState extends State<NachtradioSeite> {
+class _NachtradioSeiteState extends State<NachtradioSeite> with Inhaltholer<NachtradioSeite> {
   Radiofolge? _folge;
   Nachtradio? _sendung;
 
@@ -79,7 +80,7 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
     super.initState();
     // Der Folge zu Akte n fehlt der n-te Ton der Erkennungsmelodie.
     Kapitelton.nachtradio(widget.nr >= 1 && widget.nr <= 8 ? widget.nr : null);
-    _laden();
+    hole(_laden);
   }
 
   Future<void> _laden() async {
@@ -126,8 +127,8 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
         backgroundColor: MFarben.von(context).grund,
         body: f == null || s == null
             ? MRahmen(
-                aktionen: [_zurueck(l)],
-                child: Text(_fertigGeladen ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
+                aktionen: [if (gescheitert) MKnopf(text: l.abend_nochmal, icon: Icons.replay_rounded, onPressed: nochmalHolen), _zurueck(l)],
+                child: Text(_fertigGeladen || gescheitert ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
               )
             : _seite(l, meta, f, s),
       ),

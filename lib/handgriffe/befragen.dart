@@ -87,6 +87,9 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   DateTime? _tasteUnten;
   int _koeder = -1;
 
+  /// Wie oft es schon misslungen ist. Beim dritten Mal wartet das Spiel von allein zu Ende, damit niemand hier hängen bleibt.
+  int _versuche = 0;
+
   bool _los = false;
 
   @override
@@ -124,6 +127,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     _antwort = _ich = _bemerkung = null;
     _satz = _koeder = -1;
     _wahl = _haelt = _von = false;
+    _versuche = 0;
     _ausgeschlossen.clear();
     _halten.value = 0;
     switch (spiel.jetzt) {
@@ -258,6 +262,11 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
 
   void _lasse() {
     if (!_haelt) return;
+    if (_versuche >= 2) {
+      if (!_von) setState(() => _von = true);
+      return;
+    }
+    _versuche++;
     final s = spiel.jetzt! as Schweigen;
     _halten.stop();
     // Ein kurzer Tipp ist noch kein gebrochenes Schweigen.
@@ -267,7 +276,8 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _haelt = _von = false;
       _koeder = -1;
       _miene = kurz ? s.miene : PortraitStimmung.ruhig;
-      _bemerkung = kurz ? L.of(context).befragen_halten : s.bruch;
+      // Nach dem Satz der Person steht wieder da, was zu tun ist.
+      _bemerkung = kurz ? L.of(context).befragen_halten : '${s.bruch}\n${L.of(context).befragen_schweigen}';
       if (!kurz) spiel.daneben();
     });
     if (kurz) return Vorleser.still(context);
@@ -322,7 +332,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       } else if (e is KeyUpEvent && _haelt && !_von) {
         // Wer nur kurz tippt (oder nicht halten kann), schweigt trotzdem weiter.
         final kurz = DateTime.now().difference(_tasteUnten ?? DateTime(0)) < const Duration(milliseconds: 260);
-        kurz ? _von = true : _lasse();
+        kurz ? setState(() => _von = true) : _lasse();
       }
       return KeyEventResult.handled;
     }
@@ -564,8 +574,8 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       duration: MBewegung.schnell(context),
       layoutBuilder: mBlendstapel,
       child: Text(
-        _haelt ? l.befragen_haelt : (_bemerkung ?? l.befragen_schweigen),
-        key: ValueKey((_haelt, _bemerkung)),
+        _von ? l.befragen_wartet : (_haelt ? l.befragen_haelt : (_bemerkung ?? l.befragen_schweigen)),
+        key: ValueKey((_haelt, _von, _bemerkung)),
         textAlign: daneben ? TextAlign.start : TextAlign.center,
         style: context.schrift.text.copyWith(color: context.farben.akzentHell),
       ),

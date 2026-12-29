@@ -3,6 +3,8 @@
 //   AKTE=ravensmoor,siegel flutter test --no-pub tool/ermittlung/abend_test.dart
 // Ohne AKTE kommen alle dran. REIHUM=1 spielt zu mehreren an einem Gerät, LANG_FASSUNG=1 die lange Fassung (Schlosskeller), SPRACHE=en, GROESSE=1280x720, SAAT=2 wählt anders,
 // SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/, ALBUM=1 eines zu jedem Abschnitt.
+// OHNE_NETZ=1: Sobald der Abend begonnen hat, kommt keine Datei mehr an. python3 tool/ermittlung/abende.py spielt mehrere Akten zugleich.
+// WILD=1 drückt dazwischen blind herum, tippt und zieht irgendwo und geht auch hinaus, danach muss es weitergehen.
 // Jeder am eigenen Gerät: tool/ermittlung/online_spielen.py startet je Gerät einen eigenen Lauf. NEUSTART=1 schließt dort an
 // jedem Gerät mitten im Abend die App und kehrt über die Startseite zurück, GERAETE=1 gibt den Gästen Handys und ein Tablet.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
@@ -41,9 +43,11 @@ final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (bee
 
 final _lang = Platform.environment['LANG_FASSUNG'] != null, _reihum = Platform.environment['REIHUM'] != null;
 
-void main() {
+void main() => abende(_umgebung['AKTE']?.split(',') ?? _akten);
+
+void abende(List<String> akten) {
   _vorbereiten();
-  for (final akte in _umgebung['AKTE']?.split(',') ?? _akten) {
+  for (final akte in akten) {
     testWidgets(akte, (t) => _Abend(t, akte, Random(int.parse(_umgebung['SAAT'] ?? '1'))).spiele(), timeout: Timeout.none);
   }
 }
@@ -173,10 +177,14 @@ class _Abend {
         stdout.writeln('$_wer: ${lage = _lage} (nach $_druecke Drücken)');
         seit = n;
         _seitWann.reset();
+        if (lage != 'einrichtung' && _ohneNetz) _kappeNetz();
         if (lage == 'lobby') File('$ordner/code').writeAsStringSync(_online.dienst!.raumCode);
       }
       if (n - seit == 2 && Platform.environment['ALBUM'] != null) await _bild('album/${akte}_${platz ?? ''}_${n.toString().padLeft(4, '0')}_${lage.replaceAll(' ', '-')}');
-      if (lage == 'belohnung') break;
+      if (lage == 'belohnung') {
+        if (_ohneNetz) await _belohnungNachholen();
+        break;
+      }
       if (platz != null) {
         // Hier wartet immer jemand auf die anderen; erst wenn lange an allen Geräten nichts geschieht, hängt es.
         final halt = File('$ordner/halt').existsSync();
@@ -199,8 +207,9 @@ class _Abend {
         await _fund('Hier geht es nicht weiter. Gewählt: ${k?.context is Element ? _name(k!.context! as Element) : k}. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
         break;
       }
+      if (_wild && _sitzung != null && zufall.nextInt(5) == 0) await _blind();
       await _schritt(lage);
-      if (t.takeException() case final f?) await _fund('$f');
+      if (t.takeException() case final f? when !(_ohneNetz && '$f'.contains('Unable to load asset: "assets/'))) await _fund('$f');
     }
     stdout.writeln('$_wer: ${lage == 'belohnung' ? 'geschafft' : 'NICHT geschafft'}, $_druecke Drücke, ${_funde.length} Funde');
     if (platz != null) {
@@ -212,6 +221,80 @@ class _Abend {
     }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 20));
+  }
+
+  final bool _wild = Platform.environment['WILD'] != null;
+
+  /// Drückt ein paarmal irgendetwas. Wer dabei aus dem Abend gerät, kommt über die Startseite zurück.
+  Future<void> _blind() async {
+    final flaeche = t.view.physicalSize;
+    Offset irgendwo() => Offset(zufall.nextDouble() * (flaeche.width - 2) + 1, zufall.nextDouble() * (flaeche.height - 2) + 1);
+    for (var n = 0; n < 6 && _sitzung != null; n++) {
+      // Den Abend wegwerfen darf auch der Blindeste hier nicht.
+      final gefahr = _knoepfe().any((x) => x.$2.startsWith(RegExp('Abend (beenden|verlassen|abbrechen)|End (the )?evening|Leave')));
+      final wurf = gefahr ? 0 : zufall.nextInt(9);
+      if (_spur) stdout.writeln('  blind: $wurf');
+      if (wurf < 6) {
+        await _taste(const [LogicalKeyboardKey.escape, LogicalKeyboardKey.enter, LogicalKeyboardKey.keyL, LogicalKeyboardKey.keyN, LogicalKeyboardKey.pageDown, LogicalKeyboardKey.enter][wurf]);
+      } else if (wurf < 8) {
+        await t.tapAt(irgendwo());
+      } else {
+        await t.dragFrom(irgendwo(), irgendwo() - irgendwo());
+      }
+      await _warte(1 + zufall.nextInt(3));
+      if (t.takeException() case final f?) await _fund('blind: $f');
+    }
+    if (_sitzung != null || find.byType(BelohnungSeite).evaluate().isNotEmpty) return;
+    final zurueck = find.descendant(of: find.byKey(const ValueKey('abend-fortsetzen')), matching: find.byType(MKnopf));
+    for (var i = 0; i < 40 && zurueck.evaluate().isEmpty; i++) {
+      await _warte(3);
+    }
+    if (zurueck.evaluate().isEmpty) return _fund('Blind hinausgeraten, und die Startseite bietet keinen Weg zurück an');
+    if (!await geheZu(t, zurueck.first)) return _fund('Blind hinausgeraten, kein Weg zu „Abend fortsetzen“');
+    await _taste(LogicalKeyboardKey.enter);
+    for (var i = 0; i < 40 && _sitzung == null; i++) {
+      await _warte(3);
+    }
+    if (_sitzung == null) return _fund('„Abend fortsetzen“ führt nicht in den Abend');
+    stdout.writeln('$_wer: hinaus und wieder zurück in „$_lage“');
+  }
+
+  /// Ab hier scheitert jeder Abruf. Bilder dürfen fehlen, der Abend muss trotzdem bis zur Belohnung gehen.
+  final bool _ohneNetz = Platform.environment['OHNE_NETZ'] != null;
+  bool _gekappt = false, _netzWiederDa = false;
+
+  void _kappeNetz() {
+    if (_gekappt) return;
+    _gekappt = true;
+    final gefragt = <String>{};
+    t.binding.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', (m) async {
+      final name = Uri.decodeFull(const StringCodec().decodeMessage(m)!);
+      if (_netzWiederDa) {
+        final d = File('build/unit_test_assets/$name');
+        return d.existsSync() ? ByteData.sublistView(d.readAsBytesSync()) : null;
+      }
+      if (gefragt.add(name) && !name.startsWith('assets/')) stdout.writeln('$_wer, $_lage, ohne Netz gefragt: $name');
+      return null;
+    });
+    rootBundle.clear();
+    imageCache
+      ..clear()
+      ..clearLiveImages();
+  }
+
+  /// Ohne Netz muss die Belohnung sagen, was los ist, und mit Netz an Ort und Stelle nachkommen.
+  Future<void> _belohnungNachholen() async {
+    final nochmal = find.textContaining(RegExp('Nochmal versuchen|Try again'));
+    await _warte(12);
+    if (nochmal.evaluate().isEmpty) return _fund('Belohnung ohne Netz: kein „Nochmal versuchen“. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
+    _netzWiederDa = true;
+    // Im Spiel vergisst der Nachholbote, was nicht zu holen war.
+    rootBundle.clear();
+    if (!await geheZu(t, nochmal.first)) return _fund('Belohnung ohne Netz: kein Weg zu „Nochmal versuchen“');
+    await _taste(LogicalKeyboardKey.enter);
+    await _warte(12);
+    if (find.textContaining(RegExp('Neue Karten|New cards')).evaluate().isEmpty) return _fund('Belohnung kommt mit Netz nicht nach. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
+    stdout.writeln('$_wer: Belohnung nachgeholt');
   }
 
   bool get _imWarteraum => platz != null && find.byType(Navigator).evaluate().isNotEmpty && _lage.startsWith('lobby');

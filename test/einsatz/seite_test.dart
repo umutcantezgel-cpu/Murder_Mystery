@@ -138,6 +138,14 @@ void main() {
       karte.wache.fange();
       await laufe(t, 2);
       expect(find.text('Erwischt'), findsOneWidget);
+      if (i == 0) {
+        // „Zurück“ fragt auch hier, und wer bleibt, steht wieder davor.
+        await t.binding.handlePopRoute();
+        await laufe(t, 0.3);
+        await t.tap(find.text('Weiterschleichen'));
+        await laufe(t, 0.3);
+        expect(find.text('Erwischt'), findsOneWidget);
+      }
       await t.tap(find.text('Noch einmal'));
       await laufe(t, 0.5);
       expect(karte.wache.sichtweite, lessThan(weit));

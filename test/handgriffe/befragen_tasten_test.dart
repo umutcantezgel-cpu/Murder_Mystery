@@ -64,4 +64,47 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
   });
+
+  testWidgets('Wer beim Schweigen immer weiter drückt, bleibt nicht hängen', (t) async {
+    HandgriffErgebnis? ergebnis;
+    const szene = {
+      'handgriff': 'befragen',
+      'schritte': [
+        {'art': 'schweigen', 'text': 'Milo stockt.', 'zeilen': ['Was ist?'], 'antwort': 'Genau, sagt Milo.', 'satz': 'Gut, ich sage es.', 'sekunden': 5},
+      ],
+      'satz': 'Also, es war so.',
+    };
+    await zeigeImThema(
+      t,
+      (_) => Tastatur(
+        zurueck: () async => false,
+        child: Scaffold(body: HandgriffSzene(szene: szene, wer: (name: 'Milo', rolle: '', look: LookDef.fromJson(const {})), onFertig: (e) => ergebnis = e, onZurueck: () {})),
+      ),
+      groesse: const Size(1280, 720),
+    );
+    await t.pump(const Duration(milliseconds: 400));
+    // Zweimal bricht der nächste Druck das Schweigen, und danach steht wieder da, was zu tun ist.
+    for (var i = 0; i < 2; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.textContaining('Warte einfach ab'), findsOneWidget);
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.textContaining('Halte den Knopf gedrückt'), findsOneWidget);
+    }
+    // Beim dritten Mal geht es weiter, egal wie oft man drückt.
+    for (var i = 0; i < 40 && find.text('Weiter').evaluate().isEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.text('Gut, ich sage es.'), findsOneWidget);
+    for (var i = 0; i < 4 && ergebnis == null; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    expect(ergebnis?.guete, 1);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
+  });
 }

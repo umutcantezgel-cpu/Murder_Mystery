@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/router.dart';
+import '../../app/wartebild.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../klang/klang.dart';
@@ -60,7 +61,7 @@ class AlibirundeTisch extends StatefulWidget {
   State<AlibirundeTisch> createState() => AlibirundeTischState();
 }
 
-class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProviderStateMixin, AmTisch<AlibirundeTisch, Alibitisch> {
+class AlibirundeTischState extends State<AlibirundeTisch> with Inhaltholer<AlibirundeTisch>, SingleTickerProviderStateMixin, AmTisch<AlibirundeTisch, Alibitisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -100,10 +101,12 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       _vorrat = v;
       setzDich();
     } else {
-      unawaited(Alibivorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _vorrat = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Alibivorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _vorrat = v);
+        setzDich();
+      });
     }
   }
 
@@ -199,7 +202,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
 
   @override
   Widget build(BuildContext context) {
-    if (_vorrat == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_vorrat == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     final s = spiel;
     return MZurueck(
       onZurueck: _karteOffen ? () => setState(() => _karteOffen = false) : raus,
@@ -214,7 +217,8 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
     if (_karteOffen && dabei) return _karte(context, s, ich!, noch: true);
     return switch (s.phase) {
       Alibiphase.karten when !dabei => _seite(context, s, titel: artname(L.of(context), s.r.art), text: L.of(context).alibi_zuschauen, knoepfe: const [], child: Rundenansage(s.r.art)),
-      Alibiphase.karten when _angesagt.contains(s.r.art) || tisch.fertig(meineId) => _karte(context, s, ich!),
+      // Am gemeinsamen Gerät haben die Regeln schon alle zusammen gelesen.
+      Alibiphase.karten when runde.einGeraet || _angesagt.contains(s.r.art) || tisch.fertig(meineId) => _karte(context, s, ich!),
       Alibiphase.karten => _ansage(context, s),
       Alibiphase.fragen => _frage(context, s, ich, dabei),
       Alibiphase.zeichnen => _zeichnen(context, s, ich, dabei),
@@ -363,18 +367,18 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
 
   Widget _frage(BuildContext context, Alibispiel s, int? ich, bool dabei) {
     final (:wen, :karte) = s.jetzt;
-    final l = L.of(context), alle = wen == null, meine = wen == ich && ich != null, mach = karte.art == Kartenart.mach;
+    final l = L.of(context), alle = wen == null, meine = wen == ich && ich != null, mach = karte.art == Kartenart.mach, du = meine && !runde.einGeraet;
     void weiter() => zieh('weiter');
     return _seite(
       context,
       s,
       key: ValueKey('alibi-frage-${s.runde}-${s.frage}'),
-      titel: alle ? l.alibi_alle : (meine ? (mach ? l.alibi_du_mach : l.alibi_du_dran) : (mach ? l.alibi_mach_an(s.leute[wen].name) : l.alibi_frage_an(s.leute[wen].name))),
-      text: !dabei ? l.alibi_zuschauen : (alle ? l.alibi_alle_text : (meine ? (mach ? l.alibi_du_vormachen : l.alibi_du_antworte) : l.alibi_hoer_zu)),
+      titel: alle ? l.alibi_alle : (du ? (mach ? l.alibi_du_mach : l.alibi_du_dran) : (mach ? l.alibi_mach_an(s.leute[wen].name) : l.alibi_frage_an(s.leute[wen].name))),
+      text: !dabei ? l.alibi_zuschauen : (alle ? l.alibi_alle_text : (du ? (mach ? l.alibi_du_vormachen : l.alibi_du_antworte) : (runde.einGeraet ? (mach ? l.alibi_laut_mach : l.alibi_laut) : l.alibi_hoer_zu))),
       knoepfe: !dabei
           ? const []
           : [
-              if (!_zaehlt) _meineKarte(l),
+              if (!_zaehlt && !runde.einGeraet) _meineKarte(l),
               if (s.genug && !_zaehlt) MKnopf(key: const ValueKey('alibi-genug'), text: l.alibi_genug, art: MKnopfArt.leise, icon: Icons.how_to_vote_rounded, onPressed: () => zieh('genug')),
               if (!_zaehlt && (alle || meine)) MKnopf(key: const ValueKey('alibi-andere'), text: l.alibi_andere, art: MKnopfArt.leise, icon: Icons.cached_rounded, onPressed: () => zieh('andere')),
               if (alle && !_zaehlt)
@@ -398,11 +402,11 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       s,
       key: const ValueKey('alibi-zeichnen'),
       marke: '${artname(l, s.r.art)} · ${l.alibi_strich_nr(s.zug + 1, s.zuege)}',
-      titel: meiner ? l.alibi_du_zeichnest : l.alibi_zeichnet(s.leute[wer].name),
+      titel: meiner && !runde.einGeraet ? l.alibi_du_zeichnest : l.alibi_zeichnet(s.leute[wer].name),
       text: meiner ? l.alibi_ein_strich : (gleich ? l.alibi_gleich_du : (dabei ? l.alibi_schau_zu : l.alibi_zuschauen)),
       rollt: false,
       knoepfe: [
-        if (dabei) _meineKarte(l),
+        if (dabei && !runde.einGeraet) _meineKarte(l),
         if (meiner) ...[
           MKnopf(
             key: const ValueKey('alibi-radieren'),
@@ -459,8 +463,8 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       context,
       s,
       key: const ValueKey('alibi-beraten'),
-      titel: l.alibi_beraten,
-      text: skizze ? l.alibi_beraten_skizze : l.alibi_beraten_text,
+      titel: runde.einGeraet ? l.alibi_stimmt_ab(runde.ichName) : l.alibi_beraten,
+      text: runde.einGeraet ? null : (skizze ? l.alibi_beraten_skizze : l.alibi_beraten_text),
       knoepfe: [
         _meineKarte(l),
         MKnopf(
@@ -477,8 +481,8 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       ],
       child: Column(
         children: [
-          Bedenkzeit(key: ValueKey('uhr-${s.runde}'), sekunden: skizze ? 90 : 120, groesse: breit ? 130 : 92),
-          const SizedBox(height: MMass.s16),
+          // Am gemeinsamen Gerät ist vorher schon beraten worden.
+          if (!runde.einGeraet) ...[Bedenkzeit(key: ValueKey('uhr-${s.runde}'), sekunden: skizze ? 90 : 120, groesse: breit ? 130 : 92), const SizedBox(height: MMass.s16)],
           Verdachtswahl(s, ohne: ich!, wahl: w, onWahl: (i) => setState(() => _wahl = i)),
         ],
       ),
@@ -497,7 +501,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       knoepfe: [
         MKnopf(
           key: const ValueKey('alibi-nach-auftritt'),
-          text: _gestempelt && r.enttarnt && r.falsch != tisch.platz(meineId) ? l.alibi_raet(name) : (_gestempelt && r.enttarnt ? l.alibi_du_raetst : l.alibi_weiter),
+          text: _gestempelt && r.enttarnt && (runde.einGeraet || r.falsch != tisch.platz(meineId)) ? l.alibi_raet(name) : (_gestempelt && r.enttarnt ? l.alibi_du_raetst : l.alibi_weiter),
           icon: Icons.arrow_forward_rounded,
           onPressed: _gestempelt ? () => setState(() => _ausgezaehlt = s.runde) : null,
         ),
@@ -520,7 +524,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       context,
       s,
       key: const ValueKey('alibi-raten'),
-      titel: ichRate ? l.alibi_du_raetst : l.alibi_raet(name),
+      titel: ichRate && !runde.einGeraet ? l.alibi_du_raetst : l.alibi_raet(name),
       text: g != null ? s.schlusssatz : (ichRate ? (r.motiv == null ? l.alibi_raet_ort : l.alibi_raet_motiv) : l.alibi_raet_noch(name)),
       wartetAuch: g == null,
       knoepfe: [

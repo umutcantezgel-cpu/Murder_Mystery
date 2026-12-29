@@ -64,10 +64,16 @@ class _Geladen {
 /// zeigen dann nur die Wahl der Spielart, der Start fasst zusammen, und sein
 /// Knopf „Zur Druckmappe“ öffnet die Druckmappe der Akte.
 class AbendNeuSeite extends StatefulWidget {
-  const AbendNeuSeite({super.key, this.akteId});
+  const AbendNeuSeite({super.key, this.akteId, this.weise, this.leute});
 
   /// Vorgewählte Akte (von der Akte-Seite); der Assistent beginnt dann bei der Spielweise.
   final String? akteId;
+
+  /// Schon gewählte Spielweise (von der Abendkasse); der Assistent beginnt dann bei den Einstellungen.
+  final Spielweise? weise;
+
+  /// So viele sitzen am Tisch, die ermittelnde Person mitgezählt.
+  final int? leute;
 
   @override
   State<AbendNeuSeite> createState() => _AbendNeuSeiteState();
@@ -97,6 +103,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   void initState() {
     super.initState();
     _akteId = widget.akteId;
+    if (_akteId != null) _weise = widget.weise;
     _leseAkten();
     _leseKatalog();
   }
@@ -120,8 +127,8 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         _akten = liste;
         final bekannt = liste.any((a) => a.id == _akteId);
         if (bekannt) {
-          // Von der Akte-Seite: Akte steht fest, weiter bei der Spielweise.
-          _schritt = _Schritt.spielweise;
+          // Von der Akte-Seite: Akte steht fest, weiter bei der Spielweise. Die Abendkasse weiß auch die schon.
+          _schritt = _weise == null ? _Schritt.spielweise : _Schritt.einstellungen;
           _sichereLaden();
         } else {
           _akteId = liste.isEmpty ? null : liste.first.id;
@@ -161,6 +168,8 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
           final werte = EinrichtungsWerte(s, druckbar: druckbar, gaeste: meta.gaesteliste(id))
             ..solo = _weise == Spielweise.solo
             ..zufallscode = () => neuerFallCode(meta.akten[id] ?? const AkteStand(), s.kanon.pfade);
+          // Eine Person ermittelt, alle anderen bekommen eine Rolle.
+          if (widget.leute case final n? when _weise == Spielweise.reihum && id == widget.akteId) werte.setzeRollen(n - 1);
           // Der Fußbereich hängt vom Fall-Code ab: bei jeder Eingabe neu zeichnen.
           werte.addListener(_werteGeaendert);
           setState(() => _geladen = _Geladen(id, s, werte, r[1] as List<AbstecherOrt>));

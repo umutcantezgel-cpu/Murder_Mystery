@@ -1651,11 +1651,9 @@
   },
   {
    "id": "r_mittwoch",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Zwei Briefe",
-   "text": [
-    "Lord Edmund hat denselben Brief zweimal geschrieben. Was geschah wann?"
-   ],
+   "text": [],
    "hilfen": [
     "Erst schreiben, dann schneiden, dann suchen. Danach kommt Pell, und zwar zweimal.",
     "Schreiben, fünf Uhr, Dinner, halb zehn, zehn, Donner, zwei Minuten später."
@@ -1663,15 +1661,72 @@
    "geloest": [
     "Der erste Brief wurde zerschnitten. Der zweite war ganz. Und der zweite ist fort."
    ],
-   "teile": [
-    "Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.",
-    "Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.",
-    "Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.",
-    "Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.",
-    "Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.",
-    "Es donnert.",
-    "Zwei Minuten später steht Mr Crane vor dem zweiten Brief."
-   ]
+   "szene": {
+    "titel": "Zwei Briefe",
+    "auftrag": "Lord Edmund hat denselben Brief zweimal geschrieben. Was geschah wann?",
+    "handgriff": "zeitraffer",
+    "von": "16.00",
+    "anfang": "Mittwoch, vier Uhr. Vor Lord Edmund liegt ein leeres Blatt.",
+    "streifen": "Pell ist nicht mein Sohn.",
+    "schritte": [
+     {
+      "id": "feder",
+      "was": "feder",
+      "um": "16.45",
+      "text": "Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.",
+      "nachher": "Das Blatt ist fort, und im Sekretär liegt ein Brief mehr."
+     },
+     {
+      "id": "schere",
+      "was": "schere",
+      "um": "17.00",
+      "text": "Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.",
+      "nachher": "Fünf Uhr. Vom Brief ist nur noch ein schmaler Streifen da.",
+      "frueh": "Zu schneiden gibt es erst etwas, wenn etwas geschrieben ist."
+     },
+     {
+      "id": "suche",
+      "was": "suche",
+      "um": "19.00",
+      "text": "Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.",
+      "nachher": "Sieben Uhr. Alle Schubladen stehen offen, und nichts liegt mehr gerade.",
+      "frueh": "Gesucht wird erst, wenn etwas fehlt."
+     },
+     {
+      "id": "ordnung",
+      "was": "ordnung",
+      "um": "21.30",
+      "text": "Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.",
+      "nachher": "Halb zehn. Es ist wieder Ordnung. Nur der Streifen ist nicht mehr da.",
+      "frueh": "Pell räumt nur auf, wenn es unordentlich ist. Hier liegt noch alles gerade."
+     },
+     {
+      "id": "tee",
+      "was": "tee",
+      "um": "22.00",
+      "text": "Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.",
+      "nachher": "Zehn Uhr. Da liegt ein Brief, ganz und noch nass. Daneben steht eine volle Tasse.",
+      "frueh": "Der Tee kam um zehn. Pell war in dreißig Jahren nie zu früh."
+     },
+     {
+      "id": "donner",
+      "was": "donner",
+      "um": "23.10",
+      "text": "Es donnert.",
+      "nachher": "Zehn nach elf. Nur noch der Kamin gibt Licht.",
+      "frueh": "So spät ist es noch nicht. Draußen regnet es bisher nur."
+     },
+     {
+      "id": "besuch",
+      "was": "besuch",
+      "um": "23.12",
+      "text": "Zwei Minuten später steht Mr Crane vor dem zweiten Brief.",
+      "nachher": "Zwölf nach elf. Der Tee ist noch da. Der Brief nicht.",
+      "frueh": "Mr Crane kam im Dunkeln. Hier brennt noch Licht."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_scheren",

@@ -1500,11 +1500,9 @@
   },
   {
    "id": "r_plan",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der Ablaufplan",
-   "text": [
-    "Fünf Magnete liegen durcheinander. Bring sie in die richtige Reihenfolge, vom frühen Abend bis Mitternacht."
-   ],
+   "text": [],
    "hilfen": [
     "Die Torte ist der Höhepunkt. Sie kommt ganz zum Schluss.",
     "Die Kerzen brennen schon, wenn der Kamin angemacht wird.",
@@ -1513,13 +1511,92 @@
    "geloest": [
     "Tugba zählt nach. Einmal, zweimal. Dann tippt sie dir mit dem Fineliner auf den Hut: „Du bist eingestellt.“"
    ],
-   "teile": [
-    "Nachtisch, zweiter Durchgang",
-    "Herr Schneider zündet die Kerzen an",
-    "Kamin, falls jemand friert",
-    "Handys in den Korb",
-    "Die blinde Kuh kommt zur Torte"
-   ]
+   "szene": {
+    "titel": "Der Ablaufplan",
+    "auftrag": "Häng die fünf Magnete zurück. Auf der Tafel sind Spuren.",
+    "handgriff": "magnettafel",
+    "wer": "tugba",
+    "tanzt": "baran",
+    "anfang": "Wo jeder Magnet hing, sieht man noch. Zieh ihn vom Boden an seinen Platz.",
+    "tanz": "Baran! Nicht an die Wand! Schnell, halt die Magnete fest!",
+    "haengt": "Es hängt! Alles hängt! Niemand bewegt sich!",
+    "zettel": [
+     {
+      "id": "nachtisch",
+      "um": "21.00",
+      "bild": "eisbecher",
+      "spur": "sahne",
+      "text": "Nachtisch, zweiter Durchgang",
+      "gut": "Der zweite Nachtisch ist der wichtigste! Der erste ist nur Übung!",
+      "falsch": "Beim Nachtisch hat jemand mit Sahne gekleckert! Direkt auf den Plan!"
+     },
+     {
+      "id": "pause",
+      "um": "21.30",
+      "bild": "teetasse",
+      "text": "Pause zum Aufatmen",
+      "falsch": "Geatmet wird nach dem Nachtisch! So steht es im Plan!"
+     },
+     {
+      "id": "kerzen",
+      "um": "22.00",
+      "bild": "kerze",
+      "spur": "leuchter",
+      "text": "Herr Schneider zündet die Kerzen an",
+      "gut": "Nur Herr Schneider! Sonst fasst hier niemand ein Streichholz an!",
+      "falsch": "Für die Kerzen habe ich einen Leuchter gemalt! Mit drei Armen!"
+     },
+     {
+      "id": "tanzen",
+      "um": "22.30",
+      "bild": "jukebox",
+      "text": "Tanzen",
+      "falsch": "Getanzt wird bei Kerzenlicht! Und zwar sofort!"
+     },
+     {
+      "id": "schuhe",
+      "um": "23.00",
+      "bild": "stiefel",
+      "text": "Tanzen, aber mit Schuhen",
+      "falsch": "Um elf kommen die Schuhe wieder an! Nach einer halben Stunde kennt man den Boden!"
+     },
+     {
+      "id": "kamin",
+      "um": "23.30",
+      "bild": "scheit",
+      "spur": "russ",
+      "text": "Kamin, falls jemand friert",
+      "gut": "Falls jemand friert! Es friert immer jemand!",
+      "falsch": "Den Kamin hat jemand mit rußigen Fingern aufgehängt! Das wasche ich morgen ab!"
+     },
+     {
+      "id": "handys",
+      "um": "23.55",
+      "bild": "handy",
+      "spur": "akku",
+      "text": "Handys in den Korb",
+      "gut": "Handys in den Korb! Auch das von Can! Vor allem das von Can!",
+      "falsch": "Für die Handys habe ich einen leeren Akku gemalt! Sehr gut getroffen, finde ich!"
+     },
+     {
+      "id": "torte",
+      "um": "00.00",
+      "bild": "torte",
+      "spur": "hut",
+      "text": "Die blinde Kuh kommt zur Torte",
+      "gut": "Und dann die Torte! Alles andere ist nur der Weg dorthin!",
+      "falsch": "Die Torte ist der Höhepunkt! Da, wo der kleine Hut gemalt ist!"
+     },
+     {
+      "id": "aufraeumen",
+      "um": "00.30",
+      "bild": "muellsack",
+      "text": "Aufräumen. Ja, alle",
+      "falsch": "Aufräumen kommt zuletzt! Ich habe es einmal andersherum versucht!"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_bilder",

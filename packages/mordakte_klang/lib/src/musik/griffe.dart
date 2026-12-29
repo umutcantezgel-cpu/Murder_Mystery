@@ -39,6 +39,7 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'zettel': (_zettel, -24),
   'faden_ab': (_fadenAb, -26),
   'faden_reisst': (_fadenReisst, -22),
+  'karte_ab': (_karteAb, -21),
   'regung_stuhl': (_regungStuhl, -24),
   'regung_stoff': (_regungStoff, -26),
   'regung_finger': (_regungFinger, -25),
@@ -395,6 +396,28 @@ Bus _fadenReisst(int v) {
     _koerper(p, z, t, a * 0.6, const [(205, 1, 0.03), (468, 0.5, 0.018)], streu: 0.1);
   }
   return _raum(p, raum: _kammer, hall: 0.16, nach: 0.25, ziel: 0.7);
+}
+
+/// Eine Eintrittskarte wird an der Lochreihe abgerissen: Loch für Loch, immer schneller, dann ist der Abschnitt ab und flattert.
+Bus _karteAb(int v) {
+  final z = KlangZufall(6170 + v), p = Float64List(_n(0.62));
+  const loecher = 17;
+  final f = Filter.band(3300, q: 0.7), lang = 0.21 + 0.03 * z.naechste();
+  for (var i = 0; i < loecher; i++) {
+    final x = i / (loecher - 1), t = 0.012 + lang * math.pow(x, 0.72) + 0.002 * z.naechste();
+    _stoss(p, z, t, (0.45 + 0.5 * x) * (0.75 + 0.4 * z.naechste()), 0.0014, [Filter.band(2100 + 1500 * x + 300 * z.rauschen(), q: 0.9)]);
+    _koerper(p, z, t, 0.16 + 0.1 * x, const [(540, 1, 0.012), (1220, 0.7, 0.009)], streu: 0.12);
+    // Zwischen zwei Löchern reißt der Steg.
+    for (var k = 0; k < _n(0.009); k++) {
+      final o = _n(t) + k;
+      if (o < p.length) p[o] += f.schritt(z.rauschen()) * 0.5 * (0.4 + 0.6 * x) * math.sin(math.pi * k / _n(0.009));
+    }
+  }
+  final ab = 0.012 + lang;
+  _stoss(p, z, ab + 0.006, 1, 0.0026, [Filter.band(2500, q: 0.6)]);
+  _koerper(p, z, ab + 0.006, 0.35, const [(310, 1, 0.03), (760, 0.6, 0.02)]);
+  _papier(p, z, ab + 0.03, 0.17, a: 0.34, hoch: 4200, knitter: 0.5);
+  return _raum(p, raum: _kammer, hall: 0.12, nach: 0.16, ziel: 0.65);
 }
 
 /// Eine Taste, unter der etwas klemmt: Holz auf Filz, kein Ton.
