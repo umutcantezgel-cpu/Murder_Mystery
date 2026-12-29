@@ -671,29 +671,133 @@ zofe: Es hat mich doch niemand gefragt.
 = But nobody asked me.
 Sie hört es selbst. Sie sieht auf die Schlüssel. Die Katze steht auf und geht.
 = She hears it herself. She looks at the keys. The cat gets up and leaves.
-@raetsel r_frage art=auswahl
+@raetsel r_frage art=handgriff
 # Die richtige Frage
 = The right question
-Tilly antwortet genau auf das, was du fragst. Was fragst du?
-= Tilly answers exactly what you ask. What do you ask?
-$ loesung: [3]
-+optionen
-Ist Mr Crane ein guter Mensch?
-= Is Mr Crane a good man?
-Waren Sie am Mittwoch im Arbeitszimmer?
-= Were you in the study on Wednesday?
-Welches Papier hat Mr Crane am Mittwoch geschnitten?
-= Which paper did Mr Crane cut on Wednesday?
-Haben Sie mir etwas zu sagen?
-= Is there anything you want to tell me?
-Finden Sie das eigentlich richtig?
-= Do you actually think that is right?
+Zieh an den Streifen, bis die Frage stimmt.
+= Pull the strips until the question is right.
 ? Dass er geschnitten hat, weißt du schon. Was weißt du noch nicht?
 = You already know that he cut something. What don't you know yet?
 ? Eine gute Frage hat nur eine einzige Antwort. Frag nach dem Papier.
 = A good question has only one answer. Ask about the paper.
 ! Drei Wörter hätten gereicht, am Mittwoch, vor dem Dinner. Aber niemand wusste, dass man fragen muss.
 = Three words would have been enough, on Wednesday, before dinner. But nobody knew that one had to ask.
+$ handgriff: "fragestreifen"
+$ wer: "zofe"
++anfang
+Tilly antwortet genau auf das, was du fragst, und auf kein Wort mehr. Frag ruhig alles.
+= Tilly answers exactly what you ask, and not a word more. Go on, ask anything.
++streifen wort
+++wort papier richtig=ja
+Welches Papier
+= Which paper
+++wort womit
+Womit
+= What with
+++wort oft
+Wie oft
+= How often
+++wort warum
+Warum
+= Why
++streifen wer
+++wort crane richtig=ja
+hat Mr Crane
+= did Mr Crane
+++wort katze
+hat die Katze
+= did the cat
+++wort lord
+hat Seine Lordschaft
+= did his Lordship
+++wort sie
+haben Sie
+= did you
++streifen tat
+++wort geschnitten richtig=ja
+am Mittwoch geschnitten?
+= cut on Wednesday?
+++wort gesehen
+am Mittwoch gesehen?
+= see on Wednesday?
+++wort gefressen
+am Mittwoch gefressen?
+= gobble up on Wednesday?
++stimmt
+Zum ersten Mal seit gestern klirren die Schlüssel nicht.
+= For the first time since yesterday the keys are not jingling.
++sagt wort=papier wer=katze tat=gefressen
+Den Speiseplan. Nur die Ecke mit dem Fisch.
+= The menu. Only the corner with the fish on it.
++sagt wort=oft wer=katze tat=gefressen
+Viermal. Einmal bei Mrs Hobbs und dreimal heimlich.
+= Four times. Once at Mrs Hobbs's and three times in secret.
++sagt wer=katze tat=gefressen
+Dafür braucht sie keinen Grund. Und kein Besteck.
+= She doesn't need a reason for that. Or any cutlery.
++sagt wer=katze tat=gesehen
+Sie sieht alles. Aber sie sagt noch weniger als ich.
+= She sees everything. But she says even less than I do.
++sagt wer=katze
+Die Katze hat keine Schere. Ich habe nachgesehen.
+= The cat has no scissors. I checked.
++sagt wort=papier wer=lord tat=geschnitten
+Keins. Seine Lordschaft hat geschrieben. Geschnitten hat ein anderer.
+= None. His Lordship was writing. Somebody else was cutting.
++sagt wer=lord tat=geschnitten
+Das hat er nie getan. Er hat nur geschrieben.
+= He never did that. He only wrote.
++sagt wort=papier wer=lord tat=gesehen
+Nur das, auf dem er schrieb. Er hat sich nicht umgedreht.
+= Only the one he was writing on. He didn't turn round.
++sagt wer=lord tat=gesehen
+Seine Lordschaft sah meistens aus dem Fenster.
+= His Lordship mostly looked out of the window.
++sagt wer=lord
+Eine Lordschaft frisst nicht. Eine Lordschaft speist.
+= A lordship doesn't gobble. A lordship dines.
++sagt wort=papier wer=sie tat=gesehen
+Drei. Die Zeitung, den Speiseplan und noch eins. Danach fragen Sie aber nicht.
+= Three. The newspaper, the menu and one more. But you're not asking about that one.
++sagt wort=womit wer=sie tat=gesehen
+Mit den Augen. Es sind beide noch gut.
+= With my eyes. They are both still good.
++sagt wort=oft wer=sie tat=gesehen
+Einmal. Das hat gereicht.
+= Once. That was enough.
++sagt wer=sie tat=gesehen
+Die Tür stand offen.
+= The door was open.
++sagt wort=warum wer=sie tat=geschnitten
+Weil sie sonst nicht in die Vase passen.
+= Because otherwise they won't fit in the vase.
++sagt wer=sie tat=geschnitten
+Ich habe nur Blumen geschnitten. Und die wissen das schon.
+= I only cut flowers. And they know about it already.
++sagt wer=sie
+Ein Brot mit Käse. Bei Menschen sagt man gegessen.
+= A cheese sandwich. With people we call it eating.
++sagt wort=papier wer=crane tat=gesehen
+Alle. Mr Crane sieht jedes Papier. Dafür ist er da.
+= All of them. Mr Crane sees every paper. That's what he is there for.
++sagt wort=womit wer=crane tat=gesehen
+Mit der Brille. Und manchmal über sie hinweg.
+= With his glasses. And sometimes over the top of them.
++sagt wort=oft wer=crane tat=gesehen
+Mich? Mich sieht er nie.
+= Me? He never sees me.
++sagt wer=crane tat=gefressen
+Mr Crane frisst nicht. Er isst Pudding, mit Messer und Gabel.
+= Mr Crane doesn't gobble. He eats pudding, with a knife and fork.
++sagt wort=womit wer=crane tat=geschnitten
+Mit seiner Schere. Das wissen Sie doch längst.
+= With his scissors. But you've known that for ages.
++sagt wort=oft wer=crane tat=geschnitten
+Zweimal. Aber was, das haben Sie nicht gefragt.
+= Twice. But what, you didn't ask.
++sagt wer=crane
+Das müssen Sie ihn fragen. Ich weiß nur, was ich gesehen habe.
+= You'll have to ask him that. I only know what I saw.
 @fakt rm_tilly_papier aussage bleibt
 # Tilly hat es gesehen
 = Tilly saw it

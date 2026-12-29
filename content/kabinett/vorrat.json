@@ -1014,6 +1014,18 @@
    "was": "uhr",
    "farbe": "5A6B4F"
   },
+  "fragestreifen": {
+   "name": [
+    "Die richtige Frage",
+    "The right question"
+   ],
+   "text": [
+    "Wer genau fragt, bekommt genau eine Antwort.",
+    "Ask exactly, and you get exactly one answer."
+   ],
+   "was": "zettel",
+   "farbe": "5C6E86"
+  },
   "kuerzen": {
    "name": [
     "Weglassen",

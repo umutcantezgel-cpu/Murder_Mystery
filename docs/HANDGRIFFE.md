@@ -944,6 +944,22 @@ Finger zu. Regeln: `augen_spiel.dart`, Bilder: `bild/augen.dart`.
 Ein neuer Ort ist eine Klasse wie `Arbeitszimmer`: Sie weiß, wo jedes Ding steht (`stellen`), und malt sich zweimal (`male`, `damals`).
 Der erste Tipp zeigt eine Stelle, der zweite tippt sie an.
 
+## `fragestreifen`: die richtige Frage
+
+Jemand antwortet genau auf das, was man fragt, und auf kein Wort mehr. Drei Papierstreifen laufen durch ein Notizblatt, in jedem Fenster steht
+ein Stück der Frage. Man zieht sie, bis die Frage stimmt, und stellt sie mit dem Fragezeichen. Falsche Fragen bekommen auch eine Antwort. Mit
+jedem Stück, das stimmt, rückt die Person eine Stufe näher. Regeln: `fragestreifen_spiel.dart`, Bilder: `bild/fragestreifen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer` | wer auf der Treppe sitzt und antwortet |
+| `streifen` | drei, je `id` und `worte`: `id`, `text`, eines davon `richtig` (höchstens 25 Zeichen, sonst wird die Schrift klein) |
+| `sagt` | die Antworten: `wenn` nennt je Streifen das Wort, `text` den Satz. Es gilt die erste, die passt; was in `wenn` fehlt, ist egal |
+| `anfang`, `stimmt` | was zuerst dasteht und was man hört, wenn die Frage stimmt |
+
+`bauen.py` rechnet jede Frage durch: Jede braucht eine Antwort, und jede Antwort muss vorkommen können. Steht das Wort `katze` in einem
+Fenster, macht die Katze auf der Treppe die Augen auf. Der erste Tipp zeigt einen Streifen, der zweite zieht ihn richtig.
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt
