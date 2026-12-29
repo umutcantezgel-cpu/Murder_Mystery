@@ -24,7 +24,7 @@ class _MausradState extends State<Mausrad> {
   Offset _ort = Offset.infinite;
 
   void _rad(PointerSignalEvent e) {
-    if (e is! PointerScrollEvent || e.scrollDelta.dx != 0 || e.scrollDelta.dy == 0) return;
+    if (e is! PointerScrollEvent || e.scrollDelta.dy.abs() <= e.scrollDelta.dx.abs()) return;
     if (_seite?.mounted != true || e.position != _ort || e.timeStamp - _zuletzt > _pause) _seite = RollFlaeche.neben(context, e.position, e.viewId);
     _ort = e.position;
     _zuletzt = e.timeStamp;
@@ -33,6 +33,30 @@ class _MausradState extends State<Mausrad> {
     GestureBinding.instance.pointerSignalResolver.register(e, (_) => p.pointerScroll(e.scrollDelta.dy));
   }
 
+  /// Zwei Finger auf dem Tastfeld meldet die PC-Fassung nicht als Rad, sondern als Ziehen. Eine Liste unter dem Zeiger
+  /// liegt weiter innen und greift zuerst zu.
+  Drag? _zug;
+
+  void _greife(DragStartDetails d) => _zug = RollFlaeche.neben(context, d.globalPosition, View.of(context).viewId)?.position.drag(d, () => _zug = null);
+
   @override
-  Widget build(BuildContext context) => Listener(behavior: HitTestBehavior.translucent, onPointerSignal: _rad, child: widget.child);
+  Widget build(BuildContext context) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerSignal: _rad,
+    child: RawGestureDetector(
+      behavior: HitTestBehavior.translucent,
+      excludeFromSemantics: true,
+      gestures: {
+        VerticalDragGestureRecognizer: GestureRecognizerFactoryWithHandlers<VerticalDragGestureRecognizer>(
+          () => VerticalDragGestureRecognizer(supportedDevices: const {PointerDeviceKind.trackpad}),
+          (z) => z
+            ..onStart = _greife
+            ..onUpdate = ((d) => _zug?.update(d))
+            ..onEnd = ((d) => _zug?.end(d))
+            ..onCancel = (() => _zug?.cancel()),
+        ),
+      },
+      child: widget.child,
+    ),
+  );
 }

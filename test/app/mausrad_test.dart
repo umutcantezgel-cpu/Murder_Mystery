@@ -33,6 +33,26 @@ void main() {
     expect(blatt.offset, 0);
   });
 
+  testWidgets('Zwei Finger auf dem Tastfeld wirken genauso', (t) async {
+    await seite(t, links: const Center(child: Text('Titel')));
+    Future<void> wisch(Offset ort) async {
+      final finger = await t.createGesture(kind: PointerDeviceKind.trackpad);
+      await finger.panZoomStart(ort);
+      for (var i = 1; i <= 5; i++) {
+        await finger.panZoomUpdate(ort, pan: Offset(0, -40.0 * i), timeStamp: Duration(milliseconds: 100 * i));
+      }
+      await t.pump();
+      await finger.panZoomEnd(timeStamp: const Duration(seconds: 2));
+      await t.pumpAndSettle();
+    }
+
+    await wisch(const Offset(100, 300));
+    final einmal = blatt.offset;
+    expect(einmal, inInclusiveRange(120, 260));
+    await wisch(const Offset(600, 300));
+    expect(blatt.offset - einmal, inInclusiveRange(120, 260));
+  });
+
   testWidgets('Eine Liste unter dem Zeiger behält das Rad, auch an ihrem Ende', (t) async {
     await seite(t, links: lang(liste, hoch: 700));
     await rad(t, const Offset(100, 300), 900);
