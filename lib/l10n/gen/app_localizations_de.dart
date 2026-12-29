@@ -18761,4 +18761,698 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pass_titel => 'Blinde Passagiere';
+
+  @override
+  String get pass_unter =>
+      'Am Tisch der Kapitänin sitzen Leute ohne Fahrkarte. Wer lügt, verrät sich.';
+
+  @override
+  String get pass_zum_hafen => 'Zum Hafen';
+
+  @override
+  String get pass_erste => 'Die erste Überfahrt';
+
+  @override
+  String get pass_neue => 'Neue Überfahrt';
+
+  @override
+  String pass_weiterfahren(int tag, String route) {
+    return 'Weiterfahren: $route, Abend $tag';
+  }
+
+  @override
+  String get pass_willkommen =>
+      'Willkommen an Bord der Kormoran. Sie sind ab heute mein Zahlmeister, und beim Abendessen sitzen mehr Leute am Tisch als auf meiner Liste.';
+
+  @override
+  String get pass_wieder_da =>
+      'Da sind Sie ja wieder. Die Kormoran liegt unter Dampf, Fiete hat Suppe gekocht.';
+
+  @override
+  String get pass_neue_seite =>
+      'In meinem Logbuch steht eine neue Seite. Lesen Sie ruhig, ich schaue so lange aufs Wasser.';
+
+  @override
+  String get pass_kapitaenstisch => 'Tisch der Kapitänin';
+
+  @override
+  String get pass_schiff => 'Dampfschiff Kormoran';
+
+  @override
+  String get pass_tagestisch => 'Tisch des Tages';
+
+  @override
+  String get pass_tagestisch_text =>
+      'Heute für alle derselbe Tisch. Drei Sterne ohne Fehler und ohne Rat.';
+
+  @override
+  String get pass_tagestisch_fertig =>
+      'Für heute gelöst. Morgen ist neu gedeckt.';
+
+  @override
+  String get pass_einzeln => 'Ein einzelner Tisch';
+
+  @override
+  String get pass_einzeln_text =>
+      'Ein Abend ohne Überfahrt, von klein bis Kapitänsdinner.';
+
+  @override
+  String get pass_einzeln_unter =>
+      'Jeder Tisch ist neu ausgelost und geht immer auf.';
+
+  @override
+  String get pass_tisch_klein => 'Sechs am Tisch';
+
+  @override
+  String get pass_tisch_mittel => 'Acht am Tisch';
+
+  @override
+  String get pass_tisch_gross => 'Zehn am Tisch';
+
+  @override
+  String get pass_tisch_dinner => 'Kapitänsdinner';
+
+  @override
+  String get pass_groesse_klein => 'Eine Person hat keine Karte. Fünf Minuten.';
+
+  @override
+  String get pass_groesse_mittel =>
+      'Zwei haben keine Karte, und jemand spielt einen fremden Beruf.';
+
+  @override
+  String get pass_groesse_gross =>
+      'Drei haben keine Karte. Manchmal schaukelt es dabei.';
+
+  @override
+  String get pass_groesse_dinner =>
+      'Zwölf Plätze, vier ohne Karte, darunter ein großer Name.';
+
+  @override
+  String get pass_noch_ein_tisch => 'Noch ein Tisch';
+
+  @override
+  String get pass_nochmal => 'Noch einmal';
+
+  @override
+  String get pass_kartei => 'Passagierkartei';
+
+  @override
+  String pass_kartei_stand(int da, int alle) {
+    return '$da von $alle Leuten ohne Karte gefunden';
+  }
+
+  @override
+  String get pass_kartei_leer => 'Noch nicht gefunden';
+
+  @override
+  String get pass_kartei_grund => 'Warum ohne Karte?';
+
+  @override
+  String get pass_kartei_karte => 'Die Postkarte';
+
+  @override
+  String get pass_stempel_nach => 'Nachgelöst';
+
+  @override
+  String get pass_stempel_mit => 'Gültig';
+
+  @override
+  String get pass_stempel_ohne => 'Keine Karte';
+
+  @override
+  String get pass_logbuch => 'Logbuch';
+
+  @override
+  String pass_logbuch_stand(int da, int alle) {
+    return '$da von $alle Seiten. Jede geschaffte Überfahrt bringt eine neue.';
+  }
+
+  @override
+  String get pass_logbuch_text =>
+      'Kapitänin Mewes schreibt nicht viel. Aber sie schreibt alles auf.';
+
+  @override
+  String get pass_logbuch_lesen => 'Neue Seite im Logbuch';
+
+  @override
+  String get pass_ungelesen => 'Noch nicht gelesen';
+
+  @override
+  String pass_seite(int n, int alle) {
+    return 'Seite $n von $alle';
+  }
+
+  @override
+  String pass_seite_zu(int n) {
+    return 'Seite $n';
+  }
+
+  @override
+  String get pass_seite_zu_text => 'Nach der nächsten geschafften Überfahrt';
+
+  @override
+  String get pass_umblaettern => 'Umblättern';
+
+  @override
+  String get pass_wohin => 'Wohin soll es gehen?';
+
+  @override
+  String get pass_alte_endet =>
+      'Wenn du ablegst, ist deine angefangene Überfahrt zu Ende.';
+
+  @override
+  String get pass_ablegen => 'Ablegen';
+
+  @override
+  String pass_route_zu(String route) {
+    return 'Erst in „$route“ ankommen';
+  }
+
+  @override
+  String pass_wind(int n) {
+    return 'Windstärke $n';
+  }
+
+  @override
+  String get pass_windstille => 'Windstille';
+
+  @override
+  String get pass_windstille_text => 'Es gelten nur die üblichen Regeln.';
+
+  @override
+  String get pass_wind_mehr => 'Mehr Wind';
+
+  @override
+  String get pass_wind_weniger => 'Weniger Wind';
+
+  @override
+  String pass_tag(int n, int alle) {
+    return 'Abend $n von $alle';
+  }
+
+  @override
+  String get pass_karte_text =>
+      'Such dir aus, wo wir heute anlegen. Du siehst auch, wie das Wetter am Abend wird.';
+
+  @override
+  String get pass_kurs => 'Kurs setzen';
+
+  @override
+  String pass_wetter_abends(String wetter) {
+    return 'Heute Abend: $wetter';
+  }
+
+  @override
+  String get pass_mannschaft => 'Deine Mannschaft';
+
+  @override
+  String pass_kojen_frei(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kojen sind frei. Wer ohne Karte erwischt wird, darf anheuern.',
+      one: 'Eine Koje ist frei. Wer ohne Karte erwischt wird, darf anheuern.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_sachen => 'In deinem Seesack';
+
+  @override
+  String get pass_sack_voll => 'Dein Seesack ist voll.';
+
+  @override
+  String pass_kaufen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Knöpfe',
+      one: '1 Knopf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_knoepfe(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Messingknöpfe',
+      one: '1 Messingknopf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_geduld(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Die Geduld der Kapitänin reicht noch für $n Fehler',
+      one: 'Die Geduld der Kapitänin reicht noch für 1 Fehler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_gekauft => 'Gekauft';
+
+  @override
+  String get pass_blumen => 'Einmal mehr Geduld bei der Kapitänin.';
+
+  @override
+  String get pass_kombuese_text =>
+      'Setzen Sie sich. Hier unten fragt niemand nach Fahrkarten, hier fragt nur Fiete, wer Kartoffeln schält.';
+
+  @override
+  String get pass_schaelen => 'Kartoffeln schälen';
+
+  @override
+  String get pass_schaelen_text =>
+      'Die Kapitänin sieht es und freut sich: einmal mehr Geduld.';
+
+  @override
+  String get pass_schaelen_danach =>
+      'Zwei Eimer, und nur ein Pflaster. Ich habe schon Schlimmeres eingestellt.';
+
+  @override
+  String get pass_schlafen => 'Die Mannschaft ausschlafen lassen';
+
+  @override
+  String get pass_schlafen_text =>
+      'Danach können alle ihr Talent gleich wieder einsetzen.';
+
+  @override
+  String get pass_schlafen_danach =>
+      'Bis Mittag kein Mucks aus den Kojen. Jetzt sind alle wieder zu gebrauchen.';
+
+  @override
+  String get pass_suppe => 'Suppe austeilen';
+
+  @override
+  String get pass_suppe_text => 'Die Gäste geben Trinkgeld: drei Knöpfe.';
+
+  @override
+  String get pass_suppe_danach =>
+      'Alles leer, sogar der Topf vom Personal. Hier sind Ihre Knöpfe.';
+
+  @override
+  String pass_insel_danach(String sache) {
+    return '$sache liegt jetzt in deinem Seesack.';
+  }
+
+  @override
+  String get pass_kaffee_text =>
+      'Fünf Leute am Kuchentisch, jemand hat keine Karte. Du darfst einmal fragen. Liegst du richtig, gibt es fünf Knöpfe.';
+
+  @override
+  String get pass_kaffee_los => 'Setz dich dazu';
+
+  @override
+  String get pass_kaffee_gut =>
+      'Richtig gefragt. Fünf Knöpfe liegen auf der Untertasse, und ein Stück Kuchen gibt es auch.';
+
+  @override
+  String get pass_kaffee_schlecht =>
+      'Falsch gefragt. Kuchen gibt es trotzdem, nur eben ohne Knöpfe.';
+
+  @override
+  String get pass_post_knoepfe => 'Vier Knöpfe im Umschlag';
+
+  @override
+  String get pass_post_danach =>
+      'Du steckst alles ein und heftest die Karte über deine Koje.';
+
+  @override
+  String get pass_zu_tisch => 'Zu Tisch';
+
+  @override
+  String get pass_weiter => 'Weiter';
+
+  @override
+  String get pass_und => 'und';
+
+  @override
+  String pass_vorspann(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Heute sitzen $n Leute am Tisch.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_grundregel =>
+      'Wer eine Karte hat, sagt die Wahrheit. Tippe die Leute an und höre ihnen zu. Wen du erwischen willst, fragst du nach der Fahrkarte.';
+
+  @override
+  String get pass_anfang =>
+      'Tippen Sie jemanden an und hören Sie zu. Und lächeln Sie dabei.';
+
+  @override
+  String get pass_weiter_tippen =>
+      'Hören Sie weiter zu. Früher oder später passen zwei Geschichten nicht zusammen.';
+
+  @override
+  String get pass_ohne_am_tisch => 'Ohne Karte am Tisch:';
+
+  @override
+  String get pass_noch_ohne => 'ohne Karte';
+
+  @override
+  String get pass_noch_nicht_gehoert =>
+      'Du hast noch nicht mit dieser Person gesprochen.';
+
+  @override
+  String get pass_stumm_noch => 'noch nicht angehört';
+
+  @override
+  String get pass_mit => 'hat eine Karte';
+
+  @override
+  String get pass_ohne => 'hat keine Karte';
+
+  @override
+  String get pass_fraglich => 'fraglich';
+
+  @override
+  String pass_du_glaubst(String was) {
+    return 'dein Zeichen: $was';
+  }
+
+  @override
+  String get pass_passt_nicht => 'passt nicht zu deinen Zeichen';
+
+  @override
+  String get pass_streit => 'Das passt nicht zu deinen Zeichen.';
+
+  @override
+  String pass_heiser(String name) {
+    return '$name hat heute keine Stimme und winkt nur freundlich.';
+  }
+
+  @override
+  String pass_vielleicht(String name) {
+    return 'vielleicht $name';
+  }
+
+  @override
+  String pass_leute_zeigen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Auf $n Leute zeigen',
+      one: 'Auf jemanden zeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_zeige(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tippe noch $n Leute an.',
+      one: 'Tippe die Person an.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_doch_nicht => 'Doch nicht';
+
+  @override
+  String get pass_regel_zeigen => 'Was dieser Beruf kann';
+
+  @override
+  String get pass_notizblock => 'Notizblock';
+
+  @override
+  String get pass_notizblock_leer =>
+      'Noch ist alles leer. Hier steht später, wer was gesagt hat.';
+
+  @override
+  String get pass_zeichen_mit => 'Hat eine Karte';
+
+  @override
+  String get pass_zeichen_fraglich => 'Fraglich';
+
+  @override
+  String get pass_zeichen_ohne => 'Hat keine Karte';
+
+  @override
+  String get pass_karte_bitte => 'Die Fahrkarte, bitte!';
+
+  @override
+  String pass_karte_von(String name) {
+    return '$name, die Fahrkarte, bitte!';
+  }
+
+  @override
+  String get pass_mit_titel => 'Eine gültige Karte';
+
+  @override
+  String get pass_ohne_titel => 'Keine Fahrkarte!';
+
+  @override
+  String get pass_geschuetzt =>
+      'Das war nichts. Aber jemand aus Ihrer Mannschaft hat es mit einem Witz gerettet, und ich habe gelacht.';
+
+  @override
+  String get pass_ruht => 'Ruht sich noch aus.';
+
+  @override
+  String get pass_zu_dunkel =>
+      'Das Licht reicht für kein weiteres Gespräch. Jetzt müssen Sie mit dem auskommen, was Sie wissen.';
+
+  @override
+  String pass_licht(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Licht für $n Gespräche',
+      one: 'Licht für 1 Gespräch',
+      zero: 'Kein Licht mehr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_rat => 'Rat der Kapitänin';
+
+  @override
+  String pass_rat_preis(int n) {
+    return 'Rat der Kapitänin für $n Knöpfe';
+  }
+
+  @override
+  String pass_rat_zu_teuer(int n) {
+    return 'Mein Rat kostet $n Knöpfe. So viele klimpern bei Ihnen gerade nicht.';
+  }
+
+  @override
+  String get pass_rat_mehr =>
+      'Aus dem, was Sie bis jetzt wissen, folgt noch nichts Sicheres. Hören Sie erst noch jemandem zu.';
+
+  @override
+  String get pass_rat_nichts =>
+      'Mehr verraten die Sätze nicht. Jetzt hilft nur noch Ihre Nase.';
+
+  @override
+  String get pass_rat_allen => 'allen zusammen';
+
+  @override
+  String pass_rat_aus(String namen, int n) {
+    return 'Hören Sie noch einmal genau hin, was von $namen kam.';
+  }
+
+  @override
+  String pass_rat_ohne(String name) {
+    return 'Dann kann $name gar keine Karte haben.';
+  }
+
+  @override
+  String pass_rat_mit(String name) {
+    return 'Dann hat $name ganz sicher eine Karte.';
+  }
+
+  @override
+  String pass_notiz_tasche_mit(String name) {
+    return 'In der Tasche von $name steckt eine Karte.';
+  }
+
+  @override
+  String pass_notiz_tasche_ohne(String name) {
+    return 'In der Tasche von $name steckt keine Karte.';
+  }
+
+  @override
+  String pass_notiz_gleich(String namen) {
+    return '$namen: beide gleich.';
+  }
+
+  @override
+  String pass_notiz_verschieden(String namen) {
+    return '$namen: eine Karte, eine keine.';
+  }
+
+  @override
+  String pass_notiz_dreier_ja(String namen) {
+    return '$namen: mindestens eine Person ohne Karte.';
+  }
+
+  @override
+  String pass_notiz_dreier_nein(String namen) {
+    return '$namen: alle mit Karte.';
+  }
+
+  @override
+  String pass_notiz_ehrlicher(String name) {
+    return '$name hat ganz sicher eine Karte.';
+  }
+
+  @override
+  String pass_notiz_falsche(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bisher waren $n Sätze falsch.',
+      one: 'Bisher war 1 Satz falsch.',
+      zero: 'Bisher hat niemand etwas Falsches gesagt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pass_notiz_verwirrt(int n, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Durcheinander, aber mit Karte: $namen.',
+      one: 'Durcheinander, aber mit Karte: $namen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_notiz_verwirrt_keiner =>
+      'Niemand am Tisch ist durcheinander.';
+
+  @override
+  String get pass_merkmal_hut => 'Hut';
+
+  @override
+  String get pass_merkmal_brille => 'Brille';
+
+  @override
+  String get pass_merkmal_bart => 'Bart';
+
+  @override
+  String get pass_merkmal_rot => 'rotes Haar';
+
+  @override
+  String get pass_merkmal_grau => 'graues Haar';
+
+  @override
+  String get pass_heuern => 'An Bord behalten';
+
+  @override
+  String pass_heuern_statt(String name, String kann) {
+    return 'Statt $name ($kann)';
+  }
+
+  @override
+  String get pass_in_kombuese => 'In die Kombüse, gegen drei Knöpfe';
+
+  @override
+  String get pass_alle_gefunden => 'Alle gefunden';
+
+  @override
+  String get pass_anlegen => 'Anlegen';
+
+  @override
+  String get pass_morgen => 'Zum nächsten Morgen';
+
+  @override
+  String get pass_trinkgeld => 'Trinkgeld';
+
+  @override
+  String get pass_posten_grund => 'Ein ruhiger Abend';
+
+  @override
+  String get pass_posten_ungehoert => 'Leute, die du nicht stören musstest';
+
+  @override
+  String get pass_posten_wetter => 'Schlechtes Wetter';
+
+  @override
+  String get pass_posten_sauber => 'Niemanden zu Unrecht gefragt';
+
+  @override
+  String get pass_posten_mannschaft => 'Deine Mannschaft';
+
+  @override
+  String get pass_posten_summe => 'Zusammen';
+
+  @override
+  String get pass_so_war_es => 'So war es wirklich';
+
+  @override
+  String get pass_war_mit => 'hatte eine Karte';
+
+  @override
+  String get pass_war_seekrank => 'hatte eine Karte und war seekrank';
+
+  @override
+  String get pass_war_verwirrt => 'hatte eine Karte und war durcheinander';
+
+  @override
+  String get pass_ende_kombuese => 'Ab in die Kombüse';
+
+  @override
+  String pass_ende_da(String ort) {
+    return 'Angekommen in $ort';
+  }
+
+  @override
+  String get pass_ende_gut =>
+      'Alle Leute an Bord haben jetzt eine Karte, und alle hatten Suppe. Mehr kann man von einem Schiff nicht verlangen.';
+
+  @override
+  String pass_ende_gefunden(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute ohne Karte gefunden',
+      one: 'Eine Person ohne Karte gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pass_neue_berufe => 'Ab jetzt auch an Bord';
+
+  @override
+  String get pass_verschicken => 'Weitersagen';
+
+  @override
+  String pass_verschicken_text(String route, int wind, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute',
+      one: 'Eine Person',
+    );
+    return 'Angekommen: $route, Windstärke $wind. $_temp0 ohne Fahrkarte gefunden, alle hatten einen guten Grund.';
+  }
+
+  @override
+  String pass_tag_teilen(String tag, String sterne, int n) {
+    return 'Blinde Passagiere, $tag: $sterne. Ich habe $n Leuten zugehört. Und du?';
+  }
 }

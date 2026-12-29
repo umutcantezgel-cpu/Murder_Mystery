@@ -2,9 +2,6 @@ import 'dart:math' as math;
 
 import 'aussage.dart';
 
-/// Woran man die Leute am Tisch erkennt, auch auf einem kleinen Bild.
-enum Merkmal { hut, brille, bart, rot, grau }
-
 /// Wer mit Fahrkarte reist, hat einen Beruf, und jeder Beruf bemerkt am Tisch etwas anderes. Die Reihenfolge ist die, in
 /// der sie nach und nach an Bord kommen. Namen, Regeln und Sätze stehen in `tool/passagiere/berufe.txt`.
 enum Beruf {
@@ -73,8 +70,9 @@ List<Aussage> saetze(Beruf b, int wer, int n, int blinde, Map<Merkmal, List<int>
       return [for (final z in const [-1, 0, 1]) Aussage(Satzart.vergleich, wer, plaetze: h, gegen: d, zahl: z)];
     case Beruf.schneider:
       return [
-        for (final p in merkmale.values)
-          if ([for (final x in p) if (x != wer) x] case final q when q.length >= 2 && q.length <= n - 3) ...zahlen(q),
+        for (final MapEntry(key: m, value: p) in merkmale.entries)
+          if ([for (final x in p) if (x != wer) x] case final q when q.length >= 2 && q.length <= math.min(5, n - 3))
+            for (var z = 0; z <= math.min(q.length, blinde); z++) Aussage(Satzart.zahl, wer, plaetze: q, zahl: z, merkmal: m),
       ];
     case Beruf.taenzer:
       return blinde < 2 ? zahlen([(wer + n - 1) % n, (wer + 1) % n]) : [for (final z in const [0, 1]) Aussage(Satzart.paar, wer, zahl: z)];

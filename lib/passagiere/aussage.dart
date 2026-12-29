@@ -38,6 +38,9 @@ enum Satzart {
   stumm,
 }
 
+/// Woran man die Leute am Tisch erkennt, auch auf einem kleinen Bild.
+enum Merkmal { hut, brille, bart, rot, grau }
+
 int bits(int m) {
   var n = 0;
   for (; m != 0; m &= m - 1) {
@@ -49,7 +52,7 @@ int bits(int m) {
 int maske(Iterable<int> plaetze) => plaetze.fold(0, (m, p) => m | 1 << p);
 
 class Aussage {
-  const Aussage(this.art, this.wer, {this.plaetze = const [], this.gegen = const [], this.zahl = 0});
+  const Aussage(this.art, this.wer, {this.plaetze = const [], this.gegen = const [], this.zahl = 0, this.merkmal});
   final Satzart art;
 
   /// Der Platz, von dem aus gezählt wird.
@@ -57,7 +60,10 @@ class Aussage {
   final List<int> plaetze, gegen;
   final int zahl;
 
-  /// Was dieselbe Frage bei diesem Stand ergäbe, null, wenn sie nur ja oder nein kennt.
+  /// Nur für die Worte: wonach die Leute in [plaetze] ausgesucht sind.
+  final Merkmal? merkmal;
+
+  /// So viele Plätze sind es von [wer] in Schritten von [schritt] bis zum nächsten ohne Karte, null, wenn da keiner ist.
   static int naechster(int wer, int schritt, int blind, int n) {
     for (var d = 1; d < n; d++) {
       if (blind >> ((wer + schritt * d) % n) & 1 == 1) return d;
@@ -107,6 +113,6 @@ class Aussage {
     _ => plaetze,
   };
 
-  Map<String, Object?> toJson() => {'a': art.index, 'w': wer, if (plaetze.isNotEmpty) 'p': plaetze, if (gegen.isNotEmpty) 'g': gegen, 'z': zahl};
-  factory Aussage.aus(Map j) => Aussage(Satzart.values[j['a'] as int], j['w'] as int, plaetze: [...?(j['p'] as List?)?.cast<int>()], gegen: [...?(j['g'] as List?)?.cast<int>()], zahl: j['z'] as int);
+  Map<String, Object?> toJson() => {'a': art.index, 'w': wer, if (plaetze.isNotEmpty) 'p': plaetze, if (gegen.isNotEmpty) 'g': gegen, 'z': zahl, if (merkmal case final m?) 'm': m.name};
+  factory Aussage.aus(Map j) => Aussage(Satzart.values[j['a'] as int], j['w'] as int, plaetze: [...?(j['p'] as List?)?.cast<int>()], gegen: [...?(j['g'] as List?)?.cast<int>()], zahl: j['z'] as int, merkmal: j['m'] == null ? null : Merkmal.values.byName(j['m'] as String));
 }
