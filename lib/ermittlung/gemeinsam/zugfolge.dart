@@ -130,7 +130,30 @@ class Zugfolge extends ChangeNotifier implements Tischfolge {
   static List<Object?> _flach(Zug z) => [z.von, ...z.was];
   static Zug? _zug(Object? j) => switch (j) { [final String von, ...final was] => (von: von, was: was.cast<Object?>()), _ => null };
 
-  Json get _alles => {'folge': [for (final z in _zuege) _flach(z)]};
+  /// So viele Zeichen passen bequem in eine Nachricht. Der Dienst dazwischen nimmt höchstens 256 KB an, verschlüsselt.
+  static const _stueck = 60000;
+
+  /// Die ganze Liste. Ist sie lang, etwa weil Zeichnungen darin stecken, geht sie in mehreren Stücken hinaus.
+  void _sendeAlles() {
+    final alle = [for (final z in _zuege) _flach(z)], stuecke = <List<Object?>>[[]];
+    var lang = 0;
+    for (final z in alle) {
+      final n = jsonEncode(z).length;
+      if (lang + n > _stueck && stuecke.last.isNotEmpty) {
+        stuecke.add([]);
+        lang = 0;
+      }
+      stuecke.last.add(z);
+      lang += n;
+    }
+    if (stuecke.length == 1) return sende({'folge': alle});
+    for (final (i, s) in stuecke.indexed) {
+      sende({'folge': s, 'stueck': [i, stuecke.length, abdruck]});
+    }
+  }
+
+  /// Stücke einer langen Liste, bis alle da sind, je Absender.
+  final Map<String, ({int von, int abdruck, Map<int, List<Zug>> da})> _stuecke = {};
 
   /// Eine Nachricht von [von], siehe [sende].
   void empfange(String von, Json m) {
@@ -140,7 +163,7 @@ class Zugfolge extends ChangeNotifier implements Tischfolge {
         _haenge(z);
       } else if (stelle < laenge) {
         // Ihm fehlt etwas, oder jemand war schneller.
-        sende(_alles);
+        _sendeAlles();
       }
     }
     if (m['zug'] case [final int stelle, ...final rest]) {
@@ -155,10 +178,22 @@ class Zugfolge extends ChangeNotifier implements Tischfolge {
         sende({'hier': stand});
       }
     }
-    if (m['folge'] case final List<Object?> liste) _uebernimm(von, [for (final j in liste) ?_zug(j)]);
-    if (m['frag'] != null && laenge > 0) sende(_alles);
+    if (m['folge'] case final List<Object?> liste) {
+      final neu = [for (final j in liste) ?_zug(j)];
+      if (m['stueck'] case [final int i, final int wieviele, final int h]) {
+        final bisher = _stuecke[von], s = bisher != null && bisher.von == wieviele && bisher.abdruck == h ? bisher : _stuecke[von] = (von: wieviele, abdruck: h, da: {});
+        s.da[i] = neu;
+        if (s.da.length == wieviele) {
+          _stuecke.remove(von);
+          _uebernimm(von, [for (var k = 0; k < wieviele; k++) ...?s.da[k]]);
+        }
+      } else {
+        _uebernimm(von, neu);
+      }
+    }
+    if (m['frag'] != null && laenge > 0) _sendeAlles();
     if (m['hier'] case [final int n, final int h]) {
-      if (n < laenge || (n == laenge && h != abdruck && leitet())) sende(_alles);
+      if (n < laenge || (n == laenge && h != abdruck && leitet())) _sendeAlles();
       if (n > laenge) sende({'frag': 1});
     }
   }
@@ -173,6 +208,7 @@ class Zugfolge extends ChangeNotifier implements Tischfolge {
       // Zwei haben kurz zugleich geführt. Die längere Liste gilt, bei gleicher Länge die des Geräts, das jetzt führt.
       if (neu.length < laenge || (neu.length == laenge && leitet())) return;
       _zuege.clear();
+      _gerechnet = (0, 7);
       gleich = 0;
       fassung++;
     }
@@ -183,13 +219,17 @@ class Zugfolge extends ChangeNotifier implements Tischfolge {
   /// Für den Puls: wie lang die Liste ist und was darin steht.
   List<int> get stand => [laenge, abdruck];
 
+  /// Bis hierher ist schon gerechnet: Mit jedem Puls die ganze Liste durchzugehen, dauerte bei Zeichnungen zu lang.
+  (int, int) _gerechnet = (0, 7);
+
   int get abdruck {
-    var h = 7;
-    for (final z in _zuege) {
-      for (final c in jsonEncode(_flach(z)).codeUnits) {
+    var (n, h) = _gerechnet;
+    for (; n < laenge; n++) {
+      for (final c in jsonEncode(_flach(_zuege[n])).codeUnits) {
         h = (h * 131 + c) % 67108859;
       }
     }
+    _gerechnet = (n, h);
     return h;
   }
 

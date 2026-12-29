@@ -12,6 +12,7 @@ import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
 part 'buehne.dart';
+part 'geruecht.dart';
 part 'griffe.dart';
 part 'hand.dart';
 part 'ohr.dart';
@@ -66,6 +67,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'erfolg': (_erfolg, -14.5),
   'pech': (_pech, -14.5),
   ..._griffe,
+  ..._geruechte,
   ..._ohr,
   ..._tisch,
   ..._buehne,

@@ -458,8 +458,8 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
               child: gross
                   ? Stack(
                       children: [
-                        Positioned.fill(child: Center(child: AspectRatio(aspectRatio: Karte.verhaeltnis, child: karte))),
-                        // Über dem Plan ist meist noch Platz: Dort verdeckt der Hinweis nichts.
+                        // Der Plan liegt unten an, der freie Rand darüber gehört dem Hinweis: Dort verdeckt er keine Ecke.
+                        Positioned.fill(child: Align(alignment: Alignment.bottomCenter, child: AspectRatio(aspectRatio: Karte.verhaeltnis, child: karte))),
                         if (hinweis != null && _ruf == null) hinweis,
                       ],
                     )

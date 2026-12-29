@@ -10,28 +10,22 @@ import 'package:provider/provider.dart';
 
 import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
-import '../altstadt/stand.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
 import '../app/vollbild_knopf.dart';
-import '../beschattung/auftrag.dart';
-import '../buero/seite.dart' show BueroSeite;
-import '../einsatz/einsatz.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
+import '../kasse/karte.dart' show Kassenmarke;
 import '../l10n/lookup.dart';
-import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
-import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
-import 'akte_bausteine.dart';
-import 'akten.dart';
 import 'dienstausweis.dart';
 import 'erster_fall.dart';
 import 'filmplakat.dart';
 import 'name_dialog.dart';
+import 'programm.dart';
 import 'schreibtisch.dart';
 
 /// Der Start des Spiels (Route `/`): Jede Akte ist ein Film. Groß im Bild stehen Raum, Leute und
@@ -42,18 +36,16 @@ import 'schreibtisch.dart';
 class DetekteiSeite extends StatefulWidget {
   const DetekteiSeite({super.key});
 
-  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
+  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr. Beim Start ist es der zuletzt
+  /// gespielte ([MetaStore.zuletztGespielt]).
   static String? zuletzt;
-
-  /// Das gelesene Programm je Sprache: Wer zurückkommt, sieht sofort alle Plakate.
-  static final Map<String, _Programm> _gelesen = {};
 
   /// Liest das Programm und holt die Bilder der Plakate, bevor die Seite steht. Schlägt es fehl, liest die Seite selbst
   /// und zeigt den Fehler.
   static Future<void> vorladen() async {
     try {
-      final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', for (final a in akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'unruh', 'bunterabend', 'alibi', 'augenzeuge'];
+      final p = await Programm.laden();
+      final ids = ['haelfte', for (final a in p.akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'unruh', 'bunterabend', 'geruecht', 'alibi', 'augenzeuge'];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -85,30 +77,8 @@ class DetekteiSeite extends StatefulWidget {
   State<DetekteiSeite> createState() => _DetekteiSeiteState();
 }
 
-/// Akten, lange Geschichte, Nachteinsätze, Beschattungen.
-typedef _Programm = (List<AkteInfo>, Geschichte?, List<String>, List<String>);
-
 class _DetekteiSeiteState extends State<DetekteiSeite> {
-  late Future<_Programm> _programm = _laden();
-
-  /// Alle Akten, die lange Geschichte, die Nachteinsätze und die Beschattungen. Was davon nicht zu lesen ist, fehlt im
-  /// Programm; nur ohne die Akten geht es nicht.
-  static Future<_Programm> _laden() async {
-    final kuerzel = sprache.value;
-    final geschichte = Geschichte.laden().then<Geschichte?>((g) => g).catchError((Object e) {
-      debugPrint('DETEKTEI geschichte fehler $e');
-      return null;
-    });
-    final naechte = Einsaetze.kennungen().catchError((Object e) {
-      debugPrint('DETEKTEI einsaetze fehler $e');
-      return const <String>[];
-    });
-    final auftraege = Beschattungen.kennungen().catchError((Object e) {
-      debugPrint('DETEKTEI beschattungen fehler $e');
-      return const <String>[];
-    });
-    return DetekteiSeite._gelesen[kuerzel] = (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
-  }
+  late Future<Programm> _programm = Programm.laden();
 
   /// Holt im Browser schon das Bild hinter dem Titel des nächsten Kapitels, damit es dort gleich steht.
   Future<void> _naechsterOrt(Geschichte? g) async {
@@ -125,7 +95,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) unawaited(_programm.then((p) => _naechsterOrt(p.$2), onError: (_) {}));
+    if (kIsWeb) unawaited(_programm.then((p) => _naechsterOrt(p.geschichte), onError: (_) {}));
     kartenBereit(context.read<MetaStore>())
         .then((k) {
           if (mounted) setState(() => _katalog = k);
@@ -152,299 +122,26 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     if (ja) await Rechner.instanz.beenden();
   }
 
-  /// Die lange Geschichte als erster Film: weiter im nächsten Kapitel, alle Kapitel auf ihrer Seite.
-  Filmtitel _geschichte(L l, Geschichte g, MetaStore meta) {
-    final fertig = g.kapitel.where((k) => meta.ermittlungFertig(k.id) != null).length;
-    final weiter = g.naechstes(meta);
-    return Filmtitel(
-      id: 'haelfte',
-      titel: g.titel,
-      zeile: fertig == 0 || weiter == null ? l.geschichte_plakat : l.geschichte_plakat_weiter(weiter.titel),
-      marke: l.geschichte_umfang(g.kapitel.length, (g.minuten / 60).round()),
-      spielen: () => context.go(weiter == null ? Routes.geschichte : Routes.ermittlungVon(weiter.id)),
-      spielenText: fertig == 0 ? l.geschichte_beginnen : l.geschichte_weiter,
-      ansehen: () => context.go(Routes.geschichte),
-      ansehenText: l.geschichte_alle_kapitel,
-      vermerk: fertig == 0 ? null : l.geschichte_fortschritt(fertig, g.kapitel.length),
-    );
-  }
-
-  /// Die Nachteinsätze als zweiter Film: gleich in die nächste offene Nacht, alle auf ihrer Seite.
-  Filmtitel _einsaetze(L l, List<String> naechte, MetaStore meta) {
-    final offen = naechte.where((n) => meta.einsatz(n) == null).firstOrNull;
-    final sterne = naechte.fold(0, (n, e) => n + (meta.einsatz(e)?.anzahl ?? 0));
-    return Filmtitel(
-      id: 'nacht',
-      titel: l.einsatz_titel,
-      zeile: l.einsatz_plakat,
-      marke: l.einsatz_umfang(naechte.length),
-      spielen: () => context.go(offen == null ? Routes.einsaetze : Routes.einsatzVon(offen)),
-      spielenText: offen == null ? l.einsatz_nochmal : l.einsatz_beginnen,
-      ansehen: () => context.go(Routes.einsaetze),
-      ansehenText: l.einsatz_alle,
-      vermerk: sterne == 0 ? null : l.einsatz_sterne(naechte.length * 3, sterne),
-      geloest: offen == null,
-    );
-  }
-
-  /// Die Beschattungen: gleich in den nächsten offenen Auftrag, alle auf ihrer Seite.
-  Filmtitel _beschattungen(L l, List<String> auftraege, MetaStore meta) {
-    final offen = auftraege.where((a) => !meta.beschattungErledigt(a)).firstOrNull;
-    final sterne = auftraege.fold(0, (n, a) => n + [1, 2, 4].where((s) => meta.beschattung(a) & s != 0).length);
-    return Filmtitel(
-      id: 'strasse',
-      titel: l.beschattung_titel,
-      zeile: l.beschattung_plakat,
-      marke: l.beschattung_umfang(auftraege.length),
-      spielen: () => context.go(offen == null ? Routes.beschattungen : Routes.beschattungVon(offen)),
-      spielenText: offen == null ? l.beschattung_nochmal : l.beschattung_annehmen,
-      ansehen: () => context.go(Routes.beschattungen),
-      ansehenText: l.beschattung_alle,
-      vermerk: auftraege.length == 1 || !auftraege.any(meta.beschattungErledigt) ? null : l.beschattung_sterne(auftraege.length * 3, sterne),
-      geloest: offen == null,
-    );
-  }
-
-  /// Die freie Altstadt: ohne Auftrag durch die Stadt, von hier aus und wieder hierher zurück.
-  Filmtitel _altstadt(L l, MetaStore meta) {
-    final gefallen = Stadtstand.ausJson(meta.altstadt ?? const {}).erledigt.length;
-    return Filmtitel(
-      id: 'altstadt',
-      titel: l.altstadt_plakat_titel,
-      zeile: l.altstadt_plakat,
-      marke: l.altstadt_plakat_marke,
-      spielen: () => context.push(Routes.altstadt),
-      spielenText: l.altstadt_hinaus,
-      vermerk: gefallen == 0 ? null : l.altstadt_plakat_stand(gefallen),
-    );
-  }
-
-  /// Das eigene Büro, sobald das erste Kapitel gelöst ist.
-  Filmtitel _buero(L l, MetaStore meta) => Filmtitel(
-    id: 'buero',
-    titel: l.buero_titel,
-    zeile: l.buero_unter,
-    marke: l.buero_marke,
-    spielen: () => context.go(Routes.buero),
-    spielenText: l.buero_eintreten,
-    vermerk: meta.ermittlungFertig(BueroSeite.ab) == null ? l.buero_ab : null,
-  );
-
-  /// Das Puppenhaus: gleich in die nächste offene Nacht, alle Häuser auf ihrer Seite.
-  Filmtitel _puppenhaus(L l, MetaStore meta) {
-    final geloest = meta.naechte.length;
-    return Filmtitel(
-      id: 'puppenhaus',
-      titel: l.phaus_titel,
-      zeile: l.phaus_unter,
-      marke: l.phaus_marke,
-      spielen: () => context.go('${Routes.puppenhaus}?los=1'),
-      spielenText: l.phaus_beginnen,
-      ansehen: () => context.go(Routes.puppenhaus),
-      ansehenText: l.phaus_alle,
-      vermerk: geloest == 0 ? null : l.phaus_stand(geloest),
-    );
-  }
-
-  /// Der Laternenbote: die Zeitung von heute und, solange es offen ist, gleich das Kreuzworträtsel.
-  Filmtitel _zeitung(L l, MetaStore meta) {
-    final heute = Nachtkalender.schreibe(Nachtkalender.heute), offen = meta.zeitung.kreuzwort(heute) == 0;
-    return Filmtitel(
-      id: 'zeitung',
-      titel: l.zeitung_titel,
-      zeile: l.zeitung_unter,
-      marke: l.zeitung_marke,
-      spielen: () => context.go(Routes.zeitung),
-      spielenText: l.zeitung_lesen,
-      ansehen: () => context.go(offen ? '${Routes.zeitung}?raetsel=kreuzwort' : Routes.zeitung),
-      ansehenText: l.zeitung_kw_titel,
-      vermerk: meta.zeitung.gelesen(heute) ? l.zeitung_gelesen : null,
-    );
-  }
-
-  Filmtitel _peilwagen(L l, MetaStore meta) {
-    final gefunden = [for (final k in meta.peilungen.keys) if (k.startsWith('nacht.')) k].length;
-    return Filmtitel(
-      id: 'peilwagen',
-      titel: l.peil_titel,
-      zeile: l.peil_unter,
-      marke: l.peil_marke,
-      spielen: () => context.go('${Routes.peilwagen}?los=1'),
-      spielenText: l.peil_beginnen,
-      ansehen: () => context.go(Routes.peilwagen),
-      ansehenText: l.peil_alle,
-      vermerk: gefunden == 0 ? null : l.peil_stand(gefunden),
-    );
-  }
-
-  Filmtitel _aufSendung(L l, MetaStore meta) {
-    final gesendet = meta.sendungen.length;
-    return Filmtitel(
-      id: 'auf_sendung',
-      titel: l.send_titel,
-      zeile: l.send_unter,
-      marke: l.send_marke,
-      spielen: () => context.go('${Routes.aufSendung}?los=1'),
-      spielenText: l.send_beginnen,
-      ansehen: () => context.go(Routes.aufSendung),
-      ansehenText: l.send_alle,
-      vermerk: gesendet == 0 ? null : l.send_stand(gesendet),
-    );
-  }
-
-  Filmtitel _ohrenzeuge(L l, MetaStore meta) {
-    final beschriftet = meta.baender.length;
-    return Filmtitel(
-      id: 'ohrenzeuge',
-      titel: l.ohr_titel,
-      zeile: l.ohr_unter,
-      marke: l.ohr_marke,
-      spielen: () => context.go('${Routes.ohrenzeuge}?los=1'),
-      spielenText: l.ohr_beginnen,
-      ansehen: () => context.go(Routes.ohrenzeuge),
-      ansehenText: l.ohr_alle,
-      vermerk: beschriftet == 0 ? null : l.ohr_stand(beschriftet),
-    );
-  }
-
-  /// Das Rätselkabinett: die Runde von heute, daneben der ganze Schrank.
-  Filmtitel _kabinett(L l, MetaStore meta) {
-    final stand = meta.kabinett, runden = stand.tageFertig;
-    return Filmtitel(
-      id: 'kabinett',
-      titel: l.kab_titel,
-      zeile: l.kab_unter,
-      marke: l.kab_marke,
-      spielen: () => context.go(stand.tagFertig(Nachtkalender.schreibe(Nachtkalender.heute)) ? Routes.kabinett : '${Routes.kabinett}?tag=heute'),
-      spielenText: l.kab_tag_titel,
-      ansehen: () => context.go(Routes.kabinett),
-      ansehenText: l.kab_alle,
-      vermerk: runden == 0 ? null : l.kab_plakat_stand(runden),
-    );
-  }
-
-  /// „Das Haus Unruh“: der nächste Schrank für zwei Leute in zwei Zimmern, daneben das Handbuch für das zweite Gerät.
-  Filmtitel _unruh(L l, MetaStore meta) {
-    final offen = meta.unruh.geschafft;
-    return Filmtitel(
-      id: 'unruh',
-      titel: l.unruh_titel,
-      zeile: l.unruh_plakat_zeile,
-      marke: l.unruh_marke,
-      spielen: () => context.go(Routes.unruh),
-      spielenText: l.unruh_hin,
-      ansehen: () => context.go(Routes.unruhBuch),
-      ansehenText: l.unruh_handbuch,
-      vermerk: offen == 0 ? null : l.unruh_plakat_stand(offen),
-    );
-  }
-
-  /// „Der bunte Abend“: alle Partyspiele in einem Programm, darum gleich dorthin, wo man sich trifft.
-  Filmtitel _bunterabend(L l, MetaStore meta) {
-    final abende = meta.bunterabend.abende;
-    return Filmtitel(
-      id: 'bunterabend',
-      titel: l.bunt_titel,
-      zeile: l.bunt_plakat_zeile,
-      marke: l.bunt_marke,
-      spielen: () => context.go(Routes.bunterabendTreffen),
-      spielenText: l.bunt_hin,
-      vermerk: abende == 0 ? null : l.bunt_plakat_stand(abende),
-    );
-  }
-
-  /// „Das falsche Alibi“: das schnelle Spiel für den Tisch, daneben das Turnier im Rätselkabinett für dieselbe Runde.
-  Filmtitel _alibi(L l, MetaStore meta) {
-    final spiele = meta.alibi.spiele;
-    return Filmtitel(
-      id: 'alibi',
-      titel: l.alibi_titel,
-      zeile: l.alibi_unter,
-      marke: l.alibi_marke,
-      spielen: () => context.go(Routes.alibi),
-      spielenText: l.alibi_spielen,
-      ansehen: () => context.go('${Routes.kabinett}?turnier=1'),
-      ansehenText: l.kab_turnier,
-      vermerk: spiele == 0 ? null : l.alibi_plakat_stand(spiele),
-    );
-  }
-
-  /// „Der Augenzeuge“: der Zug des Tages, daneben der ganze Fahrplan.
-  Filmtitel _augenzeuge(L l, MetaStore meta) {
-    final stand = meta.augenzeuge, gefahren = stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) != null;
-    return Filmtitel(
-      id: 'augenzeuge',
-      titel: l.zeuge_titel,
-      zeile: l.zeuge_zeile,
-      marke: l.zeuge_marke,
-      spielen: () => context.go(gefahren ? Routes.augenzeuge : '${Routes.augenzeuge}?tag=heute'),
-      spielenText: gefahren ? l.zeuge_nochmal : l.zeuge_tag,
-      ansehen: () => context.go(Routes.augenzeuge),
-      ansehenText: l.zeuge_alle,
-      vermerk: stand.tage == 0 ? null : l.zeuge_plakat_stand(stand.tage),
-    );
-  }
-
-  /// Alles, was auf dem Programm steht, nach Abschnitten. Leere Abschnitte fallen weg.
-  List<(String, List<Filmtitel>)> _gruppen(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
-    for (final gruppe in [
-      (l.detektei_reihe_geschichte, [if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta)]),
-      (
-        l.detektei_reihe_abende,
-        [
-          for (final (i, a) in akten.indexed)
-            Filmtitel(
-              id: a.id,
-              titel: a.titel,
-              zeile: a.untertitel,
-              marke: aktenmarke(l, a, i),
-              spielen: () => context.go(Routes.abendNeuMit(a.id)),
-              ansehen: () => context.go(Routes.akteVon(a.id)),
-              vermerk: switch (meta.akten[a.id]) {
-                final s? when s.gespielt > 0 => l.detektei_akte_stand(s.gespielt, s.bestPunkte),
-                _ => null,
-              },
-              geloest: akteGeloest(meta.akten[a.id]),
-            ),
-        ],
-      ),
-      (
-        l.detektei_reihe_zwischendurch,
-        [
-          if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
-          if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
-          if (auftraege.isNotEmpty) _altstadt(l, meta),
-          if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
-          _zeitung(l, meta),
-          _peilwagen(l, meta),
-          _aufSendung(l, meta),
-          _ohrenzeuge(l, meta),
-          _puppenhaus(l, meta),
-          _kabinett(l, meta),
-        ],
-      ),
-      (l.detektei_reihe_party, [_unruh(l, meta), _bunterabend(l, meta), _alibi(l, meta), _augenzeuge(l, meta)]),
-    ])
-      if (gruppe.$2.isNotEmpty) gruppe,
-  ];
-
   @override
-  Widget build(BuildContext context) => FutureBuilder<_Programm>(
-    initialData: DetekteiSeite._gelesen[sprache.value],
+  Widget build(BuildContext context) => FutureBuilder<Programm>(
+    initialData: Programm.da,
     future: _programm,
     builder: (context, snap) {
       final l = L.of(context);
       final meta = context.watch<MetaStore>();
-      final (akten, geschichte, naechte, auftraege) = snap.data ?? (const <AkteInfo>[], null, const <String>[], const <String>[]);
-      final gruppen = _gruppen(l, akten, geschichte, naechte, auftraege, meta);
-      final filme = [for (final (_, titel) in gruppen) ...titel];
+      final programm = snap.data ?? Programm.leer;
+      final gruppen = programm.gruppen(context, l, meta);
+      final filme = [
+        for (final (_, titel) in gruppen)
+          for (final f in titel) f.mit(() => meta.merkeGespielt(f.id)),
+      ];
       final abschnitte = <int, String>{};
       var erstes = 0;
       for (final (schild, titel) in gruppen) {
         abschnitte[erstes] = schild;
         erstes += titel.length;
       }
-      final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
+      final stelle = filme.indexWhere((f) => f.id == (DetekteiSeite.zuletzt ?? meta.zuletztGespielt));
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
       final katalog = _katalog;
@@ -453,14 +150,18 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         abschnitte: abschnitte,
         wahl: wahl,
         onWahl: (i) => setState(() => DetekteiSeite.zuletzt = filme[i].id),
-        druck: switch (akten.where((a) => a.druckbar).firstOrNull) {
+        druck: switch (programm.akten.where((a) => a.druckbar).firstOrNull) {
           final a? => () => context.go(Routes.druckmappeVon(a.id, ausDetektei: true)),
           _ => null,
         },
         karten: katalog == null ? null : (katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
         neueste: katalog == null || meta.neuesteKarte == null ? null : katalog[meta.neuesteKarte!]?.titel,
         beenden: Rechner.aktiv ? _beenden : null,
-        fehler: snap.hasError ? () => setState(() => _programm = _laden()) : null,
+        fehler: snap.hasError
+            ? () => setState(() {
+                _programm = Programm.laden();
+              })
+            : null,
       );
       final g = MediaQuery.sizeOf(context);
       final breit = g.width >= 900 && g.height >= 560 && g.width > g.height;
@@ -626,7 +327,7 @@ class _Leinwand extends StatelessWidget {
                 if (s.filme.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 22),
-                    child: Plakatreihe(titel: s.filme, abschnitte: s.abschnitte, gewaehlt: s.wahl, onWahl: s.onWahl, breite: plakat, rand: rand),
+                    child: Plakatreihe(titel: s.filme, abschnitte: s.abschnitte, gewaehlt: s.wahl, onWahl: s.onWahl, breite: plakat, rand: rand, daneben: Kassenmarke(key: const ValueKey('zur-kasse'), onTap: () => context.go(Routes.kasse))),
                   ),
               ],
             ),
@@ -783,6 +484,8 @@ class _Handzettel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      _Eintrag(bild: const Icon(Icons.confirmation_number_rounded, size: 30), titel: l.start_kasse, hinweis: l.start_kasse_text, onTap: () => context.go(Routes.kasse)),
+                      const SizedBox(height: MMass.s16),
                       const TagesfallZettel(),
                       const SizedBox(height: MMass.s16),
                       _Eintrag(

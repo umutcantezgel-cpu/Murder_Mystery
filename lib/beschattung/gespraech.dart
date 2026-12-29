@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
@@ -11,11 +12,14 @@ import 'auftrag.dart';
 /// Ein Gespräch, Zeile für Zeile: Wer spricht, füllt das Bild, darunter steht,
 /// was gesagt wird. Was schon gesagt ist, bleibt klein darüber stehen.
 class Szenengespraech extends StatefulWidget {
-  const Szenengespraech({super.key, required this.zeilen, required this.leute, required this.onFertig, this.marke, this.letzterKnopf, this.onZurueck});
+  const Szenengespraech({super.key, required this.zeilen, required this.leute, required this.onFertig, this.stimmen, this.marke, this.letzterKnopf, this.onZurueck});
 
   final List<Zeile> zeilen;
   final Map<String, ({String name, LookDef look})> leute;
   final VoidCallback onFertig;
+
+  /// Liest jede Zeile vor, sobald sie dasteht.
+  final Szenenstimmen? stimmen;
   final String? marke, letzterKnopf;
   final VoidCallback? onZurueck;
 
@@ -29,7 +33,25 @@ class _SzenengespraechState extends State<Szenengespraech> {
   Zeile get _zeile => widget.zeilen[_nr];
   bool get _letzte => _nr + 1 >= widget.zeilen.length;
 
-  void _weiter() => _letzte ? widget.onFertig() : setState(() => _nr++);
+  void _sprich() => widget.stimmen?.sprich(_zeile.wer, _zeile.text);
+
+  @override
+  void initState() {
+    super.initState();
+    _sprich();
+  }
+
+  @override
+  void dispose() {
+    widget.stimmen?.still();
+    super.dispose();
+  }
+
+  void _weiter() {
+    if (_letzte) return widget.onFertig();
+    setState(() => _nr++);
+    _sprich();
+  }
 
   /// Wer gerade im Bild ist: Spricht der Detektiv oder das Spiel, bleibt stehen, wer zuletzt da war.
   String? get _imBild {
@@ -71,7 +93,10 @@ class _SzenengespraechState extends State<Szenengespraech> {
                             colorFilter: ColorFilter.mode(Color.lerp(Color.lerp(f.grund, Colors.white, 0.5), Colors.white, k)!, BlendMode.modulate),
                             child: kind,
                           ),
-                          child: LebendesPortrait(look: person.look, size: gross, spricht: spricht, kante: f.akzent, accent: f.akzent),
+                          child: ListenableBuilder(
+                            listenable: Listenable.merge([widget.stimmen]),
+                            builder: (_, _) => LebendesPortrait(look: person.look, size: gross, spricht: spricht && (widget.stimmen?.redet(z.wer, z.text) ?? true), kante: f.akzent, accent: f.akzent),
+                          ),
                         ),
                       ),
                     );

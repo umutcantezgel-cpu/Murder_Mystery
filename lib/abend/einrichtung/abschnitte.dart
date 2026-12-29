@@ -476,6 +476,8 @@ class PersonenAbschnitt extends _Abschnitt {
           ],
         ),
         const SizedBox(height: MMass.s8),
+        // Der Regler zählt nur die Rollen: Wer ermittelt, kommt dazu.
+        if (!solo) Text(_texte(context).abend_personen_dazu(n + 1), key: const ValueKey('personen-dazu'), style: MPapierSchrift.leise.copyWith(fontWeight: FontWeight.w700)),
         Text(s.ui(solo ? 'ui.solo.rollen_hinweis' : 'ui.einrichtung.namen_hinweis'), style: MPapierSchrift.leise),
         // Reihum: Wer welche Figur spielt, tauscht man über die Porträts.
         if (!solo) Text(_texte(context).abend_tausch_hinweis, key: const ValueKey('tausch-hinweis'), style: MPapierSchrift.leise),

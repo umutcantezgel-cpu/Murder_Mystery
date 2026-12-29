@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../app/einmal.dart';
 import '../l10n/sprache.dart';
 
 /// Wie ein Auftrag an seiner Stelle erledigt wird.
@@ -204,7 +205,7 @@ class EinsatzHaus {
 
 abstract final class Einsaetze {
   static const _ordner = 'content/einsaetze';
-  static final Map<String, Future<List<EinsatzHaus>>> _geladen = {};
+  static final _geladen = Einmal<List<EinsatzHaus>>();
 
   /// Alle Einsätze in der Sprache der App, in der Reihenfolge der Häuser.
   static Future<List<Einsatz>> laden([AssetBundle? bundle]) async => [for (final h in await haeuser(bundle)) ...h.naechte];
@@ -235,7 +236,7 @@ abstract final class Einsaetze {
       ];
     }
 
-    return bundle != null ? lies() : _geladen[ordner] ??= lies();
+    return bundle != null ? lies() : _geladen.hole(lies, ordner);
   }
 
   static List<Einsatz> ausJson(String akte, Map<String, Object?> j) => [for (final e in j['einsaetze'] as List) Einsatz(akte, (e as Map).cast())];

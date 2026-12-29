@@ -11,6 +11,7 @@ import '../game/szenen_erweiterung.dart';
 import '../klang/klang.dart';
 import '../klang/quellen.dart';
 import '../klang/stadtklang.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/sprache.dart';
 import 'auftrag.dart';
 import 'passanten.dart';
@@ -21,7 +22,7 @@ export 'strassenszene.dart' show Aufnahme;
 /// Die Altstadt während eines Auftrags: Jemand geht seiner Wege, andere auch,
 /// und der Detektiv bleibt dran. Die Regeln stehen in [Beschattung].
 class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
-  StrassenKarte(super.daten, this.auftrag, {this.abschnittNr = 0, this._film = 12, this._umgezogen = false, List<Aufnahme>? aufnahmen, this.onEnde, this.onHinweis})
+  StrassenKarte(super.daten, this.auftrag, {this.abschnittNr = 0, this._film = 12, this._umgezogen = false, List<Aufnahme>? aufnahmen, this.onEnde, this.onHinweis, this.stimmen})
     : aufnahmen = aufnahmen ?? [] {
     welt = bevoelkere([abschnitt.ziel, ...abschnitt.personen, ..._passanten]);
     Klangquellen.instanz.lebendes = _laute;
@@ -38,6 +39,9 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
 
   /// Etwas, das kurz im Bild stehen soll.
   final void Function(String text)? onHinweis;
+
+  /// Was Leute vor sich hin sagen, ist zu hören: leiser von fern, von der Seite, auf der sie stehen.
+  final Szenenstimmen? stimmen;
 
   @override
   late final ScenarioDef welt;
@@ -69,6 +73,7 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
   @override
   Future<void> dispose() {
     if (Klangquellen.instanz.lebendes == _laute) Klangquellen.instanz.lebendes = null;
+    if (_redner != null) Klang.instanz.rufStopp();
     return super.dispose();
   }
 
@@ -371,10 +376,35 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
       if (_hin case final h? when gang.imBlick && dist(h.$1, h.$2, detektivX, detektivY) < 1.7 && dist(h.$1, h.$2, gang.ziel.x, gang.ziel.y) < 9) gang.rufe(abschnitt.ziel.folgtBis ?? '');
     }
     ({String wer, String text})? neu;
+    Laeufer? redner;
     for (final p in [abschnitt.ziel, ...abschnitt.personen]) {
       final l = leute[p.id];
-      if (l?.sagt case final s? when l!.zuSehen && dist(l.x, l.y, detektivX, detektivY) < 9 && (!identical(l, gang.ziel) || gang.imBlick)) neu = (wer: p.name, text: s);
+      if (l?.sagt case final s? when l!.zuSehen && dist(l.x, l.y, detektivX, detektivY) < 9 && (!identical(l, gang.ziel) || gang.imBlick)) (neu, redner) = ((wer: p.name, text: s), l);
     }
-    if (neu != rede.value) rede.value = neu;
+    if (redner != null) _hoere(redner);
+    if (neu == rede.value) return;
+    rede.value = neu;
+    if (redner != null) _sage(redner, neu!.text);
+  }
+
+  // --- Stimmen -------------------------------------------------------------------
+
+  Laeufer? _redner;
+
+  double _laut(Laeufer l) => math.pow(math.max(0, 1 - dist(l.x, l.y, detektivX, detektivY) / 12), 0.7).toDouble();
+
+  /// Rechts auf dem Schirm liegt, was nach x wächst und nach y fällt.
+  double _lage(Laeufer l) => (((l.x - detektivX) - (l.y - detektivY)) / 9).clamp(-0.8, 0.8);
+
+  void _sage(Laeufer l, String text) {
+    final daten = stimmen?.daten(l.id, text);
+    if (daten == null) return;
+    _redner = l;
+    unawaited(Klang.instanz.ruf('beschattung/${l.id}/${text.hashCode}', daten, laut: _laut(l), lage: _lage(l)));
+  }
+
+  /// Er geht weiter, während er spricht, und man selbst auch.
+  void _hoere(Laeufer l) {
+    if (identical(l, _redner)) Klang.instanz.rufStellen(_laut(l), _lage(l));
   }
 }

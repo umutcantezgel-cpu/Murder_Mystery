@@ -9552,6 +9552,9 @@ class LDe extends L {
   String get befragen_haelt => 'Nicht loslassen …';
 
   @override
+  String get befragen_wartet => 'Kein Wort jetzt. Warte einfach ab …';
+
+  @override
   String get befragen_weiter => 'Weiter';
 
   @override
@@ -13659,6 +13662,9 @@ class LDe extends L {
   String get zeitung_roman => 'Der Fortsetzungsroman';
 
   @override
+  String get zeitung_roman_auch => 'Auch zum Mitschreiben:';
+
+  @override
   String zeitung_roman_teil(int n, int m) {
     return 'Teil $n von $m';
   }
@@ -14729,7 +14735,7 @@ class LDe extends L {
 
   @override
   String get alibi_deine_karte_text =>
-      'Halte dein Gerät so, dass niemand mitliest.';
+      'Halte das Gerät so, dass niemand mitliest.';
 
   @override
   String get alibi_du_gemerkt => 'Gemerkt';
@@ -16191,7 +16197,7 @@ class LDe extends L {
 
   @override
   String get bunt_text =>
-      'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.';
+      'Zwei bis acht Leute, jeder am eigenen Handy oder alle an einem. Philomena Samt führt durch ein Programm aus allen Partyspielen. Dazu zwölf Abende, an denen hinter dem Vorhang etwas fehlt.';
 
   @override
   String get bunt_unter =>
@@ -16430,6 +16436,13 @@ class LDe extends L {
 
   @override
   String get bunt_tat_geist => 'das Gespenst';
+
+  @override
+  String get warte_laedt => 'Gleich geht es los …';
+
+  @override
+  String get warte_fehler =>
+      'Hier fehlt gerade etwas. Vielleicht ist das Netz kurz weg.';
 
   @override
   String get handgriff_protokoll_auftrag =>
@@ -17465,6 +17478,328 @@ class LDe extends L {
   }
 
   @override
+  String get reihum_titel => 'Alle an einem Gerät';
+
+  @override
+  String get reihum_text =>
+      'Das Gerät wandert reihum. Vor allem Geheimen steht, wer es bekommt und wer wegschaut.';
+
+  @override
+  String get reihum_wer => 'Wer sitzt am Tisch?';
+
+  @override
+  String get reihum_sitzt =>
+      'Tragt euch so ein, wie ihr sitzt. Dann geht das Gerät im Kreis.';
+
+  @override
+  String get reihum_weiter => 'Weiterspielen';
+
+  @override
+  String reihum_dran(String name) {
+    return '$name ist dran';
+  }
+
+  @override
+  String get reihum_bauen => 'Jetzt baut ihr';
+
+  @override
+  String reihum_bauen_text(String name) {
+    return '$name schaut weg und beschreibt aus dem Kopf. Alle anderen bauen zusammen ein Gesicht.';
+  }
+
+  @override
+  String get reihum_bereit => 'Wir sind so weit';
+
+  @override
+  String reihum_hinten_text(String name) {
+    return '$name hat gewonnen und darf hinter den Vorhang. Alle anderen schauen weg.';
+  }
+
+  @override
+  String reihum_zeigen_text(String name) {
+    return 'Gib das Gerät an $name. Zuschauen ist erlaubt.';
+  }
+
+  @override
+  String get reihum_zeuge_1 => 'Eine Person sieht allein, wer im Zug sitzt.';
+
+  @override
+  String get reihum_zeuge_2 =>
+      'Sie gibt das Gerät weiter und beschreibt das Gesicht aus dem Kopf, nach einer verrückten Regel.';
+
+  @override
+  String get reihum_zeuge_3 =>
+      'Alle anderen bauen es zusammen nach. Je genauer es wird, desto mehr Punkte gibt es für alle.';
+
+  @override
+  String get reihum_andere_leute => 'Andere Leute';
+
+  @override
+  String get reihum_merken =>
+      'Merk dir das Gesicht. Lies dann deine Regel laut vor und gib das Gerät weiter.';
+
+  @override
+  String get reihum_drei => 'Dafür braucht es mindestens drei Leute.';
+
+  @override
+  String get geruecht_titel => 'Das Gerücht';
+
+  @override
+  String get geruecht_unter =>
+      'Zeichnen, raten, weitersagen, bis nichts mehr stimmt';
+
+  @override
+  String get geruecht_text =>
+      'Du zeichnest einen Satz, die nächste Person rät ihn, die übernächste zeichnet, was dabei herauskam. Am Ende druckt der Laternenbote, was übrig ist. Zwei bis acht Leute, jeder am eigenen Handy oder alle an einem.';
+
+  @override
+  String get geruecht_hin => 'Weitersagen';
+
+  @override
+  String get geruecht_marke => 'Zeichnen und raten für die Runde';
+
+  @override
+  String get geruecht_zeile =>
+      'Aus der Gräfin in der Badewanne wird ein Pinguin auf dem Mond. Und morgen steht es in der Zeitung.';
+
+  @override
+  String geruecht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Mal Gerüchte verbreitet',
+      one: '1 Gerücht in die Welt gesetzt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get geruecht_1 =>
+      'Auf deinem Zettel steht ein Satz. Zeichne ihn, aber schreib kein Wort dazu.';
+
+  @override
+  String get geruecht_2 =>
+      'Der Zettel geht weiter. Wer nur deine Zeichnung sieht, stellt ein, was darauf passiert.';
+
+  @override
+  String get geruecht_3 =>
+      'Den neuen Satz zeichnet wieder jemand, und so weiter. Am Ende wird alles vorgelesen.';
+
+  @override
+  String get geruecht_punkte =>
+      'Kommt ein Teil heil an, gibt es einen Punkt für die Person, die gezeichnet, und einen für die, die geraten hat.';
+
+  @override
+  String geruecht_blatt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Zeichnung mit $n Strichen',
+      one: 'Zeichnung mit 1 Strich',
+      zero: 'Leeres Blatt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get geruecht_stift_nimm => 'Auswählen nimmt den Stift zur Hand';
+
+  @override
+  String get geruecht_stift_auf =>
+      'Pfeile führen den Stift, Auswählen setzt ihn auf';
+
+  @override
+  String get geruecht_stift_ab => 'Auswählen hebt den Stift wieder ab';
+
+  @override
+  String get geruecht_zeichne => 'Zeichne das';
+
+  @override
+  String get geruecht_rate => 'Was ist hier los?';
+
+  @override
+  String geruecht_rate_text(String name) {
+    return 'Das hat $name gezeichnet. Stell ein, was du siehst.';
+  }
+
+  @override
+  String get geruecht_wer => 'Wer?';
+
+  @override
+  String get geruecht_tut => 'Macht was?';
+
+  @override
+  String get geruecht_wo => 'Wo?';
+
+  @override
+  String get geruecht_ab => 'Weitersagen';
+
+  @override
+  String get geruecht_ab_bild => 'Fertig gezeichnet';
+
+  @override
+  String get geruecht_farben => 'Tinte|Rot|Blau|Grün|Gelb|Braun';
+
+  @override
+  String get geruecht_dicken => 'Dünner Stift|Normaler Stift|Breite Kreide';
+
+  @override
+  String get geruecht_zurueck => 'Letzten Strich wegnehmen';
+
+  @override
+  String get geruecht_neu => 'Neues Blatt';
+
+  @override
+  String get geruecht_unterwegs => 'Dein Zettel ist unterwegs';
+
+  @override
+  String geruecht_zettel(int n, int von) {
+    return 'Zettel $n von $von';
+  }
+
+  @override
+  String get geruecht_anfang => 'So fing es an';
+
+  @override
+  String geruecht_malte(String name) {
+    return 'Das hat $name gezeichnet';
+  }
+
+  @override
+  String geruecht_sah(String name) {
+    return 'Und $name sieht darin';
+  }
+
+  @override
+  String geruecht_liest(String name) {
+    return '$name liest vor.';
+  }
+
+  @override
+  String get geruecht_lies => 'Lies laut vor und lass dir Zeit.';
+
+  @override
+  String get geruecht_uebrig_0 => 'Davon stimmt kein Wort mehr.';
+
+  @override
+  String get geruecht_uebrig_1 =>
+      'Ein Teil davon ist wahr. Für ein Gerücht ist das viel.';
+
+  @override
+  String get geruecht_uebrig_2 =>
+      'Fast richtig. Nur ein Teil ist unterwegs verloren gegangen.';
+
+  @override
+  String get geruecht_uebrig_3 =>
+      'Alles heil angekommen. So wird das nie ein Gerücht.';
+
+  @override
+  String get geruecht_wahl => 'Was kommt auf die Titelseite?';
+
+  @override
+  String get geruecht_wahl_text =>
+      'Such eine Zeichnung aus, nur nicht deine eigene. Jede Stimme ist ein Punkt.';
+
+  @override
+  String get geruecht_drucken => 'In den Druck';
+
+  @override
+  String get geruecht_extra => 'Extrablatt';
+
+  @override
+  String get geruecht_zeitung => 'Das steht morgen in der Zeitung';
+
+  @override
+  String get geruecht_nichts =>
+      'Niemand hat etwas gezeichnet. Die Zeitung bleibt heute leer.';
+
+  @override
+  String geruecht_zeichnung(String name) {
+    return 'Zeichnung: $name';
+  }
+
+  @override
+  String get geruecht_wahrheit => 'Berichtigung:';
+
+  @override
+  String geruecht_wahrheit_text(String satz) {
+    return 'Am Anfang hieß es, $satz.';
+  }
+
+  @override
+  String get geruecht_teilen => 'Titelseite verschicken';
+
+  @override
+  String get geruecht_naechste => 'Das nächste Gerücht';
+
+  @override
+  String geruecht_heil(int n, int von) {
+    return '$n von $von Teilen sind heil angekommen.';
+  }
+
+  @override
+  String get geruecht_ehre_hand => 'Die klarste Hand am Stift';
+
+  @override
+  String get geruecht_ehre_auge => 'Das beste Auge für fremde Zeichnungen';
+
+  @override
+  String get geruecht_ehre_titel => 'Liebling der Druckerei';
+
+  @override
+  String get geruecht_mappe => 'Eure Titelseiten';
+
+  @override
+  String get geruecht_zeit => 'Zeit zum Zeichnen';
+
+  @override
+  String geruecht_sekunden(int n) {
+    return '$n Sekunden';
+  }
+
+  @override
+  String get geruecht_ruht_text =>
+      'Für ein Gerücht braucht es mindestens zwei Leute. Sobald wieder jemand da ist, geht es weiter.';
+
+  @override
+  String get geruecht_ein_text =>
+      'Ein einziger Zettel wandert durch alle Hände. Vor jedem Zeichnen und Raten steht, wer das Gerät bekommt.';
+
+  @override
+  String get geruecht_ende => 'Mehr weiß man nicht';
+
+  @override
+  String get geruecht_ende_0 =>
+      'Kaum ein Wort hat den Tisch heil überquert. So entstehen Legenden.';
+
+  @override
+  String get geruecht_ende_1 =>
+      'Einiges ist angekommen, das meiste ist besser geworden.';
+
+  @override
+  String get geruecht_ende_2 =>
+      'Ihr hört gut hin und zeichnet deutlich. Der Laternenbote macht sich Sorgen.';
+
+  @override
+  String get geruecht_ende_3 =>
+      'Fast alles stimmt. Als Klatschrunde seid ihr unbrauchbar, als Zeugen großartig.';
+
+  @override
+  String get geruecht_ruf_schoen => 'Wie schön!';
+
+  @override
+  String get geruecht_ruf_hilfe => 'Ich kann nicht zeichnen!';
+
+  @override
+  String get geruecht_ruf_nein => 'O nein!';
+
+  @override
+  String get geruecht_ruf_klar => 'Das ist doch klar!';
+
+  @override
+  String get geruecht_ruf_pferd => 'Soll das ein Pferd sein?';
+
+  @override
   String get unruh_vorlesen => 'Vorlesen lassen';
 
   @override
@@ -17664,4 +17999,221 @@ class LDe extends L {
   @override
   String get vorhang_du_schweigst =>
       'Was du hinter dem Vorhang gefunden hast, weißt nur du.';
+
+  @override
+  String get start_kasse => 'Was spielen wir?';
+
+  @override
+  String get start_kasse_text =>
+      'Sagt, wie viele ihr seid und wie lange ihr Zeit habt. Kassandra sucht drei Spiele aus.';
+
+  @override
+  String get kasse_titel => 'Die Abendkasse';
+
+  @override
+  String get kasse_schild => 'KASSE';
+
+  @override
+  String get kasse_wer => 'Wie viele seid ihr?';
+
+  @override
+  String get kasse_zeit => 'Wie viel Zeit habt ihr?';
+
+  @override
+  String get kasse_lust => 'Worauf habt ihr Lust?';
+
+  @override
+  String get kasse_leute_1 => 'allein';
+
+  @override
+  String get kasse_leute_2 => 'zu zweit';
+
+  @override
+  String get kasse_leute_3 => 'zu dritt';
+
+  @override
+  String get kasse_leute_4 => 'zu viert';
+
+  @override
+  String get kasse_leute_5 => 'zu fünft';
+
+  @override
+  String get kasse_leute_6 => 'zu sechst';
+
+  @override
+  String get kasse_leute_7 => 'zu siebt';
+
+  @override
+  String get kasse_leute_8 => 'zu acht';
+
+  @override
+  String get kasse_leute_9 => 'neun oder mehr';
+
+  @override
+  String get kasse_zeit_kurz => 'Zehn Minuten';
+
+  @override
+  String get kasse_zeit_stunde => 'Eine Stunde';
+
+  @override
+  String get kasse_zeit_abend => 'Den ganzen Abend';
+
+  @override
+  String get kasse_dauer_kurz => 'ab zehn Minuten';
+
+  @override
+  String get kasse_dauer_stunde => 'etwa eine Stunde';
+
+  @override
+  String get kasse_dauer_abend => 'ein ganzer Abend';
+
+  @override
+  String get kasse_lust_egal => 'Überrasch uns';
+
+  @override
+  String get kasse_lust_knobeln => 'Knobeln';
+
+  @override
+  String get kasse_lust_erzaehlen => 'Eine Geschichte';
+
+  @override
+  String get kasse_lust_lachen => 'Lachen';
+
+  @override
+  String get kasse_lust_schleichen => 'Schleichen';
+
+  @override
+  String get kasse_lust_lauschen => 'Lauschen';
+
+  @override
+  String get kasse_womit_eins => 'Ein Gerät für alle';
+
+  @override
+  String get kasse_womit_jeder => 'Jeder am eigenen';
+
+  @override
+  String get kasse_turnier => 'Reihum an den Schrank, und jede Runde zählt.';
+
+  @override
+  String get kasse_andere => 'Andere Karten';
+
+  @override
+  String get kasse_einlass => 'Einlass';
+
+  @override
+  String get kasse_spruch_hallo =>
+      'Guten Abend! Sagt mir drei Dinge, und ich suche euch die Karten heraus.';
+
+  @override
+  String get kasse_spruch_allein =>
+      'Ein einzelner Platz? Da sitzt man am besten. Niemand raschelt.';
+
+  @override
+  String get kasse_spruch_zwei =>
+      'Zwei Plätze nebeneinander. Ich frage nicht weiter.';
+
+  @override
+  String get kasse_spruch_drei =>
+      'Drei Leute. Einer irrt sich immer, da fällt das kaum auf.';
+
+  @override
+  String get kasse_spruch_vier =>
+      'Eine schöne Runde. Bitte nicht alle gleichzeitig jemanden beschuldigen.';
+
+  @override
+  String get kasse_spruch_sechs =>
+      'So viele? Dann reiße ich die Karten lieber einzeln ab.';
+
+  @override
+  String get kasse_spruch_acht => 'Acht! Ich sage der Garderobe Bescheid.';
+
+  @override
+  String get kasse_spruch_viele => 'Neun oder mehr. Ich hole die Klappstühle.';
+
+  @override
+  String get kasse_spruch_jeder =>
+      'Jeder mit eigenem Telefon. Aber im Saal bitte leise stellen.';
+
+  @override
+  String get kasse_spruch_eins =>
+      'Ein Gerät für alle. Wer gerade nicht dran ist, schaut an die Decke.';
+
+  @override
+  String get kasse_spruch_kurz =>
+      'Zehn Minuten. Dafür zieht man nicht einmal den Mantel aus.';
+
+  @override
+  String get kasse_spruch_stunde =>
+      'Eine Stunde. Genau so lange bleibt mein Kakao warm.';
+
+  @override
+  String get kasse_spruch_abend =>
+      'Den ganzen Abend! Dann mache ich das Licht im Foyer gar nicht erst aus.';
+
+  @override
+  String get kasse_spruch_egal =>
+      'Ich weiß schon, was ihr nehmt. Mir glaubt nur nie einer.';
+
+  @override
+  String get kasse_spruch_knobeln =>
+      'Knobeln also. Den Bleistift hätte ich nachher gern zurück.';
+
+  @override
+  String get kasse_spruch_erzaehlen =>
+      'Eine Geschichte. Setzt euch bequem, es wird spät.';
+
+  @override
+  String get kasse_spruch_lachen =>
+      'Gelacht wird hier ab Reihe drei. Vorne sitzen die Kritiker.';
+
+  @override
+  String get kasse_spruch_schleichen =>
+      'Schleichen, ja? Dann habe ich euch nie gesehen.';
+
+  @override
+  String get kasse_spruch_lauschen =>
+      'Zum Lauschen sind die Plätze an der Wand die besten.';
+
+  @override
+  String get kasse_spruch_neu1 =>
+      'Nicht das Richtige? Ich habe noch mehr in der Schublade.';
+
+  @override
+  String get kasse_spruch_neu2 =>
+      'Die hätte ich auch genommen. Aber bitte, hier sind andere.';
+
+  @override
+  String get kasse_bunt_reihum =>
+      'Philomena Samt sagt an, und das Gerät wandert reihum.';
+
+  @override
+  String get kasse_dose => 'Die Keksdose';
+
+  @override
+  String kasse_dose_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n Abschnitte, keiner weggeworfen. Tippt einen an, und es geht noch einmal hinein.',
+      one: 'Ein Abschnitt liegt schon drin. Tippt ihn an, und es geht noch einmal hinein.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kasse_zusammen =>
+      'Ihr ermittelt zusammen, und das Spiel spielt die Gäste.';
+
+  @override
+  String abend_personen_dazu(int n) {
+    return 'Dazu ermittelt eine Person. Zusammen seid ihr $n.';
+  }
+
+  @override
+  String get kasse_nochmal => 'Noch einmal spielen';
+
+  @override
+  String get kasse_spruch_wieder =>
+      'Da seid ihr ja wieder! Euer Abschnitt liegt in der Keksdose, bei den anderen.';
 }

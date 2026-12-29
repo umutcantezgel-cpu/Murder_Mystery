@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import '../app/einmal.dart';
 import '../ohrenzeuge/band.dart' show Satz;
 import '../ohrenzeuge/wuerfel.dart' show Glueck;
 import '../puppenhaus/tage.dart';
@@ -45,8 +46,8 @@ class Kurzbuch {
   /// Sätze, die in jeden Fall passen, nach ihrer Art (`nacht`, `herein`, `grund stock`, `vor 3` …).
   final Map<String, List<Rede>> _becken;
 
-  static Future<Kurzbuch>? _alles;
-  static Future<Kurzbuch> laden([AssetBundle? b]) => _alles ??= (b ?? rootBundle).loadString('content/auf_sendung/kurz.txt').then(lies);
+  static final _alles = Einmal<Kurzbuch>();
+  static Future<Kurzbuch> laden([AssetBundle? b]) => _alles.hole(() => (b ?? rootBundle).loadString('content/auf_sendung/kurz.txt').then(lies));
 
   /// Nummern ab hier gehören den kurzen Folgen; darunter liegen die zehn großen.
   static const _tage = 1000000, _lose = 2000000;

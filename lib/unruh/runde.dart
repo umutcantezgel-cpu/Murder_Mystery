@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -9,6 +8,7 @@ import '../alibi/gemeinsam/am_tisch.dart';
 import '../alibi/gemeinsam/leiste.dart';
 import '../alibi/teile.dart' show Tischseite;
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart' show FolgtRunde;
 import '../klang/klang.dart';
@@ -65,7 +65,7 @@ class UnruhrundeTisch extends StatefulWidget {
   State<UnruhrundeTisch> createState() => UnruhrundeTischState();
 }
 
-class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<UnruhrundeTisch, Hausabend> {
+class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<UnruhrundeTisch>, AmTisch<UnruhrundeTisch, Hausabend> {
   @override
   Ermittlungsrunde get runde => widget.runde;
   @override
@@ -105,10 +105,12 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
       _v = v;
       setzDich();
     } else {
-      unawaited(Unruhvorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _v = v);
-        if (mounted) setzDich();
-      }));
+      hole(() async {
+        final v = await Unruhvorrat.laden(sprache.value);
+        if (!mounted) return;
+        setState(() => _v = v);
+        setzDich();
+      });
     }
   }
 
@@ -193,7 +195,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
 
   @override
   Widget build(BuildContext context) {
-    if (_v == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
+    if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
     final t = tisch, m = t.mannschaft(meineId);
     if (t.phase == Abendstand.laeuft && m != null && !t.andereFassung) {
       return Schranktisch(

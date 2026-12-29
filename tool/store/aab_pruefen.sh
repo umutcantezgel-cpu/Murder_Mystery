@@ -30,8 +30,10 @@ unzip -v "$aab" | awk '
       printf "Download auf %s: etwa %.0f MB\n", abi, mb
       if (mb > groesste) groesste = mb
     }
-    if (groesste > 200) { print "Über 200 MB nimmt Google Play das Paket nicht an. Musik und Stimmen sind der größte Teil, siehe pubspec.yaml." > "/dev/stderr"; exit 1 }
-    if (groesste > 190) print "::warning::Nur noch " int(200 - groesste) " MB bis zur Grenze von Google Play (200 MB)."
+    # Grenze für das Basismodul: 500 MB (https://support.google.com/googleplay/android-developer/answer/9859372, nachgelesen
+    # am 25.12.2026, früher 200). Ab 200 MB fragt Google Play bei mobilen Daten nach, ob man wirklich laden will.
+    if (groesste > 500) { print "Über 500 MB nimmt Google Play das Basismodul nicht an. Musik und Stimmen sind der größte Teil, siehe pubspec.yaml." > "/dev/stderr"; exit 1 }
+    if (groesste > 200) print "::warning::Über 200 MB: Google Play fragt bei mobilen Daten nach, ob man so viel laden will."
   }'
 arbeit="$(mktemp -d)"
 unzip -q "$aab" 'base/lib/*' -d "$arbeit"

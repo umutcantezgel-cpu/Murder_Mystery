@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/wartebild.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
@@ -60,7 +61,7 @@ class JagdHaus extends StatefulWidget {
 
 enum _Teil { vor, spiel, nach, ende }
 
-class _JagdHausState extends State<JagdHaus> {
+class _JagdHausState extends State<JagdHaus> with Inhaltholer<JagdHaus> {
   Peilbuch? _buch;
   Kapitelstimme _stimme = Kapitelstimme.stumm('peilwagen');
   Spielart? _art;
@@ -74,7 +75,7 @@ class _JagdHausState extends State<JagdHaus> {
   @override
   void initState() {
     super.initState();
-    unawaited(_lade());
+    hole(_lade);
   }
 
   @override
@@ -183,7 +184,7 @@ class _JagdHausState extends State<JagdHaus> {
 
   Widget _inhalt(BuildContext context) {
     final b = _buch, l = L.of(context), t = _tisch;
-    if (b == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (b == null) return wartebild(() => context.go(widget.zurueck));
     final a = _art;
     if (a == null || t == null) return _uebersicht(context, b);
     final fall = a is Fallart ? a.fall : null;
