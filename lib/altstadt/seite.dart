@@ -28,6 +28,7 @@ import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'faelle.dart';
 import 'fallblatt.dart';
+import 'gespraechsbuehne.dart';
 import 'jpeg.dart';
 import 'karte.dart';
 import 'kanal.dart';
@@ -502,6 +503,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       auf(Auflagenart.keine);
       return KeyEventResult.handled;
     }
+    if (auflage == Auflagenart.gespraech && e is KeyDownEvent) {
+      final nr = (e.character?.codeUnitAt(0) ?? 0) - 0x31, g = _gespraech!;
+      if (nr < 0 || nr >= g.antworten.length || _zeile + 1 < g.zeilen.length) return KeyEventResult.ignored;
+      rede(g.antworten[nr].wahl());
+      return KeyEventResult.handled;
+    }
     if (!_frei || e is KeyUpEvent) return KeyEventResult.ignored;
     if (_karte!.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
@@ -823,81 +830,76 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     }
     wer ??= g.zeilen.map((x) => x.wer).where((w) => _person(w) != null).firstOrNull ?? _letzter;
     _letzter = wer;
-    final person = wer == null ? null : _person(wer), spricht = z?.wer == wer;
+    final person = wer == null ? null : _person(wer);
     final name = z == null || z.wer.isEmpty ? null : (z.wer == 'ich' ? l.beschattung_du : _person(z.wer)?.$1);
-    final schmal = MediaQuery.sizeOf(context).width < 560, bild = schmal ? 92.0 : 148.0;
-    return _tafelRahmen(key: ValueKey(('gespraech', identityHashCode(g), fertig)), unten: true, breite: 780, [
-      GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: fertig && g.antworten.isNotEmpty ? null : _weiterReden,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (person != null) ...[
-              ExcludeSemantics(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(MMass.r10),
-                  child: ColoredBox(
-                    color: f.flaecheHoch,
-                    child: AnimatedOpacity(
-                      opacity: spricht ? 1 : 0.6,
-                      duration: MBewegung.schnell(context),
-                      child: ListenableBuilder(
-                        listenable: _stimmen,
-                        builder: (_, _) => LebendesPortrait(key: ValueKey(wer), look: person.$2, size: bild, spricht: spricht && _stimmen.redet(_wessen(z!.wer), z.text), kante: f.akzent, accent: f.akzent),
-                      ),
-                    ),
-                  ),
-                ),
+    final groesse = MediaQuery.sizeOf(context), schmal = groesse.width < 560, flach = groesse.height < 480, waehlt = fertig && g.antworten.isNotEmpty;
+    final zeile = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (name != null) Text(name, style: t.zwischentitel.copyWith(color: z!.wer == 'ich' ? f.papier : f.akzentHell)),
+        const SizedBox(height: MMass.s4),
+        if (z != null)
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              z.text,
+              key: ValueKey(z),
+              style: MRohSchrift.erzaehler.copyWith(
+                color: name == null ? f.papierLeise : f.papier,
+                fontSize: schmal ? 18 : 22,
+                height: 1.38,
+                fontStyle: name == null ? MKlareSchrift.kursive : FontStyle.normal,
               ),
-              const SizedBox(width: MMass.s16),
-            ],
-            Expanded(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: bild),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+          ),
+        if (fertig && g.schatten != null) ...[const SizedBox(height: MMass.s12), Align(alignment: Alignment.centerLeft, child: Schattenriss(g.schatten!, groesse: schmal ? 132 : 170, leben: leben!))],
+      ],
+    );
+    return Gespraechsbuehne(
+      gegenueber: person?.$2,
+      wer: wer,
+      ich: _karte!.detektivAussehen ?? const LookDef(),
+      dran: z?.wer == 'ich' ? Redner.ich : (z != null && z.wer.isNotEmpty ? Redner.er : Redner.niemand),
+      waehlt: waehlt,
+      spricht: (_stimmen, () => z != null && _stimmen.redet(_wessen(z.wer), z.text)),
+      fokus: (identityHashCode(g), fertig),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: waehlt ? null : _weiterReden,
+            child: ConstrainedBox(constraints: BoxConstraints(minHeight: flach ? 58 : (schmal ? 104 : 124)), child: zeile),
+          ),
+          const SizedBox(height: MMass.s16),
+          if (!fertig || g.antworten.isEmpty)
+            MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiterReden)
+          else
+            // Quer auf dem Handy stehen je zwei Antworten nebeneinander, sonst bliebe kein Platz für die Gesichter.
+            for (var i = 0; i < g.antworten.length; i += flach ? 2 : 1)
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s8),
+                child: Row(
                   children: [
-                    if (name != null) Text(name, style: t.zwischentitel.copyWith(color: z!.wer == 'ich' ? f.papier : f.akzentHell)),
-                    const SizedBox(height: MMass.s4),
-                    if (z != null)
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          z.text,
-                          key: ValueKey(z),
-                          style: MRohSchrift.erzaehler.copyWith(
-                            color: name == null ? f.papierLeise : f.papier,
-                            fontSize: schmal ? 18 : 21,
-                            height: 1.38,
-                            fontStyle: name == null ? MKlareSchrift.kursive : FontStyle.normal,
-                          ),
-                        ),
-                      ),
-                    if (fertig && g.schatten != null) ...[const SizedBox(height: MMass.s12), Schattenriss(g.schatten!, groesse: schmal ? 132 : 170, leben: leben!)],
+                    Expanded(child: _antwort(g.antworten[i], i)),
+                    if (flach && i + 1 < g.antworten.length) ...[const SizedBox(width: MMass.s8), Expanded(child: _antwort(g.antworten[i + 1], i + 1))],
                   ],
                 ),
               ),
-            ),
-          ],
-        ),
+        ],
       ),
-      const SizedBox(height: MMass.s16),
-      if (!fertig || g.antworten.isEmpty)
-        MKnopf(key: const ValueKey('gespraech-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, taste: 'E', onPressed: _weiterReden)
-      else
-        for (final (i, a) in g.antworten.indexed)
-          Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s8),
-            child: Row(
-              children: [
-                if (a.sache case final s?) Padding(padding: const EdgeInsets.only(right: MMass.s8), child: ImLicht(s.was, farbe: s.farbe, hoehe: 46)),
-                Expanded(child: MKnopf(key: ValueKey('antwort-$i'), text: a.text, breit: true, ganzeWorte: true, art: a.leise ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: () => rede(a.wahl()))),
-              ],
-            ),
-          ),
-    ]);
+    );
   }
+
+  Widget _antwort(Antwort a, int i) => Row(
+    children: [
+      if (a.sache case final s?) Padding(padding: const EdgeInsets.only(right: MMass.s8), child: ImLicht(s.was, farbe: s.farbe, hoehe: 46)),
+      Expanded(
+        child: MKnopf(key: ValueKey('antwort-$i'), text: a.text, breit: true, ganzeWorte: true, art: a.leise ? MKnopfArt.zweit : MKnopfArt.haupt, taste: '${i + 1}', onPressed: () => rede(a.wahl())),
+      ),
+    ],
+  );
 
   String? _letzter;
 
