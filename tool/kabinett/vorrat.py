@@ -96,6 +96,7 @@ FAECHER = {
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
+    'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
     'landkarte': (['Die verblasste Karte', 'The faded map'], ['Wo der Zug fährt, kommt die Farbe zurück.', 'Wherever the train goes, the colour comes back.'], 'plan', '7A8A4E'),
     'stoppuhr': (['Alle zu spät', 'All of them late'], ['Drücken, wenn es schlägt. Und dann noch einmal.', 'Press when it strikes. And then once more.'], 'uhr', '3F6C78'),
@@ -900,6 +901,35 @@ AUFGABEN['landkarte'] = dict(
         kirche=dict(text=['Turm: Kirche', 'Tower: church'], da=[['Sie schlägt. Auf dieser Karte ist es immer genau jetzt.', 'It strikes. On this map it is always exactly now.'], ['Der Hahn auf dem Turm zeigt nach Norden. Er zeigt immer nach Norden.', 'The weathercock on the tower points north. It always points north.']]),
         hirsch=dict(text=['Geweih: Wildwechsel', 'Antlers: deer crossing'], da=[['Er steht ganz still, damit man ihn gut zeichnen kann.', 'It stands quite still so that it is easy to draw.'], ['Er sieht dich an. Du bist auf seiner Karte nicht eingezeichnet.', 'It looks at you. You are not marked on its map.']]),
     ),
+)
+
+AUFGABEN['kerbzettel'] = dict(
+    titel=[['Kante an Kante', 'Edge to edge'], ['Ein Satz in Stücken', 'A sentence in pieces'], ['Wer hat das zerschnitten?', 'Who cut this up?']],
+    auftrag=['Leg den Bogen zusammen, bis alle Wellen passen.', 'Put the sheet together until all the waves match.'],
+    jahr=['Leg den Bogen zusammen und finde das Alter jedes Stücks.', 'Put the sheet together, then find the age of each piece.'],
+    hilfen=[['Jeder Rand hat an einer Stelle einen Zacken, und den gibt es nur einmal.', 'Every edge has one spike somewhere, and there is only one like it.'], ['Glatte Ränder gehören nach außen, auch der gedruckte Rahmen.', 'Straight edges go on the outside, and so does the printed border.'], ['Papier wird am Licht gelb. Über dem richtigen Papier sieht man das Loch nicht mehr.', 'Paper turns yellow in the light. Over the right paper you can’t see the hole any more.']],
+    ende=[['Zusammen ergibt es Sinn. Das ist bei Papier wie bei Leuten.', 'Put together, it makes sense. Paper is like people that way.'], ['Hugo legt sich genau in die Mitte. Jetzt hält es auch ohne Kleber.', 'Hugo lies down right in the middle. Now it holds without glue.'], ['Das Tuch bleibt liegen, falls noch jemand mit einem Stück kommt.', 'The cloth stays where it is, in case somebody turns up with another piece.']],
+    start=[['{A} hat die Stücke in einer Keksdose gefunden, zwischen zwei Keksen.', '{A} found the pieces in a biscuit tin, between two biscuits.'], ['{A} schüttelt einen Umschlag aus. Es rieselt Papier.', '{A} shakes out an envelope. It snows paper.'], ['„Das war mal ein Satz“, sagt {A}. „Ein guter sogar.“', '“That used to be a sentence,” says {A}. “Quite a good one.”']],
+    zuerst=[['Das hier lag schon offen da, als sonst noch niemand danach gesucht hat.', 'This one was already lying in the open when nobody was looking for it yet.'], ['Damit fing es an. Ein Stück, und kein Mensch wusste, wovon.', 'That is how it began. One piece, and nobody knew of what.']],
+    # Je Satz die Stücke, erst zu dritt, dann zu viert und zu sechst
+    drei=[
+        [['Der Kuchen', 'war für', 'alle da.'], ['There was', 'cake for', 'everyone.']],
+        [['Bitte nicht', 'den Hund', 'wecken.'], ['Please do', 'not wake', 'the dog.']],
+        [['Wer fragt,', 'bekommt', 'Kekse.'], ['Those who', 'ask will', 'get biscuits.']],
+        [['Der Schlüssel', 'liegt unter', 'der Ente.'], ['The key', 'is under', 'the duck.']],
+    ],
+    vier=[
+        [['Ich komme', 'heute später,', 'aber mit', 'Suppe.'], ['I will be', 'late today,', 'but I will', 'bring soup.']],
+        [['Die Katze', 'gehört uns', 'nicht, aber', 'sie bleibt.'], ['The cat is', 'not ours,', 'but she', 'is staying.']],
+        [['Es war gar', 'kein Geist,', 'es war', 'der Kessel.'], ['It was not', 'a ghost', 'at all. It was', 'the boiler.']],
+        [['Tante Hilde', 'schnarcht nicht,', 'sie denkt', 'nur laut.'], ['Aunt Hilde', 'never snores,', 'she just', 'thinks aloud.']],
+    ],
+    sechs=[
+        [['Wer das', 'hier findet,', 'ist herzlich', 'eingeladen,', 'Sonntag um', 'drei.'], ['Whoever', 'finds this', 'is warmly', 'invited,', 'Sunday at', 'three.']],
+        [['Ich habe die', 'Marmelade', 'gegessen,', 'und ich', 'würde es', 'wieder tun.'], ['I ate', 'all of', 'the jam,', 'and I', 'would do', 'it again.']],
+        [['Der Nachbar', 'übt Trompete,', 'und seit', 'gestern', 'klingt es', 'nach Musik.'], ['The neighbour', 'plays the', 'trumpet, and', 'since last', 'night it is', 'almost music.']],
+        [['Falls es', 'regnet, steht', 'der Schirm', 'dort, wo er', 'immer steht:', 'bei dir.'], ['If it rains,', 'the umbrella', 'is where it', 'always is:', 'at your', 'place.']],
+    ],
 )
 
 AUFGABEN['scherenschnitt'] = dict(

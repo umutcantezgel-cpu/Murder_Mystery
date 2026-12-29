@@ -27113,6 +27113,72 @@ abstract class L {
   /// **'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.'**
   String get handgriff_scherenschnitt_tipp;
 
+  /// Ein in Wellen zerschnittenes Papier zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den zerschnittenen Bogen wieder zusammen.'**
+  String get handgriff_kerbzettel_auftrag;
+
+  /// Lose Papierstücke liegen auf einem Tuch
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Stück an seinen Platz. Antippen dreht es.'**
+  String get handgriff_kerbzettel_los;
+
+  /// Ein Papierstück liegt am falschen Platz
+  ///
+  /// In de, this message translates to:
+  /// **'Hier greifen die Wellen nicht ineinander.'**
+  String get handgriff_kerbzettel_passtnicht;
+
+  /// Ein Papierstück liegt am richtigen Platz, aber verdreht
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh es erst richtig herum. Antippen genügt.'**
+  String get handgriff_kerbzettel_verdreht;
+
+  /// Ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch und eine Jahreszahl
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.'**
+  String get handgriff_kerbzettel_faecher;
+
+  /// Das Papier ist älter als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu hell. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_hell;
+
+  /// Das Papier ist jünger als das Blatt aus dem Fächer
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt ist zu dunkel. Man sieht das Loch noch.'**
+  String get handgriff_kerbzettel_dunkel;
+
+  /// Steht statt einer Jahreszahl auf einem Blatt des Fächers, höchstens sechs Buchstaben
+  ///
+  /// In de, this message translates to:
+  /// **'jetzt'**
+  String get handgriff_kerbzettel_jetzt;
+
+  /// Alle Stücke liegen richtig
+  ///
+  /// In de, this message translates to:
+  /// **'So gehört es zusammen.'**
+  String get handgriff_kerbzettel_ganz;
+
+  /// Tipp beim Zusammenlegen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.'**
+  String get handgriff_kerbzettel_tipp;
+
+  /// Tipp beim Vergleichen der Papierfarbe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.'**
+  String get handgriff_kerbzettel_tippfarbe;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

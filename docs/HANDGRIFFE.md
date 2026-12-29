@@ -1014,6 +1014,22 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `kerbzettel`: in Wellen zerschnitten
+
+Ein alter Bogen, in Wellen zerschnitten, liegt auf einem weißen Tuch. Jeder Schnitt hat an einer Stelle einen Zacken, den es nur dort gibt. Man zieht
+die losen Stücke an ihren Platz und dreht sie durch Antippen. Mit `jahre` kommt danach ein Fächer aus gefärbtem Papier, jedes Blatt hat ein Loch: Papier
+wird gelb, sobald Licht daran kommt, und über Papier von genau derselben Farbe sieht man das Loch nicht mehr. So bekommt jedes Stück sein Jahr. Am
+Ende geht das Licht aus, die Jahre laufen, und jedes Stück leuchtet auf, wenn es gefunden wird. Regeln: `kerbzettel_spiel.dart`, Bilder:
+`bild/kerbzettel.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `stuecke` | zwei bis neun, von links oben: `text` steht darauf, `sagt` denkt man beim Anlegen, `jahr`: seit wann es am Licht ist (`0`: erst jetzt), `dazu` denkt man, wenn man das Jahr kennt |
+| `spalten`, `lose` | wie viele Stücke nebeneinander gehören, und wie viele (die letzten) noch lose sind, sonst alle |
+| `rest`, `wappen`, `gerade` | rechts und unten geht der Bogen noch weiter; auf dem ersten Stück ein Wappen; nichts ist verdreht |
+| `jahre` | freiwillig, die Blätter des Fächers vom ältesten zum neuesten, mit Kommas: `1891,1909,1927,0` |
+| `anfang`, `faecher`, `ganz`, `zuerst`, `zuletzt` | am Anfang, wenn der Fächer kommt, ohne Fächer am Ende, und wenn das erste und das letzte Jahr erreicht ist |
+
 ## `scherenschnitt`: in einem Zug
 
 Ein Bogen schwarzes Papier, darauf mit weißem Stift ein Umriss, und eine Schere. Man fasst sie an und fährt einmal herum. Die Klingen folgen dem

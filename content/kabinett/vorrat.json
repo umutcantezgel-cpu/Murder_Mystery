@@ -1038,6 +1038,18 @@
    "was": "stiefelspur",
    "farbe": "4A5E92"
   },
+  "kerbzettel": {
+   "name": [
+    "Der zerschnittene Bogen",
+    "The cut-up sheet"
+   ],
+   "text": [
+    "In Wellen zerschnitten, und nur eine Kante passt.",
+    "Cut in waves, and only one edge fits."
+   ],
+   "was": "halbblatt",
+   "farbe": "6E5A3C"
+  },
   "scherenschnitt": {
    "name": [
     "In einem Zug",
@@ -9580,6 +9592,264 @@
      ]
     }
    }
+  },
+  "kerbzettel": {
+   "titel": [
+    [
+     "Kante an Kante",
+     "Edge to edge"
+    ],
+    [
+     "Ein Satz in Stücken",
+     "A sentence in pieces"
+    ],
+    [
+     "Wer hat das zerschnitten?",
+     "Who cut this up?"
+    ]
+   ],
+   "auftrag": [
+    "Leg den Bogen zusammen, bis alle Wellen passen.",
+    "Put the sheet together until all the waves match."
+   ],
+   "jahr": [
+    "Leg den Bogen zusammen und finde das Alter jedes Stücks.",
+    "Put the sheet together, then find the age of each piece."
+   ],
+   "hilfen": [
+    [
+     "Jeder Rand hat an einer Stelle einen Zacken, und den gibt es nur einmal.",
+     "Every edge has one spike somewhere, and there is only one like it."
+    ],
+    [
+     "Glatte Ränder gehören nach außen, auch der gedruckte Rahmen.",
+     "Straight edges go on the outside, and so does the printed border."
+    ],
+    [
+     "Papier wird am Licht gelb. Über dem richtigen Papier sieht man das Loch nicht mehr.",
+     "Paper turns yellow in the light. Over the right paper you can’t see the hole any more."
+    ]
+   ],
+   "ende": [
+    [
+     "Zusammen ergibt es Sinn. Das ist bei Papier wie bei Leuten.",
+     "Put together, it makes sense. Paper is like people that way."
+    ],
+    [
+     "Hugo legt sich genau in die Mitte. Jetzt hält es auch ohne Kleber.",
+     "Hugo lies down right in the middle. Now it holds without glue."
+    ],
+    [
+     "Das Tuch bleibt liegen, falls noch jemand mit einem Stück kommt.",
+     "The cloth stays where it is, in case somebody turns up with another piece."
+    ]
+   ],
+   "start": [
+    [
+     "{A} hat die Stücke in einer Keksdose gefunden, zwischen zwei Keksen.",
+     "{A} found the pieces in a biscuit tin, between two biscuits."
+    ],
+    [
+     "{A} schüttelt einen Umschlag aus. Es rieselt Papier.",
+     "{A} shakes out an envelope. It snows paper."
+    ],
+    [
+     "„Das war mal ein Satz“, sagt {A}. „Ein guter sogar.“",
+     "“That used to be a sentence,” says {A}. “Quite a good one.”"
+    ]
+   ],
+   "zuerst": [
+    [
+     "Das hier lag schon offen da, als sonst noch niemand danach gesucht hat.",
+     "This one was already lying in the open when nobody was looking for it yet."
+    ],
+    [
+     "Damit fing es an. Ein Stück, und kein Mensch wusste, wovon.",
+     "That is how it began. One piece, and nobody knew of what."
+    ]
+   ],
+   "drei": [
+    [
+     [
+      "Der Kuchen",
+      "war für",
+      "alle da."
+     ],
+     [
+      "There was",
+      "cake for",
+      "everyone."
+     ]
+    ],
+    [
+     [
+      "Bitte nicht",
+      "den Hund",
+      "wecken."
+     ],
+     [
+      "Please do",
+      "not wake",
+      "the dog."
+     ]
+    ],
+    [
+     [
+      "Wer fragt,",
+      "bekommt",
+      "Kekse."
+     ],
+     [
+      "Those who",
+      "ask will",
+      "get biscuits."
+     ]
+    ],
+    [
+     [
+      "Der Schlüssel",
+      "liegt unter",
+      "der Ente."
+     ],
+     [
+      "The key",
+      "is under",
+      "the duck."
+     ]
+    ]
+   ],
+   "vier": [
+    [
+     [
+      "Ich komme",
+      "heute später,",
+      "aber mit",
+      "Suppe."
+     ],
+     [
+      "I will be",
+      "late today,",
+      "but I will",
+      "bring soup."
+     ]
+    ],
+    [
+     [
+      "Die Katze",
+      "gehört uns",
+      "nicht, aber",
+      "sie bleibt."
+     ],
+     [
+      "The cat is",
+      "not ours,",
+      "but she",
+      "is staying."
+     ]
+    ],
+    [
+     [
+      "Es war gar",
+      "kein Geist,",
+      "es war",
+      "der Kessel."
+     ],
+     [
+      "It was not",
+      "a ghost",
+      "at all. It was",
+      "the boiler."
+     ]
+    ],
+    [
+     [
+      "Tante Hilde",
+      "schnarcht nicht,",
+      "sie denkt",
+      "nur laut."
+     ],
+     [
+      "Aunt Hilde",
+      "never snores,",
+      "she just",
+      "thinks aloud."
+     ]
+    ]
+   ],
+   "sechs": [
+    [
+     [
+      "Wer das",
+      "hier findet,",
+      "ist herzlich",
+      "eingeladen,",
+      "Sonntag um",
+      "drei."
+     ],
+     [
+      "Whoever",
+      "finds this",
+      "is warmly",
+      "invited,",
+      "Sunday at",
+      "three."
+     ]
+    ],
+    [
+     [
+      "Ich habe die",
+      "Marmelade",
+      "gegessen,",
+      "und ich",
+      "würde es",
+      "wieder tun."
+     ],
+     [
+      "I ate",
+      "all of",
+      "the jam,",
+      "and I",
+      "would do",
+      "it again."
+     ]
+    ],
+    [
+     [
+      "Der Nachbar",
+      "übt Trompete,",
+      "und seit",
+      "gestern",
+      "klingt es",
+      "nach Musik."
+     ],
+     [
+      "The neighbour",
+      "plays the",
+      "trumpet, and",
+      "since last",
+      "night it is",
+      "almost music."
+     ]
+    ],
+    [
+     [
+      "Falls es",
+      "regnet, steht",
+      "der Schirm",
+      "dort, wo er",
+      "immer steht:",
+      "bei dir."
+     ],
+     [
+      "If it rains,",
+      "the umbrella",
+      "is where it",
+      "always is:",
+      "at your",
+      "place."
+     ]
+    ]
+   ]
   },
   "scherenschnitt": {
    "titel": [

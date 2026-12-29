@@ -16843,6 +16843,48 @@ class LDe extends L {
       'Die Schere zeigt, wohin es geht. Lass den Finger auf dem Papier.';
 
   @override
+  String get handgriff_kerbzettel_auftrag =>
+      'Leg den zerschnittenen Bogen wieder zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_los =>
+      'Zieh ein Stück an seinen Platz. Antippen dreht es.';
+
+  @override
+  String get handgriff_kerbzettel_passtnicht =>
+      'Hier greifen die Wellen nicht ineinander.';
+
+  @override
+  String get handgriff_kerbzettel_verdreht =>
+      'Dreh es erst richtig herum. Antippen genügt.';
+
+  @override
+  String get handgriff_kerbzettel_faecher =>
+      'Halt ein Blatt über ein Stück. Beim richtigen siehst du das Loch nicht mehr.';
+
+  @override
+  String get handgriff_kerbzettel_hell =>
+      'Das Blatt ist zu hell. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_dunkel =>
+      'Das Blatt ist zu dunkel. Man sieht das Loch noch.';
+
+  @override
+  String get handgriff_kerbzettel_jetzt => 'jetzt';
+
+  @override
+  String get handgriff_kerbzettel_ganz => 'So gehört es zusammen.';
+
+  @override
+  String get handgriff_kerbzettel_tipp =>
+      'Dieses Stück gehört dorthin, wo es leuchtet. Dreh es, bis sein Rand passt.';
+
+  @override
+  String get handgriff_kerbzettel_tippfarbe =>
+      'Dieses Blatt hat dieselbe Farbe wie das Papier darüber.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

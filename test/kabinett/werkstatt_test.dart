@@ -20,6 +20,7 @@ import 'package:mordakte/handgriffe/locken_spiel.dart';
 import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
+import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/scherenmotive.dart';
 import 'package:mordakte/handgriffe/sterne_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
@@ -301,6 +302,16 @@ void main() {
       }
     }
     expect({for (final (_, _, szene) in alle('scherenschnitt')) szene['motiv']}, {...Scherenmotiv.alle.keys}..remove('hedda'));
+    for (final (stufe, _, szene) in alle('kerbzettel')) {
+      final s = KerbSpiel(szene);
+      expect(s.mitJahren, stufe > 2);
+      expect(s.stuecke.every((x) => stufe < 3 || s.jahre.contains(x.jahr)), isTrue);
+      if (stufe > 2) expect(s.stationen.length, 3);
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+      }
+      expect(s.geschafft, isTrue);
+    }
     for (final (_, _, szene) in alle('stoppuhr')) {
       final s = StoppuhrSpiel(szene), abstand = s.werk(s.wem).nach - s.werk(s.von).nach;
       expect(s.werke.map((w) => w.nach).toSet().length, s.werke.length, reason: 'Jede geht verschieden spät.');

@@ -16791,6 +16791,48 @@ class LEn extends L {
       'The scissors point the way. Keep your finger on the paper.';
 
   @override
+  String get handgriff_kerbzettel_auftrag =>
+      'Put the cut-up sheet back together.';
+
+  @override
+  String get handgriff_kerbzettel_los =>
+      'Drag a piece to its place. Tap to turn it.';
+
+  @override
+  String get handgriff_kerbzettel_passtnicht =>
+      'The waves don’t fit together here.';
+
+  @override
+  String get handgriff_kerbzettel_verdreht =>
+      'Turn it the right way round first. A tap will do.';
+
+  @override
+  String get handgriff_kerbzettel_faecher =>
+      'Hold a leaf over a piece. With the right one you can’t see the hole any more.';
+
+  @override
+  String get handgriff_kerbzettel_hell =>
+      'That leaf is too light. You can still see the hole.';
+
+  @override
+  String get handgriff_kerbzettel_dunkel =>
+      'That leaf is too dark. You can still see the hole.';
+
+  @override
+  String get handgriff_kerbzettel_jetzt => 'now';
+
+  @override
+  String get handgriff_kerbzettel_ganz => 'That is how it belongs together.';
+
+  @override
+  String get handgriff_kerbzettel_tipp =>
+      'This piece belongs where it glows. Turn it until its edge fits.';
+
+  @override
+  String get handgriff_kerbzettel_tippfarbe =>
+      'This leaf has the same colour as the paper above it.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

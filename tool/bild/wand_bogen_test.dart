@@ -73,6 +73,7 @@ import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/faehrte.dart';
 import 'package:mordakte/handgriffe/bild/landkarte.dart';
 import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
+import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
 import 'package:mordakte/handgriffe/faehrte.dart';
@@ -81,6 +82,8 @@ import 'package:mordakte/handgriffe/landkarte.dart';
 import 'package:mordakte/handgriffe/landkarte_spiel.dart';
 import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
+import 'package:mordakte/handgriffe/kerbzettel.dart';
+import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
 import 'package:mordakte/handgriffe/stoppuhr.dart';
 import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischdecken.dart';
@@ -944,6 +947,56 @@ void main() {
         await _bild(t, '${id}_05');
         await _ruhe(t, 90);
         await _bild(t, '${id}_06');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kerbzettel') {
+        final zustand = t.state(find.byType(Kerbzettel)) as dynamic, spiel = zustand.spiel as KerbSpiel, plan = zustand.plan as Kerbplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        for (final i in spiel.lose.toList()) {
+          while (spiel.stuecke[i].dreh != 0) {
+            await t.tapAt(plan.lose[i] * u);
+            await _ruhe(t, 10);
+          }
+          final g = await t.startGesture(plan.lose[i] * u);
+          for (var j = 1; j <= 8; j++) {
+            await g.moveTo(Offset.lerp(plan.lose[i], plan.zu(spiel.stuecke[i].platz), j / 8 * (j < 8 ? 0.8 : 1))! * u);
+            await _ruhe(t, 1);
+            if (j == 7 && i == spiel.stuecke.length - 1) await _bild(t, '${id}_01');
+          }
+          await g.up();
+          await _ruhe(t, 6);
+        }
+        await _bild(t, '${id}_02');
+        if (spiel.mitJahren) {
+          await _ruhe(t, 230);
+          await _bild(t, '${id}_03');
+          for (final (i, st) in spiel.stuecke.indexed) {
+            for (final b in [if (i == 0) 1, spiel.jahre.indexOf(st.jahr!)]) {
+              final von = plan.loch(b), g = await t.startGesture(von * u), ziel = plan.zu(st.platz) + Offset(0, 10 * plan.k);
+              for (var j = 1; j <= 6; j++) {
+                await g.moveTo(Offset.lerp(von, ziel, j / 6)! * u);
+                await _ruhe(t, 3);
+              }
+              await _ruhe(t, 8);
+              if (i < 2) await _bild(t, '${id}_0${4 + i + (i == 0 && b != 1 ? 1 : i)}');
+              await g.up();
+              await _ruhe(t, 34);
+            }
+          }
+          await _bild(t, '${id}_07');
+          for (var j = 0; j < 400 && spiel.stufe < 0; j++) {
+            await _ruhe(t, 2);
+          }
+          await _ruhe(t, 24);
+          await _bild(t, '${id}_08');
+        }
+        for (var j = 0; j < 600 && !spiel.fertig; j++) {
+          await _ruhe(t, 2);
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_09');
         expect(spiel.geschafft, isTrue);
         return;
       }
