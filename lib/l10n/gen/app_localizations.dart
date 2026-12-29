@@ -26933,6 +26933,66 @@ abstract class L {
   /// **'Kellerhals'**
   String get handgriff_faehrte_keller;
 
+  /// Mit einer Stoppuhr messen, wie weit Uhren nachgehen
+  ///
+  /// In de, this message translates to:
+  /// **'Miss nach, wer wem hinterhergeht.'**
+  String get handgriff_stoppuhr_auftrag;
+
+  /// Erste Hilfe bei der Stoppuhr
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.'**
+  String get handgriff_stoppuhr_hilfe;
+
+  /// Die Stoppuhr steht
+  ///
+  /// In de, this message translates to:
+  /// **'Warte, bis etwas schlägt, und tipp es sofort an.'**
+  String get handgriff_stoppuhr_start;
+
+  /// Die Stoppuhr läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.'**
+  String get handgriff_stoppuhr_laeuft;
+
+  /// Im falschen Augenblick angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Das schlägt gerade nicht. Warte auf den Schlag.'**
+  String get handgriff_stoppuhr_daneben;
+
+  /// Die Stoppuhr lief, aber nichts wurde angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.'**
+  String get handgriff_stoppuhr_vergessen;
+
+  /// Falsche Antwort, nach wem sich die Uhren richten
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Das schlägt zu einer anderen Zeit.'**
+  String get handgriff_stoppuhr_nein;
+
+  /// Angetippt wurde eine der Uhren, um die es geht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Uhr stellt sich nicht nach sich selbst. Such weiter.'**
+  String get handgriff_stoppuhr_selbst;
+
+  /// Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.'**
+  String get handgriff_stoppuhr_tipp;
+
+  /// Tipp bei der Stoppuhr, ein Gegenstand leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Danach richten sich alle anderen.'**
+  String get handgriff_stoppuhr_tipp_wem;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

@@ -1940,11 +1940,9 @@
   },
   {
    "id": "r_uhren",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Vierzig Uhren, ein Fehler",
-   "text": [
-    "Erst schlug die Kirche. Fünf Sekunden danach schlugen alle vierzig, auf die Sekunde gleichzeitig. Merles Telefon gibt der Kirche recht. Welche zwei Aussagen erklären das?"
-   ],
+   "text": [],
    "hilfen": [
     "Vierzig alte Uhren machen vierzig verschiedene Fehler. Hier machen alle denselben.",
     "„Es ist Mitternacht. Ihr hört das Nachtradio.“ Wer sagt das, und wann kommt es an?",
@@ -1956,17 +1954,51 @@
    "gibt": [
     "a5_fuenf"
    ],
-   "loesung": [
-    1,
-    3
-   ],
-   "optionen": [
-    "Alte Uhren gehen im Winter langsamer",
-    "Alle vierzig werden nach demselben Zeichen gestellt",
-    "Herr Nachtweih ist zu langsam auf den Beinen",
-    "Das Zeichen selbst kommt fünf Sekunden zu spät",
-    "Die Eule im Rathaus sitzt auf dem Zeiger"
-   ]
+   "szene": {
+    "titel": "Vierzig Uhren, ein Fehler",
+    "auftrag": "Miss nach, wer wem hinterhergeht.",
+    "handgriff": "stoppuhr",
+    "wem": "radio",
+    "anfang": "Merle hält dir eine Stoppuhr hin. „Tipp an, was schlägt. Dann tipp an, was danach schlägt.“",
+    "werke": [
+     {
+      "id": "kirche",
+      "nach": 0.0,
+      "nein": "Nach der Kirche? Dann wären sie pünktlich."
+     },
+     {
+      "id": "telefon",
+      "nach": 0.0,
+      "text": "Merles Telefon und die Kirche sind sich einig. Auf die Sekunde.",
+      "nein": "Nach dem Telefon? Dann wären sie pünktlich, und jede zweite hätte einen Sprung."
+     },
+     {
+      "id": "kuckuck",
+      "nach": 5.0,
+      "text": "Fünf Sekunden zu spät. Der Kuckuck sieht aus, als wüsste er es."
+     },
+     {
+      "id": "mond",
+      "nach": 5.0,
+      "text": "Fünf Sekunden zu spät. Der Mond lächelt trotzdem."
+     },
+     {
+      "id": "standuhr",
+      "nach": 5.0,
+      "text": "Fünf Sekunden zu spät. Und das nach hundert Jahren im Rathaus."
+     },
+     {
+      "id": "radio",
+      "nach": 5.0,
+      "text": "„Wieder eine Viertelstunde“, sagt Marcy im Radio. Das stimmt. Seit fünf Sekunden."
+     }
+    ],
+    "gleich": "Vierzig alte Uhren machen vierzig verschiedene Fehler. Hier machen alle denselben.",
+    "frage": "Jeden Abend stellt Herr Nachtweih alle vierzig neu. Tipp an, wonach er sie stellt.",
+    "selbst": "Die Uhren stellen sich nicht gegenseitig. Sie hören alle auf etwas anderes.",
+    "ja": "Nach dem Nachtradio. Und das kommt fünf Sekunden zu spät an."
+   },
+   "funde": {}
   },
   {
    "id": "r_spiegel",

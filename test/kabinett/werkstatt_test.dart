@@ -20,6 +20,7 @@ import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/sterne_spiel.dart';
+import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischordnung_spiel.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 
@@ -282,6 +283,12 @@ void main() {
       for (final x in s.spuren) {
         expect(x.drucke.every((a) => FaehrteSpiel.hof.contains(a.ort)), isTrue, reason: '${x.id} ${szene['spuren']}');
       }
+    }
+    for (final (_, _, szene) in alle('stoppuhr')) {
+      final s = StoppuhrSpiel(szene), abstand = s.werk(s.wem).nach - s.werk(s.von).nach;
+      expect(s.werke.map((w) => w.nach).toSet().length, s.werke.length, reason: 'Jede geht verschieden spät.');
+      expect([for (final a in s.werke) if (a.nach - s.werk(s.von).nach == abstand) a.id], [s.wem]);
+      expect(abstand, inInclusiveRange(1, 7));
     }
     for (final (_, _, szene) in alle('drahtschatten')) {
       expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));

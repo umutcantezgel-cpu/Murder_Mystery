@@ -604,6 +604,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('werk', 'anfang', 'gleich', 'frage', 'ja', 'nein', 'selbst') and szene['handgriff'] == 'stoppuhr':
+            # `+werk kuckuck nach=5`, darunter, was man denkt, wenn man es gemessen hat. `++nein`: wenn man bei der Frage darauf zeigt. Das erste geht richtig
+            if t.typ == 'werk':
+                szene.setdefault('werke', []).append({'id': t.id, 'nach': float(t.werte.get('nach', 0))} | ({'art': t.werte['art']} if 'art' in t.werte else {}) | ({'text': zusammen(d, zeilen)} if zeilen else {}) | {u.typ: zusammen(d, u.worte_text('')) for u in t.kinder})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('sichtung', 'anfang', 'falsch', 'seite', 'zugleich', 'doppelt', 'welche', 'nein', 'zwei') and szene['handgriff'] == 'zweimonde':
             # `+sichtung walter um=21.00 ort=foyer bauch=links`, darunter die Aussage, und in `++gut`, was man denkt, wenn die Figur dort steht
             if t.typ == 'sichtung':
@@ -1130,6 +1137,10 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `$ folge` nennt Spuren in der Reihenfolge, in der sie auch dastehen: {ids}')
         if 'wo' in szene and (szene['wo'] not in ('torhaus', 'tor', 'turm', 'keller') or 'frage' not in szene) or 'suche' in szene and not {'suchen', 'leer'} <= set(szene):
             raise Fehler(f'Zeile {b.nr}: zu `$ wo` gehört `+frage`, zu `$ suche` gehören `+suchen` und `+leer`')
+    if szene['handgriff'] == 'stoppuhr':
+        w = szene.get('werke', [])
+        if len(w) < 3 or any(x.get('art', x['id']) not in ('kirche', 'telefon', 'kuckuck', 'mond', 'standuhr', 'radio', 'wecker') or not 0 <= x['nach'] <= 8 for x in w) or w[0]['nach'] != 0 or szene.get('wem') not in [x['id'] for x in w] or 'frage' not in szene:
+            raise Fehler(f'Zeile {b.nr}: mindestens drei `+werk`, das erste mit nach=0, keines später als acht Sekunden, dazu `$ wem` und `+frage`')
     if szene['handgriff'] == 'zweimonde':
         w = szene.get('sichtungen', [])
         if len(w) < 4 or any(x.get('ort') not in ('fundus', 'foyer', 'garderobe', 'saal', 'buehne', 'heizung', 'unten', 'strasse') or x.get('bauch') not in ('links', 'rechts') for x in w) or len({x['ort'] for x in w}) != len(w):

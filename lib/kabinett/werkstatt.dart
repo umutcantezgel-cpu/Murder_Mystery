@@ -120,6 +120,7 @@ class Werkstatt {
         'steckdosen' => _steckdosen(r, s, v),
         'krapfen' => _krapfen(r, s, v),
         'faehrte' => _faehrte(r, s, v),
+        'stoppuhr' => _stoppuhr(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -579,6 +580,30 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       'frage': _satz(v['frage'], a),
       'da': _satz(r.pick(v['da']! as List), a),
+    };
+  }
+
+  /// Jede Uhr geht verschieden spät. Gefragt ist nicht, wie spät eine ist, sondern was um so und so viel nach einer anderen schlägt.
+  Json _stoppuhr(Rng r, int s, Json v) {
+    final namen = v['werke']! as Json, arten = [...namen.keys]..shuffleMit(r), n = const [3, 4, 4, 5, 6][s];
+    final zeiten = [1, 2, 3, 4, 5, 6, 7, 8]..shuffleMit(r), werke = [for (var i = 0; i < n; i++) (arten[i], zeiten[i])]..sort((a, b) => a.$2 - b.$2);
+    // Von einer zur anderen, möglichst nicht zur nächsten.
+    final von = r.nextInt(n - (s < 2 ? 1 : 2)), nach = von + 1 + (s < 2 ? 0 : 1) + (s > 3 && von < n - 3 ? r.nextInt(2) : 0);
+    final wer = leute[r.pick(leute.keys.toList())]!.name, sekunden = _t((v['sekunden']! as List)[werke[nach].$2 - werke[von].$2 - 1]);
+    final a = {'A': wer, 'B': _t(namen[werke[von].$1]), 'N': sekunden};
+    return {
+      'werke': [
+        {'id': 'kirche', 'nach': 0},
+        for (final (art, spaet) in werke) {'id': art, 'nach': spaet},
+      ],
+      'wem': werke[nach].$1,
+      'von': werke[von].$1,
+      'wand': 'kirche',
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'gleich': _satz(r.pick(v['gleich']! as List), a),
+      'frage': _satz(v['frage'], a),
+      'ja': _satz(r.pick(v['ja']! as List), {...a, 'N': sekunden[0].toUpperCase() + sekunden.substring(1)}),
+      'nein': _t(v['nein']),
     };
   }
 

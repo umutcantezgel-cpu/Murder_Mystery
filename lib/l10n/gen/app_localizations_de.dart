@@ -16727,6 +16727,44 @@ class LDe extends L {
   String get handgriff_faehrte_keller => 'Kellerhals';
 
   @override
+  String get handgriff_stoppuhr_auftrag => 'Miss nach, wer wem hinterhergeht.';
+
+  @override
+  String get handgriff_stoppuhr_hilfe =>
+      'Tipp etwas an, sobald es schlägt. Dann tipp an, was danach schlägt.';
+
+  @override
+  String get handgriff_stoppuhr_start =>
+      'Warte, bis etwas schlägt, und tipp es sofort an.';
+
+  @override
+  String get handgriff_stoppuhr_laeuft =>
+      'Die Stoppuhr läuft. Tipp das Nächste an, sobald es schlägt.';
+
+  @override
+  String get handgriff_stoppuhr_daneben =>
+      'Das schlägt gerade nicht. Warte auf den Schlag.';
+
+  @override
+  String get handgriff_stoppuhr_vergessen =>
+      'Niemand hat gestoppt. In einer Viertelstunde schlägt es wieder.';
+
+  @override
+  String get handgriff_stoppuhr_nein =>
+      'Nein. Das schlägt zu einer anderen Zeit.';
+
+  @override
+  String get handgriff_stoppuhr_selbst =>
+      'Eine Uhr stellt sich nicht nach sich selbst. Such weiter.';
+
+  @override
+  String get handgriff_stoppuhr_tipp =>
+      'Miss, wie spät das hier schlägt. Fang mit etwas an, das du schon kennst.';
+
+  @override
+  String get handgriff_stoppuhr_tipp_wem => 'Danach richten sich alle anderen.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

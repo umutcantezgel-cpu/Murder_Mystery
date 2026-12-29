@@ -71,9 +71,12 @@ import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/faehrte.dart';
+import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
 import 'package:mordakte/handgriffe/bild/tischdecken.dart';
 import 'package:mordakte/handgriffe/faehrte.dart';
 import 'package:mordakte/handgriffe/faehrte_spiel.dart';
+import 'package:mordakte/handgriffe/stoppuhr.dart';
+import 'package:mordakte/handgriffe/stoppuhr_spiel.dart';
 import 'package:mordakte/handgriffe/tischdecken.dart';
 import 'package:mordakte/handgriffe/tischdecken_spiel.dart';
 import 'package:mordakte/handgriffe/zweimonde.dart';
@@ -863,6 +866,39 @@ void main() {
           await _ruhe(t, 20);
         }
         await _bild(t, '${id}_08');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'stoppuhr') {
+        final zustand = t.state(find.byType(Stoppuhr)) as dynamic, spiel = zustand.spiel as StoppuhrSpiel, plan = zustand.plan as Wandplan, u = zustand.einheit as double;
+        Future<void> bis(double wann) async {
+          for (var i = 0; i < 400 && (spiel.t < wann || spiel.t > wann + 1); i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        await bis(StoppuhrSpiel.vorlauf + 0.1);
+        await t.tapAt(plan.ort[spiel.werke.first.art]!.center * u);
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_01');
+        for (final (i, w) in spiel.werke.skip(1).indexed) {
+          if (i == 2) {
+            await _ruhe(t, 40);
+            await bis(StoppuhrSpiel.vorlauf + 0.1);
+            await t.tapAt(plan.ort[spiel.werke.first.art]!.center * u);
+          }
+          await bis(StoppuhrSpiel.vorlauf + w.nach + 0.1);
+          await t.tapAt(plan.ort[w.art]!.center * u);
+          await _ruhe(t, 4);
+          await _bild(t, '${id}_0${i + 2}');
+        }
+        await _ruhe(t, 200);
+        await _bild(t, '${id}_08');
+        await t.tapAt(plan.ort[spiel.werk(spiel.wem).art]!.center * u);
+        await _ruhe(t, 80);
+        await _bild(t, '${id}_09');
         expect(spiel.geschafft, isTrue);
         return;
       }

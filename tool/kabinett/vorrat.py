@@ -96,6 +96,7 @@ FAECHER = {
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
     'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
+    'stoppuhr': (['Alle zu spät', 'All of them late'], ['Drücken, wenn es schlägt. Und dann noch einmal.', 'Press when it strikes. And then once more.'], 'uhr', '3F6C78'),
     'tischdecken': (['Für wie viele?', 'For how many?'], ['Ein Tisch, ein Haus voller Fenster, und niemand sagt eine Zahl.', 'A table, a house full of windows, and nobody names a number.'], 'teller', '7A5232'),
     'zweimonde': (['Das Papptheater', 'The cardboard theatre'], ['Eine Figur, ein Abend, und eine Uhr, die nicht mitspielt.', 'One figure, one evening, and a clock that won’t play along.'], 'maske', '3E4F7A'),
     'krapfen': (['Der mit dem Senf', 'The one with mustard'], ['Alle aufessen, bis auf einen. Und niemandem trauen, der pfeift.', 'Eat them all but one. And trust nobody who whistles.'], 'torte', '9A5A6E'),
@@ -858,6 +859,21 @@ AUFGABEN['faehrte'] = dict(
     start=[['Unter dem linken Stiefel von {A} fehlt hinten ein Stollen. Mehr weißt du nicht.', 'A stud is missing at the back of {A}’s left boot. That is all you know.'], ['{A} war heute Nacht im Hof. Links hinten fehlt ein Stollen, das hört man bei jedem Schritt.', '{A} was in the yard tonight. A stud is missing at the back left, and you can hear it at every step.']],
     frage=['Zu welcher Tür ist {A} gegangen?', 'Which door did {A} go to?'],
     da=[['Hier hört die Spur auf. {A} macht die Tür auf und fragt, ob etwas ist.', 'This is where the trail ends. {A} opens the door and asks if anything is the matter.'], ['Richtig. {A} hat nur frische Luft gebraucht. Sehr viel davon.', 'Right. {A} only needed some fresh air. Quite a lot of it.']],
+)
+
+AUFGABEN['stoppuhr'] = dict(
+    titel=[['Die Wand der Zuspätkommer', 'The wall of latecomers'], ['Auf die Sekunde', 'To the second'], ['Alles schlägt, nichts stimmt', 'Everything strikes, nothing is right']],
+    auftrag=['Miss nach, wie spät hier alles schlägt.', 'Measure how late everything strikes.'],
+    hilfen=[['Die Kirche geht richtig. Fang mit ihr an und tipp dann an, was danach schlägt.', 'The church is right. Start with it, then tap whatever strikes next.'], ['Solange die Uhr läuft, darfst du mehrere nacheinander antippen.', 'While the watch is running, you may tap several things one after another.'], ['Zieh am Ende die Zahlen auf den Schildern voneinander ab.', 'At the end, subtract the numbers on the tags from each other.']],
+    ende=[['Der Kuckuck hat die ganze Zeit zugesehen und nichts verraten.', 'The cuckoo watched the whole time and gave nothing away.'], ['Morgen stellt sie jemand. Übermorgen gehen sie wieder, wie sie wollen.', 'Somebody will set them tomorrow. By the day after, they will do as they please again.'], ['Die Stoppuhr geht richtig. Sie ist sehr stolz darauf.', 'The stopwatch is right. It is very proud of that.']],
+    start=[['{A} hat alle Uhren selbst gestellt. Nach Gefühl. Wart ab, was schlägt, und tipp es an.', '{A} set all the clocks. By feel. Wait for something to strike and tap it.'], ['„Sie gehen alle richtig“, sagt {A}, „nur nicht gleichzeitig.“ Wart ab, was schlägt, und tipp es an.', '“They are all right,” says {A}, “just not at the same time.” Wait for something to strike and tap it.']],
+    gleich=[['Jetzt hängt an allem ein Schild. {A} liest sie und wird sehr still.', 'Now everything has a tag. {A} reads them and goes very quiet.'], ['Alles gemessen. {A} möchte jetzt über etwas anderes reden.', 'Everything has been measured. {A} would like to talk about something else now.']],
+    frage=['Was schlägt genau {N} nach {B}?', 'What strikes exactly {N} after {B}?'],
+    ja=[['Genau. {N} nach {B}, jede Viertelstunde wieder.', 'Exactly. {N} after {B}, every quarter of an hour.'], ['Stimmt. {A} nennt das ein Gespräch.', 'Correct. {A} calls that a conversation.']],
+    nein=['Nein. Sieh noch einmal auf die Schilder.', 'No. Take another look at the tags.'],
+    sekunden=[['eine Sekunde', 'one second'], ['zwei Sekunden', 'two seconds'], ['drei Sekunden', 'three seconds'], ['vier Sekunden', 'four seconds'], ['fünf Sekunden', 'five seconds'], ['sechs Sekunden', 'six seconds'], ['sieben Sekunden', 'seven seconds']],
+    # So heißt es nach dem Wort „nach“
+    werke=dict(telefon=['dem Telefon', 'the phone'], kuckuck=['dem Kuckuck', 'the cuckoo clock'], mond=['der Monduhr', 'the moon clock'], standuhr=['der Standuhr', 'the grandfather clock'], radio=['dem Radio', 'the radio'], wecker=['dem Wecker', 'the alarm clock']),
 )
 
 AUFGABEN['krapfen'] = dict(
