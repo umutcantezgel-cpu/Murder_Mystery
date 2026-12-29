@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart' show Lesung;
 import 'package:mordakte/stil/widgets/m_fokus_fang.dart';
+import 'package:mordakte/stil/mappe/schreibmaschine.dart';
 
 final _pfeile = {
   LogicalKeyboardKey.arrowUp: const Offset(0, -1),
