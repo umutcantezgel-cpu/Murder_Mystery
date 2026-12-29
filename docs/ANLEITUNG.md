@@ -128,7 +128,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf Sendung**, **Ohrenzeuge**, das **Puppenhaus**,
   das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge**
+- **Partyspiele**: **Gesucht!**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge**
   (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
@@ -265,6 +265,13 @@ Geschichte, und du fragst ihn aus. Er antwortet nur mit **Ja**, **Nein** oder **
 stehen danach im Gästebuch und bringen neue Fragen. Weißt du es, tippe auf **Ich weiß es!** Drei Sterne gibt es, wenn du
 wenig fragst und keinen Wink brauchst. **In der Runde** spielt eine Person den Portier: Sie liest das Rätsel vor, sieht als
 Einzige die Auflösung, und alle anderen fragen durcheinander. Das geht mit beliebig vielen Leuten, auch im Auto.
+
+**Gesucht!** Halte dir das Handy an die Stirn. Alle anderen sehen, was darauf steht, und verraten es dir: mit Worten, mit
+Händen und Füßen oder nur mit dem Gesicht, je nachdem, welche Schublade ihr zieht. Nicken heißt richtig, Kopf in den Nacken
+heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusammen gegen eure Bestleistung. Wer einen
+**Sonderauftrag** annimmt, darf zum Beispiel nur flüstern und bekommt für jeden Treffer zwei Punkte. Am Rechner setzt sich
+eine Person mit dem Rücken zum Bildschirm, und die anderen drücken Pfeil nach rechts oder links. Ab zwei Leuten, nach oben
+offen.
 
 **Das Haus Unruh:** Anselm Unruh baut verschlossene Schränke, seine Schwester Wilhelmine schreibt nebenan das Handbuch
 dazu, und miteinander reden sie seit vierzig Jahren nicht. Also müsst ihr es tun. Eine Person steht vor dem Schrank und
