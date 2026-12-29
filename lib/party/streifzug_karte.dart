@@ -215,6 +215,14 @@ class StreifzugKarte extends AbendKarte {
   String? npcAktion(String npcId) => eingabeGesperrt || _treffMit(npcId) == null ? null : ansprechen;
 
   @override
+  bool get haendeFrei => super.haendeFrei && !zeichenAus;
+
+  /// Wo es etwas zu erkunden gibt, geht kein Möbel von selbst auf.
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) =>
+      _marken.any((m) => !m.treffen && m.ebene == aktuelleEbene && dist(m.x, m.y, x + 0.5, y + 0.5) < 1.6) ? null : super.dingAktion(x, y);
+
+  @override
   Map<String, ZielArt> get wahl => eingabeGesperrt || zeichenAus
       ? const {}
       : {

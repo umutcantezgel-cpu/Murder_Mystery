@@ -311,7 +311,7 @@ class _Pose {
         (taetigkeit == Taetigkeit.hurra ? math.sin(tz * 6).abs() * 3.6 * this.grad : 0);
     wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
-    final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
+    final takt = handlungsZeit < 0 ? 1.0 : ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
     blinzeln = schlaeft || takt < 0.11 || (taetigkeit == Taetigkeit.schlafen || taetigkeit == Taetigkeit.lauschen) && this.grad > 0.5;
   }
 

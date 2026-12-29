@@ -1259,6 +1259,9 @@ class LDe extends L {
   String get ziel_aufheben => 'Aufheben';
 
   @override
+  String get ziel_naechste_spur => 'Zur nächsten Spur';
+
+  @override
   String get ziel_zum_ziel => 'Zum Ziel';
 
   @override
@@ -1894,7 +1897,7 @@ class LDe extends L {
 
   @override
   String party_zug_chancen(String mod) {
-    return 'Vor dem Wurf · Bonus +$mod';
+    return 'Vor dem Wurf · Bonus $mod';
   }
 
   @override
@@ -7585,6 +7588,9 @@ class LDe extends L {
 
   @override
   String get ermittlung_mehr_hilfe => 'Noch eine Hilfe';
+
+  @override
+  String get ermittlung_stockt => 'Steckst du fest? Hier liegt eine Hilfe.';
 
   @override
   String get ermittlung_nachhaken => 'Nachhaken';
@@ -16561,6 +16567,18 @@ class LDe extends L {
   @override
   String get handgriff_kuerzen_tipp_streich =>
       'Ein paar Wörter sind schon weg.';
+
+  @override
+  String get handgriff_fragestreifen_auftrag =>
+      'Zieh an den Streifen, bis die Frage stimmt.';
+
+  @override
+  String get handgriff_fragestreifen_hilfe =>
+      'Zieh an den Streifen und drück auf das Fragezeichen. Es antwortet jemand genau auf das, was dasteht.';
+
+  @override
+  String get handgriff_fragestreifen_tipp =>
+      'Auf diesem Streifen steht noch das falsche Stück.';
 
   @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';

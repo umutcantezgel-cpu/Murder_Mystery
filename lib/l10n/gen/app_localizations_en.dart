@@ -1251,6 +1251,9 @@ class LEn extends L {
   String get ziel_aufheben => 'Pick up';
 
   @override
+  String get ziel_naechste_spur => 'To the nearest lead';
+
+  @override
   String get ziel_zum_ziel => 'Go there';
 
   @override
@@ -1882,7 +1885,7 @@ class LEn extends L {
 
   @override
   String party_zug_chancen(String mod) {
-    return 'Before the roll · Bonus +$mod';
+    return 'Before the roll · Bonus $mod';
   }
 
   @override
@@ -7561,6 +7564,9 @@ class LEn extends L {
 
   @override
   String get ermittlung_mehr_hilfe => 'Another hint';
+
+  @override
+  String get ermittlung_stockt => 'Stuck? There is a hint in here.';
 
   @override
   String get ermittlung_nachhaken => 'Press further';
@@ -16511,6 +16517,18 @@ class LEn extends L {
 
   @override
   String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
+
+  @override
+  String get handgriff_fragestreifen_auftrag =>
+      'Pull the strips until the question is right.';
+
+  @override
+  String get handgriff_fragestreifen_hilfe =>
+      'Pull the strips and press the question mark. You get an answer to exactly what it says.';
+
+  @override
+  String get handgriff_fragestreifen_tipp =>
+      'This strip still shows the wrong piece.';
 
   @override
   String get handgriff_zeitraffer_wer => 'Whose hand was that?';

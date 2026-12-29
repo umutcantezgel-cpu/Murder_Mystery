@@ -1,4 +1,4 @@
-import 'package:mordakte_core/mordakte_core.dart' show PropDef, Tuning;
+import 'package:mordakte_core/mordakte_core.dart' show PropDef, RaumGraph, ScenarioDef, Tuning;
 
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -253,6 +253,9 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
   /// Sitzt dort schon jemand?
   bool besetzt(int x, int y);
 
+  /// Die Karte, auf der der Detektiv gerade steht: Mit mehreren Ebenen ist es die gezeigte.
+  ScenarioDef get hier => daten.szenario;
+
   Nebenbei? nebenbei(PropDef p) => Nebenbei.von(p, schnee: daten.szenario.theme.verschneit);
 
   /// Der Detektiv sitzt auf dem Möbel dieser Kachel.
@@ -298,20 +301,27 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
     bool frei((double, double) o) => raster.canStand(o.$1, o.$2, Tuning.playerRadius);
     final vorher = _vorDemSitzen;
     if (vorher != null && (vorher.$1 - x - 0.5).abs() < 2 && (vorher.$2 - y - 0.5).abs() < 2 && frei(vorher)) return vorher;
-    final raum = daten.szenario.map.roomAt(x, y)?.id;
+    final raum = hier.map.roomAt(x, y)?.id;
     for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]) {
-      if (daten.szenario.map.roomAt(x + dx, y + dy)?.id == raum && frei((x + dx + 0.5, y + dy + 0.5))) return (x + dx + 0.5, y + dy + 0.5);
+      if (hier.map.roomAt(x + dx, y + dy)?.id == raum && frei((x + dx + 0.5, y + dy + 0.5))) return (x + dx + 0.5, y + dy + 0.5);
     }
     final p = raster.nearestWalkable(x, y);
     return p == null ? null : (p.x + 0.5, p.y + 0.5);
   }
 }
 
+typedef _Griff = ({String name, PropDef moebel, bool oeffnet, Nebenbei? nebenbei});
+
 /// Möbel auf Karten, die zu ihnen nichts erzählen (der Abend am Tisch): Schränke, Kisten und der Herd gehen auf und
 /// wieder zu, alles andere antwortet wie in [NebenbeiSzene]. Woran in dieser Akte jemand sucht oder was jemandem
 /// gehört, bleibt zu: Das ist Sache des Falls, und niemand soll hier nach Spuren suchen.
 mixin MoebelgriffeSzene on NebenbeiSzene {
-  final Set<(int, int)> _auf = {};
+  /// Was offen steht, je Karte ([hier]).
+  final Map<String, Set<(int, int)>> _offen = {};
+  Set<(int, int)> get _auf => _offen[hier.id] ??= {};
+
+  /// Der Plan zu [hier], in dem die Möbel ihre Namen haben.
+  RaumGraph get plan => daten.kanon.graph;
 
   /// Darf der Detektiv gerade etwas anfassen?
   bool get haendeFrei;
@@ -319,13 +329,14 @@ mixin MoebelgriffeSzene on NebenbeiSzene {
   static const _haushalt = {'fridge', 'stove', 'counter', 'cabinet', 'crate', 'clock', 'wardrobe', 'party_anrichte', 'party_teekocher', 'party_kaffee', 'party_theke', 'party_buffet'};
   static const _persoenlich = {'tresor', 'gemaelde', 'sekretaer', 'aktenschrank', 'vitrine', 'schrankkoffer'};
 
-  late final Map<(int, int), ({String name, PropDef moebel, bool oeffnet, Nebenbei? nebenbei})> _griffe = _alleGriffe();
+  final Map<String, Map<(int, int), _Griff>> _griffeJe = {};
+  Map<(int, int), _Griff> get _griffe => _griffeJe[hier.id] ??= _alleGriffe();
 
-  Map<(int, int), ({String name, PropDef moebel, bool oeffnet, Nebenbei? nebenbei})> _alleGriffe() {
-    final namen = {for (final e in daten.kanon.graph.einrichtung.values) (e.x, e.y): e.name};
-    final orte = daten.szenario.hotspotById.values;
+  Map<(int, int), _Griff> _alleGriffe() {
+    final namen = {for (final e in plan.einrichtung.values) (e.x, e.y): e.name};
+    final orte = hier.hotspotById.values;
     return {
-      for (final p in daten.szenario.map.props)
+      for (final p in hier.map.props)
         if (namen[(p.x, p.y)] case final name?)
           if ((nebenbei(p), DingOeffnung.kann(p) && _haushalt.contains(p.type) && !_persoenlich.contains(p.gestalt) && !orte.any((o) => (o.x - p.x).abs() + (o.y - p.y).abs() <= 1)) case (final n, final oeffnet) when n != null || oeffnet || p.type == 'bookshelf')
             (p.x, p.y): (name: name, moebel: p, oeffnet: oeffnet, nebenbei: n ?? (p.type == 'bookshelf' ? Nebenbei.blaettern : null)),

@@ -32,36 +32,36 @@ extension _ImBrowser on MordakteGame {
     // Am Tag gehören auch die Lichtbahnen der Fenster dazu, aber nur in Räumen, die man kennt.
     final offen = tag && _sichtbar != null ? Object.hashAll([for (final r in scene.map.rooms) (_nebel[r.id]?.sicht ?? 1) > 0.5]) : 0;
     final licht = (umg?.mitte, umg?.rand, randUnten, tag, schleier, _sonne != null);
-    if (licht != _fertigFuer) {
-      _fertigFuer = licht;
+    if (licht != sb.licht) {
+      sb.licht = licht;
       sb.verwerfen();
-    } else if (offen != _offenFuer) {
+    } else if (offen != sb.offen) {
       sb.veralten();
     }
-    _offenFuer = offen;
+    sb.offen = offen;
     final rand = umg == null ? null : _randFarbe(umg, scene);
     void grund(Canvas c, Rect feld) {
       c.drawRect(feld.inflate(3), randUnten && rand != null ? rand : (Paint()..color = backgroundColor()));
       _maleGrund(c, scene, feld);
     }
 
-    void male(Canvas c, Rect feld, Iterable<StaticDrawable> stehend, {bool leben = true}) {
+    void male(Canvas c, Rect feld, Iterable<StaticDrawable> stehend, {bool leben = true, bool nurRuhe = false}) {
       // Ein Stück größer: Sonst endete jede Schicht am Rand des Zuschnitts mit einer blassen Linie.
       final weit = feld.inflate(3);
       if (!leben || !sb.zeichneGrund(c, feld, grund)) grund(c, feld);
-      if (leben) _renderGround(c, scene, cv, cull);
+      if (leben) _renderGround(c, scene, cv, nurRuhe ? feld.inflate(60) : cull, nurRuhe: nurRuhe);
       final items = <_Ding>[
         if (leben)
           for (final d in dinge)
-            if (d.feld.overlaps(feld)) d,
+            if (d.feld.overlaps(feld) && (!nurRuhe || _ruhende.contains(d.malen))) d,
         for (final d in stehend)
-          if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: () => _drawStatic(c, d, scene, ruhig: !leben)),
+          if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: (c) => _drawStatic(c, d, scene, ruhig: !leben)),
       ]..sort((a, b) {
         final r = a.tiefe.compareTo(b.tiefe);
         return r != 0 ? r : a.rang.compareTo(b.rang);
       });
       for (final it in items) {
-        it.malen();
+        it.malen(c);
       }
       if (tag) _lighting!.tageslicht(c, weit, schleier: schleier, fenster: _fensterLicht(scene, weit), fensterFarbe: _fensterFarbe(scene, tag: true));
       _sonne
@@ -77,14 +77,18 @@ extension _ImBrowser on MordakteGame {
     }
 
     sb.beginne(view.inflate(2));
+    final amBoden = [..._bodenFelder(scene, cv, ruht: true)];
     void gleicheAb({int? hoechstens}) {
       for (final d in dinge) {
-        sb.bewegt(d.feld);
+        sb.bewegt(d.feld, ruht: _ruhende.contains(d.malen));
       }
-      _bodenFelder(scene, cv).forEach(sb.bewegt);
+      _bodenFelder(scene, cv, ruht: false).forEach(sb.bewegt);
+      for (final r in amBoden) {
+        sb.bewegt(r, ruht: true);
+      }
       for (final d in scene.drawables) {
         if (!d.bounds.overlaps(cull)) continue;
-        if (PropPainter.bewegtesFeld(d.prop) case final feld?) sb.bewegt(feld);
+        if (PropPainter.bewegtesFeld(d.prop) case final feld?) sb.bewegt(feld, ruht: true);
       }
       sb.abgleichen(
         stand: _standVon,
@@ -100,13 +104,16 @@ extension _ImBrowser on MordakteGame {
       if (darf) {
         _anlauf.unterwegs(_time);
         final vorarbeit = _anlauf.vorarbeit ??= _vorarbeit(scene, view, (c) => male(c, view, scene.drawables, leben: false)).iterator;
-        for (var i = 0; i < _anlauf.menge; i++) {
+        while (_anlauf.unfertig.length < _anlauf.menge) {
           if (!vorarbeit.moveNext()) {
             _anlauf.vorbereitet = true;
             break;
           }
-          if (vorarbeit.current case final bild?) _anlauf.unfertig.add(bild);
+          // Was eine andere Seite schon gezeichnet hat, ist da.
+          if (vorarbeit.current case final bild? when !scene.gezeichnet.contains(bild)) _anlauf.unfertig.add(bild);
         }
+        _anlauf.neu += _anlauf.unfertig.length;
+        if (_anlauf.vorbereitet && _anlauf.neu < 8) _anlauf.menge = math.max(_anlauf.menge, 12);
       }
       _anlauf.unfertig.forEach(vorzeichnen);
       final gemalt = sb.gemalt;
@@ -125,14 +132,36 @@ extension _ImBrowser on MordakteGame {
     gleicheAb();
     vorzeichnen(sb.vorrat);
     sb.zeichne(canvas);
-    for (final feld in sb.felder()) {
+    _standfelder.beginne(_anlauf.zeichnet, geht: _moveAmt > 0.3);
+    void direkt(Rect feld, {bool nurRuhe = false}) {
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
-      male(canvas, feld, scene.drawables);
+      male(canvas, feld, scene.drawables, nurRuhe: nurRuhe);
       canvas.restore();
     }
+
+    // Erst alle, die nur dastehen, dann darüber die Stellen, an denen jemand geht: Die malen alles selbst.
+    final rege = sb.felder();
+    for (final feld in sb.felder(ruht: true)) {
+      final sichtbar = feld.intersect(view);
+      if (rege.any((r) => r.expandToInclude(sichtbar) == r)) continue;
+      void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables, nurRuhe: true));
+      if (!_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still)) direkt(feld, nurRuhe: true);
+    }
+    rege.forEach(direkt);
     return true;
   }
+
+  /// Was in [feld] ruht und wie es gerade aussieht. Wer dort geht oder sich bewegt, zählt nicht: Er kommt darüber.
+  List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden) => [
+    _phase,
+    for (final d in dinge)
+      if (d.feld.overlaps(feld) && _ruhende.contains(d.malen)) ...[d.feld, d.tiefe],
+    for (final r in amBoden)
+      if (r.overlaps(feld)) r,
+    for (final d in scene.drawables)
+      if (d.feld.overlaps(feld)) _standVon(d),
+  ];
 
   /// Alles, woraus die Stücke im Bild bestehen, einzeln und nacheinander: Umgebung, Böden,
   /// Sonne, dann Wände und Möbel auf kleinen Bögen.
@@ -264,6 +293,10 @@ class Anlauf {
   Iterator<Image?>? vorarbeit;
   bool vorbereitet = false;
 
+  /// So viele davon waren neu. Kommt der Ort (fast) fertig aus dem [Ortslager], sind die Stücke schnell gelegt, und
+  /// jeder Schritt weniger spart eine Zehntelsekunde: Öfter meldet sich der Browser nicht.
+  int neu = 0;
+
   /// Bilder des laufenden Schritts. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
   /// Last lässt der Browser einzelne Bilder aus.
   final List<Image> unfertig = [];
@@ -292,9 +325,11 @@ class Anlauf {
       _fuer = sb;
       _seit = vorarbeit = null;
       vorbereitet = false;
+      neu = 0;
       unfertig.clear();
     }
     if (_seit != null && (zeit - _losgeschickt).abs() < 3) return false;
+    sb.scene.gezeichnet.addAll(unfertig);
     unfertig.clear();
     return true;
   }
@@ -306,6 +341,9 @@ class Anlauf {
 
   /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
   double zeichnet = 0;
+
+  /// Ein Schritt soll kaum auffallen: Davor liest jemand, und Text und Gesichter teilen sich denselben Zeichenfaden.
+  bool sanft = false;
 
   int? _laeuftSeit, _vorher;
 
@@ -334,7 +372,8 @@ class Anlauf {
     for (final z in zeiten) {
       if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
       final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
-      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 48);
+      final (kurz, lang) = sanft ? (14, 30) : (45, 120);
+      menge = ms > lang * 2 ? 1 : (ms < kurz ? menge * 2 : ms > lang ? menge ~/ 2 : menge).clamp(1, 48);
       _seit = null;
       weiter?.call();
       return;

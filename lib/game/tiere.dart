@@ -56,12 +56,13 @@ const _arten = {
 
 /// Wer wo lebt, das Wichtigste zuerst. Manche kommen in den Geschichten vor: die Dohlen
 /// im Schornstein von Ravensmoor und im Burgturm, die Möwe am Blue Palm, die Eidechsen in der
-/// Wüste, die Spatzen in den Pfützen der Kolonie, der Igel im Hinterhof (im Winter schläft er).
+/// Wüste, die Spatzen in den Pfützen der Kolonie, die Tauben im Schlosshof, der Igel im Hinterhof (im Winter schläft er).
 List<String> _bewohner(String kulisse, {required bool schnee}) => switch ((kulisse, schnee)) {
       ('altstadt', true) => const ['taube', 'taube', 'spatz', 'spatz', 'taube', 'rotkehlchen'],
       ('altstadt', false) => const ['taube', 'taube', 'igel', 'spatz', 'spatz', 'taube', 'maus'],
       ('burg', _) => const ['dohle', 'dohle', 'rotkehlchen', 'dohle', 'maus'],
       ('burgsommer', _) => const ['dohle', 'dohle', 'spatz', 'spatz', 'eidechse', 'dohle'],
+      ('schloss', _) => const ['taube', 'taube', 'igel', 'maus', 'taube', 'rotkehlchen', 'maus'],
       ('moor', _) => const ['dohle', 'dohle', 'frosch', 'igel', 'dohle', 'frosch', 'maus'],
       ('wueste', _) => const ['eidechse', 'springmaus', 'eidechse', 'spatz', 'spatz', 'eidechse'],
       ('tannenhoehe', _) => const ['rotkehlchen', 'eichhorn', 'hase', 'rotkehlchen'],

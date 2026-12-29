@@ -97,6 +97,9 @@ sealed class Schleichen extends ChangeNotifier {
   /// Alle, deren Stelle dieser Gang bestimmt.
   Iterable<SchleichFigur> get gefuehrte => figuren;
 
+  /// Soll jemand den Detektiv nicht bemerken? Dann sucht sich der Spieler seinen Weg selbst.
+  bool get heimlich => true;
+
   /// Läuft der Gang weiter, auch wenn die Seite die Eingabe sperrt?
   bool get laeuftWeiter => false;
 
