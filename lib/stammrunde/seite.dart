@@ -392,7 +392,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
               (id: 'buch', titel: l.stamm_buch, text: s.runden.isEmpty ? l.stamm_buch_leer : l.stamm_plakat_stand(s.runden.length), bild: const Icon(Icons.menu_book_rounded, size: 40), tun: () => _geh(_Wo.buch)),
               (id: 'pokal', titel: l.stamm_pokal, text: s.lauf.halter == null ? l.stamm_pokal_frei : l.stamm_pokal_bei(s.nameVon(s.lauf.halter!)), bild: Pokalbild(dinge: s.lauf.dinge, breite: 46), tun: () => _geh(_Wo.pokal)),
               (id: 'vorhaben', titel: l.stamm_vorhaben, text: l.stamm_vorhaben_text(s.lauf.geschafft.length, Vorhaben.values.length), bild: const Icon(Icons.checklist_rounded, size: 40), tun: () => _geh(_Wo.vorhaben)),
-              if (s.mitglieder.isNotEmpty) (id: 'leute', titel: l.stamm_leute, text: v.reihe([for (final m in s.aktive.take(4)) m.name]), bild: const Icon(Icons.badge_rounded, size: 40), tun: () => _geh(_Wo.leute)),
+              if (s.mitglieder.isNotEmpty) (id: 'leute', titel: l.stamm_leute, text: v.reihe(switch (s.aktive) { final a when a.length <= 4 => [for (final m in a) m.name], final a => [for (final m in a.take(3)) m.name, l.stamm_weitere(a.length - 3)] }), bild: const Icon(Icons.badge_rounded, size: 40), tun: () => _geh(_Wo.leute)),
             ],
           ),
           if (s.runden.isEmpty) ...[

@@ -21529,6 +21529,11 @@ class LEn extends L {
   String get stamm_leute => 'Who belongs here';
 
   @override
+  String stamm_weitere(int n) {
+    return '$n more';
+  }
+
+  @override
   String get stamm_leute_text =>
       'Nameplates hang beneath each face. They belong to whoever deserves them right now.';
 

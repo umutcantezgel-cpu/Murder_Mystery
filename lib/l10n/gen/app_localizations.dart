@@ -34539,6 +34539,12 @@ abstract class L {
   /// **'Wer dazugehört'**
   String get stamm_leute;
 
+  /// No description provided for @stamm_weitere.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} weitere'**
+  String stamm_weitere(int n);
+
   /// No description provided for @stamm_leute_text.
   ///
   /// In de, this message translates to:

@@ -21591,6 +21591,11 @@ class LDe extends L {
   String get stamm_leute => 'Wer dazugehört';
 
   @override
+  String stamm_weitere(int n) {
+    return '$n weitere';
+  }
+
+  @override
   String get stamm_leute_text =>
       'Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.';
 

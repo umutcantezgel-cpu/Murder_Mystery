@@ -14171,6 +14171,14 @@
   "@stamm_leute": {
     "placeholders": {}
   },
+  "stamm_weitere": "{n} weitere",
+  "@stamm_weitere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "stamm_leute_text": "Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.",
   "@stamm_leute_text": {
     "placeholders": {}

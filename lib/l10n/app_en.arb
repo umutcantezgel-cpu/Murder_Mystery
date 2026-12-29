@@ -7598,6 +7598,7 @@
   "stamm_buch_leer": "Nothing in it yet.",
   "stamm_buch_aelter": "Turn further back",
   "stamm_leute": "Who belongs here",
+  "stamm_weitere": "{n} more",
   "stamm_leute_text": "Nameplates hang beneath each face. They belong to whoever deserves them right now.",
   "stamm_spiele": "{n, plural, =1{one game} other{{n} games}}",
   "stamm_siege": "{n, plural, =0{no wins yet} =1{one win} other{{n} wins}}",
