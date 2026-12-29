@@ -121,6 +121,9 @@ const Map<String, int> geraeuschNamen = {
   'kino_raunt': 2,
   'kino_staunt': 2,
   'kino_klatscht': 2,
+  'gesucht_richtig': 3,
+  'gesucht_weiter': 2,
+  'gesucht_aus': 1,
   'faden_ab': 2,
   'faden_reisst': 2,
   'karte_ab': 3,
@@ -354,7 +357,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
 /// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.

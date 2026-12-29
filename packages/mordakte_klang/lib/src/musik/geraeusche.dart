@@ -13,6 +13,7 @@ import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
 part 'buehne.dart';
 part 'geruecht.dart';
+part 'gesucht.dart';
 part 'kino.dart';
 part 'griffe.dart';
 part 'hand.dart';
@@ -70,6 +71,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._griffe,
   ..._geruechte,
   ..._kino,
+  ..._gesucht,
   ..._ohr,
   ..._tisch,
   ..._buehne,

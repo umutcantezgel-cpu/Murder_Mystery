@@ -448,6 +448,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_kasse` | Kassandra behält recht | Die Abendkasse: Foyer vor der Vorstellung, hinter der Saaltür stimmt das Orchester |
 | `musik_spiel_kino` | Einlass ab halb acht | Kurbel und Klavier: Klavier, Geige und Cello spielen, bis der Film anfängt (das Lied der Nachtigall als Mittelteil) |
 | `musik_spiel_hotel` | Zimmer frei | Hotel Sonderbar, nachts um drei an der Rezeption |
+| `musik_spiel_gesucht` | Ich hab nur kurz geschaut | „Gesucht!“, die zweite Spur ist die Uhr in der laufenden Runde |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -465,3 +466,6 @@ mit `eve` (alle VCTK), gesprochen mit `werkstatt/stimme.py unruh`.
 Taste zwei Chöre, die sich nicht ganz einig sind. Dazu der Film, der hängen bleibt (`kino_brennt`), geklebt wird (`kino_klebt`) und
 anläuft (`kino_an`), ein kleiner Saal, der lacht, raunt, staunt und klatscht, und die Schleife `quelle_projektor`. Auch das Publikum
 ist gerechnet, niemand wurde dafür aufgenommen. Alle 25 Notenblätter (`content/stummfilm/noten.txt`) sind eigens dafür geschrieben.
+
+`musik/gesucht.dart`: drei Klänge für „Gesucht!“, alle gerechnet: ein Stempel mit zwei Glöckchen (`gesucht_richtig`), eine
+weggewischte Karte (`gesucht_weiter`) und ein Wecker, dem am Ende die Feder herausspringt (`gesucht_aus`).
