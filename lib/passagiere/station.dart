@@ -31,6 +31,11 @@ class StationsseiteState extends State<Stationsseite> {
 
   void _tu(int was, VoidCallback folge, {String klang = 'erfolg'}) {
     Klang.instanz.spiele(klang, laut: 0.75);
+    if (klang == 'pass_kartoffel') {
+      for (final ms in const [420, 760, 1240]) {
+        Klang.instanz.spiele(klang, laut: 0.6, nach: Duration(milliseconds: ms));
+      }
+    }
     setState(() {
       folge();
       r.getan = was;
@@ -168,7 +173,7 @@ class StationsseiteState extends State<Stationsseite> {
       if (r.wind < 10)
         Padding(
           padding: const EdgeInsets.only(bottom: 9),
-          child: Bildzeile.icon(Icons.soup_kitchen_rounded, l.pass_schaelen, l.pass_schaelen_text, key: const ValueKey('pass-kombuese-0'), onTap: () => _tu(0, () => r.nimm(Hilfe.geduld), klang: 'hand_messer')),
+          child: Bildzeile.icon(Icons.soup_kitchen_rounded, l.pass_schaelen, l.pass_schaelen_text, key: const ValueKey('pass-kombuese-0'), onTap: () => _tu(0, () => r.nimm(Hilfe.geduld), klang: 'pass_kartoffel')),
         ),
       if (r.mannschaft.isNotEmpty)
         Padding(

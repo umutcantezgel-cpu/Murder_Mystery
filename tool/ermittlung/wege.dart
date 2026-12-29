@@ -13,6 +13,6 @@ const alleWege = [
   Routes.geruecht, Routes.geruechtTreffen, Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
   '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
   Routes.bunterabendTreffen, Routes.wettrundeTreffen, Routes.bunterabend, Routes.alibirundeTreffen, Routes.zeugenrundeTreffen, Routes.jagdrundeTreffen, //
-  Routes.unruhTreffen, Routes.puppenrundeTreffen, Routes.stummfilm, '${Routes.stummfilm}?los=1', '${Routes.stummfilm}?zuzweit=1', Routes.gesucht, Routes.passagiere, Routes.hotel, Routes.hotelRunde, //
+  Routes.unruhTreffen, Routes.puppenrundeTreffen, Routes.stummfilm, '${Routes.stummfilm}?los=1', '${Routes.stummfilm}?zuzweit=1', Routes.gesucht, Routes.passagiere, '${Routes.passagiere}?tag=heute', Routes.hotel, Routes.hotelRunde, //
   '${Routes.gemeinsam}?ziel=bunterabend', //
 ];

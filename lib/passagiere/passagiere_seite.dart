@@ -10,6 +10,7 @@ import '../alibi/teile.dart' show Tischseite;
 import '../app/wartebild.dart';
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/klang.dart';
+import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart' show MetaStore;
@@ -110,7 +111,9 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
   // --- Überfahrt ---
 
   void legAb([int? saat]) {
-    Klang.instanz.spiele('tau');
+    Klang.instanz
+      ..spiele('tau')
+      ..spiele('pass_ablegen', laut: 0.7, nach: const Duration(milliseconds: 500));
     setState(() {
       reise = Reise(saat: saat ?? math.Random().nextInt(1 << 30), route: _route, wind: _wind, berufe: _stand.berufe);
       _stelle = null;
@@ -136,7 +139,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
   }
 
   void steuere(int stelle) {
-    Klang.instanz.spiele('rad', laut: 0.7);
+    Klang.instanz.spiele('pass_ruder', varianten: 2);
     setState(() {
       reise!.waehle(stelle);
       _wo = _Wo.station;
@@ -273,7 +276,8 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
 
   void _ende(bool geschafft) {
     final r = reise!, vorher = _stand.berufe, seiten = _stand.logbuch;
-    Klang.instanz.spiele(geschafft ? 'bunt_tusch' : 'pech');
+    Klang.instanz.spiele(geschafft ? 'pass_ankommen' : 'pech', laut: 0.8);
+    if (geschafft) Klang.instanz.spiele('bunt_tusch', nach: const Duration(milliseconds: 1900));
     _stand.merkeEnde(r, geschafft: geschafft);
     final danach = _stand;
     setState(() {
@@ -362,6 +366,10 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
     child: AkteThema(akte: 'passagiere', child: Builder(builder: _inhalt)),
   );
 
+  Wetter get _einzelwetter => abend!.tisch.vorgabe.seekrank > 0 ? Wetter.sturm : Wetter.klar;
+
+  static String _saal(Wetter w) => switch (w) { Wetter.sturm => passagiereImSturm, Wetter.nebel => passagiereImNebel, _ => passagiereAmTisch };
+
   Widget _inhalt(BuildContext context) {
     final v = _v;
     if (v == null) return wartebild(() => context.go(widget.zurueck));
@@ -377,7 +385,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
         }
         _nachKaffee(true);
       }, onAus: () => _nachKaffee(false)),
-      _Wo.tisch => Abendseite(
+      _Wo.tisch => SpielMusik(ort: _saal(reise!.halt.wetter), child: Abendseite(
         key: ObjectKey(abend),
         abend: abend!,
         wetter: reise!.halt.wetter,
@@ -395,7 +403,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
         onFertig: _abendGeschafft,
         onAus: () => _ende(false),
         nachGestaendnis: _nachGestaendnis,
-      ),
+      )),
       _Wo.geschafft => _geschafft(context, v),
       _Wo.ende => _amEnde(context, v),
       _Wo.kartei => Tischseite(key: const ValueKey('pass-kartei-seite'), titel: l.pass_kartei, text: l.pass_kartei_stand(_stand.kartei.length, v.leute.length), onZu: _zurueck, knoepfe: [_zumHafen(context)], child: Kartei(vorrat: v, gefunden: _stand.kartei, onWahl: (p) {
@@ -409,10 +417,10 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
       _Wo.logbuch => _logbuch(context, v),
       _Wo.seite => _logseite(context, v),
       _Wo.tische => _tische(context, v),
-      _Wo.einzeln => Abendseite(
+      _Wo.einzeln => SpielMusik(ort: _saal(_einzelwetter), child: Abendseite(
         key: ObjectKey(abend),
         abend: abend!,
-        wetter: abend!.tisch.vorgabe.seekrank > 0 ? Wetter.sturm : Wetter.klar,
+        wetter: _einzelwetter,
         marke: _tag == null ? l.pass_einzeln : l.pass_tagestisch,
         titel: _tag == null ? groessenname(l, _groesse) : DateFormat.MMMMd(sprache.value).format(_tag!),
         geduldVon: 3,
@@ -420,7 +428,7 @@ class PassagiereSeiteState extends State<PassagiereSeite> with Inhaltholer<Passa
         onZu: _zurueck,
         onFertig: () => _einzelnVorbei(true),
         onAus: () => _einzelnVorbei(false),
-      ),
+      )),
       _Wo.danach => _danach(context, v),
     };
   }
