@@ -26813,6 +26813,120 @@ abstract class L {
   /// **'Alles steht. Läute die Glocke.'**
   String get handgriff_tischdecken_tipp_glocke;
 
+  /// Mit der Laterne nachts Spuren im Schnee lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Geh der Spur nach und lies, was geschehen ist.'**
+  String get handgriff_faehrte_auftrag;
+
+  /// Erste Hilfe beim Spurenlesen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.'**
+  String get handgriff_faehrte_hilfe;
+
+  /// Alle Abdrücke sind gefunden, jetzt soll man einen durch die Lupe ansehen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Abdruck an. Aus der Nähe sieht man mehr.'**
+  String get handgriff_faehrte_lupe;
+
+  /// Nummernschilder an Spuren stecken, der Reihe nach, wie sie entstanden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Schild mit der {nummer} an seine Spur. Die älteste bekommt die 1.'**
+  String handgriff_faehrte_schild(int nummer);
+
+  /// Das Schild steckt an der falschen Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.'**
+  String get handgriff_faehrte_oben;
+
+  /// Falsche Tür beim Spurenlesen. Gemeint sind die Schuhspitzen
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Achte darauf, wohin die Spitzen zeigen.'**
+  String get handgriff_faehrte_spitzen;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein rechter Stiefel. Alle Stollen sind da.'**
+  String get handgriff_faehrte_rechts;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein linker Stiefel. Alle Stollen sind da.'**
+  String get handgriff_faehrte_links;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Ein linker Stiefel. Hinten fehlt ein Stollen.'**
+  String get handgriff_faehrte_luecke;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine glatte Sohle mit einem Absatz.'**
+  String get handgriff_faehrte_schuh;
+
+  /// Blick durch die Lupe auf einen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Pfote mit feinen Krallen.'**
+  String get handgriff_faehrte_pfote;
+
+  /// Tipp beim Spurenlesen, eine Stelle leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier geht die Spur weiter.'**
+  String get handgriff_faehrte_tipp;
+
+  /// Tipp beim Spurenlesen, eine Tür leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hört die Spur auf.'**
+  String get handgriff_faehrte_tipp_tuer;
+
+  /// Tipp beim Spurenlesen, eine Spur leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'An diese Spur gehört das Schild.'**
+  String get handgriff_faehrte_tipp_schild;
+
+  /// Tipp beim Spurenlesen, eine Stelle leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Hierhin hast du noch nicht geleuchtet.'**
+  String get handgriff_faehrte_tipp_dunkel;
+
+  /// Gebäude am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Torhaus'**
+  String get handgriff_faehrte_torhaus;
+
+  /// Tor am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Burgtor'**
+  String get handgriff_faehrte_tor;
+
+  /// Turm am Burghof, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Turm'**
+  String get handgriff_faehrte_turm;
+
+  /// Treppe vom Burghof in den Keller, kurzes Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Kellerhals'**
+  String get handgriff_faehrte_keller;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

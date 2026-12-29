@@ -16655,6 +16655,75 @@ class LDe extends L {
       'Alles steht. Läute die Glocke.';
 
   @override
+  String get handgriff_faehrte_auftrag =>
+      'Geh der Spur nach und lies, was geschehen ist.';
+
+  @override
+  String get handgriff_faehrte_hilfe =>
+      'Zieh die Laterne über den Hof. Nur in ihrem Licht siehst du die Abdrücke.';
+
+  @override
+  String get handgriff_faehrte_lupe =>
+      'Tipp einen Abdruck an. Aus der Nähe sieht man mehr.';
+
+  @override
+  String handgriff_faehrte_schild(int nummer) {
+    return 'Zieh das Schild mit der $nummer an seine Spur. Die älteste bekommt die 1.';
+  }
+
+  @override
+  String get handgriff_faehrte_oben =>
+      'Nein. Sieh dort nach, wo sich die Spuren treffen. Der obere Abdruck ist der jüngere.';
+
+  @override
+  String get handgriff_faehrte_spitzen =>
+      'Nein. Achte darauf, wohin die Spitzen zeigen.';
+
+  @override
+  String get handgriff_faehrte_rechts =>
+      'Ein rechter Stiefel. Alle Stollen sind da.';
+
+  @override
+  String get handgriff_faehrte_links =>
+      'Ein linker Stiefel. Alle Stollen sind da.';
+
+  @override
+  String get handgriff_faehrte_luecke =>
+      'Ein linker Stiefel. Hinten fehlt ein Stollen.';
+
+  @override
+  String get handgriff_faehrte_schuh => 'Eine glatte Sohle mit einem Absatz.';
+
+  @override
+  String get handgriff_faehrte_pfote => 'Eine Pfote mit feinen Krallen.';
+
+  @override
+  String get handgriff_faehrte_tipp => 'Hier geht die Spur weiter.';
+
+  @override
+  String get handgriff_faehrte_tipp_tuer => 'Hier hört die Spur auf.';
+
+  @override
+  String get handgriff_faehrte_tipp_schild =>
+      'An diese Spur gehört das Schild.';
+
+  @override
+  String get handgriff_faehrte_tipp_dunkel =>
+      'Hierhin hast du noch nicht geleuchtet.';
+
+  @override
+  String get handgriff_faehrte_torhaus => 'Torhaus';
+
+  @override
+  String get handgriff_faehrte_tor => 'Burgtor';
+
+  @override
+  String get handgriff_faehrte_turm => 'Turm';
+
+  @override
+  String get handgriff_faehrte_keller => 'Kellerhals';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

@@ -830,6 +830,29 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const faehrteSzene = <String, Object?>{
+  'handgriff': 'faehrte',
+  'id': 'faehrte',
+  'titel': 'Wer war auf dem Hof?',
+  'auftrag': 'Zwei Spuren im Weiß.',
+  'boden': 'schnee',
+  'start': 'keller',
+  'anfang': 'Leuchte.',
+  'suche': '50.5,18,8',
+  'suchen': 'War sonst noch jemand hier?',
+  'leer': 'Nichts.',
+  'folge': ['hin', 'her'],
+  'gereiht': 'Erst ins Torhaus, dann in den Turm.',
+  'frage': 'Wo ist er jetzt?',
+  'wo': 'turm',
+  'da': 'Da oben.',
+  'spuren': [
+    {'id': 'hin', 'wer': 'nora', 'luecke': 1, 'punkte': '17.5,42;24,38;32,33*3;26,24;18,16', 'text': 'Zum Torhaus.', 'halt': 'Hier stand jemand.', 'lupe': 'Eine Lücke.'},
+    {'id': 'her', 'wer': 'nora', 'luecke': 1, 'punkte': '17.6,15.6;25,21;40,22.5;56,25;71.5,18', 'text': 'Zum Turm.', 'lupe': 'Dieselbe Lücke.'},
+    {'id': 'fuchs', 'art': 'pfote', 'muss': 0, 'punkte': '72,41;40,37;28,32;6,28', 'text': 'Pfoten.'},
+  ],
+};
+
 const tischdeckenSzene = <String, Object?>{
   'handgriff': 'tischdecken',
   'id': 'tischdecken',

@@ -44,6 +44,9 @@ enum HandgriffArt {
   /// Einen Tisch decken und in den Fenstern des Hauses nachsehen, für wie viele.
   tischdecken,
 
+  /// Nachts mit der Laterne Spuren im Schnee lesen (`faehrte_spiel.dart`).
+  faehrte,
+
   /// Tonband schneiden und kleben: die richtige Karte nehmen, das Band ziehen, schräg schneiden, den Streifen festreiben.
   klebelade,
 

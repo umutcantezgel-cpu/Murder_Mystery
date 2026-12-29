@@ -1026,6 +1026,18 @@
    "was": "mehrfachsteckdose",
    "farbe": "8A5E38"
   },
+  "faehrte": {
+   "name": [
+    "Spuren im Schnee",
+    "Tracks in the snow"
+   ],
+   "text": [
+    "Mit der Laterne über den Hof, bis die Schritte aufhören.",
+    "Across the yard with a lantern, until the steps stop."
+   ],
+   "was": "stiefelspur",
+   "farbe": "4A5E92"
+  },
   "tischdecken": {
    "name": [
     "Für wie viele?",
@@ -9060,6 +9072,78 @@
      "The fairy lights come on. Gundula has extended them by a few bulbs."
     ]
    }
+  },
+  "faehrte": {
+   "titel": [
+    [
+     "Die Spur mit der Lücke",
+     "The trail with the gap"
+    ],
+    [
+     "Nachts im Hof",
+     "In the yard at night"
+    ],
+    [
+     "Wo hört es auf?",
+     "Where does it stop?"
+    ]
+   ],
+   "auftrag": [
+    "Finde die Tür, bei der die richtige Spur aufhört.",
+    "Find the door where the right trail ends."
+   ],
+   "hilfen": [
+    [
+     "Tipp einen linken Abdruck an. Fehlt hinten ein Stollen, bist du richtig.",
+     "Tap a left print. If a stud is missing at the back, you are on the right trail."
+    ],
+    [
+     "Eine Spur hat zwei Enden. Die Spitzen zeigen, wo es hingeht.",
+     "A trail has two ends. The toes show which way it goes."
+    ],
+    [
+     "Wo sich zwei Spuren kreuzen, sieh dir den nächsten linken Abdruck noch einmal an.",
+     "Where two trails cross, take another look at the next left print."
+    ]
+   ],
+   "ende": [
+    [
+     "Hugo hat im Schnee gelegen. Seine Spur ist sehr breit und hat keine Füße.",
+     "Hugo has been lying in the snow. His trail is very wide and has no feet."
+    ],
+    [
+     "Morgen taut es. Dann war niemand jemals hier.",
+     "It will thaw tomorrow. Then nobody was ever here."
+    ],
+    [
+     "Der Stollen findet sich im Frühling. In der Regenrinne.",
+     "The stud turns up in spring. In the gutter."
+    ]
+   ],
+   "start": [
+    [
+     "Unter dem linken Stiefel von {A} fehlt hinten ein Stollen. Mehr weißt du nicht.",
+     "A stud is missing at the back of {A}’s left boot. That is all you know."
+    ],
+    [
+     "{A} war heute Nacht im Hof. Links hinten fehlt ein Stollen, das hört man bei jedem Schritt.",
+     "{A} was in the yard tonight. A stud is missing at the back left, and you can hear it at every step."
+    ]
+   ],
+   "frage": [
+    "Zu welcher Tür ist {A} gegangen?",
+    "Which door did {A} go to?"
+   ],
+   "da": [
+    [
+     "Hier hört die Spur auf. {A} macht die Tür auf und fragt, ob etwas ist.",
+     "This is where the trail ends. {A} opens the door and asks if anything is the matter."
+    ],
+    [
+     "Richtig. {A} hat nur frische Luft gebraucht. Sehr viel davon.",
+     "Right. {A} only needed some fresh air. Quite a lot of it."
+    ]
+   ]
   },
   "krapfen": {
    "titel": [

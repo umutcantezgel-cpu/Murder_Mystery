@@ -992,6 +992,28 @@ Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, B
 
 `bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
 
+## `faehrte`: was der Schnee aufgeschrieben hat
+
+Ein Burghof bei Nacht, von oben, weiß von Reif oder Schnee. Man führt eine Laterne, und nur in ihrem Schein werden Abdrücke sichtbar, einer nach dem
+anderen, jeder mit seinem Knirschen (fehlt links ein Stollen, klingt links weicher). Ein Abdruck, den man antippt, erscheint unter der Lupe. Danach
+kommt, was die Szene davon verlangt, immer in dieser Reihenfolge: eine dunkle Gegend absuchen (`suche`), nummerierte Schilder an die Spuren stecken,
+die älteste zuerst (`folge`; wo sich zwei treffen, liegt der jüngere Abdruck oben), und auf die Tür zeigen, hinter der jemand ist (`wo`). Zum
+Schluss geht, wer es war, den Weg noch einmal. Regeln: `faehrte_spiel.dart`, Bilder: `bild/faehrte.dart`.
+
+Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 und von 13,5 bis 45. Türen: `torhaus` (17.5, 12.6), `tor` (50.5, 12.6),
+`turm` (74.4, 18), `keller` (17.5, 45.4), der Brunnen steht bei (37.5, 28.5). Am hochkant gehaltenen Handy liegt der Hof eine Vierteldrehung gedreht.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `boden` | `schnee` oder `reif` |
+| `start` | bei welcher Tür die Laterne anfängt |
+| `spuren` | in der Reihenfolge, in der sie entstanden sind: `id`, `art` (`stiefel`, `schuh`, `pfote`), `wer` (Gesicht im Nachspiel), `punkte` (`x,y;x,y*8;…`, `*8`: dort trat jemand acht Schritte auf der Stelle), `luecke` (1: links hinten fehlt ein Stollen), `schritt`, `gross`, `muss` (0: Zugabe), `verweht` (`0.4,0.55`: dort hat der Wind die Spur weggefegt), `text`, `halt`, `lupe` |
+| `suche`, `suchen`, `leer` | `x,y,r` der Gegend, was man dort sucht, und was man denkt, wenn da nichts ist |
+| `folge`, `gereiht`, `falsch` | die Spuren vom ältesten zum jüngsten, und was dazu gesagt wird |
+| `wo`, `frage`, `da`, `nein` | die Tür, die Frage dazu, richtig, falsch |
+| `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
+| `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
+
 ## `tischdecken`: für wie viele?
 
 Eine lange Tafel von oben, acht Stühle, ein Tellerstapel, eine Glocke, und an der Wand ein Bild vom Haus. Wer in die Fenster sieht, sieht, wer
