@@ -586,6 +586,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('geraet', 'anfang', 'hell', 'zuviel', 'wieder', 'knall') and szene['handgriff'] == 'steckdosen':
+            # `+geraet kaffee watt=1400`, darunter, was man merkt, wenn es zum ersten Mal läuft. fest=ja: steckt schon und bleibt
+            if t.typ == 'geraet':
+                szene.setdefault('geraete', []).append({'id': t.id, 'watt': int(t.werte['watt'])} | ({'fest': True} if t.werte.get('fest') == 'ja' else {'text': zusammen(d, zeilen)}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('schatten', 'wort', 'anfang', 'allein', 'damals', 'heute', 'falsch', 'stimmt') and szene['handgriff'] == 'milchglas':
             if t.typ == 'schatten':
                 # `+schatten mandel`, darunter, was gerufen wird und was drinnen ankommt. `++wieder`: schaut noch einmal herein und sagt das
@@ -1077,6 +1084,13 @@ def handgriff(d, b, felder, kapitel):
             gebraucht.add(passt)
         if len(streifen) != 3 or len(gebraucht) != len(antworten):
             raise Fehler(f'Zeile {b.nr}: es braucht drei Streifen, und diese Antworten kommen nie vor: {[a["text"] for i, a in enumerate(antworten) if i not in gebraucht]}')
+    if szene['handgriff'] == 'steckdosen':
+        g = szene.get('geraete', [])
+        fest, frei = sum(x['watt'] for x in g if x.get('fest')), [x for x in g if not x.get('fest')]
+        paare = [(a['id'], b['id']) for i, a in enumerate(frei) for b in frei[i + 1:] if fest + a['watt'] + b['watt'] > szene['grenze']]
+        allein = [x['id'] for x in frei if fest + x['watt'] > szene['grenze']]
+        if not {x['id'] for x in g} <= {'teekocher', 'kaffee', 'handy', 'verstaerker', 'kette'} or not 3 <= len(frei) <= 4 or len(g) - len(frei) != 1 or len(paare) != 1 or allein:
+            raise Fehler(f'Zeile {b.nr}: die Leiste braucht ein festes Gerät und drei oder vier freie, und genau zwei davon dürfen zusammen zu viel sein: {paare} {allein}')
     if szene['handgriff'] == 'milchglas':
         ids = [s['id'] for s in szene.get('schatten', [])] + [szene.get('bleibt')]
         if not 4 <= len(set(ids)) == len(ids) <= 8 or None in ids:

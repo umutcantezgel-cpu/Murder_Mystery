@@ -26711,6 +26711,36 @@ abstract class L {
   /// **'Wer hier steht, den versteht man nicht.'**
   String get handgriff_milchglas_tipp;
 
+  /// Man steckt Geräte in eine alte Steckdosenleiste, bis es dunkel wird
+  ///
+  /// In de, this message translates to:
+  /// **'Was war zusammen zu viel?'**
+  String get handgriff_steckdosen_auftrag;
+
+  /// Erste Hilfe bei der Steckdosenleiste
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.'**
+  String get handgriff_steckdosen_hilfe;
+
+  /// Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stecker war nicht schuld.'**
+  String get handgriff_steckdosen_tipp_raus;
+
+  /// Tipp bei der Steckdosenleiste, der Stecker leuchtet dabei
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stecker gehört dazu.'**
+  String get handgriff_steckdosen_tipp_rein;
+
+  /// Steht klein auf einer Steckdosenleiste
+  ///
+  /// In de, this message translates to:
+  /// **'höchstens {watt} W'**
+  String handgriff_steckdosen_schild(String watt);
+
   /// Beim Zeitraffer steht der Film an einer Lücke, man wählt eine Hand
   ///
   /// In de, this message translates to:

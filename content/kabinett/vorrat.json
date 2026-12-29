@@ -1014,6 +1014,18 @@
    "was": "uhr",
    "farbe": "5A6B4F"
   },
+  "steckdosen": {
+   "name": [
+    "Zu viel für eine Dose",
+    "Too much for one socket"
+   ],
+   "text": [
+    "Alles geht zusammen. Bis auf zwei.",
+    "Everything works together. Except for two."
+   ],
+   "was": "mehrfachsteckdose",
+   "farbe": "8A5E38"
+  },
   "milchglas": {
    "name": [
     "Wer steht da?",
@@ -8892,6 +8904,126 @@
     "salzstreuer",
     "flamingo"
    ]
+  },
+  "steckdosen": {
+   "titel": [
+    [
+     "Wer macht das Licht aus?",
+     "Who puts the lights out?"
+    ],
+    [
+     "Eine Dose ist noch frei",
+     "One socket left"
+    ],
+    [
+     "Nur kurz einstecken",
+     "Just plugging this in"
+    ]
+   ],
+   "auftrag": [
+    "Welche zwei sind zusammen zu viel?",
+    "Which two together are too much?"
+   ],
+   "hilfen": [
+    [
+     "Rechne erst aus, wie viel neben dem ersten Gerät noch Platz hat.",
+     "First work out how much room is left beside the first one."
+    ],
+    [
+     "Zieh ab, statt zusammenzuzählen. Dann bleibt bei jedem eine kleine Zahl übrig.",
+     "Subtract instead of adding. That leaves a small number for each of them."
+    ]
+   ],
+   "ende": [
+    [
+     "Im ganzen Haus ist es dunkel. Jemand sagt: „Ich war es nicht.“ Es waren alle.",
+     "The whole house is dark. Somebody says: “It wasn’t me.” It was everybody."
+    ],
+    [
+     "Gundula kommt mit einer Kerze und einer Liste, wer hier was einstecken darf.",
+     "Gundula arrives with a candle and a list of who may plug in what."
+    ],
+    [
+     "Hugo hat nichts bemerkt. Bei ihm war es vorher schon dunkel.",
+     "Hugo noticed nothing. It was already dark where he was."
+    ]
+   ],
+   "anfang": [
+    [
+     "Alles soll laufen, sagt Gundula. Die Leiste sieht das anders.",
+     "Everything should be running, says Gundula. The power strip sees it differently."
+    ],
+    [
+     "Fridolin hat nur nachgesehen, ob es passt. Es passte nicht.",
+     "Fridolin only checked whether it would fit. It didn’t."
+    ],
+    [
+     "Gestern Abend ist im Haus das Licht ausgegangen. Zwei Stecker haben es getan.",
+     "Last night the lights went out in the house. Two plugs did it."
+    ]
+   ],
+   "hell": [
+    [
+     "Es bleibt hell. Diese beiden vertragen sich.",
+     "The light stays on. These two get along."
+    ],
+    [
+     "Nichts geschieht. Die zwei waren es nicht.",
+     "Nothing happens. It wasn’t these two."
+    ]
+   ],
+   "zuviel": [
+    [
+     "Dunkel. Aber einer von den dreien ist unschuldig.",
+     "Dark. But one of the three is innocent."
+    ],
+    [
+     "Zu dritt geht es aus. Zwei hätten genügt.",
+     "With three it goes out. Two would have been enough."
+    ]
+   ],
+   "wieder": [
+    [
+     "Balduin zieht alles heraus und dreht eine neue Sicherung hinein. Er seufzt dabei.",
+     "Balduin pulls everything out and screws in a new fuse. He sighs while doing it."
+    ],
+    [
+     "Es wird wieder hell. Noch einmal, bitte.",
+     "The light comes back on. Once more, please."
+    ]
+   ],
+   "knall": [
+    [
+     "Ein Knall, ein paar Funken, dann ist es dunkel. Die beiden waren es.",
+     "A bang, a few sparks, then it is dark. It was those two."
+    ],
+    [
+     "Alles aus. Irgendwo ruft jemand: „Na, danke.“",
+     "Everything is off. Somewhere somebody calls: “Well, thank you.”"
+    ]
+   ],
+   "geraete": {
+    "teekocher": [
+     "Alwines Teekocher läuft an. Er braucht für eine Tasse so lange wie für vierzig.",
+     "Alwine’s tea urn starts up. It takes as long for one cup as for forty."
+    ],
+    "kaffee": [
+     "Die Kaffeemaschine gurgelt. Hugo hört das im Schlaf und lächelt.",
+     "The coffee machine gurgles. Hugo hears it in his sleep and smiles."
+    ],
+    "handy": [
+     "Elfis Handy leuchtet auf. Das Ladegerät hat Fridolin selbst gebaut.",
+     "Elfi’s phone lights up. Fridolin built the charger himself."
+    ],
+    "verstaerker": [
+     "Carlottas Verstärker brummt. Die Nachbarn legen schon Watte bereit.",
+     "Carlotta’s amplifier hums. The neighbours are already getting out the cotton wool."
+    ],
+    "kette": [
+     "Die Lichterkette geht an. Gundula hat sie um ein paar Birnen verlängert.",
+     "The fairy lights come on. Gundula has extended them by a few bulbs."
+    ]
+   }
   },
   "drahtschatten": {
    "titel": [

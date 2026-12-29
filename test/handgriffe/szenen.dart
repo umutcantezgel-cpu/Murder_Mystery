@@ -830,6 +830,24 @@ const zeitrafferSzene = <String, Object?>{
   ],
 };
 
+const steckdosenSzene = <String, Object?>{
+  'handgriff': 'steckdosen',
+  'id': 'steckdosen',
+  'titel': 'Zu viel für eine Steckdose',
+  'grenze': 3500,
+  'hell': 'Es bleibt hell.',
+  'zuviel': 'Einer von den dreien ist unschuldig.',
+  'wieder': 'Noch einmal.',
+  'knall': 'Genau wie um zwei vor zwölf.',
+  'geraete': [
+    {'id': 'teekocher', 'watt': 1800, 'fest': true},
+    {'id': 'kaffee', 'watt': 1400, 'text': 'Sie gurgelt.'},
+    {'id': 'handy', 'watt': 20, 'text': 'Drei Prozent.'},
+    {'id': 'verstaerker', 'watt': 600, 'text': 'Er brummt.'},
+    {'id': 'kette', 'watt': 40, 'text': 'Sie gibt sich Mühe.'},
+  ],
+};
+
 const milchglasSzene = <String, Object?>{
   'handgriff': 'milchglas',
   'id': 'milchglas',

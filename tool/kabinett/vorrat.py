@@ -94,6 +94,7 @@ FAECHER = {
     'doppellupe': (['Der Buchstabenvergleich', 'The letter match'], ['Zwei halbe Buchstaben unter einem Glas, bis sie einer sind.', 'Two half letters under one glass, until they are one.'], 'schreibmaschine', '5C4A38'),
     'klebelade': (['Der Bandschneider', 'The tape cutter'], ['Schneiden, kleben, reiben, bis acht Bänder eins sind.', 'Cut, splice and rub until eight tapes are one.'], 'tonband', '4E5A66'),
     'zeitraffer': (['Der Film mit Lücken', 'The film with gaps'], ['An der Uhr drehen und sagen, wessen Hand es war.', 'Turn the clock and say whose hand it was.'], 'uhr', '5A6B4F'),
+    'steckdosen': (['Zu viel für eine Dose', 'Too much for one socket'], ['Alles geht zusammen. Bis auf zwei.', 'Everything works together. Except for two.'], 'mehrfachsteckdose', '8A5E38'),
     'milchglas': (['Wer steht da?', 'Who is there?'], ['Hinter Milchglas versteht man keine Sätze, nur Leute.', 'Through frosted glass you hear people, not sentences.'], 'schluessel', '6E7FA0'),
     'fragestreifen': (['Die richtige Frage', 'The right question'], ['Wer genau fragt, bekommt genau eine Antwort.', 'Ask exactly, and you get exactly one answer.'], 'zettel', '5C6E86'),
     'kuerzen': (['Weglassen', 'Leave it out'], ['Alles durchstreichen, was hier keiner hören soll.', 'Cross out everything nobody here is meant to hear.'], 'bleistift', '4F6B5A'),
@@ -822,6 +823,26 @@ AUFGABEN['augen'] = dict(
     fort=[['Hier lag vorhin noch etwas.', 'Something was lying here a moment ago.'], ['Weg. Und niemand war es.', 'Gone. And nobody did it.'], ['Eben noch da. Jetzt nur noch Tablett.', 'Here a moment ago. Now there is only tray.'], ['Das vermisst bestimmt schon jemand.', 'Somebody is surely missing that already.']],
     neu=[['Das lag vorhin noch nicht hier.', 'That wasn’t here a moment ago.'], ['Jemand hat etwas dazugelegt. Sehr diskret war das nicht.', 'Somebody added something. It wasn’t very discreet.'], ['Dafür hat jemand Platz gemacht.', 'Somebody made room for that.']],
     dinge=['schluessel', 'muenze', 'uhr', 'brille', 'schere', 'loeffel', 'knopf', 'kerze', 'tasse', 'zahnrad', 'gluehbirne', 'filmrolle', 'lippenstift', 'kamm', 'streichholzschachtel', 'schraube', 'muschel', 'feder', 'ahornblatt', 'rose', 'zwiebel', 'erdbeere', 'stempel', 'tintenfass', 'zinnsoldat', 'fingerhut', 'schachfigur', 'glocke', 'krone', 'strohhut', 'koffer', 'telefon', 'spieluhr', 'papierkranich', 'gartenzwerg', 'garnrolle', 'zahlenschloss', 'flaeschchen', 'handschuh', 'teetasse', 'herzbube', 'umschlag', 'schraubenzieher', 'radiergummi', 'salzstreuer', 'flamingo'],
+)
+
+# --- Eine Steckdosenleiste, an der genau zwei Dinge zusammen zu viel sind ---
+AUFGABEN['steckdosen'] = dict(
+    titel=[['Wer macht das Licht aus?', 'Who puts the lights out?'], ['Eine Dose ist noch frei', 'One socket left'], ['Nur kurz einstecken', 'Just plugging this in']],
+    auftrag=['Welche zwei sind zusammen zu viel?', 'Which two together are too much?'],
+    hilfen=[['Rechne erst aus, wie viel neben dem ersten Gerät noch Platz hat.', 'First work out how much room is left beside the first one.'], ['Zieh ab, statt zusammenzuzählen. Dann bleibt bei jedem eine kleine Zahl übrig.', 'Subtract instead of adding. That leaves a small number for each of them.']],
+    ende=[['Im ganzen Haus ist es dunkel. Jemand sagt: „Ich war es nicht.“ Es waren alle.', 'The whole house is dark. Somebody says: “It wasn’t me.” It was everybody.'], ['Gundula kommt mit einer Kerze und einer Liste, wer hier was einstecken darf.', 'Gundula arrives with a candle and a list of who may plug in what.'], ['Hugo hat nichts bemerkt. Bei ihm war es vorher schon dunkel.', 'Hugo noticed nothing. It was already dark where he was.']],
+    anfang=[['Alles soll laufen, sagt Gundula. Die Leiste sieht das anders.', 'Everything should be running, says Gundula. The power strip sees it differently.'], ['Fridolin hat nur nachgesehen, ob es passt. Es passte nicht.', 'Fridolin only checked whether it would fit. It didn’t.'], ['Gestern Abend ist im Haus das Licht ausgegangen. Zwei Stecker haben es getan.', 'Last night the lights went out in the house. Two plugs did it.']],
+    hell=[['Es bleibt hell. Diese beiden vertragen sich.', 'The light stays on. These two get along.'], ['Nichts geschieht. Die zwei waren es nicht.', 'Nothing happens. It wasn’t these two.']],
+    zuviel=[['Dunkel. Aber einer von den dreien ist unschuldig.', 'Dark. But one of the three is innocent.'], ['Zu dritt geht es aus. Zwei hätten genügt.', 'With three it goes out. Two would have been enough.']],
+    wieder=[['Balduin zieht alles heraus und dreht eine neue Sicherung hinein. Er seufzt dabei.', 'Balduin pulls everything out and screws in a new fuse. He sighs while doing it.'], ['Es wird wieder hell. Noch einmal, bitte.', 'The light comes back on. Once more, please.']],
+    knall=[['Ein Knall, ein paar Funken, dann ist es dunkel. Die beiden waren es.', 'A bang, a few sparks, then it is dark. It was those two.'], ['Alles aus. Irgendwo ruft jemand: „Na, danke.“', 'Everything is off. Somewhere somebody calls: “Well, thank you.”']],
+    geraete=dict(
+        teekocher=['Alwines Teekocher läuft an. Er braucht für eine Tasse so lange wie für vierzig.', 'Alwine’s tea urn starts up. It takes as long for one cup as for forty.'],
+        kaffee=['Die Kaffeemaschine gurgelt. Hugo hört das im Schlaf und lächelt.', 'The coffee machine gurgles. Hugo hears it in his sleep and smiles.'],
+        handy=['Elfis Handy leuchtet auf. Das Ladegerät hat Fridolin selbst gebaut.', 'Elfi’s phone lights up. Fridolin built the charger himself.'],
+        verstaerker=['Carlottas Verstärker brummt. Die Nachbarn legen schon Watte bereit.', 'Carlotta’s amplifier hums. The neighbours are already getting out the cotton wool.'],
+        kette=['Die Lichterkette geht an. Gundula hat sie um ein paar Birnen verlängert.', 'The fairy lights come on. Gundula has extended them by a few bulbs.'],
+    ),
 )
 
 # --- Drahtknäuel im Lampenlicht: ein Motiv aus `lib/handgriffe/drahtmotive.dart` und was unter dem Schatten steht ---

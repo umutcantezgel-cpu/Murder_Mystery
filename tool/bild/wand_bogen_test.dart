@@ -63,10 +63,13 @@ import 'package:mordakte/handgriffe/augen.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fragestreifen.dart';
 import 'package:mordakte/handgriffe/bild/milchglas.dart';
+import 'package:mordakte/handgriffe/bild/steckdosen.dart';
 import 'package:mordakte/handgriffe/fragestreifen.dart';
 import 'package:mordakte/handgriffe/fragestreifen_spiel.dart';
 import 'package:mordakte/handgriffe/milchglas.dart';
 import 'package:mordakte/handgriffe/milchglas_spiel.dart';
+import 'package:mordakte/handgriffe/steckdosen.dart';
+import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/augen.dart';
 import 'package:mordakte/handgriffe/doppellupe.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
@@ -789,6 +792,42 @@ void main() {
         await _bild(t, '${id}_22');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'steckdosen') {
+        final zustand = t.state(find.byType(Steckdosen)) as dynamic, spiel = zustand.spiel as SteckdosenSpiel, plan = zustand.plan as Steckplan, u = zustand.einheit as double;
+        Offset geraet(String id) => plan.ort[spiel.geraete.indexWhere((g) => g.id == id)].center * u;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        await t.tapAt(geraet('handy'));
+        await _ruhe(t, 30);
+        await t.tapAt(geraet('kette'));
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_01');
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_02');
+        await t.tapAt(geraet('kaffee'));
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_03');
+        await t.tapAt(geraet('handy'));
+        await t.tapAt(geraet('kette'));
+        await _ruhe(t, 20);
+        final frei = spiel.dosen.indexOf(null), i = spiel.geraete.indexWhere((g) => g.id == 'verstaerker'), g = await t.startGesture((plan.anfang[i] + Offset(0, plan.haengt(i) + 4)) * u);
+        await g.moveTo((plan.dose(frei) - const Offset(6, 12)) * u);
+        await _ruhe(t, 3);
+        await g.moveTo((plan.dose(frei) - const Offset(1, 3)) * u);
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_04');
+        await g.up();
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_05');
+        for (var n = 0; n < 80 && spiel.dunkel == null; n++) {
+          await _ruhe(t, 1);
+        }
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_06');
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_07');
         return;
       }
       if (s['handgriff'] == 'milchglas') {

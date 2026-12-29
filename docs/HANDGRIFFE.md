@@ -976,6 +976,22 @@ früher dort stand, und flüstert dem Schatten den Satz ins Ohr, der dazu passt.
 Der Blick zurück zeigt immer das Kind mit den zwei Zöpfen. Es entsteht aus sechzehn kleinen Bildern, eines je Bild des Spiels, damit nichts
 stockt. Der erste Tipp zeigt einen Schatten, der zweite schickt ihn weg; beim Wischen wischt er eine Bahn, am Ende nimmt er einen Zettel weg.
 
+## `steckdosen`: zu viel für eine Leiste
+
+Hinter der Theke hängen Stecker an Kabeln, die wirklich baumeln (`Kabel`, dreizehn kurze Stücke). Man zieht sie in eine alte Leiste oder tippt
+sie an; auf ein Gerät tippen geht auch. Jedes Gerät läuft an, die Leiste wird warm, und auf einem Zettel steht die Rechnung. Gesucht sind genau
+die zwei, die zusammen zu viel waren: Dann knallt es, und es bleibt dunkel. Mit allen dreien knallt es auch, aber dann kommt eine neue
+Sicherung hinein, und man fängt von vorn an. Regeln: `steckdosen_spiel.dart`, Bilder: `bild/steckdosen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `grenze` | so viel Watt hält die Leiste aus |
+| `geraete` | fünf, je `id` (zugleich das Bild: `teekocher`, `kaffee`, `handy`, `verstaerker`, `kette`), `watt`, `text` beim ersten Einstecken; eines davon `fest`, das läuft schon |
+| `anfang`, `hell`, `zuviel`, `wieder`, `knall` | was dasteht: am Anfang, wenn zwei sich vertragen, wenn es zu dritt dunkel wird, wenn es wieder hell wird, wenn es die richtigen zwei waren |
+| `summe` | `false`: Der Zettel rechnet nicht mit |
+
+`bauen.py` prüft, dass genau ein Paar zu viel ist und keiner allein. Der erste Tipp zeigt einen Stecker, der zweite steckt ihn um.
+
 ## `doppellupe`: zwei Schriften vergleichen
 
 Zwei Blätter liegen unter einem großen Glas mit einer Naht in der Mitte: links davon sieht man das eine, rechts davon das andere. Man schiebt

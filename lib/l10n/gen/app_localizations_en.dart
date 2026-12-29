@@ -16544,6 +16544,24 @@ class LEn extends L {
       'Nobody can make out what this one is saying.';
 
   @override
+  String get handgriff_steckdosen_auftrag => 'What was too much together?';
+
+  @override
+  String get handgriff_steckdosen_hilfe =>
+      'Drag a plug to a free socket. Tap it and it comes out again.';
+
+  @override
+  String get handgriff_steckdosen_tipp_raus => 'This plug was not to blame.';
+
+  @override
+  String get handgriff_steckdosen_tipp_rein => 'This plug belongs in there.';
+
+  @override
+  String handgriff_steckdosen_schild(String watt) {
+    return 'max. $watt W';
+  }
+
+  @override
   String get handgriff_zeitraffer_wer => 'Whose hand was that?';
 
   @override

@@ -16594,6 +16594,25 @@ class LDe extends L {
       'Wer hier steht, den versteht man nicht.';
 
   @override
+  String get handgriff_steckdosen_auftrag => 'Was war zusammen zu viel?';
+
+  @override
+  String get handgriff_steckdosen_hilfe =>
+      'Zieh einen Stecker in eine freie Dose. Tipp ihn an, dann kommt er wieder heraus.';
+
+  @override
+  String get handgriff_steckdosen_tipp_raus =>
+      'Dieser Stecker war nicht schuld.';
+
+  @override
+  String get handgriff_steckdosen_tipp_rein => 'Dieser Stecker gehört dazu.';
+
+  @override
+  String handgriff_steckdosen_schild(String watt) {
+    return 'höchstens $watt W';
+  }
+
+  @override
   String get handgriff_zeitraffer_wer => 'Wessen Hand war das?';
 
   @override
