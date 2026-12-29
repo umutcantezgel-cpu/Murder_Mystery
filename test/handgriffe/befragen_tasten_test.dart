@@ -107,4 +107,46 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
   });
+
+  testWidgets('Redet die Person weiter, während ein Fenster offen ist, bleibt die Wahl im Fenster', (t) async {
+    const szene = {
+      'handgriff': 'befragen',
+      'schritte': [
+        {
+          'art': 'gesicht',
+          'saetze': [
+            {'text': 'Ich war oben.', 'miene': 'ruhig'},
+            {'text': 'Ich war allein.', 'miene': 'ruhig', 'verrat': 'nervoes'},
+          ],
+          'antwort': 'Gut, nicht allein.',
+        },
+      ],
+      'satz': 'Also, es war so.',
+    };
+    final fenster = FocusNode();
+    addTearDown(fenster.dispose);
+    late BuildContext seite;
+    await zeigeImThema(
+      t,
+      (_) => Tastatur(
+        zurueck: () async => false,
+        child: Scaffold(
+          body: Builder(builder: (c) {
+            seite = c;
+            return HandgriffSzene(szene: szene, wer: (name: 'Milo', rolle: '', look: LookDef.fromJson(const {})), onFertig: (_) {}, onZurueck: () {});
+          }),
+        ),
+      ),
+      groesse: const Size(1280, 720),
+    );
+    await t.pump(const Duration(milliseconds: 400));
+    showDialog<void>(context: seite, builder: (_) => Dialog(child: TextButton(focusNode: fenster, autofocus: true, onPressed: () {}, child: const Text('Pause')))).ignore();
+    for (var i = 0; i < 20; i++) {
+      await t.pump(const Duration(seconds: 1));
+    }
+    expect(find.textContaining('Ich war oben.'), findsOneWidget, reason: 'Die Sätze stehen schon zur Wahl.');
+    expect(fenster.hasPrimaryFocus, isTrue);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
+  });
 }

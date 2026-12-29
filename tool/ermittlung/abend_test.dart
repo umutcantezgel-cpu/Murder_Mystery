@@ -158,7 +158,9 @@ class _Abend {
   }
 
   Future<void> _bild(String name) => t.runAsync(() async {
-        final b = await (t.renderObject(find.byType(RepaintBoundary).first) as RenderRepaintBoundary).toImage();
+        // Das ganze Bild mit allen offenen Fenstern, nicht nur die unterste Seite.
+        final ansicht = t.binding.renderViews.first;
+        final b = await (ansicht.debugLayer! as OffsetLayer).toImage(Offset.zero & ansicht.size);
         final datei = File('build/bild/abend/$name.png')..createSync(recursive: true);
         datei.writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
       });
@@ -255,6 +257,20 @@ class _Abend {
   /// Womit getippt wird, wenn nicht mit Tasten gespielt wird.
   final PointerDeviceKind? _zeiger = switch (Platform.environment['ZEIGER']) { 'maus' => PointerDeviceKind.mouse, 'finger' => PointerDeviceKind.touch, _ => null };
 
+  /// Was unter dem Finger liegt, wenn dort ein Knopf zu sehen ist, der nicht antwortet.
+  String _darunter(FocusNode knoten) {
+    final treffer = HitTestResult();
+    t.binding.hitTestInView(treffer, knoten.rect.center, t.view.viewId);
+    final oben = treffer.path.map((e) => e.target).whereType<RenderObject>().firstOrNull;
+    final stumm = <String>[];
+    knoten.context?.visitAncestorElements((e) {
+      if (e.renderObject case final RenderIgnorePointer r when r.ignoring) stumm.add('IgnorePointer in ${e.debugGetCreatorChain(8)}');
+      if (e.renderObject case final RenderAbsorbPointer r when r.absorbing) stumm.add('AbsorbPointer in ${e.debugGetCreatorChain(8)}');
+      return true;
+    });
+    return 'Oben liegt ${oben?.debugCreator is DebugCreator ? (oben!.debugCreator! as DebugCreator).element.debugGetCreatorChain(14) : oben}. Stumm: ${stumm.toSet().join('; ')}';
+  }
+
   /// Tippt [knoten] an, wie es jemand mit Maus oder Finger täte: Liegt er außerhalb, wird die Liste gerollt.
   Future<bool> _tippeAuf(FocusNode knoten, String name) async {
     final bild = Offset.zero & t.view.physicalSize;
@@ -287,8 +303,9 @@ class _Abend {
       // Eine Reihe zum Wischen liegt oft selbst in einer Liste: die äußere rollen, wenn die ganze Reihe draußen ist.
       var liste = Scrollable.maybeOf(ort);
       for (var l = liste; l != null; l = Scrollable.maybeOf(l.context)) {
-        final s = l.context.findRenderObject()! as RenderBox, sicht = s.localToGlobal(Offset.zero) & s.size;
-        if (l.position.axis == Axis.vertical ? r.center.dy < sicht.top || r.center.dy > sicht.bottom : r.center.dx < sicht.left || r.center.dx > sicht.right) liste = l;
+        final s = l.context.findRenderObject()! as RenderBox, sicht = s.localToGlobal(Offset.zero) & s.size, p = l.position;
+        final (mitte, von, bis) = p.axis == Axis.vertical ? (r.center.dy, sicht.top, sicht.bottom) : (r.center.dx, sicht.left, sicht.right);
+        if (mitte < von && p.pixels > p.minScrollExtent || mitte > bis && p.pixels < p.maxScrollExtent) liste = l;
       }
       if (liste == null) {
         // Noch in Bewegung oder unter einem Fenster, das gerade aufgeht.
@@ -428,7 +445,17 @@ class _Abend {
             if (x is! FocusScopeNode && !MFokus.inSzene(x) && !MFokus.gesperrt(x))
               if (x.context case final Element ort when ort.mounted && Actions.maybeFind<ActivateIntent>(ort) != null) (x, _name(ort)),
         ];
-    var bereich = k is FocusScopeNode ? k : k?.enclosingScope, alle = im(bereich);
+    var bereich = k is FocusScopeNode ? k : k?.enclosingScope;
+    if (_zeiger != null && k?.context != null && !(ModalRoute.of(k!.context!)?.isCurrent ?? true)) {
+      // Wer tippt, sieht das offene Fenster, auch wenn die Tasten noch der Seite dahinter gehören.
+      Route<dynamic>? oben;
+      Navigator.of(k.context!).popUntil((seite) {
+        oben = seite;
+        return true;
+      });
+      if (oben case ModalRoute<dynamic>(:final subtreeContext?)) bereich = FocusScope.of(subtreeContext);
+    }
+    var alle = im(bereich);
     // Wer tippt, sieht auch die Knöpfe rund um eine Szene, die gerade die Tasten hat.
     while (_zeiger != null && alle.every((x) => _tabu.hasMatch(x.$2)) && bereich?.enclosingScope != null) {
       bereich = bereich!.enclosingScope;
@@ -502,7 +529,7 @@ class _Abend {
         await _taste(LogicalKeyboardKey.escape);
       } else {
         final (raus, wie) = _knoepfe().firstWhere((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')));
-        await _tippeAuf(raus, wie);
+        if (!await _tippeAuf(raus, wie)) await _fund('Nicht anzutippen: „$wie“ (${raus.rect}). ${_darunter(raus)}');
       }
       return _warte(3);
     }
@@ -511,7 +538,7 @@ class _Abend {
     if (_zeiger != null) {
       if (!await _tippeAuf(knoten, name)) {
         final verdeckt = ort.mounted && !(ModalRoute.of(ort)?.isCurrent ?? true);
-        if (ort.mounted && knoten.context != null && !verdeckt) await _fund('Nicht anzutippen: „$name“ (${knoten.rect})');
+        if (ort.mounted && knoten.context != null && !verdeckt) await _fund('Nicht anzutippen: „$name“ (${knoten.rect}). ${_darunter(knoten)}');
         return;
       }
       _merke('$lage: $name');
