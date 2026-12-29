@@ -9,7 +9,9 @@ import 'package:mordakte/kabinett/turnier.dart';
 import 'package:mordakte/kabinett/turnier_seite.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/thema.dart';
+import 'package:provider/provider.dart';
 
 import '../party_widgets/hilfe.dart';
 
@@ -65,13 +67,14 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       var zu = false;
-      await t.pumpWidget(MaterialApp(
+      final meta = MetaStore.memory();
+      await t.pumpWidget(ChangeNotifierProvider.value(value: meta, child: MaterialApp(
         theme: buildMordakteTheme(),
         locale: const Locale('de'),
         localizationsDelegates: L.localizationsDelegates,
         supportedLocales: L.supportedLocales,
         home: TurnierSeite(werkstatt: w, saat: 5, onZu: () => zu = true),
-      ));
+      )));
       Future<void> tippe(String key) async {
         final f = find.byKey(ValueKey(key));
         await t.ensureVisible(f);
@@ -108,6 +111,7 @@ void main() {
         expect(t.takeException(), isNull, reason: '${seite.turnier!.phase}');
       }
       expect(find.byKey(const ValueKey('turnier-revanche')), findsOneWidget);
+      expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.leute.length, meta.stammrunde.mitglieder.any((m) => m.name == 'Mia')), ('kabinett', 3, true));
       await tippe('turnier-revanche');
       expect(seite.turnier!.phase, TurnierPhase.aussuchen);
       expect(seite.turnier!.leute.first.punkte, 0);

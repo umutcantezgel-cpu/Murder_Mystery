@@ -15,6 +15,8 @@ import '../../klang/klang.dart';
 import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
+import '../../stammrunde/melden.dart';
+import '../../stammrunde/stand.dart' show Glanz;
 import '../../stil/stil.dart';
 import '../teile.dart';
 import '../zeichen.dart';
@@ -279,6 +281,25 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
 
   /// Wer am Tisch die Runden einstellt, für die anderen zum Lesen.
   String get wirt => switch (runde.gastgeber ? runde.ichName : runde.gastgeberName) { '' => runde.mitspieler.firstOrNull?.name ?? '', final n => n };
+
+  /// Trägt das Spiel ins Buch der Stammrunde ein. Als Nummer in einem größeren zählt es dort nicht, und wer nur zusieht,
+  /// schreibt nichts mit.
+  void insBuch(Iterable<(String id, String name)> leute, {Iterable<int> sieger = const [], bool? geschafft, Map<Glanz, Iterable<int>> glanz = const {}}) {
+    if (neben != null || !runde.einGeraet && tisch.platz(meineId) == null) return;
+    meldeRunde(
+      meta,
+      spiel: spielId,
+      leute: [for (final (id, name) in leute) (name: name, look: lookVon(id))],
+      sieger: sieger,
+      geschafft: geschafft,
+      jeder: !runde.einGeraet,
+      glanz: glanz,
+      kennung: runde.einGeraet ? null : '${_lauf.lauf}-${tisch.schritt}',
+    );
+  }
+
+  /// Steht unter dem Ergebnis, sobald [insBuch] gemeldet hat.
+  Widget get pokalzeile => neben == null ? Pokalzeile(hin: runde.einGeraet) : const SizedBox.shrink();
 
   // --- Rahmen -----------------------------------------------------------------------
 

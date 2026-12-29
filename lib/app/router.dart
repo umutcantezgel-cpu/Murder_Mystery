@@ -76,6 +76,7 @@ import '../ermittlung/gemeinsam/lobby.dart';
 import '../ermittlung/gemeinsam/partyspiel.dart';
 import '../ermittlung/gemeinsam/runde.dart' show Ermittlungsrunde, RundenKapitel;
 import '../ermittlung/seite.dart';
+import '../stammrunde/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
 import '../ui/screens/collection_screen.dart';
@@ -157,6 +158,8 @@ abstract final class Routes {
   static const bunterabend = '/bunterabend';
   static const bunterabendReihum = '/bunterabend/reihum';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
+  /// Die Stammrunde: Hinterzimmer, Wanderpokal und Protokollbuch für alle Partyspiele.
+  static const stammrunde = '/stammrunde';
   static const maulwurf = '/maulwurf';
   static const maulwurfrunde = '/maulwurf/runde';
   static const maulwurfTreffen = '/gemeinsam?ziel=${RundenKapitel.maulwurf}';
@@ -389,6 +392,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
+    GoRoute(path: Routes.stammrunde, pageBuilder: (c, s) => _fade(c, s, StammrundeSeite(zurueck: _woher(s), spiel: s.uri.queryParameters['spiel']))),
     GoRoute(path: Routes.maulwurf, pageBuilder: (c, s) => _fade(c, s, MaulwurfSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),

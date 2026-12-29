@@ -18,6 +18,8 @@ import '../../handgriffe/handgriff_szene.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
+import '../../stammrunde/melden.dart';
+import '../../stammrunde/stand.dart' show Glanz;
 import '../../stil/stil.dart';
 import '../ladenwahl.dart';
 import '../schrank.dart';
@@ -160,6 +162,8 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
         Klang.instanz.spiele('stempel', laut: 0.8);
       case Wettphase.ende:
         Klang.instanz.spiele('erfolg', laut: 0.8);
+        final rang = tisch.rangfolge;
+        insBuch([for (final p in rang) (p.id, p.name)], sieger: spitze(rang, (p) => p.punkte).take(1), glanz: {Glanz.flink: spitze(rang, (p) => p.siege), Glanz.sauber: spitze(rang, (p) => p.sauber)});
     }
   }
 
@@ -625,6 +629,7 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
                 ],
               ),
             ),
+          pokalzeile,
           const SizedBox(height: MMass.s24),
         ],
       ),

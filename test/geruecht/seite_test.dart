@@ -81,6 +81,7 @@ void main() {
     expect(s.tisch.schritt, vorher);
     await s.spiele();
     expect((s.zeigt('geruecht-ende'), meta.geruecht.spiele), (true, 1));
+    expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.geschafft != null, meta.stammrunde.lauf.halter), ('geruecht', true, null), reason: 'an einem Gerät gewinnen alle zusammen');
     expect(find.byType(Extrablatt), findsOneWidget);
     await s.tippe('geruecht-raus');
     await s.warte(8);

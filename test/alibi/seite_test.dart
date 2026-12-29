@@ -128,6 +128,8 @@ void main() {
       // Jede Runde wurde aufgedeckt: Alle anderen haben zwei Punkte, das falsche Alibi zwei fürs Wissen.
       expect([for (final p in seite.spiel!.leute) p.punkte], everyElement(6));
       expect(meta.alibi.spiele, 1);
+      expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.leute.length, meta.stammrunde.lauf.halter), ('alibi', seite.spiel!.leute.length, null), reason: 'steht es bei allen gleich, gewinnt niemand');
+      expect(find.byKey(const ValueKey('zur-stammrunde')), findsOneWidget);
       expect(meta.alibi.sterne, 3);
       expect(meta.alibi.leute.first.$2, 'Mia');
       final buch = await t.runAsync(Skizzenbuch.lies);

@@ -9,6 +9,8 @@ import '../kabinett/siegerehrung.dart';
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../stammrunde/melden.dart' show spitze;
+import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import 'auftritt.dart';
 import 'karte.dart';
@@ -451,6 +453,13 @@ class Punkteblatt extends StatelessWidget {
     );
   }
 }
+
+/// Was beim falschen Alibi besonders war, für das Buch der Stammrunde.
+Map<Glanz, List<int>> alibiglanz(List<Teilnehmer> rang) => {
+  Glanz.spuernase: spitze(rang, (t) => t.treffer),
+  Glanz.unschuld: spitze(rang, (t) => t.entkommen),
+  Glanz.pech: spitze(rang, (t) => t.opfer),
+};
 
 /// Das Treppchen am Schluss und wofür jemand in Erinnerung bleibt.
 class Ehrenblatt extends StatelessWidget {

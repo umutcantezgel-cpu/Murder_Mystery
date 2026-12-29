@@ -126,6 +126,7 @@ void main() {
     await bis(() => zeigt('zeuge-ende'), 'Siegerehrung');
     expect(seite.tisch.rangfolge.first.name, 'Ben');
     expect((meta.augenzeuge.spiele, meta.augenzeuge.gehabt.length), (1, 3));
+    expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.nameVon(meta.stammrunde.lauf.halter!)), ('augenzeuge', 'Ben'));
     for (final g in gaeste) {
       expect([for (final m in g.tisch.leute) m.punkte], [for (final m in seite.tisch.leute) m.punkte]);
     }

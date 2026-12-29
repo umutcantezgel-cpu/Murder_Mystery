@@ -379,6 +379,18 @@ class AkteStil {
     sigel: 'MH',
   );
 
+  /// Die Stammrunde: petrolblaue Tapete, rotes Tischtuch, Messing und Ofenlicht.
+  static const stammrunde = AkteStil(
+    id: 'stammrunde',
+    akzent: Color(0xFFF4C35A),
+    akzentHell: Color(0xFFFFE6A8),
+    hintergrund: Color(0xFF1F5A5E),
+    nacht: Color(0xFF07191C),
+    signal: Color(0xFFC43C28),
+    akzent2: Color(0xFF7FC4B2),
+    sigel: 'SR',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -538,6 +550,7 @@ class AkteStil {
         'stummfilm' => stummfilm,
         'geruecht' => geruecht,
         'maulwurf' => maulwurf,
+        'stammrunde' => stammrunde,
         'hotel' => hotel,
         'gesucht' => gesucht,
         'passagiere' => passagiere,

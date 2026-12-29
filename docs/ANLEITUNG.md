@@ -128,7 +128,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
 - **Für zwischendurch**: **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2), dazu **Die freie Altstadt**, **dein
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
   Sendung**, **Ohrenzeuge**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
+- **Partyspiele**: **Die Stammrunde**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
   falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
@@ -322,6 +322,16 @@ behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
 Person sieht nur dein Bild und stellt auf drei Walzen ein, was es wohl zeigt. Die übernächste zeichnet, was dabei herauskam.
 Am Ende lest ihr alles der Reihe nach vor, und **Der Laternenbote** druckt es als Extrablatt. Am eigenen Gerät sind alle
 gleichzeitig dran. An einem Gerät wandert ein einziger Zettel durch alle Hände, dafür braucht es mindestens drei.
+
+**Die Stammrunde:** Das Hinterzimmer, in dem alle Partyspiele zusammenlaufen. Sagt einmal, wer da ist, dann sitzen alle auch
+in jedem Spiel schon am Tisch. Wer zuletzt hinten lag, sucht das nächste aus. Wer gewinnt, bekommt den **Wanderpokal**, und mit
+jeder Übergabe hängt etwas Neues daran.
+
+- Zum Pokal gehört eine Dankesrede: eine halbe Minute, drei vorgegebene Wörter. Danach klatschen alle auf den Bildschirm.
+- Im **Protokollbuch** steht jeder Abend, geführt von Willibald Zwirn, Schriftführer.
+- **Was wir vorhaben:** 24 Dinge, die ihr zusammen schaffen könnt. Jedes bringt etwas ins Zimmer.
+- **Wer dazugehört:** Unter jedem Gesicht hängen Türschilder, zum Beispiel für die beste Spürnase. Sie wandern weiter.
+- **Etwas anderes gespielt:** Auch Spiele aus dem eigenen Schrank kommen ins Buch.
 
 **Maulwurf im Haus:** Das große Spiel für fünf bis zwölf Leute, an einem Gerät oder jeder am eigenen. Alle erfahren
 heimlich, wer sie sind: Die meisten halten zur Laterne, mindestens zwei graben für die Gegenseite. Fünf Aufträge stehen für

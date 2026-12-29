@@ -49,7 +49,7 @@ IconData rollenzeichen(Rolle r) => switch (r) {
 
 /// Die Karte, auf der steht, wer [i] ist und was diese Person weiß.
 Kartentext rollenkarte(L l, Maulwurftisch t, int i) {
-  final r = t.rollen[i], namen = aufzaehlung(l, [for (final j in t.kennt(i)) t.leute[j].name]), allein = t.rollen.contains(Rolle.einzelgaenger);
+  final r = t.rollen[i], zahl = t.kennt(i).length, namen = aufzaehlung(l, [for (final j in t.kennt(i)) t.leute[j].name]), allein = t.rollen.contains(Rolle.einzelgaenger);
   return Kartentext(
     zeichen: rollenzeichen(r),
     farbe: r.graebt ? const Color(0xFF7A3524) : const Color(0xFF47561F),
@@ -61,8 +61,8 @@ Kartentext rollenkarte(L l, Maulwurftisch t, int i) {
       Rolle.quelle => l.maul_k_quelle(namen),
       Rolle.zwilling => l.maul_k_zwilling(namen),
       Rolle.tollpatsch => l.maul_k_tollpatsch,
-      Rolle.maulwurf => namen.isEmpty ? l.maul_k_maulwurf_allein : l.maul_k_maulwurf(namen),
-      Rolle.schatten => namen.isEmpty ? l.maul_k_maulwurf_allein : l.maul_k_schatten(namen),
+      Rolle.maulwurf => namen.isEmpty ? l.maul_k_maulwurf_allein : l.maul_k_maulwurf(zahl, namen),
+      Rolle.schatten => namen.isEmpty ? l.maul_k_maulwurf_allein : l.maul_k_schatten(zahl, namen),
       Rolle.einzelgaenger => l.maul_k_einzelgaenger,
     },
     fuss: switch (r) {

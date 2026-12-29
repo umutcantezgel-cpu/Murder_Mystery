@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../app/wartebild.dart';
 import '../bunterabend/ansagerin.dart';
 import '../bunterabend/vorhang/staffel.dart' show lookAusDemTheater;
+import '../detektei/filmplakat.dart' show Filmtitel;
 import '../detektei/programm.dart';
 import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../ermittlung/bausteine.dart' show ZuKnopf;
@@ -164,23 +165,7 @@ class KasseSeiteState extends State<KasseSeite> {
     final spruch = _spruch?.call(l) ?? (_bekannt ? l.kasse_spruch_wieder : l.kasse_spruch_hallo);
     final zu = Positioned(top: MediaQuery.paddingOf(context).top + 8, right: 12, child: ZuKnopf(onZu: () => context.go(widget.zurueck)));
 
-    Kartendruck druck(Angebot a, {int? leute}) {
-      final f = filme[a.film]!, name = a.turnier ? l.kab_turnier : a.spiel?.titel(l) ?? f.titel;
-      return (
-        film: a.film,
-        titel: name,
-        zeile: switch (a) {
-          _ when a.turnier => l.kasse_turnier,
-          _ when a.zusammen => l.kasse_zusammen,
-          Angebot(film: 'bunterabend', womit: Womit.einGeraet) => l.kasse_bunt_reihum,
-          Angebot(:final spiel?) when name != f.titel => spiel.unter(l),
-          _ => f.zeile,
-        },
-        leute: leuteWort(l, leute ?? wunsch.leute),
-        dauer: switch (a.dauer(wunsch)) { Zeit.kurz => l.kasse_dauer_kurz, Zeit.stunde => l.kasse_dauer_stunde, Zeit.abend => l.kasse_dauer_abend },
-        womit: switch (a.womit) { Womit.allein => null, Womit.einGeraet => l.kasse_womit_eins, Womit.jeder => l.kasse_womit_jeder },
-      );
-    }
+    Kartendruck druck(Angebot a, {int? leute}) => kartendruck(l, a, filme[a.film]!, wunsch, leute: leute);
 
     void hinein(Angebot a, int leute) {
       final f = filme[a.film]!;
@@ -311,6 +296,25 @@ class KasseSeiteState extends State<KasseSeite> {
       ),
     );
   }
+}
+
+/// Was auf der Karte für [a] steht; [f] ist der Film dazu. [leute] gilt statt der Zahl im [wunsch].
+Kartendruck kartendruck(L l, Angebot a, Filmtitel f, Wunsch wunsch, {int? leute}) {
+  final name = a.turnier ? l.kab_turnier : a.spiel?.titel(l) ?? f.titel;
+  return (
+    film: a.film,
+    titel: name,
+    zeile: switch (a) {
+      _ when a.turnier => l.kasse_turnier,
+      _ when a.zusammen => l.kasse_zusammen,
+      Angebot(film: 'bunterabend', womit: Womit.einGeraet) => l.kasse_bunt_reihum,
+      Angebot(:final spiel?) when name != f.titel => spiel.unter(l),
+      _ => f.zeile,
+    },
+    leute: leuteWort(l, leute ?? wunsch.leute),
+    dauer: switch (a.dauer(wunsch)) { Zeit.kurz => l.kasse_dauer_kurz, Zeit.stunde => l.kasse_dauer_stunde, Zeit.abend => l.kasse_dauer_abend },
+    womit: switch (a.womit) { Womit.allein => null, Womit.einGeraet => l.kasse_womit_eins, Womit.jeder => l.kasse_womit_jeder },
+  );
 }
 
 /// „zu dritt“, „allein“, „neun und mehr“.

@@ -208,6 +208,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
   if (!staffel) expect(gespielt.length, greaterThanOrEqualTo(8));
   await bis(() => zeigt('bunt-ende'), 'Schlussapplaus');
   expect(meta.bunterabend.abende, 1);
+  expect([for (final r in meta.stammrunde.runden) r.spiel], ['bunterabend'], reason: 'die einzelnen Nummern zählen nicht für sich');
   expect(meta.bunterabend.gehabt, isNotEmpty);
   if (staffel) {
     expect((meta.bunterabend.gespielt(0), meta.bunterabend.richtig(0), meta.bunterabend.naechsteFolge(12)), (true, true, 1));
