@@ -14,6 +14,7 @@ import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../party/gespraechsbuehne.dart' show Antwortbalken;
 import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
@@ -214,7 +215,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
         figuren: _auftraggeber(context, a),
         text: Text(a.wahlFrage!, style: MRohSchrift.erzaehler.copyWith(color: MFarben.von(context).papier, fontSize: MRahmen.doppelseite(context) ? 28 : 22, height: 1.35)),
         aktionen: [
-          for (final (i, w) in a.wahl.indexed) MKnopf(key: ValueKey('wahl-$i'), text: w.text, art: i == 0 ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: () => _beschliesse(a, w)),
+          for (final (i, w) in a.wahl.indexed) Antwortbalken(key: ValueKey('wahl-$i'), nummer: i + 1, text: w.text, onTap: () => _beschliesse(a, w)),
         ],
       ),
       _Teil.folge => switch (_schluss(a)) {
