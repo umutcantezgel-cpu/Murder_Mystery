@@ -6,7 +6,7 @@ part of 'geraeusche.dart';
 final Map<String, (Bus Function(int v), double)> _geruechte = {
   'zettel_weiter': (_zettelWeiter, -23),
   'walze_sitzt': (_walzeSitzt, -23),
-  'buntstift': (_buntstift, -29),
+  'buntstift': (_buntstift, -28),
   'geruecht_heil': ((v) => _tonfolge(celesta, const [(0, 72, 0.5), (0.13, 76, 0.55), (0.26, 79, 0.6), (0.42, 84, 0.75)], 1.5), -21),
   'geruecht_halb': ((v) => _tonfolge(xylophon, const [(0, 67, 0.6), (0.16, 70, 0.6), (0.42, 69, 0.7), (0.54, 69, 0.4)], 0.9), -21),
   'geruecht_verdreht': (_verdreht, -20),

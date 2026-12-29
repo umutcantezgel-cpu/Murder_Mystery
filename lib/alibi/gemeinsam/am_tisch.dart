@@ -109,6 +109,9 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
 
   /// So lange wartet man höflich, dann darf man die anderen überspringen.
   static const geduld = Duration(seconds: 25);
+
+  /// Läuft im Spiel eine Uhr, wartet man wenigstens, bis sie um ist.
+  Duration get geduldsfaden => geduld;
   Timer? _geduld, _rufUhr;
   bool ungeduldig = false;
   ({String von, String ruf})? _ruf;
@@ -223,7 +226,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     _geduld?.cancel();
     // Wer noch fehlt, sitzt daneben und sieht es selbst.
     if (runde.einGeraet) return;
-    _geduld = Timer(geduld, () => setState(() => ungeduldig = true));
+    _geduld = Timer(geduldsfaden, () => setState(() => ungeduldig = true));
   }
 
   void _wink(String von, Object? was) {

@@ -70,8 +70,8 @@ void main() {
     expect(seite.runde!.gaeste.length, 4);
     await s.warte(6);
     // Ein Programm, in dem alles einmal vorkommt.
-    final saat = Iterable<int>.generate(500).firstWhere((n) => Abendlaenge.normal.programm(4, math.Random(n), einGeraet: true).toSet().length == 8);
-    s.seite.ziehFrei(['los', saat, Abendlaenge.normal.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1]);
+    final saat = Iterable<int>.generate(500).firstWhere((n) => Abendlaenge.lang.programm(4, math.Random(n), einGeraet: true).toSet().length == 9);
+    s.seite.ziehFrei(['los', saat, Abendlaenge.lang.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1]);
     await s.warte(4);
     expect((s.tisch.laeuft, s.tisch.leute.length, s.tisch.einGeraet), (true, 4, true));
     await s.tippe('bunt-weiter');
@@ -93,6 +93,8 @@ void main() {
     await s.tippe('bunt-nochmal');
     expect(s.tisch.laeuft, isTrue);
     await t.pumpWidget(const SizedBox());
+    // Philomenas letzte Atempause läuft noch aus.
+    await t.pump(const Duration(seconds: 8));
   });
 
   testWidgets('Hinter dem Vorhang an einem Gerät: Was jemand behält, sehen die anderen nicht', (t) async {

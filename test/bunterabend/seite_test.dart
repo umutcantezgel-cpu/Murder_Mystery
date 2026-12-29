@@ -18,6 +18,7 @@ import 'package:mordakte/kabinett/gemeinsam/seite.dart' show WettrundeTisch, Wet
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/geruecht/seite.dart';
 import 'package:mordakte/unruh/runde.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -85,11 +86,11 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
   }
   await bis(() => gaeste.every((g) => g.tisch.sitze.length == 3), 'alle sitzen');
   final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-  // Ein Programm, in dem jede kleine Nummer vorkommt und jede Art von großer.
+  // Mit der Staffel zusammen kommt jede kleine Nummer vor und jede Art von großer.
   final kennungen = [ich, for (final g in gaeste) g.id]..sort();
-  final saat = Iterable<int>.generate(500).firstWhere((s) {
-    final p = Abendlaenge.normal.programm(3, math.Random(s)).toSet();
-    return p.containsAll([Nummernart.zug, Nummernart.wette, Nummernart.unruh, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
+  final saat = Iterable<int>.generate(2000).firstWhere((s) {
+    final p = (staffel ? Abendlaenge.staffel : Abendlaenge.normal).programm(3, math.Random(s)).toSet();
+    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh]) : p.containsAll([Nummernart.geruecht, Nummernart.zug, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
   });
   await bis(() => zeigt('bunt-los'), 'die Bühne');
   if (staffel) {
@@ -193,6 +194,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
             Nummernart.zug => t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch)).ziehFrei,
             Nummernart.wette => t.state<WettrundeTischState>(find.byType(WettrundeTisch)).ziehFrei,
             Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
+            Nummernart.geruecht => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch)).ziehFrei,
             _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
           };
           if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);

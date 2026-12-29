@@ -80,7 +80,7 @@ class RundenKapitel {
   static String? gerichtAus(String? id) => id != null && id.startsWith(_gericht) ? id.substring(_gericht.length) : null;
 
   /// Statt eines Kapitels: „Reihum der Dieb“ im Puppenhaus und die Partyspiele, siehe `Partyspiel`.
-  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett', fuchsjagd = 'fuchsjagd', unruh = 'unruh';
+  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett', unruh = 'unruh', geruecht = 'geruecht', fuchsjagd = 'fuchsjagd';
   factory RundenKapitel.spiel(String id) => RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// Eine Folge von „Auf Sendung“, an der alle zusammen die Geräusche machen.

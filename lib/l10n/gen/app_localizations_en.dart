@@ -13612,6 +13612,9 @@ class LEn extends L {
   String get zeitung_roman => 'The Serial Novel';
 
   @override
+  String get zeitung_roman_auch => 'Also waiting for your letters:';
+
+  @override
   String zeitung_roman_teil(int n, int m) {
     return 'Part $n of $m';
   }
@@ -16510,6 +16513,121 @@ class LEn extends L {
   String get handgriff_kuerzen_tipp_streich => 'A few words are gone already.';
 
   @override
+  String get handgriff_zeitraffer_wer => 'Whose hand was that?';
+
+  @override
+  String get handgriff_zeitraffer_dreh => 'Turn the clock.';
+
+  @override
+  String get handgriff_zeitraffer_hilfe =>
+      'Turn the clock and watch what happens at the desk.';
+
+  @override
+  String get handgriff_zeitraffer_frueh => 'It wasn’t that hand’s turn yet.';
+
+  @override
+  String get handgriff_zeitraffer_tipp => 'This was the hand.';
+
+  @override
+  String get handgriff_doppellupe_auftrag =>
+      'Put the same letter under the glass on both sides.';
+
+  @override
+  String get handgriff_doppellupe_frage =>
+      'The same type? Slide the seam across it.';
+
+  @override
+  String get handgriff_doppellupe_lies =>
+      'Tap the line that gives it all away.';
+
+  @override
+  String get handgriff_doppellupe_hilfe =>
+      'Drag the sheets under the glass, or tap a letter on the small sheets. That puts it in the middle.';
+
+  @override
+  String get handgriff_doppellupe_gewoehnlich =>
+      'Correct. But this letter doesn’t give anything away.';
+
+  @override
+  String get handgriff_doppellupe_falsch =>
+      'Slide the seam across it once more.';
+
+  @override
+  String get handgriff_doppellupe_daneben => 'This line gives nothing away.';
+
+  @override
+  String get handgriff_doppellupe_gleich => 'same';
+
+  @override
+  String get handgriff_doppellupe_anders => 'different';
+
+  @override
+  String get handgriff_augen_auftrag =>
+      'Press and hold to close your eyes. What’s different now?';
+
+  @override
+  String get handgriff_augen_hilfe =>
+      'With your eyes closed you see how it was before. A short tap means: something is different here.';
+
+  @override
+  String get handgriff_augen_weg => 'Something was lying here a moment ago.';
+
+  @override
+  String get handgriff_augen_neu => 'That wasn’t here a moment ago.';
+
+  @override
+  String get handgriff_augen_da => 'That was here before, too.';
+
+  @override
+  String get handgriff_augen_leer => 'There was nothing here before either.';
+
+  @override
+  String get handgriff_klebelade_auftrag =>
+      'Splice the tapes together. Which came first?';
+
+  @override
+  String get handgriff_klebelade_zieh =>
+      'Pull the yellow line into the slot. Then cut.';
+
+  @override
+  String get handgriff_klebelade_dreh => 'Turn the tape over.';
+
+  @override
+  String get handgriff_klebelade_reib => 'Rub the splicing tape down.';
+
+  @override
+  String get handgriff_klebelade_hoer => 'It’s running. Listen for a moment.';
+
+  @override
+  String get handgriff_klebelade_hilfe =>
+      'A piece of tape hangs from every card.';
+
+  @override
+  String get handgriff_klebelade_strich =>
+      'Pull the tape until the yellow line sits in the slot. Then take the blade.';
+
+  @override
+  String get handgriff_klebelade_verkehrt =>
+      'The shiny side is facing up. Tap the tape to turn it over.';
+
+  @override
+  String get handgriff_klebelade_zart => 'Slowly. This tape is old.';
+
+  @override
+  String get handgriff_klebelade_daneben =>
+      'Stop. The yellow line isn’t in the slot yet.';
+
+  @override
+  String get handgriff_klebelade_reiben =>
+      'Now rub the splicing tape until it is smooth.';
+
+  @override
+  String get handgriff_klebelade_frueh => 'Something else comes before that.';
+
+  @override
+  String get handgriff_klebelade_tipp => 'This card comes next.';
+
+  @override
   String get unruh_titel => 'The House of Unruh';
 
   @override
@@ -17338,6 +17456,264 @@ class LEn extends L {
 
   @override
   String get reihum_drei => 'This takes at least three people.';
+
+  @override
+  String get geruecht_titel => 'The Rumour';
+
+  @override
+  String get geruecht_unter =>
+      'Draw, guess and pass it on until none of it is true';
+
+  @override
+  String get geruecht_text =>
+      'You draw a sentence, the next person guesses it, and the one after that draws whatever came out. In the end The Lantern prints what is left. Two to eight people, on their own phones or all on one.';
+
+  @override
+  String get geruecht_hin => 'Pass it on';
+
+  @override
+  String get geruecht_marke => 'Drawing and guessing for the group';
+
+  @override
+  String get geruecht_zeile =>
+      'The countess in the bathtub turns into a penguin on the moon. And tomorrow it is in the paper.';
+
+  @override
+  String geruecht_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Rumours spread $n times',
+      one: '1 rumour started',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get geruecht_1 =>
+      'There is a sentence on your sheet. Draw it, but do not write a single word.';
+
+  @override
+  String get geruecht_2 =>
+      'The sheet moves on. The next person sees only your drawing and sets what is happening in it.';
+
+  @override
+  String get geruecht_3 =>
+      'Somebody draws the new sentence, and so on. In the end it is all read out.';
+
+  @override
+  String get geruecht_punkte =>
+      'If a part arrives in one piece, the person who drew it gets a point and so does the person who guessed it.';
+
+  @override
+  String geruecht_blatt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Drawing with $n lines',
+      one: 'Drawing with 1 line',
+      zero: 'Empty sheet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get geruecht_stift_nimm => 'Select picks up the pen';
+
+  @override
+  String get geruecht_stift_auf =>
+      'Arrows move the pen, select puts it on the paper';
+
+  @override
+  String get geruecht_stift_ab => 'Select lifts the pen again';
+
+  @override
+  String get geruecht_zeichne => 'Draw this';
+
+  @override
+  String get geruecht_rate => 'What is this?';
+
+  @override
+  String geruecht_rate_text(String name) {
+    return '$name drew this. Set what you see.';
+  }
+
+  @override
+  String get geruecht_wer => 'Who?';
+
+  @override
+  String get geruecht_tut => 'Does what?';
+
+  @override
+  String get geruecht_wo => 'Where?';
+
+  @override
+  String get geruecht_ab => 'Pass it on';
+
+  @override
+  String get geruecht_ab_bild => 'Done drawing';
+
+  @override
+  String get geruecht_farben => 'Ink|Red|Blue|Green|Yellow|Brown';
+
+  @override
+  String get geruecht_dicken => 'Thin pen|Normal pen|Wide chalk';
+
+  @override
+  String get geruecht_zurueck => 'Take back the last line';
+
+  @override
+  String get geruecht_neu => 'Fresh sheet';
+
+  @override
+  String get geruecht_unterwegs => 'Your sheet is on its way';
+
+  @override
+  String geruecht_zettel(int n, int von) {
+    return 'Sheet $n of $von';
+  }
+
+  @override
+  String get geruecht_anfang => 'This is how it started';
+
+  @override
+  String geruecht_malte(String name) {
+    return '$name drew this';
+  }
+
+  @override
+  String geruecht_sah(String name) {
+    return 'And $name sees';
+  }
+
+  @override
+  String geruecht_liest(String name) {
+    return '$name is reading it out.';
+  }
+
+  @override
+  String get geruecht_lies => 'Read it out loud and take your time.';
+
+  @override
+  String get geruecht_uebrig_0 => 'Not a word of it is true any more.';
+
+  @override
+  String get geruecht_uebrig_1 =>
+      'One part of it is true. For a rumour that is a lot.';
+
+  @override
+  String get geruecht_uebrig_2 =>
+      'Almost right. Only one part got lost on the way.';
+
+  @override
+  String get geruecht_uebrig_3 =>
+      'It all arrived in one piece. That will never make a rumour.';
+
+  @override
+  String get geruecht_wahl => 'What goes on the front page?';
+
+  @override
+  String get geruecht_wahl_text =>
+      'Pick a drawing, just not your own. Every vote is a point.';
+
+  @override
+  String get geruecht_drucken => 'Send to print';
+
+  @override
+  String get geruecht_extra => 'Special edition';
+
+  @override
+  String get geruecht_zeitung => 'This will be in tomorrow\'s paper';
+
+  @override
+  String get geruecht_nichts =>
+      'Nobody drew anything. The paper stays empty today.';
+
+  @override
+  String geruecht_zeichnung(String name) {
+    return 'Drawing: $name';
+  }
+
+  @override
+  String get geruecht_wahrheit => 'Correction:';
+
+  @override
+  String geruecht_wahrheit_text(String satz) {
+    return 'At first it was said that $satz.';
+  }
+
+  @override
+  String get geruecht_teilen => 'Send the front page';
+
+  @override
+  String get geruecht_naechste => 'The next rumour';
+
+  @override
+  String geruecht_heil(int n, int von) {
+    return '$n of $von parts arrived in one piece.';
+  }
+
+  @override
+  String get geruecht_ehre_hand => 'The clearest hand with a pen';
+
+  @override
+  String get geruecht_ehre_auge => 'The best eye for other people\'s drawings';
+
+  @override
+  String get geruecht_ehre_titel => 'The printer\'s favourite';
+
+  @override
+  String get geruecht_mappe => 'Your front pages';
+
+  @override
+  String get geruecht_zeit => 'Time to draw';
+
+  @override
+  String geruecht_sekunden(int n) {
+    return '$n seconds';
+  }
+
+  @override
+  String get geruecht_ruht_text =>
+      'A rumour takes at least two people. As soon as somebody is back, it goes on.';
+
+  @override
+  String get geruecht_ein_text =>
+      'A single sheet goes through all hands. Before every drawing and every guess it says who gets the device.';
+
+  @override
+  String get geruecht_ende => 'That is all anybody knows';
+
+  @override
+  String get geruecht_ende_0 =>
+      'Hardly a word made it across the table. This is how legends are born.';
+
+  @override
+  String get geruecht_ende_1 =>
+      'Some of it arrived, and most of it got better.';
+
+  @override
+  String get geruecht_ende_2 =>
+      'You pay attention and draw clearly. The Lantern is getting worried.';
+
+  @override
+  String get geruecht_ende_3 =>
+      'Almost all of it is right. As gossips you are useless, as witnesses you are superb.';
+
+  @override
+  String get geruecht_ruf_schoen => 'How lovely!';
+
+  @override
+  String get geruecht_ruf_hilfe => 'I can\'t draw!';
+
+  @override
+  String get geruecht_ruf_nein => 'Oh no!';
+
+  @override
+  String get geruecht_ruf_klar => 'That\'s obvious!';
+
+  @override
+  String get geruecht_ruf_pferd => 'Is that a horse?';
 
   @override
   String get unruh_vorlesen => 'Read it aloud';

@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
+import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
 import 'package:mordakte/handgriffe/blinken_spiel.dart';
 import 'package:mordakte/handgriffe/gebote_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
@@ -231,6 +233,19 @@ void main() {
       final s = KlavierSpiel(szene);
       expect(s.melodie, hasLength(const [5, 7, 8, 10, 12][stufe - 1]));
       expect(s.melodie.every((t) => t.midi >= 57 && t.midi <= 96), isTrue, reason: '${szene['melodie']}');
+    }
+    for (final (_, _, szene) in alle('doppellupe')) {
+      final s = DoppellupeSpiel(szene);
+      for (var i = 0; i < 40 && !s.geschafft; i++) {
+        if (s.tipp() case ((final seite, final n), _)) s.lege(seite, n);
+      }
+      expect(s.geschafft, isTrue, reason: '${szene['blaetter']} ${szene['paare']}');
+    }
+    for (final (_, _, szene) in alle('augen')) {
+      final s = AugenSpiel(szene);
+      expect({for (final d in s.dinge) d.platz}, hasLength(s.dinge.length));
+      expect(s.dinge.every((d) => fundstuecke.containsKey(d.was) && d.platz < szene.zahl('felder')), isTrue);
+      expect(s.gesucht, isNotEmpty);
     }
     for (final (_, _, szene) in alle('drahtschatten')) {
       expect([for (final f in szene.liste('figuren')) Drahtmotive.alle.containsKey(f['motiv'])], everyElement(isTrue));

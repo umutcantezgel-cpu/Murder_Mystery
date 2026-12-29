@@ -1620,11 +1620,9 @@
   },
   {
    "id": "r_schrift",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Dasselbe e, dieselbe Hand?",
-   "text": [
-    "Oben liegt das Schildchen vom schwarzen Umschlag, darunter deine Abschrift von Marlies’ Maschine. Welche zwei Aussagen sind durch den Vergleich bewiesen?"
-   ],
+   "text": [],
    "hilfen": [
     "Der Name auf dem Schild lautet: Can, Nachteule. Mit großem N.",
     "Ein gemeinsamer Fehler heißt: dieselbe Reihe. Ein eigener Fehler heißt: dieses eine Stück.",
@@ -1636,17 +1634,48 @@
    "gibt": [
     "f_schwester"
    ],
-   "loesung": [
-    1,
-    3
-   ],
-   "optionen": [
-    "Marlies hat die schwarzen Umschläge beschriftet",
-    "Beide Maschinen haben dieselbe Bauart und denselben Fehler beim kleinen e",
-    "Die Umschläge wurden vor sechzig Jahren getippt",
-    "Das gebrochene große N gibt es nur auf Marlies’ Maschine",
-    "Can hat sich den Brief selbst geschrieben"
-   ]
+   "szene": {
+    "titel": "Dasselbe e, dieselbe Hand?",
+    "auftrag": "Haben beide Blätter dieselbe Maschine gesehen?",
+    "handgriff": "doppellupe",
+    "wer": "fatma",
+    "holz": "4E3A2C",
+    "blaetter": [
+     {
+      "name": "Das Schildchen vom schwarzen Umschlag",
+      "papier": "schild",
+      "fehler": "e:haengt",
+      "text": "Can, Nachteule\nHinter der Bühne\nBitte persönlich"
+     },
+     {
+      "name": "Deine Abschrift von Marlies’ Maschine",
+      "papier": "bogen",
+      "fehler": "e:haengt,N:ecke",
+      "text": "Can, Nachteule\nNoch einmal, langsam:\nNacht. Eule. Nachteule.\nBeim N klemmt es ein\nbisschen."
+     }
+    ],
+    "anfang": "Fatma legt ihre Doppellupe auf den Tisch. Links das Schildchen, rechts dein Blatt, und in der Mitte eine Naht aus Messing.",
+    "paare": [
+     {
+      "zeichen": "e",
+      "gleich": true,
+      "gut": "Da. Beide lassen das e hängen, gleich tief. So einen Fehler bekommt eine ganze Reihe in der Fabrik mit."
+     },
+     {
+      "zeichen": "N",
+      "gleich": false,
+      "gut": "Warte. Deinem N fehlt eine Ecke. Dem auf dem Umschlag nicht. Das ist nicht Marlies’ Maschine. Das ist ihre Schwester."
+     }
+    ],
+    "gewoehnlich": [
+     "Stimmt. Aber so sehen sie auf jeder Maschine aus.",
+     "Schön gerade. Such lieber einen, der sich danebenbenimmt."
+    ],
+    "falsch": [
+     "Nicht raten. Schieb die Naht darüber und sieh hin."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_nachbarn",

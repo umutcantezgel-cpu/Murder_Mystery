@@ -340,23 +340,11 @@ Jemand hat ihr einen Schal umgelegt. Er ist beerenrot. In diesem Haus fängt man
 = Somebody has put a scarf round its neck. It is berry red. In this building, it seems, people start with the dead when they are looking for friends.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_schrift art=auswahl gibt=f_schwester
+@raetsel r_schrift art=handgriff gibt=f_schwester
 # Dasselbe e, dieselbe Hand?
 = The same e, the same hand?
-Oben liegt das Schildchen vom schwarzen Umschlag, darunter deine Abschrift von Marlies’ Maschine. Welche zwei Aussagen sind durch den Vergleich bewiesen?
-= At the top is the label from the black envelope, below it your copy from Marlies’s typewriter. Which two statements does the comparison prove?
-$ loesung: [2, 4]
-+optionen
-Marlies hat die schwarzen Umschläge beschriftet
-= Marlies typed the black envelopes
-Beide Maschinen haben dieselbe Bauart und denselben Fehler beim kleinen e
-= Both typewriters are the same model with the same fault in the small e
-Die Umschläge wurden vor sechzig Jahren getippt
-= The envelopes were typed sixty years ago
-Das gebrochene große N gibt es nur auf Marlies’ Maschine
-= The broken capital N exists only on Marlies’s typewriter
-Can hat sich den Brief selbst geschrieben
-= Can wrote the letter to himself
+Haben beide Blätter dieselbe Maschine gesehen?
+= Did both sheets go through the same typewriter?
 ? Der Name auf dem Schild lautet: Can, Nachteule. Mit großem N.
 = The name on the label is: Can, Night Owl. With a capital N.
 ? Ein gemeinsamer Fehler heißt: dieselbe Reihe. Ein eigener Fehler heißt: dieses eine Stück.
@@ -365,6 +353,49 @@ Can hat sich den Brief selbst geschrieben
 = The e links them. The N separates them.
 ! Bei Marlies fehlt dem N die linke obere Ecke. Auf dem Umschlag ist sie da. Es sind Schwestern. Keine Zwillinge.
 = On Marlies’s machine the N has lost its top left corner. On the envelope it is there. They are sisters. Not twins.
+$ handgriff: "doppellupe"
+$ wer: "fatma"
+$ holz: "4E3A2C"
++blatt links papier=schild fehler=e:haengt
+# Das Schildchen vom schwarzen Umschlag
+= The label from the black envelope
+Can, Nachteule
+= Can, Night Owl
+Hinter der Bühne
+= Behind the stage
+Bitte persönlich
+= Deliver in person
++blatt rechts papier=bogen fehler=e:haengt,N:ecke
+# Deine Abschrift von Marlies’ Maschine
+= Your copy from Marlies’s typewriter
+Can, Nachteule
+= Can, Night Owl
+Noch einmal, langsam:
+= Now again, slowly:
+Nacht. Eule. Nachteule.
+= Night. Owl. Night Owl.
+Beim N klemmt es ein
+= The N sticks a little.
+bisschen.
+= Never mind.
++anfang
+Fatma legt ihre Doppellupe auf den Tisch. Links das Schildchen, rechts dein Blatt, und in der Mitte eine Naht aus Messing.
+= Fatma puts her double magnifier on the table. The label on the left, your sheet on the right, and a brass seam down the middle.
++paar zeichen=e gleich=ja
+Da. Beide lassen das e hängen, gleich tief. So einen Fehler bekommt eine ganze Reihe in der Fabrik mit.
+= There. Both of them let the e hang, by exactly the same amount. A whole series gets a fault like that at the factory.
++paar zeichen=N gleich=nein
+Warte. Deinem N fehlt eine Ecke. Dem auf dem Umschlag nicht. Das ist nicht Marlies’ Maschine. Das ist ihre Schwester.
+= Wait. Your N has a corner missing. The one on the envelope doesn’t. That isn’t Marlies’s machine. That’s its sister.
++gewoehnlich
+Stimmt. Aber so sehen sie auf jeder Maschine aus.
+= True. But they look like that on every machine.
++gewoehnlich
+Schön gerade. Such lieber einen, der sich danebenbenimmt.
+= Nice and straight. Look for one that misbehaves instead.
++falsch
+Nicht raten. Schieb die Naht darüber und sieh hin.
+= No guessing. Slide the seam across it and look.
 
 @raetsel r_nachbarn art=zuordnen gibt=f_petersen_zwei
 # Vier Hälften aus eurer Straße

@@ -195,7 +195,8 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
         if (didPop) return;
         if (karte.sucher) return karte.hebeKamera(false);
         if (_abbruch) return _auf(() => _abbruch = false);
-        if (_frei) _auf(() => _abbruch = true);
+        // Auch vor dem Losgehen und wenn man aufgeflogen ist; wer bleibt, steht wieder davor.
+        if (!widget.wartet) _auf(() => _abbruch = true);
       },
       child: _mitMusik(
         Scaffold(

@@ -609,25 +609,11 @@ Lieber A., ich habe dreißig Jahre lang gelogen
 Zu hastig. Eine Ecke rieselt auf das Blech. Zum Glück stand dort nichts.
 = Too hasty. A corner crumbles onto the tray. Luckily there was nothing written on it.
 
-@raetsel r_fehlt art=auswahl
+@raetsel r_fehlt art=handgriff
 # Was war am Abend noch da?
 = What was still here this evening?
-Schließ die Augen. Vor fünf Stunden standest du genau hier. Wähle die drei Dinge, die jetzt nicht mehr im Zimmer sind.
-= Close your eyes. Five hours ago you were standing right here. Choose the three things that are no longer in the room.
-$ loesung: [2, 4, 5]
-+optionen
-Der Hirsch über dem Kamin
-= The stag above the fireplace
-Der silberne Brieföffner auf dem Sims
-= The silver letter opener on the mantelpiece
-Die eiserne Kassette
-= The iron cash box
-Der Zinnsoldat mit dem Zettel „Für A.“
-= The tin soldier with the label “For A.”
-Der Brief unter dem Löschblatt
-= The letter under the blotting paper
-Das Tintenfass
-= The inkwell
+Halte gedrückt, dann sind die Augen zu. Was fehlt jetzt?
+= Press and hold to close your eyes. What's missing now?
 ? Der Hirsch sieht noch immer beleidigt aus. Er ist also da.
 = The stag still looks offended. So it is there.
 ? Zähle die Soldaten. Und denk an den Brief auf dem Schreibtisch.
@@ -636,6 +622,50 @@ Das Tintenfass
 = Letter opener, tin soldier, letter.
 ! Du zählst zweimal. Zweiundzwanzig Soldaten. Auf dem Sims ist ein schmaler Strich ohne Staub, so lang wie eine Hand.
 = You count twice. Twenty-two soldiers. On the mantelpiece there is a narrow line without dust, as long as a hand.
+$ handgriff: "augen"
+$ ort: "arbeitszimmer"
++anfang
+Schließ die Augen. Vor fünf Stunden standest du genau hier. Drei Dinge sind jetzt nicht mehr im Zimmer.
+= Close your eyes. Five hours ago you were standing right here. Three things are no longer in the room.
++ding oeffner wann=damals
+Hier lag der silberne Brieföffner, blank und schwer. Geblieben ist ein Strich ohne Staub.
+= The silver letter opener lay here, bright and heavy. All that is left is a line without dust.
++ding soldat wann=damals
+Hier stand einer einen Finger breit vor den anderen. Es war der mit dem Zettel.
+= One of them stood here, a finger's width in front of the others. It was the one with the label.
++ding brief wann=damals
+Hier lag am Abend ein Bogen Papier unter einem Löschblatt. Lord Edmund hat ihn zugedeckt, als du kamst.
+= This evening a sheet of paper lay here under some blotting paper. Lord Edmund covered it when you came in.
++ding hirsch
+Der Hirsch sieht noch immer beleidigt aus. Er ist also da.
+= The stag still looks offended. So it is there.
++ding soldaten
+Zweiundzwanzig stehen stramm. Waren es nicht mehr?
+= Twenty-two are standing to attention. Weren't there more?
++ding kerzen
+Die Kerzen sind kürzer geworden, aber sie sind noch da.
+= The candles have grown shorter, but they are still here.
++ding feuer
+Am Abend brannte es hoch. Jetzt liegen dort schwarze Flocken.
+= This evening it was burning high. Now there are black flakes lying there.
++ding lampe
+Am Abend war sie an. Lampen gehen aus. Sie gehen nicht fort.
+= This evening it was lit. Lamps go out. They don't walk off.
++ding tinte
+Das Tintenfass ist noch da. Es liegt nur auf der Seite.
+= The inkwell is still here. It is just lying on its side.
++ding kassette
+Die Kassette steht noch da. Die Taschenuhr fehlte schon am Abend.
+= The cash box is still here. The pocket watch was already missing this evening.
++ding buch
+Das Kochbuch ist noch da. So verzweifelt war niemand.
+= The cookery book is still here. Nobody was that desperate.
++ding siegellack
+Das Siegelwachs liegt bereit für Mitternacht. Nun braucht es niemand mehr.
+= The sealing wax is laid out for midnight. Nobody needs it any more.
++ding fenster
+Das Fenster ist zu. Es war auch am Abend zu.
+= The window is shut. It was shut this evening, too.
 
 @fakt f_asche ding
 # Asche im Arbeitszimmer

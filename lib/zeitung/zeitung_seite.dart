@@ -48,7 +48,7 @@ class ZeitungSeite extends StatefulWidget {
   /// Eine ältere Ausgabe (`?tag=2026-12-24`), sonst die von heute.
   final String? tag;
 
-  /// Gleich ins Rätsel: `kreuzwort`, `bild`, `krimi`, `sammelband` oder `roman`.
+  /// Gleich ins Rätsel: `kreuzwort`, `bild`, `krimi`, `sammelband`, `roman` oder `roman2`.
   final String? spiel;
   final String zurueck;
 
@@ -62,6 +62,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> with Inhaltholer<ZeitungSei
   Loesungswort? _gestern;
   Krimivorrat? _krimis;
   late Wochenkrimi _krimi;
+  late List<Roman> _romane;
   late Roman _roman;
 
   /// Die Hefte im Sammelband und das, das gerade aufgeschlagen ist.
@@ -92,17 +93,24 @@ class _ZeitungSeiteState extends State<ZeitungSeite> with Inhaltholer<ZeitungSei
   }
 
   Future<void> _lade() async {
-    final (v, k, r) = await (Blattvorrat.laden(sprache.value), Krimivorrat.laden(sprache.value), Roman.laden(sprache.value)).wait;
+    final (v, k, r) = await (Blattvorrat.laden(sprache.value), Krimivorrat.laden(sprache.value), Roman.alle(sprache.value)).wait;
     if (!mounted) return;
     _vorrat = v;
     _krimis = k;
-    _roman = r;
+    _romane = r;
     _schlageAuf(_tag);
     if (widget.spiel == 'kreuzwort') _oeffneKreuzwort();
     if (widget.spiel == 'bild') _spiele(_Offen.bild);
     if (widget.spiel == 'krimi') _spiele(_Offen.krimi);
     if (widget.spiel == 'sammelband') _spiele(_Offen.sammelband);
-    if (widget.spiel == 'roman') _spiele(_Offen.roman);
+    for (final x in r) {
+      if (widget.spiel == Roman.name(x.nr)) _liesRoman(x);
+    }
+  }
+
+  void _liesRoman(Roman roman) {
+    _roman = roman;
+    _spiele(_Offen.roman);
   }
 
   void _schlageAuf(DateTime tag) => setState(() {
@@ -215,8 +223,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> with Inhaltholer<ZeitungSei
         onKrimi: () => _spiele(_Offen.krimi),
         offeneFaelle: _band.where((k) => !Sammelband.standVon(k, stand).gelesen).length,
         onSammelband: () => _spiele(_Offen.sammelband),
-        roman: _roman,
-        onRoman: () => _spiele(_Offen.roman),
+        romane: _romane,
+        onRoman: _liesRoman,
         onZu: () => context.go(widget.zurueck),
       );
     }

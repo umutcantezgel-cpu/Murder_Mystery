@@ -8,6 +8,7 @@ import '../augenzeuge/gesicht.dart';
 import '../augenzeuge/tischrunde.dart' show Vorgabenstapel, tischsterne;
 import '../augenzeuge/vorrat.dart';
 import '../ermittlung/gemeinsam/zugfolge.dart' show Zug;
+import '../geruecht/tisch.dart';
 import '../kabinett/gemeinsam/tisch.dart';
 import '../unruh/haus.dart';
 import '../unruh/hausabend.dart';
@@ -65,10 +66,13 @@ typedef Fund = ({int ort, String wer, bool gezeigt});
 
 /// Alles, was auf jedem Gerät gleich sein muss, damit überall dasselbe Programm läuft.
 class Buntvorrat {
-  const Buntvorrat({required this.alibi, required this.zeugen, required this.frische, required this.fragen, this.faelle = const []});
+  const Buntvorrat({required this.alibi, required this.zeugen, required this.frische, required this.geruecht, required this.fragen, this.faelle = const []});
   final Alibivorrat alibi;
   final Zeugenvorrat zeugen;
   final List<String> frische;
+
+  /// Wie viele Satzteile es für „Das Gerücht“ gibt.
+  final List<int> geruecht;
 
   /// So viele Fragen gibt es für „Wer von uns?“.
   final int fragen;
@@ -76,7 +80,7 @@ class Buntvorrat {
   /// Die Abende der Staffel.
   final List<Fallregel> faelle;
 
-  String get fassung => [Alibitisch.fassung(alibi), Zeugentisch.fassung(zeugen), Wetttisch(frische: frische).fassung, Haustisch.fassung, fragen, for (final f in faelle) '${f.leute}${f.orte}${f.tat}'].join('|');
+  String get fassung => [Alibitisch.fassung(alibi), Zeugentisch.fassung(zeugen), Wetttisch(frische: frische).fassung, Haustisch.fassung, geruecht.join('.'), fragen, for (final f in faelle) '${f.leute}${f.orte}${f.tat}'].join('|');
 }
 
 /// Was die Person, die anfängt, schon kennt. Kommt mit dem ersten Zug für alle, damit überall dasselbe gezogen wird.
@@ -360,6 +364,7 @@ class Buntertisch implements Tischregeln {
       Nummernart.zug => Zeugentisch(vorrat: vorrat.zeugen),
       Nummernart.wette => Wetttisch(frische: vorrat.frische),
       Nummernart.unruh => Hausabend(imProgramm: true),
+      Nummernart.geruecht => Geruechttisch(vorrat.geruecht, imProgramm: true),
       _ => Alibitisch(vorrat: vorrat.alibi),
     };
     nummernzuege = [];
@@ -374,6 +379,7 @@ class Buntertisch implements Tischregeln {
         Wetttisch() => ['los', saat, 1, stufe, true, innen.fassung, da.reduce((a, b) => b.punkte < a.punkte ? b : a).id],
         // Ab vier Leuten treten zwei Mannschaften gegeneinander an.
         Hausabend() => ['plan', 0, Bauplan.freier(const {1: 1, 3: 2}[stufe] ?? 3).kennung, saat, _sprache, Haustisch.fassung, innen.mische(zwei: da.length >= 2 * Haustisch.zuZweit, saat: saat)],
+        Geruechttisch() => ['los', saat, 1, 60, einGeraet ? 1 : 0, vorrat.geruecht],
         _ => ['los', saat, 1, [art.alibi!.name], _alibi, Alibitisch.fassung(vorrat.alibi)],
       },
     ));
@@ -411,6 +417,13 @@ class Buntertisch implements Tischregeln {
         // Hier gewinnen immer mehrere zusammen, und bleibt der Schrank zu, niemand.
         fest = {for (final e in t.punkte.entries) if (platz(e.key) != null) e.key: e.value};
         imSpiel = {for (final e in fest.entries) if (t.sieger != null) e.key: e.value};
+      case final Geruechttisch t:
+        // Wandert nur ein Zettel, oder gehen zwei hin und her, kann niemand besser sein als die anderen.
+        if (t.einGeraet || t.leute.length == 2) {
+          final p = const [1, 2, 3, 5][tischsterne(t.heil, math.max(1, t.haette))];
+          fest = {for (final x in t.leute) x.id: p};
+        }
+        imSpiel = fest ?? {for (final x in t.leute) x.id: x.punkte};
       default:
         return;
     }

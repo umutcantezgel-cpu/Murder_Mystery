@@ -141,8 +141,7 @@ void main() {
       await warte(t);
       expect(pfad(t), isNot(Routes.kasse));
       expect(meta.zuletztGespielt, karte.druck.film);
-      await t.pumpWidget(const SizedBox.shrink());
-      state.dispose();
+      await schluss(t, state);
     });
 
     testWidgets('Am Handy: Die Kasse weiß noch, was zuletzt galt, und legt auf Wunsch andere Karten hin', (t) async {
@@ -156,8 +155,7 @@ void main() {
       await t.tap(find.byKey(const ValueKey('karte-1')));
       await warte(t);
       expect(pfad(t), isNot(Routes.kasse));
-      await t.pumpWidget(const SizedBox.shrink());
-      state.dispose();
+      await schluss(t, state);
     });
 
     testWidgets('Der Abschnitt kommt in die Keksdose, und von dort geht es noch einmal in dasselbe Spiel', (t) async {
@@ -184,8 +182,7 @@ void main() {
       expect(pfad(t), dort);
       expect(meta.abrisse, hasLength(2));
       expect(find.byKey(const ValueKey('abriss-0')), findsNothing);
-      await t.pumpWidget(const SizedBox.shrink());
-      state.dispose();
+      await schluss(t, state);
     });
 
     testWidgets('Was Kassandra schon weiß, fragt niemand noch einmal: Leute und Spielweise kommen mit', (t) async {
@@ -201,8 +198,7 @@ void main() {
       await warte(t, 30);
       expect(find.text('6 Personen sitzen am Tisch'), findsOneWidget);
       expect(find.text('Dazu ermittelt eine Person. Zusammen seid ihr 7.'), findsOneWidget);
-      await t.pumpWidget(const SizedBox.shrink());
-      state.dispose();
+      await schluss(t, state);
     });
 
     testWidgets('Jede Karte führt auf eine Seite, die es gibt', (t) async {
@@ -217,10 +213,16 @@ void main() {
         await warte(t, 8);
         expect(find.byType(KasseSeite), findsOneWidget, reason: 'zurück von $weg');
       }
-      await t.pumpWidget(const SizedBox.shrink());
-      state.dispose();
+      await schluss(t, state);
     });
   });
+}
+
+/// Räumt ab. Kassandras letzter Satz wartet ohne Ton noch seine Lesezeit ab.
+Future<void> schluss(WidgetTester t, AppState state) async {
+  await t.pumpWidget(const SizedBox.shrink());
+  await t.pump(const Duration(seconds: 8));
+  state.dispose();
 }
 
 Future<void> warte(WidgetTester t, [int mal = 14]) async {

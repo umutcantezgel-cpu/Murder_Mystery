@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/geruecht/seite.dart' show GeruechtrundeTisch, GeruechtrundeTischState;
+import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/alibi/gemeinsam/seite.dart' show AlibirundeTisch, AlibirundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch, ZeugenrundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
@@ -115,10 +117,14 @@ class Reihumspiel {
         await warte(3);
       case Buntphase.nummer:
         if (!gespielt.contains(art)) gespielt.add(art);
-        final innen = tisch.nummer!, phase = switch (innen) { final Zeugentisch z => z.phase.name, _ => '' };
+        final innen = tisch.nummer!, phase = switch (innen) { final Zeugentisch z => z.phase.name, final Geruechttisch g => g.phase.name, _ => '' };
         await warte(3);
         await zeige?.call('${art.name}_$phase${tisch.nummernzuege.lastOrNull?.was.firstOrNull}');
-        final void Function(List<Object?>) zieh = innen is Zeugentisch ? t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch, skipOffstage: false)).ziehFrei : t.state<AlibirundeTischState>(find.byType(AlibirundeTisch, skipOffstage: false)).ziehFrei;
+        final void Function(List<Object?>) zieh = switch (innen) {
+          Zeugentisch() => t.state<ZeugenrundeTischState>(find.byType(ZeugenrundeTisch, skipOffstage: false)).ziehFrei,
+          Geruechttisch() => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch, skipOffstage: false)).ziehFrei,
+          _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch, skipOffstage: false)).ziehFrei,
+        };
         if (zugFuer(innen, ich, w) case final was?) zieh(was);
         await warte(3);
       case Buntphase.kulisse:

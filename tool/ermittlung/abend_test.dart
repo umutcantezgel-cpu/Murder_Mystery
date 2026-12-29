@@ -4,6 +4,7 @@
 // Ohne AKTE kommen alle dran. REIHUM=1 spielt zu mehreren an einem Gerät, LANG_FASSUNG=1 die lange Fassung (Schlosskeller), SPRACHE=en, GROESSE=1280x720, SAAT=2 wählt anders,
 // SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/, ALBUM=1 eines zu jedem Abschnitt.
 // OHNE_NETZ=1: Sobald der Abend begonnen hat, kommt keine Datei mehr an. python3 tool/ermittlung/abende.py spielt mehrere Akten zugleich.
+// WILD=1 drückt dazwischen blind herum, tippt und zieht irgendwo und geht auch hinaus, danach muss es weitergehen.
 // Jeder am eigenen Gerät: tool/ermittlung/online_spielen.py startet je Gerät einen eigenen Lauf. NEUSTART=1 schließt dort an
 // jedem Gerät mitten im Abend die App und kehrt über die Startseite zurück, GERAETE=1 gibt den Gästen Handys und ein Tablet.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
@@ -206,6 +207,7 @@ class _Abend {
         await _fund('Hier geht es nicht weiter. Gewählt: ${k?.context is Element ? _name(k!.context! as Element) : k}. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
         break;
       }
+      if (_wild && _sitzung != null && zufall.nextInt(5) == 0) await _blind();
       await _schritt(lage);
       if (t.takeException() case final f? when !(_ohneNetz && '$f'.contains('Unable to load asset: "assets/'))) await _fund('$f');
     }
@@ -219,6 +221,42 @@ class _Abend {
     }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 20));
+  }
+
+  final bool _wild = Platform.environment['WILD'] != null;
+
+  /// Drückt ein paarmal irgendetwas. Wer dabei aus dem Abend gerät, kommt über die Startseite zurück.
+  Future<void> _blind() async {
+    final flaeche = t.view.physicalSize;
+    Offset irgendwo() => Offset(zufall.nextDouble() * (flaeche.width - 2) + 1, zufall.nextDouble() * (flaeche.height - 2) + 1);
+    for (var n = 0; n < 6 && _sitzung != null; n++) {
+      // Den Abend wegwerfen darf auch der Blindeste hier nicht.
+      final gefahr = _knoepfe().any((x) => x.$2.startsWith(RegExp('Abend (beenden|verlassen|abbrechen)|End (the )?evening|Leave')));
+      final wurf = gefahr ? 0 : zufall.nextInt(9);
+      if (_spur) stdout.writeln('  blind: $wurf');
+      if (wurf < 6) {
+        await _taste(const [LogicalKeyboardKey.escape, LogicalKeyboardKey.enter, LogicalKeyboardKey.keyL, LogicalKeyboardKey.keyN, LogicalKeyboardKey.pageDown, LogicalKeyboardKey.enter][wurf]);
+      } else if (wurf < 8) {
+        await t.tapAt(irgendwo());
+      } else {
+        await t.dragFrom(irgendwo(), irgendwo() - irgendwo());
+      }
+      await _warte(1 + zufall.nextInt(3));
+      if (t.takeException() case final f?) await _fund('blind: $f');
+    }
+    if (_sitzung != null || find.byType(BelohnungSeite).evaluate().isNotEmpty) return;
+    final zurueck = find.descendant(of: find.byKey(const ValueKey('abend-fortsetzen')), matching: find.byType(MKnopf));
+    for (var i = 0; i < 40 && zurueck.evaluate().isEmpty; i++) {
+      await _warte(3);
+    }
+    if (zurueck.evaluate().isEmpty) return _fund('Blind hinausgeraten, und die Startseite bietet keinen Weg zurück an');
+    if (!await geheZu(t, zurueck.first)) return _fund('Blind hinausgeraten, kein Weg zu „Abend fortsetzen“');
+    await _taste(LogicalKeyboardKey.enter);
+    for (var i = 0; i < 40 && _sitzung == null; i++) {
+      await _warte(3);
+    }
+    if (_sitzung == null) return _fund('„Abend fortsetzen“ führt nicht in den Abend');
+    stdout.writeln('$_wer: hinaus und wieder zurück in „$_lage“');
   }
 
   /// Ab hier scheitert jeder Abruf. Bilder dürfen fehlen, der Abend muss trotzdem bis zur Belohnung gehen.
