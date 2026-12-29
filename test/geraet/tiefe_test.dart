@@ -5,20 +5,21 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/geraet/neigung.dart';
+import 'package:mordakte/geraet/schwerkraft.dart';
 import 'package:mordakte/geraet/tiefe.dart';
 
 /// Schwerkraft eines Handys: [auf] Grad aufgerichtet, [rechts] Grad nach rechts gekippt.
-List<double> _haltung(double auf, double rechts) {
+Oben _haltung(double auf, double rechts) {
   final a = auf * math.pi / 180, r = rechts * math.pi / 180;
-  return [-math.sin(r), math.sin(a) * math.cos(r), math.cos(a) * math.cos(r)];
+  return (x: -math.sin(r), y: math.sin(a) * math.cos(r), z: math.cos(a) * math.cos(r));
 }
 
 void main() {
   test('Null ist die Haltung der Person, Kippen schlägt aus, die Mitte folgt langsam', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    final sensor = StreamController<Object?>.broadcast(sync: true);
+    final sensor = StreamController<Oben>.broadcast(sync: true);
     final n = Neigung(sensor: sensor.stream, kippt: true);
-    void messen(List<double> lage, int mal) {
+    void messen(Oben lage, int mal) {
       for (var i = 0; i < mal; i++) {
         sensor.add(lage);
       }
@@ -80,7 +81,7 @@ void main() {
   });
 
   testWidgets('Bewegung reduzieren: alles steht, der Sensor bleibt aus', (tester) async {
-    final sensor = StreamController<Object?>.broadcast();
+    final sensor = StreamController<Oben>.broadcast();
     await tester.pumpWidget(buehne(neigung: Neigung(sensor: sensor.stream, kippt: true), ruhig: true));
     expect(sensor.hasListener, isFalse);
     await tester.pumpWidget(buehne(neigung: Neigung(sensor: sensor.stream, kippt: true)));

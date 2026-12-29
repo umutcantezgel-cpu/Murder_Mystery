@@ -17,6 +17,8 @@ const Map<String, Klangbild> spielKlang = {
   '/augenzeuge/runde': _augenzeuge,
   '/geruecht': _geruecht,
   '/geruecht/runde': _geruecht,
+  // Alle rufen durcheinander, darum leiser als sonst.
+  '/gesucht': Klangbild(musik: 'spiel_bunt', pegel: 0.45, atmosphaere: null),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_kabinett', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel']),
   '/kabinett/runde': _wette,

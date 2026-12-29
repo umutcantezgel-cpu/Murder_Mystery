@@ -1,0 +1,251 @@
+=== kueche e | In der Hotelküche | In the Hotel Kitchen
+? Alles, was auf den Tisch kommt, und alles, was dabei herunterfällt. | Everything that ends up on the table, and on the floor.
+Spiegelei | fried egg
+Pfannkuchen | pancake
+Käsefondue | cheese fondue
+Kartoffelbrei | mashed potatoes
+Pommes | chips
+Bratwurst | sausage
+Hühnersuppe | chicken soup
+Gulasch | goulash
+Pizza | pizza
+Lasagne | lasagne
+Sushi | sushi
+Knödel | dumpling
+Brezel | pretzel
+Butterbrot | sandwich
+Marmelade | jam
+Honig | honey
+Senf | mustard
+Salz und Pfeffer | salt and pepper
+Knoblauch | garlic
+Zwiebel | onion
+Gurke | cucumber
+Tomate | tomato
+Kürbis | pumpkin
+Spinat | spinach
+Rosenkohl | Brussels sprouts
+Pilze | mushrooms
+Ananas | pineapple
+Banane | banana
+Wassermelone | watermelon
+Kokosnuss | coconut
+Kirschkern | cherry stone
+Apfelstrudel | apple strudel
+Hochzeitstorte | wedding cake
+Lebkuchenhaus | gingerbread house
+Zuckerwatte | candyfloss
+Schokolade | chocolate
+Gummibärchen | gummy bears
+Vanilleeis | vanilla ice cream
+Wackelpudding | jelly
+Popcorn | popcorn
+Kaugummi | chewing gum
+Limonade | lemonade
+Kakao | cocoa
+Teebeutel | tea bag
+Strohhalm | straw
+Eiswürfel | ice cube
+Bratpfanne | frying pan
+Nudelholz | rolling pin
+Schneebesen | whisk
+Käsereibe | cheese grater
+Dosenöffner | tin opener
+Toaster | toaster
+Kühlschrank | fridge
+Spülmaschine | dishwasher
+Kochlöffel | wooden spoon
+Schürze | apron
+Rezept | recipe
+Speisekarte | menu
+Mitternachtssnack | midnight snack
+angebrannte Milch | burnt milk
+
+=== klein e | Für kleine Spürnasen | For Little Sleuths
+? Ganz einfach, auch für die Jüngsten. Die Großen dürfen hier nicht angeben. | Nice and easy, even for the youngest. No showing off, grown-ups.
+Ball | ball
+Hund | dog
+Katze | cat
+Sonne | sun
+Regenbogen | rainbow
+Schneemann | snowman
+Fahrrad | bicycle
+Feuerwehrauto | fire engine
+Bagger | digger
+Flugzeug | aeroplane
+Schiff | ship
+Zug | train
+Rakete | rocket
+Dinosaurier | dinosaur
+Drache | dragon
+Prinzessin | princess
+Ritterburg | castle
+Teddybär | teddy bear
+Puppe | doll
+Bauklötze | building blocks
+Schaukel | swing
+Rutsche | slide
+Sandkasten | sandpit
+Seifenblasen | soap bubbles
+Luftballon | balloon
+Geburtstag | birthday
+Kuchen | cake
+Eis am Stiel | ice lolly
+Apfel | apple
+Karotte | carrot
+Nudeln | pasta
+Milch | milk
+Bett | bed
+Kopfkissen | pillow
+Badewanne | bathtub
+Zahnbürste | toothbrush
+Schuhe | shoes
+Gummistiefel | wellies
+Mütze | woolly hat
+Rucksack | rucksack
+Buntstifte | crayons
+Schere | scissors
+Bilderbuch | picture book
+Kindergarten | nursery school
+Oma | grandma
+Opa | grandpa
+Baby | baby
+Weihnachtsbaum | Christmas tree
+Ostereier | Easter eggs
+Laterne | lantern
+Mond | moon
+Sterne | stars
+Baum | tree
+Blume | flower
+Pfütze | puddle
+Marienkäfer | ladybird
+Ente | duck
+Pferd | horse
+Elefant | elephant
+Maus | mouse
+
+=== gruselig e | Um Mitternacht | At Midnight
+? Bitte nur bei eingeschaltetem Licht. | Best played with the lights on.
+Gespenst | ghost
+Skelett | skeleton
+Mumie | mummy
+Werwolf | werewolf
+Zombie | zombie
+Vampirzahn | vampire fang
+Hexenbesen | witch's broom
+Zaubertrank | magic potion
+Kristallkugel | crystal ball
+Spukschloss | haunted castle
+Verlies | dungeon
+Falltür | trapdoor
+Spinnennetz | spider's web
+Vollmond | full moon
+Nebel | fog
+Schatten an der Wand | shadow on the wall
+Kerzenlicht | candlelight
+Knochen | bone
+Totenkopf | skull
+Grabstein | gravestone
+Sarg | coffin
+Friedhofstor | graveyard gate
+Geisterstunde | witching hour
+Albtraum | nightmare
+Gänsehaut | goose pimples
+Schrei in der Nacht | scream in the night
+schwarze Katze | black cat
+Eulenruf | owl's hoot
+Vogelscheuche | scarecrow
+Kürbisgesicht | jack-o'-lantern
+Halloween | Halloween
+Monster unterm Bett | monster under the bed
+kopfloser Reiter | headless horseman
+Geisterschiff | ghost ship
+Fluch | curse
+Freitag, der Dreizehnte | Friday the thirteenth
+zerbrochener Spiegel | broken mirror
+Irrlicht | will-o'-the-wisp
+Kobold | goblin
+Troll | troll
+Riese | giant
+Yeti | yeti
+Seeungeheuer | sea monster
+fliegender Teppich | flying carpet
+Zauberstab | magic wand
+sprechender Spiegel | talking mirror
+Poltergeist | poltergeist
+verlassenes Haus | abandoned house
+kaputte Glühbirne | broken light bulb
+Schritte auf der Treppe | footsteps on the stairs
+kalte Hand | cold hand
+Orgelmusik | organ music
+Geheimgang | secret passage
+Schatzkiste | treasure chest
+Labor | laboratory
+Blitz und Donner | thunder and lightning
+Wolfsgeheul | howling wolves
+Umhang | cloak
+Maske | mask
+Sonnenaufgang | sunrise
+
+=== spruch e | Geflügelte Worte | Famous Last Words
+? Beschreibt die Redensart, ohne ein Wort daraus zu sagen. | Describe the saying without using any of its words.
+Tomaten auf den Augen haben | not see the wood for the trees
+die Katze im Sack kaufen | buy a pig in a poke
+Schmetterlinge im Bauch haben | have butterflies in your stomach
+auf Wolke sieben schweben | be on cloud nine
+ins Fettnäpfchen treten | put your foot in it
+um den heißen Brei herumreden | beat about the bush
+den Nagel auf den Kopf treffen | hit the nail on the head
+ein Auge zudrücken | turn a blind eye
+aus einer Mücke einen Elefanten machen | make a mountain out of a molehill
+zwei Fliegen mit einer Klappe schlagen | kill two birds with one stone
+jemandem auf den Zahn fühlen | put someone through their paces
+Lügen haben kurze Beine | your sins will find you out
+die Nase voll haben | be fed up to the back teeth
+kalte Füße bekommen | get cold feet
+auf dem Schlauch stehen | be slow on the uptake
+Bahnhof verstehen | be all at sea
+jemandem einen Bären aufbinden | pull someone's leg
+auf großem Fuß leben | live the high life
+die Flinte ins Korn werfen | throw in the towel
+Öl ins Feuer gießen | add fuel to the fire
+den Faden verlieren | lose the thread
+wie auf glühenden Kohlen sitzen | be on tenterhooks
+unter die Haube kommen | tie the knot
+etwas unter den Teppich kehren | sweep it under the carpet
+ein Brett vor dem Kopf haben | not be the sharpest knife in the drawer
+alles auf eine Karte setzen | put all your eggs in one basket
+sich mit fremden Federn schmücken | steal someone's thunder
+den Teufel an die Wand malen | tempt fate
+wie die Made im Speck leben | live in clover
+ins Gras beißen | bite the dust
+Hals über Kopf | head over heels
+das fünfte Rad am Wagen sein | be the odd one out
+Eulen nach Athen tragen | carry coals to Newcastle
+aus dem Häuschen sein | be over the moon
+jemandem Löcher in den Bauch fragen | ask nineteen to the dozen
+ein X für ein U vormachen | pull the wool over someone's eyes
+im siebten Himmel sein | be in seventh heaven
+Haare auf den Zähnen haben | have a sharp tongue
+den Kopf in den Sand stecken | bury your head in the sand
+Krokodilstränen weinen | cry crocodile tears
+ein Wolf im Schafspelz | a wolf in sheep's clothing
+der Elefant im Porzellanladen | a bull in a china shop
+wer andern eine Grube gräbt | hoist by your own petard
+der Apfel fällt nicht weit vom Stamm | the apple does not fall far from the tree
+viele Köche verderben den Brei | too many cooks spoil the broth
+Morgenstund hat Gold im Mund | the early bird catches the worm
+Ende gut, alles gut | all's well that ends well
+stille Wasser sind tief | still waters run deep
+es ist nicht alles Gold, was glänzt | all that glitters is not gold
+wo Rauch ist, ist auch Feuer | there is no smoke without fire
+die Würfel sind gefallen | the die is cast
+Übung macht den Meister | practice makes perfect
+Wände haben Ohren | walls have ears
+Zeit ist Geld | time is money
+über den eigenen Schatten springen | take the plunge
+nicht alle Tassen im Schrank haben | have a screw loose
+die Kirche im Dorf lassen | not get carried away
+sich ins Fäustchen lachen | laugh up your sleeve
+Spuren verwischen | cover your tracks
+auf frischer Tat ertappt | caught red-handed

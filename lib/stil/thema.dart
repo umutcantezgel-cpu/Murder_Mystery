@@ -343,6 +343,18 @@ class AkteStil {
     sigel: 'HS',
   );
 
+  /// Gesucht!: Kork und Packpapier wie die Wand mit den Steckbriefen, dazu das Grün der Schreibtischlampe.
+  static const gesucht = AkteStil(
+    id: 'gesucht',
+    akzent: Color(0xFFFFCF66),
+    akzentHell: Color(0xFFFFEBB8),
+    hintergrund: Color(0xFF8E4C17),
+    nacht: Color(0xFF190D05),
+    signal: Color(0xFF1C7A68),
+    akzent2: Color(0xFF9CCB7A),
+    sigel: 'GE',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -489,6 +501,7 @@ class AkteStil {
         'unruh' => unruh,
         'geruecht' => geruecht,
         'hotel' => hotel,
+        'gesucht' => gesucht,
         _ => kerzenmessing,
       };
 

@@ -29656,6 +29656,504 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Jetzt ist die Katze wach. Sie wird es Ihnen nachtragen.'**
   String get hotel_glocke_4;
+
+  /// No description provided for @gesucht_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht!'**
+  String get gesucht_titel;
+
+  /// No description provided for @gesucht_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sieht nicht, was auf ihrer Stirn steht. Alle anderen schon.'**
+  String get gesucht_unter;
+
+  /// No description provided for @gesucht_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Handy an die Stirn, das Glas zu den anderen.'**
+  String get gesucht_1;
+
+  /// No description provided for @gesucht_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Bande beschreibt, was darauf steht. Ohne das Wort selbst zu sagen.'**
+  String get gesucht_2;
+
+  /// No description provided for @gesucht_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Erraten? Nicken. Zu schwer? Kopf in den Nacken.'**
+  String get gesucht_3;
+
+  /// No description provided for @gesucht_1_pc.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person setzt sich mit dem Rücken zum Bildschirm.'**
+  String get gesucht_1_pc;
+
+  /// No description provided for @gesucht_3_pc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erraten? Pfeil nach rechts. Zu schwer? Pfeil nach links.'**
+  String get gesucht_3_pc;
+
+  /// No description provided for @gesucht_faecher.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Schubladen sind dabei?'**
+  String get gesucht_faecher;
+
+  /// No description provided for @gesucht_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get gesucht_alle;
+
+  /// No description provided for @gesucht_keine.
+  ///
+  /// In de, this message translates to:
+  /// **'Mindestens eine Schublade muss offen sein.'**
+  String get gesucht_keine;
+
+  /// No description provided for @gesucht_banden.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Banden?'**
+  String get gesucht_banden;
+
+  /// No description provided for @gesucht_banden_eine.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zusammen'**
+  String get gesucht_banden_eine;
+
+  /// No description provided for @gesucht_banden_n.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Banden'**
+  String gesucht_banden_n(int n);
+
+  /// No description provided for @gesucht_banden_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilt euch auf, wie ihr mögt. Tippt auf eine Bande, und sie heißt anders.'**
+  String get gesucht_banden_text;
+
+  /// No description provided for @gesucht_banden_text_eine.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Bande gegen die eigene Bestleistung. Das geht schon zu zweit.'**
+  String get gesucht_banden_text_eine;
+
+  /// No description provided for @gesucht_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit je Runde'**
+  String get gesucht_zeit;
+
+  /// No description provided for @gesucht_runden.
+  ///
+  /// In de, this message translates to:
+  /// **'Runden je Bande'**
+  String get gesucht_runden;
+
+  /// No description provided for @gesucht_auftraege.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonderaufträge'**
+  String get gesucht_auftraege;
+
+  /// No description provided for @gesucht_auftraege_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Vor manchen Runden gibt es einen. Wer ihn annimmt, bekommt für jeden Treffer zwei Punkte.'**
+  String get gesucht_auftraege_text;
+
+  /// No description provided for @gesucht_los.
+  ///
+  /// In de, this message translates to:
+  /// **'An die Wand damit'**
+  String get gesucht_los;
+
+  /// No description provided for @gesucht_best.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestleistung: {n}'**
+  String gesucht_best(int n);
+
+  /// No description provided for @gesucht_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nie geöffnet'**
+  String get gesucht_neu;
+
+  /// No description provided for @gesucht_art_erklaeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreiben'**
+  String get gesucht_art_erklaeren;
+
+  /// No description provided for @gesucht_art_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vormachen, ohne zu reden'**
+  String get gesucht_art_vormachen;
+
+  /// No description provided for @gesucht_art_geraeusche.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Geräusche'**
+  String get gesucht_art_geraeusche;
+
+  /// No description provided for @gesucht_art_mienen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur mit dem Gesicht'**
+  String get gesucht_art_mienen;
+
+  /// No description provided for @gesucht_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'{bande} sind dran'**
+  String gesucht_dran(String bande);
+
+  /// No description provided for @gesucht_dran_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr seid dran'**
+  String get gesucht_dran_alle;
+
+  /// No description provided for @gesucht_dran_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer aus der Bande hat eine Stirn frei? Sucht euch zusammen eine Schublade aus.'**
+  String get gesucht_dran_text;
+
+  /// No description provided for @gesucht_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {n} von {von}'**
+  String gesucht_runde(int n, int von);
+
+  /// No description provided for @gesucht_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Schublade'**
+  String get gesucht_schublade;
+
+  /// No description provided for @gesucht_auftrag.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonderauftrag'**
+  String get gesucht_auftrag;
+
+  /// No description provided for @gesucht_auftrag_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Angenommen. Jeder Treffer zählt doppelt.'**
+  String get gesucht_auftrag_an;
+
+  /// No description provided for @gesucht_auftrag_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Antippen und annehmen: Jeder Treffer zählt doppelt.'**
+  String get gesucht_auftrag_aus;
+
+  /// No description provided for @gesucht_auftrag_stumm.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier gibt es keinen. Geredet wird in dieser Schublade nicht.'**
+  String get gesucht_auftrag_stumm;
+
+  /// No description provided for @gesucht_start.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin bereit'**
+  String get gesucht_start;
+
+  /// No description provided for @gesucht_anlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Handy an die Stirn'**
+  String get gesucht_anlegen;
+
+  /// No description provided for @gesucht_anlegen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Es geht los, sobald es still und aufrecht steht.'**
+  String get gesucht_anlegen_text;
+
+  /// No description provided for @gesucht_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber tippen'**
+  String get gesucht_ohne;
+
+  /// No description provided for @gesucht_wegsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht hinsehen!'**
+  String get gesucht_wegsehen;
+
+  /// No description provided for @gesucht_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig!'**
+  String get gesucht_richtig;
+
+  /// No description provided for @gesucht_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get gesucht_weiter;
+
+  /// No description provided for @gesucht_zeitum.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit!'**
+  String get gesucht_zeitum;
+
+  /// No description provided for @gesucht_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{{n} Punkt} other{{n} Punkte}}'**
+  String gesucht_punkte(int n);
+
+  /// No description provided for @gesucht_treffer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Kein Treffer} one{Ein Treffer} other{{n} Treffer}}'**
+  String gesucht_treffer(int n);
+
+  /// No description provided for @gesucht_note_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Spurlos verschwunden. Kommt vor.'**
+  String get gesucht_note_0;
+
+  /// No description provided for @gesucht_note_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine erste heiße Spur.'**
+  String get gesucht_note_1;
+
+  /// No description provided for @gesucht_note_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf frischer Tat ertappt.'**
+  String get gesucht_note_2;
+
+  /// No description provided for @gesucht_note_3.
+  ///
+  /// In de, this message translates to:
+  /// **'So etwas sieht man auf dem Revier selten.'**
+  String get gesucht_note_3;
+
+  /// No description provided for @gesucht_note_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ganze Revier steht auf und klatscht.'**
+  String get gesucht_note_4;
+
+  /// No description provided for @gesucht_neubest.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Bestleistung in dieser Schublade!'**
+  String get gesucht_neubest;
+
+  /// No description provided for @gesucht_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt alles? Tippt an, was anders war.'**
+  String get gesucht_pruefen;
+
+  /// No description provided for @gesucht_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein einziger Begriff. Das war eine sehr ruhige Runde.'**
+  String get gesucht_nichts;
+
+  /// No description provided for @gesucht_eintragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Protokoll'**
+  String get gesucht_eintragen;
+
+  /// No description provided for @gesucht_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwischenstand'**
+  String get gesucht_stand;
+
+  /// No description provided for @gesucht_pause.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurze Pause'**
+  String get gesucht_pause;
+
+  /// No description provided for @gesucht_pause_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Uhr steht. Niemand guckt auf das Wort!'**
+  String get gesucht_pause_text;
+
+  /// No description provided for @gesucht_weiterspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter geht es'**
+  String get gesucht_weiterspielen;
+
+  /// No description provided for @gesucht_runde_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde beenden'**
+  String get gesucht_runde_aus;
+
+  /// No description provided for @gesucht_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgehängt!'**
+  String get gesucht_ende;
+
+  /// No description provided for @gesucht_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der neue Steckbrief hängt. Antippen zeigt ihn groß, von dort könnt ihr ihn verschicken.'**
+  String get gesucht_ende_text;
+
+  /// No description provided for @gesucht_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Spiel'**
+  String get gesucht_nochmal;
+
+  /// No description provided for @gesucht_steckbrief.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht'**
+  String get gesucht_steckbrief;
+
+  /// No description provided for @gesucht_wegen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{wegen auffälliger Unauffälligkeit} one{wegen eines einzigen Treffers} other{wegen {n} Treffern an einem Abend}}'**
+  String gesucht_wegen(int n);
+
+  /// No description provided for @gesucht_und.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} und {b}'**
+  String gesucht_und(String a, String b);
+
+  /// No description provided for @gesucht_alle_wir.
+  ///
+  /// In de, this message translates to:
+  /// **'Die ganze Bande'**
+  String get gesucht_alle_wir;
+
+  /// No description provided for @gesucht_spezialitaet.
+  ///
+  /// In de, this message translates to:
+  /// **'Spezialität: {fach}'**
+  String gesucht_spezialitaet(String fach);
+
+  /// No description provided for @gesucht_zuletzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt gesehen: {wo}'**
+  String gesucht_zuletzt(String wo);
+
+  /// No description provided for @gesucht_belohnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Belohnung'**
+  String get gesucht_belohnung;
+
+  /// No description provided for @gesucht_stempel.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf freiem Fuß'**
+  String get gesucht_stempel;
+
+  /// No description provided for @gesucht_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Steckbrief verschicken'**
+  String get gesucht_teilen;
+
+  /// No description provided for @gesucht_bande_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Klinkenputzer'**
+  String get gesucht_bande_0;
+
+  /// No description provided for @gesucht_bande_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Langfinger'**
+  String get gesucht_bande_1;
+
+  /// No description provided for @gesucht_bande_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Leisetreter'**
+  String get gesucht_bande_2;
+
+  /// No description provided for @gesucht_bande_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Spürnasen'**
+  String get gesucht_bande_3;
+
+  /// No description provided for @gesucht_bande_4.
+  ///
+  /// In de, this message translates to:
+  /// **'Plaudertaschen'**
+  String get gesucht_bande_4;
+
+  /// No description provided for @gesucht_bande_5.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachteulen'**
+  String get gesucht_bande_5;
+
+  /// No description provided for @gesucht_bande_6.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlitzohren'**
+  String get gesucht_bande_6;
+
+  /// No description provided for @gesucht_bande_7.
+  ///
+  /// In de, this message translates to:
+  /// **'Kichererbsen'**
+  String get gesucht_bande_7;
+
+  /// No description provided for @gesucht_umstellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anders spielen'**
+  String get gesucht_umstellen;
+
+  /// No description provided for @gesucht_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Handy an die Stirn, und alle anderen reden mit Händen und Füßen. Nicken heißt richtig, Kopf in den Nacken heißt weiter.'**
+  String get gesucht_zeile;
+
+  /// No description provided for @gesucht_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab zwei Leuten, ein Gerät'**
+  String get gesucht_marke;
+
+  /// No description provided for @gesucht_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein Steckbrief hängt schon} other{{n} Steckbriefe hängen schon}}'**
+  String gesucht_plakat_stand(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
