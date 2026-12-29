@@ -135,7 +135,7 @@ class _Maler extends CustomPainter {
         _stern(c, Offset(x, yy), b * 0.44, _rot);
         _stern(c, Offset(x, yy), b * 0.24, _messing);
       } else {
-        c.drawRRect(r, _voll(naechster && s.steht ? _rot : _tinte));
+        c.drawRRect(r, _voll(naechster && (s.kurbel == null ? s.steht : pos >= griff.schlag - 0.001) ? _rot : _tinte));
         c.drawRRect(r.deflate(5), _voll(const Color(0x33F1E5C8)));
       }
     }

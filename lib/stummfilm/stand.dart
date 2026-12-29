@@ -31,6 +31,9 @@ class Kinostand {
   bool get geduldig => _j['geduldig'] == true;
   bool get selbst => _j['selbst'] == true;
 
+  /// Eine Person kurbelt, eine spielt.
+  bool get zuZweit => _j['zuZweit'] == true;
+
   /// Wie viele Filme überhaupt begleitet wurden.
   int get filme => switch (_j['filme']) { final num n => n.toInt(), _ => 0 };
 
@@ -38,7 +41,7 @@ class Kinostand {
 
   void _setze(Map<String, Object?> neu) => _sichern?.call({..._j, ...neu});
 
-  void setze({int? stufe, bool? geduldig, bool? selbst}) => _setze({'stufe': ?stufe, 'geduldig': ?geduldig, 'selbst': ?selbst});
+  void setze({int? stufe, bool? geduldig, bool? selbst, bool? zuZweit}) => _setze({'stufe': ?stufe, 'geduldig': ?geduldig, 'selbst': ?selbst, 'zuZweit': ?zuZweit});
 
   void merkeFilm(String kennung, int sterne) => _setze({'sterne': {..._sterne, kennung: math.max(_sterne[kennung] ?? 0, sterne)}, 'filme': filme + 1});
 

@@ -19024,4 +19024,33 @@ class LDe extends L {
   @override
   String get abzeichen_reste_text =>
       'Spiel zu fünfundzwanzig Restefilmen Klavier.';
+
+  @override
+  String get kino_zuzweit => 'Zu zweit';
+
+  @override
+  String get kino_zuzweit_text =>
+      'Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.';
+
+  @override
+  String get kino_kurbel_los => 'Drehen!';
+
+  @override
+  String get kino_kurbel_schneller => 'Schneller!';
+
+  @override
+  String get kino_kurbel_ruhiger => 'Ruhiger!';
+
+  @override
+  String get kino_kurbel_gut => 'Genau so!';
+
+  @override
+  String get kino_kurbel_klemmt => 'Klemmt! Zurück!';
+
+  @override
+  String get kino_kurbel_tasten => 'Oder ↑ → ↓ ← im Kreis';
+
+  @override
+  String get kino_bruecke =>
+      'Der Film klemmt! Halten Sie den Saal bei Laune: links, rechts, links, rechts!';
 }

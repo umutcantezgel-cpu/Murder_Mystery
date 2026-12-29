@@ -18970,4 +18970,33 @@ class LEn extends L {
   @override
   String get abzeichen_reste_text =>
       'Play the piano for twenty-five films of leftovers.';
+
+  @override
+  String get kino_zuzweit => 'Two of you';
+
+  @override
+  String get kino_zuzweit_text =>
+      'One of you turns the crank, the other plays. And now and then the film jams.';
+
+  @override
+  String get kino_kurbel_los => 'Turn it!';
+
+  @override
+  String get kino_kurbel_schneller => 'Faster!';
+
+  @override
+  String get kino_kurbel_ruhiger => 'Easy now!';
+
+  @override
+  String get kino_kurbel_gut => 'Just like that!';
+
+  @override
+  String get kino_kurbel_klemmt => 'Jammed! Go back!';
+
+  @override
+  String get kino_kurbel_tasten => 'Or ↑ → ↓ ← in a circle';
+
+  @override
+  String get kino_bruecke =>
+      'The film\'s stuck! Keep the house happy: left, right, left, right!';
 }

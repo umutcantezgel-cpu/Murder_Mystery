@@ -30,7 +30,7 @@ import 'vorstellung.dart';
 
 /// Kurbel und Klavier (Route `/stummfilm`): die Mondschein-Lichtspiele, Wien 1928.
 class KinoSeite extends StatefulWidget {
-  const KinoSeite({super.key, this.los = false, this.programm, required this.zurueck});
+  const KinoSeite({super.key, this.los = false, this.zuZweit = false, this.programm, required this.zurueck});
 
   /// Für Bilder und Proben.
   final Kinoprogramm? programm;
@@ -38,6 +38,9 @@ class KinoSeite extends StatefulWidget {
   /// Gleich an den Abend, der als nächster dran ist.
   final bool los;
   final String zurueck;
+
+  /// Von der Abendkasse für zwei: Der Schalter steht dann schon richtig.
+  final bool zuZweit;
 
   @override
   State<KinoSeite> createState() => _KinoSeiteState();
@@ -60,6 +63,10 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
   void initState() {
     super.initState();
     _p = widget.programm;
+    if (widget.zuZweit) {
+      final k = context.read<MetaStore>().kino;
+      WidgetsBinding.instance.addPostFrameCallback((_) => k.setze(zuZweit: true));
+    }
     if (_p == null) hole(_lade);
   }
 
@@ -103,7 +110,7 @@ class _KinoSeiteState extends State<KinoSeite> with Inhaltholer<KinoSeite> {
 
   Vorstellung _vorstellung(List<Szene> szenen) {
     final k = context.read<MetaStore>().kino;
-    return Vorstellung(szenen: szenen, blaetter: _p!.blaetter, stufe: Stufe.alle[k.stufe - 1], geduldig: k.geduldig, selbst: k.selbst);
+    return Vorstellung(szenen: szenen, blaetter: _p!.blaetter, stufe: Stufe.alle[k.stufe - 1], geduldig: k.geduldig, selbst: k.selbst, zuZweit: k.zuZweit);
   }
 
   void _spieleReste(Restefilm film, String? tag) {
@@ -427,6 +434,7 @@ class _Einstellungen extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 8),
+            SendeSchalter(key: const ValueKey('kino-zuzweit'), titel: l.kino_zuzweit, text: l.kino_zuzweit_text, breit: breit, wert: k.zuZweit, onChanged: (v) => k.setze(zuZweit: v)),
             SendeSchalter(key: const ValueKey('kino-geduld'), titel: l.kino_geduld, text: l.kino_geduld_text, breit: breit, wert: k.geduldig, onChanged: (v) => k.setze(geduldig: v)),
             SendeSchalter(key: const ValueKey('kino-walze'), titel: l.kino_walze, text: l.kino_walze_text, breit: breit, wert: k.selbst, onChanged: (v) => k.setze(selbst: v)),
           ],

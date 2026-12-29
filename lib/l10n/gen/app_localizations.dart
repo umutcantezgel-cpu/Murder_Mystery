@@ -30628,6 +30628,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Spiel zu fünfundzwanzig Restefilmen Klavier.'**
   String get abzeichen_reste_text;
+
+  /// No description provided for @kino_zuzweit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit'**
+  String get kino_zuzweit;
+
+  /// No description provided for @kino_zuzweit_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.'**
+  String get kino_zuzweit_text;
+
+  /// No description provided for @kino_kurbel_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Drehen!'**
+  String get kino_kurbel_los;
+
+  /// No description provided for @kino_kurbel_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneller!'**
+  String get kino_kurbel_schneller;
+
+  /// No description provided for @kino_kurbel_ruhiger.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhiger!'**
+  String get kino_kurbel_ruhiger;
+
+  /// No description provided for @kino_kurbel_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so!'**
+  String get kino_kurbel_gut;
+
+  /// No description provided for @kino_kurbel_klemmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Klemmt! Zurück!'**
+  String get kino_kurbel_klemmt;
+
+  /// No description provided for @kino_kurbel_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Oder ↑ → ↓ ← im Kreis'**
+  String get kino_kurbel_tasten;
+
+  /// No description provided for @kino_bruecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Film klemmt! Halten Sie den Saal bei Laune: links, rechts, links, rechts!'**
+  String get kino_bruecke;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

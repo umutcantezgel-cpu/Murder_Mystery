@@ -6939,5 +6939,14 @@
   "abzeichen_lichtspiel": "You Could Hear a Pin Drop",
   "abzeichen_lichtspiel_text": "Play all twelve evenings with three stars.",
   "abzeichen_reste": "Leftovers for Dinner",
-  "abzeichen_reste_text": "Play the piano for twenty-five films of leftovers."
+  "abzeichen_reste_text": "Play the piano for twenty-five films of leftovers.",
+  "kino_zuzweit": "Two of you",
+  "kino_zuzweit_text": "One of you turns the crank, the other plays. And now and then the film jams.",
+  "kino_kurbel_los": "Turn it!",
+  "kino_kurbel_schneller": "Faster!",
+  "kino_kurbel_ruhiger": "Easy now!",
+  "kino_kurbel_gut": "Just like that!",
+  "kino_kurbel_klemmt": "Jammed! Go back!",
+  "kino_kurbel_tasten": "Or ↑ → ↓ ← in a circle",
+  "kino_bruecke": "The film's stuck! Keep the house happy: left, right, left, right!"
 }

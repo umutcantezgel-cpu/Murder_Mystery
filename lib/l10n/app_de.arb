@@ -17757,5 +17757,14 @@
   "abzeichen_lichtspiel": "Stecknadel im Saal",
   "abzeichen_lichtspiel_text": "Spiel alle zwölf Abende mit drei Sternen.",
   "abzeichen_reste": "Resteessen",
-  "abzeichen_reste_text": "Spiel zu fünfundzwanzig Restefilmen Klavier."
+  "abzeichen_reste_text": "Spiel zu fünfundzwanzig Restefilmen Klavier.",
+  "kino_zuzweit": "Zu zweit",
+  "kino_zuzweit_text": "Eine Person dreht die Kurbel, die andere spielt. Und manchmal klemmt der Film.",
+  "kino_kurbel_los": "Drehen!",
+  "kino_kurbel_schneller": "Schneller!",
+  "kino_kurbel_ruhiger": "Ruhiger!",
+  "kino_kurbel_gut": "Genau so!",
+  "kino_kurbel_klemmt": "Klemmt! Zurück!",
+  "kino_kurbel_tasten": "Oder ↑ → ↓ ← im Kreis",
+  "kino_bruecke": "Der Film klemmt! Halten Sie den Saal bei Laune: links, rechts, links, rechts!"
 }

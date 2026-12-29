@@ -342,7 +342,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(
       path: Routes.stummfilm,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(_woher(s), KinoSeite(los: s.uri.queryParameters['los'] == '1', zurueck: _woher(s)))),
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(_woher(s), KinoSeite(zuZweit: s.uri.queryParameters['zuzweit'] == '1', los: s.uri.queryParameters['los'] == '1', zurueck: _woher(s)))),
     ),
     GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(

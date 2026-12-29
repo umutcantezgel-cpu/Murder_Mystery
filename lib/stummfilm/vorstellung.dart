@@ -24,12 +24,15 @@ enum Regung { still, lacht, staunt, unruhig, klatscht }
 
 /// Ein Film von der ersten bis zur letzten Szene, mit dir am Klavier.
 class Vorstellung extends ChangeNotifier implements Kinoohr {
-  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false});
+  Vorstellung({required this.szenen, required this.blaetter, required this.stufe, this.geduldig = false, this.selbst = false, this.stumm = false, bool zuZweit = false}) : kurbel = zuZweit ? Kurbel() : null;
 
   final List<Szene> szenen;
   final Map<String, Blatt> blaetter;
   final Stufe stufe;
   final bool geduldig, selbst;
+
+  /// Zu zweit: Jemand dreht, jemand spielt.
+  final Kurbel? kurbel;
 
   /// Für Proben: kein Klang.
   final bool stumm;
@@ -90,7 +93,7 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
     final b = pult[i];
     _ton('blatt');
     _publikum = publikum;
-    werk = Spielwerk(Partie(szene, b, stufe), this, geduldig: geduldig, selbst: selbst, publikum: math.max(0.35, _publikum * 0.7 + 0.18));
+    werk = Spielwerk(Partie(szene, b, stufe), this, geduldig: geduldig, selbst: selbst, kurbel: kurbel?..ruhe(), hakt: nr > 0, publikum: math.max(0.35, _publikum * 0.7 + 0.18));
     _urteil = false;
     akt = Akt.spielt;
     notifyListeners();
@@ -159,6 +162,16 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
     _ton(ton, laut: laut);
   }
 
+  /// Um so viele Umdrehungen gedreht.
+  void drehe(double um) {
+    if (!pause && akt == Akt.spielt) kurbel?.drehe(um);
+  }
+
+  /// Die Kurbel mit Tasten: 0 oben, 1 rechts, 2 unten, 3 links.
+  void richtung(int wohin) {
+    if (!pause && akt == Akt.spielt) kurbel?.richtung(wohin);
+  }
+
   void druecke(int bahn) {
     if (pause) return;
     gedrueckt.add(bahn);
@@ -217,7 +230,16 @@ class Vorstellung extends ChangeNotifier implements Kinoohr {
 
   @override
   void weiter() {
+    kurbel?.lassLos();
     _ton('kino_an');
+    notifyListeners();
+  }
+
+  @override
+  void klemmt() {
+    regung = Regung.unruhig;
+    regungSeit = zeit;
+    _ton('kino_klebt', laut: 0.9);
     notifyListeners();
   }
 }
