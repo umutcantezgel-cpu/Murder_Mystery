@@ -297,7 +297,8 @@
   "blue_palm": {"w_portier": ["michael", 0.5], "w_agent": ["charles", -2.5], "w_wache": ["eponine", -1], "w_koch": ["george", -1]},
   "sendeschluss": {"w_pfoertner": ["george", -3], "w_technik": ["anna", 0], "w_koechin": ["fantine", -2], "w_loescher": ["paul", -0.5]},
   "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
-  "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
+  "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]},
+  "zartbitter": {"w_balduin": ["paul", -2.5], "w_kutscher": ["charles", -1.5], "w_dame": ["mary", -2], "w_traum": ["mary", -2], "w_pack": ["fantine", -1]}
  },
  "ohrenzeuge": {"poldi": ["michael", -2, "nah"], "ida": ["vera", -1.5, "nah"]},
  "post": {

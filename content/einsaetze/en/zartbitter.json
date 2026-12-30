@@ -1,0 +1,1442 @@
+{
+ "haus": {
+  "titel": "Half a recipe",
+  "text": "An old moulder has forgotten his most famous chocolate. Three nights in a chocolate factory where someone else is walking about in socks as well."
+ },
+ "einsaetze": [
+  {
+   "titel": "Number seventeen",
+   "untertitel": "Look for the recipe of a chocolate that is no longer made",
+   "auftrag": [
+    "Anton Rübsam used to mould chocolates in this factory. His most famous one was the rosehip heart, and old people still talk about it today. Sunday is his wedding anniversary, and he would like to give his Anna exactly such a heart.",
+    "Only he has forgotten how it is done. Find the card with the recipe and the old mould. But quietly: if he asks for it himself, the whole town will know by noon, and Anna first of all."
+   ],
+   "start": [
+    4.5,
+    20.5
+   ],
+   "ausgang": "am_tor",
+   "zeit": 290,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_balduin",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#8a4b2a",
+      "skin": "#efc4a6",
+      "hair": "#8d8781",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+      "feature": "Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        27.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        22.5,
+        16.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        16.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        20.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        4.5,
+        15.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_kutscher",
+     "name": "The coachman",
+     "look": {
+      "coat": "#34475a",
+      "skin": "#dba987",
+      "hair": "#2f2620",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Kutscherjacke, Pelzstiefel, Handschuhe",
+      "feature": "Rote Nase und ein sehr langer Schal"
+     },
+     "start": [
+      27.5,
+      20.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "sorten",
+     "titel": "Look it up in the book of varieties",
+     "name": "The book of varieties",
+     "ort": "buecherregal",
+     "art": "ansehen",
+     "was": "buch",
+     "farbe": "6B3B24",
+     "text": "“Rosehip heart. Number seventeen. Invented by A. Rübsam. Very popular, very sticky.” The cards for the old varieties are in the sample room, behind the timetables. Nobody would look for anything sweet there."
+    },
+    {
+     "id": "kartei",
+     "titel": "Open the card box in the sample room",
+     "name": "The card box behind the timetables",
+     "ort": "fahrplanschrank",
+     "art": "handgriff",
+     "nach": [
+      "sorten"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "zb1_kasten",
+       "titel": "The card box",
+       "auftrag": "A small lock. Lift the pins until they click.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The old varieties",
+       "auftrag": "Sixteen, seventeen, eighteen. Where is it?",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "zettel",
+         "was": "zettel",
+         "x": 52,
+         "y": 56,
+         "name": "A slip instead of the card",
+         "text": "“Borrowed. Coming back. A.” That is all it says.",
+         "gross": 1.3,
+         "dreh": -6
+        },
+        {
+         "id": "schokolade",
+         "was": "fingerabdruck",
+         "x": 78,
+         "y": 34,
+         "name": "A sweet thumb",
+         "text": "Somebody had chocolate on their fingers. In this place that hardly narrows it down.",
+         "sicht": "lampe",
+         "farbe": "5A3420",
+         "noetig": false
+        }
+       ],
+       "dinge": [
+        {
+         "was": "karteikarte",
+         "x": 50,
+         "y": 54,
+         "lose": true,
+         "ueber": "zettel",
+         "gross": 1.2,
+         "dreh": 4,
+         "text": "Number eighteen: mustard brittle. “Never again,” it says underneath."
+        },
+        {
+         "was": "karteikarte",
+         "x": 22,
+         "y": 32,
+         "dreh": -10,
+         "farbe": "E4D4C0",
+         "text": "Number sixteen: violet coins. “Good against aunts.”"
+        },
+        {
+         "was": "karteikarte",
+         "x": 26,
+         "y": 72,
+         "dreh": 14,
+         "farbe": "D9DCC4",
+         "text": "Number nine: The Double Willibald. Nobody remembers who that was."
+        },
+        {
+         "was": "silberpapier",
+         "x": 76,
+         "y": 70,
+         "dreh": 22
+        },
+        {
+         "was": "kruemel",
+         "x": 60,
+         "y": 84
+        },
+        {
+         "was": "bleistift",
+         "x": 78,
+         "y": 18,
+         "dreh": 80
+        }
+       ],
+       "rahmen": "kiste",
+       "grundfarbe": "6A4A30"
+      }
+     ],
+     "was": "zettel",
+     "text": "Number sixteen is there. Number eighteen is there too. Between them is a slip: “Borrowed. Coming back. A.” Somebody was quicker than you, and that somebody has manners.",
+     "wahl": {
+      "frage": "What do you do with the slip?",
+      "optionen": [
+       {
+        "id": "zb_frage",
+        "text": "Write a question underneath",
+        "folge": "“When, roughly?” you write. There has to be some courtesy among people who stand about in factories at night."
+       },
+       {
+        "id": "zb_zettel",
+        "text": "Take it with you",
+        "folge": "You pocket it. Perhaps Anton knows the writing. The gap between sixteen and eighteen looks very empty now."
+       }
+      ]
+     }
+    },
+    {
+     "id": "form",
+     "titel": "Find the old mould in the moulding hall",
+     "name": "The shelf of rabbit moulds",
+     "ort": "formenregal_2",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Behind the rabbits",
+       "auftrag": "Push the rabbits aside. What is behind them?",
+       "grund": "regal",
+       "funde": [
+        {
+         "id": "form",
+         "was": "herzform",
+         "x": 62,
+         "y": 58,
+         "name": "The heart mould",
+         "text": "Copper, heavy, and not a speck of dust. Something is scratched on the inside.",
+         "gross": 1.4
+        }
+       ],
+       "dinge": [
+        {
+         "was": "hasenform",
+         "x": 62,
+         "y": 58,
+         "lose": true,
+         "ueber": "form",
+         "gross": 1.2,
+         "text": "A rabbit. It looks as if it had been expecting you."
+        },
+        {
+         "was": "hasenform",
+         "x": 24,
+         "y": 30,
+         "lose": true,
+         "dreh": -4
+        },
+        {
+         "was": "hasenform",
+         "x": 40,
+         "y": 58,
+         "lose": true
+        },
+        {
+         "was": "osterei",
+         "x": 78,
+         "y": 30,
+         "farbe": "D9A5B4",
+         "text": "For Easter. They plan well ahead here."
+        },
+        {
+         "was": "osterei",
+         "x": 86,
+         "y": 82,
+         "farbe": "9FC2D6"
+        },
+        {
+         "was": "schachtel",
+         "x": 26,
+         "y": 84
+        },
+        {
+         "was": "spinnwebe",
+         "x": 90,
+         "y": 12
+        }
+       ],
+       "grundfarbe": "5A3A28"
+      }
+     ],
+     "was": "herzform",
+     "text": "Inside the mould it says, tiny and back to front: “Dip three times. Wait one song in between.” That is the shell. There is not a word about a filling. And somebody has washed the mould quite recently."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "loeffelbrett",
+     "was": "fahrkarte",
+     "name": "Two tickets to the seaside",
+     "text": "There and back, for two. On the back someone has pencilled: “Next year for certain.” The ink of the stamp turned brown long ago."
+    },
+    {
+     "id": "f2",
+     "ort": "salontisch",
+     "was": "kruemel",
+     "name": "Crumbs in a row",
+     "text": "Someone has sorted them by size. Night watches are long."
+    },
+    {
+     "id": "f3",
+     "ort": "zuckerkiste",
+     "was": "zinnsoldat",
+     "name": "A tin soldier in the sugar",
+     "text": "He stands in sugar up to his belt and looks very determined. The base says: “Polar explorer”."
+    }
+   ],
+   "verstecke": {
+    "schneemann": "Behind the snowman",
+    "schneehaufen": "Behind the heap of snow",
+    "schokokessel": "Inside the empty copper kettle",
+    "kakaosaecke": "Behind the sacks of cocoa",
+    "laufband_2": "Under the conveyor belt"
+   },
+   "geraete": {
+    "dampfpfeife": {
+     "tun": "Pull the steam whistle",
+     "weite": 13,
+     "klang": "els_pfiff"
+    },
+    "rechenmaschine": {
+     "tun": "Crank the adding machine",
+     "weite": 9,
+     "klang": "klingel_alt"
+    }
+   },
+   "aus": [
+    "flurlampe_2"
+   ],
+   "ende": {
+    "gut": "Anton turns the mould to the light and goes very quiet. “Dip three times,” he says. “That was me.” Then you tell him about the slip. “A.,” he says. “That is me as well. But it was not me.”",
+    "gesehen": "Since today the night watchman has been singing two more verses, just to be safe. Anton turns the mould to the light. “Dip three times. That was me.” Then you tell him about the slip. “A.,” he says. “That is me as well. But it was not me.”"
+   },
+   "id": "zartbitter_1",
+   "nr": 1
+  },
+  {
+   "titel": "The pan is still warm",
+   "untertitel": "Cook a filling that is not written down anywhere",
+   "auftrag": [
+    "Anton can do the shell again. Not the filling. “Red,” he says, “and somehow like winter.” That is all there is.",
+    "So it will have to be tried out. Fetch rosehip jam from the cold room and vanilla from the store, and cook a panful in the test kitchen. And look in the card box to see whether A. has been in touch."
+   ],
+   "start": [
+    5.5,
+    20.5
+   ],
+   "ausgang": "am_tor",
+   "zeit": 360,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_balduin",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#8a4b2a",
+      "skin": "#efc4a6",
+      "hair": "#8d8781",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+      "feature": "Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart"
+     },
+     "start": [
+      16.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        27.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        16.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        22.5,
+        14.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        15.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        10.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_dame",
+     "name": "Someone in a headscarf",
+     "look": {
+      "coat": "#7a3f55",
+      "skin": "#f0cdb6",
+      "hair": "#b9b2ac",
+      "hat": "kopftuch",
+      "headColor": "#e9dcc0",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Weinroter Wintermantel, Kopftuch mit Punkten, dicke Socken",
+      "feature": "Ein Henkelkorb am Arm"
+     },
+     "start": [
+      15.5,
+      16.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        6.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        16.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.0
+    },
+    {
+     "id": "w_kutscher",
+     "name": "The coachman",
+     "look": {
+      "coat": "#34475a",
+      "skin": "#dba987",
+      "hair": "#2f2620",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Kutscherjacke, Pelzstiefel, Handschuhe",
+      "feature": "Rote Nase und ein sehr langer Schal"
+     },
+     "start": [
+      24.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        28.5,
+        20.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "verschlossen": {
+    "versuch_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "zb2_kueche",
+      "titel": "The test kitchen",
+      "auftrag": "A kitchen lock. It is a little sticky.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Locked. You can also get in through the marble hall, only there is someone in there just now."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "antwort",
+     "titel": "See whether A. has answered",
+     "name": "The card box",
+     "ort": "fahrplanschrank",
+     "art": "ansehen",
+     "wenn": "zb_frage",
+     "was": "zettel",
+     "text": "Under your question there is now an answer: “By Sunday. Please don’t rush me. A.” Beside it is a tiny red stain. It smells of rosehip."
+    },
+    {
+     "id": "antwort2",
+     "titel": "Look in the card box",
+     "name": "The card box",
+     "ort": "fahrplanschrank",
+     "art": "ansehen",
+     "wenn": "!zb_frage",
+     "was": "zettel",
+     "text": "There is a new slip, and it is a little hurt: “Who on earth takes a slip? It was only a slip! Until Sunday. A.” Beside it is a tiny red stain. It smells of rosehip."
+    },
+    {
+     "id": "mus",
+     "titel": "Fetch the rosehip jam from the cold room",
+     "name": "The table of cooling trays",
+     "ort": "kuehltisch",
+     "art": "nehmen",
+     "was": "einmachglas",
+     "farbe": "B4321E",
+     "text": "A big jar, right at the back under the trays. The frost on the lid is already smudged, and exactly three spoonfuls are missing from the top. You are not the first guest tonight."
+    },
+    {
+     "id": "vanille",
+     "titel": "Fetch a vanilla pod from the cocoa store",
+     "name": "The vanilla cupboard",
+     "ort": "vanilleschrank",
+     "art": "nehmen",
+     "was": "zimtstange",
+     "farbe": "3A2217",
+     "text": "A list hangs inside. Whoever takes something signs for it. The last line says: “One pod. Sorry. A.” Underneath you write: “Another one. Also sorry.”"
+    },
+    {
+     "id": "kochen",
+     "titel": "Cook a trial batch in the test kitchen",
+     "name": "The small stove",
+     "ort": "versuchsherd",
+     "art": "handgriff",
+     "nach": [
+      "mus",
+      "vanille"
+     ],
+     "szenen": [
+      {
+       "handgriff": "kochen",
+       "id": "zb2_fuellung",
+       "gefaess": "topf",
+       "ort": "kueche",
+       "feuer": true,
+       "titel": "Red, and somehow like winter",
+       "auftrag": "Cook a filling. What goes in first, what goes in last?",
+       "anfang": "The pan on the stove is still warm. That was not you.",
+       "schritte": [
+        {
+         "id": "mus",
+         "tat": "hinein",
+         "name": "Rosehip jam",
+         "text": "All the jam into the warm pan.",
+         "gut": "It bubbles once, very quietly. Everybody in this house seems to be considerate."
+        },
+        {
+         "id": "ruehren",
+         "tat": "ruehren",
+         "runden": 7,
+         "text": "Stir until it is smooth.",
+         "gut": "Smooth as velvet. Red is right, at any rate."
+        },
+        {
+         "id": "honig",
+         "tat": "giessen",
+         "runden": 3,
+         "name": "Honey",
+         "text": "A long spoonful of honey into the smooth jam.",
+         "gut": "It sinks in and comes up again golden.",
+         "frueh": "The honey sits down on the lumps and stays there. Stir it smooth first."
+        },
+        {
+         "id": "vanille",
+         "tat": "hinein",
+         "runden": 2,
+         "name": "Vanilla",
+         "text": "The pod after it, once it is sweet.",
+         "gut": "Now it smells the way a warm hat feels.",
+         "frueh": "It is still sour. The vanilla pulls a face."
+        },
+        {
+         "id": "salz",
+         "tat": "streuen",
+         "name": "Salt",
+         "text": "A pinch of salt to finish.",
+         "gut": "A pinch. It is almost there, what Anton meant. Almost.",
+         "frueh": "Salt has the last word. The others must finish speaking first."
+        }
+       ],
+       "tipps": [
+        {
+         "text": "First there has to be something in the pan that can be stirred."
+        },
+        {
+         "text": "Smooth, then sweet, then the vanilla. The salt comes last."
+        }
+       ],
+       "rufe": [
+        {
+         "id": "eile",
+         "text": "A red splash lands on the wall. Next to another red splash."
+        },
+        {
+         "id": "erst",
+         "text": "There are still lumps in it. Stir first."
+        },
+        {
+         "id": "brennt",
+         "text": "It is catching. If anyone smells that, the whole night shift will be here."
+        }
+       ]
+      }
+     ],
+     "was": "herzpraline",
+     "text": "On the outside your heart is a dream. On the inside it tastes like jam that has lost its way. Something is missing, and it is not in any cupboard."
+    },
+    {
+     "id": "korb",
+     "titel": "Take a look in the basket beside it",
+     "name": "The basket of failed chocolates",
+     "ort": "pralinenkorb",
+     "art": "ansehen",
+     "nach": [
+      "kochen"
+     ],
+     "was": "fleck",
+     "farbe": "B4321E",
+     "text": "Eleven red blobs lie in it, all from tonight. You try one, and it tastes exactly like winter. Only not one of them has a shell. Somebody can do everything Anton can’t, and nothing of what he can.",
+     "wahl": {
+      "frage": "What do you leave here?",
+      "optionen": [
+       {
+        "id": "zb_herz",
+        "text": "Leave an empty shell beside them",
+        "folge": "You mould one more heart and leave it hollow. It is a question, only made of chocolate."
+       },
+       {
+        "id": "zb_glanz",
+        "text": "Polish everything and vanish",
+        "folge": "You polish the stove until it shines. Nobody has ever polished the stove here. That will be noticed."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "schneemann",
+     "was": "brille",
+     "name": "Spectacles in the snow",
+     "text": "The night watchman has been looking for them since Tuesday. That explains why he greets the snowman with “Good evening, sir”."
+    },
+    {
+     "id": "f2",
+     "ort": "nikolausregal",
+     "was": "nikolaus",
+     "name": "A St Nicholas with a neckerchief",
+     "text": "Someone has tied a bit of ribbon round his neck. In a cold room that is only sensible."
+    },
+    {
+     "id": "f3",
+     "ort": "walzwerk",
+     "was": "knopf",
+     "name": "A very flat button",
+     "text": "It got into the rolling mill. Now it is as big as a saucer and as thin as an excuse.",
+     "farbe": "B08A4A"
+    }
+   ],
+   "verstecke": {
+    "schneehaufen": "Behind the heap of snow",
+    "schokokessel": "Inside the empty copper kettle",
+    "kakaosaecke": "Behind the sacks of cocoa",
+    "laufband_2": "Under the conveyor belt",
+    "tafel_2": "Under the long table"
+   },
+   "geraete": {
+    "dampfpfeife": {
+     "tun": "Pull the steam whistle",
+     "weite": 13,
+     "klang": "els_pfiff"
+    },
+    "rechenmaschine": {
+     "tun": "Crank the adding machine",
+     "weite": 9,
+     "klang": "klingel_alt"
+    }
+   },
+   "ende": {
+    "gut": "“Eleven without a shell?” says Anton. “Who on earth does a thing like that?” Then he has to sneeze. There is a red stain on his handkerchief, and it smells of rosehip. “Anna gave me that this morning,” he says. You decide to say nothing.",
+    "gesehen": "A sign now hangs on the gate: “Cooking by daylight only, please.” Anton reads it and has to sneeze. There is a red stain on his handkerchief, and it smells of rosehip. “Anna gave me that this morning,” he says. You decide to say nothing."
+   },
+   "id": "zartbitter_2",
+   "nr": 2
+  },
+  {
+   "titel": "As long as one song",
+   "untertitel": "Bring two half recipes into the same kitchen",
+   "auftrag": [
+    "Yesterday Anna Rübsam stood at your door, with her headscarf and her basket. She only remembers the filling, and she is ashamed. Anton only remembers the shell, and he is ashamed too. Both have begged you not to say a word to the other.",
+    "So you say nothing. You write it down. Fetch Anna’s note from the packing room, put both halves together and leave them in the test kitchen. At midnight they will both go there. Each believes that someone who knows the recipe is waiting. And that is quite true."
+   ],
+   "start": [
+    6.5,
+    20.5
+   ],
+   "ausgang": "am_tor",
+   "zeit": 430,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_balduin",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#8a4b2a",
+      "skin": "#efc4a6",
+      "hair": "#8d8781",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+      "feature": "Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart"
+     },
+     "start": [
+      10.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        28.5,
+        16.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        24.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_pack",
+     "name": "The head packer",
+     "look": {
+      "coat": "#5d6b3f",
+      "skin": "#e9c3a4",
+      "hair": "#4a3526",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Olivgrünes Kleid mit weißer Schürze, aufgekrempelte Ärmel",
+      "feature": "Ein Bleistift hinter jedem Ohr"
+     },
+     "start": [
+      27.5,
+      6.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        4.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        6.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        27.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        4.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        27.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_dame",
+     "name": "Someone in a headscarf",
+     "look": {
+      "coat": "#7a3f55",
+      "skin": "#f0cdb6",
+      "hair": "#b9b2ac",
+      "hat": "kopftuch",
+      "headColor": "#e9dcc0",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Weinroter Wintermantel, Kopftuch mit Punkten, dicke Socken",
+      "feature": "Ein Henkelkorb am Arm"
+     },
+     "start": [
+      17.5,
+      16.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        17.5,
+        16.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "!zb_herz",
+     "tempo": 1.0
+    },
+    {
+     "id": "w_traum",
+     "name": "Anna, a little too early",
+     "look": {
+      "coat": "#7a3f55",
+      "skin": "#f0cdb6",
+      "hair": "#b9b2ac",
+      "hat": "kopftuch",
+      "headColor": "#e9dcc0",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Weinroter Wintermantel, Kopftuch mit Punkten, dicke Socken",
+      "feature": "Ein Henkelkorb am Arm"
+     },
+     "start": [
+      21.5,
+      14.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "zb_herz"
+    },
+    {
+     "id": "w_kutscher",
+     "name": "The coachman",
+     "look": {
+      "coat": "#34475a",
+      "skin": "#dba987",
+      "hair": "#2f2620",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Kutscherjacke, Pelzstiefel, Handschuhe",
+      "feature": "Rote Nase und ein sehr langer Schal"
+     },
+     "start": [
+      19.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        27.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        19.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "pack_tuer": {
+     "schluessel": "packschluessel",
+     "text": "Locked. The keys are in the gatehouse, all of them together."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Find the key to the packing room",
+     "name": "The key cupboard",
+     "ort": "schluesselbrett",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Nothing but keys",
+       "auftrag": "The one for the packing room wears a bow. Of course.",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 66,
+         "y": 64,
+         "name": "The packing room key",
+         "text": "A bow of gift ribbon. Tied twice, very neat.",
+         "gross": 1.3,
+         "dreh": 24,
+         "farbe": "C9A24A"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "schal",
+         "x": 64,
+         "y": 62,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.5,
+         "farbe": "7A4A2E",
+         "text": "A woollen scarf. It smells of sweet buns."
+        },
+        {
+         "was": "schluesselbund",
+         "x": 28,
+         "y": 30,
+         "text": "The tag says: “All the others”."
+        },
+        {
+         "was": "schluessel",
+         "x": 78,
+         "y": 26,
+         "dreh": -40,
+         "farbe": "8A8D92",
+         "text": "“Cellar. We have none.”"
+        },
+        {
+         "was": "schluessel",
+         "x": 24,
+         "y": 72,
+         "dreh": 60,
+         "farbe": "9A7A4A",
+         "text": "“Not this one.” The tag gives away no more."
+        },
+        {
+         "was": "streichholzschachtel",
+         "x": 46,
+         "y": 86,
+         "dreh": 8
+        },
+        {
+         "was": "anhaenger",
+         "x": 48,
+         "y": 22
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "4A3A2C"
+      }
+     ],
+     "gibt": "packschluessel",
+     "gibtName": "Packing room key",
+     "was": "schluessel",
+     "farbe": "C9A24A",
+     "text": "It was between “Cellar, we have none” and “Not this one”. You take it, bow and all."
+    },
+    {
+     "id": "karte",
+     "titel": "See whether card seventeen is back",
+     "name": "The card box",
+     "ort": "fahrplanschrank",
+     "art": "ansehen",
+     "was": "karteikarte",
+     "text": "Number seventeen is back in its place. “Rosehip heart,” it says. “Shell: ask Anton. Filling: ask Anna.” It never said more than that. So all anyone had to do was ask."
+    },
+    {
+     "id": "haelfte",
+     "titel": "Find Anna’s note in the packing room",
+     "name": "The shelf of wrapping paper",
+     "ort": "packregal",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Behind the wrapping paper",
+       "auftrag": "This is where Anna used to tie bows.",
+       "grund": "regal",
+       "funde": [
+        {
+         "id": "zettel",
+         "was": "zettel",
+         "x": 38,
+         "y": 58,
+         "name": "Anna’s half",
+         "text": "A round hand, stuck to the back of the shelf. With rosehip jam.",
+         "gross": 1.2,
+         "dreh": 5
+        }
+       ],
+       "dinge": [
+        {
+         "was": "silberpapier",
+         "x": 38,
+         "y": 58,
+         "lose": true,
+         "ueber": "zettel",
+         "gross": 1.7
+        },
+        {
+         "was": "seidenpapier",
+         "x": 70,
+         "y": 58,
+         "lose": true,
+         "gross": 1.4
+        },
+        {
+         "was": "schachtel",
+         "x": 22,
+         "y": 30,
+         "lose": true,
+         "farbe": "B8565A"
+        },
+        {
+         "was": "schachtel",
+         "x": 52,
+         "y": 30,
+         "lose": true,
+         "farbe": "6A8A9A"
+        },
+        {
+         "was": "hutschleife",
+         "x": 80,
+         "y": 30,
+         "farbe": "C04A5A",
+         "text": "A bow with four ears. Showing off."
+        },
+        {
+         "was": "schere",
+         "x": 24,
+         "y": 84,
+         "dreh": 80
+        },
+        {
+         "was": "garnrolle",
+         "x": 64,
+         "y": 84,
+         "farbe": "C04A5A"
+        },
+        {
+         "was": "hagebutte",
+         "x": 82,
+         "y": 84,
+         "text": "A sprig of rosehips, quite dry. It has been here a very long time."
+        }
+       ],
+       "grundfarbe": "6A5030"
+      }
+     ],
+     "was": "zettel",
+     "text": "“Stir for as long as he whistles. When it goes quiet, fill. Not before!” So that is what was missing. It was not in any cupboard, because it stood at the other table and whistled."
+    },
+    {
+     "id": "rezept",
+     "titel": "Put both halves together in the marble hall",
+     "name": "The marble table",
+     "ort": "marmortisch",
+     "art": "handgriff",
+     "nach": [
+      "karte",
+      "haelfte"
+     ],
+     "szenen": [
+      {
+       "handgriff": "haelften",
+       "id": "zb3_rezept",
+       "saat": 17,
+       "titel": "Two half recipes",
+       "auftrag": "Lay Anton’s lines against Anna’s. Then switch on the light.",
+       "anfang": "On the left is what Anton still knows. On the right is what Anna still knows.",
+       "falsch": "That would make a chocolate, but not a good one. Where the light shows, something else belongs.",
+       "ganz": "It fits, line by line. For thirty-five years the two of them have been forgetting the same recipe, only each a different piece.",
+       "paare": [
+        {
+         "links": "While he dips the mould,",
+         "rechts": "she warms the jam, but only a little."
+        },
+        {
+         "links": "For as long as he whistles his song,",
+         "rechts": "she stirs, and keeps in time."
+        },
+        {
+         "links": "As soon as it goes quiet,",
+         "rechts": "she fills the heart to the brim."
+        },
+        {
+         "links": "The first heart never goes to a customer,",
+         "rechts": "it is always eaten by the other one."
+        }
+       ]
+      }
+     ],
+     "was": "karteikarte",
+     "text": "Now it is all on the card. It is not really a recipe for a chocolate. It is a recipe for two people in a kitchen."
+    },
+    {
+     "id": "hinlegen",
+     "titel": "Leave the card in the test kitchen",
+     "name": "The table with the little pans",
+     "ort": "versuchstisch",
+     "art": "legen",
+     "nach": [
+      "rezept"
+     ],
+     "was": "hagebutte",
+     "text": "You lean the card against the pan, add a sprig of rosehips and put two stools side by side. Far away the night watchman is singing. You know the song by now. He learned it from a man who always whistled it over his moulds."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "medaillenschrank",
+     "was": "pokal",
+     "name": "A very small cup",
+     "text": "It is an egg cup. Someone has engraved it: “Third place at breakfast”. The big cups beside it look a little embarrassed."
+    },
+    {
+     "id": "f2",
+     "ort": "farbregal",
+     "was": "pinsel",
+     "name": "A brush with a single hair",
+     "text": "It is used to give the marzipan hedgehogs their eyelashes. You have to hold your breath for it, and so does the hedgehog."
+    },
+    {
+     "id": "f3",
+     "ort": "handkarren",
+     "was": "schachtel",
+     "name": "A parcel without a name",
+     "text": "“For the one who always shuts the doors at night.” That is the head packer’s writing. So boxes are not the only thing she keeps an eye on.",
+     "farbe": "B8565A"
+    }
+   ],
+   "verstecke": {
+    "schneemann": "Behind the snowman",
+    "schneehaufen": "Behind the heap of snow",
+    "schokokessel": "Inside the empty copper kettle",
+    "kakaosaecke": "Behind the sacks of cocoa",
+    "laufband_2": "Under the conveyor belt",
+    "packtisch": "Under the packing table",
+    "tafel_2": "Under the long table"
+   },
+   "geraete": {
+    "dampfpfeife": {
+     "tun": "Pull the steam whistle",
+     "weite": 13,
+     "klang": "els_pfiff"
+    },
+    "rechenmaschine": {
+     "tun": "Crank the adding machine",
+     "weite": 9,
+     "klang": "klingel_alt"
+    },
+    "pfoertnertisch": {
+     "tun": "Make the telephone ring",
+     "weite": 10,
+     "verzug": 6,
+     "klang": "telefon"
+    }
+   },
+   "ende": {
+    "gut": "On Sunday a box stands at your door, with two hearts in it. In the Rübsams’ kitchen somebody is whistling. “Thirty-five years,” says Anna, “and you never asked what was inside.” “And you never asked what was around it,” says Anton. Then it goes quiet, and she fills.",
+    "gesehen": "The night watchman saw you. Then he saw the two of them in the kitchen, and went on his way on tiptoe. On Sunday a box stands at your door, with three hearts in it. One is for him, says the note. He has taken such good care of the song."
+   },
+   "id": "zartbitter_3",
+   "nr": 3
+  }
+ ]
+}
