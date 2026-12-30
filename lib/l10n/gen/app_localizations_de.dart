@@ -28919,6 +28919,26 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_nachstellen_auftrag =>
+      'Spiel jedes Geständnis nach und sieh hin, was geschieht.';
+
+  @override
+  String get handgriff_nachstellen_anfang =>
+      'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.';
+
+  @override
+  String get handgriff_nachstellen_zurueck =>
+      'Losgelassen rutscht alles wieder zurück. Halt durch.';
+
+  @override
+  String get handgriff_nachstellen_tipp =>
+      'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.';
+
+  @override
+  String get handgriff_nachstellen_tippdauer =>
+      'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.';
+
+  @override
   String get handgriff_zustellen_auftrag =>
       'Klingle an jeder Tür und such den Stempel, der dazu passt.';
 

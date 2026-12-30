@@ -122,6 +122,9 @@ enum HandgriffArt {
   /// Als Briefträger klingeln, hinsehen, was geschieht, und den Stempel suchen, der das ohne Worte sagt (`zustellen_spiel.dart`).
   zustellen,
 
+  /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
+  nachstellen,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

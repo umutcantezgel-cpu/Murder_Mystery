@@ -49,6 +49,7 @@ import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
+import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/zuzweit_spiel.dart';
@@ -378,6 +379,22 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('nachstellen')) {
+      final s = NachstellSpiel(szene), grund = '$stufe $saat';
+      expect(s.leute.where((g) => g.art.geht), hasLength(1), reason: grund);
+      expect({for (final g in s.leute) g.art}, hasLength(s.leute.length), reason: grund);
+      expect({for (final g in s.leute) g.name}, hasLength(s.leute.length), reason: grund);
+      for (final g in s.leute) {
+        expect([g.sagt, g.grund, g.ende, if (!g.art.dauert) g.leise, if (g.art.weckt < 1 && !g.art.dauert) g.laut].every((x) => x.isNotEmpty && !x.contains('{')), isTrue, reason: '$grund ${g.art}');
+      }
+      for (var i = 0; i < 8000 && !s.fertig; i++) {
+        final a = s.dran.art;
+        if (s.lage == Nachstellage.bereit) s.halte((_) {});
+        if (s.lage == Nachstellage.haelt && !a.dauert && s.kraft >= (a.geht ? (a.wirft + (a.weckt < 1 ? a.weckt : 1)) / 2 : (s.dran.sahLeise || !a.leise ? 0.9 : 0.2))) s.lasse((_) {});
+        s.schritt(0.05, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete, s.leute.where((g) => g.wahr).length), (true, 3, 1), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('zustellen')) {
       final s = ZustellSpiel(szene), grund = '$stufe $saat';

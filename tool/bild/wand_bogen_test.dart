@@ -213,6 +213,9 @@ import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/bild/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/nachstellen.dart';
+import 'package:mordakte/handgriffe/nachstellen.dart';
+import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zustellen.dart';
 import 'package:mordakte/handgriffe/zustellen.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
@@ -1896,6 +1899,48 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'nachstellen') {
+        final zustand = t.state(find.byType(Nachstellen)) as dynamic, spiel = zustand.spiel as NachstellSpiel, plan = zustand.plan as Nachstellplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        Future<void> bis(bool Function() da) async {
+          for (var i = 0; i < 900 && !da(); i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        while (!spiel.fertig) {
+          final g = spiel.dran, a = g.art;
+          if (a.dauert) {
+            final f = await t.startGesture(plan.griff * u);
+            await bis(() => g.weit > 0.45);
+            await knips();
+            await bis(() => g.fertig);
+            await f.up();
+          } else {
+            for (final fest in a.geht ? [0.3, (a.wirft + math.min(1, a.weckt)) / 2] : [0.25, 0.97]) {
+              if (spiel.dran != g || g.fertig) break;
+              final f = await t.startGesture(plan.griff * u);
+              await bis(() => spiel.kraft >= fest);
+              if (fest > 0.5) await knips();
+              await f.up();
+              await bis(() => spiel.seit > 0.5);
+              await knips();
+              await bis(() => spiel.seit > 1.5);
+              await knips();
+              await bis(() => spiel.lage != Nachstellage.wirkt);
+            }
+          }
+          await bis(() => spiel.lage != Nachstellage.klar || spiel.seit > 1.4);
+          await knips();
+          await bis(() => spiel.lage != Nachstellage.klar);
+        }
+        await _ruhe(t, 30);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'zustellen') {

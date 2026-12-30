@@ -170,6 +170,7 @@ class Werkstatt {
         'stricken' => _stricken(r, s, v),
         'kerzen' => _kerzen(r, s, v),
         'zustellen' => _zustellen(r, s, v),
+        'nachstellen' => _nachstellen(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -792,6 +793,33 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Drei bis fünf gestehen, und nur bei einer Person fällt es wirklich herunter, ohne dass jemand aufwacht.
+  Json _nachstellen(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 5][s], faelle = (v['faelle']! as Map).cast<String, Json>(), wer = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final falsch = ['gong', 'schnarchen', 'schreien', 'niesen', 'pusten', 'uhr', 'kisten']..shuffleMit(r), um = 20 + r.nextInt(8) * 5 + (r.nextInt(2) + 1) * 60;
+    final arten = [...falsch.take(n - 1), s < 2 ? r.pick(const ['angel', 'teppich']) : r.pick(const ['ball', 'ball', 'angel', 'teppich'])]..shuffleMit(r);
+    Json ohneName(Json p) => {...p}..remove('name');
+    final zeit = '${um ~/ 60}:${'${um % 60}'.padLeft(2, '0')}';
+    return {
+      'ding': r.pick(v['dinge']! as List),
+      'gestaendnisse': [
+        for (final (i, art) in arten.indexed)
+          {
+            'art': art,
+            'name': wer[i]['name'],
+            'aussehen': ohneName(wer[i]),
+            if (art == 'uhr') 'mit_aussehen': ohneName(wer.last),
+            if (art == 'uhr' || art == 'kisten') 'um': zeit,
+            if (art == 'kisten') 'zahl': 4 + s ~/ 2,
+            'sagt': _satz(r.pick(faelle[art]!['sagt']! as List) as List, {'Z': _uhrworte(um)}),
+            for (final f in const ['leise', 'laut', 'ende'])
+              if (faelle[art]![f] case final List<Object?> x) f: _t(x),
+            'grund': _satz(faelle[art]!['grund']! as List, {'A': '${wer[i]['name']}', 'B': '${wer.last['name']}'}),
+          },
+      ],
+    };
+  }
+
   /// Drei bis sieben Türen, dazu ein paar Stempel zu viel. Ab der dritten Stufe liegt am Ende noch ein fremder Brief in der Tasche.
   Json _zustellen(Rng r, int s, Json v) {
     final n = 3 + s, m = const [4, 5, 7, 8, 8][s], faelle = (v['faelle']! as Map).cast<String, Json>(), arten = [...faelle.keys]..shuffleMit(r), namen = [...(v['namen']! as List)]..shuffleMit(r);
