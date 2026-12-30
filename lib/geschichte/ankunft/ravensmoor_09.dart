@@ -22,7 +22,7 @@ class AnkunftFuerAmbrose extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 1.4, schnitt: true, tat: Tat.halten((l) => l.ankunft_ra9_zuhoeren, Icons.hearing_rounded, dauer: 5, klang: (n) {
       if (n % 6 == 1) Klang.instanz.spiele('pass_ruder', varianten: 2, laut: 0.35);
     })),
-    Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_ra9_seil, Icons.anchor_rounded, richtung: AxisDirection.left, dauer: 2.6, ab: 0.6, klang: (n) {
+    Augenblick(zeile: 1, nach: 1.8, schnitt: true, klang: () => Klang.instanz.einmal('szene_fegtfern', laut: 0.8, nach: const Duration(milliseconds: 500)), tat: Tat.ziehen((l) => l.ankunft_ra9_seil, Icons.anchor_rounded, richtung: AxisDirection.left, dauer: 2.6, ab: 0.6, klang: (n) {
       if (n == 1 || n == 10) Klang.instanz.spiele('tau', varianten: 2, laut: 0.6);
       if (n == 20) Klang.instanz.spiele('ding_poch', varianten: 1, laut: 0.5);
     })),

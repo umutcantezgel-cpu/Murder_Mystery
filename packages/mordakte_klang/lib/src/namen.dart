@@ -526,6 +526,8 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_lappen', 'szene_lappenhalt', 'szene_nurlappen', 'szene_scheibekratzt', 'szene_heizunggrunzt', 'szene_grunztleise', 'szene_zeugegrunzt', 'szene_grunztempoert', 'szene_valentinlacht', 'szene_dreiklatscht', 'szene_zahnfaden', 'szene_tuerfliegt', 'szene_zahnplopp', 'szene_letztescheibe', 'szene_fadenstraff',
   // Die gespielten Anfänge ab Kapitel 13 und „Zartbitter 1908“
   'szene_baumnadelt', 'szene_krapfenbiss', 'szene_dachrinnen', 'szene_schneebrett', 'szene_lochtlangsam', 'szene_kassestimmt', 'szene_sternschnuppe', 'szene_geduldhorn', 'szene_dachziegel', 'szene_bushaelt', 'szene_busfaehrt', 'szene_zaehneputzen', 'szene_landungsbruecken', 'szene_schneeglocke', 'szene_schubladenhopp', 'szene_schneehaufen',
+  // Die gespielten Anfänge von Ravensmoor und Nachtexpress ab Kapitel 2
+  'szene_hauswaechst', 'szene_treppensitz', 'szene_lufthalten', 'szene_luftraus', 'szene_kerzeweg', 'szene_chemiekasten', 'szene_flaschesteht', 'szene_teezweimal', 'szene_schiebefenster', 'szene_tassespuelt', 'szene_katzeputzt', 'szene_butterhart', 'szene_fegtfern', 'szene_hundertgeraeusche', 'szene_heizungseufzt', 'szene_tellerquietscht', 'szene_tellerblitzt', 'szene_zugtutso', 'szene_fremderbalkon',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

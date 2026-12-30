@@ -30,9 +30,9 @@ class AnkunftDieSchlange extends Ankunftsbild {
     Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_n7_taschen, Icons.checkroom_rounded, richtung: AxisDirection.down, dauer: 1.8, weg: 0.4, ab: 1.6, klang: (n) {
       if (n == 6) Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.6);
       if (n == 15) Klang.instanz.spiele('eigen_kleingeld', varianten: 1, laut: 0.6);
-      if (n == 27) Klang.instanz.spiele('eigen_bonbon', varianten: 1, laut: 0.6);
+      if (n == 20) Klang.instanz.spiele('eigen_bonbon', varianten: 1, laut: 0.6);
     })),
-    Augenblick(zeile: 3, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_n7_schauen, Icons.visibility_outlined, mal: 5, ab: 0.8, pause: 0.55, klang: (_) => Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.5))),
+    Augenblick(zeile: 3, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_n7_schauen, Icons.visibility_outlined, mal: 5, ab: 0.8, pause: 0.55, klang: (n) => Klang.instanz.spiele('eigen_raeusper', varianten: 2, laut: 0.5, tonhoehe: const [1.0, 0.82, 1.24, 0.92, 1.36][n - 1]))),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

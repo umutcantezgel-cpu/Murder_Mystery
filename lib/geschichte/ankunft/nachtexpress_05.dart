@@ -22,8 +22,7 @@ class AnkunftDasTaschentuch extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 1.2, tat: Tat.halten((l) => l.ankunft_n5_lauschen, Icons.hearing_rounded, dauer: 4.4, ab: 0.8, klang: (n) {
-      if (n == 6 || n == 26) Klang.instanz.spiele('schalter', varianten: 2, laut: 0.35);
-      if (n == 17) Klang.instanz.spiele('diele', varianten: 4, laut: 0.3);
+      if (n == 1) Klang.instanz.einmal('szene_zugtutso');
     })),
     Augenblick(zeile: 1, nach: 1.6, tat: Tat.tippen((l) => l.ankunft_n5_klopfen, Icons.door_sliding_outlined, mal: 2, ab: 2.6, pause: 0.9, klang: (n) {
       Klang.instanz.spiele('ding_poch', varianten: 1, laut: 0.6);

@@ -26,7 +26,12 @@ class AnkunftEinLied extends Ankunftsbild {
       zeile: 1,
       nach: 1.8,
       schnitt: true,
-      tat: Tat.treffen((l) => l.ankunft_ra3_atem, Icons.self_improvement_rounded, mal: 3, takt: 1.5, klang: (_) => Klang.instanz.spiele('ticken', varianten: 2, laut: 0.8)),
+      tat: Tat.treffen((l) => l.ankunft_ra3_atem, Icons.self_improvement_rounded, mal: 3, takt: 1.5, klang: (n) {
+        Klang.instanz.spiele('ticken', varianten: 2, laut: 0.8);
+        // Beim ersten Schlag hältst du die Luft an, beim dritten darf sie wieder heraus.
+        if (n == 1) Klang.instanz.einmal('szene_lufthalten', laut: 0.9);
+        if (n == 3) Klang.instanz.einmal('szene_luftraus', laut: 0.9, nach: const Duration(milliseconds: 250));
+      }),
     ),
     Augenblick(zeile: 2, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_ra3_lauschen, Icons.hearing_rounded, dauer: 5)),
     const Augenblick(zeile: 3, nach: 2),
