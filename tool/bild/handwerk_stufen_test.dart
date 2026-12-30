@@ -38,15 +38,17 @@ void main() {
 
         var n = 0;
         zeige(n++);
-        while (!spiel.geschafft) {
+        while (!spiel.geschafft && n < 80) {
           final s = spiel.jetzt!;
           for (final teil in s.teile) {
             spiel.fasse(teil);
             switch (s.art) {
               case Bedienung.ziehen || Bedienung.halten:
-                spiel.ziehe(s.nach / 2, 9);
+                // Ein Hebel kann auch zurückgehen, eine Klappe wieder zu.
+                final d = s.nach - spiel.wert(teil);
+                spiel.ziehe(d / 2, 9);
                 zeige(n++);
-                spiel.ziehe(s.nach, 9);
+                spiel.ziehe(d / 2, 9);
               case Bedienung.tragen:
                 spiel.lege(trifft: true);
               case Bedienung.wischen:
@@ -65,6 +67,8 @@ void main() {
                 }
               default:
                 for (var i = 0; i < 600 && spiel.jetzt == s; i++) {
+                  // Beim Warten tut sich meist etwas: auch die Mitte zeigen.
+                  if (s.art == Bedienung.warten && i == (s.sek * 10).round()) zeige(n++);
                   spiel
                     ..drehe(0.2, 0.05)
                     ..schritt(0.05);

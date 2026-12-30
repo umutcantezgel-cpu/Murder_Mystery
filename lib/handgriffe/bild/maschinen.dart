@@ -11,6 +11,8 @@ import 'bandgeraet.dart';
 import 'bechertablett.dart';
 import 'bogentuer.dart';
 import 'erstehilfe.dart';
+import 'feuerklappe.dart';
+import 'grosserhahn.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
@@ -20,6 +22,8 @@ import 'nikolausmuetze.dart';
 import 'rasierspiegel.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
+import 'schokoboden.dart';
+import 'schuhreihe.dart';
 import 'seilbahn.dart';
 import 'stift.dart';
 import 'sturmlaken.dart';
@@ -91,6 +95,10 @@ abstract class Maschinenbild {
     'nikolausmuetze' => Nikolausmuetze(frei, g),
     'rasierspiegel' => Rasierspiegel(frei, g),
     'waechteruhr' => Waechteruhr(frei, g),
+    'schokoboden' => Schokoboden(frei, g),
+    'grosserhahn' => GrosserHahn(frei, g),
+    'feuerklappe' => Feuerklappe(frei, g),
+    'schuhreihe' => Schuhreihe(frei, g),
     _ => Notstrom(frei, g),
   };
 
