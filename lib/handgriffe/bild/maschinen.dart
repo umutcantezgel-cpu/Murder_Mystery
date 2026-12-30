@@ -33,6 +33,7 @@ import 'sturmlaken.dart';
 import 'uhrwerk.dart';
 import 'waechteruhr.dart';
 import 'zettelriss.dart';
+import 'maskentisch.dart';
 import 'zuckerrose.dart';
 import 'zweiplaene.dart';
 
@@ -95,6 +96,7 @@ abstract class Maschinenbild {
     'sturmlaken' => Sturmlaken(frei, g),
     'erstehilfe' => ErsteHilfe(frei, g),
     'neonschild' => Neonschild(frei, g),
+    'maskentisch' => Maskentisch(frei, g),
     'zuckerrose' => Zuckerrose(frei, g),
     'marmortisch' => Marmortisch(frei, g),
     'nikolausmuetze' => Nikolausmuetze(frei, g),

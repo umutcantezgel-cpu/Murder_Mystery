@@ -17937,6 +17937,28 @@ class LEn extends L {
   String get handgriff_zeitraffer_tipp => 'This was the hand.';
 
   @override
+  String get handgriff_tanz_zusehen =>
+      'Watch where the feet go. Your turn is next.';
+
+  @override
+  String get handgriff_tanz_frueh => 'Oops. Wait for the ring.';
+
+  @override
+  String get handgriff_tanz_daneben => 'Step on the golden shoe.';
+
+  @override
+  String get handgriff_tanz_kurz =>
+      'Bow lower. Stay down until the circle closes.';
+
+  @override
+  String get handgriff_tanz_langsam =>
+      'The musical clock is running more slowly now. The next hint will lead you through.';
+
+  @override
+  String get handgriff_tanz_gefuehrt =>
+      'Somebody takes you by the hand. This figure dances itself.';
+
+  @override
   String get handgriff_doppellupe_auftrag =>
       'Put the same letter under the glass on both sides.';
 

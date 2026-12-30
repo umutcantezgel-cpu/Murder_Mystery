@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Tanzen lernen: Fuß um Fuß auf die goldenen Schuhe treten, die Spieluhr spielt nur so weit, wie man tanzt.
+  tanz,
+
   /// Zwei Blätter unter einem Glas mit Naht verschieben, bis sich zwei halbe Buchstaben zu einem fügen, und sagen, ob sie gleich sind.
   doppellupe,
   augen,

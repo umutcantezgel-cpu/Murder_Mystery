@@ -577,6 +577,105 @@ final Map<String, Fundstueck> _maskenball = {
     s.koerper(s.klecks(const Offset(-0.2, -0.2), 2.9, 2.8, ecken: 16, unruhe: 0.16), const Color(0xFFFBF6EC), h: 0.1, glanz: 0.5, kante: 0);
     s.koernung(ovalPfad(Offset.zero, 7.6, 7.4), 90, const Color(0xCCFFFFFF), const Color(0x22FFFFFF), r: 0.14);
   }),
+  // Kekse in Buchstabenform; einer ist angebissen.
+  'buchstabenkeks': Fundstueck(17, 11, (s) {
+    final f = s.wahl(const Color(0xFFD9A35C));
+    // Drei Formen aus dem Setzkasten: ein A, ein S und ein Punkt, der eigentlich ein O werden sollte.
+    void keks(Path p, double breit, double w, Offset o) {
+      s.c
+        ..save()
+        ..translate(o.dx, o.dy)
+        ..rotate(w);
+      s
+        ..linie(p.shift(const Offset(0.35, 0.5)), const Color(0x66100804), breit)
+        ..linie(p, ton(f, -0.36), breit)
+        ..linie(p.shift(const Offset(-0.1, -0.12)), f, breit * 0.84)
+        ..linie(p.shift(const Offset(-0.22, -0.3)), ton(f, 0.34).withValues(alpha: 0.7), breit * 0.3);
+      s.c.restore();
+    }
+
+    keks(Path()..moveTo(-2, 3)..lineTo(0, -3)..lineTo(2, 3)..moveTo(-1.2, 1)..lineTo(1.2, 1), 1.7, -0.14, const Offset(-5, 0.4));
+    keks(Path()..moveTo(1.7, -2.4)..cubicTo(-1, -4.4, -3.2, -1, 0, -0.1)..cubicTo(3.2, 0.9, 1, 4.2, -1.9, 2.4), 1.7, 0.1, const Offset(1.2, -0.3));
+    keks(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 2), 0.7, 4.9), 1.7, 0.3, const Offset(6, 1.2));
+    for (var i = 0; i < 26; i++) {
+      s.kreis(Offset(s.z.zwischen(-7.4, 7.6), s.z.zwischen(-3.4, 4.6)), s.z.zwischen(0.1, 0.2), i.isEven ? const Color(0xEEFFFFFF) : ton(f, -0.2));
+    }
+  }),
+  // Ein runder Keks mit dem Gesicht eines Löwen.
+  'loewenkeks': Fundstueck(12, 12, (s) {
+    final f = s.wahl(const Color(0xFFCE8F43));
+    for (var i = 0; i < 14; i++) {
+      final w = i * math.pi / 7;
+      s.koerper(gedreht(ovalPfad(const Offset(4.1, 0), 3, 2.3), w), ton(f, i.isEven ? -0.2 : -0.1), h: 0.6, glanz: 0.24);
+    }
+    s.koerper(s.klecks(Offset.zero, 3.9, 3.8, ecken: 18, unruhe: 0.04), ton(f, 0.12), h: 0.3, glanz: 0.34);
+    for (final x in const [-1.0, 1.0]) {
+      s
+        ..koerper(kreisPfad(Offset(x * 2.9, -2.9), 0.9), f, h: 0.2)
+        ..kreis(Offset(x * 1.4, -0.8), 0.44, const Color(0xFF3A2013))
+        ..kreis(Offset(x * 1.3, -0.95), 0.13, const Color(0xFFFFFFFF))
+        ..hauch(Offset(x * 2.2, 1), 1, const Color(0x55D9584C));
+      for (var i = 0; i < 3; i++) {
+        s.strich(Offset(x * 1.2, 1.2 + i * 0.3), Offset(x * 3.1, 0.8 + i * 0.7), const Color(0xAA5A3418), 0.12);
+      }
+      s.linie(Path()..moveTo(0, 1.1)..quadraticBezierTo(x * 0.3, 2.2, x * 1.4, 2), const Color(0xFF5A3418), 0.26);
+    }
+    s.koerper(Path()..moveTo(-0.8, 0.1)..lineTo(0.8, 0.1)..lineTo(0, 1.1)..close(), const Color(0xFF5A3418), h: 0);
+    s.koernung(kreisPfad(Offset.zero, 4.6), 60, const Color(0xAAFFFFFF), const Color(0x33603A14), r: 0.11);
+  }),
+  // Baiser: Eischnee mit einer Spitze, ein wenig rosa.
+  'baiser': Fundstueck(13, 10, (s) {
+    final f = s.wahl(const Color(0xFFFBE9EC));
+    for (final (o, g) in const [(Offset(-2.7, 0.7), 1.0), (Offset(3.1, 1.3), 0.82)]) {
+      for (var i = 0; i < 4; i++) {
+        final r = (3.4 - i * 0.92) * g, p = Path();
+        for (var k = 0; k <= 36; k++) {
+          final w = k * math.pi / 18, q = o + Offset(0, -i * 0.72 * g) + Offset(math.cos(w), math.sin(w) * 0.82) * r * (1 + 0.09 * math.cos(w * 7 + i));
+          k == 0 ? p.moveTo(q.dx, q.dy) : p.lineTo(q.dx, q.dy);
+        }
+        s.koerper(p..close(), ton(f, i * 0.12 - 0.08), h: i == 0 ? 0.8 : 0.22, glanz: 0.6, tief: 0.16, kante: 0.1);
+      }
+      final t = o + Offset(0, -2.9 * g);
+      s.koerper(Path()..moveTo(t.dx - 0.7 * g, t.dy + 0.3)..quadraticBezierTo(t.dx - 0.1, t.dy - 0.5, t.dx + 0.5 * g, t.dy - 1.5 * g)..quadraticBezierTo(t.dx + 0.6 * g, t.dy, t.dx + 0.7 * g, t.dy + 0.4)..close(), ton(f, 0.4), h: 0.1);
+    }
+  }),
+  // Ein Kringel mit Zuckerguss, wie man ihn auf den Inseln backt. Ohne Rosinen.
+  'inselkringel': Fundstueck(12, 11, (s) {
+    final f = s.wahl(const Color(0xFFD8A65A));
+    final ring = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addPath(s.klecks(Offset.zero, 5.2, 4.7, ecken: 20, unruhe: 0.03), Offset.zero)
+      ..addPath(s.klecks(const Offset(0.1, 0.2), 1.9, 1.6, ecken: 12, unruhe: 0.05), Offset.zero);
+    s.koerper(ring, f, h: 0.8, glanz: 0.36, tief: 0.34);
+    // Der Guss ist an einer Seite heruntergelaufen.
+    s.linie(Path()..addArc(Rect.fromCenter(center: const Offset(-0.1, -0.2), width: 7.2, height: 6.2), 0.4, 5.4), const Color(0xF2FFFDF6), 1.9);
+    s.linie(Path()..moveTo(3.2, 1.4)..quadraticBezierTo(4.4, 2.2, 4.2, 3.3), const Color(0xF2FFFDF6), 1);
+    s.linie(Path()..addArc(Rect.fromCenter(center: const Offset(-0.3, -0.5), width: 7, height: 6), 3.2, 1.7), const Color(0xFFFFFFFF), 0.5);
+    const bunt = [Color(0xFFE07A5A), Color(0xFF6FA8C9), Color(0xFFE9C04E), Color(0xFF8DBB6A)];
+    for (var i = 0; i < 13; i++) {
+      final w = 0.5 + i * 0.42, o = Offset(math.cos(w) * 3.6, math.sin(w) * 3.1), d = s.z.zwischen(0, 3);
+      s.strich(o, o + Offset(math.cos(d), math.sin(d)) * 0.6, bunt[i % 4], 0.3);
+    }
+  }),
+  // Eine gedrehte Stange aus Blätterteig mit Käse.
+  'kaesestange': Fundstueck(17, 7, (s) {
+    final f = s.wahl(const Color(0xFFDDAE57));
+    for (final (y, w) in const [(1.3, 0.05), (-1.2, -0.09)]) {
+      s.c
+        ..save()
+        ..translate(0, y)
+        ..rotate(w);
+      s.schatten(eckPfad(Offset.zero, 15.6, 2.4, 1.1), h: 0.6);
+      for (var i = 0; i < 11; i++) {
+        final x = -7 + i * 1.4;
+        s.koerper(Path()..moveTo(x - 0.5, 1.2)..quadraticBezierTo(x - 0.9, -0.2, x + 0.5, -1.25)..quadraticBezierTo(x + 1.7, -1.1, x + 1.3, 0.2)..quadraticBezierTo(x + 0.8, 1.3, x - 0.5, 1.2)..close(), ton(f, i.isEven ? 0.06 : -0.1), h: 0, glanz: 0.4, tief: 0.34, kante: 0.12);
+      }
+      for (var i = 0; i < 16; i++) {
+        s.kreis(Offset(s.z.zwischen(-7, 7.4), s.z.zwischen(-0.9, 0.9)), s.z.zwischen(0.09, 0.2), i % 3 == 0 ? const Color(0xFF7A4A1C) : const Color(0xFFFFF1C0));
+      }
+      s.c.restore();
+    }
+  }),
   // Medaillon mit dem Bild eines alten Herzogs; jemand hat ihm einen Bart gemalt.
   'herzogbild': Fundstueck(12, 17, (s) {
     s.linie(Path()..moveTo(-1.4, -6)..cubicTo(-4, -9, -5.6, -7, -6, -9), _gold, 0.4);

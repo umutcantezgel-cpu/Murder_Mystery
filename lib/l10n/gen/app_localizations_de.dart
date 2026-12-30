@@ -17992,6 +17992,28 @@ class LDe extends L {
   String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
 
   @override
+  String get handgriff_tanz_zusehen =>
+      'Sieh zu, wohin die Füße gehen. Gleich bist du dran.';
+
+  @override
+  String get handgriff_tanz_frueh => 'Hoppla. Warte auf den Ring.';
+
+  @override
+  String get handgriff_tanz_daneben => 'Tritt auf den goldenen Schuh.';
+
+  @override
+  String get handgriff_tanz_kurz =>
+      'Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.';
+
+  @override
+  String get handgriff_tanz_langsam =>
+      'Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.';
+
+  @override
+  String get handgriff_tanz_gefuehrt =>
+      'Jemand nimmt dich an der Hand. Diese Figur geht von allein.';
+
+  @override
   String get handgriff_doppellupe_auftrag =>
       'Leg links und rechts denselben Buchstaben unter das Glas.';
 

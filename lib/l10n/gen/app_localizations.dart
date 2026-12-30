@@ -28959,6 +28959,42 @@ abstract class L {
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
 
+  /// Auftrag beim Tanzenlernen, solange jemand vortanzt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh zu, wohin die Füße gehen. Gleich bist du dran.'**
+  String get handgriff_tanz_zusehen;
+
+  /// Zu früh getreten oder mit dem falschen Fuß
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla. Warte auf den Ring.'**
+  String get handgriff_tanz_frueh;
+
+  /// Neben den goldenen Schuh getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt auf den goldenen Schuh.'**
+  String get handgriff_tanz_daneben;
+
+  /// Beim Verbeugen zu früh losgelassen
+  ///
+  /// In de, this message translates to:
+  /// **'Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.'**
+  String get handgriff_tanz_kurz;
+
+  /// Erster Tipp beim Tanzenlernen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.'**
+  String get handgriff_tanz_langsam;
+
+  /// Zweiter Tipp beim Tanzenlernen
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand nimmt dich an der Hand. Diese Figur geht von allein.'**
+  String get handgriff_tanz_gefuehrt;
+
   /// Auftrag an der Doppellupe
   ///
   /// In de, this message translates to:

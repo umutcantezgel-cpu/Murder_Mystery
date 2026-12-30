@@ -388,6 +388,19 @@ def handgriff(d, b, felder, kapitel):
             # `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre Wunderkerze angeht
             szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte['mit'], 'text': zusammen(d, zeilen) if zeilen else ''})
             continue
+        if t.typ in ('figur', 'anfang') and szene['handgriff'] == 'tanz':
+            # `+figur bogen bahn=bogen schritte=r,l,r,-,h,v` mit `# ` Name, darunter, was vor dem Vortanzen gesagt wird, `! ` wenn sie sitzt, `? ` wenn man sie noch einmal tanzt
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            x = {'id': t.id, 'titel': titel(t), 'bahn': t.werte.get('bahn', 'gerade'), 'schritte': liste(t.werte['schritte']), 'text': zusammen(d, zeilen), 'gut': zusammen(d, t.worte_text('!')), 'nochmal': zusammen(d, t.worte_text('?'))}
+            if x['bahn'] not in ('gerade', 'bogen', 'kreis', 'acht') or set(x['schritte']) - set('rlhv-') or not {'r', 'l'} & set(x['schritte']) or len(x['schritte']) % 3:
+                raise Fehler(f'Zeile {t.nr}: bahn=gerade, bogen, kreis oder acht, und Schritte aus r, l, h, v und - (immer drei je Takt)')
+            fuesse = [z for z in x['schritte'] if z in 'rlh']
+            if any(a == b for a, b in zip(fuesse, fuesse[1:])):
+                raise Fehler(f'Zeile {t.nr}: zweimal hintereinander derselbe Fuß')
+            szene.setdefault('figuren', []).append(x)
+            continue
         if t.typ == 'zaehler' and szene['handgriff'] == 'takt':
             # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
             szene.setdefault('zaehler', []).append({'bild': t.id, 'zahl': int(t.werte.get('zahl', 9)), 'text': zusammen(d, zeilen) if zeilen else ''} | ({'raus': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))

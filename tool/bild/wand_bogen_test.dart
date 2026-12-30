@@ -147,6 +147,8 @@ import 'package:mordakte/handgriffe/milchglas_spiel.dart';
 import 'package:mordakte/handgriffe/steckdosen.dart';
 import 'package:mordakte/handgriffe/steckdosen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/augen.dart';
+import 'package:mordakte/handgriffe/tanz.dart';
+import 'package:mordakte/handgriffe/tanz_spiel.dart';
 import 'package:mordakte/handgriffe/doppellupe.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
 import 'package:mordakte/handgriffe/bild/doppellupe.dart';
@@ -573,6 +575,32 @@ void main() {
         await _ruhe(t, 70);
         await _bild(t, '${id}_4');
         await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'tanz') {
+        final zustand = t.state(find.byType(Tanz)) as dynamic, spiel = zustand.spiel as TanzSpiel, u = zustand.einheit as double;
+        var n = 1, bei = -1;
+        await _ruhe(t, 30);
+        for (var i = 0; i < 6000 && !spiel.fertig; i++) {
+          await t.pump(const Duration(milliseconds: 20));
+          final marke = spiel.stand * 1000 + spiel.phase.index * 100 + spiel.uhr.floor() ~/ 3;
+          if (marke != bei && spiel.uhr % 1 > 0.6) {
+            bei = marke;
+            await _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+          }
+          final ziel = spiel.ziel;
+          if (ziel == null || spiel.uhr < ziel + 0.05) continue;
+          final g = await t.startGesture((zustand.weg as Tanzweg).ziel(ziel) * u);
+          await _ruhe(t, spiel.jetzt == Tanzschritt.verbeugung ? 10 : 1);
+          if (spiel.jetzt == Tanzschritt.verbeugung) {
+            await _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+            await _ruhe(t, 20);
+          }
+          await g.up();
+        }
+        await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
         return;
       }
       if (s['handgriff'] == 'takt') {

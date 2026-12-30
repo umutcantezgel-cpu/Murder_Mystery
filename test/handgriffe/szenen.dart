@@ -777,6 +777,20 @@ const augenSzene = <String, Object?>{
   ],
 };
 
+const tanzSzene = <String, Object?>{
+  'handgriff': 'tanz',
+  'id': 'tanz',
+  'titel': 'Eins, zwei, drei',
+  'auftrag': 'Tritt auf den goldenen Schuh, wenn der Ring ihn erreicht.',
+  'wer': 'tazio',
+  'schuhe': 'stiefel',
+  'anfang': 'Ich tanze vor.',
+  'figuren': [
+    {'id': 'schritt', 'titel': 'Der Schritt', 'bahn': 'gerade', 'schritte': ['r', 'l', '-', 'r', 'l', '-'], 'text': 'Zwei Schritte, eine Pause.', 'gut': 'Schön.', 'nochmal': 'Noch einmal.'},
+    {'id': 'kreis', 'titel': 'Der Hüpfer', 'bahn': 'kreis', 'schritte': ['l', 'r', 'l', 'h', '-', 'v'], 'text': 'Und hier hüpft man.', 'gut': 'Da!', 'nochmal': 'Fast.'},
+  ],
+};
+
 const doppellupeSzene = <String, Object?>{
   'handgriff': 'doppellupe',
   'id': 'doppellupe',
