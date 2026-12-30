@@ -23668,4 +23668,19 @@ class LEn extends L {
 
   @override
   String get ankunft_gw_glueckauf => 'Say “Glück auf”';
+
+  @override
+  String get ankunft_sk_umschlag => 'Open the envelope';
+
+  @override
+  String get ankunft_sk_hut => 'Brush the hat';
+
+  @override
+  String get ankunft_sk_teller => 'One more plate';
+
+  @override
+  String get ankunft_sk_fragen => 'Finally ask';
+
+  @override
+  String get ankunft_sk_frage => 'Tell me, why exactly am I …';
 }

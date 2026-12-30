@@ -14,12 +14,14 @@ class Fussgaenger {
       _haut = _farbe(look.skin),
       _haar = _farbe(look.hair),
       _hut = look.hat,
+      _tuch = look.hat == 'kopftuch' ? _farbe(look.headColor ?? look.coat) : null,
       _kleid = look.outfit == 'dress';
 
   final bool karton, schal;
 
   final Color _mantel, _haut, _haar;
   final String _hut;
+  final Color? _tuch;
   final bool _kleid;
 
   /// Weg für einen ganzen Schritt links und rechts.
@@ -223,6 +225,31 @@ class Fussgaenger {
     switch (ohneHut ? 'none' : _hut) {
       case 'none':
         c.drawPath(Path()..addArc(const Rect.fromLTRB(-2.8, -3.2, 2.3, 1.2), math.pi * 0.95, math.pi * 1.0)..close(), Paint()..color = haar);
+      case 'kopftuch':
+        // Liegt um Haar und Hals, nur das Gesicht schaut heraus.
+        final tuch = ton(_tuch!);
+        c
+          ..drawPath(
+            Path()
+              ..moveTo(1.7, -2.2)
+              ..cubicTo(0.6, -4, -3.2, -3.8, -3.2, -0.4)
+              ..cubicTo(-3.2, 1.6, -2.8, 2.8, -2.4, 3.9)
+              ..quadraticBezierTo(0, 4.7, 1.9, 3.9)
+              ..quadraticBezierTo(1.9, 2.8, 1.3, 2.4)
+              ..quadraticBezierTo(-0.5, 2.2, -0.5, 0)
+              ..quadraticBezierTo(-0.4, -1.7, 1.7, -2.2)
+              ..close(),
+            Paint()..color = tuch,
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(-2.9, 0.8)
+              ..quadraticBezierTo(-1.4, 2.6, 1.5, 3),
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.3
+              ..color = _dunkler(tuch, 0.25),
+          );
       case 'bun':
         c
           ..drawPath(Path()..addArc(const Rect.fromLTRB(-2.8, -3.2, 2.3, 1.2), math.pi * 0.95, math.pi * 1.0)..close(), Paint()..color = haar)

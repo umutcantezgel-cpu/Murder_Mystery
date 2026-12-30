@@ -15675,5 +15675,10 @@
   "ankunft_gw_hinauf": "Hinaufsteigen",
   "ankunft_gw_winken": "Zurückwinken",
   "ankunft_gw_lupe": "Unter die Lupe nehmen",
-  "ankunft_gw_glueckauf": "„Glück auf“ sagen"
+  "ankunft_gw_glueckauf": "„Glück auf“ sagen",
+  "ankunft_sk_umschlag": "Umschlag öffnen",
+  "ankunft_sk_hut": "Hut abbürsten",
+  "ankunft_sk_teller": "Noch ein Teller",
+  "ankunft_sk_fragen": "Endlich fragen",
+  "ankunft_sk_frage": "Sagen Sie, warum bin ich eigentlich …"
 }

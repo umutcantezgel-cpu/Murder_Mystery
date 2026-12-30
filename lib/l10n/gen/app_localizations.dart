@@ -38053,6 +38053,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'„Glück auf“ sagen'**
   String get ankunft_gw_glueckauf;
+
+  /// No description provided for @ankunft_sk_umschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschlag öffnen'**
+  String get ankunft_sk_umschlag;
+
+  /// No description provided for @ankunft_sk_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut abbürsten'**
+  String get ankunft_sk_hut;
+
+  /// No description provided for @ankunft_sk_teller.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Teller'**
+  String get ankunft_sk_teller;
+
+  /// No description provided for @ankunft_sk_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Endlich fragen'**
+  String get ankunft_sk_fragen;
+
+  /// No description provided for @ankunft_sk_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Sagen Sie, warum bin ich eigentlich …'**
+  String get ankunft_sk_frage;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -100,6 +100,8 @@ void main() {
             expect(stand.fertigHer(i), greaterThanOrEqualTo(0), reason: 'Augenblick $i');
             await warte(0.7);
             await knips(i, 'c');
+            await warte(ablauf[i].nach - 1.1);
+            if (stand.i == i) await knips(i, 'e');
           } else {
             await warte(3);
             if (stand.i == i) await knips(i, 'c');

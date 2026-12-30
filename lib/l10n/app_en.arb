@@ -8182,5 +8182,10 @@
   "ankunft_gw_hinauf": "Climb up",
   "ankunft_gw_winken": "Wave back",
   "ankunft_gw_lupe": "Use the magnifying glass",
-  "ankunft_gw_glueckauf": "Say “Glück auf”"
+  "ankunft_gw_glueckauf": "Say “Glück auf”",
+  "ankunft_sk_umschlag": "Open the envelope",
+  "ankunft_sk_hut": "Brush the hat",
+  "ankunft_sk_teller": "One more plate",
+  "ankunft_sk_fragen": "Finally ask",
+  "ankunft_sk_frage": "Tell me, why exactly am I …"
 }

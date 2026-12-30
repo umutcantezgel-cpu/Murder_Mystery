@@ -15,6 +15,7 @@ import 'blue_palm.dart';
 import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
+import 'schlosskeller.dart';
 import 'siegel.dart';
 import 'stand.dart';
 
@@ -37,6 +38,7 @@ class Ankunft extends StatefulWidget {
     'nachtexpress_01': AnkunftNachtexpress.new,
     'siegel_01': AnkunftSiegel.new,
     'blue_palm_01': AnkunftBluePalm.new,
+    'schlosskeller_01': AnkunftSchlosskeller.new,
     'gewoelbe_01': AnkunftGewoelbe.new,
   };
 

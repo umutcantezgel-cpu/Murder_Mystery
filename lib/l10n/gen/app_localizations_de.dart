@@ -23732,4 +23732,19 @@ class LDe extends L {
 
   @override
   String get ankunft_gw_glueckauf => '„Glück auf“ sagen';
+
+  @override
+  String get ankunft_sk_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get ankunft_sk_hut => 'Hut abbürsten';
+
+  @override
+  String get ankunft_sk_teller => 'Noch ein Teller';
+
+  @override
+  String get ankunft_sk_fragen => 'Endlich fragen';
+
+  @override
+  String get ankunft_sk_frage => 'Sagen Sie, warum bin ich eigentlich …';
 }
