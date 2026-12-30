@@ -24956,38 +24956,6 @@ class LDe extends L {
       'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 
   @override
-  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Wer steht noch mit leeren Händen da?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Radier den Strich weg. Dann zieh einen Fund an den Satz.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'Der Satz stolpert. Radier das wieder weg.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Da steht schon etwas. Radier es erst weg.';
-
-  @override
   String get but_titel => 'Der Butler war’s!';
 
   @override

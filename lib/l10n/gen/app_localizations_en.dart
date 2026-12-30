@@ -24880,38 +24880,6 @@ class LEn extends L {
       'A flight across Europe. Today everyone gets the same board.';
 
   @override
-  String get handgriff_verteilen_auftrag => 'Give everyone what is theirs.';
-
-  @override
-  String get handgriff_verteilen_hilfe =>
-      'Tap to look inside, drag to hand over. You can ask people, too.';
-
-  @override
-  String get handgriff_verteilen_falsch => 'That belongs to somebody else.';
-
-  @override
-  String get handgriff_verteilen_frage =>
-      'Who is still standing there empty-handed?';
-
-  @override
-  String get handgriff_verteilen_hat => 'Those hands are already full.';
-
-  @override
-  String get handgriff_nachtragen_auftrag => 'Finish writing the sentences.';
-
-  @override
-  String get handgriff_nachtragen_hilfe =>
-      'Rub out the line. Then drag something you found onto the sentence.';
-
-  @override
-  String get handgriff_nachtragen_falsch =>
-      'The sentence trips over itself. Rub that out again.';
-
-  @override
-  String get handgriff_nachtragen_erst =>
-      'Something is written there already. Rub it out first.';
-
-  @override
   String get but_titel => 'The Butler Did It!';
 
   @override
