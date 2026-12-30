@@ -571,6 +571,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/griff_zartbitter/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/hotel/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/kalender/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/maulwurf/

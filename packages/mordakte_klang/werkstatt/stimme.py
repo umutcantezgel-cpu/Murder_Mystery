@@ -57,6 +57,7 @@ SCHREIBT = {
     'sendeschluss': {'voss': 'hedda', 'thea': 'marlies'},
     'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
     'zartbitter': {'valentin': 'finchen', 'rosalie': 'florentin', 'kaspar': 'balduin', 'eugenie': 'philippa'},
+    'maskenball': {'tazio': 'bettina', 'fiammetta': 'oreste', 'nico': 'eusebio', 'ginevra': 'aurora'},
 }
 
 # Aus „Dein Moment“ liest der Erzähler nur diese Texte, und die Rollen der App rufen dazwischen (`bot`). Der Rest steht auf Karten oder verdeckt auf einem Gerät.
@@ -1385,11 +1386,14 @@ AUSSPRACHE = {
     # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
     'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
     'Curie': 'Küri', 'Miroir': 'Miroar', 'Monsieur': 'Mössjö', 'Odile': 'Odihl', 'Marseille': 'Marsej', 'Cincinnati': 'Sinsinnati', 'G': 'Geh', 'L': 'Ell', 'T': 'Teh', 'W': 'Weh', 'F': 'Eff', 'Mademoiselle': 'Madmoasell', 'Claudine': 'Klodine', 'Jazz': 'Dschäss', 'Doc': 'Dock',
+    # Letzter Tanz 1764, Venedig.
+    'Ginevra': 'Dschinnewra', 'Ginevras': 'Dschinnewras', 'Leone': 'Le-one', 'Leones': 'Le-ones', 'Signor': 'Sinjor', 'Signora': 'Sinjora', 'Cembalo': 'Tschembalo', 'Cembalos': 'Tschembalos', 'Chioggia': 'Kiodscha',
     'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
 # Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.
 AUSSPRACHE_EN = {
     'Sárkány': 'Sharkanny', 'Sá': 'Shah', 'Sár': 'Shar', 'Sárk': 'Shark', 'Sárká': 'Sharka', 'Kment': 'Kaymment', 'Kratochwil': 'Kratokvill', 'Leni': 'Laynie',
+    'Eusebio': 'Yoosebbio', 'Oreste': 'Orestay', 'Serafin': 'Serafeen', 'Leone': 'Layohnay', 'Signor': 'Seenyor', 'Signora': 'Seenyora', 'Beppe': 'Beppay', 'Tazio': 'Tatsio', 'Chioggia': 'Kyodja',
     'Cem': 'Jem', 'Zeynep': 'Zaynep', 'Rojda': 'Rozhda', 'Lejla': 'Layla', 'Rüdiger': 'Roodiger', 'Brändli': 'Brendly', 'Jutta': 'Yutta', 'Swantje': 'Svantya', 'Wojtek': 'Voytek',
     'Pawel': 'Pavel', 'Tomasz': 'Tomash', 'Harz': 'Harts', 'Merle': 'Merla', 'Szabó': 'Sabbo', 'Olli': 'Olly', 'Glück': 'Glook', 'Doktor': 'Doctor', 'Siegfried': 'Seegfreed', 'Kaan': 'Kahn', 'Nachtweih': 'Nahktvye', 'Winterfeld': 'Vinterfeld',
 }
@@ -1526,7 +1530,8 @@ def teile(akte, kennung, text):
         folge = [(t.strip(' ,“”') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', lesbar))]
     else:
         folge = [(text, erzaehler)]
-    return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
+    # Eine Rolle darf einen Zusatz haben (`alt`, `leise`), dann stehen Halbtöne und Zusatz zusammen, wie in den Kapiteln.
+    return [(s, wer[0], wer[1] if len(wer) == 2 else tuple(wer[1:])) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
 
 
 def kennzahl(s, stimme=None):

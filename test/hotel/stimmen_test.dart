@@ -8,7 +8,7 @@ import 'package:mordakte/hotel/vorrat.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 
 void main() {
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     test('Herr Leise erzählt jede Geschichte und antwortet auf jede Frage ($s)', () {
       final band = Kapitelstimme.aus('hotel', File('assets/klang/stimme/${s == 'de' ? '' : 'en/'}hotel/zeilen.band').readAsBytesSync());
       final v = Hotelvorrat(jsonDecode(File('content/hotel/zimmer.json').readAsStringSync()) as Map<String, dynamic>, s);
