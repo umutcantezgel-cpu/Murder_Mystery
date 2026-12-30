@@ -1,6 +1,6 @@
 // Spielt in der echten App einen ganzen Abend, so wie jemand, der sie zum ersten Mal öffnet: Name eintragen,
 // Schlosskeller wählen, „Sofort ermitteln“, Befragungen, Würfel, Karte, Anklage, Auflösung und zurück in die Detektei.
-// Danach ein Kapitel der langen Geschichte und eine Datei aus der Druckmappe.
+// Danach ein Kapitel der langen Geschichte, einmal durch alle Seiten und eine Datei aus der Druckmappe.
 //
 // Eigener Einstieg statt `lib/main.dart`, nur zum Ausprobieren im Emulator, im Simulator oder am Rechner:
 //   flutter build apk --release --target-platform android-x64 -t tool/geraet/abend_spielen.dart
@@ -20,6 +20,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mordakte/app/router.dart';
+import 'package:mordakte/app/wartebild.dart';
 import 'package:mordakte/detektei/filmplakat.dart' show Filmplakat;
 import 'package:mordakte/ermittlung/bausteine.dart' show ZuKnopf;
 import 'package:mordakte/ermittlung/beweishand.dart';
@@ -39,11 +41,13 @@ import 'package:mordakte/party/personenkachel.dart';
 import 'package:mordakte/stil/stil.dart';
 
 import '../../test/ermittlung/kapitel_test.dart' show spiele;
+import '../ermittlung/wege.dart';
 
 const _akte = 'content/party/schlosskeller';
 const _port = 8777;
 
-/// Mit `--dart-define=KAPITEL=ravensmoor/02,siegel/01` ohne Abend gleich in diese Kapitel.
+/// Mit `--dart-define=KAPITEL=ravensmoor/02,siegel/01` ohne Abend gleich in diese Kapitel, mit `KAPITEL=rundgang` nur
+/// einmal durch alle Seiten.
 const _nurKapitel = String.fromEnvironment('KAPITEL');
 
 Future<void> main() async {
@@ -199,7 +203,12 @@ class _Spieler {
     });
     try {
       await _texteLaden();
-      if (_nurKapitel.isEmpty) {
+      if (_nurKapitel == 'rundgang') {
+        await _bis(find.byType(MKnopf), 'Die App');
+        await _nameEintragen();
+        await _tippen(_knopf(_l.name_prompt_confirm), 'Name');
+        await _rundgang();
+      } else if (_nurKapitel.isEmpty) {
         await _abend();
       } else {
         await _bis(find.byType(MKnopf), 'Die App');
@@ -351,7 +360,47 @@ class _Spieler {
     await _warten(2500);
     await _bild('detektei-danach');
     await _kapitel('ravensmoor', '01');
+    await _rundgang();
     await _datei();
+  }
+
+  // ---- Einmal durch alle Seiten ------------------------------------------------------------------
+
+  /// Wo es ohne Verbindung sofort losgehen kann: Hier wird der große Knopf gedrückt und nachgesehen, was dann kommt.
+  static const _losgehen = {
+    Routes.gesucht, Routes.hotel, Routes.maulwurf, Routes.passagiere, Routes.stammrunde, Routes.stummfilm, Routes.alibi, Routes.geruecht, Routes.bunterabendReihum, Routes.unruh, //
+    Routes.kabinett, Routes.puppenhaus, Routes.ohrenzeuge, Routes.aufSendung, Routes.peilwagen, Routes.augenzeuge, Routes.kasse, //
+  };
+
+  /// Öffnet jede Seite des Spiels, wartet, bis sie steht, und fotografiert sie. Im Test zeichnet niemand mit der Grafik
+  /// des Geräts, und Bausteine wie Lagesensor, Ton und Karte gibt es dort nicht: Hier fällt auf, was nur am Gerät schiefgeht.
+  Future<void> _rundgang() async {
+    final wo = GoRouter.of(find.byType(MKnopf).evaluate().first);
+    for (final weg in alleWege) {
+      final vorher = _fehler;
+      wo.go(weg);
+      await _warten(700);
+      for (var i = 0; i < 80 && find.byType(Wartebild).evaluate().isNotEmpty; i++) {
+        await _warten(250);
+      }
+      if (find.byType(Wartebild).evaluate().isNotEmpty) {
+        _fehler++;
+        _notiz('FEHLER $weg lädt nach zwanzig Sekunden noch');
+      }
+      await _warten(1300);
+      final name = 'seite${weg.replaceAll(RegExp('[^a-z0-9]+'), '-')}';
+      await _bild(name);
+      if (_losgehen.contains(weg)) {
+        final haupt = find.byWidgetPredicate((w) => w is MKnopf && w.art == MKnopfArt.haupt && w.onPressed != null);
+        if (await _tippen(haupt, 'los auf $weg')) {
+          await _warten(2600);
+          await _bild('$name-los');
+        }
+      }
+      if (_fehler > vorher) _notiz('FEHLER kam auf $weg');
+    }
+    wo.go(Routes.start);
+    await _warten(3000);
   }
 
   // ---- Ein Kapitel der langen Geschichte -----------------------------------------------------

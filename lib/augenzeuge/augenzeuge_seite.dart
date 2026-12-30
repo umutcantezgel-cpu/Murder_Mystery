@@ -16,6 +16,7 @@ import '../l10n/sprache.dart';
 import '../meta/meta_store.dart' show MetaStore;
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../puppenhaus/tage.dart';
+import '../stammrunde/melden.dart' show meldeHeutige;
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
 import 'fahrt.dart';
@@ -154,8 +155,9 @@ class AugenzeugeSeiteState extends State<AugenzeugeSeite> with Inhaltholer<Augen
         saat: widget.saat,
         gehabt: _stand.gehabt,
         onGehabt: (g) => _stand.merkeGehabt(g),
-        onFertig: () {
+        onFertig: (sterne) {
           _fertig = true;
+          meldeHeutige(context.read<MetaStore>(), spiel: 'augenzeuge', geschafft: sterne > 0);
           Klang.instanz.spiele('erfolg', laut: 0.8);
           _stand.merkeSpiel();
         },
