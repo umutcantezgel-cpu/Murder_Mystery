@@ -26227,4 +26227,105 @@ class LDe extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get bunt_monokel => 'Das Monokel';
+
+  @override
+  String get bunt_monokel_text =>
+      'Male einen Kreis in einem Zug. Je runder, desto besser sitzt das Glas.';
+
+  @override
+  String get bunt_monokel_mal => 'Male einen Kreis auf den Spiegel';
+
+  @override
+  String get bunt_monokel_tasten =>
+      'Eingabe setzt an, Pfeile halten den Kreis rund';
+
+  @override
+  String get bunt_monokel_pad => 'A setzt an, das Kreuz hält den Kreis rund';
+
+  @override
+  String get bunt_monokel_halte => 'Rechts macht weiter, links macht enger';
+
+  @override
+  String get bunt_monokel_offen => 'Der Kreis ist noch offen. Noch einmal!';
+
+  @override
+  String get bunt_monokel_klein => 'Das passt auf kein Auge. Größer, bitte!';
+
+  @override
+  String get bunt_monokel_spiegel => 'Ein Schminkspiegel mit Philomena Samt';
+
+  @override
+  String bunt_monokel_wert(String prozent) {
+    return '$prozent % rund';
+  }
+
+  @override
+  String get bunt_monokel_genau => 'Wie gedrechselt!';
+
+  @override
+  String get bunt_monokel_gut => 'Das sitzt!';
+
+  @override
+  String get bunt_monokel_geht => 'Fast rund';
+
+  @override
+  String get bunt_monokel_ei => 'Ein schönes Ei';
+
+  @override
+  String get bunt_monokel_loesung => 'Wer sieht damit am besten aus?';
+
+  @override
+  String get bunt_monokel_loesung_text =>
+      'Jede Person trägt, was sie gemalt hat. Drei Punkte für das rundeste Glas, danach zwei und einer.';
+
+  @override
+  String get bunt_applaus => 'Der Applaus';
+
+  @override
+  String get bunt_applaus_text =>
+      'Philomena klatscht vor. Klatsch es genauso nach, dreimal.';
+
+  @override
+  String get bunt_applaus_los => 'Vorklatschen';
+
+  @override
+  String get bunt_applaus_hoer => 'Hör genau zu';
+
+  @override
+  String get bunt_applaus_du => 'Jetzt du! Tippe im Takt';
+
+  @override
+  String get bunt_applaus_tasten => 'Jetzt du! Eingabe klatscht';
+
+  @override
+  String get bunt_applaus_pad => 'Jetzt du! A klatscht';
+
+  @override
+  String get bunt_applaus_weiter => 'Weiter so';
+
+  @override
+  String get bunt_applaus_genau => 'Genau!';
+
+  @override
+  String get bunt_applaus_frueh => 'Etwas früh';
+
+  @override
+  String get bunt_applaus_spaet => 'Etwas spät';
+
+  @override
+  String get bunt_applaus_fehlt => 'Da fehlte noch etwas';
+
+  @override
+  String get bunt_applaus_flaeche => 'Klatschen';
+
+  @override
+  String bunt_applaus_wert(String sekunden) {
+    return '$sekunden s daneben';
+  }
+
+  @override
+  String get bunt_applaus_loesung => 'Wer hat den Takt?';
 }

@@ -120,6 +120,10 @@ class Reihumspiel {
             await teileTorte(t, schief: 12);
           case Nummernart.fehlt:
             await findeWasFehlt(t);
+          case Nummernart.monokel:
+            await maleMonokel(t, ei: 0.02 * tisch.antworten.length);
+          case Nummernart.applaus:
+            await klatscheNach(t, daneben: 20 * tisch.antworten.length);
           default:
             await tippe('tat-los');
             final haus = t.state<TatorthausState>(find.byType(Tatorthaus)), nr = tisch.nr;

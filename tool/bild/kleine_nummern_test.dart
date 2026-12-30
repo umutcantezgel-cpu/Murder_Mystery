@@ -6,13 +6,21 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/alibi/zeichen.dart' show stiftfarben;
+import 'package:mordakte/bunterabend/applaus.dart';
+import 'package:mordakte/bunterabend/monokel.dart';
+import 'package:mordakte/bunterabend/nummern/applaus.dart';
 import 'package:mordakte/bunterabend/nummern/fehlt.dart';
+import 'package:mordakte/bunterabend/nummern/monokel.dart';
 import 'package:mordakte/bunterabend/nummern/teilen.dart';
 import 'package:mordakte/bunterabend/torte.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/stil/stil.dart';
 
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../../test/bunterabend/kleine_hilfe.dart';
 import '../../test/party_widgets/hilfe.dart';
 
 final _rahmen = GlobalKey();
@@ -100,4 +108,74 @@ void main() {
       }
     });
   }
+
+  for (final (name, groesse) in [('hoch', const Size(360, 470)), ('breit', const Size(800, 560))]) {
+    testWidgets('Das Monokel $name', (t) async {
+      await zeige(t, Monokelspiel(key: UniqueKey(), saat: 4, fertig: false, onAntwort: (_) {}), groesse);
+      await bild(t, 'monokel_${name}_0');
+      final r = t.getRect(find.byKey(const ValueKey('monokel-spiegel')));
+      final g = await t.startGesture(r.center + Offset(r.width * 0.16, -r.height * 0.05));
+      for (var w = 0; w < 230; w += 6) {
+        await g.moveTo(r.center + Offset(0, -r.height * 0.05) + Offset.fromDirection(w * 3.14159 / 180, r.width * (0.16 + 0.004 * (w % 24 == 0 ? 1 : 0))));
+      }
+      await t.pump();
+      await bild(t, 'monokel_${name}_1');
+      for (var w = 230; w <= 360; w += 6) {
+        await g.moveTo(r.center + Offset(0, -r.height * 0.05) + Offset.fromDirection(w * 3.14159 / 180, r.width * 0.166));
+      }
+      await g.up();
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 450));
+      await bild(t, 'monokel_${name}_2');
+      await t.pump(const Duration(milliseconds: 900));
+      await bild(t, 'monokel_${name}_3');
+      await zeige(t, Monokelspiel(key: UniqueKey(), saat: 4, fertig: false, onAntwort: (_) {}), groesse);
+      await maleMonokel(t, ei: 0.2, gross: 0.24);
+      await bild(t, 'monokel_${name}_ei');
+    });
+    testWidgets('Der Applaus $name', (t) async {
+      await zeige(t, Applausspiel(key: UniqueKey(), takt: Klatschtakt(6), fertig: false, onAntwort: (_) {}, haut: const Color(0xFF8D5A3B), aermel: const Color(0xFF3F6FB5)), groesse);
+      await bild(t, 'applaus_${name}_0');
+      await t.tap(find.byKey(const ValueKey('applaus-los')));
+      await t.pump();
+      final s = t.state<ApplausspielState>(find.byType(Applausspiel));
+      for (var i = 0; i < 75; i++) {
+        await t.pump(const Duration(milliseconds: 10));
+      }
+      await bild(t, 'applaus_${name}_1');
+      for (var i = 0; i < 1000 && s.muster == null; i++) {
+        await t.pump(const Duration(milliseconds: 10));
+      }
+      await bild(t, 'applaus_${name}_2');
+      final m = s.muster!;
+      await t.tap(find.byKey(const ValueKey('applaus-flaeche')));
+      for (final (i, a) in m.indexed) {
+        for (var ms = 0; ms < a * s.widget.takt.achtel + const [10, -60, 150, 20, -170][i % 5]; ms += 10) {
+          await t.pump(const Duration(milliseconds: 10));
+        }
+        await t.tap(find.byKey(const ValueKey('applaus-flaeche')));
+        await t.pump(const Duration(milliseconds: 20));
+        if (i == 1) await bild(t, 'applaus_${name}_3');
+      }
+      await t.pump(const Duration(milliseconds: 700));
+      await bild(t, 'applaus_${name}_4');
+      await t.pump(const Duration(seconds: 3));
+      for (var i = 0; i < 2000 && (s.muster == null); i++) {
+        await t.pump(const Duration(milliseconds: 10));
+      }
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('Alle tragen ihr Monokel', (t) async {
+    const leute = [LookDef(gender: 'w', hair: '#3b2a20'), LookDef(gender: 'm', hat: 'cap', skin: '#8D5A3B'), LookDef(gender: 'w', hair: '#C9A15A', skin: '#F0C9A4'), LookDef(gender: 'm', hair: '#888888')];
+    const formen = [
+      [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+      [1.2, 1.0, 0.8, 1.0, 1.2, 1.0, 0.8, 1.0],
+      [1.05, 1.15, 0.95, 0.85, 1.05, 1.2, 0.9, 0.8],
+      [1.0, 1.05, 1.0, 0.95, 1.0, 1.05, 1.0, 0.95],
+    ];
+    await zeige(t, Center(child: Wrap(spacing: 12, runSpacing: 12, children: [for (final (i, p) in leute.indexed) Monokelkopf(look: p, antwort: Monokel.ausgedacht(50, formen[i]), groesse: 138, farbe: stiftfarben[i])])), const Size(360, 330));
+    await bild(t, 'monokel_alle');
+  });
 }

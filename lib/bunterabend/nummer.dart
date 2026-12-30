@@ -22,7 +22,9 @@ enum Nummernart {
   gesucht('gesucht', Icons.contact_support_rounded),
   hotel('hotel', Icons.hotel_rounded),
   teilen('bunterabend', Icons.cake_rounded),
-  fehlt('bunterabend', Icons.search_rounded);
+  fehlt('bunterabend', Icons.search_rounded),
+  monokel('bunterabend', Icons.panorama_fish_eye_rounded),
+  applaus('bunterabend', Icons.back_hand_rounded);
 
   const Nummernart(this.akte, this.zeichen);
 
@@ -56,6 +58,8 @@ enum Nummernart {
     hotel => l.hotel_titel,
     teilen => l.bunt_teilen,
     fehlt => l.bunt_fehlt,
+    monokel => l.bunt_monokel,
+    applaus => l.bunt_applaus,
   };
 }
 

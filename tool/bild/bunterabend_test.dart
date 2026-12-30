@@ -217,6 +217,10 @@ void main() {
               await teileTorte(t, schief: 14);
             case Nummernart.fehlt:
               await findeWasFehlt(t);
+            case Nummernart.monokel:
+              await maleMonokel(t, ei: 0.05);
+            case Nummernart.applaus:
+              await klatscheNach(t, daneben: 40);
             default:
               await tippe('tat-los');
               final haus = t.state<TatorthausState>(find.byType(Tatorthaus));

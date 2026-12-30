@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte/alibi/gemeinsam/seite.dart' show AlibirundeTisch, AlibirundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch, ZeugenrundeTischState;
+import 'package:mordakte/bunterabend/monokel.dart';
 import 'package:mordakte/bunterabend/nummer.dart';
 import 'package:mordakte/bunterabend/nummern/butler.dart';
 import 'package:mordakte/bunterabend/nummern/tat.dart';
@@ -92,11 +93,11 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
   }
   await bis(() => gaeste.every((g) => g.tisch.sitze.length == 3), 'alle sitzen');
   final seite = t.state<BunterabendTischState>(find.byType(BunterabendTisch)), ich = b.ben.ich;
-  // Mit der Staffel zusammen kommt jede Art von großer Nummer vor und jede kleine außer der Uhr, die steht in reihum_test.
+  // Mit der Staffel zusammen kommt jede Art von großer Nummer vor. Die kleinen teilen sich dieser Test und reihum_test.
   final kennungen = [ich, for (final g in gaeste) g.id]..sort();
   final saat = Iterable<int>.generate(200000).firstWhere((s) {
     final p = (staffel ? Abendlaenge.staffel : Abendlaenge.normal).programm(3, math.Random(s)).toSet();
-    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh, Nummernart.hotel, Nummernart.teilen, Nummernart.fehlt]) : p.containsAll([Nummernart.gesucht, Nummernart.geruecht, Nummernart.zug, Nummernart.skizze, Nummernart.glas, Nummernart.tat, Nummernart.butler]);
+    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh, Nummernart.hotel, Nummernart.fehlt, Nummernart.applaus]) : p.containsAll([Nummernart.gesucht, Nummernart.geruecht, Nummernart.zug, Nummernart.skizze, Nummernart.glas, Nummernart.monokel, Nummernart.butler]);
   });
   await bis(() => zeigt('bunt-los'), 'die Bühne');
   if (staffel) {
@@ -180,6 +181,12 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
           case Nummernart.fehlt:
             await findeWasFehlt(t);
             expect(tisch.antworten[ich], lessThan(1500));
+          case Nummernart.monokel:
+            await maleMonokel(t, ei: 0.04);
+            expect(Monokel.daneben(tisch.antworten[ich]!), inInclusiveRange(30, 160));
+          case Nummernart.applaus:
+            await klatscheNach(t, daneben: 30);
+            expect(tisch.antworten[ich], inInclusiveRange(10, 80));
           default:
             await tippe('tat-los');
             final haus = t.state<TatorthausState>(find.byType(Tatorthaus));

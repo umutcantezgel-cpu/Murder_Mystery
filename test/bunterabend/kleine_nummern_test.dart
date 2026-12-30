@@ -1,10 +1,14 @@
-// Die Rechnung hinter „Gerecht geteilt“ und „Was fehlt?“ und beide mit echten Fingern und Tasten.
+// Die Rechnung hinter „Gerecht geteilt“, „Was fehlt?“, „Das Monokel“ und „Der Applaus“, und alle mit echten Fingern und Tasten.
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/bunterabend/applaus.dart';
+import 'package:mordakte/bunterabend/monokel.dart';
+import 'package:mordakte/bunterabend/nummern/applaus.dart';
 import 'package:mordakte/bunterabend/nummern/fehlt.dart';
+import 'package:mordakte/bunterabend/nummern/monokel.dart';
 import 'package:mordakte/bunterabend/nummern/teilen.dart';
 import 'package:mordakte/bunterabend/torte.dart';
 import 'package:mordakte/bunterabend/zwischen.dart';
@@ -111,5 +115,116 @@ void main() {
     expect(gesagt.length, 2);
     expect(gesagt[0], lessThan(1500));
     expect(gesagt[1] - gesagt[0], closeTo(Requisitentisch.strafe, 700));
+  });
+
+  test('Je runder der Strich, desto weniger fehlt, und die Form lässt sich aus der Zahl wieder malen', () {
+    List<Punkt> strich({double ei = 0, double zittern = 0, double von = 0, double bis = 360, double r = 0.5, Punkt m = (x: 0.1, y: -0.2)}) {
+      final w = math.Random(3);
+      return [
+        for (var g = von; g <= bis; g += 4)
+          if (r * (1 + zittern * (w.nextDouble() * 2 - 1)) case final d) (x: m.x + d * (1 + ei) * math.cos(g * math.pi / 180), y: m.y + d * (1 - ei) * math.sin(g * math.pi / 180)),
+      ];
+    }
+
+    final rund = Monokel.miss(strich()).rund!;
+    expect(rund.daneben, lessThan(3));
+    expect(rund.radius, closeTo(0.5, 0.002));
+    expect(rund.mitte.x, closeTo(0.1, 0.002));
+    var davor = -1;
+    for (final ei in [0.0, 0.03, 0.08, 0.15, 0.25]) {
+      final x = Monokel.miss(strich(ei: ei)).rund!.antwort;
+      expect(Monokel.gueltig(x), isTrue);
+      expect(Monokel.daneben(x), greaterThan(davor));
+      davor = Monokel.daneben(x);
+      final f = Monokel.form(x);
+      expect(f[0], closeTo(1 + ei, 0.035));
+      expect(f[2], closeTo(1 - ei, 0.035));
+      expect(Monokel.abstand(f, math.pi), closeTo(f[4], 1e-9));
+    }
+    expect(Monokel.miss(strich(zittern: 0.04)).rund!.daneben, inInclusiveRange(20, 120));
+    // Eine Lücke kostet, ein Bogen ist kein Kreis, ein Punkt kein Glas.
+    expect(Monokel.miss(strich(bis: 330)).rund!.daneben, greaterThan(20));
+    expect(Monokel.miss(strich(bis: 250)).fehler, Strichfehler.offen);
+    expect(Monokel.miss(strich(r: 0.12)).fehler, Strichfehler.klein);
+    expect(Monokel.miss(const [(x: 0, y: 0)]).fehler, Strichfehler.klein);
+    expect(Monokel.miss([for (var i = 0; i < 40; i++) (x: i / 50, y: i / 90)]).rund, isNull);
+    expect(Monokel.gueltig(Monokel.ausgedacht(999, List.filled(8, 1.4))), isTrue);
+  });
+
+  test('Was Philomena vorklatscht, wird länger und klingt nie zweimal gleich', () {
+    for (var saat = 0; saat < 300; saat++) {
+      for (var stufe = 1; stufe <= 4; stufe++) {
+        final t = Klatschtakt(saat, stufe: stufe);
+        expect(t.muster.length, Klatschtakt.runden);
+        for (final (r, m) in t.muster.indexed) {
+          expect(m.length, 2 + stufe.clamp(1, 3) + r);
+          expect(m.toSet().length, greaterThan(1));
+          expect(t.zeiten(r).last, lessThan(7000));
+        }
+      }
+    }
+    expect((Klatschtakt.daneben([0, 0]), Klatschtakt.daneben([-100, 50]), Klatschtakt.daneben([5000, 0])), (0, 75, 200));
+  });
+
+  testWidgets('Ein Monokel mit dem Finger', (t) async {
+    final gesagt = <int>[];
+    await zeige(t, Monokelspiel(saat: 5, fertig: false, onAntwort: gesagt.add));
+    await maleMonokel(t, grad: 200);
+    expect(find.textContaining('offen'), findsOneWidget);
+    await maleMonokel(t, gross: 0.06);
+    expect(find.textContaining('Auge'), findsOneWidget);
+    expect(gesagt, isEmpty);
+    await maleMonokel(t);
+    expect(Monokel.daneben(gesagt.single), lessThan(25));
+    expect(find.textContaining('gedrechselt'), findsOneWidget);
+    await maleMonokel(t);
+    expect(gesagt.length, 1);
+  });
+
+  testWidgets('Ein Monokel mit den Tasten: Wer dagegenhält, malt runder', (t) async {
+    final gesagt = <int>[];
+    for (final haelt in [false, true]) {
+      await zeige(t, Monokelspiel(key: ValueKey(haelt), saat: 5, fertig: false, onAntwort: gesagt.add));
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      final s = t.state<MonokelspielState>(find.byType(Monokelspiel));
+      LogicalKeyboardKey? unten;
+      for (var i = 0; i < 160; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+        if (!haelt) continue;
+        final soll = s.offen > 0.51 ? LogicalKeyboardKey.arrowLeft : (s.offen < 0.49 ? LogicalKeyboardKey.arrowRight : null);
+        if (soll == unten) continue;
+        if (unten != null) await t.sendKeyUpEvent(unten);
+        if (soll != null) await t.sendKeyDownEvent(soll);
+        unten = soll;
+      }
+      if (unten != null) await t.sendKeyUpEvent(unten);
+    }
+    expect(gesagt.length, 2);
+    expect(Monokel.daneben(gesagt[1]), lessThan(60));
+    expect(Monokel.daneben(gesagt[0]), greaterThan(Monokel.daneben(gesagt[1])));
+  });
+
+  testWidgets('Nachklatschen: Wer den Takt hält, liegt vorn, und ein vergessener Klatscher kostet', (t) async {
+    final gesagt = <int>[];
+    for (final (daneben, vergisst) in [(0, false), (150, false), (0, true)]) {
+      await zeige(t, Applausspiel(key: ValueKey((daneben, vergisst)), takt: Klatschtakt(5), fertig: false, onAntwort: gesagt.add, haut: const Color(0xFFD9A67C), aermel: const Color(0xFF7A2859)));
+      await klatscheNach(t, daneben: daneben, vergisst: vergisst);
+    }
+    expect(gesagt.length, 3);
+    expect(gesagt[0], lessThan(30));
+    expect(gesagt[1], inInclusiveRange(120, 190));
+    expect(gesagt[2], inInclusiveRange(20, 70));
+  });
+
+  testWidgets('Nachklatschen mit der Eingabetaste', (t) async {
+    final gesagt = <int>[];
+    await zeige(t, Applausspiel(takt: Klatschtakt(8, stufe: 1), fertig: false, onAntwort: gesagt.add, haut: const Color(0xFFD9A67C), aermel: const Color(0xFF7A2859)));
+    await t.tap(find.byKey(const ValueKey('applaus-los')));
+    final s = t.state<ApplausspielState>(find.byType(Applausspiel));
+    for (var i = 0; i < 4000 && gesagt.isEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+      if (s.muster != null) await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    }
+    expect(gesagt.single, inInclusiveRange(1, Klatschtakt.hoechstens));
   });
 }

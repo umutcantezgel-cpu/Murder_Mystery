@@ -41893,6 +41893,192 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{was, select, pokal{Pokal} krone{Krone} maske{Maske} akkordeon{Akkordeon} strohhut{Strohhut} melone{Melone} flamingo{Flamingo} koffer{Koffer} telefon{Telefon} uhr{Taschenuhr} brille{Brille} lupe{Lupe} giesskanne{Gießkanne} rose{Rose} apfel{Apfel} zitrone{Zitrone} osterei{Osterei} papierlaterne{Laterne} glocke{Glocke} schachfigur{Schachpferd} zinnsoldat{Zinnsoldat} teetasse{Teetasse} torte{Torte} schluessel{Schlüssel} brautstrauss{Blumenstrauß} schildkroete{Schildkröte} muschel{Muschel} gartenzwerg{Gartenzwerg} stiefel{Stiefel} socken{Socken} peruecke{Perücke} bart{Falscher Bart} mikrofon{Mikrofon} garnrolle{Garnrolle} filmkamera{Filmkamera} spieluhr{Spieluhr} schreibmaschine{Schreibmaschine} papierkranich{Papierkranich} moehre{Möhre} kokosnuss{Kokosnuss} honigglas{Honigglas} zahnrad{Zahnrad} schere{Schere} eimer{Eimer} other{Knopf}}'**
   String bunt_sache(String was);
+
+  /// No description provided for @bunt_monokel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Monokel'**
+  String get bunt_monokel;
+
+  /// No description provided for @bunt_monokel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Male einen Kreis in einem Zug. Je runder, desto besser sitzt das Glas.'**
+  String get bunt_monokel_text;
+
+  /// No description provided for @bunt_monokel_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'Male einen Kreis auf den Spiegel'**
+  String get bunt_monokel_mal;
+
+  /// No description provided for @bunt_monokel_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Eingabe setzt an, Pfeile halten den Kreis rund'**
+  String get bunt_monokel_tasten;
+
+  /// No description provided for @bunt_monokel_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'A setzt an, das Kreuz hält den Kreis rund'**
+  String get bunt_monokel_pad;
+
+  /// No description provided for @bunt_monokel_halte.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechts macht weiter, links macht enger'**
+  String get bunt_monokel_halte;
+
+  /// No description provided for @bunt_monokel_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kreis ist noch offen. Noch einmal!'**
+  String get bunt_monokel_offen;
+
+  /// No description provided for @bunt_monokel_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt auf kein Auge. Größer, bitte!'**
+  String get bunt_monokel_klein;
+
+  /// No description provided for @bunt_monokel_spiegel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Schminkspiegel mit Philomena Samt'**
+  String get bunt_monokel_spiegel;
+
+  /// No description provided for @bunt_monokel_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{prozent} % rund'**
+  String bunt_monokel_wert(String prozent);
+
+  /// No description provided for @bunt_monokel_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gedrechselt!'**
+  String get bunt_monokel_genau;
+
+  /// No description provided for @bunt_monokel_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Das sitzt!'**
+  String get bunt_monokel_gut;
+
+  /// No description provided for @bunt_monokel_geht.
+  ///
+  /// In de, this message translates to:
+  /// **'Fast rund'**
+  String get bunt_monokel_geht;
+
+  /// No description provided for @bunt_monokel_ei.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Ei'**
+  String get bunt_monokel_ei;
+
+  /// No description provided for @bunt_monokel_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sieht damit am besten aus?'**
+  String get bunt_monokel_loesung;
+
+  /// No description provided for @bunt_monokel_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Person trägt, was sie gemalt hat. Drei Punkte für das rundeste Glas, danach zwei und einer.'**
+  String get bunt_monokel_loesung_text;
+
+  /// No description provided for @bunt_applaus.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Applaus'**
+  String get bunt_applaus;
+
+  /// No description provided for @bunt_applaus_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Philomena klatscht vor. Klatsch es genauso nach, dreimal.'**
+  String get bunt_applaus_text;
+
+  /// No description provided for @bunt_applaus_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorklatschen'**
+  String get bunt_applaus_los;
+
+  /// No description provided for @bunt_applaus_hoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör genau zu'**
+  String get bunt_applaus_hoer;
+
+  /// No description provided for @bunt_applaus_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! Tippe im Takt'**
+  String get bunt_applaus_du;
+
+  /// No description provided for @bunt_applaus_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! Eingabe klatscht'**
+  String get bunt_applaus_tasten;
+
+  /// No description provided for @bunt_applaus_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du! A klatscht'**
+  String get bunt_applaus_pad;
+
+  /// No description provided for @bunt_applaus_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter so'**
+  String get bunt_applaus_weiter;
+
+  /// No description provided for @bunt_applaus_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau!'**
+  String get bunt_applaus_genau;
+
+  /// No description provided for @bunt_applaus_frueh.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas früh'**
+  String get bunt_applaus_frueh;
+
+  /// No description provided for @bunt_applaus_spaet.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas spät'**
+  String get bunt_applaus_spaet;
+
+  /// No description provided for @bunt_applaus_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlte noch etwas'**
+  String get bunt_applaus_fehlt;
+
+  /// No description provided for @bunt_applaus_flaeche.
+  ///
+  /// In de, this message translates to:
+  /// **'Klatschen'**
+  String get bunt_applaus_flaeche;
+
+  /// No description provided for @bunt_applaus_wert.
+  ///
+  /// In de, this message translates to:
+  /// **'{sekunden} s daneben'**
+  String bunt_applaus_wert(String sekunden);
+
+  /// No description provided for @bunt_applaus_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat den Takt?'**
+  String get bunt_applaus_loesung;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

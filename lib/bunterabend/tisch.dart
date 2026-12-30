@@ -15,7 +15,9 @@ import '../kabinett/gemeinsam/tisch.dart';
 import '../unruh/haus.dart';
 import '../unruh/hausabend.dart';
 import '../unruh/tisch.dart';
+import 'applaus.dart';
 import 'nummer.dart';
+import 'monokel.dart';
 import 'torte.dart';
 import 'zwischen.dart';
 
@@ -203,7 +205,7 @@ class Buntertisch implements Tischregeln {
   bool lagRichtig(String wer) => verdacht[wer] == fall!.tat;
 
   /// Wo die richtige Antwort liegt, bei den kurzen Nummern, die eine haben.
-  int abstand(int antwort) => switch (art) { Nummernart.glas => (antwort - Glas(saat).zahl).abs(), Nummernart.teilen => Torte.daneben(antwort), _ => antwort.abs() };
+  int abstand(int antwort) => switch (art) { Nummernart.glas => (antwort - Glas(saat).zahl).abs(), Nummernart.teilen => Torte.daneben(antwort), Nummernart.monokel => Monokel.daneben(antwort), _ => antwort.abs() };
 
   // --- Züge ----------------------------------------------------------------------
 
@@ -215,6 +217,8 @@ class Buntertisch implements Tischregeln {
     Nummernart.butler => Klingelsturm.gueltig(antwort),
     Nummernart.teilen => Torte.gueltig(antwort),
     Nummernart.fehlt => antwort >= 0 && antwort <= Requisitentisch.hoechstens,
+    Nummernart.monokel => Monokel.gueltig(antwort),
+    Nummernart.applaus => antwort >= 0 && antwort <= Klatschtakt.hoechstens,
     _ => antwort.abs() < 100000,
   };
 

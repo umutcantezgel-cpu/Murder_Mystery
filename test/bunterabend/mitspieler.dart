@@ -10,6 +10,7 @@ import 'package:mordakte/alibi/vorrat.dart';
 import 'package:mordakte/alibi/stand.dart' show packe;
 import 'package:mordakte/augenzeuge/gemeinsam/tisch.dart';
 import 'package:mordakte/augenzeuge/vorrat.dart';
+import 'package:mordakte/bunterabend/monokel.dart';
 import 'package:mordakte/bunterabend/nummer.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
 import 'package:mordakte/bunterabend/vorhang/staffel.dart';
@@ -72,7 +73,7 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
     Buntertisch(phase: Buntphase.zwischen) => [
       'antwort',
       nr,
-      switch (t.art) { Nummernart.vonuns => w.nextInt(t.leute.length), Nummernart.glas => w.nextInt(Glas.hoechstens), Nummernart.zwoelf => w.nextInt(4000) - 2000, Nummernart.teilen => Torte(t.saat).packe((winkel: w.nextDouble() * 6, stelle: w.nextDouble() * 0.6 - 0.3)), Nummernart.fehlt => 3000 + w.nextInt(20000), Nummernart.butler => Klingelsturm.packe(w.nextInt(4), 18 + w.nextDouble() * 15), _ => 1500 + w.nextInt(6000) },
+      switch (t.art) { Nummernart.vonuns => w.nextInt(t.leute.length), Nummernart.glas => w.nextInt(Glas.hoechstens), Nummernart.zwoelf => w.nextInt(4000) - 2000, Nummernart.teilen => Torte(t.saat).packe((winkel: w.nextDouble() * 6, stelle: w.nextDouble() * 0.6 - 0.3)), Nummernart.monokel => Monokel.ausgedacht(w.nextInt(300), [for (var i = 0; i < 8; i++) 0.85 + w.nextDouble() * 0.3]), Nummernart.applaus => 20 + w.nextInt(300), Nummernart.fehlt => 3000 + w.nextInt(20000), Nummernart.butler => Klingelsturm.packe(w.nextInt(4), 18 + w.nextDouble() * 15), _ => 1500 + w.nextInt(6000) },
     ],
     Buntertisch(phase: Buntphase.kulisse, ort: null) => ['schau', nr, t.offeneOrte[w.nextInt(t.offeneOrte.length)]],
     Buntertisch(phase: Buntphase.kulisse) => ['zeig', nr, w.nextInt(2)],

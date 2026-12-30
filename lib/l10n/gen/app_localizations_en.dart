@@ -26149,4 +26149,107 @@ class LEn extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get bunt_monokel => 'The Monocle';
+
+  @override
+  String get bunt_monokel_text =>
+      'Draw a circle in a single stroke. The rounder it is, the better the lens fits.';
+
+  @override
+  String get bunt_monokel_mal => 'Draw a circle on the mirror';
+
+  @override
+  String get bunt_monokel_tasten =>
+      'Enter starts, the arrows keep the circle round';
+
+  @override
+  String get bunt_monokel_pad => 'A starts, the D-pad keeps the circle round';
+
+  @override
+  String get bunt_monokel_halte =>
+      'Right makes it wider, left makes it tighter';
+
+  @override
+  String get bunt_monokel_offen => 'The circle is still open. Try again!';
+
+  @override
+  String get bunt_monokel_klein =>
+      'That would not fit any eye. Bigger, please!';
+
+  @override
+  String get bunt_monokel_spiegel => 'A dressing mirror with Philomena Samt';
+
+  @override
+  String bunt_monokel_wert(String prozent) {
+    return '$prozent% round';
+  }
+
+  @override
+  String get bunt_monokel_genau => 'As if made on a lathe!';
+
+  @override
+  String get bunt_monokel_gut => 'A perfect fit!';
+
+  @override
+  String get bunt_monokel_geht => 'Nearly round';
+
+  @override
+  String get bunt_monokel_ei => 'A lovely egg';
+
+  @override
+  String get bunt_monokel_loesung => 'Who wears it best?';
+
+  @override
+  String get bunt_monokel_loesung_text =>
+      'Everyone wears what they drew. Three points for the roundest lens, then two and one.';
+
+  @override
+  String get bunt_applaus => 'The Applause';
+
+  @override
+  String get bunt_applaus_text =>
+      'Philomena claps first. Clap it back exactly the same, three times.';
+
+  @override
+  String get bunt_applaus_los => 'Show me';
+
+  @override
+  String get bunt_applaus_hoer => 'Listen closely';
+
+  @override
+  String get bunt_applaus_du => 'Your turn! Tap in time';
+
+  @override
+  String get bunt_applaus_tasten => 'Your turn! Enter claps';
+
+  @override
+  String get bunt_applaus_pad => 'Your turn! A claps';
+
+  @override
+  String get bunt_applaus_weiter => 'Keep going';
+
+  @override
+  String get bunt_applaus_genau => 'Spot on!';
+
+  @override
+  String get bunt_applaus_frueh => 'A little early';
+
+  @override
+  String get bunt_applaus_spaet => 'A little late';
+
+  @override
+  String get bunt_applaus_fehlt => 'Something was missing';
+
+  @override
+  String get bunt_applaus_flaeche => 'Clap';
+
+  @override
+  String bunt_applaus_wert(String sekunden) {
+    return '$sekunden s off';
+  }
+
+  @override
+  String get bunt_applaus_loesung => 'Who has rhythm?';
 }

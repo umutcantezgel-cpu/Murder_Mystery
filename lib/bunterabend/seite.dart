@@ -14,6 +14,7 @@ import '../alibi/teile.dart' show Tischseite;
 import '../alibi/weiterreichen.dart';
 import '../alibi/zeichen.dart' show stiftfarben;
 import '../app/router.dart';
+import '../app/theme.dart' show hexColor;
 import '../app/wartebild.dart';
 import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
@@ -39,10 +40,13 @@ import '../hotel/gemeinsam/seite.dart' show HotelrundeTisch;
 import '../hotel/stand.dart' show Hotelstand;
 import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
+import 'applaus.dart';
 import 'buehne.dart';
 import 'nummer.dart';
+import 'nummern/applaus.dart';
 import 'nummern/butler.dart';
 import 'nummern/fehlt.dart';
+import 'nummern/monokel.dart';
 import 'nummern/teilen.dart';
 import 'nummern/ergebnis.dart';
 import 'nummern/glas.dart';
@@ -178,7 +182,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
 
   /// Bis es achtmal geklingelt hat, vergeht eine Weile. Vorher geht niemand über andere hinweg.
   @override
-  Duration get geduldsfaden => tisch.phase == Buntphase.zwischen && tisch.art == Nummernart.butler ? const Duration(seconds: 90) : super.geduldsfaden;
+  Duration get geduldsfaden => tisch.phase == Buntphase.zwischen && const {Nummernart.butler, Nummernart.applaus, Nummernart.fehlt}.contains(tisch.art) ? const Duration(seconds: 90) : super.geduldsfaden;
 
   @override
   void geaendert(Object? vorher) {
@@ -702,6 +706,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       Nummernart.butler => (l.but_titel, l.bunt_butler_bereit),
       Nummernart.teilen => (l.bunt_teilen, l.bunt_teilen_text),
       Nummernart.fehlt => (l.bunt_fehlt, l.bunt_fehlt_text),
+      Nummernart.monokel => (l.bunt_monokel, l.bunt_monokel_text),
+      Nummernart.applaus => (l.bunt_applaus, l.bunt_applaus_text),
       _ => (l.bunt_tat, l.bunt_tat_text),
     };
     return _seite(
@@ -717,6 +723,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         Nummernart.butler => _gedient(context, meins),
         Nummernart.teilen => Tortenschnitt(key: key, torte: Torte(saat), fertig: fertig, onAntwort: _gib),
         Nummernart.fehlt => Requisitenspiel(key: key, tisch: Requisitentisch(saat, stufe: t.stufe), fertig: fertig, onAntwort: _gib),
+        Nummernart.monokel => Monokelspiel(key: key, saat: saat, fertig: fertig, onAntwort: _gib),
+        Nummernart.applaus => Applausspiel(key: key, takt: Klatschtakt(saat, stufe: t.stufe), fertig: fertig, onAntwort: _gib, haut: hexColor(lookVon(meineId).skin), aermel: hexColor(lookVon(meineId).coat)),
         _ => Tatorthaus(key: key, tatort: Tatort(saat), fertig: fertig, onAntwort: _gib),
       },
     );
@@ -784,6 +792,18 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         (int x) => teilung(l, x),
       ),
       Nummernart.fehlt => (l.bunt_fehlt_loesung, l.bunt_naechste_text, Fehltbild(tisch: t.einGeraet ? null : Requisitentisch(t.saat, stufe: t.stufe), breite: breit ? 460 : 320), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
+      Nummernart.monokel => (
+        l.bunt_monokel_loesung,
+        l.bunt_monokel_loesung_text,
+        Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [for (final p in reihe) Monokelkopf(look: lookVon(p.id), antwort: t.antworten[p.id]!, groesse: breit ? 190 : (reihe.length > 4 ? 100 : 138), farbe: stiftVon(p.id))]),
+        (int x) => rundwort(l, x),
+      ),
+      Nummernart.applaus => (
+        l.bunt_applaus_loesung,
+        l.bunt_naechste_text,
+        SizedBox(width: breit ? 420 : 300, height: breit ? 270 : 200, child: Stack(children: [Positioned.fill(child: Buehne(hoehe: breit ? 270 : 200, leer: true)), const Positioned.fill(bottom: 24, child: Klatschbild())])),
+        (int x) => taktwort(l, x),
+      ),
       _ => (l.bunt_tat_loesung, l.bunt_naechste_text, Tatortbild(breite: breit ? 290 : 200), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
     };
     return _seite(

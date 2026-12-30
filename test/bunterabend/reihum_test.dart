@@ -20,8 +20,9 @@ import '../party_widgets/hilfe.dart';
 import 'mitspieler.dart';
 import 'reihum_hilfe.dart';
 
-/// Diese beiden kommen an einem Gerät erst hinter dem Vorhang dran, alles andere am langen Abend.
-const _kleineSpaeter = {Nummernart.glas, Nummernart.zwoelf};
+/// Mehr als fünf kleine Nummern passen auch in den langen Abend nicht. Diese beiden kommen erst hinter dem Vorhang dran,
+/// die anderen beiden spielt seite_test.
+const _kleineSpaeter = {Nummernart.glas, Nummernart.zwoelf}, _anderswo = {Nummernart.fehlt, Nummernart.applaus};
 
 /// Die erste Saat, bei der nichts doppelt ist, [ohne] fehlt und alles aus [dabei] vorkommt.
 (int, List<Nummernart>) _programm(Abendlaenge wie, Set<Nummernart> ohne, {Set<Nummernart> dabei = const {}}) {
@@ -80,8 +81,8 @@ void main() {
     await s.tippe('reihum-los');
     expect(seite.runde!.gaeste.length, 4);
     await s.warte(6);
-    // Ein Programm, in dem nichts doppelt vorkommt: alle großen Nummern und fünf kleine. Die übrigen zwei stehen im Abend danach.
-    final programm = _programm(Abendlaenge.lang, _kleineSpaeter), saat = programm.$1;
+    // Ein Programm, in dem nichts doppelt vorkommt: alle großen Nummern und fünf kleine.
+    final programm = _programm(Abendlaenge.lang, {..._kleineSpaeter, ..._anderswo}), saat = programm.$1;
     s.seite.ziehFrei(['los', saat, Abendlaenge.lang.index, 1, <String>[], <int>[], <int>[], <String>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1]);
     await s.warte(4);
     expect((s.tisch.laeuft, s.tisch.leute.length, s.tisch.einGeraet), (true, 4, true));
@@ -97,7 +98,7 @@ void main() {
 
     await s.spiele();
     expect(s.gespielt.toSet(), programm.$2.toSet());
-    expect(s.gespielt.toSet(), {for (final n in Nummernart.values) if (n.reihum && !_kleineSpaeter.contains(n)) n});
+    expect(s.gespielt.toSet(), {for (final n in Nummernart.values) if (n.reihum && !_kleineSpaeter.contains(n) && !_anderswo.contains(n)) n});
     expect(s.uebergaben.length, 4, reason: 'alle hatten das Gerät einmal');
     expect(s.zeigt('bunt-ende'), isTrue);
     expect(meta.bunterabend.abende, 1);
