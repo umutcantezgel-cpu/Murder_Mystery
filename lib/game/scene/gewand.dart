@@ -45,6 +45,9 @@ class Gewand {
     this.kappeVerkehrt = false,
     this.strickmuetze = false,
     this.kurzeHose = false,
+    this.kniehose = false,
+    this.bodenlang = false,
+    this.reifrock = false,
     this.gestreift = false,
     this.gemustert = false,
     this.robe = false,
@@ -65,7 +68,7 @@ class Gewand {
   final Color hose;
   final Color schuh;
   final Schuhwerk schuhwerk;
-  final bool weiteHose, engeHose, gesteppt, leder, strick, kariert, glitzer, guertel, fliege, hochgekrempelt, handschuhe, taschen, kopfhoerer, kappeVerkehrt, strickmuetze, kurzeHose, gestreift, gemustert;
+  final bool weiteHose, engeHose, gesteppt, leder, strick, kariert, glitzer, guertel, fliege, hochgekrempelt, handschuhe, taschen, kopfhoerer, kappeVerkehrt, strickmuetze, kurzeHose, kniehose, bodenlang, reifrock, gestreift, gemustert;
 
   /// Langes, gerades Gewand bis zu den Knöcheln.
   final bool robe;
@@ -116,9 +119,9 @@ class Gewand {
 
   /// Saumhöhe über dem Boden (Statur „normal“).
   double get saum => switch (schnitt) {
-        Schnitt.mantel => 11.5,
+        Schnitt.mantel => bodenlang ? 5.0 : 11.5,
         Schnitt.gehrock => 12.5,
-        Schnitt.kleid => robe ? 4.6 : 8.5,
+        Schnitt.kleid => bodenlang ? 3.2 : robe ? 4.6 : 8.5,
         Schnitt.schuerze => 12.5,
         Schnitt.strickjacke => 18.5,
         Schnitt.latzhose => 23.5,
@@ -370,6 +373,9 @@ class Gewand {
       kappeVerkehrt: hat(r'verkehrt'),
       strickmuetze: hat(r'strickmütze'),
       kurzeHose: hat(r'kurze hose|shorts'),
+      kniehose: hat(r'kniehose'),
+      bodenlang: hat(r'bis zum boden|so weitem rock'),
+      reifrock: hat(r'so weitem rock'),
       gestreift: hat(r'gestreift'),
       gemustert: hat(r'mit muscheln|geblümt|gepunktet'),
       robe: robe,

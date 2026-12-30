@@ -1,0 +1,555 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Gegenstände und Indizien. Lage = wo der Gegenstand während der Ermittlungsrunden ist; sie ist in allen Pfaden gleich (Regel K-1), außer bei dem versteckten roten Büchlein. Jede Spur nennt, in welchen Pfaden sie entsteht (entstehtWenn: immer oder pfade), was sie dort zeigt und was in den anderen Pfaden zu sehen ist (harmlos). Das Büchlein ist nie ein Kartenmarker; seine vier möglichen Verstecke gibt es in allen Pfaden als gleiche Untersuchungsziele.",
+  "nebendelikte": [
+    {
+      "id": "nd_waden",
+      "person": "tazio",
+      "text": "Die schönsten Waden Venedigs sind nicht echt. Er stopft sie jeden Morgen mit Schafwolle aus.",
+      "duText": "Die schönsten Waden Venedigs sind nicht echt. Du stopfst sie jeden Morgen mit Schafwolle aus."
+    },
+    {
+      "id": "nd_eselsohren",
+      "person": "fiammetta",
+      "text": "Verkauft heimlich Masken, die aussehen wie die hohen Herren der Stadt. Alle haben Eselsohren.",
+      "duText": "Du verkaufst heimlich Masken, die aussehen wie die hohen Herren der Stadt. Alle haben Eselsohren."
+    },
+    {
+      "id": "nd_kork",
+      "person": "nico",
+      "text": "Der beste Gondoliere der Stadt kann nicht schwimmen. Unter dem Hemd trägt er eine Weste aus Kork.",
+      "duText": "Du bist der beste Gondoliere der Stadt und kannst nicht schwimmen. Unter dem Hemd trägst du eine Weste aus Kork."
+    },
+    {
+      "id": "nd_komoedien",
+      "person": "ginevra",
+      "text": "Schreibt unter dem Namen Signor Topolino Komödien fürs Theater. In jeder kommt ein geiziger Onkel vor.",
+      "duText": "Du schreibst unter dem Namen Signor Topolino Komödien fürs Theater. In jeder kommt ein geiziger Onkel vor."
+    },
+    {
+      "id": "nd_puder",
+      "person": "bettina",
+      "text": "Hat zwei Dosen verwechselt. Auf allen Perücken im Haus liegt heute Puderzucker.",
+      "duText": "Du hast zwei Dosen verwechselt. Auf allen Perücken im Haus liegt heute Puderzucker."
+    },
+    {
+      "id": "nd_tierarzt",
+      "person": "oreste",
+      "text": "Ist eigentlich Tierarzt. In Venedig gibt es keine Pferde, darum behandelt er jetzt Menschen, so ähnlich.",
+      "duText": "Du bist eigentlich Tierarzt. In Venedig gibt es keine Pferde, darum behandelst du jetzt Menschen, so ähnlich."
+    },
+    {
+      "id": "nd_augen",
+      "person": "eusebio",
+      "text": "Sieht fast nichts mehr und gibt es nicht zu. Er erkennt alle Gäste am Schritt.",
+      "duText": "Du siehst fast nichts mehr und gibst es nicht zu. Du erkennst alle Gäste am Schritt."
+    },
+    {
+      "id": "nd_hohes_c",
+      "person": "aurora",
+      "text": "Ihr berühmtes hohes C singt seit zwei Jahren die Zuckerbäckerin, hinter dem Vorhang.",
+      "duText": "Dein berühmtes hohes C singt seit zwei Jahren die Zuckerbäckerin, hinter dem Vorhang."
+    }
+  ],
+  "gegenstaende": [
+    {
+      "id": "sonnenmantel",
+      "name": "Goldener Mantel der Sonne",
+      "beschreibung": "Ein schwerer Mantel aus Goldstoff, mit Gürtel und Handschuhen. Obendrauf liegt die goldene Maske und lächelt an die Decke.",
+      "lage": {
+        "einrichtung": "gang_haken",
+        "ort": "im_dienergang",
+        "stelle": "im Dienergang, gleich hinter der Spiegeltür"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_mantel_maske",
+          "stelle": "Innenseite der goldenen Maske",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der goldenen Maske ist das Gold noch feucht. Wer sie trug, hatte danach Gold an der Nase, jedenfalls bis zum nächsten Waschbecken. An der Nase des Grafen ist keins. Er hat gar nicht getanzt.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        },
+        {
+          "id": "spur_mantel_tazio",
+          "stelle": "Haken am Mantel",
+          "entstehtWenn": {
+            "pfade": [
+              "tazio"
+            ]
+          },
+          "zeigt": "Am Haken des Mantels hängt ein dickes Büschel Schafwolle. An Tazios linker Wade fehlt genau so viel.",
+          "harmlos": "Am Haken des Mantels hängt eine blaue Feder. Sie kommt vom Pfau, und der gibt nichts zu.",
+          "rolle": {
+            "tazio": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_mantel_nico",
+          "stelle": "goldener Gürtel",
+          "entstehtWenn": {
+            "pfade": [
+              "nico"
+            ]
+          },
+          "zeigt": "Im goldenen Gürtel klemmt ein Stück Kork. An der Weste, die unter Nicos Hemd knistert, fehlt genau diese Ecke.",
+          "harmlos": "Im goldenen Gürtel klemmt ein Krümel von einem Krapfen. Der Graf tanzte nie mit leerem Magen.",
+          "rolle": {
+            "nico": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_mantel_ginevra",
+          "stelle": "goldene Handschuhe",
+          "entstehtWenn": {
+            "pfade": [
+              "ginevra"
+            ]
+          },
+          "zeigt": "Innen in den goldenen Handschuhen ist violette Tinte, an allen zehn Fingern. So kleckst im ganzen Haus nur Ginevra.",
+          "harmlos": "Im linken Handschuh steckt ein Zettel: „Links ist hier.“ Der Graf verwechselte das gern.",
+          "rolle": {
+            "ginevra": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weisse_maske",
+      "name": "Fiammettas weiße Maske",
+      "beschreibung": "Eine glatte weiße Maske an einem Band. Fiammetta trägt sie den ganzen Abend um den Hals.",
+      "lage": {
+        "traeger": "fiammetta",
+        "stelle": "an einem Band um Fiammettas Hals"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_maske_gold",
+          "stelle": "Innenseite",
+          "entstehtWenn": {
+            "pfade": [
+              "fiammetta"
+            ]
+          },
+          "zeigt": "Innen in der weißen Maske klebt Blattgold, genau an der Nase. Fiammetta fasst feuchtes Gold sonst nur mit dem Pinsel an. So kommt es dorthin, wenn man vorher die goldene Sonne getragen hat.",
+          "harmlos": "Innen in der weißen Maske steht ganz klein: „Kinn hoch!“ Das schreibt Fiammetta in jede.",
+          "rolle": {
+            "fiammetta": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hutschachtel",
+      "name": "Tazios Hutschachtel",
+      "beschreibung": "Eine runde Schachtel mit blauen Streifen. Sie ist für einen Hut viel zu weich, wenn man daraufdrückt.",
+      "lage": {
+        "einrichtung": "hutschachtel",
+        "ort": "an_der_hutschachtel",
+        "stelle": "im Ankleidezimmer"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_schachtel_waden",
+          "stelle": "unter dem Deckel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der Schachtel liegt ein Paar Waden aus Schafwolle, frisch gewaschen. Darauf angesprochen gibt Tazio zu: Die schönsten Waden Venedigs kommen von einem Schaf.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_waden",
+          "widerlegt": [
+            "luege_tazio_schachtel"
+          ]
+        },
+        {
+          "id": "spur_schachtel_zettel",
+          "stelle": "unter den Waden",
+          "entstehtWenn": {
+            "pfade": [
+              "tazio"
+            ]
+          },
+          "zeigt": "Unter den Waden steckt ein Zettel des Grafen: „Den Tanzmeister brauche ich ab Aschermittwoch nicht mehr“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Unter den Waden steckt ein Zettel: „Die mit dem roten Faden ist links!“",
+          "rolle": {
+            "tazio": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maskentruhe",
+      "name": "Truhe mit dem Samtdeckel",
+      "beschreibung": "Eine flache Truhe mit einem Deckel aus rotem Samt. Zwölf Schleifen halten sie zu, und alle zwölf sind doppelt gebunden.",
+      "lage": {
+        "einrichtung": "maskentruhe",
+        "ort": "an_der_maskentruhe",
+        "stelle": "in der Maskenwerkstatt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_truhe_ohren",
+          "stelle": "in der Truhe",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der Truhe liegen elf Masken mit Eselsohren. Eine davon sieht genau aus wie der Doge. Darauf angesprochen gibt Fiammetta zu: Sie verkauft sie heimlich, und die hohen Herren kaufen am meisten.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_eselsohren",
+          "widerlegt": [
+            "luege_fiammetta_truhe"
+          ]
+        },
+        {
+          "id": "spur_truhe_zettel",
+          "stelle": "Innenseite des Deckels",
+          "entstehtWenn": {
+            "pfade": [
+              "fiammetta"
+            ]
+          },
+          "zeigt": "Im Deckel klemmt ein Zettel des Grafen: „Keine Maske von Fiammetta kommt mir mehr ins Haus“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Im Deckel klemmt der Brief eines Ratsherrn. Er möchte bitte längere Ohren als sein Nachbar.",
+          "rolle": {
+            "fiammetta": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seekiste",
+      "name": "Nicos Seekiste",
+      "beschreibung": "Eine alte Kiste mit einem Anker auf dem Deckel. Wenn man sie anstößt, knistert sie beleidigt.",
+      "lage": {
+        "einrichtung": "seekiste",
+        "ort": "an_der_seekiste",
+        "stelle": "im Bootshaus"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_kiste_kork",
+          "stelle": "in der Kiste",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der Kiste liegen drei Westen aus Kork und ein Buch: „Schwimmen in zwölf Lektionen“. Es ist bei der ersten aufgeschlagen. Darauf angesprochen gibt Nico zu: Er kann nicht schwimmen.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_kork",
+          "widerlegt": [
+            "luege_nico_wasser"
+          ]
+        },
+        {
+          "id": "spur_kiste_zettel",
+          "stelle": "unter den Westen",
+          "entstehtWenn": {
+            "pfade": [
+              "nico"
+            ]
+          },
+          "zeigt": "Unter den Westen liegt ein Zettel des Grafen: „Nico muss die Gondel abgeben“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Unter den Westen liegt eine Ente aus Holz. Auf ihrem Bauch steht: „Kapitän“.",
+          "rolle": {
+            "nico": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schreibmappe",
+      "name": "Mappe auf Ginevras Schreibtisch",
+      "beschreibung": "Eine dicke Mappe aus grünem Leder. Auf dem Schild steht: „Briefe an die Tante. Sehr langweilig!“",
+      "lage": {
+        "einrichtung": "schreibtisch",
+        "ort": "am_schreibtisch",
+        "stelle": "im Schreibzimmer"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_mappe_stueck",
+          "stelle": "in der Mappe",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der Mappe liegt eine Komödie: „Der Onkel, der das Salz zählte“. Darunter steht der Name Topolino, in violetter Tinte. Darauf angesprochen gibt Ginevra zu: Topolino, das ist sie.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_komoedien",
+          "widerlegt": [
+            "luege_ginevra_mappe"
+          ]
+        },
+        {
+          "id": "spur_mappe_zettel",
+          "stelle": "zwischen den Seiten",
+          "entstehtWenn": {
+            "pfade": [
+              "ginevra"
+            ]
+          },
+          "zeigt": "Zwischen den Seiten steckt ein Zettel des Grafen: „Meine Nichte bekommt von mir keinen Heller“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "Zwischen den Seiten steckt eine alte Theaterkarte. Hinten steht in der Schrift des Grafen: „So gelacht habe ich noch nie.“",
+          "rolle": {
+            "ginevra": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gipskopf",
+      "name": "Der dritte Gipskopf von links",
+      "beschreibung": "Sechs Gipsköpfe stehen in einer Reihe und probieren Masken an. Der dritte schaut ein wenig verschluckt.",
+      "lage": {
+        "einrichtung": "gipskoepfe",
+        "ort": "an_den_gipskoepfen",
+        "stelle": "in der Maskenwerkstatt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_gips_buch",
+          "stelle": "im Hals",
+          "entstehtWenn": {
+            "pfade": [
+              "fiammetta"
+            ]
+          },
+          "zeigt": "Der dritte Gipskopf ist hohl. Darin steckt das rote Büchlein, sauber in Samt gewickelt.",
+          "harmlos": "Der dritte Gipskopf ist hohl. Darin steckt ein Käsebrot, sauber in Samt gewickelt.",
+          "rolle": {
+            "fiammetta": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gondelkissen",
+      "name": "Kissen in der schwarzen Gondel",
+      "beschreibung": "Ein dickes Kissen aus rotem Samt. Darauf sitzen sonst nur Leute, die sich lieb haben oder gut bezahlen.",
+      "lage": {
+        "einrichtung": "gondel_1",
+        "ort": "an_den_gondeln",
+        "stelle": "im Bootshaus"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_kissen_buch",
+          "stelle": "zwischen den Federn",
+          "entstehtWenn": {
+            "pfade": [
+              "nico"
+            ]
+          },
+          "zeigt": "Im Kissen knistert es. Zwischen den Federn steckt das rote Büchlein.",
+          "harmlos": "Im Kissen knistert es. Zwischen den Federn steckt ein Liebesbrief an die Gondel.",
+          "rolle": {
+            "nico": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schuhkiste",
+      "name": "Kiste mit den Tanzschuhen",
+      "beschreibung": "Eine Kiste mit vierzig Paar Tanzschuhen. Wer sie öffnet, sollte vorher tief einatmen.",
+      "lage": {
+        "einrichtung": "schuhkiste",
+        "ort": "an_der_schuhkiste",
+        "stelle": "im Bootshaus"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_schuh_buch",
+          "stelle": "der größte Schuh",
+          "entstehtWenn": {
+            "pfade": [
+              "tazio"
+            ]
+          },
+          "zeigt": "Ganz unten liegt ein Schuh so groß wie ein Brotkasten. In der Spitze steckt das rote Büchlein.",
+          "harmlos": "Ganz unten liegt ein Schuh so groß wie ein Brotkasten. In der Spitze steckt ein Zettel: „Bitte nie wieder.“",
+          "rolle": {
+            "tazio": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "puppentheater",
+      "name": "Kleines Puppentheater",
+      "beschreibung": "Ein Theater, so groß wie ein Kleiderschrank für Katzen. Es hat einen roten Vorhang, zwei Türme und sehr viel Klebstoff.",
+      "lage": {
+        "einrichtung": "puppentheater",
+        "ort": "am_puppentheater",
+        "stelle": "im Schreibzimmer"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_theater_buch",
+          "stelle": "hinter dem Vorhang",
+          "entstehtWenn": {
+            "pfade": [
+              "ginevra"
+            ]
+          },
+          "zeigt": "Hinter dem Vorhang sitzt eine Königin auf etwas Rotem. Es ist das Büchlein des Grafen.",
+          "harmlos": "Hinter dem Vorhang sitzt ein König auf einem Sack Erbsen. Er ist mit dem Zählen fast fertig.",
+          "rolle": {
+            "ginevra": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rotes_buch",
+      "name": "Das rote Büchlein",
+      "beschreibung": "Ein kleines rotes Buch mit einem Band. Der Graf trug es immer in der Rocktasche und schrieb jeden Abend hinein. Seit dem Sonnentanz ist es verschwunden.",
+      "lage": {
+        "versteckt": true
+      },
+      "sichtbar": false,
+      "versteckJePfad": {
+        "fiammetta": {
+          "einrichtung": "gipskoepfe",
+          "ort": "an_den_gipskoepfen",
+          "stelle": "in einem Gipskopf in der Maskenwerkstatt"
+        },
+        "nico": {
+          "einrichtung": "gondel_1",
+          "ort": "an_den_gondeln",
+          "stelle": "im Kissen der schwarzen Gondel im Bootshaus"
+        },
+        "tazio": {
+          "einrichtung": "schuhkiste",
+          "ort": "an_der_schuhkiste",
+          "stelle": "in der Kiste mit den Tanzschuhen im Bootshaus"
+        },
+        "ginevra": {
+          "einrichtung": "puppentheater",
+          "ort": "am_puppentheater",
+          "stelle": "im Puppentheater im Schreibzimmer"
+        }
+      }
+    },
+    {
+      "id": "silberloewe",
+      "name": "Silberner Löwe",
+      "beschreibung": "Ein Löwe mit Flügeln, so groß wie ein Brotlaib. Er ist schwerer, als er aussieht, und schaut beleidigt.",
+      "lage": {
+        "einrichtung": "loewenregal",
+        "ort": "am_loewenregal",
+        "stelle": "in der Bibliothek, zwischen den silbernen Figuren"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_loewe_pfoten",
+          "stelle": "Pfoten",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Der silberne Löwe ist blank geputzt und steht ordentlich zwischen den anderen Figuren. Er gehört aber auf die Spieluhr im Ballsaal, und dort kam heute jeder vorbei.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wassertor",
+      "name": "Riegel am Wassertor",
+      "beschreibung": "Ein Riegel aus Eisen, so lang wie ein Mann. Davor steht der Kanal und klopft höflich an.",
+      "lage": {
+        "einrichtung": "wassertor",
+        "ort": "am_wassertor",
+        "stelle": "in der Wasserhalle"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_tor_algen",
+          "stelle": "Riegel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Das Tor ist seit sechs Uhr zu, und auf dem Riegel liegt grüner Schlick ohne einen Fingerabdruck. Von draußen kam niemand herein. Der Täter ist einer von uns.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rechnung_fiammetta",
+      "name": "Fiammettas Rechnung",
+      "beschreibung": "Eine Rechnung, so lang wie ein Schal. Fiammetta hat sie sehr klein zusammengefaltet.",
+      "lage": {
+        "traeger": "fiammetta",
+        "stelle": "in der zwölften Tasche von Fiammettas Schürze"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_rechnung",
+          "stelle": "unterste Zeile",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf der Rechnung stehen sieben goldene Masken, für jedes Jahr eine. Hinter jeder steht in der Schrift des Grafen: „Zahle ich morgen.“",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "fiammetta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medaillon_ginevra",
+      "name": "Ginevras Medaillon",
+      "beschreibung": "Ein Medaillon mit dem Bild eines sehr alten Herzogs. Ginevra trägt es so, dass er nach innen schaut.",
+      "lage": {
+        "traeger": "ginevra",
+        "stelle": "an einer Kette um Ginevras Hals"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_medaillon",
+          "stelle": "Rückseite",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Vorn hat der Herzog einen Bart aus violetter Tinte bekommen. Hinten steht siebenmal „Nein“ und einmal „Niemals, Onkel!“",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "ginevra"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1649,11 +1649,9 @@
   },
   {
    "id": "r_dinge",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was ist das?",
-   "text": [
-    "Merle flüstert, Fatma ruft aus der Werkstatt, und du denkst an deine Großmutter. Zusammen müsste es gehen."
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit dem Brett an. Marlies hatte es achtunddreißig Jahre lang unter dem Schreibtisch, bei ihren nassen Schuhen.",
     "Den Pilz steckt man in etwas hinein, das man sonst am Fuß trägt.",
@@ -1662,20 +1660,91 @@
    "geloest": [
     "Schnurrbarttasse, Dochtschere, Stopfpilz, Handschuhweiter, Stiefelknecht. Du sagst die Namen laut, einen nach dem anderen. Es klingt wie eine sehr alte Familie, die sich vorstellt."
    ],
-   "links": [
-    "Eine Tasse mit einem kleinen Dach am Rand",
-    "Eine Schere mit einem Kästchen auf der Klinge",
-    "Ein Pilz aus Holz, sehr glatt gerieben",
-    "Eine Zange, die aufgeht, wenn man sie zudrückt",
-    "Ein Brett mit einer Kerbe am Ende"
-   ],
-   "rechts": [
-    "Damit der Schnurrbart trocken bleibt",
-    "Für Kerzendochte. Sie fängt auf, was sie abschneidet",
-    "Für Löcher in Socken",
-    "Damit enge Handschuhe wieder passen",
-    "Für Stiefel. Es hält fest, damit man loskommt"
-   ]
+   "szene": {
+    "titel": "Was ist das?",
+    "auftrag": "Merle flüstert, Fatma ruft aus der Werkstatt, und du denkst an deine Großmutter. Zusammen müsste es gehen.",
+    "handgriff": "ausprobieren",
+    "faelle": [
+     {
+      "id": "stiefel",
+      "text": "Nasser Stiefel, müder Fuß. Keiner von beiden gibt nach.",
+      "gut": "Für Stiefel. Es hält fest, damit man loskommt.",
+      "falsch": {
+       "dochtschere": "Zum Zerschneiden ist er zu schade.",
+       "weiter": "Du zwickst den Stiefel. Er nimmt es gelassen."
+      }
+     },
+     {
+      "id": "tee",
+      "text": "Sein ganzer Stolz hängt im Tee.",
+      "gut": "Damit der Schnurrbart trocken bleibt.",
+      "falsch": {
+       "dochtschere": "Ein halber Schnurrbart hängt auch im Tee.",
+       "pilz": "Jetzt hat er zwei Nasen. Er trägt es mit Würde.",
+       "weiter": "Sehr schick. Gleich hängt er wieder."
+      }
+     },
+     {
+      "id": "kerze",
+      "text": "Der Docht ist zu lang. Die Flamme benimmt sich nicht.",
+      "gut": "Für Kerzendochte. Sie fängt auf, was sie abschneidet.",
+      "falsch": {
+       "tasse": "Jetzt ist sie aus. So war es nicht gemeint.",
+       "pilz": "Holz und Feuer. Merle hält kurz die Luft an."
+      }
+     },
+     {
+      "id": "handschuh",
+      "text": "Einmal gewaschen, und schon passt keine Hand mehr hinein.",
+      "gut": "Damit enge Handschuhe wieder passen.",
+      "falsch": {
+       "tasse": "Nasser wird er davon. Weiter nicht."
+      }
+     },
+     {
+      "id": "socke",
+      "text": "Ein guter Socken. Nur die Ferse hat gekündigt.",
+      "gut": "Für Löcher in Socken.",
+      "falsch": {
+       "dochtschere": "Jetzt passt auch die andere Ferse hindurch.",
+       "tasse": "Ein Socken mit Henkel. Auch nicht besser."
+      }
+     }
+    ],
+    "dinge": [
+     {
+      "id": "tasse",
+      "name": "Schnurrbarttasse",
+      "text": "Eine Tasse mit einem kleinen Dach am Rand.",
+      "falsch": "„Da gehört Tee hinein“, ruft Fatma."
+     },
+     {
+      "id": "dochtschere",
+      "name": "Dochtschere",
+      "text": "Eine Schere mit einem Kästchen auf der Klinge.",
+      "falsch": "„Bitte nicht schneiden“, flüstert Merle."
+     },
+     {
+      "id": "pilz",
+      "name": "Stopfpilz",
+      "text": "Ein Pilz aus Holz, sehr glatt gerieben.",
+      "falsch": "Er kullert herunter. Hier will ihn niemand."
+     },
+     {
+      "id": "weiter",
+      "name": "Handschuhweiter",
+      "text": "Eine Zange, die aufgeht, wenn man sie zudrückt.",
+      "falsch": "Du drückst, und sie geht auf. Sonst geschieht nichts."
+     },
+     {
+      "id": "knecht",
+      "name": "Stiefelknecht",
+      "text": "Ein Brett mit einer Kerbe am Ende.",
+      "falsch": "Das Brett ist im Weg. Das kann es gut."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_bild",
@@ -2520,6 +2589,7 @@
    "titel": "Drei Uhr",
    "zeit": "nacht",
    "zu": "an_der_rampe",
+   "ab": 1,
    "personen": {
     "fahrer": "hofmitte",
     "can": "am_hoftor",

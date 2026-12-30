@@ -1,0 +1,71 @@
+# Lenz’ zweites Dienstbuch, Florida im Juli neunzehnhundertsechsundachtzig. Marlies liest es nach der Rückkehr und sagt es beinahe.
+
+[blue_palm_01 | crate_22_4 | tragen 1 | gus]
+name: Die Kiste aus der Waschküche | The Crate from the Laundry
+anlass: Die Kiste soll zum Pool, und oben steht eine Vase aus lauter Muscheln. Lucky hat sie selbst geklebt, das sieht man, und das wackelt. Einer trägt, einer sagt, wohin sie kippt. | The crate has to go to the pool, and on top stands a vase made entirely of shells. Lucky glued it together himself, which you can see, and which wobbles. One of you carries, the other says which way it is tipping.
+M: Waren Sie schwimmen? | Did you go swimming?
+L: Ich habe am Becken gesessen. | I sat by the pool.
+M: Das ist kein Schwimmen. | That isn’t swimming.
+L: Es war auch kein Urlaub. | It wasn’t a holiday, either.
+
+[blue_palm_02 | limoautomat | klopfen 1 | viv]
+name: Die Türen hinter dem Limonadenautomaten | The Doors Behind the Lemonade Machine
+anlass: Der Sturm ist so laut, dass man sein eigenes Wort nicht hört. Klopfen geht durch jede Wand, und hinter einer der Türen wartet jemand darauf. Viv hat Taktgefühl von Beruf. | The storm is so loud that you can’t hear yourself speak. Knocking goes through any wall, and behind one of the doors somebody is waiting for it. Viv has a sense of rhythm for a living.
+L: Es hat gepoltert, und ich habe gewartet, statt nachzusehen. | There was a thump, and I waited instead of going to look.
+M: Das tun andere auch. Jeden Morgen um acht. | Other people do that, too. Every morning at eight.
+L: Der Satz war für mich, Marlies. | That sentence was meant for me, Marlies.
+M: Meiner nicht nur. | Mine wasn’t only for you.
+
+[blue_palm_03 | aktenschrank_buero | safe 1 | sol]
+name: Luckys Aktenschrank | Lucky’s Filing Cabinet
+anlass: Lucky hat ein Zahlenrad an seinen Aktenschrank geschraubt, damit Sol nicht nachrechnet. Sol rechnet trotzdem nach. Einer legt das Ohr ans Blech, einer dreht. | Lucky screwed a dial onto his filing cabinet so that Sol wouldn’t check the sums. Sol checks them anyway. One of you puts an ear to the metal, the other turns.
+M: Sie hat die letzte Strophe weggelassen, und keiner hat gefragt, warum. | She left out the last verse, and nobody asked why.
+L: Ich habe Kaffee gekocht. | I made coffee.
+M: Ach, Lenz. | Oh, Lenz.
+
+[blue_palm_04 | diner_theke_4 | plan 2 | dottie]
+name: Hinter der dunklen Theke | Behind the Dark Counter
+anlass: Der Strom ist weg, und im Diner stehen die Bretter unter Wasser. Dottie wischt hier seit elf Jahren und weiß genau, welches davon quietscht. Einer hat ihren Plan, einer hat nasse Füße. | The power is off, and the boards in the diner are under water. Dottie has mopped here for eleven years and knows exactly which of them squeak. One of you has her plan, the other has wet feet.
+M: Vierzig Schwäne aus Handtüchern. Ich habe es mit der Tischdecke versucht. | Forty swans made of towels. I tried it with the tablecloth.
+L: Das war ein Schwan. | That was a swan.
+M: Was dachten Sie denn? | What did you think it was?
+L: Ich habe ihn ausgeschüttelt. Es tut mir leid. | I shook it out. I am sorry.
+
+[blue_palm_05 | waescheschrank | schmiere 2 | toby]
+name: Die Schubladen im Wäscheschrank | The Drawers of the Linen Cupboard
+anlass: Zwischen den Bettlaken liegt etwas, das dort nicht hingehört. Dottie kommt alle paar Minuten mit der Taschenlampe und zählt ihre Handtücher. Einer hält Ausschau, einer sucht. | Among the sheets is something that doesn’t belong there. Every few minutes Dottie comes by with a torch and counts her towels. One of you keeps watch, the other searches.
+M: Er wollte weg. Das wollen viele. Ich hatte sogar schon die Fahrkarte. | He wanted to leave. Lots of people do. I even had the ticket.
+L: Sie sind geblieben. | You stayed.
+M: Der Zug fuhr ohne Umsteigen. Das kam mir verdächtig vor. | It was a direct train. That struck me as suspicious.
+
+[blue_palm_06 | crate_22_4 | lampe 2 | gus]
+name: Im Dunkeln unter der Kiste | In the Dark Under the Crate
+anlass: Der Wind hat die Glasperlen von Vivs Vorhang durch die Waschküche geblasen. Im Auge des Sturms ist eine halbe Stunde Zeit, sie aufzulesen. Gus hält die Lampe, Seeleute können das. | The wind has blown the glass beads from Viv’s curtain all over the laundry. In the eye of the storm there is half an hour to pick them up. Gus holds the lamp, sailors are good at that.
+M: Fünfunddreißig Minuten Stille. Beim Fernsehen hätte das jemanden die Stelle gekostet. | Thirty-five minutes of silence. In television that would have cost somebody their job.
+L: Am Telefon waren es bei Ihnen zwei. | On the telephone, yours was two.
+M: Das war die Leitung. | That was the line.
+L: Natürlich. | Of course.
+
+[blue_palm_07 | fridge_22_7 | foto 2 | viv]
+name: Das Brett über dem Kühlschrank | The Shelf Above the Fridge
+anlass: Über dem Kühlschrank stand alles so, wie Lucky es mochte, und davon gibt es eine Postkarte. Viv möchte, dass es noch einmal so aussieht. Einer hält die Karte, einer stellt hin. | Above the fridge everything used to stand the way Lucky liked it, and there is a postcard of it. Viv would like it to look like that once more. One of you holds the card, the other puts things in place.
+L: Ich habe gefragt. Zum ersten Mal. Es geht. | I asked. For the first time. It can be done.
+M: Dann können Sie es ja jetzt. | Then you know how to, now.
+L: Einen habe ich gefragt. Eine nicht. | I asked one person. There was another I didn’t.
+M: Der Kaffee ist gut, Lenz. | The coffee is good, Lenz.
+
+[blue_palm_08 | vending_17_16 | schluessel 2 | toby]
+name: Der Automat mit zwei Schlössern | The Vending Machine with Two Locks
+anlass: Der Automat geht nur auf, wenn vorn und hinten gleichzeitig jemand dreht. Lucky hat ihn gerade deshalb so günstig bekommen. Toby kennt den Trick und zählt bis drei. | The machine only opens if somebody turns a key at the front and at the back at the same time. That is precisely why Lucky got it so cheaply. Toby knows the trick and counts to three.
+M: Acht Leute, und jeder hat seine zweite Hälfte bekommen. | Eight people, and each of them was given their second half.
+L: Es war Luckys Liste. Ich habe sie nur ausgetragen. | It was Lucky’s list. I only did the round.
+M: Und ganz unten war noch eine Zeile frei. | And right at the bottom there was a line left empty.
+L: Das haben Sie gesehen. | You noticed that.
+
+[blue_palm_09 | crate_22_4 | seil 2 | dottie]
+name: Vierzig nasse Schwäne | Forty Wet Swans
+anlass: Alles ist nass, nur auf dem Dach scheint schon die Sonne. Dottie will ihre Schwäne im Korb nach oben ziehen, bevor jemand sie so sieht. Geht ein Laden auf, hält man still. | Everything is wet, and only the roof is in the sun. Dottie wants to haul her swans up in a basket before anybody sees them in this state. If a shutter opens, keep still.
+M: Jeden Morgen denke ich: Heute schreibe ich es hierher. Und dann ist der Platz so klein. | Every morning I think: today I shall write it here. And then there is so little room.
+L: Es ist mein letztes Buch. Der Bleistift bleibt liegen, falls einmal jemand fragt. | This is my last book. The pencil stays here, in case somebody asks one day.
+M: Wonach? | Asks what?
+L: Das weiß dann der, der ihn findet. Passen Sie auf sich auf, Marlies. | Whoever finds it will know. Take care of yourself, Marlies.

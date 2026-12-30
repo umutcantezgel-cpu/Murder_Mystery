@@ -312,7 +312,7 @@ Alle Stollen da. Dazwischen klebt ein Rest Eis und ein Stück Konfetti.
 = The right heel
 Auch alle da. Außen ein wenig abgelaufen. Jonas geht viel. Seit Juni besonders.
 = All there, too. Slightly worn on the outside. Jonas walks a lot. Since June especially.
-+fund wachs was=pulver x=48 y=78 gross=0.6 sicht=lupe
++fund wachs was=glattstelle x=48 y=78 gross=1.64 sicht=lupe
 # Kein Wachs
 = No wax
 Du suchst in jeder Rille. Ruß, Eis, Konfetti. Kein einziger heller Krümel.

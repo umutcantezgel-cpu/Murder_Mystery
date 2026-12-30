@@ -57,7 +57,7 @@ class PropPainter {
   /// die Gestalt, wenn sie eigene mitbringt, sonst nichts.
   static String? regung(PropDef p) => switch (p.gestalt) {
         null => dynamicTypes.contains(p.type) ? p.type : null,
-        'ofen' || 'jukebox' => p.gestalt,
+        'ofen' || 'jukebox' || 'pal_spieluhr' => p.gestalt,
         _ => null,
       };
 
@@ -67,6 +67,7 @@ class PropPainter {
     final hoehen = switch (p == null ? null : regung(p)) {
       'ofen' => (0.3, 0.7),
       'jukebox' => (0.0, 1.3),
+      'pal_spieluhr' => (0.84, 1.4),
       'fireplace' => (0.0, 0.5),
       'candles' => (0.4, 0.8),
       'tv' => (0.26, 0.62),
@@ -112,6 +113,12 @@ class PropPainter {
         return const PropLight(0.5, Color(0xFFFF8A3A), 2.6, flicker: 0.4);
       case 'jukebox':
         return const PropLight(0.9, Color(0xFFFF9CCB), 2.4, flicker: 0.12);
+      case 'pal_kandelaber':
+        return PropLight(1.4, mix(pal.light, const Color(0xFFFFB050), 0.35), 3.6, flicker: 0.16);
+      case 'pal_leuchter' || 'pal_stundenkerze' || 'pal_schminke':
+        return PropLight(1.0, mix(pal.light, const Color(0xFFFFB050), 0.35), 2.5, flicker: 0.2);
+      case 'pal_spieluhr':
+        return const PropLight(1.1, Color(0xFFFFD79A), 2.2, flicker: 0.05);
       case 'stadt_kandelaber':
         return PropLight(Stadtmoebel.lampenhoehe, mix(pal.light, const Color(0xFFFFE2A8), 0.4), 4.0, flicker: 0.03);
       case 'scheinwerfer':
@@ -121,6 +128,8 @@ class PropPainter {
     }
     switch (p.type) {
       case 'becken':
+        // Im Schrebergarten leuchten kleine Lampen am Rand, auch über dem Eis.
+        if (p.gestalt != null) return p.x.isOdd && p.y.isEven ? const PropLight(0, Color(0xFF9FDCF6), 2.6, flicker: 0.08) : null;
         // Unterwasserlampen: jede dritte Kachel in jeder zweiten Reihe.
         return p.x % 3 == 1 && p.y.isEven ? const PropLight(0, Color(0xFF6FE6E0), 2.5, flicker: 0.12) : null;
       case 'fireplace':
@@ -1695,6 +1704,8 @@ class PropPainter {
         _dinge.ofenGlut(pen, t, seed);
       case 'jukebox':
         _dinge.jukeboxLicht(pen, t);
+      case 'pal_spieluhr':
+        _dinge.tanzpaar(pen, t);
       case 'fireplace':
         pen.onFront(0.56, () {
           final cc = pen.c;

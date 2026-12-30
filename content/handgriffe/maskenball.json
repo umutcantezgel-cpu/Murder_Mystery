@@ -1,0 +1,1472 @@
+{
+  "stellen": {
+    "e2_1_schachtel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Tazios Hutschachtel",
+        "auftrag": "Viel Seidenpapier. Ein Hut knistert anders.",
+        "grund": "hutschachtel",
+        "funde": [
+          {
+            "id": "waden",
+            "was": "wollwade",
+            "x": 37,
+            "y": 50,
+            "gross": 1.5,
+            "dreh": -10,
+            "name": "Ein Paar Waden aus Schafwolle",
+            "text": "Frisch gewaschen. Eine rechte und eine linke."
+          },
+          {
+            "id": "zettel",
+            "was": "halbblatt",
+            "x": 68,
+            "y": 60,
+            "fakt": "f_z_tazio",
+            "gross": 0.9,
+            "dreh": 7,
+            "name": "Ein Zettel vom Grafen",
+            "text": "In seiner Schrift. Hinten ist er abgerissen."
+          },
+          {
+            "id": "faden",
+            "was": "zettel",
+            "x": 68,
+            "y": 60,
+            "ohne": "f_z_tazio",
+            "gross": 1,
+            "dreh": 7,
+            "name": "Ein Merkzettel",
+            "text": "„Die mit dem roten Faden ist links!“"
+          }
+        ],
+        "dinge": [
+          {
+            "was": "wollwade",
+            "lose": true,
+            "x": 67,
+            "y": 52,
+            "gross": 1.5,
+            "dreh": 12,
+            "text": "Weich wie ein kleines Schaf."
+          },
+          {
+            "was": "seidenpapier",
+            "lose": true,
+            "x": 36,
+            "y": 50,
+            "gross": 1.45,
+            "dreh": 0,
+            "farbe": "DCE9F2"
+          },
+          {
+            "was": "seidenpapier",
+            "lose": true,
+            "x": 66,
+            "y": 46,
+            "gross": 1.5,
+            "dreh": 70,
+            "farbe": "DCE9F2"
+          },
+          {
+            "was": "kamm",
+            "x": 50,
+            "y": 84,
+            "gross": 0.9,
+            "dreh": 4,
+            "text": "Zum Kämmen. Der Waden, nicht der Haare."
+          }
+        ]
+      }
+    ],
+    "e2_1_mappe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Briefe an die Tante",
+        "auftrag": "„Sehr langweilig!“ steht darauf. Schau hinein.",
+        "grund": "schreibtisch",
+        "funde": [
+          {
+            "id": "stueck",
+            "was": "komoedie",
+            "x": 34,
+            "y": 50,
+            "gross": 1.35,
+            "dreh": -3,
+            "name": "Eine Komödie",
+            "text": "Von einem Signor Topolino. Die Tinte ist violett."
+          },
+          {
+            "id": "zettel",
+            "was": "halbblatt",
+            "x": 70,
+            "y": 58,
+            "fakt": "f_z_ginevra",
+            "gross": 1,
+            "dreh": 6,
+            "name": "Ein Zettel vom Grafen",
+            "text": "In seiner Schrift. Hinten ist er abgerissen."
+          },
+          {
+            "id": "karte",
+            "was": "fahrkarte",
+            "x": 70,
+            "y": 58,
+            "ohne": "f_z_ginevra",
+            "gross": 1.1,
+            "dreh": 6,
+            "farbe": "E7C98A",
+            "name": "Eine alte Theaterkarte",
+            "text": "Hinten steht etwas in der Schrift des Grafen."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "papiere",
+            "lose": true,
+            "x": 34,
+            "y": 51,
+            "gross": 1.2,
+            "dreh": 4,
+            "text": "„Liebe Tante, das Wetter ist wie das Wetter.“"
+          },
+          {
+            "was": "papiere",
+            "lose": true,
+            "x": 70,
+            "y": 56,
+            "gross": 1.0,
+            "dreh": -8,
+            "text": "„Liebe Tante, es ist wirklich nichts passiert.“"
+          },
+          {
+            "was": "tintenfass",
+            "x": 88,
+            "y": 18,
+            "gross": 1,
+            "text": "Violett. Der Deckel klebt."
+          },
+          {
+            "was": "feder",
+            "x": 56,
+            "y": 88,
+            "gross": 1.4,
+            "dreh": 8,
+            "farbe": "6A3FA0"
+          },
+          {
+            "was": "fleck",
+            "x": 14,
+            "y": 86,
+            "gross": 0.7,
+            "farbe": "6A3FA0"
+          }
+        ]
+      }
+    ],
+    "e2_2_truhe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Truhe mit dem Samtdeckel",
+        "auftrag": "Zwölf Schleifen sind auf. Heb die Lappen an.",
+        "grund": "samt",
+        "rahmen": "kiste",
+        "grundfarbe": "8C2440",
+        "funde": [
+          {
+            "id": "doge",
+            "was": "dogenmaske",
+            "x": 32,
+            "y": 52,
+            "gross": 1.35,
+            "dreh": -6,
+            "name": "Der höchste Herr der Stadt",
+            "text": "Mit sehr langen Ohren. Er ist gut getroffen."
+          },
+          {
+            "id": "zettel",
+            "was": "halbblatt",
+            "x": 72,
+            "y": 36,
+            "fakt": "f_z_fiammetta",
+            "gross": 0.9,
+            "dreh": 5,
+            "name": "Ein Zettel vom Grafen",
+            "text": "In seiner Schrift. Hinten ist er abgerissen."
+          },
+          {
+            "id": "ratsherr",
+            "was": "brief",
+            "x": 72,
+            "y": 36,
+            "ohne": "f_z_fiammetta",
+            "gross": 0.8,
+            "dreh": 5,
+            "name": "Der Brief eines Ratsherrn",
+            "text": "Er möchte bitte längere Ohren als sein Nachbar."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "eselsmaske",
+            "x": 60,
+            "y": 72,
+            "gross": 1.25,
+            "dreh": 9,
+            "text": "Dieser hier sitzt im Hohen Rat."
+          },
+          {
+            "was": "eselsmaske",
+            "x": 84,
+            "y": 74,
+            "gross": 1.15,
+            "dreh": -7,
+            "farbe": "7E6A5A",
+            "text": "Und der ist mit ihm verwandt."
+          },
+          {
+            "was": "tuch",
+            "lose": true,
+            "x": 32,
+            "y": 53,
+            "gross": 1.5,
+            "dreh": 0,
+            "farbe": "D8CDB8",
+            "text": "Das sind also die alten Lappen."
+          },
+          {
+            "was": "tuch",
+            "lose": true,
+            "x": 72,
+            "y": 37,
+            "gross": 1.2,
+            "dreh": 40,
+            "farbe": "BDAF98"
+          },
+          {
+            "was": "faden",
+            "x": 50,
+            "y": 16,
+            "gross": 1,
+            "farbe": "B8495C"
+          }
+        ]
+      }
+    ],
+    "e2_2_tor": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Riegel am Wassertor",
+        "auftrag": "Leuchte den ganzen Riegel ab, von links bis rechts.",
+        "grund": "tor",
+        "licht": "dunkel",
+        "funde": [
+          {
+            "id": "schlick",
+            "was": "schlick",
+            "x": 34,
+            "y": 50,
+            "gross": 1.5,
+            "name": "Grüner Schlick",
+            "text": "Glatt und dick. Kein Finger war daran."
+          },
+          {
+            "id": "muschel",
+            "was": "muschel",
+            "x": 74,
+            "y": 50,
+            "gross": 0.8,
+            "dreh": 20,
+            "name": "Eine Muschel",
+            "text": "Sie wohnt auf dem Riegel, und zwar schon länger."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "eisenriegel",
+            "x": 50,
+            "y": 50,
+            "gross": 1.55,
+            "dreh": 0,
+            "text": "So lang wie ein Mann und doppelt so stur."
+          },
+          {
+            "was": "seil",
+            "x": 16,
+            "y": 84,
+            "gross": 1.1
+          },
+          {
+            "was": "kiesel",
+            "x": 84,
+            "y": 82,
+            "gross": 0.9
+          }
+        ]
+      }
+    ],
+    "e2_3_loewe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der silberne Löwe",
+        "auftrag": "Er schaut beleidigt. Sieh dir seine Umgebung an.",
+        "grund": "regal",
+        "grundfarbe": "4C2A20",
+        "funde": [
+          {
+            "id": "loewe",
+            "was": "silberloewe",
+            "x": 34,
+            "y": 40,
+            "gross": 1.15,
+            "name": "Der silberne Löwe",
+            "text": "Blank geputzt, bis in die Mähne."
+          },
+          {
+            "id": "lappen",
+            "was": "taschentuch",
+            "x": 74,
+            "y": 79,
+            "gross": 1.1,
+            "dreh": 8,
+            "name": "Ein Putztuch",
+            "text": "Grau vom Silber. Hier putzt jemand gern."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "schachfigur",
+            "x": 62,
+            "y": 43,
+            "gross": 1.3,
+            "dreh": 0,
+            "farbe": "C9CED4",
+            "text": "Ein silberner Turm. Er steht hier zur Sicherheit."
+          },
+          {
+            "was": "glocke",
+            "x": 76,
+            "y": 45,
+            "gross": 0.9,
+            "dreh": 0,
+            "farbe": "C9CED4"
+          },
+          {
+            "was": "pokal",
+            "x": 92,
+            "y": 41,
+            "gross": 0.9,
+            "dreh": 0,
+            "farbe": "C9CED4"
+          },
+          {
+            "was": "buch",
+            "x": 22,
+            "y": 76,
+            "gross": 1,
+            "dreh": 0,
+            "farbe": "34507E"
+          },
+          {
+            "was": "buch",
+            "x": 32,
+            "y": 76,
+            "gross": 1,
+            "dreh": 0,
+            "farbe": "7A5A2A"
+          },
+          {
+            "was": "muschel",
+            "x": 48,
+            "y": 82,
+            "gross": 1,
+            "dreh": 0
+          }
+        ]
+      }
+    ],
+    "e2_3_seekiste": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Nicos Seekiste",
+        "auftrag": "Sie knistert beleidigt. Räum sie trotzdem aus.",
+        "grund": "leinen",
+        "rahmen": "kiste",
+        "grundfarbe": "8FA39A",
+        "funde": [
+          {
+            "id": "buch",
+            "was": "buch",
+            "x": 30,
+            "y": 46,
+            "gross": 1.15,
+            "dreh": -6,
+            "farbe": "3C7FA0",
+            "name": "„Schwimmen in zwölf Lektionen“",
+            "text": "Aufgeschlagen bei der ersten. Seit Jahren."
+          },
+          {
+            "id": "zettel",
+            "was": "halbblatt",
+            "x": 70,
+            "y": 60,
+            "fakt": "f_z_nico",
+            "gross": 0.9,
+            "dreh": -7,
+            "name": "Ein Zettel vom Grafen",
+            "text": "In seiner Schrift. Hinten ist er abgerissen."
+          },
+          {
+            "id": "ente",
+            "was": "holzente",
+            "x": 70,
+            "y": 60,
+            "ohne": "f_z_nico",
+            "gross": 1.3,
+            "dreh": -7,
+            "name": "Eine Ente aus Holz",
+            "text": "Auf ihrem Bauch steht: „Kapitän“."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "korkweste",
+            "lose": true,
+            "x": 31,
+            "y": 48,
+            "gross": 1.35,
+            "dreh": -5,
+            "text": "Eine Weste aus Kork. Sie knistert."
+          },
+          {
+            "was": "korkweste",
+            "lose": true,
+            "x": 69,
+            "y": 58,
+            "gross": 1.35,
+            "dreh": 8,
+            "text": "Noch eine. Für besonders nasse Tage."
+          },
+          {
+            "was": "korkweste",
+            "lose": true,
+            "x": 56,
+            "y": 34,
+            "gross": 1.15,
+            "dreh": 24,
+            "farbe": "B5834E"
+          },
+          {
+            "was": "seil",
+            "x": 86,
+            "y": 84,
+            "gross": 0.9
+          }
+        ]
+      }
+    ],
+    "e3_1_werkstatt": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der dritte Gipskopf von links",
+        "auftrag": "Einer schaut verschluckt. Heb ihn hoch.",
+        "grund": "regal",
+        "grundfarbe": "7A5A3C",
+        "funde": [
+          {
+            "id": "buch",
+            "was": "rotbuch",
+            "x": 62,
+            "y": 52,
+            "fakt": "f_fundort_fiammetta",
+            "gross": 0.9,
+            "dreh": 0,
+            "name": "Das rote Büchlein",
+            "text": "Sauber in Samt gewickelt."
+          },
+          {
+            "id": "brot",
+            "was": "stulle",
+            "x": 62,
+            "y": 52,
+            "ohne": "f_fundort_fiammetta",
+            "gross": 0.9,
+            "name": "Ein Käsebrot",
+            "text": "Sauber in Samt gewickelt."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "gipskopf",
+            "lose": true,
+            "x": 62,
+            "y": 50,
+            "gross": 1.0,
+            "dreh": 0,
+            "text": "Er ist hohl. Es klappert ein wenig."
+          },
+          {
+            "was": "gipskopf",
+            "x": 12,
+            "y": 51,
+            "gross": 0.95,
+            "dreh": 0,
+            "farbe": "E6DFD2",
+            "text": "Er denkt nach. Oder er trocknet noch."
+          },
+          {
+            "was": "gipskopf",
+            "x": 37,
+            "y": 51,
+            "gross": 0.95,
+            "dreh": 0,
+            "farbe": "E9E3D8"
+          },
+          {
+            "was": "gipskopf",
+            "x": 88,
+            "y": 51,
+            "gross": 0.95,
+            "dreh": 0,
+            "farbe": "E6DFD2"
+          },
+          {
+            "was": "sonnenmaske",
+            "x": 30,
+            "y": 87,
+            "gross": 0.7,
+            "dreh": 0
+          },
+          {
+            "was": "weissmaske",
+            "x": 70,
+            "y": 87,
+            "gross": 0.5,
+            "dreh": 0
+          },
+          {
+            "was": "eselsmaske",
+            "x": 50,
+            "y": 87,
+            "gross": 0.8,
+            "dreh": 0
+          }
+        ]
+      }
+    ],
+    "e3_1_bootshaus": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Kissen in der schwarzen Gondel",
+        "auftrag": "Es knistert. Wühl dich durch die Federn.",
+        "grund": "samt",
+        "grundfarbe": "6B1A30",
+        "funde": [
+          {
+            "id": "buch",
+            "was": "rotbuch",
+            "x": 52,
+            "y": 54,
+            "fakt": "f_fundort_nico",
+            "gross": 0.9,
+            "dreh": -9,
+            "name": "Das rote Büchlein",
+            "text": "Tief zwischen den Federn."
+          },
+          {
+            "id": "brief",
+            "was": "umschlag",
+            "x": 52,
+            "y": 54,
+            "ohne": "f_fundort_nico",
+            "gross": 0.8,
+            "dreh": -9,
+            "name": "Ein Liebesbrief",
+            "text": "Er ist an die Gondel. Sie hat noch nicht geantwortet."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "feder",
+            "lose": true,
+            "x": 46,
+            "y": 50,
+            "gross": 1.9,
+            "dreh": 20,
+            "farbe": "F3EFE6"
+          },
+          {
+            "was": "feder",
+            "lose": true,
+            "x": 58,
+            "y": 58,
+            "gross": 1.9,
+            "dreh": -40,
+            "farbe": "E9E2D4"
+          },
+          {
+            "was": "feder",
+            "lose": true,
+            "x": 50,
+            "y": 62,
+            "gross": 1.8,
+            "dreh": 80,
+            "farbe": "F3EFE6"
+          },
+          {
+            "was": "feder",
+            "lose": true,
+            "x": 56,
+            "y": 46,
+            "gross": 1.8,
+            "dreh": -10,
+            "farbe": "EFE8DA"
+          },
+          {
+            "was": "kissen",
+            "lose": true,
+            "x": 52,
+            "y": 54,
+            "gross": 1.35,
+            "dreh": 4,
+            "farbe": "B53A50",
+            "text": "Dick, rot und gut bezahlt."
+          },
+          {
+            "was": "feder",
+            "x": 20,
+            "y": 28,
+            "gross": 1.4,
+            "dreh": 30,
+            "farbe": "F3EFE6"
+          },
+          {
+            "was": "feder",
+            "x": 84,
+            "y": 80,
+            "gross": 1.4,
+            "dreh": -60,
+            "farbe": "F3EFE6"
+          },
+          {
+            "was": "quaste",
+            "x": 16,
+            "y": 80,
+            "gross": 1,
+            "farbe": "D9A93C"
+          },
+          {
+            "was": "quaste",
+            "x": 86,
+            "y": 20,
+            "gross": 1,
+            "farbe": "D9A93C"
+          }
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Kiste mit den Tanzschuhen",
+        "auftrag": "Vierzig Paare. Such den größten Schuh.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "funde": [
+          {
+            "id": "buch",
+            "was": "rotbuch",
+            "x": 52,
+            "y": 52,
+            "fakt": "f_fundort_tazio",
+            "gross": 0.62,
+            "dreh": 4,
+            "auf": "riese",
+            "name": "Das rote Büchlein",
+            "text": "In der Spitze steckt es wie in einer Tasche."
+          },
+          {
+            "id": "bitte",
+            "was": "zettel",
+            "x": 52,
+            "y": 52,
+            "ohne": "f_fundort_tazio",
+            "gross": 0.7,
+            "dreh": 4,
+            "auf": "riese",
+            "name": "Ein Zettel",
+            "text": "„Bitte nie wieder.“"
+          }
+        ],
+        "dinge": [
+          {
+            "was": "riesenschuh",
+            "x": 50,
+            "y": 52,
+            "gross": 1.5,
+            "dreh": 0,
+            "id": "riese",
+            "text": "So groß wie ein Brotkasten."
+          },
+          {
+            "was": "tanzschuh",
+            "lose": true,
+            "x": 46,
+            "y": 46,
+            "gross": 1.5,
+            "dreh": -20,
+            "farbe": "C94A62"
+          },
+          {
+            "was": "tanzschuh",
+            "lose": true,
+            "x": 56,
+            "y": 60,
+            "gross": 1.5,
+            "dreh": 24,
+            "farbe": "2F7C80"
+          },
+          {
+            "was": "tanzschuh",
+            "lose": true,
+            "x": 50,
+            "y": 74,
+            "gross": 1.4,
+            "dreh": 184,
+            "farbe": "D9A93C",
+            "text": "Dieser hier hat schon drei Hochzeiten hinter sich."
+          },
+          {
+            "was": "tanzschuh",
+            "x": 18,
+            "y": 30,
+            "gross": 1.2,
+            "dreh": 30,
+            "farbe": "6A3FA0"
+          },
+          {
+            "was": "tanzschuh",
+            "x": 84,
+            "y": 28,
+            "gross": 1.2,
+            "dreh": -24,
+            "farbe": "EFE6D2"
+          },
+          {
+            "was": "tanzschuh",
+            "x": 18,
+            "y": 80,
+            "gross": 1.2,
+            "dreh": 190,
+            "farbe": "34507E"
+          },
+          {
+            "was": "tanzschuh",
+            "x": 84,
+            "y": 80,
+            "gross": 1.2,
+            "dreh": 160,
+            "farbe": "8C2440"
+          }
+        ]
+      }
+    ],
+    "e3_1_schreibzimmer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Hinter dem roten Vorhang",
+        "auftrag": "Klopf an, dann zieh den Vorhang zur Seite.",
+        "grund": "puppenbuehne",
+        "grundfarbe": "8C2440",
+        "funde": [
+          {
+            "id": "buch",
+            "was": "rotbuch",
+            "x": 50,
+            "y": 78,
+            "fakt": "f_fundort_ginevra",
+            "gross": 0.9,
+            "dreh": -3,
+            "name": "Das rote Büchlein",
+            "text": "Die Königin saß die ganze Zeit darauf."
+          },
+          {
+            "id": "koenig",
+            "was": "puppenkoenig",
+            "x": 50,
+            "y": 79,
+            "ohne": "f_fundort_ginevra",
+            "gross": 1.4,
+            "dreh": 0,
+            "name": "Ein König aus Holz",
+            "text": "Er zählt Erbsen. Er ist fast fertig."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "puppenkoenigin",
+            "lose": true,
+            "x": 50,
+            "y": 79,
+            "gross": 1.4,
+            "dreh": 0,
+            "text": "Sie sitzt sehr gerade."
+          },
+          {
+            "was": "puppenvorhang",
+            "lose": true,
+            "x": 32,
+            "y": 79,
+            "gross": 1.18,
+            "dreh": 0,
+            "text": "Dahinter wispert Holz."
+          },
+          {
+            "was": "puppenvorhang",
+            "lose": true,
+            "x": 68,
+            "y": 79,
+            "gross": 1.18,
+            "dreh": 0,
+            "text": "Auch die zweite Hälfte will gezogen werden."
+          },
+          {
+            "was": "erbsensieb",
+            "x": 24,
+            "y": 79,
+            "gross": 0.7,
+            "dreh": 0
+          }
+        ]
+      }
+    ],
+    "e3_2_mantel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der goldene Mantel der Sonne",
+        "auftrag": "Maske, Haken, Gürtel, Handschuhe. Nichts auslassen.",
+        "grund": "samt",
+        "grundfarbe": "B98A2E",
+        "funde": [
+          {
+            "id": "maske",
+            "was": "goldspur",
+            "x": 0,
+            "y": 0.8,
+            "gross": 1.1,
+            "auf": "sonne",
+            "name": "Feuchtes Gold",
+            "text": "Innen, genau an der Nase. Es färbt noch ab."
+          },
+          {
+            "id": "wolle",
+            "was": "wollbueschel",
+            "x": 82,
+            "y": 24,
+            "fakt": "f_k_tazio",
+            "gross": 1,
+            "name": "Ein Büschel Schafwolle",
+            "text": "Es hängt am Haken des Mantels."
+          },
+          {
+            "id": "feder",
+            "was": "feder",
+            "x": 82,
+            "y": 24,
+            "ohne": "f_k_tazio",
+            "gross": 1,
+            "dreh": 40,
+            "farbe": "2F7FB8",
+            "name": "Eine blaue Feder",
+            "text": "Sie kommt vom Pfau, und der gibt nichts zu."
+          },
+          {
+            "id": "kork",
+            "was": "korkstueck",
+            "x": 76,
+            "y": 54,
+            "fakt": "f_k_nico",
+            "gross": 1,
+            "name": "Ein Stück Kork",
+            "text": "Es klemmt im Gürtel. Eine Ecke, frisch gebrochen."
+          },
+          {
+            "id": "kruemel",
+            "was": "kruemel",
+            "x": 76,
+            "y": 54,
+            "ohne": "f_k_nico",
+            "gross": 0.9,
+            "farbe": "C98A45",
+            "name": "Ein Krümel",
+            "text": "Von einem Krapfen. Der Graf tanzte nie hungrig."
+          },
+          {
+            "id": "tinte",
+            "was": "tintentupfer",
+            "x": 66,
+            "y": 84,
+            "fakt": "f_k_ginevra",
+            "gross": 0.9,
+            "dreh": 10,
+            "name": "Violette Tinte",
+            "text": "Innen im Handschuh, an jedem Finger."
+          },
+          {
+            "id": "links",
+            "was": "zettel",
+            "x": 66,
+            "y": 84,
+            "ohne": "f_k_ginevra",
+            "gross": 0.55,
+            "dreh": -6,
+            "name": "Ein kleiner Zettel",
+            "text": "„Links ist hier.“"
+          }
+        ],
+        "dinge": [
+          {
+            "was": "sonneninnen",
+            "x": 25,
+            "y": 42,
+            "gross": 1.25,
+            "dreh": -6,
+            "id": "sonne",
+            "text": "Von innen lächelt sie auch."
+          },
+          {
+            "was": "goldguertel",
+            "x": 62,
+            "y": 56,
+            "gross": 1.05,
+            "dreh": -3,
+            "text": "Für den Grafen gemacht. Dreimal nachgemessen."
+          },
+          {
+            "was": "handschuh",
+            "lose": true,
+            "x": 66,
+            "y": 84,
+            "gross": 1.35,
+            "dreh": 70,
+            "farbe": "D9B45A"
+          },
+          {
+            "was": "handschuh",
+            "x": 36,
+            "y": 86,
+            "gross": 1.35,
+            "dreh": -80,
+            "farbe": "D9B45A"
+          },
+          {
+            "was": "mantelhaken",
+            "x": 80,
+            "y": 16,
+            "gross": 1.5,
+            "dreh": 0
+          }
+        ]
+      }
+    ],
+    "e3_2_maske": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Fiammettas weiße Maske",
+        "auftrag": "Außen ist sie sauber. Dreh sie um.",
+        "grund": "leinen",
+        "grundfarbe": "CDB9A0",
+        "funde": [
+          {
+            "id": "gold",
+            "was": "goldspur",
+            "x": 50,
+            "y": 58,
+            "fakt": "f_k_fiammetta",
+            "gross": 1.2,
+            "name": "Blattgold",
+            "text": "Genau an der Nase. Hier malt niemand mit Gold."
+          },
+          {
+            "id": "kinn",
+            "was": "kinnschrift",
+            "x": 50,
+            "y": 82,
+            "ohne": "f_k_fiammetta",
+            "sicht": "lupe",
+            "gross": 0.9,
+            "dreh": 0,
+            "name": "Eine winzige Schrift",
+            "text": "„Kinn hoch!“ Das schreibt Fiammetta in jede."
+          }
+        ],
+        "dinge": [
+          {
+            "was": "maskeninnen",
+            "x": 50,
+            "y": 54,
+            "gross": 2.0,
+            "dreh": 0,
+            "text": "Innen riecht sie nach Leim und ein wenig nach Rosen."
+          },
+          {
+            "was": "weissmaske",
+            "lose": true,
+            "x": 50,
+            "y": 54,
+            "gross": 2.0,
+            "dreh": 0,
+            "text": "Sehr glatt und sehr unschuldig."
+          },
+          {
+            "was": "pinsel",
+            "x": 86,
+            "y": 80,
+            "gross": 1.1,
+            "dreh": 60
+          },
+          {
+            "was": "puderdose",
+            "x": 12,
+            "y": 80,
+            "gross": 0.8
+          }
+        ]
+      }
+    ],
+    "e1_1_bettina": [
+      {
+        "handgriff": "befragen",
+        "person": "bettina",
+        "titel": "Ein Krapfen namens Giovanni",
+        "auftrag": "Bettina stellt dir jemanden vor. Bleib höflich.",
+        "satz": "Sie stellt das Tablett ab und schiebt ihre Haube gerade. „Ich stand genau hier“, sagt sie. „Und nach unten schauen darf man beim Stillstehen. Das zählt nicht.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "Bettina hält dir einen Krapfen hin. „Das ist Giovanni“, sagt sie. „Er ist der letzte auf dem Teller, und er weiß es.“",
+            "miene": "freundlich",
+            "antworten": [
+              {
+                "text": "Guten Abend, Giovanni. Haben Sie noch einen letzten Wunsch?",
+                "gut": 2,
+                "antwort": "„Puderzucker“, sagt sie mit tiefer Stimme und lacht so, dass die Haube verrutscht.",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Später vielleicht.",
+                "gut": 1,
+                "antwort": "„Das hat er heute schon oft gehört“, sagt sie und stellt ihn zurück ans Fenster.",
+                "miene": "ruhig"
+              },
+              {
+                "text": "Man gibt Gebäck keine Namen.",
+                "gut": 0,
+                "antwort": "Sie hält Giovanni dort die Ohren zu, wo sie sie vermutet.",
+                "miene": "traurig"
+              }
+            ]
+          },
+          {
+            "art": "gesicht",
+            "saetze": [
+              {
+                "text": "„Ein guter Krapfen macht beim Fallen kein Geräusch.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "„Die Perücken hier riechen ganz normal.“",
+                "miene": "freundlich",
+                "verrat": "erschrocken"
+              },
+              {
+                "text": "„Zucker und Musik muss man beide gut rühren.“",
+                "miene": "ruhig"
+              }
+            ],
+            "antwort": "„Einmal habe ich eine probiert“, sagt sie leise. „Es war ein Versehen. Ein sehr leckeres.“"
+          }
+        ]
+      }
+    ],
+    "e1_1_aurora": [
+      {
+        "handgriff": "befragen",
+        "person": "aurora",
+        "titel": "Bravo",
+        "auftrag": "Aurora wartet auf etwas. Weißt du, auf was?",
+        "schlussmiene": "ruhig",
+        "fund": "umschlag",
+        "satz": "Sie lässt den Fächer zuschnappen und zieht einen Brief aus dem Ärmel. „Lesen Sie ihn“, sagt sie. „Und wenn Sie ihn verstehen, sagen Sie es mir bitte ganz beiläufig.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "Aurora betritt das Zimmer, schaut dich an, geht wieder hinaus und kommt noch einmal herein. Dann bleibt sie stehen und wartet.",
+            "miene": "freundlich",
+            "antworten": [
+              {
+                "text": "Bravo! Und das zweite Mal war sogar noch schöner.",
+                "gut": 2,
+                "antwort": "„Sie verstehen etwas von Kunst“, sagt sie und verbeugt sich in drei Richtungen.",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Guten Abend. Setzen Sie sich doch.",
+                "gut": 1,
+                "antwort": "Sie setzt sich. Ihr Rock setzt sich etwas später.",
+                "miene": "ruhig"
+              },
+              {
+                "text": "Haben Sie etwas vergessen?",
+                "gut": 0,
+                "antwort": "„Ich nicht“, sagt sie. „Sie schon. Man klatscht.“",
+                "miene": "aergerlich"
+              }
+            ]
+          },
+          {
+            "art": "gesicht",
+            "saetze": [
+              {
+                "text": "„Mailand hat geweint, als ich abreiste.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "„Ich habe diese Einladung sofort verstanden.“",
+                "miene": "ruhig",
+                "verrat": "erschrocken"
+              },
+              {
+                "text": "„Heiße Milch ist für die Stimme, nicht für das Herz.“",
+                "miene": "ruhig"
+              }
+            ],
+            "antwort": "„Drei Tage lang“, sagt sie. „Ich habe sie sogar laut gelesen. In vier Stimmlagen. Es half nichts.“"
+          }
+        ]
+      }
+    ],
+    "e1_2_oreste": [
+      {
+        "handgriff": "befragen",
+        "person": "oreste",
+        "titel": "Der Nächste, bitte",
+        "auftrag": "Der Doktor will dich erst untersuchen. Halt still.",
+        "satz": "Er nimmt den Schnabel ab, legt ihn auf einen Gipskopf und reibt sich die Nase. „Ich stand gleich hier“, sagt er. „Und ich höre von Berufs wegen gut zu.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "Der Doktor klopft dir zweimal auf den Rücken. „Brav“, sagt er. „Und jetzt bitte einmal den linken Vorderfuß heben.“",
+            "miene": "ruhig",
+            "antworten": [
+              {
+                "text": "Hier, bitte. Muss ich auch etwas ziehen?",
+                "gut": 2,
+                "antwort": "„Nur wenn Sie möchten“, sagt er. Seine Augen über dem Schnabel leuchten. „Kerngesund. Prächtige Fesseln.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Mir fehlt nichts, danke.",
+                "gut": 1,
+                "antwort": "„Das sagen sie alle“, sagt er. „Also, manche nicken auch nur.“",
+                "miene": "ruhig"
+              },
+              {
+                "text": "Sie meinen wohl: den linken Fuß.",
+                "gut": 0,
+                "antwort": "Er wird rot bis zur Schnabelspitze und ordnet sehr lange seine Handschuhe.",
+                "miene": "erschrocken"
+              }
+            ]
+          },
+          {
+            "art": "gesicht",
+            "saetze": [
+              {
+                "text": "„Mandelkekse halten den Kopf klar.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "„In Padua hatte ich nur vornehme Patienten.“",
+                "miene": "ruhig",
+                "verrat": "erschrocken"
+              },
+              {
+                "text": "„Heu ist völlig zu Unrecht aus der Mode.“",
+                "miene": "freundlich"
+              }
+            ],
+            "antwort": "„Man muss nicht darüber reden“, sagt er. „Ein guter Arzt hört zu. Auch wenn es wiehert.“"
+          }
+        ]
+      }
+    ],
+    "e1_2_ginevra": [
+      {
+        "handgriff": "befragen",
+        "person": "ginevra",
+        "titel": "Zu wenig Handlung",
+        "auftrag": "Ginevra verbessert deine Sätze. Lass sie ruhig.",
+        "schlussmiene": "ruhig",
+        "fund": "herzogbild",
+        "satz": "Sie öffnet mit dem Daumennagel ein Medaillon und hält es dir hin, ohne selbst hinzusehen. „Das ist der Herzog“, sagt sie. „Er weiß noch nichts von seinem Glück.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "Ginevra murmelt: „Die Ermittlung betrat den Raum.“ Dann streicht sie den Satz in der Luft wieder durch. „Zu wenig Handlung“, sagt sie zu dir.",
+            "miene": "ruhig",
+            "antworten": [
+              {
+                "text": "Die Ermittlung stolperte in den Raum und war sofort verliebt in die Vorhänge.",
+                "gut": 2,
+                "antwort": "Sie schaut dich an, als hättest du ihr Blumen gebracht. „Das nehme ich“, sagt sie. „Also, für die Tante.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Vielleicht später. Erst die Fragen.",
+                "gut": 1,
+                "antwort": "„Ein ordentlicher zweiter Satz“, sagt sie. „Mehr aber auch nicht.“",
+                "miene": "ruhig"
+              },
+              {
+                "text": "Ich bin nicht in einem Theaterstück.",
+                "gut": 0,
+                "antwort": "„Das sagen Nebenrollen immer“, sagt sie und schaut wieder auf ihr Blatt.",
+                "miene": "aergerlich"
+              }
+            ]
+          },
+          {
+            "art": "gesicht",
+            "saetze": [
+              {
+                "text": "„Ein Punkt ist nur ein sehr kurzes Nachdenken.“",
+                "miene": "ruhig"
+              },
+              {
+                "text": "„Der Herzog ist sicher ein reizender Mann.“",
+                "miene": "freundlich",
+                "verrat": "aergerlich"
+              },
+              {
+                "text": "„In diesem Haus zählt sogar das Salz.“",
+                "miene": "ruhig"
+              }
+            ],
+            "antwort": "„Er schrieb mir einmal ein Gedicht“, sagt sie. „Es ging um seine Knie.“"
+          }
+        ]
+      }
+    ],
+    "e1_3_eusebio": [
+      {
+        "handgriff": "befragen",
+        "person": "eusebio",
+        "titel": "Eine Bank wird gemeldet",
+        "auftrag": "Eusebio hört mehr, als er sieht. Sag ihm, wer du bist.",
+        "satz": "Er stellt den Stab ab und legt beide Hände darauf. „Ich stand unten am Wasser“, sagt er. „Augen zu, Ohren auf. So hört man, wer neben einem steht.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "Eusebio klopft mit dem Stab auf den Boden. „Eine Bank!“, meldet er feierlich. Er schaut dabei dich an.",
+            "miene": "ruhig",
+            "antworten": [
+              {
+                "text": "Eine sehr bequeme Bank, die gern etwas fragen würde.",
+                "gut": 2,
+                "antwort": "Er hört auf deine Stimme und lächelt langsam. „Dann setze ich mich lieber neben Sie“, sagt er.",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Guten Abend, Eusebio. Ich bin es.",
+                "gut": 1,
+                "antwort": "„Selbstverständlich“, sagt er. „Ich habe die Bank hinter Ihnen gemeint.“ Hinter dir ist keine.",
+                "miene": "ruhig"
+              },
+              {
+                "text": "Sehen Sie schlecht?",
+                "gut": 0,
+                "antwort": "„Wie ein Falke“, sagt er und verbeugt sich vor einer Säule.",
+                "miene": "misstrauisch"
+              }
+            ]
+          },
+          {
+            "art": "schweigen",
+            "text": "Eusebio schweigt und neigt den Kopf. Irgendwo tropft Wasser. Er zählt es mit.",
+            "miene": "ruhig",
+            "sekunden": 6,
+            "zeilen": [
+              "„Das war die dritte Stufe.“",
+              "„Und das war eine Möwe. Sie hat neue Schuhe.“"
+            ],
+            "antwort": "„Ach“, sagt er. „Jetzt habe ich mich verzählt. Fangen wir noch einmal an.“",
+            "satz": "„Sie können gut still sein“, sagt er. „Das ist selten. Dafür bekommen Sie eine ehrliche Antwort.“"
+          }
+        ]
+      }
+    ],
+    "e1_3_fiammetta": [
+      {
+        "handgriff": "befragen",
+        "person": "fiammetta",
+        "titel": "Bitte stillhalten",
+        "auftrag": "Fiammetta nimmt Maß. Sag nichts Falsches.",
+        "schlussmiene": "ruhig",
+        "fund": "langrechnung",
+        "satz": "Sie greift in die zwölfte Tasche ihrer Schürze und zieht etwas heraus, das immer länger wird. „Fragen Sie nicht, wie viel“, sagt sie. „Fragen Sie, wie lange schon.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "Fiammetta hält dir beide Hände vor das Gesicht und kneift ein Auge zu. „Schwierig“, sagt sie. „Sehr schwierig. Aber nicht hoffnungslos.“",
+            "miene": "ruhig",
+            "antworten": [
+              {
+                "text": "Was für ein Tier wäre ich denn?",
+                "gut": 2,
+                "antwort": "Sie denkt ernsthaft nach. „Eine Eule“, sagt sie. „Mit schönen, ganz normalen Ohren.“ Das ist bei ihr ein Lob.",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Können wir über den Grafen reden?",
+                "gut": 1,
+                "antwort": "„Der hatte ein leichtes Gesicht“, sagt sie. „Es passte in alles hinein.“",
+                "miene": "traurig"
+              },
+              {
+                "text": "Ich trage nie Masken.",
+                "gut": 0,
+                "antwort": "„Doch“, sagt sie und nimmt die Hände weg. „Gerade eben. Die mit dem ernsten Blick.“",
+                "miene": "aergerlich"
+              }
+            ]
+          },
+          {
+            "art": "gesicht",
+            "saetze": [
+              {
+                "text": "„Gips ist ehrlich. Er macht alles nach.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "„Mir ist ganz gleich, wer hier wem etwas zahlt.“",
+                "miene": "ruhig",
+                "verrat": "aergerlich"
+              },
+              {
+                "text": "„Gold muss man anhauchen wie einen Vogel.“",
+                "miene": "freundlich"
+              }
+            ],
+            "antwort": "„Ich spreche nicht über Geld“, sagt sie. „Ich träume nur davon. In Spalten.“"
+          }
+        ]
+      }
+    ],
+    "e3_3_bettina": [
+      {
+        "handgriff": "befragen",
+        "person": "bettina",
+        "titel": "Montags ist Waschtag",
+        "auftrag": "Bettina weiß etwas über Wolle. Frag sie sanft.",
+        "fund": "wollwade",
+        "satz": "Sie zieht dich hinter den Zuckertisch und schaut nach links und nach rechts. „Es ist nichts Böses“, flüstert sie. „Es ist nur sehr flauschig.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "„Hutschachtel?“, sagt Bettina. „Da ist ein Hut drin. Ein ganz normaler Hut. Mit zwei Beinen.“ Sie hält sich den Mund zu.",
+            "miene": "erschrocken",
+            "antworten": [
+              {
+                "text": "Ein Hut mit zwei Beinen. Steht der ihm denn?",
+                "gut": 2,
+                "antwort": "Sie prustet los, bis Mehl von ihrer Schürze steigt. „Und wie!“, sagt sie. „Ganz Venedig spricht davon.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Sie dürfen es mir ruhig erzählen.",
+                "gut": 1,
+                "antwort": "„Ich darf vieles“, sagt sie. „Aber mir wird so warm dabei.“",
+                "miene": "misstrauisch"
+              },
+              {
+                "text": "Dann frage ich eben Tazio.",
+                "gut": 0,
+                "antwort": "„Nein!“, ruft sie. „Er zählt dann wieder die Sekunden, bis ich etwas sage!“",
+                "miene": "erschrocken"
+              }
+            ]
+          },
+          {
+            "art": "schweigen",
+            "text": "Bettina knetet ein Stück Zucker, bis daraus etwas Rundes wird. Sie schaut es an und versteckt es schnell.",
+            "miene": "misstrauisch",
+            "sekunden": 7,
+            "zeilen": [
+              "„Schönes Hochwasser heute.“",
+              "„Montags wasche ich übrigens. Nur so.“",
+              "„Tischtücher. Ausschließlich Tischtücher.“"
+            ],
+            "antwort": "„Puh“, sagt sie. „Beinahe hätte ich mäh gesagt.“",
+            "satz": "„Na gut!“, platzt sie heraus. „Aber Sie dürfen dabei nicht auf seine Strümpfe schauen!“"
+          }
+        ]
+      }
+    ],
+    "e3_3_aurora": [
+      {
+        "handgriff": "befragen",
+        "person": "aurora",
+        "titel": "Die Rolle der Tante",
+        "auftrag": "Aurora kennt eine Tante, die es nicht gibt.",
+        "schlussmiene": "ruhig",
+        "fund": "komoedie",
+        "satz": "Sie breitet die Arme aus und lässt sie wieder sinken. „Kein Applaus dafür“, sagt sie. „Das hier sage ich nur einmal, und zwar leise.“",
+        "schritte": [
+          {
+            "art": "ton",
+            "text": "„Ginevras Tante?“ Aurora fächelt sehr schnell. „Eine reizende Person. Sie spricht etwas laut und stirbt gern im dritten Akt.“",
+            "miene": "ruhig",
+            "antworten": [
+              {
+                "text": "Und wer spielt sie?",
+                "gut": 2,
+                "antwort": "Der Fächer bleibt stehen. „Die Beste natürlich“, sagt sie. Dann merkt sie, was sie gesagt hat, und verbeugt sich vorsichtshalber.",
+                "miene": "freundlich"
+              },
+              {
+                "text": "Wo wohnt die Tante denn?",
+                "gut": 1,
+                "antwort": "„Mal hier, mal dort“, sagt sie. „Im Sommer in Verona, bei jedem Wetter.“",
+                "miene": "ruhig"
+              },
+              {
+                "text": "Sie lügen.",
+                "gut": 0,
+                "antwort": "„Ich lüge nie“, sagt sie. „Ich habe nur viele Rollen gelernt.“",
+                "miene": "aergerlich"
+              }
+            ]
+          },
+          {
+            "art": "gesicht",
+            "saetze": [
+              {
+                "text": "„Ein guter Dichter braucht vor allem gute Schauspieler.“",
+                "miene": "freundlich"
+              },
+              {
+                "text": "„Ich schreibe alle meine Dankesreden selbst.“",
+                "miene": "freundlich",
+                "verrat": "erschrocken"
+              },
+              {
+                "text": "„In Neapel klatscht man mit dem ganzen Körper.“",
+                "miene": "freundlich"
+              }
+            ],
+            "antwort": "„Ich weine nicht“, sagt sie. „Ich übe. Ginevra schreibt nämlich gerade etwas mit einem Abschied.“"
+          }
+        ]
+      }
+    ]
+  }
+}

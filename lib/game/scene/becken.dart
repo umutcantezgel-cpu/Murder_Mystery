@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
+import 'delfinbecken.dart';
 import 'palette.dart';
 
 /// Ein Schwimmbecken aus zusammenhängenden `becken`-Kacheln.
@@ -12,10 +13,13 @@ import 'palette.dart';
 /// geht, watet bis zu den Oberschenkeln im Wasser ([tiefe]). Das Becken selbst
 /// liegt fest im Bodenbild, nur Lichtnetze und Ringe bewegen sich ([glanz]).
 class Becken {
-  Becken(this.feld);
+  Becken(this.feld, [this.delfin]);
 
   /// Fläche in Weltkoordinaten (Kacheln).
   final Rect feld;
+
+  /// Juttas Becken im Schrebergarten sieht anders aus als das im Freibad.
+  final Delfinbecken? delfin;
 
   /// Wasserspiegel und Grund unter der Bodenebene, in Höheneinheiten.
   static const double spiegel = -0.12, grund = -0.44;
@@ -26,7 +30,8 @@ class Becken {
 
   /// Alle Becken der Karte; nur rechteckige Flächen gelten.
   static List<Becken> aus(Iterable<PropDef> props) => [
-        for (final f in felder(props, 'becken')) Becken(f),
+        for (final f in felder(props, 'becken')) Becken(f, Delfinbecken.aus(props.firstWhere((p) => p.x == f.left && p.y == f.top).gestalt)),
+        for (final f in felder(props, Delfinbecken.typZu)) Becken(f, Delfinbecken.plane),
       ];
 
   /// Rechtecke aus zusammenhängenden Kacheln der Art [typ].
@@ -55,7 +60,7 @@ class Becken {
   /// Wie tief man bei ([x], [y]) steht (0 = am Rand); über Stufen am Rand
   /// geht es weich hinein.
   double tiefe(double x, double y) {
-    if (!feld.contains(Offset(x, y))) return 0;
+    if (!feld.contains(Offset(x, y)) || !(delfin?.nass ?? true)) return 0;
     final rand = [x - feld.left, feld.right - x, y - feld.top, feld.bottom - y].reduce(math.min);
     final k = (rand / 0.45).clamp(0.0, 1.0);
     return -grund * k * k * (3 - 2 * k);
@@ -63,6 +68,7 @@ class Becken {
 
   /// Zeichnet das Becken in das Bodenbild (Canvas auf der Bodenebene).
   void boden(Canvas c, ScenePalette pal) {
+    if (delfin case final d?) return d.boden(c, feld);
     final r = feld;
     // Umrandung: helle Decksteine mit Mosaikband
     final rand = r.inflate(0.16);
@@ -175,9 +181,13 @@ class Becken {
       Iso.toScreen(feld.left, feld.bottom, spiegel),
     ];
     final rahmen = Rect.fromLTRB(ecken[3].dx, ecken[0].dy, ecken[1].dx, ecken[2].dy);
-    if (!cull.overlaps(rahmen)) return;
+    if (!cull.overlaps(rahmen.inflate(20))) return;
+    if (delfin case final d? when d != Delfinbecken.plane) d.glanz(c, feld, t, kraft);
+    if (!(delfin?.nass ?? true)) return;
     c.save();
-    c.clipPath(Path()..addPolygon(ecken, true));
+    // Neben Juttas Becken steht die Laube: Auf ihrer Mauer glitzert nichts.
+    final rechts = delfin == null ? feld.right : feld.right - 0.6;
+    c.clipPath(Path()..addPolygon([ecken[0], Iso.toScreen(rechts, feld.top, spiegel), Iso.toScreen(rechts, feld.bottom, spiegel), ecken[3]], true));
     final netz = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
@@ -214,6 +224,66 @@ class Becken {
       }
     }
     c.restore();
+  }
+
+  /// Wo jemand gerade ist, der seine Bahnen zieht, und wohin die Bahn geht (Bogenmaß in Kacheln).
+  ({Offset ort, double blick, double zug}) bahn(double zeit) {
+    final laengs = feld.height >= feld.width, weg = (laengs ? feld.height : feld.width) - 1.3;
+    const tempo = 0.42, wende = 1.1;
+    final bahn = weg / tempo + wende, z = zeit % (2 * bahn), hin = z < bahn, i = hin ? z : z - bahn;
+    final k = (i / (weg / tempo)).clamp(0.0, 1.0), s = 0.65 + weg * (hin ? 1 - k : k);
+    final (von, nach) = laengs ? (hin ? (-math.pi / 2, math.pi / 2) : (math.pi / 2, -math.pi / 2 + 2 * math.pi)) : (hin ? (math.pi, 2 * math.pi) : (0.0, math.pi));
+    // An der Wand dreht man sich um.
+    final w = ((i - weg / tempo) / wende).clamp(0.0, 1.0);
+    return (
+      ort: laengs ? Offset(feld.center.dx + (hin ? 0.12 : -0.12), feld.top + s) : Offset(feld.left + s, feld.center.dy + (hin ? 0.12 : -0.12)),
+      blick: von + (nach - von) * w * w * (3 - 2 * w),
+      zug: w > 0 ? 0 : (i * 0.62) % 1.0,
+    );
+  }
+
+  /// Brustschwimmen: Zug um Zug, das Kinn über dem Wasser. [malen] zeichnet die Figur, der Kopf schaut heraus.
+  static void schwimmt(Canvas c, Offset o, double blick, double zug, double zeit, void Function() malen) {
+    final hebt = math.sin(zug * math.pi) * 2.6, w = o.translate(0, -spiegel * Iso.unitZ);
+    final vor = Iso.facingToScreen(blick), quer = Offset(-vor.dy, vor.dx);
+    // Kielwasser: zwei Linien nach hinten, dazu Ringe vor der Brust.
+    final strich = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 3; i++) {
+      final k = ((zeit * 0.5 + i / 3) % 1.0), m = w - vor * (8 + k * 26), b = 6 + k * 15;
+      strich
+        ..strokeWidth = 1.5 - k * 0.8
+        ..color = withAlpha(const Color(0xFFEFFBFF), 0.6 * (1 - k));
+      for (final s in const [-1.0, 1.0]) {
+        final a = m + Offset(quer.dx * b * s, quer.dy * b * s * 0.5), e = a - vor * 9 + Offset(quer.dx * 4 * s, quer.dy * 2 * s);
+        c.drawLine(a, e, strich);
+      }
+    }
+    // Arme: nach vorn gestreckt, dann im Bogen zur Seite.
+    final streck = zug < 0.5 ? 1 - zug * 2 : zug * 2 - 1, haut = Paint()
+      ..color = const Color(0xCCE8BE9C)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.4
+      ..strokeCap = StrokeCap.round;
+    for (final s in const [-1.0, 1.0]) {
+      final schulter = w + Offset(quer.dx * 5.5 * s, quer.dy * 2.8 * s), hand = w + vor * (5 + 11 * streck) + Offset(quer.dx * (3 + 13 * (1 - streck)) * s, quer.dy * (1.5 + 6.5 * (1 - streck)) * s);
+      c.drawLine(schulter, hand, haut);
+    }
+    c.save();
+    c.clipPath(Path()
+      ..addRect(Rect.fromLTRB(w.dx - 40, w.dy - 90, w.dx + 40, w.dy))
+      ..addOval(Rect.fromCenter(center: w, width: 22, height: 8)));
+    c.translate(0, 48 - hebt);
+    malen();
+    c.restore();
+    for (var i = 0; i < 2; i++) {
+      final k = (zug + i * 0.5) % 1.0;
+      strich
+        ..strokeWidth = 1.3 - k * 0.6
+        ..color = withAlpha(const Color(0xFFEFFBFF), 0.6 * (1 - k));
+      c.drawArc(Rect.fromCenter(center: w, width: 22 + k * 22, height: 8 + k * 10), 0.05, math.pi - 0.1, false, strich);
+    }
   }
 
   /// Zeichnet eine Figur bei [o], die [t] tief im Wasser steht: abgesenkt,

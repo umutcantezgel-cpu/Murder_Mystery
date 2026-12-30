@@ -1,0 +1,52 @@
+{
+  "settingId": "maskenball",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung fiammetta.",
+  "eintraege": [
+    {
+      "rolle": "fiammetta",
+      "tarnung": "Du sagst: Du hast in der Werkstatt gestanden, und es war sehr staubig. Bleib dabei fröhlich. Wenn jemand fragt, ob du geniest hast, sag: „Ich bin doch eine Statue gewesen.“ Greif dir dabei nicht an die Nase.",
+      "tatwissen": [
+        {
+          "text": "Am Mittag findest du in der Werkstatt einen Zettel des Grafen."
+        },
+        {
+          "ref": "spur:spur_truhe_zettel"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den silbernen Löwen von der Spieluhr und wickelst ihn in deine Schürze."
+        },
+        {
+          "text": "Um zwanzig nach neun gehst du in die Bibliothek. Der Graf sitzt allein in seinem Lesesessel. Danach ist es in der Bibliothek still, und die Stundenkerze ist aus."
+        },
+        {
+          "text": "Du nimmst das rote Büchlein mit. An deinen Platz stellst du eine Gipsbüste mit Maske und Umhang. Dann tanzt du als goldene Sonne."
+        },
+        {
+          "ref": "spur:spur_maske_gold"
+        },
+        {
+          "text": "Nach dem Tanz räumst du die Gipsköpfe um. In einem davon versteckst du das Büchlein."
+        },
+        {
+          "ref": "spur:spur_gips_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_fiammetta_truhe"
+        },
+        {
+          "ref": "luege:luege_fiammetta_rechnung"
+        },
+        {
+          "ref": "nebendelikt:nd_eselsohren"
+        },
+        {
+          "text": "Kommt es heraus, trägt morgen niemand mehr ein Gesicht von dir."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

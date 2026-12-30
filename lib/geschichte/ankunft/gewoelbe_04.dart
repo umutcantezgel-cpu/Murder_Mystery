@@ -29,7 +29,10 @@ class AnkunftWelcheMiete extends Ankunftsbild {
     Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_gw4_nachsehen, Icons.visibility_outlined, dauer: 5.4, ab: 2.4, klang: (n) {
       if (n % 3 == 1) Klang.instanz.spiele('schritt_stein', varianten: 4, laut: 0.45 - 0.012 * n);
     })),
-    Augenblick(zeile: 3, nach: 2.4, klang: () => Klang.instanz.spiele('tuer_eisen', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 350)), tat: Tat.tippen((l) => l.ankunft_gw4_mitreden, Icons.forum_outlined, mal: 5, ab: 1.6, pause: 0.35, klang: (n) => Klang.instanz.spiele(n.isEven ? 'probe_husten' : 'regung_stuhl', varianten: 1, laut: 0.3 + 0.05 * n, tonhoehe: 0.9 + 0.06 * n))),
+    Augenblick(zeile: 3, nach: 2.4, klang: () => Klang.instanz.spiele('tuer_eisen', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 350)), tat: Tat.tippen((l) => l.ankunft_gw4_mitreden, Icons.forum_outlined, mal: 5, ab: 1.6, pause: 0.35, klang: (n) {
+      if (n == 1) Klang.instanz.einmal('szene_allereden', laut: 0.8);
+      Klang.instanz.spiele(n.isEven ? 'probe_husten' : 'regung_stuhl', varianten: 1, laut: 0.3 + 0.05 * n, tonhoehe: 0.9 + 0.06 * n);
+    })),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

@@ -90,6 +90,9 @@ class _QuerschnittState extends HandgriffZustand<Querschnitt> {
   }
 
   @override
+  Object? dingBei(Offset p) => _gewaehlt == null ? _puppeBei(p) : _puppeBei(p) ?? _spiel.plaetze.where((x) => x.drin == null && _plan!.zellen[x.nr].contains(p)).firstOrNull;
+
+  @override
   Offset get zeiger => _zeiger;
 
   LookDef? _look(int i) {
@@ -375,7 +378,7 @@ class _Maler extends CustomPainter {
       m.figur(c, q.nr, z._orte[q.nr], z._mass[q.nr], z._haltung[q.nr]!);
     }
     maleEffekte(c, z.effekte, t);
-    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     c.restore();
   }
 

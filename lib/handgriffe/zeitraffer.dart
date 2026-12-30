@@ -66,6 +66,9 @@ class _ZeitrafferState extends HandgriffZustand<Zeitraffer> {
   }
 
   @override
+  Object? dingBei(Offset p) => _karteBei(p) ?? (_anUhr(p) ? _spiel : null);
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -363,7 +366,7 @@ class _Maler extends CustomPainter {
       Zeitmaler.griff(c, p.griff(s.ort + z._feder * 0.3), s.wartet);
       if (!z._begonnen || !s.wartet && !s.laeuft && !z._dreht) maleTippRing(c, p.griff(s.ort), t, r: 5);
     }
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

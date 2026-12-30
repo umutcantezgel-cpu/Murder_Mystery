@@ -284,6 +284,7 @@ class _GeraeuscheState extends HandgriffZustand<Geraeusche> {
         onZurueck: widget.onZurueck,
         onTipp: _ruht ? null : _tipp,
         onTaste: _tastatur,
+        tasten: HandgriffTaste.waehlen(l),
         onBlaettern: (um) => _ruht ? null : _hoerBand((s.stelle + um) % s.band.length),
         meldung: meldung ?? (_begonnen ? null : l.handgriff_geraeusch_hilfe),
         werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],

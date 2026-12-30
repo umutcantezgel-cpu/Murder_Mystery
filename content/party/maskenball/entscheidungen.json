@@ -1,0 +1,906 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Die neun Entscheidungen des Kommissars (E-024). Eine Option deckt Fakten auf; ein Fakt erscheint in einem Pfad nur, wenn seine Quelle dort entsteht (Beobachtung mit pfade, Spur mit entstehtWenn). Sonst zeigt die Option die harmlose Fassung der Spur. Die Restverdächtigen folgen allein aus den Regeln und den aufgedeckten Fakten; Bonus-Hinweise zählen nicht (W-1).",
+  "regeln": [
+    {
+      "id": "R-ENTLASTET",
+      "wenn": [
+        "alibi",
+        "nebendelikt"
+      ],
+      "folge": "entlastet",
+      "text": "Wer beim Sonnentanz nachweislich an seinem Platz war und zusätzlich eine bewiesene Heimlichtuerei hat, scheidet aus. Beides muss zusammenkommen. Der Sonnentanz sind die zwanzig Minuten ab halb zehn, in denen niemand seinen Platz verlassen durfte."
+    },
+    {
+      "id": "R-UEBERFUEHRT",
+      "wenn": [
+        "schluesselbeweis",
+        "fundort"
+      ],
+      "folge": "ueberfuehrt",
+      "text": "Ein Schlüsselbeweis überführt eine Person, wenn man auch das rote Büchlein an ihrem Versteck findet. Alle anderen scheiden aus."
+    }
+  ],
+  "fakten": [
+    {
+      "id": "f_alibi_tazio",
+      "typ": "alibi",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "beobachtung": "b_bettina_tanz_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_tazio",
+      "typ": "spaetankunft",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "beobachtung": "b_bettina_tanz_spaet"
+      }
+    },
+    {
+      "id": "f_federn_tazio",
+      "typ": "spaetankunft",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "beobachtung": "b_bettina_tanz_federn"
+      }
+    },
+    {
+      "id": "f_alibi_fiammetta",
+      "typ": "alibi",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "beobachtung": "b_oreste_tanz_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_fiammetta",
+      "typ": "spaetankunft",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "beobachtung": "b_oreste_tanz_spaet"
+      }
+    },
+    {
+      "id": "f_alibi_nico",
+      "typ": "alibi",
+      "personen": [
+        "nico"
+      ],
+      "quelle": {
+        "beobachtung": "b_eusebio_tanz_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_nico",
+      "typ": "spaetankunft",
+      "personen": [
+        "nico"
+      ],
+      "quelle": {
+        "beobachtung": "b_eusebio_tanz_spaet"
+      }
+    },
+    {
+      "id": "f_einladung",
+      "typ": "ausgangslage",
+      "personen": [],
+      "quelle": {
+        "beobachtung": "b_aurora_einladung"
+      }
+    },
+    {
+      "id": "f_medaillon",
+      "typ": "motiv",
+      "personen": [
+        "ginevra"
+      ],
+      "quelle": {
+        "spur": "spur_medaillon"
+      }
+    },
+    {
+      "id": "f_rechnung",
+      "typ": "motiv",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "spur": "spur_rechnung"
+      }
+    },
+    {
+      "id": "f_nd_tazio",
+      "typ": "nebendelikt",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "spur": "spur_schachtel_waden"
+      }
+    },
+    {
+      "id": "f_z_tazio",
+      "typ": "zusatzindiz",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "spur": "spur_schachtel_zettel"
+      }
+    },
+    {
+      "id": "f_nd_ginevra",
+      "typ": "nebendelikt",
+      "personen": [
+        "ginevra"
+      ],
+      "quelle": {
+        "spur": "spur_mappe_stueck"
+      }
+    },
+    {
+      "id": "f_z_ginevra",
+      "typ": "zusatzindiz",
+      "personen": [
+        "ginevra"
+      ],
+      "quelle": {
+        "spur": "spur_mappe_zettel"
+      }
+    },
+    {
+      "id": "f_nd_fiammetta",
+      "typ": "nebendelikt",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "spur": "spur_truhe_ohren"
+      }
+    },
+    {
+      "id": "f_z_fiammetta",
+      "typ": "zusatzindiz",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "spur": "spur_truhe_zettel"
+      }
+    },
+    {
+      "id": "f_nd_nico",
+      "typ": "nebendelikt",
+      "personen": [
+        "nico"
+      ],
+      "quelle": {
+        "spur": "spur_kiste_kork"
+      }
+    },
+    {
+      "id": "f_z_nico",
+      "typ": "zusatzindiz",
+      "personen": [
+        "nico"
+      ],
+      "quelle": {
+        "spur": "spur_kiste_zettel"
+      }
+    },
+    {
+      "id": "f_tor",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_tor_algen"
+      }
+    },
+    {
+      "id": "f_loewe",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_loewe_pfoten"
+      }
+    },
+    {
+      "id": "f_fundort_fiammetta",
+      "typ": "fundort",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "spur": "spur_gips_buch"
+      }
+    },
+    {
+      "id": "f_fundort_nico",
+      "typ": "fundort",
+      "personen": [
+        "nico"
+      ],
+      "quelle": {
+        "spur": "spur_kissen_buch"
+      }
+    },
+    {
+      "id": "f_fundort_tazio",
+      "typ": "fundort",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "spur": "spur_schuh_buch"
+      }
+    },
+    {
+      "id": "f_fundort_ginevra",
+      "typ": "fundort",
+      "personen": [
+        "ginevra"
+      ],
+      "quelle": {
+        "spur": "spur_theater_buch"
+      }
+    },
+    {
+      "id": "f_maske",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_mantel_maske"
+      }
+    },
+    {
+      "id": "f_k_nico",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "nico"
+      ],
+      "quelle": {
+        "spur": "spur_mantel_nico"
+      }
+    },
+    {
+      "id": "f_k_ginevra",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "ginevra"
+      ],
+      "quelle": {
+        "spur": "spur_mantel_ginevra"
+      }
+    },
+    {
+      "id": "f_k_tazio",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "spur": "spur_mantel_tazio"
+      }
+    },
+    {
+      "id": "f_k_fiammetta",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "fiammetta"
+      ],
+      "quelle": {
+        "spur": "spur_maske_gold"
+      }
+    },
+    {
+      "id": "f_nd_tazio_bettina",
+      "typ": "nebendelikt",
+      "personen": [
+        "tazio"
+      ],
+      "quelle": {
+        "beobachtung": "b_bettina_waden"
+      }
+    },
+    {
+      "id": "f_nd_ginevra_aurora",
+      "typ": "nebendelikt",
+      "personen": [
+        "ginevra"
+      ],
+      "quelle": {
+        "beobachtung": "b_aurora_topolino"
+      }
+    }
+  ],
+  "entscheidungen": [
+    {
+      "id": "e1_1",
+      "runde": 1,
+      "nr": 1,
+      "art": "person",
+      "frage": "Wer weiß, wo Tazio beim Sonnentanz war?",
+      "optionen": [
+        {
+          "id": "e1_1_aurora",
+          "ziel": {
+            "person": "aurora"
+          },
+          "text": "Aurora nach ihrer Einladung fragen",
+          "fakten": [
+            "f_einladung"
+          ]
+        },
+        {
+          "id": "e1_1_bettina",
+          "ziel": {
+            "person": "bettina"
+          },
+          "text": "Bettina befragen",
+          "fakten": [
+            "f_alibi_tazio",
+            "f_spaet_tazio",
+            "f_federn_tazio"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e1_1_bettina",
+        "nico": "e1_1_bettina",
+        "tazio": "e1_1_bettina",
+        "ginevra": "e1_1_bettina"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_bettina_platz",
+            "beobachtung:b_detektiv_tanz"
+          ],
+          "text": "Bettina stand im Speisesaal neben Tazio, nur einen Schritt weiter. Ein Tanzmeister hält bei Musik nie ganz still, und so etwas merkt man nebenan."
+        }
+      }
+    },
+    {
+      "id": "e1_2",
+      "runde": 1,
+      "nr": 2,
+      "art": "person",
+      "frage": "Wer weiß, was Fiammetta beim Sonnentanz tat?",
+      "optionen": [
+        {
+          "id": "e1_2_oreste",
+          "ziel": {
+            "person": "oreste"
+          },
+          "text": "Den Doktor befragen",
+          "fakten": [
+            "f_alibi_fiammetta",
+            "f_spaet_fiammetta"
+          ]
+        },
+        {
+          "id": "e1_2_ginevra",
+          "ziel": {
+            "person": "ginevra"
+          },
+          "text": "Ginevra nach ihrem Medaillon fragen",
+          "fakten": [
+            "f_medaillon"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e1_2_oreste",
+        "nico": "e1_2_oreste",
+        "tazio": "e1_2_oreste",
+        "ginevra": "e1_2_oreste"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_oreste_platz",
+            "beobachtung:b_detektiv_tanz"
+          ],
+          "text": "Der Doktor stand in der Werkstatt gleich neben Fiammetta. Dort ist die Luft voller Gips, und er weiß, was er neben sich gehört hat."
+        }
+      }
+    },
+    {
+      "id": "e1_3",
+      "runde": 1,
+      "nr": 3,
+      "art": "person",
+      "frage": "Wer weiß, was Nico beim Sonnentanz tat?",
+      "optionen": [
+        {
+          "id": "e1_3_fiammetta",
+          "ziel": {
+            "person": "fiammetta"
+          },
+          "text": "Fiammetta nach ihrer Rechnung fragen",
+          "fakten": [
+            "f_rechnung"
+          ]
+        },
+        {
+          "id": "e1_3_eusebio",
+          "ziel": {
+            "person": "eusebio"
+          },
+          "text": "Eusebio befragen",
+          "fakten": [
+            "f_alibi_nico",
+            "f_spaet_nico"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e1_3_eusebio",
+        "nico": "e1_3_eusebio",
+        "tazio": "e1_3_eusebio",
+        "ginevra": "e1_3_eusebio"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_eusebio_platz",
+            "beobachtung:b_detektiv_tanz"
+          ],
+          "text": "Eusebio stand unten in der Wasserhalle, zwei Schritte neben Nico. Er erkennt jeden am Geräusch, auch wenn alle dieselbe Maske tragen."
+        }
+      }
+    },
+    {
+      "id": "e2_1",
+      "runde": 2,
+      "nr": 1,
+      "art": "gegenstand",
+      "frage": "Wessen Heimlichtuerei klärst du jetzt?",
+      "optionen": [
+        {
+          "id": "e2_1_schachtel",
+          "ziel": {
+            "gegenstand": "hutschachtel"
+          },
+          "text": "Tazios Hutschachtel im Ankleidezimmer untersuchen",
+          "fakten": [
+            "f_nd_tazio",
+            "f_z_tazio"
+          ]
+        },
+        {
+          "id": "e2_1_mappe",
+          "ziel": {
+            "gegenstand": "schreibmappe"
+          },
+          "text": "Ginevras Mappe untersuchen",
+          "fakten": [
+            "f_nd_ginevra",
+            "f_z_ginevra"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e2_1_schachtel",
+        "nico": "e2_1_schachtel",
+        "tazio": "e2_1_schachtel",
+        "ginevra": "e2_1_mappe"
+      },
+      "begruendung": {
+        "fiammetta": {
+          "kette": [
+            "fakt:f_alibi_tazio",
+            "beobachtung:b_bettina_schachtel",
+            "luege:luege_tazio_schachtel"
+          ],
+          "text": "Tazio wippte beim Sonnentanz vierhundert Takte lang. Klärst du auch noch sein Geheimnis, scheidet er aus. Und wer nie einen Hut trägt, braucht keine Hutschachtel."
+        },
+        "nico": {
+          "kette": [
+            "fakt:f_alibi_tazio",
+            "beobachtung:b_bettina_schachtel",
+            "luege:luege_tazio_schachtel"
+          ],
+          "text": "Tazio wippte beim Sonnentanz vierhundert Takte lang. Klärst du auch noch sein Geheimnis, scheidet er aus. Und wer nie einen Hut trägt, braucht keine Hutschachtel."
+        },
+        "tazio": {
+          "kette": [
+            "fakt:f_spaet_tazio",
+            "beobachtung:b_bettina_schachtel",
+            "luege:luege_tazio_schachtel"
+          ],
+          "text": "Unter Tazios Umhang war beim Sonnentanz ein Fuß aus Holz. Und jeden Morgen trägt er eine Hutschachtel nach oben, obwohl er nie einen Hut aufsetzt."
+        },
+        "ginevra": {
+          "kette": [
+            "fakt:f_federn_tazio",
+            "fakt:f_alibi_fiammetta",
+            "fakt:f_alibi_nico",
+            "beobachtung:b_aurora_tante",
+            "karte:schreibmappe"
+          ],
+          "text": "Fiammetta und Nico waren an ihren Plätzen. Tazios blaue Federn kommen vom Pfau und nicht aus dem Ballsaal. Bleibt Ginevra, und die schreibt lange Briefe an eine Tante, die es nicht gibt."
+        }
+      }
+    },
+    {
+      "id": "e2_2",
+      "runde": 2,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du als Nächstes?",
+      "optionen": [
+        {
+          "id": "e2_2_truhe",
+          "ziel": {
+            "gegenstand": "maskentruhe"
+          },
+          "text": "Fiammettas Truhe untersuchen",
+          "fakten": [
+            "f_nd_fiammetta",
+            "f_z_fiammetta"
+          ]
+        },
+        {
+          "id": "e2_2_tor",
+          "ziel": {
+            "gegenstand": "wassertor"
+          },
+          "text": "Den Riegel am Wassertor untersuchen",
+          "fakten": [
+            "f_tor"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e2_2_truhe",
+        "nico": "e2_2_truhe",
+        "tazio": "e2_2_truhe",
+        "ginevra": "e2_2_truhe"
+      },
+      "begruendung": {
+        "fiammetta": {
+          "kette": [
+            "fakt:f_spaet_fiammetta",
+            "beobachtung:b_oreste_truhe"
+          ],
+          "text": "Fiammetta klang beim Sonnentanz hohl, und Menschen klingen selten hohl. In ihrer Truhe schläft angeblich jemand, hinter zwölf doppelten Schleifen."
+        },
+        "nico": {
+          "kette": [
+            "fakt:f_alibi_fiammetta",
+            "beobachtung:b_oreste_truhe",
+            "luege:luege_fiammetta_truhe"
+          ],
+          "text": "Fiammetta hat beim Sonnentanz fünfmal geniest. Doch in ihrer Truhe schläft angeblich jemand. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "tazio": {
+          "kette": [
+            "fakt:f_alibi_fiammetta",
+            "beobachtung:b_oreste_truhe",
+            "luege:luege_fiammetta_truhe"
+          ],
+          "text": "Fiammetta hat beim Sonnentanz fünfmal geniest. Doch in ihrer Truhe schläft angeblich jemand. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "ginevra": {
+          "kette": [
+            "fakt:f_alibi_fiammetta",
+            "beobachtung:b_oreste_truhe",
+            "luege:luege_fiammetta_truhe"
+          ],
+          "text": "Fiammetta hat beim Sonnentanz fünfmal geniest. Doch in ihrer Truhe schläft angeblich jemand. Klärst du ihr Geheimnis, scheidet sie aus."
+        }
+      }
+    },
+    {
+      "id": "e2_3",
+      "runde": 2,
+      "nr": 3,
+      "art": "gegenstand",
+      "frage": "Was nimmst du dir als Nächstes vor?",
+      "optionen": [
+        {
+          "id": "e2_3_loewe",
+          "ziel": {
+            "gegenstand": "silberloewe"
+          },
+          "text": "Den silbernen Löwen untersuchen",
+          "fakten": [
+            "f_loewe"
+          ]
+        },
+        {
+          "id": "e2_3_seekiste",
+          "ziel": {
+            "gegenstand": "seekiste"
+          },
+          "text": "Nicos Seekiste im Bootshaus untersuchen",
+          "fakten": [
+            "f_nd_nico",
+            "f_z_nico"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e2_3_seekiste",
+        "nico": "e2_3_seekiste",
+        "tazio": "e2_3_seekiste",
+        "ginevra": "e2_3_seekiste"
+      },
+      "begruendung": {
+        "nico": {
+          "kette": [
+            "fakt:f_spaet_nico",
+            "beobachtung:b_eusebio_kiste"
+          ],
+          "text": "Neben Eusebio roch es nach nassem Ruder statt nach Nico. Und auf seine Seekiste setzt er sich lieber, als sie zu öffnen. Den silbernen Löwen dagegen hatte jemand lange genug, um ihn zu putzen."
+        },
+        "fiammetta": {
+          "kette": [
+            "fakt:f_alibi_nico",
+            "beobachtung:b_eusebio_kiste",
+            "luege:luege_nico_wasser"
+          ],
+          "text": "Nico hat zwanzig Minuten lang geknistert. Doch auf seine Seekiste setzt er sich lieber, als sie zu öffnen. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "tazio": {
+          "kette": [
+            "fakt:f_alibi_nico",
+            "beobachtung:b_eusebio_kiste",
+            "luege:luege_nico_wasser"
+          ],
+          "text": "Nico hat zwanzig Minuten lang geknistert. Doch auf seine Seekiste setzt er sich lieber, als sie zu öffnen. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "ginevra": {
+          "kette": [
+            "fakt:f_alibi_nico",
+            "beobachtung:b_eusebio_kiste",
+            "luege:luege_nico_wasser"
+          ],
+          "text": "Nico hat zwanzig Minuten lang geknistert. Doch auf seine Seekiste setzt er sich lieber, als sie zu öffnen. Klärst du sein Geheimnis, scheidet er aus."
+        }
+      }
+    },
+    {
+      "id": "e3_1",
+      "runde": 3,
+      "nr": 1,
+      "art": "ort",
+      "frage": "Wo suchst du nach dem roten Büchlein?",
+      "optionen": [
+        {
+          "id": "e3_1_werkstatt",
+          "ziel": {
+            "raum": "werkstatt",
+            "ort": "an_den_gipskoepfen"
+          },
+          "text": "In der Maskenwerkstatt an den Gipsköpfen suchen",
+          "fakten": [
+            "f_fundort_fiammetta"
+          ]
+        },
+        {
+          "id": "e3_1_bootshaus",
+          "ziel": {
+            "raum": "bootshaus",
+            "ort": "im_bootshaus"
+          },
+          "text": "Im Bootshaus suchen",
+          "fakten": [
+            "f_fundort_nico",
+            "f_fundort_tazio"
+          ]
+        },
+        {
+          "id": "e3_1_schreibzimmer",
+          "ziel": {
+            "raum": "schreibzimmer",
+            "ort": "am_puppentheater"
+          },
+          "text": "Im Schreibzimmer am Puppentheater suchen",
+          "fakten": [
+            "f_fundort_ginevra"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e3_1_werkstatt",
+        "nico": "e3_1_bootshaus",
+        "tazio": "e3_1_bootshaus",
+        "ginevra": "e3_1_schreibzimmer"
+      },
+      "begruendung": {
+        "fiammetta": {
+          "kette": [
+            "fakt:f_spaet_fiammetta",
+            "fakt:f_z_fiammetta",
+            "beobachtung:b_oreste_danach",
+            "karte:gipskopf"
+          ],
+          "text": "Der Graf wollte keine Maske von ihr mehr im Haus. Nach dem Tanz blieb Fiammetta in der Werkstatt und räumte Gipsköpfe um. Wer räumt mitten in der Aufregung auf, und warum schaut einer so verschluckt?"
+        },
+        "nico": {
+          "kette": [
+            "fakt:f_spaet_nico",
+            "fakt:f_z_nico",
+            "beobachtung:b_eusebio_danach",
+            "karte:gondelkissen"
+          ],
+          "text": "Nico soll seine Gondel abgeben. Nach dem Tanz war er im Bootshaus, länger als nötig. Dort liegt sie, und in ihr Kissen lässt er sonst niemanden hinein."
+        },
+        "tazio": {
+          "kette": [
+            "fakt:f_spaet_tazio",
+            "fakt:f_z_tazio",
+            "beobachtung:b_eusebio_danach",
+            "karte:schuhkiste"
+          ],
+          "text": "Tazio glaubt, dass ihn ab morgen niemand mehr braucht. Nach dem Tanz war er im Bootshaus, länger als nötig. Dort steht seine Kiste mit den Tanzschuhen, und die öffnet freiwillig keiner."
+        },
+        "ginevra": {
+          "kette": [
+            "fakt:f_z_ginevra",
+            "beobachtung:b_aurora_danach",
+            "karte:puppentheater"
+          ],
+          "text": "Der Zettel des Onkels klingt hart. Nach dem Tanz klebte Ginevra einen Turm fest, der gar nicht lose war. Ihr Puppentheater hat einen Vorhang, und hinter einen Vorhang passt mehr als ein König."
+        }
+      }
+    },
+    {
+      "id": "e3_2",
+      "runde": 3,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du jetzt?",
+      "optionen": [
+        {
+          "id": "e3_2_mantel",
+          "ziel": {
+            "gegenstand": "sonnenmantel"
+          },
+          "text": "Den goldenen Mantel der Sonne untersuchen",
+          "fakten": [
+            "f_maske",
+            "f_k_nico",
+            "f_k_ginevra",
+            "f_k_tazio"
+          ]
+        },
+        {
+          "id": "e3_2_maske",
+          "ziel": {
+            "gegenstand": "weisse_maske"
+          },
+          "text": "Fiammettas weiße Maske untersuchen",
+          "fakten": [
+            "f_k_fiammetta"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e3_2_maske",
+        "nico": "e3_2_mantel",
+        "tazio": "e3_2_mantel",
+        "ginevra": "e3_2_mantel"
+      },
+      "begruendung": {
+        "fiammetta": {
+          "kette": [
+            "fakt:f_spaet_fiammetta",
+            "fakt:f_z_fiammetta",
+            "beobachtung:b_tazio_gold",
+            "merkmal:fiammetta"
+          ],
+          "text": "Fiammetta stand beim Sonnentanz nicht an ihrem Platz. Das Gold der Sonnenmaske färbt bis Mitternacht ab. Wer danach schnell eine weiße Maske aufsetzt, nimmt das Gold mit."
+        },
+        "nico": {
+          "kette": [
+            "fakt:f_z_nico",
+            "merkmal:nico",
+            "karte:sonnenmantel"
+          ],
+          "text": "Der Zettel ist ein starkes Motiv. Unter Nicos Hemd knistert es bei jedem Schritt. Der goldene Gürtel wurde für den Grafen gemacht, und der trug nichts darunter, was brechen kann."
+        },
+        "tazio": {
+          "kette": [
+            "fakt:f_spaet_tazio",
+            "fakt:f_z_tazio",
+            "merkmal:tazio",
+            "karte:sonnenmantel"
+          ],
+          "text": "Tazios Waden sind so rund, dass man in ganz Venedig davon spricht. Der goldene Mantel hat einen Haken, und wer es eilig hat, bleibt daran hängen."
+        },
+        "ginevra": {
+          "kette": [
+            "fakt:f_z_ginevra",
+            "merkmal:ginevra",
+            "karte:sonnenmantel"
+          ],
+          "text": "Der Zettel des Onkels ist ein starkes Motiv. Ginevra hat immer Tinte an allen zehn Fingern. Zum goldenen Mantel gehören Handschuhe, und wer hineinschlüpft, lässt etwas darin zurück."
+        }
+      }
+    },
+    {
+      "id": "e3_3",
+      "runde": 3,
+      "nr": 3,
+      "art": "person",
+      "frage": "Mit wem sprichst du zuletzt?",
+      "optionen": [
+        {
+          "id": "e3_3_bettina",
+          "ziel": {
+            "person": "bettina"
+          },
+          "text": "Bettina zu Tazios Hutschachtel fragen",
+          "fakten": [
+            "f_nd_tazio_bettina"
+          ]
+        },
+        {
+          "id": "e3_3_aurora",
+          "ziel": {
+            "person": "aurora"
+          },
+          "text": "Aurora zu Ginevras Tante fragen",
+          "fakten": [
+            "f_nd_ginevra_aurora"
+          ]
+        }
+      ],
+      "richtig": {
+        "fiammetta": "e3_3_aurora",
+        "nico": "e3_3_aurora",
+        "tazio": "e3_3_aurora",
+        "ginevra": "e3_3_bettina"
+      },
+      "begruendung": {
+        "fiammetta": {
+          "kette": [
+            "fakt:f_nd_tazio",
+            "beobachtung:b_aurora_tante",
+            "luege:luege_ginevra_mappe"
+          ],
+          "text": "Tazios Hutschachtel ist geklärt, Ginevras Briefe sind es nicht. Aurora kennt die Familie seit dreißig Jahren und hat dort nie eine Tante gesehen."
+        },
+        "nico": {
+          "kette": [
+            "fakt:f_nd_tazio",
+            "beobachtung:b_aurora_tante",
+            "luege:luege_ginevra_mappe"
+          ],
+          "text": "Tazios Hutschachtel ist geklärt, Ginevras Briefe sind es nicht. Aurora kennt die Familie seit dreißig Jahren und hat dort nie eine Tante gesehen."
+        },
+        "tazio": {
+          "kette": [
+            "fakt:f_nd_tazio",
+            "beobachtung:b_aurora_tante",
+            "luege:luege_ginevra_mappe"
+          ],
+          "text": "Tazios Hutschachtel ist geklärt, Ginevras Briefe sind es nicht. Aurora kennt die Familie seit dreißig Jahren und hat dort nie eine Tante gesehen."
+        },
+        "ginevra": {
+          "kette": [
+            "fakt:f_nd_ginevra",
+            "fakt:f_federn_tazio",
+            "beobachtung:b_bettina_schachtel"
+          ],
+          "text": "Ginevras Briefe sind geklärt, Tazios Hutschachtel ist es nicht. Bettina sieht ihn jeden Morgen damit die Treppe hinaufgehen."
+        }
+      }
+    }
+  ]
+}

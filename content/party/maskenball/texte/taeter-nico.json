@@ -1,0 +1,52 @@
+{
+  "settingId": "maskenball",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung nico.",
+  "eintraege": [
+    {
+      "rolle": "nico",
+      "tarnung": "Du sagst: Du hast unten am Wassertor gestanden, und es war kalt und nass. Bleib dabei gemütlich. Wenn jemand nach deinem Bäuchlein fragt, sag, die Krapfen seien schuld. Setz dich so, dass es nicht knistert.",
+      "tatwissen": [
+        {
+          "text": "Am Sonntag findest du im Bootshaus einen Zettel des Grafen."
+        },
+        {
+          "ref": "spur:spur_kiste_zettel"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den silbernen Löwen von der Spieluhr und steckst ihn unter die Jacke."
+        },
+        {
+          "text": "Um zwanzig nach neun gehst du in die Bibliothek. Der Graf sitzt allein in seinem Lesesessel. Danach ist es in der Bibliothek still, und die Stundenkerze ist aus."
+        },
+        {
+          "text": "Du nimmst das rote Büchlein mit. An deinen Platz stellst du ein Ruder mit Maske und Umhang. Dann tanzt du als goldene Sonne."
+        },
+        {
+          "ref": "spur:spur_mantel_nico"
+        },
+        {
+          "text": "Nach dem Tanz bindest du mit Tazio die Gondeln höher. Dabei versteckst du das Büchlein im Kissen."
+        },
+        {
+          "ref": "spur:spur_kissen_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_nico_wasser"
+        },
+        {
+          "ref": "luege:luege_nico_gondel"
+        },
+        {
+          "ref": "nebendelikt:nd_kork"
+        },
+        {
+          "text": "Kommt es heraus, fährt morgen jemand anderes deine Gondel, und er kennt ihren Namen nicht."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

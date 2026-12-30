@@ -46,6 +46,8 @@ import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
 import '../elstern/elstern_seite.dart';
 import '../butler/butler_seite.dart';
+import '../rueckwaerts/rueckwaerts_seite.dart';
+import '../rueckwaerts/runde_seite.dart';
 import '../vogelfrei/runde_seite.dart';
 import '../vogelfrei/vogelfrei_seite.dart';
 import '../passagiere/passagiere_seite.dart';
@@ -93,6 +95,7 @@ import '../ui/screens/hub_screen.dart';
 import '../ui/screens/lobby_screen.dart';
 import '../ui/screens/online_screen.dart';
 import '../ui/screens/profile_screen.dart';
+import '../vierhaendig/sammlung.dart';
 import 'app_state.dart';
 
 /// Routen des Spiels.
@@ -185,6 +188,9 @@ abstract final class Routes {
   static const passagiere = '/passagiere';
   static const elstern = '/elstern';
   static const butler = '/butler';
+  static const rueckwaerts = '/rueckwaerts';
+  static const rueckwaertsrunde = '/rueckwaerts/runde';
+  static const rueckwaertsTreffen = '/gemeinsam?ziel=${RundenKapitel.rueckwaerts}';
   static const vogelfrei = '/vogelfrei';
   static const vogelfreirunde = '/vogelfrei/runde';
   static const vogelfreiTreffen = '/gemeinsam?ziel=${RundenKapitel.vogelfrei}';
@@ -224,6 +230,7 @@ abstract final class Routes {
   static const geschichteAbzeichenAusProfil = '/geschichte/abzeichen?aus=profil';
   static const geschichteKartei = '/geschichte/kartei';
   static const geschichteAsservate = '/geschichte/asservate';
+  static const geschichteRand = '/geschichte/randnotizen';
   static const geschichteWege = '/geschichte/wege';
   static const geschichteGericht = '/geschichte/gericht';
   static String gerichtVon(String akte) => '$geschichteGericht?akte=$akte';
@@ -439,6 +446,14 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, VogelfreiSeite(key: ValueKey(tag), zurueck: _woher(s), heute: _leute(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
       },
     ),
+    GoRoute(
+      path: Routes.rueckwaerts,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, RueckwaertsSeite(key: ValueKey(tag), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
+    GoRoute(path: Routes.rueckwaertsrunde, pageBuilder: (c, s) => _fade(c, s, const NachtrundeSeite())),
     GoRoute(path: Routes.vogelfreirunde, pageBuilder: (c, s) => _fade(c, s, const VogelrundeSeite())),
     GoRoute(path: Routes.maulwurf, pageBuilder: (c, s) => _fade(c, s, MaulwurfSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
@@ -547,6 +562,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.geschichteAsservate,
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, AsservatenSeite(reihe: s.uri.queryParameters['reihe']))),
+    ),
+    GoRoute(
+      path: Routes.geschichteRand,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, RandnotizenSeite(reihe: s.uri.queryParameters['reihe']))),
     ),
     GoRoute(
       path: Routes.geschichteKartei,

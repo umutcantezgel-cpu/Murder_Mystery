@@ -23,10 +23,14 @@ class AnkunftZwoelftesBrot extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 2, tat: Tat.halten((l) => l.ankunft_sk6_ansehen, Icons.visibility_outlined, dauer: 3.6, ab: 0.8, klang: (n) {
       if (n == 8) Klang.instanz.spiele('regung_glas', varianten: 1, laut: 0.4, tonhoehe: 1.2);
     })),
-    Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk6_riechen, Icons.air_rounded, mal: 3, ab: 1, pause: 0.7, klang: (_) => Klang.instanz.spiele('eigen_schnief', varianten: 1, laut: 0.35))),
+    Augenblick(zeile: 1, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk6_riechen, Icons.air_rounded, mal: 3, ab: 1, pause: 0.7, klang: (n) {
+      Klang.instanz.spiele('eigen_schnief', varianten: 1, laut: 0.35);
+      if (n == 3) Klang.instanz.einmal('szene_brotkruste', laut: 0.9, nach: const Duration(milliseconds: 600));
+    })),
     Augenblick(zeile: 2, nach: 3.4, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_sk6_mitgehen, Icons.directions_walk_rounded, dauer: 4, weg: 0.9, ab: 0.6, klang: (n) {
       if (n % 5 == 2) Klang.instanz.spiele('schritt_stein', varianten: 4, laut: 0.45);
       if (n % 5 == 4) Klang.instanz.spiele('schritt_stein', varianten: 4, laut: 0.35, tonhoehe: 0.9);
+      if (n == 20) Klang.instanz.spiele('hand_streichen', varianten: 2, laut: 0.4);
     })),
     Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk6_nicken, Icons.check_rounded, mal: 1, ab: 1.8, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.4))),
   ];

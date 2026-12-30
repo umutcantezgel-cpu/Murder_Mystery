@@ -70,6 +70,7 @@ List<String> _bewohner(String kulisse, {required bool schnee}) => switch ((kulis
       ('motel', _) => const ['moewe', 'eidechse', 'eidechse', 'eidechse'],
       ('kleingarten', true) => const ['spatz', 'spatz', 'rotkehlchen', 'eichhorn', 'spatz', 'hase'],
       ('kleingarten', false) => const ['spatz', 'spatz', 'frosch', 'spatz', 'igel', 'eichhorn', 'spatz', 'frosch'],
+      ('lagune', _) => const ['taube', 'moewe', 'taube', 'maus', 'moewe', 'taube'],
       ('hafen', _) => const ['moewe', 'moewe', 'taube', 'moewe', 'taube'],
       ('freibad', _) => const ['spatz', 'spatz', 'taube', 'spatz', 'eichhorn'],
       ('see', _) => const ['moewe', 'frosch', 'spatz', 'spatz', 'frosch', 'eichhorn'],
@@ -171,10 +172,11 @@ class Freilandtiere {
   void _besiedle(ScenarioDef welt, List<(double, double)> meiden, {required bool schnee, required bool nachts}) {
     final m = welt.map, raeume = [for (final r in m.rooms) if (r.outdoor) r];
     bool frei(double x, double y) => _raster.canStand(x, y, 0.3) && meiden.every((p) => dist(p.$1, p.$2, x, y) > 1.1);
+    final wasser = {for (final p in m.props) if (p.type == 'becken') (p.x, p.y)};
     for (final r in raeume) {
       for (var y = r.y; y < r.y + r.h; y++) {
         for (var x = r.x; x < r.x + r.w; x++) {
-          if (frei(x + 0.5, y + 0.5)) _boden.add((x + 0.5, y + 0.5));
+          if (frei(x + 0.5, y + 0.5) && !wasser.contains((x, y))) _boden.add((x + 0.5, y + 0.5));
         }
       }
     }

@@ -20,8 +20,10 @@ Buehne buehne(Canvas c, Size s, {double sicht = 70, double boden = 0.68, double 
 }
 
 ui.Picture aufnahme(void Function(Canvas c) male) {
-  final r = ui.PictureRecorder();
+  final r = ui.PictureRecorder(), schirm = _schirm;
+  _schirm = null;
   male(Canvas(r));
+  _schirm = schirm;
   return r.endRecording();
 }
 
@@ -85,16 +87,40 @@ Size schreibe(Canvas c, String text, Offset mitte, {required double gross, requi
   return p.size / mal;
 }
 
+/// Der Bildschirm, wie ihn der Rahmen der Ankunft gerade bemalt: linker und rechter Rand auf der Leinwand.
+(double, double)? _schirm;
+
+/// Merkt sich vor jedem Bild, wo der Bildschirm endet. Danach verschieben und vergrößern die Bilder, wie sie wollen.
+void merkeSchirm(Canvas c, Size s) {
+  final t = c.getTransform();
+  _schirm = (t[12], t[12] + s.width * t[0]);
+}
+
+/// Wie weit es von [x] bis zu den Rändern ist, in den Einheiten von [c]. `null`, wenn gedreht gemalt wird.
+(double, double)? _rand(Canvas c, double x) {
+  final schirm = _schirm, t = c.getTransform();
+  if (schirm == null || t[1].abs() > 0.001 || t[0] <= 0) return null;
+  return ((schirm.$1 - t[12]) / t[0] - x, (schirm.$2 - t[12]) / t[0] - x);
+}
+
 /// Eine Sprechblase mit der Spitze in [spitze]; [auf] 0 bis 1 lässt sie aufspringen.
+///
+/// Ragt sie über den Rand des Bildschirms, rückt sie herein, und was dann noch zu breit ist, bekommt zwei Zeilen. Auf
+/// Englisch sind Sätze oft länger als auf Deutsch.
 void blase(Canvas c, Offset spitze, String text, double auf, {double gross = 3.4, bool links = false, bool drunter = false}) {
   if (auf <= 0) return;
+  final platz = _rand(c, spitze.dx);
   final w = Curves.easeOutBack.transform(auf.clamp(0.0, 1.0)), seite = links ? -1.0 : 1.0, hin = drunter ? 4.6 : -4.6;
   c
     ..save()
     ..translate(spitze.dx, spitze.dy)
     ..scale(w);
-  final p = TextPainter(text: TextSpan(text: text, style: const TextStyle(fontFamily: MSchriftFamilie.erzaehlung).copyWith(fontSize: gross * 12)), textDirection: TextDirection.ltr)..layout();
-  final b = p.width / 12 + 5, h = p.height / 12 + 2.6, r = Rect.fromLTWH(links ? -b - 1 : 1, drunter ? 4 : -h - 4, b, h);
+  TextPainter setze(String text) => TextPainter(text: TextSpan(text: text, style: const TextStyle(fontFamily: MSchriftFamilie.erzaehlung).copyWith(fontSize: gross * 12)), textDirection: TextDirection.ltr)..layout();
+  var p = setze(text);
+  if (platz != null && !text.contains('\n') && p.width / 12 + 7 > platz.$2 - platz.$1) p = setze(text = zweizeilig(text));
+  final b = p.width / 12 + 5, h = p.height / 12 + 2.6, x0 = links ? -b - 1 : 1.0;
+  // Der Zipfel bleibt an der Blase: Weiter als bis zu ihrer Ecke rückt sie nicht.
+  final x = platz == null ? x0 : links ? math.min(math.max(x0, platz.$1 + 1), -10.0) : math.max(math.min(x0, platz.$2 - b - 1), 10.0 - b), r = Rect.fromLTWH(x, drunter ? 4 : -h - 4, b, h);
   c
     ..drawPath(
       Path()

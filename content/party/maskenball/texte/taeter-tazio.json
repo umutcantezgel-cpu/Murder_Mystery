@@ -1,0 +1,52 @@
+{
+  "settingId": "maskenball",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung tazio.",
+  "eintraege": [
+    {
+      "rolle": "tazio",
+      "tarnung": "Du sagst: Du hast still im Speisesaal gestanden, und das fällt einem Tanzmeister schwer. Bleib dabei stolz und ein wenig müde. Stell dich so hin, dass man nur dein rechtes Bein sieht.",
+      "tatwissen": [
+        {
+          "text": "Am Montag findest du im Ankleidezimmer einen Zettel des Grafen."
+        },
+        {
+          "ref": "spur:spur_schachtel_zettel"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den silbernen Löwen von der Spieluhr und steckst ihn unter deinen Umhang."
+        },
+        {
+          "text": "Um zwanzig nach neun gehst du in die Bibliothek. Der Graf sitzt allein in seinem Lesesessel. Danach ist es in der Bibliothek still, und die Stundenkerze ist aus."
+        },
+        {
+          "text": "Du nimmst das rote Büchlein mit. An deinen Platz stellst du einen Kleiderständer mit Maske und Umhang. Dann tanzt du als goldene Sonne."
+        },
+        {
+          "ref": "spur:spur_mantel_tazio"
+        },
+        {
+          "text": "Nach dem Tanz bindest du mit Nico die Gondeln höher. Dabei versteckst du das Büchlein in einem Tanzschuh."
+        },
+        {
+          "ref": "spur:spur_schuh_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_tazio_schachtel"
+        },
+        {
+          "ref": "luege:luege_tazio_fasten"
+        },
+        {
+          "ref": "nebendelikt:nd_waden"
+        },
+        {
+          "text": "Kommt es heraus, zählt morgen niemand mehr den Takt, und Bettina lernt das Menuett nie."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

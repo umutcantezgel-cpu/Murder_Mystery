@@ -34,9 +34,12 @@ import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../party/erzaehler_szene.dart' show Titelkarte;
 import '../party/szenen_tasten.dart';
+import '../rueckwaerts/nacht.dart' show Nachttisch;
 import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
+import '../vierhaendig/fenster.dart';
+import '../vierhaendig/haende.dart';
 import 'bausteine.dart';
 import 'block.dart';
 import 'entscheidung.dart';
@@ -181,7 +184,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Beim zweiten Mal zählt nicht mehr, wie man sich in diesem Kapitel damals entschieden hat.
   Set<String> get _merker => _meta.ermittlungFertig(_k.id) == null ? _meta.merker : _meta.merker.difference(_k.wahlMerker);
   late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
-  late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
+
+  /// Die Stelle, an der es zwei braucht: allein mit jemandem aus dem Kapitel, in der Runde miteinander.
+  late final Vierhaendig? _haende = switch (widget.geladen.haende) {
+    null => null,
+    (final stelle, final vorrat) => Vierhaendig(
+      stelle: stelle,
+      vorrat: vorrat,
+      saat: Rng.hashString('${_k.id}:${_lauf?.lauf ?? ''}'),
+      runde: _runde,
+      helfer: () => _sprecher(stelle.hilft)?.name ?? '',
+      lookVon: (id) => id == Nachttisch.oma ? _sprecher(stelle.hilft)?.look ?? const LookDef() : (id == _runde?.ich ? null : _runde?.wer(id)?.look) ?? _ich.look,
+      onFertig: _haendeFertig,
+    )..addListener(_haendeNeu),
+  };
+  late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, haende: _haende?.stelle, onHaende: _packeAn, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
   })..eigenesAussehen = detektivAussehen(_meta);
   final _fokus = FocusNode(debugLabel: 'Ermittlung');
@@ -246,6 +263,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _uhr = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
       if (_wach) _zaehleStillstand();
+      _zeigeHaende();
     });
     Stimmlager.instanz
       ..vorbereiten(_k.id, danach: widget.geladen.danach?.id)
@@ -377,6 +395,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
     _sichere();
     _stand.removeListener(_geaendert);
+    _haende?.dispose();
     _karte.dispose();
     _fokus.dispose();
     _kopfFokus.dispose();
@@ -388,6 +407,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _geaendert() {
     if (mounted) setState(() {});
+    // Wer dabei war, als zwei die Seite fanden, hat sie danach auch.
+    if (_stand.weiss(ErmittlungsStand.haendeMerkmal) && !_meta.haende.gefunden(_k.id)) _meta.haende.finde(_k.id, _haende?.tisch.antwort);
     _speichern?.cancel();
     _speichern = Timer(const Duration(milliseconds: 400), _sichere);
   }
@@ -416,7 +437,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Wer in der laufenden Szene gerade spricht: Reden andere miteinander, sieht man sie dabei.
   String? _redner;
   void _rede(Zeile? z) {
-    final leute = {for (final s in _szene?.zeilen ?? const <Zeile>[]) if (s.wer case final w? when w != 'ich') w};
+    final zeilen = _szene?.zeilen ?? const <Zeile>[];
+    if (z != null && _hin != null && zeilen.indexWhere((s) => identical(s, z)) >= _hin!.ab) _gehHin();
+    var leute = {for (final s in zeilen) if (s.wer case final w? when w != 'ich') w};
+    // Wird nur erzählt, sieht man die, von denen erzählt wird.
+    if (leute.isEmpty) leute = {for (final s in zeilen) ?_handeltVon(s.text)};
     _karte.rede(z?.wer, unter: _spricht == null && _nah == null ? leute : const {}, von: z == null || z.wer != null || leute.isEmpty ? null : _handeltVon(z.text));
     if (z?.wer != _redner && mounted) setState(() => _redner = z?.wer);
   }
@@ -427,8 +452,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         final name => text.startsWith(name) && !RegExp(r'^[\wäöüß]').hasMatch(text.substring(name.length)),
       }).firstOrNull;
 
-  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false}) {
+  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false, Platz? hin, int ab = 0}) {
+    _gehHin();
+    _hin = hin == null ? null : (platz: hin, ab: ab);
+    _karte.neueSzene();
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
+      _gehHin();
       danach?.call();
       return _weiter();
     }
@@ -438,6 +467,16 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     });
     _halte();
     if (e.neu.isNotEmpty) _gefunden.add((e.neu, _karte.handlungsZiel ?? _karte.wo));
+  }
+
+  /// Wo die laufende Szene spielt und ab welcher Zeile, solange man noch nicht dort ist.
+  ({Platz platz, int ab})? _hin;
+
+  void _gehHin() {
+    if (_hin case final h?) {
+      _hin = null;
+      _karte.versetze(h.platz);
+    }
   }
 
   /// Was seit dem letzten Blick auf die Karte dazukam, und wo.
@@ -457,13 +496,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (zu) _schliesse();
     final x = _runde == null ? abgebrochen(_stand) : null;
     if (x == null) return _weiter();
-    _zeige((zeilen: x.szene.zeilen, neu: x.neu), titel: x.szene.titel, danach: () {
-      if (x.zu case final platz?) _karte.versetze(platz);
-    });
+    _zeige((zeilen: x.szene.zeilen, neu: x.neu), titel: x.szene.titel, hin: x.zu, ab: x.ab);
   }
 
   void _szeneFertig() {
     final danach = _szene?.danach;
+    _gehHin();
     if (_stand.offeneSzene != null) {
       _stand.offeneSzene = null;
       _geaendert();
@@ -475,6 +513,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Nach jedem Schritt: Geschieht etwas, steht eine Wahl an, ist das Kapitel zu Ende?
   void _weiter() {
+    // Zwei, die gerade etwas halten, können nicht loslassen. Was inzwischen geschieht, kommt danach.
+    if (_tut == 'haende') return;
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
     if (_stand.entschieden case (final e, final o)?) {
       _schliesse();
@@ -491,9 +531,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       return _zeige(
         _stand.geschieht(e),
         titel: e.titel,
-        danach: () {
-          if (e.zu case final zu?) _karte.versetze(zu);
-        },
+        hin: e.zu,
+        ab: e.ab,
       );
     }
     if (_stand.zuEnde && !_fertig) {
@@ -680,6 +719,65 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   void _raus() => _runde != null ? context.go(Routes.gemeinsam) : (context.canPop() ? context.pop() : context.go(Routes.geschichte));
+
+  // --- Vier Hände ----------------------------------------------------------------
+
+  /// Welcher Ruf schon abgelehnt ist, und ob man das Zeichen schon einmal gesehen hat.
+  int _ohneMich = -1;
+  bool _haendeGesehen = false;
+
+  void _zeigeHaende() {
+    if (_haendeGesehen || _fertig || _fenster != null || _szene != null || _gang != null || _titelbild || !_karte.haendeZuSehen) return;
+    _haendeGesehen = true;
+    Klang.instanz.spiele('zettel', laut: 0.5);
+    _melde(L.of(context).haende_neu(_haende!.stelle.name), icon: Icons.back_hand_rounded);
+  }
+
+  void _packeAn() {
+    final v = _haende;
+    if (v == null || _fenster != null || _szene != null || _gang != null) return;
+    // Wer davorsteht, braucht den Hinweis nicht mehr.
+    _haendeGesehen = true;
+    _zettelZeit?.cancel();
+    _zettel = null;
+    _oeffne(tut: 'haende', () => Haendefenster(v: v, titel: _k.titel, hilft: _sprecher(v.stelle.hilft)?.name ?? '', onZu: _zu));
+  }
+
+  void _haendeNeu() {
+    if (mounted && _fenster == null) setState(() {});
+  }
+
+  void _haendeFertig(int? antwort) {
+    if (!mounted) return;
+    _meta.haende.finde(_k.id, antwort);
+    if (!_stand.weiss(ErmittlungsStand.haendeMerkmal)) _stand.merke(ErmittlungsStand.haendeMerkmal);
+    if (_haende!.tisch.leute case [final a, final b] when !_haende.dabei) _melde(L.of(context).haende_geschafft(a.$2, b.$2), icon: Icons.menu_book_rounded);
+  }
+
+  /// Jemand hat gerufen, und noch ist niemand gekommen.
+  Widget? _rufzettel(L l) {
+    final v = _haende, name = v?.ruf;
+    if (v == null || name == null || v.tisch.anlauf == _ohneMich) return null;
+    final m = _runde!.wer(v.tisch.rufer!);
+    return RundenZettel(
+      key: ValueKey('ruf-${v.tisch.anlauf}'),
+      text: l.haende_ruft(name, v.stelle.name),
+      look: m?.look,
+      farbe: m?.farbe ?? 0,
+      knoepfe: [
+        MKnopf(
+          key: const ValueKey('ruf-komme'),
+          text: l.haende_komme,
+          icon: Icons.back_hand_rounded,
+          onPressed: () {
+            v.komme();
+            _packeAn();
+          },
+        ),
+        MKnopf(text: l.haende_nicht, art: MKnopfArt.leise, onPressed: () => setState(() => _ohneMich = v.tisch.anlauf)),
+      ],
+    );
+  }
 
   // --- Runde -------------------------------------------------------------------
 
@@ -1220,6 +1318,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     // Über einer Szene oder am Handy über einem Fenster stünde die Nachricht auf dem Titel.
     final zettel = frei || (breit && szene == null && !_titelbild) ? _zettel : null;
     final gast = _runde?.gastgeber ?? false ? _runde!.gruppe.klopfendeJetzt.firstOrNull : null;
+    final ruf = ruhig ? _rufzettel(l) : null;
     final tasten = CallbackShortcuts(
       bindings: ruhig
           ? {
@@ -1275,7 +1374,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: weg, text: l.gemeinsam_weghoeren)),
           ],
           if (_stand.mitSiegel) SiegelWacht(stand: _stand),
-          if (_runde != null && (gast != null || zettel != null))
+          if (gast != null || zettel != null || ruf != null)
             Positioned(
               left: breit ? 28 : MMass.s12,
               right: breit ? null : 64,
@@ -1286,10 +1385,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (gast != null) KlopfZettel(runde: _runde, gast: gast),
+                    if (gast != null) KlopfZettel(runde: _runde!, gast: gast),
+                    if (ruf != null) Padding(padding: EdgeInsets.only(top: gast == null ? 0 : MMass.s8), child: ruf),
                     if (zettel case final z?)
                       Padding(
-                        padding: EdgeInsets.only(top: gast == null ? 0 : MMass.s8),
+                        padding: EdgeInsets.only(top: gast == null && ruf == null ? 0 : MMass.s8),
                         child: IgnorePointer(child: RundenZettel(key: ValueKey(z), text: z.text, look: z.look, farbe: z.farbe, icon: z.icon)),
                       ),
                   ],

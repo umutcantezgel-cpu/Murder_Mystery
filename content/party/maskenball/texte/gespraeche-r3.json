@@ -1,0 +1,285 @@
+{
+  "settingId": "maskenball",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 3, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_ginevra_3_1",
+      "rolle": "ginevra",
+      "runde": 3,
+      "nr": 1,
+      "partner": "bettina",
+      "thema": "Ein reizender Mann",
+      "ziel": "Ich will wissen, ob jemand über die Hochzeit redet.",
+      "preisgabe": [
+        "luege:luege_ginevra_herzog"
+      ],
+      "text": "Der Herzog ist sicher ein reizender Mann. Er ist einundsiebzig und schreibt mir über seine Knie. Wer behauptet, ich hätte etwas gegen ihn?"
+    },
+    {
+      "id": "g_ginevra_3_2",
+      "rolle": "ginevra",
+      "runde": 3,
+      "nr": 2,
+      "partner": "aurora",
+      "thema": "Neben mir",
+      "ziel": "Ich will wissen, was die andere Person dem Kommissar erzählt.",
+      "preisgabe": [],
+      "text": "Mit neun Jahren saß ich zum ersten Mal neben dir im Theater. Heute standen wir wieder nebeneinander, nur ohne Bonbons. Was hast du über mich erzählt?"
+    },
+    {
+      "id": "g_ginevra_3_3",
+      "rolle": "ginevra",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Letzter Akt",
+      "ziel": "Ich will wissen, ob der Kommissar sich entschieden hat.",
+      "preisgabe": [],
+      "text": "Kurz vor dem Schluss weiß das Publikum es immer schon. Nur auf der Bühne tun alle noch überrascht. Wissen Sie es auch schon?"
+    },
+    {
+      "id": "g_nico_3_1",
+      "rolle": "nico",
+      "runde": 3,
+      "nr": 1,
+      "partner": "oreste",
+      "thema": "Holz ist Holz",
+      "ziel": "Ich will wissen, wer über meine Gondel redet.",
+      "preisgabe": [
+        "luege:luege_nico_gondel"
+      ],
+      "text": "Gondel ist Gondel, eine ist wie die andere. Man steigt ein, man steigt aus. Wer hat gesagt, dass mir an der schwarzen etwas liegt?"
+    },
+    {
+      "id": "g_nico_3_2",
+      "rolle": "nico",
+      "runde": 3,
+      "nr": 2,
+      "partner": "bettina",
+      "thema": "Als es zwanzig nach neun war",
+      "ziel": "Ich will wissen, wo die andere Person vor dem Tanz war.",
+      "preisgabe": [],
+      "text": "Um zwanzig nach neun ist oben die Kerze umgefallen. Da haben wir alle noch unsere Umhänge gesucht, und keiner hat auf den anderen geachtet. Was hast du da gerade gemacht?"
+    },
+    {
+      "id": "g_nico_3_3",
+      "rolle": "nico",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Gegen den Strom",
+      "ziel": "Ich will wissen, wie viele noch verdächtig sind.",
+      "preisgabe": [],
+      "text": "Bei Hochwasser rudert man nicht mit Kraft, man wartet auf die richtige Welle. Bei Ihnen sieht es genauso aus. Wie viele Leute haben Sie noch im Boot?"
+    },
+    {
+      "id": "g_tazio_3_1",
+      "rolle": "tazio",
+      "runde": 3,
+      "nr": 1,
+      "partner": "eusebio",
+      "thema": "Ein paar ruhige Wochen",
+      "ziel": "Ich will wissen, was man über die Zeit nach dem Karneval erzählt.",
+      "preisgabe": [
+        "luege:luege_tazio_fasten"
+      ],
+      "text": "In der Fastenzeit ruhe ich mich gern aus. Kein Ball, kein Menuett, einfach einmal sitzen. Hast du etwas anderes gehört?"
+    },
+    {
+      "id": "g_tazio_3_2",
+      "rolle": "tazio",
+      "runde": 3,
+      "nr": 2,
+      "partner": "ginevra",
+      "thema": "Nach dem letzten Ton",
+      "ziel": "Ich will wissen, was die andere Person nach dem Tanz tat.",
+      "preisgabe": [],
+      "text": "Wenn die Musik aufhört, weiß man nie, wohin mit den Händen. Ich habe Gondeln festgebunden, dabei kann ich nur Schleifen. Was hast du gemacht?"
+    },
+    {
+      "id": "g_tazio_3_3",
+      "rolle": "tazio",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Darf ich bitten",
+      "ziel": "Ich will wissen, ob der Kommissar jemanden im Blick hat.",
+      "preisgabe": [],
+      "text": "Wer jemanden auffordert, sollte sicher sein. Man geht quer durch den Ballsaal, und alle schauen zu. Auf wen gehen Sie gleich zu?"
+    },
+    {
+      "id": "g_fiammetta_3_1",
+      "rolle": "fiammetta",
+      "runde": 3,
+      "nr": 1,
+      "partner": "tazio",
+      "thema": "Reden wir nicht davon",
+      "ziel": "Ich will wissen, was man über meine Rechnung erzählt.",
+      "preisgabe": [
+        "luege:luege_fiammetta_rechnung"
+      ],
+      "text": "Über Geld spreche ich nie. Es macht hässliche Falten, hier und hier. Was hast du darüber gehört?"
+    },
+    {
+      "id": "g_fiammetta_3_2",
+      "rolle": "fiammetta",
+      "runde": 3,
+      "nr": 2,
+      "partner": "eusebio",
+      "thema": "Um Mitternacht",
+      "ziel": "Ich will wissen, wie die andere Person das Ende erwartet.",
+      "preisgabe": [],
+      "text": "Gleich läutet die Glocke, und alle nehmen die Masken ab. Das ist sonst mein schönster Moment im ganzen Jahr. Heute würde ich sie gern noch ein wenig auflassen. Du auch?"
+    },
+    {
+      "id": "g_fiammetta_3_3",
+      "rolle": "fiammetta",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Lesen Sie Gesichter",
+      "ziel": "Ich will wissen, wohin der Kommissar schaut.",
+      "preisgabe": [],
+      "text": "Sie schauen seit einer Stunde auf die Masken. Schauen Sie lieber auf die Hälse, die können nicht lügen. Soll ich Ihnen zeigen, wie?"
+    },
+    {
+      "id": "g_aurora_3_1",
+      "rolle": "aurora",
+      "runde": 3,
+      "nr": 1,
+      "partner": "oreste",
+      "thema": "Sehr viel Klebstoff",
+      "ziel": "Ich will wissen, was die andere Person davon hält.",
+      "preisgabe": [
+        "beobachtung:b_aurora_danach"
+      ],
+      "text": "Nach dem Tanz hat Ginevra an ihrem Puppentheater einen Turm festgeklebt. Der Turm war vorher aber gar nicht lose. Behandelst du auch Leute, denen nichts fehlt?"
+    },
+    {
+      "id": "g_aurora_3_2",
+      "rolle": "aurora",
+      "runde": 3,
+      "nr": 2,
+      "partner": "tazio",
+      "thema": "Eine Rolle für dich",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Am Montag proben wir an der Oper einen Tanz mit vierzig Schäfern. Alle treten einander um. Du müsstest nur Ja sagen. Würdest du?"
+    },
+    {
+      "id": "g_aurora_3_3",
+      "rolle": "aurora",
+      "runde": 3,
+      "nr": 3,
+      "partner": "nico",
+      "thema": "Ein leeres Haus",
+      "ziel": "Ich will wissen, was aus dem Palazzo wird.",
+      "preisgabe": [],
+      "text": "Ein Ball ohne Gastgeber ist wie eine Oper ohne mich. Es geht, aber wer will das? Was wird denn nun aus dem Haus und aus euch allen?"
+    },
+    {
+      "id": "g_bettina_3_1",
+      "rolle": "bettina",
+      "runde": 3,
+      "nr": 1,
+      "partner": "aurora",
+      "thema": "Sein liebstes Lied",
+      "ziel": "Ich will wissen, wem die andere Person vertraut.",
+      "preisgabe": [],
+      "text": "Er hat bei deinem Lied immer geweint, und danach kam er zu mir an den Herd und sagte auch Danke. Ich glaube, er wusste es. Glaubst du das auch?"
+    },
+    {
+      "id": "g_bettina_3_2",
+      "rolle": "bettina",
+      "runde": 3,
+      "nr": 2,
+      "partner": "fiammetta",
+      "thema": "Zwölf Taschen",
+      "ziel": "Ich will prüfen, ob die andere Person die Wahrheit sagt.",
+      "preisgabe": [],
+      "text": "Du hast sonst in jeder Tasche einen Witz. Heute hast du noch keinen einzigen herausgeholt. Woran denkst du?"
+    },
+    {
+      "id": "g_bettina_3_3",
+      "rolle": "bettina",
+      "runde": 3,
+      "nr": 3,
+      "partner": "oreste",
+      "thema": "Bitte niemand",
+      "ziel": "Ich will wissen, wen die andere Person im Verdacht hat.",
+      "preisgabe": [],
+      "text": "Gleich fällt ein Name, und ich kenne von jedem hier das Lieblingsgebäck. So jemand kann doch nichts Böses tun. Hast du schon einen im Kopf?"
+    },
+    {
+      "id": "g_oreste_3_1",
+      "rolle": "oreste",
+      "runde": 3,
+      "nr": 1,
+      "partner": "eusebio",
+      "thema": "Köpfe rücken",
+      "ziel": "Ich will wissen, wo die anderen nach dem Tanz waren.",
+      "preisgabe": [
+        "beobachtung:b_oreste_danach"
+      ],
+      "text": "Nach dem Tanz hat Fiammetta die Gipsköpfe umgeräumt. Aus der Werkstatt kam sie erst, als alle den Grafen suchten. Und wo waren die anderen?"
+    },
+    {
+      "id": "g_oreste_3_2",
+      "rolle": "oreste",
+      "runde": 3,
+      "nr": 2,
+      "partner": "fiammetta",
+      "thema": "Ohne Schnabel",
+      "ziel": "Ich will wissen, ob die andere Person mir noch vertraut.",
+      "preisgabe": [],
+      "text": "Wenn ich den Schnabel abnehme, sehe ich ganz gewöhnlich aus. Du hast gesagt, das sei kein Fehler. Darf ich dich etwas fragen, so ganz ohne?"
+    },
+    {
+      "id": "g_oreste_3_3",
+      "rolle": "oreste",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Eine sichere Diagnose",
+      "ziel": "Ich will wissen, ob der Kommissar noch Fragen hat.",
+      "preisgabe": [],
+      "text": "Meine Patienten sagen mir nie, wo es wehtut. Man muss warten, bis sie einen anschauen. Hat Sie heute schon jemand so angeschaut?"
+    },
+    {
+      "id": "g_eusebio_3_1",
+      "rolle": "eusebio",
+      "runde": 3,
+      "nr": 1,
+      "partner": "bettina",
+      "thema": "Zwei Knoten",
+      "ziel": "Ich will wissen, wer nach dem Tanz wo war.",
+      "preisgabe": [
+        "beobachtung:b_eusebio_danach"
+      ],
+      "text": "Nach dem Tanz haben Nico und Tazio im Bootshaus die Gondeln höher gebunden. Zwei Knoten sind das, und beide blieben viel länger. Hast du sie zurückkommen sehen?"
+    },
+    {
+      "id": "g_eusebio_3_2",
+      "rolle": "eusebio",
+      "runde": 3,
+      "nr": 2,
+      "partner": "ginevra",
+      "thema": "Noch einmal ankündigen",
+      "ziel": "Ich will wissen, wie die andere Person morgen weitermacht.",
+      "preisgabe": [],
+      "text": "Fünfzig Jahre lang habe ich gerufen: „Der Graf!“ Morgen früh stehe ich an der Treppe und weiß nicht, was ich rufen soll. Darf ich dich rufen?"
+    },
+    {
+      "id": "g_eusebio_3_3",
+      "rolle": "eusebio",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Mein Rat",
+      "ziel": "Ich will wissen, ob der Kommissar auch zuhört.",
+      "preisgabe": [],
+      "text": "Machen Sie einmal die Augen zu, nur kurz. Jetzt hören Sie, wer von uns zappelt. Haben Sie es gehört, bevor Sie jemanden anklagen?"
+    }
+  ]
+}

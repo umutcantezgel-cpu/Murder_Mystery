@@ -1,0 +1,39 @@
+{
+  "settingId": "maskenball",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.stadt",
+      "text": "Stadt mit nassen Füßen"
+    },
+    {
+      "id": "ui.einstimmung.titel.palazzo",
+      "text": "Haus der vielen Spiegel"
+    },
+    {
+      "id": "ui.einstimmung.titel.leone",
+      "text": "Ein Graf mit Krapfen"
+    },
+    {
+      "id": "ui.einstimmung.titel.leute",
+      "text": "Wer hier alles wohnt"
+    },
+    {
+      "id": "ui.einstimmung.titel.karneval",
+      "text": "Ein halbes Jahr Verkleiden"
+    },
+    {
+      "id": "ui.einstimmung.titel.brauch",
+      "text": "Der Sonnentanz"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Die letzte Nacht"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

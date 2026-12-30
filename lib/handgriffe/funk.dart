@@ -352,6 +352,7 @@ class _FunkState extends HandgriffZustand<Funk> {
           onZurueck: s.phase == FunkPhase.tasten ? () => _drehe(0) : widget.onZurueck,
           onTipp: s.phase == FunkPhase.tasten || s.phase == FunkPhase.suchen && !s.alles ? _tipp : null,
           onTaste: _tastatur,
+          tasten: _spiel.phase != FunkPhase.tasten ? [HandgriffTaste(l.handgriff_tasten_drehen)] : [if (!Eingabe.pad.value) HandgriffTaste(l.handgriff_tasten_tippen, taste: 'A–Z'), ...HandgriffTaste.waehlen(l)],
           onBlaettern: (um) => _drehe(um * 6),
           meldung: meldung ?? (morse && s.phase == FunkPhase.suchen ? l.handgriff_funk_morse : (_begonnen ? null : l.handgriff_funk_hilfe)),
           werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],

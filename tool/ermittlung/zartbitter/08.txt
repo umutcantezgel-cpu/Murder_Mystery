@@ -493,14 +493,14 @@ kaspar: Gut. Fragen kann ich ja.
 = Kaspar is coming along
 Er glaubte zu wissen, dass ihn am Tisch niemand haben will. Gefragt hatte er nicht.
 = He thought he knew that nobody wanted him at the table. He hadn't asked.
-@ereignis e_kommt wenn=verhoer:v_tisch8
+@ereignis e_kommt wenn=verhoer:v_tisch8 zu=im_flur
 # Er wartet im Flur
 = He is waiting in the hall
 Kaspar geht neben dir her, bis zur Tür vom Probiersaal. Dort bleibt er stehen und studiert die Klinke. Er will erst hinein, wenn alle sitzen.
 = Kaspar walks along beside you as far as the door of the tasting room. There he stops and studies the handle. He doesn't want to go in until everybody is sitting down.
 +personen kaspar=im_flur
 
-@ereignis e_platz wenn=ereignis:e_kommt,raetsel:r_kakao
+@ereignis e_platz wenn=ereignis:e_kommt,raetsel:r_kakao zu=29.5/14.5
 # „Ist hier noch frei?“
 = “Is this seat taken?”
 Alle sitzen. Es ist so still, dass man den Schokoladenbrunnen hört. Die Tür geht auf, langsam und nur halb. Kaspar steht auf der Schwelle. Er hat die gute Weste an, mit fünf Flammen und einer Lücke. In den Händen dreht er seine Mütze.

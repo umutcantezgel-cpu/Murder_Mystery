@@ -40,6 +40,13 @@ void main() {
 
     karte.rede('ich', unter: unter);
     expect(karte.kameraBlick, isNull);
+    // Die nächste Szene beginnt mit dem Erzähler beim Detektiv, nicht bei dem, der zuletzt sprach.
+    karte
+      ..rede('sommerfeld', unter: unter)
+      ..neueSzene()
+      ..rede(null, unter: const {'marlies'});
+    expect(karte.kameraBlick, isNull);
+
     karte
       ..rede('sommerfeld', unter: unter)
       ..rede(null, unter: const {});

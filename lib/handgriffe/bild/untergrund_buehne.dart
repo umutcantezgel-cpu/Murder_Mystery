@@ -423,4 +423,62 @@ extension _Buehne on Untergrund {
     s.linie(aussen, const Color(0x99000000), 0.25);
     s.linie(oval(d * 0.46), const Color(0x70FFFFFF), 0.2);
   }
+
+  /// Ein Puppentheater von vorn: goldener Rahmen, gemalte Stadt am Wasser, Bretter. Am Handy
+  /// ist es hoch, dann hängt oben mehr Stoff.
+  void _puppenbuehne(Color f) {
+    c.drawRect(alles, _verlauf(ton(f, -0.1)));
+    final unten = h * Untergrund.buehnenboden + 3, l = math.max(b * 0.06, b / 2 - 42), r = b - l, oben = h * 0.13;
+    final offen = Rect.fromLTRB(l, oben, r, unten), stoff = math.max(oben + 3, unten - 50);
+    c.save();
+    c.clipRect(offen);
+    final himmel = Rect.fromLTRB(l, stoff - 4, r, unten);
+    c.drawRect(offen, Paint()..shader = _senkrecht(himmel, const [Color(0xFF1C2C52), Color(0xFF4F6D94), Color(0xFFE0A878)]));
+    final m = offen.center.dx, mitte = unten - 26, breit = (r - l) / 2;
+    s.kreis(Offset(m - breit * 0.62, mitte - 9), 3.4, const Color(0xFFFBEFC8));
+    for (final (x, y) in const <(double, double)>[(-0.28, -14), (0.12, -11), (0.46, -15), (0.74, -9), (-0.84, -3), (0.32, -5)]) {
+      s.kreis(Offset(m + breit * x, mitte + y), 0.34, const Color(0xFFFBEFC8));
+    }
+    // Dahinter die Stadt, aus Pappe geschnitten und angeleimt.
+    final fuss = unten - 6;
+    Path haeuser(List<(double, double)> p) => Path()..addPolygon([for (final (x, y) in p) Offset(m + breit * x, fuss - y)], true);
+    s.koerper(haeuser(const [(-1.02, 0), (-1.02, 15), (-0.82, 15), (-0.82, 20), (-0.7, 25), (-0.58, 20), (-0.58, 12), (-0.3, 12), (-0.3, 0)]), const Color(0xFF6A4A5C), h: 0.2, glanz: 0.1);
+    s.koerper(haeuser(const [(1.02, 0), (1.02, 18), (0.76, 18), (0.76, 13), (0.54, 13), (0.54, 17), (0.44, 21), (0.34, 17), (0.34, 0)]), const Color(0xFF7A5464), h: 0.2, glanz: 0.1);
+    for (final (x, y) in const <(double, double)>[(-0.92, 9), (-0.7, 15), (-0.45, 7), (0.9, 12), (0.65, 7), (0.44, 11)]) {
+      c.drawRect(Rect.fromCenter(center: Offset(m + breit * x, fuss - y), width: 1.7, height: 2.5), Paint()..color = const Color(0xFFF3C766));
+    }
+    final bretter = Rect.fromLTRB(l, fuss, r, unten);
+    c.drawRect(bretter, Paint()..shader = _senkrecht(bretter, const [Color(0xFF6A4226), Color(0xFFA87448)]));
+    for (var i = -9; i <= 9; i++) {
+      s.strich(Offset(m + i * breit / 9 * 0.94, fuss), Offset(m + i * breit / 9 * 1.06, unten), const Color(0x77402410), 0.2);
+    }
+    // Gerafft hängt der Stoff von oben, umso tiefer, je höher das Bild ist.
+    final n = (breit / 9).ceil() * 2, w = (r - l) / n;
+    for (var y = stoff; ; y -= 9) {
+      for (var i = 0; i < n; i++) {
+        final x = l + i * w;
+        s.koerper(Path()..moveTo(x, y - 12)..lineTo(x + w, y - 12)..lineTo(x + w, y - 1)..quadraticBezierTo(x + w / 2, y + 6, x, y - 1)..close(), ton(f, 0.02), h: 0.6, glanz: 0.22, tief: 0.4);
+        s.linie(Path()..moveTo(x, y - 1.6)..quadraticBezierTo(x + w / 2, y + 5.4, x + w, y - 1.6), const Color(0xFFD8AE4E), 0.6);
+      }
+      if (y - 12 < oben) break;
+    }
+    c.restore();
+    s.linie(_eck(offen), const Color(0xFFD8AE4E), 1.2);
+    s.linie(_eck(offen.inflate(1.6)), ton(f, -0.5), 0.5);
+    // Muschel oben in der Mitte, Ranken links und rechts.
+    for (var i = -3; i <= 3; i++) {
+      final a = i * 0.42;
+      Offset q(double w, double r) => Offset(m + math.sin(w) * r, oben + 0.6 - math.cos(w) * r);
+      s.metall(Path()..moveTo(m, oben + 0.6)..quadraticBezierTo(q(a - 0.24, 5.6).dx, q(a - 0.24, 5.6).dy, q(a, 6.4).dx, q(a, 6.4).dy)..quadraticBezierTo(q(a + 0.24, 5.6).dx, q(a + 0.24, 5.6).dy, m, oben + 0.6)..close(), ton(const Color(0xFFD8AE4E), i.isEven ? 0.1 : -0.08), h: 0.2);
+    }
+    for (final x in const [-1.0, 1.0]) {
+      final ende = math.min(breit, 38);
+      s.linie(Path()..moveTo(m + x * 8, oben - 2.4)..cubicTo(m + x * ende * 0.5, oben - 5.4, m + x * ende * 0.66, oben - 0.4, m + x * ende * 0.92, oben - 3)..quadraticBezierTo(m + x * ende, oben - 3.4, m + x * ende * 0.98, oben - 1.6), const Color(0xFFD8AE4E), 0.7);
+    }
+    // Unten der Kasten mit einer Zierleiste.
+    for (var x = m - breit + 4; x < r - 2; x += 8) {
+      final o = Offset(x + 2, (unten + h) / 2);
+      s.koerper(Path()..addPolygon([o + const Offset(-2.6, 0), o + const Offset(0, -1.7), o + const Offset(2.6, 0), o + const Offset(0, 1.7)], true), const Color(0xFFD8AE4E), h: 0.2, glanz: 0.3);
+    }
+  }
 }

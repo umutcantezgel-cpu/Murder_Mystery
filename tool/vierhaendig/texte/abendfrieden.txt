@@ -1,0 +1,73 @@
+# Der Fall vom August, noch vor der Detektei. Marlies hat den Bericht damals gelesen und schreibt nun an den Rand, was sie dabei dachte.
+
+[abendfrieden_01 | festbank | tragen 2 | hannes]
+name: Die Kiste für das Sommerfest | The Crate for the Summer Party
+anlass: Hannes braucht die Suppenteller an der Tafel, und zwar alle. Auf der Kiste steht Giselas beste Vase, denn die Rosen waren schon geschnitten. Einer trägt, einer sagt, wo es kippt. | Hannes needs the soup plates at the long table, every one of them. On the crate stands Gisela’s best vase, because the roses were already cut. One of you carries, the other says which way it is tipping.
+M: Diesen Bericht habe ich gelesen, da kannte ich Sie noch nicht. Elf Jahre auf einen Garten gewartet, und dann Brennnesseln. Ich war sofort auf Ihrer Seite. | I read this report before I knew you. Eleven years of waiting for a garden, and then nettles. I was on your side at once.
+?: Die Brennnesseln stehen noch. > Gut. Etwas muss auch einmal bleiben dürfen. Mit Handschuhen. | The nettles are still there. > Good. Something has to be allowed to stay. With gloves.
+?: Ich wollte wirklich nur Tomaten. > Das sagen alle, die bei uns anfangen. Lenz wollte nur Kaffee. | I really only wanted tomatoes. > So does everyone who starts with us. Lenz only wanted coffee.
+?: Wie sind Sie an den Bericht gekommen? > Fragen Sie Walter. Nein, fragen Sie lieber mich. Ein andermal. | How did you get hold of the report? > Ask Walter. No, better ask me. Some other time.
+
+[abendfrieden_02 | zwergenregal | lampe 2 | ruediger]
+name: Unter dem Regal mit den Zwergen | Under the Shelf of Gnomes
+anlass: Der Donner hat das Glas mit den Murmeln vom Kinderfest vom Regal geholt. Nun liegen sie zwischen den Zwergen, und die schweigen dazu. Einer leuchtet, einer sammelt. | The thunder has fetched the jar of marbles from the children’s party off the shelf. Now they are lying among the gnomes, who have nothing to say about it. One of you holds the light, the other collects.
+M: Zehn Minuten Stille in einem Kleingarten. Im Fernsehen wäre dafür jemand entlassen worden. Ich habe beim Lesen mitgeschwiegen. | Ten minutes of silence on an allotment. In television somebody would have been dismissed for it. I kept silent along with you as I read.
+?: Einer schweigt jetzt für immer. > Ja. Dann müssen die anderen umso mehr reden. Dafür haben Sie gesorgt. | One of them is silent for good now. > Yes. So the others have to talk all the more. You saw to that.
+?: Ich war selbst dabei. > Das habe ich mir unterstrichen. Zeugen, die mitschreiben, sind selten. | I was there myself. > I underlined that. Witnesses who take notes are rare.
+?: Ich hatte noch Erde an den Händen. > Man sieht es auf der dritten Seite. Ich habe sie nicht weggepustet. | I still had soil on my hands. > One can see it on the third page. I didn’t blow it away.
+
+[abendfrieden_03 | werkzeugschrank | schmiere 2 | gisela]
+name: Die Schubladen im Geräteschuppen | The Drawers in the Tool Shed
+anlass: In einer dieser Schubladen liegt etwas, das kein Werkzeug ist. Rüdiger macht seinen Rundgang mit der Lampe, denn ein Vorsitz schläft nie. Einer passt auf, einer sucht. | In one of these drawers is something that isn’t a tool. Rüdiger is doing his rounds with a lamp, because a chairman never sleeps. One of you keeps watch, the other searches.
+M: Drei Leute haben gelogen, und Sie haben danach mit allen dreien Suppe gegessen. An dieser Stelle habe ich mir eine zweite Tasse geholt. | Three people had lied, and afterwards you ate soup with all three of them. At this point I fetched myself a second cup.
+?: Die Suppe war gut. > Das glaube ich. Das Rezept fehlt leider im Bericht. Ich hätte es nachgetragen. | The soup was good. > I believe you. Sadly the recipe is missing from the report. I would have added it.
+?: Sie hatten alle einen Grund. > Einen Grund hat jeder. Danach fragen tun die wenigsten. | They all had a reason. > Everyone has a reason. Very few people ask about it.
+?: War das falsch? > Es war die Seite, wegen der ich Ihnen geschrieben habe. | Was that wrong? > It was the page that made me write to you.
+
+[abendfrieden_04 | waschbank | klopfen 2 | tarek]
+name: Die Kabinen am Waschhaus | The Cubicles by the Washhouse
+anlass: Hinter einer der alten Türen hat sich jemand vor dem Regen versteckt und vor den Fragen auch. Auf Klopfen hört man dort noch. Einer kennt den Takt, einer findet die Tür. | Behind one of the old doors somebody is sheltering from the rain, and from the questions, too. A knock still gets through. One of you knows the beat, the other finds the door.
+M: Zuständig für Gewässer, die es nicht mehr gibt. So eine Aufgabe hätte ich auch gern gehabt. | In charge of waters that no longer exist. I should have liked a job like that.
+?: Wofür wären Sie zuständig? > Für Pausen. Ich habe sehr viele gemacht, und nur eine davon war falsch. | What would you be in charge of? > Pauses. I have made a great many, and only one of them was wrong.
+?: Ich drucke Ihnen eine Karte. > In Himmelblau, bitte. Und mit der Nummer vom Büro, falls jemand einen See vermisst. | I’ll print you a card. > In sky blue, please. And with the office number, in case somebody is missing a lake.
+?: Unter der Plane war ganz schön viel. > Das ist viel zum Verstecken. Bei mir war es ein Umschlag. | There was quite a lot under that cover. > That is a great deal to hide. With me it was an envelope.
+
+[abendfrieden_05 | vorratsregal | foto 2 | hilde]
+name: Das Regal mit den Einmachgläsern | The Shelf of Preserving Jars
+anlass: Hildes Regal war einmal in der Zeitung, und genau so soll es wieder aussehen. Das Foto hängt daneben, die Gläser stehen kreuz und quer. Einer sieht hin, einer stellt um. | Hilde’s shelf was in the newspaper once, and it is to look exactly like that again. The photograph hangs beside it, and the jars are all over the place. One of you looks, the other rearranges.
+M: Jemand gesteht, und Sie glauben es nicht. Das war sehr unhöflich. Und sehr richtig. | Somebody confesses, and you don’t believe it. That was very rude. And very right.
+?: Das Geständnis passte nirgends. > Ich hatte sechzig Jahre lang eines, das überall gepasst hätte. Es hat nur keiner anprobiert. | The confession didn’t fit anywhere. > For sixty years I had one that would have fitted everywhere. Only nobody tried it on.
+?: Es stand ein Zwerg zu viel da. > Zwerge lügen nicht. Man muss sie nur messen. | There was one gnome too many. > Gnomes don’t lie. One only has to measure them.
+?: Ein Geständnis ist sehr bequem. > Für alle, die zuhören. Für den, der es sagt, ist es schwer genug. | A confession is very convenient. > For everybody who is listening. For the one who makes it, it is hard enough.
+
+[abendfrieden_06 | alter_briefkasten | safe 2 | walter]
+name: Der gelbe Briefkasten im Heckengarten | The Yellow Letter Box in the Hedge Garden
+anlass: Walter hat an seinen alten Briefkasten ein Zahlenrad gebaut. Die Zahlen sind eine Postleitzahl, und Walter kennt sehr viele davon. Einer horcht am Blech, einer dreht. | Walter has fitted a dial to his old letter box. The numbers are a postcode, and Walter knows a great many of those. One of you listens at the metal, the other turns.
+M: Acht Leute, acht Haken. Und dann fragen Sie den Menschen, der die Haken gemacht hat. Sich selbst also. | Eight people, eight ticks. And then you question the person who made the ticks. Yourself, in other words.
+?: Das war unangenehm. > Das ist es immer. Brandt musste das auch einmal, in einem Zug. | It was unpleasant. > It always is. Brandt had to do it once, too, on a train.
+?: Ich hatte etwas überhört. > Ohren sind keine Zeugen. Sie sind Freunde, und Freunde irren sich auch. | I had missed something I heard. > Ears aren’t witnesses. They are friends, and friends make mistakes, too.
+?: Haken kann man wegradieren. > Mit Bleistift ja. Darum schreiben die Klugen mit Bleistift. Ich habe Tinte. | A tick can be rubbed out. > In pencil, yes. That is why clever people write in pencil. I have ink.
+
+[abendfrieden_07 | belegkiste | schluessel 2 | swantje]
+name: Die Kiste mit den Belegen | The Box of Receipts
+anlass: Diese Kiste hat zwei Schlösser, eines für den Vorsitz und eines für die Kasse. So steht es in der Satzung. Leider steht dort auch, dass man gleichzeitig drehen muss. | This box has two locks, one for the chairman and one for the treasurer. It says so in the statutes. Unfortunately they also say that both must be turned at the same time.
+M: Sie wussten, wer es war, und haben zuerst die Tomate gegossen. Da habe ich die Briefmarke geholt. | You knew who it was, and first you watered the tomato. That is when I went for a stamp.
+?: Sie war ganz trocken. > Eben. Erst das Lebendige, dann der Bericht. Das steht in keiner Dienstordnung. Bis heute. | It was bone dry. > Exactly. Living things first, then the report. It isn’t in any set of regulations. Until today.
+?: Ich wollte es verstehen. > Gelöst war es ja schon. Den meisten genügt das. | I wanted to understand it. > It was already solved. For most people that is enough.
+?: In Ihrem Brief stand nur ein Satz. > Ich hatte vier Seiten. Dann habe ich gekürzt. Diesmal wenigstens selbst. | There was only one sentence in your letter. > I had written four pages. Then I cut them down. This time, at least, I did it myself.
+
+[abendfrieden_08 | waschbank | seil 2 | tarek]
+name: Der Futterkorb für das Dach | The Feed Basket for the Roof
+anlass: Auf dem Dach warten die Spatzen, und die Leiter ist vereist. Der Korb mit den Sonnenblumenkernen geht also am Seil hinauf. Tarek zieht mit und spricht dabei mit den Vögeln. | The sparrows are waiting on the roof, and the ladder is icy. So the basket of sunflower seeds goes up on a rope. Tarek helps to pull and talks to the birds while doing it.
+M: Im August stand hier: Der Fall ist gelöst. Heute haben Sie darunter weitergeschrieben. Lenz hätte sich gefreut. Man hätte es nur nicht gemerkt. | In August it said here: the case is solved. Today you went on writing underneath. Lenz would have been delighted. Only one wouldn’t have noticed.
+?: Der Zettel war unten sehr gerade. > Lenz blieb auch immer an Kanten hängen. Ich habe danach das Brot schief geschnitten. | The note was very straight at the bottom. > Lenz always got caught on edges, too. After that I cut the bread crooked.
+?: Etwas hat gefehlt. > Ja. Und Sie haben nachgesehen. Das ist der ganze Unterschied. | Something was missing. > Yes. And you went and looked. That is the whole difference.
+?: Es ist kalt im Garten. > Der Rand ist auch nicht geheizt. Schreiben Sie schnell. | It is cold in the garden. > The margin isn’t heated, either. Write quickly.
+
+[abendfrieden_09 | kammertruhe | plan 2 | bruno]
+name: Die dunkle Kleiderkammer | The Dark Clothing Store
+anlass: In der Kleiderkammer ist die Birne durchgebrannt, und unter ihr liegt der älteste Holzboden im ganzen Haus. Bruno hat aufgemalt, was knarrt. Einer hat das Blatt, einer die Füße. | The bulb in the clothing store has gone, and beneath it is the oldest wooden floor in the building. Bruno has drawn what creaks. One of you has the sheet, the other has the feet.
+M: Sie haben nach einem Beleg gefragt, nach dem noch nie jemand gefragt hatte. Ich war ein wenig neidisch auf den Beleg. | You asked for a receipt that nobody had ever asked for. I was a little envious of the receipt.
+?: Auskunft gab es nur auf Nachfrage. > Das hätte man auch auf mich schreiben können. | Information was given on request only. > They could have written that on me, too.
+?: Es fehlten zwei Cent. > Ich lege sie hier an den Rand. Nein, sie rollen. | Two cents were missing. > I am putting them here in the margin. No, they are rolling.
+?: Jutta lässt grüßen. > Grüßen Sie zurück. Und nehmen Sie ihr etwas Süßes mit, das zählt keiner. | Jutta sends her regards. > Give her mine. And take her something sweet, nobody counts that.

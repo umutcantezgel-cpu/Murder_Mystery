@@ -368,6 +368,12 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
 class HandgriffTaste {
   const HandgriffTaste(this.tut, {this.taste, this.pad});
 
+  /// Mit E (am Controller A).
+  const HandgriffTaste.druck(this.tut) : taste = 'E', pad = 'A';
+
+  /// Die Pfeile springen von einem Ding zum nächsten, E nimmt es.
+  static List<HandgriffTaste> waehlen(L l) => [HandgriffTaste(l.handgriff_tasten_waehlen), HandgriffTaste.druck(l.handgriff_tasten_druecken('').trim())];
+
   final String tut;
   final String? taste, pad;
 }

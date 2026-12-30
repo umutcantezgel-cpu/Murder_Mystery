@@ -67,6 +67,9 @@ class ScenarioDef {
   /// Dieselbe Welt mit anderen Untersuchungsstellen und Personen (Ermittlungskapitel).
   ScenarioDef mit({required List<HotspotDef> hotspots, required List<SuspectDef> suspects}) => _kopie(hotspots: hotspots, suspects: suspects);
 
+  /// Dieselbe Welt, in der einzelne Möbel getauscht sind. Die eigene Kennung sagt dem Renderer, dass er neu zeichnen muss.
+  ScenarioDef umgebaut(String was, MapDef map) => _kopie(id: '$id/$was', map: map);
+
   /// Dieselben Räume, anders eingerichtet: Möbel, Böden und Farben der Wände („Dein Büro“). Die eigene
   /// Kennung [id] sagt dem Renderer, dass er neu zeichnen muss.
   ScenarioDef eingerichtet({required String id, required List<PropDef> props, required List<RoomDef> rooms, Map<String, String> palette = const {}, String? weather}) => _kopie(
@@ -187,7 +190,7 @@ class ThemeDef {
   ];
 
   static const weathers = {'rain', 'snow', 'neon', 'dust', 'laub', 'none'};
-  static const backdrops = {'none', 'keller', 'burg', 'burgsommer', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad'};
+  static const backdrops = {'none', 'keller', 'burg', 'burgsommer', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad', 'lagune'};
 
   /// Liegt draußen Schnee oder Eis? Auf der Tannenhöhe auch bei Eisregen.
   bool get verschneit => weather == 'snow' || backdrop == 'tannenhoehe';
@@ -196,7 +199,7 @@ class ThemeDef {
   bool get herbst => weather == 'laub';
 
   /// Haus mit Garten, gleich in welcher Umgebung.
-  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad'}.contains(backdrop);
+  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad', 'lagune'}.contains(backdrop);
 
   ThemeDef({
     required this.palette,
@@ -247,6 +250,9 @@ class MapDef {
     required this.councilRoom,
     this.bauten = const [],
   });
+
+  /// Dieselben Räume mit anderen Möbeln.
+  MapDef mit({required List<PropDef> props}) => MapDef(rows: rows, rooms: rooms, props: props, spawn: spawn, councilRoom: councilRoom, bauten: bauten);
 
   int get height => rows.length;
   int get width => rows.fold(0, (m, r) => r.length > m ? r.length : m);

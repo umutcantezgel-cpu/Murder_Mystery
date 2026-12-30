@@ -294,7 +294,7 @@ class AnkunftDreiSchloesser extends Ankunftsbild {
         c.drawPath(p, strich(const Color(0xFFFFE3A0).withValues(alpha: 0.5 * math.sin(w * math.pi)), 0.4));
       }
     } else {
-      final wort = '„${zitat(_radio)}“', auf = sanft(f, 0.15, 0.4) * (1 - aus);
+      final wort = zitat(_radio), auf = sanft(f, 0.15, 0.4) * (1 - aus);
       blase(c, Offset(m - 2, -30), wort, auf, gross: schmal ? 3.2 : 4);
       if (f > 1.9 && f < 2.5) {
         for (var i = 0; i < 5; i++) {

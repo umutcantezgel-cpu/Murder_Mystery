@@ -40,6 +40,13 @@ const Map<String, Klangbild> spielKlang = {
   '/vogelfrei/runde': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   vogelAmBrett: Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
   vogelImWartesaal: Klangbild(musik: 'spiel_wartesaal', pegel: 0.5, atmosphaere: 'atmo_schneezug', pausen: true),
+  // „Einbruch rückwärts“: Oma strickt am Funkgerät. Im Haus läuft ihr Küchenlied von hinten nach vorn, und je lauter man ist,
+  // desto mehr spielen mit. Sitzt jemand aufrecht im Bett, ist alles still.
+  '/rueckwaerts': _omakueche,
+  '/rueckwaerts/runde': _omakueche,
+  rueckwaertsInDerKueche: _omakueche,
+  rueckwaertsImHaus: Klangbild(musik: 'spiel_rueckwaerts', zweispurig: true, pegel: 0.42, atmosphaere: 'atmo_schlafhaus'),
+  rueckwaertsWach: Klangbild(musik: null, atmosphaere: null, blende: _hurtig),
   // „Der Butler war’s!“: Im Dienst läuft das ganze Haus, mit jedem „Schneller!“ ein wenig mehr. Danach poliert jemand das Silber.
   '/butler': Klangbild(musik: 'spiel_butler', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   'butler:dienst1': Klangbild(musik: 'spiel_butler_1', pegel: 0.6, atmosphaere: null, blende: _hurtig),
@@ -102,6 +109,10 @@ const gesuchtAnDerStirn = 'gesucht:stirn';
 /// noch Geduld hat ([Musikregie.spieldruck]).
 const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:sturm', passagiereImNebel = 'passagiere:nebel';
 
+/// „Einbruch rückwärts“: Omas Küche, das schlafende Haus, dessen zweite Spur mit dem Lärm wächst ([Musikregie.spieldruck]),
+/// und der Augenblick, in dem es nicht mehr schläft.
+const rueckwaertsInDerKueche = 'rueckwaerts:kueche', rueckwaertsImHaus = 'rueckwaerts:haus', rueckwaertsWach = 'rueckwaerts:wach';
+
 /// „Die Elstern“: unterwegs in einer Stadt, im Zug, auf dem Schiff und am Gleis, wo es auf Minuten ankommt.
 const elsternInDerStadt = 'elstern:stadt', elsternImZug = 'elstern:zug', elsternAufDemSchiff = 'elstern:schiff', elsternAmGleis = 'elstern:gleis';
 
@@ -117,6 +128,7 @@ void legeVor(String ort) {
 /// „Vogelfrei“: am Brett (die zweite Spur wächst mit jeder Nacht) und im eingeschneiten Wartesaal.
 const vogelAmBrett = 'vogelfrei:brett', vogelImWartesaal = 'vogelfrei:wartesaal';
 
+const _omakueche = Klangbild(musik: 'spiel_friedel', pegel: 0.55, atmosphaere: 'atmo_omakueche', pausen: true, wechsel: ['raetsel_2']);
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
@@ -151,7 +163,7 @@ class SpielMusik extends StatefulWidget {
 
 class _SpielMusikState extends State<SpielMusik> {
   static bool _zuGast(String ort) => switch (Ermittlungsrunde.laufend.value) {
-    final r? => !r.gastgeber && (ort.endsWith('/runde') || ort == '/gemeinsam' || ort.contains('bunterabend') || ort == unruhAmSchrank),
+    final r? => !r.gastgeber && (ort.endsWith('/runde') || ort == '/gemeinsam' || ort.contains('bunterabend') || ort.startsWith('rueckwaerts:') || ort == unruhAmSchrank),
     null => false,
   };
 

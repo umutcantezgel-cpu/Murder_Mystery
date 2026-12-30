@@ -104,7 +104,7 @@
         "grundfarbe": "23404A",
         "werkzeuge": ["lupe"],
         "funde": [
-          {"id": "diplom", "was": "telegramm", "x": 48, "y": 34, "gross": 1.5, "dreh": -4, "name": "Ein Diplom", "text": "Ausgestellt auf den Namen Henry Marsh."},
+          {"id": "diplom", "was": "urkunde", "x": 48, "y": 34, "gross": 1.5, "dreh": -4, "name": "Ein Diplom", "text": "Ausgestellt auf den Namen Henry Marsh."},
           {"id": "tinte", "was": "fingerabdruck", "auf": "griff", "x": 0, "y": -2.8, "fakt": "f_z_aerztin", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und frisch, am Griff."},
           {"id": "faden", "was": "faden", "auf": "griff", "x": 0, "y": -2.8, "ohne": "f_z_aerztin", "sicht": "lupe", "gross": 0.6, "farbe": "7A6A8A", "name": "Ein Wollfaden", "text": "Am Griff, zwischen etwas Glasstaub."}
         ],

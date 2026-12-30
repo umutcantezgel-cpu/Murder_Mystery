@@ -262,7 +262,7 @@ morgenroth: Guten Morgen! Ach, das hatten wir schon.
 morgenroth: Dazu fällt mir etwas ein. Nein. Jetzt ist es wieder weg.
 = That reminds me of something. No. Now it's gone again.
 
-@ereignis e_vorkammer wenn=thema:morgenroth_bitte
+@ereignis e_vorkammer wenn=thema:morgenroth_bitte zu=am_werkzeugkorb
 # Ein Schatten im Fels
 = Shade in the rock
 Er geht voraus, quer über den Lagerplatz, die Teedose unter dem Arm. Unterwegs grüßt er einen Pfosten, einen Eimer und Idris.

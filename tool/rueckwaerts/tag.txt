@@ -1,0 +1,96 @@
+# Für Aufträge des Tages und freie Nächte: Orte, die in jedes Haus passen, und der Rahmen. Vor dem ersten Punkt steht der Ort.
+
+[ort lampe]
+- In der Diele. Irgendjemand spielt hier mit Murmeln und räumt nicht auf. Ich nenne keine Namen. | In the hall. Somebody here plays with marbles and does not tidy up. I shall not name names.
+- Auf dem Dachboden. Murmeln, überall Murmeln. Wer hebt so etwas auf? Wir, jetzt. | In the attic. Marbles, marbles everywhere. Who would pick up such things? We would, now.
+- Im Wintergarten. Es glitzert auf dem Boden, und leider ist es nicht der Mond. | In the conservatory. Something glitters on the floor, and it is not the moon, alas.
+
+[ort klopfen]
+- Im Gang mit den Türen. Eine davon ist die richtige, und reden darf hier niemand. | In the passage with the doors. One of them is right, and nobody may speak here.
+- Im Treppenhaus. Es hallt so, dass wir lieber klopfen. | In the stairwell. It echoes so much that we had better knock.
+- Vor den Gästezimmern. Klopft leise, da wohnt manchmal jemand. | Outside the guest rooms. Knock softly, sometimes there are guests.
+
+[ort schmiere]
+- An der Kommode. Der Schlüssel zum Zimmer liegt in einer der Schubladen. Welche, das wäre zu einfach. | At the chest of drawers. The key to the room is in one of the drawers. To say which would be too easy.
+- Am Küchenbuffet. Ich suche den Dosenöffner. Fragt nicht. | At the kitchen dresser. I am looking for the tin opener. Do not ask.
+- Am Nähtisch. Wir brauchen einen Faden, und draußen geht der Wachmann. | At the sewing table. We need some thread, and the watchman is out there.
+
+[ort tragen]
+- Durch das Esszimmer. Die Truhe ist schwer, und oben drauf wackelt die gute Vase. | Through the dining room. The trunk is heavy, and the good vase is wobbling on top.
+- Durch den Salon. Nehmt die Truhe zu zweit, und hebt die Füße. | Through the drawing room. Take the trunk between you, and lift your feet.
+- Quer durch den Keller. Alles, was tief hängt, hängt hier. | Right across the cellar. Everything that hangs low hangs here.
+
+[ort schluessel]
+- An der Vorratskammer. Zwei Schlösser. Der Käse muss sehr gut sein. | At the larder. Two locks. The cheese must be very good.
+- An der Hintertür. Zwei Schlösser, zwei Schlüssel, ein Augenblick. | At the back door. Two locks, two keys, one moment.
+- Am Arbeitszimmer. Man muss zu zweit sein, um hier hineinzukommen. Das hat etwas Rührendes. | At the study. It takes two to get in here. There is something touching about that.
+
+[ort plan]
+- Im langen Flur. Hier knarrt es, dort knarrt es, und irgendwo dazwischen geht ein Weg. | In the long corridor. It creaks here, it creaks there, and somewhere in between there is a way.
+- In der Bibliothek. Alte Dielen, alte Bücher, und beide beschweren sich. | In the library. Old boards, old books, and both of them complain.
+- Auf der Galerie. Schuhe aus, Socken an, und hört auf den Plan. | In the gallery. Shoes off, socks on, and listen to the map.
+
+[ort foto]
+- Über dem Kamin. Alles so hinstellen, wie es war. Menschen merken sich komische Dinge. | Above the fireplace. Put everything back as it was. People remember the oddest things.
+- Auf der Anrichte. Ein Stück falsch, und morgen reden sie von Geistern. | On the sideboard. One piece out of place, and tomorrow they will talk of ghosts.
+- Am Fensterbrett. Ich habe damals extra ein Foto gemacht, für alle Fälle. | On the window sill. I took a photograph on purpose back then, just in case.
+
+[ort telefon]
+- Im Arbeitszimmer. Haltet die Leitung besetzt, solange im Zimmer nebenan gesucht wird. | In the study. Keep the line busy while the room next door is being searched.
+- Neben dem Schlafzimmer. Einmal anrufen, dann schaut niemand nach dem Geräusch. | Next to the bedroom. One telephone call, and nobody goes to see what the noise was.
+
+[ort safe]
+- Hinter dem Bild. Ein Safe. Warum legt man Socken in einen Safe? | Behind the painting. A safe. Why would anybody keep socks in a safe?
+- Im Kleiderschrank. Ganz hinten, hinter den Mänteln, da tickt er. | In the wardrobe. Right at the back, behind the coats, there it ticks.
+- Unter der Treppe. Ein altes Modell. Ich kenne es noch persönlich. | Under the stairs. An old model. I know this one personally.
+
+[ort seil]
+- An der Hauswand. Heute geht es durch das Fenster, das ist der höflichere Weg. | Up the wall. Tonight we go in through the window, that is the politer way.
+- Am Balkon. Hinauf damit, immer abwechselnd, und die Läden im Auge behalten. | At the balcony. Up it goes, taking turns, and keep an eye on the shutters.
+- Am Giebel. Es ist weiter oben, als ich in Erinnerung hatte. | At the gable. It is higher up than I remember.
+
+[tag_vor]
+- Heute nur eine Kleinigkeit. Kleinigkeiten drücken am meisten, vor allem beim Schlafen. | Only a small thing tonight. Small things weigh the most, especially at night.
+- Ich habe beim Aufräumen noch etwas gefunden. Man findet immer noch etwas. | I found one more thing while tidying up. There is always one more thing.
+- Zieht euch warm an. Es dauert nicht lange, und danach schlafe ich wieder besser. | Wrap up warm. It will not take long, and I shall sleep better afterwards.
+- Das hier ist auf keiner Liste. Aber ich weiß es noch, und das genügt. | This one is not on any list. But I remember it, and that will do.
+
+[tag_da]
+- Liegt wieder da, als wäre nichts gewesen. Es war ja auch nichts. | Back in its place as if nothing had happened. And nothing did.
+- Hingestellt, zurechtgerückt, Staub gepustet. So macht man das. | Put down, straightened up, dust blown off. That is the way to do it.
+- So. Wieder ein Gramm leichter. | There. Another ounce lighter.
+
+[tag_morgen]
+- Wieder aufgetaucht. Die Besitzer sprechen von einem Wunder, die Nachbarn von Vergesslichkeit. | Turned up again. The owners speak of a miracle, the neighbours of forgetfulness.
+- Einbrecher bringt etwas mit. Die Polizei prüft, ob das erlaubt ist. | Burglar brings something along. The police are checking whether that is allowed.
+- Es stand plötzlich wieder da. Auch der Flur war gefegt. Zeugen gibt es keine, nur Zufriedene. | Suddenly it was back. The hall had been swept as well. There are no witnesses, only contented people.
+- Niemand hat etwas gehört. Nur die Katze weiß mehr, und die schweigt. | Nobody heard a thing. Only the cat knows more, and she is keeping quiet.
+
+[frei_vor]
+- Ihr wollt einfach so? Mir soll es recht sein. Handschuhe an. | Just for the sake of it? That is fine by me. Gloves on.
+- Ein Haus, vier Zimmer, keine Pflicht. So habe ich angefangen. | One house, four rooms, no obligation. That is how I started.
+
+[probe_vor]
+- Gut, dass ihr übt. Ich habe auch geübt, an meiner eigenen Wohnung. Ich habe mich zweimal erwischt. | Good that you are practising. I practised too, on my own flat. I caught myself twice.
+- Nur diese eine Aufgabe, so oft ihr mögt. Hier schläft niemand, hier tut nur jemand so. | Just this one task, as often as you like. Nobody is asleep here, somebody is only pretending.
+
+[wo_uebung]
+- In Omas Keller. Hier dürfen Dielen knarren und Vasen fallen. | In Granny’s cellar. Here boards may creak and vases may fall.
+
+[ruhe]
+- Wieder eingeschlafen. Das war knapp. | Asleep again. That was close.
+- Schnarcht wieder. Weiter, und bitte auf Socken. | Snoring again. Carry on, and in your socks, please.
+
+[mann]
+- Da steht ja einer. Irgendein Passant, von hinten. Beachtet ihn gar nicht. | Somebody is standing there. Some passer-by, from behind. Pay no attention to him.
+- Schon wieder ein Rücken. Breite Schultern, große Mütze. Nein, kenne ich nicht. Wieso? | Another back. Broad shoulders, big cap. No, I do not know him. Why?
+- Er trägt eine Schnur um den Hals, und es hängt nichts daran. Merkwürdig, nicht wahr? | He is wearing a cord around his neck with nothing on it. Odd, is it not?
+- Auf dem Sommerfest waren viele Leute. Das Foto ist unscharf. Blättert ruhig weiter. | There were a lot of people at the summer fair. The photograph is blurred. Do turn the page.
+- Der pfeift. Man sieht es an den Schultern. Woher ich das weiß? Das sieht man eben. | He is whistling. You can tell by his shoulders. How do I know? One simply can.
+- Hinter dem Baum. Er glaubt, ich sehe ihn nicht. Ich sehe ihn auf sechs Fotos. | Behind the tree. He thinks I cannot see him. I can see him in six photographs.
+- Er hat den Koffer gesehen. Da hat er sich umgedreht, damit ich in Ruhe gehen kann. | He saw the suitcase. So he turned away, to let me leave in peace.
+- Seht ihr seinen Schatten? Der ist länger als der Zeiger je war. | Do you see his shadow? It is longer than the minute hand ever was.
+- Er regelt den Verkehr. Es gab damals zwei Autos in der ganzen Stadt. | He is directing the traffic. There were two cars in the whole town at the time.
+- Er tritt von einem Fuß auf den anderen. Jemand hätte ihm Socken bringen sollen. | He is shifting from one foot to the other. Somebody ought to have brought him socks.
+- Er hört alles, was hinter ihm passiert. Und er dreht sich nicht um. Nicht einmal zum Spaß. | He can hear everything that goes on behind him. And he does not turn round. Not even for fun.
+- Diesmal schaut er mich an. | This time he is looking at me.

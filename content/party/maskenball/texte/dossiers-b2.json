@@ -1,0 +1,161 @@
+{
+  "settingId": "maskenball",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 5 bis 8.",
+  "eintraege": [
+    {
+      "rolle": "bettina",
+      "wer": "Du bist Bettina Folin, Zuckerbäckerin. Du trägst ein zuckerrosa Kleid, eine gestärkte Haube und Mehl auf beiden Wangen. Du backst Masken aus Zucker, so fein wie Fensterglas. Beim Backen singst du, aber nur, wenn die Tür zu ist.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_bettina_platz"
+        },
+        {
+          "ref": "beobachtung:b_bettina_schachtel"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_bettina_tanz_frueh"
+        },
+        {
+          "ref": "beobachtung:b_bettina_tanz_spaet"
+        },
+        {
+          "ref": "beobachtung:b_bettina_tanz_federn"
+        },
+        {
+          "ref": "beobachtung:b_bettina_waden"
+        },
+        {
+          "ref": "nebendelikt:nd_puder"
+        },
+        {
+          "ref": "luege:luege_bettina_puder"
+        },
+        {
+          "text": "Du schweigst, weil Tazio dein Lehrer ist. Und weil du ihm schon elfmal auf denselben Fuß getreten bist."
+        }
+      ],
+      "ziel": "Niemand soll eine Perücke ablecken.",
+      "besetzung": "Jede Person kann Bettina spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "oreste",
+      "wer": "Du bist Doktor Oreste Anatra, Arzt der besten Familien. Du trägst einen rabenschwarzen Mantel, einen breiten Hut und eine Maske mit einem langen Schnabel. Du bist sehr freundlich zu deinen Patienten und tätschelst ihnen den Hals. Bisher hat sich nur ein Admiral beschwert.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_oreste_platz"
+        },
+        {
+          "ref": "beobachtung:b_oreste_truhe"
+        },
+        {
+          "ref": "beobachtung:b_oreste_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_oreste_tanz_frueh"
+        },
+        {
+          "ref": "beobachtung:b_oreste_tanz_spaet"
+        },
+        {
+          "ref": "beobachtung:b_oreste_eselsohren"
+        },
+        {
+          "ref": "nebendelikt:nd_tierarzt"
+        },
+        {
+          "ref": "luege:luege_oreste_zeugnis"
+        },
+        {
+          "text": "Du schweigst, weil Fiammetta dir den Schnabel geschenkt hat. In den Schnabel passen elf Mandelkekse, und auch das verrät sie niemandem."
+        }
+      ],
+      "ziel": "Niemand soll dein Zeugnis genau lesen.",
+      "besetzung": "Jede Person kann Oreste spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "eusebio",
+      "wer": "Du bist Eusebio Tron, Haushofmeister. Du trägst eine silbergraue Livree, weiße Handschuhe und einen langen Stab mit silbernem Knauf. Seit fünfzig Jahren meldest du hier die Gäste an. In letzter Zeit sind manche davon Möbel, aber beschwert hat sich noch keines.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_eusebio_platz"
+        },
+        {
+          "ref": "beobachtung:b_eusebio_kerze"
+        },
+        {
+          "ref": "beobachtung:b_eusebio_kiste"
+        },
+        {
+          "ref": "beobachtung:b_eusebio_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_eusebio_tanz_frueh"
+        },
+        {
+          "ref": "beobachtung:b_eusebio_tanz_spaet"
+        },
+        {
+          "ref": "beobachtung:b_eusebio_kork"
+        },
+        {
+          "ref": "nebendelikt:nd_augen"
+        },
+        {
+          "ref": "luege:luege_eusebio_augen"
+        },
+        {
+          "text": "Du schweigst, weil Nico dich jeden Abend über die nassen Stufen führt. Er tut dabei so, als müsstest du ihn festhalten."
+        }
+      ],
+      "ziel": "Niemand soll dir etwas zum Vorlesen geben.",
+      "besetzung": "Jede Person kann Eusebio spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "aurora",
+      "wer": "Du bist Aurora Bellacanti, Primadonna der Oper. Du trägst ein aprikosengelbes Kleid, so weit wie ein kleines Zelt, und einen Fächer aus Straußenfedern. Du betrittst jeden Raum zweimal. Beim zweiten Mal schauen dann wirklich alle.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_aurora_platz"
+        },
+        {
+          "ref": "beobachtung:b_aurora_tante"
+        },
+        {
+          "ref": "beobachtung:b_aurora_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_aurora_tanz_ruhig"
+        },
+        {
+          "ref": "beobachtung:b_aurora_tanz_still"
+        },
+        {
+          "ref": "beobachtung:b_aurora_einladung"
+        },
+        {
+          "ref": "beobachtung:b_aurora_topolino"
+        },
+        {
+          "ref": "nebendelikt:nd_hohes_c"
+        },
+        {
+          "ref": "luege:luege_aurora_c"
+        },
+        {
+          "text": "Du schweigst, weil Ginevra dir alle Dankesreden schreibt. Ohne sie wüsste die Welt nicht, wie bescheiden du bist."
+        }
+      ],
+      "ziel": "Niemand soll hinter den Vorhang schauen.",
+      "besetzung": "Jede Person kann Aurora spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

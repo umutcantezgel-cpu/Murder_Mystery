@@ -52,7 +52,7 @@ const _woerter = {
 const _kennungen = {
   'af_topf': 'tomate',
   'af_farbfleck': 'farbstrich',
-  'af_zwei_rollen': 'geldschein',
+  'af_zwei_rollen': 'muenzrollen',
   'af_liegt_noch': 'muenze',
   'af_topfboden': 'topfdeckel',
   'af_nein': 'kuvert#2E2A2C',

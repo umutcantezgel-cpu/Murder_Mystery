@@ -1,0 +1,1885 @@
+{
+  "settingId": "maskenball",
+  "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden; Rechtecke als Bodenkacheln (x, y, b, l).",
+  "raster": {
+    "breite": 34,
+    "hoehe": 31
+  },
+  "rooms": [
+    {
+      "id": "bibliothek",
+      "name": "Bibliothek",
+      "anzeigename": "Bibliothek",
+      "widthMeters": 7,
+      "rechteck": {
+        "x": 2,
+        "y": 2,
+        "b": 7,
+        "l": 7
+      },
+      "boden": "carpet",
+      "features": [
+        "Lesesessel des Grafen",
+        "Umgefallene Stundenkerze",
+        "Regale bis zur Decke"
+      ],
+      "beschreibung": "Hier stehen viertausend Bücher, und von den meisten ist nur der Rücken echt. Ein Regal steht ein wenig schief zur Wand."
+    },
+    {
+      "id": "dienergang",
+      "name": "Dienergang",
+      "anzeigename": "Dienergang",
+      "widthMeters": 2,
+      "rechteck": {
+        "x": 10,
+        "y": 2,
+        "b": 2,
+        "l": 7
+      },
+      "boden": "planks",
+      "features": [
+        "Schmaler Gang ohne Fenster",
+        "Haken für Livreen",
+        "Eine Tür, die auf der anderen Seite ein Spiegel ist"
+      ],
+      "beschreibung": "Durch diesen Gang kommt der Kakao, ohne dass jemand ihn kommen sieht. Er führt von der Bibliothek zum Ballsaal."
+    },
+    {
+      "id": "ballsaal",
+      "name": "Ballsaal",
+      "anzeigename": "Ballsaal",
+      "widthMeters": 12,
+      "rechteck": {
+        "x": 13,
+        "y": 2,
+        "b": 12,
+        "l": 7
+      },
+      "boden": "checker",
+      "features": [
+        "Große Spieluhr",
+        "Sessel des Gastgebers",
+        "Kronleuchter mit hundert Kerzen"
+      ],
+      "beschreibung": "Der Boden glänzt so sehr, dass man seinem Spiegelbild auf die Füße treten kann. Die Wände sind aus Spiegeln, und einer davon ist eine Tür."
+    },
+    {
+      "id": "musikzimmer",
+      "name": "Musikzimmer",
+      "anzeigename": "Musikzimmer",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 26,
+        "y": 2,
+        "b": 6,
+        "l": 7
+      },
+      "boden": "parquet",
+      "features": [
+        "Cembalo",
+        "Harfe",
+        "Notenständer"
+      ],
+      "beschreibung": "Hier singt sich Aurora warm. Zwei Fensterscheiben hat sie schon geschafft, und alle sprechen sehr stolz davon."
+    },
+    {
+      "id": "spiegelgang",
+      "name": "Spiegelgang",
+      "anzeigename": "Spiegelgang",
+      "widthMeters": 30,
+      "rechteck": {
+        "x": 2,
+        "y": 10,
+        "b": 30,
+        "l": 2
+      },
+      "boden": "checker",
+      "features": [
+        "Vierzig Spiegel",
+        "Lange Reihe von Leuchtern",
+        "Stehlampe von herzoglicher Haltung"
+      ],
+      "beschreibung": "Im Spiegelgang ist man nie allein. Man begegnet sich vierzigmal und findet sich beim letzten Mal schon ganz nett."
+    },
+    {
+      "id": "schreibzimmer",
+      "name": "Schreibzimmer",
+      "anzeigename": "Schreibzimmer",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 2,
+        "y": 13,
+        "b": 6,
+        "l": 6
+      },
+      "boden": "carpet",
+      "features": [
+        "Schreibtisch mit Tintenflecken",
+        "Kleines Puppentheater",
+        "Papierkorb, der überläuft"
+      ],
+      "beschreibung": "Ginevra schreibt hier Briefe, sagt sie. Es müssen sehr lange Briefe sein, und manche haben fünf Akte."
+    },
+    {
+      "id": "speisesaal",
+      "name": "Speisesaal",
+      "anzeigename": "Speisesaal",
+      "widthMeters": 8,
+      "rechteck": {
+        "x": 9,
+        "y": 13,
+        "b": 8,
+        "l": 6
+      },
+      "boden": "parquet",
+      "features": [
+        "Lange Tafel",
+        "Kamin mit steinernem Löwen",
+        "Schrank voller Glas"
+      ],
+      "beschreibung": "Die Tafel reicht für dreißig Gäste. Der Graf saß immer in der Mitte, weil er vom Ende aus die Krapfen nicht erreichte."
+    },
+    {
+      "id": "hof",
+      "name": "Innenhof",
+      "anzeigename": "Innenhof",
+      "widthMeters": 8,
+      "rechteck": {
+        "x": 18,
+        "y": 13,
+        "b": 8,
+        "l": 6
+      },
+      "boden": "stone",
+      "features": [
+        "Alter Brunnen",
+        "Pfau namens Casanova",
+        "Orangenbäume in Töpfen"
+      ],
+      "beschreibung": "Mitten im Haus liegt ein kleiner Hof unter freiem Himmel. Er gehört einem Pfau, und das lässt er jeden spüren."
+    },
+    {
+      "id": "ankleide",
+      "name": "Ankleidezimmer",
+      "anzeigename": "Ankleidezimmer",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 27,
+        "y": 13,
+        "b": 5,
+        "l": 6
+      },
+      "boden": "carpet",
+      "features": [
+        "Regal mit Perücken",
+        "Tazios Hutschachtel",
+        "Großer Ankleidespiegel"
+      ],
+      "beschreibung": "Hier wird aus jedem jemand anderes. Es dauert ungefähr eine Stunde und kratzt am Hals."
+    },
+    {
+      "id": "zuckerkueche",
+      "name": "Zuckerküche",
+      "anzeigename": "Zuckerküche",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 2,
+        "y": 20,
+        "b": 6,
+        "l": 6
+      },
+      "boden": "tiles",
+      "features": [
+        "Herd mit Krapfen",
+        "Tisch voller Zuckermasken",
+        "Zwei gleiche Dosen"
+      ],
+      "beschreibung": "Bettina backt hier Masken aus Zucker, die man nach dem Ball aufessen darf. Manche Gäste warten nicht so lange."
+    },
+    {
+      "id": "werkstatt",
+      "name": "Maskenwerkstatt",
+      "anzeigename": "Maskenwerkstatt",
+      "widthMeters": 7,
+      "rechteck": {
+        "x": 9,
+        "y": 20,
+        "b": 7,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Werktisch mit Blattgold",
+        "Wand voller Gesichter",
+        "Reihe von Gipsköpfen"
+      ],
+      "beschreibung": "Von allen Wänden schauen Masken herunter. Eine davon hat eben geblinzelt, aber das sagt Fiammetta zu jedem."
+    },
+    {
+      "id": "wasserhalle",
+      "name": "Wasserhalle",
+      "anzeigename": "Wasserhalle",
+      "widthMeters": 9,
+      "rechteck": {
+        "x": 17,
+        "y": 20,
+        "b": 9,
+        "l": 6
+      },
+      "boden": "stone",
+      "features": [
+        "Wassertor zum Kanal",
+        "Laterne vom alten Schiff",
+        "Fünf nasse Stufen"
+      ],
+      "beschreibung": "Unten im Palazzo ist die Haustür ein Tor zum Kanal. Heute hat der Kanal geklingelt und steht schon auf der zweiten Stufe."
+    },
+    {
+      "id": "bootshaus",
+      "name": "Bootshaus",
+      "anzeigename": "Bootshaus",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 27,
+        "y": 20,
+        "b": 5,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Schwarze Gondel",
+        "Nicos Seekiste",
+        "Kiste mit Tanzschuhen"
+      ],
+      "beschreibung": "Zwei Gondeln schaukeln hier im Dunkeln und reiben sich aneinander wie Kühe. Es riecht nach Teer und nassem Seil."
+    },
+    {
+      "id": "steg",
+      "name": "Steg am Kanal",
+      "anzeigename": "Steg am Kanal",
+      "widthMeters": 9,
+      "rechteck": {
+        "x": 17,
+        "y": 27,
+        "b": 9,
+        "l": 2
+      },
+      "boden": "planks",
+      "features": [
+        "Bunte Pfähle",
+        "Laterne",
+        "Kanal bis zum Horizont"
+      ],
+      "beschreibung": "Der Steg ist heute ein wenig unter Wasser und ein wenig darüber. Am anderen Ufer brennen vier Laternen, das ist die Polizei."
+    }
+  ],
+  "tueren": [
+    {
+      "id": "biblio_tuer",
+      "name": "Tür zur Bibliothek",
+      "von": "bibliothek",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          5,
+          9
+        ]
+      ],
+      "art": "schwere Tür mit einem Löwenkopf",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "regal_tuer",
+      "name": "Drehregal zum Dienergang",
+      "von": "bibliothek",
+      "nach": "dienergang",
+      "kacheln": [
+        [
+          9,
+          5
+        ]
+      ],
+      "art": "Bücherregal, das sich drehen lässt",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "spiegel_tuer",
+      "name": "Spiegeltür zum Ballsaal",
+      "von": "dienergang",
+      "nach": "ballsaal",
+      "kacheln": [
+        [
+          12,
+          5
+        ]
+      ],
+      "art": "Spiegel, der eine Tür ist",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "ball_tuer",
+      "name": "Tür zum Ballsaal",
+      "von": "ballsaal",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          9
+        ]
+      ],
+      "art": "hohe Flügeltür mit goldenen Griffen",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "ball_musik",
+      "name": "Seitentür zum Musikzimmer",
+      "von": "ballsaal",
+      "nach": "musikzimmer",
+      "kacheln": [
+        [
+          25,
+          5
+        ]
+      ],
+      "art": "weiße Tür mit einer Leier",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "musik_tuer",
+      "name": "Tür zum Musikzimmer",
+      "von": "musikzimmer",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          29,
+          9
+        ]
+      ],
+      "art": "weiße Tür",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "schreib_tuer",
+      "name": "Tür zum Schreibzimmer",
+      "von": "schreibzimmer",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          5,
+          12
+        ]
+      ],
+      "art": "Tür mit einem Tintenfleck",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "speise_tuer",
+      "name": "Tür zum Speisesaal",
+      "von": "speisesaal",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          12
+        ]
+      ],
+      "art": "breite Flügeltür",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "hof_nord",
+      "name": "Glastür zum Innenhof",
+      "von": "hof",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          21,
+          12
+        ],
+        [
+          22,
+          12
+        ]
+      ],
+      "art": "Glastür mit einem Abdruck von einem Schnabel",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "ankleide_tuer",
+      "name": "Tür zum Ankleidezimmer",
+      "von": "ankleide",
+      "nach": "spiegelgang",
+      "kacheln": [
+        [
+          29,
+          12
+        ]
+      ],
+      "art": "Tür mit einem Vorhang",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "speise_hof",
+      "name": "Seitentür vom Speisesaal zum Hof",
+      "von": "speisesaal",
+      "nach": "hof",
+      "kacheln": [
+        [
+          17,
+          15
+        ]
+      ],
+      "art": "schmale Glastür",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "ankleide_hof",
+      "name": "Seitentür vom Ankleidezimmer zum Hof",
+      "von": "ankleide",
+      "nach": "hof",
+      "kacheln": [
+        [
+          26,
+          15
+        ]
+      ],
+      "art": "schmale Tür",
+      "zustand": "angelehnt",
+      "quietscht": true
+    },
+    {
+      "id": "kueche_schreib",
+      "name": "Naschtür zum Schreibzimmer",
+      "von": "zuckerkueche",
+      "nach": "schreibzimmer",
+      "kacheln": [
+        [
+          5,
+          19
+        ]
+      ],
+      "art": "schmale Tür, durch die nachts Kekse verschwinden",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "kueche_werkstatt",
+      "name": "Tür zur Zuckerküche",
+      "von": "zuckerkueche",
+      "nach": "werkstatt",
+      "kacheln": [
+        [
+          8,
+          22
+        ]
+      ],
+      "art": "Tür mit Mehl an der Klinke",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "werkstatt_speise",
+      "name": "Tür zur Maskenwerkstatt",
+      "von": "werkstatt",
+      "nach": "speisesaal",
+      "kacheln": [
+        [
+          12,
+          19
+        ]
+      ],
+      "art": "Tür mit einem lachenden Gesicht",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "halle_hof",
+      "name": "Tor zur Wasserhalle",
+      "von": "wasserhalle",
+      "nach": "hof",
+      "kacheln": [
+        [
+          21,
+          19
+        ],
+        [
+          22,
+          19
+        ]
+      ],
+      "art": "breites Holztor",
+      "zustand": "offen",
+      "quietscht": true
+    },
+    {
+      "id": "werkstatt_halle",
+      "name": "Seitentür zur Wasserhalle",
+      "von": "werkstatt",
+      "nach": "wasserhalle",
+      "kacheln": [
+        [
+          16,
+          22
+        ]
+      ],
+      "art": "niedrige Tür",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "halle_boot",
+      "name": "Tor zum Bootshaus",
+      "von": "wasserhalle",
+      "nach": "bootshaus",
+      "kacheln": [
+        [
+          26,
+          22
+        ]
+      ],
+      "art": "Holztor mit einem Ruder als Riegel",
+      "zustand": "angelehnt",
+      "quietscht": true
+    },
+    {
+      "id": "halle_steg",
+      "name": "Kleine Pforte zum Steg",
+      "von": "wasserhalle",
+      "nach": "steg",
+      "kacheln": [
+        [
+          19,
+          26
+        ]
+      ],
+      "art": "schmale Pforte mit Gitter",
+      "zustand": "angelehnt",
+      "quietscht": true
+    }
+  ],
+  "einrichtung": [
+    {
+      "id": "lesesessel",
+      "name": "Lesesessel des Grafen",
+      "typ": "armchair",
+      "x": 4,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "stundenkerze",
+      "name": "Tischchen mit der Stundenkerze",
+      "typ": "table",
+      "x": 5,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "buecherwand_1",
+      "name": "Regal mit alten Büchern",
+      "typ": "bookshelf",
+      "x": 2,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "buecherwand_2",
+      "name": "Regal mit alten Büchern",
+      "typ": "bookshelf",
+      "x": 3,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "buecherwand_3",
+      "name": "Regal mit alten Büchern",
+      "typ": "bookshelf",
+      "x": 4,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "buecherwand_4",
+      "name": "Regal mit Landkarten",
+      "typ": "bookshelf",
+      "x": 6,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "loewenregal",
+      "name": "Regal mit silbernen Figuren",
+      "typ": "bookshelf",
+      "x": 8,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "drehregal",
+      "name": "Bücherregal auf Rollen",
+      "typ": "bookshelf",
+      "x": 8,
+      "y": 7,
+      "blockiert": true
+    },
+    {
+      "id": "biblio_globus",
+      "name": "Globus aus Leder",
+      "typ": "crate",
+      "x": 2,
+      "y": 7,
+      "blockiert": true
+    },
+    {
+      "id": "biblio_kamin",
+      "name": "Kamin mit bemaltem Schirm",
+      "typ": "fireplace",
+      "x": 2,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "schreibpult_graf",
+      "name": "Stehpult des Grafen",
+      "typ": "desk",
+      "x": 7,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "biblio_leuchter",
+      "name": "Leuchter mit drei Kerzen",
+      "typ": "lamp",
+      "x": 2,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "biblio_leuchter_2",
+      "name": "Leuchter mit drei Kerzen",
+      "typ": "lamp",
+      "x": 8,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "gang_haken",
+      "name": "Haken mit Livreen",
+      "typ": "cabinet",
+      "x": 10,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "gang_eimer",
+      "name": "Eimer mit Löschwasser",
+      "typ": "barrel",
+      "x": 11,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "gang_leuchter",
+      "name": "Leuchter an der Wand",
+      "typ": "lamp",
+      "x": 10,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "gang_kiste",
+      "name": "Kiste mit Kerzenresten",
+      "typ": "crate",
+      "x": 11,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "spieluhr",
+      "name": "Große Spieluhr",
+      "typ": "clock",
+      "x": 18,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "gastgebersessel",
+      "name": "Goldener Sessel des Gastgebers",
+      "typ": "armchair",
+      "x": 21,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "ball_kandelaber_1",
+      "name": "Kandelaber mit zwölf Kerzen",
+      "typ": "lamp",
+      "x": 13,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "ball_kandelaber_2",
+      "name": "Kandelaber mit zwölf Kerzen",
+      "typ": "lamp",
+      "x": 24,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "ball_kandelaber_3",
+      "name": "Kandelaber mit zwölf Kerzen",
+      "typ": "lamp",
+      "x": 13,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "ball_kandelaber_4",
+      "name": "Kandelaber mit zwölf Kerzen",
+      "typ": "lamp",
+      "x": 24,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "wandspiegel_1",
+      "name": "Hoher Wandspiegel",
+      "typ": "wardrobe",
+      "x": 15,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "wandspiegel_2",
+      "name": "Hoher Wandspiegel",
+      "typ": "wardrobe",
+      "x": 16,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "wandspiegel_3",
+      "name": "Hoher Wandspiegel",
+      "typ": "wardrobe",
+      "x": 23,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "ballbank",
+      "name": "Samtbank am Rand der Tanzfläche",
+      "typ": "sofa",
+      "x": 16,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "ballbank_2",
+      "name": "Samtbank am Rand der Tanzfläche",
+      "typ": "sofa",
+      "x": 21,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "konfettikorb",
+      "name": "Korb mit Papierblumen",
+      "typ": "barrel",
+      "x": 22,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "cembalo",
+      "name": "Cembalo mit bemaltem Deckel",
+      "typ": "piano",
+      "x": 28,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "cembalohocker",
+      "name": "Hocker am Cembalo",
+      "typ": "bar_stool",
+      "x": 28,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "harfe",
+      "name": "Goldene Harfe",
+      "typ": "statue",
+      "x": 31,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "notenstaender",
+      "name": "Notenständer aus Messing",
+      "typ": "statue",
+      "x": 30,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "notentruhe",
+      "name": "Schrank mit Noten",
+      "typ": "cabinet",
+      "x": 26,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "musiksofa",
+      "name": "Sofa mit Schwanenhals",
+      "typ": "sofa",
+      "x": 31,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "besenecke",
+      "name": "Besen neben dem Vorhang",
+      "typ": "cabinet",
+      "x": 26,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "musikleuchter",
+      "name": "Kandelaber mit sechs Kerzen",
+      "typ": "lamp",
+      "x": 31,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "musikpalme",
+      "name": "Zimmerpalme",
+      "typ": "plant",
+      "x": 29,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "gangleuchter_1",
+      "name": "Leuchter im Spiegelgang",
+      "typ": "lamp",
+      "x": 2,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "gangleuchter_2",
+      "name": "Leuchter im Spiegelgang",
+      "typ": "lamp",
+      "x": 10,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "gangleuchter_3",
+      "name": "Leuchter im Spiegelgang",
+      "typ": "lamp",
+      "x": 25,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "gangspiegel_1",
+      "name": "Hoher Wandspiegel",
+      "typ": "wardrobe",
+      "x": 7,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "gangspiegel_2",
+      "name": "Hoher Wandspiegel",
+      "typ": "wardrobe",
+      "x": 15,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "gangspiegel_3",
+      "name": "Hoher Wandspiegel",
+      "typ": "wardrobe",
+      "x": 23,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "herzogin",
+      "name": "Stehlampe mit Fransen",
+      "typ": "lamp",
+      "x": 31,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "gangbank",
+      "name": "Samtbank im Spiegelgang",
+      "typ": "sofa",
+      "x": 8,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "gangbueste",
+      "name": "Marmorbüste mit Karnevalsmaske",
+      "typ": "statue",
+      "x": 17,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "schreibtisch",
+      "name": "Ginevras Schreibtisch",
+      "typ": "desk",
+      "x": 4,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "schreibstuhl",
+      "name": "Stuhl am Schreibtisch",
+      "typ": "chair",
+      "x": 4,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "puppentheater",
+      "name": "Kleines Puppentheater",
+      "typ": "cabinet",
+      "x": 7,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "schreibregal",
+      "name": "Regal mit Romanen",
+      "typ": "bookshelf",
+      "x": 2,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "schreibregal_2",
+      "name": "Regal mit Theaterstücken",
+      "typ": "bookshelf",
+      "x": 3,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "papierkorb",
+      "name": "Korb mit zerknülltem Papier",
+      "typ": "barrel",
+      "x": 3,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "schreibsofa",
+      "name": "Sofa mit Kissen",
+      "typ": "sofa",
+      "x": 2,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "schreibleuchter",
+      "name": "Leuchter mit drei Kerzen",
+      "typ": "lamp",
+      "x": 7,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "schreibpflanze",
+      "name": "Zimmerpalme",
+      "typ": "plant",
+      "x": 2,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_1",
+      "name": "Lange Tafel mit Krapfen",
+      "typ": "table",
+      "x": 12,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_2",
+      "name": "Lange Tafel mit Krapfen",
+      "typ": "table",
+      "x": 13,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_3",
+      "name": "Lange Tafel mit Krapfen",
+      "typ": "table",
+      "x": 14,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "tafelbank",
+      "name": "Bank an der Tafel",
+      "typ": "party_bank",
+      "x": 13,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "speisekamin",
+      "name": "Kamin mit steinernem Löwen",
+      "typ": "fireplace",
+      "x": 9,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "glasschrank",
+      "name": "Schrank mit Gläsern aus Murano",
+      "typ": "cabinet",
+      "x": 16,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "grafenstuhl",
+      "name": "Stuhl mit hoher Lehne",
+      "typ": "chair",
+      "x": 13,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "speisestaender",
+      "name": "Kleiderständer",
+      "typ": "wardrobe",
+      "x": 10,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "speisekandelaber",
+      "name": "Kandelaber mit zwölf Kerzen",
+      "typ": "lamp",
+      "x": 9,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "speisekandelaber_2",
+      "name": "Kandelaber mit zwölf Kerzen",
+      "typ": "lamp",
+      "x": 16,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "anrichte",
+      "name": "Anrichte mit Obst",
+      "typ": "cabinet",
+      "x": 15,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "hofbrunnen",
+      "name": "Alter Brunnen im Hof",
+      "typ": "party_brunnen",
+      "x": 22,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "pfau",
+      "name": "Pfau Casanova",
+      "typ": "statue",
+      "x": 24,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "orangenbaum_1",
+      "name": "Orangenbaum im Topf",
+      "typ": "tree",
+      "x": 18,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "orangenbaum_2",
+      "name": "Orangenbaum im Topf",
+      "typ": "tree",
+      "x": 25,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "orangenbaum_3",
+      "name": "Orangenbaum im Topf",
+      "typ": "tree",
+      "x": 18,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "hofbank",
+      "name": "Steinbank",
+      "typ": "party_bank",
+      "x": 19,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "hoflaterne",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 25,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "hoflaterne_2",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 19,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "peruecken",
+      "name": "Regal mit Perücken",
+      "typ": "bookshelf",
+      "x": 28,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "hutschachtel",
+      "name": "Tazios Hutschachtel",
+      "typ": "crate",
+      "x": 31,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "ankleidespiegel",
+      "name": "Großer Ankleidespiegel",
+      "typ": "wardrobe",
+      "x": 31,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "kleiderstange",
+      "name": "Kleiderstange mit schwarzen Umhängen",
+      "typ": "wardrobe",
+      "x": 27,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "schminktisch",
+      "name": "Schminktisch mit Puderdosen",
+      "typ": "desk",
+      "x": 31,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "schminkhocker",
+      "name": "Hocker am Schminktisch",
+      "typ": "bar_stool",
+      "x": 30,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "ankleideleuchter",
+      "name": "Leuchter mit drei Kerzen",
+      "typ": "lamp",
+      "x": 31,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "krapfenherd",
+      "name": "Herd mit Krapfen",
+      "typ": "stove",
+      "x": 2,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "zuckertisch",
+      "name": "Tisch mit Zuckermasken",
+      "typ": "table",
+      "x": 4,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "zuckerhocker",
+      "name": "Hocker am Zuckertisch",
+      "typ": "bar_stool",
+      "x": 4,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "puderregal",
+      "name": "Regal mit zwei gleichen Dosen",
+      "typ": "bookshelf",
+      "x": 3,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "mehlsaecke",
+      "name": "Sack mit Mehl",
+      "typ": "crate",
+      "x": 2,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "orangenkiste",
+      "name": "Kiste mit Orangen",
+      "typ": "crate",
+      "x": 3,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "spuelstein",
+      "name": "Spülstein",
+      "typ": "sink",
+      "x": 2,
+      "y": 22,
+      "blockiert": true
+    },
+    {
+      "id": "kuechenleuchter",
+      "name": "Leuchter in der Zuckerküche",
+      "typ": "lamp",
+      "x": 7,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "werktisch",
+      "name": "Werktisch mit Blattgold",
+      "typ": "desk",
+      "x": 12,
+      "y": 22,
+      "blockiert": true
+    },
+    {
+      "id": "werkhocker",
+      "name": "Hocker am Werktisch",
+      "typ": "bar_stool",
+      "x": 12,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "maskenwand_1",
+      "name": "Wand voller Masken",
+      "typ": "bookshelf",
+      "x": 9,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "maskenwand_2",
+      "name": "Wand voller Masken",
+      "typ": "bookshelf",
+      "x": 10,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "maskenwand_3",
+      "name": "Wand voller Schnabelmasken",
+      "typ": "bookshelf",
+      "x": 14,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "gipskoepfe",
+      "name": "Regal mit Gipsköpfen",
+      "typ": "bookshelf",
+      "x": 15,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "maskentruhe",
+      "name": "Truhe mit Samtdeckel",
+      "typ": "crate",
+      "x": 9,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "gipssack",
+      "name": "Sack mit Gips",
+      "typ": "crate",
+      "x": 10,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "federkorb",
+      "name": "Korb mit bunten Federn",
+      "typ": "barrel",
+      "x": 15,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "gipsbueste",
+      "name": "Gipsbüste auf einem Sockel",
+      "typ": "statue",
+      "x": 14,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "werkleuchter",
+      "name": "Leuchter mit drei Kerzen",
+      "typ": "lamp",
+      "x": 9,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "wassertor",
+      "name": "Wassertor zum Kanal",
+      "typ": "party_tor",
+      "x": 22,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "schiffslaterne",
+      "name": "Große Schiffslaterne",
+      "typ": "party_laterne",
+      "x": 17,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "hallenlaterne",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 25,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "ruderstaender",
+      "name": "Ständer mit Rudern",
+      "typ": "cabinet",
+      "x": 24,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "hallenbank",
+      "name": "Bank für nasse Schuhe",
+      "typ": "party_bank",
+      "x": 18,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "wasserpfuetze",
+      "name": "Kanalwasser auf den Stufen",
+      "typ": "puddle",
+      "x": 21,
+      "y": 24,
+      "blockiert": false
+    },
+    {
+      "id": "hallenkiste",
+      "name": "Kiste mit Sandsäcken",
+      "typ": "crate",
+      "x": 17,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "hallenbueste",
+      "name": "Steinerner Löwe mit Laterne",
+      "typ": "statue",
+      "x": 19,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "gondel_1_heck",
+      "name": "Heck der schwarzen Gondel",
+      "typ": "crate",
+      "x": 29,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "gondel_1",
+      "name": "Schwarze Gondel",
+      "typ": "crate",
+      "x": 30,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "gondel_1_bug",
+      "name": "Bug der schwarzen Gondel",
+      "typ": "crate",
+      "x": 31,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "gondel_2_heck",
+      "name": "Heck der zweiten Gondel",
+      "typ": "crate",
+      "x": 28,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "gondel_2",
+      "name": "Zweite Gondel",
+      "typ": "crate",
+      "x": 29,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "gondel_2_bug",
+      "name": "Bug der zweiten Gondel",
+      "typ": "crate",
+      "x": 30,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "seekiste",
+      "name": "Nicos Seekiste",
+      "typ": "crate",
+      "x": 28,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "schuhkiste",
+      "name": "Kiste mit Tanzschuhen",
+      "typ": "crate",
+      "x": 31,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "seilrolle",
+      "name": "Korb mit Seilen",
+      "typ": "barrel",
+      "x": 27,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "bootslaterne",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 27,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "stegpfahl_1",
+      "name": "Bunter Pfahl für Gondeln",
+      "typ": "statue",
+      "x": 17,
+      "y": 28,
+      "blockiert": true
+    },
+    {
+      "id": "stegpfahl_2",
+      "name": "Bunter Pfahl für Gondeln",
+      "typ": "statue",
+      "x": 25,
+      "y": 28,
+      "blockiert": true
+    },
+    {
+      "id": "steglaterne",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 21,
+      "y": 28,
+      "blockiert": true
+    }
+  ],
+  "orte": [
+    {
+      "id": "am_lesesessel",
+      "raum": "bibliothek",
+      "x": 4.5,
+      "y": 5.5,
+      "name": "am Lesesessel des Grafen"
+    },
+    {
+      "id": "am_loewenregal",
+      "raum": "bibliothek",
+      "x": 7.5,
+      "y": 3.5,
+      "name": "am Regal mit den silbernen Figuren"
+    },
+    {
+      "id": "im_dienergang",
+      "raum": "dienergang",
+      "x": 10.5,
+      "y": 5.5,
+      "name": "im Dienergang"
+    },
+    {
+      "id": "im_ballsaal",
+      "raum": "ballsaal",
+      "x": 18.5,
+      "y": 5.5,
+      "name": "mitten im Ballsaal"
+    },
+    {
+      "id": "an_der_spieluhr",
+      "raum": "ballsaal",
+      "x": 18.5,
+      "y": 3.5,
+      "name": "an der großen Spieluhr"
+    },
+    {
+      "id": "am_gastgebersessel",
+      "raum": "ballsaal",
+      "x": 21.5,
+      "y": 3.5,
+      "name": "am goldenen Sessel"
+    },
+    {
+      "id": "an_der_spiegeltuer",
+      "raum": "ballsaal",
+      "x": 13.5,
+      "y": 5.5,
+      "name": "an der Spiegeltür"
+    },
+    {
+      "id": "am_cembalo",
+      "raum": "musikzimmer",
+      "x": 27.5,
+      "y": 5.5,
+      "name": "am Cembalo"
+    },
+    {
+      "id": "an_der_harfe",
+      "raum": "musikzimmer",
+      "x": 30.5,
+      "y": 3.5,
+      "name": "an der Harfe"
+    },
+    {
+      "id": "im_spiegelgang",
+      "raum": "spiegelgang",
+      "x": 19.5,
+      "y": 10.5,
+      "name": "im Spiegelgang"
+    },
+    {
+      "id": "am_eingang",
+      "raum": "spiegelgang",
+      "x": 29.5,
+      "y": 10.5,
+      "name": "am Eingang der Gäste"
+    },
+    {
+      "id": "am_schreibtisch",
+      "raum": "schreibzimmer",
+      "x": 5.5,
+      "y": 15.5,
+      "name": "an Ginevras Schreibtisch"
+    },
+    {
+      "id": "am_puppentheater",
+      "raum": "schreibzimmer",
+      "x": 6.5,
+      "y": 14.5,
+      "name": "am Puppentheater"
+    },
+    {
+      "id": "im_speisesaal",
+      "raum": "speisesaal",
+      "x": 11.5,
+      "y": 17.5,
+      "name": "im Speisesaal"
+    },
+    {
+      "id": "an_der_langen_tafel",
+      "raum": "speisesaal",
+      "x": 15.5,
+      "y": 15.5,
+      "name": "an der langen Tafel"
+    },
+    {
+      "id": "am_brunnen",
+      "raum": "hof",
+      "x": 21.5,
+      "y": 15.5,
+      "name": "am Brunnen im Hof"
+    },
+    {
+      "id": "beim_pfau",
+      "raum": "hof",
+      "x": 23.5,
+      "y": 17.5,
+      "name": "beim Pfau"
+    },
+    {
+      "id": "in_der_ankleide",
+      "raum": "ankleide",
+      "x": 29.5,
+      "y": 15.5,
+      "name": "im Ankleidezimmer"
+    },
+    {
+      "id": "an_der_hutschachtel",
+      "raum": "ankleide",
+      "x": 30.5,
+      "y": 14.5,
+      "name": "an Tazios Hutschachtel"
+    },
+    {
+      "id": "am_zuckertisch",
+      "raum": "zuckerkueche",
+      "x": 5.5,
+      "y": 23.5,
+      "name": "am Tisch mit den Zuckermasken"
+    },
+    {
+      "id": "am_werktisch",
+      "raum": "werkstatt",
+      "x": 13.5,
+      "y": 22.5,
+      "name": "am Werktisch"
+    },
+    {
+      "id": "an_den_gipskoepfen",
+      "raum": "werkstatt",
+      "x": 14.5,
+      "y": 21.5,
+      "name": "an den Gipsköpfen"
+    },
+    {
+      "id": "an_der_maskentruhe",
+      "raum": "werkstatt",
+      "x": 10.5,
+      "y": 23.5,
+      "name": "an der Truhe mit dem Samtdeckel"
+    },
+    {
+      "id": "am_wassertor",
+      "raum": "wasserhalle",
+      "x": 21.5,
+      "y": 23.5,
+      "name": "am Wassertor"
+    },
+    {
+      "id": "in_der_wasserhalle",
+      "raum": "wasserhalle",
+      "x": 23.5,
+      "y": 21.5,
+      "name": "in der Wasserhalle"
+    },
+    {
+      "id": "an_den_gondeln",
+      "raum": "bootshaus",
+      "x": 28.5,
+      "y": 23.5,
+      "name": "bei den Gondeln"
+    },
+    {
+      "id": "an_der_seekiste",
+      "raum": "bootshaus",
+      "x": 28.5,
+      "y": 21.5,
+      "name": "an Nicos Seekiste"
+    },
+    {
+      "id": "im_bootshaus",
+      "raum": "bootshaus",
+      "x": 29.5,
+      "y": 22.5,
+      "name": "mitten im Bootshaus"
+    },
+    {
+      "id": "an_der_schuhkiste",
+      "raum": "bootshaus",
+      "x": 30.5,
+      "y": 21.5,
+      "name": "an der Kiste mit den Tanzschuhen"
+    },
+    {
+      "id": "auf_dem_steg",
+      "raum": "steg",
+      "x": 20.5,
+      "y": 27.5,
+      "name": "auf dem Steg"
+    }
+  ],
+  "lichtquellen": [
+    {
+      "id": "licht_palazzo",
+      "art": "kerze",
+      "name": "Kerzen im ganzen Palazzo und Laternen am Wasser",
+      "raeume": [
+        "bibliothek",
+        "dienergang",
+        "ballsaal",
+        "musikzimmer",
+        "spiegelgang",
+        "schreibzimmer",
+        "speisesaal",
+        "hof",
+        "ankleide",
+        "zuckerkueche",
+        "werkstatt",
+        "wasserhalle",
+        "bootshaus",
+        "steg"
+      ],
+      "an": [
+        [
+          "17:00",
+          "23:59:59"
+        ],
+        [
+          "00:00",
+          "10:00"
+        ]
+      ]
+    }
+  ],
+  "luftzug": [],
+  "geraeusch": {
+    "regel": "Nachbarschaft der Räume für das Hören: Wer durch eine Tür verbunden ist, hört einander. Die Hörregeln stehen in wahrnehmung.json.",
+    "nachbarn": [
+      [
+        "ankleide",
+        "hof"
+      ],
+      [
+        "ankleide",
+        "spiegelgang"
+      ],
+      [
+        "ballsaal",
+        "dienergang"
+      ],
+      [
+        "ballsaal",
+        "musikzimmer"
+      ],
+      [
+        "ballsaal",
+        "spiegelgang"
+      ],
+      [
+        "bibliothek",
+        "dienergang"
+      ],
+      [
+        "bibliothek",
+        "spiegelgang"
+      ],
+      [
+        "bootshaus",
+        "wasserhalle"
+      ],
+      [
+        "hof",
+        "speisesaal"
+      ],
+      [
+        "hof",
+        "spiegelgang"
+      ],
+      [
+        "hof",
+        "wasserhalle"
+      ],
+      [
+        "musikzimmer",
+        "spiegelgang"
+      ],
+      [
+        "schreibzimmer",
+        "spiegelgang"
+      ],
+      [
+        "schreibzimmer",
+        "zuckerkueche"
+      ],
+      [
+        "speisesaal",
+        "spiegelgang"
+      ],
+      [
+        "speisesaal",
+        "werkstatt"
+      ],
+      [
+        "steg",
+        "wasserhalle"
+      ],
+      [
+        "wasserhalle",
+        "werkstatt"
+      ],
+      [
+        "werkstatt",
+        "zuckerkueche"
+      ]
+    ],
+    "geschlossen": []
+  }
+}

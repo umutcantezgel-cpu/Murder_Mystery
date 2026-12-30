@@ -58,6 +58,11 @@ class Klangquellen {
     'schoko_druck': 'quelle_druckmesser',
     // Hinter der Bretterwand grunzt es.
     'schoko_bretter': 'quelle_trueffel',
+    // Venedig: Die Spieluhr hat ausgespielt, der Pfau noch lange nicht.
+    'pal_spieluhr': 'quelle_walze',
+    'pal_pfau': 'quelle_pfau',
+    'pal_gondel_mitte': 'quelle_gondel',
+    'pal_wassertor': 'quelle_wassertor',
     // Dieses Tor hat ein Uhrwerk (`<erster Raum>/<Gestalt oder Art>`).
     'kesselhaus/party_tor': 'quelle_torwerk',
     'kamera': null,
@@ -135,6 +140,11 @@ class Klangquellen {
     'kamin_gewoelbe': 'atmo_keller',
     'depot': 'atmo_depot',
     'lieferhof': 'atmo_schnee',
+    // Der Palazzo Serafin: Hof, Halle, Bootshaus und Steg gehören dem Kanal (`<erster Raum>/<Raum>`).
+    'bibliothek/hof': 'atmo_kanal',
+    'bibliothek/steg': 'atmo_kanal',
+    'bibliothek/wasserhalle': 'atmo_kanal',
+    'bibliothek/bootshaus': 'atmo_kanal',
     'fabrikhof': 'atmo_schnee',
     // Paris: der Gang mit dem Glasdach, was dahinter liegt, und gegenüber das Gefängnis.
     'passage': 'atmo_passage',

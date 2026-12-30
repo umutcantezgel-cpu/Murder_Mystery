@@ -248,6 +248,7 @@ class _KartenWendenState extends AufgabeZustand<KartenWenden> {
       onZurueck: () => h == null || _karten.length == 1 ? onZurueck() : _nimm(null),
       onTipp: ende || richtig ? null : tipp,
       onTaste: _taste,
+      tasten: _hand == null ? HandgriffTaste.waehlen(l) : [HandgriffTaste(l.handgriff_tasten_drehen), HandgriffTaste.druck(l.handgriff_tasten_druecken('').trim())],
       meldung: meldung ?? (h != null && !_karten[h].zeigtHinten && _karten[h].dazu.isNotEmpty ? _karten[h].dazu : (h == null && gesehen == 0 ? l.handgriff_wenden_hilfe : null)),
       fertig: ende || !richtig ? null : HandgriffFertig(l.handgriff_weiter, pruefe, schluessel: const Key('handgriff-pruefen')),
       szene: LayoutBuilder(

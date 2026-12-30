@@ -20,12 +20,13 @@ class AnkunftSchwaene extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 1.8, tat: Tat.halten((l) => l.ankunft_bp4_waten, Icons.water_rounded, dauer: 4.6, ab: 1, klang: (n) {
+    Augenblick(zeile: 0, nach: 1.8, klang: () => Klang.instanz.einmal('szene_waschkueche', laut: 0.8), tat: Tat.halten((l) => l.ankunft_bp4_waten, Icons.water_rounded, dauer: 4.6, ab: 1, klang: (n) {
       if (n % 6 == 2) Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.4);
     })),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp4_anstupsen, Icons.touch_app_outlined, mal: 3, ab: 2.6, pause: 0.8, klang: (_) => Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.25))),
     Augenblick(zeile: 2, nach: 2.4, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_bp4_angeln, Icons.phishing_rounded, richtung: AxisDirection.left, dauer: 2.2, weg: 0.55, ab: 1.6, klang: (n) {
       if (n % 9 == 4) Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.35);
+      if (n == 20) Klang.instanz.einmal('szene_tintelaeuft', laut: 0.9, nach: const Duration(milliseconds: 200));
     })),
   ];
 

@@ -46,6 +46,8 @@ import 'stuecke/studio.dart';
 import 'stuecke/theater.dart';
 import 'stuecke/trailer.dart';
 import 'stuecke/winter.dart';
+import 'stuecke/maskenball.dart';
+import 'stuecke/rueckwaerts.dart';
 import 'stuecke/zartbitter.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
@@ -61,6 +63,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'abendfrieden': abendfrieden,
   'siegel': siegel,
   'zartbitter': zartbitter,
+  'maskenball': maskenball,
   'schlosskeller_ruhig': schlosskellerRuhig,
   'gewoelbe_ruhig': gewoelbeRuhig,
   'ravensmoor_ruhig': ravensmoorRuhig,
@@ -70,6 +73,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'abendfrieden_ruhig': abendfriedenRuhig,
   'siegel_ruhig': siegelRuhig,
   'zartbitter_ruhig': zartbitterRuhig,
+  'maskenball_ruhig': maskenballRuhig,
   // Musik zum Suchen in den langen Kapiteln
   'schlosskeller_spur': schlosskellerSpur,
   'gewoelbe_spur': gewoelbeSpur,
@@ -80,6 +84,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'abendfrieden_spur': abendfriedenSpur,
   'siegel_spur': siegelSpur,
   'zartbitter_spur': zartbitterSpur,
+  'maskenball_spur': maskenballSpur,
   // Die Spielteile außerhalb der Akten
   'spiel_puppenhaus': spielPuppenhaus,
   'spiel_kabinett': spielKabinett,
@@ -110,6 +115,8 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_elstern_abteil': spielElsternAbteil,
   'spiel_vogelfrei': spielVogelfrei,
   'spiel_wartesaal': spielWartesaal,
+  'spiel_friedel': spielFriedel,
+  'spiel_rueckwaerts': spielRueckwaerts,
   'spiel_kalender': spielKalender,
   // „Der Butler war’s!“: vier Gänge für den Dienst, einer für danach
   for (var g = 1; g <= butlerGaenge.length; g++) 'spiel_butler_$g': () => butlerDienst(g),
@@ -127,6 +134,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'abendfrieden_nacht': abendfriedenNacht,
   'siegel_nacht': siegelNacht,
   'zartbitter_nacht': zartbitterNacht,
+  'maskenball_nacht': maskenballNacht,
   // Die große Geschichte
   'geschichte': geschichte,
   'geschichte_auftakt': geschichteAuftakt,
@@ -200,7 +208,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'ganz': ganz,
   // Das zweite Buch
   'zwei_stuehle': zweiStuehle,
-  'maskenball': maskenball,
+  'bis_mitternacht': bisMitternacht,
   'tauwetter': tauwetter,
   'haltestellen': haltestellen,
   'unterwegs': unterwegs,

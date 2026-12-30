@@ -1,0 +1,123 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Runden: runde.N.start, bonus.rahmen, resuemee.gruppe.N, resuemee.rest.*, resuemee.lage.N.*, anklage.start.",
+  "eintraege": [
+    {
+      "id": "runde.1.start",
+      "text": "Es ist zwanzig vor elf. Die Spieluhr schweigt, und die goldene Sonne liegt leer auf dem Boden. Die erste Runde heißt: Zwanzig Minuten Sonne. Alle standen still und trugen dasselbe Gesicht. Wer wirklich darunter steckte, sah man nicht. Aber man kann wippen, niesen, knistern und kritzeln. Und manchmal tut jemand das alles nicht."
+    },
+    {
+      "id": "runde.2.start",
+      "text": "Es ist fünf nach elf. Das Wasser steht jetzt auf der dritten Stufe, und der Pfau ist auf die vierte umgezogen. Die zweite Runde heißt: Was unter den Masken steckt. In diesem Haus trägt fast jeder zwei Gesichter. Mit dem Mord hat das meiste nichts zu tun. Hebt vorsichtig eine Ecke an."
+    },
+    {
+      "id": "runde.3.start",
+      "text": "Es ist halb zwölf. Von den tausend Kerzen brennen noch dreihundert, und die Schatten werden länger als die Leute. Die letzte Runde heißt: Das rote Büchlein. Jetzt zählt nur noch, wer in der goldenen Maske getanzt hat und wo das Büchlein steckt."
+    },
+    {
+      "id": "bonus.rahmen",
+      "text": "Jemand schiebt dir im Vorbeigehen einen gefalteten Zettel unter die Maske …"
+    },
+    {
+      "id": "resuemee.gruppe.1",
+      "text": "Unter deiner Maske steckte ein Zettel. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.gruppe.2",
+      "text": "Wieder steckte ein Zettel unter deiner Maske. Prüfe selbst, ob er stimmt."
+    },
+    {
+      "id": "resuemee.gruppe.3",
+      "text": "Ein letzter Zettel steckte unter deiner Maske. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.rest.alle",
+      "text": "Alle vier sind noch verdächtig. Noch ist keine Maske gefallen."
+    },
+    {
+      "id": "resuemee.rest.eins",
+      "text": "Es ist nur noch eine Maske übrig. Jetzt liegt es an dir."
+    },
+    {
+      "id": "resuemee.rest.fiammetta_nico_tazio",
+      "text": "Fiammetta, Nico und Tazio sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.fiammetta_nico_ginevra",
+      "text": "Fiammetta, Nico und Ginevra sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.fiammetta_tazio_ginevra",
+      "text": "Fiammetta, Tazio und Ginevra sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.nico_tazio_ginevra",
+      "text": "Nico, Tazio und Ginevra sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.fiammetta_nico",
+      "text": "Fiammetta und Nico sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.fiammetta_tazio",
+      "text": "Fiammetta und Tazio sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.fiammetta_ginevra",
+      "text": "Fiammetta und Ginevra sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.nico_tazio",
+      "text": "Nico und Tazio sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.nico_ginevra",
+      "text": "Nico und Ginevra sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.tazio_ginevra",
+      "text": "Tazio und Ginevra sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.lage.1.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Die Nacht ist noch lang."
+    },
+    {
+      "id": "resuemee.lage.1.spur",
+      "text": "Es gibt erste Spuren. Halte die Laterne ein wenig näher daran."
+    },
+    {
+      "id": "resuemee.lage.1.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Behalte ihn gut im Kopf."
+    },
+    {
+      "id": "resuemee.lage.2.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Bleib dran."
+    },
+    {
+      "id": "resuemee.lage.2.spur",
+      "text": "Es gibt erste Spuren. Schau genau hin."
+    },
+    {
+      "id": "resuemee.lage.2.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt wird es spannend."
+    },
+    {
+      "id": "resuemee.lage.3.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Und bald ist Mitternacht."
+    },
+    {
+      "id": "resuemee.lage.3.spur",
+      "text": "Es gibt erste Spuren. Die Zeit wird knapp."
+    },
+    {
+      "id": "resuemee.lage.3.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt zählt jede Antwort."
+    },
+    {
+      "id": "anklage.start",
+      "text": "Es ist fünf vor zwölf. Um Mitternacht läutet die große Glocke, und dann fallen alle Masken. So ist es Brauch. Der Graf wollte heute auch seine abnehmen. Alle stehen im Ballsaal, und der goldene Sessel ist leer. Vor dir stehen die vier Verdächtigen. Klag eine Person an und sag laut, warum. Einen zweiten Versuch gibt es nicht. Unter dem Boden gluckst der Kanal, als wüsste er es schon."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import 'runde.dart';
 enum Partyspiel {
   puppenhaus(RundenKapitel.puppenhaus, Icons.other_houses_rounded, 'ins-puppenhaus', Routes.puppenhaus, Routes.puppenrunde),
   bunterabend(RundenKapitel.bunterabend, Icons.theater_comedy_rounded, 'an-die-buehne', Routes.detektei, Routes.bunterabend),
+  rueckwaerts(RundenKapitel.rueckwaerts, Icons.nights_stay_rounded, 'ins-fremde-haus', Routes.rueckwaerts, Routes.rueckwaertsrunde),
   gesucht(RundenKapitel.gesucht, Icons.person_search_rounded, 'an-die-wand', Routes.gesucht, Routes.gesuchtrunde),
   hotel(RundenKapitel.hotel, Icons.room_service_rounded, 'an-die-rezeption', Routes.hotel, Routes.hotelrunde),
   alibi(RundenKapitel.alibi, Icons.style_rounded, 'an-den-tisch', Routes.alibi, Routes.alibirunde),
@@ -40,12 +41,12 @@ enum Partyspiel {
 
   static Partyspiel? von(String? id) => values.where((s) => s.id == id).firstOrNull;
 
-  String titel(L l) => switch (this) { puppenhaus => l.phaus_runde_titel, bunterabend => l.bunt_titel, gesucht => l.gesucht_titel, hotel => l.hotel_titel, alibi => l.alibi_titel, augenzeuge => l.zeuge_titel, geruecht => l.geruecht_titel, maulwurf => l.maul_titel, vogelfrei => l.vog_titel, kabinett => l.wette_titel, unruh => l.unruh_titel, fuchsjagd => l.jagd_titel };
-  String unter(L l) => switch (this) { puppenhaus => l.phaus_runde_text, bunterabend => l.bunt_unter, gesucht => l.fahnd_unter, hotel => l.spaet_unter, alibi => l.alibi_unter_jeder, augenzeuge => l.zeuge_unter_jeder, geruecht => l.geruecht_unter, maulwurf => l.maul_unter, vogelfrei => l.vog_unter, kabinett => l.wette_unter, unruh => l.unruh_unter_jeder, fuchsjagd => l.jagd_unter };
-  String hin(L l) => switch (this) { puppenhaus => l.phaus_runde_los, bunterabend => l.bunt_hin, gesucht => l.fahnd_hin, hotel => l.spaet_hin, alibi => l.alibi_spielen, augenzeuge => l.zeuge_hin, geruecht => l.geruecht_hin, maulwurf => l.maul_hin, vogelfrei => l.vog_hin, kabinett => l.wette_hin, unruh => l.unruh_hin, fuchsjagd => l.jagd_los };
+  String titel(L l) => switch (this) { puppenhaus => l.phaus_runde_titel, bunterabend => l.bunt_titel, rueckwaerts => l.ein_titel, gesucht => l.gesucht_titel, hotel => l.hotel_titel, alibi => l.alibi_titel, augenzeuge => l.zeuge_titel, geruecht => l.geruecht_titel, maulwurf => l.maul_titel, vogelfrei => l.vog_titel, kabinett => l.wette_titel, unruh => l.unruh_titel, fuchsjagd => l.jagd_titel };
+  String unter(L l) => switch (this) { puppenhaus => l.phaus_runde_text, bunterabend => l.bunt_unter, rueckwaerts => l.ein_unter, gesucht => l.fahnd_unter, hotel => l.spaet_unter, alibi => l.alibi_unter_jeder, augenzeuge => l.zeuge_unter_jeder, geruecht => l.geruecht_unter, maulwurf => l.maul_unter, vogelfrei => l.vog_unter, kabinett => l.wette_unter, unruh => l.unruh_unter_jeder, fuchsjagd => l.jagd_unter };
+  String hin(L l) => switch (this) { puppenhaus => l.phaus_runde_los, bunterabend => l.bunt_hin, rueckwaerts => l.ein_hin, gesucht => l.fahnd_hin, hotel => l.spaet_hin, alibi => l.alibi_spielen, augenzeuge => l.zeuge_hin, geruecht => l.geruecht_hin, maulwurf => l.maul_hin, vogelfrei => l.vog_hin, kabinett => l.wette_hin, unruh => l.unruh_hin, fuchsjagd => l.jagd_los };
 
   /// Worum es geht, für alle, die gleich mit diesem Ziel zum Treffpunkt kommen.
-  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, gesucht => l.fahnd_text, hotel => l.spaet_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, geruecht => l.geruecht_text, maulwurf => l.maul_1, vogelfrei => l.vog_1, kabinett => l.wette_text, unruh => l.unruh_jeder_text, fuchsjagd => l.jagd_runde_text };
+  String? text(L l) => switch (this) { puppenhaus => null, bunterabend => l.bunt_text, rueckwaerts => l.ein_text, gesucht => l.fahnd_text, hotel => l.spaet_text, alibi => l.alibi_jeder_text, augenzeuge => l.zeuge_jeder_text, geruecht => l.geruecht_text, maulwurf => l.maul_1, vogelfrei => l.vog_1, kabinett => l.wette_text, unruh => l.unruh_jeder_text, fuchsjagd => l.jagd_runde_text };
 
   /// Wo man dasselbe mit einem einzigen Gerät für alle spielt.
   String? get einGeraet => switch (this) { bunterabend => Routes.bunterabendReihum, gesucht => Routes.gesucht, hotel => Routes.hotelRunde, alibi => Routes.alibi, augenzeuge => Routes.augenzeuge, geruecht => Routes.geruecht, maulwurf => Routes.maulwurf, vogelfrei => Routes.vogelfrei, _ => null };

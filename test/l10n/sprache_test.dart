@@ -13,7 +13,7 @@ import 'package:mordakte_core/sprache.dart';
 
 /// Vollständig übersetzte Akten je Sprache.
 const fertig = {
-  'en': ['ravensmoor', 'schlosskeller', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'],
+  'en': ['ravensmoor', 'schlosskeller', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball'],
 };
 
 void main() {
@@ -33,6 +33,28 @@ void main() {
         if (e.value case final String t when !e.key.startsWith('@') && t.contains(', select,'))
           for (final z in zweige(de[e.key] as String? ?? '').difference(zweige(t))) '${e.key}: $z',
     ], isEmpty);
+  });
+
+  test('Jede Tafel im Ordner einer Sprache steht auch in felder.json, sonst liest sie niemand', () {
+    final genannt = Sprachfelder.ausJson(jsonDecode(File('content/sprachen/felder.json').readAsStringSync()) as Map<String, Object?>).tafeln;
+    for (final MapEntry(key: kuerzel, value: tafeln) in genannt.entries) {
+      final da = {for (final f in Directory('content/sprachen/$kuerzel').listSync()) f.uri.pathSegments.last.replaceFirst('.json', '')};
+      expect(da, tafeln.toSet());
+    }
+  });
+
+  test('Die langen Kapitel sind auf Englisch englisch, vom ersten Satz an', () async {
+    final index = jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map;
+    for (final id in (index['kapitel'] as List).cast<String>()) {
+      final schnitt = id.lastIndexOf('_'), datei = 'content/ermittlung/${id.substring(0, schnitt)}/${id.substring(schnitt + 1)}.json';
+      List<Object?> vorspann(String t) => (jsonDecode(t) as Map)['vorspann'] as List;
+      final de = vorspann(await rootBundle.loadString(datei));
+      sprache.value = 'en';
+      final en = vorspann(await inhalte(rootBundle).loadString(datei));
+      sprache.value = 'de';
+      expect(en.length, de.length, reason: id);
+      expect([for (var i = 0; i < de.length; i++) if (de[i] == en[i]) de[i]], isEmpty, reason: id);
+    }
   });
 
   test('Dateien ohne Tafel bleiben, wie sie sind', () {

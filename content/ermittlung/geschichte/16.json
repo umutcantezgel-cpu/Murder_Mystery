@@ -2837,11 +2837,9 @@
   },
   {
    "id": "r_papagei16",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Fünf Stimmen in einem Vogel",
-   "text": [
-    "Er redet, wie er es gehört hat, mit jeder Stimme einzeln. Wen macht er nach?"
-   ],
+   "text": [],
    "hilfen": [
     "Drei von ihnen hast du heute schon genau so gehört.",
     "Wer trägt hier Pantoffeln? Und wer hat ihm Bescheid gesagt?"
@@ -2852,21 +2850,77 @@
    "gibt": [
     "f_papagei16"
    ],
-   "stimme": "geschichte_16",
-   "links": [
-    "„Erst essen, dann fragen.“",
-    "„Auf Wiedersehen und gute Reise.“",
-    "„Mir hat keiner was gesagt.“",
-    "„Jetzt gleich, Hein. Frag nicht.“",
-    "„In Pantoffeln? Von mir aus.“"
-   ],
-   "rechts": [
-    "Frau Tams aus der Fischbude",
-    "Frau Adomako am Mikrofon",
-    "Frau Ohlsen mit dem Buch",
-    "Arne Harms von der „Frieda“",
-    "Einer, den dir keiner genannt hat"
-   ]
+   "szene": {
+    "titel": "Fünf Stimmen in einem Vogel",
+    "auftrag": "Gib ihm Zucker und fang seine Wörter. Wen macht er nach?",
+    "handgriff": "papagei",
+    "anfang": "Er schielt nach dem Zucker und sagt noch nichts.",
+    "falsch": "Er schüttelt den Kopf. Das nimmt er persönlich.",
+    "runden": [
+     {
+      "stimmen": [
+       "tams",
+       "ohlsen"
+      ]
+     },
+     {
+      "stimmen": [
+       "adomako"
+      ],
+      "eigen": "Zucker! Kuckuck! Lakritz!"
+     },
+     {
+      "stimmen": [
+       "harms",
+       "hein"
+      ],
+      "eigen": "Zucker!"
+     }
+    ],
+    "stimmen": [
+     {
+      "id": "tams",
+      "name": "Frau Tams aus der Fischbude",
+      "ding": "fischtuete",
+      "satz": "„Erst essen, dann fragen.“",
+      "text": "Eine Tüte aus der Fischbude. Sie ist noch warm.",
+      "gut": "Frau Tams. So hat sie dich heute auch empfangen."
+     },
+     {
+      "id": "ohlsen",
+      "name": "Frau Ohlsen mit dem Buch",
+      "ding": "buch",
+      "satz": "„Mir hat keiner was gesagt.“",
+      "text": "Ein Buch der Hafenaufsicht. Es stehen viele leere Seiten darin.",
+      "gut": "Frau Ohlsen. Und sie ist sehr froh darüber."
+     },
+     {
+      "id": "adomako",
+      "name": "Frau Adomako am Mikrofon",
+      "ding": "mikrofon",
+      "satz": "„Auf Wiedersehen und gute Reise.“",
+      "text": "Ein altes Mikrofon. Damit hat man viele Schiffe verabschiedet.",
+      "gut": "Frau Adomako. Sogar das Knacken im Lautsprecher kann er."
+     },
+     {
+      "id": "harms",
+      "name": "Arne Harms von der „Frieda“",
+      "ding": "rettungsring",
+      "satz": "„Jetzt gleich, Hein. Frag nicht.“",
+      "text": "Ein Rettungsring. Das Schiff dazu ist gerade unterwegs.",
+      "gut": "Arne Harms. Und er hatte es sehr eilig."
+     },
+     {
+      "id": "hein",
+      "name": "Einer, den dir keiner genannt hat",
+      "ding": "pantoffelkarte",
+      "satz": "„In Pantoffeln? Von mir aus.“",
+      "text": "Der Abdruck von einem Pantoffel. Der Fuß dazu fehlt noch.",
+      "gut": "Den kennst du noch nicht. Aber der Papagei mag ihn."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_funk16",
@@ -3721,6 +3775,7 @@
    ],
    "titel": "Mitten im Satz",
    "zu": "stationsmitte_hafen",
+   "ab": 1,
    "personen": {
     "marlies": "am_schiffsbuch",
     "kapitaenin": "am_grusspult"

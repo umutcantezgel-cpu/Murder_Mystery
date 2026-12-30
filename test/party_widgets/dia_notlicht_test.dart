@@ -122,7 +122,7 @@ void main() {
   });
 
   test('Trockene Diashow: dieselbe Welt ohne Regen; sonst das Wetter der Akte', () async {
-    for (final (akte, draussen, wetter) in [('sendeschluss', 'rain', 'rain'), ('abendfrieden', 'rain', 'none'), ('siegel', 'dust', 'dust'), ('zartbitter', 'snow', 'snow')]) {
+    for (final (akte, draussen, wetter) in [('sendeschluss', 'rain', 'rain'), ('abendfrieden', 'rain', 'none'), ('siegel', 'dust', 'dust'), ('zartbitter', 'snow', 'snow'), ('maskenball', 'none', 'none')]) {
       final d = await PartyDaten.laden(rootBundle, fall: akte);
       final s = DiaSession(d, d.diashow!);
       addTearDown(s.dispose);

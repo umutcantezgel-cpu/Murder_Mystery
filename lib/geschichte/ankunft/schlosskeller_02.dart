@@ -25,11 +25,9 @@ class AnkunftZweiMinuten extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 2, klang: () => Klang.instanz.spiele('lampen_an', varianten: 1, laut: 0.6), tat: Tat.tippen((l) => l.ankunft_sk2_blinzeln, Icons.visibility_outlined, mal: 3, ab: 1, pause: 0.6, klang: (_) => Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.25))),
     Augenblick(zeile: 1, nach: 2.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_sk2_erinnern, Icons.photo_camera_outlined, mal: 3, ab: 0.6, pause: 1.3, klang: (n) {
       Klang.instanz.spiele('foto', varianten: 1, laut: 0.4);
-      Klang.instanz.spiele(const ['schalter', 'hand_porzellan', 'schritt_holz'][(n - 1).clamp(0, 2)], varianten: 2, laut: 0.6, nach: const Duration(milliseconds: 350));
+      Klang.instanz.einmal(const ['szene_rueckblick_1', 'szene_rueckblick_2', 'szene_rueckblick_3'][(n - 1).clamp(0, 2)], laut: 0.8, nach: const Duration(milliseconds: 300));
     })),
-    Augenblick(zeile: 2, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_sk2_schimpfen, Icons.hearing_rounded, dauer: 4.6, ab: 0.8, klang: (n) {
-      if (n % 5 == 1) Klang.instanz.spiele('eigen_raeusper', varianten: 1, laut: 0.45, tonhoehe: 0.8 + 0.04 * n);
-    })),
+    Augenblick(zeile: 2, nach: 2, schnitt: true, klang: () => Klang.instanz.einmal('szene_schimpft', laut: 0.9), tat: Tat.halten((l) => l.ankunft_sk2_schimpfen, Icons.hearing_rounded, dauer: 4.6, ab: 0.8)),
     Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_sk2_reinhoeren, Icons.headphones_rounded, dauer: 4, ab: 0.8, klang: (n) {
       if (n == 1) Klang.instanz.spiele('ankunft_party', laut: 0.35);
     })),

@@ -318,3 +318,45 @@ Partitur zartbitterSpur() {
   p.stimme('spachtel', klang: besenKreis, pegel: -35, hall: 0.12, lage: -0.4, locker: 0.01, kette: [() => Filter.hoch(1500)]).muster('4...3...', takt: 9, anzahl: 32);
   return p;
 }
+
+/// Letzter Tanz 1764 „Auf Strümpfen über Marmor“ in g-Moll: Die Schuhe trägt man in der Hand. Cembalo und Fagott spielen
+/// Verstecken, die Mandoline verrät sie beide, und irgendwo schlägt ein Pfau ein Rad.
+Partitur maskenballSpur() {
+  final p = Partitur(tempo: 112, zaehler: 4, takte: 40, raum: Raum.zimmer, samen: 583, glanz: 0.6);
+  const gang = 'G2:.5 r:.5 D3:.5 r:.5 G2:.5 r:.5 Bb2:.5 r:.5 | F#2:.5 r:.5 D3:.5 r:.5 F#2:.5 r:.5 A2:.5 r:.5 | F2:.5 r:.5 Bb2:.5 r:.5 F2:.5 r:.5 D2:.5 r:.5 | E2:.5 r:.5 Bb2:.5 r:.5 E2:.5 r:.5 G2:.5 r:.5 | '
+      'Eb2:.5 r:.5 Bb2:.5 r:.5 Eb2:.5 r:.5 G2:.5 r:.5 | D2:.5 r:.5 G2:.5 r:.5 Bb2:.5 r:.5 G2:.5 r:.5 | C3:.5 r:.5 G2:.5 r:.5 A2:.5 r:.5 Eb2:.5 r:.5 | D2:.5 r:.5 A2:.5 r:.5 D2:1 r:1 |';
+  const gangB = 'G2:.5 r:.5 D3:.5 r:.5 G2:.5 r:.5 B2:.5 r:.5 | F#2:.5 r:.5 D3:.5 r:.5 A2:.5 r:.5 F#2:.5 r:.5 | E2:.5 r:.5 B2:.5 r:.5 G2:.5 r:.5 E2:.5 r:.5 | C3:.5 r:.5 G2:.5 r:.5 Eb2:.5 r:.5 C2:.5 r:.5 | '
+      'D2:.5 r:.5 G2:.5 r:.5 B2:.5 r:.5 D3:.5 r:.5 | E2:.5 r:.5 G2:.5 r:.5 A2:.5 r:.5 C#3:.5 r:.5 | D3:.5 r:.5 A2:.5 r:.5 F#2:.5 r:.5 A2:.5 r:.5 | D2:.5 r:.5 F#2:.5 r:.5 A2:1 r:1 |';
+  final bass = p.stimme('bass', klang: pizzicato, pegel: -24.5, hall: 0.14, locker: 0.006);
+  for (final (t, g) in const [(1, gang), (9, gang), (17, gangB), (25, gang), (33, gang)]) {
+    bass.spiele(g, takt: t, v: 0.58);
+  }
+  const akk = 'G3+Bb3+D4 F#3+A3+D4 F3+Bb3+D4 E3+Bb3+D4 G3+Bb3+Eb4 G3+Bb3+D4 A3+C4+Eb4 F#3+A3+D4';
+  const akkB = 'G3+B3+D4 F#3+A3+D4 G3+B3+E4 G3+C4+Eb4 G3+B3+D4 G3+C#4+E4 F#3+A3+D4 F#3+C4+D4';
+  final harfe_ = p.stimme('harfe', klang: harfe, pegel: -28, hall: 0.18, lage: -0.3, locker: 0.006);
+  for (final (t, a) in const [(9, akk), (17, akkB), (25, akk), (33, akk)]) {
+    harfe_.begleite(a, const ['1:.35 3:.35'], takt: t, v: 0.44);
+  }
+  // Einer trippelt, einer wartet, bis er damit fertig ist.
+  const trippelt = 'r:.5 G4:.25 Bb4:.25 D5:.5 r:.5 Bb4:.5 r:1.5 | r:4 | r:.5 F4:.25 Bb4:.25 D5:.5 r:.5 F5:.5 r:1.5 | r:4 | r:.5 G4:.25 Bb4:.25 Eb5:.5 r:.5 Bb4:.5 r:1.5 | r:4 | r:.5 Eb5:.25 C5:.25 A4:.5 r:.5 G4:.5 r:1.5 | F#4:.25 A4:.25 D5:.5 r:3 |';
+  const wartet = 'r:4 | r:.5 D3:.25 F#3:.25 A3:.5 r:.5 D3:.5 r:1.5 | r:4 | r:.5 E3:.25 G3:.25 Bb3:.5 r:.5 D3:.5 r:1.5 | r:4 | r:.5 D3:.25 G3:.25 Bb3:.5 r:.5 G3:.5 r:1.5 | r:4 | r:2 A3:.5 F#3:.5 D3:.5 r:.5 |';
+  p.stimme('cembalo', klang: cembalo, pegel: -27.5, hall: 0.18, lage: 0.35, locker: 0.006)
+    ..spiele(trippelt, um: 12, v: 0.5)
+    ..spiele(trippelt, takt: 9, um: 12, v: 0.44)
+    ..spiele(trippelt, takt: 33, um: 12, v: 0.5);
+  p.stimme('fagott', linie: LinienArt.fagott, pegel: -24.5, hall: 0.18, lage: -0.25, locker: 0.008)
+    ..spiele(wartet, v: 0.56)
+    ..spiele(wartet, takt: 9, v: 0.5)
+    ..spiele(wartet, takt: 33, v: 0.54);
+  // Das Sonnentrio, in vier Viertel geschmuggelt.
+  p.stimme('mandoline', klang: mandoline, pegel: -23.5, hall: 0.2, lage: 0.12, locker: 0.01)
+    .spiele('B4:1 D5:1 G5:1.5 r:.5 | F#5:1 E5:.5 D5:.5 A4:1 r:1 | G5:1 F#5:.5 E5:.5 B4:1 r:1 | Eb5:1 D5:.5 C5:.5 G4:1 r:1 | B4:1 D5:1 G5:1.5 r:.5 | E5:1 C#5:.5 E5:.5 A5:1 r:1 | F#5:1 E5:.5 D5:.5 C#5:.5 D5:.5 r:1 | C5:.5 A4:.5 F#4:1 D4:1 r:1 |', takt: 17, v: 0.54);
+  p.stimme('floete', linie: LinienArt.altflote, pegel: -24, hall: 0.24, lage: 0.1, locker: 0.012)
+    .spiele('G4:.5 A4:.5 Bb4:1 F#4:.9@.7 r:.1 D5:1 | D5:.5 C5:.5 A4:1 F#4:1 r:1 | F4:.5 Bb4:.5 D5:1 Bb4:1 r:1 | Bb4:1 G4:.5 E4:.5 D4:1 r:1 | G4:.5 Bb4:.5 Eb5:1 Bb4:1 G4:1 | D5:.5 C5:.5 Bb4:1 G4:1 r:1 | C5:1 A4:.5 C5:.5 Eb5:1 r:1 | D5:1 C5:.5 A4:.5 F#4:1 r:1 |', takt: 25, v: 0.56);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -30, hall: 0.26, lage: 0.05)
+    ..begleite(akkB, const ['0:3.8'], takt: 17, v: 0.4)
+    ..begleite(akk, const ['0:3.8'], takt: 25, v: 0.42);
+  p.stimme('klick', klang: randschlag, pegel: -36, hall: 0.1, lage: 0.45, locker: 0.006, kette: [() => Filter.hoch(1600)]).muster('..4...4...4.3.4.', anzahl: 40, ton: 'A6');
+  p.stimme('schellen', klang: schellen, pegel: -38, hall: 0.14, lage: -0.4, locker: 0.006).muster('........3.......', takt: 9, anzahl: 32);
+  return p;
+}

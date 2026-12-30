@@ -1897,6 +1897,10 @@
     "bericht"
    ],
    "titel": "Halb neun",
+   "zu": [
+    20.5,
+    17.5
+   ],
    "personen": {
     "frank": [
      20.5,

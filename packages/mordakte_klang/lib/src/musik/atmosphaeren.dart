@@ -17,6 +17,7 @@ part 'haus.dart';
 part 'orte.dart';
 part 'herbst.dart';
 part 'martin.dart';
+part 'palazzo.dart';
 part 'schokohaus.dart';
 part 'schokolade.dart';
 part 'schule.dart';
@@ -39,6 +40,9 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_garten': atmoGarten,
   'atmo_wueste': atmoWueste,
   'atmo_schokolade': atmoSchokolade,
+  'atmo_palazzo': atmoPalazzo,
+  'atmo_kanal': atmoKanal,
+  'atmo_hochwasser': atmoHochwasser,
   'atmo_schokotag': atmoSchokotag,
   'atmo_schokonacht': atmoSchokonacht,
   'atmo_schokonebel': atmoSchokonebel,
@@ -142,6 +146,8 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_dampfersaal': atmoDampfersaal,
   'atmo_dampfersturm': () => atmoDampfersaal(sturm: true),
   'atmo_dampfernebel': () => atmoDampfersaal(nebel: true),
+  'atmo_omakueche': atmoOmakueche,
+  'atmo_schlafhaus': atmoSchlafhaus,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

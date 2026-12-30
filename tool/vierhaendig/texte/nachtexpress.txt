@@ -1,0 +1,74 @@
+# Brandts zweites Dienstbuch. Ein Jahr später. Sie kennen sich jetzt, und sie kommen der Sache näher, ohne es zu wollen.
+
+[nachtexpress_01 | crate_10_1 | tragen 1 | conductor]
+name: Die Kiste im Gepäckwagen | The Crate in the Luggage Van
+anlass: Die Kiste muss hinüber auf die andere Seite, sonst neigt sich der Wagen, sagt Huber. Obendrauf steht eine Vase für eine Tante in Paris. Einer trägt, einer sagt, wo es wackelt. | The crate has to go over to the other side, or the van will lean, says Huber. On top is a vase for an aunt in Paris. One of you carries, the other says where it wobbles.
+L: Brandt hat Schnupfen und fährt trotzdem in den Urlaub. | Brandt has a cold and goes on holiday all the same.
+M: Man wird immer im Urlaub krank. Vorher hat man keine Zeit. | One always falls ill on holiday. Before that there is no time.
+L: Ich war noch nie krank. | I have never been ill.
+M: Sehen Sie. | There you are.
+
+[nachtexpress_02 | bed_20_1 | klopfen 1 | doctor]
+name: Die Türen im Schlafwagen | The Doors in the Sleeping Car
+anlass: Um halb sieben schlafen die meisten noch, und reden ist auf dem Gang verboten. Hinter einer Tür ist jemand wach und antwortet auf Klopfzeichen. Einer kennt den Rhythmus, einer findet die Tür. | At half past six most people are still asleep, and talking in the corridor is not allowed. Behind one door somebody is awake and answers to a knock. One of you knows the rhythm, the other finds the door.
+M: Er war immer pünktlich. Und eines Morgens bleibt der Stuhl leer. | He was always on time. And one morning the chair stays empty.
+L: Der Koch hat das Ei trotzdem hingestellt. | The cook put the egg out all the same.
+M: Das würde ich mit Ihrer Tasse auch tun. Jahrelang. | I would do that with your cup, too. For years.
+L: Dann aber bitte ohne Milch. | Without milk, then, please.
+
+[nachtexpress_03 | sofa_salon | lampe 1 | student]
+name: Unter dem Sofa im Salonwagen | Under the Sofa in the Saloon Car
+anlass: An der Lampe im Salonwagen hingen Glasperlen, bis der Zug so plötzlich stehen blieb. Jetzt liegen sie unter dem Sofa, zwischen ein paar Glöckchen. Einer leuchtet, einer liest auf. | There were glass beads on the lamp in the saloon car, until the train stopped so suddenly. Now they are under the sofa, in among a few little bells. One of you holds the light, the other picks up.
+L: Zwei Leute verstecken etwas, und beide sind sehr schlecht darin. | Two people are hiding something, and both are very bad at it.
+M: Man kann auch sehr gut darin sein. | One can also be very good at it.
+L: Davon habe ich gehört. | So I have heard.
+M: Heute gibt es Streuselkuchen. | There is crumble cake today.
+
+[nachtexpress_04 | schrankkoffer_gepaeck | safe 1 | watchmaker]
+name: Der Schrankkoffer mit dem Zahlenrad | The Wardrobe Trunk with the Dial
+anlass: Das Schloss an diesem Koffer hat Brändli selbst gebaut, und niemand bekommt es auf. Er selbst auch nicht, der Zettel liegt nämlich drin. Einer horcht, einer dreht. | Brändli built the lock on this trunk himself, and nobody can open it. Neither can he, because the note is inside. One of you listens, the other turns.
+L: Eine Uhr, die man im Dunkeln lesen kann. Die hätte ich gern. | A clock that can be read in the dark. I should like one of those.
+M: Wozu? Sie kommen immer um acht. | What for? You always arrive at eight.
+L: Damit ich weiß, wie lange ich schon warte. | So that I know how long I have been waiting.
+M: Das möchte man manchmal lieber nicht wissen. | Sometimes one would rather not know.
+
+[nachtexpress_05 | sortierpult_gepaeck | foto 1 | conductor]
+name: Das Sortierpult nach Vorschrift | The Sorting Desk by the Rules
+anlass: Für dieses Pult gibt es ein amtliches Foto, auf dem jeder Stempel an seinem Platz steht. In Wirklichkeit steht keiner mehr dort. Wenn Nagl zurückkommt, sieht er das zuerst. | There is an official photograph of this desk, with every stamp in its place. In reality none of them is there any more. When Nagl comes back, that will be the first thing he sees.
+L: Briefe, die geschrieben und nie abgeschickt wurden. | Letters that were written and never sent.
+M: Manche schreibt man nur, damit sie geschrieben sind. | Some are only written so that they have been written.
+L: Die dritte Schublade in Ihrem Tisch klemmt. | The third drawer of your desk sticks.
+M: Ja. Das soll sie. | Yes. It is meant to.
+L: Dann repariere ich sie nicht. | Then I shan’t repair it.
+
+[nachtexpress_06 | klavier_salon | plan 1 | conductor]
+name: Zehn Schritte im dunklen Salonwagen | Ten Steps in the Dark Saloon Car
+anlass: Das Licht ist aus, und alle lauschen. Huber kennt in diesem Wagen jedes Brett, das knarrt, und hat sie angekreuzt. Einer hat den Plan, einer hat Socken an. | The lights are out, and everyone is listening. Huber knows every board in this car that creaks, and he has marked them. One of you has the plan, the other is in socks.
+L: Brandt muss Brandt verhören. | Brandt has to question Brandt.
+M: Und? Hat Brandt gestanden? | Well? Did Brandt confess?
+L: Brandt hat geschlafen. | Brandt was asleep.
+M: Eine sehr gute Ausrede. Die merke ich mir. | A very good excuse. I must remember that one.
+
+[nachtexpress_07 | crate_3_4 | schluessel 2 | nagl]
+name: Die Postkiste mit zwei Schlössern | The Mail Chest with Two Locks
+anlass: Den einen Schlüssel hat die Post, den anderen die Bahn, und die beiden trauen sich seit vierzig Jahren nicht. Gedreht wird gleichzeitig. Nagl zählt mit. | The post office has one key and the railway has the other, and the two haven’t trusted each other for forty years. Both must be turned at once. Nagl counts.
+M: Fünf Leute gestehen etwas, das sie nicht getan haben. | Five people confess to something they didn’t do.
+L: Das geht offenbar leicht. | It seems to come easily.
+M: Ja. Schwer ist nur das andere. | Yes. Only the other sort is hard.
+L: Der Kaffee ist gut. | The coffee is good.
+
+[nachtexpress_08 | cabinet_1_1 | schmiere 2 | student]
+name: Der Schrank im Postwagen | The Cupboard in the Mail Van
+anlass: In einer dieser Schubladen steckt ein Durchschlag, den keiner vermissen soll. Huber geht mit der Laterne durch den Zug und wundert sich heute über alles. Einer steht Schmiere, einer sucht. | In one of these drawers is a carbon copy that nobody is supposed to miss. Huber is walking through the train with his lantern, and today everything puzzles him. One of you keeps watch, the other searches.
+L: Greta beantwortet jede Frage. Man muss sie nur stellen. | Greta answers every question. One only has to ask it.
+M: Dann stellen Sie doch eine. | Then do ask one.
+L: Möchten Sie noch Kaffee, Marlies? | Would you like some more coffee, Marlies?
+M: Ja, danke. Die andere hätte ich auch genommen. | Yes, thank you. I would have taken the other one, too.
+
+[nachtexpress_09 | fenster_schirme | seil 2 | conductor]
+name: Der Koffer am Seil | The Suitcase on the Rope
+anlass: Die Treppen in der Passage sind so schmal, dass Koffer hier außen am Haus hinaufgehen. Huber hilft gern, er hebt seit dreißig Jahren Gepäck. Wenn ein Laden aufgeht, hängt man still. | The stairs in the arcade are so narrow that suitcases go up the outside of the house. Huber is glad to help, he has been lifting luggage for thirty years. If a shutter opens, one hangs still.
+L: Drei Wörter haben gefehlt. Brandt hat sie zu Fuß gebracht, durch den Schnee. | Three words were missing. Brandt delivered them on foot, through the snow.
+M: Für drei Wörter. | For three words.
+L: Für drei Wörter ginge ich auch los. | For three words I would set off, too.
+M: Dann nehmen Sie den Schal mit. | Then take your scarf.

@@ -1218,10 +1218,10 @@
     ],
     "funde": [
      {
-      "was": "zettel",
+      "was": "preisschild",
       "x": 62,
       "y": 26,
-      "gross": 0.7,
+      "gross": 0.8,
       "sicht": "lupe",
       "id": "schild",
       "name": "Ein Preisschild",

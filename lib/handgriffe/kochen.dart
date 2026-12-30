@@ -111,6 +111,9 @@ class _KochenState extends HandgriffZustand<Kochen> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _maus;
 
   @override
@@ -652,7 +655,7 @@ class _Maler extends CustomPainter {
       final d = z._dinge.where((d) => d.schritt == g && !d.verbraucht).firstOrNull;
       d == null || spiel.offen > 0 ? maleTippRing(c, p.topf, t, r: 16 * m) : maleTippRing(c, d.ort, t, r: 10 * m);
     }
-    if (z.zeigerSichtbar && !spiel.geschafft && z._haelt == null) maleZeiger(c, z._maus);
+    if (z.zeigerSichtbar && !spiel.geschafft && z._haelt == null) maleZeiger(c, z._maus, an: z.dingBei(z._maus) != null);
     Kochbild.traenen(c, z.flaeche, spiel.traenen * (z._schnitt == null ? 0.7 : 1), tr);
     maleEffekte(c, z.effekte, t);
     c.restore();

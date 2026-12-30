@@ -5217,10 +5217,10 @@
        ],
        "funde": [
         {
-         "was": "zettel",
+         "was": "pappwolke",
          "x": 36,
          "y": 38,
-         "gross": 1.3,
+         "gross": 0.9,
          "farbe": "d8e2ea",
          "id": "wolke_sonntag",
          "name": "Eine Regenwolke aus Pappe",
@@ -5237,11 +5237,10 @@
          "text": "„Sehr geehrter Herr Sonntag, bitte hören Sie auf“. Er hat sie glatt gestrichen, sehr oft."
         },
         {
-         "was": "knopf",
+         "was": "sonnenanhaenger",
          "x": 20,
          "y": 76,
-         "gross": 0.8,
-         "farbe": "e8b830",
+         "gross": 0.5,
          "sicht": "lupe",
          "id": "sonne_klein",
          "name": "Eine winzige gelbe Sonne",
@@ -5411,11 +5410,10 @@
          "text": "Drin liegt ein halber Keks. „Für unterwegs“ steht auf dem Deckel. Die andere Hälfte war dann wohl doch zu gut."
         },
         {
-         "was": "zettel",
+         "was": "hundebild",
          "x": 26,
          "y": 68,
-         "gross": 1.5,
-         "farbe": "cfe3f2",
+         "gross": 0.96,
          "dreh": -10,
          "sicht": "pinsel",
          "id": "bild_pfote",
@@ -6374,10 +6372,10 @@
          "text": "„Für den ersten Mai: zwei Eier, weich. Niemand auf der Welt kann das so wie Sie.“"
         },
         {
-         "was": "zettel",
+         "was": "notenzettel",
          "x": 84,
          "y": 22,
-         "gross": 0.8,
+         "gross": 0.65,
          "sicht": "lupe",
          "id": "bleistift_amsel",
          "name": "Drei Takte Noten, winzig",
@@ -6567,19 +6565,19 @@
        ],
        "funde": [
         {
-         "was": "muenze",
+         "was": "muenzreihe",
          "x": 44,
          "y": 40,
-         "gross": 1.0,
+         "gross": 0.65,
          "id": "muenzen",
          "name": "Drei Münzen, der Größe nach",
          "text": "Sie stecken in einer Ritze. „Für Himbeer“ hat jemand mit Kreide daneben geschrieben."
         },
         {
-         "was": "stiftstummel",
+         "was": "kreide",
          "x": 68,
          "y": 60,
-         "gross": 1.4,
+         "gross": 1.1,
          "farbe": "f0ead8",
          "id": "kreidewagen",
          "name": "Ein Stück Kreide",
@@ -6774,10 +6772,10 @@
        ],
        "funde": [
         {
-         "was": "muenze",
+         "was": "muenzturm",
          "x": 56,
          "y": 58,
-         "gross": 1.0,
+         "gross": 0.8,
          "id": "muenzen_telefon",
          "name": "Ein Türmchen aus Münzen",
          "text": "Ein Zettel klemmt darunter: „Für das Telefon. Sobald ich lache.“"
@@ -7139,10 +7137,10 @@
          "text": "Tiefes Profil, ganz neu. Sie hat gute Stiefel. Er hat dafür gesorgt."
         },
         {
-         "was": "zettel",
+         "was": "schuhumriss",
          "x": 78,
          "y": 34,
-         "gross": 0.9,
+         "gross": 0.62,
          "sicht": "lupe",
          "id": "kreidezahl",
          "name": "Ein Zettel mit einem Umriss",

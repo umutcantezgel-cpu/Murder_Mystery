@@ -1,0 +1,96 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Kommissar ein Kostümtipp, drei Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "tazio",
+      "kostuem": "Blauer Frack oder blaue Jacke, weißer Spitzenkragen",
+      "auftritt": [
+        "Steh immer auf den Zehenspitzen",
+        "Zähl beim Reden leise bis drei",
+        "Lob jeden für seine Haltung"
+      ],
+      "satz": "Kinn hoch, der Rest kommt nach."
+    },
+    {
+      "figur": "fiammetta",
+      "kostuem": "Rotes Kleid, Schürze mit Taschen, Pinsel im Haar",
+      "auftritt": [
+        "Nimm mit den Händen Maß",
+        "Kneif ein Auge zu",
+        "Lach laut über wichtige Leute"
+      ],
+      "satz": "Dieses Gesicht steht dir gut."
+    },
+    {
+      "figur": "nico",
+      "kostuem": "Grüne Jacke, Ringelhemd, rotes Halstuch",
+      "auftritt": [
+        "Sing immer dieselbe Zeile",
+        "Rudere beim Erzählen mit den Armen",
+        "Hilf jedem beim Aufstehen"
+      ],
+      "satz": "Bitte sitzen bleiben, dann bleiben wir Freunde."
+    },
+    {
+      "figur": "ginevra",
+      "kostuem": "Lila Kleid, Federn im Haar, Tintenflecken",
+      "auftritt": [
+        "Schreib heimlich gute Sätze mit",
+        "Bleib mitten im Satz stehen",
+        "Bitte um Wiederholung"
+      ],
+      "satz": "Das merke ich mir für später."
+    },
+    {
+      "figur": "bettina",
+      "kostuem": "Rosa Kleid, weiße Haube, Mehl im Gesicht",
+      "auftritt": [
+        "Biete jedem etwas zu essen an",
+        "Gib dem Gebäck Namen",
+        "Sing, wenn du dich allein fühlst"
+      ],
+      "satz": "Nehmen Sie den, der heißt Umberto."
+    },
+    {
+      "figur": "oreste",
+      "kostuem": "Schwarzer Mantel, breiter Hut, Maske mit Schnabel",
+      "auftritt": [
+        "Klopf allen sanft auf den Rücken",
+        "Fühl auch Möbeln den Puls",
+        "Verschenk Möhren"
+      ],
+      "satz": "Das heilt von allein, mit einem Keks."
+    },
+    {
+      "figur": "eusebio",
+      "kostuem": "Graue Jacke, weiße Handschuhe, langer Stab",
+      "auftritt": [
+        "Melde jeden mit lauter Stimme an",
+        "Verbeug dich knapp daneben",
+        "Lausch, bevor du antwortest"
+      ],
+      "satz": "Ich habe Sie schon kommen hören."
+    },
+    {
+      "figur": "aurora",
+      "kostuem": "Orangefarbenes Kleid, weiter Rock, großer Fächer",
+      "auftritt": [
+        "Betritt den Raum zweimal",
+        "Sag zu jedem mein Schatz",
+        "Warte nach jedem Satz auf Beifall"
+      ],
+      "satz": "Danke, danke, bitte setzen Sie sich."
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Heller Mantel, Dreispitz mit Papierblume, Notizbuch",
+      "auftritt": [
+        "Schau verwundert in jeden Spiegel",
+        "Schüttle ab und zu einen Fuß",
+        "Frag freundlich noch einmal nach"
+      ],
+      "satz": "Verzeihung, ich bin nur auf der Durchreise."
+    }
+  ]
+}

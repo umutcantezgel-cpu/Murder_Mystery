@@ -237,12 +237,12 @@ $ streu: ["kiesel", "zweig"]
 $ menge: 10
 +ding was=blatt x=30 y=26 gross=1.2
 +ding was=erdklumpen x=60 y=54 gross=1.2 lose=ja ueber=hut
-+fund hut was=knopf x=60 y=54 gross=1.0 farbe=C0282D sicht=pinsel
++fund hut was=fingerhut x=60 y=54 gross=1.0 farbe=C0282D sicht=pinsel
 # Etwas Rotes
 = Something red
 Klein, rund und hohl. Erst denkst du an eine Knospe.
 = Small, round and hollow. At first you think it is a bud.
-+fund schild was=zettel x=26 y=70 gross=1.0 sicht=offen
++fund schild was=pflanzschild x=26 y=70 gross=0.75 sicht=offen
 # Das schiefe Schild
 = The crooked sign
 Auf der Rückseite steht in sehr gerader Schrift: „Mag morgens Sonne und wenn man mit ihr redet.“

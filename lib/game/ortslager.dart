@@ -20,6 +20,12 @@ abstract final class Ortslager {
 
   static final _abdruecke = Expando<String>();
 
+  /// Orte, die gerade eine Seite zeigt, und wie viele andere sie sich davon geliehen haben ([leihe]).
+  static final Map<StaticScene, int> _draussen = Map.identity();
+
+  /// Deren Seite ist schon fertig damit, aber noch leiht jemand.
+  static final Set<StaticScene> _abzugeben = Set.identity();
+
   /// Ein Abend beginnt. Zu jedem Aufruf gehört ein [schliesse].
   static void oeffne() => _offen++;
 
@@ -63,11 +69,36 @@ abstract final class Ortslager {
       ort = bauen();
     }
     _gezeigt.update(_abdruck(s), (n) => n + 1, ifAbsent: () => 1);
+    _draussen[ort] = 0;
     return ort;
+  }
+
+  /// Den Ort, den die Seite darunter gerade zeigt, falls es derselbe ist wie [s]: Eine Aufgabe, die über einem Kapitel
+  /// aufgeht, spielt im selben Haus. Ein zweites zu bauen dauerte im Browser sechs Sekunden und warf dafür das erste aus
+  /// dem Speicher. Das Wetter darf ein anderes sein. Zu jedem geliehenen Ort gehört ein [bringe].
+  static StaticScene? leihe(ScenarioDef s, double aufloesung) {
+    for (final ort in _draussen.keys) {
+      if (_abzugeben.contains(ort) || _abdruck(ort.scenario) != _abdruck(s) && _abdruck(ort.scenario) != _abdruck(s.ohneWetter())) continue;
+      if ((ort.bogenAufloesung / aufloesung - 1).abs() >= 0.2) continue;
+      _draussen[ort] = _draussen[ort]! + 1;
+      return ort;
+    }
+    return null;
+  }
+
+  static void bringe(StaticScene ort) {
+    ort.fremdeTueren = true;
+    _draussen[ort] = _draussen[ort]! - 1;
+    if (_draussen[ort] == 0 && _abzugeben.remove(ort)) gib(ort);
   }
 
   /// Eine Seite ist fertig mit [ort]. Ohne laufenden Abend wird er gleich weggeworfen, nur im Browser nicht.
   static void gib(StaticScene ort) {
+    if ((_draussen[ort] ?? 0) > 0) {
+      _abzugeben.add(ort);
+      return;
+    }
+    _draussen.remove(ort);
     final wer = _abdruck(ort.scenario), n = (_gezeigt[wer] ?? 1) - 1;
     n > 0 ? _gezeigt[wer] = n : _gezeigt.remove(wer);
     if (_offen == 0 && !Schonung.an) return ort.dispose();

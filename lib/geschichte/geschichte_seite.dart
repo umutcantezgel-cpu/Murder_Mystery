@@ -136,7 +136,7 @@ class _Leinwand extends StatelessWidget {
     final l = L.of(context);
     final g = MediaQuery.sizeOf(context);
     final f = MFarben.von(context);
-    final rand = (g.width * 0.035).clamp(28.0, 72.0);
+    final rand = (g.width * 0.035).clamp(28.0, 72.0), platz = g.width / MediaQuery.textScalerOf(context).scale(1);
     final karte = math.min((g.width - 2 * rand) / s.g.teile.length - 16, g.height * 0.145).clamp(76.0, 150.0);
     final streifen = _Teilreihe.hoehe(karte);
     return MHintergrund(
@@ -178,8 +178,8 @@ class _Leinwand extends StatelessWidget {
                       ..._Faecher.alle(l),
                       (l.gemeinsam_titel, Icons.group_outlined, Routes.gemeinsam),
                     ])
-                      // Im schmalen Fenster und bei großer Schrift genügt das Zeichen.
-                      MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) >= 1260
+                      // Im schmalen Fenster und bei großer Schrift genügt das Zeichen, dazwischen nur bei den letzten beiden.
+                      platz >= 1460 || platz >= 1260 && wohin != Routes.geschichteAbzeichen && wohin != Routes.gemeinsam
                           ? MKnopf(text: text, art: MKnopfArt.leise, icon: zeichen, onPressed: () => context.go(wohin))
                           : IconButton(tooltip: text, icon: Icon(zeichen, color: f.papier), onPressed: () => context.go(wohin)),
                     const VollbildKnopf(),
@@ -687,6 +687,7 @@ class _Faecher extends StatelessWidget {
         (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
         (l.wege_titel, Icons.alt_route_rounded, Routes.geschichteWege),
         (l.asservate_titel, Icons.inventory_2_outlined, Routes.geschichteAsservate),
+        (l.haende_sammlung, Icons.edit_note_rounded, Routes.geschichteRand),
         (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
       ];
 
@@ -721,7 +722,7 @@ class _Faecher extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s8),
             child: Row(children: [
-              for (var j = i; j < i + spalten; j++) ...[if (j > i) const SizedBox(width: MMass.s8), Expanded(child: fach(faecher[j]))],
+              for (var j = i; j < i + spalten; j++) ...[if (j > i) const SizedBox(width: MMass.s8), if (j < faecher.length) Expanded(child: fach(faecher[j]))],
             ]),
           ),
       ],

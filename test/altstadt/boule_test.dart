@@ -225,6 +225,8 @@ void main() {
     await p.tippe('boule-kugeln-sterne');
     final neu = Stadtstand.ausJson((jsonDecode(jsonEncode(p.seite.leben!.stand.toJson())) as Map).cast()).boule;
     expect((neu.kunst.length, neu.kugeln), (12, Kugelart.sterne));
+    // Nach dem letzten Satz kommt die Musik erst nach einer Weile zurück.
+    await t.pump(const Duration(seconds: 1));
   });
 
   test('Die Gegner werfen verschieden gut, und jeder hat etwas zu sagen', () {

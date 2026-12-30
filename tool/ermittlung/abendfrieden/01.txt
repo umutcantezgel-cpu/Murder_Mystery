@@ -660,7 +660,7 @@ Innen steht: „Gisela, wächst von allein.“ Alfred hatte offenbar Humor.
 = A pear pip
 Er hat schon ein winziges Schwänzchen. Hier will noch einer groß werden.
 = It already has a tiny tail. Here’s another one that wants to grow up.
-+fund schild was=zettel x=78 y=76 gross=0.5 sicht=lupe noetig=nein
++fund schild was=strichcode x=78 y=76 gross=0.8 sicht=lupe noetig=nein
 # Ein Fitzel Papier mit Strichen
 = A scrap of paper with stripes
 Schwarze Striche, mal dick, mal dünn. So etwas klebt sonst auf Joghurt.

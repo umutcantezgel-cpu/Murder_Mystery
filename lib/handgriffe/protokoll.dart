@@ -552,6 +552,7 @@ class _ProtokollState extends HandgriffZustand<Protokolltippen> {
       onZurueck: widget.onZurueck,
       onTipp: s.geschafft || s.selbst ? null : _tipp,
       onTaste: _taste,
+      tasten: [HandgriffTaste(l.handgriff_tasten_tippen, taste: 'A–Z', pad: 'A')],
       meldungUnten: g.height > g.width * 0.9 ? null : Protokollplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_protokoll_hilfe)),
       fertig: s.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('protokoll-fertig')) : null,
