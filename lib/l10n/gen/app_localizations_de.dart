@@ -17595,6 +17595,67 @@ class LDe extends L {
   String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
 
   @override
+  String get ohr_plan =>
+      'Der Raum von oben. Tippe auf das Feld, in dem es war.';
+
+  @override
+  String ohr_plan_feld(int r, int c) {
+    return 'Reihe $r, Feld $c';
+  }
+
+  @override
+  String get ohr_tafel =>
+      'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.';
+
+  @override
+  String ohr_tafel_feld(String b, int r, int c) {
+    return '$b: Reihe $r, Platz $c';
+  }
+
+  @override
+  String get ohr_tafel_weg => 'Letzten Buchstaben löschen';
+
+  @override
+  String get ohr_verkehrt =>
+      'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.';
+
+  @override
+  String get ohr_ohneringe =>
+      'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.';
+
+  @override
+  String get ohr_brief => 'Ida, auf einer kleinen Spule aus Montevideo';
+
+  @override
+  String get ohr_ida => 'Ida';
+
+  @override
+  String get ohr_staffel_eins => 'Poldis acht Kisten';
+
+  @override
+  String get ohr_koffer => 'Ein Koffer voll Wien';
+
+  @override
+  String get ohr_koffer_text =>
+      'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.';
+
+  @override
+  String ohr_koffer_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stationen sind im Koffer',
+      one: 'Eine Station ist im Koffer',
+      zero: 'Der Koffer ist noch leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_koffer_fertig =>
+      'Inhalt: eine Stadt, gebraucht. Kein Handelswert.';
+
+  @override
   String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
 
   @override

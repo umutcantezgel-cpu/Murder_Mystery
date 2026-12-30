@@ -121,6 +121,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'zartbitter_nacht': zartbitterNacht,
   // Die große Geschichte
   'geschichte': geschichte,
+  'geschichte_auftakt': geschichteAuftakt,
   'verhoer': verhoer,
   'verhoer_schloss': verhoerSchloss,
   'verhoer_nacht': verhoerNacht,
@@ -235,6 +236,7 @@ final Map<String, Partitur Function()> musikKatalog = {
 /// Kurze Einsätze ohne Schleife (Dateiname ohne Endung → Partitur).
 final Map<String, Partitur Function()> stichKatalog = {
   'stich_auftakt': stichAuftakt,
+  'stich_titelbild': stichTitelbild,
   'stich_runde': stichRunde,
   'stich_fund': stichFund,
   'stich_enthuellung': stichEnthuellung,

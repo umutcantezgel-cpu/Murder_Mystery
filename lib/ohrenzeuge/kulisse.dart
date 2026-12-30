@@ -2,6 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+/// Kisten, die im Freien spielen: Himmel und Pflaster statt Wand und Dielen.
+const freiePlaetze = {
+  'regen': (Color(0xFF53687A), Color(0xFF6C6A6E)),
+  'markt': (Color(0xFF9CC3CF), Color(0xFF9A8B77)),
+  'prater': (Color(0xFF4D4A78), Color(0xFF7D6B52)),
+  'elf': (Color(0xFFC7B48E), Color(0xFF8F8069)),
+};
+
 /// Was an der Rückwand einer Kiste hängt. Zu sehen erst bei Licht; [sicht] blendet es ein.
 /// [wand] ist die Rückwand, ihre Unterkante der Boden.
 void maleKulisse(Canvas canvas, String kiste, Rect wand, double sicht) {

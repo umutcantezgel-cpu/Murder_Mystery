@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
+import 'package:mordakte_klang/mordakte_klang.dart' show musikSchichten;
 
 import '../geraet/stimmlager.dart';
 import '../party/sitzung.dart';
@@ -272,7 +273,7 @@ class Musikregie {
   Klangbild get _zuhause {
     final p = platte.value;
     if (p == null) return _spielteile.lastOrNull?.bild ?? klangDetektei;
-    return Klangbild(musik: p, zweispurig: akteKlang.containsKey(p), spannung: 0.5, atmosphaere: klangDetektei.atmosphaere);
+    return Klangbild(musik: p, zweispurig: akteKlang.containsKey(p), spannung: musikSchichten.containsKey(p) ? 1 : 0.5, atmosphaere: klangDetektei.atmosphaere);
   }
 
   /// Die offenen Spielteile außerhalb der Akten, der oberste zuletzt. Sie ersetzen die
@@ -294,10 +295,10 @@ class Musikregie {
     if (_besitzer == null && !identical(_bild, klangGast) && _bild != _zuhause) _stelle(_zuhause);
   }
 
-  /// Wie eng es im laufenden Spielteil wird, 0 bis 1: So laut ist seine zweite Spur.
+  /// Wie eng es im laufenden Spielteil wird, 0 bis 1: So laut ist seine zweite Spur, so viele seiner Schichten klingen.
   void spieldruck(double wert) {
-    if (_besitzer != null || !_bild.zweispurig || _bild.musik != _zuhause.musik) return;
-    Klang.instanz.musikSpielen(_bild.musik, zweispurig: true, pegel: _bild.pegel, spannung: wert, blende: const Duration(milliseconds: 1600));
+    if (_besitzer != null || !_bild.zweispurig && !musikSchichten.containsKey(_bild.musik) || _bild.musik != _zuhause.musik) return;
+    Klang.instanz.musikSpielen(_bild.musik, zweispurig: _bild.zweispurig, pegel: _bild.pegel, spannung: wert, blende: const Duration(milliseconds: 1600));
   }
 
   /// Legt in der Detektei eine Platte auf oder nimmt sie wieder herunter.

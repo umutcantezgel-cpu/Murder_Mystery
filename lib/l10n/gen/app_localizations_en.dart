@@ -17540,6 +17540,67 @@ class LEn extends L {
   String get handgriff_hausordnung_tage => 'Mon,Tue,Wed,Thu,Fri,Sat,Sun';
 
   @override
+  String get ohr_plan =>
+      'The room from above. Tap the square where it happened.';
+
+  @override
+  String ohr_plan_feld(int r, int c) {
+    return 'Row $r, square $c';
+  }
+
+  @override
+  String get ohr_tafel =>
+      'The knocking alphabet: first count the row, then the place in it. Two knocks and five knocks make a K.';
+
+  @override
+  String ohr_tafel_feld(String b, int r, int c) {
+    return '$b: row $r, place $c';
+  }
+
+  @override
+  String get ohr_tafel_weg => 'Delete the last letter';
+
+  @override
+  String get ohr_verkehrt =>
+      'Wound the wrong way round: the end comes first, and every sound runs backwards.';
+
+  @override
+  String get ohr_ohneringe =>
+      'This tape starts without rings. Listen to it the way Ida does.';
+
+  @override
+  String get ohr_brief => 'Ida, on a small reel from Montevideo';
+
+  @override
+  String get ohr_ida => 'Ida';
+
+  @override
+  String get ohr_staffel_eins => 'Poldi\'s Eight Boxes';
+
+  @override
+  String get ohr_koffer => 'A Suitcase Full of Vienna';
+
+  @override
+  String get ohr_koffer_text =>
+      'Ida Kornfeld is blind and has lived in Montevideo since 1938. Poldi is to record the way home for her, from the Westbahnhof to door number eleven. Customs wants a label for every tape. You write them.';
+
+  @override
+  String ohr_koffer_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stops are in the suitcase',
+      one: 'One stop is in the suitcase',
+      zero: 'The suitcase is still empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_koffer_fertig =>
+      'Contents: one city, used. No commercial value.';
+
+  @override
   String get handgriff_laufweg_auftrag =>
       'Tap out the route that sounds like this.';
 

@@ -116,6 +116,7 @@ const platten = [
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
   // Aus der langen Geschichte.
   Platte('geschichte', 'Die andere Hälfte', Color(0xFFB7A58C), kapitel: 'geschichte_01', rueckseite: 'Fünf Dienstbücher', rueckstueck: 'archiv', zugabe: 'Kopf über Papier', zugabestueck: 'raetsel'),
+  Platte('geschichte_auftakt', 'Fünf Laternen', Color(0xFF7C8FA6), kapitel: 'geschichte_01'),
   Platte('kontor', 'Wir schneiden nur', Color(0xFF6B7F8C), kapitel: 'geschichte_03', rueckseite: 'Das ganze Blatt', rueckstueck: 'gestaendnis'),
   Platte('museum', 'Guten Abend, Stopfpilz', Color(0xFFD8B24A), kapitel: 'geschichte_05'),
   Platte('paris', 'Dreißig Schritte Schnee', Color(0xFF9FB6CF), kapitel: 'nachtexpress_09'),

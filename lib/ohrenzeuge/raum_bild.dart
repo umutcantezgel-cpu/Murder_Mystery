@@ -90,6 +90,9 @@ Offset _punkt(Size g, double x, double y) {
 
 double _gross(double y) => 1 / (1 + 0.62 * y);
 
+/// Dasselbe eine Treppe höher: [h] von 0 (Boden) bis 1 (unter dem Dach).
+Offset _oben(Size g, double x, double y, double h) => _punkt(g, x, y).translate(0, -h * g.height * 0.52);
+
 class _BodenMaler extends CustomPainter {
   _BodenMaler(this.k, this.licht, this.f, this.schrift, this.richtung);
   final Kiste k;
@@ -100,14 +103,21 @@ class _BodenMaler extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size g) {
-    final wand = Color.lerp(const Color(0xFF0B0910), Color.lerp(f.nachtOben, const Color(0xFFE2B873), 0.32), licht)!;
-    final boden = Color.lerp(const Color(0xFF120E16), const Color(0xFF8A5E38), licht)!;
+    final platz = freiePlaetze[k.id];
+    final wand = Color.lerp(const Color(0xFF0B0910), platz?.$1 ?? Color.lerp(f.nachtOben, const Color(0xFFE2B873), 0.32), licht)!;
+    final boden = Color.lerp(const Color(0xFF120E16), platz?.$2 ?? const Color(0xFF8A5E38), licht)!;
     canvas.drawRect(Offset.zero & g, Paint()..color = wand);
     final hl = _punkt(g, -1.04, 1), hr = _punkt(g, 1.04, 1), vl = _punkt(g, -1.14, -0.12), vr = _punkt(g, 1.14, -0.12);
     final flaeche = Path()..addPolygon([hl, hr, vr, vl], true);
     maleKulisse(canvas, k.id, Rect.fromLTRB(hl.dx, 0, hr.dx, hl.dy), licht);
     // Die Seitenwände liegen im Schatten, die Lampe hängt in der Mitte.
-    for (final (h, v) in [(hl, vl), (hr, vr)]) {
+    if (platz != null) {
+      // Im Freien geht der Boden links und rechts einfach weiter.
+      canvas.drawRect(Rect.fromLTRB(0, hl.dy, g.width, g.height), Paint()..color = Color.lerp(boden, Colors.black, 0.28)!);
+      if (hl.dx > 0) canvas.drawRect(Rect.fromLTRB(0, 0, hl.dx, hl.dy), Paint()..color = Color.lerp(wand, Colors.black, 0.18)!);
+      if (hr.dx < g.width) canvas.drawRect(Rect.fromLTRB(hr.dx, 0, g.width, hl.dy), Paint()..color = Color.lerp(wand, Colors.black, 0.18)!);
+    }
+    for (final (h, v) in [if (platz == null) ...[(hl, vl), (hr, vr)]]) {
       final aussen = v.dx < g.width / 2 ? 0.0 : g.width;
       canvas.drawPath(Path()..addPolygon([Offset(h.dx, 0), h, v, Offset(aussen, g.height), Offset(aussen, 0)], true), Paint()..color = Color.lerp(const Color(0xFF09070D), Color.lerp(wand, Colors.black, 0.34), licht)!);
     }
@@ -122,6 +132,16 @@ class _BodenMaler extends CustomPainter {
     for (var i = -9; i <= 9; i++) {
       canvas.drawLine(_punkt(g, i / 9 * 1.04, -0.12), _punkt(g, i / 9 * 1.04, 1), fuge);
     }
+    if (platz != null) {
+      // Pflaster statt Dielen: Querfugen, nach hinten dichter.
+      for (var i = 1; i < 12; i++) {
+        final y = i / 12;
+        canvas.drawLine(_punkt(g, -1.3, y), _punkt(g, 1.3, y), fuge);
+      }
+    }
+    for (final b in k.boeden.values) {
+      _flaeche(canvas, g, b);
+    }
     canvas.drawLine(hl, hr, Paint()..color = Color.lerp(const Color(0x33FFFFFF), const Color(0x88301B0C), licht)!..strokeWidth = 1.5);
     if (licht > 0) {
       // Das Licht kommt von einer Lampe in der Mitte.
@@ -130,8 +150,43 @@ class _BodenMaler extends CustomPainter {
     for (final o in k.orte.values.toList()..sort((a, b) => b.y.compareTo(a.y))) {
       o.tuer ? _tuer(canvas, g, o) : _ding(canvas, g, o);
     }
-    _lampe(canvas, g);
+    if (platz == null) _lampe(canvas, g);
     _mikrofon(canvas, g);
+  }
+
+  /// Kies, Laub, Blech oder Wasser: im Dunkeln nur ein Umriss mit Namen, bei Licht liegt es wirklich da.
+  void _flaeche(Canvas canvas, Size g, Boden b) {
+    final ecken = [_punkt(g, b.x0, b.y0), _punkt(g, b.x1, b.y0), _punkt(g, b.x1, b.y1), _punkt(g, b.x0, b.y1)], p = Path()..addPolygon(ecken, true);
+    final (farbe, korn) = switch (b.art) {
+      'kies' => (const Color(0xFFB9AB92), const Color(0xFF7D6F58)),
+      'laub' => (const Color(0xFFB5682C), const Color(0xFFE0A344)),
+      'blech' => (const Color(0xFF8D98A0), const Color(0xFFD5DDE2)),
+      'nass' => (const Color(0xFF4F7288), const Color(0xFFBFDCE6)),
+      'teppich' => (const Color(0xFF8C3040), const Color(0xFFD9A24C)),
+      'schnee' => (const Color(0xFFE6ECF0), const Color(0xFFFFFFFF)),
+      'stein' => (const Color(0xFFA79C8C), const Color(0xFF6E6457)),
+      'diele' => (const Color(0xFFA9713F), const Color(0xFF4F2F18)),
+      _ => (const Color(0xFF3B3340), const Color(0xFF5C5260)),
+    };
+    final z = math.Random(b.id.hashCode & 0xFFFF);
+    canvas.drawPath(p, Paint()..color = Color.lerp(farbe.withValues(alpha: 0.16), farbe.withValues(alpha: b.art == null ? 0.55 : 0.92), licht)!);
+    final n = switch (b.art) { 'kies' || 'laub' => 90, 'nass' => 7, 'blech' => 26, 'stein' || 'diele' => 0, _ => 24 };
+    canvas
+      ..save()
+      ..clipPath(p);
+    for (var i = 0; i < n; i++) {
+      final y = b.y0 + (b.y1 - b.y0) * z.nextDouble(), o = _punkt(g, b.x0 + (b.x1 - b.x0) * z.nextDouble(), y), w = g.width * _gross(y) * switch (b.art) { 'nass' => 0.05, 'laub' => 0.011, _ => 0.006 };
+      canvas.drawOval(Rect.fromCenter(center: o, width: w * (1 + z.nextDouble()), height: w * 0.5), Paint()..color = (i.isEven ? korn : Color.lerp(farbe, Colors.black, 0.3)!).withValues(alpha: 0.12 + (b.art == 'nass' ? 0.25 : 0.6) * licht));
+    }
+    canvas
+      ..restore()
+      ..drawPath(p, Paint()
+        ..color = Color.lerp(f.papierLeise.withValues(alpha: 0.42), korn, licht)!
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2);
+    // Der Name liegt vorn auf der Fläche.
+    final m = (ecken[0] + ecken[1]) / 2;
+    _wort(canvas, g, b.name.text, m.translate(0, -schrift.fontSize! * 0.75), Color.lerp(f.papierLeise.withValues(alpha: 0.85), const Color(0xFF201812), licht * (b.art == 'teppich' || b.art == null ? 0 : 1))!);
   }
 
   void _tuer(Canvas canvas, Size g, Ort o) {
@@ -145,7 +200,7 @@ class _BodenMaler extends CustomPainter {
     final Path p;
     final Offset schild;
     if (seite == 0) {
-      final m = _punkt(g, o.x, 1), b = g.width * 0.045, h = g.height * 0.24;
+      final m = _oben(g, o.x, 1, o.h), b = g.width * 0.045, h = g.height * 0.24;
       p = Path()..addRect(Rect.fromLTRB(m.dx - b, m.dy - h, m.dx + b, m.dy));
       schild = Offset(m.dx, m.dy - h - schrift.fontSize! * 0.9);
     } else {
@@ -171,7 +226,7 @@ class _BodenMaler extends CustomPainter {
   }
 
   void _ding(Canvas canvas, Size g, Ort o) {
-    final m = _punkt(g, o.x, o.y), r = g.width * 0.034 * _gross(o.y);
+    final m = _oben(g, o.x, o.y, o.h), r = g.width * 0.034 * _gross(o.y);
     final farbe = Color.lerp(f.papierLeise.withValues(alpha: 0.7), f.papier, licht)!;
     if (o.bild == 'leiter') {
       final p = Path();
@@ -276,20 +331,23 @@ class _RingMaler extends CustomPainter {
     if (licht > 0) {
       _fussspuren(canvas, g, jetzt);
       _leute(canvas, g, jetzt);
+      _sachen(canvas, g, jetzt);
     }
     if (!kreise && licht == 0) return;
     // Suchen, wo es losgeht: Alles davor ist verklungen.
     var a = 0, b = ton.schall.length;
     while (a < b) {
       final m = (a + b) >> 1;
-      ton.schall[m].ms < jetzt - _lang ? a = m + 1 : b = m;
+      ton.schall[m].ms < jetzt - _lang - (ton.richtig == null ? 0 : 2200) ? a = m + 1 : b = m;
     }
     final letzte = <int, Offset>{};
     for (var i = a; i < ton.schall.length && ton.schall[i].ms <= jetzt; i++) {
       final s = ton.schall[i];
-      if (s.datei.startsWith('ding_pendel') || s.datei.startsWith('ding_schnitt')) continue;
-      final t = (jetzt - s.ms) / _lang, p = _punkt(g, s.x, s.y), stark = switch (s.art) { Schallart.schritt => 0.55, Schallart.tuer => 1.0, Schallart.eigen => 0.8, Schallart.ding => 0.9 } * (0.5 + 0.5 * s.laut.clamp(0.0, 1.0));
-      final farbe = switch (s.art) { Schallart.schritt => f.papier, Schallart.tuer => f.akzent, Schallart.eigen => f.akzent2, Schallart.ding => f.akzentHell };
+      if (s.art == Schallart.boden || s.art == Schallart.echo || s.datei.contains('ding_pendel') || s.datei.contains('ding_schnitt') || s.datei.contains('strab_stoss')) continue;
+      final t = (jetzt - s.schlag) / _lang;
+      if (t < 0 || t > 1) continue;
+      final p = _oben(g, s.x, s.y, s.h), stark = switch (s.art) { Schallart.schritt => 0.55, Schallart.tuer => 1.0, Schallart.eigen => 0.8, Schallart.sache => 0.5, _ => 0.9 } * (0.5 + 0.5 * s.laut.clamp(0.0, 1.0));
+      final farbe = switch (s.art) { Schallart.schritt => f.papier, Schallart.tuer => f.akzent, Schallart.eigen || Schallart.sache => f.akzent2, _ => f.akzentHell };
       final r = g.width * (0.012 + 0.075 * stark * Curves.easeOut.transform(t)) * _gross(s.y);
       for (var n = 0; n < (s.art == Schallart.schritt ? 1 : 3); n++) {
         final q = r * (1 - 0.3 * n);
@@ -299,7 +357,7 @@ class _RingMaler extends CustomPainter {
           ..strokeWidth = 1 + 2.6 * (1 - t) * stark);
       }
       if (s.art == Schallart.schritt && t < 0.5) canvas.drawOval(Rect.fromCenter(center: p, width: g.width * 0.012, height: g.width * 0.006), Paint()..color = farbe.withValues(alpha: 1 - t * 2));
-      if (s.spur case final n?) letzte[n] = p.translate(0, -g.height * 0.075 * _gross(s.y) - 4);
+      if (s.spur case final n? when t < 1) letzte[n] = p.translate(0, -g.height * 0.075 * _gross(s.y) - 4);
     }
     if (licht > 0) return;
     for (final MapEntry(key: n, value: p) in letzte.entries) {
@@ -307,10 +365,26 @@ class _RingMaler extends CustomPainter {
     }
   }
 
+  /// Bei Licht: der Wecker, der Schirm und was sonst von Hand zu Hand ging.
+  void _sachen(Canvas canvas, Size g, double jetzt) {
+    final ton = geraet.ton, ms = !geraet.laeuft && (geraet.amEnde || jetzt < 1) ? ton.dauer - 1 : jetzt.round();
+    for (final s in ton.kiste.sachen.values) {
+      final o = ton.wo(s.id, ms), bild = dingBilder[s.bild];
+      if (o == null || bild == null) continue;
+      final (x, y, h) = o;
+      final getragen = ton.traeger(s.id, ms) != null, gr = g.width * 0.05 * _gross(y);
+      final p = _oben(g, x, y, h).translate(getragen ? gr * 0.62 : 0, -(getragen ? g.height * 0.15 * _gross(y) : gr * 0.1));
+      final t = TextPainter(text: TextSpan(text: String.fromCharCode(bild.codePoint), style: TextStyle(fontFamily: bild.fontFamily, package: bild.fontPackage, fontSize: gr, height: 1, color: const Color(0xFFFFE7A6).withValues(alpha: licht), shadows: const [Shadow(color: Color(0xCC1B1014), blurRadius: 3, offset: Offset(1, 1))])), textDirection: TextDirection.ltr)..layout();
+      t
+        ..paint(canvas, p - Offset(t.width / 2, t.height * 0.9))
+        ..dispose();
+    }
+  }
+
   /// Bei Licht: die Leute selbst, dort, wo sie gerade gehen oder stehen.
   void _leute(Canvas canvas, Size g, double jetzt) {
     final ton = geraet.ton, alles = !geraet.laeuft && (geraet.amEnde || jetzt < 1);
-    final da = <(Person, double x, double y, double schritt, bool geht, bool rechts)>[];
+    final da = <(Person, double x, double y, double schritt, bool geht, bool rechts)>[], hoch = <Person, double>{};
     for (final MapEntry(key: id, value: w) in ton.wege.entries) {
       final p = ton.kiste.leute[id]!;
       var i = w.length - 1;
@@ -319,6 +393,7 @@ class _RingMaler extends CustomPainter {
           i--;
         }
         final v = w[math.max(0, i - 2)];
+        hoch[p] = w[i].h;
         da.add((p, w[i].x, w[i].y, 0, false, w[i].x >= v.x));
         continue;
       }
@@ -327,7 +402,8 @@ class _RingMaler extends CustomPainter {
       }
       if (i < 0 || !w[i].da) continue;
       final a = w[i], b = i + 1 < w.length ? w[i + 1] : a, u = b.ms > a.ms && b.ms - a.ms < 1800 ? ((jetzt - a.ms) / (b.ms - a.ms)).clamp(0.0, 1.0) : 0.0;
-      final geht = u > 0 && (a.x != b.x || a.y != b.y);
+      final geht = u > 0 && (a.x != b.x || a.y != b.y || a.h != b.h);
+      hoch[p] = a.h + (b.h - a.h) * u;
       final x = geht ? a.x + (b.x - a.x) * u : a.x, y = geht ? a.y + (b.y - a.y) * u : a.y, v = w[math.max(0, i - 2)];
       da.add((p, x, y, (i.isEven ? 0 : 0.5) + u * 0.5, geht, (geht ? b.x - a.x : a.x - v.x) >= 0));
     }
@@ -346,12 +422,12 @@ class _RingMaler extends CustomPainter {
       da.sort((a, b) => b.$3.compareTo(a.$3));
     }
     for (final (p, x, y, schritt, geht, rechts) in da) {
-      maleFigur(canvas, p, _punkt(g, x, y), g.height * 0.36 * _gross(y), schritt: schritt, geht: geht, rechts: rechts, sicht: licht);
+      maleFigur(canvas, p, _oben(g, x, y, hoch[p] ?? 0), g.height * 0.36 * _gross(y), schritt: schritt, geht: geht, rechts: rechts, sicht: licht);
     }
     final belegt = <Rect>[];
     for (final (p, x, y, _, _, _) in da.reversed) {
-      final hoch = switch (p.gestalt) { Gestalt.hund || Gestalt.gans => 0.2, Gestalt.kind => 0.28, _ => 0.385 };
-      _schild(canvas, p.name.text, _punkt(g, x, y).translate(0, -g.height * hoch * _gross(y)), p.schuh.farbe, sicht: licht, rand: g, belegt: belegt);
+      final gross = switch (p.gestalt) { Gestalt.hund || Gestalt.gans => 0.2, Gestalt.kind => 0.28, _ => 0.385 };
+      _schild(canvas, p.name.text, _oben(g, x, y, hoch[p] ?? 0).translate(0, -g.height * gross * _gross(y)), p.schuh.farbe, sicht: licht, rand: g, belegt: belegt);
     }
   }
 
