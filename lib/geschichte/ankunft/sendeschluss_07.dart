@@ -17,7 +17,7 @@ class AnkunftZweiTassen extends Ankunftsbild {
   static const _vera = 1, _methode = 2;
 
   @override
-  List<String> get atmo => const ['atmo_uhren'];
+  List<String> get atmo => const ['atmo_spiegel'];
 
   @override
   late final List<Augenblick> ablauf = [

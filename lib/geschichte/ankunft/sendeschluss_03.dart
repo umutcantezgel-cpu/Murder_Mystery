@@ -19,7 +19,7 @@ class AnkunftSechsStriche extends Ankunftsbild {
   static const _schritte = 1, _wuensche = 2, _teller = 3;
 
   @override
-  List<String> get atmo => const ['atmo_uhren', 'atmo_studio', 'atmo_uhren'];
+  List<String> get atmo => const ['atmo_sendepause', 'atmo_studio', 'atmo_sendepause'];
 
   @override
   late final List<Augenblick> ablauf = [

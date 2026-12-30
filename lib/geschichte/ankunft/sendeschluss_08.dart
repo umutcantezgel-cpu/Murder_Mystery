@@ -18,7 +18,7 @@ class AnkunftZuFrueh extends Ankunftsbild {
   static const _haus = 1, _blatt = 2;
 
   @override
-  List<String> get atmo => const ['atmo_wind', 'atmo_uhren'];
+  List<String> get atmo => const ['atmo_tannenhoehe', 'atmo_sendepause'];
 
   @override
   late final List<Augenblick> ablauf = [

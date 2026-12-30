@@ -20,7 +20,7 @@ class AnkunftBrueckenstrasse extends Ankunftsbild {
   static const _urlaub = 1, _strasse = 2, _klingel = 3;
 
   @override
-  List<String> get atmo => const ['atmo_gasse', 'atmo_uhren', 'atmo_gasse', 'atmo_gasse'];
+  List<String> get atmo => const ['atmo_tauwetter', 'atmo_buero', 'atmo_brueckenstrasse'];
 
   @override
   late final List<Augenblick> ablauf = [

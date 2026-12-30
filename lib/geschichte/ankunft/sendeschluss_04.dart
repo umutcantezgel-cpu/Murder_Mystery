@@ -17,7 +17,7 @@ class AnkunftSiebenBuegel extends Ankunftsbild {
   static const _geld = 1, _teil = 2, _buegel = 3;
 
   @override
-  List<String> get atmo => const ['atmo_regie', 'atmo_regie', 'atmo_uhren', 'atmo_studio'];
+  List<String> get atmo => const ['atmo_regie', 'atmo_regie', 'atmo_regie', 'atmo_sendepause'];
 
   @override
   late final List<Augenblick> ablauf = [

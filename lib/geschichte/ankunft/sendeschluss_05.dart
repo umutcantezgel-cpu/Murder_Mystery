@@ -17,7 +17,7 @@ class AnkunftDiePost extends Ankunftsbild {
   static const _hof = 1, _schrei = 2, _lauf = 3;
 
   @override
-  List<String> get atmo => const ['atmo_uhren', 'atmo_wind', 'atmo_uhren'];
+  List<String> get atmo => const ['atmo_sendepause', 'atmo_tannenhoehe', 'atmo_sendepause'];
 
   @override
   late final List<Augenblick> ablauf = [
