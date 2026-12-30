@@ -326,7 +326,7 @@ $ vorspiel: true
 +anfang
 Mach die Augen zu. Es macht keinen Unterschied, aber es hilft.
 = Close your eyes. It makes no difference, but it helps.
-+ton knall
++ton knall klang=szene_ventilknall
 Ein Knall, weit hinten. Das alte Ventil am Kessel.
 = A bang, far away at the back. The old valve on the boiler.
 +ton ruf wer=balduin
@@ -334,16 +334,16 @@ Balduin, vom Pförtnerhaus her. Er ruft es in jede Richtung einmal.
 = Balduin, from the gatehouse. He shouts it once in every direction.
 ! Nicht rühren! Keiner rührt sich!
 = Don't move! Nobody move!
-+ton klopft
++ton klopft klang=szene_rohrwandert
 Es klopft in den warmen Rohren an der Wand. Es wandert, von links nach rechts.
 = Something is knocking in the warm pipes along the wall. It is moving, from left to right.
 +ton niesen
 Jemand niest. Das bist du. In deinem Schal hängt noch Puderzucker.
 = Somebody sneezes. It's you. There is still icing sugar in your scarf.
-+ton glocke
++ton glocke klang=szene_hahnglocke
 Ein einziges Pling, sehr hell und sehr kurz.
 = A single ping, very bright and very short.
-+ton laterne
++ton laterne klang=szene_laternenhaken
 Ein Haken quietscht, ein Licht schwingt. Balduin kommt, und man sieht ihn wieder kommen.
 = A hook squeaks, a light swings. Balduin is coming, and you can see him coming again.
 +daneben

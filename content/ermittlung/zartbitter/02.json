@@ -2129,6 +2129,7 @@
     "bilder": [
      {
       "id": "knall",
+      "klang": "szene_ventilknall",
       "text": "Ein Knall, weit hinten. Das alte Ventil am Kessel."
      },
      {
@@ -2139,6 +2140,7 @@
      },
      {
       "id": "klopft",
+      "klang": "szene_rohrwandert",
       "text": "Es klopft in den warmen Rohren an der Wand. Es wandert, von links nach rechts."
      },
      {
@@ -2147,10 +2149,12 @@
      },
      {
       "id": "glocke",
+      "klang": "szene_hahnglocke",
       "text": "Ein einziges Pling, sehr hell und sehr kurz."
      },
      {
       "id": "laterne",
+      "klang": "szene_laternenhaken",
       "text": "Ein Haken quietscht, ein Licht schwingt. Balduin kommt, und man sieht ihn wieder kommen."
      }
     ],

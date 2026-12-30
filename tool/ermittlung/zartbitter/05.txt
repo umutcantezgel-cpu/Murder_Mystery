@@ -1183,7 +1183,7 @@ Nicht helfen. Nicht einmal ein bisschen.
 $ handgriff: "stille"
 $ bild: "trennwand"
 $ leute: ["eugenie","philippa"]
-+moment rechnet
++moment rechnet klang=szene_tassenebenan
 # Dich räuspern
 = Clear your throat
 Eugenie schreibt eine Zahl auf. Nebenan klirrt eine Tasse.

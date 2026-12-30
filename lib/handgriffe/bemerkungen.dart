@@ -185,6 +185,8 @@ const _saetze = <String, List<(String, String)>>{
   'stempel': [('Ein Stempel. Das Kissen ist trocken.', 'A stamp. The ink pad is dry.')],
   'stofffetzen': [('Ein Stück Stoff. Alt und verblichen.', 'A piece of cloth. Old and faded.')],
   'streichholzschachtel': [('Eine Streichholzschachtel. Ein Holz ist noch drin.', 'A matchbox. One match left.')],
+  'golddeckel': [('Ein goldener Deckel. Man sieht sich selbst darin, ein bisschen feierlicher als sonst.', 'A golden lid. You can see yourself in it, looking a little more solemn than usual.')],
+  'bauplan_zu': [('Ein Bauplan, zweimal gefaltet. Er hat noch alle Ecken.', 'A building plan, folded twice. It still has all its corners.')],
   'bauplan': [('Ein Bauplan. Jemand hat ihn zum Fressen gern.', 'A building plan. Somebody found it hard to resist.')],
   'lochscheibe': [('Eine Nacht aus Papier, voller kleiner Löcher.', 'A night made of paper, full of little holes.')],
   'kartoffel': [('Eine Kartoffel. Sie hat nichts zu verbergen.', 'A potato. It has nothing to hide.')],

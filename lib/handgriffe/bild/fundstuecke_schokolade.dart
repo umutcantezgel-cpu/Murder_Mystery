@@ -428,6 +428,50 @@ final Map<String, Fundstueck> _schokolade = {
     s.linie(Path()..moveTo(-2.4, 1.6)..cubicTo(-1.6, 0.2, -1, 2.8, 0, 1.3)..cubicTo(0.8, 0.3, 1.4, 2.6, 2.4, 1.3), _gold, 0.3);
     s.strich(const Offset(-3, 1.6), const Offset(3, 1.4), _druck, 0.3);
   }),
+  // Der neue Deckel, ganz in Gold. Zwei Namen, genau gleich lang, mit dem Lineal gezogen.
+  'golddeckel': Fundstueck(15, 11, (s) {
+    final f = s.wahl(const Color(0xFFCB9F48));
+    s.koerper(eckPfad(Offset.zero, 14.6, 10.6, 0.5), f, h: 0.6, glanz: 0.7);
+    s.linie(eckPfad(Offset.zero, 13.2, 9.2, 0.35), ton(f, -0.45), 0.2);
+    s.linie(eckPfad(Offset.zero, 12.5, 8.5, 0.3), ton(f, 0.4), 0.12);
+    const l = Color(0xFF5A3716);
+    s.linie(Path()..moveTo(-4.8, -1.5)..cubicTo(-4.1, -3.4, -3.4, -0.1, -2.6, -1.7)..cubicTo(-1.7, -3.1, -1, -0.1, 0, -1.6)..cubicTo(1, -3.1, 1.8, -0.1, 2.7, -1.7)..cubicTo(3.5, -2.9, 4.1, -0.5, 4.8, -1.6), l, 0.36);
+    s.linie(Path()..moveTo(-4.8, 1.8)..cubicTo(-4, 0.2, -3.2, 3.1, -2.4, 1.6)..cubicTo(-1.6, 0.3, -0.8, 3, 0.1, 1.6)..cubicTo(1, 0.3, 1.8, 3, 2.6, 1.6)..cubicTo(3.4, 0.5, 4.1, 2.7, 4.8, 1.7), l, 0.36);
+    // Oben und unten eine Bohne als Zierde.
+    for (final y in const [-3.5, 3.6]) {
+      s.linie(Path()..addOval(Rect.fromCenter(center: Offset(0, y), width: 1.5, height: 0.9)), l, 0.18);
+      s.strich(Offset(-0.6, y), Offset(0.6, y), l, 0.12);
+    }
+    for (final x in const [-3.2, 3.2]) {
+      s.strich(Offset(x - 1.9, -3.5), Offset(x + 1.9, -3.5), l, 0.1);
+      s.strich(Offset(x - 1.9, 3.6), Offset(x + 1.9, 3.6), l, 0.1);
+    }
+  }),
+  // Derselbe Bauplan noch einmal, ordentlich gefaltet und mit allen Ecken. Man sieht nur das Dach und etwas Kleines daneben.
+  'bauplan_zu': Fundstueck(17, 13, (s) {
+    s
+      ..papier(s.blatt(16.2, 12.2, wellig: 0.05).shift(const Offset(0.35, 0.3)), ton(const Color(0xFFE9DFC4), -0.14), h: 0.3, fasern: 20)
+      ..papier(s.blatt(16.2, 12.2, wellig: 0.05), s.wahl(const Color(0xFFE9DFC4)), h: 0.4, fasern: 80);
+    const l = Color(0xFF7B4B33);
+    s.c
+      ..save()
+      ..clipRect(const Rect.fromLTRB(-7.8, -5.8, 7.8, 5.8));
+    s
+      ..linie(Path()..moveTo(-9.8, 3.4)..lineTo(-2, -1)..lineTo(5.8, 3.4)..close(), l, 0.24)
+      ..linie(Path()..addRect(const Rect.fromLTRB(-9, 3.4, 5, 12)), l, 0.24)
+      ..linie(Path()..addRect(const Rect.fromLTRB(1.8, -2.6, 3.4, 2)), l, 0.2)
+      ..schrift(const Rect.fromLTRB(-7, -5, 0.6, -2.4), 2, const Color(0xAA7B4B33), gedruckt: true);
+    for (final x in const [-6.4, -3.4, 1.1]) {
+      s.linie(Path()..moveTo(x, 7)..lineTo(x, 6)..quadraticBezierTo(x + 1.5, 3.9, x + 3, 6)..lineTo(x + 3, 7), l, 0.2);
+    }
+    s.c.restore();
+    // Zweimal gefaltet: ein Knick quer, einer längs.
+    s
+      ..strich(const Offset(-8, 0.1), const Offset(8, 0), const Color(0x387B4B33), 0.16)
+      ..strich(const Offset(-8, 0.3), const Offset(8, 0.2), const Color(0x66FFFFFF), 0.14)
+      ..strich(const Offset(0.1, -6), const Offset(0, 6), const Color(0x2E7B4B33), 0.16)
+      ..linie(Path()..moveTo(-8, 5.9)..lineTo(8, 5.9), const Color(0x447B4B33), 0.16);
+  }),
   // Eine Kesselhausfront mit sehr großen Fenstern. Unten fehlt ein Bissen, und zwar mehr als einer.
   'bauplan': Fundstueck(26, 20, (s) {
     var p = s.blatt(25.4, 19.4, wellig: 0.1);

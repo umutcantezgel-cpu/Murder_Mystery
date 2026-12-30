@@ -1,0 +1,3470 @@
+{
+ "format": "ermittlung/1",
+ "id": "zartbitter_08",
+ "akte": "zartbitter",
+ "nr": 8,
+ "titel": "Wie schmeckt sie?",
+ "untertitel": "Ein blaues Buch in einem Ofenrohr, ein Rezept ohne Namen und eine Frage, die neun Jahre alt ist.",
+ "minuten": 80,
+ "start": "im_probiersaal",
+ "zeit": "nacht",
+ "braucht": [
+  "za_rolle",
+  "za_gefragt",
+  "za_gestaendnis",
+  "za_halb_rosalie",
+  "za_halb_valentin",
+  "za_halb_eugenie",
+  "za_streifen",
+  "za_plan",
+  "za_angebissen",
+  "za_knopf",
+  "za_neunjahre",
+  "za_rosenrecht",
+  "za_fragt"
+ ],
+ "nimmt": [
+  "za_wunsch",
+  "za_seife",
+  "za_schreibt",
+  "za_rotes_buch",
+  "za_senf",
+  "za_salz",
+  "za_nie_bestellt",
+  "za_umschreiben",
+  "za_neubau",
+  "za_goldloeffel",
+  "za_zehntes"
+ ],
+ "ende": [
+  "ereignis:e_abschied"
+ ],
+ "tot": [
+  "ferdinand"
+ ],
+ "vorspann": [
+  "Es ist sieben Uhr. Die Kinder sind fort. Sechzig Nikoläuse mit langen Ohren sind jetzt in der ganzen Stadt unterwegs. An der warmen Wand im Flur kleben sechzig kleine Handabdrücke. Eugenie hat gesagt, die bleiben.",
+  "Die beiden Schutzleute sitzen auf der Flurbank und wärmen sich an zwei großen Tassen. Sie haben die Stiefel ausgezogen, weil hier alle die Stiefel ausgezogen haben. Sie haben es nicht eilig. Einer hat leise nach einer zweiten Tasse gefragt.",
+  "Im Probiersaal steht die lange Tafel noch so da wie gestern Abend. Hier hat einer gesagt: „Um Mitternacht lese ich euch daraus vor.“ Er ist nur ein bisschen spät dran."
+ ],
+ "abspann": [
+  "Um neun geht ein großer Mann durch das Fabriktor, zwischen zwei kleineren, die seine Handschuhe tragen. Im Schnee bleiben drei Spuren zurück. In der mittleren sieht man alle drei Nägel einen Faden.",
+  "Im blauen Buch stehen jetzt neun Namen. Die Fabrik gehört neun Leuten, und einer davon kaut auf einer Serviette. Eugenie hat an der Rechenmaschine den Deckel zugemacht. Es ist Sonntag, hat sie gesagt. Das habe sie noch nie bemerkt.",
+  "Du sitzt noch eine Weile vor zwei leeren Untertassen. Die eine war vorhin noch nicht leer. „Einmal ein Fall, in dem nichts fehlt“, denkst du. Du zählst nach. Der Löffel ist da. Das Buch ist da. Der Knopf ist da.",
+  "Es fehlt ein Satz. Er war ungefähr so lang wie eine Kartoffelschale. Jemand hat ihn gefressen, und dieser Jemand schläft gerade auf deinen Füßen. Kaspar hat gefragt, wo die Zeile hin ist. Du hast ihm keine Antwort gegeben.",
+  "Und ganz tief im Haus, in den warmen Rohren, wird das Knacken langsam leiser."
+ ],
+ "personen": {
+  "kaspar": "am_grossen_rad",
+  "finchen": "am_versuchstisch",
+  "florentin": "an_den_saecken",
+  "eugenie": [
+   23.5,
+   13.5
+  ],
+  "valentin": [
+   24.5,
+   13.5
+  ],
+  "rosalie": [
+   25.5,
+   13.5
+  ],
+  "philippa": [
+   27.5,
+   14.5
+  ],
+  "balduin": "am_kamin",
+  "ferdinand": [
+   13.5,
+   3.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "za_blaues_buch",
+   "titel": "Das blaue Buch",
+   "text": "Kaspar hatte es im dicksten Ofenrohr versteckt, in einen sauberen Lappen gewickelt. Gelesen hat er es nicht. Ferdinand trug es neun Jahre lang links in der Weste.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_kommt",
+   "titel": "Kaspar kommt mit",
+   "text": "Er glaubte zu wissen, dass ihn am Tisch niemand haben will. Gefragt hatte er nicht.",
+   "art": "gedanke"
+  },
+  {
+   "id": "za_seite_eins",
+   "titel": "Die erste Seite",
+   "text": "Braune Tinte, bergauf. Diese Seite ist neun Jahre alt und oft gelesen worden, immer von demselben.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Ich schmecke seit neun Jahren nichts mehr.",
+    "Keine Vanille, kein Veilchen, nicht einmal Senf.",
+    "Wer kauft Schokolade bei einem, der nichts schmeckt? Darum habe ich geschwiegen.",
+    "Und darum habe ich euch gefragt. Jeden Tag. Jeden von euch.",
+    "Ihr habt es mir erzählt. Seitdem hat es mir besser geschmeckt als je zuvor."
+   ]
+  },
+  {
+   "id": "za_allen",
+   "titel": "Die zweite Seite",
+   "text": "Das wollte er um Mitternacht vorlesen. Hinter dem letzten Satz ist ein kleiner Kakaofleck. Er hat ihn eingekreist und „Hoppla“ daruntergeschrieben.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Jedes Rezept in diesem Buch habt ihr erfunden. Über jedem steht ein Name.",
+    "Ab morgen gehört die Fabrik allen, die hier drinstehen. Zu gleichen Teilen.",
+    "Eugenie rechnet es aus. Sie wird schimpfen. Dann stimmt es.",
+    "Bezeugt von B. Nachtigall und F. Wunderlich. Beide wissen nicht, was sie unterschrieben haben."
+   ]
+  },
+  {
+   "id": "f_nicht_drin",
+   "titel": "Acht Namen",
+   "text": "Im blauen Buch stehen acht Namen, sogar der von Philippa und der Kringel von Trüffel. Kaspar Lohmann steht nicht darin. Zwei Seiten kleben aneinander.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_antworten",
+   "titel": "„So ist das also“",
+   "text": "Ferdinand hat aufgeschrieben, wie die anderen schmecken, was er nicht mehr schmecken konnte. Dafür riss er von irgendeinem Papier unten ein Stück ab. Die Streifen trug er im blauen Buch mit sich herum.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_rueckseiten",
+   "titel": "Was hinten auf den Zetteln steht",
+   "text": "Auf den Rückseiten sind halbe Sätze. Einer beginnt mit „Sofort abbestellen!“ Einer beginnt mit „um Säcke zu schleppen“. Oben sind alle abgerissen, mit einem Kniff und einem Daumennagel.",
+   "art": "ding"
+  },
+  {
+   "id": "f_warm",
+   "titel": "Der älteste Zettel",
+   "text": "„Warm.“ Der Zettel ist ein Stück von einem Kakaosack und viel älter als die anderen. Darunter steht nicht: „So ist das also.“ Darunter steht: „Stimmt. Das weiß ich noch.“",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_untere",
+   "titel": "Die unteren Hälften",
+   "text": "Niemand hat einen Satz mit Absicht abgerissen. Ferdinand brauchte nur schnell ein Stück Papier für eine Antwort. Die unteren Hälften lagen die ganze Zeit im blauen Buch.",
+   "art": "gedanke"
+  },
+  {
+   "id": "za_ganz",
+   "titel": "Fünf ganze Blätter",
+   "text": "Rosalies Rosen sollten bleiben, wie sie sind. Valentin sollte Direktor werden. Eugenie sollte die Hälfte bekommen. Keiner von ihnen sollte fort. Alle haben nur die obere Hälfte gelesen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_tasche",
+   "titel": "Hinten im blauen Buch",
+   "text": "Ein goldener Schachteldeckel, ein Brief nach Brüssel und ein zweiter Bauplan vom Kesselhaus. Alles lag bereit für Mitternacht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_v8",
+   "titel": "Herr Direktor",
+   "text": "Valentin hat die zweite Hälfte gelesen. Dann hat er vor Zeugen eine Gurke gegessen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_r8",
+   "titel": "Ein Name unter einer Rose",
+   "text": "Rosalie weiß jetzt, dass keine Maschine bestellt war. Zum ersten Mal hat sie eine Rose unterschrieben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_e8",
+   "titel": "Himmelreich und Schwester",
+   "text": "Eugenie weiß jetzt, dass ihr die Hälfte gehören sollte. Den Deckel hat sie so hingestellt, dass man ihn von der Tür aus sieht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zweiter_plan",
+   "titel": "Ungelesen",
+   "text": "Vom Kesselhaus gibt es zwei Pläne. Auf dem von Kaspar steht nur „Abreißen“. Den anderen wollt ihr zusammen lesen.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_stall",
+   "titel": "Ein Stall mit einem runden Fenster",
+   "text": "„Abreißen und neu bauen, mit großen Fenstern. Und mit einem Stall! Kaspar glaubt, ich höre das Grunzen nicht.“ Ferdinand wollte niemanden vertreiben. Er wollte Kaspar und Trüffel ein Haus bauen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_rezept",
+   "titel": "Zwei Seiten, die aneinanderklebten",
+   "text": "Die Tinte ist älter als auf allen anderen Seiten. Oben ist eine Linie gezogen, für einen Namen. Sie ist leer.",
+   "art": "schrift",
+   "zeilen": [
+    "Zartbitter. Der Goldene Löffel, Paris.",
+    "Es war das Letzte, was ich geschmeckt habe. Danach kam der Schnupfen, und der Schnupfen ging wieder.",
+    "Man nehme einen Sack Bohnen und vergesse ihn auf dem warmen Kessel, bis er fast schwarz ist.",
+    "Ich hätte mich das nie getraut. Er auch nicht. Es war ein Versehen.",
+    "Name: Ich muss es ihm zuerst sagen."
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile verrät, wer diese Schokolade erfunden hat?",
+    "loesung": [
+     2
+    ],
+    "text": "Der warme Kessel. In diesem Haus gibt es viele Leute, die etwas auf dem Herd vergessen. Auf dem Kessel stellt nur einer etwas ab.",
+    "gibt": [
+     "f_kessel8"
+    ]
+   }
+  },
+  {
+   "id": "f_kessel8",
+   "titel": "Vergessen auf dem Kessel",
+   "text": "Die Schokolade von Paris ist entstanden, weil jemand vor neun Jahren einen Sack Bohnen auf dem Dampfkessel vergaß. Ferdinand hat keinen Namen darübergeschrieben. Er wollte es ihm zuerst sagen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "za_bohnen",
+   "titel": "Fast schwarz",
+   "text": "Vor neun Jahren vergaß Kaspar einen feuchten Sack Bohnen auf dem Kessel. Ferdinand kaute eine und sagte: „Interessant.“ Kaspar hielt das für Tadel und zahlte den Sack heimlich ab, ein Jahr lang.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_sein_loeffel",
+   "titel": "Wem der Goldene Löffel gehört",
+   "text": "Kaspar hat die beste Schokolade der Welt erfunden, aus Versehen. Ferdinand sah jeden Abend den Löffel an, weil er es ihm sagen wollte und nicht wusste, wie. Kaspar dachte, er sieht nur den Löffel.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_gesagt",
+   "titel": "Es ihm zuerst gesagt",
+   "text": "Du hast Kaspar die Seite vorgelesen, bevor es jemand anderes erfuhr. So stand es da.",
+   "art": "gedanke"
+  },
+  {
+   "id": "za_erledigt",
+   "titel": "„Wird erledigt“",
+   "text": "Ferdinand hat am letzten Abend jeden Wunsch beantwortet. Auch die, die jemand schon zurückgenommen hatte.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Balduin, eine fünfte Laterne. Wird erledigt. Drehen Sie sich einmal um.",
+    "Valentin, noch mehr Lehrlinge. Wird erledigt. Zwölf, ab Ostern. Sie bringen eigene Gurken mit.",
+    "Finchen, dass er einmal nicht „interessant“ sagt. Nicht zu machen. Es ist mein höchstes Lob.",
+    "Rosalie, ihren Namen unter einer Rose. Wird erledigt. Sagen Sie Brüssel einen schönen Gruß.",
+    "Florentin, eine neue Tasche. Erst, wenn die alte wirklich überall war. Fangen Sie an.",
+    "Kaspar, Fenster. Wird erledigt. Auch eins für den Kessel, der grunzt.",
+    "Eugenie, ein neuer Schachteldeckel. Wird erledigt. Er war nicht zu spät. Ich war es."
+   ]
+  },
+  {
+   "id": "f_sb",
+   "titel": "Balduins Antwort",
+   "text": "Es ist auch hell, wenn man die Augen zumacht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sv",
+   "titel": "Valentins Antwort",
+   "text": "Furchtbar. Nein: interessant. Er hat sie aufgegessen, mit Schokolade.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sr",
+   "titel": "Rosalies Antwort",
+   "text": "Sie schmeckt nach Platz. Der Pinsel steckt jetzt hinter ihrem Ohr.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_se",
+   "titel": "Eugenies Antwort",
+   "text": "Sie schmeckt nach einem ganzen Nachmittag. Die Hälfte hat sie abgegeben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sp",
+   "titel": "Philippas Antwort",
+   "text": "Sehr gut. Ohne „leider“.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sf",
+   "titel": "Florentins Antwort",
+   "text": "Sie schmeckt nach Abfahrt. Er hat jetzt eine zwanzigste Fahrkarte, und diese will er benutzen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sfi",
+   "titel": "Finchens Antwort",
+   "text": "Interessant! Sie weiß jetzt, was das heißt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sk",
+   "titel": "Kaspars Antwort",
+   "text": "Nach Feuer. Und hinten ein bisschen nach Schnee.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_letzte_seite",
+   "titel": "Die letzte Seite",
+   "text": "Sie ist für dich. Er hat mit Bleistift Linien gezogen, damit die Zeilen gerade werden. Sie gehen trotzdem bergauf.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Für unseren Gast vom Preisausschreiben.",
+    "Es gab nur eine einzige Einsendung.",
+    "Ich habe mich trotzdem sehr gefreut."
+   ]
+  },
+  {
+   "id": "za_zettel",
+   "titel": "Dein halber Brief",
+   "text": "„Herzlichen Glückwunsch! Sie haben gewonnen.“ Der untere Teil steckt jetzt im blauen Buch. Auf der Rückseite steht, wie Kaspars Praline geschmeckt hat.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "za_sechs_flammen",
+   "titel": "Sechs Flammen",
+   "text": "Der Knopf sitzt wieder an seinem Platz. „Damit du immer eine Flamme hast. Auch wenn der Kessel aus ist.“",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "kiste8",
+   "ort": "rohrkiste",
+   "titel": "Eine Kiste voller Ofenrohre",
+   "text": [
+    "Sie stehen darin wie Blumen in einer Vase, dicke und dünne, gerade und krumme. Jedes ist mit einem Schild versehen. „Küche, alt.“ „Salon, sehr alt.“ „Weiß nicht mehr.“"
+   ],
+   "wenn": [
+    "thema:kaspar_wo8"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen",
+     "text": "An die Rohre klopfen",
+     "zeilen": [
+      "Du stellst das dicke Rohr zurück zu den anderen. Beim Klopfen klingt es jetzt auch."
+     ],
+     "raetsel": "r_rohr"
+    }
+   ]
+  },
+  {
+   "id": "tafel8",
+   "ort": "tafel_2",
+   "titel": "Die lange Tafel",
+   "text": [
+    "Zehn Stühle, ein weißes Tuch und ein paar Krümel von gestern. Niemand hat gewagt, sie wegzuwischen. Ein Krümel liegt genau dort, wo er immer mit dem Löffel auf den Tisch geklopft hat."
+   ],
+   "wenn": [
+    "thema:finchen_topf8"
+   ],
+   "handgriffe": [
+    {
+     "id": "kakao",
+     "text": "Kakao einschenken",
+     "zeilen": [
+      "Sieben Tassen stehen an sieben Plätzen. Eine davon rührt keiner an. Eine davon ist eine Schüssel."
+     ],
+     "wenn": [
+      "raetsel:r_rohr"
+     ],
+     "raetsel": "r_kakao"
+    },
+    {
+     "id": "zettel",
+     "text": "Die acht Zettel ansehen",
+     "zeilen": [
+      "Acht Zettel liegen in einer Reihe. Es sieht aus, als säßen acht kleine Leute am Tisch."
+     ],
+     "wenn": [
+      "ereignis:e_seite2"
+     ],
+     "raetsel": "r_antworten"
+    },
+    {
+     "id": "haelften",
+     "text": "Die Hälften zusammenlegen",
+     "zeilen": [
+      "Fünf Blätter, wieder ganz. Man sieht die Risse noch. Das darf man auch."
+     ],
+     "wenn": [
+      "ereignis:e_muetze"
+     ],
+     "raetsel": "r_haelften"
+    },
+    {
+     "id": "wuensche",
+     "text": "Das rote Wunschbuch aufschlagen",
+     "zeilen": [
+      "Auf der letzten beschriebenen Seite stehen die Wünsche für das neue Jahr. Gestern war daneben noch alles leer. Jetzt steht hinter jedem etwas, in brauner Tinte, bergauf."
+     ],
+     "gibt": [
+      "za_erledigt"
+     ],
+     "wenn": [
+      "ereignis:e_name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ehrenplatz8",
+   "ort": "ehrenstuhl",
+   "titel": "Der Ehrenplatz",
+   "text": [
+    "Ein leerer Stuhl mit hoher Lehne. Du setzt dich nicht darauf. Du stellst dich dahinter, legst das blaue Buch auf den Tisch und schlägst es auf."
+   ],
+   "wenn": [
+    "ereignis:e_platz"
+   ],
+   "handgriffe": [
+    {
+     "id": "eins",
+     "text": "Die erste Seite vorlesen",
+     "zeilen": [
+      "Du liest langsam. Seine Schrift geht bergauf. Man muss beim Lesen immer ein bisschen das Kinn heben."
+     ],
+     "gibt": [
+      "za_seite_eins"
+     ]
+    },
+    {
+     "id": "zwei",
+     "text": "Umblättern und weiterlesen",
+     "zeilen": [
+      "Auf der zweiten Seite ist die Tinte frisch. Er hat sie erst in dieser Woche geschrieben."
+     ],
+     "gibt": [
+      "za_allen"
+     ],
+     "wenn": [
+      "ereignis:e_seite1"
+     ]
+    },
+    {
+     "id": "tasche",
+     "text": "In den hinteren Buchdeckel greifen",
+     "zeilen": [
+      "Die kleine Tasche im Buchdeckel ist jetzt leer. Man sieht noch, wo alles gelegen hat."
+     ],
+     "wenn": [
+      "raetsel:r_haelften"
+     ],
+     "raetsel": "r_tasche"
+    },
+    {
+     "id": "kleben",
+     "text": "Die zusammengeklebten Seiten lösen",
+     "zeilen": [
+      "Du hältst sie über deinen Kakao, bis das Papier weich wird. Dann gehen sie auseinander, ganz leise, wie zwei, die sich ausgesprochen haben."
+     ],
+     "gibt": [
+      "f_rezept"
+     ],
+     "wenn": [
+      "ereignis:e_stall"
+     ]
+    },
+    {
+     "id": "letzte",
+     "text": "Die allerletzte Seite aufschlagen",
+     "zeilen": [
+      "Du hast sie die ganze Zeit durchschimmern sehen. Du hast gedacht, sie geht dich nichts an."
+     ],
+     "gibt": [
+      "za_letzte_seite"
+     ],
+     "wenn": [
+      "ereignis:e_reihum"
+     ]
+    },
+    {
+     "id": "brief",
+     "text": "Den Gewinnbrief auf den Tisch legen",
+     "zeilen": [
+      "Zwei halbe Blätter liegen nebeneinander. Beide sind ganz."
+     ],
+     "wenn": [
+      "ereignis:e_letzte"
+     ],
+     "raetsel": "r_riss"
+    }
+   ]
+  },
+  {
+   "id": "fenster8",
+   "ort": [
+    27.5,
+    16.5
+   ],
+   "titel": "Das Fenster nach Osten",
+   "text": [
+    "Ein hoher Vorhang aus rotem Samt. Durch den Spalt sieht man, dass die Nacht an einer Stelle dünner wird."
+   ],
+   "wenn": [
+    "f_zweiter_plan"
+   ],
+   "handgriffe": [
+    {
+     "id": "plaene",
+     "text": "Die beiden Pläne an die Scheibe halten",
+     "zeilen": [
+      "Die Sonne scheint durch das Papier. Auf dem Boden steht jetzt ein kleines Haus aus Licht."
+     ],
+     "raetsel": "r_plan"
+    }
+   ]
+  },
+  {
+   "id": "weste8",
+   "ort": "saalkamin",
+   "titel": "Kaspars Weste",
+   "text": [
+    "Fünf Flammen und ganz oben ein Stück Bindfaden, das ins Leere zeigt. In deiner Westentasche liegt der sechste Knopf. Er ist warm."
+   ],
+   "wenn": [
+    "raetsel:r_riss"
+   ],
+   "handgriffe": [
+    {
+     "id": "naehen",
+     "text": "Den Knopf wieder annähen",
+     "zeilen": [
+      "Sechs Flammen. Keine Lücke."
+     ],
+     "raetsel": "r_knopf"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er hat seine Stiefel wieder an. Er steht am großen Rad und dreht es ein winziges Stück nach rechts. Dann dreht er es wieder zurück."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_wo8",
+     "frage": "Wo haben Sie das blaue Buch versteckt?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Sind die Kinder fort?"
+      },
+      {
+       "wer": "ich",
+       "text": "Alle sechzig."
+      },
+      "Er nickt. Er wischt sich die Hände ab, obwohl sie davon nicht sauber werden.",
+      {
+       "wer": "kaspar",
+       "text": "Kakaolager. Da steht eine Kiste mit alten Ofenrohren. Ein Rohr klingt, wenn man klopft. Eins nicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Welches?"
+      },
+      {
+       "wer": "kaspar",
+       "text": "Hören Sie hin."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Erst das Buch."
+    }
+   ],
+   "wenn": [
+    "!raetsel:r_rohr"
+   ]
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er sitzt auf einem Kakaosack und hat einen Fahrplan auf den Knien. Er liest ihn nicht. Er hält ihn nur fest."
+   ],
+   "themen": [
+    {
+     "id": "florentin_sitzt8",
+     "frage": "Was machen Sie hier unten?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Der Kakao kommt aus Guayaquil. Ich wollte einmal neben jemandem sitzen, der wirklich weit gereist ist."
+      }
+     ]
+    },
+    {
+     "id": "florentin_rohre8",
+     "frage": "Kennen Sie diese Rohre?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Er wirft keines weg. Er sagt, man weiß nie, wohin man noch heizen muss."
+      }
+     ],
+     "wenn": [
+      "thema:kaspar_wo8"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Zeigen Sie es dem Sack. Er kommt viel herum."
+    }
+   ],
+   "wenn": [
+    "!raetsel:r_rohr"
+   ]
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie rührt in einem Topf, der fast so groß ist wie sie. Auf dem Tisch stehen Tassen. Jede hat eine andere Farbe und einen anderen Sprung."
+   ],
+   "themen": [
+    {
+     "id": "finchen_topf8",
+     "frage": "Für wen ist der ganze Kakao?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Für alle! Das macht man so, wenn man nicht weiß, was man machen soll! Man macht Kakao!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie mag ihn jeder?"
+      },
+      {
+       "wer": "finchen",
+       "text": "Fräulein Himmelreich genau halb! Balduin ganz voll, damit oben kein Dunkles drin ist! Und Valentin nur einen Schluck, der trinkt ihn sowieso nicht, der hält sich nur daran fest!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und Kaspar?"
+      },
+      "Sie hört auf zu rühren.",
+      {
+       "wer": "finchen",
+       "text": "Kaspar hat noch nie eine Tasse gehabt. Der hat immer gesagt: später."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_blaues_buch"
+     ],
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Das ist es! Das ist es wirklich! Nicht aufmachen! Erst müssen alle sitzen!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Ich kann gerade nicht! Wenn ich aufhöre zu rühren, wird es Pudding!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_platz"
+   ]
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er sieht das Buch in deiner Hand. Er kommt nicht näher."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_komm8",
+     "frage": "Kommen Sie mit hinüber? Alle warten.",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Lesen Sie es hier vor. Da drüben mache ich nur Flecken."
+      },
+      "Er hat für dich ein Kissen auf die Kesselbank gelegt. Für sich selbst hat er keins hingelegt."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Ich höre zu. Auch von hier."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rohr",
+    "!verhoer:v_tisch8"
+   ],
+   "id": "kaspar#2"
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er hält sich an seiner Tasse fest. Er summt nicht. Man hört, wie er nicht summt."
+   ],
+   "themen": [
+    {
+     "id": "valentin_warten8",
+     "frage": "Haben Sie Angst vor dem Buch?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Vor einer Seite. Auf der stehe ich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Später. Wenn ich weiß, ob ich im Januar noch hier bin."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_seite1"
+   ]
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er steht am Marmortisch und schabt eine Stelle, die längst sauber ist."
+   ],
+   "themen": [
+    {
+     "id": "valentin_gefragt8",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Zart. Mit einem Hauch bitter. Er hat es zweimal nachgesprochen. Dann hat er gelacht und gesagt: So habe ich sie in Erinnerung."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie mögen gar keine Schokolade."
+      },
+      {
+       "wer": "valentin",
+       "text": "Nein. Und er konnte sie nicht schmecken. Wir haben zusammen die beste im ganzen Land gemacht. Man darf das niemandem erzählen."
+      }
+     ]
+    },
+    {
+     "id": "valentin_ganz8v",
+     "frage": "Ich habe die andere Hälfte gefunden.",
+     "zeilen": [
+      "Du legst das Blatt auf den Marmor. Er liest die obere Zeile. Die kennt er auswendig. Dann liest er weiter, und sein Spachtel bleibt mitten in der Luft stehen.",
+      {
+       "wer": "valentin",
+       "text": "„Um Säcke zu schleppen.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Weiter."
+      },
+      {
+       "wer": "valentin",
+       "text": "„Er wird Direktor.“ Direktor. Mit Tafel und Kreide?"
+      },
+      {
+       "wer": "ich",
+       "text": "Lesen Sie den letzten Satz."
+      },
+      "Er liest ihn. Er geht zum Putzschrank, nimmt die lachende Dose heraus und stellt sie mitten auf den Tisch. Er nimmt eine Gurke. Er beißt hinein, so laut er kann.",
+      "Es knackt durch das ganze Haus. Aus der Versuchsküche ruft jemand: „Endlich!“"
+     ],
+     "gibt": [
+      "f_v8"
+     ],
+     "wenn": [
+      "raetsel:r_tasche"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Entschuldigung. Ich bin gerade beim dritten Takt stehen geblieben."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "valentin#2"
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie malt mit dem Finger eine Rose in den Tau auf dem Wasserglas. Sie sieht dabei das Buch an."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_malen8",
+     "frage": "Was glauben Sie, was darin steht?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Etwas Braunes. Er hat nur mit Braun geschrieben. Ich habe ihm Tinte in sieben Farben geschenkt. Er hat gesagt, die sind für Sonntag."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Nicht jetzt. Ich höre gerade mit den Augen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_seite1"
+   ]
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie steht vor ihrer Wand mit den vielen kleinen Rosen. Den Pinsel hält sie in der Hand. Er ist trocken."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_gefragt8r",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Violett. Er hat gesagt: Ich weiß, dass es ein Veilchen ist. Da habe ich gesagt: Nein. Sie schmeckt violett. Aber das leise. Nicht das, was die Bischöfe tragen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "rosalie",
+       "text": "Dann hat er die Augen zugemacht, und ich habe gesehen, wie er es gesehen hat."
+      }
+     ]
+    },
+    {
+     "id": "rosalie_ganz8r",
+     "frage": "Ich habe die andere Hälfte gefunden. Und einen Brief.",
+     "zeilen": [
+      "Sie liest den Bestellschein im Stehen. „Sofort abbestellen!“ Er hat so fest geschrieben, dass die Feder zweimal durch das Papier gegangen ist.",
+      {
+       "wer": "rosalie",
+       "text": "„Eine Rose, die niemand gemalt hat, ist nur Zucker.“"
+      },
+      "Dann gibst du ihr den Brief nach Brüssel. Sie liest ihn im Sitzen. Danach liest sie ihn auf dem Boden.",
+      {
+       "wer": "ich",
+       "text": "Er hat Ihnen nie eine Maschine kaufen wollen."
+      },
+      {
+       "wer": "rosalie",
+       "text": "Und ich habe ihn drei Tage lang nicht gegrüßt. Ich habe ihm graue Rosen gemalt. Er hat gefragt, ob sie krank sind."
+      },
+      "Sie taucht den Pinsel ein. Ganz unten an der Wand malt sie etwas unter die kleinste Rose. Es ist keine Rose. Es ist ihr Name."
+     ],
+     "gibt": [
+      "f_r8"
+     ],
+     "wenn": [
+      "raetsel:r_tasche"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Halten Sie das einen Moment. Meine Hand muss erst wieder still werden."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "rosalie#2"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie sitzt sehr gerade. Sie hat jeden Löffel auf dem Tisch parallel gelegt. Jetzt fehlen ihr die Löffel."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_buch8e",
+     "frage": "Kannten Sie das blaue Buch?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Er hat gesagt, es sind Rezepte. Ich habe gesagt, Rezepte gehören in den Tresor. Er hat gesagt: Diese nicht, Eugenie. Diese müssen atmen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Jetzt nicht. Ich sitze gerade so gut."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_seite1"
+   ]
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Vor ihr steht die Rechenmaschine. Sie hat achtmal dieselbe Zahl getippt."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_gefragt8e",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Als hätte jemand den ganzen Nachmittag Zeit für einen. Er hat gesagt: Das wäre schön, nicht wahr? Und ich habe gesagt: Ich habe zu tun."
+      }
+     ]
+    },
+    {
+     "id": "eugenie_achtel8",
+     "frage": "Was rechnen Sie da?",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Ein Achtel. Acht Namen, jeder ein Achtel. Es geht auf. Bis auf den letzten Pfennig."
+      },
+      "Sie sieht die Zahl misstrauisch an.",
+      {
+       "wer": "eugenie",
+       "text": "Bei Ferdinand ging nie etwas auf. Da fehlt einer."
+      }
+     ]
+    },
+    {
+     "id": "eugenie_ganz8e",
+     "frage": "Ich habe die andere Hälfte gefunden. Und einen Deckel.",
+     "zeilen": [
+      "Sie nimmt das Blatt und legt es an die Tischkante, damit es gerade liegt. „Keinen Anteil bekommen“, liest sie. „Obwohl ihr die Hälfte gehört.“",
+      {
+       "wer": "eugenie",
+       "text": "Die Hälfte. Vierzig Jahre habe ich die falsche Zeile bewacht."
+      },
+      "Am Rand steht noch etwas, winzig klein: „Ich schäme mich.“ Sie legt das Lineal darauf. Das soll keiner lesen. Sie selbst hat es gelesen.",
+      "Dann stellst du den Schachteldeckel vor sie hin. Er glänzt. Man kann ihn von der Tür aus lesen.",
+      "Philippa liest ihn von der Tür aus. Sie dreht sich um und betrachtet sehr aufmerksam den Garderobenhaken.",
+      {
+       "wer": "eugenie",
+       "text": "„Und Schwester.“ Zwölf Buchstaben mehr auf jeder Schachtel. Wissen Sie, was das an Gold kostet?"
+      },
+      "Sie fährt mit dem Finger die Buchstaben nach. Sie sind genau gerade.",
+      {
+       "wer": "eugenie",
+       "text": "Lassen Sie es so."
+      }
+     ],
+     "gibt": [
+      "f_e8"
+     ],
+     "wenn": [
+      "raetsel:r_tasche"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Legen Sie es links auf den Stapel. Links ist heute für alles, was ich später fühle."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "eugenie#2"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er sitzt an der langen Tafel, ganz vorn auf der Kante. Der Kakao vor ihm ist unberührt. Er hat die Untertasse wieder daraufgelegt, für später."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_gefragt8k",
+     "frage": "Hat er Sie auch einmal gefragt, wie sie schmeckt?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Einmal. Ist lange her."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was haben Sie gesagt?"
+      },
+      {
+       "wer": "kaspar",
+       "text": "Warm."
+      },
+      {
+       "wer": "ich",
+       "text": "Und er?"
+      },
+      {
+       "wer": "kaspar",
+       "text": "Hat genickt. Hat nie wieder gefragt. Habe ich eben falsch geantwortet."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_seite2"
+     ]
+    },
+    {
+     "id": "kaspar_plan8",
+     "frage": "Haben Sie Ihren Plan noch, Herr Lohmann?",
+     "zeilen": [
+      "Er zieht ihn aus der Weste. Er hat ihn so klein gefaltet, wie Papier es nur zulässt. „Abreißen“, liest er vor, obwohl keiner gefragt hat.",
+      {
+       "wer": "ich",
+       "text": "Im Buch liegt noch einer. Dasselbe Haus."
+      },
+      {
+       "wer": "kaspar",
+       "text": "Dann steht es da zweimal."
+      },
+      {
+       "wer": "ich",
+       "text": "Das weiß ich noch nicht. Ich wollte es nicht ohne Sie lesen."
+      },
+      "Er steht auf. Er geht zum Fenster, weil man dort besser sieht. Oder weil man dort besser wegsehen kann."
+     ],
+     "gibt": [
+      "f_zweiter_plan"
+     ],
+     "wenn": [
+      "f_v8",
+      "f_r8",
+      "f_e8"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Hm. Nachher."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_platz",
+    "!ereignis:e_stall"
+   ],
+   "id": "kaspar#3"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er steht am Kamin, unter dem leeren Haken. Trüffel sitzt auf seinem linken Stiefel. Beide sehen in die Glut."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_bohnen8",
+     "frage": "Haben Sie einmal einen Sack Bohnen auf dem Kessel vergessen?",
+     "zeilen": [
+      "Er wird rot. Man sieht es sogar durch die Kohle.",
+      {
+       "wer": "kaspar",
+       "text": "Ist neun Jahre her. Der war feucht. Ich habe ihn zum Trocknen hingelegt. Dann war etwas mit dem Druck. Zwei Stunden. Fast schwarz war der."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "kaspar",
+       "text": "Dann kam er herein. Hat eine Bohne genommen. Hat gekaut. Hat ganz lange nichts gesagt. Und dann hat er gesagt: „Interessant.“"
+      },
+      "Er sieht auf seine Hände.",
+      {
+       "wer": "kaspar",
+       "text": "Den Sack hat er mitgenommen. Ich habe ihn bezahlt. Jeden Samstag eine Mark, ein ganzes Jahr. Auf ihren Tisch gelegt, wenn keiner da war."
+      }
+     ],
+     "gibt": [
+      "za_bohnen"
+     ],
+     "wenn": [
+      "f_kessel8"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_warm"
+     ],
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Das ist der Sack."
+      },
+      "Er riecht daran. Er sagt nichts mehr. Aber er gibt ihn dir auch nicht zurück."
+     ]
+    },
+    {
+     "fakt": [
+      "za_sein_loeffel"
+     ],
+     "zeilen": [
+      "Du zeigst ihm die Seite. Du liest ihm jede Zeile vor. Bei der letzten nimmst du den Finger weg, damit er sie selbst lesen kann."
+     ],
+     "gibt": [
+      "f_gesagt"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Weiß ich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stall",
+    "!bericht"
+   ],
+   "id": "kaspar#4"
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er sitzt am Kamin, mit dem Rücken zur Wand. Da kann hinter ihm nichts sein."
+   ],
+   "themen": [
+    {
+     "id": "balduin_polizei8",
+     "frage": "Was machen die beiden Schutzleute?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Der eine lernt gerade Häkeln von Fräulein Ambach. Der andere hat gefragt, ob wir noch einen Nachtwächter brauchen. Ich habe gesagt: Tagsüber gern."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Ich bin nur wegen der Wärme hier. Und wegen der anderen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_seite1"
+   ]
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er sitzt nahe bei Kaspar und tut, als wäre er zufällig da. Er hat ihm eine Laterne hingestellt."
+   ],
+   "themen": [
+    {
+     "id": "balduin_gefragt8b",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Als hätte schon jemand das Licht angelassen. Er hat gesagt, so müsste jede schmecken. Und dann hat er mir abends immer eine auf den Druckmesser gelegt."
+      }
+     ]
+    },
+    {
+     "id": "balduin_halb8",
+     "frage": "Warum haben Sie das halbe Blatt niemandem gezeigt?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Es war so dunkel darin."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_muetze"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Ich passe hier auf. Ich weiß nur nicht, worauf."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "balduin#2"
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Vor ihm stehen fünf Laternen. Er hat sie der Größe nach aufgestellt. Die kleinste steht hinter ihm."
+   ],
+   "themen": [
+    {
+     "id": "balduin_schmeckt8b",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "Er zieht die Schleife auf. Darin liegt eine Praline mit einem Fenster aus gelbem Zucker. Wenn man sie gegen die Laterne hält, leuchtet sie.",
+      "Er beißt hinein und macht die Augen zu. Er hat sie noch nie zugemacht, wenn es nicht sein musste.",
+      {
+       "wer": "balduin",
+       "text": "Da ist es auch hell. Hier drin. Das wusste ich nicht."
+      }
+     ],
+     "gibt": [
+      "f_sb"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Fragen Sie das die kleine Laterne. Die ist neu und hat noch keine Angst."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "balduin#3"
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er hat sein Säckchen vor sich liegen und die Hände hinter dem Rücken. Auf dem Säckchen steht: „Für die linke Schulter.“"
+   ],
+   "themen": [
+    {
+     "id": "valentin_schmeckt8v",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Ich kann nicht. Sie wissen, dass ich nicht kann. Dreiundzwanzig Jahre lang."
+      },
+      {
+       "wer": "ich",
+       "text": "Machen Sie es erst einmal auf."
+      },
+      "Darin liegt eine Gurke. Sie ist zur Hälfte in Schokolade getaucht, und zwar schlecht. Man sieht die Fingerabdrücke von einem, der das zum ersten Mal selbst gemacht hat.",
+      "Valentin sieht sie lange an. Dann nimmt er sie und beißt genau in die Mitte.",
+      {
+       "wer": "valentin",
+       "text": "Furchtbar."
+      },
+      "Er kaut weiter. Er kaut im Dreivierteltakt.",
+      {
+       "wer": "valentin",
+       "text": "Nein. Interessant."
+      }
+     ],
+     "gibt": [
+      "f_sv"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Zeigen Sie es mir im Januar. Da habe ich eine Tafel."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "valentin#3"
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Auf ihrem Säckchen steht: „Für die Hand, die auch um Mitternacht nicht zittert.“ Die Hand hat jetzt braune Tinte am Daumen, von dem Brief."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_schmeckt8r",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "Sie öffnet das Säckchen. Die Praline darin ist ganz glatt. Keine Rose, kein Blatt, nicht einmal ein Punkt.",
+      {
+       "wer": "rosalie",
+       "text": "Da ist ja nichts drauf."
+      },
+      "Dann sieht sie den winzigen Pinsel, der danebenliegt. Er hat ihr eine freigelassen.",
+      "Sie malt nichts darauf. Sie isst sie so, wie sie ist, in drei Bissen, und sieht dabei an die Decke.",
+      {
+       "wer": "rosalie",
+       "text": "Nach Platz."
+      }
+     ],
+     "gibt": [
+      "f_sr"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Später. Ich habe heute noch einen Zug voll Farben im Kopf."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "rosalie#3"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "„Für die, die immer recht hat. Auch heute.“ Sie hat das Säckchen genau in die Mitte vom Teller gelegt."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_schmeckt8e",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "Darin sitzen zwei Mäuse aus Nougat. Sie haben Schwänze aus Bindfaden. Um den Hals tragen sie ein Schild: „Mäuseschaden.“",
+      "Philippa macht ein Geräusch, das sie sofort als Husten ausgibt.",
+      {
+       "wer": "eugenie",
+       "text": "Er hat es gewusst. Den Nougat. Von Anfang an."
+      },
+      "Sie isst die erste Maus. Die zweite schiebt sie zu Philippa hinüber. Sie bucht es nirgends.",
+      {
+       "wer": "eugenie",
+       "text": "Nach einem ganzen Nachmittag. Ich hätte ihn mir nehmen sollen."
+      }
+     ],
+     "gibt": [
+      "f_se"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Nicht jetzt. Ich esse. Das können Sie so aufschreiben."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "eugenie#3"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie hat ihre weißen Handschuhe ausgezogen. Es ist das erste Mal, dass du ihre Hände siehst. Sie haben Schokolade unter den Nägeln."
+   ],
+   "themen": [
+    {
+     "id": "philippa_bleiben8",
+     "frage": "Sie könnten längst nach Hause fahren.",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Mein Zug geht um acht. Der nächste geht um zehn. Danach gehen auch noch welche."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Später. Ich genieße gerade, dass mich niemand beneidet."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_seite1"
+   ]
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie hält Eugenie den Papierstreifen von der Rechenmaschine, damit er nicht auf den Boden hängt. Das hat sie bestimmt noch für niemanden getan."
+   ],
+   "themen": [
+    {
+     "id": "philippa_gefragt8p",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Mich hat keiner gefragt. Herrn Schmidt hat man gefragt. Jeden Freitag, über den Ladentisch: Und, mein Herr, wie war die von letzter Woche?"
+      },
+      {
+       "wer": "ich",
+       "text": "Und Herr Schmidt?"
+      },
+      {
+       "wer": "philippa",
+       "text": "Leider sehr gut. Er hat eine tiefe Stimme, aber lügen kann er nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Fragen Sie meine Teilhaberin. Wie das klingt! Meine Teilhaberin."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "philippa#2"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "„Für den netten Herrn mit den Damenschuhen.“ Sie hat sich dafür den roten Bart umgehängt. Er hängt schief."
+   ],
+   "themen": [
+    {
+     "id": "philippa_schmeckt8p",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "In dem Säckchen liegt eine Tafel, kaum größer als eine Briefmarke. Vorn steht „Himmelreich“. Sie dreht sie um. Hinten steht „Prinz“.",
+      {
+       "wer": "philippa",
+       "text": "Zusammen auf einer Tafel. Das ist unverschämt. Das hätte mir einfallen müssen."
+      },
+      "Sie isst sie mit dem Bart. Danach nimmt sie den Bart ab und legt ihn auf den Teller.",
+      {
+       "wer": "philippa",
+       "text": "Sehr gut. Das „leider“ können Sie streichen."
+      }
+     ],
+     "gibt": [
+      "f_sp"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Schicken Sie mir das nach Hamburg. Ich bin hier privat."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "philippa#3"
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er hat den Koffer neben sich gestellt, den mit den Messingecken. Er ist gepackt. Man hört, dass nur ein einziges Ding darin ist."
+   ],
+   "themen": [
+    {
+     "id": "florentin_koffer8",
+     "frage": "Was ist in dem Koffer?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Eine Zahnbürste. Man muss ja irgendwo anfangen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Nach dem Halt. Bitte."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rohr",
+    "!ereignis:e_seite1"
+   ],
+   "id": "florentin#2"
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er sitzt zwischen den beiden Schutzleuten und erklärt ihnen den Bahnhof von Mailand. Er sagt jetzt dazu, dass er noch nie dort war. Sie hören trotzdem zu."
+   ],
+   "themen": [
+    {
+     "id": "florentin_gefragt8f",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Als ob man gleich losfährt. Er hat gefragt: Und wohin? Ich habe gesagt: Das ist ja das Schöne, das weiß man noch nicht."
+      },
+      "Einer der Schutzleute schreibt sich das auf."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Legen Sie es zu den Anschlüssen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "florentin#3"
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "„Für unterwegs. Diesmal wirklich.“ Er hat das Säckchen zweimal zu- und wieder aufgebunden."
+   ],
+   "themen": [
+    {
+     "id": "florentin_schmeckt8f",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "Er zieht eine Praline heraus, geformt wie ein kleiner Koffer. Daran klebt eine Fahrkarte. „Paris“, steht darauf. „Hin und zurück. Gültig ab dem ersten Januar.“",
+      {
+       "wer": "florentin",
+       "text": "Er hat gewusst, dass ich nie dort war."
+      },
+      "Er dreht die Karte um. Hinten steht in brauner Tinte: „Schreiben Sie mir. Aber diesmal nur, was stimmt. Und den Rest auch.“",
+      "Er kaut sehr lange an dem kleinen Koffer.",
+      {
+       "wer": "florentin",
+       "text": "Nach Abfahrt."
+      }
+     ],
+     "gibt": [
+      "f_sf"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Ich bin schon fast nicht mehr da!"
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "florentin#4"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie wäscht Tassen ab. Es sind längst alle sauber. Sie fängt wieder bei der ersten an."
+   ],
+   "themen": [
+    {
+     "id": "finchen_gefragt8fi",
+     "frage": "Was haben Sie geantwortet, als er gefragt hat?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Bei der Seife? Wie Waschtag, aber mit Sonne! Und beim Rosenkohl habe ich gesagt: wie eine Wiese, die beleidigt ist!"
+      },
+      "Sie stellt die Tasse hin.",
+      {
+       "wer": "finchen",
+       "text": "Er hätte ausspucken können. Er hat ja nichts geschmeckt, aber geschäumt hat es doch."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Ich muss abwaschen! Sonst muss ich nachdenken!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "!bericht"
+   ],
+   "id": "finchen#2"
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "„Für das Ausrufezeichen!“ Sie hält das Säckchen mit beiden Händen fest, als könnte es wegfliegen."
+   ],
+   "themen": [
+    {
+     "id": "finchen_schmeckt8fi",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "Es ist ein Ausrufezeichen aus Schokolade, ein langer Strich und ein runder Punkt. Sie isst zuerst den Punkt.",
+      "Dann sagt sie nichts. Sie macht den Mund auf und wieder zu. Eine Träne läuft ihr bis zum Kinn und überlegt dort.",
+      {
+       "wer": "finchen",
+       "text": "Interessant."
+      },
+      "Sie sagt es ganz leise, ohne ihr Zeichen. Dann isst sie auch den Strich.",
+      {
+       "wer": "finchen",
+       "text": "Interessant!"
+      }
+     ],
+     "gibt": [
+      "f_sfi"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Ich habe den Mund voll!"
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "id": "finchen#3"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er steht noch am Kamin. Seins ist als Einziges schon offen. Die schiefe Praline liegt auf seiner Hand und sieht dort sehr klein aus."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_schmeckt8k",
+     "frage": "Wie schmeckt sie?",
+     "zeilen": [
+      "Er bricht sie in der Mitte durch. Die größere Hälfte hält er nach unten. Sie ist sofort fort.",
+      "Dann isst er seine. Du hast noch nie jemanden so langsam essen sehen.",
+      {
+       "wer": "kaspar",
+       "text": "Muss ich etwas Richtiges sagen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Es gibt kein Falsch. Das hat er auch gewusst."
+      },
+      "Es dauert. Im Kamin fällt ein Scheit um. Du wartest, so wie er immer gewartet hat.",
+      {
+       "wer": "kaspar",
+       "text": "Nach Feuer. Und hinten ein bisschen nach Schnee."
+      }
+     ],
+     "gibt": [
+      "f_sk"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Hm. Schön ist das."
+    }
+   ],
+   "wenn": [
+    "bericht",
+    "!raetsel:r_riss"
+   ],
+   "id": "kaspar#5"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er steht am Kamin, sehr gerade, wie beim Schneider."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_wieder8",
+     "frage": "Kommen Sie wieder?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Wenn man mich fragt."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich frage Sie."
+      },
+      "Er nickt. Er nimmt sich dafür sehr viel Zeit."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_riss"
+   ],
+   "id": "kaspar#6"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_tisch8",
+   "person": "kaspar",
+   "titel": "Ein Platz am Tisch",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "kaspar",
+       "text": "Lesen Sie es hier vor. Dann haben die anderen ihre Ruhe."
+      }
+     ],
+     "hilfe": "Er glaubt, dass er in diesem Buch nicht vorkommt. In seinem Stiefel lag aber etwas.",
+     "behauptungen": [
+      {
+       "text": "Am Tisch mache ich nur Flecken.",
+       "mehr": [
+        {
+         "wer": "kaspar",
+         "text": "Kohle. Geht nicht mehr raus aus den Händen. Ist wie ein Handschuh."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er hat keinen Platz mehr für mich gehabt.",
+       "mehr": [
+        {
+         "wer": "kaspar",
+         "text": "Einer, der weg soll, muss nicht dabeisitzen, wenn vorgelesen wird."
+        }
+       ],
+       "bruch": [
+        "Du siehst auf die Rolle Bindfaden. Er hat sie seit einer Stunde nicht aus der Hand gelegt. Für die nächsten zwanzig Jahre. Er sieht jetzt auch hin, als hätte die Rolle gerade etwas gesagt."
+       ],
+       "bricht": [
+        "za_rolle"
+       ]
+      },
+      {
+       "text": "Der Kessel hört auch gern zu.",
+       "mehr": [
+        {
+         "wer": "kaspar",
+         "text": "Bei Zahlen schläft er ein. Aber Geschichten mag er."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "kaspar",
+       "text": "Zwanzig Jahre Bindfaden. Das ist viel für einen, der gehen soll."
+      },
+      {
+       "wer": "ich",
+       "text": "Das finde ich auch."
+      },
+      {
+       "wer": "kaspar",
+       "text": "Und die anderen? Ich habe ihnen den Herrn Himmelreich genommen."
+      }
+     ],
+     "hilfe": "Er denkt, niemand will neben ihm sitzen. Woher weiß er das?",
+     "behauptungen": [
+      {
+       "text": "Einer muss auf den Druck achten.",
+       "mehr": [
+        {
+         "wer": "kaspar",
+         "text": "Zwölf Striche. Er hält das. Eine Stunde vielleicht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Die wollen mich an dem Tisch nicht haben.",
+       "mehr": [
+        {
+         "wer": "kaspar",
+         "text": "Das muss mir keiner sagen. Das weiß man."
+        }
+       ],
+       "bruch": [
+        "„Hat das jemand gesagt?“, fragst du. „Nein.“ „Haben Sie gefragt?“ Der Kessel knackt. Das große Rad steht ganz still."
+       ],
+       "bricht": [
+        "za_gefragt"
+       ]
+      },
+      {
+       "text": "Man hört alles durch die Rohre.",
+       "mehr": [
+        {
+         "wer": "kaspar",
+         "text": "Sogar, wenn sie leise reden. Sie reden gerade sehr leise."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "za_blaues_buch",
+    "thema:kaspar_komm8"
+   ],
+   "gibt": [
+    "f_kommt"
+   ],
+   "falsch": [
+    "Er schüttelt langsam den Kopf. „Das ist es nicht“, sagt der Kopf.",
+    {
+     "wer": "kaspar",
+     "text": "Hm. Nein."
+    },
+    {
+     "wer": "kaspar",
+     "text": "Sie meinen es gut."
+    },
+    "Er sieht zur Tür. Er sieht wieder weg."
+   ],
+   "abbruch": [
+    "Er dreht am Rad, obwohl es nichts zu drehen gibt. Du wartest, bis er fertig ist. Ihr fangt von vorn an."
+   ],
+   "ende": [
+    "Er steht auf. Er klopft dem Kessel zweimal auf den Bauch, wie man einem Pferd auf den Hals klopft. Dann zieht er den Kittel aus und hängt ihn an den Haken.",
+    {
+     "wer": "kaspar",
+     "text": "Gut. Fragen kann ich ja."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_rohr",
+   "art": "handgriff",
+   "titel": "Eins, das nicht klingt",
+   "text": [],
+   "hilfen": [
+    "Das dickste steht in der Mitte. Klopf einmal darauf.",
+    "Zieh den Lappen heraus. Dann trag das Bündel auf den Sack.",
+    "Zieh die Schnur auf und schlag das Tuch nach beiden Seiten zurück."
+   ],
+   "geloest": [
+    "Es ist kleiner, als du dachtest. Es passt in eine Hand. Aus allen Seiten schauen Papierstreifen heraus, als hätte das Buch in den letzten neun Jahren Federn bekommen."
+   ],
+   "gibt": [
+    "za_blaues_buch"
+   ],
+   "szene": {
+    "titel": "Eins, das nicht klingt",
+    "auftrag": "Klopf an die Rohre und such das, das nichts sagt.",
+    "handgriff": "handwerk",
+    "bild": "rohrkiste",
+    "anfang": "Du hältst die Laterne über die Kiste. Du klopfst sonst nur an Türen.",
+    "schritte": [
+     {
+      "id": "dick",
+      "teil": "dick",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Das Rohr finden, das nicht klingt",
+      "gut": "„Pock.“ Es hört sich an wie jemand, der den Mund voll hat."
+     },
+     {
+      "id": "lappen",
+      "teil": "lappen",
+      "art": "ziehen",
+      "text": "Den Lappen herausziehen",
+      "gut": "Er riecht nach Kupferglanz. Und er ist gewaschen. Kaspar hat sogar sein Versteck geputzt.",
+      "frueh": "Du ziehst daran. Es sitzt fest. Klopf lieber erst an."
+     },
+     {
+      "id": "buendel",
+      "teil": "buendel",
+      "art": "tragen",
+      "text": "Das Bündel auf den Kakaosack legen",
+      "gut": "So groß wie ein halbes Brot. Es ist verschnürt. Zweimal herum, und dann ein Knoten.",
+      "frueh": "Da steckt noch der Lappen davor."
+     },
+     {
+      "id": "schnur",
+      "teil": "schnur",
+      "art": "ziehen",
+      "text": "Den Bindfaden aufziehen",
+      "gut": "Der Knoten geht beim ersten Mal auf. Er wollte also gefunden werden. Oder er wollte es wenigstens nicht schwer machen.",
+      "frueh": "Erst auf den Sack damit. Hier ist überall Ruß."
+     },
+     {
+      "id": "zipfel",
+      "teil": "zipfel1,zipfel2",
+      "art": "ziehen",
+      "text": "Das Tuch zurückschlagen",
+      "gut": "Blau. Mit einem goldenen Rand.",
+      "frueh": "Der Bindfaden hält noch alles zusammen."
+     },
+     {
+      "id": "russ",
+      "teil": "russ",
+      "art": "wischen",
+      "text": "Den Ruß abwischen",
+      "gut": "Auf dem Deckel steht nichts. Nur ein Daumen hat dort in neun Jahren eine helle Stelle hinterlassen."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "rohr1",
+      "text": "Dong. Ein tiefes, sehr zufriedenes Dong."
+     },
+     {
+      "id": "rohr2",
+      "text": "Ding. Der Ton bleibt in der Luft stehen und sieht sich um."
+     },
+     {
+      "id": "rohr3",
+      "text": "„So stelle ich mir Lyon vor“, sagt Florentin von seinem Sack aus. „Am Abend.“"
+     },
+     {
+      "id": "rohr4",
+      "text": "Plong. Eine Spinne kommt heraus, hört sich das an und geht wieder hinein."
+     },
+     {
+      "id": "rohr5",
+      "text": "Es klingt wie eine Kuh, die eine gute Nachricht bekommen hat."
+     },
+     {
+      "id": "rohr6",
+      "text": "Bim. Es könnte auch ein sehr kleines Fahrrad gewesen sein."
+     },
+     {
+      "id": "rohr7",
+      "text": "Das ist der Anfang von einem Lied. Florentin pfeift weiter. Das Lied gibt es nicht."
+     },
+     {
+      "id": "rohr8",
+      "text": "Klack. Da ist ein Knick drin. Jemand hat ihn mit Bindfaden geflickt."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kakao",
+   "art": "handgriff",
+   "titel": "Sieben Tassen",
+   "text": [],
+   "hilfen": [
+    "Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.",
+    "Zu voll? Tipp die Tasse an und trink einen Schluck ab."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sieben Tassen",
+    "auftrag": "Schenk jedem so viel ein, wie er mag.",
+    "handgriff": "einschenken",
+    "was": "kakao",
+    "farbe": "messing",
+    "ort": "stube",
+    "uhr": "7:20",
+    "tassen": [
+     {
+      "id": "valentin",
+      "name": "Valentin",
+      "ziel": 0.24,
+      "text": "Nur einen Schluck. Er legt beide Hände darum, als wäre es ein kleiner Ofen."
+     },
+     {
+      "id": "eugenie",
+      "name": "Eugenie",
+      "ziel": 0.5,
+      "text": "Sie hält das Lineal daneben. Dann nickt sie. Sie hätte es auch so geglaubt."
+     },
+     {
+      "id": "balduin",
+      "name": "Balduin",
+      "ziel": 0.93,
+      "text": "Bis ganz an den Rand. Er beugt sich hinunter und trinkt den ersten Schluck, ohne die Tasse anzufassen."
+     },
+     {
+      "id": "philippa",
+      "name": "Philippa",
+      "ziel": 0.7,
+      "text": "„In Hamburg ist er dünner“, sagt sie. „Das bleibt bitte in diesem Raum.“"
+     },
+     {
+      "id": "kaspar",
+      "name": "Kaspar",
+      "ziel": 0.8,
+      "text": "Er ist noch nicht da. Du füllst sie trotzdem. Finchen legt eine Untertasse darauf, damit sie warm bleibt."
+     },
+     {
+      "id": "trueffel",
+      "name": "Trüffel",
+      "ziel": 0.6,
+      "text": "Unter dem Tisch hört man ein Schlürfen. Die Schüssel ist schon wieder leer. Du tust, als hättest du nichts gemerkt, und füllst nach."
+     },
+     {
+      "id": "ferdinand",
+      "name": "Der Ehrenplatz",
+      "ziel": 0.75,
+      "text": "Finchen hat ihm eine Tasse hingestellt. Keiner sagt etwas. Du schenkst sie genauso sorgfältig ein wie die anderen."
+     }
+    ],
+    "verschuettet": "„Macht nichts!“, sagt Finchen. „Er hat auch immer gekleckert! Er hat gesagt, dann hat der Tisch auch etwas davon!“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_antworten",
+   "art": "zuordnen",
+   "titel": "Acht Antworten",
+   "text": [
+    "Auf jedem Zettel steht eine Antwort auf dieselbe Frage. Namen stehen nicht dabei. Unter jeder steht: „So ist das also.“"
+   ],
+   "hilfen": [
+    "Wer spricht sogar beim Schmecken mit Ausrufezeichen? Und wer braucht nie mehr als ein Wort?",
+    "Einer sitzt immer auf gepackten Koffern. Einer hat Angst im Dunkeln. Und eine sagt es höchst ungern."
+   ],
+   "geloest": [
+    "Acht Zettel, acht Leute. Er hat neun Jahre lang durch andere geschmeckt. Und hinten steht auf jedem auch noch etwas."
+   ],
+   "gibt": [
+    "za_antworten",
+    "f_rueckseiten"
+   ],
+   "links": [
+    "„Als hätte schon jemand das Licht angelassen.“",
+    "„Als hätte jemand den ganzen Nachmittag Zeit für einen.“",
+    "„Wie Waschtag, aber mit Sonne!“",
+    "„Als ob man gleich losfährt.“",
+    "„Violett. Aber das leise.“",
+    "„Zart. Mit einem Hauch bitter.“",
+    "„Leider sehr gut.“",
+    "„Warm.“"
+   ],
+   "rechts": [
+    "Balduin",
+    "Eugenie",
+    "Finchen",
+    "Florentin",
+    "Rosalie",
+    "Valentin",
+    "Philippa",
+    "Kaspar"
+   ]
+  },
+  {
+   "id": "r_haelften",
+   "art": "handgriff",
+   "titel": "Fünf Risse",
+   "text": [],
+   "hilfen": [
+    "Lies laut. Der Satz muss über den Riss laufen, ohne zu stolpern.",
+    "Wer schleppt hier Säcke? Und was stellt man lieber nicht neben das Marzipan?"
+   ],
+   "geloest": [
+    "Du liest alle fünf hintereinander, von Rand zu Rand. Es sind fünf Geschenke. Man hat sie nur in der Mitte durchgerissen."
+   ],
+   "gibt": [
+    "za_ganz"
+   ],
+   "szene": {
+    "titel": "Fünf Risse",
+    "auftrag": "Leg die Hälften zusammen, bis jeder Satz über den Riss läuft.",
+    "handgriff": "haelften",
+    "saat": 8,
+    "anfang": "Die einen haben sie gefunden. Die anderen hatte er in der Tasche. Dazwischen lagen drei Tage.",
+    "falsch": "„Das kann er nicht gemeint haben“, sagt Balduin. „Oder doch? Nein.“",
+    "ganz": "Fünf ganze Blätter. Balduin liest seines zum vierten Mal. Bei jedem Mal wird seine Laterne ein bisschen heller. Das bildest du dir vielleicht nur ein.",
+    "paare": [
+     {
+      "links": "Eine Malmaschine, Modell Flora. Eine Rose gleicht der anderen.",
+      "rechts": "Sofort abbestellen! Eine Rose, die niemand gemalt hat, ist nur Zucker."
+     },
+     {
+      "links": "Valentin wird ab Januar nicht mehr gebraucht,",
+      "rechts": "um Säcke zu schleppen. Er wird Direktor der neuen Schule. Gurken erlaubt!"
+     },
+     {
+      "links": "Leider hat meine Schwester keinen Anteil",
+      "rechts": "bekommen, obwohl ihr die Hälfte gehört. Ändern Sie es bis morgen!"
+     },
+     {
+      "links": "Der Nachtwächter bekommt ab Januar kein Petroleum mehr",
+      "rechts": "zugeteilt. Er nimmt sich, so viel er will. Dunkel wird es von ganz allein."
+     },
+     {
+      "links": "Eine Kiste Kernseife. Bitte stellen Sie so etwas nie wieder",
+      "rechts": "neben das Marzipan. Obwohl es interessant war."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tasche",
+   "art": "handgriff",
+   "titel": "Eine Tasche im Buchdeckel",
+   "text": [],
+   "hilfen": [
+    "Unter dem großen Bogen liegt noch etwas.",
+    "Es sind drei Dinge: ein Bauplan, ein Brief und etwas Goldenes."
+   ],
+   "geloest": [
+    "Ein Deckel für Eugenie, ein Brief für Rosalie. Und ein Bogen, den du erst einmal nicht ganz auffaltest. Der gehört jemand anderem."
+   ],
+   "gibt": [
+    "f_tasche"
+   ],
+   "szene": {
+    "titel": "Eine Tasche im Buchdeckel",
+    "auftrag": "Sieh nach, was er hinten im Buch aufgehoben hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "3f5d86",
+    "streu": [
+     "kruemel"
+    ],
+    "menge": 5,
+    "funde": [
+     {
+      "was": "golddeckel",
+      "x": 28,
+      "y": 60,
+      "gross": 1.5,
+      "dreh": -6,
+      "id": "deckel8",
+      "name": "Ein goldener Schachteldeckel",
+      "text": "„Himmelreich und Schwester.“ Die Buchstaben sind genau gleich groß. Er muss sie mit dem Lineal gezogen haben. Mit ihrem Lineal."
+     },
+     {
+      "was": "brief",
+      "x": 72,
+      "y": 62,
+      "gross": 1.2,
+      "dreh": 8,
+      "id": "brief8",
+      "name": "Ein Brief nach Brüssel",
+      "text": "„Sehr geehrte Herren, auf Ihrer Urkunde steht ein falscher Name. Die Rose gehört Rosalie Ambach. Ich habe vier Jahre gebraucht, um das zu schreiben. Schreiben Sie bitte schneller.“"
+     },
+     {
+      "was": "bauplan_zu",
+      "x": 49,
+      "y": 38,
+      "gross": 1.6,
+      "dreh": 3,
+      "id": "plan8",
+      "name": "Ein Bauplan, zweimal gefaltet",
+      "text": "Das Kesselhaus. Du kennst diese Zeichnung. Aber das ist nicht das Blatt, das bei Kaspar hinter den Brettern hing. Dieses hier hat noch alle Ecken."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_plan",
+   "art": "handgriff",
+   "titel": "Zwei Pläne im Morgenlicht",
+   "text": [],
+   "hilfen": [
+    "Zieh den Vorhang auf und falte den zweiten Plan auseinander.",
+    "Häng zuerst den ganzen Plan an die Scheibe. Dann häng den von Kaspar darüber.",
+    "Lass die Hände still, bis es hell ist. Dann zeig auf den kleinen Stall."
+   ],
+   "geloest": [
+    "„Stall“, liest Kaspar. Er liest es noch einmal. Dann setzt er sich auf den Boden."
+   ],
+   "gibt": [
+    "za_stall"
+   ],
+   "szene": {
+    "titel": "Zwei Pläne im Morgenlicht",
+    "auftrag": "Halt beide Blätter ans Fenster und warte, bis die Sonne aufgeht.",
+    "handgriff": "handwerk",
+    "bild": "zweiplaene",
+    "zeilen": [
+     "Abreißen",
+     "und neu bauen,",
+     "mit großen Fenstern.",
+     "Und mit einem Stall!"
+    ],
+    "anfang": "Kaspar steht neben dir. Er sieht auf seine Stiefel. Er hat sein Blatt schon in der Hand.",
+    "schritte": [
+     {
+      "id": "vorhang",
+      "teil": "vorhang",
+      "art": "ziehen",
+      "text": "Den Vorhang aufziehen",
+      "gut": "Draußen ist alles blau. Über der Mauer hat jemand einen hellen Strich gezogen."
+     },
+     {
+      "id": "falte1",
+      "teil": "falte1",
+      "art": "ziehen",
+      "text": "Den zweiten Plan auffalten",
+      "gut": "Dasselbe Haus. Derselbe Schornstein.",
+      "frueh": "Man sieht ja gar nichts. Erst der Vorhang."
+     },
+     {
+      "id": "falte2",
+      "teil": "falte2",
+      "art": "ziehen",
+      "text": "Und noch einmal auffalten",
+      "gut": "„Da ist etwas dran“, sagt Kaspar. „An der Seite. Was ist das?“ Es sieht aus wie eine Hütte.",
+      "frueh": "Der Reihe nach. Das Papier ist schon oft gefaltet worden."
+     },
+     {
+      "id": "neu",
+      "teil": "neu",
+      "art": "tragen",
+      "text": "Den ganzen Plan an die Scheibe hängen",
+      "gut": "Es ist noch zu dunkel zum Lesen. Du siehst nur, dass da mehr steht als ein Wort.",
+      "frueh": "Er ist noch gefaltet."
+     },
+     {
+      "id": "alt",
+      "teil": "alt",
+      "art": "tragen",
+      "text": "Kaspars Plan darüberhängen",
+      "gut": "Er gibt dir das Blatt. Seine Hand lässt es erst beim zweiten Mal los. Die Linien passen genau aufeinander.",
+      "frueh": "„Erst den anderen“, sagt Kaspar. „Den ganzen.“"
+     },
+     {
+      "id": "sonne",
+      "teil": "sonne",
+      "art": "warten",
+      "sek": 7,
+      "text": "Warten, bis es hell wird",
+      "gut": "Die Sonne steigt über die Mauer und scheint durch beide Blätter auf einmal. Und da steht es, alles hintereinander, in einem einzigen Satz."
+     },
+     {
+      "id": "stall",
+      "teil": "stall",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Auf das kleine Haus daneben zeigen",
+      "gut": "Es hat eine Tür, ein rundes Fenster und einen Kringel.",
+      "frueh": "Es ist noch zu dunkel. Man sieht nur einen Fleck."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "ungeduld",
+      "text": "Die Sonne lässt sich nicht drängen. Kaspar auch nicht."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_riss",
+   "art": "handgriff",
+   "titel": "Kniff, Daumennagel, Riss",
+   "text": [],
+   "hilfen": [
+    "Falte den Brief in der Mitte und zieh den Daumen über den Falz.",
+    "Klapp ihn wieder auf und reiß langsam. Wer eilt, reißt schief.",
+    "Dreh die untere Hälfte um, tauch die Feder ein und schreib zwei Zeilen."
+   ],
+   "geloest": [
+    "Oben steht noch: „Herzlichen Glückwunsch! Sie haben gewonnen.“ Mehr hat da nie stehen müssen. Den Streifen legst du ins blaue Buch, zu den anderen."
+   ],
+   "gibt": [
+    "za_zettel"
+   ],
+   "szene": {
+    "titel": "Kniff, Daumennagel, Riss",
+    "auftrag": "Reiß unten ein Stück von deinem Brief ab und schreib Kaspars Antwort auf die Rückseite.",
+    "handgriff": "handwerk",
+    "bild": "zettelriss",
+    "zeilen": [
+     "Herzlichen Glückwunsch!",
+     "Sie haben gewonnen.",
+     "Bringen Sie Hunger mit",
+     "und eine Meinung.",
+     "Nach Feuer. Und hinten",
+     "ein bisschen nach Schnee."
+    ],
+    "anfang": "Andere Leute haben für so etwas ein Notizbuch. Du auch. Aber das hier gehört auf so ein Papier.",
+    "schritte": [
+     {
+      "id": "falz",
+      "teil": "falz",
+      "art": "ziehen",
+      "text": "Den Brief in der Mitte falten",
+      "gut": "Unten auf oben. Das Papier kennt den Weg."
+     },
+     {
+      "id": "daumen",
+      "teil": "daumen",
+      "art": "ziehen",
+      "text": "Mit dem Daumennagel über den Falz fahren",
+      "gut": "Es gibt ein kleines Geräusch dabei. Rosalie sieht auf. Valentin sieht auf. Sie kennen es alle.",
+      "frueh": "Erst falten. Sonst reißt er, wohin er will."
+     },
+     {
+      "id": "auf",
+      "teil": "falz",
+      "art": "ziehen",
+      "nach": 0,
+      "text": "Wieder aufklappen",
+      "gut": "Eine feine Linie, quer über deinen Gewinn."
+     },
+     {
+      "id": "riss",
+      "teil": "riss",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Langsam abreißen",
+      "gut": "Ritsch. Es klingt gar nicht, als ginge etwas kaputt. Es klingt, als hätte es jemand eilig, sich etwas zu merken.",
+      "frueh": "Noch einmal mit dem Daumen darüber. So hat er es auch gemacht."
+     },
+     {
+      "id": "wenden",
+      "teil": "wenden",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Die untere Hälfte umdrehen",
+      "gut": "Hinten ist sie leer. Hinten sind sie immer leer. Darum hat er sie so gern gehabt."
+     },
+     {
+      "id": "feder",
+      "teil": "feder",
+      "art": "tragen",
+      "text": "Die Feder in die braune Tinte tauchen",
+      "gut": "Eugenie hat dir das Tintenglas hingeschoben, ohne ein Wort. Es ist seins."
+     },
+     {
+      "id": "zeile1",
+      "teil": "zeile1",
+      "art": "ziehen",
+      "text": "Die erste Zeile schreiben",
+      "gut": "Sie geht bergauf. Das macht die Feder von allein.",
+      "frueh": "Die Feder ist trocken."
+     },
+     {
+      "id": "zeile2",
+      "teil": "zeile2",
+      "art": "ziehen",
+      "text": "Die zweite Zeile schreiben",
+      "gut": "Darunter ist noch Platz. Du schreibst sehr klein: „So ist das also.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_knopf",
+   "art": "handgriff",
+   "titel": "Die sechste Flamme",
+   "text": [],
+   "hilfen": [
+    "Zieh den Bindfaden zur Nadel. Dann leg den Knopf an seinen Platz.",
+    "Viermal stechen, dann zweimal herumwickeln. Drehen, immer im Kreis.",
+    "Zieh fest und beiß den Faden ab. Eine Schere gibt es hier nicht."
+   ],
+   "geloest": [
+    "Kaspar sieht an sich hinunter. Er zählt. Er kommt auf sechs. Er zählt noch einmal, weil es so schön war."
+   ],
+   "gibt": [
+    "za_sechs_flammen"
+   ],
+   "szene": {
+    "titel": "Die sechste Flamme",
+    "auftrag": "Näh Kaspar den Knopf an. Mit seinem eigenen Bindfaden.",
+    "handgriff": "handwerk",
+    "bild": "knopfnaht",
+    "anfang": "Rosalie leiht dir eine Nadel. Kaspar hält still. Er hält so still, wie sonst nur der Kessel hält, wenn alles gut ist.",
+    "schritte": [
+     {
+      "id": "faden",
+      "teil": "faden",
+      "art": "tragen",
+      "text": "Den Bindfaden einfädeln",
+      "gut": "Das erste Stück von einer Rolle, die zwanzig Jahre reichen soll. Es ist ein gutes erstes Stück."
+     },
+     {
+      "id": "knopf",
+      "teil": "knopf",
+      "art": "tragen",
+      "text": "Den Knopf an seinen Platz legen",
+      "gut": "Der Stoff erinnert sich an ihn. Da ist noch ein runder Abdruck.",
+      "frueh": "„Erst der Faden“, sagt Kaspar. „Sonst fällt er wieder.“"
+     },
+     {
+      "id": "stich",
+      "teil": "stich",
+      "art": "klopfen",
+      "mal": 4,
+      "text": "Viermal hindurchstechen",
+      "gut": "Du stichst dich nur ein einziges Mal. Du sagst „interessant“."
+     },
+     {
+      "id": "wickeln",
+      "teil": "wickeln",
+      "art": "drehen",
+      "mal": 2,
+      "text": "Den Faden herumwickeln",
+      "gut": "„Zweimal herum“, sagt Kaspar. „Und dann ein Knoten.“ Das hättest du gewusst."
+     },
+     {
+      "id": "fest",
+      "teil": "fest",
+      "art": "ziehen",
+      "text": "Den Knoten festziehen",
+      "gut": "Den reißt keiner mehr ab. Auch kein großer Hahn."
+     },
+     {
+      "id": "ab",
+      "teil": "ab",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Den Faden abbeißen",
+      "gut": "Es gibt im ganzen Haus keine Schere. Finchen hat sie seit gestern alle bei den Mützen. Du beißt. Er schmeckt nach Vanille.",
+      "frueh": "Noch nicht. Erst der Knoten."
+     },
+     {
+      "id": "zu",
+      "teil": "zu",
+      "art": "ziehen",
+      "text": "Die Weste zuknöpfen",
+      "gut": "Von unten nach oben. Beim letzten Knopf hilft er mit. Zum ersten Mal seit gestern Abend ist sie zu."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_rueckseiten",
+    "za_halb_rosalie"
+   ],
+   "zeilen": [
+    "Der halbe Bestellschein hört unten mit einem Riss auf. Der Zettel mit dem leisen Violett fängt oben mit einem Riss an. Du schiebst sie zusammen. Es ist ein und dasselbe Blatt."
+   ],
+   "gibt": [
+    "f_untere"
+   ]
+  },
+  {
+   "aus": [
+    "f_kessel8",
+    "za_bohnen"
+   ],
+   "zeilen": [
+    "Ein verbrannter Sack, ein Wort und neun Jahre. Der Goldene Löffel gehörte die ganze Zeit dem Mann, der ihn genommen hat."
+   ],
+   "gibt": [
+    "za_sein_loeffel"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wo",
+   "text": "Kaspar möchte, dass du ihm das blaue Buch vorliest. Frag ihn, wo es ist.",
+   "hilfen": [
+    "Kaspar ist im Kesselhaus, ganz oben links."
+   ],
+   "fertig": [
+    "thema:kaspar_wo8"
+   ]
+  },
+  {
+   "id": "z_rohr",
+   "text": "Ein Rohr klingt, wenn man klopft. Eins nicht.",
+   "hilfen": [
+    "Die Kiste mit den Ofenrohren steht im Kakaolager, ganz unten.",
+    "Klopf auf das Rohr, das am dicksten ist."
+   ],
+   "wenn": [
+    "thema:kaspar_wo8"
+   ],
+   "fertig": [
+    "raetsel:r_rohr"
+   ]
+  },
+  {
+   "id": "z_kakao",
+   "text": "Alle sollen dabei sein. Und alle brauchen etwas Warmes in der Hand.",
+   "hilfen": [
+    "Finchen steht am Versuchstisch und weiß, wie jeder seinen Kakao mag.",
+    "Die Tassen stehen auf der langen Tafel im Probiersaal."
+   ],
+   "wenn": [
+    "raetsel:r_rohr"
+   ],
+   "fertig": [
+    "raetsel:r_kakao"
+   ]
+  },
+  {
+   "id": "z_kommt",
+   "text": "Ein Stuhl ist noch leer. Hol Kaspar an den Tisch.",
+   "hilfen": [
+    "Sag ihm, dass du das Buch hast. Dann rede mit ihm in Ruhe.",
+    "In seinem Stiefel lag etwas für zwanzig Jahre. Und im Kesselhaus hat eine einzige Frage gefehlt."
+   ],
+   "wenn": [
+    "raetsel:r_rohr"
+   ],
+   "fertig": [
+    "verhoer:v_tisch8"
+   ]
+  },
+  {
+   "id": "z_eins",
+   "text": "Es ist nicht mehr Mitternacht. Lies ihnen trotzdem daraus vor.",
+   "hilfen": [
+    "Das Buch liegt vor dem Ehrenplatz, am Kopf der Tafel.",
+    "Erst die erste Seite. Dann die zweite."
+   ],
+   "wenn": [
+    "ereignis:e_platz"
+   ],
+   "fertig": [
+    "ereignis:e_seite2"
+   ]
+  },
+  {
+   "id": "z_zettel",
+   "text": "Acht Zettel sind aus dem Buch gefallen. Wer hat was geantwortet?",
+   "hilfen": [
+    "Die Zettel liegen auf der langen Tafel.",
+    "Frag die anderen, was sie geantwortet haben. Sie wissen es alle noch."
+   ],
+   "wenn": [
+    "ereignis:e_seite2"
+   ],
+   "fertig": [
+    "raetsel:r_antworten"
+   ]
+  },
+  {
+   "id": "z_hinten",
+   "text": "Auf der Rückseite steht auch etwas. Lies die Zettel von hinten.",
+   "hilfen": [
+    "Schlag das Notizbuch auf und leg die Rückseiten zu einem halben Blatt, das du schon hast.",
+    "Der halbe Bestellschein von Rosalie passt genau.",
+    "Danach leg an der langen Tafel alle Hälften zusammen."
+   ],
+   "wenn": [
+    "raetsel:r_antworten"
+   ],
+   "fertig": [
+    "raetsel:r_haelften"
+   ]
+  },
+  {
+   "id": "z_tasche",
+   "text": "Der Buchdeckel ist hinten dicker als vorn. Sieh nach, was darin steckt.",
+   "hilfen": [
+    "Das Buch liegt vor dem Ehrenplatz."
+   ],
+   "wenn": [
+    "raetsel:r_haelften"
+   ],
+   "fertig": [
+    "raetsel:r_tasche"
+   ]
+  },
+  {
+   "id": "z_bringen",
+   "text": "Drei Leute kennen nur einen halben Satz. Bring ihnen den Rest.",
+   "hilfen": [
+    "Valentin ist im Marmorsaal, Rosalie in der Malstube und Eugenie im Kontor.",
+    "Sag ihnen, dass du die andere Hälfte gefunden hast."
+   ],
+   "wenn": [
+    "raetsel:r_tasche"
+   ],
+   "fertig": [
+    "f_v8",
+    "f_r8",
+    "f_e8"
+   ]
+  },
+  {
+   "id": "z_plan",
+   "text": "Einer hat auch nur ein halbes Blatt. Es sind zwei Bögen Bauplan.",
+   "hilfen": [
+    "Kaspar sitzt noch an der langen Tafel. Frag ihn nach seinem Plan.",
+    "Dann geh mit den beiden Plänen ans Fenster. Es wird bald hell."
+   ],
+   "wenn": [
+    "f_v8",
+    "f_r8",
+    "f_e8"
+   ],
+   "fertig": [
+    "raetsel:r_plan"
+   ]
+  },
+  {
+   "id": "z_name",
+   "text": "Kaspar steht nicht im Buch. Oder steht er da, wo du noch nicht gelesen hast?",
+   "hilfen": [
+    "Zwei Seiten im blauen Buch kleben aneinander. Lös sie vorsichtig.",
+    "Lies genau, wo die Bohnen zu dunkel wurden. Dann frag den, der dort jeden Tag steht.",
+    "Leg im Notizbuch das Rezept und die Geschichte von den Bohnen zusammen."
+   ],
+   "wenn": [
+    "ereignis:e_stall"
+   ],
+   "fertig": [
+    "za_sein_loeffel"
+   ]
+  },
+  {
+   "id": "z_schreiben",
+   "text": "Über dem Rezept ist eine Zeile frei. Sag es ihm zuerst.",
+   "hilfen": [
+    "Zeig Kaspar, was du herausgefunden hast."
+   ],
+   "wenn": [
+    "za_sein_loeffel"
+   ],
+   "fertig": [
+    "ereignis:e_name"
+   ]
+  },
+  {
+   "id": "z_wuensche",
+   "text": "Eugenie hat noch ein Buch mitgebracht, ein rotes.",
+   "hilfen": [
+    "Das Wunschbuch liegt auf der langen Tafel. Lies die letzte Seite."
+   ],
+   "wenn": [
+    "ereignis:e_name"
+   ],
+   "fertig": [
+    "ereignis:e_laterne5"
+   ]
+  },
+  {
+   "id": "z_papier",
+   "text": "Das siebte Pralinenpapier. Diesmal schreibst du auf, was fast keiner gewusst hat.",
+   "hilfen": [
+    "Tippe oben auf „Bericht“. Es geht um eine Frage und um einen Löffel."
+   ],
+   "wenn": [
+    "ereignis:e_laterne5"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_reihum",
+   "text": "Acht Säckchen sind noch zu. Geh reihum und stell die Frage, die hier jetzt fehlt.",
+   "hilfen": [
+    "Alle sitzen im Probiersaal. Frag jeden: „Wie schmeckt sie?“",
+    "Vergiss Kaspar nicht."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "ereignis:e_letzte"
+   ]
+  },
+  {
+   "id": "z_riss",
+   "text": "So eine Antwort muss man aufschreiben. Du hast nur leider kein Papier.",
+   "hilfen": [
+    "In deiner Jacke steckt noch ein Brief. Leg ihn auf den Ehrenplatz."
+   ],
+   "wenn": [
+    "ereignis:e_letzte"
+   ],
+   "fertig": [
+    "raetsel:r_riss"
+   ]
+  },
+  {
+   "id": "z_knopf",
+   "text": "Im Flur ziehen zwei Schutzleute ihre Stiefel an. Und in deiner Tasche liegt noch ein Knopf.",
+   "hilfen": [
+    "Kaspar steht am Kamin. Dort ist das Licht am besten."
+   ],
+   "wenn": [
+    "raetsel:r_riss"
+   ],
+   "fertig": [
+    "ereignis:e_abschied"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_buch",
+   "zeilen": [
+    "Florentin ist aufgestanden. Er nimmt den Hut ab.",
+    {
+     "wer": "florentin",
+     "text": "Ich habe immer gedacht, da stehen die Züge drin. Er hat hineingesehen, bevor er losgelaufen ist, und danach war er nie zu spät."
+    },
+    "Das Buch wiegt fast nichts. Es würde sich von selbst öffnen, wenn du den Daumen wegnimmst."
+   ],
+   "wenn": [
+    "raetsel:r_rohr"
+   ],
+   "titel": "Neun Jahre in einer Hand",
+   "wahl": {
+    "frage": "Niemand außer Florentin sieht dir zu.",
+    "optionen": [
+     {
+      "id": "zu",
+      "text": "Zulassen. Er wollte es allen vorlesen und nicht mir.",
+      "zeilen": [
+       "Du bindest den Faden wieder herum. Zweimal, und dann ein Knoten. Er sieht nicht so gut aus wie der von Kaspar."
+      ],
+      "gibt": [
+       "g_zart_buch_zu"
+      ]
+     },
+     {
+      "id": "spalt",
+      "text": "Einen winzigen Spalt öffnen",
+      "zeilen": [
+       "Du siehst ein einziges Wort: „nichts“. Es steht auf der ersten Seite, mitten in einer Zeile. Du machst das Buch sofort wieder zu. Mit so einem Wort soll keiner allein sein.",
+       {
+        "wer": "florentin",
+        "text": "Ich hole meinen Koffer. Falls es länger dauert."
+       }
+      ],
+      "gibt": [
+       "g_zart_buch_spalt"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "florentin": [
+     26.5,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "e_kommt",
+   "zeilen": [
+    "Kaspar geht neben dir her, bis zur Tür vom Probiersaal. Dort bleibt er stehen und studiert die Klinke. Er will erst hinein, wenn alle sitzen."
+   ],
+   "wenn": [
+    "verhoer:v_tisch8"
+   ],
+   "titel": "Er wartet im Flur",
+   "personen": {
+    "kaspar": "im_flur"
+   }
+  },
+  {
+   "id": "e_platz",
+   "zeilen": [
+    "Alle sitzen. Es ist so still, dass man den Schokoladenbrunnen hört. Die Tür geht auf, langsam und nur halb. Kaspar steht auf der Schwelle. Er hat die gute Weste an, mit fünf Flammen und einer Lücke. In den Händen dreht er seine Mütze.",
+    "Er sieht den leeren Stuhl neben Philippa. Er sieht alle der Reihe nach an. Er holt Luft wie jemand, der gleich ins kalte Wasser springt.",
+    {
+     "wer": "kaspar",
+     "text": "Ist hier noch frei?"
+    },
+    "Es ist eine Frage. Du hast mitgezählt. In dieser Nacht hat er noch keine so schwere gestellt.",
+    "Einen Augenblick lang bewegt sich niemand. Dann rutscht Valentin ein Stück.",
+    {
+     "wer": "eugenie",
+     "text": "Es zieht, Kaspar. Machen Sie die Tür zu und setzen Sie sich."
+    },
+    {
+     "wer": "finchen",
+     "text": "Der Kakao ist noch warm! Ich habe eine Untertasse draufgelegt!"
+    },
+    "Er setzt sich, ganz vorn auf die Kante. Unter dem Tisch legt sich etwas Schweres auf seine Stiefel und seufzt."
+   ],
+   "wenn": [
+    "ereignis:e_kommt",
+    "raetsel:r_kakao"
+   ],
+   "titel": "„Ist hier noch frei?“",
+   "personen": {
+    "eugenie": [
+     23.5,
+     13.5
+    ],
+    "valentin": [
+     24.5,
+     13.5
+    ],
+    "rosalie": [
+     25.5,
+     13.5
+    ],
+    "florentin": [
+     26.5,
+     13.5
+    ],
+    "philippa": [
+     27.5,
+     14.5
+    ],
+    "finchen": [
+     23.5,
+     15.5
+    ],
+    "balduin": "am_kamin",
+    "kaspar": [
+     26.5,
+     15.5
+    ]
+   }
+  },
+  {
+   "id": "e_seite1",
+   "zeilen": [
+    "Du hörst auf zu lesen. Du hörst eine Uhr. Dann fällt in der ganzen Reihe ein Groschen nach dem anderen.",
+    {
+     "wer": "finchen",
+     "text": "Die Seife. Er hat die Seife aufgegessen. Und ich habe gedacht, er ist nur höflich."
+    },
+    {
+     "wer": "valentin",
+     "text": "Vor neun Jahren hat er mich zum ersten Mal gefragt. Vorher hat er es mir immer gesagt."
+    },
+    {
+     "wer": "rosalie",
+     "text": "Ich habe geglaubt, er will mich prüfen."
+    },
+    {
+     "wer": "philippa",
+     "text": "Er hat mir einmal eine Tafel geschickt und gefragt, ob sie nach etwas schmeckt. Ich habe zurückgeschrieben: nach Angeberei."
+    },
+    "Eugenie sagt nichts. Sie hat ihren Kneifer abgenommen und putzt ihn mit der Tischdecke. Dann sagt sie es doch.",
+    {
+     "wer": "eugenie",
+     "text": "Ich habe zu ihm gesagt: Frag nicht so viel, Ferdinand. Das ist keine Schule. Neun Jahre lang."
+    },
+    "Kaspar sieht in seine Tasse. Er hat die Hände daruntergeschoben, damit niemand sieht, wie sie zittern."
+   ],
+   "wenn": [
+    "za_seite_eins"
+   ],
+   "titel": "Keiner rührt seine Tasse an"
+  },
+  {
+   "id": "e_spalt",
+   "zeilen": [
+    "Da ist es, das Wort, das du im Kakaolager gesehen hast. Mit den anderen zusammen ist es immer noch schwer. Aber jetzt tragen es neun."
+   ],
+   "wenn": [
+    "ereignis:e_seite1",
+    "g_zart_buch_spalt"
+   ],
+   "titel": "Das Wort im Spalt"
+  },
+  {
+   "id": "e_seite2",
+   "zeilen": [
+    "Du blätterst. Über jedem Rezept steht ein Name, und du liest sie alle vor. Es dauert lange. Es ist die schönste Liste, die du je vorgelesen hast.",
+    "„Rosencreme. Rosalie Ambach.“ Dreimal unterstrichen. „Walnuss im Walzertakt. Valentin Brückner.“ „Nougat für einen langen Nachmittag. Meine Schwester.“ „Veilchen mit Senf. Josefine Kranz.“ Dahinter steht: „Interessant!“",
+    "„Orange, Gleis drei. Florentin Wunderlich.“ „Honig mit Licht. Balduin Nachtigall.“",
+    {
+     "wer": "balduin",
+     "text": "Und unterschrieben habe ich auch! Ich habe gedacht, das ist die Quittung für die Laterne!"
+    },
+    {
+     "wer": "florentin",
+     "text": "Zu mir hat er gesagt, es sei eine Postkarte."
+    },
+    "„Salzmandel. Philippa Prinz. Sie hat es im Laden laut gedacht.“",
+    {
+     "wer": "philippa",
+     "text": "Mir gehört ein Stück von Himmelreich? Dann spioniere ich ab jetzt bei mir selbst."
+    },
+    "„Nougat mit Kartoffel.“ Darüber ist nur ein Kringel. „Ich habe eine Praline vor die Bretter gelegt. Am Morgen war sie fort. Das ist auch eine Antwort.“",
+    "Unter dem Tisch grunzt der jüngste Fabrikant des Landes.",
+    {
+     "wer": "eugenie",
+     "text": "Ein Schwein kann nicht Teilhaber sein."
+    },
+    {
+     "wer": "philippa",
+     "text": "In Hamburg säße es längst im Vorstand."
+    },
+    "Alle lachen, zum ersten Mal seit gestern Abend. Nur einer nicht. Kaspar hat bei jedem Namen kurz genickt. Jetzt stellt er seine Tasse hin.",
+    {
+     "wer": "kaspar",
+     "text": "Sehen Sie. Ich stehe da nicht drin."
+    },
+    "Du blätterst noch einmal von vorn. Er hat recht. Es sind acht Namen, und seiner ist nicht dabei. Nur zwei Seiten kannst du nicht lesen. Sie kleben aneinander, dazwischen ist einmal Kakao gewesen.",
+    "Dann rutschen die Papierstreifen heraus. Alle auf einmal, wie Federn aus einem Kissen.",
+    {
+     "wer": "eugenie",
+     "text": "Ich muss etwas rechnen."
+    },
+    "Einer nach dem anderen steht auf. Im Sitzen kann man nicht so viel auf einmal denken. Nur Kaspar bleibt. Und Balduin bleibt auch, damit Kaspar nicht allein ist."
+   ],
+   "wenn": [
+    "za_allen"
+   ],
+   "gibt": [
+    "f_nicht_drin"
+   ],
+   "titel": "Die Namen",
+   "personen": {
+    "valentin": "am_marmortisch",
+    "rosalie": "am_maltisch",
+    "eugenie": [
+     9.5,
+     24.5
+    ],
+    "philippa": [
+     10.5,
+     24.5
+    ],
+    "finchen": "am_versuchstisch",
+    "florentin": [
+     28.5,
+     9.5
+    ],
+    "balduin": "am_kamin",
+    "kaspar": [
+     26.5,
+     15.5
+    ]
+   }
+  },
+  {
+   "id": "e_warm",
+   "zeilen": [
+    "Einer von den Zetteln ist gar kein Papier. Er ist ein Stück Kakaosack, ganz dunkel geworden. „Warm“, steht darauf. Und darunter steht als Einziges etwas anderes: „Stimmt. Das weiß ich noch.“",
+    "Du legst ihn ein bisschen weiter nach vorn als die anderen. Du weißt noch nicht, warum."
+   ],
+   "wenn": [
+    "raetsel:r_antworten"
+   ],
+   "gibt": [
+    "f_warm"
+   ],
+   "titel": "Ein Stück Sack"
+  },
+  {
+   "id": "e_muetze",
+   "zeilen": [
+    "Du legst deine drei halben Blätter auf den Tisch. Balduin sieht sie an. Er nimmt langsam die Mütze ab und greift hinein.",
+    {
+     "wer": "balduin",
+     "text": "Ich habe auch eins. Seit Mittwoch. Ich habe es keinem gezeigt. Ich habe gedacht, dann stimmt es nicht."
+    },
+    "Es klopft an der Tür. Philippa hält eine halbe Rechnung zwischen zwei weißen Fingern.",
+    {
+     "wer": "philippa",
+     "text": "Fräulein Himmelreich schickt die. Sie sagt, der untere Teil fehlt ihr seit März. Sie sagt, sie wollte niemanden damit belasten."
+    },
+    "Fünf halbe Blätter. Jeder hatte eins. Jeder hat gedacht, er sei der Einzige."
+   ],
+   "wenn": [
+    "f_untere"
+   ],
+   "titel": "In der Mütze"
+  },
+  {
+   "id": "e_stall",
+   "zeilen": [
+    "Kaspar sitzt auf dem Boden, mitten in dem kleinen Haus aus Licht. Von unten kommt etwas Rosiges mit einem Schal angelaufen und legt ihm den Kopf auf das Knie.",
+    {
+     "wer": "kaspar",
+     "text": "Er hat das Grunzen gehört."
+    },
+    {
+     "wer": "balduin",
+     "text": "Alle haben das Grunzen gehört, Kaspar. Nur ich habe gedacht, das bin ich."
+    },
+    "Kaspar streicht das Papier glatt, das ihm auf den Schoß gefallen ist. Er legt den Finger auf das Wort und lässt ihn dort liegen.",
+    {
+     "wer": "kaspar",
+     "text": "Große Fenster. Das stand doch in dem roten Buch. Das habe ich mir gewünscht."
+    },
+    {
+     "wer": "ich",
+     "text": "Ja."
+    },
+    {
+     "wer": "kaspar",
+     "text": "Und ich habe geschrieben: Nicht mehr nötig."
+    },
+    "Du setzt dich neben ihn. Es gibt nichts, was man dazu sagen kann. Man kann nur nicht weggehen.",
+    {
+     "wer": "kaspar",
+     "text": "Warum stand das nicht auf meinem? Wo ist die Zeile hin?"
+    },
+    "Du siehst auf den Rand von seinem Blatt. Lauter kleine, runde Bögen. Du siehst auf Trüffel. Trüffel betrachtet auf einmal sehr aufmerksam die Tapete.",
+    {
+     "wer": "ich",
+     "text": "Es hat ein Stück gefehlt."
+    },
+    {
+     "wer": "kaspar",
+     "text": "Hing hinter den Brettern. Da kommt doch keiner hin."
+    },
+    {
+     "wer": "ich",
+     "text": "Nein. Da kommt keiner hin."
+    },
+    "Du schreibst dir das auf. Nicht für den Bericht."
+   ],
+   "wenn": [
+    "raetsel:r_plan"
+   ],
+   "titel": "Er hat es gehört",
+   "zeit": "tag",
+   "personen": {
+    "kaspar": "am_kamin",
+    "balduin": [
+     23.5,
+     15.5
+    ],
+    "eugenie": [
+     23.5,
+     13.5
+    ],
+    "philippa": [
+     27.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "e_loeffel8",
+   "zeilen": [
+    "Er liest es dreimal. Beim dritten Mal bewegt er die Lippen. Dann sieht er zu dem leeren Haken hinauf.",
+    {
+     "wer": "kaspar",
+     "text": "Den hat er jeden Abend angesehen. Ich habe gedacht, der ist ihm mehr wert als ich."
+    },
+    {
+     "wer": "ich",
+     "text": "Er hat jeden Abend Sie angesehen. Der Löffel hing nur dazwischen."
+    },
+    {
+     "wer": "kaspar",
+     "text": "Und „interessant“? Das hat er gesagt, wenn es schlimm war."
+    },
+    "Finchen steht in der Tür, mit einem Geschirrtuch. Sie hat ganz große Augen.",
+    {
+     "wer": "finchen",
+     "text": "Das hat er zu mir auch immer gesagt. Jedes Mal. Und ich habe gedacht …"
+    },
+    "Einer nach dem anderen ist zurückgekommen. Sie stehen da, wo man im Halbkreis steht, wenn einer Geburtstag hat und keiner anfangen will zu singen.",
+    {
+     "wer": "eugenie",
+     "text": "Kaspar. Vor neun Jahren lag jeden Samstag eine Mark auf meinem Tisch. Ein ganzes Jahr. Ich habe sie unter „unerklärlich“ gebucht."
+    },
+    {
+     "wer": "kaspar",
+     "text": "Für die Bohnen."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Zweiundfünfzig Mark. Mit Zinsen sind es sechzig. Ich habe sie nie ausgegeben. Etwas Unerklärliches gibt man nicht aus."
+    },
+    "Du schlägst die Seite auf und legst sie unter die Lampe. Über dem Rezept wartet eine leere Linie. Sie wartet seit neun Jahren."
+   ],
+   "wenn": [
+    "f_gesagt"
+   ],
+   "titel": "Interessant",
+   "wahl": {
+    "frage": "Wer schreibt den Namen hinein?",
+    "optionen": [
+     {
+      "id": "selbst",
+      "text": "Kaspar. Es ist sein Name.",
+      "zeilen": [
+       "Er wischt sich die Hände ab, vorn und hinten und dann noch einmal. Er schreibt langsam, die Zunge zwischen den Zähnen. „Kaspar Lohmann.“ Dann überlegt er und malt noch einen Kringel darunter.",
+       "Auf dem Papier bleibt ein schwarzer Daumen zurück. Eugenie sieht ihn. Sie sagt, das sei ein Stempel."
+      ],
+      "gibt": [
+       "g_zart_name_selbst"
+      ]
+     },
+     {
+      "id": "eugenie",
+      "text": "Eugenie. Was in ihrer Schrift dasteht, gilt.",
+      "zeilen": [
+       "Sie nimmt das Lineal, spitzt den Bleistift und legt den Bleistift wieder weg. Sie nimmt Tinte. „Lohmann, Kaspar“, schreibt sie. Dahinter setzt sie einen Punkt, so rund wie eine Münze.",
+       {
+        "wer": "eugenie",
+        "text": "Jetzt kann es keiner mehr abreißen."
+       }
+      ],
+      "gibt": [
+       "g_zart_name_eugenie"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_name",
+   "zeilen": [
+    {
+     "wer": "eugenie",
+     "text": "Neun Namen. Ein Neuntel. Das geht nicht auf."
+    },
+    "Sie tippt es noch einmal. Hinter dem Komma hört es gar nicht mehr auf.",
+    {
+     "wer": "eugenie",
+     "text": "Es bleibt immer etwas übrig. Egal, wie weit man rechnet."
+    },
+    {
+     "wer": "valentin",
+     "text": "Und was machen wir mit dem Rest?"
+    },
+    "Alle sehen unter den Tisch. Der Rest hat einen Schal um und kaut an einer Serviette.",
+    {
+     "wer": "kaspar",
+     "text": "Aber ich bin doch nicht da. Die da draußen warten auf mich."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Dann ruht der Anteil, bis Sie wieder da sind. So etwas gibt es. Ich lege ein Lesezeichen hinein."
+    },
+    "Keiner sagt, wie lange das ist. Philippa fängt sehr plötzlich an, Tassen zu stapeln.",
+    "Eugenie legt ein dünnes rotes Buch auf den Tisch. Auf dem Deckel klebt ein goldener Stern.",
+    {
+     "wer": "eugenie",
+     "text": "Und das hier hat er noch vollgeschrieben. Gestern, kurz nach neun. Ich hatte keine Zeit, es zu lesen. Ich habe überhaupt keine Zeit gehabt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_loeffel8"
+   ],
+   "titel": "Ein Neuntel",
+   "personen": {
+    "eugenie": [
+     23.5,
+     13.5
+    ],
+    "valentin": [
+     24.5,
+     13.5
+    ],
+    "rosalie": [
+     25.5,
+     13.5
+    ],
+    "florentin": [
+     26.5,
+     13.5
+    ],
+    "philippa": [
+     27.5,
+     14.5
+    ],
+    "finchen": [
+     23.5,
+     15.5
+    ],
+    "balduin": [
+     26.5,
+     15.5
+    ],
+    "kaspar": "am_kamin"
+   }
+  },
+  {
+   "id": "e_gastwunsch",
+   "zeilen": [
+    "Ganz unten steht noch ein Wunsch, in deiner eigenen Schrift. „Einmal ein Fall, in dem nichts fehlt.“ Du hattest gehofft, er hätte ihn übersehen.",
+    "Daneben steht: „Wird erledigt. Ich weiß nur noch nicht, wie.“",
+    "Du liest diese Zeile nicht laut vor."
+   ],
+   "wenn": [
+    "za_erledigt",
+    "za_wunsch"
+   ],
+   "titel": "Deine Zeile"
+  },
+  {
+   "id": "e_laterne5",
+   "zeilen": [
+    {
+     "wer": "balduin",
+     "text": "Umdrehen? Ich? Nach hinten?"
+    },
+    "Er tut es sehr langsam, erst die Augen, dann die Nase und dann den Rest. Auf dem Fensterbrett hinter ihm steht eine Laterne. Sie ist nagelneu, sie ist sehr klein, und sie brennt.",
+    {
+     "wer": "balduin",
+     "text": "Wie lange steht die da?"
+    },
+    {
+     "wer": "finchen",
+     "text": "Seit gestern Abend! Er hat gesagt, wir dürfen nichts verraten! Er hat gewettet, dass Sie es bis Neujahr nicht merken!"
+    },
+    "Balduin nimmt sie in beide Hände. Er hat jetzt mehr Laternen, als er tragen kann. Er sieht aus, als hätte er mehr von allem, als er tragen kann.",
+    {
+     "wer": "balduin",
+     "text": "Dann war es hinter mir gar nicht dunkel. Den ganzen Abend nicht."
+    }
+   ],
+   "wenn": [
+    "za_erledigt"
+   ],
+   "titel": "„Drehen Sie sich einmal um“"
+  },
+  {
+   "id": "e_saeckchen",
+   "zeilen": [
+    "Finchen hat sie auf dem großen Tablett hereingetragen. Seit sechs Uhr hat keiner seins aufgemacht. Jeder hat gewartet, ob ein anderer anfängt.",
+    "Neben jedem Säckchen liegt eine Hand. Keiner sieht zum Ehrenplatz. Es fehlt jetzt jemand, der die Frage stellt. Man hört richtig, wie sie fehlt.",
+    "Und dann sehen alle dich an."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Acht rote Säckchen"
+  },
+  {
+   "id": "e_reihum",
+   "zeilen": [
+    {
+     "wer": "finchen",
+     "text": "Und Ihre? Wie schmeckt Ihre?"
+    },
+    "Du hattest gehofft, dass keiner fragt. Du ziehst die Schleife auf. „Für unseren Gast. Zwei ganze Stücke.“",
+    "Darin liegt eine Praline mit einer feinen Linie in der Mitte. Du brichst sie durch. Es knackt. Beide Hälften haben eine eigene kleine Verzierung am Rand, als wären sie nie etwas anderes gewesen als ganz.",
+    "Ein Stück legst du auf die Untertasse vor dem Ehrenplatz. Das andere isst du.",
+    "Alle warten.",
+    {
+     "wer": "ich",
+     "text": "Ich brauche noch einen Moment."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Dann lesen Sie so lange die letzte Seite. Er hat sich mit der Schrift Mühe gegeben. Man kann sie fast lesen."
+    }
+   ],
+   "wenn": [
+    "f_sb",
+    "f_sv",
+    "f_sr",
+    "f_se",
+    "f_sp",
+    "f_sf",
+    "f_sfi",
+    "f_sk"
+   ],
+   "titel": "Und Ihre?"
+  },
+  {
+   "id": "e_letzte",
+   "zeilen": [
+    "Du liest es zweimal. Dann holst du den Gewinnbrief aus der Jacke und hältst ihn vor Balduins neue Laterne. Unter dem aufgeklebten Streifen steht ein kurzes Wort. „Ihr Satz war der schönste unter einem.“",
+    {
+     "wer": "balduin",
+     "text": "Ich habe den Postsack hinaufgetragen. Es war ein sehr leichter Postsack. Er hat eine Stunde davor gesessen und gestrahlt."
+    },
+    "Du faltest den Brief wieder zusammen. Er hat in der Mitte einen Falz. Du siehst zu Kaspar hinüber, der seine leere Hand noch immer so hält, als läge etwas darin.",
+    "„Nach Feuer. Und hinten ein bisschen nach Schnee.“ So etwas vergisst man, wenn man es nicht sofort aufschreibt."
+   ],
+   "wenn": [
+    "za_letzte_seite"
+   ],
+   "titel": "Nur eine einzige"
+  },
+  {
+   "id": "e_stiefel8",
+   "zeilen": [
+    "Im Flur werden zwei Paar Stiefel angezogen, so langsam, wie man Stiefel nur anziehen kann. Jemand räuspert sich. Es ist kein ungeduldiges Räuspern.",
+    {
+     "wer": "kaspar",
+     "text": "Das gilt mir."
+    },
+    "Er greift nach seinem Kittel. Er zieht die Weste zurecht. Die Finger suchen oben etwas, finden nichts und tun, als hätten sie nichts gesucht.",
+    {
+     "wer": "ich",
+     "text": "Einen Augenblick noch, Herr Lohmann. So können Sie nicht gehen."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_riss"
+   ],
+   "titel": "Zwei Paar Stiefel"
+  },
+  {
+   "id": "e_abschied",
+   "zeilen": [
+    "Kaspar geht um den Tisch. Er gibt jedem die Hand. Er gibt sie ihnen, ohne sie vorher abzuwischen, und keiner wischt sich seine danach ab.",
+    "Vor dem Ehrenplatz bleibt er stehen. Er sagt etwas, so leise, dass nur der Stuhl es hört.",
+    "Dann geht er in die Knie. Trüffel bekommt eine ganze Kartoffel und einen sehr langen Blick.",
+    {
+     "wer": "kaspar",
+     "text": "Wer heizt jetzt?"
+    },
+    "Er fragt schon wieder etwas. Er wird immer besser darin. Sieben Hände gehen hoch. Eine achte gehört dem kleineren Schutzmann. Er nimmt sie schnell wieder herunter.",
+    {
+     "wer": "kaspar",
+     "text": "Kann das einer?"
+    },
+    "Die Hände bleiben oben. Es kann keiner.",
+    {
+     "wer": "kaspar",
+     "text": "Nicht reden. Zuhören. Immer ein bisschen früher nachlegen, als man denkt."
+    },
+    "Valentin schreibt es auf seine Schürze. Eugenie schreibt es in das Kassenbuch.",
+    "An der Tür dreht Kaspar sich noch einmal um. Er sieht dich an. Man merkt, dass er übt.",
+    {
+     "wer": "kaspar",
+     "text": "Und Ihre? Wie hat die geschmeckt?"
+    },
+    {
+     "wer": "ich",
+     "text": "Das sage ich Ihnen, wenn Sie wiederkommen."
+    },
+    "Er denkt darüber nach.",
+    {
+     "wer": "kaspar",
+     "text": "Dann muss ich ja."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_knopf"
+   ],
+   "titel": "Wer heizt jetzt?"
+  }
+ ],
+ "bericht": {
+  "titel": "Das siebte Pralinenpapier",
+  "saetze": [
+   "Ferdinand hat seit neun Jahren {was}.",
+   "Darum hat er die anderen gefragt und die Antworten {worauf} geschrieben.",
+   "Dabei riss er mitten im Satz ab, und jeder las nur {hälfte}.",
+   "Den Goldenen Löffel hat eigentlich {wer} verdient."
+  ],
+  "hilfen": [
+   "Lies im Notizbuch die erste Seite vom blauen Buch.",
+   "Auf dem Kessel stellt nur einer etwas ab."
+  ],
+  "luecken": {
+   "was": {
+    "liste": "was",
+    "wort": 1
+   },
+   "worauf": {
+    "liste": "worauf",
+    "wort": 0
+   },
+   "hälfte": {
+    "liste": "hälfte",
+    "wort": 2
+   },
+   "wer": {
+    "liste": "wer",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "was": [
+    {
+     "text": "alle seine Rezepte verkauft"
+    },
+    {
+     "text": "nichts mehr geschmeckt"
+    },
+    {
+     "text": "nur noch Nougat gegessen"
+    }
+   ],
+   "worauf": [
+    {
+     "text": "auf die Rückseite von irgendeinem Papier"
+    },
+    {
+     "text": "in den Schnee im Hof"
+    },
+    {
+     "text": "auf seine Manschetten"
+    }
+   ],
+   "hälfte": [
+    {
+     "text": "die Überschrift"
+    },
+    {
+     "text": "die Rückseite"
+    },
+    {
+     "text": "die obere Hälfte"
+    }
+   ],
+   "wer": [
+    {
+     "text": "Valentin, mit einem Walzer"
+    },
+    {
+     "text": "Kaspar, aus Versehen"
+    },
+    {
+     "text": "Philippa, mit Absicht"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_laterne5"
+  ]
+ }
+}
