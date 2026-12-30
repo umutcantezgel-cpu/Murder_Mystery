@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../kabinett/siegerehrung.dart';
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
+import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stammrunde/melden.dart' show spitze;
@@ -231,7 +232,7 @@ class Frageblatt extends StatelessWidget {
               ? Wrap(spacing: 10, runSpacing: 6, alignment: WrapAlignment.center, children: [for (final (i, p) in leute.indexed) if (!spiel.leer.contains(i)) Kopf(p, stiftfarben[i], groesse: breit ? 104 : (leute.length > 6 ? (niedrig ? 50 : 62) : 72))])
               : Kopf(leute[wen], stiftfarben[wen], groesse: breit ? 260 : (niedrig ? 116 : 168), name: false),
         ),
-        _Fragezettel(karte, breit: breit),
+        Durchsage(zeilen: [('protokoll', karte.text)], child: _Fragezettel(karte, breit: breit)),
       ],
     );
   }
