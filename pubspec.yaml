@@ -565,6 +565,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/geschichte_06/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/geschichte_07/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_01/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_02/

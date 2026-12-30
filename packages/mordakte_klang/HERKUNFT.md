@@ -59,6 +59,7 @@ Tat-Moment des Kammerspiels sind Geräusche aus derselben Werkstatt gemischt.
 | Programm [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) 4.0.1 von Kyutai | MIT | nur Werkzeug, liegt dem Spiel nicht bei |
 | Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassungen `german` und `english` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
 | Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
+| Stimme „marius“ aus demselben Projekt (`voice-donations/Selfie.wav`), die dunkle Stimme der eigenen Figur (`ich_dunkel`); die helle ist „fantine“ aus dem VCTK-Korpus, anderthalb Halbtöne höher | CC0, CC BY 4.0 | für Sprachmodelle gespendet, frei verwendbar |
 
 Im Solo-Spiel sprechen die Figuren ihre Aussagen (`gespraeche-*.json`) selbst.
 In den Gesprächen auf der Karte (`content/erzaehlung/<akte>/gespraeche.json`)

@@ -739,6 +739,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Wie man selbst klingt: `hell`, `dunkel` oder `stumm`. Ohne eigene Wahl passt die Stimme zum Gesicht.
+  String get eigeneStimme => _get('eigene_stimme') ?? (_loadout.gesicht.weich ? 'hell' : 'dunkel');
+  set eigeneStimme(String v) {
+    if (v == _get('eigene_stimme')) return;
+    _put('eigene_stimme', v);
+    notifyListeners();
+  }
+
   /// Geduldige Regie: Das Stück wartet auf jeden Einsatz.
   bool get sendungGeduldig => _get('auf_sendung_geduld') == '1';
   set sendungGeduldig(bool v) {

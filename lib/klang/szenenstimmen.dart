@@ -8,8 +8,8 @@ import 'klang.dart';
 
 /// Stimmen für Gespräche, die man selbst weiterblättert: im Büro, in der Altstadt, vor und nach
 /// einer Beschattung. Die Aufnahmen liegen in Bändern (`werkstatt/stimme.py`), Handys laden sie
-/// nach. Was es nicht gibt, bleibt Text. Was man selbst sagt, liest man selbst. Ganze Seiten liest
-/// [lies] am Stück vor (`vorleser.dart`).
+/// nach. Was es nicht gibt, bleibt Text. Was man selbst sagt, spricht die eigene Stimme ([Kapitelstimme]).
+/// Ganze Seiten liest [lies] am Stück vor (`vorleser.dart`).
 class Szenenstimmen extends ChangeNotifier {
   Szenenstimmen(this.namen) {
     Stimmlager.instanz.addListener(_hole);
@@ -63,7 +63,6 @@ class Szenenstimmen extends ChangeNotifier {
   /// Spricht die Zeile. Was vorher klang, hört auf, auch wenn es zu dieser keine Aufnahme gibt.
   void sprich(String? wer, String text) {
     still();
-    if (wer == 'ich' || wer == 'du') return;
     final band = _band(wer, text);
     if (band == null) {
       if (_baender.length < namen.length) _wunsch = (zeilen: [(wer, text)], lesen: false, seit: DateTime.now());

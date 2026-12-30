@@ -1,8 +1,11 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../abend/online/nacht_seite.dart';
+import '../klang/eigene_stimme.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
@@ -134,7 +137,11 @@ class _ErsterAusweisState extends State<ErsterAusweis> {
                             name: l.name_prompt_gesicht(i + 1),
                             breite: breite,
                             gewaehlt: i == _wahl,
-                            onTap: () => setState(() => _wahl = i),
+                            onTap: () {
+                              setState(() => _wahl = i);
+                              // Zum Gesicht gehört eine Stimme.
+                              unawaited(Eigenstimme.vorstellen(ErsterAusweis.gesichter[i].weich ? 'hell' : 'dunkel', l.stimme_probe));
+                            },
                           ),
                       ],
                     );

@@ -169,11 +169,26 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   }
 
   void _sage(Tonwahl w) {
-    if (_antwort != null) return;
+    // Wer noch einmal drückt, während die eigene Stimme spricht, hört gleich die Antwort.
+    if (_ich != null) return _erwidert?.call();
     Klang.instanz.spiele('blatt', laut: 0.6);
     setState(() {
       spiel.waehle(w);
       _ich = w.text;
+    });
+    final eigene = Vorleser.lies(context, w.text, wer: 'ich');
+    if (eigene == null) return _erwidere(w);
+    _erwidert = () => _erwidere(w);
+    _uhr = Timer(eigene + const Duration(milliseconds: 120), _erwidert!);
+  }
+
+  /// Was die Person darauf sagt, sobald man selbst ausgeredet hat.
+  VoidCallback? _erwidert;
+
+  void _erwidere(Tonwahl w) {
+    _uhr?.cancel();
+    _erwidert = null;
+    setState(() {
       _antwort = w.antwort;
       _miene = w.miene;
       _spricht = true;
@@ -373,8 +388,8 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       if (!_flach) ...weg,
       if (fertig)
         MKnopf(key: const Key('befragen-zuhoeren'), text: l.befragen_zuhoeren, icon: Icons.hearing_rounded, onPressed: _weiter)
-      else if (geantwortet)
-        MKnopf(key: const Key('befragen-weiter'), text: l.befragen_weiter, icon: Icons.arrow_forward_rounded, onPressed: _weiter)
+      else if (geantwortet || _ich != null)
+        MKnopf(key: const Key('befragen-weiter'), text: l.befragen_weiter, icon: Icons.arrow_forward_rounded, onPressed: geantwortet ? _weiter : () => _erwidert?.call())
       else if (_wahl)
         MKnopf(text: l.befragen_nochmal, art: MKnopfArt.zweit, icon: Icons.replay_rounded, onPressed: _nochmal),
     ];
@@ -387,7 +402,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
         if (_ich case final satz?) ...[Text('${l.gespraech_ich}: $satz', style: context.schrift.text.copyWith(color: context.farben.akzentHell)), const SizedBox(height: MMass.s8)],
         if (geantwortet)
           _rede(_antwort!)
-        else
+        else if (_ich == null)
           ...switch (schritt) {
             Tontreffen() => _ton(schritt),
             Gesichtlesen() => _gesicht(l, schritt),

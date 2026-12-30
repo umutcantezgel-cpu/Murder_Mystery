@@ -72,6 +72,10 @@ Future<void> main() async {
     ..kommt = Stimmlager.instanz.kommt
     ..bald = Stimmlager.instanz.einzeln;
 
+  void eigeneStimme() => Aufnahmen.instanz.eigene = switch (meta.eigeneStimme) { 'stumm' => null, final s => s };
+  eigeneStimme();
+  meta.addListener(eigeneStimme);
+
   // Fälle und Schriften, die nur die klassischen Bildschirme und die Papiere brauchen, kommen nach dem ersten Bild,
   // außer der Einstieg führt gleich zu ihnen.
   final gleichStart = _query.isEmpty && const {'', '/'}.contains(_unterseite);

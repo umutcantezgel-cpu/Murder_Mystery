@@ -10030,6 +10030,24 @@ class LEn extends L {
   String get altstadt_spaeter => 'Not today. Perhaps later.';
 
   @override
+  String get stimme_titel => 'Your voice';
+
+  @override
+  String get stimme_hell => 'Bright';
+
+  @override
+  String get stimme_dunkel => 'Deep';
+
+  @override
+  String get stimme_stumm => 'Silent';
+
+  @override
+  String get stimme_stumm_dazu => 'You read your own lines.';
+
+  @override
+  String get stimme_probe => 'Good evening. I have a few questions.';
+
+  @override
   String get altstadt_gehoert_ihnen => 'I found something. Is it yours?';
 
   @override

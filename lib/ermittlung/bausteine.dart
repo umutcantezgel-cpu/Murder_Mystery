@@ -11,6 +11,7 @@ import '../app/theme.dart' show hexColor;
 import '../geschichte/schattenriss.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
+import '../klang/klang.dart' show Klang;
 import '../l10n/lookup.dart';
 import '../party/daten.dart';
 import '../party/gespraechsbuehne.dart' show Bauchbinde, stimmungZu;
@@ -380,6 +381,9 @@ class _LesungState extends State<Lesung> {
   int _da = 1;
   final _jetztKey = GlobalKey();
 
+  /// Hat die eigene Figur eine Stimme, stellt sie ihre Frage erst selbst. Dann kommt die Antwort von allein.
+  bool _fragt = false;
+
   /// Ohne Aufnahme bewegt sich der Mund so lange, wie der Satz ungefähr dauert.
   Timer? _mund;
   bool _redet = false;
@@ -388,11 +392,12 @@ class _LesungState extends State<Lesung> {
   bool _alles = false;
 
   bool get _ende => _da >= widget.zeilen.length + (widget.neu.isEmpty || widget.zeilen.isEmpty ? 0 : 1);
-  bool get _funde => widget.neu.isNotEmpty && (widget.zeilen.isEmpty || _da > widget.zeilen.length);
+  bool get _funde => !_fragt && widget.neu.isNotEmpty && (widget.zeilen.isEmpty || _da > widget.zeilen.length);
 
   @override
   void initState() {
     super.initState();
+    if (widget.davor case Zeile(:final wer?, :final text)) _fragt = Klang.instanz.an.value && (widget.stimme?.hat(wer, text) ?? false);
     _klinge();
   }
 
@@ -400,6 +405,12 @@ class _LesungState extends State<Lesung> {
   void _klinge() {
     _mund?.cancel();
     _redet = false;
+    if (_fragt) {
+      final z = widget.davor!;
+      if (widget.onZeile case final melde?) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? melde(z) : null);
+      unawaited(widget.stimme!.sprich(z.wer, z.text).then((_) => mounted && _fragt ? _antwort() : null));
+      return;
+    }
     if (widget.onZeile case final melde?) {
       final z = widget.zeilen.elementAtOrNull(_da - 1);
       WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? melde(z) : null);
@@ -419,7 +430,14 @@ class _LesungState extends State<Lesung> {
     widget.neu.any((f) => rissZu(f.id) != null) ? Kapitelton.riss() : Kapitelton.fund();
   }
 
+  /// Die Frage ist gestellt.
+  void _antwort() {
+    setState(() => _fragt = false);
+    _klinge();
+  }
+
   void _weiter() {
+    if (_fragt) return _antwort();
     if (_ende) {
       widget.stimme?.stopp();
       return widget.onFertig();
@@ -472,7 +490,7 @@ class _LesungState extends State<Lesung> {
       }
       letzter = w;
     }
-    return (letzter == null ? null : links, rechts);
+    return (letzter == null && !_fragt ? null : links, rechts);
   }
 
   @override
@@ -481,11 +499,11 @@ class _LesungState extends State<Lesung> {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final breit = MRahmen.doppelseite(context);
-    final gezeigt = widget.zeilen.take(_da).toList();
-    final jetzt = gezeigt.isEmpty || _funde ? null : gezeigt.last;
+    final gezeigt = widget.zeilen.take(_fragt ? 0 : _da).toList();
+    final jetzt = _fragt ? widget.davor : gezeigt.isEmpty || _funde ? null : gezeigt.last;
     final wer = _wer(jetzt?.wer);
     final (links, rechts) = _plaetze();
-    final vorher = [?widget.davor, ...gezeigt.take(gezeigt.length - (jetzt == null ? 0 : 1))];
+    final vorher = _fragt ? const <Zeile>[] : [?widget.davor, ...gezeigt.take(gezeigt.length - (jetzt == null ? 0 : 1))];
     final alt = _funde ? const <Zeile>[] : (_alles ? vorher : vorher.skip(math.max(0, vorher.length - 1)).toList());
 
     Widget szene(bool klingt) => MFilmszene(
@@ -544,7 +562,7 @@ class _LesungState extends State<Lesung> {
                       ),
                     _Satz(
                       jetzt.text,
-                      key: ValueKey(_da),
+                      key: ValueKey(_fragt ? 0 : _da),
                       stil: (wer == null ? s.erzaehler : s.text).copyWith(
                         fontSize: _groesse(jetzt.text, breit),
                         height: 1.36,

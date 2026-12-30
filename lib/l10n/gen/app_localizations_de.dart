@@ -10068,6 +10068,24 @@ class LDe extends L {
   String get altstadt_spaeter => 'Heute nicht. Vielleicht später.';
 
   @override
+  String get stimme_titel => 'Deine Stimme';
+
+  @override
+  String get stimme_hell => 'Hell';
+
+  @override
+  String get stimme_dunkel => 'Dunkel';
+
+  @override
+  String get stimme_stumm => 'Stumm';
+
+  @override
+  String get stimme_stumm_dazu => 'Du liest deine Sätze selbst.';
+
+  @override
+  String get stimme_probe => 'Guten Abend. Ich hätte da ein paar Fragen.';
+
+  @override
   String get altstadt_gehoert_ihnen =>
       'Ich habe etwas gefunden. Gehört das Ihnen?';
 

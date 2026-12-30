@@ -1313,6 +1313,82 @@ def roman(repo, arbeit, name='roman2'):
     bandtexte(arbeit, romanzeilen(repo, name))
 
 
+# Wo man lieber etwas tut, als zu fragen („Du setzt dich dazu.“), liest es der Erzähler.
+TUT_ES = re.compile(r'Du (legst|ziehst die Schuhe|wartest|nickst|stellst|setzt|schiebst|siehst|bleibst|nimmst|gibst|hockst|sagst nichts|bist auch still|stehst da|trinkst|greifst|zeigst|schlägst|gießt)\b')
+
+
+# Die eigene Stimme: So klingt, wen man selbst spielt. Zur Wahl stehen die Namen in der Besetzung unter `ich`.
+def eigene_zeilen(repo):
+    """Was man selbst sagt, je Band der Stelle, an der man es sagt: Kapitel (auch die Fragen in den Gesprächen), Altstadt,
+    Beschattungen und Gericht. Dazu, ob es stattdessen der Erzähler liest. Zeilen, in die das Spiel erst etwas einsetzt, bleiben Text."""
+    baender = {}
+
+    def dazu(band, text, erzaehlt=False):
+        if text and '{' not in text and re.search(r'\w', text):
+            baender.setdefault(band, {}).setdefault(text, erzaehlt)
+
+    def geh(band, x, n=1):
+        if isinstance(x, list):
+            if len(x) > 1 and x[0] in ('ich', 'du') and isinstance(x[1], str):
+                dazu(band, x[n if n < len(x) else 1])
+            for y in x:
+                geh(band, y, n)
+        elif isinstance(x, dict):
+            for y in x.values():
+                geh(band, y, n)
+
+    for k, _, tafelname in ermittlungen(repo):
+        tafel = json.loads((repo / f'content/sprachen/{KURZ}/{tafelname}.json').read_text())['texte'] if KURZ != 'de' else {}
+        for _, wer, text in (*kapitelzeilen(k), *griffzeilen(k)):
+            if wer == 'ich':
+                dazu(k['id'], tafel.get(text, None if tafel else text))
+        for g in k.get('gespraeche', ()):
+            for t in g.get('themen', ()):
+                erste = next(iter(t.get('zeilen') or ()), None)
+                if t.get('frage') and not (isinstance(erste, dict) and erste.get('wer') == 'ich'):
+                    dazu(k['id'], tafel.get(t['frage'], None if tafel else t['frage']), k['akte'] in ('blue_palm', 'sendeschluss') and bool(TUT_ES.match(t['frage'])))
+    # Beim Befragen, in den Kapiteln und an den Krimiabenden, sucht man den richtigen Ton.
+    for k, _, tafelname in (*ermittlungen(repo), *abende(repo)):
+        tafel = json.loads((repo / f'content/sprachen/{KURZ}/{tafelname}.json').read_text())['texte'] if KURZ != 'de' else {}
+        for r in k.get('raetsel', ()):
+            if (h := r.get('szene') or {}).get('handgriff') == 'befragen':
+                for a in (a for s in h.get('schritte', ()) for a in s.get('antworten', ()) if a.get('text')):
+                    dazu(k['id'], tafel.get(a['text'], None if tafel else a['text']))
+    ordner = '' if KURZ == 'de' else 'en/'
+    for band, datei in (('altstadt', 'altstadt/{}stadt'), ('altstadt', 'altstadt/{}schach'), ('altstadt', 'altstadt/{}boule'), ('beschattung', 'beschattung/{}auftraege')):
+        d = json.loads((repo / f'content/{datei.format(ordner)}.json').read_text())
+        geh(band, d)
+        for g in d.get('gegner', ()):
+            # `>` fragt man beim Schach und beim Boule selbst.
+            for s in (s for v in g.values() if isinstance(v, list) for satz in v for s in ([satz] if isinstance(satz, str) else satz)):
+                if isinstance(s, str) and s.startswith('>'):
+                    dazu(band, s[1:].strip())
+    knoepfe = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    dazu('altstadt', knoepfe['altstadt_gehoert_ihnen'])
+    # Damit stellt sich die Stimme im Profil vor.
+    dazu('probe', knoepfe['stimme_probe'])
+    # Im Büro und vor Gericht stehen beide Sprachen nebeneinander.
+    geh('buero', json.loads((repo / 'content/buero/besuche.json').read_text()), 1 if KURZ == 'de' else 2)
+    for f in sorted((repo / 'content/verhandlung').glob('*.json')):
+        if f.stem != 'index':
+            geh(f'gericht_{f.stem}', json.loads(f.read_text()), 1 if KURZ == 'de' else 2)
+    return baender
+
+
+def eigene(repo, arbeit, stimme, *nur):
+    """Die eigene Stimme `hell` oder `dunkel`. Im Band fehlt nichts: Was schon gesprochen ist, steht nicht in der Liste."""
+    rolle, alle = BESETZUNG['ich'][stimme], {}
+    for band, texte in eigene_zeilen(repo).items():
+        name = f'ich_{stimme}.{band}'
+        da = bandinhalt(bandort(repo, name))
+        fehlt = [x for x in texte if str(pruefsumme(f'ich: {x}')) not in da]
+        if fehlt and (not nur or band in nur):
+            alle[f'kapitel/{name}'] = {'|'.join(['rede', 'ich', str(i), json.dumps([STIMME, 0] if texte[x] else rolle)]): x for i, x in enumerate(fehlt)}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print(len(alle), 'Bänder,', sum(map(len, alle.values())), 'Zeilen,', sum(len(x.split()) for t in alle.values() for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 def bandtexte(arbeit, baender):
     """Schreibt die Liste für Bänder aus (wer, Text, Rolle, Rollen der Anführungen)."""
     alle = {}
@@ -2091,6 +2167,12 @@ def packen(repo, arbeit):
     verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
 
 
+def bandort(repo, name):
+    """Die Datei des Bands: `<name>/zeilen.band`, bei der eigenen Stimme `ich_hell.ravensmoor_01` ist es `ich_hell/ravensmoor_01.band`."""
+    ordner, _, kapitel = name.partition('.')
+    return repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / ordner / (f'{kapitel}.band' if kapitel else 'zeilen.band')
+
+
 def bandinhalt(datei):
     """Was in einem Band schon liegt: Prüfsumme → (Eintrag, Aufnahme)."""
     if not datei.exists():
@@ -2102,6 +2184,8 @@ def bandinhalt(datei):
 
 def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
+    if kennung.startswith('ich_'):
+        return {str(pruefsumme(f'ich: {x}')) for x in eigene_zeilen(repo).get(kennung.partition('.')[2], ())}
     if kennung == 'ohrenzeuge':
         return {str(pruefsumme(f'{wer}: {t}')) for _, wer, t in ohrzeilen(repo)}
     if kennung == 'bunterabend':
@@ -2165,14 +2249,14 @@ def baender(repo, arbeit):
 
     fertig = stand(arbeit)
     for platz, t in lade(arbeit).items():
-        ordner = repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / platz.split('/')[1]
-        ordner.mkdir(parents=True, exist_ok=True)
+        ziel = bandort(repo, platz.split('/')[1])
+        ziel.parent.mkdir(parents=True, exist_ok=True)
         zeilen = {pruefsumme(f"{k.split('|')[1]}: {x}"): (k, x) for k, x in t.items()}
         stellen = {p: [] for p in zeilen}
         with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as werkbank:
             dauern = dict(zip(zeilen, werkbank.map(lambda p: aufnahme(arbeit, fertig, teile(platz, *zeilen[p]), Path(tmp) / f'{p}.ogg', knapp=True, stellen=stellen[p]), zeilen)))
             verzeichnis, blob = {}, b''
-            alt, noch = bandinhalt(ordner / 'zeilen.band'), gueltig(repo, platz.split('/')[1])
+            alt, noch = bandinhalt(ziel), gueltig(repo, platz.split('/')[1])
             for p, d in dauern.items():
                 if d:
                     roh = (Path(tmp) / f'{p}.ogg').read_bytes()
@@ -2184,7 +2268,7 @@ def baender(repo, arbeit):
                     verzeichnis[p] = [len(blob), *e[1:]]
                     blob += roh
         kopf = json.dumps(verzeichnis, separators=(',', ':')).encode()
-        (ordner / 'zeilen.band').write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
+        ziel.write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
         print(platz, KURZ, neu, 'von', len(zeilen), 'Zeilen,', *([len(verzeichnis) - neu, 'behalten,'] if len(verzeichnis) > neu else ()), round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
 
 
@@ -2197,7 +2281,7 @@ def hoehen(repo):
     def hz(rollen):
         return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r, list) and isinstance(r[0], str) and r[0] in STIMMLAGE)
 
-    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen', 'ohrenzeuge', 'post')}
+    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('ich', 'kapitel', 'tagesfall', 'wachen', 'ohrenzeuge', 'post')}
     zeilen = [f"  '{a}': {{{hz({**akten.get(a, {}), **kapitel.get(a, {})})}}}," for a in [*akten, *(k for k in kapitel if k not in akten)]]
     (repo / 'lib/klang/stimmlage.dart').write_text('''// Erzeugt mit `werkstatt/stimme.py hoehen <repo>` aus der Besetzung. Nicht von Hand ändern.
 
@@ -2216,4 +2300,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, rueckwaerts, tisch, elstern, vogelfrei, butler, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, eigene, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, rueckwaerts, tisch, elstern, vogelfrei, butler, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

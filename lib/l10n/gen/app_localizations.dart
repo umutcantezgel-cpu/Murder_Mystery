@@ -16584,6 +16584,42 @@ abstract class L {
   /// **'Heute nicht. Vielleicht später.'**
   String get altstadt_spaeter;
 
+  /// Überschrift im Profil: Mit welcher Stimme die eigene Figur spricht.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Stimme'**
+  String get stimme_titel;
+
+  /// No description provided for @stimme_hell.
+  ///
+  /// In de, this message translates to:
+  /// **'Hell'**
+  String get stimme_hell;
+
+  /// No description provided for @stimme_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Dunkel'**
+  String get stimme_dunkel;
+
+  /// No description provided for @stimme_stumm.
+  ///
+  /// In de, this message translates to:
+  /// **'Stumm'**
+  String get stimme_stumm;
+
+  /// No description provided for @stimme_stumm_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Du liest deine Sätze selbst.'**
+  String get stimme_stumm_dazu;
+
+  /// Damit stellt sich die gewählte Stimme vor. Eingesprochen: Wer den Satz ändert, muss ihn neu aufnehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Guten Abend. Ich hätte da ein paar Fragen.'**
+  String get stimme_probe;
+
   /// Der Detektiv zeigt eine Fundsache.
   ///
   /// In de, this message translates to:
