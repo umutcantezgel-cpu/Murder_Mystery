@@ -394,8 +394,8 @@ behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
 
 **Die Große Bühne:** Ein Fernseher, ein Laptop oder ein Tablet zeigt das Partyspiel, und alle spielen am eigenen Handy. Öffnet
 dort das Spiel im Browser oder die App auf einem Android-Fernseher, tippt auf das Plakat **Große Bühne** und dann auf **Bühne aufbauen**. Alle scannen das Quadrat,
-wünschen sich am Handy ein Spiel und ziehen den Vorhang auf. Zehn Spiele passen auf die Bühne: Der bunte Abend, Gesucht!,
-Hotel Sonderbar, Das falsche Alibi, Der Augenzeuge, Das Gerücht, Maulwurf im Haus, Vogelfrei, Um die Wette und Das Haus
+wünschen sich am Handy ein Spiel und ziehen den Vorhang auf. Elf Spiele passen auf die Bühne: Der bunte Abend, Gesucht!,
+Der Butler war’s!, Hotel Sonderbar, Das falsche Alibi, Der Augenzeuge, Das Gerücht, Maulwurf im Haus, Vogelfrei, Um die Wette und Das Haus
 Unruh. Oben steht nur, was alle sehen dürfen. Rollen, Wörter und Verstecke bleiben auf den Handys, und der Ton kommt vom
 großen Bildschirm.
 
@@ -422,7 +422,11 @@ die Torte, bloß nicht lachen. Dann klingelt es im nächsten Zimmer, und es wird
   Tages**, **Überstunden** ohne Ende und den **Übungsraum**.
 - **Reihum** geht das Gerät nach jeder Klingel weiter, für zwei bis acht Leute. Beim **Duell** legt ihr es zwischen euch oder
   setzt euch zu zweit an eine Tastatur.
-- Zu schnell? **Gemächlicher Dienst** auf der Startseite des Spiels macht alles langsamer.
+- **Großer Empfang** ist für zwei bis acht Leute am eigenen Handy: Es klingelt bei allen zugleich, und alle tun dasselbe.
+  Geschafft gibt einen Punkt, am schnellsten geschafft noch einen. Wer am schnellsten war, spielt jemandem einen Streich: Dann
+  steht das Haus kopf, das Licht geht aus, oder eine Katze sitzt im Weg. Wer hinten liegt, sucht das nächste Zimmer aus.
+- Zu schnell? **Gemächlicher Dienst** auf der Startseite des Spiels macht alles langsamer. Beim Großen Empfang stellt ihn jeder
+  für das eigene Handy ein, und verglichen wird trotzdem gerecht.
 
 **Vogelfrei:** Eine Person ist die Elster und fährt heimlich durch Europa, alle anderen suchen sie auf derselben Karte. Für
 zwei bis sechs Leute, an einem Gerät oder jeder am eigenen, und allein auf beiden Seiten.

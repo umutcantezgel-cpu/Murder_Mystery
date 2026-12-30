@@ -86,7 +86,7 @@ class RundenKapitel {
   static String? gerichtAus(String? id) => id != null && id.startsWith(_gericht) ? id.substring(_gericht.length) : null;
 
   /// Statt eines Kapitels: „Reihum der Dieb“ im Puppenhaus und die Partyspiele, siehe `Partyspiel`.
-  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett', unruh = 'unruh', geruecht = 'geruecht', maulwurf = 'maulwurf', vogelfrei = 'vogelfrei', fuchsjagd = 'fuchsjagd', gesucht = 'gesucht', hotel = 'hotel', rueckwaerts = 'rueckwaerts';
+  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett', unruh = 'unruh', geruecht = 'geruecht', maulwurf = 'maulwurf', vogelfrei = 'vogelfrei', fuchsjagd = 'fuchsjagd', gesucht = 'gesucht', hotel = 'hotel', rueckwaerts = 'rueckwaerts', butler = 'butler';
   factory RundenKapitel.spiel(String id) => RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// Eine Folge von „Auf Sendung“, an der alle zusammen die Geräusche machen.
@@ -96,7 +96,7 @@ class RundenKapitel {
   factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// So viele passen hinein. In der Fuchsjagd flieht einer, bis zu vier sitzen in den Peilwagen.
-  static int plaetze(String? id) => switch (id) { bunterabend || alibi || augenzeuge || kabinett || unruh || geruecht => 8, maulwurf || gesucht => 12, hotel => 10, vogelfrei => 6, fuchsjagd => 5, _ => 4 };
+  static int plaetze(String? id) => switch (id) { bunterabend || alibi || augenzeuge || kabinett || unruh || geruecht || butler => 8, maulwurf || gesucht => 12, hotel => 10, vogelfrei => 6, fuchsjagd => 5, _ => 4 };
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);

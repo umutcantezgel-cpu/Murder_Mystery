@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../alibi/stuhlreihe.dart';
 import '../alibi/teile.dart' show Tischseite;
 import '../alibi/vorrat.dart';
+import '../app/router.dart';
 import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../kabinett/siegerehrung.dart' show Brustbild;
@@ -292,6 +293,7 @@ class ButlerSeiteState extends State<ButlerSeite> with Inhaltholer<ButlerSeite> 
           _Tuer(schluessel: 'butler-abende', icon: Icons.notifications_active_rounded, titel: l.but_abende, text: l.but_abende_text(st.abend, Butlerstand.abendzahl), onTap: () => _geh(ButlerWo.abende)),
           _Tuer(schluessel: 'butler-tag', icon: Icons.today_rounded, titel: l.but_tag, text: tagsterne == null ? l.but_tag_text : l.but_tag_fertig, sterne: tagsterne, onTap: zumTag),
           _Tuer(schluessel: 'butler-ohneende', icon: Icons.all_inclusive_rounded, titel: l.but_ohneende, text: st.rekord == 0 ? l.but_ohneende_text : l.but_ohneende_rekord(st.rekord), onTap: () => _beginne(Dienstplan.ohneEnde(_neueSaat))),
+          _Tuer(schluessel: 'butler-empfang', icon: Icons.phonelink_ring_rounded, titel: l.emp_titel, text: l.emp_unter, onTap: () => context.go(Routes.butlerTreffen)),
           _Tuer(schluessel: 'butler-reihum', icon: Icons.groups_rounded, titel: l.but_reihum, text: l.but_reihum_text, onTap: () => _geh(ButlerWo.reihum)),
           _Tuer(schluessel: 'butler-duell', icon: Icons.sports_mma_rounded, titel: l.but_duell, text: l.but_duell_text, onTap: () => _geh(ButlerWo.duell)),
           _Tuer(schluessel: 'butler-uebung', icon: Icons.fitness_center_rounded, titel: l.but_uebung, text: l.but_uebung_text(st.gekonnt, kleine.length), onTap: () => _geh(ButlerWo.uebung)),

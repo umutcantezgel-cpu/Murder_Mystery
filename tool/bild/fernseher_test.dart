@@ -3,6 +3,7 @@
 // Aufruf: flutter test --no-pub tool/bild/fernseher_test.dart   →  build/bild/fernseher_<nr>_<was>[_en].png
 //   SPRACHE=en, WEG=/hotel,/butler (fotografiert diese Seiten, die letzte auch nach jedem Druck aus DRUCK=uuoz: u unten, h hoch, l links,
 //   r rechts, o OK, z Zurück, x OK gehalten, w warten; groß geschrieben ohne Bild)
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;

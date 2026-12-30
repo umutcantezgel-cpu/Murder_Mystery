@@ -48,6 +48,10 @@ Am Handy tippt jeder auf ein Plakat, die Gesichter erscheinen oben. „Vorhang a
 - **Vogelfrei** (`lib/vogelfrei/gross.dart`): links die Europakarte (`Brett.still`, ohne Lupen), rechts Zeitung und Auskünfte, nachts das `Fahrtenbuch` mit allem, was die Polizei schon weiß. Eine neue Zeitung dreht sich groß ins Bild. Die Karte bleibt auch auf den Handys, weil man dort seine Stadt antippt.
 - **Maulwurf im Haus** (`lib/maulwurf/gross.dart`): Haus und Auftrag, das `Nachtbuch` mit allen fünf Nächten, Daumen einer nach dem anderen (`Daumenschau`), Umschläge, am Ende im Wechsel Gesichter, alle Nächte und Urkunden. Die Handys gehen nach `Urteil` und `Ergebnis` von selbst weiter.
 
+## Wo die Hände am Handy zu tun haben
+
+Beim **Großen Empfang** (`lib/butler/gemeinsam/gross.dart`) spielt die Bühne dieselbe Aufgabe zum Zuschauen ab: `Spielwerk(zuschauer: true)` lässt die Uhr laufen, aber nichts gelingt und nichts geht daneben. Sind alle fertig, bleibt das Bild stehen, und rechts gehen die Hauben hoch, zuletzt die mit den meisten Punkten.
+
 ## Ansehen
 
 ```bash

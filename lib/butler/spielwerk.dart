@@ -25,6 +25,9 @@ abstract class Ablauf {
   /// Für jeden Platz: geschafft oder nicht, und nach wie vielen Sekunden.
   void merke(List<({bool gut, double zeit})> aus);
   bool get fertig;
+
+  /// Darf ein Druck das Klingelbrett überblättern? Beim großen Empfang fangen alle zugleich an.
+  bool get blaettert => true;
 }
 
 /// Eine Bühne mit Hand und Aufgabe.
@@ -42,12 +45,15 @@ class Platz {
 
 /// Der Motor: klingeln, rufen, spielen, weiter. Kennt keine Widgets und rechnet in Sekunden.
 class Spielwerk {
-  Spielwerk(this.ablauf, {this.gemaechlich = false}) : plaetze = [for (var i = 0; i < ablauf.plaetze; i++) Platz()] {
+  Spielwerk(this.ablauf, {this.gemaechlich = false, this.zuschauer = false}) : plaetze = [for (var i = 0; i < ablauf.plaetze; i++) Platz()] {
     _zumBrett();
   }
 
   final Ablauf ablauf;
   final bool gemaechlich;
+
+  /// Hier spielt niemand, siehe `Butlerblick`: Die Uhr läuft, aber nichts geht daneben, und am Ende bleibt das Bild stehen.
+  final bool zuschauer;
   final List<Platz> plaetze;
 
   /// Was dazu spielt. Wechselt schon am Brett, damit „Schneller!“ auch zu hören ist.
@@ -119,7 +125,7 @@ class Spielwerk {
     for (final p in plaetze) {
       // Beide bekommen genau dieselbe Aufgabe, darum für jeden ein eigener Zufall mit derselben Saat.
       p
-        ..a = (baue(a.id, (schwer: a.los.schwer, z: math.Random(_saat(a.los.z, p)), worte: a.los.worte))..onKlang = (n, laut) => _ton(n, laut))
+        ..a = (baue(a.id, (schwer: a.los.schwer, z: math.Random(_saat(a.los.z, p)), worte: a.los.worte))..onKlang = (n, laut) => zuschauer ? null : _ton(n, laut))
         ..entschieden = null
         ..h.unten = false;
     }
@@ -150,6 +156,11 @@ class Spielwerk {
         }
       case Akt.spiel:
         seitBefehl += dt;
+        if (zuschauer) {
+          final a = plaetze.first.a!..vergeht(dt * tempo, plaetze.first.h);
+          a.t >= a.dauer ? halte() : _ticke();
+          return;
+        }
         for (final p in plaetze) {
           final a = p.a!;
           a.vergeht(dt * tempo, p.h);
@@ -178,6 +189,9 @@ class Spielwerk {
     }
   }
 
+  /// Alle sind fertig, also bleibt auch hier die Zeit stehen.
+  void halte() => akt = Akt.ende;
+
   /// Die letzten zwei Sekunden hört man.
   void _ticke() {
     final r = rest(plaetze.firstWhere((p) => p.entschieden == null)) / tempo;
@@ -204,7 +218,7 @@ class Spielwerk {
   /// Auf dem Brett heißt jeder Druck: weiter. Kurz nach dem Umblättern noch nicht, da war meist die Aufgabe davor gemeint.
   bool _brettdruck() {
     if (akt != Akt.brett) return false;
-    if (t > 0.45) _weiter();
+    if (t > 0.45 && ablauf.blaettert) _weiter();
     return true;
   }
 

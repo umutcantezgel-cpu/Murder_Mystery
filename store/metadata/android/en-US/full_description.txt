@@ -16,7 +16,7 @@ ONE LONG STORY
 “The Other Half” is a mystery in more than ninety long chapters, each one an evening of its own. Search rooms, listen in on conversations, open locks and secret writing, present your evidence and read the faces across the interview table. Play it alone or as a team of up to four, everyone on their own device: what one of you finds, all of you know, decisions are made together, and once a chapter it takes four hands. Once a case is solved, it goes to court.
 
 HOW YOU PLAY
-• Solo: you investigate alone and bots play the guests.
+• Solo: walk the house, listen in, name the culprit.
 • One device: pass the phone around the table while everyone reads their role in secret.
 • Everyone on their own device: one person invites, the others scan the QR code and join in the browser.
 • Big Stage: your TV’s browser shows the party game, your phones keep the secrets.

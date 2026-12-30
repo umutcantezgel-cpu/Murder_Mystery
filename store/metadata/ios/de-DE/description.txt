@@ -16,7 +16,7 @@ EINE LANGE GESCHICHTE
 „Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, Entscheidungen trefft ihr zusammen, und einmal je Kapitel braucht es vier Hände. Danach geht es vor Gericht.
 
 SO SPIELT IHR
-• Solo: Du ermittelst allein, Bots übernehmen die Gäste.
+• Solo: Geh selbst durchs Haus, hör den Gästen zu, klag an.
 • Ein Gerät reihum: Das Handy geht am Tisch von Hand zu Hand, jede Person liest ihre Rolle verdeckt.
 • Jeder am eigenen Gerät: Eine Person lädt ein, die anderen scannen den QR-Code und spielen im Browser mit.
 • Große Bühne: Der Fernseher zeigt im Browser das Partyspiel, eure Handys behalten die Geheimnisse.

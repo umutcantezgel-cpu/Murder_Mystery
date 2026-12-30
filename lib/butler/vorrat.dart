@@ -36,6 +36,7 @@ class Butlervorrat {
   List<String> worte(String art) => _worte[art]!;
 
   late final Map<Zimmer, String> zimmer = {for (final z in Zimmer.values) z: _t((_j['zimmer']! as _J)[z.name])};
+  String zimmername(int i) => zimmer[Zimmer.values[i]]!;
   late final String hauptgang = _t((_j['zimmer']! as _J)['haupt']);
   late final List<String> leute = _liste(_j['leute']);
   late final String contenance = _t(_j['contenance']), zeigefinger = _t(_j['zeigefinger']), anselm = _t(_j['anselm']);

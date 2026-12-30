@@ -99,12 +99,15 @@ class Plakatwand extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         const luecke = 14.0;
-        // Fünf nebeneinander, wo Platz ist: Dann stehen zehn Plakate in zwei ganzen Reihen.
-        final spalten = spiele.length > 8 && box.maxWidth > 900 ? 5 : 4;
-        final reihen = (spiele.length / spalten).ceil(), b = (box.maxWidth - (spalten - 1) * luecke) / spalten, h = math.min(b * 0.86, (box.maxHeight - (reihen - 1) * luecke) / reihen);
+        double breite(int s) => (box.maxWidth - 1 - (s - 1) * luecke) / s;
+        double hoehe(int s) => math.min(breite(s) * 0.86, (box.maxHeight - ((spiele.length / s).ceil() - 1) * luecke) / (spiele.length / s).ceil());
+        // So viele nebeneinander, dass die Plakate am größten werden, ohne zu Streifen zu werden.
+        double mass(int s) => math.min(breite(s), hoehe(s) * 1.35);
+        final spalten = const [4, 5, 6].reduce((a, b) => mass(b) > mass(a) + 1 ? b : a), b = breite(spalten), h = hoehe(spalten);
         return Wrap(
           spacing: luecke,
           runSpacing: luecke,
+          alignment: WrapAlignment.center,
           children: [
             for (final p in spiele)
               SizedBox(width: b, height: h, child: AkteThema(akte: p.akte, child: Builder(builder: (context) => _plakat(context, p, wuensche[p.id] ?? const [], da, hell: vor == p.id, breite: b)))),

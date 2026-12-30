@@ -47815,6 +47815,324 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Drück {taste}, wenn das Licht in der Mitte ist.'**
   String treffen_pad(String taste);
+
+  /// No description provided for @emp_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Großer Empfang'**
+  String get emp_titel;
+
+  /// No description provided for @emp_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Es klingelt bei allen zugleich, und jeder dient am eigenen Handy.'**
+  String get emp_unter;
+
+  /// No description provided for @emp_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bekommen im selben Augenblick dieselbe Aufgabe. Wer sie am schnellsten schafft, spielt jemandem einen Streich.'**
+  String get emp_text;
+
+  /// No description provided for @emp_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Empfang'**
+  String get emp_hin;
+
+  /// No description provided for @emp_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Es klingelt bei allen zugleich, und alle tun dasselbe. Jeder am eigenen Handy.'**
+  String get emp_1;
+
+  /// No description provided for @emp_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft gibt einen Punkt. Am schnellsten geschafft gibt noch einen dazu.'**
+  String get emp_2;
+
+  /// No description provided for @emp_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer am schnellsten war, macht jemandem die nächste Klingel schwerer.'**
+  String get emp_3;
+
+  /// No description provided for @emp_laenge.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Gänge?'**
+  String get emp_laenge;
+
+  /// No description provided for @emp_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleiner Empfang, {n} Klingeln'**
+  String emp_kurz(int n);
+
+  /// No description provided for @emp_lang.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Gesellschaft, {n} Klingeln'**
+  String emp_lang(int n);
+
+  /// No description provided for @emp_streiche.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Streichen'**
+  String get emp_streiche;
+
+  /// No description provided for @emp_streiche_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopfüber, im Dunkeln, mit Katze: Wer vorn liegt, darf gemein sein.'**
+  String get emp_streiche_text;
+
+  /// No description provided for @emp_gemaechlich_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur auf diesem Gerät läuft alles langsamer. Verglichen wird trotzdem gerecht.'**
+  String get emp_gemaechlich_text;
+
+  /// No description provided for @emp_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Türen auf'**
+  String get emp_los;
+
+  /// No description provided for @emp_gang_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Gruß aus der Küche'**
+  String get emp_gang_0;
+
+  /// No description provided for @emp_gang_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Vorspeise'**
+  String get emp_gang_1;
+
+  /// No description provided for @emp_gang_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Suppe'**
+  String get emp_gang_2;
+
+  /// No description provided for @emp_gang_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fisch'**
+  String get emp_gang_3;
+
+  /// No description provided for @emp_gang_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Gang {n} von {von}'**
+  String emp_gang_von(int n, int von);
+
+  /// No description provided for @emp_klingel_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{gang}, {n} von {von}'**
+  String emp_klingel_von(String gang, int n, int von);
+
+  /// No description provided for @emp_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo klingelt es gleich?'**
+  String get emp_waehle;
+
+  /// No description provided for @emp_waehle_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{gang}: Such das Zimmer aus, in dem alle dienen.'**
+  String emp_waehle_text(String gang);
+
+  /// No description provided for @emp_waehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht das Zimmer aus'**
+  String emp_waehlt(String name);
+
+  /// No description provided for @emp_waehlt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hinten liegt, darf wählen.'**
+  String get emp_waehlt_text;
+
+  /// No description provided for @emp_waehlt_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim ersten Gang entscheidet das Los.'**
+  String get emp_waehlt_erst;
+
+  /// No description provided for @emp_haupt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine letzte lange Aufgabe für alle. Geschafft zählt sie dreifach.'**
+  String get emp_haupt_text;
+
+  /// No description provided for @emp_laeuft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen dienen noch'**
+  String get emp_laeuft;
+
+  /// No description provided for @emp_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft!'**
+  String get emp_geschafft;
+
+  /// No description provided for @emp_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'Daneben'**
+  String get emp_daneben;
+
+  /// No description provided for @emp_verpasst.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Klingel hast du verpasst'**
+  String get emp_verpasst;
+
+  /// No description provided for @emp_plus_flink.
+  ///
+  /// In de, this message translates to:
+  /// **'Am schnellsten'**
+  String get emp_plus_flink;
+
+  /// No description provided for @emp_plus_standhaft.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Streich getrotzt'**
+  String get emp_plus_standhaft;
+
+  /// No description provided for @emp_plus_gelungen.
+  ///
+  /// In de, this message translates to:
+  /// **'Streich gelungen'**
+  String get emp_plus_gelungen;
+
+  /// No description provided for @emp_dein_streich.
+  ///
+  /// In de, this message translates to:
+  /// **'Du warst am schnellsten!'**
+  String get emp_dein_streich;
+
+  /// No description provided for @emp_dein_streich_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such einen Streich aus und tippe an, wen er treffen soll.'**
+  String get emp_dein_streich_text;
+
+  /// No description provided for @emp_heckt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} heckt etwas aus'**
+  String emp_heckt(String name);
+
+  /// No description provided for @emp_heckt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Vielleicht trifft es dich.'**
+  String get emp_heckt_text;
+
+  /// No description provided for @emp_heckt_sicher.
+  ///
+  /// In de, this message translates to:
+  /// **'Dich trifft es diesmal nicht.'**
+  String get emp_heckt_sicher;
+
+  /// No description provided for @emp_heckt_saal.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen trifft es?'**
+  String get emp_heckt_saal;
+
+  /// No description provided for @emp_streich_name.
+  ///
+  /// In de, this message translates to:
+  /// **'{was, select, kopf{Kopfüber} pudding{Wackelpudding} puppe{Puppenstube} dunkel{Licht aus} katze{Die Katze} konfetti{Konfetti} eile{Eile} other{}}'**
+  String emp_streich_name(String was);
+
+  /// No description provided for @emp_trifft_dich.
+  ///
+  /// In de, this message translates to:
+  /// **'{was, select, kopf{{von} stellt dir das Haus auf den Kopf} pudding{{von} serviert dir Wackelpudding} puppe{{von} steckt dich in die Puppenstube} dunkel{{von} macht dir das Licht aus} katze{{von} schickt dir die Katze} konfetti{{von} wirft dir Konfetti vor die Nase} eile{{von} macht dir Beine} other{}}'**
+  String emp_trifft_dich(String was, String von);
+
+  /// No description provided for @emp_trifft.
+  ///
+  /// In de, this message translates to:
+  /// **'{was, select, kopf{{von} stellt {wen} das Haus auf den Kopf} pudding{{von} serviert {wen} Wackelpudding} puppe{{von} steckt {wen} in die Puppenstube} dunkel{{von} macht {wen} das Licht aus} katze{{von} schickt {wen} die Katze} konfetti{{von} wirft {wen} Konfetti vor die Nase} eile{{von} macht {wen} Beine} other{}}'**
+  String emp_trifft(String was, String von, String wen);
+
+  /// No description provided for @emp_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sind satt, und niemand ist gefeuert.'**
+  String get emp_ende_text;
+
+  /// No description provided for @emp_ehre_flink.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal am schnellsten} other{{n}-mal am schnellsten}}'**
+  String emp_ehre_flink(int n);
+
+  /// No description provided for @emp_ehre_weste.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiße Weste, kein einziger Fleck'**
+  String get emp_ehre_weste;
+
+  /// No description provided for @emp_ehre_schelm.
+  ///
+  /// In de, this message translates to:
+  /// **'Die besten Streiche'**
+  String get emp_ehre_schelm;
+
+  /// No description provided for @emp_ehre_standhaft.
+  ///
+  /// In de, this message translates to:
+  /// **'Durch nichts aus der Ruhe zu bringen'**
+  String get emp_ehre_standhaft;
+
+  /// No description provided for @emp_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Empfang geht weiter, sobald wieder zwei Leute dienen.'**
+  String get emp_ruht_text;
+
+  /// No description provided for @emp_pause.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen dienen weiter.'**
+  String get emp_pause;
+
+  /// No description provided for @emp_ruf_haltung.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltung!'**
+  String get emp_ruf_haltung;
+
+  /// No description provided for @emp_ruf_rache.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gibt Rache!'**
+  String get emp_ruf_rache;
+
+  /// No description provided for @abzeichen_empfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Volles Haus'**
+  String get abzeichen_empfang;
+
+  /// No description provided for @abzeichen_empfang_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dien bei drei großen Empfängen mit.'**
+  String get abzeichen_empfang_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

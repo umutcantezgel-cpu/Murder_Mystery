@@ -174,7 +174,7 @@ class _BuehneSeiteState extends State<BuehneSeite> with Inhaltholer<BuehneSeite>
   /// Neben dem Text rückt das Bild nach rechts: Sonst greift eine der Hände in das Feld für den Code.
   Widget _figur(BuildContext context) => ExcludeSemantics(
     child: Padding(
-      padding: EdgeInsets.only(left: MRahmen.doppelseite(context) ? 64 : 0),
+      padding: MRahmen.doppelseite(context) ? const EdgeInsets.only(left: 36, right: 36) : EdgeInsets.zero,
       child: Image.asset('assets/plakate/grosse_buehne.webp', fit: BoxFit.contain, alignment: MRahmen.doppelseite(context) ? Alignment.bottomRight : Alignment.center, errorBuilder: (_, _, _) => const SizedBox.shrink()),
     ),
   );

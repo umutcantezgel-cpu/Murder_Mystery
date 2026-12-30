@@ -167,6 +167,7 @@ abstract final class Kassenbuch {
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.alibirundeTreffen, wert: 1),
     Angebot('geruecht', von: 2, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.geruechtTreffen, wert: 2),
     Angebot('hotel', spiel: Partyspiel.hotel, von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.hotelTreffen, wert: 2),
+    Angebot('butler', spiel: Partyspiel.butler, von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.jeder, weg: Routes.butlerTreffen, wert: 4),
     Angebot('gesucht', spiel: Partyspiel.gesucht, von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen}, womit: Womit.jeder, weg: Routes.gesuchtTreffen, wert: 3),
     Angebot('rueckwaerts', spiel: Partyspiel.rueckwaerts, von: 2, bis: 4, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.schleichen, Lust.lachen, Lust.knobeln, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.rueckwaertsTreffen, wert: 4),
     Angebot('vogelfrei', spiel: Partyspiel.vogelfrei, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.schleichen, Lust.lachen}, womit: Womit.jeder, weg: Routes.vogelfreiTreffen, wert: 3),

@@ -29608,4 +29608,232 @@ class LEn extends L {
   String treffen_pad(String taste) {
     return 'Press $taste when the light is in the middle.';
   }
+
+  @override
+  String get emp_titel => 'Grand Reception';
+
+  @override
+  String get emp_unter =>
+      'Every bell rings at once, and everyone serves on their own phone.';
+
+  @override
+  String get emp_text =>
+      'Everyone gets the same task at the same moment. Whoever is fastest plays a trick on somebody.';
+
+  @override
+  String get emp_hin => 'To the reception';
+
+  @override
+  String get emp_1 =>
+      'The bell rings for everyone at once, and everyone does the same. Each on their own phone.';
+
+  @override
+  String get emp_2 =>
+      'Getting it done earns a point. Getting it done fastest earns another.';
+
+  @override
+  String get emp_3 =>
+      'Whoever was fastest makes the next bell harder for somebody.';
+
+  @override
+  String get emp_laenge => 'How many courses?';
+
+  @override
+  String emp_kurz(int n) {
+    return 'Small reception, $n bells';
+  }
+
+  @override
+  String emp_lang(int n) {
+    return 'Great banquet, $n bells';
+  }
+
+  @override
+  String get emp_streiche => 'With tricks';
+
+  @override
+  String get emp_streiche_text =>
+      'Upside down, in the dark, with a cat: whoever is ahead may be mean.';
+
+  @override
+  String get emp_gemaechlich_text =>
+      'Everything runs slower on this device only. The comparison stays fair.';
+
+  @override
+  String get emp_los => 'Open the doors';
+
+  @override
+  String get emp_gang_0 => 'Compliments of the Kitchen';
+
+  @override
+  String get emp_gang_1 => 'The Starter';
+
+  @override
+  String get emp_gang_2 => 'The Soup';
+
+  @override
+  String get emp_gang_3 => 'The Fish';
+
+  @override
+  String emp_gang_von(int n, int von) {
+    return 'Course $n of $von';
+  }
+
+  @override
+  String emp_klingel_von(String gang, int n, int von) {
+    return '$gang, $n of $von';
+  }
+
+  @override
+  String get emp_waehle => 'Where will the bell ring?';
+
+  @override
+  String emp_waehle_text(String gang) {
+    return '$gang: choose the room where everyone will serve.';
+  }
+
+  @override
+  String emp_waehlt(String name) {
+    return '$name is choosing the room';
+  }
+
+  @override
+  String get emp_waehlt_text => 'Whoever is behind gets to choose.';
+
+  @override
+  String get emp_waehlt_erst =>
+      'For the first course, chance decides who chooses.';
+
+  @override
+  String get emp_haupt_text =>
+      'One last long task for everyone. Getting it done counts three times.';
+
+  @override
+  String get emp_laeuft => 'The others are still serving';
+
+  @override
+  String get emp_geschafft => 'Done!';
+
+  @override
+  String get emp_daneben => 'Missed it';
+
+  @override
+  String get emp_verpasst => 'You missed this bell';
+
+  @override
+  String get emp_plus_flink => 'Fastest';
+
+  @override
+  String get emp_plus_standhaft => 'Defied the trick';
+
+  @override
+  String get emp_plus_gelungen => 'Trick worked';
+
+  @override
+  String get emp_dein_streich => 'You were the fastest!';
+
+  @override
+  String get emp_dein_streich_text =>
+      'Pick a trick, then tap the person it should hit.';
+
+  @override
+  String emp_heckt(String name) {
+    return '$name is up to something';
+  }
+
+  @override
+  String get emp_heckt_text => 'It might hit you.';
+
+  @override
+  String get emp_heckt_sicher => 'It will not hit you this time.';
+
+  @override
+  String get emp_heckt_saal => 'Who will it be?';
+
+  @override
+  String emp_streich_name(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'kopf': 'Upside down',
+      'pudding': 'Wobbly pudding',
+      'puppe': 'Doll’s house',
+      'dunkel': 'Lights out',
+      'katze': 'The cat',
+      'konfetti': 'Confetti',
+      'eile': 'Hurry',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emp_trifft_dich(String was, String von) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'kopf': '$von turns the house upside down for you',
+      'pudding': '$von serves you wobbly pudding',
+      'puppe': '$von puts you in the doll’s house',
+      'dunkel': '$von switches your lights off',
+      'katze': '$von sends you the cat',
+      'konfetti': '$von throws confetti at your nose',
+      'eile': '$von makes you hurry',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emp_trifft(String was, String von, String wen) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'kopf': '$von turns the house upside down for $wen',
+      'pudding': '$von serves $wen wobbly pudding',
+      'puppe': '$von puts $wen in the doll’s house',
+      'dunkel': '$von switches the lights off for $wen',
+      'katze': '$von sends $wen the cat',
+      'konfetti': '$von throws confetti at $wen',
+      'eile': '$von makes $wen hurry',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emp_ende_text => 'Everyone is full, and nobody is fired.';
+
+  @override
+  String emp_ehre_flink(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Fastest $n times',
+      one: 'Fastest once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emp_ehre_weste => 'Spotless, not a single stain';
+
+  @override
+  String get emp_ehre_schelm => 'The best tricks';
+
+  @override
+  String get emp_ehre_standhaft => 'Unshakeable';
+
+  @override
+  String get emp_ruht_text =>
+      'The reception goes on as soon as two people are serving again.';
+
+  @override
+  String get emp_pause => 'The others keep serving.';
+
+  @override
+  String get emp_ruf_haltung => 'Composure!';
+
+  @override
+  String get emp_ruf_rache => 'I want revenge!';
+
+  @override
+  String get abzeichen_empfang => 'Full House';
+
+  @override
+  String get abzeichen_empfang_text => 'Serve at three grand receptions.';
 }

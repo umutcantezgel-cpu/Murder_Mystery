@@ -85,11 +85,11 @@ class _Bild extends CustomPainter {
 void _kasten(Canvas c) {
   // Der Schein der Scheibe im Zimmer.
   c.schein(const Offset(600, 392), 390, const Color(0x66FFD9A0));
-  for (final (x, y, kipp) in const [(596.0, 74.0, -1.02), (644.0, 74.0, 0.92)]) {
+  for (final (x, y, kipp) in const [(596.0, 74.0, -1.12), (644.0, 74.0, 1.02)]) {
     c.um(Offset(x, y), kipp, () {
-      c.strich(Offset.zero, const Offset(0, -118), 11, const Color(0xFF8E99A8));
-      c.strich(const Offset(-2, -10), const Offset(-2, -114), 4, const Color(0xFFDCE4EC));
-      c.ball(const Offset(0, -114), 13, _messing, schatten: _messingTief);
+      c.strich(Offset.zero, const Offset(0, -106), 11, const Color(0xFF8E99A8));
+      c.strich(const Offset(-2, -10), const Offset(-2, -102), 4, const Color(0xFFDCE4EC));
+      c.ball(const Offset(0, -102), 13, _messing, schatten: _messingTief);
     });
   }
   c.block(const Rect.fromLTRB(548, 56, 692, 96), const Color(0xFF4A2A3C), rund: 18, schatten: const Color(0xFF2C1624));
