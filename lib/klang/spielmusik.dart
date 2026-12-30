@@ -28,7 +28,7 @@ const Map<String, Klangbild> spielKlang = {
   passagiereImNebel: Klangbild(musik: 'spiel_passagiere_abend', zweispurig: true, pegel: 0.4, atmosphaere: 'atmo_dampfernebel', pausen: true),
   // Quer durch Europa: das Dienstzimmer am Bahnhof, die Straßen, der Speisewagen und der Bahnsteig, wenn es ernst wird.
   '/elstern': Klangbild(musik: 'spiel_zeitung', pegel: 0.6, atmosphaere: 'atmo_bahnhof', pausen: true, wechsel: ['raetsel_2']),
-  elsternInDerStadt: Klangbild(musik: 'spiel_jagd', pegel: 0.45, atmosphaere: 'atmo_altstadt', pausen: true, wechsel: ['raetsel_3']),
+  elsternInDerStadt: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_altstadt', pausen: true, wechsel: ['raetsel_3']),
   elsternImZug: Klangbild(musik: 'spiel_zeitung', pegel: 0.4, atmosphaere: 'atmo_zug', pausen: true),
   elsternAufDemSchiff: Klangbild(musik: 'spiel_zeitung', pegel: 0.4, atmosphaere: 'atmo_dampfer', pausen: true),
   elsternAmGleis: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
