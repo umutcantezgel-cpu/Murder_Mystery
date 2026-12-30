@@ -89,7 +89,7 @@ class _EuropakarteState extends State<Europakarte> {
 
 /// Der Ausschnitt einer Karte von [Europakarte.feld] Größe: schieben, vergrößern, irgendwohin fahren.
 class Kartenfenster extends StatefulWidget {
-  const Kartenfenster({super.key, required this.children, this.blick, this.onTipp, this.kennung = 'karte', this.rund = 8, this.unten = 8, this.weitester = 0});
+  const Kartenfenster({super.key, required this.children, this.blick, this.onTipp, this.kennung = 'karte', this.rund = 8, this.unten = 8, this.weitester = 0, this.still = false, this.meer = const Color(0xFF8DBFC4)});
   final List<Widget> children;
 
   /// Was am Anfang zu sehen ist. Ohne Angabe die ganze Karte.
@@ -105,6 +105,12 @@ class Kartenfenster extends StatefulWidget {
 
   /// Bis dahin darf man hinausgehen, auch wenn dann Rand bleibt. Null heißt: Die Karte füllt das Fenster immer.
   final double weitester;
+
+  /// Nur zum Ansehen, ohne Lupen: für den großen Bildschirm, an dem niemand sitzt.
+  final bool still;
+
+  /// Was neben der Karte zu sehen ist.
+  final Color meer;
 
   @override
   State<Kartenfenster> createState() => KartenfensterState();
@@ -197,9 +203,9 @@ class KartenfensterState extends State<Kartenfenster> with SingleTickerProviderS
         }
         return Stack(
           children: [
-            const Positioned.fill(child: ColoredBox(color: Color(0xFF8DBFC4))),
+            Positioned.fill(child: AnimatedContainer(duration: const Duration(milliseconds: 700), color: widget.meer)),
             Positioned.fill(
-              child: Listener(
+              child: IgnorePointer(ignoring: widget.still, child: Listener(
                 onPointerSignal: (e) => nimmRad(e, (e) => _zoome(math.exp(-e.scrollDelta.dy / 500), e.localPosition)),
                 child: InteractiveViewer(
                   transformationController: _sicht,
@@ -214,9 +220,9 @@ class KartenfensterState extends State<Kartenfenster> with SingleTickerProviderS
                     child: SizedBox.fromSize(size: Europakarte.feld, child: Stack(fit: StackFit.expand, children: widget.children)),
                   ),
                 ),
-              ),
+              )),
             ),
-            Positioned(
+            if (!widget.still) Positioned(
               right: 8,
               bottom: widget.unten,
               child: Column(

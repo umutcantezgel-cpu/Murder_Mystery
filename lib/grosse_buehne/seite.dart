@@ -20,6 +20,7 @@ import '../l10n/lookup.dart';
 import '../netz/relay_einstellung.dart';
 import '../stil/stil.dart';
 import 'foyer.dart';
+import 'leinwand.dart' show Vomsofa;
 
 /// „Große Bühne“ (Route `/buehne`): Dieses Gerät wird zum Bildschirm für alle. Es zeigt, was jeder sehen darf, und spielt
 /// nicht mit. Mit [raum] klopft es gleich bei einer Runde an, die schon läuft.
@@ -109,7 +110,7 @@ class _BuehneSeiteState extends State<BuehneSeite> with Inhaltholer<BuehneSeite>
               final p => AnDerTuer(platz: p, onZu: () => unawaited(_abbauen(r))),
             },
           ),
-          _ => MKulisse(bild: 1, offen: 0.6, child: Builder(builder: (context) => Scaffold(backgroundColor: MFarben.von(context).grund, body: runde == null ? _eingang(context) : _spieltSchon(context)))),
+          _ => Vomsofa(faktor: (MediaQuery.sizeOf(context).shortestSide / 720).clamp(1.0, 1.6), child: MKulisse(bild: 1, offen: 0.6, child: Builder(builder: (context) => Scaffold(backgroundColor: MFarben.von(context).grund, body: runde == null ? _eingang(context) : _spieltSchon(context))))),
         },
       ),
     ),

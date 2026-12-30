@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -103,6 +104,11 @@ class _Vogel extends CustomPainter {
   bool shouldRepaint(_Vogel alt) => false;
 }
 
+const tagmeer = Color(0xFF8DBFC4), nachtmeer = Color(0xFF354872);
+
+/// Wohin jemand von der Polizei überlegt zu fahren, und über welche Stadt.
+typedef Reiseplan = ({String stadt, String ueber});
+
 /// Was das Brett zeigen soll. Was nur eine Seite wissen darf, steht hier nur drin, wenn sie auch zusieht.
 class Brettlage {
   const Brettlage({
@@ -120,6 +126,7 @@ class Brettlage {
     this.aktiv,
     this.spuren = true,
     this.feder,
+    this.plaene = const {},
   });
   final bool nacht;
 
@@ -139,11 +146,14 @@ class Brettlage {
   /// Diese Figur ist gerade dran.
   final int? aktiv;
   final bool spuren;
+
+  /// Wohin die Polizei gerade überlegt zu fahren, je Figur, mit der Stadt dazwischen. Gilt noch nicht.
+  final Map<int, Reiseplan> plaene;
 }
 
 /// Die große Karte als Spielbrett: Figuren, Spuren, Stücke und alles, was man antippen kann.
 class Brett extends StatefulWidget {
-  const Brett({super.key, required this.vorrat, required this.t, required this.lage, this.blick = const {}, this.onStadt, this.onLinie, this.unten = 8, this.steht, this.film = false});
+  const Brett({super.key, required this.vorrat, required this.t, required this.lage, this.blick = const {}, this.onStadt, this.onLinie, this.unten = 8, this.steht, this.film = false, this.still = false});
   final Fluchtvorrat vorrat;
   final Flucht t;
   final Brettlage lage;
@@ -159,6 +169,9 @@ class Brett extends StatefulWidget {
 
   /// Der Rückblick zeigt keine offenen Stücke, dafür jede Nacht als Fähnchen.
   final bool film;
+
+  /// Für den großen Bildschirm: ganz Europa auf einen Blick, nichts zum Antippen.
+  final bool still;
 
   @override
   State<Brett> createState() => _BrettState();
@@ -226,7 +239,10 @@ class _BrettState extends State<Brett> {
       kennung: 'vogel-karte',
       rund: 0,
       unten: widget.unten,
-      onTipp: _tippe,
+      still: widget.still,
+      weitester: widget.still ? 0.01 : 0,
+      meer: widget.still && l.nacht ? nachtmeer : tagmeer,
+      onTipp: widget.still ? null : _tippe,
       children: [
         AlsBild(feinheit: 1.5, child: CustomPaint(isComplex: true, painter: Kartenmaler(v.europa))),
         IgnorePointer(
@@ -236,6 +252,7 @@ class _BrettState extends State<Brett> {
             child: AlsBild(child: CustomPaint(painter: _Nacht(v.europa))),
           ),
         ),
+        if (widget.still) IgnorePointer(child: CustomPaint(painter: _Dunst(l.nacht ? nachtmeer : tagmeer))),
         IgnorePointer(child: CustomPaint(painter: _Lage(v, t, l, film: widget.film))),
         if (!widget.film) for (final s in t.offeneZiele)
           Positioned(
@@ -371,6 +388,24 @@ class _Schrankenknopf extends StatelessWidget {
   );
 }
 
+/// Auf der großen Bühne hört die Karte oben und unten nicht einfach auf, sie verliert sich im Dunst.
+class _Dunst extends CustomPainter {
+  const _Dunst(this.farbe);
+  final Color farbe;
+
+  @override
+  void paint(Canvas c, Size s) {
+    const tief = 56.0;
+    final leer = farbe.withValues(alpha: 0);
+    for (final (feld, von, bis) in [(Rect.fromLTWH(-40, -40, s.width + 80, tief + 40), Offset.zero, const Offset(0, tief)), (Rect.fromLTWH(-40, s.height - tief, s.width + 80, tief + 40), Offset(0, s.height), Offset(0, s.height - tief))]) {
+      c.drawRect(feld, Paint()..shader = ui.Gradient.linear(von, bis, [farbe, leer]));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Dunst alt) => alt.farbe != farbe;
+}
+
 /// Europa bei Nacht: blaues Dunkel und in jeder Stadt ein paar Lichter.
 class _Nacht extends CustomPainter {
   const _Nacht(this.europa);
@@ -378,7 +413,7 @@ class _Nacht extends CustomPainter {
 
   @override
   void paint(Canvas c, Size s) {
-    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xB3101B45));
+    c.drawRect((Offset.zero & s).inflate(40), Paint()..color = const Color(0xB3101B45));
     final schein = Paint()..color = const Color(0x38FFD98A), z = math.Random(3), gleis = Paint()..strokeWidth = 2..color = const Color(0x4DB9C8FF);
     Offset ort(String id) => Offset(europa.staedte[id]!.x, europa.staedte[id]!.y);
     for (final (a, b, schiff) in europa.netz.strecken) {
@@ -435,6 +470,7 @@ class _Lage extends CustomPainter {
     }
     _wetter(c);
     if (l.spuren) _spuren(c);
+    _plaene(c);
     _weg(c);
     if (l.ueber case final u? when l.wahl != null) {
       final weg = Path()..moveTo(_ort(l.elster!).dx, _ort(l.elster!).dy)..lineTo(_ort(u).dx, _ort(u).dy)..lineTo(_ort(l.wahl!).dx, _ort(l.wahl!).dy);
@@ -498,6 +534,26 @@ class _Lage extends CustomPainter {
     for (final MapEntry(key: s, value: (nacht, dieb)) in war.entries) {
       final p = _ort(s), alt = ((t.nacht - nacht) / 8).clamp(0.0, 0.6);
       _fahne(c, p, nacht, Color.lerp(dieb ? Bahn.rot : Bahn.tinte, const Color(0xFF9A948A), alt)!);
+    }
+  }
+
+  /// Wohin es gehen könnte: eine gestrichelte Linie in der Farbe der Figur und ein Ring am Ziel.
+  void _plaene(Canvas c) {
+    for (final MapEntry(key: f, value: (:stadt, :ueber)) in l.plaene.entries) {
+      if (t.phase != Fluchtphase.polizei || f >= t.steht.length || t.gefahren.contains(f)) continue;
+      final farbe = figurfarben[t.plan.figuren[f]], ziel = _ort(stadt), punkte = [_ort(t.steht[f]), if (ueber.isNotEmpty) _ort(ueber), ziel];
+      for (final (breit, tinte) in [(9.0, Bahn.papier), (5.5, farbe)]) {
+        final p = Paint()..strokeWidth = breit..strokeCap = StrokeCap.round..color = tinte;
+        for (var k = 0; k + 1 < punkte.length; k++) {
+          final lang = (punkte[k + 1] - punkte[k]).distance;
+          if (lang < 1) continue;
+          final r = (punkte[k + 1] - punkte[k]) / lang;
+          for (var d = 12.0; d < lang - 12; d += 19) {
+            c.drawLine(punkte[k] + r * d, punkte[k] + r * math.min(d + 8, lang - 12), p);
+          }
+        }
+        c.drawCircle(ziel, 20, Paint()..style = PaintingStyle.stroke..strokeWidth = breit..color = tinte);
+      }
     }
   }
 

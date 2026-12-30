@@ -385,6 +385,13 @@ Mit **Hinter dem Vorhang** wird daraus eine Geschichte in zwölf Abenden: Im The
 und eine Person aus dem Haus war es. Wer eine Nummer gewinnt, sieht sich hinter der Bühne um und zeigt den Fund allen oder
 behält ihn für sich. Zum Schluss sagt jeder, wen er verdächtigt.
 
+**Die Große Bühne:** Ein Fernseher, ein Laptop oder ein Tablet zeigt das Partyspiel, und alle spielen am eigenen Handy. Öffnet
+dort das Spiel im Browser, tippt auf das Plakat **Große Bühne** und dann auf **Bühne aufbauen**. Alle scannen das Quadrat,
+wünschen sich am Handy ein Spiel und ziehen den Vorhang auf. Zehn Spiele passen auf die Bühne: Der bunte Abend, Gesucht!,
+Hotel Sonderbar, Das falsche Alibi, Der Augenzeuge, Das Gerücht, Maulwurf im Haus, Vogelfrei, Um die Wette und Das Haus
+Unruh. Oben steht nur, was alle sehen dürfen. Rollen, Wörter und Verstecke bleiben auf den Handys, und der Ton kommt vom
+großen Bildschirm.
+
 **Das Gerücht:** Stille Post mit Buntstiften, für zwei bis acht Leute. Du bekommst einen Satz und zeichnest ihn. Die nächste
 Person sieht nur dein Bild und stellt auf drei Walzen ein, was es wohl zeigt. Die übernächste zeichnet, was dabei herauskam.
 Am Ende lest ihr alles der Reihe nach vor, und **Der Laternenbote** druckt es als Extrablatt. Am eigenen Gerät sind alle

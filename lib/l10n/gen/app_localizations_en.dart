@@ -29130,4 +29130,77 @@ class LEn extends L {
   @override
   String get kasse_saal =>
       'A telly or PC becomes the stage, you play on your phones.';
+
+  @override
+  String saal_vog_nacht(String name) {
+    return '$name moves on in secret, on the phone. Everybody else can start guessing where.';
+  }
+
+  @override
+  String get saal_vog_tag =>
+      'Talk it over out loud. Tap a town on your phone and everybody sees it here.';
+
+  @override
+  String saal_vog_fast(String stadt) {
+    return 'A near miss in $stadt!';
+  }
+
+  @override
+  String get saal_gewonnen => 'You won!';
+
+  @override
+  String get saal_vog_verloren =>
+      'Not this time. The whole route is showing again on the big screen.';
+
+  @override
+  String get saal_vog_buch => 'What is known so far';
+
+  @override
+  String get saal_nicht_gewonnen => 'Not this time.';
+
+  @override
+  String saal_maul_rolle(String rolle) {
+    return 'You were: $rolle.';
+  }
+
+  @override
+  String get saal_maul_rollen =>
+      'Check your phone in secret to see who you are. These are all in the house tonight:';
+
+  @override
+  String saal_maul_wahl(String name, int zahl) {
+    return '$name is choosing $zahl people on the phone. Have your say: this shows who is being considered.';
+  }
+
+  @override
+  String get saal_maul_abst =>
+      'Everybody votes on their phone. Nothing is shown until all votes are in.';
+
+  @override
+  String get saal_maul_daumen => 'Up or down?';
+
+  @override
+  String get saal_maul_unterwegs =>
+      'Every envelope holds clean work or a slip. Meanwhile, take a good look at the faces.';
+
+  @override
+  String saal_maul_umschlag(int da, int alle) {
+    return '$da of $alle envelopes are in';
+  }
+
+  @override
+  String saal_maul_liest(String name) {
+    return 'Only $name can see on the phone what it says. Do ask about it afterwards. Whether the answer is true is another matter.';
+  }
+
+  @override
+  String saal_maul_anklage(int zahl) {
+    return 'Talk it over, then everybody picks $zahl names on their phone. The names chosen most often count.';
+  }
+
+  @override
+  String get saal_maul_lesen => 'Who gets to look at it?';
+
+  @override
+  String get vog_fertig_heute => 'Done for today';
 }

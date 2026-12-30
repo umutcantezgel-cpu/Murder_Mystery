@@ -201,6 +201,26 @@ class Lupe extends StatelessWidget {
   );
 }
 
+/// Eine Seite, die für den Schreibtisch gemacht ist, für den Blick vom Sofa: Sie glaubt, der Schirm sei um [faktor] kleiner.
+class Vomsofa extends StatelessWidget {
+  const Vomsofa({super.key, required this.faktor, required this.child});
+  final double faktor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final g = box.biggest / faktor, mq = MediaQuery.of(context);
+      return FittedBox(
+        child: SizedBox.fromSize(
+          size: g,
+          child: MediaQuery(data: mq.copyWith(size: g, padding: mq.padding / faktor, viewInsets: mq.viewInsets / faktor, viewPadding: mq.viewPadding / faktor, devicePixelRatio: mq.devicePixelRatio * faktor), child: child),
+        ),
+      );
+    },
+  );
+}
+
 /// Wie [Lupe], nur für Texte, die mal kurz und mal lang sind: Passt der Inhalt so nicht, wird er kleiner und bleibt dabei
 /// so breit wie sein Platz, statt schmal in der Mitte zu stehen.
 class Passlupe extends SingleChildRenderObjectWidget {

@@ -37,7 +37,7 @@ enum Partyspiel {
   String get motiv => 'assets/plakate/$id.webp';
 
   /// Kann der große Bildschirm es zeigen (`lib/grosse_buehne/`)? Die anderen spielt man ganz auf den Handys.
-  bool get aufBuehne => switch (this) { bunterabend || gesucht || hotel || alibi || augenzeuge || geruecht || kabinett || unruh => true, _ => false };
+  bool get aufBuehne => switch (this) { bunterabend || gesucht || hotel || alibi || augenzeuge || geruecht || maulwurf || vogelfrei || kabinett || unruh => true, _ => false };
 
   /// Ab so vielen Leuten macht es Spaß.
   int get ab => switch (this) { maulwurf => 5, alibi => 3, _ => 2 };
