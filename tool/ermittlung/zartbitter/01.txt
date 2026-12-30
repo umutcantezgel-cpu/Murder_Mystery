@@ -1396,7 +1396,7 @@ philippa: Das würde mich interessieren, wenn es mich interessieren dürfte.
 = The palm beside the armchair
 Große Blätter, ein großer Topf. Herr Himmelreich steht am Kamin, den Rücken zu dir. Balduin hält ihm die Leiter.
 = Big leaves, a big pot. Mr Himmelreich is standing by the fire with his back to you. Balduin is holding the ladder for him.
-+griff lauschen raetsel=l_loeffel gibt=za_neunjahre
++griff lauschen raetsel=l_loeffel wenn=!ereignis:e_loeffel gibt=za_neunjahre
 # Hinter der Palme stehen bleiben
 = Stay behind the palm
 Er hängt den Löffel wieder an den Haken und bläst ihn an, als wäre er heiß.
