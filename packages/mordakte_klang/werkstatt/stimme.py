@@ -156,7 +156,7 @@ def kapitelzeilen(k):
         if h.get('handgriff') == 'kuerzen':
             # Was nach dem Streichen übrig bleibt, wird vorgelesen.
             yield from zeilen('band', [x['kurz'] for x in h['saetze']])
-        elif h.get('handgriff') != 'fragestreifen':
+        elif h.get('handgriff') not in ('fragestreifen', 'nachtragen'):
             yield from zeilen('band', h.get('saetze'))
         yield from zeilen('band', h.get('schnipsel'))
         yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
