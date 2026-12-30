@@ -909,6 +909,45 @@ def kalender(repo, arbeit):
     bandtexte(arbeit, kalenderzeilen(repo))
 
 
+# „Vogelfrei“: Frau Federlein hat ihre Stimme aus den Elstern mitgebracht, das darf man merken. Emil Blatt ruft die Zeitung aus.
+VOGELFREI = {
+    '': [None, 0], 'federlein': ['mary', -1.5, 'alt'], 'emil': ['charles', 2.5], 'kasimir': ['paul', 0.5], 'ottilie': ['anna', -1], 'luise': ['fantine', 0], 'vorsteher': ['michael', -2, 'alt'],
+}
+# Wer an den zwölf Abenden und am Morgen danach die Anführungen spricht, der Reihe nach: davor, gewonnen, verloren.
+VOGELREDEN = [
+    ('emil', '', ''), ('federlein', 'federlein', 'federlein'), ('', 'federlein', 'federlein'), ('ottilie federlein', '', ''), ('luise', '', 'luise'), ('kasimir kasimir', '', 'kasimir kasimir'),
+    ('federlein', 'federlein federlein', 'federlein'), ('federlein federlein', '', 'federlein'), ('vorsteher', '', ''), ('ottilie federlein', '', ''), ('kasimir federlein', '', ''), ('federlein federlein', 'federlein', 'federlein'),
+]
+
+
+def vogelzeilen(repo):
+    """Vogelfrei (content/vogelfrei): die Abende im Wartesaal und die ganze Morgenzeitung. Was man unterwegs erfragt, bleibt Text, darin steckt überall eine andere Stadt."""
+    v, i = json.loads((repo / 'content/vogelfrei/vorrat.json').read_text()), 0 if KURZ == 'de' else 1
+    staedte = json.loads((repo / 'content/elstern/vorrat.json').read_text())['staedte'].values()
+    t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    rolle = {k: [r[0] or STIMME, *r[1:]] for k, r in VOGELFREI.items()}
+
+    def erzaehlt(text, reden):
+        reden = reden.split()
+        assert len(reden) == len(ZITAT.findall(text)), text
+        return ('', text, rolle[''], [rolle[w] for w in reden])
+
+    z = [erzaehlt(a[k][i], r) for a, wer in zip(v['abende'], VOGELREDEN, strict=True) for k, r in zip(('vor', 'gut', 'schlecht'), wer)]
+    z += [erzaehlt(x[i], r) for x, r in zip(v['morgen']['text'], ('federlein', 'kasimir'), strict=True)]
+    z += [erzaehlt(x[i], 'federlein' * len(ZITAT.findall(x[i]))) for x in v['saetze']['fast']]
+    blatt = [x[i] for a in ('zeitung ruhig', 'zeitung dieb', 'zeitung sprung') for x in v['saetze'][a]]
+    blatt += [t['vog_fehlt'].replace('{stadt}', s['name'][i]).replace('{was}', s['beute']['name'][i]) for s in staedte]
+    blatt += [t[f'vog_s_{x}'] for x in ('nebel', 'bahn', 'schiff', 'nachtzug', 'nirgends', 'sprung')]
+    blatt += [t['vog_s_richtung'].replace('{richtung}', t[f'els_{r}']) for r in ('nord', 'nordost', 'ost', 'suedost', 'sued', 'suedwest', 'west', 'nordwest')]
+    blatt += [t['vog_vorhersage'].replace('{was}', t[f'vog_w_{x}_text']) for x in ('sturm', 'schnee', 'nebel', 'mond')]
+    return {'vogelfrei': z + [('emil', x, rolle['emil'], []) for x in dict.fromkeys(blatt)]}
+
+
+def vogelfrei(repo, arbeit):
+    """Die Stimmen von Vogelfrei."""
+    bandtexte(arbeit, vogelzeilen(repo))
+
+
 ZAPF = ['mary', -2, 'telefon', 'alt']
 
 
@@ -1954,6 +1993,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in kalenderzeilen(repo)[kennung]}
     if kennung in ('elstern', 'elstern_zeugen'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in elsternzeilen(repo)[kennung]}
+    if kennung == 'vogelfrei':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in vogelzeilen(repo)[kennung]}
     if kennung == 'stammrunde':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in stammrundenzeilen(repo)}
     if kennung == 'stummfilm':
@@ -2038,4 +2079,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, abendgriffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, elstern, vogelfrei, kalender, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
