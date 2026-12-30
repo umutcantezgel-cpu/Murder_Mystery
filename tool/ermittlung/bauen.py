@@ -924,6 +924,19 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'plan', 'rohr') and szene['handgriff'] == 'planrolle':
+            # `+plan lager bild=zelte` mit `# ` und dem Schildchen seiner Röhre, darunter, was man auf dem Blatt sieht (eine zweite Zeile steht klein auf dem Plan selbst, `wer=` sagt die erste).
+            # `+rohr nordfluegel`: eine Röhre, zu der kein Plan gehört. Steht etwas darunter, steckt schon etwas darin, und es klappert.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ == 'rohr':
+                szene.setdefault('rohre', []).append({'id': t.id, 'name': titel(t), **({'klappert': zusammen(d, zeilen)} if zeilen else {})})
+            else:
+                szene.setdefault('plaene', []).append({
+                    'id': t.id, 'bild': t.werte.get('bild', ''), 'name': titel(t), **({'text': zusammen(d, zeilen[:1])} if zeilen else {}),
+                    **({'schrift': zusammen(d, zeilen[1:2])} if len(zeilen) > 1 else {}), **({'wer': t.werte['wer']} if t.werte.get('wer') else {}),
+                })
+            continue
         if t.typ in ('anfang', 'figur', 'irrt') and szene['handgriff'] == 'klappbuch':
             # `+figur sacht kleid=eule beine=luke wer=milo` mit `# ` und dem Namen, darunter drei Zeilen: wer das sonst ist, als was, tut was. `! `: was `wer` sagt, wenn alle drei Teile beisammen sind.
             # `+irrt kopf=kubin kleid=petersen wer=milo`: ein Satz für genau diese falsche Mischung (je die Kennung der Figur, zu der das Teil gehört).
@@ -1717,6 +1730,13 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'planrolle':
+        malt, pl = (WURZEL / 'lib/handgriffe/bild/planbilder.dart').read_text(encoding='utf-8'), szene.get('plaene', ())
+        ids = [x['id'] for x in (*pl, *szene.get('rohre', ()))]
+        if not 2 <= len(pl) <= 7 or len(ids) > 8 or len(set(ids)) != len(ids):
+            raise Fehler(f'Zeile {b.nr}: `planrolle` braucht zwei bis sieben `+plan` und mit den `+rohr` höchstens acht Röhren, jede mit eigener Kennung')
+        if fehlt := [x['bild'] for x in pl if f"\n  '{x['bild']}': _" not in malt]:
+            raise Fehler(f'Zeile {b.nr}: Nicht gezeichnet: {", ".join(fehlt)} (`lib/handgriffe/bild/planbilder.dart`)')
     if szene['handgriff'] == 'klappbuch':
         malt, fi = (WURZEL / 'lib/handgriffe/bild/klappkostueme.dart').read_text(encoding='utf-8'), szene.get('figuren', ())
         oben, unten = malt.split('klappbeine = {')

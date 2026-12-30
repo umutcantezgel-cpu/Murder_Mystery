@@ -40,6 +40,8 @@ extension _ImBrowser on MordakteGame {
     }
     sb.offen = offen;
     final rand = umg == null ? null : _randFarbe(umg, scene);
+    final auf = _nimmAufsBild(scene, dinge, tag: tag, innen: !randUnten && rand != null);
+    dinge = auf.rest;
     void grund(Canvas c, Rect feld) {
       c.drawRect(feld.inflate(3), randUnten && rand != null ? rand : (Paint()..color = backgroundColor()));
       _maleGrund(c, scene, feld);
@@ -163,19 +165,26 @@ extension _ImBrowser on MordakteGame {
     if (lampe == null) {
       sb.zeichne(canvas);
       malFelder((_) => true, hell: false);
+      // Nachts kommt das Licht hier erst danach über alles.
+      final nebel = nachtlicht.tagesschleier, sonne = _sonne;
+      _legeAufsBild(canvas, scene, view, auf, farbe: !tag ? null : sonne == null ? (_) => Morgensonne.tageslicht(schleier, nebel) : (o) => sonne.licht(o, schleier, nebel));
       return true;
     }
     // Nachts liegt das feste Licht schon auf allem. Nur um die Taschenlampe entsteht das Bild wie sonst: erst dunkel, dann ihr Licht.
     _lichtLiegt = true;
     sb.zeichneHell(canvas, nachtlicht.festStand, nachtlicht.legeFestes);
     malFelder((f) => !f.overlaps(lampe), hell: true);
-    if (lampe.isEmpty) return true;
+    if (lampe.isEmpty) {
+      _legeAufsBild(canvas, scene, view, auf, licht: nachtlicht.legeFestes);
+      return true;
+    }
     canvas.save();
     canvas.clipRect(lampe, doAntiAlias: false);
     sb.zeichne(canvas);
     malFelder((f) => f.overlaps(lampe), hell: false);
     nachtlicht.legeBewegtes(canvas, lampe, _nacht!.lights, scene.scenario.map.rooms);
     canvas.restore();
+    _legeAufsBild(canvas, scene, view, auf, licht: nachtlicht.legeFestes);
     return true;
   }
 

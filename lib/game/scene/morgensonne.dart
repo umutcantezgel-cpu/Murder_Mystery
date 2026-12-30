@@ -243,7 +243,7 @@ class Morgensonne {
       if (r.outdoor) continue;
       final x0 = r.x.toDouble(), y0 = r.y.toDouble(), x1 = x0 + r.w, y1 = y0 + r.h;
       final nord = flach.contains(Pt(r.x, r.y - 1)) ? 0.55 : kWallTall, west = flach.contains(Pt(r.x - 1, r.y)) ? 0.55 : kWallTall;
-      innen.addPolygon([
+      final ecken = [
         Iso.toScreen(x0, y1),
         Iso.toScreen(x0, y1, west),
         Iso.toScreen(x0, y0, west),
@@ -251,7 +251,9 @@ class Morgensonne {
         Iso.toScreen(x1, y0, nord),
         Iso.toScreen(x1, y0),
         Iso.toScreen(x1, y1),
-      ], true);
+      ];
+      innen.addPolygon(ecken, true);
+      _hausFelder.add(ecken.fold(ecken.first & Size.zero, (r, p) => r.expandToInclude(p & Size.zero)));
     }
     return verschneide(PathOperation.difference, p, innen);
   }();
@@ -294,22 +296,75 @@ class Morgensonne {
     c.restore();
   }
 
+  final List<Rect> _hausFelder = [];
+
+  /// Im Schnee nimmt das Licht hellen Farben etwas weg. Das kann keine Farbe vorwegnehmen ([licht]).
+  bool get nimmtLicht => _schnee;
+
+  /// Liegt über ganz [feld] dieselbe Sonne? Wer vor einem Haus steht, ragt mit dem Kopf in dessen Schatten.
+  bool gleichmaessig(Rect feld) {
+    _frei;
+    return !_hausFelder.any((r) => r.overlaps(feld));
+  }
+
+  /// Schleier, Sonne und Lichtbahnen, wie sie auf jemandem mit den Füßen bei [fuss] liegen, als Farbe. So sieht, was oben auf
+  /// das fertige Bild kommt, genauso aus, als stünde es darunter.
+  ColorFilter licht(Offset fuss, double schleier, Color schleierfarbe) =>
+      tageslicht(schleier, schleierfarbe, sonne: scheintAuf(fuss) ? _dodge : const Color(0xFF000000), dazu: _bahn(fuss.translate(0, -32)), warm: _bahnFarbe);
+
+  /// Dasselbe ohne Sonne: nur der [schleier].
+  static ColorFilter tageslicht(double schleier, Color schleierfarbe, {Color sonne = const Color(0xFF000000), double dazu = 0, Color warm = const Color(0xFF000000)}) {
+    final v = schleier > 0.005 ? schleier : 0.0;
+    List<double> zeile(int nr, double s, double nebel, double w) {
+      final k = 1 / (1 - s);
+      return [for (var i = 0; i < 4; i++) i == nr ? (1 - v) * k : 0, (v * nebel * k + dazu * w) * 255];
+    }
+
+    return ColorFilter.matrix([
+      ...zeile(0, sonne.r, schleierfarbe.r, warm.r),
+      ...zeile(1, sonne.g, schleierfarbe.g, warm.g),
+      ...zeile(2, sonne.b, schleierfarbe.b, warm.b),
+      ...const [0, 0, 0, 1, 0],
+    ]);
+  }
+
+  static const _bahnAbstand = 300.0, _bahnNeigung = 0.62;
+  Color get _bahnFarbe => _schnee ? const Color(0xFFFFC080) : const Color(0xFFFFDFA0);
+
+  /// Verlauf der Lichtbahn [i]: wo sie beginnt, wie breit und wie hell sie bei [t] ist.
+  static ({double y, double breit, double hell}) _bahnNr(int i, double t) {
+    final h = ((i * 7919) & 0xff) / 255;
+    return (y: i * _bahnAbstand + h * 120, breit: 46 + h * 70, hell: (0.11 + 0.06 * h) * (0.75 + 0.25 * math.sin(t * 0.23 + i * 1.7)));
+  }
+
+  /// Wie hell eine ruhende Lichtbahn bei [o] ist.
+  double _bahn(Offset o) {
+    if (_truebe) return 0;
+    final ort = o.dy - o.dx * _bahnNeigung, nr = (ort / _bahnAbstand).floor();
+    var hell = 0.0;
+    for (var i = nr - 1; i <= nr; i++) {
+      final b = _bahnNr(i, 0), u = (ort - b.y) / math.sqrt(1 + _bahnNeigung * _bahnNeigung) / b.breit;
+      if (u <= 0 || u >= 1) continue;
+      hell += b.hell * (u < 0.3 ? u / 0.3 : u < 0.62 ? 1 - 0.2 * (u - 0.3) / 0.32 : 0.8 * (1 - u) / 0.38);
+    }
+    return hell;
+  }
+
   /// Schräge Lichtbahnen im Dunst; sie atmen langsam mit der Zeit [t].
   void bahnen(Canvas c, Rect view, double t) {
     if (_truebe) return;
-    const abstand = 300.0, neigung = 0.62;
+    const abstand = _bahnAbstand, neigung = _bahnNeigung;
     final p = Paint()..blendMode = BlendMode.plus;
     // Jede Bahn läuft von links oben nach rechts unten und liegt fest in der Welt.
     double ort(Offset o) => o.dy - o.dx * neigung;
     final ecken = [view.topLeft, view.topRight, view.bottomLeft, view.bottomRight].map(ort);
     final von = (ecken.reduce(math.min) / abstand).floor() - 1, bis = (ecken.reduce(math.max) / abstand).ceil() + 1;
     for (var i = von; i <= bis; i++) {
-      final h = ((i * 7919) & 0xff) / 255;
-      final breit = 46 + h * 70, y0 = i * abstand + h * 120, q = breit * math.sqrt(1 + neigung * neigung);
+      final (y: y0, :breit, hell: k) = _bahnNr(i, t);
+      final q = breit * math.sqrt(1 + neigung * neigung);
       if (y0 + q < ecken.reduce(math.min) || y0 > ecken.reduce(math.max)) continue;
-      final k = (0.11 + 0.06 * h) * (0.75 + 0.25 * math.sin(t * 0.23 + i * 1.7));
       final a = Offset(view.left, view.left * neigung + y0), b = Offset(view.right, view.right * neigung + y0);
-      final sonne = _schnee ? const Color(0xFFFFC080) : const Color(0xFFFFDFA0);
+      final sonne = _bahnFarbe;
       p.shader = Gradient.linear(
         a,
         a + Offset(-neigung, 1) / math.sqrt(1 + neigung * neigung) * breit,

@@ -643,12 +643,12 @@ $ grund: "leinen"
 $ rahmen: "kiste"
 $ menge: 3
 $ streu: []
-+fund riemen18 was=seil x=26 y=30 gross=1.3 sicht=lupe
++fund riemen18 was=seil x=26 y=30 gross=1.3 sicht=lupe unter=ja
 # Der Kinnriemen
 = The chin strap
 Er ist dreimal geknotet, damit er kurz genug wird. Ein Bergmann hat kein Kinn, für das man drei Knoten braucht.
 = It has been knotted three times to make it short enough. No miner has a chin that needs three knots.
-+fund zeitung18a was=zeitung x=64 y=34 gross=1.5 sicht=lupe
++fund zeitung18a was=zeitung x=64 y=34 gross=1.5 sicht=lupe unter=ja
 # Zerknülltes Papier
 = Crumpled paper
 Jemand hat den Helm innen ausgestopft, damit er einem kleinen Kopf nicht über die Augen rutscht. Das Papier ist vom Barbaratag.

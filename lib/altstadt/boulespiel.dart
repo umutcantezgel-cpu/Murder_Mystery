@@ -15,7 +15,9 @@ import '../boule/regeln.dart';
 import '../einsatz/bausteine.dart' show RundKnopf;
 import '../game/scene/figur_rig.dart' show Taetigkeit;
 import '../game/scene/figure_painter.dart' show FigureLook;
+import '../klang/geschichte.dart';
 import '../klang/klang.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../schach/brett_ansicht.dart' show SchachbrettState;
 import '../stil/stil.dart';
@@ -28,13 +30,16 @@ enum Boulephase { laedt, wahl, zielen, holtAus, denkt, fliegt, liegt, gezaehlt, 
 
 /// Auf dem Bouleplatz im Stadtpark: eine Partie bis sieben mit [wer]. Ohne [wer] sucht man sich an der Kiste jemanden aus.
 class Boulespiel extends StatefulWidget {
-  const Boulespiel({super.key, required this.leben, required this.wer, required this.onZu, this.ich = const LookDef(), this.zufall});
+  const Boulespiel({super.key, required this.leben, required this.wer, required this.onZu, this.ich = const LookDef(), this.stimmen, this.zufall});
   final Stadtleben leben;
   final String? wer;
 
   /// Der eigene Detektiv: Sein Ärmel ist beim Werfen zu sehen.
   final LookDef ich;
   final VoidCallback onZu;
+
+  /// Wer hier redet, hat eine Stimme, und Emil liest seine Karten vor. Ohne Aufnahme bleibt es beim Text.
+  final Szenenstimmen? stimmen;
 
   /// Für Tests: So ist jede Partie dieselbe.
   final math.Random? zufall;
@@ -75,6 +80,10 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   Wurfziel? _gewollt;
   double _armZiel = 0, _seit = 0, _ruhe = 0, _atem = 0, _gansZeit = 4;
 
+  /// Hat man die Kugel schon ausrollen hören? Und wie lange wartet die eigene Hand schon?
+  bool _gelandet = false, _rollt = false;
+  double _wartet = 0;
+
   /// Die beste Kugel des anderen vor dem Wurf: Wurde sie weggeschossen?
   (Kugel, double, double)? _vorher;
 
@@ -110,7 +119,9 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       ..ich = (aermel: ich.coat, haut: ich.skin)
       ..art = _stand.kugeln;
     unawaited(_uhr.start());
-    widget.wer == null ? setState(() => phase = Boulephase.wahl) : beginne(widget.wer!);
+    if (widget.wer case final w?) return beginne(w);
+    Klang.instanz.spiele('boule_kiste', laut: 0.5);
+    setState(() => phase = Boulephase.wahl);
   }
 
   @override
@@ -147,7 +158,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _kies.requestFocus();
     });
-    _reihum();
+    _reihum(begruesst: true);
   }
 
   /// Wer daneben steht: Der andere wartet, zwei Nachbarn sitzen auf der Bank, und die Gans ist sowieso da.
@@ -175,6 +186,15 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     _selbst?.geh(partie!.dran == Seite.ich ? Platzgast.vorn : Platzgast.wartet, gleich: gleich);
   }
 
+  /// Wie knapp es steht: 0, solange beide unter vier Punkten sind, 1 bei sechs zu sechs.
+  double get knapp {
+    if (partie case final p? when kunst == null) {
+      final ich = p.punkte[Seite.ich]!, er = p.punkte[Seite.gegner]!, vorn = math.max(ich, er);
+      return ((vorn - 3) / 3).clamp(0.0, 1.0) * (1 - (ich - er).abs() / 4).clamp(0.0, 1.0);
+    }
+    return 0;
+  }
+
   bool get _still => MBewegung.ruhig(context);
 
   // --- Emils Karten ------------------------------------------------------------------------
@@ -190,6 +210,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       ..add(_gans());
     versuch = 1;
     _brief = false;
+    widget.stimmen?.sprich('emil', kunst!.text);
     _saetze.clear();
     _meldung = null;
     final erster = kunst!.sau;
@@ -259,6 +280,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     _blickZiel = Blick.zwischen(Blick.werfen, Blick.auf((wurf.x + sau.x) / 2, (wurf.y + sau.y) / 2), 0.7);
     _meldung = l.boule_geschafft;
     Klang.instanz.spiele('erfolg', laut: 0.5);
+    widget.stimmen?.sprich('emil', k.rueck);
     setState(() => phase = Boulephase.gezaehlt);
     widget.leben.gesichert();
   }
@@ -273,6 +295,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
 
   /// Zurück zur Kiste: jemand anderen fragen oder andere Kugeln nehmen.
   void zurKiste() {
+    widget.stimmen?.still();
     _naechster?.cancel();
     _mund?.cancel();
     kunst = null;
@@ -284,7 +307,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
 
   void nimmKugeln(Kugelsatz k) {
     setState(() => bild.art = _stand.kugeln = k.art);
-    Klang.instanz.spiele('hand_amboss', laut: 0.25, tonhoehe: 1.5);
+    Klang.instanz.spiele('boule_hand', laut: 0.6);
     widget.leben.gesichert();
   }
 
@@ -299,7 +322,8 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   }
 
   /// Wer jetzt wirft.
-  void _reihum() {
+  /// [begruesst]: Gerade wurde die Hand gegeben. Dann wirft der andere das Schweinchen ohne ein weiteres Wort.
+  void _reihum({bool begruesst = false}) {
     final p = partie!;
     _naechster?.cancel();
     _tauscheAus();
@@ -320,7 +344,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     } else {
       setState(() => phase = Boulephase.denkt);
       bild.ziel = null;
-      if (p.ohneSau) _sage(gegner.satz('sau', p.runde), PortraitStimmung.freundlich);
+      if (p.ohneSau && !begruesst) _sage(gegner.satz('sau', p.runde), PortraitStimmung.freundlich);
       unawaited(_gegnerWirft(p));
     }
   }
@@ -330,8 +354,14 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     final z = await Boulekopf(p, gegner.hand).denke(pause: () => Future<void>.delayed(Duration.zero));
     if (!mounted || !identical(p, partie)) return;
     _armZiel = -1;
-    _naechster = Timer(Duration(milliseconds: math.max(350, 1300 - uhr.elapsedMilliseconds)), () => _werfe(z));
+    _dann(math.max(350, 1300 - uhr.elapsedMilliseconds), () => _werfe(z));
   }
+
+  /// Nach [ms] geht es weiter. Ist der andere mitten im Satz, darf er ihn zu Ende sagen, höchstens fünf Sekunden lang.
+  void _dann(int ms, VoidCallback los, {int noch = 25}) => _naechster = Timer(Duration(milliseconds: ms), () {
+    if (noch > 0 && wer != null && _saetze.isNotEmpty && (widget.stimmen?.klingt(wer, _saetze.first) ?? false)) return _dann(200, los, noch: noch - 1);
+    los();
+  });
 
   /// Die Hand geht zurück, der Ring schließt sich.
   void holeAus() {
@@ -351,6 +381,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   }
 
   void _werfe(Wurfziel z) {
+    _wartet = 0;
     final p = partie!, w = p.welt;
     final besser = w.sau == null ? null : w.reihe(Boulepartie.andere(p.dran)).firstOrNull;
     _vorher = besser == null ? null : (besser, besser.x, besser.y);
@@ -365,11 +396,12 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   void _los() {
     final p = partie!, k = _wurf = p.wirf(_gewollt!);
     _gewollt = null;
+    _gelandet = _rollt = false;
     bild
       ..spuren.add([])
       ..arm = 1;
     if (bild.spuren.length > 10) bild.spuren.removeAt(0);
-    Klang.instanz.spiele('regung_stoff', laut: k.istSau ? 0.2 : 0.35);
+    Klang.instanz.spiele('boule_schwung', laut: k.istSau ? 0.3 : 0.5);
   }
 
   void _stoss(Stoss was, double fest) {
@@ -377,14 +409,15 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     _gehoert.add(was);
     switch (was) {
       case Stoss.boden:
-        Klang.instanz.spiele(_licht.schnee ? 'schritt_schnee' : 'schritt_kies', laut: 0.3 + fest * 0.6, tonhoehe: k != null && k.istSau ? 1.3 : 0.85);
+        _gelandet = true;
+        Klang.instanz.spiele(_licht.schnee ? 'boule_schnee' : k != null && k.istSau ? 'boule_sau_kies' : 'boule_kies', laut: 0.3 + fest * 0.6);
         if (k != null) bild.staub.add((x: k.x, y: k.y, kraft: fest, seit: 0));
       case Stoss.kugel:
-        Klang.instanz.spiele('hand_amboss', laut: 0.2 + fest * 0.8, tonhoehe: 1.5);
+        Klang.instanz.spiele('boule_klack', laut: 0.2 + fest * 0.8);
       case Stoss.sau:
-        Klang.instanz.spiele('klopfen', laut: 0.2 + fest * 0.5, tonhoehe: 1.6);
+        Klang.instanz.spiele('boule_sau', laut: 0.2 + fest * 0.6);
       case Stoss.balken:
-        Klang.instanz.spiele('schritt_holz', laut: 0.3 + fest * 0.7, tonhoehe: 0.8);
+        Klang.instanz.spiele('boule_balken', laut: 0.3 + fest * 0.7);
     }
   }
 
@@ -431,7 +464,8 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     }
     setState(() => phase = Boulephase.liegt);
     if (satz != null) _sage(satz, miene);
-    _naechster = Timer(Duration(milliseconds: p.rundeAus ? 1100 : (k.istSau ? 700 : 1500)), () => p.rundeAus ? _zaehle() : _reihum());
+    // Wer selbst dran ist, muss nicht warten, bis der andere ausgeredet hat.
+    p.rundeAus ? _dann(1100, _zaehle) : _naechster = Timer(Duration(milliseconds: k.istSau ? 700 : 1500), _reihum);
   }
 
   void _zaehle() {
@@ -443,6 +477,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       ..zaehlt = {for (final k in gut) k.nr}
       ..band = (kugel: gut.first, text: l.boule_cm((gut.first.bis(sau) * 100 - (gut.first.r + sau.r) * 100).clamp(0, 999).round()))
       ..hand = null;
+    Klang.instanz.spiele('boule_mass', laut: 0.6);
     _meldung = z.seite == Seite.ich ? l.boule_runde_ich(z.punkte) : l.boule_runde_er(z.punkte, _name);
     Klang.instanz.spiele(z.seite == Seite.ich ? 'erfolg' : 'glocke', laut: 0.5);
     if (p.sieger case final s?) {
@@ -488,7 +523,10 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   void weiter() {
     if (kunst != null) {
       if (phase != Boulephase.gezaehlt) return;
-      if (_brief) return setState(() => phase = Boulephase.aus);
+      if (_brief) {
+        widget.stimmen?.sprich('', heft!.brief);
+        return setState(() => phase = Boulephase.aus);
+      }
       return andereKarte();
     }
     if (_saetze.length > 1) {
@@ -517,6 +555,12 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       final k = _wurf, p = partie!;
       if (k != null) {
         p.welt.weiter(dt, _stoss);
+        // Im Schnee bleibt sie leise liegen, auf Kies hört man sie bis zuletzt.
+        if (!_rollt && _gelandet && !_licht.schnee && k.z < k.r + 0.01) {
+          final tempo = math.sqrt(k.vx * k.vx + k.vy * k.vy);
+          if (tempo > 0.5) Klang.instanz.spiele('boule_rollt', laut: (0.12 + tempo * 0.1).clamp(0.0, 0.5) * (k.istSau ? 0.5 : 1));
+          _rollt = true;
+        }
         final s = bild.spuren.last;
         if (k.z < k.r + 0.03 && k.y > 0.5 && (s.isEmpty || (s.last.$1 - k.x).abs() + (s.last.$2 - k.y).abs() > 0.09)) s.add((k.x, k.y));
         // Der Blick geht mit, sobald sie halb da ist.
@@ -532,6 +576,11 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
       }
     }
     if (phase == Boulephase.zielen || phase == Boulephase.holtAus) {
+      // Wer lange überlegt, lässt zwei Kugeln in der Hand klicken.
+      if ((_wartet += dt) > 9) {
+        _wartet = -4;
+        if (!partie!.ohneSau && partie!.rest[Seite.ich]! > 1) Klang.instanz.spiele('boule_hand', laut: 0.3);
+      }
       if (_pfeile.isNotEmpty) {
         _pfeilZeit += dt;
         final v = math.min(0.35 + _pfeilZeit * 1.8, 2.4) * dt;
@@ -626,6 +675,7 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
     _mund?.cancel();
     final s = _saetze.first;
     setState(() => _spricht = !s.startsWith('# ') && !s.startsWith('> '));
+    s.startsWith('> ') ? widget.stimmen?.still() : widget.stimmen?.sprich(_spricht ? wer : '', _spricht ? s : s.substring(2));
     _mund = Timer(Duration(milliseconds: 500 + s.length * 45), () {
       if (mounted) setState(() => _spricht = false);
     });
@@ -694,7 +744,17 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
   // --- Aufbau ------------------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KapitelMusik(
+    akte: 'altstadt',
+    szene: Kapitelszene.erkunden,
+    kapitel: widget.leben.lage,
+    tag: widget.leben.zeit == 'tag',
+    tut: partie == null ? null : 'boule',
+    druck: knapp,
+    child: Builder(builder: _seite),
+  );
+
+  Widget _seite(BuildContext context) {
     final f = MFarben.von(context);
     return Actions(
       actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => widget.onZu())},
@@ -797,10 +857,18 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
           minimum: const EdgeInsets.all(rand),
           child: Stack(
             children: [
-              Align(alignment: Alignment.topLeft, child: _tafel(context, false)),
+              // Rechts oben sitzen die Nachbarn auf der Bank. Wer redet, steht deshalb gleich neben dem Spielstand.
               Align(
-                alignment: Alignment.topRight,
-                child: ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(platz.maxWidth * 0.42, 470)), child: _gegenueber(context, bild: 124)),
+                alignment: Alignment.topLeft,
+                child: Row(
+                  mainAxisAlignment: kunst == null ? MainAxisAlignment.start : MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _tafel(context, false),
+                    const SizedBox(width: MMass.s12),
+                    Flexible(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(platz.maxWidth * (kunst == null ? 0.37 : 0.42), 470)), child: _gegenueber(context, bild: 124))),
+                  ],
+                ),
               ),
               Align(
                 alignment: Alignment.bottomLeft,
@@ -892,7 +960,16 @@ class BoulespielState extends State<Boulespiel> with SingleTickerProviderStateMi
           ExcludeSemantics(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(MMass.r10),
-              child: ColoredBox(color: f.flaecheHoch, child: LebendesPortrait(look: m.look, size: bild, spricht: _spricht, stimmung: _miene, kante: f.akzent, accent: f.akzent)),
+              child: ColoredBox(
+                color: f.flaecheHoch,
+                child: ListenableBuilder(
+                  listenable: Listenable.merge([widget.stimmen]),
+                  builder: (_, _) {
+                    final band = !ich && !erzaehlt && (widget.stimmen?.hat(wer, satz) ?? false);
+                    return LebendesPortrait(look: m.look, size: bild, spricht: band ? widget.stimmen!.klingt(wer, satz) : _spricht, stimmung: _miene, kante: f.akzent, accent: f.akzent);
+                  },
+                ),
+              ),
             ),
           ),
           const SizedBox(width: MMass.s12),

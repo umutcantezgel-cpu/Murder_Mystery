@@ -89,6 +89,23 @@ void main() {
     expect(find.byType(Boulespiel), findsNothing);
   });
 
+  testWidgets('Beginnt der andere, hört man trotzdem erst seine Begrüßung; spannend wird die Musik erst, wenn es knapp ist', (t) async {
+    groesse(t, const Size(1280, 720));
+    final p = await Altstadtprobe.oeffne(t, tastatur: true);
+    await p.hinaus();
+    p.seite.leben!.stand.boule.mit('rosa')[1] = 1;
+    p.seite.spieleBoule('rosa');
+    await bis(p, () => t.any(find.byType(Boulespiel)) && spiel(t).phase == Boulephase.denkt);
+    final s = spiel(t), punkte = s.partie!.punkte;
+    expect(t.widget<Text>(find.byKey(const ValueKey('boule-satz'))).data, s.gegner.satz('start', 1));
+    for (final (ich, er, wie) in const [(0, 0, 0.0), (3, 3, 0.0), (6, 6, 1.0), (6, 2, 0.0), (5, 4, 0.5)]) {
+      punkte[Seite.ich] = ich;
+      punkte[Seite.gegner] = er;
+      expect(s.knapp, closeTo(wie, 0.001), reason: '$ich zu $er');
+    }
+    await p.warte(60);
+  });
+
   testWidgets('Mit der Maus: an der Kiste jemanden wählen, zielen, halten, loslassen; nach einer Runde später weiter', (t) async {
     groesse(t, const Size(1280, 720));
     final p = await Altstadtprobe.oeffne(t);

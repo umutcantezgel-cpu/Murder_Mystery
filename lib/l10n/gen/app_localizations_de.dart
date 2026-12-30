@@ -6501,6 +6501,35 @@ class LDe extends L {
   String get handgriff_tipp => 'Tipp';
 
   @override
+  String handgriff_tasten_bewegen(String pfeile) {
+    return '$pfeile bewegen';
+  }
+
+  @override
+  String handgriff_tasten_anfassen(String druck) {
+    return '$druck anfassen';
+  }
+
+  @override
+  String handgriff_tasten_druecken(String druck) {
+    return '$druck drücken';
+  }
+
+  @override
+  String get handgriff_taste_blaettern => 'Bild auf, ab';
+
+  @override
+  String get handgriff_tasten_scharf => 'scharf stellen';
+
+  @override
+  String get handgriff_tasten_klopfen => 'klopfen';
+
+  @override
+  String handgriff_tasten_ziehen(String druck, String pfeile) {
+    return '$druck halten und $pfeile ziehen';
+  }
+
+  @override
   String get handgriff_abgeben_titel => 'Soll jemand anders ran?';
 
   @override
@@ -27202,4 +27231,39 @@ class LDe extends L {
   @override
   String get handgriff_klappbuch_keins =>
       'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.';
+
+  @override
+  String get handgriff_planrolle_auftrag => 'Steck jeden Plan in seine Röhre.';
+
+  @override
+  String get handgriff_planrolle_hilfe => 'Tipp eine Rolle an.';
+
+  @override
+  String get handgriff_planrolle_zieh => 'Zieh die Rolle nach rechts auf.';
+
+  @override
+  String get handgriff_planrolle_beschwere =>
+      'Beschwer die Ecken, sonst rollt es sich wieder zu.';
+
+  @override
+  String get handgriff_planrolle_rohr =>
+      'Und jetzt in die richtige Röhre damit.';
+
+  @override
+  String get handgriff_planrolle_rutscht => 'Eins allein hält das nicht.';
+
+  @override
+  String get handgriff_planrolle_voll => 'Da steckt schon etwas drin.';
+
+  @override
+  String get handgriff_planrolle_erst => 'Leg zuerst einen Plan auf den Tisch.';
+
+  @override
+  String get handgriff_planrolle_falsch1 => 'Einer steckt noch falsch.';
+
+  @override
+  String get handgriff_planrolle_falsch2 => 'Zwei stecken noch falsch.';
+
+  @override
+  String get handgriff_planrolle_falschmehr => 'Da stecken noch einige falsch.';
 }

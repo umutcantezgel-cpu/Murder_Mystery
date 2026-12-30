@@ -10903,6 +10903,48 @@ abstract class L {
   /// **'Tipp'**
   String get handgriff_tipp;
 
+  /// Handgriff, Tastenhilfe unten am PC: Für pfeile steht das Bild der Pfeiltasten (am Controller der Stick)
+  ///
+  /// In de, this message translates to:
+  /// **'{pfeile} bewegen'**
+  String handgriff_tasten_bewegen(String pfeile);
+
+  /// Handgriff, Tastenhilfe unten am PC: Für druck steht das Bild der Taste E (am Controller A)
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} anfassen'**
+  String handgriff_tasten_anfassen(String druck);
+
+  /// Handgriff, Tastenhilfe unten am PC: Aufgaben ohne Fadenkreuz. Für druck steht das Bild der Taste E (am Controller A)
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} drücken'**
+  String handgriff_tasten_druecken(String druck);
+
+  /// Aufschrift im Bild einer Taste: die Tasten Bild auf und Bild ab
+  ///
+  /// In de, this message translates to:
+  /// **'Bild auf, ab'**
+  String get handgriff_taste_blaettern;
+
+  /// Handgriff Fernrohr, Tastenhilfe unten am PC: steht hinter den Bildern der Tasten Bild auf und Bild ab
+  ///
+  /// In de, this message translates to:
+  /// **'scharf stellen'**
+  String get handgriff_tasten_scharf;
+
+  /// Handgriff Klopfzeichen, Tastenhilfe unten am PC: steht hinter dem Bild der Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'klopfen'**
+  String get handgriff_tasten_klopfen;
+
+  /// Handgriff, Tastenhilfe unten am PC: E gedrückt halten und dabei mit den Pfeilen etwas ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'{druck} halten und {pfeile} ziehen'**
+  String handgriff_tasten_ziehen(String druck, String pfeile);
+
   /// Handgriff: nach vielen Tipps die Aufgabe abgeben
   ///
   /// In de, this message translates to:
@@ -43543,6 +43585,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.'**
   String get handgriff_klappbuch_keins;
+
+  /// Auftrag: zusammengerollte Baupläne ansehen und in die beschriftete Röhre stecken
+  ///
+  /// In de, this message translates to:
+  /// **'Steck jeden Plan in seine Röhre.'**
+  String get handgriff_planrolle_auftrag;
+
+  /// Erste Hilfe: eine der zusammengerollten Zeichnungen antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp eine Rolle an.'**
+  String get handgriff_planrolle_hilfe;
+
+  /// Zweite Hilfe: das Blatt auf dem Tisch aufziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Rolle nach rechts auf.'**
+  String get handgriff_planrolle_zieh;
+
+  /// Dritte Hilfe: Gegenstände auf die Ecken des Blatts legen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschwer die Ecken, sonst rollt es sich wieder zu.'**
+  String get handgriff_planrolle_beschwere;
+
+  /// Vierte Hilfe: die passende Röhre antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt in die richtige Röhre damit.'**
+  String get handgriff_planrolle_rohr;
+
+  /// Ein einzelnes Gewicht ist abgerutscht, das Blatt rollt sich zu
+  ///
+  /// In de, this message translates to:
+  /// **'Eins allein hält das nicht.'**
+  String get handgriff_planrolle_rutscht;
+
+  /// Diese Röhre ist nicht frei
+  ///
+  /// In de, this message translates to:
+  /// **'Da steckt schon etwas drin.'**
+  String get handgriff_planrolle_voll;
+
+  /// Eine Röhre angetippt, obwohl kein Plan auf dem Tisch liegt
+  ///
+  /// In de, this message translates to:
+  /// **'Leg zuerst einen Plan auf den Tisch.'**
+  String get handgriff_planrolle_erst;
+
+  /// Alle Pläne stecken, einer davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Einer steckt noch falsch.'**
+  String get handgriff_planrolle_falsch1;
+
+  /// Alle Pläne stecken, zwei davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei stecken noch falsch.'**
+  String get handgriff_planrolle_falsch2;
+
+  /// Alle Pläne stecken, mehr als zwei davon in der falschen Röhre
+  ///
+  /// In de, this message translates to:
+  /// **'Da stecken noch einige falsch.'**
+  String get handgriff_planrolle_falschmehr;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

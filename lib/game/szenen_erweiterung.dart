@@ -143,6 +143,10 @@ abstract interface class SzenenWahl {
 /// dorthin. Sonst zeigen sie auf die nächsten drei Zeichen, gleich welche.
 typedef WahlZiele = ({Set<String> gold, bool genannt});
 
+/// Optional: Nennt das Ziel nichts beim Namen, darf die Aktionsleiste trotzdem zum nächsten Zeichen führen. Es verrät
+/// nichts, was die Zeichen nicht zeigen, und wer nur E drückt, kommt weiter.
+abstract interface class SzenenSpurensuche {}
+
 /// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
 /// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang. [fotos] malen, was gefunden wurde;
 /// ohne sie steigt eine schlichte Karte auf.

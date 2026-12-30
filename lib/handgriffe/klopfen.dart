@@ -289,6 +289,7 @@ class _KlopfenState extends AufgabeZustand<Klopfen> {
       onZurueck: onZurueck,
       onTipp: ende || p == KlopfPhase.hoeren ? null : tipp,
       onTaste: _taste,
+      tasten: p == KlopfPhase.klopfen ? [HandgriffTaste(l.handgriff_tasten_klopfen, taste: 'E', pad: 'A')] : null,
       werkzeuge: [
         if (p == KlopfPhase.lesen || p == KlopfPhase.hoeren)
           HandgriffWerkzeug(l.handgriff_klopfen_nochmal, Icons.hearing_rounded, gewaehlt: _spielt, onTap: () {

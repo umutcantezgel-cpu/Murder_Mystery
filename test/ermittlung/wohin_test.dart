@@ -184,4 +184,61 @@ void main() {
     await karte.dispose();
     s.dispose();
   });
+
+  testWidgets('Nennt das Ziel keinen Ort, führt die Taste trotzdem zur nächsten Spur und nicht im Kreis', (t) async {
+    // Kapitel 6 im Haus Abendfrieden: „Mach einen Versuch.“ Am Messgerät legte dieselbe Taste immer wieder den Schalter um.
+    final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('abendfrieden_06', mitgenommen: const {})))!;
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann', 'raetsel:r_fehlt', 'stelle:tisch6', 'stelle:platz6', 'raetsel:r_hut', 'af_hut'}, mitgebracht: g.mitgebracht);
+    for (final x in s.stellen.where((x) => x.id == 'platz6' || x.id == 'tisch6')) {
+      for (final h in s.handgriffe(x)) {
+        s.merke('griff:${x.id}.${h.id}');
+      }
+    }
+    final erreicht = <String?>[];
+    final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) => erreicht.add(stelle?.id ?? person));
+    final game = MordakteGame(session: karte);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    Future<void> warte(int bilder) async {
+      for (var i = 0; i < bilder; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    final (x, y) = karte.platz(s.stellen.firstWhere((x) => x.id == 'platz6').platz)!;
+    karte.stelleDetektiv(x, y);
+    await warte(100);
+    expect(karte.wahlZiele.genannt, isFalse);
+    expect(game.target.value?.kind, 'ding', reason: 'Das Messgerät steht vor einem');
+    game.triggerAction();
+    await warte(100);
+    expect(game.target.value, isNull);
+    expect(game.zumZiel.value, isNotNull);
+    expect(game.freieWahl, isTrue, reason: 'Es heißt „Zur nächsten Spur“ und verspricht kein Ziel');
+    game.triggerAction();
+    for (var i = 0; i < 60 && erreicht.isEmpty; i++) {
+      await warte(30);
+    }
+    expect(erreicht, hasLength(1));
+
+    // Ist in Sicht alles getan, zeigen sich die Spuren hinter den Türen.
+    for (var i = 0; i < 12; i++) {
+      for (final p in [...s.personen.keys]) {
+        s.themen(p).where((x) => !s.gefragt(x)).forEach(s.frage);
+      }
+    }
+    final alle = {for (final x in s.stellen) if (s.offen(x)) x.id};
+    final sichtbar = karte.wahl.keys.toSet();
+    expect(sichtbar, isNotEmpty);
+    for (final x in s.stellen.where((x) => sichtbar.contains(x.id))) {
+      s.merke('stelle:${x.id}');
+      for (final h in s.handgriffe(x)) {
+        s.merke('griff:${x.id}.${h.id}');
+      }
+    }
+    expect(alle.difference(sichtbar), isNotEmpty, reason: 'Woanders ist noch etwas zu tun');
+    expect(karte.wahl, isNotEmpty);
+    await t.pumpWidget(const SizedBox());
+    await karte.dispose();
+    s.dispose();
+  });
 }

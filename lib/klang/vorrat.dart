@@ -5,7 +5,7 @@
 const Map<String, Set<String>> geraeuschVorrat = {
   'abend': {'klopfen'},
   'alibi': {'erfolg', 'nadelstich', 'pech', 'stift', 'ticken', 'vorhang', 'zettel'},
-  'altstadt': {'erfolg', 'figur', 'hand_amboss', 'klopfen', 'regung_stoff', 'schritt_holz', 'schritt_kies', 'schritt_schnee', 'schublade'},
+  'altstadt': {'boule_balken', 'boule_hand', 'boule_kies', 'boule_kiste', 'boule_klack', 'boule_mass', 'boule_rollt', 'boule_sau', 'boule_sau_kies', 'boule_schnee', 'boule_schwung', 'erfolg', 'figur', 'schublade'},
   'auf_sendung': {'bandtaste', 'ding_tasse', 'tisch_licht'},
   'augenzeuge': {'eigen_pfiff', 'erfolg', 'foto', 'pech', 'pfiff', 'stiftfall'},
   'beschattung': {'nadelstich', 'schalter', 'schublade'},
@@ -110,6 +110,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/radiobau': {'boden_blech', 'erfolg', 'faden_ab', 'faden_reisst', 'hand_kratzen', 'hand_schraube', 'hand_zisch', 'regung_glas', 'regung_taste', 'stift', 'stiftfall', 'stiftsitz', 'zettel'},
   'handgriff/tastenplan': {'erfolg', 'stiftfall', 'stiftsitz', 'zettel'},
   'handgriff/entlasten': {'boden_blech', 'erfolg', 'stift', 'stiftfall', 'stiftsitz'},
+  'handgriff/planrolle': {'ding_korken', 'hand_blatt', 'stiftfall', 'stiftsitz', 'tisch_blech'},
   'handgriff/klappbuch': {'bunt_applaus', 'ding_schnitt', 'stiftfall', 'stiftsitz'},
   'handgriff/zeichensprache': {'erfolg', 'hand_kiste', 'regung_taste'},
   'handgriff/querschnitt': {'erfolg', 'hand_kiste', 'regung_taste'},
