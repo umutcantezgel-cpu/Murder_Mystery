@@ -90,7 +90,44 @@ class Platzkulisse {
 
   static const weit = 13.4, breit = 26.0, hoch = 9.0, dichte = 62.0;
 
-  void dispose() => bild.dispose();
+  void dispose() {
+    bild.dispose();
+    _grund?.dispose();
+    _grund = null;
+  }
+
+  ui.Image? _grund;
+  (Blick, Size, double)? _grundFuer, _zuletzt;
+
+  /// Wiese, Kies und Bank bestehen aus Tausenden Halmen und Kieseln. Ruht der Blick, liegen sie als ein Bild da, sonst
+  /// malte jeder Atemzug der Leute alles neu. Solange er wandert, malt [malen] sie in jedem Bild.
+  void grund(Canvas c, Blick blick, Size s, void Function(Canvas c, bool wandert) malen) {
+    final dichte = ui.PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1.0, jetzt = (blick, s, dichte), davor = _zuletzt;
+    _zuletzt = jetzt;
+    if (davor != jetzt || s.isEmpty) return malen(c, davor != null);
+    if (_grundFuer != jetzt || _grund == null) {
+      final rec = ui.PictureRecorder();
+      malen(Canvas(rec)..scale(dichte), false);
+      final p = rec.endRecording();
+      _grund?.dispose();
+      _grund = null;
+      try {
+        _grund = p.toImageSync((s.width * dichte).ceil(), (s.height * dichte).ceil());
+      } catch (_) {
+        // Ohne Bild wird er eben gemalt.
+      } finally {
+        p.dispose();
+      }
+      _grundFuer = jetzt;
+    }
+    final b = _grund;
+    if (b == null) return malen(c, false);
+    c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), Rect.fromLTWH(0, 0, b.width / dichte, b.height / dichte), _genau);
+  }
+
+  static final _genau = Paint()
+    ..filterQuality = FilterQuality.low
+    ..isAntiAlias = false;
 
   static ui.Image _male(Platzlicht l) {
     final rec = ui.PictureRecorder(), c = Canvas(rec), r = math.Random(11);
@@ -314,11 +351,13 @@ class Platzmaler extends CustomPainter {
     c
       ..save()
       ..clipRect(Offset.zero & s);
-    _boden(c, a, l);
-    _kulisse(c, a);
-    _wiese(c, a, l);
-    _platz(c, a, l);
-    _bank(c, a, l);
+    kulisse.grund(c, b.blick, s, (c, wandert) {
+      _boden(c, a, l);
+      _kulisse(c, a);
+      _wiese(c, a, l, wandert);
+      _platz(c, a, l, wandert);
+      _bank(c, a, l);
+    });
     final leute = [...b.gaeste]..sort((p, q) => q.y.compareTo(p.y)), drauf = [for (final g in leute) if (g.x.abs() < Platz.breite / 2) g];
     for (final g in leute) {
       if (!drauf.contains(g)) g.male(c, a, l, b.zeit);
@@ -382,7 +421,7 @@ class Platzmaler extends CustomPainter {
   static bool _imTeich(double x, double y, [double mal = 1]) => math.pow((x - _teich.x) / _teich.b, 2) + math.pow((y - _teich.y) / _teich.t, 2) < mal * mal;
 
   /// Was um den Platz herum wächst: Schatten der Bäume, der Teich, Gras und Gänseblümchen.
-  void _wiese(Canvas c, Auge a, Platzlicht l) {
+  void _wiese(Canvas c, Auge a, Platzlicht l, bool wandert) {
     final s = a.s, dunkel = Color.lerp(l.rasen, const Color(0xFF16220F), 0.5)!, hell = Color.lerp(l.rasen, l.schnee ? Colors.white : const Color(0xFFD9E08A), l.abend ? 0.1 : 0.34)!;
     Path fleck(double x, double y, double b, double t, int nr) {
       final p = Path();
@@ -433,22 +472,60 @@ class Platzmaler extends CustomPainter {
     }
     for (final (i, t) in halme.indexed) {
       if (t.isEmpty) continue;
-      c.drawPoints(
-        ui.PointMode.lines,
-        t,
-        Paint()
-          ..strokeCap = StrokeCap.round
-          ..strokeWidth = const [1.3, 2.2, 3.6][i ~/ 3]
-          ..color = [dunkel, Color.lerp(dunkel, l.rasen, 0.5)!, hell][i % 3],
-      );
+      _striche(c, t, const [1.3, 2.2, 3.6][i ~/ 3], [dunkel, Color.lerp(dunkel, l.rasen, 0.5)!, hell][i % 3], wandert);
     }
     for (final (i, t) in blumen.indexed) {
       if (t.isEmpty) continue;
       final b = const [4.2, 7.5, 13.0][i ~/ 2];
-      c
-        ..drawPoints(ui.PointMode.points, t, Paint()..strokeCap = StrokeCap.round..strokeWidth = b..color = l.faerbe(i.isEven ? const Color(0xFFFBF8EE) : const Color(0xFFF2C53A)))
-        ..drawPoints(ui.PointMode.points, t, Paint()..strokeCap = StrokeCap.round..strokeWidth = b * 0.42..color = l.faerbe(i.isEven ? const Color(0xFFEDB62E) : const Color(0xFFC98A1C)));
+      _tupfen(c, t, b, l.faerbe(i.isEven ? const Color(0xFFFBF8EE) : const Color(0xFFF2C53A)), wandert);
+      _tupfen(c, t, b * 0.42, l.faerbe(i.isEven ? const Color(0xFFEDB62E) : const Color(0xFFC98A1C)), wandert);
     }
+  }
+
+  /// Striche von je einem Punkt zum nächsten. Runde Enden kosten den Browser je Strich eine eigene Form: Solange der Blick
+  /// [wandert], sind es Dreiecke, alle in einem Zug.
+  static void _striche(Canvas c, List<Offset> t, double breite, Color farbe, bool wandert) {
+    if (!wandert) {
+      c.drawPoints(ui.PointMode.lines, t, Paint()..strokeCap = StrokeCap.round..strokeWidth = breite..color = farbe);
+      return;
+    }
+    final e = Float32List(t.length * 6);
+    for (var i = 0, n = 0; i < t.length; i += 2) {
+      final a = t[i], z = t[i + 1], d = z - a, q = Offset(-d.dy, d.dx) * (breite / 2 / math.max(d.distance, 0.01));
+      for (final o in [a - q, a + q, z - q, a + q, z + q, z - q]) {
+        e[n++] = o.dx;
+        e[n++] = o.dy;
+      }
+    }
+    _dreiecke(c, e, farbe);
+  }
+
+  /// Runde Tupfen, ebenso.
+  static void _tupfen(Canvas c, List<Offset> t, double breite, Color farbe, bool wandert) {
+    if (!wandert) {
+      c.drawPoints(ui.PointMode.points, t, Paint()..strokeCap = StrokeCap.round..strokeWidth = breite..color = farbe);
+      return;
+    }
+    final ecken = breite < 3 ? _viereck : _achteck, r = breite / 2, e = Float32List(t.length * (ecken.length - 2) * 6);
+    var n = 0;
+    for (final o in t) {
+      for (var k = 1; k < ecken.length - 1; k++) {
+        for (final p in [ecken[0], ecken[k], ecken[k + 1]]) {
+          e[n++] = o.dx + p.dx * r;
+          e[n++] = o.dy + p.dy * r;
+        }
+      }
+    }
+    _dreiecke(c, e, farbe);
+  }
+
+  static List<Offset> _eck(int n) => [for (var i = 0; i < n; i++) Offset.fromDirection((i + 0.5) * 2 * math.pi / n, n == 4 ? 1.2 : 1.04)];
+  static final _viereck = _eck(4), _achteck = _eck(8);
+
+  static void _dreiecke(Canvas c, Float32List ecken, Color farbe) {
+    final v = ui.Vertices.raw(ui.VertexMode.triangles, ecken);
+    c.drawVertices(v, BlendMode.dst, Paint()..color = farbe);
+    v.dispose();
   }
 
   /// Die Bank am Denkmal, von der aus man zusieht.
@@ -477,7 +554,7 @@ class Platzmaler extends CustomPainter {
     c.drawPath(flaeche([(x0, y0, 0.4), (x1, y0, 0.4), (x1, y0, 0.46), (x0, y0, 0.46)]), Paint()..color = tief);
   }
 
-  void _platz(Canvas c, Auge a, Platzlicht l) {
+  void _platz(Canvas c, Auge a, Platzlicht l, bool wandert) {
     const w = Platz.breite / 2;
     Path feld(double x0, double x1, double y0, double y1, [double z = 0]) => Path()..addPolygon([a.p(x0, y0, z), a.p(x1, y0, z), a.p(x1, y1, z), a.p(x0, y1, z)], true);
     final vorn = math.max(-1.0, (a.boden(Offset(a.s.width / 2, a.s.height + 6))?.$2 ?? -1.0)), oben = a.p(0, Platz.laenge).dy, unten = a.p(0, vorn).dy;
@@ -498,14 +575,7 @@ class Platzmaler extends CustomPainter {
     }
     for (final (i, t) in toepfe.indexed) {
       if (t.isEmpty) continue;
-      c.drawPoints(
-        ui.PointMode.points,
-        t,
-        Paint()
-          ..strokeCap = StrokeCap.round
-          ..strokeWidth = const [1.4, 2.4, 4.2, 7.0][i ~/ 2]
-          ..color = i.isEven ? Color.lerp(l.kies, const Color(0xFF3B2C1C), 0.32)! : Color.lerp(l.kies, Colors.white, l.abend ? 0.1 : 0.4)!,
-      );
+      _tupfen(c, t, const [1.4, 2.4, 4.2, 7.0][i ~/ 2], i.isEven ? Color.lerp(l.kies, const Color(0xFF3B2C1C), 0.32)! : Color.lerp(l.kies, Colors.white, l.abend ? 0.1 : 0.4)!, wandert);
     }
     // Laub, das der Wind an die Balken geweht hat.
     if (!l.schnee) {

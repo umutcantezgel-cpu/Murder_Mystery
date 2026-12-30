@@ -35,6 +35,8 @@ void main() {
       final b = Platzbild()..welt = welt, k = Platzkulisse(licht), rec = ui.PictureRecorder();
       if (!name.startsWith('nah')) stelle(b, ende: name == 'ende');
       wie(b);
+      // „wandert“ zeigt dasselbe, wie es mitten in einer Bewegung des Blicks gemalt wird.
+      if (name.startsWith('wandert')) k.grund(Canvas(ui.PictureRecorder()), const Blick(y: 0, z: 1, neig: 0), s, (_, _) {});
       Platzmaler(b, k, schrift: const TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.w700), akzent: const Color(0xFFE8604C)).paint(Canvas(rec), s);
       await tester.runAsync(() async {
         final bild = await rec.endRecording().toImage(s.width.round(), s.height.round()), daten = await bild.toByteData(format: ui.ImageByteFormat.png);
@@ -61,6 +63,8 @@ void main() {
       ..ziel = (ziel: (art: Wurfart.rollen, x: -0.25, y: 7.6), ring: 0.3, holtAus: true));
     await male('regen', pc, const Platzlicht('tag', 'rain'), (b) => b
       ..blick = Blick.zwischen(Blick.werfen, Blick.auf(0.1, 7.2), 0.5));
+    await male('wandert', pc, const Platzlicht('tag', 'clear'), (b) => b..hand = Seite.ich);
+    await male('wandert_nah', pc, const Platzlicht('tag', 'clear'), (b) => b..blick = Blick.auf(0.1, 7.2));
     await male('ende', pc, const Platzlicht('tag', 'clear'), (b) {});
     await male('hoch', hoch, const Platzlicht('tag', 'clear'), (b) => b
       ..hand = Seite.ich
