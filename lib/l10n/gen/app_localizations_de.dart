@@ -29582,4 +29582,13 @@ class LDe extends L {
   @override
   String get anklage_hingehen =>
       'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.';
+
+  @override
+  String get haus_laedt_begruessen => 'Alle kommen nach und nach herein …';
+
+  @override
+  String get haus_laedt_umhoeren => 'Die Leute verteilen sich im Haus …';
+
+  @override
+  String get haus_laedt_anklage => 'Die vier treten vor …';
 }

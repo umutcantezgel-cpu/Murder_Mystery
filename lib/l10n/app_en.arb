@@ -9801,5 +9801,8 @@
   "begruessen_zurueck": "Welcome! So glad everyone could come.",
   "anklage_selbst": "Rather walk up to them",
   "anklage_nebeneinander": "See them side by side",
-  "anklage_hingehen": "Walk up to the person who did it. You only get this one try."
+  "anklage_hingehen": "Walk up to the person who did it. You only get this one try.",
+  "haus_laedt_begruessen": "Everyone is drifting in …",
+  "haus_laedt_umhoeren": "People are spreading out through the house …",
+  "haus_laedt_anklage": "The four step forward …"
 }

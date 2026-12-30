@@ -47641,6 +47641,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.'**
   String get anklage_hingehen;
+
+  /// No description provided for @haus_laedt_begruessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle kommen nach und nach herein …'**
+  String get haus_laedt_begruessen;
+
+  /// No description provided for @haus_laedt_umhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Leute verteilen sich im Haus …'**
+  String get haus_laedt_umhoeren;
+
+  /// No description provided for @haus_laedt_anklage.
+  ///
+  /// In de, this message translates to:
+  /// **'Die vier treten vor …'**
+  String get haus_laedt_anklage;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

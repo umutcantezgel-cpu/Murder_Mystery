@@ -85,6 +85,8 @@ class _UmhoerenState extends State<Umhoeren> {
     builder: (context, _) {
       final breit = MRahmen.doppelseite(context), offen = _karte.offen;
       return HausSeite(
+        laedt: oberflaeche.haus_laedt_umhoeren,
+        kulisse: 1 + s.runde,
         karte: _karte,
         szene: _szene,
         frei: offen == null && !_genug,

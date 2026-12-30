@@ -68,6 +68,7 @@ class _BegruessungState extends State<Begruessung> {
     builder: (context, _) {
       final dran = _karte.dran;
       return HausSeite(
+        laedt: oberflaeche.haus_laedt_begruessen,
         karte: _karte,
         szene: _szene,
         frei: dran == null,

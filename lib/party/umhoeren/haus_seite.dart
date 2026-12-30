@@ -12,7 +12,7 @@ import 'haus_karte.dart';
 /// Die Seite um eine [HausKarte]: das Haus über den ganzen Bildschirm, links (am Handy oben) worum es geht, und
 /// darüber, was gerade gesagt wird.
 class HausSeite extends StatefulWidget {
-  const HausSeite({super.key, required this.karte, required this.szene, required this.frei, required this.regung, required this.kopf, this.liste, this.notizbuch, this.darueber = const []});
+  const HausSeite({super.key, required this.karte, required this.szene, required this.frei, required this.regung, required this.kopf, required this.laedt, this.kulisse = 1, this.liste, this.notizbuch, this.darueber = const []});
 
   final HausKarte karte;
 
@@ -25,6 +25,10 @@ class HausSeite extends StatefulWidget {
   /// Ändert es sich, malt auch eine angehaltene Welt ein neues Bild.
   final Object regung;
   final Widget Function(BuildContext context, bool breit) kopf;
+
+  /// Was dasteht, bis das Haus steht, vor dem Kulissenbild [kulisse].
+  final String laedt;
+  final int kulisse;
 
   /// Tasten L und N.
   final VoidCallback? liste, notizbuch;
@@ -63,6 +67,7 @@ class _HausSeiteState extends State<HausSeite> {
                     ? SzenenRand(links: KartenAusschnitt.dock + rand.left, oben: rand.top + 24, unten: rand.bottom + 40)
                     : SzenenRand(oben: rand.top + _kopfHoehe, unten: rand.bottom + 56),
                 umgebung: KartenAusschnitt.umgebung(context),
+                vorhang: MLadevorhang(bild: widget.kulisse, text: widget.laedt),
               ),
             ),
             if (frei) ...[

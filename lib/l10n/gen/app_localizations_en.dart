@@ -29503,4 +29503,14 @@ class LEn extends L {
   @override
   String get anklage_hingehen =>
       'Walk up to the person who did it. You only get this one try.';
+
+  @override
+  String get haus_laedt_begruessen => 'Everyone is drifting in …';
+
+  @override
+  String get haus_laedt_umhoeren =>
+      'People are spreading out through the house …';
+
+  @override
+  String get haus_laedt_anklage => 'The four step forward …';
 }

@@ -18979,5 +18979,8 @@
   "begruessen_zurueck": "Willkommen! Schön, dass alle da sind.",
   "anklage_selbst": "Lieber selbst hingehen",
   "anklage_nebeneinander": "Alle nebeneinander ansehen",
-  "anklage_hingehen": "Geh zu der Person, die es war. Du hast nur diesen einen Versuch."
+  "anklage_hingehen": "Geh zu der Person, die es war. Du hast nur diesen einen Versuch.",
+  "haus_laedt_begruessen": "Alle kommen nach und nach herein …",
+  "haus_laedt_umhoeren": "Die Leute verteilen sich im Haus …",
+  "haus_laedt_anklage": "Die vier treten vor …"
 }

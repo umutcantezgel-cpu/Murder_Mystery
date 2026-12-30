@@ -257,6 +257,8 @@ class _AnklageZuFussState extends State<AnklageZuFuss> {
 
   @override
   Widget build(BuildContext context) => HausSeite(
+    laedt: oberflaeche.haus_laedt_anklage,
+    kulisse: 4,
     karte: _karte,
     szene: _szene,
     frei: _karte.dran == null,
