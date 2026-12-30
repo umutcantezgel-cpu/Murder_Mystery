@@ -62,6 +62,9 @@ enum HandgriffArt {
   /// Kleine Figuren mit einer Laterne durch ein aufgeschnittenes Haus tragen und dorthin stellen, wo sie waren (`querschnitt_spiel.dart`).
   querschnitt,
 
+  /// Sicherungen herausdrehen und nachsehen, wo im Haus das Licht ausgeht (`hausstrom_spiel.dart`).
+  hausstrom,
+
   /// Jemandem Zeichen mit den eigenen Händen nachmachen und dann selbst ohne Ton etwas sagen (`zeichensprache_spiel.dart`).
   zeichensprache,
 

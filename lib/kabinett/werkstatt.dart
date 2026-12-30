@@ -151,6 +151,7 @@ class Werkstatt {
         'nachtragen' => _nachtragen(r, s, v),
         'querschnitt' => _querschnitt(r, s, v),
         'zeichensprache' => _zeichensprache(r, s, v),
+        'hausstrom' => _hausstrom(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -766,6 +767,26 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Drei bis sechs Sicherungen in einem Haus, das es noch nie gab.
+  Json _hausstrom(Rng r, int s, Json v) {
+    final n = const [3, 4, 5, 5, 6][s], alle = ([...v['geraete']! as List]..shuffleMit(r)).take(n).cast<List<Object?>>().toList(), haus = [for (final g in alle) '${g[0]}'];
+    // Im Haus steht nichts in derselben Reihenfolge wie im Kasten.
+    haus.add(haus.removeAt(0));
+    final raeume = [for (var i = 0; i < n; i++) haus[(i * (n == 5 ? 2 : 1)) % n]], z = r.pick(alle);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'leitungen': [
+        for (final g in alle) {'geraet': g[0], 'name': _t(g[1]), 'zettel': _t(r.pick(g[2]! as List)), 'aus': _t(g[3])},
+      ],
+      'haus': raeume.join(','),
+      'zuletzt': z[0],
+      'frage': _satz(v['frage'], {'A': _t(z[1])}),
+      'falsch': _t(r.pick(v['falsch']! as List)),
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _t(r.pick(v['ende']! as List)),
     };
   }
 

@@ -140,6 +140,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
         if zeichen in '!?' and teil.typ == 'platz' and any(w == 'handgriff' and 'querschnitt' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
+        if zeichen == '?' and teil.typ == 'leitung' and any(w == 'handgriff' and 'hausstrom' in t for _, w, t in b.texte):
+            return teil  # was auf dem Zettel neben der Sicherung steht
         if zeichen == '!' and teil.typ == 'zeichen' and any(w == 'handgriff' and 'zeichensprache' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man das Wort später selbst sagt
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'nachtragen' in t for _, w, t in b.texte):
@@ -892,6 +894,13 @@ def handgriff(d, b, felder, kapitel):
                 x['look'] = aus
             szene.setdefault('plaetze', []).append(x)
             continue
+        if t.typ in ('anfang', 'frage', 'falsch', 'ganz', 'leitung') and szene['handgriff'] == 'hausstrom':
+            # `+leitung geraet=laterne` mit `# ` und dem Schild, `? ` und dem Zettel, darunter, was dasteht, wenn die Sicherung draußen ist.
+            if t.typ == 'leitung':
+                szene.setdefault('leitungen', []).append({'geraet': t.werte['geraet'], 'name': titel(t), 'zettel': zusammen(d, t.worte_text('?')), 'aus': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'danach', 'falsch', 'ganz', 'zeichen') and szene['handgriff'] == 'zeichensprache':
             # `+zeichen art=vogel` mit `# ` und dem Wort, darunter, was dasteht, wenn man es nachgemacht hat. `! `: was dasteht, wenn man es am Ende selbst sagt.
             # `+falsch`: jede Zeile ist eine Antwort auf Zeichen, die nichts heißen.
@@ -1581,6 +1590,13 @@ def handgriff(d, b, felder, kapitel):
         wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
         if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
             raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+    if szene['handgriff'] == 'hausstrom':
+        dart = (WURZEL / 'lib/handgriffe/hausstrom_spiel.dart').read_text(encoding='utf-8')
+        kennt, w = set(re.findall(r"^  (\w+)\('\w*'\)[,;]", dart, re.M)), [x['geraet'] for x in szene.get('leitungen', ())]
+        if not 2 <= len(w) <= 6 or len(set(w)) < len(w) or set(w) - kennt:
+            raise Fehler(f'Zeile {b.nr}: `hausstrom` braucht zwei bis sechs verschiedene `+leitung geraet=…` aus {", ".join(sorted(kennt))}')
+        if set(szene.get('haus', ','.join(w)).split(',')) != set(w) or szene.get('zuletzt', w[0]) not in w or ('zuletzt' in szene) != ('frage' in szene):
+            raise Fehler(f'Zeile {b.nr}: `$ haus` nennt jedes Gerät einmal, `$ zuletzt` eines davon, und dazu gehört `+frage`')
     if szene['handgriff'] == 'zeichensprache':
         dart = (WURZEL / 'lib/handgriffe/zeichensprache_spiel.dart').read_text(encoding='utf-8')
         kennt, w = set(re.findall(r"^  '(\w+)': \(form:", dart, re.M)), [x['id'] for x in szene.get('zeichen', ())]

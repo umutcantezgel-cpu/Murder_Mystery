@@ -22757,6 +22757,29 @@ class LEn extends L {
   String get hut_nochmal => 'New hat';
 
   @override
+  String get handgriff_hausstrom_auftrag =>
+      'Find out which fuse belongs to what.';
+
+  @override
+  String get handgriff_hausstrom_hilfe =>
+      'Guess, hang up the sign, and then unscrew the fuse.';
+
+  @override
+  String get handgriff_hausstrom_drehen =>
+      'Now unscrew it, anticlockwise. Where does it go dark?';
+
+  @override
+  String get handgriff_hausstrom_andersherum =>
+      'The other way. Anticlockwise to open.';
+
+  @override
+  String get handgriff_hausstrom_zuletzt => 'And now one of them stays out.';
+
+  @override
+  String get handgriff_hausstrom_falsch =>
+      'Not that one. That one goes back in.';
+
+  @override
   String get handgriff_zeichensprache_auftrag => 'Copy it with your hands.';
 
   @override

@@ -1284,6 +1284,24 @@ const nachtragenSzene = <String, Object?>{
   'ganz': 'Jetzt steht alles da.',
 };
 
+const hausstromSzene = <String, Object?>{
+  'handgriff': 'hausstrom',
+  'id': 'hausstrom',
+  'titel': 'Fünf Sicherungen',
+  'leitungen': [
+    {'geraet': 'kuehlschrank', 'name': 'Kühlschrank', 'zettel': 'Weint im Sommer und brummt im Winter', 'aus': 'Der Kühlschrank seufzt.'},
+    {'geraet': 'fahrstuhl', 'name': 'Fahrstuhl', 'zettel': 'Geht hinauf und kommt nie an', 'aus': 'Im Schacht wird es finster.'},
+    {'geraet': 'laterne', 'name': 'Laterne', 'zettel': 'Steht die ganze Nacht im Hof und wartet auf niemanden', 'aus': 'Man sieht die Sterne.'},
+    {'geraet': 'heizkessel', 'name': 'Heizkessel', 'zettel': 'Wärmt das ganze Haus und will keinen Dank', 'aus': 'Das Feuer legt sich.'},
+    {'geraet': 'klingel', 'name': 'Klingeln', 'zettel': 'Meldet Besuch, meistens falschen', 'aus': 'Es läutet nicht mehr.'},
+  ],
+  'haus': 'fahrstuhl,kuehlschrank,laterne,heizkessel,klingel',
+  'zuletzt': 'fahrstuhl',
+  'frage': 'Jetzt bleibt eine draußen, die vom Fahrstuhl.',
+  'falsch': 'Die nicht.',
+  'ganz': 'Die bleibt draußen.',
+};
+
 const zeichenspracheSzene = <String, Object?>{
   'handgriff': 'zeichensprache',
   'id': 'zeichensprache',

@@ -36495,6 +36495,42 @@ abstract class L {
   /// **'Neuer Hut'**
   String get hut_nochmal;
 
+  /// Auftrag am Sicherungskasten eines Hauses
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, welche Sicherung wozu gehört.'**
+  String get handgriff_hausstrom_auftrag;
+
+  /// Erste Hilfe: Schilder aus den Zimmern an die Sicherungen ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Rate, häng das Schild an, und dann dreh die Sicherung heraus.'**
+  String get handgriff_hausstrom_hilfe;
+
+  /// Das erste Schild hängt, jetzt die Sicherung mit dem Finger im Kreis drehen
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt dreh sie links herum heraus. Wo wird es dunkel?'**
+  String get handgriff_hausstrom_drehen;
+
+  /// Die Sicherung wird in die falsche Richtung gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Andersherum. Links herum geht es auf.'**
+  String get handgriff_hausstrom_andersherum;
+
+  /// Alle Schilder stimmen, eine Sicherung soll draußen bleiben
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt bleibt eine davon draußen.'**
+  String get handgriff_hausstrom_zuletzt;
+
+  /// Am Ende die falsche Sicherung herausgedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Die nicht. Die kommt wieder hinein.'**
+  String get handgriff_hausstrom_falsch;
+
   /// Auftrag: Handzeichen nachmachen
   ///
   /// In de, this message translates to:
