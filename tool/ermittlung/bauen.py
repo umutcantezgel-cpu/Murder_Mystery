@@ -974,6 +974,19 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('zeile', 'zauber', 'glyphe', 'stumm') and szene['handgriff'] == 'zauberwand':
+            # `+zeile z1 bilder=zwiebel,messer`: eine Zeile im Heft. `+zauber schnitt was=messer auf=zwiebel wird=zwiebel_klein mal=3 zeile=1`: was geschieht, eine Zeile je Mal.
+            # `+glyphe vogel`: was einem zu einem Zeichen einfällt, das zu nichts gut ist. `+stumm`: wenn zwei nichts miteinander zu tun haben.
+            w = [zusammen(d, [z]) for z in zeilen]
+            if t.typ == 'zeile':
+                szene.setdefault('zeilen', []).append({'bilder': t.werte['bilder'], 'text': w[0]})
+            elif t.typ == 'zauber':
+                szene.setdefault('regeln', []).append({**{k: t.werte[k] for k in ('was', 'auf', 'wird', 'rest', 'malt') if k in t.werte}, **{k: int(t.werte[k]) for k in ('mal', 'zeile') if k in t.werte}, 'texte': [{'text': x} for x in w]})
+            elif t.typ == 'glyphe':
+                szene.setdefault('glyphen', {})[t.id] = w[0]
+            else:
+                szene['stumm'] = [{'text': x} for x in w]
+            continue
         if t.typ in ('amtsperson', 'einwand', 'abschnitt') and szene['handgriff'] == 'schlupfloch':
             # `+amtsperson bodkin`: was auf dem Buch steht, was die Person zum verbietenden Satz sagt, und dann lauter Sprüche für alle anderen.
             # `+einwand apfel bild=apfel`: Name, Anhänger vorher, Anhänger nachher, der Einwand, die Antwort.
@@ -1967,6 +1980,19 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'zauberwand':
+        texte, zeichen, n = szene.pop('glyphen', {}), [], {}
+        for y, reihe in enumerate(szene.pop('wand', '').split('/')):
+            for x in reihe.split(','):
+                n[x] = n.get(x, 0) + 1
+                ident = x if n[x] == 1 else f'{x}{n[x]}'
+                zeichen.append({'id': ident, 'bild': x, 'reihe': y, **({'text': texte[ident]} if ident in texte else {})})
+        szene['zeichen'] = zeichen
+        da, zeilen_n = {x['id'] for x in zeichen}, len(szene.get('zeilen', []))
+        if not 4 <= len(zeichen) <= 18 or not 1 <= zeilen_n <= 6 or sorted(r['zeile'] for r in szene.get('regeln', []) if r.get('zeile')) != list(range(1, zeilen_n + 1)):
+            raise Fehler(f'Zeile {b.nr}: `zauberwand` braucht `$ wand`, ein bis sechs `+zeile` und zu jeder genau ein `+zauber` mit `zeile=`')
+        if not set(texte) <= da or any(not set(filter(None, r.get('malt', '').split(','))) <= da for r in szene['regeln']):
+            raise Fehler(f'Zeile {b.nr}: `zauberwand`: `+glyphe` oder `malt=` nennt ein Zeichen, das nicht in `$ wand` steht')
     if szene['handgriff'] == 'schlupfloch':
         da = [x['id'] for x in szene.get('sachen', [])]
         alle = [z for y in szene.get('seiten', []) for z in y['saetze']]

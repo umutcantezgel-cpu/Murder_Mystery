@@ -9870,5 +9870,10 @@
   "handgriff_schlupfloch_verboten": "This is exactly where it says it’s forbidden.",
   "handgriff_schlupfloch_dicht": "This sentence is watertight.",
   "handgriff_schlupfloch_tipp1": "There’s a rather thin spot on this page.",
-  "handgriff_schlupfloch_tipp2": "Right there. Throw it!"
+  "handgriff_schlupfloch_tipp2": "Right there. Throw it!",
+  "handgriff_zauberwand_auftrag": "The wall plays along. Find out what belongs together.",
+  "handgriff_zauberwand_anfang": "Drag one sign onto another and see what happens.",
+  "handgriff_zauberwand_nichts": "Nothing. Not even dust.",
+  "handgriff_zauberwand_tipp": "The two that are glowing belong together.",
+  "handgriff_zauberwand_tippen": "Tap the sign that’s glowing."
 }

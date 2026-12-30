@@ -19577,5 +19577,25 @@
   "handgriff_schlupfloch_tipp2": "Genau dort. Wirf!",
   "@handgriff_schlupfloch_tipp2": {
     "description": "Tipp: der richtige Satz leuchtet"
+  },
+  "handgriff_zauberwand_auftrag": "Die Wand spielt mit. Finde heraus, was zusammengehört.",
+  "@handgriff_zauberwand_auftrag": {
+    "description": "Auftrag: Zeichen aufeinanderziehen, bis alle Zeilen im Heft stehen"
+  },
+  "handgriff_zauberwand_anfang": "Zieh ein Zeichen auf ein anderes und sieh, was passiert.",
+  "@handgriff_zauberwand_anfang": {
+    "description": "Erste Hilfe"
+  },
+  "handgriff_zauberwand_nichts": "Nichts. Nicht einmal Staub.",
+  "@handgriff_zauberwand_nichts": {
+    "description": "Zwei Zeichen haben nichts miteinander zu tun"
+  },
+  "handgriff_zauberwand_tipp": "Die beiden, die leuchten, gehören zusammen.",
+  "@handgriff_zauberwand_tipp": {
+    "description": "Tipp: zwei Zeichen leuchten"
+  },
+  "handgriff_zauberwand_tippen": "Tipp auf das Zeichen, das leuchtet.",
+  "@handgriff_zauberwand_tippen": {
+    "description": "Tipp: ein Zeichen leuchtet, man muss es nur antippen"
   }
 }

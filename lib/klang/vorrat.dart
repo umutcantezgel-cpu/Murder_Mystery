@@ -120,6 +120,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/zuzweit': {'bunt_applaus', 'eigen_kicher', 'eigen_raeusper', 'regung_stoff', 'regung_stuhl'},
   'handgriff/kerzen': {'donner', 'eigen_raeusper', 'eigen_seufzt', 'kino_brennt', 'licht', 'schalter', 'stiftsitz', 'ticken', 'tisch_glocke'},
   'handgriff/zustellen': {'eigen_raeusper', 'hand_blatt', 'hand_kiste', 'regung_fuss'},
+  'handgriff/zauberwand': {'erfolg', 'hand_feuer', 'hand_giesst', 'hand_koerner', 'hand_kratzen', 'hand_messer', 'hand_pinsel', 'hand_platsch', 'hand_rad', 'hand_schellen', 'hand_spaene', 'hand_teig', 'hand_tuch', 'hand_zisch', 'klopfen', 'regung_glas', 'regung_seide', 'regung_stoff', 'stift'},
   'handgriff/schlupfloch': {'erfolg', 'hand_band', 'hand_buecher', 'hand_streichen', 'regung_stoff', 'zettel'},
   'handgriff/sprechstunde': {'donner', 'erfolg', 'hand_atem', 'hand_giemt', 'hand_herzton', 'hand_magen', 'hand_ratsche', 'hand_zisch', 'pech', 'probe_husten', 'regung_finger', 'regung_glas', 'regung_seide', 'regung_stuhl', 'ticken'},
   'handgriff/herauslocken': {'eigen_raeusper', 'eigen_seufzt', 'erfolg', 'hand_giesst', 'hand_ratsche', 'hand_schraube', 'hand_teig', 'hand_wuff', 'nacht_miau', 'nadel', 'pech', 'rasten', 'regung_finger', 'regung_fuss', 'regung_geschirr', 'regung_stoff', 'ruettel', 'schritt_stein', 'schritte_innen', 'stift', 'strab_klingel', 'telefon'},

@@ -1099,6 +1099,19 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `zauberwand`: Bilderschrift, die mitspielt
+
+Eine Wand voller gemeißelter Zeichen und daneben ein Heft mit leeren Zeilen. Zieht man ein Zeichen auf ein anderes, das etwas damit zu tun hat, werden beide lebendig und bekommen ihre Farbe zurück: Das Messer teilt die Zwiebel, die Zwiebel bringt das Auge zum Weinen, die Hände kneten. Manches muss man danach noch antippen, manches öfter. Passt es, schreibt sich die Zeile ins Heft. Die Richtung ist gleich (Messer auf Zwiebel oder Zwiebel auf Messer), und wer sich irrt, bekommt nur eine trockene Bemerkung. Regeln: `zauberwand_spiel.dart`, Bild: `bild/zauberwand.dart` (die Zeichen aus `bilderschrift.dart` und dazu, was aus ihnen wird).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeichen` | vier bis zwanzig: `id`, `bild` (aus `Zauberbild.glyphen`), `reihe`, dazu `text` für eins, das zu nichts gut ist |
+| `zeilen` | eine bis sechs: `bilder` (die kleinen Zeichen davor, mit Kommas), `text`, was es wirklich heißt, und `zeigt`, wie viele der kleinen Zeichen man vorher schon sieht (ohne: alle) |
+| `regeln` | `was` auf `auf` ziehen, ohne `was` genügt Antippen. `wird`: was aus dem Ziel wird. `rest`: was von dem Gezogenen bleibt (`weg`: nichts, leer: alles). `mal`: wie oft, bis `zeile` im Heft steht. `malt`: diese Zeichen bekommen dann auch Farbe. `texte`: was einem beim ersten, zweiten, dritten Mal durch den Kopf geht |
+| `stumm` | reihum, wenn zwei nichts miteinander zu tun haben |
+
+Lebendige Bilder (`wird`): `zwiebel_klein`, `auge_weint`, `haende_mehl`, `haende_wasser`, `haende_beides`, `teig`, `ofen_brot`, `ofen_aus`, `ofen_sand`, `bluete`, `bein_tritt`, `korb_voll`, `korb_tanzt`, `schilf_hoch`, `topf_voll`, `sonne_weg`, `brot_krume`, `mund_kaut`, `tuer_auf`.
+
 ## `schlupfloch`: das Loch in der Vorschrift
 
 Ein strenger Wachdienst, ein Buch voller Vorschriften und lauter Sachen, die nicht hereindürfen. Nimmt man ein Stück, schlägt der Wachdienst die Seite auf, die es verbietet, und unterstreicht den Satz mit Bleistift. Irgendwo steht aber ein Satz, der es doch durchlässt: Man blättert (Reiter antippen, wischen, oder mit dem Stück in der Hand kurz auf einem Reiter warten) und wirft es darauf. Die Wörter weichen ihm aus. Stimmt es, fällt es durch das Papier, lässt ein Loch in seiner eigenen Form zurück und landet im Koffer, und auf dem Anhänger steht, was es jetzt ist. Stimmt es nicht, prallt es ab. Regeln: `schlupfloch_spiel.dart`, Bild: `bild/schlupfloch.dart`.

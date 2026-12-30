@@ -29749,4 +29749,22 @@ class LEn extends L {
 
   @override
   String get handgriff_schlupfloch_tipp2 => 'Right there. Throw it!';
+
+  @override
+  String get handgriff_zauberwand_auftrag =>
+      'The wall plays along. Find out what belongs together.';
+
+  @override
+  String get handgriff_zauberwand_anfang =>
+      'Drag one sign onto another and see what happens.';
+
+  @override
+  String get handgriff_zauberwand_nichts => 'Nothing. Not even dust.';
+
+  @override
+  String get handgriff_zauberwand_tipp =>
+      'The two that are glowing belong together.';
+
+  @override
+  String get handgriff_zauberwand_tippen => 'Tap the sign that’s glowing.';
 }

@@ -175,6 +175,7 @@ class Werkstatt {
         'herauslocken' => _herauslocken(r, s, v),
         'sprechstunde' => _sprechstunde(r, s, v),
         'schlupfloch' => _schlupfloch(r, s, v),
+        'zauberwand' => _zauberwand(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
@@ -800,6 +801,49 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Zwei bis fünf Sprüche auf einer Wand, dazu Zeichen, die zu nichts gut sind. Kein Spruch braucht etwas, das ein anderer verändert, und je schwerer, desto weniger verrät das Heft.
+  Json _zauberwand(Rng r, int s, Json v) {
+    final alle = [...(v['sprueche']! as List).cast<Json>()]..shuffleMit(r), n = const [2, 3, 3, 4, 5][s], falsch = const [1, 1, 2, 2, 2][s];
+    final da = <String, bool>{}, bilder = <String>[], zeilen = <Json>[], regeln = <Json>[];
+    for (final x in alle) {
+      if (zeilen.length == n) break;
+      final z = (x['zeichen']! as String).split(','), bleibt = (x['bleibt']! as String).split(',').toSet();
+      if (z.any((k) => da.containsKey(k) && !(da[k]! && bleibt.contains(k)))) continue;
+      final neu = [for (final k in z) if (!da.containsKey(k)) k];
+      bilder.addAll(neu);
+      for (final k in z) {
+        da[k] = bleibt.contains(k);
+      }
+      zeilen.add({'bilder': x['bilder'], 'text': _t(x['text']! as List), if (s > 1) 'zeigt': s < 4 ? 1 : 0});
+      for (final g in (x['regeln']! as List).cast<Json>()) {
+        regeln.add({
+          ...g,
+          if (g['zeile'] != null) 'zeile': zeilen.length,
+          'texte': [for (final t in g['texte']! as List) {'text': _t(t as List)}],
+        });
+      }
+    }
+    final sonst = (v['sonst']! as Map).cast<String, List<dynamic>>(), frei = [for (final k in sonst.keys) if (!da.containsKey(k)) k]..shuffleMit(r);
+    bilder
+      ..addAll(frei.take(falsch))
+      ..shuffleMit(r);
+    final je = bilder.length > 16 ? 5 : bilder.length < 7 ? 3 : 4, wieviele = <String, int>{};
+    return {
+      'zeilen': zeilen,
+      'regeln': regeln,
+      'zeichen': [
+        for (final (i, k) in bilder.indexed)
+          {
+            'id': (wieviele[k] = (wieviele[k] ?? 0) + 1) == 1 ? k : '$k${wieviele[k]}',
+            'bild': k,
+            'reihe': i ~/ je,
+            if (!da.containsKey(k)) 'text': _t(sonst[k]!),
+          },
+      ],
+      'stumm': [for (final x in [...(v['stumm']! as List)]..shuffleMit(r)) {'text': _t(x as List)}],
+    };
+  }
+
   /// Drei bis sechs Stücke. Ihre Vorschriften verteilen sich auf höchstens sechs Kapitel, und auf keiner Seite stehen mehr als drei Sätze.
   Json _schlupfloch(Rng r, int s, Json v) {
     final alle = [...(v['sachen']! as List).cast<Json>()], n = const [3, 3, 4, 5, 6][s];

@@ -1404,6 +1404,44 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const zauberwandSzene = <String, Object?>{
+  'handgriff': 'zauberwand',
+  'id': 'zauberwand',
+  'titel': 'Was wirklich an der Wand steht',
+  'zeilen': [
+    {'bilder': 'zwiebel,messer', 'text': 'Nimm zwei Zwiebeln und schneide sie klein.'},
+    {'bilder': 'auge', 'text': 'Dabei wirst du weinen.'},
+    {'bilder': 'aehre,welle,haende', 'text': 'Knete Mehl und Wasser.'},
+    {'bilder': 'ofen,strich', 'text': 'Wer die Ofentür einmal öffnet, dem geht das Feuer aus.'},
+  ],
+  'zeichen': [
+    {'id': 'zwiebel', 'bild': 'zwiebel', 'reihe': 0},
+    {'id': 'zwiebel2', 'bild': 'zwiebel', 'reihe': 0},
+    {'id': 'messer', 'bild': 'messer', 'reihe': 0},
+    {'id': 'auge', 'bild': 'auge', 'reihe': 1},
+    {'id': 'vogel', 'bild': 'vogel', 'reihe': 1, 'text': 'Ein Vogel.'},
+    {'id': 'aehre', 'bild': 'aehre', 'reihe': 2},
+    {'id': 'welle', 'bild': 'welle', 'reihe': 2},
+    {'id': 'haende', 'bild': 'haende', 'reihe': 2},
+    {'id': 'ofen', 'bild': 'ofen', 'reihe': 3},
+    {'id': 'strich', 'bild': 'strich', 'reihe': 3, 'text': 'Ein Strich.'},
+  ],
+  'regeln': [
+    {'was': 'messer', 'auf': 'zwiebel', 'wird': 'zwiebel_klein', 'mal': 2, 'zeile': 1, 'texte': [{'text': 'Die erste.'}, {'text': 'Die zweite.'}]},
+    {'was': 'zwiebel_klein', 'auf': 'auge', 'wird': 'auge_weint', 'zeile': 2, 'texte': [{'text': 'Es läuft über.'}]},
+    {'was': 'aehre', 'auf': 'haende', 'wird': 'haende_mehl', 'rest': 'weg', 'texte': [{'text': 'Mehl.'}]},
+    {'was': 'aehre', 'auf': 'haende_wasser', 'wird': 'haende_beides', 'rest': 'weg', 'texte': [{'text': 'Es klebt.'}]},
+    {'was': 'welle', 'auf': 'haende', 'wird': 'haende_wasser', 'rest': 'weg', 'texte': [{'text': 'Wasser.'}]},
+    {'was': 'welle', 'auf': 'haende_mehl', 'wird': 'haende_beides', 'rest': 'weg', 'texte': [{'text': 'Es klebt.'}]},
+    {'auf': 'haende_beides', 'wird': 'teig', 'mal': 3, 'zeile': 3, 'texte': [{'text': 'Kneten.'}]},
+    {'was': 'teig', 'auf': 'ofen', 'wird': 'ofen_brot', 'rest': 'haende', 'texte': [{'text': 'Tür zu.'}]},
+    {'auf': 'ofen_brot', 'wird': 'ofen_aus', 'zeile': 4, 'malt': 'strich', 'texte': [{'text': 'Feuer aus.'}]},
+  ],
+  'stumm': [
+    {'text': 'Nichts.'},
+  ],
+};
+
 const schlupflochSzene = <String, Object?>{
   'handgriff': 'schlupfloch',
   'id': 'schlupfloch',

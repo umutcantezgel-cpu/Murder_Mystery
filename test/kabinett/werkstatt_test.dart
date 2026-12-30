@@ -6,6 +6,7 @@ import 'dart:ui' show Rect;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
+import 'package:mordakte/handgriffe/bild/zauberwand.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
 import 'package:mordakte/handgriffe/faehrte_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
@@ -56,6 +57,7 @@ import 'package:mordakte/handgriffe/bild/befundbild.dart';
 import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
 import 'package:mordakte/handgriffe/schlupfloch_spiel.dart';
 import 'package:mordakte/handgriffe/sprechstunde_spiel.dart';
+import 'package:mordakte/handgriffe/zauberwand_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
@@ -389,6 +391,19 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('zauberwand')) {
+      final s = ZauberSpiel(szene), grund = '$stufe $saat';
+      expect(s.zeilen.length, const [2, 3, 3, 4, 5][stufe - 1], reason: grund);
+      expect(s.zeichen.length, inInclusiveRange(4, 20), reason: grund);
+      expect({for (final x in s.zeichen) x.id}.length, s.zeichen.length, reason: grund);
+      expect(s.zeichen.every((x) => Zauberbild.glyphen.containsKey(x.bild)), isTrue, reason: grund);
+      expect(s.regeln.every((x) => Zauberbild.kennt(x.wird)), isTrue, reason: grund);
+      for (var i = 0; i < 60 && !s.fertig; i++) {
+        final (_, von, nach) = s.naechstes!;
+        von == null ? s.tippe(nach, (_) {}) : s.ziehe(von, nach, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('schlupfloch')) {
       final s = SchlupfSpiel(szene), grund = '$stufe $saat';

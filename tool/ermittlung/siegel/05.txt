@@ -599,33 +599,11 @@ Vier Reihen Zeichen, sauber in den Stein geschnitten. Ganz oben fehlt ein Stück
 = Read it with Clara's notebook
 ! Vögel, Augen, Schilf. Ohne ein Verzeichnis der Zeichen ist es nur eine sehr hübsche Wand.
 = Birds, eyes, reeds. Without a list of the signs it is just a very pretty wall.
-@raetsel r_zeichen art=zuordnen
+@raetsel r_zeichen art=handgriff
 # Was wirklich an der Wand steht
 = What the wall really says
-Ordne jeder Zeile an der Wand ihre Bedeutung zu.
-= Match each line on the wall with its meaning.
-+links
-Drei Kreise mit Büschel, daneben ein Messer
-= Three circles with a tuft, beside them a knife
-Ein Auge mit drei Tropfen
-= An eye with three drops
-Eine Ähre über einer Welle, zwei Hände
-= An ear of corn above a wave, two hands
-Ein Bogen mit Flamme, eine Tür, ein Strich
-= An arch with a flame, a door, one stroke
-Derselbe Bogen, zwei Striche, ein Haufen Punkte
-= The same arch, two strokes, a heap of dots
-+rechts
-Nimm drei Zwiebeln und schneide sie klein.
-= Take three onions and chop them up small.
-Dabei wirst du weinen.
-= You will weep as you do so.
-Knete Mehl und Wasser.
-= Knead flour and water.
-Wer die Ofentür einmal öffnet, dem geht das Feuer aus.
-= Whoever opens the oven door once, their fire shall go out.
-Wer sie zweimal öffnet, dem wird das Brot wie Sand.
-= Whoever opens it twice, their bread shall be like sand.
+Clara hat jedes Zeichen einzeln erklärt. Aber was tun sie miteinander?
+= Clara explained every sign on its own. But what do they do to each other?
 ? Weinen kommt gleich nach den Zwiebeln. Das weiß jeder, der kocht.
 = The weeping comes right after the onions. Anybody who cooks knows that.
 ? Ein Bogen mit Flamme ist ein Ofen. Die Striche zählen, wie oft jemand die Tür aufmacht.
@@ -634,6 +612,94 @@ Wer sie zweimal öffnet, dem wird das Brot wie Sand.
 = Corn and wave are flour and water. A heap of dots is sand.
 ! Du liest es zweimal. Dann musst du dich auf den Boden setzen, weil man im Stehen nicht so lachen kann. Der schrecklichste Fluch der Welt ist ein Zwiebelbrot.
 = You read it twice. Then you have to sit down on the floor, because you can't laugh like that standing up. The most terrible curse in the world is an onion loaf.
+$ handgriff: "zauberwand"
+$ wand: "zwiebel,zwiebel,zwiebel,messer/auge,vogel,schilf/aehre,welle,haende/ofen,tuer,strich,strich2,sand"
++zeile z1 bilder=zwiebel,messer
+Nimm drei Zwiebeln und schneide sie klein.
+= Take three onions and chop them up small.
++zeile z2 bilder=auge
+Dabei wirst du weinen.
+= You will weep as you do so.
++zeile z3 bilder=aehre,welle,haende
+Knete Mehl und Wasser.
+= Knead flour and water.
++zeile z4 bilder=ofen,strich
+Wer die Ofentür einmal öffnet, dem geht das Feuer aus.
+= Whoever opens the oven door once, their fire shall go out.
++zeile z5 bilder=ofen,strich2,sand
+Wer sie zweimal öffnet, dem wird das Brot wie Sand.
+= Whoever opens it twice, their bread shall be like sand.
++zauber schnitt was=messer auf=zwiebel wird=zwiebel_klein mal=3 zeile=1
+Das Messer fährt aus der Wand und durch die Zwiebel. Beide sehen erleichtert aus.
+= The knife slides out of the wall and through the onion. Both of them look relieved.
+Die zweite. Auf einmal riecht es nach Küche.
+= The second one. All at once it smells of kitchen.
+Die dritte. Mehr Zwiebeln hat die Wand nicht.
+= The third one. The wall has no more onions.
++zauber traene was=zwiebel_klein auf=auge wird=auge_weint zeile=2
+Dreitausend Jahre hat das Auge durchgehalten. Jetzt läuft es über.
+= The eye has held out for three thousand years. Now it runs over.
++zauber mehl was=aehre auf=haende wird=haende_mehl rest=weg
+Aus der Ähre rieselt Mehl. Die Hände halten still.
+= Flour trickles from the ear of wheat. The hands hold still.
++zauber mehl2 was=aehre auf=haende_wasser wird=haende_beides rest=weg
+Mehl dazu. Jetzt klebt es.
+= Now the flour. It is getting sticky.
++zauber wasser was=welle auf=haende wird=haende_wasser rest=weg
+Die Welle springt in die Hände. Kein Tropfen geht daneben.
+= The wave leaps into the hands. Not a drop is spilt.
++zauber wasser2 was=welle auf=haende_mehl wird=haende_beides rest=weg
+Wasser dazu. Jetzt klebt es.
+= Now the water. It is getting sticky.
++zauber kneten auf=haende_beides wird=teig mal=4 zeile=3
+Die Hände fangen an zu kneten. Darauf haben sie lange gewartet.
+= The hands begin to knead. They have waited a long time for this.
+Noch einmal, und fester.
+= Once more, and harder.
+Es wird rund.
+= It is getting round.
+Das ist kein Zauberspruch. Das ist Teig.
+= This is no magic spell. This is dough.
++zauber backen was=teig auf=ofen wird=ofen_brot rest=haende
+Der Ofen macht die Tür zu, und der Stein wird warm. Wie weit es wohl ist?
+= The oven shuts its door, and the stone grows warm. How far along can it be?
++zauber einmal auf=ofen_brot wird=ofen_aus zeile=4 malt=tuer,strich
+Einmal nachgesehen. Das Feuer geht aus, und der Teig sieht beleidigt aus.
+= You look once. The fire goes out, and the dough looks offended.
++zauber zweimal auf=ofen_aus wird=ofen_sand zeile=5 malt=strich2,sand
+Zweimal nachgesehen. Was jetzt herausrieselt, isst niemand mehr.
+= You look twice. What trickles out now, nobody will eat.
++zauber giessen was=welle auf=schilf wird=schilf_hoch
+Das Schilf wächst ein Stück. Davon steht nichts in Claras Heft.
+= The reeds grow a little. There is nothing about that in Clara's notebook.
++zauber zu was=messer auf=auge
+Das Auge macht schnell zu. Verständlich.
+= The eye quickly closes. Understandable.
++zauber ganz was=zwiebel auf=auge
+Eine ganze Zwiebel hat noch niemanden zum Weinen gebracht.
+= A whole onion has never yet made anybody weep.
++glyphe vogel
+Ein Vogel. Er tut, als ginge ihn das alles nichts an.
+= A bird. It pretends that none of this is its business.
++glyphe tuer
+Eine Tür. Zu einem Grab ist sie ein bisschen klein.
+= A door. It is a little small for a tomb.
++glyphe strich
+Ein Strich. Da hat jemand etwas gezählt.
+= One stroke. Somebody was counting something.
++glyphe strich2
+Zwei Striche. Weiter hat niemand gezählt.
+= Two strokes. Nobody counted any further.
++glyphe sand
+Ein Haufen Punkte. Davon gibt es hier draußen genug.
+= A heap of dots. There are plenty of those out here.
++stumm
+Die beiden haben sich nichts zu sagen. Seit dreitausend Jahren.
+= These two have nothing to say to each other. It has been three thousand years.
+Nichts. Nicht einmal Staub.
+= Nothing. Not even dust.
+Ein höfliches Schweigen.
+= A polite silence.
 @fakt si_fluch_rezept schrift bleibt
 # Der Fluch ist ein Rezept
 = The curse is a recipe

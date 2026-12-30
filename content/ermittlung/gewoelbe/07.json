@@ -1346,11 +1346,9 @@
   },
   {
    "id": "r_dosenbuch",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was in der Dose lag",
-   "text": [
-    "Links steht, was fehlte. Rechts steht, wie es zurückkam. Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst."
-   ],
+   "text": [],
    "hilfen": [
     "Womit rührt man Marmelade?",
     "Wohin fährt man nach einer Hochzeit?",
@@ -1359,18 +1357,34 @@
    "geloest": [
     "Du blätterst weiter. Ein Gebetbuch. Ein Fernrohr. Ein Schuh, einzeln. Alles kam zurück. Hinter jedem steht: „Nicht gefragt.“"
    ],
-   "links": [
-    "Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte",
-    "Zwanzig Mark Eintritt, am Tag der Schulklasse",
-    "Kuniberts Schnurrbart, bei der Hochzeit im Rittersaal",
-    "Das Geleucht vom Brunnen, in der Sturmnacht"
-   ],
-   "rechts": [
-    "Klebte noch. Daneben stand ein Glas. Nicht gefragt.",
-    "Lauter Groschen, in ein Pausenbrotpapier gewickelt. Nicht gefragt.",
-    "Kam mit der Post aus Spanien, dazu ein Foto von zweien am Strand. Nicht gefragt.",
-    "Stand am Morgen wieder da. Drum herum Pfotenabdrücke von einem Hund, der wohl weg gewesen war. Nicht gefragt."
-   ]
+   "szene": {
+    "titel": "Was in der Dose lag",
+    "auftrag": "Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst.",
+    "handgriff": "haelften",
+    "saat": 3,
+    "anfang": "Links, was fehlte. Rechts, wie es zurückkam. Und dazwischen fehlt nur ein Faden.",
+    "falsch": "Der Burgwart war ordentlich. So hat er es nicht hingeschrieben.",
+    "ganz": "Vier Zeilen, wieder heil. Und jede hört gleich auf.",
+    "paare": [
+     {
+      "links": "Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte.",
+      "rechts": "Klebte noch. Daneben stand ein Glas. Nicht gefragt."
+     },
+     {
+      "links": "Zwanzig Mark Eintritt, am Tag der Schulklasse.",
+      "rechts": "Lauter Groschen, in ein Pausenbrotpapier gewickelt. Nicht gefragt."
+     },
+     {
+      "links": "Kuniberts Schnurrbart, bei der Hochzeit im Rittersaal.",
+      "rechts": "Kam mit der Post aus Spanien, dazu ein Foto von zweien am Strand. Nicht gefragt."
+     },
+     {
+      "links": "Das Geleucht vom Brunnen, in der Sturmnacht.",
+      "rechts": "Stand am Morgen wieder da, und drum herum Pfoten von einem Hund. Nicht gefragt."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zettel7",
