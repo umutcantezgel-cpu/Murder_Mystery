@@ -345,35 +345,50 @@ Hier fällt das Licht von zwei Seiten. Du legst eine Sammlung an: alles, was in 
 = Compare the cuts
 Kranich, Fischschere, Stickschere, Zähne. Nur eine davon hüpft.
 = Crane, fish scissors, embroidery scissors, teeth. Only one of them hops.
-@raetsel r_scheren art=zuordnen
+@raetsel r_scheren art=handgriff
 # Wer schneidet wie?
 = Who cuts how?
-Vier Papiere, vier Werkzeuge. Was hat was zerschnitten?
-= Four papers, four tools. Which was cut with which?
-+links
-Der Streifen: gerade wie ein Lineal, mit einem winzigen Hopser
-= The strip: as straight as a ruler, with a tiny hop
-Das Käsepapier: krumm, mit Schuppen daran
-= The cheese paper: crooked, with fish scales on it
-Das Notenblatt: lauter zierliche kleine Bögen
-= The sheet music: nothing but dainty little curves
-Das Rennprogramm: feucht und in Fetzen
-= The racing programme: damp and in shreds
-+rechts
-Die Kranichschere von Mr Crane
-= Mr Crane's crane scissors
-Die Fischschere von Mrs Hobbs
-= Mrs Hobbs's fish scissors
-Die Stickschere von Lady Constance
-= Lady Constance's embroidery scissors
-Mr Julians Zähne
-= Mr Julian's teeth
+Vier Papiere. Schneide selbst.
+= Four papers. Cut for yourself.
 ? Schuppen kommen vom Fisch. Fetzen kommen vor dem Zahltag.
 = Scales come from fish. Shreds come before pay day.
 ? Du hast vorhin selbst mit einer Schere geschnitten, die hüpft.
 = A little while ago you used a pair of scissors that hops yourself.
 ! Du schiebst deinen Probeschnitt neben den Streifen. Hopser neben Hopser. Sie passen wie zwei Zähne eines Reißverschlusses, den noch keiner erfunden hat.
 = You slide your test cut next to the strip. Hop beside hop. They fit like two halves of a clasp that nobody has invented yet.
+$ handgriff: "kantenprobe"
+$ werkzeuge: ["stick", "gebiss", "kranich", "fisch"]
++anfang
+Drei Scheren hat man dir geliehen. Mr Julian leiht seine Zähne nicht her. Nimm deine.
+= You have been lent three pairs of scissors. Mr Julian doesn't lend out his teeth. Use your own.
++kante art=fisch
+# Das Käsepapier
+= The cheese paper
+Cheddar. Finger weg!
+= Cheddar. Hands off!
+Krumm und mit Schuppen. So schneidet nur Mrs Hobbs. Auch den Käse.
+= Crooked, with fish scales. Only Mrs Hobbs cuts like that. The cheese as well.
++kante art=stick
+# Das Notenblatt
+= The sheet music
+leise, und mit Gefühl
+= softly, and with feeling
+Lauter zierliche kleine Bögen. Lady Constance schneidet Noten aus wie andere Leute Blumen.
+= Nothing but dainty little curves. Lady Constance cuts out music the way other people cut flowers.
++kante art=gebiss
+# Das Rennprogramm
+= The racing programme
+Drittes Rennen. Sicher!
+= Third race. Certain!
+Abgebissen. Mr Julian isst nach jedem Rennen sein Programm. Heute isst du mit.
+= Bitten off. Mr Julian eats his programme after every race. Today you are joining in.
++kante art=kranich
+# Der Streifen
+= The strip
+Pell ist nicht mein Sohn.
+= Pell is not my son.
+Gerade wie ein Lineal, mit einem winzigen Hopser. Dieselbe Schere.
+= As straight as a ruler, with a tiny hop. The same scissors.
 @fakt rm_scharte ding bleibt
 # Eine Scharte im Schnabel
 = A nick in the beak

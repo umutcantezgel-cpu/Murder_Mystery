@@ -17188,6 +17188,50 @@ class LEn extends L {
   String get handgriff_kantenprobe_zacken => 'Wheel';
 
   @override
+  String get handgriff_kantenprobe_kranich => 'Crane scissors';
+
+  @override
+  String get handgriff_kantenprobe_fisch => 'Fish scissors';
+
+  @override
+  String get handgriff_kantenprobe_stick => 'Embroidery scissors';
+
+  @override
+  String get handgriff_kantenprobe_gebiss => 'Teeth';
+
+  @override
+  String get handgriff_kantenprobe_hatschuppen =>
+      'There are fish scales on your edge. None on the old one.';
+
+  @override
+  String get handgriff_kantenprobe_keineschuppen =>
+      'There are fish scales on the old edge. None on yours.';
+
+  @override
+  String get handgriff_kantenprobe_hatbiss =>
+      'Your edge looks bitten off. The old one doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keinbiss =>
+      'The old edge looks bitten off. Yours doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatboegen =>
+      'Your edge is all little curves. The old one isn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keineboegen =>
+      'The old edge is all little curves. Yours isn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatscharte =>
+      'Your edge hops in one place. The old one doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_keinescharte =>
+      'The old edge is straight and hops in one single place. Yours doesn’t.';
+
+  @override
   String get handgriff_kantenprobe_zuglatt =>
       'Your edge is too smooth. The old one has fibres standing up.';
 

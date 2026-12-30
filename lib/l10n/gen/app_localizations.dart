@@ -27729,6 +27729,78 @@ abstract class L {
   /// **'Zackenrad'**
   String get handgriff_kantenprobe_zacken;
 
+  /// Werkzeug im Kasten: eine Schere in der Form eines Kranichs
+  ///
+  /// In de, this message translates to:
+  /// **'Kranichschere'**
+  String get handgriff_kantenprobe_kranich;
+
+  /// Werkzeug im Kasten: schwere Küchenschere für Fisch
+  ///
+  /// In de, this message translates to:
+  /// **'Fischschere'**
+  String get handgriff_kantenprobe_fisch;
+
+  /// Werkzeug im Kasten: kleine zierliche Schere
+  ///
+  /// In de, this message translates to:
+  /// **'Stickschere'**
+  String get handgriff_kantenprobe_stick;
+
+  /// Werkzeug im Kasten: man beißt das Papier ab
+  ///
+  /// In de, this message translates to:
+  /// **'Zähne'**
+  String get handgriff_kantenprobe_gebiss;
+
+  /// Vergleich falsch: die Probe ist mit der Fischschere gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'An deiner Kante kleben Schuppen. An der alten nicht.'**
+  String get handgriff_kantenprobe_hatschuppen;
+
+  /// Vergleich falsch: das alte Papier wurde mit der Fischschere geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'An der alten Kante kleben Schuppen. An deiner nicht.'**
+  String get handgriff_kantenprobe_keineschuppen;
+
+  /// Vergleich falsch: die Probe ist abgebissen
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante sieht abgebissen aus. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatbiss;
+
+  /// Vergleich falsch: das alte Papier wurde abgebissen
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante sieht abgebissen aus. Deine nicht.'**
+  String get handgriff_kantenprobe_keinbiss;
+
+  /// Vergleich falsch: die Probe ist mit der Stickschere gemacht
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hat lauter kleine Bögen. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatboegen;
+
+  /// Vergleich falsch: das alte Papier wurde mit der Stickschere geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hat lauter kleine Bögen. Deine nicht.'**
+  String get handgriff_kantenprobe_keineboegen;
+
+  /// Vergleich falsch: die Schere der Probe hat eine Scharte
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hüpft an einer Stelle. Die alte nicht.'**
+  String get handgriff_kantenprobe_hatscharte;
+
+  /// Vergleich falsch: das alte Papier wurde mit einer Schere mit Scharte geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante ist gerade und hüpft an einer einzigen Stelle. Deine nicht.'**
+  String get handgriff_kantenprobe_keinescharte;
+
   /// Vergleich falsch: die Probe hat keine Fasern, das alte Papier schon
   ///
   /// In de, this message translates to:

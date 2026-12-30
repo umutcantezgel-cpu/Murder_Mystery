@@ -69,7 +69,7 @@ class _KurveLesenState extends HandgriffZustand<KurveLesen> {
     _maus = _plan.papier.center;
     _dichte = math.min(dichte, 2);
     _raeumeAuf();
-    _wand = _raster((c) => Schreiberbild.wand(c, flaeche, _plan));
+    _wand = _raster((c) => _spiel.laerm ? Schreiberbild.tisch(c, flaeche, _plan) : Schreiberbild.wand(c, flaeche, _plan));
   }
 
   ui.Image _raster(void Function(Canvas c) male) => rastere(_groesse! * _dichte, (c) {
@@ -216,6 +216,7 @@ class _KurveLesenState extends HandgriffZustand<KurveLesen> {
       onZurueck: widget.onZurueck,
       onTipp: _spiel.geschafft ? null : _tipp,
       onTaste: verarbeiteTaste,
+      meldungUnten: flaeche.height > flaeche.width * 0.9 ? null : 0.47,
       meldung: meldung ?? (_begonnen ? null : l.handgriff_kurve_hilfe),
       fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('kurve-fertig')) : null,
       auflage: _ende ? HandgriffAuflage(titel: widget.szene.text('titel'), text: widget.szene.text('ende'), knopf: l.handgriff_weiter, onKnopf: () => widget.onFertig(_spiel.ergebnis)) : null,

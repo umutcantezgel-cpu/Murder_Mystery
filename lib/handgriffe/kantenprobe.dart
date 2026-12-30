@@ -77,6 +77,10 @@ class _KantenprobeState extends HandgriffZustand<Kantenprobe> {
         Kantenart.falz: l.handgriff_kantenprobe_falz,
         Kantenart.wasser: l.handgriff_kantenprobe_wasser,
         Kantenart.zacken: l.handgriff_kantenprobe_zacken,
+        Kantenart.kranich: l.handgriff_kantenprobe_kranich,
+        Kantenart.fisch: l.handgriff_kantenprobe_fisch,
+        Kantenart.stick: l.handgriff_kantenprobe_stick,
+        Kantenart.gebiss: l.handgriff_kantenprobe_gebiss,
       },
     );
     if (!_begonnen) _zeiger = p.geraet(0);
@@ -204,7 +208,19 @@ class _KantenprobeState extends HandgriffZustand<Kantenprobe> {
     switch (was) {
       case Kantending.schnipp:
         Haptics.selection();
-        s.werkzeug == Kantenart.schere ? klinge('regung_schere', 0.6, 1 + 0.04 * (s.fort * 5).floor()) : klinge('rasten', 0.35, 1.5);
+        switch (s.werkzeug) {
+          case Kantenart.zacken:
+            klinge('rasten', 0.35, 1.5);
+          case Kantenart.gebiss:
+            k.einmal('szene_birnenbiss', laut: 0.55, tonhoehe: 1 + 0.06 * (s.fort * 3).floor());
+          case final w:
+            klinge('regung_schere', w == Kantenart.fisch ? 0.8 : 0.6, (w == Kantenart.fisch ? 0.72 : (w == Kantenart.stick ? 1.45 : 1)) + 0.04 * (s.fort * 5).floor());
+        }
+        return;
+      case Kantending.hopst:
+        Haptics.light();
+        klinge('regung_schere', 0.5, 1.15);
+        klinge('rasten', 0.6, 1.9, 60);
         return;
       case Kantending.reisst:
         switch (s.werkzeug) {
@@ -254,6 +270,14 @@ class _KantenprobeState extends HandgriffZustand<Kantenprobe> {
           Kantenunterschied.zuGerade => l.handgriff_kantenprobe_zugerade,
           Kantenunterschied.zacken => l.handgriff_kantenprobe_hatzacken,
           Kantenunterschied.keineZacken => l.handgriff_kantenprobe_keinezacken,
+          Kantenunterschied.schuppen => l.handgriff_kantenprobe_hatschuppen,
+          Kantenunterschied.keineSchuppen => l.handgriff_kantenprobe_keineschuppen,
+          Kantenunterschied.biss => l.handgriff_kantenprobe_hatbiss,
+          Kantenunterschied.keinBiss => l.handgriff_kantenprobe_keinbiss,
+          Kantenunterschied.boegen => l.handgriff_kantenprobe_hatboegen,
+          Kantenunterschied.keineBoegen => l.handgriff_kantenprobe_keineboegen,
+          Kantenunterschied.scharte => l.handgriff_kantenprobe_hatscharte,
+          Kantenunterschied.keineScharte => l.handgriff_kantenprobe_keinescharte,
           Kantenunterschied.falte => l.handgriff_kantenprobe_hatfalte,
           Kantenunterschied.keineFalte => l.handgriff_kantenprobe_keinefalte,
           Kantenunterschied.hopser => l.handgriff_kantenprobe_hopser,

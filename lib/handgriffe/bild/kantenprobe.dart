@@ -160,7 +160,7 @@ class Kantenmaler {
 
   /// Ein Stück Papier in [r], dessen unterer Rand die Kante [f] ab Millimeter [ab] ist, [k] Einheiten je Millimeter.
   static void kante(Canvas c, Kantenform f, Rect r, double k, double ab, Color papier, {double schatten = 0.6, void Function(Canvas c)? drauf}) {
-    final a = f.art, z = math.Random(f.art.index * 77 + 5), schritt = a.zaehne ? 0.06 : 0.1, ende = ab + r.width / k;
+    final a = f.art, z = math.Random(f.art.index * 77 + 5), schritt = a.zaehne || a.scharte || a.boegen ? 0.06 : 0.1, ende = ab + r.width / k;
     double y(double x) => r.bottom + f.tiefe(x.clamp(0, Kantenform.breit)) * k;
     final rand = [for (var x = ab; x <= ende + schritt; x += schritt) Offset(math.min(r.right, r.left + (x - ab) * k), y(x))];
     final form = Path()
@@ -209,6 +209,20 @@ class Kantenmaler {
         ..drawPath(band..close(), Paint()..color = misch(papier, const Color(0xFFFFFFFF), 0.72))
         ..drawPath(band, _z(ton(papier, -0.3).withValues(alpha: 0.35), 0.05 * k));
     }
+    if (a.biss) {
+      // Feucht: Das Papier ist dunkler und wellt sich ein wenig.
+      final nass = Path()..moveTo(rand.first.dx, rand.first.dy);
+      for (final o in rand) {
+        nass.lineTo(o.dx, o.dy - 0.9 * k);
+      }
+      c.drawPath(nass, _z(const Color(0x3D6B5A38), 2.6 * k)..maskFilter = MaskFilter.blur(BlurStyle.normal, 0.5 * k));
+      for (var i = 0; i < 5; i++) {
+        final o = rand[z.nextInt(rand.length)] - Offset(0, (1.6 + z.nextDouble() * 1.8) * k), q = (0.3 + z.nextDouble() * 0.45) * k;
+        c
+          ..drawCircle(o, q, Paint()..color = const Color(0x336B5A38))
+          ..drawCircle(o - Offset(q * 0.3, q * 0.35), q * 0.28, Paint()..color = const Color(0xB3FFFFFF));
+      }
+    }
     if (a.falte) {
       final falte = Path()..moveTo(r.left, r.bottom - 1.15 * k);
       for (var x = ab; x <= ende; x += 0.8) {
@@ -229,6 +243,13 @@ class Kantenmaler {
     }
     c.restore();
     pelz(0);
+    if (a.schuppen) {
+      for (var i = 0; i < r.width / k * 0.6; i++) {
+        final x = z.nextDouble() * r.width / k, o = Offset(r.left + x * k, y(ab + x) - (0.3 + math.pow(z.nextDouble(), 1.6) * 2.4) * k);
+        if (o.dx < r.left + k || o.dx > r.right - k || o.dy < r.top + k) continue;
+        schuppe(c, o, (0.62 + z.nextDouble() * 0.4) * k, z.nextDouble() * 6);
+      }
+    }
     if (a.pelz == 0) {
       final linie = Path()..moveTo(rand.first.dx, rand.first.dy);
       for (final o in rand) {
@@ -236,6 +257,24 @@ class Kantenmaler {
       }
       c.drawPath(linie, _z(ton(papier, -0.35).withValues(alpha: 0.6), 0.06 * k));
     }
+  }
+
+  /// Eine Fischschuppe: ein durchsichtiges Scheibchen, das in allen Farben glänzt.
+  static void schuppe(Canvas c, Offset o, double r, double w) {
+    final q = Rect.fromCenter(center: Offset.zero, width: r * 2, height: r * 1.62);
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..rotate(w)
+      ..drawOval(q.shift(Offset(r * 0.08, r * 0.1)), Paint()..color = const Color(0x40000000))
+      ..drawOval(q, Paint()..shader = ui.Gradient.linear(q.topLeft, q.bottomRight, const [Color(0xE6F2F6F4), Color(0xC7BFD3DA), Color(0xC7CFC4DA), Color(0xD9D3E6DA)], const [0, 0.42, 0.68, 1]));
+    for (final t in const [0.3, 0.55, 0.8]) {
+      c.drawArc(Rect.fromCircle(center: Offset(-r, 0), radius: r * 2 * t), -0.62, 1.24, false, _z(const Color(0x667791A0), r * 0.09));
+    }
+    c
+      ..drawOval(q, _z(const Color(0x8C5E7683), r * 0.1))
+      ..drawArc(q.deflate(r * 0.22), 3.5, 1, false, _z(const Color(0xE6FFFFFF), r * 0.16))
+      ..restore();
   }
 
   ui.Image _raster(Object was, int groesse, Size g, void Function(Canvas c) male) => _bilder[(was, groesse)] ??= rastere(g * dichte, (c) {
@@ -270,6 +309,7 @@ class Kantenmaler {
   static double _ab(Kantenform f, double breit) => (switch (f.art) {
     Kantenart.schere => f.schnitte[1].$1 - breit * 0.45,
     Kantenart.lineal => f.punkte.first - breit * 0.4,
+    Kantenart.kranich => Kantenform.scharten.first - breit * 0.45,
     _ => 3.0,
   }).clamp(0, 60 - breit).toDouble();
 
@@ -354,7 +394,7 @@ class Kantenmaler {
       w
         ..moveTo(r.left + von * r.width, ecke)
         ..lineTo(r.left + bis * r.width, ecke);
-      for (var x = bis; x >= von; x -= f?.art == Kantenart.zacken ? 0.003 : 0.008) {
+      for (var x = bis; x >= von; x -= f != null && (f.art.zaehne || f.art.scharte || f.art.boegen || f.art.biss) ? 0.003 : 0.008) {
         w.lineTo(r.left + x * r.width, y0 + (f == null || x > getrennt ? 0 : f.tiefe(x * Kantenform.breit) * k));
       }
       return w..close();
@@ -433,7 +473,13 @@ class Kantenmaler {
     }
     if (f.art.pelz > 0) c.drawPath(w, _z(const Color(0xFFFFFFFF), (0.5 + 0.35 * f.art.pelz) * k));
     if (f.art.falte) c.drawPath(w.shift(Offset(0, -1.3 * k)), _z(const Color(0x66909088), 0.3 * k));
-    if (f.art == Kantenart.wasser) c.drawPath(w.shift(Offset(0, -0.8 * k)), _z(const Color(0x408FB4C8), 2.4 * k));
+    if (f.art == Kantenart.wasser || f.art.biss) c.drawPath(w.shift(Offset(0, -0.8 * k)), _z(f.art.biss ? const Color(0x336B5A38) : const Color(0x408FB4C8), 2.4 * k));
+    if (f.art.schuppen) {
+      final z = math.Random(4);
+      for (var x = von + 0.03; x < bis; x += 0.05 + z.nextDouble() * 0.07) {
+        schuppe(c, Offset(r.left + x * r.width, p.linie + f.tiefe(x * Kantenform.breit) * k - (0.6 + z.nextDouble() * 2.6) * k), 0.85 * k, z.nextDouble() * 6);
+      }
+    }
   }
 
   void _strichel(Canvas c, double ab) {
@@ -478,6 +524,25 @@ class Kantenmaler {
         case Kantenart.zacken:
           c.translate(-4, 1);
           zackenrad(c, 0, w: 0.2);
+        case Kantenart.kranich:
+          c
+            ..rotate(-0.1)
+            ..translate(5, 0);
+          kranich(c, 0.17);
+        case Kantenart.fisch:
+          c.translate(5, 0);
+          fischschere(c, 0.3);
+        case Kantenart.stick:
+          c
+            ..rotate(-0.2)
+            ..scale(0.92)
+            ..translate(4.4, 0);
+          stickschere(c, 0.24);
+        case Kantenart.gebiss:
+          c
+            ..translate(0, 0.2)
+            ..scale(0.92);
+          gebiss(c, 0.35);
       }
       c.restore();
     });
@@ -485,7 +550,9 @@ class Kantenmaler {
 
   /// Ein Werkzeug bei der Arbeit, [fort] Teile des Blattes weit.
   void arbeitet(Canvas c, Kantenart w, double fort, double t, {required bool zieht, double y = 0}) {
-    final o = p.punkt(fort) + Offset(0, y * p.mm), k = p.m * 1.05;
+    // Die Scharte hüpft: Da springt die ganze Schere.
+    final hopst = w.scharte ? Kantenform.scharten.map((s) => math.exp(-math.pow((fort * Kantenform.breit - s - 0.6) / 1.3, 2))).reduce(math.max).toDouble() : 0.0;
+    final o = p.punkt(fort) + Offset(0, y * p.mm - hopst * 1.3 * p.m), k = p.m * 1.05;
     if (w == Kantenart.lineal) {
       c
         ..save()
@@ -514,8 +581,146 @@ class Kantenmaler {
         pinsel(c, w: 0.8);
       case Kantenart.zacken:
         zackenrad(c, fort * 40, w: 0.7);
+      case Kantenart.kranich:
+        kranich(c, zieht ? 0.1 + 0.2 * math.sin(fort * 2 * math.pi).abs() : 0.28);
+      case Kantenart.fisch:
+        fischschere(c, zieht ? 0.12 + 0.24 * math.sin(fort * 4 * math.pi).abs() : 0.34);
+      case Kantenart.stick:
+        stickschere(c, zieht ? 0.1 + 0.26 * math.sin(fort * 18 * math.pi).abs() : 0.34);
+      case Kantenart.gebiss:
+        c.translate(-1.2, 0);
+        gebiss(c, zieht ? math.sin((fort * 3 + 0.5) * math.pi).abs() : 0.8);
     }
     c.restore();
+  }
+
+  /// Mr Cranes Schere: Der Schnabel schneidet, der Bauch ist das Gelenk, die Beine sind die Griffe.
+  static void kranich(Canvas c, double auf) {
+    final st = Stift(c, 91);
+    const gold = Color(0xFFD0A64C);
+    for (final v in const [1.0, -1.0]) {
+      c
+        ..save()
+        ..translate(-5.4, 0)
+        ..rotate(auf * v);
+      st
+        // Das Bein und die Zehen, durch die der Finger geht.
+        ..koerper(Path()..moveTo(0.2, 0.25 * v)..quadraticBezierTo(-1.6, 1.15 * v, -3, 0.95 * v)..lineTo(-3, 0.5 * v)..quadraticBezierTo(-1.4, 0.5 * v, 0, -0.35 * v)..close(), ton(gold, -0.16), h: 0.25, glanz: 0.45)
+        ..koerper(
+          Path()
+            ..fillType = PathFillType.evenOdd
+            ..addOval(Rect.fromCenter(center: Offset(-4.3, 1.2 * v), width: 3, height: 2.3))
+            ..addOval(Rect.fromCenter(center: Offset(-4.3, 1.2 * v), width: 1.9, height: 1.25)),
+          gold,
+          h: 0.35,
+          glanz: 0.5,
+        )
+        // Eine Hälfte vom Schnabel.
+        ..metall(Path()..moveTo(1.4, -0.55 * v)..quadraticBezierTo(4.4, -0.34 * v, 6.8, 0.05 * v)..lineTo(1.2, 0.22 * v)..close(), const Color(0xFFC9CDD0), h: 0.25);
+      if (v > 0) {
+        // Die Scharte.
+        st.strich(const Offset(5.1, -0.24), const Offset(5.25, 0.06), const Color(0xCC2A2A2E), 0.16);
+      }
+      c.restore();
+    }
+    st
+      ..koerper(Path()..moveTo(-7.8, 0.1)..quadraticBezierTo(-6.9, -1.6, -5.2, -1.15)..quadraticBezierTo(-4.2, -1.1, -3.6, -0.72)..quadraticBezierTo(-3.1, -0.3, -3.6, 0.1)..quadraticBezierTo(-4.6, 0.3, -5, 0.85)..quadraticBezierTo(-6.6, 1.3, -7.8, 0.1)..close(), gold, h: 0.4, glanz: 0.55)
+      ..kreis(const Offset(-3.95, -0.42), 0.2, const Color(0xFF3A2412));
+    for (var i = 0; i < 3; i++) {
+      st.linie(Path()..moveTo(-7.2 + i * 0.55, -0.5 + i * 0.05)..quadraticBezierTo(-6.6 + i * 0.5, 0.1, -6.9 + i * 0.55, 0.65), const Color(0x99704C18), 0.14);
+    }
+    st.metall(kreisPfad(const Offset(-5.4, 0), 0.32), const Color(0xFF9A7A34), h: 0.08);
+  }
+
+  /// Mrs Hobbs’ Schere für den Fisch: dicke Klingen mit Zähnen, dicke Griffe.
+  static void fischschere(Canvas c, double auf) {
+    final st = Stift(c, 92);
+    for (final v in const [1.0, -1.0]) {
+      c
+        ..save()
+        ..translate(-4.6, 0)
+        ..rotate(auf * v);
+      final klinge = Path()
+        ..moveTo(-1, -1.05 * v)
+        ..lineTo(1.6, -1.15 * v)
+        ..quadraticBezierTo(5, -0.9 * v, 6.1, 0.1 * v);
+      for (var i = 9; i >= 0; i--) {
+        klinge
+          ..lineTo(0.2 + i * 0.58, 0.34 * v)
+          ..lineTo(-0.1 + i * 0.58, 0.1 * v);
+      }
+      st
+        ..metall(klinge..close(), const Color(0xFF9FA8AE), h: 0.4)
+        ..koerper(
+          Path()
+            ..fillType = PathFillType.evenOdd
+            ..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(-4.1, 1.75 * v), width: 5.4, height: 2.9), const Radius.circular(1.45)))
+            ..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(-4.4, 1.8 * v), width: 3.7, height: 1.4), const Radius.circular(0.7))),
+          const Color(0xFF2E6E72),
+          h: 0.45,
+          glanz: 0.45,
+        );
+      c.restore();
+    }
+    st.metall(kreisPfad(const Offset(-4.6, 0), 0.75), const Color(0xFFB9A06A), h: 0.15);
+    schuppe(c, const Offset(-1.4, -0.9), 0.42, 1);
+    schuppe(c, const Offset(-3, 1.1), 0.36, 3);
+  }
+
+  /// Lady Constances Schere: kurze spitze Klingen, viel Schnörkel.
+  static void stickschere(Canvas c, double auf) {
+    final st = Stift(c, 93);
+    const silber = Color(0xFFD5D2C8);
+    for (final v in const [1.0, -1.0]) {
+      c
+        ..save()
+        ..translate(-3.6, 0)
+        ..rotate(auf * v);
+      st
+        ..metall(Path()..moveTo(-0.5, -0.5 * v)..quadraticBezierTo(2.4, -0.5 * v, 5, 0.04 * v)..lineTo(-0.4, 0.2 * v)..close(), const Color(0xFFC4CACF), h: 0.22)
+        ..linie(Path()..moveTo(0, 0)..cubicTo(-1.4, 0.1 * v, -1.2, 1.5 * v, -2.4, 0.9 * v)..cubicTo(-3.2, 0.4 * v, -2.2, -0.1 * v, -2, 0.6 * v), silber, 0.42)
+        ..koerper(
+          Path()
+            ..fillType = PathFillType.evenOdd
+            ..addOval(Rect.fromCenter(center: Offset(-4.1, 1.35 * v), width: 3.2, height: 2.6))
+            ..addOval(Rect.fromCenter(center: Offset(-4.1, 1.35 * v), width: 2.3, height: 1.7)),
+          silber,
+          h: 0.3,
+          glanz: 0.5,
+        )
+        ..kreis(Offset(-5.8, 1.5 * v), 0.3, silber);
+      c.restore();
+    }
+    st.koerper(kreisPfad(const Offset(-3.6, 0), 0.5), const Color(0xFF7FA6B4), h: 0.12, glanz: 0.6);
+  }
+
+  /// Zwei Reihen Zähne, [auf] sagt, wie weit der Mund offen ist.
+  static void gebiss(Canvas c, double auf) {
+    final st = Stift(c, 94);
+    for (final v in const [1.0, -1.0]) {
+      c
+        ..save()
+        ..translate(0, v * (0.25 + 1.5 * auf));
+      st.koerper(
+        Path()
+          ..moveTo(-4.4, 0.7 * v)
+          ..quadraticBezierTo(-4.3, 2.6 * v, 0, 2.7 * v)
+          ..quadraticBezierTo(4.3, 2.6 * v, 4.4, 0.7 * v)
+          ..quadraticBezierTo(0, 1.5 * v, -4.4, 0.7 * v)
+          ..close(),
+        const Color(0xFFDB9A8E),
+        h: 0.4,
+        glanz: 0.4,
+      );
+      const breit = [1.15, 1.25, 1.1, 1.35, 1.35, 1.1, 1.25, 1.15];
+      var x = -4.35;
+      for (final (i, b) in breit.indexed) {
+        final mitte = x + b / 2, lang = 1.5 + 0.35 * math.cos(mitte * 0.42) + (i == 2 || i == 5 ? 0.18 : 0), oben = 1.5 - 0.055 * mitte * mitte;
+        st.koerper(eckPfad(Offset(mitte, v * (oben - lang / 2)), b * 0.94, lang, 0.34), i == 5 && v < 0 ? const Color(0xFFE0B04A) : const Color(0xFFFAF4E4), h: 0.14, glanz: 0.5);
+        x += b;
+      }
+      c.restore();
+    }
   }
 
   static void schere(Canvas c, double auf) {

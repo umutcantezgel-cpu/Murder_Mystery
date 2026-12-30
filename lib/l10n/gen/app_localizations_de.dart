@@ -17239,6 +17239,50 @@ class LDe extends L {
   String get handgriff_kantenprobe_zacken => 'Zackenrad';
 
   @override
+  String get handgriff_kantenprobe_kranich => 'Kranichschere';
+
+  @override
+  String get handgriff_kantenprobe_fisch => 'Fischschere';
+
+  @override
+  String get handgriff_kantenprobe_stick => 'Stickschere';
+
+  @override
+  String get handgriff_kantenprobe_gebiss => 'Zähne';
+
+  @override
+  String get handgriff_kantenprobe_hatschuppen =>
+      'An deiner Kante kleben Schuppen. An der alten nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keineschuppen =>
+      'An der alten Kante kleben Schuppen. An deiner nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatbiss =>
+      'Deine Kante sieht abgebissen aus. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keinbiss =>
+      'Die alte Kante sieht abgebissen aus. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatboegen =>
+      'Deine Kante hat lauter kleine Bögen. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keineboegen =>
+      'Die alte Kante hat lauter kleine Bögen. Deine nicht.';
+
+  @override
+  String get handgriff_kantenprobe_hatscharte =>
+      'Deine Kante hüpft an einer Stelle. Die alte nicht.';
+
+  @override
+  String get handgriff_kantenprobe_keinescharte =>
+      'Die alte Kante ist gerade und hüpft an einer einzigen Stelle. Deine nicht.';
+
+  @override
   String get handgriff_kantenprobe_zuglatt =>
       'Deine Kante ist zu glatt. An der alten stehen Fasern hoch.';
 

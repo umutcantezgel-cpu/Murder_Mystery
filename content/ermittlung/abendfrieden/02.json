@@ -1489,11 +1489,9 @@
   },
   {
    "id": "r_streifen",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Zehn Minuten auf Papier",
-   "text": [
-    "Vier Stellen auf dem Streifen. Was war was? Du warst dabei."
-   ],
+   "text": [],
    "hilfen": [
     "Vor der Ruheprobe hat noch jemand geniest. Dann kam die Glocke.",
     "Nach vier Minuten hat die Feder gezuckt. Das hast du mit eigenen Augen gesehen."
@@ -1501,18 +1499,93 @@
    "geloest": [
     "Ein Zacken, sonst nichts. Kein Husten, kein Räuspern, kein Schritt. So still war dieser Verein noch nie."
    ],
-   "links": [
-    "Viel Gekritzel, dann ein großer Bogen",
-    "Winzige Wellen, ganz gleichmäßig",
-    "Ein einziger spitzer Zacken",
-    "Eine Linie, glatt wie mit dem Lineal gezogen"
-   ],
-   "rechts": [
-    "Kurz vor zehn, dann läutet die Glocke",
-    "Die ersten vier Minuten",
-    "Vier Minuten nach zehn",
-    "Der ganze Rest, bis Gisela klopft"
-   ]
+   "szene": {
+    "titel": "Zehn Minuten auf Papier",
+    "auftrag": "Was war was? Du warst dabei.",
+    "handgriff": "kurve",
+    "laerm": true,
+    "uhr": 22,
+    "von": -9,
+    "bis": 16,
+    "ruhig": 4.4,
+    "merkmale": [
+     {
+      "id": "gerede",
+      "art": "krakel",
+      "um": -8.8,
+      "lang": 6.2,
+      "tief": 0.24,
+      "gut": "Da haben noch alle geredet. Alle zugleich, und Rüdiger am lautesten."
+     },
+     {
+      "id": "niesen",
+      "art": "laut",
+      "form": "niesen",
+      "um": -2.1,
+      "lang": 1.1,
+      "tief": 0.42,
+      "name": "Hatschi",
+      "text": "„Wer niesen muss, niest jetzt.“ Einer hat gehorcht.",
+      "gut": "Erst holt die Linie Luft, dann stürzt sie ab. Gesundheit."
+     },
+     {
+      "id": "glocke",
+      "art": "laut",
+      "form": "glocke",
+      "um": -0.1,
+      "lang": 1.3,
+      "tief": 0.46,
+      "name": "Glocke",
+      "text": "Halm läutet. Ab jetzt ist Ruhe.",
+      "gut": "Ein großer Bogen, und dann schwingt er aus. Genau um zehn, auf die Minute."
+     },
+     {
+      "id": "wellen",
+      "art": "laut",
+      "form": "ruehren",
+      "um": 1.3,
+      "lang": 2.5,
+      "tief": 0.5,
+      "name": "Atem",
+      "text": "Die ersten vier Minuten. Hannes rührt, und alle atmen.",
+      "gut": "Winzige Wellen, ganz gleichmäßig. So klingt ein Verein, der sich Mühe gibt."
+     },
+     {
+      "id": "zacken",
+      "art": "laut",
+      "form": "zacken",
+      "um": 3.8,
+      "lang": 0.9,
+      "tief": 0.46,
+      "name": "Was war das?",
+      "text": "Einmal hat die Feder gezuckt. Gehört hast du nichts.",
+      "gut": "Ein einziger spitzer Zacken, um vier nach zehn. Kein Name dazu."
+     },
+     {
+      "id": "rest",
+      "art": "glatt",
+      "um": 5.1,
+      "lang": 8.4,
+      "name": "Stille",
+      "text": "Und jetzt der ganze Rest, bis Gisela klopft.",
+      "gut": "Eine Linie, glatt wie mit dem Lineal gezogen. Zehn Leute, und keiner macht einen Mucks."
+     },
+     {
+      "id": "klopfen",
+      "art": "laut",
+      "form": "klopfen",
+      "um": 14,
+      "lang": 0.9,
+      "tief": 0.5,
+      "gut": "Drei Zacken nebeneinander. Gisela klopft an die Glastür."
+     }
+    ],
+    "falsch": [
+     "Hier zittert die Feder nur ein wenig. Vielleicht ein Falter.",
+     "Nein. Aber sehr hübsch gezeichnet."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_kurz",

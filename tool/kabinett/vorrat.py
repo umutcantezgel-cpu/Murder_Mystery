@@ -1051,6 +1051,41 @@ AUFGABEN['querschnitt'] = dict(
     ],
 )
 
+AUFGABEN['kurve'] = dict(
+    titel=[['Die Nadel weiß alles', 'The needle knows'], ['Eine Linie erzählt', 'A line tells its story'], ['Rauf, runter, Kringel', 'Up, down, squiggle'], ['Der Streifen von gestern', 'Yesterday’s strip']],
+    auftrag=['Wann war es warm, wann kalt?', 'When was it warm, when cold?'],
+    auftraglaut=['Was hat die Feder gehört?', 'What did the pen hear?'],
+    hilfen=[['Oben steht das Neueste. Je weiter du ziehst, desto früher wird es.', 'The latest is at the top. The further you pull, the earlier it gets.'], ['Lies den Zettel laut vor. Dann hörst du, wie die Linie aussehen muss.', 'Read the slip aloud. Then you can hear what the line must look like.'], ['Zähl mit. Drei Handschuhe machen drei Dellen, dreimal Klopfen macht drei Zacken.', 'Count along. Three gloves make three dents, three knocks make three spikes.']],
+    ende=[['{A} hat den Streifen gerahmt. Er hängt jetzt neben dem Thermometer.', '{A} has framed the strip. It now hangs next to the thermometer.'], ['{A} dreht seitdem nur noch an der Heizung, wenn niemand hinsieht.', 'Since then {A} only touches the heating when nobody is looking.'], ['Die Nadel hat Feierabend. {A} hat ihr eine Decke gestrickt.', 'The needle is off duty. {A} has knitted it a blanket.']],
+    endelaut=[['{A} flüstert seitdem nur noch. Die Feder schreibt trotzdem mit.', 'Since then {A} only whispers. The pen writes it all down anyway.'], ['Das leiseste Geräusch war {A}. Und das war Absicht.', 'The quietest sound was {A}. And that was on purpose.'], ['{A} möchte den Streifen kaufen. Als Tapete.', '{A} would like to buy the strip. As wallpaper.']],
+    daneben=[['Hier hat die Nadel an nichts gedacht.', 'The needle was thinking of nothing here.'], ['Glatt wie frisch gebügelt.', 'As smooth as if freshly ironed.'], ['Hübsch, aber hier war nichts.', 'Pretty, but nothing happened here.'], ['Hier war nur Mittwoch.', 'This was just Wednesday.'], ['Das ist nur die Linie. Sie übt.', 'That is just the line. It is practising.']],
+    stillname=['Stille', 'Silence'],
+    still=[['Und wo war es am längsten still?', 'And where was it quiet for longest?'], ['Jetzt such die längste Pause.', 'Now look for the longest pause.']],
+    stillgut=[['Hier hätte man eine Feder fallen hören. Es fiel keine.', 'You could have heard a pin drop here. None did.'], ['So viel Ruhe. Man möchte sich hineinlegen.', 'So much quiet. You could lie down in it.']],
+    # Form, Schildchen, Zettel, Fund, Länge in Minuten
+    laut=[
+        ['glocke', ['Glocke', 'Bell'], ['Ein großer Gong. Er schwingt noch lange nach.', 'One great gong. It goes on humming for a long time.'], ['Ein Bogen, dann zittert er aus. Es gibt Essen.', 'One curve, then it trembles away. Dinner is served.'], 1.3],
+        ['klopfen', ['Klopfen', 'Knocking'], ['Dreimal klopfen, sehr höflich.', 'Three knocks, very polite.'], ['Drei Zacken, einer wie der andere. Sehr gut erzogen.', 'Three spikes, each like the last. Very well brought up.'], 0.9],
+        ['ruehren', ['Rühren', 'Stirring'], ['{A} rührt im Tee. Immer im Kreis.', '{A} stirs the tea. Round and round.'], ['Welle auf Welle, und alle gleich groß.', 'Wave upon wave, and all the same size.'], 2.2],
+        ['niesen', ['Hatschi', 'Atishoo'], ['Jemand holt Luft, sehr lange. Und dann.', 'Somebody breathes in, for a very long time. And then.'], ['Erst holt die Linie Luft, dann stürzt sie ab. Gesundheit.', 'First the line takes a breath, then it comes crashing down. Bless you.'], 1.1],
+        ['muenze', ['Münze', 'Coin'], ['Eine Münze tanzt auf dem Tisch, immer schneller, immer leiser.', 'A coin dances on the table, faster and faster, softer and softer.'], ['Die Zacken rücken zusammen, und dann liegt sie. Zahl.', 'The spikes close up, and then it lies still. Tails.'], 1.4],
+        ['kichern', ['Kichern', 'Giggling'], ['Jemand kichert und hält sich dann den Mund zu.', 'Somebody giggles and then covers their mouth.'], ['Lauter kleine Hügel. Am Ende sind sie kaum noch zu sehen.', 'Nothing but little hills. By the end you can hardly see them.'], 1.4],
+        ['plumps', ['Plumps', 'Thud'], ['Etwas Schweres fällt auf etwas Weiches. Einmal.', 'Something heavy falls on something soft. Once.'], ['Ein runder Berg und ein rundes Tal. Es war der Sessel.', 'One round hill and one round valley. It was the armchair.'], 1.2],
+        ['quietschen', ['Tür', 'Door'], ['Eine Tür geht langsam auf und wird dabei immer höher.', 'A door opens slowly, getting higher and higher as it goes.'], ['Die Wellen werden immer enger. Öl wäre auch eine Lösung.', 'The waves get tighter and tighter. Oil would be another solution.'], 1.6],
+        ['scheppern', ['Topf', 'Pot'], ['In der Küche fällt der ganze Stapel um. Auf einen Schlag.', 'In the kitchen the whole pile comes down. All in one go.'], ['Sofort sehr laut, und dann rollt noch lange ein Deckel.', 'Very loud at once, and then a lid goes on rolling for ages.'], 1.5],
+    ],
+    # Was die Nadel tut, Schildchen, Zettel, Fund, Länge in Stunden, wie tief
+    warm=[
+        ['dellen2', ['Socken', 'Socks'], ['Zwei nasse Socken auf dem Heizkörper, eine nach der anderen.', 'Two wet socks on the radiator, one after the other.'], ['Zwei kleine Dellen. Jetzt sind sie trocken und riechen nach Heizung.', 'Two little dents. Now they are dry and smell of radiator.'], 0.9, 0.18],
+        ['dellen3', ['Fenster', 'Window'], ['Dreimal kurz gelüftet. Wegen der Zwiebeln.', 'Aired the room three times, briefly. Because of the onions.'], ['Drei Dellen. Die Zwiebeln haben gewonnen.', 'Three dents. The onions won.'], 1.3, 0.2],
+        ['dellen5', ['Katze', 'Cat'], ['Die Katze wollte hinaus. Und herein. Fünfmal.', 'The cat wanted to go out. And in. Five times.'], ['Fünf Dellen, eine für jede Meinung.', 'Five dents, one for each opinion.'], 2, 0.18],
+        ['tal', ['Haustür', 'Front door'], ['{A} verabschiedet sich an der offenen Tür. Das dauert.', '{A} says goodbye at the open door. It takes a while.'], ['Breit und flach, wie ein langer Abschied.', 'Broad and flat, like a long goodbye.'], 1, 0.22],
+        ['krakel', ['Staubtuch', 'Duster'], ['{A} hat das Kästchen abgestaubt.', '{A} dusted the little box.'], ['So sieht es aus, wenn eine Nadel kitzlig ist.', 'This is what it looks like when a needle is ticklish.'], 0.6, 0.17],
+        ['stufe', ['Heizung aus', 'Heating off'], ['Jemand dreht die Heizung zurück. Aus Sparsamkeit.', 'Somebody turns the heating down. To save money.'], ['Eine Stufe hinunter, und dort bleibt es auch.', 'One step down, and there it stays.'], 0.4, 0.13],
+        ['absturz', ['Keller', 'Cellar'], ['Jemand hat die Kellertür aufgerissen und schnell wieder zugemacht.', 'Somebody flung open the cellar door and quickly shut it again.'], ['Steil hinunter, steil hinauf. Im Keller war es wohl nicht schön.', 'Straight down, straight up. The cellar can’t have been nice.'], 0.35, 0.34],
+    ],
+)
+
 AUFGABEN['nachtragen'] = dict(
     titel=[['Drei Punkte', 'Dot dot dot'], ['Halb gehört', 'Half heard'], ['So war das nicht gemeint', 'That isn’t what I meant'], ['Fortsetzung folgt', 'To be continued']],
     auftrag=['Schreib auf, was gemeint war.', 'Write down what was meant.'],

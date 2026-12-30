@@ -23,6 +23,7 @@ import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/kurve_spiel.dart';
 import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
@@ -370,6 +371,25 @@ void main() {
       expect((s.fertig, s.fehler), (true, 0), reason: grund);
     }
     expect(horchen, greaterThan(5), reason: 'Manchmal ist es stockdunkel.');
+    for (final (stufe, saat, szene) in alle('kurve')) {
+      final s = KurvenSpiel(szene), grund = '$stufe $saat';
+      expect(s.gesucht, hasLength(const [3, 4, 4, 5, 6][stufe - 1] + (s.laerm && stufe > 1 ? 1 : 0)), reason: grund);
+      expect({for (final m in s.gesucht) m.name}, hasLength(s.gesucht.length), reason: grund);
+      final reihe = [...s.merkmale]..sort((a, b) => a.um.compareTo(b.um));
+      for (final (i, m) in reihe.indexed) {
+        expect(m.um, greaterThanOrEqualTo(s.von), reason: grund);
+        expect(m.um + m.lang, lessThanOrEqualTo(s.bis), reason: grund);
+        if (i > 0) expect(m.um, greaterThan(reihe[i - 1].um + reihe[i - 1].lang + 0.1), reason: 'Nichts liegt übereinander. $grund');
+        // Was gesucht wird, sieht man auch. Und wo es still war, sieht man nichts.
+        final werte = [for (var h = m.um; h < m.um + m.lang; h += 0.002) s.wert(h)], hub = werte.reduce(math.max) - werte.reduce(math.min);
+        expect(hub, m.art == Kurvenart.glatt ? lessThan(0.01) : greaterThan(0.1), reason: '${m.name} $grund');
+        expect(werte.every((w) => w > 0.04 && w < 0.96), isTrue, reason: '${m.name} $grund');
+      }
+      for (final m in s.gesucht) {
+        expect(s.stecke(m.mitte), Kurvenereignis.gefunden, reason: '${m.name} $grund');
+      }
+      expect(s.geschafft, isTrue);
+    }
     for (final (stufe, saat, szene) in alle('nachtragen')) {
       final s = NachtragenSpiel(szene), grund = '$stufe $saat';
       expect(s.saetze, hasLength(const [3, 4, 4, 5, 6][stufe - 1]), reason: grund);
