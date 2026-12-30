@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../ermittlung/kapitel.dart';
 import '../../klang/kapitelstimme.dart';
+import '../../klang/regie.dart' hide Augenblick;
 import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
@@ -49,9 +50,11 @@ class Ankunft extends StatefulWidget {
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.
   static Ankunftsbild? zu(BuildContext context, Kapitel k, LookDef look) {
     if (!an || MBewegung.ruhig(context) || MediaQuery.accessibleNavigationOf(context)) return null;
-    final bild = _bilder[k.id]?.call(look);
+    final bild = _bilder.containsKey(k.id) ? neu(k.id, look) : null;
     return bild?.zeilen == k.vorspann.length ? bild : null;
   }
+
+  static Ankunftsbild neu(String kapitel, LookDef look) => _bilder[kapitel]!(look);
 
   /// Kapitel mit einer Ankunft.
   static Iterable<String> get kapitelMit => _bilder.keys;
@@ -102,6 +105,7 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
+    Musikregie.instanz.spielteil(this, null);
     _uhr.dispose();
     _stimme?.dispose();
     stand.dispose();
@@ -111,7 +115,14 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
 
   // ------------------------------------------------------------------ Ablauf
 
+  /// Das Stück des Falls, und mit jedem Augenblick wächst seine zweite Spur.
+  void _musik() => Musikregie.instanz.spielteil(
+    this,
+    ankunftKlang(widget.kapitel.id.replaceFirst(RegExp(r'_\d+$'), ''), widget.bild.atmo[math.min(stand.i, widget.bild.atmo.length - 1)], stand.i / _ablauf.length),
+  );
+
   void _fangAn() {
+    _musik();
     _jetzt.klang?.call();
     if (_jetzt.zeile case final z?) {
       final text = widget.kapitel.vorspann[z].text, s = _stimme!;
@@ -281,9 +292,7 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
     widget.bild
       ..l = l
       ..saetze = [for (final z in widget.kapitel.vorspann) z.text];
-    return SpielMusik(
-      ort: 'ankunft:${widget.kapitel.id.split('_').first}',
-      child: MZurueck(
+    return MZurueck(
         onZurueck: widget.onRaus,
         child: Focus(
           focusNode: _hier,
@@ -339,7 +348,6 @@ class AnkunftState extends State<Ankunft> with SingleTickerProviderStateMixin {
             ),
           ),
         ),
-      ),
     );
   }
 

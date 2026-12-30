@@ -18,6 +18,9 @@ class AnkunftAbendfrieden extends Ankunftsbild {
   static const _buero = 0, _mappe = 1, _weg = 2, _hut = 3, _tor = 4;
 
   @override
+  List<String> get atmo => const ['atmo_buero', 'atmo_gartenfrueh', 'atmo_garten'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 0.4, klang: () => Klang.instanz.spiele('ding_buch', laut: 0.6, nach: const Duration(milliseconds: 3300))),
     Augenblick(

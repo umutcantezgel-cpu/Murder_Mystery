@@ -17,6 +17,9 @@ class AnkunftSendeschluss extends Ankunftsbild {
   static const _tal = 0, _fahrt = 1, _rat = 2, _stuhl = 3;
 
   @override
+  List<String> get atmo => const ['atmo_wind', 'atmo_mast', 'atmo_studio'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(
       zeile: 0,

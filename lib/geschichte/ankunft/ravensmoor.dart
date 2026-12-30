@@ -18,6 +18,9 @@ class AnkunftRavensmoor extends Ankunftsbild {
   static const _bitten = 1, _karte = 3, _hinten = 4, _scheibe = 5, _bruecke = 6;
 
   @override
+  List<String> get atmo => const ['atmo_moor'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 0.5, klang: () => Klang.instanz.einmal('szene_hufe', laut: 0.5)),
     Augenblick(

@@ -18,6 +18,9 @@ class AnkunftSiegel extends Ankunftsbild {
   static const _hitze = 0, _berlin = 1, _prospekt = 2, _sieben = 3, _brand = 4, _tuer = 5;
 
   @override
+  List<String> get atmo => const ['atmo_wueste', 'atmo_regen', 'atmo_regen', 'atmo_grabung', 'atmo_grabung', 'atmo_wueste'];
+
+  @override
   late final List<Augenblick> ablauf = [
     const Augenblick(zeile: 0, nach: 0.9, schnitt: true),
     Augenblick(zeile: 1, nach: 0.4, klang: () => Klang.instanz.spiele('ding_buch', laut: 0.5)),

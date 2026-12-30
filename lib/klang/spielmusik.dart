@@ -75,6 +75,9 @@ const bunteKulisse = 'bunterabend:kulisse';
 /// Der Auftakt der großen Geschichte: allein im Regen, mit einem Karton im Arm.
 const auftaktImRegen = 'geschichte:auftakt';
 
+/// Die Ankunft in einem Fall: sein eigenes Stück, dessen zweite Spur mit [weit] (0 bis 1) dazukommt.
+Klangbild ankunftKlang(String reihe, String atmosphaere, double weit) => Klangbild(musik: reihe, zweispurig: true, pegel: 0.6, spannung: 0.5 * weit, atmosphaere: atmosphaere, ortGilt: true);
+
 /// Im Haus Unruh, solange die Uhr läuft: ganz leise, denn alle müssen reden. Wie weit die Zeit
 /// drängt, sagt [Musikregie.spieldruck].
 const unruhAmSchrank = 'unruh:schrank';

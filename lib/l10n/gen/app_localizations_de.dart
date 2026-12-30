@@ -24621,4 +24621,8 @@ class LDe extends L {
 
   @override
   String get ankunft_af_betrag => '9,90';
+
+  @override
+  String get vog_tag_text =>
+      'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
 }

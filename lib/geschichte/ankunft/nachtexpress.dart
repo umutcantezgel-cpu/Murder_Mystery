@@ -17,6 +17,9 @@ class AnkunftNachtexpress extends Ankunftsbild {
   static const _warten = 0, _paris = 1, _zug = 2, _leer = 3;
 
   @override
+  List<String> get atmo => const ['atmo_bahnsteig'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(
       zeile: 0,

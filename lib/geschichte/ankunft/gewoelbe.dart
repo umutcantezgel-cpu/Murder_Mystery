@@ -18,6 +18,9 @@ class AnkunftGewoelbe extends Ankunftsbild {
   static const _steigen = 0, _freunde = 1, _zettel = 2, _tor = 3;
 
   @override
+  List<String> get atmo => const ['atmo_wind'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(
       zeile: 0,

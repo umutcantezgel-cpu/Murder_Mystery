@@ -24548,4 +24548,8 @@ class LEn extends L {
 
   @override
   String get ankunft_af_betrag => '9.90';
+
+  @override
+  String get vog_tag_text =>
+      'A flight across Europe. Today everyone gets the same board.';
 }

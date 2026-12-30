@@ -825,8 +825,8 @@ class MetaStore extends ChangeNotifier {
   /// Der Abreißkalender: abgerissene Blätter und was aus den Fundstücken wurde.
   Kalenderstand get kalender => Kalenderstand(switch (_get('kalender')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('kalender', jsonEncode(stand));
-      notifyListeners();
-    });
+    notifyListeners();
+  });
 
   /// „Vogelfrei“: Winterabende, Brett des Tages und eine unterbrochene Partie.
   Vogelstand get vogelfrei => Vogelstand(switch (_get('vogelfrei')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {

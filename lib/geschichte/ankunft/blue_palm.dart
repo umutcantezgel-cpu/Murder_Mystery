@@ -17,6 +17,9 @@ class AnkunftBluePalm extends Ankunftsbild {
   static const _strasse = 0, _rezept = 1, _koffer = 2, _schild = 3;
 
   @override
+  List<String> get atmo => const ['atmo_pool', 'atmo_pool', 'atmo_pool', 'atmo_neon'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(
       zeile: 0,

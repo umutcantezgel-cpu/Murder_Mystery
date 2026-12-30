@@ -39415,6 +39415,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'9,90'**
   String get ankunft_af_betrag;
+
+  /// No description provided for @vog_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.'**
+  String get vog_tag_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

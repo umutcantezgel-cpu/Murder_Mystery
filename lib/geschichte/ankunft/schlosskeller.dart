@@ -21,6 +21,9 @@ class AnkunftSchlosskeller extends Ankunftsbild {
   static const _dann = 1.7;
 
   @override
+  List<String> get atmo => const ['atmo_buero', 'atmo_buero', 'atmo_fest'];
+
+  @override
   late final List<Augenblick> ablauf = [
     Augenblick(
       zeile: 0,

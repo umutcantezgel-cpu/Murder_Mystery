@@ -138,6 +138,9 @@ abstract class Ankunftsbild {
 
   List<Augenblick> get ablauf;
 
+  /// Was man vom Ort hört, je Augenblick. Der letzte Eintrag gilt für alle, die danach kommen.
+  List<String> get atmo;
+
   /// Zeichnet das ganze Bild. [s] ist die ganze Seite; unten liegt der Text darüber.
   void male(Canvas c, Size s, Ankunftsstand a);
 
