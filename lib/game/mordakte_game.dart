@@ -36,6 +36,7 @@ import 'standfelder.dart';
 import 'standfiguren.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
+import 'scene/menge.dart';
 import 'scene/morgensonne.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
@@ -2886,6 +2887,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
     // 0) bis 3) Kulisse, Böden, Bodendekor und tiefensortierte Objekte
     _blendeObjekte(scene, cull);
+    _stelleMenge(scene);
     final dinge = _bewegteDinge(canvas, scene, cv, cull);
     if (!identical(_sonne?.scene, sonnig ? scene : null)) {
       // Mit der Sonne wechseln die Schatten auf dem Boden.
@@ -4303,6 +4305,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Zustand eines Objekts im Standbild; `null`, solange er sich ändert.
   int? _standVon(StaticDrawable d) {
+    if (d.mensch != null) return d.fort ? 1 : 0;
     if (_ruettelnBei(d.x, d.y) != 0) return null;
     var stand = 0;
     if (Schonung.an && d.alpha < 0.99) {
@@ -4480,6 +4483,18 @@ class MordakteGame extends Game with KeyboardEvents {
     return je.values;
   }
 
+  /// Kommen viele Leute oder gehen sie, stehen sie ab jetzt am Ort. Auf wessen Stuhl man sich selbst setzt, der steht auf.
+  void _stelleMenge(StaticScene scene) {
+    final soll = session is SzenenMenge ? (session as SzenenMenge).menge : const <Mensch>[];
+    if (!identical(soll, scene.menge)) {
+      final felder = scene.setzeMenge(soll);
+      _standbild?.anderes(felder);
+    }
+    for (final d in scene.leute) {
+      d.fort = (_px - d.mensch!.x).abs() < 0.5 && (_py - d.mensch!.y).abs() < 0.5;
+    }
+  }
+
   /// Alles, was sich zwischen den stehenden Objekten bewegt, mit Tiefe und Feld.
   List<_Ding> _bewegteDinge(Canvas c, StaticScene scene, CaseView? cv, Rect cull) {
     final s = scene.scenario;
@@ -4621,6 +4636,19 @@ class MordakteGame extends Game with KeyboardEvents {
       final ruhe = _ext?.ruheAnimation == true && (tr.move < 0.3 || _strasse?.tutGerade(n.id) == 'tanz') ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
+      // Wer schwimmt, zieht seine Bahnen durch das ganze Becken, und nur der Kopf schaut heraus.
+      if (tat == Taetigkeit.schwimmen) {
+        if (scene.becken.where((b) => b.tiefe(tr.x, tr.y) > 0).firstOrNull?.bahn(_time) case (:final ort, blick: final wohin, :final zug)?) {
+          final p = Iso.toScreen(ort.dx, ort.dy);
+          items.add((
+            tiefe: ort.dx + ort.dy,
+            rang: 2,
+            feld: Rect.fromLTRB(p.dx - 52, p.dy - 44, p.dx + 52, p.dy + 36),
+            malen: (c) => Becken.schwimmt(c, p, wohin, zug, _time, () => _fig.standing(c, p, look, facing: wohin, shadow: false)),
+          ));
+          continue;
+        }
+      }
       final liegt = _haltungen[n.id]?.liegt ?? 0;
       if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick, ruht: tr.move < 0.02);
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
@@ -4667,7 +4695,7 @@ class MordakteGame extends Game with KeyboardEvents {
           Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) {
                 _fig.standing(c, o, look,
                     shadow: !zugedeckt, hocke: hocke, facing: zugedeckt ? math.pi / 4 : blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
-                if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time);
+                if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time, klein: look.build == 'child');
               }));
           if (deutlich < 1) c.restore();
         })),
@@ -4895,7 +4923,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// [ruhig]: fürs Standbild, ohne alles, was sich regt. Verblasst wird dort nur im Browser.
   void _drawStatic(Canvas c, StaticDrawable d, StaticScene scene, {bool ruhig = false}) {
-    if (d.picture == null) return;
+    if (d.picture == null || d.fort) return;
     final faded = (!ruhig || Schonung.an) && d.alpha < 0.99;
     if (faded) {
       c.saveLayer(d.feld, Paint()..color = Color.fromRGBO(0, 0, 0, d.alpha));

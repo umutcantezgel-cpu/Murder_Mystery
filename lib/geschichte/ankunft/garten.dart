@@ -29,7 +29,7 @@ abstract final class Garten {
   static final alle = [hannes, hilde, walter, swantje, tarek, gisela, ruediger, jutta];
 
   /// Alles, was in einem Satz in Anführungszeichen steht, der Reihe nach.
-  static List<String> zitate(String satz) => [for (final z in RegExp('[„“](.+?)[“”]').allMatches(satz)) z.group(1)!];
+  static List<String> zitate(String satz) => [for (final z in RegExp('[„“](.+?),?[“”]').allMatches(satz)) z.group(1)!];
 
   /// Dein Strohhut, als `hutDafuer`.
   static void strohhut(Canvas c) => c

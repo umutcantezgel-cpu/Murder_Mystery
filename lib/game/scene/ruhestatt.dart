@@ -51,10 +51,12 @@ abstract final class RuhestattMaler {
 
   /// Eine karierte Wolldecke bis zur Brust für alle, die nur schlafen: Sie hebt und senkt sich mit dem Atem.
   /// Gemalt wird im gekippten Bild der liegenden Figur mit den Füßen bei [o].
-  static void zudecken(Canvas c, Offset o, int welche, double t) {
+  static void zudecken(Canvas c, Offset o, int welche, double t, {bool klein = false}) {
     final f = _wolle[welche % _wolle.length], atem = math.sin(t * 1.2) * 0.7;
     c.save();
     c.translate(o.dx, o.dy);
+    // Kindern reicht sie sonst bis über die Nase.
+    if (klein) c.scale(0.92, 0.74);
     final form = Path()
       ..moveTo(12.5 + atem, -37)
       ..cubicTo(14.5 + atem, -26, 11.5, -14, 11, -4)

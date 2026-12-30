@@ -129,7 +129,7 @@ const ansichten = [
   ['48-ankunft', '#/ermittlung/geschichte/24', 11000, ['e', 1900, 'e', 1900, 'e', 1900, 'e', 1900, 'e', 2600, 'e', 2600, 'e', 2600, 'e', 2600, 'e', 3200], fertig],
   // Vorgespräch überspringen, das erste Blatt aufs Pult, dann spielt das Walzenklavier von selbst.
   ['38-stummfilm', '#/stummfilm?los=1', 14000, [[1748, 1018], 3500, '1', 24000], { ...fertig, stummfilm: { selbst: true, filme: 1 } }],
-  ['47-karte-maskenball', abend('maskenball', 'entscheidungen'), 24000, karte],
+  ['49-karte-maskenball', abend('maskenball', 'entscheidungen'), 24000, karte],
 ];
 
 const nur = process.argv.slice(2);

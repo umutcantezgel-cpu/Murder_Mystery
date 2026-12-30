@@ -2517,6 +2517,12 @@ def main():
         ziel.parent.mkdir(parents=True, exist_ok=True)
         schreibe(ziel, json.dumps(k, ensure_ascii=False, indent=1) + '\n')
         gebaut[id_] = k
+    # Steht eine Tafel nicht in felder.json, bleibt das Kapitel auf Englisch stumm deutsch.
+    bekannt = json.loads((TAFELN.parent / 'felder.json').read_text(encoding='utf-8'))['tafeln'][TAFELN.name]
+    for a in tafeln:
+        if f'ermittlung_{a}' not in bekannt:
+            schlecht += 1
+            print(f'content/sprachen/felder.json: „ermittlung_{a}“ fehlt unter tafeln.{TAFELN.name}')
     for a, t in tafeln.items():
         schreibe(TAFELN / f'ermittlung_{a}.json', json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n')
     # Das Rätselkabinett zählt und nennt die Rätsel, ohne ein Kapitel zu lesen: Kennung, Art, Titel. Gänge laufen in der

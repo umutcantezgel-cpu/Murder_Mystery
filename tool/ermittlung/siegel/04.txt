@@ -292,7 +292,7 @@ Das Telegramm steckte im Futter eines Huts, den Adelheid nur donnerstags trägt.
 
 // ---------------------------------------------------------------- Die Arbeiter
 
-@ereignis e_arbeiter wenn=raetsel:r_koffer zu=26.5/5.5
+@ereignis e_arbeiter wenn=raetsel:r_koffer zu=28.3/4.5
 # Sechzig
 = Sixty
 Draußen ist es still geworden. Es ist die Art Stille, die viele Leute zusammen machen.

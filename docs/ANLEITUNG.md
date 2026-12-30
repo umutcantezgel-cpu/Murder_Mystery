@@ -133,7 +133,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
 - **Partyspiele**: **Die Stammrunde**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
-  Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
+  Unruh**, **Einbruch rückwärts**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
 Zeit habt und worauf ihr Lust habt. Dann legt sie drei Eintrittskarten hin. Reißt eine an der Lochreihe ab, und das Spiel
@@ -190,9 +190,9 @@ Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kur
 Beim allerersten Mal gehst du selbst hin: im Regen die Straße entlang (gedrückt halten, **D**, Pfeil nach rechts oder
 **Losgehen**), öffnest vor dem Schaufenster den Brief und läutest an der Tür. **Überspringen** führt gleich ins Büro.
 
-Auch jeder der acht Fälle beginnt damit, dass du ankommst: Du bittest das Moor höflich um deine Kutsche, wartest drei
-Stunden auf den Nachtexpress oder fährst mit der Materialseilbahn durch den Eisregen. Der Knopf unten sagt, was zu tun
-ist, am Rechner reicht dafür die Taste **E**. Wer nur zusehen will, kommt auch so an. Wenn Bewegung reduziert ist, liest
+Auch jedes andere Kapitel beginnt damit, dass du selbst etwas tust: Du bittest das Moor höflich um deine Kutsche, wartest
+drei Stunden auf den Nachtexpress, zählst sechzig kleine Hände an einer warmen Wand oder zündest im leeren Saal die Kerzen
+an. Der Knopf unten sagt, was zu tun ist, am Rechner reicht dafür die Taste **E**. Wer nur zusehen will, kommt auch so an. Wenn Bewegung reduziert ist, liest
 du stattdessen den Anfang.
 
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
@@ -350,6 +350,12 @@ verklemmen den Schrank. So geht es los:
 
 In jedem der 24 Schränke liegt ein zerrissener Brief. Wer am Schrank stand, liest Anselms Hälfte, wer das Handbuch hatte,
 Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank des Tages**, der für alle derselbe ist.
+
+**Einbruch rückwärts:** Großmutter Dietrich war früher Einbrecherin. Jetzt wird sie achtzig und möchte alles
+zurückbringen, ohne dass es jemand merkt. Ihr steigt also nachts ein und stellt etwas hin. In jedem Zimmer sieht jede Person
+nur ihre eigene Hälfte, deshalb müsst ihr reden. Zwei bis vier Leute spielen jeder am eigenen Gerät, allein hilft dir Oma
+am Funkgerät. Es gibt zwölf Nächte mit einer Geschichte, jeden Tag einen neuen Auftrag und für freie Abende das **freie
+Haus** in vier Stufen. Verlieren könnt ihr nicht, nur aufwecken.
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
