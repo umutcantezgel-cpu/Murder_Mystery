@@ -1,0 +1,238 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Gemeinsame Zeitleiste vom Nachmittag bis nach dem Sonnentanz. Sie ist in allen Pfaden gleich; was beim Tanz je Pfad anders ist, steht in den Beobachtungen mit pfade.",
+  "eintraege": [
+    {
+      "id": "z_brief",
+      "zeit": "11:00",
+      "ort": "am_cembalo",
+      "wer": [
+        "aurora"
+      ],
+      "text": "Aurora liest noch einmal ihre Einladung. Darin steht: „Morgen bin ich kein Graf mehr.“ Sie hält es für einen Karnevalsscherz.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_gold",
+      "zeit": "15:00",
+      "ort": "am_werktisch",
+      "wer": [
+        "fiammetta",
+        "tazio"
+      ],
+      "text": "Fiammetta vergoldet die Sonnenmaske des Grafen frisch. Sie warnt Tazio: „Nicht anfassen, das färbt bis Mitternacht ab.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kiste",
+      "zeit": "16:10",
+      "ort": "an_der_seekiste",
+      "wer": [
+        "nico",
+        "eusebio"
+      ],
+      "text": "Eusebio will Nicos Seekiste zur Seite schieben. Nico setzt sich darauf und bleibt eine halbe Stunde sitzen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_puder",
+      "zeit": "17:20",
+      "ort": "in_der_ankleide",
+      "wer": [
+        "bettina",
+        "oreste"
+      ],
+      "text": "Bettina pudert die Perücken. Ab jetzt folgen dem Doktor drei Tauben.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_flut",
+      "zeit": "18:00",
+      "ort": "am_wassertor",
+      "wer": [
+        "nico",
+        "eusebio"
+      ],
+      "text": "Das Wasser im Kanal steigt. Nico zieht die letzte Gondel ins Bootshaus und schließt das Wassertor.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_ansage",
+      "zeit": "19:05",
+      "ort": "am_eingang",
+      "wer": [
+        "eusebio"
+      ],
+      "text": "Eusebio meldet die Stehlampe als Herzogin von Parma an.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_schnabel",
+      "zeit": "20:05",
+      "ort": "im_speisesaal",
+      "wer": [
+        "oreste"
+      ],
+      "text": "Der Doktor hat eine Nudel im Schnabel.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rede",
+      "zeit": "20:15",
+      "ort": "an_der_langen_tafel",
+      "wer": [
+        "alle"
+      ],
+      "text": "Beim Essen klopft der Graf auf sein kleines rotes Büchlein. Er sagt: „Um Mitternacht nehme ich meine Maske ab. Und zwar die richtige. Dann ist für alle hier Aschermittwoch.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_loewe",
+      "zeit": "20:45",
+      "ort": "an_der_spieluhr",
+      "wer": [
+        "ginevra"
+      ],
+      "text": "Ginevra geht im Ballsaal an der großen Spieluhr vorbei. Der silberne Löwe sitzt noch obendrauf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kerze",
+      "zeit": "21:00",
+      "ort": "am_lesesessel",
+      "wer": [
+        "leone",
+        "eusebio"
+      ],
+      "text": "Der Graf zieht sich in die Bibliothek zurück. Eusebio zündet ihm die Stundenkerze an. An ihren Strichen sieht man, wie spät es ist.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_umgefallen",
+      "zeit": "21:20",
+      "ort": "am_lesesessel",
+      "wer": [
+        "leone"
+      ],
+      "text": "In der Bibliothek fällt die Stundenkerze um und geht aus. Zwanzig Minuten sind bis dahin abgebrannt.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_plaetze_1",
+      "zeit": "21:26",
+      "ort": "im_speisesaal",
+      "wer": [
+        "tazio",
+        "bettina"
+      ],
+      "text": "Alle setzen dieselbe weiße Maske auf und ziehen denselben schwarzen Umhang an. Tazio und Bettina gehen auf ihre Plätze im Speisesaal.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_plaetze_2",
+      "zeit": "21:26",
+      "ort": "am_werktisch",
+      "wer": [
+        "fiammetta",
+        "oreste"
+      ],
+      "text": "Fiammetta und der Doktor stellen sich in der Maskenwerkstatt auf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_plaetze_3",
+      "zeit": "21:27",
+      "ort": "am_wassertor",
+      "wer": [
+        "nico",
+        "eusebio"
+      ],
+      "text": "Nico und Eusebio stellen sich unten in der Wasserhalle auf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_plaetze_4",
+      "zeit": "21:28",
+      "ort": "am_cembalo",
+      "wer": [
+        "ginevra",
+        "aurora"
+      ],
+      "text": "Ginevra und Aurora stellen sich im Musikzimmer auf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_tanz",
+      "zeit": "21:30",
+      "ort": "im_ballsaal",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die große Spieluhr beginnt. Jetzt gilt der Brauch des Hauses: Alle stehen still wie Statuen, und keiner spricht. Nur die goldene Sonne tanzt, einmal durch jedes Zimmer.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_ende",
+      "zeit": "21:50",
+      "ort": "im_ballsaal",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die Spieluhr verstummt. Die goldene Sonne verbeugt sich und verschwindet hinter der Spiegeltür. Zwanzig Minuten hat sie getanzt.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_raeumen",
+      "zeit": "21:52",
+      "ort": "an_den_gondeln",
+      "wer": [
+        "nico",
+        "tazio",
+        "fiammetta",
+        "ginevra"
+      ],
+      "text": "Alle machen sich nützlich. Nico und Tazio binden im Bootshaus die Gondeln höher. Fiammetta räumt in der Werkstatt die Gipsköpfe um, Ginevra klebt an ihrem Puppentheater.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_suche",
+      "zeit": "22:00",
+      "ort": "im_speisesaal",
+      "wer": [
+        "alle"
+      ],
+      "text": "Der Graf kommt nicht zu den Krapfen. Dabei hat er sie selbst bestellt, dreißig Stück, alle für sich.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_fund",
+      "zeit": "22:05",
+      "ort": "am_lesesessel",
+      "wer": [
+        "eusebio"
+      ],
+      "text": "Eusebio öffnet die Tür zur Bibliothek. Der Graf sitzt in seinem Sessel, in Hausschuhen. Er ist tot, und sein rotes Büchlein ist weg.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_mantel",
+      "zeit": "22:10",
+      "ort": "im_dienergang",
+      "wer": [
+        "fiammetta"
+      ],
+      "text": "Hinter der Spiegeltür liegen die goldene Maske und der goldene Mantel auf dem Boden. Es steckt niemand mehr darin.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_anruf",
+      "zeit": "22:35",
+      "ort": "am_wassertor",
+      "wer": [
+        "alle"
+      ],
+      "text": "Vom anderen Ufer ruft jemand durch ein Sprachrohr. Es sind die Herren der Nacht. Vor Sonnenaufgang legt hier kein Boot mehr an.",
+      "pfade": "alle"
+    }
+  ]
+}

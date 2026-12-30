@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "maskenball",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Venedig in der letzten Nacht des Karnevals. Kerzen, Spiegel, Masken, und draußen schwappt der Kanal.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Nudeln mit Butter",
+     "text": "Im Palazzo isst man vor dem Tanzen etwas Einfaches. Nudeln mit Butter und Käse machen alle satt."
+    },
+    {
+     "name": "Krapfen mit Rosinen",
+     "text": "Kleine Krapfen gehören zum Karneval in Venedig. Aus der Bäckerei schmecken sie genauso gut."
+    },
+    {
+     "name": "Oliven und Orangen",
+     "text": "Stellt Oliven, Orangen und Brot auf große Teller. Mit einem Lorbeerzweig sieht es aus wie gemalt."
+    },
+    {
+     "name": "Heiße Schokolade",
+     "text": "In Venedig trank man sie schon damals, dick und dunkel. Dazu passt Zitronenlimonade für alle, die es kühler mögen."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Kerzen und Spiegel",
+     "text": "Stellt Lichter in Gläsern vor einen Spiegel. Aus vier Kerzen werden acht, und keiner hat mehr bezahlt."
+    },
+    {
+     "name": "Papierblumen",
+     "text": "Bunte Blumen aus Krepppapier liegen auf dem Tisch und auf der Treppe. Wer eine findet, steckt sie sich an."
+    },
+    {
+     "name": "Ein blaues Tuch",
+     "text": "Ein langes blaues Tuch auf dem Boden ist der Kanal. Wer darauftritt, hat nasse Füße."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Eine Maske für jeden",
+     "text": "Einfache weiße Masken gibt es in jedem Bastelladen. Bemalt sie vorher gemeinsam, dann ist der erste Teil des Abends schon gerettet."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Eine Spieluhr",
+     "text": "Leise Musik mit Cembalo passt sehr gut. Wenn der Sonnentanz beginnt, stehen alle kurz still wie Statuen."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Alles in zehn Minuten",
+     "text": "Krapfen vom Bäcker, Limonade und zwei Lichterketten. Eine Serviette mit Löchern ist auch eine Maske."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Einladung zum Maskenball",
+  "text": "Ein rosa Palazzo in Venedig bittet zum letzten Ball des Karnevals. Kommen Sie mit einer Maske und ohne Eile. Boote warten an der Treppe, das Wasser leider auch. Es wird getanzt, gegessen und nur ein wenig geflunkert.",
+  "satz": "Bitte die rechte Stufe nehmen, die linke ist schon Kanal!"
+ }
+}

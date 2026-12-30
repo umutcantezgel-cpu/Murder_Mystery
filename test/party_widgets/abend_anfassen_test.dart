@@ -16,7 +16,7 @@ import 'package:mordakte_core/runden.dart';
 
 import 'hilfe.dart';
 
-const _akten = ['ravensmoor', 'nachtexpress', 'schlosskeller', 'gewoelbe', 'abendfrieden', 'blue_palm', 'sendeschluss', 'siegel', 'zartbitter'];
+const _akten = ['ravensmoor', 'nachtexpress', 'schlosskeller', 'gewoelbe', 'abendfrieden', 'blue_palm', 'sendeschluss', 'siegel', 'zartbitter', 'maskenball'];
 
 (PartySitzung, PartyKartenSession) _abend(String akte, {PartyDaten? daten, bool inWidget = false}) {
   final s = PartySitzung(daten ?? akteDaten(akte), wuerfel: const FesterWuerfel.neutral());

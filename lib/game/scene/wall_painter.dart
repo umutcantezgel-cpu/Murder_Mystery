@@ -46,13 +46,13 @@ WandStil wandStil(RoomDef? r, String kulisse) {
       'keller' => WandStil.stein,
       'gleis' => WandStil.waggon,
       'wueste' => WandStil.zeltAussen,
-      'motel' => WandStil.putz,
+      'motel' || 'lagune' => WandStil.putz,
       _ => WandStil.mauer,
     };
   }
   if (kulisse == 'see' && r.id.startsWith('schiff')) return WandStil.bord;
   if (r.outdoor) {
-    return switch (kulisse) { 'wueste' => WandStil.zeltAussen, 'motel' => WandStil.putz, _ => WandStil.mauer };
+    return switch (kulisse) { 'wueste' => WandStil.zeltAussen, 'motel' || 'lagune' => WandStil.putz, _ => WandStil.mauer };
   }
   if (r.floor == 'metal') return WandStil.metall;
   if (_glashaus.hasMatch(r.id)) return WandStil.glas;
@@ -62,7 +62,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (kulisse == 'wueste' && r.floor != 'stone') return WandStil.zelt;
   // Im Haus mit Garten sind nur Keller und Zellen gemauert; eine Halle mit Steinboden
   // ist tapeziert wie die anderen Zimmer.
-  if (const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'freibad'}.contains(kulisse) && !_keller.hasMatch(r.id)) return WandStil.tapete;
+  if (const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'freibad', 'lagune'}.contains(kulisse) && !_keller.hasMatch(r.id)) return WandStil.tapete;
   if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'burgsommer' || kulisse == 'schloss' || kulisse == 'hoehe' || r.floor == 'stone') return WandStil.stein;
   return WandStil.tapete;
 }
@@ -251,7 +251,7 @@ class WallPainter {
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
-    if (w.gelaender != 0) return const {'hafen', 'see', 'altstadt'}.contains(kulisse) ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
+    if (w.gelaender != 0) return const {'hafen', 'see', 'altstadt', 'lagune'}.contains(kulisse) ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
           fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer, girlande: w.girlande && w.southFloor);
@@ -618,7 +618,7 @@ class WallPainter {
         case WandStil.mauer:
           _mauer(c, d, lauf);
         case WandStil.putz:
-          _putz(c, d, lauf);
+          kulisse == 'lagune' ? _stuck(c, d, lauf) : _putz(c, d, lauf);
         case WandStil.zelt || WandStil.zeltAussen:
           _zelt(c, d, lauf);
         case WandStil.bord:
@@ -638,7 +638,7 @@ class WallPainter {
           case WandStil.wagen:
             _wagenfenster(c, d, lauf);
           case WandStil.putz:
-            _motelfenster(c, d);
+            kulisse == 'lagune' ? _masswerk(c, d) : _motelfenster(c, d);
           case WandStil.bord:
             _bullauge(c, d);
           default:
@@ -952,6 +952,70 @@ class WallPainter {
     _band(c, 1.385, 1.43, withAlpha(_black, 0.4));
     _band(c, 1.392, 1.422, shade(neon, 0.25));
     _band(c, 1.402, 1.412, mix(neon, _white, 0.8));
+  }
+
+  /// Venezianischer Palast: alter Putz in Rosa über einem Sockel aus hellem Stein,
+  /// am Wasser schaut der Backstein heraus.
+  void _stuck(Canvas c, Color Function(Color) d, int lauf) {
+    final putz = d(mix(const Color(0xFFDB9A8C), pal.wand, 0.2)), stein = d(const Color(0xFFD9CFBC)), ziegel = d(const Color(0xFFA2614C));
+    _flaeche(c, 0.3, 1.42, shade(putz, 0.1), shade(putz, -0.12));
+    // Wo der Putz fehlt, liegen drei, vier Steine frei.
+    for (var i = 0; i < 3; i++) {
+      if (_streu(i + 3, lauf * 11 + 4) > 0.14) continue;
+      final u = 0.06 + 0.62 * _streu(i, lauf * 7 + 1), z = 0.36 + 0.5 * _streu(i + 9, lauf * 5 + 2);
+      c.drawOval(Rect.fromLTWH(u - 0.05, z - 0.04, 0.36, 0.25), Paint()..color = shade(putz, -0.13));
+      for (var r = 0; r < 3; r++) {
+        for (var k = 0; k < 2; k++) {
+          c.drawRect(Rect.fromLTWH(u + k * 0.13 + (r.isOdd ? 0.04 : 0), z + r * 0.06, 0.115, 0.048), Paint()..color = shade(ziegel, (_streu(r * 2 + k, lauf + i) - 0.5) * 0.3));
+        }
+      }
+    }
+    for (var i = 0; i < 9; i++) {
+      final u = _streu(i + 20, lauf * 3 + 1), z = 0.4 + 0.9 * _streu(i + 50, lauf * 5 + 3);
+      c.drawOval(Rect.fromCenter(center: Offset(u, z), width: 0.22, height: 0.1), Paint()..color = withAlpha(shade(putz, i.isEven ? 0.3 : -0.25), 0.22));
+    }
+    _flaeche(c, 0, 0.32, shade(stein, 0.02), shade(stein, -0.34));
+    c.drawRect(_r(0, 0.014, 0, 0.32), Paint()..color = withAlpha(_black, 0.24));
+    _band(c, 0.155, 0.168, withAlpha(_black, 0.2));
+    _leiste(c, 0.3, 0.345, stein);
+    _leiste(c, 1.42, kWallTall, stein);
+    // Zahnschnitt unter dem Gesims.
+    for (var i = 0; i < 6; i++) {
+      final u = (i + 0.2) / 6;
+      c
+        ..drawRect(_r(u, u + 0.09, 1.335, 1.4), Paint()..color = shade(stein, -0.12))
+        ..drawRect(_r(u + 0.09, u + 0.11, 1.335, 1.4), Paint()..color = withAlpha(_black, 0.3));
+    }
+  }
+
+  /// Zwei Spitzbögen mit Vierpass darüber, dahinter Kerzenlicht.
+  void _masswerk(Canvas c, Color Function(Color) d) {
+    final stein = d(const Color(0xFFE2D9C7));
+    Path bogen(double m, double b, double z0, double z1) => Path()
+      ..moveTo(m - b, z0)
+      ..lineTo(m - b, z0 + (z1 - z0) * 0.6)
+      ..cubicTo(m - b, z0 + (z1 - z0) * 0.8, m - b * 0.2, z0 + (z1 - z0) * 0.8, m, z1)
+      ..cubicTo(m + b * 0.2, z0 + (z1 - z0) * 0.8, m + b, z0 + (z1 - z0) * 0.8, m + b, z0 + (z1 - z0) * 0.6)
+      ..lineTo(m + b, z0)
+      ..close();
+    c
+      ..drawRect(_r(0.05, 0.99, 0.44, 0.5), Paint()..color = withAlpha(_black, 0.34))
+      ..drawRect(_r(0.06, 0.94, 0.48, 1.3), Paint()..color = shade(stein, -0.06));
+    final licht = Paint()..shader = Gradient.linear(const Offset(0, 1.3), const Offset(0, 0.5), [d(mix(pal.light, const Color(0xFFFFE8B8), 0.6)), d(const Color(0xFFE39A4E))]);
+    for (final m in const [0.29, 0.71]) {
+      final f = bogen(m, 0.155, 0.54, 1.12);
+      c
+        ..drawPath(f, Paint()..color = shade(stein, -0.42)..style = PaintingStyle.stroke..strokeWidth = 0.05)
+        ..drawPath(f, licht)
+        ..drawLine(Offset(m, 0.54), Offset(m, 1.0), Paint()..color = shade(stein, -0.3)..strokeWidth = 0.018)
+        ..drawLine(Offset(m - 0.155, 0.76), Offset(m + 0.155, 0.76), Paint()..color = shade(stein, -0.3)..strokeWidth = 0.018);
+    }
+    for (final (u, r) in const [(0.5, 0.05), (0.1, 0.028), (0.9, 0.028)]) {
+      for (final (x, y) in const [(-1, 0), (1, 0), (0, -1), (0, 1)]) {
+        c.drawCircle(Offset(u + x * r * 0.8, 1.19 + y * r * 0.8), r * 0.72, licht);
+      }
+    }
+    _feld(c, _r(0.02, 0.98, 0.44, 0.5), stein, tiefe: 0.014);
   }
 
   /// Aufbau eines Schiffs: weiße Bretter, unten ein blauer Streifen, darüber

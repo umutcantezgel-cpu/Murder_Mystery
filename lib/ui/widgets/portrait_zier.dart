@@ -51,6 +51,7 @@ extension _PortraetZier on PortraitPainter {
     final g = a.gewand, z = g.zier;
     if (z.isEmpty) return;
     final y = m.schulterY, h = m.hals, w = m.schulter;
+    _rokokoBrust(c, a, m);
 
     if (z.contains(Zier.hosentraeger)) {
       for (final s in const [-1.0, 1.0]) {
@@ -256,6 +257,7 @@ extension _PortraetZier on PortraitPainter {
     final g = a.gewand, z = g.zier;
     if (z.isEmpty) return;
     final b = m.b, o = m.oben;
+    _rokokoKopf(c, a, m);
     if (z.contains(Zier.haarnetz)) {
       final haube = Path()
         ..moveTo(50 - b * 1.06, m.augenY - 6)

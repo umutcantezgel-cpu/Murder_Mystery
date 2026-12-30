@@ -82,6 +82,8 @@ extension _SitzMaler on FigurRig {
       _schlauch(c, h, Offset.lerp(h, ende, 0.5)!, ende, w * 1.3, w * 1.3, w * 1.36, hose);
       final socke = Offset.lerp(knoechel, knie, 0.3)!;
       _schlauch(c, socke, Offset.lerp(socke, knoechel, 0.5)!, knoechel, w * 0.95, w * 0.92, w * 0.9, const Color(0xFFE6DFCF));
+    } else if (g.kniehose) {
+      _strumpf(c, knie, knoechel, w, fern);
     } else if (!g.kleid) {
       c.drawLine(knoechel.translate(-w * 0.38, -1.4), knoechel.translate(w * 0.3, -0.8), _linie(withAlpha(shade(haut, -0.45), 0.5), 0.5));
     }

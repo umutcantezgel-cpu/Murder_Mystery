@@ -1,0 +1,60 @@
+{
+  "hinweis": "Abstecher der Akte „Letzter Tanz 1764“: freiwillige Erkundungsorte. Reine Stimmung und Nebenfunde, auf allen Pfaden gleich; kein Satz berührt Beweise, Alibis, Geheimnisse oder Verdächtige. Ein Erfolg oder Teilerfolg bringt die Sammelkarte dieses Fundorts (content/karten/maskenball.json), Pech nur ein Missgeschick mit Glück im Unglück.",
+  "akte": "maskenball",
+  "abstecher": [
+    {
+      "id": "brunnen_hof",
+      "ort": "am_brunnen",
+      "name": "Der alte Brunnen",
+      "erfolg": "Im Eimer am Brunnen liegt ein Herz aus Zucker, in Papier gewickelt. „Für jemanden, der zuerst in den Eimer schaut“, steht darauf.",
+      "teilerfolg": "Du rufst in den Brunnen hinein, und er antwortet. Er hat allerdings eine viel tiefere Stimme als du.",
+      "pech": "Du beugst dich über den Rand, und dein Hut überlegt kurz, ob er springen soll. Er bleibt, aber er schaut dich jetzt anders an.",
+      "abRunde": 1
+    },
+    {
+      "id": "harfe_musikzimmer",
+      "ort": "an_der_harfe",
+      "name": "Die goldene Harfe",
+      "erfolg": "Zwischen den Saiten steckt ein Rosenstrauß mit einer langen Schleife. Auf der Karte steht nur: „Zugabe!“",
+      "teilerfolg": "Du zupfst an einer Saite, und es klingt wunderbar. Bei der zweiten merkst du, dass die erste Glück war.",
+      "pech": "Dein Ärmel bleibt an sieben Saiten zugleich hängen. Es klingt wie ein Engel, der die Treppe hinunterfällt.",
+      "abRunde": 1
+    },
+    {
+      "id": "tafel_speisesaal",
+      "ort": "an_der_langen_tafel",
+      "name": "Die lange Tafel",
+      "erfolg": "Zwischen zwei Orangen liegt eine Möhre mit einer roten Schleife. Daran hängt ein Zettel: „Dreimal täglich, gut kauen.“",
+      "teilerfolg": "Du findest eine Serviette, die jemand zu einem Schwan gefaltet hat. Du bringst es nicht fertig, sie zu benutzen.",
+      "pech": "Du nimmst eine Olive aus der Pyramide, ganz unten. Danach gibt es keine Pyramide mehr, aber sehr viele Oliven.",
+      "abRunde": 2
+    },
+    {
+      "id": "zuckertisch_kueche",
+      "ort": "am_zuckertisch",
+      "name": "Masken zum Aufessen",
+      "erfolg": "Hinter einer Zuckermaske steht eine Dose mit Mandelkeksen. Auf dem Deckel hat jemand einen kleinen Schnabel gemalt.",
+      "teilerfolg": "Du hältst dir eine Zuckermaske vor das Gesicht. Alles sieht rosa aus, und deine Zunge ist plötzlich auch da.",
+      "pech": "Du hauchst eine Zuckermaske an, um sie zu putzen. Jetzt hat sie einen Bart, und der war nicht geplant.",
+      "abRunde": 2
+    },
+    {
+      "id": "herzogin_spiegelgang",
+      "ort": "am_eingang",
+      "name": "Die Herzogin von Parma",
+      "erfolg": "An der Stehlampe hängt ein Fächer aus Federn. Er steht ihr so gut, dass du dich beim Abnehmen entschuldigst.",
+      "teilerfolg": "Du verbeugst dich vor der Stehlampe, nur um zu sehen, wie es sich anfühlt. Es fühlt sich erstaunlich richtig an.",
+      "pech": "Du verbeugst dich, und dein Hut bleibt an ihren Fransen hängen. Jetzt trägt sie ihn, und zwar besser als du.",
+      "abRunde": 3
+    },
+    {
+      "id": "laterne_steg",
+      "ort": "auf_dem_steg",
+      "name": "Der Steg im Mondlicht",
+      "erfolg": "Neben der Laterne blinkt ein blanker Knopf auf dem nassen Holz. Du hebst ihn auf, bevor der Kanal ihn auch gesehen hat.",
+      "teilerfolg": "Vier Laternen winken vom anderen Ufer. Du winkst zurück, und eine davon fällt beinahe ins Wasser.",
+      "pech": "Eine Welle schaut kurz über den Rand und in deinen linken Stiefel. Dem rechten erzählst du lieber nichts.",
+      "abRunde": 3
+    }
+  ]
+}

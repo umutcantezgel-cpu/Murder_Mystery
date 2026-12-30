@@ -1,0 +1,27 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad ginevra: finale.ginevra.<ende> (4) und rueckblende.ginevra.",
+  "eintraege": [
+    {
+      "id": "finale.ginevra.ende_meister",
+      "text": "Du klagst Ginevra an, und es stimmt. In den goldenen Handschuhen ist ihre violette Tinte. Im Puppentheater sitzt die Königin auf dem roten Büchlein. Die Glocke läutet, und Ginevra nimmt die Maske ab. So ein Ende hätte ich nie geschrieben, sagt sie, es ist viel zu traurig. Du öffnest das rote Büchlein. Auf der ersten Seite steht: „Wie man ein Graf ist.“ Dann kommen dreißig Jahre Notizen: wie man sich verbeugt, wie man Suppe isst und wann man besser nur nickt. Er war nie ein Graf. Er hieß Beppe und war der Harlekin einer Wanderbühne. Der echte Graf lief vor dreißig Jahren davon und ließ alle im Stich. Beppe sprang für einen Abend ein, und der Abend hörte nicht mehr auf. Um Mitternacht wollte er es sagen. Zwischen den Seiten liegt der Rest von ihrem Zettel: „… sondern das ganze Haus. Und eine Loge im Theater für uns beide! Ich muss doch wissen, wie es mit dem geizigen Onkel ausgeht.“ Daneben klebt eine Eintrittskarte, violett bekleckst. Ginevra streicht sie mit dem Daumen glatt. Die letzte Seite ist für dich: „Für den Gast mit der falschen Einladung. Ich habe es sofort gemerkt. Unter uns Falschen: Schön, dass Sie geblieben sind.“"
+    },
+    {
+      "id": "finale.ginevra.ende_teilerfolg",
+      "text": "Du klagst Ginevra an, und es stimmt. In deiner Geschichte fehlt aber noch ein Akt. Ginevra gesteht trotzdem, denn schlechte Schlüsse kann sie nicht leiden. Er wollte mir nichts geben, sagt sie. Das rote Büchlein taucht erst zu Weihnachten auf, als Kinder mit dem Puppentheater spielen. Darin liegt ein halber Zettel. Aurora liest ihn vor und braucht drei Anläufe. In ihrer Loge im Theater bleibt seitdem ein Platz frei."
+    },
+    {
+      "id": "finale.ginevra.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Ballsaal ist es so still, dass man das Wachs tropfen hört. Jemand hebt die Hände und findet keine Worte. Bei Sonnenaufgang steigt eine Unschuldige oder ein Unschuldiger in das Boot der Herren der Nacht. Ginevra setzt sich an den Schreibtisch und taucht die Feder ein. Sie schreibt: „Letzter Akt.“ Mehr fällt ihr nicht ein, an diesem Morgen nicht und auch an keinem anderen. Signor Topolino hat nie wieder ein Stück geschrieben. In den Zeitungen steht, er sei verreist."
+    },
+    {
+      "id": "finale.ginevra.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Die Glocke läutet, und niemand hört sie. Jemand ruft: „Es war der Pfau!“ Ein anderer ruft: „Es war ein Gespenst, und es konnte tanzen!“ Bei Sonnenaufgang legt endlich das Boot der Polizei an, und alle laufen auf den nassen Steg. Die Akte bleibt offen. Im Musikzimmer lehnt ein Besen an der Wand und trägt noch immer eine weiße Maske. Aurora nimmt sie ihm vorsichtig ab. Dann stellt sie sich daneben und lauscht. In diesem Haus hat immer irgendwo eine Feder gekratzt. Es fällt erst auf, wenn es aufhört."
+    },
+    {
+      "id": "rueckblende.ginevra",
+      "text": "Am Vormittag findet Ginevra einen Zettel ihres Onkels. „Meine Nichte bekommt von mir keinen Heller“, steht darauf. Dass die Hälfte fehlt, sieht sie nicht. Nach dem Essen liegt der silberne Löwe in ihrem Muff. In der Bibliothek sitzt der Graf in Hausschuhen und übt eine kleine Rede. „Meine Damen und Herren“, sagt er, „ich heiße Beppe.“ Weiter kommt er nicht, denn es klopft. Um zwanzig nach neun fällt neben ihm die Stundenkerze um und geht aus. Unter den weißen Masken sieht man nur geradeaus. So merkt niemand, dass an Ginevras Platz ein Besen steht. Dann beginnt die Spieluhr. Die goldene Sonne tanzt durch jedes Zimmer, und jeder Schritt stimmt. Der Graf hat ihr den Tanz beigebracht, als sie sieben war. Hinter der Spiegeltür zieht sie die goldenen Handschuhe aus. Die Tinte an ihren Fingern war noch nass."
+    }
+  ]
+}

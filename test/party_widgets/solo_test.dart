@@ -314,7 +314,7 @@ void main() {
   });
 
   test('Allein: Vor der Ermittlung stehen nur die Aussagen zur Nacht, der Rest ist freiwillig', () {
-    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
+    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball']) {
       final d = akteDaten(akte);
       final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
         ..einrichten(rollen: 7, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);

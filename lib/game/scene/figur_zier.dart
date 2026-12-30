@@ -23,6 +23,7 @@ extension _ZierMaler on FigurRig {
 
     c.save();
     c.clipPath(form);
+    _rokokoRumpf(c, p, m, saum);
     if (z.contains(Zier.hosentraeger)) {
       for (final s in const [-1.0, 1.0]) {
         final oben = Offset(m * 0.6 + s * sB * 0.5, sY - 2), unten = Offset(vorn ? m + s * 3.8 * k : m + s * 1.0, tY + 3);
@@ -191,6 +192,7 @@ extension _ZierMaler on FigurRig {
     final sY = p.schulterY, tY = p.tailleY;
     final k = 0.5 + 0.5 * p.frontAbs;
     final vorn = p.front > -0.15;
+    if (vorn) _rokokoHals(c, p, m);
 
     void kette(Color f, double tief, {double dick = 0.7}) => c.drawPath(
           Path()
@@ -479,6 +481,7 @@ extension _ZierMaler on FigurRig {
     final g = p.a.gewand, z = g.zier;
     if (z.isEmpty) return;
     final s = p.seite, vorn = p.front > -0.15;
+    _rokokoKopf(c, p, k, r);
     if (z.contains(Zier.haarnetz)) {
       final kappe = Path()..addArc(Rect.fromCenter(center: k.translate(0, -r * 0.2), width: r * 2.1, height: r * 1.9), math.pi, math.pi);
       c.save();

@@ -1,0 +1,27 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad nico: finale.nico.<ende> (4) und rueckblende.nico.",
+  "eintraege": [
+    {
+      "id": "finale.nico.ende_meister",
+      "text": "Du klagst Nico an, und es stimmt. Im goldenen Gürtel klemmt die Ecke von seiner Weste. Im Kissen der schwarzen Gondel steckt das rote Büchlein. Die Glocke läutet, und Nico nimmt die Maske ab. Er wollte mir mein Boot wegnehmen, sagt er, und an Land bin ich doch niemand. Du öffnest das rote Büchlein. Auf der ersten Seite steht: „Wie man ein Graf ist.“ Dann kommen dreißig Jahre Notizen: wie man sich verbeugt, wie man Suppe isst und wann man besser nur nickt. Er war nie ein Graf. Er hieß Beppe und war der Harlekin einer Wanderbühne. Der echte Graf lief vor dreißig Jahren davon und ließ alle im Stich. Beppe sprang für einen Abend ein, und der Abend hörte nicht mehr auf. Um Mitternacht wollte er es sagen. Zwischen den Seiten liegt der Rest von seinem Zettel: „… und das große Schiff nehmen. Er wird Kapitän! Bitte Westen aus Kork für alle an Bord. Dann fällt seine nicht auf.“ Nico liest das Wort „Kapitän“ zweimal, und es knistert, weil er so schwer atmet. Die letzte Seite ist für dich: „Für den Gast mit der falschen Einladung. Ich habe es sofort gemerkt. Unter uns Falschen: Schön, dass Sie geblieben sind.“"
+    },
+    {
+      "id": "finale.nico.ende_teilerfolg",
+      "text": "Du klagst Nico an, und es stimmt. Deine Beweise schwimmen aber noch ein wenig. Nico gesteht trotzdem, denn alles, was schwimmt, macht ihn nervös. Er wollte mir mein Boot wegnehmen, sagt er. Das rote Büchlein findet im Herbst eine Braut, die auf dem Gondelkissen nicht bequem sitzt. Darin liegt ein halber Zettel. Das große Schiff ankert noch immer vor der Stadt, und niemand weiß, auf wen es wartet."
+    },
+    {
+      "id": "finale.nico.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Ballsaal ist es so still, dass man das Wachs tropfen hört. Jemand hebt die Hände und findet keine Worte. Bei Sonnenaufgang steigt eine Unschuldige oder ein Unschuldiger in das Boot der Herren der Nacht. Nico bindet das Boot los, weil er so etwas immer tut. Er singt nicht. Unter der ersten Brücke warten sie auf seine eine Zeile. An seiner Weste fehlt eine Ecke, und er setzt sich seitdem immer auf die andere Seite."
+    },
+    {
+      "id": "finale.nico.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Die Glocke läutet, und niemand hört sie. Jemand ruft: „Es war der Pfau!“ Ein anderer ruft: „Es war ein Gespenst, und es konnte tanzen!“ Bei Sonnenaufgang legt endlich das Boot der Polizei an, und alle laufen auf den nassen Steg. Die Akte bleibt offen. In der Wasserhalle lehnt ein Ruder an der Wand, mit einer weißen Maske auf dem Griff. Eusebio geht daran vorbei und bleibt stehen. „Nico?“, fragt er leise. Dann lauscht er lange. Es knistert nichts."
+    },
+    {
+      "id": "rueckblende.nico",
+      "text": "Am Sonntag findet Nico einen Zettel des Grafen. „Nico muss die Gondel abgeben“, steht darauf. Dass die Hälfte fehlt, sieht er nicht. Nach dem Essen steckt der silberne Löwe unter seiner Jacke. In der Bibliothek sitzt der Graf in Hausschuhen und übt eine kleine Rede. „Meine Damen und Herren“, sagt er, „ich heiße Beppe.“ Weiter kommt er nicht, denn es klopft. Um zwanzig nach neun fällt neben ihm die Stundenkerze um und geht aus. Unter den weißen Masken sieht man nur geradeaus. So merkt niemand, dass an Nicos Platz ein nasses Ruder steht. Dann beginnt die Spieluhr. Die goldene Sonne tanzt durch jedes Zimmer und schaukelt dabei ein wenig, wie ein Boot. Der Gürtel ist zu eng, und darunter knackt etwas. Hinter der Spiegeltür zieht er sich um. Er hört das Knacken noch immer."
+    }
+  ]
+}
