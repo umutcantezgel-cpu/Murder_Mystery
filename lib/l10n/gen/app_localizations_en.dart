@@ -28844,6 +28844,28 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_schlupfloch_auftrag =>
+      'Every rule has a hole somewhere. Throw the item through it.';
+
+  @override
+  String get handgriff_schlupfloch_anfang =>
+      'Leaf through the book and drag the item onto a sentence that allows it.';
+
+  @override
+  String get handgriff_schlupfloch_verboten =>
+      'This is exactly where it says it’s forbidden.';
+
+  @override
+  String get handgriff_schlupfloch_dicht => 'This sentence is watertight.';
+
+  @override
+  String get handgriff_schlupfloch_tipp1 =>
+      'There’s a rather thin spot on this page.';
+
+  @override
+  String get handgriff_schlupfloch_tipp2 => 'Right there. Throw it!';
+
+  @override
   String get handgriff_sprechstunde_auftrag =>
       'Listen and look closely. Everybody gets their own card.';
 

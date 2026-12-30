@@ -1095,6 +1095,18 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `schlupfloch`: das Loch in der Vorschrift
+
+Ein strenger Wachdienst, ein Buch voller Vorschriften und lauter Sachen, die nicht hereindürfen. Nimmt man ein Stück, schlägt der Wachdienst die Seite auf, die es verbietet, und unterstreicht den Satz mit Bleistift. Irgendwo steht aber ein Satz, der es doch durchlässt: Man blättert (Reiter antippen, wischen, oder mit dem Stück in der Hand kurz auf einem Reiter warten) und wirft es darauf. Die Wörter weichen ihm aus. Stimmt es, fällt es durch das Papier, lässt ein Loch in seiner eigenen Form zurück und landet im Koffer, und auf dem Anhänger steht, was es jetzt ist. Stimmt es nicht, prallt es ab. Regeln: `schlupfloch_spiel.dart`, Bild: `bild/schlupfloch.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `band` | wer hinter dem Pult steht (ohne Person im Kapitel ein `aussehen`), und was auf dem Buch steht |
+| `sachen` | zwei bis sechs: `id`, `bild` (Fundstück), `farbe`, `name`, `sagt` (der Einwand), `vorher` und `nachher` (auf dem Anhänger, höchstens zwei kurze Zeilen), `gut` (die Antwort, wenn es durch ist) |
+| `seiten` | drei bis sieben Kapitel: `titel` (kurz, er steht auf dem Reiter) und `saetze`, zwei bis drei je Seite |
+| `saetze` | `text`, dazu `gegen` (verbietet dieses Ding) oder `fuer` (lässt es durch). Die dünne Stelle steht zwischen zwei senkrechten Strichen: `Angehörige des Heeres` in `\|Angehörige des Heeres\| dürfen jederzeit herein.` Jedes Ding braucht genau einen Satz von beiden |
+| `verboten`, `nein` | was die Person sagt, wenn man auf den verbietenden Satz wirft, und reihum bei allen anderen |
+
 ## `sprechstunde`: Karteikarten ohne Namen
 
 Lauter Leute, denen angeblich nichts fehlt, und eine Kartei, auf der die Namen fehlen. Einer sitzt im Sessel, die anderen warten in der Reihe. Goldene Ringe zeigen, wo man etwas hören oder sehen kann: Man tippt sie an oder zieht Hörrohr und Lupe selbst dorthin. Das Hörrohr macht hörbar und sichtbar, was in Herz, Lunge und Bauch los ist, die Lupe zeigt Stirn, Augen, Ohr und Hand ganz groß. Unter jedem Kopf bleibt als kleines Bild stehen, was man dort schon gefunden hat. Dann blättert man in der Kartei und gibt die richtige Karte ab: mit dem Knopf, oder man zieht sie auf den Patienten. Untersuchen kostet nichts, nur falsche Karten zählen.

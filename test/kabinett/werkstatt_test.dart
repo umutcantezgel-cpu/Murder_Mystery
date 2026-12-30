@@ -54,6 +54,7 @@ import 'package:mordakte/handgriffe/bild/fensterbild.dart';
 import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
 import 'package:mordakte/handgriffe/bild/befundbild.dart';
 import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
+import 'package:mordakte/handgriffe/schlupfloch_spiel.dart';
 import 'package:mordakte/handgriffe/sprechstunde_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
@@ -385,6 +386,25 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('schlupfloch')) {
+      final s = SchlupfSpiel(szene), grund = '$stufe $saat';
+      expect(s.sachen.length, const [3, 3, 4, 5, 6][stufe - 1], reason: grund);
+      expect(s.seiten.length, inInclusiveRange(3, 6), reason: grund);
+      expect(s.seiten.every((x) => x.saetze.length >= 2 && x.saetze.length <= 3), isTrue, reason: grund);
+      for (final x in s.sachen) {
+        expect(fundstuecke.containsKey(x.bild), isTrue, reason: grund);
+        expect([for (final y in s.seiten) for (final z in y.saetze) if (z.fuer == x.id) z.loch.isNotEmpty], [true], reason: grund);
+        expect([for (final y in s.seiten) for (final z in y.saetze) if (z.gegen == x.id) z], hasLength(1), reason: grund);
+      }
+      for (var i = 0; i < 200 && !s.fertig; i++) {
+        final w = s.wo(s.sache.id)!;
+        s
+          ..blaettere(w.$1, (_) {})
+          ..wirf(w.$2, (_) {})
+          ..schritt(4, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('sprechstunde')) {
       final s = SprechSpiel(szene), grund = '$stufe $saat';

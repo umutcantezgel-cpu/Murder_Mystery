@@ -28919,6 +28919,28 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_schlupfloch_auftrag =>
+      'Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.';
+
+  @override
+  String get handgriff_schlupfloch_anfang =>
+      'Blättere durch das Buch, und zieh das Stück auf einen Satz, der es erlaubt.';
+
+  @override
+  String get handgriff_schlupfloch_verboten =>
+      'Genau hier steht, dass es verboten ist.';
+
+  @override
+  String get handgriff_schlupfloch_dicht => 'Dieser Satz hält dicht.';
+
+  @override
+  String get handgriff_schlupfloch_tipp1 =>
+      'Auf dieser Seite ist eine Stelle ziemlich dünn.';
+
+  @override
+  String get handgriff_schlupfloch_tipp2 => 'Genau dort. Wirf!';
+
+  @override
   String get handgriff_sprechstunde_auftrag =>
       'Hör und schau genau hin. Jeder bekommt seine Karte.';
 

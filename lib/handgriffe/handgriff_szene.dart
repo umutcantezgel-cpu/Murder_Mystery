@@ -104,6 +104,7 @@ import 'schritte.dart';
 import 'sicherungen.dart';
 import 'souffleur.dart';
 import 'stempel.dart';
+import 'schlupfloch.dart';
 import 'sprechstunde.dart';
 import 'steckdosen.dart';
 import 'sterne.dart';
@@ -292,6 +293,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.kerzen => Kerzen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zustellen => Zustellen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schlupfloch => Schlupfloch(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.sprechstunde => Sprechstunde(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.herauslocken => Herauslocken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dirigieren => Dirigieren(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
