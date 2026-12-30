@@ -29,11 +29,10 @@ class AnkunftVierKerben extends Ankunftsbild {
       tat: Tat.tippen((l) => l.ankunft_ra6_haende, Icons.back_hand_outlined, mal: 3, pause: 0.75, klang: (n) => n.isOdd ? Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.6) : Klang.instanz.spiele('regung_geschirr', varianten: 2, laut: 0.5)),
     ),
     Augenblick(zeile: 1, nach: 4.6, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_ra6_tee, Icons.emoji_food_beverage_outlined, richtung: AxisDirection.down, weg: 0.4, dauer: 3.4, ab: 0.8, klang: (n) {
-      if (n == 2 || n == 12) Klang.instanz.spiele('ding_tasse', varianten: 1, laut: 0.7);
+      if (n == 1) Klang.instanz.einmal('szene_teezweimal', laut: 0.9);
     })),
     Augenblick(zeile: 2, nach: 3, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_ra6_fenster, Icons.north_rounded, richtung: AxisDirection.up, weg: 0.4, dauer: 1.8, ab: 0.5, klang: (n) {
-      if (n == 1) Klang.instanz.spiele('schublade', varianten: 2, laut: 0.6);
-      if (n == 20) Klang.instanz.spiele('sache_vogel', varianten: 1, laut: 0.6);
+      if (n == 1) Klang.instanz.einmal('szene_schiebefenster', laut: 0.9);
     })),
     Augenblick(zeile: 3, nach: 2.6, tat: Tat.tippen((l) => l.ankunft_ra6_nicken, Icons.check_rounded, mal: 1, ab: 1.2)),
   ];

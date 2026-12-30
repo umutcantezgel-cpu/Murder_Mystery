@@ -517,6 +517,10 @@ und hört mit einem auf.
 (`szene_rohrlacht`) und der Gesang der drei Könige im Flur (`szene_sternsinger`, eigene Weise).
 `szenen_ankommen.dart`: sechzehn Geräusche für die gespielten Anfänge der Kapitel 13 bis 24 und von „Zartbitter 1908“, von
 `szene_baumnadelt` bis `szene_schneehaufen`, alle gerechnet und im Takt der Bilder.
+
+`szenen_haeuser.dart`: neunzehn Geräusche für die gespielten Anfänge von Ravensmoor und Nachtexpress ab Kapitel 2, von
+`szene_hauswaechst` bis `szene_fremderbalkon`, alle gerechnet und im Takt der Bilder. Auch die beiden Brachvögel am Fenster sind
+gerechnet, keine Aufnahme.
 `szenen_zahnweh.dart` und `atmo_russfenster`: die Verhandlung „Mandelbruck gegen Kaspar Lohmann“, fünfzehn Geräusche von `szene_lappen` bis
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.

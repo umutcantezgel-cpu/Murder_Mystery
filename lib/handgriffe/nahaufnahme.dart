@@ -167,6 +167,8 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     melde(
       _spiel.verdeckt(f)
           ? l.handgriff_tipp_unter
+          : _spiel.begraben(f)
+          ? l.handgriff_tipp_pinsel
           // Schon freigelegt oder beleuchtet: Dann fehlt nur noch der Tipp darauf.
           : _spiel.sichtbar(f)
           ? l.handgriff_tipp_offen
@@ -403,20 +405,12 @@ class _NahMaler extends CustomPainter {
   void _welt(Canvas c, {required bool lupe}) {
     final alles = Offset.zero & spiel.flaeche, w = spiel.werkzeug;
     _bild(c, bilder.grund, alles);
-    for (final f in spiel.funde) {
-      if (f.gefunden && !f.bild.spur) continue;
-      switch (f.sicht) {
-        case Sicht.offen || Sicht.pinsel:
-          _ding(c, f);
-        case Sicht.lupe:
-          _ding(c, f, p: lupe ? null : (Paint()..filterQuality = FilterQuality.medium..color = const Color(0x8CFFFFFF)));
-        case Sicht.lampe:
-          _relief(c, f);
-        case Sicht.uv:
-          break;
-      }
+    // Zuerst, was unter Staub und Sand liegt, dann der Belag, dann alles, was darauf liegt.
+    if (bilder.belag != null) {
+      _funde(c, lupe: lupe, unter: true);
+      _belag(c, alles);
     }
-    if (bilder.belag != null) _belag(c, alles);
+    _funde(c, lupe: lupe, unter: false);
     for (final d in spiel.decken) {
       final oben = spiel.gegriffen == d;
       if (oben) {
@@ -436,6 +430,22 @@ class _NahMaler extends CustomPainter {
     }
   }
 
+  void _funde(Canvas c, {required bool lupe, required bool unter}) {
+    for (final f in spiel.funde) {
+      if (f.unter != unter || f.gefunden && !f.bild.spur) continue;
+      switch (f.sicht) {
+        case Sicht.offen || Sicht.pinsel:
+          _ding(c, f);
+        case Sicht.lupe:
+          _ding(c, f, p: lupe ? null : (Paint()..filterQuality = FilterQuality.medium..color = const Color(0x8CFFFFFF)));
+        case Sicht.lampe:
+          _relief(c, f);
+        case Sicht.uv:
+          break;
+      }
+    }
+  }
+
   /// Eine Vertiefung im Streiflicht: Licht auf der abgewandten Kante, Schatten auf der nahen.
   /// Was wirklich daliegt oder eigene Farbe hat, sieht im Licht aus wie es selbst.
   void _relief(Canvas c, SuchDing f) {
@@ -443,7 +453,7 @@ class _NahMaler extends CustomPainter {
     if (!spiel.dunkel && spiel.werkzeug != Suchwerkzeug.lampe) return;
     final s = f.gefunden ? 0.7 : spiel.streiflicht(f);
     if (s <= 0) return;
-    if (f.bild.eben) return _ding(c, f, p: Paint()..filterQuality = FilterQuality.medium..color = Color.fromRGBO(255, 255, 255, s));
+    if (!f.bild.spur || f.bild.eben) return _ding(c, f, p: Paint()..filterQuality = FilterQuality.medium..color = Color.fromRGBO(255, 255, 255, s));
     final d = f.ort - spiel.lampe, r = d.distance < 0.1 ? const Offset(0, 1) : d / d.distance;
     void lage(Offset o, Color farbe) {
       c

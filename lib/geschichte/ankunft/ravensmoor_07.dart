@@ -21,12 +21,12 @@ class AnkunftJedeTasse extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 1.4, schnitt: true, tat: Tat.tippen((l) => l.ankunft_ra7_spuelen, Icons.water_drop_outlined, mal: 4, pause: 0.95, klang: (n) {
-      Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.7);
+      Klang.instanz.einmal('szene_tassespuelt', laut: 0.9, tonhoehe: 0.92 + 0.045 * n);
     })),
     Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.treffen((l) => l.ankunft_ra7_loeffel, Icons.flatware_rounded, mal: 2, takt: 1.9, klang: (_) => Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.35))),
     const Augenblick(zeile: 2, nach: 2, schnitt: true),
     Augenblick(zeile: 3, nach: 1.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_ra7_notieren, Icons.edit_outlined, mal: 3, ab: 1.4, pause: 0.9, klang: (_) => Klang.instanz.spiele('stift', varianten: 3, laut: 0.7))),
-    Augenblick(zeile: 4, nach: 2.4, tat: Tat.tippen((l) => l.ankunft_ra7_katze, Icons.pets_rounded, mal: 2, ab: 0.8, pause: 1, klang: (_) => Klang.instanz.spiele('hand_streichen', varianten: 2, laut: 0.6))),
+    Augenblick(zeile: 4, nach: 2.4, tat: Tat.tippen((l) => l.ankunft_ra7_katze, Icons.pets_rounded, mal: 2, ab: 0.8, pause: 1, klang: (n) => Klang.instanz.einmal('szene_katzeputzt', laut: 0.9, tonhoehe: n == 1 ? 1 : 0.95))),
   ];
 
   late final _du = Fussgaenger(look, karton: false, schal: false);

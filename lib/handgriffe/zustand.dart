@@ -182,7 +182,11 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
       return true;
     }
     if (handgriffDruck.contains(k)) {
-      if (e is KeyDownEvent) _drueckeAn(zeiger, e.timeStamp);
+      if (e is KeyDownEvent) {
+        // Wer mit der Taste drückt, muss sehen, worauf.
+        if (!zeigerSichtbar) setState(() => zeigerSichtbar = true);
+        _drueckeAn(zeiger, e.timeStamp);
+      }
       if (e is KeyUpEvent) _lasseLos(zeiger, e.timeStamp);
       return true;
     }

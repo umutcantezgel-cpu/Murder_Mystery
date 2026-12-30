@@ -459,39 +459,54 @@ Der Deckel rührt sich nicht. Im Rand sitzt rote Masse, hart wie ein Zahn.
 = You need a piece of tin for that first.
 Du wickelst die Dose in dein Taschentuch. Was darin ist, wiegt fast nichts. Es hat trotzdem einen Menschen gekostet.
 = You wrap the tin in your handkerchief. What is inside weighs next to nothing. It has cost a life all the same.
-@raetsel r_roehren art=zuordnen
+@raetsel r_roehren art=handgriff
 # Fünf Schildchen, fünf Pläne
 = Five labels, five plans
 Fünf Pläne sind herausgerutscht. Welcher gehört in welche Röhre?
 = Five plans have slipped out. Which one belongs in which tube?
-+links
-Südschacht
-= South shaft
-Vorkammer
-= Antechamber
-Ofenwand
-= Oven wall
-Lager
-= Camp
-Zufahrt
-= Access road
-+rechts
-Zwölf winzige Männer klettern heraus. Clara hat jedem ein Gesicht gegeben.
-= Twelve tiny men are climbing out. Clara has given each of them a face.
-Zwei steinerne Wächter. Der linke schielt.
-= Two stone guardians. The one on the left has a squint.
-Drei runde Zeichen mit Büscheln. Daneben steht ganz klein: „Tut mir leid.“
-= Three round signs with tufts. Next to them, very small, it says: “I'm sorry.”
-Acht Zelte. In jedem brennt eine Lampe.
-= Eight tents. There is a lamp burning in each of them.
-Sehr viel Sand, ein Lastwagen und ein beleidigtes Kamel.
-= A great deal of sand, a lorry and an offended camel.
 ? Aus dem Südschacht sind im Februar alle zwölf lebend herausgekommen.
 = In February all twelve men got out of the south shaft alive.
 ? Die Wächter stehen vor der Steintür. Die Zeichen mit den Büscheln sind Zwiebeln.
 = The guardians stand in front of the stone door. The signs with the tufts are onions.
 ! Übrig bleibt eine Röhre ohne Plan. Auf dem Schild steht: „Nordflügel“. Dieses Grab hat eine Vorkammer und eine Kammer. Es hat nicht einmal einen Flur.
 = That leaves one tube without a plan. The label says: “North Wing”. This tomb has one antechamber and one chamber. It doesn't even have a corridor.
+$ handgriff: "planrolle"
+$ gewichte: ["tintenfass", "skarabaeus"]
++anfang
+Papier, das lange gerollt war, traut keinem Tisch.
+= Paper that has been rolled up for long trusts no table.
++plan suedschacht bild=maenner
+# Südschacht
+= South shaft
+Zwölf winzige Männer klettern heraus. Clara hat jedem ein Gesicht gegeben.
+= Twelve tiny men are climbing out. Clara has given each of them a face.
++plan vorkammer bild=waechter
+# Vorkammer
+= Antechamber
+Zwei steinerne Wächter. Der linke schielt.
+= Two stone guardians. The one on the left has a squint.
++plan ofenwand bild=zwiebeln
+# Ofenwand
+= Oven wall
+Drei runde Zeichen mit Büscheln. Daneben steht ganz klein: „Tut mir leid.“
+= Three round signs with tufts. Next to them, very small, it says: “I'm sorry.”
+Tut mir leid.
+= I'm sorry.
++plan lager bild=zelte
+# Lager
+= Camp
+Acht Zelte. In jedem brennt eine Lampe.
+= Eight tents. There is a lamp burning in each of them.
++plan zufahrt bild=kamelpfad
+# Zufahrt
+= Access road
+Sehr viel Sand, ein Lastwagen und ein beleidigtes Kamel.
+= A great deal of sand, a lorry and an offended camel.
++rohr nordfluegel
+# Nordflügel
+= The North Wing
+Hier steckt schon etwas. Papier ist es nicht.
+= There is something in here already. It isn't paper.
 @fakt f_nordfluegel ding
 # Die Röhre „Nordflügel“
 = The tube marked “North Wing”

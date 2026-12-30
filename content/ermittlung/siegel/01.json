@@ -2875,6 +2875,7 @@
       "y": 24,
       "gross": 0.9,
       "sicht": "lupe",
+      "unter": true,
       "id": "stempel",
       "name": "Ein kleiner Stempel im Stiel",
       "text": "„Rostfrei. Größe vier. Solingen.“ Das alte Ägypten hatte erstaunlich gute Beziehungen."
@@ -2886,6 +2887,7 @@
       "gross": 1,
       "farbe": "a83224",
       "sicht": "lupe",
+      "unter": true,
       "id": "rot",
       "name": "Etwas Rotes am Rand der Schale",
       "text": "Hart, glatt und rot wie ein Briefkasten. Davon hast du heute einen ganzen Eimer gerührt. Dieses hier ist aber älter."

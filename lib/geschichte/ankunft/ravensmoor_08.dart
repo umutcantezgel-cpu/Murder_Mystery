@@ -20,7 +20,7 @@ class AnkunftDerRand extends Ankunftsbild {
   @override
   late final List<Augenblick> ablauf = [
     Augenblick(zeile: 0, nach: 1.4, schnitt: true, tat: Tat.halten((l) => l.ankunft_ra8_lauschen, Icons.hearing_rounded, dauer: 4.4, klang: (n) {
-      if (n == 7 || n == 13 || n == 18) Klang.instanz.spiele('eigen_knie', varianten: 1, laut: 0.25);
+      if (n == 1) Klang.instanz.einmal('szene_butterhart');
     })),
     Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.ziehen((l) => l.ankunft_ra8_decke, Icons.bed_outlined, richtung: AxisDirection.left, dauer: 2.2, klang: (n) {
       if (n == 1 || n == 12) Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.6);

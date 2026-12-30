@@ -23,11 +23,12 @@ class AnkunftDieDiele extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 2, schnitt: true, tat: Tat.halten((l) => l.ankunft_ra4_schleichen, Icons.do_not_step_rounded, dauer: 4.4, klang: (n) {
       if (n == 17) {
         Klang.instanz.spiele('diele', varianten: 2, laut: 1);
+        Klang.instanz.einmal('szene_kerzeweg', laut: 0.9, nach: const Duration(milliseconds: 180));
       } else if (n % 4 == 1 && n < 17) {
         Klang.instanz.spiele('schritt_teppich', varianten: 5, laut: 0.3);
       }
     })),
-    Augenblick(zeile: 1, nach: 1.6, tat: Tat.ziehen((l) => l.ankunft_ra4_tuer, Icons.door_front_door_outlined, dauer: 1.8, klang: (n) {
+    Augenblick(zeile: 1, nach: 1.6, klang: () => Klang.instanz.einmal('szene_chemiekasten', laut: 0.7), tat: Tat.ziehen((l) => l.ankunft_ra4_tuer, Icons.door_front_door_outlined, dauer: 1.8, klang: (n) {
       if (n == 1) Klang.instanz.spiele('tuer_quietsch', varianten: 2, laut: 0.6);
     })),
     Augenblick(zeile: 2, nach: 2.2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_ra4_platz, Icons.swipe_right_alt_rounded, mal: 1, ab: 1.4, klang: (_) => Klang.instanz.spiele('schritt_teppich', varianten: 5, laut: 0.5))),
