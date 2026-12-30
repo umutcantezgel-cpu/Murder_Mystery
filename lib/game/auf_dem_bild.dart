@@ -13,7 +13,6 @@ extension _AufDemBild on MordakteGame {
   /// Taschenlampe reicht.
   bool _darfAufsBild(StaticScene scene, Rect feld, Offset fuss, {required bool tag, required bool innen, required Rect? lampe}) {
     if (!tag) return lampe == null || !lampe.overlaps(feld);
-    if (_sonne?.nimmtLicht ?? false) return false;
     final ort = Iso.toWorld(fuss.dx, fuss.dy), draussen = scene.map.roomAt(ort.dx.floor(), ort.dy.floor())?.outdoor ?? false;
     return (draussen || _fensterLicht(scene, feld).isEmpty) && (!innen || _ganzInnen(scene, feld));
   }
@@ -31,8 +30,9 @@ extension _AufDemBild on MordakteGame {
     final oben = <_Ding>[], rest = <_Ding>[];
     for (final d in dinge) {
       final r = _regsame[d.malen];
-      // Wer nur dasteht, liegt schon im Bild. Vor einer Hauswand liefe die Sonne dort aber mitten durch ihn hindurch.
-      final ruht = _ruhende.contains(d.malen) && (!tag || (_sonne?.gleichmaessig(d.feld) ?? true));
+      // Wer nur dasteht, liegt schon im Bild. Vor einer Hauswand liefe die Sonne dort aber mitten durch ihn hindurch. Im
+      // Schnee bräuchte dafür jeder seine eigene Ebene, bei einer ganzen Klasse am Kai wäre das zu viel.
+      final ruht = _ruhende.containsKey(d.malen) && (!tag || (_sonne?.amSchnee ?? false) || (_sonne?.gleichmaessig(d.feld) ?? true));
       (r != null && !ruht && darf(d.feld, r.fuss) ? oben : rest).add(d);
     }
     oben.sort((a, b) => a.tiefe.compareTo(b.tiefe));
@@ -52,13 +52,13 @@ extension _AufDemBild on MordakteGame {
   }
 
   /// Legt [auf] über das fertige Bild: erst die Schatten auf den Boden, dann die Figuren von hinten nach vorn. Am Tag nimmt
-  /// [farbe] das Licht vorweg, nachts legt [licht] es über die Figur.
-  void _legeAufsBild(Canvas c, StaticScene scene, Rect sicht, _Aufgelegt auf, {ColorFilter? Function(Offset o)? farbe, void Function(Canvas c)? licht}) {
+  /// [farbe] das Licht vorweg, in der Sonne auf dem Schnee [schneelicht], nachts legt [licht] es über die Figur.
+  void _legeAufsBild(Canvas c, StaticScene scene, Rect sicht, _Aufgelegt auf, {ColorFilter? Function(Offset o)? farbe, ImageFilter? Function(Offset o)? schneelicht, void Function(Canvas c)? licht}) {
     if (auf.oben.isEmpty && auf.schatten.isEmpty) return;
     final stehend = [for (final d in scene.drawables) if (d.feld.overlaps(sicht)) d];
 
     /// Zeichnet mit [malen] in [feld] und nimmt heraus, was davor steht. [selbst] färbt sich ohne Ebene.
-    void lege(Rect feld, bool Function(double tiefe, int rang) davor, Offset fuss, {required bool selbst, required void Function(Canvas c, ColorFilter? farbe) malen}) {
+    void lege(Rect feld, bool Function(double tiefe, int rang) davor, Offset fuss, {required bool selbst, ImageFilter? schnee, required void Function(Canvas c, ColorFilter? farbe) malen}) {
       final f = farbe?.call(fuss);
       final bilder = <StaticDrawable>[], andere = <void Function(Canvas c)>[];
       for (final d in stehend) {
@@ -68,9 +68,9 @@ extension _AufDemBild on MordakteGame {
       for (final d in auf.rest) {
         if (d.feld.overlaps(feld) && davor(d.tiefe, d.rang)) andere.add(d.malen);
       }
-      if (selbst && licht == null && bilder.isEmpty && andere.isEmpty) return malen(c, f);
+      if (selbst && licht == null && schnee == null && bilder.isEmpty && andere.isEmpty) return malen(c, f);
       final feldGanz = feld.inflate(1);
-      c.saveLayer(feldGanz, Paint()..colorFilter = f);
+      c.saveLayer(feldGanz, schnee == null ? (Paint()..colorFilter = f) : (Paint()..imageFilter = schnee));
       c.clipRect(feldGanz, doAntiAlias: false);
       malen(c, null);
       for (final d in bilder) {
@@ -101,7 +101,7 @@ extension _AufDemBild on MordakteGame {
     for (final d in auf.oben) {
       if (!d.feld.overlaps(sicht)) continue;
       final (:fuss, :alsBild) = _regsame[d.malen]!;
-      lege(d.feld, (tiefe, rang) => tiefe > d.tiefe || (tiefe == d.tiefe && rang > d.rang), fuss, selbst: alsBild, malen: (c, farbe) {
+      lege(d.feld, (tiefe, rang) => tiefe > d.tiefe || (tiefe == d.tiefe && rang > d.rang), fuss, selbst: alsBild, schnee: schneelicht?.call(fuss), malen: (c, farbe) {
         _standfiguren.farbe = farbe;
         d.malen(c);
         _standfiguren.farbe = null;

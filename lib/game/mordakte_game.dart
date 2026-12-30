@@ -329,7 +329,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final Standfelder _standfelder = Standfelder();
 
   /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler.
-  final Set<void Function(Canvas c)> _ruhende = {};
+  final Map<void Function(Canvas c), Object?> _ruhende = {};
 
   /// Leute und Tiere mit ihren Füßen. [_legeAufsBild] legt sie oben auf das fertige Bild;
   /// wer aus [_standfiguren] kommt (`alsBild`), braucht dafür keine eigene Ebene.
@@ -4511,21 +4511,22 @@ class MordakteGame extends Game with KeyboardEvents {
     _ruhende.clear();
     _regsame.clear();
     // Was nur funkelt oder pulst, darf in einem aufgehobenen Feld liegen.
-    void Function(Canvas c) ruht(void Function(Canvas c) malen) {
-      _ruhende.add(malen);
+    void Function(Canvas c) ruht(void Function(Canvas c) malen, {Object? stand}) {
+      _ruhende[malen] = stand;
       return malen;
     }
 
     // Wer sich regt, liegt im Browser oben auf dem fertigen Bild. Was ruht, kommt aus einem aufgehobenen Bild.
     void Function(Canvas c) regt(Offset fuss, void Function(Canvas c) malen, {bool alsBild = false, bool trocken = true}) {
-      if (sparen && trocken) _regsame[malen] = (fuss: fuss, alsBild: alsBild || _ruhende.contains(malen));
+      if (sparen && trocken) _regsame[malen] = (fuss: fuss, alsBild: alsBild || _ruhende.containsKey(malen));
       return malen;
     }
 
     void Function(Canvas c) steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) {
       if (!sparen || !ruhig) return malen;
       void zeige(Canvas c) => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
-      return ruht(zeige);
+      // Dreht sich jemand um oder fängt er etwas anderes an, wartet das Feld nicht, bis es an der Reihe ist.
+      return ruht(zeige, stand: (stand, (blick / 0.15).round()));
     }
 
     // Wer in vollem Schritt geht, wiederholt sich. In der Sonne bekommt er eine andere Farbe.
@@ -4762,7 +4763,8 @@ class MordakteGame extends Game with KeyboardEvents {
       }
       final feld = ghost ? figur(o).inflate(8) : figur(o), tief = ghost ? 0.0 : scene.wassertiefe(x, y);
       items.add((
-        tiefe: x + y,
+        // Genau auf einer Höhe mit jemandem steht die eigene Figur vorn. Sonst flackerte das beim Gehen.
+        tiefe: x + y + (isMe ? 0.003 : 0),
         rang: 2,
         feld: feld,
         // Die eigene Figur atmet nicht: Solange sie steht und nichts tut, ändert sich an ihr gar nichts.

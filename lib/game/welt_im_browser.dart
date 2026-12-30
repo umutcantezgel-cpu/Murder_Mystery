@@ -55,7 +55,7 @@ extension _ImBrowser on MordakteGame {
       final items = <_Ding>[
         if (leben)
           for (final d in dinge)
-            if (d.feld.overlaps(feld) && (!nurRuhe || _ruhende.contains(d.malen))) d,
+            if (d.feld.overlaps(feld) && (!nurRuhe || _ruhende.containsKey(d.malen))) d,
         for (final d in stehend)
           if (d.feld.overlaps(feld)) (tiefe: d.depth, rang: 0, feld: d.feld, malen: (c) => _drawStatic(c, d, scene, ruhig: !leben)),
       ]..sort((a, b) {
@@ -83,7 +83,7 @@ extension _ImBrowser on MordakteGame {
     final amBoden = [..._bodenFelder(scene, cv, ruht: true)];
     void gleicheAb({int? hoechstens}) {
       for (final d in dinge) {
-        sb.bewegt(d.feld, ruht: _ruhende.contains(d.malen));
+        sb.bewegt(d.feld, ruht: _ruhende.containsKey(d.malen));
       }
       _bodenFelder(scene, cv, ruht: false).forEach(sb.bewegt);
       for (final r in amBoden) {
@@ -143,7 +143,12 @@ extension _ImBrowser on MordakteGame {
     final nachtlicht = _lighting!, lampe = _lampenfeld(scene, view, [...rege, ...ruhig]);
     void malFeld(Rect feld, {required bool ruht, required bool hell}) {
       if (ruht) {
-        void still(Canvas c) => _standfiguren.direkt(() => male(c, feld, scene.drawables, nurRuhe: true));
+        final leute = dinge.where((d) => d.rang == 2 && d.feld.overlaps(feld) && _ruhende.containsKey(d.malen)).length;
+        void still(Canvas c) {
+          void alle() => male(c, feld, scene.drawables, nurRuhe: true);
+          leute < Standfiguren.gedraenge ? _standfiguren.direkt(alle) : _standfiguren.imFeld(feld, sb.dichte, alle);
+        }
+
         if (_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null)) return;
       }
       canvas.save();
@@ -167,7 +172,7 @@ extension _ImBrowser on MordakteGame {
       malFelder((_) => true, hell: false);
       // Nachts kommt das Licht hier erst danach über alles.
       final nebel = nachtlicht.tagesschleier, sonne = _sonne;
-      _legeAufsBild(canvas, scene, view, auf, farbe: !tag ? null : sonne == null ? (_) => Morgensonne.tageslicht(schleier, nebel) : (o) => sonne.licht(o, schleier, nebel));
+      _legeAufsBild(canvas, scene, view, auf, farbe: !tag ? null : sonne == null ? (_) => Morgensonne.tageslicht(schleier, nebel) : (o) => sonne.licht(o, schleier, nebel), schneelicht: !tag || sonne == null ? null : (o) => sonne.schneelicht(o, schleier, nebel));
       return true;
     }
     // Nachts liegt das feste Licht schon auf allem. Nur um die Taschenlampe entsteht das Bild wie sonst: erst dunkel, dann ihr Licht.
@@ -215,7 +220,7 @@ extension _ImBrowser on MordakteGame {
   List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden) => [
     _phase,
     for (final d in dinge)
-      if (d.feld.overlaps(feld) && _ruhende.contains(d.malen)) ...[d.feld, d.tiefe],
+      if (d.feld.overlaps(feld) && _ruhende.containsKey(d.malen)) ...[d.feld, d.tiefe, _ruhende[d.malen]],
     for (final r in amBoden)
       if (r.overlaps(feld)) r,
     for (final d in scene.drawables)

@@ -47,6 +47,39 @@ void main() {
     s.vergiss();
   });
 
+  test('Stehen viele in einem Feld, wird je Aufnahme nur neu gemalt, wer dran ist', () {
+    final s = Standfiguren(), alle = [for (var i = 0; i < 12; i++) 'p$i'], platz = const Rect.fromLTWH(-30, 0, 520, 120);
+    Set<String> aufnahme({double zeichnet = 5, String? anders}) {
+      final neu = <String>{};
+      s.beginne(leinwand(), zeichnet);
+      s.imFeld(platz, 2, () {
+        for (final (i, id) in alle.indexed) {
+          final o = Offset(i * 40, 100);
+          s.zeige(leinwand(), id, o, feld(o), stand: id == anders ? 'liest' : 0, blick: 0, malen: (c) {
+            neu.add(id);
+            c.drawRect(feld(o), Paint());
+          });
+        }
+      });
+      return neu;
+    }
+
+    expect(aufnahme(), alle.toSet(), reason: 'beim ersten Mal alle');
+    for (var i = 0; i < 8; i++) {
+      aufnahme();
+    }
+    final runde = [for (var i = 0; i < 4; i++) aufnahme()];
+    expect(runde.every((r) => r.length == 3), isTrue, reason: '$runde');
+    expect(runde.expand((r) => r).toSet(), alle.toSet());
+    expect(aufnahme(zeichnet: 40), hasLength(1), reason: 'ein langsamer Rechner malt weniger');
+    final dran = aufnahme(zeichnet: 40, anders: 'p5');
+    expect(dran, contains('p5'), reason: 'das muss man sofort sehen');
+    expect(dran.length, lessThanOrEqualTo(2));
+    s.vergiss();
+    expect(aufnahme(), alle.toSet());
+    s.vergiss();
+  });
+
   test('Wer etwas anderes tut oder sich umdreht, ist sofort zu sehen', () {
     final s = Standfiguren();
     final alle = {'a', 'b', 'c', 'd', 'e'};

@@ -34,6 +34,13 @@ class Standfiguren {
       if (weg) f.bild?.dispose();
       return weg;
     });
+    // Beim Gehen entstehen Felder auf einem langsamen Rechner nur selten neu.
+    _imFeld.removeWhere((_, f) {
+      final weg = _bild - f.gezeigt > 600;
+      if (weg) f.bild?.dispose();
+      return weg;
+    });
+    _zeichnet = zeichnet;
     final frei = zeichnet <= 25 ? 2 : (geht ? (_bild % 5 == 2 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1));
     _dran
       ..clear()
@@ -41,6 +48,16 @@ class Standfiguren {
   }
 
   bool _direkt = false;
+
+  /// Die Bilder derer, die in einem aufgehobenen Feld stehen ([imFeld]).
+  final Map<String, _Standfigur> _imFeld = {};
+  final Set<String> _dranImFeld = {};
+  Rect? _feld;
+  double _dichte = 1;
+  int _neueImFeld = 0;
+
+  /// So viele braucht es, damit sich in einem Feld eigene Bilder lohnen.
+  static const gedraenge = 3;
 
   /// Licht für alles, was gerade gelegt wird: Am Tag kommen Gehende oben auf das fertig beleuchtete Bild.
   ColorFilter? farbe;
@@ -61,12 +78,55 @@ class Standfiguren {
     _direkt = false;
   }
 
+  /// Wie [direkt], aber für ein Feld, in dem viele beieinander stehen. Alle auf einmal neu zu malen, hieße im Browser oft
+  /// tausend Pfade je Bild. Hier kommt je Aufnahme des Feldes nur an die Reihe, wer am längsten wartet, auf einem schnellen
+  /// Rechner drei, sonst einer. [dichte] sind die Bildpunkte des Feldes je Welt-Bildpunkt.
+  void imFeld(Rect feld, double dichte, void Function() malen) {
+    _feld = feld;
+    _dichte = dichte;
+    _neueImFeld = 2;
+    _dranImFeld
+      ..clear()
+      ..addAll(([for (final e in _imFeld.entries) if (!e.value.starr && e.value.feld == feld) e]..sort((a, b) => a.value.gemalt.compareTo(b.value.gemalt))).take(_zeichnet <= 25 ? 3 : 1).map((e) => e.key));
+    malen();
+    _feld = null;
+  }
+
+  double _zeichnet = 0;
+
+  void _zeigeImFeld(Canvas c, String id, Offset o, Rect feld, {required bool starr, required Object stand, required double blick, required void Function(Canvas c) malen}) {
+    final f = _imFeld.putIfAbsent(id, _Standfigur.new);
+    f
+      ..feld = _feld
+      ..gezeigt = _bild
+      ..starr = starr;
+    final alt = f.bild, gilt = alt != null && f.stand == stand && (f.blick - blick).abs() <= (starr ? 0.001 : 0.09) && (f.mass / _dichte - 1).abs() < 0.001;
+    if (!gilt || (_dranImFeld.contains(id) && f.gemalt != _bild)) {
+      alt?.dispose();
+      f.bild = null;
+      gemalt++;
+      // Wer noch kein Bild hat, bekommt es nach und nach. Bis dahin wird er gemalt wie sonst.
+      if (!gilt && _neueImFeld-- <= 0) return malen(c);
+      final (neu, ecke) = _aufnahme(feld, malen, _dichte, Offset.zero);
+      if (neu == null) return malen(c);
+      f
+        ..bild = neu
+        ..gemalt = _bild
+        ..stand = stand
+        ..blick = blick
+        ..versatz = ecke - o
+        ..mass = _dichte;
+    }
+    _lege(c, f, o);
+  }
+
   /// Zeigt [id] mit den Füßen bei [o]. [malen] malt die Figur in das Feld [feld] der Welt.
   ///
   /// [starr] heißt, dass sich an ihr sonst nichts regt. [stand] nennt, was man sofort sehen muss (womit jemand beschäftigt ist, was er trägt), [blick] die Richtung: Dreht sich
   /// jemand um, geht das nicht in Schritten.
   void zeige(Canvas c, String id, Offset o, Rect feld, {bool starr = false, required Object stand, required double blick, required void Function(Canvas c) malen}) {
     if (_direkt) return malen(c);
+    if (_feld != null) return _zeigeImFeld(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
     final f = _da.putIfAbsent(id, _Standfigur.new);
     // Stand sie eben noch in einem ruhigen Feld, ist ihr eigenes Bild von früher.
     final alt = f.bild, frueher = f.gezeigt < _bild - 1;
@@ -74,7 +134,7 @@ class Standfiguren {
       ..gezeigt = _bild
       ..starr = starr;
     if (alt == null || frueher || (f.gemalt != _bild && (_dran.contains(id) || f.stand != stand || (f.blick - blick).abs() > (starr ? 0.001 : 0.09)))) {
-      final (neu, ecke) = _aufnahme(feld, malen);
+      final (neu, ecke) = _aufnahme(feld, malen, _mass, _rast);
       alt?.dispose();
       gemalt++;
       f
@@ -112,7 +172,7 @@ class Standfiguren {
     if (f == null || (f.mass / _mass - 1).abs() > 0.02) {
       f?.bild?.dispose();
       void figur(Canvas c) => malen(c, takt * 2 * math.pi / schritte);
-      final (neu, ecke) = _aufnahme(feld, figur);
+      final (neu, ecke) = _aufnahme(feld, figur, _mass, _rast);
       gemalt++;
       if (neu == null) return _frisch(c, feld, figur);
       f = _Standfigur()
@@ -129,14 +189,14 @@ class Standfiguren {
   final Set<String> _dreht = {};
 
   /// [malen] im Feld [feld] der Welt als Bild, dazu dessen Ecke. `null`, wenn der Browser keines hergibt.
-  (Image?, Offset) _aufnahme(Rect feld, void Function(Canvas c) malen) {
+  (Image?, Offset) _aufnahme(Rect feld, void Function(Canvas c) malen, double mass, Offset rast) {
     // Auf ganzen Bildpunkten begonnen, liegt das Bild genau so da, wie es gemalt wurde.
-    final ecke = Offset(((feld.left * _mass + _rast.dx).floorToDouble() - _rast.dx) / _mass, ((feld.top * _mass + _rast.dy).floorToDouble() - _rast.dy) / _mass);
-    final w = ((feld.right - ecke.dx) * _mass).ceil(), h = ((feld.bottom - ecke.dy) * _mass).ceil();
+    final ecke = Offset(((feld.left * mass + rast.dx).floorToDouble() - rast.dx) / mass, ((feld.top * mass + rast.dy).floorToDouble() - rast.dy) / mass);
+    final w = ((feld.right - ecke.dx) * mass).ceil(), h = ((feld.bottom - ecke.dy) * mass).ceil();
     final aufnahme = PictureRecorder();
     malen(
       Canvas(aufnahme)
-        ..scale(_mass)
+        ..scale(mass)
         ..translate(-ecke.dx, -ecke.dy),
     );
     final p = aufnahme.endRecording();
@@ -167,13 +227,12 @@ class Standfiguren {
 
   /// Vergisst alle, etwa an einem anderen Ort.
   void vergiss() {
-    for (final f in _da.values) {
-      f.bild?.dispose();
-    }
-    for (final f in _gang.values) {
+    for (final f in [..._da.values, ..._imFeld.values, ..._gang.values]) {
       f.bild?.dispose();
     }
     _da.clear();
+    _imFeld.clear();
+    _dranImFeld.clear();
     _dran.clear();
     _gang.clear();
     _ging.clear();
@@ -189,5 +248,8 @@ class _Standfigur {
   int gemalt = -1, gezeigt = 0;
   Object? stand;
   double blick = 0, mass = 1;
+
+  /// In welchem aufgehobenen Feld zuletzt.
+  Rect? feld;
   Offset versatz = Offset.zero;
 }
