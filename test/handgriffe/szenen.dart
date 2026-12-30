@@ -1308,6 +1308,70 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const tastenplanSzene = <String, Object?>{
+  'handgriff': 'tastenplan',
+  'id': 'tastenplan',
+  'titel': 'Ein Haus mit Tasten',
+  'rand': 'Bitte nur einmal anschlagen.',
+  'raeume': [
+    {'id': 'zimmer', 'name': 'Heddas Zimmer', 'seite': 'berg', 'b': 10, 'bild': 'bett', 'text': 'Der tiefste Ton im ganzen Haus.'},
+    {'id': 'schwester', 'name': 'Schwestern', 'seite': 'berg', 'b': 8, 'bild': 'schreibtisch'},
+    {'id': 'tages', 'name': 'Tagesraum', 'seite': 'berg', 'b': 12, 'bild': 'klavier'},
+    {'id': 'winter', 'name': 'Wintergarten', 'seite': 'berg', 'b': 9, 'bild': 'palme'},
+    {'id': 'keller', 'name': 'Keller', 'seite': 'tal', 'b': 11, 'bild': 'kessel'},
+    {'id': 'kueche', 'name': 'Teeküche', 'seite': 'tal', 'b': 7, 'bild': 'tassen'},
+    {'id': 'eingang', 'name': 'Eingang', 'seite': 'tal', 'b': 12, 'bild': 'pforte', 'text': 'An der Pforte. Hoch und schwarz.'},
+    {'id': 'terrasse', 'name': 'Terrasse', 'seite': 'tal', 'b': 9, 'bild': 'bank'},
+  ],
+  'hoert': 'zimmer,eingang,winter',
+  'runde': [
+    {'raum': 'kueche', 'text': 'Vierzig Tassen und ein Ton.'},
+    {'raum': 'zimmer', 'text': 'Der tiefste, den er hat.'},
+  ],
+  'eile': 8,
+};
+
+const radiobauSzene = <String, Object?>{
+  'handgriff': 'radiobau',
+  'id': 'radiobau',
+  'titel': 'Was wird woraus?',
+  'teile': [
+    {'was': 'batterie', 'platz': 'strom', 'name': 'Klingelbatterie', 'text': 'Die vermisst niemand.', 'wer': 'student'},
+    {'was': 'socken', 'name': 'Socken', 'falsch': 'Die können leider gar nichts.', 'wer': 'student'},
+    {'was': 'eierschneider', 'platz': 'antenne', 'name': 'Eierschneider', 'falsch': 'Dort schneidet er nur die Luft in Scheiben.', 'wer': 'student'},
+    {'was': 'trichter', 'platz': 'lautsprecher', 'name': 'Blechtrichter'},
+    {'was': 'kristall', 'platz': 'detektor', 'name': 'Kristall aus der Manteltasche'},
+    {'was': 'loeffel', 'name': 'Suppenlöffel'},
+  ],
+  'plaetze': 'antenne,lautsprecher,strom,detektor',
+  'plus': 'rechts',
+  'saat': 5,
+  'zittern': 2,
+  'flecken': [
+    {'richtig': true, 'klang': 'quelle_grammophon', 'text': 'Buonasera!'},
+    {'klang': 'quelle_pfeifton', 'hoehe': 0.8, 'text': 'Hier pfeift es.'},
+    {'klang': 'quelle_funk', 'text': 'Hier knackt es.'},
+  ],
+  'wackelt': [
+    {'text': 'Da war jemand!', 'wer': 'student'},
+  ],
+};
+
+const kopfhoererSzene = <String, Object?>{
+  'handgriff': 'kopfhoerer',
+  'id': 'kopfhoerer',
+  'titel': 'Fünf Regler',
+  'regler': [
+    {'nr': '3', 'ort': 'foyer', 'name': 'Foyer', 'text': 'Achtzig Leute, die alle gleichzeitig nicht husten', 'dazu': 'Einer wickelt ein Bonbon aus.', 'wer': 'hedda'},
+    {'nr': '5', 'ort': 'studio', 'name': 'Studio eins', 'text': 'Neun Stühle, einer davon wackelt'},
+    {'nr': '8', 'ort': 'bergstation', 'name': 'Bergstation', 'text': 'Ein Seil, das singt', 'wackelt': true},
+    {'nr': '9', 'ort': 'telefon', 'name': 'Telefonleitungen', 'text': 'Fünfmal Tuten'},
+    {'nr': '12', 'ort': 'kabine', 'name': 'Kabine', 'text': 'Ein einzelner Mensch, der zu hoch atmet', 'leise': true},
+  ],
+  'bilder': 'telefon,foyer,kabine,bergstation,studio',
+  'ganz': 'Fünf Schilder kleben.',
+};
+
 const hausstromSzene = <String, Object?>{
   'handgriff': 'hausstrom',
   'id': 'hausstrom',

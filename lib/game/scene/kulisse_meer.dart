@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show Pt, Rng;
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'verteiler.dart';
 
 /// Das Meer rund um das Motel (Kulisse `motel`): Strand, Brandung, ein Steg
 /// mit Boot und die gesperrte Brücke zum Festland.
@@ -161,7 +162,7 @@ class Meer {
   }
 
   /// Wasserfarbe als Netz: türkis am Ufer, dunkel in der Tiefe.
-  void _flaeche(Canvas c, List<Pt> tiles) {
+  void _flaeche(Canvas c, List<Pt> alle) => Verteiler.inBloecken(c, alle, (tiles) {
     final pos = Float32List(tiles.length * 12);
     final farben = Int32List(tiles.length * 6);
     var k = 0, f = 0;
@@ -183,7 +184,7 @@ class Meer {
     final v = Vertices.raw(VertexMode.triangles, pos, colors: farben);
     c.drawVertices(v, BlendMode.dst, Paint());
     v.dispose();
-  }
+  });
 
   /// Wellenkämme der Kachel [t], gleichlaufend mit dem Ufer.
   void _wellen(Canvas c, Pt t) {

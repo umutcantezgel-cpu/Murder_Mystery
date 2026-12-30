@@ -7613,6 +7613,14 @@
   "@gericht_schnitt": {
     "description": "Verhandlung nach einer gelösten Akte"
   },
+  "gericht_riss": "Hier wurde abgerissen.",
+  "@gericht_riss": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_biss": "Hier wurde abgebissen.",
+  "@gericht_biss": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
   "gericht_aufgabe": "Welcher Beweis bringt die andere Hälfte zurück?",
   "@gericht_aufgabe": {
     "description": "Verhandlung nach einer gelösten Akte"
@@ -15018,6 +15026,22 @@
   "@handgriff_schluesselbund_klemmt": {"description": "Der Bart stößt im Schloss an einen Ring"},
   "handgriff_schluesselbund_punkte": "Er klemmt. Die Punkte auf dem Griff sind andere.",
   "@handgriff_schluesselbund_punkte": {"description": "Flacher Schlüssel, der nicht passt: Die eingeschlagenen Punkte stimmen nicht"},
+  "handgriff_kopfhoerer_auftrag": "Finde heraus, welcher Regler zu welchem Mikrofon gehört.",
+  "@handgriff_kopfhoerer_auftrag": {"description": "Auftrag am Mischpult mit Kopfhörer"},
+  "handgriff_kopfhoerer_hilfe": "Steck den Kopfhörer in eine Buchse und hör hinein.",
+  "@handgriff_kopfhoerer_hilfe": {"description": "Erste Hilfe: den Stecker in eine der Buchsen ziehen"},
+  "handgriff_kopfhoerer_kleben": "Wo ist das? Tippe auf das Bild, das im selben Takt lebt.",
+  "@handgriff_kopfhoerer_kleben": {"description": "Man hat hineingehört und soll jetzt den Ort bestimmen"},
+  "handgriff_kopfhoerer_zuerst": "Hör erst einen Augenblick hinein.",
+  "@handgriff_kopfhoerer_zuerst": {"description": "Man will ein Schild ankleben, bevor man zugehört hat"},
+  "handgriff_kopfhoerer_wackelt": "Wackelkontakt. Dreh den Stecker, bis es klar wird.",
+  "@handgriff_kopfhoerer_wackelt": {"description": "Die Buchse knistert, der Stecker muss gedreht werden"},
+  "handgriff_kopfhoerer_leise": "Da ist fast nichts. Dreh den Kopfhörer lauter.",
+  "@handgriff_kopfhoerer_leise": {"description": "Am Mikrofon ist es sehr leise, am runden Knopf drehen"},
+  "handgriff_kopfhoerer_laut": "Das war zu laut. Jetzt hört man auf einem Ohr das Meer.",
+  "@handgriff_kopfhoerer_laut": {"description": "Der Kopfhörer ist zu weit aufgedreht"},
+  "handgriff_kopfhoerer_nein": "Das klingt anders. Hör noch einmal hin.",
+  "@handgriff_kopfhoerer_nein": {"description": "Das falsche Schild an den Regler geklebt"},
   "handgriff_hausstrom_auftrag": "Finde heraus, welche Sicherung wozu gehört.",
   "@handgriff_hausstrom_auftrag": {"description": "Auftrag am Sicherungskasten eines Hauses"},
   "handgriff_hausstrom_hilfe": "Rate, häng das Schild an, und dann dreh die Sicherung heraus.",
@@ -16602,15 +16626,35 @@
   "ankunft_g12_zehn": "Zehn!",
   "ankunft_g12_glocke": "Nach der Glocke greifen",
   "bunt_butler_ruf": "Acht Klingeln!",
-  "@bunt_butler_ruf": {"placeholders": {}},
+  "@bunt_butler_ruf": {
+    "placeholders": {}
+  },
   "bunt_butler_bereit": "Für alle dieselben.\nTippe, wenn du bereit bist.",
-  "@bunt_butler_bereit": {"placeholders": {}},
+  "@bunt_butler_bereit": {
+    "placeholders": {}
+  },
   "bunt_butler_loesung": "Dienstschluss",
-  "@bunt_butler_loesung": {"placeholders": {}},
+  "@bunt_butler_loesung": {
+    "placeholders": {}
+  },
   "bunt_butler_loesung_text": "Drei Punkte für die Besten, danach zwei und einer. Acht weiße Handschuhe bringen einen dazu.",
-  "@bunt_butler_loesung_text": {"placeholders": {}},
+  "@bunt_butler_loesung_text": {
+    "placeholders": {}
+  },
   "bunt_butler_wert": "{gut} von {alle}, {zeit} s",
-  "@bunt_butler_wert": {"placeholders": {"gut": {"type": "int"}, "alle": {"type": "int"}, "zeit": {"type": "String"}}},
+  "@bunt_butler_wert": {
+    "placeholders": {
+      "gut": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      },
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
   "pralinen_plakat": "Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.",
   "handgriff_leitung_hilfe": "Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.",
   "@handgriff_leitung_hilfe": {
@@ -16680,16 +16724,519 @@
   "@handgriff_faehrte_filz": {
     "description": "Blick durch die Lupe auf einen Abdruck"
   },
+  "handgriff_radiobau_auftrag": "Ein Radio braucht vier Dinge. Ihr habt vier andere.",
+  "@handgriff_radiobau_auftrag": {
+    "description": "Auftrag: aus Haushaltsdingen ein Radio bauen"
+  },
+  "handgriff_radiobau_antenne": "Antenne",
+  "@handgriff_radiobau_antenne": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_antenne_tut": "fängt alles auf",
+  "@handgriff_radiobau_antenne_tut": {
+    "description": "Was die Antenne tut, steht unter ihrem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_detektor": "Detektor",
+  "@handgriff_radiobau_detektor": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_detektor_tut": "sucht das Richtige aus",
+  "@handgriff_radiobau_detektor_tut": {
+    "description": "Was der Detektor tut, steht unter seinem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_strom": "Strom",
+  "@handgriff_radiobau_strom": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_strom_tut": "hält alles wach",
+  "@handgriff_radiobau_strom_tut": {
+    "description": "Was die Batterie tut, steht unter ihrem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_lautsprecher": "Lautsprecher",
+  "@handgriff_radiobau_lautsprecher": {
+    "description": "Beschriftung eines Platzes auf dem Brett, kurz"
+  },
+  "handgriff_radiobau_lautsprecher_tut": "sagt es weiter",
+  "@handgriff_radiobau_lautsprecher_tut": {
+    "description": "Was der Lautsprecher tut, steht unter seinem Namen, klein und kurz"
+  },
+  "handgriff_radiobau_hilfe": "Zieh jedes Ding dorthin, wo es etwas taugt.",
+  "@handgriff_radiobau_hilfe": {
+    "description": "Erste Hilfe: Dinge auf die Plätze des Bretts ziehen"
+  },
+  "handgriff_radiobau_woanders": "Es liegt gut da. Es tut dort nur nichts.",
+  "@handgriff_radiobau_woanders": {
+    "description": "Ein Teil auf den falschen Platz gelegt"
+  },
+  "handgriff_radiobau_unnuetz": "Sehr nützlich. Nur leider nicht für ein Radio.",
+  "@handgriff_radiobau_unnuetz": {
+    "description": "Ein Ding, das man gar nicht braucht, auf das Brett gelegt"
+  },
+  "handgriff_radiobau_draehte": "Nun die Drähte, nach Plan. Sie dürfen einander nie berühren.",
+  "@handgriff_radiobau_draehte": {
+    "description": "Alle Teile sitzen, jetzt Drähte von Schraube zu Schraube ziehen"
+  },
+  "handgriff_radiobau_kurz": "Ein Kurzschluss. Er war sehr hübsch und sehr kurz.",
+  "@handgriff_radiobau_kurz": {
+    "description": "Zwei blanke Drähte haben sich berührt, es hat gefunkt"
+  },
+  "handgriff_radiobau_quer": "Die beiden haben laut Plan nichts miteinander zu tun.",
+  "@handgriff_radiobau_quer": {
+    "description": "Zwei Teile verbunden, die laut Plan nicht verbunden sind"
+  },
+  "handgriff_radiobau_verpolt": "Plus und Minus sind vertauscht. Schau auf den Plan.",
+  "@handgriff_radiobau_verpolt": {
+    "description": "Die Batterie falsch herum angeschlossen"
+  },
+  "handgriff_radiobau_belegt": "Da sitzt schon ein Draht. Tippe auf ihn, dann geht er ab.",
+  "@handgriff_radiobau_belegt": {
+    "description": "An der Schraube ist schon ein Draht"
+  },
+  "handgriff_radiobau_schon": "Die beiden sind schon verbunden.",
+  "@handgriff_radiobau_schon": {
+    "description": "Zwei Teile sollen ein zweites Mal verbunden werden"
+  },
+  "handgriff_radiobau_zu": "Da kommt keiner mehr durch. Nimm erst einen Draht weg.",
+  "@handgriff_radiobau_zu": {
+    "description": "Für einen weiteren Draht ist kein Weg frei"
+  },
+  "handgriff_radiobau_rauscht": "Es rauscht. Das ist bei Radios ein sehr gutes Zeichen.",
+  "@handgriff_radiobau_rauscht": {
+    "description": "Der letzte Draht sitzt, das Radio rauscht"
+  },
+  "handgriff_radiobau_nadel": "Schieb die Nadel über den Kristall, bis jemand spricht.",
+  "@handgriff_radiobau_nadel": {
+    "description": "Dritter Schritt: auf dem Kristall die empfindliche Stelle suchen"
+  },
+  "handgriff_radiobau_halt": "Da! Jetzt ganz ruhig halten.",
+  "@handgriff_radiobau_halt": {
+    "description": "Die Nadel steht an der richtigen Stelle"
+  },
+  "handgriff_radiobau_rutscht": "Vor Freude gewackelt. Such die Stelle noch einmal.",
+  "@handgriff_radiobau_rutscht": {
+    "description": "Die Nadel ist weggerutscht, weil sich jemand gefreut hat"
+  },
+  "handgriff_tastenplan_auftrag": "Jede Taste ist ein Zimmer. Nur welches?",
+  "@handgriff_tastenplan_auftrag": {
+    "description": "Auftrag: ein Grundriss liegt über einer Klaviertastatur"
+  },
+  "handgriff_tastenplan_berg": "Bergseite",
+  "@handgriff_tastenplan_berg": {
+    "description": "Auf dem Plan, über dem Haus: dort geht es den Hang hinauf"
+  },
+  "handgriff_tastenplan_tal": "Talseite",
+  "@handgriff_tastenplan_tal": {
+    "description": "Auf dem Plan, unter dem Haus: dort geht es den Hang hinunter"
+  },
+  "handgriff_tastenplan_weiss": "Weiß ist Bergseite. Schwarz ist Talseite.",
+  "@handgriff_tastenplan_weiss": {
+    "description": "Regel am Rand des Plans: Farbe der Taste und Seite des Hauses"
+  },
+  "handgriff_tastenplan_schwarz": "Schwarz ist Bergseite. Weiß ist Talseite.",
+  "@handgriff_tastenplan_schwarz": {
+    "description": "Regel am Rand des Plans, andersherum"
+  },
+  "handgriff_tastenplan_gerade": "Links ist links.",
+  "@handgriff_tastenplan_gerade": {
+    "description": "Regel am Rand des Plans: links auf der Tastatur ist links im Haus"
+  },
+  "handgriff_tastenplan_gespiegelt": "Links ist rechts. Leider.",
+  "@handgriff_tastenplan_gespiegelt": {
+    "description": "Regel am Rand des Plans: links auf der Tastatur ist rechts im Haus"
+  },
+  "handgriff_tastenplan_hilfe": "Hör hin und schau auf die Taste. Tippe auf ihr Zimmer.",
+  "@handgriff_tastenplan_hilfe": {
+    "description": "Erste Hilfe: zum gespielten Ton das Zimmer antippen"
+  },
+  "handgriff_tastenplan_seite": "Falsche Seite. Schau, ob die Taste weiß oder schwarz ist.",
+  "@handgriff_tastenplan_seite": {
+    "description": "Zimmer auf der falschen Seite des Hauses angetippt"
+  },
+  "handgriff_tastenplan_platz": "Die Seite stimmt. Wie weit links liegt die Taste?",
+  "@handgriff_tastenplan_platz": {
+    "description": "Zimmer auf der richtigen Seite, aber an der falschen Stelle"
+  },
+  "handgriff_tastenplan_dann": "Nun andersherum: Das Licht geht durchs Haus, du spielst dazu.",
+  "@handgriff_tastenplan_dann": {
+    "description": "Zweiter Teil: jemand geht durchs Haus, man drückt die passende Taste"
+  },
+  "handgriff_tastenplan_oben": "Erst zuhören. Such das Zimmer oben auf dem Plan.",
+  "@handgriff_tastenplan_oben": {
+    "description": "Im ersten Teil eine Taste gedrückt statt eines Zimmers"
+  },
+  "handgriff_tastenplan_unten": "Jetzt sind die Tasten dran. Drück die für dieses Zimmer.",
+  "@handgriff_tastenplan_unten": {
+    "description": "Im zweiten Teil ein Zimmer angetippt statt einer Taste"
+  },
+  "handgriff_tastenplan_anders": "Diese Taste meint das Zimmer mit den Strichen.",
+  "@handgriff_tastenplan_anders": {
+    "description": "Falsche Taste, das gemeinte Zimmer ist gerade schraffiert"
+  },
+  "handgriff_tastenplan_stimmt": "Und da kommt derselbe Ton vom Klavier.",
+  "@handgriff_tastenplan_stimmt": {
+    "description": "Richtige Taste, das echte Klavier spielt denselben Ton"
+  },
+  "handgriff_tastenplan_spaet": "Der Ton war schneller. Das Zimmer kommt noch einmal.",
+  "@handgriff_tastenplan_spaet": {
+    "description": "Zu lange gewartet"
+  },
+  "boule_frage": "Eine Runde Boule?",
+  "@boule_frage": {
+    "description": "Antwort im Gespräch in der Altstadt: zusammen auf den Bouleplatz gehen."
+  },
+  "boule_frage_weiter": "Spielen wir unsere Partie Boule weiter?",
+  "@boule_frage_weiter": {
+    "description": "Antwort im Gespräch: eine angefangene Boulepartie fortsetzen."
+  },
+  "boule_titel": "Boule im Stadtpark",
+  "@boule_titel": {
+    "description": "Titel der Seite, auf der man sich jemanden zum Boulespielen aussucht."
+  },
+  "boule_kiste": "Kiste mit den Kugeln",
+  "@boule_kiste": {
+    "description": "Name der Holzkiste am Bouleplatz."
+  },
+  "boule_spielen": "Boule spielen",
+  "@boule_spielen": {
+    "description": "Knopf an der Kiste am Bouleplatz."
+  },
+  "boule_regel": "Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.",
+  "@boule_regel": {
+    "description": "Spielregeln von Boule in drei Sätzen."
+  },
+  "boule_wer": "Wer spielt mit?",
+  "@boule_wer": {
+    "description": "Überschrift über der Liste der Leute, die gerade Boule spielen könnten."
+  },
+  "boule_keiner": "Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.",
+  "@boule_keiner": {
+    "description": "Steht statt der Liste, wenn niemand da ist."
+  },
+  "boule_andere": "Die anderen sind gerade nicht unterwegs.",
+  "@boule_andere": {
+    "description": "Steht unter der Liste, wenn manche Mitspieler zu Hause sind."
+  },
+  "boule_stufe": "Wirft mit Stufe {n} von fünf",
+  "@boule_stufe": {
+    "description": "Vorlesetext: wie gut jemand Boule spielt.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_bilanz": "Bisher {a} gewonnen, {b} verloren",
+  "@boule_bilanz": {
+    "description": "Bilanz der eigenen Boulepartien gegen eine Person.",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_ich": "Du",
+  "@boule_ich": {
+    "description": "Die eigene Zeile auf der Punktetafel."
+  },
+  "boule_stand": "Punkte: du {ich}, {name} {er}. Gespielt wird bis sieben.",
+  "@boule_stand": {
+    "description": "Vorlesetext der Punktetafel.",
+    "placeholders": {
+      "ich": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "er": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_rollen": "Rollen",
+  "@boule_rollen": {
+    "description": "Wurfart: flach werfen, die Kugel rollt fast den ganzen Weg."
+  },
+  "boule_legen": "Legen",
+  "@boule_legen": {
+    "description": "Wurfart: in hohem Bogen, die Kugel rollt nur noch ein Stück."
+  },
+  "boule_schiessen": "Schießen",
+  "@boule_schiessen": {
+    "description": "Wurfart: hart und gerade auf eine Kugel, die weg soll."
+  },
+  "boule_naeher": "Näher hinsehen",
+  "@boule_naeher": {
+    "description": "Knopf: beim Zielen dichter an die Kugeln herangehen."
+  },
+  "boule_werfen": "Werfen",
+  "@boule_werfen": {
+    "description": "Knopf auf dem Handy: gedrückt halten und loslassen."
+  },
+  "boule_tipp_rollen": "Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.",
+  "@boule_tipp_rollen": {
+    "description": "Erklärung der Wurfart Rollen."
+  },
+  "boule_tipp_legen": "Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.",
+  "@boule_tipp_legen": {
+    "description": "Erklärung der Wurfart Legen."
+  },
+  "boule_tipp_schiessen": "Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.",
+  "@boule_tipp_schiessen": {
+    "description": "Erklärung der Wurfart Schießen."
+  },
+  "boule_hilfe_pc": "Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.",
+  "@boule_hilfe_pc": {
+    "description": "Anleitung vor dem ersten Wurf am Rechner."
+  },
+  "boule_hilfe_finger": "Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.",
+  "@boule_hilfe_finger": {
+    "description": "Anleitung vor dem ersten Wurf auf dem Handy."
+  },
+  "boule_sau_du": "Du wirfst das Schweinchen, die kleine Zielkugel.",
+  "@boule_sau_du": {
+    "description": "Steht unten, wenn man selbst die Zielkugel wirft."
+  },
+  "boule_sau_er": "{name} wirft das Schweinchen.",
+  "@boule_sau_er": {
+    "description": "Steht unten, wenn der andere die Zielkugel wirft.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_sau_kurz": "Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.",
+  "@boule_sau_kurz": {
+    "description": "Die Zielkugel lag außerhalb der erlaubten Strecke."
+  },
+  "boule_du": "Du bist dran.",
+  "@boule_du": {
+    "description": "Steht unten, wenn man selbst wirft."
+  },
+  "boule_er": "{name} ist dran.",
+  "@boule_er": {
+    "description": "Steht unten, wenn der andere wirft.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_ruhig": "Ruhige Hand!",
+  "@boule_ruhig": {
+    "description": "Kurzes Lob, wenn man genau im richtigen Augenblick losgelassen hat."
+  },
+  "boule_frueh": "Ein wenig zu früh losgelassen",
+  "@boule_frueh": {
+    "description": "Kurze Rückmeldung nach dem Wurf."
+  },
+  "boule_spaet": "Ein wenig zu spät losgelassen",
+  "@boule_spaet": {
+    "description": "Kurze Rückmeldung nach dem Wurf."
+  },
+  "boule_vorn_ich": "Deine Kugel liegt vorn.",
+  "@boule_vorn_ich": {
+    "description": "Zwischenstand nach einem Wurf."
+  },
+  "boule_vorn_er": "{name} liegt vorn.",
+  "@boule_vorn_er": {
+    "description": "Zwischenstand nach einem Wurf.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_runde_ich": "{n, plural, =1{Ein Punkt für dich} other{{n} Punkte für dich}}",
+  "@boule_runde_ich": {
+    "description": "Ergebnis einer Runde.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_runde_er": "{n, plural, =1{Ein Punkt für {name}} other{{n} Punkte für {name}}}",
+  "@boule_runde_er": {
+    "description": "Ergebnis einer Runde.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_cm": "{n} cm",
+  "@boule_cm": {
+    "description": "Abstand am Maßband.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_gewonnen": "Gewonnen!",
+  "@boule_gewonnen": {
+    "description": "Ende der Boulepartie."
+  },
+  "boule_verloren": "{name} gewinnt.",
+  "@boule_verloren": {
+    "description": "Ende der Boulepartie.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_noch": "Noch eine Partie",
+  "@boule_noch": {
+    "description": "Knopf nach der Boulepartie."
+  },
+  "boule_allein": "Allein üben",
+  "@boule_allein": {
+    "description": "Überschrift an der Kugelkiste über den Kunststücken für eine Person."
+  },
+  "boule_karten": "Emils Karten",
+  "@boule_karten": {
+    "description": "Eintrag an der Kugelkiste: zwölf Kunststücke zum Alleinüben."
+  },
+  "boule_karten_stand": "{n} von {alle} geschafft",
+  "@boule_karten_stand": {
+    "description": "Wie viele Kunststücke geschafft sind.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_karte_nr": "Karte {n} von {alle}",
+  "@boule_karte_nr": {
+    "description": "Über dem Kunststück: die wievielte Karte das ist.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_versuch": "Versuch {n}",
+  "@boule_versuch": {
+    "description": "Der wievielte Versuch bei diesem Kunststück gerade läuft.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boule_noch_wurf": "Und jetzt der zweite Wurf.",
+  "@boule_noch_wurf": {
+    "description": "Kunststück mit zwei Würfen: der erste ist geworfen."
+  },
+  "boule_geschafft": "Geschafft!",
+  "@boule_geschafft": {
+    "description": "Das Kunststück ist gelungen."
+  },
+  "boule_nicht_ganz": "Nicht ganz. Alles liegt wieder am Platz.",
+  "@boule_nicht_ganz": {
+    "description": "Das Kunststück ist misslungen, die Kugeln liegen wieder wie am Anfang."
+  },
+  "boule_andere_karte": "Andere Karte",
+  "@boule_andere_karte": {
+    "description": "Knopf: ein anderes Kunststück vornehmen."
+  },
+  "boule_naechste_karte": "Nächste Karte",
+  "@boule_naechste_karte": {
+    "description": "Knopf nach einem geschafften Kunststück."
+  },
+  "boule_umschlag": "Umschlag öffnen",
+  "@boule_umschlag": {
+    "description": "Knopf nach dem letzten Kunststück: Darin liegt ein Brief."
+  },
+  "boule_zur_kiste": "Zurück zur Kiste",
+  "@boule_zur_kiste": {
+    "description": "Knopf: zurück zur Auswahl, wer mitspielt und was man übt."
+  },
+  "boule_tipp_emil": "Emils Stern zeigt, wohin er gezielt hat. Wurf: {art}",
+  "@boule_tipp_emil": {
+    "description": "Hilfe nach einigen Versuchen: Auf dem Kies liegt ein Stern, und so wurde geworfen.",
+    "placeholders": {
+      "art": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_kugeln": "Deine Kugeln",
+  "@boule_kugeln": {
+    "description": "Überschrift über der Auswahl, mit welchen Kugeln man wirft."
+  },
+  "boule_kugeln_zu": "Gibt es für einen Sieg über {name}.",
+  "@boule_kugeln_zu": {
+    "description": "Diese Kugeln sind noch nicht frei.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_kugeln_karten": "Gibt es für alle zwölf Karten.",
+  "@boule_kugeln_karten": {
+    "description": "Diese Kugeln sind noch nicht frei."
+  },
+  "boule_kugeln_neu": "Neu in deiner Kiste: {name}",
+  "@boule_kugeln_neu": {
+    "description": "Nach dem ersten Sieg: Man darf jetzt mit den Kugeln des anderen werfen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boule_platz_verlassen": "Platz verlassen",
+  "@boule_platz_verlassen": {
+    "description": "Knopf: vom Bouleplatz zurück in den Park."
+  },
   "treff_marke": "Gleich geht es los",
   "treff_gleich": "{name} schlägt das hier gleich auf. {text}",
-  "@treff_gleich": {"placeholders": {"name": {"type": "String"}, "text": {"type": "String"}}},
+  "@treff_gleich": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "treff_lust": "Worauf hast du Lust?",
   "treff_lust_text": "Tippe an, was du gern spielen würdest. Die anderen sehen es.",
   "treff_wuensche": "Das wünschen sich die anderen",
   "treff_ab": "ab {n} Leuten",
-  "@treff_ab": {"placeholders": {"n": {"type": "int"}}},
+  "@treff_ab": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "treff_bis": "bis {n} Leute",
-  "@treff_bis": {"placeholders": {"n": {"type": "int"}}},
+  "@treff_bis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "fahnd_text": "Eine Person rät, alle anderen sehen das Wort auf dem eigenen Schirm. Dumm nur: Alle haben eine heimliche Vorschrift und dürfen nur singen, nur flüstern oder nur Fragen stellen.",
   "fahnd_unter": "Alle sehen das Wort, nur eine Person nicht. Und beim Beschreiben gelten seltsame Regeln.",
   "fahnd_hin": "Fahndung beginnen",
@@ -16700,23 +17247,50 @@
   "fahnd_schalter": "Heimliche Vorschriften",
   "fahnd_schalter_text": "Alle bekommen eine andere: nur singen, nur flüstern, nur Fragen stellen.",
   "fahnd_zug": "Zug {n} von {ganz}",
-  "@fahnd_zug": {"placeholders": {"n": {"type": "int"}, "ganz": {"type": "int"}}},
+  "@fahnd_zug": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "ganz": {
+        "type": "int"
+      }
+    }
+  },
   "fahnd_du_raetst": "Du rätst!",
   "fahnd_du_raetst_text": "Such dir eine Schublade aus. Dann sehen alle das Wort, nur du nicht.",
   "fahnd_raet": "{name} rät",
-  "@fahnd_raet": {"placeholders": {"name": {"type": "String"}}},
+  "@fahnd_raet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "fahnd_raet_text": "Gleich siehst du das Wort. Beschreibe es, aber sag es nicht.",
   "fahnd_vorschrift": "Nur für dich",
   "fahnd_vorschrift_text": "Das gilt, sobald geredet werden darf. Verrate es nicht.",
   "fahnd_stern_ging": "Der Stern ging an {name}.",
-  "@fahnd_stern_ging": {"placeholders": {"name": {"type": "String"}}},
+  "@fahnd_stern_ging": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "fahnd_stern_dir": "Der Stern ging an dich!",
   "fahnd_ohren": "Spitz die Ohren!",
   "fahnd_schwer": "Zu schwer",
   "fahnd_stern": "Wer hatte die besten Hinweise?",
   "fahnd_stern_text": "Jetzt siehst du, was alle durften. Tippe jemanden an, der Stern zählt zwei Punkte.",
   "fahnd_stern_andere": "{name} vergibt den Stern",
-  "@fahnd_stern_andere": {"placeholders": {"name": {"type": "String"}}},
+  "@fahnd_stern_andere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "fahnd_niemand": "Kein Stern",
   "fahnd_woerter": "Diese Wörter waren es",
   "fahnd_ruht_text": "Zum Raten braucht es wenigstens zwei Leute.",
@@ -16725,6 +17299,89 @@
   "fahnd_stern_nur": "Tippe jemanden an. Der Stern zählt zwei Punkte.",
   "fahnd_augen": "Augen auf!",
   "fahnd_stirn_text": "Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.",
+  "ankunft_g13_leuchten": "Leuchten",
+  "ankunft_g13_tippen": "An den Ast tippen",
+  "ankunft_g13_morgen": "Morgen.",
+  "ankunft_g13_entlang": "An den Büchern entlang",
+  "ankunft_g13_geben": "Ein halbes Blatt einpacken",
+  "ankunft_g14_beissen": "Hineinbeißen",
+  "ankunft_g14_fragen": "Jemanden fragen",
+  "ankunft_g14_werSindSie": "Wer sind Sie?",
+  "ankunft_g14_hinauf": "Hinaufgehen",
+  "ankunft_g14_walter": "Zu Walter",
+  "ankunft_g15_stiefel": "Stiefel anziehen",
+  "ankunft_g15_telefon": "Telefon",
+  "ankunft_g15_psst": "psst",
+  "ankunft_g15_lauschen": "Den Tropfen zuhören",
+  "ankunft_g15_klopfen": "Laut klopfen",
+  "ankunft_g15_warten": "Auf die Sonne warten",
+  "ankunft_g16_gleis": "Zum Gleis gehen",
+  "ankunft_g16_schweigen": "Nichts sagen",
+  "ankunft_g16_lochen": "Ganz langsam lochen",
+  "ankunft_g16_muetze": "Mütze gerade rücken",
+  "ankunft_g16_umschlag": "Umschlag nehmen",
+  "ankunft_g16_hafen": "Am Kai entlanggehen",
+  "ankunft_g16_tafel": "2 · Hamburg",
+  "ankunft_g16_karte": "Hamburg",
+  "ankunft_g16_einfach": "Einfache Fahrt",
+  "ankunft_g16_schild": "Frühstück für zwei",
+  "ankunft_g17_abreissen": "Blatt abreißen",
+  "ankunft_g17_sitzen": "Neun Monate sitzen",
+  "ankunft_g17_brot": "Noch ein Brot",
+  "ankunft_g17_graben": "Umgraben",
+  "ankunft_g18_umdrehen": "Karte umdrehen",
+  "ankunft_g18_quer": "Karte quer halten",
+  "ankunft_g18_fahren": "Nach Silberhau fahren",
+  "ankunft_g18_hinauf": "Den Rest hinaufgehen",
+  "ankunft_g18_gruss": "Grüße aus Silberhau",
+  "ankunft_g19_eis": "Eiswürfel hineinwerfen",
+  "ankunft_g19_kasse": "Kasse nachzählen",
+  "ankunft_g19_schildkasse": "Kasse",
+  "ankunft_g19_hoch": "Hinaufsehen",
+  "ankunft_g19_gesperrt": "Gesperrt",
+  "ankunft_g19_gehen": "Durch die Hitze gehen",
+  "ankunft_g19_kreuz": "Durchs Drehkreuz",
+  "ankunft_g19_fest": "75 Jahre Freibad Lerchenfeld",
+  "ankunft_g20_schild": "Schild gerade rücken",
+  "ankunft_g20_nichts": "Nicht arbeiten",
+  "ankunft_g20_wunsch": "Sich etwas wünschen",
+  "ankunft_g20_weiter": "Weiterfahren",
+  "ankunft_g21_herbst": "Auf Herbst umräumen",
+  "ankunft_g21_lauschen": "Mithören",
+  "ankunft_g21_blaettern": "Hefte durchsehen",
+  "ankunft_g21_hihi": "hihi",
+  "ankunft_g21_fragen": "Nach der Schule fragen",
+  "ankunft_g21_schneiden": "Kuchen schneiden",
+  "ankunft_g21_hinein": "Durchs Schultor",
+  "ankunft_g21_schule": "Schule am Lindenwall",
+  "ankunft_g22_fallen": "Fallen lassen",
+  "ankunft_g22_museum": "Stadtmuseum",
+  "ankunft_g22_warten": "Abwarten",
+  "ankunft_g22_nicken": "Nicken",
+  "ankunft_g22_darf": "Darf ich?",
+  "ankunft_g22_tuch": "Unter das Tuch sehen",
+  "ankunft_g23_hochsehen": "Nach oben sehen",
+  "ankunft_g23_dose": "Kurz hineinsehen",
+  "ankunft_g23_auspacken": "Weiter auspacken",
+  "ankunft_g23_november": "Bis November warten",
+  "ankunft_g23_aussteigen": "Aussteigen",
+  "ankunft_g24_suchen": "Weitersuchen",
+  "ankunft_g24_umdrehen": "Karte umdrehen",
+  "ankunft_g24_abzaehlen": "Abzählen",
+  "ankunft_g24_finden": "Nachzählen",
+  "ankunft_g24_los": "Losgehen",
+  "ankunft_g24_gruss": "Grüße aus der Brückenstraße",
+  "ankunft_zb_hoeren": "Hinhören",
+  "ankunft_zb_dong": "Dong!",
+  "ankunft_zb_schublade": "Schublade aufziehen",
+  "ankunft_zb_hm": "Hm.",
+  "ankunft_zb_huepfen": "Hüpfen",
+  "ankunft_zb_gewonnen": "Gewonnen!",
+  "ankunft_zb_schreiben": "Antworten",
+  "ankunft_zb_atmen": "Tief einatmen",
+  "ankunft_zb_tasche": "In den Taschen suchen",
+  "ankunft_zb_notizbuch": "Kein Notizbuch.",
+  "ankunft_zb_gruessgott": "Grüß Gott!",
   "spaet_unter": "Alle fragen denselben Nachtportier aus. Wer zuerst weiß, was im Zimmer los war, klingelt.",
   "spaet_text": "Herr Leise erzählt, was in einem Zimmer Seltsames geschah. Reihum stellt ihr ihm eine Frage, und alle hören die Antwort. Wer es zu wissen glaubt, klingelt: je früher, desto mehr Punkte.",
   "spaet_hin": "An die Rezeption",

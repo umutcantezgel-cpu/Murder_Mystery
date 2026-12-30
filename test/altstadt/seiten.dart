@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mordakte/altstadt/boule.dart';
 import 'package:mordakte/altstadt/kanal.dart';
 import 'package:mordakte/altstadt/schach.dart';
 import 'package:mordakte/altstadt/seite.dart';
@@ -57,6 +58,7 @@ class Altstadtprobe {
     Stadt.vergiss();
     Schachheft.vergiss();
     Kanal.vergiss();
+    Bouleheft.vergiss();
     await t.pumpWidget(
       RepaintBoundary(
         key: rahmen,

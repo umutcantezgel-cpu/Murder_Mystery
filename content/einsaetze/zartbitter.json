@@ -1,0 +1,1442 @@
+{
+ "haus": {
+  "titel": "Ein halbes Rezept",
+  "text": "Ein alter Gießer hat seine berühmteste Praline vergessen. Drei Nächte lang geht es durch eine Schokoladenfabrik, in der noch jemand auf Socken unterwegs ist."
+ },
+ "einsaetze": [
+  {
+   "titel": "Nummer siebzehn",
+   "untertitel": "Such das Rezept einer Praline, die es nicht mehr gibt",
+   "auftrag": [
+    "Anton Rübsam hat früher in dieser Fabrik Pralinen gegossen. Seine berühmteste war das Hagebuttenherz, und alte Leute reden heute noch davon. Am Sonntag ist sein Hochzeitstag, und er möchte seiner Anna genau so ein Herz schenken.",
+    "Nur hat er vergessen, wie es geht. Finde die Karte mit dem Rezept und die alte Gießform. Aber leise: Wenn er selbst fragt, weiß es bis Mittag die ganze Stadt, und Anna zuerst."
+   ],
+   "start": [
+    4.5,
+    20.5
+   ],
+   "ausgang": "am_tor",
+   "zeit": 290,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_balduin",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#8a4b2a",
+      "skin": "#efc4a6",
+      "hair": "#8d8781",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+      "feature": "Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        27.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        22.5,
+        16.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        16.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        20.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        4.5,
+        15.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_kutscher",
+     "name": "Der Kutscher",
+     "look": {
+      "coat": "#34475a",
+      "skin": "#dba987",
+      "hair": "#2f2620",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Kutscherjacke, Pelzstiefel, Handschuhe",
+      "feature": "Rote Nase und ein sehr langer Schal"
+     },
+     "start": [
+      27.5,
+      20.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "sorten",
+     "titel": "Schlag im Sortenbuch nach",
+     "name": "Das Sortenbuch",
+     "ort": "buecherregal",
+     "art": "ansehen",
+     "was": "buch",
+     "farbe": "6B3B24",
+     "text": "„Hagebuttenherz. Nummer siebzehn. Erfunden von A. Rübsam. Sehr beliebt, sehr klebrig.“ Die Karten der alten Sorten stehen im Musterzimmer, hinter den Fahrplänen. Dort sucht wirklich niemand etwas Süßes."
+    },
+    {
+     "id": "kartei",
+     "titel": "Öffne den Karteikasten im Musterzimmer",
+     "name": "Der Karteikasten hinter den Fahrplänen",
+     "ort": "fahrplanschrank",
+     "art": "handgriff",
+     "nach": [
+      "sorten"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "zb1_kasten",
+       "titel": "Der Karteikasten",
+       "auftrag": "Ein kleines Schloss. Heb die Stifte an, bis es klickt.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Die alten Sorten",
+       "auftrag": "Sechzehn, siebzehn, achtzehn. Wo steckt sie?",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "zettel",
+         "was": "zettel",
+         "x": 52,
+         "y": 56,
+         "name": "Ein Zettel statt der Karte",
+         "text": "„Ausgeliehen. Kommt wieder. A.“ Mehr steht da nicht.",
+         "gross": 1.3,
+         "dreh": -6
+        },
+        {
+         "id": "schokolade",
+         "was": "fingerabdruck",
+         "x": 78,
+         "y": 34,
+         "name": "Ein süßer Daumen",
+         "text": "Jemand hatte Schokolade an den Fingern. Das engt es hier leider nicht ein.",
+         "sicht": "lampe",
+         "farbe": "5A3420",
+         "noetig": false
+        }
+       ],
+       "dinge": [
+        {
+         "was": "karteikarte",
+         "x": 50,
+         "y": 54,
+         "lose": true,
+         "ueber": "zettel",
+         "gross": 1.2,
+         "dreh": 4,
+         "text": "Nummer achtzehn: Senfkrokant. „Nie wieder“, steht darunter."
+        },
+        {
+         "was": "karteikarte",
+         "x": 22,
+         "y": 32,
+         "dreh": -10,
+         "farbe": "E4D4C0",
+         "text": "Nummer sechzehn: Veilchentaler. „Gut gegen Tanten.“"
+        },
+        {
+         "was": "karteikarte",
+         "x": 26,
+         "y": 72,
+         "dreh": 14,
+         "farbe": "D9DCC4",
+         "text": "Nummer neun: Der doppelte Willibald. Niemand weiß mehr, wer das war."
+        },
+        {
+         "was": "silberpapier",
+         "x": 76,
+         "y": 70,
+         "dreh": 22
+        },
+        {
+         "was": "kruemel",
+         "x": 60,
+         "y": 84
+        },
+        {
+         "was": "bleistift",
+         "x": 78,
+         "y": 18,
+         "dreh": 80
+        }
+       ],
+       "rahmen": "kiste",
+       "grundfarbe": "6A4A30"
+      }
+     ],
+     "was": "zettel",
+     "text": "Nummer sechzehn ist da. Nummer achtzehn ist auch da. Dazwischen steckt ein Zettel: „Ausgeliehen. Kommt wieder. A.“ Jemand war schneller als du, und dieser Jemand hat Manieren.",
+     "wahl": {
+      "frage": "Was machst du mit dem Zettel?",
+      "optionen": [
+       {
+        "id": "zb_frage",
+        "text": "Eine Frage darunterschreiben",
+        "folge": "„Wann ungefähr?“, schreibst du. So viel Höflichkeit muss sein unter Leuten, die nachts in Fabriken stehen."
+       },
+       {
+        "id": "zb_zettel",
+        "text": "Ihn mitnehmen",
+        "folge": "Du steckst ihn ein. Vielleicht erkennt Anton die Schrift. Der Platz zwischen sechzehn und achtzehn sieht jetzt sehr leer aus."
+       }
+      ]
+     }
+    },
+    {
+     "id": "form",
+     "titel": "Such die alte Gießform im Gießsaal",
+     "name": "Das Regal mit den Hasenformen",
+     "ort": "formenregal_2",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Hinter den Hasen",
+       "auftrag": "Schieb die Hasen beiseite. Was steht dahinter?",
+       "grund": "regal",
+       "funde": [
+        {
+         "id": "form",
+         "was": "herzform",
+         "x": 62,
+         "y": 58,
+         "name": "Die Herzform",
+         "text": "Kupfer, schwer und ganz ohne Staub. Innen ist etwas eingeritzt.",
+         "gross": 1.4
+        }
+       ],
+       "dinge": [
+        {
+         "was": "hasenform",
+         "x": 62,
+         "y": 58,
+         "lose": true,
+         "ueber": "form",
+         "gross": 1.2,
+         "text": "Ein Hase. Er schaut, als hätte er dich erwartet."
+        },
+        {
+         "was": "hasenform",
+         "x": 24,
+         "y": 30,
+         "lose": true,
+         "dreh": -4
+        },
+        {
+         "was": "hasenform",
+         "x": 40,
+         "y": 58,
+         "lose": true
+        },
+        {
+         "was": "osterei",
+         "x": 78,
+         "y": 30,
+         "farbe": "D9A5B4",
+         "text": "Für Ostern. Die denken hier weit voraus."
+        },
+        {
+         "was": "osterei",
+         "x": 86,
+         "y": 82,
+         "farbe": "9FC2D6"
+        },
+        {
+         "was": "schachtel",
+         "x": 26,
+         "y": 84
+        },
+        {
+         "was": "spinnwebe",
+         "x": 90,
+         "y": 12
+        }
+       ],
+       "grundfarbe": "5A3A28"
+      }
+     ],
+     "was": "herzform",
+     "text": "In der Form steht winzig und verkehrt herum: „Dreimal tauchen. Dazwischen ein Lied lang warten.“ Das ist die Schale. Von einer Füllung steht da kein Wort. Und jemand hat die Form vor Kurzem abgewaschen."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "loeffelbrett",
+     "was": "fahrkarte",
+     "name": "Zwei Fahrkarten ans Meer",
+     "text": "Hin und zurück, für zwei. Auf der Rückseite steht mit Bleistift: „Nächstes Jahr bestimmt.“ Die Tinte vom Stempel ist längst braun."
+    },
+    {
+     "id": "f2",
+     "ort": "salontisch",
+     "was": "kruemel",
+     "name": "Krümel in einer Reihe",
+     "text": "Jemand hat sie der Größe nach geordnet. Nachtwachen sind lang."
+    },
+    {
+     "id": "f3",
+     "ort": "zuckerkiste",
+     "was": "zinnsoldat",
+     "name": "Ein Zinnsoldat im Zucker",
+     "text": "Er steht bis zum Gürtel im Zucker und schaut sehr entschlossen. Auf dem Sockel steht: „Polarforscher“."
+    }
+   ],
+   "verstecke": {
+    "schneemann": "Hinter dem Schneemann",
+    "schneehaufen": "Hinter dem Schneehaufen",
+    "schokokessel": "Im leeren Kupferkessel",
+    "kakaosaecke": "Hinter den Kakaosäcken",
+    "laufband_2": "Unter dem Laufband"
+   },
+   "geraete": {
+    "dampfpfeife": {
+     "tun": "An der Dampfpfeife ziehen",
+     "weite": 13,
+     "klang": "els_pfiff"
+    },
+    "rechenmaschine": {
+     "tun": "An der Rechenmaschine kurbeln",
+     "weite": 9,
+     "klang": "klingel_alt"
+    }
+   },
+   "aus": [
+    "flurlampe_2"
+   ],
+   "ende": {
+    "gut": "Anton dreht die Form ins Licht und wird ganz still. „Dreimal tauchen“, sagt er. „Das war ich.“ Dann erzählst du von dem Zettel. „A.“, sagt er. „Das bin ich auch. Aber ich war es nicht.“",
+    "gesehen": "Der Nachtwächter singt seit heute zwei Strophen mehr, sicher ist sicher. Anton dreht die Form ins Licht. „Dreimal tauchen. Das war ich.“ Dann erzählst du von dem Zettel. „A.“, sagt er. „Das bin ich auch. Aber ich war es nicht.“"
+   },
+   "id": "zartbitter_1",
+   "nr": 1
+  },
+  {
+   "titel": "Der Topf ist noch warm",
+   "untertitel": "Koch eine Füllung, die auf keinem Zettel steht",
+   "auftrag": [
+    "Die Schale kann Anton wieder. Die Füllung nicht. „Rot“, sagt er, „und irgendwie nach Winter.“ Mehr ist da nicht.",
+    "Also wird probiert. Hol Hagebuttenmus aus dem Kühlraum und Vanille aus dem Lager, und koch in der Versuchsküche einen Topf voll. Und sieh im Karteikasten nach, ob sich A. gemeldet hat."
+   ],
+   "start": [
+    5.5,
+    20.5
+   ],
+   "ausgang": "am_tor",
+   "zeit": 360,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_balduin",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#8a4b2a",
+      "skin": "#efc4a6",
+      "hair": "#8d8781",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+      "feature": "Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart"
+     },
+     "start": [
+      16.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        27.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        16.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        22.5,
+        14.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        15.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        10.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_dame",
+     "name": "Jemand mit Kopftuch",
+     "look": {
+      "coat": "#7a3f55",
+      "skin": "#f0cdb6",
+      "hair": "#b9b2ac",
+      "hat": "kopftuch",
+      "headColor": "#e9dcc0",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Weinroter Wintermantel, Kopftuch mit Punkten, dicke Socken",
+      "feature": "Ein Henkelkorb am Arm"
+     },
+     "start": [
+      15.5,
+      16.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        6.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        16.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.0
+    },
+    {
+     "id": "w_kutscher",
+     "name": "Der Kutscher",
+     "look": {
+      "coat": "#34475a",
+      "skin": "#dba987",
+      "hair": "#2f2620",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Kutscherjacke, Pelzstiefel, Handschuhe",
+      "feature": "Rote Nase und ein sehr langer Schal"
+     },
+     "start": [
+      24.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        28.5,
+        20.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "verschlossen": {
+    "versuch_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "zb2_kueche",
+      "titel": "Die Versuchsküche",
+      "auftrag": "Ein Küchenschloss. Es klebt ein bisschen.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Verschlossen. Durch den Marmorsaal kommt man auch hinein, nur ist dort gerade jemand."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "antwort",
+     "titel": "Sieh nach, ob A. geantwortet hat",
+     "name": "Der Karteikasten",
+     "ort": "fahrplanschrank",
+     "art": "ansehen",
+     "wenn": "zb_frage",
+     "was": "zettel",
+     "text": "Unter deiner Frage steht jetzt eine Antwort: „Bis Sonntag. Bitte nicht drängeln. A.“ Daneben ist ein winziger roter Fleck. Er riecht nach Hagebutte."
+    },
+    {
+     "id": "antwort2",
+     "titel": "Sieh im Karteikasten nach",
+     "name": "Der Karteikasten",
+     "ort": "fahrplanschrank",
+     "art": "ansehen",
+     "wenn": "!zb_frage",
+     "was": "zettel",
+     "text": "Dort steckt ein neuer Zettel, und er ist etwas gekränkt: „Wer nimmt denn einen Zettel mit? Das war doch nur ein Zettel! Bis Sonntag. A.“ Daneben ist ein winziger roter Fleck. Er riecht nach Hagebutte."
+    },
+    {
+     "id": "mus",
+     "titel": "Hol das Hagebuttenmus aus dem Kühlraum",
+     "name": "Der Tisch mit den Kühlblechen",
+     "ort": "kuehltisch",
+     "art": "nehmen",
+     "was": "einmachglas",
+     "farbe": "B4321E",
+     "text": "Ein großes Glas, ganz hinten unter den Blechen. Auf dem Deckel ist der Reif schon verwischt, und oben fehlen genau drei Löffel. Du bist heute nicht der erste Gast."
+    },
+    {
+     "id": "vanille",
+     "titel": "Hol eine Vanilleschote aus dem Kakaolager",
+     "name": "Der Schrank mit der Vanille",
+     "ort": "vanilleschrank",
+     "art": "nehmen",
+     "was": "zimtstange",
+     "farbe": "3A2217",
+     "text": "Innen hängt eine Liste. Wer etwas nimmt, trägt sich ein. „Eine Schote. Entschuldigung. A.“, steht in der letzten Zeile. Du schreibst darunter: „Noch eine. Auch Entschuldigung.“"
+    },
+    {
+     "id": "kochen",
+     "titel": "Koch einen Versuch in der Versuchsküche",
+     "name": "Der kleine Herd",
+     "ort": "versuchsherd",
+     "art": "handgriff",
+     "nach": [
+      "mus",
+      "vanille"
+     ],
+     "szenen": [
+      {
+       "handgriff": "kochen",
+       "id": "zb2_fuellung",
+       "gefaess": "topf",
+       "ort": "kueche",
+       "feuer": true,
+       "titel": "Rot, und irgendwie nach Winter",
+       "auftrag": "Koch eine Füllung. Was kommt zuerst, was zuletzt?",
+       "anfang": "Der Topf auf dem Herd ist noch warm. Du warst das nicht.",
+       "schritte": [
+        {
+         "id": "mus",
+         "tat": "hinein",
+         "name": "Hagebuttenmus",
+         "text": "Das ganze Mus in den warmen Topf.",
+         "gut": "Es blubbert einmal, sehr leise. In diesem Haus nehmen offenbar alle Rücksicht."
+        },
+        {
+         "id": "ruehren",
+         "tat": "ruehren",
+         "runden": 7,
+         "text": "Rühren, bis es glatt ist.",
+         "gut": "Glatt wie Samt. Rot stimmt schon einmal."
+        },
+        {
+         "id": "honig",
+         "tat": "giessen",
+         "runden": 3,
+         "name": "Honig",
+         "text": "Einen langen Löffel Honig in das glatte Mus.",
+         "gut": "Er sinkt ein und kommt golden wieder hoch.",
+         "frueh": "Der Honig setzt sich auf die Klümpchen und bleibt dort. Erst glatt rühren."
+        },
+        {
+         "id": "vanille",
+         "tat": "hinein",
+         "runden": 2,
+         "name": "Vanille",
+         "text": "Die Schote hinterher, wenn es süß ist.",
+         "gut": "Jetzt riecht es, wie eine warme Mütze sich anfühlt.",
+         "frueh": "Noch ist es sauer. Da macht die Vanille ein Gesicht."
+        },
+        {
+         "id": "salz",
+         "tat": "streuen",
+         "name": "Salz",
+         "text": "Zum Schluss eine Prise Salz.",
+         "gut": "Eine Prise. Fast ist es da, was Anton gemeint hat. Fast.",
+         "frueh": "Salz ist das letzte Wort. Vorher müssen die anderen ausreden."
+        }
+       ],
+       "tipps": [
+        {
+         "text": "Zuerst muss etwas im Topf sein, das man rühren kann."
+        },
+        {
+         "text": "Glatt, dann süß, dann die Vanille. Das Salz kommt zuletzt."
+        }
+       ],
+       "rufe": [
+        {
+         "id": "eile",
+         "text": "Ein roter Spritzer landet an der Wand. Neben einem anderen roten Spritzer."
+        },
+        {
+         "id": "erst",
+         "text": "Da schwimmen noch Klümpchen. Erst rühren."
+        },
+        {
+         "id": "brennt",
+         "text": "Es setzt an. Wenn das jemand riecht, steht gleich die ganze Nachtschicht hier."
+        }
+       ]
+      }
+     ],
+     "was": "herzpraline",
+     "text": "Außen ist dein Herz ein Traum. Innen schmeckt es wie Marmelade, die sich verlaufen hat. Etwas fehlt, und es steht in keinem Schrank."
+    },
+    {
+     "id": "korb",
+     "titel": "Wirf einen Blick in den Korb daneben",
+     "name": "Der Korb mit den misslungenen Pralinen",
+     "ort": "pralinenkorb",
+     "art": "ansehen",
+     "nach": [
+      "kochen"
+     ],
+     "was": "fleck",
+     "farbe": "B4321E",
+     "text": "Elf rote Kleckse liegen darin, alle von heute Nacht. Du probierst einen, und er schmeckt genau nach Winter. Nur eine Schale hat keiner. Da kann jemand alles, was Anton nicht kann, und nichts von dem, was er kann.",
+     "wahl": {
+      "frage": "Was lässt du hier?",
+      "optionen": [
+       {
+        "id": "zb_herz",
+        "text": "Eine leere Schale danebenlegen",
+        "folge": "Du gießt noch ein Herz und lässt es hohl. Es ist eine Frage, nur eben aus Schokolade."
+       },
+       {
+        "id": "zb_glanz",
+        "text": "Alles blank putzen und verschwinden",
+        "folge": "Du putzt den Herd, bis er glänzt. Hier hat noch nie jemand den Herd geputzt. Das wird auffallen."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "schneemann",
+     "was": "brille",
+     "name": "Eine Brille im Schnee",
+     "text": "Der Nachtwächter sucht sie seit Dienstag. Das erklärt, warum er den Schneemann mit „Guten Abend, Herr Direktor“ begrüßt."
+    },
+    {
+     "id": "f2",
+     "ort": "nikolausregal",
+     "was": "nikolaus",
+     "name": "Ein Nikolaus mit Halstuch",
+     "text": "Jemand hat ihm ein Stück Schleifenband umgebunden. In einem Kühlraum ist das nur vernünftig."
+    },
+    {
+     "id": "f3",
+     "ort": "walzwerk",
+     "was": "knopf",
+     "name": "Ein sehr flacher Knopf",
+     "text": "Er ist ins Walzwerk geraten. Jetzt ist er groß wie eine Untertasse und dünn wie eine Ausrede.",
+     "farbe": "B08A4A"
+    }
+   ],
+   "verstecke": {
+    "schneehaufen": "Hinter dem Schneehaufen",
+    "schokokessel": "Im leeren Kupferkessel",
+    "kakaosaecke": "Hinter den Kakaosäcken",
+    "laufband_2": "Unter dem Laufband",
+    "tafel_2": "Unter der langen Tafel"
+   },
+   "geraete": {
+    "dampfpfeife": {
+     "tun": "An der Dampfpfeife ziehen",
+     "weite": 13,
+     "klang": "els_pfiff"
+    },
+    "rechenmaschine": {
+     "tun": "An der Rechenmaschine kurbeln",
+     "weite": 9,
+     "klang": "klingel_alt"
+    }
+   },
+   "ende": {
+    "gut": "„Elf Stück ohne Schale?“, sagt Anton. „Wer macht denn so etwas?“ Dann muss er niesen. Auf seinem Taschentuch ist ein roter Fleck, und er riecht nach Hagebutte. „Das hat mir Anna heute früh eingesteckt“, sagt er. Du sagst lieber nichts.",
+    "gesehen": "Am Tor hängt jetzt ein Schild: „Kochen bitte nur bei Tag.“ Anton liest es und muss niesen. Auf seinem Taschentuch ist ein roter Fleck, und er riecht nach Hagebutte. „Das hat mir Anna heute früh eingesteckt“, sagt er. Du sagst lieber nichts."
+   },
+   "id": "zartbitter_2",
+   "nr": 2
+  },
+  {
+   "titel": "Ein Lied lang",
+   "untertitel": "Bring zwei halbe Rezepte in dieselbe Küche",
+   "auftrag": [
+    "Gestern stand Anna Rübsam vor deiner Tür, mit Kopftuch und Korb. Sie weiß nur noch die Füllung, und sie schämt sich. Anton weiß nur noch die Schale, und er schämt sich auch. Beide haben dich gebeten, dem anderen kein Wort zu sagen.",
+    "Also sagst du nichts. Du schreibst es auf. Hol Annas Zettel aus dem Packraum, setz beide Hälften zusammen und leg sie in die Versuchsküche. Um Mitternacht kommen beide dorthin. Jeder glaubt, da warte jemand, der das Rezept kennt. Das stimmt ja auch."
+   ],
+   "start": [
+    6.5,
+    20.5
+   ],
+   "ausgang": "am_tor",
+   "zeit": 430,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_balduin",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#8a4b2a",
+      "skin": "#efc4a6",
+      "hair": "#8d8781",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+      "feature": "Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart"
+     },
+     "start": [
+      10.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        28.5,
+        16.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        24.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_pack",
+     "name": "Die Packmeisterin",
+     "look": {
+      "coat": "#5d6b3f",
+      "skin": "#e9c3a4",
+      "hair": "#4a3526",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Olivgrünes Kleid mit weißer Schürze, aufgekrempelte Ärmel",
+      "feature": "Ein Bleistift hinter jedem Ohr"
+     },
+     "start": [
+      27.5,
+      6.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        4.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        6.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        27.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        4.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        27.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_dame",
+     "name": "Jemand mit Kopftuch",
+     "look": {
+      "coat": "#7a3f55",
+      "skin": "#f0cdb6",
+      "hair": "#b9b2ac",
+      "hat": "kopftuch",
+      "headColor": "#e9dcc0",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Weinroter Wintermantel, Kopftuch mit Punkten, dicke Socken",
+      "feature": "Ein Henkelkorb am Arm"
+     },
+     "start": [
+      17.5,
+      16.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        13.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        17.5,
+        16.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "!zb_herz",
+     "tempo": 1.0
+    },
+    {
+     "id": "w_traum",
+     "name": "Anna, ein bisschen zu früh",
+     "look": {
+      "coat": "#7a3f55",
+      "skin": "#f0cdb6",
+      "hair": "#b9b2ac",
+      "hat": "kopftuch",
+      "headColor": "#e9dcc0",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Weinroter Wintermantel, Kopftuch mit Punkten, dicke Socken",
+      "feature": "Ein Henkelkorb am Arm"
+     },
+     "start": [
+      21.5,
+      14.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "zb_herz"
+    },
+    {
+     "id": "w_kutscher",
+     "name": "Der Kutscher",
+     "look": {
+      "coat": "#34475a",
+      "skin": "#dba987",
+      "hair": "#2f2620",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Kutscherjacke, Pelzstiefel, Handschuhe",
+      "feature": "Rote Nase und ein sehr langer Schal"
+     },
+     "start": [
+      19.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        27.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        19.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "pack_tuer": {
+     "schluessel": "packschluessel",
+     "text": "Verschlossen. Die Schlüssel hängen im Pförtnerhaus, alle miteinander."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Finde den Schlüssel zum Packraum",
+     "name": "Der Schrank mit den Schlüsseln",
+     "ort": "schluesselbrett",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Lauter Schlüssel",
+       "auftrag": "Der vom Packraum trägt eine Schleife. Natürlich.",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 66,
+         "y": 64,
+         "name": "Der Schlüssel zum Packraum",
+         "text": "Eine Schleife aus Geschenkband. Doppelt gebunden, sehr ordentlich.",
+         "gross": 1.3,
+         "dreh": 24,
+         "farbe": "C9A24A"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "schal",
+         "x": 64,
+         "y": 62,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.5,
+         "farbe": "7A4A2E",
+         "text": "Ein Wollschal. Er riecht nach Buchteln."
+        },
+        {
+         "was": "schluesselbund",
+         "x": 28,
+         "y": 30,
+         "text": "„Alle anderen“, steht auf dem Schild."
+        },
+        {
+         "was": "schluessel",
+         "x": 78,
+         "y": 26,
+         "dreh": -40,
+         "farbe": "8A8D92",
+         "text": "„Keller. Haben wir nicht.“"
+        },
+        {
+         "was": "schluessel",
+         "x": 24,
+         "y": 72,
+         "dreh": 60,
+         "farbe": "9A7A4A",
+         "text": "„Dieser nicht.“ Mehr verrät das Schild nicht."
+        },
+        {
+         "was": "streichholzschachtel",
+         "x": 46,
+         "y": 86,
+         "dreh": 8
+        },
+        {
+         "was": "anhaenger",
+         "x": 48,
+         "y": 22
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "4A3A2C"
+      }
+     ],
+     "gibt": "packschluessel",
+     "gibtName": "Schlüssel zum Packraum",
+     "was": "schluessel",
+     "farbe": "C9A24A",
+     "text": "Er hing zwischen „Keller, haben wir nicht“ und „Dieser nicht“. Du nimmst ihn, und die Schleife gleich mit."
+    },
+    {
+     "id": "karte",
+     "titel": "Sieh nach, ob Karte siebzehn zurück ist",
+     "name": "Der Karteikasten",
+     "ort": "fahrplanschrank",
+     "art": "ansehen",
+     "was": "karteikarte",
+     "text": "Nummer siebzehn steckt wieder an ihrem Platz. „Hagebuttenherz“, steht darauf. „Schale: Anton fragen. Füllung: Anna fragen.“ Mehr hat da nie gestanden. Man hätte also nur fragen müssen."
+    },
+    {
+     "id": "haelfte",
+     "titel": "Finde Annas Zettel im Packraum",
+     "name": "Das Regal mit dem Geschenkpapier",
+     "ort": "packregal",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Hinter dem Geschenkpapier",
+       "auftrag": "Hier hat Anna früher Schleifen gebunden.",
+       "grund": "regal",
+       "funde": [
+        {
+         "id": "zettel",
+         "was": "zettel",
+         "x": 38,
+         "y": 58,
+         "name": "Annas Hälfte",
+         "text": "Runde Schrift, an die Rückwand geklebt. Mit Hagebuttenmus.",
+         "gross": 1.2,
+         "dreh": 5
+        }
+       ],
+       "dinge": [
+        {
+         "was": "silberpapier",
+         "x": 38,
+         "y": 58,
+         "lose": true,
+         "ueber": "zettel",
+         "gross": 1.7
+        },
+        {
+         "was": "seidenpapier",
+         "x": 70,
+         "y": 58,
+         "lose": true,
+         "gross": 1.4
+        },
+        {
+         "was": "schachtel",
+         "x": 22,
+         "y": 30,
+         "lose": true,
+         "farbe": "B8565A"
+        },
+        {
+         "was": "schachtel",
+         "x": 52,
+         "y": 30,
+         "lose": true,
+         "farbe": "6A8A9A"
+        },
+        {
+         "was": "hutschleife",
+         "x": 80,
+         "y": 30,
+         "farbe": "C04A5A",
+         "text": "Eine Schleife mit vier Ohren. Angeberei."
+        },
+        {
+         "was": "schere",
+         "x": 24,
+         "y": 84,
+         "dreh": 80
+        },
+        {
+         "was": "garnrolle",
+         "x": 64,
+         "y": 84,
+         "farbe": "C04A5A"
+        },
+        {
+         "was": "hagebutte",
+         "x": 82,
+         "y": 84,
+         "text": "Ein Zweig Hagebutten, ganz trocken. Der hängt hier schon sehr lange."
+        }
+       ],
+       "grundfarbe": "6A5030"
+      }
+     ],
+     "was": "zettel",
+     "text": "„Rühren, solange er pfeift. Wenn es still wird, füllen. Nicht vorher!“ Das also hat gefehlt. Es stand in keinem Schrank, weil es am anderen Tisch stand und pfiff."
+    },
+    {
+     "id": "rezept",
+     "titel": "Setz im Marmorsaal beide Hälften zusammen",
+     "name": "Der Marmortisch",
+     "ort": "marmortisch",
+     "art": "handgriff",
+     "nach": [
+      "karte",
+      "haelfte"
+     ],
+     "szenen": [
+      {
+       "handgriff": "haelften",
+       "id": "zb3_rezept",
+       "saat": 17,
+       "titel": "Zwei halbe Rezepte",
+       "auftrag": "Leg Antons Sätze an Annas Sätze. Dann mach Licht.",
+       "anfang": "Links steht, was Anton noch weiß. Rechts liegt, was Anna noch weiß.",
+       "falsch": "Das gäbe eine Praline, aber keine gute. Wo es hell wird, gehört etwas anderes hin.",
+       "ganz": "Es passt, Zeile für Zeile. Die beiden haben fünfunddreißig Jahre lang dasselbe Rezept vergessen, nur jeder ein anderes Stück.",
+       "paare": [
+        {
+         "links": "Während er die Form eintaucht,",
+         "rechts": "wärmt sie das Mus, aber nur ein bisschen."
+        },
+        {
+         "links": "Solange er sein Lied pfeift,",
+         "rechts": "rührt sie, und zwar im Takt."
+        },
+        {
+         "links": "Sobald es still wird,",
+         "rechts": "füllt sie das Herz bis zum Rand."
+        },
+        {
+         "links": "Das erste Herz bekommt nie der Kunde,",
+         "rechts": "das isst immer der andere."
+        }
+       ]
+      }
+     ],
+     "was": "karteikarte",
+     "text": "Jetzt steht alles auf der Karte. Es ist eigentlich kein Rezept für eine Praline. Es ist ein Rezept für zwei Leute in einer Küche."
+    },
+    {
+     "id": "hinlegen",
+     "titel": "Leg die Karte in die Versuchsküche",
+     "name": "Der Tisch mit den kleinen Töpfen",
+     "ort": "versuchstisch",
+     "art": "legen",
+     "nach": [
+      "rezept"
+     ],
+     "was": "hagebutte",
+     "text": "Du lehnst die Karte an den Topf, legst einen Zweig Hagebutten dazu und stellst zwei Hocker nebeneinander. Weit weg singt der Nachtwächter. Das Lied kennst du inzwischen. Er hat es von einem gelernt, der es beim Gießen immer gepfiffen hat."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "medaillenschrank",
+     "was": "pokal",
+     "name": "Ein sehr kleiner Pokal",
+     "text": "Es ist ein Eierbecher. „Dritter Platz im Frühstück“, hat jemand eingraviert. Die großen Pokale daneben wirken etwas verlegen."
+    },
+    {
+     "id": "f2",
+     "ort": "farbregal",
+     "was": "pinsel",
+     "name": "Ein Pinsel mit einem einzigen Haar",
+     "text": "Damit bekommen die Marzipanigel ihre Wimpern. Man muss dabei die Luft anhalten, der Igel auch."
+    },
+    {
+     "id": "f3",
+     "ort": "handkarren",
+     "was": "schachtel",
+     "name": "Ein Päckchen ohne Namen",
+     "text": "„Für den, der nachts immer die Türen zumacht.“ Das ist die Schrift der Packmeisterin. Sie zählt also nicht nur Schachteln.",
+     "farbe": "B8565A"
+    }
+   ],
+   "verstecke": {
+    "schneemann": "Hinter dem Schneemann",
+    "schneehaufen": "Hinter dem Schneehaufen",
+    "schokokessel": "Im leeren Kupferkessel",
+    "kakaosaecke": "Hinter den Kakaosäcken",
+    "laufband_2": "Unter dem Laufband",
+    "packtisch": "Unter dem Packtisch",
+    "tafel_2": "Unter der langen Tafel"
+   },
+   "geraete": {
+    "dampfpfeife": {
+     "tun": "An der Dampfpfeife ziehen",
+     "weite": 13,
+     "klang": "els_pfiff"
+    },
+    "rechenmaschine": {
+     "tun": "An der Rechenmaschine kurbeln",
+     "weite": 9,
+     "klang": "klingel_alt"
+    },
+    "pfoertnertisch": {
+     "tun": "Das Telefon klingeln lassen",
+     "weite": 10,
+     "verzug": 6,
+     "klang": "telefon"
+    }
+   },
+   "ende": {
+    "gut": "Am Sonntag steht eine Schachtel vor deiner Tür, darin liegen zwei Herzen. In der Küche der Rübsams pfeift jemand. „Fünfunddreißig Jahre“, sagt Anna, „und du hast nie gefragt, was drin ist.“ „Und du nie, was außen herum ist“, sagt Anton. Dann wird es still, und sie füllt.",
+    "gesehen": "Der Nachtwächter hat dich gesehen. Dann hat er die beiden in der Küche gesehen und ist auf Zehenspitzen weitergegangen. Am Sonntag steht eine Schachtel vor deiner Tür, darin liegen drei Herzen. Eins ist für ihn, steht dabei. Er habe das Lied so schön aufgehoben."
+   },
+   "id": "zartbitter_3",
+   "nr": 3
+  }
+ ]
+}

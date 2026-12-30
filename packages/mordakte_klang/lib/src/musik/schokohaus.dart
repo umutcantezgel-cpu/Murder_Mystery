@@ -209,3 +209,54 @@ Bus atmoSchokokalt() {
   b.addiere(Raum.neu(2.6, vor: 0.03, dumpf: 0.5, samen: 3323).hall(weit), 0.5);
   return _fertig(b, -38);
 }
+
+/// Der Gerichtssaal von Mandelbruck im März: zwölf schwarze Scheiben, ein Ofen, der sein Bestes gibt, eine Uhr. Draußen taut es,
+/// zwei Spatzen reden, und jemand auf einer Leiter putzt Fenster. Er ist schon bezahlt.
+Bus atmoRussfenster() {
+  final n = _n(52), z = KlangZufall(1903), wind = RingKurve(z, n, 5);
+  final b = _bett(n, z, [() => Filter.tief(210), () => Filter.hoch(45)], gleich: 0.5, huelle: (i) => 0.13 * (0.8 + 0.4 * wind.bei(i)))
+    ..addiere(_bett(n, z, [() => Filter.band(620, q: 0.5)], gleich: 0.3, huelle: (i) => 0.028));
+  final weit = Bus(n);
+  // Die Uhr über dem Richtertisch geht vor. Das hat noch keiner gesehen.
+  for (var k = 0; k < 52; k++) {
+    weit.mische(_schlag(0.14, [(k.isEven ? 1180 : 980, 0.55, 0.026), (k.isEven ? 330 : 300, 0.45, 0.05), (2500, 0.15, 0.01)]), _n(k + 0.27), g: 0.034, lage: 0.35);
+  }
+  // Der Lappen: nass, durch Glas, und immer erst am Ende quietscht er.
+  void wischt(double ab, double lang, double f, double g, double lage) {
+    final p = Float64List(_n(lang)), nass = Filter.band(1300, q: 0.6), glas = Filter.tief(2300), rau = Wanderer(z, 24);
+    var ph = z.naechste();
+    for (var i = 0; i < p.length; i++) {
+      final u = i / p.length, w = rau.schritt();
+      ph += f * (0.88 + 0.3 * math.sin(math.pi * u) + 0.025 * w) / musikRate;
+      final q = weich((u - 0.35) / 0.12) * weich((0.95 - u) / 0.1) * (0.75 + 0.35 * math.sin(zweiPi * 36 * i / musikRate));
+      p[i] = weich(u / 0.12) * weich((1 - u) / 0.12) * glas.schritt(0.3 * nass.schritt(z.rauschen()) * (0.8 + 0.4 * w) + 0.2 * q * (math.sin(zweiPi * ph) + 0.4 * math.sin(2 * zweiPi * ph)));
+    }
+    weit.mische(Probe.mono(p), _n(ab), g: g, lage: lage);
+  }
+
+  for (final (ab, zahl, f, lage) in const [(4.1, 3, 1040.0, -0.7), (17.6, 2, 940.0, -0.55), (29.3, 4, 1100.0, -0.45), (43.2, 2, 980.0, -0.35)]) {
+    for (var k = 0; k < zahl; k++) {
+      wischt(ab + 0.78 * k + 0.08 * z.naechste(), 0.55 + 0.12 * z.naechste(), f * (1 + 0.1 * z.rauschen()), 0.1, lage);
+    }
+  }
+  // Ein Eimer an einer Leiter.
+  weit
+    ..mische(_schlag(0.5, const [(420, 0.6, 0.2), (1140, 0.4, 0.14), (2080, 0.2, 0.08)]), _n(20.4), g: 0.04, lage: -0.55)
+    ..mische(_knarren(z, 0.8, 170), _n(27.2), g: 0.04, lage: -0.5)
+    ..mische(_knarren(z, 0.6, 210), _n(12.6), g: 0.045, lage: 0.5);
+  // Es taut von der Rinne.
+  for (final t in _zeiten(z, 0.6, 51.2, 2.3, streuung: 0.7)) {
+    weit.mische(_schlag(0.12, [(1250 + 500 * z.naechste(), 0.5, 0.02), (640, 0.3, 0.03)]), _n(t), g: 0.02, lage: -0.8);
+  }
+  // Zwei Spatzen.
+  for (final (ab, zahl, f) in const [(8.9, 5, 3900.0), (10.1, 3, 4300.0), (35.4, 6, 3900.0), (37.0, 4, 4300.0), (48.3, 3, 4000.0)]) {
+    for (var k = 0; k < zahl; k++) {
+      weit.mische(_pfiff(0.07, f + 400 * z.naechste(), f * 0.84, a: 0.7), _n(ab + 0.18 * k + 0.05 * z.naechste()), g: 0.016, lage: -0.75);
+    }
+  }
+  // Der Ofen in der Ecke.
+  _rohrTickt(weit, z, 23.6, 4, 0.03, 0.8);
+  b.addiere(weit, 0.9);
+  b.addiere(Raum.neu(1.6, vor: 0.02, dumpf: 0.55, samen: 4515).hall(weit), 0.45);
+  return _fertig(b, -38);
+}

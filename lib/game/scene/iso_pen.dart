@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart' show Pt, Rng;
 
 import '../iso_math.dart';
 import 'palette.dart';
+import 'stempel.dart';
 
 /// Weich auslaufende, gedrehte Ellipse um [m] (Schnee, Flecken, Schatten).
 void weicherFleck(Canvas c, Offset m, double rx, double ry, double winkel, Color f, double alpha) {
@@ -23,7 +24,7 @@ void weicherFleck(Canvas c, Offset m, double rx, double ry, double winkel, Color
 
 /// Wüstensand auf der Kachel [t]: weiche Mulden, Körner, wenige Steinchen und
 /// auf Wunsch Windrippen, die überall in dieselbe Richtung laufen.
-void wuestenSand(Canvas c, Pt t, Rng rng, Color a, Color b, {required bool rippen}) {
+void wuestenSand(Canvas c, Pt t, Rng rng, Color a, Color b, {required bool rippen, required Stempelkasten stempel}) {
   double rx() => t.x + rng.nextDouble();
   double ry() => t.y + rng.nextDouble();
   final p = Paint();
@@ -32,23 +33,27 @@ void wuestenSand(Canvas c, Pt t, Rng rng, Color a, Color b, {required bool rippe
         rng.chance(0.5) ? shade(a, 0.24) : shade(b, -0.22), 0.4);
   }
   if (rippen) {
-    final rippe = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 0.02;
-    for (var i = 0; i < 5; i++) {
-      final m = Offset(rx(), t.y + (i + rng.nextDouble()) / 5), l = 0.2 + rng.nextDouble() * 0.3;
-      final weg = Path()
-        ..moveTo(m.dx - l, m.dy + l * 0.55)
-        ..quadraticBezierTo(m.dx - l * 0.1, m.dy - 0.03, m.dx + l, m.dy - l * 0.6);
-      c.drawPath(weg, rippe..color = withAlpha(shade(b, -0.3), 0.26));
-      c.drawPath(weg.shift(const Offset(-0.018, -0.018)), rippe..color = withAlpha(shade(a, 0.35), 0.24));
+    stempel.streu('rippen', t, rng, a, b, saum: 28, (c, rng) {
+      final rippe = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 0.02;
+      for (var i = 0; i < 5; i++) {
+        final m = Offset(rng.nextDouble(), (i + rng.nextDouble()) / 5), l = 0.2 + rng.nextDouble() * 0.3;
+        final weg = Path()
+          ..moveTo(m.dx - l, m.dy + l * 0.55)
+          ..quadraticBezierTo(m.dx - l * 0.1, m.dy - 0.03, m.dx + l, m.dy - l * 0.6);
+        c.drawPath(weg, rippe..color = withAlpha(shade(b, -0.3), 0.26));
+        c.drawPath(weg.shift(const Offset(-0.018, -0.018)), rippe..color = withAlpha(shade(a, 0.35), 0.24));
+      }
+    });
+  }
+  stempel.streu('sandkorn', t, rng, a, b, (c, rng) {
+    for (var i = 0; i < 10; i++) {
+      p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.3);
+      c.drawCircle(Offset(rng.nextDouble(), rng.nextDouble()), 0.01 + rng.nextDouble() * 0.014, p);
     }
-  }
-  for (var i = 0; i < 10; i++) {
-    p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.3);
-    c.drawCircle(Offset(rx(), ry()), 0.01 + rng.nextDouble() * 0.014, p);
-  }
+  });
   if (rng.chance(0.16)) {
     final m = Offset(rx(), ry());
     c.drawCircle(m.translate(0.015, 0.015), 0.035, p..color = const Color(0x4D000000));

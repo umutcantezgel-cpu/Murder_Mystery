@@ -65,9 +65,9 @@ void main() {
     await bild(t, 'schnitt_1');
     await g.up();
     await t.pump();
-    await t.pump(const Duration(milliseconds: 180));
+    await t.pump(const Duration(milliseconds: 500));
     await bild(t, 'schnitt_2');
-    await t.pump(const Duration(milliseconds: 900));
+    await t.pump(const Duration(milliseconds: 1300));
     await t.pump(const Duration(milliseconds: 100));
     await bild(t, 'schnitt_3');
     await zeige(t, Schnittbild(torte: Torte(4), schnitte: [for (final (i, f) in [Colors.red, Colors.blue, Colors.green, Colors.orange].indexed) (f, Torte(4).packe((winkel: 0.4 * i - 0.5, stelle: 0.08 * i - 0.1)))]), const Size(360, 420));

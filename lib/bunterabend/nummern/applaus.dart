@@ -254,7 +254,7 @@ class ApplausspielState extends State<Applausspiel> with SingleTickerProviderSta
   }
 }
 
-const _vorKlang = 'tisch_handschuh', _nachKlang = 'boule_hand';
+const _vorKlang = 'bunt_klatsch', _nachKlang = 'bunt_klatsch_hand';
 
 Color _farbe(int? fehler) => switch (fehler?.abs()) {
   null => const Color(0xFFFFD25E),

@@ -2981,7 +2981,7 @@
      {
       "text": "Die Schaufel steckt griffbereit in den Kohlen. Finchen setzt sich vorsichtshalber auf ihre Hände.",
       "knopf": "Eine Schaufel nachlegen",
-      "klang": "schritt_stein"
+      "klang": "schritt_stein2"
      },
      {
       "text": "„Er ist so blass“, flüstert der kleine Schutzmann. „Das ist er immer am Anfang“, sagt Kaspar.",
@@ -2993,11 +2993,13 @@
      },
      {
       "text": "Zwölf Stück, sagt die Tabelle. Eugenie faltet sie zusammen und setzt sich darauf.",
-      "knopf": "In der Tabelle nachsehen"
+      "knopf": "In der Tabelle nachsehen",
+      "klang": "szene_papierfalten"
      },
      {
       "text": "Niemand redet. Man hört neun Leute atmen und ein Schwein. Und dann atmet noch jemand.",
-      "knopf": "Fragen, ob alles gut ist"
+      "knopf": "Fragen, ob alles gut ist",
+      "klang": "szene_neunatmen"
      }
     ],
     "schreck": "„Nicht reden“, sagt Kaspar. „Zuhören.“ Er sagt es freundlich. Dann fangt ihr noch einmal von vorn an."

@@ -12,7 +12,7 @@ Future<void> teileTorte(WidgetTester t, {double schief = 0}) async {
   final r = t.getRect(find.byKey(const ValueKey('teilen-torte')));
   await t.dragFrom(r.center.translate(-schief, -r.height * 0.46), Offset(2 * schief, r.height * 0.92));
   await t.pump();
-  for (var i = 0; i < 12; i++) {
+  for (var i = 0; i < 19; i++) {
     await t.pump(const Duration(milliseconds: 100));
   }
 }

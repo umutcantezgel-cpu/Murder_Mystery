@@ -1,0 +1,876 @@
+{
+ "kiste": "A wooden box with twelve boules. The lid says: whoever plays brings them back. Whoever loses brings them back too.",
+ "platz": "The gravel has just been raked. The ground slopes a little towards the pond, which many people have noticed too late.",
+ "gegner": [
+  {
+   "id": "mila",
+   "stufe": 1,
+   "art": "Collects stones. Boules are stones too, she says",
+   "start": [
+    "I am allowed to play if I do not take anything home. That is hard.",
+    "The jack is called Gerda today. Yesterday it was called Gerda too.",
+    "My boules are still tired. I told them it will not take long."
+   ],
+   "sau": [
+    "Run, Gerda!",
+    "Gerda likes it over there."
+   ],
+   "gut": [
+    "It listened to me!",
+    "Now they are lying side by side and talking.",
+    "That was me! Did you see that it was me?"
+   ],
+   "schlecht": [
+    "That one wanted to go to the pond. You have to understand that.",
+    "It is nice over there as well.",
+    "That one is shy."
+   ],
+   "lob": [
+    "Oh. Yours is ever so close to Gerda. I hope it wiped its feet.",
+    "Can you do that again? I blinked."
+   ],
+   "trost": [
+    "Never mind. I will pick it up for you later.",
+    "That one is all alone now. I will wave to it."
+   ],
+   "schuss": [
+    "Sorry! It was in the way, but I like it all the same."
+   ],
+   "weg": [
+    "Hey! That one was asleep!",
+    "I bet that tickled."
+   ],
+   "messen": [
+    "I am measuring in steps. Tiny ones."
+   ],
+   "runde_ich": [
+    "You get to throw Gerda. But let her know first."
+   ],
+   "runde_er": [
+    "A point for me and for Gerda."
+   ],
+   "gewonnen": [
+    "You won. But I found a stone that looks like an ear.",
+    "Next time I will win. I have already talked to the boules."
+   ],
+   "verloren": [
+    "I won! May I keep a boule? No? I was only asking.",
+    "She hops around the whole pitch on one leg. Then on the other, so that it does not feel left out."
+   ],
+   "aufgegeben": [
+    "Do you have to go in already? I do not."
+   ],
+   "geschichten": [
+    [
+     "Do you know why the boules are so heavy?",
+     "Because they are made of metal?",
+     "Because they remember everything. Every throw. That must be heavy, right?"
+    ],
+    [
+     "I have a stone that once lived by the sea. It always rolls the same way.",
+     "Towards the sea?",
+     "Towards my bed. But I am sure he thinks it is the sea."
+    ],
+    [
+     "Timo says in boules somebody has to lose. I asked him why. He thought about it until dinner time.",
+     "And then?",
+     "Then he said: so that somebody fetches the boules."
+    ]
+   ]
+  },
+  {
+   "id": "albert",
+   "stufe": 2,
+   "art": "Used to be a joiner. The beams around the pitch are his",
+   "start": [
+    "I built those beams. Oak. Do bump into them, they enjoy it.",
+    "One, two, three and off. Sorry, that is my run up.",
+    "Hedwig gave me some currant buns. The winner gets two. So does the loser, she miscounted."
+   ],
+   "sau": [
+    "Off you go. Look where you want to go.",
+    "One, two, jack."
+   ],
+   "gut": [
+    "A perfect fit. No glue.",
+    "You see? I did not look at my feet.",
+    "In waltz time!"
+   ],
+   "schlecht": [
+    "My knee interrupted.",
+    "That one slipped. Like Mrs Lund’s chest of drawers, back in the day.",
+    "Such a waste of a good swing."
+   ],
+   "lob": [
+    "Neat. I would not take a plane to that.",
+    "Goodness. Have you been practising in secret too?"
+   ],
+   "trost": [
+    "Never mind. Measure up and try again.",
+    "Wood moves. So does gravel, apparently."
+   ],
+   "schuss": [
+    "Excuse me. In my trade that is called making room."
+   ],
+   "weg": [
+    "Oh dear. That one is firewood now.",
+    "And I had only just got it straight."
+   ],
+   "messen": [
+    "Folding rule! At last somebody asks.",
+    "One moment, we will have it in no time. To the millimetre."
+   ],
+   "runde_ich": [
+    "Your point. You throw the jack."
+   ],
+   "runde_er": [
+    "Mine! One, two, mine!"
+   ],
+   "gewonnen": [
+    "You win, good work. Here, two currant buns.",
+    "You play the way I would like to dance."
+   ],
+   "verloren": [
+    "I won? I shall tell Hedwig. She will ask whether I was warmly dressed.",
+    "He takes three waltz steps across the gravel. The last one is right."
+   ],
+   "aufgegeben": [
+    "You go ahead. The boules will not run away. Well, mine might."
+   ],
+   "geschichten": [
+    [
+     "When I was setting these beams, a gentleman stood there every day and said: that one is crooked.",
+     "Was it?",
+     "The gentleman? Yes. His heels were different heights."
+    ],
+    [
+     "I met Hedwig playing boules. She knocked my boule away. On purpose.",
+     "And that is when you knew?",
+     "No. That is when she knew. I noticed two years later."
+    ],
+    [
+     "There is a note from me under the third beam on the left. It says: if you are reading this, you are rebuilding the pitch. Oak again, please.",
+     "He pats the beam the way you pat a horse’s neck."
+    ]
+   ]
+  },
+  {
+   "id": "gustl",
+   "stufe": 3,
+   "art": "Rakes the pitch and knows every pebble",
+   "start": [
+    "I raked it this morning. Do go ahead and ruin it, that is what it is for.",
+    "The ground drops to the left, two fingers to the metre. I tell everybody. Nobody listens.",
+    "Twenty years of bookkeeping, and now I count up to seven. I have moved up in the world."
+   ],
+   "sau": [
+    "Over there. I raked that bit specially yesterday.",
+    "There goes the jack. To the left, you see?"
+   ],
+   "gut": [
+    "Entered in the books.",
+    "You have to know the ground. We are on first name terms.",
+    "Aimed two fingers to the right. That is all there is to it."
+   ],
+   "schlecht": [
+    "I had not met that pebble yet.",
+    "Booking error.",
+    "There was a pigeon here earlier. It has muddled my line."
+   ],
+   "lob": [
+    "A lovely line. I shall not rake that one away today.",
+    "Very tidy. And I know what tidy is."
+   ],
+   "trost": [
+    "Left. It drops to the left. But nobody listens to me.",
+    "Nicely placed. Should somebody roll the jack over there."
+   ],
+   "schuss": [
+    "I was only tidying up.",
+    "Off with it. Old habit."
+   ],
+   "weg": [
+    "Now you have spoiled my balance.",
+    "Swept clean away. I could learn something from you."
+   ],
+   "messen": [
+    "We will check that. There has to be a receipt."
+   ],
+   "runde_ich": [
+    "Credit on your side. You begin."
+   ],
+   "runde_er": [
+    "Debit and credit. Today I am in credit."
+   ],
+   "gewonnen": [
+    "You won. The pitch looks as if it had fun.",
+    "Bottom line: you. I do not mind drawing the line, I have the rake."
+   ],
+   "verloren": [
+    "Home advantage. I admit it.",
+    "He starts to rake over a single track, and then leaves it after all."
+   ],
+   "aufgegeben": [
+    "Off you go. I will sweep up behind you."
+   ],
+   "geschichten": [
+    [
+     "In the evening, when everybody has gone, I read the tracks. Somebody here threw short three times in a row.",
+     "And what does that tell you?",
+     "That he did not leave before the fourth."
+    ],
+    [
+     "The old mayor wanted to put parking spaces here. Six of them. So we started a game. And simply did not stop.",
+     "For how long?",
+     "Until the election."
+    ],
+    [
+     "I once found a boule that belonged to nobody. Polished, very old. I put it in the box.",
+     "Which one is it?",
+     "The one you always throw a little better with. But I am not telling."
+    ]
+   ]
+  },
+  {
+   "id": "rosa",
+   "stufe": 4,
+   "art": "Throws the way other people take a bow",
+   "start": [
+    "Shoulders down. Soft knees. And now smile, the jack is looking at you.",
+    "Boules is a dance with a partner made of iron. I have had stiffer ones.",
+    "Will you lead, or shall I? No. I will lead."
+   ],
+   "sau": [
+    "And up!",
+    "The little lady first."
+   ],
+   "gut": [
+    "And finish on the tip of the toe.",
+    "That was a half turn. Did you see it?",
+    "From the hip. Everything comes from the hip."
+   ],
+   "schlecht": [
+    "Let go too early. That only happens to me with boules.",
+    "Once more from the top, please. Ah. You cannot do that here.",
+    "The ground miscounted."
+   ],
+   "lob": [
+    "There you are. That is what somebody looks like who is about to get good news.",
+    "Bravo. The posture! And the throw was not bad either."
+   ],
+   "trost": [
+    "You were thinking. I can hear it when it lands.",
+    "Breathe out as you let go. Not before, and not next Tuesday."
+   ],
+   "schuss": [
+    "May I cut in?",
+    "Change step!"
+   ],
+   "weg": [
+    "Cheeky. I like that.",
+    "You are stepping on your partner’s boule."
+   ],
+   "messen": [
+    "Go ahead and measure. I already know."
+   ],
+   "runde_ich": [
+    "Your solo. Go ahead."
+   ],
+   "runde_er": [
+    "Applause, please. Thank you, that will do."
+   ],
+   "gewonnen": [
+    "You won. And now the bow. Lower. Yes.",
+    "If you dance the way you throw, please let me know."
+   ],
+   "verloren": [
+    "You lost beautifully. Very few people can do that.",
+    "She bows to three sides. On the fourth stands a duck. It gets its bow as well."
+   ],
+   "aufgegeben": [
+    "Leaving in the middle of the piece. That takes courage."
+   ],
+   "geschichten": [
+    [
+     "I once taught a bear to dance.",
+     "A real one?",
+     "A bank manager. A bear would have been easier."
+    ],
+    [
+     "There was a mirror in my dance hall, twelve metres long. When I moved out nobody wanted it.",
+     "Where is it now?",
+     "In twelve flats. Every pupil got one metre. So the hall has only got bigger."
+    ],
+    [
+     "Do you know why I play here? When I throw, nobody looks at my age. They all look at the boule.",
+     "And afterwards?",
+     "Afterwards they look at me and wonder. That is the best moment."
+    ]
+   ]
+  },
+  {
+   "id": "emil",
+   "stufe": 5,
+   "art": "Has been delivering for thirty years, boules included",
+   "start": [
+    "Thirty years of letter boxes. I can hit a slot from four metres. This is a garden with a pig in it.",
+    "A short break, one game. The postcards are in a good mood anyway.",
+    "I only play when Agathe is not watching. She hisses at every throw."
+   ],
+   "sau": [
+    "New address. Please take note.",
+    "The jack is in transit."
+   ],
+   "gut": [
+    "Delivered.",
+    "Handed over in person.",
+    "Free delivery."
+   ],
+   "schlecht": [
+    "Undeliverable.",
+    "Addressee has moved.",
+    "Left with a neighbour."
+   ],
+   "lob": [
+    "Registered, with proof of delivery. My compliments.",
+    "I could not have posted that better myself."
+   ],
+   "trost": [
+    "Not enough postage. Put a little more swing on it.",
+    "It happens. I once took a letter to Rome. They meant the pizzeria."
+   ],
+   "schuss": [
+    "Return to sender.",
+    "Delivery refused."
+   ],
+   "weg": [
+    "That was express mail.",
+    "In the middle of my letter!"
+   ],
+   "messen": [
+    "I have letter scales. No folding rule, sadly. Oh wait, here."
+   ],
+   "runde_ich": [
+    "Your parcel, your point."
+   ],
+   "runde_er": [
+    "Please sign here. Just a joke. My point."
+   ],
+   "gewonnen": [
+    "I lost. And in uniform. Please do not tell the goose.",
+    "You won. I shall deliver the news to the whole street myself."
+   ],
+   "verloren": [
+    "Everything delivered. Time to go home. Oh no, forty letters to go.",
+    "He stamps an old postcard and gives it to you. It says: Took part."
+   ],
+   "aufgegeben": [
+    "We will keep it for you. Seven working days."
+   ],
+   "geschichten": [
+    [
+     "There is a letter I deliver every year on the same day. Always the same handwriting, always the same door.",
+     "Who is it from?",
+     "From herself. She writes to herself on her birthday. Then I congratulate her as if I had read it."
+    ],
+    [
+     "My grandfather played the vicar on this pitch. They were playing for who got to sleep in on Sunday.",
+     "Who won?",
+     "Church has started at eleven ever since."
+    ],
+    [
+     "Once a child gave me a letter that only said: To the Wind.",
+     "What did you do?",
+     "He looks up into the chestnut trees.",
+     "Delivered."
+    ]
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "id": "messing",
+   "name": "Brass",
+   "text": "From the box. A bit dented, but they roll."
+  },
+  {
+   "id": "murmel",
+   "von": "mila",
+   "name": "Mila’s marbles",
+   "text": "Glass with a swirl inside. Mila says it is weather."
+  },
+  {
+   "id": "eiche",
+   "von": "albert",
+   "name": "Oak",
+   "text": "Albert turned them himself. There is lead inside and patience outside."
+  },
+  {
+   "id": "moos",
+   "von": "gustl",
+   "name": "Verdigris",
+   "text": "They spent a whole winter in the leaves. Gustl raked them up."
+  },
+  {
+   "id": "buehne",
+   "von": "rosa",
+   "name": "Opening night",
+   "text": "Red lacquer with a gold band. Rosa only throws them in front of an audience."
+  },
+  {
+   "id": "post",
+   "von": "emil",
+   "name": "Express mail",
+   "text": "Yellow, with a postmark. They always arrive."
+  },
+  {
+   "id": "sterne",
+   "von": "karten",
+   "name": "Starry sky",
+   "text": "They came in the envelope with no address. Too lovely to play with, so just right."
+  }
+ ],
+ "karten": "There is a stack of cards in the box, in Emil’s handwriting: twelve throws nobody believes.",
+ "kunst": [
+  {
+   "id": "naeher",
+   "name": "Warming up",
+   "text": "Get closer to the jack than the other boule.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.25,
+     6.7
+    ]
+   ],
+   "ziel": {
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.1,
+     6.9
+    ]
+   ],
+   "rueck": "Card one. If you can read this, you hit it. In that case, let me tell you something."
+  },
+  {
+   "id": "platzda",
+   "name": "Make way",
+   "text": "Knock the other boule at least a metre away.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0,
+     5.2
+    ]
+   ],
+   "rueck": "There is a letter in my bag that I have not been able to deliver for eleven years. There is no street on it and no name."
+  },
+  {
+   "id": "hinten",
+   "name": "Just short of the beam",
+   "text": "The jack is almost at the far beam. Get closer than the other boule, no more than three hands away.",
+   "sau": [
+    0,
+    10.4
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     10.1
+    ]
+   ],
+   "ziel": {
+    "punkte": 1,
+    "sauNah": 0.3
+   },
+   "loesung": [
+    [
+     "legen",
+     0,
+     10.4
+    ]
+   ],
+   "rueck": "The envelope says: To the person who throws best in the park. Nothing else. The stamp has a chestnut leaf on it."
+  },
+  {
+   "id": "schubs",
+   "name": "A little push",
+   "text": "Your own boule fell short. Push it up to the jack with the next one.",
+   "sau": [
+    0.2,
+    7.5
+   ],
+   "kugeln": [
+    [
+     "ich",
+     0.2,
+     6.8
+    ],
+    [
+     "gegner",
+     0.55,
+     7.6
+    ]
+   ],
+   "ziel": {
+    "heran": [
+     0,
+     0.3
+    ],
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.3,
+     7.7
+    ]
+   ],
+   "rueck": "I thought of Gustl first. Gustl looked at the envelope for a long time and said: I only do the raking."
+  },
+  {
+   "id": "briefkasten",
+   "name": "The letter box",
+   "text": "Right between the two of them, into the circle. Do not touch any other boule.",
+   "sau": [
+    0.9,
+    8.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.46,
+     7
+    ],
+    [
+     "gegner",
+     0.06,
+     7
+    ]
+   ],
+   "ziel": {
+    "nah": [
+     -0.2,
+     7,
+     0.16
+    ],
+    "still": true
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.2,
+     6.9
+    ]
+   ],
+   "rueck": "Then of Rosa. Rosa said: best? Most beautifully, my dear! Sadly that is a different address."
+  },
+  {
+   "id": "tausch",
+   "name": "Trading places",
+   "text": "Knock the other boule away and end up closest yourself.",
+   "sau": [
+    0.3,
+    7.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.42,
+     6.9
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "sauNah": 0.7,
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     0.5,
+     8.0
+    ]
+   ],
+   "rueck": "Albert held the letter up to the light. He says the envelope is neatly folded. From Albert that is a compliment."
+  },
+  {
+   "id": "mauer",
+   "name": "Over the wall",
+   "text": "Four boules are in the way. Get over them without touching any and stay close to the jack.",
+   "sau": [
+    0,
+    7.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.45,
+     6.6
+    ],
+    [
+     "gegner",
+     -0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.45,
+     6.6
+    ]
+   ],
+   "ziel": {
+    "sauNah": 0.5,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.2,
+     7.4
+    ]
+   ],
+   "rueck": "Mila asked whether the letter is sad because it never arrives. Ever since, it has been allowed to peek out of the bag when the sun is shining."
+  },
+  {
+   "id": "streich",
+   "name": "Two in one go",
+   "text": "Knock both of the other boules away with a single throw.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.14,
+     6.8
+    ],
+    [
+     "gegner",
+     0.14,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     9.8
+    ]
+   ],
+   "rueck": "So I practised myself. Not so that the letter would be mine. So that I would know whose it is."
+  },
+  {
+   "id": "karo",
+   "name": "Straight swap",
+   "text": "Hit the other boule and stay exactly where it was.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.1,
+     6.75
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "nah": [
+     -0.1,
+     6.75,
+     0.35
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.1,
+     9.4
+    ]
+   ],
+   "rueck": "I thought up twelve throws. Whoever can do all of them, I told myself, gets a letter."
+  },
+  {
+   "id": "bande",
+   "name": "Off the beam",
+   "text": "The straight way is blocked. Use the beam on the right and do not touch any other boule.",
+   "sau": [
+    1.55,
+    8.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     1.05,
+     7.7
+    ],
+    [
+     "gegner",
+     1.25,
+     7.55
+    ],
+    [
+     "gegner",
+     1.45,
+     7.4
+    ]
+   ],
+   "ziel": {
+    "bande": true,
+    "punkte": 1,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.6,
+     6.6
+    ]
+   ],
+   "rueck": "The cards lay in this box for nine years. Nobody turned them over. I checked every morning."
+  },
+  {
+   "id": "umzug",
+   "name": "The jack moves house",
+   "text": "Two of your own boules are further back. Bring the jack to them until three boules count.",
+   "sau": [
+    0,
+    6.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     6.5
+    ],
+    [
+     "gegner",
+     -0.35,
+     6.7
+    ],
+    [
+     "ich",
+     -0.35,
+     8.2
+    ],
+    [
+     "ich",
+     0.25,
+     8.4
+    ]
+   ],
+   "ziel": {
+    "punkte": 3
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     8.9
+    ]
+   ],
+   "rueck": "This morning the gravel looked different. Somebody is practising. I am a postman, I know every track on every path."
+  },
+  {
+   "id": "krone",
+   "wuerfe": 2,
+   "name": "The crown",
+   "text": "Two throws against three other boules. In the end both of yours are in front.",
+   "sau": [
+    -0.5,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.68,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.32,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.5,
+     7.25
+    ]
+   ],
+   "ziel": {
+    "punkte": 2
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.6,
+     8.8
+    ],
+    [
+     "rollen",
+     0.56,
+     7.96
+    ]
+   ],
+   "rueck": "That was the last card. The envelope is at the very bottom of the box. I believe it is for you."
+  }
+ ],
+ "brief": "Good day! I often sit on the bench by the statue and watch you. When you throw, everything goes quiet for a moment, even the goose. I have been meaning to thank you for that. The boules are for you. I always thought they were too lovely to play with.\n\nSomeone from the bench"
+}

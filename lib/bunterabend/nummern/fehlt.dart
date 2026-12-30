@@ -60,8 +60,8 @@ class RequisitenspielState extends State<Requisitenspiel> with SingleTickerProvi
   }
 
   void _geh(_Akt akt) {
-    if (akt == _Akt.schau || akt == _Akt.wahl) Klang.instanz.spiele('vorhang', laut: 0.7);
-    if (akt == _Akt.zu) Klang.instanz.spiele('vorhang', laut: 0.5);
+    if (akt == _Akt.schau || akt == _Akt.wahl) Klang.instanz.spiele('bunt_vorhang_auf');
+    if (akt == _Akt.zu || akt == _Akt.wechsel) Klang.instanz.spiele('bunt_vorhang_zu');
     setState(() {
       _akt = akt;
       _seit = _jetzt;
@@ -82,17 +82,17 @@ class RequisitenspielState extends State<Requisitenspiel> with SingleTickerProvi
         _rest.value = 1 - ((ms - 450) / schau).clamp(0, 1);
         if (ms >= schau + 450) _geh(_Akt.zu);
       case _Akt.zu:
-        _vorhang.value = _weich(ms, 380);
+        _vorhang.value = _weich(ms, 500);
         if (ms >= 850) _geh(_Akt.wahl);
       case _Akt.wahl:
-        _vorhang.value = 1 - _weich(ms, 320);
+        _vorhang.value = 1 - _weich(ms, 360);
         if (ms >= _geduld) _gefunden(ms);
       case _Akt.da:
         _vorhang.value = 0;
         if (ms >= 1300) runde + 1 < widget.tisch.auftritte.length ? _geh(_Akt.wechsel) : _schluss();
       case _Akt.wechsel:
-        _vorhang.value = _weich(ms, 380);
-        if (ms >= 620) {
+        _vorhang.value = _weich(ms, 500);
+        if (ms >= 700) {
           runde++;
           _geh(_Akt.schau);
         }

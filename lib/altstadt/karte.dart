@@ -15,6 +15,7 @@ import '../klang/klang.dart';
 import '../klang/quellen.dart';
 import '../klang/stadtklang.dart';
 import '../l10n/sprache.dart';
+import 'boule.dart';
 import 'kanal.dart';
 import 'leben.dart';
 import 'stadt.dart';
@@ -69,6 +70,11 @@ class Spurensuche extends Stadttat {
 class Magnetangeln extends Stadttat {
   const Magnetangeln(this.stelle);
   final int stelle;
+}
+
+/// Die Kiste mit den Kugeln am Bouleplatz.
+class Boulekiste extends Stadttat {
+  const Boulekiste();
 }
 
 /// Wandas dreiundzwanzigste Laterne ansehen.
@@ -372,6 +378,8 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
         aus.add(Kleines('sicht:${s.id}', 'stelle', x, y, name: s.name, aktion: s.aktion ?? l.altstadt_ansehen));
       }
     }
+    // Die Kiste am Bouleplatz: Von hier aus sucht man sich jemanden zum Spielen.
+    aus.add(Kleines('boule', 'kugelkiste', Bouleheft.kistenort.$1, Bouleheft.kistenort.$2, blick: math.pi / 2, name: l.boule_kiste, aktion: l.boule_spielen, funkelt: dist(Bouleheft.kistenort.$1, Bouleheft.kistenort.$2, detektivX, detektivY) < 5));
     if (leben.kanal case final k?) {
       for (final (i, (x, y)) in k.stellen.indexed) {
         aus.add(Kleines('angel:$i', 'angelwinde', x, y, blick: math.pi / 2, name: l.kanal_leine, aktion: l.kanal_angeln, funkelt: !leben.ruhtStelle(i) && dist(x, y, detektivX, detektivY) < 5));
@@ -569,6 +577,7 @@ class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKlein
     if (_tiere[id] case final t?) return onTat(TierAnsehen(t.def));
     if (id == 'tuer') return onTat(const Heimgehen());
     if (id.startsWith('angel:')) return onTat(Magnetangeln(int.parse(id.substring(6))));
+    if (id == 'boule') return onTat(const Boulekiste());
     if (id == 'laterne23') return onTat(const Laternenblick());
     if (id == 'fallspur') return onTat(const Spurensuche());
     if (id.startsWith('sache:')) return onTat(Aufheben(id.substring(6)));

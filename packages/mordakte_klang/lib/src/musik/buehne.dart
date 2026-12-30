@@ -11,6 +11,11 @@ final Map<String, (Bus Function(int v), double)> _buehne = {
   'bunt_buh': (_buntBuh, -19.5),
   'bunt_glueck': (_buntGlueck, -19),
   'bunt_eile': (_buntEile, -20),
+  'bunt_klatsch': (_buntKlatsch, -20),
+  'bunt_klatsch_hand': (_buntKlatschHand, -19),
+  'bunt_torte': (_buntTorte, -23),
+  'bunt_vorhang_zu': (_buntVorhangZu, -23),
+  'bunt_vorhang_auf': (_buntVorhangAuf, -23),
 };
 
 /// Graben und Saal: Was in [b] liegt, klingt zu [hall] Teilen im Raum nach.
@@ -160,3 +165,70 @@ Bus _buntEile(int v) {
   b.mische(Probe.mono(p), _n(t + 0.02), lage: 0.1 * v);
   return _imVariete(b, hall: 0.16, nach: 0.5);
 }
+
+/// Ein einzelnes Klatschen, sofort da und nach einer Viertelsekunde vorbei: Es soll genau auf dem Schlag liegen.
+Bus _einKlatsch(KlangZufall z, List<(double f, double q, double a, double tau)> hand, double an) {
+  final p = Float64List(_n(0.23));
+  for (final (f, q, a, tau) in hand) {
+    final band = Filter.band(f * (0.95 + 0.1 * z.naechste()), q: q);
+    for (var i = 0; i < p.length; i++) {
+      p[i] += a * band.schritt(z.rauschen()) * math.min(1, (i + 1) / (an * musikRate)) * math.exp(-i / (tau * musikRate));
+    }
+  }
+  // Drei nahe Wände, mehr Raum passt nicht in eine Viertelsekunde.
+  final q = Float64List.fromList(p);
+  for (final (t, g) in const [(0.011, 0.24), (0.019, 0.17), (0.033, 0.11)]) {
+    for (var i = _n(t); i < p.length; i++) {
+      p[i] += g * q[i - _n(t)];
+    }
+  }
+  final b = Bus(p.length, ring: false)..mische(Probe.mono(p), 0);
+  return b..blende(aus: 0.09);
+}
+
+/// Philomena Samt klatscht vor, in Handschuhen bis zum Ellbogen.
+Bus _buntKlatsch(int v) => _einKlatsch(KlangZufall(9860 + v), const [(210, 0.9, 1.5, 0.017), (520, 0.8, 1.0, 0.013), (1150, 0.7, 0.28, 0.008)], 0.0012);
+
+/// Und eine bloße Hand klatscht nach.
+Bus _buntKlatschHand(int v) => _einKlatsch(KlangZufall(9870 + v), const [(430, 0.9, 0.6, 0.012), (1450, 1.1, 1.0, 0.0065), (2900, 0.8, 0.6, 0.003)], 0.0003);
+
+/// Ein Schnitt durch die Torte: Die Glasur knackt, die Sahne gibt nach, und unten wartet der Teller.
+Bus _buntTorte(int v) {
+  final z = KlangZufall(9880 + v), p = Float64List(_n(1.5));
+  for (var k = 0; k < 7; k++) {
+    _korn(p, z, 0.012 + 0.03 * k * (0.7 + 0.5 * z.naechste()), 0.32 * (1 - 0.09 * k), 2100, 5200, 0.012);
+  }
+  _stoss(p, z, 0.004, 0.5, 0.004, [Filter.band(1700, q: 0.8)]);
+  final sahne = Filter.tief(1250), unten = Filter.hoch(160), nass = Wanderer(z, 42);
+  for (var i = 0, n = _n(0.62), ab = _n(0.14); i < n; i++) {
+    final u = i / n;
+    p[ab + i] += 0.5 * unten.schritt(sahne.schritt(z.rauschen())) * (0.5 + 0.7 * nass.schritt().abs()) * weich(u / 0.2) * weich((1 - u) / 0.35);
+  }
+  _koerper(p, z, 0.8, 0.34, const [(1870, 1, 0.14), (3120, 0.7, 0.1), (4750, 0.4, 0.07), (760, 0.5, 0.05)]);
+  _stoss(p, z, 0.8, 0.4, 0.004, [Filter.band(900, q: 0.8)]);
+  // Die Hälften lehnen sich voneinander weg.
+  _stoss(p, z, 1.02, 0.5, 0.03, [Filter.tief(420)]);
+  return _imVariete(Bus(p.length, ring: false)..mische(Probe.mono(p), 0), hall: 0.12, nach: 0.4);
+}
+
+/// Kleine Messingringe auf einer Stange, darunter ein Tuch: Erst zieht jemand, dann schwingt es aus.
+Bus _tischvorhang(KlangZufall z, {required bool zu}) {
+  final p = Float64List(_n(0.95)), lang = zu ? 0.46 : 0.36;
+  for (var k = 0; k < 11; k++) {
+    final u = k / 10, t = 0.004 + lang * math.pow(u, zu ? 0.8 : 1.25);
+    _koerper(p, z, t, 0.42 * (0.6 + 0.4 * z.naechste()), const [(2650, 1, 0.05), (4300, 0.7, 0.04), (6900, 0.35, 0.025)], streu: 0.12);
+  }
+  final tuch = Filter.band(zu ? 700 : 950, q: 0.45);
+  for (var i = 0, n = _n(lang + 0.14); i < n; i++) {
+    final u = i / n;
+    p[i] += 0.3 * tuch.schritt(z.rauschen()) * weich(u / 0.25) * weich((1 - u) / 0.5);
+  }
+  if (zu) _stoss(p, z, 0.5, 0.3, 0.028, [Filter.tief(330)]);
+  return _imVariete(Bus(p.length, ring: false)..mische(Probe.mono(p), 0), hall: 0.14, nach: 0.35);
+}
+
+/// Der kleine Vorhang über dem Tisch geht zu. Was dahinter geschieht, hört man nicht.
+Bus _buntVorhangZu(int v) => _tischvorhang(KlangZufall(9890 + v), zu: true);
+
+/// Und wieder auf. Etwas fehlt.
+Bus _buntVorhangAuf(int v) => _tischvorhang(KlangZufall(9895 + v), zu: false);

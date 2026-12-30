@@ -1604,7 +1604,8 @@
     "Ein Kastenbrot",
     "A tin loaf"
    ],
-   "gewinnt": "baecker"
+   "gewinnt": "baecker",
+   "bild": "brot"
   }
  ],
  "saetze": [

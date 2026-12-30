@@ -100,7 +100,7 @@ void main() {
     }
     expect(gesagt, isEmpty);
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 19; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(Torte.gueltig(gesagt.single), isTrue);

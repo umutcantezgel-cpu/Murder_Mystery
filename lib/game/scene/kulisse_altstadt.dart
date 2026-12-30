@@ -61,15 +61,15 @@ class Altstadt {
 
   // --- Boden -------------------------------------------------------------------
 
-  /// Kopfstein auf einer Kachel: kleine Steine in Bögen, nass und ungleich.
-  static void kopfstein(Canvas c, int x, int y, Rng rng, Color a, Color b) {
+  /// Kopfstein auf einer Kachel: kleine Steine in Bögen, nass und ungleich. Die Bögen gehen über je vier Kacheln, [spalte]
+  /// sagt, welche davon es ist.
+  static void kopfstein(Canvas c, int spalte, Rng rng, Color a, Color b) {
     final p = Paint();
     for (var j = 0; j < 5; j++) {
       for (var i = 0; i < 4; i++) {
         final u = (i + (j.isEven ? 0.0 : 0.5)) / 4;
-        // Segmentbögen über je vier Kacheln.
-        final bogen = 0.09 * math.sin(((x + u) % 4) / 4 * math.pi);
-        final m = Offset(x + u + 0.125, y + (j + 0.5) / 5 - bogen + 0.05);
+        final bogen = 0.09 * math.sin(((spalte + u) % 4) / 4 * math.pi);
+        final m = Offset(u + 0.125, (j + 0.5) / 5 - bogen + 0.05);
         final r = Rect.fromCenter(center: m, width: 0.2 + rng.nextDouble() * 0.03, height: 0.155 + rng.nextDouble() * 0.025);
         final ton = mix(a, b, rng.nextDouble());
         p.color = withAlpha(shade(b, -0.5), 0.55);
@@ -86,14 +86,14 @@ class Altstadt {
   }
 
   /// Gehwegplatten, zwei auf eine Kachel.
-  static void platten(Canvas c, int x, int y, Rng rng, Color a, Color b) {
+  static void platten(Canvas c, Rng rng, Color a, Color b) {
     final fuge = Paint()
       ..color = withAlpha(_schwarz, 0.32)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.022;
     for (var j = 0; j < 2; j++) {
       for (var i = 0; i < 2; i++) {
-        final r = Rect.fromLTWH(x + i * 0.5, y + j * 0.5, 0.5, 0.5);
+        final r = Rect.fromLTWH(i * 0.5, j * 0.5, 0.5, 0.5);
         c.drawRect(r, Paint()..color = withAlpha(shade(rng.chance(0.5) ? a : b, (rng.nextDouble() - 0.5) * 0.24), 0.75));
         c.drawRect(r, fuge);
       }
@@ -235,6 +235,8 @@ class Altstadt {
             _fenster(c, v0 + 0.65 + i * 1.15, s == 0 ? 0.36 : 1.42 + (s - 1) * 0.98, 0.52, 0.6, rng, wand: neben, dunkler: pen.east ? 0 : 0.15);
           }
         }
+      } else {
+        _brandmauer(c, v0, v1, ht, samen, neben, ziegel: ziegel);
       }
     });
 
@@ -349,6 +351,131 @@ class Altstadt {
       }
     });
     _erdgeschoss(pen, rng, samen, u0, breit, vorn);
+  }
+
+  /// Eine Seitenwand ohne Nachbarn: Lagen und Flecken im Stein, ein Fallrohr, dazu Efeu, ein verblasstes Wandbild,
+  /// kleine Treppenfenster oder abgeplatzter Putz. Man sieht sie, sobald sich das Haus davor gesenkt hat.
+  void _brandmauer(Canvas c, double v0, double v1, double ht, int samen, Color f, {required bool ziegel}) {
+    final rng = Rng(samen * 6151 + 29), b = v1 - v0;
+    final stein = mix(const Color(0xFF7D6553), f, 0.4), feld = Rect.fromLTRB(v0, 0, v1, ht);
+    c
+      ..save()
+      ..clipRect(feld);
+    for (var i = 0; i < 6; i++) {
+      weicherFleck(c, Offset(v0 + rng.nextDouble() * b, rng.nextDouble() * ht), 0.7, 0.4, 0, shade(f, rng.chance(0.5) ? 0.2 : -0.3), 0.3);
+    }
+    c.restore();
+    void steine(Rect wo, Color farbe, int zahl) {
+      final fuge = Paint()
+        ..color = withAlpha(shade(farbe, 0.45), 0.3)
+        ..strokeWidth = 0.014;
+      for (var z = (wo.top / 0.13).ceil() * 0.13; z < wo.bottom; z += 0.13) {
+        c.drawLine(Offset(wo.left, z), Offset(wo.right, z), fuge);
+      }
+      for (var i = 0; i < zahl; i++) {
+        final lage = ((wo.top + rng.nextDouble() * wo.height) / 0.13).floor(), v = wo.left + (rng.nextDouble() * (wo.width - 0.3) / 0.28).floor() * 0.28 + (lage.isEven ? 0 : 0.14);
+        c.drawRect(Rect.fromLTWH(v, lage * 0.13 + 0.012, 0.268, 0.108), Paint()..color = withAlpha(shade(farbe, rng.chance(0.5) ? 0.3 : -0.35), 0.4));
+      }
+    }
+
+    if (ziegel) {
+      steine(feld, f, (b * ht * 3.4).round());
+    } else {
+      // Unten, wo es feucht ist, ist der Putz vom Stein gefallen.
+      for (var i = 0; i < 2; i++) {
+        final m = Offset(v0 + b * (0.2 + 0.55 * rng.nextDouble()), i == 0 ? 0.35 : ht * (0.35 + rng.nextDouble() * 0.4)), r = 0.35 + rng.nextDouble() * 0.35, p = Path();
+        for (var k = 0; k < 11; k++) {
+          final o = m + Offset.fromDirection(k * 2 * math.pi / 11, r * (0.7 + rng.nextDouble() * 0.5)).scale(1, 0.62);
+          k == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+        }
+        p.close();
+        c
+          ..drawPath(p, Paint()..color = stein)
+          ..save()
+          ..clipPath(p)
+          ..clipRect(feld);
+        steine(Rect.fromCenter(center: m, width: r * 2.6, height: r * 1.8), stein, 9);
+        c
+          ..restore()
+          ..drawPath(p, Paint()..color = withAlpha(shade(f, 0.35), 0.5)..style = PaintingStyle.stroke..strokeWidth = 0.03);
+      }
+    }
+    switch ((samen ~/ 7) % 4) {
+      case 0: // Efeu, von unten her dicht und oben licht
+        final wurzel = v0 + b * (0.3 + rng.nextDouble() * 0.35), hoch = ht * (0.62 + rng.nextDouble() * 0.3);
+        for (final (dunkler, zahl) in const [(-0.4, 120), (-0.08, 130), (0.2, 80)]) {
+          final gruen = mix(shade(const Color(0xFF44683A), dunkler), pal.fog, 0.14);
+          for (var i = 0; i < zahl; i++) {
+            final t = rng.nextDouble(), z = math.pow(t, 1.15) * hoch, v = wurzel + math.sin(z * 1.7 + samen) * 0.22 + (rng.nextDouble() + rng.nextDouble() - 1) * b * (0.44 - 0.27 * t);
+            if (v < v0 + 0.08 || v > v1 - 0.3) continue;
+            c.drawOval(Rect.fromCenter(center: Offset(v, z + 0.05), width: 0.21 - 0.06 * t, height: 0.18 - 0.05 * t), Paint()..color = schnee && dunkler > 0.2 && i.isEven ? withAlpha(_schneedecke, 0.85) : gruen);
+          }
+        }
+      case 1: // ein Wandbild aus besseren Tagen
+        final breite = math.min(b * 0.62, 2.6), r = Rect.fromLTWH(v0 + (b - breite) * 0.45, 1.35, breite, math.min(breite * 0.78, ht - 1.75));
+        final grund = mix(const Color(0xFFE2CFA2), f, 0.42), farbe = mix(const [Color(0xFF8E2F2B), Color(0xFF2F5A6A), Color(0xFF3D5C3A)][samen % 3], f, 0.28);
+        final p = Paint()..color = farbe, rand = Paint()..color = farbe..style = PaintingStyle.stroke..strokeWidth = 0.07..strokeCap = StrokeCap.round;
+        c
+          ..drawRect(r, Paint()..color = grund)
+          ..drawRect(r.deflate(0.1), rand);
+        _wandbild(c, r.center, r.shortestSide * 0.32, (samen ~/ 28) % 4, p, rand, grund);
+        // Regen und Sonne haben daran genagt.
+        for (var i = 0; i < 9; i++) {
+          weicherFleck(c, Offset(r.left + rng.nextDouble() * r.width, r.top + rng.nextDouble() * r.height), 0.32, 0.2, 0, f, 0.55);
+        }
+      case 2: // das Treppenhaus
+        for (var i = 0; 0.95 + i * 0.98 < ht - 0.5; i++) {
+          _fenster(c, v0 + b * 0.42, 0.95 + i * 0.98, 0.32, 0.42, rng, wand: f, dunkler: 0.12, schmuck: false);
+        }
+    }
+    // Fallrohr mit Schellen.
+    final rohr = mix(const Color(0xFF56625F), f, 0.2), x = v1 - 0.2;
+    c
+      ..drawRect(Rect.fromLTRB(x - 0.07, 0.1, x + 0.06, ht), Paint()..color = withAlpha(_schwarz, 0.22))
+      ..drawRect(Rect.fromLTRB(x - 0.04, 0.1, x + 0.04, ht), Paint()..color = rohr)
+      ..drawRect(Rect.fromLTRB(x - 0.025, 0.1, x - 0.005, ht), Paint()..color = shade(rohr, 0.35));
+    for (var z = 0.5; z < ht; z += 0.9) {
+      c.drawRect(Rect.fromLTRB(x - 0.065, z, x + 0.065, z + 0.05), Paint()..color = shade(rohr, -0.35));
+    }
+  }
+
+  /// Was auf der Mauer einmal gemalt war: Schirm, Tasse, Schlüssel oder Fisch. Lesen kann man daran nichts mehr.
+  void _wandbild(Canvas c, Offset m, double r, int was, Paint p, Paint linie, Color grund) {
+    switch (was) {
+      case 0:
+        c
+          ..drawPath(
+            Path()
+              ..moveTo(m.dx - r, m.dy)
+              ..arcToPoint(Offset(m.dx + r, m.dy), radius: Radius.circular(r))
+              ..quadraticBezierTo(m.dx + r * 0.66, m.dy + r * 0.24, m.dx + r * 0.33, m.dy)
+              ..quadraticBezierTo(m.dx, m.dy + r * 0.24, m.dx - r * 0.33, m.dy)
+              ..quadraticBezierTo(m.dx - r * 0.66, m.dy + r * 0.24, m.dx - r, m.dy)
+              ..close(),
+            p,
+          )
+          ..drawPath(Path()..moveTo(m.dx, m.dy)..lineTo(m.dx, m.dy - r * 0.85)..arcToPoint(Offset(m.dx + r * 0.34, m.dy - r * 0.85), radius: Radius.circular(r * 0.17)), linie);
+      case 1:
+        c
+          ..drawPath(Path()..moveTo(m.dx - r * 0.7, m.dy + r * 0.25)..lineTo(m.dx + r * 0.7, m.dy + r * 0.25)..quadraticBezierTo(m.dx + r * 0.6, m.dy - r * 0.7, m.dx, m.dy - r * 0.7)..quadraticBezierTo(m.dx - r * 0.6, m.dy - r * 0.7, m.dx - r * 0.7, m.dy + r * 0.25)..close(), p)
+          ..drawOval(Rect.fromCenter(center: m.translate(r * 0.82, -r * 0.12), width: r * 0.5, height: r * 0.44), linie)
+          ..drawOval(Rect.fromCenter(center: m.translate(0, -r * 0.84), width: r * 2.1, height: r * 0.2), p);
+        for (final x in const [-0.3, 0.0, 0.3]) {
+          c.drawPath(Path()..moveTo(m.dx + x * r, m.dy + r * 0.42)..quadraticBezierTo(m.dx + (x + 0.16) * r, m.dy + r * 0.62, m.dx + x * r, m.dy + r * 0.8)..quadraticBezierTo(m.dx + (x - 0.16) * r, m.dy + r * 0.95, m.dx + x * r, m.dy + r * 1.1), linie);
+        }
+      case 2:
+        c
+          ..drawCircle(m.translate(-r * 0.75, 0), r * 0.42, p)
+          ..drawCircle(m.translate(-r * 0.75, 0), r * 0.19, Paint()..color = grund)
+          ..drawRect(Rect.fromLTRB(m.dx - r * 0.4, m.dy - r * 0.09, m.dx + r * 1.05, m.dy + r * 0.09), p)
+          ..drawRect(Rect.fromLTRB(m.dx + r * 0.86, m.dy - r * 0.44, m.dx + r * 1.05, m.dy), p)
+          ..drawRect(Rect.fromLTRB(m.dx + r * 0.52, m.dy - r * 0.34, m.dx + r * 0.7, m.dy), p);
+      default:
+        c
+          ..drawPath(Path()..moveTo(m.dx - r, m.dy)..quadraticBezierTo(m.dx - r * 0.2, m.dy + r * 0.75, m.dx + r * 0.62, m.dy)..quadraticBezierTo(m.dx - r * 0.2, m.dy - r * 0.75, m.dx - r, m.dy)..close(), p)
+          ..drawPath(Path()..addPolygon([m.translate(r * 0.5, 0), m.translate(r * 1.05, r * 0.42), m.translate(r * 1.05, -r * 0.42)], true), p)
+          ..drawCircle(m.translate(-r * 0.62, r * 0.1), r * 0.08, Paint()..color = grund);
+    }
   }
 
   void _mauerwerk(Canvas c, double u0, double u1, double hoch, Color f, Rng rng) {

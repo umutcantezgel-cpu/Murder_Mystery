@@ -72,10 +72,12 @@ import 'kantenprobe.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
 import 'klebelade.dart';
+import 'kopfhoerer.dart';
 import 'kuerzen.dart';
 import 'packen.dart';
 import 'pantomime.dart';
 import 'protokoll.dart';
+import 'radiobau.dart';
 import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
@@ -116,6 +118,7 @@ import 'zeitraffer.dart';
 import 'zwerge.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
+import 'tastenplan.dart';
 import 'tischdecken.dart';
 import 'verteilen.dart';
 import 'zweimonde.dart';
@@ -261,6 +264,9 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.nachtragen => Nachtragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schluesselbund => Schluesselbund(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.hausstrom => Hausstrom(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kopfhoerer => Kopfhoerer(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.radiobau => Radiobau(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zeichensprache => Zeichensprache(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.querschnitt => Querschnitt(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.verteilen => Verteilen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

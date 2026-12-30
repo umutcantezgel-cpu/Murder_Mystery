@@ -5,7 +5,7 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, pizzicato, spieluhr, streicher;
+import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, gedaempfteStreicher, harmonium, kontrabass, linie, pizzicato, spieluhr, streicher;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
@@ -24,6 +24,7 @@ part 'szenen_gipfel.dart';
 part 'szenen_hafen.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
+part 'szenen_kessel.dart';
 part 'szenen_martin.dart';
 part 'szenen_motel.dart';
 part 'szenen_peilwagen.dart';
@@ -35,6 +36,7 @@ part 'szenen_sendung.dart';
 part 'szenen_studio.dart';
 part 'szenen_theater.dart';
 part 'szenen_winter.dart';
+part 'szenen_zahnweh.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -934,6 +936,42 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_atemlos': (_atemlos, -25),
   'szene_glockegreifen': (_glockegreifen, -26),
   'szene_aufblicken': (_aufblicken, -26),
+  'szene_kohlenklappe': (_kohlenklappe, -22),
+  'szene_kreidequietscht': (_kreidequietscht, -25),
+  'szene_dreipaar': (_dreipaar, -26),
+  'szene_streichholzhoeflich': (_streichholzhoeflich, -26),
+  'szene_dreirohre': (_dreirohre, -27),
+  'szene_klonkfern': (_klonkfern, -32),
+  'szene_klonkhaus': (_klonkhaus, -21),
+  'szene_schmatzen': (_schmatzen, -24),
+  'szene_rohrlacht': (_rohrlacht, -24),
+  'szene_wasserziel': (_wasserziel, -28),
+  'szene_bohneteller': (_bohneteller, -27),
+  'szene_scheinfrisst': (_scheinfrisst, -26),
+  'szene_kauenstoppt': (_kauenstoppt, -29),
+  'szene_stadtpfiff': (_stadtpfiff, -20),
+  'szene_klonkzuletzt': (_klonkzuletzt, -24),
+  'szene_spanfeuer': (_spanfeuer, -26),
+  'szene_eistaut': (_eistaut, -24),
+  'szene_sternsinger': (_sternsinger, -25),
+  'szene_kakaoscheibe': (_kakaoscheibe, -25),
+  'szene_ruehrholz': (_ruehrholz, -25),
+  'szene_neunatmen': (_neunatmen, -29),
+  'szene_lappen': (_lappen, -25),
+  'szene_lappenhalt': (_lappenhalt, -26),
+  'szene_nurlappen': (_nurlappen, -29),
+  'szene_scheibekratzt': (_scheibekratzt, -26),
+  'szene_heizunggrunzt': (_heizunggrunzt, -23),
+  'szene_grunztleise': (_grunztleise, -29),
+  'szene_zeugegrunzt': (_zeugegrunzt, -24),
+  'szene_grunztempoert': (_grunztempoert, -23),
+  'szene_valentinlacht': (_valentinlacht, -23),
+  'szene_dreiklatscht': (_dreiklatscht, -25),
+  'szene_zahnfaden': (_zahnfaden, -28),
+  'szene_tuerfliegt': (_tuerfliegt, -21),
+  'szene_zahnplopp': (_zahnplopp, -24),
+  'szene_letztescheibe': (_letztescheibe, -24),
+  'szene_fadenstraff': (_fadenstraff, -27),
 };
 
 int _n(double s) => (s * musikRate).round();

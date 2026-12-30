@@ -8145,6 +8145,12 @@ class LEn extends L {
   String get gericht_schnitt => 'It was cut off here.';
 
   @override
+  String get gericht_riss => 'It was torn off here.';
+
+  @override
+  String get gericht_biss => 'It was bitten off here.';
+
+  @override
   String get gericht_aufgabe =>
       'Which piece of evidence brings back the other half?';
 
@@ -22833,6 +22839,37 @@ class LEn extends L {
       'It’s stuck. The dots on the handle are different.';
 
   @override
+  String get handgriff_kopfhoerer_auftrag =>
+      'Find out which fader belongs to which microphone.';
+
+  @override
+  String get handgriff_kopfhoerer_hilfe =>
+      'Plug the headphones into a socket and listen in.';
+
+  @override
+  String get handgriff_kopfhoerer_kleben =>
+      'Where is that? Tap the picture that moves to the same beat.';
+
+  @override
+  String get handgriff_kopfhoerer_zuerst => 'Listen in for a moment first.';
+
+  @override
+  String get handgriff_kopfhoerer_wackelt =>
+      'A loose contact. Turn the plug until it comes through clearly.';
+
+  @override
+  String get handgriff_kopfhoerer_leise =>
+      'There’s hardly anything there. Turn the headphones up.';
+
+  @override
+  String get handgriff_kopfhoerer_laut =>
+      'That was too loud. Now you can hear the sea in one ear.';
+
+  @override
+  String get handgriff_kopfhoerer_nein =>
+      'That sounds different. Listen again.';
+
+  @override
   String get handgriff_hausstrom_auftrag =>
       'Find out which fuse belongs to what.';
 
@@ -25793,6 +25830,371 @@ class LEn extends L {
   String get handgriff_faehrte_filz => 'A soft sole without a heel.';
 
   @override
+  String get handgriff_radiobau_auftrag =>
+      'A radio needs four things. You have four different ones.';
+
+  @override
+  String get handgriff_radiobau_antenne => 'Aerial';
+
+  @override
+  String get handgriff_radiobau_antenne_tut => 'catches everything';
+
+  @override
+  String get handgriff_radiobau_detektor => 'Detector';
+
+  @override
+  String get handgriff_radiobau_detektor_tut => 'picks out the right thing';
+
+  @override
+  String get handgriff_radiobau_strom => 'Power';
+
+  @override
+  String get handgriff_radiobau_strom_tut => 'keeps it all awake';
+
+  @override
+  String get handgriff_radiobau_lautsprecher => 'Loudspeaker';
+
+  @override
+  String get handgriff_radiobau_lautsprecher_tut => 'passes it on';
+
+  @override
+  String get handgriff_radiobau_hilfe =>
+      'Drag each thing to where it might be of use.';
+
+  @override
+  String get handgriff_radiobau_woanders =>
+      'It looks good there. It just doesn’t do anything.';
+
+  @override
+  String get handgriff_radiobau_unnuetz =>
+      'Very useful. Just not for a radio, sadly.';
+
+  @override
+  String get handgriff_radiobau_draehte =>
+      'Now the wires, as on the plan. They must never touch.';
+
+  @override
+  String get handgriff_radiobau_kurz =>
+      'A short circuit. It was very pretty and very short.';
+
+  @override
+  String get handgriff_radiobau_quer =>
+      'According to the plan, those two have nothing to do with each other.';
+
+  @override
+  String get handgriff_radiobau_verpolt =>
+      'Plus and minus are the wrong way round. Look at the plan.';
+
+  @override
+  String get handgriff_radiobau_belegt =>
+      'There’s already a wire on it. Tap the wire to take it off.';
+
+  @override
+  String get handgriff_radiobau_schon => 'Those two are already connected.';
+
+  @override
+  String get handgriff_radiobau_zu =>
+      'There’s no way through. Take one of the wires away first.';
+
+  @override
+  String get handgriff_radiobau_rauscht =>
+      'It’s hissing. With radios that’s a very good sign.';
+
+  @override
+  String get handgriff_radiobau_nadel =>
+      'Slide the needle across the crystal until somebody speaks.';
+
+  @override
+  String get handgriff_radiobau_halt => 'There! Now keep it perfectly still.';
+
+  @override
+  String get handgriff_radiobau_rutscht =>
+      'It wobbled with joy. Find the spot again.';
+
+  @override
+  String get handgriff_tastenplan_auftrag =>
+      'Every key is a room. But which one?';
+
+  @override
+  String get handgriff_tastenplan_berg => 'hill side';
+
+  @override
+  String get handgriff_tastenplan_tal => 'valley side';
+
+  @override
+  String get handgriff_tastenplan_weiss =>
+      'White is the hill side. Black is the valley side.';
+
+  @override
+  String get handgriff_tastenplan_schwarz =>
+      'Black is the hill side. White is the valley side.';
+
+  @override
+  String get handgriff_tastenplan_gerade => 'Left is left.';
+
+  @override
+  String get handgriff_tastenplan_gespiegelt => 'Left is right. Sorry.';
+
+  @override
+  String get handgriff_tastenplan_hilfe =>
+      'Listen and look at the key. Then tap its room.';
+
+  @override
+  String get handgriff_tastenplan_seite =>
+      'Wrong side. Check whether the key is white or black.';
+
+  @override
+  String get handgriff_tastenplan_platz =>
+      'The side is right. How far to the left is the key?';
+
+  @override
+  String get handgriff_tastenplan_dann =>
+      'Now the other way round: follow the light and play its room.';
+
+  @override
+  String get handgriff_tastenplan_oben =>
+      'Listen first. Find the room up on the plan.';
+
+  @override
+  String get handgriff_tastenplan_unten =>
+      'Now it’s the keys’ turn. Press the one for this room.';
+
+  @override
+  String get handgriff_tastenplan_anders =>
+      'That key means the room with the pencil lines.';
+
+  @override
+  String get handgriff_tastenplan_stimmt =>
+      'And there it is, the same note from the piano.';
+
+  @override
+  String get handgriff_tastenplan_spaet =>
+      'The note was quicker. You’ll get that room again.';
+
+  @override
+  String get boule_frage => 'A game of boules?';
+
+  @override
+  String get boule_frage_weiter => 'Shall we carry on with our game of boules?';
+
+  @override
+  String get boule_titel => 'Boules in the park';
+
+  @override
+  String get boule_kiste => 'The box of boules';
+
+  @override
+  String get boule_spielen => 'Play boules';
+
+  @override
+  String get boule_regel =>
+      'Whoever ends up closer to the jack scores a point, plus one for every other boule that beats the opponent’s best. Whoever is behind throws next. The game goes to seven.';
+
+  @override
+  String get boule_wer => 'Who is playing?';
+
+  @override
+  String get boule_keiner =>
+      'Nobody who plays is about just now. Come back at another time.';
+
+  @override
+  String get boule_andere => 'The others are not out and about just now.';
+
+  @override
+  String boule_stufe(int n) {
+    return 'Throws at level $n of five';
+  }
+
+  @override
+  String boule_bilanz(int a, int b) {
+    return 'So far $a won, $b lost';
+  }
+
+  @override
+  String get boule_ich => 'You';
+
+  @override
+  String boule_stand(int ich, String name, int er) {
+    return 'Points: you $ich, $name $er. The game goes to seven.';
+  }
+
+  @override
+  String get boule_rollen => 'Roll';
+
+  @override
+  String get boule_legen => 'Lob';
+
+  @override
+  String get boule_schiessen => 'Shoot';
+
+  @override
+  String get boule_naeher => 'Take a closer look';
+
+  @override
+  String get boule_werfen => 'Throw';
+
+  @override
+  String get boule_tipp_rollen =>
+      'Rolls most of the way and drifts to the left, towards the pond.';
+
+  @override
+  String get boule_tipp_legen =>
+      'Flies in an arc to the cross, then rolls on to the ring.';
+
+  @override
+  String get boule_tipp_schiessen =>
+      'Hits exactly where the ring is. Good for knocking a boule away.';
+
+  @override
+  String get boule_hilfe_pc =>
+      'Aim with the mouse or the arrow keys. Then hold E or the mouse button and let go when the ring is small and green.';
+
+  @override
+  String get boule_hilfe_finger =>
+      'Drag the ring to your target. Then hold “Throw” and let go when the ring is small and green.';
+
+  @override
+  String get boule_sau_du => 'You throw the jack, the small target ball.';
+
+  @override
+  String boule_sau_er(String name) {
+    return '$name throws the jack.';
+  }
+
+  @override
+  String get boule_sau_kurz =>
+      'The jack was too close or too far. It goes back to its spot.';
+
+  @override
+  String get boule_du => 'Your turn.';
+
+  @override
+  String boule_er(String name) {
+    return '$name is up.';
+  }
+
+  @override
+  String get boule_ruhig => 'A steady hand!';
+
+  @override
+  String get boule_frueh => 'Let go a little too early';
+
+  @override
+  String get boule_spaet => 'Let go a little too late';
+
+  @override
+  String get boule_vorn_ich => 'Your boule is closest.';
+
+  @override
+  String boule_vorn_er(String name) {
+    return '$name is closest.';
+  }
+
+  @override
+  String boule_runde_ich(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points for you',
+      one: 'One point for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_runde_er(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points for $name',
+      one: 'One point for $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_cm(int n) {
+    return '$n cm';
+  }
+
+  @override
+  String get boule_gewonnen => 'You win!';
+
+  @override
+  String boule_verloren(String name) {
+    return '$name wins.';
+  }
+
+  @override
+  String get boule_noch => 'Play again';
+
+  @override
+  String get boule_allein => 'Practise on your own';
+
+  @override
+  String get boule_karten => 'Emil’s cards';
+
+  @override
+  String boule_karten_stand(int n, int alle) {
+    return '$n of $alle done';
+  }
+
+  @override
+  String boule_karte_nr(int n, int alle) {
+    return 'Card $n of $alle';
+  }
+
+  @override
+  String boule_versuch(int n) {
+    return 'Attempt $n';
+  }
+
+  @override
+  String get boule_noch_wurf => 'And now the second throw.';
+
+  @override
+  String get boule_geschafft => 'Done!';
+
+  @override
+  String get boule_nicht_ganz => 'Not quite. Everything is back in place.';
+
+  @override
+  String get boule_andere_karte => 'Another card';
+
+  @override
+  String get boule_naechste_karte => 'Next card';
+
+  @override
+  String get boule_umschlag => 'Open the envelope';
+
+  @override
+  String get boule_zur_kiste => 'Back to the box';
+
+  @override
+  String boule_tipp_emil(String art) {
+    return 'Emil’s star shows where he aimed. Throw: $art';
+  }
+
+  @override
+  String get boule_kugeln => 'Your boules';
+
+  @override
+  String boule_kugeln_zu(String name) {
+    return 'Yours once you beat $name.';
+  }
+
+  @override
+  String get boule_kugeln_karten => 'Yours once you finish all twelve cards.';
+
+  @override
+  String boule_kugeln_neu(String name) {
+    return 'New in your box: $name';
+  }
+
+  @override
+  String get boule_platz_verlassen => 'Leave the pitch';
+
+  @override
   String get treff_marke => 'About to start';
 
   @override
@@ -25932,6 +26334,255 @@ class LEn extends L {
   @override
   String get fahnd_stirn_text =>
       'Pick a drawer. After that everyone sees the word except you.';
+
+  @override
+  String get ankunft_g13_leuchten => 'Shine the torch';
+
+  @override
+  String get ankunft_g13_tippen => 'Tap the branch';
+
+  @override
+  String get ankunft_g13_morgen => 'Tomorrow.';
+
+  @override
+  String get ankunft_g13_entlang => 'Along the books';
+
+  @override
+  String get ankunft_g13_geben => 'Pack half a page';
+
+  @override
+  String get ankunft_g14_beissen => 'Take a bite';
+
+  @override
+  String get ankunft_g14_fragen => 'Ask somebody';
+
+  @override
+  String get ankunft_g14_werSindSie => 'Who are you?';
+
+  @override
+  String get ankunft_g14_hinauf => 'Go up the steps';
+
+  @override
+  String get ankunft_g14_walter => 'Over to Walter';
+
+  @override
+  String get ankunft_g15_stiefel => 'Put your boots on';
+
+  @override
+  String get ankunft_g15_telefon => 'Telephone';
+
+  @override
+  String get ankunft_g15_psst => 'psst';
+
+  @override
+  String get ankunft_g15_lauschen => 'Listen to the drops';
+
+  @override
+  String get ankunft_g15_klopfen => 'Knock loudly';
+
+  @override
+  String get ankunft_g15_warten => 'Wait for the sun';
+
+  @override
+  String get ankunft_g16_gleis => 'Walk to the platform';
+
+  @override
+  String get ankunft_g16_schweigen => 'Say nothing';
+
+  @override
+  String get ankunft_g16_lochen => 'Punch it very slowly';
+
+  @override
+  String get ankunft_g16_muetze => 'Straighten the cap';
+
+  @override
+  String get ankunft_g16_umschlag => 'Take the envelope';
+
+  @override
+  String get ankunft_g16_hafen => 'Walk along the quay';
+
+  @override
+  String get ankunft_g16_tafel => '2 · Hamburg';
+
+  @override
+  String get ankunft_g16_karte => 'Hamburg';
+
+  @override
+  String get ankunft_g16_einfach => 'Single';
+
+  @override
+  String get ankunft_g16_schild => 'Breakfast for two';
+
+  @override
+  String get ankunft_g17_abreissen => 'Tear off a page';
+
+  @override
+  String get ankunft_g17_sitzen => 'Sit for nine months';
+
+  @override
+  String get ankunft_g17_brot => 'Another sandwich';
+
+  @override
+  String get ankunft_g17_graben => 'Dig';
+
+  @override
+  String get ankunft_g18_umdrehen => 'Turn the card over';
+
+  @override
+  String get ankunft_g18_quer => 'Turn the card sideways';
+
+  @override
+  String get ankunft_g18_fahren => 'Ride to Silberhau';
+
+  @override
+  String get ankunft_g18_hinauf => 'Climb the rest';
+
+  @override
+  String get ankunft_g18_gruss => 'Greetings from Silberhau';
+
+  @override
+  String get ankunft_g19_eis => 'Throw in an ice cube';
+
+  @override
+  String get ankunft_g19_kasse => 'Count the till again';
+
+  @override
+  String get ankunft_g19_schildkasse => 'Tickets';
+
+  @override
+  String get ankunft_g19_hoch => 'Look up';
+
+  @override
+  String get ankunft_g19_gesperrt => 'Closed';
+
+  @override
+  String get ankunft_g19_gehen => 'Walk through the heat';
+
+  @override
+  String get ankunft_g19_kreuz => 'Through the turnstile';
+
+  @override
+  String get ankunft_g19_fest => 'Larkfield Lido, 75 years';
+
+  @override
+  String get ankunft_g20_schild => 'Straighten the sign';
+
+  @override
+  String get ankunft_g20_nichts => 'Do not work';
+
+  @override
+  String get ankunft_g20_wunsch => 'Make a wish';
+
+  @override
+  String get ankunft_g20_weiter => 'Sail on';
+
+  @override
+  String get ankunft_g21_herbst => 'Make room for autumn';
+
+  @override
+  String get ankunft_g21_lauschen => 'Listen in';
+
+  @override
+  String get ankunft_g21_blaettern => 'Go through the papers';
+
+  @override
+  String get ankunft_g21_hihi => 'hee hee';
+
+  @override
+  String get ankunft_g21_fragen => 'Ask about school';
+
+  @override
+  String get ankunft_g21_schneiden => 'Cut the cake';
+
+  @override
+  String get ankunft_g21_hinein => 'Through the school gate';
+
+  @override
+  String get ankunft_g21_schule => 'Lindenwall School';
+
+  @override
+  String get ankunft_g22_fallen => 'Let it drop';
+
+  @override
+  String get ankunft_g22_museum => 'City Museum';
+
+  @override
+  String get ankunft_g22_warten => 'Wait';
+
+  @override
+  String get ankunft_g22_nicken => 'Nod';
+
+  @override
+  String get ankunft_g22_darf => 'May I?';
+
+  @override
+  String get ankunft_g22_tuch => 'Look under the cloth';
+
+  @override
+  String get ankunft_g23_hochsehen => 'Look up';
+
+  @override
+  String get ankunft_g23_dose => 'Take a quick peek';
+
+  @override
+  String get ankunft_g23_auspacken => 'Keep unpacking';
+
+  @override
+  String get ankunft_g23_november => 'Wait for November';
+
+  @override
+  String get ankunft_g23_aussteigen => 'Get off';
+
+  @override
+  String get ankunft_g24_suchen => 'Keep searching';
+
+  @override
+  String get ankunft_g24_umdrehen => 'Turn the card over';
+
+  @override
+  String get ankunft_g24_abzaehlen => 'Count them';
+
+  @override
+  String get ankunft_g24_finden => 'Count again';
+
+  @override
+  String get ankunft_g24_los => 'Set off';
+
+  @override
+  String get ankunft_g24_gruss => 'Greetings from Brückenstraße';
+
+  @override
+  String get ankunft_zb_hoeren => 'Listen';
+
+  @override
+  String get ankunft_zb_dong => 'Dong!';
+
+  @override
+  String get ankunft_zb_schublade => 'Pull out a drawer';
+
+  @override
+  String get ankunft_zb_hm => 'Hm.';
+
+  @override
+  String get ankunft_zb_huepfen => 'Jump for joy';
+
+  @override
+  String get ankunft_zb_gewonnen => 'I won!';
+
+  @override
+  String get ankunft_zb_schreiben => 'Answer';
+
+  @override
+  String get ankunft_zb_atmen => 'Breathe in deeply';
+
+  @override
+  String get ankunft_zb_tasche => 'Search your pockets';
+
+  @override
+  String get ankunft_zb_notizbuch => 'No notebook.';
+
+  @override
+  String get ankunft_zb_gruessgott => 'Good day to you!';
 
   @override
   String get spaet_unter =>

@@ -308,6 +308,17 @@ def pruefe_kanal(d, leute, kennungen):
     return fehler + zweisprachig(d, 'Kanal')
 
 
+def pruefe_boule(d, leute):
+    """Texte vom Bouleplatz (`boule.py`)."""
+    felder = 'start sau gut schlecht lob trost schuss weg messen runde_ich runde_er gewonnen verloren aufgegeben'.split()
+    fehler = [f"Boule: {g['id']} kennt niemand" for g in d['gegner'] if g['id'] not in leute]
+    fehler += [f"Boule {g['id']}: {f} fehlt" for g in d['gegner'] for f in felder if not g.get(f)]
+    fehler += [f"Boule {g['id']}: Stufe oder Geschichten" for g in d['gegner'] if not 1 <= g['stufe'] <= 5 or not g['geschichten']]
+    fehler += [f"Boule {x['id']}: {x['von']} spielt nicht mit" for x in d['sets'][1:] if x['von'] not in {'karten', *(g['id'] for g in d['gegner'])}]
+    fehler += [f"Boule {k['id']}: eine Lösung je Wurf" for k in d['kunst'] if len(k['loesung']) != k.get('wuerfe', 1)]
+    return fehler + zweisprachig(d, 'Boule')
+
+
 def zweisprachig(o, wo):
     """Jeder Text braucht beide Sprachen und die richtigen Zeichen."""
     if isinstance(o, str) and ' ' in o:
@@ -323,8 +334,9 @@ def main():
     schach = json.loads(json.dumps(importlib.import_module('schach').SCHACH))
     gegenden_eintragen(d)
     kanal = json.loads(json.dumps(importlib.import_module('kanal').KANAL))
+    boule = json.loads(json.dumps(importlib.import_module('boule').BOULE))
     leute = {m['id'] for m in d['leute']}
-    fehler = pruefe(d) + pruefe_schach(schach, leute) + pruefe_kanal(kanal, leute, {*d['sachen'], *(f['id'] for f in d['fundsachen'])})
+    fehler = pruefe(d) + pruefe_boule(boule, leute) + pruefe_schach(schach, leute) + pruefe_kanal(kanal, leute, {*d['sachen'], *(f['id'] for f in d['fundsachen'])})
     for f in fehler:
         print(f)
     if fehler:
@@ -332,7 +344,7 @@ def main():
     for i, pfad in enumerate([ZIEL / 'stadt.json', ZIEL / 'en/stadt.json']):
         pfad.parent.mkdir(parents=True, exist_ok=True)
         pfad.write_text(json.dumps(sprache(d, i), ensure_ascii=False, indent=1) + '\n')
-        for name, was in (('schach', schach), ('kanal', kanal)):
+        for name, was in (('schach', schach), ('kanal', kanal), ('boule', boule)):
             pfad.with_name(f'{name}.json').write_text(json.dumps(sprache(was, i), ensure_ascii=False, indent=1) + '\n')
 
     def worte(o):

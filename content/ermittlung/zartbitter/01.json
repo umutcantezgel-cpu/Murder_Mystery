@@ -724,6 +724,9 @@
      "gibt": [
       "za_neunjahre"
      ],
+     "wenn": [
+      "!ereignis:e_loeffel"
+     ],
      "raetsel": "l_loeffel"
     }
    ]

@@ -726,12 +726,39 @@ extension _Schokolade on DingPainter {
       pen.c.drawLine(pen.p(i / 8 + 0.06, 0.22, 0.482), pen.p(i / 8 + 0.06, 0.8, 0.482), pen.stroke(withAlpha(DingPainter._white, 0.09), 1));
     }
     for (var i = 0; i < 4; i++) {
-      final u = 0.13 + i * 0.25, v = 0.42 + ((i + p.x) % 3) * 0.09;
+      final u = 0.17 + i * 0.22, v = 0.46 + ((i + p.x) % 3) * 0.08;
       final o = pen.p(u, v, 0.5), f = [_dunkle, _milch, _marzipan, _himbeer][(i + p.x) % 4];
       pen.c.drawOval(Rect.fromCenter(center: o.translate(1, 1.6), width: 10, height: 6), pen.fill(withAlpha(DingPainter._black, 0.35)));
       pen.c.drawOval(Rect.fromCenter(center: o, width: 9.6, height: 7.4), pen.fill(shade(f, -0.2)));
       pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -1.4), width: 8.6, height: 5.4), pen.fill(f));
       pen.c.drawOval(Rect.fromCenter(center: o.translate(-1.5, -2.6), width: 3, height: 1.5), pen.fill(withAlpha(DingPainter._white, 0.5)));
+    }
+  }
+
+  /// Das Band läuft: Rillen und Pralinen wandern, über mehrere Bänder hinweg im selben Takt. An den Enden der Reihe ([anfang],
+  /// [ende]) wachsen sie heran und verschwinden wieder.
+  void laufbandLaeuft(IsoPen pen, PropDef p, double t, {required bool anfang, required bool ende}) {
+    final weg = t * 0.11, hier = pen.east ? -p.y : p.x;
+    pen.topRect(0, 0.22, 1, 0.8, 0.481, pen.fill(const Color(0xFF3A3230)));
+    for (var i = 0; i < 8; i++) {
+      final u = (i / 8 + 0.06 + weg) % 1;
+      pen.c.drawLine(pen.p(u, 0.22, 0.482), pen.p(u, 0.8, 0.482), pen.stroke(withAlpha(DingPainter._white, 0.09), 1));
+    }
+    // Vier je Kachel. Was gerade über die Fuge fährt, zeichnen beide Bänder.
+    final erste = ((hier - 0.08 - weg - 0.17) * 4).ceil(), letzte = ((hier + 1.08 - weg - 0.17) * 4).floor();
+    for (var n = erste; n <= letzte; n++) {
+      final u = n / 4 + 0.17 + weg - hier, v = 0.46 + (n % 3) * 0.08;
+      var g = 1.0;
+      if (anfang) g = math.min(g, (u - 0.04) / 0.1);
+      if (ende) g = math.min(g, (0.96 - u) / 0.1);
+      if (g <= 0) continue;
+      g = math.min(1, g);
+      final o = pen.p(u, v, 0.5), f = [_dunkle, _milch, _marzipan, _himbeer][n % 4];
+      pen.c
+        ..drawOval(Rect.fromCenter(center: o.translate(1, 1.6), width: 10 * g, height: 6 * g), pen.fill(withAlpha(DingPainter._black, 0.35)))
+        ..drawOval(Rect.fromCenter(center: o, width: 9.6 * g, height: 7.4 * g), pen.fill(shade(f, -0.2)))
+        ..drawOval(Rect.fromCenter(center: o.translate(0, -1.4 * g), width: 8.6 * g, height: 5.4 * g), pen.fill(f))
+        ..drawOval(Rect.fromCenter(center: o.translate(-1.5 * g, -2.6 * g), width: 3 * g, height: 1.5 * g), pen.fill(withAlpha(DingPainter._white, 0.5)));
     }
   }
 
@@ -972,6 +999,31 @@ extension _Schokolade on DingPainter {
     for (final (u, v) in const [(0.16, 0.62), (0.3, 0.84), (0.72, 0.84)]) {
       pen.sphere(u, v, 0.3, 0.045, const Color(0xFFC0283A));
     }
+  }
+
+  /// Die Schokolade fließt: Glanz läuft die Vorhänge hinab, unten ziehen Ringe durch das Becken, oben quillt sie nach.
+  void brunnenFliesst(IsoPen pen, double t) {
+    final c = pen.c;
+    // Nur die vordere Hälfte: Hinten steht der Vorhang davor.
+    void ring(Offset o, double r, double kraft) => c.drawArc(Rect.fromCenter(center: o, width: r * 128, height: r * 64), 0.12, math.pi - 0.24, false, pen.stroke(withAlpha(shade(_milch, 0.45), kraft), 1.1));
+    for (var i = 0; i < 2; i++) {
+      final k = (t * 0.35 + i / 2) % 1;
+      ring(pen.p(0.5, 0.5, 0.266), 0.215 + k * 0.043, math.sin(k * math.pi) * 0.7);
+    }
+    for (final (j, (z, r, unten, innen)) in const [(0.58, 0.27, 0.3, 0.19), (0.86, 0.18, 0.6, 0.11), (1.08, 0.1, 0.88, 0.075)].indexed) {
+      final o = pen.p(0.5, 0.5, z), u = pen.p(0.5, 0.5, unten), w = r * 64, h = w * 0.5;
+      for (var i = -3; i <= 3; i++) {
+        final q = i / 3.6, rand = math.sqrt(1 - q * q) * h;
+        final von = Offset(o.dx + q * w, o.dy + rand), bis = Offset(o.dx + q * w * 0.94, u.dy + rand * 0.75);
+        final k = (t * (0.62 + (i * i % 3) * 0.07) + i * 0.37 + j * 0.21) % 1.25;
+        final a = (k - 0.25).clamp(0.0, 1.0), b = k.clamp(0.0, 1.0);
+        if (b > a) c.drawLine(Offset.lerp(von, bis, a)!, Offset.lerp(von, bis, b)!, pen.stroke(withAlpha(shade(_milch, 0.6), 0.6 * (1 - q.abs() * 0.6)), 1.5));
+      }
+      final k = (t * 0.5 + j / 3) % 1;
+      ring(o.translate(0, -0.6), innen + (r - innen) * k * 0.95, math.sin(k * math.pi) * 0.6);
+    }
+    final quillt = math.sin(t * 2.4) * 0.5 + 0.5;
+    pen.sphere(0.5, 0.5, 1.14 + quillt * 0.012, 0.07 + quillt * 0.012, _milch);
   }
 
   void _druckmesser(IsoPen pen) {

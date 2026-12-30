@@ -1831,32 +1831,65 @@
  "raetsel": [
   {
    "id": "r_regler11",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Regler liest man nicht",
-   "text": [
-    "Hör in jeden Regler hinein. Wo steht das Mikrofon?"
-   ],
+   "text": [],
    "hilfen": [
     "Enzo hat eben die Lampen im Studio gedimmt und ist wieder bei seiner Gondel. Er spricht mit allem, was sich dreht.",
     "Im Foyer sitzen die meisten. Am langen Tisch im Studio stehen neun Stühle."
    ],
    "geloest": [
-    "Hedda schreibt fünf Schilder, ohne hinzusehen. „Kabine“ klebt sie an Regler zwölf. „Sie atmet wie vor einer Prüfung“, sagt sie. „Das habe ich ihr abgewöhnt. Vor vierzig Jahren. Sehr gründlich war ich wohl nicht.“"
+    "Fünf Schilder kleben, und „Kabine“ klebt an Regler zwölf. Hedda hat den Kopfhörer noch einmal aufgesetzt. „Sie atmet wie vor einer Prüfung“, sagt sie. „Das habe ich ihr abgewöhnt. Vor vierzig Jahren. Sehr gründlich war ich wohl nicht.“"
    ],
-   "links": [
-    "Achtzig Leute, die alle gleichzeitig nicht husten",
-    "Neun Stühle, einer davon wackelt und schämt sich",
-    "Ein Seil, das singt, und jemand, der ihm gut zuredet",
-    "Fünfmal Tuten, und jedes klingt ein wenig anders",
-    "Ein einzelner Mensch, der zu hoch atmet"
-   ],
-   "rechts": [
-    "Foyer",
-    "Studio eins",
-    "Bergstation",
-    "Telefonleitungen",
-    "Kabine"
-   ]
+   "szene": {
+    "titel": "Regler liest man nicht",
+    "auftrag": "Hör in jeden Regler hinein. Wo steht das Mikrofon?",
+    "handgriff": "kopfhoerer",
+    "bilder": "telefon,foyer,kabine,bergstation,studio",
+    "regler": [
+     {
+      "nr": "3",
+      "ort": "foyer",
+      "wer": "hedda",
+      "name": "Foyer",
+      "text": "Achtzig Leute, die alle gleichzeitig nicht husten",
+      "dazu": "Und einer davon wickelt seit drei Minuten dasselbe Bonbon aus."
+     },
+     {
+      "nr": "5",
+      "ort": "studio",
+      "wer": "hedda",
+      "name": "Studio eins",
+      "text": "Neun Stühle, einer davon wackelt und schämt sich",
+      "dazu": "Der Zweite von links. Der wackelt, seit es dieses Haus gibt."
+     },
+     {
+      "nr": "8",
+      "ort": "bergstation",
+      "wackelt": true,
+      "wer": "hedda",
+      "name": "Bergstation",
+      "text": "Ein Seil, das singt, und jemand, der ihm gut zuredet",
+      "dazu": "Das ist Enzo. Er sagt dem Seil gerade, dass es ein gutes Seil ist."
+     },
+     {
+      "nr": "9",
+      "ort": "telefon",
+      "wer": "hedda",
+      "name": "Telefonleitungen",
+      "text": "Fünfmal Tuten, und jedes klingt ein wenig anders",
+      "dazu": "Fünf Leitungen. Die dritte klingt immer, als hätte man sie geweckt."
+     },
+     {
+      "nr": "12",
+      "ort": "kabine",
+      "leise": true,
+      "name": "Kabine",
+      "text": "Ein einzelner Mensch, der zu hoch atmet"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_plan11",

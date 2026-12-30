@@ -22,6 +22,8 @@ Ein Programm aus allen Partyspielen, mit einem Punktestand für alles (`/gemeins
 | Der Butler war’s! | acht winzige Aufgaben, für alle dieselben; zuerst zählt, wie viele gelingen, dann die Zeit | 3, 2, 1, ohne Patzer einen mehr |
 | Gerecht geteilt | eine schiefe Torte mit einem Schnitt halbieren; danach liegen alle Schnitte auf derselben Torte | 3, 2, 1, genau die Hälfte einen mehr |
 | Was fehlt? | dreimal ein Tisch voller Requisiten, Vorhang, und eine ist weg; es zählt die Zeit, ein falscher Griff kostet drei Sekunden | 3, 2, 1 |
+| Das Monokel | ein Kreis in einem Zug auf den Schminkspiegel, danach trägt jede Person ihr eigenes Glas | 3, 2, 1 |
+| Der Applaus | Philomena klatscht dreimal einen Takt vor, alle klatschen ihn nach; es zählt, wie weit jeder Abstand im Schnitt danebenlag | 3, 2, 1 |
 
 Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas anderes ein (`umgestellt`).
 
@@ -31,7 +33,7 @@ Sinkt die Zahl der Leute unter drei, springt für eine Alibi-Nummer etwas andere
 
 Ein weiteres großes Spiel braucht: Regeln als `Tischregeln`, eine Seite mit dem Mixin `AmTisch` und einem `neben`, einen Wert in `Nummernart`, seinen ersten Zug in `_vorhangAuf` und seine Punkte in `_werteGross`.
 
-Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`). Muss die Auflösung mehr wissen als eine Zahl, steckt alles in dieser einen: „Gerecht geteilt“ packt Anteil und Schnitt zusammen (`torte.dart`). Bilder der beiden neuen Nummern: `tool/bild/kleine_nummern_test.dart`, Rechnung und Bedienung: `test/bunterabend/kleine_nummern_test.dart`.
+Eine weitere kurze Nummer braucht: einen Wert in `Nummernart`, eine Seite in `nummern/`, die genau eine Zahl abgibt, und einen Fall in `abstand` oder `_werteKlein`. Alles Zufällige kommt aus `saat`, damit überall dasselbe zu sehen ist. „Der Butler war’s!“ nimmt sich dafür die ganze Bühne (`nummern/butler.dart`, `_dient` in `seite.dart`) und packt Patzer und Zehntelsekunden in seine eine Zahl (`Klingelsturm`). Muss die Auflösung mehr wissen als eine Zahl, steckt alles in dieser einen: „Gerecht geteilt“ packt Anteil und Schnitt zusammen (`torte.dart`), „Das Monokel“ die Rundung und acht Abstände für die Form (`monokel.dart`). Bilder dieser Nummern: `tool/bild/kleine_nummern_test.dart`, Rechnung und Bedienung: `test/bunterabend/kleine_nummern_test.dart`.
 
 ## Alle an einem Gerät
 

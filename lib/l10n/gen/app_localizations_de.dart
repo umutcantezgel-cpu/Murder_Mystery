@@ -8173,6 +8173,12 @@ class LDe extends L {
   String get gericht_schnitt => 'Hier wurde abgeschnitten.';
 
   @override
+  String get gericht_riss => 'Hier wurde abgerissen.';
+
+  @override
+  String get gericht_biss => 'Hier wurde abgebissen.';
+
+  @override
   String get gericht_aufgabe =>
       'Welcher Beweis bringt die andere Hälfte zurück?';
 
@@ -22903,6 +22909,37 @@ class LDe extends L {
       'Er klemmt. Die Punkte auf dem Griff sind andere.';
 
   @override
+  String get handgriff_kopfhoerer_auftrag =>
+      'Finde heraus, welcher Regler zu welchem Mikrofon gehört.';
+
+  @override
+  String get handgriff_kopfhoerer_hilfe =>
+      'Steck den Kopfhörer in eine Buchse und hör hinein.';
+
+  @override
+  String get handgriff_kopfhoerer_kleben =>
+      'Wo ist das? Tippe auf das Bild, das im selben Takt lebt.';
+
+  @override
+  String get handgriff_kopfhoerer_zuerst => 'Hör erst einen Augenblick hinein.';
+
+  @override
+  String get handgriff_kopfhoerer_wackelt =>
+      'Wackelkontakt. Dreh den Stecker, bis es klar wird.';
+
+  @override
+  String get handgriff_kopfhoerer_leise =>
+      'Da ist fast nichts. Dreh den Kopfhörer lauter.';
+
+  @override
+  String get handgriff_kopfhoerer_laut =>
+      'Das war zu laut. Jetzt hört man auf einem Ohr das Meer.';
+
+  @override
+  String get handgriff_kopfhoerer_nein =>
+      'Das klingt anders. Hör noch einmal hin.';
+
+  @override
   String get handgriff_hausstrom_auftrag =>
       'Finde heraus, welche Sicherung wozu gehört.';
 
@@ -25868,6 +25905,371 @@ class LDe extends L {
   String get handgriff_faehrte_filz => 'Eine weiche Sohle ohne Absatz.';
 
   @override
+  String get handgriff_radiobau_auftrag =>
+      'Ein Radio braucht vier Dinge. Ihr habt vier andere.';
+
+  @override
+  String get handgriff_radiobau_antenne => 'Antenne';
+
+  @override
+  String get handgriff_radiobau_antenne_tut => 'fängt alles auf';
+
+  @override
+  String get handgriff_radiobau_detektor => 'Detektor';
+
+  @override
+  String get handgriff_radiobau_detektor_tut => 'sucht das Richtige aus';
+
+  @override
+  String get handgriff_radiobau_strom => 'Strom';
+
+  @override
+  String get handgriff_radiobau_strom_tut => 'hält alles wach';
+
+  @override
+  String get handgriff_radiobau_lautsprecher => 'Lautsprecher';
+
+  @override
+  String get handgriff_radiobau_lautsprecher_tut => 'sagt es weiter';
+
+  @override
+  String get handgriff_radiobau_hilfe =>
+      'Zieh jedes Ding dorthin, wo es etwas taugt.';
+
+  @override
+  String get handgriff_radiobau_woanders =>
+      'Es liegt gut da. Es tut dort nur nichts.';
+
+  @override
+  String get handgriff_radiobau_unnuetz =>
+      'Sehr nützlich. Nur leider nicht für ein Radio.';
+
+  @override
+  String get handgriff_radiobau_draehte =>
+      'Nun die Drähte, nach Plan. Sie dürfen einander nie berühren.';
+
+  @override
+  String get handgriff_radiobau_kurz =>
+      'Ein Kurzschluss. Er war sehr hübsch und sehr kurz.';
+
+  @override
+  String get handgriff_radiobau_quer =>
+      'Die beiden haben laut Plan nichts miteinander zu tun.';
+
+  @override
+  String get handgriff_radiobau_verpolt =>
+      'Plus und Minus sind vertauscht. Schau auf den Plan.';
+
+  @override
+  String get handgriff_radiobau_belegt =>
+      'Da sitzt schon ein Draht. Tippe auf ihn, dann geht er ab.';
+
+  @override
+  String get handgriff_radiobau_schon => 'Die beiden sind schon verbunden.';
+
+  @override
+  String get handgriff_radiobau_zu =>
+      'Da kommt keiner mehr durch. Nimm erst einen Draht weg.';
+
+  @override
+  String get handgriff_radiobau_rauscht =>
+      'Es rauscht. Das ist bei Radios ein sehr gutes Zeichen.';
+
+  @override
+  String get handgriff_radiobau_nadel =>
+      'Schieb die Nadel über den Kristall, bis jemand spricht.';
+
+  @override
+  String get handgriff_radiobau_halt => 'Da! Jetzt ganz ruhig halten.';
+
+  @override
+  String get handgriff_radiobau_rutscht =>
+      'Vor Freude gewackelt. Such die Stelle noch einmal.';
+
+  @override
+  String get handgriff_tastenplan_auftrag =>
+      'Jede Taste ist ein Zimmer. Nur welches?';
+
+  @override
+  String get handgriff_tastenplan_berg => 'Bergseite';
+
+  @override
+  String get handgriff_tastenplan_tal => 'Talseite';
+
+  @override
+  String get handgriff_tastenplan_weiss =>
+      'Weiß ist Bergseite. Schwarz ist Talseite.';
+
+  @override
+  String get handgriff_tastenplan_schwarz =>
+      'Schwarz ist Bergseite. Weiß ist Talseite.';
+
+  @override
+  String get handgriff_tastenplan_gerade => 'Links ist links.';
+
+  @override
+  String get handgriff_tastenplan_gespiegelt => 'Links ist rechts. Leider.';
+
+  @override
+  String get handgriff_tastenplan_hilfe =>
+      'Hör hin und schau auf die Taste. Tippe auf ihr Zimmer.';
+
+  @override
+  String get handgriff_tastenplan_seite =>
+      'Falsche Seite. Schau, ob die Taste weiß oder schwarz ist.';
+
+  @override
+  String get handgriff_tastenplan_platz =>
+      'Die Seite stimmt. Wie weit links liegt die Taste?';
+
+  @override
+  String get handgriff_tastenplan_dann =>
+      'Nun andersherum: Das Licht geht durchs Haus, du spielst dazu.';
+
+  @override
+  String get handgriff_tastenplan_oben =>
+      'Erst zuhören. Such das Zimmer oben auf dem Plan.';
+
+  @override
+  String get handgriff_tastenplan_unten =>
+      'Jetzt sind die Tasten dran. Drück die für dieses Zimmer.';
+
+  @override
+  String get handgriff_tastenplan_anders =>
+      'Diese Taste meint das Zimmer mit den Strichen.';
+
+  @override
+  String get handgriff_tastenplan_stimmt =>
+      'Und da kommt derselbe Ton vom Klavier.';
+
+  @override
+  String get handgriff_tastenplan_spaet =>
+      'Der Ton war schneller. Das Zimmer kommt noch einmal.';
+
+  @override
+  String get boule_frage => 'Eine Runde Boule?';
+
+  @override
+  String get boule_frage_weiter => 'Spielen wir unsere Partie Boule weiter?';
+
+  @override
+  String get boule_titel => 'Boule im Stadtpark';
+
+  @override
+  String get boule_kiste => 'Kiste mit den Kugeln';
+
+  @override
+  String get boule_spielen => 'Boule spielen';
+
+  @override
+  String get boule_regel =>
+      'Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.';
+
+  @override
+  String get boule_wer => 'Wer spielt mit?';
+
+  @override
+  String get boule_keiner =>
+      'Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.';
+
+  @override
+  String get boule_andere => 'Die anderen sind gerade nicht unterwegs.';
+
+  @override
+  String boule_stufe(int n) {
+    return 'Wirft mit Stufe $n von fünf';
+  }
+
+  @override
+  String boule_bilanz(int a, int b) {
+    return 'Bisher $a gewonnen, $b verloren';
+  }
+
+  @override
+  String get boule_ich => 'Du';
+
+  @override
+  String boule_stand(int ich, String name, int er) {
+    return 'Punkte: du $ich, $name $er. Gespielt wird bis sieben.';
+  }
+
+  @override
+  String get boule_rollen => 'Rollen';
+
+  @override
+  String get boule_legen => 'Legen';
+
+  @override
+  String get boule_schiessen => 'Schießen';
+
+  @override
+  String get boule_naeher => 'Näher hinsehen';
+
+  @override
+  String get boule_werfen => 'Werfen';
+
+  @override
+  String get boule_tipp_rollen =>
+      'Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.';
+
+  @override
+  String get boule_tipp_legen =>
+      'Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.';
+
+  @override
+  String get boule_tipp_schiessen =>
+      'Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.';
+
+  @override
+  String get boule_hilfe_pc =>
+      'Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String get boule_hilfe_finger =>
+      'Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String get boule_sau_du => 'Du wirfst das Schweinchen, die kleine Zielkugel.';
+
+  @override
+  String boule_sau_er(String name) {
+    return '$name wirft das Schweinchen.';
+  }
+
+  @override
+  String get boule_sau_kurz =>
+      'Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.';
+
+  @override
+  String get boule_du => 'Du bist dran.';
+
+  @override
+  String boule_er(String name) {
+    return '$name ist dran.';
+  }
+
+  @override
+  String get boule_ruhig => 'Ruhige Hand!';
+
+  @override
+  String get boule_frueh => 'Ein wenig zu früh losgelassen';
+
+  @override
+  String get boule_spaet => 'Ein wenig zu spät losgelassen';
+
+  @override
+  String get boule_vorn_ich => 'Deine Kugel liegt vorn.';
+
+  @override
+  String boule_vorn_er(String name) {
+    return '$name liegt vorn.';
+  }
+
+  @override
+  String boule_runde_ich(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte für dich',
+      one: 'Ein Punkt für dich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_runde_er(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte für $name',
+      one: 'Ein Punkt für $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_cm(int n) {
+    return '$n cm';
+  }
+
+  @override
+  String get boule_gewonnen => 'Gewonnen!';
+
+  @override
+  String boule_verloren(String name) {
+    return '$name gewinnt.';
+  }
+
+  @override
+  String get boule_noch => 'Noch eine Partie';
+
+  @override
+  String get boule_allein => 'Allein üben';
+
+  @override
+  String get boule_karten => 'Emils Karten';
+
+  @override
+  String boule_karten_stand(int n, int alle) {
+    return '$n von $alle geschafft';
+  }
+
+  @override
+  String boule_karte_nr(int n, int alle) {
+    return 'Karte $n von $alle';
+  }
+
+  @override
+  String boule_versuch(int n) {
+    return 'Versuch $n';
+  }
+
+  @override
+  String get boule_noch_wurf => 'Und jetzt der zweite Wurf.';
+
+  @override
+  String get boule_geschafft => 'Geschafft!';
+
+  @override
+  String get boule_nicht_ganz => 'Nicht ganz. Alles liegt wieder am Platz.';
+
+  @override
+  String get boule_andere_karte => 'Andere Karte';
+
+  @override
+  String get boule_naechste_karte => 'Nächste Karte';
+
+  @override
+  String get boule_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get boule_zur_kiste => 'Zurück zur Kiste';
+
+  @override
+  String boule_tipp_emil(String art) {
+    return 'Emils Stern zeigt, wohin er gezielt hat. Wurf: $art';
+  }
+
+  @override
+  String get boule_kugeln => 'Deine Kugeln';
+
+  @override
+  String boule_kugeln_zu(String name) {
+    return 'Gibt es für einen Sieg über $name.';
+  }
+
+  @override
+  String get boule_kugeln_karten => 'Gibt es für alle zwölf Karten.';
+
+  @override
+  String boule_kugeln_neu(String name) {
+    return 'Neu in deiner Kiste: $name';
+  }
+
+  @override
+  String get boule_platz_verlassen => 'Platz verlassen';
+
+  @override
   String get treff_marke => 'Gleich geht es los';
 
   @override
@@ -26008,6 +26410,255 @@ class LDe extends L {
   @override
   String get fahnd_stirn_text =>
       'Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.';
+
+  @override
+  String get ankunft_g13_leuchten => 'Leuchten';
+
+  @override
+  String get ankunft_g13_tippen => 'An den Ast tippen';
+
+  @override
+  String get ankunft_g13_morgen => 'Morgen.';
+
+  @override
+  String get ankunft_g13_entlang => 'An den Büchern entlang';
+
+  @override
+  String get ankunft_g13_geben => 'Ein halbes Blatt einpacken';
+
+  @override
+  String get ankunft_g14_beissen => 'Hineinbeißen';
+
+  @override
+  String get ankunft_g14_fragen => 'Jemanden fragen';
+
+  @override
+  String get ankunft_g14_werSindSie => 'Wer sind Sie?';
+
+  @override
+  String get ankunft_g14_hinauf => 'Hinaufgehen';
+
+  @override
+  String get ankunft_g14_walter => 'Zu Walter';
+
+  @override
+  String get ankunft_g15_stiefel => 'Stiefel anziehen';
+
+  @override
+  String get ankunft_g15_telefon => 'Telefon';
+
+  @override
+  String get ankunft_g15_psst => 'psst';
+
+  @override
+  String get ankunft_g15_lauschen => 'Den Tropfen zuhören';
+
+  @override
+  String get ankunft_g15_klopfen => 'Laut klopfen';
+
+  @override
+  String get ankunft_g15_warten => 'Auf die Sonne warten';
+
+  @override
+  String get ankunft_g16_gleis => 'Zum Gleis gehen';
+
+  @override
+  String get ankunft_g16_schweigen => 'Nichts sagen';
+
+  @override
+  String get ankunft_g16_lochen => 'Ganz langsam lochen';
+
+  @override
+  String get ankunft_g16_muetze => 'Mütze gerade rücken';
+
+  @override
+  String get ankunft_g16_umschlag => 'Umschlag nehmen';
+
+  @override
+  String get ankunft_g16_hafen => 'Am Kai entlanggehen';
+
+  @override
+  String get ankunft_g16_tafel => '2 · Hamburg';
+
+  @override
+  String get ankunft_g16_karte => 'Hamburg';
+
+  @override
+  String get ankunft_g16_einfach => 'Einfache Fahrt';
+
+  @override
+  String get ankunft_g16_schild => 'Frühstück für zwei';
+
+  @override
+  String get ankunft_g17_abreissen => 'Blatt abreißen';
+
+  @override
+  String get ankunft_g17_sitzen => 'Neun Monate sitzen';
+
+  @override
+  String get ankunft_g17_brot => 'Noch ein Brot';
+
+  @override
+  String get ankunft_g17_graben => 'Umgraben';
+
+  @override
+  String get ankunft_g18_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_g18_quer => 'Karte quer halten';
+
+  @override
+  String get ankunft_g18_fahren => 'Nach Silberhau fahren';
+
+  @override
+  String get ankunft_g18_hinauf => 'Den Rest hinaufgehen';
+
+  @override
+  String get ankunft_g18_gruss => 'Grüße aus Silberhau';
+
+  @override
+  String get ankunft_g19_eis => 'Eiswürfel hineinwerfen';
+
+  @override
+  String get ankunft_g19_kasse => 'Kasse nachzählen';
+
+  @override
+  String get ankunft_g19_schildkasse => 'Kasse';
+
+  @override
+  String get ankunft_g19_hoch => 'Hinaufsehen';
+
+  @override
+  String get ankunft_g19_gesperrt => 'Gesperrt';
+
+  @override
+  String get ankunft_g19_gehen => 'Durch die Hitze gehen';
+
+  @override
+  String get ankunft_g19_kreuz => 'Durchs Drehkreuz';
+
+  @override
+  String get ankunft_g19_fest => '75 Jahre Freibad Lerchenfeld';
+
+  @override
+  String get ankunft_g20_schild => 'Schild gerade rücken';
+
+  @override
+  String get ankunft_g20_nichts => 'Nicht arbeiten';
+
+  @override
+  String get ankunft_g20_wunsch => 'Sich etwas wünschen';
+
+  @override
+  String get ankunft_g20_weiter => 'Weiterfahren';
+
+  @override
+  String get ankunft_g21_herbst => 'Auf Herbst umräumen';
+
+  @override
+  String get ankunft_g21_lauschen => 'Mithören';
+
+  @override
+  String get ankunft_g21_blaettern => 'Hefte durchsehen';
+
+  @override
+  String get ankunft_g21_hihi => 'hihi';
+
+  @override
+  String get ankunft_g21_fragen => 'Nach der Schule fragen';
+
+  @override
+  String get ankunft_g21_schneiden => 'Kuchen schneiden';
+
+  @override
+  String get ankunft_g21_hinein => 'Durchs Schultor';
+
+  @override
+  String get ankunft_g21_schule => 'Schule am Lindenwall';
+
+  @override
+  String get ankunft_g22_fallen => 'Fallen lassen';
+
+  @override
+  String get ankunft_g22_museum => 'Stadtmuseum';
+
+  @override
+  String get ankunft_g22_warten => 'Abwarten';
+
+  @override
+  String get ankunft_g22_nicken => 'Nicken';
+
+  @override
+  String get ankunft_g22_darf => 'Darf ich?';
+
+  @override
+  String get ankunft_g22_tuch => 'Unter das Tuch sehen';
+
+  @override
+  String get ankunft_g23_hochsehen => 'Nach oben sehen';
+
+  @override
+  String get ankunft_g23_dose => 'Kurz hineinsehen';
+
+  @override
+  String get ankunft_g23_auspacken => 'Weiter auspacken';
+
+  @override
+  String get ankunft_g23_november => 'Bis November warten';
+
+  @override
+  String get ankunft_g23_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g24_suchen => 'Weitersuchen';
+
+  @override
+  String get ankunft_g24_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_g24_abzaehlen => 'Abzählen';
+
+  @override
+  String get ankunft_g24_finden => 'Nachzählen';
+
+  @override
+  String get ankunft_g24_los => 'Losgehen';
+
+  @override
+  String get ankunft_g24_gruss => 'Grüße aus der Brückenstraße';
+
+  @override
+  String get ankunft_zb_hoeren => 'Hinhören';
+
+  @override
+  String get ankunft_zb_dong => 'Dong!';
+
+  @override
+  String get ankunft_zb_schublade => 'Schublade aufziehen';
+
+  @override
+  String get ankunft_zb_hm => 'Hm.';
+
+  @override
+  String get ankunft_zb_huepfen => 'Hüpfen';
+
+  @override
+  String get ankunft_zb_gewonnen => 'Gewonnen!';
+
+  @override
+  String get ankunft_zb_schreiben => 'Antworten';
+
+  @override
+  String get ankunft_zb_atmen => 'Tief einatmen';
+
+  @override
+  String get ankunft_zb_tasche => 'In den Taschen suchen';
+
+  @override
+  String get ankunft_zb_notizbuch => 'Kein Notizbuch.';
+
+  @override
+  String get ankunft_zb_gruessgott => 'Grüß Gott!';
 
   @override
   String get spaet_unter =>

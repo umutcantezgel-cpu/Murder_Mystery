@@ -33,7 +33,7 @@ class Tortenschnitt extends StatefulWidget {
 }
 
 class TortenschnittState extends State<Tortenschnitt> with SingleTickerProviderStateMixin {
-  late final _zug = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  late final _zug = AnimationController(vsync: this, duration: const Duration(milliseconds: 1700));
   late final ui.Picture _bild = malTorte(widget.torte);
   final _fokus = FocusNode(debugLabel: 'Torte');
 
@@ -72,8 +72,8 @@ class TortenschnittState extends State<Tortenschnitt> with SingleTickerProviderS
       _daneben = false;
     });
     Klang.instanz
-      ..spiele('ding_schnitt')
-      ..spiele(Torte.daneben(_antwort!) <= 20 ? 'erfolg' : 'butler_torte', laut: 0.7, nach: const Duration(milliseconds: 420));
+      ..spiele('bunt_torte')
+      ..spiele(Torte.daneben(_antwort!) <= 20 ? 'erfolg' : 'butler_torte', laut: 0.7, nach: const Duration(milliseconds: 1050));
     Haptics.medium();
     if (MediaQuery.disableAnimationsOf(context)) {
       _zug.value = 1;
@@ -158,7 +158,7 @@ class TortenschnittState extends State<Tortenschnitt> with SingleTickerProviderS
                     animation: _zug,
                     builder: (context, _) => Text(
                       _antwort != null
-                          ? _zug.value < 0.55 ? '' : switch (Torte.daneben(_antwort!)) { 0 => l.bunt_teilen_genau, <= 15 => l.bunt_teilen_gut, <= 60 => l.bunt_teilen_geht, _ => l.bunt_teilen_streit }
+                          ? _zug.value < 0.74 ? '' : switch (Torte.daneben(_antwort!)) { 0 => l.bunt_teilen_genau, <= 15 => l.bunt_teilen_gut, <= 60 => l.bunt_teilen_geht, _ => l.bunt_teilen_streit }
                           : _daneben
                           ? l.bunt_teilen_daneben
                           : widget.fertig
@@ -197,6 +197,9 @@ class Schnittbild extends StatelessWidget {
 
 /// So weit reicht das Bild über den Teller hinaus.
 const _rahmen = 1.06;
+
+/// Wann das Messer durch ist und wann die Hälften auseinandergehen, so wie es in „bunt_torte“ klingt.
+const _durch = 0.47, _auf = 0.59;
 
 const _guesse = [
   // Oben, Schatten auf dem Guss, Seite.
@@ -306,7 +309,7 @@ class _Tellermaler extends CustomPainter {
       ..scale(k);
     _teller(c);
     if (schnitt case final x?) {
-      final auf = Curves.easeOutBack.transform(((zug - 0.3) / 0.7).clamp(0, 1)), n = Offset(math.cos(x.winkel), math.sin(x.winkel));
+      final auf = Curves.easeOutBack.transform(((zug - _auf) / 0.3).clamp(0, 1)), n = Offset(math.cos(x.winkel), math.sin(x.winkel));
       for (final erste in [true, false]) {
         c
           ..save()
@@ -320,9 +323,9 @@ class _Tellermaler extends CustomPainter {
           ..drawLine(a, b, Paint()..color = Color.lerp(_guesse[torte.guss].$3, Colors.black, 0.18)!..strokeWidth = 0.05 * auf)
           ..restore();
       }
-      if (zug < 0.36) {
+      if (zug < 0.54) {
         final (a, b) = _enden(x, 1.05);
-        final t = (zug / 0.3).clamp(0.0, 1.0);
+        final t = (zug / _durch).clamp(0.0, 1.0);
         c.drawLine(Offset.lerp(a, b, math.max(0, t - 0.45))!, Offset.lerp(a, b, t)!, Paint()..color = Colors.white..strokeWidth = 0.03..strokeCap = StrokeCap.round);
       }
     } else {
@@ -339,8 +342,8 @@ class _Tellermaler extends CustomPainter {
       }
     }
     c.restore();
-    if ((schnitt, worte) case (final x?, (final eins, final zwei)) when zug > 0.55) {
-      final deck = ((zug - 0.55) / 0.3).clamp(0.0, 1.0);
+    if ((schnitt, worte) case (final x?, (final eins, final zwei)) when zug > 0.74) {
+      final deck = ((zug - 0.74) / 0.15).clamp(0.0, 1.0);
       for (final (erste, wort) in [(true, eins), (false, zwei)]) {
         final m = Torte.schwerpunkt(torte.stueck(x, erste: erste)), n = Offset(math.cos(x.winkel), math.sin(x.winkel)) * (erste ? 0.1 : -0.1);
         _schild(c, s.center(Offset.zero) + (Offset(m.x, m.y) + n) * k, '$wort %', s.width * 0.062, deck);
