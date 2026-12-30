@@ -61,6 +61,7 @@ PartyDaten akteMitVorstellung(String fall) => _mitVorstellung[fall] ??= () {
           faehigkeiten: {for (final f in e['faehigkeiten'] as List) f as String},
         ),
         steckbriefe: _json('content/party/$fall/steckbriefe.json'),
+        welt: _json('content/welt/$fall/welt.json'),
       );
     }();
 

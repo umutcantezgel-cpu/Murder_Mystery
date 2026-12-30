@@ -13,6 +13,7 @@ import 'package:mordakte/party/umhoeren/seite.dart';
 import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../test/party_widgets/erzaehl_hilfe.dart';
 import '../../test/party_widgets/hilfe.dart';
 
 const _geraete = {'hoch': Size(390, 844), 'pc': Size(1536, 864)};
@@ -29,7 +30,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = groesse;
     addTearDown(t.view.reset);
-    final daten = akteDaten(akte), s = neueSitzung(daten: daten, rollen: int.parse(umgebung['ROLLEN'] ?? '7'), pfad: daten.kanon.pfade.first, solo: true);
+    final daten = akteMitVorstellung(akte), s = neueSitzung(daten: daten, rollen: int.parse(umgebung['ROLLEN'] ?? '7'), pfad: daten.kanon.pfade.first, solo: true);
     spieleBis(s, PartyPhase.gespraeche, runde: int.parse(umgebung['RUNDE'] ?? '1'));
     final bild = GlobalKey();
     Future<void> laeuft(double sekunden) async {

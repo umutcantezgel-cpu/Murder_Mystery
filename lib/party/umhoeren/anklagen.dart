@@ -81,7 +81,8 @@ class AnklageKarte extends HausKarte {
 
   static final _merk = Expando<({AnklageAufstellung? a})>('Anklage');
 
-  static AnklageAufstellung? _finde(PartySitzung s) => (_merk[s.daten] ??= (
+  /// Der Platz dafür im Haus dieser Akte, einmal gesucht; `null`, wenn nirgends vier nebeneinander stehen können.
+  static AnklageAufstellung? platz(PartySitzung s) => (_merk[s.daten] ??= (
     a: AnklageAufstellung.finde(
       TileGrid(s.daten.szenario.map),
       s.daten.szenario.map.rooms,
@@ -96,9 +97,9 @@ class AnklageKarte extends HausKarte {
     return ort == null ? null : TileGrid(s.daten.szenario.map).roomAtPos(ort.x, ort.y)?.id;
   }
 
-  static bool passt(PartySitzung s) => s.kernverdaechtige.every((p) => s.daten.npcKennung[p] != null) && _finde(s) != null;
+  static bool passt(PartySitzung s) => s.kernverdaechtige.every((p) => s.daten.npcKennung[p] != null) && platz(s) != null;
 
-  late final AnklageAufstellung aufstellung = _finde(sitzung)!;
+  late final AnklageAufstellung aufstellung = platz(sitzung)!;
 
   late final Map<String, Offset> _vorn = {for (final (i, p) in sitzung.kernverdaechtige.indexed) p: aufstellung.vorn[i]};
 
