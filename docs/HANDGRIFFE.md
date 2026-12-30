@@ -1099,6 +1099,85 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `zurueckblaettern`: sich selbst den Kopf drehen
+
+Der eigene Notizblock, oben mit Spirale. Man zieht die vorige Seite zu sich herunter, und die Nacht läuft rückwärts: Der Regen fällt nach oben. Auf jeder Seite ist ein Augenblick zu sehen, in dem jemand etwas gesagt und gewartet hat, dazu man selbst. Alles ist dunkel, nur dorthin, wohin man seinem früheren Ich den Kopf dreht, fällt Licht. Zuerst sucht man, wohin man damals gesehen hat (dann schreibt sich die alte Notiz auf die Seite), danach zieht man den Blick zu dem, der gewartet hat. Der Kopf springt wieder zurück, so oft, wie `ruft` Sätze hat, und jedes Mal steht die Tür neben ihm ein Stück weiter offen. Zum Schluss liegen alle Seiten nebeneinander. Regeln: `zurueckblaettern_spiel.dart`, Bild: `bild/zurueckblaettern.dart` (mit den Malern aus `lib/geschichte/ankunft/motel.dart`).
+
+| Feld | Bedeutung |
+|---|---|
+| `wer` | wer da wartet, mit Stimme. Gemalt ist es Frank |
+| `heute` | was auf der obersten Seite steht |
+| `blaetter` | ein bis vier, die jüngste zuerst: `bild`, `titel`, `sagt`, `notiz` (was man damals aufgeschrieben hat), `dort` (was man nicht gesehen hat), `ruft` (je Sprung zurück ein Satz), `dinge` (`id`, dazu `richtig: true` bei genau einem, sonst `text`) |
+| `anfang`, `suche`, `ziehe`, `nicht` | erste Hilfe, die beiden Aufgaben, und wenn man zu früh zu ihm sieht |
+
+Bilder und was darin zu sehen ist: `theke` (`teller`, `fenster`, `tasse`), `becken` (`stiefel`, `fax`, `becken`), `boe` (`tuer`, `palme`, `tasche`), `vordach` (`block`, `becken`, `tassen`). Ein neues Bild braucht einen Maler, seine Stellen in `Damalsplan.dinge` und eine Zeile in `bauen.py`.
+
+## `waescheleine`: schwarze Gesichter an der Leine
+
+Eine Wäscheleine vor lauter Zelten, davor stehen die Leute, und im Sand liegen halb zugeweht ihre Scherenschnitte. Man zieht einen heraus (der Sand rieselt herunter, dabei liest man, was darauf zu sehen ist) und hängt ihn vor das richtige Zelt. Wer will, tippt ihn nur an und danach die Person. Eine Person ohne Bild in der Hand angetippt erzählt etwas von sich (`vor`).
+
+Mit `umdrehen: true` hängen alle schon, und der Wind dreht sie immer nur halb. Man dreht jeden ganz herum und liest, was hinten steht. Sind alle gelesen, reißt eine Böe sie herunter, sie liegen mit der Schrift nach oben im Sand, und man hängt sie wieder auf. Noch einmal auf das Bild in der Hand getippt zeigt, wer es ist (das zählt wie ein Tipp).
+
+| Feld | Bedeutung |
+|---|---|
+| `leute` | zwei bis acht: `wer`, `name`, dazu `dank` (zum eigenen Bild), `nein` (zu einem fremden, sonst `vor`), `vor` (von sich aus), `aussehen`, wenn die Person im Kapitel nicht vorkommt |
+| `bilder` | zu jeder Person eines: `wer`, `text` (was man sieht, mit `umdrehen`: was hinten steht). In dieser Reihenfolge liegen sie im Sand |
+| `umdrehen`, `ernst` | erst wenden; niemand freut sich über das, was hinten steht |
+| `zeit` | `abend` (sonst) oder `tag` |
+| `anfang`, `boe`, `wieder` | erste Hilfe, wenn die Böe kommt, und danach |
+
+Die acht aus dem Lager am Grab stehen in `lib/handgriffe/bild/profile.dart` (`lagerbilder`). Alle anderen schneidet `seitenbildVon` nach ihrem Aussehen: Hut, Haar, Bart, Brille, Statur. Sehen zwei von der Seite gleich aus, haben sie dasselbe `risszeichen`.
+
+## `zauberwand`: Bilderschrift, die mitspielt
+
+Eine Wand voller gemeißelter Zeichen und daneben ein Heft mit leeren Zeilen. Zieht man ein Zeichen auf ein anderes, das etwas damit zu tun hat, werden beide lebendig und bekommen ihre Farbe zurück: Das Messer teilt die Zwiebel, die Zwiebel bringt das Auge zum Weinen, die Hände kneten. Manches muss man danach noch antippen, manches öfter. Passt es, schreibt sich die Zeile ins Heft. Die Richtung ist gleich (Messer auf Zwiebel oder Zwiebel auf Messer), und wer sich irrt, bekommt nur eine trockene Bemerkung. Regeln: `zauberwand_spiel.dart`, Bild: `bild/zauberwand.dart` (die Zeichen aus `bilderschrift.dart` und dazu, was aus ihnen wird).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeichen` | vier bis zwanzig: `id`, `bild` (aus `Zauberbild.glyphen`), `reihe`, dazu `text` für eins, das zu nichts gut ist |
+| `zeilen` | eine bis sechs: `bilder` (die kleinen Zeichen davor, mit Kommas), `text`, was es wirklich heißt, und `zeigt`, wie viele der kleinen Zeichen man vorher schon sieht (ohne: alle) |
+| `regeln` | `was` auf `auf` ziehen, ohne `was` genügt Antippen. `wird`: was aus dem Ziel wird. `rest`: was von dem Gezogenen bleibt (`weg`: nichts, leer: alles). `mal`: wie oft, bis `zeile` im Heft steht. `malt`: diese Zeichen bekommen dann auch Farbe. `texte`: was einem beim ersten, zweiten, dritten Mal durch den Kopf geht |
+| `stumm` | reihum, wenn zwei nichts miteinander zu tun haben |
+
+Lebendige Bilder (`wird`): `zwiebel_klein`, `auge_weint`, `haende_mehl`, `haende_wasser`, `haende_beides`, `teig`, `ofen_brot`, `ofen_aus`, `ofen_sand`, `bluete`, `bein_tritt`, `korb_voll`, `korb_tanzt`, `schilf_hoch`, `topf_voll`, `sonne_weg`, `brot_krume`, `mund_kaut`, `tuer_auf`.
+
+## `schlupfloch`: das Loch in der Vorschrift
+
+Ein strenger Wachdienst, ein Buch voller Vorschriften und lauter Sachen, die nicht hereindürfen. Nimmt man ein Stück, schlägt der Wachdienst die Seite auf, die es verbietet, und unterstreicht den Satz mit Bleistift. Irgendwo steht aber ein Satz, der es doch durchlässt: Man blättert (Reiter antippen, wischen, oder mit dem Stück in der Hand kurz auf einem Reiter warten) und wirft es darauf. Die Wörter weichen ihm aus. Stimmt es, fällt es durch das Papier, lässt ein Loch in seiner eigenen Form zurück und landet im Koffer, und auf dem Anhänger steht, was es jetzt ist. Stimmt es nicht, prallt es ab. Regeln: `schlupfloch_spiel.dart`, Bild: `bild/schlupfloch.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `wer`, `band` | wer hinter dem Pult steht (ohne Person im Kapitel ein `aussehen`), und was auf dem Buch steht |
+| `sachen` | zwei bis sechs: `id`, `bild` (Fundstück), `farbe`, `name`, `sagt` (der Einwand), `vorher` und `nachher` (auf dem Anhänger, höchstens zwei kurze Zeilen), `gut` (die Antwort, wenn es durch ist) |
+| `seiten` | drei bis sieben Kapitel: `titel` (kurz, er steht auf dem Reiter) und `saetze`, zwei bis drei je Seite |
+| `saetze` | `text`, dazu `gegen` (verbietet dieses Ding) oder `fuer` (lässt es durch). Die dünne Stelle steht zwischen zwei senkrechten Strichen: `Angehörige des Heeres` in `\|Angehörige des Heeres\| dürfen jederzeit herein.` Jedes Ding braucht genau einen Satz von beiden |
+| `verboten`, `nein` | was die Person sagt, wenn man auf den verbietenden Satz wirft, und reihum bei allen anderen |
+
+## `sprechstunde`: Karteikarten ohne Namen
+
+Lauter Leute, denen angeblich nichts fehlt, und eine Kartei, auf der die Namen fehlen. Einer sitzt im Sessel, die anderen warten in der Reihe. Goldene Ringe zeigen, wo man etwas hören oder sehen kann: Man tippt sie an oder zieht Hörrohr und Lupe selbst dorthin. Das Hörrohr macht hörbar und sichtbar, was in Herz, Lunge und Bauch los ist, die Lupe zeigt Stirn, Augen, Ohr und Hand ganz groß. Unter jedem Kopf bleibt als kleines Bild stehen, was man dort schon gefunden hat. Dann blättert man in der Kartei und gibt die richtige Karte ab: mit dem Knopf, oder man zieht sie auf den Patienten. Untersuchen kostet nichts, nur falsche Karten zählen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `patienten` | drei bis sechs: `wer` (eine Person des Kapitels), `name` (auf dem Messingschild), `sagt` (zur Begrüßung), `befunde`. Ohne Person im Kapitel ein `aussehen` |
+| `tut` | womit er sich verrät: `schlaefe` (greift sich an den Kopf, sobald es still wird), `husten`, `bauch`, `gaehnt`, `zappelt`, `neigt` (hält den Kopf schräg), `lacht` |
+| `befunde` | ein bis drei an verschiedenen Stellen: `wo`, `ist`, `text` |
+| `wo` und `ist` | `herz` (`ok`, `leise`, `stolpert`, `galoppiert`, `walzer`, `huepft`), `lunge` (`ok`, `pfeift`, `regen`, `frosch`), `bauch` (`ok`, `knurrt`, `rennen`, `wecker`, `falter`), `stirn` (`ok`, `gewitter`), `augen` (`ok`, `muede`, `traenen`, `weit`), `ohr` (`rund`, `klein`, `spitz`, `kerbe`, `lang`, `perle`), `hand` (`ok`, `butter`, `tinte`, `erde`, `mehl`, `faden`), siehe `bild/befundbild.dart` |
+| `kartei` | für jeden genau eine Karte: `text`, `wem` |
+
+## `herauslocken`: alle auf die Straße holen
+
+Eine kleine Straße voller geschlossener Türen. Hinter jedem Vorhang sieht man den Schatten von jemandem, der viel zu beschäftigt ist. Mit leeren Händen horcht man an der Tür. Dann nimmt man unten eine Karte, geht damit vor eine Tür und tut es wirklich: rufen und Drehorgel (gedrückt halten), klingeln, bellen und miauen (so oft antippen wie nötig), Duft (hin und her wedeln). Passt es, geht die Tür auf und jemand kommt heraus. Jeder Versuch kostet zwei bis drei Minuten auf der Turmuhr, Horchen kostet nichts. Ist die Zeit um, schlägt es, und man darf trotzdem weitermachen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `mittel` | drei bis sechs Karten: `id`, `art` (`rufen`, `spielen`, `klingel`, `bellen`, `miau`, `duft`), `text` (steht auf der Karte und bei `rufen` in der Sprechblase), `wer` (wer ruft), `was` (bei `duft` ein Fundstück) |
+| `tueren` | drei bis sechs, höchstens so viele wie Karten: `name` (am Schild), `tut` (Schatten am Fenster), `lockt` (welche Karte hilft), `lausch` (was man hört), `kommt`, `nein` (was die Person sagt) |
+| `wer` oder `aussehen` | wer dort wohnt: eine Person des Kapitels oder ein eigenes Aussehen, für zwei Leute eine Liste. Ohne `wer` liest die Erzählstimme `kommt` und `nein` |
+| `tut` | `backt`, `misst`, `schraubt`, `blaettert`, `schlaeft`, `schach`, `strickt`, `giesst`, `telefoniert`, `tanzt`, `geigt`, `isst` (`bild/fensterbild.dart`) |
+| `von`, `bis` | die Uhr, zum Beispiel `17:40` und `18:00` |
+| `wetter` | `schnee`: Es schneit |
+
 ## `dirigieren`: ein Chor, der nichts sagen darf
 
 Fünf Herren haben versprochen, kein Wort zu sagen, und antworten mit Liedern. Oben hängt die Frage auf einem Papierstreifen, darunter stehen sie an der Reling. Man legt ein Notenblatt aufs Pult und führt den Taktstock von Punkt zu Punkt (Zweier-, Dreier-, Vierertakt). Sie summen vierstimmig und so schnell, wie man dirigiert, und im Nebel über dem See erscheint als Schattenbild, wovon das Lied erzählt. Nach der halben Strophe eines falschen Lieds winken sie ab. Kommt jemand mit einer Laterne vorbei, muss der Taktstock ruhen.

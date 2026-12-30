@@ -689,43 +689,108 @@ Zwischen „Pfannkuchen“ und „Pfirsichkuchen“ steckt ein Schulheft: „Aus
 +griff lesen raetsel=r_ausreden gibt=bp_ausreden
 # Darin blättern
 = Leaf through it
-@raetsel r_ausreden art=zuordnen
+@raetsel r_ausreden art=handgriff
 # Ausreden, nur echte
 = Excuses, genuine ones only
 Sol hat die Namen auf die Rückseite geschrieben. Wer hat was gesagt, als es ans Bezahlen ging?
 = Sol wrote the names on the back. Who said what when it was time to pay?
-+links
-„Meine Schuhe haben keine Taschen.“
-= “My shoes haven’t got any pockets.”
-„Ich wollte gerade, aber die Ziege …“
-= “I was just about to, but the goat …”
-„Ich schreibe ein Lied über dich.“
-= “I’ll write a song about you.”
-„Gegen Rechnungen bin ich versichert.“
-= “I’m insured against bills.”
-„Ein Schwan hat das Geld gefaltet.“
-= “A swan folded the money.”
-„Hier. Stimmt so.“
-= “Here. Keep the change.”
-+rechts
-Viv
-= Viv
-Gus
-= Gus
-Toby
-= Toby
-Dale
-= Dale
-Dottie
-= Dottie
-Frank
-= Frank
+$ handgriff: "verteilen"
+$ ort: "holz"
+$ wand: "2F5A5C"
+$ tisch: "8A5236"
 ? Fang mit der Ziege an. Von Ziegen erzählt hier nur einer.
 = Start with the goat. Only one person here talks about goats.
 ? Der Letzte braucht keine Ausrede. Er redet nur nicht gern.
 = The last one needs no excuse. He just doesn’t like talking.
 ! Bei Frank hat Sol etwas dazugeschrieben: „Früher immer mit einem Hunderter, und nie das Wechselgeld genommen. Seit zwei Jahren mit Münzen, genau abgezählt. Ich habe nicht gefragt.“
 = Next to Frank, Sol has added something: “Used to pay with a hundred every time and never take the change. For the last two years it’s been coins, counted out exactly. I didn’t ask.”
++anfang
+Stell dir vor, sie stehen alle an der Theke. Vor dir liegt, was statt Geld kam.
+= Picture them all standing at the counter. In front of you is what came instead of money.
++person viv
+# Viv
+= Viv
+Keine einzige Tasche. Sieh ruhig nach.
+= Not a single pocket. Go ahead and look.
+? Ich zahle mit einem Lied, Schätzchen. Oder mit zwei.
+= I pay with a song, honey. Or with two.
+! Guter Satz. Leider nicht von mir.
+= Good line. Sadly not one of mine.
++person gus
+# Gus
+= Gus
+Die Ziege war zuerst! Da steht es! Schriftlich!
+= The goat was first! There it is! In writing!
+? Ich zahle sofort! Ich muss dir nur noch schnell etwas erzählen!
+= I’ll pay right away! I just have to tell you something real quick!
+! Nein! Da fehlt etwas! Da fehlt ein Tier!
+= No! There’s something missing! There’s an animal missing!
++person toby
+# Toby
+= Toby
+Es ist fast fertig. Mir fehlt nur noch ein Reim auf Pfannkuchen.
+= It’s almost done. All I need is a rhyme for pancakes.
+? Entschuldigung. Auf Rechnung reimt sich leider nichts.
+= Sorry. Unfortunately nothing rhymes with receipt.
+! Das reimt sich nicht auf mich.
+= That doesn’t rhyme with me.
++person dale
+# Dale
+= Dale
+Gegen Rechnungen! Mit Selbstbeteiligung, leider.
+= Against bills! With a deductible, unfortunately.
+? Ein Kunde in Amarillo hat seine Rechnung einmal aufgegessen!
+= A client in Amarillo once ate his bill!
+! Das ist nicht gedeckt!
+= That isn’t covered!
++person dottie
+# Dottie
+= Dottie
+Ein sehr ordentlicher Schwan, Kindchen. Ich habe ihm nur gezeigt, wie es geht.
+= A very tidy swan, sweetie. All I did was show him how.
+? Geld liegt immer so unordentlich herum, Kindchen.
+= Money is always lying around so untidily, sweetie.
+! Das ist nicht meins, Kindchen. Es ist ja nicht einmal gefaltet.
+= That’s not mine, sweetie. It isn’t even folded.
++person frank
+# Frank
+= Frank
+Stimmt so.
+= Keep the change.
+? Ich zahle.
+= I’m paying.
+! Nein.
+= No.
++ding bild=serviettenschwan wem=dottie
+# Ein Schwan aus einer Serviette
+= A swan made from a napkin
+„Ein Schwan hat das Geld gefaltet.“
+= “A swan folded the money.”
++ding bild=urkunde wem=dale
+# Eine Police mit goldenem Siegel
+= A policy with a gold seal
+„Gegen Rechnungen bin ich versichert.“
+= “I’m insured against bills.”
++ding bild=tanzschuh wem=viv
+# Ein Schuh mit einer Schnalle
+= A shoe with a buckle
+„Meine Schuhe haben keine Taschen.“
+= “My shoes haven’t got any pockets.”
++ding bild=muenzreihe wem=frank
+# Münzen, der Größe nach
+= Coins, in order of size
+„Hier. Stimmt so.“
+= “Here. Keep the change.”
++ding bild=notentuch wem=toby
+# Ein Tuch voller Noten
+= A cloth covered in notes
+„Ich schreibe ein Lied über dich.“
+= “I’ll write a song about you.”
++ding bild=glocke wem=gus
+# Eine Glocke, die nach Ziege riecht
+= A bell that smells of goat
+„Ich wollte gerade, aber die Ziege …“
+= “I was just about to, but the goat …”
 @fakt bp_ausreden schrift bleibt
 # Aus Sols Heft
 = From Sol’s book

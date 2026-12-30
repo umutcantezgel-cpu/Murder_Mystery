@@ -43850,6 +43850,246 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: im eigenen Notizblock zurückblättern und in jedem Augenblick den Blick des früheren Ich lenken
+  ///
+  /// In de, this message translates to:
+  /// **'Blättere zurück und dreh dir selbst den Kopf.'**
+  String get handgriff_zurueckblaettern_auftrag;
+
+  /// Erste Hilfe: nach unten wischen oder tippen blättert zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die vorige Seite über die Spirale zu dir herunter.'**
+  String get handgriff_zurueckblaettern_anfang;
+
+  /// Hilfe: den Blick auf das lenken, was man damals angesehen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Das bist du. Wohin hast du damals gesehen? Dreh dir den Kopf.'**
+  String get handgriff_zurueckblaettern_suche;
+
+  /// Hilfe: den Blick zu der wartenden Person ziehen, er springt noch einmal zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt dorthin, wo jemand gewartet hat. Du wirst dich wehren.'**
+  String get handgriff_zurueckblaettern_ziehe;
+
+  /// Man hat zuerst zu der wartenden Person gesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Genau dorthin hast du nicht gesehen.'**
+  String get handgriff_zurueckblaettern_nicht;
+
+  /// Hilfe: die nächste Seite zurückblättern
+  ///
+  /// In de, this message translates to:
+  /// **'Und noch eine Seite zurück.'**
+  String get handgriff_zurueckblaettern_weiter;
+
+  /// Auftrag: Scherenschnitte aus dem Sand ziehen und an die Wäscheleine hängen
+  ///
+  /// In de, this message translates to:
+  /// **'Häng jedes Bild vor das richtige Zelt.'**
+  String get handgriff_waescheleine_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind war gründlich. Zieh ein Bild aus dem Sand und häng es auf.'**
+  String get handgriff_waescheleine_anfang;
+
+  /// Erste Hilfe, wenn die Bilder zuerst umgedreht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind dreht sie immer nur halb. Tipp ein Bild an und dreh es ganz herum.'**
+  String get handgriff_waescheleine_wind;
+
+  /// Der Wind reißt die Bilder von der Leine
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Böe! Jetzt liegen alle vor deinen Füßen, mit der Schrift nach oben.'**
+  String get handgriff_waescheleine_boe;
+
+  /// Hilfe nach der Böe: ein Bild in der Hand noch einmal antippen dreht es um
+  ///
+  /// In de, this message translates to:
+  /// **'Häng jedes wieder vor das richtige Zelt. Wer nicht sicher ist, tippt noch einmal darauf und sieht nach, wer es ist.'**
+  String get handgriff_waescheleine_wieder;
+
+  /// Das Bild hängt vor dem falschen Zelt
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist jemand anderes.'**
+  String get handgriff_waescheleine_nein;
+
+  /// Auftrag: Zeichen aufeinanderziehen, bis alle Zeilen im Heft stehen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Wand spielt mit. Finde heraus, was zusammengehört.'**
+  String get handgriff_zauberwand_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Zeichen auf ein anderes und sieh, was passiert.'**
+  String get handgriff_zauberwand_anfang;
+
+  /// Zwei Zeichen haben nichts miteinander zu tun
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts. Nicht einmal Staub.'**
+  String get handgriff_zauberwand_nichts;
+
+  /// Tipp: zwei Zeichen leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden, die leuchten, gehören zusammen.'**
+  String get handgriff_zauberwand_tipp;
+
+  /// Tipp: ein Zeichen leuchtet, man muss es nur antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das Zeichen, das leuchtet.'**
+  String get handgriff_zauberwand_tippen;
+
+  /// Auftrag: für jedes Stück den Satz finden, der es durchlässt
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.'**
+  String get handgriff_schlupfloch_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Blättere durch das Buch, und zieh das Stück auf einen Satz, der es erlaubt.'**
+  String get handgriff_schlupfloch_anfang;
+
+  /// Auf den Satz geworfen, der das Stück verbietet
+  ///
+  /// In de, this message translates to:
+  /// **'Genau hier steht, dass es verboten ist.'**
+  String get handgriff_schlupfloch_verboten;
+
+  /// Das Stück prallt von einem Satz ab
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Satz hält dicht.'**
+  String get handgriff_schlupfloch_dicht;
+
+  /// Tipp: die richtige Seite ist aufgeschlagen
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dieser Seite ist eine Stelle ziemlich dünn.'**
+  String get handgriff_schlupfloch_tipp1;
+
+  /// Tipp: der richtige Satz leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dort. Wirf!'**
+  String get handgriff_schlupfloch_tipp2;
+
+  /// Auftrag: Patienten untersuchen und die Karteikarten verteilen
+  ///
+  /// In de, this message translates to:
+  /// **'Hör und schau genau hin. Jeder bekommt seine Karte.'**
+  String get handgriff_sprechstunde_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.'**
+  String get handgriff_sprechstunde_anfang;
+
+  /// Knopf auf der Karteikarte: gehört zu dem, der gerade auf dem Stuhl sitzt (sehr kurz)
+  ///
+  /// In de, this message translates to:
+  /// **'Passt!'**
+  String get handgriff_sprechstunde_heften;
+
+  /// Die Karte gehört zu jemand anderem
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt nicht. Hör noch einmal hin.'**
+  String get handgriff_sprechstunde_falsch;
+
+  /// Wer auf dem Stuhl sitzt, hat seine Karte schon
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hängt schon eine Karte. Bitte den Nächsten herein.'**
+  String get handgriff_sprechstunde_vergeben;
+
+  /// Das Werkzeug hilft bei diesem Patienten nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Damit gibt es hier nichts zu finden.'**
+  String get handgriff_sprechstunde_nichts;
+
+  /// Tipp: ein Kopf in der Reihe leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Wer da oben leuchtet, gehört zu dieser Karte.'**
+  String get handgriff_sprechstunde_tipp;
+
+  /// Auftrag: an Türen horchen und die Leute herauslocken
+  ///
+  /// In de, this message translates to:
+  /// **'Hol alle vor die Tür. Horch zuerst, was drinnen los ist.'**
+  String get handgriff_herauslocken_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp eine Tür an und horch. Dann such unten aus, was dort hilft.'**
+  String get handgriff_herauslocken_anfang;
+
+  /// Eine Karte ist genommen, jetzt eine Tür antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt vor welche Tür?'**
+  String get handgriff_herauslocken_tuer;
+
+  /// Vor der Tür rufen oder Musik machen: gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt, bis der Balken voll ist.'**
+  String get handgriff_herauslocken_halten;
+
+  /// Vor der Tür klingeln, bellen, miauen: mehrmals antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp es an. Einmal reicht selten.'**
+  String get handgriff_herauslocken_tippen;
+
+  /// Etwas Duftendes vor der Tür hin und her bewegen
+  ///
+  /// In de, this message translates to:
+  /// **'Wedel damit hin und her, bis es durchs Schlüsselloch zieht.'**
+  String get handgriff_herauslocken_wedeln;
+
+  /// Zu kurz gerufen
+  ///
+  /// In de, this message translates to:
+  /// **'Das hört drinnen keiner. Länger halten!'**
+  String get handgriff_herauslocken_leise;
+
+  /// Zu oft oder zu selten gebellt
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dreimal muss es sein.'**
+  String get handgriff_herauslocken_dreimal;
+
+  /// Zu oft oder zu selten miaut
+  ///
+  /// In de, this message translates to:
+  /// **'Genau zweimal muss es sein.'**
+  String get handgriff_herauslocken_zweimal;
+
+  /// Tipp: eine Tür und eine Karte leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Was da leuchtet, gehört zusammen.'**
+  String get handgriff_herauslocken_tipp;
+
   /// Auftrag: ein Lied aussuchen und dirigieren, der Chor antwortet nur mit Liedern
   ///
   /// In de, this message translates to:

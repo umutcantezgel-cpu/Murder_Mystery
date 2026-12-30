@@ -1220,51 +1220,117 @@ Dann zählst du noch einmal. Acht Leute, acht Bilder. Und der Professor?
 = Then you count again. Eight people, eight pictures. And the Professor?
 „Seins kommt noch“, ruft Harriet. „Sie hat gesagt: ‚Ihren bekommen Sie später, Herr Professor. Er ist schon fertig.‘“
 = “His is still to come,” calls Harriet. “She said: ‘You'll get yours later, Professor. It's already finished.’”
-@raetsel r_profile art=zuordnen
+@raetsel r_profile art=handgriff
 # Acht Gesichter im Sand
 = Eight faces in the sand
 Wer ist wer? Sieh dir an, was jeder auf seinem Bild bei sich hat.
 = Who is who? Look at what each of them has in the picture.
-+links
-Kinn hoch, Hut mit Schleier, ein aufgeklappter Fächer.
-= Chin up, a hat with a veil, an open fan.
-Ein Stift quer zwischen den Zähnen.
-= A pencil held crosswise between the teeth.
-Ein Schal mit sieben Quasten. Der Kopf ist ein wenig geneigt, als hörte er zu.
-= A scarf with seven tassels. The head is tilted a little, as if listening.
-Kräftiger Nacken, Schutzbrille auf der Stirn, ein Bleistift hinter dem Ohr.
-= A sturdy neck, goggles on the forehead, a pencil behind the ear.
-Ein Tuch um das Haar, die Nase sehr gerade.
-= A scarf tied round the hair, the nose very straight.
-Zu langer Hals, Pflaster auf der Nase, der Mund steht offen.
-= Too long a neck, a plaster on the nose, the mouth wide open.
-Ein Kopfhörer auf einem Ohr, das Kinn wippt sogar auf dem Papier.
-= Headphones over one ear, the chin bobbing even on paper.
-Ein Bleistift im Hutband, der ganze Kopf ein Fragezeichen.
-= A pencil in the hatband, the whole head a question mark.
-+rechts
-Adelheid
-= Adelheid
-Clara
-= Clara
-Idris
-= Idris
-Konrad
-= Konrad
-Nadia
-= Nadia
-Pip
-= Pip
-Yusuf
-= Yusuf
-Harriet
-= Harriet
 ? Zwei haben einen Bleistift am Kopf. Einer trägt dazu eine Schutzbrille, die andere einen Hut.
 = Two of them have a pencil about their head. One also wears goggles, the other a hat.
 ? Quasten trägt nur Idris. Ein Pflaster trägt nur Pip.
 = Only Idris wears tassels. Only Pip wears a plaster.
 ! Die Kanten sind sauber geschnitten. Nur an jedem Bild ist unten ein winziger Zacken, immer an derselben Stelle der Schere.
 = The edges are cleanly cut. Only at the bottom of each picture is a tiny jag, always from the same spot on the scissors.
+$ handgriff: "waescheleine"
++anfang
+Der Wind war gründlich. Zieh ein Bild aus dem Sand und häng es vor das Zelt, vor das es gehört.
+= The wind was thorough. Pull a picture out of the sand and hang it in front of the tent where it belongs.
++person adelheid
+# Adelheid
+= Adelheid
+Mein Hut! Selbst im Sand hat er Haltung bewahrt.
+= My hat! Even in the sand it kept its composure.
+? Sie hat meinen Hut in einem Zug geschnitten. Sie sagte, von der Seite sähe man, was ein Mensch zählt, wenn er nicht schlafen kann. Ich habe gelacht.
+= She cut out my hat in a single go. She said that from the side you can see what a person counts when they can't sleep. I laughed.
+! Junger Mensch, so sehe ich nicht einmal montags aus.
+= Young person, I don't look like that even on a Monday.
++person clara
+# Clara
+= Clara
+Habe ich wirklich immer einen Stift zwischen den Zähnen? Ja. Jetzt gerade auch.
+= Do I really always have a pencil between my teeth? Yes. Right now, too.
+? Sie konnte es mit der Schere so schnell wie ich mit dem Stift. Sie sagte: „Sie zeichnen, was da ist. Ich schneide weg, was nicht dazugehört.“
+= She could do with scissors what I do with a pencil, and just as fast. She said: “You draw what is there. I cut away what doesn't belong.”
+! Nein. Die Nase stimmt nicht. Nasen merke ich mir.
+= No. The nose is wrong. I remember noses.
++person idris
+# Idris
+= Idris
+Sieben Quasten. Der Sand hat keine behalten. Gut.
+= Seven tassels. The sand didn't keep a single one. Good.
+? Sie bat mich um ein Glas Tee und um meine Geduld. Mein Bild ist gut. Nur die Quasten hat sie gezählt. Laut.
+= She asked me for a glass of tea and for my patience. My picture is good. Only she counted the tassels. Out loud.
+! Ein gutes Gesicht. Aber es gehört jemand anderem.
+= A good face. But it belongs to someone else.
++person konrad
+# Konrad
+= Konrad
+Das bin ich. Nehmen Sie zwei Klammern, dann hält es.
+= That's me. Use two pegs, then it'll hold.
+? Sie hat zwölf Minuten gebraucht. Ich habe mitgezählt. Die Schere hatte einen kleinen Fehler in der Schneide. Ich wollte sie schleifen. Sie sagte: „Bloß nicht.“
+= It took her twelve minutes. I timed it. The scissors had a little flaw in the blade. I offered to grind it out. She said: “Don't you dare.”
+! Falsches Teil. Passt nicht.
+= Wrong part. Doesn't fit.
++person nadia
+# Nadia
+= Nadia
+Diese Person ist mir bekannt. Ich bestätige: Das bin ich.
+= This person is known to me. I confirm: that is me.
+? Eine höfliche Dame. Ihr Pass war in Ordnung. Beruf: Schneiderin. Ich habe gefragt, ob für Kleider. Sie sagte: „Nein.“
+= A polite lady. Her passport was in order. Profession: cutter. I asked if she meant dresses. She said: “No.”
+! Diese Person ist mir bekannt. Ich bin es nicht.
+= This person is known to me. It is not me.
++person pip
+# Pip
+= Pip
+Das bin ja ich! Sogar mit Pflaster! Ich wollte sie noch etwas fragen. Ach, nichts, nichts.
+= That's me! Even with the plaster! There was something I wanted to ask her. Oh, nothing, nothing.
+? Sie hat gesagt, von mir müsse man fast gar nichts wegschneiden. Ist das ein Kompliment?
+= She said that with me there was hardly anything to cut away. Is that a compliment?
+! Das wäre schön! Aber mein Hals ist länger.
+= That would be nice! But my neck is longer.
++person yusuf
+# Yusuf
+= Yusuf
+Empfang klar und deutlich. Das bin ich.
+= Receiving loud and clear. That's me.
+? Sie wollte wissen, wie lange eine Nachricht nach London braucht. Vier Stunden, sage ich. Sie sagt: „Das ist reichlich Zeit.“
+= She wanted to know how long a message takes to get to London. Four hours, I say. She says: “That is ample time.”
+! Negativ. Falscher Empfänger. Bitte weitersuchen.
+= Negative. Wrong recipient. Please keep looking.
++person harriet
+# Harriet
+= Harriet
+Sehen Sie? Sogar mein Schatten will etwas wissen.
+= You see? Even my shadow wants to know something.
+? Die hatte Geschichten! Sie war überall. In Kairo, in Paris, einmal in einem Haus im Moor. Fragen Sie mich nicht, was sie erzählt hat. Ich glaube, geredet habe nur ich.
+= She had such stories! She had been everywhere. Cairo, Paris, once in a house on a moor. Don't ask me what she told me. I think I did all the talking.
+! Das bin ich nicht. Aber erzählen Sie mir gern, wer es ist!
+= That isn't me. But do tell me who it is!
++riss pip
+Zu langer Hals, Pflaster auf der Nase, der Mund steht offen.
+= Too long a neck, a plaster on the nose, the mouth wide open.
++riss konrad
+Kräftiger Nacken, Schutzbrille auf der Stirn, ein Bleistift hinter dem Ohr.
+= A sturdy neck, goggles on the forehead, a pencil behind the ear.
++riss adelheid
+Kinn hoch, Hut mit Schleier, ein aufgeklappter Fächer.
+= Chin up, a hat with a veil, an open fan.
++riss yusuf
+Ein Kopfhörer auf einem Ohr, das Kinn wippt sogar auf dem Papier.
+= Headphones over one ear, the chin bobbing even on paper.
++riss nadia
+Ein Tuch um das Haar, die Nase sehr gerade.
+= A scarf tied round the hair, the nose very straight.
++riss harriet
+Ein Bleistift im Hutband, der ganze Kopf ein Fragezeichen.
+= A pencil in the hatband, the whole head a question mark.
++riss clara
+Ein Stift quer zwischen den Zähnen.
+= A pencil held crosswise between the teeth.
++riss idris
+Ein Schal mit sieben Quasten. Der Kopf ist ein wenig geneigt, als hörte er zu.
+= A scarf with seven tassels. The head is tilted a little, as if listening.
 @fakt si_wren ding bleibt
 # Die Bilder von Miss Wren
 = Miss Wren's pictures

@@ -543,51 +543,109 @@ Claras Kittel ist fort. Nur die acht schwarzen Gesichter hängen noch da. Der Wi
 = Turn the pictures over
 Du hängst sie wieder auf. Diesmal mit der Rückseite nach vorn.
 = You hang them up again. This time with the backs to the front.
-@raetsel r_rueckseiten art=zuordnen
+@raetsel r_rueckseiten art=handgriff
 # Acht Rückseiten
 = Eight backs
 Auf jeder Rückseite steht etwas mit weißem Stift, aber kein Name. Wer ist gemeint?
 = There is something in white pencil on every back, but no name. Who is meant?
-+links
-„Linke Schublade.“
-= “Left-hand drawer.”
-„Der grüne. Hat Angst vor dem eigenen Namen.“
-= “The green one. Afraid of her own name.”
-„Tee, am letzten Tag.“
-= “Tea, on the last day.”
-„Heft sieben, Seite vier. Donnerstag früh.“
-= “Notebook seven, page four. Thursday morning.”
-„Stempelt alles.“
-= “Stamps everything.”
-„Weiß alles und hört nichts.“
-= “Knows everything and hears nothing.”
-„Leuchtturm. Etwa vier Minuten.“
-= “Lighthouse. About four minutes.”
-„Beinahe.“
-= “Almost.”
-+rechts
-Konrad
-= Konrad
-Adelheid
-= Adelheid
-Idris
-= Idris
-Clara
-= Clara
-Nadia
-= Nadia
-Harriet
-= Harriet
-Yusuf
-= Yusuf
-Pip
-= Pip
 ? Jeder hat dir heute gesagt, was Miss Wren von ihm wissen wollte.
 = Today each of them told you what Miss Wren wanted to know.
 ? Einer hätte sie beinahe etwas gefragt. Einer hat vier Minuten lang die Zeltwand angesehen.
 = One of them almost asked her something. One of them looked at the tent wall for four minutes.
 ! Sie hat es nicht einmal versteckt. Es hing acht Tage lang mitten im Lager, zwischen den Socken. Man hätte nur einmal nachsehen müssen, was hinten draufsteht.
 = She didn't even hide it. It hung in the middle of the camp for eight days, among the socks. All anyone had to do was look at the back.
+$ handgriff: "waescheleine"
+$ umdrehen: true
+$ ernst: true
++anfang
+Der Wind dreht sie immer nur halb. Tipp ein Bild an und dreh es ganz herum.
+= The wind only ever turns them halfway. Tap a picture and turn it all the way round.
++boe
+Da kommt eine Böe. Sie nimmt alle acht mit und legt sie dir vor die Füße. Die weiße Schrift liegt oben.
+= Here comes a gust. It takes all eight and lays them at your feet. The white writing is on top.
++wieder
+Häng jedes wieder vor das richtige Zelt. Wer unsicher ist, tippt es in der Hand noch einmal an und sieht nach.
+= Hang each one back in front of the right tent. If you are unsure, tap it again in your hand and look.
++person konrad
+# Konrad
+= Konrad
+Linke Schublade. Und ich dachte, sie mag Ordnung.
+= Left-hand drawer. And I thought she liked things tidy.
+? Wo ich die Sachen hinlege, die ich ganz sicher noch in die Hand nehme.
+= Where I put the things I'm quite certain to pick up again.
++person adelheid
+# Adelheid
+= Adelheid
+Der grüne. Ja. Den Rest lesen wir bitte leise.
+= The green one. Yes. We shall read the rest quietly, please.
+? Welchen Hut ich trage, wenn es wichtig wird. Den grünen, habe ich gesagt. Der ist für Donnerstage und für große Tage. Und dieser Donnerstag war beides!
+= Which hat I wear when it matters. The green one, I said. It's for Thursdays and for great days. And this Thursday was both!
++person idris
+# Idris
+= Idris
+Der Tee vom letzten Tag. Und ich habe ihr davon eingeschenkt.
+= The tea of the last day. And I poured her some of it.
+? Was ich am letzten Tag trinke. An dem Tag, an dem eine Arbeit fertig ist.
+= What I drink on the last day. On the day a piece of work is finished.
++person clara
+# Clara
+= Clara
+Donnerstag früh. Es klang wie ein guter Rat. Ich habe ihn sogar befolgt.
+= Thursday morning. It sounded like good advice. I even followed it.
+? Welche Seite ich morgens zuerst aufschlage.
+= Which page I open first in the mornings.
++person nadia
+# Nadia
+= Nadia
+Zwei Wörter. Das ist die kürzeste Akte, die es über mich gibt.
+= Two words. That is the shortest file there is on me.
+? Ob ich alles lese, was ich stempele.
+= Whether I read everything I stamp.
++person harriet
+# Harriet
+= Harriet
+Das drucke ich nicht. Es stimmt nämlich.
+= I'm not printing that. Because it's true.
+? Gar nichts! Ich habe ihr alles so erzählt. Wer wem schreibt. Wer wen nicht ansieht. Wer wovor Angst hat.
+= Nothing at all! I just told her everything. Who writes to whom. Who won't look at whom. Who is afraid of what.
++person yusuf
+# Yusuf
+= Yusuf
+Etwa vier Minuten. Sie hat auf die Uhr gesehen, und ich auf die Zeltwand.
+= About four minutes. She was looking at her watch, and I was looking at the tent wall.
+? Ob ich nie Heimweh habe. Ich habe gesagt: Doch, nach dem Leuchtturm. Mein Vater war dort Wärter. Dann musste ich eine Weile zur Zeltwand hinübersehen.
+= Whether I never get homesick. I said: I do, for the lighthouse. My father was the keeper there. Then I had to look at the tent wall for a while.
++person pip
+# Pip
+= Pip
+Beinahe? Beinahe was? Ach so. Nichts, nichts.
+= Almost? Almost what? Oh, I see. Nothing, nothing.
+? Von mir gar nichts. Aber ich wollte etwas von ihr wissen! Sie hat jeden Schnipsel in eine Schachtel gelegt. Jeden! Ich wollte fragen, wozu.
+= From me, nothing. But I wanted to know something from her! She put every snippet in a box. Every one! I wanted to ask what for.
++riss yusuf
+„Leuchtturm. Etwa vier Minuten.“
+= “Lighthouse. About four minutes.”
++riss nadia
+„Stempelt alles.“
+= “Stamps everything.”
++riss pip
+„Beinahe.“
+= “Almost.”
++riss konrad
+„Linke Schublade.“
+= “Left-hand drawer.”
++riss harriet
+„Weiß alles und hört nichts.“
+= “Knows everything and hears nothing.”
++riss idris
+„Tee, am letzten Tag.“
+= “Tea, on the last day.”
++riss adelheid
+„Der grüne. Hat Angst vor dem eigenen Namen.“
+= “The green one. Afraid of her own name.”
++riss clara
+„Heft sieben, Seite vier. Donnerstag früh.“
+= “Notebook seven, page four. Thursday morning.”
 @fakt si_rueckseiten schrift bleibt
 # Was auf den Rückseiten steht
 = What it says on the backs

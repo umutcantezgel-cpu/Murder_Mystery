@@ -4,8 +4,10 @@ import 'dart:math' as math;
 import 'dart:ui' show Rect;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:mordakte/handgriffe/augen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
+import 'package:mordakte/handgriffe/bild/zauberwand.dart';
 import 'package:mordakte/handgriffe/doppellupe_spiel.dart';
 import 'package:mordakte/handgriffe/faehrte_spiel.dart';
 import 'package:mordakte/handgriffe/krapfen_spiel.dart';
@@ -50,7 +52,15 @@ import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/chorlieder.dart';
+import 'package:mordakte/handgriffe/bild/fensterbild.dart';
 import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
+import 'package:mordakte/handgriffe/bild/befundbild.dart';
+import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
+import 'package:mordakte/handgriffe/schlupfloch_spiel.dart';
+import 'package:mordakte/handgriffe/sprechstunde_spiel.dart';
+import 'package:mordakte/handgriffe/zauberwand_spiel.dart';
+import 'package:mordakte/handgriffe/bild/profile.dart' show risszeichen;
+import 'package:mordakte/handgriffe/waescheleine_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
@@ -384,6 +394,102 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('waescheleine')) {
+      final s = LeinenSpiel(szene), grund = '$stufe $saat', n = const [4, 6, 4, 6, 8][stufe - 1];
+      expect((s.leute.length, s.bilder.length, s.umdrehen), (n, n, stufe > 2), reason: grund);
+      expect({for (final b in s.bilder) b.wer}, {for (final p in s.leute) p.id}, reason: grund);
+      // Von der Seite sieht jeder anders aus, und was hinten steht, steht nur einmal da.
+      expect({for (final p in (szene['leute']! as List).cast<Map<String, Object?>>()) risszeichen(LookDef.fromJson((p['aussehen']! as Map).cast<String, dynamic>()))}.length, n, reason: grund);
+      if (s.umdrehen) expect({for (final b in s.bilder) b.text}.length, n, reason: grund);
+      for (final b in s.bilder) {
+        s.wende(b, (_) {});
+      }
+      for (var i = 0; i < 90 && s.phase != Leinenphase.haengen; i++) {
+        s.schritt(0.1, (_) {});
+      }
+      for (final b in s.bilder) {
+        s.haenge(b, s.gast(b), (_) {});
+      }
+      expect((s.geschafft, s.ergebnis.guete), (true, 3), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('zauberwand')) {
+      final s = ZauberSpiel(szene), grund = '$stufe $saat';
+      expect(s.zeilen.length, const [2, 3, 3, 4, 5][stufe - 1], reason: grund);
+      expect(s.zeichen.length, inInclusiveRange(4, 20), reason: grund);
+      expect({for (final x in s.zeichen) x.id}.length, s.zeichen.length, reason: grund);
+      expect(s.zeichen.every((x) => Zauberbild.glyphen.containsKey(x.bild)), isTrue, reason: grund);
+      expect(s.regeln.every((x) => Zauberbild.kennt(x.wird)), isTrue, reason: grund);
+      for (var i = 0; i < 60 && !s.fertig; i++) {
+        final (_, von, nach) = s.naechstes!;
+        von == null ? s.tippe(nach, (_) {}) : s.ziehe(von, nach, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('schlupfloch')) {
+      final s = SchlupfSpiel(szene), grund = '$stufe $saat';
+      expect(s.sachen.length, const [3, 3, 4, 5, 6][stufe - 1], reason: grund);
+      expect(s.seiten.length, inInclusiveRange(3, 6), reason: grund);
+      expect(s.seiten.every((x) => x.saetze.length >= 2 && x.saetze.length <= 3), isTrue, reason: grund);
+      for (final x in s.sachen) {
+        expect(fundstuecke.containsKey(x.bild), isTrue, reason: grund);
+        expect([for (final y in s.seiten) for (final z in y.saetze) if (z.fuer == x.id) z.loch.isNotEmpty], [true], reason: grund);
+        expect([for (final y in s.seiten) for (final z in y.saetze) if (z.gegen == x.id) z], hasLength(1), reason: grund);
+      }
+      for (var i = 0; i < 200 && !s.fertig; i++) {
+        final w = s.wo(s.sache.id)!;
+        s
+          ..blaettere(w.$1, (_) {})
+          ..wirf(w.$2, (_) {})
+          ..schritt(4, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('sprechstunde')) {
+      final s = SprechSpiel(szene), grund = '$stufe $saat';
+      expect(s.gaeste.length, const [3, 4, 5, 4, 6][stufe - 1], reason: grund);
+      expect({for (final g in s.gaeste) g.name}, hasLength(s.gaeste.length), reason: grund);
+      // Niemand gleicht einem anderen, sonst passte eine Karte zweimal.
+      String fehlt(Sprechgast g) => ([for (final b in g.befunde) if (b.art != 'ok' && b.art != 'rund') '${b.ort.name}${b.art}']..sort()).join(' ');
+      expect({for (final g in s.gaeste) fehlt(g)}, hasLength(s.gaeste.length), reason: grund);
+      for (final g in s.gaeste) {
+        expect(g.befunde, hasLength(3), reason: grund);
+        expect({for (final b in g.befunde) b.ort}, hasLength(3), reason: grund);
+        expect(g.befunde.every((b) => befundarten[b.ort]!.contains(b.art) && b.text.isNotEmpty), isTrue, reason: grund);
+      }
+      for (var i = 0; i < 400 && !s.fertig; i++) {
+        s
+          ..setze(s.gaeste.indexWhere((g) => g.wer == s.karten[s.karte].wem), (_) {})
+          ..hefte((_) {})
+          ..schritt(0.5, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('herauslocken')) {
+      final s = HerauslockSpiel(szene), grund = '$stufe $saat';
+      expect(s.mittel.length, inInclusiveRange(s.tueren.length, 6), reason: grund);
+      expect({for (final t in s.tueren) t.name}, hasLength(s.tueren.length), reason: grund);
+      for (final (j, t) in s.tueren.indexed) {
+        expect(s.fuer(j), greaterThanOrEqualTo(0), reason: grund);
+        expect(fensterbilder, contains(t.tut), reason: grund);
+        expect([t.lausch, t.kommt, t.nein].every((x) => x.isNotEmpty), isTrue, reason: grund);
+      }
+      expect(s.mittel.where((m) => m.art == Lockart.duft).every((m) => fundstuecke.containsKey(m.was)), isTrue, reason: grund);
+      for (var i = 0; i < 20000 && !s.fertig; i++) {
+        final j = s.tueren.indexWhere((t) => !t.offen);
+        if (s.lage == Locklage.strasse) {
+          s
+            ..nimm(s.fuer(j), (_) {})
+            ..geh(j, (_) {});
+        }
+        if (s.lage == Locklage.davor) {
+          s.halte((_) {});
+          if (s.lage == Locklage.davor && s.zahl < s.nimmt!.zahl) s.tippe((_) {});
+          if (s.lage == Locklage.davor) s.wedle(3, (_) {});
+        }
+        s.schritt(0.05, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete, s.zuSpaet), (true, 3, false), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('dirigieren')) {
       final s = DirigierSpiel(szene), grund = '$stufe $saat', da = {for (final b in s.blaetter) b.lied};

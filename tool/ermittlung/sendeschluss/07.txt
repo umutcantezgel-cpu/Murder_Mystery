@@ -485,36 +485,79 @@ Voss hat vier weiße Karten hingelegt. „Vier Zeilen“, sagt er. „Wer liest 
 = Hand out the lines
 Voss sieht sich die Karten an. „Jeder die Zeile, vor der er Angst hatte“, sagt er. Er sucht auf dem Tisch nach einer fünften Karte. Es gibt keine. Er schiebt die vier sehr ordentlich zusammen.
 = Voss looks at the cards. “Everybody gets the line they were afraid of,” he says. He searches the desk for a fifth card. There isn't one. He pushes the four together very neatly.
-@raetsel r_zeilen art=zuordnen
+@raetsel r_zeilen art=handgriff
 # Für wen ist welche Zeile?
 = Which line is for whom?
 Quast hat jedem etwas zurückgegeben. Wem gehört was?
 = Quast gave everybody something back. What belongs to whom?
-+links
-Der Tote steht auf.
-= The dead man gets up.
-Karl war es nie.
-= It was never Karl.
-Die Briefe gehörten nie uns.
-= The letters were never ours.
-Evelyn schreit nicht.
-= Evelyn doesn't scream.
-+rechts
-Dem anderen Leopold, für den ersten
-= The other Leopold, on behalf of the first
-Dem Bruder, der nie etwas sagt
-= The brother who never says anything
-Der Frau mit der Puderdose
-= The woman with the powder compact
-Der Frau, die im Dunkeln stand
-= The woman who stood in the dark
+$ handgriff: "verteilen"
+$ ort: "holz"
+$ wand: "2B2A35"
 ? Poldi heißt auch Leopold. Einer muss für Quast aufstehen.
 = Poldi's name is Leopold, too. Somebody has to get up for Quast.
 ? Thea hat ein Jahr lang Briefe geschrieben.
 = Thea wrote letters for a year.
 ! Poldi, Bruno, Thea, Vera. In dieser Reihenfolge stehen sie auf dem Blatt, und in dieser Reihenfolge werden sie lesen.
 = Poldi, Bruno, Thea, Vera. That is their order on the page, and in that order they will read.
-
++anfang
+Vier Karten, vier Leute. Dreh jede um, bevor du sie hergibst.
+= Four cards, four people. Turn each one over before you give it away.
++person poldi
+# Poldi
+= Poldi
+Dann steh ich für ihn mit auf. Und wenn's im Knie knackt, lassen wir's drin.
+= Then I'll get up for him as well. And if my knee creaks, we'll leave it in.
+? Leopold haben wir geheißen, der Quast und ich. Auf den Namen hört jetzt nur noch einer.
+= Leopold, both of us, Quast and me. There's only one of us left now who answers to it.
+! Das klingt nicht nach mir, mein Lieber.
+= That doesn't sound like me, my dear.
++person bruno
+# Bruno
+= Bruno
+Die kann ich schon.
+= I know that one already.
+? Karl ist mein Bruder. Reicht.
+= Karl's my brother. That'll do.
+! Nicht meine.
+= Not mine.
++person thea
+# Thea
+= Thea
+Nie unsere. Da hat er recht gehabt, der alte Esel.
+= Never ours. He was right about that, the silly old donkey.
+? Ein Jahr lang Briefe, Schatz. Immer nach dem Abschminken.
+= A whole year of letters, darling. Always after the make-up came off.
+! Die steht mir nicht, Schatz.
+= It doesn't suit me, darling.
++person vera
+# Vera
+= Vera
+Sie schreit nicht. Dafür habe ich drei Jahre lang geübt.
+= She doesn't scream. I have been practising that for three years.
+? Ich stand im Dunkeln. Das wissen Sie ja nun.
+= I was standing in the dark. Well, you know that now.
+! Eine schöne Zeile. Sie gehört nur nicht mir.
+= A lovely line. It just isn't mine.
++ding bild=karteikarte wem=vera
+# Die erste weiße Karte
+= The first white card
+Evelyn schreit nicht.
+= Evelyn doesn't scream.
++ding bild=karteikarte wem=bruno
+# Die zweite weiße Karte
+= The second white card
+Karl war es nie.
+= It was never Karl.
++ding bild=karteikarte wem=poldi
+# Die dritte weiße Karte
+= The third white card
+Der Tote steht auf.
+= The dead man gets up.
++ding bild=karteikarte wem=thea
+# Die letzte weiße Karte
+= The last white card
+Die Briefe gehörten nie uns.
+= The letters were never ours.
 @gespraech marlies wenn=ereignis:e_alle,!ereignis:e_schluss
 Marlies steht mitten im Studio und sieht auf ihre leeren Hände.
 = Marlies is standing in the middle of the studio, looking at her empty hands.

@@ -3433,11 +3433,9 @@
   },
   {
    "id": "r_elf15",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Elf Türen in zwanzig Minuten",
-   "text": [
-    "Was bringt wen auf die Straße?"
-   ],
+   "text": [],
    "hilfen": [
     "Der eine misst, der andere repariert, der Dritte geht jedem Antrag nach.",
     "Wer nachts arbeitet, wacht von einem Geruch am liebsten auf."
@@ -3445,22 +3443,135 @@
    "geloest": [
     "Milo klingelt, Jette ruft, Paragraf bellt dreimal. Walter und Rieke nehmen die geraden Nummern. Im dritten Stock fängt eine Trompete an, und zwei Türen weiter kommt eine Klavierlehrerin herausgelaufen, weil der Ton zu tief ist."
    ],
-   "links": [
-    "Frau Mandel",
-    "Herr Tietjen",
-    "Herr Noack",
-    "Herr Grabowski",
-    "Nachtschwester Lutz",
-    "Der Schachklub"
-   ],
-   "rechts": [
-    "„Ihr Ofen piept!“",
-    "Eine Fahrradklingel, die hakt",
-    "„Es schneit wieder!“",
-    "Dreimal Bellen",
-    "Frisches Brot, vor die Tür gehalten",
-    "„Jemand hat den Turm verschoben!“"
-   ]
+   "szene": {
+    "titel": "Elf Türen in zwanzig Minuten",
+    "auftrag": "Was bringt wen auf die Straße?",
+    "handgriff": "herauslocken",
+    "von": "17:40",
+    "bis": "18:00",
+    "mittel": [
+     {
+      "id": "ofen",
+      "art": "rufen",
+      "text": "„Ihr Ofen piept!“",
+      "wer": "jette"
+     },
+     {
+      "id": "klingel",
+      "art": "klingel",
+      "text": "Eine Fahrradklingel, die hakt"
+     },
+     {
+      "id": "schnee",
+      "art": "rufen",
+      "text": "„Es schneit wieder!“",
+      "wer": "jette"
+     },
+     {
+      "id": "hund",
+      "art": "bellen",
+      "text": "Dreimal Bellen"
+     },
+     {
+      "id": "brot",
+      "art": "duft",
+      "text": "Frisches Brot, vor die Tür gehalten",
+      "was": "brot"
+     },
+     {
+      "id": "turm",
+      "art": "rufen",
+      "text": "„Jemand hat den Turm verschoben!“",
+      "wer": "jette"
+     }
+    ],
+    "tueren": [
+     {
+      "wer": "mandel",
+      "name": "Frau Mandel",
+      "tut": "backt",
+      "lockt": "ofen",
+      "lausch": "Drinnen klopft ein Nudelholz auf Holz. Dazu summt jemand und vergisst dabei die ganze Welt.",
+      "kommt": "Der Ofen! Wo ist … Moment. Ich hab heute gar nichts im Ofen.",
+      "nein": "Später! Ich hab beide Hände im Teig."
+     },
+     {
+      "wer": "tietjen",
+      "name": "Herr Tietjen",
+      "tut": "schraubt",
+      "lockt": "klingel",
+      "lausch": "Etwas ratscht, etwas quietscht, und dann läuft etwas wieder.",
+      "kommt": "Da hakt doch eine! Zeig her. Das hör ich mir keine Sekunde länger an.",
+      "nein": "Läuft schon. Muss man nichts machen."
+     },
+     {
+      "wer": "noack",
+      "name": "Herr Noack",
+      "tut": "misst",
+      "lockt": "schnee",
+      "lausch": "Ein Zollstock klappt auf. Klack, klack, klack. Danach kratzt ein Bleistift.",
+      "kommt": "Schnee? Wo? Wie hoch? Seit wann?",
+      "nein": "Ist das in Zentimetern? Nein? Dann nicht."
+     },
+     {
+      "wer": "grabowski",
+      "name": "Herr Grabowski",
+      "tut": "blaettert",
+      "lockt": "hund",
+      "lausch": "Papier raschelt. Jemand liest einen Satz, seufzt und liest ihn noch einmal von vorn.",
+      "kommt": "Dreimal. Das ist ein ordentlicher Antrag. Ich komme.",
+      "nein": "Das ist nicht fristgerecht eingereicht."
+     },
+     {
+      "aussehen": {
+       "coat": "#5f7f8c",
+       "skin": "#c98f6b",
+       "hair": "#2b1d16",
+       "hat": "bun",
+       "build": "normal",
+       "outfit": "suit",
+       "gender": "w"
+      },
+      "name": "Nachtschwester Lutz",
+      "tut": "schlaeft",
+      "lockt": "brot",
+      "lausch": "Nichts. Dann ein sehr langes, sehr müdes Atmen.",
+      "kommt": "Eine Hand kommt heraus und nimmt das Brot. Der Rest der Nachtschwester folgt, mit nur einem Stiefel.",
+      "nein": "Drinnen dreht sich jemand auf die andere Seite."
+     },
+     {
+      "aussehen": [
+       {
+        "coat": "#2b2b33",
+        "skin": "#eac2a4",
+        "hair": "#d9d3c8",
+        "hat": "none",
+        "build": "slim",
+        "outfit": "suit",
+        "gender": "m",
+        "feature": "Brille"
+       },
+       {
+        "coat": "#e6e0d2",
+        "skin": "#8a5a3c",
+        "hair": "#5a544c",
+        "hat": "beret",
+        "headColor": "#e6e0d2",
+        "build": "small",
+        "outfit": "suit",
+        "gender": "w"
+       }
+      ],
+      "name": "Der Schachklub",
+      "tut": "schach",
+      "lockt": "turm",
+      "lausch": "Zwei Leute schweigen. Einer davon sehr vorwurfsvoll.",
+      "kommt": "Zwei kommen heraus, das Brett zwischen sich. Loslassen will keiner.",
+      "nein": "Drinnen sagt jemand „Pst!“. Es klingt nach zwei Stunden Nachdenken."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_glas15",

@@ -57,6 +57,7 @@ import 'lampen.dart';
 import 'landkarte.dart';
 import 'laufweg.dart';
 import 'leitung.dart';
+import 'herauslocken.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'magnettafel.dart';
@@ -104,6 +105,8 @@ import 'schritte.dart';
 import 'sicherungen.dart';
 import 'souffleur.dart';
 import 'stempel.dart';
+import 'schlupfloch.dart';
+import 'sprechstunde.dart';
 import 'steckdosen.dart';
 import 'sterne.dart';
 import 'stille.dart';
@@ -141,6 +144,9 @@ import 'tischdecken.dart';
 import 'tischrunde.dart';
 import 'treppenhaus.dart';
 import 'verteilen.dart';
+import 'waescheleine.dart';
+import 'zauberwand.dart';
+import 'zurueckblaettern.dart';
 import 'zuzweit.dart';
 import 'zweimonde.dart';
 import 'zwilling.dart';
@@ -296,6 +302,12 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.kerzen => Kerzen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zustellen => Zustellen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zurueckblaettern => Zurueckblaettern(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.waescheleine => Waescheleine(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.zauberwand => Zauberwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schlupfloch => Schlupfloch(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.sprechstunde => Sprechstunde(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.herauslocken => Herauslocken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dirigieren => Dirigieren(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.nachstellen => Nachstellen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stricken => Stricken(szene: szene, onFertig: onFertig, onZurueck: zurueck),

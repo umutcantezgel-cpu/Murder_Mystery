@@ -27323,6 +27323,156 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_zurueckblaettern_auftrag =>
+      'Leaf back and turn your own head.';
+
+  @override
+  String get handgriff_zurueckblaettern_anfang =>
+      'Pull the previous page down towards you over the spiral.';
+
+  @override
+  String get handgriff_zurueckblaettern_suche =>
+      'That’s you. Where were you looking back then? Turn your own head.';
+
+  @override
+  String get handgriff_zurueckblaettern_ziehe =>
+      'And now to where somebody was waiting. You’ll resist.';
+
+  @override
+  String get handgriff_zurueckblaettern_nicht =>
+      'No. That’s exactly where you didn’t look.';
+
+  @override
+  String get handgriff_zurueckblaettern_weiter => 'And one more page back.';
+
+  @override
+  String get handgriff_waescheleine_auftrag =>
+      'Hang each picture in front of the right tent.';
+
+  @override
+  String get handgriff_waescheleine_anfang =>
+      'The wind was thorough. Pull a picture out of the sand and hang it up.';
+
+  @override
+  String get handgriff_waescheleine_wind =>
+      'The wind only ever turns them halfway. Tap a picture and turn it all the way round.';
+
+  @override
+  String get handgriff_waescheleine_boe =>
+      'A gust! Now they’re all lying at your feet, writing side up.';
+
+  @override
+  String get handgriff_waescheleine_wieder =>
+      'Hang each one back in front of the right tent. If you’re not sure, tap it again to see who it is.';
+
+  @override
+  String get handgriff_waescheleine_nein => 'That’s somebody else.';
+
+  @override
+  String get handgriff_zauberwand_auftrag =>
+      'The wall plays along. Find out what belongs together.';
+
+  @override
+  String get handgriff_zauberwand_anfang =>
+      'Drag one sign onto another and see what happens.';
+
+  @override
+  String get handgriff_zauberwand_nichts => 'Nothing. Not even dust.';
+
+  @override
+  String get handgriff_zauberwand_tipp =>
+      'The two that are glowing belong together.';
+
+  @override
+  String get handgriff_zauberwand_tippen => 'Tap the sign that’s glowing.';
+
+  @override
+  String get handgriff_schlupfloch_auftrag =>
+      'Every rule has a hole somewhere. Throw the item through it.';
+
+  @override
+  String get handgriff_schlupfloch_anfang =>
+      'Leaf through the book and drag the item onto a sentence that allows it.';
+
+  @override
+  String get handgriff_schlupfloch_verboten =>
+      'This is exactly where it says it’s forbidden.';
+
+  @override
+  String get handgriff_schlupfloch_dicht => 'This sentence is watertight.';
+
+  @override
+  String get handgriff_schlupfloch_tipp1 =>
+      'There’s a rather thin spot on this page.';
+
+  @override
+  String get handgriff_schlupfloch_tipp2 => 'Right there. Throw it!';
+
+  @override
+  String get handgriff_sprechstunde_auftrag =>
+      'Listen and look closely. Everybody gets their own card.';
+
+  @override
+  String get handgriff_sprechstunde_anfang =>
+      'Tap a ring, or drag the stethoscope or magnifier onto it.';
+
+  @override
+  String get handgriff_sprechstunde_heften => 'It’s this one!';
+
+  @override
+  String get handgriff_sprechstunde_falsch =>
+      'That doesn’t fit. Have another listen.';
+
+  @override
+  String get handgriff_sprechstunde_vergeben =>
+      'There’s already a card here. Call in the next one.';
+
+  @override
+  String get handgriff_sprechstunde_nichts =>
+      'There’s nothing to find with that here.';
+
+  @override
+  String get handgriff_sprechstunde_tipp =>
+      'Whoever’s glowing up there belongs to this card.';
+
+  @override
+  String get handgriff_herauslocken_auftrag =>
+      'Get everybody out. Listen first to find out what they’re up to.';
+
+  @override
+  String get handgriff_herauslocken_anfang =>
+      'Tap a door and listen. Then choose what might work below.';
+
+  @override
+  String get handgriff_herauslocken_tuer => 'And now, outside which door?';
+
+  @override
+  String get handgriff_herauslocken_halten =>
+      'Press and hold until the bar is full.';
+
+  @override
+  String get handgriff_herauslocken_tippen => 'Tap it. Once is rarely enough.';
+
+  @override
+  String get handgriff_herauslocken_wedeln =>
+      'Waft it back and forth until it drifts through the keyhole.';
+
+  @override
+  String get handgriff_herauslocken_leise =>
+      'Nobody can hear that inside. Hold it longer!';
+
+  @override
+  String get handgriff_herauslocken_dreimal =>
+      'It has to be exactly three times.';
+
+  @override
+  String get handgriff_herauslocken_zweimal => 'It has to be exactly twice.';
+
+  @override
+  String get handgriff_herauslocken_tipp =>
+      'The two that are glowing belong together.';
+
+  @override
   String get handgriff_dirigieren_auftrag =>
       'Give the choir the song that answers the question, and conduct it.';
 

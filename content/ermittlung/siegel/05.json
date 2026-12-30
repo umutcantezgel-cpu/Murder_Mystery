@@ -1939,11 +1939,9 @@
   },
   {
    "id": "r_zeichen",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Was wirklich an der Wand steht",
-   "text": [
-    "Ordne jeder Zeile an der Wand ihre Bedeutung zu."
-   ],
+   "text": [],
    "hilfen": [
     "Weinen kommt gleich nach den Zwiebeln. Das weiß jeder, der kocht.",
     "Ein Bogen mit Flamme ist ein Ofen. Die Striche zählen, wie oft jemand die Tür aufmacht.",
@@ -1952,20 +1950,283 @@
    "geloest": [
     "Du liest es zweimal. Dann musst du dich auf den Boden setzen, weil man im Stehen nicht so lachen kann. Der schrecklichste Fluch der Welt ist ein Zwiebelbrot."
    ],
-   "links": [
-    "Drei Kreise mit Büschel, daneben ein Messer",
-    "Ein Auge mit drei Tropfen",
-    "Eine Ähre über einer Welle, zwei Hände",
-    "Ein Bogen mit Flamme, eine Tür, ein Strich",
-    "Derselbe Bogen, zwei Striche, ein Haufen Punkte"
-   ],
-   "rechts": [
-    "Nimm drei Zwiebeln und schneide sie klein.",
-    "Dabei wirst du weinen.",
-    "Knete Mehl und Wasser.",
-    "Wer die Ofentür einmal öffnet, dem geht das Feuer aus.",
-    "Wer sie zweimal öffnet, dem wird das Brot wie Sand."
-   ]
+   "szene": {
+    "titel": "Was wirklich an der Wand steht",
+    "auftrag": "Clara hat jedes Zeichen einzeln erklärt. Aber was tun sie miteinander?",
+    "handgriff": "zauberwand",
+    "zeilen": [
+     {
+      "bilder": "zwiebel,messer",
+      "text": "Nimm drei Zwiebeln und schneide sie klein."
+     },
+     {
+      "bilder": "auge",
+      "text": "Dabei wirst du weinen."
+     },
+     {
+      "bilder": "aehre,welle,haende",
+      "text": "Knete Mehl und Wasser."
+     },
+     {
+      "bilder": "ofen,strich",
+      "text": "Wer die Ofentür einmal öffnet, dem geht das Feuer aus."
+     },
+     {
+      "bilder": "ofen,strich2,sand",
+      "text": "Wer sie zweimal öffnet, dem wird das Brot wie Sand."
+     }
+    ],
+    "regeln": [
+     {
+      "was": "messer",
+      "auf": "zwiebel",
+      "wird": "zwiebel_klein",
+      "mal": 3,
+      "zeile": 1,
+      "texte": [
+       {
+        "text": "Das Messer fährt aus der Wand und durch die Zwiebel. Beide sehen erleichtert aus."
+       },
+       {
+        "text": "Die zweite. Auf einmal riecht es nach Küche."
+       },
+       {
+        "text": "Die dritte. Mehr Zwiebeln hat die Wand nicht."
+       }
+      ]
+     },
+     {
+      "was": "zwiebel_klein",
+      "auf": "auge",
+      "wird": "auge_weint",
+      "zeile": 2,
+      "texte": [
+       {
+        "text": "Dreitausend Jahre hat das Auge durchgehalten. Jetzt läuft es über."
+       }
+      ]
+     },
+     {
+      "was": "aehre",
+      "auf": "haende",
+      "wird": "haende_mehl",
+      "rest": "weg",
+      "texte": [
+       {
+        "text": "Aus der Ähre rieselt Mehl. Die Hände halten still."
+       }
+      ]
+     },
+     {
+      "was": "aehre",
+      "auf": "haende_wasser",
+      "wird": "haende_beides",
+      "rest": "weg",
+      "texte": [
+       {
+        "text": "Mehl dazu. Jetzt klebt es."
+       }
+      ]
+     },
+     {
+      "was": "welle",
+      "auf": "haende",
+      "wird": "haende_wasser",
+      "rest": "weg",
+      "texte": [
+       {
+        "text": "Die Welle springt in die Hände. Kein Tropfen geht daneben."
+       }
+      ]
+     },
+     {
+      "was": "welle",
+      "auf": "haende_mehl",
+      "wird": "haende_beides",
+      "rest": "weg",
+      "texte": [
+       {
+        "text": "Wasser dazu. Jetzt klebt es."
+       }
+      ]
+     },
+     {
+      "auf": "haende_beides",
+      "wird": "teig",
+      "mal": 4,
+      "zeile": 3,
+      "texte": [
+       {
+        "text": "Die Hände fangen an zu kneten. Darauf haben sie lange gewartet."
+       },
+       {
+        "text": "Noch einmal, und fester."
+       },
+       {
+        "text": "Es wird rund."
+       },
+       {
+        "text": "Das ist kein Zauberspruch. Das ist Teig."
+       }
+      ]
+     },
+     {
+      "was": "teig",
+      "auf": "ofen",
+      "wird": "ofen_brot",
+      "rest": "haende",
+      "texte": [
+       {
+        "text": "Der Ofen macht die Tür zu, und der Stein wird warm. Wie weit es wohl ist?"
+       }
+      ]
+     },
+     {
+      "auf": "ofen_brot",
+      "wird": "ofen_aus",
+      "malt": "tuer,strich",
+      "zeile": 4,
+      "texte": [
+       {
+        "text": "Einmal nachgesehen. Das Feuer geht aus, und der Teig sieht beleidigt aus."
+       }
+      ]
+     },
+     {
+      "auf": "ofen_aus",
+      "wird": "ofen_sand",
+      "malt": "strich2,sand",
+      "zeile": 5,
+      "texte": [
+       {
+        "text": "Zweimal nachgesehen. Was jetzt herausrieselt, isst niemand mehr."
+       }
+      ]
+     },
+     {
+      "was": "welle",
+      "auf": "schilf",
+      "wird": "schilf_hoch",
+      "texte": [
+       {
+        "text": "Das Schilf wächst ein Stück. Davon steht nichts in Claras Heft."
+       }
+      ]
+     },
+     {
+      "was": "messer",
+      "auf": "auge",
+      "texte": [
+       {
+        "text": "Das Auge macht schnell zu. Verständlich."
+       }
+      ]
+     },
+     {
+      "was": "zwiebel",
+      "auf": "auge",
+      "texte": [
+       {
+        "text": "Eine ganze Zwiebel hat noch niemanden zum Weinen gebracht."
+       }
+      ]
+     }
+    ],
+    "stumm": [
+     {
+      "text": "Die beiden haben sich nichts zu sagen. Seit dreitausend Jahren."
+     },
+     {
+      "text": "Nichts. Nicht einmal Staub."
+     },
+     {
+      "text": "Ein höfliches Schweigen."
+     }
+    ],
+    "zeichen": [
+     {
+      "id": "zwiebel",
+      "bild": "zwiebel",
+      "reihe": 0
+     },
+     {
+      "id": "zwiebel2",
+      "bild": "zwiebel",
+      "reihe": 0
+     },
+     {
+      "id": "zwiebel3",
+      "bild": "zwiebel",
+      "reihe": 0
+     },
+     {
+      "id": "messer",
+      "bild": "messer",
+      "reihe": 0
+     },
+     {
+      "id": "auge",
+      "bild": "auge",
+      "reihe": 1
+     },
+     {
+      "id": "vogel",
+      "bild": "vogel",
+      "reihe": 1,
+      "text": "Ein Vogel. Er tut, als ginge ihn das alles nichts an."
+     },
+     {
+      "id": "schilf",
+      "bild": "schilf",
+      "reihe": 1
+     },
+     {
+      "id": "aehre",
+      "bild": "aehre",
+      "reihe": 2
+     },
+     {
+      "id": "welle",
+      "bild": "welle",
+      "reihe": 2
+     },
+     {
+      "id": "haende",
+      "bild": "haende",
+      "reihe": 2
+     },
+     {
+      "id": "ofen",
+      "bild": "ofen",
+      "reihe": 3
+     },
+     {
+      "id": "tuer",
+      "bild": "tuer",
+      "reihe": 3,
+      "text": "Eine Tür. Zu einem Grab ist sie ein bisschen klein."
+     },
+     {
+      "id": "strich",
+      "bild": "strich",
+      "reihe": 3,
+      "text": "Ein Strich. Da hat jemand etwas gezählt."
+     },
+     {
+      "id": "strich2",
+      "bild": "strich2",
+      "reihe": 3,
+      "text": "Zwei Striche. Weiter hat niemand gezählt."
+     },
+     {
+      "id": "sand",
+      "bild": "sand",
+      "reihe": 3,
+      "text": "Ein Haufen Punkte. Davon gibt es hier draußen genug."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_presse",

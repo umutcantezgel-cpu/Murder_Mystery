@@ -1846,11 +1846,9 @@
  "raetsel": [
   {
    "id": "r_koffer9",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Vier Fälle für Band zwei",
-   "text": [
-    "Zu jedem Stück hat Mr Bodkin Bedenken. Finde für jedes die Stelle, an der die Vorschrift ein Loch hat."
-   ],
+   "text": [],
    "hilfen": [
     "Der Soldat ist aus Zinn. Aber er ist ein Soldat.",
     "Doktor Marsh hätte nichts dagegen, zitiert zu werden."
@@ -1858,18 +1856,147 @@
    "geloest": [
     "Mr Bodkin klappt Band zwei zu. Er sieht aus wie jemand, der gerade ein sehr gutes Buch zu Ende gelesen hat."
    ],
-   "links": [
-    "Elf Paar Socken. Erlaubt sind zehn.",
-    "Ein Zinnsoldat. Spielzeug ist verboten.",
-    "Ein polierter Apfel. Speisen gibt es nur aus der Küche.",
-    "Ein Putztuch. Geputzt wird nur mit Tüchern des Hauses."
-   ],
-   "rechts": [
-    "Ein Paar trägt er. Das gehört dann zu den Füßen.",
-    "Angehörige des Heeres dürfen jederzeit herein.",
-    "Eine Ärztin hat ihn verordnet, einen am Tag.",
-    "Taschentücher sind frei. Über ihre Größe steht nichts da."
-   ]
+   "szene": {
+    "titel": "Vier Fälle für Band zwei",
+    "auftrag": "Zu jedem Stück hat Mr Bodkin Bedenken. Finde für jedes die Stelle, an der die Vorschrift ein Loch hat.",
+    "handgriff": "schlupfloch",
+    "wer": "bodkin",
+    "band": "Band zwei",
+    "verboten": "Genau hier steht, dass es verboten ist.",
+    "nein": [
+     {
+      "text": "Dieser Satz ist dicht. Ich habe ihn selbst abgeklopft."
+     },
+     {
+      "text": "Da kommt nichts durch. Nicht einmal Licht."
+     },
+     {
+      "text": "Ein guter Satz. Der hält seit zweiundzwanzig Jahren."
+     }
+    ],
+    "sachen": [
+     {
+      "id": "socken",
+      "bild": "socken",
+      "name": "Elf Paar Socken",
+      "vorher": "Ein Paar zu viel",
+      "nachher": "Gehört zu den Füßen",
+      "sagt": "Elf Paar Socken. Erlaubt sind zehn.",
+      "gut": "Ein Paar trägt er. Das gehört dann zu den Füßen."
+     },
+     {
+      "id": "soldat",
+      "bild": "zinnsoldat",
+      "name": "Ein Zinnsoldat",
+      "vorher": "Spielzeug",
+      "nachher": "Besucher",
+      "sagt": "Ein Zinnsoldat. Spielzeug ist verboten.",
+      "gut": "Er steht stramm. Mehr kann man von einem Soldaten nicht verlangen."
+     },
+     {
+      "id": "apfel",
+      "bild": "apfel",
+      "name": "Ein polierter Apfel",
+      "vorher": "Speise",
+      "nachher": "Arznei",
+      "sagt": "Ein polierter Apfel. Speisen gibt es nur aus der Küche.",
+      "gut": "Eine Ärztin hat ihn verordnet, einen am Tag."
+     },
+     {
+      "id": "putztuch",
+      "bild": "tuch",
+      "farbe": "#8fa3b5",
+      "name": "Ein Putztuch",
+      "vorher": "Fremdes Putztuch",
+      "nachher": "Taschentuch",
+      "sagt": "Ein Putztuch. Geputzt wird nur mit Tüchern des Hauses.",
+      "gut": "Taschentücher sind frei. Über ihre Größe steht nichts da."
+     }
+    ],
+    "seiten": [
+     {
+      "titel": "Besuch",
+      "saetze": [
+       {
+        "text": "Besuch kommt am ersten Sonntag im Monat."
+       },
+       {
+        "text": "|Angehörige des Heeres| dürfen jederzeit herein.",
+        "fuer": "soldat"
+       },
+       {
+        "text": "Tanten werden einzeln gezählt."
+       }
+      ]
+     },
+     {
+      "titel": "Krankheit",
+      "saetze": [
+       {
+        "text": "|Was verordnet ist|, darf der Kranke behalten.",
+        "fuer": "apfel"
+       },
+       {
+        "text": "Geniest wird nach links."
+       }
+      ]
+     },
+     {
+      "titel": "Reinigung",
+      "saetze": [
+       {
+        "text": "Geputzt wird nur mit Tüchern des Hauses.",
+        "gegen": "putztuch"
+       },
+       {
+        "text": "Der Hof wird gefegt, bis er es merkt."
+       }
+      ]
+     },
+     {
+      "titel": "Speisen",
+      "saetze": [
+       {
+        "text": "Speisen gibt es nur aus der Küche.",
+        "gegen": "apfel"
+       },
+       {
+        "text": "Wer Nachschlag will, hebt den Löffel und nicht die Stimme."
+       }
+      ]
+     },
+     {
+      "titel": "Spiel",
+      "saetze": [
+       {
+        "text": "Spielzeug ist verboten.",
+        "gegen": "soldat"
+       },
+       {
+        "text": "Schach gilt als Arbeit, solange niemand gewinnt."
+       }
+      ]
+     },
+     {
+      "titel": "Wäsche",
+      "saetze": [
+       {
+        "text": "In den Koffer gehören höchstens zehn Paar Socken.",
+        "gegen": "socken"
+       },
+       {
+        "text": "|Was jemand anhat|, wird nicht gezählt.",
+        "fuer": "socken"
+       },
+       {
+        "text": "|Zum Schneuzen| hat jeder sein eigenes Tuch.",
+        "fuer": "putztuch"
+       }
+      ]
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_post",

@@ -134,6 +134,24 @@ enum HandgriffArt {
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
 
+  /// Im eigenen Notizblock zurückblättern und sich selbst den Kopf drehen (`zurueckblaettern_spiel.dart`).
+  zurueckblaettern,
+
+  /// Scherenschnitte aus dem Sand ziehen und jeden vor das richtige Zelt hängen (`waescheleine_spiel.dart`).
+  waescheleine,
+
+  /// Bilderschrift, die mitspielt: ein Zeichen auf ein anderes ziehen (`zauberwand_spiel.dart`).
+  zauberwand,
+
+  /// Das Loch in der Vorschrift finden und etwas hindurchwerfen (`schlupfloch_spiel.dart`).
+  schlupfloch,
+
+  /// Mit Hörrohr und Lupe herausfinden, zu wem welche Karteikarte gehört (`sprechstunde_spiel.dart`).
+  sprechstunde,
+
+  /// An lauter geschlossenen Türen horchen und die Leute mit genau dem Richtigen auf die Straße holen (`herauslocken_spiel.dart`).
+  herauslocken,
+
   /// Einen Chor dirigieren, der versprochen hat, nichts zu sagen, und nur mit Liedern antwortet (`dirigieren_spiel.dart`).
   dirigieren,
 

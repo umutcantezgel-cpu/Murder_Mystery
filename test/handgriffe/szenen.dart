@@ -1390,6 +1390,195 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const zurueckblaetternSzene = <String, Object?>{
+  'handgriff': 'zurueckblaettern',
+  'id': 'zurueckblaettern',
+  'titel': 'Zweimal',
+  'wer': 'frank',
+  'heute': 'Zweimal. Wann?',
+  'blaetter': [
+    {
+      'bild': 'theke',
+      'titel': 'Zum zweiten Mal',
+      'sagt': 'Einen nicht.',
+      'notiz': 'Dich nach einem Teller umgedreht.',
+      'dort': 'Er hat gewartet.',
+      'ruft': ['Ein Teller.', 'Noch einer.'],
+      'dinge': [
+        {'id': 'teller', 'richtig': true},
+        {'id': 'fenster', 'text': 'Der Sturm.'},
+        {'id': 'tasse', 'text': 'Seine Tasse.'},
+      ],
+    },
+    {
+      'bild': 'boe',
+      'titel': 'Zum ersten Mal',
+      'sagt': 'Wollen Sie mich etwas fragen?',
+      'notiz': 'Später gesagt.',
+      'dort': 'Er hatte aufgehört zu summen.',
+      'ruft': ['Die gute Nachricht.'],
+      'dinge': [
+        {'id': 'tasche', 'richtig': true},
+        {'id': 'tuer', 'text': 'Eine Tür.'},
+        {'id': 'palme', 'text': 'Eine Palme.'},
+      ],
+    },
+  ],
+};
+
+const waescheleineSzene = <String, Object?>{
+  'handgriff': 'waescheleine',
+  'id': 'waescheleine',
+  'titel': 'Vier Gesichter im Sand',
+  'leute': [
+    {'wer': 'adelheid', 'name': 'Adelheid', 'vor': 'Ich habe gelacht.', 'dank': 'Mein Hut!', 'nein': 'So sehe ich nicht aus.'},
+    {'wer': 'idris', 'name': 'Idris', 'vor': 'Sie bat mich um Geduld.', 'dank': 'Sieben Quasten.', 'nein': 'Ein gutes Gesicht.'},
+    {'wer': 'konrad', 'name': 'Konrad', 'dank': 'Zwei Klammern.', 'nein': 'Falsches Teil.'},
+    {'wer': 'pip', 'name': 'Pip', 'dank': 'Das bin ja ich!'},
+  ],
+  'bilder': [
+    {'wer': 'pip', 'text': 'Ein Pflaster auf der Nase.'},
+    {'wer': 'adelheid', 'text': 'Ein Fächer.'},
+    {'wer': 'konrad', 'text': 'Eine Schutzbrille auf der Stirn.'},
+    {'wer': 'idris', 'text': 'Ein Schal mit Quasten.'},
+  ],
+};
+
+/// Zuerst umdrehen, dann bläst der Wind sie herunter.
+final rueckseitenSzene = <String, Object?>{
+  ...waescheleineSzene,
+  'id': 'rueckseiten',
+  'umdrehen': true,
+};
+
+const zauberwandSzene = <String, Object?>{
+  'handgriff': 'zauberwand',
+  'id': 'zauberwand',
+  'titel': 'Was wirklich an der Wand steht',
+  'zeilen': [
+    {'bilder': 'zwiebel,messer', 'text': 'Nimm zwei Zwiebeln und schneide sie klein.'},
+    {'bilder': 'auge', 'text': 'Dabei wirst du weinen.'},
+    {'bilder': 'aehre,welle,haende', 'text': 'Knete Mehl und Wasser.'},
+    {'bilder': 'ofen,strich', 'text': 'Wer die Ofentür einmal öffnet, dem geht das Feuer aus.'},
+  ],
+  'zeichen': [
+    {'id': 'zwiebel', 'bild': 'zwiebel', 'reihe': 0},
+    {'id': 'zwiebel2', 'bild': 'zwiebel', 'reihe': 0},
+    {'id': 'messer', 'bild': 'messer', 'reihe': 0},
+    {'id': 'auge', 'bild': 'auge', 'reihe': 1},
+    {'id': 'vogel', 'bild': 'vogel', 'reihe': 1, 'text': 'Ein Vogel.'},
+    {'id': 'aehre', 'bild': 'aehre', 'reihe': 2},
+    {'id': 'welle', 'bild': 'welle', 'reihe': 2},
+    {'id': 'haende', 'bild': 'haende', 'reihe': 2},
+    {'id': 'ofen', 'bild': 'ofen', 'reihe': 3},
+    {'id': 'strich', 'bild': 'strich', 'reihe': 3, 'text': 'Ein Strich.'},
+  ],
+  'regeln': [
+    {'was': 'messer', 'auf': 'zwiebel', 'wird': 'zwiebel_klein', 'mal': 2, 'zeile': 1, 'texte': [{'text': 'Die erste.'}, {'text': 'Die zweite.'}]},
+    {'was': 'zwiebel_klein', 'auf': 'auge', 'wird': 'auge_weint', 'zeile': 2, 'texte': [{'text': 'Es läuft über.'}]},
+    {'was': 'aehre', 'auf': 'haende', 'wird': 'haende_mehl', 'rest': 'weg', 'texte': [{'text': 'Mehl.'}]},
+    {'was': 'aehre', 'auf': 'haende_wasser', 'wird': 'haende_beides', 'rest': 'weg', 'texte': [{'text': 'Es klebt.'}]},
+    {'was': 'welle', 'auf': 'haende', 'wird': 'haende_wasser', 'rest': 'weg', 'texte': [{'text': 'Wasser.'}]},
+    {'was': 'welle', 'auf': 'haende_mehl', 'wird': 'haende_beides', 'rest': 'weg', 'texte': [{'text': 'Es klebt.'}]},
+    {'auf': 'haende_beides', 'wird': 'teig', 'mal': 3, 'zeile': 3, 'texte': [{'text': 'Kneten.'}]},
+    {'was': 'teig', 'auf': 'ofen', 'wird': 'ofen_brot', 'rest': 'haende', 'texte': [{'text': 'Tür zu.'}]},
+    {'auf': 'ofen_brot', 'wird': 'ofen_aus', 'zeile': 4, 'malt': 'strich', 'texte': [{'text': 'Feuer aus.'}]},
+  ],
+  'stumm': [
+    {'text': 'Nichts.'},
+  ],
+};
+
+const schlupflochSzene = <String, Object?>{
+  'handgriff': 'schlupfloch',
+  'id': 'schlupfloch',
+  'titel': 'Drei Fälle für Band zwei',
+  'wer': 'bodkin',
+  'band': 'Band zwei',
+  'verboten': 'Genau hier steht, dass es verboten ist.',
+  'nein': [
+    {'text': 'Dieser Satz ist dicht.'},
+    {'text': 'Da kommt nichts durch.'},
+  ],
+  'sachen': [
+    {'id': 'socken', 'bild': 'socken', 'name': 'Elf Paar Socken', 'vorher': 'Ein Paar zu viel', 'nachher': 'Gehört zu den Füßen', 'sagt': 'Elf Paar Socken. Erlaubt sind zehn.', 'gut': 'Ein Paar trägt er.'},
+    {'id': 'soldat', 'bild': 'zinnsoldat', 'name': 'Ein Zinnsoldat', 'vorher': 'Spielzeug', 'nachher': 'Besucher', 'sagt': 'Ein Zinnsoldat. Spielzeug ist verboten.', 'gut': 'Er steht stramm.'},
+    {'id': 'apfel', 'bild': 'apfel', 'name': 'Ein polierter Apfel', 'vorher': 'Speise', 'nachher': 'Arznei', 'sagt': 'Speisen gibt es nur aus der Küche.', 'gut': 'Einen am Tag.'},
+  ],
+  'seiten': [
+    {
+      'titel': 'Besuch',
+      'saetze': [
+        {'text': 'Besuch kommt am ersten Sonntag im Monat.'},
+        {'text': '|Angehörige des Heeres| dürfen jederzeit herein.', 'fuer': 'soldat'},
+      ],
+    },
+    {
+      'titel': 'Krankheit',
+      'saetze': [
+        {'text': '|Was verordnet ist|, darf der Kranke behalten.', 'fuer': 'apfel'},
+        {'text': 'Geniest wird nach links.'},
+      ],
+    },
+    {
+      'titel': 'Speisen und Spiel',
+      'saetze': [
+        {'text': 'Speisen gibt es nur aus der Küche.', 'gegen': 'apfel'},
+        {'text': 'Spielzeug ist verboten.', 'gegen': 'soldat'},
+      ],
+    },
+    {
+      'titel': 'Wäsche',
+      'saetze': [
+        {'text': 'In den Koffer gehören höchstens zehn Paar Socken.', 'gegen': 'socken'},
+        {'text': '|Was jemand anhat|, wird nicht gezählt.', 'fuer': 'socken'},
+      ],
+    },
+  ],
+};
+
+const sprechstundeSzene = <String, Object?>{
+  'handgriff': 'sprechstunde',
+  'id': 'sprechstunde',
+  'titel': 'Patienten auf Ravensmoor',
+  'patienten': [
+    {'wer': 'silas', 'name': 'Silas', 'tut': 'husten', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'lunge', 'ist': 'regen', 'text': 'Das hört man deutlich.'}, {'wo': 'hand', 'ist': 'erde', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'lang', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'pell', 'name': 'Pell', 'tut': 'neigt', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'augen', 'ist': 'muede', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'leise', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'kerbe', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'constance', 'name': 'Lady Constance', 'tut': 'schlaefe', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'stirn', 'ist': 'gewitter', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'ok', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'perle', 'text': 'Das hört man deutlich.'}]},
+    {'wer': 'julian', 'name': 'Julian', 'tut': 'bauch', 'sagt': 'Mir fehlt nichts.', 'befunde': [{'wo': 'bauch', 'ist': 'rennen', 'text': 'Das hört man deutlich.'}, {'wo': 'herz', 'ist': 'galoppiert', 'text': 'Das hört man deutlich.'}, {'wo': 'ohr', 'ist': 'spitz', 'text': 'Das hört man deutlich.'}]},
+  ],
+  'kartei': [
+    {'text': 'Migräne, wenn es zu still ist.', 'wem': 'constance'},
+    {'text': 'Husten seit September.', 'wem': 'silas'},
+    {'text': 'Magenweh vor jedem Rennen. Danach auch.', 'wem': 'julian'},
+    {'text': 'Schläft kaum. Klagt nie.', 'wem': 'pell'},
+  ],
+};
+
+const herauslockenSzene = <String, Object?>{
+  'handgriff': 'herauslocken',
+  'id': 'herauslocken',
+  'titel': 'Elf Türen in zwanzig Minuten',
+  'von': '17:40',
+  'bis': '18:00',
+  'mittel': [
+    {'id': 'ofen', 'art': 'rufen', 'text': '„Ihr Ofen piept!“', 'wer': 'jette'},
+    {'id': 'klingel', 'art': 'klingel', 'text': 'Eine Fahrradklingel, die hakt'},
+    {'id': 'hund', 'art': 'bellen', 'text': 'Dreimal Bellen'},
+    {'id': 'brot', 'art': 'duft', 'was': 'brot', 'text': 'Frisches Brot'},
+    {'id': 'orgel', 'art': 'spielen', 'text': 'Eine Drehorgel'},
+    {'id': 'katze', 'art': 'miau', 'text': 'Zweimal Miau'},
+  ],
+  'tueren': [
+    {'wer': 'mandel', 'name': 'Frau Mandel', 'tut': 'backt', 'lockt': 'ofen', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'tietjen', 'name': 'Herr Tietjen', 'tut': 'schraubt', 'lockt': 'klingel', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'grabowski', 'name': 'Herr Grabowski', 'tut': 'blaettert', 'lockt': 'hund', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'lutz', 'name': 'Nachtschwester Lutz', 'tut': 'schlaeft', 'lockt': 'brot', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'walter', 'name': 'Walter', 'tut': 'tanzt', 'lockt': 'orgel', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'rieke', 'name': 'Rieke', 'tut': 'strickt', 'lockt': 'katze', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+  ],
+};
+
 const dirigierenSzene = <String, Object?>{
   'handgriff': 'dirigieren',
   'id': 'dirigieren',

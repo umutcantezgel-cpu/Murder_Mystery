@@ -6,6 +6,7 @@ import 'package:flutter/painting.dart' show Offset;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
+import '../handgriffe/bild/profile.dart' show risszeichen;
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
 import '../handgriffe/hausordnung_spiel.dart' show Zimmer;
@@ -172,6 +173,11 @@ class Werkstatt {
         'zustellen' => _zustellen(r, s, v),
         'nachstellen' => _nachstellen(r, s, v),
         'dirigieren' => _dirigieren(r, s, v),
+        'herauslocken' => _herauslocken(r, s, v),
+        'sprechstunde' => _sprechstunde(r, s, v),
+        'schlupfloch' => _schlupfloch(r, s, v),
+        'zauberwand' => _zauberwand(r, s, v),
+        'waescheleine' => _waescheleine(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
@@ -797,6 +803,196 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Vier bis acht Schattenrisse. Ab der dritten Stufe steht hinten etwas, und nach der Böe muss man noch wissen, bei wem.
+  Json _waescheleine(Rng r, int s, Json v) {
+    final n = const [4, 6, 4, 6, 8][s], merken = s > 1, wer = <Json>[], risse = <String>{};
+    for (final p in [...(v['leute']! as List).cast<Json>()]..shuffleMit(r)) {
+      if (wer.length < n && risse.add(risszeichen(LookDef.fromJson(p)))) wer.add(p);
+    }
+    List<Object?> aus(String k) => [...v[k]! as List]..shuffleMit(r);
+    final dank = aus(merken ? 'dank_merken' : 'dank'), nein = aus('nein'), hinten = aus('hinten'), hilfen = v[merken ? 'hilfen_merken' : 'hilfen']! as List;
+    return {
+      'auftrag': _t(v[merken ? 'merken' : 'auftrag']),
+      'zeit': r.pick(const ['tag', 'abend']),
+      if (merken) 'umdrehen': true,
+      'leute': [
+        for (final (i, p) in wer.indexed) {'wer': p['name'], 'name': p['name'], 'aussehen': p, 'dank': _t(dank[i % dank.length]! as List), 'nein': _t(nein[i % nein.length]! as List)},
+      ],
+      'bilder': [
+        for (final i in [for (var i = 0; i < n; i++) i]..shuffleMit(r)) {'wer': wer[i]['name'], if (merken) 'text': _t(hinten[i]! as List)},
+      ],
+      'hilfen': [for (final h in hilfen) _t(h as List)],
+      'ende': _t(r.pick(v[merken ? 'ende_merken' : 'ende']! as List)),
+    };
+  }
+
+  /// Zwei bis fünf Sprüche auf einer Wand, dazu Zeichen, die zu nichts gut sind. Kein Spruch braucht etwas, das ein anderer verändert, und je schwerer, desto weniger verrät das Heft.
+  Json _zauberwand(Rng r, int s, Json v) {
+    final alle = [...(v['sprueche']! as List).cast<Json>()]..shuffleMit(r), n = const [2, 3, 3, 4, 5][s], falsch = const [1, 1, 2, 2, 2][s];
+    final da = <String, bool>{}, bilder = <String>[], zeilen = <Json>[], regeln = <Json>[];
+    for (final x in alle) {
+      if (zeilen.length == n) break;
+      final z = (x['zeichen']! as String).split(','), bleibt = (x['bleibt']! as String).split(',').toSet();
+      if (z.any((k) => da.containsKey(k) && !(da[k]! && bleibt.contains(k)))) continue;
+      final neu = [for (final k in z) if (!da.containsKey(k)) k];
+      bilder.addAll(neu);
+      for (final k in z) {
+        da[k] = bleibt.contains(k);
+      }
+      zeilen.add({'bilder': x['bilder'], 'text': _t(x['text']! as List), if (s > 1) 'zeigt': s < 4 ? 1 : 0});
+      for (final g in (x['regeln']! as List).cast<Json>()) {
+        regeln.add({
+          ...g,
+          if (g['zeile'] != null) 'zeile': zeilen.length,
+          'texte': [for (final t in g['texte']! as List) {'text': _t(t as List)}],
+        });
+      }
+    }
+    final sonst = (v['sonst']! as Map).cast<String, List<dynamic>>(), frei = [for (final k in sonst.keys) if (!da.containsKey(k)) k]..shuffleMit(r);
+    bilder
+      ..addAll(frei.take(falsch))
+      ..shuffleMit(r);
+    final je = bilder.length > 16 ? 5 : bilder.length < 7 ? 3 : 4, wieviele = <String, int>{};
+    return {
+      'zeilen': zeilen,
+      'regeln': regeln,
+      'zeichen': [
+        for (final (i, k) in bilder.indexed)
+          {
+            'id': (wieviele[k] = (wieviele[k] ?? 0) + 1) == 1 ? k : '$k${wieviele[k]}',
+            'bild': k,
+            'reihe': i ~/ je,
+            if (!da.containsKey(k)) 'text': _t(sonst[k]!),
+          },
+      ],
+      'stumm': [for (final x in [...(v['stumm']! as List)]..shuffleMit(r)) {'text': _t(x as List)}],
+    };
+  }
+
+  /// Drei bis sechs Stücke. Ihre Vorschriften verteilen sich auf höchstens sechs Kapitel, und auf keiner Seite stehen mehr als drei Sätze.
+  Json _schlupfloch(Rng r, int s, Json v) {
+    final alle = [...(v['sachen']! as List).cast<Json>()], n = const [3, 3, 4, 5, 6][s];
+    final seiten = <String, List<Json>>{}, sachen = <Json>[];
+    for (var versuch = 0; versuch < 90 && sachen.length < n; versuch++) {
+      final weit = math.min(6, const [4, 5, 5, 6, 6][s] + versuch ~/ 20);
+      alle.shuffleMit(r);
+      seiten.clear();
+      sachen.clear();
+      for (final x in alle) {
+        if (sachen.length == n) break;
+        final [vk as String, vt as List] = x['verbot']! as List;
+        final [lk as String, lt as List] = x['loch']! as List;
+        if ({...seiten.keys, vk, lk}.length > weit || (seiten[vk]?.length ?? 0) > 2 || (seiten[lk]?.length ?? 0) > 2) continue;
+        final id = x['bild']! as String;
+        (seiten[vk] ??= []).add({'text': _t(vt), 'gegen': id});
+        (seiten[lk] ??= []).add({'text': _t(lt), 'fuer': id});
+        sachen.add({
+          'id': id,
+          'bild': id,
+          for (final k in const ['name', 'vorher', 'nachher', 'sagt', 'gut']) k: _t(x[k]! as List),
+        });
+      }
+    }
+    // Wo nur ein Satz steht, kommen welche dazu, die zu nichts gut sind.
+    final fueller = (v['fueller']! as Map).cast<String, List<dynamic>>(), kapitel = (v['kapitel']! as Map).cast<String, List<dynamic>>();
+    for (final MapEntry(key: k, value: saetze) in seiten.entries) {
+      final mehr = [...fueller[k]!]..shuffleMit(r), soll = s < 2 ? 2 : 3;
+      while (saetze.length < soll && mehr.isNotEmpty) {
+        saetze.add({'text': _t(mehr.removeLast() as List)});
+      }
+      saetze.shuffleMit(r);
+    }
+    final leute = (v['leute']! as List).cast<Json>();
+    return {
+      'aussehen': {...r.pick(leute), 'hat': 'cap', 'headColor': '#26384c', 'coat': '#39506b'}..remove('name'),
+      'band': _t(r.pick(v['band']! as List) as List),
+      'verboten': _t(r.pick(v['verboten']! as List) as List),
+      'nein': [for (final x in [...(v['nein']! as List)]..shuffleMit(r)) {'text': _t(x as List)}],
+      'sachen': sachen,
+      'seiten': [
+        for (final (titel, saetze) in [for (final e in seiten.entries) (_t(kapitel[e.key]!), e.value)]..sort((a, b) => a.$1.compareTo(b.$1))) {'titel': titel, 'saetze': saetze},
+      ],
+    };
+  }
+
+  /// Auf den leichten Stufen hat jeder etwas ganz Eigenes. Weiter oben teilen sich immer mehrere dasselbe, und erst zwei Befunde zusammen passen auf eine Karte.
+  Json _sprechstunde(Rng r, int s, Json v) {
+    final faelle = (v['faelle']! as Map).cast<String, Map<dynamic, dynamic>>(), leute = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r), gruesse = [...(v['gruss']! as List)]..shuffleMit(r);
+    final n = const [3, 4, 5, 4, 6][s], orte = [...faelle.keys]..shuffleMit(r);
+    Json fall(String o, String a) => (faelle[o]![a]! as Map).cast<String, Object?>();
+    List<String> krank(String o) => [
+      for (final a in faelle[o]!.keys.cast<String>())
+        if (fall(o, a)['karte'] != null) a,
+    ]..shuffleMit(r);
+    // Je Patient, was ihm fehlt: Ort und Art.
+    final fehlt = <List<(String, String)>>[];
+    if (s < 3) {
+      final alle = [for (final o in orte) for (final a in krank(o)) (o, a)]..shuffleMit(r);
+      for (final f in alle.take(n)) {
+        fehlt.add([f]);
+      }
+    } else {
+      final reich = [...orte.where((o) => krank(o).length > 2)], o1 = reich[0], o2 = reich[1], a1 = krank(o1).take(n ~/ 2).toList(), a2 = krank(o2).take(2).toList();
+      for (final a in a1) {
+        for (final b in a2) {
+          fehlt.add([(o1, a), (o2, b)]);
+        }
+      }
+      fehlt.shuffleMit(r);
+    }
+    final karten = [for (var i = 0; i < n; i++) i]..shuffleMit(r);
+    return {
+      'patienten': [
+        for (final (i, f) in fehlt.indexed)
+          {
+            'wer': 'p$i',
+            'name': leute[i]['name'],
+            'aussehen': {...leute[i]}..remove('name'),
+            // Wer sich leicht verrät, tut es nur auf den ersten Stufen.
+            if (s < 3) 'tut': ?fall(f.first.$1, f.first.$2)['tut'],
+            'sagt': _t(gruesse[i % gruesse.length] as List),
+            'befunde': [
+              for (final (o, a) in [
+                ...f,
+                for (final o in [...orte.where((o) => !f.any((x) => x.$1 == o))]..shuffleMit(r)) (o, o == 'ohr' ? 'rund' : 'ok'),
+              ].take(3).toList()..shuffleMit(r))
+                {'wo': o, 'ist': a, 'text': _t(fall(o, a)['text']! as List)},
+            ],
+          },
+      ],
+      'kartei': [
+        for (final i in karten) {'wem': 'p$i', 'text': [for (final (o, a) in fehlt[i]) _t(fall(o, a)['karte']! as List)].join(' ')},
+      ],
+    };
+  }
+
+  /// Drei bis sechs Türen, höchstens sechs Karten, und auf den leichten Stufen liegt keine zu viel dabei.
+  Json _herauslocken(Rng r, int s, Json v) {
+    final alle = (v['faelle']! as Map).cast<String, Json>(), wahl = [...alle.keys]..shuffleMit(r), leute = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final n = const [3, 4, 4, 5, 6][s], karten = wahl.take(const [3, 4, 5, 6, 6][s]).toList()..shuffleMit(r), um = 60 * (16 + r.nextInt(3)) + 40;
+    Json ohneName(Json p) => {...p}..remove('name');
+    String uhr(int m) => '${m ~/ 60}:${'${m % 60}'.padLeft(2, '0')}';
+    return {
+      'von': uhr(um),
+      'bis': uhr(um + 20),
+      if (r.nextInt(2) == 0) 'wetter': 'schnee',
+      'mittel': [
+        for (final k in karten) {'id': k, 'art': alle[k]!['art'], 'was': ?alle[k]!['was'], 'text': _t(alle[k]!['karte']! as List)},
+      ],
+      'tueren': [
+        for (final (i, k) in wahl.take(n).indexed)
+          {
+            'name': leute[i]['name'],
+            // Schach spielt man zu zweit.
+            'aussehen': k == 'schach' ? [ohneName(leute[i]), ohneName(leute.last)] : ohneName(leute[i]),
+            'tut': k,
+            'lockt': k,
+            for (final f in const ['lausch', 'kommt', 'nein']) f: _t(alle[k]![f]! as List),
+          },
+      ],
+    };
+  }
+
   /// Zwei bis fünf Fragen an einen Chor, der nur mit Liedern antwortet. Ab Stufe vier fehlen die Titel, bis man ein Lied gehört hat.
   Json _dirigieren(Rng r, int s, Json v) {
     final alle = (v['lieder']! as Map).cast<String, Json>(), wahl = [...alle.keys]..shuffleMit(r);

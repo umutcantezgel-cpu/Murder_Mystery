@@ -403,35 +403,108 @@ Du hast alles aufgeschrieben, was er gesagt hat. Du schreibst immer alles auf. L
 +griff blaettern raetsel=r_viermal gibt=f_viermal
 # Zurückblättern, bis zum Anfang der Nacht
 = Leaf back to the beginning of the night
-@raetsel r_viermal art=zuordnen
+@raetsel r_viermal art=handgriff
 # Viermal
 = Four times
-Links steht, was Frank gesagt hat. Rechts steht, was du stattdessen getan hast. Es ist deine Handschrift.
-= On the left is what Frank said. On the right is what you did instead. It is your handwriting.
-+links
-„Wollen Sie mich nicht noch etwas fragen?“
-= “Isn’t there something else you want to ask me?”
-„Wollen Sie mich etwas fragen?“
-= “Is there something you want to ask me?”
-„Fragen Sie mich, Lenz. Jetzt. Ich antworte Ihnen.“
-= “Ask me, Lenz. Now. I’ll answer you.”
-„Sie haben heute Nacht jeden etwas gefragt. Einen nicht.“
-= “You’ve asked everybody something tonight. All but one.”
-+rechts
-„Später“ gesagt. Er sah enttäuscht aus. Einbildung, notiert.
-= Said “Later”. He looked disappointed. Imagination, noted.
-Ihm etwas Gutes versprochen und es für dich behalten.
-= Promised him something good and kept it to yourself.
-Den Texaner vorgezogen. Wer lügt, kommt zuerst.
-= Took the Texan first. The one who is lying goes first.
-Dich nach einem Teller umgedreht.
-= Turned round because of a plate.
+Es ist deine Handschrift. Wohin hast du gesehen, jedes Mal, wenn er etwas gesagt hat?
+= It is your handwriting. Where were you looking, every time he said something?
 ? Das erste Mal war unter dem Vordach, kurz nach dem Fund. Du hast nur ein Wort geantwortet.
 = The first time was under the canopy, shortly after the discovery. You answered with a single word.
 ? Beim dritten Mal lag das Fax auf dem Geländer, und du hattest es mit Dale eilig.
 = The third time the fax was lying on the railing, and you were in a hurry to get to Dale.
 ! Viermal in einer Nacht. Er hat die Tür jedes Mal selbst aufgemacht und daneben gewartet. Und du hast ihm jedes Mal Kaffee gebracht.
 = Four times in one night. Every time he opened the door himself and waited beside it. And every time you brought him coffee.
+$ handgriff: "zurueckblaettern"
+$ wer: "frank"
++heute
+Frank sagt: viermal. Wann?
+= Frank says: four times. When?
++anfang
+Es steht alles da drin. Zieh die Seite von vorhin über die Spirale zu dir herunter.
+= It is all in there. Pull the page from earlier down towards you over the spiral.
++suche
+Das bist du. Wohin hast du gesehen, als er das sagte? Dreh dir den Kopf.
+= That is you. Where were you looking when he said that? Turn your own head.
++ziehe
+Und jetzt zu ihm. Du wirst dich wehren. Zieh trotzdem.
+= And now to him. You will resist. Pull anyway.
++nicht
+Nein. Genau dorthin hast du nicht gesehen.
+= No. That is exactly where you did not look.
++blatt theke
+# Zum vierten Mal
+= The fourth time
+Sie haben heute Nacht jeden etwas gefragt, Lenz. Auf Ihre Art. Einen nicht.
+= You’ve asked everybody something tonight, Lenz. In your own way. All but one.
+? Dich nach einem Teller umgedreht.
+= Turned round because of a plate.
+! Er hat dir seine Tasse hingeschoben und gewartet. Der Trick ist eigentlich von dir.
+= He pushed his cup across to you and waited. That trick is actually yours.
++hingesehen teller
+Ein Teller. Er ist nicht einmal zerbrochen.
+= A plate. It did not even break.
+Er klappert noch einmal. Teller sind so.
+= It rattles again. Plates are like that.
++auchda fenster
+Der Sturm. Den siehst du seit Stunden nicht mehr.
+= The storm. You stopped seeing it hours ago.
++auchda tasse
+Seine Tasse. Er hat sie dir hingeschoben. Dir ist nichts dazu eingefallen.
+= His cup. He had pushed it across to you. Nothing about it occurred to you.
++blatt becken
+# Zum dritten Mal
+= The third time
+Fragen Sie mich, Lenz. Jetzt. Ich antworte Ihnen.
+= Ask me, Lenz. Now. I’ll answer you.
+? Den Texaner vorgezogen. Wer lügt, kommt zuerst.
+= Took the Texan first. The one who is lying goes first.
+! Der Regen lief ihm über das Gesicht. Er hat ihn nicht weggewischt. Unter dem Dach war Platz.
+= The rain was running down his face. He did not wipe it away. There was room under the roof.
++hingesehen stiefel
+Nasse Cowboystiefel. Die wären später auch noch nass gewesen.
+= Wet cowboy boots. They would still have been wet later.
++auchda fax
+Das Fax. Er hat es nicht gelesen. Er kannte es schon.
+= The fax. He did not read it. He knew it already.
++auchda becken
+Das Becken läuft langsam über. Verdächtig macht es das nicht.
+= The pool is slowly overflowing. That does not make it a suspect.
++blatt boe
+# Zum zweiten Mal
+= The second time
+Wollen Sie mich etwas fragen?
+= Is there something you want to ask me?
+? Ihm etwas Gutes versprochen und es für dich behalten.
+= Promised him something good and kept it to yourself.
+! Er hatte aufgehört zu summen. Der Regen lief ihm in den Kragen, und er hat gewartet.
+= He had stopped humming. The rain was running down his collar, and he waited.
++hingesehen tasche
+Die gute Nachricht in deiner Tasche. Sie hätte zwischen zwei Böen gepasst.
+= The good news in your pocket. It would have fitted between two gusts.
++auchda tuer
+Hinter der Tür lag Lucky. Der hatte es nicht mehr eilig.
+= Lucky was lying behind that door. He was no longer in a hurry.
++auchda palme
+Die Palme verbeugt sich. Das tut sie bei jedem Wind.
+= The palm tree is taking a bow. It does that for any wind.
++blatt vordach
+# Zum ersten Mal
+= The first time
+Wollen Sie mich nicht noch etwas fragen?
+= Isn’t there something else you want to ask me?
+? „Später“ gesagt. Er sah enttäuscht aus. Einbildung, notiert.
+= Said “Later”. He looked disappointed. Imagination, noted.
+! Er hat nicht auf das Becken gesehen. Er hat dich angesehen und schon Luft geholt.
+= He was not looking at the pool. He was looking at you, and he had already taken a breath.
++hingesehen block
+Dieser Block hier. Du hast seinen Satz aufgeschrieben und ihn dabei verpasst.
+= This very pad. You wrote his sentence down and missed him while you did.
++auchda becken
+Der Regen klatscht auf das Becken. Er klatscht für alles.
+= The rain is applauding the pool. It applauds everything.
++auchda tassen
+Zwei Tassen. So weit hast du mitgedacht.
+= Two cups. You had thought that far.
 @fakt f_viermal gedanke
 # Viermal „Später“
 = “Later”, four times

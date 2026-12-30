@@ -1774,11 +1774,9 @@
   },
   {
    "id": "r_patienten",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Patienten auf Ravensmoor",
-   "text": [
-    "Doktor Marsh hat die Namen weggelassen. Wer ist wer?"
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit denen an, die man am Regen, an den Rennen und an der Butter erkennt.",
     "Lord Edmund steigt Treppen. Und wer klagt in diesem Haus nie?"
@@ -1786,22 +1784,178 @@
    "geloest": [
     "Beim letzten bleibst du hängen. Dieselben Ohren wie der Erste. Der Erste ist Lord Edmund."
    ],
-   "links": [
-    "„Herz schwach. Soll keine Treppen steigen. Steigt Treppen.“",
-    "„Migräne, wenn es zu still ist.“",
-    "„Husten seit September. Sagt, der Regen sei schuld. Steht im Regen.“",
-    "„Magenweh vor jedem Rennen. Danach auch.“",
-    "„Verbrennung am Daumen. Behandelt sie selbst mit Butter. Leider.“",
-    "„Schläft kaum. Klagt nie. Hat dieselben Ohren wie der Erste. Ich sage nichts.“"
-   ],
-   "rechts": [
-    "Lord Edmund",
-    "Lady Constance",
-    "Silas",
-    "Julian",
-    "Mrs Hobbs",
-    "Pell"
-   ]
+   "szene": {
+    "titel": "Patienten auf Ravensmoor",
+    "auftrag": "Doktor Marsh hat die Namen weggelassen. Wer ist wer?",
+    "handgriff": "sprechstunde",
+    "patienten": [
+     {
+      "wer": "gaertner",
+      "name": "Silas",
+      "tut": "husten",
+      "sagt": "Es ist der Regen. Es ist immer der Regen.",
+      "befunde": [
+       {
+        "wo": "lunge",
+        "ist": "regen",
+        "text": "Es pfeift, und es tropft. Diese Lunge hat ihr eigenes Wetter."
+       },
+       {
+        "wo": "hand",
+        "ist": "erde",
+        "text": "Erde unter jedem Nagel. Andere bringen Blumen mit."
+       },
+       {
+        "wo": "ohr",
+        "ist": "lang",
+        "text": "Ein langes Ohr, ein wenig nass."
+       }
+      ]
+     },
+     {
+      "wer": "butler",
+      "name": "Pell",
+      "tut": "neigt",
+      "sagt": "Mir fehlt nichts, danke. Und Ihnen?",
+      "befunde": [
+       {
+        "wo": "augen",
+        "ist": "muede",
+        "text": "Drei Nächte Schatten unter den Augen. Geblinzelt wird nur, wenn es niemand sieht."
+       },
+       {
+        "wo": "herz",
+        "ist": "leise",
+        "text": "Das Herz schlägt ganz leise. Es will niemanden stören."
+       },
+       {
+        "wo": "ohr",
+        "ist": "kerbe",
+        "text": "Ein stattliches Ohr, oben mit einer kleinen Kerbe. So eins vergisst man nicht."
+       }
+      ]
+     },
+     {
+      "wer": "witwe",
+      "name": "Lady Constance",
+      "tut": "schlaefe",
+      "sagt": "Sprechen Sie ruhig weiter. Nur nicht schweigen.",
+      "befunde": [
+       {
+        "wo": "stirn",
+        "ist": "gewitter",
+        "text": "Kaum ist es still, zieht hinter der Stirn ein Gewitter auf."
+       },
+       {
+        "wo": "herz",
+        "ist": "ok",
+        "text": "Das Herz schlägt pünktlich und in guter Haltung."
+       },
+       {
+        "wo": "ohr",
+        "ist": "perle",
+        "text": "Ein kleines Ohr mit einer Perle. Es wartet darauf, dass jemand etwas sagt."
+       }
+      ]
+     },
+     {
+      "wer": "neffe",
+      "name": "Julian",
+      "tut": "bauch",
+      "sagt": "Kann das schnell gehen? Um drei laufen die Pferde.",
+      "befunde": [
+       {
+        "wo": "bauch",
+        "ist": "rennen",
+        "text": "Im Magen läuft ein Rennen. Das eigene Pferd ist nicht vorn."
+       },
+       {
+        "wo": "herz",
+        "ist": "galoppiert",
+        "text": "Das Herz galoppiert mit. Es hat auf einen Außenseiter gesetzt."
+       },
+       {
+        "wo": "ohr",
+        "ist": "spitz",
+        "text": "Ein spitzes Ohr. Es horcht nach den Ergebnissen."
+       }
+      ]
+     },
+     {
+      "wer": "edmund",
+      "name": "Lord Edmund",
+      "tut": "neigt",
+      "sagt": "Treppen? Ich sehe hier keine Treppen.",
+      "befunde": [
+       {
+        "wo": "herz",
+        "ist": "stolpert",
+        "text": "Bumm, bumm, und dann eine Pause. Ungefähr so lang wie ein Treppenabsatz."
+       },
+       {
+        "wo": "lunge",
+        "ist": "ok",
+        "text": "So atmet jemand, der ganz bestimmt nicht gerade im zweiten Stock war."
+       },
+       {
+        "wo": "ohr",
+        "ist": "kerbe",
+        "text": "Ein stattliches Ohr, oben mit einer kleinen Kerbe. So eins vergisst man nicht."
+       }
+      ]
+     },
+     {
+      "wer": "koechin",
+      "name": "Mrs Hobbs",
+      "tut": "lacht",
+      "sagt": "Ach was. Da kommt Butter drauf.",
+      "befunde": [
+       {
+        "wo": "hand",
+        "ist": "butter",
+        "text": "Eine Blase am Daumen. Sie glänzt, und sie riecht nach Frühstück."
+       },
+       {
+        "wo": "bauch",
+        "ist": "ok",
+        "text": "Dieser Magen schläft wie ein Baby. Er kennt die Köchin."
+       },
+       {
+        "wo": "ohr",
+        "ist": "rund",
+        "text": "Ein rundes Ohr. Es hört jeden Topf."
+       }
+      ]
+     }
+    ],
+    "kartei": [
+     {
+      "wem": "edmund",
+      "text": "Herz schwach. Soll keine Treppen steigen. Steigt Treppen."
+     },
+     {
+      "wem": "witwe",
+      "text": "Migräne, wenn es zu still ist."
+     },
+     {
+      "wem": "gaertner",
+      "text": "Husten seit September. Sagt, der Regen sei schuld. Steht im Regen."
+     },
+     {
+      "wem": "neffe",
+      "text": "Magenweh vor jedem Rennen. Danach auch."
+     },
+     {
+      "wem": "koechin",
+      "text": "Verbrennung am Daumen. Behandelt sie selbst mit Butter. Leider."
+     },
+     {
+      "wem": "butler",
+      "text": "Schläft kaum. Klagt nie. Hat dieselben Ohren wie der Erste. Ich sage nichts."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_seiten",

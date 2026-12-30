@@ -27400,6 +27400,156 @@ class LDe extends L {
       'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
 
   @override
+  String get handgriff_zurueckblaettern_auftrag =>
+      'Blättere zurück und dreh dir selbst den Kopf.';
+
+  @override
+  String get handgriff_zurueckblaettern_anfang =>
+      'Zieh die vorige Seite über die Spirale zu dir herunter.';
+
+  @override
+  String get handgriff_zurueckblaettern_suche =>
+      'Das bist du. Wohin hast du damals gesehen? Dreh dir den Kopf.';
+
+  @override
+  String get handgriff_zurueckblaettern_ziehe =>
+      'Und jetzt dorthin, wo jemand gewartet hat. Du wirst dich wehren.';
+
+  @override
+  String get handgriff_zurueckblaettern_nicht =>
+      'Nein. Genau dorthin hast du nicht gesehen.';
+
+  @override
+  String get handgriff_zurueckblaettern_weiter => 'Und noch eine Seite zurück.';
+
+  @override
+  String get handgriff_waescheleine_auftrag =>
+      'Häng jedes Bild vor das richtige Zelt.';
+
+  @override
+  String get handgriff_waescheleine_anfang =>
+      'Der Wind war gründlich. Zieh ein Bild aus dem Sand und häng es auf.';
+
+  @override
+  String get handgriff_waescheleine_wind =>
+      'Der Wind dreht sie immer nur halb. Tipp ein Bild an und dreh es ganz herum.';
+
+  @override
+  String get handgriff_waescheleine_boe =>
+      'Eine Böe! Jetzt liegen alle vor deinen Füßen, mit der Schrift nach oben.';
+
+  @override
+  String get handgriff_waescheleine_wieder =>
+      'Häng jedes wieder vor das richtige Zelt. Wer nicht sicher ist, tippt noch einmal darauf und sieht nach, wer es ist.';
+
+  @override
+  String get handgriff_waescheleine_nein => 'Das ist jemand anderes.';
+
+  @override
+  String get handgriff_zauberwand_auftrag =>
+      'Die Wand spielt mit. Finde heraus, was zusammengehört.';
+
+  @override
+  String get handgriff_zauberwand_anfang =>
+      'Zieh ein Zeichen auf ein anderes und sieh, was passiert.';
+
+  @override
+  String get handgriff_zauberwand_nichts => 'Nichts. Nicht einmal Staub.';
+
+  @override
+  String get handgriff_zauberwand_tipp =>
+      'Die beiden, die leuchten, gehören zusammen.';
+
+  @override
+  String get handgriff_zauberwand_tippen =>
+      'Tipp auf das Zeichen, das leuchtet.';
+
+  @override
+  String get handgriff_schlupfloch_auftrag =>
+      'Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.';
+
+  @override
+  String get handgriff_schlupfloch_anfang =>
+      'Blättere durch das Buch, und zieh das Stück auf einen Satz, der es erlaubt.';
+
+  @override
+  String get handgriff_schlupfloch_verboten =>
+      'Genau hier steht, dass es verboten ist.';
+
+  @override
+  String get handgriff_schlupfloch_dicht => 'Dieser Satz hält dicht.';
+
+  @override
+  String get handgriff_schlupfloch_tipp1 =>
+      'Auf dieser Seite ist eine Stelle ziemlich dünn.';
+
+  @override
+  String get handgriff_schlupfloch_tipp2 => 'Genau dort. Wirf!';
+
+  @override
+  String get handgriff_sprechstunde_auftrag =>
+      'Hör und schau genau hin. Jeder bekommt seine Karte.';
+
+  @override
+  String get handgriff_sprechstunde_anfang =>
+      'Tipp auf einen Ring, oder zieh Hörrohr und Lupe dorthin.';
+
+  @override
+  String get handgriff_sprechstunde_heften => 'Passt!';
+
+  @override
+  String get handgriff_sprechstunde_falsch =>
+      'Das passt nicht. Hör noch einmal hin.';
+
+  @override
+  String get handgriff_sprechstunde_vergeben =>
+      'Hier hängt schon eine Karte. Bitte den Nächsten herein.';
+
+  @override
+  String get handgriff_sprechstunde_nichts =>
+      'Damit gibt es hier nichts zu finden.';
+
+  @override
+  String get handgriff_sprechstunde_tipp =>
+      'Wer da oben leuchtet, gehört zu dieser Karte.';
+
+  @override
+  String get handgriff_herauslocken_auftrag =>
+      'Hol alle vor die Tür. Horch zuerst, was drinnen los ist.';
+
+  @override
+  String get handgriff_herauslocken_anfang =>
+      'Tipp eine Tür an und horch. Dann such unten aus, was dort hilft.';
+
+  @override
+  String get handgriff_herauslocken_tuer => 'Und jetzt vor welche Tür?';
+
+  @override
+  String get handgriff_herauslocken_halten =>
+      'Halt gedrückt, bis der Balken voll ist.';
+
+  @override
+  String get handgriff_herauslocken_tippen =>
+      'Tipp es an. Einmal reicht selten.';
+
+  @override
+  String get handgriff_herauslocken_wedeln =>
+      'Wedel damit hin und her, bis es durchs Schlüsselloch zieht.';
+
+  @override
+  String get handgriff_herauslocken_leise =>
+      'Das hört drinnen keiner. Länger halten!';
+
+  @override
+  String get handgriff_herauslocken_dreimal => 'Genau dreimal muss es sein.';
+
+  @override
+  String get handgriff_herauslocken_zweimal => 'Genau zweimal muss es sein.';
+
+  @override
+  String get handgriff_herauslocken_tipp => 'Was da leuchtet, gehört zusammen.';
+
+  @override
   String get handgriff_dirigieren_auftrag =>
       'Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.';
 
