@@ -152,6 +152,7 @@ class Schicht extends ChangeNotifier {
   }
 
   void vergeht(double dt) {
+    if (_weggeraeumt) return;
     _t += dt;
     _spruchSeit += dt;
     if (spruch case final s? when _spruchSeit > (s.ruf ? 2.4 : 2.6 + s.text.length * 0.05)) {
@@ -173,6 +174,17 @@ class Schicht extends ChangeNotifier {
 
   /// Wie lange dieses Zimmer schon dauert, Pausen nicht gerechnet.
   double get dauer => _t;
+
+  /// Die Uhr der Bühne kann noch einmal ticken, nachdem das Zimmer schon weggeräumt ist.
+  bool _weggeraeumt = false;
+  @override
+  void dispose() {
+    _weggeraeumt = true;
+    super.dispose();
+  }
+
+  @override
+  void notifyListeners() => _weggeraeumt ? null : super.notifyListeners();
 
   void pausiere(bool an) => tisch().allein ? null : winke(['pause', an ? 1 : 0]);
 }
