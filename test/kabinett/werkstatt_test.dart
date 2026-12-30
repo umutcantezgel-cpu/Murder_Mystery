@@ -24,6 +24,8 @@ import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
+import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
+import 'package:mordakte/handgriffe/laufweg_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
 import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
@@ -320,6 +322,49 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, saat, szene) in alle('laufweg')) {
+      final s = LaufwegSpiel(szene), grund = '$stufe $saat';
+      expect(s.tueren, hasLength(const [2, 3, 3, 4, 5][stufe - 1]), reason: grund);
+      expect([for (final x in s.tueren) for (final y in s.tueren) if (s.suche(x, y) != null) (x.nr, y.nr)], hasLength(1), reason: 'Es klingt nur von einer Tür zu einer anderen so. $grund');
+      final (a, _, hin, heim) = s.loesung!;
+      s.beginne(a);
+      for (final f in [...hin.skip(1), ...heim.skip(1)]) {
+        expect(s.geh(f), isNotNull, reason: grund);
+      }
+      expect(s.geschafft && s.fehler == 0, isTrue, reason: grund);
+      final t = LaufwegSpiel(szene);
+      for (var i = 0; i < 3; i++) {
+        t.tipp();
+      }
+      for (var i = 0; i < 900 && !t.fertig; i++) {
+        t.schritt(0.05, (_) {});
+      }
+      expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('hausordnung')) {
+      final s = HausordnungSpiel(szene), grund = '$stufe $saat';
+      expect(s.gesucht, hasLength(const [1, 2, 2, 3, 4][stufe - 1]), reason: grund);
+      expect(s.gewuenscht, hasLength(s.gesucht.length), reason: 'Zu jedem Ding gilt genau eine Regel. $grund');
+      expect({for (final r in s.regeln) r.nr}, hasLength(s.regeln.length), reason: grund);
+      for (final r in s.regeln) {
+        expect(r.fragen, hasLength(r.beweise.length), reason: grund);
+        expect(r.beweise.every((b) => s.zimmer.da.contains(Zimmer.zeichen[b.$1])), isTrue, reason: 'Alles ist im Zimmer zu sehen. $grund ${r.nr}');
+        expect(r.ding == null || s.sehen.containsKey(r.ding), isTrue, reason: grund);
+      }
+      for (final r in [...s.gesucht]) {
+        s.lege(r, r.ding);
+        while (s.offen == r) {
+          s.zeige(Zimmer.zeichen[s.frage]!);
+        }
+        expect(r.erlaubt, isTrue, reason: grund);
+      }
+      expect(s.geschafft && s.fehler == 0, isTrue, reason: grund);
+      final t = HausordnungSpiel(szene);
+      for (var i = 0; i < 60 && !t.geschafft; i++) {
+        t.tipp();
+      }
+      expect(t.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, saat, szene) in alle('handyfoto')) {
       final s = HandyfotoSpiel(szene), grund = '$stufe $saat';

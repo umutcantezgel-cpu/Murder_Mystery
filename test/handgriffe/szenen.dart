@@ -1129,6 +1129,48 @@ const handyfotoSzene = <String, Object?>{
   ],
 };
 
+const hausordnungSzene = <String, Object?>{
+  'handgriff': 'hausordnung',
+  'id': 'hausordnung',
+  'titel': 'Paragrafenreiten',
+  'auftrag': 'Drei Genehmigungen, bitte.',
+  'wer': 'schneider',
+  'anfang': 'Der Stempel ist frisch.',
+  'wirkt': true,
+  'zimmer': {'himmel': 'regen', 'zug': true, 'uhr': '12:20', 'tag': 2, 'grad': 6, 'durst': true, 'tropft': true},
+  'sehen': {'fenster': 'Es regnet.', 'streifen': 'Er flattert.', 'uhr': 'Mittag.', 'kalender': 'Dienstag.'},
+  'regeln': [
+    {'nr': 4, 'text': 'Vier: Bei Nacht ist das Licht zu löschen.', 'ding': 'lampe', 'wenn': 'nacht', 'fragen': ['Ist denn Nacht?'], 'gut': 'Gut.'},
+    {'nr': 11, 'text': 'Elf: Bei Regen ist das Licht zu löschen. Es spiegelt sonst.', 'ding': 'lampe', 'wenn': 'regen', 'fragen': ['Regnet es denn?'], 'gut': 'Es regnet. Genehmigt.'},
+    {'nr': 17, 'text': 'Siebzehn: Bei Zugluft ist der Vorhang zu schließen, nur nicht am Sonntag.', 'ding': 'vorhang', 'wenn': 'zug', 'ausser': 'sonntag', 'fragen': ['Zieht es denn?', 'Und ist auch wirklich nicht Sonntag?'], 'gut': 'Genehmigt.'},
+    {'nr': 23, 'text': 'Dreiundzwanzig: Zur Mittagszeit schweigt das Radio.', 'ding': 'radio', 'wenn': 'mittag', 'fragen': ['Ist denn Mittag?'], 'gut': 'Mahlzeit.'},
+    {'nr': 30, 'text': 'Dreißig: Bei Kälte darf der Ofen brennen.', 'ding': 'ofen', 'wenn': 'kaelte', 'nebenbei': true, 'fragen': ['Ist es denn kalt?'], 'gut': 'Brr.'},
+    {'nr': 41, 'text': 'Einundvierzig: Suppe ist kein Geschenk.', 'nein': 'Haben Sie Suppe dabei?'},
+  ],
+};
+
+const laufwegSzene = <String, Object?>{
+  'handgriff': 'laufweg',
+  'id': 'laufweg',
+  'titel': 'Wer schlich zum Klavier?',
+  'auftrag': 'Klopf den Weg nach.',
+  'person': 'schneider',
+  'boden': ['.1.2.', 'sspp.', 'sspdT', 'stt.w', 'g.3.K'],
+  'ziel': [2, 2],
+  'gehoert': 'ppp|ptt',
+  'auch': [1],
+  'tueren': [
+    {'nr': 1, 'name': 'Küche'},
+    {'nr': 2, 'name': 'Salon'},
+    {'nr': 3, 'name': 'Garten'},
+  ],
+  'wege': [
+    {'von': 1, 'nach': 1, 'klang': 'spp|pps', 'text': 'Aus der Küche klingt es nach Fliesen.'},
+    {'von': 2, 'nach': 3, 'text': 'Vom Salon in den Garten.'},
+  ],
+  'fehlt': 'Und aus der Küche?',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

@@ -140,6 +140,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
         if zeichen == '!' and teil.typ == 'bild' and any(w == 'handgriff' and 'comic' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn das Bild noch nicht dran ist
+        if zeichen == '?' and teil.typ == 'regel' and any(w == 'handgriff' and 'hausordnung' in t for _, w, t in b.texte):
+            return teil  # was der Wachdienst zu jeder Bedingung fragt
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'souffleur' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man diese Karte an der falschen Stelle flüstert
         if zeichen in '!?' and teil.typ == 'zeile' and any(w == 'handgriff' and 'dienst' in t for _, w, t in b.texte):
@@ -375,7 +377,7 @@ def handgriff(d, b, felder, kapitel):
                 e['bei'] = [int(x) for x in liste(t.werte['bei'])]
             szene.setdefault('gaeste' if t.typ == 'gast' else 'marken', []).append(e)
             continue
-        if t.typ == 'regel':
+        if t.typ == 'regel' and szene['handgriff'] != 'hausordnung':
             # `+regel neben=petersen,marlies`, darunter, wie es jemand sagt
             (art, wer), = t.werte.items()
             szene.setdefault('regeln', []).append({'art': art, 'wer': liste(wer), 'text': zeilen[0]})
@@ -730,6 +732,32 @@ def handgriff(d, b, felder, kapitel):
             # `+ding art=tasche von=34 bis=100 seltsam=ja` mit dem, was man dazu denkt. Ohne `seltsam` ist es gewöhnlich und steht nur im Weg.
             if t.typ == 'ding':
                 szene.setdefault('dinge', []).append({'art': t.werte['art'], 'text': zusammen(d, zeilen)} | {w: int(t.werte[w]) for w in ('von', 'bis') if w in t.werte} | ({'seltsam': True} if 'seltsam' in t.werte else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'regel', 'sehen', 'falschding', 'falschzeichen', 'stimmtnicht') and szene['handgriff'] == 'hausordnung':
+            # `+regel nr=17 ding=lampe wenn=tag` mit `# ` und der Regel, `? ` und der Frage zu jeder Bedingung, darunter, was beim Stempeln
+            # gesagt wird. Ohne `ding` gilt sie für nichts, und der Text sagt, warum. `+sehen art=uhr` ist, was man beim Ansehen denkt.
+            if t.typ == 'regel':
+                r = {'nr': int(t.werte['nr']), 'text': titel(t)} | {k: t.werte[k] for k in ('ding', 'wenn', 'ausser') if k in t.werte} | ({'nebenbei': True} if t.werte.get('nebenbei') == 'ja' else {})
+                if zeilen:
+                    r['gut' if 'ding' in r else 'nein'] = zusammen(d, zeilen)
+                if t.worte_text('?'):
+                    r['fragen'] = t.worte_text('?')
+                szene.setdefault('regeln', []).append(r)
+            elif t.typ == 'sehen':
+                szene.setdefault('sehen', {})[t.werte['art']] = zusammen(d, zeilen)
+            elif t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            else:
+                szene.setdefault(t.typ, []).append(zusammen(d, zeilen))
+            continue
+        if t.typ in ('anfang', 'tuer', 'weg', 'fehlt') and szene['handgriff'] == 'laufweg':
+            # `+tuer nr=1` mit `# ` und dem Schild, `+weg von=1 nach=1 klang=pp|pp` mit dem, was man zu diesem Weg denkt.
+            if t.typ == 'tuer':
+                szene.setdefault('tueren', []).append({'nr': int(t.werte['nr']), 'name': titel(t)})
+            elif t.typ == 'weg':
+                szene.setdefault('wege', []).append({'von': int(t.werte['von']), 'nach': int(t.werte['nach'])} | ({'klang': t.werte['klang']} if 'klang' in t.werte else {}) | {'text': zusammen(d, zeilen)})
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
@@ -1354,6 +1382,21 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `+ding` mit unbekannter oder doppelter `art`')
         if not 1 <= sum(y.get('seltsam', False) for y in x) <= 6 or any(y.get('seltsam') and y['art'] in ('gesicht', 'finger', 'umschlag', 'daumen') for y in x):
             raise Fehler(f'Zeile {b.nr}: Ein bis sechs Dinge sind `seltsam=ja`, nie `gesicht`, `finger`, `umschlag` oder `daumen`')
+    if szene['handgriff'] == 'hausordnung':
+        zeichen = {'tag': 'himmel', 'nacht': 'himmel', 'regen': 'himmel', 'zug': 'zug', 'mittag': 'uhr', 'sonntag': 'tag', 'kaelte': 'grad', 'durst': 'durst', 'tropft': 'tropft'}
+        z, x = szene['zimmer'], szene.get('regeln', [])
+        for r in x:
+            bed = [w for k in ('wenn', 'ausser') for w in r.get(k, '').split(',') if w]
+            if r.get('ding', 'lampe') not in ('lampe', 'vorhang', 'radio', 'ofen', 'fenster', 'tisch') or any(zeichen.get(w) not in z for w in bed) or len(r.get('fragen', [])) != len(bed) or (bed and 'ding' not in r):
+                raise Fehler(f'Zeile {b.nr}: Paragraf {r["nr"]}: unbekanntes `ding`, eine Bedingung, die man im `zimmer` nicht sieht, oder nicht zu jeder eine Frage')
+        if not 3 <= len(x) <= 10 or len({r['nr'] for r in x}) != len(x):
+            raise Fehler(f'Zeile {b.nr}: `hausordnung` braucht drei bis zehn `+regel` mit verschiedenen Nummern')
+    if szene['handgriff'] == 'laufweg':
+        x, t = szene['boden'], [y['nr'] for y in szene.get('tueren', [])]
+        if len({len(z) for z in x}) != 1 or not re.fullmatch(r'[ptsdwg.SFKTLCP0-9]+', ''.join(x)) or sorted(t) != sorted(int(z) for z in ''.join(x) if z.isdigit()) or t != list(range(1, len(t) + 1)):
+            raise Fehler(f'Zeile {b.nr}: `boden` braucht gleich lange Zeilen aus bekannten Zeichen, und zu jeder Ziffer eine `+tuer`, von 1 an')
+        if any(z.isdigit() for y in x[1:-1] for z in y) or not re.fullmatch(r'[ptsdwg.]*\|[ptsdwg.]*', szene['gehoert']) or x[szene['ziel'][1]][szene['ziel'][0]] not in 'ptsdwg.':
+            raise Fehler(f'Zeile {b.nr}: Türen liegen in der ersten oder letzten Zeile, `gehoert` hat genau eine Pause `|`, und am `ziel` steht nichts')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

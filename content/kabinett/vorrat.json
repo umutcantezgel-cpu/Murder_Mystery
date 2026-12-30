@@ -1134,6 +1134,30 @@
    "was": "koffer",
    "farbe": "3F6B66"
   },
+  "laufweg": {
+   "name": [
+    "Mit dem Absatz",
+    "With the heel"
+   ],
+   "text": [
+    "Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.",
+    "A shoe in your hand, five doors and a route that has to sound just right."
+   ],
+   "was": "schuhabdruck",
+   "farbe": "6B5A3E"
+  },
+  "hausordnung": {
+   "name": [
+    "Paragrafenreiten",
+    "By the book"
+   ],
+   "text": [
+    "Es steht alles in der Hausordnung. Du musst nur beweisen, dass es gerade gilt.",
+    "It’s all in the house rules. You only have to prove that they apply right now."
+   ],
+   "was": "stempel",
+   "farbe": "3F5A4A"
+  },
   "handyfoto": {
    "name": [
     "Zwei Sekunden",
@@ -10366,6 +10390,648 @@
      ]
     }
    ]
+  },
+  "laufweg": {
+   "titel": [
+    [
+     "Auf leisen Absätzen",
+     "On quiet heels"
+    ],
+    [
+     "Der Weg im Dunkeln",
+     "The way in the dark"
+    ],
+    [
+     "Barfuß war das nicht",
+     "That wasn’t barefoot"
+    ],
+    [
+     "Wer schlich zum Kuchen?",
+     "Who crept to the cake?"
+    ],
+    [
+     "Schritt für Schritt",
+     "Step by step"
+    ]
+   ],
+   "auftrag": [
+    "Klopf nach, was zu hören war.",
+    "Tap out what was heard."
+   ],
+   "hilfen": [
+    [
+     "Jeder Boden klingt anders. Auf Linoleum und auf den Fußmatten hört man nichts.",
+     "Every floor sounds different. On linoleum and on the doormats you hear nothing."
+    ],
+    [
+     "Fang im Kopf hinten an: Worauf klang der letzte Schritt vor der Pause?",
+     "Start at the end in your head: what did the last step before the pause sound like?"
+    ],
+    [
+     "Hinaus geht es nicht immer durch dieselbe Tür.",
+     "The way out isn’t always through the same door."
+    ]
+   ],
+   "start": [
+    [
+     "{A} lag wach, hat alles gehört und sofort angerufen. Tipp auf den Hörer.",
+     "{A} was lying awake, heard everything and rang at once. Tap the receiver."
+    ],
+    [
+     "{A} wohnt darunter. Nachts um drei ging oben jemand spazieren. Tipp auf den Hörer.",
+     "{A} lives downstairs. At three in the morning somebody went for a walk up here. Tap the receiver."
+    ],
+    [
+     "„Ich lausche nicht“, sagt {A} am Telefon. „Ich höre nur gut.“ Tipp auf den Hörer.",
+     "“I don’t eavesdrop,” says {A} on the telephone. “I just hear well.” Tap the receiver."
+    ],
+    [
+     "{A} hat mitgezählt und will jetzt recht behalten. Tipp auf den Hörer.",
+     "{A} kept count and now wants to be right. Tap the receiver."
+    ]
+   ],
+   "ende": [
+    [
+     "Es war {B}. {B} wollte nur nachsehen, ob der Pudding schon schläft.",
+     "It was {B}, who only wanted to see whether the pudding was asleep yet."
+    ],
+    [
+     "{B} gibt alles zu. Es ging um das letzte Stück Kuchen.",
+     "{B} admits everything. It was about the last piece of cake."
+    ],
+    [
+     "{A} ist zufrieden und legt auf. Zwei Minuten später klingelt es wieder.",
+     "{A} is satisfied and hangs up. Two minutes later the telephone rings again."
+    ],
+    [
+     "Das war {B}, in geborgten Schuhen. Die eigenen quietschen.",
+     "That was {B}, in borrowed shoes. The other pair squeaks."
+    ],
+    [
+     "{B} suchte nur die eigene Brille. Sie saß die ganze Zeit auf der Nase.",
+     "{B} was only looking for a pair of glasses. They were on that very nose the whole time."
+    ]
+   ],
+   "tueren": [
+    [
+     "Küche",
+     "Kitchen"
+    ],
+    [
+     "Garten",
+     "Garden"
+    ],
+    [
+     "Keller",
+     "Cellar"
+    ],
+    [
+     "Salon",
+     "Parlour"
+    ],
+    [
+     "Treppe",
+     "Stairs"
+    ],
+    [
+     "Bad",
+     "Bathroom"
+    ],
+    [
+     "Balkon",
+     "Balcony"
+    ],
+    [
+     "Flur",
+     "Hall"
+    ],
+    [
+     "Kammer",
+     "Pantry"
+    ],
+    [
+     "Werkstatt",
+     "Workshop"
+    ]
+   ]
+  },
+  "hausordnung": {
+   "titel": [
+    [
+     "Paragrafenreiten",
+     "By the book"
+    ],
+    [
+     "Alles genehmigt",
+     "All approved"
+    ],
+    [
+     "Ordnung muss sein",
+     "Rules are rules"
+    ],
+    [
+     "Der grüne Stempel",
+     "The green stamp"
+    ]
+   ],
+   "auftrag": [
+    "Ein Stempel für jeden Anhänger.",
+    "A stamp for every tag."
+   ],
+   "hilfen": [
+    [
+     "Sieh dich zuerst im Zimmer um. Fenster, Uhr, Kalender: Alles kann ein Beweis sein.",
+     "Have a look round the room first. Window, clock, calendar: anything can be proof."
+    ],
+    [
+     "Für manches gibt es zwei Regeln, aber nur eine davon gilt gerade.",
+     "Some things have two rules, but only one of them applies right now."
+    ],
+    [
+     "Lies bis zum Schluss. Hinter dem Komma steht manchmal eine Ausnahme.",
+     "Read to the end. There is sometimes an exception after the comma."
+    ]
+   ],
+   "start": [
+    [
+     "{A} hat heute Dienst und den Stempel in der Hand. Umsonst gibt es hier nichts.",
+     "{A} is on duty today, stamp in hand. Nothing here comes for free."
+    ],
+    [
+     "„Es steht alles in der Hausordnung“, sagt {A}. Gelesen hat sie noch niemand.",
+     "“It’s all in the house rules,” says {A}. Nobody has ever read them."
+    ],
+    [
+     "{A} stempelt gern. Aber nur, was auch stimmt.",
+     "{A} loves stamping. But only what’s true."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} heftet alles ab. Morgen gilt dann wieder etwas anderes.",
+     "{A} files it all away. Tomorrow something else will apply."
+    ],
+    [
+     "„So ordentlich war hier noch keiner“, sagt {A} und stempelt sich vor Rührung auf den Daumen.",
+     "“Nobody here has ever been so orderly,” says {A}, and is so moved that the stamp lands on their thumb."
+    ],
+    [
+     "{A} fragt, ob du hier anfangen möchtest. Dafür gibt es ein Formular.",
+     "{A} asks whether you would like to work here. There is a form for that."
+    ]
+   ],
+   "wenn": {
+    "tag": [
+     "Bei Tag",
+     "In the daytime"
+    ],
+    "nacht": [
+     "Bei Nacht",
+     "At night"
+    ],
+    "regen": [
+     "Bei Regen",
+     "When it rains"
+    ],
+    "zug": [
+     "Bei Zugluft",
+     "When there is a draught"
+    ],
+    "mittag": [
+     "Zwischen zwölf und eins",
+     "Between twelve and one"
+    ],
+    "sonntag": [
+     "An Sonntagen",
+     "On Sundays"
+    ],
+    "kaelte": [
+     "Bei Kälte",
+     "When it is cold"
+    ],
+    "durst": [
+     "Bei durstiger Zimmerpflanze",
+     "When the pot plant is thirsty"
+    ],
+    "tropft": [
+     "Bei undichter Decke",
+     "When the ceiling is leaking"
+    ]
+   },
+   "ausser": {
+    "tag": [
+     "nur nicht bei Tag",
+     "but not in the daytime"
+    ],
+    "nacht": [
+     "nur nicht bei Nacht",
+     "but not at night"
+    ],
+    "regen": [
+     "nur nicht bei Regen",
+     "but not when it rains"
+    ],
+    "zug": [
+     "nur nicht bei Zugluft",
+     "but not in a draught"
+    ],
+    "mittag": [
+     "nur nicht zwischen zwölf und eins",
+     "but not between twelve and one"
+    ],
+    "sonntag": [
+     "nur nicht am Sonntag",
+     "but not on Sundays"
+    ],
+    "kaelte": [
+     "nur nicht bei Kälte",
+     "but not when it is cold"
+    ],
+    "durst": [
+     "nur nicht bei durstiger Zimmerpflanze",
+     "but not when the pot plant is thirsty"
+    ],
+    "tropft": [
+     "nur nicht bei undichter Decke",
+     "but not when the ceiling is leaking"
+    ]
+   },
+   "fragen": {
+    "tag": [
+     "Ist denn Tag?",
+     "But is it daytime?"
+    ],
+    "nacht": [
+     "Ist denn Nacht?",
+     "But is it night?"
+    ],
+    "regen": [
+     "Regnet es denn?",
+     "But is it raining?"
+    ],
+    "zug": [
+     "Zieht es denn? Ich merke nichts.",
+     "But is there a draught? I don’t feel a thing."
+    ],
+    "mittag": [
+     "Ist denn gerade Mittag?",
+     "But is it lunchtime?"
+    ],
+    "sonntag": [
+     "Ist denn heute Sonntag?",
+     "But is it Sunday today?"
+    ],
+    "kaelte": [
+     "Ist es denn kalt? Ich trage Wolle.",
+     "But is it cold? I’m wearing wool."
+    ],
+    "durst": [
+     "Hat die Pflanze denn Durst? Mir sagt sie nichts.",
+     "But is the plant thirsty? It never tells me anything."
+    ],
+    "tropft": [
+     "Tropft es denn? Gemeldet hat das niemand.",
+     "But is it dripping? Nobody has reported that."
+    ]
+   },
+   "auchnicht": {
+    "tag": [
+     "Und Tag ist es wirklich nicht?",
+     "And it really isn’t daytime?"
+    ],
+    "nacht": [
+     "Und Nacht ist es wirklich nicht?",
+     "And it really isn’t night?"
+    ],
+    "regen": [
+     "Und es regnet wirklich nicht?",
+     "And it really isn’t raining?"
+    ],
+    "zug": [
+     "Und es zieht wirklich nicht?",
+     "And there really isn’t a draught?"
+    ],
+    "mittag": [
+     "Und Mittag ist es wirklich nicht?",
+     "And it really isn’t lunchtime?"
+    ],
+    "sonntag": [
+     "Und Sonntag ist heute wirklich nicht?",
+     "And it really isn’t Sunday today?"
+    ],
+    "kaelte": [
+     "Und kalt ist es wirklich nicht?",
+     "And it really isn’t cold?"
+    ],
+    "durst": [
+     "Und die Pflanze hat wirklich keinen Durst?",
+     "And the plant really isn’t thirsty?"
+    ],
+    "tropft": [
+     "Und es tropft wirklich nicht?",
+     "And it really isn’t dripping?"
+    ]
+   },
+   "dinge": {
+    "lampe": [
+     [
+      "ist das Licht zu löschen",
+      "the light is to be turned out"
+     ],
+     [
+      "Motten haben hier keinen Zutritt.",
+      "Moths are not admitted."
+     ],
+     [
+      "Strom ist kein Spielzeug.",
+      "Electricity is not a toy."
+     ]
+    ],
+    "vorhang": [
+     [
+      "ist der Vorhang zu schließen",
+      "the curtain is to be closed"
+     ],
+     [
+      "Er hat sonst nichts zu tun.",
+      "It has nothing else to do."
+     ],
+     [
+      "Das Dach gegenüber schaut sonst zu.",
+      "The roof opposite is watching."
+     ]
+    ],
+    "radio": [
+     [
+      "hat das Radio zu schweigen",
+      "the radio is to be silent"
+     ],
+     [
+      "Auch Sänger brauchen eine Pause.",
+      "Even singers need a break."
+     ],
+     [
+      "Mitsingen ist kein Grund.",
+      "Singing along is no excuse."
+     ]
+    ],
+    "ofen": [
+     [
+      "ist der Ofen anzuheizen",
+      "the stove is to be lit"
+     ],
+     [
+      "Er ist sonst beleidigt.",
+      "Otherwise it takes offence."
+     ],
+     [
+      "Kalte Füße sind zu melden.",
+      "Cold feet are to be reported."
+     ]
+    ],
+    "fenster": [
+     [
+      "ist das Fenster zu öffnen",
+      "the window is to be opened"
+     ],
+     [
+      "Tauben haben sich auszuweisen.",
+      "Pigeons must show identification."
+     ],
+     [
+      "Die Luft ist zu begrüßen.",
+      "The air is to be greeted."
+     ]
+    ],
+    "tisch": [
+     [
+      "darf am Tisch gespielt werden",
+      "games are allowed at the table"
+     ],
+     [
+      "Mogeln ist anzumelden.",
+      "Cheating must be registered."
+     ],
+     [
+      "Wer verliert, fegt.",
+      "Whoever loses sweeps up."
+     ]
+    ]
+   },
+   "unsinn": [
+    [
+     [
+      "Suppe ist kein Besuchsgeschenk.",
+      "Soup is not a visitor’s gift."
+     ],
+     [
+      "Haben Sie Suppe dabei? Na also.",
+      "Have you brought any soup? Well, then."
+     ]
+    ],
+    [
+     [
+      "Auf dem Flur wird nicht gehüpft, auch nicht aus Freude.",
+      "There is to be no hopping in the corridor, not even for joy."
+     ],
+     [
+      "Sind Sie gehüpft? Dann sind wir uns einig.",
+      "Did you hop? Then we are agreed."
+     ]
+    ],
+    [
+     [
+      "Gähnen nur hinter der Hand, und zwar hinter der eigenen.",
+      "Yawning only behind a hand, and it must be your own."
+     ],
+     [
+      "Gähnen Sie ruhig. Hier ändert das nichts.",
+      "Yawn away. It won’t change a thing here."
+     ]
+    ],
+    [
+     [
+      "Der Hausmeister ist zu grüßen, auch wenn er schläft.",
+      "The caretaker is to be greeted, even when asleep."
+     ],
+     [
+      "Im Moment schläft er. Sie dürfen ihn gern grüßen.",
+      "He is asleep at the moment. Feel free to say hello."
+     ]
+    ],
+    [
+     [
+      "Wer einen Löffel findet, hat ihn zu melden.",
+      "Anyone who finds a spoon must report it."
+     ],
+     [
+      "Haben Sie einen Löffel gefunden? Nein? Schade.",
+      "Have you found a spoon? No? Pity."
+     ]
+    ],
+    [
+     [
+      "Diese Hausordnung ist nicht zu falten.",
+      "These house rules are not to be folded."
+     ],
+     [
+      "Dann lassen Sie das bitte auch.",
+      "Then kindly don’t."
+     ]
+    ],
+    [
+     [
+      "Stühle sind nach dem Sitzen wieder leer zu hinterlassen.",
+      "After sitting, chairs are to be left empty again."
+     ],
+     [
+      "Das machen Sie schon ganz richtig.",
+      "You are already doing that quite correctly."
+     ]
+    ]
+   ],
+   "gut": [
+    [
+     "Dagegen ist nichts zu sagen. Leider. Genehmigt.",
+     "There is nothing to be said against that. Sadly. Approved."
+    ],
+    [
+     "So steht es da, und so ist es. Genehmigt.",
+     "That’s what it says, and that’s how it is. Approved."
+    ],
+    [
+     "Sie haben das wirklich gelesen. Genehmigt.",
+     "You have actually read it. Approved."
+    ],
+    [
+     "Das ist sauber bewiesen. Genehmigt.",
+     "That’s neatly proved. Approved."
+    ],
+    [
+     "Es stimmt. Das kommt hier selten vor. Genehmigt.",
+     "It’s true. That doesn’t happen here often. Approved."
+    ]
+   ],
+   "stimmtnicht": [
+    [
+     "Eben nicht. Abgelehnt.",
+     "Precisely not. Refused."
+    ],
+    [
+     "Schauen Sie noch einmal hin. Abgelehnt.",
+     "Take another look. Refused."
+    ],
+    [
+     "Das hätten Sie wohl gern. Abgelehnt.",
+     "You’d like that, wouldn’t you? Refused."
+    ]
+   ],
+   "falschding": [
+    [
+     "Lesen Sie noch einmal. Davon steht da nichts.",
+     "Read it again. It says nothing about that."
+    ],
+    [
+     "Ein schönes Ding. Aber nicht das aus dem Paragrafen.",
+     "A nice thing. But not the one in the rule."
+    ]
+   ],
+   "falschzeichen": [
+    [
+     "Das beweist gar nichts. Das ist einfach nur da.",
+     "That proves nothing at all. It’s simply there."
+    ],
+    [
+     "Schön. Aber danach habe ich nicht gefragt.",
+     "Lovely. But that’s not what I asked."
+    ]
+   ],
+   "sehen": {
+    "sonne": [
+     "Draußen scheint die Sonne. Ein ganz gewöhnlicher Tag.",
+     "The sun is shining outside. A perfectly ordinary day."
+    ],
+    "mond": [
+     "Draußen ist Nacht. Der Mond hat Dienst.",
+     "It’s night outside. The moon is on duty."
+    ],
+    "regen": [
+     "Es regnet. Dunkel ist es deswegen noch nicht.",
+     "It’s raining. That doesn’t make it dark."
+    ],
+    "zug": [
+     "Der Papierstreifen flattert. Es zieht.",
+     "The strip of paper is fluttering. There is a draught."
+    ],
+    "ruhe": [
+     "Der Papierstreifen hängt still. Hier zieht nichts.",
+     "The strip of paper is hanging still. No draught here."
+    ],
+    "mittag": [
+     "Zwischen zwölf und eins. Man riecht schon den Eintopf.",
+     "Between twelve and one. You can smell the stew already."
+    ],
+    "vorbei": [
+     "Mittag ist das nicht.",
+     "It isn’t lunchtime."
+    ],
+    "sonntag": [
+     "Sonntag. Darum ist die Schrift so festlich.",
+     "Sunday. That’s why the lettering is so festive."
+    ],
+    "werktag": [
+     "Ein Werktag. Einer von den langen.",
+     "A working day. One of the long ones."
+    ],
+    "kaelte": [
+     "Das Thermometer hockt ganz unten. Es ist kalt.",
+     "The thermometer is huddled at the bottom. It’s cold."
+    ],
+    "warm": [
+     "Das Thermometer ist zufrieden. Kalt ist es nicht.",
+     "The thermometer is content. It isn’t cold."
+    ],
+    "durst": [
+     "Die Blätter hängen. Die Pflanze hat Durst.",
+     "The leaves are drooping. The plant is thirsty."
+    ],
+    "satt": [
+     "Die Pflanze steht stramm. Durst hat sie nicht.",
+     "The plant is standing to attention. It isn’t thirsty."
+    ],
+    "tropft": [
+     "Es tropft von der Decke, genau in den Eimer.",
+     "It’s dripping from the ceiling, right into the bucket."
+    ],
+    "trocken": [
+     "Ein alter Fleck. Es tropft nicht mehr, der Eimer steht kopf.",
+     "An old stain. It has stopped dripping, the bucket is upside down."
+    ],
+    "lampe": [
+     "Eine Lampe. Sie summt, aber nie dasselbe Lied.",
+     "A lamp. It hums, but never the same tune."
+    ],
+    "vorhang": [
+     "Ein Vorhang aus einem Theater. Er wartet auf seinen Einsatz.",
+     "A curtain from a theatre. It is waiting for its cue."
+    ],
+    "radio": [
+     "Das Radio spielt. Es hat gute Laune, als Einziges.",
+     "The radio is playing. It’s the only one here in a good mood."
+    ],
+    "ofen": [
+     "Ein kleiner Ofen. Er ist aus.",
+     "A small stove. It’s out."
+    ],
+    "tisch": [
+     "Ein Tisch. Darauf darf man erst einmal gar nichts.",
+     "A table. For now you may do nothing at all on it."
+    ],
+    "person": [
+     "{A} haucht schon einmal den Stempel an.",
+     "{A} breathes on the stamp, just in case."
+    ]
+   }
   },
   "handyfoto": {
    "titel": [

@@ -17487,6 +17487,97 @@ class LEn extends L {
   String get handgriff_handyfoto_tippstelle => 'Here. Get really close.';
 
   @override
+  String get handgriff_hausordnung_auftrag => 'Find the rule that helps you.';
+
+  @override
+  String get handgriff_hausordnung_umsehen =>
+      'Tap to look. Have a look round the room first.';
+
+  @override
+  String get handgriff_hausordnung_hilfe =>
+      'Drag a rule onto the thing it applies to.';
+
+  @override
+  String get handgriff_hausordnung_beweis => 'Tap on whatever proves it.';
+
+  @override
+  String get handgriff_hausordnung_wofuer =>
+      'And what is that supposed to apply to?';
+
+  @override
+  String get handgriff_hausordnung_nichts =>
+      'There’s nothing you can do with that today.';
+
+  @override
+  String get handgriff_hausordnung_falschding =>
+      'This rule says nothing about that.';
+
+  @override
+  String get handgriff_hausordnung_falschzeichen => 'That doesn’t prove it.';
+
+  @override
+  String get handgriff_hausordnung_stimmtnicht =>
+      'That isn’t true at the moment. Refused.';
+
+  @override
+  String get handgriff_hausordnung_schon => 'That has been approved already.';
+
+  @override
+  String get handgriff_hausordnung_tippkarte =>
+      'This rule helps. Put it on whatever is glowing.';
+
+  @override
+  String get handgriff_hausordnung_tippbeweis => 'You can see it here.';
+
+  @override
+  String get handgriff_hausordnung_tippweg =>
+      'That can’t be proved. Take another rule.';
+
+  @override
+  String get handgriff_hausordnung_stempel => 'APPROVED';
+
+  @override
+  String get handgriff_hausordnung_tage => 'Mon,Tue,Wed,Thu,Fri,Sat,Sun';
+
+  @override
+  String get handgriff_laufweg_auftrag =>
+      'Tap out the route that sounds like this.';
+
+  @override
+  String get handgriff_laufweg_hilfe =>
+      'Tap the receiver. That’s what it sounded like.';
+
+  @override
+  String get handgriff_laufweg_tuer =>
+      'Start at a door and drag the shoe across the floor.';
+
+  @override
+  String get handgriff_laufweg_kehrt =>
+      'This is where somebody stopped. Now for the way out.';
+
+  @override
+  String get handgriff_laufweg_erst => 'To the chalk circle first, then out.';
+
+  @override
+  String handgriff_laufweg_fehlt(String name) {
+    return 'That fits. But wouldn’t it sound just the same from “$name”?';
+  }
+
+  @override
+  String get handgriff_laufweg_gut => 'That’s exactly what it sounded like.';
+
+  @override
+  String handgriff_laufweg_anders(int hin, int her) {
+    return '$hin there, $her back. That sounds different.';
+  }
+
+  @override
+  String get handgriff_laufweg_tippvon => 'Start at the door that’s glowing.';
+
+  @override
+  String get handgriff_laufweg_tippnach => 'And that’s the way out.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

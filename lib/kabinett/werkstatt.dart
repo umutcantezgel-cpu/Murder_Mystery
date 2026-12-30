@@ -8,9 +8,11 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
+import '../handgriffe/hausordnung_spiel.dart' show Zimmer;
 import '../handgriffe/kastanien_spiel.dart' show Kastanienart, Kastanienprobe;
 import '../handgriffe/landkarte_spiel.dart' show Zeichen;
 import '../handgriffe/lampen_spiel.dart';
+import '../handgriffe/laufweg_spiel.dart' show Feld, Lauftuer, LaufwegSpiel;
 import '../handgriffe/locken_spiel.dart';
 import '../handgriffe/packen_spiel.dart' show PackSpiel, Packform;
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
@@ -139,6 +141,8 @@ class Werkstatt {
         'tuchprobe' => _tuchprobe(r, s, v),
         'kleiderstange' => _kleiderstange(r, s, v),
         'handyfoto' => _handyfoto(r, s, v),
+        'hausordnung' => _hausordnung(r, s, v),
+        'laufweg' => _laufweg(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -653,6 +657,153 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Ein Boden aus zwei bis vier Belägen und bis zu fünf Türen. Der gehörte Weg passt nur zu einer Tür hinein und einer hinaus, auch mit Umwegen.
+  Json _laufweg(Rng r, int s, Json v) {
+    final b = const [6, 6, 7, 7, 7][s], h = const [5, 5, 6, 6, 6][s], n = const [2, 3, 3, 4, 5][s];
+    final wer = r.pick(leute.keys.toList()), anderer = r.pick([for (final x in leute.keys) if (x != wer) x]), a = {'A': leute[wer]!.name, 'B': leute[anderer]!.name};
+    final namen = ([...v['tueren']! as List]..shuffleMit(r)).take(n).toList();
+    while (true) {
+      // Jedes Feld gehört zum nächsten Fleck, so entstehen zusammenhängende Böden.
+      final arten = s == 0 ? ['p', '.'] : (s == 1 ? [...(['p', 't', 's']..shuffleMit(r)).take(2), '.'] : (['p', 't', 's', '.']..shuffleMit(r)));
+      final flecken = [for (var i = 0; i < const [2, 3, 4, 5, 6][s]; i++) (r.nextInt(b), r.nextInt(h), arten[i % arten.length])];
+      final feld = [
+        for (var y = 0; y < h; y++)
+          [
+            for (var x = 0; x < b; x++)
+              flecken.reduce((p, q) => (p.$1 - x) * (p.$1 - x) + (p.$2 - y) * (p.$2 - y) <= (q.$1 - x) * (q.$1 - x) + (q.$2 - y) * (q.$2 - y) ? p : q).$3,
+          ],
+      ];
+      final ziel = (1 + r.nextInt(b - 2), 1 + r.nextInt(h - 2)), belegt = {ziel};
+      bool setze(Feld f, String was) {
+        if (f.$1 < 0 || f.$2 < 0 || f.$1 >= b || f.$2 >= h || !belegt.add(f)) return false;
+        feld[f.$2][f.$1] = was;
+        return true;
+      }
+
+      // Türen, oben und unten, nie zwei nebeneinander.
+      final rand = [for (final y in [0, h - 1]) for (var x = 0; x < b; x++) (x, y)]..shuffleMit(r), tueren = <Feld>[];
+      for (final f in rand) {
+        if (tueren.length < n && !tueren.any((t) => t.$2 == f.$2 && (t.$1 - f.$1).abs() < 2)) tueren.add(f);
+      }
+      if (tueren.length < n) continue;
+      for (final (i, f) in tueren.indexed) {
+        setze(f, '${i + 1}');
+      }
+      final neben = [(ziel.$1 + 1, ziel.$2), (ziel.$1 - 1, ziel.$2), (ziel.$1, ziel.$2 - 1)]..shuffleMit(r), dinge = ['S', 'T', 'L', 'K', 'F']..shuffleMit(r);
+      if (!neben.any((f) => setze(f, dinge.first))) continue;
+      for (var i = 0; i < const [1, 1, 2, 2, 3][s]; i++) {
+        setze((r.nextInt(b), r.nextInt(h)), dinge[1 + i]);
+      }
+      for (var i = 0; i < const [0, 0, 1, 2, 3][s]; i++) {
+        setze((r.nextInt(b), 1 + r.nextInt(h - 2)), r.pick(const ['d', 'w', 'g']));
+      }
+      final szene = <String, Object?>{
+        'boden': [for (final z in feld) z.join()],
+        'ziel': [ziel.$1, ziel.$2],
+        'tueren': [for (final (i, t) in namen.indexed) {'nr': i + 1, 'name': _t(t as List)}],
+      };
+      final probe = LaufwegSpiel({...szene, 'gehoert': ''}), von = r.pick(probe.tueren), nach = s > 0 && r.nextInt(3) > 0 ? r.pick(probe.tueren) : von;
+      void misch(List<Feld> l) => l.shuffleMit(r);
+      final hin = probe.kurz(von.feld, ziel, misch: misch), heim = probe.kurz(ziel, nach.feld, misch: misch);
+      if (probe.tueren.any((Lauftuer t) => probe.kurz(t.feld, ziel).isEmpty)) continue;
+      final gehoert = LaufwegSpiel.hoerbar('${hin.skip(1).map(probe.klangAuf).join()}|${heim.map(probe.klangAuf).join()}'), teile = gehoert.split('|');
+      final arten2 = {for (final x in gehoert.split('')) if (x != '|' && x != '.') x};
+      if (teile.any((t) => LaufwegSpiel.schritte(t) < 2) || gehoert.length > 15 || arten2.length < const [1, 2, 2, 3, 3][s] || '.'.allMatches(gehoert).length > 1) continue;
+      szene['gehoert'] = gehoert;
+      final fertig = LaufwegSpiel(szene);
+      var wege = 0;
+      for (final x in fertig.tueren) {
+        for (final y in fertig.tueren) {
+          if (fertig.suche(x, y) != null) wege++;
+        }
+      }
+      if (wege != 1) continue;
+      return {...szene, 'anfang': _satz(r.pick(v['start']! as List), a), 'ende': _satz(r.pick(v['ende']! as List), a)};
+    }
+  }
+
+  /// Ein Zimmer, in dem gerade manches gilt und manches nicht. Zu jedem Ding, um das es geht, gibt es eine Regel, die gilt, und eine, die nicht gilt.
+  Json _hausordnung(Rng r, int s, Json v) {
+    final wer = r.pick(leute.keys.toList()), a = {'A': leute[wer]!.name}, n = const [1, 2, 2, 3, 4][s];
+    final wenn = v['wenn']! as Map, ausser = v['ausser']! as Map, fragen = v['fragen']! as Map, auch = v['auchnicht']! as Map, dinge = v['dinge']! as Map, sehen = v['sehen']! as Map;
+    // Was man sehen kann: am Anfang wenig, später alles. Das Fenster ist immer da.
+    final teile = ['zug', 'uhr', 'tag', 'grad', 'durst', 'tropft']..shuffleMit(r);
+    late Json zimmer;
+    late Zimmer z;
+    late List<String> wahr, falsch;
+    do {
+      final da = teile.take(const [2, 3, 4, 5, 6][s]).toSet(), himmel = r.pick(const ['sonne', 'mond', 'regen']);
+      zimmer = {
+        'himmel': himmel,
+        if (da.contains('zug')) 'zug': r.nextInt(2) == 0,
+        if (da.contains('uhr')) 'uhr': r.nextInt(2) == 0 && himmel != 'mond' ? '12:${10 + r.nextInt(45)}' : '${himmel == 'mond' ? 9 + r.nextInt(2) : 3 + r.nextInt(3)}:${10 + r.nextInt(45)}',
+        if (da.contains('tag')) 'tag': r.nextInt(2) == 0 ? 7 : 1 + r.nextInt(6),
+        if (da.contains('grad')) 'grad': r.nextInt(2) == 0 ? 4 + r.nextInt(4) : 19 + r.nextInt(5),
+        if (da.contains('durst')) 'durst': r.nextInt(2) == 0,
+        if (da.contains('tropft')) 'tropft': r.nextInt(2) == 0,
+      };
+      z = Zimmer(zimmer);
+      // Bei Regen sieht man nicht gut, ob es Tag ist. Danach fragt dann keiner.
+      final alle = [for (final x in wenn.keys.cast<String>()) if (z.da.contains(Zimmer.zeichen[x]) && !(x == 'tag' && himmel == 'regen')) x]..shuffleMit(r);
+      wahr = [for (final x in alle) if (z.gilt(x)) x];
+      falsch = [for (final x in alle) if (!z.gilt(x)) x];
+    } while (wahr.length < math.min(n, 3) || falsch.length < 2);
+
+    final worum = dinge.keys.cast<String>().toList()..shuffleMit(r), regeln = <Json>[];
+    var w = 0, f = 0;
+    void regel(String ding, String bedingung, {String? nicht, bool nebenbei = false}) {
+      final t = dinge[ding]! as List, satz = _t(t.first as List), an = _t(wenn[bedingung]! as List);
+      regeln.add({
+        'text': nicht == null ? '$an $satz. ${_t(r.pick(t.sublist(1)) as List)}' : '$an $satz, ${_t(ausser[nicht]! as List)}.',
+        'ding': ding,
+        'wenn': bedingung,
+        'ausser': ?nicht,
+        if (nebenbei) 'nebenbei': true,
+        'fragen': [_t(fragen[bedingung]! as List), if (nicht != null) _t(auch[nicht]! as List)],
+        'gut': _t(r.pick(v['gut']! as List) as List),
+      });
+    }
+
+    for (final (i, d) in worum.take(n).indexed) {
+      final gilt = wahr[w++ % wahr.length], fehlt = falsch[f++ % falsch.length], mit = s >= 3 && i.isEven;
+      final andere = [for (final x in falsch) if (Zimmer.zeichen[x] != Zimmer.zeichen[gilt]) x], auchwahr = [for (final x in wahr) if (Zimmer.zeichen[x] != Zimmer.zeichen[gilt]) x];
+      regel(d, gilt, nicht: mit && andere.isNotEmpty ? r.pick(andere) : null);
+      // Die zweite Regel zum selben Ding scheitert an der Bedingung oder erst an der Ausnahme.
+      if (mit && auchwahr.isNotEmpty) {
+        regel(d, gilt, nicht: r.pick(auchwahr));
+      } else {
+        regel(d, fehlt);
+      }
+    }
+    if (s >= 2) regel(worum[n], r.pick(wahr), nebenbei: true);
+    final unsinn = r.pick(v['unsinn']! as List) as List;
+    regeln.add({'text': _t(unsinn[0] as List), 'nein': _t(unsinn[1] as List)});
+    regeln.shuffleMit(r);
+    final nummern = ([for (var i = 2; i < 99; i++) i]..shuffleMit(r)).take(regeln.length).toList()..sort();
+    String blick(bool? x, String ja, String nein) => _t(sehen[x ?? false ? ja : nein]! as List);
+    final da = {for (final x in regeln) ?x['ding'] as String?};
+    return {
+      'wer': wer,
+      'zimmer': zimmer,
+      'regeln': [for (final (i, x) in regeln.indexed) {'nr': nummern[i], ...x}],
+      'wirkt': true,
+      'sehen': {
+        'fenster': _t(sehen[zimmer['himmel']]! as List),
+        if (z.zug != null) 'streifen': blick(z.zug, 'zug', 'ruhe'),
+        if (z.uhr != null) 'uhr': blick(z.gilt('mittag'), 'mittag', 'vorbei'),
+        if (z.tag != null) 'kalender': blick(z.gilt('sonntag'), 'sonntag', 'werktag'),
+        if (z.grad != null) 'thermometer': blick(z.gilt('kaelte'), 'kaelte', 'warm'),
+        if (z.durst != null) 'pflanze': blick(z.durst, 'durst', 'satt'),
+        if (z.tropft != null) 'decke': blick(z.tropft, 'tropft', 'trocken'),
+        for (final x in da) if (x != 'fenster') x: _t(sehen[x]! as List),
+        'person': _satz(sehen['person']! as List, a),
+      },
+      for (final x in const ['stimmtnicht', 'falschding', 'falschzeichen']) x: [for (final t in v[x]! as List) _t(t as List)],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

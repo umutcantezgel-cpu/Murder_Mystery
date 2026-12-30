@@ -17543,6 +17543,95 @@ class LDe extends L {
   String get handgriff_handyfoto_tippstelle => 'Hier. Geh ganz nah heran.';
 
   @override
+  String get handgriff_hausordnung_auftrag => 'Such die Regel, die dir hilft.';
+
+  @override
+  String get handgriff_hausordnung_umsehen =>
+      'Tippen heißt ansehen. Sieh dich erst einmal im Zimmer um.';
+
+  @override
+  String get handgriff_hausordnung_hilfe =>
+      'Zieh eine Regel auf das Ding, für das sie gilt.';
+
+  @override
+  String get handgriff_hausordnung_beweis => 'Tipp auf das, was es beweist.';
+
+  @override
+  String get handgriff_hausordnung_wofuer => 'Und wofür soll das gelten?';
+
+  @override
+  String get handgriff_hausordnung_nichts =>
+      'Damit ist heute nichts anzufangen.';
+
+  @override
+  String get handgriff_hausordnung_falschding =>
+      'Davon steht in dieser Regel nichts.';
+
+  @override
+  String get handgriff_hausordnung_falschzeichen => 'Das beweist es nicht.';
+
+  @override
+  String get handgriff_hausordnung_stimmtnicht =>
+      'Das stimmt gerade gar nicht. Abgelehnt.';
+
+  @override
+  String get handgriff_hausordnung_schon => 'Das ist schon genehmigt.';
+
+  @override
+  String get handgriff_hausordnung_tippkarte =>
+      'Diese Regel hilft. Leg sie auf das, was leuchtet.';
+
+  @override
+  String get handgriff_hausordnung_tippbeweis => 'Hier kann man es sehen.';
+
+  @override
+  String get handgriff_hausordnung_tippweg =>
+      'Das lässt sich nicht beweisen. Nimm eine andere Regel.';
+
+  @override
+  String get handgriff_hausordnung_stempel => 'GENEHMIGT';
+
+  @override
+  String get handgriff_hausordnung_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
+  String get handgriff_laufweg_auftrag => 'Klopf den Weg nach, der so klingt.';
+
+  @override
+  String get handgriff_laufweg_hilfe =>
+      'Tipp auf den Hörer. So hat es geklungen.';
+
+  @override
+  String get handgriff_laufweg_tuer =>
+      'Fang an einer Tür an und zieh den Schuh über den Boden.';
+
+  @override
+  String get handgriff_laufweg_kehrt =>
+      'Hier blieb jemand stehen. Und jetzt hinaus.';
+
+  @override
+  String get handgriff_laufweg_erst => 'Erst zum Kreidekreis, dann hinaus.';
+
+  @override
+  String handgriff_laufweg_fehlt(String name) {
+    return 'Das passt. Aber klingt es von „$name“ aus nicht genauso?';
+  }
+
+  @override
+  String get handgriff_laufweg_gut => 'Genau so hat es geklungen.';
+
+  @override
+  String handgriff_laufweg_anders(int hin, int her) {
+    return 'Hin $hin, zurück $her. Das klingt anders.';
+  }
+
+  @override
+  String get handgriff_laufweg_tippvon => 'Fang an der Tür an, die leuchtet.';
+
+  @override
+  String get handgriff_laufweg_tippnach => 'Und da ging es hinaus.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

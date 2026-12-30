@@ -53,6 +53,12 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Mit einem Schuh in der Hand einen Weg nachklopfen, bis er klingt wie der gehörte (`laufweg_spiel.dart`).
+  laufweg,
+
+  /// Regeln einer Hausordnung auf Dinge im Zimmer legen und beweisen, dass sie gerade gelten (`hausordnung_spiel.dart`).
+  hausordnung,
+
   /// Ein bewegtes Foto auf einem Handy vor und zurück spulen und einkreisen, was seltsam ist (`handyfoto_spiel.dart`).
   handyfoto,
 
