@@ -53,6 +53,7 @@ import 'package:mordakte/handgriffe/treppenhaus_spiel.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/tanz_spiel.dart';
+import 'package:mordakte/handgriffe/statuen_spiel.dart';
 import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -503,6 +504,23 @@ void main() {
         s.schritt(0.02);
       }
       expect((s.fertig, s.fehler), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('statuen')) {
+      final s = StatuenSpiel(szene), grund = '$stufe $saat';
+      expect((s.statuen.length, s.karten.length), const [(5, 2), (6, 3), (7, 3), (8, 4), (8, 5)][stufe - 1], reason: grund);
+      expect({for (final i in s.karten) s.statuen[i].art}, hasLength(s.karten.length), reason: grund);
+      expect({for (final x in s.statuen) x.name}, hasLength(s.statuen.length), reason: grund);
+      final wer = <int>{};
+      for (var i = 0; i < 2000; i++) {
+        wer.addAll([for (final (w, i) in s.schritt(0.02, (_) => 2)) if (w == Statuenereignis.regung) i]);
+      }
+      expect(wer, s.karten.toSet(), reason: grund);
+      for (final (k, i) in s.karten.indexed) {
+        s
+          ..waehleFigur(i)
+          ..waehleKarte(k);
+      }
+      expect((s.geschafft, s.fehler), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('zuruf')) {
       final s = ZurufSpiel(szene), grund = '$stufe $saat';

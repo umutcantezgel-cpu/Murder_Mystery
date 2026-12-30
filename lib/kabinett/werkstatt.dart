@@ -168,6 +168,7 @@ class Werkstatt {
         'zuzweit' => _zuzweit(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
+        'statuen' => _statuen(r, s, v),
         'zuruf' => _zuruf(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -1025,6 +1026,22 @@ class Werkstatt {
             return {'id': 'f$i', 'titel': _t(f[0]), 'bahn': b, 'schritte': schritte(takte + (letzte ? 1 : 0), huepft: s > 0 && i > 0, verbeugt: letzte), 'text': _t(f[1]), 'gut': _t(gut[i]), 'nochmal': _t(r.pick(v['nochmal']! as List))};
           }(),
       ],
+    };
+  }
+
+  /// Gleiche Masken im dunklen Saal. Später sind es mehr, sie halten länger durch, und zwei verraten sich auf dieselbe Weise nie im selben Saal.
+  Json _statuen(Rng r, int s, Json v) {
+    final leute = [...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r), ruhig = [...(v['ruhig']! as List).cast<List<Object?>>()]..shuffleMit(r), arten = <Object?>{};
+    final zappelt = leute.where((x) => arten.add(x[1])).take(const [2, 3, 3, 4, 5][s]).toList();
+    Json wer(int i, List<Object?> x, int haut) => {'id': 'p$i', 'name': _t(x[0]), 'irrtum': _t(r.pick(v['irrt']! as List)), 'haut': x[haut], 'haar': x[haut + 1]};
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'tempo': const [0.7, 0.8, 1.0, 1.15, 1.3][s],
+      'saat': r.nextInt(90),
+      'statuen': <Json>[
+        for (final (i, x) in zappelt.indexed) {...wer(i, x, 4), 'art': x[1], 'merkmal': _t(x[2]), 'gut': _t(x[3])},
+        for (final (i, x) in ruhig.take(const [3, 3, 4, 4, 3][s]).indexed) {...wer(20 + i, x, 1), 'art': 'still'},
+      ]..shuffleMit(r),
     };
   }
 

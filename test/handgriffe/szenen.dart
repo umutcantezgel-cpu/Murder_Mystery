@@ -791,6 +791,26 @@ const tanzSzene = <String, Object?>{
   ],
 };
 
+const statuenSzene = <String, Object?>{
+  'handgriff': 'statuen',
+  'id': 'statuen',
+  'titel': 'Acht Statuen',
+  'auftrag': 'Vier von ihnen können nicht stillstehen. Wer ist wer?',
+  'wer': 'eusebio',
+  'anfang': 'Ich ziehe sie auf, und dann bin ich auch eine.',
+  'statuen': [
+    {'id': 'bettina', 'name': 'Bettina', 'irrtum': 'Ich bin es nur.'},
+    {'id': 'nico', 'name': 'Nico', 'art': 'knistert', 'merkmal': 'knistert beim Atmen', 'gut': 'Das ist nur die Luft!', 'irrtum': 'Ich? Ich stehe doch!'},
+    {'id': 'oreste', 'name': 'Oreste', 'irrtum': 'Ich ruhe.'},
+    {'id': 'tazio', 'name': 'Tazio', 'art': 'wippt', 'merkmal': 'hört nie auf zu zählen', 'gut': 'Der Fuß war es, nicht ich.', 'irrtum': 'Unerhört!'},
+    {'id': 'ginevra', 'name': 'Ginevra', 'art': 'kichert', 'merkmal': 'denkt immer an etwas Lustiges', 'gut': 'Entschuldigung!', 'irrtum': 'Falsch! Aber schön.'},
+    {'id': 'eusebio', 'name': 'Eusebio', 'irrtum': 'Ich melde mich.'},
+    {'id': 'fiammetta', 'name': 'Fiammetta', 'art': 'niest', 'merkmal': 'hat Gips in der Nase', 'gut': 'Hatschi! Ja, ich!', 'irrtum': 'Nein!'},
+    {'id': 'aurora', 'name': 'Aurora', 'irrtum': 'Ich übe Schweigen, mein Schatz.'},
+  ],
+  'ende': 'Vier von acht.',
+};
+
 const zurufSzene = <String, Object?>{
   'handgriff': 'zuruf',
   'id': 'zuruf',

@@ -127,6 +127,7 @@ import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
 import 'zuruf.dart';
 import 'zwerge.dart';
+import 'statuen.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
 import 'tastenplan.dart';
@@ -250,6 +251,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dunkelgang => Dunkelgang(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.protokoll => Protokolltippen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.statuen => Statuen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zuruf => ZurufSzene(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tanz => Tanz(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppellupe => Doppellupe(szene: szene, onFertig: onFertig, onZurueck: zurueck),

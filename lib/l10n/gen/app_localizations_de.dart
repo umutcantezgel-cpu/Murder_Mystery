@@ -17992,6 +17992,17 @@ class LDe extends L {
   String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
 
   @override
+  String get handgriff_statuen_wer => 'Und wer ist das? Nimm eine Karte.';
+
+  @override
+  String get handgriff_statuen_daneben =>
+      'Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.';
+
+  @override
+  String get handgriff_statuen_karte =>
+      'Hier zappelt jemand. Diese Karte passt dazu.';
+
+  @override
   String get handgriff_zuruf_waehle => 'Nimm zuerst ein Wort.';
 
   @override

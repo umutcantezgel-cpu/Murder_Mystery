@@ -8,6 +8,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -112,6 +113,8 @@ import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/mitschrift.dart';
 import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
+import 'package:mordakte/handgriffe/statuen.dart';
+import 'package:mordakte/handgriffe/statuen_spiel.dart';
 import 'package:mordakte/handgriffe/zuruf.dart';
 import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling.dart';
@@ -601,6 +604,56 @@ void main() {
           await g.up();
         }
         await _bild(t, '${id}_zz');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 9));
+        return;
+      }
+      if (s['handgriff'] == 'statuen') {
+        final zustand = t.state(find.byType(Statuen)) as dynamic, spiel = zustand.spiel as StatuenSpiel, u = zustand.einheit as double, fuesse = zustand.fuesse as List<Offset>, hoch = 14 * (zustand.g as double);
+        var n = 1;
+        Future<void> bild() => _bild(t, '${id}_${'${n++}'.padLeft(2, '0')}');
+        await _ruhe(t, 30);
+        await bild();
+        final maus = await t.createGesture(kind: PointerDeviceKind.mouse);
+        await maus.addPointer(location: Offset.zero);
+        for (final (k, i) in spiel.karten.indexed) {
+          // Die Laterne steht zwei Plätze daneben, bis er sich verrät.
+          final daneben = fuesse[i] + Offset(((i % 4) < 2 ? 1.5 : -1.5) * (zustand.abstand as double), -hoch);
+          await maus.moveTo(daneben * u);
+          for (var x = 0; x < 900 && (spiel.regung[i] ?? 0) < 0.4 * spiel.statuen[i].art.dauer; x++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+          for (var x = 0; x < 12; x++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+          await maus.moveTo((fuesse[i] - Offset(0, hoch)) * u);
+          await t.pump(const Duration(milliseconds: 60));
+          if (k == 0) {
+            // Einmal der Falsche.
+            spiel
+              ..waehleFigur(spiel.statuen.indexWhere((x) => !x.zappelt))
+              ..waehleKarte(k);
+            for (var x = 0; x < 50; x++) {
+              await t.pump(const Duration(milliseconds: 20));
+            }
+            await maus.moveTo((fuesse[spiel.hebt!] - Offset(0, hoch)) * u);
+            await t.pump(const Duration(milliseconds: 60));
+            await bild();
+          }
+          spiel.waehleFigur(i);
+          await t.pump(const Duration(milliseconds: 60));
+          if (k == 1) await bild();
+          spiel.waehleKarte(k);
+          for (var x = 0; x < 45; x++) {
+            await t.pump(const Duration(milliseconds: 20));
+          }
+          await bild();
+        }
+        await _ruhe(t, 60);
+        await bild();
+        await maus.removePointer();
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 9));
         return;

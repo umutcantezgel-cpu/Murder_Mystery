@@ -1764,6 +1764,23 @@ beim zweiten wird man geführt. Regeln: `tanz_spiel.dart`, Bilder: `bild/tanzbod
 | `figuren` | je `id`, `titel`, `bahn` (`gerade`, `bogen`, `kreis`, `acht`), `schritte` (`r`, `l`, `h` für beide Füße, `-` Pause, `v` verbeugen; drei je Takt), `text` (vor dem Vortanzen), `gut`, `nochmal` |
 | `anfang`, `ende` | was zuerst gesagt wird, was zuletzt auf einer Karte steht |
 
+## `statuen`: wer kann nicht stillstehen?
+
+Bis zu acht Gestalten in gleicher Maske und gleichem Umhang stehen im dunklen Ballsaal, und die Spieluhr spielt. Man führt eine Laterne. Wen ihr
+Licht trifft, der steht still wie Stein. Wer im Dämmerlicht daneben steht, verrät sich: Der Fuß wippt, der Kopf nickt, die Schultern hüpfen.
+Man tippt die Gestalt an und dann eine Karte (oder zieht die Karte hin). Stimmt es, nimmt sie die Maske ab, sonst hebt jemand anders sie kurz und
+sagt etwas dazu, danach weiß man auch das. Mit Tasten führen die Pfeile die Laterne, die Leertaste wählt, dann nehmen die Pfeile eine Karte.
+Der erste Tipp rückt die Laterne neben jemanden, der es gleich nicht mehr aushält, beim zweiten leuchten er und seine Karte. Regeln:
+`statuen_spiel.dart`, Bilder: `bild/statuensaal.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `statuen` | fünf bis acht, von links nach rechts (am Handy hinten, dann vorn): `id`, `name`, `art`, `merkmal` (steht auf der Karte), `gut` (was sie sagen, wenn man sie erkennt), `irrtum` (wenn man sie für jemand anderen hält). Das Gesicht unter der Maske ist das der Person mit dieser Kennung, sonst gelten `haut` und `haar` |
+| `art` | `still` (steht wirklich still und hat keine Karte), `wippt`, `niest`, `kichert`, `knistert`, `kratzt`, `nickt`, `schwankt`, `schielt` |
+| `tempo` | größer heißt: Sie halten länger durch, sonst 1 |
+| `saat` | mischt die Karten und wer wann dran ist |
+| `wer`, `anfang`, `ende` | wer zuerst spricht und was, was zuletzt auf einer Karte steht |
+
 ## `zuruf`: mit dem Sprachrohr über den Kanal rufen
 
 Drüben stehen drei Leute mit einer Laterne, dazwischen liegt Wasser, und es weht. Man nimmt ein Wort, hält es und holt damit Luft. Beim

@@ -28959,6 +28959,24 @@ abstract class L {
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
 
+  /// Eine Gestalt in Maske ist angetippt, jetzt fehlt ihr Name
+  ///
+  /// In de, this message translates to:
+  /// **'Und wer ist das? Nimm eine Karte.'**
+  String get handgriff_statuen_wer;
+
+  /// Erster Tipp bei den Statuen
+  ///
+  /// In de, this message translates to:
+  /// **'Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.'**
+  String get handgriff_statuen_daneben;
+
+  /// Zweiter Tipp bei den Statuen, Gestalt und Karte leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zappelt jemand. Diese Karte passt dazu.'**
+  String get handgriff_statuen_karte;
+
   /// Am Sprachrohr gedrückt, bevor ein Wort gewählt ist
   ///
   /// In de, this message translates to:

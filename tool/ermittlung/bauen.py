@@ -405,6 +405,20 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: Es fehlt, was gesagt wird, wenn die Figur sitzt (`! `) oder noch einmal getanzt wird (`? `)')
             szene.setdefault('figuren', []).append(x)
             continue
+        if t.typ in ('statue', 'anfang') and szene['handgriff'] == 'statuen':
+            # `+statue tazio art=wippt` mit `# ` Name, darunter, woran man diesen Menschen sonst erkennt (nur wer zappelt, steht auf einer Karte),
+            # `> ` was er sagt, wenn man ihn erkennt, `! ` was er sagt, wenn man ihn für jemand anderen hält
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+                continue
+            art = t.werte.get('art', 'still')
+            if art not in ('still', 'wippt', 'niest', 'kichert', 'knistert', 'kratzt', 'nickt', 'schwankt', 'schielt'):
+                raise Fehler(f'Zeile {t.nr}: art={art} gibt es nicht')
+            x = {'id': t.id, 'art': art, 'name': titel(t), 'merkmal': zusammen(d, zeilen) if zeilen else '', 'gut': zusammen(d, t.worte_text('>')) if t.worte_text('>') else '', 'irrtum': zusammen(d, t.worte_text('!'))}
+            if (art == 'still') == bool(x['merkmal'] and x['gut']):
+                raise Fehler(f'Zeile {t.nr}: Wer zappelt, braucht ein Merkmal für die Karte und mit `> `, was er sagt, wenn man ihn erkennt. Wer stillsteht, braucht beides nicht')
+            szene.setdefault('statuen', []).append(x)
+            continue
         if t.typ in ('ruf', 'anfang', 'verweht') and szene['handgriff'] == 'zuruf':
             # `+ruf was` mit `# ` was drüben ankommen soll, `> ` was sie antworten, wenn es ankommt, je Wort `++wort graf richtig=ja` mit dem Wort
             # in Großbuchstaben und `! ` dem, was sie stattdessen verstehen. Über Wasser trägt nur, was kein E und kein I hat, in beiden Sprachen

@@ -17937,6 +17937,17 @@ class LEn extends L {
   String get handgriff_zeitraffer_tipp => 'This was the hand.';
 
   @override
+  String get handgriff_statuen_wer => 'And who is this? Pick a card.';
+
+  @override
+  String get handgriff_statuen_daneben =>
+      'Don’t shine the light on them, shine it next to them. In the half-dark somebody is about to give in.';
+
+  @override
+  String get handgriff_statuen_karte =>
+      'Somebody’s fidgeting here. This card fits.';
+
+  @override
   String get handgriff_zuruf_waehle => 'Pick a word first.';
 
   @override
