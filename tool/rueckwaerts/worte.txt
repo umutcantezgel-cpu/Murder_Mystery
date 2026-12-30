@@ -1,0 +1,116 @@
+# Zurufe, Orte, Dinge und die Aufgaben. Schlüssel: Deutsch | Englisch.
+
+[rufe]
+links: Links! | Left!
+rechts: Rechts! | Right!
+hoch: Hoch! | Up!
+runter: Runter! | Down!
+halt: Halt! | Stop!
+siehst: Siehst du etwas? | See anything?
+katze: Achtung, die Katze! | Mind the cat!
+nochmal: Noch einmal! | Once more!
+luft: Ist die Luft rein? | Is the coast clear?
+psst: Psst! | Shh!
+weiter: Weiter! | Carry on!
+mitte: Gerade! | Level!
+tief: Tief! | Low!
+zaehl: Drei, zwei, eins! | Three, two, one!
+wohin: Wohin? | Which way?
+wo: Wo stehst du? | Where are you?
+muster: Welches Muster? | Which pattern?
+glatt: Ohne Muster! | Plain!
+streifen: Gestreift! | Striped!
+punkte: Gepunktet! | Spotted!
+stimmt: Stimmt so! | That is right!
+frag: Was wird gefragt? | What are they asking?
+frage_lesen: Die Frage durchsagen | Pass on the question
+ding_lesen: Das hier vorlesen | Read this out
+warm_frage: Wird es wärmer? | Am I getting warmer?
+kalt: Kalt. | Cold.
+warm: Warm! | Warm!
+heiss: Heiß! | Hot!
+zurueck: Eins zurück! | One back!
+zug: Hau, ruck! | Heave, ho!
+m_klavier: Neben mir steht ein Klavier. | There is a piano beside me.
+m_standuhr: Neben mir tickt eine Standuhr. | There is a grandfather clock ticking beside me.
+m_sessel: Neben mir steht ein Sessel. | There is an armchair beside me.
+m_palme: Neben mir raschelt eine Palme. | There is a palm rustling beside me.
+m_truhe: Neben mir steht eine Truhe. | There is a chest beside me.
+m_ofen: Neben mir ist ein Ofen, noch warm. | There is a stove beside me, still warm.
+m_stehlampe: Neben mir steht eine Stehlampe. | There is a standard lamp beside me.
+m_regal: Neben mir ist ein Bücherregal. | There is a bookcase beside me.
+
+[platz]
+0: Oben links | Top left
+1: Oben in der Mitte | Top middle
+2: Oben rechts | Top right
+3: Links in der Mitte | Middle left
+4: Genau in der Mitte | Right in the middle
+5: Rechts in der Mitte | Middle right
+6: Unten links | Bottom left
+7: Unten in der Mitte | Bottom middle
+8: Unten rechts | Bottom right
+
+[ding]
+vase: eine Vase | a vase
+krug: ein Krug | a jug
+uhr: eine Uhr | a clock
+figur: eine Katze aus Porzellan | a china cat
+dose: eine Dose | a tin
+leuchter: ein Leuchter | a candlestick
+leer: nichts | nothing
+
+[muster]
+glatt: ganz ohne Muster | quite plain
+streifen: gestreift | striped
+punkte: gepunktet | spotted
+
+[lampe]
+name: Die Lampe | The Lamp
+null: Du hältst die Lampe, siehst aber nur Katze und Teppich. Leuchte dorthin, wohin man dich ruft, und nie auf die Katze. | You hold the lamp but can only see the cat and the rug. Shine it where you are told, and never at the cat.
+eins: Du siehst nur, was im Licht liegt. Heb alle Murmeln auf, und lass die Quietscheenten liegen. | You see only what the light falls on. Pick up all the marbles, and leave the squeaky ducks alone.
+
+[klopfen]
+name: Klopfzeichen | Knocking
+null: Hier darf niemand reden. Wer den Zettel hat, klopft den Rhythmus. Wer horcht, sucht die Tür, die dazu passt. Danach wird getauscht. | No talking in here. Whoever has the note knocks the rhythm. Whoever listens finds the door that matches. Then you swap.
+eins: Hier darf niemand reden. Wer den Zettel hat, klopft den Rhythmus. Wer horcht, sucht die Tür, die dazu passt. Danach wird getauscht. | No talking in here. Whoever has the note knocks the rhythm. Whoever listens finds the door that matches. Then you swap.
+
+[schmiere]
+name: Schmiere stehen | Keeping Lookout
+null: Du stehst draußen im Busch. Schau nach links und rechts, und ruf Psst, bevor der Wachmann ins Fenster leuchtet. | You are outside in the bushes. Look left and right, and call shh before the watchman shines his lantern in.
+eins: Halte gedrückt, um die Schubladen zu durchsuchen. Leuchtet es herein, musst du losgelassen haben. | Hold down to search the drawers. When light falls in, you must have let go.
+
+[tragen]
+name: Die Truhe | The Trunk
+null: Du gehst rückwärts und siehst nur, was hinter euch liegt. Sag an, was gleich vor den Füßen der anderen Person ist. | You walk backwards and only see what is behind you both. Call out what is about to be at the other person’s feet.
+eins: Du siehst, was auf die andere Person zukommt, aber nicht deine eigenen Füße. Ruf hoch oder tief, und trag gerade, sonst rutscht die Vase. | You see what is coming at the other person, but not your own feet. Call up or low, and carry level or the vase will slide.
+
+[schluessel]
+name: Zwei Schlüssel | Two Keys
+null: Auf dem Zettel steht, wohin die andere Person drehen muss. Sagt es euch, zählt bis drei, und dreht zugleich. | The note says which way the other person must turn. Tell each other, count to three and turn together.
+eins: Auf dem Zettel steht, wohin die andere Person drehen muss. Sagt es euch, zählt bis drei, und dreht zugleich. | The note says which way the other person must turn. Tell each other, count to three and turn together.
+
+[plan]
+name: Im Dunkeln | In the Dark
+null: Du hast den Plan mit allen knarrenden Dielen, siehst darauf aber niemanden. Frag, was daneben steht, und sag den Weg an. | You have the map with every creaky board, but you cannot see anybody on it. Ask what is nearby and call out the way.
+eins: Du siehst kaum deine Socken. Beschreib, was neben dir steht, und geh dorthin, wohin man dich schickt. | You can barely see your socks. Describe what is beside you and go where you are sent.
+
+[foto]
+name: Das Foto von damals | The Old Photograph
+null: Du hast das Foto von damals. Beschreib, was wo stand, denn Farben sieht man darauf nicht. | You have the old photograph. Describe what stood where, because it shows no colours.
+eins: Vor dir steht das Bord. Tippe zwei Dinge an, um sie zu tauschen, bis alles steht wie auf dem Foto. | The shelf is in front of you. Tap two things to swap them until everything stands as in the photograph.
+
+[telefon]
+name: Der Anruf | The Call
+null: Du bist am Telefon und wirst Dinge gefragt, die du nicht wissen kannst. Gib die Frage weiter, und antworte, bevor die Geduld um ist. | You are on the telephone and get asked things you cannot know. Pass the question on, and answer before their patience runs out.
+eins: Du stehst im Zimmer nebenan. Sieh dir an, was dort hängt, und lies vor, was am Telefon helfen könnte. | You are in the room next door. Look at what is on the wall and read out whatever might help on the telephone.
+
+[safe]
+name: Der Safe | The Safe
+null: Du hast das Ohr an der Tür. Je näher das Rad der Zahl kommt, desto höher springt der Stift. Ruf halt, wenn er oben ist. | Your ear is against the door. The nearer the dial is to the number, the higher the pin jumps. Call stop when it is right up.
+eins: Du drehst am Rad, siehst aber nicht, ob es passt. Dreh langsam, hör auf die andere Person, und drück den Haken. | You turn the dial but cannot tell whether it fits. Turn slowly, listen to the other person, and press the tick.
+
+[seil]
+name: Hau, ruck! | Heave, Ho!
+null: Zieht immer abwechselnd. Du siehst nur die linke Hauswand. Geht dort ein Laden auf, ruf halt, bis er wieder zu ist. | Take turns to pull. You can only see the left-hand wall. If a shutter opens there, call stop until it is closed again.
+eins: Zieht immer abwechselnd. Du siehst nur die rechte Hauswand. Geht dort ein Laden auf, ruf halt, bis er wieder zu ist. | Take turns to pull. You can only see the right-hand wall. If a shutter opens there, call stop until it is closed again.

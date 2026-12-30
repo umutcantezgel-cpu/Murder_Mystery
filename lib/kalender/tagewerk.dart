@@ -41,6 +41,7 @@ class Tagewerk {
       Tagewerk(id: 'jagd', titel: l.els_tagesjagd, text: l.els_tagesjagd_text, zeichen: Icons.public_rounded, bild: 'kartenrolle', minuten: 12, fertig: (m.elstern.tag(tag) ?? 0) > 0, ziel: '${Routes.elstern}?tag=heute'),
       if (m.vogelfrei.partien > 0) Tagewerk(id: 'brett', titel: l.vog_tag, text: l.vog_tag_text, zeichen: Icons.map_rounded, bild: 'kartenrolle', minuten: 15, fertig: (m.vogelfrei.tag(tag) ?? 0) > 0, ziel: '${Routes.vogelfrei}?tag=heute'),
       if (m.butler.abend > 0) Tagewerk(id: 'dienst', titel: l.but_tag, text: l.but_tag_schein, zeichen: Icons.notifications_active_rounded, bild: 'teller', minuten: 3, fertig: (m.butler.tag(tag) ?? 0) > 0, ziel: '${Routes.butler}?tag=heute'),
+      if (m.rueckwaerts.gespielt > 0) Tagewerk(id: 'einbruch', titel: l.ein_tag, text: l.ein_tag_schein, zeichen: Icons.nights_stay_rounded, bild: 'handschuh', minuten: 6, fertig: m.rueckwaerts.tag(tag) != null, ziel: '${Routes.rueckwaerts}?tag=heute'),
       if (m.bunterabend.proben > 0) Tagewerk(id: 'probe', titel: l.probe_titel, text: l.probe_schein, zeichen: Icons.theater_comedy_rounded, bild: 'donnerblech', minuten: 5, fertig: m.bunterabend.probentag(tag) != null, ziel: '${Routes.generalprobe}?tag=heute'),
       if (m.sendungen.isNotEmpty) Tagewerk(id: 'kurz', titel: l.send_kurz, text: l.zeitung_schein_kurz, zeichen: Icons.mic_rounded, bild: 'donnerblech', minuten: 6, fertig: m.kurzkrimis.containsKey(kennung), ziel: '${Routes.aufSendung}?tag=heute'),
     ];
@@ -66,6 +67,6 @@ class Tagewerk {
       return da[(n ~/ schritt + n) % da.length];
     }
 
-    return [aus(const ['zug', 'fall', 'wort', 'jagd', 'brett'], 5), aus(const ['nacht', 'tisch', 'runde'], 7), aus(const ['band', 'kurz', 'schrank', 'sender', 'dienst', 'probe'], 11)];
+    return [aus(const ['zug', 'fall', 'wort', 'jagd', 'brett'], 5), aus(const ['nacht', 'tisch', 'runde', 'einbruch'], 7), aus(const ['band', 'kurz', 'schrank', 'sender', 'dienst', 'probe'], 11)];
   }
 }

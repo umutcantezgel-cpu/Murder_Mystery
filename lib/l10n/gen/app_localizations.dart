@@ -44953,6 +44953,450 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Hand heben'**
   String get ankunft_gw9_melden;
+
+  /// No description provided for @ein_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Einbruch rückwärts'**
+  String get ein_titel;
+
+  /// No description provided for @ein_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Oma Dietrich war Einbrecherin. Jetzt will sie alles zurückgeben, und ihr zwei seid ihre Beine.'**
+  String get ein_unter;
+
+  /// No description provided for @ein_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder sieht etwas anderes: Du hältst die Lampe, ich sehe die Murmeln. Redet miteinander, aber leise, da schläft jemand.'**
+  String get ein_text;
+
+  /// No description provided for @ein_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Handschuhe an'**
+  String get ein_hin;
+
+  /// No description provided for @ein_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Nacht bringt ihr etwas zurück, das Oma einmal genommen hat. In jedem Zimmer wartet eine Aufgabe für zwei.'**
+  String get ein_1;
+
+  /// No description provided for @ein_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Du siehst nur die eine Hälfte, am anderen Ende der Leitung sieht man die andere. Ruft euch zu, was ihr seht.'**
+  String get ein_2;
+
+  /// No description provided for @ein_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu viel Lärm, und jemand sitzt aufrecht im Bett. Dann hilft nur eine gute Antwort.'**
+  String get ein_3;
+
+  /// No description provided for @ein_zimmer_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Zimmer {n} von {alle}'**
+  String ein_zimmer_von(int n, int alle);
+
+  /// No description provided for @ein_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Oma macht das (kostet einen Stern)'**
+  String get ein_hilfe;
+
+  /// No description provided for @ein_pause_bei.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht kurz Pause.'**
+  String ein_pause_bei(String name);
+
+  /// No description provided for @ein_wache_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Du sitzt am Bett und summst. Schließt sich der Ring um den Mond, dann tippe. Drei Töne nacheinander, und das Haus wird ruhiger.'**
+  String get ein_wache_text;
+
+  /// No description provided for @ein_wache.
+  ///
+  /// In de, this message translates to:
+  /// **'Du sitzt am Bett'**
+  String get ein_wache;
+
+  /// No description provided for @ein_heim.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Hause'**
+  String get ein_heim;
+
+  /// No description provided for @ein_laerm.
+  ///
+  /// In de, this message translates to:
+  /// **'Lärm: {n} von {alle}'**
+  String ein_laerm(int n, int alle);
+
+  /// No description provided for @ein_wach.
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist jemand aufgewacht!'**
+  String get ein_wach;
+
+  /// No description provided for @ein_naechte.
+  ///
+  /// In de, this message translates to:
+  /// **'Omas zwölf Nächte'**
+  String get ein_naechte;
+
+  /// No description provided for @ein_naechte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} Dingen sind zurück.'**
+  String ein_naechte_text(int n, int alle);
+
+  /// No description provided for @ein_erste.
+  ///
+  /// In de, this message translates to:
+  /// **'Oma zuhören'**
+  String get ein_erste;
+
+  /// No description provided for @ein_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter: {titel}'**
+  String ein_naechste(String titel);
+
+  /// No description provided for @ein_mitten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück ins Haus'**
+  String get ein_mitten;
+
+  /// No description provided for @ein_mitten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{titel}: Ihr steht noch vor Zimmer {n}.'**
+  String ein_mitten_text(String titel, int n);
+
+  /// No description provided for @ein_mit_oma.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein, mit Oma am Funkgerät'**
+  String get ein_mit_oma;
+
+  /// No description provided for @ein_mit_oma_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist im Haus, und sie übernimmt immer die andere Hälfte.'**
+  String get ein_mit_oma_text;
+
+  /// No description provided for @ein_zu_zweit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit, jeder am eigenen Gerät'**
+  String get ein_zu_zweit;
+
+  /// No description provided for @ein_zu_zweit_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Code genügt. Auch zu dritt oder zu viert: Wer gerade nicht im Zimmer ist, summt am Bett.'**
+  String get ein_zu_zweit_text;
+
+  /// No description provided for @ein_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Omas Auftrag für heute'**
+  String get ein_tag;
+
+  /// No description provided for @ein_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Kleinigkeit, vier Zimmer. Für alle dieselbe.'**
+  String get ein_tag_text;
+
+  /// No description provided for @ein_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute ist alles zurück.'**
+  String get ein_tag_fertig;
+
+  /// No description provided for @ein_tag_schein.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Kleinigkeit muss zurück, und niemand darf aufwachen.'**
+  String get ein_tag_schein;
+
+  /// No description provided for @ein_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Einfach einsteigen'**
+  String get ein_frei;
+
+  /// No description provided for @ein_frei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein anderes Haus, jedes Mal.'**
+  String get ein_frei_text;
+
+  /// No description provided for @ein_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Omas Keller'**
+  String get ein_uebung;
+
+  /// No description provided for @ein_uebung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Aufgabe einzeln üben. {n} von {alle} kennst du schon.'**
+  String ein_uebung_text(int n, int alle);
+
+  /// No description provided for @ein_wie_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie schwer?'**
+  String get ein_wie_schwer;
+
+  /// No description provided for @ein_stufe_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemütlich'**
+  String get ein_stufe_0;
+
+  /// No description provided for @ein_stufe_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Munter'**
+  String get ein_stufe_1;
+
+  /// No description provided for @ein_stufe_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Knifflig'**
+  String get ein_stufe_2;
+
+  /// No description provided for @ein_stufe_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Für Meisterdiebe'**
+  String get ein_stufe_3;
+
+  /// No description provided for @ein_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bereit'**
+  String get ein_bereit;
+
+  /// No description provided for @ein_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht es los. Es fehlt noch: {wer}'**
+  String ein_wartet(String wer);
+
+  /// No description provided for @ein_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinein'**
+  String get ein_tuer;
+
+  /// No description provided for @ein_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Das machst du'**
+  String get ein_du;
+
+  /// No description provided for @ein_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht den Rest.'**
+  String ein_andere(String name);
+
+  /// No description provided for @ein_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Zimmer: {a} und {b}'**
+  String ein_zusammen(String a, String b);
+
+  /// No description provided for @ein_morgen.
+  ///
+  /// In de, this message translates to:
+  /// **'Am nächsten Morgen'**
+  String get ein_morgen;
+
+  /// No description provided for @ein_still.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand ist aufgewacht.'**
+  String get ein_still;
+
+  /// No description provided for @ein_geweckt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal saß jemand aufrecht im Bett.} =2{Zweimal saß jemand aufrecht im Bett.} other{{n} Mal saß jemand aufrecht im Bett.}}'**
+  String ein_geweckt(int n);
+
+  /// No description provided for @ein_geholfen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal hat Oma ausgeholfen.} =2{Zweimal hat Oma ausgeholfen.} other{{n} Mal hat Oma ausgeholfen.}}'**
+  String ein_geholfen(int n);
+
+  /// No description provided for @ein_warum.
+  ///
+  /// In de, this message translates to:
+  /// **'Warum sie es genommen hat'**
+  String get ein_warum;
+
+  /// No description provided for @ein_album.
+  ///
+  /// In de, this message translates to:
+  /// **'Omas Fotoalbum'**
+  String get ein_album;
+
+  /// No description provided for @ein_album_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Zwölf Fotos. Schau genau hin, es steht mehr darauf, als Oma zugibt.} other{Auf {n} von zwölf Fotos hast du ihn entdeckt.}}'**
+  String ein_album_text(int n);
+
+  /// No description provided for @ein_foto_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf das Foto, wenn dir jemand auffällt.'**
+  String get ein_foto_tipp;
+
+  /// No description provided for @ein_foto_beschreibung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein altes Foto. Hinten steht ein Mann mit dem Rücken zur Kamera.'**
+  String get ein_foto_beschreibung;
+
+  /// No description provided for @ein_foto_suchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Mann im Hintergrund ansehen'**
+  String get ein_foto_suchen;
+
+  /// No description provided for @ein_noch_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Foto klebt noch fest. Erst muss das Ding zurück.'**
+  String get ein_noch_zu;
+
+  /// No description provided for @ein_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get ein_nochmal;
+
+  /// No description provided for @ein_neues_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein anderes Haus'**
+  String get ein_neues_haus;
+
+  /// No description provided for @ein_wahl_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Was bringt ihr zurück?'**
+  String get ein_wahl_nacht;
+
+  /// No description provided for @ein_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle halten den Atem an'**
+  String get ein_ruht;
+
+  /// No description provided for @ein_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} ist gerade nicht da. Sobald ihr wieder vollzählig seid, geht es an derselben Stelle weiter.'**
+  String ein_ruht_text(String wer);
+
+  /// No description provided for @ein_laeuft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen sind schon im Haus. Beim nächsten Einbruch bist du dabei.'**
+  String get ein_laeuft;
+
+  /// No description provided for @ein_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück ist: {ding}'**
+  String ein_zurueck(String ding);
+
+  /// No description provided for @ein_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Rätselhafte Rückgabe'**
+  String get ein_blatt;
+
+  /// No description provided for @ein_ende_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles ist zurück'**
+  String get ein_ende_titel;
+
+  /// No description provided for @ein_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Oma Dietrich'**
+  String get ein_schild;
+
+  /// No description provided for @abzeichen_rueckgabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles zurück'**
+  String get abzeichen_rueckgabe;
+
+  /// No description provided for @abzeichen_rueckgabe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring alle zwölf Dinge zurück, die Oma Dietrich genommen hat.'**
+  String get abzeichen_rueckgabe_text;
+
+  /// No description provided for @abzeichen_sockenleise.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Socken'**
+  String get abzeichen_sockenleise;
+
+  /// No description provided for @abzeichen_sockenleise_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring zehnmal etwas zurück, ohne dass jemand aufwacht.'**
+  String get abzeichen_sockenleise_text;
+
+  /// No description provided for @abzeichen_ruecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bekannter Rücken'**
+  String get abzeichen_ruecken;
+
+  /// No description provided for @abzeichen_ruecken_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Entdecke auf allen zwölf Fotos in Omas Album denselben Mann.'**
+  String get abzeichen_ruecken_text;
+
+  /// No description provided for @ein_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Großmutter Dietrich war einmal Einbrecherin. Jetzt will sie alles zurückgeben, nachts und auf Socken. Du siehst die eine Hälfte des Zimmers, am Funkgerät sieht man die andere.'**
+  String get ein_zeile;
+
+  /// No description provided for @ein_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu zweit, bis zu viert oder allein mit Oma'**
+  String get ein_marke;
+
+  /// No description provided for @ein_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Ding ist zurück} other{{n} von zwölf Dingen sind zurück}}'**
+  String ein_plakat_stand(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

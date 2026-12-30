@@ -1,0 +1,51 @@
+# Wenn jemand aufwacht: frage, dann drei Antworten mit dem, was daraufhin gesagt wird (Antwort > Reaktion).
+
+frage: Ist da wer? | Is anybody there?
+- Nein. > Dann ist ja gut. | No. > That is all right, then.
+- Nur der Wind. > Dann soll er bitte das Fenster zumachen. | Only the wind. > Then kindly ask it to close the window.
+- Miau. > Wir haben gar keine Katze. Na, jetzt wohl schon. | Miaow. > We do not have a cat. Well, I suppose we do now.
+
+frage: Wer poltert denn da? | Who is making that racket?
+- Der Schrank. > Der war schon immer so. | The wardrobe. > It has always been like that.
+- Sie träumen nur. > Ach so. Schön eingerichtet. | You are only dreaming. > Oh, I see. Nicely furnished.
+- Entschuldigung. > Wenigstens höflich. Gute Nacht. | Sorry. > Polite, at least. Good night.
+
+frage: Erwin, bist du das? | Erwin, is that you?
+- Ja. > Du bist seit elf Jahren in Kanada. Schön, dass du da bist. | Yes. > You have been in Canada for eleven years. How nice to have you here.
+- Nein, die Uhr. > Dann schlag bitte leiser. | No, the clock. > Then please strike more quietly.
+- Ein Schnarchen. > Ach, das bin ja ich. | A snore. > Oh, that is just me.
+
+frage: Ich warne Sie, ich habe eine Bratpfanne! | I warn you, I have a frying pan!
+- Wir nicht. > Dann wäre es ungerecht. Gute Nacht. | We do not. > Then it would not be fair. Good night.
+- Welche Größe? > Mittel. Warum fragen Sie? | What size? > Medium. Why do you ask?
+- Die ist doch noch heiß. > Au. Sie haben recht. | It is still hot, you know. > Ow. You are right.
+
+frage: Was wollen Sie um diese Zeit? | What do you want at this hour?
+- Etwas bringen. > Die Post wird auch immer schlimmer. | To deliver something. > The post gets worse and worse.
+- Nichts mitnehmen. > Das sagt sonst nie jemand. | To take nothing. > Nobody ever says that.
+- Leise sein. > Dann üben Sie noch ein wenig. | To be quiet. > Then you want a little more practice.
+
+frage: Soll ich die Polizei rufen? | Shall I call the police?
+- Die schläft auch. > Da haben Sie recht. Man soll niemanden wecken. | They are asleep as well. > You are right. One should not wake people.
+- Bitte erst morgen. > Gut. Um neun? | Not until tomorrow, please. > Very well. At nine?
+- Miau. > Eine Katze mit Manieren. | Miaow. > A cat with manners.
+
+frage: War das mein Bauch? | Was that my stomach?
+- Ja. > Ich hätte den Käse nicht essen sollen. | Yes. > I should not have eaten that cheese.
+- Meiner. > Dann sind wir schon zwei. | Mine. > That makes two of us.
+- Im Kühlschrank steht noch Suppe. > Sie sind ein guter Mensch, wer immer Sie sind. | There is some soup in the larder. > You are a good person, whoever you are.
+
+frage: Seid ihr Gespenster? | Are you ghosts?
+- Nur Lehrlinge. > Na, dann viel Erfolg. | Only apprentices. > Well, best of luck.
+- Buh. > Das war sehr schwach. | Boo. > That was very weak.
+- Wir putzen nur. > Endlich. Vergesst den Flur nicht. | Just the cleaners. > At last. Do not forget the hall.
+
+frage: Mama? | Mother?
+- Schlaf weiter, mein Schatz. > Ich bin dreiundsechzig. Aber danke. | Go back to sleep, dear. > I am sixty-three. But thank you.
+- Trink nicht mehr so spät Kakao. > Ja, Mama. | No more cocoa so late. > Yes, Mother.
+- Hast du die Zähne geputzt? > Welche denn? | Have you brushed your teeth? > Which ones?
+
+frage: Lesen Sie mir noch etwas vor? | Would you read to me a little?
+- Es war einmal. > Danke. Den Rest kenne ich. | Once upon a time. > Thank you. I know the rest.
+- Heute nicht. > Das sagen alle Einbrecher. | Not tonight. > That is what all burglars say.
+- Ende. > Ein bisschen kurz. Aber schön. | The end. > A little short. But lovely.
