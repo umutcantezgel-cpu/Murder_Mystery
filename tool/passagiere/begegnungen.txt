@@ -1,0 +1,98 @@
+# Begegnungen an Deck. + Titel, ? was geschieht, - Wahl // was dann geschieht // Wirkung (nur deutsch, vor dem | )
+# Wirkung: t+3 Knöpfe, g+1 Geduld, i:pralinen eine Sache (Kennung aus hilfen), mehrere mit Komma, - keine
++ Der rollende Koffer | The rolling suitcase
+? Ein Koffer rollt über das Promenadendeck, und niemand läuft ihm nach. Aus dem Inneren klingt eine Spieluhr. | A suitcase is rolling across the promenade deck, and nobody is running after it. A musical box is playing inside.
+- Aufhalten und warten, wem er gehört // Eine Dame kommt, bedankt sich und besteht auf einem Finderlohn. Die Spieluhr darfst du einmal aufziehen. // t+4 | Stop it and wait for the owner // A lady arrives, thanks you and insists on a reward. You may wind up the musical box once.
+- Aufmachen, die Musik klingt traurig // Darin liegen nur eine Spieluhr und eine Stimmgabel. Der Besitzer hat sie ausgemustert und schenkt sie dir. // i:gleich | Open it, the music sounds sad // There is only a musical box and a tuning fork inside. The owner has retired the fork and gives it to you.
++ Zwei Stühle, drei Damen | Two chairs, three ladies
+? Auf dem Sonnendeck stehen zwei Liegestühle und drei Damen, die alle zuerst da waren. Die Kapitänin sieht aus der Brücke zu. | On the sun deck there are two deckchairs and three ladies, all of whom were there first. The captain is watching from the bridge.
+- Einen dritten Stuhl aus dem Lager schleppen // Es dauert eine halbe Stunde und deinen Rücken. Die Kapitänin nickt durch die Scheibe. // g+1 | Haul a third chair up from the store // It takes half an hour and your back. The captain nods through the glass.
+- Eine Münze werfen, zweimal // Die Verliererin lacht am lautesten und gibt dir Trinkgeld für die Unterhaltung. // t+3 | Toss a coin, twice // The loser laughs loudest and tips you for the entertainment.
++ Das Lied im Rohr | The song in the pipe
+? Aus dem Lüftungsrohr neben deinem Büro singt jemand, ziemlich gut. Nach der zweiten Strophe fehlt ihm der Text. | Someone is singing in the ventilation pipe beside your office, and rather well. After the second verse they have forgotten the words.
+- Die dritte Strophe hineinsingen // Es kommt Applaus, blechern und ehrlich. Am Abend liegt eine Schachtel Pralinen vor deiner Tür. // i:nachreden | Sing the third verse into it // There is applause, tinny and sincere. That evening a box of chocolates lies outside your door.
+- Leise zuhören und mitschreiben // Der Bordkapelle fehlte genau so ein Lied. Sie zahlt in Knöpfen. // t+4 | Listen quietly and write it down // It is exactly the sort of song the ship's band was missing. They pay in buttons.
++ Die Wette am Heck | The bet at the stern
+? Zwei Matrosen wetten, ob die Möwe auf dem Geländer bis zum Mittag bleibt. Du sollst das Geld halten. | Two sailors are betting whether the seagull on the railing will stay until noon. You are to hold the stakes.
+- Mitwetten, auf die Möwe // Die Möwe bleibt. Sie ist, wie sich herausstellt, aus Holz. // t+5 | Join in and back the seagull // The seagull stays. It turns out to be made of wood.
+- Ablehnen und die Möwe füttern // Sie frisst nichts, weil sie aus Holz ist. Der Bootsmann findet dich trotzdem anständig und sagt es weiter. // g+1 | Decline and feed the seagull // It will not eat, because it is made of wood. The boatswain thinks well of you all the same, and says so.
++ Ein Brief für niemanden | A letter for nobody
+? In der Bordpost liegt ein Brief an „die Person, die es gerade braucht“. Er ist verschlossen und riecht nach Lavendel. | In the ship's post there is a letter addressed to "whoever needs it just now". It is sealed and smells of lavender.
+- Selbst öffnen // Darin steht: Es wird schon. Und dabei liegt ein Fläschchen Duftwasser. // i:dreier | Open it yourself // It says: It will be all right. And there is a small bottle of scented water with it.
+- Der Kapitänin bringen // Sie liest ihn zweimal, steckt ihn ein und sagt den ganzen Tag nichts Strenges. // g+1 | Take it to the captain // She reads it twice, puts it in her pocket and says nothing stern all day.
++ Die verlorene Partie | The lost game
+? Ein Herr spielt an Deck Schach gegen sich selbst und verliert. Er bittet dich, für die andere Seite einzuspringen. | A gentleman on deck is playing chess against himself, and losing. He asks you to take over the other side.
+- Mitspielen und ihn gewinnen lassen // Er durchschaut es sofort und ist gerührt. Seine Tischkarte überlässt er dir auch. // i:ehrlicher | Play, and let him win // He sees through it at once and is touched. He lets you have his place card too.
+- Ernsthaft spielen // Du gewinnst knapp. Er zahlt seine Wettschuld gegen sich selbst an dich. // t+4 | Play in earnest // You win narrowly. He pays you the debt he owed himself.
++ Seifenblasen im Maschinenraum | Bubbles in the engine room
+? Jemand hat Seife in den Kessel getan, und nun kommen Blasen aus dem Schornstein. Die Passagiere klatschen, der Maschinist nicht. | Somebody has put soap in the boiler, and now bubbles are coming out of the funnel. The passengers are clapping. The engineer is not.
+- Dem Maschinisten beim Spülen helfen // Zwei Stunden später glänzt der Kessel und du auch. Die Kapitänin lobt den Kessel. // g+1 | Help the engineer rinse it out // Two hours later the boiler is gleaming, and so are you. The captain praises the boiler.
+- Eintritt für die Blasen nehmen // Es wird die beste Vorstellung der Reise. Leider merkt es die Kapitänin. // t+7,g-1 | Charge admission for the bubbles // It is the best show of the voyage. Unfortunately, the captain notices.
++ Der Hut im Wasser | The hat in the water
+? Ein Zylinder treibt neben dem Schiff her, seit Stunden, genau gleich schnell. Ein Junge schwört, er habe ihm zugewinkt. | A top hat is floating alongside the ship. It has been keeping pace for hours. A boy swears that it waved to him.
+- Mit dem Netz herausfischen // Unter dem Hut sitzt eine beleidigte Schildkröte. Im Hutband steckt ein kleines Opernglas. // i:tasche | Fish it out with the net // Under the hat sits an offended turtle. Tucked into the hatband is a small pair of opera glasses.
+- Zurückwinken // Der Junge erzählt allen, wie nett du bist. Am Abend liegt mehr Trinkgeld auf den Tellern. // t+3 | Wave back // The boy tells everyone how nice you are. There are more tips on the plates that evening.
++ Der Seekranke auf Kabine sieben | Seasick in cabin seven
+? Ein Gast liegt seit dem Ablegen im Bett und lässt ausrichten, er sei bereits gestorben. Bestellt hat er trotzdem. | A guest has been in bed since we cast off and sends word that he has already died. He has placed an order all the same.
+- Zwieback bringen und bleiben // Nach einer Stunde sitzt er aufrecht. Das Riechsalz braucht er nicht mehr, sagt er, und drückt es dir in die Hand. // i:verwirrt | Bring rusks and stay a while // After an hour he is sitting up. He no longer needs the smelling salts, he says, and presses them into your hand.
+- Die Kapelle vor die Tür stellen // Beim dritten Marsch steht er auf, um sich zu beschweren. Er lebt also. Das Haus lacht und zahlt. // t+4 | Put the band outside his door // At the third march he gets up to complain. So he is alive. Everyone laughs, and pays.
++ Knöpfe im Kuchen | Buttons in the cake
+? Fiete hat einen Knopf im Teig verloren. Oder zwei. Er ist nicht sicher und möchte, dass du vorher probierst. | Fiete has lost a button in the dough. Or two. He is not sure, and would like you to taste it first.
+- Den ganzen Kuchen essen // Es waren sechs Knöpfe, und keiner davon gehörte Fiete. Du darfst sie behalten. // t+6 | Eat the whole cake // There were six buttons, and none of them were Fiete's. You may keep them.
+- Einen neuen backen helfen // Der neue ist ohne Knöpfe und mit Zucker. Fiete schenkt dir die Dose. // i:schutz | Help bake a new one // The new one has no buttons and plenty of sugar. Fiete gives you the bowl.
++ Das Tagebuch auf der Bank | The diary on the bench
+? Auf einer Bank liegt ein Tagebuch, aufgeschlagen, mit der Schrift nach oben. Der Wind blättert schon. | A diary is lying open on a bench, writing upwards. The wind is already turning the pages.
+- Zuklappen und abgeben // Die Besitzerin hat dich dabei beobachtet. Sie trägt es heute noch ein, und nur Gutes. // g+1 | Close it and hand it in // The owner was watching you. She will write about it tonight, and only good things.
+- Nur die eine Seite lesen // Da steht: Wer das liest, schuldet mir drei Knöpfe. Darunter klebt ein Rechenschieber für die Zinsen. // t-3,i:luegenzahl | Read just the one page // It says: Whoever reads this owes me three buttons. A slide rule for the interest is stuck in underneath.
++ Tauziehen gegen die zweite Klasse | Tug of war against second class
+? Die zweite Klasse fordert die erste zum Tauziehen heraus. Beiden fehlt genau eine Person. | Second class has challenged first class to a tug of war. Each side is exactly one person short.
+- Bei der zweiten Klasse ziehen // Ihr gewinnt, weil sie das Tau am Mast festgebunden hat. Die Feier ist sehr herzlich. // t+4 | Pull for second class // You win, because they have tied the rope to the mast. The party is very warm.
+- Schiedsrichter sein und den Knoten finden // Du löst den Knoten, und beide Seiten fallen um. Die Kapitänin nennt das gerecht. // g+1 | Be the umpire and find the knot // You undo the knot, and both sides fall over. The captain calls that fair.
++ Nachts am Kartentisch | Night at the chart table
+? Der Steuermann ist eingeschlafen, mit der Nase genau auf dem nächsten Hafen. Das Schiff fährt trotzdem geradeaus. | The helmsman has fallen asleep with his nose right on the next harbour. The ship is still going straight ahead.
+- Seine Wache übernehmen // Das Meer ist still, und das Steuer ist warm. Am Morgen weiß es die Kapitänin, natürlich. // g+1 | Take over his watch // The sea is quiet and the wheel is warm. By morning the captain knows, of course.
+- Ihn wecken und schweigen // Er dankt es dir mit seinem Anteil an der Wettkasse. // t+4 | Wake him and say nothing // He thanks you with his share of the sweepstake.
++ Die Frau mit den zwei Schatten | The woman with two shadows
+? Bei Sonnenuntergang wirft eine Frau an der Reling zwei Schatten. Einer davon winkt dir. | At sunset a woman at the railing casts two shadows. One of them waves to you.
+- Höflich zurückgrüßen, beiden // Hinter ihr richtet sich jemand auf, der gerade seinen Schuh band. Er lacht und schenkt dir Pralinen. // i:nachreden | Greet both of them politely // Someone behind her straightens up from tying a shoe. He laughs and gives you some chocolates.
+- Nach zwei Fahrkarten fragen // Beide Schatten haben eine. Einer der beiden beschwert sich, und es ist der falsche. // t+2 | Ask for two tickets // Both shadows have one. One of them complains, and it is the wrong one.
++ Das Orchester ohne Noten | The band without music
+? Dem Bordorchester sind die Noten ins Meer geweht. Heute Abend soll getanzt werden. | The ship's band has lost its sheet music to the wind. There is to be dancing tonight.
+- Etwas vorsummen, das alle kennen // Es klingt jedes Mal anders und jedes Mal gut. Der Hut geht herum und kommt voll zurück. // t+5 | Hum something everyone knows // It sounds different every time, and good every time. The hat goes round and comes back full.
+- Ein Boot klarmachen und die Noten holen // Du bringst elf nasse Blätter und eine Stimmgabel zurück, die niemand vermisst. // i:gleich | Lower a boat and fetch the music // You bring back eleven wet sheets and a tuning fork that nobody has missed.
++ Der Papagei weiß Bescheid | The parrot knows
+? In der Bar sitzt ein Papagei und sagt: Der mit dem Hut hat keine Karte. Er sagt es zu jedem, der hereinkommt. | There is a parrot in the lounge that says: The one with the hat has no ticket. It says so to everyone who comes in.
+- Ihm einen neuen Satz beibringen // Er sagt jetzt: Die Zahlmeisterei ist sehr freundlich. Die Kapitänin hört es dreimal. // g+1 | Teach it a new sentence // It now says: The purser's office is very friendly. The captain hears it three times.
+- Dem Papagei einen Hut aufsetzen // Er schweigt beleidigt. Die Bar ist begeistert und sammelt für dich. // t+4 | Put a hat on the parrot // It falls into an offended silence. The lounge is delighted and has a collection for you.
++ Eis zum Frühstück | Ice for breakfast
+? Ein kleiner Eisberg zieht vorbei, höchstens so groß wie ein Klavier. Darauf sitzt ein Pinguin und wirkt beschäftigt. | A small iceberg drifts by, no bigger than a piano. A penguin is sitting on it, looking busy.
+- Den Pinguin zum Frühstück einladen // Er isst Fisch, dankt nicht und geht wieder. Alle geben dir Trinkgeld, als wärst du der Dompteur. // t+5 | Invite the penguin to breakfast // It eats the fish, gives no thanks and leaves. Everyone tips you as if you were its tamer.
+- Eis für die Kombüse holen // Fiete macht Zitroneneis. Die Kapitänin nimmt zweimal und schaut dich dabei an. // g+1 | Fetch ice for the galley // Fiete makes lemon ice. The captain has two helpings and looks at you while she does so.
++ Das Rettungsboot mit Gardinen | The lifeboat with curtains
+? Im dritten Rettungsboot hängen Gardinen, und auf dem Rand steht ein Blumentopf. Jemand hat Willkommen auf die Plane gestickt. | There are curtains in the third lifeboat and a flowerpot on the edge. Someone has embroidered Welcome on the cover.
+- Anklopfen // Niemand ist da, aber auf dem Tischchen liegt eine Tischkarte mit deinem Namen. Du steckst sie ein. // i:ehrlicher | Knock // Nobody is in, but on the little table there is a place card with your name on it. You pocket it.
+- Die Blumen gießen // Am nächsten Tag steht eine Zuckerdose da, mit einem Dank darunter. // i:schutz | Water the flowers // The next day there is a sugar bowl, with a thank you underneath.
++ Der Herr will aussteigen | The gentleman wants to get off
+? Mitten auf See verlangt ein Herr, sofort auszusteigen. Er habe zu Hause das Fenster offen gelassen. | In the middle of the sea a gentleman demands to be let off at once. He has left a window open at home.
+- Ein Telegramm an seine Nachbarin schicken // Das Fenster war zu. Die Nachbarin hat es dafür jetzt geöffnet, zum Lüften. Er zahlt erleichtert. // t+4 | Send a telegram to his neighbour // The window was shut. The neighbour has now opened it, for some air. He pays, relieved.
+- Ihm den Ausgang zeigen, eine Tür zur Vorratskammer // Er bleibt eine Stunde darin und kommt satt und ruhig zurück. Fiete ist nicht begeistert, die Kapitänin schon. // g+1 | Show him the exit, a door to the larder // He stays there for an hour and returns fed and calm. Fiete is not pleased, but the captain is.
++ Die Inventur | Stocktaking
+? Beim Zählen der Löffel fehlen drei. Beim zweiten Zählen sind es vier zu viel. | When you count the spoons, three are missing. When you count again, there are four too many.
+- Noch einmal zählen, langsam // Jetzt stimmt es. In der Schublade darunter lag ein Rechenschieber, der auch gern geholfen hätte. // i:luegenzahl | Count again, slowly // Now it is right. In the drawer below lay a slide rule that would have been glad to help.
+- Den Schnitt eintragen // Niemand prüft es nach. Du sparst eine Stunde und verdienst sie an der Garderobe. // t+3 | Enter the average // Nobody checks. You save an hour and earn it back at the cloakroom.
++ Ein Kind mit einer Frage | A child with a question
+? Ein Mädchen will wissen, ob man auf einem Schiff wohnen darf, wenn man sehr leise ist. | A girl wants to know whether you may live on a ship if you are very quiet.
+- Sagen, dass man auch laut sein darf // Sie holt sofort ihre Trommel. Die Kapitänin steht hinter dir und lächelt, zum ersten Mal seit Wochen. // g+1 | Say that you may be loud as well // She fetches her drum at once. The captain is standing behind you, smiling for the first time in weeks.
+- Ihr die sechzehn Verstecke nicht verraten // Sie nennt dir siebzehn. Für das letzte bekommst du ihr Duftwasser, selbst gemischt. // i:dreier | Not tell her about the sixteen hiding places // She names seventeen. For the last one she gives you her scented water, mixed by herself.
++ Nebelhorn in B | Foghorn in B flat
+? Das Nebelhorn ist einen halben Ton zu tief, sagt eine Passagierin, und sie habe eine sehr feine Nase für Töne. | The foghorn is a semitone flat, says a passenger, and she claims to have a very fine nose for notes.
+- Das Horn stimmen lassen // Es klingt jetzt so schön, dass zwei Schiffe antworten. Die Dame gibt dir ihr Fläschchen. // i:dreier | Have the horn tuned // It now sounds so lovely that two ships reply. The lady gives you her little bottle.
+- Alle anderen Instrumente tiefer stimmen // Das Orchester ist empört, die Dame zufrieden, und sie zahlt für beide. // t+4 | Tune all the other instruments down // The band is outraged, the lady is satisfied, and she pays for both.
++ Post für die Kapitänin | Post for the captain
+? Du sollst der Kapitänin einen Umschlag bringen. Er ist federleicht, als wäre das Blatt darin ganz leer. | You are to take the captain an envelope. It is as light as a feather, as if the sheet inside were quite blank.
+- Ihn gleich hinaufbringen // Sie nimmt ihn mit beiden Händen. Heute sei sie nicht streng, sagt sie, nur heute. // g+1 | Take it up at once // She takes it with both hands. She will not be strict today, she says, only today.
+- Ihn gegen das Licht halten // Nur ein winziges Loch, wie von einer Messerspitze. Du bringst ihn hinauf und sagst es ihr. Sie schenkt dir ihr Opernglas. // i:tasche | Hold it up to the light // Only a tiny hole, as if from the point of a knife. You take it up and tell her. She gives you her opera glasses.
++ Die längste Schlange der Welt | The longest queue in the world
+? Vor deinem Büro stehen vierzig Leute an. Niemand weiß, wofür, aber keiner will den Platz verlieren. | Forty people are queueing outside your office. Nobody knows what for, but no one wants to lose their place.
+- Ihnen etwas verkaufen // Du verkaufst Wartenummern. Sie sind sehr beliebt. // t+6 | Sell them something // You sell queue tickets. They are very popular.
+- Jedem die Hand geben // Bei der neununddreißigsten Hand erkennst du jemanden wieder und bekommst Riechsalz für den Arm. // i:verwirrt | Shake hands with everyone // At the thirty-ninth hand you recognise somebody, and are given smelling salts for your arm.

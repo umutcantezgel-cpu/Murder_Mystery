@@ -299,6 +299,36 @@ class Programm {
     );
   }
 
+  /// „Blinde Passagiere“: allein auf See, jeden Abend ein neu ausgeloster Tisch.
+  Filmtitel _passagiere(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.passagiere, r = stand.reise;
+    return Filmtitel(
+      id: 'passagiere',
+      titel: l.pass_titel,
+      zeile: l.pass_zeile,
+      marke: l.pass_marke,
+      spielen: () => context.go(Routes.passagiere),
+      spielenText: r == null ? l.pass_an_bord : l.pass_zurueck_an_bord,
+      ansehen: (stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) ?? 0) == 0 ? () => context.go('${Routes.passagiere}?tag=heute') : null,
+      ansehenText: l.pass_tagestisch,
+      vermerk: r != null ? l.pass_tag(r.tag + 1, r.route.abende) : (stand.kartei.isEmpty ? null : l.pass_plakat_stand(stand.kartei.length)),
+    );
+  }
+
+  /// „Maulwurf im Haus“: die große Runde, wer von euch gräbt?
+  Filmtitel _maulwurf(BuildContext context, L l, MetaStore meta) {
+    final spiele = meta.maulwurf.spiele;
+    return Filmtitel(
+      id: 'maulwurf',
+      titel: l.maul_titel,
+      zeile: l.maul_zeile,
+      marke: l.maul_marke,
+      spielen: () => context.go(Routes.maulwurf),
+      spielenText: l.maul_hin,
+      vermerk: spiele == 0 ? null : l.maul_plakat_stand(spiele),
+    );
+  }
+
   /// „Das Gerücht“: stille Post mit Buntstiften, an einem Gerät oder jeder am eigenen.
   Filmtitel _geruecht(BuildContext context, L l, MetaStore meta) {
     final spiele = meta.geruecht.spiele;
@@ -380,11 +410,12 @@ class Programm {
           _stummfilm(context, l, meta),
           _aufSendung(context, l, meta),
           _ohrenzeuge(context, l, meta),
+          _passagiere(context, l, meta),
           _puppenhaus(context, l, meta),
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_gesucht(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

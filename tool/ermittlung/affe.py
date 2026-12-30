@@ -43,7 +43,7 @@ def main() -> int:
             for zeile in lauf.stdout:
                 protokoll.write(zeile)
                 protokoll.flush()
-                if treffer := re.search(r"(FUND .*|ABBRUCH .*|  zuletzt: .*|\S+: \d+ verschiedene Knöpfe.*)", zeile):
+                if treffer := re.search(r"(FUND .*|FINGER .*|ABBRUCH .*|  zuletzt: .*|\S+: \d+ verschiedene Knöpfe.*)", zeile):
                     print(treffer[1], flush=True)
                     funde += treffer[1].startswith(("FUND", "ABBRUCH"))
         lauf.wait()

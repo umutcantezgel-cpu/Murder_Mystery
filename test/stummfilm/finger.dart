@@ -4,8 +4,8 @@ import 'package:mordakte/stummfilm/spielwerk.dart';
 
 /// Spielt eine Partie ohne Seite: drückt die Tasten in einem gewünschten Tempo.
 class Finger implements Kinoohr {
-  Finger(Partie partie, {bool geduldig = false, bool selbst = false}) {
-    werk = Spielwerk(partie, this, geduldig: geduldig, selbst: selbst);
+  Finger(Partie partie, {bool geduldig = false, bool selbst = false, Kurbel? kurbel, bool hakt = false}) {
+    werk = Spielwerk(partie, this, geduldig: geduldig, selbst: selbst, kurbel: kurbel, hakt: hakt);
   }
 
   late final Spielwerk werk;
@@ -73,4 +73,43 @@ class Finger implements Kinoohr {
   void brennt() => gehoert.add('brennt');
   @override
   void weiter() => gehoert.add('weiter');
+  @override
+  void klemmt() => gehoert.add('klemmt');
+}
+
+/// Zwei am Kino: eine Person dreht, eine spielt. [hand] macht aus dem Wunschtempo das gekurbelte.
+class Zwei extends Finger {
+  Zwei(super.partie, {super.geduldig, super.selbst, this.tasten = false}) : super(kurbel: Kurbel(), hakt: true);
+
+  /// Mit Pfeiltasten statt mit dem Finger.
+  final bool tasten;
+
+  /// Spielt den Film. Der Mensch am Klavier trifft um [daneben] Sekunden verschoben, beim Klemmen dreht einer zurück,
+  /// aber erst nach [schreck] Sekunden.
+  void drehe({double hand = 1, double daneben = 0, double schreck = 0.8, bool spielt = true}) {
+    const dt = 1 / 120;
+    final p = werk.partie, k = werk.kurbel!, grund = p.blatt.tempo / 60;
+    var seit = 0.0, seitTaste = 0.0, wohin = 0, bahn = 0;
+    while (!werk.fertig && dauer < 900) {
+      final soll = Kurbel.soll * p.wunsch(werk.pos) / grund * hand;
+      seit = k.klemmt ? seit + dt : 0;
+      if (tasten) {
+        seitTaste += dt;
+        if (k.klemmt ? seit > schreck && seitTaste > 0.25 : seitTaste >= 0.31 / soll) {
+          wohin += k.klemmt ? -1 : 1;
+          k.richtung(wohin % 4);
+          seitTaste = 0;
+        }
+      } else {
+        k.drehe(k.klemmt ? (seit > schreck ? -0.8 * dt : 0.3 * dt) : soll * dt);
+      }
+      // Hält den Saal beim Klemmen bei Laune.
+      if (spielt && k.klemmt && (seit * 4).floor() != ((seit - dt) * 4).floor()) werk.druecke(bahn = 1 - bahn);
+      werk.ticke(dt);
+      dauer += dt;
+      final g = werk.naechster;
+      if (!spielt || g == null || k.klemmt || werk.haelt != null || werk.brand > 0) continue;
+      if (werk.pos >= g.schlag + daneben * werk.tempo - 0.001) werk.druecke(g.bahn);
+    }
+  }
 }

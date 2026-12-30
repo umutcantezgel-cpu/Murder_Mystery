@@ -1,0 +1,987 @@
+{
+ "schild": "A line with a magnet hangs from the railing. The note on it says: “Old Town Fishing Club. We catch nothing. Members welcome.”",
+ "wieder": "The line is hanging from the railing. Down in the water something glints.",
+ "leer": "You have just pulled everything out here. The water needs to settle first. Perhaps by another bench, or later.",
+ "fertig": "The water is empty and very content. You let the magnet down all the same. Just because.",
+ "sammlungen": [
+  {
+   "id": "haus",
+   "name": "From house and garden",
+   "funde": [
+    {
+     "id": "k_pfanne",
+     "was": "halbe_pfanne",
+     "name": "Half a frying pan",
+     "text": "Straight down the middle. Two people parted here and divided everything fairly.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_deckel",
+     "was": "topfdeckel",
+     "name": "A saucepan lid",
+     "text": "It fits no pan. That has driven many a lid into the water.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "hedwig",
+     "dank": [
+      [
+       "hedwig",
+       "There it is! For twenty years I have been boiling the potatoes with a plate on top."
+      ],
+      [
+       "ich",
+       "How did it get into the canal?"
+      ],
+      [
+       "hedwig",
+       "Albert learned to skate on it. On one leg he made it as far as the bridge."
+      ]
+     ],
+     "falsch": {
+      "albert": "I have never seen it before. And please do not show it to my wife."
+     }
+    },
+    {
+     "id": "k_gabel",
+     "was": "bratgabel",
+     "name": "A carving fork",
+     "text": "Two prongs. Neptune in training.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_teedose",
+     "was": "teedose",
+     "name": "A tea caddy",
+     "text": "There is tea in it. Very weak, very long tea.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "lotte",
+     "dank": [
+      [
+       "lotte",
+       "That was a present from the blue door! And for years the blue door has been saying it was only a loan."
+      ],
+      [
+       "",
+       "She sniffs it, thinks and writes a label: “For everyone. Please wash up.”"
+      ]
+     ],
+     "falsch": {
+      "tilo": "That is tea? I have lost customers over less."
+     }
+    },
+    {
+     "id": "k_trichter",
+     "was": "trichter",
+     "name": "A funnel",
+     "text": "All day long the canal went straight through it. It kept none of it.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_krummloeffel",
+     "was": "loeffel",
+     "name": "A bent spoon",
+     "text": "Someone tried to bend it with the power of thought and let go in alarm.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_schere",
+     "was": "schere",
+     "name": "Flower scissors",
+     "text": "They still cut. The first thing they nick is your line.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "elli",
+     "dank": [
+      [
+       "elli",
+       "My good ones! I searched everything. The stall, the buckets, Pablo."
+      ],
+      [
+       "ich",
+       "Why Pablo?"
+      ],
+      [
+       "elli",
+       "Because he looked so innocent. He always looks like that. He cannot help it."
+      ]
+     ],
+     "falsch": {
+      "pablo": "At last! Could you please tell her it was not me?"
+     }
+    },
+    {
+     "id": "k_kanne",
+     "was": "giesskanne",
+     "name": "A watering can",
+     "text": "It is full. Down there that is no great achievement.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "pablo",
+     "dank": [
+      [
+       "pablo",
+       "I have been looking for that since the summer! I told Elli it was being repaired."
+      ],
+      [
+       "ich",
+       "What was wrong with it?"
+      ],
+      [
+       "pablo",
+       "Me. I was in love and watered the railing."
+      ]
+     ],
+     "falsch": {
+      "elli": "Goodness, I thought that was being repaired."
+     }
+    },
+    {
+     "id": "k_harke",
+     "was": "harke",
+     "name": "A rake",
+     "text": "It was lying with its teeth up. Even under water.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_oeffner",
+     "was": "oeffner",
+     "name": "A tin opener",
+     "text": "Two paces away lay the tin. If only the two of them had talked.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "berta",
+     "dank": [
+      [
+       "berta",
+       "My opener! Since the flood we have been coaxing the herring tins open with kind words."
+      ],
+      [
+       "",
+       "The black tomcat comes round the corner as if someone had called."
+      ]
+     ],
+     "falsch": {
+      "timo": "I bet that works on safes, too!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "werkstatt",
+   "name": "From the workshop",
+   "funde": [
+    {
+     "id": "k_platte",
+     "was": "eisenplatte",
+     "name": "A small iron plate",
+     "text": "Four screw holes, and a number in the middle: 23.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "wanda",
+     "dank": [
+      [
+       "wanda",
+       "Twenty-three. That cannot be. There are twenty-two lamps, and I know every one by its first name."
+      ],
+      [
+       "",
+       "She turns the plate over, and then over again."
+      ],
+      [
+       "wanda",
+       "By the canal it is always darker between the second and third bench. I thought it was the water."
+      ],
+      [
+       "ich",
+       "There is a lamp missing."
+      ],
+      [
+       "wanda",
+       "Then I shall build it. Bring me scrap, anything the magnet gives up. The fire will do the rest."
+      ]
+     ],
+     "falsch": {
+      "gustl": "Twenty-three? Ask Wanda. With numbers above twenty I always call Wanda.",
+      "emil": "There is no number twenty-three in any street. I should know."
+     }
+    },
+    {
+     "id": "k_zahnrad",
+     "was": "zahnrad",
+     "name": "A cogwheel",
+     "text": "Sixteen teeth, all its own.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_dreizehner",
+     "was": "schraubenschluessel",
+     "name": "A thirteen-millimetre spanner",
+     "text": "The thirteen is missing from every toolbox in the world. Now you know where it is.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "oskar",
+     "dank": [
+      [
+       "oskar",
+       "That is from tram thirteen! Without it the door would not close. We drove a whole winter wearing scarves."
+      ],
+      [
+       "ich",
+       "And the passengers?"
+      ],
+      [
+       "oskar",
+       "They waved. Nobody waves through a closed door."
+      ]
+     ],
+     "falsch": {
+      "wanda": "Nice spanner. It is not mine. Mine is missing, too."
+     }
+    },
+    {
+     "id": "k_kurbel",
+     "was": "kurbel",
+     "name": "A crank",
+     "text": "You turn it. Somewhere in town an awning opens. Coincidence.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_gewicht",
+     "was": "gewicht",
+     "name": "A weight",
+     "text": "Five kilos. The line groaned. So did you.",
+     "schwer": 3,
+     "gross": 1.0,
+     "besitzer": "henk",
+     "dank": [
+      [
+       "henk",
+       "That belongs on my press. Since it went missing, the apprentice from the bookshop has been sitting on the freshly glued books."
+      ],
+      [
+       "ich",
+       "All day?"
+      ],
+      [
+       "henk",
+       "He reads while he does it. Now I have to break it to him gently that he has been replaced."
+      ]
+     ],
+     "falsch": {
+      "jonas": "Please do not show that to Master Henk. I like sitting there."
+     }
+    },
+    {
+     "id": "k_karabiner",
+     "was": "karabiner",
+     "name": "A snap hook",
+     "text": "It snaps as soon as you touch it. It has lived alone for a long time.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_spaten",
+     "was": "spaten",
+     "name": "A spade",
+     "text": "Someone went digging in the canal. It was a short and very wet idea.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_lasthaken",
+     "was": "lasthaken",
+     "name": "A hook the size of a hand",
+     "text": "They used these to hoist pianos up to the third floor. You have not found the piano yet.",
+     "schwer": 3,
+     "gross": 1.0
+    },
+    {
+     "id": "k_hammer",
+     "was": "silberhammer",
+     "name": "A silver hammer",
+     "text": "Too beautiful for hammering. Whoever owned this asked the nail politely.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_schloss",
+     "was": "zahlenschloss",
+     "name": "A combination lock",
+     "text": "It is set to four zeros. Someone did not go to much trouble. It will not open all the same.",
+     "schwer": 1,
+     "gross": 1.0
+    }
+   ]
+  },
+  {
+   "id": "buehne",
+   "name": "From stages and parties",
+   "funde": [
+    {
+     "id": "k_krone",
+     "was": "krone",
+     "name": "A tin crown",
+     "text": "Inside it says “Head size 12”. A very small king.",
+     "schwer": 1,
+     "gross": 0.8,
+     "besitzer": "viktor",
+     "dank": [
+      [
+       "viktor",
+       "The crown! For two years the king has been wearing a trivet and telling himself it is the fashion."
+      ],
+      [
+       "",
+       "A king comes out of the suitcase, gets his crown and bows to you. Then Punch whacks him."
+      ]
+     ],
+     "falsch": {
+      "tilo": "Thank you, we already have one. It hangs above the door."
+     }
+    },
+    {
+     "id": "k_dolch",
+     "was": "theaterdolch",
+     "name": "A stage dagger",
+     "text": "The blade slides into the handle whenever things get serious. The politest dagger in town.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_pokal",
+     "was": "pokal",
+     "name": "A trophy",
+     "text": "“Third place”, it says. It does not say what for. It was lying a long way out, so presumably throwing.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_spieluhr",
+     "was": "spieluhr",
+     "name": "A music box",
+     "text": "It still plays. Three notes, then water.",
+     "schwer": 2,
+     "gross": 1.0,
+     "besitzer": "rosa",
+     "dank": [
+      [
+       "rosa",
+       "No. It cannot be."
+      ],
+      [
+       "",
+       "She turns the key. Three notes, a gulp of water, and then the whole waltz plays."
+      ],
+      [
+       "rosa",
+       "I learned to dance to that. With a kitchen chair. It was the best partner I ever had, it never once trod on my toes."
+      ]
+     ],
+     "falsch": {
+      "ilja": "A little damp in the bass. But it belongs to someone who counts in threes."
+     }
+    },
+    {
+     "id": "k_tresenglocke",
+     "was": "glocke",
+     "name": "A small bell",
+     "text": "You ring it. Two ducks turn up and wish to be served.",
+     "schwer": 1,
+     "gross": 0.8,
+     "besitzer": "kolb",
+     "dank": [
+      [
+       "kolb",
+       "The one from the counter. Reported lost by me, to me, four years ago."
+      ],
+      [
+       "ich",
+       "And how have people been calling you since then?"
+      ],
+      [
+       "kolb",
+       "They have not. They coughed. All this time I thought something was going around."
+      ]
+     ],
+     "falsch": {
+      "gustl": "I know the sound of that. Lost property, counter, on the left."
+     }
+    },
+    {
+     "id": "k_stimmgabel",
+     "was": "stimmgabel",
+     "name": "A tuning fork",
+     "text": "You strike it and hold it to the water. The canal is a little flat.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "ilja",
+     "dank": [
+      [
+       "ilja",
+       "You have found my A! For months I have been tuning to the tram."
+      ],
+      [
+       "",
+       "He strikes it and listens. Over on the wall the cat turns one ear."
+      ],
+      [
+       "ilja",
+       "You see. She can hear it, too."
+      ]
+     ],
+     "falsch": {
+      "rosa": "For dancing you do not need one note. You need the next one."
+     }
+    },
+    {
+     "id": "k_mikrofon",
+     "was": "mikrofon",
+     "name": "A microphone",
+     "text": "You say “One, two”. On the far bank a frog answers.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_leuchter",
+     "was": "leuchter",
+     "name": "A candlestick",
+     "text": "Three arms, and it did not hold on with any of them.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_puder",
+     "was": "puderdose",
+     "name": "A powder compact",
+     "text": "There is a mirror in the lid. For the first time you see what you look like when fishing.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_nadel",
+     "was": "krawattennadel",
+     "name": "A tie pin",
+     "text": "A tiny silver dachshund. It looks as if the water had been beneath its dignity.",
+     "schwer": 1,
+     "gross": 1.5,
+     "besitzer": "wieland",
+     "dank": [
+      [
+       "wieland",
+       "Canis minimus! My pupils gave me that when I retired. Twenty-eight signatures and one dachshund."
+      ],
+      [
+       "ich",
+       "And then you dropped it in?"
+      ],
+      [
+       "wieland",
+       "I did not. Baron saw his reflection and shook his head. I was holding him at the time."
+      ]
+     ],
+     "falsch": {
+      "mila": "Oh, a dog! It is even smaller than Baron!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "taschen",
+   "name": "From other people’s pockets",
+   "funde": [
+    {
+     "id": "k_ring",
+     "was": "silberring",
+     "name": "A ring",
+     "text": "Inside it says: “For ever. Or until Wednesday.”",
+     "schwer": 1,
+     "gross": 1.3
+    },
+    {
+     "id": "k_taschenuhr",
+     "was": "uhr",
+     "name": "A pocket watch",
+     "text": "It stopped at ten past four. It looks relieved.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "anton",
+     "dank": [
+      [
+       "anton",
+       "Ah. I did not lose that, my young friend. I threw it."
+      ],
+      [
+       "ich",
+       "Why would you do that?"
+      ],
+      [
+       "anton",
+       "It was always fast. I was early everywhere and had to talk to everybody. That is how I came to know every soul in this town."
+      ],
+      [
+       "",
+       "He winds it up. It is fast. He smiles and puts it in his pocket."
+      ]
+     ],
+     "falsch": {
+      "nora": "I know that watch from photographs. In all of them it is already later."
+     }
+    },
+    {
+     "id": "k_bund",
+     "was": "schluesselbund",
+     "name": "A bunch of keys",
+     "text": "Eleven keys. You try them on the nearest door. None of them fits, but the eleventh looks as if it knew where it belonged.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_muenze",
+     "was": "muenze",
+     "name": "A coin",
+     "text": "Someone made a wish and picked the wrong body of water.",
+     "schwer": 1,
+     "gross": 1.3
+    },
+    {
+     "id": "k_armbanduhr",
+     "was": "armbanduhr",
+     "name": "A wristwatch",
+     "text": "Waterproof to fifty metres. The canal has two. It stopped on principle.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_fingerhut",
+     "was": "fingerhut",
+     "name": "A thimble",
+     "text": "A helmet for a finger that has seen a lot.",
+     "schwer": 1,
+     "gross": 1.2
+    },
+    {
+     "id": "k_kamm",
+     "was": "kamm",
+     "name": "A tin comb",
+     "text": "Three teeth are missing. So, presumably, is the hair.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_blechmarke",
+     "was": "anhaenger",
+     "name": "A tin tag on a ring",
+     "text": "“Reward: one song”, it says, and below it a telephone number with four digits. You start humming, just in case.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_nassfilm",
+     "was": "filmdose",
+     "name": "A film can",
+     "text": "There is a film in it. It shows nothing but water. It is a very good likeness, though.",
+     "schwer": 1,
+     "gross": 1.0,
+     "besitzer": "konrad",
+     "dank": [
+      [
+       "konrad",
+       "That slipped out of my coat pocket thirty years ago. The case was solved after that, by the way."
+      ],
+      [
+       "ich",
+       "Without the evidence?"
+      ],
+      [
+       "konrad",
+       "The culprit helped me look for it. After two hours in the cold water he confessed to everything."
+      ]
+     ],
+     "falsch": {
+      "marlies": "Ask Konrad. Wherever there is a wet film, Konrad is not far away."
+     }
+    },
+    {
+     "id": "k_koffergriff",
+     "was": "koffergriff",
+     "name": "A suitcase handle",
+     "text": "Someone carried on with the rest of the suitcase. Presumably in their arms.",
+     "schwer": 1,
+     "gross": 1.0
+    }
+   ]
+  },
+  {
+   "id": "raetsel",
+   "name": "Nobody can explain it",
+   "funde": [
+    {
+     "id": "k_daumen",
+     "was": "messingdaumen",
+     "name": "A brass thumb",
+     "text": "Only the thumb. It points up, whichever way you put it down.",
+     "schwer": 1,
+     "gross": 1.2
+    },
+    {
+     "id": "k_telefon",
+     "was": "telefon",
+     "name": "A telephone",
+     "text": "You answer it. You never know. It sounds like a seashell.",
+     "schwer": 3,
+     "gross": 0.8,
+     "besitzer": "marlies",
+     "dank": [
+      [
+       "marlies",
+       "Good heavens. The agency’s old telephone."
+      ],
+      [
+       "ich",
+       "How did it get into the canal?"
+      ],
+      [
+       "marlies",
+       "I threw it in. It rang every evening, just when the cocoa was ready."
+      ],
+      [
+       "",
+       "She puts it in the cupboard, right at the back, and lays a blanket over it to be on the safe side."
+      ]
+     ],
+     "falsch": {
+      "konrad": "The telephone! Marlies claimed it had been stolen. I investigated for three weeks."
+     }
+    },
+    {
+     "id": "k_schild",
+     "was": "ladenschild",
+     "name": "A shop sign",
+     "text": "“Back in a minute.” It is covered in weed.",
+     "schwer": 2,
+     "gross": 0.9
+    },
+    {
+     "id": "k_lampe",
+     "was": "grubenlampe",
+     "name": "A miner’s lamp",
+     "text": "There is no mine for miles around. Perhaps someone was very thorough about clearing out the cellar.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_ritterhand",
+     "was": "panzerhandschuh",
+     "name": "An iron glove",
+     "text": "Only the left one. Somewhere a knight is riding about with one cold hand.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_zwerg",
+     "was": "gartenzwerg",
+     "name": "A garden gnome with a rod",
+     "text": "The rod is made of iron, and there is a rubber fish on it. He has caught more than the whole club.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_thermometer",
+     "was": "thermometer",
+     "name": "A thermometer",
+     "text": "Four degrees. It shows them as if it were making a complaint.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_klinke",
+     "was": "klinke",
+     "name": "A door handle",
+     "text": "You press it down. The wind stops. You let go, and it blows again.",
+     "schwer": 1,
+     "gross": 1.0
+    },
+    {
+     "id": "k_helm",
+     "was": "grubenhelm",
+     "name": "A helmet with a dent",
+     "text": "The dent is on the inside. You would rather not think about it.",
+     "schwer": 2,
+     "gross": 1.0
+    },
+    {
+     "id": "k_schachbauer",
+     "was": "schachfigur",
+     "name": "An iron pawn",
+     "text": "Two squares forward, one more, one more, and then it ran out of board.",
+     "schwer": 1,
+     "gross": 1.2,
+     "besitzer": "martha",
+     "dank": [
+      [
+       "martha",
+       "That is from our travelling set. I sacrificed him nineteen times, and the twentieth time he jumped."
+      ],
+      [
+       "",
+       "She stands him on the palm of her hand and gives him a stern look."
+      ],
+      [
+       "martha",
+       "Welcome back. It is your move."
+      ]
+     ],
+     "falsch": {
+      "oskar": "It is not mine. I only ever lose whole games.",
+      "timo": "He is heavy! I could win with him, too."
+     }
+    }
+   ]
+  }
+ ],
+ "schrott": [
+  {
+   "was": "nagel",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A bent nail. It did its best.",
+    "A nail. A straight one! You keep it all the same."
+   ]
+  },
+  {
+   "was": "schraube",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A screw. A loose one, at any rate.",
+    "A screw with a left-hand thread. It always wanted to be different."
+   ]
+  },
+  {
+   "was": "blechdose",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A tin. Empty, except for whoever lives in it. You carefully put them back.",
+    "A tin without a lid. The contents have escaped."
+   ]
+  },
+  {
+   "was": "draht",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A piece of wire. It is shaped like a question mark.",
+    "Wire. A lot of wire. Even more wire."
+   ]
+  },
+  {
+   "was": "buegel",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A coat hanger. Once again the water had nothing to wear."
+   ]
+  },
+  {
+   "was": "schlossblech",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A lock plate. Its door has moved on."
+   ]
+  },
+  {
+   "was": "beschlag",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A fitting from a crate. It outlived the crate and will not talk about it."
+   ]
+  },
+  {
+   "was": "eimer",
+   "schwer": 2,
+   "stueck": 2,
+   "texte": [
+    "A bucket with no bottom. Down here it was full for once.",
+    "A bucket with a hole. Something looks at you through the hole and swims away."
+   ]
+  },
+  {
+   "was": "stecker",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A plug. Just as well it found nothing down here to fit into."
+   ]
+  },
+  {
+   "was": "batterie",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "An old battery. The ducks look as if they wanted to say thank you."
+   ]
+  },
+  {
+   "was": "kette",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A chain. On the other end there is more chain."
+   ]
+  },
+  {
+   "was": "gluehbirne",
+   "schwer": 1,
+   "stueck": 1,
+   "texte": [
+    "A light bulb. You had been hoping for an idea."
+   ]
+  }
+ ],
+ "laterne": [
+  {
+   "ab": 0,
+   "text": "A chalk circle on the cobbles. Next to it: “This is where it goes. W.”"
+  },
+  {
+   "ab": 10,
+   "text": "Two long legs made of pipe and wire, nothing else. The heron from the canal stands beside them and compares."
+  },
+  {
+   "ab": 22,
+   "text": "Now it has a belly made of two buckets and a teapot. No doubt about it: it is going to be a bird."
+  },
+  {
+   "ab": 36,
+   "text": "Wings made of lids and lock plates. When the wind blows, they rattle softly. Only the head is still missing."
+  },
+  {
+   "ab": 50,
+   "text": "A heron made of nothing but lost things. In its beak it holds a lamp, and on its foot is a plate with four screws: 23."
+  }
+ ],
+ "verein": [
+  {
+   "ab": 1,
+   "text": "Dear new member! It has come to our attention that you have caught something. It can happen to anyone. Please do not blame yourself."
+  },
+  {
+   "ab": 8,
+   "text": "Eight items! There is talk in the club. The heron has complained. He has been standing on the bank for years, and he has never seen anything like it."
+  },
+  {
+   "ab": 16,
+   "text": "The committee has voted on your expulsion. One in favour, one against, the heron abstained. You may stay."
+  },
+  {
+   "ab": 25,
+   "text": "We hereby appoint you vice chairman. We hope that with all the meetings you will no longer have time to fish."
+  },
+  {
+   "ab": 36,
+   "text": "This year our challenge cup for the smallest catch goes to nobody. You know why."
+  },
+  {
+   "ab": 50,
+   "text": "The canal is empty. There has never been so much nothing in it, and the club owes that to you. One more request: by the third bench lies something made of iron on which our hooks have been snagging for years."
+  }
+ ],
+ "kassette": {
+  "was": "schatulle",
+  "name": "An iron box",
+  "schwer": 3,
+  "gross": 1.1,
+  "text": "It is locked. You take the bunch of keys out of your pocket. Ten do not fit. The eleventh has been waiting for this moment.",
+  "blatt": [
+   "Founding of the fishing club. Present: four people and a heron.",
+   "Rule one: we catch nothing. Whoever catches something goes home, and we want to stay a little longer.",
+   "Rule two: whoever does catch something takes it to the person who is missing it.",
+   "Rule three: there is always room on the bench."
+  ],
+  "ende": "At the bottom of the box lies a folded hat with eleven fish hooks and not a single piece of bait. It fits you.",
+  "fund": {
+   "id": "k_protokoll",
+   "was": "papiere",
+   "name": "The founding sheet",
+   "text": "Four signatures and the print of a large bird’s foot.",
+   "schwer": 1,
+   "gross": 1.0,
+   "besitzer": "tilo",
+   "dank": [
+    [
+     "",
+     "He reads the sheet twice. The second time he sits down."
+    ],
+    [
+     "tilo",
+     "Whoever catches something goes home. So that is why."
+    ],
+    [
+     "ich",
+     "Did you not know?"
+    ],
+    [
+     "tilo",
+     "I took the club over from an old man with a broom. He said: it is quite simple, Tilo, you just have to stay sitting."
+    ],
+    [
+     "",
+     "He moves over a little."
+    ],
+    [
+     "tilo",
+     "Mondays, from ten. I will bring cocoa. You, please, bring nothing."
+    ]
+   ],
+   "falsch": {
+    "gustl": "I know the one with the broom! He is the man who swept before me. Show it to Tilo."
+   }
+  }
+ },
+ "kleid": {
+  "id": "angler",
+  "name": "Hat with eleven hooks",
+  "text": "And a jacket that smells of canal. It makes you officially a member who catches nothing.",
+  "look": {
+   "coat": "#6a7350",
+   "skin": "#e8c2a4",
+   "hair": "#4a3524",
+   "hat": "cloche",
+   "build": "normal",
+   "outfit": "suit",
+   "gender": "m",
+   "clothing": "Olivgrüne Anglerjacke",
+   "headColor": "#7d7a55"
+  }
+ },
+ "stellen": [
+  [
+   10.4,
+   33.5
+  ],
+  [
+   16.6,
+   33.5
+  ],
+  [
+   27.6,
+   33.5
+  ]
+ ],
+ "reiher": [
+  24.6,
+  33.2
+ ]
+}

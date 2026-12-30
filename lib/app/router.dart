@@ -20,6 +20,8 @@ import '../geruecht/geruecht_seite.dart';
 import '../geruecht/seite.dart';
 import '../gesucht/gesucht_seite.dart';
 import '../hotel/hotel_seite.dart';
+import '../maulwurf/maulwurf_seite.dart';
+import '../maulwurf/seite.dart';
 import '../unruh/handbuchseite.dart';
 import '../unruh/runde.dart';
 import '../unruh/unruh_seite.dart';
@@ -38,6 +40,7 @@ import '../kasse/kasse_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
+import '../passagiere/passagiere_seite.dart';
 import '../peilwagen/jagd_haus.dart';
 import '../peilwagen/jagd_runde.dart';
 import '../peilwagen/peilwagen_seite.dart';
@@ -59,6 +62,7 @@ import '../kabinett/kabinett_seite.dart';
 import '../zeitung/zeitung_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
 import '../puppenhaus/puppenhaus_seite.dart';
+import '../puppenhaus/tage.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
 import '../geschichte/asservate.dart';
@@ -153,10 +157,14 @@ abstract final class Routes {
   static const bunterabend = '/bunterabend';
   static const bunterabendReihum = '/bunterabend/reihum';
   static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
+  static const maulwurf = '/maulwurf';
+  static const maulwurfrunde = '/maulwurf/runde';
+  static const maulwurfTreffen = '/gemeinsam?ziel=${RundenKapitel.maulwurf}';
   static const geruecht = '/geruecht';
   static const geruechtrunde = '/geruecht/runde';
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
   static const gesucht = '/gesucht';
+  static const passagiere = '/passagiere';
   static const hotel = '/hotel';
   static const hotelRunde = '/hotel?runde=1';
   static const unruh = '/unruh';
@@ -342,7 +350,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(
       path: Routes.stummfilm,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(_woher(s), KinoSeite(los: s.uri.queryParameters['los'] == '1', zurueck: _woher(s)))),
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(_woher(s), KinoSeite(key: ValueKey(s.uri.queryParameters['film']), zuZweit: s.uri.queryParameters['zuzweit'] == '1', film: s.uri.queryParameters['film'], von: s.uri.queryParameters['von'], los: s.uri.queryParameters['los'] == '1', zurueck: _woher(s)))),
     ),
     GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(
@@ -381,9 +389,18 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
+    GoRoute(path: Routes.maulwurf, pageBuilder: (c, s) => _fade(c, s, MaulwurfSeite(zurueck: _woher(s), heute: _leute(s)))),
+    GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
     GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), heute: _leute(s)))),
+    GoRoute(
+      path: Routes.passagiere,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, PassagiereSeite(key: ValueKey(tag), zurueck: _woher(s), tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
     GoRoute(path: Routes.hotel, pageBuilder: (c, s) => _fade(c, s, HotelSeite(key: ValueKey(s.uri.queryParameters['runde']), zurueck: _woher(s), runde: s.uri.queryParameters['runde'] == '1'))),
     GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(

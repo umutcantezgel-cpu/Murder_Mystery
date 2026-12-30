@@ -1,0 +1,132 @@
+titel Die Premiere // The Premiere
+folge Der Schatten, der kündigte // The Shadow Who Quit
+ende Geschnitten von Vilma Sárkány. Der Vogel: Herr Melzer. Am Klavier: Sie. // Cut by Vilma Sárkány. The bird: Mr. Melzer. At the piano: you.
+plakat 1 44
+
+== davor
+ort strasse
+erzaehler: Samstag, der zweiundzwanzigste Juni. Die Schlange reicht um die Ecke, am Lichtpalast vorbei. Drüben geht das Licht aus: Der Portier hat zugesperrt und stellt sich hinten an. // Saturday, the twenty-second of June. The queue goes round the corner, past the Palace of Light. Over there the lights go out: the doorman has locked up and joined the end of the queue.
+ort kassa
+leni: Ausverkauft. Der Herr mit dem Pelz hat für eine Karte bezahlt und gefragt, ob er stehen darf. // Sold out. The gentleman with the fur paid for one ticket and asked whether he might stand.
+kment: Es hat achtundzwanzig Grad. // It is eighty-two degrees out there.
+leni: Der Pelz war für die Lampe. Sie haben ihn zurückgegeben, und jetzt traut er sich nicht, ihn auszuziehen. // The fur was for the lamp. You gave it back, and now he doesn't dare take it off.
+ort dahinter
+poldi: Das Funkhaus sendet heute zwei Stunden Pausenzeichen. Alle Leute, die sprechen können, sitzen hier. // The radio station is broadcasting two hours of interval signal tonight. Everybody who knows how to talk is sitting here.
+kratochwil: Elf Szenen sind in der Dose, so wie Sie sie gespielt haben. Die zwölfte ist nicht fertig geworden. // Eleven scenes are in the can, just as you played them. The twelfth never got finished.
+vilma: Die zwölfte spiele ich heute. Hinter der Leinwand, mit der Hand, während alle zuschauen. Es gibt drei Schlüsse. Ich weiß nicht, welcher es wird. // I am playing the twelfth tonight. Behind the screen, by hand, while everyone is watching. There are three endings. I don't know which it will be.
+leni: Und wer weiß es? // And who does?
+vilma: Das Klavier. // The piano.
+
+== danach
+ort saal
+erzaehler: Das Licht geht an. Niemand klatscht. Man hört Edison in Reihe eins, wie er sich hinsetzt. // The lights come on. Nobody claps. You can hear Edison in row one, sitting down.
+erzaehler: Und dann klatscht hinten links einer. Er hat an jedem Finger ein Pflaster, es klingt ganz dumpf. Und dann alle. // And then someone at the back, on the left, begins to clap. He has a plaster on every finger, it sounds quite muffled. And then everyone does.
+kalmus: Ich habe nichts mitgeschrieben. Ich habe es vergessen. Das ist mir noch nie passiert. // I didn't take any notes. I forgot. That has never happened to me before.
+kment: Kommen Sie vor, Frau Sárkány. Vor die Leinwand. Nein, ganz vor. // Come out, Miss Sárkány. In front of the screen. No, all the way.
+vilma: Ich war noch nie auf dieser Seite. Man sieht ja gar nichts vor lauter Licht. // I have never been on this side. You can't see a thing for all the light.
+leni: Aber wir sehen Sie. // But we can see you.
+
+== schluss
+ort dahinter
+erzaehler: Mitternacht. Die Sessel sind hochgeklappt, der Projektor knackt noch ein bisschen. // Midnight. The seats are folded up, the projector is still ticking as it cools.
+melzer: Der Vogel hat gewackelt. // The bird wobbled.
+vilma: Vögel wackeln. // Birds do wobble.
+melzer: Im Herbst hätte ich Zeit. Ich könnte Bäume schneiden. Nur Bäume. Ohne Namen vorne drauf. // I should have time in the autumn. I could cut out trees. Only trees. No name at the front.
+vilma: Mit Namen. Hinten, klein, wo alle stehen, die etwas gemacht haben. Um sieben, Herr Melzer. Und heizen Sie ein. // With your name. At the end, small, where everyone goes who has made something. Seven o'clock, Mr. Melzer. And light the stove.
+ort saal
+kment: Der Lichtpalast hat angerufen. Sie fragen, ob wir den Film ausborgen. Mit Klavier. // The Palace of Light telephoned. They are asking whether they may borrow the film. With the piano.
+poldi: Und? // And?
+kment: Ich habe gesagt, das Klavier ist angewachsen. // I told them the piano is attached.
+vilma: Ich habe zwanzig Jahre im Dunkeln gesessen und geglaubt, das gehört so. Danke, dass Sie gewartet haben, wenn ich gewartet habe. // I sat in the dark for twenty years and thought that was how it had to be. Thank you for waiting whenever I waited.
+vilma: Lassen Sie das Licht an, wenn Sie gehen. Vielleicht kommt noch jemand. // Leave the light on when you go. Somebody may still come.
+
+== szene bruecke nacht
+auftrag Die Laternenputzerin schenkt dem Schatten eine eigene Laterne. Was er damit macht, steht nicht im Drehbuch. // The lamplighter gives the shadow a lantern of his own. What he does with it isn't in the script.
+karte „Wer ein Licht trägt, ist kein Schatten mehr.“ // “Anyone who carries a light is no longer a shadow.”
+laenge 72
+wurf
+figur konsul 0.12 > ohne
+figur lerche 0.72 <
+ding laterne 0.72
+figur schatten=konsul 0.42 > schatten
+figur farbe=konsul 0.42 > bunt
+ding papiervogel -0.2 y 0.6 g 0.9
+blende farbe
+klappe morgen
+kurz Das eigene Licht // A Light of His Own
+sagt Er hat eine Farbe. Zwanzig Jahre schneide ich Schwarz, und jetzt hat er eine Farbe. Und einen Schatten. // He has a colour. For twenty years I have been cutting black, and now he has a colour. And a shadow.
+gut
+0-24 lerche haelt laterne
+2-14 lerche geht x 0.6
+14 lerche verbeugt
+18 schatten greift
+24-36 schatten haelt laterne
+28 schatten fuehlt
+licht 36 gold
+! 36 bunt_glueck
+36 schatten weg
+36 farbe da
+36-72 farbe haelt laterne
+36 farbe erschrickt
+40 lerche erschrickt
+44 farbe fuehlt
+46 konsul verbeugt
+48-66 papiervogel x 0.66 y 0.66
+54 farbe zeigt
+58 lerche lacht
+60 konsul winkt
+64 farbe winkt
+66-72 papiervogel x 0.9 y 0.7
+klappe donau
+kurz Alle tanzen // Everybody Dances
+sagt Die Schatten sind alle gekommen! Ich habe nur zwei Hände, ich weiß nicht, wer die anderen gehalten hat. // The shadows have all come! I have only got two hands, I don't know who was holding the others.
+figur dame=pfau 1.2 < schatten
+figur langer=kranich 1.3 < schatten
+figur kleiner=spatz -0.3 > schatten
+0-20 lerche haelt laterne
+2-12 lerche geht x 0.6
+14 schatten greift
+20-30 schatten haelt laterne
+22-34 dame tanzt x 0.86
+24-36 kleiner tanzt x 0.24
+26-38 langer tanzt x 0.96
+licht 30 gold
+! 30 bunt_glueck
+30 schatten weg
+30 farbe da
+30-72 farbe haelt laterne
+30 farbe tanzt
+34 konsul tanzt
+36 lerche tanzt
+40-52 papiervogel x 0.5 y 0.74
+44-56 farbe tanzt x 0.5
+52-72 papiervogel x 1.3 y 0.6
+konfetti 44-72
+62 farbe verbeugt
+64 lerche verbeugt
+klappe mondschein
+kurz Er zündet alle an // He Lights Them All
+sagt Er behält es nicht. Er geht damit herum und macht den anderen Licht. Auf diesen Schluss wäre ich nie gekommen. // He doesn't keep it. He goes around with it and gives the others light. I would never have thought of that ending.
+ding zweite=laterne 0.12
+0-18 lerche haelt laterne
+2-12 lerche geht x 0.6
+12 lerche fuehlt
+18-30 schatten haelt laterne
+20 schatten fuehlt
+licht 30 rosa
+! 30 bunt_glueck
+30 schatten weg
+30 farbe da
+30-72 farbe haelt laterne
+34-44 farbe geht x 0.26 <
+44 farbe verbeugt
+46 zweite da
+46-72 konsul haelt zweite
+! 46 ding_leiter
+licht 46 gold
+48 konsul erschrickt
+52 konsul fuehlt
+54-64 farbe geht x 0.42 >
+54-72 papiervogel x 0.7 y 0.68
+60 lerche winkt
+66 farbe winkt

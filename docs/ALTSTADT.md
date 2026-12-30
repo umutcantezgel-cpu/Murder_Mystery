@@ -20,6 +20,9 @@ Allein spielbar, Seite `/altstadt`, Eingang über den Aufträgen auf `/beschattu
 | `lib/altstadt/notizbuch.dart` | Gefallen, Leute, Fotos, Tasche, Garderobe |
 | `lib/altstadt/faelle.dart` | kleine Fälle: `Fallwerk` setzt sie zusammen, `Fallbuch` führt durch den laufenden |
 | `lib/altstadt/fallblatt.dart` | der laufende Fall im Notizbuch: Hinweise, Verdächtige, Bilanz |
+| `lib/altstadt/schach.dart`, `schachspiel.dart` | Schach mit fünf Leuten und Bertas Rätselheft; Regeln und Gegner in `lib/schach` |
+| `lib/altstadt/kanal.dart` | Magnetangeln: was unten liegt, was gefunden ist, Laterne und Vereinspost |
+| `lib/game/scene/kulisse_kanal.dart` | der Kanal vor dem Kai: Wasser, Mauer, Geländer, Brücke |
 | `lib/altstadt/stand.dart` | der Spielstand, gespeichert unter `altstadt` im `MetaStore` |
 | `lib/game/scene/kleintiere.dart` | Tiere und kleine Dinge, mit Code gezeichnet |
 
@@ -31,6 +34,8 @@ Quelle ist Python in `tool/altstadt/`, jeder Text als „Deutsch // English“:
 - `gefallen_1.py`, `gefallen_2.py`, `fest.py`: Gefallen
 - `welt.py`: Tiere, Motive, Fundsachen, Dinge zum Ansehen
 - `faelle.py`: Vorfälle, Steckbriefe und Aussagen der kleinen Fälle
+- `schach.py`: was die fünf Schachspieler sagen und erzählen (`content/altstadt/schach.json`)
+- `kanal.py`: Fundstücke, Schrott, Laterne und Briefe vom Angelverein (`content/altstadt/kanal.json`)
 
 ```
 python3 tool/altstadt/bauen.py
@@ -87,3 +92,20 @@ Nach zwei Gefallen wartet in der Detektei ab und zu jemand mit einem kleinen Fal
 Ein neuer Vorfall kommt in `VORFAELLE`. Täter und Zeugen werden ausgelost, darum muss jeder Grund zu allen passen, die nicht in `nicht` stehen: zu Alten und Kindern, ohne „er“ und „sie“. Platzhalter: `{taeter}`, `{klient}`, `{zeit}`, `{wo}`, `{namen}`, gebeugt `{taeter_n}` und `{klient_n}` („Herrn Wieland“).
 
 Wer in den `STECKBRIEFE` steht, muss auch so aussehen: `test/altstadt/faelle_test.dart` vergleicht jeden Zug mit der gezeichneten Figur, baut 2000 Fälle und lässt eine Spürnase vierzig hintereinander lösen (`ZEIG=1` zeigt die Verteilung). Bilder: `SZENEN="6/0/tuer_nord_2/klient 6/0/tuer_nord_2/fall:9 6/0/tuer_nord_2/schatten:hut 6/0/kai_ost/spur:tasse:kind"`.
+
+## Schach
+
+Fünf Leute spielen mit, von Timo (Stufe 1) bis Martha (Stufe 5): `Schachgegner` in `lib/altstadt/schach.dart` hält ihre `Spielweise`. Nach jeder zu Ende gespielten Partie erzählt der Gegner eine seiner Geschichten, gleich wie sie ausging. Eine Partie bleibt stehen, wenn man aufsteht. Beim ersten Anfassen einer Figur erklärt Timo, wie sie zieht.
+
+Am Kiosk liegt Bertas Rätselheft mit 220 Aufgaben (Matt in einem bis drei Zügen). `dart run tool/schach/raetsel.dart` sucht neue und schreibt `content/schach/aufgaben.json`. Ein Test rechnet nach, dass jede genau einen richtigen ersten Zug hat.
+
+## Magnetangeln
+
+Am Geländer hängen drei Leinen (`KANAL['stellen']`). Ein Wurf bringt fünf Dinge: zwei Fundstücke aus den Sammlungen und drei Stück Schrott. Danach ruht die Stelle, bis sich das Licht ändert.
+
+- Fünf Sammlungen zu zehn Fundstücken. Mit `wem=` und `dank=` gehört eines jemandem: Es liegt dann in der Tasche und wird im Gespräch über „Etwas zeigen“ zurückgegeben. `falsch=` ist, was andere dazu sagen.
+- `was` ist eine Zeichnung aus `lib/handgriffe/bild/fundstuecke.dart`, `schwer` (1 bis 3) bestimmt, wie langsam man ziehen muss.
+- Sobald Wanda ihre Platte hat, baut sie aus dem Schrott die 23. Laterne (`LATERNE`, fünf Stufen, Zeichnung `schrottreiher`).
+- Der Angelverein schreibt zu bestimmten Fundzahlen (`VEREIN`). Wenn alles oben ist, hängt an der dritten Leine der eiserne Kasten (`KASSETTE`).
+
+`test/altstadt/kanal_test.dart` angelt vom ersten Fund bis zum Kasten. Bilder: `SZENEN="0/0/17,32.4/angel:1 0/0/17,32.4/wurf:1 0/0/17,32.4/fang:1 0/2/21,31.6/kanal:55 0/0/17,32.6/sammlung:50"`.

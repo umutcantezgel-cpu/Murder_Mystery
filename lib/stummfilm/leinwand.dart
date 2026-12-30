@@ -153,17 +153,21 @@ class _Rahmen extends CustomPainter {
 
 /// Die Köpfe vor der Leinwand. Man sieht nur Hüte, aber man sieht alles.
 class Saalreihe extends StatelessWidget {
-  const Saalreihe({super.key, required this.v, required this.uhr});
+  const Saalreihe({super.key, required this.v, required this.uhr, this.leer = false});
   final Vorstellung v;
+
+  /// Beim Dreh sitzen nur drei Leute da.
+  final bool leer;
   final Listenable uhr;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(child: ExcludeSemantics(child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _Koepfe(v, uhr)))));
+  Widget build(BuildContext context) => IgnorePointer(child: ExcludeSemantics(child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _Koepfe(v, uhr, leer)))));
 }
 
 class _Koepfe extends CustomPainter {
-  _Koepfe(this.v, Listenable uhr) : super(repaint: uhr);
+  _Koepfe(this.v, Listenable uhr, this.leer) : super(repaint: uhr);
   final Vorstellung v;
+  final bool leer;
 
   @override
   void paint(Canvas c, Size g) {
@@ -173,6 +177,7 @@ class _Koepfe extends CustomPainter {
     final f = Paint()..color = const Color(0xFF0A0504);
     for (var i = -1; i <= n; i++) {
       final art = z.nextInt(7), eigen = z.nextDouble();
+      if (leer && i != n ~/ 5 && i != n ~/ 5 + 1 && i != n * 3 ~/ 4) continue;
       final x = (i + 0.5 + (eigen - 0.5) * 0.24) * w;
       var y = g.height - (24 + eigen * 9) * m, dreh = 0.0;
       y -= hopp * 7 * m * (0.5 + eigen * 0.5);

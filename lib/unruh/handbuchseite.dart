@@ -111,15 +111,20 @@ class _HandbuchSeiteState extends State<HandbuchSeite> with Inhaltholer<Handbuch
         children: [
           Text(l.unruh_auflage, style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 23)),
           const SizedBox(height: 8),
-          TextField(
-            key: const ValueKey('unruh-auflage-feld'),
-            controller: _feld,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-            textAlign: TextAlign.center,
-            style: MRohSchrift.titel.copyWith(fontSize: 60, height: 1.1),
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (_) => _auf(),
+          MergeSemantics(
+            child: Semantics(
+              label: l.unruh_auflage,
+              child: TextField(
+                key: const ValueKey('unruh-auflage-feld'),
+                controller: _feld,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+                textAlign: TextAlign.center,
+                style: MRohSchrift.titel.copyWith(fontSize: 60, height: 1.1),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) => _auf(),
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           Text(l.unruh_buch_hinweis, style: s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.35)),

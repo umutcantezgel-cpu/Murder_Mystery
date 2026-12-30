@@ -10,7 +10,10 @@ import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../ohrenzeuge/band.dart' show Satz;
 import '../stil/stil.dart';
+import 'dreh.dart';
+import 'film.dart';
 import 'filmbild.dart';
+import 'kurbelrad.dart';
 import 'leinwand.dart';
 import 'noten.dart';
 import 'saal.dart';
@@ -37,9 +40,18 @@ int? kinoTaste(LogicalKeyboardKey k, int bahnen) {
   return v < 2 ? 0 : 1;
 }
 
+/// Zu zweit gehören die Pfeile der Kurbel: 0 oben, 1 rechts, 2 unten, 3 links.
+int? kurbelTaste(LogicalKeyboardKey k) => switch (k) {
+      LogicalKeyboardKey.arrowUp || LogicalKeyboardKey.keyW => 0,
+      LogicalKeyboardKey.arrowRight => 1,
+      LogicalKeyboardKey.arrowDown || LogicalKeyboardKey.keyS => 2,
+      LogicalKeyboardKey.arrowLeft => 3,
+      _ => null,
+    };
+
 /// Ein Abend am Klavier: links die Leinwand, rechts die Walze, bis der Film zu Ende ist.
 class FilmSeite extends StatefulWidget {
-  const FilmSeite({super.key, required this.v, required this.worte, required this.titel, this.schluss, required this.onZu, required this.ende});
+  const FilmSeite({super.key, required this.v, required this.worte, required this.titel, this.schluss, this.frage, this.dreh, required this.onZu, required this.ende});
   final Vorstellung v;
   final Kinoworte worte;
 
@@ -48,6 +60,12 @@ class FilmSeite extends StatefulWidget {
 
   /// Der letzte Zwischentitel, sonst „Fortsetzung folgt“.
   final Satz? schluss;
+
+  /// Was über den Blättern steht, sonst „Welches Blatt passt?“.
+  final String? frage;
+
+  /// Beim Dreh für Vilmas Film.
+  final Drehregie? dreh;
   final VoidCallback onZu;
 
   /// Was nach dem letzten Bild statt der Tasten kommt.
@@ -65,7 +83,8 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
   Duration _zuletzt = Duration.zero;
   double _seitBild = 1, _lief = -1;
   Filmbild? _bild;
-  int _bildNr = -1;
+  Szene? _bildSzene;
+  Akt? _zuletztAkt;
 
   Vorstellung get v => widget.v;
 
@@ -103,11 +122,13 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
 
   void _neu() {
     if (!mounted) return;
-    if (v.akt != Akt.blaettern && v.akt != Akt.vorbei && _bildNr != v.nr) {
+    if (v.akt != Akt.blaettern && v.akt != Akt.vorbei && !identical(_bildSzene, v.szene)) {
       _bild?.dispose();
       _bild = Filmbild(v.szene, schaerfe: MediaQuery.devicePixelRatioOf(context) * 1.6);
-      _bildNr = v.nr;
+      _bildSzene = v.szene;
     }
+    if (v.akt != _zuletztAkt && v.akt == Akt.klappe) widget.dreh?.fertig(v.nr, v.zeugnis.last.$1);
+    _zuletztAkt = v.akt;
     if (_bewegt && !_ticker.isActive) {
       _zuletzt = Duration.zero;
       _ticker.start();
@@ -175,7 +196,14 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
       _halte(true);
       return KeyEventResult.handled;
     }
-    final b = kinoTaste(e.logicalKey, v.stufe.bahnen);
+    if (v.kurbel != null) {
+      if (kurbelTaste(e.logicalKey) case final wohin?) {
+        if (e is KeyDownEvent) v.richtung(wohin);
+        return KeyEventResult.handled;
+      }
+    }
+    // Am Controller bleiben für das Klavier X und A.
+    final b = v.kurbel != null && v.stufe.bahnen == 2 && e.logicalKey == LogicalKeyboardKey.keyL ? 0 : kinoTaste(e.logicalKey, v.stufe.bahnen);
     if (b == null) return KeyEventResult.ignored;
     if (e is KeyDownEvent) v.druecke(b);
     if (e is KeyUpEvent) v.lasse(b);
@@ -207,16 +235,48 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
                     final rechts = (box.maxWidth * 0.36).clamp(270.0, 470.0);
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [Expanded(child: _saal(context, box.maxHeight > 560)), SizedBox(width: rechts, child: _pult(context, box.maxHeight > 560))],
+                      children: [if (v.kurbel != null && v.akt != Akt.vorbei) SizedBox(width: (box.maxWidth * 0.22).clamp(150.0, 320.0), child: _rad()), Expanded(child: _saal(context, box.maxHeight > 560)), SizedBox(width: rechts, child: _pult(context, box.maxHeight > 560))],
                     );
                   }
-                  return Column(children: [SizedBox(height: math.min(box.maxWidth * 0.75 + 34, box.maxHeight * 0.44), child: _saal(context, false)), Expanded(child: _pult(context, box.maxWidth > 560))]);
+                  return Column(children: [SizedBox(height: math.min(box.maxWidth * 0.75 + 34, box.maxHeight * 0.44), child: _saal(context, false)), Expanded(child: _pult(context, box.maxWidth > 560, hoch: true))]);
                 },
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _rad() => Kurbelrad(v: v, uhr: _hand, tasten: Eingabe.tastatur || Eingabe.pad.value);
+
+  /// Die Walze. Klemmt der Film, steht darüber, was das Klavier jetzt tun kann.
+  Widget _klavier(BuildContext context) {
+    final walze = ClipRRect(borderRadius: const BorderRadius.vertical(top: Radius.circular(10)), child: _walze(L.of(context)));
+    if (v.kurbel == null) return walze;
+    return Stack(
+      children: [
+        Positioned.fill(child: walze),
+        Positioned(
+          left: 10,
+          right: 10,
+          top: 14,
+          child: IgnorePointer(
+            child: ListenableBuilder(
+              listenable: _film,
+              builder: (context, _) => v.werk?.klemme == null || v.selbst
+                  ? const SizedBox.shrink()
+                  : DecoratedBox(
+                      decoration: BoxDecoration(color: const Color(0xFFB4281C), borderRadius: BorderRadius.circular(6)),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                        child: Text(L.of(context).kino_bruecke, textAlign: TextAlign.center, style: MSchrift.von(context).text.copyWith(fontSize: 17, height: 1.2, fontWeight: FontWeight.w700, color: const Color(0xFFFFF6E2))),
+                      ),
+                    ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -239,18 +299,20 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
                 width: b,
                 height: h,
                 child: switch (v.akt) {
+                  Akt.blaettern when v.dreht => Semantics(liveRegion: true, child: Drehbuchblatt(nr: v.nr + 1, auftrag: v.szenen[v.nr].auftrag, titel: v.nr == 0 ? widget.titel : null)),
+                  Akt.klappe => Klappentafel(szene: v.nr + 1, wievielte: v.gespielt.where((g) => g.$1 == v.nr).length, klappe: v.klappe),
                   Akt.blaettern => Semantics(liveRegion: true, child: Zwischentitel(text: v.szene.karte, oben: v.nr == 0 ? widget.titel : null)),
                   Akt.vorbei => Zwischentitel(text: widget.schluss ?? widget.worte.ende),
                   _ => Semantics(label: v.szene.karte.text, child: Leinwand(v: v, bild: _bild, uhr: _film)),
                 },
               ),
-              Positioned(left: 0, right: 0, bottom: 0, height: kopf, child: Saalreihe(v: v, uhr: _film)),
+              Positioned(left: 0, right: 0, bottom: 0, height: kopf, child: Saalreihe(v: v, uhr: _film, leer: widget.dreh != null && v.dreht && v.szenen.length < 4)),
             ],
           );
         },
       );
 
-  Widget _pult(BuildContext context, bool weit) {
+  Widget _pult(BuildContext context, bool weit, {bool hoch = false}) {
     final l = L.of(context), f = MFarben.von(context), s = MSchrift.von(context);
     if (v.akt == Akt.vorbei) return Stack(children: [Positioned.fill(child: widget.ende(context, v)), Positioned(top: 4, right: 4, child: ZuKnopf(onZu: widget.onZu))]);
     final klein = s.leise.copyWith(fontSize: 13, height: 1, color: const Color(0xFFDCC9A6));
@@ -285,9 +347,11 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
           child: Padding(
             padding: EdgeInsets.fromLTRB(weit ? 10 : 4, 0, weit ? 10 : 4, weit ? 10 : 0),
             child: switch (v.akt) {
-              Akt.blaettern => _Pult(v: v, worte: widget.worte, onWahl: _waehle, weit: weit),
+              Akt.klappe => Klappenpult(key: ObjectKey(v.klappe), v: v, klappe: v.klappe, regie: widget.dreh!, weit: weit),
+              Akt.blaettern => _Pult(v: v, worte: widget.worte, frage: v.dreht ? l.kino_dreh_frage : widget.frage, onWahl: _waehle, weit: weit),
               _ when v.pause => _Pause(onWeiter: () => _halte(false), onZu: widget.onZu),
-              _ => ClipRRect(borderRadius: const BorderRadius.vertical(top: Radius.circular(10)), child: _walze(l)),
+              _ when hoch && v.kurbel != null => Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(flex: 43, child: _rad()), const SizedBox(width: 4), Expanded(flex: 57, child: _klavier(context))]),
+              _ => _klavier(context),
             },
           ),
         ),
@@ -298,9 +362,10 @@ class _FilmSeiteState extends State<FilmSeite> with SingleTickerProviderStateMix
 
 /// Drei Blätter auf dem Pult. Welches passt zu dem, was gleich kommt?
 class _Pult extends StatelessWidget {
-  const _Pult({required this.v, required this.worte, required this.onWahl, required this.weit});
+  const _Pult({required this.v, required this.worte, this.frage, required this.onWahl, required this.weit});
   final Vorstellung v;
   final Kinoworte worte;
+  final String? frage;
   final void Function(int) onWahl;
   final bool weit;
 
@@ -314,7 +379,7 @@ class _Pult extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(padding: EdgeInsets.only(bottom: weit ? 12 : 5), child: Text(l.kino_waehle, textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: weit ? 26 : 19, color: const Color(0xFFF7E9CF)))),
+              Padding(padding: EdgeInsets.only(bottom: weit ? 12 : 5), child: Text(frage ?? l.kino_waehle, textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: weit ? 26 : 19, color: const Color(0xFFF7E9CF)))),
               for (final (i, b) in blaetter.indexed)
                 Padding(
                   padding: EdgeInsets.only(bottom: weit ? 12 : 7),

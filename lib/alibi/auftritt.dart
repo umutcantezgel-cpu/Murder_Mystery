@@ -70,8 +70,11 @@ class _Name extends StatelessWidget {
 
 /// Alle rund um den Tisch, in der Mitte ist Platz.
 class Tafelrunde extends StatelessWidget {
-  const Tafelrunde({super.key, required this.leute, this.mitte, this.maler, this.auf});
+  const Tafelrunde({super.key, required this.leute, this.mitte, this.maler, this.auf, this.wichtig});
   final List<Platz> leute;
+
+  /// Wessen Name auch dann dasteht, wenn für alle Namen kein Platz ist.
+  final int? wichtig;
   final Widget? mitte;
 
   /// Malt zwischen die Köpfe, zum Beispiel Fäden.
@@ -83,7 +86,18 @@ class Tafelrunde extends StatelessWidget {
   /// Auf niedrigen Handys flacher, damit Überschrift, Runde und Knopf zusammen auf eine Seite passen.
   static double hoeheFuer(double breite, double schirm) => breite > 620 ? (schirm - 130).clamp(470.0, breite * 0.8) : math.min(breite * 1.12, (schirm - 335).clamp(290.0, 440.0));
 
-  static double kopfFuer(int leute, double breite, double hoehe) => math.min(breite > 620 ? 142.0 : 86.0, leute > 6 ? math.min(breite / 4.7, hoehe / 5.1) : math.min(breite / 4, hoehe / 4));
+  static double kopfFuer(int leute, double breite, double hoehe) {
+    final platz = math.min(breite > 620 ? 142.0 : 86.0, leute > 6 ? math.min(breite / 4.7, hoehe / 5.1) : math.min(breite / 4, hoehe / 4));
+    if (leute < 9) return platz;
+    final eng = _abstand(leute, hoehe);
+    return math.min(platz, _allenamen(leute, hoehe) ? eng - 24 : eng - 5);
+  }
+
+  /// So weit sitzen links und rechts am Tisch zwei übereinander.
+  static double _abstand(int leute, double hoehe) => switch (math.sin(2 * math.pi / leute)) { final s => hoehe * s / (2 + s) };
+
+  /// In großer Runde auf einem niedrigen Handy gehen sich Köpfe und Namen ins Gehege. Dann steht nur der Name da, auf den es ankommt.
+  static bool _allenamen(int leute, double hoehe) => leute < 9 || _abstand(leute, hoehe) >= 66;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -109,7 +123,8 @@ class Tafelrunde extends StatelessWidget {
                 child: Center(child: Kopf(p, stiftfarben[i], groesse: g, name: false)),
               ),
             if (maler case final m?) Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: m(orte, g)))),
-            for (final (i, p) in leute.indexed) Positioned(left: orte[i].dx - g * 0.675, top: orte[i].dy + g / 2 + 1, child: _Name(p.name, g * 1.35, schild: maler != null)),
+            for (final (i, p) in leute.indexed)
+              if (i == wichtig || _allenamen(n, h)) Positioned(left: orte[i].dx - g * 0.675, top: orte[i].dy + g / 2 + 1, child: _Name(p.name, g * 1.35, schild: maler != null)),
             // Unter dem Kinn: Das Gesicht soll man dabei sehen.
             if (auf case (final wer, final was)) Positioned(left: orte[wer].dx - 90, top: orte[wer].dy + g * 0.3 - 30, width: 180, height: 60, child: Center(child: was)),
           ],

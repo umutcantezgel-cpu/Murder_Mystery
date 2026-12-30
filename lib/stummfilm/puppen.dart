@@ -126,4 +126,34 @@ final Map<String, Puppe> puppen = {
     arm: (4.2, 2.8),
     bein: (4.8, 3.0),
   ),
+  // Kommerzialrat, rund und wichtig. Ihm läuft der Schatten davon.
+  'konsul': Puppe(
+    kopf: 'M 62 40 C 67 44 69 49 69 53 C 78 54 87 58 91 63 C 82 65 74 65 69 66 C 70 73 68 80 62 86 C 70 92 72 100 70 106 L 66 114 L 32 114 L 32 88 C 21 78 22 50 32 40 Z '
+        'M 10 41 L 84 36 L 83 30 L 71 30 L 74 -20 L 26 -18 L 30 33 L 10 35 Z M 29.6 22 L 71.8 20 L 71.4 25 L 29.9 27 Z O 60 51 7 O 60 51 5',
+    rumpf: 'M -8 3 C -13 -4 -13 -16 -10 -24 C -9 -30 -5 -34 -2 -36 L 4 -35 C 9 -31 16 -24 17 -14 C 17 -6 13 0 9 4 L 4 5 L 0 6 L -7 24 L -10 20 L -14 28 L -16 6 Z '
+        'M 5 -31 L 10 -26 L 8 -21 L 4 -27 Z M 11.6 -17 L 13.2 -17 L 13.2 -15.4 L 11.6 -15.4 Z M 12 -10.6 L 13.6 -10.6 L 13.6 -9 L 12 -9 Z',
+    groesse: 1.04,
+    kopfgroesse: 0.27,
+    schenkel: 18,
+    wade: 17,
+    arm: (5.6, 3.8),
+    bein: (7.4, 4.6),
+    schuh: 12,
+    schulter: const Offset(0, -29),
+    hals: const Offset(1, -34),
+    stock: true,
+  ),
+  // Zündet abends die Laternen an und weiß, wohin die Schatten gehen.
+  'lerche': Puppe(
+    kopf: 'M 62 36 C 66 41 67 45 67 49 C 71 52 76 55 78 57 C 77 60 73 61 71 61 C 72 63 74 64 74 67 C 73 69 71 69 70 70 C 71 72 72 74 70 76 C 69 82 66 86 59 87 L 54 91 L 55 114 L 41 114 C 42 102 38 95 34 88 C 22 82 20 54 30 40 '
+        'C 26 33 22 27 12 25 C 23 20 32 22 38 28 C 36 18 31 12 24 6 C 38 8 47 17 50 28 C 56 28 60 32 62 36 Z M 55 50 C 58 46 64 46 67 50 C 64 53 59 53 55 50 Z M 34 60 L 22 70 L 26 74 L 18 88 L 30 82 L 38 72 Z',
+    rumpf: 'M -6 3 C -8 -6 -5 -14 -5.4 -20 C -7 -26 -6 -31 -3 -34 L 4 -34 C 7 -30 8 -24 6.4 -18 C 5 -12 5.4 -4 6.4 3 Z M -5.6 -10 L 6 -10 L 6 -8 L -5.8 -8 Z M 1 -29 L 3.4 -24 L 1 -19 L -0.6 -24 Z',
+    groesse: 0.86,
+    kopfgroesse: 0.31,
+    arm: (4.6, 3.0),
+    bein: (5.6, 3.6),
+    stiefel: 2,
+    rock: 25,
+    rockbreite: 12,
+  ),
 };

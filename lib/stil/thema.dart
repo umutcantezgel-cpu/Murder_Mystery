@@ -355,6 +355,30 @@ class AkteStil {
     sigel: 'GE',
   );
 
+  /// Blinde Passagiere: das Petrol des Meeres am Abend, Messing und das Rot des Rettungsrings.
+  static const passagiere = AkteStil(
+    id: 'passagiere',
+    akzent: Color(0xFFF2C14E),
+    akzentHell: Color(0xFFFFE9AE),
+    hintergrund: Color(0xFF0E5A66),
+    nacht: Color(0xFF04161C),
+    signal: Color(0xFFD9533C),
+    akzent2: Color(0xFF7FC8C2),
+    sigel: 'BP',
+  );
+
+  /// Maulwurf im Haus: Moosgrün bei Nacht, Laternenlicht und die rosa Nase.
+  static const maulwurf = AkteStil(
+    id: 'maulwurf',
+    akzent: Color(0xFFFFCB62),
+    akzentHell: Color(0xFFFFE9B0),
+    hintergrund: Color(0xFF47561F),
+    nacht: Color(0xFF0D1207),
+    signal: Color(0xFFC94F2E),
+    akzent2: Color(0xFFF0A08C),
+    sigel: 'MH',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -513,8 +537,10 @@ class AkteStil {
         'unruh' => unruh,
         'stummfilm' => stummfilm,
         'geruecht' => geruecht,
+        'maulwurf' => maulwurf,
         'hotel' => hotel,
         'gesucht' => gesucht,
+        'passagiere' => passagiere,
         _ => kerzenmessing,
       };
 

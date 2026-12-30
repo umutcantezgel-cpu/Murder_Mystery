@@ -306,11 +306,39 @@ class Standbild {
     }
   }
 
+  /// Zeichnet die ruhigen Stellen im festen Licht der Nacht. Es liegt gleich in den Stücken und kostet dann je Bild nichts.
+  /// [stand] sagt, welches Licht gilt, [belichten] legt es über ein Stück.
+  void zeichneHell(Canvas c, int stand, void Function(Canvas c) belichten) {
+    final q = Rect.fromLTWH(0, 0, _pixel.toDouble(), _pixel.toDouble());
+    for (final s in _sichtbar) {
+      if (s.hell == null || s.hellFuer != stand) {
+        s.hell?.dispose();
+        s.hellFuer = stand;
+        s.hell = _alsBild(s.feld, (b) {
+          b.drawImageRect(s.bild!, q, s.feld, _deckend);
+          belichten(b);
+        });
+      }
+      if (s.hell case final hell?) {
+        c.drawImageRect(hell, q, s.feld, _deckend);
+        continue;
+      }
+      c
+        ..save()
+        ..clipRect(s.feld, doAntiAlias: false)
+        ..drawImageRect(s.bild!, q, s.feld, _deckend);
+      belichten(c);
+      c.restore();
+    }
+  }
+
   void _malen(_Stueck s, int? Function(StaticDrawable) stand, void Function(Canvas, Rect, List<StaticDrawable>) malen) {
     final neu = _alsBild(s.feld, (c) => malen(c, s.feld, s.dinge));
     // Ohne Bildstück bleibt die Stelle bewegt und wird direkt gezeichnet.
     if (neu == null) return;
     s.bild?.dispose();
+    s.hell?.dispose();
+    s.hell = null;
     s.bild = neu;
     s.veraltet = false;
     for (var i = 0; i < s.dinge.length; i++) {
@@ -338,6 +366,11 @@ class Standbild {
 
   /// Behält neben den sichtbaren nur wenige Stücke im Speicher.
   void _aufraeumen() {
+    for (final s in _stuecke.values) {
+      if (s.hell == null || s.zuletzt == _bild) continue;
+      s.hell!.dispose();
+      s.hell = null;
+    }
     var ueber = _stuecke.values.where((s) => s.bild != null).length - _sichtbar.length - (fertig ? 14 : 6);
     if (ueber <= 0) return;
     final alte = _stuecke.values.where((s) => s.bild != null && s.zuletzt != _bild).toList()
@@ -415,6 +448,10 @@ class _Stueck {
   /// Der Grund ohne Möbel (nur im Browser, siehe [Standbild.zeichneGrund]).
   Image? grund;
 
+  /// Das Stück im Licht der Nacht und für welches (siehe [Standbild.zeichneHell]).
+  Image? hell;
+  int hellFuer = 0;
+
   /// Seit wann das Stück nicht mehr stimmt (nur im Browser).
   double? anders;
 
@@ -424,7 +461,8 @@ class _Stueck {
   void loesche() {
     bild?.dispose();
     grund?.dispose();
-    bild = grund = null;
+    hell?.dispose();
+    bild = grund = hell = null;
     veraltet = false;
   }
 }

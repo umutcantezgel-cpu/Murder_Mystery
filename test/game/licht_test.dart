@@ -12,18 +12,18 @@ void main() {
   const taschenlampe = SceneLight(3.3, 4.1, 4.5, cone: 0.7), schein = SceneLight(3.3, 4.1, 1.2, strength: 0.75);
   const fest = SceneLight(6, 2, 3, fest: true), lampe = GlowLight(1, 5, 0.5, 2, Color(0xFFFFC060), 1);
 
-  void zeichne(LightingRenderer licht, Canvas c, List<SceneLight> lichter, {Rect view = view, List<SceneLight> feste = const [fest], double flash = 0}) => licht.renderRuhig(
-    c,
-    view,
-    mode: LightMode.night,
-    darkness: 0.7,
-    lights: lichter,
-    glows: const [lampe],
-    raeume: const [],
-    feld: view.inflate(200),
-    flash: flash,
-    festes: () => (lights: feste, litRooms: const [], glows: const [lampe], fenster: const [], fensterFarbe: const Color(0xFF9DB8F2)),
-  );
+  void zeichne(LightingRenderer licht, Canvas c, List<SceneLight> lichter, {Rect view = view, List<SceneLight> feste = const [fest], double flash = 0}) {
+    licht
+      ..bereite(
+        mode: LightMode.night,
+        darkness: 0.7,
+        raeume: const [],
+        feld: view.inflate(200),
+        festes: () => (lights: feste, litRooms: const [], glows: const [lampe], fenster: const [], fensterFarbe: const Color(0xFF9DB8F2)),
+      )
+      ..legeBewegtes(c, view, lichter, const [], flash: flash)
+      ..hoefe(c, LightMode.night, const [lampe]);
+  }
 
   Future<ByteData> male(List<SceneLight> lichter, {List<SceneLight> feste = const [fest], double flash = 0, bool ruhig = true}) async {
     final licht = LightingRenderer(ScenePalette.fallback);
@@ -89,6 +89,34 @@ void main() {
     expect(licht.karten, 2, reason: 'ein Schritt');
     zeichne(licht, c, const []);
     expect(licht.karten, 2, reason: 'ohne bewegtes Licht reicht das feste');
+    licht.dispose();
+  });
+
+  test('Eine Lampe leuchtet nur, so weit ihre Reichweite sagt', () async {
+    for (final wohin in const [0.3, 1.9, -2.2]) {
+      final lampen = [SceneLight(3.3, 4.1, 4.5, cone: wohin), schein];
+      final mit = await male(lampen), ohne = await male(const []);
+      final feld = lampen.map(LightingRenderer.reichweite).reduce((a, b) => a.expandToInclude(b)).shift(-view.topLeft);
+      var draussen = 0;
+      for (var y = 0; y < view.height; y++) {
+        for (var x = 0; x < view.width; x++) {
+          final i = (y * view.width.round() + x) * 4;
+          if (!feld.contains(Offset(x + 0.5, y + 0.5))) draussen = math.max(draussen, (mit.getUint8(i) - ohne.getUint8(i)).abs());
+        }
+      }
+      expect(draussen, lessThan(3), reason: 'Blick nach $wohin');
+      expect(feld.width * feld.height, lessThan(view.width * view.height * 0.5));
+    }
+  });
+
+  test('Das feste Licht gilt weiter, wenn nur der Ausschnitt weiterzieht', () {
+    final licht = LightingRenderer(ScenePalette.fallback), c = Canvas(PictureRecorder());
+    zeichne(licht, c, const []);
+    final stand = licht.festStand;
+    zeichne(licht, c, const [], view: view.shift(const Offset(300, 40)));
+    expect(licht.festStand, stand);
+    zeichne(licht, c, const [], feste: const []);
+    expect(licht.festStand, stand + 1, reason: 'eine Lampe ging aus');
     licht.dispose();
   });
 }

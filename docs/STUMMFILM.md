@@ -13,6 +13,7 @@ und auf dem Rand steht ein eingeritzter Buchstabe. Zwölf Buchstaben ergeben, we
 | Datei | Inhalt |
 |---|---|
 | `content/stummfilm/01.txt` bis `12.txt` | ein Abend: Gespräche, Filmszenen, Schneiderätsel |
+| `content/stummfilm/dreh01.txt` bis `dreh12.txt` | Vilmas Film: ein Drehtag |
 | `content/stummfilm/noten.txt` | die Notenblätter |
 | `content/stummfilm/saal.txt` | Namen und wiederkehrende Wörter |
 | `lib/stummfilm/spielwerk.dart` | die Kurbel: Takt, Treffer, Tempo, Publikum, Brand (ohne Bild und Ton) |
@@ -97,14 +98,69 @@ r g4/8 g4/16 g4 g4/8 g4/16 g4 | …  rechte Hand: Note/Länge, die Länge gilt w
 Muster: `walzer galopp stride marsch schleich glocken halten orgel wiege wiege6 wiegenlied gymno harfe staccato ritt stampf tango tremolo`.
 Nur gemeinfreie Melodien oder eigene.
 
+## Selbst geklebt
+
+Aus gespielten Szenen wird am Klebetisch (`klebetisch_seite.dart`) ein eigener Film: zwei bis sechs Stücke, zu jedem eine eigene Tafel, das
+gemeinte Notenblatt, eine Farbe und ein Tempo. Der ganze Film (`Eigenfilm` in `eigenfilm.dart`) steckt als Code in einem Link
+(`/stummfilm?film=<Code>&von=<Name>`), es braucht keinen Server. Wer ihn öffnet, bekommt eine Ansage, spielt ihn und rät, welches Blatt
+gemeint war (`geschickt.dart`). Im Regal liegen bis zu zwölf Filme (`Kinostand.eigene`).
+
+Damit verschickte Filme weiter laufen: Szenen nicht umsortieren, Abende nur hinten anfügen, Namen von Notenblättern (`blatt …`) nicht
+ändern, `Eigenfilm.farben` nur hinten ergänzen.
+
+## Zu zweit
+
+Schalter „Zu zweit“ auf der Eingangsseite (`Kinostand.zuZweit`). Eine Person dreht die Kurbel (`Kurbel` in `spielwerk.dart`, das Rad in
+`kurbelrad.dart`), die andere spielt. Der Film läuft dann so schnell, wie gekurbelt wird, und verpasste Noten sind vorbei. Kurbel und Klavier
+zählen in der Note gleich viel.
+
+- Drehen: ein Finger oder die Maus im Kreis, oder die Pfeile ↑ → ↓ ← der Reihe nach. Am Controller kurbelt das Steuerkreuz, X und A spielen.
+  Der Lichtpunkt läuft im gewünschten Tempo voraus.
+- Ab der zweiten Szene klemmt der Film etwa alle zwanzig Sekunden, nie bei einem Geräusch, einer Pause oder einem Wirbel (`_verhaken`). Eine gute
+  halbe Umdrehung zurück löst ihn. Wer spielt, hält den Saal solange mit zwei Tasten im Wechsel bei Laune, sonst brennt der Film durch.
+- Der geduldige Saal und das Walzenklavier gehen auch zu zweit: Dann kurbelt man zu fertiger Musik.
+
+## Vilmas Film (die Drehtage)
+
+Nach dem zwölften Abend: Frühling 1929, zwölf Vormittage, `content/stummfilm/dreh01.txt` bis `dreh12.txt`. Vilma Sárkány steht hinter der
+Leinwand und bewegt ihre Figuren nach Gehör. Jede Szene hat eine Seite im Drehbuch und drei Blätter, und **jedes Blatt ergibt eine andere
+Klappe**. Danach sagt Vilma etwas dazu, und man nimmt die Klappe oder dreht noch eine. Falsch ist keine, eine ist die aus dem Drehbuch.
+
+Der Film heißt „Der Schatten, der kündigte“: Der Schatten von Kommerzialrat Frack kündigt, sucht Arbeit, verschwindet im Nebel, wird von der
+Laternenputzerin Lerche gerettet, gewinnt vor Gericht und bekommt am Ende ein eigenes Licht und damit eine Farbe.
+
+Die Geschichte im Kino: Auf jeder entwickelten Rolle ist ein Bild zu viel, darauf ein ausgeschnittener Vogel, jedes Mal ein wenig besser.
+Direktor Melzer kommt nachts und lernt heimlich schneiden („Schneiden Sie ihr einen Vogel“, zwölfter Abend). Am elften Drehtag fragt das Spiel
+„Wer war es?“. Vorher nirgends verraten, auch nicht in Werbetexten. Die gefundenen Vögel sind ein Daumenkino.
+
+Der zwölfte Tag ist die Premiere: aus jedem Drehtag läuft die Szene von seinem `plakat`, in der Klappe, die man genommen hat, und die letzte
+Szene entsteht vor vollem Saal (`Kinoprogramm.premiere`).
+
+```
+zuviel 1 tuerkisch 10 4 8 6 0.8 0.36 0.5   Szene, Blatt, erster Schlag, Schläge je Bild, Bilder, welches; Platz und Größe des Vogels darauf
+== wer melzer                               „Wer war es?“: je Zeile eine Person und was gegen sie spricht
+== szene gasse gold
+auftrag …                                   die Seite im Drehbuch
+figur, ding, wetter …                       gilt für alle drei Klappen
+klappe hummel                               ab hier nur mit diesem Notenblatt, bis zur nächsten `klappe`
+kurz …                                      wie die Klappe heißt
+sagt …                                      Vilma dazu
+gut                                         so stand es im Drehbuch (genau eine)
+```
+
+Dazu bei Figuren: `schatten` (halb durchsichtig), `bunt`, `ohne` (wirft keinen Schatten), `flach 1` (liegt am Boden). `wurf` in der Szene: alle
+werfen Schatten. Ein Schatten braucht einen hellen Grund, vor Regalen und Bänken sieht man ihn schlecht.
+
 ## Prüfen und ansehen
 
 ```
 flutter test --no-pub test/stummfilm                            ein Roboter spielt jeden Abend, Sprachregeln, Schneiderätsel sichtbar genug
 FOLGE=3 SZENE=2 BILDER=12 flutter test --no-pub tool/bild/stummfilm_szene_test.dart    Bilder einer Szene nach build/stummfilm/
-NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende; pc, hoch, quer)
+DREH=1 FOLGE=3 BILDER=10 flutter test --no-pub tool/bild/stummfilm_szene_test.dart     alle neun Klappen eines Drehtags
+ZWEI=1 SZENE=2 SEK=9 flutter test --no-pub tool/bild/stummfilm_seite_test.dart  die Spielseite mit der Kurbel, auch geklemmt
+NUR=rede ABEND=4 GERAET=pc flutter test --no-pub tool/bild/stummfilm_seiten_test.dart  Seiten (uebersicht, rede, tisch, ende, kleben, geschickt, plan, dreh; pc, hoch, quer)
 flutter test --no-pub tool/bild/stummfilm_schnitt_test.dart     sucht gute Stellen für das Schneiderätsel
 ```
 
-Die Gespräche sind eingesprochen (Band `stummfilm`, `packages/mordakte_klang/werkstatt/stimme.py stummfilm`). Ein geänderter Satz bleibt
+Die Gespräche sind eingesprochen (Band `stummfilm`, `packages/mordakte_klang/werkstatt/stimme.py stummfilm`, mit `NUR=dreh` nur Vilmas Film). Ein geänderter Satz bleibt
 stumm, bis er neu aufgenommen ist.

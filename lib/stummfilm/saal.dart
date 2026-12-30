@@ -16,6 +16,9 @@ class Kinoworte {
   Satz wort(String id) => _saetze[id] ?? Satz.leer;
   Set<String> get stimmungen => _stimmungen.keys.toSet();
 
+  /// Beim Dreh kennt man die Dame aus Reihe drei längst beim Namen.
+  Kinoworte get beimDreh => Kinoworte._(_stimmungen, {...leute, 'vilma': const Satz('Vilma Sárkány', 'Vilma Sárkány')}, _saetze);
+
   static Kinoworte lies(String text) {
     final a = <String, Map<String, Satz>>{'stimmung': {}, 'wer': {}, 'wort': {}};
     for (final roh in text.split('\n')) {

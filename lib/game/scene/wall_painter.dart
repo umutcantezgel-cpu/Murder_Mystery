@@ -251,7 +251,7 @@ class WallPainter {
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
-    if (w.gelaender != 0) return const {'hafen', 'see'}.contains(kulisse) ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
+    if (w.gelaender != 0) return const {'hafen', 'see', 'altstadt'}.contains(kulisse) ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
           fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer, girlande: w.girlande && w.southFloor);

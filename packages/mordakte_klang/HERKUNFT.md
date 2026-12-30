@@ -449,6 +449,9 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_kino` | Einlass ab halb acht | Kurbel und Klavier: Klavier, Geige und Cello spielen, bis der Film anfängt (das Lied der Nachtigall als Mittelteil) |
 | `musik_spiel_hotel` | Zimmer frei | Hotel Sonderbar, nachts um drei an der Rezeption |
 | `musik_spiel_gesucht` | Ich hab nur kurz geschaut | „Gesucht!“, die zweite Spur ist die Uhr in der laufenden Runde |
+| `musik_spiel_passagiere` | Ohne Karte nach Süden | „Blinde Passagiere“ am Tag: ein Salonorchester an Deck |
+| `musik_spiel_passagiere_abend`, `…_spannung` | Kapitänsdinner | „Blinde Passagiere“ am Kapitänstisch, zwei Spuren (das Lied vom Vormittag als Mittelteil) |
+| `musik_spiel_maulwurf`, `…_spannung` | Alles sauber | „Maulwurf im Haus“: ein Fagott gräbt und tut unschuldig, die zweite Spur kommt mit jedem Hügel näher |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -465,7 +468,16 @@ mit `eve` (alle VCTK), gesprochen mit `werkstatt/stimme.py unruh`.
 `musik/kino.dart`: Klänge für „Kurbel und Klavier“, alle gerechnet. Das Kinoklavier (`taste_kino_33` bis `taste_kino_93`) hat je
 Taste zwei Chöre, die sich nicht ganz einig sind. Dazu der Film, der hängen bleibt (`kino_brennt`), geklebt wird (`kino_klebt`) und
 anläuft (`kino_an`), ein kleiner Saal, der lacht, raunt, staunt und klatscht, und die Schleife `quelle_projektor`. Auch das Publikum
-ist gerechnet, niemand wurde dafür aufgenommen. Alle 25 Notenblätter (`content/stummfilm/noten.txt`) sind eigens dafür geschrieben.
+ist gerechnet, niemand wurde dafür aufgenommen. Alle 25 Notenblätter (`content/stummfilm/noten.txt`)
+sind eigens dafür gesetzt: gemeinfreie Melodien (bei jeder steht, von wem sie ist) und eigene.
 
 `musik/gesucht.dart`: drei Klänge für „Gesucht!“, alle gerechnet: ein Stempel mit zwei Glöckchen (`gesucht_richtig`), eine
 weggewischte Karte (`gesucht_weiter`) und ein Wecker, dem am Ende die Feder herausspringt (`gesucht_aus`).
+
+`musik/maulwurf.dart`: acht Klänge für „Maulwurf im Haus“, alle gerechnet: ein Umschlag, ein Bleistifthaken (`maul_sauber`), zwei Pfoten und
+ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein Hügel bricht, und das Haustelefon der Nachtzentrale.
+
+`musik/passagiere.dart`: zehn Klänge für „Blinde Passagiere“ (`pass_ablegen` bis `pass_licht_an`), alle gerechnet: das Horn der Kormoran,
+eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das
+Licht, das ausgeht. `musik/dampfer.dart`: die Schleifen `atmo_dampfer`, `atmo_dampfersaal`, `atmo_dampfersturm` und `atmo_dampfernebel`. Auch
+die Leute an den Nachbartischen sind gerechnet, niemand wurde dafür aufgenommen.

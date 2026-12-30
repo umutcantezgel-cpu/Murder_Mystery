@@ -33,9 +33,9 @@ void main() {
     }
   });
 
-  Szene szene() {
+  Szene szene([int laenge = 64]) {
     final s = Szene('dach', 'nacht'), l = Szenenleser(s);
-    for (final z in ['laenge 64', 'will schleichen 3 gefahr 2', 'figur nachtigall 0.2', '0-16 nachtigall schleicht x 0.6', '! 17 donner', '17 nachtigall erschrickt', 'pause 20-24', 'wirbel 30-36', 'tempo 40 1.25']) {
+    for (final z in ['laenge $laenge', 'will schleichen 3 gefahr 2', 'figur nachtigall 0.2', '0-16 nachtigall schleicht x 0.6', '! 17 donner', '17 nachtigall erschrickt', 'pause 20-24', 'wirbel 30-36', 'tempo 40 1.25']) {
       l.lies(z);
     }
     return s;
@@ -96,5 +96,35 @@ void main() {
       expect(f.werk.fertig, isTrue, reason: b.id);
       expect(f.werk.treffer, p.griffe.length, reason: b.id);
     }
+  });
+
+  test('Zu zweit: Eine Person dreht, eine spielt, und manchmal klemmt der Film', () {
+    final p = Partie(szene(110), blaetter['stufe']!, Stufe.alle[1]);
+    for (final tasten in [false, true]) {
+      final gut = Zwei(p, tasten: tasten)..drehe();
+      expect(gut.werk.fertig, isTrue);
+      expect(gut.gehoert, contains('klemmt'));
+      expect(gut.gehoert, contains('donner'));
+      expect(gut.werk.note, greaterThan(0.93), reason: 'tasten $tasten');
+      expect(gut.werk.publikum, greaterThan(0.8));
+    }
+    // Wer an der Kurbel trödelt oder rast, verdirbt den Abend auch dem besten Klavier.
+    for (final hand in [0.7, 1.4]) {
+      final schief = Zwei(p)..drehe(hand: hand);
+      expect(schief.werk.sauber, greaterThan(0.95));
+      expect(schief.werk.note, lessThan(0.7));
+    }
+    // Ohne Klavier läuft der Film weiter, aber der Saal schläft ein.
+    final stumm = Zwei(p)..drehe(spielt: false);
+    expect(stumm.werk.fertig, isTrue);
+    expect(stumm.werk.publikum, lessThan(0.2));
+    // Klemmt es lange, hält nur das Klavier den Film vom Brennen ab.
+    expect((Zwei(p)..drehe(schreck: 6)).gehoert, isNot(contains('brennt')));
+    expect((Zwei(p)..drehe(schreck: 6, spielt: false)).gehoert, contains('brennt'));
+    // Das Walzenklavier spielt auch zur Kurbel, und der geduldige Saal wartet auf jede Note.
+    final walze = Zwei(p, selbst: true)..drehe();
+    expect(walze.werk.treffer, p.griffe.length);
+    expect(walze.werk.note, greaterThan(0.93));
+    expect((Zwei(p, geduldig: true)..drehe()).werk.patzer, 0);
   });
 }

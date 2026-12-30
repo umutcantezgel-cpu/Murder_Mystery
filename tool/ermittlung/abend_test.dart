@@ -5,13 +5,16 @@
 // SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/, ALBUM=1 eines zu jedem Abschnitt.
 // OHNE_NETZ=1: Sobald der Abend begonnen hat, kommt keine Datei mehr an. python3 tool/ermittlung/abende.py spielt mehrere Akten zugleich.
 // WILD=1 drückt dazwischen blind herum, tippt und zieht irgendwo und geht auch hinaus, danach muss es weitergehen.
+// ZEIGER=maus oder ZEIGER=finger spielt ohne eine einzige Taste: nur antippen, was zu sehen ist, und rollen wie von Hand. Dazu passt
+// GROESSE=1366x768 oder GROESSE=390x844. Nennt Knöpfe, die verdeckt sind oder sich nicht ins Bild rollen lassen.
 // Jeder am eigenen Gerät: tool/ermittlung/online_spielen.py startet je Gerät einen eigenen Lauf. NEUSTART=1 schließt dort an
 // jedem Gerät mitten im Abend die App und kehrt über die Startseite zurück, GERAETE=1 gibt den Gästen Handys und ein Tablet.
-// ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
+// ignore_for_file: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member, use_build_context_synchronously
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -155,7 +158,9 @@ class _Abend {
   }
 
   Future<void> _bild(String name) => t.runAsync(() async {
-        final b = await (t.renderObject(find.byType(RepaintBoundary).first) as RenderRepaintBoundary).toImage();
+        // Das ganze Bild mit allen offenen Fenstern, nicht nur die unterste Seite.
+        final ansicht = t.binding.renderViews.first;
+        final b = await (ansicht.debugLayer! as OffsetLayer).toImage(Offset.zero & ansicht.size);
         final datei = File('build/bild/abend/$name.png')..createSync(recursive: true);
         datei.writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
       });
@@ -177,7 +182,7 @@ class _Abend {
     SharedPreferences.setMockInitialValues({});
     t.view.physicalSize = Size(breite, hoehe);
     t.view.devicePixelRatio = 1;
-    Eingabe.pad.value = true;
+    Eingabe.pad.value = _zeiger == null;
     addTearDown(() {
       t.view.reset();
       Eingabe.pad.value = false;
@@ -249,6 +254,79 @@ class _Abend {
 
   final bool _wild = Platform.environment['WILD'] != null;
 
+  /// Womit getippt wird, wenn nicht mit Tasten gespielt wird.
+  final PointerDeviceKind? _zeiger = switch (Platform.environment['ZEIGER']) { 'maus' => PointerDeviceKind.mouse, 'finger' => PointerDeviceKind.touch, _ => null };
+
+  /// Was unter dem Finger liegt, wenn dort ein Knopf zu sehen ist, der nicht antwortet.
+  String _darunter(FocusNode knoten) {
+    final treffer = HitTestResult();
+    t.binding.hitTestInView(treffer, knoten.rect.center, t.view.viewId);
+    final oben = treffer.path.map((e) => e.target).whereType<RenderObject>().firstOrNull;
+    final stumm = <String>[];
+    knoten.context?.visitAncestorElements((e) {
+      if (e.renderObject case final RenderIgnorePointer r when r.ignoring) stumm.add('IgnorePointer in ${e.debugGetCreatorChain(8)}');
+      if (e.renderObject case final RenderAbsorbPointer r when r.absorbing) stumm.add('AbsorbPointer in ${e.debugGetCreatorChain(8)}');
+      return true;
+    });
+    return 'Oben liegt ${oben?.debugCreator is DebugCreator ? (oben!.debugCreator! as DebugCreator).element.debugGetCreatorChain(14) : oben}. Stumm: ${stumm.toSet().join('; ')}';
+  }
+
+  /// Tippt [knoten] an, wie es jemand mit Maus oder Finger täte: Liegt er außerhalb, wird die Liste gerollt.
+  Future<bool> _tippeAuf(FocusNode knoten, String name) async {
+    final bild = Offset.zero & t.view.physicalSize;
+    for (var n = 0; n < 40; n++) {
+      final ort = knoten.context;
+      if (ort is! Element || !ort.mounted) return false;
+      final feld = ort.findRenderObject();
+      if (feld is! RenderBox || !feld.attached || !feld.hasSize) return false;
+      final r = MatrixUtils.transformRect(feld.getTransformTo(null), Offset.zero & feld.size), da = r.intersect(bild);
+      if (da.width > 8 && da.height > 8) {
+        // In einem Fächer liegt die Mitte einer Karte manchmal unter der nächsten.
+        for (final (x, y) in const [(0.5, 0.5), (0.2, 0.5), (0.8, 0.5), (0.5, 0.2), (0.5, 0.8), (0.1, 0.1), (0.9, 0.1)]) {
+          final p = Offset(da.left + da.width * x, da.top + da.height * y);
+          final treffer = HitTestResult();
+          t.binding.hitTestInView(treffer, p, t.view.viewId);
+          bool drin(HitTestTarget z) {
+            for (RenderObject? o = z is RenderObject ? z : null; o != null; o = o.parent) {
+              if (o == feld) return true;
+            }
+            return false;
+          }
+
+          if (!treffer.path.any((e) => drin(e.target))) continue;
+          _druecke++;
+          if (_zeiger == PointerDeviceKind.touch && r.shortestSide < 40) await _fund('Klein für den Finger: „$name“ (${r.width.round()}x${r.height.round()})');
+          await t.tapAt(p, kind: _zeiger!);
+          return true;
+        }
+      }
+      // Eine Reihe zum Wischen liegt oft selbst in einer Liste: die äußere rollen, wenn die ganze Reihe draußen ist.
+      var liste = Scrollable.maybeOf(ort);
+      for (var l = liste; l != null; l = Scrollable.maybeOf(l.context)) {
+        final s = l.context.findRenderObject()! as RenderBox, sicht = s.localToGlobal(Offset.zero) & s.size, p = l.position;
+        final (mitte, von, bis) = p.axis == Axis.vertical ? (r.center.dy, sicht.top, sicht.bottom) : (r.center.dx, sicht.left, sicht.right);
+        if (mitte < von && p.pixels > p.minScrollExtent || mitte > bis && p.pixels < p.maxScrollExtent) liste = l;
+      }
+      if (liste == null) {
+        // Noch in Bewegung oder unter einem Fenster, das gerade aufgeht.
+        if (n > 8) return false;
+        await _warte(3);
+        continue;
+      }
+      final sicht = liste.context.findRenderObject()! as RenderBox, mitte = sicht.localToGlobal(sicht.size.center(Offset.zero));
+      final quer = liste.position.axis == Axis.horizontal, weg = quer ? mitte.dx - r.center.dx : mitte.dy - r.center.dy;
+      final vorher = liste.position.pixels, schub = weg.clamp(-sicht.size.shortestSide * 0.4, sicht.size.shortestSide * 0.4);
+      if (_zeiger == PointerDeviceKind.mouse) {
+        await t.sendEventToBinding(PointerScrollEvent(position: mitte, scrollDelta: quer ? Offset(-schub, 0) : Offset(0, -schub)));
+      } else {
+        await t.dragFrom(mitte, quer ? Offset(schub, 0) : Offset(0, schub));
+      }
+      await _warte(4);
+      if ((liste.position.pixels - vorher).abs() < 0.5 && n > 8) return false;
+    }
+    return false;
+  }
+
   /// Drückt ein paarmal irgendetwas. Wer dabei aus dem Abend gerät, kommt über die Startseite zurück.
   Future<void> _blind() async {
     final flaeche = t.view.physicalSize;
@@ -256,9 +334,12 @@ class _Abend {
     for (var n = 0; n < 6 && _sitzung != null; n++) {
       // Den Abend wegwerfen darf auch der Blindeste hier nicht.
       final gefahr = _knoepfe().any((x) => x.$2.startsWith(RegExp('Abend (beenden|verlassen|abbrechen)|End (the )?evening|Leave')));
-      final wurf = gefahr ? 0 : zufall.nextInt(9);
+      // Ohne Tasten bleiben Tippen, Ziehen und am Handy die Zurück-Geste.
+      final wurf = gefahr ? 0 : _zeiger == null ? zufall.nextInt(9) : _zeiger == PointerDeviceKind.touch && zufall.nextInt(4) == 0 ? 0 : 6 + zufall.nextInt(3);
       _merke('blind $wurf');
-      if (wurf < 6) {
+      if (wurf == 0 && _zeiger != null) {
+        if (!gefahr && _zeiger == PointerDeviceKind.touch) await (t.binding as WidgetsBinding).handlePopRoute();
+      } else if (wurf < 6) {
         await _taste(const [LogicalKeyboardKey.escape, LogicalKeyboardKey.enter, LogicalKeyboardKey.keyL, LogicalKeyboardKey.keyN, LogicalKeyboardKey.pageDown, LogicalKeyboardKey.enter][wurf]);
       } else if (wurf < 8) {
         await t.tapAt(irgendwo());
@@ -274,8 +355,12 @@ class _Abend {
       await _warte(3);
     }
     if (zurueck.evaluate().isEmpty) return _fund('Blind hinausgeraten, und die Startseite bietet keinen Weg zurück an');
-    if (!await geheZu(t, zurueck.first)) return _fund('Blind hinausgeraten, kein Weg zu „Abend fortsetzen“');
-    await _taste(LogicalKeyboardKey.enter);
+    if (_zeiger != null) {
+      await t.tap(zurueck.first, kind: _zeiger);
+    } else {
+      if (!await geheZu(t, zurueck.first)) return _fund('Blind hinausgeraten, kein Weg zu „Abend fortsetzen“');
+      await _taste(LogicalKeyboardKey.enter);
+    }
     for (var i = 0; i < 40 && _sitzung == null; i++) {
       await _warte(3);
     }
@@ -354,12 +439,29 @@ class _Abend {
 
   /// Alles, was sich gerade drücken lässt.
   List<(FocusNode, String)> _knoepfe() {
-    final k = primaryFocus, bereich = k is FocusScopeNode ? k : k?.enclosingScope;
-    return [
-      for (final x in bereich?.traversalDescendants ?? const <FocusNode>[])
-        if (x is! FocusScopeNode && !MFokus.inSzene(x) && !MFokus.gesperrt(x))
-          if (x.context case final Element ort when ort.mounted && Actions.maybeFind<ActivateIntent>(ort) != null) (x, _name(ort)),
-    ];
+    final k = primaryFocus;
+    List<(FocusNode, String)> im(FocusScopeNode? bereich) => [
+          for (final x in bereich?.traversalDescendants ?? const <FocusNode>[])
+            if (x is! FocusScopeNode && !MFokus.inSzene(x) && !MFokus.gesperrt(x))
+              if (x.context case final Element ort when ort.mounted && Actions.maybeFind<ActivateIntent>(ort) != null) (x, _name(ort)),
+        ];
+    var bereich = k is FocusScopeNode ? k : k?.enclosingScope;
+    if (_zeiger != null && k?.context != null && !(ModalRoute.of(k!.context!)?.isCurrent ?? true)) {
+      // Wer tippt, sieht das offene Fenster, auch wenn die Tasten noch der Seite dahinter gehören.
+      Route<dynamic>? oben;
+      Navigator.of(k.context!).popUntil((seite) {
+        oben = seite;
+        return true;
+      });
+      if (oben case ModalRoute<dynamic>(:final subtreeContext?)) bereich = FocusScope.of(subtreeContext);
+    }
+    var alle = im(bereich);
+    // Wer tippt, sieht auch die Knöpfe rund um eine Szene, die gerade die Tasten hat.
+    while (_zeiger != null && alle.every((x) => _tabu.hasMatch(x.$2)) && bereich?.enclosingScope != null) {
+      bereich = bereich!.enclosingScope;
+      alle = im(bereich);
+    }
+    return alle;
   }
 
   Future<void> _schritt(String lage) async {
@@ -374,7 +476,7 @@ class _Abend {
       await _warte(5);
     }
     final k = primaryFocus;
-    if (k != null && MFokus.inSzene(k)) {
+    if (_zeiger == null && k != null && MFokus.inSzene(k)) {
       await _taste(LogicalKeyboardKey.keyL);
       if (primaryFocus == k) {
         // Kein Knopf frei: warten, dann laufen, dann ansprechen.
@@ -388,7 +490,7 @@ class _Abend {
       }
       return;
     }
-    for (final x in nurZumTippen(t, find.byType(MordakteApp))) {
+    for (final x in _zeiger == null ? nurZumTippen(t, find.byType(MordakteApp)) : const <String>{}) {
       // Sprechblasen und Würfel lassen sich auch antippen, daneben steht der Knopf dafür.
       if (!RegExp(r'[.?!…]“+$|wuerfel-anfassen').hasMatch(x)) await _fund(x);
     }
@@ -408,7 +510,7 @@ class _Abend {
         stdout.writeln('  Kein Knopf zu erreichen, zuletzt: ${_spuren.join(', ')}\n  Die Wahl liegt in: ${_kette()}');
         await _fund('Kein Knopf zu erreichen');
       }
-      await _taste(const [LogicalKeyboardKey.enter, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp][_leer % 3]);
+      if (_zeiger == null) await _taste(const [LogicalKeyboardKey.enter, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp][_leer % 3]);
       return _warte(3);
     }
     _leer = 0;
@@ -423,11 +525,27 @@ class _Abend {
     // Alles gesehen auf dieser Seite im Abend: mit B wieder hinaus.
     if (oft > 3 && !MFokus.istHaupt(knoten) && _knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')))) {
       _merke('$lage: B');
-      await _taste(LogicalKeyboardKey.escape);
+      if (_zeiger == null) {
+        await _taste(LogicalKeyboardKey.escape);
+      } else {
+        final (raus, wie) = _knoepfe().firstWhere((x) => x.$2.startsWith(RegExp('Zurück|Back|Schließen|Close')));
+        if (!await _tippeAuf(raus, wie)) await _fund('Nicht anzutippen: „$wie“ (${raus.rect}). ${_darunter(raus)}');
+      }
       return _warte(3);
     }
     final ort = knoten.context;
     if (ort == null) return;
+    if (_zeiger != null) {
+      if (!await _tippeAuf(knoten, name)) {
+        final verdeckt = ort.mounted && !(ModalRoute.of(ort)?.isCurrent ?? true);
+        if (ort.mounted && knoten.context != null && !verdeckt) await _fund('Nicht anzutippen: „$name“ (${knoten.rect}). ${_darunter(knoten)}');
+        return;
+      }
+      _merke('$lage: $name');
+      await _warte(name == _zuletzt ? 40 : 3);
+      _zuletzt = name;
+      return;
+    }
     final ziel = find.byElementPredicate((e) => e == ort);
     if (!await geheZu(t, ziel) && !await geheZu(t, ziel, zeilenZuerst: true)) {
       _druecke += gedrueckt;

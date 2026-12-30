@@ -10,17 +10,22 @@ import '../meta/meta_store.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
 import 'abend.dart';
+import 'dreh.dart';
+import 'film.dart';
 import 'film_seite.dart';
 import 'gespraech.dart';
 import 'leuchttisch_seite.dart';
 import 'noten.dart';
 import 'programm.dart';
 import 'saal.dart';
+import 'stand.dart';
 import 'vorstellung.dart';
+import 'wer_seite.dart';
+import 'zuviel_seite.dart';
 
 /// Ein Abend von der Kassa bis zum Leuchttisch: Gespräch, Film, Gespräch, der Schnitt, Schluss.
 class AbendSeite extends StatefulWidget {
-  const AbendSeite({super.key, required this.programm, required this.nr, required this.onZu, this.onWeiter, this.abschnitt = 0});
+  const AbendSeite({super.key, required this.programm, required this.nr, required this.onZu, this.onWeiter, this.abschnitt = 0, this.dreh = false});
   final Kinoprogramm programm;
 
   /// Ab 1.
@@ -33,6 +38,9 @@ class AbendSeite extends StatefulWidget {
   /// Wo es weitergeht: 0 davor, 1 Film, 2 danach, 3 Leuchttisch, 4 Schluss.
   final int abschnitt;
 
+  /// Ein Drehtag statt eines Abends.
+  final bool dreh;
+
   @override
   State<AbendSeite> createState() => _AbendSeiteState();
 }
@@ -43,7 +51,13 @@ class _AbendSeiteState extends State<AbendSeite> {
   Vorstellung? _v;
   bool _da = false;
 
-  Abend get _a => widget.programm.abende[widget.nr - 1];
+  Abend get _a => (widget.dreh ? widget.programm.drehtage : widget.programm.abende)[widget.nr - 1];
+
+  late final _worte = widget.dreh ? widget.programm.worte.beimDreh : widget.programm.worte;
+  bool _geklaert = false;
+
+  /// Am letzten Drehtag läuft der ganze Film, und nur das Ende entsteht vor allen Leuten.
+  List<Szene> _szenen(Kinostand kino) => !widget.dreh || widget.nr < Kinoprogramm.anzahl ? _a.film : [...widget.programm.premiere((tag, sz) => kino.klappen(tag, sz).lastOrNull), ..._a.film];
 
   @override
   void initState() {
@@ -74,16 +88,16 @@ class _AbendSeiteState extends State<AbendSeite> {
       _teil++;
     }
     final kino = context.read<MetaStore>().kino;
-    if (_teil == 1 && _v == null) _v = Vorstellung(szenen: _a.film, blaetter: widget.programm.blaetter, stufe: Stufe.alle[kino.stufe - 1], geduldig: kino.geduldig, selbst: kino.selbst, erstes: kino.filme == 0);
+    if (_teil == 1 && _v == null) _v = Vorstellung(szenen: _szenen(kino), blaetter: widget.programm.blaetter, stufe: Stufe.alle[kino.stufe - 1], geduldig: kino.geduldig, selbst: kino.selbst, zuZweit: kino.zuZweit, erstes: kino.filme == 0);
     if (_teil > 4) {
-      kino.merkeAbend(widget.nr);
+      widget.dreh ? kino.merkeDrehtag(widget.nr) : kino.merkeAbend(widget.nr);
       return widget.onZu();
     }
-    kino.merkeStelle(widget.nr, _teil);
+    widget.dreh ? kino.merkeDrehstelle(widget.nr, _teil) : kino.merkeStelle(widget.nr, _teil);
     setState(() {});
   }
 
-  bool _leer(int teil) => switch (teil) { 0 => _a.davor.isEmpty, 1 => _a.film.isEmpty, 2 => _a.danach.isEmpty, 3 => _a.tisch == null, 4 => _a.schluss.isEmpty, _ => false };
+  bool _leer(int teil) => switch (teil) { 0 => _a.davor.isEmpty, 1 => _a.film.isEmpty, 2 => _a.danach.isEmpty, 3 => _a.tisch == null && _a.zuviel == null, 4 => _a.schluss.isEmpty, _ => false };
 
   void _weiter() {
     _teil++;
@@ -104,11 +118,13 @@ class _AbendSeiteState extends State<AbendSeite> {
     final l = L.of(context);
     if (!_da) return const ColoredBox(color: Color(0xFF120605), child: SizedBox.expand());
     return switch (_teil) {
-      0 => _rede(context, _a.davor, titel: _a.titel.text, unter: l.kino_abend(widget.nr), weiter: l.kino_ans_klavier),
-      1 when _v != null => FilmSeite(key: ObjectKey(_v), v: _v!, worte: widget.programm.worte, titel: _a.folge.text, schluss: _a.ende, onZu: widget.onZu, ende: _ende),
-      2 => _rede(context, _a.danach, weiter: _a.tisch == null ? null : l.kino_an_tisch),
+      0 => _rede(context, _a.davor, titel: _a.titel.text, unter: widget.dreh ? l.kino_drehtag(widget.nr) : l.kino_abend(widget.nr), weiter: l.kino_ans_klavier),
+      1 when _v != null => FilmSeite(key: ObjectKey(_v), v: _v!, worte: _worte, titel: _a.folge.text, schluss: _a.ende, dreh: widget.dreh ? _regie : null, onZu: widget.onZu, ende: _ende),
+      2 => _rede(context, _a.danach, weiter: _leer(3) ? null : l.kino_an_tisch),
+      3 when _a.zuviel != null => ZuvielSeite(key: ValueKey('zuviel-${widget.nr}'), abend: _a, onFertig: _weiter, onZu: widget.onZu),
       3 => LeuchttischSeite(key: ValueKey('tisch-${widget.nr}'), abend: _a, onFertig: (_) => _weiter(), onZu: widget.onZu),
-      _ => _rede(context, _a.schluss, weiter: l.kino_gute_nacht),
+      _ when _a.verdacht.isNotEmpty && !_geklaert => WerSeite(key: const ValueKey('wer'), abend: _a, worte: _worte, stimme: _stimme, onFertig: () => setState(() => _geklaert = true), onZu: widget.onZu),
+      _ => _rede(context, _a.schluss, weiter: widget.dreh ? l.kino_naechster : l.kino_gute_nacht),
     };
   }
 
@@ -117,22 +133,32 @@ class _AbendSeiteState extends State<AbendSeite> {
         backgroundColor: MFarben.von(context).grund,
         body: Stack(
           children: [
-            Positioned.fill(child: Gespraech(reden: reden, worte: widget.programm.worte, stimme: _stimme, titel: titel, unter: unter, weiter: weiter, onFertig: _weiter)),
+            Positioned.fill(child: Gespraech(reden: reden, worte: _worte, stimme: _stimme, titel: titel, unter: unter, weiter: weiter, onFertig: _weiter)),
             Positioned(top: MediaQuery.paddingOf(context).top + 6, right: MediaQuery.paddingOf(context).right + 6, child: ZuKnopf(onZu: widget.onZu)),
           ],
         ),
       );
 
+  /// Vor der letzten Szene kommen am Premierenabend die fertigen.
+  int get _vorher => widget.dreh && widget.nr == Kinoprogramm.anzahl ? Kinoprogramm.anzahl - 1 : 0;
+
+  late final _regie = Drehregie(
+    live: _vorher > 0,
+    stimme: _stimme,
+    gesehen: (sz) => context.read<MetaStore>().kino.klappen(widget.nr, sz - _vorher).toSet(),
+    fertig: (sz, blatt) => context.read<MetaStore>().kino.merkeKlappe(widget.nr, sz - _vorher, blatt),
+  );
+
   Widget _ende(BuildContext context, Vorstellung v) {
     if (!_gemerkt) {
       _gemerkt = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) context.read<MetaStore>().kino.merkeFilm('${widget.nr}', v.sterne);
+        if (mounted) context.read<MetaStore>().kino.merkeFilm('${widget.dreh ? 'dreh' : ''}${widget.nr}', v.sterne);
       });
     }
     return Filmende(
       v: v,
-      worte: widget.programm.worte,
+      worte: _worte,
       blaetter: widget.programm.blaetter,
       onNochmal: () {
         _gemerkt = false;
@@ -157,6 +183,7 @@ class Filmende extends StatelessWidget {
     const hell = Color(0xFFF7E9CF), leise = Color(0xFFDCC9A6);
     String urteil(int i) {
       final (id, note) = v.zeugnis[i];
+      if (v.szenen[i].drehbuch) return v.szenen[i].klappe(id).kurz.text;
       final passt = v.szenen[i].passung(blaetter[id]!.passt);
       return passt == 0
           ? l.kino_urteil_falsch
