@@ -147,6 +147,14 @@ Die App versteht die Web-Adresse schon (`AppAdresse` in `lib/geraet/schnellstart
 `test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter
 genannt wird und dass die Rechtstexte zum Quelltext passen.
 
+### Absturzberichte lesen
+
+Play Console und App Store Connect zeigen bei einem Absturz aus dem Dart-Teil nur Adressen. Die Tabellen dazu liegen neben jedem Paket im Artefakt (`symbole/`) und werden dort nach 30 Tagen gelöscht. Beim Veröffentlichen einer Version deshalb den Ordner herunterladen und aufheben. Lesen geht so:
+
+```bash
+flutter symbolize -i bericht.txt -d symbole/app.android-arm64.symbols
+```
+
 ## Sprachen
 Das Spiel gibt es auf Deutsch und Englisch, beide Läden bekommen beides. Bilder und Filme nehmen das Spiel in der
 jeweiligen Sprache auf. Die englischen Titel der Akten stehen in `content/sprachen/en/gemeinsam.json`, der Test in

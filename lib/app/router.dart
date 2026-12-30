@@ -412,7 +412,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
-    GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), heute: _leute(s)))),
+    GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), hut: s.uri.queryParameters['hut'] == '1', heute: _leute(s)))),
     GoRoute(
       path: Routes.passagiere,
       pageBuilder: (c, s) {

@@ -295,6 +295,14 @@ heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusamme
 eine Person mit dem Rücken zum Bildschirm, und die anderen drücken Pfeil nach rechts oder links. Ab zwei Leuten, nach oben
 offen.
 
+**Der Hut** steht in „Gesucht!“ gleich neben den Schubladen. Reihum schreibt jeder drei eigene Zettel: Leute, die alle
+kennen, Orte, Dinge, Sätze aus dem letzten Urlaub. Fällt dir nichts ein, hilft die Zeile über dem Schreibfeld. Dann kommen
+dieselben Zettel in jeder Runde wieder dran. In der ersten wird erzählt, in der zweiten sagt jeder nur ein einziges Wort, in
+der dritten wird nur noch vorgemacht. Wer mag, hängt eine vierte Runde an, in der es nur Geräusche gibt. Ist der Hut leer,
+bevor die Zeit um ist, nehmt ihr die übrigen Sekunden mit in die nächste Runde. Am Ende hängt neben dem Steckbrief, welcher
+Zettel am schnellsten erraten war und welcher euch am längsten aufgehalten hat. Eure Zettel bleiben in einer Schublade auf
+dem Gerät und lassen sich an einem anderen Abend wieder in den Hut werfen. Am schönsten zu viert oder mehr.
+
 **Das Haus Unruh:** Anselm Unruh baut verschlossene Schränke, seine Schwester Wilhelmine schreibt nebenan das Handbuch
 dazu, und miteinander reden sie seit vierzig Jahren nicht. Also müsst ihr es tun. Eine Person steht vor dem Schrank und
 beschreibt, was sie sieht: Klingelzüge, Tasten, einen Papagei, eine Maus im Labyrinth. Die andere sucht im Handbuch die

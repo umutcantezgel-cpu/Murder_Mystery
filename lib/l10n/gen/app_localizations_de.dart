@@ -23931,4 +23931,253 @@ class LDe extends L {
   @override
   String get abzeichen_federn_text =>
       'Gewinn „Vogelfrei“ fünfmal als Elster und fünfmal mit der Bahnpolizei.';
+
+  @override
+  String get hut_titel => 'Der Hut';
+
+  @override
+  String get hut_unter =>
+      'Alle schreiben Zettel. Dieselben Zettel kommen dann in jeder Runde wieder dran: erst erzählen, dann ein Wort, dann nur noch vormachen.';
+
+  @override
+  String get hut_karte_text =>
+      'Eure eigenen Zettel, dreimal hintereinander. Und jedes Mal dürft ihr weniger sagen.';
+
+  @override
+  String get hut_aufstellen => 'Hut aufstellen';
+
+  @override
+  String get hut_fortsetzen => 'Mit dem Hut weiter';
+
+  @override
+  String hut_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Zettel im Hut',
+      one: 'Ein Zettel im Hut',
+      zero: 'Der Hut ist leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_feld => 'Schreib es auf';
+
+  @override
+  String get hut_rein => 'In den Hut';
+
+  @override
+  String get hut_anstoss_neu => 'Andere Idee';
+
+  @override
+  String hut_von_dir(int n, int m) {
+    return 'Dein Zettel $n von $m';
+  }
+
+  @override
+  String get hut_doppelt =>
+      'Liegt schon drin. Zwei Leute, ein Gedanke. Schreib etwas anderes.';
+
+  @override
+  String get hut_voll => 'Mehr passt nicht hinein.';
+
+  @override
+  String get hut_weitergeben => 'Deine drei sind drin.';
+
+  @override
+  String get hut_weitergeben_text =>
+      'Jetzt schreibt die nächste Person. Was du geschrieben hast, sieht sie nicht.';
+
+  @override
+  String get hut_naechste => 'Ich bin dran';
+
+  @override
+  String get hut_noch_einer => 'Noch einer von mir';
+
+  @override
+  String get hut_ziehen => 'Überraschung dazu';
+
+  @override
+  String hut_gezogen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fremde Zettel liegen drin. Die kennt noch niemand.',
+      one: 'Ein fremder Zettel liegt drin. Den kennt noch niemand.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hut_auffuellen(int n) {
+    return 'Auf $n auffüllen';
+  }
+
+  @override
+  String get hut_aus_schublade => 'Aus eurer Schublade';
+
+  @override
+  String hut_alte_drin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n alte Zettel von euch sind wieder dabei.',
+      one: 'Ein alter Zettel von euch ist wieder dabei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_schublade => 'Eure Schublade';
+
+  @override
+  String get hut_schublade_text =>
+      'Was ihr selbst geschrieben habt. Es bleibt auf diesem Gerät.';
+
+  @override
+  String get hut_schublade_zeig => 'Schublade ansehen';
+
+  @override
+  String get hut_schublade_leer =>
+      'Alles weg. Eure nächsten Zettel landen wieder hier.';
+
+  @override
+  String get hut_weg => 'Zettel wegwerfen';
+
+  @override
+  String hut_fehlen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Zettel, dann geht es los.',
+      one: 'Noch ein Zettel, dann geht es los.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_genug =>
+      'Ihr könnt anfangen. Zwanzig Zettel sind gut, dreißig sind besser.';
+
+  @override
+  String get hut_los => 'Hut schütteln';
+
+  @override
+  String get hut_leeren => 'Hut ausleeren';
+
+  @override
+  String get hut_leeren_ja => 'Wirklich alle Zettel weg?';
+
+  @override
+  String get hut_zugabe => 'Zugabe: nur Geräusche';
+
+  @override
+  String get hut_zugabe_text =>
+      'Eine vierte Runde. Dann wird nur noch gequakt, gequietscht und gebrummt.';
+
+  @override
+  String get hut_art_einwort => 'Jede Person nur ein Wort';
+
+  @override
+  String hut_runde(int n, int m) {
+    return 'Runde $n von $m';
+  }
+
+  @override
+  String get hut_r_erklaeren => 'Erzählen';
+
+  @override
+  String get hut_r_einwort => 'Ein Wort';
+
+  @override
+  String get hut_r_vormachen => 'Vormachen';
+
+  @override
+  String get hut_r_geraeusche => 'Geräusche';
+
+  @override
+  String get hut_t_erklaeren =>
+      'Sagt alles, was euch einfällt, nur nicht das, was auf dem Zettel steht.';
+
+  @override
+  String get hut_t_einwort =>
+      'Jede Person sagt genau ein Wort. Dieselben Zettel wie eben, also erinnert euch gut.';
+
+  @override
+  String get hut_t_vormachen =>
+      'Kein Ton mehr. Es gibt nur noch Hände, Füße und Gesichter.';
+
+  @override
+  String get hut_t_geraeusche =>
+      'Keine Wörter, keine Hände. Quakt, quietscht und brummt.';
+
+  @override
+  String get hut_neu => 'Der Hut war leer. Jetzt sind alle Zettel wieder drin.';
+
+  @override
+  String hut_rest(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sekunden sind noch übrig. Ihr fangt damit an.',
+      one: 'Eine Sekunde ist noch übrig. Ihr fangt damit an.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_leer => 'Hut leer!';
+
+  @override
+  String get hut_ende => 'Der Hut ist leer';
+
+  @override
+  String get hut_ende_text =>
+      'Immer dieselben Zettel, und trotzdem hat jemand gefragt, was das sein soll.';
+
+  @override
+  String hut_ende_allein(int n) {
+    return 'Jeden Zettel in jeder Runde erraten. Gebraucht habt ihr dafür $n Anläufe.';
+  }
+
+  @override
+  String get hut_abend => 'Zettel des Abends';
+
+  @override
+  String get hut_zaeh => 'Der hartnäckigste';
+
+  @override
+  String hut_zaeh_text(int n) {
+    return 'Zusammen $n Sekunden lang oben';
+  }
+
+  @override
+  String get hut_flink => 'Der schnellste';
+
+  @override
+  String hut_flink_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Erraten in $n Sekunden',
+      one: 'Erraten in einer Sekunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hut_wander => 'Der anhänglichste';
+
+  @override
+  String hut_wander_text(int n) {
+    return '$n-mal zurück in den Hut geflogen';
+  }
+
+  @override
+  String get hut_nochmal => 'Neuer Hut';
+
+  @override
+  String get vog_tag_text =>
+      'Ein Abend auf der Karte, heute für alle derselbe. Wer flieht, wer jagt, das suchst du dir aus.';
 }

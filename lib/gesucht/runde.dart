@@ -12,6 +12,7 @@ import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
+import 'hut.dart' show Hutbericht;
 import 'spiel.dart';
 import 'stirn.dart';
 import 'teile.dart';
@@ -24,14 +25,18 @@ enum _Lauf { anlegen, zaehlt, laeuft, aus }
 /// Mit Lagesensor an der Stirn: Nicken heißt richtig, Kopf in den Nacken heißt weiter. Die Schrift dreht sich so, dass
 /// sie für die anderen gerade steht, auch wenn die App selbst hochkant bleibt. Ohne Sensor mit Tasten oder Tippen.
 class Stirnrunde extends StatefulWidget {
-  const Stirnrunde({super.key, required this.fach, required this.stapel, required this.sekunden, this.auftrag, required this.onFertig});
+  const Stirnrunde({super.key, required this.fach, required this.stapel, required this.sekunden, this.auftrag, required this.onFertig}) : onHut = null;
+
+  /// Zettel aus dem Hut: Was niemand errät, kommt später noch einmal hoch, und Schluss ist, wenn keiner mehr drin ist.
+  const Stirnrunde.hut({super.key, required this.fach, required this.stapel, required this.sekunden, required this.onHut}) : auftrag = null, onFertig = null;
   final Fach fach;
 
   /// Nummern der Begriffe in der Reihenfolge, in der sie drankommen.
   final List<int> stapel;
   final int sekunden;
   final String? auftrag;
-  final ValueChanged<List<Treffer>> onFertig;
+  final ValueChanged<List<Treffer>>? onFertig;
+  final ValueChanged<Hutbericht>? onHut;
 
   @override
   State<Stirnrunde> createState() => StirnrundeState();
@@ -57,10 +62,18 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
   bool? _blitz;
   final List<Treffer> treffer = [];
 
+  late final List<int> _reihe = [...widget.stapel];
+
+  /// Nur für den Hut: wie lange jeder Zettel schon oben war und seit wann der jetzige es ist.
+  final Map<int, double> _dauer = {};
+  late double _seit = widget.sekunden.toDouble();
+  bool get _hut => widget.onHut != null;
+  bool _leer = false;
+
   int get _richtige => treffer.where((t) => t.richtig).length;
 
   /// Nur für Tests: welche Nummer gerade zu sehen ist.
-  int get begriff => widget.stapel[_stelle];
+  int get begriff => _reihe[_stelle];
 
   @override
   void initState() {
@@ -155,12 +168,23 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
   void _entscheide(bool richtig) {
     if (_lauf != _Lauf.laeuft || _pause || _blitz != null) return;
     treffer.add((nr: begriff, richtig: richtig));
+    _stoppe();
     Klang.instanz.spiele(richtig ? 'gesucht_richtig' : 'gesucht_weiter');
     richtig ? Haptics.heavy() : Haptics.light();
     setState(() => _blitz = richtig);
     _blitzt = Timer(_blitzdauer, () {
       if (_lauf == _Lauf.aus) return;
-      if (_stelle + 1 >= widget.stapel.length) return _ende();
+      if (_hut) {
+        final nr = _reihe.removeAt(0);
+        if (!richtig) _reihe.add(nr);
+        if (_reihe.isEmpty) {
+          _leer = true;
+          return _ende();
+        }
+        _seit = _rest.value;
+        return setState(() => _blitz = null);
+      }
+      if (_stelle + 1 >= _reihe.length) return _ende();
       setState(() {
         _blitz = null;
         _stelle++;
@@ -172,16 +196,25 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
     _uhr?.cancel();
     _blitzt?.cancel();
     // Was gerade noch auf der Stirn stand, kommt mit auf die Liste: Vielleicht rief es jemand im letzten Augenblick.
-    if (_blitz == null) treffer.add((nr: begriff, richtig: false));
-    Klang.instanz.spiele('gesucht_aus');
+    if (_blitz == null) {
+      treffer.add((nr: begriff, richtig: false));
+      _stoppe();
+    }
+    Klang.instanz.spiele(_leer ? 'bunt_tusch' : 'gesucht_aus');
     Haptics.heavy();
     setState(() {
       _lauf = _Lauf.aus;
       _blitz = null;
       _pause = false;
     });
-    _blitzt = Timer(const Duration(milliseconds: 1600), () => widget.onFertig(treffer));
+    _blitzt = Timer(const Duration(milliseconds: 1600), _melde);
   }
+
+  void _stoppe() {
+    if (_hut) _dauer[begriff] = (_dauer[begriff] ?? 0) + math.max(0, _seit - _rest.value);
+  }
+
+  void _melde() => _hut ? widget.onHut!((treffer: treffer, rest: _leer ? _rest.value : 0, dauer: _dauer)) : widget.onFertig!(treffer);
 
   void _halt() {
     if (_pause || _lauf == _Lauf.aus) return;
@@ -202,7 +235,7 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
 
   void _brichAb() {
     _blitzt?.cancel();
-    widget.onFertig(treffer);
+    _melde();
   }
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
@@ -262,7 +295,7 @@ class StirnrundeState extends State<Stirnrunde> with WachBleiben {
       ),
       _Lauf.zaehlt => _Ansage(titel: '$_bis', text: _kippt ? null : l.gesucht_wegsehen),
       _Lauf.laeuft => _laufend(context),
-      _Lauf.aus => _Ansage(titel: l.gesucht_zeitum, text: l.gesucht_treffer(_richtige)),
+      _Lauf.aus => _Ansage(titel: _leer ? l.hut_leer : l.gesucht_zeitum, text: l.gesucht_treffer(_richtige)),
     };
   }
 
