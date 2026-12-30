@@ -114,7 +114,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/fleckenprobe': {'hand_blatt', 'hand_platsch', 'stift', 'stiftfall', 'stiftsitz'},
   'handgriff/ausprobieren': {'ding_poch', 'ding_schnitt', 'eigen_raeusper', 'eigen_seufzt', 'hand_kiste', 'hand_kratzen', 'hand_platsch', 'kino_staunt', 'knarz', 'nadel', 'regung_geschirr', 'regung_stoff', 'scheppern', 'tisch_blech', 'tisch_glocke', 'tisch_sellerie'},
   'handgriff/treppenhaus': {'hand_blatt', 'klopfen', 'tisch_blech'},
-  'handgriff/regiebuch': {'bunt_applaus', 'bunt_vorhang_auf', 'bunt_vorhang_zu', 'eigen_schnief', 'eigen_seufzt', 'hand_kiste', 'kino_lacht', 'kino_raunt', 'probe_husten', 'regung_glas', 'regung_stoff', 'seil', 'tisch_blech'},
+  'handgriff/regiebuch': {'bunt_applaus', 'bunt_vorhang_auf', 'bunt_vorhang_zu', 'eigen_schnief', 'eigen_seufzt', 'hand_kiste', 'hand_riemen', 'kino_lacht', 'kino_raunt', 'probe_husten', 'regung_glas', 'regung_stoff', 'tisch_blech'},
   'handgriff/tischrunde': {'hand_blatt', 'regung_stuhl', 'tisch_glocke'},
   'handgriff/anschrauben': {'hand_eisen', 'hand_schraube', 'laterne_an', 'rasten', 'regung_stoff', 'schalter', 'scheppern', 'stiftfall', 'stiftsitz', 'telefon'},
   'handgriff/papagei': {'hand_feder', 'sache_vogel', 'schublade', 'stiftfall', 'stiftsitz', 'unruh_kraechz', 'unruh_kuckuck'},
