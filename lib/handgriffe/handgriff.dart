@@ -23,6 +23,9 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Mit dem Sprachrohr über einen Kanal rufen: das Wort wählen, das ankommt, Luft holen und die Windpause abpassen.
+  zuruf,
+
   /// Tanzen lernen: Fuß um Fuß auf die goldenen Schuhe treten, die Spieluhr spielt nur so weit, wie man tanzt.
   tanz,
 

@@ -17937,6 +17937,28 @@ class LEn extends L {
   String get handgriff_zeitraffer_tipp => 'This was the hand.';
 
   @override
+  String get handgriff_zuruf_waehle => 'Pick a word first.';
+
+  @override
+  String get handgriff_zuruf_halten => 'Hold to breathe in. Let go to shout.';
+
+  @override
+  String get handgriff_zuruf_leise =>
+      'Not enough breath. A duck may have heard that.';
+
+  @override
+  String get handgriff_zuruf_luft =>
+      'You can’t hold your breath any longer. Try again.';
+
+  @override
+  String get handgriff_zuruf_still =>
+      'The wind drops for a while. Watch which letters fall into the water.';
+
+  @override
+  String get handgriff_zuruf_trocken =>
+      'Only this word gets across dry. Hold, then let go.';
+
+  @override
   String get handgriff_tanz_zusehen =>
       'Watch where the feet go. Your turn is next.';
 

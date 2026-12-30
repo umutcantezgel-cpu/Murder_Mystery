@@ -45,6 +45,7 @@ const _saetze = <String, List<(String, String)>>{
   'steinstufen': [('Fünf Stufen. Eine davon hat eine eigene Meinung.', 'Five steps. One of them has a mind of its own.')],
   'spiegeltuer': [('Ein Spiegel mit einem Türspalt. Man sieht sich und kommt trotzdem durch.', 'A mirror with a gap like a door. You see yourself and can still get through.')],
   'stundenkerze': [('Eine Kerze mit Strichen. Sie zählt die Minuten und isst sie dabei auf.', 'A candle with marks. It counts the minutes and eats them as it goes.')],
+  'sprachrohr': [('Ein Sprachrohr. Hinein spricht man leise, heraus kommt man laut.', 'A speaking trumpet. You go in quietly and come out loud.')],
   'loewensockel': [('Ein leerer Sockel. Vier Tatzen haben hier lange stillgestanden.', 'An empty stand. Four paws stood still here for a long time.')],
   'umhangstange': [('Schwarze Umhänge auf Bügeln. Einer der Bügel langweilt sich.', 'Black cloaks on hangers. One of the hangers is bored.')],
   'buchstabenkeks': [('Kekse in Buchstabenform. Zusammen ergeben sie keinen Satz. Noch nicht.', 'Biscuits in the shape of letters. They don’t make a sentence. Not yet.')],

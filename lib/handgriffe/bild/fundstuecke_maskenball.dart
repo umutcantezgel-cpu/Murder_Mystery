@@ -838,6 +838,32 @@ final Map<String, Fundstueck> _maskenball = {
     s.linie(Path()..addRRect(innen), const Color(0x99442A08), 0.2);
     s.metall(kreisPfad(const Offset(0, -8.5), 1), ton(_messing, 0.2), h: 0.2);
   }),
+  // Ein Sprachrohr aus Messing, so lang wie ein Arm. Am Mundstück ist es blank geküsst.
+  'sprachrohr': Fundstueck(20, 11, (s) {
+    s.metall(
+      Path()
+        ..moveTo(-9, -0.9)
+        ..lineTo(-3, -1.2)
+        ..cubicTo(2, -1.5, 5.4, -2.8, 7.6, -5)
+        ..quadraticBezierTo(9.4, 0, 7.6, 5)
+        ..cubicTo(5.4, 2.8, 2, 1.5, -3, 1.2)
+        ..lineTo(-9, 0.9)
+        ..close(),
+      _messing,
+      h: 0.8,
+    );
+    s
+      ..metall(ovalPfad(const Offset(7.7, 0), 2.6, 10.2), ton(_messing, 0.16), h: 0)
+      ..koerper(ovalPfad(const Offset(7.8, 0), 1.9, 8.9), const Color(0xFF3A230E), h: 0, glanz: 0.02, tief: 0.5)
+      ..metall(ovalPfad(const Offset(-9.1, 0), 1.3, 3.4), ton(_messing, 0.3), h: 0.2)
+      ..koerper(ovalPfad(const Offset(-9.3, 0), 0.6, 1.7), const Color(0xFF3A230E), h: 0);
+    for (final (x, b) in const [(-3.1, 2.7), (-6.4, 2.3)]) {
+      s.metall(eckPfad(Offset(x, 0), 0.7, b, 0.2), ton(_messing, 0.2), h: 0.2);
+    }
+    s
+      ..strang(Path()..moveTo(-6.4, 1.2)..quadraticBezierTo(-4.6, 4.6, -1.8, 4)..quadraticBezierTo(0.6, 3.4, 1.4, 1.4), const Color(0xFF8E3A2C), 0.5, h: 0.3)
+      ..strich(const Offset(-2, -0.7), const Offset(4.6, -1.7), const Color(0x88FFF6D8), 0.3);
+  }),
   // Eine dicke Kerze mit einem Strich für jede Minute, halb heruntergebrannt.
   'stundenkerze': Fundstueck(9, 19, (s) {
     const wachs = Color(0xFFF2E6C8);

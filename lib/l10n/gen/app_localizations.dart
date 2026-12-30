@@ -28959,6 +28959,42 @@ abstract class L {
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
 
+  /// Am Sprachrohr gedrückt, bevor ein Wort gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm zuerst ein Wort.'**
+  String get handgriff_zuruf_waehle;
+
+  /// Das Sprachrohr nur kurz angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Halten heißt Luft holen. Loslassen heißt rufen.'**
+  String get handgriff_zuruf_halten;
+
+  /// Zu früh losgelassen, der Ruf fällt ins Wasser
+  ///
+  /// In de, this message translates to:
+  /// **'Zu wenig Luft. Das hat höchstens eine Ente gehört.'**
+  String get handgriff_zuruf_leise;
+
+  /// Zu lange gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Länger kannst du die Luft nicht anhalten. Noch einmal.'**
+  String get handgriff_zuruf_luft;
+
+  /// Erster Tipp am Sprachrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.'**
+  String get handgriff_zuruf_still;
+
+  /// Zweiter Tipp am Sprachrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.'**
+  String get handgriff_zuruf_trocken;
+
   /// Auftrag beim Tanzenlernen, solange jemand vortanzt
   ///
   /// In de, this message translates to:

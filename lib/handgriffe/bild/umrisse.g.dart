@@ -204,6 +204,7 @@ const Map<String, String> umrisse = {
   'spiegel': '03c01ff87ffe7ffeffffffffffff7ffe3ffc0ff003c003c003c003c003c003c0',
   'spieluhr': '00000000000000003ffc3ffc3ffc3ffc3ffd3fff3fff3ffd3ffc3ffc3ffc3ffc',
   'splitter': '000000000020003030581c080e000300003c00f003e003000300060008000000',
+  'sprachrohr': '000000060006000e003e00fefffefffefffefffe00fe10be000e0f0600060000',
   'spruchrollen': '000000c001600330fe30fff00ff80df807f07ffc7fce07d00630006000c00080',
   'staerkebeutel': '0e700ff00ff007e007e01ff83ffc3ffe7ffe7ffe7ffe7ffe7ffc3ffc1ff807e0',
   'stahlecke': '4000fffefffefffc7ff87ff07ff07ff07ff07fe07fc07f007f007e007e000400',

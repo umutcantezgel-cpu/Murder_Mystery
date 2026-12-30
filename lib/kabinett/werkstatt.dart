@@ -168,6 +168,7 @@ class Werkstatt {
         'zuzweit' => _zuzweit(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
+        'zuruf' => _zuruf(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
@@ -1023,6 +1024,29 @@ class Werkstatt {
             final f = r.pick(v[b]! as List) as List, letzte = i == n - 1;
             return {'id': 'f$i', 'titel': _t(f[0]), 'bahn': b, 'schritte': schritte(takte + (letzte ? 1 : 0), huepft: s > 0 && i > 0, verbeugt: letzte), 'text': _t(f[1]), 'gut': _t(gut[i]), 'nochmal': _t(r.pick(v['nochmal']! as List))};
           }(),
+      ],
+    };
+  }
+
+  /// Rufe über das Wasser. Später sind es mehr Wörter, und der Wind lässt weniger Platz.
+  Json _zuruf(Rng r, int s, Json v) {
+    final rufe = [...(v['rufe']! as List).cast<List<Object?>>()]..shuffleMit(r), falsch = const [1, 2, 2, 3, 3][s];
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'verweht': _t(r.pick(v['verweht']! as List)),
+      'wind': const [0.4, 0.46, 0.52, 0.6, 0.66][s],
+      'saat': r.nextInt(90),
+      'rufe': [
+        for (final (i, x) in rufe.take(const [2, 3, 3, 4, 5][s]).indexed)
+          {
+            'id': 'r$i',
+            'frage': _t(x[0]),
+            'antwort': _t(x[1]),
+            'worte': <Json>[
+              {'id': 'gut', 'text': _t(x[2]), 'richtig': true},
+              for (final (k, w) in ([...(x[3]! as List)]..shuffleMit(r)).take(falsch).indexed) {'id': 'w$k', 'text': _t((w as List)[0]), 'echo': _t(w[1])},
+            ]..shuffleMit(r),
+          },
       ],
     };
   }

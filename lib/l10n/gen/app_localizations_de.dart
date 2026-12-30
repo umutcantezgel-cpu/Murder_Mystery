@@ -17992,6 +17992,29 @@ class LDe extends L {
   String get handgriff_zeitraffer_tipp => 'Diese Hand war es.';
 
   @override
+  String get handgriff_zuruf_waehle => 'Nimm zuerst ein Wort.';
+
+  @override
+  String get handgriff_zuruf_halten =>
+      'Halten heißt Luft holen. Loslassen heißt rufen.';
+
+  @override
+  String get handgriff_zuruf_leise =>
+      'Zu wenig Luft. Das hat höchstens eine Ente gehört.';
+
+  @override
+  String get handgriff_zuruf_luft =>
+      'Länger kannst du die Luft nicht anhalten. Noch einmal.';
+
+  @override
+  String get handgriff_zuruf_still =>
+      'Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.';
+
+  @override
+  String get handgriff_zuruf_trocken =>
+      'Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.';
+
+  @override
   String get handgriff_tanz_zusehen =>
       'Sieh zu, wohin die Füße gehen. Gleich bist du dran.';
 

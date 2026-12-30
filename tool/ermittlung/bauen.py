@@ -405,6 +405,23 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: Es fehlt, was gesagt wird, wenn die Figur sitzt (`! `) oder noch einmal getanzt wird (`? `)')
             szene.setdefault('figuren', []).append(x)
             continue
+        if t.typ in ('ruf', 'anfang', 'verweht') and szene['handgriff'] == 'zuruf':
+            # `+ruf was` mit `# ` was drüben ankommen soll, `> ` was sie antworten, wenn es ankommt, je Wort `++wort graf richtig=ja` mit dem Wort
+            # in Großbuchstaben und `! ` dem, was sie stattdessen verstehen. Über Wasser trägt nur, was kein E und kein I hat, in beiden Sprachen
+            if t.typ != 'ruf':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            x = {'id': t.id, 'frage': titel(t), 'antwort': zusammen(d, t.worte_text('>')), 'worte': [{'id': w.id, 'text': zusammen(d, w.worte_text('')), 'echo': zusammen(d, w.worte_text('!'))} | ({'richtig': True} if w.werte.get('richtig') == 'ja' else {}) for w in t.kinder]}
+            if not 2 <= len(x['worte']) <= 4 or sum('richtig' in w for w in x['worte']) != 1 or not x['antwort']:
+                raise Fehler(f'Zeile {t.nr}: `+ruf` braucht zwei bis vier `++wort`, genau eins davon mit richtig=ja, und mit `> ` die Antwort')
+            for w in x['worte']:
+                for s in (w['text'], d.en[w['text']]):
+                    if s != s.upper() or len(s) > 18 or bool(set(s) & set('EIÉÈÊÍ')) == ('richtig' in w):
+                        raise Fehler(f'Zeile {t.nr}: „{s}“: Großbuchstaben, höchstens 18, und nur das richtige Wort kommt ohne E und I aus')
+                if bool(w['echo']) == ('richtig' in w):
+                    raise Fehler(f'Zeile {t.nr}: „{w["text"]}“: Mit `! ` steht da, was sie verstehen, nur nicht beim richtigen')
+            szene.setdefault('rufe', []).append(x)
+            continue
         if t.typ == 'zaehler' and szene['handgriff'] == 'takt':
             # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
             szene.setdefault('zaehler', []).append({'bild': t.id, 'zahl': int(t.werte.get('zahl', 9)), 'text': zusammen(d, zeilen) if zeilen else ''} | ({'raus': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))

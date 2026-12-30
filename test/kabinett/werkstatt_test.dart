@@ -53,6 +53,7 @@ import 'package:mordakte/handgriffe/treppenhaus_spiel.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/tanz_spiel.dart';
+import 'package:mordakte/handgriffe/zuruf_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
@@ -500,6 +501,23 @@ void main() {
       for (var i = 0; i < 20000 && !s.fertig; i++) {
         if (s.ziel case final z? when s.uhr >= z) s.tritt();
         s.schritt(0.02);
+      }
+      expect((s.fertig, s.fehler), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('zuruf')) {
+      final s = ZurufSpiel(szene), grund = '$stufe $saat';
+      expect((s.rufe.length, s.rufe.first.worte.length), (const [2, 3, 3, 4, 5][stufe - 1], const [2, 3, 3, 4, 4][stufe - 1]), reason: grund);
+      for (final x in s.rufe) {
+        expect([for (final w in x.worte) if (w.verliert == 0) w.richtig], [true], reason: '$grund ${x.frage}');
+        expect(x.worte.every((w) => w.text == w.text.toUpperCase() && w.echo.isEmpty == w.richtig), isTrue, reason: '$grund ${x.frage}');
+      }
+      for (var i = 0; i < 20000 && !s.fertig; i++) {
+        s
+          ..waehle(s.ruf.worte.indexWhere((w) => w.richtig))
+          ..schritt(0.02);
+        if (s.phase == Zurufphase.waehlen) s.atme();
+        if (s.luft >= 1 && !s.stuermt) s.rufeHinueber();
+        if (s.phase == Zurufphase.echo) s.weiter();
       }
       expect((s.fertig, s.fehler), (true, 0), reason: grund);
     }
