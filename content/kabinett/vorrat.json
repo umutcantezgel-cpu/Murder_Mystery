@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "stricken": {
+   "name": [
+    "Der ehrliche Schal",
+    "The honest scarf"
+   ],
+   "text": [
+    "Wer sich ärgert, strickt fest. Wer erschrickt, lässt eine Masche fallen. Strick nach, was an welchem Tag los war.",
+    "If you’re cross, you knit tightly. If you’re startled, you drop a stitch. Knit what went on each day."
+   ],
+   "was": "schal",
+   "farbe": "7A4A5A"
+  },
   "doppelsinn": {
    "name": [
     "Durch die Blume",
@@ -11001,6 +11013,304 @@
      "Sunday"
     ]
    ]
+  },
+  "stricken": {
+   "titel": [
+    [
+     "Masche für Masche",
+     "Stitch by stitch"
+    ],
+    [
+     "Ein Schal erzählt",
+     "A scarf’s tale"
+    ],
+    [
+     "Das gestrickte Tagebuch",
+     "The knitted diary"
+    ],
+    [
+     "Der Faden der Erzählung",
+     "Spinning a yarn"
+    ],
+    [
+     "Nadeln und Nerven",
+     "Needles and nerves"
+    ]
+   ],
+   "hilfen": [
+    [
+     "Wer es gemütlich hat, strickt locker. Wer sich ärgert, zieht den Faden fest.",
+     "If you’re cosy, you knit loosely. If you’re cross, you pull the yarn tight."
+    ],
+    [
+     "Wer erschrickt, lässt kurz los. Dann fällt eine Masche.",
+     "If you’re startled, you let go for a moment. Then a stitch drops."
+    ],
+    [
+     "Viel Zeit heißt elf Reihen am Stück. Keine Zeit heißt eine halbe.",
+     "Plenty of time means eleven rows in one go. No time means half of one."
+    ]
+   ],
+   "ende": [
+    [
+     "Der Schal ist fertig gelesen. Er wärmt trotzdem noch.",
+     "The scarf’s been read from end to end. It still keeps you warm."
+    ],
+    [
+     "Alles stimmt, Masche für Masche. Jetzt fehlt nur noch ein Hals.",
+     "It all adds up, stitch by stitch. All it needs now is a neck."
+    ],
+    [
+     "Du legst die Nadeln hin. Die Finger klappern noch ein bisschen weiter.",
+     "You put the needles down. Your fingers go on clicking for a bit."
+    ]
+   ],
+   "auftraege": [
+    "Strick jedes Stück noch einmal.",
+    "Knit every piece once more."
+   ],
+   "dazu": [
+    " Die Wolle: {F}.",
+    " The wool: {F}."
+   ],
+   "garne": [
+    {
+     "id": "rosa",
+     "farbe": "E493AC",
+     "name": [
+      "Rosa",
+      "pink"
+     ]
+    },
+    {
+     "id": "weiss",
+     "farbe": "F1EBDD",
+     "name": [
+      "Weiß",
+      "white"
+     ]
+    },
+    {
+     "id": "senf",
+     "farbe": "D9A63A",
+     "name": [
+      "Senfgelb",
+      "mustard"
+     ]
+    },
+    {
+     "id": "blau",
+     "farbe": "6F9CC4",
+     "name": [
+      "Blau",
+      "blue"
+     ]
+    },
+    {
+     "id": "moos",
+     "farbe": "8FA05A",
+     "name": [
+      "Moosgrün",
+      "moss green"
+     ]
+    },
+    {
+     "id": "flieder",
+     "farbe": "A78BC0",
+     "name": [
+      "Lila",
+      "purple"
+     ]
+    },
+    {
+     "id": "petrol",
+     "farbe": "3F8A8C",
+     "name": [
+      "Petrol",
+      "teal"
+     ]
+    },
+    {
+     "id": "grau",
+     "farbe": "9AA0A6",
+     "name": [
+      "Grau",
+      "grey"
+     ]
+    }
+   ],
+   "stuecke": {
+    "locker": {
+     "name": [
+      "Weite, lockere Maschen in {F}",
+      "Wide, loose stitches in {F}"
+     ],
+     "stunden": [
+      [
+       "Auf dem Sofa, die Füße im warmen Wasser",
+       "On the sofa, feet in warm water"
+      ],
+      [
+       "Im Liegestuhl, und ein Vogel singt mit",
+       "In a deckchair, with a bird singing along"
+      ],
+      [
+       "Beim Hörspiel, das alle schon auswendig kennen",
+       "During a radio play everybody knows by heart"
+      ],
+      [
+       "Am ersten Urlaubstag",
+       "On the first day of the holidays"
+      ]
+     ],
+     "danach": [
+      [
+       "So weich wird es nur, wenn niemand etwas will.",
+       "It only gets this soft when nobody wants anything."
+      ],
+      [
+       "Da passt noch eine zweite Nadel hindurch. Und eine Katze.",
+       "There’s room for a second needle in there. And a cat."
+      ]
+     ]
+    },
+    "fest": {
+     "name": [
+      "Ganz enge Maschen in {F}",
+      "Very tight stitches in {F}"
+     ],
+     "stunden": [
+      [
+       "Im Wartezimmer beim Zahnarzt",
+       "In the dentist’s waiting room"
+      ],
+      [
+       "Beim Krimi, kurz vor der Auflösung",
+       "During the thriller, just before the solution"
+      ],
+      [
+       "Nach einem Streit über die Mülltonnen",
+       "After a row about the dustbins"
+      ],
+      [
+       "Neben jemandem, der sehr laut Möhren isst",
+       "Next to somebody eating carrots very loudly"
+      ]
+     ],
+     "danach": [
+      [
+       "Damit könnte man Fenster abdichten.",
+       "You could draughtproof windows with that."
+      ],
+      [
+       "Das steht von allein.",
+       "It stands up by itself."
+      ]
+     ]
+    },
+    "gefallen": {
+     "name": [
+      "Eine gefallene Masche in {F}",
+      "A dropped stitch in {F}"
+     ],
+     "stunden": [
+      [
+       "Nebenan platzt ein Luftballon",
+       "A balloon bursts next door"
+      ],
+      [
+       "Die Katze springt ohne Vorwarnung auf den Schoß",
+       "The cat jumps into your lap without warning"
+      ],
+      [
+       "Der Toaster ist fertig und sagt es laut",
+       "The toaster’s done and says so loudly"
+      ],
+      [
+       "Jemand ruft: Überraschung!",
+       "Somebody shouts: Surprise!"
+      ]
+     ],
+     "danach": [
+      [
+       "Ein kleines Loch, so groß wie ein Schreck.",
+       "A small hole, about the size of a fright."
+      ],
+      [
+       "Da ist sie hinuntergepurzelt, und niemand hat sie aufgehoben.",
+       "That’s where it tumbled down, and nobody picked it up."
+      ]
+     ]
+    },
+    "gleich": {
+     "name": [
+      "Elf gleiche Reihen in {F}",
+      "Eleven even rows in {F}"
+     ],
+     "stunden": [
+      [
+       "Eine lange Zugfahrt, draußen lauter Kühe",
+       "A long train journey, nothing but cows outside"
+      ],
+      [
+       "Ein ganzer Nachmittag Regen",
+       "A whole afternoon of rain"
+      ],
+      [
+       "Eine Rede über Dachrinnen, in voller Länge",
+       "A speech about gutters, at full length"
+      ],
+      [
+       "Nachtdienst am Telefon, und niemand ruft an",
+       "Night duty by the phone, and nobody rings"
+      ]
+     ],
+     "danach": [
+      [
+       "Elf Reihen, und keine tanzt aus der Reihe.",
+       "Eleven rows, and not one of them out of line."
+      ],
+      [
+       "So sieht viel Zeit aus.",
+       "That’s what plenty of time looks like."
+      ]
+     ]
+    },
+    "halb": {
+     "name": [
+      "Eine halbe Reihe in {F}",
+      "Half a row in {F}"
+     ],
+     "stunden": [
+      [
+       "Es klingelt an der Tür, und niemand kommt zurück",
+       "The doorbell rings, and nobody comes back"
+      ],
+      [
+       "Der Kuchen ist fertig",
+       "The cake’s ready"
+      ],
+      [
+       "Dabei eingeschlafen",
+       "Fell asleep while doing it"
+      ],
+      [
+       "Der Bus kommt doch noch",
+       "The bus is coming after all"
+      ]
+     ],
+     "danach": [
+      [
+       "Hier war etwas anderes wichtiger.",
+       "Something else mattered more here."
+      ],
+      [
+       "Der Faden hängt noch genauso da.",
+       "The yarn’s still hanging there just like that."
+      ]
+     ]
+    }
+   }
   },
   "doppelsinn": {
    "titel": [

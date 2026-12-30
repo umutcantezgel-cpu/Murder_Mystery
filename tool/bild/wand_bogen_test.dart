@@ -205,6 +205,9 @@ import 'package:mordakte/handgriffe/bild/ausprobieren.dart';
 import 'package:mordakte/handgriffe/bild/doppelsinn.dart';
 import 'package:mordakte/handgriffe/doppelsinn.dart';
 import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
+import 'package:mordakte/handgriffe/bild/stricken.dart';
+import 'package:mordakte/handgriffe/stricken.dart';
+import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zuzweit.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
@@ -1867,6 +1870,54 @@ void main() {
           await _ruhe(t, 10);
         }
         await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'stricken') {
+        final zustand = t.state(find.byType(Stricken)) as dynamic, spiel = zustand.spiel as StrickenSpiel, plan = zustand.plan as Strickplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        Future<void> stricke(String garn, double fest, bool Function() genug, {bool faellt = false, bool bild = true}) async {
+          final k = plan.knaeuel[spiel.garne.indexWhere((g) => g.id == garn)], weit = (plan.knaeuel.first.dy - plan.nadel.dy) * 0.96, hand = plan.nadel + Offset(plan.hoch ? 9 : 7, weit * (0.3 + 0.68 * fest));
+          var f = await t.startGesture(k * u);
+          await f.moveTo(hand * u);
+          if (faellt) {
+            for (var i = 0; i < 200 && spiel.probe!.maschen.length < 13; i++) {
+              await _ruhe(t, 1);
+            }
+            await f.up();
+            await _ruhe(t, 8);
+            f = await t.startGesture(hand * u);
+          }
+          for (var i = 0; i < 600 && spiel.lage == Stricklage.strickt && !genug(); i++) {
+            await _ruhe(t, 1);
+          }
+          if (bild) await knips();
+          await f.up();
+          for (var i = 0; i < 100 && spiel.lage == Stricklage.wartet; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 18);
+          if (bild) await knips();
+          for (var i = 0; i < 200 && spiel.lage != Stricklage.still; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 10);
+        }
+
+        // Einmal daneben, dann Karte für Karte.
+        final erste = spiel.jetzt;
+        await stricke(spiel.garne.last.id, 0.9, () => spiel.probe!.maschen.length > 24);
+        expect(spiel.jetzt, erste);
+        for (var k = 0; k < 9 && !spiel.geschafft; k++) {
+          final j = spiel.jetzt;
+          await stricke(j.garn, switch (j.art) { Machart.locker => 0.05, Machart.fest => 0.95, _ => 0.5 }, () => spiel.probe!.maschen.length > (j.art == Machart.halb ? 5 : (j.art == Machart.gleich ? 200 : 26)), faellt: j.art == Machart.gefallen);
+          expect(j.da, isTrue, reason: j.name);
+        }
+        await _ruhe(t, 30);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

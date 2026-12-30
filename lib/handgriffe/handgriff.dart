@@ -113,6 +113,9 @@ enum HandgriffArt {
   /// Eine Durchsage, die alle hören und nur einer versteht: Zettel ans Mikrofon ziehen und sehen, was beide denken (`doppelsinn_spiel.dart`).
   doppelsinn,
 
+  /// Einen Schal lesen: zu jeder Stunde dasselbe Stück nachstricken, locker, fest, mit gefallener Masche (`stricken_spiel.dart`).
+  stricken,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

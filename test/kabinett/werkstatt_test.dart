@@ -47,6 +47,7 @@ import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
 import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
 import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
+import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/zuzweit_spiel.dart';
 import 'package:mordakte/handgriffe/bild/doppelsinn.dart' show Funkmaler;
@@ -375,6 +376,26 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('stricken')) {
+      final s = StrickenSpiel(szene), grund = '$stufe $saat';
+      expect((s.stuecke.length, s.garne.length), (const [3, 4, 4, 5, 6][stufe - 1], const [2, 2, 3, 3, 3][stufe - 1]), reason: grund);
+      expect({for (final x in s.stuecke) '${x.garn} ${x.art}'}, hasLength(s.stuecke.length), reason: grund);
+      expect({for (final x in s.stuecke) x.stunde}, hasLength(s.stuecke.length), reason: grund);
+      expect(s.stuecke.take(s.stuecke.length - 1).any((x) => x.art == Machart.halb), isFalse, reason: grund);
+      for (var i = 0; i < 6000 && !s.fertig; i++) {
+        final n = s.probe?.maschen.length ?? 0, a = s.geschafft ? null : s.jetzt.art;
+        s.zug = a == Machart.locker ? 0.1 : 0.7;
+        if (s.lage == Stricklage.still && a != null) s.greif(s.jetzt.garn, (_, _) {});
+        if (s.lage == Stricklage.strickt && a == Machart.gefallen && n == 12) {
+          s
+            ..los((_, _) {})
+            ..greif(null, (_, _) {});
+        }
+        if (s.lage == Stricklage.strickt && n >= (a == Machart.halb ? 5 : (a == Machart.gleich ? 999 : 24))) s.los((_, _) {});
+        s.schritt(0.05, (_, _) {});
+      }
+      expect((s.fertig, s.irrtum, s.ergebnis.guete), (true, 0, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('doppelsinn')) {
       final s = DoppelsinnSpiel(szene), grund = '$stufe $saat';

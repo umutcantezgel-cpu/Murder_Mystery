@@ -43628,6 +43628,66 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: einen Schal Stück für Stück nachstricken
+  ///
+  /// In de, this message translates to:
+  /// **'Strick zu jeder Stunde das Stück, das dabei entstanden ist.'**
+  String get handgriff_stricken_auftrag;
+
+  /// Erste Hilfe: Knäuel festhalten, Abstand bestimmt, wie fest gestrickt wird
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.'**
+  String get handgriff_stricken_anfang;
+
+  /// Erklärung beim ersten Loslassen
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.'**
+  String get handgriff_stricken_los;
+
+  /// Eine Masche ist von der Nadel gerutscht
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla. Eine Masche ist gefallen.'**
+  String get handgriff_stricken_faellt;
+
+  /// Die Probe gleicht einem anderen Stück
+  ///
+  /// In de, this message translates to:
+  /// **'So ein Stück gibt es im Schal. Aber das war eine andere Stunde.'**
+  String get handgriff_stricken_anders;
+
+  /// Die Machart stimmt, die Farbe nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so gestrickt. Nur die Wolle ist die falsche.'**
+  String get handgriff_stricken_farbe;
+
+  /// Elf Reihen, aber ungleichmäßig
+  ///
+  /// In de, this message translates to:
+  /// **'Mal locker, mal fest. Halt die Hand ganz ruhig.'**
+  String get handgriff_stricken_wellig;
+
+  /// Die Probe hat zu wenige Reihen
+  ///
+  /// In de, this message translates to:
+  /// **'Zu kurz, daran erkennt man noch nichts. Halt länger fest.'**
+  String get handgriff_stricken_kurz;
+
+  /// Die Probe gleicht keinem Stück im Schal
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.'**
+  String get handgriff_stricken_nichts;
+
+  /// Tipp: das gesuchte Stück leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
+  String get handgriff_stricken_tipp;
+
   /// Auftrag: eine Durchsage mit doppeltem Sinn wählen
   ///
   /// In de, this message translates to:

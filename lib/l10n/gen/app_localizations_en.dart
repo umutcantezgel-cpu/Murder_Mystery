@@ -27178,6 +27178,45 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_stricken_auftrag =>
+      'Knit the piece that goes with each hour.';
+
+  @override
+  String get handgriff_stricken_anfang =>
+      'Hold a ball of wool and the needles start clicking. Close to the needles it’s loose, further away it’s tight.';
+
+  @override
+  String get handgriff_stricken_los =>
+      'Let go for a moment and a stitch drops. Let go for good and the piece is finished.';
+
+  @override
+  String get handgriff_stricken_faellt => 'Whoops. A stitch has dropped.';
+
+  @override
+  String get handgriff_stricken_anders =>
+      'There’s a piece like that in the scarf. But that was another hour.';
+
+  @override
+  String get handgriff_stricken_farbe =>
+      'Knitted exactly like that. It’s just the wrong wool.';
+
+  @override
+  String get handgriff_stricken_wellig =>
+      'Now loose, now tight. Keep your hand very still.';
+
+  @override
+  String get handgriff_stricken_kurz =>
+      'Too short, you can’t tell anything from that yet. Hold on for longer.';
+
+  @override
+  String get handgriff_stricken_nichts =>
+      'A lovely piece. There just isn’t one like it in the scarf.';
+
+  @override
+  String get handgriff_stricken_tipp =>
+      'This is the piece you want. One more tip and you’ll see how it’s knitted.';
+
+  @override
   String get handgriff_doppelsinn_auftrag =>
       'Find a line for each message that only one of them will understand.';
 

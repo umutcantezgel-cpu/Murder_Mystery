@@ -128,6 +128,7 @@ import 'zeitraffer.dart';
 import 'zwerge.dart';
 import 'stofflupe.dart';
 import 'stoppuhr.dart';
+import 'stricken.dart';
 import 'tastenplan.dart';
 import 'tischdecken.dart';
 import 'tischrunde.dart';
@@ -283,6 +284,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.stricken => Stricken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppelsinn => Doppelsinn(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.ausprobieren => Ausprobieren(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.treppenhaus => Treppenhaus(szene: szene, onFertig: onFertig, onZurueck: zurueck),

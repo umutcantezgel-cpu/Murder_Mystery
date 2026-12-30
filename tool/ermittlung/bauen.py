@@ -926,6 +926,13 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('garn', 'stueck') and szene['handgriff'] == 'stricken':
+            # `+garn rosa farbe=E493AC`: ein Knäuel. `+stueck ring garn=rosa art=locker`: die Stunde, wie das Stück aussieht, dazu, was man dann sieht. Das älteste Stück zuerst.
+            if t.typ == 'garn':
+                szene.setdefault('garne', []).append({'id': t.id, 'farbe': t.werte.get('farbe', '')})
+            else:
+                szene.setdefault('stuecke', []).append({**{k: t.werte[k] for k in ('garn', 'art') if k in t.werte}, **{k: zusammen(d, [z]) for k, z in zip(('stunde', 'name', 'danach'), zeilen)}})
+            continue
         if t.typ in ('anfang', 'freund', 'fremd', 'botschaft', 'satz') and szene['handgriff'] == 'doppelsinn':
             # `+freund hein ort=boot`: Name. `+botschaft flut`: was ankommen soll. `+satz besuch fuer=flut freund=flut fremd=krone`: der Satz, dazu, was daraus wird. Woran beide denken, ist je ein Bild.
             if t.typ == 'anfang':
@@ -1840,6 +1847,11 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'stricken':
+        garne, stuecke = {x['id'] for x in szene.get('garne', [])}, szene.get('stuecke', [])
+        paare = [(x.get('garn'), x.get('art')) for x in stuecke]
+        if not garne or not 2 <= len(stuecke) <= 6 or len(set(paare)) < len(paare) or any(g not in garne or a not in ('locker', 'fest', 'gefallen', 'gleich', 'halb') for g, a in paare) or any('name' not in x for x in stuecke) or 'halb' in [a for _, a in paare[:-1]]:
+            raise Fehler(f'Zeile {b.nr}: `stricken` braucht `+garn`, zwei bis sechs verschiedene `+stueck … garn=… art=locker|fest|gefallen|gleich|halb` mit Stunde und Aussehen, das halbe zuletzt')
     if szene['handgriff'] == 'doppelsinn':
         soll, saetze = [x['id'] for x in szene.get('botschaften', [])], szene.get('saetze', [])
         if not soll or sorted(soll) != sorted(x['fuer'] for x in saetze if 'fuer' in x) or any(('fuer' in x) == ('art' in x) or not {'freund', 'fremd'} <= x.keys() for x in saetze) or len(saetze) > 9 or 'freund_name' not in szene or 'fremd_name' not in szene:

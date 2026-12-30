@@ -326,40 +326,55 @@ Hier hat jemand gekniet, und zwar lange. Das macht man mit vierundsiebzig nicht 
 Hinter dir liegt die Bank, zwei Schritte weit. Wer hier gekratzt hat, war nicht allein. Und wer dort saß, auch nicht.
 = Behind you is the bench, two steps away. Whoever was scratching here was not alone. And neither was the person sitting there.
 
-@raetsel r_schal art=zuordnen
+@raetsel r_schal art=handgriff
 # Was der Schal erzählt
 = What the scarf has to say
-Gisela strickt, wie ihr zumute ist. Welches Stück gehört zu welcher Stunde?
-= Gisela knits the way she feels. Which piece belongs to which hour?
-+links
-Weite, lockere Maschen in Rosa
-= Wide, loose stitches in pink
-Rosa, aber so fest wie ein Fußabtreter
-= Pink, but as tight as a doormat
-Eine gefallene Masche, mitten in der Reihe
-= A dropped stitch in the middle of a row
-Elf weiße Reihen, eine wie die andere
-= Eleven white rows, each the same as the last
-Eine halbe weiße Reihe, dann hängt der Faden
-= Half a white row, then the yarn hangs loose
-+rechts
-Am Nachmittag, mit dem Ring am Finger
-= In the afternoon, with her ring on
-Nach der Rede: „Morgen mache ich reinen Tisch“
-= After the speech: “Tomorrow I shall come clean”
-Der Waschbär holt sich den Maiskolben
-= The raccoon helps himself to the corn cob
-Die Ruheprobe
-= The silence
-Es läutet nicht
-= The bell doesn’t ring
+Gisela strickt, wie ihr zumute ist. Strick zu jeder Stunde dasselbe Stück.
+= Gisela knits the way she feels. Knit the same piece for each hour.
 ? Für die Ruheprobe hat sie die Farbe gewechselt, damit sie weiß, wann sie angefangen hat.
 = For the silence she changed colour, so that she’d know when she started.
 ? Wer Angst hat, zieht den Faden fest. Wer erschrickt, lässt eine Masche fallen.
 = If you’re afraid, you pull the yarn tight. If you’re startled, you drop a stitch.
 ! Elf gleiche Reihen in zehn Minuten. Wer zwischendurch aufsteht und einen Menschen erschlägt, strickt danach nicht so weiter. Niemand kann das.
 = Eleven even rows in ten minutes. Nobody who got up in the middle and killed a man would go on knitting like that. Nobody could.
-
+$ handgriff: "stricken"
++garn rosa farbe=E493AC
++garn weiss farbe=F1EBDD
++stueck ring garn=rosa art=locker
+Am Nachmittag, mit dem Ring am Finger
+= In the afternoon, with her ring on
+Weite, lockere Maschen in Rosa
+= Wide, loose stitches in pink
+Ganz unten im Schal, ganz weich. Da hat sie beim Stricken noch gesummt.
+= Right at the bottom of the scarf, and very soft. She was still humming as she knitted.
++stueck rede garn=rosa art=fest
+Nach der Rede: „Morgen mache ich reinen Tisch“
+= After the speech: “Tomorrow I shall come clean”
+Rosa, aber so fest wie ein Fußabtreter
+= Pink, but as tight as a doormat
+Da kommt keine Nadel mehr hindurch. Dir tun jetzt noch die Finger weh.
+= No needle would fit through that. Your fingers still hurt.
++stueck mais garn=rosa art=gefallen
+Der Waschbär holt sich den Maiskolben
+= The raccoon helps himself to the corn cob
+Eine gefallene Masche, mitten in der Reihe
+= A dropped stitch in the middle of a row
+Ein kleines Loch mit einer Leiter darunter. Genau so groß ist ein Schreck.
+= A small hole with a ladder underneath. That is exactly how big a fright is.
++stueck ruhe garn=weiss art=gleich
+Die Ruheprobe
+= The silence
+Elf weiße Reihen, eine wie die andere
+= Eleven white rows, each the same as the last
+Dafür brauchst du beide Hände und den ganzen Kopf. An etwas anderes kann man dabei nicht denken.
+= It takes both your hands and all of your head. There is no room to think of anything else.
++stueck glocke garn=weiss art=halb
+Es läutet nicht
+= The bell doesn’t ring
+Eine halbe weiße Reihe, dann hängt der Faden
+= Half a white row, then the yarn hangs loose
+Hier hat sie den Kopf gehoben und gewartet. Seitdem hängt der Faden.
+= This is where she raised her head and waited. The yarn has been hanging there ever since.
 @raetsel r_preis art=schloss
 # Zwanzig Gläser
 = Twenty jars

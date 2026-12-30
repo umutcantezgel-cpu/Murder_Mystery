@@ -1308,6 +1308,23 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const strickenSzene = <String, Object?>{
+  'handgriff': 'stricken',
+  'id': 'stricken',
+  'titel': 'Was der Schal erzählt',
+  'garne': [
+    {'id': 'rosa', 'farbe': 'E493AC'},
+    {'id': 'weiss', 'farbe': 'F1EBDD'},
+  ],
+  'stuecke': [
+    {'garn': 'rosa', 'art': 'locker', 'stunde': 'Am Nachmittag', 'name': 'Lockere Maschen', 'danach': 'Da hat sie noch gesummt.'},
+    {'garn': 'rosa', 'art': 'fest', 'stunde': 'Nach der Rede', 'name': 'Fest wie ein Fußabtreter', 'danach': 'Keine Nadel kommt hindurch.'},
+    {'garn': 'rosa', 'art': 'gefallen', 'stunde': 'Der Waschbär', 'name': 'Eine gefallene Masche'},
+    {'garn': 'weiss', 'art': 'gleich', 'stunde': 'Die Ruheprobe', 'name': 'Elf weiße Reihen'},
+    {'garn': 'weiss', 'art': 'halb', 'stunde': 'Es läutet nicht', 'name': 'Eine halbe Reihe'},
+  ],
+};
+
 const doppelsinnSzene = <String, Object?>{
   'handgriff': 'doppelsinn',
   'id': 'doppelsinn',
