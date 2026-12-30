@@ -15671,5 +15671,9 @@
   "ankunft_sg_sieben": "Sand sieben",
   "ankunft_sg_wegsehen": "Wegsehen",
   "ankunft_bp_koffer": "Koffer öffnen",
-  "ankunft_bp_klopfen": "Gegen das Schild klopfen"
+  "ankunft_bp_klopfen": "Gegen das Schild klopfen",
+  "ankunft_gw_hinauf": "Hinaufsteigen",
+  "ankunft_gw_winken": "Zurückwinken",
+  "ankunft_gw_lupe": "Unter die Lupe nehmen",
+  "ankunft_gw_glueckauf": "„Glück auf“ sagen"
 }

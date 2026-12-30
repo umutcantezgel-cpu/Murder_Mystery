@@ -38029,6 +38029,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Gegen das Schild klopfen'**
   String get ankunft_bp_klopfen;
+
+  /// No description provided for @ankunft_gw_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinaufsteigen'**
+  String get ankunft_gw_hinauf;
+
+  /// No description provided for @ankunft_gw_winken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückwinken'**
+  String get ankunft_gw_winken;
+
+  /// No description provided for @ankunft_gw_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter die Lupe nehmen'**
+  String get ankunft_gw_lupe;
+
+  /// No description provided for @ankunft_gw_glueckauf.
+  ///
+  /// In de, this message translates to:
+  /// **'„Glück auf“ sagen'**
+  String get ankunft_gw_glueckauf;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

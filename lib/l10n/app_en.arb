@@ -8178,5 +8178,9 @@
   "ankunft_sg_sieben": "Sift the sand",
   "ankunft_sg_wegsehen": "Look away",
   "ankunft_bp_koffer": "Open the suitcase",
-  "ankunft_bp_klopfen": "Knock on the sign"
+  "ankunft_bp_klopfen": "Knock on the sign",
+  "ankunft_gw_hinauf": "Climb up",
+  "ankunft_gw_winken": "Wave back",
+  "ankunft_gw_lupe": "Use the magnifying glass",
+  "ankunft_gw_glueckauf": "Say “Glück auf”"
 }

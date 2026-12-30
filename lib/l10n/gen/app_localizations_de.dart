@@ -23720,4 +23720,16 @@ class LDe extends L {
 
   @override
   String get ankunft_bp_klopfen => 'Gegen das Schild klopfen';
+
+  @override
+  String get ankunft_gw_hinauf => 'Hinaufsteigen';
+
+  @override
+  String get ankunft_gw_winken => 'Zurückwinken';
+
+  @override
+  String get ankunft_gw_lupe => 'Unter die Lupe nehmen';
+
+  @override
+  String get ankunft_gw_glueckauf => '„Glück auf“ sagen';
 }

@@ -12,6 +12,7 @@ import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'blue_palm.dart';
+import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
 import 'siegel.dart';
@@ -36,6 +37,7 @@ class Ankunft extends StatefulWidget {
     'nachtexpress_01': AnkunftNachtexpress.new,
     'siegel_01': AnkunftSiegel.new,
     'blue_palm_01': AnkunftBluePalm.new,
+    'gewoelbe_01': AnkunftGewoelbe.new,
   };
 
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.

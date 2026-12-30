@@ -23656,4 +23656,16 @@ class LEn extends L {
 
   @override
   String get ankunft_bp_klopfen => 'Knock on the sign';
+
+  @override
+  String get ankunft_gw_hinauf => 'Climb up';
+
+  @override
+  String get ankunft_gw_winken => 'Wave back';
+
+  @override
+  String get ankunft_gw_lupe => 'Use the magnifying glass';
+
+  @override
+  String get ankunft_gw_glueckauf => 'Say “Glück auf”';
 }
