@@ -1310,23 +1310,26 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final l = L.of(context);
     return MFokusFang(
       onZurueck: _raus,
-      child: MFilmszene(
-        onTippen: _beginne,
-        figuren: Titelkarte(oben: l.geschichte_kapitel_zu(_k.nr), titel: Titelkarte.schrift(context, _k.titel), unten: _k.untertitel),
-        text: _runde != null
-            ? StimmenZeile(kapitel: _k.id)
-            : Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Wer noch kein Kapitel gelöst hat, soll erst einmal hineinfinden.
-                  if (_meta.kapitelGeloest > 0) SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
-                  StimmenZeile(kapitel: _k.id),
-                ],
-              ),
-        aktionen: [
-          MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
-          MKnopf(text: l.ermittlung_weiter, taste: 'E', icon: _beginnt ? Icons.hourglass_top_rounded : Icons.chevron_right_rounded, onPressed: _beginnt ? null : _beginne),
-        ],
+      child: MLaufstart(
+        onLos: _beginnt ? null : _beginne,
+        child: MFilmszene(
+          onTippen: _beginne,
+          figuren: Titelkarte(oben: l.geschichte_kapitel_zu(_k.nr), titel: Titelkarte.schrift(context, _k.titel), unten: _k.untertitel),
+          text: _runde != null
+              ? StimmenZeile(kapitel: _k.id)
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Wer noch kein Kapitel gelöst hat, soll erst einmal hineinfinden.
+                    if (_meta.kapitelGeloest > 0) SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
+                    StimmenZeile(kapitel: _k.id),
+                  ],
+                ),
+          aktionen: [
+            MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
+            MKnopf(text: l.ermittlung_weiter, taste: 'E', icon: _beginnt ? Icons.hourglass_top_rounded : Icons.chevron_right_rounded, onPressed: _beginnt ? null : _beginne),
+          ],
+        ),
       ),
     );
   }

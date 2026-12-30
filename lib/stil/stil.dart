@@ -27,6 +27,7 @@ export 'widgets/m_ganze_worte.dart';
 export 'widgets/m_haupttaste.dart';
 export 'widgets/m_hintergrund.dart';
 export 'widgets/m_knopf.dart';
+export 'widgets/m_laufstart.dart';
 export 'widgets/m_portrait.dart';
 export 'widgets/m_rahmen.dart';
 export 'widgets/m_spalten.dart';
