@@ -2285,6 +2285,9 @@ def lies(d, id_):
         if b := d.eins(teil):
             aus[teil] = b.zeilen()
     aus['neue'] = [{'id': b.id, 'name': titel(b), 'titel': b.worte_text('*')[0], 'look': {x: y.replace('_', ' ') for x, y in b.werte.items()}} for b in d.alle('neu')]
+    # `@umgezogen feranis wenn=ereignis:e_stab clothing=… hat=none`: Ab da sieht die Person anders aus.
+    if d.alle('umgezogen'):
+        aus['umgezogen'] = [{'wer': b.id, 'wenn': liste(b.werte['wenn']), 'look': {x: y.replace('_', ' ') for x, y in b.werte.items() if x != 'wenn'}, **({'titel': b.worte_text('*')[0]} if b.worte_text('*') else {})} for b in d.alle('umgezogen')]
     aus['personen'] = {}
     for b in d.alle('personen'):
         aus['personen'] |= {n: platz(o) for n, o in b.werte.items()}

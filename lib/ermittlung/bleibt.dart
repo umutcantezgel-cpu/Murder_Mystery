@@ -137,4 +137,14 @@ const bleibendes = <String, List<Bleibt>>{
     Bleibt('stoffkorb', 'ereignis:e_mitternacht', wo: (17.8, 11.4), z: 0, gross: 17),
     Bleibt('weissmaske', 'ereignis:e_mitternacht', wo: (14.1, 11.7), z: 0, gross: 9, liegt: true, zahl: 2, reihe: 0.3),
   ],
+  'maskenball_06': [
+    Bleibt('waschzuber', '!ereignis:e_stab', wo: (20.6, 22.8), z: 0, gross: 30),
+    Bleibt('blauspur', 'ereignis:e_halle', wo: (20.1, 24.4), z: 0, gross: 22, liegt: true),
+    Bleibt('blauspur', 'ereignis:e_feranis', wo: (20.0, 27.4), z: 0, gross: 22, liegt: true),
+    Bleibt('umhang', 'ereignis:e_platsch', wo: (10.6, 2.5), z: 0.9, gross: 26),
+    Bleibt('reiserock', 'ereignis:e_kamin', wo: (9.5, 15.6), z: 0.55, gross: 27),
+    Bleibt('rosinenteller', 'ereignis:e_kamin', wo: (12.6, 14.7), z: 0.62, gross: 10, liegt: true),
+    Bleibt('sternwand', 'griff:tapete.ecke', wo: (4.4, 13.1), z: 0.9, gross: 34),
+    Bleibt('waageblatt', 'griff:waage.waage', wo: (4.5, 15.4), z: 0.6, gross: 10, liegt: true),
+  ],
 };

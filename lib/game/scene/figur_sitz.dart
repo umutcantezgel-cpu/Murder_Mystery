@@ -42,8 +42,10 @@ extension _SitzMaler on FigurRig {
       c.restore();
     });
     if (vorn && teil == SitzTeil.ganz) beine();
+    final decken = p.a.gewand.zier.contains(Zier.wolldecken);
+    if (decken) _wolldecken(c, p, huefte: huefte, tiefer: tiefer - p.wippen);
     oben(() {
-      _arm(c, p, p.nahSeite, hinten: false);
+      if (!decken) _arm(c, p, p.nahSeite, hinten: false);
       if (p.a.gewand.zier.contains(Zier.stola)) _stola(c, p);
       _kopf(c, kopf);
       if (p.armVorKopf) _arm(c, p, p.nahSeite, hinten: false);
@@ -83,7 +85,7 @@ extension _SitzMaler on FigurRig {
       final socke = Offset.lerp(knoechel, knie, 0.3)!;
       _schlauch(c, socke, Offset.lerp(socke, knoechel, 0.5)!, knoechel, w * 0.95, w * 0.92, w * 0.9, const Color(0xFFE6DFCF));
     } else if (g.kniehose) {
-      _strumpf(c, knie, knoechel, w, fern);
+      _strumpf(c, knie, knoechel, w, fern, g.strumpf);
     } else if (!g.kleid) {
       c.drawLine(knoechel.translate(-w * 0.38, -1.4), knoechel.translate(w * 0.3, -0.8), _linie(withAlpha(shade(haut, -0.45), 0.5), 0.5));
     }

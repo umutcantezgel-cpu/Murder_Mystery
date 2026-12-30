@@ -214,6 +214,27 @@ class Fleckenmaler {
               ..drawLine(o + const Offset(1.2, 0), o + const Offset(0.6, 0.72), _z(const Color(0x381A2A38), 0.42));
           }
         }
+      // Brauner Tuchrock: schräg gewebt, mit einer Naht und zwei Knöpfen.
+      case 'rock':
+        grund(const Color(0xFFA5825F), 0.18);
+        for (var d = -r.height; d < r.width; d += 0.95) {
+          c
+            ..drawLine(Offset(r.left + d, r.bottom), Offset(r.left + d + r.height, r.top), _z(const Color(0x2A3A2414), 0.4))
+            ..drawLine(Offset(r.left + d + 0.45, r.bottom), Offset(r.left + d + 0.45 + r.height, r.top), _z(const Color(0x24FFE8C8), 0.3));
+        }
+        final x = r.right - 3.4;
+        c.drawLine(Offset(x, r.top), Offset(x, r.bottom), _z(const Color(0x88402A1A), 0.36));
+        for (var y = r.top + 0.8; y < r.bottom; y += 1.5) {
+          c.drawLine(Offset(x + 0.7, y), Offset(x + 0.7, y + 0.8), _z(const Color(0xAAE2C49A), 0.2));
+        }
+        for (final y in const [0.3, 0.76]) {
+          final o = Offset(x + 2, r.top + r.height * y);
+          c
+            ..drawCircle(o.translate(0.14, 0.3), 1.2, Paint()..color = const Color(0x66201008))
+            ..drawCircle(o, 1.15, Paint()..color = const Color(0xFFC9A24A))
+            ..drawCircle(o, 0.75, _z(const Color(0xFF8A6A24), 0.2))
+            ..drawCircle(o.translate(-0.36, -0.4), 0.26, Paint()..color = const Color(0xCCFFF4C8));
+        }
       case 'kariert':
         grund(const Color(0xFFF1ECDF), 0.1);
         for (var i = 0; i * 3.2 < math.max(r.width, r.height); i += 2) {
@@ -385,6 +406,7 @@ class Fleckenmaler {
         'dose' => const Offset(3.4, -4),
         'kerze' => const Offset(0.8, -6.8),
         'tasse' => const Offset(3, -7.4),
+        'krug' => const Offset(3.9, -9),
         _ => const Offset(0, -9),
       } *
       (h / 10);
@@ -468,6 +490,38 @@ class Fleckenmaler {
           h: 0.3,
         );
         c.drawOval(const Rect.fromLTRB(-3.5, -8.2, 3.3, -6.6), Paint()..color = f);
+      case 'krug':
+        // Ein Waschkrug aus Porzellan, blau bemalt.
+        c.drawPath(Path()..moveTo(-2.4, -8.2)..cubicTo(-5.6, -8.4, -5.2, -3.4, -2.8, -3.2), _z(const Color(0xFFE6E2D8), 0.9));
+        st.koerper(
+          Path()
+            ..moveTo(-2.2, -9.2)
+            ..quadraticBezierTo(0.6, -8.6, 3.9, -9.6)
+            ..quadraticBezierTo(2.4, -7.6, 1.9, -6.6)
+            ..cubicTo(3.6, -5.4, 4.2, -2, 2.2, 0)
+            ..lineTo(-2.2, 0)
+            ..cubicTo(-4.2, -2, -3.6, -5.4, -2, -6.6)
+            ..close(),
+          const Color(0xFFF6F2E8),
+          glanz: 0.34,
+          h: 0.3,
+        );
+        c.drawPath(
+          Path()
+            ..moveTo(-1.9, -8.95)
+            ..quadraticBezierTo(0.6, -8.4, 3.3, -9.2)
+            ..quadraticBezierTo(1, -7.9, -1.9, -8.95),
+          Paint()..color = f,
+        );
+        for (final (x, y, r) in const [(0.0, -3.4, 0.62), (-1.7, -2.6, 0.42), (1.7, -2.6, 0.42)]) {
+          for (var i = 0; i < 5; i++) {
+            st.kreis(Offset(x, y) + Offset.fromDirection(i * 1.2566 - 1.57, r), r * 0.52, const Color(0xFF4F74B8));
+          }
+          st.kreis(Offset(x, y), r * 0.42, const Color(0xFFE9C46A));
+        }
+        c
+          ..drawPath(Path()..moveTo(-3, -1.2)..quadraticBezierTo(0, -0.4, 3, -1.2), _z(const Color(0xFF4F74B8), 0.22))
+          ..drawPath(Path()..moveTo(-1.9, -6.2)..quadraticBezierTo(0, -5.6, 1.9, -6.2), _z(const Color(0xFF4F74B8), 0.22));
       case 'stift':
         st
           ..metall(Path()..addRRect(eck(-1.7, -4.4, 1.7, 0, 0.4)), const Color(0xFFC79A3F), h: 0.3)

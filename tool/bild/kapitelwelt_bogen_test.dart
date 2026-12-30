@@ -149,27 +149,29 @@ void _taten(String nur) {
     for (final MapEntry(key: kapitel, value: leute) in taten.entries) {
       if (nur.isNotEmpty && !nur.split(',').any(kapitel.startsWith)) continue;
       final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {})))!;
-      for (final id in leute.keys) {
-        final gespraech = g.kapitel.gespraeche.firstWhere((x) => x.id == id);
+      for (final schluessel in leute.keys) {
+        // `person@ereignis:e_x`: dieselbe Begrüßung nach diesem Ereignis.
+        final [id, ...nach] = schluessel.split('@');
+        final gespraech = nach.isEmpty ? g.kapitel.gespraeche.firstWhere((x) => x.id == id) : g.kapitel.gespraeche.lastWhere((x) => x.person == id && x.wenn.contains(nach.single));
         // Alles, was die Begrüßung verlangt, und die Ereignisse, die ihre Leute erst hinstellen.
         final ereignisse = {for (final e in g.kapitel.ereignisse) if (!gespraech.wenn.contains('!ereignis:${e.id}')) if (gespraech.wenn.contains('ereignis:${e.id}') || !g.kapitel.personen.containsKey(gespraech.person) && e.personen.containsKey(gespraech.person)) 'ereignis:${e.id}'};
         final stand = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann', ...gespraech.wenn.where((w) => !w.startsWith('!')), ...ereignisse}, mitgebracht: g.mitgebracht);
         final karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
         final p = gespraech.person;
         NpcView? wer() => karte.figurenAnsicht().npcs.where((n) => n.id == 'kapitel:$p' || n.id == (g.daten.npcKennung[p] ?? p)).firstOrNull;
-        if (stand.gespraechMit(p)?.id != id || wer() == null) {
+        if (stand.gespraechMit(p)?.id != gespraech.id || wer() == null) {
           debugPrint('$kapitel $id: ${stand.gespraechMit(p)?.id}, Platz ${wer() == null ? 'fehlt' : 'da'}, wenn ${gespraech.wenn}');
         } else {
           final n = wer()!;
           karte.versetze(Platz.kachel(n.x, n.y));
           final rahmen = GlobalKey();
           final game = MordakteGame(session: karte);
-          await t.pumpWidget(RepaintBoundary(key: rahmen, child: Directionality(textDirection: TextDirection.ltr, child: GameWidget(key: ValueKey('$kapitel$id'), game: game))));
+          await t.pumpWidget(RepaintBoundary(key: rahmen, child: Directionality(textDirection: TextDirection.ltr, child: GameWidget(key: ValueKey('$kapitel$schluessel'), game: game))));
           for (var i = 0; i < 45; i++) {
             await t.pump(const Duration(milliseconds: 40));
           }
           final mitte = game.worldToScreen(n.x, n.y, 0.6);
-          await t.runAsync(() async => bilder.add(('$kapitel $id', await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 3), mitte)));
+          await t.runAsync(() async => bilder.add(('$kapitel $schluessel', await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 3), mitte)));
           await t.pumpWidget(const SizedBox());
         }
         await karte.dispose();

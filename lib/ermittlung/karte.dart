@@ -38,7 +38,7 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche, SzenenMenge {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche, SzenenMenge, SzenenGarderobe {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde, this.haende, this.onHaende}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     _besiedle();
@@ -197,6 +197,18 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
+
+  /// Wer sich umgezogen hat, sieht ab da auch auf der Karte so aus.
+  @override
+  LookDef? traegtJetzt(String npcId) {
+    if (stand.kapitel.umgezogen.isEmpty) return null;
+    final p = _person(npcId);
+    final u = stand.kapitel.umgezogen.where((u) => u.wer == p && gilt(u.wenn, stand.weiss)).lastOrNull;
+    if (u != _kleid[p]?.$1) _kleid[p] = u == null ? null : (u, LookDef.fromJson({...?_welt.suspectById[npcId]?.look.toJson(), ...u.look}));
+    return _kleid[p]?.$2;
+  }
+
+  final Map<String, (Umgezogen, LookDef)?> _kleid = {};
 
   @override
   String? haelt(String npcId) => _erzaehlt(_person(npcId))?.traegt;

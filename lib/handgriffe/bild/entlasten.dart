@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../stil/schriften.dart';
 import '../entlasten_spiel.dart';
+import '../handgriff.dart';
 import 'fundstuecke.dart';
 import 'geraet.dart' show maleText;
 import 'stift.dart';
@@ -82,7 +83,7 @@ class Waagenmaler {
   Waagenmaler(this.p, this.s, {required this.dichte}) {
     grund = rastere(p.g * dichte, (c) {
       c.scale(dichte);
-      _theke(c);
+      palazzo ? _pult(c) : _theke(c);
       _serviette(c);
     });
     for (final w in {for (final l in s.lasten) l.was, for (final g in s.gegen) g.was}) {
@@ -102,7 +103,9 @@ class Waagenmaler {
   late final ui.Image grund;
   final dinge = <String, ui.Image>{};
 
-  static const kuli = Color(0xFF2C4A9A), blass = Color(0xFF8FA0CC);
+  /// Früher schrieb man mit Feder und Tinte, und statt des Ballons kommt eine Taube.
+  late final bool palazzo = s.szene.text('stil') == 'palazzo';
+  late final Color kuli = palazzo ? const Color(0xFF4B2E63) : const Color(0xFF2C4A9A), blass = palazzo ? const Color(0xFFA693B4) : const Color(0xFF8FA0CC), hell = palazzo ? const Color(0xFFE6DCEB) : const Color(0xFFDDE4F4), rot = palazzo ? const Color(0xFFA8342F) : const Color(0xFFD9602A);
 
   void dispose() {
     grund.dispose();
@@ -131,7 +134,74 @@ class Waagenmaler {
     s.c.drawRect(r, Paint()..shader = ui.Gradient.radial(Offset(r.width * 0.4, r.height * 0.4), r.longestSide * 0.7, const [Color(0x00000000), Color(0x66000A10)], const [0.4, 1]));
   }
 
+  /// Ein Schreibpult aus Nussbaum bei Kerzenlicht, mit Feder und Tintenfass.
+  void _pult(Canvas c) {
+    final r = Offset.zero & p.g, s = Stift(c, 81), z = s.z;
+    s.koerper(Path()..addRect(r.inflate(2)), const Color(0xFF5E3A26), h: 0, glanz: 0.12, tief: 0.3);
+    for (var i = 0; i < 70; i++) {
+      final y = z.zwischen(0, r.height), x = z.zwischen(-10, r.width), w = z.zwischen(12, 40);
+      s.linie(Path()..moveTo(x, y)..cubicTo(x + w * 0.3, y + z.zwischen(-0.8, 0.8), x + w * 0.7, y + z.zwischen(-0.8, 0.8), x + w, y), i.isEven ? const Color(0x33280F06) : const Color(0x22D9A874), z.zwischen(0.12, 0.34));
+    }
+    s.c.drawRect(r, Paint()..shader = ui.Gradient.radial(Offset(r.width * 0.42, r.height * 0.3), r.longestSide * 0.75, const [Color(0x33FFC46A), Color(0x00000000), Color(0x99100602)], const [0, 0.45, 1]));
+  }
+
+  /// Die Rückseite eines Gedichts: Büttenpapier, und vorn schimmert es durch.
+  void _gedicht(Canvas c) {
+    final r = p.blatt, s = Stift(c, 82), z = s.z, rand = Path()..moveTo(r.left, r.top);
+    for (final (a, b) in [(r.topLeft, r.topRight), (r.topRight, r.bottomRight), (r.bottomRight, r.bottomLeft), (r.bottomLeft, r.topLeft)]) {
+      final n = ((b - a).distance / 1.6).ceil(), q = Offset(-(b - a).dy, (b - a).dx) / (b - a).distance;
+      for (var i = 1; i <= n; i++) {
+        final o = Offset.lerp(a, b, i / n)! + q * (i == n ? 0 : z.zwischen(-0.16, 0.24));
+        rand.lineTo(o.dx, o.dy);
+      }
+    }
+    s.papier(rand..close(), const Color(0xFFF3E8CE), h: 1, fasern: 90);
+    c
+      ..save()
+      ..clipPath(rand);
+    for (var y = r.top + 4.0; y < r.bottom - 3; y += 3.1) {
+      if ((y ~/ 3.1) % 5 == 4) continue;
+      final w = Path()..moveTo(r.right - 5, y), bis = r.left + 5 + z.zwischen(0, r.width * 0.3);
+      for (var x = r.right - 5; x > bis; x -= 0.9) {
+        w.quadraticBezierTo(x - 0.3, y + z.zwischen(-1, 0.4), x - 0.9, y + z.zwischen(-0.2, 0.2));
+      }
+      s.linie(w, const Color(0x10503020), 0.34);
+    }
+    // Ein Klecks, und die Feder, von der er stammt.
+    final o = Offset(r.right - 4.4, r.top + 3.6);
+    s.kreis(o, 0.9, kuli.withValues(alpha: 0.85));
+    for (var i = 0; i < 9; i++) {
+      final a = z.zwischen(0, math.pi * 2), d = z.zwischen(1, 2.6);
+      s.kreis(o + Offset.fromDirection(a, d), z.zwischen(0.08, 0.3), kuli.withValues(alpha: 0.7));
+    }
+    c.restore();
+    _boden(s, c);
+  }
+
+  /// Eine Taube fliegt auf der Stelle, der Faden hängt in ihrem Schnabel.
+  void _taube(Stift st, Offset m, double k, double deckt, double t, int nr) {
+    final c = st.c, w = Color.lerp(const Color(0xFFF6F1E6), const Color(0xFFB9B4C4), (nr % 3) / 2)!.withValues(alpha: deckt), schlag = math.sin(t * 17 + nr * 2), tinte = kuli.withValues(alpha: deckt), nach = nr.isEven ? 1.0 : -1.0;
+    void fl(Path q, Color f) {
+      c.drawPath(q, Paint()..color = f);
+      st.linie(q, tinte, 0.2);
+    }
+
+    c
+      ..save()
+      ..translate(m.dx, m.dy)
+      ..scale(k * nach, k);
+    fl(Path()..moveTo(0.3, -0.4)..quadraticBezierTo(-0.4, -2 - 1.5 * schlag, -2.4, -2.2 - 2.2 * schlag)..quadraticBezierTo(-2, -0.4, -0.9, 0.2)..close(), Color.lerp(w, tinte, 0.16)!);
+    fl(Path()..moveTo(-1.6, 0.1)..lineTo(-3.4, -0.2)..lineTo(-3.5, 0.9)..lineTo(-1.5, 0.8)..close(), w);
+    fl(Path()..moveTo(1.4, -0.9)..cubicTo(1, 0.4, 0.4, 1.3, -0.6, 1.2)..cubicTo(-1.6, 1.1, -2.1, 0.7, -1.9, 0.2)..cubicTo(-1.2, -0.7, 0, -0.5, 0.7, -1.1)..close(), w);
+    fl(kreisPfad(const Offset(1.3, -1.3), 0.72), w);
+    fl(vieleck(const [Offset(1.9, -1.4), Offset(2.6, -1.05), Offset(1.85, -0.95)]), const Color(0xFFE0A050).withValues(alpha: deckt));
+    st.kreis(const Offset(1.45, -1.45), 0.14, tinte);
+    fl(Path()..moveTo(0.5, -0.2)..quadraticBezierTo(0.4, -2.2 - 1.8 * schlag, -1.2, -3 - 2.4 * schlag)..quadraticBezierTo(-1.6, -0.9, -0.8, 0.3)..close(), w);
+    c.restore();
+  }
+
   void _serviette(Canvas c) {
+    if (palazzo) return _gedicht(c);
     final r = p.blatt, s = Stift(c, 82);
     s.papier(Path()..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.5))), const Color(0xFFF7F4EC), h: 1, fasern: 60);
     // Der geprägte Rand: lauter kleine Punkte in zwei Reihen.
@@ -168,13 +238,16 @@ class Waagenmaler {
       ..linie(Path()..addArc(Rect.fromCircle(center: o, radius: 6), 0.4, 4.8), const Color(0x38A8703A), 0.5)
       ..linie(Path()..addArc(Rect.fromCircle(center: o, radius: 5.6), 1, 2.6), const Color(0x26A8703A), 0.3);
     c.restore();
-    // Der Strich, auf dem alles steht.
+    _boden(s, c);
+  }
+
+  /// Der Strich, auf dem alles steht, Säule und Fuß.
+  void _boden(Stift s, Canvas c) {
     _kuli(s, Path()..moveTo(p.waage.left + 0.6, p.boden + 0.1)..quadraticBezierTo(p.waage.center.dx, p.boden + 0.5, p.waage.right - 0.6, p.boden), 0.26);
     for (var i = 0; i < 12; i++) {
       final x = p.waage.left + 2 + i * (p.waage.width - 4) / 11;
       s.strich(Offset(x, p.boden + 0.4), Offset(x - 0.9, p.boden + 1.2), blass, 0.14);
     }
-    // Säule und Fuß.
     final a = p.achse;
     _kuli(
       s,
@@ -195,9 +268,12 @@ class Waagenmaler {
   }
 
   /// Ein Strich mit dem Kugelschreiber: zweimal gezogen, weil man nachdenkt.
-  static void _kuli(Stift s, Path p, double b, [Color f = kuli]) => s
-    ..linie(p, f, b)
-    ..linie(p.shift(const Offset(0.14, 0.1)), f.withValues(alpha: 0.45 * f.a), b * 0.6);
+  void _kuli(Stift s, Path p, double b, [Color? farbe]) {
+    final f = farbe ?? kuli;
+    s
+      ..linie(p, f, b)
+      ..linie(p.shift(const Offset(0.14, 0.1)), f.withValues(alpha: 0.45 * f.a), b * 0.6);
+  }
 
   // ------------------------------------------------------------------- Waage
 
@@ -214,7 +290,7 @@ class Waagenmaler {
         ..quadraticBezierTo(m.dx + b * 0.3, m.dy + 1.5, m.dx, m.dy + 1.5)
         ..quadraticBezierTo(m.dx - b * 0.3, m.dy + 1.5, m.dx - b / 2 - 0.5, m.dy)
         ..close();
-      c.drawPath(p, Paint()..color = const Color(0xFFDDE4F4));
+      c.drawPath(p, Paint()..color = hell);
       _kuli(s, p, 0.24);
     }
 
@@ -226,7 +302,7 @@ class Waagenmaler {
       ..quadraticBezierTo((a - q).dx, (a - q * 2).dy, r.dx, r.dy)
       ..quadraticBezierTo((a + q).dx, (a + q * 2).dy, l.dx, l.dy)
       ..close();
-    c.drawPath(balken, Paint()..color = const Color(0xFFDDE4F4));
+    c.drawPath(balken, Paint()..color = hell);
     _kuli(s, balken, 0.28);
     for (final e in [l, r]) {
       s
@@ -277,11 +353,17 @@ class Waagenmaler {
     final mitte = Offset(o.dx, o.dy - bl - (st.height - bl) / 2 + 0.2), k = p.massstab(l.was, st.width - 1, st.height - bl - 0.4);
     if (l.weg) {
       final da = Curves.easeOutBack.transform((weg / 0.45).clamp(0.0, 1.0)), m = mitte - Offset(0, st.height * 0.5 + 3.2 * da), r = 2.5 * da, f = const [Color(0xFFF2B65A), Color(0xFF8CC7C0), Color(0xFFE79A8E), Color(0xFFA9B8E8), Color(0xFFB9D08A)][l.nr % 5];
-      s.strich(m + Offset(0, r), mitte, kuli.withValues(alpha: deckt), 0.16);
-      c.drawOval(Rect.fromCenter(center: m, width: r * 1.8, height: r * 2.1), Paint()..color = f.withValues(alpha: 0.9 * deckt));
-      s
-        ..linie(ovalPfad(m, r * 1.8, r * 2.1), kuli.withValues(alpha: deckt), 0.22)
-        ..linie(Path()..addArc(Rect.fromCenter(center: m, width: r * 1.1, height: r * 1.4), 3.4, 1), const Color(0xFFFFFFFF).withValues(alpha: 0.9 * deckt), 0.3);
+      if (palazzo) {
+        final o = m + Offset(l.nr.isEven ? 1.9 : -1.9, -0.8) * da;
+        s.linie(Path()..moveTo(o.dx, o.dy)..quadraticBezierTo(o.dx, mitte.dy - 1.6, mitte.dx, mitte.dy), kuli.withValues(alpha: deckt), 0.16);
+        _taube(s, m, 1.15 * da, deckt, t, l.nr);
+      } else {
+        s.strich(m + Offset(0, r), mitte, kuli.withValues(alpha: deckt), 0.16);
+        c.drawOval(Rect.fromCenter(center: m, width: r * 1.8, height: r * 2.1), Paint()..color = f.withValues(alpha: 0.9 * deckt));
+        s
+          ..linie(ovalPfad(m, r * 1.8, r * 2.1), kuli.withValues(alpha: deckt), 0.22)
+          ..linie(Path()..addArc(Rect.fromCenter(center: m, width: r * 1.1, height: r * 1.4), 3.4, 1), const Color(0xFFFFFFFF).withValues(alpha: 0.9 * deckt), 0.3);
+      }
     }
     if (leuchtet > 0.01) {
       c.drawRRect(
@@ -296,7 +378,7 @@ class Waagenmaler {
       s.strich(Offset(b.left + 0.6, b.top + 0.3), Offset(b.right - 0.6, b.top + 0.3), const Color(0x66FFFFFF), 0.14);
     } else {
       // Nur noch die Umrisse eines Gewichts.
-      c.drawRRect(rund, Paint()..color = const Color(0xFFF7F4EC).withValues(alpha: deckt));
+      c.drawRRect(rund, Paint()..color = (palazzo ? const Color(0xFFF3E8CE) : const Color(0xFFF7F4EC)).withValues(alpha: deckt));
       s.linie(Path()..addRRect(rund), blass.withValues(alpha: deckt), 0.18);
     }
     final h = math.min(bl * 0.68, (b.width - 0.6) / (l.name.length * 0.5));
@@ -331,7 +413,7 @@ class Waagenmaler {
         for (var x = von; x < bis; x += 1) {
           w.lineTo(x, r.center.dy + dy + 0.28 * math.sin(x * 0.9 + dy * 4));
         }
-        st.linie(w..lineTo(bis, r.center.dy + dy), const Color(0xFFD9602A), b);
+        st.linie(w..lineTo(bis, r.center.dy + dy), rot, b);
       }
     }
   }
@@ -347,8 +429,8 @@ class Waagenmaler {
       c
         ..save()
         ..clipRect(Rect.fromLTWH(links - 1, y - 1, (breit + 4) * v, h + 2));
-      maleText(c, z, Offset(x, y), g, const Color(0xFF26324F), schrift: MSchriftFamilie.papierHand, dick: FontWeight.w700, mittig: false, zeilen: 1);
-      st.kreis(Offset(links + 1.8, y + g * 0.7), 0.45, const Color(0xFFD9602A));
+      maleText(c, z, Offset(x, y), g, palazzo ? kuli : const Color(0xFF26324F), schrift: MSchriftFamilie.papierHand, dick: FontWeight.w700, mittig: false, zeilen: 1);
+      st.kreis(Offset(links + 1.8, y + g * 0.7), 0.45, rot);
       c.restore();
     }
   }
@@ -428,6 +510,49 @@ class Waagenmaler {
         }
         gesicht(const Offset(0, -8.4), 1.9);
         fuellung(Path()..moveTo(-0.7, -8.2)..quadraticBezierTo(0, -9, 0.7, -8.2)..quadraticBezierTo(0.4, -6.8, 0, -6.6)..quadraticBezierTo(-0.4, -6.8, -0.7, -8.2)..close(), const Color(0xFFF2B65A));
+      case 'dame':
+        // Ein weiter Rock auf Reifen, das Haar aufgetürmt, und darin steckt eine Schreibfeder.
+        const seide = Color(0xFF7FA08F), unter = Color(0xFFF2E3C4), haut = Color(0xFFF7E3D0), haar = Color(0xFF7A4A34);
+        final weht = 0.5 * angst * math.sin(t * 7);
+        for (final x in const [-1.0, 1.0]) {
+          final strampelt = 0.7 * angst * math.sin(t * 9 + x);
+          li([Offset(0.8 * x, -1.6), Offset((0.8 + 0.3 * angst) * x + strampelt * 0.4, -0.3)], 0.5);
+          fuellung(Path()..moveTo(0.4 * x + strampelt * 0.4, -0.5)..lineTo(1.9 * x + strampelt * 0.4, 0)..lineTo(0.4 * x + strampelt * 0.4, 0.1)..close(), const Color(0xFFA8342F));
+        }
+        for (final x in const [-1.0, 1.0]) {
+          final h = hand(x);
+          _kuli(st, Path()..moveTo(1.3 * x, -7)..quadraticBezierTo((2.9 + 0.9 * angst) * x, -5.6 - angst, h.dx, h.dy), 0.55);
+          // Spitzen am Ellenbogen.
+          fuellung(ovalPfad(Offset.lerp(Offset(1.3 * x, -7), h, 0.55)! + Offset(0.7 * x, 0.5 * (1 - angst)), 1.5, 1), unter);
+          fuellung(kreisPfad(h, 0.48), haut);
+        }
+        fuellung(Path()..moveTo(-1, -5.4)..cubicTo(-4.6, -5.4, -4.9 + weht, -3, -4.7 + weht, -1.2)..quadraticBezierTo(0, -0.3, 4.7 + weht, -1.2)..cubicTo(4.9 + weht, -3, 4.6, -5.4, 1, -5.4)..close(), seide);
+        fuellung(Path()..moveTo(-0.3, -5.3)..quadraticBezierTo(-1.7, -3, -2 + weht, -0.95)..quadraticBezierTo(0, -0.7, 2 + weht, -0.95)..quadraticBezierTo(1.7, -3, 0.3, -5.3)..close(), unter);
+        for (final (i, y) in const [-3.6, -2.3].indexed) {
+          _kuli(st, Path()..moveTo(-0.9 - i * 0.5 + weht * 0.4, y)..quadraticBezierTo(0, y + 0.7, 0.9 + i * 0.5 + weht * 0.4, y), 0.16);
+        }
+        fuellung(Path()..moveTo(-1.5, -7.6)..quadraticBezierTo(0, -6.9, 1.5, -7.6)..lineTo(0.9, -5.2)..quadraticBezierTo(0, -4.7, -0.9, -5.2)..close(), seide);
+        for (final y in const [-6.6, -5.9]) {
+          fuellung(vieleck([Offset(0, y), Offset(-0.5, y - 0.3), Offset(-0.5, y + 0.3), Offset(0, y), Offset(0.5, y - 0.3), Offset(0.5, y + 0.3)]), const Color(0xFFA8342F));
+        }
+        // Die Feder zittert mit.
+        c
+          ..save()
+          ..translate(1.1, -12)
+          ..rotate(0.42 + 0.14 * angst * math.sin(t * 13));
+        fuellung(Path()..moveTo(0, 0.6)..cubicTo(-1.1, -1.4, -0.8, -3.6, 0.3, -5)..cubicTo(1.1, -3.4, 1, -1.4, 0, 0.6)..close(), const Color(0xFFFBF7EC));
+        li(const [Offset(0, 1), Offset(0.25, -4.4)], 0.16);
+        c.restore();
+        fuellung(Path()..moveTo(-2, -9.4)..cubicTo(-2.9, -11.4, -2, -13.6, 0, -13.6)..cubicTo(2, -13.6, 2.9, -11.4, 2, -9.4)..close(), haar);
+        for (final x in const [-1.0, 1.0]) {
+          fuellung(ovalPfad(Offset(2.1 * x, -8.9), 0.9, 1.3), haar);
+        }
+        fuellung(ovalPfad(const Offset(0, -9.5), 3.7, 4), haut);
+        st.linie(Path()..addArc(Rect.fromCenter(center: const Offset(0, -12), width: 2.6, height: 1.6), math.pi + 0.3, math.pi - 0.6), ton(haar, 0.3), 0.2);
+        gesicht(const Offset(0, -9.3), 1.75);
+        for (final x in const [-1.0, 1.0]) {
+          st.kreis(Offset(1.1 * x, -8.7), 0.34, const Color(0x66D97A6A));
+        }
       case final wer:
         final frau = wer == 'frau', jacke = frau ? const Color(0xFFB98AB0) : const Color(0xFFD8BE8E);
         final knie = 0.7 * angst;

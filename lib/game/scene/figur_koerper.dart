@@ -91,7 +91,7 @@ extension _Koerper on FigurRig {
       final socke = Offset.lerp(knoechel, knie, 0.3)!;
       _schlauch(c, socke, Offset.lerp(socke, knoechel, 0.5)!, knoechel, w * 0.95, w * 0.92, w * 0.9, const Color(0xFFE6DFCF));
     } else if (g.kniehose) {
-      _strumpf(c, knie, knoechel, w, fern);
+      _strumpf(c, knie, knoechel, w, fern, g.strumpf);
     } else if (!g.kleid) {
       // Bügelfalte und Falten in der Kniekehle.
       c.drawLine(Offset.lerp(huefte, knie, 0.75)!.translate(-w * 0.1, 0), knie.translate(w * 0.28, 0.6), _linie(withAlpha(shade(stoff, -0.45), 0.55), 0.55));
@@ -104,10 +104,10 @@ extension _Koerper on FigurRig {
     }
   }
 
-  /// Weißer Strumpf unter der Kniehose, mit stattlicher Wade und Schleife am Knie.
-  void _strumpf(Canvas c, Offset knie, Offset knoechel, double w, bool fern) {
+  /// Weißer Strumpf unter der Kniehose, wenn der Text keine andere Farbe nennt, mit stattlicher Wade und Schleife am Knie.
+  void _strumpf(Canvas c, Offset knie, Offset knoechel, double w, bool fern, [Color? farbe]) {
     final oben = Offset.lerp(knie, knoechel, 0.1)!;
-    _schlauch(c, oben, Offset.lerp(oben, knoechel, 0.4)!, knoechel, w * 0.9, w * 1.02, w * 0.72, fern ? const Color(0xFFD2CBC0) : const Color(0xFFF3EEE4));
+    _schlauch(c, oben, Offset.lerp(oben, knoechel, 0.4)!, knoechel, w * 0.9, w * 1.02, w * 0.72, switch (farbe) { null => fern ? const Color(0xFFD2CBC0) : const Color(0xFFF3EEE4), final f => _stoff(fern ? shade(f, -0.2) : f) });
     c.drawLine(oben.translate(-w * 0.44, 0), oben.translate(w * 0.44, 0), _linie(const Color(0xFFD9AE52), 0.9));
   }
 

@@ -54,6 +54,7 @@ class Gewand {
     this.offeneWeste = false,
     this.halstuch = false,
     this.schuhZwei,
+    this.strumpf,
     this.zier = const {},
     this.last,
     this.stiftFarbe = const Color(0xFFE0B23C),
@@ -68,6 +69,9 @@ class Gewand {
   final Color hose;
   final Color schuh;
   final Schuhwerk schuhwerk;
+
+  /// Farbe der Strümpfe unter der Kniehose, wenn der Text sie nennt.
+  final Color? strumpf;
   final bool weiteHose, engeHose, gesteppt, leder, strick, kariert, glitzer, guertel, fliege, hochgekrempelt, handschuhe, taschen, kopfhoerer, kappeVerkehrt, strickmuetze, kurzeHose, kniehose, bodenlang, reifrock, gestreift, gemustert;
 
   /// Langes, gerades Gewand bis zu den Knöcheln.
@@ -156,6 +160,7 @@ class Gewand {
     ('weiß', Color(0xFFF0ECE4)),
     ('grau', Color(0xFF7D8088)),
     ('braun', Color(0xFF6A4630)),
+    ('waschblau', Color(0xFF3E6ACB)),
     ('blau', Color(0xFF34548A)),
     ('rosa', Color(0xFFE3A6B4)),
     ('rot', Color(0xFFA02A2E)),
@@ -317,12 +322,15 @@ class Gewand {
                 : kleid && traegtKleid && schuhTeil.isEmpty
                     ? Schuhwerk.pumps
                     : Schuhwerk.halbschuh;
+    final strumpf = farbeVon('strümpfe');
     final schuhFarbe = switch (schuhTeil) {
       final s when s.contains('bunt') => const Color(0xFFD2543C),
       final s when s.contains('gummi') => const Color(0xFF2E3B2C),
       _ when hat(r'reithose') => const Color(0xFF4A2E1C),
       final s when s.contains('cowboy') || s.contains('leder') => const Color(0xFF6A4326),
       final s when s.contains('lack') => const Color(0xFF17161A),
+      // Auf Strümpfen: Schuhe hat gerade niemand an.
+      '' when strumpf != null => strumpf,
       final s => _farbeIn(s) ?? (schuhwerk == Schuhwerk.turnschuh ? const Color(0xFFE6E2DA) : schuh),
     };
 
@@ -374,6 +382,7 @@ class Gewand {
       strickmuetze: hat(r'strickmütze'),
       kurzeHose: hat(r'kurze hose|shorts'),
       kniehose: hat(r'kniehose'),
+      strumpf: strumpf,
       bodenlang: hat(r'bis zum boden|so weitem rock'),
       reifrock: hat(r'so weitem rock'),
       gestreift: hat(r'gestreift'),

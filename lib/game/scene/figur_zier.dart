@@ -307,6 +307,46 @@ extension _ZierMaler on FigurRig {
     }
   }
 
+  static const _wolle = [Color(0xFF6E86A4), Color(0xFFC9A24A), Color(0xFF5B7D52), Color(0xFFA8453E)];
+
+  /// In viele karierte Wolldecken gewickelt: eine über der anderen, die oberste nur um die Schultern.
+  /// Im Sitzen ([huefte], um [tiefer] gesunken) liegen sie auch über den Knien, nur die Füße sehen heraus.
+  void _wolldecken(Canvas c, _Pose p, {double? huefte, double tiefer = 0}) {
+    final oben = p.schulterY + tiefer, sB = p.schulterBreite + 2.6, vor = huefte == null ? 0.0 : p.vorX * 10.4 * p.hm;
+    for (var i = 0; i < _wolle.length; i++) {
+      final f = _stoff(_wolle[i]), k = 1 - i / (_wolle.length - 1);
+      final unten = huefte == null ? oben + 13 + 22 * k : oben + 11 + (-4.4 - oben - 11) * k;
+      final b = sB + 1.4 + 2.8 * k, dx = vor * k, wo = math.sin(i * 2.4) * 1.2;
+      final form = Path()
+        ..moveTo(-4.6, oben - 3.4 + i * 0.3)
+        ..cubicTo(-sB * 0.7, oben - 2.6, -b * 0.94, oben + 0.6, -b, oben + 6)
+        ..quadraticBezierTo(-b - 1.2 + math.min(0, dx), (oben + unten) / 2 + 2, -b + math.min(0, dx) + 0.6, unten + wo)
+        ..quadraticBezierTo(dx - b * 0.5, unten + 3.2 - wo, dx, unten + 1.2)
+        ..quadraticBezierTo(dx + b * 0.5, unten + 3.0 + wo, b + math.max(0, dx) - 0.6, unten - wo)
+        ..quadraticBezierTo(b + 1.2 + math.max(0, dx), (oben + unten) / 2 + 2, b, oben + 6)
+        ..cubicTo(b * 0.94, oben + 0.6, sB * 0.7, oben - 2.6, 4.6, oben - 3.4 + i * 0.3)
+        ..quadraticBezierTo(0, oben + (p.front > -0.15 ? 3.4 : -2.6), -4.6, oben - 3.4 + i * 0.3)
+        ..close();
+      final feld = form.getBounds();
+      _umriss(c, form, f, 1.2);
+      c.drawPath(form, Paint()..shader = Gradient.linear(feld.centerLeft, feld.centerRight, [shade(f, 0.2), f, shade(f, -0.32)], const [0, 0.5, 1]));
+      c.save();
+      c.clipPath(form);
+      final dunkel = _linie(withAlpha(shade(f, -0.55), 0.5), 1.3), hell = _linie(withAlpha(shade(f, 0.7), 0.5), 0.5);
+      for (var x = feld.left - 6 + i; x < feld.right + 6; x += 5.4) {
+        c.drawLine(Offset(x * 0.7 + dx * 0.1, oben - 3), Offset(x + 0.6, unten + 5), dunkel);
+        c.drawLine(Offset(x * 0.7 + 1.9 + dx * 0.1, oben - 3), Offset(x + 3.2, unten + 5), hell);
+      }
+      for (var y = unten - 1.6; y > oben + 1; y -= 5.2) {
+        c.drawPath(Path()..moveTo(feld.left - 1, y)..quadraticBezierTo(dx, y + 2.6, feld.right + 1, y), dunkel);
+        c.drawPath(Path()..moveTo(feld.left - 1, y - 2.2)..quadraticBezierTo(dx, y + 0.4, feld.right + 1, y - 2.2), hell);
+      }
+      // Wo die Decke übereinanderschlägt.
+      if (p.front > -0.15) c.drawPath(Path()..moveTo(2.4, oben)..quadraticBezierTo(dx * 0.4 - 1.6, (oben + unten) / 2, dx * 0.7 - 3.2, unten + 4), _linie(withAlpha(shade(f, -0.7), 0.55), 0.9));
+      c.restore();
+    }
+  }
+
   /// Imkerhut, der an seiner Schnur auf dem Rücken hängt.
   void _imkerhut(Canvas c, _Pose p, double sY) {
     final hinten = p.front <= -0.15;

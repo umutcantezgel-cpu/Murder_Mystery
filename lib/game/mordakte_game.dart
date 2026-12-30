@@ -3521,6 +3521,7 @@ class MordakteGame extends Game with KeyboardEvents {
   List<Kleines> get _kleines => session is SzenenKleines ? (session as SzenenKleines).kleines : const [];
   SzenenStrasse? get _strasse => session is SzenenStrasse ? session as SzenenStrasse : null;
   SzenenSpiel? get _spiel => session is SzenenSpiel ? session as SzenenSpiel : null;
+  SzenenGarderobe? get _garderobe => session is SzenenGarderobe ? session as SzenenGarderobe : null;
 
   /// Seit wann (Spielzeit) jemand auf der Straße etwas Bestimmtes tut.
   final Map<String, (String, double)> _tutSeit = {};
@@ -3871,7 +3872,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final o = Iso.toScreen(tr.x, tr.y);
       if (!cull.contains(o)) continue;
       final sus = scene.scenario.suspectById[n.id];
-      final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
+      final look = FigureLook.fromLook(_garderobe?.traegtJetzt(n.id) ?? sus?.look ?? const LookDef());
       if (h > 0) {
         canvas.save();
         canvas.translate(o.dx, o.dy);
@@ -4646,7 +4647,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final deutlich = _strasse?.sichtbarkeit(n.id) ?? 1;
       if (deutlich < 0.03) continue;
       final traegt = Last.values.asNameMap()[_strasse?.traegt(n.id) ?? _spiel?.haelt(n.id)];
-      final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
+      final look = FigureLook.fromLook(_garderobe?.traegtJetzt(n.id) ?? sus?.look ?? const LookDef());
       final ruhe = _ext?.ruheAnimation == true && (tr.move < 0.3 || _strasse?.tutGerade(n.id) == 'tanz') ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;

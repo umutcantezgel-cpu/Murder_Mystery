@@ -1286,9 +1286,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   late final Map<String, Herkunft> _herkunft = herkunftVon(_k);
 
   Sprecher? _sprecher(String wer) {
-    if (_neue[wer] case final n?) return n;
+    if (_neue[wer] case final n?) return umgezogen(_stand, wer, n);
     final s = _daten.szenario.suspectById[_daten.npcKennung[wer] ?? wer];
-    return s == null ? null : (name: s.name.resolve(), rolle: s.role.resolve(), look: s.look);
+    return s == null ? null : umgezogen(_stand, wer, (name: s.name.resolve(), rolle: s.role.resolve(), look: s.look));
   }
 
   // --- Bild --------------------------------------------------------------------

@@ -331,6 +331,12 @@ abstract interface class SzenenGetuschel {
   String? getuschelVon(String id);
 }
 
+/// Optional: Jemand hat sich im Lauf der Szene umgezogen, die Welt muss dafür nicht neu gebaut werden.
+abstract interface class SzenenGarderobe {
+  /// Wie die Figur jetzt aussieht, `null`: wie immer.
+  LookDef? traegtJetzt(String npcId);
+}
+
 /// Leben auf der Straße: was die Leute tun und tragen, und wie der Detektiv
 /// sich tarnt. Dazu der Rückweg von der Karte ins Bild, damit die Szene weiß,
 /// was gerade wo zu sehen ist (Sucher der Kamera).

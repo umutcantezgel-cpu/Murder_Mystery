@@ -54,6 +54,18 @@ class NeuePerson {
   final Json look;
 }
 
+/// Jemand sieht im Lauf des Kapitels anders aus: nass, in Decken gewickelt, ohne Mantel. Gelten
+/// mehrere, zählt der letzte. [look] nennt nur, was sich ändert.
+class Umgezogen {
+  Umgezogen(Json j) : wer = j['wer'] as String, wenn = _worte(j['wenn']), look = (j['look'] as Map).cast<String, Object?>(), titel = j['titel'] as String?;
+  final String wer;
+  final List<String> wenn;
+  final Json look;
+
+  /// Was unter dem Namen steht, wenn auch das anders ist.
+  final String? titel;
+}
+
 enum FaktArt { ding, aussage, schrift, gedanke }
 
 /// Was im Notizbuch steht. Ein Schriftstück hat [zeilen]; mit [pruefung] lässt
@@ -399,6 +411,7 @@ class Kapitel {
         zeit = Tageszeit.values.byName(j['zeit'] as String? ?? 'nacht'),
         wetter = j['wetter'] != false,
         neue = _liste(j['neue'], NeuePerson.new),
+        umgezogen = _liste(j['umgezogen'], Umgezogen.new),
         personen = plaetze(j['personen']),
         tot = _worte(j['tot']),
         fakten = _liste(j['fakten'], (x) => Fakt(x, akte: (j['id'] as String).replaceFirst(RegExp(r'_[^_]*$'), ''))),
@@ -429,6 +442,7 @@ class Kapitel {
   /// Regen, Schnee oder Staub der Akte zu Beginn; `false`: trocken und klar.
   final bool wetter;
   final List<NeuePerson> neue;
+  final List<Umgezogen> umgezogen;
   final Map<String, Platz?> personen;
 
   /// Wer in diesem Kapitel nicht mehr aufsteht.

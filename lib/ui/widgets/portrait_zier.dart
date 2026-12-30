@@ -241,6 +241,7 @@ extension _PortraetZier on PortraitPainter {
       }
       c.restore();
     }
+    if (z.contains(Zier.wolldecken)) _wolldecken(c, m);
   }
 
   /// Ein Stift von [von] nach [zu], vorn die helle Spitze.
@@ -253,6 +254,44 @@ extension _PortraetZier on PortraitPainter {
   }
 
   /// Am Kopf, nach Haar, Hut und Brille.
+  /// Bis über die Schultern in karierte Wolldecken gewickelt, eine über der anderen.
+  void _wolldecken(Canvas c, _Masse m) {
+    final y = m.schulterY, h = m.hals, w = m.schulter;
+    const wolle = [Color(0xFF6E86A4), Color(0xFFC9A24A), Color(0xFF5B7D52), Color(0xFFA8453E)];
+    for (var i = 0; i < wolle.length; i++) {
+      final f = wolle[i], tief = 60.0 - i * 13, breit = w + 11 - i * 1.6, s = i.isEven ? 1.0 : -1.0;
+      double x(double d) => 50 + s * d;
+      final form = Path()
+        ..moveTo(x(-h - 5), y - 9 + i)
+        ..cubicTo(x(-w * 0.72), y - 7 + i, x(-breit + 2), y - 1, x(-breit), y + 14)
+        ..lineTo(x(-breit - 1), y + tief)
+        ..cubicTo(x(-w * 0.5), y + tief + 5, x(w * 0.4), y + tief - 6, x(breit + 1), y + tief + 2)
+        ..lineTo(x(breit), y + 14)
+        ..cubicTo(x(breit - 2), y - 1, x(w * 0.72), y - 7 + i, x(h + 5), y - 9 + i)
+        ..quadraticBezierTo(x(h * 0.7), y + 5 + i * 0.6, x(-2), y + 7.6 + i)
+        ..quadraticBezierTo(x(-h * 0.8), y + 3, x(-h - 5), y - 9 + i)
+        ..close();
+      c.drawPath(form.shift(const Offset(0.6, 2)), Paint()..color = const Color(0x55000000));
+      _stueck(c, form, f);
+      c.save();
+      c.clipPath(form);
+      final dunkel = _stift(shade(f, -0.55).withValues(alpha: 0.42), 3), hell = _stift(shade(f, 0.7).withValues(alpha: 0.45), 0.8);
+      for (var k = -7; k <= 7; k++) {
+        final o = Offset(50 + k * 9.0 + i * 2, y - 12), u = Offset(50 + k * 12.0 + i * 3, y + tief + 8);
+        c.drawLine(o, u, dunkel);
+        c.drawLine(o.translate(3.6, 0), u.translate(5, 0), hell);
+      }
+      for (var k = 0; k < 8; k++) {
+        final z = y + tief - 4 - k * 10.0;
+        c.drawPath(Path()..moveTo(50 - breit - 4, z - 4)..quadraticBezierTo(50, z + 7, 50 + breit + 4, z - 4), dunkel);
+        c.drawPath(Path()..moveTo(50 - breit - 4, z - 9)..quadraticBezierTo(50, z + 2, 50 + breit + 4, z - 9), hell);
+      }
+      // Der umgeschlagene Rand am Hals und die Kante, die obenauf liegt.
+      c.drawPath(Path()..moveTo(x(h + 5), y - 9 + i)..quadraticBezierTo(x(h * 0.4), y + 12, x(-w * 0.34), y + tief + 4), _stift(shade(f, -0.7).withValues(alpha: 0.5), 1.6));
+      c.restore();
+    }
+  }
+
   void _zierKopf(Canvas c, FigurAussehen a, _Masse m) {
     final g = a.gewand, z = g.zier;
     if (z.isEmpty) return;

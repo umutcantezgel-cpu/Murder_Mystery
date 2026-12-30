@@ -542,6 +542,17 @@ const _kennungen = {
   'lt_elf': 'loewenschliesse',
   'lt_neunte': 'weissmaske',
   'lt_sieben_rosinen': 'rosinenteller muenze',
+  'lt_umhang_da': 'umhang',
+  'lt_loch_im_kragen': 'kragenloch',
+  'lt_weisses_haar': 'weissmaske haar',
+  'lt_kinderloewe': 'kinderloewe',
+  'lt_blaue_spur': 'blauspur',
+  'lt_zweiter_schluessel': 'schluessel',
+  'lt_rosinen_reihe': 'rosinenteller',
+  'lt_tuch_verschenkt': 'schnupftuch',
+  'lt_montagswade': 'wollwade',
+  'lt_waschblau': 'reiserock',
+  'lt_tapete_blau': 'sternwand',
 };
 
 final _ziffern = RegExp(r'\d+$');

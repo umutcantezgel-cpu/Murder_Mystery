@@ -1,0 +1,2161 @@
+// Letzter Tanz 1764, Kapitel 6: Acht Leute jagen einen neunten durch die Wand. Auf dem Steg sitzt dein Nachbar und tropft.
+@kapitel minuten=90 start=15.5/6.5 zeit=nacht braucht=lt_boot,lt_stufe,lt_tuch,lt_nachbar,lt_rosinen,lt_sieben_rosinen,lt_kampfer_rein,lt_elf,lt_passt,lt_keiner,lt_erwartet,lt_dritte_stufe,lt_onkel,lt_halb_ginevra,lt_unterm_tisch nimmt=lt_neunte,lt_samt,lt_knuell,lt_herzog,lt_topolino,lt_westen
+# Der Neunte
+= The ninth
+* Acht Leute jagen einen neunten durch die Wand. Am Ende finden sie nur deinen Nachbarn. Er ist nass, und er hat sehr blaue Füße.
+= Eight people chase a ninth through the walls. In the end all they find is your neighbour. He is wet, and he has very blue feet.
+
+@vorspann
+Es ist kurz nach halb eins. Im Ballsaal sitzen lauter Leute, die endlich wissen, dass es keiner von ihnen war.
+= It is shortly after half past twelve. The ballroom is full of people who finally know that it wasn't any of them.
+Nur Eusebio sitzt nicht. Er hat ein Ohr an der Wand und eine Hand in der Luft. Das heißt: Bitte jetzt nicht atmen.
+= Only Eusebio isn't sitting. He has one ear against the wall and one hand in the air. It means: please don't breathe just now.
+Sieben Leute hören sofort damit auf. Du auch.
+= Seven people stop at once. So do you.
+
+@personen tazio=17.5/6.5 fiammetta=16.5/5.5 nico=17.5/4.5 ginevra=20.5/6.5 bettina=22.5/5.5 oreste=20.5/4.5 aurora=22.5/6.5 eusebio=14.5/5.5
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_wand fertig=raetsel:r_wand
+# In der Wand geht jemand. Wohin?
+= Somebody is walking inside the wall. Where to?
+? Eusebio steht an der Spiegeltür. Leg dein Ohr neben seins.
+= Eusebio is standing by the mirror door. Put your ear next to his.
+? Teppich schluckt, Stein klackt, und Zucker knirscht.
+= Carpet swallows a step, stone clacks, and sugar crunches.
+@ziel z_gang wenn=ereignis:e_hinterher fertig=raetsel:r_kuh
+# Im Dienergang ist es stockdunkel, und alle helfen dir.
+= The servants' passage is pitch dark, and everybody is helping you.
+? Geh durch die Spiegeltür. Gleich dahinter steht jemand. Und dahinter noch jemand.
+= Go through the mirror door. There is somebody right behind it. And somebody else behind that.
+@ziel z_haken wenn=ereignis:e_platsch fertig=lt_loch_im_kragen
+# Der Umhang ist noch da. Nur der Mann darin fehlt.
+= The cloak is still here. Only the man inside it is missing.
+? Er hängt vorn im Dienergang am Haken. Sieh dir den Kragen von innen an.
+= It is hanging on the hook at the front of the servants' passage. Look at the inside of the collar.
+? Auch die Maske lohnt sich, und zwar am Kinn.
+= The mask is worth a look too, round the chin.
+@ziel z_tor wenn=ereignis:e_halle fertig=raetsel:r_bund
+# Die Pforte ist zu, und draußen ist jemand.
+= The little gate is shut, and somebody is out there.
+? Eusebio hat neun Schlüssel. Die Pforte ist in der Wasserhalle, bei den fünf Stufen.
+= Eusebio has nine keys. The gate is in the water hall, by the five steps.
+@ziel z_boot wenn=ereignis:e_feranis fertig=lt_sein_boot
+# Herr Feranis sagt, sein Boot sei gerade umgekippt.
+= Mr Feranis says that his boat has just capsized.
+? Er sitzt im Speisesaal am Kamin. Lass dir das Boot beschreiben.
+= He is sitting by the fire in the dining hall. Get him to describe the boat.
+? Fiammetta hat heute schon einmal ein leeres Boot gesehen. Mit einem Teller darauf. Oder einem Ohr.
+= Fiammetta has already seen an empty boat tonight. With a plate on it. Or an ear.
+@ziel z_nase wenn=ereignis:e_feranis fertig=lt_kein_schnupfen,lt_kein_schatz
+# Alle sind sehr nett zu ihm. Fast alle.
+= Everybody is being very kind to him. Almost everybody.
+? Der Doktor hat ihm schon an die Nase gefasst. Frag ihn, was dabei herauskam.
+= The doctor has already felt his nose. Ask him what came of it.
+? Aurora ist ins Musikzimmer gegangen. Allein. Mitten in einem Auftritt.
+= Aurora has gone to the music room. On her own. In the middle of a scene.
+@ziel z_rock wenn=ereignis:e_feranis fertig=lt_waschblau
+# Sein Rock hängt zum Trocknen. Was erzählt er?
+= His coat has been hung up to dry. What does it have to say?
+? Er hängt im Speisesaal am Garderobenständer. Sieh ihn dir auch von hinten an.
+= It is on the coat stand in the dining hall. Have a look at the back of it, too.
+? Mach dieselben Flecken noch einmal, auf einem Tuch. Dann weißt du, woher sie kommen.
+= Make the same stains again, on a cloth. Then you will know where they came from.
+@ziel z_ginevra wenn=ereignis:e_verdacht fertig=lt_ginevra_frei
+# Er zeigt auf Ginevra. Sie hat es gehört.
+= He is pointing at Ginevra. She heard it.
+? Sie sitzt im Schreibzimmer. Sprich mit ihr.
+= She is in the writing room. Talk to her.
+? Auf dem Schreibtisch liegt schon ein Blatt mit einer Waage.
+= On the desk there is already a sheet of paper with a pair of scales on it.
+@ziel z_blau wenn=lt_ginevra_frei fertig=lt_tapete_blau
+# In diesem Haus gibt es kein Blaues Zimmer. Oder?
+= There is no Blue Room in this house. Is there?
+? Frag Ginevra, was er zu ihr gesagt hat, bevor er so freundlich wurde.
+= Ask Ginevra what he said to her when he was being so friendly.
+? Neben dem Sofa im Schreibzimmer löst sich eine Ecke von der Wand.
+= Next to the sofa in the writing room a corner is coming away from the wall.
+@ziel z_denken wenn=ereignis:e_feranis fertig=lt_gleiches_loch,lt_selber_esser
+# Zwei Dinge hast du heute schon einmal gesehen.
+= There are two things here that you have seen before tonight.
+? Ein Loch im Kragen und ein Loch im Schnupftuch. Beide sind viereckig.
+= A hole in the collar and a hole in the handkerchief. Both of them are square.
+? Auf der langen Tafel steht der Teller, von dem er gegessen hat.
+= The plate he ate from is on the long table.
+@ziel z_frage wenn=lt_tapete_blau fertig=verhoer:v_feranis
+# Jetzt sitzt er warm und trocken. Jetzt kannst du ihn fragen.
+= Now he is warm and dry. Now you can ask him.
+? Du brauchst drei Dinge: sein Boot, seinen Rock und das Blaue Zimmer.
+= You need three things: his boat, his coat and the Blue Room.
+? Lass ihn vorher noch ein wenig plaudern. Er weiß mehr über deinen Abend, als er dürfte.
+= Let him chat for a while first. He knows more about your evening than he should.
+@ziel z_innen6 wenn=ereignis:e_stab fertig=bericht
+# Schreib es innen in die sechste Maske.
+= Write it down inside the sixth mask.
+? Oben auf dem Bild wartet die Maske. Tippe eine Lücke an und dann ein Wort.
+= The mask is waiting at the top of the screen. Tap a gap and then a word.
+
+// ---------------------------------------------------------------- Ballsaal: die Wand
+
+@gespraech eusebio wenn=!ereignis:e_hinterher
+Er lehnt an der Wand wie jemand, der einem alten Freund zuhört. Mit dem Finger klopft er sachte den Takt mit.
+= He is leaning against the wall like somebody listening to an old friend. With one finger he is gently tapping along.
+eusebio: Er geht hin und her, Exzellenz. Wie einer, der noch etwas vergessen hat.
+= He is going back and forth, Your Excellency. Like somebody who has forgotten something.
++thema waende
+# Man kann hier in den Wänden gehen?
+= People can walk inside the walls here?
+eusebio: Fast überall. Früher durften die Herrschaften nie sehen, dass jemand arbeitet. Also hat man für uns ein zweites Haus gebaut. In das erste hinein.
+= Almost everywhere. In the old days the family was never supposed to see anybody working. So they built a second house for us. Inside the first one.
+ich: Wer kennt sich darin aus?
+= Who knows their way around in there?
+eusebio: Die Dienerschaft. Die Mäuse. Und Kinder, die eigentlich im Bett sein sollten.
+= The servants. The mice. And children who are supposed to be in bed.
++thema angst
+# Hat er Angst, was meinen Sie?
+= Is he afraid, do you think?
+eusebio: Nein, Exzellenz. Wer Angst hat, stößt irgendwo an.
+= No, Your Excellency. People who are afraid bump into things.
++zeige lt_erwartet
+eusebio: Ja. Man hat ihn erwartet. Dreißig … Den ganzen Abend, wollte ich sagen.
+= Yes. He was expected. For thirty … All evening, I was going to say.
++nichts
+eusebio: Später, Exzellenz. Er biegt gerade ab.
+= Later, Your Excellency. He is just turning a corner.
+
+@gespraech tazio wenn=!ereignis:e_hinterher
+Er hält die Luft an. Man sieht es, denn seine Weste ist jetzt eine andere Größe.
+= He is holding his breath. You can tell because his waistcoat is now a different size.
++thema luft
+# Sie dürfen wieder atmen.
+= You can breathe again.
+Es dauert ziemlich lange, bis alles draußen ist.
+= It takes rather a long time for all of it to come out.
+tazio: Danke. Ich wollte nicht vor den anderen aufgeben.
+= Thank you. I didn't want to be the first to give up.
++nichts
+Er deutet auf seine Backen. Sie sind besetzt.
+= He points at his cheeks. They are occupied.
+
+@gespraech fiammetta wenn=!ereignis:e_hinterher
+Sie hat sich den Besen geholt. Es ist derselbe, der heute Abend schon als Ginevra aufgetreten ist.
+= She has fetched the broom. It is the same one that appeared as Ginevra earlier tonight.
++thema besen
+# Was haben Sie mit dem Besen vor?
+= What are you planning to do with the broom?
+fiammetta: Reden! Erst rede ich! Und wenn er dann nicht zuhört, redet der Besen!
+= Talk! First I'll do the talking! And if he doesn't listen, the broom will!
++nichts
+fiammetta: Pst! Ich lausche!
+= Shh! I'm listening!
+In den Gläsern im Nebenzimmer klirrt es.
+= In the next room the glasses rattle.
+
+@gespraech bettina wenn=!ereignis:e_hinterher
+Sie sitzt sehr gerade und hält den Teller mit beiden Händen fest. Ein einziger Krapfen ist noch darauf.
+= She is sitting up very straight, holding the plate with both hands. There is one single doughnut left on it.
++thema krapfen
+# Für wen ist der?
+= Who is that one for?
+bettina: Für ihn. Wenn wir ihn fangen. Dann hat er doch bestimmt einen Schreck.
+= For him. When we catch him. He's bound to have had a shock by then.
++nichts
+bettina: Entschuldigung, ich zähle gerade die Schritte. Ich bin bei vierzig. Oder bei Krapfen.
+= Sorry, I'm just counting the steps. I'm at forty. Or at doughnuts.
+
+@gespraech nico wenn=!ereignis:e_hinterher
+Er zählt die Schritte an den Fingern mit. Als die Finger nicht mehr reichen, nimmt er die von Tazio dazu.
+= He is counting the steps on his fingers. When he runs out of fingers he uses Tazio's as well.
++thema wasser
+# Wo endet so ein Gang?
+= Where does a passage like that end?
+nico: Hier endet alles am Wasser. Das ist ja das Schlimme an diesem Haus.
+= Everything here ends at the water. That's what's so awful about this house.
++nichts
+nico: Zweiundzwanzig. Dreiundzwanzig. Jetzt ist er stehen geblieben. Oder ich.
+= Twenty-two. Twenty-three. Now he has stopped. Or I have.
+
+@gespraech oreste wenn=!ereignis:e_hinterher
+Er hat die Taube in die Tasche gesteckt, damit sie nicht gurrt. Jetzt gurrt die Tasche.
+= He has put the pigeon in his pocket so that it won't coo. Now the pocket is cooing.
++thema gang
+# Hören Sie etwas Besonderes an dem Schritt?
+= Do you notice anything special about that step?
+oreste: Hm. Links gesund. Rechts gesund. Aber müde. So geht ein altes Pferd, wenn es den Stall riecht.
+= Hm. Left sound. Right sound. But tired. That is how an old horse walks when it can smell the stable.
++nichts
+oreste: Hm.
+= Hm.
+
+@gespraech ginevra wenn=!ereignis:e_hinterher
+Sie schreibt auf ihre Manschette, weil Papier beim Umblättern raschelt.
+= She is writing on her cuff, because paper rustles when you turn it over.
++thema fuerchten
+# Fürchten Sie sich vor ihm?
+= Are you afraid of him?
+ginevra: Ich weiß nicht. Er hat um Mitternacht einen Krapfen gegessen und das Geld dafür hingelegt. In meinen Stücken macht so etwas nie der Böse.
+= I don't know. At midnight he ate a doughnut and left the money for it. In my plays that is never the villain.
++nichts
+ginevra: Einen Moment. Mein Ärmel ist gleich voll.
+= Just a moment. My sleeve is almost full.
+
+@gespraech aurora wenn=!ereignis:e_hinterher
+Sie hält ihren Fächer vor den Mund, damit ihr Atem niemanden stört.
+= She is holding her fan in front of her mouth so that her breath won't disturb anybody.
++thema blick
+# Wissen Sie, wer da geht?
+= Do you know who that is?
+aurora: In diesem Haus geht immer jemand, mein Schatz. Manchmal ist es nur die Vergangenheit.
+= There is always somebody walking about in this house, my darling. Sometimes it is only the past.
+Sie lächelt sehr schön. Der Fächer zittert.
+= She smiles very beautifully. The fan is trembling.
++nichts
+aurora: Leise, mein Schatz. Die Wand hat ihren großen Auftritt.
+= Hush, my darling. The wall is having its big moment.
+
+@stelle wand ort=13.5/4.5 wenn=!raetsel:r_wand
+# Die Wand neben der Spiegeltür
+= The wall next to the mirror door
+Dahinter liegt der Dienergang, und dahinter liegt noch viel mehr. Die Tapete ist an einer Stelle ganz blank, genau auf der Höhe von Eusebios Ohr.
+= Behind it is the servants' passage, and behind that there is a great deal more. In one place the wallpaper has worn quite shiny, exactly at the height of Eusebio's ear.
++griff ohr raetsel=r_wand gibt=lt_weg_in_der_wand
+# Das Ohr danebenlegen
+= Put your ear next to his
+„Haben Sie es auch gehört?“, fragt Eusebio. „Er ist nirgends angestoßen. Dabei steht da überall etwas. Ich stoße dort jeden Tag an.“
+= “Did you hear it, too?” asks Eusebio. “He didn't bump into anything. And there are things standing about everywhere. I bump into them every day.”
+@raetsel r_wand art=handgriff
+# Einer geht in der Wand
+= Somebody in the wall
+Er fängt im Gang an, gleich hinter dem Spiegel. Wohin geht er?
+= He starts in the passage, right behind the mirror. Where does he go?
+? Er geht erst in ein Zimmer und kommt dann wieder heraus. Zweimal macht er das.
+= First he goes into a room, and then he comes out again. He does that twice.
+? Weich ist die Bibliothek, und es knirscht im Zuckerlager. Zum Schluss steht er auf Stein.
+= The library is soft, and the sugar store crunches. At the end he is standing on stone.
+! Zuletzt hörst du eine Klappe. Sie quietscht nicht. Er hat sie angehoben, damit sie es nicht tut.
+= The last thing you hear is a flap. It doesn't squeak. He lifted it so that it wouldn't.
+$ handgriff: "schritte"
+$ hoerer: "saal"
+$ weg: ["gang", "biblio", "gang", "kammer", "zucker", "kammer", "wanne"]
+$ gang: {"takt": 0.58, "schrittweite": 0.85}
++raum biblio boden=teppich x=0 y=0 b=9 h=6
+# Bibliothek
+= Library
++raum gang boden=holz x=9 y=0 b=4 h=6
+# Gang
+= Passage
++raum saal boden=holz x=13 y=0 b=11 h=6
+# Ballsaal
+= Ballroom
++raum zucker boden=sand x=0 y=6 b=7 h=6
+# Zucker
+= Sugar
++raum kammer boden=holz x=7 y=6 b=6 h=6
+# Kammer
+= Closet
++raum wanne boden=stein x=13 y=6 b=6 h=6
+# Wäsche
+= Laundry
++raum halle boden=stein x=19 y=6 b=5 h=6
+# Halle
+= Hall
++tuer biblio nach=gang art=tuer
++tuer gang nach=saal art=glas
++tuer gang nach=kammer art=schwelle
++tuer kammer nach=zucker art=vorhang
++tuer kammer nach=wanne art=tuer
++tuer wanne nach=halle art=gitter
++unterwegs szene_dickesbuch bei=1
+Ein Buch klappt
+= a book shuts
++unterwegs szene_papierfalten bei=4
+Papier knistert
+= paper rustles
++unterwegs szene_wasserziel bei=6
+Wasser gluckst
+= water gurgles
++notizen
+- In der Bibliothek liegt ein dicker Teppich.
+= There is a thick carpet in the library.
+- Vor der Kammer knarrt eine Diele. Immer.
+= A floorboard creaks outside the closet. Always.
+- Im Zuckerlager ist der Boden nie ganz sauber.
+= The floor of the sugar store is never quite clean.
++frage
+Was weißt du jetzt über ihn?
+= What do you know about him now?
++antwort richtig=ja
+Er geht im Dunkeln wie zu Hause.
+= He walks in the dark as if he lived here.
++antwort
+Er hat sich hoffnungslos verlaufen.
+= He is hopelessly lost.
++antwort
+Er trägt etwas sehr Schweres.
+= He is carrying something very heavy.
+@fakt lt_weg_in_der_wand aussage bleibt
+# Er kennt den Weg in der Wand
+= He knows the way inside the wall
+Gang, Bibliothek, Kammer, Zuckerlager, Wäsche. Er geht ohne Licht durch das halbe Haus und stößt nirgends an. So geht man nur, wo man einmal klein war.
+= Passage, library, closet, sugar store, laundry. He walks through half the house without a light and doesn't bump into anything. People only walk like that in places where they used to be small.
+
+@ereignis e_hinterher wenn=raetsel:r_wand
+# Alle helfen
+= Everybody helps
+ich: Er ist unten bei der Wäsche. Von da kommt er in die Wasserhalle.
+= He is down by the laundry. From there he can get to the water hall.
+Niemand sagt etwas. Dann stehen alle gleichzeitig auf.
+= Nobody says anything. Then they all stand up at the same time.
+tazio: Wir schleichen! In Zweierreihen!
+= We creep! In pairs!
+fiammetta: Ganz leise!
+= Very quietly!
+Eine der Tauben fällt vor Schreck von Orestes Schulter.
+= One of the pigeons is so startled that it falls off Oreste's shoulder.
+nico: Und wenn er sich umdreht?
+= And what if he turns round?
+bettina: Dann geben wir ihm den Krapfen!
+= Then we give him the doughnut!
+Ginevra bleibt bei Aurora. Eine von beiden zittert, und die andere hält ihr die Hand. Du kannst nicht genau sehen, welche.
+= Ginevra stays with Aurora. One of them is trembling and the other is holding her hand. You can't quite make out which.
+Eusebio öffnet die Spiegeltür. Aus dem Gang kommt ein langer kalter Luftzug. Er geht einmal durch den ganzen Saal und pustet jede Kerze einzeln aus.
+= Eusebio opens the mirror door. A long cold draught comes out of the passage. It goes once round the entire ballroom and blows out every candle, one by one.
+oreste: Hm. Der hat Manieren.
+= Hm. Nice manners, that draught.
+Dann laufen fünf Leute gleichzeitig in einen Gang, der für einen gebaut ist.
+= Then five people run into a passage that was built for one, all at the same time.
++personen tazio=- fiammetta=- nico=- bettina=- oreste=- ginevra=22.5/4.5 aurora=21.5/5.5
+
+// ---------------------------------------------------------------- Dienergang: im Dunkeln
+
+@stelle dunkel ort=11.5/3.5 wenn=ereignis:e_hinterher,!raetsel:r_kuh
+# Der Dienergang, ohne Licht
+= The servants' passage, without a light
+Es ist so dunkel, dass du mit offenen Augen nichts siehst und mit geschlossenen auch nicht. Von überall her hört man Leute, die leise sind.
+= It is so dark that you can't see anything with your eyes open, and you can't with them shut either. From all around comes the sound of people being quiet.
++griff tasten raetsel=r_kuh
+# Dich vorwärtstasten
+= Feel your way forward
+Fünf Freunde hast du gefangen. Du stellst sie hintereinander an die Wand, damit sie nicht noch einmal helfen.
+= You have caught five friends. You line them up along the wall so that they won't help again.
+@raetsel r_kuh art=handgriff
+# Fünf Freunde im Dunkeln
+= Five friends in the dark
+Einer davon könnte er sein. Fang sie alle und sag, wen du am Ärmel hast.
+= One of them could be him. Catch them all and say whose sleeve you are holding.
+? Hör zuerst hin. Jeder von ihnen ist auf seine eigene Art leise.
+= Listen first. Each of them has their own way of being quiet.
+? Gips, Kork, Mehl, Spitze und Federn. Mehr brauchst du nicht zu fühlen.
+= Plaster, cork, flour, lace and feathers. You don't need to feel anything else.
+$ handgriff: "blindekuh"
+$ auch: ["ginevra","aurora","eusebio"]
++gast tazio klang=szene_tanzschritt
+# Tapp, ta-tapp
+= Tap, ta-tap
+- Jemand schleicht. Er schleicht im Dreivierteltakt.
+= Somebody is creeping. They are creeping in waltz time.
+- Eine Hand nimmt sofort deine und hebt sie auf Schulterhöhe. Ihr könntet jetzt losgehen.
+= A hand immediately takes yours and lifts it to shoulder height. The two of you could start any moment.
+- Sehr viel Spitze. Darunter ein Unterarm, der weiß, dass er gut aussieht.
+= A great deal of lace. Under it, a forearm that knows how good it looks.
+! „Bedaure! Aber Sie führen ausgezeichnet!“
+= “I am sorry, no! But you lead beautifully!”
+> Exzellenz! Darf ich bitten? Nein? Dann lassen Sie bitte los, ich schleiche gerade!
+= Your Excellency! May I have this dance? No? Then please let go, I am in the middle of creeping!
++gast fiammetta klang=szene_besenstiel
+# Leise! Leise!
+= Quiet! Quiet!
+- Jemand flüstert: „Seid doch leise!“ Man hört es sicher bis Murano.
+= Somebody is whispering: “Do be quiet!” They can probably hear it in Murano.
+- Trockener Gips bis zum Handgelenk. Die andere Hand hält einen Besen.
+= Dry plaster up to the wrist. The other hand is holding a broom.
+- Hochgekrempelt bis zur Schulter. Hier will jemand sofort anfangen.
+= Rolled up to the shoulder. This person wants to get started at once.
+! „Falsch! Und verraten Sie bloß nicht, wo ich stehe!“
+= “Wrong! And don't you dare tell anybody where I am!”
+> Woran haben Sie mich erkannt? Ich habe doch nur geflüstert!
+= How did you know it was me? I was only whispering!
++gast nico klang=hand_knarz
+# Knirsch
+= Crunch
+- Etwas knarrt wie ein kleines Schiff. Dazu zählt jemand leise bis zehn und wieder zurück.
+= Something is creaking like a small ship. Somebody is quietly counting to ten and back again.
+- Eine raue Hand. Du wolltest sie festhalten, aber sie hält sich an dir fest.
+= A rough hand. You wanted to hold on to it, but it is holding on to you.
+- Nasse Wolle. Darunter etwas Festes, wie lauter Korken.
+= Wet wool. Something firm underneath, like a great many corks.
+! „Nein. Aber bitte nicht loslassen.“
+= “No. But please don't let go.”
+> Ich bin’s. Gut, dass Sie mich haben. Ich hatte die Augen zu.
+= It's me. I'm glad you've got me. I had my eyes shut.
++gast bettina klang=szene_summt
+# Mm, mm, mm
+= Mm, mm, mm
+- Jemand summt vor Angst. Es ist sehr hoch und sehr richtig.
+= Somebody is humming because they are frightened. It is very high and exactly in tune.
+- Eine kleine warme Hand. Sie legt dir sofort etwas Süßes hinein.
+= A small warm hand. It immediately puts something sweet into yours.
+- Weiche Baumwolle. Es staubt ein bisschen, als du zudrückst.
+= Soft cotton. It gives off a little dust when you squeeze it.
+! „Nein, falsch! Den Keks dürfen Sie trotzdem behalten!“
+= “No, wrong! You can keep the biscuit, though!”
+> Ich hab ihn! Ich hab ihn! Ach so. Sie haben mich.
+= I've got him! I've got him! Oh, I see. You've got me.
++gast oreste klang=szene_taube
+# Hm. Gurr
+= Hm. Coo
+- Ein tiefes Brummen. Gleich daneben schlägt etwas sehr Kleines mit den Flügeln.
+= A deep rumble. Right next to it something very small is flapping its wings.
+- Eine große, ruhige Hand. Sie dreht deine um und fühlt dir den Puls.
+= A large, calm hand. It turns yours over and takes your pulse.
+- Schwarzer Stoff mit Federn daran. Eine der Federn schaut dich an.
+= Black cloth with feathers on it. One of the feathers is looking at you.
+! „Hm. Nein. Aber trinken Sie mehr Wasser.“
+= “Hm. No. But do drink more water.”
+> Hm. Brav. Hundertzehn Schläge. Sie sollten sich bald einmal hinlegen.
+= Hm. Good. A hundred and ten beats. You ought to lie down for a while soon.
+
+@ereignis e_platsch wenn=raetsel:r_kuh gibt=lt_umhang_da zu=10.5/3.5
+# Der sechste Ärmel
+= The sixth sleeve
+Du zählst noch einmal nach, mit den Händen. Tazio, Fiammetta, Nico, Bettina, Oreste. Fünf.
+= You count again, with your hands. Tazio, Fiammetta, Nico, Bettina, Oreste. Five.
+Da streift dein Finger einen sechsten Ärmel. Oben am Kragen ist er aus Samt.
+= Then your finger brushes against a sixth sleeve. Up at the collar it is made of velvet.
+Du packst zu, so fest du kannst. Er wehrt sich nicht. Er ist leer.
+= You grab hold of it as hard as you can. It doesn't put up a fight. It is empty.
+Oreste bekommt endlich seine Laterne an. Umhang elf hängt am Haken, ganz gerade, mit der Falte nach vorn. Darüber hängt die weiße Maske.
+= Oreste finally gets his lantern to light. Cloak eleven is hanging on the hook, perfectly straight, with the crease to the front. The white mask is hanging above it.
+nico: Er hat ihn aufgehängt. Mitten auf der Flucht.
+= He hung it up. While he was running away.
+bettina: Das ist aber ordentlich von ihm.
+= That's very tidy of him, though.
+In diesem Augenblick kommt aus der Tiefe ein Geräusch. Zuerst ist es ein langes Rutschen, wie von einem Sack. Dann macht es platsch.
+= At that moment a noise comes up from below. First there is a long slithering sound, as if from a sack. Then there is a splash.
+Danach ist es sehr lange still. Es ist die Stille von jemandem, der etwas nicht fassen kann.
+= After that it is quiet for a very long time. It is the silence of somebody who can't believe what has just happened.
+bettina: Das war der Wäscheschacht! Hinter der Kiste! Da rutscht alles Schmutzige hinunter, direkt in meinen Zuber!
+= That was the laundry chute! Behind the crate! Everything dirty slides down there, right into my washtub!
+ich: Und was ist heute im Zuber?
+= And what is in the washtub today?
+bettina: Lavendelwasser. Mit ganz viel Waschblau. Und Tazios Waden.
+= Lavender water. With lots and lots of laundry blue. And Tazio's calves.
+tazio: Meine guten Montagswaden!
+= My good Monday calves!
++personen tazio=10.5/4.5 fiammetta=11.5/4.5 nico=10.5/5.5 bettina=11.5/6.5 oreste=10.5/7.5
++wahl
+# Hinter der Kiste gähnt ein Loch in der Wand. Eusebio nimmt lieber die Treppe. Und du?
+= Behind the crate there is a gaping hole in the wall. Eusebio prefers to take the stairs. What about you?
+++option rutschen gibt=g_lt_gerutscht
+# Hinterherrutschen.
+= Slide down after him.
+Es ist dunkel, es ist eng, und es ist mit Abstand der schönste Augenblick des ganzen Abends. Unten landest du auf einem Berg trockener Handtücher. Knapp daneben steht der Zuber.
+= It is dark, it is narrow, and it is by far the best moment of the whole evening. At the bottom you land on a mountain of dry towels. The washtub is right next to it.
+++option treppe gibt=g_lt_treppe
+# Auch die Treppe nehmen.
+= Take the stairs as well.
+Du nimmst die Treppe, wie ein erwachsener Mensch. Auf halber Höhe hörst du in der Wand jemanden „Hui“ sagen. Es ist Oreste.
+= You take the stairs, like a grown-up. Halfway down you hear somebody inside the wall say “wheee”. It is Oreste.
+++option tazio gibt=g_lt_tazio_zuerst
+# Tazio den Vortritt lassen.
+= Let Tazio go first.
+Tazio verbeugt sich vor dem Loch, hält sich die Nase zu und springt. Man hört ihn noch sehr lange. Dann hört man: „Eine ist da! Die linke! Es geht ihr gut!“
+= Tazio bows to the hole, holds his nose and jumps. You can hear him for a very long time. Then you hear: “One of them is here! The left one! She is all right!”
+@fakt lt_umhang_da ding bleibt
+# Umhang elf am Haken
+= Cloak eleven on its hook
+Der Fremde hat ihn auf der Flucht ausgezogen und ordentlich aufgehängt, mit der Falte nach vorn. Die weiße Maske hängt darüber. Dann ist er durch den Wäscheschacht gerutscht.
+= The stranger took it off while he was running away and hung it up neatly, with the crease to the front. The white mask is above it. Then he slid down the laundry chute.
+
+@stelle haken ort=gang_haken wenn=ereignis:e_platsch
+# Umhang elf, ohne Inhalt
+= Cloak eleven, without its contents
+Schwarz mit rotem Futter. Er hängt so gerade, als käme gleich jemand vorbei, um nachzusehen.
+= Black with a red lining. It is hanging so straight that you'd think somebody was about to come by and check.
++griff kragen gibt=lt_loch_im_kragen
+# Den Kragen von innen ansehen
+= Look at the inside of the collar
+Im Futter waren einmal zwei Buchstaben eingestickt. Jetzt ist dort ein Loch. Es ist viereckig, mit vielen sehr kleinen Schnitten herausgeschnitten, und danach hat jemand den Rand umgenäht.
+= Two letters were once embroidered in the lining. Now there is a hole. It is square, cut out with a great many very small snips, and afterwards somebody hemmed the edges.
++griff maske gibt=lt_weisses_haar
+# Die weiße Maske umdrehen
+= Turn the white mask over
+Innen ist der Gips am Kinn ganz abgescheuert. Dort hängt ein einzelnes Haar. Es ist weiß, kurz und hat sich noch nie im Leben gelockt.
+= On the inside the plaster has been quite worn away at the chin. A single hair is caught there. It is white and short, and it has never curled in its life.
++griff riechen
+# Am Samt riechen
+= Smell the velvet
+Kampfer, und darunter eine Truhe, die sehr lange zu war. Und ganz oben, wo die Schultern sind, ein bisschen Krapfen.
+= Camphor, and underneath it a trunk that was shut for a very long time. And right at the top, where the shoulders go, a hint of doughnut.
+@fakt lt_loch_im_kragen ding bleibt
+# Ein Loch im Kragen
+= A hole in the collar
+Innen im alten Umhang standen Buchstaben. Jemand hat sie herausgeschnitten, viereckig und sehr sauber, und dann den Rand umgenäht. Wer so etwas umnäht, wirft nie etwas weg.
+= There used to be letters inside the old cloak. Somebody cut them out, square and very neat, and then hemmed the edges. A person who hems a thing like that never throws anything away.
+@fakt lt_weisses_haar ding bleibt
+# Ein weißes Barthaar
+= A white hair from a beard
+Es hing innen in der neunten Maske, unten am Kinn. In diesem Haus trägt niemand einen Bart. Tazio hat es versucht, aber es kam nichts.
+= It was caught inside the ninth mask, down at the chin. Nobody in this house has a beard. Tazio tried once, but nothing came.
+
+@stelle schacht ort=gang_kiste wenn=ereignis:e_platsch
+# Der Wäscheschacht
+= The laundry chute
+Hinter der Kiste ist eine Klappe in der Wand, gerade so breit wie zwei Kissen. Sie schwingt noch.
+= Behind the crate there is a flap in the wall, just as wide as two pillows. It is still swinging.
++griff rahmen gibt=lt_kinderloewe
+# Den Rahmen abtasten
+= Run your hand along the frame
+Ganz unten hat jemand mit einem Messer einen kleinen Löwen ins Holz geritzt. Er hat zu viele Beine und einen sehr guten Schwanz. Das ist die Höhe, in die man kommt, wenn man sechs ist.
+= Right at the bottom somebody has carved a little lion into the wood with a knife. It has too many legs and a very good tail. That is as high as you can reach when you are six.
++griff rufen
+# Hinunterrufen
+= Call down the chute
+„Hallo?“, rufst du. „Hallo?“, ruft von unten Fiammetta. Sie klingt, als hätte sie ihn gefunden. Dann merkt ihr es beide.
+= “Hello?” you call. “Hello?” calls Fiammetta from below. She sounds as if she had found him. Then you both realise.
+@fakt lt_kinderloewe ding bleibt
+# Ein Löwe mit sechs Beinen
+= A lion with six legs
+Er ist unten in den Rahmen vom Wäscheschacht geritzt, wo nur ein Kind hinkommt. Das Holz ist sehr alt und der Schnitt auch. Hier ist früher schon einmal jemand gerutscht.
+= It has been carved low down in the frame of the laundry chute, where only a child can reach. The wood is very old and so is the carving. Somebody used to slide down here, long ago.
+
+// ---------------------------------------------------------------- Wasserhalle: der Zuber, die Spur, drei Schlösser
+
+@ereignis e_halle wenn=wahl:e_platsch=rutschen|wahl:e_platsch=treppe|wahl:e_platsch=tazio gibt=lt_blaue_spur zu=20.5/23.5
+# Blaue Füße
+= Blue feet
+Unten in der Wasserhalle steht Bettinas Zuber. Er ist halb leer. Die andere Hälfte steht drumherum.
+= Down in the water hall stands Bettina's washtub. It is half empty. The other half is standing around it.
+bettina: Er ist mitten hineingefallen! Der Arme!
+= He fell right into it! Poor man!
+fiammetta: Der Arme? Wir jagen ihn!
+= Poor man? We're hunting him!
+bettina: Ja, aber es war kalt!
+= Yes, but it was cold!
+Vom Zuber führt eine Spur durch die ganze Halle. Es sind keine Stiefel. Es sind Strümpfe, und sie sind so blau, dass man jede Zehe zählen kann.
+= A trail leads from the washtub right across the hall. They aren't boots. They are stockings, and they are so blue that you can count every toe.
+nico: Er hat die Stiefel ausgezogen. Damit wir ihn nicht hören.
+= He took his boots off. So that we wouldn't hear him.
+Die Spur geht zu den fünf Stufen und hinunter zur Pforte. Auf der ersten Stufe ist ein Fuß, auf der zweiten auch. Auf der dritten ist keiner.
+= The trail goes to the five steps and down to the little gate. There is a footprint on the first step and one on the second. There is none on the third.
+Ihr rüttelt an der Pforte. Sie ist abgeschlossen. Von außen.
+= You rattle at the gate. It is locked. From the outside.
+Orestes Laterne war mit im Schacht. Sie tropft und möchte heute nicht mehr.
+= Oreste's lantern came down the chute as well. It is dripping and has decided to call it a night.
+eusebio: Neun Schlüssel, Exzellenz.
+= Nine keys, Your Excellency.
+Er löst den großen Ring vom Gürtel und hält ihn dir hin. Seine Hände zittern. Du hast sie noch nie zittern sehen.
+= He takes the big ring off his belt and holds it out to you. His hands are trembling. You have never seen them tremble before.
+eusebio: Heute müssen Sie. Meine Finger wissen gerade nicht, was sie wollen.
+= Tonight you will have to do it. My fingers don't know what they want just now.
++personen tazio=22.5/22.5 fiammetta=21.5/21.5 nico=18.5/23.5 bettina=19.5/22.5 oreste=23.5/22.5 eusebio=18.5/21.5
+@fakt lt_blaue_spur ding bleibt
+# Eine blaue Spur in Strümpfen
+= A blue trail in stockings
+Sie führt vom Waschzuber zur Pforte. Auf der dritten Stufe ist kein Abdruck. Er ist darübergestiegen, nass, im Dunkeln und in Eile.
+= It leads from the washtub to the little gate. There is no footprint on the third step. He stepped over it, wet, in the dark and in a hurry.
+
+@stelle zuber ort=20.5/23.5 wenn=ereignis:e_halle
+# Bettinas Waschzuber
+= Bettina's washtub
+Auf dem Wasser schwimmt Schaum, und auf dem Schaum schwimmt eine einzelne Wade.
+= There is foam floating on the water, and on the foam floats a single calf.
++griff wade
+# Die Wade herausfischen
+= Fish out the calf
+Sie ist aus weißer Wolle und jetzt auch ein wenig blau. Es ist die linke. Die rechte ist nicht im Zuber, nicht daneben und nicht darunter.
+= It is made of white wool and is now a little blue as well. It is the left one. The right one isn't in the washtub, or next to it, or underneath it.
++griff blau
+# Den Finger ins Wasser stecken
+= Dip your finger in the water
+Es riecht nach Lavendel. Dein Finger ist jetzt blau. „Das geht wieder ab“, sagt Bettina. „Ungefähr am Donnerstag.“
+= It smells of lavender. Your finger is now blue. “That comes off again,” says Bettina. “Round about Thursday.”
+
+@gespraech tazio wenn=ereignis:e_halle,!ereignis:e_feranis
+Er drückt eine nasse Wade aus, sehr behutsam, wie man einem Freund die Hand gibt.
+= He is wringing out a wet calf, very gently, the way you shake a friend's hand.
++thema wade_links
+# Ist es Ihre?
+= Is it yours?
+tazio: Die linke! Die rechte ist fort! Er hat sie entführt! Ich weiß nicht, ob ich ihm verzeihen kann!
+= The left one! The right one has gone! He has abducted it! I don't know whether I can forgive him!
++nichts
+tazio: Nicht jetzt. Ich muss sie trocken reiben.
+= Not now. I have to rub it dry.
+
+@gespraech fiammetta wenn=ereignis:e_halle,!ereignis:e_feranis
+Sie steht mit erhobenem Besen neben der Pforte. Der Besen ist bereit. Fiammetta auch.
+= She is standing next to the little gate with her broom raised. The broom is ready. So is Fiammetta.
++thema plan
+# Was tun wir, wenn die Tür aufgeht?
+= What do we do when the door opens?
+fiammetta: Ich schreie! Du redest! Bettina füttert! So haben wir immer alles geschafft!
+= I shout! You talk! Bettina feeds him! That's how we've always managed everything!
++nichts
+fiammetta: Mach auf! Mir wird der Arm lahm!
+= Open it! My arm's going to sleep!
+
+@gespraech nico wenn=ereignis:e_halle,!ereignis:e_feranis
+Er steht mit dem Rücken an der trockensten Wand der Wasserhalle. Es ist keine besonders trockene Wand.
+= He is standing with his back against the driest wall in the water hall. It isn't a particularly dry wall.
++thema hinaus
+# Könnte er mit einem Boot fort sein?
+= Could he have gone off in a boat?
+nico: Nein. Alle festgebunden. Und schwimmen tut da keiner. Das würde ich spüren. In den Knien.
+= No. All tied up. And nobody is swimming out there. I'd feel it. In my knees.
++nichts
+nico: Ich passe von hier aus auf.
+= I'm keeping watch from here.
+
+@gespraech bettina wenn=ereignis:e_halle,!ereignis:e_feranis
+Sie wischt um die blauen Abdrücke herum, damit sie schön sauber bleiben.
+= She is mopping round the blue footprints so that they stay nice and clean.
++thema blau
+# Geht das Blau wieder weg?
+= Does the blue come off again?
+bettina: Vom Boden schon. Von Füßen nicht so gut. Ich hatte mal eine Woche lang einen blauen Ellbogen, und der Graf hat jeden Morgen gefragt, wie es dem Himmel geht.
+= Off the floor, yes. Not so well off feet. I once had a blue elbow for a week, and every morning the Count asked how the sky was doing.
++nichts
+bettina: Er holt sich doch den Tod da draußen! Ohne Schuhe!
+= He'll catch his death out there! Without any shoes!
+
+@gespraech oreste wenn=ereignis:e_halle,!ereignis:e_feranis
+Er kniet neben einem Fußabdruck und legt zwei Finger hinein, als hätte der Stein Fieber.
+= He is kneeling next to a footprint with two fingers on it, as if the stone had a temperature.
++thema fuss
+# Was sagt der Fuß?
+= What does the foot say?
+oreste: Hm. Schmal. Hoher Spann. Gut beschlagen, sonst. Und kein bisschen Hinken. Dem fehlt nichts. Nur Schuhe.
+= Hm. Narrow. High arch. Well shod, as a rule. And no sign of a limp. There's nothing wrong with him. He only needs shoes.
++nichts
+oreste: Hm. Hui. War schön im Schacht.
+= Hm. Whee. It was nice in the chute.
+
+@gespraech eusebio wenn=ereignis:e_halle,!ereignis:e_feranis
+Er steht oben an den fünf Stufen und hält sich am Geländer fest. Das Geländer hat er sonst immer nur abgestaubt.
+= He is standing at the top of the five steps, holding on to the railing. Until now he had only ever dusted that railing.
++thema stufe_leer
+# Auf der dritten Stufe ist kein Abdruck.
+= There is no footprint on the third step.
+eusebio: Nein, Exzellenz?
+= No, Your Excellency?
+Er sagt es sehr leise. Es klingt wie jemand, der ein Geschenk bekommen hat und es noch nicht auspacken möchte.
+= He says it very quietly. It sounds like somebody who has been given a present and doesn't want to unwrap it yet.
++thema zittern
+# Ihre Hände zittern.
+= Your hands are trembling.
+eusebio: Das ist die Zugluft, Exzellenz. Sie kommt von sehr weit her.
+= That is the draught, Your Excellency. It has come from a very long way away.
++nichts
+eusebio: Bitte, Exzellenz. Zuerst die Tür.
+= Please, Your Excellency. The door first.
+
+@stelle pforte ort=19.5/25.5 wenn=ereignis:e_halle,!raetsel:r_bund
+# Die kleine Pforte
+= The little gate
+Fünf Stufen, eine davon mit eigener Meinung, und unten eine sehr alte Tür. Neben der Treppe stehen der Laternenschrank und eine lange Truhe. Beide sind auch abgeschlossen.
+= Five steps, one of them with a mind of its own, and at the bottom a very old door. Next to the steps are the lantern cupboard and a long chest. Both of them are locked as well.
++griff bund raetsel=r_bund gibt=lt_zweiter_schluessel
+# Eusebios Schlüsselring nehmen
+= Take Eusebio's ring of keys
+Als die Pforte nachgibt, fällt draußen etwas aus dem Schloss und klirrt auf die Stufe. Es ist ein Schlüssel. Er sieht genauso aus wie deiner, nur dreißig Jahre jünger.
+= As the gate gives way, something falls out of the lock on the other side and clinks onto the step. It is a key. It looks exactly like yours, only thirty years younger.
+@raetsel r_bund art=handgriff
+# Neun Schlüssel für vierzig Türen
+= Nine keys for forty doors
+Ihr braucht Licht, Decken und die Pforte. In dieser Reihenfolge, sagt Bettina.
+= You need light, blankets and the gate. In that order, says Bettina.
+? Leg den Bart unter das Blech. Wo eine Rille ist, braucht der Schlüssel eine Lücke.
+= Hold the bit of the key under the plate. Where there is a groove, the key needs a gap.
+? Der zur Truhe ist hohl. Die Pforte ist das älteste Schloss, und sie rostet.
+= The key to the chest is hollow. The gate has the oldest lock, and it is rusty.
+? Der lange rostige gehört zur Pforte, der hohle aus Messing zur Truhe und der mit dem Herzen zu den Laternen.
+= The long rusty one belongs to the gate, the hollow brass one to the chest and the one with the heart to the lanterns.
+! Eusebio nimmt den Ring zurück und zählt ihn mit dem Daumen durch. Neun. Dann hält er dir die offene Hand hin. „Und der zehnte, bitte“, sagt er.
+= Eusebio takes the ring back and counts it through with his thumb. Nine. Then he holds out his open hand to you. “And the tenth, please,” he says.
+$ handgriff: "schluesselbund"
++anfang
+Eusebio sagt: „Das Haus hat vierzig Türen und neun Schlüssel. Die übrigen einunddreißig hat Seine Erlaucht nie abgeschlossen.“
+= Eusebio says: “This house has forty doors and nine keys. The other thirty-one his lordship never locked.”
++schloss ort=schrank stoff=eisen bart=1101
+# Laternen
+= Lanterns
+? Der Laternenschrank. Er ist abgeschlossen, seit Tazio einmal nachts Schattenspiele geübt hat.
+= The lantern cupboard. It has been locked ever since Tazio practised shadow puppets one night.
+Drei Laternen. Die mittlere geht sofort an, als hätte sie gewartet.
+= Three lanterns. The one in the middle lights at once, as if it had been waiting.
++schloss ort=truhe stoff=messing stiel=hohl bart=101
+# Decken
+= Blankets
+? Eine lange Truhe. „Für nasse Gäste“, steht auf dem Deckel.
+= A long chest. “For wet guests,” it says on the lid.
+Zwölf Decken, und in jede ist ein Name eingestickt. In der untersten steht: „Für den Nächsten.“
+= Twelve blankets, and each of them has a name embroidered on it. On the bottom one it says: “For the next one.”
++schloss ort=tor stoff=rost bart=1011 gang=schwer
+# Pforte
+= Gate
+? Die kleine Pforte. Im Schlüsselloch steckt schon etwas, und zwar von der anderen Seite.
+= The little gate. There is already something in the keyhole, on the other side.
+Sie ächzt, sie knirscht, und dann geht sie auf. Draußen klirrt etwas auf den Stein.
+= It groans, it grinds, and then it opens. Outside something clinks onto the stone.
++schluessel griff=krone stoff=silber bart=1111 lang=20
+Der gehört zum Tafelsilber. Das Tafelsilber gehört inzwischen jemand anderem.
+= That one is for the silver. The silver now belongs to somebody else.
++schluessel griff=herz stoff=eisen bart=1101 lang=20
+Ein Herz am Griff. Damit findet ihn Eusebio auch im Dunkeln. Also immer.
+= There is a heart on the handle. That way Eusebio can find it in the dark. In other words, always.
++schluessel griff=brezel stoff=kupfer bart=0111 lang=18
+Die Zuckerkammer. Bettina hat ihn abgegeben, damit sie nicht in Versuchung kommt.
+= The sugar store. Bettina handed it in so that she wouldn't be tempted.
++schluessel griff=ring stoff=rost bart=1011 lang=26
+Lang wie eine Hand. Oben ist er ganz dünn gegriffen, von dreißig Jahren Hochwasser.
+= As long as a hand. At the top it has been worn quite thin by thirty years of floods.
++schluessel griff=ring stoff=rost bart=1110 lang=25
+Der sieht der Pforte sehr ähnlich. Er ist für die Pforte vom Nachbarhaus. Niemand weiß, warum.
+= That looks very much like the one for the gate. It is for the gate of the house next door. Nobody knows why.
++schluessel griff=oval stoff=messing stiel=hohl bart=101 lang=16
+Innen hohl. Wenn man hineinbläst, macht er „Tüt“. Nico hat das einmal für ein Schiff gehalten.
+= It is hollow. If you blow into it, it goes “toot”. Nico once took that for a ship.
++schluessel griff=klee stoff=messing stiel=hohl bart=110 lang=15
+Der gehört zur Spieluhr. Er tut so, als wüsste er alles, und dreht sich doch nur im Kreis.
+= That one is for the musical clock. It behaves as if it knew everything, and yet it only goes round in circles.
++schluessel griff=raute stoff=eisen bart=1010 lang=19
+Auf dem Schildchen steht: „Unwichtig“. Darunter hat jemand geschrieben: „Doch.“
+= The little label says: “Not important”. Underneath somebody has written: “It is.”
++schluessel griff=scheibe stoff=kupfer bart=011 lang=12
+Das ist gar kein Schlüssel. Das ist ein sehr alter Keks. Bettina hat ihn gebacken, als einer fehlte.
+= That isn't a key at all. It is a very old biscuit. Bettina baked it when one was missing.
+@fakt lt_zweiter_schluessel ding bleibt
+# Der zweite Schlüssel zur Pforte
+= The second key to the little gate
+Seit dreißig Jahren war er verlegt. Jetzt steckte er außen im Schloss und ist blank wie neu. So blank wird Eisen nur in einer Hosentasche.
+= It had been mislaid for thirty years. Now it was in the lock on the outside, and it is as shiny as new. Iron only gets that shiny in somebody's pocket.
+
+// ---------------------------------------------------------------- Auf dem Steg: jemand sitzt da
+
+@ereignis e_feranis wenn=raetsel:r_bund zu=20.5/27.5 ab=2
+# Ein nasser Nachbar
+= A wet neighbour
+Nico hebt die Laterne. Fiammetta hebt den Besen. Bettina hebt den Krapfen.
+= Nico raises the lantern. Fiammetta raises the broom. Bettina raises the doughnut.
+Draußen auf dem Steg sitzt jemand. Er sitzt sehr gerade und hält den Hut auf den Knien. Der Hut tropft, der Bart tropft, und Stiefel hat er keine an.
+= Outside, somebody is sitting on the landing stage. He is sitting very straight, with his hat on his knees. The hat is dripping, his beard is dripping, and he isn't wearing any boots.
+feranis: Hatschi.
+= Atishoo.
+ich: Herr Feranis?
+= Mr Feranis?
+Dein Nachbar aus Zimmer sieben sieht zu dir auf. Er sieht aus wie jemand, der eine Beschwerde hat und sie noch sortiert.
+= Your neighbour from room seven looks up at you. He looks like somebody who has a complaint and is still putting it in order.
+feranis: Guten Abend. Mein Boot ist umgekippt.
+= Good evening. My boat has capsized.
+ich: Was machen Sie denn hier, mitten in der Nacht?
+= What on earth are you doing here, in the middle of the night?
+feranis: Ich konnte nicht schlafen. Da wollte ich nachsehen, ob Sie sich gut unterhalten.
+= I couldn't sleep. So I thought I would see whether you were enjoying yourself.
+Fiammetta lässt den Besen sinken.
+= Fiammetta lowers the broom.
+fiammetta: Ein Nachbar! Ein kranker Nachbar! Und wir kommen mit einem Besen!
+= A neighbour! A sick neighbour! And we turn up with a broom!
+bettina: Er ist ganz nass! Und seht mal, seine Füße! Die sind blau!
+= He's soaking wet! And look at his feet! They're blue!
+Es stimmt. So blau sind sonst nur Sommertage.
+= It's true. As a rule only summer days are that blue.
+feranis: Es ist kalt.
+= It is cold.
+bettina: Die fallen gleich ab! Decken! Alle Decken!
+= They're about to drop off! Blankets! All the blankets!
+Danach gibt es kein Halten mehr. Fünf Leute stürzen sich mit zwölf Decken auf einen Mann. Nach kurzer Zeit sieht man von ihm nur noch den Bart.
+= After that there is no stopping them. Five people throw themselves on one man with twelve blankets. In no time at all there is nothing to be seen of him but his beard.
+Du bleibst stehen und siehst auf die Bretter. Von der Pforte bis zu ihm sind es sieben Abdrücke. Du sagst nichts. Noch nicht.
+= You stay where you are and look at the boards. From the gate to where he is sitting there are seven footprints. You don't say anything. Not yet.
++personen feranis=20.5/27.5 fiammetta=19.5/27.5 bettina=21.5/27.5 nico=22.5/24.5 tazio=18.5/27.5 oreste=23.5/27.5 eusebio=19.5/24.5
+@ereignis e_kamin wenn=ereignis:e_feranis gibt=lt_hut zu=11.5/16.5
+# Hut ab
+= Hats off
+Kurz darauf sitzt er im Speisesaal am Kamin. Eigentlich sitzt dort ein Berg aus Wolle, und der Berg hat einen Bart.
+= Shortly afterwards he is sitting by the fire in the dining hall. In fact it is a mountain of wool that is sitting there, and the mountain has a beard.
+bettina: Ich hole noch ein Kissen! Und einen Krapfen! Und noch ein Kissen!
+= I'll get another cushion! And a doughnut! And another cushion!
+Neben dem Stuhl steht Eusebio. Aus den Decken kommt eine schmale Hand und reicht den Hut zur Seite. Eusebio hat den Arm schon ausgestreckt. Keiner von beiden hat hingesehen.
+= Eusebio is standing next to the chair. A narrow hand comes out of the blankets and holds the hat out to one side. Eusebio already has his arm ready. Neither of them looked.
+Der Haushofmeister klopft mit dem Stab auf den Boden. Einmal, zweimal. Das dritte Mal kommt viel zu spät.
+= The majordomo raps his staff on the floor. Once, twice. The third rap comes far too late.
+eusebio: Seine … Herr … Herr Feranis. Rosinen.
+= His … Mr … Mr Feranis. Raisins.
++personen feranis=10.5/14.5 oreste=11.5/14.5 bettina=10.5/15.5 tazio=15.5/16.5 fiammetta=14.5/17.5 nico=23.5/22.5 eusebio=11.5/11.5 aurora=28.5/6.5 ginevra=5.5/16.5
+@fakt lt_hut aussage bleibt
+# Ein Hut, ein Arm
+= A hat and an arm
+Herr Feranis hat seinen Hut zur Seite gehalten, ohne hinzusehen. Eusebio hatte den Arm schon da, ohne hinzusehen. So etwas muss man sehr oft geübt haben. Zusammen.
+= Mr Feranis held his hat out to one side without looking. Eusebio already had his arm there without looking. You have to have practised a thing like that very often. Together.
+@neu feranis coat=#4d3b30 skin=#e6c0a2 hair=#cfc9bd hat=none build=normal outfit=suit gender=m clothing=Kniehose,Reiserock,Halstuch,waschblaue-Strümpfe feature=Spitzbart,gescheitelt,ohne-Brille
+# Herr Feranis
+= Mr Feranis
+* Rosinenhändler, Zimmer sieben
+= raisin merchant, room seven
+@umgezogen feranis wenn=ereignis:e_kamin coat=#8a7a5c clothing=Kniehose,Wolldecken,Halstuch,waschblaue-Strümpfe
+@umgezogen feranis wenn=ereignis:e_stab coat=#8a7a5c build=tall feature=Spitzbart,nach-hinten-gebunden,ohne-Brille clothing=Kniehose,Weste,Spitzenkragen,waschblaue-Strümpfe
+
+// ---------------------------------------------------------------- Speisesaal: zwölf Decken und ein Kamin
+
+@gespraech feranis wenn=ereignis:e_kamin,!verhoer:v_feranis
+Er sitzt am Kamin, verschnürt wie ein Paket, das niemand bestellt hat. Unten sehen zwei blaue Füße heraus. Alle paar Minuten bringt ihm jemand noch ein Kissen.
+= He is sitting by the fire, done up like a parcel that nobody ordered. Two blue feet are sticking out at the bottom. Every few minutes somebody brings him another cushion.
+feranis: Man hat mir zwölf Decken gegeben. Ich hatte um keine gebeten.
+= I have been given twelve blankets. I hadn't asked for any.
++thema boot gibt=lt_auster
+# Was ist mit Ihrem Boot passiert?
+= What happened to your boat?
+feranis: Es kippte um. Vor zehn Minuten, gleich dort draußen. Dann war es fort.
+= It turned over. Ten minutes ago, just out there. Then it was gone.
+ich: Wie sah es aus? Nico könnte danach suchen.
+= What did it look like? Nico could look for it.
+feranis: Klein. Gemietet, vom Gasthof. Vorn war eine blaue Auster aufgemalt. Die Wirtin malt selbst. Es hätte auch ein Ohr sein können.
+= Small. Hired, from the inn. There was a blue oyster painted on the front. The landlady does her own painting. It could just as well have been an ear.
++thema fuesse
+# Sind Ihre Füße sehr kalt?
+= Are your feet very cold?
+feranis: Es geht. Blau ist auch nur eine Farbe.
+= They are tolerable. Blue is only a colour, after all.
+Er zieht die Füße unter die Decke. Alle zehn Zehen haben auf dem Boden unterschrieben.
+= He draws his feet in under the blanket. All ten toes have signed their names on the floor.
++thema haus
+# Wie gefällt Ihnen das Haus denn von innen?
+= How do you like the house from the inside?
+feranis: Ich sehe es ja zum ersten Mal.
+= I am seeing it for the first time, of course.
+Sein Blick geht an die Decke, wandert zur Tür und bleibt an der Wand über dem Kamin hängen. Dort ist ein heller Fleck.
+= His eyes go to the ceiling, wander to the door and come to rest on the wall above the fireplace. There is a pale patch there.
+feranis: Da hing ein Bild.
+= There used to be a picture there.
+ich: Woher wissen Sie das?
+= How do you know?
+feranis: Man sieht es am Fleck.
+= You can tell from the patch.
+Das stimmt sogar. Trotzdem hat er zuerst hingesehen und dann erst den Fleck gefunden.
+= That is even true. All the same, he looked there first, and only then did he find the patch.
++thema graf
+# Der Graf ist tot. Hat man es Ihnen gesagt?
+= The Count is dead. Did they tell you?
+feranis: Fünfmal. Jedes Mal hat jemand dabei geweint, und jedes Mal bekam ich eine Decke.
+= Five times. Each time somebody was crying as they told me, and each time I was given a blanket.
+Er sieht ins Feuer.
+= He looks into the fire.
+feranis: Dass so viele Leute weinen. Um einen einzigen.
+= That so many people should weep. Over one single man.
+Es klingt nicht traurig. Es klingt, als hätte er in einer Rechnung einen Fehler entdeckt und wüsste nicht, zu wessen Gunsten.
+= It doesn't sound sad. It sounds as if he had discovered a mistake in a sum and didn't know in whose favour it was.
++thema danke wenn=g_lt_danke gibt=lt_ausrutscher
+# Danke, dass Sie nach mir sehen wollten.
+= Thank you for wanting to look in on me.
+feranis: Sie danken wohl jedem. Sogar jemandem, der nur eine Tür aufhält.
+= You seem to thank everybody. Even somebody who is merely holding a door.
+Es wird warm am Kamin. Dabei ist das Feuer gar nicht größer geworden.
+= It is getting warm by the fire. And yet the flames haven't grown at all.
+ich: Welche Tür?
+= Which door?
+feranis: Irgendeine. Hatschi.
+= Any door. Atishoo.
++thema nicken wenn=g_lt_nicken gibt=lt_ausrutscher
+# Du sagst nichts. Du nickst ihm nur zu.
+= You don't say anything. You just nod to him.
+feranis: Das ist mir das Angenehmste an Ihnen. Sie nicken. Sogar mit einem Krapfen in der Hand.
+= That is what I find most agreeable about you. You nod. Even when you are holding a doughnut.
+Du siehst auf deine Hände. Sie sind leer. Einen Krapfen hattest du vor drei Stunden darin, vor der Tür zum Speisesaal.
+= You look at your hands. They are empty. You were holding a doughnut three hours ago, outside the door of the dining hall.
+ich: Mit welchem Krapfen?
+= Which doughnut?
+feranis: Es war ein Beispiel. Hatschi.
+= It was an example. Atishoo.
++thema wer wenn=g_lt_wer gibt=lt_ausrutscher
+# Wer sind Sie eigentlich, Herr Feranis?
+= Who are you, actually, Mr Feranis?
+feranis: Das fragen Sie wohl jeden. Sogar Leute, die sich gerade den Finger auf den Mund legen.
+= You seem to ask everybody that. Even people who are just putting a finger to their lips.
+Du denkst an eine weiße Maske vor dem Speisesaal. Außer dir und ihr war niemand dort.
+= You think of a white mask outside the dining hall. There was nobody there but the two of you.
+ich: Wer legt sich denn den Finger auf den Mund?
+= And who puts a finger to their lips?
+feranis: Bibliothekare. Hatschi.
+= Librarians. Atishoo.
++thema gesehen wenn=!g_lt_danke,!g_lt_nicken,!g_lt_wer gibt=lt_ausrutscher
+# Haben wir uns heute Abend schon einmal gesehen?
+= Have we already met this evening?
+feranis: Nur von Weitem. Über sieben Spie…
+= Only from a distance. Across seven mirr…
+Er bricht ab. Im Kamin fällt ein Stück Holz um.
+= He breaks off. In the fireplace a log falls over.
+ich: Über sieben was?
+= Across seven what?
+feranis: Stunden. Es ist sieben Stunden her. Auf dem Steg. Hatschi.
+= Hours. It was seven hours ago. On the landing stage. Atishoo.
++thema maske5 wenn=lt_ausrutscher
+# Gefällt Ihnen der Karneval?
+= Do you enjoy carnival?
+feranis: Nein. Alle sagen Du, alle lachen, und am Ende weiß man nicht, wen man gemocht hat.
+= No. Everybody is on first-name terms, everybody laughs, and in the end you don't know whom you liked.
+ich: Haben Sie jemanden gemocht?
+= Did you like anybody?
+Er denkt sehr lange nach. Es ist die erste Frage, bei der er nicht niest.
+= He thinks for a very long time. It is the first question that doesn't make him sneeze.
+feranis: Es gab einmal einen Hund. Es war nicht meiner.
+= There was a dog once. It wasn't mine.
++zeige lt_stufe
+feranis: Ich habe Ihnen das gesagt? Dann habe ich es wohl irgendwo gehört. In Gasthöfen wird viel über Stufen gesprochen.
+= Did I tell you that? Then I must have heard it somewhere. People talk about steps a great deal in inns.
++zeige lt_rosinen
+feranis: Man hat für mich gebacken? Ohne Rosinen? Hier weiß man offenbar mehr über mich, als mir lieb ist.
+= They baked for me? Without raisins? They evidently know more about me here than I care for.
++zeige lt_umhang_da
+Er sieht nicht den Umhang an. Er sieht nach, ob die Falte noch stimmt.
+= He doesn't look at the cloak. He checks whether the crease is still straight.
+feranis: Ein altes Stück. Gut gepflegt.
+= An old piece. Well looked after.
++zeige lt_weisses_haar
+feranis: Viele Leute haben einen Bart. Gehen Sie einmal durch den Dogenpalast.
+= A great many people have beards. Take a walk through the Doge's Palace some time.
++zeige lt_zweiter_schluessel
+Seine Hand geht an die Hosentasche. Sie findet nichts und kommt langsam wieder zurück.
+= His hand goes to his trouser pocket. It finds nothing and slowly comes back again.
+feranis: Ein Schlüssel. Ja. Damit schließt man etwas zu.
+= A key. Yes. One uses it to lock things.
++zeige lt_kinderloewe
+Er sagt lange nichts. Dann sagt er: „Fünf Beine und ein Schwanz.“ Dann sagt er: „Vermutlich.“
+= He says nothing for a long time. Then he says: “Five legs and a tail.” Then he says: “Presumably.”
++zeige lt_onkel
+feranis: Ich gehe nie ins Theater. Man sitzt dort neben Leuten, die lachen.
+= I never go to the theatre. One has to sit next to people who laugh.
++nichts
+feranis: Hatschi.
+= Atishoo.
+feranis: Dazu kann ich nichts sagen. Ich bin nur nass.
+= I can't tell you anything about that. I am merely wet.
+feranis: Wie aufmerksam. Sie fragen immer weiter.
+= How thoughtful. You just keep on asking.
+@fakt lt_auster aussage bleibt
+# Feranis’ Boot
+= Feranis's boat
+Klein und gemietet, sagt er. Vorn war eine blaue Auster aufgemalt, das Zeichen vom Gasthof. Es hätte auch ein Ohr sein können. Vor zehn Minuten sei es umgekippt.
+= Small and hired, he says. A blue oyster was painted on the front, the sign of the inn. It could just as well have been an ear. He says that it turned over ten minutes ago.
+@fakt lt_ausrutscher aussage bleibt
+# Er weiß etwas zu viel
+= He knows a little too much
+Herr Feranis erinnert sich an einen Augenblick, in dem nur du und eine weiße Maske da waren. Danach hat er sofort geniest.
+= Mr Feranis remembers a moment when there was nobody there but you and a white mask. Then he sneezed straight away.
+
+@schluss lt_auster,lt_boot gibt=lt_sein_boot
+Eine blaue Auster, so schlecht gemalt wie ein Ohr. Fiammetta hat sie gesehen: am bunten Pfahl, und dann, wie sie davontrieb. Das war um halb zehn. Vor zehn Minuten konnte dieses Boot nicht mehr umkippen.
+= A blue oyster, painted so badly that it looks like an ear. Fiammetta saw it: at the striped post, and then as it drifted away. That was at half past nine. Ten minutes ago that boat couldn't have turned over any more.
+@fakt lt_sein_boot gedanke bleibt
+# Sein Boot war schon längst fort
+= His boat was long gone
+Es hing seit dem frühen Abend am bunten Pfahl und riss sich los, als die Musik begann. Herr Feranis ist nicht eben erst gekommen. Er kam nur nicht mehr weg.
+= It was tied to the striped post from early evening and tore itself loose when the music began. Mr Feranis hasn't only just arrived. He simply couldn't leave any more.
+
+@stelle teller ort=tafel_1 wenn=ereignis:e_kamin
+# Sein Teller auf der langen Tafel
+= His plate on the long table
+Bettina hat ihm den letzten Krapfen gebracht. Der Krapfen ist fort. Übrig ist, was er nicht wollte.
+= Bettina brought him the last doughnut. The doughnut is gone. What is left is what he didn't want.
++griff rosinen gibt=lt_rosinen_reihe
+# Den Tellerrand ansehen
+= Look at the rim of the plate
+Neun Rosinen, in einer Reihe, alle gleich weit voneinander entfernt. Eine war kleiner als die anderen. Er hat sie ans Ende gelegt, wie bei einer Schulklasse.
+= Nine raisins in a row, each the same distance from the next. One was smaller than the others. He put it at the end, as you would with a class of schoolchildren.
++griff serviette
+# Die Serviette ansehen
+= Look at the napkin
+Sie ist wieder zusammengelegt, Kante auf Kante, mit der sauberen Seite nach außen. Man könnte sie glatt noch einmal ausgeben.
+= It has been folded up again, edge to edge, with the clean side out. You could easily hand it out a second time.
+@fakt lt_rosinen_reihe ding bleibt
+# Neun Rosinen in einer Reihe
+= Nine raisins in a row
+Herr Feranis handelt mit Rosinen. Aber er isst sie nicht. Er pult sie heraus und legt sie der Größe nach auf den Tellerrand.
+= Mr Feranis deals in raisins. But he doesn't eat them. He picks them out and lines them up along the rim of his plate in order of size.
+
+@schluss lt_rosinen_reihe,lt_sieben_rosinen gibt=lt_selber_esser
+Auf der Anrichte im Ballsaal lag heute Abend schon einmal so eine Reihe. Sieben Stück, neben einem halben Soldo. Zwei Leute können Rosinen hassen. Aber nicht so ordentlich.
+= There was a row just like that on the sideboard earlier tonight. Seven of them, next to half a soldo. Two people can hate raisins. But not as neatly as that.
+@fakt lt_selber_esser gedanke bleibt
+# Derselbe Esser
+= The same eater
+Der Neunte im Ballsaal und der Nachbar am Kamin legen ihre Rosinen in dieselbe Reihe. Er war also hier, als um Mitternacht die Masken fielen.
+= The ninth in the ballroom and the neighbour by the fire put their raisins in the same row. So he was here when the masks came off at midnight.
+
+@schluss lt_loch_im_kragen,lt_tuch gibt=lt_gleiches_loch
+Auf dem Steg hat er dir ein großes Schnupftuch geliehen. In der Ecke war ein viereckiges Loch, sauber umgenäht. Zwei Löcher, eine Schere. Und beide Male fehlt ein Name.
+= On the landing stage he lent you a large handkerchief. In one corner there was a square hole, neatly hemmed. Two holes, one pair of scissors. And both times it is a name that is missing.
+@fakt lt_gleiches_loch gedanke bleibt
+# Zweimal dasselbe Loch
+= The same hole twice
+Im Kragen vom alten Umhang und in der Ecke vom Schnupftuch wurden Buchstaben herausgeschnitten, viereckig und mit umgenähtem Rand. Beides gehört demselben Mann. Er wollte nicht heißen, wie er heißt.
+= Letters were cut out of the collar of the old cloak and out of the corner of the handkerchief, square and with hemmed edges. Both of them belong to the same man. He didn't want to be called what he is called.
+
+// ---------------------------------------------------------------- Speisesaal: die anderen
+
+@gespraech oreste wenn=ereignis:e_kamin,!ereignis:e_stab
+Er hält Herrn Feranis zwei Finger an die Nase und sieht dabei zur Decke. So macht er es auch bei Pferden, und die lassen es sich genauso ungern gefallen.
+= He is holding two fingers to Mr Feranis's nose and looking at the ceiling. That is how he does it with horses, and they dislike it just as much.
++thema nase gibt=lt_kein_schnupfen
+# Wie geht es dem Patienten?
+= How is the patient?
+oreste: Hm. Nase kalt. Nase trocken. Beim Pferd heißt das: gesund.
+= Hm. Nose cold. Nose dry. In a horse that means healthy.
+ich: Aber er niest doch.
+= But he keeps sneezing.
+oreste: Er sagt Hatschi. Das ist etwas anderes. Hm. Und er riecht nach Kampfer. Den nimmt man gegen Schnupfen. Oder damit alle denken, man hätte einen.
+= He says atishoo. That is something else. Hm. And he smells of camphor. You take that for a cold. Or to make everybody think you have one.
++thema fuesse
+# Und die blauen Füße?
+= And the blue feet?
+oreste: Hm. So blau waren sie nur einmal, bei einem Schimmel. Der stand im Heidelbeerkuchen.
+= Hm. I have only seen that shade once, on a grey horse. He was standing in a bilberry cake.
+ich: Fallen sie ab?
+= Are they going to drop off?
+oreste: Nein. Ich habe gerieben. Jetzt habe ich auch blaue Hände. Und die Taube.
+= No. I tried rubbing. Now my hands are blue as well. And so is the pigeon.
++thema puls
+# Hat er Fieber?
+= Is he running a temperature?
+oreste: Hm. Puls wie eine Standuhr. So ruhig war heute Abend keiner. Der Mann hat in seinem Leben noch nie gerannt.
+= Hm. Pulse like a grandfather clock. Nobody has been that calm all evening. That man has never run in his life.
+ich: Und heute?
+= And tonight?
+oreste: Heute ist er schnell gegangen.
+= Tonight he walked fast.
++zeige lt_kampfer_rein
+oreste: Hm. Ja. Rein, ohne Minze. Der und das Stück Papier. Dieselbe Flasche, wenn Sie mich fragen. Fragen Sie lieber ein Pferd.
+= Hm. Yes. Pure, without the mint. Him and that piece of paper. The same bottle, if you ask me. You'd do better to ask a horse.
++nichts
+oreste: Hm.
+= Hm.
+oreste: Hm. Dafür ist die Nase nicht zuständig.
+= Hm. That isn't something a nose can tell me.
+@fakt lt_kein_schnupfen aussage bleibt
+# Der Schnupfen ist keiner
+= That is no cold
+Oreste hat ihm an die Nase gefasst. Sie ist kalt und trocken, der Puls geht ruhig. Herr Feranis niest nicht. Er sagt „Hatschi“.
+= Oreste has felt his nose. It is cold and dry, and his pulse is steady. Mr Feranis isn't sneezing. He is saying “atishoo”.
+
+@gespraech bettina wenn=ereignis:e_kamin,!ereignis:e_tuch
+Sie steckt Herrn Feranis die Decke fest, erst links, dann rechts, dann noch einmal links. Er sieht dabei aus, als würde jemand ein Möbelstück an ihm befestigen.
+= She is tucking Mr Feranis in, first on the left, then on the right, then on the left again. He looks as if somebody were fixing a piece of furniture to him.
++thema weint
+# Bettina, weinen Sie?
+= Bettina, are you crying?
+bettina: Nein! Doch! Er hat gesagt, er hat noch nie eine Wärmflasche gehabt! Noch nie! Er ist doch schon ganz alt!
+= No! Yes! He said that he has never had a hot-water bottle! Never! And he's ever so old already!
++thema waesche
+# War im Zuber noch genug Wasser für die Waden?
+= Was there still enough water in the washtub for the calves?
+bettina: Eine Wade fehlt. Die rechte. Sie muss mit ihm hinausgelaufen sein. Aber Waden laufen doch nicht!
+= One of the calves is missing. The right one. It must have run out with him. But calves don't run!
+Sie denkt nach.
+= She thinks about it.
+bettina: Doch. Eigentlich schon.
+= Yes, they do. Actually, they do.
++thema schacht
+# Woher kommt der Wäscheschacht?
+= Where does the laundry chute come from?
+bettina: Der war schon immer da. Ich wollte ja auch mal rutschen. Aber Eusebio hat gesagt, das hat hier zuletzt ein Junge gemacht, und der hat danach drei Tage kein Abendessen bekommen.
+= It's always been there. I wanted to have a go, too. But Eusebio said the last person to do that was a boy, and he got no supper for three days afterwards.
++nichts
+bettina: Entschuldigung, ich kann gerade nicht denken. Ich muss trösten.
+= Sorry, I can't think just now. I have to comfort somebody.
+
+@ereignis e_tuch wenn=thema:bettina_weint gibt=lt_tuch_verschenkt zu=11.5/16.5
+# Ein Schnupftuch
+= A handkerchief
+Bettina schluchzt. Es ist ein sehr nasser Schluchzer, und er trifft Herrn Feranis am Ohr.
+= Bettina gives a sob. It is a very wet sob, and it catches Mr Feranis on the ear.
+feranis: Weint sie meinetwegen?
+= Is she crying on my account?
+ich: Ich glaube, ja.
+= I think so, yes.
+Er sieht sich um, ob jemand anderes gemeint ist. Dann greift er sehr langsam in die Weste und zieht ein großes Schnupftuch heraus. Es ist trocken geblieben, weil es siebenmal gefaltet war.
+= He looks round to see whether she means somebody else. Then, very slowly, he reaches into his waistcoat and pulls out a large handkerchief. It has stayed dry because it was folded seven times.
+Er dreht es um, damit die saubere Seite außen ist, und hält es ihr hin. Am ausgestreckten Arm, als könnte sie beißen.
+= He turns it over so that the clean side is on the outside, and holds it out to her. At arm's length, as if she might bite.
+feranis: Hier. Man benutzt eine Ecke nach der anderen.
+= Here. One uses the corners one after another.
+Bettina putzt sich die Nase. In der ganzen Mitte. Es klingt wie ein kleines Schiff, das heimkommt.
+= Bettina blows her nose. Right in the middle. It sounds like a little ship coming home.
+bettina: Danke! Ich wasche es Ihnen gleich!
+= Thank you! I'll wash it for you straight away!
+feranis: Nein!
+= No!
+Es war das erste laute Wort, das er heute Abend gesagt hat. Alle sehen ihn an, sogar die Taube.
+= It was the first loud word he has said all evening. Everybody looks at him, even the pigeon.
+feranis: Es hat keine Eile. Nicht waschen. Behalten Sie es.
+= There is no hurry. Don't wash it. Keep it.
+bettina: Für immer?
+= For ever?
+Er rechnet kurz. Man sieht es ihm an.
+= He does a quick sum. You can see it in his face.
+feranis: Für immer. Hatschi.
+= For ever. Atishoo.
+Sie faltet es ganz klein und steckt es in die Schürzentasche, gleich neben den Zuckerlöwen. Dann klopft sie zweimal darauf, damit es weiß, wo es ist.
+= She folds it up very small and puts it in the pocket of her apron, right next to the sugar lion. Then she pats it twice so that it knows where it is.
+@fakt lt_tuch_verschenkt ding bleibt
+# Das verschenkte Schnupftuch
+= The handkerchief he gave away
+Herr Feranis hat Bettina sein großes Schnupftuch geschenkt. Sie wollte es waschen, und er hat „Nein“ gerufen, sehr laut. Jetzt steckt es ungewaschen in ihrer Schürzentasche.
+= Mr Feranis has given Bettina his large handkerchief. She wanted to wash it, and he called out “No”, very loudly. Now it is in the pocket of her apron, unwashed.
+
+@gespraech bettina wenn=ereignis:e_tuch,!ereignis:e_stab
+Alle paar Minuten fasst sie in ihre Schürzentasche und sieht nach, ob das Schnupftuch noch da ist. Es ist noch da.
+= Every few minutes she feels in the pocket of her apron to see whether the handkerchief is still there. It is still there.
++thema tuch
+# Darf ich das Schnupftuch einmal sehen?
+= May I have a look at the handkerchief?
+bettina: Nur gucken! Das hat er noch nie gemacht, hat er gesagt. Etwas hergeben.
+= You can look, but don't touch! He said he's never done that before. Given something away.
+Es ist ein großes Tuch aus gutem Leinen. In einer Ecke ist ein viereckiges Loch. In der Mitte ist jetzt Bettina.
+= It is a large square of good linen. In one corner there is a square hole. In the middle there is now a good deal of Bettina.
++thema nett
+# Mögen Sie ihn?
+= Do you like him?
+bettina: Er ist wie ein Krapfen vom Vortag. Den muss man nur noch mal kurz in den Ofen schieben.
+= He's like a doughnut from the day before. You just have to put it back in the oven for a minute.
++nichts
+bettina: Nicht so laut. Ich glaube, er ist fast eingeschlafen. Mit offenen Augen.
+= Not so loud. I think he's nearly asleep. With his eyes open.
+
+@gespraech tazio wenn=ereignis:e_kamin,!ereignis:e_stab
+Er geht um den Kamin herum und betrachtet Herrn Feranis von allen Seiten, wie einen Schrank, den er vielleicht kaufen möchte.
+= He is walking round the fireplace and studying Mr Feranis from all sides, like a wardrobe that he might want to buy.
++thema haltung gibt=lt_haltung
+# Was sehen Sie da?
+= What can you see?
+tazio: Die Füße! Sehen Sie doch! Ein rechter Winkel! Im Sitzen! Unter zwölf Decken! So steht kein Mensch, der mit Rosinen handelt!
+= The feet! Do look! A right angle! Sitting down! Under twelve blankets! Nobody who deals in raisins puts his feet like that!
+ich: Wie steht man denn, wenn man mit Rosinen handelt?
+= How do you put your feet, then, if you deal in raisins?
+tazio: Klebrig.
+= Stickily.
+Er macht es vor. Danach muss er den Fuß mit der Hand wieder geradestellen.
+= He demonstrates. Afterwards he has to straighten his foot with his hand.
+tazio: Wer so sitzt, dem hat man als Kind ein Lineal in den Kragen gesteckt. Ich habe zwölf Jahre lang versucht, das dem Grafen beizubringen. Er hat dabei immer gelacht.
+= Anybody who sits like that had a ruler put down his collar as a child. I spent twelve years trying to teach that to the Count. He always laughed.
++thema wade
+# Ihre rechte Wade ist verschwunden.
+= Your right calf has disappeared.
+tazio: Man hat es mir gesagt. Ich trage es mit Fassung. Und mit einem gefalteten Handtuch.
+= So I have been told. I am bearing it with dignity. And with a folded towel.
++zeige lt_herzog
+Tazio hält das Medaillon neben das Feuer und sieht hin und her.
+= Tazio holds the locket next to the fire and looks from one to the other.
+tazio: Der hier ist jung und kann bestimmt nicht tanzen. Der da ist alt und kann es auch nicht. Mehr sehe ich nicht. Ich sehe Menschen immer nur ab dem Knie.
+= This one is young and certainly can't dance. That one is old and can't either. That's all I can see. I only ever look at people from the knee down.
++nichts
+tazio: Dazu fällt mir keine Figur ein.
+= I can't think of a step for that.
+@fakt lt_haltung aussage bleibt
+# Füße im rechten Winkel
+= Feet at a right angle
+Tazio sieht Menschen immer zuerst auf die Füße. Herr Feranis sitzt unter zwölf Decken so gerade, als steckte ihm ein Lineal im Kragen. So sitzen keine Händler. So sitzen Leute auf Gemälden.
+= Tazio always looks at people's feet first. Under twelve blankets Mr Feranis sits as straight as if there were a ruler down his collar. Merchants don't sit like that. People in paintings sit like that.
+
+@gespraech fiammetta wenn=ereignis:e_kamin,!ereignis:e_stab
+Sie hält ein Maßband in der Hand und hat aufgehört zu reden. Das ist heute noch nicht vorgekommen.
+= She has a tape measure in her hand and has stopped talking. That hasn't happened before tonight.
++thema messen gibt=lt_maske_passt
+# Was haben Sie gemessen?
+= What have you been measuring?
+Sie flüstert. Es ist das erste Mal, dass sie wirklich flüstert, und du verstehst sie fast nicht.
+= She whispers. It is the first time that she has really whispered, and you can hardly make her out.
+fiammetta: Ich wollte ihm eine Maske machen. Zum Trost. Ein trauriges Huhn. Da habe ich sein Gesicht gemessen.
+= I wanted to make him a mask. To cheer him up. A sad hen. So I measured his face.
+ich: Und?
+= And?
+fiammetta: Ich muss keine machen. Ich habe schon eine. Die weiße. Die mit dem spitzen Kinn, die niemand haben wollte. Auf den Fingernagel genau.
+= I don't have to make one. I've already got one. The white one. The one with the pointed chin that nobody wanted. Right down to a fingernail.
++thema kinn
+# Wer hat die weiße Maske bei Ihnen bestellt?
+= Who ordered the white mask from you?
+fiammetta: Der Graf! „Eine mehr, Fiammetta“, hat er gesagt. „Und mach das Kinn schön spitz. Er war immer ein bisschen spitz.“ Ich dachte, er meint die Maske!
+= The Count! “One more, Fiammetta,” he said. “And make the chin nice and pointed. He was always a bit pointed.” I thought he meant the mask!
++thema huhn
+# Bekommt er das traurige Huhn trotzdem?
+= Is he getting the sad hen anyway?
+fiammetta: Natürlich! Es ist ja schon halb fertig! Es sieht ihm sehr ähnlich!
+= Of course! It's already half finished! It looks just like him!
++zeige lt_weisses_haar
+Sie hält das Haar neben Herrn Feranis’ Kinn. Er sieht nach unten. Sie sieht nach oben. Keiner von beiden sagt etwas.
+= She holds the hair next to Mr Feranis's chin. He looks down. She looks up. Neither of them says anything.
+fiammetta: Wächst nach.
+= It'll grow back.
++nichts
+fiammetta: Pst. Ich muss denken. Das mache ich sonst beim Reden!
+= Shh. I have to think. I usually do that while I'm talking!
+@fakt lt_maske_passt aussage bleibt
+# Die weiße Maske passt ihm
+= The white mask fits him
+Fiammetta hat sein Gesicht gemessen. Die neunte Maske passt ihm auf den Fingernagel genau. Der Graf hatte sie selbst bestellt und gesagt, das Kinn müsse schön spitz sein.
+= Fiammetta has measured his face. The ninth mask fits him, right down to a fingernail. The Count ordered it himself and said that the chin had to be nice and pointed.
+
+@gespraech nico wenn=ereignis:e_kamin,!ereignis:e_stab
+Er steht im Wassertor und zählt die Boote. Dann zählt er sie noch einmal, falls sich eines versteckt hat.
+= He is standing at the water gate, counting the boats. Then he counts them again in case one of them is hiding.
++thema gekippt gibt=lt_ein_platsch
+# Ist hier vorhin ein Boot umgekippt?
+= Did a boat turn over here just now?
+nico: Nein.
+= No.
+ich: Sind Sie sicher?
+= Are you sure?
+nico: Ich höre jeden Platscher. Jeden. Ich zähle sie, damit es keiner von mir wird. Heute Nacht gab es einen einzigen großen. Und der war drinnen.
+= I hear every splash. Every single one. I count them so that none of them turns out to be me. There was only one big one tonight. And that one was indoors.
++thema boote
+# Fehlt ein Boot?
+= Is there a boat missing?
+nico: Von unseren keins. Ich habe sie alle festgebunden. Mit neun Knoten. Die krieg ich selber nicht mehr auf.
+= None of ours. I tied them all up. With nine knots. I can't undo them myself any more.
++thema stiefel
+# Haben Sie irgendwo ein Paar Stiefel gesehen?
+= Have you seen a pair of boots anywhere?
+nico: Nein. Aber auf dem Wasser war vorhin etwas. Es schwamm, und obendrauf saß eine Ente. Sie sah zufrieden aus.
+= No. But there was something out on the water before. It was floating, and there was a duck sitting on top of it. She looked pleased.
++zeige lt_boot
+nico: Das bunte Ding mit dem Ohr? Das ist längst in Murano. Da treibt alles hin, was man vermisst.
+= The little thing with the ear? That got to Murano ages ago. Everything you miss drifts there in the end.
++nichts
+nico: Fragen Sie mich das bitte weiter weg vom Rand.
+= Please ask me that a bit further away from the edge.
+@fakt lt_ein_platsch aussage bleibt
+# Nur ein einziger Platscher
+= Just one splash
+Nico zählt jeden Platscher, weil keiner davon er sein soll. Draußen ist heute Nacht nichts umgekippt. Der einzige große Platscher kam aus Bettinas Waschzuber.
+= Nico counts every splash because he doesn't want any of them to be him. Nothing turned over outside tonight. The only big splash came from Bettina's washtub.
+
+@gespraech aurora wenn=ereignis:e_kamin,!ereignis:e_stab
+Sie sitzt am Cembalo und spielt nicht. Der Deckel ist zu. Sie hat trotzdem die Hände darauf, falls doch noch etwas kommt.
+= She is sitting at the harpsichord, not playing. The lid is down. She has her hands on it all the same, in case something comes after all.
++thema schatz gibt=lt_kein_schatz
+# Sie waren gar nicht bei unserem nassen Gast.
+= You haven't been to see our wet guest.
+aurora: Doch, mein Schatz. Ich stand in der Tür. Ich habe Guten Abend gesagt.
+= Yes, I have, my darling. I stood in the doorway. I said good evening.
+ich: Und dann?
+= And then?
+aurora: Dann hatte ich hier zu tun.
+= Then I had things to do in here.
+Du überlegst. Aurora sagt zu jedem „mein Schatz“. Zu dir, zum Doktor, zum Pfau. Einmal auch zu einer Tür, die geklemmt hat.
+= You think about it. Aurora calls everybody “my darling”. You, the doctor, the peacock. Once even a door that was stuck.
+ich: Haben Sie zu ihm auch „mein Schatz“ gesagt?
+= Did you call him “my darling” as well?
+Sie macht den Fächer auf. Dann macht sie ihn wieder zu. Dahinter war niemand mehr, der spielen wollte.
+= She opens her fan. Then she closes it again. There was nobody left behind it who felt like acting.
+aurora: Nein.
+= No.
++thema kennen
+# Kennen Sie Herrn Feranis?
+= Do you know Mr Feranis?
+aurora: Einen Herrn Feranis kenne ich nicht. Das schwöre ich bei meiner Harfe.
+= I don't know any Mr Feranis. I swear it on my harp.
+Das ist ein guter Schwur. Er ist nur sehr genau.
+= That is a good oath. It is just very precise.
++thema versprechen
+# Sie haben jemandem etwas versprochen.
+= You made somebody a promise.
+aurora: Eusebio und ich. Vor sehr langer Zeit. Und der, dem wir es versprochen haben, liegt jetzt in der Bibliothek unter einer Decke mit Löwen.
+= Eusebio and I did. A very long time ago. And the man we made it to is now lying in the library under a blanket with lions on it.
+ich: Gilt es dann noch?
+= Does it still count, then?
+aurora: Dann erst recht, mein Schatz. Er kann uns ja nicht mehr erlauben, es zu brechen.
+= More than ever, my darling. You see, he can't give us leave to break it any more.
++zeige lt_kinderloewe
+aurora: Den kenne ich nicht. Ich kam erst später. Da rutschte hier niemand mehr. Damit haben wir erst wieder angefangen.
+= I don't know that one. I came later. By then nobody was sliding any more. We had to start that up again.
++zeige lt_sein_boot
+aurora: Ein Mann, der nicht mehr fortkann. Das ist entweder eine Tragödie oder eine Komödie, mein Schatz. Es kommt darauf an, wer die Decken bringt.
+= A man who can't get away. That is either a tragedy or a comedy, my darling. It depends on who brings the blankets.
++nichts
+aurora: Bitte, mein Schatz. Heute habe ich schon gesungen. Mehr Wahrheit schaffe ich nicht.
+= Please, my darling. I have already sung tonight. I can't manage any more truth.
+@fakt lt_kein_schatz aussage bleibt
+# Kein „mein Schatz“
+= No “my darling”
+Aurora sagt zu allen „mein Schatz“, sogar zu klemmenden Türen. Zu Herrn Feranis sagt sie es nicht. Sie und Eusebio haben jemandem ein Versprechen gegeben, und der ist jetzt tot.
+= Aurora calls everybody “my darling”, even doors that are stuck. She doesn't say it to Mr Feranis. She and Eusebio made somebody a promise, and that person is now dead.
+
+@gespraech eusebio wenn=ereignis:e_kamin,!lt_tapete_blau
+Er steht hinter Herrn Feranis’ Stuhl, genau einen Schritt links und einen halben zurück. Er hat den Platz gefunden, ohne zu suchen.
+= He is standing behind Mr Feranis's chair, exactly one step to the left and half a step back. He found the spot without looking for it.
++thema kennen
+# Kennen Sie den Mann, Eusebio?
+= Do you know that man, Eusebio?
+eusebio: Der Herr hat sich mir als Herr Feranis vorgestellt.
+= The gentleman introduced himself to me as Mr Feranis.
+ich: Das war nicht die Frage.
+= That wasn't the question.
+eusebio: Nein, Exzellenz. Das war die Antwort.
+= No, Your Excellency. That was the answer.
++thema hut
+# Woher wussten Sie, dass er Ihnen den Hut gibt?
+= How did you know that he was going to hand you his hat?
+eusebio: Ein Hut, Exzellenz, kündigt sich an. Er tropfte.
+= A hat announces itself, Your Excellency. It was dripping.
+ich: Und woher wusste er, dass Sie dort stehen?
+= And how did he know that you were standing there?
+Eusebio nimmt den Stab in die andere Hand. Dann nimmt er ihn wieder zurück.
+= Eusebio moves the staff to his other hand. Then he moves it back again.
+eusebio: Vielleicht tropfe ich auch.
+= Perhaps I drip, too.
++thema stufe
+# Über die dritte Stufe ist er einfach hinweggestiegen.
+= He simply stepped over the third step.
+eusebio: Glück, Exzellenz. Reines Glück. Ein Mann, der nass ist, macht große Schritte. Das weiß man doch. Das steht sogar irgendwo.
+= Luck, Your Excellency. Pure luck. A man who is wet takes big steps. Everybody knows that. It is even written down somewhere.
+Es ist die schlechteste Lüge, die du seit langem gehört hast. Er hat wohl nicht viel Übung.
+= It is the worst lie you have heard in a long time. He probably doesn't get much practice.
++zeige lt_zweiter_schluessel
+Er nimmt den Schlüssel und legt ihn in seine Hand. Dann schließt er die Finger darum, einen nach dem anderen.
+= He takes the key and lays it in his palm. Then he closes his fingers round it, one after another.
+eusebio: Zehn. Da sind sie wieder alle.
+= Ten. Now they are all back again.
++zeige lt_umhang_da
+eusebio: Aufgehängt, Exzellenz? Mit der Falte nach vorn?
+= On its hook, Your Excellency? With the crease to the front?
+Er lächelt, bevor er es verhindern kann.
+= He smiles before he can stop himself.
+eusebio: Das hat aber auch gedauert, bis er das konnte. Bis man das kann, meine ich.
+= It took him long enough to learn that. It takes people long enough, I mean.
++zeige lt_onkel
+eusebio: Der Herr mit den Pantoffeln? Eine Figur, Exzellenz. Reine Erfindung.
+= The gentleman with the slippers? A character, Your Excellency. Pure invention.
+Der Mann am Kamin zieht die blauen Füße ein Stück weiter unter die Decke.
+= The man by the fire draws his blue feet a little further in under the blanket.
++nichts
+eusebio: Darf ich den Herrschaften etwas Holz nachlegen?
+= May I put some more wood on for you?
+
+// ---------------------------------------------------------------- Der Rock am Garderobenständer
+
+@stelle rock ort=speisestaender wenn=ereignis:e_kamin
+# Der Reiserock
+= The travelling coat
+Er hängt über dem Garderobenständer und tropft in eine Suppenschüssel. Von vorn ist er braun. Von hinten ist er eine Landkarte.
+= It is hanging on the coat stand, dripping into a soup tureen. From the front it is brown. From the back it is a map.
++griff ruecken gibt=lt_montagswade
+# Den Rock umdrehen
+= Turn the coat round
+Zwischen den Schultern klebt etwas Weiches, Weißes. Es ist eine Wade. Auf dem Bündchen steht in roter Stickerei: „Montag“.
+= Something soft and white is sticking to it between the shoulder blades. It is a calf. On the cuff it says in red embroidery: “Monday”.
++griff taschen
+# In die Taschen sehen
+= Look in the pockets
+In der linken Tasche ist eine Rechnung über eine Kanne heißes Wasser, zwei Soldi. Darunter steht mit spitzer Feder: „Zu teuer. Kalt geht auch.“ In der rechten Tasche ist die Kälte.
+= In the left-hand pocket there is a bill for a jug of hot water, two soldi. Underneath, in a sharp hand, it says: “Too expensive. Cold will do.” In the right-hand pocket there is the cold.
++griff flecken raetsel=r_rock gibt=lt_waschblau
+# Die Flecken nachmachen
+= Make the stains again
+Oben Lavendel, unten Kanal, am Hals Kampfer. „Er war im Zuber“, sagt Bettina leise. „Er war gar nicht im Kanal. Aber dann ist er ja gar nicht erfroren!“ Sie freut sich wirklich.
+= Lavender at the top, canal at the bottom, camphor at the neck. “He was in the washtub,” says Bettina softly. “He wasn't in the canal at all. But that means he didn't freeze!” She is genuinely pleased.
+@fakt lt_montagswade ding bleibt
+# Tazios Montagswade
+= Tazio's Monday calf
+Sie klebte hinten auf dem Reiserock, zwischen den Schultern. Bettina wäscht die Waden montags, zu Hause im Zuber. Im Kanal schwimmen keine.
+= It was sticking to the back of the travelling coat, between the shoulder blades. Bettina washes the calves on Mondays, at home in the tub. There aren't any in the canal.
+@raetsel r_rock art=handgriff
+# Drei Sorten nass
+= Three kinds of wet
+Mach die Flecken von seinem Rock noch einmal.
+= Make the stains on his coat again.
+? Bettinas Waschwasser ist blau, der Kanal ist grün. Am Kragen ist gar kein Wasser.
+= Bettina's washing water is blue, and the canal is green. There isn't any water on the collar at all.
+? Von oben hat es getropft. Der Saum wurde nur eingetaucht. Und Salbe reibt man.
+= At the top it dripped. The hem was only dipped. And you rub ointment in.
+! Du hältst die drei Tücher neben den Rock. Sie passen. Wer in den Kanal fällt, wird überall grün. Er ist nur am Saum grün, vom Einsteigen.
+= You hold the three cloths next to the coat. They match. If you fall into the canal, you turn green all over. He is only green at the hem, from getting in and out of a boat.
+$ handgriff: "fleckenprobe"
++anfang
+Bettina hat drei Servietten geholt und die Ärmel hochgeschoben. „Flecken kann ich gut“, sagt sie. „Meistens will ich es nur nicht.“
+= Bettina has fetched three napkins and pushed up her sleeves. “I'm good at stains,” she says. “It's just that most of the time I don't mean to be.”
++zeug wasch bild=krug farbe=3F66C4 sorte=saft
+# Waschwasser
+= Washing water
+Lavendel und viel zu viel Waschblau
+= Lavender and far too much laundry blue
++zeug kanal bild=glas farbe=6F8A5C sorte=saft
+# Kanalwasser
+= Canal water
+Grün, und es riecht nach Dienstag
+= Green, and it smells of Tuesday
++zeug kampfer bild=dose farbe=E9DFB8 sorte=creme
+# Kampfersalbe
+= Camphor ointment
+Orestes Dose. Die Augen tränen sofort
+= Oreste's tin. It makes your eyes water at once
++zeug schoko bild=tasse farbe=5A3220 sorte=saft
+# Schokolade
+= Chocolate
+Aus Auroras Tasse, mit drei Löffeln Honig
+= From Aurora's cup, with three spoons of honey
++zeug wachs bild=kerze farbe=D9B04A sorte=wachs
+# Kerzenwachs
+= Candle wax
+Vom Leuchter, noch warm
+= From the candlestick, still warm
++fleck schultern grund=rock teile=wasch:getropft
+# Schultern und Rücken
+= Shoulders and back
+Blau, von oben bis zum Gürtel. So riecht kein Kanal, so riecht ein Wäscheschrank
+= Blue, from the top down to the belt. No canal smells like that. A linen cupboard does
++fleck saum grund=rock teile=kanal:gedrueckt
+# Der Saum
+= The hem
+Grün, aber nur zwei Finger breit. So wird man nass, wenn man aus einem Boot steigt
+= Green, but only two fingers wide. That is how wet you get when you climb out of a boat
++fleck kragen grund=rock teile=kampfer:gerieben
+# Der Kragen
+= The collar
+Eingerieben, mit dem Daumen, jeden Tag ein bisschen mehr
+= Rubbed in, with a thumb, a little more every day
+@fakt lt_waschblau ding bleibt
+# Waschblau auf dem Rücken
+= Laundry blue on his back
+Der Rock von Herrn Feranis ist nass vom Waschwasser aus Bettinas Zuber. Nur der Saum war im Kanal, zwei Finger breit. Er ist nicht aus einem Boot gefallen, sondern durch den Wäscheschacht.
+= Mr Feranis's coat is wet with water from Bettina's washtub. Only the hem was ever in the canal, two fingers deep. He didn't fall out of a boat. He fell down the laundry chute.
+
+@ereignis e_verdacht wenn=raetsel:r_rock,ereignis:e_tuch gibt=lt_verdacht zu=11.5/13.5
+# Unter Nachbarn
+= Between neighbours
+Als du am Kamin vorbeigehst, kommt eine schmale Hand aus den Decken und winkt dich heran. Mit einem Finger. Mehr war offenbar nicht nötig.
+= As you walk past the fireplace a narrow hand comes out of the blankets and beckons to you. With one finger. Evidently no more was needed.
+feranis: Unter Nachbarn. Sie sehen sich das alles sehr genau an.
+= Between neighbours. You are taking a very close look at everything.
+ich: Ich gebe mir Mühe.
+= I do my best.
+feranis: Dann sehen Sie sich die Nichte an.
+= Then take a look at the niece.
+Er spricht leise und ganz freundlich, wie jemand, der auf einen Rechenfehler hinweist.
+= He speaks quietly and quite kindly, like somebody pointing out a mistake in a sum.
+feranis: Sie erbt. Sie hatte Tinte an den Fingern. Sie stand nicht an ihrem Platz, dort stand ein Besen. Und sie schreibt Stücke über einen Onkel, den am Ende keiner vermisst.
+= She inherits. She had ink on her fingers. She wasn't in her place, there was a broom there. And she writes plays about an uncle whom nobody misses in the end.
+ich: Das ist eine Menge.
+= That is quite a lot.
+feranis: Ich zähle nur zusammen.
+= I am merely adding things up.
+Eine Diele knarrt. In der Tür steht Ginevra, mit einem Blatt Papier in der Hand. Sie hat ihm Tee gebracht. Jetzt trägt sie ihn wieder hinaus.
+= A floorboard creaks. Ginevra is standing in the doorway with a sheet of paper in her hand. She was bringing him some tea. Now she carries it out again.
+Du siehst ihr nach. Dann siehst du ihn an.
+= You watch her go. Then you look at him.
+ich: Herr Feranis. Woher wissen Sie das mit dem Besen?
+= Mr Feranis. How do you know about the broom?
+Im Kamin knackt es. Die Taube sieht von ihm zu dir und wieder zurück.
+= Something crackles in the fire. The pigeon looks from him to you and back again.
+feranis: Hatschi.
+= Atishoo.
+@fakt lt_verdacht aussage bleibt
+# Er zeigt auf Ginevra
+= He points at Ginevra
+Erbe, Tinte, Besen, Theaterstück: Herr Feranis hat vier Gründe gegen Ginevra aufgezählt. Vom Besen wissen aber nur Leute, die heute Abend im Haus waren. Er will aber erst nach Mitternacht gekommen sein.
+= Inheritance, ink, broom, play: Mr Feranis has listed four reasons against Ginevra. But only people who were in the house this evening know about the broom. And he says that he only came after midnight.
+
+// ---------------------------------------------------------------- Schreibzimmer: Ginevra auf der Waage
+
+@gespraech ginevra wenn=ereignis:e_kamin,!ereignis:e_verdacht
+Sie hat sich an den Schreibtisch gesetzt und eine frische Feder gespitzt. Auf dem Blatt steht oben: „Ein nasser Mann tritt auf.“
+= She has sat down at the desk and sharpened a fresh quill. At the top of the sheet it says: “Enter a wet man.”
++thema tee
+# Schreiben Sie über unseren Gast?
+= Are you writing about our guest?
+ginevra: Ich versuche es. Aber er sagt so wenig. Bei anderen Leuten schreibe ich mit. Bei ihm muss ich dazuschreiben, was er nicht sagt.
+= I'm trying to. But he says so little. With other people I write down what they say. With him I have to write down what he doesn't say.
++thema gesicht
+# Kommt er Ihnen bekannt vor?
+= Does he look familiar to you?
+Sie sieht auf das Medaillon an ihrem Hals. Dann macht sie es schnell wieder zu.
+= She looks at the locket round her neck. Then she quickly snaps it shut again.
+ginevra: Er sieht aus wie mein Herzog. Ein bisschen. Um das Kinn herum. Aber der ist einundsiebzig und wohnt in Trapezunt.
+= He looks like my duke. A little. Round the chin. But the duke is seventy-one and lives in Trebizond.
++nichts
+ginevra: Einen Augenblick noch. Er ist gerade erst zur Tür herein.
+= Just a moment. He has only just come in through the door.
+
+@gespraech ginevra wenn=ereignis:e_verdacht,!lt_ginevra_frei
+Sie sitzt sehr gerade am Schreibtisch, und vor ihr steht der kalte Tee. Sie hat ein altes Gedicht umgedreht und auf die Rückseite eine Waage gezeichnet.
+= She is sitting very straight at the desk, and in front of her is the cold tea. She has turned over an old poem and drawn a pair of scales on the back.
++thema gehoert
+# Sie haben gehört, was er gesagt hat.
+= You heard what he said.
+ginevra: Es war sehr gut aufgebaut. Vier Punkte, und jeder ein bisschen schwerer als der davor. Ich hätte mich auch verdächtigt.
+= It was very well constructed. Four points, each a little heavier than the one before. I would have suspected me, too.
+Ihre Stimme bleibt dabei ganz ruhig. Nur die Feder zittert.
+= Her voice stays quite calm as she says it. Only the quill is trembling.
++thema waage
+# Was zeichnen Sie da?
+= What are you drawing there?
+ginevra: Mich. Auf der einen Seite sitze ich, auf der anderen liegt alles, was er gesagt hat. Ich bin leider sehr leicht. Das liegt an den Gedichten.
+= Me. I'm sitting on one side, and on the other is everything that he said. I'm afraid I'm very light. It's the poems.
+ich: Darf ich etwas auf Ihre Seite legen?
+= May I put something on your side?
+ginevra: Haben Sie denn etwas?
+= Do you have anything?
++nichts
+ginevra: Das wiegt nichts. Trotzdem danke.
+= That doesn't weigh anything. Thank you all the same.
+
+@stelle waage ort=schreibtisch wenn=thema:ginevra_waage
+# Die Rückseite von einem Gedicht
+= The back of a poem
+Vorn steht ein Gedicht über den Herbst. Hinten sitzt eine kleine Frau mit Feder im Haar auf einer Waage und verliert.
+= On the front there is a poem about autumn. On the back a small woman with a quill in her hair is sitting on a pair of scales, and losing.
++griff waage raetsel=r_waage gibt=lt_ginevra_frei
+# Etwas auf ihre Seite legen
+= Put something on her side
+Ginevra sieht das Blatt lange an. „Links neben Aurora“, sagt sie. „Der Mann mit dem falschen Bart. Ich habe mich immer geärgert, weil er an den traurigen Stellen gelacht hat.“ Dann lacht sie auch, und dann nicht mehr.
+= Ginevra looks at the sheet for a long time. “To the left of Aurora,” she says. “The man with the false beard. I was always so cross because he laughed in the sad places.” Then she laughs, too, and then she doesn't.
+@raetsel r_waage art=handgriff
+# Gegen Ginevra, für Ginevra
+= Against Ginevra, for Ginevra
+Zu jedem Verdacht gibt es etwas, das ihn aufhebt.
+= For every suspicion there is something that cancels it out.
+? Fang mit dem Besen an. Wo war sie, als er für sie dastand?
+= Start with the broom. Where was she while it was standing in for her?
+? Für das Theaterstück brauchst du etwas, das eigentlich erst morgen herauskommen sollte. Aber es ist ja schon nach Mitternacht.
+= For the play you need something that wasn't meant to come out until tomorrow. But then it is already past midnight.
+! „Aurora wollte es Ihnen erst morgen sagen“, sagst du. „Aber es ist jetzt morgen.“
+= “Aurora wasn't going to tell you until tomorrow,” you say. “But it is tomorrow now.”
+$ handgriff: "entlasten"
+$ name: "Ginevra"
+$ figur: "dame"
+$ stil: "palazzo"
++anfang
+Sie hat sich selbst gezeichnet. Mit zu großer Nase, aus Bescheidenheit.
+= She has drawn herself. With too big a nose, out of modesty.
++last erbe was=muenzturm wer=ginevra
+# Erbe
+= Money
+Sie ist die Nichte. Sie erbt alles.
+= She is the niece. She inherits everything.
+! Und seit Montag habe ich geglaubt, ich bekomme gar nichts.
+= And since Monday I thought I was getting nothing at all.
++last tinte was=tintenfass wer=ginevra
+# Tinte
+= Ink
+Sie hatte Tinte an drei Fingern.
+= She had ink on three of her fingers.
+! Die Hand schreibt das Stück. Der Daumen hilft.
+= The hand writes the play. The thumb helps.
++last besen was=besenfigur wer=ginevra
+# Ersatz
+= Stand-in
+An ihrem Platz stand ein Besen.
+= There was a broom in her place.
+! Er hat sich sehr gut gehalten. Besser als ich.
+= It carried itself very well. Better than I did.
++last stueck was=komoedie wer=ginevra
+# Bühne
+= Stage
+In ihrem Stück vermisst keiner den Onkel.
+= In her play nobody misses the uncle.
+! Er wusste es? Die ganze Zeit? Und er ist trotzdem jedes Mal gekommen?
+= He knew? All that time? And he still came to every single one?
++dagegen tinte was=tintentupfer
+# Violette Tinte
+= Violet ink
+Violett schreibt hier nur einer: Topolino.
+= Only one person here writes in violet: Topolino.
++dagegen keks nett=ja was=buchstabenkeks
+# Kekse
+= Biscuits
+Bettina hat ihr Buchstaben gebacken.
+= Bettina has baked letters for her.
+! Ein Keks beweist leider nur, dass jemand einen gern hat.
+= A biscuit only proves that somebody is fond of you, I'm afraid.
++dagegen besen was=stiefel
+# Unter dem Tisch
+= Under the desk
+Sie sah von dort die Stiefel der Sonne.
+= From there she saw the boots of the sun.
++dagegen stueck was=bart
+# Ein falscher Bart
+= A false beard
+Der Graf saß in jeder Premiere und lachte am lautesten.
+= The Count went to every première and laughed the loudest.
++dagegen erbe was=halbblatt
+# Der halbe Zettel
+= The half note
+Darauf steht, sie bekomme keinen Heller.
+= It says that she won't get a penny.
++rest
+Er kannte den Besen.
+= He knew about the broom.
++rest
+Er kannte ihr Stück.
+= He knew her play.
++rest
+Er kannte ihre Finger.
+= He knew her fingers.
++wackelt wer=ginevra
+Vorsicht, da drüben sitze ich.
+= Careful, that is me sitting over there.
+Ich habe seit Jahren nicht mehr geschaukelt.
+= I haven't been on a swing for years.
+@fakt lt_ginevra_frei gedanke bleibt
+# Ginevra war es nicht
+= It wasn't Ginevra
+Zu jedem Grund gegen sie gibt es einen dafür, dass sie es nicht war. Übrig bleibt die Frage, woher Herr Feranis den Besen, das Stück und ihre Finger kennt.
+= For every reason against her there is one to show that it wasn't her. What is left is the question of how Mr Feranis knows about the broom, the play and her fingers.
+
+@gespraech ginevra wenn=lt_ginevra_frei,!ereignis:e_stab
+Sie sitzt noch am Schreibtisch, aber jetzt lehnt sie sich an. Den kalten Tee hat sie selbst getrunken.
+= She is still at the desk, but now she is leaning back. She has drunk the cold tea herself.
++thema zimmer gibt=lt_blaues_zimmer
+# Was hat Herr Feranis vorhin zu Ihnen gesagt?
+= What did Mr Feranis say to you before?
+ginevra: Er war sehr höflich. Ich hätte müde Augen, hat er gesagt. Ich solle mich ein wenig hinlegen, drüben im Blauen Zimmer.
+= He was very polite. He said I had tired eyes. I should lie down for a while, over in the Blue Room.
+ich: Wo ist das Blaue Zimmer?
+= Where is the Blue Room?
+ginevra: Das habe ich ihn auch gefragt. Wir haben keins. Da ist er ganz weiß geworden. Und dann ist mir aufgefallen, wohin er gezeigt hatte.
+= I asked him that, too. We haven't got one. He went quite white. And then I realised where he had been pointing.
+Ihr seht euch um. Das Schreibzimmer ist rot. Es ist sogar sehr rot.
+= You both look round. The writing room is red. In fact it is very red.
++thema onkel
+# Wie war er, wenn er Ihnen vorgelesen hat?
+= What was he like when he read to you?
+ginevra: Er hat immer alle Stimmen gemacht. Den Drachen, den König, die Suppe. Und wenn ich eingeschlafen bin, hat er allein weitergelesen. Er wollte wissen, wie es ausgeht.
+= He always did all the voices. The dragon, the king, the soup. And when I fell asleep he went on reading by himself. He wanted to know how it ended.
++zeige lt_onkel
+ginevra: Herr Feranis hat gefragt, warum der Onkel in meinem Stück so wenig sagt. Ich habe gesagt: Weil ihn nie jemand etwas gefragt hat. Danach war er eine Weile sehr still.
+= Mr Feranis asked why the uncle in my play says so little. I said: because nobody ever asked him anything. After that he was very quiet for a while.
++nichts
+ginevra: Das schreibe ich mir auf. Aber ich weiß es nicht.
+= I'll write that down. But I don't know.
+@fakt lt_blaues_zimmer aussage bleibt
+# Das Blaue Zimmer
+= The Blue Room
+Herr Feranis hat Ginevra geraten, sich im Blauen Zimmer hinzulegen. Er zeigte dabei auf das Schreibzimmer. Das ist rot, seit Ginevra denken kann. Fast so lange jedenfalls.
+= Mr Feranis advised Ginevra to lie down in the Blue Room. As he said it he pointed at the writing room. That has been red for as long as Ginevra can remember. Almost as long, anyway.
+
+@stelle tapete ort=4.5/17.5 wenn=lt_blaues_zimmer
+# Eine lose Ecke
+= A loose corner
+Neben dem Sofa hat sich die Tapete von der Wand gelöst. Darunter ist nicht die Wand. Darunter ist noch eine Tapete.
+= Next to the sofa the wallpaper has come away from the wall. Underneath it isn't the wall. Underneath it is another wallpaper.
++griff ecke raetsel=r_tapete gibt=lt_tapete_blau
+# An der Ecke ziehen
+= Pull at the corner
+Ihr steht beide davor. Blau, mit goldenen Sternen. Und am Rand hat jemand mit Bleistift ein Kind gemessen. Jedes Jahr am selben Tag, und jedes Jahr hat er ein Zeugnis danebengeschrieben.
+= You both stand in front of it. Blue, with golden stars. And at the edge somebody has measured a child in pencil. Every year on the same day, and every year he wrote a mark next to it.
+@raetsel r_tapete art=handgriff
+# Dreißig Jahre Wand
+= Thirty years of wall
+Häng an jede Tapete die passende Erinnerung und zieh sie ab.
+= Pin the right memory to each wallpaper, then peel it off.
+? Die Jahreszahl steht am Rand. Ginevra war zwei, als sie in dieses Haus kam. Das war fünfunddreißig.
+= The year is printed at the edge. Ginevra was two when she came to this house. That was in thirty-five.
+? Je bunter die Tapete, desto kleiner war Ginevra.
+= The brighter the wallpaper, the smaller Ginevra was.
+! „Mich hat er auch gemessen“, sagt Ginevra. „An der Küchentür. Daneben steht jedes Mal: schon wieder größer, bravo.“
+= “He measured me, too,” says Ginevra. “On the kitchen door. Next to it every time it says: taller again, bravo.”
+$ handgriff: "tapete"
+$ wer: "ginevra"
++anfang
+Nur zu. Unter der hier war schon eine andere, als ich klein war.
+= Go ahead. There was already a different one under this when I was small.
++schicht damast muster=damast jahr=1762
+# Aurora sagt, eine Dichterin braucht Blumen, die nicht welken.
+= Aurora says a poet needs flowers that don't wither.
+Zwei Jahre alt. Die Tinte da unten ist von mir.
+= Two years old. The ink down there is mine.
++schicht streifen muster=streifen jahr=1756
+# Ich war verliebt, und er trug immer Streifen.
+= I was in love, and he always wore stripes.
+Er hieß Marco und roch nach Fisch. Die Tapete hielt länger.
+= His name was Marco and he smelled of fish. The wallpaper lasted longer.
++schicht punkte muster=punkte jahr=1745
+# Ich hatte die Masern. Wir haben gezählt, wer mehr hat.
+= I had the measles. We counted who had more.
+Die Wand hat gewonnen. Er hat ihr gratuliert.
+= The wall won. He congratulated it.
++schicht schiffe muster=schiffe jahr=1741
+# Ich wollte zur See. Schon vor Murano war ihm schlecht.
+= I wanted to go to sea. He felt sick before we got to Murano.
+Er hat bis zuletzt behauptet, es sei der Fisch gewesen.
+= To the very end he maintained that it was the fish.
++schicht papageien muster=papageien jahr=1737
+# Ich habe jeden Morgen jeden einzeln begrüßt.
+= Every morning I said hello to each of them.
+Guten Morgen, Alfonso. Du bist ja immer noch da.
+= Good morning, Alfonso. So you are still here.
++schicht blau muster=sterne
+Die kenne ich nicht. Die war vor mir da.
+= I don't know this one. It was here before me.
++uebrig
+# Den Drachen durfte ich selbst an die Wand malen.
+= I was allowed to paint the dragon on the wall myself.
+! Das war im Flur. Er ist dort noch, hinter dem Schirmständer.
+= That was in the corridor. It is still there, behind the umbrella stand.
++marke hoch=0.2
+fünf Jahre, zu klein
+= five years, too small
++marke hoch=0.36
+sechs Jahre, zu klein
+= six years, too small
++marke hoch=0.54
+acht Jahre, zu klein
+= eight years, too small
++marke hoch=0.76
+zwölf Jahre, genügt
+= twelve years, will do
++falsch
+Nein, da war ich älter. Oder kleiner. Jedenfalls war ich es nicht.
+= No, I was older then. Or smaller. In any case that wasn't me.
++falsch
+Dazu passt die nicht. Sehen Sie auf das Jahr am Rand.
+= That doesn't match. Look at the year at the edge.
++gerissen
+Langsam. Sie ist älter als Bettina.
+= Gently. It is older than Bettina.
+@fakt lt_tapete_blau ding bleibt
+# Unter fünf Tapeten: blau
+= Under five wallpapers: blue
+Das rote Schreibzimmer war einmal blau, mit goldenen Sternen. Am Rand wurde ein Kind gemessen. „Fünf Jahre, zu klein.“ „Zwölf Jahre, genügt.“ Seit siebenundzwanzig Jahren hat das niemand mehr gesehen.
+= The red writing room was once blue, with golden stars. At the edge a child was measured. “Five years, too small.” “Twelve years, will do.” Nobody has seen that for twenty-seven years.
+
+@schluss lt_tapete_blau,lt_kinderloewe gibt=lt_kennt_haus
+Ein Löwe unten im Schacht, wo nur ein Sechsjähriger hinkommt. Striche an einer blauen Wand. In diesem Haus ist vor Ginevra schon einmal ein Kind groß geworden. Schnell und allein.
+= A lion low down in the chute, where only a six-year-old can reach. Pencil marks on a blue wall. Before Ginevra, another child grew up in this house. Fast, and alone.
+@fakt lt_kennt_haus gedanke bleibt
+# Das Kind vor Ginevra
+= The child before Ginevra
+Hier wohnte einmal ein Junge. Er ritzte Löwen in den Wäscheschacht und musste jedes Jahr größer sein, als er war. Er kannte jede Stufe und jede Diele. Herr Feranis kennt sie auch.
+= A boy used to live here. He carved lions in the laundry chute and every year he had to be taller than he was. He knew every step and every floorboard. Mr Feranis knows them, too.
+
+@gespraech eusebio wenn=lt_tapete_blau,!ereignis:e_stab
+Er steht noch immer hinter dem Stuhl. Als er deine Schritte hört, richtet er sich auf, als wüsste er, was du in der Hand hast.
+= He is still standing behind the chair. When he hears your footsteps he straightens up as if he knew what you were holding.
++thema blau gibt=lt_nordzimmer
+# Das Schreibzimmer war früher blau.
+= The writing room used to be blue.
+Er schweigt so lange, dass du die Stundenkerze in der Bibliothek zu hören glaubst.
+= He says nothing for so long that you think you can hear the hour candle in the library.
+eusebio: Das Blaue Zimmer. Das hat dreißig Jahre lang keiner mehr gesagt.
+= The Blue Room. Nobody has said that for thirty years.
+ich: Wer hat darin gewohnt?
+= Who lived in it?
+eusebio: Ein Kind, Exzellenz. Es musste sehr schnell groß werden. Es hatte ein Bett, einen Tisch und eine Rechenmaschine. Im Winter durfte ich heizen, aber nur bis zur Tür.
+= A child, Your Excellency. He had to grow up very fast. He had a bed, a table and an abacus. In winter I was allowed to light the fire, but only as far as the door.
+ich: Und wie ging es dem Kind?
+= And how was the child?
+eusebio: Das hat nie jemand gefragt. Ich leider auch nicht. Ich habe gefragt, ob es noch etwas wünscht. Das ist nicht dasselbe.
+= Nobody ever asked. I am sorry to say that I didn't, either. I asked whether he required anything else. That isn't the same.
++thema marmelade
+# Hat es wenigstens einmal etwas angestellt?
+= Did he ever get up to anything, at least?
+eusebio: Einmal ist es durch den Wäscheschacht gerutscht. Man hörte es bis in die Küche. Es hat dabei gelacht.
+= Once he slid down the laundry chute. You could hear it as far as the kitchen. He was laughing as he went.
+Er räuspert sich.
+= He clears his throat.
+eusebio: Drei Tage kein Abendessen. Danach hat es nicht mehr gelacht. Ich habe Marmelade gebracht.
+= No supper for three days. After that he didn't laugh any more. I brought him jam.
++zeige lt_kennt_haus
+eusebio: Fragen Sie nicht mich, Exzellenz. Fragen Sie den Herrn am Kamin. Ich habe es versprochen. Er nicht.
+= Don't ask me, Your Excellency. Ask the gentleman by the fire. I made a promise. He didn't.
++nichts
+eusebio: Bitte, Exzellenz. Er sitzt drei Schritte vor uns und hört ausgezeichnet. Das hat er immer.
+= Please, Your Excellency. He is sitting three paces in front of us, and his hearing is excellent. It always was.
+@fakt lt_nordzimmer aussage bleibt
+# Wer im Blauen Zimmer wohnte
+= Who lived in the Blue Room
+Ein Kind mit einem Bett, einem Tisch und einer Rechenmaschine. Einmal ist es durch den Wäscheschacht gerutscht und hat gelacht. Dafür gab es drei Tage kein Abendessen. Eusebio brachte Marmelade.
+= A child with a bed, a table and an abacus. Once he slid down the laundry chute and laughed. For that he got no supper for three days. Eusebio brought him jam.
+
+// ---------------------------------------------------------------- Die Befragung
+
+@verhoer v_feranis person=feranis wenn=lt_sein_boot,raetsel:r_rock,lt_tapete_blau,lt_ausrutscher,lt_ginevra_frei gibt=lt_gerutscht geduld=5
+# Zwölf Decken und drei Lügen
+= Twelve blankets and three lies
++runde
+? Sein Boot hing schon sehr lange an einem bunten Pfahl. Bis es keine Lust mehr hatte.
+= His boat was tied to a striped post for a very long time. Until it had had enough.
+Du ziehst dir einen Stuhl an den Kamin. Herr Feranis sieht den Stuhl an, dann dich. Er setzt sich noch gerader hin, falls das möglich ist.
+= You pull a chair up to the fire. Mr Feranis looks at the chair, then at you. He sits up even straighter, if that is possible.
+feranis: Ich kam vor Kurzem. Ich wollte nur nach Ihnen sehen. Dann kippte das Boot. Mehr gibt es nicht zu erzählen.
+= I arrived a short while ago. I only wanted to look in on you. Then the boat turned over. There is nothing more to tell.
+++satz
+# Ich konnte nicht schlafen.
+= I couldn't sleep.
+> feranis: Das Kissen war weich. Ich hatte ein härteres bestellt. Man hat gelacht.
+= The pillow was soft. I had ordered a harder one. They laughed.
+++satz bricht=lt_sein_boot
+# Bis Mitternacht war ich im Gasthof.
+= Until midnight I was at the inn.
+> feranis: In Zimmer sieben. Es ist klein und hat ein Fenster. Mehr braucht ein Zimmer nicht.
+= In room seven. It is small and has a window. A room needs no more than that.
+! „Ihr Boot nicht“, sagst du. „Es hing seit dem frühen Abend am bunten Pfahl. Um halb zehn riss es sich los und fuhr ohne Sie nach Murano.“ Er denkt nach. „Dann schuldet mir die Wirtin Geld“, sagt er.
+= “Your boat wasn't,” you say. “It was tied to the striped post from early evening. At half past nine it tore itself loose and went to Murano without you.” He considers this. “Then the landlady owes me money,” he says.
+++satz
+# Ich bin nur ein Nachbar, der es gut meint.
+= I am only a neighbour who means well.
+> feranis: Man klopft und fragt, ob alles in Ordnung ist. So macht man das wohl. Ich habe es gelesen.
+= One knocks and asks whether everything is all right. That is how it is done, I believe. I have read about it.
++falsch
+feranis: Das ist ein Gegenstand. Es ist kein Einwand.
+= That is an object. It is not an objection.
++falsch
+feranis: Hatschi. Bitte weiter.
+= Atishoo. Do go on.
++abbruch
+Er schließt die Augen und zählt leise von hundert rückwärts, in Siebenerschritten. Als er bei zwei ist, macht er sie wieder auf. „Es geht jetzt“, sagt er.
+= He closes his eyes and quietly counts back from a hundred in sevens. When he gets to two he opens them again. “I am ready now,” he says.
++ende
+feranis: Gut. Ich war etwas früher hier. Ich bin um das Haus herumgefahren. Man darf ein Haus doch ansehen.
+= Very well. I was here a little earlier. I went round the house by boat. Surely one is allowed to look at a house.
++runde
+? Der Kanal ist grün. Er ist blau.
+= The canal is green. He is blue.
+feranis: Dabei bin ich ins Wasser gefallen. Das sieht man ja. Ich tropfe.
+= While I was doing so I fell into the water. As you can see. I am dripping.
+++satz
+# Das Wasser war sehr kalt.
+= The water was very cold.
+> feranis: Ausgesprochen kalt. Ich hätte wärmeres erwartet. Bei dem Aufwand.
+= Decidedly cold. I would have expected it to be warmer. Considering all the trouble they had gone to.
+++satz
+# Die Stiefel habe ich dabei verloren.
+= I lost my boots in the process.
+> feranis: Gute Stiefel. Mit Eisen am Absatz, damit sie länger halten. Es waren meine einzigen.
+= Good boots. With iron on the heels, so that they last longer. They were my only pair.
+++satz bricht=lt_waschblau
+# Ich lag im Kanal, bis zum Hals.
+= I was in the canal up to my neck.
+> feranis: Man hört dann nichts mehr. Es ist eigentlich ganz angenehm.
+= One can't hear anything then. It is really quite agreeable.
+! Du legst Tazios Wade auf den Tisch. Sie ist noch feucht und ein kleines bisschen blau. „Die schwimmt in keinem Kanal“, sagst du. „Die schwimmt montags in Bettinas Zuber. Und um eins ist jemand hineingerutscht.“ Herr Feranis betrachtet die Wade. Lange. „Ich hatte mich schon gefragt, was das ist“, sagt er.
+= You put Tazio's calf on the table. It is still damp and a tiny bit blue. “You won't find one of these in a canal,” you say. “On Mondays you'll find one in Bettina's washtub. And at one o'clock somebody slid into it.” Mr Feranis studies the calf. For a long time. “I had been wondering what that was,” he says.
++falsch
+feranis: Sie sind gründlich. Es führt nur nirgendwohin.
+= You are thorough. It simply doesn't lead anywhere.
++falsch
+feranis: Das macht mich nicht trockener und nicht nasser.
+= That makes me neither drier nor wetter.
++abbruch
+Er zieht eine Decke über den Kopf. Darunter ist es eine Weile still. Dann kommt er wieder heraus, ordentlich gekämmt.
+= He pulls a blanket over his head. For a while there is silence underneath it. Then he comes out again with his hair neatly combed.
++ende
+feranis: Ich bin gerutscht. Es ging sehr schnell. Beim ersten Mal kam es mir länger vor.
+= I slid. It went very quickly. It seemed longer the first time.
+ich: Beim ersten Mal?
+= The first time?
+feranis: Hatschi.
+= Atishoo.
++runde
+? Ein Zimmer kann nur blau nennen, wer es blau gekannt hat.
+= Only somebody who knew a room when it was blue can call it blue.
+feranis: Man verläuft sich leicht in einem fremden Haus. Eine Tür, eine Klappe, und schon liegt man in der Wäsche.
+= It is easy to lose one's way in a strange house. A door, a flap, and before one knows it one is lying in the laundry.
+++satz
+# Ich habe nichts mitgenommen.
+= I haven't taken anything.
+> feranis: Sehen Sie nach. In meinen Taschen ist nur Wasser. Leider.
+= Look for yourself. There is nothing in my pockets but water. Unfortunately.
+++satz bricht=lt_tapete_blau
+# In diesem Haus war ich noch nie.
+= I have never been in this house before.
+> feranis: Es ist sehr laut hier. Und rosa. Und überall steht etwas zu essen. Daran würde ich mich erinnern.
+= It is very loud here. And pink. And there is food standing about everywhere. I would remember that.
+! „Sie haben Ginevra zum Ausruhen ins Blaue Zimmer geschickt“, sagst du. „Es ist blau. Unter fünf Tapeten. Zuletzt hat es jemand so gesehen, bevor Ginevra lesen konnte. ‚Fünf Jahre, zu klein‘ steht an der Wand.“ Im Kamin fällt ein Scheit um. Niemand sagt „Hatschi“.
+= “You sent Ginevra to rest in the Blue Room,” you say. “It is blue. Under five wallpapers. The last time anybody saw it like that, Ginevra couldn't read yet. ‘Five years, too small,’ it says on the wall.” In the fireplace a log falls over. Nobody says “atishoo”.
+++satz
+# Die Leute hier kenne ich alle nicht.
+= I don't know any of the people here.
+> feranis: Sie haben mir ihre Namen gesagt. Alle auf einmal. Einer hat mir den Puls gefühlt und einer die Hand gestreichelt.
+= They told me their names. All at the same time. One of them felt my pulse and one of them stroked my hand.
++falsch
+feranis: Nein. Suchen Sie weiter. Ich habe Zeit. Man lässt mich ja nicht fort.
+= No. Keep looking. I have time. After all, they won't let me leave.
++falsch
+feranis: Das haben Sie mir schon einmal gezeigt. Oder ich habe schon einmal weggesehen.
+= You have shown me that before. Or else I have looked away before.
++abbruch
+Bettina kommt mit einer dreizehnten Decke. Danach ist er so gut verpackt, dass er nicht sprechen kann. Du wickelst ihn wieder ein Stück aus und fängst noch einmal an.
+= Bettina arrives with a thirteenth blanket. After that he is so well wrapped up that he can't speak. You unwrap him a little and start again.
++ende
+Er antwortet nicht. Er sieht an dir vorbei, durch die offene Tür. Dahinter liegt der Gang zum Schreibzimmer.
+= He doesn't answer. He looks past you, through the open door. Beyond it lies the way to the writing room.
+feranis: Sieben.
+= Seven.
+ich: Was heißt sieben?
+= What do you mean, seven?
+feranis: Den Strich mit sieben Jahren gibt es nicht. In dem Jahr hat man es vergessen.
+= There is no mark for seven years. That year they forgot.
+@fakt lt_gerutscht aussage bleibt
+# Zweimal gerutscht
+= Twice down the chute
+Herr Feranis war seit dem frühen Abend hier. Er ist durch den Wäscheschacht geflohen, und das war nicht sein erstes Mal. Er weiß, welcher Strich an der blauen Wand fehlt.
+= Mr Feranis has been here since early evening. He escaped down the laundry chute, and it wasn't his first time. He knows which mark is missing from the blue wall.
+
+@ereignis e_stab wenn=verhoer:v_feranis gibt=lt_leone zu=11.5/13.5
+# Der Stab
+= The staff
+Er steht auf. Er macht es ohne Hände, in einem einzigen Zug, und zwölf Decken rutschen gleichzeitig zu Boden.
+= He stands up. He does it without using his hands, in a single movement, and twelve blankets slide to the floor at the same time.
+Du hattest ihn kleiner in Erinnerung. Auf dem Steg war er ein nasser Kaufmann. Jetzt ist er einen halben Kopf größer und hat keinen Schnupfen mehr.
+= You remembered him as being shorter. On the landing stage he was a wet merchant. Now he is half a head taller and no longer has a cold.
+feranis: Das Blaue Zimmer liegt nach Norden. Im Winter war morgens Eis im Waschkrug. Es hieß, das härtet ab.
+= The Blue Room faces north. In winter there was ice in the washing jug in the mornings. They said that it toughens you up.
+Es wird so still, dass man die Taube blinzeln hört.
+= It goes so quiet that you can hear the pigeon blink.
+feranis: Es stimmt. Es härtet ab.
+= It is true. It does.
+Da fällt etwas um. Es ist lang, aus schwarzem Holz, und es hat einen silbernen Knauf. In achtundvierzig Jahren ist es noch nie umgefallen.
+= Then something falls over. It is long, made of black wood, and has a silver knob. In forty-eight years it has never fallen over before.
+Der Mann in den blauen Strümpfen bückt sich. Er hebt den Stab auf und hält ihn Eusebio hin, mit dem Knauf voran.
+= The man in the blue stockings bends down. He picks up the staff and holds it out to Eusebio, knob first.
+Eusebio klopft. Dreimal. Diesmal stimmt der Takt.
+= Eusebio raps the floor. Three times. This time the beat is right.
+eusebio: Seine Erlaucht. Graf Leone Serafin.
+= His lordship. Count Leone Serafin.
+Niemand bewegt sich. In der Tür steht Ginevra mit einer frischen Tasse Tee.
+= Nobody moves. Ginevra is standing in the doorway with a fresh cup of tea.
+ginevra: Eusebio. Der Graf ist tot.
+= Eusebio. The Count is dead.
+eusebio: Ja, Fräulein Ginevra. Das auch.
+= Yes, Miss Ginevra. That, too.
++personen ginevra=13.5/13.5 aurora=14.5/13.5 nico=15.5/17.5
++wahl
+# Alle sehen den Mann in den blauen Strümpfen an. Dann sehen alle dich an. Was tust du?
+= Everybody looks at the man in the blue stockings. Then everybody looks at you. What do you do?
+++option verbeugen gibt=g_lt_leone_verbeugt
+# Du verbeugst dich.
+= You bow.
+Er verbeugt sich zurück. Es ist eine vollkommene Verbeugung, ohne Schwung und ohne Freude. Du hast sie heute Abend schon einmal gesehen, am Ende von sieben Spiegeln.
+= He bows back. It is a perfect bow, without a flourish and without any joy. You have seen it once before tonight, at the far end of seven mirrors.
+++option decke gibt=g_lt_leone_decke
+# Du hebst eine Decke auf und gibst sie ihm.
+= You pick up a blanket and give it to him.
+Er will sagen, dass er keine braucht. Er hat den Mund schon offen. Dann nimmt er sie. „Wie aufmerksam“, sagt er, und es klingt zum ersten Mal, als meinte er es.
+= He is about to say that he doesn't need one. His mouth is already open. Then he takes it. “How thoughtful,” he says, and for the first time it sounds as if he meant it.
+++option sitzen gibt=g_lt_leone_sitzen
+# Du bleibst sitzen und schreibst mit.
+= You stay where you are and take notes.
+„Sie stehen nicht auf“, stellt er fest. „Ich schreibe“, sagst du. „Wie schreibt man Erlaucht?“ Er sagt es dir. Es scheint ihn noch nie jemand etwas gefragt zu haben, der dabei saß.
+= “You aren't standing up,” he observes. “I'm writing,” you say. “How do you spell lordship?” He tells you. It seems that nobody has ever asked him anything while sitting down.
+@fakt lt_leone aussage bleibt
+# Graf Leone Serafin
+= Count Leone Serafin
+So hat Eusebio Herrn Feranis angekündigt, mit drei Schlägen. Der Graf liegt tot in der Bibliothek, und der Graf steht in blauen Strümpfen am Kamin. Eusebio lügt sehr schlecht. Das hier war keine Lüge.
+= That is how Eusebio announced Mr Feranis, with three raps of his staff. The Count is lying dead in the library, and the Count is standing by the fire in blue stockings. Eusebio is a very bad liar. This was not a lie.
+
+// ---------------------------------------------------------------- Danach: noch schnell ein Wort
+
+@gespraech feranis wenn=ereignis:e_stab
+Er ist stehen geblieben, sehr gerade, und sieht zu, wie Ginevras Tee kalt wird. Er hat ihn nicht angerührt. Er hat nur die Untertasse so gedreht, dass der Löffel parallel liegt.
+= He has remained standing, very straight, and is watching Ginevra's tea go cold. He hasn't touched it. He has only turned the saucer so that the spoon lies parallel.
++thema bibliothek
+# Wer liegt dann in der Bibliothek?
+= Then who is lying in the library?
+feranis: Fragen Sie die, die geweint haben. Sie wissen es offenbar besser als ich.
+= Ask the people who cried. They evidently know better than I do.
++thema rosinen
+# Und die Rosinen?
+= And the raisins?
+feranis: Man muss mit irgendetwas handeln. Ich habe genommen, was ich nicht mag. Dann isst man nicht so viel davon.
+= One has to deal in something. I chose something I don't like. That way one doesn't eat so much of it.
++nichts
+feranis: Nach zwei Uhr rede ich nie über Geschäfte.
+= I never discuss business after two o'clock.
+
+@gespraech eusebio wenn=ereignis:e_stab
+Er hält den Stab mit beiden Händen fest. Der Knauf ist noch warm, und zwar von einer anderen Hand als seiner.
+= He is holding the staff with both hands. The knob is still warm, and from a hand that isn't his.
++thema zwei
+# Eusebio, es gibt zwei Grafen?
+= Eusebio, there are two Counts?
+eusebio: Nacheinander, Exzellenz. Meistens nacheinander.
+= One after the other, Your Excellency. Mostly one after the other.
++nichts
+eusebio: Gleich, Exzellenz. Ich muss mich nur einen Augenblick setzen. Das habe ich im Dienst noch nie getan.
+= In a moment, Your Excellency. I just have to sit down for a minute. I have never done that on duty.
+
+@gespraech ginevra wenn=ereignis:e_stab
+Sie hat das Medaillon aufgemacht und hält es neben den Mann am Kamin. Dann hält sie den Daumen über den Bart, den sie selbst gemalt hat.
+= She has opened the locket and is holding it up next to the man by the fire. Then she puts her thumb over the beard that she painted on herself.
++thema vorgelesen
+# Ginevra?
+= Ginevra?
+ginevra: Wenn das der Graf ist, wer hat mir dann vorgelesen?
+= If that is the Count, then who used to read to me?
++nichts
+ginevra: Nicht jetzt. Bitte. Ich weiß gerade nicht einmal, wie ich heiße.
+= Not now. Please. Just at the moment I don't even know what my name is.
+
+@gespraech aurora wenn=ereignis:e_stab
+Sie steht neben Ginevra und hält deren andere Hand. Zum ersten Mal heute Abend sieht sie so alt aus, wie sie ist. Es steht ihr sehr gut.
+= She is standing next to Ginevra, holding her other hand. For the first time tonight she looks as old as she is. It suits her very well.
++thema erzaehlen
+# Jetzt müssen Sie es erzählen.
+= Now you will have to tell us.
+aurora: Ja, mein Schatz. Aber nicht im Stehen. So eine Geschichte braucht Stühle. Und Bettina soll noch etwas backen.
+= Yes, my darling. But not standing up. A story like that needs chairs. And Bettina had better bake something else.
++nichts
+aurora: Gleich, mein Schatz. Erst atmen, dann das Rezitativ.
+= In a moment, my darling. First breathe, then the recitative.
+
+@gespraech bettina wenn=ereignis:e_stab
+Sie hält ein Tablett und weiß nicht, wem sie es jetzt anbieten soll.
+= She is holding a tray and doesn't know whom to offer it to now.
++thema graf
+# Was denken Sie?
+= What are you thinking?
+bettina: Dass er dann ja nach Hause gekommen ist. Und keiner hat ihm die Tür aufgemacht.
+= That means he came home, then. And nobody opened the door for him.
++nichts
+bettina: Ich backe jetzt was. Dann geht es immer.
+= I'm going to bake something. That always helps.
+
+@gespraech tazio wenn=ereignis:e_stab
+Er steht im rechten Winkel und weint ein wenig. Beides gleichzeitig können nur sehr gute Tänzer.
+= He is standing at a right angle, crying a little. Only very good dancers can do both at once.
++thema recht
+# Sie hatten recht mit den Füßen.
+= You were right about the feet.
+tazio: Zwölf Jahre lang habe ich den falschen Grafen gerade gebogen! Dabei war er schon richtig!
+= For twelve years I've been straightening the wrong Count! And he was all right as he was!
++nichts
+tazio: Heute keine Figuren mehr.
+= No more steps tonight.
+
+@gespraech fiammetta wenn=ereignis:e_stab
+Sie hat das traurige Huhn in der Hand und schaut von ihm zu dem Mann am Kamin.
+= She has the sad hen in her hand and is looking from it to the man by the fire.
++thema huhn_echt
+# Geben Sie es ihm noch?
+= Are you still going to give it to him?
+fiammetta: Einem echten Grafen? Ein Huhn? Jetzt erst recht!
+= A hen? To a real Count? Now more than ever!
++nichts
+fiammetta: Ich sage nichts! Ich platze, aber ich sage nichts!
+= I'm not saying anything! I'm bursting, but I'm not saying anything!
+
+@gespraech nico wenn=ereignis:e_stab
+Er hat sich hinter Tazio gestellt und hält sich an dessen Weste fest, wie an einem Geländer.
+= He has taken up a position behind Tazio and is holding on to his waistcoat as if it were a railing.
++thema ruhig
+# Geht es Ihnen gut?
+= Are you all right?
+nico: Ich habe schon gedacht, das Wasser wäre heute das Schlimmste.
+= And there was I thinking the water would be the worst thing tonight.
++nichts
+nico: Ich halte mich hier nur kurz fest.
+= I'm just holding on here for a minute.
+
+@gespraech oreste wenn=ereignis:e_stab
+Er legt die zwölf Decken wieder zusammen, eine nach der anderen. Die Taube sitzt auf dem Stapel und passt auf.
+= He is folding up the twelve blankets again, one after another. The pigeon is sitting on the pile, keeping watch.
++thema zwei
+# Was sagt der Arzt?
+= What does the doctor say?
+oreste: Hm. Beide echt. Der eine war krank und hat gelacht. Der andere ist gesund und niest. Hm. Pferde sind einfacher.
+= Hm. Both of them genuine. One was ill and laughed. The other is healthy and sneezes. Hm. Horses are simpler.
++nichts
+oreste: Hm. Morgen.
+= Hm. Tomorrow.
+
+// ---------------------------------------------------------------- Dinge im Haus
+
+@ding gang_leuchter wenn=ereignis:e_hinterher
+Der Luftzug hat auch diese Kerze ausgeblasen. Danach hat er offenbar noch den Docht gerade gebogen.
+= The draught blew out this candle, too. Afterwards it evidently straightened the wick as well.
+@ding wandspiegel_1
+Du siehst müde aus. Hinter dir ist niemand. Du siehst trotzdem noch einmal hin, und dann noch einmal.
+= You look tired. There is nobody behind you. You look again all the same, and then once more.
+@ding ballbank
+Hier haben sieben Leute im Kreis gesessen. Auf jedem Platz liegen Krümel. Auf Orestes Platz liegt außerdem ein sehr kleines Ei.
+= Seven people were sitting in a circle here. There are crumbs on every seat. On Oreste's seat there is also a very small egg.
+@ding hallenkiste
+Trockene Handtücher, ein ganzer Berg. Obendrauf ist ein Abdruck, als wäre dort jemand gelandet, der keinen Zuber wollte.
+= Dry towels, a whole mountain of them. There is a dent on top, as if somebody had landed there who didn't want a washtub.
+@ding schiffslaterne
+Jemand hat ihr einen Zettel umgehängt: „Bitte anlassen. Er findet sonst nicht heim.“ Der Zettel ist sehr alt. Die Schrift ist von Eusebio.
+= Somebody has hung a note on it: “Please leave this on. Otherwise he won't find his way home.” The note is very old. The handwriting is Eusebio's.
+@ding speisekamin
+Das Feuer ist jetzt so groß, dass sich sogar die Suppenlöffel strecken. Vor dem Gitter trocknen zwei Strümpfe. Sie färben auf den Boden ab.
+= The fire is now so big that even the soup spoons are stretching themselves. Two stockings are drying in front of the grate. They are staining the floor.
+@ding grafenstuhl
+Der Stuhl des Grafen. Niemand hat Herrn Feranis gesagt, dass er sich dort nicht hinsetzen soll. Er hat trotzdem einen anderen genommen, nachdem er diesen sehr lange angesehen hatte.
+= The Count's chair. Nobody told Mr Feranis not to sit there. He took a different one all the same, after looking at this one for a very long time.
+@ding schreibregal
+Alle Stücke von Topolino, sauber gebunden. Neben jedem steckt eine Eintrittskarte. Es sind immer zwei Plätze nebeneinander.
+= All of Topolino's plays, neatly bound. There is a ticket tucked in next to each one. It is always for two seats side by side.
+@ding cembalo
+Der Deckel ist zu. Drinnen summt noch ein sehr hohes C und findet den Ausgang nicht.
+= The lid is down. Inside, a very high C is still humming and can't find its way out.
+@ding steglaterne
+Sie leuchtet auf ein Stück Steg, das ein wenig blauer ist als der Rest. Man könnte meinen, hier hätte der Himmel gesessen.
+= It is shining on a patch of the landing stage that is slightly bluer than the rest. You might think the sky had been sitting here.
+
+@bericht wenn=ereignis:e_stab gibt=g_lt_maske6
+# Innen in der sechsten Maske
+= Inside the sixth mask
+Der Neunte war mein Nachbar, Zimmer {sieben}. Sein Boot war schon seit halb zehn {fort}.
+= The ninth was my neighbour, room {sieben}. His boat had been {fort} since half past nine.
+Nass ist er vom {zuber}, und durch den Schacht rutschte er heute {zweiten}.
+= He is wet from the {zuber}, and tonight he went down the chute {zweiten}.
+Er wollte, dass ich {ginevra} verdächtige. Dabei hat er den {besen} erwähnt, von dem er nichts wissen konnte.
+= He wanted me to suspect {ginevra}. In doing so he mentioned the {besen}, which he couldn't have known about.
+Unter fünf Tapeten ist das Schreibzimmer {blau}. Eusebio nennt ihn {leone}.
+= Under five wallpapers the writing room is {blau}. Eusebio calls him {leone}.
+? Es riecht nach Lavendel, und eine Wade schwimmt darin.
+= It smells of lavender, and there is a calf floating in it.
+? Der Stab hat dreimal geklopft. Was hat Eusebio danach gesagt?
+= The staff rapped three times. What did Eusebio say after that?
++liste nummern sieben=1 zweiten=2
+- Nummer sieben
+= number seven
+- zum zweiten Mal
+= for the second time
+- Nummer dreißig
+= number thirty
+- zum ersten Mal
+= for the first time
++liste zustand fort=1 blau=2
+- schon weg
+= long gone
+- ganz blau
+= quite blue
+- frisch gestrichen
+= freshly painted
+- richtig rot
+= properly red
++liste orte zuber=1
+- Waschzuber her
+= washtub
+- Kanal her
+= canal
+- Regen her
+= rain
++liste leute ginevra=1 leone=2
+- Ginevra
+= Ginevra
+- Graf Leone
+= Count Leone
+- Topolino
+= Topolino
+- Oreste
+= Oreste
++liste sachen besen=1
+- alten Besen
+= old broom
+- letzten Krapfen
+= last doughnut
+- lauten Pfau
+= noisy peacock
+
+@abspann
+Es ist halb drei. Die sechste Maske hängt an der Wand. Im Speisesaal sitzen neun Leute um einen Kamin, und keiner weiß, wo er hinsehen soll.
+= It is half past two. The sixth mask is hanging on the wall. In the dining hall nine people are sitting round a fire, and none of them knows where to look.
+Eusebio geht mit einer Kerze von Leuchter zu Leuchter und macht das Licht wieder an. Er braucht es nicht. Er macht es für die anderen.
+= Eusebio is going from candlestick to candlestick with a taper, lighting them again. He doesn't need them. He is doing it for the others.
+Vor dem Mann in den blauen Strümpfen bleibt er stehen.
+= He stops in front of the man in the blue stockings.
+„Eusebio“, sagt der Mann. „Sie sind alt geworden.“
+= “Eusebio,” says the man. “You have grown old.”
+„Ja, Erlaucht“, sagt Eusebio. „Das kommt vom Dableiben.“
+= “Yes, my lord,” says Eusebio. “That comes of staying.”

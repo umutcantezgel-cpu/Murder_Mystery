@@ -61,6 +61,7 @@ const _offen = Umbau('becken', weg: _plane, feld: _feld, art: Delfinbecken.offen
 const _sturm = [('badeente', 18.4, 22.8), ('treibgut', 17.8, 23.6)];
 
 const _besenecke = (26, 8, 1, 1);
+const _besenvorhang = Umbau.moebel('vorhang', feld: _besenecke, gestalt: 'pal_vorhang', typ: 'cabinet', name: ('Vorhang', 'Curtain'));
 const _besendame = Umbau.moebel('besendame', feld: _besenecke, gestalt: 'pal_besendame', typ: 'cabinet', name: ('Besen im Umhang', 'Broom in a cloak'));
 
 /// Kapitel → was dort anders ist als im Plan der Akte.
@@ -75,7 +76,8 @@ const umbauten = <String, List<Umbau>>{
   'abendfrieden_08': [Umbau('eis', feld: _feld, art: Delfinbecken.eis)],
   'maskenball_03': [_besendame],
   'maskenball_04': [_besendame, Umbau.moebel('besen_fort', ab: 'ereignis:e_besen', feld: _besenecke, gestalt: 'pal_vorhang', typ: 'cabinet', name: ('Vorhang', 'Curtain'))],
-  'maskenball_05': [Umbau.moebel('vorhang', feld: _besenecke, gestalt: 'pal_vorhang', typ: 'cabinet', name: ('Vorhang', 'Curtain'))],
+  'maskenball_05': [_besenvorhang],
+  'maskenball_06': [_besenvorhang],
 };
 
 /// Was im Kapitel [id] gerade gilt.

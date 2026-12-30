@@ -18,11 +18,18 @@ import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'funde.dart';
 import 'kapitel.dart';
+import 'stand.dart';
 
 /// Wer im Kapitel spricht: Name, Rolle und Bild.
 typedef Sprecher = ({String name, String rolle, LookDef look});
 
 Sprecher sprecherAus(NeuePerson n) => (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look));
+
+/// [wer] mit [s], wie er nach allem aussieht, was bis jetzt geschah: nass, in Decken, ohne Mantel.
+Sprecher umgezogen(ErmittlungsStand stand, String wer, Sprecher s) {
+  final u = stand.kapitel.umgezogen.where((u) => u.wer == wer && gilt(u.wenn, stand.weiss)).lastOrNull;
+  return u == null ? s : (name: s.name, rolle: u.titel ?? s.rolle, look: LookDef.fromJson({...s.look.toJson(), ...u.look}));
+}
 
 /// Wer im Kapitel [k] unter der Kennung [wer] auftritt.
 Sprecher? sprecherIn(Kapitel k, PartyDaten daten, String wer) {

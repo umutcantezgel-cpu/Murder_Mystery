@@ -107,6 +107,7 @@ class FigurRig {
       _arm(c, p, 1, hinten: false);
     }
     if (!ghost && a.gewand.zier.contains(Zier.stola)) _stola(c, p);
+    if (!ghost && a.gewand.zier.contains(Zier.wolldecken)) _wolldecken(c, p);
     if (p.hocke > 0) {
       c.restore();
       c.translate(p.vorX * 5.5 * p.hocke, p.sinken + (p.hueftY - p.schulterY) * _Pose._stauchen * p.hocke + math.max(0, p.vorY) * 1.6 * p.hocke);

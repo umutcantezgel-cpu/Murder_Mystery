@@ -41,6 +41,14 @@ Text, eine Zeile je Absatz.
 * Scherenschneiderin auf Reisen
 = travelling silhouette artist
 ```
+Zieht sich jemand mitten im Kapitel um, steht das in einem eigenen Block. Er nennt nur, was sich ändert, und gilt für neue Leute wie für die der Akte; treffen mehrere zu, zählt der letzte. Mit `* ` steht auch etwas anderes unter dem Namen. Die Kleidung gilt auf der Karte und im Gespräch ab der ersten Zeile des Ereignisses.
+```
+@umgezogen feranis wenn=ereignis:e_stab hat=none clothing=Kniehose,Weste,waschblaue-Strümpfe
+* Steht jetzt gerade
+= Standing up straight now
+```
+Wörter, die der Zeichner aus `clothing=` liest, stehen in `lib/game/scene/gewand.dart` und `zier.dart` (etwa `Wolldecken`, `blaue Strümpfe` ohne Schuhe).
+
 Personen, die hier nicht stehen, sind nicht da.
 
 ```

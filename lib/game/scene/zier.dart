@@ -47,6 +47,7 @@ enum Zier {
   halsmaske,
   schnabelmaske,
   gesichtsmaske,
+  wolldecken,
   federputz,
   schreibfeder,
   faecher,
@@ -119,6 +120,7 @@ class Merkmale {
     (RegExp(r'maske an einem band um den hals'), Zier.halsmaske),
     (RegExp(r'schnabelmaske'), Zier.schnabelmaske),
     (RegExp(r'gesichtsmaske'), Zier.gesichtsmaske),
+    (RegExp(r'wolldecken'), Zier.wolldecken),
     (RegExp(r'perücke[^.]*\bfedern\b'), Zier.federputz),
     (RegExp(r'haarnadeln wie schreibfedern'), Zier.schreibfeder),
     (RegExp(r'fächer aus'), Zier.faecher),
@@ -145,7 +147,7 @@ class Merkmale {
                       : null,
       hat(r'rotstift') ? const Color(0xFFC23A32) : hat(r'kuli|kugelschreiber') ? const Color(0xFF2E5FA8) : hat(r'schraubenzieher') ? const Color(0xFFE05A2A) : const Color(0xFFE0B23C),
       hat(r'kopfhörer[^,.;]* um den hals'),
-      hat(r'ohne brille')
+      hat(r'ohne[ -]brille')
           ? false
           : hat(r'(?<!sonnen|schutz)brille(?! an einer kette)|kneifer')
               ? true
@@ -167,7 +169,7 @@ class Merkmale {
                   ? 'locken'
                   : hat(r'lange,?( \w+)* haare|haare bis zur schulter')
                       ? 'lang'
-                      : hat(r'zurückgekämmt|nach hinten gebunden')
+                      : hat(r'zurückgekämmt|nach[ -]hinten[ -]gebunden')
                           ? 'zurueck'
                           : hat(r'gescheitelt')
                               ? 'seitenscheitel'

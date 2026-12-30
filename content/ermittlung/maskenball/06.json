@@ -1,0 +1,4377 @@
+{
+ "format": "ermittlung/1",
+ "id": "maskenball_06",
+ "akte": "maskenball",
+ "nr": 6,
+ "titel": "Der Neunte",
+ "untertitel": "Acht Leute jagen einen neunten durch die Wand. Am Ende finden sie nur deinen Nachbarn. Er ist nass, und er hat sehr blaue Füße.",
+ "minuten": 90,
+ "start": [
+  15.5,
+  6.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "lt_boot",
+  "lt_stufe",
+  "lt_tuch",
+  "lt_nachbar",
+  "lt_rosinen",
+  "lt_sieben_rosinen",
+  "lt_kampfer_rein",
+  "lt_elf",
+  "lt_passt",
+  "lt_keiner",
+  "lt_erwartet",
+  "lt_dritte_stufe",
+  "lt_onkel",
+  "lt_halb_ginevra",
+  "lt_unterm_tisch"
+ ],
+ "nimmt": [
+  "lt_neunte",
+  "lt_samt",
+  "lt_knuell",
+  "lt_herzog",
+  "lt_topolino",
+  "lt_westen"
+ ],
+ "vorspann": [
+  "Es ist kurz nach halb eins. Im Ballsaal sitzen lauter Leute, die endlich wissen, dass es keiner von ihnen war.",
+  "Nur Eusebio sitzt nicht. Er hat ein Ohr an der Wand und eine Hand in der Luft. Das heißt: Bitte jetzt nicht atmen.",
+  "Sieben Leute hören sofort damit auf. Du auch."
+ ],
+ "abspann": [
+  "Es ist halb drei. Die sechste Maske hängt an der Wand. Im Speisesaal sitzen neun Leute um einen Kamin, und keiner weiß, wo er hinsehen soll.",
+  "Eusebio geht mit einer Kerze von Leuchter zu Leuchter und macht das Licht wieder an. Er braucht es nicht. Er macht es für die anderen.",
+  "Vor dem Mann in den blauen Strümpfen bleibt er stehen.",
+  "„Eusebio“, sagt der Mann. „Sie sind alt geworden.“",
+  "„Ja, Erlaucht“, sagt Eusebio. „Das kommt vom Dableiben.“"
+ ],
+ "neue": [
+  {
+   "id": "feranis",
+   "name": "Herr Feranis",
+   "titel": "Rosinenhändler, Zimmer sieben",
+   "look": {
+    "coat": "#4d3b30",
+    "skin": "#e6c0a2",
+    "hair": "#cfc9bd",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Kniehose,Reiserock,Halstuch,waschblaue-Strümpfe",
+    "feature": "Spitzbart,gescheitelt,ohne-Brille"
+   }
+  }
+ ],
+ "umgezogen": [
+  {
+   "wer": "feranis",
+   "wenn": [
+    "ereignis:e_kamin"
+   ],
+   "look": {
+    "coat": "#8a7a5c",
+    "clothing": "Kniehose,Wolldecken,Halstuch,waschblaue-Strümpfe"
+   }
+  },
+  {
+   "wer": "feranis",
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "look": {
+    "coat": "#8a7a5c",
+    "build": "tall",
+    "feature": "Spitzbart,nach-hinten-gebunden,ohne-Brille",
+    "clothing": "Kniehose,Weste,Spitzenkragen,waschblaue-Strümpfe"
+   }
+  }
+ ],
+ "personen": {
+  "tazio": [
+   17.5,
+   6.5
+  ],
+  "fiammetta": [
+   16.5,
+   5.5
+  ],
+  "nico": [
+   17.5,
+   4.5
+  ],
+  "ginevra": [
+   20.5,
+   6.5
+  ],
+  "bettina": [
+   22.5,
+   5.5
+  ],
+  "oreste": [
+   20.5,
+   4.5
+  ],
+  "aurora": [
+   22.5,
+   6.5
+  ],
+  "eusebio": [
+   14.5,
+   5.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "lt_weg_in_der_wand",
+   "titel": "Er kennt den Weg in der Wand",
+   "text": "Gang, Bibliothek, Kammer, Zuckerlager, Wäsche. Er geht ohne Licht durch das halbe Haus und stößt nirgends an. So geht man nur, wo man einmal klein war.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_umhang_da",
+   "titel": "Umhang elf am Haken",
+   "text": "Der Fremde hat ihn auf der Flucht ausgezogen und ordentlich aufgehängt, mit der Falte nach vorn. Die weiße Maske hängt darüber. Dann ist er durch den Wäscheschacht gerutscht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_loch_im_kragen",
+   "titel": "Ein Loch im Kragen",
+   "text": "Innen im alten Umhang standen Buchstaben. Jemand hat sie herausgeschnitten, viereckig und sehr sauber, und dann den Rand umgenäht. Wer so etwas umnäht, wirft nie etwas weg.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_weisses_haar",
+   "titel": "Ein weißes Barthaar",
+   "text": "Es hing innen in der neunten Maske, unten am Kinn. In diesem Haus trägt niemand einen Bart. Tazio hat es versucht, aber es kam nichts.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_kinderloewe",
+   "titel": "Ein Löwe mit sechs Beinen",
+   "text": "Er ist unten in den Rahmen vom Wäscheschacht geritzt, wo nur ein Kind hinkommt. Das Holz ist sehr alt und der Schnitt auch. Hier ist früher schon einmal jemand gerutscht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_blaue_spur",
+   "titel": "Eine blaue Spur in Strümpfen",
+   "text": "Sie führt vom Waschzuber zur Pforte. Auf der dritten Stufe ist kein Abdruck. Er ist darübergestiegen, nass, im Dunkeln und in Eile.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_zweiter_schluessel",
+   "titel": "Der zweite Schlüssel zur Pforte",
+   "text": "Seit dreißig Jahren war er verlegt. Jetzt steckte er außen im Schloss und ist blank wie neu. So blank wird Eisen nur in einer Hosentasche.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_hut",
+   "titel": "Ein Hut, ein Arm",
+   "text": "Herr Feranis hat seinen Hut zur Seite gehalten, ohne hinzusehen. Eusebio hatte den Arm schon da, ohne hinzusehen. So etwas muss man sehr oft geübt haben. Zusammen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_auster",
+   "titel": "Feranis’ Boot",
+   "text": "Klein und gemietet, sagt er. Vorn war eine blaue Auster aufgemalt, das Zeichen vom Gasthof. Es hätte auch ein Ohr sein können. Vor zehn Minuten sei es umgekippt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_ausrutscher",
+   "titel": "Er weiß etwas zu viel",
+   "text": "Herr Feranis erinnert sich an einen Augenblick, in dem nur du und eine weiße Maske da waren. Danach hat er sofort geniest.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_sein_boot",
+   "titel": "Sein Boot war schon längst fort",
+   "text": "Es hing seit dem frühen Abend am bunten Pfahl und riss sich los, als die Musik begann. Herr Feranis ist nicht eben erst gekommen. Er kam nur nicht mehr weg.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_rosinen_reihe",
+   "titel": "Neun Rosinen in einer Reihe",
+   "text": "Herr Feranis handelt mit Rosinen. Aber er isst sie nicht. Er pult sie heraus und legt sie der Größe nach auf den Tellerrand.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_selber_esser",
+   "titel": "Derselbe Esser",
+   "text": "Der Neunte im Ballsaal und der Nachbar am Kamin legen ihre Rosinen in dieselbe Reihe. Er war also hier, als um Mitternacht die Masken fielen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_gleiches_loch",
+   "titel": "Zweimal dasselbe Loch",
+   "text": "Im Kragen vom alten Umhang und in der Ecke vom Schnupftuch wurden Buchstaben herausgeschnitten, viereckig und mit umgenähtem Rand. Beides gehört demselben Mann. Er wollte nicht heißen, wie er heißt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_kein_schnupfen",
+   "titel": "Der Schnupfen ist keiner",
+   "text": "Oreste hat ihm an die Nase gefasst. Sie ist kalt und trocken, der Puls geht ruhig. Herr Feranis niest nicht. Er sagt „Hatschi“.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_tuch_verschenkt",
+   "titel": "Das verschenkte Schnupftuch",
+   "text": "Herr Feranis hat Bettina sein großes Schnupftuch geschenkt. Sie wollte es waschen, und er hat „Nein“ gerufen, sehr laut. Jetzt steckt es ungewaschen in ihrer Schürzentasche.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_haltung",
+   "titel": "Füße im rechten Winkel",
+   "text": "Tazio sieht Menschen immer zuerst auf die Füße. Herr Feranis sitzt unter zwölf Decken so gerade, als steckte ihm ein Lineal im Kragen. So sitzen keine Händler. So sitzen Leute auf Gemälden.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_maske_passt",
+   "titel": "Die weiße Maske passt ihm",
+   "text": "Fiammetta hat sein Gesicht gemessen. Die neunte Maske passt ihm auf den Fingernagel genau. Der Graf hatte sie selbst bestellt und gesagt, das Kinn müsse schön spitz sein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_ein_platsch",
+   "titel": "Nur ein einziger Platscher",
+   "text": "Nico zählt jeden Platscher, weil keiner davon er sein soll. Draußen ist heute Nacht nichts umgekippt. Der einzige große Platscher kam aus Bettinas Waschzuber.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_kein_schatz",
+   "titel": "Kein „mein Schatz“",
+   "text": "Aurora sagt zu allen „mein Schatz“, sogar zu klemmenden Türen. Zu Herrn Feranis sagt sie es nicht. Sie und Eusebio haben jemandem ein Versprechen gegeben, und der ist jetzt tot.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_montagswade",
+   "titel": "Tazios Montagswade",
+   "text": "Sie klebte hinten auf dem Reiserock, zwischen den Schultern. Bettina wäscht die Waden montags, zu Hause im Zuber. Im Kanal schwimmen keine.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_waschblau",
+   "titel": "Waschblau auf dem Rücken",
+   "text": "Der Rock von Herrn Feranis ist nass vom Waschwasser aus Bettinas Zuber. Nur der Saum war im Kanal, zwei Finger breit. Er ist nicht aus einem Boot gefallen, sondern durch den Wäscheschacht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_verdacht",
+   "titel": "Er zeigt auf Ginevra",
+   "text": "Erbe, Tinte, Besen, Theaterstück: Herr Feranis hat vier Gründe gegen Ginevra aufgezählt. Vom Besen wissen aber nur Leute, die heute Abend im Haus waren. Er will aber erst nach Mitternacht gekommen sein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_ginevra_frei",
+   "titel": "Ginevra war es nicht",
+   "text": "Zu jedem Grund gegen sie gibt es einen dafür, dass sie es nicht war. Übrig bleibt die Frage, woher Herr Feranis den Besen, das Stück und ihre Finger kennt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_blaues_zimmer",
+   "titel": "Das Blaue Zimmer",
+   "text": "Herr Feranis hat Ginevra geraten, sich im Blauen Zimmer hinzulegen. Er zeigte dabei auf das Schreibzimmer. Das ist rot, seit Ginevra denken kann. Fast so lange jedenfalls.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_tapete_blau",
+   "titel": "Unter fünf Tapeten: blau",
+   "text": "Das rote Schreibzimmer war einmal blau, mit goldenen Sternen. Am Rand wurde ein Kind gemessen. „Fünf Jahre, zu klein.“ „Zwölf Jahre, genügt.“ Seit siebenundzwanzig Jahren hat das niemand mehr gesehen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_kennt_haus",
+   "titel": "Das Kind vor Ginevra",
+   "text": "Hier wohnte einmal ein Junge. Er ritzte Löwen in den Wäscheschacht und musste jedes Jahr größer sein, als er war. Er kannte jede Stufe und jede Diele. Herr Feranis kennt sie auch.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_nordzimmer",
+   "titel": "Wer im Blauen Zimmer wohnte",
+   "text": "Ein Kind mit einem Bett, einem Tisch und einer Rechenmaschine. Einmal ist es durch den Wäscheschacht gerutscht und hat gelacht. Dafür gab es drei Tage kein Abendessen. Eusebio brachte Marmelade.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_gerutscht",
+   "titel": "Zweimal gerutscht",
+   "text": "Herr Feranis war seit dem frühen Abend hier. Er ist durch den Wäscheschacht geflohen, und das war nicht sein erstes Mal. Er weiß, welcher Strich an der blauen Wand fehlt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_leone",
+   "titel": "Graf Leone Serafin",
+   "text": "So hat Eusebio Herrn Feranis angekündigt, mit drei Schlägen. Der Graf liegt tot in der Bibliothek, und der Graf steht in blauen Strümpfen am Kamin. Eusebio lügt sehr schlecht. Das hier war keine Lüge.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "wand",
+   "ort": [
+    13.5,
+    4.5
+   ],
+   "titel": "Die Wand neben der Spiegeltür",
+   "text": [
+    "Dahinter liegt der Dienergang, und dahinter liegt noch viel mehr. Die Tapete ist an einer Stelle ganz blank, genau auf der Höhe von Eusebios Ohr."
+   ],
+   "wenn": [
+    "!raetsel:r_wand"
+   ],
+   "handgriffe": [
+    {
+     "id": "ohr",
+     "text": "Das Ohr danebenlegen",
+     "zeilen": [
+      "„Haben Sie es auch gehört?“, fragt Eusebio. „Er ist nirgends angestoßen. Dabei steht da überall etwas. Ich stoße dort jeden Tag an.“"
+     ],
+     "gibt": [
+      "lt_weg_in_der_wand"
+     ],
+     "raetsel": "r_wand"
+    }
+   ]
+  },
+  {
+   "id": "dunkel",
+   "ort": [
+    11.5,
+    3.5
+   ],
+   "titel": "Der Dienergang, ohne Licht",
+   "text": [
+    "Es ist so dunkel, dass du mit offenen Augen nichts siehst und mit geschlossenen auch nicht. Von überall her hört man Leute, die leise sind."
+   ],
+   "wenn": [
+    "ereignis:e_hinterher",
+    "!raetsel:r_kuh"
+   ],
+   "handgriffe": [
+    {
+     "id": "tasten",
+     "text": "Dich vorwärtstasten",
+     "zeilen": [
+      "Fünf Freunde hast du gefangen. Du stellst sie hintereinander an die Wand, damit sie nicht noch einmal helfen."
+     ],
+     "raetsel": "r_kuh"
+    }
+   ]
+  },
+  {
+   "id": "haken",
+   "ort": "gang_haken",
+   "titel": "Umhang elf, ohne Inhalt",
+   "text": [
+    "Schwarz mit rotem Futter. Er hängt so gerade, als käme gleich jemand vorbei, um nachzusehen."
+   ],
+   "wenn": [
+    "ereignis:e_platsch"
+   ],
+   "handgriffe": [
+    {
+     "id": "kragen",
+     "text": "Den Kragen von innen ansehen",
+     "zeilen": [
+      "Im Futter waren einmal zwei Buchstaben eingestickt. Jetzt ist dort ein Loch. Es ist viereckig, mit vielen sehr kleinen Schnitten herausgeschnitten, und danach hat jemand den Rand umgenäht."
+     ],
+     "gibt": [
+      "lt_loch_im_kragen"
+     ]
+    },
+    {
+     "id": "maske",
+     "text": "Die weiße Maske umdrehen",
+     "zeilen": [
+      "Innen ist der Gips am Kinn ganz abgescheuert. Dort hängt ein einzelnes Haar. Es ist weiß, kurz und hat sich noch nie im Leben gelockt."
+     ],
+     "gibt": [
+      "lt_weisses_haar"
+     ]
+    },
+    {
+     "id": "riechen",
+     "text": "Am Samt riechen",
+     "zeilen": [
+      "Kampfer, und darunter eine Truhe, die sehr lange zu war. Und ganz oben, wo die Schultern sind, ein bisschen Krapfen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schacht",
+   "ort": "gang_kiste",
+   "titel": "Der Wäscheschacht",
+   "text": [
+    "Hinter der Kiste ist eine Klappe in der Wand, gerade so breit wie zwei Kissen. Sie schwingt noch."
+   ],
+   "wenn": [
+    "ereignis:e_platsch"
+   ],
+   "handgriffe": [
+    {
+     "id": "rahmen",
+     "text": "Den Rahmen abtasten",
+     "zeilen": [
+      "Ganz unten hat jemand mit einem Messer einen kleinen Löwen ins Holz geritzt. Er hat zu viele Beine und einen sehr guten Schwanz. Das ist die Höhe, in die man kommt, wenn man sechs ist."
+     ],
+     "gibt": [
+      "lt_kinderloewe"
+     ]
+    },
+    {
+     "id": "rufen",
+     "text": "Hinunterrufen",
+     "zeilen": [
+      "„Hallo?“, rufst du. „Hallo?“, ruft von unten Fiammetta. Sie klingt, als hätte sie ihn gefunden. Dann merkt ihr es beide."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zuber",
+   "ort": [
+    20.5,
+    23.5
+   ],
+   "titel": "Bettinas Waschzuber",
+   "text": [
+    "Auf dem Wasser schwimmt Schaum, und auf dem Schaum schwimmt eine einzelne Wade."
+   ],
+   "wenn": [
+    "ereignis:e_halle"
+   ],
+   "handgriffe": [
+    {
+     "id": "wade",
+     "text": "Die Wade herausfischen",
+     "zeilen": [
+      "Sie ist aus weißer Wolle und jetzt auch ein wenig blau. Es ist die linke. Die rechte ist nicht im Zuber, nicht daneben und nicht darunter."
+     ]
+    },
+    {
+     "id": "blau",
+     "text": "Den Finger ins Wasser stecken",
+     "zeilen": [
+      "Es riecht nach Lavendel. Dein Finger ist jetzt blau. „Das geht wieder ab“, sagt Bettina. „Ungefähr am Donnerstag.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pforte",
+   "ort": [
+    19.5,
+    25.5
+   ],
+   "titel": "Die kleine Pforte",
+   "text": [
+    "Fünf Stufen, eine davon mit eigener Meinung, und unten eine sehr alte Tür. Neben der Treppe stehen der Laternenschrank und eine lange Truhe. Beide sind auch abgeschlossen."
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!raetsel:r_bund"
+   ],
+   "handgriffe": [
+    {
+     "id": "bund",
+     "text": "Eusebios Schlüsselring nehmen",
+     "zeilen": [
+      "Als die Pforte nachgibt, fällt draußen etwas aus dem Schloss und klirrt auf die Stufe. Es ist ein Schlüssel. Er sieht genauso aus wie deiner, nur dreißig Jahre jünger."
+     ],
+     "gibt": [
+      "lt_zweiter_schluessel"
+     ],
+     "raetsel": "r_bund"
+    }
+   ]
+  },
+  {
+   "id": "teller",
+   "ort": "tafel_1",
+   "titel": "Sein Teller auf der langen Tafel",
+   "text": [
+    "Bettina hat ihm den letzten Krapfen gebracht. Der Krapfen ist fort. Übrig ist, was er nicht wollte."
+   ],
+   "wenn": [
+    "ereignis:e_kamin"
+   ],
+   "handgriffe": [
+    {
+     "id": "rosinen",
+     "text": "Den Tellerrand ansehen",
+     "zeilen": [
+      "Neun Rosinen, in einer Reihe, alle gleich weit voneinander entfernt. Eine war kleiner als die anderen. Er hat sie ans Ende gelegt, wie bei einer Schulklasse."
+     ],
+     "gibt": [
+      "lt_rosinen_reihe"
+     ]
+    },
+    {
+     "id": "serviette",
+     "text": "Die Serviette ansehen",
+     "zeilen": [
+      "Sie ist wieder zusammengelegt, Kante auf Kante, mit der sauberen Seite nach außen. Man könnte sie glatt noch einmal ausgeben."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rock",
+   "ort": "speisestaender",
+   "titel": "Der Reiserock",
+   "text": [
+    "Er hängt über dem Garderobenständer und tropft in eine Suppenschüssel. Von vorn ist er braun. Von hinten ist er eine Landkarte."
+   ],
+   "wenn": [
+    "ereignis:e_kamin"
+   ],
+   "handgriffe": [
+    {
+     "id": "ruecken",
+     "text": "Den Rock umdrehen",
+     "zeilen": [
+      "Zwischen den Schultern klebt etwas Weiches, Weißes. Es ist eine Wade. Auf dem Bündchen steht in roter Stickerei: „Montag“."
+     ],
+     "gibt": [
+      "lt_montagswade"
+     ]
+    },
+    {
+     "id": "taschen",
+     "text": "In die Taschen sehen",
+     "zeilen": [
+      "In der linken Tasche ist eine Rechnung über eine Kanne heißes Wasser, zwei Soldi. Darunter steht mit spitzer Feder: „Zu teuer. Kalt geht auch.“ In der rechten Tasche ist die Kälte."
+     ]
+    },
+    {
+     "id": "flecken",
+     "text": "Die Flecken nachmachen",
+     "zeilen": [
+      "Oben Lavendel, unten Kanal, am Hals Kampfer. „Er war im Zuber“, sagt Bettina leise. „Er war gar nicht im Kanal. Aber dann ist er ja gar nicht erfroren!“ Sie freut sich wirklich."
+     ],
+     "gibt": [
+      "lt_waschblau"
+     ],
+     "raetsel": "r_rock"
+    }
+   ]
+  },
+  {
+   "id": "waage",
+   "ort": "schreibtisch",
+   "titel": "Die Rückseite von einem Gedicht",
+   "text": [
+    "Vorn steht ein Gedicht über den Herbst. Hinten sitzt eine kleine Frau mit Feder im Haar auf einer Waage und verliert."
+   ],
+   "wenn": [
+    "thema:ginevra_waage"
+   ],
+   "handgriffe": [
+    {
+     "id": "waage",
+     "text": "Etwas auf ihre Seite legen",
+     "zeilen": [
+      "Ginevra sieht das Blatt lange an. „Links neben Aurora“, sagt sie. „Der Mann mit dem falschen Bart. Ich habe mich immer geärgert, weil er an den traurigen Stellen gelacht hat.“ Dann lacht sie auch, und dann nicht mehr."
+     ],
+     "gibt": [
+      "lt_ginevra_frei"
+     ],
+     "raetsel": "r_waage"
+    }
+   ]
+  },
+  {
+   "id": "tapete",
+   "ort": [
+    4.5,
+    17.5
+   ],
+   "titel": "Eine lose Ecke",
+   "text": [
+    "Neben dem Sofa hat sich die Tapete von der Wand gelöst. Darunter ist nicht die Wand. Darunter ist noch eine Tapete."
+   ],
+   "wenn": [
+    "lt_blaues_zimmer"
+   ],
+   "handgriffe": [
+    {
+     "id": "ecke",
+     "text": "An der Ecke ziehen",
+     "zeilen": [
+      "Ihr steht beide davor. Blau, mit goldenen Sternen. Und am Rand hat jemand mit Bleistift ein Kind gemessen. Jedes Jahr am selben Tag, und jedes Jahr hat er ein Zeugnis danebengeschrieben."
+     ],
+     "gibt": [
+      "lt_tapete_blau"
+     ],
+     "raetsel": "r_tapete"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er lehnt an der Wand wie jemand, der einem alten Freund zuhört. Mit dem Finger klopft er sachte den Takt mit.",
+    {
+     "wer": "eusebio",
+     "text": "Er geht hin und her, Exzellenz. Wie einer, der noch etwas vergessen hat."
+    }
+   ],
+   "themen": [
+    {
+     "id": "eusebio_waende",
+     "frage": "Man kann hier in den Wänden gehen?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Fast überall. Früher durften die Herrschaften nie sehen, dass jemand arbeitet. Also hat man für uns ein zweites Haus gebaut. In das erste hinein."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer kennt sich darin aus?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Die Dienerschaft. Die Mäuse. Und Kinder, die eigentlich im Bett sein sollten."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_angst",
+     "frage": "Hat er Angst, was meinen Sie?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Nein, Exzellenz. Wer Angst hat, stößt irgendwo an."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_erwartet"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Ja. Man hat ihn erwartet. Dreißig … Den ganzen Abend, wollte ich sagen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Später, Exzellenz. Er biegt gerade ab."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er hält die Luft an. Man sieht es, denn seine Weste ist jetzt eine andere Größe."
+   ],
+   "themen": [
+    {
+     "id": "tazio_luft",
+     "frage": "Sie dürfen wieder atmen.",
+     "zeilen": [
+      "Es dauert ziemlich lange, bis alles draußen ist.",
+      {
+       "wer": "tazio",
+       "text": "Danke. Ich wollte nicht vor den anderen aufgeben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Er deutet auf seine Backen. Sie sind besetzt."
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "fiammetta",
+   "gruss": [
+    "Sie hat sich den Besen geholt. Es ist derselbe, der heute Abend schon als Ginevra aufgetreten ist."
+   ],
+   "themen": [
+    {
+     "id": "fiammetta_besen",
+     "frage": "Was haben Sie mit dem Besen vor?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Reden! Erst rede ich! Und wenn er dann nicht zuhört, redet der Besen!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fiammetta",
+     "text": "Pst! Ich lausche!"
+    },
+    "In den Gläsern im Nebenzimmer klirrt es."
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Sie sitzt sehr gerade und hält den Teller mit beiden Händen fest. Ein einziger Krapfen ist noch darauf."
+   ],
+   "themen": [
+    {
+     "id": "bettina_krapfen",
+     "frage": "Für wen ist der?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Für ihn. Wenn wir ihn fangen. Dann hat er doch bestimmt einen Schreck."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Entschuldigung, ich zähle gerade die Schritte. Ich bin bei vierzig. Oder bei Krapfen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er zählt die Schritte an den Fingern mit. Als die Finger nicht mehr reichen, nimmt er die von Tazio dazu."
+   ],
+   "themen": [
+    {
+     "id": "nico_wasser",
+     "frage": "Wo endet so ein Gang?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Hier endet alles am Wasser. Das ist ja das Schlimme an diesem Haus."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Zweiundzwanzig. Dreiundzwanzig. Jetzt ist er stehen geblieben. Oder ich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "oreste",
+   "gruss": [
+    "Er hat die Taube in die Tasche gesteckt, damit sie nicht gurrt. Jetzt gurrt die Tasche."
+   ],
+   "themen": [
+    {
+     "id": "oreste_gang",
+     "frage": "Hören Sie etwas Besonderes an dem Schritt?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. Links gesund. Rechts gesund. Aber müde. So geht ein altes Pferd, wenn es den Stall riecht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "oreste",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie schreibt auf ihre Manschette, weil Papier beim Umblättern raschelt."
+   ],
+   "themen": [
+    {
+     "id": "ginevra_fuerchten",
+     "frage": "Fürchten Sie sich vor ihm?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Ich weiß nicht. Er hat um Mitternacht einen Krapfen gegessen und das Geld dafür hingelegt. In meinen Stücken macht so etwas nie der Böse."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Einen Moment. Mein Ärmel ist gleich voll."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "aurora",
+   "gruss": [
+    "Sie hält ihren Fächer vor den Mund, damit ihr Atem niemanden stört."
+   ],
+   "themen": [
+    {
+     "id": "aurora_blick",
+     "frage": "Wissen Sie, wer da geht?",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "In diesem Haus geht immer jemand, mein Schatz. Manchmal ist es nur die Vergangenheit."
+      },
+      "Sie lächelt sehr schön. Der Fächer zittert."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aurora",
+     "text": "Leise, mein Schatz. Die Wand hat ihren großen Auftritt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hinterher"
+   ]
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er drückt eine nasse Wade aus, sehr behutsam, wie man einem Freund die Hand gibt."
+   ],
+   "themen": [
+    {
+     "id": "tazio_wade_links",
+     "frage": "Ist es Ihre?",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Die linke! Die rechte ist fort! Er hat sie entführt! Ich weiß nicht, ob ich ihm verzeihen kann!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tazio",
+     "text": "Nicht jetzt. Ich muss sie trocken reiben."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!ereignis:e_feranis"
+   ],
+   "id": "tazio#2"
+  },
+  {
+   "person": "fiammetta",
+   "gruss": [
+    "Sie steht mit erhobenem Besen neben der Pforte. Der Besen ist bereit. Fiammetta auch."
+   ],
+   "themen": [
+    {
+     "id": "fiammetta_plan",
+     "frage": "Was tun wir, wenn die Tür aufgeht?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Ich schreie! Du redest! Bettina füttert! So haben wir immer alles geschafft!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fiammetta",
+     "text": "Mach auf! Mir wird der Arm lahm!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!ereignis:e_feranis"
+   ],
+   "id": "fiammetta#2"
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er steht mit dem Rücken an der trockensten Wand der Wasserhalle. Es ist keine besonders trockene Wand."
+   ],
+   "themen": [
+    {
+     "id": "nico_hinaus",
+     "frage": "Könnte er mit einem Boot fort sein?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Nein. Alle festgebunden. Und schwimmen tut da keiner. Das würde ich spüren. In den Knien."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Ich passe von hier aus auf."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!ereignis:e_feranis"
+   ],
+   "id": "nico#2"
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Sie wischt um die blauen Abdrücke herum, damit sie schön sauber bleiben."
+   ],
+   "themen": [
+    {
+     "id": "bettina_blau",
+     "frage": "Geht das Blau wieder weg?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Vom Boden schon. Von Füßen nicht so gut. Ich hatte mal eine Woche lang einen blauen Ellbogen, und der Graf hat jeden Morgen gefragt, wie es dem Himmel geht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Er holt sich doch den Tod da draußen! Ohne Schuhe!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!ereignis:e_feranis"
+   ],
+   "id": "bettina#2"
+  },
+  {
+   "person": "oreste",
+   "gruss": [
+    "Er kniet neben einem Fußabdruck und legt zwei Finger hinein, als hätte der Stein Fieber."
+   ],
+   "themen": [
+    {
+     "id": "oreste_fuss",
+     "frage": "Was sagt der Fuß?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. Schmal. Hoher Spann. Gut beschlagen, sonst. Und kein bisschen Hinken. Dem fehlt nichts. Nur Schuhe."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "oreste",
+     "text": "Hm. Hui. War schön im Schacht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!ereignis:e_feranis"
+   ],
+   "id": "oreste#2"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht oben an den fünf Stufen und hält sich am Geländer fest. Das Geländer hat er sonst immer nur abgestaubt."
+   ],
+   "themen": [
+    {
+     "id": "eusebio_stufe_leer",
+     "frage": "Auf der dritten Stufe ist kein Abdruck.",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Nein, Exzellenz?"
+      },
+      "Er sagt es sehr leise. Es klingt wie jemand, der ein Geschenk bekommen hat und es noch nicht auspacken möchte."
+     ]
+    },
+    {
+     "id": "eusebio_zittern",
+     "frage": "Ihre Hände zittern.",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Das ist die Zugluft, Exzellenz. Sie kommt von sehr weit her."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Bitte, Exzellenz. Zuerst die Tür."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!ereignis:e_feranis"
+   ],
+   "id": "eusebio#2"
+  },
+  {
+   "person": "feranis",
+   "gruss": [
+    "Er sitzt am Kamin, verschnürt wie ein Paket, das niemand bestellt hat. Unten sehen zwei blaue Füße heraus. Alle paar Minuten bringt ihm jemand noch ein Kissen.",
+    {
+     "wer": "feranis",
+     "text": "Man hat mir zwölf Decken gegeben. Ich hatte um keine gebeten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "feranis_boot",
+     "frage": "Was ist mit Ihrem Boot passiert?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Es kippte um. Vor zehn Minuten, gleich dort draußen. Dann war es fort."
+      },
+      {
+       "wer": "ich",
+       "text": "Wie sah es aus? Nico könnte danach suchen."
+      },
+      {
+       "wer": "feranis",
+       "text": "Klein. Gemietet, vom Gasthof. Vorn war eine blaue Auster aufgemalt. Die Wirtin malt selbst. Es hätte auch ein Ohr sein können."
+      }
+     ],
+     "gibt": [
+      "lt_auster"
+     ]
+    },
+    {
+     "id": "feranis_fuesse",
+     "frage": "Sind Ihre Füße sehr kalt?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Es geht. Blau ist auch nur eine Farbe."
+      },
+      "Er zieht die Füße unter die Decke. Alle zehn Zehen haben auf dem Boden unterschrieben."
+     ]
+    },
+    {
+     "id": "feranis_haus",
+     "frage": "Wie gefällt Ihnen das Haus denn von innen?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Ich sehe es ja zum ersten Mal."
+      },
+      "Sein Blick geht an die Decke, wandert zur Tür und bleibt an der Wand über dem Kamin hängen. Dort ist ein heller Fleck.",
+      {
+       "wer": "feranis",
+       "text": "Da hing ein Bild."
+      },
+      {
+       "wer": "ich",
+       "text": "Woher wissen Sie das?"
+      },
+      {
+       "wer": "feranis",
+       "text": "Man sieht es am Fleck."
+      },
+      "Das stimmt sogar. Trotzdem hat er zuerst hingesehen und dann erst den Fleck gefunden."
+     ]
+    },
+    {
+     "id": "feranis_graf",
+     "frage": "Der Graf ist tot. Hat man es Ihnen gesagt?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Fünfmal. Jedes Mal hat jemand dabei geweint, und jedes Mal bekam ich eine Decke."
+      },
+      "Er sieht ins Feuer.",
+      {
+       "wer": "feranis",
+       "text": "Dass so viele Leute weinen. Um einen einzigen."
+      },
+      "Es klingt nicht traurig. Es klingt, als hätte er in einer Rechnung einen Fehler entdeckt und wüsste nicht, zu wessen Gunsten."
+     ]
+    },
+    {
+     "id": "feranis_danke",
+     "frage": "Danke, dass Sie nach mir sehen wollten.",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Sie danken wohl jedem. Sogar jemandem, der nur eine Tür aufhält."
+      },
+      "Es wird warm am Kamin. Dabei ist das Feuer gar nicht größer geworden.",
+      {
+       "wer": "ich",
+       "text": "Welche Tür?"
+      },
+      {
+       "wer": "feranis",
+       "text": "Irgendeine. Hatschi."
+      }
+     ],
+     "gibt": [
+      "lt_ausrutscher"
+     ],
+     "wenn": [
+      "g_lt_danke"
+     ]
+    },
+    {
+     "id": "feranis_nicken",
+     "frage": "Du sagst nichts. Du nickst ihm nur zu.",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Das ist mir das Angenehmste an Ihnen. Sie nicken. Sogar mit einem Krapfen in der Hand."
+      },
+      "Du siehst auf deine Hände. Sie sind leer. Einen Krapfen hattest du vor drei Stunden darin, vor der Tür zum Speisesaal.",
+      {
+       "wer": "ich",
+       "text": "Mit welchem Krapfen?"
+      },
+      {
+       "wer": "feranis",
+       "text": "Es war ein Beispiel. Hatschi."
+      }
+     ],
+     "gibt": [
+      "lt_ausrutscher"
+     ],
+     "wenn": [
+      "g_lt_nicken"
+     ]
+    },
+    {
+     "id": "feranis_wer",
+     "frage": "Wer sind Sie eigentlich, Herr Feranis?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Das fragen Sie wohl jeden. Sogar Leute, die sich gerade den Finger auf den Mund legen."
+      },
+      "Du denkst an eine weiße Maske vor dem Speisesaal. Außer dir und ihr war niemand dort.",
+      {
+       "wer": "ich",
+       "text": "Wer legt sich denn den Finger auf den Mund?"
+      },
+      {
+       "wer": "feranis",
+       "text": "Bibliothekare. Hatschi."
+      }
+     ],
+     "gibt": [
+      "lt_ausrutscher"
+     ],
+     "wenn": [
+      "g_lt_wer"
+     ]
+    },
+    {
+     "id": "feranis_gesehen",
+     "frage": "Haben wir uns heute Abend schon einmal gesehen?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Nur von Weitem. Über sieben Spie…"
+      },
+      "Er bricht ab. Im Kamin fällt ein Stück Holz um.",
+      {
+       "wer": "ich",
+       "text": "Über sieben was?"
+      },
+      {
+       "wer": "feranis",
+       "text": "Stunden. Es ist sieben Stunden her. Auf dem Steg. Hatschi."
+      }
+     ],
+     "gibt": [
+      "lt_ausrutscher"
+     ],
+     "wenn": [
+      "!g_lt_danke",
+      "!g_lt_nicken",
+      "!g_lt_wer"
+     ]
+    },
+    {
+     "id": "feranis_maske5",
+     "frage": "Gefällt Ihnen der Karneval?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Nein. Alle sagen Du, alle lachen, und am Ende weiß man nicht, wen man gemocht hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie jemanden gemocht?"
+      },
+      "Er denkt sehr lange nach. Es ist die erste Frage, bei der er nicht niest.",
+      {
+       "wer": "feranis",
+       "text": "Es gab einmal einen Hund. Es war nicht meiner."
+      }
+     ],
+     "wenn": [
+      "lt_ausrutscher"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_stufe"
+     ],
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Ich habe Ihnen das gesagt? Dann habe ich es wohl irgendwo gehört. In Gasthöfen wird viel über Stufen gesprochen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_rosinen"
+     ],
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Man hat für mich gebacken? Ohne Rosinen? Hier weiß man offenbar mehr über mich, als mir lieb ist."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_umhang_da"
+     ],
+     "zeilen": [
+      "Er sieht nicht den Umhang an. Er sieht nach, ob die Falte noch stimmt.",
+      {
+       "wer": "feranis",
+       "text": "Ein altes Stück. Gut gepflegt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_weisses_haar"
+     ],
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Viele Leute haben einen Bart. Gehen Sie einmal durch den Dogenpalast."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_zweiter_schluessel"
+     ],
+     "zeilen": [
+      "Seine Hand geht an die Hosentasche. Sie findet nichts und kommt langsam wieder zurück.",
+      {
+       "wer": "feranis",
+       "text": "Ein Schlüssel. Ja. Damit schließt man etwas zu."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_kinderloewe"
+     ],
+     "zeilen": [
+      "Er sagt lange nichts. Dann sagt er: „Fünf Beine und ein Schwanz.“ Dann sagt er: „Vermutlich.“"
+     ]
+    },
+    {
+     "fakt": [
+      "lt_onkel"
+     ],
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Ich gehe nie ins Theater. Man sitzt dort neben Leuten, die lachen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "feranis",
+     "text": "Hatschi."
+    },
+    {
+     "wer": "feranis",
+     "text": "Dazu kann ich nichts sagen. Ich bin nur nass."
+    },
+    {
+     "wer": "feranis",
+     "text": "Wie aufmerksam. Sie fragen immer weiter."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!verhoer:v_feranis"
+   ]
+  },
+  {
+   "person": "oreste",
+   "gruss": [
+    "Er hält Herrn Feranis zwei Finger an die Nase und sieht dabei zur Decke. So macht er es auch bei Pferden, und die lassen es sich genauso ungern gefallen."
+   ],
+   "themen": [
+    {
+     "id": "oreste_nase",
+     "frage": "Wie geht es dem Patienten?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. Nase kalt. Nase trocken. Beim Pferd heißt das: gesund."
+      },
+      {
+       "wer": "ich",
+       "text": "Aber er niest doch."
+      },
+      {
+       "wer": "oreste",
+       "text": "Er sagt Hatschi. Das ist etwas anderes. Hm. Und er riecht nach Kampfer. Den nimmt man gegen Schnupfen. Oder damit alle denken, man hätte einen."
+      }
+     ],
+     "gibt": [
+      "lt_kein_schnupfen"
+     ]
+    },
+    {
+     "id": "oreste_fuesse",
+     "frage": "Und die blauen Füße?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. So blau waren sie nur einmal, bei einem Schimmel. Der stand im Heidelbeerkuchen."
+      },
+      {
+       "wer": "ich",
+       "text": "Fallen sie ab?"
+      },
+      {
+       "wer": "oreste",
+       "text": "Nein. Ich habe gerieben. Jetzt habe ich auch blaue Hände. Und die Taube."
+      }
+     ]
+    },
+    {
+     "id": "oreste_puls",
+     "frage": "Hat er Fieber?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. Puls wie eine Standuhr. So ruhig war heute Abend keiner. Der Mann hat in seinem Leben noch nie gerannt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und heute?"
+      },
+      {
+       "wer": "oreste",
+       "text": "Heute ist er schnell gegangen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_kampfer_rein"
+     ],
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. Ja. Rein, ohne Minze. Der und das Stück Papier. Dieselbe Flasche, wenn Sie mich fragen. Fragen Sie lieber ein Pferd."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "oreste",
+     "text": "Hm."
+    },
+    {
+     "wer": "oreste",
+     "text": "Hm. Dafür ist die Nase nicht zuständig."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_stab"
+   ],
+   "id": "oreste#3"
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Sie steckt Herrn Feranis die Decke fest, erst links, dann rechts, dann noch einmal links. Er sieht dabei aus, als würde jemand ein Möbelstück an ihm befestigen."
+   ],
+   "themen": [
+    {
+     "id": "bettina_weint",
+     "frage": "Bettina, weinen Sie?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Nein! Doch! Er hat gesagt, er hat noch nie eine Wärmflasche gehabt! Noch nie! Er ist doch schon ganz alt!"
+      }
+     ]
+    },
+    {
+     "id": "bettina_waesche",
+     "frage": "War im Zuber noch genug Wasser für die Waden?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Eine Wade fehlt. Die rechte. Sie muss mit ihm hinausgelaufen sein. Aber Waden laufen doch nicht!"
+      },
+      "Sie denkt nach.",
+      {
+       "wer": "bettina",
+       "text": "Doch. Eigentlich schon."
+      }
+     ]
+    },
+    {
+     "id": "bettina_schacht",
+     "frage": "Woher kommt der Wäscheschacht?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Der war schon immer da. Ich wollte ja auch mal rutschen. Aber Eusebio hat gesagt, das hat hier zuletzt ein Junge gemacht, und der hat danach drei Tage kein Abendessen bekommen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Entschuldigung, ich kann gerade nicht denken. Ich muss trösten."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_tuch"
+   ],
+   "id": "bettina#3"
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Alle paar Minuten fasst sie in ihre Schürzentasche und sieht nach, ob das Schnupftuch noch da ist. Es ist noch da."
+   ],
+   "themen": [
+    {
+     "id": "bettina_tuch",
+     "frage": "Darf ich das Schnupftuch einmal sehen?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Nur gucken! Das hat er noch nie gemacht, hat er gesagt. Etwas hergeben."
+      },
+      "Es ist ein großes Tuch aus gutem Leinen. In einer Ecke ist ein viereckiges Loch. In der Mitte ist jetzt Bettina."
+     ]
+    },
+    {
+     "id": "bettina_nett",
+     "frage": "Mögen Sie ihn?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Er ist wie ein Krapfen vom Vortag. Den muss man nur noch mal kurz in den Ofen schieben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Nicht so laut. Ich glaube, er ist fast eingeschlafen. Mit offenen Augen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_tuch",
+    "!ereignis:e_stab"
+   ],
+   "id": "bettina#4"
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er geht um den Kamin herum und betrachtet Herrn Feranis von allen Seiten, wie einen Schrank, den er vielleicht kaufen möchte."
+   ],
+   "themen": [
+    {
+     "id": "tazio_haltung",
+     "frage": "Was sehen Sie da?",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Die Füße! Sehen Sie doch! Ein rechter Winkel! Im Sitzen! Unter zwölf Decken! So steht kein Mensch, der mit Rosinen handelt!"
+      },
+      {
+       "wer": "ich",
+       "text": "Wie steht man denn, wenn man mit Rosinen handelt?"
+      },
+      {
+       "wer": "tazio",
+       "text": "Klebrig."
+      },
+      "Er macht es vor. Danach muss er den Fuß mit der Hand wieder geradestellen.",
+      {
+       "wer": "tazio",
+       "text": "Wer so sitzt, dem hat man als Kind ein Lineal in den Kragen gesteckt. Ich habe zwölf Jahre lang versucht, das dem Grafen beizubringen. Er hat dabei immer gelacht."
+      }
+     ],
+     "gibt": [
+      "lt_haltung"
+     ]
+    },
+    {
+     "id": "tazio_wade",
+     "frage": "Ihre rechte Wade ist verschwunden.",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Man hat es mir gesagt. Ich trage es mit Fassung. Und mit einem gefalteten Handtuch."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_herzog"
+     ],
+     "zeilen": [
+      "Tazio hält das Medaillon neben das Feuer und sieht hin und her.",
+      {
+       "wer": "tazio",
+       "text": "Der hier ist jung und kann bestimmt nicht tanzen. Der da ist alt und kann es auch nicht. Mehr sehe ich nicht. Ich sehe Menschen immer nur ab dem Knie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tazio",
+     "text": "Dazu fällt mir keine Figur ein."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_stab"
+   ],
+   "id": "tazio#3"
+  },
+  {
+   "person": "fiammetta",
+   "gruss": [
+    "Sie hält ein Maßband in der Hand und hat aufgehört zu reden. Das ist heute noch nicht vorgekommen."
+   ],
+   "themen": [
+    {
+     "id": "fiammetta_messen",
+     "frage": "Was haben Sie gemessen?",
+     "zeilen": [
+      "Sie flüstert. Es ist das erste Mal, dass sie wirklich flüstert, und du verstehst sie fast nicht.",
+      {
+       "wer": "fiammetta",
+       "text": "Ich wollte ihm eine Maske machen. Zum Trost. Ein trauriges Huhn. Da habe ich sein Gesicht gemessen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "fiammetta",
+       "text": "Ich muss keine machen. Ich habe schon eine. Die weiße. Die mit dem spitzen Kinn, die niemand haben wollte. Auf den Fingernagel genau."
+      }
+     ],
+     "gibt": [
+      "lt_maske_passt"
+     ]
+    },
+    {
+     "id": "fiammetta_kinn",
+     "frage": "Wer hat die weiße Maske bei Ihnen bestellt?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Der Graf! „Eine mehr, Fiammetta“, hat er gesagt. „Und mach das Kinn schön spitz. Er war immer ein bisschen spitz.“ Ich dachte, er meint die Maske!"
+      }
+     ]
+    },
+    {
+     "id": "fiammetta_huhn",
+     "frage": "Bekommt er das traurige Huhn trotzdem?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Natürlich! Es ist ja schon halb fertig! Es sieht ihm sehr ähnlich!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_weisses_haar"
+     ],
+     "zeilen": [
+      "Sie hält das Haar neben Herrn Feranis’ Kinn. Er sieht nach unten. Sie sieht nach oben. Keiner von beiden sagt etwas.",
+      {
+       "wer": "fiammetta",
+       "text": "Wächst nach."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fiammetta",
+     "text": "Pst. Ich muss denken. Das mache ich sonst beim Reden!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_stab"
+   ],
+   "id": "fiammetta#3"
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er steht im Wassertor und zählt die Boote. Dann zählt er sie noch einmal, falls sich eines versteckt hat."
+   ],
+   "themen": [
+    {
+     "id": "nico_gekippt",
+     "frage": "Ist hier vorhin ein Boot umgekippt?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Nein."
+      },
+      {
+       "wer": "ich",
+       "text": "Sind Sie sicher?"
+      },
+      {
+       "wer": "nico",
+       "text": "Ich höre jeden Platscher. Jeden. Ich zähle sie, damit es keiner von mir wird. Heute Nacht gab es einen einzigen großen. Und der war drinnen."
+      }
+     ],
+     "gibt": [
+      "lt_ein_platsch"
+     ]
+    },
+    {
+     "id": "nico_boote",
+     "frage": "Fehlt ein Boot?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Von unseren keins. Ich habe sie alle festgebunden. Mit neun Knoten. Die krieg ich selber nicht mehr auf."
+      }
+     ]
+    },
+    {
+     "id": "nico_stiefel",
+     "frage": "Haben Sie irgendwo ein Paar Stiefel gesehen?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Nein. Aber auf dem Wasser war vorhin etwas. Es schwamm, und obendrauf saß eine Ente. Sie sah zufrieden aus."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_boot"
+     ],
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Das bunte Ding mit dem Ohr? Das ist längst in Murano. Da treibt alles hin, was man vermisst."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Fragen Sie mich das bitte weiter weg vom Rand."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_stab"
+   ],
+   "id": "nico#3"
+  },
+  {
+   "person": "aurora",
+   "gruss": [
+    "Sie sitzt am Cembalo und spielt nicht. Der Deckel ist zu. Sie hat trotzdem die Hände darauf, falls doch noch etwas kommt."
+   ],
+   "themen": [
+    {
+     "id": "aurora_schatz",
+     "frage": "Sie waren gar nicht bei unserem nassen Gast.",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Doch, mein Schatz. Ich stand in der Tür. Ich habe Guten Abend gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "aurora",
+       "text": "Dann hatte ich hier zu tun."
+      },
+      "Du überlegst. Aurora sagt zu jedem „mein Schatz“. Zu dir, zum Doktor, zum Pfau. Einmal auch zu einer Tür, die geklemmt hat.",
+      {
+       "wer": "ich",
+       "text": "Haben Sie zu ihm auch „mein Schatz“ gesagt?"
+      },
+      "Sie macht den Fächer auf. Dann macht sie ihn wieder zu. Dahinter war niemand mehr, der spielen wollte.",
+      {
+       "wer": "aurora",
+       "text": "Nein."
+      }
+     ],
+     "gibt": [
+      "lt_kein_schatz"
+     ]
+    },
+    {
+     "id": "aurora_kennen",
+     "frage": "Kennen Sie Herrn Feranis?",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Einen Herrn Feranis kenne ich nicht. Das schwöre ich bei meiner Harfe."
+      },
+      "Das ist ein guter Schwur. Er ist nur sehr genau."
+     ]
+    },
+    {
+     "id": "aurora_versprechen",
+     "frage": "Sie haben jemandem etwas versprochen.",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Eusebio und ich. Vor sehr langer Zeit. Und der, dem wir es versprochen haben, liegt jetzt in der Bibliothek unter einer Decke mit Löwen."
+      },
+      {
+       "wer": "ich",
+       "text": "Gilt es dann noch?"
+      },
+      {
+       "wer": "aurora",
+       "text": "Dann erst recht, mein Schatz. Er kann uns ja nicht mehr erlauben, es zu brechen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_kinderloewe"
+     ],
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Den kenne ich nicht. Ich kam erst später. Da rutschte hier niemand mehr. Damit haben wir erst wieder angefangen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_sein_boot"
+     ],
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Ein Mann, der nicht mehr fortkann. Das ist entweder eine Tragödie oder eine Komödie, mein Schatz. Es kommt darauf an, wer die Decken bringt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aurora",
+     "text": "Bitte, mein Schatz. Heute habe ich schon gesungen. Mehr Wahrheit schaffe ich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_stab"
+   ],
+   "id": "aurora#2"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht hinter Herrn Feranis’ Stuhl, genau einen Schritt links und einen halben zurück. Er hat den Platz gefunden, ohne zu suchen."
+   ],
+   "themen": [
+    {
+     "id": "eusebio_kennen",
+     "frage": "Kennen Sie den Mann, Eusebio?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Der Herr hat sich mir als Herr Feranis vorgestellt."
+      },
+      {
+       "wer": "ich",
+       "text": "Das war nicht die Frage."
+      },
+      {
+       "wer": "eusebio",
+       "text": "Nein, Exzellenz. Das war die Antwort."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_hut",
+     "frage": "Woher wussten Sie, dass er Ihnen den Hut gibt?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Ein Hut, Exzellenz, kündigt sich an. Er tropfte."
+      },
+      {
+       "wer": "ich",
+       "text": "Und woher wusste er, dass Sie dort stehen?"
+      },
+      "Eusebio nimmt den Stab in die andere Hand. Dann nimmt er ihn wieder zurück.",
+      {
+       "wer": "eusebio",
+       "text": "Vielleicht tropfe ich auch."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_stufe",
+     "frage": "Über die dritte Stufe ist er einfach hinweggestiegen.",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Glück, Exzellenz. Reines Glück. Ein Mann, der nass ist, macht große Schritte. Das weiß man doch. Das steht sogar irgendwo."
+      },
+      "Es ist die schlechteste Lüge, die du seit langem gehört hast. Er hat wohl nicht viel Übung."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_zweiter_schluessel"
+     ],
+     "zeilen": [
+      "Er nimmt den Schlüssel und legt ihn in seine Hand. Dann schließt er die Finger darum, einen nach dem anderen.",
+      {
+       "wer": "eusebio",
+       "text": "Zehn. Da sind sie wieder alle."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_umhang_da"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Aufgehängt, Exzellenz? Mit der Falte nach vorn?"
+      },
+      "Er lächelt, bevor er es verhindern kann.",
+      {
+       "wer": "eusebio",
+       "text": "Das hat aber auch gedauert, bis er das konnte. Bis man das kann, meine ich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_onkel"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Der Herr mit den Pantoffeln? Eine Figur, Exzellenz. Reine Erfindung."
+      },
+      "Der Mann am Kamin zieht die blauen Füße ein Stück weiter unter die Decke."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Darf ich den Herrschaften etwas Holz nachlegen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!lt_tapete_blau"
+   ],
+   "id": "eusebio#3"
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie hat sich an den Schreibtisch gesetzt und eine frische Feder gespitzt. Auf dem Blatt steht oben: „Ein nasser Mann tritt auf.“"
+   ],
+   "themen": [
+    {
+     "id": "ginevra_tee",
+     "frage": "Schreiben Sie über unseren Gast?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Ich versuche es. Aber er sagt so wenig. Bei anderen Leuten schreibe ich mit. Bei ihm muss ich dazuschreiben, was er nicht sagt."
+      }
+     ]
+    },
+    {
+     "id": "ginevra_gesicht",
+     "frage": "Kommt er Ihnen bekannt vor?",
+     "zeilen": [
+      "Sie sieht auf das Medaillon an ihrem Hals. Dann macht sie es schnell wieder zu.",
+      {
+       "wer": "ginevra",
+       "text": "Er sieht aus wie mein Herzog. Ein bisschen. Um das Kinn herum. Aber der ist einundsiebzig und wohnt in Trapezunt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Einen Augenblick noch. Er ist gerade erst zur Tür herein."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kamin",
+    "!ereignis:e_verdacht"
+   ],
+   "id": "ginevra#2"
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie sitzt sehr gerade am Schreibtisch, und vor ihr steht der kalte Tee. Sie hat ein altes Gedicht umgedreht und auf die Rückseite eine Waage gezeichnet."
+   ],
+   "themen": [
+    {
+     "id": "ginevra_gehoert",
+     "frage": "Sie haben gehört, was er gesagt hat.",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Es war sehr gut aufgebaut. Vier Punkte, und jeder ein bisschen schwerer als der davor. Ich hätte mich auch verdächtigt."
+      },
+      "Ihre Stimme bleibt dabei ganz ruhig. Nur die Feder zittert."
+     ]
+    },
+    {
+     "id": "ginevra_waage",
+     "frage": "Was zeichnen Sie da?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Mich. Auf der einen Seite sitze ich, auf der anderen liegt alles, was er gesagt hat. Ich bin leider sehr leicht. Das liegt an den Gedichten."
+      },
+      {
+       "wer": "ich",
+       "text": "Darf ich etwas auf Ihre Seite legen?"
+      },
+      {
+       "wer": "ginevra",
+       "text": "Haben Sie denn etwas?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Das wiegt nichts. Trotzdem danke."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_verdacht",
+    "!lt_ginevra_frei"
+   ],
+   "id": "ginevra#3"
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie sitzt noch am Schreibtisch, aber jetzt lehnt sie sich an. Den kalten Tee hat sie selbst getrunken."
+   ],
+   "themen": [
+    {
+     "id": "ginevra_zimmer",
+     "frage": "Was hat Herr Feranis vorhin zu Ihnen gesagt?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Er war sehr höflich. Ich hätte müde Augen, hat er gesagt. Ich solle mich ein wenig hinlegen, drüben im Blauen Zimmer."
+      },
+      {
+       "wer": "ich",
+       "text": "Wo ist das Blaue Zimmer?"
+      },
+      {
+       "wer": "ginevra",
+       "text": "Das habe ich ihn auch gefragt. Wir haben keins. Da ist er ganz weiß geworden. Und dann ist mir aufgefallen, wohin er gezeigt hatte."
+      },
+      "Ihr seht euch um. Das Schreibzimmer ist rot. Es ist sogar sehr rot."
+     ],
+     "gibt": [
+      "lt_blaues_zimmer"
+     ]
+    },
+    {
+     "id": "ginevra_onkel",
+     "frage": "Wie war er, wenn er Ihnen vorgelesen hat?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Er hat immer alle Stimmen gemacht. Den Drachen, den König, die Suppe. Und wenn ich eingeschlafen bin, hat er allein weitergelesen. Er wollte wissen, wie es ausgeht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_onkel"
+     ],
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Herr Feranis hat gefragt, warum der Onkel in meinem Stück so wenig sagt. Ich habe gesagt: Weil ihn nie jemand etwas gefragt hat. Danach war er eine Weile sehr still."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Das schreibe ich mir auf. Aber ich weiß es nicht."
+    }
+   ],
+   "wenn": [
+    "lt_ginevra_frei",
+    "!ereignis:e_stab"
+   ],
+   "id": "ginevra#4"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht noch immer hinter dem Stuhl. Als er deine Schritte hört, richtet er sich auf, als wüsste er, was du in der Hand hast."
+   ],
+   "themen": [
+    {
+     "id": "eusebio_blau",
+     "frage": "Das Schreibzimmer war früher blau.",
+     "zeilen": [
+      "Er schweigt so lange, dass du die Stundenkerze in der Bibliothek zu hören glaubst.",
+      {
+       "wer": "eusebio",
+       "text": "Das Blaue Zimmer. Das hat dreißig Jahre lang keiner mehr gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer hat darin gewohnt?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Ein Kind, Exzellenz. Es musste sehr schnell groß werden. Es hatte ein Bett, einen Tisch und eine Rechenmaschine. Im Winter durfte ich heizen, aber nur bis zur Tür."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie ging es dem Kind?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Das hat nie jemand gefragt. Ich leider auch nicht. Ich habe gefragt, ob es noch etwas wünscht. Das ist nicht dasselbe."
+      }
+     ],
+     "gibt": [
+      "lt_nordzimmer"
+     ]
+    },
+    {
+     "id": "eusebio_marmelade",
+     "frage": "Hat es wenigstens einmal etwas angestellt?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Einmal ist es durch den Wäscheschacht gerutscht. Man hörte es bis in die Küche. Es hat dabei gelacht."
+      },
+      "Er räuspert sich.",
+      {
+       "wer": "eusebio",
+       "text": "Drei Tage kein Abendessen. Danach hat es nicht mehr gelacht. Ich habe Marmelade gebracht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_kennt_haus"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Fragen Sie nicht mich, Exzellenz. Fragen Sie den Herrn am Kamin. Ich habe es versprochen. Er nicht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Bitte, Exzellenz. Er sitzt drei Schritte vor uns und hört ausgezeichnet. Das hat er immer."
+    }
+   ],
+   "wenn": [
+    "lt_tapete_blau",
+    "!ereignis:e_stab"
+   ],
+   "id": "eusebio#4"
+  },
+  {
+   "person": "feranis",
+   "gruss": [
+    "Er ist stehen geblieben, sehr gerade, und sieht zu, wie Ginevras Tee kalt wird. Er hat ihn nicht angerührt. Er hat nur die Untertasse so gedreht, dass der Löffel parallel liegt."
+   ],
+   "themen": [
+    {
+     "id": "feranis_bibliothek",
+     "frage": "Wer liegt dann in der Bibliothek?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Fragen Sie die, die geweint haben. Sie wissen es offenbar besser als ich."
+      }
+     ]
+    },
+    {
+     "id": "feranis_rosinen",
+     "frage": "Und die Rosinen?",
+     "zeilen": [
+      {
+       "wer": "feranis",
+       "text": "Man muss mit irgendetwas handeln. Ich habe genommen, was ich nicht mag. Dann isst man nicht so viel davon."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "feranis",
+     "text": "Nach zwei Uhr rede ich nie über Geschäfte."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "feranis#2"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er hält den Stab mit beiden Händen fest. Der Knauf ist noch warm, und zwar von einer anderen Hand als seiner."
+   ],
+   "themen": [
+    {
+     "id": "eusebio_zwei",
+     "frage": "Eusebio, es gibt zwei Grafen?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Nacheinander, Exzellenz. Meistens nacheinander."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Gleich, Exzellenz. Ich muss mich nur einen Augenblick setzen. Das habe ich im Dienst noch nie getan."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "eusebio#5"
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie hat das Medaillon aufgemacht und hält es neben den Mann am Kamin. Dann hält sie den Daumen über den Bart, den sie selbst gemalt hat."
+   ],
+   "themen": [
+    {
+     "id": "ginevra_vorgelesen",
+     "frage": "Ginevra?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Wenn das der Graf ist, wer hat mir dann vorgelesen?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Nicht jetzt. Bitte. Ich weiß gerade nicht einmal, wie ich heiße."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "ginevra#5"
+  },
+  {
+   "person": "aurora",
+   "gruss": [
+    "Sie steht neben Ginevra und hält deren andere Hand. Zum ersten Mal heute Abend sieht sie so alt aus, wie sie ist. Es steht ihr sehr gut."
+   ],
+   "themen": [
+    {
+     "id": "aurora_erzaehlen",
+     "frage": "Jetzt müssen Sie es erzählen.",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Ja, mein Schatz. Aber nicht im Stehen. So eine Geschichte braucht Stühle. Und Bettina soll noch etwas backen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aurora",
+     "text": "Gleich, mein Schatz. Erst atmen, dann das Rezitativ."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "aurora#3"
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Sie hält ein Tablett und weiß nicht, wem sie es jetzt anbieten soll."
+   ],
+   "themen": [
+    {
+     "id": "bettina_graf",
+     "frage": "Was denken Sie?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Dass er dann ja nach Hause gekommen ist. Und keiner hat ihm die Tür aufgemacht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Ich backe jetzt was. Dann geht es immer."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "bettina#5"
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er steht im rechten Winkel und weint ein wenig. Beides gleichzeitig können nur sehr gute Tänzer."
+   ],
+   "themen": [
+    {
+     "id": "tazio_recht",
+     "frage": "Sie hatten recht mit den Füßen.",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Zwölf Jahre lang habe ich den falschen Grafen gerade gebogen! Dabei war er schon richtig!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tazio",
+     "text": "Heute keine Figuren mehr."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "tazio#4"
+  },
+  {
+   "person": "fiammetta",
+   "gruss": [
+    "Sie hat das traurige Huhn in der Hand und schaut von ihm zu dem Mann am Kamin."
+   ],
+   "themen": [
+    {
+     "id": "fiammetta_huhn_echt",
+     "frage": "Geben Sie es ihm noch?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Einem echten Grafen? Ein Huhn? Jetzt erst recht!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fiammetta",
+     "text": "Ich sage nichts! Ich platze, aber ich sage nichts!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "fiammetta#4"
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er hat sich hinter Tazio gestellt und hält sich an dessen Weste fest, wie an einem Geländer."
+   ],
+   "themen": [
+    {
+     "id": "nico_ruhig",
+     "frage": "Geht es Ihnen gut?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Ich habe schon gedacht, das Wasser wäre heute das Schlimmste."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Ich halte mich hier nur kurz fest."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "nico#4"
+  },
+  {
+   "person": "oreste",
+   "gruss": [
+    "Er legt die zwölf Decken wieder zusammen, eine nach der anderen. Die Taube sitzt auf dem Stapel und passt auf."
+   ],
+   "themen": [
+    {
+     "id": "oreste_zwei",
+     "frage": "Was sagt der Arzt?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Hm. Beide echt. Der eine war krank und hat gelacht. Der andere ist gesund und niest. Hm. Pferde sind einfacher."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "oreste",
+     "text": "Hm. Morgen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "id": "oreste#4"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_feranis",
+   "person": "feranis",
+   "titel": "Zwölf Decken und drei Lügen",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      "Du ziehst dir einen Stuhl an den Kamin. Herr Feranis sieht den Stuhl an, dann dich. Er setzt sich noch gerader hin, falls das möglich ist.",
+      {
+       "wer": "feranis",
+       "text": "Ich kam vor Kurzem. Ich wollte nur nach Ihnen sehen. Dann kippte das Boot. Mehr gibt es nicht zu erzählen."
+      }
+     ],
+     "hilfe": "Sein Boot hing schon sehr lange an einem bunten Pfahl. Bis es keine Lust mehr hatte.",
+     "behauptungen": [
+      {
+       "text": "Ich konnte nicht schlafen.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Das Kissen war weich. Ich hatte ein härteres bestellt. Man hat gelacht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Bis Mitternacht war ich im Gasthof.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "In Zimmer sieben. Es ist klein und hat ein Fenster. Mehr braucht ein Zimmer nicht."
+        }
+       ],
+       "bruch": [
+        "„Ihr Boot nicht“, sagst du. „Es hing seit dem frühen Abend am bunten Pfahl. Um halb zehn riss es sich los und fuhr ohne Sie nach Murano.“ Er denkt nach. „Dann schuldet mir die Wirtin Geld“, sagt er."
+       ],
+       "bricht": [
+        "lt_sein_boot"
+       ]
+      },
+      {
+       "text": "Ich bin nur ein Nachbar, der es gut meint.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Man klopft und fragt, ob alles in Ordnung ist. So macht man das wohl. Ich habe es gelesen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "feranis",
+       "text": "Gut. Ich war etwas früher hier. Ich bin um das Haus herumgefahren. Man darf ein Haus doch ansehen."
+      },
+      {
+       "wer": "feranis",
+       "text": "Dabei bin ich ins Wasser gefallen. Das sieht man ja. Ich tropfe."
+      }
+     ],
+     "hilfe": "Der Kanal ist grün. Er ist blau.",
+     "behauptungen": [
+      {
+       "text": "Das Wasser war sehr kalt.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Ausgesprochen kalt. Ich hätte wärmeres erwartet. Bei dem Aufwand."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Die Stiefel habe ich dabei verloren.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Gute Stiefel. Mit Eisen am Absatz, damit sie länger halten. Es waren meine einzigen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich lag im Kanal, bis zum Hals.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Man hört dann nichts mehr. Es ist eigentlich ganz angenehm."
+        }
+       ],
+       "bruch": [
+        "Du legst Tazios Wade auf den Tisch. Sie ist noch feucht und ein kleines bisschen blau. „Die schwimmt in keinem Kanal“, sagst du. „Die schwimmt montags in Bettinas Zuber. Und um eins ist jemand hineingerutscht.“ Herr Feranis betrachtet die Wade. Lange. „Ich hatte mich schon gefragt, was das ist“, sagt er."
+       ],
+       "bricht": [
+        "lt_waschblau"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "feranis",
+       "text": "Ich bin gerutscht. Es ging sehr schnell. Beim ersten Mal kam es mir länger vor."
+      },
+      {
+       "wer": "ich",
+       "text": "Beim ersten Mal?"
+      },
+      {
+       "wer": "feranis",
+       "text": "Hatschi."
+      },
+      {
+       "wer": "feranis",
+       "text": "Man verläuft sich leicht in einem fremden Haus. Eine Tür, eine Klappe, und schon liegt man in der Wäsche."
+      }
+     ],
+     "hilfe": "Ein Zimmer kann nur blau nennen, wer es blau gekannt hat.",
+     "behauptungen": [
+      {
+       "text": "Ich habe nichts mitgenommen.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Sehen Sie nach. In meinen Taschen ist nur Wasser. Leider."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In diesem Haus war ich noch nie.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Es ist sehr laut hier. Und rosa. Und überall steht etwas zu essen. Daran würde ich mich erinnern."
+        }
+       ],
+       "bruch": [
+        "„Sie haben Ginevra zum Ausruhen ins Blaue Zimmer geschickt“, sagst du. „Es ist blau. Unter fünf Tapeten. Zuletzt hat es jemand so gesehen, bevor Ginevra lesen konnte. ‚Fünf Jahre, zu klein‘ steht an der Wand.“ Im Kamin fällt ein Scheit um. Niemand sagt „Hatschi“."
+       ],
+       "bricht": [
+        "lt_tapete_blau"
+       ]
+      },
+      {
+       "text": "Die Leute hier kenne ich alle nicht.",
+       "mehr": [
+        {
+         "wer": "feranis",
+         "text": "Sie haben mir ihre Namen gesagt. Alle auf einmal. Einer hat mir den Puls gefühlt und einer die Hand gestreichelt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "lt_sein_boot",
+    "raetsel:r_rock",
+    "lt_tapete_blau",
+    "lt_ausrutscher",
+    "lt_ginevra_frei"
+   ],
+   "gibt": [
+    "lt_gerutscht"
+   ],
+   "falsch": [
+    {
+     "wer": "feranis",
+     "text": "Das ist ein Gegenstand. Es ist kein Einwand."
+    },
+    {
+     "wer": "feranis",
+     "text": "Hatschi. Bitte weiter."
+    },
+    {
+     "wer": "feranis",
+     "text": "Sie sind gründlich. Es führt nur nirgendwohin."
+    },
+    {
+     "wer": "feranis",
+     "text": "Das macht mich nicht trockener und nicht nasser."
+    },
+    {
+     "wer": "feranis",
+     "text": "Nein. Suchen Sie weiter. Ich habe Zeit. Man lässt mich ja nicht fort."
+    },
+    {
+     "wer": "feranis",
+     "text": "Das haben Sie mir schon einmal gezeigt. Oder ich habe schon einmal weggesehen."
+    }
+   ],
+   "abbruch": [
+    "Bettina kommt mit einer dreizehnten Decke. Danach ist er so gut verpackt, dass er nicht sprechen kann. Du wickelst ihn wieder ein Stück aus und fängst noch einmal an."
+   ],
+   "ende": [
+    "Er antwortet nicht. Er sieht an dir vorbei, durch die offene Tür. Dahinter liegt der Gang zum Schreibzimmer.",
+    {
+     "wer": "feranis",
+     "text": "Sieben."
+    },
+    {
+     "wer": "ich",
+     "text": "Was heißt sieben?"
+    },
+    {
+     "wer": "feranis",
+     "text": "Den Strich mit sieben Jahren gibt es nicht. In dem Jahr hat man es vergessen."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_wand",
+   "art": "handgriff",
+   "titel": "Einer geht in der Wand",
+   "text": [],
+   "hilfen": [
+    "Er geht erst in ein Zimmer und kommt dann wieder heraus. Zweimal macht er das.",
+    "Weich ist die Bibliothek, und es knirscht im Zuckerlager. Zum Schluss steht er auf Stein."
+   ],
+   "geloest": [
+    "Zuletzt hörst du eine Klappe. Sie quietscht nicht. Er hat sie angehoben, damit sie es nicht tut."
+   ],
+   "szene": {
+    "titel": "Einer geht in der Wand",
+    "auftrag": "Er fängt im Gang an, gleich hinter dem Spiegel. Wohin geht er?",
+    "handgriff": "schritte",
+    "hoerer": "saal",
+    "weg": [
+     "gang",
+     "biblio",
+     "gang",
+     "kammer",
+     "zucker",
+     "kammer",
+     "wanne"
+    ],
+    "gang": {
+     "takt": 0.58,
+     "schrittweite": 0.85
+    },
+    "raeume": [
+     {
+      "id": "biblio",
+      "name": "Bibliothek",
+      "boden": "teppich",
+      "x": 0,
+      "y": 0,
+      "b": 9,
+      "h": 6
+     },
+     {
+      "id": "gang",
+      "name": "Gang",
+      "boden": "holz",
+      "x": 9,
+      "y": 0,
+      "b": 4,
+      "h": 6
+     },
+     {
+      "id": "saal",
+      "name": "Ballsaal",
+      "boden": "holz",
+      "x": 13,
+      "y": 0,
+      "b": 11,
+      "h": 6
+     },
+     {
+      "id": "zucker",
+      "name": "Zucker",
+      "boden": "sand",
+      "x": 0,
+      "y": 6,
+      "b": 7,
+      "h": 6
+     },
+     {
+      "id": "kammer",
+      "name": "Kammer",
+      "boden": "holz",
+      "x": 7,
+      "y": 6,
+      "b": 6,
+      "h": 6
+     },
+     {
+      "id": "wanne",
+      "name": "Wäsche",
+      "boden": "stein",
+      "x": 13,
+      "y": 6,
+      "b": 6,
+      "h": 6
+     },
+     {
+      "id": "halle",
+      "name": "Halle",
+      "boden": "stein",
+      "x": 19,
+      "y": 6,
+      "b": 5,
+      "h": 6
+     }
+    ],
+    "tueren": [
+     {
+      "von": "biblio",
+      "nach": "gang",
+      "art": "tuer"
+     },
+     {
+      "von": "gang",
+      "nach": "saal",
+      "art": "glas"
+     },
+     {
+      "von": "gang",
+      "nach": "kammer",
+      "art": "schwelle"
+     },
+     {
+      "von": "kammer",
+      "nach": "zucker",
+      "art": "vorhang"
+     },
+     {
+      "von": "kammer",
+      "nach": "wanne",
+      "art": "tuer"
+     },
+     {
+      "von": "wanne",
+      "nach": "halle",
+      "art": "gitter"
+     }
+    ],
+    "unterwegs": [
+     {
+      "klang": "szene_dickesbuch",
+      "text": "Ein Buch klappt",
+      "bei": 1
+     },
+     {
+      "klang": "szene_papierfalten",
+      "text": "Papier knistert",
+      "bei": 4
+     },
+     {
+      "klang": "szene_wasserziel",
+      "text": "Wasser gluckst",
+      "bei": 6
+     }
+    ],
+    "notizen": [
+     "In der Bibliothek liegt ein dicker Teppich.",
+     "Vor der Kammer knarrt eine Diele. Immer.",
+     "Im Zuckerlager ist der Boden nie ganz sauber."
+    ],
+    "frage": "Was weißt du jetzt über ihn?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Er geht im Dunkeln wie zu Hause."
+     },
+     {
+      "text": "Er hat sich hoffnungslos verlaufen."
+     },
+     {
+      "text": "Er trägt etwas sehr Schweres."
+     }
+    ],
+    "id": "r_wand"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kuh",
+   "art": "handgriff",
+   "titel": "Fünf Freunde im Dunkeln",
+   "text": [],
+   "hilfen": [
+    "Hör zuerst hin. Jeder von ihnen ist auf seine eigene Art leise.",
+    "Gips, Kork, Mehl, Spitze und Federn. Mehr brauchst du nicht zu fühlen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Fünf Freunde im Dunkeln",
+    "auftrag": "Einer davon könnte er sein. Fang sie alle und sag, wen du am Ärmel hast.",
+    "handgriff": "blindekuh",
+    "auch": [
+     "ginevra",
+     "aurora",
+     "eusebio"
+    ],
+    "gaeste": [
+     {
+      "id": "tazio",
+      "text": "Tapp, ta-tapp",
+      "klang": "szene_tanzschritt",
+      "zeilen": [
+       "Jemand schleicht. Er schleicht im Dreivierteltakt.",
+       "Eine Hand nimmt sofort deine und hebt sie auf Schulterhöhe. Ihr könntet jetzt losgehen.",
+       "Sehr viel Spitze. Darunter ein Unterarm, der weiß, dass er gut aussieht."
+      ],
+      "pech": "„Bedaure! Aber Sie führen ausgezeichnet!“",
+      "antwort": "Exzellenz! Darf ich bitten? Nein? Dann lassen Sie bitte los, ich schleiche gerade!"
+     },
+     {
+      "id": "fiammetta",
+      "text": "Leise! Leise!",
+      "klang": "szene_besenstiel",
+      "zeilen": [
+       "Jemand flüstert: „Seid doch leise!“ Man hört es sicher bis Murano.",
+       "Trockener Gips bis zum Handgelenk. Die andere Hand hält einen Besen.",
+       "Hochgekrempelt bis zur Schulter. Hier will jemand sofort anfangen."
+      ],
+      "pech": "„Falsch! Und verraten Sie bloß nicht, wo ich stehe!“",
+      "antwort": "Woran haben Sie mich erkannt? Ich habe doch nur geflüstert!"
+     },
+     {
+      "id": "nico",
+      "text": "Knirsch",
+      "klang": "hand_knarz",
+      "zeilen": [
+       "Etwas knarrt wie ein kleines Schiff. Dazu zählt jemand leise bis zehn und wieder zurück.",
+       "Eine raue Hand. Du wolltest sie festhalten, aber sie hält sich an dir fest.",
+       "Nasse Wolle. Darunter etwas Festes, wie lauter Korken."
+      ],
+      "pech": "„Nein. Aber bitte nicht loslassen.“",
+      "antwort": "Ich bin’s. Gut, dass Sie mich haben. Ich hatte die Augen zu."
+     },
+     {
+      "id": "bettina",
+      "text": "Mm, mm, mm",
+      "klang": "szene_summt",
+      "zeilen": [
+       "Jemand summt vor Angst. Es ist sehr hoch und sehr richtig.",
+       "Eine kleine warme Hand. Sie legt dir sofort etwas Süßes hinein.",
+       "Weiche Baumwolle. Es staubt ein bisschen, als du zudrückst."
+      ],
+      "pech": "„Nein, falsch! Den Keks dürfen Sie trotzdem behalten!“",
+      "antwort": "Ich hab ihn! Ich hab ihn! Ach so. Sie haben mich."
+     },
+     {
+      "id": "oreste",
+      "text": "Hm. Gurr",
+      "klang": "szene_taube",
+      "zeilen": [
+       "Ein tiefes Brummen. Gleich daneben schlägt etwas sehr Kleines mit den Flügeln.",
+       "Eine große, ruhige Hand. Sie dreht deine um und fühlt dir den Puls.",
+       "Schwarzer Stoff mit Federn daran. Eine der Federn schaut dich an."
+      ],
+      "pech": "„Hm. Nein. Aber trinken Sie mehr Wasser.“",
+      "antwort": "Hm. Brav. Hundertzehn Schläge. Sie sollten sich bald einmal hinlegen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_bund",
+   "art": "handgriff",
+   "titel": "Neun Schlüssel für vierzig Türen",
+   "text": [],
+   "hilfen": [
+    "Leg den Bart unter das Blech. Wo eine Rille ist, braucht der Schlüssel eine Lücke.",
+    "Der zur Truhe ist hohl. Die Pforte ist das älteste Schloss, und sie rostet.",
+    "Der lange rostige gehört zur Pforte, der hohle aus Messing zur Truhe und der mit dem Herzen zu den Laternen."
+   ],
+   "geloest": [
+    "Eusebio nimmt den Ring zurück und zählt ihn mit dem Daumen durch. Neun. Dann hält er dir die offene Hand hin. „Und der zehnte, bitte“, sagt er."
+   ],
+   "szene": {
+    "titel": "Neun Schlüssel für vierzig Türen",
+    "auftrag": "Ihr braucht Licht, Decken und die Pforte. In dieser Reihenfolge, sagt Bettina.",
+    "handgriff": "schluesselbund",
+    "anfang": "Eusebio sagt: „Das Haus hat vierzig Türen und neun Schlüssel. Die übrigen einunddreißig hat Seine Erlaucht nie abgeschlossen.“",
+    "schloesser": [
+     {
+      "ort": "schrank",
+      "stoff": "eisen",
+      "bart": "1101",
+      "name": "Laternen",
+      "text": "Der Laternenschrank. Er ist abgeschlossen, seit Tazio einmal nachts Schattenspiele geübt hat.",
+      "auf": "Drei Laternen. Die mittlere geht sofort an, als hätte sie gewartet."
+     },
+     {
+      "ort": "truhe",
+      "stoff": "messing",
+      "stiel": "hohl",
+      "bart": "101",
+      "name": "Decken",
+      "text": "Eine lange Truhe. „Für nasse Gäste“, steht auf dem Deckel.",
+      "auf": "Zwölf Decken, und in jede ist ein Name eingestickt. In der untersten steht: „Für den Nächsten.“"
+     },
+     {
+      "ort": "tor",
+      "stoff": "rost",
+      "bart": "1011",
+      "gang": "schwer",
+      "name": "Pforte",
+      "text": "Die kleine Pforte. Im Schlüsselloch steckt schon etwas, und zwar von der anderen Seite.",
+      "auf": "Sie ächzt, sie knirscht, und dann geht sie auf. Draußen klirrt etwas auf den Stein."
+     }
+    ],
+    "schluessel": [
+     {
+      "griff": "krone",
+      "stoff": "silber",
+      "bart": "1111",
+      "lang": 20,
+      "text": "Der gehört zum Tafelsilber. Das Tafelsilber gehört inzwischen jemand anderem."
+     },
+     {
+      "griff": "herz",
+      "stoff": "eisen",
+      "bart": "1101",
+      "lang": 20,
+      "text": "Ein Herz am Griff. Damit findet ihn Eusebio auch im Dunkeln. Also immer."
+     },
+     {
+      "griff": "brezel",
+      "stoff": "kupfer",
+      "bart": "0111",
+      "lang": 18,
+      "text": "Die Zuckerkammer. Bettina hat ihn abgegeben, damit sie nicht in Versuchung kommt."
+     },
+     {
+      "griff": "ring",
+      "stoff": "rost",
+      "bart": "1011",
+      "lang": 26,
+      "text": "Lang wie eine Hand. Oben ist er ganz dünn gegriffen, von dreißig Jahren Hochwasser."
+     },
+     {
+      "griff": "ring",
+      "stoff": "rost",
+      "bart": "1110",
+      "lang": 25,
+      "text": "Der sieht der Pforte sehr ähnlich. Er ist für die Pforte vom Nachbarhaus. Niemand weiß, warum."
+     },
+     {
+      "griff": "oval",
+      "stoff": "messing",
+      "stiel": "hohl",
+      "bart": "101",
+      "lang": 16,
+      "text": "Innen hohl. Wenn man hineinbläst, macht er „Tüt“. Nico hat das einmal für ein Schiff gehalten."
+     },
+     {
+      "griff": "klee",
+      "stoff": "messing",
+      "stiel": "hohl",
+      "bart": "110",
+      "lang": 15,
+      "text": "Der gehört zur Spieluhr. Er tut so, als wüsste er alles, und dreht sich doch nur im Kreis."
+     },
+     {
+      "griff": "raute",
+      "stoff": "eisen",
+      "bart": "1010",
+      "lang": 19,
+      "text": "Auf dem Schildchen steht: „Unwichtig“. Darunter hat jemand geschrieben: „Doch.“"
+     },
+     {
+      "griff": "scheibe",
+      "stoff": "kupfer",
+      "bart": "011",
+      "lang": 12,
+      "text": "Das ist gar kein Schlüssel. Das ist ein sehr alter Keks. Bettina hat ihn gebacken, als einer fehlte."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rock",
+   "art": "handgriff",
+   "titel": "Drei Sorten nass",
+   "text": [],
+   "hilfen": [
+    "Bettinas Waschwasser ist blau, der Kanal ist grün. Am Kragen ist gar kein Wasser.",
+    "Von oben hat es getropft. Der Saum wurde nur eingetaucht. Und Salbe reibt man."
+   ],
+   "geloest": [
+    "Du hältst die drei Tücher neben den Rock. Sie passen. Wer in den Kanal fällt, wird überall grün. Er ist nur am Saum grün, vom Einsteigen."
+   ],
+   "szene": {
+    "titel": "Drei Sorten nass",
+    "auftrag": "Mach die Flecken von seinem Rock noch einmal.",
+    "handgriff": "fleckenprobe",
+    "anfang": "Bettina hat drei Servietten geholt und die Ärmel hochgeschoben. „Flecken kann ich gut“, sagt sie. „Meistens will ich es nur nicht.“",
+    "zeug": [
+     {
+      "id": "wasch",
+      "name": "Waschwasser",
+      "bild": "krug",
+      "farbe": "#3F66C4",
+      "sorte": "saft",
+      "text": "Lavendel und viel zu viel Waschblau"
+     },
+     {
+      "id": "kanal",
+      "name": "Kanalwasser",
+      "bild": "glas",
+      "farbe": "#6F8A5C",
+      "sorte": "saft",
+      "text": "Grün, und es riecht nach Dienstag"
+     },
+     {
+      "id": "kampfer",
+      "name": "Kampfersalbe",
+      "bild": "dose",
+      "farbe": "#E9DFB8",
+      "sorte": "creme",
+      "text": "Orestes Dose. Die Augen tränen sofort"
+     },
+     {
+      "id": "schoko",
+      "name": "Schokolade",
+      "bild": "tasse",
+      "farbe": "#5A3220",
+      "sorte": "saft",
+      "text": "Aus Auroras Tasse, mit drei Löffeln Honig"
+     },
+     {
+      "id": "wachs",
+      "name": "Kerzenwachs",
+      "bild": "kerze",
+      "farbe": "#D9B04A",
+      "sorte": "wachs",
+      "text": "Vom Leuchter, noch warm"
+     }
+    ],
+    "flecken": [
+     {
+      "id": "schultern",
+      "name": "Schultern und Rücken",
+      "grund": "rock",
+      "teile": [
+       "wasch:getropft"
+      ],
+      "text": "Blau, von oben bis zum Gürtel. So riecht kein Kanal, so riecht ein Wäscheschrank"
+     },
+     {
+      "id": "saum",
+      "name": "Der Saum",
+      "grund": "rock",
+      "teile": [
+       "kanal:gedrueckt"
+      ],
+      "text": "Grün, aber nur zwei Finger breit. So wird man nass, wenn man aus einem Boot steigt"
+     },
+     {
+      "id": "kragen",
+      "name": "Der Kragen",
+      "grund": "rock",
+      "teile": [
+       "kampfer:gerieben"
+      ],
+      "text": "Eingerieben, mit dem Daumen, jeden Tag ein bisschen mehr"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_waage",
+   "art": "handgriff",
+   "titel": "Gegen Ginevra, für Ginevra",
+   "text": [],
+   "hilfen": [
+    "Fang mit dem Besen an. Wo war sie, als er für sie dastand?",
+    "Für das Theaterstück brauchst du etwas, das eigentlich erst morgen herauskommen sollte. Aber es ist ja schon nach Mitternacht."
+   ],
+   "geloest": [
+    "„Aurora wollte es Ihnen erst morgen sagen“, sagst du. „Aber es ist jetzt morgen.“"
+   ],
+   "szene": {
+    "titel": "Gegen Ginevra, für Ginevra",
+    "auftrag": "Zu jedem Verdacht gibt es etwas, das ihn aufhebt.",
+    "handgriff": "entlasten",
+    "name": "Ginevra",
+    "figur": "dame",
+    "stil": "palazzo",
+    "anfang": "Sie hat sich selbst gezeichnet. Mit zu großer Nase, aus Bescheidenheit.",
+    "lasten": [
+     {
+      "was": "muenzturm",
+      "name": "Erbe",
+      "text": "Sie ist die Nichte. Sie erbt alles.",
+      "wer": "ginevra",
+      "id": "erbe",
+      "leicht": "Und seit Montag habe ich geglaubt, ich bekomme gar nichts."
+     },
+     {
+      "was": "tintenfass",
+      "name": "Tinte",
+      "text": "Sie hatte Tinte an drei Fingern.",
+      "wer": "ginevra",
+      "id": "tinte",
+      "leicht": "Die Hand schreibt das Stück. Der Daumen hilft."
+     },
+     {
+      "was": "besenfigur",
+      "name": "Ersatz",
+      "text": "An ihrem Platz stand ein Besen.",
+      "wer": "ginevra",
+      "id": "besen",
+      "leicht": "Er hat sich sehr gut gehalten. Besser als ich."
+     },
+     {
+      "was": "komoedie",
+      "name": "Bühne",
+      "text": "In ihrem Stück vermisst keiner den Onkel.",
+      "wer": "ginevra",
+      "id": "stueck",
+      "leicht": "Er wusste es? Die ganze Zeit? Und er ist trotzdem jedes Mal gekommen?"
+     }
+    ],
+    "gegen": [
+     {
+      "was": "tintentupfer",
+      "name": "Violette Tinte",
+      "text": "Violett schreibt hier nur einer: Topolino.",
+      "gegen": "tinte"
+     },
+     {
+      "was": "buchstabenkeks",
+      "name": "Kekse",
+      "text": "Bettina hat ihr Buchstaben gebacken.",
+      "falsch": "Ein Keks beweist leider nur, dass jemand einen gern hat."
+     },
+     {
+      "was": "stiefel",
+      "name": "Unter dem Tisch",
+      "text": "Sie sah von dort die Stiefel der Sonne.",
+      "gegen": "besen"
+     },
+     {
+      "was": "bart",
+      "name": "Ein falscher Bart",
+      "text": "Der Graf saß in jeder Premiere und lachte am lautesten.",
+      "gegen": "stueck"
+     },
+     {
+      "was": "halbblatt",
+      "name": "Der halbe Zettel",
+      "text": "Darauf steht, sie bekomme keinen Heller.",
+      "gegen": "erbe"
+     }
+    ],
+    "rest": [
+     {
+      "text": "Er kannte den Besen."
+     },
+     {
+      "text": "Er kannte ihr Stück."
+     },
+     {
+      "text": "Er kannte ihre Finger."
+     }
+    ],
+    "wackelt": [
+     {
+      "text": "Vorsicht, da drüben sitze ich. Ich habe seit Jahren nicht mehr geschaukelt.",
+      "wer": "ginevra"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tapete",
+   "art": "handgriff",
+   "titel": "Dreißig Jahre Wand",
+   "text": [],
+   "hilfen": [
+    "Die Jahreszahl steht am Rand. Ginevra war zwei, als sie in dieses Haus kam. Das war fünfunddreißig.",
+    "Je bunter die Tapete, desto kleiner war Ginevra."
+   ],
+   "geloest": [
+    "„Mich hat er auch gemessen“, sagt Ginevra. „An der Küchentür. Daneben steht jedes Mal: schon wieder größer, bravo.“",
+    "Das war im Flur. Er ist dort noch, hinter dem Schirmständer."
+   ],
+   "szene": {
+    "titel": "Dreißig Jahre Wand",
+    "auftrag": "Häng an jede Tapete die passende Erinnerung und zieh sie ab.",
+    "handgriff": "tapete",
+    "wer": "ginevra",
+    "anfang": "Nur zu. Unter der hier war schon eine andere, als ich klein war.",
+    "schichten": [
+     {
+      "id": "damast",
+      "muster": "damast",
+      "jahr": "1762",
+      "zettel": "Aurora sagt, eine Dichterin braucht Blumen, die nicht welken.",
+      "gut": "Zwei Jahre alt. Die Tinte da unten ist von mir."
+     },
+     {
+      "id": "streifen",
+      "muster": "streifen",
+      "jahr": "1756",
+      "zettel": "Ich war verliebt, und er trug immer Streifen.",
+      "gut": "Er hieß Marco und roch nach Fisch. Die Tapete hielt länger."
+     },
+     {
+      "id": "punkte",
+      "muster": "punkte",
+      "jahr": "1745",
+      "zettel": "Ich hatte die Masern. Wir haben gezählt, wer mehr hat.",
+      "gut": "Die Wand hat gewonnen. Er hat ihr gratuliert."
+     },
+     {
+      "id": "schiffe",
+      "muster": "schiffe",
+      "jahr": "1741",
+      "zettel": "Ich wollte zur See. Schon vor Murano war ihm schlecht.",
+      "gut": "Er hat bis zuletzt behauptet, es sei der Fisch gewesen."
+     },
+     {
+      "id": "papageien",
+      "muster": "papageien",
+      "jahr": "1737",
+      "zettel": "Ich habe jeden Morgen jeden einzeln begrüßt.",
+      "gut": "Guten Morgen, Alfonso. Du bist ja immer noch da."
+     },
+     {
+      "id": "blau",
+      "muster": "sterne"
+     }
+    ],
+    "fund": "Die kenne ich nicht. Die war vor mir da.",
+    "uebrig": [
+     {
+      "text": "Den Drachen durfte ich selbst an die Wand malen.",
+      "falsch": ""
+     }
+    ],
+    "marken": [
+     {
+      "hoch": 0.2,
+      "text": "fünf Jahre, zu klein"
+     },
+     {
+      "hoch": 0.36,
+      "text": "sechs Jahre, zu klein"
+     },
+     {
+      "hoch": 0.54,
+      "text": "acht Jahre, zu klein"
+     },
+     {
+      "hoch": 0.76,
+      "text": "zwölf Jahre, genügt"
+     }
+    ],
+    "falsch": [
+     "Nein, da war ich älter. Oder kleiner. Jedenfalls war ich es nicht.",
+     "Dazu passt die nicht. Sehen Sie auf das Jahr am Rand."
+    ],
+    "gerissen": [
+     "Langsam. Sie ist älter als Bettina."
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "lt_auster",
+    "lt_boot"
+   ],
+   "zeilen": [
+    "Eine blaue Auster, so schlecht gemalt wie ein Ohr. Fiammetta hat sie gesehen: am bunten Pfahl, und dann, wie sie davontrieb. Das war um halb zehn. Vor zehn Minuten konnte dieses Boot nicht mehr umkippen."
+   ],
+   "gibt": [
+    "lt_sein_boot"
+   ]
+  },
+  {
+   "aus": [
+    "lt_rosinen_reihe",
+    "lt_sieben_rosinen"
+   ],
+   "zeilen": [
+    "Auf der Anrichte im Ballsaal lag heute Abend schon einmal so eine Reihe. Sieben Stück, neben einem halben Soldo. Zwei Leute können Rosinen hassen. Aber nicht so ordentlich."
+   ],
+   "gibt": [
+    "lt_selber_esser"
+   ]
+  },
+  {
+   "aus": [
+    "lt_loch_im_kragen",
+    "lt_tuch"
+   ],
+   "zeilen": [
+    "Auf dem Steg hat er dir ein großes Schnupftuch geliehen. In der Ecke war ein viereckiges Loch, sauber umgenäht. Zwei Löcher, eine Schere. Und beide Male fehlt ein Name."
+   ],
+   "gibt": [
+    "lt_gleiches_loch"
+   ]
+  },
+  {
+   "aus": [
+    "lt_tapete_blau",
+    "lt_kinderloewe"
+   ],
+   "zeilen": [
+    "Ein Löwe unten im Schacht, wo nur ein Sechsjähriger hinkommt. Striche an einer blauen Wand. In diesem Haus ist vor Ginevra schon einmal ein Kind groß geworden. Schnell und allein."
+   ],
+   "gibt": [
+    "lt_kennt_haus"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wand",
+   "text": "In der Wand geht jemand. Wohin?",
+   "hilfen": [
+    "Eusebio steht an der Spiegeltür. Leg dein Ohr neben seins.",
+    "Teppich schluckt, Stein klackt, und Zucker knirscht."
+   ],
+   "fertig": [
+    "raetsel:r_wand"
+   ]
+  },
+  {
+   "id": "z_gang",
+   "text": "Im Dienergang ist es stockdunkel, und alle helfen dir.",
+   "hilfen": [
+    "Geh durch die Spiegeltür. Gleich dahinter steht jemand. Und dahinter noch jemand."
+   ],
+   "wenn": [
+    "ereignis:e_hinterher"
+   ],
+   "fertig": [
+    "raetsel:r_kuh"
+   ]
+  },
+  {
+   "id": "z_haken",
+   "text": "Der Umhang ist noch da. Nur der Mann darin fehlt.",
+   "hilfen": [
+    "Er hängt vorn im Dienergang am Haken. Sieh dir den Kragen von innen an.",
+    "Auch die Maske lohnt sich, und zwar am Kinn."
+   ],
+   "wenn": [
+    "ereignis:e_platsch"
+   ],
+   "fertig": [
+    "lt_loch_im_kragen"
+   ]
+  },
+  {
+   "id": "z_tor",
+   "text": "Die Pforte ist zu, und draußen ist jemand.",
+   "hilfen": [
+    "Eusebio hat neun Schlüssel. Die Pforte ist in der Wasserhalle, bei den fünf Stufen."
+   ],
+   "wenn": [
+    "ereignis:e_halle"
+   ],
+   "fertig": [
+    "raetsel:r_bund"
+   ]
+  },
+  {
+   "id": "z_boot",
+   "text": "Herr Feranis sagt, sein Boot sei gerade umgekippt.",
+   "hilfen": [
+    "Er sitzt im Speisesaal am Kamin. Lass dir das Boot beschreiben.",
+    "Fiammetta hat heute schon einmal ein leeres Boot gesehen. Mit einem Teller darauf. Oder einem Ohr."
+   ],
+   "wenn": [
+    "ereignis:e_feranis"
+   ],
+   "fertig": [
+    "lt_sein_boot"
+   ]
+  },
+  {
+   "id": "z_nase",
+   "text": "Alle sind sehr nett zu ihm. Fast alle.",
+   "hilfen": [
+    "Der Doktor hat ihm schon an die Nase gefasst. Frag ihn, was dabei herauskam.",
+    "Aurora ist ins Musikzimmer gegangen. Allein. Mitten in einem Auftritt."
+   ],
+   "wenn": [
+    "ereignis:e_feranis"
+   ],
+   "fertig": [
+    "lt_kein_schnupfen",
+    "lt_kein_schatz"
+   ]
+  },
+  {
+   "id": "z_rock",
+   "text": "Sein Rock hängt zum Trocknen. Was erzählt er?",
+   "hilfen": [
+    "Er hängt im Speisesaal am Garderobenständer. Sieh ihn dir auch von hinten an.",
+    "Mach dieselben Flecken noch einmal, auf einem Tuch. Dann weißt du, woher sie kommen."
+   ],
+   "wenn": [
+    "ereignis:e_feranis"
+   ],
+   "fertig": [
+    "lt_waschblau"
+   ]
+  },
+  {
+   "id": "z_ginevra",
+   "text": "Er zeigt auf Ginevra. Sie hat es gehört.",
+   "hilfen": [
+    "Sie sitzt im Schreibzimmer. Sprich mit ihr.",
+    "Auf dem Schreibtisch liegt schon ein Blatt mit einer Waage."
+   ],
+   "wenn": [
+    "ereignis:e_verdacht"
+   ],
+   "fertig": [
+    "lt_ginevra_frei"
+   ]
+  },
+  {
+   "id": "z_blau",
+   "text": "In diesem Haus gibt es kein Blaues Zimmer. Oder?",
+   "hilfen": [
+    "Frag Ginevra, was er zu ihr gesagt hat, bevor er so freundlich wurde.",
+    "Neben dem Sofa im Schreibzimmer löst sich eine Ecke von der Wand."
+   ],
+   "wenn": [
+    "lt_ginevra_frei"
+   ],
+   "fertig": [
+    "lt_tapete_blau"
+   ]
+  },
+  {
+   "id": "z_denken",
+   "text": "Zwei Dinge hast du heute schon einmal gesehen.",
+   "hilfen": [
+    "Ein Loch im Kragen und ein Loch im Schnupftuch. Beide sind viereckig.",
+    "Auf der langen Tafel steht der Teller, von dem er gegessen hat."
+   ],
+   "wenn": [
+    "ereignis:e_feranis"
+   ],
+   "fertig": [
+    "lt_gleiches_loch",
+    "lt_selber_esser"
+   ]
+  },
+  {
+   "id": "z_frage",
+   "text": "Jetzt sitzt er warm und trocken. Jetzt kannst du ihn fragen.",
+   "hilfen": [
+    "Du brauchst drei Dinge: sein Boot, seinen Rock und das Blaue Zimmer.",
+    "Lass ihn vorher noch ein wenig plaudern. Er weiß mehr über deinen Abend, als er dürfte."
+   ],
+   "wenn": [
+    "lt_tapete_blau"
+   ],
+   "fertig": [
+    "verhoer:v_feranis"
+   ]
+  },
+  {
+   "id": "z_innen6",
+   "text": "Schreib es innen in die sechste Maske.",
+   "hilfen": [
+    "Oben auf dem Bild wartet die Maske. Tippe eine Lücke an und dann ein Wort."
+   ],
+   "wenn": [
+    "ereignis:e_stab"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "gang_leuchter",
+   "zeilen": [
+    "Der Luftzug hat auch diese Kerze ausgeblasen. Danach hat er offenbar noch den Docht gerade gebogen."
+   ]
+  },
+  {
+   "id": "wandspiegel_1",
+   "zeilen": [
+    "Du siehst müde aus. Hinter dir ist niemand. Du siehst trotzdem noch einmal hin, und dann noch einmal."
+   ]
+  },
+  {
+   "id": "ballbank",
+   "zeilen": [
+    "Hier haben sieben Leute im Kreis gesessen. Auf jedem Platz liegen Krümel. Auf Orestes Platz liegt außerdem ein sehr kleines Ei."
+   ]
+  },
+  {
+   "id": "hallenkiste",
+   "zeilen": [
+    "Trockene Handtücher, ein ganzer Berg. Obendrauf ist ein Abdruck, als wäre dort jemand gelandet, der keinen Zuber wollte."
+   ]
+  },
+  {
+   "id": "schiffslaterne",
+   "zeilen": [
+    "Jemand hat ihr einen Zettel umgehängt: „Bitte anlassen. Er findet sonst nicht heim.“ Der Zettel ist sehr alt. Die Schrift ist von Eusebio."
+   ]
+  },
+  {
+   "id": "speisekamin",
+   "zeilen": [
+    "Das Feuer ist jetzt so groß, dass sich sogar die Suppenlöffel strecken. Vor dem Gitter trocknen zwei Strümpfe. Sie färben auf den Boden ab."
+   ]
+  },
+  {
+   "id": "grafenstuhl",
+   "zeilen": [
+    "Der Stuhl des Grafen. Niemand hat Herrn Feranis gesagt, dass er sich dort nicht hinsetzen soll. Er hat trotzdem einen anderen genommen, nachdem er diesen sehr lange angesehen hatte."
+   ]
+  },
+  {
+   "id": "schreibregal",
+   "zeilen": [
+    "Alle Stücke von Topolino, sauber gebunden. Neben jedem steckt eine Eintrittskarte. Es sind immer zwei Plätze nebeneinander."
+   ]
+  },
+  {
+   "id": "cembalo",
+   "zeilen": [
+    "Der Deckel ist zu. Drinnen summt noch ein sehr hohes C und findet den Ausgang nicht."
+   ]
+  },
+  {
+   "id": "steglaterne",
+   "zeilen": [
+    "Sie leuchtet auf ein Stück Steg, das ein wenig blauer ist als der Rest. Man könnte meinen, hier hätte der Himmel gesessen."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_hinterher",
+   "zeilen": [
+    {
+     "wer": "ich",
+     "text": "Er ist unten bei der Wäsche. Von da kommt er in die Wasserhalle."
+    },
+    "Niemand sagt etwas. Dann stehen alle gleichzeitig auf.",
+    {
+     "wer": "tazio",
+     "text": "Wir schleichen! In Zweierreihen!"
+    },
+    {
+     "wer": "fiammetta",
+     "text": "Ganz leise!"
+    },
+    "Eine der Tauben fällt vor Schreck von Orestes Schulter.",
+    {
+     "wer": "nico",
+     "text": "Und wenn er sich umdreht?"
+    },
+    {
+     "wer": "bettina",
+     "text": "Dann geben wir ihm den Krapfen!"
+    },
+    "Ginevra bleibt bei Aurora. Eine von beiden zittert, und die andere hält ihr die Hand. Du kannst nicht genau sehen, welche.",
+    "Eusebio öffnet die Spiegeltür. Aus dem Gang kommt ein langer kalter Luftzug. Er geht einmal durch den ganzen Saal und pustet jede Kerze einzeln aus.",
+    {
+     "wer": "oreste",
+     "text": "Hm. Der hat Manieren."
+    },
+    "Dann laufen fünf Leute gleichzeitig in einen Gang, der für einen gebaut ist."
+   ],
+   "wenn": [
+    "raetsel:r_wand"
+   ],
+   "titel": "Alle helfen",
+   "personen": {
+    "tazio": null,
+    "fiammetta": null,
+    "nico": null,
+    "bettina": null,
+    "oreste": null,
+    "ginevra": [
+     22.5,
+     4.5
+    ],
+    "aurora": [
+     21.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "e_platsch",
+   "zeilen": [
+    "Du zählst noch einmal nach, mit den Händen. Tazio, Fiammetta, Nico, Bettina, Oreste. Fünf.",
+    "Da streift dein Finger einen sechsten Ärmel. Oben am Kragen ist er aus Samt.",
+    "Du packst zu, so fest du kannst. Er wehrt sich nicht. Er ist leer.",
+    "Oreste bekommt endlich seine Laterne an. Umhang elf hängt am Haken, ganz gerade, mit der Falte nach vorn. Darüber hängt die weiße Maske.",
+    {
+     "wer": "nico",
+     "text": "Er hat ihn aufgehängt. Mitten auf der Flucht."
+    },
+    {
+     "wer": "bettina",
+     "text": "Das ist aber ordentlich von ihm."
+    },
+    "In diesem Augenblick kommt aus der Tiefe ein Geräusch. Zuerst ist es ein langes Rutschen, wie von einem Sack. Dann macht es platsch.",
+    "Danach ist es sehr lange still. Es ist die Stille von jemandem, der etwas nicht fassen kann.",
+    {
+     "wer": "bettina",
+     "text": "Das war der Wäscheschacht! Hinter der Kiste! Da rutscht alles Schmutzige hinunter, direkt in meinen Zuber!"
+    },
+    {
+     "wer": "ich",
+     "text": "Und was ist heute im Zuber?"
+    },
+    {
+     "wer": "bettina",
+     "text": "Lavendelwasser. Mit ganz viel Waschblau. Und Tazios Waden."
+    },
+    {
+     "wer": "tazio",
+     "text": "Meine guten Montagswaden!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_kuh"
+   ],
+   "gibt": [
+    "lt_umhang_da"
+   ],
+   "titel": "Der sechste Ärmel",
+   "zu": [
+    10.5,
+    3.5
+   ],
+   "personen": {
+    "tazio": [
+     10.5,
+     4.5
+    ],
+    "fiammetta": [
+     11.5,
+     4.5
+    ],
+    "nico": [
+     10.5,
+     5.5
+    ],
+    "bettina": [
+     11.5,
+     6.5
+    ],
+    "oreste": [
+     10.5,
+     7.5
+    ]
+   },
+   "wahl": {
+    "frage": "Hinter der Kiste gähnt ein Loch in der Wand. Eusebio nimmt lieber die Treppe. Und du?",
+    "optionen": [
+     {
+      "id": "rutschen",
+      "text": "Hinterherrutschen.",
+      "zeilen": [
+       "Es ist dunkel, es ist eng, und es ist mit Abstand der schönste Augenblick des ganzen Abends. Unten landest du auf einem Berg trockener Handtücher. Knapp daneben steht der Zuber."
+      ],
+      "gibt": [
+       "g_lt_gerutscht"
+      ]
+     },
+     {
+      "id": "treppe",
+      "text": "Auch die Treppe nehmen.",
+      "zeilen": [
+       "Du nimmst die Treppe, wie ein erwachsener Mensch. Auf halber Höhe hörst du in der Wand jemanden „Hui“ sagen. Es ist Oreste."
+      ],
+      "gibt": [
+       "g_lt_treppe"
+      ]
+     },
+     {
+      "id": "tazio",
+      "text": "Tazio den Vortritt lassen.",
+      "zeilen": [
+       "Tazio verbeugt sich vor dem Loch, hält sich die Nase zu und springt. Man hört ihn noch sehr lange. Dann hört man: „Eine ist da! Die linke! Es geht ihr gut!“"
+      ],
+      "gibt": [
+       "g_lt_tazio_zuerst"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_halle",
+   "zeilen": [
+    "Unten in der Wasserhalle steht Bettinas Zuber. Er ist halb leer. Die andere Hälfte steht drumherum.",
+    {
+     "wer": "bettina",
+     "text": "Er ist mitten hineingefallen! Der Arme!"
+    },
+    {
+     "wer": "fiammetta",
+     "text": "Der Arme? Wir jagen ihn!"
+    },
+    {
+     "wer": "bettina",
+     "text": "Ja, aber es war kalt!"
+    },
+    "Vom Zuber führt eine Spur durch die ganze Halle. Es sind keine Stiefel. Es sind Strümpfe, und sie sind so blau, dass man jede Zehe zählen kann.",
+    {
+     "wer": "nico",
+     "text": "Er hat die Stiefel ausgezogen. Damit wir ihn nicht hören."
+    },
+    "Die Spur geht zu den fünf Stufen und hinunter zur Pforte. Auf der ersten Stufe ist ein Fuß, auf der zweiten auch. Auf der dritten ist keiner.",
+    "Ihr rüttelt an der Pforte. Sie ist abgeschlossen. Von außen.",
+    "Orestes Laterne war mit im Schacht. Sie tropft und möchte heute nicht mehr.",
+    {
+     "wer": "eusebio",
+     "text": "Neun Schlüssel, Exzellenz."
+    },
+    "Er löst den großen Ring vom Gürtel und hält ihn dir hin. Seine Hände zittern. Du hast sie noch nie zittern sehen.",
+    {
+     "wer": "eusebio",
+     "text": "Heute müssen Sie. Meine Finger wissen gerade nicht, was sie wollen."
+    }
+   ],
+   "wenn": [
+    "wahl:e_platsch=rutschen|wahl:e_platsch=treppe|wahl:e_platsch=tazio"
+   ],
+   "gibt": [
+    "lt_blaue_spur"
+   ],
+   "titel": "Blaue Füße",
+   "zu": [
+    20.5,
+    23.5
+   ],
+   "personen": {
+    "tazio": [
+     22.5,
+     22.5
+    ],
+    "fiammetta": [
+     21.5,
+     21.5
+    ],
+    "nico": [
+     18.5,
+     23.5
+    ],
+    "bettina": [
+     19.5,
+     22.5
+    ],
+    "oreste": [
+     23.5,
+     22.5
+    ],
+    "eusebio": [
+     18.5,
+     21.5
+    ]
+   }
+  },
+  {
+   "id": "e_feranis",
+   "zeilen": [
+    "Nico hebt die Laterne. Fiammetta hebt den Besen. Bettina hebt den Krapfen.",
+    "Draußen auf dem Steg sitzt jemand. Er sitzt sehr gerade und hält den Hut auf den Knien. Der Hut tropft, der Bart tropft, und Stiefel hat er keine an.",
+    {
+     "wer": "feranis",
+     "text": "Hatschi."
+    },
+    {
+     "wer": "ich",
+     "text": "Herr Feranis?"
+    },
+    "Dein Nachbar aus Zimmer sieben sieht zu dir auf. Er sieht aus wie jemand, der eine Beschwerde hat und sie noch sortiert.",
+    {
+     "wer": "feranis",
+     "text": "Guten Abend. Mein Boot ist umgekippt."
+    },
+    {
+     "wer": "ich",
+     "text": "Was machen Sie denn hier, mitten in der Nacht?"
+    },
+    {
+     "wer": "feranis",
+     "text": "Ich konnte nicht schlafen. Da wollte ich nachsehen, ob Sie sich gut unterhalten."
+    },
+    "Fiammetta lässt den Besen sinken.",
+    {
+     "wer": "fiammetta",
+     "text": "Ein Nachbar! Ein kranker Nachbar! Und wir kommen mit einem Besen!"
+    },
+    {
+     "wer": "bettina",
+     "text": "Er ist ganz nass! Und seht mal, seine Füße! Die sind blau!"
+    },
+    "Es stimmt. So blau sind sonst nur Sommertage.",
+    {
+     "wer": "feranis",
+     "text": "Es ist kalt."
+    },
+    {
+     "wer": "bettina",
+     "text": "Die fallen gleich ab! Decken! Alle Decken!"
+    },
+    "Danach gibt es kein Halten mehr. Fünf Leute stürzen sich mit zwölf Decken auf einen Mann. Nach kurzer Zeit sieht man von ihm nur noch den Bart.",
+    "Du bleibst stehen und siehst auf die Bretter. Von der Pforte bis zu ihm sind es sieben Abdrücke. Du sagst nichts. Noch nicht."
+   ],
+   "wenn": [
+    "raetsel:r_bund"
+   ],
+   "titel": "Ein nasser Nachbar",
+   "zu": [
+    20.5,
+    27.5
+   ],
+   "ab": 1,
+   "personen": {
+    "feranis": [
+     20.5,
+     27.5
+    ],
+    "fiammetta": [
+     19.5,
+     27.5
+    ],
+    "bettina": [
+     21.5,
+     27.5
+    ],
+    "nico": [
+     22.5,
+     24.5
+    ],
+    "tazio": [
+     18.5,
+     27.5
+    ],
+    "oreste": [
+     23.5,
+     27.5
+    ],
+    "eusebio": [
+     19.5,
+     24.5
+    ]
+   }
+  },
+  {
+   "id": "e_kamin",
+   "zeilen": [
+    "Kurz darauf sitzt er im Speisesaal am Kamin. Eigentlich sitzt dort ein Berg aus Wolle, und der Berg hat einen Bart.",
+    {
+     "wer": "bettina",
+     "text": "Ich hole noch ein Kissen! Und einen Krapfen! Und noch ein Kissen!"
+    },
+    "Neben dem Stuhl steht Eusebio. Aus den Decken kommt eine schmale Hand und reicht den Hut zur Seite. Eusebio hat den Arm schon ausgestreckt. Keiner von beiden hat hingesehen.",
+    "Der Haushofmeister klopft mit dem Stab auf den Boden. Einmal, zweimal. Das dritte Mal kommt viel zu spät.",
+    {
+     "wer": "eusebio",
+     "text": "Seine … Herr … Herr Feranis. Rosinen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_feranis"
+   ],
+   "gibt": [
+    "lt_hut"
+   ],
+   "titel": "Hut ab",
+   "zu": [
+    11.5,
+    16.5
+   ],
+   "personen": {
+    "feranis": [
+     10.5,
+     14.5
+    ],
+    "oreste": [
+     11.5,
+     14.5
+    ],
+    "bettina": [
+     10.5,
+     15.5
+    ],
+    "tazio": [
+     15.5,
+     16.5
+    ],
+    "fiammetta": [
+     14.5,
+     17.5
+    ],
+    "nico": [
+     23.5,
+     22.5
+    ],
+    "eusebio": [
+     11.5,
+     11.5
+    ],
+    "aurora": [
+     28.5,
+     6.5
+    ],
+    "ginevra": [
+     5.5,
+     16.5
+    ]
+   }
+  },
+  {
+   "id": "e_tuch",
+   "zeilen": [
+    "Bettina schluchzt. Es ist ein sehr nasser Schluchzer, und er trifft Herrn Feranis am Ohr.",
+    {
+     "wer": "feranis",
+     "text": "Weint sie meinetwegen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ich glaube, ja."
+    },
+    "Er sieht sich um, ob jemand anderes gemeint ist. Dann greift er sehr langsam in die Weste und zieht ein großes Schnupftuch heraus. Es ist trocken geblieben, weil es siebenmal gefaltet war.",
+    "Er dreht es um, damit die saubere Seite außen ist, und hält es ihr hin. Am ausgestreckten Arm, als könnte sie beißen.",
+    {
+     "wer": "feranis",
+     "text": "Hier. Man benutzt eine Ecke nach der anderen."
+    },
+    "Bettina putzt sich die Nase. In der ganzen Mitte. Es klingt wie ein kleines Schiff, das heimkommt.",
+    {
+     "wer": "bettina",
+     "text": "Danke! Ich wasche es Ihnen gleich!"
+    },
+    {
+     "wer": "feranis",
+     "text": "Nein!"
+    },
+    "Es war das erste laute Wort, das er heute Abend gesagt hat. Alle sehen ihn an, sogar die Taube.",
+    {
+     "wer": "feranis",
+     "text": "Es hat keine Eile. Nicht waschen. Behalten Sie es."
+    },
+    {
+     "wer": "bettina",
+     "text": "Für immer?"
+    },
+    "Er rechnet kurz. Man sieht es ihm an.",
+    {
+     "wer": "feranis",
+     "text": "Für immer. Hatschi."
+    },
+    "Sie faltet es ganz klein und steckt es in die Schürzentasche, gleich neben den Zuckerlöwen. Dann klopft sie zweimal darauf, damit es weiß, wo es ist."
+   ],
+   "wenn": [
+    "thema:bettina_weint"
+   ],
+   "gibt": [
+    "lt_tuch_verschenkt"
+   ],
+   "titel": "Ein Schnupftuch",
+   "zu": [
+    11.5,
+    16.5
+   ]
+  },
+  {
+   "id": "e_verdacht",
+   "zeilen": [
+    "Als du am Kamin vorbeigehst, kommt eine schmale Hand aus den Decken und winkt dich heran. Mit einem Finger. Mehr war offenbar nicht nötig.",
+    {
+     "wer": "feranis",
+     "text": "Unter Nachbarn. Sie sehen sich das alles sehr genau an."
+    },
+    {
+     "wer": "ich",
+     "text": "Ich gebe mir Mühe."
+    },
+    {
+     "wer": "feranis",
+     "text": "Dann sehen Sie sich die Nichte an."
+    },
+    "Er spricht leise und ganz freundlich, wie jemand, der auf einen Rechenfehler hinweist.",
+    {
+     "wer": "feranis",
+     "text": "Sie erbt. Sie hatte Tinte an den Fingern. Sie stand nicht an ihrem Platz, dort stand ein Besen. Und sie schreibt Stücke über einen Onkel, den am Ende keiner vermisst."
+    },
+    {
+     "wer": "ich",
+     "text": "Das ist eine Menge."
+    },
+    {
+     "wer": "feranis",
+     "text": "Ich zähle nur zusammen."
+    },
+    "Eine Diele knarrt. In der Tür steht Ginevra, mit einem Blatt Papier in der Hand. Sie hat ihm Tee gebracht. Jetzt trägt sie ihn wieder hinaus.",
+    "Du siehst ihr nach. Dann siehst du ihn an.",
+    {
+     "wer": "ich",
+     "text": "Herr Feranis. Woher wissen Sie das mit dem Besen?"
+    },
+    "Im Kamin knackt es. Die Taube sieht von ihm zu dir und wieder zurück.",
+    {
+     "wer": "feranis",
+     "text": "Hatschi."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rock",
+    "ereignis:e_tuch"
+   ],
+   "gibt": [
+    "lt_verdacht"
+   ],
+   "titel": "Unter Nachbarn",
+   "zu": [
+    11.5,
+    13.5
+   ]
+  },
+  {
+   "id": "e_stab",
+   "zeilen": [
+    "Er steht auf. Er macht es ohne Hände, in einem einzigen Zug, und zwölf Decken rutschen gleichzeitig zu Boden.",
+    "Du hattest ihn kleiner in Erinnerung. Auf dem Steg war er ein nasser Kaufmann. Jetzt ist er einen halben Kopf größer und hat keinen Schnupfen mehr.",
+    {
+     "wer": "feranis",
+     "text": "Das Blaue Zimmer liegt nach Norden. Im Winter war morgens Eis im Waschkrug. Es hieß, das härtet ab."
+    },
+    "Es wird so still, dass man die Taube blinzeln hört.",
+    {
+     "wer": "feranis",
+     "text": "Es stimmt. Es härtet ab."
+    },
+    "Da fällt etwas um. Es ist lang, aus schwarzem Holz, und es hat einen silbernen Knauf. In achtundvierzig Jahren ist es noch nie umgefallen.",
+    "Der Mann in den blauen Strümpfen bückt sich. Er hebt den Stab auf und hält ihn Eusebio hin, mit dem Knauf voran.",
+    "Eusebio klopft. Dreimal. Diesmal stimmt der Takt.",
+    {
+     "wer": "eusebio",
+     "text": "Seine Erlaucht. Graf Leone Serafin."
+    },
+    "Niemand bewegt sich. In der Tür steht Ginevra mit einer frischen Tasse Tee.",
+    {
+     "wer": "ginevra",
+     "text": "Eusebio. Der Graf ist tot."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Ja, Fräulein Ginevra. Das auch."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_feranis"
+   ],
+   "gibt": [
+    "lt_leone"
+   ],
+   "titel": "Der Stab",
+   "zu": [
+    11.5,
+    13.5
+   ],
+   "personen": {
+    "ginevra": [
+     13.5,
+     13.5
+    ],
+    "aurora": [
+     14.5,
+     13.5
+    ],
+    "nico": [
+     15.5,
+     17.5
+    ]
+   },
+   "wahl": {
+    "frage": "Alle sehen den Mann in den blauen Strümpfen an. Dann sehen alle dich an. Was tust du?",
+    "optionen": [
+     {
+      "id": "verbeugen",
+      "text": "Du verbeugst dich.",
+      "zeilen": [
+       "Er verbeugt sich zurück. Es ist eine vollkommene Verbeugung, ohne Schwung und ohne Freude. Du hast sie heute Abend schon einmal gesehen, am Ende von sieben Spiegeln."
+      ],
+      "gibt": [
+       "g_lt_leone_verbeugt"
+      ]
+     },
+     {
+      "id": "decke",
+      "text": "Du hebst eine Decke auf und gibst sie ihm.",
+      "zeilen": [
+       "Er will sagen, dass er keine braucht. Er hat den Mund schon offen. Dann nimmt er sie. „Wie aufmerksam“, sagt er, und es klingt zum ersten Mal, als meinte er es."
+      ],
+      "gibt": [
+       "g_lt_leone_decke"
+      ]
+     },
+     {
+      "id": "sitzen",
+      "text": "Du bleibst sitzen und schreibst mit.",
+      "zeilen": [
+       "„Sie stehen nicht auf“, stellt er fest. „Ich schreibe“, sagst du. „Wie schreibt man Erlaucht?“ Er sagt es dir. Es scheint ihn noch nie jemand etwas gefragt zu haben, der dabei saß."
+      ],
+      "gibt": [
+       "g_lt_leone_sitzen"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Innen in der sechsten Maske",
+  "saetze": [
+   "Der Neunte war mein Nachbar, Zimmer {sieben}. Sein Boot war schon seit halb zehn {fort}.",
+   "Nass ist er vom {zuber}, und durch den Schacht rutschte er heute {zweiten}.",
+   "Er wollte, dass ich {ginevra} verdächtige. Dabei hat er den {besen} erwähnt, von dem er nichts wissen konnte.",
+   "Unter fünf Tapeten ist das Schreibzimmer {blau}. Eusebio nennt ihn {leone}."
+  ],
+  "hilfen": [
+   "Es riecht nach Lavendel, und eine Wade schwimmt darin.",
+   "Der Stab hat dreimal geklopft. Was hat Eusebio danach gesagt?"
+  ],
+  "luecken": {
+   "sieben": {
+    "liste": "nummern",
+    "wort": 0
+   },
+   "zweiten": {
+    "liste": "nummern",
+    "wort": 1
+   },
+   "fort": {
+    "liste": "zustand",
+    "wort": 0
+   },
+   "blau": {
+    "liste": "zustand",
+    "wort": 1
+   },
+   "zuber": {
+    "liste": "orte",
+    "wort": 0
+   },
+   "ginevra": {
+    "liste": "leute",
+    "wort": 0
+   },
+   "leone": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "besen": {
+    "liste": "sachen",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "nummern": [
+    {
+     "text": "Nummer sieben"
+    },
+    {
+     "text": "zum zweiten Mal"
+    },
+    {
+     "text": "Nummer dreißig"
+    },
+    {
+     "text": "zum ersten Mal"
+    }
+   ],
+   "zustand": [
+    {
+     "text": "schon weg"
+    },
+    {
+     "text": "ganz blau"
+    },
+    {
+     "text": "frisch gestrichen"
+    },
+    {
+     "text": "richtig rot"
+    }
+   ],
+   "orte": [
+    {
+     "text": "Waschzuber her"
+    },
+    {
+     "text": "Kanal her"
+    },
+    {
+     "text": "Regen her"
+    }
+   ],
+   "leute": [
+    {
+     "text": "Ginevra"
+    },
+    {
+     "text": "Graf Leone"
+    },
+    {
+     "text": "Topolino"
+    },
+    {
+     "text": "Oreste"
+    }
+   ],
+   "sachen": [
+    {
+     "text": "alten Besen"
+    },
+    {
+     "text": "letzten Krapfen"
+    },
+    {
+     "text": "lauten Pfau"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_stab"
+  ],
+  "gibt": [
+   "g_lt_maske6"
+  ]
+ }
+}
