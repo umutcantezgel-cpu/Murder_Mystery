@@ -83,6 +83,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/tagesfall/
       platforms: [web, windows, linux, macos]
     # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.

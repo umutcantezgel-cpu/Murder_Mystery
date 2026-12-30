@@ -1157,33 +1157,68 @@ Platz für zwei. Für dich und für das, was hier nicht zusammenpasst.
 +griff sortieren17 raetsel=r_albert17
 # Die Erinnerungen auseinanderlegen
 = Sort out the memories
-@raetsel r_albert17 art=auswahl
+@raetsel r_albert17 art=handgriff
 # Ein Mann mit Hut?
 = A man with a hat?
-Fünf Leute reden über einen Menschen. Vier von diesen Sätzen passen zu keinem, der eine Straßenbahn fährt. Welche?
-= Five people are talking about one person. Four of these sentences don’t fit anybody who drives a tram. Which ones?
-$ loesung: [1, 3, 5, 6]
-+optionen
-Er zog aus Scham den Kopf ein, bis er weg war.
-= He was so ashamed he pulled his head in until it was gone.
-Er strich zwei Tage lang einen Zaun und pfiff.
-= He spent two days painting a fence, whistling.
-Er fiel vom Tisch, wurde umgedreht und lief weiter.
-= He fell off the table, was turned over and walked on.
-Er kam mit der Linie vier auf die Minute.
-= His number four was on time to the minute.
-Er blinzelte von unten nach oben.
-= He blinked from the bottom up.
-Er brauchte für zwölf Meter eine halbe Stunde.
-= He took half an hour to cover twelve metres.
-Er trug immer einen Hut.
-= He always wore a hat.
+Probier jeden Satz am Kastanienmann aus. Was passt zu ihm?
+= Try every sentence on the chestnut man. What fits him?
+$ handgriff: "kastanien"
 ? Ein Zaun, eine Straßenbahn und ein Hut brauchen Hände, Füße und einen Kopf, der draußen bleibt.
 = A fence, a tram and a hat need hands, feet and a head that stays outside.
 ? Vier Sätze bleiben übrig: Kopf, Tisch, Blinzeln, zwölf Meter.
 = Four sentences are left: head, table, blinking, twelve metres.
 ! Du legst sie auf zwei Haufen. Auf dem einen steht ein Mann mit Hut und pfeift. Auf dem anderen steht jemand sehr viel weiter unten.
 = You put them in two piles. In one a man in a hat is standing and whistling. In the other somebody is standing very much lower down.
++anfang
+Milo hat noch Kastanien vom Herbst in der Jacke. Er baut dir einen Mann mit Hut.
+= Milo still has chestnuts from the autumn in his jacket. He builds you a man with a hat.
++links
+Ein Mann mit Hut
+= A man with a hat
++rechts
+Jemand anders
+= Somebody else
++figur art=mann
+# Mann
+= Man
++satz probe=kopf soll=ein
+Er zog aus Scham den Kopf ein, bis er weg war.
+= He was so ashamed he pulled his head in until it was gone.
+Der Hut rutscht ihm über die Augen. Der Kopf bleibt draußen.
+= The hat slides over his eyes. The head stays outside.
++satz probe=streichen soll=ja
+Er strich zwei Tage lang einen Zaun und pfiff.
+= He spent two days painting a fence, whistling.
+Latte für Latte, und dazu ein Lied. Das liegt ihm.
+= Slat by slat, with a tune to go with it. That suits him.
++satz probe=kippen soll=hilfe
+Er fiel vom Tisch, wurde umgedreht und lief weiter.
+= He fell off the table, was turned over and walked on.
+Er steht von allein auf und klopft sich die Hose ab. Umdrehen musste ihn niemand.
+= He gets up by himself and dusts off his trousers. Nobody had to turn him over.
++satz probe=bahn soll=ja
+Er kam mit der Linie vier auf die Minute.
+= His number four was on time to the minute.
+Auf die Minute. Er hatte sogar noch Zeit, den Hut gerade zu rücken.
+= On time to the minute. He even had a moment to straighten his hat.
++satz probe=licht soll=unten
+Er blinzelte von unten nach oben.
+= He blinked from the bottom up.
+Das Lid kommt von oben. Tarek hat das zu Hause auch nicht geschafft.
+= The lid comes down from above. Tarek couldn’t manage it at home either.
++satz probe=rufen soll=halbe
+Er brauchte für zwölf Meter eine halbe Stunde.
+= He took half an hour to cover twelve metres.
+Elf Sekunden. Und dabei hat er noch gegrüßt.
+= Eleven seconds. And that was with saying hello on the way.
++satz probe=hut soll=ja
+Er trug immer einen Hut.
+= He always wore a hat.
+Zwei Sprünge, und er hat ihn wieder. Ohne geht er nirgends hin.
+= Two jumps and he has it back. He won’t go anywhere without it.
++ganz
+„Drei passen, vier nicht“, zählt Milo. „Dann fehlt hier noch jemand.“
+= “Three fit, four don’t,” Milo counts. “Then somebody is still missing.”
 
 @ereignis swantje_n17 wenn=raetsel:r_albert17 gibt=f_rennen17
 # Swantje bringt einen Ordner
@@ -1222,29 +1257,111 @@ Hannes hält noch immer die sechste Schüssel.
 +griff wer_g17 raetsel=r_wer17
 # Tief Luft holen
 = Take a deep breath
-@raetsel r_wer17 art=auswahl
+@raetsel r_wer17 art=handgriff
 # Wer war Albert?
 = Who was Albert?
-Er mag Löwenzahn, er schläft im Winter in einer Kiste, und er ist seit bald dreizehn Jahren im Rennen.
-= He likes dandelions, he sleeps in a box all winter, and he has been in the race for nearly thirteen years.
-$ loesung: [3]
-+optionen
-Ottilies Mann
-= Ottilie’s husband
-Ottilies Dackel
-= Ottilie’s dachshund
-Ottilies Schildkröte
-= Ottilie’s tortoise
-Ottilies Gartenzwerg
-= Ottilie’s garden gnome
-Ottilies größter Kürbis
-= Ottilie’s biggest pumpkin
+Milo hat noch vier gebaut. Zu wem passen alle Sätze?
+= Milo has built four more. Who do all the sentences fit?
+$ handgriff: "kastanien"
 ? Ein Dackel braucht für zwölf Meter keine halbe Stunde. Ein Zwerg blinzelt nicht.
 = A dachshund doesn’t take half an hour over twelve metres. A gnome doesn’t blink.
 ? Wer kann den Kopf ganz einziehen?
 = Who can pull their head right in?
 ! „Eine Schildkröte“, sagst du. Es ist so still, dass man die Erde nachrutschen hört.
 = “A tortoise,” you say. It is so quiet that you can hear the soil slipping.
++anfang
+Er mag Löwenzahn, er schläft im Winter in einer Kiste, und er ist seit bald dreizehn Jahren im Rennen.
+= He likes dandelions, he sleeps in a box all winter, and he has been in the race for nearly thirteen years.
++figur art=mann
+# Mann
+= Man
++tut probe=kopf
+Nur der Hut gibt nach.
+= Only the hat gives way.
++tut probe=kippen
+Er ist schon wieder oben.
+= He is up again already.
++tut probe=licht
+Von oben nach unten. Wie bei allen, die hier Suppe essen.
+= From the top down. Like everybody who is eating soup here.
++tut probe=rufen
+Elf Sekunden. Es wird wohl Kuchen gegeben haben.
+= Eleven seconds. There must have been cake.
++figur art=dackel
+# Dackel
+= Dachshund
++tut probe=kopf
+Er schiebt den Kopf in deine Hand. Das ist etwas anderes.
+= He pushes his head into your hand. That is something else.
++tut probe=kippen
+Er rollt sich von allein herum und möchte es noch einmal.
+= He rolls over by himself and would like to do it again.
++tut probe=licht
+Von oben nach unten. Und dann sieht er dich sehr lange an.
+= From the top down. And then he looks at you for a very long time.
++tut probe=rufen
+Zwei Sekunden. Davon eine für die Kurve.
+= Two seconds. One of them for the bend.
++figur art=schildkroete
+# Schildkröte
+= Tortoise
++tut probe=kopf
+Weg. Nur noch Schale.
+= Gone. Nothing but shell.
++tut probe=kippen
+Die Beine rudern noch ein wenig. Dann geht es weiter, als wäre nichts gewesen.
+= The legs paddle a little longer. Then it’s off again as if nothing had happened.
++tut probe=licht
+Da. Das Lid kommt von unten.
+= There. The lid comes up from below.
++tut probe=rufen
+Eine halbe Stunde. Walter hat also richtig gehört.
+= Half an hour. So Walter heard right.
++figur art=zwerg
+# Zwerg
+= Gnome
++tut probe=kopf
+Er verzieht keine Miene.
+= He doesn’t turn a hair.
++tut probe=kippen
+Er liegt. Er würde auch bis zum Sommer liegen.
+= He is lying down. He would lie there until summer.
++tut probe=licht
+Nichts. Die Augen sind aufgemalt.
+= Nothing. The eyes are painted on.
++tut probe=rufen
+Er bleibt, wo man ihn hingestellt hat. Das ist sein Beruf.
+= He stays where he was put. That is his job.
++figur art=kuerbis
+# Kürbis
+= Pumpkin
++tut probe=kopf
+Welcher Kopf?
+= What head?
++tut probe=kippen
+Er rollt ein Stück und überlegt es sich dann.
+= It rolls a little way and then thinks better of it.
++tut probe=licht
+Da ist nichts, was blinzeln könnte.
+= There is nothing there that could blink.
++tut probe=rufen
+Er kommt nicht. Er wächst höchstens.
+= It isn’t coming. At most it is growing.
++satz probe=kopf soll=ein
+Er zog aus Scham den Kopf ein, bis er weg war.
+= He was so ashamed he pulled his head in until it was gone.
++satz probe=kippen soll=hilfe
+Er fiel vom Tisch, wurde umgedreht und lief weiter.
+= He fell off the table, was turned over and walked on.
++satz probe=licht soll=unten
+Er blinzelte von unten nach oben.
+= He blinked from the bottom up.
++satz probe=rufen soll=halbe
+Er brauchte für zwölf Meter eine halbe Stunde.
+= He took half an hour to cover twelve metres.
++ganz
+Viermal richtig. Milo macht den Mund auf und vergisst die Suppe.
+= Four out of four. Milo opens his mouth and forgets about the soup.
 
 @ereignis wer17 wenn=raetsel:r_wer17 gibt=f_albert17,f_nichtda17
 # Elf Minuten

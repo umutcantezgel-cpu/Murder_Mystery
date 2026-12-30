@@ -102,6 +102,7 @@ FAECHER = {
     'packen': (['Der Koffer', 'The suitcase'], ['Lauter Dinge, ein Koffer und ein Deckel, der nicht will.', 'A heap of things, a suitcase and a lid that would rather not.'], 'koffer', '7A4A2A'),
     'laermstreifen': (['Der Lärmschreiber', 'The noise meter'], ['Klingeln, rühren, fallen lassen. Die Feder schreibt alles auf.', 'Ring, stir, drop. The pen writes everything down.'], 'glocke', '4F6B62'),
     'kantenprobe': (['Schere oder Hand?', 'Scissors or hands?'], ['Schneide, reiß und falte selbst, bis deine Kante aussieht wie die alte.', 'Cut, tear and fold for yourself until your edge looks like the old one.'], 'schere', '3F6B57'),
+    'kastanien': (['Kastanienleute', 'Chestnut people'], ['Stups sie an, leuchte ihnen ins Gesicht, läute an der Tür. Von wem ist hier die Rede?', 'Nudge them, shine a light in their faces, ring the bell. Who is it all about?'], 'glocke', '6B4A2E'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
@@ -969,6 +970,21 @@ AUFGABEN['buecherwand'] = dict(
             [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
         ]),
     ],
+)
+
+AUFGABEN['kastanien'] = dict(
+    titel=[['Von wem ist die Rede?', 'Who is it about?'], ['Leute aus Kastanien', 'People made of chestnuts'], ['Das war kein Mensch', 'That was no person'], ['Ein Gast mit Eigenheiten', 'A guest with peculiarities']],
+    auftrag=['Zu wem passen alle Sätze?', 'Who do all the sentences fit?'],
+    hilfen=[['Läute zuerst an der Tür. Das trennt die Flinken von den Langsamen.', 'Ring at the door first. That separates the quick from the slow.'], ['Ein einziges Kreuz genügt, dann war es jemand anders.', 'A single cross is enough, then it was somebody else.'], ['Beim Blinzeln zählt, woher das Lid kommt.', 'With blinking, it matters where the lid comes from.']],
+    start=[['{A} erzählt von einem Besuch und verrät nicht, wer es war.', '{A} talks about a visitor and won’t say who it was.'], ['„Der hat sich danebenbenommen“, sagt {A}. Mehr war nicht zu erfahren.', '“That one behaved very badly,” says {A}. There was nothing more to be learned.'], ['{A} hat einen neuen besten Freund. Es ist nicht ganz klar, was für einen.', '{A} has a new best friend. It is not entirely clear what kind.'], ['Auf der Bank im Garten saß gestern jemand neben {A}.', 'Somebody was sitting next to {A} on the garden bench yesterday.']],
+    ende=[['{A} hat zugegeben, dass man sich seit Jahren duzt.', '{A} has admitted that they have been on first-name terms for years.'], ['Sie treffen sich jeden Donnerstag. Geredet wird wenig.', 'They meet every Thursday. Not much is said.'], ['{A} wollte es niemandem sagen. Es gab schon zu viele Fragen wegen der Ente.', '{A} didn’t want to tell anybody. There had been too many questions about the duck already.'], ['Die Figur steht jetzt bei {A} auf der Fensterbank, mit Blick nach draußen.', 'The figure now stands on {A}’s windowsill, looking out.']],
+    figuren=[['mann', ['Mann', 'Man']], ['dackel', ['Dackel', 'Dachshund']], ['schildkroete', ['Schildkröte', 'Tortoise']], ['zwerg', ['Zwerg', 'Gnome']], ['kuerbis', ['Kürbis', 'Pumpkin']], ['igel', ['Igel', 'Hedgehog']], ['ente', ['Ente', 'Duck']], ['schnecke', ['Schnecke', 'Snail']]],
+    saetze=dict(
+        kopf=dict(ein=[['Einmal angestupst, und der Kopf war weg.', 'One nudge and the head was gone.'], ['Beim ersten lauten Wort war kein Gesicht mehr da.', 'At the first loud word there was no face left.']], bleibt=[['Der Kopf blieb die ganze Zeit draußen.', 'The head stayed outside the whole time.'], ['Man durfte ruhig auf den Kopf drücken.', 'You were quite welcome to press on the head.']]),
+        kippen=dict(selbst=[['Fiel hin und stand gleich wieder.', 'Fell over and was up again at once.'], ['Hat sich nach dem Sturz selbst geholfen.', 'Needed no help after the fall.']], hilfe=[['Lag auf dem Rücken, bis jemand half.', 'Lay on its back until somebody helped.'], ['Nach dem Sturz musste man einmal umdrehen.', 'After the fall it took somebody to turn it over.']], liegt=[['Fiel um und blieb einfach liegen.', 'Fell over and simply stayed there.'], ['Nach dem Sturz kam gar nichts mehr.', 'After the fall nothing happened at all.']]),
+        licht=dict(oben=[['Blinzelte ganz gewöhnlich, von oben.', 'Blinked quite normally, from above.'], ['Das Lid kam von oben, wie bei uns.', 'The lid came down from above, like ours.']], unten=[['Blinzelte von unten nach oben.', 'Blinked from the bottom up.'], ['Das Lid kam von unten. Das war seltsam.', 'The lid came up from below. That was odd.']], nie=[['Hat kein einziges Mal geblinzelt.', 'Didn’t blink a single time.'], ['Sah ins Licht und verzog nichts.', 'Looked into the light and moved nothing.']]),
+        rufen=dict(blitz=[['War schneller an der Tür als die Glocke.', 'Was at the door faster than the bell.']], flink=[['War in elf Sekunden an der Tür.', 'Was at the door in eleven seconds.']], halbe=[['Brauchte bis zur Tür eine halbe Stunde.', 'Took half an hour to reach the door.']], nacht=[['Brauchte bis zur Tür die ganze Nacht.', 'Took all night to reach the door.']], nie=[['Kam nicht, als es läutete.', 'Didn’t come when the bell rang.']]),
+    ),
 )
 
 AUFGABEN['kantenprobe'] = dict(
