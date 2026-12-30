@@ -8568,5 +8568,11 @@
   "ankunft_g11_studio": "Studio",
   "ankunft_g11_regie": "Control room",
   "ankunft_g11_atem": "Hold your breath",
-  "ankunft_g11_sendung": "On the air"
+  "ankunft_g11_sendung": "On the air",
+  "ankunft_g12_ansehen": "Look at each other",
+  "ankunft_g12_horchen": "Listen to the valley",
+  "ankunft_g12_zwoelf": "Twelve!",
+  "ankunft_g12_elf": "Eleven!",
+  "ankunft_g12_zehn": "Ten!",
+  "ankunft_g12_glocke": "Reach for the bell"
 }

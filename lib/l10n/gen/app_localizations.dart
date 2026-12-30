@@ -40369,6 +40369,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Auf Sendung'**
   String get ankunft_g11_sendung;
+
+  /// No description provided for @ankunft_g12_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einander ansehen'**
+  String get ankunft_g12_ansehen;
+
+  /// No description provided for @ankunft_g12_horchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Tal horchen'**
+  String get ankunft_g12_horchen;
+
+  /// No description provided for @ankunft_g12_zwoelf.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf!'**
+  String get ankunft_g12_zwoelf;
+
+  /// No description provided for @ankunft_g12_elf.
+  ///
+  /// In de, this message translates to:
+  /// **'Elf!'**
+  String get ankunft_g12_elf;
+
+  /// No description provided for @ankunft_g12_zehn.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn!'**
+  String get ankunft_g12_zehn;
+
+  /// No description provided for @ankunft_g12_glocke.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der Glocke greifen'**
+  String get ankunft_g12_glocke;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

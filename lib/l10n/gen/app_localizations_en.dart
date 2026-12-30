@@ -25103,4 +25103,22 @@ class LEn extends L {
 
   @override
   String get ankunft_g11_sendung => 'On the air';
+
+  @override
+  String get ankunft_g12_ansehen => 'Look at each other';
+
+  @override
+  String get ankunft_g12_horchen => 'Listen to the valley';
+
+  @override
+  String get ankunft_g12_zwoelf => 'Twelve!';
+
+  @override
+  String get ankunft_g12_elf => 'Eleven!';
+
+  @override
+  String get ankunft_g12_zehn => 'Ten!';
+
+  @override
+  String get ankunft_g12_glocke => 'Reach for the bell';
 }

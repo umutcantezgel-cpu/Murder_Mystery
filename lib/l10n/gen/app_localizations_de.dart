@@ -25178,4 +25178,22 @@ class LDe extends L {
 
   @override
   String get ankunft_g11_sendung => 'Auf Sendung';
+
+  @override
+  String get ankunft_g12_ansehen => 'Einander ansehen';
+
+  @override
+  String get ankunft_g12_horchen => 'Ins Tal horchen';
+
+  @override
+  String get ankunft_g12_zwoelf => 'Zwölf!';
+
+  @override
+  String get ankunft_g12_elf => 'Elf!';
+
+  @override
+  String get ankunft_g12_zehn => 'Zehn!';
+
+  @override
+  String get ankunft_g12_glocke => 'Nach der Glocke greifen';
 }

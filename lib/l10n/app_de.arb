@@ -16226,5 +16226,11 @@
   "ankunft_g11_studio": "Studio",
   "ankunft_g11_regie": "Regie",
   "ankunft_g11_atem": "Den Atem anhalten",
-  "ankunft_g11_sendung": "Auf Sendung"
+  "ankunft_g11_sendung": "Auf Sendung",
+  "ankunft_g12_ansehen": "Einander ansehen",
+  "ankunft_g12_horchen": "Ins Tal horchen",
+  "ankunft_g12_zwoelf": "Zwölf!",
+  "ankunft_g12_elf": "Elf!",
+  "ankunft_g12_zehn": "Zehn!",
+  "ankunft_g12_glocke": "Nach der Glocke greifen"
 }
