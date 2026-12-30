@@ -126,6 +126,16 @@ const Map<String, Profil> schattenrisse = {
     Papierstueck([Offset(23, 35), Offset(27, 14), Offset(44, 9), Offset(62, 13), Offset(68, 31), Offset(84, 38), Offset(83, 41), Offset(64, 38), Offset(24, 41), Offset(9, 43), Offset(10, 39)]),
     Papierstueck([Offset(24, 98), Offset(26, 74), Offset(38, 82), Offset(56, 86), Offset(66, 80), Offset(68, 100)], eckig: true),
   ]),
+  // Ferdinand Himmelreich: rund, Backenbart, Fliege, vor dem Mund eine Praline.
+  'ferdinand': Profil(nase: 7, naseTief: 2, fuelle: 9, kinn: 1, zusatz: [
+    Papierstueck([Offset(38, 52), Offset(54, 60), Offset(66, 72), Offset(77, 80), Offset(78, 90), Offset(69, 91), Offset(64, 98), Offset(54, 93), Offset(40, 90), Offset(34, 70)]),
+    Papierstueck([Offset(28, 22), Offset(36, 12), Offset(48, 15), Offset(58, 9), Offset(62, 18), Offset(46, 26)]),
+    Papierstueck([Offset(56, 101), Offset(72, 95), Offset(74, 110), Offset(57, 105)], eckig: true),
+    Papierstueck([Offset(91, 73), Offset(96, 80), Offset(92, 92), Offset(98, 126), Offset(82, 126), Offset(84, 92), Offset(84, 80)]),
+    Papierstueck([Offset(83, 68), Offset(83, 60), Offset(87, 55), Offset(93, 55), Offset(97, 60), Offset(97, 68)]),
+    Papierstueck([Offset(81, 68), Offset(99, 68), Offset(96, 74), Offset(84, 74)], eckig: true),
+    Papierstueck([Offset(86, 61), Offset(90, 58.5), Offset(94, 61)], strich: 1.4, luft: true, offen: true),
+  ]),
   // Marcy Ellison: Kopfhörer, Locken, Mikrofon.
   'marcy': Profil(nase: 6, kinn: -1, schmal: 1, zusatz: [
     Papierstueck([Offset(66, 26), Offset(58, 14), Offset(42, 10), Offset(24, 16), Offset(13, 32), Offset(12, 50), Offset(8, 64), Offset(18, 78), Offset(32, 84), Offset(38, 66), Offset(40, 44), Offset(54, 30)]),

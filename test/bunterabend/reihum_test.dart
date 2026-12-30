@@ -33,7 +33,7 @@ void main() {
       }
     }
     final t = Buntertisch(vorrat.regeln);
-    List<Object?> los() => ['los', 1, 0, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1];
+    List<Object?> los() => ['los', 1, 0, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', -1, 1];
     t.wende((von: 'a', was: ['sitz', ['a', 'A'], ['b', 'B']]));
     expect(t.wende((von: 'a', was: los())), isFalse);
     t.wende((von: 'a', was: ['sitz', ['a', 'A'], ['b', 'B'], ['c', 'C']]));
@@ -70,8 +70,8 @@ void main() {
     expect(seite.runde!.gaeste.length, 4);
     await s.warte(6);
     // Ein Programm, in dem alles einmal vorkommt.
-    final saat = Iterable<int>.generate(500).firstWhere((n) => Abendlaenge.lang.programm(4, math.Random(n), einGeraet: true).toSet().length == 9);
-    s.seite.ziehFrei(['los', saat, Abendlaenge.lang.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', -1, 1]);
+    final saat = Iterable<int>.generate(500).firstWhere((n) => Abendlaenge.lang.programm(4, math.Random(n), einGeraet: true).toSet().length == Nummernart.values.where((x) => x.reihum).length);
+    s.seite.ziehFrei(['los', saat, Abendlaenge.lang.index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', -1, 1]);
     await s.warte(4);
     expect((s.tisch.laeuft, s.tisch.leute.length, s.tisch.einGeraet), (true, 4, true));
     await s.tippe('bunt-weiter');
@@ -103,7 +103,7 @@ void main() {
     final s = spiel(t, 5);
     await s.tippe('reihum-los');
     await s.warte(6);
-    s.seite.ziehFrei(['los', 11, Abendlaenge.staffel.index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', 0, 1]);
+    s.seite.ziehFrei(['los', 11, Abendlaenge.staffel.index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', 0, 1]);
     await s.warte(4);
     var behalten = 0;
     final merkt = Reihumspiel(t, vorrat, math.Random(5), pruefe: s.pruefe, zeige: (was) async {

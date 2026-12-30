@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui_web' as ui_web;
 
+import 'geduld.dart';
+
 /// Die Teile von flutter_soloud, die `Klang` braucht, auf der Web Audio API
 /// (nur `dart:js_interop`, ohne Paket). Namen, Reihenfolge und Lautstärken wie
 /// dort, damit `Klang` nicht wissen muss, worauf es spielt.
@@ -87,10 +89,20 @@ class SoLoud {
     return q;
   }
 
+  final _geduld = Geduld();
+
   Future<JSArrayBuffer> _hole(String datei) async {
-    final antwort = await _abrufen(ui_web.assetManager.getAssetUrl(datei)).toDart;
-    if (!antwort.ok) throw StateError('$datei: ${antwort.status}');
-    return antwort.arrayBuffer().toDart;
+    if (!_geduld.darf(datei)) throw NochNicht(datei);
+    try {
+      final antwort = await _abrufen(ui_web.assetManager.getAssetUrl(datei)).toDart;
+      if (!antwort.ok) throw StateError('$datei: ${antwort.status}');
+      final daten = await antwort.arrayBuffer().toDart;
+      _geduld.klappt(datei);
+      return daten;
+    } catch (_) {
+      _geduld.scheitert(datei);
+      rethrow;
+    }
   }
 
   Future<void> disposeSource(AudioSource q) async {

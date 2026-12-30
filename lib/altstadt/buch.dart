@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/mappe/material.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 
@@ -216,7 +217,7 @@ class _Einband extends CustomPainter {
 }
 
 /// Ein Register. Das offene ist aus demselben Papier wie die Seite.
-class _Zunge extends StatelessWidget {
+class _Zunge extends StatefulWidget {
   const _Zunge({super.key, required this.register, required this.farbe, required this.an, required this.onTap, this.nr});
   final Register register;
   final Color farbe;
@@ -225,7 +226,31 @@ class _Zunge extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_Zunge> createState() => _ZungeState();
+}
+
+class _ZungeState extends State<_Zunge> {
+  final _knoten = FocusNode(debugLabel: 'Register');
+
+  /// Wer mit einer Ziffer blättert, hat dieses Register gewählt: Der Rahmen kommt mit.
+  @override
+  void didUpdateWidget(_Zunge alt) {
+    super.didUpdateWidget(alt);
+    if (!widget.an || alt.an || !FokusRahmen.sichtbar || _knoten.hasFocus) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) FokusRahmen.waehle(_knoten);
+    });
+  }
+
+  @override
+  void dispose() {
+    _knoten.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final _Zunge(:an, :register, :farbe, :nr, :onTap) = widget;
     final schrift = an ? MDruck.tinte : Colors.white, form = const BorderRadius.vertical(top: Radius.circular(10)), quer = nr != null;
     final name = Text(register.name, maxLines: 1, overflow: TextOverflow.fade, softWrap: false, style: MRohSchrift.zwischentitel.copyWith(color: schrift, fontSize: quer ? 18 : 13, height: 1.15));
     return Padding(
@@ -237,6 +262,7 @@ class _Zunge extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: form),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
+            focusNode: _knoten,
             onTap: onTap,
             child: SizedBox(
               height: double.infinity,

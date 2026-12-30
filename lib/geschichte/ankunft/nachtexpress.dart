@@ -32,7 +32,8 @@ class AnkunftNachtexpress extends Ankunftsbild {
       nach: 0.2,
       klang: () {
         Klang.instanz.spiele('els_pfiff', varianten: 2, laut: 0.7);
-        Klang.instanz.spiele('els_bremst', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 1500));
+        // Steht nach 4,6 Sekunden, wie der Zug im Bild.
+        Klang.instanz.spiele('ankunft_lok', laut: 0.9);
         Klang.instanz.spiele('els_klappe', varianten: 3, laut: 0.7, nach: const Duration(milliseconds: 4900));
       },
       tat: Tat.tippen((l) => l.ankunft_ne_niesen, Icons.air_rounded, mal: 3, pause: 1.35, ab: 6.2, klang: (_) => Klang.instanz.einmal('szene_niesen', laut: 0.9)),

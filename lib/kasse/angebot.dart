@@ -111,6 +111,7 @@ class Angebot {
 abstract final class Kassenbuch {
   static const _allein = [
     Angebot('haelfte', von: 1, bis: 1, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.allein, wert: 4),
+    Angebot('pralinen', von: 1, bis: 1, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('nacht', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.allein),
     Angebot('strasse', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.schleichen}, womit: Womit.allein),
     Angebot('altstadt', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.schleichen, Lust.erzaehlen}, womit: Womit.allein),
@@ -126,12 +127,14 @@ abstract final class Kassenbuch {
     Angebot('augenzeuge', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.allein),
     Angebot('elstern', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde, Zeit.abend], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('vogelfrei', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.schleichen, Lust.erzaehlen}, womit: Womit.allein, weg: Routes.vogelfrei, wert: 1),
+    Angebot('butler', von: 1, bis: 1, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.allein, weg: Routes.butler, wert: 2),
     Angebot('passagiere', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 2),
     Angebot('hotel', von: 1, bis: 1, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.allein, wert: 1),
   ];
 
   static const _einGeraet = [
     Angebot('haelfte', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.einGeraet, wert: 1),
+    Angebot('pralinen', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.erzaehlen, Lust.knobeln, Lust.lachen}, womit: Womit.einGeraet, wert: 1),
     Angebot('auf_sendung', von: 2, bis: 4, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.lachen, Lust.lauschen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: Routes.aufSendung, wert: 2),
     Angebot('ohrenzeuge', von: 2, bis: 4, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.knobeln}, womit: Womit.einGeraet),
     Angebot('zeitung', von: 2, bis: 2, zeiten: [Zeit.kurz], lust: {Lust.knobeln}, womit: Womit.einGeraet),
@@ -141,6 +144,7 @@ abstract final class Kassenbuch {
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.einGeraet, weg: Routes.augenzeuge),
     Angebot('gesucht', von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen}, womit: Womit.einGeraet, weg: Routes.gesucht, zaehlt: true, grosseRunde: true, wert: 3),
     Angebot('vogelfrei', von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.schleichen, Lust.lachen}, womit: Womit.einGeraet, weg: Routes.vogelfrei, zaehlt: true, wert: 3),
+    Angebot('butler', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen}, womit: Womit.einGeraet, weg: Routes.butler, zaehlt: true, wert: 3),
     Angebot('maulwurf', von: 5, bis: Wunsch.viele, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.einGeraet, weg: Routes.maulwurf, zaehlt: true, grosseRunde: true, wert: 3),
     Angebot('stummfilm', von: 2, bis: 2, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lauschen, Lust.lachen, Lust.erzaehlen}, womit: Womit.einGeraet, weg: '${Routes.stummfilm}?zuzweit=1', wert: 3),
     Angebot('hotel', von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.knobeln, Lust.erzaehlen, Lust.lachen}, womit: Womit.einGeraet, weg: Routes.hotelRunde, grosseRunde: true, wert: 1),
@@ -157,6 +161,7 @@ abstract final class Kassenbuch {
     Angebot('kabinett', spiel: Partyspiel.kabinett, von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.knobeln, Lust.lachen}, womit: Womit.jeder, weg: Routes.wettrundeTreffen),
     Angebot('alibi', von: 3, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.alibirundeTreffen, wert: 1),
     Angebot('geruecht', von: 2, bis: 8, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen, Lust.erzaehlen}, womit: Womit.jeder, weg: Routes.geruechtTreffen, wert: 2),
+    Angebot('gesucht', spiel: Partyspiel.gesucht, von: 2, bis: Wunsch.viele, zeiten: [Zeit.kurz, Zeit.stunde], lust: {Lust.lachen}, womit: Womit.jeder, weg: Routes.gesuchtTreffen, wert: 3),
     Angebot('vogelfrei', spiel: Partyspiel.vogelfrei, von: 2, bis: 6, zeiten: [Zeit.stunde, Zeit.kurz], lust: {Lust.knobeln, Lust.schleichen, Lust.lachen}, womit: Womit.jeder, weg: Routes.vogelfreiTreffen, wert: 3),
     Angebot('maulwurf', von: 5, bis: Wunsch.viele, zeiten: [Zeit.stunde, Zeit.abend], lust: {Lust.lachen, Lust.erzaehlen, Lust.knobeln, Lust.schleichen}, womit: Womit.jeder, weg: Routes.maulwurfTreffen, wert: 3),
     Angebot('augenzeuge', von: 2, bis: 8, zeiten: [Zeit.kurz], lust: {Lust.lachen, Lust.knobeln}, womit: Womit.jeder, weg: Routes.zeugenrundeTreffen),

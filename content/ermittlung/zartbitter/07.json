@@ -1,0 +1,2479 @@
+{
+ "format": "ermittlung/1",
+ "id": "zartbitter_07",
+ "akte": "zartbitter",
+ "nr": 7,
+ "titel": "Ein Knopf mit einer Flamme",
+ "untertitel": "Eine Decke aus Schokolade, acht Paar Schuhe und einer, der nie lernt, um etwas zu bitten.",
+ "minuten": 70,
+ "start": "im_flur",
+ "zeit": "nacht",
+ "braucht": [
+  "za_kaspar_weg",
+  "za_leitung",
+  "za_plan",
+  "za_zugedeckt",
+  "za_sechs",
+  "za_luecke",
+  "za_sack",
+  "za_angebissen"
+ ],
+ "nimmt": [
+  "za_knoepfe",
+  "za_neubau",
+  "za_alle_wissen",
+  "za_trueffel",
+  "za_glocke",
+  "za_warme_fuesse",
+  "za_halb_eugenie"
+ ],
+ "ende": [
+  "ereignis:e_faden"
+ ],
+ "tot": [
+  "ferdinand"
+ ],
+ "vorspann": [
+  "Es ist fünf Uhr am Nikolausmorgen. Draußen ist es noch dunkel. Der Schnee fällt sehr leise, als wollte er niemanden wecken.",
+  "Vor der Tür zum Gießsaal steht Valentin. In der einen Hand hält er einen Spachtel, in der anderen eine Laterne. Er wärmt den Spachtel über dem Licht. Das tut er schon eine ganze Weile.",
+  "„Eine Decke“, sagt er, „hebt man an einer Ecke hoch. Und ganz langsam. Man weiß ja nie, wer darunter schläft.“"
+ ],
+ "abspann": [
+  "Es wird hell. Balduin hatte recht, darauf zu bestehen. Er steht im offenen Tor, dreht sich um und sieht nach, was die ganze Zeit hinter ihm war. Es ist ein Hof mit Schnee. Er ist ein bisschen enttäuscht.",
+  "Hinter Kaspars Namen auf deinem Zettel hast du jetzt etwas gemalt. Es ist ein Knopf. Du hast lange überlegt, ob du die Flamme mitmalen sollst. Du hast sie mitgemalt.",
+  "Der Knopf selbst liegt in deiner Westentasche. Du gibst ihn heute noch zurück. Es gibt keinen siebten.",
+  "Bleibt das blaue Buch. Darin steht, warum ein Mann abreißen lässt, was er liebt, und dazu Bindfaden für zwanzig Jahre kauft. „Lesen Sie es mir vor“, hat Kaspar gesagt. Dazu musst du es erst einmal finden. Er hat es dort versteckt, wo es nach nichts aussieht."
+ ],
+ "personen": {
+  "valentin": "an_der_giesstuer",
+  "finchen": [
+   20.5,
+   4.5
+  ],
+  "rosalie": "am_maltisch",
+  "florentin": [
+   29.5,
+   9.5
+  ],
+  "kaspar": "am_grossen_rad",
+  "balduin": [
+   4.5,
+   24.5
+  ],
+  "eugenie": [
+   10.5,
+   24.5
+  ],
+  "philippa": [
+   9.5,
+   24.5
+  ],
+  "ferdinand": [
+   13.5,
+   3.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "za_spuren",
+   "titel": "Schritte unter der Decke",
+   "text": "Unter der Schokolade gehen große Stiefel zu Ferdinands Stuhl und wieder hinaus. Erst danach lief der Hahn. Um eine Sohle ist ein Faden gebunden.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_bindfaden",
+   "titel": "Drei Nägel, dann ein Faden",
+   "text": "Kaspars Stiefel sind mit Bindfaden geflickt, zweimal um die Sohle und dann ein Knoten. Genau so ein Abdruck liegt unter der Schokolade, vor Ferdinands Stuhl.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_zehntes",
+   "titel": "Das zehnte Säckchen",
+   "text": "Ferdinand hat zehn Säckchen gepackt, für neun Leute. Auf dem zehnten steht kein Satz, da ist nur ein Kringel. Es riecht nach Kartoffeln. Ferdinand hat also gewusst, wer hinter den Kohlen wohnt.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "za_knopf",
+   "titel": "Der Knopf hinter dem Rad",
+   "text": "Hinter dem Rad vom großen Hahn klebte ein Messingknopf in der Schokolade. Vorn ist eine kleine Flamme darauf. Hinten hängt noch ein Stück Bindfaden, mit einem Knoten.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_kein_siebter",
+   "titel": "Kein siebter Knopf",
+   "text": "Ferdinand hat für Kaspars zwanzigstes Jahr sechs Messingknöpfe prägen lassen. Einen siebten gibt es nicht. Eugenie hat ihn gestrichen, denn Kaspar verliert nichts.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "za_angenaeht",
+   "titel": "Dieselbe Hand",
+   "text": "Der Knopf war mit demselben Bindfaden angenäht, mit dem Kaspars Stiefel geflickt sind. Kaspar stand am Stuhl, und Kaspar stand am großen Hahn.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "za_ablauf",
+   "titel": "Sechs Minuten",
+   "text": "Zwei Minuten am Rad, zwei Minuten am warmen Rohr, eine Weile hinter dem Stuhl. Dann ging der große Hahn auf. Zwischen dem Hahn und dem Rad fehlen noch einige Minuten. In dieser Zeit verschwand das blaue Buch.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_weste",
+   "titel": "„Den habe ich gesucht“",
+   "text": "Kaspar hat den Knopf sofort erkannt. Er sagt nicht, dass er ihm nicht gehört.",
+   "art": "aussage"
+  },
+  {
+   "id": "za_gestaendnis",
+   "titel": "Was Kaspar beim Heizen sagte",
+   "text": "Kaspar war es. Er dachte, Ferdinand wolle das Kesselhaus abreißen, mit ihm und Trüffel. Drei Tage lang hat er gewartet, dass Ferdinand etwas sagt. Ferdinand hat auch gewartet. Dann kam der Nebel.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_alle_da",
+   "titel": "Alle in der Tür",
+   "text": "Alle sind ins Kesselhaus gekommen, in Socken. Von Trüffel haben sie längst gewusst.",
+   "art": "gedanke"
+  },
+  {
+   "id": "za_gefragt",
+   "titel": "Eine einzige Frage",
+   "text": "Alle haben von Trüffel gewusst, auch Ferdinand. Alle haben gewartet, dass Kaspar etwas sagt. Kaspar hat gewartet, dass Ferdinand etwas sagt. Es hätte eine einzige Frage gereicht.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "za_rolle",
+   "titel": "Eine Rolle für zwanzig Jahre",
+   "text": "In Kaspars Säckchen lag eine riesige Rolle Bindfaden. Dazu schrieb Ferdinand: „Das müsste für die nächsten zwanzig Jahre reichen.“ Wer jemanden fortschickt, schreibt so etwas nicht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "za_socken",
+   "titel": "Acht Leute in Socken",
+   "text": "Eugenie trägt zwei verschiedene Strümpfe. Philippa stopft ihre selbst. Rosalie hat Rosen auf den Zehen. Auf Florentins Socken stehen Städte. Keiner hat es je einem anderen erzählt.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "boden7",
+   "ort": "giess_tuer",
+   "titel": "Die Schwelle zum Gießsaal",
+   "text": [
+    "Von hier bis zu Ferdinands Stuhl liegt alles unter einer glatten braunen Decke. Zwei Lampen stehen darin auf dem Kopf. Man könnte sich darin die Haare kämmen."
+   ],
+   "wenn": [
+    "thema:valentin_decke7"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "In die Knie gehen und die Schokolade abheben",
+     "zeilen": [
+      "Die Platten liegen auf einem Stapel. Valentin hat ein Tuch darübergelegt, aus Gewohnheit."
+     ],
+     "raetsel": "r_decke"
+    }
+   ]
+  },
+  {
+   "id": "reihe7",
+   "ort": [
+    21.5,
+    10.5
+   ],
+   "titel": "Acht Paar Schuhe",
+   "text": [
+    "Sie stehen auf dem roten Läufer, geputzt und leer. Am Rand steht noch ein Paar. Das sind deine. Finchen hat ihnen die Schnürsenkel gebügelt."
+   ],
+   "wenn": [
+    "thema:finchen_schuhe7"
+   ],
+   "handgriffe": [
+    {
+     "id": "wenden",
+     "text": "Die Schuhe umdrehen",
+     "zeilen": [
+      "Du hast alle wieder hingestellt, die Spitzen zur Wand. Bei einem Paar hast du dir besonders viel Mühe gegeben."
+     ],
+     "raetsel": "r_schuhe"
+    },
+    {
+     "id": "fuellen",
+     "text": "Die Säckchen verteilen",
+     "zeilen": [
+      "In jedem Schuh steckt jetzt etwas. Von oben sieht es aus wie acht Paar volle Backen."
+     ],
+     "wenn": [
+      "ereignis:e_bett"
+     ],
+     "raetsel": "r_saeckchen"
+    },
+    {
+     "id": "stiefel",
+     "text": "Kaspars Stiefel nehmen",
+     "zeilen": [
+      "Sie sind so schwer wie zwei kleine Öfen. Im linken raschelt es."
+     ],
+     "gibt": [
+      "m_stiefel"
+     ],
+     "wenn": [
+      "ereignis:e_tor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hahn7",
+   "ort": "schokohahn",
+   "titel": "Der große Hahn",
+   "text": [
+    "Ein rotes Rad, so groß wie ein Wagenrad. Darüber hängt das Glöckchen. Rechts unten hat sich die Schokolade gestaut und ist hart geworden. Der Stiefel mit dem Faden stand genau hier, die Spitze am Rad."
+   ],
+   "wenn": [
+    "thema:valentin_hahn7"
+   ],
+   "handgriffe": [
+    {
+     "id": "drehen",
+     "text": "Sich gegen das Rad stemmen",
+     "zeilen": [
+      "Das Glöckchen schwingt noch ein bisschen nach. Es klingelt nicht. Es denkt nur daran."
+     ],
+     "raetsel": "r_hahn"
+    }
+   ]
+  },
+  {
+   "id": "probiertisch7",
+   "ort": "probiertisch",
+   "titel": "Ferdinands Probiertisch",
+   "text": [
+    "Ein kleiner Löffel, eine Serviette und eine Karte, auf der noch nichts steht. Du stellst zwei Pralinen darauf. Eine ist rund und trägt eine Fliege aus Zucker. Die andere ist groß und ein bisschen schief."
+   ],
+   "wenn": [
+    "za_angenaeht"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen",
+     "text": "Die sechs Minuten nachstellen",
+     "zeilen": [
+      "Du nimmst die beiden Pralinen wieder herunter. Du isst sie nicht."
+     ],
+     "raetsel": "r_ablauf"
+    }
+   ]
+  },
+  {
+   "id": "feuer7",
+   "ort": "dampfkessel",
+   "titel": "Die Feuerklappe",
+   "text": [
+    "Der Druck ist niedrig, die Glut ist rot. Zwei Haufen Kohlen liegen bereit. Der linke ist kleiner und sauberer. Den hat er für dich gemacht."
+   ],
+   "wenn": [
+    "ereignis:e_weste"
+   ],
+   "handgriffe": [
+    {
+     "id": "heizen",
+     "text": "Mit Kaspar heizen",
+     "zeilen": [
+      "Es ist jetzt so warm, dass am Fenster die Eisblumen wieder Wasser werden."
+     ],
+     "raetsel": "r_heizen"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er trägt seine Schürze über dem Nachthemd. Geschlafen hat er nicht. Es war nur so spät, dass man ein Nachthemd anziehen musste."
+   ],
+   "themen": [
+    {
+     "id": "valentin_decke7",
+     "frage": "Wie hebt man vierhundert Liter Schokolade an?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Wie jede andere auch. Der Spachtel muss warm sein und die Hand kalt. Umgekehrt wird es Soße."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn etwas darunter ist?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Dann hebt man noch langsamer."
+      },
+      "Er hält dir den Spachtel hin. Er selbst sieht lieber zur Decke. Zur anderen, der oben."
+     ]
+    },
+    {
+     "id": "valentin_kinder7",
+     "frage": "Gießen Sie daraus noch Nikoläuse?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Die lag auf dem Boden! So etwas gibt man keinem Kind."
+      },
+      {
+       "wer": "ich",
+       "text": "Was wird dann daraus?"
+      },
+      {
+       "wer": "valentin",
+       "text": "Der Schneemann hat gesagt, ihm ist das gleich."
+      }
+     ]
+    },
+    {
+     "id": "valentin_fuss7",
+     "frage": "Wem gehören diese Spuren?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Ich sehe mir an, was in der Form ist. Nie, wer sie hingestellt hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Herr Brückner."
+      },
+      {
+       "wer": "valentin",
+       "text": "Fragen Sie die Schuhe. Bitte. Dann muss es keiner von uns sagen."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_decke"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_leitung"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Diese Leitung habe ich nie bemerkt. Dreiundzwanzig Jahre lang habe ich meine Milch daran gewärmt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Legen Sie es hin. Ich rühre es später unter."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_zehn"
+   ]
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sechzig Mützen, sechzig Nikoläuse. Finchen geht die Reihe ab wie ein General. Sie rückt jede einzelne Mütze gerade und dann wieder ein bisschen schief."
+   ],
+   "themen": [
+    {
+     "id": "finchen_fertig7",
+     "frage": "Alle sechzig?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Alle! Der letzte hat meine Mütze bekommen! Jetzt friere ich an den Ohren, aber er sieht großartig aus!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Bitte nichts Schweres! Wenn ich mich hinsetze, schlafe ich ein!"
+    }
+   ],
+   "wenn": [
+    "!raetsel:r_decke"
+   ]
+  },
+  {
+   "person": "finchen",
+   "gruss": [
+    "Sie steht im Flur zwischen lauter Schuhen. Sie stellt sie in zwei Reihen, die Spitzen zur Wand."
+   ],
+   "themen": [
+    {
+     "id": "finchen_schuhe7",
+     "frage": "Was machen Sie mit all den Schuhen?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Es ist doch Nikolaus! Um fünf stellt jeder seine Schuhe hin, und Herr Himmelreich geht mit einem Korb herum und tut etwas hinein! Jedes Jahr! Er macht das doch immer um fünf!"
+      },
+      "Sie sieht auf die Uhr. Es ist zehn nach fünf.",
+      {
+       "wer": "finchen",
+       "text": "Er kommt nicht."
+      },
+      "Es ist der erste Satz ohne Ausrufezeichen, den du von ihr hörst. Du würdest ihr sofort eins schenken.",
+      {
+       "wer": "ich",
+       "text": "Hinstellen kann man sie trotzdem."
+      },
+      {
+       "wer": "finchen",
+       "text": "Ja. Das habe ich auch gedacht. Damit die Schuhe es nicht merken."
+      }
+     ]
+    },
+    {
+     "id": "finchen_versteck7",
+     "frage": "Wo hat er die Geschenke denn versteckt?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Das sagt er nie! Er sagt nur jedes Jahr dasselbe: „Sie liegen beim Tapfersten im ganzen Haus. Und der weiß es nicht!“ Ich habe schon bei Kaspar gesucht! Und bei Fräulein Himmelreich!"
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ist denn tapfer?"
+      },
+      {
+       "wer": "finchen",
+       "text": "Kaspar, der kann glühende Kohlen riechen! Und Fräulein Himmelreich, die kann Leuten sagen, was sie schulden!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer hat Angst und geht trotzdem?"
+      },
+      "Sie macht den Mund auf. Dann macht sie ihn ganz langsam wieder zu.",
+      {
+       "wer": "finchen",
+       "text": "Oh!"
+      }
+     ],
+     "wenn": [
+      "raetsel:r_schuhe"
+     ]
+    },
+    {
+     "id": "finchen_traurig7",
+     "frage": "Geht es wieder?",
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Er hat an alle gedacht! Mittags schon! Das hat er doch gar nicht gewusst, dass er dann … Dass er nicht …"
+      },
+      "Sie sucht das passende Satzzeichen und findet keins. Du auch nicht.",
+      {
+       "wer": "finchen",
+       "text": "Ich mache das nächstes Jahr. Um fünf! Mit dem Korb! Einer muss es ja machen!"
+      }
+     ],
+     "wenn": [
+      "ereignis:e_zehn"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_bindfaden"
+     ],
+     "zeilen": [
+      {
+       "wer": "finchen",
+       "text": "Die hat er selbst geflickt! Er flickt alles selbst! Auch meine! Einmal hat er mir einen Knopf angenäht, den hat man nie wieder abbekommen!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "finchen",
+     "text": "Nicht auf die Schuhe treten! Die sind geputzt!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_decke"
+   ],
+   "id": "finchen#2"
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er sitzt auf dem Feldbett und hat zwei Paar Socken übereinander an. Trüffel liegt auf dem inneren Paar."
+   ],
+   "themen": [
+    {
+     "id": "balduin_mut7",
+     "frage": "Wer ist der Tapferste im ganzen Haus?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Der Kaspar. Oder das Fräulein Himmelreich. Ich jedenfalls nicht, ich habe schon Angst vor dem Wort."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie gehen seit dreißig Jahren jede Nacht hinaus."
+      },
+      {
+       "wer": "balduin",
+       "text": "Ja. Aber doch mit Angst!"
+      },
+      {
+       "wer": "ich",
+       "text": "Genau das meine ich."
+      }
+     ]
+    },
+    {
+     "id": "balduin_bett7",
+     "frage": "Was ist eigentlich unter Ihrem Bett?",
+     "zeilen": [
+      "Er zieht sofort die Füße hoch. Trüffel fällt dabei um.",
+      {
+       "wer": "balduin",
+       "text": "Das weiß niemand. Da sehe ich nicht nach. Seit dreißig Jahren nicht. Da unten ist es dunkel, und wer weiß, wer sich da etwas denkt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer wusste, dass Sie da nie nachsehen?"
+      },
+      {
+       "wer": "balduin",
+       "text": "Der Herr Himmelreich. Er hat gesagt, das sei der sicherste Ort der ganzen Fabrik."
+      },
+      "Ihr seht euch an. Dann seht ihr beide nach unten."
+     ],
+     "wenn": [
+      "thema:finchen_versteck7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Zeigen Sie es lieber der Laterne. Die sieht besser als ich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_bett"
+   ]
+  },
+  {
+   "person": "valentin",
+   "gruss": [
+    "Er steht auf der Schwelle, in Socken. Die Zehen hat er über die Kante gebogen, als stünde er an einem Schwimmbecken."
+   ],
+   "themen": [
+    {
+     "id": "valentin_hahn7",
+     "frage": "Wie dreht man den großen Hahn auf?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Mit der Brust. Mit den Händen allein rührt der sich nicht. Man lehnt sich dagegen und denkt an etwas Schweres."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn man eine Weste trägt?"
+      },
+      "Er antwortet nicht. Er streicht nur seine Schürze glatt. An der Schürze ist kein einziger Knopf.",
+      {
+       "wer": "valentin",
+       "text": "Darum trage ich Schleifen."
+      }
+     ]
+    },
+    {
+     "id": "valentin_schuhe7v",
+     "frage": "Waren Sie heute Nacht an diesem Hahn?",
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Um halb fünf, zum Füllen. Danach fasst ihn keiner mehr an. Er tropft sonst, und dann weint er die ganze Nacht."
+      }
+     ],
+     "wenn": [
+      "!raetsel:r_hahn"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_knopf"
+     ],
+     "zeilen": [
+      "Er sieht den Knopf an. Dann sieht er sehr lange den Kessel an.",
+      {
+       "wer": "valentin",
+       "text": "Er hat ihn immer mit dem Daumen poliert. Beim Zuhören. Den obersten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_zehntes"
+     ],
+     "zeilen": [
+      {
+       "wer": "valentin",
+       "text": "Ein Kringel. Ja. So eine Form habe ich ihm im Sommer gegossen. Er hat gesagt, es sei für eine Schnecke."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "valentin",
+     "text": "Ich sehe es mir an, wenn ich wieder etwas sehen kann."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_zehn"
+   ],
+   "id": "valentin#2"
+  },
+  {
+   "person": "eugenie",
+   "gruss": [
+    "Sie sitzt sehr aufrecht. Unter dem Schreibtisch sieht man ihre Füße. Ein Strumpf ist blau. Der andere ist schwarz."
+   ],
+   "themen": [
+    {
+     "id": "eugenie_strumpf7",
+     "frage": "Fräulein Himmelreich, Ihre Strümpfe …",
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Sind in Ordnung. Dieses Paar kommt zweimal vor. Das andere liegt in der Schublade und sieht genauso aus."
+      },
+      "Philippa hat davon gewusst. Man sieht es daran, wie sie nicht lacht."
+     ]
+    },
+    {
+     "id": "eugenie_sechs7",
+     "frage": "Wie viele Knöpfe mit einer Flamme gibt es?",
+     "zeilen": [
+      "Sie muss nicht nachsehen. Sie sieht trotzdem nach.",
+      {
+       "wer": "eugenie",
+       "text": "Sechs Stück, Messing, handgeprägt. Zum zwanzigsten Jahr. Ferdinand wollte sieben bestellen. Einen in Reserve."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "eugenie",
+       "text": "Ich habe den siebten gestrichen. „Kaspar verliert nichts“, habe ich gesagt."
+      },
+      "Du legst den Knopf auf den Tisch, mitten auf eine leere Zeile. Er passt genau hinein.",
+      {
+       "wer": "eugenie",
+       "text": "Dann hatte ich unrecht."
+      },
+      "Es ist sehr still. Philippa schiebt ihr das Lineal hin. Eugenie schiebt es zurück."
+     ],
+     "gibt": [
+      "za_kein_siebter"
+     ],
+     "wenn": [
+      "raetsel:r_hahn"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_spuren"
+     ],
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Unter der Schokolade. Natürlich. Unter allem liegt etwas. Darum räume ich ja auf."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_zehntes"
+     ],
+     "zeilen": [
+      {
+       "wer": "eugenie",
+       "text": "Zehn. Er hat mir gesagt, er hätte sich verzählt. Verzählt hat er sich nie. Es war das Einzige, was wir gemeinsam hatten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eugenie",
+     "text": "Dafür gibt es keine Spalte. Und heute mache ich auch keine neue auf."
+    }
+   ]
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er schaufelt Kohlen, in dicken grauen Socken. Sein Kittel ist bis oben zugeknöpft. „Um sechs“, sagt sein Rücken."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_stiefel7",
+     "frage": "Finchen hat auch Ihre Stiefel bekommen?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Hat gefragt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn Sie nicht gewollt hätten?"
+      },
+      {
+       "wer": "kaspar",
+       "text": "Hat gefragt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Um sechs."
+    }
+   ],
+   "wenn": [
+    "!bericht"
+   ]
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er hört auf zu schaufeln, bevor du etwas gesagt hast. Er stellt sich vor das Feuer, damit du nicht im Zug stehst."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_weste7",
+     "frage": "Machen Sie bitte den Kittel auf, Herr Lohmann.",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Ist kalt draußen."
+      },
+      {
+       "wer": "ich",
+       "text": "Wir sind drinnen."
+      },
+      {
+       "wer": "kaspar",
+       "text": "Ja."
+      },
+      "Er tut es nicht. Er wartet. Er wartet, bis du ihm zeigst, was du in der Hand hast."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_knopf"
+     ],
+     "zeilen": [
+      "Du machst die Hand auf. Er sieht hinein, wie man in ein Nest sieht.",
+      {
+       "wer": "kaspar",
+       "text": "Den habe ich gesucht."
+      }
+     ],
+     "gibt": [
+      "f_weste"
+     ]
+    },
+    {
+     "fakt": [
+      "za_spuren"
+     ],
+     "zeilen": [
+      "Er sieht auf seine Socken hinunter.",
+      {
+       "wer": "kaspar",
+       "text": "Hat eine Menge Schokolade gebraucht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "za_ablauf"
+     ],
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Sie haben gut gerechnet. Der Balduin auch."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Das ist es nicht. Sie wissen, was es ist."
+    }
+   ],
+   "wenn": [
+    "bericht",
+    "!raetsel:r_heizen"
+   ],
+   "id": "kaspar#2"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er sitzt auf der Kesselbank, zwischen Valentin und dem Rand. Man hört nur den Kessel."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_loeffel7",
+     "frage": "Warum haben Sie den Goldenen Löffel genommen?",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Er hat ihn jeden Abend angesehen. Mich nicht. Dann habe ich ihn geputzt. Ich putze alles, was ich benutze."
+      }
+     ]
+    },
+    {
+     "id": "kaspar_buch7",
+     "frage": "Wo ist das blaue Buch?",
+     "zeilen": [
+      "Er schüttelt den Kopf. Er sagt nicht nein. Er sagt: noch nicht.",
+      {
+       "wer": "kaspar",
+       "text": "Erst die Kinder."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Es ist gleich sechs."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_tor"
+   ],
+   "id": "kaspar#3"
+  },
+  {
+   "person": "balduin",
+   "gruss": [
+    "Er steht am Tor, mit Laterne und Wächteruhr. Trüffel sitzt vor ihm. Hinter ihm ist es zum ersten Mal ganz egal, wie dunkel es ist."
+   ],
+   "themen": [
+    {
+     "id": "balduin_sechs7b",
+     "frage": "Wie lange noch?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Eine Minute. Das Tor geht von selbst auf. Ich muss es nur anschauen, damit es sich traut."
+      }
+     ],
+     "wenn": [
+      "!ereignis:e_tor"
+     ]
+    },
+    {
+     "id": "balduin_polizei7",
+     "frage": "Und die beiden Schutzleute?",
+     "zeilen": [
+      {
+       "wer": "balduin",
+       "text": "Stehen noch davor. Um fünf haben sie dreimal geklopft. Das heißt: „Uns ist kalt.“ Ich habe zweimal zurückgeklopft. Das war gelogen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "balduin",
+     "text": "Nachher. Jetzt muss ich hinschauen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle"
+   ],
+   "id": "balduin#2"
+  },
+  {
+   "person": "kaspar",
+   "gruss": [
+    "Er tritt von einem Fuß auf den anderen. Er würde nie sagen, dass er friert."
+   ],
+   "themen": [
+    {
+     "id": "kaspar_anziehen7",
+     "frage": "Ihre Stiefel, Herr Lohmann.",
+     "zeilen": [
+      {
+       "wer": "kaspar",
+       "text": "Das war nicht nötig."
+      },
+      {
+       "wer": "ich",
+       "text": "Doch."
+      },
+      "Er nimmt den rechten und fährt hinein. Beim linken hält er inne. Etwas ist darin."
+     ],
+     "wenn": [
+      "m_stiefel"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaspar",
+     "text": "Später. Wenn es ein Später gibt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_tor"
+   ],
+   "id": "kaspar#4"
+  },
+  {
+   "person": "philippa",
+   "gruss": [
+    "Sie sitzt auf Eugenies Tisch und lässt die Beine baumeln. Ihre Strümpfe sind aus Seide. An der linken Ferse sind sie gestopft, sehr sorgfältig, mit rotem Garn."
+   ],
+   "themen": [
+    {
+     "id": "philippa_strumpf7p",
+     "frage": "Haben Sie die selbst gestopft?",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Ich habe vierhundert Angestellte. Natürlich habe ich sie selbst gestopft. Wenn das jemand anderer täte, wüsste er ja, dass ich ein Loch habe."
+      }
+     ]
+    },
+    {
+     "id": "philippa_sack7p",
+     "frage": "In Ihren Schuhen steckt übrigens etwas.",
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "In meinen? Ich bin die Konkurrenz."
+      },
+      {
+       "wer": "ich",
+       "text": "„Für den netten Herrn mit den Damenschuhen.“"
+      },
+      "Sie sieht auf ihre Füße. Sie schaut sehr lange nicht wieder auf."
+     ],
+     "wenn": [
+      "ereignis:e_zehn"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_knopf"
+     ],
+     "zeilen": [
+      {
+       "wer": "philippa",
+       "text": "Mein Heizer in Hamburg hat dreißig Jahre lang keine Knöpfe von mir bekommen. Er bekommt welche. Schreiben Sie das auf, sonst vergesse ich es."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "philippa",
+     "text": "Ich sage nichts. Ich habe kalte Füße, und zwar in jeder Hinsicht."
+    }
+   ]
+  },
+  {
+   "person": "rosalie",
+   "gruss": [
+    "Sie hat keine Socken an. Auf jeden Zeh hat sie eine winzige Rose gemalt. Bei der kleinen Zehe war kein Platz mehr, da ist es eine Knospe."
+   ],
+   "themen": [
+    {
+     "id": "rosalie_zehen7",
+     "frage": "Seit wann malen Sie die?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Seit dem ersten Tag. Man muss einen Ort haben, an dem niemand kostet."
+      }
+     ]
+    },
+    {
+     "id": "rosalie_plan7",
+     "frage": "Er hat große Fenster gezeichnet. Für wen wohl?",
+     "zeilen": [
+      {
+       "wer": "rosalie",
+       "text": "Fenster zeichnet man für den, der hinaussehen soll. Für den, der weg soll, zeichnet man eine Tür."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_hahn"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "za_knopf"
+     ],
+     "zeilen": [
+      "Sie legt ihn auf ihre Handfläche und dreht ihn ins Licht.",
+      {
+       "wer": "rosalie",
+       "text": "Die Flamme habe ich gezeichnet. Sie sollte aussehen, als würde sie nie ausgehen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rosalie",
+     "text": "Das ist mir zu grau. Kommen Sie wieder, wenn es hell wird."
+    }
+   ]
+  },
+  {
+   "person": "florentin",
+   "gruss": [
+    "Er sitzt auf der Flurbank. Auf seine Socken sind Städte gestickt, eine unter der anderen. Links endet es bei Lyon. Rechts ist noch viel Platz."
+   ],
+   "themen": [
+    {
+     "id": "florentin_staedte7",
+     "frage": "Haben Sie das gestickt?",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Im Bahnhof in … Nein. Hier auf dieser Bank. Immer im November, da ist wenig los auf der Welt."
+      }
+     ]
+    },
+    {
+     "id": "florentin_gestern7",
+     "frage": "Ihre Sohlen sind neunzehn Jahre alt und ganz neu.",
+     "zeilen": [
+      {
+       "wer": "florentin",
+       "text": "Ich habe sie geschont. Für die Reise."
+      },
+      "Er sieht zur Schuhreihe hinüber. Er überlegt.",
+      {
+       "wer": "florentin",
+       "text": "Vielleicht ist das falsch herum gedacht."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_schuhe"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "florentin",
+     "text": "Dazu fällt mir eine Geschichte ein. Aber sie wäre nicht wahr, und heute bin ich mit der Wahrheit unterwegs."
+    }
+   ],
+   "wenn": [
+    "!f_alle_da"
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_decke",
+   "art": "handgriff",
+   "titel": "Was die Decke zudeckt",
+   "text": [],
+   "hilfen": [
+    "Halt den Spachtel über die Laterne, bis er warm ist.",
+    "Erst die beiden langen Schnitte, dann die zwei quer.",
+    "Trag jede Platte auf den Stapel. Danach fegst du die Krümel weg."
+   ],
+   "geloest": [
+    "Große Stiefel. Sie gehen bis zum Stuhl. Dort stehen sie eine Weile nebeneinander, die Spitzen nach vorn. Dann gehen sie wieder hinaus."
+   ],
+   "gibt": [
+    "za_spuren"
+   ],
+   "szene": {
+    "titel": "Was die Decke zudeckt",
+    "auftrag": "Wärm den Spachtel, schneide die Schokolade in Platten und heb sie ab.",
+    "handgriff": "handwerk",
+    "bild": "schokoboden",
+    "anfang": "„Nicht drücken“, sagt Valentin zur Decke hinauf. „Fragen. Mit einer warmen Klinge.“",
+    "schritte": [
+     {
+      "id": "waerme",
+      "teil": "waerme",
+      "art": "druecken",
+      "sek": 2,
+      "text": "Den Spachtel über die Laterne halten",
+      "gut": "Er zischt nicht. Er seufzt nur. Dann ist er warm genug."
+     },
+     {
+      "id": "kanten",
+      "teil": "kante1,kante2",
+      "art": "ziehen",
+      "text": "Zwei lange Schnitte, von der Schwelle bis zum Stuhl",
+      "gut": "Die Klinge läuft wie durch Butter. Valentin hat aufgehört zu atmen, damit du nicht zitterst.",
+      "frueh": "„Mit einer kalten Klinge? Da springt sie Ihnen ins Gesicht!“"
+     },
+     {
+      "id": "quer",
+      "teil": "quer1,quer2",
+      "art": "ziehen",
+      "text": "Zwei Schnitte quer",
+      "gut": "Drei Platten. Sie sehen aus wie sehr große Tafeln. Er hätte gelacht.",
+      "frueh": "„Erst längs! Dann quer! Sonst wird es ein Puzzle!“"
+     },
+     {
+      "id": "tafeln",
+      "teil": "tafel1,tafel2,tafel3",
+      "art": "tragen",
+      "text": "Die Platten abheben und auf den Stapel legen",
+      "gut": "Darunter sind Kacheln. Und auf den Kacheln ist jemand gegangen.",
+      "frueh": "„Die hängt noch fest. Rundherum schneiden!“"
+     },
+     {
+      "id": "krumen",
+      "teil": "krumen",
+      "art": "wischen",
+      "text": "Die Krümel wegfegen",
+      "gut": "Ein ganzer Stiefel, so deutlich wie ein Stempel. Lauter kleine Nägel, schön am Rand entlang."
+     },
+     {
+      "id": "faden",
+      "teil": "faden",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Den deutlichsten Abdruck ansehen",
+      "gut": "Quer über die Sohle laufen zwei dünne Striche. In der Mitte sitzt ein Knoten. Das ist kein Nagel. Das ist ein Faden.",
+      "frueh": "„Da liegen noch Krümel. Erst fegen.“"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "los",
+      "text": "„Nur noch einen Augenblick. Kalt klebt sie.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schuhe",
+   "art": "handgriff",
+   "titel": "Acht Paar Sohlen",
+   "text": [],
+   "hilfen": [
+    "Ein Schuh verrät, wo er war. Manche verraten, wo sie nie waren.",
+    "Von oben sieht man es auch: Farbe, Holz, Filz, Knöpfe, Zeitungspapier."
+   ],
+   "geloest": [
+    "Du stellst den Stiefel wieder hin. Drei Nägel, dann ein Faden. Drei Nägel, dann ein Faden."
+   ],
+   "gibt": [
+    "za_bindfaden"
+   ],
+   "szene": {
+    "titel": "Acht Paar Sohlen",
+    "auftrag": "Dreh ein Paar nach dem anderen um. Zu jedem gibt es einen Satz.",
+    "handgriff": "handwerk",
+    "bild": "schuhreihe",
+    "anfang": "Finchen hält die Laterne. Schuhe von unten anzusehen ist, als läse man fremde Tagebücher. Du flüsterst.",
+    "schritte": [
+     {
+      "id": "rosalie",
+      "teil": "rosalie",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Diese Schuhe haben mehr gemalt als mancher Maler.",
+      "gut": "Rosa, Gelb und ein bisschen Himmel. Rosalie hat unterwegs überall kleine Rosen hinterlassen und es nie gemerkt."
+     },
+     {
+      "id": "valentin",
+      "teil": "valentin",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Diese sind aus Holz und kommen trotzdem aus dem Tanzsaal.",
+      "gut": "Vorn ist eine Stelle ganz blank. Dort hat sich Valentin gedreht. Immer auf demselben Fuß.",
+      "frueh": "„Das Paar kommt auch noch dran!“, flüstert Finchen. „Erst das, was im Satz steht!“"
+     },
+     {
+      "id": "florentin",
+      "teil": "florentin",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Diese waren schon in Paris, Mailand und Madrid. Sagt man.",
+      "gut": "Die Sohlen glänzen wie am ersten Tag. Neunzehn Jahre, und sie kennen nur diesen Hof.",
+      "frueh": "„Der war doch noch gar nicht dran! Der ist sehr schüchtern!“"
+     },
+     {
+      "id": "balduin",
+      "teil": "balduin",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Diese hört man nie. Das ist Absicht.",
+      "gut": "Dicker Filz. Er geht so leise, damit das Dunkle ihn nicht hört. Das Dunkle geht leider genauso leise.",
+      "frueh": "„Pst! Die schlafen!“"
+     },
+     {
+      "id": "philippa",
+      "teil": "philippa",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Diese waren an diesem Abend am weitesten im Schnee. Sie geben es nur ungern zu.",
+      "gut": "Zwei schmale, spitze Absätze. An einem klebt noch ein rotes Haar aus dem Bart von Herrn Schmidt.",
+      "frueh": "„Die sind aus Hamburg! Die muss man siezen!“"
+     },
+     {
+      "id": "finchen",
+      "teil": "finchen",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "In diesen steckt vorn eine Zeitung.",
+      "gut": "Zwei Nummern zu groß. „Ich wachse noch hinein!“, sagt Finchen. Sie sagt es seit drei Jahren.",
+      "frueh": "„Später! Erst raten!“"
+     },
+     {
+      "id": "eugenie",
+      "teil": "eugenie",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Diese stehen so gerade, dass man daran ein Bild aufhängen könnte.",
+      "gut": "Gleichmäßig abgelaufen, links wie rechts. Vermutlich hat sie es jeden Abend nachgemessen.",
+      "frueh": "„Die nicht verrücken! Sie merkt es!“"
+     },
+     {
+      "id": "kaspar",
+      "teil": "kaspar",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Eins ist noch übrig. Du hast es bis zum Schluss stehen lassen.",
+      "gut": "Lauter Nägel, schön am Rand entlang. In der Mitte ist die Sohle mit Bindfaden festgebunden. Zweimal herum, und dann ein Knoten.",
+      "frueh": "„Die sind so schwer! Die machen wir zuletzt!“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_saeckchen",
+   "art": "zuordnen",
+   "titel": "Säckchen ohne Namen",
+   "text": [
+    "Ferdinand hat keine Namen darauf geschrieben. Namen konnte er sich merken. Er fand sie nur zu kurz."
+   ],
+   "hilfen": [
+    "Auf welcher Schulter lag jeden Morgen seine Hand? Und wer rutscht auf der Kesselbank?",
+    "Den Tapfersten habt ihr gerade gefunden. Er lag unter seinem eigenen Bett."
+   ],
+   "geloest": [
+    "Acht Säckchen, acht Paar Schuhe. Es passt alles. Er hat jeden von ihnen ganz genau gekannt."
+   ],
+   "links": [
+    "„Für die linke Schulter.“",
+    "„Für die Hand, die auch um Mitternacht nicht zittert.“",
+    "„Für die, die immer recht hat. Auch heute.“",
+    "„Für den, der immer ein Stück rutscht.“",
+    "„Für das Ausrufezeichen!“",
+    "„Für unterwegs. Diesmal wirklich.“",
+    "„Für den Tapfersten im ganzen Haus.“",
+    "„Für den netten Herrn mit den Damenschuhen.“"
+   ],
+   "rechts": [
+    "Holzschuhe, vorn blank getanzt",
+    "Kleine Schuhe mit rosa Klecksen",
+    "Blaue Schuhe, genau parallel",
+    "Stiefel, mit Bindfaden geflickt",
+    "Schuhe mit einer Zeitung darin",
+    "Reiseschuhe mit nagelneuen Sohlen",
+    "Schuhe aus dickem Filz",
+    "Rote Schuhe mit sehr schmalen Absätzen"
+   ]
+  },
+  {
+   "id": "r_hahn",
+   "art": "handgriff",
+   "titel": "Mit der ganzen Brust",
+   "text": [],
+   "hilfen": [
+    "Das Rad dreht man im Kreis. Der Kessel ist leer, es kommt nichts mehr heraus.",
+    "Unten rechts blitzt etwas in der harten Schokolade. Häng die Laterne davor.",
+    "Leg es auf das Tuch, reib es sauber und dreh es um."
+   ],
+   "geloest": [
+    "Du legst den Knopf in deine Hand und machst sie zu. Er ist sehr klein. Er wird darin warm."
+   ],
+   "gibt": [
+    "za_knopf"
+   ],
+   "szene": {
+    "titel": "Mit der ganzen Brust",
+    "auftrag": "Dreh am großen Hahn. Dann sieh nach, was dahinter liegt.",
+    "handgriff": "handwerk",
+    "bild": "grosserhahn",
+    "anfang": "Du legst beide Hände auf das Rad. Es ist kalt und denkt nicht daran, sich zu drehen.",
+    "schritte": [
+     {
+      "id": "rad",
+      "teil": "rad",
+      "art": "drehen",
+      "mal": 0.5,
+      "text": "Mit der Brust gegen das Rad lehnen und drehen",
+      "gut": "Es gibt nach, mit einem Ruck. Etwas drückt dich dabei gegen das Brustbein. Genau dort, wo bei einer Weste der oberste Knopf sitzt."
+     },
+     {
+      "id": "laterne",
+      "teil": "laterne",
+      "art": "tragen",
+      "text": "Die Laterne vor die harte Schokolade halten",
+      "gut": "Da sitzt etwas Rundes. Es glänzt an einer Seite wie ein halber Mond.",
+      "frueh": "„Erst das Rad“, sagt Valentin hinter dir. „Der Reihe nach. So war es ja auch.“"
+     },
+     {
+      "id": "waerme",
+      "teil": "waerme",
+      "art": "druecken",
+      "sek": 2,
+      "text": "Warten, bis die Schokolade weich wird",
+      "gut": "Sie seufzt und lässt los.",
+      "frueh": "Das sitzt fest. Mit Gewalt zerbricht es."
+     },
+     {
+      "id": "knopf",
+      "teil": "knopf",
+      "art": "tragen",
+      "text": "Es herausziehen und auf das Tuch legen",
+      "gut": "Es ist so groß wie eine Münze und schwerer, als es aussieht.",
+      "frueh": "Das sitzt fest. Erst muss es warm werden."
+     },
+     {
+      "id": "reiben",
+      "teil": "reiben",
+      "art": "wischen",
+      "text": "Die Schokolade abreiben",
+      "gut": "Eine kleine Flamme. Aus Messing, sauber geprägt. Du hast sie gestern schon gesehen, sechsmal untereinander."
+     },
+     {
+      "id": "wenden",
+      "teil": "wenden",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Den Knopf umdrehen",
+      "gut": "Hinten hängt noch der Faden. Zweimal herum, und dann ein Knoten.",
+      "frueh": "Du willst es umdrehen. Dann reibst du es doch erst sauber. Du hast es auf einmal nicht mehr eilig."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "los",
+      "text": "Noch ein bisschen. Weich ist etwas anderes."
+     },
+     {
+      "id": "glocke",
+      "text": "Pling. Alle im Flur drehen sich um. Dann dreht sich keiner mehr um."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_ablauf",
+   "art": "handgriff",
+   "titel": "Von halb zehn bis Viertel vor zehn",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "za_ablauf"
+   ],
+   "szene": {
+    "titel": "Von halb zehn bis Viertel vor zehn",
+    "auftrag": "Stell Kaspar an seine Plätze, Minute für Minute. Ferdinand bleibt sitzen.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "kaspar",
+     "ferdinand"
+    ],
+    "plaetze": [
+     {
+      "ort": "am_grossen_rad",
+      "id": "rad",
+      "name": "Großes Rad"
+     },
+     {
+      "x": 8.5,
+      "y": 9.5,
+      "id": "rohr",
+      "name": "Warmes Rohr"
+     },
+     {
+      "x": 10.5,
+      "y": 4.5,
+      "id": "hinten",
+      "name": "Hinter dem Stuhl"
+     },
+     {
+      "ort": "bei_ferdinand",
+      "id": "sitz",
+      "name": "Probierstuhl"
+     },
+     {
+      "ort": "am_grossen_kessel",
+      "id": "hahn",
+      "name": "Großer Hahn"
+     }
+    ],
+    "aussagen": [
+     "Balduins Papier: Zwei Löcher, eins für jede Minute. Dann sechzehn Minuten lang nichts. Danach geht es weiter.",
+     "Der Weg: Vom großen Rad bis zum großen Hahn sind es am warmen Rohr entlang zwei Minuten.",
+     "Die Spuren: Hinein bis zum Stuhl, dann zum Hahn. Beim Hahn hören sie auf.",
+     "Balduin: „Um sechs nach halb zehn hat das Glöckchen geläutet. Einmal.“",
+     "Ferdinand ist nicht aufgestanden. Er saß dort jeden Abend und hat gekostet."
+    ],
+    "momente": [
+     {
+      "zeit": "21:31",
+      "text": "Der erste Pfiff ist vorbei. Die Nadel fällt einen Strich, dann noch einen.",
+      "loesung": {
+       "kaspar": "rad",
+       "ferdinand": "sitz"
+      },
+      "einwaende": {
+       "kaspar": "Das zweite Loch auf dem Papier. Da hat noch jemand gedreht.",
+       "ferdinand": "Er hat gekostet, wie jeden Abend. Dabei saß er."
+      }
+     },
+     {
+      "zeit": "21:34",
+      "text": "Alles ist weiß. Eine Hand liegt auf einem warmen Rohr.",
+      "loesung": {
+       "kaspar": "rohr",
+       "ferdinand": "sitz"
+      },
+      "einwaende": {
+       "kaspar": "Jetzt fehlen die Löcher. Und angekommen ist er noch nicht.",
+       "ferdinand": "Er hat gekostet, wie jeden Abend. Dabei saß er."
+      }
+     },
+     {
+      "zeit": "21:35",
+      "text": "Zwei Stiefel stehen nebeneinander, die Spitzen nach vorn. Jemand sagt freundlich etwas über Schokolade.",
+      "loesung": {
+       "kaspar": "hinten",
+       "ferdinand": "sitz"
+      },
+      "einwaende": {
+       "kaspar": "Dort standen die Stiefel eine Weile nebeneinander.",
+       "ferdinand": "Er hat gekostet, wie jeden Abend. Dabei saß er."
+      }
+     },
+     {
+      "zeit": "21:36",
+      "text": "Pling.",
+      "loesung": {
+       "kaspar": "hahn",
+       "ferdinand": "sitz"
+      },
+      "einwaende": {
+       "kaspar": "Das Glöckchen läutet nur, wenn jemand den Hahn aufdreht.",
+       "ferdinand": "Er ist nicht mehr aufgestanden."
+      }
+     },
+     {
+      "zeit": "21:48",
+      "text": "Die Nadel fällt achtzehn Striche auf einmal. Im Pförtnerhaus lacht jemand vor Erleichterung.",
+      "loesung": {
+       "kaspar": "rad",
+       "ferdinand": "sitz"
+      },
+      "einwaende": {
+       "kaspar": "Nach sechzehn Minuten dreht wieder jemand am Rad.",
+       "ferdinand": "Er ist nicht mehr aufgestanden."
+      }
+     }
+    ],
+    "ende": "So war es. Du hast es jetzt gesehen. Du würdest es gern zurückgeben.",
+    "id": "r_ablauf"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_heizen",
+   "art": "handgriff",
+   "titel": "Eine Schaufel du, eine Schaufel er",
+   "text": [],
+   "hilfen": [
+    "Zieh die Klappe nach links auf. Dann bring eine Schaufel Kohlen ins Feuer.",
+    "Wenn Kaspar dran ist, lass die Hände still. Er redet nur, wenn ihn keiner drängt.",
+    "Der Zug sitzt unter der Klappe. Man dreht ihn im Kreis."
+   ],
+   "geloest": [
+    "Kaspar stellt die Schaufel an die Wand. Er stellt sie so hin, dass sie nicht umfällt, wenn morgen ein anderer kommt."
+   ],
+   "gibt": [
+    "za_gestaendnis"
+   ],
+   "szene": {
+    "titel": "Eine Schaufel du, eine Schaufel er",
+    "auftrag": "Heizt den Kessel zusammen. Nach jeder Schaufel ist er dran. Lass ihm Zeit.",
+    "handgriff": "handwerk",
+    "bild": "feuerklappe",
+    "anfang": "Er zeigt es dir nicht. Er fängt auch nicht an. Er wartet, bis du so weit bist.",
+    "schritte": [
+     {
+      "id": "klappe",
+      "teil": "klappe",
+      "art": "ziehen",
+      "text": "Die Feuerklappe aufziehen",
+      "gut": "Es wird hell in seinem Gesicht. Er sieht müde aus und jünger als sonst."
+     },
+     {
+      "id": "kohle1",
+      "teil": "kohle1",
+      "art": "tragen",
+      "text": "Eine Schaufel Kohlen ins Feuer",
+      "gut": "Es knistert. Jetzt ist er dran.",
+      "frueh": "„Erst die Klappe“, sagt Kaspar."
+     },
+     {
+      "id": "er1",
+      "teil": "er1",
+      "art": "warten",
+      "sek": 4,
+      "text": "Kaspar ist dran",
+      "gut": "„Zwanzig Jahre. Er ist jeden Tag gekommen. Hat gefragt, wie es dem Kessel geht. Nie, wie es mir geht. Ich habe gedacht, er weiß es.“"
+     },
+     {
+      "id": "kohle2",
+      "teil": "kohle2",
+      "art": "tragen",
+      "text": "Noch eine Schaufel",
+      "gut": "Der Zeiger steigt einen Strich.",
+      "frueh": "„Sachte“, sagt Kaspar. „Eine nach der anderen.“"
+     },
+     {
+      "id": "er2",
+      "teil": "er2",
+      "art": "warten",
+      "sek": 5,
+      "text": "Kaspar ist dran",
+      "gut": "„Und dann liegt da der Plan. ‚Abreißen.‘ Er wollte uns abreißen. Mich. Den Kessel. Und noch jemanden. Wo sollen die denn hin.“"
+     },
+     {
+      "id": "zug",
+      "teil": "zug",
+      "art": "drehen",
+      "mal": 1,
+      "text": "Den Zug aufdrehen",
+      "gut": "Das Feuer holt Luft. Kaspar auch.",
+      "frueh": "„Noch nicht. Sonst zieht es die Glut hinaus.“"
+     },
+     {
+      "id": "kohle3",
+      "teil": "kohle3",
+      "art": "tragen",
+      "text": "Noch eine Schaufel",
+      "gut": "Du siehst nicht zu ihm hin. Man hört besser, wenn man ins Feuer sieht."
+     },
+     {
+      "id": "er3",
+      "teil": "er3",
+      "art": "warten",
+      "sek": 5,
+      "text": "Kaspar ist dran",
+      "gut": "„Drei Tage habe ich gewartet, dass er etwas sagt. Er hat auch gewartet. Das weiß ich jetzt. Ich habe gesehen, dass er etwas auf der Zunge hat. Und dann hat er wieder nur vorzüglich gesagt.“"
+     },
+     {
+      "id": "kohle4",
+      "teil": "kohle4",
+      "art": "tragen",
+      "text": "Die letzte Schaufel",
+      "gut": "Sie ist die schwerste. Das kommt dir nicht nur so vor."
+     },
+     {
+      "id": "er4",
+      "teil": "er4",
+      "art": "warten",
+      "sek": 6,
+      "text": "Kaspar ist dran",
+      "gut": "„Im Nebel hat er mich gehört. Er hat sich nicht umgedreht. ‚Ah‘, hat er gesagt, ‚da kommt jemand, der nach Feuer riecht.‘ Er hat sich gefreut. Da war es schon zu spät.“"
+     },
+     {
+      "id": "zu",
+      "teil": "klappe",
+      "art": "ziehen",
+      "nach": 0,
+      "text": "Die Klappe schließen",
+      "gut": "Der Zeiger steht im Grünen. Bis in den letzten Winkel vom Haus knacken die warmen Rohre.",
+      "frueh": "„Offen lassen. Wir sind noch nicht fertig.“"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "ungeduld",
+      "text": "Er hört mitten im Schwung auf. Du nimmst die Hände wieder weg. Er braucht einfach ein bisschen länger."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "za_knopf",
+    "za_bindfaden"
+   ],
+   "zeilen": [
+    "Du hältst den Knopf neben die Sohle. Zweimal herum, und dann ein Knoten. Es ist derselbe Bindfaden, dieselbe Hand und dieselbe Geduld. Wer so flickt, will, dass etwas hält."
+   ],
+   "gibt": [
+    "za_angenaeht"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_decke",
+   "text": "Unter der Schokolade liegen die Schritte. Hilf Valentin, die Decke abzuheben.",
+   "hilfen": [
+    "Valentin steht vor der Tür zum Gießsaal, links von dir im Flur.",
+    "Frag ihn, wie man so etwas abhebt. Dann sieh dir die Tür an."
+   ],
+   "fertig": [
+    "raetsel:r_decke"
+   ]
+  },
+  {
+   "id": "z_socken",
+   "text": "Zu jeder Spur gehört ein Schuh. Such die Sohle mit dem Faden.",
+   "hilfen": [
+    "Finchen hat alle Schuhe eingesammelt. Sie steht damit im Flur.",
+    "Frag sie, was sie da macht. Dann sieh dir die Schuhreihe an."
+   ],
+   "wenn": [
+    "raetsel:r_decke"
+   ],
+   "fertig": [
+    "raetsel:r_schuhe"
+   ]
+  },
+  {
+   "id": "z_versteck",
+   "text": "Acht Paar Schuhe, und alle sind leer. Wo hat Ferdinand die Säckchen versteckt?",
+   "hilfen": [
+    "Frag Finchen nach dem Versteck. Sie kennt sein Rätsel.",
+    "Der Tapferste im ganzen Haus hat Angst im Dunkeln und geht trotzdem jede Nacht hinaus.",
+    "Geh zu Balduin ins Pförtnerhaus und frag ihn, was unter seinem Bett ist."
+   ],
+   "wenn": [
+    "raetsel:r_schuhe"
+   ],
+   "fertig": [
+    "ereignis:e_bett"
+   ]
+  },
+  {
+   "id": "z_saeckchen",
+   "text": "Verteil die Säckchen. Um sechs wird in die Schuhe gesehen.",
+   "hilfen": [
+    "Die Schuhe stehen im Flur, gleich neben Finchen.",
+    "Auf den Säckchen stehen keine Namen. Lies die Sätze und sieh dir die Schuhe an."
+   ],
+   "wenn": [
+    "ereignis:e_bett"
+   ],
+   "fertig": [
+    "ereignis:e_zehn"
+   ]
+  },
+  {
+   "id": "z_hahn",
+   "text": "Die Spuren enden am großen Hahn. Wer hat ihn aufgedreht?",
+   "hilfen": [
+    "Frag Valentin, wie schwer der Hahn geht.",
+    "Dann geh in den Gießsaal. Der große Hahn sitzt unten am großen Kessel."
+   ],
+   "wenn": [
+    "ereignis:e_zehn"
+   ],
+   "fertig": [
+    "raetsel:r_hahn"
+   ]
+  },
+  {
+   "id": "z_knopf",
+   "text": "Ein Messingknopf mit einer Flamme. Wie viele gibt es davon?",
+   "hilfen": [
+    "Was jemand einmal bezahlt hat, weiß Eugenie. Sie ist im Kontor."
+   ],
+   "wenn": [
+    "raetsel:r_hahn"
+   ],
+   "fertig": [
+    "thema:eugenie_sechs7"
+   ]
+  },
+  {
+   "id": "z_faden",
+   "text": "Am Knopf hängt ein Faden. So einen hast du heute schon gesehen.",
+   "hilfen": [
+    "Schlag das Notizbuch auf und leg zwei Funde zusammen.",
+    "Leg den Knopf und die Sohle mit dem Bindfaden zusammen."
+   ],
+   "wenn": [
+    "thema:eugenie_sechs7"
+   ],
+   "fertig": [
+    "za_angenaeht"
+   ]
+  },
+  {
+   "id": "z_ablauf",
+   "text": "Stell die sechs Minuten nach. Einmal nur, und dann nie wieder.",
+   "hilfen": [
+    "Ferdinands Probiertisch steht im Gießsaal, gleich neben seinem Stuhl.",
+    "Um sechs nach halb zehn klingelt das Glöckchen. Rechne von dort zurück."
+   ],
+   "wenn": [
+    "za_angenaeht"
+   ],
+   "fertig": [
+    "raetsel:r_ablauf"
+   ]
+  },
+  {
+   "id": "z_papier",
+   "text": "Das sechste Pralinenpapier. Es ist das kleinste und das schwerste.",
+   "hilfen": [
+    "Tippe oben auf „Bericht“. Es geht um Spuren, einen Faden und einen Knopf."
+   ],
+   "wenn": [
+    "raetsel:r_ablauf"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_weste",
+   "text": "Geh zu Kaspar. Du musst gar nicht viel sagen.",
+   "hilfen": [
+    "Kaspar ist im Kesselhaus, ganz oben links.",
+    "Zeig ihm den Knopf."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "ereignis:e_weste"
+   ]
+  },
+  {
+   "id": "z_heizen",
+   "text": "Um sechs soll es warm sein. Hilf Kaspar beim Heizen.",
+   "hilfen": [
+    "Die zweite Schaufel lehnt am Dampfkessel.",
+    "Eine Schaufel du, eine Schaufel er. Lass ihm Zeit."
+   ],
+   "wenn": [
+    "ereignis:e_weste"
+   ],
+   "fertig": [
+    "raetsel:r_heizen"
+   ]
+  },
+  {
+   "id": "z_tor",
+   "text": "Es ist gleich sechs. Geh zu Balduin ans Tor.",
+   "hilfen": [
+    "Balduin steht am Fabriktor, links unten im Hof."
+   ],
+   "wenn": [
+    "ereignis:e_alle"
+   ],
+   "fertig": [
+    "ereignis:e_tor"
+   ]
+  },
+  {
+   "id": "z_stiefel",
+   "text": "Kaspar steht immer noch in Socken da. Bring ihm seine Stiefel.",
+   "hilfen": [
+    "Die Stiefel stehen im Flur in der Schuhreihe.",
+    "Kaspar ist dort, wo ihr es ausgemacht habt: am Tor oder am großen Rad."
+   ],
+   "wenn": [
+    "ereignis:e_tor"
+   ],
+   "fertig": [
+    "ereignis:e_faden"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "schneemann",
+   "zeilen": [
+    "Der Schneemann hat eine Tafel Schokolade im Arm, so groß wie eine Tür. Er sieht aus wie jemand, der endlich Nachtisch bekommt."
+   ]
+  },
+  {
+   "id": "flurpalme",
+   "zeilen": [
+    "Auch die Palme hat etwas hingestellt. Vor dem Kübel steht ein Kinderschuh. Darin liegt ein Kekskrümel."
+   ]
+  },
+  {
+   "id": "nikolausregal",
+   "zeilen": [
+    "Das Regal ist leer. Nur auf dem obersten Brett steht noch einer. An seinem Fuß hängt ein Zettel: „Reserve. Falls einer weint. F. K.“"
+   ]
+  },
+  {
+   "id": "schokokessel",
+   "zeilen": [
+    "Der Kessel ist leer. Wenn man hineinruft, antwortet er sehr freundlich."
+   ]
+  },
+  {
+   "id": "probierstuhl",
+   "zeilen": [
+    "Ferdinands Stuhl. An der Rückenlehne hängt noch ein Taschentuch. Er hat es immer dabeigehabt, falls jemand sich freut."
+   ]
+  },
+  {
+   "id": "pfoertnerbett",
+   "zeilen": [
+    "Unter dem Bett brennt jetzt eine kleine Laterne. Balduin sagt, das Dunkle soll es auch einmal schön haben."
+   ]
+  },
+  {
+   "id": "kesseleimer",
+   "zeilen": [
+    "In dem Eimer stehen zwei Paar Socken zum Einweichen. Keins davon gehört Kaspar. Er hat sie trotzdem hineingestellt."
+   ]
+  },
+  {
+   "id": "kohlenhaufen",
+   "zeilen": [
+    "Der Haufen ist kleiner geworden. Obenauf liegt eine Praline. Es ist die schönste vom ganzen Tisch, und Valentin sieht woandershin."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_socken",
+   "zeilen": [
+    "Valentin steht neben dir. Du siehst auf seine Füße. Er hat keine Schuhe an. Aus der linken Socke schaut ein Zeh, und der Zeh schämt sich.",
+    {
+     "wer": "ich",
+     "text": "Wo sind Ihre Schuhe?"
+    },
+    {
+     "wer": "valentin",
+     "text": "Im Flur. Finchen hat sie eingesammelt. Alle. Man kann ihr das nicht abschlagen. Sie fragt mit Ausrufezeichen."
+    },
+    "Im selben Augenblick zupft dich jemand am Ärmel.",
+    {
+     "wer": "finchen",
+     "text": "Ihre auch!"
+    },
+    "Du siehst sie an. Sie hat ein sehr rotes Gesicht und sehr kalte Zehen. Du ziehst die Schuhe aus."
+   ],
+   "wenn": [
+    "raetsel:r_decke"
+   ],
+   "titel": "Alle in Socken",
+   "personen": {
+    "finchen": "im_flur"
+   }
+  },
+  {
+   "id": "e_leer",
+   "zeilen": [
+    "Finchen hat den Faden auch gesehen. Sie sagt nichts. Sie nimmt den Stiefel, haucht darauf und poliert die Spitze mit ihrem Ärmel.",
+    {
+     "wer": "finchen",
+     "text": "Der bekommt aber trotzdem etwas hinein."
+    },
+    {
+     "wer": "ich",
+     "text": "Ja. Der auch."
+    },
+    {
+     "wer": "finchen",
+     "text": "Es ist bloß nichts da! Er hat sie doch immer versteckt!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_schuhe"
+   ],
+   "titel": "Leere Schuhe"
+  },
+  {
+   "id": "e_bett",
+   "zeilen": [
+    {
+     "wer": "balduin",
+     "text": "Ich mache das. Das ist mein Bett und mein Dunkel."
+    },
+    "Er kniet sich hin. Er schiebt die Laterne vor, dann den Arm und dann, nach einer sehr langen Pause, den Kopf. Trüffel kriecht hinterher, damit er nicht so allein ist.",
+    {
+     "wer": "balduin",
+     "text": "Da ist ja gar nichts Schlimmes! Da ist mein Hausschuh! Den suche ich seit vier Jahren!"
+    },
+    "Dann ist es eine Weile still. Dann schiebt sich ein Korb ins Licht. Er ist voller kleiner Säckchen aus rotem Stoff. Oben liegt ein Zettel, braune Tinte, bergauf: „Für morgen früh, fünf Uhr. F.“",
+    {
+     "wer": "balduin",
+     "text": "Dann hat er ja mich gemeint. Dreißig Jahre lang. Mit dem Tapfersten."
+    },
+    "Er setzt die Mütze ab, sieht hinein und setzt sie wieder auf. Sie sitzt jetzt anders."
+   ],
+   "wenn": [
+    "thema:balduin_bett7"
+   ],
+   "titel": "Unter dem Bett"
+  },
+  {
+   "id": "e_zehn",
+   "zeilen": [
+    "Zwei Säckchen liegen noch im Korb. Auf dem einen steht: „Für unseren Gast. Zwei ganze Stücke.“",
+    "Das bist du. Du stellst es in deinen linken Schuh und musst dabei sehr lange die Schleife richten.",
+    {
+     "wer": "finchen",
+     "text": "Neun Leute! Neun Säckchen! Und das da?"
+    },
+    "Auf dem zehnten steht gar kein Satz. Da ist nur ein Kringel, mit brauner Tinte. Er dreht sich zweimal um sich selbst und hat ein lustiges Ende.",
+    {
+     "wer": "finchen",
+     "text": "Was soll das denn sein? Eine Schnecke?"
+    },
+    "Du kennst jemanden mit so einem Kringel. Er sitzt hinten.",
+    {
+     "wer": "ich",
+     "text": "Er hat es gewusst."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_saeckchen"
+   ],
+   "gibt": [
+    "za_zehntes"
+   ],
+   "titel": "Eins zu viel",
+   "wahl": {
+    "frage": "Wohin mit dem zehnten Säckchen?",
+    "optionen": [
+     {
+      "id": "stiefel",
+      "text": "Neben Kaspars Stiefel. Dort gehört es hin.",
+      "zeilen": [
+       "Du stellst es genau dazwischen. Es sieht aus, als hätten die Stiefel ein Kind bekommen."
+      ],
+      "gibt": [
+       "g_zart_zehn_stiefel"
+      ]
+     },
+     {
+      "id": "tasche",
+      "text": "In deine Tasche. Du gibst es ihm selbst.",
+      "zeilen": [
+       "Es ist warm und riecht nach Kartoffeln. Finchen sieht dich an und fragt nichts. Das muss sie große Mühe kosten."
+      ],
+      "gibt": [
+       "g_zart_zehn_tasche"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_weste",
+   "zeilen": [
+    "Kaspar knöpft den Kittel auf. Er fängt unten an, damit es länger dauert. Darunter trägt er die gute Weste. Eine Flamme, noch eine, noch eine, noch eine, noch eine. Ganz oben hängt nur ein Stück Bindfaden.",
+    {
+     "wer": "kaspar",
+     "text": "Er hat gesagt: „Damit du immer eine Flamme hast. Auch wenn der Kessel aus ist.“"
+    },
+    "Du sagst nichts. Manchmal ist das die beste Frage.",
+    {
+     "wer": "kaspar",
+     "text": "Ich habe gesagt: danach."
+    },
+    {
+     "wer": "ich",
+     "text": "Es ist noch eine halbe Stunde bis sechs."
+    },
+    "Er sieht auf deine Füße. Du bist zweimal in Socken über den Hof gelaufen. Um dich herum hat sich ein kleiner See gebildet.",
+    {
+     "wer": "kaspar",
+     "text": "Ausziehen."
+    },
+    "Er hängt deine Socken über das warme Rohr, sehr ordentlich, eine neben die andere. Dann gibt er dir die zweite Schaufel.",
+    {
+     "wer": "kaspar",
+     "text": "Zu zweit geht es schneller."
+    }
+   ],
+   "wenn": [
+    "f_weste"
+   ],
+   "titel": "Fünf Knöpfe"
+  },
+  {
+   "id": "e_tuer_geheim",
+   "zeilen": [
+    "Es räuspert sich jemand. In der Tür stehen sie, alle auf einmal, in Socken. Balduin hat zwei Paar an. Vorn in der Mitte sitzt Trüffel, mit einem Schal um den Hals.",
+    "Kaspar stellt sich davor, breit wie eine Tür. Es ist zu spät dafür, und er weiß es. Er tut es trotzdem.",
+    {
+     "wer": "kaspar",
+     "text": "Das ist der Kessel."
+    },
+    {
+     "wer": "eugenie",
+     "text": "Kaspar. Wir wissen es. Seit Juni."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_heizen",
+    "!g_zart_trueffel_sagen"
+   ],
+   "gibt": [
+    "f_alle_da"
+   ],
+   "titel": "Sechzehn Socken",
+   "personen": {
+    "valentin": [
+     6.5,
+     6.5
+    ],
+    "finchen": [
+     5.5,
+     7.5
+    ],
+    "rosalie": [
+     5.5,
+     6.5
+    ],
+    "florentin": [
+     7.5,
+     7.5
+    ],
+    "eugenie": [
+     6.5,
+     5.5
+    ],
+    "philippa": [
+     7.5,
+     5.5
+    ],
+    "balduin": [
+     4.5,
+     7.5
+    ],
+    "kaspar": "am_grossen_rad"
+   }
+  },
+  {
+   "id": "e_tuer_sagen",
+   "zeilen": [
+    "Es räuspert sich jemand. In der Tür stehen sie, alle auf einmal, in Socken. Balduin hat zwei Paar an. Kaspar sieht dich an. Du nickst.",
+    "Er geht zu den Brettern und zieht eins weg. Er hat es damals mit sechs Nägeln festgemacht. Jetzt nimmt er zwei Finger.",
+    {
+     "wer": "kaspar",
+     "text": "Das ist Trüffel. Ich hätte fragen müssen. Es wohnt hier seit Juni."
+    },
+    "Trüffel tritt ins Licht. Es hat den Schal um und sehr viel Kohle im Gesicht. Niemand schreit. Niemand ist auch nur erstaunt.",
+    {
+     "wer": "eugenie",
+     "text": "Kaspar. Wir wissen es. Seit Juni."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_heizen",
+    "g_zart_trueffel_sagen"
+   ],
+   "gibt": [
+    "f_alle_da"
+   ],
+   "titel": "Sechzehn Socken",
+   "personen": {
+    "valentin": [
+     6.5,
+     6.5
+    ],
+    "finchen": [
+     5.5,
+     7.5
+    ],
+    "rosalie": [
+     5.5,
+     6.5
+    ],
+    "florentin": [
+     7.5,
+     7.5
+    ],
+    "eugenie": [
+     6.5,
+     5.5
+    ],
+    "philippa": [
+     7.5,
+     5.5
+    ],
+    "balduin": [
+     4.5,
+     7.5
+    ],
+    "kaspar": "am_grossen_rad"
+   }
+  },
+  {
+   "id": "e_alle",
+   "zeilen": [
+    {
+     "wer": "kaspar",
+     "text": "Sie alle?"
+    },
+    {
+     "wer": "valentin",
+     "text": "Was glauben Sie, warum bei mir so viel schief wird?"
+    },
+    {
+     "wer": "rosalie",
+     "text": "Ich habe es gemalt. Achtzehnmal. Einmal mit Hut."
+    },
+    {
+     "wer": "florentin",
+     "text": "Wir handeln miteinander. Kekse gegen Kohle. Ein sehr ehrlicher Geschäftspartner."
+    },
+    {
+     "wer": "eugenie",
+     "text": "„Kohlen, weich.“ Haben Sie wirklich geglaubt, ich kann das nicht lesen?"
+    },
+    {
+     "wer": "philippa",
+     "text": "In Hamburg ist es eine Ziege."
+    },
+    {
+     "wer": "finchen",
+     "text": "Ich mache ihm immer eine Nougatfüllung extra!"
+    },
+    {
+     "wer": "balduin",
+     "text": "Mir hat es keiner gesagt!"
+    },
+    "Kaspar sieht von einem zum anderen. Er bleibt an jedem Gesicht hängen, als stünde dort etwas in einer Sprache, die er einmal gekonnt hat.",
+    {
+     "wer": "kaspar",
+     "text": "Dann hätte ich fragen können."
+    },
+    "Niemand antwortet. Eugenie nimmt ihre Brille ab. Valentin sieht auf den Zeh, der aus seiner Socke schaut.",
+    {
+     "wer": "kaspar",
+     "text": "Dann hätte ich ihn fragen können."
+    },
+    "Trüffel geht zu ihm hinüber und legt ihm den Kopf auf die Socken. Die Bank ist leer. Kaspar setzt sich darauf, ganz an den Rand. Er lässt sehr viel Platz.",
+    "Es dauert lange. Dann setzt sich Valentin."
+   ],
+   "wenn": [
+    "f_alle_da"
+   ],
+   "gibt": [
+    "za_gefragt"
+   ],
+   "titel": "„Sie alle?“",
+   "personen": {
+    "balduin": "am_tor"
+   }
+  },
+  {
+   "id": "e_tor",
+   "zeilen": [
+    "Balduin dreht den Schlüssel in der Wächteruhr. Das letzte Loch der Nacht. Im selben Augenblick macht es im Schloss klack, und das Tor geht auf, ganz von allein.",
+    "Draußen ist es blau. Davor stehen Kinder. Es sind sehr viele, mit Laternen, Mützen und roten Nasen. Hinter ihnen stehen zwei Schutzleute, die sich ein Paar Handschuhe teilen.",
+    "Keines sagt etwas. Sie schauen an dir vorbei. Sie suchen jemanden mit einem runden Bauch.",
+    "Finchen kommt über den Hof, mit dem ersten Tablett. Sie ist sehr blass. Da fährt der Wind um die Ecke und nimmt dem vordersten Nikolaus die Mütze ab.",
+    "Zwei lange Ohren stehen in der Morgenluft.",
+    "Ein kleines Mädchen macht einen Schritt nach vorn. Es sieht den Nikolaus an, sehr ernst und sehr lange.",
+    "„Der ist verkleidet“, sagt es. „Damit Ostern ihn nicht erkennt.“",
+    "Dann lacht jemand, und dann lachen alle, und dann wollen alle einen mit Ohren haben. Es sind genug da. Es sind sechzig.",
+    "Kaspar steht im Hof, im Schnee, in Socken. Niemand hat ihn gerufen. Er hält zwei Paar dicke Handschuhe in der Hand. Er gibt sie den beiden Schutzleuten.",
+    {
+     "wer": "kaspar",
+     "text": "Für Sie. Ich komme mit. Aber nicht gleich, wenn es geht."
+    },
+    "Die beiden sehen ihn an, dann die Kinder und dann dich."
+   ],
+   "wenn": [
+    "thema:balduin_sechs7b"
+   ],
+   "titel": "Sechs Uhr",
+   "wahl": {
+    "frage": "Wo soll Kaspar die letzte Stunde sein?",
+    "optionen": [
+     {
+      "id": "tor",
+      "text": "„Am Tor. Jemand muss die Nikoläuse verteilen. Und zwar im Knien.“",
+      "zeilen": [
+       "Kaspar geht in den Schnee hinunter, erst mit dem einen Knie, dann mit dem anderen. Er ist auch so noch groß. Das kleine Mädchen klopft ihm die Kohle von der Schulter."
+      ],
+      "gibt": [
+       "g_zart_kaspar_tor"
+      ]
+     },
+     {
+      "id": "heizen",
+      "text": "„Am Kessel. Die Kinder sollen hereinkommen, und es soll warm sein.“",
+      "zeilen": [
+       "Kaspar nickt. Fünf Minuten später sitzen sechzig Kinder im Flur an der warmen Wand. Eins sagt, das Haus schnurrt. Es ist das Schönste, was je einer über seinen Kessel gesagt hat."
+      ],
+      "gibt": [
+       "g_zart_kaspar_heizen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_steht_tor",
+   "zeilen": [
+    "Er kann es nicht so gut wie Ferdinand. Er sagt nichts dabei, und er sieht jedes Kind an, als müsste er es sich merken. Aber keines geht ohne Nikolaus fort."
+   ],
+   "wenn": [
+    "wahl:e_tor=tor"
+   ],
+   "titel": "Auf den Knien",
+   "personen": {
+    "kaspar": [
+     4.5,
+     20.5
+    ],
+    "finchen": [
+     5.5,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "e_steht_kessel",
+   "zeilen": [
+    "Die beiden Schutzleute sitzen mitten unter den Kindern. Einer hat einen Nikolaus mit Ohren bekommen und tut so, als wäre er für zu Hause."
+   ],
+   "wenn": [
+    "wahl:e_tor=heizen"
+   ],
+   "titel": "Eine warme Wand",
+   "personen": {
+    "kaspar": "am_grossen_rad",
+    "finchen": "im_flur"
+   }
+  },
+  {
+   "id": "e_faden",
+   "zeilen": [
+    "Es ist das rote Säckchen. Er dreht es um und liest, was darauf steht. „Für den, der immer ein Stück rutscht.“ Er liest langsam, mit dem Finger unter jedem Wort.",
+    {
+     "wer": "kaspar",
+     "text": "Hat er das geschrieben?"
+    },
+    {
+     "wer": "ich",
+     "text": "Gestern Mittag."
+    },
+    "Er zieht die Schleife auf. Darin liegt eine Praline, schief. Und darunter liegt eine Rolle Bindfaden, nagelneu, die größte, die es zu kaufen gibt. Um die Rolle ist ein Zettel gewickelt.",
+    "„Mein lieber Kaspar. Das müsste für die nächsten zwanzig Jahre reichen. F.“",
+    "Kaspar liest es. Er liest es noch einmal. Dann sieht er dich an, und zum ersten Mal in dieser Nacht versteht er etwas nicht, und es tut ihm weh.",
+    {
+     "wer": "kaspar",
+     "text": "Zwanzig Jahre. Wo denn? Wenn er doch alles abreißt?"
+    },
+    {
+     "wer": "ich",
+     "text": "Hat er das irgendwo erklärt?"
+    },
+    {
+     "wer": "kaspar",
+     "text": "Im Buch vielleicht. Im blauen. Ich habe es mitgenommen. Ich wollte wissen, warum. Und dann habe ich mich nicht getraut."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie haben nicht hineingesehen?"
+    },
+    "Er schüttelt den Kopf. Er wickelt den Bindfaden auf und wieder ab.",
+    {
+     "wer": "kaspar",
+     "text": "Lesen Sie es mir vor. Bitte."
+    },
+    "Du glaubst, es ist das erste Mal, dass er jemanden um etwas gebeten hat."
+   ],
+   "wenn": [
+    "thema:kaspar_anziehen7"
+   ],
+   "gibt": [
+    "za_rolle"
+   ],
+   "titel": "Im linken Stiefel"
+  },
+  {
+   "id": "e_socken_alle",
+   "zeilen": [
+    "Du kennst jetzt acht Leute in Socken. Es ist erstaunlich, was man alles nicht weiß, solange jemand Schuhe anhat."
+   ],
+   "wenn": [
+    "thema:eugenie_strumpf7",
+    "thema:philippa_strumpf7p",
+    "thema:rosalie_zehen7",
+    "thema:florentin_staedte7",
+    "thema:kaspar_stiefel7",
+    "thema:balduin_mut7"
+   ],
+   "gibt": [
+    "za_socken"
+   ],
+   "titel": "Was in den Schuhen war"
+  }
+ ],
+ "bericht": {
+  "titel": "Das sechste Pralinenpapier",
+  "saetze": [
+   "Unter der Schokolade gehen Stiefel {wohin}.",
+   "Um die Sohle ist {womit} gebunden, und daran hing auch {was}.",
+   "Um sechs nach halb zehn stand {wer} am großen Hahn.",
+   "Ferdinand hat davon {merken}."
+  ],
+  "hilfen": [
+   "Lies im Notizbuch, was unter der Decke lag.",
+   "Ein einziger Schlag, von hinten. Das stand schon auf dem zweiten Papier."
+  ],
+  "luecken": {
+   "wohin": {
+    "liste": "wohin",
+    "wort": 1
+   },
+   "womit": {
+    "liste": "womit",
+    "wort": 2
+   },
+   "was": {
+    "liste": "was",
+    "wort": 0
+   },
+   "wer": {
+    "liste": "wer",
+    "wort": 2
+   },
+   "merken": {
+    "liste": "merken",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "wohin": [
+    {
+     "text": "nur hinein"
+    },
+    {
+     "text": "hinein und wieder hinaus"
+    },
+    {
+     "text": "immer im Kreis"
+    }
+   ],
+   "womit": [
+    {
+     "text": "ein Geschenkband"
+    },
+    {
+     "text": "ein Schnürsenkel"
+    },
+    {
+     "text": "ein Bindfaden"
+    }
+   ],
+   "was": [
+    {
+     "text": "der Knopf mit der Flamme"
+    },
+    {
+     "text": "der Goldene Löffel"
+    },
+    {
+     "text": "ein Glöckchen aus Zucker"
+    }
+   ],
+   "wer": [
+    {
+     "text": "Valentin"
+    },
+    {
+     "text": "Philippa"
+    },
+    {
+     "text": "Kaspar"
+    }
+   ],
+   "merken": [
+    {
+     "text": "nichts gemerkt"
+    },
+    {
+     "text": "alles gewusst"
+    }
+   ]
+  },
+  "wenn": [
+   "raetsel:r_ablauf"
+  ]
+ }
+}

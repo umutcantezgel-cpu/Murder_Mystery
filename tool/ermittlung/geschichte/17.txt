@@ -1561,43 +1561,95 @@ Rüdiger hat heimlich die Pacht für Parzelle dreizehn bezahlt, bis er selbst ni
 +griff riechen17 raetsel=r_oel17 gibt=f_zitrone17
 # An allen riechen
 = Smell all of them
-@raetsel r_oel17 art=zuordnen
+@raetsel r_oel17 art=handgriff
 # Womit ölt wer?
 = Who oils with what?
-Sechs Gerüche. Fünf stehen auf dem Tisch, der sechste ist an deinem Finger.
-= Six smells. Five are on the table, the sixth is on your finger.
-+links
-Rosen
-= Roses
-Olive
-= Olive
-Omas Schublade
-= Granny’s drawer
-Butter und Katze
-= Butter and cat
-Honig
-= Honey
-Zitrone
-= Lemon
-+rechts
-Gisela, damit man die Tür so gern öffnet
-= Gisela, because one does so enjoy opening the door
-Hannes, für alles
-= Hannes, for everything
-Walter, Nähmaschinenöl
-= Walter, sewing machine oil
-Hilde, mit Hilfe
-= Hilde, with some help
-Tarek, es klingt wärmer
-= Tarek, it sounds warmer
-Einer, der nicht am Tisch sitzt
-= Somebody who isn’t at the table
+Riech daran. Wer hat was mitgebracht?
+= Have a sniff. Who has brought what?
+$ handgriff: "verteilen"
+$ ort: "garten"
+$ tisch: "9A7B56"
 ? Der Koch nimmt, was er in der Küche hat. Der Imker auch, sozusagen.
 = The cook uses what he has in the kitchen. So does the beekeeper, in a manner of speaking.
 ? Bei Hilde hilft die Katze.
 = In Hilde’s case the cat helps.
 ! Die Zitrone bleibt übrig. „So was nimmt man für Angelrollen“, sagt Walter langsam. „Damit der Fisch das Öl nicht riecht.“ Alle sehen zum Teich.
 = The lemon is left over. “That’s what you use for fishing reels,” says Walter slowly. “So the fish can’t smell the oil.” Everybody looks towards the pond.
++anfang
+Fünf Gerüche stehen auf dem Tisch. Der sechste steckt in deinem Taschentuch.
+= Five smells are standing on the table. The sixth is in your handkerchief.
++person hannes
+# Hannes
+= Hannes
+Das kommt jetzt auf die Tomaten. Setz dich.
+= That’s going on the tomatoes now. Sit down.
+? Eins für alles. Pfanne, Klappe, Suppe.
+= One for everything. Pan, oven door, soup.
+! Damit brate ich nichts.
+= I’m not frying anything in that.
++person hilde
+# Hilde
+= Hilde
+Da ist ein Haar drin. Dann ist es meins.
+= There’s a hair in it. Then it’s mine.
+? Ich nehme, was auf dem Tisch steht. Den Rest macht die Katze.
+= I use whatever is on the table. The cat does the rest.
+! Riechen kann ich noch gut, Kindchen. Das ist nicht meins.
+= I can still smell perfectly well, dear. That isn’t mine.
++person tarek
+# Tarek
+= Tarek
+Damit summt die Tür ein bisschen. In Dur.
+= It makes the door hum a little. In a major key.
+? Meins kommt aus den Kästen dahinten. Es klingt wärmer.
+= Mine comes from the boxes back there. It sounds warmer.
+! Das klingt nach einer anderen Tür.
+= That sounds like a different door.
++person gisela
+# Gisela
+= Gisela
+Einmal tief einatmen. Das reicht für den ganzen Tag.
+= One deep breath. That will do for the whole day.
+? Geholfen hat meins noch nie. Man öffnet nur so gern.
+= Mine has never helped. One simply does so enjoy opening the door.
+! Das kommt mir an kein Scharnier.
+= That is not going on any hinge of mine.
++person walter
+# Walter
+= Walter
+Genau so roch Omas Schublade. Knöpfe, Garn und ein Bonbon für später.
+= That’s exactly how Granny’s drawer smelled. Buttons, thread and a sweet for later.
+? Meins ist eigentlich für die Nähmaschine.
+= Mine is really meant for the sewing machine.
+! Nee. Das ist falsch zugestellt.
+= Nope. That’s been delivered to the wrong address.
++person niemand stuhl=ja
+# Leerer Platz
+= Empty seat
+Hier sitzt niemand. Und genau der war es.
+= Nobody is sitting here. And that is exactly who it was.
+? Fünf sind da. Einer aus dem Verein fehlt beim Frühstück.
+= Five are here. One member of the society is missing from breakfast.
+! Der Stuhl riecht nach gar nichts.
+= The chair smells of nothing at all.
++ding bild=oelflasche farbe=C9B23A wem=hannes drin=olive
+# Olive
+= Olive
++ding bild=oelflasche farbe=E3D9A0 wem=walter drin=garnrolle
+# Omas Schublade
+= Granny’s drawer
++ding bild=oeltuch wem=niemand drin=zitrone
+# Zitrone
+= Lemon
++ding bild=oelflasche farbe=E9A7B0 wem=gisela drin=rose
+# Rosen
+= Roses
++ding bild=oelflasche farbe=F2DC83 wem=hilde drin=butterstueck
+# Butter und Katze
+= Butter and cat
++ding bild=oelflasche farbe=D98A1E wem=tarek drin=honigglas
+# Honig
+= Honey
 @fakt f_zitrone17 aussage
 # Öl für Angelrollen
 = Oil for fishing reels

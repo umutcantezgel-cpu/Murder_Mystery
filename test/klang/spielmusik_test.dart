@@ -4,19 +4,24 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/butler/klaenge.dart';
 import 'package:mordakte/klang/plattenkiste.dart';
 import 'package:mordakte/klang/regie.dart';
 import 'package:mordakte/klang/spielmusik.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen, musikDatei, musikZweispurig, weitereSpuren;
+import 'package:mordakte_klang/mordakte_klang.dart' show butlerGaenge, geraeuschNamen, musikDatei, musikZweispurig, weitereSpuren;
 
 void main() {
   final r = Musikregie.instanz;
 
   test('Zu jedem Eintrag gibt es eine Seite und alle Stücke', () {
     final wege = File('lib/app/router.dart').readAsStringSync();
-    final ohneSeite = {auftaktImRegen, bunteAnsage, bunteKulisse, unruhAmSchrank, gesuchtAnDerStirn, passagiereAmTisch, passagiereImSturm, passagiereImNebel, elsternInDerStadt, elsternImZug, elsternAufDemSchiff, elsternAmGleis, vogelAmBrett, vogelImWartesaal};
+    final ohneSeite = {...butlerImDienst, butlerStille, auftaktImRegen, bunteAnsage, bunteKulisse, unruhAmSchrank, gesuchtAnDerStirn, passagiereAmTisch, passagiereImSturm, passagiereImNebel, elsternInDerStadt, elsternImZug, elsternAufDemSchiff, elsternAmGleis, vogelAmBrett, vogelImWartesaal};
     for (final (ort, bild) in spielKlang.entries.map((e) => (e.key, e.value))) {
       if (!ohneSeite.contains(ort)) expect(wege, contains("= '$ort'"), reason: ort);
+      if (bild.musik == null) {
+        expect(ort, butlerStille);
+        continue;
+      }
       for (final d in weitereSpuren(bild.musik!, zweispurig: bild.zweispurig)) {
         expect(File('assets/klang/${musikDatei(d)}').existsSync(), isTrue, reason: '$ort: $d');
       }
@@ -30,7 +35,26 @@ void main() {
 
   test('Jedes eigene Stück liegt auf einer Platte, nur nicht das unter den Ansagen', () {
     final gepresst = {for (final p in platten) ...[p.musik, p.rueckmusik, p.zugabemusik]};
-    expect({for (final b in spielKlang.values) b.musik}.difference(gepresst), {'spiel_bunt_ansage'});
+    expect({for (final b in spielKlang.values) b.musik}.difference(gepresst), {'spiel_bunt_ansage', null, 'spiel_butler_1', 'spiel_butler_3'});
+  });
+
+  test('Jede Platte aus einem Spielteil ist auch zu haben', () {
+    final quelle = File('lib/klang/plattenkiste.dart').readAsStringSync();
+    for (final p in platten) {
+      if (p.kapitel case final k? when k.startsWith('spiel:')) expect(quelle, contains("'$k' =>"), reason: p.titel);
+    }
+  });
+
+  test('Im Dienst wird die Musik mit jedem „Schneller!“ schneller und fällt nie zurück', () {
+    double schlaege(double tempo) {
+      final m = dienstmusik(tempo);
+      return butlerGaenge[butlerImDienst.indexOf(m.ort)] * m.dreht;
+    }
+
+    for (var t = 0.9; t < 2.1; t += 0.06) {
+      expect(schlaege(t + 0.06), greaterThan(schlaege(t)), reason: '$t');
+    }
+    expect({for (var t = 0.9; t < 2.2; t += 0.1) dienstmusik(t).ort}, butlerImDienst.toSet());
   });
 
   test('Der bunte Abend hat alles, was in den Orchestergraben gehört', () {

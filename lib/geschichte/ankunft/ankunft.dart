@@ -15,6 +15,29 @@ import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import 'abendfrieden.dart';
 import 'blue_palm.dart';
+import 'geschichte_02.dart';
+import 'geschichte_03.dart';
+import 'geschichte_04.dart';
+import 'geschichte_05.dart';
+import 'geschichte_06.dart';
+import 'geschichte_07.dart';
+import 'geschichte_08.dart';
+import 'geschichte_09.dart';
+import 'geschichte_10.dart';
+import 'geschichte_11.dart';
+import 'geschichte_12.dart';
+import 'geschichte_13.dart';
+import 'geschichte_14.dart';
+import 'geschichte_15.dart';
+import 'geschichte_16.dart';
+import 'geschichte_17.dart';
+import 'geschichte_18.dart';
+import 'geschichte_19.dart';
+import 'geschichte_20.dart';
+import 'geschichte_21.dart';
+import 'geschichte_22.dart';
+import 'geschichte_23.dart';
+import 'geschichte_24.dart';
 import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
@@ -22,6 +45,7 @@ import 'schlosskeller.dart';
 import 'sendeschluss.dart';
 import 'siegel.dart';
 import 'stand.dart';
+import 'zartbitter.dart';
 
 /// Die Ankunft in einem Fall, zum Selberspielen: Sie erzählt genau den Vorspann des ersten Kapitels, mit denselben Sätzen
 /// und derselben Stimme, aber man ist dabei. Danach beginnt das Kapitel ohne ihn.
@@ -46,6 +70,30 @@ class Ankunft extends StatefulWidget {
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
+    'zartbitter_01': AnkunftMandelbruck.new,
+    'geschichte_02': AnkunftVorzimmer.new,
+    'geschichte_03': AnkunftDreiSchloesser.new,
+    'geschichte_04': AnkunftKeinerGefragt.new,
+    'geschichte_05': AnkunftDonnerstag.new,
+    'geschichte_06': AnkunftKeineSpur.new,
+    'geschichte_07': AnkunftZwanzigMinuten.new,
+    'geschichte_08': AnkunftEinTeller.new,
+    'geschichte_09': AnkunftMittwochs.new,
+    'geschichte_10': AnkunftZeugen.new,
+    'geschichte_11': AnkunftAufSendung.new,
+    'geschichte_12': AnkunftAndereHaelfte.new,
+    'geschichte_13': AnkunftVonWem.new,
+    'geschichte_14': AnkunftMaske.new,
+    'geschichte_15': AnkunftTauwetter.new,
+    'geschichte_16': AnkunftFruehzug.new,
+    'geschichte_17': AnkunftArbeitseinsatz.new,
+    'geschichte_18': AnkunftBurgfest.new,
+    'geschichte_19': AnkunftFreibad.new,
+    'geschichte_20': AnkunftGeduld.new,
+    'geschichte_21': AnkunftLindenwall.new,
+    'geschichte_22': AnkunftOktober.new,
+    'geschichte_23': AnkunftMartinsabend.new,
+    'geschichte_24': AnkunftEinWort.new,
   };
 
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.

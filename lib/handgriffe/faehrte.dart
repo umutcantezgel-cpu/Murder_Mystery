@@ -9,6 +9,7 @@ import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart';
+import 'bild/fabrikhof.dart';
 import 'bild/faehrte.dart';
 import 'bild/stift.dart' show rastere;
 import 'faehrte_spiel.dart';
@@ -84,11 +85,11 @@ class _FaehrteState extends HandgriffZustand<Faehrte> {
     final p = _plan = Hofplan(frei, flaeche), k = einheit * math.min(dichte, 2.0);
     _hof = rastere(FaehrteSpiel.feld * (p.f * k), (c) {
       c.scale(p.f * k);
-      Hofmaler.hof(c, schnee: _schnee, dinge: widget.szene.liste('dinge'));
+      Hofmaler.hof(c, schnee: _schnee, fabrik: _spiel.fabrik, dinge: widget.szene.liste('dinge'));
     });
     _nacht = rastere(flaeche * k * 0.5, (c) {
       c.scale(k * 0.5);
-      Hofmaler.wald(c, p);
+      _spiel.fabrik ? Fabrikhof.daecher(c, p) : Hofmaler.wald(c, p);
     });
     final px = Size.square(math.max(48, 7 * p.f * k));
     for (final s in _spiel.spuren) {
@@ -162,7 +163,7 @@ class _FaehrteState extends HandgriffZustand<Faehrte> {
   void _tritt() {
     final (i, k) = _spiel.zuletzt!;
     final s = _spiel.spuren[i], a = s.drucke[k];
-    if (s.art == 'pfote') {
+    if (s.tier) {
       Klang.instanz.spiele('schritt_schnee', laut: 0.16, tonhoehe: 1.7, spuerbar: false);
     } else {
       // Links weich, rechts hart, wenn ein Stollen fehlt.
@@ -178,7 +179,9 @@ class _FaehrteState extends HandgriffZustand<Faehrte> {
     if (s.lohnt(k) && s.lupe.isNotEmpty) return s.lupe;
     return switch (s.art) {
       'pfote' => l.handgriff_faehrte_pfote,
-      'schuh' => l.handgriff_faehrte_schuh,
+      'huf' => l.handgriff_faehrte_huf,
+      'filz' => l.handgriff_faehrte_filz,
+      'schuh' || 'absatz' => l.handgriff_faehrte_schuh,
       _ => a.links ? (s.luecke ? l.handgriff_faehrte_luecke : l.handgriff_faehrte_links) : l.handgriff_faehrte_rechts,
     };
   }
@@ -276,9 +279,9 @@ class _FaehrteState extends HandgriffZustand<Faehrte> {
       final ziel = k == 0 ? d.first.ort : (d[k].ort + d[k - 1].ort) / 2;
       _marke = s.schritte <= 1 && !s.gelaufen ? ziel : Offset.lerp(_marke, ziel, 1 - math.exp(-dt * 12))!;
       // Kommt jemand am Torhaus an, geht drinnen das Licht an.
-      final tuer = FaehrteSpiel.tueren['torhaus']!;
+      final tuer = s.fabrik ? s.orte[s.wo.isEmpty ? 'salon' : s.wo]! : FaehrteSpiel.tueren['torhaus']!;
       final kam = s.gelaufen || s.schritte == d.length, drin = [for (var j = 0; j < s.laufspur + (kam && !s.gelaufen ? 1 : 0) && j < s.laeufe.length; j++) s.laeufe[j]].where((j) => (s.spuren[j].drucke.last.ort - tuer).distance < 6).isNotEmpty;
-      final raus = [for (var j = 0; j <= s.laufspur && j < s.laeufe.length; j++) s.laeufe[j]].any((j) => (s.spuren[j].drucke.first.ort - tuer).distance < 6 && s.spuren[j].art != 'pfote');
+      final raus = [for (var j = 0; j <= s.laufspur && j < s.laeufe.length; j++) s.laeufe[j]].any((j) => (s.spuren[j].drucke.first.ort - tuer).distance < 6 && !s.spuren[j].tier);
       _drin = hin(_drin, drin && !raus ? 1 : 0, 5);
     }
     if (zu != s.fertig || phase != s.phase || n != s.gefunden || m != s.abgesucht.length) setState(() {});
@@ -316,7 +319,7 @@ class _FaehrteState extends HandgriffZustand<Faehrte> {
       meldung: meldung ?? (zeile.isEmpty ? null : zeile),
       fertig: s.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('faehrte-fertig')) : null,
       auflage: _ende ? HandgriffAuflage(titel: widget.szene.text('titel'), text: widget.szene.text('ende'), knopf: l.handgriff_weiter, onKnopf: () => widget.onFertig(s.ergebnis)) : null,
-      szene: spielflaeche(flaechenKey: const Key('faehrte-flaeche'), maler: () => _Maler(this, {'torhaus': l.handgriff_faehrte_torhaus, 'tor': l.handgriff_faehrte_tor, 'turm': l.handgriff_faehrte_turm, 'keller': l.handgriff_faehrte_keller})),
+      szene: spielflaeche(flaechenKey: const Key('faehrte-flaeche'), maler: () => _Maler(this, s.fabrik ? {'lager': l.handgriff_faehrte_lager, 'probier': l.handgriff_faehrte_probier, 'fabriktor': l.handgriff_faehrte_fabriktor, 'pfoertner': l.handgriff_faehrte_pfoertner, 'kontor': l.handgriff_faehrte_kontor, 'salon': l.handgriff_faehrte_salon, 'muster': l.handgriff_faehrte_muster, 'mal': l.handgriff_faehrte_mal} : {'torhaus': l.handgriff_faehrte_torhaus, 'tor': l.handgriff_faehrte_tor, 'turm': l.handgriff_faehrte_turm, 'keller': l.handgriff_faehrte_keller})),
     );
   }
 }
@@ -327,7 +330,7 @@ class _Maler extends CustomPainter {
   final _FaehrteState z;
   final Map<String, String> namen;
 
-  static const _namensort = {'torhaus': Offset(19.5, 5.6), 'tor': Offset(50.5, 5.4), 'turm': Offset(77.4, 27.4), 'keller': Offset(27.4, 49)};
+  static const _namensort = {'torhaus': Offset(19.5, 5.6), 'tor': Offset(50.5, 5.4), 'turm': Offset(77.4, 27.4), 'keller': Offset(27.4, 49), 'lager': Offset(13, 5.6), 'probier': Offset(61, 5.6), 'fabriktor': Offset(7, 22), 'pfoertner': Offset(11, 49.4), 'kontor': Offset(24, 49.4), 'salon': Offset(39, 49.4), 'muster': Offset(53, 49.4), 'mal': Offset(68, 49.4)};
 
   @override
   void paint(Canvas c, Size size) {
@@ -344,8 +347,13 @@ class _Maler extends CustomPainter {
     c.drawImageRect(hof, Rect.fromLTWH(0, 0, hof.width.toDouble(), hof.height.toDouble()), Offset.zero & FaehrteSpiel.feld, Paint()
       ..filterQuality = FilterQuality.medium
       ..colorFilter = const ColorFilter.mode(Hofmaler.nacht, BlendMode.modulate));
-    Hofmaler.brunnenlicht(c, t);
-    Hofmaler.tuerlicht(c, z._drin);
+    if (s.fabrik) {
+      Fabrikhof.fensterlicht(c, t);
+      Fabrikhof.tuerlicht(c, s.orte[s.wo.isEmpty ? 'salon' : s.wo]!, z._drin);
+    } else {
+      Hofmaler.brunnenlicht(c, t);
+      Hofmaler.tuerlicht(c, z._drin);
+    }
     // Wo man schon nachgesehen hat, bleibt es ein wenig heller.
     if (s.phase == Faehrtenphase.suche) Hofmaler.gegend(c, z._fleck, s.zellen, s.abgesucht, t);
     if (brennt > 0.02) {
@@ -358,7 +366,7 @@ class _Maler extends CustomPainter {
 
     // Aufrecht, wie auch immer der Hof liegt.
     if (s.phase == Faehrtenphase.wo) {
-      for (final o in FaehrteSpiel.tueren.values) {
+      for (final o in s.orte.values) {
         c.drawCircle(p.zu(o), (3.6 + 0.3 * math.sin(t * 3)) * p.f, Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.4
@@ -380,7 +388,7 @@ class _Maler extends CustomPainter {
     }
     if (s.geschafft && !s.gelaufen) {
       final spur = s.spuren[s.laeufe[s.laufspur]];
-      Hofmaler.marke(c, p.zu(z._marke), (spur.art == 'pfote' ? 2.3 : 3.1) * p.f, z._koepfe[spur.wer], 0.35 * math.sin(z._huepft * math.pi));
+      Hofmaler.marke(c, p.zu(z._marke), (spur.tier ? 2.3 : 3.1) * p.f, z._koepfe[spur.wer], fuchs: spur.art == 'pfote', 0.35 * math.sin(z._huepft * math.pi));
     }
     _lupe(c, p, s);
     if (s.glimmt case final o?) maleTippRing(c, p.zu(o), t, r: 6);
@@ -408,7 +416,7 @@ class _Maler extends CustomPainter {
     // Über dem Abdruck, aber nie außerhalb des Hofs.
     var m = o - Offset(0, r * 0.35);
     m = Offset(m.dx.clamp(b.left + r + 1, b.right - r - 1), m.dy.clamp(b.top + r + 1, b.bottom - r - 1));
-    final mass = r * 1.62 / (Hofmaler.laenge * s.spuren[wo.$1].gross * (s.spuren[wo.$1].art == 'pfote' ? 0.62 : 1));
+    final mass = r * 1.62 / (Hofmaler.laenge * s.spuren[wo.$1].gross * (s.spuren[wo.$1].tier ? 0.62 : 1));
     Hofmaler.lupe(c, m, r, z._auf, schnee: z._schnee, mass: mass, innen: () {
       c
         ..rotate(-a.dreh)

@@ -1233,6 +1233,14 @@
    "blockiert": true
   },
   {
+   "id": "stadt_boule",
+   "name": "Bouleplatz",
+   "typ": "puddle",
+   "x": 44,
+   "y": 30,
+   "blockiert": false
+  },
+  {
    "id": "stadt_bank_kai_1",
    "name": "Bank am Wasser",
    "typ": "party_bank",

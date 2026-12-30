@@ -1363,30 +1363,65 @@
   },
   {
    "id": "r_alibi",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer bürgt für wen?",
-   "text": [
-    "Zu jedem gehört das, was ihn entlastet."
-   ],
+   "text": [],
    "hilfen": [
     "Wer etwas gehört hat, hat noch niemanden gesehen. Aber fang mit den Ohren an.",
     "Der Husten gehört zu dem, der zählt."
    ],
    "geloest": [],
-   "links": [
-    "Voss am Regiepult",
-    "Bruno hinter Kamera zwei",
-    "Thea in der Maske",
-    "Poldi in der Kieskiste",
-    "Vera auf ihrem Punkt"
-   ],
-   "rechts": [
-    "Hedda hörte ihn zählen und husten",
-    "Enzo sah sein Gesicht im Licht des Suchers",
-    "Marlies spürte den Pinsel, ohne Pause",
-    "Alle hörten acht Schritte im Kies",
-    "Alle hörten einen Schrei"
-   ]
+   "szene": {
+    "titel": "Wer bürgt für wen?",
+    "auftrag": "Wer war in der Dunkelminute an welchem Platz?",
+    "handgriff": "querschnitt",
+    "form": "studio",
+    "saat": 6,
+    "anfang": "Eine Minute lang war das ganze Studio schwarz. Geh noch einmal hinein, diesmal mit Licht.",
+    "plaetze": [
+     {
+      "raum": "regie",
+      "text": "Am Regiepult",
+      "wer": "voss",
+      "sagt": "Ich zähle. Eins bis sechzig, über alle Kopfhörer. Bei vierzig musste ich husten.",
+      "nein": "Hier ist keine Stoppuhr.",
+      "da": "Hedda hörte ihn zählen und husten."
+     },
+     {
+      "raum": "kamera",
+      "text": "Hinter Kamera zwei",
+      "wer": "bruno",
+      "sagt": "Auf dem Hocker. Auge am Sucher. Schwarz.",
+      "nein": "Kein Sucher.",
+      "da": "Enzo sah sein Gesicht im Licht des Suchers."
+     },
+     {
+      "raum": "maske",
+      "text": "In der Maske",
+      "wer": "thea",
+      "sagt": "Ich hab einfach weitergepudert. Aufhören wär schlimmer gewesen.",
+      "nein": "Hier liegt kein einziger Pinsel.",
+      "da": "Marlies spürte den Pinsel, ohne Pause."
+     },
+     {
+      "raum": "kieskiste",
+      "text": "In der Kieskiste",
+      "wer": "poldi",
+      "sagt": "Mit beiden Beinen in England. Acht Schritte, Tür, Wind. Alles, wie es sich gehört.",
+      "nein": "Hier knirscht nichts.",
+      "da": "Alle hörten acht Schritte im Kies."
+     },
+     {
+      "raum": "punkt",
+      "text": "Auf dem weißen Punkt",
+      "wer": "vera",
+      "sagt": "Sie haben es doch gehört. Das ganze Land hat es gehört. Den schreit mir niemand nach.",
+      "nein": "Mein Punkt ist weiß. Und er ist nicht hier.",
+      "da": "Alle hörten einen Schrei."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_wort",

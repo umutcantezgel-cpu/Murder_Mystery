@@ -291,6 +291,13 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   /// Im Regal, im Schrank und auf der Fensterbank stehen Dinge auf dem nächsten Brett unter
   /// ihnen, Schilder hängen an dessen Kante. Was höher hängt oder klebt, bleibt, wo es ist.
   Offset _stelle(Offset o, SuchDing d) {
+    // Rührlöffel hängen an ihrem Haken, der goldene auch, und mit ihm der Faden an seinem Stiel.
+    if (szene.text('grund') == 'loeffelschrank') {
+      final haken = Untergrund.loeffelhaken(flaeche.height);
+      if (d.was == 'ruehrloeffel') d.dreh = d.dreh.clamp(-0.03, 0.03);
+      if (d.was == 'ruehrloeffel' || d.was == 'goldloeffel') return Offset(o.dx, haken + (d.was == 'goldloeffel' ? d.halbeBreite : d.halbeHoehe) * 0.94);
+      if (d.was == 'faden') return Offset(o.dx, haken + 17);
+    }
     if (_standflaechen.isEmpty) return o;
     final unten = _standflaechen.last * flaeche.height, schrank = szene.text('grund') == 'schrank';
     if (schrank && const {'mantel', 'pelzmantel'}.contains(d.was)) {

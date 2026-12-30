@@ -57,7 +57,7 @@ class Thekenplan {
 
 /// Eine Theke, eine Kanne und Tassen, die man im Schnitt sieht, damit man weiß, wann man aufhören muss.
 abstract final class Theke {
-  static const kaffee = Color(0xFF4A2A18), tee = Color(0xFFA5562A), kalterTee = Color(0xFF4F2413);
+  static const kaffee = Color(0xFF4A2A18), tee = Color(0xFFA5562A), kalterTee = Color(0xFF4F2413), kakao = Color(0xFF7E4B2C);
   static const farben = {
     'creme': Color(0xFFF1E6CC),
     'blau': Color(0xFF55829A),

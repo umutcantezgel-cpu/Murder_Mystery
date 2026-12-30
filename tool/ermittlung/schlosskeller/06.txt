@@ -293,33 +293,106 @@ Hier fehlt eine Ecke. Damir pfeift und sieht an die Decke.
 ? Unter den dreien in der Mitte klimpert es.
 = There is a jingle under the three in the middle.
 
-@raetsel r_taschen art=auswahl gibt=m_taschen
+@raetsel r_taschen art=handgriff gibt=m_taschen
 # Fünf Taschen und eine, die fehlt
 = Five bags and one that is missing
-Herr Schneider hatte einen breiten, gewebten Gurt in der Hand. Welche Tasche könnte das gewesen sein?
-= Mr. Schneider was holding a broad, woven strap. Which bag could it have been?
-$ loesung: [6]
-+optionen
-Lejlas Apothekertasche mit zwei Ledergriffen
-= Lejla’s pharmacist’s bag with two leather handles
-Wojteks Filztasche mit kurzem Henkel
-= Wojtek’s felt bag with a short handle
-Aylins Ledermappe ohne Gurt
-= Aylin’s leather folder without a strap
-Tugbas Rucksack mit zwei Polstern
-= Tugba’s rucksack with two padded straps
-Azras Perlenbeutel an einer Kette
-= Azra’s beaded pouch on a chain
-Die Tasche, die nicht hier steht
-= The bag that is not here
+Gib jede Tasche ihrem Menschen zurück.
+= Give every bag back to its person.
+$ handgriff: "verteilen"
+$ ort: "gewoelbe"
 ? Keine der fünf Taschen auf der Bank hat einen breiten, gewebten Gurt.
 = None of the five bags on the bench has a broad, woven strap.
 ? Wer hat seine Tasche nicht abgegeben?
 = Who has not handed in their bag?
-? Es ist die sechste Antwort. Eine fehlt.
-= It is the sixth answer. One is missing.
+? Fatma bleibt übrig.
+= That leaves Fatma.
 ! „Fatma wollte ihre behalten“, sagt Tugba. „Wegen der Bücher.“ Sie klebt trotzdem einen leeren Zettel auf die Bank, für die Vollständigkeit.
 = “Fatma wanted to keep hers,” says Tugba. “Because of the books.” She sticks an empty label on the bench anyway, for the sake of completeness.
++anfang
+Fünf Taschen, sechs Leute. Sieh hinein, bevor du etwas hergibst.
+= Five bags, six people. Look inside before you hand anything over.
++frage
+Kein einziger Gurt war breit und gewebt. Wer steht noch mit leeren Händen da?
+= Not one of the straps was broad and woven. Who is still standing there empty-handed?
++person leyla
+# Lejla
+= Lejla
+Alles da. Hat jemand Halsweh? Niemand? Schade.
+= It’s all there. Has anyone got a sore throat? Nobody? Pity.
+? Meine riecht nach Kamille. Seit heute auch nach Kümmel.
+= Mine smells of camomile. And since today, of caraway.
+! Die kenne ich nicht. Aber ein Löffel würde ihr guttun.
+= I don’t know that one. But a spoon would do it good.
++person kaan
+# Wojtek
+= Wojtek
+Achtundzwanzig mal zweiundzwanzig. Stimmt noch.
+= Twenty-eight by twenty-two. Still correct.
+? Ohne Maß gehe ich nie aus dem Haus.
+= I never leave the house without something to measure with.
+! Nicht meine. Die ist schief genäht.
+= Not mine. That one is sewn crooked.
++person aylin
+# Aylin
+= Aylin
+Vollzählig. Das kommt heute selten vor.
+= Nothing missing. That’s rare today.
+? Bitte nichts durcheinanderbringen. Es ist alles nach Datum geordnet.
+= Please don’t mix anything up. It’s all in order of date.
+! Das kann ich nicht annehmen. Ohne Beleg schon gar nicht.
+= I can’t accept that. Certainly not without a receipt.
++person dilara
+# Azra
+= Azra
+Zwei Euro wollte er dafür! Ich habe drei gegeben. Sie sah so traurig aus!
+= He wanted two euros for it! I gave him three. It looked so sad!
+? Meine ist alt! Älter als meine Oma, hat der Händler geschworen!
+= Mine is old! Older than my gran, the dealer swore!
+! Hübsch! Aber nein. So neu kaufe ich nie!
+= Pretty! But no. I never buy anything that new!
++person tugba
+# Tugba
+= Tugba
+Steht doch dran. Auf Gelb. Gelb heißt: meins.
+= It says so on the label. On yellow. Yellow means: mine.
+? Falls irgendwo ein Etikett fehlt: Ich habe noch welche.
+= If there’s a label missing anywhere: I’ve got spares.
+! Falsche Farbe.
+= Wrong colour.
++person fatma
+# Fatma
+= Fatma
+Meine steht gut, wo sie steht.
+= Mine is fine where it is.
+? Ich brauche nichts. Kümmere dich erst um die anderen.
+= I don’t need anything. See to the others first.
+! Nein. Meine habe ich bei mir.
+= No. I’ve got mine with me.
++ding bild=ledermappe wem=aylin drin=quittung,notizbuch
+# Eine schwarze Mappe, ganz ohne Gurt
+= A black folder with no strap at all
+Quittungen, nach Datum. Dazwischen eine Serviette, auch mit Datum.
+= Receipts, by date. In between them a napkin, also dated.
++ding bild=perlenbeutel wem=dilara drin=lupe,ohrring
+# Ein Perlenbeutel an einer dünnen Kette
+= A beaded pouch on a thin chain
+Eine Lupe, eine Brosche ohne Stein und ein uraltes Preisschild.
+= A magnifying glass, a brooch without its stone and an ancient price tag.
++ding bild=apothekertasche wem=leyla drin=kochloeffel,flaeschchen
+# Eine braune Tasche mit zwei Griffen aus Leder
+= A brown bag with two leather handles
+Hustensaft, Pflaster und ein Kochlöffel. Für alle Fälle.
+= Cough syrup, plasters and a wooden spoon. Just in case.
++ding bild=rucksack wem=tugba drin=klebeband,zettel
+# Ein Rucksack mit zwei dicken Polstern
+= A rucksack with two thick padded straps
+Klebezettel in acht Farben und ein Drucker, so groß wie ein Butterbrot.
+= Sticky notes in eight colours and a printer the size of a sandwich.
++ding bild=filztasche wem=kaan drin=zollstock,bleistift
+# Eine Filztasche mit kurzem Henkel
+= A felt bag with a short handle
+Ein Zollstock, drei Bleistifte und eine Brücke aus Zahnstochern.
+= A folding rule, three pencils and a bridge made of toothpicks.
 
 @raetsel r_zeit art=handgriff gibt=f_fenster
 # Die letzten Stunden der Schatulle

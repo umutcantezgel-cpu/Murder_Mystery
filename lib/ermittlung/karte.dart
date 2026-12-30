@@ -806,7 +806,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   List<Kleines> get kleines => [
         ...super.kleines,
         for (final b in bleibendes[stand.kapitel.id] ?? const <Bleibt>[])
-          if (stand.weiss(b.nach))
+          if (gilt([b.nach], stand.weiss))
             if (_ortZu(b) case final o?)
               for (var i = 0; i < b.zahl; i++) _aufstellen(b, o, i),
       ];

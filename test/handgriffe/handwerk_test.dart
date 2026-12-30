@@ -117,7 +117,7 @@ void main() {
               }
               await g.up();
             case Bedienung.tragen || Bedienung.ziehen:
-              final a = ort(teil, 0), b = ort(teil, 1), g = await t.startGesture(a);
+              final a = ort(teil), b = ort(teil, s.nach), g = await t.startGesture(a);
               for (var k = 1; k <= 30; k++) {
                 await g.moveTo(Offset.lerp(a, b, k / 30)!);
                 await t.pump(const Duration(milliseconds: 60));

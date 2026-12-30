@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mordakte/alibi/gemeinsam/seite.dart' show AlibirundeTisch, AlibirundeTischState;
 import 'package:mordakte/augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch, ZeugenrundeTischState;
 import 'package:mordakte/bunterabend/nummer.dart';
+import 'package:mordakte/bunterabend/nummern/butler.dart';
 import 'package:mordakte/bunterabend/nummern/tat.dart';
 import 'package:mordakte/bunterabend/seite.dart';
 import 'package:mordakte/bunterabend/tisch.dart';
@@ -19,6 +20,7 @@ import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/geruecht/seite.dart';
+import 'package:mordakte/gesucht/gemeinsam/seite.dart';
 import 'package:mordakte/unruh/runde.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -27,6 +29,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../geschichte/bank_hilfe.dart';
 import '../party_widgets/hilfe.dart';
 import 'mitspieler.dart';
+import '../butler/koenner.dart' as koenner;
 
 void main() {
   setUpAll(echteSchriften);
@@ -90,7 +93,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
   final kennungen = [ich, for (final g in gaeste) g.id]..sort();
   final saat = Iterable<int>.generate(2000).firstWhere((s) {
     final p = (staffel ? Abendlaenge.staffel : Abendlaenge.normal).programm(3, math.Random(s)).toSet();
-    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh]) : p.containsAll([Nummernart.geruecht, Nummernart.zug, Nummernart.skizze]) && p.where((n) => !n.gross).length == 4;
+    return staffel ? p.containsAll([Nummernart.wette, Nummernart.unruh, Nummernart.tat]) : p.containsAll([Nummernart.gesucht, Nummernart.geruecht, Nummernart.zug, Nummernart.skizze, Nummernart.glas, Nummernart.zwoelf, Nummernart.butler]);
   });
   await bis(() => zeigt('bunt-los'), 'die Bühne');
   if (staffel) {
@@ -99,7 +102,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
     await tippe('folge-2');
     expect(find.textContaining(vorrat.staffel.folgen[1].titel), findsNothing, reason: 'der zweite Abend ist noch zu');
   }
-  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1, 0]);
+  seite.ziehFrei(['los', saat, (staffel ? Abendlaenge.staffel : Abendlaenge.normal).index, 1, <String>[], <int>[], <int>[], <String>[], vorrat.regeln.fassung, 'de', staffel ? 0 : -1, 0]);
   await bis(() => gaeste.every((g) => g.tisch.laeuft) && seite.tisch.laeuft, 'es geht los');
   expect([for (final p in seite.tisch.leute) p.id], kennungen);
 
@@ -163,6 +166,11 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
             await t.pump();
             expect(tisch.antworten[ich], isNegative);
             expect(tisch.abstand(tisch.antworten[ich]!), lessThan(900));
+          case Nummernart.butler:
+            await bis(() => find.byType(Butlernummer).evaluate().isNotEmpty, 'das Klingelbrett');
+            await koenner.dieneMit(t, t.state<ButlernummerState>(find.byType(Butlernummer)).werk!);
+            await bis(() => tisch.antworten.containsKey(ich) || tisch.schritt > nr, 'achtmal geklingelt');
+            if (tisch.antworten[ich] case final x?) expect(Klingelsturm.patzer(x), 0);
           default:
             await tippe('tat-los');
             final haus = t.state<TatorthausState>(find.byType(Tatorthaus));
@@ -195,6 +203,7 @@ Future<void> _abend(WidgetTester t, {bool staffel = false}) async {
             Nummernart.wette => t.state<WettrundeTischState>(find.byType(WettrundeTisch)).ziehFrei,
             Nummernart.unruh => t.state<UnruhrundeTischState>(find.byType(UnruhrundeTisch)).ziehFrei,
             Nummernart.geruecht => t.state<GeruechtrundeTischState>(find.byType(GeruechtrundeTisch)).ziehFrei,
+            Nummernart.gesucht => t.state<FahndungsrundeTischState>(find.byType(FahndungsrundeTisch)).ziehFrei,
             _ => t.state<AlibirundeTischState>(find.byType(AlibirundeTisch)).ziehFrei,
           };
           if (zugFuer(seite.tisch.nummer!, ich, w) case final was?) zieh(was);

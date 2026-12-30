@@ -1,9 +1,11 @@
+import '../namen.dart' show butlerGaenge;
 import 'partitur.dart';
 import 'stuecke/abendfrieden.dart';
 import 'stuecke/altstadt.dart';
 import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/burg.dart';
+import 'stuecke/butler.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/gipfel.dart';
@@ -30,6 +32,7 @@ import 'stuecke/reise.dart';
 import 'stuecke/ruhig.dart';
 import 'stuecke/schleichen.dart';
 import 'stuecke/schlosskeller.dart';
+import 'stuecke/schokolade.dart';
 import 'stuecke/schule.dart';
 import 'stuecke/see.dart';
 import 'stuecke/sendeschluss.dart';
@@ -108,6 +111,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   'spiel_vogelfrei': spielVogelfrei,
   'spiel_wartesaal': spielWartesaal,
   'spiel_kalender': spielKalender,
+  // „Der Butler war’s!“: vier Gänge für den Dienst, einer für danach
+  for (var g = 1; g <= butlerGaenge.length; g++) 'spiel_butler_$g': () => butlerDienst(g),
+  'spiel_butler': butlerFeierabend,
   'spiel_runde': spielRunde,
   // Vierte Stücke, mit viel Platz dazwischen
   'detektei_abend': detekteiAbend,
@@ -148,6 +154,14 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_poldi': verhoerPoldi,
   'verhoer_vera': verhoerVera,
   'verhoer_falk': verhoerFalk,
+  'verhoer_ferdinand': verhoerFerdinand,
+  'verhoer_rosalie': verhoerRosalie,
+  'verhoer_florentin': verhoerFlorentin,
+  'verhoer_valentin': verhoerValentin,
+  'verhoer_philippa': verhoerPhilippa,
+  'verhoer_kaspar': verhoerKaspar,
+  'zart_runde': zartRunde,
+  'zart_stunde': zartStunde,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,
@@ -166,6 +180,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'altstadt_abend': altstadtAbend,
   'altstadt_regen': altstadtRegen,
   'lichterfest': lichterfest,
+  'spiel_boule': boule,
   'beschattung': beschattung,
   // Heiligabend im Haus der Detektei
   'einer_mehr': einerMehr,

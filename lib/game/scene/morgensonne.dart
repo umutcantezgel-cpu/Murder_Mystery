@@ -305,7 +305,8 @@ class Morgensonne {
     final von = (ecken.reduce(math.min) / abstand).floor() - 1, bis = (ecken.reduce(math.max) / abstand).ceil() + 1;
     for (var i = von; i <= bis; i++) {
       final h = ((i * 7919) & 0xff) / 255;
-      final breit = 46 + h * 70, y0 = i * abstand + h * 120;
+      final breit = 46 + h * 70, y0 = i * abstand + h * 120, q = breit * math.sqrt(1 + neigung * neigung);
+      if (y0 + q < ecken.reduce(math.min) || y0 > ecken.reduce(math.max)) continue;
       final k = (0.11 + 0.06 * h) * (0.75 + 0.25 * math.sin(t * 0.23 + i * 1.7));
       final a = Offset(view.left, view.left * neigung + y0), b = Offset(view.right, view.right * neigung + y0);
       final sonne = _schnee ? const Color(0xFFFFC080) : const Color(0xFFFFDFA0);
@@ -315,7 +316,6 @@ class Morgensonne {
         [withAlpha(sonne, 0), withAlpha(sonne, k), withAlpha(sonne, k * 0.8), withAlpha(sonne, 0)],
         const [0, 0.3, 0.62, 1],
       );
-      final q = breit * math.sqrt(1 + neigung * neigung);
       c.drawPath(Path()..addPolygon([a, b, b.translate(0, q), a.translate(0, q)], true), p);
     }
   }

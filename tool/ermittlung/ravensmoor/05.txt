@@ -985,43 +985,108 @@ Ein Umschlag, dick und schwer, mit einem Poststempel aus Dublin. Daran steckt ei
 = An envelope, thick and heavy, postmarked Dublin. A note is fastened to it with a pin. The ink is dry now.
 Du liest ihn. Dann setzt du dich erst einmal hin.
 = You read it. Then you have to sit down for a moment.
-@raetsel r_tabletts art=zuordnen
+@raetsel r_tabletts art=handgriff
 # Wer frühstückt was?
 = Who has what for breakfast?
 Pell kennt jeden in diesem Haus. Du inzwischen auch.
 = Pell knows everyone in this house. By now, so do you.
-+links
-Ein Ei, vier Minuten. Und zwei Tassen.
-= One egg, four minutes. And two cups.
-Drei Scheiben trockenes Brot, nach der Größe geordnet
-= Three slices of dry bread, arranged by size
-Heller Tee und ein Veilchen in einem Eierbecher
-= Pale tea, and a violet in an egg cup
-Zwei weiche Eier. Unter dem Teller klemmt eine Rennzeitung.
-= Two soft-boiled eggs. A racing paper is tucked under the plate.
-Schwarzer Kaffee und ein Apfel, den man im Gehen essen kann
-= Black coffee, and an apple that can be eaten on the move
-Ein Becher so groß wie ein Eimer. Kein Löffel.
-= A mug the size of a bucket. No spoon.
-+rechts
-Lord Edmund
-= Lord Edmund
-Mr Crane
-= Mr Crane
-Lady Constance
-= Lady Constance
-Julian
-= Julian
-Doktor Marsh
-= Doctor Marsh
-Silas
-= Silas
+$ handgriff: "verteilen"
+$ ort: "tapete"
+$ wand: "2E4A46"
+$ tisch: "4A2C1C"
 ? Wer riecht nach Veilchen? Wer wettet? Wer läuft immer zum nächsten Patienten?
 = Who smells of violets? Who bets? Who is always hurrying to the next patient?
 ? Silas rührt mit dem Finger.
 = Silas stirs with his finger.
 ! Sechs Tabletts. Eins davon wird niemand mehr anrühren. Pell hat es trotzdem gedeckt.
 = Six trays. One of them nobody will ever touch. Pell has laid it all the same.
++anfang
+Stell dir vor, sie säßen alle hier. Heb die Hauben an.
+= Imagine they were all sitting here. Lift the covers.
++person aerztin
+# Doktor Marsh
+= Doctor Marsh
+Gut. Sagen Sie Pell, ich nehme es mit.
+= Good. Tell Pell I'll take it with me.
+? Frühstück ist, was man zwischen zwei Haustüren isst.
+= Breakfast is what one eats between two front doors.
+! Dafür müsste ich mich hinsetzen.
+= I should have to sit down for that.
++person niemand stuhl=ja
+# Lord Edmund
+= Lord Edmund
+Das stellt Pell auch heute hin. Es wird kalt werden.
+= Pell sets this one down today as well. It will go cold.
+? Lord Edmunds Stuhl. Pell hat ihn trotzdem gerade gerückt.
+= Lord Edmund's chair. Pell has straightened it all the same.
+! Das war nie sein Frühstück.
+= That was never his breakfast.
++person gaertner hat=none
+# Silas
+= Silas
+Passt.
+= That'll do.
+? Löffel brauch ich nicht. Hab Finger.
+= Don't need a spoon. Got fingers.
+! Zu klein.
+= Too small.
++person witwe hat=none
+# Lady Constance
+= Lady Constance
+Pell vergisst keine Blume.
+= Pell never forgets a flower.
+? Ich esse morgens nichts. Ich sehe mir etwas an.
+= I don't eat in the mornings. I look at something.
+! Ich bitte Sie. Auf nüchternen Magen.
+= I beg of you. On an empty stomach.
++person neffe hat=none
+# Julian
+= Julian
+Morgenröte läuft! Im dritten! Ganz sicher!
+= Rosy Dawn is running! In the third! An absolute certainty!
+? Vor dem ersten Rennen esse ich immer alles doppelt. Das bringt Glück.
+= Before the first race I always have two of everything. It brings luck.
+! Das bringt mir kein Glück.
+= That won't bring me any luck.
++person anwalt hat=none
+# Mr Crane
+= Mr Crane
+Die Größe stimmt. Die Reihenfolge auch.
+= The sizes are right. So is the order.
+? Ein Frühstück ist kein Vergnügen. Es ist eine Reihenfolge.
+= Breakfast is not a pleasure. It is a sequence.
+! Das liegt ja vollkommen ungeordnet.
+= That is in no order whatsoever.
++ding bild=silbertablett haube=ja wem=neffe drin=fruehstuecksei,rennzeitung,fruehstuecksei
+# Tablett
+= Tray
+Zwei weiche Eier. Unter dem Teller klemmt eine Rennzeitung.
+= Two soft-boiled eggs. A racing paper is tucked under the plate.
++ding bild=silbertablett haube=ja wem=aerztin drin=kaffeetasse,apfel
+# Tablett
+= Tray
+Schwarzer Kaffee und ein Apfel, den man im Gehen essen kann
+= Black coffee, and an apple that can be eaten on the move
++ding bild=silbertablett haube=ja wem=niemand drin=teetasse,fruehstuecksei,teetasse
+# Tablett
+= Tray
+Ein Ei, vier Minuten. Und zwei Tassen.
+= One egg, four minutes. And two cups.
++ding bild=silbertablett haube=ja wem=gaertner drin=riesenbecher
+# Tablett
+= Tray
+Ein Becher so groß wie ein Eimer. Kein Löffel.
+= A mug the size of a bucket. No spoon.
++ding bild=silbertablett haube=ja wem=anwalt drin=brotscheiben
+# Tablett
+= Tray
+Drei Scheiben trockenes Brot, nach der Größe geordnet
+= Three slices of dry bread, arranged by size
++ding bild=silbertablett haube=ja wem=witwe drin=teetasse,veilchenbecher
+# Tablett
+= Tray
+Heller Tee und ein Veilchen in einem Eierbecher
+= Pale tea, and a violet in an egg cup
 @fakt rm_zettel_zwei schrift bleibt
 # Lord Edmunds zweiter Zettel
 = Lord Edmund's second note

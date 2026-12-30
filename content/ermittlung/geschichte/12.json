@@ -2923,11 +2923,9 @@
   },
   {
    "id": "r_namen12",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Sechs Namen",
-   "text": [
-    "Was stand auf der Hälfte, die niemand gelesen hat?"
-   ],
+   "text": [],
    "hilfen": [
     "Morgenroth war Professor und hat ein Buch geschrieben. Quast schrieb fürs Fernsehen.",
     "Halm war Vorsitzender. Lucky hat über einen Polizisten geredet."
@@ -2935,22 +2933,49 @@
    "geloest": [
     "Marcy liest jede Karte noch einmal, mit dem Finger. „Es waren lauter freundliche Sätze“, sagt sie. „Das habe ich gewusst. Jedes Mal. Das ist das Schlimmste, was ich über mich weiß.“"
    ],
-   "links": [
-    "Edmund Ravensmoor",
-    "Albrecht Morgenroth",
-    "Viktor Lindqvist",
-    "Leopold Quast",
-    "Ray Delgado, den alle Lucky nannten",
-    "Siegfried Halm"
-   ],
-   "rechts": [
-    "Es war gelogen, er ist mein Sohn. Morgen gehört ihm alles.",
-    "Ein Name muss vom Titelblatt. Und zwar meiner.",
-    "Der Vertrag ist vernichtet. Sie ist frei.",
-    "Sie schreit nicht. Sie schweigt, und das ist lauter.",
-    "Seine Umschläge liegen noch zu im Handschuhfach. Der Mann ist sauber.",
-    "Nicht wieder Kasse. Vorsitz. Sie kann es besser."
-   ]
+   "szene": {
+    "titel": "Sechs Namen",
+    "auftrag": "Was stand auf der Hälfte, die niemand gelesen hat?",
+    "handgriff": "nachtragen",
+    "form": "karten",
+    "tisch": "3A3240",
+    "anfang": "Die Namen hat Marcy geschrieben. Die Zeile darunter ist deine.",
+    "falsch": "Marcy schüttelt den Kopf. Radier es wieder weg.",
+    "ganz": "Sechs Namen. Sechs ganze Sätze.",
+    "saetze": [
+     {
+      "halb": "Edmund Ravensmoor",
+      "rest": "Es war gelogen, er ist mein Sohn. Morgen gehört ihm alles.",
+      "bild": "siegel"
+     },
+     {
+      "halb": "Albrecht Morgenroth",
+      "rest": "Ein Name muss vom Titelblatt. Und zwar meiner.",
+      "bild": "buch"
+     },
+     {
+      "halb": "Viktor Lindqvist",
+      "rest": "Der Vertrag ist vernichtet. Sie ist frei.",
+      "bild": "halbblatt"
+     },
+     {
+      "halb": "Leopold Quast",
+      "rest": "Sie schreit nicht. Sie schweigt, und das ist lauter.",
+      "bild": "textheft"
+     },
+     {
+      "halb": "Ray Delgado, den alle Lucky nannten",
+      "rest": "Seine Umschläge liegen noch zu im Handschuhfach. Der Mann ist sauber.",
+      "bild": "umschlag"
+     },
+     {
+      "halb": "Siegfried Halm",
+      "rest": "Nicht wieder Kasse. Vorsitz. Sie kann es besser.",
+      "bild": "muenzschatulle"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_rechnung12",

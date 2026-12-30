@@ -3396,11 +3396,9 @@
   },
   {
    "id": "r_zeichen19",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Fünf Wörter ohne Ton",
-   "text": [
-    "Rui zeigt dir fünf Wörter, jedes zweimal, das zweite Mal langsam. Was heißt was?"
-   ],
+   "text": [],
    "hilfen": [
     "Das erste hat er dir heute schon einmal gezeigt. Damals hat er dazu nach oben gesehen.",
     "Beifall muss man auch von ganz hinten noch sehen."
@@ -3408,20 +3406,55 @@
    "geloest": [
     "Rui macht alle fünf hintereinander. Es dauert vier Sekunden. Frau Doktor Stolze sieht zu und legt ihre vierzehn Seiten ganz langsam zurück in die Tasche."
    ],
-   "links": [
-    "Daumen und Zeigefinger gehen vor dem Mund auf und zu",
-    "Zwei Finger stehen auf der flachen Hand und hüpfen davon",
-    "Ein Finger liegt auf den Lippen",
-    "Beide Hände sind oben, und alle Finger wackeln",
-    "Die flache Hand geht vom Kinn nach vorn"
-   ],
-   "rechts": [
-    "Vogel",
-    "er springt",
-    "ganz still",
-    "Beifall",
-    "danke schön"
-   ]
+   "szene": {
+    "titel": "Fünf Wörter ohne Ton",
+    "auftrag": "Mach es nach, dann sag es selbst.",
+    "handgriff": "zeichensprache",
+    "wer": "rui",
+    "ort": "freibad",
+    "satz": "vogel,springt,still,beifall,danke",
+    "anfang": "Schau Rui zu. Dann zieh eine Hand auf dein Spiegelbild und mach es nach.",
+    "zeichen": [
+     {
+      "id": "vogel",
+      "name": "Vogel",
+      "text": "Das Wort kommt auf den Block. Rui sieht zum Turm hinauf.",
+      "da": "Ein Kind mit Schwimmflügeln macht dir den Schnabel nach."
+     },
+     {
+      "id": "still",
+      "name": "ganz still",
+      "text": "„Das können die wenigsten“, schreibt er dazu.",
+      "da": "Auf dem Nachbarhandtuch hört jemand auf, mit der Tüte zu rascheln."
+     },
+     {
+      "id": "danke",
+      "name": "danke schön",
+      "text": "„Bitte“, schreibt er. Es ist das erste Mal heute, dass er das schreiben darf.",
+      "da": "Rui legt die Hand ans Kinn und gibt es dir zurück."
+     },
+     {
+      "id": "springt",
+      "name": "er springt",
+      "text": "„Springt“, schreibt er. „Nicht fällt.“ Das zweite unterstreicht er.",
+      "da": "Jetzt machen es schon drei Kinder. Eins hüpft gleich ganz mit."
+     },
+     {
+      "id": "beifall",
+      "name": "Beifall",
+      "text": "Er wackelt zurück. Ihr seht aus wie zwei Bäume im Wind.",
+      "da": "Ganz hinten auf der Wiese wackelt jemand mit und fragt den Nachbarn, wofür."
+     }
+    ],
+    "danach": "Er schreibt dir eine kleine Rede auf. Dann steckt er die Hände in die Taschen.",
+    "falsch": [
+     "Rui schreibt: „Sie haben gerade Kartoffelsalat gesagt.“",
+     "Rui schreibt: „Das heißt nichts. Aber Sie haben es sehr nett gesagt.“",
+     "Rui schreibt: „Mein Fahrrad ist auch schön.“"
+    ],
+    "ganz": "Eine ganze Rede, und dein Mund war die ganze Zeit zu."
+   },
+   "funde": {}
   },
   {
    "id": "r_stille19",

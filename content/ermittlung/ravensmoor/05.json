@@ -2000,11 +2000,9 @@
   },
   {
    "id": "r_tabletts",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Wer frühstückt was?",
-   "text": [
-    "Pell kennt jeden in diesem Haus. Du inzwischen auch."
-   ],
+   "text": [],
    "hilfen": [
     "Wer riecht nach Veilchen? Wer wettet? Wer läuft immer zum nächsten Patienten?",
     "Silas rührt mit dem Finger."
@@ -2012,22 +2010,141 @@
    "geloest": [
     "Sechs Tabletts. Eins davon wird niemand mehr anrühren. Pell hat es trotzdem gedeckt."
    ],
-   "links": [
-    "Ein Ei, vier Minuten. Und zwei Tassen.",
-    "Drei Scheiben trockenes Brot, nach der Größe geordnet",
-    "Heller Tee und ein Veilchen in einem Eierbecher",
-    "Zwei weiche Eier. Unter dem Teller klemmt eine Rennzeitung.",
-    "Schwarzer Kaffee und ein Apfel, den man im Gehen essen kann",
-    "Ein Becher so groß wie ein Eimer. Kein Löffel."
-   ],
-   "rechts": [
-    "Lord Edmund",
-    "Mr Crane",
-    "Lady Constance",
-    "Julian",
-    "Doktor Marsh",
-    "Silas"
-   ]
+   "szene": {
+    "titel": "Wer frühstückt was?",
+    "auftrag": "Pell kennt jeden in diesem Haus. Du inzwischen auch.",
+    "handgriff": "verteilen",
+    "ort": "tapete",
+    "wand": "2E4A46",
+    "tisch": "4A2C1C",
+    "anfang": "Stell dir vor, sie säßen alle hier. Heb die Hauben an.",
+    "leute": [
+     {
+      "wer": "aerztin",
+      "name": "Doktor Marsh",
+      "dank": "Gut. Sagen Sie Pell, ich nehme es mit.",
+      "vor": "Frühstück ist, was man zwischen zwei Haustüren isst.",
+      "nein": "Dafür müsste ich mich hinsetzen."
+     },
+     {
+      "wer": "niemand",
+      "name": "Lord Edmund",
+      "dank": "Das stellt Pell auch heute hin. Es wird kalt werden.",
+      "vor": "Lord Edmunds Stuhl. Pell hat ihn trotzdem gerade gerückt.",
+      "nein": "Das war nie sein Frühstück.",
+      "stuhl": true
+     },
+     {
+      "wer": "gaertner",
+      "name": "Silas",
+      "dank": "Passt.",
+      "vor": "Löffel brauch ich nicht. Hab Finger.",
+      "nein": "Zu klein.",
+      "look": {
+       "hat": "none"
+      }
+     },
+     {
+      "wer": "witwe",
+      "name": "Lady Constance",
+      "dank": "Pell vergisst keine Blume.",
+      "vor": "Ich esse morgens nichts. Ich sehe mir etwas an.",
+      "nein": "Ich bitte Sie. Auf nüchternen Magen.",
+      "look": {
+       "hat": "none"
+      }
+     },
+     {
+      "wer": "neffe",
+      "name": "Julian",
+      "dank": "Morgenröte läuft! Im dritten! Ganz sicher!",
+      "vor": "Vor dem ersten Rennen esse ich immer alles doppelt. Das bringt Glück.",
+      "nein": "Das bringt mir kein Glück.",
+      "look": {
+       "hat": "none"
+      }
+     },
+     {
+      "wer": "anwalt",
+      "name": "Mr Crane",
+      "dank": "Die Größe stimmt. Die Reihenfolge auch.",
+      "vor": "Ein Frühstück ist kein Vergnügen. Es ist eine Reihenfolge.",
+      "nein": "Das liegt ja vollkommen ungeordnet.",
+      "look": {
+       "hat": "none"
+      }
+     }
+    ],
+    "dinge": [
+     {
+      "bild": "silbertablett",
+      "wem": "neffe",
+      "name": "Tablett",
+      "text": "Zwei weiche Eier. Unter dem Teller klemmt eine Rennzeitung.",
+      "drin": [
+       "fruehstuecksei",
+       "rennzeitung",
+       "fruehstuecksei"
+      ],
+      "haube": true
+     },
+     {
+      "bild": "silbertablett",
+      "wem": "aerztin",
+      "name": "Tablett",
+      "text": "Schwarzer Kaffee und ein Apfel, den man im Gehen essen kann",
+      "drin": [
+       "kaffeetasse",
+       "apfel"
+      ],
+      "haube": true
+     },
+     {
+      "bild": "silbertablett",
+      "wem": "niemand",
+      "name": "Tablett",
+      "text": "Ein Ei, vier Minuten. Und zwei Tassen.",
+      "drin": [
+       "teetasse",
+       "fruehstuecksei",
+       "teetasse"
+      ],
+      "haube": true
+     },
+     {
+      "bild": "silbertablett",
+      "wem": "gaertner",
+      "name": "Tablett",
+      "text": "Ein Becher so groß wie ein Eimer. Kein Löffel.",
+      "drin": [
+       "riesenbecher"
+      ],
+      "haube": true
+     },
+     {
+      "bild": "silbertablett",
+      "wem": "anwalt",
+      "name": "Tablett",
+      "text": "Drei Scheiben trockenes Brot, nach der Größe geordnet",
+      "drin": [
+       "brotscheiben"
+      ],
+      "haube": true
+     },
+     {
+      "bild": "silbertablett",
+      "wem": "witwe",
+      "name": "Tablett",
+      "text": "Heller Tee und ein Veilchen in einem Eierbecher",
+      "drin": [
+       "teetasse",
+       "veilchenbecher"
+      ],
+      "haube": true
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

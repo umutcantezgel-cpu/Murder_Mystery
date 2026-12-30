@@ -76,4 +76,34 @@ const bleibendes = <String, List<Bleibt>>{
     Bleibt('skizzenbuch', 'griff:dienstbuch.vergleichen', gross: 11, liegt: true, dx: 0.12, dy: -0.12),
     Bleibt('strohhut', 'griff:kammertruhe.schloss', gross: 13),
   ],
+  'zartbitter_01': [Bleibt('zettel', 'griff:tafelkarten.verteilen', wo: (26, 14.75), z: 0.62, zahl: 8, gross: 5, reihe: 0.34, richtung: 0)],
+  'zartbitter_02': [
+    Bleibt('teller', 'griff:kakaotasse.zudecken', wo: (26.55, 14.72), z: 0.62, gross: 7, liegt: true),
+    Bleibt('eis', 'griff:eisstelle.tragen', wo: (13.4, 9.6), z: 0, gross: 24),
+    Bleibt('halbblatt', 'griff:papiere.legen', wo: (25.75, 14.75), z: 0.62, zahl: 3, gross: 8, liegt: true, reihe: 0.3, richtung: 0),
+  ],
+  'zartbitter_03': [
+    Bleibt('marzipanigel', 'griff:kasten.igel', wo: (25.3, 24.7), gross: 8),
+    Bleibt('zettel', 'griff:spielzettel.ordnen', wo: (22.5, 26.5), zahl: 6, gross: 6, liegt: true, reihe: 0.15),
+    Bleibt('rose', 'griff:beiihm.rose', wo: (14.4, 3.6), gross: 7, liegt: true, farbe: '#F6EFE6'),
+  ],
+  'zartbitter_04': [Bleibt('nikolaus', 'griff:bastel.muetze', wo: (19.5, 6.5), gross: 13, zahl: 3, reihe: 0.22), Bleibt('tasse', 'griff:tafel4.setzen', wo: (25.9, 14.8), z: 0.62, gross: 7)],
+  'zartbitter_06': [Bleibt('lochrand', 'griff:uhr6.auf', wo: (2.6, 24.6), gross: 9)],
+  'zartbitter_07': [
+    Bleibt('schokoplatte', 'griff:boden7.heben', wo: (13.4, 9.5), z: 0, zahl: 3, gross: 13, liegt: true, reihe: 0.12),
+    Bleibt('stiefel', 'griff:reihe7.wenden', wo: (21.5, 10.2), z: 0, zahl: 8, gross: 12, reihe: 0.3, richtung: 0),
+  ],
+  'zartbitter_08': [
+    Bleibt('tasse', 'griff:tafel8.kakao', wo: (26, 14.85), z: 0.62, zahl: 7, gross: 6, reihe: 0.36, richtung: 0),
+    Bleibt('zettel', 'griff:tafel8.zettel', wo: (26, 14.6), z: 0.62, zahl: 8, gross: 5, liegt: true, reihe: 0.3, richtung: 0),
+    Bleibt('bauplan', 'griff:fenster8.plaene', wo: (26.7, 16.6), z: 0, gross: 17, liegt: true),
+  ],
+  'zartbitter_09': [
+    // Solange er kalt ist, steht die Glut der Feuertür unter Reif.
+    Bleibt('eisklappe', '!griff:kessel11.warten', wo: (5.46, 2.86), z: 0.24, gross: 17),
+    Bleibt('kohle', 'griff:kessel9.auf', wo: (5.7, 3.4), z: 0, zahl: 2, gross: 7, reihe: 0.4),
+    Bleibt('kohle', 'griff:kessel10.ausraeumen', wo: (4.3, 3.35), z: 0, zahl: 5, gross: 9, reihe: 0.16),
+    Bleibt('kuchenstueck', 'griff:kuchen9.stueck', wo: (26, 14.8), z: 0.62, zahl: 7, gross: 7, reihe: 0.36, richtung: 0),
+    Bleibt('loeffel', 'griff:kuchen9.platz', wo: (24.45, 14.8), z: 0.62, gross: 7, liegt: true),
+  ],
 };

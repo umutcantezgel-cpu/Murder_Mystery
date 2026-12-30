@@ -135,6 +135,7 @@ EINRICHTUNG = [
     ding('stadt_bank_park_4', 'Parkbank', 'party_bank', 43, 29),
     ding('denkmal', 'Denkmal einer Dichterin', 'statue', 43, 26),
     ding('stadt_teich', 'Teich', 'crate', 44, 19), *leer('teich', (43, 18), (44, 18), (45, 18), (42, 19), (43, 19), (45, 19), (46, 19), (43, 20), (44, 20), (45, 20)),
+    ding('stadt_boule', 'Bouleplatz', 'puddle', 44, 30, False),
     # Kai
     ding('stadt_bank_kai_1', 'Bank am Wasser', 'party_bank', 12, 33), ding('stadt_bank_kai_2', 'Bank am Wasser', 'party_bank', 19, 33), ding('stadt_bank_kai_3', 'Bank am Wasser', 'party_bank', 30, 33),
     ding('stadt_kuebel_8', 'Buchs im Kübel', 'plant', 22, 30), ding('stadt_kuebel_9', 'Buchs im Kübel', 'plant', 27, 30), ding('stadt_raeder_4', 'Fahrräder', 'party_bank', 15, 30),

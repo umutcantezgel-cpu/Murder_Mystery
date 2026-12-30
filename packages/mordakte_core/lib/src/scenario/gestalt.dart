@@ -184,6 +184,7 @@ const gestaltHoehen = <String, double>{
   'stadt_kandelaber': 1.7,
   'stadt_poller': 0.42,
   'stadt_teich': 0.02,
+  'stadt_boule': 0,
   'stadt_halt': 0.45,
   'stadt_kiosk': 1.5,
   'stadt_karren': 0.86,

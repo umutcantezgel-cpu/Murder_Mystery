@@ -18,6 +18,7 @@ import '../bunterabend/seite.dart';
 import '../stummfilm/kino_seite.dart';
 import '../geruecht/geruecht_seite.dart';
 import '../geruecht/seite.dart';
+import '../gesucht/gemeinsam/seite.dart';
 import '../gesucht/gesucht_seite.dart';
 import '../hotel/hotel_seite.dart';
 import '../maulwurf/maulwurf_seite.dart';
@@ -42,6 +43,7 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
 import '../elstern/elstern_seite.dart';
+import '../butler/butler_seite.dart';
 import '../vogelfrei/runde_seite.dart';
 import '../vogelfrei/vogelfrei_seite.dart';
 import '../passagiere/passagiere_seite.dart';
@@ -174,8 +176,11 @@ abstract final class Routes {
   static const geruechtrunde = '/geruecht/runde';
   static const geruechtTreffen = '/gemeinsam?ziel=${RundenKapitel.geruecht}';
   static const gesucht = '/gesucht';
+  static const gesuchtrunde = '/gesucht/runde';
+  static const gesuchtTreffen = '/gemeinsam?ziel=${RundenKapitel.gesucht}';
   static const passagiere = '/passagiere';
   static const elstern = '/elstern';
+  static const butler = '/butler';
   static const vogelfrei = '/vogelfrei';
   static const vogelfreirunde = '/vogelfrei/runde';
   static const vogelfreiTreffen = '/gemeinsam?ziel=${RundenKapitel.vogelfrei}';
@@ -406,6 +411,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
     GoRoute(path: Routes.stammrunde, pageBuilder: (c, s) => _fade(c, s, StammrundeSeite(zurueck: _woher(s), spiel: s.uri.queryParameters['spiel']))),
     GoRoute(
+      path: Routes.butler,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'], duell = s.uri.queryParameters['duell'] == '1';
+        return _fade(c, s, ButlerSeite(key: ValueKey((tag, duell)), zurueck: _woher(s), heute: _leute(s), duell: duell, tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
+    GoRoute(
       path: Routes.vogelfrei,
       pageBuilder: (c, s) {
         final tag = s.uri.queryParameters['tag'];
@@ -417,6 +429,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.maulwurfrunde, pageBuilder: (c, s) => _fade(c, s, const MaulwurfrundeSeite())),
     GoRoute(path: Routes.geruecht, pageBuilder: (c, s) => _fade(c, s, GeruechtSeite(zurueck: _woher(s), heute: _leute(s)))),
     GoRoute(path: Routes.geruechtrunde, pageBuilder: (c, s) => _fade(c, s, const GeruechtrundeSeite())),
+    GoRoute(path: Routes.gesuchtrunde, pageBuilder: (c, s) => _fade(c, s, const FahndungsrundeSeite())),
     GoRoute(path: Routes.gesucht, pageBuilder: (c, s) => _fade(c, s, GesuchtSeite(zurueck: _woher(s), hut: s.uri.queryParameters['hut'] == '1', heute: _leute(s)))),
     GoRoute(
       path: Routes.passagiere,

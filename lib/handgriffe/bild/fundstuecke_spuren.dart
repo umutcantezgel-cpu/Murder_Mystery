@@ -95,6 +95,28 @@ final Map<String, Fundstueck> _spuren = {
       s.c.drawOval(Rect.fromCenter(center: Offset(x, y), width: 0.7, height: 0.95), w);
     }
   }, spur: true),
+  // Vier kleine Paarhufe hintereinander, versetzt wie bei jemandem, der es eilig hat.
+  'hufspur': Fundstueck(7, 12, (s) {
+    final f = s.wahl(const Color(0xFF3A281A)).withValues(alpha: 0.55);
+    for (final (x, y, r) in const [(-1.6, 4.2, -0.12), (1.7, 1.6, 0.1), (-1.5, -1.5, -0.06), (1.6, -4.1, 0.14)]) {
+      s.c
+        ..save()
+        ..translate(x, y)
+        ..rotate(r);
+      for (final (seite, tief) in const [(-1.0, 0.0), (1.0, 0.18)]) {
+        final zehe = Path()
+          ..moveTo(0.14 * seite, 0.95 - tief)
+          ..quadraticBezierTo(0.08 * seite, -1.1, 0.62 * seite, -1.45 + tief)
+          ..quadraticBezierTo(1.35 * seite, -0.4, 1.05 * seite, 0.85)
+          ..quadraticBezierTo(0.6 * seite, 1.3, 0.14 * seite, 0.95 - tief)
+          ..close();
+        s.c.drawPath(zehe, Paint()..color = f..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.1));
+        s.linie(zehe.shift(const Offset(0.1, 0.14)), const Color(0x44FFFFFF), 0.1);
+        s.koernung(zehe, 14, const Color(0x33C8A478), const Color(0x55000000));
+      }
+      s.c.restore();
+    }
+  }, spur: true),
   'fingerabdruck': Fundstueck(3.4, 4.6, (s) {
     s.c.drawPath(ovalPfad(Offset.zero, 3.2, 4.4), Paint()..color = const Color(0x14FFFFFF)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.2));
     s.linie(abdruckLinien(s.z, (s.z.naechste() * 3).floor()), s.wahl(const Color(0xB0F2EBDD)), 0.1);

@@ -121,11 +121,7 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
       ..translate(-feld.left, -feld.top);
     final p = Paint()..filterQuality = FilterQuality.medium;
     for (final f in s.floors) {
-      if (f.image case final img?) {
-        c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, p);
-      } else if (f.picture case final bild?) {
-        c.drawPicture(bild);
-      }
+      f.zeichne(c, p);
     }
     for (final d in [...s.drawables]..sort((a, b) => a.depth.compareTo(b.depth))) {
       // Nur die Außenwände hinten bleiben stehen, sonst sähe man die halben Zimmer nicht.

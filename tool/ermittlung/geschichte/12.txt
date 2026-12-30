@@ -1459,43 +1459,59 @@ Sechs Namen hat Marcy schon geschrieben, mit der Hand, sehr gerade. Darunter ist
 +griff schreiben12 raetsel=r_namen12
 # Unter jeden Namen die andere Hälfte schreiben
 = Write the other half under each name
-@raetsel r_namen12 art=zuordnen
+@raetsel r_namen12 art=handgriff
 # Sechs Namen
 = Six names
 Was stand auf der Hälfte, die niemand gelesen hat?
 = What did it say on the half that nobody read?
-+links
-Edmund Ravensmoor
-= Edmund Ravensmoor
-Albrecht Morgenroth
-= Albrecht Morgenroth
-Viktor Lindqvist
-= Viktor Lindqvist
-Leopold Quast
-= Leopold Quast
-Ray Delgado, den alle Lucky nannten
-= Ray Delgado, whom everybody called Lucky
-Siegfried Halm
-= Siegfried Halm
-+rechts
-Es war gelogen, er ist mein Sohn. Morgen gehört ihm alles.
-= It was a lie, he is my son. Tomorrow everything will be his.
-Ein Name muss vom Titelblatt. Und zwar meiner.
-= One name must come off the title page. And that is mine.
-Der Vertrag ist vernichtet. Sie ist frei.
-= The contract is destroyed. She is free.
-Sie schreit nicht. Sie schweigt, und das ist lauter.
-= She does not scream. She is silent, and that is louder.
-Seine Umschläge liegen noch zu im Handschuhfach. Der Mann ist sauber.
-= His envelopes are still unopened in the glove compartment. The man is clean.
-Nicht wieder Kasse. Vorsitz. Sie kann es besser.
-= Not treasurer again. Chair. She can do it better.
+$ handgriff: "nachtragen"
+$ form: "karten"
+$ tisch: "3A3240"
 ? Morgenroth war Professor und hat ein Buch geschrieben. Quast schrieb fürs Fernsehen.
 = Morgenroth was a professor and had written a book. Quast wrote for television.
 ? Halm war Vorsitzender. Lucky hat über einen Polizisten geredet.
 = Halm was the chairman. Lucky was talking about a policeman.
 ! Marcy liest jede Karte noch einmal, mit dem Finger. „Es waren lauter freundliche Sätze“, sagt sie. „Das habe ich gewusst. Jedes Mal. Das ist das Schlimmste, was ich über mich weiß.“
 = Marcy reads each card once more, with her finger. “They were all kind sentences,” she says. “I knew that. Every time. It’s the worst thing I know about myself.”
++anfang
+Die Namen hat Marcy geschrieben. Die Zeile darunter ist deine.
+= Marcy has written the names. The line below is yours.
++falsch
+Marcy schüttelt den Kopf. Radier es wieder weg.
+= Marcy shakes her head. Rub it out again.
++ganz
+Sechs Namen. Sechs ganze Sätze.
+= Six names. Six whole sentences.
++satz bild=siegel
+# Edmund Ravensmoor
+= Edmund Ravensmoor
+Es war gelogen, er ist mein Sohn. Morgen gehört ihm alles.
+= It was a lie, he is my son. Tomorrow everything will be his.
++satz bild=buch
+# Albrecht Morgenroth
+= Albrecht Morgenroth
+Ein Name muss vom Titelblatt. Und zwar meiner.
+= One name must come off the title page. And that is mine.
++satz bild=halbblatt
+# Viktor Lindqvist
+= Viktor Lindqvist
+Der Vertrag ist vernichtet. Sie ist frei.
+= The contract is destroyed. She is free.
++satz bild=textheft
+# Leopold Quast
+= Leopold Quast
+Sie schreit nicht. Sie schweigt, und das ist lauter.
+= She does not scream. She is silent, and that is louder.
++satz bild=umschlag
+# Ray Delgado, den alle Lucky nannten
+= Ray Delgado, whom everybody called Lucky
+Seine Umschläge liegen noch zu im Handschuhfach. Der Mann ist sauber.
+= His envelopes are still unopened in the glove compartment. The man is clean.
++satz bild=muenzschatulle
+# Siegfried Halm
+= Siegfried Halm
+Nicht wieder Kasse. Vorsitz. Sie kann es besser.
+= Not treasurer again. Chair. She can do it better.
 
 @ereignis namen12 wenn=raetsel:r_namen12 gibt=a12_namen zu=am_glas_innen
 # Zwanzig nach zwei

@@ -1811,11 +1811,9 @@
   },
   {
    "id": "r_saetze9",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Sätze ohne Ende",
-   "text": [
-    "Berfin hat eine Regel erfunden: Wer frühstücken will, sagt einen Satz zu Ende. Sechs trauen sich als Erste. Welches Ende gehört wohin?"
-   ],
+   "text": [],
    "hilfen": [
     "Wer kündigt, sucht etwas Neues. Und wer Stühle hat, braucht noch Leute.",
     "Zu welchem Satz gehört eine Briefmarke? Zu einem Brief, der nie abgeschickt wurde.",
@@ -1824,22 +1822,61 @@
    "geloest": [
     "Paulina sieht Selin an. Selin sieht Paulina an. „Auch einmal unordentlich?“, fragt Selin. „Zwölf Stühle“, sagt Paulina. „Elf ist keine Zahl.“"
    ],
-   "links": [
-    "Paulina: „Ich habe vor drei Wochen gekündigt …“",
-    "Selin: „Ich habe schon elf Stühle …“",
-    "Lejla: „Ich habe die Lehrprobe mit den Ameisen verhauen …“",
-    "Elif: „Ich wollte im Sommer aufhören …“",
-    "Emre: „Ich habe siebenundvierzig Minuten Regen auf dem Handy …“",
-    "Jonas: „Ich habe nächste Woche wieder einen Kundentermin …“"
-   ],
-   "rechts": [
-    "„… und suche jetzt etwas, wo man auch einmal unordentlich sein darf.“",
-    "„… und mir fehlt nur noch jemand, der die Buchhaltung macht.“",
-    "„… und wohne seitdem mit ihnen zusammen. Sie sind sehr nette Mitbewohner.“",
-    "„… aber ich hatte keine Briefmarke. Heute Nacht war ich froh darüber.“",
-    "„… und ich höre sie nicht wegen des Regens.“",
-    "„… und diesmal gibt es ihn wirklich. Mein Bruder kennt da jemanden.“"
-   ]
+   "szene": {
+    "titel": "Sätze ohne Ende",
+    "auftrag": "Wer frühstücken will, sagt einen Satz zu Ende.",
+    "handgriff": "nachtragen",
+    "form": "karten",
+    "tisch": "6A4B30",
+    "anfang": "Sechs trauen sich als Erste. Die Zettel sind noch halb leer.",
+    "falsch": "Kopfschütteln am ganzen Tisch. Radier es wieder weg.",
+    "ganz": "Sechs ganze Sätze. Jetzt darf gegessen werden.",
+    "saetze": [
+     {
+      "halb": "„Ich habe vor drei Wochen gekündigt …“",
+      "rest": "„… und suche jetzt etwas, wo man auch einmal unordentlich sein darf.“",
+      "bild": "socken",
+      "wer": "paulina",
+      "dazu": "So. Jetzt liegt es auf dem Tisch. Schief, aber es liegt."
+     },
+     {
+      "halb": "„Ich habe schon elf Stühle …“",
+      "rest": "„… und mir fehlt nur noch jemand, der die Buchhaltung macht.“",
+      "bild": "quittung",
+      "wer": "selin",
+      "dazu": "Rechnen kann ich. Ich will nur nicht dabei sein."
+     },
+     {
+      "halb": "„Ich habe die Lehrprobe mit den Ameisen verhauen …“",
+      "rest": "„… und wohne seitdem mit ihnen zusammen. Sie sind sehr nette Mitbewohner.“",
+      "bild": "einmachglas",
+      "wer": "lejla",
+      "dazu": "Sie räumen sogar auf. Zu fünfhundert."
+     },
+     {
+      "halb": "„Ich wollte im Sommer aufhören …“",
+      "rest": "„… aber ich hatte keine Briefmarke. Heute Nacht war ich froh darüber.“",
+      "bild": "umschlag",
+      "wer": "elif",
+      "dazu": "Eine einzige Briefmarke! Das ist doch kein Rechtsgrund!"
+     },
+     {
+      "halb": "„Ich habe siebenundvierzig Minuten Regen auf dem Handy …“",
+      "rest": "„… und ich höre sie nicht wegen des Regens.“",
+      "bild": "handy",
+      "wer": "emre",
+      "dazu": "Man muss bis Minute zwölf warten."
+     },
+     {
+      "halb": "„Ich habe nächste Woche wieder einen Kundentermin …“",
+      "rest": "„… und diesmal gibt es ihn wirklich. Mein Bruder kennt da jemanden.“",
+      "bild": "armbanduhr",
+      "wer": "jonas",
+      "dazu": "Ich habe sogar ein Hemd gebügelt. Vorn."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "ziele": [

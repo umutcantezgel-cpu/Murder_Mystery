@@ -90,6 +90,12 @@ Die Fuchsjagd ging quer durch die Stadt, ohne dass jemand den Stuhl verlassen h�
 Im Puppenhaus wurde eine Nacht nachgestellt, Zimmer für Zimmer und mit spitzen Fingern. | A night was pieced together in the doll's house, room by room and with careful fingers.
 Alle beugten sich über das Puppenhaus. Von oben sieht jede Nacht einfacher aus. | Everyone bent over the doll's house. From above every night looks simpler.
 
+[spiel.butler]
+Es wurde bedient, im Sekundentakt. Der Tee ging überwiegend in die Tassen. | People were waited on, second by second. Most of the tea went into the cups.
+Alle waren Butler, niemand war Gast. So sauber war es hier noch nie. | Everyone was the butler and nobody was the guest. It has never been this tidy in here.
+Der Butler war es. In diesem Fall trifft das auf alle Anwesenden zu. | The butler did it. In this case that goes for all those present.
+Es hat den ganzen Abend geklingelt. Aufgemacht wurde nie, dafür immer rechtzeitig. | Bells rang all evening. No door was ever opened, but always in good time.
+
 [spiel.fremd]
 Heute kam ein fremdes Spiel auf den Tisch: {spiel}. Das Buch ist da nicht eitel. | A stranger came to the table today: {spiel}. This book is not proud.
 Gespielt wurde {spiel}, mitgebracht von draußen. Es hat sich gut benommen. | The game was {spiel}, brought in from outside. It behaved itself.

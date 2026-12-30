@@ -1745,40 +1745,72 @@ Rui stellt sich vor dich hin und schüttelt die Hände aus wie ein Pianist.
 +griff zeichen19 raetsel=r_zeichen19
 # Dir die Zeichen zeigen lassen
 = Let him show you the signs
-@raetsel r_zeichen19 art=zuordnen
+@raetsel r_zeichen19 art=handgriff
 # Fünf Wörter ohne Ton
 = Five words without a sound
-Rui zeigt dir fünf Wörter, jedes zweimal, das zweite Mal langsam. Was heißt was?
-= Rui shows you five words, each of them twice, the second time slowly. What does each one mean?
-+links
-Daumen und Zeigefinger gehen vor dem Mund auf und zu
-= Thumb and forefinger open and shut in front of the mouth
-Zwei Finger stehen auf der flachen Hand und hüpfen davon
-= Two fingers stand on the flat palm and hop off
-Ein Finger liegt auf den Lippen
-= One finger rests on the lips
-Beide Hände sind oben, und alle Finger wackeln
-= Both hands are up, and all the fingers wiggle
-Die flache Hand geht vom Kinn nach vorn
-= The flat hand moves forward from the chin
-+rechts
-Vogel
-= Bird
-er springt
-= he jumps
-ganz still
-= very quiet
-Beifall
-= applause
-danke schön
-= thank you
+Mach es nach, dann sag es selbst.
+= Copy it, then say it yourself.
 ? Das erste hat er dir heute schon einmal gezeigt. Damals hat er dazu nach oben gesehen.
 = He has shown you the first one once already today. He was looking up at the time.
 ? Beifall muss man auch von ganz hinten noch sehen.
 = Applause has to be visible even from the back row.
 ! Rui macht alle fünf hintereinander. Es dauert vier Sekunden. Frau Doktor Stolze sieht zu und legt ihre vierzehn Seiten ganz langsam zurück in die Tasche.
 = Rui does all five in a row. It takes four seconds. Dr. Stolze watches and very slowly puts her fourteen pages back into her briefcase.
-
+$ handgriff: "zeichensprache"
+$ wer: "rui"
+$ ort: "freibad"
+$ satz: "vogel,springt,still,beifall,danke"
++anfang
+Schau Rui zu. Dann zieh eine Hand auf dein Spiegelbild und mach es nach.
+= Watch Rui. Then drag a hand onto your reflection and copy him.
++zeichen art=vogel
+# Vogel
+= Bird
+Das Wort kommt auf den Block. Rui sieht zum Turm hinauf.
+= The word goes on the notepad. Rui looks up at the tower.
+! Ein Kind mit Schwimmflügeln macht dir den Schnabel nach.
+= A child in armbands copies your beak.
++zeichen art=still
+# ganz still
+= very quiet
+„Das können die wenigsten“, schreibt er dazu.
+= “Hardly anyone can do that,” he adds.
+! Auf dem Nachbarhandtuch hört jemand auf, mit der Tüte zu rascheln.
+= On the next towel somebody stops rustling a paper bag.
++zeichen art=danke
+# danke schön
+= thank you
+„Bitte“, schreibt er. Es ist das erste Mal heute, dass er das schreiben darf.
+= “You’re welcome,” he writes. It is the first time today he has been able to write that.
+! Rui legt die Hand ans Kinn und gibt es dir zurück.
+= Rui puts his hand to his chin and gives it right back to you.
++zeichen art=springt
+# er springt
+= he jumps
+„Springt“, schreibt er. „Nicht fällt.“ Das zweite unterstreicht er.
+= “Jumps,” he writes. “Not falls.” He underlines the second part.
+! Jetzt machen es schon drei Kinder. Eins hüpft gleich ganz mit.
+= Three children are doing it now. One of them hops along with its whole body.
++zeichen art=beifall
+# Beifall
+= applause
+Er wackelt zurück. Ihr seht aus wie zwei Bäume im Wind.
+= He wiggles back. You look like two trees in the wind.
+! Ganz hinten auf der Wiese wackelt jemand mit und fragt den Nachbarn, wofür.
+= Right at the back of the lawn somebody joins in and asks the next towel what it’s for.
++danach
+Er schreibt dir eine kleine Rede auf. Dann steckt er die Hände in die Taschen.
+= He writes you a short speech. Then he puts his hands in his pockets.
++falsch
+Rui schreibt: „Sie haben gerade Kartoffelsalat gesagt.“
+= Rui writes: “You have just said potato salad.”
+Rui schreibt: „Das heißt nichts. Aber Sie haben es sehr nett gesagt.“
+= Rui writes: “That doesn’t mean anything. But you said it very nicely.”
+Rui schreibt: „Mein Fahrrad ist auch schön.“
+= Rui writes: “My bicycle is lovely, too.”
++ganz
+Eine ganze Rede, und dein Mund war die ganze Zeit zu.
+= A whole speech, and your mouth was shut all the way through.
 @ereignis ansage19 wenn=m_pumpen19,m_trockner19,m_fritteuse19,m_mikro19,raetsel:r_zeichen19 zu=am_sprungbecken
 # Die kürzeste Rede
 = The shortest speech

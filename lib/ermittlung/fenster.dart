@@ -855,7 +855,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
     setState(() => _meldung = l.ermittlung_bericht_falsch(falsch));
   }
 
-  static final _marke = RegExp(r'\{([a-z0-9_]+)\}');
+  static final _marke = RegExp(r'\{([^{}]+)\}');
 
   /// Die erste leere Lücke in der Reihenfolge, in der man liest.
   String? get _ersteFreie => _naechsteFreie(null);

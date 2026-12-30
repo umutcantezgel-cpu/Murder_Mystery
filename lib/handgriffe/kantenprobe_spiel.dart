@@ -25,22 +25,56 @@ enum Kantenart {
   wasser(krumm: 0.5, pelz: 3),
 
   /// Mit dem Zackenrad: wie eine Briefmarke.
-  zacken(krumm: 0.02, zaehne: true);
+  zacken(krumm: 0.02, zaehne: true),
 
-  const Kantenart({required this.krumm, this.pelz = 0, this.hopser = false, this.punkt = false, this.falte = false, this.zaehne = false});
+  /// Eine Schere, die aussieht wie ein Kranich: gerade wie am Lineal, nur die Scharte im Schnabel hüpft, immer an derselben Stelle.
+  kranich(krumm: 0.03, scharte: true),
+
+  /// Die schwere Schere aus der Küche: große krumme Bögen, und überall kleben Schuppen.
+  fisch(krumm: 1.6, schuppen: true),
+
+  /// Die Stickschere: ein zierlicher kleiner Bogen neben dem anderen.
+  stick(krumm: 0.25, boegen: true),
+
+  /// Abgebissen: große Bissen, kleine Zähne, und feucht ist es auch.
+  gebiss(krumm: 2.2, pelz: 2, biss: true);
+
+  const Kantenart({
+    required this.krumm,
+    this.pelz = 0,
+    this.hopser = false,
+    this.punkt = false,
+    this.falte = false,
+    this.zaehne = false,
+    this.scharte = false,
+    this.schuppen = false,
+    this.boegen = false,
+    this.biss = false,
+  });
 
   /// Wie weit die Kante von einer Geraden abweicht, in Millimetern.
   final double krumm;
 
   /// Null ist glatt, drei sind lange Fasern.
   final int pelz;
-  final bool hopser, punkt, falte, zaehne;
+  final bool hopser, punkt, falte, zaehne, scharte, schuppen, boegen, biss;
+
+  /// So oft klappt es auf dem Weg über das Blatt zu. Null: Es reißt.
+  int get schnipps => switch (this) {
+    schere => 6,
+    zacken => 14,
+    kranich => 2,
+    fisch => 4,
+    stick => 18,
+    gebiss => 3,
+    _ => 0,
+  };
 
   bool get gerade => krumm < 0.3;
 }
 
 /// Woran man sieht, dass zwei Kanten nicht von demselben Werkzeug sind. Immer von der Probe aus gesagt.
-enum Kantenunterschied { zuGlatt, zuPelzig, zuKrumm, zuGerade, zacken, keineZacken, falte, keineFalte, hopser, keinHopser, faserLang, faserKurz }
+enum Kantenunterschied { zuGlatt, zuPelzig, zuKrumm, zuGerade, zacken, keineZacken, schuppen, keineSchuppen, biss, keinBiss, boegen, keineBoegen, scharte, keineScharte, falte, keineFalte, hopser, keinHopser, faserLang, faserKurz }
 
 /// Eine Kante, [breit] Millimeter lang. Derselbe [samen] gibt immer dieselbe.
 class Kantenform {
@@ -55,6 +89,13 @@ class Kantenform {
       punkte.add(x);
     }
     _koernung = Float32List.fromList([for (var i = 0; i < breit * 12 + 2; i++) _z.nextDouble() * 2 - 1]);
+    if (art.boegen || art.biss) {
+      for (var x = -_z.nextDouble() * (art.biss ? 9 : 2); x < breit;) {
+        final b = art.biss ? 15 + _z.nextDouble() * 5 : 2.7 + _z.nextDouble() * 1.3;
+        boegen.add((x, b));
+        x += b;
+      }
+    }
   }
 
   static const breit = 60.0;
@@ -68,6 +109,12 @@ class Kantenform {
 
   /// Anfang, Neigung und Versatz jedes Scherenschnitts.
   final schnitte = <(double, double, double)>[];
+
+  /// Anfang und Breite jedes kleinen Bogens oder jedes Bissens.
+  final boegen = <(double, double)>[];
+
+  /// Hier hüpft die Scharte. Immer hier, bei jedem Blatt.
+  static const scharten = [14.5, 46.5];
 
   /// Hier liegen die Bleistiftpunkte.
   final punkte = <double>[];
@@ -87,8 +134,25 @@ class Kantenform {
     Kantenart.falz => 0.05 * _welle(x, 1.4) + 0.08 * korn(x) + (korn(x * 0.37) > 0.8 ? -0.3 : 0),
     Kantenart.hand => (hand == null ? 1.5 * _welle(x, 1) : _handweg(x)) + 0.4 * _welle(x, 4) + 0.2 * korn(x),
     Kantenart.wasser => 0.5 * _welle(x, 1.6) + 0.16 * korn(x),
+    Kantenart.kranich => 0.02 * _welle(x, 1) + _hopser(x),
+    Kantenart.fisch => 2.5 * (math.sin(x * 0.17 + _phase[3]).abs() - 0.5) + 0.35 * _welle(x, 1.5),
+    Kantenart.stick => _bogen(x, (u) => 0.58 * math.sin(u * math.pi) - 0.14),
+    Kantenart.gebiss => _bogen(x, (u) => 1.8 - 3.9 * math.sqrt(math.max(0, 1 - math.pow(u * 2 - 1, 2))) + 0.34 * math.sin(u * 8 * math.pi).abs()) + 0.12 * korn(x),
     Kantenart.zacken => 0.62 - 1.24 * math.sqrt(math.max(0, 1 - math.pow(((x / 1.9) % 1 - 0.5) * 2 / 0.74, 2))),
   };
+
+  double _hopser(double x) {
+    for (final s in scharten) {
+      final u = x - s;
+      if (u > -0.3 && u < 2.1) return u < 0 ? -0.22 * (u / 0.3 + 1) : 0.54 * (1 - u / 2.1);
+    }
+    return 0;
+  }
+
+  double _bogen(double x, double Function(double u) wie) {
+    final (a, b) = boegen.lastWhere((w) => w.$1 <= x, orElse: () => boegen.first);
+    return wie(((x - a) / b).clamp(0, 1).toDouble());
+  }
 
   double _handweg(double x) {
     final h = hand!, i = (x / breit * (h.length - 1)).clamp(0, h.length - 1.001).toDouble(), n = i.floor();
@@ -123,7 +187,7 @@ class Beweiskante {
   bool erkannt = false;
 }
 
-enum Kantending { schnipp, reisst, probe, passt, anders, ohneProbe, alle, zettel, letzter, fertig }
+enum Kantending { schnipp, hopst, reisst, probe, passt, anders, ohneProbe, alle, zettel, letzter, fertig }
 
 /// Mit jedem Werkzeug selbst eine Kante machen und unter der Lupe vergleichen, bis man weiß, womit ein altes Papier abgetrennt wurde.
 class KantenSpiel extends ChangeNotifier {
@@ -195,6 +259,7 @@ class KantenSpiel extends ChangeNotifier {
     if (w == null || geschafft || laeuft || seitProbe < 0.7) return null;
     // Es geht nur weiter, wo es aufgehört hat.
     if (x <= fort || x > fort + 0.3) return null;
+    final vorher = fort;
     fort = math.min(1, x);
     while (_weg.length < fort * 60) {
       _weg.add(y.clamp(-3, 3));
@@ -202,8 +267,9 @@ class KantenSpiel extends ChangeNotifier {
     hilfe = 0;
     notifyListeners();
     if (fort >= 0.985) return _durch();
-    if (w == Kantenart.schere || w == Kantenart.zacken) {
-      final n = (fort * (w == Kantenart.schere ? 6 : 14)).floor();
+    if (w.scharte && Kantenform.scharten.any((s) => vorher * Kantenform.breit < s && fort * Kantenform.breit >= s)) return Kantending.hopst;
+    if (w.schnipps > 0) {
+      final n = (fort * w.schnipps + 0.5).floor();
       if (n > _schnipp) {
         _schnipp = n;
         return Kantending.schnipp;
@@ -255,6 +321,14 @@ class KantenSpiel extends ChangeNotifier {
   static Kantenunterschied unterschied(Kantenart alt, Kantenart probe) {
     if (probe.zaehne) return Kantenunterschied.zacken;
     if (alt.zaehne) return Kantenunterschied.keineZacken;
+    if (probe.schuppen) return Kantenunterschied.schuppen;
+    if (alt.schuppen) return Kantenunterschied.keineSchuppen;
+    if (probe.biss) return Kantenunterschied.biss;
+    if (alt.biss) return Kantenunterschied.keinBiss;
+    if (probe.boegen) return Kantenunterschied.boegen;
+    if (alt.boegen) return Kantenunterschied.keineBoegen;
+    if (probe.scharte) return Kantenunterschied.scharte;
+    if (alt.scharte) return Kantenunterschied.keineScharte;
     if (alt.pelz > 0 && probe.pelz == 0) return Kantenunterschied.zuGlatt;
     if (alt.pelz == 0 && probe.pelz > 0) return Kantenunterschied.zuPelzig;
     if (alt.pelz != probe.pelz && (alt.pelz == 3 || probe.pelz == 3)) return probe.pelz == 3 ? Kantenunterschied.faserLang : Kantenunterschied.faserKurz;

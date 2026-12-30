@@ -134,6 +134,12 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/bunterabend/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/butler/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/elstern/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/elstern_zeugen/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gericht_blue_palm/
@@ -239,6 +245,8 @@ flutter:
     - path: assets/klang/stimme/kalender/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/maulwurf/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/menge/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtexpress_01/
       platforms: [web, windows, linux, macos]
@@ -426,6 +434,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/unruh/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/vogelfrei/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_blue_palm/
@@ -465,6 +475,8 @@ flutter:
     - path: assets/klang/stimme/en/buero_besuch/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/bunterabend/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/butler/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/gericht_abendfrieden/
       platforms: [web, windows, linux, macos]
@@ -510,7 +522,29 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_zartbitter/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/kalender/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/maulwurf/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/menge/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/nachtexpress_01/
       platforms: [windows, linux, macos]
@@ -656,7 +690,11 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/stummfilm/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/tisch/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/unruh/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/vogelfrei/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
@@ -699,6 +737,7 @@ flutter:
     - content/passagiere/
     - content/elstern/
     - content/vogelfrei/
+    - content/butler/
     - content/maulwurf/
     - content/stammrunde/
     - content/unruh/
@@ -735,6 +774,7 @@ flutter:
     - content/ermittlung/blue_palm/
     - content/ermittlung/schlosskeller/
     - content/ermittlung/siegel/
+    - content/ermittlung/zartbitter/
     - content/ermittlung/nachtexpress/
     - content/ermittlung/sendeschluss/
     - content/party/zusatz/schlosskeller/

@@ -30,7 +30,6 @@ import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/kleintiere.dart';
-import 'scene/kulisse.dart' show KulissenStueck;
 import 'scene/lighting.dart';
 import 'schleichen.dart';
 import 'standfelder.dart';
@@ -51,6 +50,7 @@ import 'scene/ding_oeffnung.dart';
 import 'scene/sitzgelegenheit.dart';
 import 'scene/spiegel.dart';
 import 'scene/standbild.dart';
+import 'scene/vorrat.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
 import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
@@ -328,12 +328,11 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler.
   final Set<void Function(Canvas c)> _ruhende = {};
-  int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
   _Nachtlicht? _nacht;
   bool _lichtLiegt = false;
   final Map<(int, int), bool> _innenZellen = {};
-  double _lichtGeprueft = -1, _wuenscheErfuellt = -1;
+  double _lichtGeprueft = -1;
 
   /// Steht alles, was im Bild ist? Im Browser entsteht ein Ort nach und nach, bis dahin hängt in
   /// [GameView] ein Vorhang davor. Sonst von Anfang an wahr.
@@ -366,6 +365,8 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Neu gemalte Bildstücke der laufenden Szene (Tests).
   @visibleForTesting
   int get standbilderGemalt => _standbild?.gemalt ?? 0;
+  int get stueckeZuSpaet => _standbild?.zuSpaet ?? 0;
+  int get stueckeVoraus => _standbild?.voraus ?? 0;
   WeatherSystem? _weather;
 
   double _time = 0;
@@ -665,6 +666,13 @@ class MordakteGame extends Game with KeyboardEvents {
     for (final z in _wegweiser) {
       if ((local - z.mitte).distance < 24 * _wegweiserMass) return (z.id, z.ort);
     }
+    // Geht die Person dahinter spazieren, gleitet ihr Wegweiser am Rand entlang: Er gilt auch, wo er eben noch war.
+    for (final z in _wegweiserSpur.reversed) {
+      if ((local - z.mitte).distance >= 24 * _wegweiserMass) continue;
+      for (final w in _wegweiser) {
+        if (w.id == z.id) return (w.id, w.ort);
+      }
+    }
     if (_scene case final scene?) {
       for (final w in _wahlOrte(scene)) {
         final d = (local - _ansteckerMitte(w.spitze)).distance;
@@ -710,7 +718,11 @@ class MordakteGame extends Game with KeyboardEvents {
     if (best != null) return best;
     if (_dingUnter(local) case final d?) return d;
     // Knapp neben einem Zeichen der Wahl ist das Zeichen gemeint, nicht der Boden dahinter.
-    return _wahlUnter(local);
+    if (_wahlUnter(local) case final w?) return w;
+    for (final z in _wegweiser) {
+      if ((local - z.mitte).distance < 38 * _wegweiserMass) return (z.id, z.ort);
+    }
+    return null;
   }
 
   /// Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
@@ -2236,9 +2248,10 @@ class MordakteGame extends Game with KeyboardEvents {
     // Etablierungsschwenk (M5): Beim ersten Betreten einer Akte zeigt die
     // Kamera den ganzen Schauplatz samt Kulisse, hält kurz und fährt dann zum
     // Detektiv. Eigene Eingabe, ruhige Bewegung oder feste Kamera brechen ab.
+    // Im Browser liegt so lange der Vorhang davor: Niemand sähe den Flug, und für ihn entstünde erst die ganze Karte.
     if (_introOffen && _hasPos) {
       _introOffen = false;
-      if (_ext != null && festeKamera == null && !ruhig && sitzung is! SzenenBuehne && _introGespielt.add(_scenarioId ?? '')) {
+      if (!Schonung.an && _ext != null && festeKamera == null && !ruhig && sitzung is! SzenenBuehne && _introGespielt.add(_scenarioId ?? '')) {
         _intro = 0;
         _introZeit = 0;
         _introUhr
@@ -3636,6 +3649,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wegweiser am Bildrand aus dem letzten Bild (zum Antippen).
   final List<({String id, Offset ort, Offset mitte})> _wegweiser = [];
 
+  /// Wo die Wegweiser in der letzten Sekunde waren.
+  final List<({double zeit, String id, Offset mitte})> _wegweiserSpur = [];
+
   double get _wegweiserMass => (math.min(size.x, size.y) / 430).clamp(1.0, 1.8);
 
   /// Wegweiser am Bildrand (Tests).
@@ -3682,6 +3698,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wegweiser am Rand. Nennt das Ziel nichts beim Namen, weisen sie nur auf die
   /// nächsten drei: Ein Rand voller Pfeile weist nirgendwohin.
   void _zeichneWegweiser(Canvas c, StaticScene scene) {
+    _wegweiserSpur
+      ..removeWhere((z) => (_time - z.zeit).abs() > 1)
+      ..addAll([for (final z in _wegweiser) (zeit: _time, id: z.id, mitte: z.mitte)]);
     _wegweiser.clear();
     if (_fuehrung?.eingabeGesperrt == true || !_hasPos || _ext?.kamera != null || _intro >= 0) return;
     final frei = _freierBereich();
@@ -4173,6 +4192,7 @@ class MordakteGame extends Game with KeyboardEvents {
       for (final f in _schatten) {
         if (nurRuhe && !f.ruht) continue;
         for (final w in f.wuerfe) {
+          if (Schonung.an && !wurfFelder(f.x, f.y, w, f.breite).any(cull.overlaps)) continue;
           figurSchatten(c, f.x, f.y, w, f.breite);
         }
       }
@@ -4216,19 +4236,20 @@ class MordakteGame extends Game with KeyboardEvents {
   DingOeffnung? _oeffnung;
   static double _sanft(double t) => t * t * (3 - 2 * t);
 
-  static final Paint _grundPaint = Paint()..filterQuality = FilterQuality.medium;
+  static final Paint _weich = Paint()..filterQuality = FilterQuality.medium;
+
+  /// Im Browser liegen die Bilder schon im Raster des Bildschirms: Verkleinerungsstufen kosten dort nur Speicher und Zeit.
+  static final Paint _genau = Paint()
+    ..filterQuality = FilterQuality.low
+    ..isAntiAlias = false;
+  static Paint get _grundPaint => Schonung.an ? _genau : _weich;
 
   /// Kulisse jenseits der Karte (Gelände, Bäume, Gleise …) und Böden.
   void _maleGrund(Canvas c, StaticScene scene, Rect feld, [bool Function(Rect)? beruehrt]) {
     scene.kulisse?.zeichne(c, feld, _grundPaint, beruehrt);
     for (final f in scene.floors) {
       if (!f.dst.overlaps(feld) || (beruehrt != null && !beruehrt(f.dst))) continue;
-      final img = f.image;
-      if (img != null) {
-        c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, _grundPaint);
-      } else if (f.picture != null) {
-        c.drawPicture(f.picture!);
-      }
+      f.zeichne(c, _grundPaint);
     }
     _sonne?.boden(c);
   }
@@ -4499,6 +4520,18 @@ class MordakteGame extends Game with KeyboardEvents {
         feld: zeichen(o),
         malen: ruht((c) => _markers!.hotspot(c, o, e.value, h.kind, _time, seed)),
       ));
+    }
+    // Was von selbst läuft oder fließt: Laufband, Schokoladenbrunnen
+    if (_fuehrung?.bewegungReduziert != true) {
+      for (final (:d, :anfang, :ende) in scene.bewegte) {
+        if (!d.bounds.overlaps(cull) || _nebelSicht(d.x + 0.5, d.y + 0.5) < 0.3) continue;
+        items.add((
+          tiefe: d.depth + 0.005,
+          rang: 1,
+          feld: d.bounds,
+          malen: ruht((c) => scene.propPainter.paintBewegt(c, d.prop!, _time, east: d.east, anfang: anfang, ende: ende)),
+        ));
+      }
     }
     // Freiwillige Funkelstellen der Szene (offene Abstecher): kühles Funkeln,
     // damit sie nicht mit den goldenen Hotspots der Entscheidung verwechselt werden.
@@ -4796,7 +4829,8 @@ class MordakteGame extends Game with KeyboardEvents {
     ));
   }
 
-  static final Paint _bogenPaint = Paint()..filterQuality = FilterQuality.medium;
+  static final Paint _bogenWeich = Paint()..filterQuality = FilterQuality.medium, _bogenGenau = Paint()..filterQuality = FilterQuality.low;
+  static Paint get _bogenPaint => Schonung.an ? _bogenGenau : _bogenWeich;
 
   /// Bild eines statischen Objekts: vom Bildbogen, sonst als Picture.
   void _statischesBild(Canvas c, StaticDrawable d, {bool tief = false, bool offen = false, bool aus = false}) {
@@ -4812,7 +4846,8 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final b = tief ? d.lowBild : d.bild;
     if (b != null) {
-      c.drawImageRect(b.bogen, b.quelle, d.bounds, _bogenPaint);
+      b.seite?.benutzt = _scene?.runde ?? 0;
+      c.drawImageRect(b.bogen, b.quelle, b.ziel ?? d.bounds, _bogenPaint);
       return;
     }
     if (Schonung.an) _scene?.wuensche(d, tief: tief);

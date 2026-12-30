@@ -1248,6 +1248,119 @@ const mitschriftSzene = <String, Object?>{
   ],
 };
 
+const verteilenSzene = <String, Object?>{
+  'handgriff': 'verteilen',
+  'id': 'verteilen',
+  'titel': 'Wem gehört das?',
+  'leute': [
+    {'wer': 'marlies', 'name': 'Marlies', 'vor': 'Ich lasse nie etwas liegen.', 'dank': 'Ach, da ist sie.'},
+    {'wer': 'enzo', 'name': 'Enzo', 'dank': 'Mein Löffel!', 'nein': 'Das kann man nicht essen.'},
+    {'wer': 'kubin', 'name': 'Herr Kubin', 'dank': 'Den habe ich gesucht.'},
+    {'wer': 'hedda', 'name': 'Hedda', 'vor': 'Ich habe nichts abgegeben.', 'dank': 'Ich? Ich habe alles bei mir.', 'nein': 'Nein, danke.'},
+  ],
+  'dinge': [
+    {'bild': 'apothekertasche', 'name': 'Eine braune Tasche', 'text': 'Ein Kochlöffel und eine Serviette.', 'drin': ['kochloeffel', 'tuch'], 'wem': 'enzo'},
+    {'bild': 'ledermappe', 'name': 'Eine schwarze Mappe', 'text': 'Lauter Durchschläge.', 'drin': ['papiere'], 'wem': 'marlies'},
+    {'bild': 'eimer', 'name': 'Ein Eimer', 'haube': true, 'text': 'Darunter klappert Werkzeug.', 'drin': ['schraubenzieher', 'schraube'], 'wem': 'kubin'},
+  ],
+};
+
+const nachtragenSzene = <String, Object?>{
+  'handgriff': 'nachtragen',
+  'id': 'nachtragen',
+  'titel': 'Nach der Pause',
+  'strich': true,
+  'saetze': [
+    {'halb': '„Du bekommst nichts …“', 'rest': '„… was du nicht schon hast.“', 'bild': 'umschlag', 'dazu': 'Das war nett gemeint.'},
+    {'halb': 'Er sah seinen Namen, durchgestrichen', 'rest': 'Er sollte größer werden', 'alt': 'Man wollte ihn loswerden', 'bild': 'bleistift'},
+    {'halb': '„Ich komme nie wieder …“', 'rest': '„… zu spät.“', 'bild': 'armbanduhr'},
+  ],
+  'uebrig': [
+    {'bild': 'kuchenstueck', 'text': 'Am Montag gibt es Bienenstich.'},
+  ],
+  'anfang': 'Drei Sätze, die keine sind.',
+  'sauber': 'Da kommt noch etwas.',
+  'falsch': 'Das stolpert.',
+  'ganz': 'Jetzt steht alles da.',
+};
+
+const schluesselbundSzene = <String, Object?>{
+  'handgriff': 'schluesselbund',
+  'id': 'schluesselbund',
+  'titel': 'Ein schwerer Bund',
+  'schloesser': [
+    {'ort': 'tor', 'name': 'Tor', 'stoff': 'rost', 'bart': '1011', 'gang': 'schwer', 'text': 'Das alte Tor.', 'auf': 'Das Tor ächzt.'},
+    {'ort': 'tuer', 'name': 'Hoftür', 'stoff': 'eisen', 'bart': '1101', 'auf': 'Die Tür ist offen.'},
+    {'ort': 'vitrine', 'name': 'Vitrine', 'stoff': 'messing', 'stiel': 'hohl', 'bart': '101', 'auf': 'Ein Klick.'},
+    {'ort': 'kasten', 'name': 'Kasten', 'stoff': 'grau', 'stiel': 'flach', 'bart': '101', 'gang': 'leise', 'auf': 'Haken an Haken.'},
+  ],
+  'schluessel': [
+    {'griff': 'brezel', 'stoff': 'kupfer', 'stiel': 'hohl', 'bart': '111', 'lang': 17, 'text': 'Eine Brezel.'},
+    {'griff': 'herz', 'stoff': 'eisen', 'bart': '0111', 'lang': 22, 'text': 'Ein Herz.'},
+    {'griff': 'scheibe', 'stoff': 'grau', 'stiel': 'flach', 'bart': '101', 'lang': 10, 'text': 'Winzig und flach.'},
+    {'griff': 'ring', 'stoff': 'rost', 'bart': '1011', 'lang': 26, 'text': 'Lang wie eine Hand.'},
+    {'griff': 'raute', 'stoff': 'messing', 'bart': '101', 'lang': 16, 'text': 'Voll und gelb.'},
+    {'griff': 'oval', 'stoff': 'eisen', 'bart': '1101', 'lang': 20, 'blank': true, 'text': 'Blank vom Drehen.'},
+    {'griff': 'oval', 'stoff': 'grau', 'stiel': 'flach', 'bart': '110', 'lang': 12, 'text': 'Auch flach.'},
+    {'griff': 'krone', 'stoff': 'rost', 'bart': '1111', 'lang': 23, 'text': 'Eine Krone.'},
+    {'griff': 'klee', 'stoff': 'messing', 'stiel': 'hohl', 'bart': '101', 'lang': 14, 'text': 'Zierlich und hohl.'},
+  ],
+  'ganz': 'Vier von neun.',
+};
+
+const hausstromSzene = <String, Object?>{
+  'handgriff': 'hausstrom',
+  'id': 'hausstrom',
+  'titel': 'Fünf Sicherungen',
+  'leitungen': [
+    {'geraet': 'kuehlschrank', 'name': 'Kühlschrank', 'zettel': 'Weint im Sommer und brummt im Winter', 'aus': 'Der Kühlschrank seufzt.'},
+    {'geraet': 'fahrstuhl', 'name': 'Fahrstuhl', 'zettel': 'Geht hinauf und kommt nie an', 'aus': 'Im Schacht wird es finster.'},
+    {'geraet': 'laterne', 'name': 'Laterne', 'zettel': 'Steht die ganze Nacht im Hof und wartet auf niemanden', 'aus': 'Man sieht die Sterne.'},
+    {'geraet': 'heizkessel', 'name': 'Heizkessel', 'zettel': 'Wärmt das ganze Haus und will keinen Dank', 'aus': 'Das Feuer legt sich.'},
+    {'geraet': 'klingel', 'name': 'Klingeln', 'zettel': 'Meldet Besuch, meistens falschen', 'aus': 'Es läutet nicht mehr.'},
+  ],
+  'haus': 'fahrstuhl,kuehlschrank,laterne,heizkessel,klingel',
+  'zuletzt': 'fahrstuhl',
+  'frage': 'Jetzt bleibt eine draußen, die vom Fahrstuhl.',
+  'falsch': 'Die nicht.',
+  'ganz': 'Die bleibt draußen.',
+};
+
+const zeichenspracheSzene = <String, Object?>{
+  'handgriff': 'zeichensprache',
+  'id': 'zeichensprache',
+  'titel': 'Ohne Ton',
+  'wer': 'hedda',
+  'zeichen': [
+    {'id': 'vogel', 'name': 'Vogel', 'text': 'Das ist ein Schnabel.', 'da': 'Ein Kind macht mit.'},
+    {'id': 'still', 'name': 'ganz still', 'text': 'Ein Finger genügt.'},
+    {'id': 'danke', 'name': 'danke schön', 'text': 'Höflich.'},
+    {'id': 'springt', 'name': 'er springt', 'text': 'Hopp.'},
+    {'id': 'beifall', 'name': 'Beifall', 'text': 'Alle Finger wackeln.'},
+  ],
+  'satz': 'vogel,springt,still,beifall,danke',
+  'anfang': 'Schau genau hin.',
+  'danach': 'Jetzt du.',
+  'falsch': ['Das hieß Gurke.', 'Das hieß gar nichts.'],
+  'ganz': 'Kein Wort zu viel.',
+};
+
+const querschnittSzene = <String, Object?>{
+  'handgriff': 'querschnitt',
+  'id': 'querschnitt',
+  'titel': 'Das Haus bei Nacht',
+  'form': 'haus',
+  'plaetze': [
+    {'raum': 'bett', 'text': 'Oben, im Bett', 'wer': 'hedda', 'geste': 'schlafen', 'sagt': 'Ich habe geschlafen.', 'nein': 'Hier ist kein Kissen.', 'da': 'Sie schläft schon wieder.'},
+    {'raum': 'tuer', 'text': 'Oben, vor der Tür', 'wer': 'enzo', 'sagt': 'Ich stand Wache.'},
+    {'raum': 'kueche', 'text': 'In der Küche', 'wer': 'bruno', 'sagt': 'Ich hatte Hunger.'},
+    {'raum': 'karten', 'text': 'Am Kartentisch'},
+  ],
+  'anfang': 'Drei Leute, vier Zimmer.',
+  'falsch': 'Hier war jemand anders.',
+  'ganz': 'Alle stehen.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

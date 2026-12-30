@@ -27,14 +27,12 @@ class AnkunftRavensmoor extends Ankunftsbild {
       zeile: 1,
       nach: 1.6,
       tat: Tat.tippen((l) => l.ankunft_rm_bitten, Icons.front_hand_outlined, mal: 3, pause: 1.05, klang: (n) {
-        Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.5);
-        if (n == 3) {
-          Klang.instanz.spiele('ruettel', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 300));
-          Klang.instanz.spiele('hand_platsch', varianten: 2, laut: 0.8, nach: const Duration(milliseconds: 420));
-        }
+        // Beim dritten Mal lässt das Moor nach vier Zehntelsekunden los, genau dann fährt die Kutsche an.
+        Klang.instanz.einmal('ankunft_kutsche$n', laut: 0.9);
+        if (n == 3) Klang.instanz.spiele('ruettel', varianten: 2, laut: 0.4, nach: const Duration(milliseconds: 400));
       }),
     ),
-    Augenblick(zeile: 2, nach: 0.4, klang: () => Klang.instanz.einmal('szene_hufe', laut: 0.6)),
+    Augenblick(zeile: 2, nach: 0.4, klang: () => Klang.instanz.einmal('szene_hufe', laut: 0.6, nach: const Duration(milliseconds: 2800))),
     Augenblick(zeile: 3, nach: 0.6, klang: () => Klang.instanz.spiele('zettel', varianten: 3, laut: 0.6)),
     Augenblick(zeile: 4, nach: 0.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_rm_umdrehen, Icons.flip_rounded, mal: 1, klang: (_) => Klang.instanz.spiele('karte', varianten: 3, laut: 0.7))),
     Augenblick(
