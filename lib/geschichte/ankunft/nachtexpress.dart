@@ -289,7 +289,7 @@ class AnkunftNachtexpress extends Ankunftsbild {
       c
         ..save()
         ..translate(x + 226, 0);
-      _lok(c, x);
+      lok(c, x);
       c.restore();
     }
     c.restore();
@@ -351,7 +351,8 @@ class AnkunftNachtexpress extends Ankunftsbild {
       ..drawCircle(Offset(79.6 + b * 0.86, -15.6), 0.6, Paint()..color = _gold);
   }
 
-  static void _lok(Canvas c, double weg) {
+  /// Die Lokomotive von der Seite, 112 lang, hinten links im Nullpunkt; die Räder drehen sich mit [weg].
+  static void lok(Canvas c, double weg) {
     const kessel = Color(0xFF12151D), kante = Color(0xFF39445C);
     // Tender und Führerhaus, dann der lange Kessel mit Dampfdom und Schlot.
     c

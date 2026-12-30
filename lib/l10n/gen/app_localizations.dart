@@ -43159,6 +43159,192 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Hingehen'**
   String get ankunft_ra9_hin;
+
+  /// No description provided for @ankunft_n2_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf ein Geräusch warten'**
+  String get ankunft_n2_lauschen;
+
+  /// No description provided for @ankunft_n2_schnarchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterschnarchen'**
+  String get ankunft_n2_schnarchen;
+
+  /// No description provided for @ankunft_n2_rubbeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Stirn abreiben'**
+  String get ankunft_n2_rubbeln;
+
+  /// No description provided for @ankunft_n2_sanduhr.
+  ///
+  /// In de, this message translates to:
+  /// **'Sanduhr umdrehen'**
+  String get ankunft_n2_sanduhr;
+
+  /// No description provided for @ankunft_n3_kissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kissen aufschütteln'**
+  String get ankunft_n3_kissen;
+
+  /// No description provided for @ankunft_n3_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachzählen'**
+  String get ankunft_n3_zaehlen;
+
+  /// No description provided for @ankunft_n3_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Bordküche gehen'**
+  String get ankunft_n3_hin;
+
+  /// No description provided for @ankunft_n3_dampf.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Dampf schauen'**
+  String get ankunft_n3_dampf;
+
+  /// No description provided for @ankunft_n4_wischen.
+  ///
+  /// In de, this message translates to:
+  /// **'Teller wischen'**
+  String get ankunft_n4_wischen;
+
+  /// No description provided for @ankunft_n4_ticken.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf das Ticken hören'**
+  String get ankunft_n4_ticken;
+
+  /// No description provided for @ankunft_n4_lupe.
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe darüberschieben'**
+  String get ankunft_n4_lupe;
+
+  /// No description provided for @ankunft_n5_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Gang horchen'**
+  String get ankunft_n5_lauschen;
+
+  /// No description provided for @ankunft_n5_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anklopfen'**
+  String get ankunft_n5_klopfen;
+
+  /// No description provided for @ankunft_n5_gesundheit.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesundheit sagen'**
+  String get ankunft_n5_gesundheit;
+
+  /// No description provided for @ankunft_n5_kratzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tropfen abkratzen'**
+  String get ankunft_n5_kratzen;
+
+  /// No description provided for @ankunft_n6_herein.
+  ///
+  /// In de, this message translates to:
+  /// **'Hereinwinken'**
+  String get ankunft_n6_herein;
+
+  /// No description provided for @ankunft_n6_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Uhr zeigen'**
+  String get ankunft_n6_zeigen;
+
+  /// No description provided for @ankunft_n6_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_n6_nicken;
+
+  /// No description provided for @ankunft_n6_gaehnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitgähnen'**
+  String get ankunft_n6_gaehnen;
+
+  /// No description provided for @ankunft_n7_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal von vorn'**
+  String get ankunft_n7_nochmal;
+
+  /// No description provided for @ankunft_n7_sagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Spiegelbild sagen'**
+  String get ankunft_n7_sagen;
+
+  /// No description provided for @ankunft_n7_taschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Taschen ausleeren'**
+  String get ankunft_n7_taschen;
+
+  /// No description provided for @ankunft_n7_schauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nächste, bitte'**
+  String get ankunft_n7_schauen;
+
+  /// No description provided for @ankunft_n8_pfeifen.
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeifen lassen'**
+  String get ankunft_n8_pfeifen;
+
+  /// No description provided for @ankunft_n8_schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbeischleichen'**
+  String get ankunft_n8_schleichen;
+
+  /// No description provided for @ankunft_n8_zuklappen.
+  ///
+  /// In de, this message translates to:
+  /// **'Koffer zuklappen'**
+  String get ankunft_n8_zuklappen;
+
+  /// No description provided for @ankunft_n8_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht niesen'**
+  String get ankunft_n8_niesen;
+
+  /// No description provided for @ankunft_n9_balkon.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Balkon hinaufsehen'**
+  String get ankunft_n9_balkon;
+
+  /// No description provided for @ankunft_n9_fuehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachfühlen'**
+  String get ankunft_n9_fuehlen;
+
+  /// No description provided for @ankunft_n9_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schritte zählen'**
+  String get ankunft_n9_zaehlen;
+
+  /// No description provided for @ankunft_n9_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Niesen'**
+  String get ankunft_n9_niesen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

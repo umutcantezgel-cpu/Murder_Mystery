@@ -26824,4 +26824,97 @@ class LEn extends L {
 
   @override
   String get ankunft_ra9_hin => 'Walk over';
+
+  @override
+  String get ankunft_n2_lauschen => 'Listen for a sound';
+
+  @override
+  String get ankunft_n2_schnarchen => 'Keep snoring';
+
+  @override
+  String get ankunft_n2_rubbeln => 'Rub your forehead';
+
+  @override
+  String get ankunft_n2_sanduhr => 'Turn the hourglass';
+
+  @override
+  String get ankunft_n3_kissen => 'Plump the pillow';
+
+  @override
+  String get ankunft_n3_zaehlen => 'Count again';
+
+  @override
+  String get ankunft_n3_hin => 'Walk to the galley';
+
+  @override
+  String get ankunft_n3_dampf => 'Look into the steam';
+
+  @override
+  String get ankunft_n4_wischen => 'Wipe the plate';
+
+  @override
+  String get ankunft_n4_ticken => 'Listen to the ticking';
+
+  @override
+  String get ankunft_n4_lupe => 'Slide the loupe over it';
+
+  @override
+  String get ankunft_n5_lauschen => 'Listen down the corridor';
+
+  @override
+  String get ankunft_n5_klopfen => 'Knock';
+
+  @override
+  String get ankunft_n5_gesundheit => 'Say bless you';
+
+  @override
+  String get ankunft_n5_kratzen => 'Scrape off a drop';
+
+  @override
+  String get ankunft_n6_herein => 'Wave them in';
+
+  @override
+  String get ankunft_n6_zeigen => 'Point at the clock';
+
+  @override
+  String get ankunft_n6_nicken => 'Nod';
+
+  @override
+  String get ankunft_n6_gaehnen => 'Yawn along';
+
+  @override
+  String get ankunft_n7_nochmal => 'Start again';
+
+  @override
+  String get ankunft_n7_sagen => 'Tell your reflection';
+
+  @override
+  String get ankunft_n7_taschen => 'Empty your pockets';
+
+  @override
+  String get ankunft_n7_schauen => 'Next, please';
+
+  @override
+  String get ankunft_n8_pfeifen => 'Blow the whistle';
+
+  @override
+  String get ankunft_n8_schleichen => 'Sneak past';
+
+  @override
+  String get ankunft_n8_zuklappen => 'Close a suitcase';
+
+  @override
+  String get ankunft_n8_niesen => 'Don\'t sneeze';
+
+  @override
+  String get ankunft_n9_balkon => 'Look up at the balcony';
+
+  @override
+  String get ankunft_n9_fuehlen => 'Check it\'s there';
+
+  @override
+  String get ankunft_n9_zaehlen => 'Count the steps';
+
+  @override
+  String get ankunft_n9_niesen => 'Sneeze';
 }

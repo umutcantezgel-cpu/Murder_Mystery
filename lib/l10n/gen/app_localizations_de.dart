@@ -26899,4 +26899,97 @@ class LDe extends L {
 
   @override
   String get ankunft_ra9_hin => 'Hingehen';
+
+  @override
+  String get ankunft_n2_lauschen => 'Auf ein Geräusch warten';
+
+  @override
+  String get ankunft_n2_schnarchen => 'Weiterschnarchen';
+
+  @override
+  String get ankunft_n2_rubbeln => 'Stirn abreiben';
+
+  @override
+  String get ankunft_n2_sanduhr => 'Sanduhr umdrehen';
+
+  @override
+  String get ankunft_n3_kissen => 'Kissen aufschütteln';
+
+  @override
+  String get ankunft_n3_zaehlen => 'Nachzählen';
+
+  @override
+  String get ankunft_n3_hin => 'Zur Bordküche gehen';
+
+  @override
+  String get ankunft_n3_dampf => 'In den Dampf schauen';
+
+  @override
+  String get ankunft_n4_wischen => 'Teller wischen';
+
+  @override
+  String get ankunft_n4_ticken => 'Auf das Ticken hören';
+
+  @override
+  String get ankunft_n4_lupe => 'Lupe darüberschieben';
+
+  @override
+  String get ankunft_n5_lauschen => 'In den Gang horchen';
+
+  @override
+  String get ankunft_n5_klopfen => 'Anklopfen';
+
+  @override
+  String get ankunft_n5_gesundheit => 'Gesundheit sagen';
+
+  @override
+  String get ankunft_n5_kratzen => 'Tropfen abkratzen';
+
+  @override
+  String get ankunft_n6_herein => 'Hereinwinken';
+
+  @override
+  String get ankunft_n6_zeigen => 'Auf die Uhr zeigen';
+
+  @override
+  String get ankunft_n6_nicken => 'Nicken';
+
+  @override
+  String get ankunft_n6_gaehnen => 'Mitgähnen';
+
+  @override
+  String get ankunft_n7_nochmal => 'Noch einmal von vorn';
+
+  @override
+  String get ankunft_n7_sagen => 'Dem Spiegelbild sagen';
+
+  @override
+  String get ankunft_n7_taschen => 'Taschen ausleeren';
+
+  @override
+  String get ankunft_n7_schauen => 'Der Nächste, bitte';
+
+  @override
+  String get ankunft_n8_pfeifen => 'Pfeifen lassen';
+
+  @override
+  String get ankunft_n8_schleichen => 'Vorbeischleichen';
+
+  @override
+  String get ankunft_n8_zuklappen => 'Koffer zuklappen';
+
+  @override
+  String get ankunft_n8_niesen => 'Nicht niesen';
+
+  @override
+  String get ankunft_n9_balkon => 'Zum Balkon hinaufsehen';
+
+  @override
+  String get ankunft_n9_fuehlen => 'Nachfühlen';
+
+  @override
+  String get ankunft_n9_zaehlen => 'Schritte zählen';
+
+  @override
+  String get ankunft_n9_niesen => 'Niesen';
 }
