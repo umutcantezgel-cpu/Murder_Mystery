@@ -1886,10 +1886,10 @@
       "text": "„Kupferglanz.“ Du klopfst dagegen. Klong. Im Deckelrand hängen graue Fäden."
      },
      {
-      "was": "wasserschuessel",
+      "was": "kartoffelschuessel",
       "x": 16,
       "y": 80,
-      "gross": 1.1,
+      "gross": 0.73,
       "noetig": false,
       "id": "napf6",
       "name": "Eine Schüssel Kartoffeln",
@@ -2498,6 +2498,8 @@
     "raetsel:r_nest"
    ],
    "titel": "Zwei Stiefel",
+   "zu": "an_der_bretterwand",
+   "ab": 1,
    "personen": {
     "kaspar": "an_der_bretterwand"
    }

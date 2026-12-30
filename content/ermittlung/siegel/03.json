@@ -1767,6 +1767,10 @@
     "ereignis:e_sagen"
    ],
    "titel": "Neun Schalen",
+   "zu": [
+    16.5,
+    15.5
+   ],
    "personen": {
     "idris": [
      15.5,

@@ -722,7 +722,7 @@ Am unteren Rand sitzt ein runder Bogen neben dem anderen. Das war kein Daumennag
 = A tin under the cushion
 „Kupferglanz.“ Du klopfst dagegen. Klong. Im Deckelrand hängen graue Fäden.
 = “Copper Gleam.” You tap on it. Clonk. There are grey threads caught in the rim of the lid.
-+fund napf6 was=wasserschuessel x=16 y=80 gross=1.1 noetig=nein
++fund napf6 was=kartoffelschuessel x=16 y=80 gross=0.73 noetig=nein
 # Eine Schüssel Kartoffeln
 = A bowl of potatoes
 Sie sind geschält. Jede einzelne. Und jemand hat die Augen herausgeschnitten, damit nichts pikst.
@@ -747,7 +747,7 @@ Der Rest der Zeile fehlt. Diesmal war kein Daumennagel schuld. Am Rand sind klei
 Die echte Politur lag hinter den Brettern unter dem Kissen. Im Deckelrand hängen graue Fäden, genau wie am Goldenen Löffel. Jemand hat sie nach dem Nebel hierhergebracht.
 = The real polish was behind the boards, under the cushion. There are grey threads in the rim of the lid, just like on the Golden Spoon. Somebody brought it here after the fog.
 
-@ereignis e_zurueck wenn=raetsel:r_nest
+@ereignis e_zurueck wenn=raetsel:r_nest zu=an_der_bretterwand ab=2
 # Zwei Stiefel
 = Two boots
 Es wird dunkler. In der Lücke zwischen den Brettern stehen zwei Stiefel.

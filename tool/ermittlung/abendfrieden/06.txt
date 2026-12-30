@@ -323,7 +323,7 @@ $ licht: "dunkel"
 = The pen
 Sie ist ein wenig verbogen, genau in der Mitte. Ein Strohhut wiegt nicht viel. Für eine Feder reicht es.
 = It is slightly bent, right in the middle. A straw hat doesn’t weigh much. For a pen it is enough.
-+fund stroh was=faden x=66 y=46 gross=0.8 farbe=D9C27A sicht=lupe
++fund stroh was=strohhalm x=66 y=46 gross=0.6 sicht=lupe
 # Ein Strohhalm
 = A piece of straw
 Er klemmt unter der Feder. Er ist neu und goldgelb und riecht nach Kaufhaus.
@@ -688,7 +688,7 @@ ich: Ja. Es stimmt.
 Sie nickt. Sie legt die Münze in deine Hand und schließt deine Finger darum. „Dann schreib es auf“, sagt sie.
 = She nods. She puts the coin in your hand and closes your fingers around it. “Then write it down,” she says.
 
-@ereignis e_bahnen wenn=raetsel:r_weg zeit=abend
+@ereignis e_bahnen wenn=raetsel:r_weg zeit=abend zu=16.5/19.5
 # Drei Bahnen
 = Three lengths
 Fünf Uhr. Der Himmel ist rosa wie Giselas Wolle. Auf der Liegewiese plätschert es leise. Du gehst näher, bis zum Gartentor.

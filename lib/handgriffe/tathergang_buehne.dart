@@ -71,7 +71,6 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
   void geheZu(Map<String, String> stellung, Map<String, String> haltung) {
     _weg.clear();
     _geht.clear();
-    final vorher = {..._haltung.keys};
     for (final f in {..._stand.keys, ...stellung.keys}) {
       final ziel = plaetze[stellung[f]] ?? tuer, von = _stand[f] ??= tuer;
       if (!stellung.containsKey(f)) _geht.add(f);
@@ -81,6 +80,7 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
         _stand.remove(f);
       }
     }
+    // Der längste Weg gibt das Tempo vor: Kein Gang dauert viel länger als zweieinhalb Sekunden.
     var weit = 0.0;
     for (final MapEntry(key: f, value: w) in _weg.entries) {
       var l = 0.0, o = _stand[f]!;
@@ -91,14 +91,33 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
       weit = math.max(weit, l);
     }
     _tempo = (weit / 2.6).clamp(tempo, 7.0);
-    // Bleiben alle, wo sie sind, bleibt auch die Kamera.
-    final regt = {..._weg.keys, ...haltung.keys.where((f) => !vorher.contains(f))};
-    if (regt.isNotEmpty) _gezeigt = regt;
-    _setzeHaltung({for (final e in haltung.entries) if (!_weg.containsKey(e.key)) e.key: e.value});
+    // Wer schon lag, liegt weiter. Wer erst jetzt fällt oder sich duckt, wartet, bis alle angekommen sind.
+    _setzeHaltung({for (final e in haltung.entries) if (_haltung.containsKey(e.key) && !_weg.containsKey(e.key)) e.key: e.value});
     _danach = haltung;
+    // Bleiben alle, wo sie sind, bleibt auch die Kamera.
+    if (_weg.isNotEmpty) _gezeigt = {..._weg.keys};
+    if (_weg.isEmpty) _angekommen();
   }
 
   Map<String, String> _danach = const {};
+
+  void _angekommen() {
+    final neu = {..._danach.keys.where((f) => !_haltung.containsKey(f))};
+    if (neu.isNotEmpty) _gezeigt = {..._gezeigt, ...neu};
+    _setzeHaltung(_danach);
+  }
+
+  /// Alle sind sofort da, wo sie hinwollen.
+  void eile() {
+    if (_weg.isEmpty) return;
+    for (final e in _weg.entries) {
+      _stand[e.key] = e.value.last;
+      if (_geht.contains(e.key)) _stand.remove(e.key);
+    }
+    _weg.clear();
+    _angekommen();
+    zeigeWelt();
+  }
 
   void _setzeHaltung(Map<String, String> h) {
     _haltung
@@ -137,9 +156,9 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
       if (weg.isEmpty) {
         _weg.remove(f);
         if (_geht.contains(f)) _stand.remove(f);
-        if (_danach[f] case final h?) _haltung[f] = h == 'liegt' ? Koerperhaltung.liegt : Koerperhaltung.geduckt;
       }
     }
+    if (_weg.isEmpty) _angekommen();
     zeigeWelt();
   }
 

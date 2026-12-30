@@ -6534,6 +6534,9 @@ class LEn extends L {
   String get handgriff_tasten_hinstellen => 'place';
 
   @override
+  String get handgriff_tasten_weiter => 'next';
+
+  @override
   String get handgriff_tasten_uhrzeit => 'time';
 
   @override

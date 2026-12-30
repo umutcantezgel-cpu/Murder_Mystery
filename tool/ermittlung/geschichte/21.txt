@@ -290,7 +290,7 @@ Ein Streifen am Deckel, noch nicht ganz trocken. So ein Gelb hat keiner im Tusch
 = Part of a copy
 Darauf ist ein einziger Buchstabe, so groß wie deine Hand. Der Kopierer steht auf „dreifach“.
 = There is one single letter on it, as big as your hand. The copier is set to “triple size”.
-+fund igel21 was=kratzer x=27 y=77 gross=0.8 sicht=lupe gibt=f_igel21
++fund igel21 was=igelbild x=27 y=77 gross=0.6 sicht=lupe gibt=f_igel21
 # Ein winziger Igel
 = A tiny hedgehog
 Mit Bleistift neben die Taste gemalt, sieben Stacheln und eine Nase. Er sieht aus wie eine Unterschrift.

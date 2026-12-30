@@ -189,7 +189,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
 
   @override
   void druecke(Offset p) {
-    if (_spielt) return;
+    if (_spielt) return _buehne.eile();
     _zeiger = p;
     _zug = _figurAuf(_platzBei(p * einheit));
     if (_zug != null) {
@@ -248,9 +248,13 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
   /// Der Vorhang ist noch zu: Was man jetzt drückt, sähe man nicht.
   bool get _zu => Schonung.an && !_game.bereit.value;
 
+  /// Alle stehen, und die Gewählte steht genau hier: Dann führt E weiter, erst durch die Uhrzeiten, dann zum Abspielen.
+  bool get _stehtSchon => !_inLeiste && _platz != null && _spiel.figuren.every(_spiel.moment.stellung.containsKey) && _spiel.moment.stellung[_spiel.figur] == _platz;
+
   bool _tastatur(KeyEvent e) {
     final k = e.logicalKey, pfeil = handgriffPfeile.contains(k);
     if (!pfeil && !handgriffDruck.contains(k)) return verarbeiteTaste(e);
+    if (_spielt && !pfeil && e is KeyDownEvent) _buehne.eile();
     if (_spielt || _zu || e is KeyUpEvent || (!pfeil && e is! KeyDownEvent)) return true;
     final d = switch (k) {
       LogicalKeyboardKey.arrowLeft => const Offset(-1, 0),
@@ -280,9 +284,15 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
         Haptics.selection();
         setState(() => _inLeiste = true);
       }
+    } else if (_stehtSchon) {
+      _spiel.nr < _spiel.momente.length - 1 ? _geheZu(_spiel.nr + 1) : _abspielen();
+    } else if (_spiel.figur case final f? when !_spiel.moment.stellung.containsKey(f)) {
+      _setze(f, _platz);
     } else if (_figurAuf(_platz) case final f?) {
       Haptics.selection();
-      setState(() => _spiel.waehle(f));
+      // Steht die Gewählte schon hier, kommt die nächste dran, die noch fehlt.
+      final fehlt = _spiel.figuren.where((g) => !_spiel.moment.stellung.containsKey(g)).firstOrNull;
+      setState(() => _spiel.waehle(_spiel.moment.stellung[_spiel.figur] == _platz ? fehlt ?? f : f));
     } else if (_spiel.figur case final f?) {
       _setze(f, _platz);
     }
@@ -403,7 +413,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
       onZurueck: widget.onZurueck,
       onTipp: _spielt ? null : _tipp,
       onTaste: _tastatur,
-      tasten: [HandgriffTaste(l.handgriff_tasten_waehlen), HandgriffTaste.druck(l.handgriff_tasten_hinstellen), HandgriffTaste(l.handgriff_tasten_uhrzeit, taste: l.handgriff_taste_blaettern, pad: 'LB RB')],
+      tasten: _spielt ? [HandgriffTaste.druck(l.handgriff_tasten_weiter)] : [HandgriffTaste(l.handgriff_tasten_waehlen), HandgriffTaste.druck(_stehtSchon ? l.handgriff_tasten_weiter : l.handgriff_tasten_hinstellen), HandgriffTaste(l.handgriff_tasten_uhrzeit, taste: l.handgriff_taste_blaettern, pad: 'LB RB')],
       onBlaettern: (um) => _geheZu(_spiel.nr + um),
       meldung: meldung ?? (_begonnen ? null : l.handgriff_tat_hilfe),
       werkzeuge: [

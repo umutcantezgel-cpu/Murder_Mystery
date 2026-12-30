@@ -173,7 +173,7 @@ Was geschieht.
 Was dann geschieht.
 = …
 ```
-`wetter=an` oder `wetter=aus` lässt den Regen oder Schnee der Akte mitten im Kapitel beginnen oder aufhören (mit `trocken` im Kopf beginnt es ohne). Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` stellt den Detektiv dorthin.
+`wetter=an` oder `wetter=aus` lässt den Regen oder Schnee der Akte mitten im Kapitel beginnen oder aufhören (mit `trocken` im Kopf beginnt es ohne). Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` ist der Ort, an dem die Szene spielt: Der Detektiv steht von der ersten Zeile an dort und bleibt danach da. Geht man erst mittendrin los („Ihr lauft alle hinunter.“), nennt `ab=3` die Zeile, mit der das Bild wechselt. Spielt eine Szene woanders als die letzte Handlung, braucht sie `zu=`, sonst liest man vom Garten und sieht das Büro.
 
 Sitzen: Steht eine Person genau auf der Kachel eines Stuhls, Klappstuhls, Sessels, Sofas, Hockers, Theatersitzes oder einer Bank (`renate=35.5/5.5`), dann sitzt sie darauf und schaut, wohin das Möbel schaut. Kommt jemand näher, dreht sie den Kopf. Neben dem Sitz muss eine Kachel frei sein. Ansehen: `ORT=<ort> KAPITEL=geschichte/22 EREIGNIS=<id> UM=<x>/<y> flutter test --no-pub tool/bild/ort_bogen_test.dart`. Alle anderen Möbel sind keine Plätze: Wer in einem Tisch oder genau auf einem anderen stünde, den sieht man nicht, `bauen.py` meldet das.
 

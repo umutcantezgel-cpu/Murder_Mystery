@@ -431,7 +431,7 @@ $ menge: 14
 = A thick tea towel
 Darin steckt Halms Glocke. Kein Ton kommt heraus, auch wenn man sie schüttelt.
 = Halm’s bell is inside. No sound comes out, even if you shake it.
-+fund topf was=samen x=30 y=66 gross=0.9 sicht=lampe
++fund topf was=blumentopf x=30 y=66 gross=0.9 sicht=lampe
 # Der kleine Topf
 = The little pot
 Frische, nasse Erde bis zum Rand. Das Schild steckt schief.

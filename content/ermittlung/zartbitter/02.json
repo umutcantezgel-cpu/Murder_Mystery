@@ -2772,6 +2772,10 @@
     "f_tasse"
    ],
    "titel": "Zehn Uhr",
+   "zu": [
+    29.5,
+    14.5
+   ],
    "personen": {
     "valentin": [
      27.5,
@@ -2998,6 +3002,10 @@
     "thema:kaspar_eis"
    ],
    "titel": "Handschuhe",
+   "zu": [
+    22.5,
+    6.5
+   ],
    "personen": {
     "kaspar": [
      22.5,
@@ -3038,6 +3046,10 @@
     "bericht"
    ],
    "titel": "Zwölf",
+   "zu": [
+    29.5,
+    14.5
+   ],
    "personen": {
     "kaspar": [
      20.5,
@@ -3096,6 +3108,10 @@
     "ereignis:e_zwoelf"
    ],
    "titel": "Sie hält",
+   "zu": [
+    12.5,
+    9.5
+   ],
    "personen": {
     "valentin": [
      10.5,

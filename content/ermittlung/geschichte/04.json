@@ -2369,10 +2369,10 @@
     ],
     "funde": [
      {
-      "was": "muenze",
+      "was": "plakette",
       "x": 34,
       "y": 36,
-      "gross": 1.1,
+      "gross": 0.8,
       "sicht": "offen",
       "id": "plakette",
       "name": "Eine Plakette aus Messing",
@@ -2389,10 +2389,10 @@
       "text": "Hier stand jahrelang eine Lampe. Jemand hat sie Abend für Abend angemacht, obwohl niemand an diesem Tisch saß."
      },
      {
-      "was": "kratzer",
+      "was": "schlossblech",
       "x": 52,
       "y": 74,
-      "gross": 0.7,
+      "gross": 0.57,
       "sicht": "lupe",
       "id": "loch",
       "name": "Ein Schlüsselloch unter der Farbe",

@@ -1067,7 +1067,7 @@ clara: Guten Morgen, Herr Professor.
 Es ist elf Uhr nachts.
 = It is eleven o'clock at night.
 +personen clara=am_siegel
-@ereignis e_mond wenn=ereignis:e_guten_morgen
+@ereignis e_mond wenn=ereignis:e_guten_morgen zu=16.5/15.5
 # Mond
 = Moon
 Du gehst zurück, bevor sie dich sieht. Du setzt dich unter die lange Tafel, an denselben Platz wie gestern. Hinter dir kommen Schritte, eine Zeltklappe, dann nichts.

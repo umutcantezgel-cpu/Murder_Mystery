@@ -5846,6 +5846,10 @@
   "@handgriff_tasten_hinstellen": {
     "description": "Handgriff Tathergang, Tastenhilfe unten am PC: stellt die gewählte Figur auf den Platz, steht hinter dem Bild der Taste E"
   },
+  "handgriff_tasten_weiter": "weiter",
+  "@handgriff_tasten_weiter": {
+    "description": "Was die Taste davor tut: zur nächsten Uhrzeit gehen, wenn alle Figuren stehen. Klein geschrieben, steht nach der Taste."
+  },
   "handgriff_tasten_uhrzeit": "Uhrzeit",
   "@handgriff_tasten_uhrzeit": {
     "description": "Handgriff Tathergang, Tastenhilfe unten am PC: wechselt die Uhrzeit, steht hinter dem Bild der Tasten Bild auf und Bild ab"

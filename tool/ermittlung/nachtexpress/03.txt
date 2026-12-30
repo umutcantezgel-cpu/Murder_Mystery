@@ -112,7 +112,7 @@ Drahtig. Morel hat schwarze Haare, und sie sind frisiert.
 = A print made of milk
 Vier Zehen und ein Ballen. So hält kein Kellner ein Tablett.
 = Four toes and a pad. No waiter holds a tray like that.
-+fund dose was=tassenrand x=72 y=68 gross=1.0 sicht=lupe
++fund dose was=zuckerdose x=72 y=68 gross=0.8 sicht=lupe
 # Die Zuckerdose
 = The sugar bowl
 Gestern war sie voll. Jetzt glänzt sie wie ein Spiegel.

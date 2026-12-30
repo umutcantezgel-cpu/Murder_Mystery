@@ -10993,6 +10993,12 @@ abstract class L {
   /// **'hinstellen'**
   String get handgriff_tasten_hinstellen;
 
+  /// Was die Taste davor tut: zur nächsten Uhrzeit gehen, wenn alle Figuren stehen. Klein geschrieben, steht nach der Taste.
+  ///
+  /// In de, this message translates to:
+  /// **'weiter'**
+  String get handgriff_tasten_weiter;
+
   /// Handgriff Tathergang, Tastenhilfe unten am PC: wechselt die Uhrzeit, steht hinter dem Bild der Tasten Bild auf und Bild ab
   ///
   /// In de, this message translates to:

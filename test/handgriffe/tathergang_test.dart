@@ -141,6 +141,25 @@ void main() {
       await warte(t, 1);
     }
     expect(blass(erste), 1, reason: 'wieder gewählt');
+    // Stehen alle, führt E durch die Uhrzeiten und spielt am Ende ab. Dort überspringt es die Wege.
+    final figuren = hallenSzene['figuren']! as List, uhr = hallenSzene['momente']! as List;
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    for (var i = 0; i < 12 && find.textContaining('weiter').evaluate().isEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t, 1);
+    }
+    expect(find.textContaining('weiter'), findsOneWidget);
+    expect([for (final f in figuren) blass(f as String)].where((b) => b < 1), hasLength(figuren.length - 1), reason: 'alle stehen, eine ist gewählt');
+    for (var i = 0; i < uhr.length * 2 && find.byKey(const Key('tathergang-los')).evaluate().isNotEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t, 1);
+    }
+    expect(find.byKey(const Key('tathergang-los')), findsNothing, reason: 'es läuft ab');
+    for (var i = 0; i < 40 && find.byKey(const Key('tathergang-los')).evaluate().isEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await warte(t, 4);
+    }
+    expect(find.byKey(const Key('tathergang-los')), findsOneWidget, reason: 'alle am selben Ort, das kann nicht stimmen');
     // Wegnehmen geht weiter mit Entf.
     await t.sendKeyEvent(LogicalKeyboardKey.delete);
     await warte(t, 2);

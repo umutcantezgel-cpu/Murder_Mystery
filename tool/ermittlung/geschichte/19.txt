@@ -438,7 +438,7 @@ Sie liegen alle in einer Reihe, genau unter der obersten Kante. Ein Maler war da
 = A small grey ball
 Fell, fest zusammengerollt, so groß wie ein Daumen. Jemand hat hier oben zu Mittag gegessen und den Rest höflich zurückgegeben.
 = Fur, tightly rolled up, the size of a thumb. Somebody has had lunch up there and politely returned what was left.
-+fund pommes19 was=stiftstummel x=34 y=76 gross=0.7 farbe=e8b94a sicht=lupe
++fund pommes19 was=pommes x=34 y=76 gross=0.8 sicht=lupe
 # Ein halbes Pommes frites
 = Half a chip
 Größe vier, würde Bibi sagen. Es hat Druckstellen, aber keine von Zähnen.

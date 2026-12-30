@@ -2051,6 +2051,11 @@ def lies(d, id_):
             e['wetter'] = b.werte['wetter'] == 'an'
         if 'zu' in b.werte:
             e['zu'] = platz(b.werte['zu'])
+        if 'ab' in b.werte:
+            n = int(b.werte['ab'])
+            if 'zu' not in b.werte or not 2 <= n <= len(e['zeilen']):
+                raise Fehler(f'Zeile {b.nr}: ab= ist die Zeile, mit der man nach zu= geht (2 bis {len(e["zeilen"])})')
+            e['ab'] = n - 1
         for t in b.kinder:
             if t.typ == 'personen':
                 e['personen'] = e.get('personen', {}) | {n: platz(o) for n, o in t.werte.items()}

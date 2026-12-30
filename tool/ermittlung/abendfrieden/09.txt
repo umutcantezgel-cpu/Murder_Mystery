@@ -412,8 +412,8 @@ $ handgriff: "nahaufnahme"
 $ grund: "schreibtisch"
 $ streu: ["faden"]
 $ menge: 3
-+ding was=foto x=34 y=42 gross=1.7 farbe=17171a
-+fund kinn was=nadel x=36 y=56 gross=0.7 sicht=lupe
++ding was=schattenriss x=34 y=44 gross=2.2
++fund kinn was=zacken x=36.6 y=53 gross=0.6 farbe=8a8078 sicht=lupe
 # Ein Hopser am Kinn
 = A hop at the chin
 Dieselbe Scharte wie auf der Kante. Der Zettel und das Gesicht kamen von derselben Schere.
@@ -852,7 +852,7 @@ Der Fall ist gelöst. Gefehlt hat {fehlt}.
 - eine Frage
 = a question
 
-@ereignis e_schwer wenn=bericht
+@ereignis e_schwer wenn=bericht zu=an_der_torlaterne
 # Schwer genug
 = Heavy enough
 Draußen wird es blau. An der Laterne vor dem Tor wartet Walter, mit Schnee auf der Dienstmütze. In der Hand hat er einen schwarzen Umschlag. „Der lag um vier in deiner neuen Klappe“, sagt er. „Keine Marke.“

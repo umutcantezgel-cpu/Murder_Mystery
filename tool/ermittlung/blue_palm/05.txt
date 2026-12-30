@@ -201,7 +201,7 @@ $ grundfarbe: "8c5a34"
 = A price tag
 „Sonderpreis, neunundzwanzig Dollar. Umtausch nur ungetragen.“ Es klebt noch. Es klebt sogar sehr gut.
 = “Special offer, twenty-nine dollars. Exchange only if unworn.” It is still stuck on. Stuck on very well, in fact.
-+fund glatt was=fleck x=36 y=34 gross=1.2 dreh=0 sicht=lupe
++fund glatt was=glattstelle x=36 y=34 gross=2.6 dreh=0 sicht=lupe
 # Eine sehr glatte Stelle
 = A very smooth spot
 Kein Kratzer. Kein Sand, keine Muschel, kein violetter Faden. Diese Sohle hat noch nie einen Boden gesehen.

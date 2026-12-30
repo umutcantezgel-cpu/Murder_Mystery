@@ -679,7 +679,7 @@ Alle haben etwas gemerkt. Gefragt hat {wer}. Warum sie es getan hat, weiß ich {
 
 // ---------------------------------------------------------------- An der Tafel
 
-@ereignis e_tafel wenn=bericht
+@ereignis e_tafel wenn=bericht zu=16.5/15.5
 # Teezeit
 = Tea Time
 Um elf schlägt Adelheid mit dem Löffel an eine Kanne. Sieben Leute kommen an die lange Tafel, und keiner trinkt.

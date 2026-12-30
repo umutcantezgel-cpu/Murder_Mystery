@@ -653,7 +653,7 @@ Er ist dreimal geknotet, damit er kurz genug wird. Ein Bergmann hat kein Kinn, f
 = Crumpled paper
 Jemand hat den Helm innen ausgestopft, damit er einem kleinen Kopf nicht über die Augen rutscht. Das Papier ist vom Barbaratag.
 = Somebody has padded the inside, so that the helmet won’t slip over the eyes of a small head. The paper is from Saint Barbara’s Day.
-+fund russ18 was=kohle x=40 y=70 gross=0.9 sicht=pinsel
++fund russ18 was=fingerabdruck x=40 y=70 gross=1.37 sicht=pinsel farbe=2a2725
 # Ein Abdruck aus Kohlenstaub
 = A print in coal dust
 Ein Daumen, ganz vorn am Rand. Deiner ist doppelt so groß.

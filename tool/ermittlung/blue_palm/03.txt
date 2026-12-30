@@ -755,12 +755,12 @@ $ handgriff: "nahaufnahme"
 $ grund: "dielen"
 $ grundfarbe: "7b5b3c"
 $ licht: "dunkel"
-+fund krumm was=schraube x=62 y=36 gross=1.2 dreh=64 sicht=lampe
++fund krumm was=nagel x=62 y=36 gross=0.6 dreh=64 sicht=lampe
 # Der krumme Nagel
 = The bent nail
 Der siebte in der oberen Reihe. Er ist zur Seite weggeknickt. Alle davor und alle danach sind schnurgerade.
 = The seventh in the top row. It has buckled to one side. All the ones before it and all the ones after it are dead straight.
-+fund pflaster was=stofffetzen x=42 y=66 gross=0.9 dreh=-18 farbe=e6c8a4 sicht=lupe
++fund pflaster was=pflaster x=42 y=66 gross=0.7 dreh=-18 farbe=e6c8a4 sicht=lupe
 # Ein Streifen Heftpflaster
 = A strip of sticking plaster
 Er klemmt zwischen zwei Brettern. Außen steht mit Kugelschreiber: „AU.“ So etwas schreibt nur Gus.

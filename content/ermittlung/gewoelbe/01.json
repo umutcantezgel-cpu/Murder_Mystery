@@ -1653,10 +1653,10 @@
     "grundfarbe": "22304f",
     "dinge": [
      {
-      "was": "muenze",
+      "was": "ausbeutetaler",
       "x": 50,
-      "y": 48,
-      "gross": 3.2
+      "y": 50,
+      "gross": 3.3
      },
      {
       "was": "handschuh",
@@ -1667,30 +1667,32 @@
     ],
     "funde": [
      {
-      "was": "lampe",
-      "x": 50,
-      "y": 40,
-      "gross": 0.5,
+      "was": "geleucht",
+      "x": 42.6,
+      "y": 44,
+      "gross": 1.5,
       "sicht": "lupe",
       "id": "geleucht",
       "name": "Ein Geleucht",
       "text": "Winzig, aber mit Flamme. Man sieht sogar, dass sie flackert."
      },
      {
-      "was": "schraube",
-      "x": 68,
-      "y": 62,
-      "gross": 0.4,
+      "was": "kratzer",
+      "x": 61.4,
+      "y": 68,
+      "gross": 0.45,
+      "dreh": 48,
       "sicht": "lupe",
       "id": "kerbe",
       "name": "Eine Kerbe am Rand",
       "text": "Hier hat jemand vor sehr langer Zeit geprüft, ob das Silber echt ist. Mit den Zähnen."
      },
      {
-      "was": "zettel",
-      "x": 36,
-      "y": 62,
-      "gross": 0.4,
+      "was": "umschrift",
+      "x": 58,
+      "y": 30,
+      "gross": 1.5,
+      "dreh": 38,
       "sicht": "lupe",
       "id": "schrift",
       "name": "Ein Spruch am Rand",
@@ -1805,6 +1807,7 @@
    ],
    "titel": "Ein Geräusch aus dem Keller",
    "zu": "an_der_festtafel",
+   "ab": 2,
    "personen": {
     "burgwart": "am_kellerhals",
     "merle": "platz_merle",
@@ -1883,6 +1886,7 @@
     20.5,
     10.5
    ],
+   "ab": 1,
    "personen": {
     "burgwart": [
      19.5,

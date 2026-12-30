@@ -460,19 +460,19 @@ Sieh ihn dir genau an, von vorn und am Rand.
 $ handgriff: "nahaufnahme"
 $ grund: "samt"
 $ grundfarbe: "22304f"
-+ding was=muenze x=50 y=48 gross=3.2
++ding was=ausbeutetaler x=50 y=50 gross=3.3
 +ding was=handschuh x=12 y=82 gross=0.9
-+fund geleucht was=lampe x=50 y=40 gross=0.5 sicht=lupe
++fund geleucht was=geleucht x=42.6 y=44 gross=1.5 sicht=lupe
 # Ein Geleucht
 = A miner’s lamp
 Winzig, aber mit Flamme. Man sieht sogar, dass sie flackert.
 = Tiny, but with a flame. You can even see that it is flickering.
-+fund kerbe was=schraube x=68 y=62 gross=0.4 sicht=lupe
++fund kerbe was=kratzer x=61.4 y=68 gross=0.45 dreh=48 sicht=lupe
 # Eine Kerbe am Rand
 = A nick on the rim
 Hier hat jemand vor sehr langer Zeit geprüft, ob das Silber echt ist. Mit den Zähnen.
 = Somebody checked here, a very long time ago, whether the silver was real. With their teeth.
-+fund schrift was=zettel x=36 y=62 gross=0.4 sicht=lupe
++fund schrift was=umschrift x=58 y=30 gross=1.5 dreh=38 sicht=lupe
 # Ein Spruch am Rand
 = A saying along the rim
 „Was du trägst, trägt auch dich.“ Merle schreibt es sofort in ihr Heft.
@@ -851,7 +851,7 @@ azad: Kein gutes Motiv. Zu wenig Licht.
 = The warden has wedged the oak door. Look at the beam in the pantry.
 
 // ------------------------------------------------------------- Ereignisse
-@ereignis krach wenn=m_begruesst,gw_stollen zu=an_der_festtafel
+@ereignis krach wenn=m_begruesst,gw_stollen zu=an_der_festtafel ab=3
 # Ein Geräusch aus dem Keller
 = A noise from the cellar
 Es klingt, als hätte jemand eine Glocke in einen Kleiderschrank geworfen. Dann ist es still. Dann sagt eine Stimme ein sehr kurzes Wort.
@@ -878,7 +878,7 @@ Gelächter, dreifach. Jonas lacht mit. Er hört nur schneller auf als alle ander
 Merle schenkt dir Punsch nach. Rojda nimmt das Lachen auf. Es wird das letzte unbeschwerte an diesem Abend sein, aber das weiß das Mikrofon noch nicht.
 = Merle tops up your punch. Rojda records the laughter. It will be the last carefree laugh of the evening, but the microphone doesn’t know that yet.
 
-@ereignis fuehrung wenn=ereignis:rede zu=20.5/10.5
+@ereignis fuehrung wenn=ereignis:rede zu=20.5/10.5 ab=2
 # Viertel nach neun: die Führung
 = A quarter past nine: the tour
 burgwart: Mir nach. Keiner bleibt zurück, keiner klopft an Wände. Du auch nicht, Zollstock.

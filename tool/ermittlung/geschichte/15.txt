@@ -271,17 +271,17 @@ $ belag: "schnee"
 = Right at the top: sand
 Vom Streuwagen. Der fuhr am Donnerstag zum letzten Mal.
 = From the gritting lorry. It came round for the last time on Thursday.
-+fund konfetti was=papiere x=70 y=26 gross=0.8 sicht=pinsel
++fund konfetti was=konfetti x=70 y=26 gross=1.23 sicht=pinsel
 # Darunter: Konfetti
 = Below it: confetti
 Bunt und ganz durchgeweicht. Das ist von Fasching, aus dem Februar.
 = Colourful and soaked through. That is from carnival, back in February.
-+fund kreide was=kerze farbe=f4f1e8 x=34 y=44 gross=0.8 sicht=pinsel
++fund kreide was=kreide x=34 y=44 gross=1.0 sicht=pinsel
 # Tiefer: ein Stück Kreide
 = Deeper: a piece of chalk
 Damit schreiben die Sternsinger ihren Segen an die Türen. Das ist am sechsten Januar.
 = The carol singers use it to chalk their blessing on the doors. That is on the sixth of January.
-+fund gold was=pailletten x=72 y=56 gross=0.9 sicht=pinsel
++fund gold was=luftschlangen x=72 y=56 gross=0.9 sicht=pinsel
 # Noch tiefer: Gold
 = Deeper still: gold
 Goldene Luftschlangen, von Silvester.
