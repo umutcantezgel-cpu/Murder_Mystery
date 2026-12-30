@@ -1,5 +1,6 @@
 // Spielt Kapitel in zufälliger Reihenfolge und läuft dabei wirklich über die Karte: Durch verschlossene Türen geht es
-// nicht, um Möbel muss man herum. Nennt Sackgassen und alles, was „Wohin?“ anbietet, wo aber kein Weg hinführt.
+// nicht, um Möbel muss man herum. Nennt Sackgassen und alles, was „Wohin?“ anbietet, wo aber kein Weg hinführt. Auch die
+// Stelle für vier Hände muss man zu Fuß erreichen, solange noch etwas anderes zu tun ist.
 // Öfter und nur ein Kapitel, mit den letzten Schritten vor einer Sackgasse:
 //   KAP=geschichte_15 MAL=10 SPUR=1 flutter test --no-pub test/ermittlung/zu_fuss_test.dart
 import 'dart:io';
@@ -46,11 +47,12 @@ void main() {
       if (nur != null && !nur.contains(id)) continue;
       // Was einmal zu tun gewesen wäre, und ob je ein Weg hinführte.
       final wege = <Object, bool>{};
+      final hand = g.haende?.$1;
       void melde(String was) => funde['$id: $was'] = (funde['$id: $was'] ?? 0) + 1;
       for (var i = 0; i < mal; i++) {
         final zufall = Random(i);
         final s = ErmittlungsStand(k, mitgebracht: g.mitgebracht);
-        final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
+        final karte = ErmittlungsKarte(g.daten, s, haende: hand, onZiel: ({stelle, person}) {});
         final graph = g.daten.kanon.graph;
         final gezeigt = <String>{}, spur = <String>[];
         for (var n = 0; !s.zuEnde && n < 6000; n++) {
@@ -66,6 +68,13 @@ void main() {
             if (!karte.betretbar(r)) continue;
             final o = graph.orte.values.where((o) => o.raum == r && raster.canStand(o.x, o.y, Tuning.playerRadius)).firstOrNull;
             if (o != null && !wohin.contains(Pt(o.x.floor(), o.y.floor()))) wohin.addAll(_erreicht(raster, Pt(o.x.floor(), o.y.floor())));
+          }
+          if (karte.haendeKachel case (final hx, final hy) when karte.haendeOffen && wege['vier Hände'] != true) {
+            wege['vier Hände'] = [
+              for (var dy = -2; dy <= 2; dy++)
+                for (var dx = -2; dx <= 2; dx++)
+                  if (Pt(hx + dx, hy + dy) case final p when raster.canStand(p.x + 0.5, p.y + 0.5, Tuning.playerRadius) && dist(p.x + 0.5, p.y + 0.5, hx + 0.5, hy + 0.5) <= Tuning.interactRange * 0.95 && _sieht(raster, p, Pt(hx, hy))) p,
+            ].any(fuss.contains);
           }
           final weg = <Object, bool>{};
           bool hin(Zug zug) {
@@ -117,6 +126,12 @@ void main() {
         }
         await karte.dispose();
         s.dispose();
+      }
+      if (hand == null) {
+        melde('hat keine Stelle für vier Hände');
+      } else {
+        if (!wege.containsKey('vier Hände')) melde('Die Stelle für vier Hände kommt nie');
+        if (!k.neue.any((n) => n.id == hand.hilft) && g.daten.szenario.suspectById[g.daten.npcKennung[hand.hilft] ?? hand.hilft] == null) melde('„${hand.hilft}“ soll helfen und ist niemand');
       }
       for (final MapEntry(key: ziel, value: da) in wege.entries) {
         if (!da) melde('zu „$ziel“ führt nie ein Weg');

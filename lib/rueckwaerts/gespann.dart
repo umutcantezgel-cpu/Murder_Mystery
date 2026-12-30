@@ -19,6 +19,7 @@ class Gespann {
     this.verzug = 0.12,
     this.onEigenerRuf,
     this.stumm = const {},
+    bool akte = false,
   }) {
     posten = bauePosten(
       aufgabe,
@@ -31,6 +32,7 @@ class Gespann {
         sag: (_, _) {},
         look: look,
         wirt: wirt,
+        akte: akte,
       ),
     );
     ihrPosten = bauePosten(
@@ -47,6 +49,7 @@ class Gespann {
         sag: (satz, mit) => _bald(() => onSag(satz, mit)),
         look: look,
         wirt: wirt,
+        akte: akte,
       ),
     );
     kopf = baueKopf(ihrPosten, aufgabe.saat);

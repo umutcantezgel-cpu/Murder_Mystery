@@ -11,6 +11,7 @@ import '../hotel/stand.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../vierhaendig/stand.dart' show Handstand;
 import '../ohrenzeuge/kisten.dart' show Kisten;
 import '../passagiere/reise.dart' show Route;
 import '../puppenhaus/tage.dart';
@@ -66,6 +67,8 @@ enum Abzeichen {
   kreuzung(Icons.alt_route_rounded, Abzeichengruppe.geschichte),
   phantom(Icons.face_retouching_natural_rounded, Abzeichengruppe.geschichte),
   gericht(Icons.balance_rounded, Abzeichengruppe.geschichte),
+  haende(Icons.handshake_rounded, Abzeichengruppe.geschichte),
+  randnotiz(Icons.edit_note_rounded, Abzeichengruppe.geschichte),
   puppen(Icons.other_houses_rounded, Abzeichengruppe.knobeln),
   zimmer(Icons.light_rounded, Abzeichengruppe.knobeln),
   lichter(Icons.nightlight_round, Abzeichengruppe.knobeln),
@@ -146,6 +149,7 @@ enum Abzeichen {
   String get ziel => switch (this) {
         kammer || ablage || phantom => Routes.geschichteAsservate,
         kreuzung => Routes.geschichteWege,
+        haende || randnotiz => Routes.geschichteRand,
         gericht => Routes.geschichteGericht,
         gaeste || wunschlos => Routes.buero,
         nachtwache || meisterdieb => Routes.einsaetze,
@@ -200,6 +204,8 @@ enum Abzeichen {
         kreuzung => l.abzeichen_kreuzung,
         phantom => l.abzeichen_phantom,
         gericht => l.abzeichen_gericht,
+        haende => l.abzeichen_haende,
+        randnotiz => l.abzeichen_randnotiz,
         puppen => l.abzeichen_puppen,
         zimmer => l.abzeichen_zimmer,
         lichter => l.abzeichen_lichter,
@@ -290,6 +296,8 @@ enum Abzeichen {
         kreuzung => l.abzeichen_kreuzung_text,
         phantom => l.abzeichen_phantom_text,
         gericht => l.abzeichen_gericht_text,
+        haende => l.abzeichen_haende_text,
+        randnotiz => l.abzeichen_randnotiz_text,
         puppen => l.abzeichen_puppen_text,
         zimmer => l.abzeichen_zimmer_text,
         lichter => l.abzeichen_lichter_text,
@@ -462,6 +470,8 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.hinterzimmer => zahl(m.stammrunde.lauf.geschafft.length, 24),
         Abzeichen.kalenderblatt => zahl(m.kalender.blaetter, 7),
         Abzeichen.finderlohn => zahl(m.kalender.richtig.length, 24),
+        Abzeichen.haende => zahl(m.haende.zahl, 10),
+        Abzeichen.randnotiz => zahl(m.haende.zahl, Handstand.alle),
         _ => tat(a),
       },
   };

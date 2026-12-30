@@ -18504,5 +18504,107 @@
   "ankunft_zb9_also": "Also …",
   "ankunft_zb9_nun": "Nun ja …",
   "ankunft_zb9_tja": "Tja …",
-  "ankunft_zb9_hinsehen": "Hinsehen"
+  "ankunft_zb9_hinsehen": "Hinsehen",
+  "haende_titel": "Vier Hände",
+  "haende_spaeter": "Später",
+  "haende_neu": "{ding}. Dafür braucht es vier Hände.",
+  "@haende_neu": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_anpacken": "Anpacken",
+  "haende_rufen": "Die anderen rufen",
+  "haende_wartet": "Dein Ruf ist draußen. Wer zuerst kommt, packt mit an.",
+  "haende_ruft": "{name} braucht noch zwei Hände: {ding}.",
+  "@haende_ruft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_komme": "Ich komme",
+  "haende_nicht": "Gerade nicht",
+  "haende_hilft": "Mit {name}",
+  "@haende_hilft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_allein": "{name} steht zufällig in der Nähe und hat gerade nichts zu tun.",
+  "@haende_allein": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_zusammen": "Du kannst rufen, wer sonst noch hier unterwegs ist.",
+  "haende_keiner": "Gerade ist sonst niemand in diesem Kapitel.",
+  "haende_weg": "{name} ist gerade nicht mehr da. Ihr könnt es später noch einmal versuchen.",
+  "@haende_weg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_lassen": "Den Rest überspringen",
+  "haende_rand": "Am Rand des Dienstbuchs",
+  "haende_zu": "Zuklappen",
+  "haende_frage": "Was schreibt ihr darunter?",
+  "haende_frage_allein": "Was schreibst du darunter?",
+  "haende_einig": "Einigt euch, dann steht es da.",
+  "haende_verzeiht": "Dafür drückt der Bericht einmal ein Auge zu.",
+  "haende_tut": "hat gerade alle Hände voll zu tun",
+  "haende_sammlung": "Randnotizen",
+  "haende_sammlung_text": "Lenz schreibt mit Bleistift, Marlies himmelblau. Beide glaubten, das liest sonst niemand.",
+  "haende_leer": "Noch steht nichts am Rand. In jedem Kapitel gibt es eine Stelle, an der man allein nicht weiterkommt. Dahinter wird es lesenswert.",
+  "haende_zahl": "{da} von {alle} gefunden",
+  "@haende_zahl": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "haende_fehlt": "Hier fehlt noch eine Notiz.",
+  "haende_deine": "Darunter steht",
+  "abzeichen_haende": "Vier Hände",
+  "abzeichen_haende_text": "Finde in zehn Kapiteln, was nur zu zweit zu finden ist.",
+  "abzeichen_randnotiz": "Bis an den Rand gelesen",
+  "abzeichen_randnotiz_text": "Finde alle Notizen, die Lenz und Marlies an den Rand geschrieben haben.",
+  "haende_besetzt": "{a} und {b} haben hier gerade alle Hände voll zu tun.",
+  "@haende_besetzt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "haende_geschafft": "{a} und {b} haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.",
+  "@haende_geschafft": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  }
 }

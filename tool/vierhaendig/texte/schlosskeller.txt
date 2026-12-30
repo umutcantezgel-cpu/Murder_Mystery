@@ -1,0 +1,77 @@
+# Heute, der erste Fall im neuen Dienstbuch. Marlies schreibt an den Rand, und wer die Stelle findet, antwortet.
+# Aufbau: [Kapitel | Möbel | Aufgabe Stufe | wer allein hilft], dann name, anlass, L (Lenz), M (Marlies),
+# ? (Antwort > was Marlies dazu meint), S (steht erst da, wenn Marlies gestanden hat). Deutsch | Englisch.
+
+[schlosskeller_01 | ost_tafel_22_15 | lampe 0 | tim]
+name: Unter der langen Tafel | Under the Long Table
+anlass: Jemand hat das Glas mit den Murmeln vom Ratespiel umgestoßen. Jetzt rollen sie unter der Tafel herum, und dort ist es dunkel. Einer muss leuchten, einer muss sammeln. | Somebody has knocked over the jar of marbles from the guessing game. Now they are rolling about under the table, and it is dark down there. One of you has to hold the light, the other has to collect.
+M: Ich lese in Ihrem Dienstbuch mit. Bitte nicht erschrecken. Der Rand ist dafür da, das war er immer. | I am reading along in your casebook. Please don’t be alarmed. That is what the margin is for. It always has been.
+M: Haben Sie den Hut auf? | Are you wearing the hat?
+?: Der Rand ist breit genug für zwei. > Für drei. Früher hat hier noch jemand mit Bleistift geschrieben. | The margin is wide enough for two. > For three. Somebody used to write here in pencil.
+?: Bitte nur in Himmelblau. > Etwas anderes hatte das Fernsehen damals nicht. Ich habe mir einen Vorrat mitgenommen. | Only in sky blue, please. > Television had nothing else in those days. I took a supply with me when I left.
+?: Der Hut juckt. > Ein Auftrag ist ein Auftrag. Kratzen ist erlaubt, wenn keiner hinsieht. | The hat itches. > A job is a job. Scratching is allowed when nobody is looking.
+
+[schlosskeller_02 | regal_mitte | foto 0 | enes]
+name: Das Regal im Vorratsraum | The Shelf in the Larder
+anlass: In den zwei dunklen Minuten hat hier jemand alles angefasst, und nun steht nichts mehr, wo es stand. Von diesem Regal gibt es ein Foto, für die Hygiene. Einer hält das Foto, einer räumt. | In the two dark minutes somebody handled everything here, and now nothing stands where it stood. There is a photograph of this shelf, for hygiene. One of you holds the photograph, the other tidies.
+M: Neunzehn Zeugen, und alle haben nichts gesehen. Das ist eine sehr gute Quote. Beim Fernsehen waren es Millionen. | Nineteen witnesses, and all of them saw nothing. That is a very good rate. In television it was millions.
+?: Gehört haben sie umso mehr. > Dann fragen Sie nach den Ohren. Ohren lügen seltener, sie haben weniger Übung. | They heard all the more. > Then ask about their ears. Ears lie less often, they get less practice.
+?: Einer lügt bestimmt. > Nur einer? Wie lange machen Sie das schon? | One of them is lying for sure. > Only one? How long have you been doing this?
+?: Wir machen noch einmal dunkel. > Das habe ich schon einmal erlebt. Nehmen Sie etwas zum Festhalten mit. | Let’s turn the lights out again. > I have been through that once before. Take something to hold on to.
+
+[schlosskeller_03 | vitrine | schluessel 0 | selin]
+name: Die Schauvitrine | The Display Case
+anlass: Die Vitrine hat zwei Schlösser, an jeder Seite eines. Die Stiftung wollte, dass sie niemand allein aufmachen kann. Das ist ihr gelungen. | The display case has two locks, one on each side. The foundation wanted nobody to be able to open it alone. It has succeeded.
+M: Wer lächelt und dabei die Hand auf die Tasche legt, der hat entweder ein Geheimnis oder ein Käsebrot. | Anyone who smiles with a hand over his pocket has either a secret or a cheese sandwich.
+?: Es war kein Käsebrot. > Dann habe ich falsch gewettet. Ich schulde Ihnen eines, mit Gurke. | It was not a cheese sandwich. > Then I bet wrong. I owe you one, with cucumber.
+?: Das Lächeln war sehr schlecht. > Wer schlecht lügt, hat es selten nötig. Seien Sie nett zu ihm. | It was a very poor smile. > People who lie badly rarely have to. Be kind to him.
+?: Hier ist jeder verdächtig. > Das sagen alle in der ersten Nacht. In der zweiten weiß man, wer schnarcht. | Everybody here is a suspect. > Everyone says that on the first night. By the second you know who snores.
+
+[schlosskeller_04 | getraenkekisten | tragen 0 | murat]
+name: Die Kisten im Durchgang | The Crates in the Passage
+anlass: Jemand hat die große Kiste quer in den Durchgang gestellt, und obendrauf steht die gute Vase der Stiftung. Allein kann man die Kiste tragen oder die Vase retten. Beides zusammen geht nur zu zweit. | Somebody has left the big crate right across the passage, with the foundation’s best vase on top. Alone you can carry the crate or save the vase. Doing both takes two.
+M: Wer eine Suppe lobt und sie nicht isst, der hat etwas im Bauch, das kein Hunger ist. | Anyone who praises a soup and doesn’t eat it has something in his stomach that isn’t hunger.
+?: Die Suppe war wirklich gut. > Dann bringen Sie das Rezept mit. Und lassen Sie es unterschreiben, wir sind eine Detektei. | The soup really was good. > Then bring me the recipe. And have it signed, we are a detective agency.
+?: Er hat allen anderen nachgefüllt. > Das sind die Netten. Bei denen ist es immer am schwersten. | He gave everyone else a second helping. > Those are the nice ones. They are always the hardest.
+?: Es waren Linsen. > Linsen sind keine Aussage. Sie machen aber ehrlich, spätestens gegen vier. | It was lentils. > Lentils are not a statement. But they do make people honest, by four o’clock at the latest.
+
+[schlosskeller_05 | wendeltreppe | klopfen 1 | selin]
+name: Die Wendeltreppe | The Spiral Staircase
+anlass: Oben hinter einer der Türen hat sich jemand vor dem Streit versteckt und macht keinem auf, der redet. Auf Klopfzeichen hört er. Einer kennt den Rhythmus, einer sucht die Tür. | Somebody is hiding from the quarrel behind one of the doors upstairs and won’t open to anyone who talks. Knocking works. One of you knows the rhythm, the other has to find the door.
+M: Wenn neunzehn Leute dasselbe sagen, hat es oft nur einer gesagt, und achtzehn waren müde. | When nineteen people say the same thing, often only one of them said it, and eighteen were tired.
+?: Er steht da ganz allein. > Dann stellen Sie sich daneben. Das ist noch kein Beweis, aber man sieht besser. | He is standing there all alone. > Then go and stand beside him. It isn’t evidence yet, but the view is better.
+?: Der Handschuh passt fast zu gut. > Was zu gut passt, das hat jemand anprobiert. | The glove fits almost too well. > Whatever fits too well has been tried on by somebody.
+?: Es ist drei Uhr nachts. > Um drei wird in diesem Beruf am meisten falsch gemacht. Um vier wird am meisten wiedergutgemacht. | It is three in the morning. > Three is when most mistakes are made in this trade. Four is when most are put right.
+
+[schlosskeller_06 | anrichte_ost | schmiere 1 | olli]
+name: Die Schubladen der Anrichte | The Sideboard Drawers
+anlass: In einer dieser Schubladen steckt das Lieferbuch vom Bäcker. Serkan macht mit der Lampe seine Runde und schickt jeden schlafen, den er beim Kramen erwischt. Einer passt auf, einer sucht. | The baker’s delivery book is in one of these drawers. Serkan is doing his rounds with a torch and sends anyone he catches rummaging off to sleep. One of you keeps watch, the other searches.
+M: Ein Dieb, der etwas dalässt, will nicht stehlen. Er will sich entschuldigen, bevor man ihn fragt. | A thief who leaves something behind doesn’t want to steal. They want to apologise before anyone asks.
+?: Mit Brot? > Mit Brot kann man sich sehr gut entschuldigen. Blumen machen nicht satt. | With bread? > Bread is an excellent way to apologise. Flowers don’t fill anybody up.
+?: Herr Schneider schimpft nicht mehr. > Das ist ein schlechtes Zeichen. Bringen Sie ihm etwas, worüber er schimpfen kann. | Mr. Schneider has stopped grumbling. > That is a bad sign. Bring him something to grumble about.
+?: Es war noch frisch. > Dann war es nicht lange geplant. Schreiben Sie das auf. Und essen Sie etwas. | It was still fresh. > Then it wasn’t planned for long. Write that down. And eat something.
+
+[schlosskeller_07 | west_tafel_3_11 | plan 1 | meryem]
+name: Der Weg an den Schläfern vorbei | The Way Past the Sleepers
+anlass: Vor dem Kamin schlafen elf Leute auf ihren Jacken, und der alte Boden meldet jeden Schritt. Tugba hat aufgemalt, welche Diele knarrt. Einer liest den Plan, einer geht auf Socken. | Eleven people are asleep on their jackets by the fireplace, and the old floor reports every step. Tugba has drawn a plan of the boards that creak. One of you reads it, the other walks in socks.
+M: Um fünf Uhr früh muss man niemanden mehr verhören. Da genügt es, sich daneben zu setzen. | At five in the morning there is no need to question anyone. It is enough to sit down beside them.
+?: Und wenn dann keiner etwas sagt? > Dann sagt man: Der Kaffee ist gut. Das habe ich von jemandem, der länger warten konnte als ich. | And if nobody says anything? > Then you say: the coffee is good. I learned that from somebody who could wait longer than I could.
+?: Es war sicher gut gemeint. > Gut gemeint steht in jeder zweiten Akte. Meistens gleich auf der ersten Seite. | I’m sure it was well meant. > Well meant appears in every second file. Usually on the first page.
+?: Alle schlafen. > Dann flüstern Sie. Geflüstertes ist schneller wahr. | Everyone is asleep. > Then whisper. Whispered things get to the truth faster.
+
+[schlosskeller_08 | ascheneimer | seil 1 | tim]
+name: Der volle Ascheneimer | The Full Ash Bucket
+anlass: Der Eimer ist randvoll, und die Treppe ist vereist. Durch den Lichtschacht hängt ein Seil. Zwei ziehen abwechselnd, und wenn oben ein Laden aufgeht, hält man besser die Luft an. | The bucket is full to the brim, and the steps are icy. There is a rope hanging down the light shaft. Two people take turns to pull, and if a shutter opens up there, you had better hold your breath.
+M: Der Rand ist ganz gerade, sagt Fatma. So gerade schneidet man nicht aus Versehen. So gerade schneidet man mit Erfahrung. | The edge is perfectly straight, says Fatma. Nobody cuts that straight by accident. That straight takes experience.
+?: Wer hat denn solche Erfahrung? > Da fragen Sie die Falsche. Ich lese nur vor. | Who has that sort of experience? > You are asking the wrong person. I only read things out.
+?: Haben Sie so etwas schon gesehen? > Der Stift ist gleich leer. Fragen Sie mich ein andermal noch einmal. | Have you seen anything like it before? > My pen is nearly empty. Do ask me again some other time.
+?: Dann fehlt hier noch etwas. > Ja. Und bitte schreiben Sie diesen Satz nicht zu oft. Er steht schon in so vielen Büchern. | Then something is still missing here. > Yes. And please don’t write that sentence too often. It stands in so many books already.
+
+[schlosskeller_09 | sicherungskasten | safe 1 | enes]
+name: Der Sicherungskasten | The Fuse Box
+anlass: Seit heute Nacht hat der Sicherungskasten ein Zahlenschloss. Die Stiftung hat an alles gedacht. Der Zettel mit den Zahlen liegt im Sicherungskasten. | Since last night the fuse box has had a combination lock. The foundation has thought of everything. The note with the numbers is inside the fuse box.
+M: Ihr erster ganzer Bericht. Ich habe ihn laut gelesen, einmal für mich und einmal für den Schrank. | Your first complete report. I have read it aloud, once for me and once for the cabinet.
+M: Dort stehen ältere Bücher. Falls er einmal aufgeht: Bitte lesen Sie nur den Text. Der Rand ist privat. | There are older books in there. Should it ever open, please read only the text. The margin is private.
+?: Versprochen. > Sie haben beim Schreiben gezögert. Das sieht man am Strich. | I promise. > You hesitated as you wrote that. One can see it in the line.
+?: Was steht denn am Rand? > Bleistift. Und Himmelblau. Mehr sage ich nicht. | What is in the margin? > Pencil. And sky blue. I shall say no more.
+?: Nur gegen ein Stück Torte. > Das haben Sie mir in einer Serviette mitgebracht. Die Serviette liegt jetzt in der Akte. | Only for a slice of cake. > You brought me one in a napkin. The napkin is now in the file.

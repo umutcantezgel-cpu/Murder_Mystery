@@ -8,7 +8,7 @@ const alleWege = [
   Routes.puppenhaus, '${Routes.puppenhaus}?los=1', Routes.puppenrunde, Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', Routes.peilwagen, //
   '${Routes.peilwagen}?los=1', Routes.fuchsjagd, '${Routes.fuchsjagd}?los=1', Routes.buero, Routes.tagesfall, Routes.einsaetze, Routes.beschattungen, //
   Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.profilErfolge, //
-  Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, Routes.unruh, //
+  Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteRand, Routes.geschichteWege, Routes.unruh, //
   '${Routes.unruh}?tag=heute', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87', Routes.alibi, Routes.augenzeuge, Routes.bunterabendReihum, //
   Routes.geruecht, Routes.geruechtTreffen, Routes.gesuchtTreffen, Routes.hotelTreffen, Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
   '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //

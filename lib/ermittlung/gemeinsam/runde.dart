@@ -316,6 +316,16 @@ class Ermittlungsrunde extends ChangeNotifier {
     if (_zuege == z) _loese();
   }
 
+  Zugfolge? _nebenbei;
+
+  /// Eine zweite Liste neben dem Stand eines Kapitels: Zwei packen etwas an, während die anderen weiterermitteln
+  /// (`lib/vierhaendig/`). Sie endet mit dem Kapitel.
+  Zugfolge nebenbei({required bool Function(Zug z) darf}) {
+    final z = _nebenbei = Zugfolge(ich: ich, darf: darf, leitet: () => _leitet, sende: (m) => _sende({'l': kapitel?.lauf, 'n': m}));
+    _sende({'l': kapitel?.lauf, 'n': {'frag': 1}});
+    return z;
+  }
+
   void _loese() {
     _sende({'weg': 1});
     beiNachricht = null;
@@ -329,6 +339,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     _abgleich?.schliessen();
     _abgleich = null;
     _zuege = null;
+    _nebenbei = null;
     _wo = null;
     _tut = null;
     _karte = null;
@@ -527,6 +538,7 @@ class Ermittlungsrunde extends ChangeNotifier {
         if (kapitel case final k?) ...{'k': k.id, 'l': k.lauf},
         if (_abgleich case final a?) 'h': a.abdruck,
         if (_zuege case final z?) 'zs': z.stand,
+        if (_nebenbei case final z? when z.laenge > 0) 'ns': z.stand,
         if (_wo != null) ..._woJson,
         't': _tut ?? '',
         if (_karte case (final f, final s)?) 'vk': [f, s],
@@ -548,6 +560,7 @@ class Ermittlungsrunde extends ChangeNotifier {
       }
     }
     if (_zuege case final z? when p['l'] == kapitel?.lauf && p['zs'] != null) z.empfange(von, {'hier': p['zs']});
+    if (_nebenbei case final z? when p['l'] == kapitel?.lauf && p['ns'] != null) z.empfange(von, {'hier': p['ns']});
     _person(von, p);
   }
 
@@ -585,6 +598,7 @@ class Ermittlungsrunde extends ChangeNotifier {
       _zuege!.empfange(von, z.cast<String, Object?>());
       if (neu) notifyListeners();
     }
+    if (p['n'] case final Map<Object?, Object?> n when p['l'] == kapitel?.lauf) _nebenbei?.empfange(von, n.cast<String, Object?>());
     if (p['f'] case final Map<Object?, Object?> f when p['l'] == kapitel?.lauf) beiFunk?.call(von, f.cast<String, Object?>());
     if (p.containsKey('wink') && p['l'] == kapitel?.lauf) _winkhoerer.lastOrNull?.call(von, p['wink']);
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);

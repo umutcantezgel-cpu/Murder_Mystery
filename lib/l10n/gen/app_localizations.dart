@@ -46363,6 +46363,210 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Hinsehen'**
   String get ankunft_zb9_hinsehen;
+
+  /// No description provided for @haende_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Hände'**
+  String get haende_titel;
+
+  /// No description provided for @haende_spaeter.
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get haende_spaeter;
+
+  /// No description provided for @haende_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'{ding}. Dafür braucht es vier Hände.'**
+  String haende_neu(String ding);
+
+  /// No description provided for @haende_anpacken.
+  ///
+  /// In de, this message translates to:
+  /// **'Anpacken'**
+  String get haende_anpacken;
+
+  /// No description provided for @haende_rufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen rufen'**
+  String get haende_rufen;
+
+  /// No description provided for @haende_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Ruf ist draußen. Wer zuerst kommt, packt mit an.'**
+  String get haende_wartet;
+
+  /// No description provided for @haende_ruft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} braucht noch zwei Hände: {ding}.'**
+  String haende_ruft(String name, String ding);
+
+  /// No description provided for @haende_komme.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich komme'**
+  String get haende_komme;
+
+  /// No description provided for @haende_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade nicht'**
+  String get haende_nicht;
+
+  /// No description provided for @haende_hilft.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit {name}'**
+  String haende_hilft(String name);
+
+  /// No description provided for @haende_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} steht zufällig in der Nähe und hat gerade nichts zu tun.'**
+  String haende_allein(String name);
+
+  /// No description provided for @haende_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du kannst rufen, wer sonst noch hier unterwegs ist.'**
+  String get haende_zusammen;
+
+  /// No description provided for @haende_keiner.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade ist sonst niemand in diesem Kapitel.'**
+  String get haende_keiner;
+
+  /// No description provided for @haende_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gerade nicht mehr da. Ihr könnt es später noch einmal versuchen.'**
+  String haende_weg(String name);
+
+  /// No description provided for @haende_lassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Rest überspringen'**
+  String get haende_lassen;
+
+  /// No description provided for @haende_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rand des Dienstbuchs'**
+  String get haende_rand;
+
+  /// No description provided for @haende_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuklappen'**
+  String get haende_zu;
+
+  /// No description provided for @haende_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Was schreibt ihr darunter?'**
+  String get haende_frage;
+
+  /// No description provided for @haende_frage_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Was schreibst du darunter?'**
+  String get haende_frage_allein;
+
+  /// No description provided for @haende_einig.
+  ///
+  /// In de, this message translates to:
+  /// **'Einigt euch, dann steht es da.'**
+  String get haende_einig;
+
+  /// No description provided for @haende_verzeiht.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür drückt der Bericht einmal ein Auge zu.'**
+  String get haende_verzeiht;
+
+  /// No description provided for @haende_tut.
+  ///
+  /// In de, this message translates to:
+  /// **'hat gerade alle Hände voll zu tun'**
+  String get haende_tut;
+
+  /// No description provided for @haende_sammlung.
+  ///
+  /// In de, this message translates to:
+  /// **'Randnotizen'**
+  String get haende_sammlung;
+
+  /// No description provided for @haende_sammlung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lenz schreibt mit Bleistift, Marlies himmelblau. Beide glaubten, das liest sonst niemand.'**
+  String get haende_sammlung_text;
+
+  /// No description provided for @haende_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch steht nichts am Rand. In jedem Kapitel gibt es eine Stelle, an der man allein nicht weiterkommt. Dahinter wird es lesenswert.'**
+  String get haende_leer;
+
+  /// No description provided for @haende_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} gefunden'**
+  String haende_zahl(int da, int alle);
+
+  /// No description provided for @haende_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt noch eine Notiz.'**
+  String get haende_fehlt;
+
+  /// No description provided for @haende_deine.
+  ///
+  /// In de, this message translates to:
+  /// **'Darunter steht'**
+  String get haende_deine;
+
+  /// No description provided for @abzeichen_haende.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Hände'**
+  String get abzeichen_haende;
+
+  /// No description provided for @abzeichen_haende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde in zehn Kapiteln, was nur zu zweit zu finden ist.'**
+  String get abzeichen_haende_text;
+
+  /// No description provided for @abzeichen_randnotiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis an den Rand gelesen'**
+  String get abzeichen_randnotiz;
+
+  /// No description provided for @abzeichen_randnotiz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde alle Notizen, die Lenz und Marlies an den Rand geschrieben haben.'**
+  String get abzeichen_randnotiz_text;
+
+  /// No description provided for @haende_besetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} und {b} haben hier gerade alle Hände voll zu tun.'**
+  String haende_besetzt(String a, String b);
+
+  /// No description provided for @haende_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} und {b} haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.'**
+  String haende_geschafft(String a, String b);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

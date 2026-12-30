@@ -282,6 +282,22 @@ abstract final class WahlZeichen {
             ..drawOval(Rect.fromCenter(center: Offset(x, y - 1.6), width: 3.9, height: 5.4), sohle)
             ..drawOval(Rect.fromCenter(center: Offset(x, y + 3), width: 3, height: 2.8), sohle);
         }
+      case Handlungsbild.haende:
+        // Zwei Leute nebeneinander: Hier geht es nur gemeinsam.
+        final leute = Paint()..color = farbe;
+        for (final x in const [-3.0, 3.0]) {
+          c
+            ..drawCircle(Offset(x, -2.9), 2.1, leute)
+            ..drawPath(
+              Path()
+                ..moveTo(x - 2.7, 4.6)
+                ..lineTo(x - 2.7, 2.6)
+                ..arcToPoint(Offset(x + 2.7, 2.6), radius: const Radius.circular(2.7))
+                ..lineTo(x + 2.7, 4.6)
+                ..close(),
+              leute,
+            );
+        }
     }
     c.restore();
   }

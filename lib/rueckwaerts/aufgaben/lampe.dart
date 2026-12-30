@@ -155,7 +155,7 @@ class LampePosten extends Posten {
     if (nah.isEmpty) return;
     final ente = aufgabe.dinge[nah.first].was == Kleinkram.ente;
     if (ente) _zittert = 0;
-    funk.klang(ente ? 'ente' : 'murmel', 0.8);
+    funk.klang(ente ? (funk.akte ? 'glocke' : 'ente') : 'murmel', 0.8);
     funk.tu(['heb', nah.first]);
   }
 
@@ -170,6 +170,24 @@ class LampePosten extends Posten {
         c.ball(d.ort, 10, f);
         c.zug(Path()..addArc(Rect.fromCircle(center: d.ort, radius: 5), 0.4, 2.2), 2.4, const Color(0xCCFFFFFF));
         c.kreis(d.ort - const Offset(4, 4), 2.6, const Color(0xFFFFFFFF));
+      case Kleinkram.ente when funk.akte:
+        // Statt einer Ente ein Glöckchen vom Schlitten.
+        c.boden(d.ort + const Offset(3, 9), 26, 0.5, 0.4);
+        c.um(d.ort, (d.farbe - 2) * 0.25, () {
+          c.zug(Path()..addArc(Rect.fromCircle(center: const Offset(0, -13), radius: 4), math.pi * 0.8, math.pi * 1.4), 2.6, const Color(0xFFB07A26));
+          c.flaeche(
+            Path()
+              ..moveTo(-13, 10)
+              ..quadraticBezierTo(-9, 4, -9, -3)
+              ..arcToPoint(const Offset(9, -3), radius: const Radius.circular(9))
+              ..quadraticBezierTo(9, 4, 13, 10)
+              ..close(),
+            const Color(0xFFE9B949),
+          );
+          c.strich(const Offset(-12, 8), const Offset(12, 8), 3, const Color(0xFFB07A26));
+          c.kreis(const Offset(0, 13), 3.4, const Color(0xFF8A5B1C));
+          c.zug(Path()..addArc(const Rect.fromLTRB(-6, -8, 4, 6), math.pi, 1.1), 2.2, const Color(0xAAFFFFFF));
+        });
       case Kleinkram.ente:
         c.um(d.ort, d.farbe - 2.0, () {
           c.oval(const Rect.fromLTRB(-15, -9, 11, 11), const Color(0xFFFFD23F));

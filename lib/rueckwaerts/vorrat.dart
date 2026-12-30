@@ -92,6 +92,10 @@ class Nachtvorrat {
   static DateTime? tagAus(String kennung) => kennung.startsWith('t') ? DateTime.tryParse(kennung.substring(1)) : null;
   static bool istUebung(String kennung) => kennung == 'p';
 
+  /// Eine einzelne Aufgabe mitten in einem langen Kapitel, siehe `lib/vierhaendig/`.
+  static bool istHaende(String kennung) => kennung == 'h';
+  static Nachtplan haende(Art art, int stufe, int saat) => (kennung: 'h', saat: saat, stationen: [code(art, stufe)]);
+
   // --- Texte ------------------------------------------------------------------------
 
   Auftrag auftrag(Nachtplan plan) {
@@ -177,7 +181,11 @@ class Nachtvorrat {
   }
 
   String name(Art art) => _t(((_j['arten']! as _J)[art.name]! as _J)['name']);
-  String anleitung(Art art, int rolle) => _t(((_j['arten']! as _J)[art.name]! as _J)[rolle == 0 ? 'null' : 'eins']);
+  /// Mit [akte] ohne Dinge, die es in alten Fällen noch nicht gab.
+  String anleitung(Art art, int rolle, {bool akte = false}) {
+    final a = (_j['arten']! as _J)[art.name]! as _J, was = rolle == 0 ? 'null' : 'eins';
+    return _t((akte ? a['akte_$was'] : null) ?? a[was]);
+  }
 
   /// Was ein Zuruf heißt. Vom Bord im Foto kommt er zusammengesetzt: `f_3` ist ein Platz.
   String ruf(String kennung) => switch (_worte[kennung]) {
