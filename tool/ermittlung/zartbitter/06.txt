@@ -1302,8 +1302,8 @@ Auf deinem Zettel stehen acht Namen. Hinter Balduin hast du einen Stern gemalt. 
 = There are eight names on your list. You have drawn a star after Balduin's. Truffle has been given a line of his own. Only after Kaspar's there is nothing. You have already put pencil to paper twice.
 Er war nicht am Rad. Er kannte den Weg. Er hatte einen Grund, und der hängt an einem Nagel. Aber am großen Hahn hat ihn niemand gesehen.
 = He wasn't at the wheel. He knew the way. He had a reason, and it is hanging from a nail. But nobody saw him at the big tap.
-Es ist kurz vor fünf. Im Gießsaal ist die Schokolade am Boden fest geworden. Wer darübergegangen ist, der hat vielleicht etwas darin vergessen.
-= It is shortly before five. In the moulding hall the chocolate on the floor has set. Whoever walked across it may have left something behind.
+Es ist kurz vor fünf. Im Gießsaal liegt die Schokolade auf dem Boden wie eine Decke. Jemand hat sie nach dem letzten Schritt darübergezogen. Es wird Zeit, sie anzuheben.
+= It is shortly before five. In the moulding hall the chocolate is lying on the floor like a blanket. Somebody pulled it up after the last step. It is time to lift it.
 
 // ---------------------------------------------------------------- Die anderen in dieser Nacht
 
