@@ -32,6 +32,7 @@ import 'package:mordakte/handgriffe/verteilen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/raeume.dart' show raumbilder;
 import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
+import 'package:mordakte/handgriffe/zeichensprache_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
@@ -350,6 +351,21 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('zeichensprache')) {
+      final s = ZeichenspracheSpiel(szene), grund = '$stufe $saat';
+      expect(s.worte, hasLength(stufe + 1), reason: grund);
+      expect(s.worte.every((x) => zeichenschatz.containsKey(x.id) && x.name.isNotEmpty && x.text.isNotEmpty), isTrue, reason: grund);
+      expect(s.satz.length, const [2, 3, 4, 6, 7][stufe - 1], reason: grund);
+      expect(s.satz.toSet(), hasLength(s.worte.length), reason: 'Jedes Wort kommt vor. $grund');
+      expect(s.formen.length, inInclusiveRange(6, 8), reason: grund);
+      expect([for (final k in ['anfang', 'danach', 'ende']) '${szene[k]}'].any((x) => x.contains('{')), isFalse, reason: grund);
+      for (var i = 0; i < 4000 && !s.fertig; i++) {
+        s
+          ..tipp()
+          ..schritt(0.05, (_) {});
+      }
+      expect((s.fertig, s.fehler), (true, 0), reason: grund);
     }
     var horchen = 0;
     for (final (stufe, saat, szene) in alle('querschnitt')) {

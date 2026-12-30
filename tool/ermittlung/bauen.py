@@ -140,6 +140,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
         if zeichen in '!?' and teil.typ == 'platz' and any(w == 'handgriff' and 'querschnitt' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
+        if zeichen == '!' and teil.typ == 'zeichen' and any(w == 'handgriff' and 'zeichensprache' in t for _, w, t in b.texte):
+            return teil  # was dasteht, wenn man das Wort später selbst sagt
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'nachtragen' in t for _, w, t in b.texte):
             return teil  # was fälschlich dasteht, und was gesagt wird, wenn der Satz ganz ist
         if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
@@ -890,6 +892,19 @@ def handgriff(d, b, felder, kapitel):
                 x['look'] = aus
             szene.setdefault('plaetze', []).append(x)
             continue
+        if t.typ in ('anfang', 'danach', 'falsch', 'ganz', 'zeichen') and szene['handgriff'] == 'zeichensprache':
+            # `+zeichen art=vogel` mit `# ` und dem Wort, darunter, was dasteht, wenn man es nachgemacht hat. `! `: was dasteht, wenn man es am Ende selbst sagt.
+            # `+falsch`: jede Zeile ist eine Antwort auf Zeichen, die nichts heißen.
+            if t.typ == 'zeichen':
+                x = {'id': t.werte['art'], 'name': titel(t)}
+                if zeilen:
+                    x['text'] = zusammen(d, zeilen)
+                if t.worte_text('!'):
+                    x['da'] = zusammen(d, t.worte_text('!'))
+                szene.setdefault('zeichen', []).append(x)
+            else:
+                szene[t.typ] = [zusammen(d, [z]) for z in zeilen] if t.typ == 'falsch' else zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'sauber', 'falsch', 'ganz', 'satz', 'uebrig') and szene['handgriff'] == 'nachtragen':
             # `+satz bild=umschlag wer=elif` mit `# ` und dem halben Satz, darunter, wie er weitergeht (das steht auf dem Fundstück). `? ` davor: was jetzt fälschlich dasteht
             # und weg muss. `! `: was gesagt wird, wenn er ganz ist. `+uebrig bild=kuchenstueck` ist ein Fundstück, das zu keinem Satz gehört.
@@ -1566,6 +1581,11 @@ def handgriff(d, b, felder, kapitel):
         wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
         if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
             raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+    if szene['handgriff'] == 'zeichensprache':
+        dart = (WURZEL / 'lib/handgriffe/zeichensprache_spiel.dart').read_text(encoding='utf-8')
+        kennt, w = set(re.findall(r"^  '(\w+)': \(form:", dart, re.M)), [x['id'] for x in szene.get('zeichen', ())]
+        if not 1 <= len(w) <= 7 or len(set(w)) < len(w) or set(w) - kennt or set(szene.get('satz', w[0] if w else '').split(',')) - set(w):
+            raise Fehler(f'Zeile {b.nr}: `zeichensprache` braucht ein bis sieben verschiedene `+zeichen art=…` aus {", ".join(sorted(kennt))}, und in `$ satz` stehen nur die')
     if szene['handgriff'] == 'querschnitt':
         w = [x for x in szene.get('plaetze', ()) if x.get('wer')]
         if not 3 <= len(w) <= len(szene['plaetze']) <= 8 or len({x['raum'] for x in szene['plaetze']}) != len(szene['plaetze']) or len(szene.get('schilder', w)) != len(w):
