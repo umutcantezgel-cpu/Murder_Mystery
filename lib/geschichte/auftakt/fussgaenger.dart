@@ -35,7 +35,8 @@ class Fussgaenger {
   /// [weg]: wie weit man gegangen ist, [tempo] 0 bis 1, [licht] 0 bis 1 (unter einer Laterne), [zeit] in Sekunden.
   ///
   /// [hand] und [andere]: wohin vordere und hintere Hand greifen (Schulter etwa bei -0,4/-19,8). [inDerHand] malt, was sie
-  /// hält, mit der Hand im Nullpunkt; [amKopf] malt etwas ins Gesicht (Mitte des Kopfs im Nullpunkt). [nickt] neigt den
+  /// hält, mit der Hand im Nullpunkt; [amKopf] malt etwas ins Gesicht (Mitte des Kopfs im Nullpunkt), [hutDafuer] einen
+  /// anderen Hut über das Haar. [nickt] neigt den
   /// Kopf nach vorn, [beugt] den ganzen Oberkörper.
   void male(
     Canvas c, {
@@ -52,6 +53,7 @@ class Fussgaenger {
     void Function(Canvas c)? inDerHand,
     void Function(Canvas c)? inDerAnderen,
     void Function(Canvas c)? amKopf,
+    void Function(Canvas c)? hutDafuer,
   }) {
     final phase = (weg / schritt) % 1, weite = 4.4 * tempo;
     final wippt = -0.45 * tempo * math.sin(phase * 4 * math.pi).abs() - 0.1 * math.sin(zeit * 1.7) * (1 - tempo);
@@ -111,7 +113,7 @@ class Fussgaenger {
       )
       ..restore();
 
-    _kopf(c, ton, licht, nickt, augenZu, ohneHut, amKopf);
+    _kopf(c, ton, licht, nickt, augenZu, ohneHut || hutDafuer != null, amKopf, hutDafuer);
     if (schal) _schalMalen(c, ton, tempo, zeit);
     if (karton) {
       _kartonMalen(c, ton, licht, phase, tempo);
@@ -190,7 +192,7 @@ class Fussgaenger {
       ..restore();
   }
 
-  void _kopf(Canvas c, Color Function(Color) ton, double licht, double nickt, bool augenZu, bool ohneHut, void Function(Canvas c)? amKopf) {
+  void _kopf(Canvas c, Color Function(Color) ton, double licht, double nickt, bool augenZu, bool ohneHut, void Function(Canvas c)? amKopf, void Function(Canvas c)? hutDafuer) {
     final haut = ton(_haut), haar = ton(_haar), hut = ton(_dunkler(_mantel, 0.55));
     c
       ..save()
@@ -297,6 +299,7 @@ class Fussgaenger {
             p,
           );
     }
+    hutDafuer?.call(c);
     c.restore();
   }
 

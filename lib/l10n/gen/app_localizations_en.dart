@@ -23683,4 +23683,43 @@ class LEn extends L {
 
   @override
   String get ankunft_sk_frage => 'Tell me, why exactly am I …';
+
+  @override
+  String get ankunft_ss_einsteigen => 'Get in';
+
+  @override
+  String get ankunft_ss_hinauf => 'Ride up';
+
+  @override
+  String get ankunft_ss_raten => 'Give some advice';
+
+  @override
+  String get ankunft_ss_stuhl => 'Set up the folding chair';
+
+  @override
+  String get ankunft_ss_rat1 => 'Gloves on before you touch the phone.';
+
+  @override
+  String get ankunft_ss_rat2 => 'Nobody eats at a crime scene.';
+
+  @override
+  String get ankunft_ss_rat3 => 'And the footprints stay where they are.';
+
+  @override
+  String get ankunft_ss_dunkel => 'Are you afraid of the dark?';
+
+  @override
+  String get ankunft_af_mappe => 'Open the folder';
+
+  @override
+  String get ankunft_af_preis => 'Tear off the price tag';
+
+  @override
+  String get ankunft_af_still => 'Hold still';
+
+  @override
+  String get ankunft_af_schild => 'Evenrest Gardens';
+
+  @override
+  String get ankunft_af_betrag => '9.90';
 }

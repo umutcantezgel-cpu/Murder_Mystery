@@ -38083,6 +38083,84 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Sagen Sie, warum bin ich eigentlich …'**
   String get ankunft_sk_frage;
+
+  /// No description provided for @ankunft_ss_einsteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einsteigen'**
+  String get ankunft_ss_einsteigen;
+
+  /// No description provided for @ankunft_ss_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinauffahren'**
+  String get ankunft_ss_hinauf;
+
+  /// No description provided for @ankunft_ss_raten.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Rat geben'**
+  String get ankunft_ss_raten;
+
+  /// No description provided for @ankunft_ss_stuhl.
+  ///
+  /// In de, this message translates to:
+  /// **'Klappstuhl aufstellen'**
+  String get ankunft_ss_stuhl;
+
+  /// No description provided for @ankunft_ss_rat1.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Hörer nur mit Handschuhen anfassen.'**
+  String get ankunft_ss_rat1;
+
+  /// No description provided for @ankunft_ss_rat2.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Tatort wird nicht gegessen.'**
+  String get ankunft_ss_rat2;
+
+  /// No description provided for @ankunft_ss_rat3.
+  ///
+  /// In de, this message translates to:
+  /// **'Und die Fußspuren bleiben liegen.'**
+  String get ankunft_ss_rat3;
+
+  /// No description provided for @ankunft_ss_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Haben Sie Angst im Dunkeln?'**
+  String get ankunft_ss_dunkel;
+
+  /// No description provided for @ankunft_af_mappe.
+  ///
+  /// In de, this message translates to:
+  /// **'Mappe aufschlagen'**
+  String get ankunft_af_mappe;
+
+  /// No description provided for @ankunft_af_preis.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisschild abmachen'**
+  String get ankunft_af_preis;
+
+  /// No description provided for @ankunft_af_still.
+  ///
+  /// In de, this message translates to:
+  /// **'Stillhalten'**
+  String get ankunft_af_still;
+
+  /// No description provided for @ankunft_af_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Abendfrieden'**
+  String get ankunft_af_schild;
+
+  /// No description provided for @ankunft_af_betrag.
+  ///
+  /// In de, this message translates to:
+  /// **'9,90'**
+  String get ankunft_af_betrag;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

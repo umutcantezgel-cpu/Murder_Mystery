@@ -23747,4 +23747,43 @@ class LDe extends L {
 
   @override
   String get ankunft_sk_frage => 'Sagen Sie, warum bin ich eigentlich …';
+
+  @override
+  String get ankunft_ss_einsteigen => 'Einsteigen';
+
+  @override
+  String get ankunft_ss_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_ss_raten => 'Einen Rat geben';
+
+  @override
+  String get ankunft_ss_stuhl => 'Klappstuhl aufstellen';
+
+  @override
+  String get ankunft_ss_rat1 => 'Den Hörer nur mit Handschuhen anfassen.';
+
+  @override
+  String get ankunft_ss_rat2 => 'Am Tatort wird nicht gegessen.';
+
+  @override
+  String get ankunft_ss_rat3 => 'Und die Fußspuren bleiben liegen.';
+
+  @override
+  String get ankunft_ss_dunkel => 'Haben Sie Angst im Dunkeln?';
+
+  @override
+  String get ankunft_af_mappe => 'Mappe aufschlagen';
+
+  @override
+  String get ankunft_af_preis => 'Preisschild abmachen';
+
+  @override
+  String get ankunft_af_still => 'Stillhalten';
+
+  @override
+  String get ankunft_af_schild => 'Abendfrieden';
+
+  @override
+  String get ankunft_af_betrag => '9,90';
 }

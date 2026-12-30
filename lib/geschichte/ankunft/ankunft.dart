@@ -11,11 +11,13 @@ import '../../klang/kapitelstimme.dart';
 import '../../klang/spielmusik.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
+import 'abendfrieden.dart';
 import 'blue_palm.dart';
 import 'gewoelbe.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
 import 'schlosskeller.dart';
+import 'sendeschluss.dart';
 import 'siegel.dart';
 import 'stand.dart';
 
@@ -40,6 +42,8 @@ class Ankunft extends StatefulWidget {
     'blue_palm_01': AnkunftBluePalm.new,
     'schlosskeller_01': AnkunftSchlosskeller.new,
     'gewoelbe_01': AnkunftGewoelbe.new,
+    'sendeschluss_01': AnkunftSendeschluss.new,
+    'abendfrieden_01': AnkunftAbendfrieden.new,
   };
 
   /// Das Bild zu diesem Kapitel, wenn es eins gibt. Ohne Bewegung oder mit Bildschirmleser liest man den Vorspann wie sonst.

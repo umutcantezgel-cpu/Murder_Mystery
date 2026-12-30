@@ -15680,5 +15680,18 @@
   "ankunft_sk_hut": "Hut abbürsten",
   "ankunft_sk_teller": "Noch ein Teller",
   "ankunft_sk_fragen": "Endlich fragen",
-  "ankunft_sk_frage": "Sagen Sie, warum bin ich eigentlich …"
+  "ankunft_sk_frage": "Sagen Sie, warum bin ich eigentlich …",
+  "ankunft_ss_einsteigen": "Einsteigen",
+  "ankunft_ss_hinauf": "Hinauffahren",
+  "ankunft_ss_raten": "Einen Rat geben",
+  "ankunft_ss_stuhl": "Klappstuhl aufstellen",
+  "ankunft_ss_rat1": "Den Hörer nur mit Handschuhen anfassen.",
+  "ankunft_ss_rat2": "Am Tatort wird nicht gegessen.",
+  "ankunft_ss_rat3": "Und die Fußspuren bleiben liegen.",
+  "ankunft_ss_dunkel": "Haben Sie Angst im Dunkeln?",
+  "ankunft_af_mappe": "Mappe aufschlagen",
+  "ankunft_af_preis": "Preisschild abmachen",
+  "ankunft_af_still": "Stillhalten",
+  "ankunft_af_schild": "Abendfrieden",
+  "ankunft_af_betrag": "9,90"
 }

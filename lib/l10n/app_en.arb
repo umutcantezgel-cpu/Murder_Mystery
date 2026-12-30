@@ -8187,5 +8187,18 @@
   "ankunft_sk_hut": "Brush the hat",
   "ankunft_sk_teller": "One more plate",
   "ankunft_sk_fragen": "Finally ask",
-  "ankunft_sk_frage": "Tell me, why exactly am I …"
+  "ankunft_sk_frage": "Tell me, why exactly am I …",
+  "ankunft_ss_einsteigen": "Get in",
+  "ankunft_ss_hinauf": "Ride up",
+  "ankunft_ss_raten": "Give some advice",
+  "ankunft_ss_stuhl": "Set up the folding chair",
+  "ankunft_ss_rat1": "Gloves on before you touch the phone.",
+  "ankunft_ss_rat2": "Nobody eats at a crime scene.",
+  "ankunft_ss_rat3": "And the footprints stay where they are.",
+  "ankunft_ss_dunkel": "Are you afraid of the dark?",
+  "ankunft_af_mappe": "Open the folder",
+  "ankunft_af_preis": "Tear off the price tag",
+  "ankunft_af_still": "Hold still",
+  "ankunft_af_schild": "Evenrest Gardens",
+  "ankunft_af_betrag": "9.90"
 }
