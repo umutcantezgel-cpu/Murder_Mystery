@@ -57,7 +57,7 @@ class Tischseite extends StatelessWidget {
         if (rollt && MRahmen.doppelseite(context))
           MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, child: _Mittig(kopf: kopf, child: child))
         else
-          MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, scroll: rollt, buehne: buehne, kopf: kopf, child: child),
+          MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, scroll: rollt, buehne: buehne, kopf: kopf, neben: 44, child: child),
         Positioned(top: MediaQuery.paddingOf(context).top + 8, right: 12, child: ZuKnopf(onZu: onZu)),
       ],
     ),
