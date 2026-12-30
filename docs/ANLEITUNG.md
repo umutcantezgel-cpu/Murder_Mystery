@@ -130,8 +130,8 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Die Stammrunde**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
-  falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
+- **Partyspiele**: **Die Stammrunde**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
+  Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
 Zeit habt und worauf ihr Lust habt. Dann legt sie drei Eintrittskarten hin. Reißt eine an der Lochreihe ab, und das Spiel
@@ -364,6 +364,16 @@ jeder Übergabe hängt etwas Neues daran.
 - **Was wir vorhaben:** 24 Dinge, die ihr zusammen schaffen könnt. Jedes bringt etwas ins Zimmer.
 - **Wer dazugehört:** Unter jedem Gesicht hängen Türschilder, zum Beispiel für die beste Spürnase. Sie wandern weiter.
 - **Etwas anderes gespielt:** Auch Spiele aus dem eigenen Schrank kommen ins Buch.
+
+**Der Butler war’s!:** Eine Glocke klingelt, ein Wort erscheint, und du hast ungefähr fünf Sekunden: Tee einschenken, Haube auf
+die Torte, bloß nicht lachen. Dann klingelt es im nächsten Zimmer, und es wird immer schneller.
+
+- Du hast vier weiße Handschuhe. Geht etwas daneben, bekommt einer einen Fleck. Sind alle fleckig, ist Schluss.
+- **Zwölf Abende** erzählen eine Geschichte, am Ende jedes Abends wartet eine größere Aufgabe. Dazu gibt es den **Dienst des
+  Tages**, **Überstunden** ohne Ende und den **Übungsraum**.
+- **Reihum** geht das Gerät nach jeder Klingel weiter, für zwei bis acht Leute. Beim **Duell** legt ihr es zwischen euch oder
+  setzt euch zu zweit an eine Tastatur.
+- Zu schnell? **Gemächlicher Dienst** auf der Startseite des Spiels macht alles langsamer.
 
 **Vogelfrei:** Eine Person ist die Elster und fährt heimlich durch Europa, alle anderen suchen sie auf derselben Karte. Für
 zwei bis sechs Leute, an einem Gerät oder jeder am eigenen, und allein auf beiden Seiten.

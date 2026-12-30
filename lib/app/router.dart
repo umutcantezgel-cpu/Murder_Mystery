@@ -42,6 +42,7 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../klang/spielmusik.dart';
 import '../elstern/elstern_seite.dart';
+import '../butler/butler_seite.dart';
 import '../vogelfrei/runde_seite.dart';
 import '../vogelfrei/vogelfrei_seite.dart';
 import '../passagiere/passagiere_seite.dart';
@@ -176,6 +177,7 @@ abstract final class Routes {
   static const gesucht = '/gesucht';
   static const passagiere = '/passagiere';
   static const elstern = '/elstern';
+  static const butler = '/butler';
   static const vogelfrei = '/vogelfrei';
   static const vogelfreirunde = '/vogelfrei/runde';
   static const vogelfreiTreffen = '/gemeinsam?ziel=${RundenKapitel.vogelfrei}';
@@ -405,6 +407,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.bunterabendReihum, pageBuilder: (c, s) => _fade(c, s, BunterabendReihumSeite(leute: _leute(s)))),
     GoRoute(path: Routes.stammrunde, pageBuilder: (c, s) => _fade(c, s, StammrundeSeite(zurueck: _woher(s), spiel: s.uri.queryParameters['spiel']))),
+    GoRoute(
+      path: Routes.butler,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'], duell = s.uri.queryParameters['duell'] == '1';
+        return _fade(c, s, ButlerSeite(key: ValueKey((tag, duell)), zurueck: _woher(s), heute: _leute(s), duell: duell, tag: tag == null ? null : (Nachtkalender.lies(tag) ?? Nachtkalender.heute)));
+      },
+    ),
     GoRoute(
       path: Routes.vogelfrei,
       pageBuilder: (c, s) {

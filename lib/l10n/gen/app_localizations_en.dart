@@ -19667,8 +19667,7 @@ class LEn extends L {
   String get abzeichen_regal => 'Right Across the Shelf';
 
   @override
-  String get abzeichen_regal_text =>
-      'Play each of the eight table games at least once.';
+  String get abzeichen_regal_text => 'Play eight different table games.';
 
   @override
   String get abzeichen_stammplatz => 'Regular Seat';
@@ -24544,4 +24543,338 @@ class LEn extends L {
 
   @override
   String get auftakt_ueberspringen => 'Skip';
+
+  @override
+  String get but_titel => 'The Butler Did It!';
+
+  @override
+  String get but_unter =>
+      'A bell rings, the whole house is waiting, and you have five seconds.';
+
+  @override
+  String get but_1 => 'A bell rings, a word appears, and you do it at once.';
+
+  @override
+  String get but_2 =>
+      'You have four white gloves. Whenever something goes wrong, one of them gets a stain.';
+
+  @override
+  String get but_3 =>
+      'It gets faster and faster. At the end the main course is waiting.';
+
+  @override
+  String get but_abende => 'Twelve evenings';
+
+  @override
+  String but_abende_text(int n, int von) {
+    return '$n of $von evenings served';
+  }
+
+  @override
+  String get but_abende_unter =>
+      'In every house something disappears. And of course the butler did it.';
+
+  @override
+  String get but_erster => 'To the trial shift';
+
+  @override
+  String get but_naechster => 'To the next evening';
+
+  @override
+  String but_abend_nr(int n) {
+    return 'Evening $n';
+  }
+
+  @override
+  String get but_abend_zu => 'This house has not rung yet.';
+
+  @override
+  String get but_tag => 'Shift of the day';
+
+  @override
+  String get but_tag_text => 'Today the same bells ring everywhere.';
+
+  @override
+  String get but_tag_fertig => 'You have served for today.';
+
+  @override
+  String get but_ohneende => 'Overtime';
+
+  @override
+  String get but_ohneende_text => 'No end, until every glove is stained.';
+
+  @override
+  String but_ohneende_rekord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bells',
+      one: 'one bell',
+    );
+    return 'Your record: $_temp0';
+  }
+
+  @override
+  String get but_uebung => 'Practice room';
+
+  @override
+  String but_uebung_text(int n, int von) {
+    return '$n of $von tasks mastered';
+  }
+
+  @override
+  String get but_uebung_unter =>
+      'One task, over and over. Three mistakes are allowed.';
+
+  @override
+  String but_reihe(int n) {
+    return 'Best run: $n';
+  }
+
+  @override
+  String get but_nie => 'Not mastered yet';
+
+  @override
+  String get but_unbekannt => 'Has not rung yet';
+
+  @override
+  String get but_reihum => 'Pass it round';
+
+  @override
+  String get but_reihum_text =>
+      'Two to eight people, one device, and the bells keep getting faster.';
+
+  @override
+  String get but_reihum_unter =>
+      'Whoever is up has a few seconds. Then pass it on quickly. Three stains and you are out.';
+
+  @override
+  String get but_duell => 'Duel';
+
+  @override
+  String get but_duell_text =>
+      'Two people, one device, the same task at the same time.';
+
+  @override
+  String get but_duell_unter =>
+      'Doing it earns one point, doing it faster earns two. First to ten wins.';
+
+  @override
+  String get but_duell_tisch =>
+      'Lay the device between you. The person opposite plays on the upper half.';
+
+  @override
+  String get but_duell_tasten =>
+      'Left: W, A, S, D and space. Right: arrows and Enter.';
+
+  @override
+  String get but_gemaechlich => 'Leisurely service';
+
+  @override
+  String get but_gemaechlich_text =>
+      'Everything runs slower. You still earn stars.';
+
+  @override
+  String get but_pause => 'Short break';
+
+  @override
+  String get but_pause_text => 'The bells are holding still.';
+
+  @override
+  String get but_weiter => 'Continue';
+
+  @override
+  String get but_feierabend => 'Call it a night';
+
+  @override
+  String but_zahl(int n, int von) {
+    return 'Bell $n of $von';
+  }
+
+  @override
+  String but_klingel(int n) {
+    return 'Bell $n';
+  }
+
+  @override
+  String get but_schneller => 'Faster!';
+
+  @override
+  String get but_an_die_glocken => 'To the bells';
+
+  @override
+  String but_vermisst(String ding) {
+    return 'Missing: $ding';
+  }
+
+  @override
+  String get but_nochmal => 'Once more';
+
+  @override
+  String get but_hilfe => 'Someone quietly tidies up';
+
+  @override
+  String get but_hilfe_text => 'The story goes on, but this earns no stars.';
+
+  @override
+  String get but_rekord_neu => 'New record!';
+
+  @override
+  String but_geschafft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bells answered',
+      one: 'One bell answered',
+      zero: 'No bells answered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String but_flecken(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stains',
+      one: 'One stain',
+      zero: 'Not a single stain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_zeugnis => 'Letter of reference';
+
+  @override
+  String but_zeugnis_agentur(String name) {
+    return '$name’s Agency';
+  }
+
+  @override
+  String get but_zeugnis_motto => 'Composure, even when the roof is on fire';
+
+  @override
+  String but_zeugnis_kopf(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Has served at $n bells in our employ.',
+      one: 'Has served at one bell in our employ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_klartext => 'In plain words:';
+
+  @override
+  String get but_teilen => 'Send the letter';
+
+  @override
+  String get but_teilen_text =>
+      'My letter of reference as a butler. What does yours say?';
+
+  @override
+  String but_teilen_tag(String tag, String sterne) {
+    return 'Shift of the day, $tag: $sterne And you?';
+  }
+
+  @override
+  String but_dran(String name) {
+    return '$name, the bell!';
+  }
+
+  @override
+  String get but_nehmen => 'Tap as soon as you have the device';
+
+  @override
+  String but_raus(String name) {
+    return '$name has run out of gloves';
+  }
+
+  @override
+  String but_sieger(String name) {
+    return '$name keeps a clean pair of gloves';
+  }
+
+  @override
+  String get but_sieger_text => 'Everyone else helps with the washing up.';
+
+  @override
+  String but_punkte(int a, int b) {
+    return '$a to $b';
+  }
+
+  @override
+  String get but_beide => 'Both just as fast';
+
+  @override
+  String get but_du_schneller => 'Faster! Two points';
+
+  @override
+  String get but_du_auch => 'Done, one point';
+
+  @override
+  String get but_du_nicht => 'Missed';
+
+  @override
+  String but_duell_sieg(String name) {
+    return '$name wins the duel';
+  }
+
+  @override
+  String get but_revanche => 'Rematch';
+
+  @override
+  String get but_schluss => 'Read the ending again';
+
+  @override
+  String get but_wer => 'Who is playing?';
+
+  @override
+  String get but_zeile =>
+      'A bell rings, you have five seconds, and then it rings again. Forty-two tiny tasks, coming faster and faster.';
+
+  @override
+  String get but_marke => 'Alone, as a pair or up to eight people';
+
+  @override
+  String get but_hin => 'The bell is ringing';
+
+  @override
+  String but_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n shifts',
+      one: 'One shift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_tag_schein =>
+      'Twelve tasks and a main course. Today the same bells ring everywhere.';
+
+  @override
+  String get abzeichen_haltung => 'Composure!';
+
+  @override
+  String get abzeichen_haltung_text =>
+      'Serve on all twelve evenings of “The Butler Did It!”.';
+
+  @override
+  String get abzeichen_weste => 'Spotless';
+
+  @override
+  String get abzeichen_weste_text =>
+      'Finish six evenings of “The Butler Did It!” without a single stain.';
+
+  @override
+  String get abzeichen_dauerklingeln => 'Forever Ringing';
+
+  @override
+  String get abzeichen_dauerklingeln_text =>
+      'Answer forty bells in one shift of overtime.';
 }

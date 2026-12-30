@@ -13,6 +13,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/butler/ablaeufe.dart';
+import 'package:mordakte/butler/buehne.dart';
+import 'package:mordakte/butler/dienst.dart';
+import 'package:mordakte/butler/spielwerk.dart' as butler show Akt, Spielwerk;
+import 'package:mordakte/butler/vorrat.dart' show Butlervorrat;
 import 'package:mordakte/alibi/alibi_seite.dart';
 import 'package:mordakte/alibi/spiel.dart';
 import 'package:mordakte/alibi/vorrat.dart';
@@ -440,6 +445,15 @@ void main() {
         if (!await spiel.schritt()) await spiel.warte(4);
       }
       await w.laufe(const Duration(seconds: 2));
+    });
+    // Die Katze schleicht sich an die Torte, und die Kerze brennt.
+    motiv('butler', (w) async {
+      final vorrat = (await w.t.runAsync(() => Butlervorrat.laden(sprache)))!;
+      final werk = butler.Spielwerk(Dienstlauf(Dienst(Dienstplan.uebung('katze', 5)), vorrat, lookupL(Locale(sprache)), kennt: (_) => true));
+      await w.zeige(AkteThema(akte: 'butler', child: Butlerbuehne(werk: werk, onEnde: () {}, onRaus: () {})));
+      while (werk.akt != butler.Akt.spiel || werk.t < 1.5) {
+        await w.laufe(const Duration(milliseconds: 60));
+      }
     });
     // Der frische Steckbrief der Klinkenputzer.
     motiv('gesucht', (w) async {
