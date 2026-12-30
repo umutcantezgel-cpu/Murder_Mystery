@@ -125,7 +125,7 @@ class AnkunftTauwetter extends Ankunftsbild {
     if (geht > 0) {
       for (var i = 0; i < 3; i++) {
         final v = (t * 0.5 + i / 3) % 1;
-        schreibe(c, l.ankunft_g15_psst, Offset(wx - 13 - 9 * v, -24 - 6 * v + 2 * math.sin(i * 2.0)), gross: 2.6 + 0.8 * v, farbe: const Color(0xFF2B3050), alpha: (1 - v) * geht);
+        schreibe(c, l.ankunft_g15_psst, Offset(wx - 12 - 12 * v, -23 - 11 * v), gross: 2.6 + 0.8 * v, farbe: const Color(0xFF2B3050), alpha: (1 - v) * geht);
       }
     }
     c.drawPath(Path()..moveTo(-1, 0.6)..quadraticBezierTo(wx - 24, -7, wx - 9, -4.6)..quadraticBezierTo(wx, -3.6, wx + 10, -5)..quadraticBezierTo(wx + 26, -8, b.breit + 1, -2)..lineTo(b.breit + 1, 44)..lineTo(-1, 44)..close(), Paint()..color = const Color(0xFFDCE6F4));
@@ -300,19 +300,19 @@ class AnkunftTauwetter extends Ankunftsbild {
         ..drawCircle(Offset(m + 14.4, -30), 3, Paint()..color = const Color(0xFF3F5686))
         ..drawCircle(Offset(m + 14.4, -30), 3, strich(const Color(0xFFF7F0DF), 0.4));
       schreibe(c, '5', Offset(m + 14.4, -30), gross: 3.6, farbe: const Color(0xFFF7F0DF), stil: _titel);
-      final so = Offset(m, -43.6), wackelt = 0.05 * n * math.sin(a.seit * 11) * math.max(0, 1 - a.seit * 0.8);
+      final wackelt = 0.05 * n * math.sin(a.seit * 11) * math.max(0, 1 - a.seit * 0.8);
       c
         ..save()
-        ..translate(so.dx, so.dy - 5)
+        ..translate(m, -32.6)
         ..rotate(-0.03 + wackelt)
-        ..translate(0, 5)
-        ..drawRect(const Rect.fromLTRB(-15.4, -5, 16.6, 6.2), Paint()..color = const Color(0x55000000))
-        ..drawRect(const Rect.fromLTRB(-16, -5.6, 16, 5.6), Paint()..color = const Color(0xFFB9934E))
-        ..drawRect(const Rect.fromLTRB(-15, -4.6, 15, 4.6), strich(const Color(0xFF7A5A28), 0.4));
-      for (final e in const [Offset(-14, -3.8), Offset(14, -3.8), Offset(-14, 3.8), Offset(14, 3.8)]) {
-        c.drawCircle(e, 0.5, Paint()..color = const Color(0xFF5E431C));
+        ..translate(0, 6)
+        ..drawRect(const Rect.fromLTRB(-7.8, -5.6, 8.6, 7), Paint()..color = const Color(0x55000000))
+        ..drawRect(const Rect.fromLTRB(-8.2, -6.2, 8.2, 6.2), Paint()..color = const Color(0xFFC79F55))
+        ..drawRect(const Rect.fromLTRB(-7.5, -5.5, 7.5, 5.5), strich(const Color(0xFF7A5A28), 0.35));
+      for (final e in const [Offset(-6.7, -4.7), Offset(6.7, -4.7), Offset(-6.7, 4.7), Offset(6.7, 4.7)]) {
+        c.drawCircle(e, 0.4, Paint()..color = const Color(0xFF5E431C));
       }
-      schreibe(c, zitat(_schild), Offset.zero, gross: 3.1, farbe: const Color(0xFF3A2A14), stil: _titel, breite: 27);
+      schreibe(c, zitat(_schild).replaceFirst('. ', '.\n'), Offset.zero, gross: 3, farbe: const Color(0xFF3A2A14), stil: _titel, breite: 15);
       c.restore();
       // Der Schnee auf dem Vordach hat auf diesen Tag gewartet.
       final dy = -b.hoch * (schmal ? 0.82 : 0.9) / (schmal ? 1 : 1.16);

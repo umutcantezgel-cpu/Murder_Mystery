@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../butler/ablaeufe.dart' show neuesBrett, glockeFuer;
 import '../../butler/aufgabe.dart';
 import '../../butler/buehne.dart';
+import '../../butler/klaenge.dart' show Butlermusik;
 import '../../butler/spielwerk.dart';
 import '../../butler/vorrat.dart';
 import '../../butler/werk.dart';
@@ -115,5 +116,8 @@ class ButlernummerState extends State<Butlernummer> {
   }
 
   @override
-  Widget build(BuildContext context) => Butlerbuehne(werk: werk!, onEnde: () => widget.onFertig(lauf!), onRaus: widget.onRaus);
+  Widget build(BuildContext context) => Butlermusik(
+    musik: werk!.musik,
+    child: Butlerbuehne(werk: werk!, onEnde: () => widget.onFertig(lauf!), onRaus: widget.onRaus),
+  );
 }
