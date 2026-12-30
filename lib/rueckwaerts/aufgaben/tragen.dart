@@ -207,7 +207,21 @@ class TragenPosten extends Posten {
     });
     // Wovon man selbst nichts sieht, liegt im Dunkeln.
     if (rolle == 1) {
-      c.verlauf(Rect.fromLTRB(ganz.left, _boden - 46, 214, ganz.bottom), const [Color(0x000B1026), Color(0xF20B1026), Color(0xFF0B1026)]);
+      // Nach rechts läuft es in schmalen Streifen aus, das spart eine eigene Ebene.
+      void dunkel(double links, double rechts, double stark) {
+        final r = Rect.fromLTRB(links, _boden - 70, rechts, ganz.bottom);
+        c.drawRect(
+          r,
+          Paint()
+            ..isAntiAlias = false
+            ..shader = Gradient.linear(r.topCenter, r.bottomCenter, [Nacht.tief.withValues(alpha: 0), Nacht.tief.withValues(alpha: 0.96 * stark), Nacht.tief.withValues(alpha: stark)], [0, 58 / r.height, 1]),
+        );
+      }
+
+      dunkel(ganz.left, 190, 1);
+      for (var i = 0; i < 16; i++) {
+        dunkel(190 + i * 7, 197 + i * 7, 1 - (i + 1) / 17);
+      }
     } else {
       final r = Rect.fromLTRB(Tragen.vorn + 58, ganz.top, ganz.right, ganz.bottom);
       c.verlauf(r, const [Color(0x000B1026), Color(0xF20B1026)], quer: true);
