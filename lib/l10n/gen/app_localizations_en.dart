@@ -29727,4 +29727,26 @@ class LEn extends L {
 
   @override
   String get saal_abbauen_nein => 'Keep it up';
+
+  @override
+  String get handgriff_schlupfloch_auftrag =>
+      'Every rule has a hole somewhere. Throw the item through it.';
+
+  @override
+  String get handgriff_schlupfloch_anfang =>
+      'Leaf through the book and drag the item onto a sentence that allows it.';
+
+  @override
+  String get handgriff_schlupfloch_verboten =>
+      'This is exactly where it says it’s forbidden.';
+
+  @override
+  String get handgriff_schlupfloch_dicht => 'This sentence is watertight.';
+
+  @override
+  String get handgriff_schlupfloch_tipp1 =>
+      'There’s a rather thin spot on this page.';
+
+  @override
+  String get handgriff_schlupfloch_tipp2 => 'Right there. Throw it!';
 }

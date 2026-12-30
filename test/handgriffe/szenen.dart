@@ -1404,6 +1404,54 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const schlupflochSzene = <String, Object?>{
+  'handgriff': 'schlupfloch',
+  'id': 'schlupfloch',
+  'titel': 'Drei Fälle für Band zwei',
+  'wer': 'bodkin',
+  'band': 'Band zwei',
+  'verboten': 'Genau hier steht, dass es verboten ist.',
+  'nein': [
+    {'text': 'Dieser Satz ist dicht.'},
+    {'text': 'Da kommt nichts durch.'},
+  ],
+  'sachen': [
+    {'id': 'socken', 'bild': 'socken', 'name': 'Elf Paar Socken', 'vorher': 'Ein Paar zu viel', 'nachher': 'Gehört zu den Füßen', 'sagt': 'Elf Paar Socken. Erlaubt sind zehn.', 'gut': 'Ein Paar trägt er.'},
+    {'id': 'soldat', 'bild': 'zinnsoldat', 'name': 'Ein Zinnsoldat', 'vorher': 'Spielzeug', 'nachher': 'Besucher', 'sagt': 'Ein Zinnsoldat. Spielzeug ist verboten.', 'gut': 'Er steht stramm.'},
+    {'id': 'apfel', 'bild': 'apfel', 'name': 'Ein polierter Apfel', 'vorher': 'Speise', 'nachher': 'Arznei', 'sagt': 'Speisen gibt es nur aus der Küche.', 'gut': 'Einen am Tag.'},
+  ],
+  'seiten': [
+    {
+      'titel': 'Besuch',
+      'saetze': [
+        {'text': 'Besuch kommt am ersten Sonntag im Monat.'},
+        {'text': '|Angehörige des Heeres| dürfen jederzeit herein.', 'fuer': 'soldat'},
+      ],
+    },
+    {
+      'titel': 'Krankheit',
+      'saetze': [
+        {'text': '|Was verordnet ist|, darf der Kranke behalten.', 'fuer': 'apfel'},
+        {'text': 'Geniest wird nach links.'},
+      ],
+    },
+    {
+      'titel': 'Speisen und Spiel',
+      'saetze': [
+        {'text': 'Speisen gibt es nur aus der Küche.', 'gegen': 'apfel'},
+        {'text': 'Spielzeug ist verboten.', 'gegen': 'soldat'},
+      ],
+    },
+    {
+      'titel': 'Wäsche',
+      'saetze': [
+        {'text': 'In den Koffer gehören höchstens zehn Paar Socken.', 'gegen': 'socken'},
+        {'text': '|Was jemand anhat|, wird nicht gezählt.', 'fuer': 'socken'},
+      ],
+    },
+  ],
+};
+
 const sprechstundeSzene = <String, Object?>{
   'handgriff': 'sprechstunde',
   'id': 'sprechstunde',

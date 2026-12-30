@@ -19553,5 +19553,29 @@
   "saal_abbauen_nein": "Stehen lassen",
   "@saal_abbauen_nein": {
     "placeholders": {}
+  },
+  "handgriff_schlupfloch_auftrag": "Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.",
+  "@handgriff_schlupfloch_auftrag": {
+    "description": "Auftrag: für jedes Stück den Satz finden, der es durchlässt"
+  },
+  "handgriff_schlupfloch_anfang": "Blättere durch das Buch, und zieh das Stück auf einen Satz, der es erlaubt.",
+  "@handgriff_schlupfloch_anfang": {
+    "description": "Erste Hilfe"
+  },
+  "handgriff_schlupfloch_verboten": "Genau hier steht, dass es verboten ist.",
+  "@handgriff_schlupfloch_verboten": {
+    "description": "Auf den Satz geworfen, der das Stück verbietet"
+  },
+  "handgriff_schlupfloch_dicht": "Dieser Satz hält dicht.",
+  "@handgriff_schlupfloch_dicht": {
+    "description": "Das Stück prallt von einem Satz ab"
+  },
+  "handgriff_schlupfloch_tipp1": "Auf dieser Seite ist eine Stelle ziemlich dünn.",
+  "@handgriff_schlupfloch_tipp1": {
+    "description": "Tipp: die richtige Seite ist aufgeschlagen"
+  },
+  "handgriff_schlupfloch_tipp2": "Genau dort. Wirf!",
+  "@handgriff_schlupfloch_tipp2": {
+    "description": "Tipp: der richtige Satz leuchtet"
   }
 }

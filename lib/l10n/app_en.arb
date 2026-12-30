@@ -9864,5 +9864,11 @@
   "saal_abbauen_alle": "That ends the evening on the phones as well.",
   "saal_abbauen_weiter": "The phones carry on without the stage.",
   "saal_abbauen_ja": "Take it down",
-  "saal_abbauen_nein": "Keep it up"
+  "saal_abbauen_nein": "Keep it up",
+  "handgriff_schlupfloch_auftrag": "Every rule has a hole somewhere. Throw the item through it.",
+  "handgriff_schlupfloch_anfang": "Leaf through the book and drag the item onto a sentence that allows it.",
+  "handgriff_schlupfloch_verboten": "This is exactly where it says it’s forbidden.",
+  "handgriff_schlupfloch_dicht": "This sentence is watertight.",
+  "handgriff_schlupfloch_tipp1": "There’s a rather thin spot on this page.",
+  "handgriff_schlupfloch_tipp2": "Right there. Throw it!"
 }

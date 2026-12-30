@@ -1181,6 +1181,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "schlupfloch": {
+   "name": [
+    "Das Loch in der Vorschrift",
+    "The loophole"
+   ],
+   "text": [
+    "Ein strenger Wachdienst, ein dickes Buch und lauter Sachen, die nicht hereindürfen. Finde für jedes Stück den Satz, der es doch erlaubt, und wirf es hindurch.",
+    "A strict guard, a fat book and a pile of things that aren’t allowed in. For each of them, find the sentence that allows it after all, and throw it through."
+   ],
+   "was": "zinnsoldat",
+   "farbe": "2F4A5C"
+  },
   "sprechstunde": {
    "name": [
     "Der Nächste, bitte",
@@ -11957,6 +11969,933 @@
      ]
     }
    }
+  },
+  "schlupfloch": {
+   "leute": [
+    {
+     "name": "Alma",
+     "coat": "#7a3f4e",
+     "skin": "#f0cdb4",
+     "hair": "#c98a3c",
+     "hat": "none",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Bruno",
+     "coat": "#3e5f6b",
+     "skin": "#8a5a3c",
+     "hair": "#1d1512",
+     "hat": "none",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Coco",
+     "coat": "#d08a3a",
+     "skin": "#d9a47e",
+     "hair": "#2a1a14",
+     "hat": "beret",
+     "headColor": "#3e6f73",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Dietz",
+     "coat": "#5b5148",
+     "skin": "#f0c7a8",
+     "hair": "#9a9a9a",
+     "hat": "bowler",
+     "build": "small",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Schnurrbart"
+    },
+    {
+     "name": "Edda",
+     "coat": "#6b7f45",
+     "skin": "#efc9ab",
+     "hair": "#d9d3c8",
+     "hat": "bun",
+     "build": "small",
+     "outfit": "dress",
+     "gender": "w",
+     "feature": "Brille"
+    },
+    {
+     "name": "Falk",
+     "coat": "#2f4a6b",
+     "skin": "#e6bd9c",
+     "hair": "#b5522b",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Vollbart"
+    },
+    {
+     "name": "Greta",
+     "coat": "#8a4a8a",
+     "skin": "#c98f6b",
+     "hair": "#3b2a20",
+     "hat": "cloche",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Holm",
+     "coat": "#a0522d",
+     "skin": "#e3b493",
+     "hair": "#6b5442",
+     "hat": "cap",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Ida",
+     "coat": "#c25a6a",
+     "skin": "#5e3b26",
+     "hair": "#1b1212",
+     "hat": "bun",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Jupp",
+     "coat": "#4b5d52",
+     "skin": "#e8c9b0",
+     "hair": "#d9d3c8",
+     "hat": "fedora",
+     "build": "normal",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Brille"
+    },
+    {
+     "name": "Kira",
+     "coat": "#3a7a6a",
+     "skin": "#e0b89a",
+     "hair": "#7a2f22",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "w",
+     "feature": "Sommersprossen"
+    },
+    {
+     "name": "Ludo",
+     "coat": "#c9a23c",
+     "skin": "#d9aa83",
+     "hair": "#2b1d16",
+     "hat": "none",
+     "build": "slim",
+     "outfit": "suit",
+     "gender": "m"
+    }
+   ],
+   "titel": [
+    [
+     "Streng nach Vorschrift",
+     "Strictly by the book"
+    ],
+    [
+     "Das steht da nicht",
+     "It doesn’t say that"
+    ],
+    [
+     "Ein Loch im Gesetz",
+     "A hole in the law"
+    ],
+    [
+     "Ausnahmsweise erlaubt",
+     "Allowed, just this once"
+    ],
+    [
+     "Kleingedrucktes",
+     "Small print"
+    ]
+   ],
+   "auftrag": [
+    "Wirf jedes Stück durch den Satz, der es erlaubt.",
+    "Throw each item through the sentence that allows it."
+   ],
+   "hilfen": [
+    [
+     "Frag dich nicht, was es ist. Frag dich, was es sonst noch sein könnte.",
+     "Don’t ask what it is. Ask what else it could be."
+    ],
+    [
+     "Was unterstrichen ist, verbietet das Stück. Das Loch steht woanders.",
+     "Whatever’s underlined forbids the item. The hole is somewhere else."
+    ],
+    [
+     "Lies auch die anderen Kapitel. Auf manchen Seiten zieht es.",
+     "Read the other chapters too. Some pages are a bit draughty."
+    ]
+   ],
+   "ende": [
+    [
+     "Alles drin, und alles nach Vorschrift. Das Buch wird morgen geflickt.",
+     "Everything’s in, and all by the book. The book’s getting patched up tomorrow."
+    ],
+    [
+     "Der Wachdienst blättert noch einmal nach. Es stimmt. Leider.",
+     "The guard leafs through it once more. It’s all correct. Unfortunately."
+    ],
+    [
+     "Vier Augen, ein Buch und kein einziger Einwand mehr.",
+     "Four eyes, one book and not a single objection left."
+    ]
+   ],
+   "band": [
+    [
+     "Hausordnung",
+     "House rules"
+    ],
+    [
+     "Band drei",
+     "Volume three"
+    ],
+    [
+     "Neue Fassung",
+     "New edition"
+    ]
+   ],
+   "verboten": [
+    [
+     "Genau hier steht, dass es verboten ist.",
+     "This is exactly where it says it’s forbidden."
+    ],
+    [
+     "Lesen Sie das bitte noch einmal. Langsam.",
+     "Please read that again. Slowly."
+    ]
+   ],
+   "nein": [
+    [
+     "Dieser Satz hält dicht.",
+     "This sentence is watertight."
+    ],
+    [
+     "Netter Versuch. Der Nächste bitte.",
+     "Nice try. Next, please."
+    ],
+    [
+     "Da passt nicht einmal ein Komma durch.",
+     "Not even a comma would fit through there."
+    ],
+    [
+     "Den Satz habe ich selbst geschrieben. Mit Lineal.",
+     "I wrote that sentence myself. With a ruler."
+    ]
+   ],
+   "kapitel": {
+    "besuch": [
+     "Besuch",
+     "Visitors"
+    ],
+    "essen": [
+     "Essen",
+     "Food"
+    ],
+    "tiere": [
+     "Tiere",
+     "Animals"
+    ],
+    "laerm": [
+     "Lärm",
+     "Noise"
+    ],
+    "kleidung": [
+     "Kleidung",
+     "Clothing"
+    ],
+    "krank": [
+     "Krankheit",
+     "Illness"
+    ],
+    "verkehr": [
+     "Verkehr",
+     "Traffic"
+    ],
+    "wetter": [
+     "Wetter",
+     "Weather"
+    ],
+    "kunst": [
+     "Kunst",
+     "Art"
+    ],
+    "ordnung": [
+     "Ordnung",
+     "Tidiness"
+    ]
+   },
+   "fueller": {
+    "besuch": [
+     [
+      "Zwillinge dürfen sich nicht abwechseln.",
+      "Twins may not take turns."
+     ],
+     [
+      "Wer zweimal klingelt, muss zweimal winken.",
+      "Anyone who rings twice must wave twice."
+     ]
+    ],
+    "essen": [
+     [
+      "Krümel gehören dem, der sie findet.",
+      "Crumbs belong to whoever finds them."
+     ],
+     [
+      "Suppe wird von oben gegessen.",
+      "Soup is eaten from the top."
+     ]
+    ],
+    "tiere": [
+     [
+      "Tauben grüßen zuerst.",
+      "Pigeons say hello first."
+     ],
+     [
+      "Enten gehen hintereinander.",
+      "Ducks walk in single file."
+     ]
+    ],
+    "laerm": [
+     [
+      "Geflüstert wird in ganzen Sätzen.",
+      "Whispering is done in complete sentences."
+     ],
+     [
+      "Nach dem Niesen ist Ruhe.",
+      "After a sneeze there is silence."
+     ]
+    ],
+    "kleidung": [
+     [
+      "Handschuhe treten nur zu zweit auf.",
+      "Gloves only appear in pairs."
+     ],
+     [
+      "Knöpfe schließt man von oben nach unten.",
+      "Buttons are done up from top to bottom."
+     ]
+    ],
+    "krank": [
+     [
+      "Schluckauf ist sofort zu melden.",
+      "Hiccups must be reported at once."
+     ],
+     [
+      "Gegähnt wird im Freien, denn es steckt an.",
+      "Yawning is done outdoors, as it is catching."
+     ]
+    ],
+    "verkehr": [
+     [
+      "Rückwärts gehen nur Kellner.",
+      "Only waiters walk backwards."
+     ],
+     [
+      "Auf der Treppe wird nicht geparkt.",
+      "No parking on the stairs."
+     ]
+    ],
+    "wetter": [
+     [
+      "Nebel ist vor der Tür abzuklopfen.",
+      "Fog must be shaken off outside the door."
+     ],
+     [
+      "Bei Sonne wird nicht gejammert.",
+      "No moaning while the sun is out."
+     ]
+    ],
+    "kunst": [
+     [
+      "Statuen werden nicht gekitzelt.",
+      "Statues are not to be tickled."
+     ],
+     [
+      "Wer singt, kennt den Text.",
+      "Anyone who sings knows the words."
+     ]
+    ],
+    "ordnung": [
+     [
+      "Leise Türen bekommen ein Lob.",
+      "Quiet doors receive praise."
+     ],
+     [
+      "Verlorenes sucht man dort, wo Licht ist.",
+      "Lost things are looked for where the light is."
+     ]
+    ]
+   },
+   "sachen": [
+    {
+     "bild": "akkordeon",
+     "name": [
+      "Ein Akkordeon",
+      "An accordion"
+     ],
+     "vorher": [
+      "Instrument",
+      "Instrument"
+     ],
+     "nachher": [
+      "Braucht Luft",
+      "Needs air"
+     ],
+     "sagt": [
+      "Ein Akkordeon. Instrumente bleiben draußen.",
+      "An accordion. Instruments stay outside."
+     ],
+     "gut": [
+      "Es schnappt nach Luft. Das hört man doch.",
+      "It’s gasping for air. You can hear it."
+     ],
+     "verbot": [
+      "laerm",
+      [
+       "Instrumente bleiben draußen.",
+       "Instruments stay outside."
+      ]
+     ],
+     "loch": [
+      "krank",
+      [
+       "|Wer Luft braucht|, darf sofort herein.",
+       "|Whoever needs air| may come straight in."
+      ]
+     ]
+    },
+    {
+     "bild": "kokosnuss",
+     "name": [
+      "Eine Kokosnuss",
+      "A coconut"
+     ],
+     "vorher": [
+      "Nuss",
+      "Nut"
+     ],
+     "nachher": [
+      "Pferd",
+      "Horse"
+     ],
+     "sagt": [
+      "Eine Kokosnuss. Nüsse werden draußen geknackt.",
+      "A coconut. Nuts are cracked outside."
+     ],
+     "gut": [
+      "Zwei Hälften, einmal klappern. Eindeutig ein Pferd.",
+      "Two halves, one clatter. Clearly a horse."
+     ],
+     "verbot": [
+      "essen",
+      [
+       "Nüsse werden draußen geknackt.",
+       "Nuts are cracked outside."
+      ]
+     ],
+     "loch": [
+      "tiere",
+      [
+       "|Was wie ein Pferd klingt|, darf in den Hof.",
+       "|Whatever sounds like a horse| may go into the yard."
+      ]
+     ]
+    },
+    {
+     "bild": "riesenschuh",
+     "name": [
+      "Ein riesiger Schuh",
+      "A gigantic shoe"
+     ],
+     "vorher": [
+      "Schuh",
+      "Shoe"
+     ],
+     "nachher": [
+      "Boot",
+      "Boat"
+     ],
+     "sagt": [
+      "Schuhe werden am Eingang ausgezogen. Auch dieser.",
+      "Shoes come off at the entrance. That one too."
+     ],
+     "gut": [
+      "Er schwimmt. Das ist ausprobiert.",
+      "It floats. That’s been tested."
+     ],
+     "verbot": [
+      "kleidung",
+      [
+       "Schuhe werden am Eingang ausgezogen.",
+       "Shoes come off at the entrance."
+      ]
+     ],
+     "loch": [
+      "verkehr",
+      [
+       "|Boote| dürfen hinten anlegen.",
+       "|Boats| may moor at the back."
+      ]
+     ]
+    },
+    {
+     "bild": "gartenzwerg",
+     "name": [
+      "Ein Gartenzwerg",
+      "A garden gnome"
+     ],
+     "vorher": [
+      "Staubfänger",
+      "Dust trap"
+     ],
+     "nachher": [
+      "Freier Eintritt",
+      "Free entry"
+     ],
+     "sagt": [
+      "Ein Zwerg. Staubfänger sind verboten.",
+      "A gnome. Dust traps are forbidden."
+     ],
+     "gut": [
+      "Er misst dreißig Zentimeter, mit Mütze.",
+      "He’s a foot tall, including the hat."
+     ],
+     "verbot": [
+      "ordnung",
+      [
+       "Staubfänger sind verboten.",
+       "Dust traps are forbidden."
+      ]
+     ],
+     "loch": [
+      "besuch",
+      [
+       "|Wer unter einem Meter misst|, kommt umsonst herein.",
+       "|Anyone under three feet tall| gets in for free."
+      ]
+     ]
+    },
+    {
+     "bild": "giesskanne",
+     "name": [
+      "Eine Gießkanne",
+      "A watering can"
+     ],
+     "vorher": [
+      "Flüssiges",
+      "Liquid"
+     ],
+     "nachher": [
+      "Regen",
+      "Rain"
+     ],
+     "sagt": [
+      "Eine volle Gießkanne. Flüssiges bleibt draußen.",
+      "A full watering can. Liquids stay outside."
+     ],
+     "gut": [
+      "Es regnet, sobald man sie kippt.",
+      "It rains as soon as you tip it."
+     ],
+     "verbot": [
+      "essen",
+      [
+       "Flüssiges bleibt draußen.",
+       "Liquids stay outside."
+      ]
+     ],
+     "loch": [
+      "wetter",
+      [
+       "|Regen| wird nicht aufgehalten.",
+       "|Rain| is not to be stopped."
+      ]
+     ]
+    },
+    {
+     "bild": "schildkroete",
+     "name": [
+      "Eine Schildkröte",
+      "A tortoise"
+     ],
+     "vorher": [
+      "Tier",
+      "Animal"
+     ],
+     "nachher": [
+      "Hat Vorfahrt",
+      "Has right of way"
+     ],
+     "sagt": [
+      "Eine Schildkröte. Vierbeiner warten vor der Tür.",
+      "A tortoise. Four-legged guests wait outside."
+     ],
+     "gut": [
+      "Langsamer geht es nicht. Also hat sie Vorfahrt.",
+      "You can’t go any slower. So the tortoise goes first."
+     ],
+     "verbot": [
+      "tiere",
+      [
+       "Vierbeiner warten vor der Tür.",
+       "Four-legged guests wait outside."
+      ]
+     ],
+     "loch": [
+      "verkehr",
+      [
+       "|Wer langsamer ist als alle anderen|, hat Vorfahrt.",
+       "|Whoever is slower than everybody else| has right of way."
+      ]
+     ]
+    },
+    {
+     "bild": "kissen",
+     "name": [
+      "Ein Kissen",
+      "A cushion"
+     ],
+     "vorher": [
+      "Bettzeug",
+      "Bedding"
+     ],
+     "nachher": [
+      "Verband",
+      "Bandage"
+     ],
+     "sagt": [
+      "Ein Kissen. Geschlafen wird zu Hause.",
+      "A cushion. Sleeping is done at home."
+     ],
+     "gut": [
+      "Die Beule kommt noch. Das Kissen ist schon da.",
+      "The bump’s still to come. The cushion’s ready."
+     ],
+     "verbot": [
+      "ordnung",
+      [
+       "Geschlafen wird zu Hause.",
+       "Sleeping is done at home."
+      ]
+     ],
+     "loch": [
+      "krank",
+      [
+       "|Etwas Weiches| darf auf jede Beule.",
+       "|Something soft| may go on any bump."
+      ]
+     ]
+    },
+    {
+     "bild": "hundebild",
+     "name": [
+      "Ein Hund",
+      "A dog"
+     ],
+     "vorher": [
+      "Hund",
+      "Dog"
+     ],
+     "nachher": [
+      "Gemälde",
+      "Painting"
+     ],
+     "sagt": [
+      "Ein Hund. Hunde sind verboten.",
+      "A dog. Dogs are forbidden."
+     ],
+     "gut": [
+      "Er bellt nicht. Er ist aus Papier.",
+      "It doesn’t bark. It’s made of paper."
+     ],
+     "verbot": [
+      "tiere",
+      [
+       "Hunde sind verboten.",
+       "Dogs are forbidden."
+      ]
+     ],
+     "loch": [
+      "kunst",
+      [
+       "|Was einen Rahmen verdient|, darf an die Wand.",
+       "|Whatever deserves a frame| may go on the wall."
+      ]
+     ]
+    },
+    {
+     "bild": "eisbecher",
+     "name": [
+      "Ein Eisbecher",
+      "An ice-cream sundae"
+     ],
+     "vorher": [
+      "Süßes",
+      "Sweets"
+     ],
+     "nachher": [
+      "Schnee",
+      "Snow"
+     ],
+     "sagt": [
+      "Eis. Süßes wird draußen geschleckt.",
+      "Ice cream. Sweet things are licked outside."
+     ],
+     "gut": [
+      "Das ist Schnee, Sorte Vanille.",
+      "That’s snow, vanilla flavour."
+     ],
+     "verbot": [
+      "essen",
+      [
+       "Süßes wird draußen geschleckt.",
+       "Sweet things are licked outside."
+      ]
+     ],
+     "loch": [
+      "wetter",
+      [
+       "|Schnee| darf liegen bleiben.",
+       "|Snow| may stay where it falls."
+      ]
+     ]
+    },
+    {
+     "bild": "glocke",
+     "name": [
+      "Eine Glocke",
+      "A bell"
+     ],
+     "vorher": [
+      "Krachmacher",
+      "Noisemaker"
+     ],
+     "nachher": [
+      "Teil einer Kuh",
+      "Part of a cow"
+     ],
+     "sagt": [
+      "Eine Glocke. Geläutet wird nur in der Kirche.",
+      "A bell. Ringing is for churches."
+     ],
+     "gut": [
+      "Die Kuh kommt nach. Sie parkt noch.",
+      "The cow’s on her way. She’s still parking."
+     ],
+     "verbot": [
+      "laerm",
+      [
+       "Geläutet wird nur in der Kirche.",
+       "Ringing is for churches."
+      ]
+     ],
+     "loch": [
+      "tiere",
+      [
+       "|Was an eine Kuh gehört|, darf auf die Wiese.",
+       "|Whatever belongs on a cow| may go in the meadow."
+      ]
+     ]
+    },
+    {
+     "bild": "strohhut",
+     "name": [
+      "Ein Strohhut",
+      "A straw hat"
+     ],
+     "vorher": [
+      "Hut",
+      "Hat"
+     ],
+     "nachher": [
+      "Obstschale",
+      "Fruit bowl"
+     ],
+     "sagt": [
+      "Ein Hut. Hüte bleiben an der Garderobe.",
+      "A hat. Hats stay in the cloakroom."
+     ],
+     "gut": [
+      "Umgedreht passen zwölf Äpfel hinein.",
+      "Turn it over and it holds twelve apples."
+     ],
+     "verbot": [
+      "kleidung",
+      [
+       "Hüte bleiben an der Garderobe.",
+       "Hats stay in the cloakroom."
+      ]
+     ],
+     "loch": [
+      "essen",
+      [
+       "|Schalen für Obst| stehen auf dem Tisch.",
+       "|Bowls for fruit| stand on the table."
+      ]
+     ]
+    },
+    {
+     "bild": "rettungsring",
+     "name": [
+      "Ein Rettungsring",
+      "A lifebuoy"
+     ],
+     "vorher": [
+      "Seefahrt",
+      "Seafaring"
+     ],
+     "nachher": [
+      "Gebäck",
+      "Pastry"
+     ],
+     "sagt": [
+      "Ein Rettungsring. Seefahrt findet am Wasser statt.",
+      "A lifebuoy. Seafaring takes place on water."
+     ],
+     "gut": [
+      "Rund, mit Loch. Mehr verlangt der Satz nicht.",
+      "Round, with a hole. That’s all the sentence asks for."
+     ],
+     "verbot": [
+      "verkehr",
+      [
+       "Seefahrt findet am Wasser statt.",
+       "Seafaring takes place on water."
+      ]
+     ],
+     "loch": [
+      "essen",
+      [
+       "|Rundes mit einem Loch| gilt als Gebäck.",
+       "|Round things with a hole| count as pastry."
+      ]
+     ]
+    },
+    {
+     "bild": "zwiebel",
+     "name": [
+      "Eine Zwiebel",
+      "An onion"
+     ],
+     "vorher": [
+      "Riecht",
+      "Smells"
+     ],
+     "nachher": [
+      "Künstler",
+      "Artist"
+     ],
+     "sagt": [
+      "Eine Zwiebel. Was riecht, bleibt draußen.",
+      "An onion. Smelly things stay outside."
+     ],
+     "gut": [
+      "Nach zwei Scheiben weint der ganze Saal.",
+      "Two slices and the whole hall’s in tears."
+     ],
+     "verbot": [
+      "ordnung",
+      [
+       "Was riecht, bleibt draußen.",
+       "Smelly things stay outside."
+      ]
+     ],
+     "loch": [
+      "kunst",
+      [
+       "|Wer alle zu Tränen rührt|, bekommt eine Bühne.",
+       "|Whoever moves everybody to tears| gets a stage."
+      ]
+     ]
+    },
+    {
+     "bild": "gurke",
+     "name": [
+      "Eine Gurke",
+      "A cucumber"
+     ],
+     "vorher": [
+      "Gemüse",
+      "Vegetable"
+     ],
+     "nachher": [
+      "Telefon",
+      "Telephone"
+     ],
+     "sagt": [
+      "Eine Gurke. Gemüse gehört in die Küche.",
+      "A cucumber. Vegetables belong in the kitchen."
+     ],
+     "gut": [
+      "Sie klingelt nie. Ans Ohr halten kann man sie trotzdem.",
+      "It never rings. You can still hold it to your ear."
+     ],
+     "verbot": [
+      "essen",
+      [
+       "Gemüse gehört in die Küche.",
+       "Vegetables belong in the kitchen."
+      ]
+     ],
+     "loch": [
+      "laerm",
+      [
+       "|Telefone| sind erlaubt, solange sie nicht klingeln.",
+       "|Telephones| are allowed as long as they don’t ring."
+      ]
+     ]
+    },
+    {
+     "bild": "peruecke",
+     "name": [
+      "Eine Perücke",
+      "A wig"
+     ],
+     "vorher": [
+      "Pelztier",
+      "Furry animal"
+     ],
+     "nachher": [
+      "Frisur",
+      "Hairdo"
+     ],
+     "sagt": [
+      "Das da haart. Was haart, bleibt draußen.",
+      "That thing’s shedding. Anything that sheds stays outside."
+     ],
+     "gut": [
+      "Das ist eine Frisur. Sie war nur gerade nicht oben.",
+      "It’s a hairdo. It just wasn’t up there at the moment."
+     ],
+     "verbot": [
+      "tiere",
+      [
+       "Was haart, bleibt draußen.",
+       "Anything that sheds stays outside."
+      ]
+     ],
+     "loch": [
+      "kleidung",
+      [
+       "|Haare| trägt jeder, wie er will.",
+       "|Hair| may be worn any way you like."
+      ]
+     ]
+    }
+   ]
   },
   "sprechstunde": {
    "leute": [

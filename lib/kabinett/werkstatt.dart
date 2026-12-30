@@ -174,6 +174,7 @@ class Werkstatt {
         'dirigieren' => _dirigieren(r, s, v),
         'herauslocken' => _herauslocken(r, s, v),
         'sprechstunde' => _sprechstunde(r, s, v),
+        'schlupfloch' => _schlupfloch(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
@@ -799,6 +800,52 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Drei bis sechs Stücke. Ihre Vorschriften verteilen sich auf höchstens sechs Kapitel, und auf keiner Seite stehen mehr als drei Sätze.
+  Json _schlupfloch(Rng r, int s, Json v) {
+    final alle = [...(v['sachen']! as List).cast<Json>()], n = const [3, 3, 4, 5, 6][s];
+    final seiten = <String, List<Json>>{}, sachen = <Json>[];
+    for (var versuch = 0; versuch < 90 && sachen.length < n; versuch++) {
+      final weit = math.min(6, const [4, 5, 5, 6, 6][s] + versuch ~/ 20);
+      alle.shuffleMit(r);
+      seiten.clear();
+      sachen.clear();
+      for (final x in alle) {
+        if (sachen.length == n) break;
+        final [vk as String, vt as List] = x['verbot']! as List;
+        final [lk as String, lt as List] = x['loch']! as List;
+        if ({...seiten.keys, vk, lk}.length > weit || (seiten[vk]?.length ?? 0) > 2 || (seiten[lk]?.length ?? 0) > 2) continue;
+        final id = x['bild']! as String;
+        (seiten[vk] ??= []).add({'text': _t(vt), 'gegen': id});
+        (seiten[lk] ??= []).add({'text': _t(lt), 'fuer': id});
+        sachen.add({
+          'id': id,
+          'bild': id,
+          for (final k in const ['name', 'vorher', 'nachher', 'sagt', 'gut']) k: _t(x[k]! as List),
+        });
+      }
+    }
+    // Wo nur ein Satz steht, kommen welche dazu, die zu nichts gut sind.
+    final fueller = (v['fueller']! as Map).cast<String, List<dynamic>>(), kapitel = (v['kapitel']! as Map).cast<String, List<dynamic>>();
+    for (final MapEntry(key: k, value: saetze) in seiten.entries) {
+      final mehr = [...fueller[k]!]..shuffleMit(r), soll = s < 2 ? 2 : 3;
+      while (saetze.length < soll && mehr.isNotEmpty) {
+        saetze.add({'text': _t(mehr.removeLast() as List)});
+      }
+      saetze.shuffleMit(r);
+    }
+    final leute = (v['leute']! as List).cast<Json>();
+    return {
+      'aussehen': {...r.pick(leute), 'hat': 'cap', 'headColor': '#26384c', 'coat': '#39506b'}..remove('name'),
+      'band': _t(r.pick(v['band']! as List) as List),
+      'verboten': _t(r.pick(v['verboten']! as List) as List),
+      'nein': [for (final x in [...(v['nein']! as List)]..shuffleMit(r)) {'text': _t(x as List)}],
+      'sachen': sachen,
+      'seiten': [
+        for (final (titel, saetze) in [for (final e in seiten.entries) (_t(kapitel[e.key]!), e.value)]..sort((a, b) => a.$1.compareTo(b.$1))) {'titel': titel, 'saetze': saetze},
+      ],
+    };
+  }
+
   /// Auf den leichten Stufen hat jeder etwas ganz Eigenes. Weiter oben teilen sich immer mehrere dasselbe, und erst zwei Befunde zusammen passen auf eine Karte.
   Json _sprechstunde(Rng r, int s, Json v) {
     final faelle = (v['faelle']! as Map).cast<String, Map<dynamic, dynamic>>(), leute = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r), gruesse = [...(v['gruss']! as List)]..shuffleMit(r);

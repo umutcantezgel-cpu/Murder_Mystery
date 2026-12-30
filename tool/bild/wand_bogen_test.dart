@@ -226,7 +226,10 @@ import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/nachstellen.dart';
 import 'package:mordakte/handgriffe/bild/dirigieren.dart';
 import 'package:mordakte/handgriffe/bild/herauslocken.dart';
+import 'package:mordakte/handgriffe/bild/schlupfloch.dart';
 import 'package:mordakte/handgriffe/bild/sprechstunde.dart';
+import 'package:mordakte/handgriffe/schlupfloch.dart';
+import 'package:mordakte/handgriffe/schlupfloch_spiel.dart';
 import 'package:mordakte/handgriffe/sprechstunde.dart';
 import 'package:mordakte/handgriffe/sprechstunde_spiel.dart';
 import 'package:mordakte/handgriffe/herauslocken.dart';
@@ -2033,6 +2036,49 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'schlupfloch') {
+        final zustand = t.state(find.byType(Schlupfloch)) as dynamic, spiel = zustand.spiel as SchlupfSpiel, plan = zustand.plan as Schlupfplan, u = zustand.einheit as double;
+        var n = 0;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 14);
+        await knips();
+        while (!spiel.fertig) {
+          final da = spiel.hand, w = spiel.wo(spiel.sache.id)!;
+          if (spiel.erledigt == 0) {
+            // Einmal auf den Satz, der es verbietet.
+            await t.tapAt((zustand.satz(spiel.wo(spiel.sache.id, gegen: true)!.$2) as Offset) * u);
+            for (final weit in [7, 5, 6]) {
+              await _ruhe(t, weit);
+              await knips();
+            }
+          }
+          if (w.$1 != spiel.seite) {
+            await t.tapAt(plan.reiter[w.$1].center * u);
+            await _ruhe(t, 5);
+            await knips();
+            await _ruhe(t, 12);
+          }
+          final f = await t.startGesture(plan.platz(da) * u), ziel = zustand.satz(w.$2) as Offset;
+          await f.moveTo((plan.platz(da) + const Offset(0, -3)) * u);
+          await f.moveTo((ziel + Offset(0, plan.hoch ? 4.5 : 2.5)) * u);
+          await _ruhe(t, 4);
+          await knips();
+          await f.up();
+          await _ruhe(t, 11);
+          await knips();
+          await _ruhe(t, 20);
+          await knips();
+          await _ruhe(t, 24);
+          await knips();
+          for (var i = 0; i < 80 && !spiel.fertig && spiel.hand == da; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 24);
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'sprechstunde') {

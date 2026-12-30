@@ -48019,6 +48019,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Stehen lassen'**
   String get saal_abbauen_nein;
+
+  /// Auftrag: für jedes Stück den Satz finden, der es durchlässt
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Vorschrift hat irgendwo ein Loch. Wirf das Stück hindurch.'**
+  String get handgriff_schlupfloch_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Blättere durch das Buch, und zieh das Stück auf einen Satz, der es erlaubt.'**
+  String get handgriff_schlupfloch_anfang;
+
+  /// Auf den Satz geworfen, der das Stück verbietet
+  ///
+  /// In de, this message translates to:
+  /// **'Genau hier steht, dass es verboten ist.'**
+  String get handgriff_schlupfloch_verboten;
+
+  /// Das Stück prallt von einem Satz ab
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Satz hält dicht.'**
+  String get handgriff_schlupfloch_dicht;
+
+  /// Tipp: die richtige Seite ist aufgeschlagen
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dieser Seite ist eine Stelle ziemlich dünn.'**
+  String get handgriff_schlupfloch_tipp1;
+
+  /// Tipp: der richtige Satz leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dort. Wirf!'**
+  String get handgriff_schlupfloch_tipp2;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
