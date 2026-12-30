@@ -147,6 +147,7 @@ class Werkstatt {
         'schreibprobe' => _schreibprobe(r, s, v),
         'wochenplan' => _wochenplan(r, s, v),
         'zwilling' => _zwilling(r, s, v),
+        'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -661,6 +662,72 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Zwei bis fünf Geräusche mit Pausen, dazu drei bis fünf Zettel, von denen einer genauso klingt. Je schwerer, desto ähnlicher die anderen.
+  Json _mitschrift(Rng r, int s, Json v) {
+    final n = const [2, 3, 3, 4, 5][s], zettel = const [3, 3, 3, 4, 4][s], anders = const [2.6, 2.0, 1.5, 1.4, 1.1][s];
+    double zehntel(double x) => (x * 10).round() / 10;
+    // In Zehntelsekunden: abwechselnd laut und still.
+    final folge = <double>[
+      for (var i = 0; i < n * 2 - 1; i++) i.isEven ? 1.1 + r.nextInt(s > 2 ? 14 : 24) / 10 : -(1.1 + r.nextInt(9) / 10),
+    ];
+    bool laut(List<double> f, double t) {
+      for (final x in f) {
+        if (t < x.abs()) return x > 0;
+        t -= x.abs();
+      }
+      return false;
+    }
+
+    double abstand(List<double> a, List<double> b) {
+      final lang = folge.fold(0.0, (n, x) => n + x.abs());
+      var weg = 0.0;
+      for (var t = 0.05; t < lang; t += 0.1) {
+        if (laut(a, t) != laut(b, t)) weg += 0.1;
+      }
+      return weg;
+    }
+
+    final alle = <List<double>>[folge];
+    for (var versuch = 0; alle.length < zettel; versuch++) {
+      final f = [...folge], art = r.nextInt(3), i = 1 + 2 * r.nextInt(n - 1), um = (5 + r.nextInt(12)) / 10 * (r.nextInt(2) == 0 ? 1 : -1);
+      if (art == 0) {
+        // Die Pause kommt früher oder später.
+        f[i - 1] += um;
+        f[i + 1] -= um;
+      } else if (art == 1) {
+        // Die Pause ist länger oder kürzer.
+        f[i] -= um;
+        f[i + 1] -= um;
+      } else {
+        // Zwei Geräusche sind vertauscht.
+        final k = 2 * r.nextInt(n), merk = f[k];
+        f[k] = f[i - 1];
+        f[i - 1] = merk;
+      }
+      if (f.indexed.any((x) => x.$1.isEven ? x.$2 < 0.8 : x.$2 > -0.8)) continue;
+      // Findet sich lange nichts, darf es auch etwas ähnlicher sein.
+      final genug = math.max(0.9, anders - versuch / 200);
+      if (alle.every((x) => abstand(x, f) >= genug)) alle.add([for (final x in f) zehntel(x)]);
+    }
+    final reihe = [for (var i = 0; i < zettel; i++) i]..shuffleMit(r), tage = ([for (var i = 0; i < 7; i++) i]..shuffleMit(r)).take(zettel).toList()..sort(), treffer = reihe.indexOf(0);
+    final quelle = r.pick(v['quellen']! as List) as List, a = {'A': r.pick([for (final l in leute.values) l.name])};
+    return {
+      'ort': 'wand',
+      'motiv': r.pick(v['motive']! as List),
+      'klang': quelle[0],
+      'folge': [for (final x in folge) zehntel(x)],
+      'blaetter': [
+        for (final (i, k) in reihe.indexed) {'name': _t((v['tage']! as List)[tage[i]]), 'folge': [for (final x in alle[k]) zehntel(x)]},
+      ],
+      'ziele': [
+        {'blatt': treffer, 'text': _satz(r.pick(v['treffer']! as List), {'T': _t((v['tage']! as List)[tage[treffer]])})},
+      ],
+      'anfang': _satz(quelle[1], a),
+      'dann': _t(r.pick(v['dann']! as List)),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

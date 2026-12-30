@@ -17715,6 +17715,33 @@ class LEn extends L {
   String get handgriff_zwilling_falsch => 'That phone doesn’t look like this.';
 
   @override
+  String get handgriff_mitschrift_auftrag => 'Write down what you hear.';
+
+  @override
+  String get handgriff_mitschrift_hilfe =>
+      'Hold the pencil down while you can hear something. Lift it when it goes quiet.';
+
+  @override
+  String get handgriff_mitschrift_heb => 'Quiet. Lift the pencil.';
+
+  @override
+  String get handgriff_mitschrift_zuviel =>
+      'Your line has no gaps, but it did go quiet. Once more.';
+
+  @override
+  String get handgriff_mitschrift_luecke =>
+      'Something is missing. Hold the pencil down while you can hear it.';
+
+  @override
+  String get handgriff_mitschrift_deiner => 'Yours';
+
+  @override
+  String get handgriff_mitschrift_frage => 'Which note sounds just like yours?';
+
+  @override
+  String get handgriff_mitschrift_falsch => 'That one sounds different.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

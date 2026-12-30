@@ -433,27 +433,49 @@ Sie hebt den Kopf und stößt sich am Bettgestell.
 = She raises her head and bumps it on the bed frame.
 harriet: Aber gestern hat es nie aufgehört!
 = But yesterday it never stopped!
-@raetsel r_pausen art=auswahl
+@raetsel r_pausen art=handgriff
 # Gestern und heute
 = Yesterday and today
-Was ist heute anders als am Donnerstag? Zwei Dinge stimmen.
-= What is different today from Thursday? Two things are true.
-$ loesung: [2, 4]
-+optionen
-Heute ist die Musik lauter als gestern.
-= Today the music is louder than yesterday.
-Heute gibt es alle drei Minuten eine Pause.
-= Today there is a gap every three minutes.
-Heute läuft ein anderes Lied.
-= Today a different song is playing.
-Gestern kam immer wieder dasselbe Wort.
-= Yesterday the same word kept coming again and again.
+Schreib mit, solange Musik da ist.
+= Keep writing while the music plays.
+$ handgriff: "mitschrift"
+$ ort: "feldbett"
+$ wer: "harriet"
+$ klang: "szene_grammophon"
+$ pausenklang: "szene_kurbel"
+$ folge: [9.4, -3.6, 5.4]
+$ zeichen: [0.6, 13.6]
 ? Eine Platte läuft drei Minuten. Dann muss jemand aufstehen, sie umdrehen und die Kurbel aufziehen.
 = A record lasts three minutes. Then somebody has to get up, turn it over and wind the crank.
 ? Harriet summt gestern und heute dasselbe Lied. Aber gestern kam sie über ein Wort nicht hinaus.
 = Harriet hums the same song yesterday and today. But yesterday she never got past one word.
 ! harriet: „Mond“! Ich habe die ganze Zeit „Mond“ gehört. Ich dachte, das bin ich. Ich dachte, so ist das eben, wenn man Angst hat.
 = “Moon”! I kept hearing “moon”. I thought it was me. I thought that's just how it is when you're scared.
++anfang
+Halt den Stift gedrückt, solange drüben Musik ist. Harriet malt die Monde.
+= Hold the pencil down while there's music over there. Harriet draws the moons.
++dann
+Den hier habe ich gestern gemalt. Dann denke ich nicht so viel.
+= I drew this one yesterday. It stops me thinking so much.
++frage
+Was war gestern anders? Kreis zwei Stellen ein.
+= What was different yesterday? Circle two places.
++falsch
+Nein. Das klang gestern genauso.
+= No. That sounded just the same yesterday.
++heute
+# Heute
+= Today
++blatt folge=18.4 klang=szene_haengt kreis=0.769
+# Gestern
+= Yesterday
++ziel blatt=-1 von=9.4 bis=13
+Eine Pause. Da steht jemand auf und kurbelt. Gestern stand keiner auf.
+= A gap. Somebody gets up and winds the crank. Nobody got up yesterday.
++ziel blatt=0 von=2.4 bis=18
+Lauter Monde. Immer nur dieses eine Wort.
+= Nothing but moons. Just that one word, over and over.
+
 @fakt f_pausen aussage
 # Gestern gab es keine Pausen
 = Yesterday there were no gaps

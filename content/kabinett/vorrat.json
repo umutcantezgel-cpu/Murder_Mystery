@@ -1146,6 +1146,18 @@
    "was": "schuhabdruck",
    "farbe": "6B5A3E"
   },
+  "mitschrift": {
+   "name": [
+    "Nebenan",
+    "Next door"
+   ],
+   "text": [
+    "Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.",
+    "Hold the pencil down while there’s a racket next door. Then find the note that sounds the same."
+   ],
+   "was": "bleistift",
+   "farbe": "3E5C5A"
+  },
   "zwilling": {
    "name": [
     "Zum Verwechseln",
@@ -10548,6 +10560,169 @@
     [
      "Werkstatt",
      "Workshop"
+    ]
+   ]
+  },
+  "mitschrift": {
+   "titel": [
+    [
+     "Nebenan",
+     "Next door"
+    ],
+    [
+     "Die Wand hat Ohren",
+     "The wall has ears"
+    ],
+    [
+     "Mitgeschrieben",
+     "On the record"
+    ],
+    [
+     "Schon wieder dieser Lärm",
+     "That noise again"
+    ]
+   ],
+   "hilfen": [
+    [
+     "Halt gedrückt, solange es laut ist, und lass los, sobald es still wird.",
+     "Hold while it is loud and let go as soon as it goes quiet."
+    ],
+    [
+     "Wackelt das Bild an der Wand, ist nebenan etwas los.",
+     "If the picture on the wall is shaking, something is going on next door."
+    ],
+    [
+     "Vergleich zuerst, wo die Pausen sitzen, dann, wie lang sie sind.",
+     "First compare where the gaps are, then how long they are."
+    ]
+   ],
+   "quellen": [
+    [
+     "quelle_naehmaschine",
+     [
+      "{A} näht nebenan. Halt den Stift gedrückt, solange es rattert.",
+      "{A} is sewing next door. Hold the pencil down while it rattles."
+     ]
+    ],
+    [
+     "quelle_haartrockner",
+     [
+      "{A} föhnt nebenan den Hund. Halt den Stift gedrückt, solange es pustet.",
+      "{A} is blow-drying the dog next door. Hold the pencil down while it blows."
+     ]
+    ],
+    [
+     "quelle_tippen",
+     [
+      "{A} tippt nebenan. Halt den Stift gedrückt, solange es klappert.",
+      "{A} is typing next door. Hold the pencil down while it clatters."
+     ]
+    ],
+    [
+     "quelle_waschmaschine",
+     [
+      "{A} wäscht nebenan. Halt den Stift gedrückt, solange es rumpelt.",
+      "{A} is doing the washing next door. Hold the pencil down while it rumbles."
+     ]
+    ],
+    [
+     "quelle_fegen",
+     [
+      "{A} fegt nebenan. Halt den Stift gedrückt, solange es kratzt.",
+      "{A} is sweeping next door. Hold the pencil down while it scratches."
+     ]
+    ],
+    [
+     "quelle_summen",
+     [
+      "{A} summt nebenan. Halt den Stift gedrückt, solange du es hörst.",
+      "{A} is humming next door. Hold the pencil down while you can hear it."
+     ]
+    ],
+    [
+     "quelle_geige",
+     [
+      "{A} übt nebenan Geige. Halt den Stift gedrückt, solange es fiedelt.",
+      "{A} is practising the violin next door. Hold the pencil down while it squeaks."
+     ]
+    ]
+   ],
+   "motive": [
+    "schwein",
+    "kamelbild",
+    "flamingo",
+    "igelbild",
+    "schildkroete",
+    "holzgesicht",
+    "zinnsoldat",
+    "krone"
+   ],
+   "dann": [
+    [
+     "Hier liegen Zettel von anderen Tagen. Einer klingt genauso.",
+     "Here are notes from other days. One of them sounds just the same."
+    ],
+    [
+     "Das hatten wir doch schon einmal. Such den Zettel.",
+     "We have had this before. Find the note."
+    ]
+   ],
+   "treffer": [
+    [
+     "Genau so klang es am {T}.",
+     "It sounded just like that on {T}."
+    ],
+    [
+     "Strich für Strich wie am {T}.",
+     "Line for line like {T}."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} klopft an die Wand. „Schreiben Sie da etwa mit?“",
+     "{A} knocks on the wall. “Are you writing this down?”"
+    ],
+    [
+     "{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.",
+     "So {A} does this every week. The break always comes in the same place."
+    ],
+    [
+     "Nebenan ist es jetzt still. Viel zu still.",
+     "It is quiet next door now. Far too quiet."
+    ],
+    [
+     "{A} hört auf. Dafür fängt oben jemand an.",
+     "{A} stops. And somebody upstairs starts."
+    ]
+   ],
+   "tage": [
+    [
+     "Montag",
+     "Monday"
+    ],
+    [
+     "Dienstag",
+     "Tuesday"
+    ],
+    [
+     "Mittwoch",
+     "Wednesday"
+    ],
+    [
+     "Donnerstag",
+     "Thursday"
+    ],
+    [
+     "Freitag",
+     "Friday"
+    ],
+    [
+     "Samstag",
+     "Saturday"
+    ],
+    [
+     "Sonntag",
+     "Sunday"
     ]
    ]
   },

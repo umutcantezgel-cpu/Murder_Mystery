@@ -811,6 +811,27 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene['helltext' if t.typ == 'hell' else t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'dann', 'frage', 'falsch', 'heute', 'blatt', 'ziel') and szene['handgriff'] == 'mitschrift':
+            # `+heute` mit `# ` (was auf dem eigenen Zettel steht), `+blatt folge=18.4 klang=szene_haengt kreis=0.769` mit `# `,
+            # `+ziel blatt=-1 von=9.4 bis=13` und darunter, was dazu zu sagen ist. Sekunden mit Klang sind positiv, Pausen negativ.
+            if t.typ == 'heute':
+                szene['name'] = titel(t)
+            elif t.typ == 'blatt':
+                b = {'name': titel(t), 'folge': [float(x) for x in t.werte['folge'].split(',')]}
+                if 'klang' in t.werte:
+                    b['klang'] = t.werte['klang']
+                if 'kreis' in t.werte:
+                    b['kreis'] = float(t.werte['kreis'])
+                szene.setdefault('blaetter', []).append(b)
+            elif t.typ == 'ziel':
+                z = {'blatt': int(t.werte['blatt']), 'text': zusammen(d, zeilen)}
+                for k in ('von', 'bis'):
+                    if k in t.werte:
+                        z[k] = float(t.werte[k])
+                szene.setdefault('ziele', []).append(z)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1458,6 +1479,8 @@ def handgriff(d, b, felder, kapitel):
         raise Fehler(f'Zeile {b.nr}: `wochenplan` braucht ein bis drei `+fund` mit seite=nach oder seite=vor, `+dienst` und `+mitte`')
     if szene['handgriff'] == 'zwilling' and (not 1 <= len(szene.get('regler', [])) <= 3 or 'farbe' not in szene or (szene.get('leute') and sum('richtig' in p for p in szene['leute']) != 1)):
         raise Fehler(f'Zeile {b.nr}: `zwilling` braucht `+farbe`, ein bis drei `+regler` und unter den `+handy` genau eines mit richtig=ja')
+    if szene['handgriff'] == 'mitschrift' and (not szene.get('folge') or szene['folge'][0] <= 0 or not szene.get('blaetter') or not szene.get('ziele') or any(z['blatt'] >= len(szene['blaetter']) for z in szene['ziele'])):
+        raise Fehler(f'Zeile {b.nr}: `mitschrift` braucht `$ folge: [9.4, -3.6, 5]` (zuerst Klang), mindestens ein `+blatt` und je gesuchter Stelle ein `+ziel`')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
