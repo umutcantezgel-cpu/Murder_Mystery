@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import '../../klang/klang.dart';
 import '../../stil/schriften.dart';
 import '../auftakt/fussgaenger.dart';
+import 'leute.dart';
 import 'pinsel.dart';
 import 'stand.dart';
 
@@ -53,7 +54,6 @@ class AnkunftAbendfrieden extends Ankunftsbild {
 
   late final _du = Fussgaenger(look, karton: false);
   late final _sommer = Fussgaenger(look, karton: false, schal: false);
-  static final _marlies = Fussgaenger(const LookDef(coat: '#8FB3D9', skin: '#efd0b4', hair: '#c9a86a', hat: 'bun', outfit: 'dress'), karton: false, schal: false);
   static final _halm = Fussgaenger(const LookDef(coat: '#6d7a4e', skin: '#ecc9a8', hair: '#c4bfb2', hat: 'cap'), karton: false, schal: false);
 
   static const _stroh = Color(0xFFEBCB74), _gras = Color(0xFF6FA844), _laub = Color(0xFF3F8A4A);
@@ -148,12 +148,20 @@ class AnkunftAbendfrieden extends Ankunftsbild {
     }
     // Marlies bringt sie herein.
     final kommt = sanft(her, 0.3, 2.6), legt = sanft(her, 2.7, 3.4), von = b.breit + 12, bis = m + 24.0, x = von + (bis - von) * kommt;
-    c
-      ..save()
-      ..translate(x, 2)
-      ..scale(-1, 1);
-    _marlies.male(c, weg: (von - bis) * kommt, tempo: kommt > 0 && kommt < 1 ? 0.8 : 0, licht: 0.85, zeit: t, nickt: 0.14 * legt, beugt: 0.16 * stoss(her - 2.7, 1.2), hand: Offset(5 + 4 * stoss(her - 2.7, 1.2), -14.6), andere: Offset(4.4 + 4 * stoss(her - 2.7, 1.2), -13.6), inDerHand: legt < 0.6 ? (c) => c.drawRRect(RRect.fromLTRBR(-2.4, -4.4, 4.6, 1, const Radius.circular(0.4)), Paint()..color = const Color(0xFF8FB04A)) : null);
-    c.restore();
+    Leute.marlies.male(
+      c,
+      Offset(x, 2),
+      links: true,
+      zeit: t,
+      weg: (von - bis) * kommt,
+      tempo: kommt > 0 && kommt < 1 ? 0.8 : 0,
+      licht: 0.85,
+      nickt: 0.14 * legt,
+      beugt: 0.16 * stoss(her - 2.7, 1.2),
+      hand: Offset(5 + 4 * stoss(her - 2.7, 1.2), -14.6),
+      andere: Offset(4.4 + 4 * stoss(her - 2.7, 1.2), -13.6),
+      inDerHand: legt < 0.6 ? (c) => c.drawRRect(RRect.fromLTRBR(-2.4, -4.4, 4.6, 1, const Radius.circular(0.4)), Paint()..color = const Color(0xFF8FB04A)) : null,
+    );
     if (legt >= 0.6) {
       c
         ..drawRRect(RRect.fromLTRBR(m - 10, -12.2, m + 2, -11.3, const Radius.circular(0.3)), Paint()..color = const Color(0xFF8FB04A))
