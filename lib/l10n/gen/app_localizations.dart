@@ -45121,6 +45121,210 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Zuknöpfen'**
   String get ankunft_af9_zuknoepfen;
+
+  /// No description provided for @ankunft_sg2_festhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Festhalten'**
+  String get ankunft_sg2_festhalten;
+
+  /// No description provided for @ankunft_sg2_auge.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Auge öffnen'**
+  String get ankunft_sg2_auge;
+
+  /// No description provided for @ankunft_sg2_loslassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Finger lösen'**
+  String get ankunft_sg2_loslassen;
+
+  /// No description provided for @ankunft_sg2_horchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinhören'**
+  String get ankunft_sg2_horchen;
+
+  /// No description provided for @ankunft_sg2_aufstehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get ankunft_sg2_aufstehen;
+
+  /// No description provided for @ankunft_sg3_schnuppern.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnuppern'**
+  String get ankunft_sg3_schnuppern;
+
+  /// No description provided for @ankunft_sg3_wind.
+  ///
+  /// In de, this message translates to:
+  /// **'Nase in den Wind'**
+  String get ankunft_sg3_wind;
+
+  /// No description provided for @ankunft_sg3_lampe.
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe hochdrehen'**
+  String get ankunft_sg3_lampe;
+
+  /// No description provided for @ankunft_sg3_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins und eins'**
+  String get ankunft_sg3_schliessen;
+
+  /// No description provided for @ankunft_sg4_zwinkern.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückzwinkern'**
+  String get ankunft_sg4_zwinkern;
+
+  /// No description provided for @ankunft_sg4_aufheben.
+  ///
+  /// In de, this message translates to:
+  /// **'Knopf für Knopf aufheben'**
+  String get ankunft_sg4_aufheben;
+
+  /// No description provided for @ankunft_sg4_deckel.
+  ///
+  /// In de, this message translates to:
+  /// **'Deckel zudrücken'**
+  String get ankunft_sg4_deckel;
+
+  /// No description provided for @ankunft_sg4_mithelfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit anpacken'**
+  String get ankunft_sg4_mithelfen;
+
+  /// No description provided for @ankunft_sg5_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hassan nachsehen'**
+  String get ankunft_sg5_nachsehen;
+
+  /// No description provided for @ankunft_sg5_glas.
+  ///
+  /// In de, this message translates to:
+  /// **'Glas hinhalten'**
+  String get ankunft_sg5_glas;
+
+  /// No description provided for @ankunft_sg5_essen.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst mal essen'**
+  String get ankunft_sg5_essen;
+
+  /// No description provided for @ankunft_sg5_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umdrehen'**
+  String get ankunft_sg5_umdrehen;
+
+  /// No description provided for @ankunft_sg6_starren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückstarren'**
+  String get ankunft_sg6_starren;
+
+  /// No description provided for @ankunft_sg6_abgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Brot für Brot ansehen'**
+  String get ankunft_sg6_abgehen;
+
+  /// No description provided for @ankunft_sg6_wind.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Wind folgen'**
+  String get ankunft_sg6_wind;
+
+  /// No description provided for @ankunft_sg6_nase.
+  ///
+  /// In de, this message translates to:
+  /// **'Auch schnuppern'**
+  String get ankunft_sg6_nase;
+
+  /// No description provided for @ankunft_sg7_auslaufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auslaufen lassen'**
+  String get ankunft_sg7_auslaufen;
+
+  /// No description provided for @ankunft_sg7_abziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Streifen abziehen'**
+  String get ankunft_sg7_abziehen;
+
+  /// No description provided for @ankunft_sg7_zusehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Clara zusehen'**
+  String get ankunft_sg7_zusehen;
+
+  /// No description provided for @ankunft_sg7_erinnern.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückdenken'**
+  String get ankunft_sg7_erinnern;
+
+  /// No description provided for @ankunft_sg8_aufschlagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschlagen'**
+  String get ankunft_sg8_aufschlagen;
+
+  /// No description provided for @ankunft_sg8_unterstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Unterstreichen'**
+  String get ankunft_sg8_unterstreichen;
+
+  /// No description provided for @ankunft_sg8_anzuenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe anzünden'**
+  String get ankunft_sg8_anzuenden;
+
+  /// No description provided for @ankunft_sg8_weiterlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterlesen'**
+  String get ankunft_sg8_weiterlesen;
+
+  /// No description provided for @ankunft_sg9_reiten.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterreiten'**
+  String get ankunft_sg9_reiten;
+
+  /// No description provided for @ankunft_sg9_summen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitsummen'**
+  String get ankunft_sg9_summen;
+
+  /// No description provided for @ankunft_sg9_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_sg9_nicken;
+
+  /// No description provided for @ankunft_sg9_festhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Brief festhalten'**
+  String get ankunft_sg9_festhalten;
+
+  /// No description provided for @ankunft_sg9_tragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitertragen'**
+  String get ankunft_sg9_tragen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

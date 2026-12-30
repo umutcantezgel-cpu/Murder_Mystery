@@ -27939,4 +27939,106 @@ class LEn extends L {
 
   @override
   String get ankunft_af9_zuknoepfen => 'Do up the buttons';
+
+  @override
+  String get ankunft_sg2_festhalten => 'Hold on';
+
+  @override
+  String get ankunft_sg2_auge => 'Open an eye';
+
+  @override
+  String get ankunft_sg2_loslassen => 'Lift one finger';
+
+  @override
+  String get ankunft_sg2_horchen => 'Listen';
+
+  @override
+  String get ankunft_sg2_aufstehen => 'Get up';
+
+  @override
+  String get ankunft_sg3_schnuppern => 'Sniff';
+
+  @override
+  String get ankunft_sg3_wind => 'Nose to the wind';
+
+  @override
+  String get ankunft_sg3_lampe => 'Turn up the lamp';
+
+  @override
+  String get ankunft_sg3_schliessen => 'Put two and two together';
+
+  @override
+  String get ankunft_sg4_zwinkern => 'Wink back';
+
+  @override
+  String get ankunft_sg4_aufheben => 'Pick up button after button';
+
+  @override
+  String get ankunft_sg4_deckel => 'Push the lid down';
+
+  @override
+  String get ankunft_sg4_mithelfen => 'Lend a hand';
+
+  @override
+  String get ankunft_sg5_nachsehen => 'Watch him go';
+
+  @override
+  String get ankunft_sg5_glas => 'Hold out your glass';
+
+  @override
+  String get ankunft_sg5_essen => 'Eat first';
+
+  @override
+  String get ankunft_sg5_umdrehen => 'Turn round';
+
+  @override
+  String get ankunft_sg6_starren => 'Stare back';
+
+  @override
+  String get ankunft_sg6_abgehen => 'Look at each loaf';
+
+  @override
+  String get ankunft_sg6_wind => 'Follow the wind';
+
+  @override
+  String get ankunft_sg6_nase => 'Sniff along';
+
+  @override
+  String get ankunft_sg7_auslaufen => 'Let it run down';
+
+  @override
+  String get ankunft_sg7_abziehen => 'Peel off a strip';
+
+  @override
+  String get ankunft_sg7_zusehen => 'Watch Clara';
+
+  @override
+  String get ankunft_sg7_erinnern => 'Think back';
+
+  @override
+  String get ankunft_sg8_aufschlagen => 'Open the notebook';
+
+  @override
+  String get ankunft_sg8_unterstreichen => 'Underline';
+
+  @override
+  String get ankunft_sg8_anzuenden => 'Light a lamp';
+
+  @override
+  String get ankunft_sg8_weiterlesen => 'Read on';
+
+  @override
+  String get ankunft_sg9_reiten => 'Ride on';
+
+  @override
+  String get ankunft_sg9_summen => 'Hum along';
+
+  @override
+  String get ankunft_sg9_nicken => 'Nod';
+
+  @override
+  String get ankunft_sg9_festhalten => 'Hold on to the letter';
+
+  @override
+  String get ankunft_sg9_tragen => 'Carry it on';
 }

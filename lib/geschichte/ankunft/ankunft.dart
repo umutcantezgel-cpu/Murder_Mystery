@@ -100,6 +100,14 @@ import 'sendeschluss_07.dart';
 import 'sendeschluss_08.dart';
 import 'sendeschluss_09.dart';
 import 'siegel.dart';
+import 'siegel_02.dart';
+import 'siegel_03.dart';
+import 'siegel_04.dart';
+import 'siegel_05.dart';
+import 'siegel_06.dart';
+import 'siegel_07.dart';
+import 'siegel_08.dart';
+import 'siegel_09.dart';
 import 'stand.dart';
 import 'zartbitter.dart';
 
@@ -140,6 +148,14 @@ class Ankunft extends StatefulWidget {
     'nachtexpress_08': AnkunftErFaehrt.new,
     'nachtexpress_09': AnkunftDreissigSchritte.new,
     'siegel_01': AnkunftSiegel.new,
+    'siegel_02': AnkunftZwanzigMinutenWind.new,
+    'siegel_03': AnkunftVanille.new,
+    'siegel_04': AnkunftKnoepfeAllerArt.new,
+    'siegel_05': AnkunftDerFluch.new,
+    'siegel_06': AnkunftEinmalInDerMinute.new,
+    'siegel_07': AnkunftNordfluegel.new,
+    'siegel_08': AnkunftDieNetteDame.new,
+    'siegel_09': AnkunftUndZwarMeinen.new,
     'blue_palm_01': AnkunftBluePalm.new,
     'blue_palm_02': AnkunftZimmerSieben.new,
     'blue_palm_03': AnkunftEineStrophe.new,

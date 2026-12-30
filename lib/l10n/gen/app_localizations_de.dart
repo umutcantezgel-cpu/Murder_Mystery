@@ -28017,4 +28017,106 @@ class LDe extends L {
 
   @override
   String get ankunft_af9_zuknoepfen => 'Zuknöpfen';
+
+  @override
+  String get ankunft_sg2_festhalten => 'Festhalten';
+
+  @override
+  String get ankunft_sg2_auge => 'Ein Auge öffnen';
+
+  @override
+  String get ankunft_sg2_loslassen => 'Einen Finger lösen';
+
+  @override
+  String get ankunft_sg2_horchen => 'Hinhören';
+
+  @override
+  String get ankunft_sg2_aufstehen => 'Aufstehen';
+
+  @override
+  String get ankunft_sg3_schnuppern => 'Schnuppern';
+
+  @override
+  String get ankunft_sg3_wind => 'Nase in den Wind';
+
+  @override
+  String get ankunft_sg3_lampe => 'Lampe hochdrehen';
+
+  @override
+  String get ankunft_sg3_schliessen => 'Eins und eins';
+
+  @override
+  String get ankunft_sg4_zwinkern => 'Zurückzwinkern';
+
+  @override
+  String get ankunft_sg4_aufheben => 'Knopf für Knopf aufheben';
+
+  @override
+  String get ankunft_sg4_deckel => 'Deckel zudrücken';
+
+  @override
+  String get ankunft_sg4_mithelfen => 'Mit anpacken';
+
+  @override
+  String get ankunft_sg5_nachsehen => 'Hassan nachsehen';
+
+  @override
+  String get ankunft_sg5_glas => 'Glas hinhalten';
+
+  @override
+  String get ankunft_sg5_essen => 'Erst mal essen';
+
+  @override
+  String get ankunft_sg5_umdrehen => 'Umdrehen';
+
+  @override
+  String get ankunft_sg6_starren => 'Zurückstarren';
+
+  @override
+  String get ankunft_sg6_abgehen => 'Brot für Brot ansehen';
+
+  @override
+  String get ankunft_sg6_wind => 'Dem Wind folgen';
+
+  @override
+  String get ankunft_sg6_nase => 'Auch schnuppern';
+
+  @override
+  String get ankunft_sg7_auslaufen => 'Auslaufen lassen';
+
+  @override
+  String get ankunft_sg7_abziehen => 'Einen Streifen abziehen';
+
+  @override
+  String get ankunft_sg7_zusehen => 'Clara zusehen';
+
+  @override
+  String get ankunft_sg7_erinnern => 'Zurückdenken';
+
+  @override
+  String get ankunft_sg8_aufschlagen => 'Aufschlagen';
+
+  @override
+  String get ankunft_sg8_unterstreichen => 'Unterstreichen';
+
+  @override
+  String get ankunft_sg8_anzuenden => 'Lampe anzünden';
+
+  @override
+  String get ankunft_sg8_weiterlesen => 'Weiterlesen';
+
+  @override
+  String get ankunft_sg9_reiten => 'Weiterreiten';
+
+  @override
+  String get ankunft_sg9_summen => 'Mitsummen';
+
+  @override
+  String get ankunft_sg9_nicken => 'Nicken';
+
+  @override
+  String get ankunft_sg9_festhalten => 'Den Brief festhalten';
+
+  @override
+  String get ankunft_sg9_tragen => 'Weitertragen';
 }
