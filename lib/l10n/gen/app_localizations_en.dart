@@ -25028,4 +25028,55 @@ class LEn extends L {
 
   @override
   String get ankunft_g9_haus => 'Hillside House';
+
+  @override
+  String get ankunft_g10_vorbei => 'Walk to the front';
+
+  @override
+  String get ankunft_g10_anstupsen => 'Nudge them';
+
+  @override
+  String get ankunft_g10_aeh => 'Er …';
+
+  @override
+  String get ankunft_g10_also => 'So …';
+
+  @override
+  String get ankunft_g10_schnee => 'Nice snow.';
+
+  @override
+  String get ankunft_g10_waage => 'Onto the scales';
+
+  @override
+  String get ankunft_g10_nehmen => 'Take the note';
+
+  @override
+  String get ankunft_g10_rampe => 'Loading ramp 2';
+
+  @override
+  String get ankunft_g10_schein => 'Freight note';
+
+  @override
+  String get ankunft_g10_zerbrechlich => 'fragile';
+
+  @override
+  String get ankunft_g10_verderblich => 'perishable';
+
+  @override
+  String get ankunft_g10_fragt => 'asks questions';
+
+  @override
+  String get ankunft_g10_hinauf => 'Ride up';
+
+  @override
+  String get ankunft_g10_sekunden => 'seconds';
+
+  @override
+  String get ankunft_g10_hoechstens => '2 persons, 160 kg';
+
+  @override
+  String get ankunft_g10_hoehe => 'Fir Hill';
+
+  @override
+  String get ankunft_g10_aussteigen => 'Step out';
 }

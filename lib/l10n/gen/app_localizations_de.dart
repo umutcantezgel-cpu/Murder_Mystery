@@ -25103,4 +25103,55 @@ class LDe extends L {
 
   @override
   String get ankunft_g9_haus => 'Haus am Hang';
+
+  @override
+  String get ankunft_g10_vorbei => 'Nach vorn gehen';
+
+  @override
+  String get ankunft_g10_anstupsen => 'Anstupsen';
+
+  @override
+  String get ankunft_g10_aeh => 'Äh …';
+
+  @override
+  String get ankunft_g10_also => 'Also …';
+
+  @override
+  String get ankunft_g10_schnee => 'Schöner Schnee.';
+
+  @override
+  String get ankunft_g10_waage => 'Auf die Waage';
+
+  @override
+  String get ankunft_g10_nehmen => 'Schein nehmen';
+
+  @override
+  String get ankunft_g10_rampe => 'Laderampe 2';
+
+  @override
+  String get ankunft_g10_schein => 'Frachtschein';
+
+  @override
+  String get ankunft_g10_zerbrechlich => 'zerbrechlich';
+
+  @override
+  String get ankunft_g10_verderblich => 'verderblich';
+
+  @override
+  String get ankunft_g10_fragt => 'stellt Fragen';
+
+  @override
+  String get ankunft_g10_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_g10_sekunden => 'Sekunden';
+
+  @override
+  String get ankunft_g10_hoechstens => '2 Personen, 160 kg';
+
+  @override
+  String get ankunft_g10_hoehe => 'Tannenhöhe';
+
+  @override
+  String get ankunft_g10_aussteigen => 'Aussteigen';
 }

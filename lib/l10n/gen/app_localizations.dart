@@ -40219,6 +40219,108 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Haus am Hang'**
   String get ankunft_g9_haus;
+
+  /// No description provided for @ankunft_g10_vorbei.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach vorn gehen'**
+  String get ankunft_g10_vorbei;
+
+  /// No description provided for @ankunft_g10_anstupsen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anstupsen'**
+  String get ankunft_g10_anstupsen;
+
+  /// No description provided for @ankunft_g10_aeh.
+  ///
+  /// In de, this message translates to:
+  /// **'Äh …'**
+  String get ankunft_g10_aeh;
+
+  /// No description provided for @ankunft_g10_also.
+  ///
+  /// In de, this message translates to:
+  /// **'Also …'**
+  String get ankunft_g10_also;
+
+  /// No description provided for @ankunft_g10_schnee.
+  ///
+  /// In de, this message translates to:
+  /// **'Schöner Schnee.'**
+  String get ankunft_g10_schnee;
+
+  /// No description provided for @ankunft_g10_waage.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Waage'**
+  String get ankunft_g10_waage;
+
+  /// No description provided for @ankunft_g10_nehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schein nehmen'**
+  String get ankunft_g10_nehmen;
+
+  /// No description provided for @ankunft_g10_rampe.
+  ///
+  /// In de, this message translates to:
+  /// **'Laderampe 2'**
+  String get ankunft_g10_rampe;
+
+  /// No description provided for @ankunft_g10_schein.
+  ///
+  /// In de, this message translates to:
+  /// **'Frachtschein'**
+  String get ankunft_g10_schein;
+
+  /// No description provided for @ankunft_g10_zerbrechlich.
+  ///
+  /// In de, this message translates to:
+  /// **'zerbrechlich'**
+  String get ankunft_g10_zerbrechlich;
+
+  /// No description provided for @ankunft_g10_verderblich.
+  ///
+  /// In de, this message translates to:
+  /// **'verderblich'**
+  String get ankunft_g10_verderblich;
+
+  /// No description provided for @ankunft_g10_fragt.
+  ///
+  /// In de, this message translates to:
+  /// **'stellt Fragen'**
+  String get ankunft_g10_fragt;
+
+  /// No description provided for @ankunft_g10_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinauffahren'**
+  String get ankunft_g10_hinauf;
+
+  /// No description provided for @ankunft_g10_sekunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Sekunden'**
+  String get ankunft_g10_sekunden;
+
+  /// No description provided for @ankunft_g10_hoechstens.
+  ///
+  /// In de, this message translates to:
+  /// **'2 Personen, 160 kg'**
+  String get ankunft_g10_hoechstens;
+
+  /// No description provided for @ankunft_g10_hoehe.
+  ///
+  /// In de, this message translates to:
+  /// **'Tannenhöhe'**
+  String get ankunft_g10_hoehe;
+
+  /// No description provided for @ankunft_g10_aussteigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussteigen'**
+  String get ankunft_g10_aussteigen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
