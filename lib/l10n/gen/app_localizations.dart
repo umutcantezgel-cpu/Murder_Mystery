@@ -43850,6 +43850,84 @@ abstract class L {
   /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
   String get handgriff_stricken_tipp;
 
+  /// Auftrag: falsche Geständnisse in einem Schlafwagen nachspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel jedes Geständnis nach und sieh hin, was geschieht.'**
+  String get handgriff_nachstellen_auftrag;
+
+  /// Erste Hilfe: gedrückt halten sammelt Kraft, loslassen führt es aus, die Zettel unten wählen die Person
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.'**
+  String get handgriff_nachstellen_anfang;
+
+  /// Zu früh losgelassen, die Kisten rutschen zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Losgelassen rutscht alles wieder zurück. Halt durch.'**
+  String get handgriff_nachstellen_zurueck;
+
+  /// Tipp: beide Stärken ausprobieren
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.'**
+  String get handgriff_nachstellen_tipp;
+
+  /// Tipp: gedrückt halten, bis die Szene zu Ende ist
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.'**
+  String get handgriff_nachstellen_tippdauer;
+
+  /// Auftrag: als Briefträger klingeln, hinsehen und den Brief stempeln
+  ///
+  /// In de, this message translates to:
+  /// **'Klingle an jeder Tür und such den Stempel, der dazu passt.'**
+  String get handgriff_zustellen_auftrag;
+
+  /// Erste Hilfe: Klingel antippen, danach einen Stempel auf den Brief ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.'**
+  String get handgriff_zustellen_anfang;
+
+  /// Ein Stempel wurde benutzt, bevor geklingelt wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Erst klingeln, dann stempeln. So viel Zeit muss sein.'**
+  String get handgriff_zustellen_erst;
+
+  /// Der falsche Stempel auf dem Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.'**
+  String get handgriff_zustellen_falsch;
+
+  /// Am Ende: ein Brief mit fremdem Stempel, man tippt auf das passende Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Und dieser Brief? Vor welcher Tür hat er gelegen?'**
+  String get handgriff_zustellen_frage;
+
+  /// Am Ende: das falsche Haus gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Dort war es anders. Sieh dir das Bild auf dem Stempel an.'**
+  String get handgriff_zustellen_nein;
+
+  /// Tipp: der passende Stempel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.'**
+  String get handgriff_zustellen_tipp;
+
+  /// Tipp am Ende: das passende Haus leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Das Haus, das gerade leuchtet. Dort ist genau das geschehen.'**
+  String get handgriff_zustellen_tipptuer;
+
   /// Auftrag: Kerzen mit Kerben, die Zeit läuft rückwärts
   ///
   /// In de, this message translates to:

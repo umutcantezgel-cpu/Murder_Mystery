@@ -1390,6 +1390,37 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const nachstellenSzene = <String, Object?>{
+  'handgriff': 'nachstellen',
+  'id': 'nachstellen',
+  'titel': 'Fünf Leute, die es nicht waren',
+  'gestaendnisse': [
+    {'wer': 'waiter', 'art': 'gong', 'name': 'Morel', 'sagt': 'Ganz leise, versprochen.', 'leise': 'Das war leise!', 'laut': 'Das war etwas weniger leise.', 'grund': 'Davon wäre der ganze Zug aufgewacht', 'ende': 'Dann nehmen Sie ein Frühstück.'},
+    {'wer': 'student', 'art': 'schnarchen', 'name': 'Lukas', 'sagt': 'Halten Sie sich fest!', 'leise': 'Das war das Vorwort.', 'laut': 'Eine Socke!', 'grund': 'Davon fällt niemandem etwas auf den Kopf', 'ende': 'Ich war lauter.'},
+    {'wer': 'watchmaker', 'art': 'uhr', 'um': '0:57', 'mit': 'waiter', 'name': 'Brändli', 'sagt': 'Lassen Sie die Uhr laufen.', 'grund': 'Da stieß er gerade gegen Herrn Morel', 'ende': 'Wieder pünktlich.'},
+    {'wer': 'conductor', 'art': 'kisten', 'um': '0:55', 'zahl': 6, 'name': 'Huber', 'sagt': 'Ich musste ein wenig räumen.', 'grund': 'Ihm lagen sechs Kisten im Weg', 'ende': 'Wie spät ist es?'},
+    {'wer': 'countess', 'art': 'schreien', 'name': 'Die Gräfin', 'sagt': 'Lernen Sie etwas.', 'leise': 'Der Hut sitzt noch.', 'laut': 'Das war ich!', 'grund': 'Keine der Stimmen war ihre', 'ende': 'Ohne jede Ausbildung.'},
+  ],
+};
+
+const zustellenSzene = <String, Object?>{
+  'handgriff': 'zustellen',
+  'id': 'zustellen',
+  'titel': 'Neunzehn Sprachen',
+  'tueren': [
+    {'was': 'zurueck', 'name': 'Frau Sedlak', 'klingelt': 'Dreimal hinein, dreimal heraus.', 'danach': 'Annahme verweigert.'},
+    {'was': 'porto', 'name': 'Professor Lindner', 'klingelt': 'Er hat jede Tasche umgedreht.', 'danach': 'Porto fehlt.'},
+    {'was': 'umzug', 'name': 'Familie Marek', 'klingelt': 'So hallt es nur ohne Teppich.', 'danach': 'Empfänger verzogen.'},
+  ],
+  'stempel': [
+    {'was': 'umzug', 'wort': 'Empfänger verzogen', 'falsch': 'Hier sind die Zimmer nicht leer.'},
+    {'was': 'zurueck', 'wort': 'Annahme verweigert', 'falsch': 'Geschoben hat hier niemand etwas.'},
+    {'was': 'trauer', 'wort': 'Empfänger verstorben', 'falsch': 'Um Himmels willen, nein!'},
+    {'was': 'porto', 'wort': 'Porto fehlt'},
+  ],
+  'frage': {'was': 'umzug', 'zahl': 4, 'text': 'Und diese vier?', 'nein': 'Nein. Sehen Sie den Pfeil an.'},
+};
+
 const strickenSzene = <String, Object?>{
   'handgriff': 'stricken',
   'id': 'stricken',

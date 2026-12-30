@@ -63,6 +63,7 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'milchglas.dart';
 import 'mitschrift.dart';
+import 'nachstellen.dart';
 import 'nachtragen.dart';
 import 'hausstrom.dart';
 import 'querschnitt.dart';
@@ -125,6 +126,7 @@ import 'wand.dart';
 import 'wenden.dart';
 import 'wochenplan.dart';
 import 'wunderkerzen.dart';
+import 'zustellen.dart';
 import 'zahlenschloss.dart';
 import 'zeitraffer.dart';
 import 'zuruf.dart';
@@ -292,6 +294,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zuzweit => Zuzweit(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.kerzen => Kerzen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zustellen => Zustellen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.nachstellen => Nachstellen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stricken => Stricken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.doppelsinn => Doppelsinn(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.ausprobieren => Ausprobieren(szene: szene, onFertig: onFertig, onZurueck: zurueck),

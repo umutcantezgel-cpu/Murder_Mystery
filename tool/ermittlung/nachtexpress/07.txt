@@ -240,42 +240,75 @@ Fünf Geständnisse auf einer Seite. In deinem ganzen Beruf hast du nicht so vie
 = Disprove all five
 Du liest ihnen vor, warum es keiner von ihnen war. Sie hören zu wie Schüler, die alle durchgefallen sind. Lukas meldet sich und fragt, ob es eine Nachprüfung gibt.
 = You read out why none of them did it. They listen like pupils who have all failed. Lukas raises his hand and asks whether there is a resit.
-@raetsel r_falsch art=zuordnen
+@raetsel r_falsch art=handgriff
 # Fünf Leute, die es nicht waren
 = Five people who didn't do it
-Warum kann es nicht stimmen?
-= Why can't it be true?
-+links
-Morel, mit dem Gong
-= Morel, with the gong
-Lukas, durch Schnarchen
-= Lukas, by snoring
-Brändli, um drei vor eins
-= Brändli, at three minutes to one
-Huber, mit alten Füßen
-= Huber, with old feet
-Die Gräfin, durch leises Schreien
-= The Countess, by shouting quietly
-+rechts
-Davon wäre der ganze Zug aufgewacht
-= It would have woken the whole train
-Davon fällt niemandem etwas auf den Kopf
-= That doesn't make anything fall on anybody's head
-Da stieß er gerade gegen Herrn Morel
-= He was just bumping into Mr Morel
-Ihm lagen sechs Kisten im Weg
-= There were six crates in his way
-Sie hörte nebenan zwei Stimmen, und keine war ihre
-= She heard two voices next door, and neither was hers
+Lass dir jedes Geständnis vorführen. Ein Kissen mit Hut spielt das Opfer.
+= Have each confession acted out. A pillow with a hat plays the victim.
 ? Eins davon ist aus Messing und sehr laut.
 = One of them is made of brass and very loud.
 ? Schnarchen ist lästig, aber nicht gefährlich.
 = Snoring is a nuisance, but it isn't dangerous.
 ! countess: Dann war es wohl niemand. Können wir uns nicht darauf einigen?
 = Then I suppose it was nobody. Can't we agree on that?
-
-// ---------------------------------------------------------------- Drei Dinge zum Anfassen
-
+$ handgriff: "nachstellen"
++gestaendnis waiter art=gong
+Morel
+= Morel
+Mit dem Gong. Ich zeige es Ihnen. Ganz leise, versprochen.
+= With the gong. I'll show you. Very quietly, I promise.
+Das war leise! Fragen Sie alle. Es sind ja jetzt alle wach.
+= That was quiet! Ask anyone. They are all awake now, after all.
+Das war vielleicht ein kleines bisschen weniger leise.
+= That was perhaps a tiny bit less quiet.
+Davon wäre der ganze Zug aufgewacht
+= It would have woken the whole train
+Dann nehmen Sie wenigstens ein Frühstück von mir an.
+= Then at least accept a breakfast from me.
++gestaendnis student art=schnarchen
+Lukas
+= Lukas
+Ich schnarche, das Netz schwingt, oben fällt etwas herunter. Halten Sie sich fest!
+= I snore, the net swings, something falls down from the top. Hold on tight!
+Das war nur das Vorwort.
+= That was only the foreword.
+Eine Socke! Sehen Sie? Es geht schon los!
+= A sock! You see? It's starting!
+Davon fällt niemandem etwas auf den Kopf
+= That doesn't make anything fall on anybody's head
+In meiner Rechnung war der Koffer leichter. Und ich war lauter.
+= In my calculation the suitcase was lighter. And I was louder.
++gestaendnis watchmaker art=uhr um=0:57 mit=waiter
+Brändli
+= Brändli
+Drei Minuten vor eins. Mit Unterschrift. Lassen Sie die Uhr ruhig laufen.
+= Three minutes to one. Signed. Go ahead, let the clock run.
+Da stieß er gerade gegen Herrn Morel
+= He was just bumping into Mr Morel
+Verzeihung, Herr Morel. Schon wieder. Und wieder pünktlich.
+= I beg your pardon, Mr Morel. Again. And on time again.
++gestaendnis conductor art=kisten um=0:55 zahl=6
+Huber
+= Huber
+Ich bin nur schnell hinübergegangen. Gut, vorher musste ich ein wenig räumen.
+= I just popped across. Well, I did have to do a little clearing first.
+Ihm lagen sechs Kisten im Weg
+= There were six crates in his way
+So, ich bin frei! Wie spät ist es? Ach. Dann war es wohl doch jemand anderes.
+= There, I'm free! What time is it? Ah. Then I suppose it was somebody else after all.
++gestaendnis countess art=schreien
+Die Gräfin
+= The Countess
+Ich schreie jetzt. Bitte seien Sie still und lernen Sie etwas.
+= I am going to shout now. Please be quiet and learn something.
+Das war leise. Nicht einmal der Hut hat gezuckt.
+= That was quiet. Not even the hat twitched.
+Das war ich! So etwas vergisst ein Zug nicht.
+= That was me! A train doesn't forget a thing like that.
+Sie hörte nebenan zwei Stimmen, und keine war ihre
+= She heard two voices next door, and neither was hers
+Zwei Stimmen, ja. Und beide ohne jede Ausbildung.
+= Two voices, yes. And neither of them with any training.
 @stelle ofen_salon
 # Der Salonofen
 = The stove in the lounge car

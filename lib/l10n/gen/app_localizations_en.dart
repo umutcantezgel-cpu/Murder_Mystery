@@ -27323,6 +27323,58 @@ class LEn extends L {
       'This is the piece you want. One more tip and you’ll see how it’s knitted.';
 
   @override
+  String get handgriff_nachstellen_auftrag =>
+      'Act out each confession and see what happens.';
+
+  @override
+  String get handgriff_nachstellen_anfang =>
+      'Press and hold, then let go. The longer, the stronger. Pick whose turn it is below.';
+
+  @override
+  String get handgriff_nachstellen_zurueck =>
+      'Let go and it all slides back again. Keep holding.';
+
+  @override
+  String get handgriff_nachstellen_tipp =>
+      'A short press is gentle, a long one is strong. Try both.';
+
+  @override
+  String get handgriff_nachstellen_tippdauer =>
+      'Strength doesn’t count here. Keep holding until it’s over.';
+
+  @override
+  String get handgriff_zustellen_auftrag =>
+      'Ring at each door and find the stamp that fits.';
+
+  @override
+  String get handgriff_zustellen_anfang =>
+      'Pull the bell and watch what happens. Then drag the right stamp onto the letter.';
+
+  @override
+  String get handgriff_zustellen_erst =>
+      'Ring first, then stamp. There’s always time for that.';
+
+  @override
+  String get handgriff_zustellen_falsch =>
+      'That’s not what happened here. Luckily the ink comes off again.';
+
+  @override
+  String get handgriff_zustellen_frage =>
+      'And what about this letter? Which door was it lying at?';
+
+  @override
+  String get handgriff_zustellen_nein =>
+      'It was different there. Look at the picture on the stamp.';
+
+  @override
+  String get handgriff_zustellen_tipp =>
+      'It’s the stamp that’s glowing. Look at its picture, and then at the door.';
+
+  @override
+  String get handgriff_zustellen_tipptuer =>
+      'It’s the house that’s glowing. That’s exactly what happened there.';
+
+  @override
   String get handgriff_kerzen_auftrag =>
       'Turn back time and put out each candle as soon as it’s whole again.';
 

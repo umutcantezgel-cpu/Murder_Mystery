@@ -220,6 +220,12 @@ import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/bild/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/nachstellen.dart';
+import 'package:mordakte/handgriffe/nachstellen.dart';
+import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/zustellen.dart';
+import 'package:mordakte/handgriffe/zustellen.dart';
+import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zuzweit.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
@@ -2015,6 +2021,92 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'nachstellen') {
+        final zustand = t.state(find.byType(Nachstellen)) as dynamic, spiel = zustand.spiel as NachstellSpiel, plan = zustand.plan as Nachstellplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        Future<void> bis(bool Function() da) async {
+          for (var i = 0; i < 900 && !da(); i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        while (!spiel.fertig) {
+          final g = spiel.dran, a = g.art;
+          if (a.dauert) {
+            final f = await t.startGesture(plan.griff * u);
+            await bis(() => g.weit > 0.45);
+            await knips();
+            await bis(() => g.fertig);
+            await f.up();
+          } else {
+            for (final fest in a.geht ? [0.3, (a.wirft + math.min(1, a.weckt)) / 2] : [0.25, 0.97]) {
+              if (spiel.dran != g || g.fertig) break;
+              final f = await t.startGesture(plan.griff * u);
+              await bis(() => spiel.kraft >= fest);
+              if (fest > 0.5) await knips();
+              await f.up();
+              await bis(() => spiel.seit > 0.5);
+              await knips();
+              await bis(() => spiel.seit > 1.5);
+              await knips();
+              await bis(() => spiel.lage != Nachstellage.wirkt);
+            }
+          }
+          await bis(() => spiel.lage != Nachstellage.klar || spiel.seit > 1.4);
+          await knips();
+          await bis(() => spiel.lage != Nachstellage.klar);
+        }
+        await _ruhe(t, 30);
+        await knips();
+        return;
+      }
+      if (s['handgriff'] == 'zustellen') {
+        final zustand = t.state(find.byType(Zustellen)) as dynamic, spiel = zustand.spiel as ZustellSpiel, plan = zustand.plan as Zustellplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        while (spiel.lage == Zustelllage.tuer) {
+          final tuer = spiel.nr, was = spiel.tuer.was;
+          await t.tapAt(plan.klingel * u);
+          for (final e in [was.dauer * 0.5, was.dauer * 0.78, was.dauer]) {
+            for (var i = 0; i < 400 && spiel.klingel < e; i++) {
+              await _ruhe(t, 1);
+            }
+            await knips();
+          }
+          if (tuer == 0) {
+            await t.tapAt(plan.plaetze[spiel.passend == 0 ? 1 : 0].center * u);
+            await _ruhe(t, 14);
+            await knips();
+            await _ruhe(t, 40);
+          }
+          final f = await t.startGesture(plan.plaetze[spiel.passend].center * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(plan.plaetze[spiel.passend].center, plan.druck, i / 8)! * u);
+            await _ruhe(t, 1);
+          }
+          if (tuer == 1) await knips();
+          await f.up();
+          await _ruhe(t, 26);
+          await knips();
+          for (var i = 0; i < 900 && spiel.lage == Zustelllage.tuer && (spiel.nr == tuer || spiel.unterwegs); i++) {
+            await _ruhe(t, 1);
+            if (tuer == 0 && spiel.gang > 0.4 && spiel.gang < 0.44) await knips();
+          }
+        }
+        await _ruhe(t, 50);
+        await knips();
+        if (spiel.lage == Zustelllage.frage) {
+          await t.tapAt(plan.klein[spiel.tueren.indexWhere((x) => x.was == spiel.gefragt)].center * u);
+          await _ruhe(t, 40);
+          await knips();
+        }
         return;
       }
       if (s['handgriff'] == 'kerzen') {

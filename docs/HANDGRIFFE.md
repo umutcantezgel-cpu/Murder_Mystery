@@ -1099,6 +1099,29 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `nachstellen`: falsche Geständnisse nachspielen
+
+Oben ein aufgeschnittener Schlafwagen: drei schlafen, daneben sitzt ein Kissen mit Hut unter dem Gepäcknetz. Unten führt vor, wer gesteht. Man hält gedrückt (je länger, desto kräftiger), lässt los und sieht zu, wer aufwacht und was herunterfällt. Bei `uhr` und `kisten` hält man, bis die Szene zu Ende ist. Wer widerlegt ist, bekommt den Grund mit Rotstift quer darüber. Die Reihenfolge ist frei.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gestaendnisse` | zwei bis sechs: `art`, `name` (auf dem Zettel), `sagt` (beim Aussuchen), `leise` und `laut` (nach einem sachten, einem kräftigen Versuch), `grund` (Rotstift), `ende` (was die Person dazu sagt) |
+| `wer` oder `aussehen` | wer gesteht: eine Person des Kapitels oder ein eigenes Aussehen |
+| `art` | nie: `gong`, `schnarchen`, `schreien`, `niesen`, `pusten`. So geht es wirklich: `ball` (nicht zu fest), `angel`, `teppich`. Zur falschen Zeit: `uhr` (`um`, dazu `mit` oder `mit_aussehen`), `kisten` (`um`, `zahl`) |
+| `ding` | was im Netz liegt, ein Schlüssel aus den Fundstücken (sonst ein Koffer) |
+
+## `zustellen`: ein Morgen als Briefträger
+
+Man steht vor einer Tür, in der Tasche liegt ein Brief, und unten stehen Stempel mit Bildern statt Wörtern. Man zieht an der Klingel und sieht zu, was geschieht: Der Brief kommt dreimal wieder heraus, jemand dreht die leeren Taschen um, hinter der Tür ist nur noch ein Nagel in der Wand. Dann zieht (oder tippt) man den Stempel auf den Brief, der genau das sagt. Der richtige bekommt sein Wort auf den Griff, der falsche verblasst wieder. Am Ende kann ein fremder Brief kommen (`frage`): Vor welcher Tür hat der gelegen?
+
+| Feld | Bedeutung |
+| --- | --- |
+| `tueren` | zwei bis sieben: `was`, `name` (Anschrift), `klingelt` (beim Klingeln), `danach` (nach dem richtigen Stempel) |
+| `stempel` | zu jeder Tür einer, gern ein paar mehr: `was`, `wort` (was er heißt), `falsch` (wenn er nicht passt) |
+| `was` | `umzug`, `zurueck`, `trauer`, `porto`, `hund`, `reise`, `verwischt`, `schlaf`. Bild, Farbe und Auftritt gehören dazu (`Vorfall`) |
+| `frage` | `was`, `zahl` (so viele halbe Umschläge), `text`, `nein` |
+| `wer` | wer das alles erzählt |
+
 ## `kerzen`: die Zeit läuft rückwärts
 
 Auf dem Tisch brennen zwei bis fünf Kerzen mit Kerben, ganz links steht eine neue zum Vergleichen. Dreht man die Zeiger der Taschenuhr zurück (am Zifferblatt, oder den linken Knopf halten, antippen sind fünf Minuten), wachsen die Kerzen wieder. Ist eine so lang wie eine neue, wurde sie in diesem Augenblick angezündet: antippen löscht sie, und die Uhrzeit hängt daran. Zu früh oder zu spät brennt sie weiter. Weil die Leuchter verschieden hoch sind, muss man die Abschnitte zählen. Mit `strom` geht unterwegs das Licht an, denn da war noch kein Stromausfall. Sind alle ganz, läuft der Abend in fünf Sekunden noch einmal richtig herum.

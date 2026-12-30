@@ -1170,6 +1170,30 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "nachstellen": {
+   "name": [
+    "Das Kissen mit dem Hut",
+    "The pillow with the hat"
+   ],
+   "text": [
+    "Alle wollen es gewesen sein. Spiel jedes Geständnis nach und sieh, wer dabei aufwacht und was herunterfällt.",
+    "They all say they did it. Act out each confession and see who wakes up and what falls down."
+   ],
+   "was": "kissen",
+   "farbe": "7D4F58"
+  },
+  "zustellen": {
+   "name": [
+    "Ein Morgen als Briefträger",
+    "A morning as a postman"
+   ],
+   "text": [
+    "Klingle an fremden Türen, sieh hin, was geschieht, und such den Stempel, der das ohne Worte sagt.",
+    "Ring at strange doors, watch what happens and find the stamp that says it without words."
+   ],
+   "was": "schirmmuetze",
+   "farbe": "2F4A6B"
+  },
   "kerzen": {
    "name": [
     "Kerzen mit Kerben",
@@ -11059,6 +11083,354 @@
     ]
    ]
   },
+  "zustellen": {
+   "titel": [
+    [
+     "Die Post ist da",
+     "The post’s here"
+    ],
+    [
+     "Ein Morgen im Schnee",
+     "A morning in the snow"
+    ],
+    [
+     "Alle Türen, alle Briefe",
+     "Every door, every letter"
+    ],
+    [
+     "Stempel, die reden",
+     "Stamps that talk"
+    ],
+    [
+     "Klingelpartie",
+     "Ringing the bells"
+    ]
+   ],
+   "auftrag": [
+    "Klingle, sieh hin und stemple.",
+    "Ring, watch and stamp."
+   ],
+   "hilfen": [
+    [
+     "Sieh dir auch das Fenster neben der Tür an und das, was davor liegt.",
+     "Look at the window next to the door as well, and at what’s lying outside."
+    ],
+    [
+     "Auf manchen Briefen fehlt etwas. Schau auf die Ecke oben rechts.",
+     "There’s something missing on some letters. Look at the top right corner."
+    ],
+    [
+     "Du darfst klingeln, so oft du magst.",
+     "You can ring as often as you like."
+    ]
+   ],
+   "ende": [
+    [
+     "Die Tasche ist leer, und deine Füße sind kalt. Ein guter Morgen.",
+     "The bag’s empty, and your feet are cold. A good morning."
+    ],
+    [
+     "Alle Briefe sind versorgt. Sogar die, die keiner haben wollte.",
+     "All the letters are taken care of. Even the ones nobody wanted."
+    ],
+    [
+     "Für jeden Brief der richtige Stempel. Auf dem Postamt nickt man dir zu.",
+     "The right stamp for every letter. They’re nodding at you at the post office."
+    ]
+   ],
+   "namen": [
+    [
+     "Familie Hollerbusch",
+     "The Hollerbusch family"
+    ],
+    [
+     "Frau Zwirn",
+     "Mrs Zwirn"
+    ],
+    [
+     "Herr Knopfloch",
+     "Mr Knopfloch"
+    ],
+    [
+     "Tante Amalie",
+     "Aunt Amalie"
+    ],
+    [
+     "Fräulein Sommer",
+     "Miss Sommer"
+    ],
+    [
+     "Familie Quast",
+     "The Quast family"
+    ],
+    [
+     "Herr Dattel",
+     "Mr Dattel"
+    ],
+    [
+     "Frau Kapitän Lund",
+     "Captain Lund"
+    ],
+    [
+     "Onkel Ferdinand",
+     "Uncle Ferdinand"
+    ],
+    [
+     "Frau Birnbaum",
+     "Mrs Birnbaum"
+    ],
+    [
+     "Geschwister Pfeffer",
+     "The Pfeffer sisters"
+    ],
+    [
+     "Herr Uhrmacher Tick",
+     "Mr Tick, watchmaker"
+    ]
+   ],
+   "faelle": {
+    "umzug": {
+     "wort": [
+      "Empfänger verzogen",
+      "Addressee has moved"
+     ],
+     "klingelt": [
+      [
+       "Hörst du, wie das hallt? Und drüben zeigt jemand die Straße hinunter.",
+       "Do you hear that echo? And over there somebody’s pointing down the street."
+      ],
+      [
+       "Nur noch ein Nagel in der Wand. Und eine Nachbarin, die alles weiß.",
+       "Just a nail left in the wall. And a neighbour who knows everything."
+      ]
+     ],
+     "danach": [
+      [
+       "Umgezogen, samt Klavier. Das Klavier wollte nicht.",
+       "Moved house, piano and all. The piano didn’t want to."
+      ],
+      [
+       "Jetzt wohnen sie am See. Die Nachbarin wollte auch immer an den See.",
+       "They live by the lake now. The neighbour always wanted to live by the lake, too."
+      ]
+     ],
+     "falsch": [
+      "Hier wohnt aber noch jemand.",
+      "But somebody still lives here."
+     ]
+    },
+    "zurueck": {
+     "wort": [
+      "Annahme verweigert",
+      "Delivery refused"
+     ],
+     "klingelt": [
+      [
+       "Hinein, heraus, hinein, heraus. Und dann noch ein Finger.",
+       "In, out, in, out. And then a finger as well."
+      ],
+      [
+       "Der Brief will hinein. Die Tür will nicht.",
+       "The letter wants in. The door doesn’t."
+      ]
+     ],
+     "danach": [
+      [
+       "Den nimmt hier keiner. Es ist eine Rechnung, und das weiß man da drinnen.",
+       "Nobody’s taking that one. It’s a bill, and they know it in there."
+      ],
+      [
+       "Nächste Woche versuchst du es mit einem Brief, der nach Lavendel riecht.",
+       "Next week you’ll try a letter that smells of lavender."
+      ]
+     ],
+     "falsch": [
+      "Geschoben hat hier niemand etwas.",
+      "Nobody pushed anything here."
+     ]
+    },
+    "trauer": {
+     "wort": [
+      "Empfänger verstorben",
+      "Addressee deceased"
+     ],
+     "klingelt": [
+      [
+       "Eine Schleife, eine Kerze. Du nimmst die Mütze ab.",
+       "A ribbon, a candle. You take off your cap."
+      ],
+      [
+       "Hinter dem Vorhang brennt eine Kerze. Man hört nicht einmal die Uhr.",
+       "A candle’s burning behind the curtain. You can’t even hear the clock."
+      ]
+     ],
+     "danach": [
+      [
+       "Diesen Stempel drückt man leise.",
+       "You press this one down quietly."
+      ],
+      [
+       "Du bleibst noch einen Augenblick stehen. Der Schnee auch.",
+       "You stay for a moment longer. So does the snow."
+      ]
+     ],
+     "falsch": [
+      "Um Himmels willen, nein. Hier leben alle.",
+      "Good heavens, no. Everybody’s alive here."
+     ]
+    },
+    "porto": {
+     "wort": [
+      "Porto fehlt",
+      "Postage missing"
+     ],
+     "klingelt": [
+      [
+       "Links nichts, rechts nichts. Aber eine Motte. Und ein Knopf!",
+       "Nothing on the left, nothing on the right. But there’s a moth. And a button!"
+      ],
+      [
+       "Erst die linke Tasche, dann die rechte. Die Motte zieht aus.",
+       "First the left pocket, then the right one. The moth’s moving out."
+      ]
+     ],
+     "danach": [
+      [
+       "Den Knopf darf die Post leider nicht annehmen.",
+       "I’m afraid the post office can’t accept the button."
+      ],
+      [
+       "Du legst es aus. Bezahlt wird in Pflaumenmus.",
+       "You pay for it yourself. You’ll be paid back in plum jam."
+      ]
+     ],
+     "falsch": [
+      "Am Geld liegt es hier nicht. Die Marke klebt.",
+      "Money’s not the problem here. There’s a stamp on it."
+     ]
+    },
+    "hund": {
+     "wort": [
+      "Hund war schneller",
+      "The dog was faster"
+     ],
+     "klingelt": [
+      [
+       "Oh. Jemand freut sich sehr über die Post.",
+       "Oh. Somebody’s very happy about the post."
+      ],
+      [
+       "Vier Pfoten, ein Schwanz, und schon ist der Brief weg.",
+       "Four paws, one tail, and the letter’s gone already."
+      ]
+     ],
+     "danach": [
+      [
+       "Er hat ihn nicht gelesen. Er hat ihn nur sehr gemocht.",
+       "He didn’t read it. He just liked it very much."
+      ],
+      [
+       "Jetzt hat der Brief Zahnabdrücke. Kleine, freundliche.",
+       "Now the letter’s got tooth marks. Small, friendly ones."
+      ]
+     ],
+     "falsch": [
+      "Gebissen hat hier niemand.",
+      "Nobody did any biting here."
+     ]
+    },
+    "reise": {
+     "wort": [
+      "Verreist",
+      "Gone travelling"
+     ],
+     "klingelt": [
+      [
+       "Sechs Zeitungen, drei Flaschen Milch. Und jetzt auch noch das Dach.",
+       "Six newspapers, three bottles of milk. And now the roof as well."
+      ],
+      [
+       "Niemand. Nur der Schnee kommt vom Dach und sagt guten Tag.",
+       "Nobody. Just the snow coming off the roof to say hello."
+      ]
+     ],
+     "danach": [
+      [
+       "Sie sind am Meer. Auf dem Zettel an der Tür scheint die Sonne.",
+       "They’re at the seaside. The sun’s shining on the note on the door."
+      ],
+      [
+       "In zwei Wochen sind sie zurück. Die Milch ist dann vermutlich Käse.",
+       "They’ll be back in two weeks. By then the milk will probably be cheese."
+      ]
+     ],
+     "falsch": [
+      "Verreist ist hier niemand.",
+      "Nobody’s gone away here."
+     ]
+    },
+    "verwischt": {
+     "wort": [
+      "Anschrift unleserlich",
+      "Address unreadable"
+     ],
+     "klingelt": [
+      [
+       "Einmal so herum, einmal andersherum. Lesen kann das kein Mensch.",
+       "One way up, then the other way up. Nobody on earth can read that."
+      ],
+      [
+       "Der Schnee war zuerst am Brief. Jetzt ist alles blau.",
+       "The snow got to the letter first. Now it’s all blue."
+      ]
+     ],
+     "danach": [
+      [
+       "Es könnte auch ein Rezept für Blaubeersuppe sein.",
+       "It could just as well be a recipe for blueberry soup."
+      ],
+      [
+       "Irgendwo wartet jemand auf genau diesen Klecks.",
+       "Somewhere, somebody’s waiting for this very blot."
+      ]
+     ],
+     "falsch": [
+      "Die Anschrift ist doch gut zu lesen.",
+      "But the address is easy to read."
+     ]
+    },
+    "schlaf": {
+     "wort": [
+      "Bitte später",
+      "Later, please"
+     ],
+     "klingelt": [
+      [
+       "Die Läden gehen auf. Die Augen nicht.",
+       "The shutters open. The eyes don’t."
+      ],
+      [
+       "Er hat gegähnt, genickt und weitergeschlafen. In dieser Reihenfolge.",
+       "He yawned, nodded and went on sleeping. In that order."
+      ]
+     ],
+     "danach": [
+      [
+       "Um elf noch einmal. Oder um zwölf. Oder im Frühling.",
+       "Try again at eleven. Or at twelve. Or in spring."
+      ],
+      [
+       "Du ziehst die Schuhe aus und gehst auf Socken weiter.",
+       "You take off your shoes and walk on in your socks."
+      ]
+     ],
+     "falsch": [
+      "Hier sind alle wach.",
+      "Everybody’s awake here."
+     ]
+    }
+   }
+  },
   "kerzen": {
    "titel": [
     [
@@ -11535,6 +11907,455 @@
        "Der Faden hängt noch genauso da.",
        "The yarn’s still hanging there just like that."
       ]
+     ]
+    }
+   }
+  },
+  "nachstellen": {
+   "leute": [
+    {
+     "name": "Alma",
+     "coat": "#7a3f4e",
+     "skin": "#f0cdb4",
+     "hair": "#c98a3c",
+     "hat": "none",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Bruno",
+     "coat": "#3e5f6b",
+     "skin": "#8a5a3c",
+     "hair": "#1d1512",
+     "hat": "none",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Coco",
+     "coat": "#d08a3a",
+     "skin": "#d9a47e",
+     "hair": "#2a1a14",
+     "hat": "beret",
+     "headColor": "#3e6f73",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Dietz",
+     "coat": "#5b5148",
+     "skin": "#f0c7a8",
+     "hair": "#9a9a9a",
+     "hat": "bowler",
+     "build": "small",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Schnurrbart"
+    },
+    {
+     "name": "Edda",
+     "coat": "#6b7f45",
+     "skin": "#efc9ab",
+     "hair": "#d9d3c8",
+     "hat": "bun",
+     "build": "small",
+     "outfit": "dress",
+     "gender": "w",
+     "feature": "Brille"
+    },
+    {
+     "name": "Falk",
+     "coat": "#2f4a6b",
+     "skin": "#e6bd9c",
+     "hair": "#b5522b",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Vollbart"
+    },
+    {
+     "name": "Greta",
+     "coat": "#8a4a8a",
+     "skin": "#c98f6b",
+     "hair": "#3b2a20",
+     "hat": "cloche",
+     "build": "normal",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Holm",
+     "coat": "#a0522d",
+     "skin": "#e3b493",
+     "hair": "#6b5442",
+     "hat": "cap",
+     "build": "broad",
+     "outfit": "suit",
+     "gender": "m"
+    },
+    {
+     "name": "Ida",
+     "coat": "#c25a6a",
+     "skin": "#5e3b26",
+     "hair": "#1b1212",
+     "hat": "bun",
+     "build": "slim",
+     "outfit": "dress",
+     "gender": "w"
+    },
+    {
+     "name": "Jupp",
+     "coat": "#4b5d52",
+     "skin": "#e8c9b0",
+     "hair": "#d9d3c8",
+     "hat": "fedora",
+     "build": "normal",
+     "outfit": "suit",
+     "gender": "m",
+     "feature": "Brille"
+    },
+    {
+     "name": "Kira",
+     "coat": "#3a7a6a",
+     "skin": "#e0b89a",
+     "hair": "#7a2f22",
+     "hat": "none",
+     "build": "tall",
+     "outfit": "suit",
+     "gender": "w",
+     "feature": "Sommersprossen"
+    },
+    {
+     "name": "Ludo",
+     "coat": "#c9a23c",
+     "skin": "#d9aa83",
+     "hair": "#2b1d16",
+     "hat": "none",
+     "build": "slim",
+     "outfit": "suit",
+     "gender": "m"
+    }
+   ],
+   "titel": [
+    [
+     "Alle waren es",
+     "Everybody did it"
+    ],
+    [
+     "Das Kissen mit dem Hut",
+     "The pillow with the hat"
+    ],
+    [
+     "Ich war es! Nein, ich!",
+     "It was me! No, me!"
+    ],
+    [
+     "Nachts im Schlafwagen",
+     "At night in the sleeping car"
+    ],
+    [
+     "Zu viele Geständnisse",
+     "Too many confessions"
+    ]
+   ],
+   "auftrag": [
+    "Wer war es? Es muss fallen, und alle schlafen weiter.",
+    "Who did it? It must fall, and nobody must wake up."
+   ],
+   "hilfen": [
+    [
+     "Kurz halten ist sacht, lange halten ist kräftig.",
+     "A short press is gentle, a long one is strong."
+    ],
+    [
+     "Wer eine Uhrzeit nennt, hat dafür meistens jemanden getroffen.",
+     "Anyone who names a time has usually run into somebody."
+    ],
+    [
+     "Alles Laute weckt den Wagen. Such nach etwas Leisem.",
+     "Anything loud wakes the carriage. Look for something quiet."
+    ]
+   ],
+   "ende": [
+    [
+     "Einmal ging es wirklich. Die anderen wollten nur nicht zurückstehen.",
+     "It really worked once. The others just didn’t want to be left out."
+    ],
+    [
+     "Das Kissen verzeiht allen. Der Hut hat eine Beule.",
+     "The pillow forgives everyone. The hat’s got a dent."
+    ],
+    [
+     "Fall gelöst. Und die drei nebenan haben nichts gemerkt. Fast nichts.",
+     "Case solved. And the three next door didn’t notice a thing. Almost."
+    ]
+   ],
+   "dinge": [
+    "koffer",
+    "apothekertasche",
+    "giesskanne",
+    "stiefel",
+    "pokal"
+   ],
+   "faelle": {
+    "gong": {
+     "sagt": [
+      [
+       "Mit dem Gong. Aber wirklich nur ein ganz kleines bisschen.",
+       "With the gong. But really just a tiny little bit."
+      ],
+      [
+       "Ein Gong, ein Schlag. Ganz leise natürlich.",
+       "One gong, one stroke. Very quietly, of course."
+      ]
+     ],
+     "leise": [
+      "Siehst du, kaum zu hören! Warum ist hier überall Licht?",
+      "See, you could hardly hear it! Why are all the lights on?"
+     ],
+     "laut": [
+      "Gut, das hat man vielleicht auch in der Lok gehört.",
+      "All right, maybe they heard that in the engine as well."
+     ],
+     "grund": [
+      "Davon wachen alle auf",
+      "That wakes everybody up"
+     ],
+     "ende": [
+      "Dann war ich es eben nicht. Den Gong behalte ich trotzdem.",
+      "So it wasn’t me, then. I’m keeping the gong anyway."
+     ]
+    },
+    "schnarchen": {
+     "sagt": [
+      [
+       "Ich habe alles heruntergeschnarcht. Pass auf!",
+       "I snored the whole thing down. Watch this!"
+      ],
+      [
+       "Mein Schnarchen hat schon einmal einen Kirchturm verschoben.",
+       "My snoring once moved a church tower."
+      ]
+     ],
+     "leise": [
+      "Das war erst das Einatmen.",
+      "That was only me breathing in."
+     ],
+     "laut": [
+      "Eine Socke ist doch auch etwas!",
+      "Well, a sock’s something!"
+     ],
+     "grund": [
+      "Davon fällt nur eine Socke",
+      "All that falls is a sock"
+     ],
+     "ende": [
+      "Wem gehört eigentlich die Socke?",
+      "Whose sock is it, anyway?"
+     ]
+    },
+    "schreien": {
+     "sagt": [
+      [
+       "Ich habe das Ding heruntergebrüllt. Halt dir die Ohren zu.",
+       "I bellowed the thing down. Cover your ears."
+      ],
+      [
+       "Ich habe es angeschrien, bis es nachgab.",
+       "I shouted at it until it gave in."
+      ]
+     ],
+     "leise": [
+      "Das war noch sehr höflich.",
+      "That was still very polite."
+     ],
+     "laut": [
+      "So! Und? Ach. Guten Morgen allerseits.",
+      "There! Well? Oh. Good morning, everybody."
+     ],
+     "grund": [
+      "Leise hilft nicht, laut weckt alle",
+      "Quiet doesn’t help, loud wakes everyone"
+     ],
+     "ende": [
+      "Wenn ich höflich bin, bin ich einfach zu leise.",
+      "When I’m polite, I’m just too quiet."
+     ]
+    },
+    "niesen": {
+     "sagt": [
+      [
+       "Ein Nieser, und oben kam alles ins Rutschen.",
+       "One sneeze, and everything up there started sliding."
+      ],
+      [
+       "Ich habe geniest. Mehr sage ich ohne Taschentuch nicht.",
+       "I sneezed. I’m saying nothing more without a handkerchief."
+      ]
+     ],
+     "leise": [
+      "Das zählt nicht. Das war nur das linke Nasenloch.",
+      "That doesn’t count. That was only the left nostril."
+     ],
+     "laut": [
+      "Gesundheit, sagen alle. Alle sind nämlich wach.",
+      "Everyone’s saying bless you. Because everyone’s awake."
+     ],
+     "grund": [
+      "Dabei bleibt keiner im Schlaf",
+      "Nobody sleeps through that"
+     ],
+     "ende": [
+      "Hat vielleicht jemand ein Taschentuch?",
+      "Has anybody got a handkerchief, perhaps?"
+     ]
+    },
+    "pusten": {
+     "sagt": [
+      [
+       "Ich habe ganz fest gepustet. Das war ein Sturm!",
+       "I blew really hard. It was a storm!"
+      ],
+      [
+       "Ich puste jeden Geburtstagskuchen in einem Zug aus. Schau!",
+       "I can blow out any birthday cake in one go. Look!"
+      ]
+     ],
+     "leise": [
+      "Die Feder hat gezuckt. Immerhin.",
+      "The feather twitched. That’s something."
+     ],
+     "laut": [
+      "Schau, wie sie fliegt! Und oben? Oh.",
+      "Look at it fly! And up there? Oh."
+     ],
+     "grund": [
+      "Davon fliegt nur eine Feder",
+      "All that flies is a feather"
+     ],
+     "ende": [
+      "Für eine Feder war es ein Sturm.",
+      "For a feather it was a storm."
+     ]
+    },
+    "ball": {
+     "sagt": [
+      [
+       "Ein Wollball und ein guter Wurf. Nur nicht zu fest!",
+       "A ball of wool and a good throw. Just not too hard!"
+      ],
+      [
+       "Ich habe geworfen. Zu sacht hilft nicht, zu fest rumst es.",
+       "I threw it. Too soft won’t help, too hard and it goes thump."
+      ]
+     ],
+     "leise": [
+      "Zu kurz. Der Ball ist wohl müde.",
+      "Too short. I think the ball’s tired."
+     ],
+     "laut": [
+      "Viel zu fest! Jetzt ist der ganze Wagen wach.",
+      "Far too hard! Now the whole carriage is awake."
+     ],
+     "grund": [
+      "So kann es gewesen sein",
+      "It could’ve been like that"
+     ],
+     "ende": [
+      "Getroffen! Und keiner hat es gehört. Außer dir.",
+      "Bull’s-eye! And nobody heard a thing. Except you."
+     ]
+    },
+    "angel": {
+     "sagt": [
+      [
+       "Ich angle gern. Auch ohne Wasser.",
+       "I like fishing. Even without water."
+      ],
+      [
+       "Mit der Angel, durch den halben Wagen. Ein alter Trick.",
+       "With the fishing rod, right across the carriage. An old trick."
+      ]
+     ],
+     "leise": [
+      "Die Schnur ist zu kurz geflogen. Noch einmal, mit Schwung!",
+      "The line didn’t fly far enough. Once more, with a swing!"
+     ],
+     "grund": [
+      "So kann es gewesen sein",
+      "It could’ve been like that"
+     ],
+     "ende": [
+      "Angebissen! Der schwerste Fang meines Lebens.",
+      "Got a bite! The heaviest catch of my life."
+     ]
+    },
+    "teppich": {
+     "sagt": [
+      [
+       "Ich habe nur am Teppich gezogen. Er geht durch den ganzen Wagen.",
+       "I only pulled the carpet. It goes right through the carriage."
+      ],
+      [
+       "Ein Ruck am Läufer, und oben rutscht es. Glaub mir.",
+       "One tug at the runner, and up there it slides. Believe me."
+      ]
+     ],
+     "leise": [
+      "Er rutscht noch nicht. Fester!",
+      "It’s not slipping yet. Harder!"
+     ],
+     "grund": [
+      "So kann es gewesen sein",
+      "It could’ve been like that"
+     ],
+     "ende": [
+      "Der Teppich liegt jetzt schief. Das tut mir am meisten leid.",
+      "The carpet’s crooked now. That’s what I’m sorriest about."
+     ]
+    },
+    "uhr": {
+     "sagt": [
+      [
+       "Um {Z}, ganz genau. Lass die Uhr ruhig laufen.",
+       "At {Z}, exactly. Go on, let the clock run."
+      ],
+      [
+       "Ich war es, um {Z}. So etwas merkt man sich.",
+       "It was me, at {Z}. You remember a thing like that."
+      ]
+     ],
+     "grund": [
+      "Da stieß {A} mit {B} zusammen",
+      "{A} was bumping into {B} then"
+     ],
+     "ende": [
+      "Stimmt. Davon habe ich noch die Beule.",
+      "True. I’ve still got the bump."
+     ]
+    },
+    "kisten": {
+     "sagt": [
+      [
+       "Ich war ganz schnell. Nur die Kisten standen etwas ungünstig.",
+       "I was very quick. It’s just that the crates were a bit in the way."
+      ],
+      [
+       "Die paar Kisten? Die habe ich zur Seite gepustet. Fast.",
+       "Those few crates? I blew them aside. Almost."
+      ]
+     ],
+     "grund": [
+      "Da war alles längst vorbei",
+      "It was long over by then"
+     ],
+     "ende": [
+      "Zehn Minuten? Mir kam es vor wie neun.",
+      "Ten minutes? It felt like nine."
      ]
     }
    }
