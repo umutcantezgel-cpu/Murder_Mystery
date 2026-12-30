@@ -230,7 +230,11 @@ ActionTarget? _angebot(MordakteGame game) =>
     game.target.value ??
     (game.zumZiel.value == null ? null : ActionTarget(id: '', label: game.freieWahl ? oberflaeche.ziel_naechste_spur : oberflaeche.ziel_zum_ziel, kind: 'weg', x: 0, y: 0));
 
-String _artVon(ActionTarget z) => z.label == oberflaeche.ziel_verstecken ? 'hide' : z.kind;
+String _artVon(ActionTarget z) => switch (z.label) {
+      final l when l == oberflaeche.ziel_verstecken => 'hide',
+      final l when l == oberflaeche.haende_anpacken => 'haende',
+      _ => z.kind,
+    };
 
 /// Das Bildchen einer Handlung, auf dem runden Knopf wie in der Leiste am PC.
 void _zeichne(Canvas canvas, Offset ic, String kind, Color farbe) {
@@ -257,6 +261,8 @@ void _zeichne(Canvas canvas, Offset ic, String kind, Color farbe) {
       canvas.drawLine(ic.translate(-5, -10), ic.translate(5, -10), ink);
       canvas.drawCircle(ic.translate(-2, 4), 1.6, fill);
       canvas.drawCircle(ic.translate(3, 2), 1.2, fill);
+    case 'haende':
+      WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.haende, ink.color, groesse: 2.3);
     case 'hide':
       canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: ic, width: 16, height: 21), const Radius.circular(2)), ink);
       canvas.drawLine(ic.translate(0, -10), ic.translate(0, 10), ink);
