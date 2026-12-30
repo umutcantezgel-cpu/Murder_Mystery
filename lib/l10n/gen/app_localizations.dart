@@ -37933,6 +37933,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Überspringen'**
   String get auftakt_ueberspringen;
+
+  /// No description provided for @ankunft_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get ankunft_weiter;
+
+  /// No description provided for @ankunft_halten_taste.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte D oder → gedrückt, oder halte die Maustaste.'**
+  String get ankunft_halten_taste;
+
+  /// No description provided for @ankunft_halten_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte den Finger auf das Bild.'**
+  String get ankunft_halten_finger;
+
+  /// No description provided for @ankunft_wischen_maus.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh mit gedrückter Maustaste über das Bild.'**
+  String get ankunft_wischen_maus;
+
+  /// No description provided for @ankunft_wischen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch mit dem Finger über das Bild.'**
+  String get ankunft_wischen_finger;
+
+  /// No description provided for @ankunft_rm_bitten.
+  ///
+  /// In de, this message translates to:
+  /// **'Höflich bitten'**
+  String get ankunft_rm_bitten;
+
+  /// No description provided for @ankunft_rm_bitte.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!'**
+  String get ankunft_rm_bitte;
+
+  /// No description provided for @ankunft_rm_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte umdrehen'**
+  String get ankunft_rm_umdrehen;
+
+  /// No description provided for @ankunft_rm_scheibe.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheibe freiwischen'**
+  String get ankunft_rm_scheibe;
+
+  /// No description provided for @ankunft_ne_warten.
+  ///
+  /// In de, this message translates to:
+  /// **'Warten'**
+  String get ankunft_ne_warten;
+
+  /// No description provided for @ankunft_ne_niesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Niesen'**
+  String get ankunft_ne_niesen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

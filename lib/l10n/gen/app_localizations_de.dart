@@ -23669,4 +23669,40 @@ class LDe extends L {
 
   @override
   String get auftakt_ueberspringen => 'Überspringen';
+
+  @override
+  String get ankunft_weiter => 'Weiter';
+
+  @override
+  String get ankunft_halten_taste =>
+      'Halte D oder → gedrückt, oder halte die Maustaste.';
+
+  @override
+  String get ankunft_halten_finger => 'Halte den Finger auf das Bild.';
+
+  @override
+  String get ankunft_wischen_maus =>
+      'Zieh mit gedrückter Maustaste über das Bild.';
+
+  @override
+  String get ankunft_wischen_finger => 'Wisch mit dem Finger über das Bild.';
+
+  @override
+  String get ankunft_rm_bitten => 'Höflich bitten';
+
+  @override
+  String get ankunft_rm_bitte =>
+      'Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!';
+
+  @override
+  String get ankunft_rm_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_rm_scheibe => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_ne_warten => 'Warten';
+
+  @override
+  String get ankunft_ne_niesen => 'Niesen';
 }

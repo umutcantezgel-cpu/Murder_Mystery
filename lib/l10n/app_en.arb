@@ -8162,5 +8162,16 @@
   "auftakt_laeuten": "Ring the bell",
   "auftakt_nochmal": "Ring once more",
   "auftakt_eintreten": "Go in",
-  "auftakt_ueberspringen": "Skip"
+  "auftakt_ueberspringen": "Skip",
+  "ankunft_weiter": "Continue",
+  "ankunft_halten_taste": "Hold D or →, or hold the mouse button.",
+  "ankunft_halten_finger": "Hold your finger on the picture.",
+  "ankunft_wischen_maus": "Drag the mouse across the picture.",
+  "ankunft_wischen_finger": "Wipe your finger across the picture.",
+  "ankunft_rm_bitten": "Ask politely",
+  "ankunft_rm_bitte": "Please.|If you would be so kind.|Dear moor, please!",
+  "ankunft_rm_umdrehen": "Turn the card over",
+  "ankunft_rm_scheibe": "Wipe the window",
+  "ankunft_ne_warten": "Wait",
+  "ankunft_ne_niesen": "Sneeze"
 }

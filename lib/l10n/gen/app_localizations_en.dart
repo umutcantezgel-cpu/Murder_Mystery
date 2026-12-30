@@ -23607,4 +23607,38 @@ class LEn extends L {
 
   @override
   String get auftakt_ueberspringen => 'Skip';
+
+  @override
+  String get ankunft_weiter => 'Continue';
+
+  @override
+  String get ankunft_halten_taste => 'Hold D or →, or hold the mouse button.';
+
+  @override
+  String get ankunft_halten_finger => 'Hold your finger on the picture.';
+
+  @override
+  String get ankunft_wischen_maus => 'Drag the mouse across the picture.';
+
+  @override
+  String get ankunft_wischen_finger => 'Wipe your finger across the picture.';
+
+  @override
+  String get ankunft_rm_bitten => 'Ask politely';
+
+  @override
+  String get ankunft_rm_bitte =>
+      'Please.|If you would be so kind.|Dear moor, please!';
+
+  @override
+  String get ankunft_rm_umdrehen => 'Turn the card over';
+
+  @override
+  String get ankunft_rm_scheibe => 'Wipe the window';
+
+  @override
+  String get ankunft_ne_warten => 'Wait';
+
+  @override
+  String get ankunft_ne_niesen => 'Sneeze';
 }

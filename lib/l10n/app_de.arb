@@ -15655,5 +15655,16 @@
   "auftakt_laeuten": "Läuten",
   "auftakt_nochmal": "Noch einmal läuten",
   "auftakt_eintreten": "Eintreten",
-  "auftakt_ueberspringen": "Überspringen"
+  "auftakt_ueberspringen": "Überspringen",
+  "ankunft_weiter": "Weiter",
+  "ankunft_halten_taste": "Halte D oder → gedrückt, oder halte die Maustaste.",
+  "ankunft_halten_finger": "Halte den Finger auf das Bild.",
+  "ankunft_wischen_maus": "Zieh mit gedrückter Maustaste über das Bild.",
+  "ankunft_wischen_finger": "Wisch mit dem Finger über das Bild.",
+  "ankunft_rm_bitten": "Höflich bitten",
+  "ankunft_rm_bitte": "Bitte.|Bitte recht freundlich.|Liebes Moor, bitte!",
+  "ankunft_rm_umdrehen": "Karte umdrehen",
+  "ankunft_rm_scheibe": "Scheibe freiwischen",
+  "ankunft_ne_warten": "Warten",
+  "ankunft_ne_niesen": "Niesen"
 }
