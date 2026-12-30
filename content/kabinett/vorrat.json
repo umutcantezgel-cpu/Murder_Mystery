@@ -1086,6 +1086,30 @@
    "was": "koffer",
    "farbe": "7A4A2A"
   },
+  "laermstreifen": {
+   "name": [
+    "Der Lärmschreiber",
+    "The noise meter"
+   ],
+   "text": [
+    "Klingeln, rühren, fallen lassen. Die Feder schreibt alles auf.",
+    "Ring, stir, drop. The pen writes everything down."
+   ],
+   "was": "glocke",
+   "farbe": "4F6B62"
+  },
+  "kantenprobe": {
+   "name": [
+    "Schere oder Hand?",
+    "Scissors or hands?"
+   ],
+   "text": [
+    "Schneide, reiß und falte selbst, bis deine Kante aussieht wie die alte.",
+    "Cut, tear and fold for yourself until your edge looks like the old one."
+   ],
+   "was": "schere",
+   "farbe": "3F6B57"
+  },
   "haelften": {
    "name": [
     "Halbe Sätze",
@@ -10293,6 +10317,557 @@
       ]
      ]
     }
+   ]
+  },
+  "kantenprobe": {
+   "titel": [
+    [
+     "Kante an Kante",
+     "Edge to edge"
+    ],
+    [
+     "Lauter Schnipsel",
+     "Nothing but scraps"
+    ],
+    [
+     "Wer hat hier gerissen?",
+     "Who tore this?"
+    ],
+    [
+     "Papier vergisst nichts",
+     "Paper forgets nothing"
+    ]
+   ],
+   "auftrag": [
+    "Womit wurde das abgetrennt?",
+    "How was this separated?"
+   ],
+   "hilfen": [
+    [
+     "Schau zuerst, ob an der alten Kante Fasern stehen.",
+     "First check whether the old edge has fibres standing up."
+    ],
+    [
+     "Glatte Kanten kommen von etwas Scharfem. Eine Schere setzt immer wieder neu an.",
+     "Smooth edges come from something sharp. Scissors keep starting afresh."
+    ],
+    [
+     "Mit jedem Werkzeug eine Probe, dann hast du alle Kanten nebeneinander.",
+     "One sample with every tool, and you have all the edges side by side."
+    ]
+   ],
+   "start": [
+    [
+     "{A} hat aufgeräumt. Übrig sind Schnipsel.",
+     "{A} has tidied up. What is left is scraps."
+    ],
+    [
+     "{A} sagt, das sei von selbst abgegangen. Papier geht nicht von selbst ab.",
+     "{A} says it came off by itself. Paper doesn’t come off by itself."
+    ],
+    [
+     "Im Papierkorb von {A} lag das hier. Und noch so einiges.",
+     "This was in {A}’s waste-paper basket. Along with quite a few other things."
+    ],
+    [
+     "{A} braucht nie eine Schere, sagt {A}. Mal sehen.",
+     "{A} never needs scissors, says {A}. We shall see."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} hat aus den Resten Konfetti gemacht. Für alle Fälle.",
+     "{A} has turned the leftovers into confetti. Just in case."
+    ],
+    [
+     "Die Hälfte davon war die Katze. Sie hat gestanden und dann geschlafen.",
+     "Half of it was the cat. She confessed and then went to sleep."
+    ],
+    [
+     "{A} wollte nur ausprobieren, was die Schere kann. Sie kann viel.",
+     "{A} only wanted to see what the scissors could do. They can do a lot."
+    ],
+    [
+     "Auf der Rückseite stand die Einkaufsliste. {A} hat ohne sie zwölf Zitronen gekauft.",
+     "The shopping list was on the back. Without it, {A} bought twelve lemons."
+    ]
+   ],
+   "papiere": [
+    [
+     [
+      "Einkaufszettel",
+      "Shopping list"
+     ],
+     [
+      "Butter, Mehl, Mut",
+      "Butter, flour, nerve"
+     ],
+     [
+      "Drei Eier. Heile.",
+      "Three eggs. Whole ones."
+     ],
+     [
+      "Zitronen. Nicht zwölf.",
+      "Lemons. Not twelve."
+     ]
+    ],
+    [
+     [
+      "Gutschein",
+      "Voucher"
+     ],
+     [
+      "Einmal Abwaschen",
+      "One washing-up"
+     ],
+     [
+      "Ein Stück Torte",
+      "One slice of cake"
+     ],
+     [
+      "Zehn Minuten Ruhe",
+      "Ten minutes’ peace"
+     ]
+    ],
+    [
+     [
+      "Zettel von der Tür",
+      "Note from the door"
+     ],
+     [
+      "Bin gleich zurück",
+      "Back in a minute"
+     ],
+     [
+      "Bitte nicht klingeln",
+      "Please don’t ring"
+     ],
+     [
+      "Schlüssel wie immer",
+      "Key in the usual place"
+     ]
+    ],
+    [
+     [
+      "Rezept",
+      "Recipe"
+     ],
+     [
+      "Eine Prise. Höchstens.",
+      "One pinch. At most."
+     ],
+     [
+      "Rühren und hoffen",
+      "Stir and hope"
+     ],
+     [
+      "Noch eine Stunde",
+      "Another hour"
+     ]
+    ],
+    [
+     [
+      "Briefrand",
+      "Edge of a letter"
+     ],
+     [
+      "Dein Onkel Theo",
+      "Your uncle Theo"
+     ],
+     [
+      "Herzlich, trotz allem",
+      "Warmly, despite it all"
+     ],
+     [
+      "PS: Der Hund auch.",
+      "PS: So does the dog."
+     ]
+    ],
+    [
+     [
+      "Fahrkarte",
+      "Ticket"
+     ],
+     [
+      "Hin. Zurück nie.",
+      "One way. Never back."
+     ],
+     [
+      "Wagen drei, Fenster",
+      "Coach three, window"
+     ],
+     [
+      "Gilt nur heute",
+      "Valid today only"
+     ]
+    ],
+    [
+     [
+      "Kalenderblatt",
+      "Calendar page"
+     ],
+     [
+      "Zahnarzt. Vielleicht.",
+      "Dentist. Perhaps."
+     ],
+     [
+      "Oma anrufen!",
+      "Ring Grandma!"
+     ],
+     [
+      "Nichts vor. Herrlich.",
+      "No plans. Glorious."
+     ]
+    ]
+   ]
+  },
+  "laermstreifen": {
+   "titel": [
+    [
+     "Zehn stille Minuten",
+     "Ten quiet minutes"
+    ],
+    [
+     "Was das Gerät gehört hat",
+     "What the meter heard"
+    ],
+    [
+     "Die Feder hat gezuckt",
+     "The pen has twitched"
+    ],
+    [
+     "Wer war hier laut?",
+     "Who was loud here?"
+    ]
+   ],
+   "auftrag": [
+    "Was fehlt auf dem Streifen?",
+    "What is missing from the strip?"
+   ],
+   "hilfen": [
+    [
+     "Auf dem Streifen steht alle fünf Minuten die Uhrzeit. Dazwischen zählst du die Striche.",
+     "The strip shows the time every five minutes. Count the lines in between."
+    ],
+    [
+     "Dieselbe Form kann öfter vorkommen. Es zählt nur die Zeit auf dem Zettel.",
+     "The same shape can turn up more than once. Only the time on the slip counts."
+    ],
+    [
+     "Solange die Linie zittert, hört das Gerät noch zu.",
+     "As long as the line trembles, the meter is still listening."
+    ]
+   ],
+   "start": [
+    [
+     "Zehn Minuten Ruhe. {A} hatte es versprochen.",
+     "Ten minutes of quiet. {A} had promised."
+    ],
+    [
+     "{A} schwört: „Man hat nichts gehört.“ Das Gerät sieht das anders.",
+     "{A} swears: “Nobody heard a thing.” The meter takes a different view."
+    ],
+    [
+     "Das Gerät schreibt alles auf. Meistens jedenfalls.",
+     "The meter writes everything down. Most of the time, anyway."
+    ],
+    [
+     "{A} wollte in Ruhe lesen. Es wurden sehr lange zehn Minuten.",
+     "{A} wanted to read in peace. They were ten very long minutes."
+    ]
+   ],
+   "ende": [
+    [
+     "Auf dem Ohr des Geräts lag ein Topflappen. {A} möchte dazu nichts sagen.",
+     "There was an oven glove on the meter’s ear. {A} would rather not comment."
+    ],
+    [
+     "Die Katze hatte sich auf das Gerät gesetzt. Sie fand es angenehm warm.",
+     "The cat had sat down on the meter. She found it pleasantly warm."
+    ],
+    [
+     "{A} hatte ein Kissen auf das Gerät gelegt. „Es sah so müde aus.“",
+     "{A} had put a cushion on the meter. “It looked so tired.”"
+    ],
+    [
+     "Jemand hatte dem Gerät eine Mütze aufgesetzt. Damit es nicht friert.",
+     "Somebody had put a woolly hat on the meter. So that it wouldn’t be cold."
+    ]
+   ],
+   "stunden": [
+    [
+     "19",
+     [
+      "sieben",
+      "seven"
+     ]
+    ],
+    [
+     "20",
+     [
+      "acht",
+      "eight"
+     ]
+    ],
+    [
+     "21",
+     [
+      "neun",
+      "nine"
+     ]
+    ],
+    [
+     "22",
+     [
+      "zehn",
+      "ten"
+     ]
+    ],
+    [
+     "23",
+     [
+      "elf",
+      "eleven"
+     ]
+    ]
+   ],
+   "minuten": [
+    [
+     "eine Minute",
+     "one minute"
+    ],
+    [
+     "zwei",
+     "two minutes"
+    ],
+    [
+     "drei",
+     "three minutes"
+    ],
+    [
+     "vier",
+     "four minutes"
+    ],
+    [
+     "fünf",
+     "five"
+    ],
+    [
+     "sechs",
+     "six minutes"
+    ],
+    [
+     "sieben",
+     "seven minutes"
+    ],
+    [
+     "acht",
+     "eight minutes"
+    ],
+    [
+     "neun",
+     "nine minutes"
+    ],
+    [
+     "zehn",
+     "ten"
+    ],
+    [
+     "elf",
+     "eleven minutes"
+    ],
+    [
+     "zwölf",
+     "twelve minutes"
+    ],
+    [
+     "dreizehn",
+     "thirteen minutes"
+    ]
+   ],
+   "zeiten": [
+    [
+     "{was}, {m} vor {h}",
+     "{was}, {m} to {h}"
+    ],
+    [
+     "{was}, genau um {h}",
+     "{was}, at {h} sharp"
+    ],
+    [
+     "{was}, {m} nach {h}",
+     "{was}, {m} past {h}"
+    ]
+   ],
+   "laute": [
+    [
+     "glocke",
+     "schuetteln",
+     "glocke",
+     "glocke",
+     [
+      "Glocke",
+      "Bell"
+     ],
+     [
+      "Jemand läutet zum Essen",
+      "Somebody rings for dinner"
+     ]
+    ],
+    [
+     "loeffel",
+     "ruehren",
+     "ruehren",
+     "szene_ruehren",
+     [
+      "Suppe",
+      "Soup"
+     ],
+     [
+      "Jemand rührt die Suppe um",
+      "Somebody stirs the soup"
+     ]
+    ],
+    [
+     "teetasse",
+     "ruehren",
+     "ruehren",
+     "szene_ruehren",
+     [
+      "Tee",
+      "Tea"
+     ],
+     [
+      "Jemand rührt im Tee",
+      "Somebody stirs their tea"
+     ]
+    ],
+    [
+     "bleistift",
+     "fallen",
+     "klack",
+     "stiftfall",
+     [
+      "Bleistift",
+      "Pencil"
+     ],
+     [
+      "Ein Bleistift fällt hin",
+      "A pencil falls down"
+     ]
+    ],
+    [
+     "taschentuch",
+     "halten",
+     "schniefen",
+     "eigen_schnief",
+     [
+      "Nase",
+      "Nose"
+     ],
+     [
+      "Jemand zieht die Nase hoch",
+      "Somebody sniffs"
+     ]
+    ],
+    [
+     "kragen",
+     "halten",
+     "raeuspern",
+     "eigen_raeusper",
+     [
+      "Räuspern",
+      "Throat"
+     ],
+     [
+      "Jemand räuspert sich",
+      "Somebody clears their throat"
+     ]
+    ],
+    [
+     "schluesselbund",
+     "schuetteln",
+     "klimpern",
+     "eigen_schluessel",
+     [
+      "Schlüssel",
+      "Keys"
+     ],
+     [
+      "Jemand sucht den Schlüssel",
+      "Somebody looks for a key"
+     ]
+    ],
+    [
+     "muenze",
+     "fallen",
+     "muenze",
+     "muenze",
+     [
+      "Münze",
+      "Coin"
+     ],
+     [
+      "Eine Münze fällt und kreiselt",
+      "A coin drops and spins"
+     ]
+    ],
+    [
+     "topfdeckel",
+     "fallen",
+     "scheppern",
+     "hand_topfdeckel",
+     [
+      "Deckel",
+      "Lid"
+     ],
+     [
+      "Ein Topfdeckel fällt hin",
+      "A saucepan lid falls down"
+     ]
+    ],
+    [
+     "buch",
+     "fallen",
+     "plumps",
+     "ding_buch",
+     [
+      "Buch",
+      "Book"
+     ],
+     [
+      "Ein dickes Buch fällt um",
+      "A fat book falls over"
+     ]
+    ],
+    [
+     "tuerchen",
+     "klopfen",
+     "klopfen",
+     "klopfen",
+     [
+      "Tür",
+      "Door"
+     ],
+     [
+      "Es klopft dreimal",
+      "There are three knocks"
+     ]
+    ],
+    [
+     "tuerklinke",
+     "schuetteln",
+     "quietschen",
+     "tuer_quietsch",
+     [
+      "Klinke",
+      "Handle"
+     ],
+     [
+      "Eine Klinke quietscht",
+      "A door handle squeaks"
+     ]
+    ]
    ]
   },
   "packen": {

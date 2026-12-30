@@ -27561,6 +27561,312 @@ abstract class L {
   /// **'Genau dorthin gehört es.'**
   String get handgriff_packen_hier;
 
+  /// Auftrag: Geräusche nachmachen und auf einem alten Messstreifen suchen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach die Geräusche noch einmal und such sie auf dem Streifen.'**
+  String get handgriff_laermstreifen_auftrag;
+
+  /// Wie man anfängt: ein Ding zum Klingen bringen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Ding und lass es klingen. Die Feder schreibt mit.'**
+  String get handgriff_laermstreifen_los;
+
+  /// Der Zettel liegt auf dem Streifen, jetzt den Streifen verschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Streifen unter dem Zettel durch, bis zur richtigen Zeit.'**
+  String get handgriff_laermstreifen_zettel;
+
+  /// So klingt das Ding: schütteln
+  ///
+  /// In de, this message translates to:
+  /// **'Hin und her schütteln.'**
+  String get handgriff_laermstreifen_schuetteln;
+
+  /// So klingt das Ding: rühren
+  ///
+  /// In de, this message translates to:
+  /// **'Immer im Kreis rühren.'**
+  String get handgriff_laermstreifen_ruehren;
+
+  /// So klingt das Ding: fallen lassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hochheben und loslassen.'**
+  String get handgriff_laermstreifen_fallen;
+
+  /// So klingt das Ding: gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Den Finger darauf lassen.'**
+  String get handgriff_laermstreifen_halten;
+
+  /// So klingt das Ding: dreimal antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreimal klopfen.'**
+  String get handgriff_laermstreifen_klopfen;
+
+  /// Schildchen am grünen Stempel: Das Geräusch steht auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'ist da'**
+  String get handgriff_laermstreifen_da;
+
+  /// Schildchen am Rotstift: Das Geräusch fehlt auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'fehlt'**
+  String get handgriff_laermstreifen_fehlt;
+
+  /// Das Geräusch steht wirklich auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Zacken auf Zacken. Das hat das Gerät gehört.'**
+  String get handgriff_laermstreifen_passt;
+
+  /// Das Geräusch fehlt wirklich auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Eine glatte Linie, sonst nichts. Das hat das Gerät nicht gehört.'**
+  String get handgriff_laermstreifen_glatt;
+
+  /// Falsche Minute auf dem Streifen
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Zettel steht eine andere Zeit.'**
+  String get handgriff_laermstreifen_zeit;
+
+  /// An dieser Minute steht ein ähnliches Geräusch, es ist aber nicht gemeint
+  ///
+  /// In de, this message translates to:
+  /// **'Dieselbe Form, nur zur falschen Zeit.'**
+  String get handgriff_laermstreifen_echo;
+
+  /// Gestempelt, obwohl auf dem Streifen nichts steht
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist doch nur eine glatte Linie.'**
+  String get handgriff_laermstreifen_nurlinie;
+
+  /// Rot angestrichen, obwohl das Geräusch auf dem Streifen steht
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh durch den Zettel. Da steht es doch.'**
+  String get handgriff_laermstreifen_dochda;
+
+  /// Werkzeug benutzt, ohne dass ein Zettel auf dem Streifen liegt
+  ///
+  /// In de, this message translates to:
+  /// **'Erst ein Geräusch machen. Dann hast du etwas zum Vergleichen.'**
+  String get handgriff_laermstreifen_ohne;
+
+  /// Letzter Schritt: die Stelle finden, ab der das Gerät nichts mehr hört
+  ///
+  /// In de, this message translates to:
+  /// **'Ab wann ist die Linie ganz glatt? Zieh sie dorthin und nimm den Rotstift.'**
+  String get handgriff_laermstreifen_frage;
+
+  /// Die gesuchte Stelle liegt weiter links
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist sie schon glatt. Wo fängt das an?'**
+  String get handgriff_laermstreifen_schonglatt;
+
+  /// Die gesuchte Stelle liegt woanders, hier hört das Gerät noch etwas
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zittert die Linie noch.'**
+  String get handgriff_laermstreifen_nochnicht;
+
+  /// Alles ist verglichen
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt steht fest, was das Gerät gehört hat und was nicht.'**
+  String get handgriff_laermstreifen_ganz;
+
+  /// Tipp: die Stelle, ab der die Linie glatt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hört das Zittern auf. Nimm den Rotstift.'**
+  String get handgriff_laermstreifen_tippanfang;
+
+  /// Tipp: Der Streifen liegt richtig, jetzt vergleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist die richtige Zeit. Siehst du unter dem Zettel dieselbe Form?'**
+  String get handgriff_laermstreifen_tipphier;
+
+  /// Auftrag: selbst Kanten machen und mit einer alten Papierkante vergleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Womit wurde das Papier abgetrennt? Probier es aus.'**
+  String get handgriff_kantenprobe_auftrag;
+
+  /// Wie man anfängt: ein Werkzeug wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Werkzeug aus dem Kasten.'**
+  String get handgriff_kantenprobe_los;
+
+  /// Das Werkzeug ist in der Hand, jetzt das Papier trennen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh es auf dem Papier an der Linie entlang, von links nach rechts.'**
+  String get handgriff_kantenprobe_ziehen;
+
+  /// Die eigene Kante ist fertig und wartet auf den Vergleich
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Probe liegt im Fach. Leg sie unter die Lupe.'**
+  String get handgriff_kantenprobe_probe;
+
+  /// Die Kante ist erkannt, jetzt dieselbe Arbeit wiederholen
+  ///
+  /// In de, this message translates to:
+  /// **'Mach es noch einmal genauso.'**
+  String get handgriff_kantenprobe_nochmal;
+
+  /// Werkzeug im Kasten
+  ///
+  /// In de, this message translates to:
+  /// **'Schere'**
+  String get handgriff_kantenprobe_schere;
+
+  /// Werkzeug im Kasten
+  ///
+  /// In de, this message translates to:
+  /// **'Messer'**
+  String get handgriff_kantenprobe_messer;
+
+  /// Werkzeug im Kasten: am Lineal abreißen
+  ///
+  /// In de, this message translates to:
+  /// **'Lineal'**
+  String get handgriff_kantenprobe_lineal;
+
+  /// Werkzeug im Kasten: frei mit der Hand reißen
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_kantenprobe_hand;
+
+  /// Werkzeug im Kasten: falten, glattstreichen, abreißen
+  ///
+  /// In de, this message translates to:
+  /// **'Falzbein'**
+  String get handgriff_kantenprobe_falz;
+
+  /// Werkzeug im Kasten: aufweichen und auseinanderziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Pinsel'**
+  String get handgriff_kantenprobe_wasser;
+
+  /// Werkzeug im Kasten: macht einen Rand wie an einer Briefmarke
+  ///
+  /// In de, this message translates to:
+  /// **'Zackenrad'**
+  String get handgriff_kantenprobe_zacken;
+
+  /// Vergleich falsch: die Probe hat keine Fasern, das alte Papier schon
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante ist zu glatt. An der alten stehen Fasern hoch.'**
+  String get handgriff_kantenprobe_zuglatt;
+
+  /// Vergleich falsch: die Probe hat Fasern, das alte Papier nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante hat Fasern. Die alte ist glatt.'**
+  String get handgriff_kantenprobe_zupelzig;
+
+  /// Vergleich falsch: die Probe ist krumm
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante läuft krumm. Die alte ist gerade.'**
+  String get handgriff_kantenprobe_zukrumm;
+
+  /// Vergleich falsch: die Probe ist gerade
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Kante ist gerade. Die alte läuft krumm.'**
+  String get handgriff_kantenprobe_zugerade;
+
+  /// Vergleich falsch: die Probe hat Zacken
+  ///
+  /// In de, this message translates to:
+  /// **'Hübsch, aber die alte Kante hat keine Zacken.'**
+  String get handgriff_kantenprobe_hatzacken;
+
+  /// Vergleich falsch: der Probe fehlen die Zacken
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hat Zacken. Deine nicht.'**
+  String get handgriff_kantenprobe_keinezacken;
+
+  /// Vergleich falsch: die Probe hat eine glattgestrichene Falte
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dir glänzt eine Falte. An der alten Kante ist keine.'**
+  String get handgriff_kantenprobe_hatfalte;
+
+  /// Vergleich falsch: der Probe fehlt die Falte
+  ///
+  /// In de, this message translates to:
+  /// **'An der alten Kante glänzt eine Falte. Bei dir fehlt sie.'**
+  String get handgriff_kantenprobe_keinefalte;
+
+  /// Vergleich falsch: die Schere setzt neu an und macht kleine Stufen
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dir hopst die Kante zwischen zwei Schnitten. Die alte läuft durch.'**
+  String get handgriff_kantenprobe_hopser;
+
+  /// Vergleich falsch: der Probe fehlen die kleinen Stufen der Schere
+  ///
+  /// In de, this message translates to:
+  /// **'Die alte Kante hopst zwischen zwei Schnitten. Deine läuft durch.'**
+  String get handgriff_kantenprobe_keinhopser;
+
+  /// Vergleich falsch: nasses Papier hat zu lange Fasern
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Fasern sind viel länger als die alten.'**
+  String get handgriff_kantenprobe_faserlang;
+
+  /// Vergleich falsch: das alte Papier war nass, die Probe nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Die alten Fasern sind viel länger als deine.'**
+  String get handgriff_kantenprobe_faserkurz;
+
+  /// Die Probe passt zum alten Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Kante an Kante. Das ist dasselbe.'**
+  String get handgriff_kantenprobe_passt;
+
+  /// Alles ist erkannt
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt weißt du, womit das Papier abgetrennt wurde.'**
+  String get handgriff_kantenprobe_ganz;
+
+  /// Tipp: das richtige Werkzeug ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch es damit.'**
+  String get handgriff_kantenprobe_tippwerkzeug;
+
+  /// Tipp: die richtige Probe ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Probe solltest du noch einmal unter die Lupe legen.'**
+  String get handgriff_kantenprobe_tippkarte;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

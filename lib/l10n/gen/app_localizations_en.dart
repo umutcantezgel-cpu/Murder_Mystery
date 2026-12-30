@@ -17091,6 +17091,191 @@ class LEn extends L {
   String get handgriff_packen_hier => 'That is exactly where it goes.';
 
   @override
+  String get handgriff_laermstreifen_auftrag =>
+      'Make the sounds again and look for them on the strip.';
+
+  @override
+  String get handgriff_laermstreifen_los =>
+      'Pick a thing and make it sound. The pen writes along.';
+
+  @override
+  String get handgriff_laermstreifen_zettel =>
+      'Pull the strip along under the slip until you reach the right time.';
+
+  @override
+  String get handgriff_laermstreifen_schuetteln => 'Shake it to and fro.';
+
+  @override
+  String get handgriff_laermstreifen_ruehren => 'Keep stirring in circles.';
+
+  @override
+  String get handgriff_laermstreifen_fallen => 'Lift it up and let go.';
+
+  @override
+  String get handgriff_laermstreifen_halten => 'Keep your finger on it.';
+
+  @override
+  String get handgriff_laermstreifen_klopfen => 'Knock three times.';
+
+  @override
+  String get handgriff_laermstreifen_da => 'it’s there';
+
+  @override
+  String get handgriff_laermstreifen_fehlt => 'missing';
+
+  @override
+  String get handgriff_laermstreifen_passt =>
+      'Spike upon spike. The meter heard that.';
+
+  @override
+  String get handgriff_laermstreifen_glatt =>
+      'A smooth line and nothing else. The meter didn’t hear that.';
+
+  @override
+  String get handgriff_laermstreifen_zeit => 'The slip says a different time.';
+
+  @override
+  String get handgriff_laermstreifen_echo =>
+      'The same shape, only at the wrong time.';
+
+  @override
+  String get handgriff_laermstreifen_nurlinie =>
+      'But there is only a smooth line here.';
+
+  @override
+  String get handgriff_laermstreifen_dochda =>
+      'Look through the slip. There it is after all.';
+
+  @override
+  String get handgriff_laermstreifen_ohne =>
+      'Make a sound first. Then you have something to compare.';
+
+  @override
+  String get handgriff_laermstreifen_frage =>
+      'From when on is the line completely smooth? Pull it there and take the red pencil.';
+
+  @override
+  String get handgriff_laermstreifen_schonglatt =>
+      'It is smooth here already. Where does that begin?';
+
+  @override
+  String get handgriff_laermstreifen_nochnicht =>
+      'The line is still trembling here.';
+
+  @override
+  String get handgriff_laermstreifen_ganz =>
+      'Now it is clear what the meter heard and what it didn’t.';
+
+  @override
+  String get handgriff_laermstreifen_tippanfang =>
+      'This is where the trembling stops. Take the red pencil.';
+
+  @override
+  String get handgriff_laermstreifen_tipphier =>
+      'This is the right time. Can you see the same shape under the slip?';
+
+  @override
+  String get handgriff_kantenprobe_auftrag =>
+      'How was the paper separated? Try it out.';
+
+  @override
+  String get handgriff_kantenprobe_los => 'Take a tool from the box.';
+
+  @override
+  String get handgriff_kantenprobe_ziehen =>
+      'Pull it along the line on the paper, from left to right.';
+
+  @override
+  String get handgriff_kantenprobe_probe =>
+      'Your sample is in its tray. Put it under the lens.';
+
+  @override
+  String get handgriff_kantenprobe_nochmal => 'Do it once more, just the same.';
+
+  @override
+  String get handgriff_kantenprobe_schere => 'Scissors';
+
+  @override
+  String get handgriff_kantenprobe_messer => 'Knife';
+
+  @override
+  String get handgriff_kantenprobe_lineal => 'Ruler';
+
+  @override
+  String get handgriff_kantenprobe_hand => 'Hands';
+
+  @override
+  String get handgriff_kantenprobe_falz => 'Folder';
+
+  @override
+  String get handgriff_kantenprobe_wasser => 'Brush';
+
+  @override
+  String get handgriff_kantenprobe_zacken => 'Wheel';
+
+  @override
+  String get handgriff_kantenprobe_zuglatt =>
+      'Your edge is too smooth. The old one has fibres standing up.';
+
+  @override
+  String get handgriff_kantenprobe_zupelzig =>
+      'Your edge has fibres. The old one is smooth.';
+
+  @override
+  String get handgriff_kantenprobe_zukrumm =>
+      'Your edge runs crooked. The old one is straight.';
+
+  @override
+  String get handgriff_kantenprobe_zugerade =>
+      'Your edge is straight. The old one runs crooked.';
+
+  @override
+  String get handgriff_kantenprobe_hatzacken =>
+      'Pretty, but the old edge has no teeth.';
+
+  @override
+  String get handgriff_kantenprobe_keinezacken =>
+      'The old edge has teeth. Yours doesn’t.';
+
+  @override
+  String get handgriff_kantenprobe_hatfalte =>
+      'Yours has a shiny crease. The old edge has none.';
+
+  @override
+  String get handgriff_kantenprobe_keinefalte =>
+      'There is a shiny crease on the old edge. Yours has none.';
+
+  @override
+  String get handgriff_kantenprobe_hopser =>
+      'Yours hops between two cuts. The old one runs straight through.';
+
+  @override
+  String get handgriff_kantenprobe_keinhopser =>
+      'The old edge hops between two cuts. Yours runs straight through.';
+
+  @override
+  String get handgriff_kantenprobe_faserlang =>
+      'Your fibres are much longer than the old ones.';
+
+  @override
+  String get handgriff_kantenprobe_faserkurz =>
+      'The old fibres are much longer than yours.';
+
+  @override
+  String get handgriff_kantenprobe_passt => 'Edge to edge. That is the same.';
+
+  @override
+  String get handgriff_kantenprobe_ganz =>
+      'Now you know how the paper was separated.';
+
+  @override
+  String get handgriff_kantenprobe_tippwerkzeug => 'Try it with this.';
+
+  @override
+  String get handgriff_kantenprobe_tippkarte =>
+      'You should put this sample under the lens once more.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

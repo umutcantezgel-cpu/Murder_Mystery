@@ -977,6 +977,48 @@ const packenSzene = <String, Object?>{
   'ganz': 'Der Deckel ist unten.',
 };
 
+const laermstreifenSzene = <String, Object?>{
+  'handgriff': 'laermstreifen',
+  'id': 'laermstreifen',
+  'titel': 'Der Lärmschreiber',
+  'auftrag': 'Was steht auf dem Streifen?',
+  'anfang': 'Der Streifen von gestern.',
+  'uhr': 20,
+  'von': -8,
+  'bis': 14,
+  'taub': [4.6, 12.4],
+  'laute': [
+    {'name': 'Glocke', 'zettel': 'Die Glocke um acht', 'bild': 'glocke', 'geste': 'schuetteln', 'form': 'glocke', 'klang': 'glocke', 'minute': 0, 'text': 'Der große Bogen.'},
+    {'name': 'Löffel', 'zettel': 'Der Löffel, gleich danach', 'bild': 'loeffel', 'geste': 'ruehren', 'form': 'ruehren', 'klang': 'szene_ruehren', 'minute': 1, 'ende': 3},
+    {'name': 'Bleistift', 'zettel': 'Der Bleistift, sieben nach acht', 'bild': 'bleistift', 'geste': 'fallen', 'form': 'klack', 'klang': 'stiftfall', 'minute': 7, 'fehlt': true, 'text': 'Davon steht nichts da.'},
+    {'name': 'Nase', 'zettel': 'Ein Schniefen, neun nach acht', 'bild': 'taschentuch', 'geste': 'halten', 'form': 'schniefen', 'klang': 'eigen_schnief', 'minute': 9, 'fehlt': true},
+    {'name': 'Tür', 'zettel': 'Dreimal klopfen, fünf vor acht', 'bild': 'schatulle', 'geste': 'klopfen', 'form': 'klopfen', 'klang': 'klopfen', 'minute': -5},
+  ],
+  'echos': [
+    {'laut': 2, 'minute': -3},
+  ],
+  'andere': [
+    {'form': 'zacken', 'minute': 4},
+    {'form': 'niesen', 'minute': -2},
+  ],
+  'ganz': 'Danach war das Gerät taub.',
+};
+
+const kantenprobeSzene = <String, Object?>{
+  'handgriff': 'kantenprobe',
+  'id': 'kantenprobe',
+  'titel': 'Vierhundert Zettel',
+  'auftrag': 'Womit wurde das Papier abgetrennt?',
+  'anfang': 'Probier es aus.',
+  'werkzeuge': ['schere', 'hand', 'lineal', 'falz', 'zacken'],
+  'kanten': [
+    {'art': 'schere', 'name': 'Gutschein', 'zeile': 'Ein Kuchen', 'text': 'Glatt, mit Hopser.'},
+    {'art': 'lineal', 'name': 'Zettel', 'zeile': 'Rosen gießen. Zweimal.', 'text': 'Gerade und flauschig.'},
+  ],
+  'nochmal': ['Einmal nett sein.', 'Dann noch einmal.'],
+  'ganz': 'Es geht wie von selbst.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

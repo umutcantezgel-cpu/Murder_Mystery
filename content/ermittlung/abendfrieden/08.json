@@ -1451,11 +1451,9 @@
   },
   {
    "id": "r_kanten",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Vierhundert Zettel",
-   "text": [
-    "Wie hat Halm seine Zettel kleiner gemacht? Zwei Beobachtungen stimmen."
-   ],
+   "text": [],
    "hilfen": [
     "Fahr mit dem Finger darüber. So wie im August, aber diesmal mit Absicht.",
     "Er hat angelegt und gerissen. Such nach dem Lineal und nach dem Pelz."
@@ -1463,16 +1461,35 @@
    "geloest": [
     "Anlegen, Punkt machen, abreißen. Vierhundertmal. Er hatte nicht einmal eine Schere im Haus."
    ],
-   "loesung": [
-    0,
-    2
-   ],
-   "optionen": [
-    "Die Kanten sind gerade, aber weich und ein wenig flauschig",
-    "Jeder zweite Zettel hat Zacken wie eine Briefmarke",
-    "Oben ist oft ein Bleistiftpunkt, da lag das Lineal an",
-    "Die Kanten sind glatt, und manchmal hopst der Schnitt"
-   ]
+   "szene": {
+    "titel": "Vierhundert Zettel",
+    "auftrag": "Wie hat Halm seine Zettel kleiner gemacht? Probier es selbst aus.",
+    "handgriff": "kantenprobe",
+    "werkzeuge": [
+     "schere",
+     "zacken",
+     "hand",
+     "falz",
+     "lineal"
+    ],
+    "anfang": "Swantje hat alles hingelegt, was Papier kleiner macht. Bedien dich.",
+    "kanten": [
+     {
+      "art": "lineal",
+      "name": "Halms Zettel",
+      "zeile": "Rosen gießen. Zweimal.",
+      "text": "Gerade, weich und ein wenig flauschig. Und oben der Punkt vom Anlegen."
+     }
+    ],
+    "nochwie": "Drei Zettel liegen noch auf dem Stapel. Mach es wie Halm.",
+    "nochmal": [
+     "Gisela: Rosen vierzig zu hoch. Sehr schön. Nicht hinsehen.",
+     "Kasimir neue Farbe. Rot. Er mag Rot.",
+     "Einmal nett sein. Dann noch einmal, zur Kontrolle."
+    ],
+    "ganz": "Nach dem dritten Zettel geht es wie von selbst."
+   },
+   "funde": {}
   },
   {
    "id": "r_hoererin",

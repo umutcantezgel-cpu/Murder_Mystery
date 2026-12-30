@@ -1014,6 +1014,43 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
 
+## `kantenprobe`: womit wurde das Papier abgetrennt?
+
+Unter einer Leselupe liegt ein altes Stück Papier, daneben Schmierpapier und ein Kasten mit Werkzeugen. Man nimmt eines, zieht es auf der gestrichelten Linie
+entlang (oder gleich aus dem Kasten aufs Papier) und hat danach selbst so eine Kante: mit der Schere hopst sie zwischen zwei Schnitten, am Lineal ist sie gerade
+und hat einen Bleistiftpunkt, mit der Hand wird sie so krumm, wie man gefahren ist. Die eigene Probe liegt dann im Fach des Werkzeugs. Tippt man sie an, legt sie
+sich unter das alte Papier. Passt sie nicht, sagt das Spiel, woran man es sieht (`KantenSpiel.unterschied`). Zuletzt kann man dieselbe Arbeit noch ein paar Mal
+machen, und auf jedem Zettel steht etwas anderes. Regeln und Kanten: `kantenprobe_spiel.dart`, Bild: `bild/kantenprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke) |
+| `kanten` | eine bis fünf, der Reihe nach: `art` (ein Werkzeug aus dem Kasten, jedes nur einmal), `name` (Schildchen), `zeile` (was auf dem alten Papier noch zu lesen ist, höchstens 24 Zeichen), `text` (was man liest, wenn die Probe passt) |
+| `nochmal`, `nochwie` | was auf den Zetteln steht, die man danach genauso macht, und die Bitte darum. Ohne `nochmal` ist nach der letzten Kante Schluss |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
+## `laermstreifen`: was das Messgerät gehört hat
+
+Quer über den Tisch läuft der Papierstreifen eines Messgeräts, darauf hat eine Feder einen ganzen Abend lang mitgeschrieben. Davor liegen Dinge, die klingen:
+Man schüttelt die Glocke, rührt im Topf, lässt den Bleistift fallen, hält den Finger darauf oder klopft. Ein zweites Gerät schreibt jedes Geräusch auf einen
+durchsichtigen Zettel, der sich auf den Streifen legt. Den Streifen zieht man darunter durch, bis zu der Zeit, die auf dem Zettel steht; er rastet auf vollen
+Minuten ein (Mausrad oder Bild auf und ab auch). Liegt Zacken auf Zacken, kommt der grüne Stempel, ist dort nur eine glatte Linie, der Rotstift. Dieselbe Form
+kann anderswo noch einmal stehen, es zählt die Zeit. Zuletzt sucht man die Minute, ab der die Linie nicht mehr zittert. Regeln und Formen:
+`laermstreifen_spiel.dart`, Bild: `bild/laermstreifen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `uhr`, `von`, `bis` | die volle Stunde, von der aus alle Minuten zählen, und der Anfang und das Ende des Streifens (`-10` bis `16`) |
+| `anfangs` | diese Minute liegt am Anfang in der Mitte |
+| `laute` | zwei bis sechs: `name` (Schildchen), `zettel` (was es war und wann, höchstens zwei kurze Zeilen), `text` (was man liest, wenn es verglichen ist), `minute`, bei etwas Langem auch `ende`, `fehlt` (steht nicht auf dem Streifen), dazu `bild`, `geste`, `form`, `klang` |
+| ` bild` | ein Fundstück, außerdem `kragen` (der eigene Hals). Bei `ruehren` wird aus `loeffel` ein Suppentopf und aus `teetasse` eine Tasse Tee |
+| ` geste` | `schuetteln`, `ruehren`, `fallen`, `halten`, `klopfen` |
+| ` form` | `glocke`, `ruehren`, `klack`, `schniefen`, `raeuspern`, `klimpern`, `muenze`, `scheppern`, `plumps`, `klopfen`, `kichern`, `quietschen`, `niesen`, `zacken`. Jede nur bei einem Geräusch |
+| `echos` | `laut` (Nummer ab null) und `minute`: dieselbe Form noch einmal, zur falschen Zeit |
+| `andere` | `form` und `minute`: was sonst noch zu hören war |
+| `taub` | `[von, bis]`: Dazwischen hat das Gerät nichts gehört. Was fehlt, liegt darin. Ohne das Feld entfällt der letzte Schritt |
+| `anfang`, `frage`, `ganz` | am Anfang, vor dem letzten Schritt und am Schluss |
+
 ## `packen`: der Koffer
 
 Ein offener Koffer mit Kästchen im Futter, davor lauter Dinge, von denen jedes eine eigene Form hat. Ziehen legt etwas hinein und rückt es auf den nächsten

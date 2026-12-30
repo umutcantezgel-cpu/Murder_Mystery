@@ -76,6 +76,8 @@ import 'package:mordakte/handgriffe/bild/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
+import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
+import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
 import 'package:mordakte/handgriffe/bild/stoppuhr.dart';
@@ -88,6 +90,10 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/kantenprobe.dart';
+import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/laermstreifen.dart';
+import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen.dart';
 import 'package:mordakte/handgriffe/packen_spiel.dart';
 import 'package:mordakte/handgriffe/stofflupe.dart';
@@ -1118,6 +1124,108 @@ void main() {
         await _ruhe(t, 24);
         await _bild(t, '${id}_09');
         await _ruhe(t, 60);
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'laermstreifen') {
+        final zustand = t.state(find.byType(Laermstreifen)) as dynamic, spiel = zustand.spiel as LaermSpiel, plan = zustand.plan as Laermplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final l in spiel.laute) {
+          final o = plan.ding(l.nr) * u, g = await t.startGesture(o);
+          final zeigt = l.nr < 3;
+          for (var i = 0; i < 90 && !l.geschrieben; i++) {
+            final p = switch (l.geste) {
+              Lautgeste.schuetteln => o + Offset(math.sin(i * 0.9) * plan.gross * 0.4 * u, 0),
+              Lautgeste.ruehren => o + Offset.fromDirection(i * 0.35, plan.gross * 0.24 * u),
+              Lautgeste.fallen => o - Offset(0, math.min(i, 9) * plan.m * u),
+              _ => o,
+            };
+            await g.moveTo(p);
+            await t.pump(const Duration(milliseconds: 16));
+            if (i == 14 && zeigt) await _bild(t, '${id}_0$n');
+            if (i == 20 && l.geste == Lautgeste.fallen) await g.up();
+            if (l.geste == Lautgeste.klopfen && i % 12 == 11) {
+              if (i == 11) await g.up();
+              await t.tapAt(o);
+            }
+          }
+          if (l.geste != Lautgeste.fallen && l.geste != Lautgeste.klopfen) await g.up();
+          await _ruhe(t, 40);
+          expect(l.geschrieben, isTrue, reason: l.name);
+          if (zeigt) await _bild(t, '${id}_0${n + 1}');
+          spiel.rolleZu(l.minute);
+          await _ruhe(t, 70);
+          if (zeigt) await _bild(t, '${id}_0${n + 2}');
+          if (zeigt) n += 3;
+          await t.tapAt((l.da ? plan.stempel : plan.rotstift) * u);
+          await _ruhe(t, 14);
+          if (l.nr == 2) await _bild(t, '${id}_10');
+          await _ruhe(t, 30);
+          expect(l.erledigt, isTrue, reason: l.name);
+        }
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_11');
+        if (spiel.suchtAnfang) {
+          spiel.rolleZu(spiel.taubVon!);
+          await _ruhe(t, 90);
+          await _bild(t, '${id}_12');
+          await t.tapAt(plan.rotstift * u);
+          await _ruhe(t, 12);
+          await _bild(t, '${id}_13');
+        }
+        await _ruhe(t, 110);
+        await _bild(t, '${id}_14');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kantenprobe') {
+        final zustand = t.state(find.byType(Kantenprobe)) as dynamic, spiel = zustand.spiel as KantenSpiel, plan = zustand.plan as Kantenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        Future<void> trenne(int i, {bool zeigt = false}) async {
+          await t.tapAt(plan.geraet(i) * u);
+          await _ruhe(t, 4);
+          final g = await t.startGesture((plan.punkt(0) - const Offset(1, 0)) * u);
+          for (var x = 0.02; x < 1.03; x += 0.03) {
+            await g.moveTo((plan.punkt(x) + Offset(0, spiel.werkzeug == Kantenart.hand ? 1.2 * math.sin(x * 9) : 0)) * u);
+            await t.pump(const Duration(milliseconds: 16));
+            if (zeigt && (x - 0.56).abs() < 0.014) await _bild(t, '${id}_0${n++}');
+          }
+          await g.up();
+        }
+
+        for (var i = 0; i < spiel.werkzeuge.length; i++) {
+          await trenne(i, zeigt: i < 4);
+          if (i == 0) {
+            await _ruhe(t, 5);
+            await _bild(t, '${id}_0${n++}');
+          }
+          await _ruhe(t, 30);
+        }
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_0${n++}');
+        final falsch = spiel.werkzeuge.indexWhere((w) => w != spiel.jetzt!.art);
+        await t.tapAt(plan.karte(falsch).center * u);
+        await _ruhe(t, 22);
+        await _bild(t, '${id}_0${n++}');
+        await _ruhe(t, 50);
+        while (!spiel.alleErkannt) {
+          await t.tapAt(plan.karte(spiel.werkzeuge.indexOf(spiel.jetzt!.art)).center * u);
+          await _ruhe(t, 24);
+          await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await _ruhe(t, 50);
+        }
+        while (spiel.wiederholt) {
+          await trenne(spiel.werkzeuge.indexOf(spiel.kanten.last.art), zeigt: false);
+          await _ruhe(t, 9);
+          if (spiel.gemacht == 1) await _bild(t, '${id}_10');
+          await _ruhe(t, 30);
+        }
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_11');
         expect(spiel.fertig, isTrue);
         return;
       }
