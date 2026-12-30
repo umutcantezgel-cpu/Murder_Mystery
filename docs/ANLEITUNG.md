@@ -169,6 +169,9 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
 - **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
   English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
+- **Abzeichen**: 74 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
+  die Spiele am Tisch. Bekommst du eine, erscheint oben kurz ein Schild. Alle stehen auf einer Seite, erreichbar über das
+  Profil und die lange Geschichte. Darunter liest du, wie weit du bei den übrigen bist.
 
 Hast du noch einen Platz in einem Online-Abend, erscheint oben ein Banner **„Zurück in Raum …“** oder
 **„Zurück zum Abend …“**. Das ist der Weg zurück nach einem Abbruch (Abschnitt 10).
