@@ -514,25 +514,26 @@ class MordakteGame extends Game with KeyboardEvents {
   bool geheZumZiel() {
     final scene = _scene, grid = _grid;
     if (scene == null || grid == null || !_hasPos || _fuehrung?.eingabeGesperrt == true) return false;
-    final ziel = _naechstesGold(scene);
+    final alle = _ziele(scene), ziel = alle.where((z) => z.$1 == zumZiel.value).firstOrNull ?? alle.firstOrNull;
     if (ziel == null) return false;
     _freistellen(grid);
     _hinterher = false;
     return _geheHin(grid, ziel, ziel.$2);
   }
 
-  /// Das nächste goldene Zeichen. Nennt das Ziel keines beim Namen, bleibt das Suchen dem Spieler.
-  (String, Offset)? _naechstesGold(StaticScene scene) {
-    if (_wahlSzene?.wahlZiele?.genannt == false) return null;
-    final gold = [for (final w in _wahlOrte(scene)) if (w.wichtig) (w.id, w.ort)];
-    if (gold.isEmpty) return null;
-    double weit((String, Offset) z) => dist(_px, _py, z.$2.dx, z.$2.dy);
-    return gold.reduce((a, b) => weit(b) < weit(a) ? b : a);
+  /// Die goldenen Zeichen, das nächste zuerst. Nennt das Ziel keines beim Namen, bleibt das Suchen dem Spieler; auf
+  /// Spurensuche ([SzenenSpurensuche]) ist es dann jedes Zeichen, erst die im selben Raum.
+  List<(String, Offset)> _ziele(StaticScene scene) {
+    final offen = _wahlSzene?.wahlZiele?.genannt == false;
+    if (offen && _ext is! SzenenSpurensuche) return const [];
+    double weit(({bool wichtig, Offset ort}) z) => dist(_px, _py, z.ort.dx, z.ort.dy) + (z.wichtig ? 0 : 1000);
+    final alle = [for (final w in _wahlOrte(scene)) if (w.wichtig || offen) (id: w.id, ort: w.ort, weit: weit((wichtig: w.wichtig, ort: w.ort)))];
+    return [for (final z in alle..sort((a, b) => a.weit.compareTo(b.weit))) (z.id, z.ort)];
   }
 
-  /// Stehen mehrere Spuren gleich zur Wahl (Abend), ist die nächste noch nicht das Ziel.
+  /// Stehen mehrere Spuren gleich zur Wahl (Abend) oder nennt das Ziel keine, ist die nächste noch nicht das Ziel.
   bool get freieWahl => switch (_wahlSzene) {
-        final w? => w.wahlZiele == null && w.wahl.length + (_wegzeichen?.wegzeichen.where((z) => z.wichtig && !z.laufen).length ?? 0) > 1,
+        final w? => w.wahlZiele?.genannt == false || w.wahlZiele == null && w.wahl.length + (_wegzeichen?.wegzeichen.where((z) => z.wichtig && !z.laufen).length ?? 0) > 1,
         null => false,
       };
 
@@ -551,9 +552,8 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     if (_time - _leerSeit < 0.6 || _time < _leerSuche) return;
     _leerSuche = _time + 0.5;
-    final ziel = _naechstesGold(scene);
-    if (ziel?.$1 == zumZiel.value) return;
-    zumZiel.value = ziel == null || _wegZu(grid, ziel.$2, nah: true) == null ? null : ziel.$1;
+    // Das nächste, zu dem ein Weg führt: Hinter einer verschlossenen Tür nützt es nichts.
+    zumZiel.value = _ziele(scene).take(freieWahl ? 5 : 1).where((z) => z.$1 == zumZiel.value || _wegZu(grid, z.$2, nah: true) != null).firstOrNull?.$1;
   }
 
   /// Geht nach [w] und tut dort, was [ziel] vorschlägt.
@@ -2412,7 +2412,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _erledigt = null;
       return false;
     }
-    return t.id == e.$1 && t.id != _bevorzugtesZiel && _schleichen?.heimlich != true && _naechstesGold(scene) != null && !_wahlOrte(scene).any((w) => w.id == t.id);
+    return t.id == e.$1 && t.id != _bevorzugtesZiel && _schleichen?.heimlich != true && _ziele(scene).isNotEmpty && !_wahlOrte(scene).any((w) => w.id == t.id);
   }
 
   /// Was die eigene Figur gerade in Reichweite hat. Mit [nur] zählt allein das Ding, der Ort oder die Person dieser

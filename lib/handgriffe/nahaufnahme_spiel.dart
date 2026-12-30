@@ -367,7 +367,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// So weit bleibt die Lampe hinter der Hand zurück.
+  /// So weit bleibt die Lampe hinter der Hand, der Lupe oder dem Pinsel zurück.
   static const _nachhang = lichtRadius * 0.45;
 
   /// Eben ins Dunkle gegriffen, wohin noch kein Licht fiel.
@@ -375,7 +375,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
 
   void bewege(Offset p) {
     zeiger = p;
-    final leuchtet = werkzeug == Suchwerkzeug.lampe, nachgezogen = dunkel && werkzeug == Suchwerkzeug.hand;
+    final leuchtet = werkzeug == Suchwerkzeug.lampe, nachgezogen = dunkel && werkzeug != Suchwerkzeug.uv && !leuchtet;
     if (leuchtet) lampe = p;
     // Im Dunkeln hält die andere Hand die Lampe: Sie kommt ein Stück dahinter mit.
     if (nachgezogen) {

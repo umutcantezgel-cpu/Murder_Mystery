@@ -33,7 +33,7 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     _besiedle();
@@ -590,10 +590,13 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     _zeichenRaum = hier;
     final sicht = sichtbareRaeume(detektivX, detektivY);
     final (:stellen, :personen, dinge: noetig) = wohin(stand, (p) => _welt.suspectById[_kennung(p)]?.name.resolve() ?? '');
-    final wahl = <String, ZielArt>{}, genannt = <String>{}, nah = <String>{};
+    final wahl = <String, ZielArt>{}, fern = <String, ZielArt>{}, genannt = <String>{}, nah = <String>{};
     void setze(String id, ZielArt art, Platz platz, bool istGenannt) {
       final raum = raumVon(platz);
-      if (sicht != null && !sicht.contains(raum) && !(istGenannt && raum != null && betretbar(raum))) return;
+      if (sicht != null && !sicht.contains(raum) && !(istGenannt && raum != null && betretbar(raum))) {
+        if (raum != null && betretbar(raum)) fern[id] = art;
+        return;
+      }
       wahl[id] = art;
       if (istGenannt) genannt.add(id);
       if (raum == hier) nah.add(id);
@@ -605,6 +608,8 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     for (final MapEntry(key: p, value: platz) in stand.personen.entries) {
       if (stand.hatNeues(p) || personen.contains(p)) setze(_kennung(p), ZielArt.person, platz, personen.contains(p));
     }
+    // Ist hier alles getan, zeigen sich die Zeichen hinter den Türen: Sonst stünde man da und wüsste nicht, wohin.
+    if (wahl.isEmpty) wahl.addAll(fern);
     final zeichen = [
       for (final d in noetig)
         if (dingKachel(d) case (final x, final y)?)

@@ -568,7 +568,7 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
             ),
           ),
         const SizedBox(height: MMass.s24),
-        MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: _zu, gross: true),
+        MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: _zu, gross: true, taste: widget.onLieber == null ? 'E' : null),
         if (widget.onLieber case final l?) ...[
           const SizedBox(height: MMass.s12),
           MKnopf(key: const Key('handgriff-lieber'), text: widget.lieber!, art: MKnopfArt.zweit, onPressed: l),
