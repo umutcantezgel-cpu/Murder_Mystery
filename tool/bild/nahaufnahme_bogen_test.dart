@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/thema.dart';
 import '../../test/party_widgets/hilfe.dart';
 
@@ -13,7 +15,7 @@ import '../../test/party_widgets/hilfe.dart';
 /// Keine Behauptungen; nur zum Ansehen.
 /// Aufruf: SZENEN='content/handgriffe/nachtexpress.json|Im Klavier;…' flutter test tool/bild/nahaufnahme_bogen_test.dart
 ///   →  build/bild/zz_TITEL.png
-/// OHNE=1 lässt den Pinsel liegen, ZIEH='640,300>900,300' schiebt vorher etwas beiseite.
+/// AKTE=zartbitter gibt die Akte dazu (nötig für `tathergang`). OHNE=1 lässt den Pinsel liegen, ZIEH='640,300>900,300' schiebt vorher etwas beiseite.
 void main() {
   setUpAll(() async {
     await echteSchriften();
@@ -35,7 +37,8 @@ void main() {
       suche(jsonDecode(File(datei).readAsStringSync()));
       t.view.physicalSize = Platform.environment['HOCH'] == '1' ? const Size(390, 844) : const Size(1280, 720);
       t.view.devicePixelRatio = 1;
-      await t.pumpWidget(RepaintBoundary(key: k, child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildMordakteTheme(), locale: const Locale('de'), localizationsDelegates: L.localizationsDelegates, supportedLocales: L.supportedLocales, home: Scaffold(body: HandgriffSzene(szene: szene!, onFertig: (_) {}, onZurueck: () {})))));
+      final akte = Platform.environment['AKTE'], daten = akte == null ? null : await t.runAsync(() => PartyDaten.laden(rootBundle, fall: akte));
+      await t.pumpWidget(RepaintBoundary(key: k, child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildMordakteTheme(), locale: const Locale('de'), localizationsDelegates: L.localizationsDelegates, supportedLocales: L.supportedLocales, home: Scaffold(body: HandgriffSzene(szene: szene!, daten: daten, onFertig: (_) {}, onZurueck: () {})))));
       await t.pump(const Duration(milliseconds: 100));
       for (final z in (Platform.environment['ZIEH'] ?? '').split(' ').where((x) => x.isNotEmpty)) {
         final p = [for (final q in z.split('>')) Offset(double.parse(q.split(',')[0]), double.parse(q.split(',')[1]))];

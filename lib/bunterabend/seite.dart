@@ -18,6 +18,7 @@ import '../app/wartebild.dart';
 import '../augenzeuge/gemeinsam/seite.dart' show ZeugenrundeTisch;
 import '../augenzeuge/gemeinsam/tisch.dart' show Zeugentisch;
 import '../augenzeuge/tischrunde.dart' show Schritte;
+import '../butler/bilder.dart' show Butlerbild, maleEmpfang;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
@@ -32,10 +33,13 @@ import '../stammrunde/melden.dart';
 import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import '../geruecht/seite.dart' show GeruechtrundeTisch;
+import '../gesucht/gemeinsam/seite.dart' show FahndungsrundeTisch;
+import '../gesucht/gemeinsam/tisch.dart' show Fahndungstisch;
 import '../unruh/runde.dart' show UnruhrundeTisch;
 import 'ansagerin.dart';
 import 'buehne.dart';
 import 'nummer.dart';
+import 'nummern/butler.dart';
 import 'nummern/ergebnis.dart';
 import 'nummern/glas.dart';
 import 'nummern/tat.dart';
@@ -167,6 +171,10 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   @override
   Object? stelle() => (tisch.phase, tisch.nr, tisch.ort);
 
+  /// Bis es achtmal geklingelt hat, vergeht eine Weile. Vorher geht niemand über andere hinweg.
+  @override
+  Duration get geduldsfaden => tisch.phase == Buntphase.zwischen && tisch.art == Nummernart.butler ? const Duration(seconds: 90) : super.geduldsfaden;
+
   @override
   void geaendert(Object? vorher) {
     _nummernfolge.melde();
@@ -245,7 +253,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     _glasWeg = false;
   }
 
-  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
+  void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _laenge.index, _stufe, [...meta.alibi.gehabt], [...meta.augenzeuge.gehabt], [...meta.bunterabend.gehabt], Fahndungstisch.packe([for (final f in _v!.gesucht.faecher) meta.gesucht.gesehen(f.id)]), tisch.vorrat.fassung, sprache.value, _staffel ? _gewaehlt : -1, runde.einGeraet ? 1 : 0]);
 
   int get _gewaehlt => _folge ?? meta.bunterabend.naechsteFolge(_v!.staffel.folgen.length);
   Folge? get _folgeJetzt => switch (tisch.folge) { final f? => _v!.staffel.folgen[f], null => null };
@@ -313,6 +321,25 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
   @override
   void raus() => widget.onRaus == null ? super.raus() : widget.onRaus!();
 
+  /// Die Nummer mit den acht Klingeln braucht die ganze Bühne.
+  bool get _dient => !tisch.ruht && !tisch.andereFassung && tisch.phase == Buntphase.zwischen && tisch.art == Nummernart.butler && _verdeckt == null && _ich != null && _antwort == null && !tisch.antworten.containsKey(meineId);
+
+  Widget _klingelt(BuildContext context) => Butlernummer(
+    key: ValueKey('bunt-butler-${tisch.nr}-$meineId'),
+    vorrat: _v!.butler,
+    saat: _saatFuerMich,
+    stufe: tisch.stufe,
+    // Am gemeinsamen Gerät weiß niemand, wer was schon kennt.
+    kennt: (id) => !tisch.einGeraet && meta.butler.konnte(id) > 0,
+    gemaechlich: meta.butler.gemaechlich,
+    laut: tisch.einGeraet,
+    onRaus: raus,
+    onFertig: (lauf) {
+      if (!tisch.einGeraet) meta.butler.merkeRunde(lauf.ergebnis);
+      _gib(lauf.antwort);
+    },
+  );
+
   void _gib(int zahl) {
     if (_antwort != null || tisch.phase != Buntphase.zwischen) return;
     setState(() => _antwort = zahl);
@@ -337,6 +364,8 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       akt: akt,
       child: !aufstellen && !t.ruht && !t.andereFassung && t.phase == Buntphase.nummer
           ? (_reihum == null ? _nummer(context) : _nummerReihum(context))
+          : !aufstellen && _dient
+          ? AkteThema(akte: 'butler', child: mitZuruf(context, _klingelt(context)))
           : MZurueck(onZurueck: raus, child: mitZuruf(context, aufstellen ? _aufstellung(context) : (_verdeckt != null ? _amTisch(context) : _inhalt(context)))),
     );
   }
@@ -378,7 +407,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
     final name = t.art.alibi == null ? t.art.titel(l) : l.alibi_titel;
     final neben = Nebentisch(folge: _nummernfolge, marke: '${l.bunt_nummer(t.nr + 1, t.programm.length)} · $name', raus: raus);
     // Zu jedem Spiel läuft seine eigene Musik.
-    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, _ => Routes.alibirunde };
+    final musik = switch (t.art) { Nummernart.zug => Routes.zeugenrunde, Nummernart.wette => Routes.wettrunde, Nummernart.unruh => Routes.unruhRunde, Nummernart.geruecht => Routes.geruechtrunde, Nummernart.gesucht => Routes.gesuchtrunde, _ => Routes.alibirunde };
     return AkteThema(
       akte: t.art.akte,
       child: SpielMusik(ort: musik, child: switch (t.art) {
@@ -386,6 +415,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         Nummernart.wette => WettrundeTisch(key: schluessel, runde: runde, werkstatt: _v!.werkstatt, sekunden: widget.sekunden, neben: neben),
         Nummernart.unruh => UnruhrundeTisch(key: schluessel, runde: runde, vorrat: _v!.unruh, neben: neben),
         Nummernart.geruecht => GeruechtrundeTisch(key: schluessel, runde: runde, vorrat: _v!.geruecht, neben: neben),
+        Nummernart.gesucht => FahndungsrundeTisch(key: schluessel, runde: runde, vorrat: _v!.gesucht, neben: neben),
         _ => AlibirundeTisch(key: schluessel, runde: runde, vorrat: _v!.alibi, neben: neben),
       }),
     );
@@ -662,6 +692,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
       Nummernart.vonuns => (l.bunt_vonuns, l.bunt_vonuns_text),
       Nummernart.glas => _glasWeg ? (l.bunt_glas, l.bunt_glas_frage(glasinhalt(l, Glas(t.saat).inhalt))) : (l.bunt_glas_schau, l.bunt_glas_schau_text),
       Nummernart.zwoelf => (l.bunt_zwoelf, l.bunt_zwoelf_text),
+      Nummernart.butler => (l.but_titel, l.bunt_butler_bereit),
       _ => (l.bunt_tat, l.bunt_tat_text),
     };
     return _seite(
@@ -674,8 +705,31 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         Nummernart.vonuns => VonunsWahl(key: key, frage: _v!.fragen[t.frage], leute: [for (final p in t.leute) _platz(p)], gewaehlt: meins, onWahl: fertig ? null : _gib),
         Nummernart.glas => Glasfrage(key: key, glas: Glas(t.saat), fertig: fertig, onWeg: () => setState(() => _glasWeg = true), onAntwort: _gib),
         Nummernart.zwoelf => Zwoelfuhr(key: key, umlauf: Umlauf(saat), fertig: fertig, onAntwort: _gib),
+        Nummernart.butler => _gedient(context, meins),
         _ => Tatorthaus(key: key, tatort: Tatort(saat), fertig: fertig, onAntwort: _gib),
       },
+    );
+  }
+
+  /// Der eigene Dienst ist zu Ende, andere rennen noch.
+  Widget _gedient(BuildContext context, int? meins) {
+    final l = L.of(context), breit = MRahmen.doppelseite(context);
+    return Center(
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Butlerbild(malt: maleEmpfang, beschreibung: l.but_titel),
+              if (meins != null) ...[
+                const SizedBox(height: MMass.s16),
+                FittedBox(child: Text(sturmwort(l, meins), key: const ValueKey('butler-ergebnis'), style: MSchrift.von(context).titel.copyWith(fontSize: breit ? 44 : 34, height: 1.1, color: MFarben.von(context).akzent))),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -708,6 +762,7 @@ class BunterabendTischState extends State<BunterabendTisch> with Inhaltholer<Bun
         SizedBox(height: breit ? 300 : 220, child: Zeigerblatt(umlauf: Umlauf(t.saat), zeiger: [for (final p in reihe.reversed) (stiftVon(p.id), t.antworten[p.id]!)])),
         (int x) => abweichung(l, x),
       ),
+      Nummernart.butler => (l.bunt_butler_loesung, l.bunt_butler_loesung_text, SizedBox(width: breit ? 480 : 330, child: Butlerbild(malt: maleEmpfang, beschreibung: l.but_titel)), (int x) => sturmwort(l, x)),
       _ => (l.bunt_tat_loesung, l.bunt_naechste_text, Tatortbild(breite: breit ? 290 : 200), (int x) => l.bunt_sekunden(sekundenwort(l, x))),
     };
     return _seite(

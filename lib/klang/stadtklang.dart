@@ -45,6 +45,9 @@ abstract final class Stadtklang {
   /// Wer einem folgt, geht im selben Takt. [druck] heißt: Er hat sich umgedreht.
   static Klangbild folgen(String? lage, double druck) => Klangbild(musik: 'beschattung', zweispurig: true, pegel: 0.65, spannung: druck, atmosphaere: strasse(lage), ortGilt: true);
 
+  /// Boule im Park. [druck] von 0 bis 1 sagt, wie knapp es steht: Dann ist der Stadtpark ein Western.
+  static Klangbild boule(String? lage, double druck) => Klangbild(musik: 'spiel_boule', zweispurig: true, pegel: 0.55, spannung: druck, atmosphaere: strasse(lage), ortGilt: true);
+
   // Der Kanal ist lang. Man hört das Stück, neben dem man geht.
   static const _kanal = (links: 9.0, rechts: 33.0, y: 34.0);
 

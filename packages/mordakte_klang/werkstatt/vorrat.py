@@ -26,9 +26,14 @@ def rufe(text):
     return da - schon
 
 
+def tafel(text):
+    """In `klaenge.dart` eines Spielteils steht hinter jedem Namen ein Geräusch: alles davon."""
+    return {n for wort, rest in WORT.findall(text) for n in namen if n == wort or rest and '_' in wort and n.startswith(wort)} - schon
+
+
 vorrat = {}
 for ordner in sorted(p for p in lib.iterdir() if p.is_dir() and p.name not in ('klang', 'l10n', 'handgriffe')):
-    if da := set().union(*(rufe(f.read_text()) for f in ordner.rglob('*.dart'))):
+    if da := set().union(*((tafel if f.name == 'klaenge.dart' else rufe)(f.read_text()) for f in ordner.rglob('*.dart'))):
         vorrat[ordner.name] = da
 szene = (lib / 'handgriffe/handgriff_szene.dart').read_text()
 wo = {k: f for f in (lib / 'handgriffe').rglob('*.dart') for k in re.findall(r'^class (\w+)', f.read_text(), re.M)}

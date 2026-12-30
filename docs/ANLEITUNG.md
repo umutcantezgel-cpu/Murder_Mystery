@@ -28,6 +28,8 @@ Mordakte ist zweierlei: eine **lange Krimigeschichte** in mehr als 90 Kapiteln, 
 
 - **Die andere Hälfte** heißt die Geschichte. Du gehst selbst durch die Schauplätze, sprichst mit den Leuten, suchst,
   knobelst und führst Verhöre (Abschnitt 3.1).
+- **Wie schmeckt sie?** ist eine zweite, kürzere Geschichte in neun Kapiteln: „Zartbitter 1908“ zum Alleinspielen oder zu
+  viert. Sie steht für sich und ist von Anfang an offen.
 - **Nachteinsätze** und **Beschattungen** sind eigene kleine Aufträge für zwischendurch (Abschnitt 3.2).
 - **Ein Abend** mit einer Akte dauert so lange wie ein Brettspiel. Davon handeln die Abschnitte 4 bis 10.
 
@@ -130,8 +132,8 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Die Stammrunde**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
-  falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
+- **Partyspiele**: **Die Stammrunde**, **Der Butler war’s!**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus
+  Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
 Zeit habt und worauf ihr Lust habt. Dann legt sie drei Eintrittskarten hin. Reißt eine an der Lochreihe ab, und das Spiel
@@ -151,7 +153,7 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
   Teil und unter **Rollenhefte einzeln senden** je Rolle **Senden an …**. Eine Erzählerakte gibt es dort nicht
   (Abschnitt 5.4). Dabei entsteht kein Abend.
 
-  Die **anderen sieben Akten** haben ihre Druckmappe auf der Seite der Akte. Dort gibt es kein Kammerspiel, sondern
+  Die **anderen acht Akten** haben ihre Druckmappe auf der Seite der Akte. Dort gibt es kein Kammerspiel, sondern
   den Abend der App auf Papier, für 6 bis 10 Personen, im Gewölbe bis 22. Du stellst Personen und Ermittler ein,
   darunter stehen gleich die Dateien. Der **Fall-Code** bestimmt, wer es war. Die App merkt ihn sich je Akte, damit ein
   nachgedrucktes Heft zu den anderen passt. **Neuen Fall ziehen** mischt für den nächsten Abend neu, dann druckst du
@@ -172,7 +174,7 @@ der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
 - **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
   English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
-- **Abzeichen**: 76 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
+- **Abzeichen**: rund 80 Dienstmarken aus Messing, für die lange Geschichte, Büro und Altstadt, Knobeleien, Ton und Film und
   die Spiele am Tisch. Bekommst du eine, erscheint oben kurz ein Schild. Alle stehen auf einer Seite, erreichbar über das
   Profil und die lange Geschichte. Darunter liest du, wie weit du bei den übrigen bist.
 
@@ -311,6 +313,12 @@ heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusamme
 eine Person mit dem Rücken zum Bildschirm, und die anderen drücken Pfeil nach rechts oder links. Ab zwei Leuten, nach oben
 offen.
 
+**Gesucht! mit eigenem Gerät** geht über **Jeder am eigenen Gerät** oder „Gemeinsam ermitteln“, für zwei bis zwölf Leute, im
+selben Zimmer oder am Telefon. Eine Person rät und sucht die Schublade aus, alle anderen sehen das Wort auf ihrem eigenen
+Schirm. Dazu bekommt jede eine heimliche **Vorschrift**: nur singen, nur Fragen stellen, reden wie in den Nachrichten. Ist das
+Wort heraus, tippt jemand auf **Richtig**. Am Ende kommen die Vorschriften auf den Tisch, und wer geraten hat, gibt einen
+Stern für die besten Hinweise. Jedes Wort bringt einen Punkt, der Stern zwei.
+
 **Der Hut** steht in „Gesucht!“ gleich neben den Schubladen. Reihum schreibt jeder drei eigene Zettel: Leute, die alle
 kennen, Orte, Dinge, Sätze aus dem letzten Urlaub. Fällt dir nichts ein, hilft die Zeile über dem Schreibfeld. Dann kommen
 dieselben Zettel in jeder Runde wieder dran. In der ersten wird erzählt, in der zweiten sagt jeder nur ein einziges Wort, in
@@ -340,14 +348,15 @@ Wilhelmines. Dazu gibt es frische Schränke in vier Stufen und einen **Schrank d
 
 **Der bunte Abend:** Alle Partyspiele in einem Programm, für zwei bis acht Leute, jeder am eigenen Handy. Ihr trefft euch
 über einen Rundencode oder QR-Code und wählt fünf, acht oder zwölf Nummern. Philomena Samt sagt jede an. Große Nummern
-sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht** oder **Um die Wette** und ein Schrank aus
-dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht, wer dran ist.
-Dazwischen kommen kurze:
+sind eine Runde aus **Das falsche Alibi**, **Der Augenzeuge**, **Das Gerücht**, **Gesucht!** oder **Um die Wette** und ein
+Schrank aus dem **Haus Unruh**. Ab drei Leuten geht es auch an einem einzigen Gerät: Es wandert reihum, und oben steht,
+wer dran ist. Dazwischen kommen kurze:
 
 - **Wer von uns?** Eine Frage, alle tippen auf eine Person. Punkte bekommt, wer mit den meisten einer Meinung ist.
 - **Das volle Glas.** Ein paar Sekunden hinsehen, dann schätzen, wie viele Knöpfe darin waren.
 - **Punkt zwölf.** Der Zeiger läuft los, dann geht das Licht aus. Tippe, wenn er wieder oben steht.
 - **Auf frischer Tat.** Neun dunkle Fenster. Tippe auf den Einbrecher, nicht auf die Großmutter.
+- **Der Butler war’s!** Acht Klingeln hintereinander, für alle dieselben acht kleinen Aufgaben. Bei Gleichstand zählt die Zeit.
 
 Die letzte Nummer zählt doppelt. Wer später kommt, macht bei der nächsten Nummer mit.
 
@@ -369,6 +378,16 @@ jeder Übergabe hängt etwas Neues daran.
 - **Was wir vorhaben:** 24 Dinge, die ihr zusammen schaffen könnt. Jedes bringt etwas ins Zimmer.
 - **Wer dazugehört:** Unter jedem Gesicht hängen Türschilder, zum Beispiel für die beste Spürnase. Sie wandern weiter.
 - **Etwas anderes gespielt:** Auch Spiele aus dem eigenen Schrank kommen ins Buch.
+
+**Der Butler war’s!:** Eine Glocke klingelt, ein Wort erscheint, und du hast ungefähr fünf Sekunden: Tee einschenken, Haube auf
+die Torte, bloß nicht lachen. Dann klingelt es im nächsten Zimmer, und es wird immer schneller.
+
+- Du hast vier weiße Handschuhe. Geht etwas daneben, bekommt einer einen Fleck. Sind alle fleckig, ist Schluss.
+- **Zwölf Abende** erzählen eine Geschichte, am Ende jedes Abends wartet eine größere Aufgabe. Dazu gibt es den **Dienst des
+  Tages**, **Überstunden** ohne Ende und den **Übungsraum**.
+- **Reihum** geht das Gerät nach jeder Klingel weiter, für zwei bis acht Leute. Beim **Duell** legt ihr es zwischen euch oder
+  setzt euch zu zweit an eine Tastatur.
+- Zu schnell? **Gemächlicher Dienst** auf der Startseite des Spiels macht alles langsamer.
 
 **Vogelfrei:** Eine Person ist die Elster und fährt heimlich durch Europa, alle anderen suchen sie auf derselben Karte. Für
 zwei bis sechs Leute, an einem Gerät oder jeder am eigenen, und allein auf beiden Seiten.

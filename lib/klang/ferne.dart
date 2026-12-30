@@ -28,6 +28,12 @@ class FerneLaute {
     'atmo_garten': ['windspiel', 'hund', 'gueterzug'],
     'atmo_wueste': ['kamel'],
     'atmo_schokolade': ['heizung', 'schritte', 'tuer'],
+    'atmo_schokotag': ['schritte', 'tuer'],
+    'atmo_schokonacht': ['heizung', 'knarz', 'tuer'],
+    // Im Nebel bleibt jeder, wo er ist.
+    'atmo_schokonebel': [],
+    'atmo_schokofrueh': ['hund'],
+    'atmo_schokokalt': ['knarz', 'laden'],
     'atmo_morgen': ['hund'],
     'atmo_moor': ['laden', 'knarz'],
     'atmo_schnee': ['kauz', 'kette', 'laden'],

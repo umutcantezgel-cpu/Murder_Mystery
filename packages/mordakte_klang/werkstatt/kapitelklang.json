@@ -14365,5 +14365,243 @@
    "laut": 0.9,
    "halt": 1700
   }
+ ],
+ "zartbitter_01": [
+  {
+   "de": "Sie knackt, dann wird sie weich",
+   "en": "It snaps, then it turns soft",
+   "klang": "szene_praline",
+   "laut": 0.7,
+   "halt": 1500
+  },
+  {
+   "de": "bei jeder Eins fährt der Spachtel",
+   "en": "on every one the spatula slides",
+   "klang": "szene_spachtelwalzer",
+   "laut": 0.7,
+   "halt": 4900
+  },
+  {
+   "de": "Es macht einmal „Pling“",
+   "en": "It goes “ping”, once",
+   "klang": "szene_kesselpling",
+   "laut": 0.7,
+   "halt": 1300
+  },
+  {
+   "de": "Hinter den Kohlen antwortet etwas",
+   "en": "Something answers from behind the coal",
+   "klang": "szene_kohlengrunz",
+   "laut": 0.8,
+   "halt": 2100
+  },
+  {
+   "de": "Es klingelt. Vier",
+   "en": "It rings. Four",
+   "klang": "szene_summenklingel",
+   "laut": 0.7,
+   "halt": 2600
+  },
+  {
+   "de": "klopft er mit dem Goldenen Löffel",
+   "en": "taps a glass with the Golden Spoon",
+   "klang": "szene_loeffelglas",
+   "laut": 0.7,
+   "halt": 1700
+  },
+  {
+   "de": "Dann fällt Finchen ein Tablett",
+   "en": "Then Finchen drops a tray",
+   "klang": "szene_tablettfaellt",
+   "laut": 0.7,
+   "halt": 2700
+  }
+ ],
+ "zartbitter_02": [
+  {
+   "de": "Sie hat das Ohr am Sprachrohr",
+   "en": "She has her ear to the speaking tube",
+   "klang": "szene_sprachrohr",
+   "laut": 0.6,
+   "halt": 2500
+  },
+  {
+   "de": "knallt es. Die Etagere klirrt",
+   "en": "there is a bang. The cake stand rattles",
+   "klang": "szene_ventilknall",
+   "laut": 0.9,
+   "halt": 2200
+  },
+  {
+   "de": "Im Flur schreit die Pfeife",
+   "en": "the whistle shrieks",
+   "klang": "szene_nebelpfeife",
+   "laut": 0.8,
+   "halt": 3700
+  },
+  {
+   "de": "Quer über den Hof klingelt das Telefon",
+   "en": "Across the yard the telephone is ringing",
+   "klang": "szene_hoftelefon",
+   "laut": 0.6,
+   "halt": 2700
+  },
+  {
+   "de": "Ein Rutschen, ein Plumps",
+   "en": "A slither, a thump",
+   "klang": "szene_drahtschnee",
+   "laut": 0.8,
+   "halt": 3000
+  },
+  {
+   "de": "Im Flur schlägt die Uhr",
+   "en": "The clock strikes in the corridor",
+   "klang": "szene_flurzwoelf",
+   "laut": 0.7,
+   "halt": 8300
+  },
+  {
+   "de": "eine Haselnuss über den Boden rollen",
+   "en": "rolled a hazelnut across the floor",
+   "klang": "szene_haselnuss",
+   "laut": 0.9,
+   "halt": 5000
+  },
+  {
+   "de": "Der Boden knackt bei jedem Schritt",
+   "en": "The floor crackles at every step",
+   "klang": "szene_spiegelboden",
+   "laut": 0.8,
+   "halt": 4100
+  }
+ ],
+ "zartbitter_03": [
+  {
+   "de": "macht den ersten Kratzer hinein",
+   "en": "makes the first scratch in it",
+   "klang": "szene_ersterkratzer",
+   "laut": 0.8,
+   "halt": 1200
+  }
+ ],
+ "zartbitter_04": [
+  {
+   "de": "Es schlägt eins",
+   "en": "The clock strikes one",
+   "klang": "szene_leiseeins",
+   "laut": 0.9,
+   "halt": 2400
+  },
+  {
+   "de": "Es gluckst, und dann",
+   "en": "It gurgles, and then",
+   "klang": "szene_dosengluckst",
+   "laut": 0.8,
+   "halt": 1900
+  },
+  {
+   "de": "Klong",
+   "en": "Clonk",
+   "klang": "szene_klong",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "Sie knackt so laut",
+   "en": "It crunches so loudly",
+   "klang": "szene_gurkenbiss",
+   "laut": 0.8,
+   "halt": 2700
+  },
+  {
+   "de": "Ihr Bleistift bricht ab",
+   "en": "Her pencil snaps",
+   "klang": "szene_kreidebricht",
+   "laut": 0.5,
+   "halt": 500
+  }
+ ],
+ "zartbitter_05": [
+  {
+   "de": "Es schlägt zwei",
+   "en": "The clock strikes two",
+   "klang": "szene_leisezwei",
+   "laut": 0.9,
+   "halt": 3600
+  },
+  {
+   "de": "Von draußen klopft es dreimal zurück",
+   "en": "Three knocks come back from outside",
+   "klang": "szene_dreimalzurueck",
+   "laut": 0.7,
+   "halt": 1900
+  },
+  {
+   "de": "Du klopfst ihn wieder zu",
+   "en": "You pat him shut again",
+   "klang": "szene_hohlklopfen",
+   "laut": 0.8,
+   "halt": 1600
+  },
+  {
+   "de": "Hinter den Brettern raschelt es",
+   "en": "Something rustles behind the boards",
+   "klang": "szene_bretterhusten",
+   "laut": 0.8,
+   "halt": 3900
+  },
+  {
+   "de": "steckt ihn in seine Uhr und dreht. Es knackt",
+   "en": "puts it in his clock and turns it. It clicks",
+   "klang": "szene_wachloch",
+   "laut": 0.8,
+   "halt": 1900
+  },
+  {
+   "de": "bricht sie die Tafel in der Mitte durch",
+   "en": "she breaks the bar in the middle",
+   "klang": "szene_tafelbricht",
+   "laut": 0.8,
+   "halt": 1700
+  }
+ ],
+ "zartbitter_06": [
+  {
+   "de": "Klong",
+   "en": "Clonk",
+   "klang": "szene_klong",
+   "laut": 0.8,
+   "halt": 900
+  }
+ ],
+ "zartbitter_07": [
+  {
+   "de": "Pling. Alle im Flur",
+   "en": "Ping. Everybody",
+   "klang": "szene_kesselpling",
+   "laut": 0.8,
+   "halt": 1700
+  },
+  {
+   "de": "Es räuspert sich jemand",
+   "en": "Somebody clears their throat",
+   "klang": "szene_raeuspern",
+   "laut": 0.7,
+   "halt": 900
+  },
+  {
+   "de": "im Schloss klack, und das Tor",
+   "en": "a click in the lock, and the gate",
+   "klang": "szene_torsechs",
+   "laut": 0.8,
+   "halt": 4600
+  },
+  {
+   "de": "und dann lachen alle",
+   "en": "and then they all laugh",
+   "klang": "szene_kinderlachen",
+   "laut": 0.6,
+   "halt": 4300
+  }
  ]
 }

@@ -21,7 +21,8 @@ const Map<String, Klangbild> spielKlang = {
   '/geruecht/runde': _geruecht,
   '/maulwurf': _maulwurf,
   '/maulwurf/runde': _maulwurf,
-  '/gesucht': Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null),
+  '/gesucht': _gesucht,
+  '/gesucht/runde': _gesucht,
   gesuchtAnDerStirn: Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.26, spannung: 0.4, atmosphaere: null),
   // Die Kormoran: am Tag an Deck, abends im Speisesaal. Da wird gelesen und nachgedacht, darum leise.
   '/passagiere': Klangbild(musik: 'spiel_passagiere', pegel: 0.6, atmosphaere: 'atmo_dampfer', pausen: true, wechsel: ['raetsel_2']),
@@ -39,6 +40,13 @@ const Map<String, Klangbild> spielKlang = {
   '/vogelfrei/runde': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   vogelAmBrett: Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
   vogelImWartesaal: Klangbild(musik: 'spiel_wartesaal', pegel: 0.5, atmosphaere: 'atmo_schneezug', pausen: true),
+  // „Der Butler war’s!“: Im Dienst läuft das ganze Haus, mit jedem „Schneller!“ ein wenig mehr. Danach poliert jemand das Silber.
+  '/butler': Klangbild(musik: 'spiel_butler', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
+  'butler:dienst1': Klangbild(musik: 'spiel_butler_1', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  'butler:dienst2': Klangbild(musik: 'spiel_butler_2', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  'butler:dienst3': Klangbild(musik: 'spiel_butler_3', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  'butler:dienst4': Klangbild(musik: 'spiel_butler_4', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  butlerStille: Klangbild(musik: null, atmosphaere: 'atmo_salon', blende: _hurtig),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -95,12 +103,22 @@ const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:st
 /// „Die Elstern“: unterwegs in einer Stadt, im Zug, auf dem Schiff und am Gleis, wo es auf Minuten ankommt.
 const elsternInDerStadt = 'elstern:stadt', elsternImZug = 'elstern:zug', elsternAufDemSchiff = 'elstern:schiff', elsternAmGleis = 'elstern:gleis';
 
+/// „Der Butler war’s!“: sobald es klingelt.
+const butlerImDienst = ['butler:dienst1', 'butler:dienst2', 'butler:dienst3', 'butler:dienst4'], butlerStille = 'butler:stille';
+const _hurtig = Duration(milliseconds: 420);
+
+/// Holt die Musik zu [ort] schon, damit sie gleich ohne Lücke übernimmt.
+void legeVor(String ort) {
+  if (spielKlang[ort]?.musik case final stueck?) Klang.instanz.musikVorlegen(stueck);
+}
+
 /// „Vogelfrei“: am Brett (die zweite Spur wächst mit jeder Nacht) und im eingeschneiten Wartesaal.
 const vogelAmBrett = 'vogelfrei:brett', vogelImWartesaal = 'vogelfrei:wartesaal';
 
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
+const _gesucht = Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null);
 const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
 /// Hier wird geflüstert und gestritten: leise, mit Pausen. Mit jedem Hügel gräbt die zweite Spur näher
 /// ([Musikregie.spieldruck]).

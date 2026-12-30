@@ -1,0 +1,876 @@
+{
+ "kiste": "Eine Holzkiste mit zwölf Kugeln. Auf dem Deckel steht: Wer spielt, bringt sie zurück. Wer verliert, bringt sie auch zurück.",
+ "platz": "Der Kies ist frisch geharkt. Zum Teich hin fällt der Platz ein wenig ab, das haben schon viele zu spät gemerkt.",
+ "gegner": [
+  {
+   "id": "mila",
+   "stufe": 1,
+   "art": "Sammelt Steine. Kugeln sind auch welche, sagt sie",
+   "start": [
+    "Ich darf mitspielen, wenn ich nichts mit nach Hause nehme. Das ist schwer.",
+    "Das Schweinchen heißt heute Gerda. Gestern hieß es auch Gerda.",
+    "Meine Kugeln sind noch müde. Ich habe ihnen gesagt, dass es nur kurz dauert."
+   ],
+   "sau": [
+    "Lauf, Gerda!",
+    "Da hinten hat es Gerda gern."
+   ],
+   "gut": [
+    "Sie hat auf mich gehört!",
+    "Jetzt liegen sie nebeneinander und reden.",
+    "Das war ich! Haben Sie gesehen, dass ich das war?"
+   ],
+   "schlecht": [
+    "Die wollte zum Teich. Das muss man verstehen.",
+    "Dort ist es auch schön.",
+    "Die ist schüchtern."
+   ],
+   "lob": [
+    "Oh. Ihre ist ganz nah bei Gerda. Hoffentlich hat sie sich die Füße geputzt.",
+    "Können Sie das noch mal? Ich habe geblinzelt."
+   ],
+   "trost": [
+    "Macht nichts. Ich hebe sie nachher für Sie auf.",
+    "Die da ist jetzt allein. Ich winke ihr."
+   ],
+   "schuss": [
+    "Entschuldigung! Die war im Weg, aber ich habe sie trotzdem lieb."
+   ],
+   "weg": [
+    "He! Die hat gerade geschlafen!",
+    "Das hat bestimmt gekitzelt."
+   ],
+   "messen": [
+    "Ich messe mit Schritten. Mit ganz kleinen."
+   ],
+   "runde_ich": [
+    "Sie dürfen Gerda werfen. Aber sagen Sie ihr vorher Bescheid."
+   ],
+   "runde_er": [
+    "Punkt für mich und für Gerda."
+   ],
+   "gewonnen": [
+    "Sie haben gewonnen. Ich habe dafür einen Stein gefunden, der aussieht wie ein Ohr.",
+    "Beim nächsten Mal gewinne ich. Ich habe schon mit den Kugeln gesprochen."
+   ],
+   "verloren": [
+    "Gewonnen! Darf ich eine Kugel behalten? Nein? Nur fragen.",
+    "# Sie hüpft auf einem Bein um den ganzen Platz. Dann auf dem anderen, damit es nicht traurig ist."
+   ],
+   "aufgegeben": [
+    "Müssen Sie schon rein? Ich noch nicht."
+   ],
+   "geschichten": [
+    [
+     "Wissen Sie, warum die Kugeln so schwer sind?",
+     "> Weil sie aus Metall sind?",
+     "Weil sie sich alles merken. Jeden Wurf. Das ist doch schwer, oder?"
+    ],
+    [
+     "Ich habe einen Stein, der war mal am Meer. Er rollt immer in dieselbe Richtung.",
+     "> Zum Meer?",
+     "Zu meinem Bett. Aber er denkt bestimmt, das ist das Meer."
+    ],
+    [
+     "Timo sagt, beim Boule muss einer verlieren. Ich habe gefragt, warum. Er hat bis zum Abendessen überlegt.",
+     "> Und dann?",
+     "Dann hat er gesagt: damit einer die Kugeln holt."
+    ]
+   ]
+  },
+  {
+   "id": "albert",
+   "stufe": 2,
+   "art": "War Schreiner. Die Balken am Platz sind von ihm",
+   "start": [
+    "Die Balken habe ich gezimmert. Eiche. Stoßen Sie ruhig dagegen, die freuen sich.",
+    "Eins, zwei, drei und los. Verzeihung, das ist mein Anlauf.",
+    "Hedwig hat mir Rosinenbrötchen mitgegeben. Der Sieger bekommt zwei. Der Verlierer auch, sie hat sich verzählt."
+   ],
+   "sau": [
+    "Hopp. Dahin sehen, wo man hinwill.",
+    "Eins, zwei, Schweinchen."
+   ],
+   "gut": [
+    "Passt. Ohne Leim.",
+    "Sehen Sie? Nicht auf die Füße geguckt.",
+    "Im Dreivierteltakt!"
+   ],
+   "schlecht": [
+    "Mein Knie hat dazwischengeredet.",
+    "Die ist mir verrutscht. Wie damals die Kommode von Frau Lund.",
+    "Schade um den schönen Schwung."
+   ],
+   "lob": [
+    "Sauber. Da würde ich keinen Hobel mehr ansetzen.",
+    "Donnerwetter. Haben Sie auch heimlich geübt?"
+   ],
+   "trost": [
+    "Macht nichts. Maß nehmen, noch mal.",
+    "Holz arbeitet. Kies offenbar auch."
+   ],
+   "schuss": [
+    "Entschuldigen Sie. Das nennt man in meinem Beruf: Platz schaffen."
+   ],
+   "weg": [
+    "Oha. Die ist jetzt Brennholz.",
+    "Und ich hatte sie gerade gerade gerückt."
+   ],
+   "messen": [
+    "Zollstock! Endlich fragt mal jemand.",
+    "Moment, das haben wir gleich. Auf den Millimeter."
+   ],
+   "runde_ich": [
+    "Ihr Punkt. Sie werfen das Schweinchen."
+   ],
+   "runde_er": [
+    "Meiner! Eins, zwei, meiner!"
+   ],
+   "gewonnen": [
+    "Gewonnen, sauber gearbeitet. Hier, zwei Rosinenbrötchen.",
+    "Sie spielen, wie ich gern tanzen würde."
+   ],
+   "verloren": [
+    "Gewonnen? Das erzähle ich Hedwig. Sie wird fragen, ob ich warm angezogen war.",
+    "# Er macht drei Walzerschritte über den Kies. Der letzte sitzt."
+   ],
+   "aufgegeben": [
+    "Gehen Sie nur. Die Kugeln laufen nicht weg. Na ja, meine schon."
+   ],
+   "geschichten": [
+    [
+     "Als ich die Balken gesetzt habe, stand jeden Tag ein Herr daneben und sagte: Der ist schief.",
+     "> War er schief?",
+     "Der Herr? Ja. Er hatte zwei verschiedene Absätze."
+    ],
+    [
+     "Ich habe Hedwig beim Boule kennengelernt. Sie hat meine Kugel weggeschossen. Mit Absicht.",
+     "> Und da wussten Sie es?",
+     "Nein. Da wusste sie es. Ich habe es zwei Jahre später gemerkt."
+    ],
+    [
+     "Unter dem dritten Balken links liegt ein Zettel von mir. Da steht drauf: Wer das liest, hat den Platz neu gebaut. Bitte wieder mit Eiche.",
+     "# Er klopft auf den Balken, wie man einem Pferd auf den Hals klopft."
+    ]
+   ]
+  },
+  {
+   "id": "gustl",
+   "stufe": 3,
+   "art": "Harkt den Platz und kennt jeden Kiesel",
+   "start": [
+    "Ich habe heute früh geharkt. Machen Sie ruhig alles kaputt, dafür ist es da.",
+    "Der Platz fällt nach links ab, zwei Finger auf den Meter. Ich sage das jedem. Keiner hört zu.",
+    "Zwanzig Jahre Buchhaltung, und jetzt zähle ich bis sieben. Ich habe mich verbessert."
+   ],
+   "sau": [
+    "Dorthin. Da habe ich gestern extra geharkt.",
+    "Das Schweinchen läuft. Links, sehen Sie?"
+   ],
+   "gut": [
+    "Verbucht.",
+    "Man muss den Boden kennen. Wir duzen uns.",
+    "Zwei Finger rechts gezielt. Mehr ist es nicht."
+   ],
+   "schlecht": [
+    "Den Kiesel kannte ich noch nicht.",
+    "Fehlbuchung.",
+    "Da war vorhin eine Taube. Die hat mir die Spur verdreht."
+   ],
+   "lob": [
+    "Schöne Spur. Die harke ich heute nicht weg.",
+    "Sehr ordentlich. Und ich weiß, was ordentlich ist."
+   ],
+   "trost": [
+    "Links. Er fällt nach links. Aber mir hört ja keiner zu.",
+    "Liegt gut da. Falls jemand dort das Schweinchen hinrollt."
+   ],
+   "schuss": [
+    "Ich habe nur aufgeräumt.",
+    "Weg damit. Alte Gewohnheit."
+   ],
+   "weg": [
+    "Jetzt haben Sie mir die Bilanz verdorben.",
+    "Glatt weggefegt. Von Ihnen lerne ich noch was."
+   ],
+   "messen": [
+    "Das prüfen wir. Beleg muss sein."
+   ],
+   "runde_ich": [
+    "Haben auf Ihrer Seite. Sie fangen an."
+   ],
+   "runde_er": [
+    "Soll und Haben. Heute habe ich."
+   ],
+   "gewonnen": [
+    "Sie haben gewonnen. Der Platz sieht aus, als hätte er Spaß gehabt.",
+    "Unterm Strich: Sie. Ich ziehe den Strich gern, ich habe ja die Harke."
+   ],
+   "verloren": [
+    "Heimvorteil. Ich gebe es zu.",
+    "# Er harkt eine einzige Kugelspur nach und lässt sie dann doch liegen."
+   ],
+   "aufgegeben": [
+    "Gehen Sie nur. Ich fege hinter Ihnen zu."
+   ],
+   "geschichten": [
+    [
+     "Abends, wenn alle weg sind, lese ich die Spuren. Hier hat einer dreimal hintereinander zu kurz geworfen.",
+     "> Und was sagt Ihnen das?",
+     "Dass er beim vierten Mal nicht gegangen ist."
+    ],
+    [
+     "Der alte Bürgermeister wollte hier Parkplätze machen. Sechs Stück. Da haben wir angefangen zu spielen. Und einfach nicht aufgehört.",
+     "> Wie lange?",
+     "Bis zur Wahl."
+    ],
+    [
+     "Ich habe mal eine Kugel gefunden, die keinem gehörte. Poliert, ganz alt. Ich habe sie in die Kiste gelegt.",
+     "> Welche ist es?",
+     "Die, mit der man immer ein bisschen besser wirft. Ich sage aber nicht, welche."
+    ]
+   ]
+  },
+  {
+   "id": "rosa",
+   "stufe": 4,
+   "art": "Wirft, wie andere sich verbeugen",
+   "start": [
+    "Schultern tief. Knie weich. Und jetzt lächeln, das Schweinchen sieht Sie an.",
+    "Boule ist ein Tanz, bei dem der Partner aus Eisen ist. Ich hatte schon steifere.",
+    "Führen Sie, oder führe ich? Nein. Ich führe."
+   ],
+   "sau": [
+    "Und auf!",
+    "Die kleine Dame zuerst."
+   ],
+   "gut": [
+    "Und Schluss auf der Fußspitze.",
+    "Das war eine halbe Drehung. Haben Sie es gesehen?",
+    "Aus der Hüfte. Alles kommt aus der Hüfte."
+   ],
+   "schlecht": [
+    "Zu früh losgelassen. Das passiert mir nur mit Kugeln.",
+    "Noch einmal von vorn, bitte. Ach so. Das geht hier nicht.",
+    "Der Boden hat falsch gezählt."
+   ],
+   "lob": [
+    "Na also. So sieht jemand aus, der gleich gute Nachrichten bekommt.",
+    "Bravo. Die Haltung! Und der Wurf war auch nicht schlecht."
+   ],
+   "trost": [
+    "Sie haben gedacht. Man hört es am Aufprall.",
+    "Ausatmen beim Loslassen. Nicht vorher und nicht am Dienstag."
+   ],
+   "schuss": [
+    "Darf ich abklatschen?",
+    "Wechselschritt!"
+   ],
+   "weg": [
+    "Frech. Das gefällt mir.",
+    "Sie treten Ihrer Partnerin auf die Kugel."
+   ],
+   "messen": [
+    "Messen Sie ruhig. Ich weiß es schon."
+   ],
+   "runde_ich": [
+    "Ihr Solo. Bitte schön."
+   ],
+   "runde_er": [
+    "Applaus bitte. Danke, das genügt."
+   ],
+   "gewonnen": [
+    "Gewonnen. Und jetzt die Verbeugung. Tiefer. Ja.",
+    "Wenn Sie so tanzen, wie Sie werfen, sagen Sie mir bitte Bescheid."
+   ],
+   "verloren": [
+    "Sie haben sehr schön verloren. Das können die wenigsten.",
+    "# Sie verneigt sich nach drei Seiten. Auf der vierten steht eine Ente. Auch sie bekommt ihre Verbeugung."
+   ],
+   "aufgegeben": [
+    "Ein Abgang mitten im Stück. Das muss man sich trauen."
+   ],
+   "geschichten": [
+    [
+     "Ich habe einmal einem Bären das Tanzen beigebracht.",
+     "> Einem echten?",
+     "Einem Bankdirektor. Der Bär wäre leichter gewesen."
+    ],
+    [
+     "In meinem Tanzsaal hing ein Spiegel, zwölf Meter lang. Beim Auszug hat ihn keiner gewollt.",
+     "> Wo ist er jetzt?",
+     "In zwölf Wohnungen. Jeder Schüler hat einen Meter bekommen. Der Saal ist also nur größer geworden."
+    ],
+    [
+     "Wissen Sie, warum ich hier spiele? Beim Werfen schaut niemand auf mein Alter. Alle schauen auf die Kugel.",
+     "> Und danach?",
+     "Danach schauen sie mich an und wundern sich. Das ist der beste Augenblick."
+    ]
+   ]
+  },
+  {
+   "id": "emil",
+   "stufe": 5,
+   "art": "Stellt seit dreißig Jahren zu, auch Kugeln",
+   "start": [
+    "Dreißig Jahre Briefkästen. Ich treffe einen Schlitz aus vier Metern. Das hier ist ein Garten mit Schwein.",
+    "Kurze Pause, eine Partie. Die Postkarten sind ohnehin gut gelaunt.",
+    "Ich spiele nur, wenn Agathe nicht zusieht. Sie zischt bei jedem Wurf."
+   ],
+   "sau": [
+    "Neue Anschrift. Bitte merken.",
+    "Das Schweinchen ist unterwegs."
+   ],
+   "gut": [
+    "Zugestellt.",
+    "Persönlich übergeben.",
+    "Frei Haus."
+   ],
+   "schlecht": [
+    "Unzustellbar.",
+    "Empfänger verzogen.",
+    "Nebenan abgegeben."
+   ],
+   "lob": [
+    "Einschreiben mit Rückschein. Meine Hochachtung.",
+    "Das hätte ich nicht besser eingeworfen."
+   ],
+   "trost": [
+    "Falsch frankiert. Ein bisschen mehr Schwung drauf.",
+    "Kommt vor. Ich habe mal einen Brief nach Rom gebracht. Gemeint war die Pizzeria."
+   ],
+   "schuss": [
+    "Zurück an den Absender.",
+    "Annahme verweigert."
+   ],
+   "weg": [
+    "Das war Eilpost.",
+    "Mitten im Brief!"
+   ],
+   "messen": [
+    "Ich habe eine Briefwaage. Einen Zollstock leider nicht. Doch, hier."
+   ],
+   "runde_ich": [
+    "Ihre Sendung, Ihr Punkt."
+   ],
+   "runde_er": [
+    "Bitte hier unterschreiben. Ein Scherz. Mein Punkt."
+   ],
+   "gewonnen": [
+    "Verloren. Und das in Uniform. Sagen Sie es bitte nicht der Gans.",
+    "Sie haben gewonnen. Ich trage es selbst in der ganzen Straße aus."
+   ],
+   "verloren": [
+    "Alles zugestellt. Feierabend. Ach nein, noch vierzig Briefe.",
+    "# Er stempelt eine alte Postkarte und schenkt sie dir. Darauf steht: Teilgenommen."
+   ],
+   "aufgegeben": [
+    "Wir lagern das für Sie. Sieben Werktage."
+   ],
+   "geschichten": [
+    [
+     "Ich habe einen Brief, den bringe ich jedes Jahr am selben Tag. Immer dieselbe Schrift, immer dieselbe Tür.",
+     "> Von wem ist er?",
+     "Von ihr selbst. Sie schreibt sich zum Geburtstag. Ich gratuliere dann, als hätte ich ihn gelesen."
+    ],
+    [
+     "Mein Großvater hat auf diesem Platz gegen den Pfarrer gespielt. Um die Frage, wer am Sonntag länger schlafen darf.",
+     "> Wer hat gewonnen?",
+     "Seitdem fängt die Messe um elf an."
+    ],
+    [
+     "Einmal hat mir ein Kind einen Brief mitgegeben, darauf stand nur: An den Wind.",
+     "> Was haben Sie gemacht?",
+     "# Er sieht nach oben, in die Kastanien.",
+     "Zugestellt."
+    ]
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "id": "messing",
+   "name": "Messing",
+   "text": "Aus der Kiste. Etwas verbeult, rollen trotzdem."
+  },
+  {
+   "id": "murmel",
+   "von": "mila",
+   "name": "Milas Murmeln",
+   "text": "Glas mit einem Wirbel darin. Mila sagt, das ist Wetter."
+  },
+  {
+   "id": "eiche",
+   "von": "albert",
+   "name": "Eiche",
+   "text": "Albert hat sie selbst gedrechselt. Innen steckt Blei, außen Geduld."
+  },
+  {
+   "id": "moos",
+   "von": "gustl",
+   "name": "Grünspan",
+   "text": "Lagen einen Winter lang im Laub. Gustl hat sie beim Harken gefunden."
+  },
+  {
+   "id": "buehne",
+   "von": "rosa",
+   "name": "Premiere",
+   "text": "Roter Lack mit goldenem Reif. Rosa wirft sie nur vor Publikum."
+  },
+  {
+   "id": "post",
+   "von": "emil",
+   "name": "Eilpost",
+   "text": "Gelb, mit Stempel. Kommen immer an."
+  },
+  {
+   "id": "sterne",
+   "von": "karten",
+   "name": "Sternenhimmel",
+   "text": "Sie lagen im Umschlag ohne Anschrift. Zu schön zum Spielen, also genau richtig."
+  }
+ ],
+ "karten": "In der Kiste steckt ein Stapel Karten mit Emils Schrift: Zwölf Würfe, die mir keiner glaubt.",
+ "kunst": [
+  {
+   "id": "naeher",
+   "name": "Zum Warmwerden",
+   "text": "Näher ans Schweinchen legen als die andere Kugel.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.25,
+     6.7
+    ]
+   ],
+   "ziel": {
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.1,
+     6.9
+    ]
+   ],
+   "rueck": "Karte eins. Wer das hier liest, hat getroffen. Dann erzähle ich Ihnen etwas."
+  },
+  {
+   "id": "platzda",
+   "name": "Platz da",
+   "text": "Die fremde Kugel mindestens einen Meter weit wegstoßen.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0,
+     5.2
+    ]
+   ],
+   "rueck": "In meiner Tasche steckt ein Brief, den ich seit elf Jahren nicht loswerde. Es steht keine Straße darauf und kein Name."
+  },
+  {
+   "id": "hinten",
+   "name": "Kurz vor dem Balken",
+   "text": "Das Schweinchen liegt fast am hinteren Balken. Näher heran als die andere Kugel, höchstens drei Handbreit.",
+   "sau": [
+    0,
+    10.4
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     10.1
+    ]
+   ],
+   "ziel": {
+    "punkte": 1,
+    "sauNah": 0.3
+   },
+   "loesung": [
+    [
+     "legen",
+     0,
+     10.4
+    ]
+   ],
+   "rueck": "Auf dem Umschlag steht: An die Person, die im Stadtpark am besten wirft. Mehr nicht. Die Marke zeigt ein Kastanienblatt."
+  },
+  {
+   "id": "schubs",
+   "name": "Ein kleiner Schubs",
+   "text": "Die eigene Kugel ist zu kurz geraten. Mit der nächsten ans Schweinchen schieben.",
+   "sau": [
+    0.2,
+    7.5
+   ],
+   "kugeln": [
+    [
+     "ich",
+     0.2,
+     6.8
+    ],
+    [
+     "gegner",
+     0.55,
+     7.6
+    ]
+   ],
+   "ziel": {
+    "heran": [
+     0,
+     0.3
+    ],
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.3,
+     7.7
+    ]
+   ],
+   "rueck": "Ich dachte zuerst an Gustl. Gustl hat den Umschlag lange angesehen und gesagt: Ich harke nur."
+  },
+  {
+   "id": "briefkasten",
+   "name": "Der Briefkasten",
+   "text": "Genau zwischen die beiden, in den Kreis. Keine andere Kugel berühren.",
+   "sau": [
+    0.9,
+    8.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.46,
+     7
+    ],
+    [
+     "gegner",
+     0.06,
+     7
+    ]
+   ],
+   "ziel": {
+    "nah": [
+     -0.2,
+     7,
+     0.16
+    ],
+    "still": true
+   },
+   "loesung": [
+    [
+     "legen",
+     -0.2,
+     6.9
+    ]
+   ],
+   "rueck": "Dann an Rosa. Rosa sagte: Am besten? Am schönsten, mein Lieber! Das ist leider eine andere Anschrift."
+  },
+  {
+   "id": "tausch",
+   "name": "Platz tauschen",
+   "text": "Die fremde Kugel wegstoßen und danach selbst am nächsten liegen.",
+   "sau": [
+    0.3,
+    7.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.42,
+     6.9
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "sauNah": 0.7,
+    "punkte": 1
+   },
+   "loesung": [
+    [
+     "legen",
+     0.5,
+     8.0
+    ]
+   ],
+   "rueck": "Albert hat den Brief gegen das Licht gehalten. Er sagt, der Umschlag ist sauber gefaltet. Von Albert ist das ein Kompliment."
+  },
+  {
+   "id": "mauer",
+   "name": "Über die Mauer",
+   "text": "Vier Kugeln stehen im Weg. Hinüber, ohne eine zu berühren, und nah am Schweinchen bleiben.",
+   "sau": [
+    0,
+    7.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.45,
+     6.6
+    ],
+    [
+     "gegner",
+     -0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.15,
+     6.6
+    ],
+    [
+     "gegner",
+     0.45,
+     6.6
+    ]
+   ],
+   "ziel": {
+    "sauNah": 0.5,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.2,
+     7.4
+    ]
+   ],
+   "rueck": "Mila wollte wissen, ob der Brief traurig ist, weil er nie ankommt. Seitdem darf er bei Sonne oben aus der Tasche schauen."
+  },
+  {
+   "id": "streich",
+   "name": "Zwei auf einen Streich",
+   "text": "Beide fremden Kugeln mit einem einzigen Wurf wegstoßen.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.14,
+     6.8
+    ],
+    [
+     "gegner",
+     0.14,
+     6.8
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.3
+     ]
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     9.8
+    ]
+   ],
+   "rueck": "Also habe ich selbst geübt. Nicht, damit der Brief mir gehört. Damit ich erkenne, wem er gehört."
+  },
+  {
+   "id": "karo",
+   "name": "Eingetauscht",
+   "text": "Die fremde Kugel treffen und genau dort liegen bleiben, wo sie lag.",
+   "sau": [
+    0,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.1,
+     6.75
+    ]
+   ],
+   "ziel": {
+    "weg": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "nah": [
+     -0.1,
+     6.75,
+     0.35
+    ]
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.1,
+     9.4
+    ]
+   ],
+   "rueck": "Zwölf Würfe habe ich mir ausgedacht. Wer die alle kann, sagte ich mir, bekommt Post."
+  },
+  {
+   "id": "bande",
+   "name": "Über die Bande",
+   "text": "Der gerade Weg ist zu. Den rechten Balken zu Hilfe nehmen und keine andere Kugel berühren.",
+   "sau": [
+    1.55,
+    8.2
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     1.05,
+     7.7
+    ],
+    [
+     "gegner",
+     1.25,
+     7.55
+    ],
+    [
+     "gegner",
+     1.45,
+     7.4
+    ]
+   ],
+   "ziel": {
+    "bande": true,
+    "punkte": 1,
+    "still": true
+   },
+   "loesung": [
+    [
+     "schiessen",
+     0.6,
+     6.6
+    ]
+   ],
+   "rueck": "Neun Jahre lagen die Karten hier in der Kiste. Umgedreht hat sie keiner. Ich habe jeden Morgen nachgesehen."
+  },
+  {
+   "id": "umzug",
+   "name": "Das Schweinchen zieht um",
+   "text": "Zwei eigene Kugeln liegen weiter hinten. Das Schweinchen zu ihnen bringen, bis drei Kugeln zählen.",
+   "sau": [
+    0,
+    6.6
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     0.2,
+     6.5
+    ],
+    [
+     "gegner",
+     -0.35,
+     6.7
+    ],
+    [
+     "ich",
+     -0.35,
+     8.2
+    ],
+    [
+     "ich",
+     0.25,
+     8.4
+    ]
+   ],
+   "ziel": {
+    "punkte": 3
+   },
+   "loesung": [
+    [
+     "rollen",
+     0.1,
+     8.9
+    ]
+   ],
+   "rueck": "Heute früh lag der Kies anders als sonst. Da übt jemand. Ich bin Briefträger, ich kenne jede Spur auf jedem Weg."
+  },
+  {
+   "id": "krone",
+   "wuerfe": 2,
+   "name": "Die Krone",
+   "text": "Zwei Würfe gegen drei fremde Kugeln. Am Ende liegen beide eigenen vorn.",
+   "sau": [
+    -0.5,
+    7
+   ],
+   "kugeln": [
+    [
+     "gegner",
+     -0.68,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.32,
+     6.85
+    ],
+    [
+     "gegner",
+     -0.5,
+     7.25
+    ]
+   ],
+   "ziel": {
+    "punkte": 2
+   },
+   "loesung": [
+    [
+     "rollen",
+     -0.6,
+     8.8
+    ],
+    [
+     "rollen",
+     0.56,
+     7.96
+    ]
+   ],
+   "rueck": "Das war die letzte Karte. Ganz unten in der Kiste liegt der Umschlag. Ich glaube, er ist für Sie."
+  }
+ ],
+ "brief": "Guten Tag! Ich sitze oft auf der Bank am Denkmal und schaue Ihnen zu. Wenn Sie werfen, wird es hier einen Augenblick lang ganz still, sogar die Gans. Dafür wollte ich mich einmal bedanken. Die Kugeln sind für Sie. Mir waren sie immer zu schön zum Spielen.\n\nJemand von der Bank"
+}

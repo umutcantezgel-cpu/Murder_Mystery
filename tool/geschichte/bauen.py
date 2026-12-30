@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut Nachtradio und Zustellungen der großen Geschichte aus ihren Drehbüchern.
 
-Quellen: tool/geschichte/uebersicht.txt, nachtradio.txt und post/*.txt, Deutsch und Englisch Zeile
+Quellen: tool/geschichte/uebersicht.txt (`frei=ja` an einem Teil: steht für sich, von Anfang an offen), nachtradio.txt und post/*.txt, Deutsch und Englisch Zeile
 unter Zeile wie in tool/ermittlung/FORMAT.md. Ergebnis: content/geschichte/*.json und die englische
 Tafel content/sprachen/en/geschichte.json.
 
@@ -97,7 +97,7 @@ def main():
     d = lies(QUELLEN / 'uebersicht.txt')
     kopf = d.eins('geschichte')
     for b in d.alle('teil'):
-        teile.append({'id': b.id, 'bild': b.werte['bild'], 'kapitel': b.werte['kapitel'].split(',')} | ({'akte': b.werte['akte']} if 'akte' in b.werte else {})
+        teile.append({'id': b.id, 'bild': b.werte['bild'], 'kapitel': b.werte['kapitel'].split(',')} | ({'akte': b.werte['akte']} if 'akte' in b.werte else {}) | ({'frei': True} if b.werte.get('frei') == 'ja' else {})
                      | {'titel': titel(b), 'untertitel': eins(b, '*'), 'datum': eins(b, '-'), 'text': verbinde(d, b.worte_text(''))})
     text = verbinde(d, kopf.worte_text(''))
     merke(d)

@@ -391,6 +391,18 @@ class AkteStil {
     sigel: 'VF',
   );
 
+  /// Der Butler war’s!: Pflaumenblau wie die Tapete im Salon, Messing vom Klingelbrett und das Rot der Fliege.
+  static const butler = AkteStil(
+    id: 'butler',
+    akzent: Color(0xFFF2C14E),
+    akzentHell: Color(0xFFFFE9A8),
+    hintergrund: Color(0xFF5B3480),
+    nacht: Color(0xFF170A22),
+    signal: Color(0xFFD8423A),
+    akzent2: Color(0xFF7FCBB8),
+    sigel: 'BW',
+  );
+
   /// Maulwurf im Haus: Moosgrün bei Nacht, Laternenlicht und die rosa Nase.
   static const maulwurf = AkteStil(
     id: 'maulwurf',
@@ -558,6 +570,18 @@ class AkteStil {
     sigel: 'KK',
   );
 
+  /// „Wie schmeckt sie?“, die lange Ermittlung in der Schokoladenfabrik: Himbeersatin und Goldpapier.
+  static const pralinen = AkteStil(
+    id: 'pralinen',
+    akzent: Color(0xFFF3CC86),
+    akzentHell: Color(0xFFFFE8BE),
+    hintergrund: Color(0xFF5E1634),
+    nacht: Color(0xFF1B070E),
+    signal: Color(0xFFCE2F63),
+    akzent2: Color(0xFFA6DEC2),
+    sigel: 'WS',
+  );
+
   /// Stil einer Akte nach Kennung; unbekannte Akten bekommen den leeren Saal.
   static AkteStil fuer(String akteId) => switch (akteId) {
         'schlosskeller' => schlosskeller,
@@ -569,6 +593,7 @@ class AkteStil {
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
         'zartbitter' => zartbitter,
+        'pralinen' => pralinen,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
         'strasse' => strasse,
@@ -593,6 +618,7 @@ class AkteStil {
         'passagiere' => passagiere,
         'elstern' => elstern,
         'vogelfrei' => vogelfrei,
+        'butler' => butler,
         _ => kerzenmessing,
       };
 

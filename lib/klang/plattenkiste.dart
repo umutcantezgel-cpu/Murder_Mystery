@@ -95,6 +95,10 @@ bool geschafft(MetaStore meta, String was) => switch (was) {
       'spiel:maulwurf' => meta.maulwurf.spiele > 0,
       'spiel:stammrunde' => meta.stammrunde.runden.isNotEmpty,
       'spiel:vogelfrei' => meta.vogelfrei.partien + meta.vogelfrei.runden > 0,
+      'spiel:elstern' => meta.elstern.gefasst + meta.elstern.entwischt > 0,
+      'spiel:kalender' => meta.kalender.blaetter > 0,
+      'spiel:butler' => meta.butler.dienste > 0,
+      'spiel:boule' => ((meta.altstadt?['boule'] as Map?)?['bilanz'] as Map?)?.isNotEmpty ?? false,
       'spiel:gericht' => meta.verhandelt,
       'spiel:buero' => (meta.buero['besucht'] as Map?)?.isNotEmpty ?? false,
       _ => meta.ermittlungFertig(was) != null,
@@ -147,6 +151,7 @@ const platten = [
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
+  Platte('spiel_boule', 'Lauf, Gerda!', Color(0xFFB8C4CC), kapitel: 'spiel:boule'),
   Platte('lichterfest', 'Wer fängt an?', Color(0xFFF0B27A), kapitel: 'lichterfest'),
   // Aus den Spielteilen außerhalb der Akten.
   Platte('spiel_puppenhaus', 'Wer steht im Salon?', Color(0xFFE59BB0), kapitel: 'spiel:knobeln', rueckseite: 'Lauter kleine Schubladen', rueckstueck: 'spiel_kabinett', zugabe: 'Redaktionsschluss um sechs', zugabestueck: 'spiel_zeitung'),
@@ -164,6 +169,7 @@ const platten = [
   Platte('spiel_kalender', 'Fünf vor acht', Color(0xFFD9B25A), kapitel: 'spiel:kalender'),
   Platte('spiel_elstern', 'Bitte zurücktreten', Color(0xFF3F5FA8), kapitel: 'spiel:elstern', rueckseite: 'Schlafwagen dritter Klasse', rueckstueck: 'spiel_elstern_abteil'),
   Platte('spiel_vogelfrei', 'Nachtflug', Color(0xFF4A4E8C), kapitel: 'spiel:vogelfrei', rueckseite: 'Kakao für alle', rueckstueck: 'spiel_wartesaal'),
+  Platte('spiel_butler_2', 'Sehr wohl!', Color(0xFFB9507A), kapitel: 'spiel:butler', rueckseite: 'Nach dem letzten Gast', rueckstueck: 'spiel_butler', zugabe: 'Der ganze Flur läuft', zugabestueck: 'spiel_butler_4'),
   Platte('spiel_unruh', 'Die Uhr geht vor', Color(0xFF9B7A4A), kapitel: 'spiel:tisch', rueckseite: 'Ich sag es nur dir', rueckstueck: 'spiel_geruecht'),
   Platte('spiel_buero', 'Hier wird aufgemacht', Color(0xFFD98E4A), kapitel: 'spiel:buero'),
   Platte('spiel_peilwagen', 'Links ist es leiser', Color(0xFF6E86B8), kapitel: 'spiel:peilen', rueckseite: 'Zwei Wagen, ein Fuchs', rueckstueck: 'spiel_jagd', zugabe: 'Drei Sekunden Fenster', zugabestueck: 'spiel_augenzeuge'),

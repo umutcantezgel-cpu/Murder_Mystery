@@ -36,7 +36,7 @@ String? probeKulisse;
 /// Einmal geladene Daten einer Akte wie in der App: Gespräche mit Wahl,
 /// Gerüchte und Zusätze aus akten.json. Mit [ohneKlassen] fehlen der Zusatz
 /// `klassen` und die Gerüchte, wie bei einer Akte, die beides nicht mitbringt.
-PartyDaten klassenDaten([String fall = 'schlosskeller', bool ohneKlassen = false]) => _daten['$fall $ohneKlassen'] ??= () {
+PartyDaten klassenDaten([String fall = 'schlosskeller', bool ohneKlassen = false]) => _daten['$fall $ohneKlassen $probeKulisse'] ??= () {
       final erzaehlung = File('content/erzaehlung/$fall/gespraeche.json');
       final welt = File('content/welt/$fall/welt.json');
       final weltJson = welt.existsSync() ? _json(welt.path) : null;

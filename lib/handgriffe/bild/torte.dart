@@ -32,16 +32,17 @@ abstract final class Tortenbild {
   /// sein Boden liegt bei null, in der Mitte ist ein Loch. [art] null ist kahl, eins trägt Licht.
   static const bogenblatt = Rect.fromLTRB(-90, -110, 90, 0);
 
-  static void bogen(Canvas c, int art) {
+  /// Mit [fabrik] ist es der Flur einer Schokoladenfabrik: Backstein, und oben laufen warme Kupferrohre.
+  static void bogen(Canvas c, int art, {bool fabrik = false}) {
     final s = Stift(c, 11 + art), z = MaterialZufall(11 + art);
     final loch = Path()..moveTo(-20, 1)..lineTo(-20, -34)..cubicTo(-20, -52, -9, -60, 0, -62)..cubicTo(9, -60, 20, -52, 20, -34)..lineTo(20, 1)..close();
     c
       ..save()
       ..clipPath(Path()..fillType = PathFillType.evenOdd..addRect(bogenblatt)..addPath(loch, Offset.zero))
-      ..drawRect(bogenblatt, Paint()..color = const Color(0xFF5F513F));
+      ..drawRect(bogenblatt, Paint()..color = fabrik ? const Color(0xFFB9A48C) : const Color(0xFF5F513F));
     for (var y = 0.0, r = 0; y > -110; y -= 8, r++) {
       for (var x = -96.0 + (r.isEven ? 0 : 7); x < 90; x += 14) {
-        final f = misch(const Color(0xFF7D6B53), const Color(0xFF635542), z.naechste());
+        final f = fabrik ? misch(const Color(0xFFA65F44), const Color(0xFF86452F), z.naechste()) : misch(const Color(0xFF7D6B53), const Color(0xFF635542), z.naechste());
         s.koerper(eckPfad(Offset(x + 7, y - 4), 13.3 + z.zwischen(-0.4, 0.2), 7.4, 0.9), f, h: 0, glanz: 0.1, kante: 0.25);
       }
     }
@@ -56,6 +57,14 @@ abstract final class Tortenbild {
       final innen = weit / n / 2 - 0.16, breit = innen * (t.position.dy > -34 ? 1 : 1.27);
       s.koerper(gedreht(vieleck([Offset(-0.4, -innen), Offset(5.6, -breit), Offset(5.6, breit), Offset(-0.4, innen)]), w, t.position), misch(_stein, const Color(0xFFB7A080), z.naechste()), h: 0.5, glanz: 0.2, kante: 0.25);
     }
+    if (fabrik) {
+      for (final (y, d) in const [(-68.0, 4.2), (-75.0, 3.0)]) {
+        s.metall(eckPfad(Offset(0, y), 180, d, d / 2), const Color(0xFFB8733C), h: 0.8);
+        for (final x in const [-58.0, -24.0, 24.0, 58.0]) {
+          s.metall(eckPfad(Offset(x, y), 3, d + 1.6, 0.6), const Color(0xFFD9A55C), h: 0.4);
+        }
+      }
+    }
     if (art == 0) return;
     for (final x in const [-1.0, 1.0]) {
       final o = Offset(x * 26.5, -33);
@@ -65,6 +74,7 @@ abstract final class Tortenbild {
         ..koerper(vieleck([o + const Offset(-2.2, -3), o + const Offset(2.2, -3), o + const Offset(1.6, 2.4), o + const Offset(-1.6, 2.4)]), const Color(0xFFFFDC92), h: 0.4, glanz: 0.5, tief: 0.05)
         ..linie(vieleck([o + const Offset(-2.2, -3), o + const Offset(2.2, -3), o + const Offset(1.6, 2.4), o + const Offset(-1.6, 2.4)]), const Color(0xFF3C342C), 0.6);
     }
+    if (fabrik) return;
     // Reste der Geburtstagsgirlande.
     final leine = Path()..moveTo(-20, -40)..quadraticBezierTo(0, -30, 20, -42);
     s.linie(leine, const Color(0xFFE9DFC8), 0.35);
@@ -301,6 +311,53 @@ abstract final class Tortenbild {
       s
         ..koerper(eckPfad(Offset(x, y - 1.7), w, 3.6, 0.3), ton(_marzipan, -0.03 + 0.06 * math.cos(a)), h: 0.3, glanz: 0.2, kante: 0.16)
         ..koerper(eckPfad(Offset(x, y - 3.6), w * 1.12, 0.8, 0.3), _guss, h: 0.1, kante: 0.08);
+    }
+  }
+
+  // ---------------------------------------------------------------- Ein Block Eis
+
+  /// Was statt der Torte auf dem Brett steht. Sein Fuß liegt bei null.
+  static const eisblatt = Rect.fromLTRB(-20, -27, 20, 8);
+
+  static void eisblock(Canvas c) {
+    final s = Stift(c, 111), z = MaterialZufall(111);
+    // Stroh, damit er nicht anfriert.
+    for (var i = 0; i < 70; i++) {
+      final o = Offset(z.zwischen(-15, 15), z.zwischen(-0.5, 5.6)), w = z.zwischen(-0.5, 0.5), l = z.zwischen(2, 5);
+      s.strich(o - Offset(math.cos(w), math.sin(w)) * l / 2, o + Offset(math.cos(w), math.sin(w)) * l / 2, misch(const Color(0xFFE2C069), const Color(0xFFA9853A), z.naechste()), 0.36);
+    }
+    const lu = Offset(-13, 2), ru = Offset(9, 4), hu = Offset(14.5, -1), h = Offset(0, -21);
+    final vorn = vieleck([lu, ru, ru + h, lu + h]), seite = vieleck([ru, hu, hu + h, ru + h]), oben = vieleck([lu + h, ru + h, hu + h, const Offset(-7.5, -3) + h]);
+    void flaeche(Path p, List<Color> f) {
+      final r = p.getBounds();
+      c.drawPath(p, Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: f).createShader(r));
+    }
+
+    s.schatten(vorn, h: 1, staerke: 0.3);
+    flaeche(seite, const [Color(0xF0A9CFE2), Color(0xF06FA3C4)]);
+    flaeche(vorn, const [Color(0xF0E6F6FC), Color(0xF0B4DAEA), Color(0xF08FC0D8)]);
+    flaeche(oben, const [Color(0xF8FFFFFF), Color(0xF8D6EEF8)]);
+    c
+      ..save()
+      ..clipPath(vorn);
+    // Innen: weiße Adern, Blasen, und ein Blatt vom letzten Herbst.
+    for (var i = 0; i < 9; i++) {
+      final x = z.zwischen(-10, 7);
+      s.linie(Path()..moveTo(x, 4)..quadraticBezierTo(x + z.zwischen(-4, 4), -9, x + z.zwischen(-3, 3), -20), Color.fromRGBO(255, 255, 255, z.zwischen(0.2, 0.55)), z.zwischen(0.2, 0.7));
+    }
+    for (var i = 0; i < 40; i++) {
+      s.kreis(Offset(z.zwischen(-12, 8), z.zwischen(-18, 2)), z.zwischen(0.14, 0.5), const Color(0x99FFFFFF));
+    }
+    s.koerper(gedreht(Path()..moveTo(0, -2.4)..quadraticBezierTo(2.2, 0, 0, 2.8)..quadraticBezierTo(-2.2, 0, 0, -2.4)..close(), 0.7, const Offset(-4, -7)), const Color(0x99B0703A), h: 0, kante: 0);
+    c.restore();
+    s
+      ..linie(vorn, const Color(0xCCFFFFFF), 0.4)
+      ..linie(seite, const Color(0x99FFFFFF), 0.3)
+      ..linie(oben, const Color(0xEEFFFFFF), 0.4)
+      ..strich(lu + h + const Offset(2, 3), lu + h + const Offset(2, 12), const Color(0xCCFFFFFF), 0.9);
+    // Er taut schon ein wenig.
+    for (final (x, y) in const [(-10.0, 3.2), (-3.0, 4.0), (5.0, 4.8), (11.6, 2.4)]) {
+      s.koerper(ovalPfad(Offset(x, y), 1.8, 0.8), const Color(0xAAD6EEF8), h: 0.1, glanz: 0.5, kante: 0);
     }
   }
 

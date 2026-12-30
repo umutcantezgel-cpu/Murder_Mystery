@@ -148,6 +148,7 @@ FAECHER = {
     'kochen': (['Am Herd', 'At the stove'], ['Erst rühren, dann reden.', 'Stir first, talk later.'], 'zwiebel', None),
     'maschine': (['Alte Maschinen', 'Old machines'], ['Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?', 'Tap, flap, crank, lever. But in which order?'], 'schraube', None),
     'handwerk': (['Handwerk', 'Handiwork'], ['Dreiundvierzig Teile. Danach sollten keine übrig sein.', 'Forty-three parts. There should be none left over afterwards.'], 'zahnrad', None),
+    'leitung': (['Der Hand nach', 'Follow your hand'], ['Dichter Nebel und lauter Rohre. Bleib an dem, das warm ist, und achte darauf, wo der Staub fehlt.', 'Thick fog and pipes everywhere. Stay with the warm one and notice where the dust is missing.'], 'handschuh', '6E6A62'),
     'chemie': (['Chemie', 'Chemistry'], ['Ein Tropfen. Nicht zwei.', 'One drop. Not two.'], 'flaeschchen', None),
 }
 

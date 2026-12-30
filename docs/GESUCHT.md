@@ -7,6 +7,7 @@ Handy an die Stirn, und alle anderen verraten, was darauf steht (`/gesucht`, Pla
 - Wo geredet wird, gibt es einen **Sonderauftrag** (flüstern, reimen, reihum ein Wort). Wer ihn annimmt, bekommt für jeden Treffer zwei Punkte.
 - Nach der Runde lässt sich jeder Begriff noch umstellen. Am Ende hängt ein **Steckbrief** der Gewinner, der sich verschicken lässt.
 - **Der Hut** (`/gesucht?hut=1`): Alle schreiben eigene Zettel, und dieselben Zettel kommen in jeder Runde wieder dran: erzählen, ein Wort, vormachen, als Zugabe nur Geräusche.
+- **Jeder am eigenen Gerät** (`/gesucht/runde`, Treffpunkt `an-die-wand`): Eine Person rät, alle anderen sehen das Wort und haben jede eine andere heimliche Vorschrift. Siehe unten. Dieselben Seiten laufen als große Nummer im bunten Abend, dort auch mit einem Gerät an der Stirn.
 - Am Rechner setzt sich jemand mit dem Rücken zum Bildschirm, die anderen drücken Pfeil nach rechts oder links (oder D und A). Wer keinen Sensor hat oder ihn nicht erlaubt, tippt.
 
 ## Aufbau
@@ -24,6 +25,9 @@ Handy an die Stirn, und alle anderen verraten, was darauf steht (`/gesucht`, Pla
 | `lib/gesucht/hut.dart` | die Regeln vom Hut (`Hutspiel`), ohne Oberfläche: Zettel, Runden, Restzeit, Zettel des Abends |
 | `lib/gesucht/hut_seite.dart` | Zettel schreiben, weitergeben, Runden, Ende, die Schublade mit den eigenen Zetteln |
 | `lib/gesucht/hut_bild.dart` | der gemalte Zylinder, in den die Zettel fliegen |
+| `lib/gesucht/gemeinsam/tisch.dart` | die Regeln mit einem Gerät für jeden (`Fahndungstisch`), ohne Oberfläche |
+| `lib/gesucht/gemeinsam/buehne.dart` | solange die Uhr läuft: Wort, Vorschrift, Treffer |
+| `lib/gesucht/gemeinsam/seite.dart` | Aufstellung, Wahl der Schublade, Stern, Ende |
 | `tool/gesucht/` | die Texte und `bauen.py` |
 
 Die App bleibt auf dem Handy hochkant. Quer vor der Stirn dreht darum nicht das System, sondern `RotatedBox` das Bild. Erst wenn das Handy fast eine Sekunde lang aufrecht steht, zählt die Runde herunter. Nach jedem Wink muss es wieder aufrecht stehen, sonst zählt der nächste nicht.
@@ -38,6 +42,15 @@ Im Browser kommt die Lage aus `deviceorientation`. Safari auf dem iPhone fragt e
 - Ein angefangener Hut überlebt, wenn die App geschlossen wird: fertige Runden, nicht die laufende.
 - Eigene Zettel bleiben nur auf dem Gerät (`Gesuchtstand.eigene`, die letzten 300) und sind in „Gesucht!“ ab zwölf Stück auch eine eigene Schublade.
 - `anstoesse.txt` sind die Zeilen über dem Schreibfeld.
+
+## Jeder am eigenen Gerät
+
+- Zwei bis zwölf Leute, jede Person rät in jedem Durchgang einmal. Wer später kommt, rät im laufenden Durchgang noch.
+- Zur Wahl stehen drei Schubladen, höchstens eine davon ohne Reden: Dort gelten keine Vorschriften, und am Telefon geht sie nicht.
+- „Richtig“ tippen nur die anderen, zuerst zählt der erste Tipp. Wer rät, kann weitergehen, sieht das Wort aber nie.
+- Jedes Gerät hat seine eigene Uhr. Das Ende meldet, wer rät; bleibt das aus, springen die anderen nach 2,6 Sekunden ein.
+- Ein Punkt je Wort, zwei für den Stern. Zu zweit gibt es keinen Stern.
+- Die Vorschriften stehen in `tool/gesucht/vorschriften.txt` (mindestens 16, je höchstens ein kurzer Satz). Neue hinten anhängen.
 
 ## Begriffe schreiben
 
@@ -62,6 +75,7 @@ Schneebesen | whisk                                         (genau 60 Begriffe)
 flutter test --no-pub test/gesucht                              # Regeln, Nicken, drei ganze Spiele
 flutter test --no-pub tool/bild/gesucht_test.dart               # alle Seiten: build/bild/gesucht_*.png
 GERAET=pc flutter test --no-pub tool/bild/gesucht_test.dart     # am Rechner, dazu KLEIN=1, SPRACHE=en, BANDEN=4, SAAT=5
+GERAET=handy,klein,pc,quer flutter test --no-pub tool/bild/fahndung_test.dart   # jeder am eigenen Gerät, dazu LEUTE=6, SPRACHE=en
 flutter test --no-pub tool/bild/hut_test.dart                   # der Hut: build/bild/hut_*.png
 flutter test --no-pub tool/bild/gesucht_plakat_test.dart        # Plakat und Hintergrund
 ```

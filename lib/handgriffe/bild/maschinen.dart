@@ -10,17 +10,31 @@ import 'aufzug.dart';
 import 'bandgeraet.dart';
 import 'bechertablett.dart';
 import 'bogentuer.dart';
+import 'eisrohr.dart';
 import 'erstehilfe.dart';
+import 'feuerklappe.dart';
+import 'grosserhahn.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
+import 'knopfnaht.dart';
+import 'marmortisch.dart';
 import 'neonschild.dart';
+import 'nikolausmuetze.dart';
+import 'rasierspiegel.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
+import 'rohrkiste.dart';
+import 'schokoboden.dart';
+import 'schuhreihe.dart';
 import 'seilbahn.dart';
 import 'stift.dart';
 import 'sturmlaken.dart';
 import 'uhrwerk.dart';
+import 'waechteruhr.dart';
+import 'zettelriss.dart';
+import 'zuckerrose.dart';
+import 'zweiplaene.dart';
 
 /// Ein Teil, das man anfassen kann: wo der Griff sitzt, wohin er sich schieben lässt und wie nah man heranmuss.
 class Maschinenteil {
@@ -81,6 +95,21 @@ abstract class Maschinenbild {
     'sturmlaken' => Sturmlaken(frei, g),
     'erstehilfe' => ErsteHilfe(frei, g),
     'neonschild' => Neonschild(frei, g),
+    'zuckerrose' => Zuckerrose(frei, g),
+    'marmortisch' => Marmortisch(frei, g),
+    'nikolausmuetze' => Nikolausmuetze(frei, g),
+    'rasierspiegel' => Rasierspiegel(frei, g),
+    'waechteruhr' => Waechteruhr(frei, g),
+    'schokoboden' => Schokoboden(frei, g),
+    'grosserhahn' => GrosserHahn(frei, g),
+    'feuerklappe' => Feuerklappe(frei, g),
+    'kesselbauch' => Kesselbauch(frei, g),
+    'eisrohr' => Eisrohr(frei, g),
+    'schuhreihe' => Schuhreihe(frei, g),
+    'rohrkiste' => Rohrkiste(frei, g),
+    'zweiplaene' => Zweiplaene(frei, g),
+    'zettelriss' => Zettelriss(frei, g),
+    'knopfnaht' => Knopfnaht(frei, g),
     _ => Notstrom(frei, g),
   };
 
@@ -90,6 +119,9 @@ abstract class Maschinenbild {
   late final Offset ecke;
 
   Map<String, Maschinenteil> get teile;
+
+  /// Ein Lied für die Hände: Bei jedem Handgriff klingt der nächste Takt (Tonhöhen, je Schlag eine).
+  List<List<int>> get lied => const [];
 
   /// Klänge: eine Umdrehung, und was die ganze Zeit zu hören ist.
   String get rundenklang => 'rasten';
@@ -107,6 +139,9 @@ abstract class Maschinenbild {
   /// Gibt es [teil] schon oder noch?
   bool da(String teil, MaschinenSpiel s) => true;
 
+  /// Ist mit [teil] schon alles getan? Beim Warten und Drücken bleibt der Wert kurz vor eins stehen, darum zählt auch der Stand.
+  static bool getan(String teil, MaschinenSpiel s) => s.wert(teil) >= 1 || s.schritte.take(s.stand).any((x) => x.teile.contains(teil));
+
   /// Wie es klingt, wenn [teil] sitzt oder darauf geklopft wird, und wie weit der Lappen reicht.
   String klang(String teil) => 'stufe';
   double get lappen => 5;
@@ -116,6 +151,9 @@ abstract class Maschinenbild {
 
   /// Wie es klingt, wenn [teil] noch nicht dran ist.
   String antwort(String teil) => 'ruettel';
+
+  /// Der Ton von [teil], wenn es zu keinem Schritt gehört und man trotzdem daran klopft.
+  int? rohrton(String teil) => null;
 
   /// Alles, was sich nicht bewegt. Gezeichnet in m, der Nullpunkt ist die Ecke; die Fläche reicht darüber hinaus.
   void hinten(Canvas c, Rect alles);

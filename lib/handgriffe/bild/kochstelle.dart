@@ -70,6 +70,12 @@ class Kochstoff {
     'pulver': Kochstoff(Color(0xFFC2452B), 0.62, 1, 'klumpen', 24),
     'oel': Kochstoff(Color(0xFFCB4E30), 0.66, 0.6, 'auge', 14),
     'mehl': Kochstoff(Color(0xFFEFE4CF), 0.55, 1),
+    'milch': Kochstoff(Color(0xFFF4ECDC), 0.5, 1),
+    'kakao': Kochstoff(Color(0xFF63391F), 0.6, 0.95, 'brocken', 26),
+    'zucker': Kochstoff(Color(0xFF7A4A2B), 0.64, 0.3, 'kristall', 60),
+    'vanille': Kochstoff(Color(0xFF6B4026), 0.66, 0.12, 'schote', 2),
+    'butter': Kochstoff(Color(0xFF54301C), 0.66, 0.5, 'auge', 14),
+    'salz': Kochstoff(Color(0xFF6B4026), 0.66, 0.02),
   };
 }
 
@@ -453,6 +459,13 @@ abstract final class Kochbild {
         final r = 1.25 * g * math.pow(1 - glatt, 0.6);
         // Nur solange das Pulver das Letzte war.
         if (r > 0.12 && letzte == Kochstoff.alle['pulver']!.farbe) da(gedreht(ovalPfad(Offset.zero, 2 * r, 1.5 * r), w, o), const Color(0xFFD96A4C));
+      case 'brocken':
+        final r = 1.3 * g * math.pow(1 - glatt, 0.6).toDouble();
+        if (r > 0.12 && letzte == Kochstoff.alle['kakao']!.farbe) da(gedreht(ovalPfad(Offset.zero, 2 * r, 1.5 * r), w, o), const Color(0xFF7D4B2B));
+      case 'kristall':
+        if (glatt < 0.95) da(gedreht(eckPfad(Offset.zero, 0.6 * g, 0.6 * g, 0.1), w, o), Color.fromRGBO(250, 244, 232, 1 - glatt));
+      case 'schote':
+        da(gedreht(Path()..moveTo(-4.6 * g, 0.5)..quadraticBezierTo(0, -1.3, 4.6 * g, 0.3)..quadraticBezierTo(0, -0.2, -4.6 * g, 0.5)..close(), w, o), const Color(0xFF2E1B12));
       case 'harz':
         final r = 8.4 * math.pow(1 - (letzte == Kochstoff.alle['harz']!.farbe ? glatt : 1), 0.7);
         if (r < 0.3) return;
@@ -683,6 +696,11 @@ abstract final class Kochbild {
     'mehl': Color(0xFFF6EDDB),
     'zitrone': Color(0xDDF4E27A),
     'koriander': Color(0xFF4F8F3A),
+    'milch': Color(0xEEF8F2E6),
+    'kakao': Color(0xFF6E4024),
+    'zucker': Color(0xFFFBF8F0),
+    'butter': Color(0xFFF2DE9C),
+    'salz': Color(0xFFFFFFFF),
   };
 
   static void ding(Canvas c, String id, {bool leer = false}) {
@@ -772,6 +790,53 @@ abstract final class Kochbild {
           ..koerper(ovalPfad(const Offset(0, -5), 13.4, 5.2), const Color(0xFFCDB98E), h: 0.2, glanz: 0.3)
           ..koerper(ovalPfad(const Offset(0, -5.2), 10.4, 3.6), const Color(0xFFF8F1E2), h: 0, glanz: 0.5, tief: 0.12);
         s.linie(Path()..moveTo(0, -0.4)..lineTo(0, 5)..moveTo(-2, 1.6)..quadraticBezierTo(0, 0.6, 0, 2.6)..quadraticBezierTo(0, 0.6, 2, 1.6)..moveTo(-2, 3.6)..quadraticBezierTo(0, 2.6, 0, 4.6)..quadraticBezierTo(0, 2.6, 2, 3.6), const Color(0xAA8A6A34), 0.36);
+      case 'milch':
+        // Eine Kanne aus Blech mit Deckel, wie sie morgens vor der Tür steht.
+        final k = Path()..moveTo(-2.6, -5.4)..cubicTo(-2.8, -3, -6, -2.6, -6, 0.8)..lineTo(-5.8, 6.4)..quadraticBezierTo(0, 9.2, 5.8, 6.4)..lineTo(6, 0.8)..cubicTo(6, -2.6, 2.8, -3, 2.6, -5.4)..close();
+        s
+          ..linie(Path()..moveTo(-4.6, -2)..cubicTo(-8, -11, 8, -11, 4.6, -2), const Color(0xFF7E878B), 0.6)
+          ..koerper(k, const Color(0xFFC3CBCE), h: 1, glanz: 0.55, tief: 0.34)
+          ..koerper(ovalPfad(const Offset(0, -5.6), 6.4, 2.6), const Color(0xFF9FA9AD), h: 0, glanz: 0.4)
+          ..koerper(ovalPfad(const Offset(0, -5.5), 5, 1.8), const Color(0xFFF8F2E6), h: 0, glanz: 0.4, tief: 0.12)
+          ..linie(Path()..moveTo(-5.9, 3)..quadraticBezierTo(0, 5.6, 5.9, 3), const Color(0x88606A70), 0.3)
+          ..strich(const Offset(-3.6, -1), const Offset(-3.9, 5), const Color(0x99FFFFFF), 0.7);
+      case 'kakao':
+        // Eine Dose, der Deckel daneben.
+        s
+          ..koerper(ovalPfad(const Offset(5.4, 5.6), 8, 5), const Color(0xFFB88A3A), h: 0.5, glanz: 0.5)
+          ..koerper(Path()..moveTo(-7, -4.4)..lineTo(-6.8, 5.4)..quadraticBezierTo(-1.4, 8.4, 4, 5.4)..lineTo(4.2, -4.4)..close(), const Color(0xFF7A3524), h: 1, glanz: 0.4, tief: 0.34)
+          ..koerper(ovalPfad(const Offset(-1.4, -4.4), 11.4, 4.6), const Color(0xFFB88A3A), h: 0, glanz: 0.4)
+          ..koerper(ovalPfad(const Offset(-1.4, -4.4), 9.8, 3.6), const Color(0xFF63391F), h: 0, glanz: 0.25, tief: 0.3)
+          ..papier(eckPfad(const Offset(-1.4, 1.6), 7.4, 4.6, 0.6), const Color(0xFFF1E3C0), h: 0.1, fasern: 6);
+        s.koernung(ovalPfad(const Offset(-1.4, -4.4), 9, 3), 46, const Color(0x668F5C38), const Color(0x66301A0E), r: 0.16);
+        s.koerper(gedreht(ovalPfad(Offset.zero, 2.2, 3.6), 0.4, const Offset(-1.4, 1.6)), const Color(0xFF8A5530), h: 0, kante: 0.1);
+        s.linie(gedreht(Path()..moveTo(0, -1.7)..quadraticBezierTo(0.5, 0, 0, 1.7), 0.4, const Offset(-1.4, 1.6)), const Color(0xAA3A2012), 0.22);
+      case 'zucker':
+        // Ein Zuckerhut im blauen Papier. So kaufte man ihn damals.
+        final hut = Path()..moveTo(-1.6, -8)..quadraticBezierTo(0, -9.6, 1.6, -8)..lineTo(5, 5.6)..quadraticBezierTo(0, 8.2, -5, 5.6)..close();
+        s
+          ..koerper(hut, const Color(0xFFF9F5EB), h: 1, glanz: 0.5, tief: 0.2)
+          ..papier(Path()..moveTo(-3.6, 0)..lineTo(-1.2, 1.6)..lineTo(1, -0.4)..lineTo(3.6, 0.2)..lineTo(5.4, 5.8)..quadraticBezierTo(0, 8.8, -5.4, 5.8)..close(), const Color(0xFF3F5E94), h: 0.3, fasern: 24);
+        s.koernung(hut, 40, const Color(0x99FFFFFF), const Color(0x33A89878), r: 0.16);
+        for (final (x, y) in const [(-7.4, 6.6), (7.0, 7.2), (6.4, 5.4)]) {
+          s.koerper(gedreht(eckPfad(Offset.zero, 1.6, 1.4, 0.3), x, Offset(x, y)), const Color(0xFFFBF8F0), h: 0.2, kante: 0.08);
+        }
+      case 'vanille':
+        for (final (x, w) in const [(-2.0, -0.28), (0.2, 0.02), (2.4, 0.3)]) {
+          s.koerper(gedreht(Path()..moveTo(-0.7, 7.4)..cubicTo(-1.5, 2, -1, -4, 0.4, -8)..cubicTo(1.3, -4, 1.1, 2, 0.7, 7.4)..close(), w, Offset(x, 0)), const Color(0xFF3A2217), h: 0.5, glanz: 0.5, tief: 0.3);
+          s.linie(gedreht(Path()..moveTo(0, 6)..cubicTo(-0.4, 1, -0.1, -3, 0.4, -6.4), w, Offset(x, 0)), const Color(0x889A6A48), 0.2);
+        }
+        s.strang(Path()..moveTo(-3, 3.2)..quadraticBezierTo(0.2, 4.6, 3.4, 3), const Color(0xFFD9C08C), 0.7, h: 0.1);
+      case 'butter':
+        // Kakaobutter: ein gelber Brocken auf Pergament.
+        s
+          ..papier(gedreht(eckPfad(Offset.zero, 16, 11, 0.4), -0.08, const Offset(0, 3)), const Color(0xFFEDE4CC), h: 0.2, fasern: 30)
+          ..koerper(vieleck(const [Offset(-6, 4.6), Offset(-6.2, -1), Offset(-4, -4), Offset(4.6, -4.4), Offset(6.2, -1.4), Offset(6, 4.4)]), const Color(0xFFE7CC7C), h: 0.8, glanz: 0.4)
+          ..koerper(vieleck(const [Offset(-6.2, -1), Offset(-4, -4), Offset(4.6, -4.4), Offset(6.2, -1.4)]), const Color(0xFFF6E7B0), h: 0, glanz: 0.5, kante: 0.1);
+      case 'salz':
+        _schale(s, const Color(0xFFD9DEE2), 6.4, 6.4);
+        s.koerper(ovalPfad(const Offset(0, -2), 10.6, 5.2), const Color(0xFFFFFFFF), h: 0.1, glanz: 0.4, tief: 0.1);
+        s.koernung(ovalPfad(const Offset(0, -2), 9.6, 4.4), 60, const Color(0xAAFFFFFF), const Color(0x44808A90), r: 0.14);
       case 'tuch':
         s.koerper(eckPfad(const Offset(0, 1.6), 15, 9.4, 1.6), const Color(0xFF93A2A2), h: 0.9, glanz: 0.35);
         s.koerper(eckPfad(const Offset(-0.4, 0), 14.4, 8.6, 1.6), const Color(0xFFABB8B6), h: 0.3, glanz: 0.35);

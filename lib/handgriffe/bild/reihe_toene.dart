@@ -77,6 +77,7 @@ abstract final class Reihentoene {
     Reihenart.dunkel => const Color(0xFFFFDD9A),
     Reihenart.spur => _spuren[(i * 3 + 1) % _spuren.length],
     Reihenart.notiz => const Color(0xFF45454E),
+    Reihenart.nebel => const Color(0xFF6A3A1E),
     _ => const Color(0xFF274C9A),
   };
 
@@ -125,6 +126,8 @@ abstract final class Reihentoene {
         for (var x = r.left + 2; x < r.right - 1; x += 2.4) {
           s.kreis(Offset(x, r.top + 1.5), 0.62, const Color(0xFF8C8474));
         }
+      case Reihenart.nebel:
+        pralinenpapier(s, r, i);
       default:
         // Eine Papierserviette, einmal gefaltet gewesen.
         s.papier(s.blatt(r.width, r.height, wellig: 0.24), const Color(0xFFFFFDF4), h: 0.7, fasern: 40);
@@ -169,7 +172,7 @@ abstract final class Reihentoene {
           ..moveTo(-1.4, -1.8)
           ..cubicTo(-1.4, -5, 2.4, -5, 2, -2)
           ..cubicTo(1.6, -0.2, -0.6, -0.4, 0, 1.6),
-        switch (art) { Reihenart.dunkel => const Color(0x889AAAD8), Reihenart.spur => const Color(0x88DDE6EA), Reihenart.notiz => const Color(0x7745454E), _ => const Color(0x66274C9A) },
+        switch (art) { Reihenart.dunkel => const Color(0x889AAAD8), Reihenart.spur => const Color(0x88DDE6EA), Reihenart.notiz => const Color(0x7745454E), Reihenart.nebel => const Color(0x776A3A1E), _ => const Color(0x66274C9A) },
         0.7,
       );
     }
@@ -184,7 +187,7 @@ abstract final class Reihentoene {
       final u = (n + 0.5) / w.length, h = 0.35 + 3 * w[n], dran = bis >= 0 && u <= bis;
       if (bis >= 0 && !dran) continue;
       final farbe = bis < 0
-          ? switch (art) { Reihenart.dunkel => const Color(0xFF6F82BC), Reihenart.spur => f.withValues(alpha: 0.75), Reihenart.notiz => const Color(0xFF7A8AA0), _ => const Color(0xFFB9584A) }
+          ? switch (art) { Reihenart.dunkel => const Color(0xFF6F82BC), Reihenart.spur => f.withValues(alpha: 0.75), Reihenart.notiz => const Color(0xFF7A8AA0), Reihenart.nebel => const Color(0xFFB08A4A), _ => const Color(0xFFB9584A) }
           : switch (art) { Reihenart.dunkel || Reihenart.spur => const Color(0xFFFFFFFF), _ => const Color(0xFFE8452C) };
       c.drawLine(Offset(-breit / 2 + breit * u, y - h), Offset(-breit / 2 + breit * u, y + h), Paint()
         ..strokeWidth = breit / w.length * 0.62
@@ -203,11 +206,13 @@ abstract final class Reihentoene {
         _schirm(c, s, r, p);
       case Reihenart.notiz:
         _abteil(c, s, r);
+      case Reihenart.nebel:
+        _weiss(c, s, r);
       default:
         _tischdecke(c, s, r, p);
     }
     // Der Faden, an dem die zwei Minuten hängen: von Platz zu Platz.
-    final f = switch (p.art) { Reihenart.dunkel => const Color(0x55FFDD9A), Reihenart.spur => const Color(0x447FD0C8), Reihenart.notiz => const Color(0x6645454E), _ => const Color(0xAA274C9A) };
+    final f = switch (p.art) { Reihenart.dunkel => const Color(0x55FFDD9A), Reihenart.spur => const Color(0x447FD0C8), Reihenart.notiz => const Color(0x6645454E), Reihenart.nebel => const Color(0x556A3A1E), _ => const Color(0xAA274C9A) };
     final weg = Path()..moveTo(p.zahlBei(0).dx, p.zahlBei(0).dy);
     for (var i = 1; i < p.zahl; i++) {
       final a = p.zahlBei(i - 1), e = p.zahlBei(i);
@@ -238,6 +243,57 @@ abstract final class Reihentoene {
       s.kreis(Offset(s.z.naechste() * r.width, s.z.naechste() * r.height), 0.12, const Color(0x44FFE8C0));
     }
     s.hauch(Offset(r.width * 0.5, r.height * 0.9), 26, const Color(0x22FFC878));
+  }
+
+  /// Ein glatt gestrichenes Pralinenpapier: gezackter Rand, eine goldene Kante und innen Platz für einen Satz.
+  static void pralinenpapier(Stift s, Rect r, int i, {double rand = 2.4}) {
+    const farben = [Color(0xFFB9466A), Color(0xFF6B5AA8), Color(0xFF3F8A78), Color(0xFFC98A2E), Color(0xFF4F7FB0), Color(0xFFB05A3A)];
+    final f = farben[i % farben.length], p = Path(), nx = (r.width / 1.5).round(), ny = (r.height / 1.5).round();
+    p.moveTo(r.left, r.top);
+    void zacken(Offset a, Offset b, Offset hin, int n) {
+      for (var j = 0; j < n; j++) {
+        final m = Offset.lerp(a, b, (j + 0.5) / n)! + hin * rand * 0.29, e = Offset.lerp(a, b, (j + 1) / n)!;
+        p
+          ..lineTo(m.dx, m.dy)
+          ..lineTo(e.dx, e.dy);
+      }
+    }
+
+    zacken(r.topLeft, r.topRight, const Offset(0, 1), nx);
+    zacken(r.topRight, r.bottomRight, const Offset(-1, 0), ny);
+    zacken(r.bottomRight, r.bottomLeft, const Offset(0, -1), nx);
+    zacken(r.bottomLeft, r.topLeft, const Offset(1, 0), ny);
+    p.close();
+    s
+      ..papier(p, f, h: 0.7, fasern: 0)
+      ..linie(Path()..addRect(r.deflate(rand * 0.62)), const Color(0xFFE9C46A), rand * 0.14)
+      ..papier(Path()..addRect(r.deflate(rand)), const Color(0xFFFBF4E2), h: 0.1, fasern: 30);
+    // Die Falten, in denen die Praline saß.
+    final m = r.center;
+    for (var j = 0; j < 14; j++) {
+      final w = j / 14 * 2 * math.pi + 0.2, d = Offset(math.cos(w), math.sin(w)), a = m + d * (r.shortestSide * 0.3), e = m + d * (r.shortestSide * (j.isEven ? 0.44 : 0.4));
+      s
+        ..strich(a, e, const Color(0x18604020), 0.3)
+        ..strich(a + const Offset(0.3, 0.2), e + const Offset(0.3, 0.2), const Color(0x55FFFFFF), 0.24);
+    }
+  }
+
+  /// Der Probiersaal im Nebel: Man ahnt ein Feuer und zwei Palmen, sonst nichts.
+  static void _weiss(Canvas c, Stift s, Rect r) {
+    final kamin = Offset(r.width * 0.24, r.height * 0.62);
+    c
+      ..drawRect(r, Paint()..shader = ui.Gradient.linear(r.topCenter, r.bottomCenter, const [Color(0xFFDADDE0), Color(0xFFEFEDE8), Color(0xFFD3CDC6)], const [0, 0.55, 1]))
+      ..drawCircle(kamin, r.longestSide * 0.42, Paint()..shader = ui.Gradient.radial(kamin, r.longestSide * 0.42, const [Color(0x99FFC078), Color(0x44FFD8A8), Color(0x00FFE8C8)], const [0, 0.4, 1]));
+    for (final (x, y, g) in const [(0.07, 0.94, 1.0), (0.92, 0.98, 1.3)]) {
+      final o = Offset(r.width * x, r.height * y), k = r.shortestSide * 0.42 * g;
+      for (var i = 0; i < 9; i++) {
+        final w = -math.pi / 2 + (i - 4) * 0.36, e = o + Offset(math.cos(w), math.sin(w)) * k * (1 - (i - 4).abs() * 0.06);
+        _linie(c, Path()..moveTo(o.dx, o.dy)..quadraticBezierTo((o.dx + e.dx) / 2, o.dy - k * 0.9, e.dx, e.dy + k * 0.16), const Color(0x3A6E7C70), k * 0.07, k * 0.03);
+      }
+    }
+    for (var i = 0; i < 26; i++) {
+      s.hauch(Offset(s.z.zwischen(-0.05, 1.05) * r.width, s.z.zwischen(0, 1) * r.height), s.z.zwischen(9, 26), i % 3 == 0 ? const Color(0x33C9CCD0) : const Color(0x55FFFFFF));
+    }
   }
 
   /// Ein Tisch im Speisewagen, morgens um eins: Leinen, eine kleine Lampe und draußen nur Schnee.

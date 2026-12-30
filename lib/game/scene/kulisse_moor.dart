@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show Pt, Rng;
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'verteiler.dart';
 
 /// Das Moor vor dem Herrenhaus (Kulisse `moor`): Hochwasser steht zwischen
 /// Schilf und Grasbulten, die Auffahrt verschwindet auf der Brücke darin.
@@ -59,7 +60,7 @@ class Moor {
   }
 
   /// Feines Netz mit weichem Ufer: Schlamm, flaches, tiefes Wasser.
-  void _netz(Canvas c, List<Pt> tiles) {
+  void _netz(Canvas c, List<Pt> alle) => Verteiler.inBloecken(c, alle, (tiles) {
     const n = 5;
     final pos = Float32List(tiles.length * n * n * 12);
     final farben = Int32List(tiles.length * n * n * 6);
@@ -92,7 +93,7 @@ class Moor {
     final v = Vertices.raw(VertexMode.triangles, pos, colors: farben);
     c.drawVertices(v, BlendMode.dst, Paint());
     v.dispose();
-  }
+  });
 
   /// Himmel im Wasser: matte Streifen quer zum Blick, dazu Entengrütze.
   void _spiegel(Canvas c, Pt t) {

@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'aufnahmen.dart';
 import 'fuehlbar.dart';
 import 'ferne.dart';
+import 'geduld.dart';
 import 'klang_umgebung.dart';
 import 'klangtext.dart';
 import 'quellen.dart';
@@ -238,7 +239,7 @@ class Klang {
       final ort = Aufnahmen.instanz.ort?.call(datei);
       return await (ort == null ? SoLoud.instance.loadAsset(datei, mode: LoadMode.disk) : SoLoud.instance.loadFile(ort, mode: LoadMode.disk));
     } catch (e) {
-      debugPrint('Klang $name fehlt: $e');
+      if (e is! NochNicht) debugPrint('Klang $name fehlt: $e');
       unawaited(_laedt.remove(name));
       return null;
     }
@@ -545,10 +546,10 @@ class Klang {
 
   /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
   /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
-  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade'};
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade', 'atmo_schokotag', 'atmo_schokonacht', 'atmo_schokonebel', 'atmo_schokofrueh', 'atmo_schokokalt'};
 
   /// Was von draußen kommt und im Haus leiser wird.
-  static const _vonDraussen = {'atmo_regen', 'atmo_dampfer', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend', 'atmo_see', 'atmo_seestill', 'atmo_seefrueh', 'atmo_pensionsgarten', 'atmo_schulhof', 'atmo_sternnacht', 'atmo_herbsthof', 'atmo_schneemorgen'};
+  static const _vonDraussen = {'atmo_regen', 'atmo_dampfer', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend', 'atmo_see', 'atmo_seestill', 'atmo_seefrueh', 'atmo_pensionsgarten', 'atmo_schulhof', 'atmo_sternnacht', 'atmo_herbsthof', 'atmo_schneemorgen', 'atmo_schokofrueh'};
 
   double _imHaus = 1;
   double get _atmoLaut => atmosphaere * _unterStimme * (_vonDraussen.contains(_atmoName) ? _imHaus : 1);
@@ -734,6 +735,7 @@ class Klang {
   /// Gesprächen. Dasselbe Stück läuft weiter und wird nur neu gepegelt.
   void musikSpielen(String? name, {bool zweispurig = false, double pegel = 1, double spannung = 0, Duration blende = const Duration(milliseconds: 2500)}) {
     final gleich = name == _musikName;
+    if (!gleich) _musikDreht = 1;
     _musikName = name;
     _musikMitSpannung = zweispurig;
     _musikPegel = pegel.clamp(0.0, 1.0);
@@ -746,6 +748,26 @@ class Klang {
   }
 
   String? get musikStueck => _musikName;
+
+  double _musikDreht = 1;
+
+  /// Dreht die Platte schneller (über 1) oder langsamer. Gilt, bis ein anderes Stück kommt.
+  void musikDrehen(double tempo) {
+    if ((tempo - _musikDreht).abs() < 0.002) return;
+    _musikDreht = tempo;
+    final l = _lauf;
+    if (l == null || !_bereit) return;
+    _versuche((s) {
+      for (final h in [l.basis, ...l.weitere]) {
+        s.setRelativePlaySpeed(h, tempo);
+      }
+    });
+  }
+
+  /// Holt das Stück [name] schon, damit es gleich ohne Lücke übernehmen kann.
+  void musikVorlegen(String name) {
+    if (_bereit && an.value) unawaited(_hole('musik_$name'));
+  }
 
   /// Unter der Vorlesestimme ist alles leiser.
   double _unterStimme = 1;
@@ -820,6 +842,7 @@ class Klang {
           s.setProtectVoice(h, true);
           // Auch die stumme Spannungsspur zählt mit, sonst liefen beide auseinander.
           s.setInaudibleBehavior(h, true, false);
+          if (_musikDreht != 1) s.setRelativePlaySpeed(h, _musikDreht);
         }
         _lauf = _Lauf(name, b, weitere);
         if (_verborgen) return;

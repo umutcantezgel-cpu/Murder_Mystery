@@ -32,6 +32,9 @@ class Hausbild {
     (bau.x + bau.b + bau.y + bau.l) * Iso.halfH + 34,
   );
 
+  /// Der Rahmen, wenn nur noch die Mauern bis Kniehöhe stehen.
+  late final Rect rahmenTief = Rect.fromLTRB(rahmen.left, (bau.x + bau.y) * Iso.halfH - niedrig * Iso.unitZ - 40, rahmen.right, rahmen.bottom);
+
   Rng get _rng => Rng(bau.samen * 7919 + 13);
 
   void male(Canvas c) {

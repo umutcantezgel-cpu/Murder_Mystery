@@ -13,7 +13,7 @@ abstract final class Kleintiere {
     'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
     'dohle', 'rotkehlchen', 'hase', 'maus', 'springmaus', 'eidechse', 'frosch', //
     'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette', //
-    'kaktus', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher',
+    'kaktus', 'tasse', 'topf', 'kerze', 'angelwinde', 'schrottreiher', 'kugelkiste',
   };
 
   /// Was gemalt wird, passt hier hinein.
@@ -31,7 +31,7 @@ abstract final class Kleintiere {
     if (k.gross != null) return _aufgestellt(c, o.translate(0, -k.z * Iso.unitZ), k, t);
     // Wer auf einem Möbel sitzt, wirft den Schatten dort.
     final boden = k.stuetze == null ? o : o.translate(0, -k.z * Iso.unitZ);
-    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'angelwinde' => 8, 'schrottreiher' => k.schritt < 1 ? 0 : 11, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
+    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, boden, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'angelwinde' => 8, 'kugelkiste' => 16, 'schrottreiher' => k.schritt < 1 ? 0 : 11, 'taube' || 'spatz' || 'dohle' || 'rotkehlchen' || 'frosch' || 'maus' || 'springmaus' => 5, 'eidechse' => 7, _ => 9 }, k.stuetze == null ? k.z : 0);
     c.save();
     c.translate(o.dx, o.dy - k.z * Iso.unitZ);
     if (k.art.startsWith('ding:')) {
@@ -107,6 +107,8 @@ abstract final class Kleintiere {
         _lichterbaum(c, t);
       case 'angelwinde':
         _angelwinde(c, t);
+      case 'kugelkiste':
+        _kugelkiste(c);
       case 'schrottreiher':
         _schrottreiher(c, k, t);
     }
@@ -532,6 +534,27 @@ abstract final class Kleintiere {
       ..drawPath(Path()..moveTo(-15, -9)..lineTo(-13.4, 0.6)..lineTo(-6.6, 0.6)..lineTo(-5, -9)..close(), _f(const Color(0xFF7F8A90)))
       ..drawOval(const Rect.fromLTRB(-15, -10.6, -5, -7.4), _f(const Color(0xFF333A3E)))
       ..drawArc(const Rect.fromLTRB(-14.6, -16, -5.4, -4), math.pi, math.pi, false, _s(const Color(0xFF59636A), 0.9));
+  }
+
+  /// Die Holzkiste mit den Boulekugeln, offen, der Deckel lehnt dahinter.
+  static void _kugelkiste(Canvas c) {
+    const holz = Color(0xFF9A6B3E);
+    c
+      ..drawPath(Path()..moveTo(-14, -11)..lineTo(-11, -25)..lineTo(13, -25)..lineTo(14, -11)..close(), _f(shade(holz, -0.28)))
+      ..drawPath(Path()..moveTo(-11.6, -12)..lineTo(-9.4, -23)..lineTo(11.4, -23)..lineTo(12, -12)..close(), _f(shade(holz, -0.12)))
+      ..drawRect(const Rect.fromLTRB(-14, -11, 14, -7), _f(const Color(0xFF2A1C10)));
+    for (final (x, y, gold) in const [(-9.0, -11.0, true), (-3.0, -12.0, false), (3.0, -11.4, true), (9.0, -11.0, false)]) {
+      final f = gold ? const Color(0xFFD9A441) : const Color(0xFF6D8296);
+      c
+        ..drawCircle(Offset(x, y), 3.8, _f(shade(f, -0.3)))
+        ..drawCircle(Offset(x - 0.4, y - 0.5), 3.2, _f(f))
+        ..drawCircle(Offset(x - 1.2, y - 1.4), 1, _f(const Color(0xCCFFFFFF)));
+    }
+    c
+      ..drawRect(const Rect.fromLTRB(-14.5, -9.4, 14.5, 1), _f(holz))
+      ..drawLine(const Offset(-14.5, -4.2), const Offset(14.5, -4.2), _s(shade(holz, -0.3), 1))
+      ..drawLine(const Offset(-14.5, -9.2), const Offset(14.5, -9.2), _s(shade(holz, 0.25), 1.2))
+      ..drawRect(const Rect.fromLTRB(-4, -7.4, 4, -5.4), _f(const Color(0xFF3A2614)));
   }
 
   /// Wandas dreiundzwanzigste Laterne: ein Reiher aus Schrott, der mit jeder Stufe ([Kleines.schritt], 0 bis 4) wächst.

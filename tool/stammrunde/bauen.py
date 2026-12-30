@@ -7,7 +7,7 @@ import sys
 
 HIER = pathlib.Path(__file__).parent
 ZIEL = HIER.parent.parent / "content/stammrunde/vorrat.json"
-SPIELE = ["alibi", "augenzeuge", "geruecht", "maulwurf", "gesucht", "bunterabend", "kabinett", "hotel", "unruh", "krimi", "vogelfrei", "fuchsjagd", "puppenhaus", "fremd"]
+SPIELE = ["alibi", "augenzeuge", "geruecht", "maulwurf", "gesucht", "bunterabend", "kabinett", "hotel", "unruh", "krimi", "vogelfrei", "fuchsjagd", "puppenhaus", "butler", "fremd"]
 GLANZ = ["spuernase", "unschuld", "pech", "auge", "zunge", "feder", "geheim", "buehne", "beliebt", "flink", "sauber"]
 # Welche Platzhalter ein Abschnitt kennt; {alle} und {wer} stehen für mehrere Namen und vertragen kein Zeitwort in der Einzahl.
 PLATZ = {"auftakt": {"alle"}, "sieg": {"wer"}, "ding": {"ding"}, "glanz": {"n"}, "pokal.erst": {"n"}, "pokal.neu": {"n", "alt"}, "pokal.bleibt": {"n"}, "pokal.serie": {"n", "zahl"}, "spiel.fremd": {"spiel"}}

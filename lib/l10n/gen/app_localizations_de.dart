@@ -9003,6 +9003,10 @@ class LDe extends L {
   String get geschichte_plakat => 'Der Fall ist gelöst. Etwas fehlt.';
 
   @override
+  String get pralinen_plakat =>
+      'Du hast eine Schokoladenfabrik gewonnen, für einen ganzen Tag. Am Abend fehlt der Fabrikant.';
+
+  @override
   String geschichte_plakat_weiter(String titel) {
     return 'Weiter mit „$titel“.';
   }
@@ -10178,18 +10182,63 @@ class LDe extends L {
   }
 
   @override
-  String handgriff_locken_hilfe(String name) {
-    return 'Tippe auf eine Stelle und leg ein Blatt hin. $name schaut nur geradeaus.';
+  String get handgriff_leitung_hilfe =>
+      'Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.';
+
+  @override
+  String get handgriff_leitung_auftrag =>
+      'Such mit der Hand den Weg. Sehen kannst du ihn nicht.';
+
+  @override
+  String get handgriff_leitung_abdruck =>
+      'Ein Abdruck aus Ruß. Hier hat sich schon jemand festgehalten.';
+
+  @override
+  String get handgriff_leitung_falsch => 'Hier geht es nicht weiter.';
+
+  @override
+  String get handgriff_leitung_heiss =>
+      'Viel zu heiß! Deine Hand ist schon wieder am Abzweig, bevor du es merkst.';
+
+  @override
+  String get handgriff_leitung_da =>
+      'Pling. Deine Hand liegt auf einem Rad aus Eisen.';
+
+  @override
+  String get handgriff_leitung_tipp =>
+      'Hier entlang. Bis zur nächsten Biegung.';
+
+  @override
+  String handgriff_locken_hilfe(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Tippe auf eine Stelle und leg eine schiefe Praline hin. $name schaut nur geradeaus.',
+      'other':
+          'Tippe auf eine Stelle und leg ein Blatt hin. $name schaut nur geradeaus.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_blind(String name) {
-    return 'Das sieht $name von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.';
+  String handgriff_locken_blind(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Das sieht $name von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.',
+      'other':
+          'Das sieht $name von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_beere(String name) {
-    return 'Eine Erdbeere! $name hat alles andere vergessen. Du trägst ihn zurück.';
+  String handgriff_locken_beere(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Kartoffeln! $name hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.',
+      'other':
+          'Eine Erdbeere! $name hat alles andere vergessen. Du trägst ihn zurück.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -10203,21 +10252,33 @@ class LDe extends L {
   }
 
   @override
-  String handgriff_locken_tipp(String name) {
-    return 'Das sieht er. Und Erdbeeren sieht $name von dort keine.';
+  String handgriff_locken_tipp(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': 'Das sieht es. Und Kartoffeln sieht $name von dort keine.',
+      'other': 'Das sieht er. Und Erdbeeren sieht $name von dort keine.',
+    });
+    return '$_temp0';
   }
 
   @override
   String get handgriff_locken_vorn => 'Von vorn';
 
   @override
-  String handgriff_locken_rest(int n) {
-    return '$n Blätter';
+  String handgriff_locken_rest(String tier, int n) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': '$n Pralinen',
+      'other': '$n Blätter',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_feld(int reihe, int feld) {
-    return 'Reihe $reihe, Feld $feld: Hier sieht er ein Blatt.';
+  String handgriff_locken_feld(String tier, int reihe, int feld) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': 'Reihe $reihe, Feld $feld: Hier sieht es eine Praline.',
+      'other': 'Reihe $reihe, Feld $feld: Hier sieht er ein Blatt.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -16738,6 +16799,37 @@ class LDe extends L {
   String get handgriff_faehrte_turm => 'Turm';
 
   @override
+  String get handgriff_faehrte_lager => 'Kakaolager';
+
+  @override
+  String get handgriff_faehrte_probier => 'Probiersaal';
+
+  @override
+  String get handgriff_faehrte_fabriktor => 'Fabriktor';
+
+  @override
+  String get handgriff_faehrte_pfoertner => 'Pförtnerhaus';
+
+  @override
+  String get handgriff_faehrte_kontor => 'Kontor';
+
+  @override
+  String get handgriff_faehrte_salon => 'Salon';
+
+  @override
+  String get handgriff_faehrte_muster => 'Musterzimmer';
+
+  @override
+  String get handgriff_faehrte_mal => 'Malstube';
+
+  @override
+  String get handgriff_faehrte_huf =>
+      'Ein kleiner Huf, vorn in zwei Hälften geteilt.';
+
+  @override
+  String get handgriff_faehrte_filz => 'Eine weiche Sohle ohne Absatz.';
+
+  @override
   String get handgriff_faehrte_keller => 'Kellerhals';
 
   @override
@@ -22081,6 +22173,229 @@ class LDe extends L {
   String get kino_eigen_ende => 'Ende';
 
   @override
+  String get boule_frage => 'Eine Runde Boule?';
+
+  @override
+  String get boule_frage_weiter => 'Spielen wir unsere Partie Boule weiter?';
+
+  @override
+  String get boule_titel => 'Boule im Stadtpark';
+
+  @override
+  String get boule_kiste => 'Kiste mit den Kugeln';
+
+  @override
+  String get boule_spielen => 'Boule spielen';
+
+  @override
+  String get boule_regel =>
+      'Wer am Ende näher am Schweinchen liegt, bekommt einen Punkt, und für jede weitere bessere Kugel noch einen. Es wirft immer, wer gerade hinten liegt. Gespielt wird bis sieben.';
+
+  @override
+  String get boule_wer => 'Wer spielt mit?';
+
+  @override
+  String get boule_keiner =>
+      'Gerade ist niemand unterwegs, der mitspielt. Komm zu einer anderen Zeit wieder.';
+
+  @override
+  String get boule_andere => 'Die anderen sind gerade nicht unterwegs.';
+
+  @override
+  String boule_stufe(int n) {
+    return 'Wirft mit Stufe $n von fünf';
+  }
+
+  @override
+  String boule_bilanz(int a, int b) {
+    return 'Bisher $a gewonnen, $b verloren';
+  }
+
+  @override
+  String get boule_ich => 'Du';
+
+  @override
+  String boule_stand(int ich, String name, int er) {
+    return 'Punkte: du $ich, $name $er. Gespielt wird bis sieben.';
+  }
+
+  @override
+  String get boule_rollen => 'Rollen';
+
+  @override
+  String get boule_legen => 'Legen';
+
+  @override
+  String get boule_schiessen => 'Schießen';
+
+  @override
+  String get boule_naeher => 'Näher hinsehen';
+
+  @override
+  String get boule_werfen => 'Werfen';
+
+  @override
+  String get boule_tipp_rollen =>
+      'Rollt fast den ganzen Weg und zieht dabei nach links, zum Teich hin.';
+
+  @override
+  String get boule_tipp_legen =>
+      'Fliegt im Bogen bis zum Kreuz und rollt dann noch bis zum Ring.';
+
+  @override
+  String get boule_tipp_schiessen =>
+      'Trifft genau dort, wo der Ring ist. Gut, um eine Kugel wegzustoßen.';
+
+  @override
+  String get boule_hilfe_pc =>
+      'Ziel mit der Maus oder den Pfeilen. Halte dann E oder die Maustaste gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String get boule_hilfe_finger =>
+      'Zieh den Ring mit dem Finger ans Ziel. Halte dann „Werfen“ gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String get boule_sau_du => 'Du wirfst das Schweinchen, die kleine Zielkugel.';
+
+  @override
+  String boule_sau_er(String name) {
+    return '$name wirft das Schweinchen.';
+  }
+
+  @override
+  String get boule_sau_kurz =>
+      'Das Schweinchen lag zu nah oder zu weit weg. Es kommt auf seinen Platz.';
+
+  @override
+  String get boule_du => 'Du bist dran.';
+
+  @override
+  String boule_er(String name) {
+    return '$name ist dran.';
+  }
+
+  @override
+  String get boule_ruhig => 'Ruhige Hand!';
+
+  @override
+  String get boule_frueh => 'Ein wenig zu früh losgelassen';
+
+  @override
+  String get boule_spaet => 'Ein wenig zu spät losgelassen';
+
+  @override
+  String get boule_vorn_ich => 'Deine Kugel liegt vorn.';
+
+  @override
+  String boule_vorn_er(String name) {
+    return '$name liegt vorn.';
+  }
+
+  @override
+  String boule_runde_ich(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte für dich',
+      one: 'Ein Punkt für dich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_runde_er(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte für $name',
+      one: 'Ein Punkt für $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String boule_cm(int n) {
+    return '$n cm';
+  }
+
+  @override
+  String get boule_gewonnen => 'Gewonnen!';
+
+  @override
+  String boule_verloren(String name) {
+    return '$name gewinnt.';
+  }
+
+  @override
+  String get boule_noch => 'Noch eine Partie';
+
+  @override
+  String get boule_allein => 'Allein üben';
+
+  @override
+  String get boule_karten => 'Emils Karten';
+
+  @override
+  String boule_karten_stand(int n, int alle) {
+    return '$n von $alle geschafft';
+  }
+
+  @override
+  String boule_karte_nr(int n, int alle) {
+    return 'Karte $n von $alle';
+  }
+
+  @override
+  String boule_versuch(int n) {
+    return 'Versuch $n';
+  }
+
+  @override
+  String get boule_noch_wurf => 'Und jetzt der zweite Wurf.';
+
+  @override
+  String get boule_geschafft => 'Geschafft!';
+
+  @override
+  String get boule_nicht_ganz => 'Nicht ganz. Alles liegt wieder am Platz.';
+
+  @override
+  String get boule_andere_karte => 'Andere Karte';
+
+  @override
+  String get boule_naechste_karte => 'Nächste Karte';
+
+  @override
+  String get boule_umschlag => 'Umschlag öffnen';
+
+  @override
+  String get boule_zur_kiste => 'Zurück zur Kiste';
+
+  @override
+  String boule_tipp_emil(String art) {
+    return 'Emils Stern zeigt, wohin er gezielt hat. Wurf: $art';
+  }
+
+  @override
+  String get boule_kugeln => 'Deine Kugeln';
+
+  @override
+  String boule_kugeln_zu(String name) {
+    return 'Gibt es für einen Sieg über $name.';
+  }
+
+  @override
+  String get boule_kugeln_karten => 'Gibt es für alle zwölf Karten.';
+
+  @override
+  String boule_kugeln_neu(String name) {
+    return 'Neu in deiner Kiste: $name';
+  }
+
+  @override
+  String get boule_platz_verlassen => 'Platz verlassen';
+
+  @override
   String kino_drehtag(int nr) {
     return 'Drehtag $nr';
   }
@@ -25324,4 +25639,1041 @@ class LDe extends L {
   @override
   String get vog_tag_text =>
       'Eine Flucht quer durch Europa. Heute hat ihr alle dasselbe Brett.';
+
+  @override
+  String get but_titel => 'Der Butler war’s!';
+
+  @override
+  String get but_unter =>
+      'Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.';
+
+  @override
+  String get but_1 =>
+      'Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.';
+
+  @override
+  String get but_2 =>
+      'Du hast vier weiße Handschuhe. Geht etwas daneben, bekommt einer einen Fleck.';
+
+  @override
+  String get but_3 => 'Es wird immer schneller. Am Ende wartet der Hauptgang.';
+
+  @override
+  String get but_abende => 'Zwölf Abende';
+
+  @override
+  String but_abende_text(int n, int von) {
+    return '$n von $von Abenden gedient';
+  }
+
+  @override
+  String get but_abende_unter =>
+      'In jedem Haus verschwindet etwas. Und es war natürlich der Butler.';
+
+  @override
+  String get but_erster => 'Zum Probedienst';
+
+  @override
+  String get but_naechster => 'Zum nächsten Abend';
+
+  @override
+  String but_abend_nr(int n) {
+    return 'Abend $n';
+  }
+
+  @override
+  String get but_abend_zu => 'Dieses Haus hat noch nicht geklingelt.';
+
+  @override
+  String get but_tag => 'Dienst des Tages';
+
+  @override
+  String get but_tag_text => 'Heute klingelt es überall gleich.';
+
+  @override
+  String get but_tag_fertig => 'Für heute hast du gedient.';
+
+  @override
+  String get but_ohneende => 'Überstunden';
+
+  @override
+  String get but_ohneende_text =>
+      'Ohne Ende, bis alle Handschuhe voller Flecken sind.';
+
+  @override
+  String but_ohneende_rekord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Klingeln',
+      one: 'eine Klingel',
+    );
+    return 'Dein Rekord: $_temp0';
+  }
+
+  @override
+  String get but_uebung => 'Übungsraum';
+
+  @override
+  String but_uebung_text(int n, int von) {
+    return '$n von $von Aufgaben gekonnt';
+  }
+
+  @override
+  String get but_uebung_unter =>
+      'Eine Aufgabe, immer wieder. Drei Fehler sind erlaubt.';
+
+  @override
+  String but_reihe(int n) {
+    return 'Beste Reihe: $n';
+  }
+
+  @override
+  String get but_nie => 'Noch nicht gekonnt';
+
+  @override
+  String get but_unbekannt => 'Hat noch nicht geklingelt';
+
+  @override
+  String get but_reihum => 'Reihum';
+
+  @override
+  String get but_reihum_text =>
+      'Zwei bis acht Leute, ein Gerät, und es klingelt immer schneller.';
+
+  @override
+  String get but_reihum_unter =>
+      'Wer dran ist, hat ein paar Sekunden. Dann schnell weitergeben. Wer drei Flecken hat, scheidet aus.';
+
+  @override
+  String get but_duell => 'Duell';
+
+  @override
+  String get but_duell_text =>
+      'Zwei Leute, ein Gerät, zur selben Zeit dieselbe Aufgabe.';
+
+  @override
+  String get but_duell_unter =>
+      'Geschafft gibt einen Punkt, schneller geschafft gibt zwei. Wer zuerst zehn hat, gewinnt.';
+
+  @override
+  String get but_duell_tisch =>
+      'Legt das Gerät zwischen euch. Die Person gegenüber spielt auf der oberen Hälfte.';
+
+  @override
+  String get but_duell_tasten =>
+      'Links: W, A, S, D und Leertaste. Rechts: Pfeile und Eingabe.';
+
+  @override
+  String get but_gemaechlich => 'Gemächlicher Dienst';
+
+  @override
+  String get but_gemaechlich_text =>
+      'Alles läuft langsamer. Sterne gibt es trotzdem.';
+
+  @override
+  String get but_pause => 'Kurze Pause';
+
+  @override
+  String get but_pause_text => 'Die Glocken halten still.';
+
+  @override
+  String get but_weiter => 'Weiter';
+
+  @override
+  String get but_feierabend => 'Feierabend machen';
+
+  @override
+  String but_zahl(int n, int von) {
+    return 'Klingel $n von $von';
+  }
+
+  @override
+  String but_klingel(int n) {
+    return 'Klingel $n';
+  }
+
+  @override
+  String get but_schneller => 'Schneller!';
+
+  @override
+  String get but_an_die_glocken => 'An die Glocken';
+
+  @override
+  String but_vermisst(String ding) {
+    return 'Vermisst wird: $ding';
+  }
+
+  @override
+  String get but_nochmal => 'Noch einmal';
+
+  @override
+  String get but_hilfe => 'Jemand räumt heimlich auf';
+
+  @override
+  String get but_hilfe_text =>
+      'Die Geschichte geht weiter, Sterne gibt es dafür keine.';
+
+  @override
+  String get but_rekord_neu => 'Neuer Rekord!';
+
+  @override
+  String but_geschafft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Klingeln geschafft',
+      one: 'Eine Klingel geschafft',
+      zero: 'Keine Klingel geschafft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String but_flecken(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Flecken',
+      one: 'Ein Fleck',
+      zero: 'Kein einziger Fleck',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_zeugnis => 'Arbeitszeugnis';
+
+  @override
+  String but_zeugnis_agentur(String name) {
+    return 'Agentur $name';
+  }
+
+  @override
+  String get but_zeugnis_motto => 'Haltung, auch wenn das Dach brennt';
+
+  @override
+  String but_zeugnis_kopf(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Hat bei uns an $n Klingeln gedient.',
+      one: 'Hat bei uns an einer Klingel gedient.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_klartext => 'Im Klartext:';
+
+  @override
+  String get but_teilen => 'Zeugnis verschicken';
+
+  @override
+  String get but_teilen_text =>
+      'Mein Arbeitszeugnis als Butler. Und wie ist deins?';
+
+  @override
+  String but_teilen_tag(String tag, String sterne) {
+    return 'Dienst des Tages, $tag: $sterne Und du?';
+  }
+
+  @override
+  String but_dran(String name) {
+    return '$name, es klingelt!';
+  }
+
+  @override
+  String get but_nehmen => 'Tippen, sobald du das Gerät hast';
+
+  @override
+  String but_raus(String name) {
+    return '$name hat keine Handschuhe mehr';
+  }
+
+  @override
+  String but_sieger(String name) {
+    return '$name behält die weiße Weste';
+  }
+
+  @override
+  String get but_sieger_text => 'Alle anderen helfen beim Abwasch.';
+
+  @override
+  String but_punkte(int a, int b) {
+    return '$a zu $b';
+  }
+
+  @override
+  String get but_beide => 'Beide gleich schnell';
+
+  @override
+  String get but_du_schneller => 'Schneller! Zwei Punkte';
+
+  @override
+  String get but_du_auch => 'Geschafft, ein Punkt';
+
+  @override
+  String get but_du_nicht => 'Daneben';
+
+  @override
+  String but_duell_sieg(String name) {
+    return '$name gewinnt das Duell';
+  }
+
+  @override
+  String get but_revanche => 'Revanche';
+
+  @override
+  String get but_schluss => 'Das Ende noch einmal lesen';
+
+  @override
+  String get but_wer => 'Wer spielt mit?';
+
+  @override
+  String get but_zeile =>
+      'Es klingelt, du hast fünf Sekunden, und schon klingelt es wieder. Zweiundvierzig winzige Aufgaben, die immer schneller kommen.';
+
+  @override
+  String get but_marke => 'Allein, zu zweit oder bis zu acht Leute';
+
+  @override
+  String get but_hin => 'Es klingelt';
+
+  @override
+  String but_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Dienste',
+      one: 'Ein Dienst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get but_tag_schein =>
+      'Zwölf Aufgaben und ein Hauptgang. Heute klingelt es überall gleich.';
+
+  @override
+  String get abzeichen_haltung => 'Haltung!';
+
+  @override
+  String get abzeichen_haltung_text =>
+      'Diene in „Der Butler war’s!“ an allen zwölf Abenden.';
+
+  @override
+  String get abzeichen_weste => 'Die weiße Weste';
+
+  @override
+  String get abzeichen_weste_text =>
+      'Beende in „Der Butler war’s!“ sechs Abende ohne einen einzigen Fleck.';
+
+  @override
+  String get abzeichen_dauerklingeln => 'Dauerklingeln';
+
+  @override
+  String get abzeichen_dauerklingeln_text =>
+      'Schaff vierzig Klingeln in einer Schicht Überstunden.';
+
+  @override
+  String get ankunft_g2_nageln => 'Schild annageln';
+
+  @override
+  String get ankunft_g2_zeichnen => 'Kerzenständer zeichnen';
+
+  @override
+  String get ankunft_g2_geben => 'Überreichen';
+
+  @override
+  String get ankunft_g2_tasche => 'In die Tasche greifen';
+
+  @override
+  String get ankunft_g3_zaehlen => 'Stufen zählen';
+
+  @override
+  String get ankunft_g3_verzeihung => 'Verzeihung.';
+
+  @override
+  String get ankunft_g3_oeffnen => 'Tür öffnen';
+
+  @override
+  String get ankunft_g3_schild => 'Detektei';
+
+  @override
+  String get ankunft_g3_sender => 'Sender suchen';
+
+  @override
+  String get ankunft_g3_legen => 'Nebeneinanderlegen';
+
+  @override
+  String get ankunft_g3_spitzen => 'Bleistift spitzen';
+
+  @override
+  String get ankunft_g4_blaettern => 'Umblättern';
+
+  @override
+  String get ankunft_g4_taschentuch => 'Taschentuch reichen';
+
+  @override
+  String get ankunft_g4_lauschen => 'Zuhören';
+
+  @override
+  String get ankunft_g4_ausschalten => 'Ausschalten';
+
+  @override
+  String get ankunft_g4_abstauben => 'Abstauben';
+
+  @override
+  String get ankunft_g4_kaffee => 'Kaffee einschenken';
+
+  @override
+  String get ankunft_g5_stapfen => 'Durch den Schnee stapfen';
+
+  @override
+  String get ankunft_g5_leuchten => 'Hinleuchten';
+
+  @override
+  String get ankunft_g5_umdrehen => 'Umdrehen';
+
+  @override
+  String get ankunft_g5_doch => 'Doch.';
+
+  @override
+  String get ankunft_g5_klopfen => 'Anklopfen';
+
+  @override
+  String get ankunft_g5_museum => 'MUSEUM';
+
+  @override
+  String get ankunft_g5_gruss => 'Guten Abend, Schnee.';
+
+  @override
+  String get ankunft_g6_halten => 'Kiste festhalten';
+
+  @override
+  String get ankunft_g6_kiste => 'BLATTGOLD';
+
+  @override
+  String get ankunft_g6_fragen => 'Im Heft nachschlagen';
+
+  @override
+  String get ankunft_g6_schalter => 'SCHALTER 1';
+
+  @override
+  String get ankunft_g6_kilo => '38 kg';
+
+  @override
+  String get ankunft_g6_verboten => 'Ist das verboten?';
+
+  @override
+  String get ankunft_g6_nein => 'Nein.';
+
+  @override
+  String get ankunft_g6_warum => 'Fragen, warum';
+
+  @override
+  String get ankunft_g6_schnell => 'Ichbleibehiergutefahrt!';
+
+  @override
+  String get ankunft_g6_wa => 'Wa…';
+
+  @override
+  String get ankunft_g6_waru => 'Waru…';
+
+  @override
+  String get ankunft_g6_warumleise => '… rum?';
+
+  @override
+  String get ankunft_g6_wischen => 'Scheibe freiwischen';
+
+  @override
+  String get ankunft_g6_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g7_zuklappen => 'Buch zuklappen';
+
+  @override
+  String get ankunft_g7_einschenken => 'Kaffee einschenken';
+
+  @override
+  String get ankunft_g7_frage => 'Erzählen Sie es mir?';
+
+  @override
+  String get ankunft_g7_nehmen => 'Karte nehmen';
+
+  @override
+  String get ankunft_g7_haus => 'KAMMERSPIELE';
+
+  @override
+  String get ankunft_g7_reihe => 'Reihe zwei, Mitte';
+
+  @override
+  String get ankunft_g7_datum => 'Donnerstag, 17. Dezember';
+
+  @override
+  String get ankunft_g7_dazu => 'Mehr Leute';
+
+  @override
+  String get ankunft_g7_naalso => 'Na also.';
+
+  @override
+  String get ankunft_g7_anstehen => 'Anstehen';
+
+  @override
+  String get ankunft_g7_abwischen => 'Schnee abwischen';
+
+  @override
+  String get ankunft_g8_heben => 'Tasse anheben';
+
+  @override
+  String get ankunft_g8_stellen => 'Wieder hinstellen';
+
+  @override
+  String get ankunft_g8_recht => 'Ganz recht';
+
+  @override
+  String get ankunft_g8_leise => 'Ganz recht.';
+
+  @override
+  String get ankunft_g8_laut => 'Ganz recht!';
+
+  @override
+  String get ankunft_g8_gehen => 'Handschuhe holen';
+
+  @override
+  String get ankunft_g8_hinauf => 'Treppe hinauf';
+
+  @override
+  String get ankunft_g8_schild => 'Detektei';
+
+  @override
+  String get ankunft_g9_kleben => 'Marke aufkleben';
+
+  @override
+  String get ankunft_g9_kontor => 'KONTOR';
+
+  @override
+  String get ankunft_g9_fehlt => 'Es fehlen 2 Cent';
+
+  @override
+  String get ankunft_g9_absender => 'H. S.\nHaus am Hang\nStation drei';
+
+  @override
+  String get ankunft_g9_schneiden => 'Schneiden';
+
+  @override
+  String get ankunft_g9_gehen => 'Zu Fuß weiter';
+
+  @override
+  String get ankunft_g9_tee => 'Einen Schluck Tee';
+
+  @override
+  String get ankunft_g9_hinterher => 'Hinterher';
+
+  @override
+  String get ankunft_g9_haus => 'Haus am Hang';
+
+  @override
+  String get ankunft_g10_vorbei => 'Nach vorn gehen';
+
+  @override
+  String get ankunft_g10_anstupsen => 'Anstupsen';
+
+  @override
+  String get ankunft_g10_aeh => 'Äh …';
+
+  @override
+  String get ankunft_g10_also => 'Also …';
+
+  @override
+  String get ankunft_g10_schnee => 'Schöner Schnee.';
+
+  @override
+  String get ankunft_g10_waage => 'Auf die Waage';
+
+  @override
+  String get ankunft_g10_nehmen => 'Schein nehmen';
+
+  @override
+  String get ankunft_g10_rampe => 'Laderampe 2';
+
+  @override
+  String get ankunft_g10_schein => 'Frachtschein';
+
+  @override
+  String get ankunft_g10_zerbrechlich => 'zerbrechlich';
+
+  @override
+  String get ankunft_g10_verderblich => 'verderblich';
+
+  @override
+  String get ankunft_g10_fragt => 'stellt Fragen';
+
+  @override
+  String get ankunft_g10_hinauf => 'Hinauffahren';
+
+  @override
+  String get ankunft_g10_sekunden => 'Sekunden';
+
+  @override
+  String get ankunft_g10_hoechstens => '2 Personen, 160 kg';
+
+  @override
+  String get ankunft_g10_hoehe => 'Tannenhöhe';
+
+  @override
+  String get ankunft_g10_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g11_bonbon => 'Hustenbonbon reichen';
+
+  @override
+  String get ankunft_g11_mmh => 'Mhm.';
+
+  @override
+  String get ankunft_g11_legen => 'Hälften zusammenlegen';
+
+  @override
+  String get ankunft_g11_gehen => 'Nach hinten gehen';
+
+  @override
+  String get ankunft_g11_studio => 'Studio';
+
+  @override
+  String get ankunft_g11_regie => 'Regie';
+
+  @override
+  String get ankunft_g11_atem => 'Den Atem anhalten';
+
+  @override
+  String get ankunft_g11_sendung => 'Auf Sendung';
+
+  @override
+  String get ankunft_g12_ansehen => 'Einander ansehen';
+
+  @override
+  String get ankunft_g12_horchen => 'Ins Tal horchen';
+
+  @override
+  String get ankunft_g12_zwoelf => 'Zwölf!';
+
+  @override
+  String get ankunft_g12_elf => 'Elf!';
+
+  @override
+  String get ankunft_g12_zehn => 'Zehn!';
+
+  @override
+  String get ankunft_g12_glocke => 'Nach der Glocke greifen';
+
+  @override
+  String get bunt_butler_ruf => 'Acht Klingeln!';
+
+  @override
+  String get bunt_butler_bereit =>
+      'Für alle dieselben.\nTippe, wenn du bereit bist.';
+
+  @override
+  String get bunt_butler_loesung => 'Dienstschluss';
+
+  @override
+  String get bunt_butler_loesung_text =>
+      'Drei Punkte für die Besten, danach zwei und einer. Acht weiße Handschuhe bringen einen dazu.';
+
+  @override
+  String bunt_butler_wert(int gut, int alle, String zeit) {
+    return '$gut von $alle, $zeit s';
+  }
+
+  @override
+  String get treff_marke => 'Gleich geht es los';
+
+  @override
+  String treff_gleich(String name, String text) {
+    return '$name schlägt das hier gleich auf. $text';
+  }
+
+  @override
+  String get treff_lust => 'Worauf hast du Lust?';
+
+  @override
+  String get treff_lust_text =>
+      'Tippe an, was du gern spielen würdest. Die anderen sehen es.';
+
+  @override
+  String get treff_wuensche => 'Das wünschen sich die anderen';
+
+  @override
+  String treff_ab(int n) {
+    return 'ab $n Leuten';
+  }
+
+  @override
+  String treff_bis(int n) {
+    return 'bis $n Leute';
+  }
+
+  @override
+  String get fahnd_text =>
+      'Eine Person rät, alle anderen sehen das Wort auf dem eigenen Schirm. Dumm nur: Alle haben eine heimliche Vorschrift und dürfen nur singen, nur flüstern oder nur Fragen stellen.';
+
+  @override
+  String get fahnd_unter =>
+      'Alle sehen das Wort, nur eine Person nicht. Und beim Beschreiben gelten seltsame Regeln.';
+
+  @override
+  String get fahnd_hin => 'Fahndung beginnen';
+
+  @override
+  String get fahnd_1 =>
+      'Eine Person rät und sucht sich eine Schublade aus. Alle anderen sehen das Wort und beschreiben es.';
+
+  @override
+  String get fahnd_2 =>
+      'Beim Beschreiben hast du eine heimliche Vorschrift. Halte dich daran, auch wenn es albern wird.';
+
+  @override
+  String get fahnd_3 =>
+      'Ist das Wort heraus, tippt jemand auf „Richtig“. Am Ende geht ein Stern an die besten Hinweise.';
+
+  @override
+  String get fahnd_punkte =>
+      'Jedes erratene Wort bringt einen Punkt, der Stern zwei.';
+
+  @override
+  String get fahnd_schalter => 'Heimliche Vorschriften';
+
+  @override
+  String get fahnd_schalter_text =>
+      'Alle bekommen eine andere: nur singen, nur flüstern, nur Fragen stellen.';
+
+  @override
+  String fahnd_zug(int n, int ganz) {
+    return 'Zug $n von $ganz';
+  }
+
+  @override
+  String get fahnd_du_raetst => 'Du rätst!';
+
+  @override
+  String get fahnd_du_raetst_text =>
+      'Such dir eine Schublade aus. Dann sehen alle das Wort, nur du nicht.';
+
+  @override
+  String fahnd_raet(String name) {
+    return '$name rät';
+  }
+
+  @override
+  String get fahnd_raet_text =>
+      'Gleich siehst du das Wort. Beschreibe es, aber sag es nicht.';
+
+  @override
+  String get fahnd_vorschrift => 'Nur für dich';
+
+  @override
+  String get fahnd_vorschrift_text =>
+      'Das gilt, sobald geredet werden darf. Verrate es nicht.';
+
+  @override
+  String fahnd_stern_ging(String name) {
+    return 'Der Stern ging an $name.';
+  }
+
+  @override
+  String get fahnd_stern_dir => 'Der Stern ging an dich!';
+
+  @override
+  String get fahnd_ohren => 'Spitz die Ohren!';
+
+  @override
+  String get fahnd_schwer => 'Zu schwer';
+
+  @override
+  String get fahnd_stern => 'Wer hatte die besten Hinweise?';
+
+  @override
+  String get fahnd_stern_text =>
+      'Jetzt siehst du, was alle durften. Tippe jemanden an, der Stern zählt zwei Punkte.';
+
+  @override
+  String fahnd_stern_andere(String name) {
+    return '$name vergibt den Stern';
+  }
+
+  @override
+  String get fahnd_niemand => 'Kein Stern';
+
+  @override
+  String get fahnd_woerter => 'Diese Wörter waren es';
+
+  @override
+  String get fahnd_ruht_text => 'Zum Raten braucht es wenigstens zwei Leute.';
+
+  @override
+  String get fahnd_ehre_ohr => 'Hat am meisten erraten';
+
+  @override
+  String get fahnd_ehre_stern => 'Die schönsten Hinweise';
+
+  @override
+  String get fahnd_stern_nur =>
+      'Tippe jemanden an. Der Stern zählt zwei Punkte.';
+
+  @override
+  String get fahnd_augen => 'Augen auf!';
+
+  @override
+  String get fahnd_stirn_text =>
+      'Such dir eine Schublade aus. Danach sehen alle das Wort, nur du nicht.';
+
+  @override
+  String get ankunft_g13_leuchten => 'Leuchten';
+
+  @override
+  String get ankunft_g13_tippen => 'An den Ast tippen';
+
+  @override
+  String get ankunft_g13_morgen => 'Morgen.';
+
+  @override
+  String get ankunft_g13_entlang => 'An den Büchern entlang';
+
+  @override
+  String get ankunft_g13_geben => 'Ein halbes Blatt einpacken';
+
+  @override
+  String get ankunft_g14_beissen => 'Hineinbeißen';
+
+  @override
+  String get ankunft_g14_fragen => 'Jemanden fragen';
+
+  @override
+  String get ankunft_g14_werSindSie => 'Wer sind Sie?';
+
+  @override
+  String get ankunft_g14_hinauf => 'Hinaufgehen';
+
+  @override
+  String get ankunft_g14_walter => 'Zu Walter';
+
+  @override
+  String get ankunft_g15_stiefel => 'Stiefel anziehen';
+
+  @override
+  String get ankunft_g15_telefon => 'Telefon';
+
+  @override
+  String get ankunft_g15_psst => 'psst';
+
+  @override
+  String get ankunft_g15_lauschen => 'Den Tropfen zuhören';
+
+  @override
+  String get ankunft_g15_klopfen => 'Laut klopfen';
+
+  @override
+  String get ankunft_g15_warten => 'Auf die Sonne warten';
+
+  @override
+  String get ankunft_g16_gleis => 'Zum Gleis gehen';
+
+  @override
+  String get ankunft_g16_schweigen => 'Nichts sagen';
+
+  @override
+  String get ankunft_g16_lochen => 'Ganz langsam lochen';
+
+  @override
+  String get ankunft_g16_muetze => 'Mütze gerade rücken';
+
+  @override
+  String get ankunft_g16_umschlag => 'Umschlag nehmen';
+
+  @override
+  String get ankunft_g16_hafen => 'Am Kai entlanggehen';
+
+  @override
+  String get ankunft_g16_tafel => '2 · Hamburg';
+
+  @override
+  String get ankunft_g16_karte => 'Hamburg';
+
+  @override
+  String get ankunft_g16_einfach => 'Einfache Fahrt';
+
+  @override
+  String get ankunft_g16_schild => 'Frühstück für zwei';
+
+  @override
+  String get ankunft_g17_abreissen => 'Blatt abreißen';
+
+  @override
+  String get ankunft_g17_sitzen => 'Neun Monate sitzen';
+
+  @override
+  String get ankunft_g17_brot => 'Noch ein Brot';
+
+  @override
+  String get ankunft_g17_graben => 'Umgraben';
+
+  @override
+  String get ankunft_g18_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_g18_quer => 'Karte quer halten';
+
+  @override
+  String get ankunft_g18_fahren => 'Nach Silberhau fahren';
+
+  @override
+  String get ankunft_g18_hinauf => 'Den Rest hinaufgehen';
+
+  @override
+  String get ankunft_g18_gruss => 'Grüße aus Silberhau';
+
+  @override
+  String get ankunft_g19_eis => 'Eiswürfel hineinwerfen';
+
+  @override
+  String get ankunft_g19_kasse => 'Kasse nachzählen';
+
+  @override
+  String get ankunft_g19_schildkasse => 'Kasse';
+
+  @override
+  String get ankunft_g19_hoch => 'Hinaufsehen';
+
+  @override
+  String get ankunft_g19_gesperrt => 'Gesperrt';
+
+  @override
+  String get ankunft_g19_gehen => 'Durch die Hitze gehen';
+
+  @override
+  String get ankunft_g19_kreuz => 'Durchs Drehkreuz';
+
+  @override
+  String get ankunft_g19_fest => '75 Jahre Freibad Lerchenfeld';
+
+  @override
+  String get ankunft_g20_schild => 'Schild gerade rücken';
+
+  @override
+  String get ankunft_g20_nichts => 'Nicht arbeiten';
+
+  @override
+  String get ankunft_g20_wunsch => 'Sich etwas wünschen';
+
+  @override
+  String get ankunft_g20_weiter => 'Weiterfahren';
+
+  @override
+  String get ankunft_g21_herbst => 'Auf Herbst umräumen';
+
+  @override
+  String get ankunft_g21_lauschen => 'Mithören';
+
+  @override
+  String get ankunft_g21_blaettern => 'Hefte durchsehen';
+
+  @override
+  String get ankunft_g21_hihi => 'hihi';
+
+  @override
+  String get ankunft_g21_fragen => 'Nach der Schule fragen';
+
+  @override
+  String get ankunft_g21_schneiden => 'Kuchen schneiden';
+
+  @override
+  String get ankunft_g21_hinein => 'Durchs Schultor';
+
+  @override
+  String get ankunft_g21_schule => 'Schule am Lindenwall';
+
+  @override
+  String get ankunft_g22_fallen => 'Fallen lassen';
+
+  @override
+  String get ankunft_g22_museum => 'Stadtmuseum';
+
+  @override
+  String get ankunft_g22_warten => 'Abwarten';
+
+  @override
+  String get ankunft_g22_nicken => 'Nicken';
+
+  @override
+  String get ankunft_g22_darf => 'Darf ich?';
+
+  @override
+  String get ankunft_g22_tuch => 'Unter das Tuch sehen';
+
+  @override
+  String get ankunft_g23_hochsehen => 'Nach oben sehen';
+
+  @override
+  String get ankunft_g23_dose => 'Kurz hineinsehen';
+
+  @override
+  String get ankunft_g23_auspacken => 'Weiter auspacken';
+
+  @override
+  String get ankunft_g23_november => 'Bis November warten';
+
+  @override
+  String get ankunft_g23_aussteigen => 'Aussteigen';
+
+  @override
+  String get ankunft_g24_suchen => 'Weitersuchen';
+
+  @override
+  String get ankunft_g24_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_g24_abzaehlen => 'Abzählen';
+
+  @override
+  String get ankunft_g24_finden => 'Nachzählen';
+
+  @override
+  String get ankunft_g24_los => 'Losgehen';
+
+  @override
+  String get ankunft_g24_gruss => 'Grüße aus der Brückenstraße';
+
+  @override
+  String get ankunft_zb_hoeren => 'Hinhören';
+
+  @override
+  String get ankunft_zb_dong => 'Dong!';
+
+  @override
+  String get ankunft_zb_schublade => 'Schublade aufziehen';
+
+  @override
+  String get ankunft_zb_hm => 'Hm.';
+
+  @override
+  String get ankunft_zb_huepfen => 'Hüpfen';
+
+  @override
+  String get ankunft_zb_gewonnen => 'Gewonnen!';
+
+  @override
+  String get ankunft_zb_schreiben => 'Antworten';
+
+  @override
+  String get ankunft_zb_atmen => 'Tief einatmen';
+
+  @override
+  String get ankunft_zb_tasche => 'In den Taschen suchen';
+
+  @override
+  String get ankunft_zb_notizbuch => 'Kein Notizbuch.';
+
+  @override
+  String get ankunft_zb_gruessgott => 'Grüß Gott!';
 }

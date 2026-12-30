@@ -47,7 +47,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final p = await Programm.laden();
-      final ids = ['haelfte', for (final a in p.akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'stummfilm', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'elstern', 'passagiere', 'stammrunde', 'vogelfrei', 'gesucht', 'maulwurf', 'unruh', 'bunterabend', 'hotel', 'geruecht', 'alibi', 'augenzeuge'];
+      final ids = ['haelfte', 'pralinen', for (final a in p.akten) a.id, 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'peilwagen', 'stummfilm', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'elstern', 'passagiere', 'stammrunde', 'butler', 'vogelfrei', 'gesucht', 'maulwurf', 'unruh', 'bunterabend', 'hotel', 'geruecht', 'alibi', 'augenzeuge'];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));

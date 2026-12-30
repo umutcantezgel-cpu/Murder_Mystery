@@ -1,0 +1,38 @@
+# Das Arbeitszeugnis nach jedem Dienst. [note] null bis drei. satz: Zeugnissprache. klar: die Übersetzung. Immer im Wechsel.
+
+[0]
+satz: War stets bemüht, den Anforderungen gerecht zu werden. | Always made every effort to meet the requirements.
+klar: Es gibt kein Porzellan mehr. | There is no china left.
+satz: Zeigte für die Arbeit Verständnis. | Showed understanding for the work.
+klar: Hat sie sich angesehen. | Had a look at it.
+satz: War im Kreis der Gäste für Geselligkeit bekannt. | Was known among the guests for conviviality.
+klar: Hat mitgegessen. | Ate with them.
+
+[1]
+satz: Hat die Aufgaben zu unserer Zufriedenheit erledigt. | Carried out all duties to our satisfaction.
+klar: Das Haus steht noch. | The house is still standing.
+satz: Verfügte über ein gesundes Selbstvertrauen. | Possessed healthy self-confidence.
+klar: Wusste nichts, das aber sicher. | Knew nothing, but knew it firmly.
+satz: Brachte Bewegung in unseren Haushalt. | Brought movement to our household.
+klar: Vor allem in die Vasen. | Chiefly to the vases.
+
+[2]
+satz: Hat die Aufgaben stets zu unserer vollen Zufriedenheit erledigt. | Always carried out all duties to our full satisfaction.
+klar: Gut. Der eine Fleck bleibt unter uns. | Good. We shall keep the one stain to ourselves.
+satz: War auch unter Zeitdruck ein ruhiger Pol. | Remained an anchor of calm under pressure.
+klar: Nur das linke Auge hat gezuckt. | Only the left eye twitched.
+satz: Fand für jede Lage eine Lösung. | Found a solution for every situation.
+klar: Einmal war es der Besenschrank. | Once it was the broom cupboard.
+
+[3]
+satz: Hat alle Aufgaben stets zu unserer vollsten Zufriedenheit erledigt. | Always carried out every duty to our fullest satisfaction.
+klar: Sehr gut. Die Grammatik ist falsch, das Lob ist echt. | Excellent. The grammar is dubious, the praise is real.
+satz: Hinterlässt eine Lücke, die nicht zu schließen ist. | Leaves a gap that cannot be filled.
+klar: Bitte bleiben Sie. | Please stay.
+satz: Wir bedauern das Ende dieses Dienstes außerordentlich. | We regret the end of this shift extraordinarily.
+klar: Die Gräfin weint in die Serviette. | The Countess is crying into her napkin.
+
+[fleck]
+# Wenn etwas danebenging, aber dazu nichts Eigenes passt.
+satz: Eigene Ideen wurden gern eingebracht. | Own ideas were readily contributed.
+klar: Niemand hatte danach gefragt. | Nobody had asked for any.

@@ -35,6 +35,17 @@ part 'ding_grube.dart';
 class DingPainter {
   DingPainter(this.pal);
 
+  /// Woran sich von selbst etwas regt (siehe [bewegt]).
+  static const bewegte = {'schoko_laufband', 'schoko_brunnen'};
+
+  /// Was an [p] läuft oder fließt, gezeichnet über dem ruhenden Ding. [t] in Sekunden; [anfang] und [ende] sagen, ob in einer
+  /// Reihe keines mehr davor oder dahinter steht.
+  void bewegt(IsoPen pen, PropDef p, double t, {required bool anfang, required bool ende}) => switch (p.gestalt) {
+    'schoko_laufband' => laufbandLaeuft(pen, p, t, anfang: anfang, ende: ende),
+    'schoko_brunnen' => brunnenFliesst(pen, t),
+    _ => null,
+  };
+
   final ScenePalette pal;
 
   static const _white = Color(0xFFFFFFFF);

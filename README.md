@@ -1,8 +1,9 @@
 # Mordakte
 
-Eine lange Krimigeschichte in 96 Kapiteln und ein Krimiabend für 1 bis 20 Leute, im gemalten, isometrischen Look
-(Flutter und Flame). **Ein Spiel, neun Akten.** Die Geschichte „Die andere Hälfte“ spielst du allein oder zu viert:
-durch die Schauplätze gehen, suchen, knobeln, Lügen finden. Am Krimiabend gilt für alle Akten dasselbe Regelwerk: Eine
+Eine lange Krimigeschichte in 96 Kapiteln, eine zweite in neun und ein Krimiabend für 1 bis 20 Leute, im gemalten,
+isometrischen Look (Flutter und Flame). **Ein Spiel, neun Akten.** Die Geschichte „Die andere Hälfte“ spielst du allein oder zu viert:
+durch die Schauplätze gehen, suchen, knobeln, Lügen finden. „Wie schmeckt sie?“ steht für sich und spielt im Dezember
+1908 in einer Schokoladenfabrik. Am Krimiabend gilt für alle Akten dasselbe Regelwerk: Eine
 Person ermittelt, alle anderen spielen Gäste mit Geheimnissen, solo mit Bots, reihum an einem Gerät oder online, jeder
 am eigenen Handy. Jeder Fall ist lösbar. Der Würfel ändert nie einen Fakt oder die Punkte.
 
