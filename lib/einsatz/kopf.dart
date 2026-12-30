@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../geraet/fernseher.dart';
+import '../stil/fokus_rahmen.dart' show FokusRahmen;
 import '../stil/stil.dart';
 
 /// Der Kopf über der Spielwelt in Nachteinsatz, Beschattung und Altstadt. Er sieht aus wie der in
 /// den Kapiteln: links hinaus, daneben der Zettel mit dem nächsten Ziel, rechts Lage und Knöpfe.
-class Weltkopf extends StatelessWidget {
+class Weltkopf extends StatefulWidget {
   const Weltkopf({super.key, required this.hinaus, required this.onHinaus, this.zettel, this.rechts = const []});
 
   /// Was der Pfeil tut, für Vorlesen und Schwebehilfe.
@@ -15,14 +17,57 @@ class Weltkopf extends StatelessWidget {
 
   /// Am PC stehen auch Kamera, Ducken und Notizbuch oben, mit Wort und Taste. Auf dem Handy
   /// bleiben sie rund unter dem Daumen.
-  static bool amPc(BuildContext context) => Eingabe.tastatur && MRahmen.doppelseite(context);
+  static bool amPc(BuildContext context) => Eingabe.ohneFinger && MRahmen.doppelseite(context);
 
   /// So viel Bild deckt der Kopf ab.
   static double hoehe(BuildContext context) => MRahmen.doppelseite(context) ? 88 : 64;
 
+  static _WeltkopfState? _jetzt;
+
+  /// Mit der Fernbedienung gibt es für Kamera, Ducken und Notizbuch keine Tasten. OK gehalten führt darum zu den Knöpfen im
+  /// Kopf, Zurück oder ein Druck darauf wieder in die Szene.
+  static bool zuDenKnoepfen() => _jetzt?._hin() ?? false;
+
+  @override
+  State<Weltkopf> createState() => _WeltkopfState();
+}
+
+class _WeltkopfState extends State<Weltkopf> {
+  final _reihe = FocusNode(debugLabel: 'Weltkopf', canRequestFocus: false, skipTraversal: true);
+  FocusNode? _szene;
+
+  @override
+  void initState() {
+    super.initState();
+    Weltkopf._jetzt = this;
+    MFokus.beiZurueck(_reihe, _her);
+  }
+
+  @override
+  void dispose() {
+    if (identical(Weltkopf._jetzt, this)) Weltkopf._jetzt = null;
+    _reihe.dispose();
+    super.dispose();
+  }
+
+  bool _hin() {
+    final ziel = MFokus.hauptknopf(_reihe, szene: false);
+    if (ziel == null || _reihe.hasFocus) return false;
+    _szene = FocusManager.instance.primaryFocus;
+    FokusRahmen.waehle(ziel);
+    return true;
+  }
+
+  bool _her() {
+    if (_szene?.context == null) return false;
+    FokusRahmen.waehle(_szene);
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context), breit = MRahmen.doppelseite(context);
+    final Weltkopf(:hinaus, :onHinaus, :zettel, :rechts) = widget;
     // Neben den Knöpfen gehört jeder Klick der Welt: Der dunkle Streifen fängt nichts ab, und die
     // Zeile ist nur so hoch wie ihr Inhalt.
     return Align(
@@ -46,7 +91,14 @@ class Weltkopf extends StatelessWidget {
                   KopfKnopf(icon: Icons.arrow_back_rounded, text: hinaus, onTap: onHinaus),
                   const SizedBox(width: MMass.s8),
                   Expanded(child: Align(alignment: Alignment.topLeft, heightFactor: 1, child: zettel ?? const SizedBox.shrink())),
-                  for (final w in rechts) Padding(padding: const EdgeInsets.only(left: MMass.s8), child: w),
+                  Focus(
+                    focusNode: _reihe,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [for (final w in rechts) Padding(padding: const EdgeInsets.only(left: MMass.s8), child: w)],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -58,7 +110,7 @@ class Weltkopf extends StatelessWidget {
 }
 
 /// Schräger Knopf im Kopf; mit [taste] stehen Wort und Taste daneben. Die Tasten nimmt er nie an
-/// sich, die gehören dem Laufen.
+/// sich, die gehören dem Laufen. Nur mit der Fernbedienung geht man zu ihm hin ([Weltkopf.zuDenKnoepfen]).
 class KopfKnopf extends StatelessWidget {
   const KopfKnopf({super.key, this.icon, this.bild, required this.text, this.kurz, required this.onTap, this.zahl, this.an = false, this.taste, this.pad});
   final IconData? icon;
@@ -77,7 +129,13 @@ class KopfKnopf extends StatelessWidget {
     final f = MFarben.von(context), s = MSchrift.von(context);
     final vorn = an ? f.akzentAuf : f.papier;
     final zeichen = bild ?? Icon(icon, color: vorn, size: taste == null ? 26 : 24);
+    void druecke() {
+      if (Eingabe.fernbedienung.value) context.findAncestorStateOfType<_WeltkopfState>()?._her();
+      onTap!();
+    }
+
     return ExcludeFocus(
+      excluding: !Fernseher.ist || pad == null,
       child: Opacity(
         opacity: onTap == null ? 0.5 : 1,
         child: Tooltip(
@@ -95,7 +153,7 @@ class KopfKnopf extends StatelessWidget {
               shape: MSchraege(schraege: 10, side: BorderSide(color: Colors.white.withValues(alpha: 0.2))),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: onTap,
+                onTap: onTap == null ? null : druecke,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
                   child: taste == null

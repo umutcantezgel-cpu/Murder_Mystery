@@ -48115,6 +48115,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'So steht er richtig.'**
   String get handgriff_spiegellicht_gedreht;
+
+  /// No description provided for @boule_hilfe_fern.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.'**
+  String get boule_hilfe_fern;
+
+  /// No description provided for @halten_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte {pfeil} gedrückt.'**
+  String halten_pad(String pfeil);
+
+  /// No description provided for @wischen_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück ein paar Mal {taste}.'**
+  String wischen_pad(String taste);
+
+  /// No description provided for @treffen_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück {taste}, wenn das Licht in der Mitte ist.'**
+  String treffen_pad(String taste);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

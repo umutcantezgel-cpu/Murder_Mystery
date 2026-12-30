@@ -48,6 +48,9 @@ class Steuergeraet {
   ];
   static const _hoch = 0, _runter = 1, _links = 2, _rechts = 3, _eingabe = 4, _zurueck = 5, _liste = 6, _notizbuch = 7, _seiteHoch = 8, _seiteRunter = 9, _start = 10;
 
+  /// Zurück und die Lautstärke gehören bei Android zum Gerät. Wer sie drückt, hat keine Tastatur vor sich.
+  static final _amGeraet = {LogicalKeyboardKey.goBack, LogicalKeyboardKey.audioVolumeUp, LogicalKeyboardKey.audioVolumeDown, LogicalKeyboardKey.audioVolumeMute, LogicalKeyboardKey.power, LogicalKeyboardKey.goHome};
+
   /// Tasten, die sich beim Halten wiederholen: Pfeile und Blättern.
   static bool _wiederholt(int taste) => taste <= _rechts || taste == _seiteHoch || taste == _seiteRunter;
 
@@ -185,7 +188,7 @@ class Steuergeraet {
     if (_horcht) return;
     _horcht = true;
     HardwareKeyboard.instance.addHandler((e) {
-      if (!e.synthesized) Eingabe.pad.value = false;
+      if (!e.synthesized && !_amGeraet.contains(e.logicalKey)) Eingabe.pad.value = false;
       return false;
     });
     WidgetsBinding.instance.pointerRouter.addGlobalRoute((e) {

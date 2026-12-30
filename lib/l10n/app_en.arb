@@ -9880,5 +9880,9 @@
   "handgriff_schwimmprobe_tipp": "Something has to change at this pocket.",
   "handgriff_spiegellicht_fest": "This one’s bolted down. Turn another.",
   "handgriff_spiegellicht_falsch": "This mirror isn’t right yet.",
-  "handgriff_spiegellicht_gedreht": "Now it’s right."
+  "handgriff_spiegellicht_gedreht": "Now it’s right.",
+  "boule_hilfe_fern": "Aim with the arrows. Then hold OK and let go when the ring is small and green.",
+  "halten_pad": "Hold {pfeil}.",
+  "wischen_pad": "Press {taste} a few times.",
+  "treffen_pad": "Press {taste} when the light is in the middle."
 }

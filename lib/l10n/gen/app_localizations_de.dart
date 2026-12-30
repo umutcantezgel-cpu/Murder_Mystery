@@ -29869,4 +29869,23 @@ class LDe extends L {
 
   @override
   String get handgriff_spiegellicht_gedreht => 'So steht er richtig.';
+
+  @override
+  String get boule_hilfe_fern =>
+      'Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.';
+
+  @override
+  String halten_pad(String pfeil) {
+    return 'Halte $pfeil gedrückt.';
+  }
+
+  @override
+  String wischen_pad(String taste) {
+    return 'Drück ein paar Mal $taste.';
+  }
+
+  @override
+  String treffen_pad(String taste) {
+    return 'Drück $taste, wenn das Licht in der Mitte ist.';
+  }
 }

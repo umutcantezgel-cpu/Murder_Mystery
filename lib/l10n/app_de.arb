@@ -19617,5 +19617,33 @@
   "handgriff_spiegellicht_gedreht": "So steht er richtig.",
   "@handgriff_spiegellicht_gedreht": {
     "description": "Zweiter Tipp: Der leuchtende Spiegel wurde gedreht"
+  },
+  "boule_hilfe_fern": "Ziel mit den Pfeilen. Halt dann OK gedrückt und lass los, wenn der Ring klein und grün ist.",
+  "@boule_hilfe_fern": {
+    "placeholders": {}
+  },
+  "halten_pad": "Halte {pfeil} gedrückt.",
+  "@halten_pad": {
+    "placeholders": {
+      "pfeil": {
+        "type": "String"
+      }
+    }
+  },
+  "wischen_pad": "Drück ein paar Mal {taste}.",
+  "@wischen_pad": {
+    "placeholders": {
+      "taste": {
+        "type": "String"
+      }
+    }
+  },
+  "treffen_pad": "Drück {taste}, wenn das Licht in der Mitte ist.",
+  "@treffen_pad": {
+    "placeholders": {
+      "taste": {
+        "type": "String"
+      }
+    }
   }
 }

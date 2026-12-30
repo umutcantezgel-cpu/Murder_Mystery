@@ -54,7 +54,7 @@ class AnzeigeSkala extends StatelessWidget {
                 viewInsets: mq.viewInsets / f,
                 disableAnimations: mq.disableAnimations || r.ruhig.value,
                 // Ein gesperrter Knopf behält die Wahl, auch im Browser. Sonst spränge sie auf „Zurück“ daneben.
-                navigationMode: Eingabe.tastatur || Fernseher.ist ? NavigationMode.directional : null,
+                navigationMode: Eingabe.ohneFinger ? NavigationMode.directional : null,
               ),
               child: child,
             ),

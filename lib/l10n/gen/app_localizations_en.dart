@@ -29785,4 +29785,23 @@ class LEn extends L {
 
   @override
   String get handgriff_spiegellicht_gedreht => 'Now it’s right.';
+
+  @override
+  String get boule_hilfe_fern =>
+      'Aim with the arrows. Then hold OK and let go when the ring is small and green.';
+
+  @override
+  String halten_pad(String pfeil) {
+    return 'Hold $pfeil.';
+  }
+
+  @override
+  String wischen_pad(String taste) {
+    return 'Press $taste a few times.';
+  }
+
+  @override
+  String treffen_pad(String taste) {
+    return 'Press $taste when the light is in the middle.';
+  }
 }

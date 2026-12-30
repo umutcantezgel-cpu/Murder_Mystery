@@ -7,9 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/einsatz/kopf.dart';
 import 'package:mordakte/geraet/fernseher.dart';
 import 'package:mordakte/geraet/steuerung.dart';
 import 'package:mordakte/kasse/angebot.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/kopieren.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
@@ -91,6 +93,40 @@ void main() {
     tasten.clear();
     await druecke(t, 4, lang: const Duration(milliseconds: 600));
     expect(tasten, [LogicalKeyboardKey.keyL]);
+    await t.pump(const Duration(seconds: 12));
+  });
+
+  testWidgets('Über der Spielwelt kommt man zu Kamera und Notizbuch und wieder zurück', (t) async {
+    await auf(t);
+    final szene = FocusNode();
+    addTearDown(szene.dispose);
+    MFokus.alsSzene(szene);
+    var bilder = 0;
+    await t.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        home: Material(
+          child: Focus(
+            focusNode: szene,
+            autofocus: true,
+            onKeyEvent: (_, e) => e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.keyL && Weltkopf.zuDenKnoepfen() ? KeyEventResult.handled : KeyEventResult.ignored,
+            child: Weltkopf(
+              hinaus: 'Zurück',
+              onHinaus: () {},
+              rechts: [KopfKnopf(icon: Icons.photo_camera, text: 'Kamera', taste: 'F', pad: 'X', onTap: () => bilder++)],
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    expect(szene.hasPrimaryFocus, isTrue);
+    await druecke(t, 4, lang: const Duration(milliseconds: 600));
+    expect(szene.hasPrimaryFocus, isFalse);
+    await druecke(t, 4);
+    expect(bilder, 1);
+    expect(szene.hasPrimaryFocus, isTrue);
     await t.pump(const Duration(seconds: 12));
   });
 
