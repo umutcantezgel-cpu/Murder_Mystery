@@ -58,6 +58,7 @@ const Map<String, String> umrisse = {
   'kakaobohnen': '0000002004706ef06ff373f33ff31ff73fee37fc33fc337803e003e000700000',
   'karabiner': '07e007e007e007e003f8061c0c0c300e6006400e200e300c301c18380ff00000',
   'kartenrolle': '000000007ffefffefffefffefffefffefffefffefffefffefffe7ffe00000000',
+  'kartoffel': '0000008007f81ffc3ffc3ffe7ffe7ffe7ffe7ffe7ffc3ffc1ff80fe003800000',
   'kette': '062008101018100820046006c003800180018001800140027ffc00e001e001e0',
   'kiesel': '0000000007e01ff83ffc7ffc7ffe7ffefffe7ffc7ffc3ff83ff00fe000000000',
   'klebeband': '000000007ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe00000000',

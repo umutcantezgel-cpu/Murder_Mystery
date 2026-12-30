@@ -428,4 +428,98 @@ final Map<String, Fundstueck> _schokolade = {
     s.linie(Path()..moveTo(-2.4, 1.6)..cubicTo(-1.6, 0.2, -1, 2.8, 0, 1.3)..cubicTo(0.8, 0.3, 1.4, 2.6, 2.4, 1.3), _gold, 0.3);
     s.strich(const Offset(-3, 1.6), const Offset(3, 1.4), _druck, 0.3);
   }),
+  // Eine Kesselhausfront mit sehr großen Fenstern. Unten fehlt ein Bissen, und zwar mehr als einer.
+  'bauplan': Fundstueck(26, 20, (s) {
+    var p = s.blatt(25.4, 19.4, wellig: 0.1);
+    for (final (x, y, r) in const [(-11.6, 9.8, 1.7), (-8.6, 10.3, 2.3), (-4.6, 9.9, 2.6), (-0.4, 9.1, 2.7), (3.9, 9.3, 2.6), (7.8, 8.3, 2.9), (11.6, 7.2, 2.8), (13.4, 4.2, 1.6)]) {
+      p = verschneide(PathOperation.difference, p, kreisPfad(Offset(x, y), r));
+    }
+    s.papier(p, s.wahl(const Color(0xFFE9DFC4)), h: 0.35, fasern: 120);
+    s.c
+      ..save()
+      ..clipPath(p);
+    const l = Color(0xFF7B4B33);
+    // Boden, Haus, Dach, Schornstein.
+    s
+      ..strich(const Offset(-12, 6.2), const Offset(13, 6.2), l, 0.2)
+      ..linie(Path()..addRect(const Rect.fromLTRB(-9, -2.6, 5, 6.2)), l, 0.24)
+      ..linie(Path()..moveTo(-9.8, -2.6)..lineTo(-2, -7)..lineTo(5.8, -2.6)..close(), l, 0.24)
+      ..linie(Path()..addRect(const Rect.fromLTRB(1.8, -8.6, 3.4, -4)), l, 0.2);
+    for (final x in const [-7.9, -3.4, 1.1]) {
+      final f = Path()
+        ..moveTo(x, 5)
+        ..lineTo(x, 0.2)
+        ..quadraticBezierTo(x + 1.5, -1.9, x + 3, 0.2)
+        ..lineTo(x + 3, 5)
+        ..close();
+      s.c.drawPath(f, Paint()..color = const Color(0x33E0A23C));
+      s
+        ..linie(f, l, 0.2)
+        ..strich(Offset(x + 1.5, -0.9), Offset(x + 1.5, 5), l, 0.12)
+        ..strich(Offset(x, 1.6), Offset(x + 3, 1.6), l, 0.12)
+        ..strich(Offset(x, 3.3), Offset(x + 3, 3.3), l, 0.12);
+    }
+    // Rechts fing noch etwas Kleines an, mit einem eigenen Dach.
+    s
+      ..linie(Path()..moveTo(6.6, 3)..lineTo(9.2, 1)..lineTo(12.4, 3.2), l, 0.2)
+      ..strich(const Offset(7.2, 2.7), const Offset(7.2, 6.2), l, 0.2);
+    // Maße am Rand, und quer über das Haus ein Wort in brauner Tinte, bergauf.
+    for (final x in const [-9.0, -2.0, 5.0]) {
+      s.strich(Offset(x, 7), Offset(x, 7.8), l, 0.12);
+    }
+    s
+      ..strich(const Offset(-9, 7.4), const Offset(5, 7.4), l, 0.1)
+      ..schrift(const Rect.fromLTRB(-12, -9, -4.6, -6.6), 2, const Color(0xAA7B4B33), gedruckt: true);
+    // Eine dicke Feder, unleserlich genug für jede Sprache.
+    s.c
+      ..save()
+      ..translate(-2, -0.4)
+      ..rotate(-0.17);
+    final w = Path()
+      ..moveTo(-7, 1.8)
+      ..cubicTo(-6.4, -0.4, -5.4, -4.2, -4.9, -2.8)
+      ..cubicTo(-4.5, -1.4, -4.7, 1.3, -4.1, 1.2);
+    for (var i = 0; i < 7; i++) {
+      final x = -4.1 + i * 1.42, h = i == 1 || i == 4 ? 3.4 : 1.7;
+      w
+        ..cubicTo(x + 0.3, 1.1, x + 0.7, 1 - h, x + 0.95, 1.1 - h)
+        ..cubicTo(x + 1.2, 1.3 - h, x + 0.8, 1.2, x + 1.42, 1.1);
+    }
+    s
+      ..linie(w, const Color(0xFF4A2412), 0.46)
+      ..strich(const Offset(-6.6, 0.4), const Offset(-4, 0.1), const Color(0xFF4A2412), 0.34);
+    s.c.restore();
+    s.c.restore();
+    s
+      ..strich(const Offset(-0.1, -9.6), const Offset(0.1, 6.4), const Color(0x22503A20), 0.3)
+      ..linie(kreisPfad(const Offset(0, -9), 0.35), const Color(0xAA3A2A20), 0.18);
+  }, deckt: true),
+  // Eine Nacht auf Papier: Ringe für die Stunden, Löcher für alles, was nachts war.
+  'lochscheibe': Fundstueck(17, 17, (s) {
+    s.papier(kreisPfad(Offset.zero, 8.4), s.wahl(const Color(0xFFEFE3C6)), h: 0.3, fasern: 70);
+    const l = Color(0x776A4A3A);
+    for (var i = 0; i < 7; i++) {
+      s.linie(kreisPfad(Offset.zero, 7.4 - i * 0.8), l, 0.07);
+    }
+    for (var i = 0; i < 60; i++) {
+      final d = Offset.fromDirection(i * math.pi / 30);
+      s.strich(d * (i % 5 == 0 ? 7.5 : 7.8), d * 8.1, l, i % 5 == 0 ? 0.14 : 0.08);
+    }
+    s.koerper(kreisPfad(Offset.zero, 0.7), const Color(0xFF3A2A20), h: 0, kante: 0);
+    for (var i = 0; i < 12; i++) {
+      s.koerper(kreisPfad(Offset.fromDirection(-0.3 + i * 0.105, 6.6), 0.2), const Color(0xFF3A2418), h: 0, kante: 0);
+    }
+    for (var i = 0; i < 9; i++) {
+      s.koerper(kreisPfad(Offset.fromDirection(1.7 + s.z.zwischen(0, 3.6), 6.6 - (i % 5) * 0.8), 0.19), const Color(0xFF3A2418), h: 0, kante: 0);
+    }
+  }, deckt: true),
+  'kartoffel': Fundstueck(8, 6, (s) {
+    final f = s.wahl(const Color(0xFFB98B56));
+    s.koerper(s.klecks(Offset.zero, 3.6, 2.5, ecken: 9, unruhe: 0.1), f, h: 1.6, glanz: 0.2, tief: 0.42);
+    for (final (x, y) in const [(-1.7, -0.7), (0.5, -1.1), (1.6, 0.5), (-0.4, 0.9)]) {
+      s
+        ..linie(Path()..addArc(Rect.fromCenter(center: Offset(x, y), width: 0.9, height: 0.5), 0.2, 2.6), ton(f, -0.45), 0.16)
+        ..koerper(kreisPfad(Offset(x, y + 0.05), 0.14), ton(f, -0.6), h: 0, kante: 0);
+    }
+  }),
 };

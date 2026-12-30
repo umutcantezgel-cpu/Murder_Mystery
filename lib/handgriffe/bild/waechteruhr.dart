@@ -37,8 +37,8 @@ class Waechteruhr extends Maschinenbild {
     _min(25, 20), _min(25, 56), _min(26, 6), _min(26, 13), _min(26, 57), _min(26, 58), _min(27, 6), _min(27, 11),
   ];
 
-  /// So sieht ein Nebel aus, bei dem jemand die ganze Zeit am Rad steht.
-  static final List<double> maerz = [_min(20, 6), _min(21, 1), _min(21, 5), for (var i = 0; i < 20; i++) _min(21, 30.6 + i), _min(22, 20), _min(23, 2), _min(24, 1), _min(26, 4), _min(26, 11)];
+  /// So sieht ein Nebel aus, bei dem jemand die ganze Zeit am Rad steht. Der damals dauerte zwölf Minuten.
+  static final List<double> maerz = [_min(20, 6), _min(21, 1), _min(21, 5), for (var i = 0; i < 12; i++) _min(21, 30.6 + i), _min(22, 20), _min(23, 2), _min(24, 1), _min(26, 4), _min(26, 11)];
 
   @override
   late final teile = {
