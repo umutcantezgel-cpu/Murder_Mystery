@@ -29,6 +29,8 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/geschichte/ankunft/ankunft.dart' show Ankunft;
+import 'package:mordakte/geschichte/auftakt/auftakt.dart' show Auftakt;
 import 'package:mordakte/handgriffe/befragen.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -444,12 +446,35 @@ class _Spieler {
     throw StateError('Die Szene hört nicht auf');
   }
 
+  /// Der Auftakt vor dem allerersten Kapitel oder die Ankunft vor dem ersten eines Falls, beides zum Selberspielen.
+  Finder _anfang() => find.byWidgetPredicate((w) => w is Ankunft || w is Auftakt);
+
+  /// Tippt, was gerade zu tun ist, bis das Kapitel anfängt. Dauert es zu lange, hilft „Überspringen“.
+  Future<void> _kommAn() async {
+    const vorbei = {'ankunft-ueberspringen', 'auftakt-ueberspringen'};
+    final tun = find.byWidgetPredicate((w) => w is MKnopf && switch (w.key) { ValueKey<String>(:final value) => (value.startsWith('ankunft-') || value.startsWith('auftakt-')) && !vorbei.contains(value), _ => false });
+    final uhr = Stopwatch()..start();
+    while (_anfang().evaluate().isNotEmpty) {
+      if (uhr.elapsed.inSeconds > 150) throw StateError('Der gespielte Anfang hört nicht auf');
+      final knopf = switch (tun.evaluate().firstOrNull?.widget.key) { ValueKey<String>(:final value) => value, _ => null };
+      if (uhr.elapsed.inSeconds > 100) {
+        await _tippen(find.byWidgetPredicate((w) => vorbei.any((v) => w.key == ValueKey(v))), 'überspringen');
+      } else if (knopf != null) {
+        if (_fotografiert.add('kapitel-$knopf')) await _bild('kapitel-$knopf');
+        await _tippen(tun, knopf);
+      }
+      await _warten(600);
+    }
+    _notiz('Angekommen nach ${uhr.elapsed.inSeconds} s');
+  }
+
   /// Sieht sich um, fragt, rätselt und verhört wie ein Mensch. Was dann noch fehlt, löst der Spieler im Kopf.
   Future<void> _kapitel(String akte, String nr) async {
     _notiz('Kapitel $akte/$nr');
     GoRouter.of(find.byType(MKnopf).evaluate().first).go('/ermittlung/$akte/$nr');
-    await _bis(find.byKey(const ValueKey('szene-tippen')), 'Der Vorspann');
+    await _bis(find.byWidgetPredicate((w) => w.key == const ValueKey('szene-tippen') || w is GameView || w is Ankunft || w is Auftakt), 'Der Anfang');
     await _bild('kapitel-anfang');
+    await _kommAn();
     await _liesAus();
     await _bis(find.byType(GameView), 'Die Spielwelt');
     await _warten(3000);
@@ -521,6 +546,12 @@ class _Spieler {
   Future<void> _verhoer(ErmittlungsKarte karte, Verhoer v) async {
     final stand = karte.stand;
     [...v.wenn.where((w) => !w.startsWith('!')), for (final r in v.runden) for (final b in r.behauptungen) ...b.bricht].forEach(stand.merke);
+    // Manche kommen erst durch ein Ereignis ins Haus.
+    if (stand.personen[v.person] == null) {
+      final auftritt = stand.kapitel.ereignisse.where((e) => e.personen[v.person] != null).firstOrNull;
+      if (auftritt == null) return _notiz('${v.person} ist nie da, kein Verhör');
+      stand.merke('ereignis:${auftritt.id}');
+    }
     // Was dadurch geschieht, soll vorbei sein, bevor das Verhör beginnt.
     for (var i = 0; i < 6 && stand.anstehend != null; i++) {
       karte.versetze(stand.personen[v.person]!);
