@@ -511,6 +511,18 @@ const _kennungen = {
   'lt_sonne_nass': 'sonneninnen',
   'lt_goldspur': 'goldspur',
   'lt_halbmonde': 'halbmonde',
+  'lt_staender': 'holznachbar',
+  'lt_feder': 'pfauenfeder',
+  'lt_wade': 'wollwade',
+  'lt_schrank': 'speiseschrank',
+  'lt_bueste': 'gipsnachbar',
+  'lt_seegras': 'schlick',
+  'lt_esel': 'eselsmaske dogenmaske eselsmaske',
+  'lt_truhe': 'samttruhe',
+  'lt_boot': 'austernboot',
+  'lt_halb_tazio': 'halbblatt',
+  'lt_halb_fiammetta': 'halbblatt',
+  'lt_abgerissen': 'zettel halbblatt',
 };
 
 final _ziffern = RegExp(r'\d+$');

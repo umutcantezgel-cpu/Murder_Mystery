@@ -622,6 +622,7 @@ Balduin hat genickt und darf nichts sagen. Schau ihm auf die Hände.
 = Now you know how a Friday works. You knock three times, you bring something sweet, you get a receipt, and when you are frightened you smooth down your beard.
 $ handgriff: "pantomime"
 $ wer: "balduin"
+$ salon: "4A3A2A"
 +anfang
 Er stellt sich vor dich hin, zieht die Handschuhe zurecht und wird Herr Schmidt. Man erkennt ihn sofort.
 = He plants himself in front of you, straightens his gloves and becomes Mr Schmidt. You recognise him at once.

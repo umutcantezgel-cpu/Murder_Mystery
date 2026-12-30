@@ -1240,4 +1240,298 @@ final Map<String, Fundstueck> _maskenball = {
       ..papier(vieleck(const [Offset(-8.6, 3.4), Offset(-3.2, 4), Offset(-3.6, 6.4), Offset(-8.8, 5.8)]), const Color(0xFFF4EAD2), h: 0.3, fasern: 4);
     _zeile(s, -8, -4, 5, const Color(0xCC3A2A1A), 0.14);
   }),
+  // Der Fuß eines Kleiderständers: drei hölzerne Zehen, und an einer davon steckt ein Tanzschuh.
+  'standfuss': Fundstueck(22, 17, (s) {
+    const holz = Color(0xFF8A5A34);
+    void zehe(double w, double l) {
+      s.c.save();
+      s.c.translate(0, -1);
+      s.c.rotate(w);
+      s.koerper(Path()..moveTo(-1.5, 0)..cubicTo(-1.3, 3, -1.1, l - 3, -1.7, l - 1)..quadraticBezierTo(0, l + 1.3, 1.7, l - 1)..cubicTo(1.1, l - 3, 1.3, 3, 1.5, 0)..close(), holz, h: 0.9, glanz: 0.3, tief: 0.24);
+      s.linie(Path()..moveTo(-0.5, 1)..lineTo(-0.5, l - 1.4), ton(holz, 0.18), 0.22);
+      s.c.restore();
+    }
+
+    zehe(math.pi * 0.98, 7.2);
+    zehe(-1.02, 8.6);
+    zehe(1.06, 7);
+    // Der Schuh auf der linken Zehe.
+    s.c.save();
+    s.c.translate(6.6, 4.1);
+    s.c.rotate(0.42);
+    s
+      ..koerper(Path()..moveTo(-4, -2.2)..cubicTo(-1, -2.8, 3.8, -2, 5.4, 0.4)..cubicTo(4.6, 2.6, 0, 2.9, -4, 2.2)..quadraticBezierTo(-5, 0, -4, -2.2)..close(), const Color(0xFF2E8790), h: 1, glanz: 0.5)
+      ..koerper(Path()..moveTo(-3.7, -1.5)..cubicTo(-1.6, -2, 0.2, -1.6, 0.9, 0)..cubicTo(0.2, 1.6, -1.6, 2, -3.7, 1.5)..close(), const Color(0xFF123A40), h: 0)
+      ..koerper(eckPfad(const Offset(1.7, 0), 1.3, 2.2, 0.3), const Color(0xFFE2B657), h: 0.3, glanz: 0.6)
+      ..koerper(eckPfad(const Offset(1.7, 0), 0.6, 1.3, 0.2), const Color(0xFF2E8790), h: 0);
+    s.c.restore();
+    s
+      ..koerper(eckPfad(const Offset(0, -1), 6, 6, 3), ton(holz, -0.1), h: 1.6, glanz: 0.4, tief: 0.3)
+      ..koerper(eckPfad(const Offset(0, -1), 3.4, 3.4, 1.7), ton(holz, 0.1), h: 1.2, glanz: 0.5)
+      ..linie(Path()..addOval(Rect.fromCircle(center: const Offset(0, -1), radius: 2.4)), ton(holz, -0.26), 0.2);
+  }),
+  // Der Nachbar aus Holz: ein Kleiderständer mit Umhang, Hut und weißer Maske.
+  'holznachbar': Fundstueck(15, 28, (s) {
+    const holz = Color(0xFF8A5A34), stoff = Color(0xFF2A2734);
+    s
+      ..koerper(Path()..moveTo(-0.6, 8)..lineTo(-5.4, 13.4)..lineTo(-4.4, 13.9)..lineTo(0, 10.6)..lineTo(4.4, 13.9)..lineTo(5.4, 13.4)..lineTo(0.6, 8)..close(), holz, h: 0.6, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(0, 6), 1.3, 9, 0.5), holz, h: 0.6, glanz: 0.3)
+      ..koerper(
+        Path()
+          ..moveTo(-1.4, -6.6)
+          ..cubicTo(-4.6, -6, -6, -3.6, -6.2, 0)
+          ..cubicTo(-6.4, 4, -6.9, 7, -6.4, 9.4)
+          ..cubicTo(-4, 8.6, -3, 9.8, -1.2, 9)
+          ..cubicTo(1, 8.4, 3, 10, 6.2, 9.2)
+          ..cubicTo(6.9, 6, 6.3, 3, 6.2, 0)
+          ..cubicTo(6, -3.6, 4.6, -6, 1.4, -6.6)
+          ..close(),
+        stoff,
+        h: 1,
+        glanz: 0.18,
+        tief: 0.3,
+      );
+    for (final x in const [-3.6, -1.6, 1.8, 3.8]) {
+      s.linie(Path()..moveTo(x * 0.5, -4.6)..quadraticBezierTo(x, 0, x * 1.1, 8), ton(stoff, 0.16), 0.24);
+    }
+    s
+      ..kreis(const Offset(0, -5.4), 0.6, const Color(0xFFE2B657))
+      ..koerper(Path()..moveTo(0, -12.4)..cubicTo(3.4, -12.4, 3, -8.6, 1.8, -7)..quadraticBezierTo(0, -5.6, -1.8, -7)..cubicTo(-3, -8.6, -3.4, -12.4, 0, -12.4)..close(), const Color(0xFFF6F1E8), h: 0.7, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(-1.1, -9.4), 1.2, 0.7, 0.35), const Color(0xFF1C1A22), h: 0)
+      ..koerper(eckPfad(const Offset(1.1, -9.4), 1.2, 0.7, 0.35), const Color(0xFF1C1A22), h: 0)
+      ..linie(Path()..moveTo(-0.6, -7.2)..quadraticBezierTo(0, -6.9, 0.6, -7.2), const Color(0xFFB8455A), 0.3)
+      ..koerper(Path()..moveTo(-5.6, -11.4)..quadraticBezierTo(-2.4, -11.4, 0, -14)..quadraticBezierTo(2.4, -11.4, 5.6, -11.4)..quadraticBezierTo(3, -10, 0, -10.6)..quadraticBezierTo(-3, -10, -5.6, -11.4)..close(), const Color(0xFF1F1C28), h: 0.9, glanz: 0.2)
+      ..linie(Path()..moveTo(-5.2, -11.3)..quadraticBezierTo(-2.2, -11.2, 0, -13.5)..quadraticBezierTo(2.2, -11.2, 5.2, -11.3), const Color(0xFFD9B25A), 0.26);
+  }),
+  // Dieselbe Verkleidung, darunter aber ein Kopf aus Gips auf einem Sockel.
+  'gipsnachbar': Fundstueck(15, 24, (s) {
+    const stoff = Color(0xFF2A2734), gips = Color(0xFFE9E6DE);
+    s
+      ..koerper(eckPfad(const Offset(0, 9), 9.4, 5.6, 0.6), const Color(0xFFB9B2A4), h: 0.8, glanz: 0.12)
+      ..koerper(eckPfad(const Offset(0, 11.4), 11, 1.4, 0.4), const Color(0xFFA69F90), h: 0.6)
+      ..koerper(Path()..moveTo(-1.6, -3)..lineTo(-1.8, 0)..quadraticBezierTo(-5.4, 0.8, -6, 4.4)..lineTo(-6, 6.4)..lineTo(6, 6.4)..lineTo(6, 4.4)..quadraticBezierTo(5.4, 0.8, 1.8, 0)..lineTo(1.6, -3)..close(), gips, h: 1, glanz: 0.16)
+      ..koerper(Path()..moveTo(0, -11.4)..cubicTo(3.8, -11.4, 3.6, -6.4, 2.4, -4.2)..quadraticBezierTo(0, -1.6, -2.4, -4.2)..cubicTo(-3.6, -6.4, -3.8, -11.4, 0, -11.4)..close(), gips, h: 1, glanz: 0.2)
+      ..linie(Path()..moveTo(-1.9, -7.2)..quadraticBezierTo(-1.2, -6.6, -0.5, -7.2), const Color(0xFFA9A498), 0.24)
+      ..linie(Path()..moveTo(0.5, -7.2)..quadraticBezierTo(1.2, -6.6, 1.9, -7.2), const Color(0xFFA9A498), 0.24)
+      ..linie(Path()..moveTo(-0.7, -4.6)..quadraticBezierTo(0, -4.3, 0.7, -4.6), const Color(0xFFA9A498), 0.24)
+      // Der Umhang ist auf einer Seite heruntergerutscht.
+      ..koerper(Path()..moveTo(-1.8, -0.8)..cubicTo(-5.6, -0.4, -7, 3, -7, 7.6)..cubicTo(-5.6, 8.6, -4.4, 7.4, -2.8, 8.2)..cubicTo(-2.4, 5, -1.2, 2, 0.8, 0.6)..close(), stoff, h: 0.9, glanz: 0.18)
+      ..koerper(Path()..moveTo(6.9, 9.6)..cubicTo(5.4, 7.6, 3, 7.8, 0.6, 9.2)..cubicTo(1.6, 11.4, 4.8, 12, 7.2, 11.4)..close(), stoff, h: 0.8, glanz: 0.18)
+      ..linie(Path()..moveTo(-3, 0.6)..quadraticBezierTo(-5.2, 3, -5.2, 7.4), ton(stoff, 0.18), 0.24)
+      ..linie(Path()..moveTo(2, 9.6)..quadraticBezierTo(4, 9, 6, 10.4), ton(stoff, 0.18), 0.24);
+    // Die Maske baumelt am Hals.
+    s
+      ..linie(Path()..moveTo(-1.8, -1.6)..quadraticBezierTo(0.6, 0.4, 3.2, 1.4), const Color(0xFF7A2E3A), 0.24)
+      ..koerper(eckPfad(const Offset(3.4, 3.4), 3.2, 4.2, 1.6), const Color(0xFFF8F4EC), h: 0.5, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(2.7, 2.8), 0.8, 0.5, 0.25), const Color(0xFF1C1A22), h: 0)
+      ..koerper(eckPfad(const Offset(4.1, 2.8), 0.8, 0.5, 0.25), const Color(0xFF1C1A22), h: 0)
+      ..linie(Path()..moveTo(3, 4.6)..quadraticBezierTo(3.4, 4.8, 3.8, 4.6), const Color(0xFFB8455A), 0.22);
+  }),
+  // Eine einzelne Pfauenfeder mit ihrem Auge.
+  'pfauenfeder': Fundstueck(20, 7, (s) {
+    const gruen = Color(0xFF2F8F63);
+    for (var i = 0; i < 26; i++) {
+      final x = -6 + i * 0.52, l = 0.8 + 1.6 * math.sin(i / 26 * math.pi * 0.9);
+      for (final d in const [-1.0, 1.0]) {
+        s.linie(Path()..moveTo(x, 0)..quadraticBezierTo(x + 0.9, d * l * 0.5, x + 2, d * l), i.isEven ? gruen : const Color(0xFF58B27A), 0.24);
+      }
+    }
+    s
+      ..koerper(Path()..moveTo(3.6, 0)..cubicTo(4.4, -3.2, 8.4, -3.2, 9.6, 0)..cubicTo(8.4, 3.2, 4.4, 3.2, 3.6, 0)..close(), const Color(0xFF6FAE4A), h: 0.4, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(6.8, 0), 4, 3.9, 1.9), const Color(0xFFC79A3E), h: 0, glanz: 0.3)
+      ..koerper(eckPfad(const Offset(6.9, 0), 3, 2.9, 1.4), const Color(0xFF1F8FA6), h: 0, glanz: 0.4)
+      ..koerper(eckPfad(const Offset(7.1, 0), 1.7, 1.7, 0.85), const Color(0xFF1B2C74), h: 0, glanz: 0.4)
+      ..linie(Path()..moveTo(-9.6, 0.7)..quadraticBezierTo(-4, 0.2, 4.4, 0), const Color(0xFFEFE6C8), 0.3)
+      ..hauch(const Offset(6.4, -0.8), 0.7, const Color(0x99FFFFFF));
+  }),
+  // Casanova von vorn, mit offenem Rad.
+  'pfauenrad': Fundstueck(24, 20, (s) {
+    for (final (r, f, n) in const [(9.4, Color(0xFF2B7F5A), 17), (7.2, Color(0xFF3B9C6A), 13), (5.0, Color(0xFF4FB07C), 9)]) {
+      for (var i = 0; i < n; i++) {
+        final w = -math.pi + i * math.pi / (n - 1), o = Offset(math.cos(w) * r * 1.12, 6 + math.sin(w) * r * 1.42);
+        s
+          ..linie(Path()..moveTo(0, 6)..lineTo(o.dx, o.dy), ton(f, -0.12), 0.34)
+          ..koerper(eckPfad(o, 2.2, 2.2, 1.1), f, h: 0.3, glanz: 0.3)
+          ..kreis(o, 0.72, const Color(0xFFD0A244))
+          ..kreis(o, 0.48, const Color(0xFF1C3C92));
+      }
+    }
+    const blau = Color(0xFF1F5FC0);
+    s
+      ..koerper(Path()..moveTo(-1.1, -2.4)..cubicTo(-1.4, 1, -3.8, 3.4, -3.6, 6.4)..cubicTo(-3, 9, 3, 9, 3.6, 6.4)..cubicTo(3.8, 3.4, 1.4, 1, 1.1, -2.4)..close(), blau, h: 0.9, glanz: 0.5)
+      ..koerper(eckPfad(const Offset(0, -3.4), 3, 3, 1.5), blau, h: 0.8, glanz: 0.5)
+      ..koerper(vieleck(const [Offset(-0.6, -3), Offset(0.6, -3), Offset(0, -1.6)]), const Color(0xFFE8C982), h: 0.3)
+      ..kreis(const Offset(-0.8, -3.8), 0.52, const Color(0xFFFFFFFF))
+      ..kreis(const Offset(0.8, -3.8), 0.52, const Color(0xFFFFFFFF))
+      ..kreis(const Offset(-0.7, -3.7), 0.26, const Color(0xFF14121A))
+      ..kreis(const Offset(0.7, -3.7), 0.26, const Color(0xFF14121A));
+    for (final x in const [-0.8, 0.0, 0.8]) {
+      s
+        ..strich(Offset(x * 0.3, -4.8), Offset(x, -6.4), const Color(0xFF17407F), 0.2)
+        ..kreis(Offset(x, -6.5), 0.34, const Color(0xFF35A0C4));
+    }
+    s
+      ..strich(const Offset(-1.2, 8.2), const Offset(-1.4, 9.8), const Color(0xFFC79A5A), 0.4)
+      ..strich(const Offset(1.2, 8.2), const Offset(1.4, 9.8), const Color(0xFFC79A5A), 0.4);
+  }),
+  // Der Brunnen im Hof, von der Seite: Stein, ein Bogen aus Eisen, ein Eimer.
+  'hofbrunnen': Fundstueck(17, 20, (s) {
+    const stein = Color(0xFFB4AA98);
+    s
+      ..linie(Path()..moveTo(-5.4, 1)..cubicTo(-5.4, -10, 5.4, -10, 5.4, 1), const Color(0xFF3A3A42), 0.7)
+      ..kreis(const Offset(0, -7.2), 1, const Color(0xFF4A4A54))
+      ..strich(const Offset(0, -6.4), const Offset(0, -2.8), const Color(0xFFB59A66), 0.3)
+      ..koerper(vieleck(const [Offset(-1.7, -2.8), Offset(1.7, -2.8), Offset(1.3, 0.6), Offset(-1.3, 0.6)]), const Color(0xFF8A5A34), h: 0.6, glanz: 0.2)
+      ..strich(const Offset(-1.6, -1.8), const Offset(1.6, -1.8), const Color(0xFF55555E), 0.3)
+      ..koerper(vieleck(const [Offset(-6.6, 1.6), Offset(6.6, 1.6), Offset(5.8, 9.2), Offset(-5.8, 9.2)]), stein, h: 1, glanz: 0.12, tief: 0.22)
+      ..koerper(eckPfad(const Offset(0, 1.4), 15, 2.2, 0.8), ton(stein, 0.14), h: 0.8, glanz: 0.16);
+    for (final (x, y) in const [(-3.6, 4.6), (0.2, 4.4), (3.8, 4.7), (-1.8, 7.0), (2.0, 7.0)]) {
+      s.linie(eckPfad(Offset(x, y), 3.2, 1.9, 0.4), ton(stein, -0.22), 0.18);
+    }
+  }),
+  // Die Truhe mit dem Samtdeckel, einen Spalt offen: Es sehen Ohren heraus.
+  'samttruhe': Fundstueck(24, 18, (s) {
+    const samt = Color(0xFF7A2440), holz = Color(0xFF6A4428), grau = Color(0xFF9A8F88);
+    s.koerper(eckPfad(const Offset(0, -3.4), 21, 5, 1), const Color(0xFF17121A), h: 0);
+    void ohr(double x, double w, Color f) {
+      s.c.save();
+      s.c.translate(x, -1.6);
+      s.c.rotate(w);
+      s
+        ..koerper(Path()..moveTo(-1, 0)..cubicTo(-1.8, -3, -0.8, -5.4, 0, -6)..cubicTo(0.8, -5.4, 1.8, -3, 1, 0)..close(), f, h: 0.5, glanz: 0.1)
+        ..koerper(Path()..moveTo(-0.4, -0.4)..cubicTo(-0.9, -2.6, -0.4, -4, 0, -4.6)..cubicTo(0.4, -4, 0.9, -2.6, 0.4, -0.4)..close(), const Color(0xFFE2AFA2), h: 0);
+      s.c.restore();
+    }
+
+    ohr(-6.6, -0.3, grau);
+    ohr(-4.2, 0.2, grau);
+    ohr(0.6, -0.12, const Color(0xFFD8C4A6));
+    ohr(2.8, 0.28, const Color(0xFFD8C4A6));
+    ohr(6.8, 0.1, ton(grau, -0.12));
+    s
+      ..koerper(eckPfad(const Offset(0, 3.4), 22, 10.4, 0.8), holz, h: 1.4, glanz: 0.2, tief: 0.24)
+      ..koerper(Path()..moveTo(-11.4, -5.2)..quadraticBezierTo(-10.8, -8.8, -8, -8.8)..lineTo(8, -8.8)..quadraticBezierTo(10.8, -8.8, 11.4, -5.2)..close(), samt, h: 1.2, glanz: 0.2, tief: 0.3);
+    for (final x in const [-7.4, 7.4]) {
+      s.koerper(eckPfad(Offset(x, 3.4), 1.6, 10.4, 0.2), const Color(0xFFC79A3E), h: 0.3, glanz: 0.5);
+    }
+    s
+      ..koerper(eckPfad(const Offset(0, 0.4), 3, 3.4, 0.5), const Color(0xFFD9B25A), h: 0.5, glanz: 0.6)
+      ..kreis(const Offset(0, 0.2), 0.5, const Color(0xFF2A1A10))
+      ..strich(const Offset(0, 0.4), const Offset(0, 1.4), const Color(0xFF2A1A10), 0.34);
+    for (final x in const [-6.0, -2.0, 2.0, 6.0]) {
+      s.kreis(Offset(x, -7.4), 0.34, const Color(0xFFD9B25A));
+    }
+  }),
+  // Der Schrank im Speisesaal: beide Türen offen, zwischen den Gläsern hat jemand gesucht.
+  'speiseschrank': Fundstueck(24, 20, (s) {
+    const holz = Color(0xFF7C5030);
+    s
+      ..koerper(eckPfad(Offset.zero, 13, 18, 0.5), holz, h: 1, glanz: 0.16)
+      ..koerper(eckPfad(const Offset(0, 0.3), 11, 15.6, 0.3), const Color(0xFF2A1A12), h: 0);
+    for (final y in const [-3.0, 2.4]) {
+      s.koerper(eckPfad(Offset(0, y), 11, 0.8, 0.1), ton(holz, 0.1), h: 0.4);
+    }
+    // Gläser aus Murano, in allen Farben. Einige sind verrückt.
+    for (final (x, y, w, f) in const [
+      (-4.4, -3.4, 0.0, Color(0xFFC8485A)),
+      (-2.6, -3.4, 0.0, Color(0xFF3F8FC2)),
+      (0.8, -3.4, 0.12, Color(0xFFD9A63C)),
+      (4.2, -3.4, 0.0, Color(0xFF4FA56E)),
+      (-3.8, 2.0, -0.1, Color(0xFF8A5AB0)),
+      (-0.4, 2.0, 0.0, Color(0xFF3FA6A0)),
+      (1.4, 2.0, 0.0, Color(0xFFC8485A)),
+      (4.0, 2.0, 0.16, Color(0xFF3F8FC2)),
+    ]) {
+      s.c.save();
+      s.c.translate(x, y);
+      s.c.rotate(w);
+      s
+        ..koerper(Path()..moveTo(-0.9, -3.6)..lineTo(0.9, -3.6)..quadraticBezierTo(0.9, -1.7, 0, -1.6)..quadraticBezierTo(-0.9, -1.7, -0.9, -3.6)..close(), f, h: 0.3, glanz: 0.6)
+        ..strich(const Offset(0, -1.6), const Offset(0, -0.3), ton(f, 0.3), 0.3)
+        ..koerper(eckPfad(const Offset(0, -0.2), 1.6, 0.44, 0.2), ton(f, 0.2), h: 0.2, glanz: 0.5)
+        ..strich(const Offset(-0.5, -3.3), const Offset(-0.4, -2.3), const Color(0xAAFFFFFF), 0.2);
+      s.c.restore();
+    }
+    s
+      ..koerper(Path()..moveTo(-4.6, 7.6)..cubicTo(-3.4, 4.4, -1, 6.4, 0.4, 5)..cubicTo(2, 4.4, 4.4, 5.4, 4.8, 7.6)..close(), const Color(0xFFDCD6CA), h: 0.6)
+      ..koerper(vieleck(const [Offset(-6.4, -8.8), Offset(-11.4, -7.4), Offset(-11.4, 9.6), Offset(-6.4, 8.8)]), ton(holz, 0.06), h: 0.8, glanz: 0.18)
+      ..koerper(vieleck(const [Offset(6.4, -8.8), Offset(11.4, -7.4), Offset(11.4, 9.6), Offset(6.4, 8.8)]), ton(holz, 0.06), h: 0.8, glanz: 0.18)
+      ..linie(vieleck(const [Offset(-7.4, -6.8), Offset(-10.5, -5.8), Offset(-10.5, 7.8), Offset(-7.4, 7)]), ton(holz, -0.2), 0.24)
+      ..linie(vieleck(const [Offset(7.4, -6.8), Offset(10.5, -5.8), Offset(10.5, 7.8), Offset(7.4, 7)]), ton(holz, -0.2), 0.24)
+      ..kreis(const Offset(-7, 1), 0.5, const Color(0xFFD9B25A))
+      ..kreis(const Offset(7, 1), 0.5, const Color(0xFFD9B25A));
+  }),
+  // Der Bug eines leeren Bootes, darauf etwas Rundes, Blaues. Eine Auster, wenn man es weiß.
+  'austernboot': Fundstueck(24, 14, (s) {
+    const holz = Color(0xFF4A3A34);
+    s
+      ..koerper(eckPfad(Offset.zero, 23.4, 13.4, 1.4), const Color(0xFF1D3444), h: 0)
+      ..koerper(Path()..moveTo(-11.4, -3.4)..cubicTo(-6, -4.6, 2, -4.4, 9.8, -6)..cubicTo(8.6, -1.6, 6.4, 2.4, 2.4, 3.8)..lineTo(-11.4, 4)..close(), holz, h: 1, glanz: 0.18, tief: 0.3)
+      ..koerper(Path()..moveTo(-11.4, -3.6)..cubicTo(-6, -4.9, 2, -4.7, 9.8, -6.2)..lineTo(9.4, -5)..cubicTo(2, -3.5, -6, -3.6, -11.4, -2.4)..close(), ton(holz, 0.2), h: 0.5, glanz: 0.2)
+      ..linie(Path()..moveTo(-11, 0.4)..cubicTo(-5, -0.2, 3, -0.4, 7, -1.4), ton(holz, -0.2), 0.2)
+      ..koerper(Path()..moveTo(-2, 0)..cubicTo(-2.6, -2.8, 1.6, -3.4, 2.6, -1.6)..cubicTo(3.8, 0.6, 1.8, 2.8, -0.2, 2.6)..cubicTo(-1.6, 2.4, -1.8, 1.2, -2, 0)..close(), const Color(0xFF3F86C6), h: 0.2, glanz: 0.3)
+      ..linie(Path()..moveTo(-1, 0.1)..cubicTo(-1.2, -1.6, 1.2, -2, 1.8, -0.8)..cubicTo(2.4, 0.4, 1.2, 1.6, 0, 1.6), const Color(0xFFCFE4F4), 0.24)
+      ..linie(Path()..moveTo(7.8, -4.2)..cubicTo(8.6, -2, 6.6, -0.6, 7.6, 2)..quadraticBezierTo(8, 3.4, 7, 4.6), const Color(0xFFB59A66), 0.4);
+    for (final (x, y, b) in const [(-8.0, 4.8, 5.0), (0.0, 5.0, 6.0), (7.4, 5.2, 4.0), (9.0, 1.6, 2.4)]) {
+      s.linie(Path()..moveTo(x - b / 2, y)..quadraticBezierTo(x, y - 0.7, x + b / 2, y), const Color(0x99A8C8D8), 0.26);
+    }
+  }),
+  // Ein schwarzer Umhang, ausgebreitet, mit goldener Schließe und rotem Futter.
+  'umhang': Fundstueck(24, 22, (s) {
+    const stoff = Color(0xFF282532), futter = Color(0xFF7A2438);
+    s
+      ..koerper(Path()..moveTo(-3.4, -9.6)..cubicTo(-8, -6, -10.8, 2, -11.6, 9)..cubicTo(-8, 7.4, -6, 10.6, -2.6, 9.6)..cubicTo(1, 8.4, 3, 11, 6, 9.8)..cubicTo(8.4, 8.8, 9.6, 9.6, 11.4, 8.4)..cubicTo(10.4, 1.4, 8, -6, 3.4, -9.6)..close(), stoff, h: 1.2, glanz: 0.16, tief: 0.3)
+      ..koerper(Path()..moveTo(11.4, 8.4)..cubicTo(10.9, 4.8, 10, 1.4, 8.8, -1.6)..cubicTo(7.2, 2, 6.6, 5.4, 7.4, 9.2)..quadraticBezierTo(9.4, 9, 11.4, 8.4)..close(), futter, h: 0.5, glanz: 0.2)
+      ..koerper(Path()..moveTo(-3.6, -9.8)..quadraticBezierTo(0, -7.4, 3.6, -9.8)..quadraticBezierTo(4.4, -8, 3, -6.6)..quadraticBezierTo(0, -5, -3, -6.6)..quadraticBezierTo(-4.4, -8, -3.6, -9.8)..close(), ton(stoff, 0.08), h: 0.6, glanz: 0.2);
+    for (final (x, x2) in const [(-2.4, -8.0), (-1.2, -4.4), (0.4, -0.4), (1.6, 3.6), (2.6, 6.4)]) {
+      s
+        ..linie(Path()..moveTo(x, -5.6)..cubicTo(x * 1.2, -1, x2 * 0.8, 3, x2, 8), ton(stoff, 0.16), 0.3)
+        ..linie(Path()..moveTo(x + 0.5, -5.4)..cubicTo(x * 1.2 + 0.7, -1, x2 * 0.8 + 0.8, 3, x2 + 0.9, 8), ton(stoff, -0.2), 0.34);
+    }
+    s
+      ..kreis(const Offset(-1.2, -6.6), 0.8, const Color(0xFFD9B25A))
+      ..kreis(const Offset(1.2, -6.6), 0.8, const Color(0xFFD9B25A))
+      ..strich(const Offset(-0.8, -6.5), const Offset(0.8, -6.5), const Color(0xFFD9B25A), 0.34)
+      ..hauch(const Offset(-1.4, -6.8), 0.4, const Color(0xCCFFFFFF));
+  }),
+  // Ein weißer Handschuh mit weiter Stulpe und Spitze.
+  'stulpenhandschuh': Fundstueck(9, 14, (s) {
+    const weiss = Color(0xFFF1EBDE);
+    s.koerper(
+      Path()
+        ..moveTo(-2.6, 1.6)
+        ..cubicTo(-3, -0.6, -2.8, -3, -2.6, -4.6)
+        ..quadraticBezierTo(-2, -5.6, -1.6, -4.6)
+        ..lineTo(-1.5, -2.2)
+        ..lineTo(-1.3, -6)
+        ..quadraticBezierTo(-0.7, -7, -0.2, -6)
+        ..lineTo(-0.1, -2.2)
+        ..lineTo(0.3, -5.8)
+        ..quadraticBezierTo(0.9, -6.6, 1.3, -5.6)
+        ..lineTo(1.2, -2)
+        ..lineTo(1.8, -4.2)
+        ..quadraticBezierTo(2.5, -4.9, 2.7, -3.9)
+        ..lineTo(2.3, -0.8)
+        ..quadraticBezierTo(3.4, -2, 4.1, -1.4)
+        ..quadraticBezierTo(3.6, 0.8, 2.2, 1.8)
+        ..close(),
+      weiss,
+      h: 0.7,
+      glanz: 0.2,
+      tief: 0.18,
+    );
+    s.koerper(Path()..moveTo(-2.5, 1.4)..lineTo(2.2, 1.6)..quadraticBezierTo(3.2, 4, 3.9, 6)..quadraticBezierTo(0, 7.4, -4, 5.8)..quadraticBezierTo(-3.2, 3.6, -2.5, 1.4)..close(), ton(weiss, 0.02), h: 0.8, glanz: 0.2);
+    for (var i = 0; i < 9; i++) {
+      final x = -3.8 + i * 0.95;
+      s
+        ..kreis(Offset(x, 6.3 - 0.05 * (i - 4) * (i - 4) * 0.5), 0.62, const Color(0xFFFBF8F0))
+        ..kreis(Offset(x, 6.3 - 0.05 * (i - 4) * (i - 4) * 0.5), 0.22, const Color(0xFFCFC6B2));
+    }
+    s
+      ..linie(Path()..moveTo(-2.5, 1.7)..quadraticBezierTo(0, 2.2, 2.3, 1.9), const Color(0xFFC79A3E), 0.3)
+      ..kreis(const Offset(1.4, 3.2), 0.4, const Color(0xFFC79A3E));
+    for (final x in const [-1.4, -0.2, 1.0]) {
+      s.linie(Path()..moveTo(x, -1.6)..lineTo(x * 0.9, 0.2), const Color(0x55806A48), 0.16);
+    }
+  }),
 };

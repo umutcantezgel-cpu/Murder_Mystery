@@ -106,7 +106,8 @@
   "zartbitter_08",
   "zartbitter_09",
   "maskenball_01",
-  "maskenball_02"
+  "maskenball_02",
+  "maskenball_03"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1285,6 +1286,17 @@
     "en": "A candle knows when it happened. Eight people know better, because they saw him dancing afterwards."
    },
    "minuten": 85
+  },
+  "maskenball_03": {
+   "titel": {
+    "de": "Acht Statuen",
+    "en": "Eight statues"
+   },
+   "untertitel": {
+    "de": "Während die Sonne tanzte, standen alle acht still. Vier von ihnen können das gar nicht.",
+    "en": "While the sun was dancing, all eight of them stood still. Four of them aren't able to."
+   },
+   "minuten": 75
   }
  },
  "bleibende": {
@@ -2429,7 +2441,23 @@
   "lt_goldspur": "maskenball_02",
   "lt_halbmonde": "maskenball_02",
   "lt_stiefel": "maskenball_02",
-  "lt_eusebio": "maskenball_02"
+  "lt_eusebio": "maskenball_02",
+  "lt_zappel": "maskenball_03",
+  "lt_vier_puppen": "maskenball_03",
+  "lt_staender": "maskenball_03",
+  "lt_feder": "maskenball_03",
+  "lt_wade": "maskenball_03",
+  "lt_schrank": "maskenball_03",
+  "lt_halb_tazio": "maskenball_03",
+  "lt_bueste": "maskenball_03",
+  "lt_seegras": "maskenball_03",
+  "lt_esel": "maskenball_03",
+  "lt_truhe": "maskenball_03",
+  "lt_boot": "maskenball_03",
+  "lt_dageblieben": "maskenball_03",
+  "lt_halb_fiammetta": "maskenball_03",
+  "lt_abgerissen": "maskenball_03",
+  "lt_zerrissen": "maskenball_03"
  },
  "folgen": {
   "g_af_jutta_hilft": [
