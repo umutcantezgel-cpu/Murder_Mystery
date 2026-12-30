@@ -48,7 +48,8 @@ const Map<String, Klangbild> spielKlang = {
   'butler:dienst4': Klangbild(musik: 'spiel_butler_4', pegel: 0.6, atmosphaere: null, blende: _hurtig),
   butlerStille: Klangbild(musik: null, atmosphaere: 'atmo_salon', blende: _hurtig),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
-  '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
+  '/hotel': _hotel,
+  '/hotel/runde': _hotel,
   '/kabinett/runde': _wette,
   '/bunterabend': Klangbild(musik: 'spiel_bunt', pegel: 0.7, atmosphaere: null),
   bunteAnsage: Klangbild(musik: 'spiel_bunt_ansage', pegel: 0.7, atmosphaere: null),
@@ -118,6 +119,7 @@ const vogelAmBrett = 'vogelfrei:brett', vogelImWartesaal = 'vogelfrei:wartesaal'
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
 const _augenzeuge = Klangbild(musik: 'spiel_augenzeuge', pegel: 0.65, atmosphaere: null);
+const _hotel = Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']);
 const _gesucht = Klangbild(musik: 'spiel_gesucht', zweispurig: true, pegel: 0.6, atmosphaere: null);
 const _geruecht = Klangbild(musik: 'spiel_geruecht', pegel: 0.55, atmosphaere: null);
 /// Hier wird geflüstert und gestritten: leise, mit Pausen. Mit jedem Hügel gräbt die zweite Spur näher

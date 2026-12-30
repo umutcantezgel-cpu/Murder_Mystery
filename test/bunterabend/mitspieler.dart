@@ -22,6 +22,7 @@ import 'package:mordakte/geruecht/tisch.dart';
 import 'package:mordakte/geruecht/vorrat.dart';
 import 'package:mordakte/gesucht/gemeinsam/tisch.dart';
 import 'package:mordakte/gesucht/vorrat.dart';
+import 'package:mordakte/hotel/gemeinsam/tisch.dart';
 import 'package:mordakte/kabinett/gemeinsam/tisch.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 import 'package:mordakte/unruh/hausabend.dart';
@@ -109,6 +110,12 @@ List<Object?>? zugFuer(Tischregeln t, String wer, math.Random w) {
       Fahndungsphase.raten when t.treffer.length >= 4 + nr % 5 => ['um', nr],
       Fahndungsphase.raten => ['wort', nr, t.treffer.length, wer != t.leute[t.raet].id && w.nextInt(3) > 0 ? 1 : 0],
       _ => ['stern', nr, t.redner.isEmpty ? -1 : t.redner[w.nextInt(t.redner.length)]],
+    },
+    Gaestetisch() => switch ((t.phase, t.platz(wer))) {
+      (Spaetphase.fragen || Spaetphase.letzte, final p?) when !t.tipps.containsKey(p) && (t.phase == Spaetphase.letzte || t.klingeln.containsKey(p)) => ['tipp', t.runde, w.nextInt(5) < 3 ? 0 : 1 + w.nextInt(3)],
+      (Spaetphase.fragen, final p?) when !t.klingeln.containsKey(p) && w.nextInt(9) == 0 => ['klingel', t.runde],
+      (Spaetphase.fragen, _) => ['frag', nr, t.angebot[w.nextInt(t.angebot.length)]],
+      _ => ['bereit', nr],
     },
     // Ab und zu läuft jemandem die Uhr ab.
     Hausabend(phase: Abendstand.laeuft) => switch (t.mannschaft(wer)) {

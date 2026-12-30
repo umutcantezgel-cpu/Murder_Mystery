@@ -29,7 +29,11 @@ class AnkunftMandelbruck extends Ankunftsbild {
       zeile: _glocke,
       nach: 3.4,
       schnitt: true,
-      tat: Tat.tippen((l) => l.ankunft_zb_hoeren, Icons.hearing_rounded, mal: 2, pause: 2.2, ab: 1.6, klang: (n) => Klang.instanz.spiele('turmglocke', laut: 0.8, spuerbar: false)),
+      tat: Tat.tippen((l) => l.ankunft_zb_hoeren, Icons.hearing_rounded, mal: 2, pause: 2.2, ab: 1.6, klang: (n) {
+        Klang.instanz.einmal('szene_schneeglocke', laut: 0.9);
+        // Beim zweiten Schlag hält sich der Schnee nicht mehr auf der Zwiebel.
+        if (n == 2) Klang.instanz.einmal('szene_schneebrett', laut: 0.5, nach: const Duration(milliseconds: 140));
+      }),
     ),
     Augenblick(
       zeile: _schrank,
@@ -42,11 +46,12 @@ class AnkunftMandelbruck extends Ankunftsbild {
       nach: 2.6,
       schnitt: true,
       tat: Tat.tippen((l) => l.ankunft_zb_huepfen, Icons.keyboard_double_arrow_up_rounded, mal: 3, pause: 1.25, klang: (n) {
-        Klang.instanz.spiele('regung_fuss', varianten: 2, laut: 0.7, nach: Duration(milliseconds: 620 + n * 90));
         if (n == 3) {
-          Klang.instanz.spiele('bunt_jubel', laut: 0.35, spuerbar: false);
-          Klang.instanz.spiele('schublade', varianten: 3, laut: 0.9, nach: const Duration(milliseconds: 900));
+          Klang.instanz.spiele('bunt_jubel', laut: 0.3, spuerbar: false);
+          Klang.instanz.einmal('szene_schubladenhopp', laut: 0.9);
+          return;
         }
+        Klang.instanz.spiele('regung_fuss', varianten: 2, laut: 0.7, nach: Duration(milliseconds: 620 + n * 90));
       }),
     ),
     Augenblick(
@@ -73,10 +78,7 @@ class AnkunftMandelbruck extends Ankunftsbild {
       tat: Tat.tippen((l) => l.ankunft_zb_tasche, Icons.back_hand_rounded, mal: 3, pause: 1.6, ab: 2.4, klang: (n) {
         if (n == 1) Klang.instanz.spiele('regung_stoff', varianten: 2, laut: 0.7);
         if (n == 2) Klang.instanz.spiele('eigen_deckel', varianten: 2, laut: 0.7, nach: const Duration(milliseconds: 500));
-        if (n == 3) {
-          Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.8, nach: const Duration(milliseconds: 1500));
-          Klang.instanz.spiele('schritt_schnee', varianten: 5, laut: 0.6, nach: const Duration(milliseconds: 1750));
-        }
+        if (n == 3) Klang.instanz.einmal('szene_schneehaufen', laut: 0.9);
       }),
     ),
   ];

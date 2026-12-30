@@ -306,6 +306,11 @@ stehen danach im Gästebuch und bringen neue Fragen. Weißt du es, tippe auf **I
 wenig fragst und keinen Wink brauchst. **In der Runde** spielt eine Person den Portier: Sie liest das Rätsel vor, sieht als
 Einzige die Auflösung, und alle anderen fragen durcheinander. Das geht mit beliebig vielen Leuten, auch im Auto.
 
+**Hotel Sonderbar mit eigenem Gerät** geht über **Jeder am eigenen Gerät** oder „Gemeinsam ermitteln“, für zwei bis zehn
+Leute. Reihum stellt ihr Herrn Leise eine von drei Fragen, und alle hören die Antwort. Wer es zu wissen glaubt, klingelt und
+wählt heimlich eine von vier Erklärungen: Je früher, desto mehr Punkte ist sie wert, aber danach fragst du in diesem Zimmer
+nicht mehr mit. Bringt deine Frage etwas ans Licht, bekommst du auch dafür einen Punkt.
+
 **Gesucht!** Halte dir das Handy an die Stirn. Alle anderen sehen, was darauf steht, und verraten es dir: mit Worten, mit
 Händen und Füßen oder nur mit dem Gesicht, je nachdem, welche Schublade ihr zieht. Nicken heißt richtig, Kopf in den Nacken
 heißt weiter. Ihr spielt mit bis zu vier Banden gegeneinander oder alle zusammen gegen eure Bestleistung. Wer einen

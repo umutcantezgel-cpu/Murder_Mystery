@@ -513,6 +513,8 @@ D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` (�
 und hört mit einem auf.
 `szenen_kessel.dart`: einundzwanzig Geräusche für dieses Kapitel von `szene_kohlenklappe` bis `szene_neunatmen`, alle gerechnet, auch Kaspars Lachen
 (`szene_rohrlacht`) und der Gesang der drei Könige im Flur (`szene_sternsinger`, eigene Weise).
+`szenen_ankommen.dart`: sechzehn Geräusche für die gespielten Anfänge der Kapitel 13 bis 24 und von „Zartbitter 1908“, von
+`szene_baumnadelt` bis `szene_schneehaufen`, alle gerechnet und im Takt der Bilder.
 `szenen_zahnweh.dart` und `atmo_russfenster`: die Verhandlung „Mandelbruck gegen Kaspar Lohmann“, fünfzehn Geräusche von `szene_lappen` bis
 `szene_fadenstraff` und der Saal mit dem Fensterputzer vor den Scheiben. Alles gerechnet.
 `werkstatt/acht.py`: „Ich.“, „Danke!“ und „Das ist die Heizung.“ sagen acht Leute auf einmal. Es sind die Stimmen der Figuren (siehe Stimmen), gemischt mit eigenem Hall.

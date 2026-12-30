@@ -42758,6 +42758,192 @@ abstract class L {
   /// **'Grüß Gott!'**
   String get ankunft_zb_gruessgott;
 
+  /// Auftrag: auf einer Waage Verdächtigungen mit passenden Gegenbeweisen leicht machen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm jedem Verdacht sein Gewicht.'**
+  String get handgriff_entlasten_auftrag;
+
+  /// Erste Hilfe: Gegenbeweise auf die Gewichte ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh von unten etwas auf den Verdacht, zu dem es passt.'**
+  String get handgriff_entlasten_hilfe;
+
+  /// Ein Gegenbeweis hat gepasst, das Gewicht fliegt davon
+  ///
+  /// In de, this message translates to:
+  /// **'Und schon wiegt der Verdacht nichts mehr.'**
+  String get handgriff_entlasten_leicht;
+
+  /// Gegenbeweis auf den falschen Verdacht gelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Das eine hat mit dem anderen nichts zu tun.'**
+  String get handgriff_entlasten_falsch;
+
+  /// Etwas Nettes auf die Waage gelegt, das nichts beweist
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nett. Auf der Waage merkt man davon nichts.'**
+  String get handgriff_entlasten_nichts;
+
+  /// Letzter Schritt: den Namen des Entlasteten durchstreichen
+  ///
+  /// In de, this message translates to:
+  /// **'Fahr mit dem Stift über den Namen. Er gehört hier nicht her.'**
+  String get handgriff_entlasten_streichen;
+
+  /// No description provided for @spaet_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle fragen denselben Nachtportier aus. Wer zuerst weiß, was im Zimmer los war, klingelt.'**
+  String get spaet_unter;
+
+  /// No description provided for @spaet_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Herr Leise erzählt, was in einem Zimmer Seltsames geschah. Reihum stellt ihr ihm eine Frage, und alle hören die Antwort. Wer es zu wissen glaubt, klingelt: je früher, desto mehr Punkte.'**
+  String get spaet_text;
+
+  /// No description provided for @spaet_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'An die Rezeption'**
+  String get spaet_hin;
+
+  /// No description provided for @spaet_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nachtportier erzählt eine Geschichte, an der etwas fehlt. Wer dran ist, stellt ihm eine von drei Fragen.'**
+  String get spaet_1;
+
+  /// No description provided for @spaet_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle hören die Antwort. Bringt deine Frage etwas ans Licht, bekommst du einen Punkt.'**
+  String get spaet_2;
+
+  /// No description provided for @spaet_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Du weißt, was los war? Klingel und such die richtige Erklärung aus. Je früher, desto mehr ist sie wert, aber danach fragst du nicht mehr mit.'**
+  String get spaet_3;
+
+  /// No description provided for @spaet_wie_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Zimmer heute Nacht?'**
+  String get spaet_wie_viele;
+
+  /// No description provided for @spaet_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte {n} von {ganz}'**
+  String spaet_nummer(int n, int ganz);
+
+  /// No description provided for @spaet_du_fragst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran. Was fragst du ihn?'**
+  String get spaet_du_fragst;
+
+  /// No description provided for @spaet_fragt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} überlegt sich eine Frage.'**
+  String spaet_fragt(String name);
+
+  /// No description provided for @spaet_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß es!'**
+  String get spaet_klingeln;
+
+  /// No description provided for @spaet_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Punkt} other{{n} Punkte}}'**
+  String spaet_punkte(int n);
+
+  /// No description provided for @spaet_letzte.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fragen sind gestellt. Die richtige Erklärung bringt noch einen Punkt.'**
+  String get spaet_letzte;
+
+  /// No description provided for @spaet_abgegeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Erklärung liegt beim Portier. Verrate nichts!'**
+  String get spaet_abgegeben;
+
+  /// No description provided for @spaet_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Portier wartet noch auf eine Erklärung.'**
+  String get spaet_wartet;
+
+  /// No description provided for @spaet_bisher.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gefragt'**
+  String get spaet_bisher;
+
+  /// No description provided for @spaet_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Geschichte'**
+  String get spaet_geschichte;
+
+  /// No description provided for @spaet_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Das stimmt'**
+  String get spaet_richtig;
+
+  /// No description provided for @spaet_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf ist niemand gekommen.'**
+  String get spaet_niemand;
+
+  /// No description provided for @spaet_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat nichts gesagt'**
+  String get spaet_ohne;
+
+  /// No description provided for @spaet_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Zimmer'**
+  String get spaet_naechstes;
+
+  /// No description provided for @spaet_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Herr Leise erzählt erst weiter, wenn wenigstens zwei Leute am Pult stehen.'**
+  String get spaet_ruht;
+
+  /// No description provided for @spaet_ehre_wissen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wusste am öftesten, was los war'**
+  String get spaet_ehre_wissen;
+
+  /// No description provided for @spaet_ehre_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die besten Fragen'**
+  String get spaet_ehre_fragen;
+
+  /// No description provided for @spaet_geklingelt.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Hat schon geklingelt: {namen}} other{Haben schon geklingelt: {namen}}}'**
+  String spaet_geklingelt(int n, String namen);
+
   /// No description provided for @ankunft_ziehen_maus.
   ///
   /// In de, this message translates to:

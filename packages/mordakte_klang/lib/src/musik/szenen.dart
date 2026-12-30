@@ -37,6 +37,7 @@ part 'szenen_studio.dart';
 part 'szenen_theater.dart';
 part 'szenen_winter.dart';
 part 'szenen_zahnweh.dart';
+part 'szenen_ankommen.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -972,6 +973,22 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_zahnplopp': (_zahnplopp, -24),
   'szene_letztescheibe': (_letztescheibe, -24),
   'szene_fadenstraff': (_fadenstraff, -27),
+  'szene_baumnadelt': (_baumnadelt, -24),
+  'szene_krapfenbiss': (_krapfenbiss, -23),
+  'szene_dachrinnen': (_dachrinnen, -25),
+  'szene_schneebrett': (_schneebrett, -20),
+  'szene_lochtlangsam': (_lochtlangsam, -24),
+  'szene_kassestimmt': (_kassestimmt, -22),
+  'szene_sternschnuppe': (_sternschnuppe, -28),
+  'szene_geduldhorn': (_geduldhorn, -22),
+  'szene_dachziegel': (_dachziegel, -20),
+  'szene_bushaelt': (_bushaelt, -23),
+  'szene_busfaehrt': (_busfaehrt, -23),
+  'szene_zaehneputzen': (_zaehneputzen, -25),
+  'szene_landungsbruecken': (_landungsbruecken, -23),
+  'szene_schneeglocke': (_schneeglocke, -20),
+  'szene_schubladenhopp': (_schubladenhopp, -20),
+  'szene_schneehaufen': (_schneehaufen, -22),
 };
 
 int _n(double s) => (s * musikRate).round();
