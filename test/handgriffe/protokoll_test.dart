@@ -114,6 +114,18 @@ void main() {
       expect(s.geschafft, isTrue);
     });
 
+    test('nach einem Tipp holt es selbst zum Punkt aus, auch wenn dabei eine Taste losgelassen wird', () {
+      final s = neu()
+        ..nimm(0)
+        ..tipp();
+      for (var i = 0; i < 4000 && s.laeuft; i++) {
+        s
+          ..schritt(1 / 60)
+          ..schlagZu();
+      }
+      expect((s.nummer, s.zarte), (1, 0));
+    });
+
     test('mit Tipps allein kommt man auch bis zum Ende', () {
       final s = neu();
       for (var i = 0; i < 20000 && !s.geschafft; i++) {

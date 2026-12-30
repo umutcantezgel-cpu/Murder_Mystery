@@ -206,6 +206,8 @@ class ProtokollSpiel extends ChangeNotifier {
 
   Tippding? schlagZu() {
     if (!haelt) return null;
+    // Tippt es nach einem Tipp von selbst, holt es auch selbst zu Ende aus, egal welche Taste dabei losgelassen wird.
+    if (selbst && kraft < fest) return null;
     haelt = false;
     if (kraft < fest) {
       zarte++;
@@ -231,6 +233,8 @@ class ProtokollSpiel extends ChangeNotifier {
       return null;
     }
     if (!laeuft) return null;
+    // Nach einem Tipp nur zusehen: Das soll sich nicht ziehen.
+    if (selbst) dt *= 2.4;
     if (haelt) {
       kraft = math.min(1, kraft + dt / ausholen);
       notifyListeners();

@@ -27210,6 +27210,60 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_ausprobieren_auftrag =>
+      'Find out what the old things are for.';
+
+  @override
+  String get handgriff_ausprobieren_anfang =>
+      'What might help? Drag one of these into the picture.';
+
+  @override
+  String get handgriff_ausprobieren_hoch => 'That fits. Now pull upwards.';
+
+  @override
+  String get handgriff_ausprobieren_runter =>
+      'That fits. Now push it down inside.';
+
+  @override
+  String get handgriff_ausprobieren_tippen => 'That fits. One snip will do.';
+
+  @override
+  String get handgriff_ausprobieren_halten => 'That fits. Now press and hold.';
+
+  @override
+  String get handgriff_ausprobieren_reiben =>
+      'That fits. Now back and forth until it feels right.';
+
+  @override
+  String get handgriff_ausprobieren_falsch =>
+      'Nicely thought of. It just was never made for that.';
+
+  @override
+  String handgriff_ausprobieren_gut(String ding) {
+    return 'So that’s what it is: $ding.';
+  }
+
+  @override
+  String get handgriff_treppenhaus_auftrag =>
+      'Bring everyone what belongs to them.';
+
+  @override
+  String get handgriff_treppenhaus_anfang =>
+      'Put your ear to a door. Or peek through the letter slot below.';
+
+  @override
+  String get handgriff_treppenhaus_weiter =>
+      'Drag the next one to the door where somebody’s waiting for it.';
+
+  @override
+  String get handgriff_treppenhaus_gut =>
+      'A hand takes it. Somebody inside is very pleased.';
+
+  @override
+  String get handgriff_treppenhaus_falsch =>
+      'The door opens. The door shuts. That wasn’t it.';
+
+  @override
   String get handgriff_regiebuch_auftrag =>
       'Find out what the signs in the margin mean.';
 

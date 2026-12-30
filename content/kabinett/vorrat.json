@@ -1170,6 +1170,30 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "ausprobieren": {
+   "name": [
+    "Wozu war das gut?",
+    "What was that for?"
+   ],
+   "text": [
+    "Alte Dinge, die niemand mehr kennt, und lauter kleine Notlagen. Probier aus, was zusammengehört. Falsch probieren macht mindestens so viel Spaß.",
+    "Old things nobody recognises any more, and lots of little emergencies. Try out what goes with what. Getting it wrong is at least as much fun."
+   ],
+   "was": "teetasse",
+   "farbe": "8A6A4A"
+  },
+  "treppenhaus": {
+   "name": [
+    "Das Treppenhaus",
+    "The stairwell"
+   ],
+   "text": [
+    "Jemand hat etwas verloren, aber wer? Leg das Ohr an die Türen und schau durch die Briefschlitze. Dann bring jedem das Seine.",
+    "Somebody’s lost something, but who? Put your ear to the doors and peek through the letter slots. Then bring everyone what’s theirs."
+   ],
+   "was": "klinke",
+   "farbe": "7A8A64"
+  },
   "regiebuch": {
    "name": [
     "Das Regiebuch",
@@ -10952,6 +10976,1008 @@
      "Sonntag",
      "Sunday"
     ]
+   ]
+  },
+  "ausprobieren": {
+   "titel": [
+    [
+     "Omas Schublade",
+     "Granny’s drawer"
+    ],
+    [
+     "Wozu das denn?",
+     "Whatever for?"
+    ],
+    [
+     "Kleine Notlagen",
+     "Little emergencies"
+    ],
+    [
+     "Altes Zeug, neuer Ärger",
+     "Old stuff, new trouble"
+    ],
+    [
+     "Da fehlt nur eins",
+     "There’s just one thing missing"
+    ]
+   ],
+   "auftrag": [
+    "Finde für jede Notlage das richtige Ding.",
+    "Find the right thing for every emergency."
+   ],
+   "hilfen": [
+    [
+     "Tipp ein Ding an, dann erfährst du, wie es aussieht.",
+     "Tap a thing to hear what it looks like."
+    ],
+    [
+     "Falsch probieren kostet fast nichts und ist oft lustig.",
+     "Trying the wrong thing costs next to nothing and is often funny."
+    ],
+    [
+     "Was schon einen Namen hat, wird nicht noch einmal gebraucht.",
+     "Anything that’s already got a name won’t be needed again."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle versorgt. Die Schublade klemmt beim Zumachen, wie immer.",
+     "Everybody’s been helped. The drawer sticks when you shut it, as always."
+    ],
+    [
+     "Jetzt haben sie wieder Namen. Man sieht es ihnen richtig an.",
+     "Now they’ve got their names back. You can tell just by looking at them."
+    ],
+    [
+     "Früher gab es für alles ein Ding. Jetzt gibt es dafür dich.",
+     "There used to be a thing for everything. Now there’s you."
+    ]
+   ],
+   "faelle": [
+    {
+     "id": "tee",
+     "ding": "tasse",
+     "text": [
+      [
+       "Er wollte nur einen Schluck. Der Bart auch.",
+       "He only wanted a sip. So did the moustache."
+      ],
+      [
+       "Einmal die Woche gewachst, dreimal am Tag nass.",
+       "Waxed once a week, wet three times a day."
+      ],
+      [
+       "Der Tee ist noch heiß. Die Bartspitzen wissen es schon.",
+       "The tea’s still hot. The moustache already knows."
+      ]
+     ],
+     "gut": [
+      [
+       "Trocken bis in die Spitzen. Er strahlt.",
+       "Dry right to the tips. He’s beaming."
+      ],
+      [
+       "Endlich eine Tasse Tee ohne Haare.",
+       "A cup of tea without hair in it, at last."
+      ]
+     ],
+     "falsch": {
+      "dochtschere": [
+       "Jetzt ist er auf einer Seite kürzer. Er merkt es noch nicht.",
+       "Now it’s shorter on one side. He hasn’t noticed yet."
+      ],
+      "rohr": [
+       "Der Tee klingt gut. Der Bart ist trotzdem nass.",
+       "The tea sounds good. The moustache is wet all the same."
+      ],
+      "kratzer": [
+       "Der Bart ist gekämmt. Und tropft.",
+       "The moustache’s been combed. And it’s dripping."
+      ]
+     }
+    },
+    {
+     "id": "kerze",
+     "ding": "dochtschere",
+     "text": [
+      [
+       "Die Kerze flackert, als hätte sie Lampenfieber.",
+       "The candle’s flickering as if it had stage fright."
+      ],
+      [
+       "Der Docht ist krumm wie ein Fragezeichen.",
+       "The wick’s as crooked as a question mark."
+      ],
+      [
+       "So viel Flamme für so wenig Kerze.",
+       "So much flame for so little candle."
+      ]
+     ],
+     "gut": [
+      [
+       "Schnipp. Jetzt brennt sie ruhig und ein bisschen stolz.",
+       "Snip. Now it burns calmly and a little proudly."
+      ],
+      [
+       "Schnipp. Und kein Krümel auf der Tischdecke.",
+       "Snip. And not a crumb on the tablecloth."
+      ]
+     ],
+     "falsch": {
+      "tasse": [
+       "Zisch. Jetzt sitzt ihr im Dunkeln und habt keinen Tee.",
+       "Hiss. Now you’re all in the dark, and out of tea."
+      ],
+      "rohr": [
+       "Du horchst an der Flamme. Sie sagt nichts.",
+       "You listen to the flame. It isn’t saying anything."
+      ]
+     }
+    },
+    {
+     "id": "socke",
+     "ding": "pilz",
+     "text": [
+      [
+       "Die Ferse möchte an die frische Luft.",
+       "The heel would like some fresh air."
+      ],
+      [
+       "Oma sagt: Wegwerfen kann jeder.",
+       "Granny says: Anybody can throw things away."
+      ],
+      [
+       "Ein Loch, groß genug für zwei Zehen.",
+       "A hole big enough for two toes."
+      ]
+     ],
+     "gut": [
+      [
+       "Neunmal hin, neunmal her. Der hält wieder.",
+       "Nine times there, nine times back. It’ll hold again."
+      ],
+      [
+       "Gestopft. Der andere Socken wird neidisch.",
+       "Darned. The other sock’s getting jealous."
+      ]
+     ],
+     "falsch": {
+      "dochtschere": [
+       "Jetzt ist es kein Loch mehr. Jetzt ist es ein Fenster.",
+       "It’s not a hole any more. It’s a window."
+      ],
+      "knecht": [
+       "Ein Brett im Socken. Bequem sieht das nicht aus.",
+       "A board in a sock. It doesn’t look comfortable."
+      ]
+     }
+    },
+    {
+     "id": "handschuh",
+     "ding": "weiter",
+     "text": [
+      [
+       "Der Handschuh war im Regen. Jetzt ist er eine Nummer kleiner.",
+       "The glove got caught in the rain. Now it’s a size smaller."
+      ],
+      [
+       "Die Hand ist groß, der Handschuh ist stur.",
+       "The hand’s big, the glove’s stubborn."
+      ],
+      [
+       "Für eine Puppe wäre er genau richtig.",
+       "It’d be just right for a doll."
+      ]
+     ],
+     "gut": [
+      [
+       "Er seufzt, und die Hand ist drin.",
+       "It sighs, and the hand’s in."
+      ],
+      [
+       "Passt. Man darf nur nicht winken.",
+       "It fits. Just don’t wave."
+      ]
+     ],
+     "falsch": {
+      "pilz": [
+       "Jetzt hat der Handschuh einen sechsten Finger.",
+       "Now the glove’s got a sixth finger."
+      ],
+      "dochtschere": [
+       "Dann wären es fingerlose. Lieber nicht.",
+       "They’d be fingerless then. Better not."
+      ]
+     }
+    },
+    {
+     "id": "stiefel",
+     "ding": "knecht",
+     "text": [
+      [
+       "Der Stiefel hat beschlossen zu bleiben.",
+       "The boot’s decided to stay."
+      ],
+      [
+       "Zwei haben schon gezogen. Einer sitzt jetzt im Schirmständer.",
+       "Two people have pulled already. One’s now sitting in the umbrella stand."
+      ],
+      [
+       "Drinnen ist es warm, draußen ist es nass, und der Fuß will raus.",
+       "It’s warm inside, wet outside, and the foot wants out."
+      ]
+     ],
+     "gut": [
+      [
+       "Plopp. Der große Zeh sagt Guten Abend.",
+       "Plop. The big toe says good evening."
+      ],
+      [
+       "Er ist raus. Der Ringelsocken darf sich endlich zeigen.",
+       "It’s out. The stripy sock gets its moment at last."
+      ]
+     ],
+     "falsch": {
+      "tasse": [
+       "Tee im Stiefel. Jetzt ist er innen auch nass.",
+       "Tea in the boot. Now it’s wet on the inside, too."
+      ],
+      "rohr": [
+       "Du rufst hinein. Der Fuß antwortet nicht.",
+       "You shout down it. The foot doesn’t answer."
+      ]
+     }
+    },
+    {
+     "id": "ohr",
+     "ding": "rohr",
+     "text": [
+      [
+       "Sie nickt zu allem. Gerade hat sie einen Esel gekauft.",
+       "She nods at everything. She’s just bought a donkey."
+      ],
+      [
+       "Die Kapelle spielt. Sie fragt, wann es losgeht.",
+       "The band’s playing. She asks when it’s going to start."
+      ],
+      [
+       "Du rufst: Der Kuchen ist fertig! Sie sagt: Danke, dir auch.",
+       "You call: The cake’s ready! She says: Thanks, you too."
+      ]
+     ],
+     "gut": [
+      [
+       "Jetzt hört sie alles. Sogar das, was niemand gesagt hat.",
+       "Now she can hear everything. Even what nobody said."
+      ],
+      [
+       "Ach, das ist ja Musik, sagt sie.",
+       "Oh, so that’s music, she says."
+      ]
+     ],
+     "falsch": {
+      "tasse": [
+       "Sie trinkt sie aus und bedankt sich. Gehört hat sie nichts.",
+       "She drinks it up and says thank you. She hasn’t heard a thing."
+      ],
+      "pilz": [
+       "Nein danke, sagt sie, ich habe schon gegessen.",
+       "No thank you, she says, I’ve already eaten."
+      ]
+     }
+    },
+    {
+     "id": "ruecken",
+     "ding": "kratzer",
+     "text": [
+      [
+       "Es juckt genau dort, wo kein Arm hinreicht.",
+       "It itches exactly where no arm can reach."
+      ],
+      [
+       "Er hat es am Türrahmen versucht. Der wackelt jetzt.",
+       "He tried the door frame. It’s wobbly now."
+      ],
+      [
+       "Ein bisschen weiter links. Nein, das andere Links.",
+       "A bit more to the left. No, the other left."
+      ]
+     ],
+     "gut": [
+      [
+       "Genau da. Er schnurrt fast.",
+       "Right there. He’s almost purring."
+      ],
+      [
+       "Ah. Das war seit Dienstag fällig.",
+       "Ah. That’s been due since Tuesday."
+      ]
+     ],
+     "falsch": {
+      "pilz": [
+       "Zu rund. Es rollt nur über die Stelle hinweg.",
+       "Too round. It just rolls across the spot."
+      ],
+      "knecht": [
+       "Fast. Aber jetzt juckt es daneben.",
+       "Almost. But now it itches next to it."
+      ]
+     }
+    },
+    {
+     "id": "nuss",
+     "ding": "knacker",
+     "text": [
+      [
+       "Die Nuss ist zu. Das Eichhörnchen schaut dich an.",
+       "The nut’s shut. The squirrel’s looking at you."
+      ],
+      [
+       "Sie ist dreimal heruntergefallen. Kaputt ist nur der Teller.",
+       "It’s been dropped three times. Only the plate broke."
+      ],
+      [
+       "Eine harte Nuss. Diesmal wirklich.",
+       "A tough nut to crack. For real this time."
+      ]
+     ],
+     "gut": [
+      [
+       "Knack. Das Eichhörnchen applaudiert mit dem Schwanz.",
+       "Crack. The squirrel’s applauding with its tail."
+      ],
+      [
+       "Knack. Eine Hälfte für dich, eine für die Pfoten.",
+       "Crack. One half for you, one for the paws."
+      ]
+     ],
+     "falsch": {
+      "knecht": [
+       "Du haust mit dem Brett. Die Nuss springt ins Nebenzimmer.",
+       "You whack it with the board. The nut jumps into the next room."
+      ],
+      "weiter": [
+       "Du drückst zu, und die Zange geht auf. Die Nuss lacht.",
+       "You squeeze, and the tongs open. The nut’s laughing."
+      ]
+     }
+    }
+   ],
+   "dinge": [
+    {
+     "id": "tasse",
+     "name": [
+      "Schnurrbarttasse",
+      "Moustache cup"
+     ],
+     "text": [
+      "Eine Tasse, die halb zugedeckt ist.",
+      "A cup that’s half covered up."
+     ],
+     "falsch": [
+      [
+       "Eine schöne Tasse. Leider hilft sie hier gar nicht.",
+       "A lovely cup. Sadly no help here at all."
+      ],
+      [
+       "Jetzt ist auch noch Tee verschüttet.",
+       "And now there’s spilt tea as well."
+      ]
+     ]
+    },
+    {
+     "id": "dochtschere",
+     "name": [
+      "Dochtschere",
+      "Wick trimmer"
+     ],
+     "text": [
+      "Eine Schere, die ein kleines Kästchen trägt.",
+      "A pair of scissors carrying a tiny box."
+     ],
+     "falsch": [
+      [
+       "Schnipp, sagt sie. Aber wozu?",
+       "Snip, it says. But what for?"
+      ],
+      [
+       "Schneiden hilft nicht immer. Hier zum Beispiel.",
+       "Cutting isn’t always the answer. Here, for instance."
+      ]
+     ]
+    },
+    {
+     "id": "pilz",
+     "name": [
+      "Stopfpilz",
+      "Darning mushroom"
+     ],
+     "text": [
+      "Ein Pilz aus Holz. Essen kann man ihn nicht.",
+      "A mushroom made of wood. You can’t eat it."
+     ],
+     "falsch": [
+      [
+       "Er steht da und sieht nett aus. Mehr tut er nicht.",
+       "It stands there looking nice. That’s all it does."
+      ],
+      [
+       "Er rollt davon. Du holst ihn unter dem Schrank hervor.",
+       "It rolls away. You fetch it from under the cupboard."
+      ]
+     ]
+    },
+    {
+     "id": "weiter",
+     "name": [
+      "Handschuhweiter",
+      "Glove stretcher"
+     ],
+     "text": [
+      "Eine Zange, die alles verkehrt herum macht.",
+      "Tongs that do everything the wrong way round."
+     ],
+     "falsch": [
+      [
+       "Sie geht auf und zu. Sonst ändert sich nichts.",
+       "They open and close. Nothing else changes."
+      ],
+      [
+       "Es zwickt nicht einmal. Es ist sehr höflich.",
+       "It doesn’t even pinch. It’s very polite."
+      ]
+     ]
+    },
+    {
+     "id": "knecht",
+     "name": [
+      "Stiefelknecht",
+      "Boot jack"
+     ],
+     "text": [
+      "Ein Brett, das vorne den Mund aufmacht.",
+      "A board with its mouth open at one end."
+     ],
+     "falsch": [
+      [
+       "Ein Brett. Es liegt da, wie Bretter das tun.",
+       "A board. It lies there, the way boards do."
+      ],
+      [
+       "Du legst es an, drehst es um und legst es wieder weg.",
+       "You hold it up, turn it round and put it down again."
+      ]
+     ]
+    },
+    {
+     "id": "rohr",
+     "name": [
+      "Hörrohr",
+      "Ear trumpet"
+     ],
+     "text": [
+      "Eine Trompete, in die niemand hineinbläst.",
+      "A trumpet that nobody blows into."
+     ],
+     "falsch": [
+      [
+       "Du horchst hinein. Es rauscht, wie am Meer.",
+       "You listen to it. It sounds like the sea."
+      ],
+      [
+       "Es macht alles lauter. Auch die Ratlosigkeit.",
+       "It makes everything louder. Even the bafflement."
+      ]
+     ]
+    },
+    {
+     "id": "kratzer",
+     "name": [
+      "Rückenkratzer",
+      "Back scratcher"
+     ],
+     "text": [
+      "Eine kleine Hand an einem langen Stiel.",
+      "A little hand on a long handle."
+     ],
+     "falsch": [
+      [
+       "Sie kratzt ein bisschen daran. Es bleibt, wie es war.",
+       "It scratches away for a bit. Nothing changes."
+      ],
+      [
+       "Die kleine Hand winkt. Immerhin.",
+       "The little hand waves. That’s something."
+      ]
+     ]
+    },
+    {
+     "id": "knacker",
+     "name": [
+      "Nussknacker",
+      "Nutcracker"
+     ],
+     "text": [
+      "Zwei Hebel, die sich sehr mögen.",
+      "Two levers that are very fond of each other."
+     ],
+     "falsch": [
+      [
+       "Hier gibt es nichts zu knacken.",
+       "There’s nothing to crack here."
+      ],
+      [
+       "Es knackt. Zum Glück war es nur dein Daumen.",
+       "Something cracks. Luckily it was only your thumb."
+      ]
+     ]
+    }
+   ]
+  },
+  "treppenhaus": {
+   "titel": [
+    [
+     "Verloren im Treppenhaus",
+     "Lost in the stairwell"
+    ],
+    [
+     "Wer wohnt denn da?",
+     "Who lives there?"
+    ],
+    [
+     "Ohr an Tür",
+     "Ear to the door"
+    ],
+    [
+     "Fundbüro auf der Stufe",
+     "Lost property on the step"
+    ],
+    [
+     "Klopf, klopf",
+     "Knock, knock"
+    ]
+   ],
+   "auftrag": [
+    "Bring jedem, was ihm gehört.",
+    "Bring everyone what’s theirs."
+   ],
+   "hilfen": [
+    [
+     "Oben an der Tür hörst du etwas, unten durch den Schlitz siehst du etwas.",
+     "At the top of the door you can hear something, through the slot below you can see something."
+    ],
+    [
+     "Tipp die Sachen auf der Stufe an, dann erfährst du mehr darüber.",
+     "Tap the things on the step to find out more about them."
+    ],
+    [
+     "Hör lieber zweimal hin, als einmal falsch zu klopfen.",
+     "Better to listen twice than to knock on the wrong door once."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle Türen sind zu, und dahinter summt es zufrieden.",
+     "All the doors are shut, and behind them there’s a contented hum."
+    ],
+    [
+     "Die Stufe ist leer. Morgen liegt bestimmt wieder etwas da.",
+     "The step’s empty. There’s sure to be something there again tomorrow."
+    ],
+    [
+     "Du gehst leise nach unten. Drei Leute sagen trotzdem Danke.",
+     "You go downstairs quietly. Three people say thank you all the same."
+    ]
+   ],
+   "namen": [
+    "Amsel",
+    "Blum",
+    "Cramer",
+    "Dudek",
+    "Ehrlich",
+    "Fink",
+    "Grün",
+    "Hold",
+    "Iversen",
+    "Jonas",
+    "Kranich",
+    "Lind",
+    "Mertens",
+    "Novak",
+    "Ott",
+    "Pfeffer",
+    "Quast",
+    "Rosen"
+   ],
+   "farben": [
+    "6b4a34",
+    "3f5a6b",
+    "7a4e5e",
+    "5e6b3f",
+    "4e6f73",
+    "8a6238",
+    "5a4a72",
+    "3f6b58",
+    "7a3f3a"
+   ],
+   "deko": [
+    "eimer",
+    "stiefel",
+    "gartenzwerg",
+    "koffer",
+    "rucksack",
+    "papierlaterne",
+    "pokal",
+    "",
+    ""
+   ],
+   "stumm": [
+    [
+     "Kein Ton. Da schläft jemand.",
+     "Not a sound. Somebody’s asleep."
+    ],
+    [
+     "Ganz still. Vielleicht horcht drinnen gerade auch jemand.",
+     "Dead quiet. Maybe somebody inside is listening, too."
+    ]
+   ],
+   "blind": [
+    [
+     "Direkt dahinter hängt ein Mantel. Mehr sieht man nicht.",
+     "There’s a coat hanging right behind it. You can’t see anything else."
+    ]
+   ],
+   "leute": [
+    {
+     "klang": "60,62,64,65,_,64,_,_",
+     "drin": "metronom",
+     "bild": "stimmgabel",
+     "hoert": [
+      "Jemand übt eine Tonleiter. Beim vierten Ton geht es schief.",
+      "Somebody’s practising a scale. The fourth note goes wrong."
+     ],
+     "sieht": [
+      "Ein Metronom. Es wartet nur auf den nächsten Fehler.",
+      "A metronome. It’s just waiting for the next mistake."
+     ],
+     "text": [
+      "Eine Stimmgabel. Sie summt noch.",
+      "A tuning fork. It’s still humming."
+     ],
+     "gut": [
+      "Drinnen klingt ein sauberer Ton. Endlich.",
+      "A clean note rings out inside. At last."
+     ],
+     "falsch": [
+      "Von drinnen kommt ein falscher Ton. Das war ein Nein.",
+      "A wrong note comes from inside. That was a no."
+     ]
+    },
+    {
+     "klang": "ticken,ticken,ticken,ticken,ticken,unruh_kuckuck,_",
+     "drin": "zahnrad",
+     "bild": "uhr",
+     "hoert": [
+      "Es tickt. Es tickt überall. Dann ruft ein Kuckuck, viel zu früh.",
+      "It’s ticking. It’s ticking everywhere. Then a cuckoo calls, far too early."
+     ],
+     "sieht": [
+      "Zahnräder, nach Größe sortiert.",
+      "Cogwheels, sorted by size."
+     ],
+     "text": [
+      "Eine Taschenuhr. Sie geht drei Minuten nach.",
+      "A pocket watch. It’s three minutes slow."
+     ],
+     "gut": [
+      "Das Ticken wird um eine Uhr lauter.",
+      "The ticking gets louder by one watch."
+     ],
+     "falsch": [
+      "Die Tür schließt sich auf die Sekunde genau.",
+      "The door shuts, exactly on the second."
+     ]
+    },
+    {
+     "klang": "hand_teig,_,hand_teig,_,hand_messer,_",
+     "drin": "kochloeffel",
+     "bild": "eierschneider",
+     "hoert": [
+      "Jemand knetet und zählt dabei Eier.",
+      "Somebody’s kneading and counting eggs."
+     ],
+     "sieht": [
+      "Ein Kochlöffel. Und Mehl bis an die Decke.",
+      "A wooden spoon. And flour right up to the ceiling."
+     ],
+     "text": [
+      "Ein Eierschneider. Er riecht nach Sonntag.",
+      "An egg slicer. It smells of Sundays."
+     ],
+     "gut": [
+      "Du bekommst dafür einen Keks durch den Schlitz.",
+      "You get a biscuit through the slot in return."
+     ],
+     "falsch": [
+      "Das kann man nicht essen. Die Tür geht wieder zu.",
+      "You can’t eat that. The door shuts again."
+     ]
+    },
+    {
+     "klang": "ding_poch,_,ding_poch,_,hand_kratzen,_",
+     "drin": "zollstock",
+     "bild": "saege",
+     "hoert": [
+      "Erst wird gehämmert. Dann sagt jemand Aua.",
+      "First there’s hammering. Then somebody says ouch."
+     ],
+     "sieht": [
+      "Ein Zollstock, ausgeklappt bis ins Nebenzimmer.",
+      "A folding ruler, unfolded into the next room."
+     ],
+     "text": [
+      "Eine Säge mit frischen Spänen.",
+      "A saw with fresh sawdust on it."
+     ],
+     "gut": [
+      "Drinnen wird sofort gesägt. Hoffentlich nicht der Tisch.",
+      "They start sawing at once. Not the table, hopefully."
+     ],
+     "falsch": [
+      "Jemand misst es aus und schüttelt den Kopf.",
+      "Somebody measures it and shakes their head."
+     ]
+    },
+    {
+     "klang": "tisch_wanne,_,_,glocke,_,_",
+     "drin": "rettungsring",
+     "bild": "muschel",
+     "hoert": [
+      "Wasser schwappt. Jemand läutet eine Glocke und ruft: Land!",
+      "Water sloshes. Somebody rings a bell and shouts: Land ahoy!"
+     ],
+     "sieht": [
+      "Ein Rettungsring. Er hängt neben der Badewanne.",
+      "A lifebuoy. It’s hanging next to the bathtub."
+     ],
+     "text": [
+      "Eine Muschel. Darin rauscht es.",
+      "A seashell. You can hear the sea in it."
+     ],
+     "gut": [
+      "Drinnen ruft jemand: Alle an Deck!",
+      "Somebody shouts: All hands on deck!"
+     ],
+     "falsch": [
+      "Jemand ruft: Über Bord damit! Du fängst es auf.",
+      "Somebody shouts: Overboard with it! You catch it."
+     ]
+    },
+    {
+     "klang": "ding_schnitt,_,ding_schnitt,_,hand_tuch,_",
+     "drin": "garnrolle",
+     "bild": "fingerhut",
+     "hoert": [
+      "Eine Schere schnippt. Jemand schimpft höflich auf ein Knopfloch.",
+      "Scissors snip. Somebody politely scolds a buttonhole."
+     ],
+     "sieht": [
+      "Garnrollen in allen Farben. Nur die schwarze fehlt.",
+      "Reels of thread in every colour. Only the black one’s missing."
+     ],
+     "text": [
+      "Ein Fingerhut mit vielen kleinen Dellen.",
+      "A thimble with lots of little dents."
+     ],
+     "gut": [
+      "Eine Hand nimmt ihn und näht dir den Knopf wieder an.",
+      "A hand takes it and sews your button back on."
+     ],
+     "falsch": [
+      "Es wird Maß genommen. Dann passt es doch nicht.",
+      "Measurements are taken. It doesn’t fit after all."
+     ]
+    },
+    {
+     "klang": "bunt_tusch,_,_,eigen_schnalzt,_,_,_",
+     "drin": "herzbube",
+     "bild": "seil",
+     "hoert": [
+      "Ein Tusch. Dann sagt jemand: Zurück in den Hut mit dir!",
+      "A fanfare. Then somebody says: Back into the hat with you!"
+     ],
+     "sieht": [
+      "Eine Spielkarte schwebt vorbei. Von allein.",
+      "A playing card floats past. All by itself."
+     ],
+     "text": [
+      "Ein Seil mit einem Knoten, der gar keiner ist.",
+      "A rope with a knot that isn’t one."
+     ],
+     "gut": [
+      "Es verschwindet in einem Ärmel. Einfach so.",
+      "It vanishes up a sleeve. Just like that."
+     ],
+     "falsch": [
+      "Es verschwindet. Dann steckt es in deiner Tasche.",
+      "It vanishes. Then it’s in your pocket."
+     ]
+    },
+    {
+     "klang": "foto,_,_,foto,_,_",
+     "drin": "filmdose",
+     "bild": "filmrolle",
+     "hoert": [
+      "Es klickt. Jemand ruft: Und jetzt alle einmal freundlich!",
+      "Click. Somebody calls: And now everyone look friendly!"
+     ],
+     "sieht": [
+      "Lauter Filmdosen. Auf jeder steht: Dackel.",
+      "Lots of film canisters. Each one says: dachshund."
+     ],
+     "text": [
+      "Eine Filmrolle. Darauf ist immer derselbe Dackel.",
+      "A roll of film. It’s the same dachshund every time."
+     ],
+     "gut": [
+      "Es blitzt. Jetzt gibt es auch ein Bild von dir.",
+      "A flash. Now there’s a picture of you, too."
+     ],
+     "falsch": [
+      "Es blitzt. Dein verdutztes Gesicht wird bestimmt gut.",
+      "A flash. Your puzzled face will look great."
+     ]
+    },
+    {
+     "klang": "eigen_kicher,_,_,tisch_ballon,_,_",
+     "drin": "zinnsoldat",
+     "bild": "igelbild",
+     "hoert": [
+      "Jemand kichert und sagt ganz ernst: Hier wohnt niemand.",
+      "Somebody giggles and says very seriously: Nobody lives here."
+     ],
+     "sieht": [
+      "Ein Zinnsoldat bewacht eine Festung aus Kissen.",
+      "A tin soldier’s guarding a fortress made of pillows."
+     ],
+     "text": [
+      "Ein gemalter Igel. Oder eine Bürste mit Nase.",
+      "A drawing of a hedgehog. Or a brush with a nose."
+     ],
+     "gut": [
+      "Von drinnen hörst du: Das ist kein Igel, das ist Oma.",
+      "You hear from inside: That’s not a hedgehog, that’s Grandma."
+     ],
+     "falsch": [
+      "Es kommt zurück. Jetzt klebt etwas daran.",
+      "It comes back. It’s sticky now."
+     ]
+    },
+    {
+     "klang": "tippen,tippen,_,tippen,tippen,_,schalter,_",
+     "drin": "sicherung",
+     "bild": "batterie",
+     "hoert": [
+      "Es piept, kurz und lang. Jemand sagt: Ja, hier ist es auch kalt.",
+      "Beeps, short and long. Somebody says: Yes, it’s cold here too."
+     ],
+     "sieht": [
+      "Eine Sicherung. Und Drähte, die bis in den Kühlschrank führen.",
+      "A fuse. And wires that lead into the fridge."
+     ],
+     "text": [
+      "Eine Batterie. Halb voll, sagen die einen.",
+      "A battery. Half full, some would say."
+     ],
+     "gut": [
+      "Drinnen leuchtet etwas auf. Hoffentlich die Lampe.",
+      "Something lights up inside. The lamp, hopefully."
+     ],
+     "falsch": [
+      "Es knistert. Du bekommst es leicht angewärmt zurück.",
+      "It crackles. You get it back slightly warm."
+     ]
+    },
+    {
+     "klang": "probe_husten,_,_,stempel,_,_",
+     "drin": "thermometer",
+     "bild": "rezeptheft",
+     "hoert": [
+      "Jemand hustet. Jemand sagt: Das haben gerade alle.",
+      "Somebody coughs. Somebody says: It’s going around."
+     ],
+     "sieht": [
+      "Ein Fieberthermometer und eine Schale Bonbons.",
+      "A thermometer and a bowl of sweets."
+     ],
+     "text": [
+      "Ein Rezeptblock. Niemand kann ihn lesen.",
+      "A prescription pad. Nobody can read it."
+     ],
+     "gut": [
+      "Drinnen lacht jemand über die eigene Schrift.",
+      "Somebody inside is laughing at their own handwriting."
+     ],
+     "falsch": [
+      "Es kommt zurück. Dazu ein Hustenbonbon.",
+      "It comes back. With a cough sweet."
+     ]
+    },
+    {
+     "klang": "regung_schere,_,hand_koerner,_,_",
+     "drin": "blumentopf",
+     "bild": "harke",
+     "hoert": [
+      "Jemand entschuldigt sich bei einem Kaktus.",
+      "Somebody’s apologising to a cactus."
+     ],
+     "sieht": [
+      "Blumentöpfe bis ans Fenster. Einer trägt einen Schal.",
+      "Flowerpots up to the window. One’s wearing a scarf."
+     ],
+     "text": [
+      "Eine kleine Harke. Zwischen den Zinken klebt Erde.",
+      "A little rake. There’s soil between its teeth."
+     ],
+     "gut": [
+      "Drinnen sagt jemand zu den Tomaten: Sie ist wieder da.",
+      "Somebody inside tells the tomatoes: It’s back."
+     ],
+     "falsch": [
+      "Es kommt zurück, frisch gegossen.",
+      "It comes back, freshly watered."
+     ]
+    },
+    {
+     "klang": "hand_buecher,_,blatt,_,eigen_raeusper,_,_",
+     "drin": "buch",
+     "bild": "lupe",
+     "hoert": [
+      "Seiten rascheln. Jemand macht Pst, obwohl niemand da ist.",
+      "Pages rustle. Somebody says shush, though nobody’s there."
+     ],
+     "sieht": [
+      "Bücher bis zur Decke. Und genau ein Stuhl.",
+      "Books up to the ceiling. And exactly one chair."
+     ],
+     "text": [
+      "Eine Lupe mit einem Fingerabdruck in der Mitte.",
+      "A magnifying glass with a fingerprint in the middle."
+     ],
+     "gut": [
+      "Zum Dank liest dir jemand den ersten Satz von etwas vor.",
+      "As a thank-you, somebody reads you the first line of something."
+     ],
+     "falsch": [
+      "Es kommt zurück. Ein Lesezeichen steckt daran.",
+      "It comes back. There’s a bookmark attached."
+     ]
+    },
+    {
+     "klang": "regung_schere,regung_schere,_,eigen_summt,_,_",
+     "drin": "peruecke",
+     "bild": "kamm",
+     "hoert": [
+      "Eine Schere klappert. Jemand erzählt vom Urlaub der Nachbarn.",
+      "Scissors clatter. Somebody’s talking about the neighbours’ holiday."
+     ],
+     "sieht": [
+      "Eine Perücke auf einem Ständer. Sie scheint dich anzusehen.",
+      "A wig on a stand. It seems to be looking at you."
+     ],
+     "text": [
+      "Ein Kamm. Zwei Zähne fehlen.",
+      "A comb. Two of its teeth are missing."
+     ],
+     "gut": [
+      "Eine Hand nimmt ihn und zieht dir gleich einen Scheitel.",
+      "A hand takes it and gives you a parting straight away."
+     ],
+     "falsch": [
+      "Es kommt zurück und duftet jetzt nach Seife.",
+      "It comes back, smelling of soap."
+     ]
+    }
    ]
   },
   "regiebuch": {

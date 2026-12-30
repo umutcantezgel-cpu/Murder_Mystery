@@ -163,6 +163,8 @@ class Werkstatt {
         'anschrauben' => _anschrauben(r, s, v),
         'tischrunde' => _tischrunde(r, s, v),
         'regiebuch' => _regiebuch(r, s, v),
+        'treppenhaus' => _treppenhaus(r, s, v),
+        'ausprobieren' => _ausprobieren(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -785,6 +787,63 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Kleine Notlagen und alte Dinge. Später liegen mehr Dinge da, als man braucht, und sie sagen nicht mehr, wie sie aussehen.
+  Json _ausprobieren(Rng r, int s, Json v) {
+    final n = const [3, 4, 5, 5, 6][s], m = const [4, 5, 6, 7, 8][s];
+    final faelle = ([...(v['faelle']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList(), noetig = {for (final f in faelle) f['ding']};
+    final alle = [...(v['dinge']! as List).cast<Json>()]..shuffleMit(r);
+    final dinge = [...alle.where((d) => noetig.contains(d['id'])), ...alle.where((d) => !noetig.contains(d['id'])).take(m - n)]..shuffleMit(r);
+    final da = {for (final d in dinge) d['id']};
+    return {
+      'faelle': [
+        for (final f in faelle)
+          {
+            'id': f['id'],
+            'text': _t(r.pick(f['text']! as List)),
+            'gut': _t(r.pick(f['gut']! as List)),
+            'falsch': {
+              for (final e in (f['falsch']! as Map).entries)
+                if (da.contains(e.key)) '${e.key}': _t(e.value as List),
+            },
+          },
+      ],
+      'dinge': [
+        for (final d in dinge) {'id': d['id'], 'name': _t(d['name']! as List), if (s < 3) 'text': _t(d['text']! as List), 'falsch': _t(r.pick(d['falsch']! as List))},
+      ],
+    };
+  }
+
+  /// Türen und Sachen. Später gibt es mehr davon, und manche Tür verrät nur noch die Hälfte.
+  Json _treppenhaus(Rng r, int s, Json v) {
+    final n = const [4, 4, 5, 6, 6][s], m = const [3, 4, 5, 5, 6][s];
+    final leute = ([...(v['leute']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList();
+    final namen = [...(v['namen']! as List).cast<String>()]..shuffleMit(r), farben = [...(v['farben']! as List).cast<String>()]..shuffleMit(r);
+    final deko = [...(v['deko']! as List).cast<String>()]..shuffleMit(r), kopf = ['dutt', 'locken', 'muetze', 'hut', 'zopf', 'kind', 'glatze']..shuffleMit(r);
+    // Bei den schweren hört man hinter mancher Tür nichts, oder man sieht nichts. Eins von beidem bleibt immer.
+    final halb = [for (var i = 0; i < n; i++) i < const [0, 0, 1, 3, 5][s] ? 1 + r.nextInt(2) : 0]..shuffleMit(r);
+    return {
+      'tueren': [
+        for (final (i, l) in leute.indexed)
+          {
+            'id': 't$i',
+            'name': namen[i],
+            'farbe': farben[i],
+            'kopf': kopf[i],
+            if (deko[i].isNotEmpty) 'deko': deko[i],
+            if (halb[i] != 1) 'klang': l['klang'],
+            'hoert': _t(halb[i] == 1 ? r.pick(v['stumm']! as List) : l['hoert']! as List),
+            'drin': halb[i] == 2 ? 'mantel' : l['drin'],
+            'sieht': _t(halb[i] == 2 ? r.pick(v['blind']! as List) : l['sieht']! as List),
+            'gut': _t(l['gut']! as List),
+            'falsch': _t(l['falsch']! as List),
+          },
+      ],
+      'dinge': [
+        for (final (i, l) in leute.indexed.take(m)) {'id': 'd$i', 'wem': 't$i', 'bild': l['bild'], 'text': _t(l['text']! as List)},
+      ]..shuffleMit(r),
+    };
+  }
+
   /// Zeichen, die jedes Mal etwas anderes heißen. Beim ersten Mal hilft der Satz davor, später oft nur das Gedächtnis.
   Json _regiebuch(Rng r, int s, Json v) {
     final taten = (['luft', 'warten', 'fluestern', 'vorhang', 'schnee']..shuffleMit(r)).take(math.min(5, 3 + s)).toList();

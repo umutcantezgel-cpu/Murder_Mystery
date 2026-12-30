@@ -202,6 +202,8 @@ import 'package:mordakte/handgriffe/bild/gegenton.dart';
 import 'package:mordakte/handgriffe/bild/anschrauben.dart';
 import 'package:mordakte/handgriffe/bild/tischrunde.dart';
 import 'package:mordakte/handgriffe/bild/regiebuch.dart';
+import 'package:mordakte/handgriffe/bild/treppenhaus.dart';
+import 'package:mordakte/handgriffe/bild/ausprobieren.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
@@ -221,6 +223,10 @@ import 'package:mordakte/handgriffe/gegenton_spiel.dart';
 import 'package:mordakte/handgriffe/anschrauben.dart';
 import 'package:mordakte/handgriffe/tischrunde.dart';
 import 'package:mordakte/handgriffe/regiebuch.dart';
+import 'package:mordakte/handgriffe/treppenhaus.dart';
+import 'package:mordakte/handgriffe/ausprobieren.dart';
+import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
+import 'package:mordakte/handgriffe/treppenhaus_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
 import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
@@ -1875,6 +1881,89 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'ausprobieren') {
+        final zustand = t.state(find.byType(Ausprobieren)) as dynamic, spiel = zustand.spiel as AusprobierenSpiel, plan = zustand.plan as Probierplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_00');
+        Future<void> nimm(int d, bool bild) async {
+          final a = plan.plaetze[d].center, b = plan.bild.center, f = await t.startGesture(a * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(a, b, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (bild && i == 6) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 5);
+        }
+
+        for (var fall = 0; fall < spiel.faelle.length; fall++) {
+          final richtig = spiel.dinge.indexWhere((d) => d.id == spiel.jetzt.art.ding);
+          final falsch = spiel.dinge.indexWhere((d) => !d.benannt && d.nr != richtig);
+          if (falsch >= 0) {
+            await nimm(falsch, fall == 0);
+            await knips();
+            await _ruhe(t, 54);
+          }
+          await nimm(richtig, false);
+          final a = plan.aussen(Probierplan.griff(spiel.jetzt.art)), f = await t.startGesture(a * u), v = spiel.jetzt.art == Notlage.socke ? 1.0 : -1.0;
+          for (var i = 1; i < 60 && spiel.lage == Probelage.benutzt; i++) {
+            await f.moveTo((a + (spiel.jetzt.art.geste == Probiergeste.reiben ? Offset(0, 4 * math.sin(i * 0.9)) : Offset(0, v * plan.weg * i / 26))) * u);
+            await _ruhe(t, 1);
+            if (i == 14) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 34);
+          await knips();
+          await _ruhe(t, 40);
+        }
+        await knips();
+        return;
+      }
+      if (s['handgriff'] == 'treppenhaus') {
+        final zustand = t.state(find.byType(Treppenhaus)) as dynamic, spiel = zustand.spiel as TreppenhausSpiel, plan = zustand.plan as Treppenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_00');
+        for (final i in [0, spiel.tueren.length - 1]) {
+          var f = await t.startGesture(plan.glas(i).center * u);
+          await _ruhe(t, 40);
+          await knips();
+          await f.up();
+          f = await t.startGesture(plan.schlitz(i).center * u);
+          await _ruhe(t, 16);
+          await knips();
+          await f.up();
+          await _ruhe(t, 12);
+        }
+        await t.tapAt(plan.plaetze.first.center * u);
+        await _ruhe(t, 24);
+        await knips();
+        Future<void> bring(int d, int tuer, bool bild) async {
+          final a = plan.plaetze[d].center, b = plan.tueren[tuer].center, f = await t.startGesture(a * u);
+          for (var i = 1; i <= 10; i++) {
+            await f.moveTo(Offset.lerp(a, b, i / 10)! * u);
+            await _ruhe(t, 1);
+            if (bild && i == 8) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 19);
+          if (bild) await knips();
+          await _ruhe(t, 12);
+          if (bild) await knips();
+          await _ruhe(t, 44);
+        }
+
+        await bring(0, (spiel.zuHause(spiel.dinge.first).nr + 1) % spiel.tueren.length, true);
+        for (final d in spiel.dinge) {
+          await bring(d.nr, spiel.zuHause(d).nr, d.nr == 0);
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'regiebuch') {
