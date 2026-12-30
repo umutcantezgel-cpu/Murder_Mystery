@@ -386,11 +386,12 @@ extension _ZierMaler on FigurRig {
         c.drawCircle(const Offset(0, 4.4), 0.8, Paint()..color = _gold);
       case Last.laterne:
         c.drawArc(Rect.fromCenter(center: const Offset(0, 2.6), width: 4.4, height: 5.2), math.pi, math.pi, false, _linie(const Color(0xFF3A3A40), 0.8));
-        c.drawCircle(const Offset(0, 6.4), 7.0, Paint()..shader = Gradient.radial(const Offset(0, 6.4), 7.0, const [Color(0x88FFD070), Color(0x00FFD070)]));
-        _kasten(c, const Rect.fromLTWH(-2.2, 3.4, 4.4, 6.0), const Color(0xFF3E4046));
-        c.drawRect(const Rect.fromLTWH(-1.4, 4.4, 2.8, 3.8), Paint()..color = const Color(0xFFFFE09A));
-        c.drawRect(const Rect.fromLTWH(-2.6, 2.6, 5.2, 1.2), Paint()..color = const Color(0xFF23242A));
-        c.drawRect(const Rect.fromLTWH(-2.6, 9.0, 5.2, 1.2), Paint()..color = const Color(0xFF23242A));
+        c.drawCircle(const Offset(0, 6.4), 12.0, Paint()..shader = Gradient.radial(const Offset(0, 6.4), 12.0, const [Color(0xAAFFCF7A), Color(0x44FFB850), Color(0x00FFAE45)], const [0, 0.45, 1]));
+        c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-3.0, 2.8, 6.0, 7.2), const Radius.circular(1.2)), Paint()..color = const Color(0xFF3E3A36));
+        c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-2.3, 3.8, 4.6, 5.2), const Radius.circular(1.0)), Paint()..shader = Gradient.linear(const Offset(0, 3.8), const Offset(0, 9.0), const [Color(0xFFFFEDB8), Color(0xFFF8BC58)]));
+        c.drawOval(Rect.fromCenter(center: const Offset(0, 6.8), width: 1.5, height: 2.8), Paint()..color = const Color(0xFFFFFFF2));
+        c.drawRect(const Rect.fromLTWH(-2.6, 2.2, 5.2, 1.2), Paint()..color = const Color(0xFF55504A));
+        c.drawRect(const Rect.fromLTWH(-3.0, 9.2, 6.0, 1.0), Paint()..color = const Color(0xFF55504A));
       case Last.taschenlampe:
         _kasten(c, const Rect.fromLTWH(-1.2, -1.6, 2.4, 6.8), const Color(0xFF34363E));
         c.drawPath(Path()..addPolygon(const [Offset(-1.3, 5.0), Offset(1.3, 5.0), Offset(2.2, 7.4), Offset(-2.2, 7.4)], true), Paint()..color = const Color(0xFF55585F));
