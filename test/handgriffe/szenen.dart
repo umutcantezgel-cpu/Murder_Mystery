@@ -1308,6 +1308,23 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const planrolleSzene = <String, Object?>{
+  'handgriff': 'planrolle',
+  'id': 'planrolle',
+  'titel': 'Fünf Schildchen, fünf Pläne',
+  'gewichte': ['tintenfass', 'skarabaeus'],
+  'plaene': [
+    {'id': 'suedschacht', 'bild': 'maenner', 'name': 'Südschacht', 'text': 'Zwölf winzige Männer klettern heraus.'},
+    {'id': 'vorkammer', 'bild': 'waechter', 'name': 'Vorkammer', 'text': 'Zwei steinerne Wächter. Der linke schielt.'},
+    {'id': 'ofenwand', 'bild': 'zwiebeln', 'name': 'Ofenwand', 'text': 'Drei runde Zeichen mit Büscheln.', 'schrift': 'Tut mir leid.'},
+    {'id': 'lager', 'bild': 'zelte', 'name': 'Lager', 'text': 'Acht Zelte. In jedem brennt eine Lampe.'},
+    {'id': 'zufahrt', 'bild': 'kamelpfad', 'name': 'Zufahrt', 'text': 'Sehr viel Sand, ein Lastwagen und ein beleidigtes Kamel.'},
+  ],
+  'rohre': [
+    {'id': 'nordfluegel', 'name': 'Nordflügel', 'klappert': 'Hier steckt schon etwas. Es klappert.'},
+  ],
+};
+
 const klappbuchSzene = <String, Object?>{
   'handgriff': 'klappbuch',
   'id': 'klappbuch',

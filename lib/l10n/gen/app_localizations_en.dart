@@ -27156,6 +27156,41 @@ class LEn extends L {
       'Nothing here goes together yet. It’s funny, though.';
 
   @override
+  String get handgriff_planrolle_auftrag => 'Put every plan in its tube.';
+
+  @override
+  String get handgriff_planrolle_hilfe => 'Tap one of the rolls.';
+
+  @override
+  String get handgriff_planrolle_zieh => 'Pull the roll open to the right.';
+
+  @override
+  String get handgriff_planrolle_beschwere =>
+      'Weigh down the corners or it will roll up again.';
+
+  @override
+  String get handgriff_planrolle_rohr => 'And now into the right tube with it.';
+
+  @override
+  String get handgriff_planrolle_rutscht => 'One on its own won’t hold it.';
+
+  @override
+  String get handgriff_planrolle_voll => 'There is something in there already.';
+
+  @override
+  String get handgriff_planrolle_erst => 'Put a plan on the table first.';
+
+  @override
+  String get handgriff_planrolle_falsch1 => 'One is still in the wrong tube.';
+
+  @override
+  String get handgriff_planrolle_falsch2 => 'Two are still in the wrong tubes.';
+
+  @override
+  String get handgriff_planrolle_falschmehr =>
+      'Quite a few are still in the wrong tubes.';
+
+  @override
   String ankunft_ziehen_maus(Object pfeil) {
     return 'Drag with the mouse button held, this way: $pfeil. Or hold $pfeil.';
   }
