@@ -220,7 +220,7 @@ def griffzeilen(k):
                   *([*({'text': x.get(k)} for x in (*h.get('schloesser', ()), *h.get('schluessel', ())) for k in ('text', 'auf')), *({'text': h.get(k)} for k in ('anfang', 'ganz'))] if h.get('handgriff') == 'schluesselbund' else ()),
                   *([*({'text': x.get(k), 'sagt': x.get('wer') if k == 'leicht' or w == 'wackelt' else None} for w in ('lasten', 'gegen', 'wackelt') for x in h.get(w, ()) for k in ('text', 'leicht', 'falsch')), {'text': h.get('anfang')}] if h.get('handgriff') == 'entlasten' else ()),
                   *([*({'text': x.get('gut')} for x in h.get('fragen', ())), *({'text': h.get(w), 'sagt': h.get('wer')} for w in ('falsch', 'ertappt', 'schnell'))] if h.get('handgriff') == 'dirigieren' else ()),
-                  *(({'text': x.get(w), 'sagt': x.get('wer')} for x in h.get('gestaendnisse', ()) for w in ('sagt', 'leise', 'laut', 'ende')),
+                  *({'text': x.get(w), 'sagt': x.get('wer')} for x in h.get('gestaendnisse', ()) for w in ('sagt', 'leise', 'laut', 'ende')),
                   *(({'text': x.get(w), 'sagt': h.get('wer')} for f, ww in (('tueren', ('klingelt', 'danach')), ('stempel', ('falsch',)), ('frage', ('text', 'nein'))) for x in ([h[f]] if isinstance(h.get(f), dict) else h.get(f, ())) for w in ww) if h.get('handgriff') == 'zustellen' else ()),
                   *(({'text': x.get('danach')} for x in h.get('kerzen', ())) if h.get('handgriff') == 'kerzen' else ()),
                   *(({'text': x.get(w)} for x in h.get('stuecke', ()) for w in ('stunde', 'name', 'danach')) if h.get('handgriff') == 'stricken' else ()),
