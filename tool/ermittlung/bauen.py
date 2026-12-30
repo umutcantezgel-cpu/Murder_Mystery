@@ -392,7 +392,7 @@ def handgriff(d, b, felder, kapitel):
             # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
             szene.setdefault('zaehler', []).append({'bild': t.id, 'zahl': int(t.werte.get('zahl', 9)), 'text': zusammen(d, zeilen) if zeilen else ''} | ({'raus': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             continue
-        if t.typ in ('gast', 'marke'):
+        if t.typ in ('gast', 'marke') and szene['handgriff'] != 'zuzweit':
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`
             e = {'id': t.id} | ({'name': titel(t)} if t.worte_text('#') else {})
             if t.typ == 'marke':
@@ -925,6 +925,17 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault({'schloss': 'schloesser'}.get(t.typ, t.typ), []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'gast', 'paar', 'daneben') and szene['handgriff'] == 'zuzweit':
+            # `+gast rosi geste=tippen`: Name, was man über die Person erfährt, dazu, was sie bei den Falschen tut. `+paar rosi mit=can`: was geschieht, wenn beide sich finden.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ == 'daneben':
+                szene.setdefault('daneben', []).extend(zusammen(d, [z]) for z in zeilen)
+            elif t.typ == 'paar':
+                szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte.get('mit', ''), 'text': zusammen(d, zeilen)})
+            else:
+                szene.setdefault('gaeste', []).append({'id': t.id, **({'geste': t.werte['geste']} if 'geste' in t.werte else {}), **{k: zusammen(d, [z]) for k, z in zip(('name', 'text', 'falsch'), zeilen)}})
             continue
         if t.typ in ('anfang', 'fall', 'ding', 'unfug') and szene['handgriff'] == 'ausprobieren':
             # `+fall tee`: was man sieht, was dann gut ist. `+ding tasse`: Name, wie es aussieht, was sonst damit geschieht. `+unfug fall=tee ding=pilz`: ein Satz nur dafür.
@@ -1816,6 +1827,10 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'zuzweit':
+        gaeste, paare = [x['id'] for x in szene.get('gaeste', [])], [x for p in szene.get('paare', []) for x in (p['a'], p['b'])]
+        if not 4 <= len(gaeste) <= 12 or sorted(gaeste) != sorted(paare) or len(set(gaeste)) != len(gaeste):
+            raise Fehler(f'Zeile {b.nr}: `zuzweit` braucht vier bis zwölf `+gast`, und jeder steht in genau einem `+paar … mit=…`')
     if szene['handgriff'] == 'ausprobieren':
         gehoert = {'tee': 'tasse', 'kerze': 'dochtschere', 'socke': 'pilz', 'handschuh': 'weiter', 'stiefel': 'knecht', 'ohr': 'rohr', 'ruecken': 'kratzer', 'nuss': 'knacker'}
         faelle, dinge = [x['id'] for x in szene.get('faelle', [])], [x['id'] for x in szene.get('dinge', [])]

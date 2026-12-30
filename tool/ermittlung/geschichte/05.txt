@@ -465,61 +465,61 @@ $ handgriff: "ausprobieren"
 +fall stiefel
 Nasser Stiefel, müder Fuß. Keiner von beiden gibt nach.
 = Wet boot, tired foot. Neither of them will give in.
-Für Stiefel. Es hält fest, damit man loskommt
-= For boots. It holds on tight so that you can get away
+Für Stiefel. Es hält fest, damit man loskommt.
+= For boots. It holds on tight so that you can get away.
 +fall tee
 Sein ganzer Stolz hängt im Tee.
 = His pride and joy is dangling in the tea.
-Damit der Schnurrbart trocken bleibt
-= To keep a moustache dry
+Damit der Schnurrbart trocken bleibt.
+= To keep a moustache dry.
 +fall kerze
 Der Docht ist zu lang. Die Flamme benimmt sich nicht.
 = The wick is too long. The flame is misbehaving.
-Für Kerzendochte. Sie fängt auf, was sie abschneidet
-= For candle wicks. It catches whatever it cuts off
+Für Kerzendochte. Sie fängt auf, was sie abschneidet.
+= For candle wicks. It catches whatever it cuts off.
 +fall handschuh
 Einmal gewaschen, und schon passt keine Hand mehr hinein.
 = Washed once, and now no hand will fit inside.
-Damit enge Handschuhe wieder passen
-= To make tight gloves fit again
+Damit enge Handschuhe wieder passen.
+= To make tight gloves fit again.
 +fall socke
 Ein guter Socken. Nur die Ferse hat gekündigt.
 = A good sock. Only the heel has handed in its notice.
-Für Löcher in Socken
-= For holes in socks
+Für Löcher in Socken.
+= For holes in socks.
 +ding tasse
 Schnurrbarttasse
 = Moustache cup
-Eine Tasse mit einem kleinen Dach am Rand
-= A cup with a little roof along the rim
+Eine Tasse mit einem kleinen Dach am Rand.
+= A cup with a little roof along the rim.
 „Da gehört Tee hinein“, ruft Fatma.
 = “That is for tea,” calls Fatma.
 +ding dochtschere
 Dochtschere
 = Wick trimmer
-Eine Schere mit einem Kästchen auf der Klinge
-= A pair of scissors with a tiny box on the blade
+Eine Schere mit einem Kästchen auf der Klinge.
+= A pair of scissors with a tiny box on the blade.
 „Bitte nicht schneiden“, flüstert Merle.
 = “Please don’t cut anything,” whispers Merle.
 +ding pilz
 Stopfpilz
 = Darning mushroom
-Ein Pilz aus Holz, sehr glatt gerieben
-= A wooden mushroom, rubbed very smooth
+Ein Pilz aus Holz, sehr glatt gerieben.
+= A wooden mushroom, rubbed very smooth.
 Er kullert herunter. Hier will ihn niemand.
 = It rolls off. Nobody wants it here.
 +ding weiter
 Handschuhweiter
 = Glove stretcher
-Eine Zange, die aufgeht, wenn man sie zudrückt
-= Tongs that open when you squeeze them
+Eine Zange, die aufgeht, wenn man sie zudrückt.
+= Tongs that open when you squeeze them.
 Du drückst, und sie geht auf. Sonst geschieht nichts.
 = You squeeze, and they open. Nothing else happens.
 +ding knecht
 Stiefelknecht
 = Boot jack
-Ein Brett mit einer Kerbe am Ende
-= A board with a notch at one end
+Ein Brett mit einer Kerbe am Ende.
+= A board with a notch at one end.
 Das Brett ist im Weg. Das kann es gut.
 = The board is in the way. It is good at that.
 +unfug fall=tee ding=dochtschere

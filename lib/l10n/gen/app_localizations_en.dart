@@ -27172,6 +27172,36 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_zuzweit_auftrag =>
+      'Bring together the ones who belong together.';
+
+  @override
+  String get handgriff_zuzweit_anfang =>
+      'Tap the people and see what they do all day.';
+
+  @override
+  String get handgriff_zuzweit_redet =>
+      'There they are, the two of them. Who’ll go first?';
+
+  @override
+  String get handgriff_zuzweit_gut => 'There you go. Those two won’t stop now.';
+
+  @override
+  String get handgriff_zuzweit_falsch1 =>
+      'They both praise the weather. Then there’s nothing left to praise.';
+
+  @override
+  String get handgriff_zuzweit_falsch2 =>
+      'A long silence. Somebody discovers their own shoes.';
+
+  @override
+  String get handgriff_zuzweit_falsch3 => 'Very nice. And very short.';
+
+  @override
+  String get handgriff_zuzweit_tipp =>
+      'The two who are glowing. Lead them to each other.';
+
+  @override
   String get handgriff_ausprobieren_auftrag =>
       'Find out what the old things are for.';
 

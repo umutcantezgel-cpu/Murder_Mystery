@@ -202,6 +202,7 @@ import 'package:mordakte/handgriffe/bild/tischrunde.dart';
 import 'package:mordakte/handgriffe/bild/regiebuch.dart';
 import 'package:mordakte/handgriffe/bild/treppenhaus.dart';
 import 'package:mordakte/handgriffe/bild/ausprobieren.dart';
+import 'package:mordakte/handgriffe/bild/zuzweit.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
@@ -223,6 +224,8 @@ import 'package:mordakte/handgriffe/tischrunde.dart';
 import 'package:mordakte/handgriffe/regiebuch.dart';
 import 'package:mordakte/handgriffe/treppenhaus.dart';
 import 'package:mordakte/handgriffe/ausprobieren.dart';
+import 'package:mordakte/handgriffe/zuzweit.dart';
+import 'package:mordakte/handgriffe/zuzweit_spiel.dart';
 import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/treppenhaus_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
@@ -1863,6 +1866,43 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'zuzweit') {
+        final zustand = t.state(find.byType(Zuzweit)) as dynamic, spiel = zustand.spiel as ZuzweitSpiel, plan = zustand.plan as Festplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_00');
+        Offset mitte(int i) => plan.feld(spiel.gaeste[i].platz).center;
+        for (var i = 0; i < spiel.gaeste.length; i++) {
+          await t.tapAt(mitte(i) * u);
+          await _ruhe(t, i == 3 ? 30 : 10);
+          if (i == 3) await knips();
+        }
+        await _ruhe(t, 20);
+        await knips();
+        Future<void> fuehre(int a, int b, bool bild) async {
+          final von = mitte(a), nach = mitte(b), f = await t.startGesture(von * u);
+          for (var i = 1; i <= 8; i++) {
+            await f.moveTo(Offset.lerp(von, nach, i / 8)! * u);
+            await _ruhe(t, 1);
+            if (bild && i == 6) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 34);
+          if (bild) await knips();
+          await _ruhe(t, 14);
+          if (bild) await knips();
+          await _ruhe(t, 60);
+        }
+
+        final erste = spiel.gaeste.first, falsch = spiel.gaeste.indexWhere((g) => g.nr != 0 && g.nr != erste.partner && g.platz ~/ 2 != erste.platz ~/ 2);
+        await fuehre(0, falsch, true);
+        for (final (k, g) in [for (final g in spiel.gaeste) if (g.partner > g.nr) g].indexed) {
+          await fuehre(g.nr, g.partner, k == 0 || k == 2);
+        }
+        await knips();
         return;
       }
       if (s['handgriff'] == 'ausprobieren') {

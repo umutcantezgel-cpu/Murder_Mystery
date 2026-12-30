@@ -43616,6 +43616,54 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: auf einem Fest Leute zu Paaren zusammenführen
+  ///
+  /// In de, this message translates to:
+  /// **'Bring zusammen, wer zusammengehört.'**
+  String get handgriff_zuzweit_auftrag;
+
+  /// Erste Hilfe: Gäste antippen, danach führt man sie zueinander
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp die Leute an und schau, was sie den ganzen Tag machen.'**
+  String get handgriff_zuzweit_anfang;
+
+  /// Zwei wurden zusammengeführt und schweigen noch
+  ///
+  /// In de, this message translates to:
+  /// **'Da stehen die beiden. Wer traut sich zuerst?'**
+  String get handgriff_zuzweit_redet;
+
+  /// Die beiden passen zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Na also. Die beiden hören gar nicht mehr auf.'**
+  String get handgriff_zuzweit_gut;
+
+  /// Die beiden passen nicht zusammen, erster Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Beide loben das Wetter. Danach ist nichts mehr zu loben.'**
+  String get handgriff_zuzweit_falsch1;
+
+  /// Die beiden passen nicht zusammen, zweiter Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Lange Stille. Jemand entdeckt die eigenen Schuhe.'**
+  String get handgriff_zuzweit_falsch2;
+
+  /// Die beiden passen nicht zusammen, dritter Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr nett. Und sehr kurz.'**
+  String get handgriff_zuzweit_falsch3;
+
+  /// Tipp: zwei Gäste leuchten, die zusammengehören
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden, die gerade leuchten. Führ sie zueinander.'**
+  String get handgriff_zuzweit_tipp;
+
   /// Auftrag: alte Gegenstände ausprobieren, bis klar ist, wozu sie dienen
   ///
   /// In de, this message translates to:

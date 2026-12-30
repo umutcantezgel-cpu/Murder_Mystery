@@ -1308,6 +1308,29 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const zuzweitSzene = <String, Object?>{
+  'handgriff': 'zuzweit',
+  'id': 'zuzweit',
+  'titel': 'Immer zwei',
+  'ort': 'terrasse',
+  'gaeste': [
+    {'id': 'a', 'name': 'Anna', 'text': 'Anna tippt.', 'geste': 'tippen', 'falsch': 'Anna schaut weg.'},
+    {'id': 'b', 'name': 'Bert', 'text': 'Bert mischt.', 'geste': 'mischen'},
+    {'id': 'c', 'name': 'Cleo', 'text': 'Cleo spielt.', 'geste': 'klavier'},
+    {'id': 'd', 'name': 'Dora', 'text': 'Dora hebt.', 'geste': 'heben'},
+    {'id': 'e', 'name': 'Emil', 'text': 'Emil tippt auch.', 'geste': 'daumen'},
+    {'id': 'f', 'name': 'Fips', 'text': 'Fips mischt auch.', 'geste': 'mischen'},
+    {'id': 'g', 'name': 'Gerd', 'text': 'Gerd stimmt.', 'geste': 'drehen'},
+    {'id': 'h', 'name': 'Hans', 'text': 'Hans hebt auch.', 'geste': 'heben'},
+  ],
+  'paare': [
+    {'a': 'a', 'b': 'e', 'text': 'Zwölf Finger.'},
+    {'a': 'b', 'b': 'f', 'text': 'Ein Spiel.'},
+    {'a': 'c', 'b': 'g', 'text': 'Ein Klavier.'},
+    {'a': 'd', 'b': 'h', 'text': 'Eine Kiste.'},
+  ],
+};
+
 const ausprobierenSzene = <String, Object?>{
   'handgriff': 'ausprobieren',
   'id': 'ausprobieren',

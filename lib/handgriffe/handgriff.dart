@@ -107,6 +107,9 @@ enum HandgriffArt {
   /// Alte Dinge ohne Namen: ausprobieren, wofür sie gut sind, und sie dann benutzen (`ausprobieren_spiel.dart`).
   ausprobieren,
 
+  /// Ein Fest voller Leute, die sich nicht trauen: ansprechen, zuschauen, zueinander führen (`zuzweit_spiel.dart`).
+  zuzweit,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

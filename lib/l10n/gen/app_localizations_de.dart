@@ -27249,6 +27249,36 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_zuzweit_auftrag => 'Bring zusammen, wer zusammengehört.';
+
+  @override
+  String get handgriff_zuzweit_anfang =>
+      'Tipp die Leute an und schau, was sie den ganzen Tag machen.';
+
+  @override
+  String get handgriff_zuzweit_redet =>
+      'Da stehen die beiden. Wer traut sich zuerst?';
+
+  @override
+  String get handgriff_zuzweit_gut =>
+      'Na also. Die beiden hören gar nicht mehr auf.';
+
+  @override
+  String get handgriff_zuzweit_falsch1 =>
+      'Beide loben das Wetter. Danach ist nichts mehr zu loben.';
+
+  @override
+  String get handgriff_zuzweit_falsch2 =>
+      'Lange Stille. Jemand entdeckt die eigenen Schuhe.';
+
+  @override
+  String get handgriff_zuzweit_falsch3 => 'Sehr nett. Und sehr kurz.';
+
+  @override
+  String get handgriff_zuzweit_tipp =>
+      'Die beiden, die gerade leuchten. Führ sie zueinander.';
+
+  @override
   String get handgriff_ausprobieren_auftrag =>
       'Finde heraus, wofür die alten Dinge gut sind.';
 
