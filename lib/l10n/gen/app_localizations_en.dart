@@ -22417,6 +22417,51 @@ class LEn extends L {
       'Tap everyone who was in the winning gang.';
 
   @override
+  String get vog_zeile =>
+      'One of you is the magpie, travelling unseen across Europe. The others set the net.';
+
+  @override
+  String get vog_marke => 'Two to six people or alone';
+
+  @override
+  String vog_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n games played',
+      one: 'One game played',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abzeichen_elster => 'Politely Led Away';
+
+  @override
+  String get abzeichen_elster_text => 'Catch ten members of the Magpies’ gang.';
+
+  @override
+  String get abzeichen_kursbuch => 'The Timetable by Heart';
+
+  @override
+  String get abzeichen_kursbuch_text =>
+      'See all ten chapters of “The Magpies” through to the end.';
+
+  @override
+  String get abzeichen_wartesaal => 'Twelve Evenings in the Waiting Room';
+
+  @override
+  String get abzeichen_wartesaal_text =>
+      'Win each of the twelve winter evenings in “Flight Risk”.';
+
+  @override
+  String get abzeichen_federn => 'In Borrowed Feathers';
+
+  @override
+  String get abzeichen_federn_text =>
+      'Win “Flight Risk” five times as the magpie and five times with the railway police.';
+
+  @override
   String get els_titel => 'The Magpies';
 
   @override
@@ -23300,6 +23345,650 @@ class LEn extends L {
       'What you know cannot be seen. Knock and listen closely.';
 
   @override
+  String get vog_titel => 'Flight Risk';
+
+  @override
+  String get vog_w_klar => 'clear';
+
+  @override
+  String get vog_w_sturm => 'storm';
+
+  @override
+  String get vog_w_schnee => 'snow';
+
+  @override
+  String get vog_w_nebel => 'fog';
+
+  @override
+  String get vog_w_mond => 'full moon';
+
+  @override
+  String get vog_w_klar_text => 'Clear night, everything runs.';
+
+  @override
+  String get vog_w_sturm_text => 'Storm at sea, no ship sails.';
+
+  @override
+  String get vog_w_schnee_text => 'Snow, the white lines are closed.';
+
+  @override
+  String get vog_w_nebel_text => 'Fog, nobody sees how she travels.';
+
+  @override
+  String get vog_w_mond_text => 'Full moon, people see which way she goes.';
+
+  @override
+  String get vog_k_maske => 'Disguise';
+
+  @override
+  String get vog_k_tauch => 'Lie low';
+
+  @override
+  String get vog_k_taube => 'Pigeon';
+
+  @override
+  String get vog_k_feder => 'False feather';
+
+  @override
+  String get vog_k_karte => 'False ticket';
+
+  @override
+  String get vog_k_zeitung => 'Bought all the papers';
+
+  @override
+  String get vog_k_maske_text =>
+      'Whoever comes to your city tomorrow will not recognise you.';
+
+  @override
+  String get vog_k_tauch_text => 'You stay where you are tonight.';
+
+  @override
+  String get vog_k_taube_text =>
+      'The pigeon fetches the piece from the city next door. Everyone will think you were there.';
+
+  @override
+  String get vog_k_feder_text =>
+      'In a city of your choice they will say you were there last night.';
+
+  @override
+  String get vog_k_karte_text =>
+      'At the counter they say ship instead of train, and train instead of ship.';
+
+  @override
+  String get vog_k_zeitung_text => 'The theft is in the paper a day later.';
+
+  @override
+  String get vog_gestern => 'last night';
+
+  @override
+  String vog_vor(int n) {
+    return '$n nights ago';
+  }
+
+  @override
+  String get vog_s_nebel => 'Fog at the station. Nobody saw how she travelled.';
+
+  @override
+  String get vog_s_bahn => 'At the counter: she took the train, one line.';
+
+  @override
+  String get vog_s_schiff => 'At the counter: she took the ship, one line.';
+
+  @override
+  String get vog_s_nachtzug =>
+      'At the counter: she was on the night train, two lines.';
+
+  @override
+  String get vog_s_nirgends => 'No ticket sold. She stayed where she was.';
+
+  @override
+  String get vog_s_sprung =>
+      'Nobody knows where she is now. She may have got as far as three lines.';
+
+  @override
+  String vog_s_richtung(String richtung) {
+    return 'In the moonlight she was seen heading $richtung.';
+  }
+
+  @override
+  String vog_vorhersage(String was) {
+    return 'Next night: $was';
+  }
+
+  @override
+  String vog_nacht_von(int n, int alle) {
+    return 'Night $n of $alle';
+  }
+
+  @override
+  String vog_beute_von(int n, int alle) {
+    return '$n of $alle pieces stolen';
+  }
+
+  @override
+  String vog_entwischt_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'She can still slip away $n times',
+      one: 'She can still slip away once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vog_blatt => 'The Early Post';
+
+  @override
+  String vog_nach_nacht(int n) {
+    return 'after night $n';
+  }
+
+  @override
+  String vog_fehlt(String stadt, String was) {
+    return '$stadt is missing $was.';
+  }
+
+  @override
+  String get vog_ans_brett => 'To the board';
+
+  @override
+  String get vog_sucht_linie => 'Which line should be closed?';
+
+  @override
+  String get vog_sucht_stadt => 'Which city should take a look?';
+
+  @override
+  String vog_steht(String wer, String stadt) {
+    return '$wer is in $stadt. Where to?';
+  }
+
+  @override
+  String vog_ist_da(String wer, String stadt) {
+    return '$wer is in $stadt.';
+  }
+
+  @override
+  String get vog_alle_da => 'Everyone has arrived.';
+
+  @override
+  String get vog_doch_nicht => 'Never mind';
+
+  @override
+  String get vog_schranke_zu => 'Close the barrier';
+
+  @override
+  String get vog_telegramm => 'Telegram';
+
+  @override
+  String vog_telegramm_nach(String stadt) {
+    return 'Telegram to $stadt';
+  }
+
+  @override
+  String vog_nach(String stadt) {
+    return 'To $stadt';
+  }
+
+  @override
+  String vog_nach_greif(String stadt) {
+    return 'To $stadt and take it';
+  }
+
+  @override
+  String vog_sonderzug(String stadt) {
+    return 'Special train to $stadt';
+  }
+
+  @override
+  String vog_nachtzug(String stadt) {
+    return 'Night train to $stadt';
+  }
+
+  @override
+  String get vog_bleiben => 'Wait here';
+
+  @override
+  String get vog_nacht_werden => 'Night falls';
+
+  @override
+  String get vog_notizbuch => 'Notebook: where can she be?';
+
+  @override
+  String get vog_sucht_feder => 'Where should the feather lie?';
+
+  @override
+  String get vog_spring => 'By a hair! Where to, across the roofs?';
+
+  @override
+  String get vog_spring_text =>
+      'Your last piece is gone. You can get as far as three lines unseen.';
+
+  @override
+  String vog_spring_los(String stadt) {
+    return 'Across the roofs to $stadt';
+  }
+
+  @override
+  String get vog_erster => 'Where do you strike first?';
+
+  @override
+  String vog_erster_los(String stadt) {
+    return '$stadt first';
+  }
+
+  @override
+  String vog_wohin(String stadt) {
+    return 'You are in $stadt. Where to tonight?';
+  }
+
+  @override
+  String vog_gefahr(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n figures can be here tomorrow.',
+      one: 'One figure can be here tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vog_zugreifen(String was) {
+    return 'Take it: $was';
+  }
+
+  @override
+  String get vog_aermel => 'Up your sleeve, once each';
+
+  @override
+  String vog_karten(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n night train tickets left: two lines in one go',
+      one: 'One night train ticket left: two lines in one go',
+      zero: 'No night train ticket left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vog_feder_wo => 'Tap a city';
+
+  @override
+  String vog_feder_nach(String stadt) {
+    return 'Feather to $stadt';
+  }
+
+  @override
+  String get vog_waehle => 'Tap a city';
+
+  @override
+  String get vog_unter =>
+      'One magpie, all of Europe, and the railway police close behind.';
+
+  @override
+  String get vog_1 =>
+      'One person is the magpie. Every night she moves on in secret and takes what shines.';
+
+  @override
+  String get vog_2 =>
+      'The railway police move by day and ask around: when was she here? How did she leave?';
+
+  @override
+  String get vog_3 =>
+      'Whoever arrives in the same city has got her. Once she has all the pieces, she has won.';
+
+  @override
+  String get vog_hin => 'Spread out the map';
+
+  @override
+  String get vog_weiter => 'Continue';
+
+  @override
+  String get vog_erster_abend => 'The first winter evening';
+
+  @override
+  String get vog_naechster_abend => 'The next winter evening';
+
+  @override
+  String get vog_abende => 'Twelve winter evenings';
+
+  @override
+  String vog_abende_text(int n, int alle) {
+    return 'Snowed in at the waiting room, $n of $alle evenings played';
+  }
+
+  @override
+  String get vog_abende_unter =>
+      'The train is stuck in the snow, and in the lost property office lay an old board game.';
+
+  @override
+  String vog_abend_nr(int n) {
+    return 'Evening $n';
+  }
+
+  @override
+  String get vog_abend_zu => 'Comes after the evening before.';
+
+  @override
+  String vog_du_elster(String wer) {
+    return 'You are the magpie, against $wer';
+  }
+
+  @override
+  String vog_du_polizei(String wer) {
+    return 'You lead the railway police, against $wer';
+  }
+
+  @override
+  String get vog_nachlesen => 'Read it again';
+
+  @override
+  String vog_seite_elster(int beute, int naechte) {
+    return 'sits opposite you. You are the magpie and need $beute pieces in $naechte nights.';
+  }
+
+  @override
+  String vog_seite_polizei(int n, int beute) {
+    return 'plays the magpie and wants $beute pieces. You lead $n people from the railway police.';
+  }
+
+  @override
+  String get vog_tag => 'Board of the day';
+
+  @override
+  String get vog_tag_elster =>
+      'The same for everyone today. You are the magpie.';
+
+  @override
+  String get vog_tag_polizei =>
+      'The same for everyone today. You lead the police.';
+
+  @override
+  String get vog_tag_fertig => 'Played for today. You can always go again.';
+
+  @override
+  String get vog_frei => 'Free board';
+
+  @override
+  String get vog_frei_text =>
+      'Drawn afresh every time, on whichever side you like.';
+
+  @override
+  String get vog_gruppe => 'Play together';
+
+  @override
+  String get vog_gruppe_text =>
+      'Two to six people, on one device or each on their own';
+
+  @override
+  String get vog_gruppe_unter =>
+      'One person runs, everybody else puts their heads together out loud.';
+
+  @override
+  String get vog_ein_text =>
+      'The device lies in the middle. Only at night the magpie takes it, and everybody else looks away.';
+
+  @override
+  String get vog_deine_seite => 'Your side';
+
+  @override
+  String get vog_polizei => 'Railway police';
+
+  @override
+  String get vog_elster => 'Magpie';
+
+  @override
+  String get vog_wie_viele => 'Police figures';
+
+  @override
+  String get vog_wie_schlau => 'How well does the other side play?';
+
+  @override
+  String get vog_schlau_0 => 'dreamy';
+
+  @override
+  String get vog_schlau_1 => 'awake';
+
+  @override
+  String get vog_schlau_2 => 'crafty';
+
+  @override
+  String get vog_schlau_3 => 'up to every trick';
+
+  @override
+  String get vog_wer_elster => 'Who is the magpie?';
+
+  @override
+  String get vog_das_los => 'Draw lots';
+
+  @override
+  String get vog_leichter => 'Who should have it easier?';
+
+  @override
+  String get vog_leicht_elster => 'the magpie';
+
+  @override
+  String get vog_leicht_niemand => 'nobody';
+
+  @override
+  String get vog_leicht_polizei => 'the police';
+
+  @override
+  String get vog_mit_notizbuch => 'Notebook allowed: shows where she can be';
+
+  @override
+  String vog_ist_elster(String wer) {
+    return '$wer is the magpie';
+  }
+
+  @override
+  String get vog_ruht_text =>
+      'Without a magpie or without police it cannot go on. Once somebody returns, you carry on.';
+
+  @override
+  String get vog_polizei_zieht => 'The railway police are on their way';
+
+  @override
+  String vog_elster_zieht(String wer) {
+    return '$wer is moving through the night';
+  }
+
+  @override
+  String vog_wartet_auf(String wer) {
+    return 'Still on the move: $wer';
+  }
+
+  @override
+  String get vog_nochmal => 'Play again';
+
+  @override
+  String get vog_neues_brett => 'New board';
+
+  @override
+  String get vog_verschicken => 'Share';
+
+  @override
+  String vog_teilen(String tag, String seite, String sterne, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights',
+      one: 'one night',
+    );
+    return 'Flight Risk, board of $tag: $seite $sterne, $_temp0. And you?';
+  }
+
+  @override
+  String get vog_gewonnen => 'You won!';
+
+  @override
+  String get vog_verloren => 'Not this time';
+
+  @override
+  String get vog_a_gefasst => 'Caught!';
+
+  @override
+  String get vog_a_umstellt => 'Surrounded!';
+
+  @override
+  String get vog_a_entkommen => 'Flown away!';
+
+  @override
+  String get vog_a_verstrichen => 'Winter is over';
+
+  @override
+  String vog_a_gefasst_text(String stadt, int n) {
+    return 'It ended in $stadt, on night $n.';
+  }
+
+  @override
+  String vog_a_umstellt_text(String stadt) {
+    return 'There was no way out of $stadt any more.';
+  }
+
+  @override
+  String vog_a_entkommen_text(int n) {
+    return 'All pieces together, on night $n.';
+  }
+
+  @override
+  String vog_a_verstrichen_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The magpie was still $n pieces short.',
+      one: 'The magpie was still one piece short.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vog_f_anfang(String stadt) {
+    return 'It begins in $stadt.';
+  }
+
+  @override
+  String vog_f_bleibt(String stadt) {
+    return 'She lies low in $stadt.';
+  }
+
+  @override
+  String vog_f_nachtzug(String ueber, String stadt) {
+    return 'By night train via $ueber to $stadt.';
+  }
+
+  @override
+  String vog_f_sprung(String stadt) {
+    return 'Across the roofs to $stadt.';
+  }
+
+  @override
+  String vog_f_schiff(String stadt) {
+    return 'By ship to $stadt.';
+  }
+
+  @override
+  String vog_f_bahn(String stadt) {
+    return 'By train to $stadt.';
+  }
+
+  @override
+  String vog_f_nimmt(String was) {
+    return 'Gone: $was.';
+  }
+
+  @override
+  String vog_f_kniff(String was) {
+    return 'Up her sleeve: $was.';
+  }
+
+  @override
+  String get vog_f_fast => 'And caught by a hair!';
+
+  @override
+  String get vog_f_zurueck => 'Back one night';
+
+  @override
+  String get vog_f_vor => 'On one night';
+
+  @override
+  String get vog_f_halt => 'Pause';
+
+  @override
+  String get vog_f_spiel => 'Play';
+
+  @override
+  String vog_z_km(int km) {
+    return '$km kilometres across Europe';
+  }
+
+  @override
+  String vog_z_knapp(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'On $n nights someone from the police slept right next door.',
+      one: 'On one night someone from the police slept right next door.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vog_z_feder(String wer) {
+    return '$wer fell for the false feather.';
+  }
+
+  @override
+  String get vog_rat_p1 =>
+      'Tap a bright city, then the button. Move towards where she was last.';
+
+  @override
+  String get vog_rat_p2 =>
+      'The flags show on which night she was there. Wherever someone arrives, they ask around.';
+
+  @override
+  String get vog_rat_p3 =>
+      'Every figure has a skill and can use it twice. The notebook shows where she could be.';
+
+  @override
+  String get vog_rat_p4 =>
+      'Spread out: one figure next to every city she could flee to.';
+
+  @override
+  String get vog_rat_e1 =>
+      'Start where nobody is near. The first theft is in the paper tomorrow.';
+
+  @override
+  String get vog_rat_e2 =>
+      'Now everyone knows where you were. Off you go, best by night train.';
+
+  @override
+  String get vog_rat_e3 =>
+      'Where there is a warning, someone can arrive tomorrow. Better take a detour.';
+
+  @override
+  String get vog_rat_e4 =>
+      'Do not take things straight away everywhere: without a theft nobody knows where you are.';
+
+  @override
+  String get vog_ruf_hierher => 'Everyone to me!';
+
+  @override
+  String get vog_ruf_norden => 'I think north';
+
+  @override
+  String get vog_ruf_sueden => 'I think south';
+
+  @override
+  String get vog_ruf_spur => 'The trail is hot';
+
+  @override
+  String get vog_ruf_feder => 'False feather!';
+
+  @override
   String get altstadt_buch_leute =>
       'Pick someone on the left. What you already know will be written here.';
 
@@ -23469,8 +24158,7 @@ class LEn extends L {
   String get abzeichen_regal => 'Right Across the Shelf';
 
   @override
-  String get abzeichen_regal_text =>
-      'Play each of the eight table games at least once.';
+  String get abzeichen_regal_text => 'Play eight different table games.';
 
   @override
   String get abzeichen_stammplatz => 'Regular Seat';

@@ -379,6 +379,18 @@ class AkteStil {
     sigel: 'EL',
   );
 
+  /// Vogelfrei: Winterabend im Wartesaal, Nussholz, Ofenglut und das Blau der Schneenacht hinter den Scheiben.
+  static const vogelfrei = AkteStil(
+    id: 'vogelfrei',
+    akzent: Color(0xFFF2B24C),
+    akzentHell: Color(0xFFFFE2A6),
+    hintergrund: Color(0xFF6A4027),
+    nacht: Color(0xFF1C0F0A),
+    signal: Color(0xFFCF4A2B),
+    akzent2: Color(0xFFA9C7E8),
+    sigel: 'VF',
+  );
+
   /// Maulwurf im Haus: Moosgrün bei Nacht, Laternenlicht und die rosa Nase.
   static const maulwurf = AkteStil(
     id: 'maulwurf',
@@ -580,6 +592,7 @@ class AkteStil {
         'gesucht' => gesucht,
         'passagiere' => passagiere,
         'elstern' => elstern,
+        'vogelfrei' => vogelfrei,
         _ => kerzenmessing,
       };
 

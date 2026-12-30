@@ -73,6 +73,7 @@ class MRahmen extends StatelessWidget {
     this.einspaltig = false,
     this.buehne = false,
     this.weit = false,
+    this.neben = 0,
   });
 
   /// Schlüssel eines Satzes unter den [aktionen], der die Knöpfe erklärt.
@@ -105,6 +106,9 @@ class MRahmen extends StatelessWidget {
   /// Karten, die dann mehr Spalten bekommen. Fließtext bleibt schmal, sonst werden die Zeilen zu lang.
   final bool weit;
 
+  /// So viel Platz bleibt auf der einzelnen Spalte rechts neben Marke und Titel frei, für einen Knopf in der Ecke.
+  final double neben;
+
   /// Ab dieser Breite wird aus der Seite eine Doppelseite (PC, Steam Deck, großes Tablet quer).
   static const doppelseiteAb = 1100.0;
 
@@ -128,11 +132,11 @@ class MRahmen extends StatelessWidget {
   }
 
   /// Marke, Titel und Untertitel.
-  List<Widget> _kopfzeilen(MSchrift s, {double titelGroesse = 44}) => [
+  List<Widget> _kopfzeilen(MSchrift s, {double titelGroesse = 44, double neben = 0}) => [
         if (titel != null || marke != null) ...[const Align(alignment: Alignment.centerLeft, child: MSignalstrich()), const SizedBox(height: 12)],
-        if (marke != null) Text(marke!, style: s.marke),
+        if (marke != null) Padding(padding: EdgeInsets.only(right: neben), child: Text(marke!, style: s.marke)),
         if (marke != null) const SizedBox(height: 4),
-        if (titel != null) MGanzeWorte(titel!, stil: s.titel.copyWith(fontSize: titelGroesse), minimum: 24),
+        if (titel != null) Padding(padding: EdgeInsets.only(right: neben), child: MGanzeWorte(titel!, stil: s.titel.copyWith(fontSize: titelGroesse), minimum: 24)),
         if (untertitel != null) ...[const SizedBox(height: 10), Text(untertitel!, style: s.leise.copyWith(fontSize: titelGroesse > 50 ? 18 : null))],
       ];
 
@@ -143,7 +147,7 @@ class MRahmen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: scroll ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        ..._kopfzeilen(s),
+        ..._kopfzeilen(s, neben: neben),
         if (titel != null || untertitel != null) const SizedBox(height: MMass.s20),
         if (kopf != null) ...[kopf!, const SizedBox(height: MMass.s16)],
         if (linkeSpalte != null) ...[linkeSpalte!, const SizedBox(height: MMass.s24)],
