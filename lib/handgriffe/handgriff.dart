@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Leere Kleiderbügel durchgehen und die Notizen an den Schildchen einer Quittung zuordnen, bis eines übrig bleibt (`kleiderstange_spiel.dart`).
+  kleiderstange,
+
   /// Tücher langsam über eine Hand ziehen, bis eines sich anfühlt wie damals im Dunkeln (`tuchprobe_spiel.dart`).
   tuchprobe,
 

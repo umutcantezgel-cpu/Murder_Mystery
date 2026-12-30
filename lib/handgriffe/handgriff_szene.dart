@@ -40,6 +40,7 @@ import 'kastanien.dart';
 import 'kerbzettel.dart';
 import 'kette.dart';
 import 'klavier.dart';
+import 'kleiderstange.dart';
 import 'klopfen.dart';
 import 'knoten.dart';
 import 'knuell.dart';
@@ -231,6 +232,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kantenprobe => Kantenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kastanien => Kastanien(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tuchprobe => Tuchprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kleiderstange => Kleiderstange(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

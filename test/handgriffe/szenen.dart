@@ -1085,6 +1085,29 @@ const tuchprobeSzene = <String, Object?>{
   'ganz': 'Das war es.',
 };
 
+const kleiderstangeSzene = <String, Object?>{
+  'handgriff': 'kleiderstange',
+  'id': 'kleiderstange',
+  'titel': 'Eines zu viel',
+  'auftrag': 'Was steht nicht auf der Quittung?',
+  'wer': 'thea',
+  'anfang': 'Vier Bügel und ein Schildchen ohne Bügel.',
+  'kopf': 'Frohe Pilze',
+  'zeilen': [
+    {'text': 'Ein Pirat'},
+    {'text': 'Zwei Musketiere', 'zahl': 2},
+    {'text': 'Ein Koch'},
+  ],
+  'schilder': [
+    {'was': 'pulver', 'name': 'Koch', 'text': 'Die Mütze nur lüften.', 'zu': 2},
+    {'was': 'feder', 'name': 'Musketier', 'text': 'Die Feder knickt im Auto.', 'zu': 1},
+    {'was': 'augenklappe', 'name': 'Pirat', 'text': 'Die Klappe kommt links.', 'zu': 0},
+    {'was': 'handschuh', 'name': 'Musketier', 'text': 'Einer für alle.', 'zu': 1},
+    {'was': 'briefmarke', 'name': 'Briefträger', 'text': 'Klingelt immer zweimal.', 'boden': true},
+  ],
+  'ganz': 'Der Briefträger ist übrig.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

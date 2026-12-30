@@ -137,6 +137,7 @@ class Werkstatt {
         'kantenprobe' => _kantenprobe(r, s, v),
         'kastanien' => _kastanien(r, s, v),
         'tuchprobe' => _tuchprobe(r, s, v),
+        'kleiderstange' => _kleiderstange(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -651,6 +652,25 @@ class Werkstatt {
       'anfang': _satz(r.pick(v['start']! as List), a),
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Zeilen auf der Quittung, manche doppelt, und ein Kostüm, das niemand geliehen hat.
+  Json _kleiderstange(Rng r, int s, Json v) {
+    final zeilen = const [3, 4, 5, 5, 6][s], doppelt = const [0, 0, 1, 2, 2][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final wahl = ([...v['kostueme']! as List]..shuffleMit(r)).take(zeilen + 1).cast<List>().toList(), zwei = ([for (var i = 0; i < zeilen; i++) i]..shuffleMit(r)).take(doppelt).toSet();
+    Json schild(int i, int notiz) => {'was': wahl[i][0], 'name': _t(wahl[i][1] as List), 'text': _t(wahl[i][4 + notiz] as List), if (i < zeilen) 'zu': i};
+    return {
+      'kopf': _t(r.pick(v['kopf']! as List) as List),
+      'zeilen': [
+        for (var i = 0; i < zeilen; i++) {'text': _t(wahl[i][zwei.contains(i) ? 3 : 2] as List), if (zwei.contains(i)) 'zahl': 2},
+      ],
+      'schilder': [
+        for (var i = 0; i <= zeilen; i++)
+          if (zwei.contains(i)) ...[schild(i, 0), schild(i, 1)] else schild(i, r.nextInt(2)),
+      ]..shuffleMit(r),
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
     };
   }
 

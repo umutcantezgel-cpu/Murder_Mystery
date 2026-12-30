@@ -28119,6 +28119,60 @@ abstract class L {
   /// **'lauter Bögen'**
   String get handgriff_tuch_bogen;
 
+  /// Auftrag: Schildchen von Kleiderbügeln einer Quittung zuordnen, eines bleibt übrig
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht nicht auf der Quittung?'**
+  String get handgriff_stange_auftrag;
+
+  /// Überschrift einer Quittung, der Verein hat einen lachenden Pilz als Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Faschingsverein Frohe Pilze'**
+  String get handgriff_stange_kopf;
+
+  /// Noch hält man kein Schildchen
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Bügel auseinander und such dir einen aus.'**
+  String get handgriff_stange_los;
+
+  /// Das Schildchen in der Hand gehört an eine Zeile der Quittung
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Schildchen auf seine Zeile.'**
+  String get handgriff_stange_zieh;
+
+  /// Das Schildchen gehört zu einer anderen Zeile oder zu keiner
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt da nicht hin.'**
+  String get handgriff_stange_falsch;
+
+  /// Alle Plätze dieser Zeile haben schon ein Schildchen
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist schon alles belegt.'**
+  String get handgriff_stange_voll;
+
+  /// Alle Zeilen der Quittung sind belegt
+  ///
+  /// In de, this message translates to:
+  /// **'Eines ist übrig.'**
+  String get handgriff_stange_ganz;
+
+  /// Tipp: ein Kleiderbügel ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Versuch es mit diesem Bügel.'**
+  String get handgriff_stange_tippbuegel;
+
+  /// Tipp: eine Zeile der Quittung ist umringt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir diese Zeile an.'**
+  String get handgriff_stange_tippzeile;
+
   /// Krapfen in einer Reihe, in einem ist Senf
   ///
   /// In de, this message translates to:

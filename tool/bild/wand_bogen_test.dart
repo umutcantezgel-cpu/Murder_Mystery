@@ -78,6 +78,7 @@ import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
 import 'package:mordakte/handgriffe/bild/tuchprobe.dart';
 import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
@@ -96,6 +97,8 @@ import 'package:mordakte/handgriffe/kantenprobe.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/kleiderstange.dart';
+import 'package:mordakte/handgriffe/kleiderstange_spiel.dart';
 import 'package:mordakte/handgriffe/tuchprobe.dart';
 import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laermstreifen.dart';
@@ -1325,6 +1328,33 @@ void main() {
           expect(spiel.bekannt(x), isTrue, reason: x.name);
         }
         await _ruhe(t, 60);
+        await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kleiderstange') {
+        final zustand = t.state(find.byType(Kleiderstange)) as dynamic, spiel = zustand.spiel as StangenSpiel, plan = zustand.plan as Stangenplan, u = zustand.einheit as double;
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        for (final (i, h) in spiel.schilder.where((h) => h.zu != null).indexed) {
+          await t.tapAt((h.boden ? plan.amBoden : plan.haken(spiel.lage[spiel.haengen.indexOf(h)]) + Offset(0, 6 * plan.m)) * u);
+          await _ruhe(t, 5);
+          if (i == 1) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await _ruhe(t, 14);
+          expect(spiel.offen, h);
+          if (i.isEven) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          final g = await t.startGesture(plan.karte.center * u);
+          for (var q = 1; q <= 8; q++) {
+            await g.moveTo(Offset.lerp(plan.karte.center, plan.zeilen[h.zu!].center, q / 8)! * u);
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          if (i == 0) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          await g.up();
+          await _ruhe(t, 12);
+          expect(h.sitzt, h.zu);
+        }
+        await _ruhe(t, 70);
         await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
         expect(spiel.fertig, isTrue);
         return;

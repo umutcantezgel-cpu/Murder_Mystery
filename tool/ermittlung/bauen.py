@@ -716,6 +716,16 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'ganz', 'kopf', 'zeile', 'schild') and szene['handgriff'] == 'kleiderstange':
+            # `+zeile zahl=2` mit dem, was auf der Quittung steht. `+schild was=feder zu=3` mit `# Name` (steht auf der Rückseite) und der Notiz.
+            # `zu` zählt die Zeilen ab eins. Genau ein Schild hat keine Zeile. `boden` heißt: Es liegt auf dem Boden, der Bügel ist fort.
+            if t.typ == 'zeile':
+                szene.setdefault('zeilen', []).append({'text': zusammen(d, zeilen)} | ({'zahl': int(t.werte['zahl'])} if 'zahl' in t.werte else {}))
+            elif t.typ == 'schild':
+                szene.setdefault('schilder', []).append({'was': t.werte['was'], 'name': titel(t), 'text': zusammen(d, zeilen)} | ({'zu': int(t.werte['zu']) - 1} if 'zu' in t.werte else {}) | ({'boden': True} if 'boden' in t.werte else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1325,6 +1335,12 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `+satz gefuehl=… soll=…` passt nicht. Möglich: {arten}')
         if sum(all(arten[a][x['gefuehl']] == x['soll'] for x in w) for a in f) != 1:
             raise Fehler(f'Zeile {b.nr}: Zu genau einem Tuch müssen alle Zettel passen')
+    if szene['handgriff'] == 'kleiderstange':
+        z, s = szene.get('zeilen', []), szene.get('schilder', [])
+        if not 2 <= len(z) <= 6 or not 3 <= len(s) <= 10:
+            raise Fehler(f'Zeile {b.nr}: Zwei bis sechs `+zeile` und drei bis zehn `+schild`')
+        if [sum(x.get('zu') == i for x in s) for i in range(len(z))] != [x.get('zahl', 1) for x in z] or sum('zu' not in x for x in s) != 1:
+            raise Fehler(f'Zeile {b.nr}: Jede Zeile braucht so viele Schilder, wie `zahl` sagt, und genau ein Schild bleibt ohne Zeile')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':
