@@ -25,9 +25,17 @@ class Standfelder {
       if (weg) f.loesche();
       return weg;
     });
+    final eilig = _da.values.any((f) => f.eilt);
     _dran
       ..clear()
-      ..addAll((_da.keys.toList()..sort((a, b) => _da[a]!.gemalt.compareTo(_da[b]!.gemalt))).take(zeichnet <= 25 ? 2 : (geht ? (_bild % 10 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1))));
+      ..addAll((_da.keys.toList()..sort((a, b) {
+              final x = _da[a]!, y = _da[b]!;
+              return x.eilt != y.eilt ? (x.eilt ? -1 : 1) : x.gemalt.compareTo(y.gemalt);
+            }))
+          .take(zeichnet <= 25 ? 2 : (eilig ? 1 : (geht ? (_bild % 10 == 0 ? 1 : 0) : (zeichnet > 60 ? _bild % 2 : 1)))));
+    for (final f in _da.values) {
+      f.eilt = false;
+    }
   }
 
   /// Zeigt [feld] aus dem aufgehobenen Bild. [stand] nennt alles, was man sofort sehen muss, [dichte] die Bildpunkte je
@@ -82,6 +90,9 @@ class Standfelder {
     return f.hell != null;
   }
 
+  /// In diesem Feld dreht sich jemand um: Es kommt im nächsten Bild vor den anderen an die Reihe.
+  void eilt(Rect feld) => _da[feld]?.eilt = true;
+
   static final _deckend = Paint()
     ..blendMode = BlendMode.src
     ..filterQuality = FilterQuality.low
@@ -106,6 +117,7 @@ class _Feld {
 
   /// In welchem Bild zuletzt gemalt und gezeigt.
   int gemalt = -1, gezeigt = 0;
+  bool eilt = false;
   List<Object?> stand = const [];
 
   void loesche() {

@@ -103,6 +103,9 @@ class _Track {
   final List<_Sample> samples = [];
   double x = 0, y = 0;
   double facing = math.pi / 4;
+
+  /// Wohin eine stehende Figur schauen will.
+  double wunsch = double.nan;
   double walk = 0;
   double move = 0;
   bool init = false;
@@ -328,8 +331,8 @@ class MordakteGame extends Game with KeyboardEvents {
   final Standfiguren _standfiguren = Standfiguren();
   final Standfelder _standfelder = Standfelder();
 
-  /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler.
-  final Map<void Function(Canvas c), Object?> _ruhende = {};
+  /// Was von [_bewegteDinge] nur dasteht, erkannt an seinem Maler: was es gerade tut, wer es ist und wohin er schaut.
+  final Map<void Function(Canvas c), ({Object? stand, String? wer, double blick})> _ruhende = {};
 
   /// Leute und Tiere mit ihren Füßen. [_legeAufsBild] legt sie oben auf das fertige Bild;
   /// wer aus [_standfiguren] kommt (`alsBild`), braucht dafür keine eigene Ebene.
@@ -2189,7 +2192,11 @@ class MordakteGame extends Game with KeyboardEvents {
         var want = _spiel?.blickVon(id) ?? (laut != null ? math.atan2(laut.y + 0.5 - t.y, laut.x + 0.5 - t.x) : d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
         // Im Sitzen dreht sich nur der Kopf, und der nicht ganz herum.
         if (sitz != null) want = sitz + (_lerpAngle(sitz, want, 1) - sitz).clamp(-1.3, 1.3);
-        t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
+        // Niemand folgt jedem Schritt mit den Augen: Erst wenn der Detektiv ein Stück weiter ist oder stehen bleibt, dreht man
+        // sich nach. Sonst drehte sich ein voller Platz in jedem Bild, und im Browser entstünden alle neu.
+        final daneben = _angleDiff(t.wunsch, want);
+        if (daneben > 0.5 || (daneben > 0.1 && _moveAmt < 0.1)) t.wunsch = want;
+        t.facing = _angleDiff(t.facing, t.wunsch) < 0.02 ? t.wunsch : _lerpAngle(t.facing, t.wunsch, math.min(1.0, dt * 4));
       }
     }
   }
@@ -4511,8 +4518,8 @@ class MordakteGame extends Game with KeyboardEvents {
     _ruhende.clear();
     _regsame.clear();
     // Was nur funkelt oder pulst, darf in einem aufgehobenen Feld liegen.
-    void Function(Canvas c) ruht(void Function(Canvas c) malen, {Object? stand}) {
-      _ruhende[malen] = stand;
+    void Function(Canvas c) ruht(void Function(Canvas c) malen, {Object? stand, String? wer, double blick = 0}) {
+      _ruhende[malen] = (stand: stand, wer: wer, blick: blick);
       return malen;
     }
 
@@ -4525,8 +4532,7 @@ class MordakteGame extends Game with KeyboardEvents {
     void Function(Canvas c) steht(String id, Offset o, Rect feld, {required bool ruhig, bool starr = false, required double blick, required Object stand, required void Function(Canvas c) malen}) {
       if (!sparen || !ruhig) return malen;
       void zeige(Canvas c) => _standfiguren.zeige(c, id, o, feld, starr: starr, stand: stand, blick: blick, malen: malen);
-      // Dreht sich jemand um oder fängt er etwas anderes an, wartet das Feld nicht, bis es an der Reihe ist.
-      return ruht(zeige, stand: (stand, (blick / 0.15).round()));
+      return ruht(zeige, stand: stand, wer: id, blick: blick);
     }
 
     // Wer in vollem Schritt geht, wiederholt sich. In der Sonne bekommt er eine andere Farbe.
@@ -5354,6 +5360,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   static Handlungsbild? _zielBild(ActionTarget t) => switch (t.kind) {
+        _ when t.label == oberflaeche.haende_anpacken => Handlungsbild.haende,
         'npc' => Handlungsbild.sprechen,
         HotspotKind.search || HotspotKind.body || HotspotKind.blood || 'trace' => Handlungsbild.suchen,
         _ => null,

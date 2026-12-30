@@ -143,13 +143,25 @@ extension _ImBrowser on MordakteGame {
     final nachtlicht = _lighting!, lampe = _lampenfeld(scene, view, [...rege, ...ruhig]);
     void malFeld(Rect feld, {required bool ruht, required bool hell}) {
       if (ruht) {
-        final leute = dinge.where((d) => d.rang == 2 && d.feld.overlaps(feld) && _ruhende.containsKey(d.malen)).length;
+        final leute = [
+          for (final d in dinge)
+            if (d.rang == 2 && d.feld.overlaps(feld)) ?_ruhende[d.malen],
+        ];
+        // Wo sich jemand dreht, kommt das Feld als nächstes an die Reihe.
+        final voll = leute.length >= Standfiguren.gedraenge;
+        final dreht = {
+          if (voll)
+            for (final l in leute)
+              if (_standfiguren.willSichDrehen(l.wer, l.blick)) l.wer!,
+        };
+        if (dreht.isNotEmpty) _standfelder.eilt(feld);
         void still(Canvas c) {
           void alle() => male(c, feld, scene.drawables, nurRuhe: true);
-          leute < Standfiguren.gedraenge ? _standfiguren.direkt(alle) : _standfiguren.imFeld(feld, sb.dichte, alle);
+          voll ? _standfiguren.imFeld(feld, sb.dichte, alle, dreht: dreht) : _standfiguren.direkt(alle);
         }
 
-        if (_standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null)) return;
+        final da = _standfelder.zeige(canvas, feld, _feldStand(scene, feld, dinge, amBoden, mitBlick: !voll), sb.dichte, still, licht: hell ? (stand: nachtlicht.festStand, lege: nachtlicht.legeFestes) : null);
+        if (da) return;
       }
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
@@ -217,10 +229,10 @@ extension _ImBrowser on MordakteGame {
   }
 
   /// Was in [feld] ruht und wie es gerade aussieht. Wer dort geht oder sich bewegt, zählt nicht: Er kommt darüber.
-  List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden) => [
+  List<Object?> _feldStand(StaticScene scene, Rect feld, List<_Ding> dinge, List<Rect> amBoden, {required bool mitBlick}) => [
     _phase,
     for (final d in dinge)
-      if (d.feld.overlaps(feld) && _ruhende.containsKey(d.malen)) ...[d.feld, d.tiefe, _ruhende[d.malen]],
+      if (_ruhende[d.malen] case final r? when d.feld.overlaps(feld)) ...[d.feld, d.tiefe, r.stand, if (mitBlick) (r.blick / 0.3).round()],
     for (final r in amBoden)
       if (r.overlaps(feld)) r,
     for (final d in scene.drawables)

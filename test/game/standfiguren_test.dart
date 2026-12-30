@@ -49,18 +49,18 @@ void main() {
 
   test('Stehen viele in einem Feld, wird je Aufnahme nur neu gemalt, wer dran ist', () {
     final s = Standfiguren(), alle = [for (var i = 0; i < 12; i++) 'p$i'], platz = const Rect.fromLTWH(-30, 0, 520, 120);
-    Set<String> aufnahme({double zeichnet = 5, String? anders}) {
+    Set<String> aufnahme({double zeichnet = 5, String? anders, double blick = 0}) {
       final neu = <String>{};
       s.beginne(leinwand(), zeichnet);
       s.imFeld(platz, 2, () {
         for (final (i, id) in alle.indexed) {
           final o = Offset(i * 40, 100);
-          s.zeige(leinwand(), id, o, feld(o), stand: id == anders ? 'liest' : 0, blick: 0, malen: (c) {
+          s.zeige(leinwand(), id, o, feld(o), stand: id == anders ? 'liest' : 0, blick: blick, malen: (c) {
             neu.add(id);
             c.drawRect(feld(o), Paint());
           });
         }
-      });
+      }, dreht: {for (final id in alle) if (s.willSichDrehen(id, blick)) id});
       return neu;
     }
 
@@ -75,6 +75,17 @@ void main() {
     final dran = aufnahme(zeichnet: 40, anders: 'p5');
     expect(dran, contains('p5'), reason: 'das muss man sofort sehen');
     expect(dran.length, lessThanOrEqualTo(2));
+    aufnahme();
+    // Alle drehen sich zum Detektiv: einer nach dem anderen, bis niemand mehr wartet.
+    final gedreht = <String>{};
+    var bilder = 0;
+    while (alle.any((id) => s.willSichDrehen(id, 1)) && ++bilder < 40) {
+      final neu = aufnahme(zeichnet: 40, blick: 1);
+      expect(neu, hasLength(1), reason: 'sonst hakt das Bild');
+      gedreht.addAll(neu);
+    }
+    expect(gedreht, alle.toSet());
+    expect(bilder, alle.length);
     s.vergiss();
     expect(aufnahme(), alle.toSet());
     s.vergiss();
