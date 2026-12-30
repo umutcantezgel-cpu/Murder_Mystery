@@ -23117,6 +23117,34 @@ class LEn extends L {
       'It’s stuck. The dots on the handle are different.';
 
   @override
+  String get handgriff_klappbuch_auftrag =>
+      'Turn the strips until the whole figure fits.';
+
+  @override
+  String get handgriff_klappbuch_wer => 'WHO';
+
+  @override
+  String get handgriff_klappbuch_als => 'AS WHAT';
+
+  @override
+  String get handgriff_klappbuch_tut => 'DOES WHAT';
+
+  @override
+  String get handgriff_klappbuch_hilfe => 'Pull each strip aside on its own.';
+
+  @override
+  String get handgriff_klappbuch_klammer =>
+      'Does the whole figure fit? Then it’s time for the peg.';
+
+  @override
+  String get handgriff_klappbuch_zwei =>
+      'Two of the parts belong together. The third doesn’t yet.';
+
+  @override
+  String get handgriff_klappbuch_keins =>
+      'Nothing here goes together yet. It’s funny, though.';
+
+  @override
   String get handgriff_entlasten_auftrag =>
       'Take the weight out of every suspicion.';
 

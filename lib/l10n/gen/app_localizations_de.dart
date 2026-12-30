@@ -23188,6 +23188,35 @@ class LDe extends L {
       'Er klemmt. Die Punkte auf dem Griff sind andere.';
 
   @override
+  String get handgriff_klappbuch_auftrag =>
+      'Blättere, bis alles an der Figur stimmt.';
+
+  @override
+  String get handgriff_klappbuch_wer => 'WER';
+
+  @override
+  String get handgriff_klappbuch_als => 'ALS WAS';
+
+  @override
+  String get handgriff_klappbuch_tut => 'TUT WAS';
+
+  @override
+  String get handgriff_klappbuch_hilfe =>
+      'Zieh jeden Streifen für sich zur Seite.';
+
+  @override
+  String get handgriff_klappbuch_klammer =>
+      'Passt die ganze Figur? Dann kommt die Klammer dran.';
+
+  @override
+  String get handgriff_klappbuch_zwei =>
+      'Zwei Teile gehören zusammen. Das dritte noch nicht.';
+
+  @override
+  String get handgriff_klappbuch_keins =>
+      'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.';
+
+  @override
   String get handgriff_entlasten_auftrag => 'Nimm jedem Verdacht sein Gewicht.';
 
   @override

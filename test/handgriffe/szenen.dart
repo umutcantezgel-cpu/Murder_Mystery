@@ -1308,6 +1308,21 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const klappbuchSzene = <String, Object?>{
+  'handgriff': 'klappbuch',
+  'id': 'klappbuch',
+  'titel': 'Wer steckt worunter?',
+  'figuren': [
+    {'id': 'sacht', 'kleid': 'eule', 'beine': 'luke', 'name': 'Frau Sacht', 'dazu': 'die Souffleuse', 'als': 'Die Eule', 'tut': 'Sagt fremde Sätze zu Ende.', 'text': 'Die kennt jeden Satz.', 'wer': 'milo'},
+    {'id': 'krall', 'kleid': 'schneemann', 'beine': 'schnee', 'name': 'Herr Krall', 'dazu': 'von der Bühnentechnik', 'als': 'Der Schneemann', 'tut': 'Kennt Schnee nach Nummern.'},
+    {'id': 'kubin', 'kleid': 'anzug', 'beine': 'heizung', 'name': 'Herr Kubin', 'dazu': 'der Hausmeister', 'als': 'Der Herr mit dem Scheitel', 'tut': 'Sagt erst Nein und klopft den Heizkörper ab.'},
+    {'id': 'petersen', 'kleid': 'overall', 'beine': 'gong', 'name': 'Herr Petersen', 'dazu': 'erster Stock links', 'als': 'Der Mann im Overall', 'tut': 'Entschuldigt sich bei einem Gong.'},
+  ],
+  'irrt': [
+    {'kopf': 'kubin', 'kleid': 'petersen', 'text': 'Der Hausmeister als Hausmeister?', 'wer': 'milo'},
+  ],
+};
+
 const entlastenSzene = <String, Object?>{
   'handgriff': 'entlasten',
   'id': 'entlasten',
