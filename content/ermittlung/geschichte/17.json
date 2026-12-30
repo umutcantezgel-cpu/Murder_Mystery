@@ -3279,11 +3279,9 @@
   },
   {
    "id": "r_oel17",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Womit ölt wer?",
-   "text": [
-    "Sechs Gerüche. Fünf stehen auf dem Tisch, der sechste ist an deinem Finger."
-   ],
+   "text": [],
    "hilfen": [
     "Der Koch nimmt, was er in der Küche hat. Der Imker auch, sozusagen.",
     "Bei Hilde hilft die Katze."
@@ -3291,22 +3289,115 @@
    "geloest": [
     "Die Zitrone bleibt übrig. „So was nimmt man für Angelrollen“, sagt Walter langsam. „Damit der Fisch das Öl nicht riecht.“ Alle sehen zum Teich."
    ],
-   "links": [
-    "Rosen",
-    "Olive",
-    "Omas Schublade",
-    "Butter und Katze",
-    "Honig",
-    "Zitrone"
-   ],
-   "rechts": [
-    "Gisela, damit man die Tür so gern öffnet",
-    "Hannes, für alles",
-    "Walter, Nähmaschinenöl",
-    "Hilde, mit Hilfe",
-    "Tarek, es klingt wärmer",
-    "Einer, der nicht am Tisch sitzt"
-   ]
+   "szene": {
+    "titel": "Womit ölt wer?",
+    "auftrag": "Riech daran. Wer hat was mitgebracht?",
+    "handgriff": "verteilen",
+    "ort": "garten",
+    "tisch": "9A7B56",
+    "anfang": "Fünf Gerüche stehen auf dem Tisch. Der sechste steckt in deinem Taschentuch.",
+    "leute": [
+     {
+      "wer": "hannes",
+      "name": "Hannes",
+      "dank": "Das kommt jetzt auf die Tomaten. Setz dich.",
+      "vor": "Eins für alles. Pfanne, Klappe, Suppe.",
+      "nein": "Damit brate ich nichts."
+     },
+     {
+      "wer": "hilde",
+      "name": "Hilde",
+      "dank": "Da ist ein Haar drin. Dann ist es meins.",
+      "vor": "Ich nehme, was auf dem Tisch steht. Den Rest macht die Katze.",
+      "nein": "Riechen kann ich noch gut, Kindchen. Das ist nicht meins."
+     },
+     {
+      "wer": "tarek",
+      "name": "Tarek",
+      "dank": "Damit summt die Tür ein bisschen. In Dur.",
+      "vor": "Meins kommt aus den Kästen dahinten. Es klingt wärmer.",
+      "nein": "Das klingt nach einer anderen Tür."
+     },
+     {
+      "wer": "gisela",
+      "name": "Gisela",
+      "dank": "Einmal tief einatmen. Das reicht für den ganzen Tag.",
+      "vor": "Geholfen hat meins noch nie. Man öffnet nur so gern.",
+      "nein": "Das kommt mir an kein Scharnier."
+     },
+     {
+      "wer": "walter",
+      "name": "Walter",
+      "dank": "Genau so roch Omas Schublade. Knöpfe, Garn und ein Bonbon für später.",
+      "vor": "Meins ist eigentlich für die Nähmaschine.",
+      "nein": "Nee. Das ist falsch zugestellt."
+     },
+     {
+      "wer": "niemand",
+      "name": "Leerer Platz",
+      "dank": "Hier sitzt niemand. Und genau der war es.",
+      "vor": "Fünf sind da. Einer aus dem Verein fehlt beim Frühstück.",
+      "nein": "Der Stuhl riecht nach gar nichts.",
+      "stuhl": true
+     }
+    ],
+    "dinge": [
+     {
+      "bild": "oelflasche",
+      "wem": "hannes",
+      "name": "Olive",
+      "drin": [
+       "olive"
+      ],
+      "farbe": "C9B23A"
+     },
+     {
+      "bild": "oelflasche",
+      "wem": "walter",
+      "name": "Omas Schublade",
+      "drin": [
+       "garnrolle"
+      ],
+      "farbe": "E3D9A0"
+     },
+     {
+      "bild": "oeltuch",
+      "wem": "niemand",
+      "name": "Zitrone",
+      "drin": [
+       "zitrone"
+      ]
+     },
+     {
+      "bild": "oelflasche",
+      "wem": "gisela",
+      "name": "Rosen",
+      "drin": [
+       "rose"
+      ],
+      "farbe": "E9A7B0"
+     },
+     {
+      "bild": "oelflasche",
+      "wem": "hilde",
+      "name": "Butter und Katze",
+      "drin": [
+       "butterstueck"
+      ],
+      "farbe": "F2DC83"
+     },
+     {
+      "bild": "oelflasche",
+      "wem": "tarek",
+      "name": "Honig",
+      "drin": [
+       "honigglas"
+      ],
+      "farbe": "D98A1E"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_ruediger17",

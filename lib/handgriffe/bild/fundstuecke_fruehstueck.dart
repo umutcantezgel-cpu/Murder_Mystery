@@ -100,6 +100,16 @@ final Map<String, Fundstueck> _fruehstueck = {
     s.kreis(const Offset(-2.6, 0.7), 0.5, const Color(0xFF22323A));
     s.kreis(const Offset(-2.75, 0.55), 0.18, const Color(0x66FFFFFF));
   }, deckt: true),
+  // Schwarzer Kaffee in einer Tasse ohne Schnörkel.
+  'kaffeetasse': Fundstueck(9, 6.4, (s) {
+    final f = s.wahl(const Color(0xFF7A2F2A));
+    s.koerper(ovalPfad(const Offset(0, 2.6), 9, 1.1), ton(f, 0.05), h: 0.3);
+    s.linie(Path()..moveTo(2.4, -1.6)..lineTo(4.3, -1.5)..quadraticBezierTo(4.4, 1, 2.3, 1.1), ton(f, -0.2), 0.62);
+    s.koerper(Path()..moveTo(-2.9, -2.6)..lineTo(-2.5, 1.7)..quadraticBezierTo(-2.4, 2.5, -1.6, 2.5)..lineTo(1.6, 2.5)..quadraticBezierTo(2.4, 2.5, 2.5, 1.7)..lineTo(2.9, -2.6)..close(), f, h: 0.4, glanz: 0.35);
+    s.koerper(ovalPfad(const Offset(0, -2.6), 5.8, 1.2), ton(f, 0.25), h: 0);
+    s.koerper(ovalPfad(const Offset(0, -2.5), 5, 0.85), const Color(0xFF1E120B), h: 0, glanz: 0.3, kante: 0.1);
+    s.hauch(const Offset(-1.6, -0.2), 0.8, const Color(0x55FFFFFF));
+  }),
   // Eine gefaltete Zeitung mit einem Pferd darauf.
   'rennzeitung': Fundstueck(11, 7, (s) {
     s.papier(gedreht(eckPfad(Offset.zero, 10.4, 6.2, 0.1), -0.05), const Color(0xFFEFE3C6), h: 0.35);
@@ -149,6 +159,43 @@ final Map<String, Fundstueck> _fruehstueck = {
     s.linie(Path()..moveTo(1.6, -2.2)..quadraticBezierTo(3.4, -1, 3, 1)..moveTo(1.6, -2.2)..quadraticBezierTo(2, -0.6, 1.5, 0.6), _gold, 0.3);
     s.kreis(const Offset(3, 1.2), 0.45, _gold);
     s.kreis(const Offset(1.5, 0.8), 0.45, _gold);
+  }, deckt: true),
+  // Ein bauchiges Fläschchen Öl mit Korken.
+  'oelflasche': Fundstueck(9, 12, (s) {
+    final f = s.wahl(const Color(0xFFD9A93A));
+    final leib = Path()
+      ..moveTo(-1.1, -4.2)
+      ..lineTo(-1.1, -2.4)
+      ..cubicTo(-4.2, -1.4, -4.4, 0.6, -4.2, 4.4)
+      ..quadraticBezierTo(-4.2, 5.6, -3, 5.6)
+      ..lineTo(3, 5.6)
+      ..quadraticBezierTo(4.2, 5.6, 4.2, 4.4)
+      ..cubicTo(4.4, 0.6, 4.2, -1.4, 1.1, -2.4)
+      ..lineTo(1.1, -4.2)
+      ..close();
+    s.koerper(eckPfad(const Offset(0, -4.9), 1.9, 2, 0.3), const Color(0xFFB98F5E), h: 0.3);
+    s.glas(leib, const Color(0xFFDDE8E4), h: 0.5, dichte: 0.55);
+    s.c
+      ..save()
+      ..clipPath(leib);
+    s.koerper(Path()..moveTo(-5, 0.2)..quadraticBezierTo(0, 0.9, 5, 0.2)..lineTo(5, 6)..lineTo(-5, 6)..close(), f, h: 0, glanz: 0.4, tief: 0.3);
+    s.koerper(ovalPfad(const Offset(0, 0.4), 8.2, 0.9), ton(f, 0.3), h: 0, kante: 0.06);
+    s.c.restore();
+    s.metall(eckPfad(const Offset(0, -4.1), 2.7, 0.7, 0.3), const Color(0xFFDDE8E4), h: 0.2);
+    s.papier(eckPfad(const Offset(0.4, 3), 4, 2.6, 0.2), _papierton, h: 0.1, fasern: 14);
+    s.schrift(const Rect.fromLTRB(-1.2, 2.3, 2, 3.8), 2, _druck, breite: 0.14);
+    s.linie(Path()..moveTo(-3.3, 0)..quadraticBezierTo(-3.5, 2, -3.3, 4.4), const Color(0xAAFFFFFF), 0.45);
+  }, deckt: true),
+  // Ein Taschentuch mit einem gelben Tropfen darin.
+  'oeltuch': Fundstueck(12, 10, (s) {
+    final f = s.wahl(const Color(0xFFF0EEE6));
+    s.koerper(Path()..moveTo(-5.4, -1.6)..lineTo(-1.6, -4)..lineTo(4.4, -3.2)..lineTo(5.6, 1.4)..lineTo(2, 4.6)..lineTo(-4, 3.8)..close(), f, h: 0.5, tief: 0.2);
+    for (final (a, b) in const [(Offset(-5.4, -1.6), Offset(1, 0.4)), (Offset(4.4, -3.2), Offset(-1, 1)), (Offset(-4, 3.8), Offset(0.4, -0.2)), (Offset(5.6, 1.4), Offset(0.6, 0.6))]) {
+      s.linie(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo((a.dx + b.dx) / 2 + 0.5, (a.dy + b.dy) / 2 - 0.4, b.dx, b.dy), ton(f, -0.25).withValues(alpha: 0.7), 0.3);
+    }
+    s.linie(Path()..moveTo(-4.7, -1.4)..lineTo(-1.4, -3.4)..lineTo(3.9, -2.7), const Color(0xAA5A7A9A), 0.22);
+    s.koerper(s.klecks(const Offset(0.4, 0.4), 2, 1.6), const Color(0xCCF0D048), h: 0, kante: 0);
+    s.hauch(const Offset(0, 0), 0.9, const Color(0x99FFF6B0));
   }, deckt: true),
   // Zwei Oliven am Zweig.
   'olive': Fundstueck(9, 8, (s) {

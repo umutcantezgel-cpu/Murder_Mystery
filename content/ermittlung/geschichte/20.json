@@ -3919,11 +3919,9 @@
  "raetsel": [
   {
    "id": "r_laden20",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Es lag einfach bei den Leuten",
-   "text": [
-    "Sechs Sachen, und alle haben schon jemanden. Wem gehört was?"
-   ],
+   "text": [],
    "hilfen": [
     "Farbige Folie steckt man vor Lampen.",
     "Die Feder hat einmal im Mai gesungen.",
@@ -3936,22 +3934,100 @@
    "gibt": [
     "m_laden20"
    ],
-   "links": [
-    "Eine Stoppuhr, die Zehntel zählt",
-    "Eine Stimmgabel in einem Samtbeutel",
-    "Ein gelbes Maßband, ganz neu",
-    "Rote Folie, in Quadrate geschnitten",
-    "Eine schwarze Feder in Seidenpapier",
-    "Ein Bleistift, an den Haken nicht abgenutzt"
-   ],
-   "rechts": [
-    "Frau Doktor Pohl",
-    "Herr Böttcher",
-    "Herr Taube",
-    "Maike",
-    "Die Winters",
-    "Herr Kraut"
-   ]
+   "szene": {
+    "titel": "Es lag einfach bei den Leuten",
+    "auftrag": "Sechs Sachen, und alle haben schon jemanden. Wem gehört was?",
+    "handgriff": "verteilen",
+    "ort": "schiff",
+    "preis": true,
+    "tisch": "B9C7CC",
+    "tuch": true,
+    "anfang": "Alle stehen Schlange, und Mimi passt auf die Kasse auf.",
+    "leute": [
+     {
+      "wer": "boettcher",
+      "name": "Herr Böttcher",
+      "dank": "Da ist sie ja! Jetzt stimmt wenigstens der Anfang.",
+      "vor": "Ohne den ersten Ton sind wir fünf Herren mit Halstüchern. Mehr nicht.",
+      "nein": "Dazu fällt mir kein Lied ein. Und das will etwas heißen."
+     },
+     {
+      "wer": "pohl",
+      "name": "Frau Doktor Pohl",
+      "dank": "Mir fehlen vier Zehntel. Die hole ich nach.",
+      "vor": "Ich notiere jede auf die Sekunde. Seit einer Stunde nur noch nach Gefühl.",
+      "nein": "Dafür gibt es Abzug."
+     },
+     {
+      "wer": "maike",
+      "name": "Maike",
+      "dank": "Ah, mein Sonnenuntergang. Den brauch ich noch.",
+      "vor": "Vorhin war mein Licht noch rot. Jetzt ist es nur noch hell.",
+      "nein": "Nee. Das kann ich nicht mal anleuchten."
+     },
+     {
+      "wer": "taube",
+      "name": "Herr Taube",
+      "dank": "Das brauche ich gar nicht. Danke. Geben Sie her.",
+      "vor": "Ich vermisse nichts. Vier Meter zwanzig lang vermisse ich nichts.",
+      "nein": "Schön! Aber das hängt man an keinen Schlüssel."
+     },
+     {
+      "wer": "alma",
+      "name": "Frau Winter",
+      "dank": "Die lag vor unserem Fenster. Sie singt so schön, da darf sie auch einmal haaren.",
+      "vor": "Wir haben nur ein Andenken dabei. An ein Konzert um fünf Uhr früh.",
+      "nein": "Das hat keine Melodie."
+     },
+     {
+      "wer": "kraut",
+      "name": "Herr Kraut",
+      "dank": "Ganz spitz. Leider. Ich habe noch nie etwas abgehakt.",
+      "vor": "Ich wollte gerade etwas abhaken. Zum ersten Mal. Und dann war er weg.",
+      "nein": "Das steht nicht auf meiner Liste. Ein Glück."
+     }
+    ],
+    "dinge": [
+     {
+      "bild": "uhr",
+      "wem": "pohl",
+      "name": "Eine Stoppuhr, die Zehntel zählt",
+      "farbe": "B9BEC4"
+     },
+     {
+      "bild": "samtbeutel",
+      "wem": "boettcher",
+      "name": "Eine Stimmgabel in einem Samtbeutel",
+      "drin": [
+       "stimmgabel"
+      ]
+     },
+     {
+      "bild": "massband",
+      "wem": "taube",
+      "name": "Ein gelbes Maßband, ganz neu"
+     },
+     {
+      "bild": "rotfolie",
+      "wem": "maike",
+      "name": "Rote Folie, in Quadrate geschnitten"
+     },
+     {
+      "bild": "seidenpapier",
+      "wem": "alma",
+      "name": "Eine schwarze Feder in Seidenpapier",
+      "drin": [
+       "feder"
+      ]
+     },
+     {
+      "bild": "bleistift",
+      "wem": "kraut",
+      "name": "Ein Bleistift, an den Haken nicht abgenutzt"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schluessel20",

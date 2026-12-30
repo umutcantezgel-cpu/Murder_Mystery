@@ -94,6 +94,8 @@ const Map<String, String> umrisse = {
   'nagel': '00004000400078007f807fe040e0403000180008000c00040006000200000000',
   'nikolaus': '018007e00ff00ff81ff81ff81ff83ffc3ffe7ffe7ffe7ffe7ffe7ffe7ffe3ffc',
   'oeffner': '0000020002001a003f807ff87ffc7fff7fff7ffe7ff83fc01a00020002000000',
+  'oelflasche': '03c003c007e003c003c0018004005c007ffeffffffffffffffffffff7ffe3ffc',
+  'oeltuch': '000002000ff81ffc3ffc7ffe7ffe7ffe7ffe7fff3fff3ffe3ffc3ff80ff00020',
   'ohrring': '07e01818100810081800000003c01ff87ffe7ffeffff7ffe7ffe1ff807e00000',
   'olive': '1fe03dff7bff001c000e000c04061e171f7b1f7c3ffc3ffc1efc1e7800780000',
   'pailletten': '00001c003e007e007f00ff007f007e387e7c3c7e007e00fe007e007e003c0000',

@@ -70,7 +70,9 @@ class _VerteilenState extends HandgriffZustand<Verteilen> {
 
   LookDef? _look(int i) {
     final j = widget.szene.liste('leute')[i];
-    return j['look'] == null ? widget.leute?.call('${j['wer']}')?.look : LookDef.fromJson((j['look']! as Map).cast<String, dynamic>());
+    final sonst = widget.leute?.call('${j['wer']}')?.look;
+    // Was hier steht, geht vor: Beim Frühstück trägt niemand einen Zylinder.
+    return j['look'] == null ? sonst : LookDef.fromJson({...?sonst?.toJson(), ...(j['look']! as Map).cast<String, dynamic>()});
   }
 
   @override
