@@ -65,7 +65,7 @@ enum Kapitelszene {
 /// Oud, Neon und Sendehaus mit Synthbass. Auf dem Handy klingt überall die erste.
 String _schleichen(String? akte) => switch (akte) {
   _ when _handy => 'schleichen',
-  'schlosskeller' || 'gewoelbe' || 'ravensmoor' => 'schleichen_haus',
+  'schlosskeller' || 'gewoelbe' || 'ravensmoor' || 'maskenball' => 'schleichen_haus',
   'zartbitter' => 'schleichen_schoko',
   'siegel' => 'schleichen_sand',
   'blue_palm' || 'sendeschluss' => 'schleichen_neon',
@@ -75,7 +75,7 @@ String _schleichen(String? akte) => switch (akte) {
 /// Welches Verhör zu welcher Akte klingt: alte Häuser, Bars und Züge, Freunde
 /// und Nachbarn, die Ausgrabung. Ohne Akte das Verhör der großen Geschichte.
 String _verhoer(String? akte) => switch (akte) {
-  'gewoelbe' || 'ravensmoor' => 'verhoer_schloss',
+  'gewoelbe' || 'ravensmoor' || 'maskenball' => 'verhoer_schloss',
   'nachtexpress' || 'blue_palm' || 'sendeschluss' => 'verhoer_nacht',
   'schlosskeller' || 'abendfrieden' || 'zartbitter' => 'verhoer_garten',
   'siegel' => 'verhoer_siegel',
@@ -356,13 +356,13 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
   // Ein Ball. Unter der Bühne wird es leise, und der König bekommt die Stille,
   // um die er zwanzig Jahre gebeten hat.
   'geschichte_14': [
-    (null, ['maskenball', 'kammerspiele']),
+    (null, ['bis_mitternacht', 'kammerspiele']),
     ('ereignis:zehn14', ['kammerspiele', 'detektei_spur']),
     ('ereignis:offen14', ['nachdenken', 'kammerspiele']),
     ('ereignis:liest14', ['danach', 'nachdenken']),
     ('ereignis:koenig14', []),
     ('ereignis:maskeab14', ['danach']),
-    ('ereignis:mitternacht14', ['maskenball', 'danach']),
+    ('ereignis:mitternacht14', ['bis_mitternacht', 'danach']),
   ],
   // Erst tropft jede Rinne für sich. Vor dem Milchglas hört man nur noch sie,
   // und dann sagt jemand Guten Morgen.
@@ -956,7 +956,7 @@ const Map<String, String> schauplatz = {
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'geschichte_22': 'alle_zehn', 'geschichte_23': 'angekommen', 'geschichte_24': 'zwoelf_karten', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht', 'zartbitter_09': 'zart_stunde'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'bis_mitternacht', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'geschichte_22': 'alle_zehn', 'geschichte_23': 'angekommen', 'geschichte_24': 'zwoelf_karten', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht', 'zartbitter_09': 'zart_stunde'};
 
 /// Vor Gericht: Durchs Fenster kommt je Saal etwas anderes (`Saalart`), und die zweite Spur zählt,
 /// wie viele Stühle noch leer sind.

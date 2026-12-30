@@ -113,6 +113,7 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 | `musik_abendfrieden` | Ruheprobe | a-Moll | Akte Mord im Abendfrieden |
 | `musik_siegel` | Tal des Mondes | b-Moll | Akte Das rote Siegel |
 | `musik_zartbitter` | Vierhundert Nikoläuse | D-Dur und h-Moll | Akte Zartbitter 1908 |
+| `musik_maskenball` | Zwanzig Minuten Sonne | g-Moll und G-Dur | Akte Letzter Tanz 1764 |
 | `musik_anklage` | Anklage | d-Moll | Anklage |
 | `musik_finale` | Finale | d-Moll | Finale |
 | `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |
@@ -125,18 +126,18 @@ je später der Abend und je wichtiger die Entscheidung ist.
 Zu jeder Akte gehört außerdem eine ruhige Fassung `musik_<akte>_ruhig` für die
 Gesprächsrunden, in der Plattenkiste die B-Seite: Spieluhr im Dunkeln, Am
 erloschenen Kamin, Das Haus schläft, „Barwagen, drei Uhr“, Stromausfall, Leeres
-Studio, Letzte Lampions, Glut, Zwei Löffel Zucker. Sie nimmt Harmonien und Melodien aus dem Stück
+Studio, Letzte Lampions, Glut, Zwei Löffel Zucker, „Wer tanzt da?“. Sie nimmt Harmonien und Melodien aus dem Stück
 der Akte (`stuecke/ruhig.dart`).
 
 In den langen Kapiteln kommt ein drittes Stück dazu, `musik_<akte>_spur`, Musik
 zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
 Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
-Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“, Krümel auf Marmor (`stuecke/spur.dart`).
+Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“, Krümel auf Marmor, Auf Strümpfen über Marmor (`stuecke/spur.dart`).
 
 Am PC und im Browser wechselt sich noch ein viertes Stück ab,
 `musik_<akte>_nacht` im Ordner `nacht/`: Kerzenreste, Schnee auf den Zinnen, Der
 Morgen nach dem Sturm, Alle schlafen, „Vier Uhr zehn“, Testbild, Nach zehn, Unter
-dem Sand, „Vier Uhr früh, minus drei Grad“. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
+dem Sand, „Vier Uhr früh, minus drei Grad“, Vierte Stufe. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
 `detektei_spur` (Siebenunddreißig Stufen); in beiden steckt das Pausenzeichen der
 Tannenhöhe, C A F E (`stuecke/nacht.dart`).
 
@@ -289,7 +290,7 @@ eigenem Platz im Raum. Gesungen wird nur das eigene Lied „Frag mich nicht“.
 
 ## Das zweite Buch
 
-`stuecke/fruehling.dart`: `zwei_stuehle` (Zwei Stühle), `maskenball` (Bis Mitternacht) und `tauwetter`
+`stuecke/fruehling.dart`: `zwei_stuehle` (Zwei Stühle), `bis_mitternacht` (Bis Mitternacht) und `tauwetter`
 (Guten Morgen, Frau Zumbusch), alle nur auf PC und Web. `zwei_stuehle` spielt das Volkslied „Alle Vögel
 sind schon da“: Die Weise stammt aus dem 18. Jahrhundert, der Text von Hoffmann von Fallersleben
 (gestorben 1874), beides ist gemeinfrei. Der Satz und alles andere ist für dieses Spiel geschrieben.
@@ -505,6 +506,12 @@ ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein H�
 `quelle_torwerk` und `quelle_druckmesser`. Den Walzer des Schokoladenmeisters summt eine errechnete Stimme (`LinienArt.summen`).
 `musik/schokohaus.dart`: dieselbe Fabrik zu fünf Tageszeiten, ebenfalls gerechnet: `atmo_schokotag`, `atmo_schokonacht`, `atmo_schokonebel`,
 `atmo_schokofrueh` (auch die Kinder vor dem Tor sind gerechnet, niemand wurde aufgenommen) und `atmo_schokokalt`.
+
+`musik/palazzo.dart`: Venedig bei Hochwasser aus „Letzter Tanz 1764“, alles gerechnet: `atmo_palazzo` (das Haus am Abend), `atmo_kanal` (Hof, Halle, Steg),
+`atmo_hochwasser` (ab der dritten Runde), dazu `quelle_walze` (die Spieluhr nach ihren zwanzig Minuten), `quelle_pfau`, `quelle_gondel` und
+`quelle_wassertor`. Aus der Ferne rufen `fern_pfau` und `fern_gondel` (`musik/ferne.dart`); auch der Gondoliere ist gerechnet.
+Das Menuett der Spieluhr (`stuecke/maskenball.dart`) ist eine eigene Komposition, kein Stück aus dem 18. Jahrhundert.
+
 `musik/stuecke/schokolade.dart`: eigene Kompositionen für die lange Ermittlung, mit zweiter Spur: `verhoer_ferdinand` („Mund auf, bitte!“, D-Dur),
 `verhoer_rosalie` („Eine Hand auf der Klinke“, F-Dur), `verhoer_florentin` („Nur Anschlusszüge“, C-Dur), `verhoer_valentin` („Eins, zwei, drei“,
 D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` („Muss heizen“, d-Moll). Dazu `zart_runde` („Filzschuhe“, B-Dur) und

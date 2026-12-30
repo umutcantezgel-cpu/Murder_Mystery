@@ -2,6 +2,7 @@ import '../grund.dart';
 import '../instrumente.dart';
 import '../partitur.dart';
 import '../pult.dart';
+import 'maskenball.dart';
 import 'zartbitter.dart';
 
 // Vierte Stücke der Akten und zwei weitere für die Detektei. In den langen
@@ -276,5 +277,27 @@ Partitur zartbitterNacht() {
   p.stimme('streicher', klang: gedaempfteStreicher, pegel: -31, hall: 0.4, lage: 0.05)
     ..begleite(akkA, const ['0:2.9'], v: 0.34)
     ..begleite(akkB, const ['0:2.9'], takt: 17, v: 0.4);
+  return p;
+}
+
+/// Letzter Tanz 1764 „Vierte Stufe“ in g-Moll und G-Dur: Das Wasser steht auf der Treppe und wartet. Eine Mandoline spielt,
+/// was der Spieluhr noch eingefallen wäre, wenn sie mehr als zwanzig Minuten hätte.
+Partitur maskenballNacht() {
+  final p = Partitur(tempo: 72, zaehler: 3, takte: 32, raum: Raum.saal, samen: 621, glanz: 1.5);
+  const akkA = 'G2+D3+Bb3 F#2+D3+A3 C3+G3+Eb4 D3+A3+F#4 G2+D3+Bb3 F2+C3+A3 Bb2+F3+D4 Bb2+F3+D4 Bb2+F3+D4 C3+G3+Eb4 D3+C4+F#4 G2+D3+Bb3 Eb3+Bb3+G4 C3+A3+Eb4 D3+D4+F#4 G2+D3+Bb3';
+  const akkB = 'G2+D3+B3 D3+A3+F#4 C3+G3+E4 G2+D3+B3 A2+E3+C4 E3+B3+G4 D3+A3+F#4 G2+D3+B3 E3+B3+G4 D3+A3+F#4 C3+G3+E4 G2+D3+B3 C3+G3+Eb4 G2+D3+Bb3 D3+C4+F#4 G2+D3+Bb3';
+  p.stimme('harfe', klang: harfe, pegel: -26, hall: 0.36, lage: -0.25, locker: 0.014)
+    ..zerlege(akkA, '012121', v: 0.4, halten: 2)
+    ..zerlege(akkB, '012121', takt: 17, v: 0.4, halten: 2);
+  p.stimme('mandoline', klang: mandoline, pegel: -25, hall: 0.4, lage: 0.22, locker: 0.02)
+    ..spiele(maskeMenuett, v: 0.46)
+    ..spiele('r:3 | r:2 D5:.5 F#5:.5 | E5:2 r:1 | r:3 | r:2 E5:.5 A5:.5 | G5:2 r:1 | r:3 | r:1 D5:.5 G5:.5 B5:1 | r:3 | r:2 F#5:.5 D5:.5 | E5:2 r:1 | r:3 | r:1 C5:.5 Eb5:.5 G5:1 | Bb4:2 r:1 | F#5:.5 Eb5:.5 C5:1 A4:1 | G4:2.6 r:.4 |', takt: 17, v: 0.4);
+  p.stimme('cello', linie: LinienArt.cello, pegel: -25.5, hall: 0.46, lage: -0.3, locker: 0.03)
+      .spiele('B3:1 D4:1 G4:1 | F#4:2 D4:1 | E4:2 C4:1 | D4:2.6 r:.4 | C4:1 E4:1 A4:1 | G4:2 E4:1 | F#4:2 A3:1 | B3:2.6 r:.4 | B4:2 G4:1 | A4:1 F#4:1 D4:1 | G4:2 E4:1 | D4:2.6 r:.4 | Eb4:2 C4:1 | D4:2 Bb3:1 | A3:2 F#3:1 | G3:2.6 r:.4 |', takt: 17, v: 0.5);
+  p.stimme('spieluhr', klang: spieluhr, pegel: -31, hall: 0.5, lage: 0.4, locker: 0.02).spiele('r:3 | r:3 | r:3 | r:2 A6:.5 F#6:.5 | r:3 | r:3 | r:3 | r:2 F6:.5 D6:.5 | r:3 | r:3 | r:3 | r:2 D6:.5 Bb5:.5 | r:3 | r:3 | r:3 | r:2 G6:.5 D6:.5 |', v: 0.36);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -31, hall: 0.42, lage: 0.05)
+    ..begleite(akkA.replaceFirst('D3+D4+F#4', 'D3+D4'), const ['0:2.9'], v: 0.34, um: 12)
+    ..begleite(akkB, const ['0:2.9'], takt: 17, v: 0.4, um: 12);
+  p.stimme('kirche', klang: glockeRohr, pegel: -33, hall: 0.6, lage: -0.6).spiele('D4:3@.5 | r:45 | D4:3@.5 |');
   return p;
 }

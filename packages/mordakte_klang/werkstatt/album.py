@@ -33,6 +33,7 @@ LISTEN = {1: [
     ('abendfrieden', 'Ruheprobe', 'atmo_garten'),
     ('siegel', 'Tal des Mondes', 'atmo_wueste'),
     ('zartbitter', 'Vierhundert Nikoläuse', 'atmo_schokolade'),
+    ('maskenball', 'Zwanzig Minuten Sonne', 'atmo_palazzo'),
     ('anklage', 'Anklage', None),
     ('finale', 'Finale', None),
     ('aufloesung', 'Der Regen lässt nach', 'atmo_regen'),
@@ -47,6 +48,7 @@ LISTEN = {1: [
     ('abendfrieden_ruhig', 'Letzte Lampions', 'atmo_garten'),
     ('siegel_ruhig', 'Glut', 'atmo_wueste'),
     ('zartbitter_ruhig', 'Zwei Löffel Zucker', 'atmo_schokolade'),
+    ('maskenball_ruhig', 'Wer tanzt da?', 'atmo_palazzo'),
 ], 2: [
     ('geschichte', 'Die andere Hälfte', 'atmo_buero'),
     ('archiv', 'Fünf Dienstbücher', None),
@@ -70,7 +72,7 @@ LISTEN = {1: [
     ('danach', 'Danach', 'atmo_morgen'),
 ], 3: [
     ('zwei_stuehle', 'Zwei Stühle', None),
-    ('maskenball', 'Bis Mitternacht', None),
+    ('bis_mitternacht', 'Bis Mitternacht', None),
     ('tauwetter', 'Guten Morgen, Frau Zumbusch', 'atmo_morgen'),
     ('fruehstueck', 'Frühstück auf dem Wasser', None),
     ('atempause', 'Luft holen', None),
