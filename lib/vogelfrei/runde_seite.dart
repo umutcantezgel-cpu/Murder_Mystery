@@ -16,13 +16,16 @@ import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../ermittlung/gemeinsam/reihum.dart';
 import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
+import '../grosse_buehne/saalseiten.dart';
 import '../klang/durchsage.dart';
 import '../klang/klang.dart';
 import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import 'brett.dart' show Reiseplan;
 import 'flucht.dart';
+import 'gross.dart';
 import 'klaenge.dart';
 import 'rueckblick.dart';
 import 'spieltisch.dart';
@@ -106,6 +109,33 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
   (int, int)? _uebernommen;
   Timer? _uhr;
 
+  Fluchtvorrat get vorrat => _v!;
+
+  /// Läuft schon der Rückblick?
+  bool get film => _film;
+
+  /// Wohin die Polizei gerade überlegt zu fahren. Das sehen alle außer der Elster, und die Bühne.
+  Map<int, Reiseplan> plaene = {};
+
+  void _plane(int figur, Reiseplan? plan) {
+    runde.winke(['plant', tisch.schritt, figur, plan?.stadt, plan?.ueber]);
+    _merkePlan(figur, plan);
+  }
+
+  void _merkePlan(int figur, Reiseplan? plan) => setState(() => plaene = {for (final e in plaene.entries) if (e.key != figur) e.key: e.value, figur: ?plan});
+
+  @override
+  void wink(String von, List<Object?> was) {
+    if (was case ['plant', final int schritt, final int figur, final String? stadt, final String? ueber] when schritt == tisch.schritt && tisch.phase == Fluchtphase.polizei) {
+      // Jede Person plant nur mit den eigenen Figuren. Die Elster hat keine und behält ihre Wege für sich.
+      final platz = tisch.platz(von);
+      if (platz == null || platz == tisch.elster || !tisch.figurenVon(platz).contains(figur)) return;
+      final lage = tisch.netz.lage;
+      if (stadt == null) return _merkePlan(figur, null);
+      if (lage.containsKey(stadt) && (ueber == null || ueber.isEmpty || lage.containsKey(ueber))) _merkePlan(figur, (stadt: stadt, ueber: ueber ?? ''));
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -143,33 +173,33 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
   @override
   void geaendert(Object? vorher) {
     if (vorher == stelle()) return;
-    final klang = Klang.instanz, t = tisch;
+    final t = tisch, klang = schautHoch ? null : Klang.instanz;
     final (int spiel, Fluchtphase phase, int _, int fluchten, int gefahren, int gekonnt) = vorher! as (int, Fluchtphase, int, int, int, int);
     _gib();
     if (spiel != t.spiel) {
       _stelltAuf = _film = false;
       _uhr?.cancel();
-      klang.spiele('karte', laut: 0.7);
+      klang?.spiele('karte', laut: 0.7);
     } else if (t.phase == Fluchtphase.ende && phase != Fluchtphase.ende) {
       final e = t.elsterSiegt;
-      klang.spiele(e ? 'pech' : 'erfolg', laut: 0.8);
-      _uhr = Timer(const Duration(milliseconds: 1600), () => mounted ? setState(() => _film = true) : null);
+      klang?.spiele(e ? 'pech' : 'erfolg', laut: 0.8);
+      _uhr = Timer(Duration(milliseconds: runde.buehne ? 4200 : 1600), () => mounted ? setState(() => _film = true) : null);
       // Wer gewonnen hat, steht vorn.
       final reihe = [if (e) t.elster, ...t.polizei, if (!e) t.elster];
       insBuch([for (final i in reihe) t.leute[i]], sieger: e ? const [0] : [for (var n = 0; n < t.polizei.length; n++) n]);
     } else if (t.entwischt != fluchten) {
-      klang.spiele('vogel_entwischt', laut: 0.9);
-    } else if (klingtNachKoennen(t, {for (var f = 0; f < t.steht.length; f++) if (gekonnt & 1 << f != 0) f})) {
+      klang?.spiele('vogel_entwischt', laut: 0.9);
+    } else if (schautHoch || klingtNachKoennen(t, {for (var f = 0; f < t.steht.length; f++) if (gekonnt & 1 << f != 0) f})) {
       // Das hört man schon.
     } else if (t.gefahren.length > gefahren) {
-      klang.spiele('rasten', laut: 0.45);
+      klang?.spiele('rasten', laut: 0.45);
     }
     final n = t.nacht / t.plan.naechte, b = t.gemeldeteBeute / t.plan.beute;
     Musikregie.instanz.spieldruck(t.laeuft ? (0.15 + 0.5 * math.max(n, b)).clamp(0.0, 1.0) : 0);
   }
 
   @override
-  void neuerSchritt() {}
+  void neuerSchritt() => plaene = {};
 
   void los() {
     final w = math.Random(widget.saat), n = tisch.sitze.length;
@@ -196,6 +226,7 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
   @override
   Widget build(BuildContext context) {
     if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Vogelsaal(this));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -204,7 +235,8 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
     if (t.andereFassung) return meldung(context, titel: l.vog_titel, text: l.alibi_fassung, zeichen: Icons.system_update_rounded);
     if (t.ruht) return meldung(context, titel: l.alibi_ruht, text: l.vog_ruht_text, zeichen: Icons.event_seat_rounded);
     if (_verdeckt) return _weiterreichen(context);
-    if (t.phase == Fluchtphase.ende && _film) return _ende(context);
+    if (t.phase == Fluchtphase.ende && schautHoch) return _endeAmHandy(context);
+    if (t.phase == Fluchtphase.ende && _film) return rueckblick(context);
     final elster = t.phase == Fluchtphase.elster && runde.einGeraet || !runde.einGeraet && ich == t.elster;
     final name = t.leute[t.elster].$2;
     return Spieltisch(
@@ -216,6 +248,9 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
       onZug: (was) => ziehFrei(was),
       onZu: raus,
       liest: runde.einGeraet,
+      zeitungOben: schautHoch,
+      plaene: plaene,
+      onPlan: _plane,
       notizbuch: _notizbuch,
       wartet: !t.laeuft
           ? ausgangstitel(l, t)
@@ -266,11 +301,35 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
     );
   }
 
-  Widget _ende(BuildContext context) {
+  /// Der Film läuft auf der Bühne. Hier steht, wie es für einen selbst ausging.
+  Widget _endeAmHandy(BuildContext context) {
+    final l = L.of(context), t = tisch, ich = _ich;
+    return Tischseite(
+      key: ValueKey('vogel-ende-${t.spiel}'),
+      marke: l.vog_titel,
+      titel: ausgangstitel(l, t),
+      text: ausgangssatz(l, t, _v!),
+      onZu: raus,
+      kopf: tischkopf(context),
+      knoepfe: [if (fuehrt) MKnopf(key: const ValueKey('vogel-nochmal'), text: l.vog_nochmal, icon: Icons.replay_rounded, gross: true, onPressed: () => setState(() => _stelltAuf = true))],
+      child: Column(
+        children: [
+          const SizedBox(height: MMass.s16),
+          handblick(zeile: ich == null ? null : ((ich == t.elster) == t.elsterSiegt ? l.saal_gewonnen : l.saal_vog_verloren)),
+          pokalzeile,
+          const SizedBox(height: MMass.s24),
+        ],
+      ),
+    );
+  }
+
+  /// [saal]: ohne Knöpfe, für den großen Bildschirm.
+  Widget rueckblick(BuildContext context, {bool saal = false}) {
     final l = L.of(context), t = tisch, s = MSchrift.von(context).text.copyWith(fontSize: MRahmen.doppelseite(context) ? 19 : 16, height: 1.3);
     return Rueckblick(
       vorrat: _v!,
       t: t,
+      saal: saal,
       titel: ausgangstitel(l, t),
       onZu: raus,
       schluss: Column(
@@ -279,7 +338,7 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
           Text(ausgangssatz(l, t, _v!), style: s.copyWith(fontWeight: FontWeight.w700), textAlign: TextAlign.center),
           const SizedBox(height: 8),
           Schlusszahlen(t: t, vorrat: _v!),
-          pokalzeile,
+          if (!saal) pokalzeile,
         ],
       ),
       knoepfe: [if (fuehrt) MKnopf(key: const ValueKey('vogel-nochmal'), text: l.vog_nochmal, icon: Icons.replay_rounded, gross: true, onPressed: () => setState(() => _stelltAuf = true))],

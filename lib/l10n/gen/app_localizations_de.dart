@@ -29478,4 +29478,77 @@ class LDe extends L {
   @override
   String get handgriff_dirigieren_tipp =>
       'Das Blatt, das gerade leuchtet. Das passt zur Frage.';
+
+  @override
+  String saal_vog_nacht(String name) {
+    return '$name zieht heimlich am Handy weiter. Alle anderen raten schon einmal, wohin.';
+  }
+
+  @override
+  String get saal_vog_tag =>
+      'Beratet euch laut. Wer am Handy eine Stadt antippt, zeigt sie hier allen.';
+
+  @override
+  String saal_vog_fast(String stadt) {
+    return 'Um ein Haar in $stadt!';
+  }
+
+  @override
+  String get saal_gewonnen => 'Gewonnen!';
+
+  @override
+  String get saal_vog_verloren =>
+      'Diesmal nicht. Oben läuft der ganze Weg noch einmal.';
+
+  @override
+  String get saal_vog_buch => 'Was man bisher weiß';
+
+  @override
+  String get saal_nicht_gewonnen => 'Diesmal nicht.';
+
+  @override
+  String saal_maul_rolle(String rolle) {
+    return 'Du warst: $rolle.';
+  }
+
+  @override
+  String get saal_maul_rollen =>
+      'Schaut heimlich am Handy nach, wer ihr seid. Das alles gibt es heute Nacht:';
+
+  @override
+  String saal_maul_wahl(String name, int zahl) {
+    return '$name sucht am Handy $zahl Leute aus. Redet mit: Hier seht ihr, an wen gerade gedacht wird.';
+  }
+
+  @override
+  String get saal_maul_abst =>
+      'Stimmt alle am Handy ab. Offen liegt es erst, wenn alle gewählt haben.';
+
+  @override
+  String get saal_maul_daumen => 'Hoch oder runter?';
+
+  @override
+  String get saal_maul_unterwegs =>
+      'In jedem Umschlag steckt saubere Arbeit oder ein Patzer. Seht euch so lange die Gesichter an.';
+
+  @override
+  String saal_maul_umschlag(int da, int alle) {
+    return '$da von $alle Umschlägen sind da';
+  }
+
+  @override
+  String saal_maul_liest(String name) {
+    return 'Nur $name sieht jetzt am Handy, was darauf steht. Fragt danach ruhig nach. Ob die Antwort stimmt, ist eine andere Frage.';
+  }
+
+  @override
+  String saal_maul_anklage(int zahl) {
+    return 'Redet darüber, dann wählt jeder am Handy $zahl Namen. Es zählt, wen die meisten nennen.';
+  }
+
+  @override
+  String get saal_maul_lesen => 'Wer darf ihn ansehen?';
+
+  @override
+  String get vog_fertig_heute => 'Fertig für heute';
 }

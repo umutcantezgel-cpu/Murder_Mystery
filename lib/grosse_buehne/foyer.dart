@@ -98,7 +98,9 @@ class Plakatwand extends StatelessWidget {
     final wuensche = runde.wunschliste, da = runde.anwesend.length, vor = runde.gastgeber ? null : runde.vorhaben;
     return LayoutBuilder(
       builder: (context, box) {
-        const spalten = 4, luecke = 14.0;
+        const luecke = 14.0;
+        // Fünf nebeneinander, wo Platz ist: Dann stehen zehn Plakate in zwei ganzen Reihen.
+        final spalten = spiele.length > 8 && box.maxWidth > 900 ? 5 : 4;
         final reihen = (spiele.length / spalten).ceil(), b = (box.maxWidth - (spalten - 1) * luecke) / spalten, h = math.min(b * 0.86, (box.maxHeight - (reihen - 1) * luecke) / reihen);
         return Wrap(
           spacing: luecke,

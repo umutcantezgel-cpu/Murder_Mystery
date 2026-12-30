@@ -21,12 +21,15 @@ import '../ermittlung/gemeinsam/runde.dart';
 import '../ermittlung/gemeinsam/teile.dart';
 import '../klang/klang.dart';
 import '../klang/regie.dart';
+import '../grosse_buehne/nachlauf.dart';
+import '../grosse_buehne/saalseiten.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../puppenhaus/tage.dart' show Nachtkalender;
 import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import 'bericht.dart';
+import 'gross.dart';
 import 'nachtbild.dart';
 import 'teile.dart';
 import 'tisch.dart';
@@ -106,6 +109,26 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
   bool? _tat;
   bool _sichtbar = false, _gesehen = false, _offen = false;
 
+  /// An wen die Person mit der Lampe gerade denkt. Das sehen alle, damit sie mitreden können.
+  Set<int> vorgemerkt = {};
+
+  Maulwurfvorrat get vorrat => _v!;
+  Einsatzort get ort => _ort;
+  List<Platz> get leute => _leute;
+
+  /// Was die Zentrale gerade sagt.
+  String? get wort => _wort();
+
+  /// Sind alle Umschläge aufgerissen?
+  bool get offen => _offen;
+
+  @override
+  void wink(String von, List<Object?> was) {
+    if (was case ['waehlt', final int schritt, ...final wer] when schritt == tisch.schritt && tisch.platz(von) == tisch.leiter) {
+      setState(() => vorgemerkt = {for (final i in wer) if (i is int && i >= 0 && i < tisch.leute.length) i});
+    }
+  }
+
   /// Wer das gemeinsame Gerät wofür schon übernommen hat.
   (int, Maulwurfphase, String)? _uebernommen;
 
@@ -148,28 +171,28 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
   @override
   void geaendert(Object? vorher) {
     if (vorher == stelle()) return;
-    final klang = Klang.instanz, t = tisch;
+    final t = tisch, klang = schautHoch ? null : Klang.instanz;
     _offen = false;
     _lampeHoltGeraet();
     _graebt();
     switch (t.phase) {
       case Maulwurfphase.rollen:
         _stelltAuf = false;
-        klang.spiele('karte', laut: 0.7);
+        klang?.spiele('karte', laut: 0.7);
       case Maulwurfphase.wahl:
         final ruftAn = t.nacht == 0 && t.versuch == 0;
-        klang.spiele(ruftAn ? 'maul_zentrale' : 'rasten', laut: ruftAn ? 0.8 : 0.6, streuung: 0);
+        klang?.spiele(ruftAn ? 'maul_zentrale' : 'rasten', laut: ruftAn ? 0.8 : 0.6, streuung: 0);
         _sage(_wort(), nach: Duration(milliseconds: ruftAn ? 1500 : 700));
       case Maulwurfphase.einsatz:
-        klang.spiele('regung_stoff', laut: 0.7);
+        klang?.spiele('regung_stoff', laut: 0.7);
       case Maulwurfphase.leser:
-        klang.spiele('schublade', laut: 0.6);
+        klang?.spiele('schublade', laut: 0.6);
         _sage(_wort(), nach: const Duration(milliseconds: 500));
       case Maulwurfphase.anklage || Maulwurfphase.jagd:
-        klang.spiele('glocke', laut: 0.6);
+        klang?.spiele('glocke', laut: 0.6);
         _sage(_wort(), nach: const Duration(milliseconds: 900));
       case Maulwurfphase.ende:
-        klang.spiele(t.laterneSiegt! ? 'erfolg' : 'pech', laut: 0.8);
+        klang?.spiele(t.laterneSiegt! ? 'erfolg' : 'pech', laut: 0.8);
         _sage(_wort(), nach: const Duration(milliseconds: 1600));
         meta.maulwurf.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute), laterne: t.laterneSiegt!);
         // Die Seite, die gewonnen hat, steht vorn.
@@ -199,6 +222,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
   @override
   void neuerSchritt() {
     _auswahl = {};
+    vorgemerkt = {};
     _tat = null;
     _sichtbar = false;
     _gesehen = false;
@@ -265,6 +289,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
   @override
   Widget build(BuildContext context) {
     if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Maulwurfsaal(this));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -281,7 +306,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
       Maulwurfphase.einsatz => t.jetzt.team.contains(_ich) && !t.gemeldet.containsKey(_ich) ? _einsatz(context) : _unterwegs(context),
       Maulwurfphase.ergebnis => _ergebnis(context),
       Maulwurfphase.leser => _leserWaehlen(context),
-      Maulwurfphase.lesen => _ich == t.jetzt.leser ? _lesen(context) : _wartet(context, l.maul_liest(t.leute[t.jetzt.leser!].name), null),
+      Maulwurfphase.lesen => _ich == t.jetzt.leser ? _lesen(context) : _wartet(context, l.maul_liest(t.leute[t.jetzt.leser!].name), null, child: schautHoch ? handblick() : null),
       Maulwurfphase.anklage => _anklagen(context),
       Maulwurfphase.jagd => _jagen(context),
       Maulwurfphase.ende => _ende(context),
@@ -482,6 +507,12 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
     _auswahl.add(i);
   });
 
+  /// Wie [_tippe], nur sehen die anderen gleich, an wen man denkt.
+  void _merkeVor(int i, int hoechstens) {
+    _tippe(i, hoechstens);
+    runde.winke(['waehlt', tisch.schritt, ..._auswahl]);
+  }
+
   Widget _waehlen(BuildContext context) {
     final l = L.of(context), t = tisch, name = t.leute[t.leiter].name, ich = _ich == t.leiter, n = t.gebraucht, fund = Maulwurftisch.fundIn(t.nacht), vorige = t.nacht > 0 ? t.nachtbuch[t.nacht - 1] : null;
     final genug = _auswahl.length == n;
@@ -500,19 +531,21 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
             onPressed: genug ? () => ziehFrei(['team', t.schritt, ..._auswahl.toList()..sort()]) : null,
           ),
       ],
-      child: Column(
+      child: schautHoch && !ich ? Column(children: [handblick(), Rollenliste(leute: t.leute.length, stufe: t.stufe, kurz: true), const SizedBox(height: MMass.s16)]) : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (!schautHoch) ...[
           Laternenreihe(t),
           const SizedBox(height: MMass.s12),
           if (_wort() case final w?) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Zentralenwort(w)),
           _auftrag(context),
+          ],
           if (t.ohneAbstimmung) _hinweis(context, Icons.gavel_rounded, l.maul_gilt_sofort, stark: true),
           if (Maulwurftisch.noetig(t.leute.length, t.nacht) > 1) _hinweis(context, Icons.exposure_plus_2_rounded, l.maul_zwei_patzer, stark: true),
           if (vorige?.leser case final wer? when vorige!.gezeigt.isNotEmpty && t.versuch == 0) _hinweis(context, Icons.forum_rounded, l.maul_hat_gesehen(t.leute[wer].name), stark: true),
           if (fund != null && t.laternen < Maulwurftisch.zumSieg - 1) _hinweis(context, fundzeichen(fund), switch (fund) { Fund.zettel => l.maul_vor_zettel, Fund.foto => l.maul_vor_foto, Fund.kartei => l.maul_vor_kartei }),
           const SizedBox(height: MMass.s16),
-          Kopfwahl(leute: _leute, gewaehlt: _auswahl, marke: _lampenmarke, lampe: t.leiter, darf: t.da, onTipp: ich ? (i) => _tippe(i, n) : null),
+          Kopfwahl(leute: _leute, gewaehlt: ich ? _auswahl : vorgemerkt, marke: _lampenmarke, lampe: t.leiter, darf: t.da, onTipp: ich ? (i) => _merkeVor(i, n) : null),
           const SizedBox(height: MMass.s12),
           Rollenliste(leute: t.leute.length, stufe: t.stufe, kurz: true),
           const SizedBox(height: MMass.s16),
@@ -565,7 +598,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
             child: _mannschaft(context, t.team),
           ),
           const SizedBox(height: MMass.s12),
-          _auftrag(context),
+          if (!schautHoch) _auftrag(context),
           if (ein) ...[
             const SizedBox(height: MMass.s20),
             Kopfwahl(
@@ -589,6 +622,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
 
   Widget _urteil(BuildContext context) {
     final l = L.of(context), t = tisch, v = t.jetzt.vorschlaege.last, fertig = _ich == null || t.gemeldet.containsKey(_ich);
+    if (schautHoch) return _obenGeht(context, 'urteil', l.maul_abst_titel, Daumenschau.dauer(t.leute.length) + const Duration(milliseconds: 4200));
     return _seite(
       context,
       key: ValueKey('maul-urteil-${t.schritt}'),
@@ -666,12 +700,43 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
 
   Widget _unterwegs(BuildContext context) {
     final l = L.of(context);
+    if (schautHoch) return _wartet(context, l.maul_unterwegs, l.maul_unterwegs_text, child: handblick());
     return _wartet(context, l.maul_unterwegs, l.maul_unterwegs_text, child: Column(children: [_auftrag(context, gross: true), const SizedBox(height: MMass.s16), _mannschaft(context, tisch.jetzt.team)]));
+  }
+
+  /// Der letzte Umschlag ist auf: Jetzt wissen es alle.
+  void umschlaegeOffen() {
+    if (_offen || !mounted) return;
+    final gut = tisch.jetzt.geglueckt!, laterne = const ['eins', 'zwei', 'drei'][(tisch.laternen - 1).clamp(0, 2)];
+    Klang.instanz.spiele(gut ? 'maul_laterne_$laterne' : 'maul_huegel', varianten: gut ? 0 : 2, laut: 0.8, streuung: gut ? 0 : 0.04);
+    setState(() => _offen = true);
+    _graebt();
+    _sage(_wort(), nach: Duration(milliseconds: gut ? 1300 : 1700));
+  }
+
+  /// Zum Nachlesen, was noch einmal vorgelesen werden soll, wenn etwas schiefging.
+  String get nachfrage => _v!.nachfragen[(tisch.saat ~/ 7 + tisch.huegel) % _v!.nachfragen.length];
+
+  /// Auf der Bühne wird etwas gezeigt. Danach geht es von selbst weiter, außer jemand hat es eilig.
+  Widget _obenGeht(BuildContext context, String was, String titel, Duration dauer) {
+    final fertig = _ich == null || tisch.gemeldet.containsKey(_ich);
+    void weiter() {
+      if (mounted && _ich != null && !tisch.gemeldet.containsKey(_ich)) zieh('fertig');
+    }
+
+    return _seite(
+      context,
+      key: ValueKey('maul-$was-${tisch.schritt}'),
+      titel: titel,
+      knoepfe: [MKnopf(key: const ValueKey('maul-weiter'), text: L.of(context).alibi_weiter, art: MKnopfArt.zweit, icon: Icons.arrow_forward_rounded, onPressed: fertig ? null : weiter)],
+      child: fertig ? handblick() : Nachlauf(key: ValueKey('maul-lauf-${tisch.schritt}'), dauer: dauer, onUm: weiter, child: handblick()),
+    );
   }
 
   Widget _ergebnis(BuildContext context) {
     final l = L.of(context), t = tisch, n = t.jetzt, o = _ort, gut = n.geglueckt!, s = MSchrift.von(context), breit = MRahmen.doppelseite(context), f = MFarben.von(context);
     final fertig = !runde.einGeraet && (_ich == null || t.gemeldet.containsKey(_ich));
+    if (schautHoch) return _obenGeht(context, 'ergebnis', l.maul_umschlaege, Umschlagreihe.dauer(n.team.length) + const Duration(seconds: 11));
     return _seite(
       context,
       key: ValueKey('maul-ergebnis-${t.schritt}'),
@@ -687,14 +752,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
               zahl: n.team.length,
               patzer: n.patzer,
               sofort: MediaQuery.disableAnimationsOf(context),
-              onOffen: () {
-                if (_offen || !mounted) return;
-                final laterne = const ['eins', 'zwei', 'drei'][(t.laternen - 1).clamp(0, 2)];
-                Klang.instanz.spiele(gut ? 'maul_laterne_$laterne' : 'maul_huegel', varianten: gut ? 0 : 2, laut: 0.8, streuung: gut ? 0 : 0.04);
-                setState(() => _offen = true);
-                _graebt();
-                _sage(_wort(), nach: Duration(milliseconds: gut ? 1300 : 1700));
-              },
+              onOffen: umschlaegeOffen,
             ),
           ),
           const SizedBox(height: MMass.s16),
@@ -715,7 +773,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
                   children: [
                     Text(l.maul_nachfrage, style: s.marke.copyWith(color: f.akzentHell)),
                     const SizedBox(height: 4),
-                    Text(_v!.nachfragen[(t.saat ~/ 7 + t.huegel) % _v!.nachfragen.length], style: s.text.copyWith(fontSize: breit ? 20 : 17.5, height: 1.3)),
+                    Text(nachfrage, style: s.text.copyWith(fontSize: breit ? 20 : 17.5, height: 1.3)),
                   ],
                 ),
               ),
@@ -746,10 +804,9 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
             onPressed: wen == null ? null : () => zieh('leser', wen),
           ),
       ],
-      child: Column(
+      child: schautHoch && !ich ? handblick() : Column(
         children: [
-          Zentralenwort(_wort()!),
-          const SizedBox(height: MMass.s20),
+          if (!schautHoch) ...[Zentralenwort(_wort()!), const SizedBox(height: MMass.s20)],
           Kopfwahl(leute: _leute, gewaehlt: _auswahl, marke: (zeichen: fundzeichen(art), farbe: const Color(0xFFFFCB62)), lampe: t.leiter, darf: t.darfLesen, onTipp: ich ? (i) => _tippe(i, 1) : null),
           const SizedBox(height: MMass.s16),
         ],
@@ -805,10 +862,12 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
       ],
       child: Column(
         children: [
-          Row(children: [Expanded(child: Zentralenwort(_wort()!)), const SizedBox(width: 12), Bedenkzeit(sekunden: 180, groesse: breit ? 120 : 84, haelt: ein)]),
-          const SizedBox(height: MMass.s16),
-          Laternenreihe(t),
-          const SizedBox(height: MMass.s16),
+          if (!schautHoch) ...[
+            Row(children: [Expanded(child: Zentralenwort(_wort()!)), const SizedBox(width: 12), Bedenkzeit(sekunden: 180, groesse: breit ? 120 : 84, haelt: ein)]),
+            const SizedBox(height: MMass.s16),
+            Laternenreihe(t),
+            const SizedBox(height: MMass.s16),
+          ],
           Kopfwahl(kennung: 'maul-verdaechtig', leute: _leute, gewaehlt: _auswahl, marke: _rot, onTipp: fertig ? null : (i) => _tippe(i, zahl)),
           const SizedBox(height: MMass.s16),
         ],
@@ -833,13 +892,15 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
             onPressed: wen == null ? null : () => zieh('jagd', wen),
           ),
       ],
-      child: Column(
+      child: schautHoch && !darf ? Column(children: [handblick(), _hinweis(context, Icons.visibility_rounded, l.maul_jagd_warten)]) : Column(
         children: [
-          Zentralenwort(_wort()!),
-          _hinweis(context, Icons.visibility_rounded, l.maul_jagd_warten),
-          const SizedBox(height: MMass.s16),
-          Laternenreihe(t),
-          const SizedBox(height: MMass.s16),
+          if (!schautHoch) ...[
+            Zentralenwort(_wort()!),
+            _hinweis(context, Icons.visibility_rounded, l.maul_jagd_warten),
+            const SizedBox(height: MMass.s16),
+            Laternenreihe(t),
+            const SizedBox(height: MMass.s16),
+          ],
           Kopfwahl(
             kennung: 'maul-quelle',
             leute: _leute,
@@ -855,6 +916,23 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
     );
   }
 
+  /// Die ganze Wahrheit steht auf der Bühne. Hier bleibt, wer man war und wofür man in Erinnerung bleibt.
+  Widget _endeAmHandy(BuildContext context) {
+    final l = L.of(context), t = tisch, ich = _ich;
+    return Column(
+      children: [
+        const SizedBox(height: MMass.s8),
+        if (ich != null)
+          handblick(
+            zeile: '${l.saal_maul_rolle(rollenname(l, t.rollen[ich]))} ${t.rollen[ich].graebt != t.laterneSiegt! ? l.saal_gewonnen : l.saal_nicht_gewonnen}',
+            ehren: [for (final u in t.urkunden) if (u.wer == ich) urkundenname(l, u.art)],
+          ),
+        pokalzeile,
+        const SizedBox(height: MMass.s24),
+      ],
+    );
+  }
+
   Widget _ende(BuildContext context) {
     final l = L.of(context), t = tisch, s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context), leute = _leute, text = s.text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.3), urkunden = t.urkunden;
     return _seite(
@@ -867,7 +945,7 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
         MKnopf(key: const ValueKey('maul-teilen'), text: l.maul_teilen, art: MKnopfArt.zweit, icon: Icons.ios_share_rounded, onPressed: () => unawaited(zeigeNachtbericht(context, tisch: t, leute: leute))),
         if (fuehrt) MKnopf(key: const ValueKey('maul-nochmal'), text: l.maul_nochmal, icon: Icons.flashlight_on_rounded, gross: true, onPressed: () => runde.einGeraet ? los() : setState(() => _stelltAuf = true)),
       ],
-      child: Column(
+      child: schautHoch ? _endeAmHandy(context) : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Zentralenwort(_wort()!),
