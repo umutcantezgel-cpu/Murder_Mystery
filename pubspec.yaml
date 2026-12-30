@@ -476,6 +476,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/bunterabend/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/butler/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/gericht_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/gericht_blue_palm/
@@ -520,6 +522,24 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/griff_zartbitter/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/kalender/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/maulwurf/

@@ -194,6 +194,7 @@ const Map<String, String> kapitelOrt = {
   'zartbitter_05': 'atmo_schokonacht',
   'zartbitter_06': 'atmo_schokonacht',
   'zartbitter_07': 'atmo_schokonacht',
+  'zartbitter_08': 'atmo_schokonacht',
   'zartbitter_09': 'atmo_schokokalt',
 };
 
@@ -287,6 +288,9 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'zartbitter_02': [('ereignis:e_nebel', 'atmo_schokonebel'), ('ereignis:e_klar', null), ('ereignis:e_fund', 'atmo_schokonacht')],
   // Sechs Uhr: Das Tor geht auf, und davor steht sehr viel Vorfreude.
   'zartbitter_07': [('ereignis:e_tor', 'atmo_schokofrueh')],
+  // Beim Wort „Stall“ geht die Sonne auf. Am sechsten Januar sagt es in den Rohren wieder „Klonk“.
+  'zartbitter_08': [('ereignis:e_stall', 'atmo_schokolade')],
+  'zartbitter_09': [('ereignis:e_klonk', 'atmo_schokolade')],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -523,11 +527,16 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:e_alle', ['zart_stunde', 'zartbitter_nacht']),
     ('ereignis:e_tor', ['zart_stunde', 'zartbitter_ruhig']),
   ],
-  // Das blaue Buch liest man in die Stille hinein, und das Wort „Stall“ auch.
+  // Das blaue Buch liest man in die Stille hinein, und das Wort „Stall“ auch. Wenn reihum alle ihr Säckchen öffnen, bleibt nur eine Spur.
   'zartbitter_08': [
     (null, ['zartbitter_ruhig', 'zartbitter_nacht']),
     ('ereignis:e_seite1', []),
+    ('ereignis:e_seite2', ['zartbitter_ruhig', 'zartbitter_nacht']),
     ('ereignis:e_stall', []),
+    ('ereignis:e_name', ['zart_runde', 'zartbitter_ruhig']),
+    ('ereignis:e_reihum', ['zartbitter_ruhig']),
+    ('raetsel:r_riss', ['zart_stunde']),
+    ('ereignis:e_stiefel8', ['zart_stunde', 'zartbitter_ruhig']),
   ],
   'zartbitter_09': [
     (null, ['zart_stunde', 'zartbitter_ruhig']),
@@ -876,6 +885,7 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
   'zartbitter_05': _feierabend,
   'zartbitter_06': _feierabend,
   'zartbitter_07': _feierabend,
+  'zartbitter_08': _feierabend,
   'zartbitter_09': [
     (null, {'schoko_kessel': null, 'schoko_laufband': null, 'schoko_walzwerk': null, 'schoko_druck': null, 'schoko_brunnen': null}),
   ],
