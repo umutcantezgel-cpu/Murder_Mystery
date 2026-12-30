@@ -521,29 +521,58 @@ Drei Hemden, elf Paar Socken, eine Zahnbürste. Es ist noch Platz für drei klei
 = Finish packing the suitcase
 Julian setzt sich auf den Deckel. Das Schloss schnappt zu. „Er wird alles noch einmal falten“, sagt er. „Darauf freue ich mich ein bisschen.“
 = Julian sits on the lid. The catch snaps shut. “He'll fold it all again,” he says. “I'm looking forward to that a bit.”
-@raetsel r_koffer art=auswahl
+@raetsel r_koffer art=handgriff
 # Drei kleine Dinge
 = Three small things
-Was soll Pell bei sich haben? Wähle drei.
-= What should Pell have with him? Choose three.
-$ loesung: [2, 4, 5]
-+optionen
-Die Rechnung für die zerbrochene Tasse
-= The bill for the broken cup
-Ein Putztuch, frisch gewaschen
-= A polishing cloth, freshly washed
-Der silberne Leuchter, der große
-= The silver candlestick, the big one
-Der Zinnsoldat „Für A.“
-= The tin soldier “For A.”
-Ein Apfel, blank poliert
-= An apple, polished bright
-Mr Cranes Pudding
-= Mr Crane's pudding
+Pack zu Ende. Drei kleine Dinge passen noch.
+= Finish packing. Three small things still fit.
+$ handgriff: "packen"
+$ breite: 7
+$ hoehe: 6
 ? Etwas für die Hände, etwas für die Tasche und etwas zum Geburtstag, auch wenn keiner ist.
 = Something for his hands, something for his pocket, and something for his birthday, even if it isn't one.
+? Leg zuerst die Hemden hinein. Die Socken passen danach in jede Lücke.
+= Put the shirts in first. After that the socks will fit into any gap.
+? Die Rechnung, der Leuchter und der Pudding bleiben hier.
+= The bill, the candlestick and the pudding stay here.
 ! Putztuch, Zinnsoldat, Apfel. Mehr passt nicht hinein. Mehr muss auch nicht hinein.
 = Cloth, soldier, apple. Nothing else fits in. Nothing else needs to.
++anfang
+Julian hat die Hemden gefaltet. Man sieht, dass es das erste Mal war.
+= Julian has folded the shirts. You can tell it was the first time.
++zettel
+Pell
+= Pell
++ding was=hemd zahl=3 farbe=ece8de dreh=1
+Der Ärmel schaut heraus. „Das ist Absicht“, sagt Julian.
+= The sleeve is sticking out. “That's on purpose,” says Julian.
++ding was=rechnung nein=1
+Die Rechnung für die zerbrochene Tasse. Julian steckt sie ein. „Das zahle ich.“
+= The bill for the broken cup. Julian pockets it. “I'll pay that.”
++ding was=zahnbuerste farbe=b9854a
+„Die war das Erste, was mir eingefallen ist“, sagt Julian.
+= “That was the first thing I thought of,” says Julian.
++ding was=leuchter nein=1
+Der silberne Leuchter, der große. Julian schüttelt den Kopf. „Den müsste er dort auch noch polieren.“
+= The silver candlestick, the big one. Julian shakes his head. “He'd only have to polish it there as well.”
++ding was=tuch farbe=e2dccb
+Etwas für die Hände. Bis Montag glänzen dort die Gitterstäbe.
+= Something for his hands. By Monday the bars in there will be gleaming.
++ding was=soldat dreh=1
+„Für A.“ steht auf dem Zettel. Jetzt bekommt A. ihn endlich.
+= “For A.”, it says on the label. Now A. is getting him at last.
++ding was=pudding nein=1
+„Pudding im Koffer“, sagt Julian, „ist nach einer Stunde Pudding im Hemd.“
+= “Pudding in a suitcase,” says Julian, “is pudding in a shirt an hour later.”
++ding was=apfel
+Mrs Hobbs hat ihn poliert. Man sieht sich darin, nur runder.
+= Mrs Hobbs has polished it. You can see yourself in it, only rounder.
++ding was=socken zahl=11
+Elf Paar, alle gestopft. Nicht jedes mit der passenden Wolle.
+= Eleven pairs, all darned. Not every one with matching wool.
++ganz
+Unten! Jetzt darf nur keiner loslassen.
+= It's down! Now nobody must let go.
 @fakt rm_koffer ding amRand bleibt
 # Pells Koffer
 = Pell's suitcase

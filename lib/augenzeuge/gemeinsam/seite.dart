@@ -17,6 +17,8 @@ import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../puppenhaus/knobel_seite.dart' show Sterne;
+import '../../stammrunde/melden.dart';
+import '../../stammrunde/stand.dart' show Glanz;
 import '../../stil/stil.dart';
 import '../augenzeuge_seite.dart' show Zeugenwahl;
 import '../baukasten.dart';
@@ -136,6 +138,13 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
       case Zeugenphase.ende:
         Klang.instanz.spiele('erfolg', laut: 0.8);
         stand.merkeSpiel();
+        final rang = tisch.rangfolge, zuZweit = tisch.zuZweit;
+        insBuch(
+          [for (final m in rang) (m.id, m.name)],
+          sieger: zuZweit ? const [] : spitze(rang, (m) => m.punkte).take(1),
+          geschafft: zuZweit ? tischsterne(_gemeinsam, math.max(1, tisch.album.length * Gesicht.hoechstens)) > 0 : null,
+          glanz: {Glanz.auge: spitze(rang, (m) => m.gebaut), Glanz.zunge: spitze(rang, (m) => m.beschrieben)},
+        );
     }
   }
 
@@ -457,6 +466,8 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with Inhaltholer<Zeu
                 ),
               ),
           ],
+          const SizedBox(height: MMass.s24),
+          pokalzeile,
           const SizedBox(height: MMass.s24),
           Album([for (final r in t.album) (ziel: r.ziel, gebaut: _beste(r), punkte: _beste(r).treffer(r.ziel), von: Gesicht.hoechstens)]),
         ],

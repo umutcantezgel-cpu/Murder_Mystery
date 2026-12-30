@@ -315,6 +315,20 @@ class Programm {
     );
   }
 
+  /// „Die Stammrunde“: das Hinterzimmer, in dem alle Partyspiele zusammenlaufen.
+  Filmtitel _stammrunde(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.stammrunde, halter = stand.lauf.halter;
+    return Filmtitel(
+      id: 'stammrunde',
+      titel: l.stamm_titel,
+      zeile: l.stamm_zeile,
+      marke: l.stamm_marke,
+      spielen: () => context.go(Routes.stammrunde),
+      spielenText: l.stamm_rein,
+      vermerk: stand.runden.isEmpty ? null : (halter == null ? l.stamm_plakat_stand(stand.runden.length) : l.stamm_pokal_bei(stand.nameVon(halter))),
+    );
+  }
+
   /// „Maulwurf im Haus“: die große Runde, wer von euch gräbt?
   Filmtitel _maulwurf(BuildContext context, L l, MetaStore meta) {
     final spiele = meta.maulwurf.spiele;
@@ -415,7 +429,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

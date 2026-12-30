@@ -8,12 +8,15 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/faehrte_spiel.dart' show FaehrteSpiel, Spur;
+import '../handgriffe/kastanien_spiel.dart' show Kastanienart, Kastanienprobe;
 import '../handgriffe/landkarte_spiel.dart' show Zeichen;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
+import '../handgriffe/packen_spiel.dart' show PackSpiel, Packform;
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
+import '../handgriffe/tuchprobe_spiel.dart' show Tuchart, Tuchgefuehl;
 
 part 'draussen.dart';
 part 'logik.dart';
@@ -129,6 +132,11 @@ class Werkstatt {
         'kurbelrechner' => _kurbelrechner(r, s, v),
         'buecherwand' => _buecherwand(r, s, v),
         'stofflupe' => _stofflupe(r, s, v),
+        'packen' => _packen(r, s, v),
+        'laermstreifen' => _laermstreifen(r, s, v),
+        'kantenprobe' => _kantenprobe(r, s, v),
+        'kastanien' => _kastanien(r, s, v),
+        'tuchprobe' => _tuchprobe(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
         'blindekuh' => _blindekuh(r, s, v),
         'locken' => _locken(r, s, v),
@@ -644,6 +652,131 @@ class Werkstatt {
       if (ziele.length > 1) 'gefunden': _satz(r.pick(v['gefunden']! as List), a),
       'ganz': _satz(r.pick(v['ganz']! as List), a),
     };
+  }
+
+  /// Drei bis sechs Tücher und zwei bis vier Zettel, die zusammen nur zu einem passen.
+  Json _tuchprobe(Rng r, int s, Json v) {
+    final viele = const [3, 4, 5, 6, 6][s], n = const [2, 2, 3, 3, 4][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name}, pool = v['saetze']! as Json;
+    while (true) {
+      final tuecher = ([...v['tuecher']! as List]..shuffleMit(r)).take(viele).cast<List>().toList(), wahl = ([...Tuchgefuehl.values]..shuffleMit(r)).take(n).toList();
+      final arten = [for (final t in tuecher) Tuchart.values.byName('${t[0]}')], das = r.pick(arten);
+      if (arten.where((x) => wahl.every((g) => x.wie(g) == das.wie(g))).length != 1) continue;
+      // Kein Zettel darf das Tuch schon allein verraten, solange es anders geht.
+      if (s > 0 && s < 4 && wahl.any((g) => arten.where((x) => x.wie(g) == das.wie(g)).length == 1)) continue;
+      return {
+        'tuecher': [for (final t in tuecher) {'art': t[0], 'name': _t(t[1] as List)}],
+        'saetze': [
+          for (final g in wahl..sort((a, b) => a.index - b.index)) {'gefuehl': g.name, 'soll': das.wie(g), 'text': _t(r.pick((pool[g.name]! as Json)[das.wie(g)]! as List) as List)},
+        ],
+        'anfang': _satz(r.pick(v['start']! as List), a),
+        'ende': _satz(r.pick(v['ende']! as List), a),
+      };
+    }
+  }
+
+  /// Drei bis sechs Kastanienfiguren und zwei bis vier Sätze, die zusammen nur zu einer passen.
+  Json _kastanien(Rng r, int s, Json v) {
+    final viele = const [3, 4, 5, 6, 6][s], n = const [2, 3, 3, 4, 4][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name}, pool = v['saetze']! as Json;
+    const proben = [Kastanienprobe.kopf, Kastanienprobe.kippen, Kastanienprobe.licht, Kastanienprobe.rufen];
+    while (true) {
+      final figuren = ([...v['figuren']! as List]..shuffleMit(r)).take(viele).cast<List>().toList(), wahl = ([...proben]..shuffleMit(r)).take(n).toList();
+      final arten = [for (final f in figuren) Kastanienart.values.byName('${f[0]}')], wer = r.pick(arten);
+      bool passt(Kastanienart x, List<Kastanienprobe> w) => w.every((p) => x.tut(p) == wer.tut(p));
+      // Es muss genau eine übrig bleiben, und kein Satz darf überflüssig sein.
+      if (arten.where((x) => passt(x, wahl)).length != 1 || s > 0 && wahl.every((p) => arten.where((x) => x.tut(p) == wer.tut(p)).length == 1)) continue;
+      return {
+        'figuren': [for (final f in figuren) {'art': f[0], 'name': _t(f[1] as List)}],
+        'saetze': [
+          for (final p in wahl) {'probe': p.name, 'soll': wer.tut(p), 'text': _t(r.pick((pool[p.name]! as Json)[wer.tut(p)]! as List) as List)},
+        ],
+        'anfang': _satz(r.pick(v['start']! as List), a),
+        'ende': _satz(r.pick(v['ende']! as List), a),
+      };
+    }
+  }
+
+  /// Zwei bis fünf alte Papiere, jedes mit etwas anderem abgetrennt. Erst weiter oben liegt auch Ähnliches im Kasten.
+  Json _kantenprobe(Rng r, int s, Json v) {
+    final n = const [2, 2, 3, 4, 5][s], viele = const [3, 4, 5, 6, 6][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final leicht = ['schere', 'hand', 'zacken', 'wasser']..shuffleMit(r), alle = ['schere', 'messer', 'lineal', 'hand', 'falz', 'wasser', 'zacken']..shuffleMit(r);
+    final werkzeuge = (s < 2 ? leicht : alle).take(viele).toList(), papiere = [...v['papiere']! as List]..shuffleMit(r), womit = [...werkzeuge]..shuffleMit(r);
+    return {
+      'werkzeuge': werkzeuge,
+      'kanten': [
+        for (final (i, p) in papiere.cast<List>().take(n).indexed) {'art': womit[i], 'name': _t(p[0] as List), 'zeile': _t(p[1 + r.nextInt(p.length - 1)] as List)},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
+    };
+  }
+
+  /// Drei bis sechs Geräusche an einem Abend. Von einer Minute an hat das Gerät nichts mehr gehört.
+  Json _laermstreifen(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], fehlen = const [1, 2, 2, 3, 3][s], echos = const [0, 0, 1, 2, 3][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final stunde = r.pick(v['stunden']! as List) as List, minuten = v['minuten']! as List, zeiten = v['zeiten']! as List, taub = r.nextInt(4) + 2.6;
+    // Jede Form nur einmal, sonst wüsste man nicht, welcher Zacken wem gehört.
+    final formen = <Object?>{}, alle = [...v['laute']! as List]..shuffleMit(r);
+    final gewaehlt = [
+      for (final l in alle.cast<List>())
+        if (formen.length < n && formen.add(l[2])) l,
+    ];
+    final vorher = [for (var m = -8; m < taub - 0.5; m++) m]..shuffleMit(r), nachher = [for (var m = (taub + 0.5).ceil(); m <= 13; m++) m]..shuffleMit(r);
+    final laute = <Json>[
+      for (final (i, l) in gewaehlt.indexed)
+        () {
+          final m = i < fehlen ? nachher.removeLast() : vorher.removeLast();
+          final zeit = _satz(zeiten[m < 0 ? 0 : (m == 0 ? 1 : 2)] as List, {'was': _t(l[5] as List), 'h': _t(stunde[1] as List), if (m != 0) 'm': _t(minuten[m.abs() - 1] as List)});
+          return {'bild': l[0], 'geste': l[1], 'form': l[2], 'klang': l[3], 'name': _t(l[4] as List), 'zettel': zeit, 'minute': m, if (i < fehlen) 'fehlt': true};
+        }(),
+    ]..shuffleMit(r);
+    final fremd = ['zacken', 'niesen', 'kichern', for (final l in alle.cast<List>()) if (!formen.contains(l[2])) l[2]]..shuffleMit(r);
+    return {
+      'uhr': int.parse('${stunde[0]}'),
+      'von': -10,
+      'bis': 16,
+      'anfangs': 0,
+      'taub': [taub, 14.4],
+      'laute': laute,
+      'echos': [for (var i = 0; i < echos; i++) {'laut': i, 'minute': vorher.removeLast()}],
+      'andere': [
+        for (final f in fremd.take(math.min(const [2, 3, 3, 4, 4][s], vorher.length))) {'form': f, 'minute': vorher.removeLast()},
+        {'form': r.pick(fremd), 'minute': 15},
+      ],
+      'anfang': _satz(r.pick(v['start']! as List), a),
+      'ende': _satz(r.pick(v['ende']! as List), a),
+    };
+  }
+
+  /// Ein Koffer, der ganz voll wird. Erst liegt alles darin, dann wird es ausgepackt.
+  Json _packen(Rng r, int s, Json v) {
+    final (b, h) = const [(5, 4), (5, 5), (6, 5), (7, 5), (7, 6)][s];
+    final nein = const [0, 1, 1, 2, 2][s], a = {'A': leute[r.pick(leute.keys.toList())]!.name};
+    final weg = ([...v['nein']! as List]..shuffleMit(r)).take(nein).cast<List>().toList(), gern = {for (final x in (v['sagt']! as List).cast<List>()) x[0]: x[1]}, farben = v['farben']! as Json;
+    // Was nicht mitdarf, soll man nicht mit etwas verwechseln, das mitmuss.
+    final auswahl = {...Packform.alle.keys}..removeAll(['leuchter', 'pudding', 'rechnung', for (final x in weg) x[0]]);
+    var kleine = const [4, 4, 3, 3, 2][s];
+    late List<({String was, int x, int y, int dreh})> voll;
+    for (var i = 0; ; i++) {
+      final f = PackSpiel.fuelle(r.nextInt, b, h, kleine: kleine, ab: s < 2 ? 2 : 3, auswahl: auswahl);
+      if (f != null) {
+        voll = f;
+        break;
+      }
+      if (i % 6 == 5) kleine++;
+    }
+    final klein = ['apfel', 'wecker', 'ente', 'ball', for (var i = 0; i < 12; i++) 'socken']..shuffleMit(r);
+    final dinge = [
+      for (final (i, x) in voll.indexed)
+        {
+          'was': x.was == 'klein' ? klein[i] : x.was,
+          'dreh': x.was == 'klein' ? 0 : r.nextInt(4),
+          if (farben[x.was] case final List f) 'farbe': r.pick(f),
+          if (gern[x.was == 'klein' ? klein[i] : x.was] case final List t) 'text': _t(t),
+          'wo': [x.x, x.y, x.dreh],
+        },
+      for (final x in weg) {'was': x[0], 'nein': true, 'text': _t(x[1]), 'dreh': 0},
+    ]..shuffleMit(r);
+    return {'auftrag': _t((v['frage']! as List)[nein]), 'breite': b, 'hoehe': h, 'zettel': a['A'], 'dinge': dinge, 'anfang': _satz(r.pick(v['start']! as List), a), 'ende': _satz(r.pick(v['ende']! as List), a)};
   }
 
   /// Acht bis achtzehn Leute auf einem vergilbten Bild. Manche tragen den richtigen Stoff in der falschen Farbe, andere umgekehrt.

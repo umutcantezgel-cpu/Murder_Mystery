@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
+import 'm_haupttaste.dart';
 import 'm_hintergrund.dart';
 import 'm_rahmen.dart';
 import 'roll_flaeche.dart';
@@ -324,7 +325,7 @@ class MFilmszene extends StatelessWidget {
       children: [
         if (ueberKnoepfen case final u?) ...[u, const SizedBox(height: MMass.s16)],
         ...saetze,
-        for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
+        for (final (i, k) in MHaupttaste.fuer(knoepfe).indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
         if (knoepfe.isNotEmpty && !knoepfe.any(haupt)) const SizedBox(height: MMass.s12 + MMass.tippflaeche),
       ],
     );

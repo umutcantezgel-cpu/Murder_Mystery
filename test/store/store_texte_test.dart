@@ -48,7 +48,7 @@ void main() {
 
   test('Kein Täter und keine Lösung in den Store-Texten', () {
     final texte = [for (final d in grenzen.keys) _lies(d)].join('\n');
-    for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
+    for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
       final fall = jsonDecode(File('content/party/$akte/fall.json').readAsStringSync()) as Map<String, Object?>;
       final figuren = jsonDecode(File('content/party/$akte/figuren.json').readAsStringSync()) as Map<String, Object?>;
       final kern = {for (final k in fall['kernverdaechtige'] as List) k as String};
@@ -62,7 +62,7 @@ void main() {
 
   test('Der Store nennt jede Akte des Spiels, und die Zahl passt zur Liste', () {
     // Der Text darf voraus sein (eine Akte in Arbeit), aber keine fertige Akte auslassen.
-    const zahlen = {'SECHS': 6, 'SIEBEN': 7, 'ACHT': 8, 'SIX': 6, 'SEVEN': 7, 'EIGHT': 8};
+    const zahlen = {'SECHS': 6, 'SIEBEN': 7, 'ACHT': 8, 'NEUN': 9, 'SIX': 6, 'SEVEN': 7, 'EIGHT': 8, 'NINE': 9};
     for (final sprache in ['de-DE', 'en-US']) {
       final text = _lies('android/$sprache/full_description.txt');
       final liste = RegExp(r'([A-ZÄÖÜ]+) (?:AKTEN|CASES)\n((?:•.*\n)+)').firstMatch(text)!;

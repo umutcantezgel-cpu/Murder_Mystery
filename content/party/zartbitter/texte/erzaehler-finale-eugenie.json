@@ -1,0 +1,27 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad eugenie: finale.eugenie.<ende> (4) und rueckblende.eugenie.",
+  "eintraege": [
+    {
+      "id": "finale.eugenie.ende_meister",
+      "text": "Du klagst Eugenie an, und es stimmt. Unter dem Hahn klemmen die Zahlen zwölf und dreizehn. Zwischen den Kassenbüchern steht das blaue Buch, auf den Millimeter gerade. Eugenie setzt die Brille ab und putzt sie lange. Vierzig Jahre, sagt sie, und dann schreibt er: keinen Anteil. Du öffnest das blaue Buch. Auf der ersten Seite steht: „Ich schmecke seit neun Jahren nichts mehr.“ Jedes Rezept darin haben die anderen erfunden, und über jedem steht ein Name. Ab morgen sollte die Fabrik allen gehören, die in diesem Buch stehen. Um Mitternacht wollte er es vorlesen. Hinten liegt der Brief an den Notar, diesmal ganz: „Leider hat meine Schwester keinen Anteil bekommen, obwohl ihr die Hälfte gehört. Ich schäme mich. Ändern Sie es bis morgen.“ Darunter liegt ein neuer Schachteldeckel, in Gold: „Himmelreich und Schwester“. Eugenie prüft mit dem Finger, ob die Zeile gerade ist. Die letzte Seite ist für dich: „Für unseren Gast vom Preisausschreiben. Es gab nur eine einzige Einsendung. Ich habe mich trotzdem sehr gefreut.“"
+    },
+    {
+      "id": "finale.eugenie.ende_teilerfolg",
+      "text": "Du klagst Eugenie an, und es stimmt. In deiner Rechnung fehlen aber noch ein paar Zahlen. Eugenie gesteht trotzdem, denn offene Rechnungen hält sie nicht aus. Er hat mich vergessen, sagt sie. Das blaue Buch findet sich erst bei der Abrechnung im Januar, denn ein Kassenbuch ist zu viel. Darin liegt ein Brief. Philippa liest ihn dreimal. Auf den Schachteln steht seitdem „Himmelreich und Schwester“."
+    },
+    {
+      "id": "finale.eugenie.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still, dass man den Schokoladenbrunnen hört. Jemand hebt die Hände und findet keine Worte. Am Morgen geht eine Unschuldige oder ein Unschuldiger durch das Fabriktor hinaus in den Schnee. Eugenie schreibt den Tag ins Kassenbuch, wie jeden anderen. In die letzte Spalte schreibt sie eine Zahl und radiert sie wieder aus. Das hat sie in vierzig Jahren noch nie getan. Am Montag kauft sie ein neues Lineal."
+    },
+    {
+      "id": "finale.eugenie.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war die Konkurrenz!“ Ein anderer ruft: „Es war bestimmt der Nikolaus!“ Dabei kommt der erst morgen. Um sechs geht das Tor auf, und alle laufen in den Schnee hinaus. Die Akte bleibt offen. Eugenie sagt, einer müsse ja die Bücher führen. Im Kontor klingelt die Rechenmaschine, einmal, zweimal, dreimal. Dann hört Philippa nichts mehr. Sie wartet noch lange auf dem Sofa, aber weiter als bis drei kommt es an diesem Morgen nicht."
+    },
+    {
+      "id": "rueckblende.eugenie",
+      "text": "Am Vormittag findet Eugenie einen Brief an den Notar. „Leider hat meine Schwester keinen Anteil“, steht dort, und dann ist das Papier zu Ende. Nach dem Essen liegt der Goldene Löffel unter ihren Schals. Um halb zehn kommt der Nebel. Eugenie tippt drei Summen und steht auf. Sie geht am Lineal entlang wie an einem Geländer, über den Hof und durch das Kakaolager. Im Gießsaal sitzt der Fabrikant allein auf seinem Probierstuhl und kostet. Er kostet jeden Abend, und seit neun Jahren schmeckt er dabei nichts. Heute um Mitternacht will er es endlich sagen. Sechs Minuten nach halb zehn bimmelt am großen Kessel die kleine Glocke, ein einziges Mal. Der Hahn hat geklemmt, und das Lineal ist gebrochen. Jetzt fließt die Schokolade über ihre Spuren. Kurz vor dem Ende sitzt sie wieder an der Maschine und tippt zehn Summen. Keine davon stimmt."
+    }
+  ]
+}

@@ -17,7 +17,8 @@ Store-Bilder. Er läuft bei Änderungen an `android/`, `ios/` und `store/` und j
 Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts“.
 
 Die Abläufe **Abend auf Android** und **Abend auf iPhone und iPad** spielen die App im Emulator und im Simulator einmal
-durch, vom Namen bis zur Druckmappe, und legen von jedem Schritt ein Bild unter „Artifacts“ ab. Das zeigt, ob sie auf
+durch, vom Namen bis zur Druckmappe, und legen von jedem Schritt ein Bild unter „Artifacts“ ab. Dazwischen öffnet
+der Spieler einmal jede Seite aus `tool/ermittlung/wege.dart` (nur das: `--dart-define=KAPITEL=rundgang`). Das zeigt, ob sie auf
 einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handys. Der Spieler dazu steht in
 `tool/geraet/abend_spielen.dart`.
 
@@ -29,7 +30,7 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
    Datenschutz und Impressum). Ohne sie lädt der Ablauf nichts hoch.
 2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Die Seiten gehören zum
    Web-Build: `spiel.html` und `game.html` stellen das Spiel vor und enthalten die Hilfe, dazu kommen
-   `datenschutz.html` und `impressum.html`. Vercel baut `main` nach jedem Zusammenführen neu, dort liegen sie.
+   `datenschutz.html` und `impressum.html`. Sie liegen dort, wo die Live-Seite liegt. Vercel baut nur nach einer Freigabe neu (siehe `CLAUDE.md`).
    Eingetragen ist deshalb `https://murder-mystery-b.vercel.app` als `webadresse` in
    `store/recht/betreiber.json`. **Vor der ersten Veröffentlichung endgültig festlegen:** Die Adresse steckt in der App,
    denn QR-Code und Einladung führen Gäste auf diese Seite. Ändert sie sich später, laufen Einladungen aus alten

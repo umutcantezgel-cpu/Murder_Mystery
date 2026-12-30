@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/augen_spiel.dart';
@@ -21,6 +22,11 @@ import 'package:mordakte/handgriffe/magnet_spiel.dart';
 import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
 import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
+import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/tuchprobe_spiel.dart';
+import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
+import 'package:mordakte/handgriffe/packen_spiel.dart';
 import 'package:mordakte/handgriffe/stofflupe_spiel.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kerbzettel_spiel.dart';
@@ -312,6 +318,85 @@ void main() {
       expect((szene['fragen']! as List).length, s.ziele.length);
       expect(s.baende.where((b) => b.titel.isNotEmpty).length, 6 * const [3, 4, 5, 5, 6][stufe - 1]);
       expect({for (final z in s.ziele) z.feld}.length, s.ziele.length);
+    }
+    for (final (stufe, saat, szene) in alle('tuchprobe')) {
+      final s = TuchSpiel(szene), grund = '$stufe $saat';
+      expect(s.tuecher, hasLength(const [3, 4, 5, 6, 6][stufe - 1]));
+      expect(s.saetze, hasLength(const [2, 2, 3, 3, 4][stufe - 1]));
+      expect(s.tuecher.where((t) => s.saetze.every(t.passt)), hasLength(1), reason: grund);
+      for (final x in s.saetze) {
+        expect(x.text.length, lessThanOrEqualTo(52), reason: x.text);
+      }
+      for (var i = 0; i < 12 && !s.geschafft; i++) {
+        s.tipp(s.hand - const Offset(17, 0));
+        for (var j = 0; j < 120; j++) {
+          s.schritt(0.05, (_) {});
+        }
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('kastanien')) {
+      final s = KastanienSpiel(szene), grund = '$stufe $saat';
+      expect(s.figuren, hasLength(const [3, 4, 5, 6, 6][stufe - 1]));
+      expect(s.saetze, hasLength(const [2, 3, 3, 4, 4][stufe - 1]));
+      expect(s.figuren.where((f) => s.saetze.every(f.passt)), hasLength(1), reason: grund);
+      for (final x in s.saetze) {
+        expect(x.text.length, lessThanOrEqualTo(52), reason: x.text);
+      }
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+        for (var j = 0; j < 150; j++) {
+          s.schritt(0.05, (_) {});
+        }
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('kantenprobe')) {
+      final s = KantenSpiel(szene), grund = '$stufe $saat';
+      expect(s.kanten, hasLength(const [2, 2, 3, 4, 5][stufe - 1]));
+      expect(s.werkzeuge.toSet(), hasLength(const [3, 4, 5, 6, 6][stufe - 1]));
+      expect({for (final k in s.kanten) k.art}, hasLength(s.kanten.length), reason: grund);
+      for (final k in s.kanten) {
+        expect(s.werkzeuge, contains(k.art));
+        expect(k.zeile.length, lessThanOrEqualTo(24), reason: k.zeile);
+      }
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+        for (var j = 0; j < 40; j++) {
+          s.schritt(0.05, (_) {});
+        }
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('laermstreifen')) {
+      final s = LaermSpiel(szene), grund = '$stufe $saat';
+      expect(s.laute, hasLength(const [3, 4, 4, 5, 6][stufe - 1]));
+      expect(s.laute.where((l) => !l.da), hasLength(const [1, 2, 2, 3, 3][stufe - 1]));
+      expect({for (final l in s.laute) l.form}, hasLength(s.laute.length), reason: 'Jede Form nur einmal. $grund');
+      expect({for (final l in s.laute) l.minute, for (final e in szene['echos']! as List) (e as Map)['minute'], for (final e in szene['andere']! as List) (e as Map)['minute']}, hasLength(s.laute.length + (szene['echos']! as List).length + (szene['andere']! as List).length), reason: 'Zu jeder Minute nur eines. $grund');
+      for (final l in s.laute) {
+        expect(s.istTaub(l.minute - 0.4), !l.da, reason: grund);
+        final hoch = [for (var x = -0.5; x < 0.5; x += 0.01) s.wert(l.minute + x).abs()].reduce(math.max);
+        expect(hoch, l.da ? greaterThan(0.14) : 0, reason: '${l.form} $grund');
+      }
+      for (var i = 0; i < 60 && !s.geschafft; i++) {
+        s.tipp();
+        for (var j = 0; j < 60; j++) {
+          s.schritt(0.05, (_) {});
+        }
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('packen')) {
+      final s = PackSpiel(szene), grund = '$stufe $saat';
+      expect(s.breite * s.hoehe, const [20, 25, 30, 35, 42][stufe - 1]);
+      expect(s.noetig.fold(0, (n, d) => n + d.form.groesse), s.breite * s.hoehe, reason: 'Der Koffer wird genau voll. $grund');
+      expect(s.dinge.where((d) => d.nein), hasLength(const [0, 1, 1, 2, 2][stufe - 1]));
+      expect(s.noetig.where((d) => d.klein).length, lessThanOrEqualTo(7), reason: grund);
+      for (var i = 0; i < 80 && !s.geschafft; i++) {
+        s.tipp();
+      }
+      expect(s.geschafft, isTrue, reason: 'Nur mit Tipps geht es auch. $grund');
     }
     for (final (stufe, _, szene) in alle('stofflupe')) {
       final s = StofflupeSpiel(szene), z = s.ziele.first;

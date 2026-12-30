@@ -1,0 +1,52 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung eugenie.",
+  "eintraege": [
+    {
+      "rolle": "eugenie",
+      "tarnung": "Du sagst: Du hast gerechnet, und Zahlen lügen nicht. Bleib dabei streng, denn das bist du immer. Wenn jemand dein Lineal ansehen will, frag, ob die Person eine Quittung dafür hat.",
+      "tatwissen": [
+        {
+          "text": "Am Vormittag findest du einen Brief deines Bruders an den Notar."
+        },
+        {
+          "ref": "spur:spur_buch_brief"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Goldenen Löffel vom Haken und legst ihn unter deine Schals."
+        },
+        {
+          "text": "Im Nebel tippst du drei Summen und gehst dann zum Gießsaal. Dein Bruder sitzt allein auf seinem Probierstuhl. Danach ist es im Gießsaal still."
+        },
+        {
+          "text": "Du nimmst das Rezeptbuch mit und drehst an der Tür den Hahn auf. Er klemmt, und dein Lineal bricht."
+        },
+        {
+          "ref": "spur:spur_kessel_eugenie"
+        },
+        {
+          "text": "Nach dem Nebel stellst du deine Kassenbücher neu auf. Eines davon ist jetzt sein Buch."
+        },
+        {
+          "ref": "spur:spur_regal_buch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_eugenie_maeuse"
+        },
+        {
+          "ref": "luege:luege_eugenie_sohn"
+        },
+        {
+          "ref": "nebendelikt:nd_maeuse"
+        },
+        {
+          "text": "Kommt es heraus, steht dein Name endlich überall, nur nicht auf einer Schachtel."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

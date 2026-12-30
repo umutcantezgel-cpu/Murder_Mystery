@@ -117,6 +117,45 @@ void main() {
     await p.schliesse();
   });
 
+  testWidgets('Die Schachecke nur mit Tasten: ziehen, lösen und mit E zur nächsten Aufgabe', (t) async {
+    groesse(t, const Size(1280, 720));
+    final p = await Altstadtprobe.oeffne(t, tastatur: true);
+    await p.hinaus();
+    p.seite.spieleSchach('berta');
+    await p.warteAuf(find.byType(Schachbrett));
+    await p.warte();
+    final s = p.seite.leben!.stand.schach, a = spiel(t).heft!.aufgaben.first;
+    final gut = erzwingtMatt(spiel(t).brett!, a.matt).single;
+    var zeiger = feldVon('e2');
+    Future<void> druecke(LogicalKeyboardKey k) async {
+      await t.sendKeyEvent(k);
+      await p.warte();
+    }
+
+    Future<void> nimm(int feld) async {
+      for (; (zeiger & 7) < (feld & 7); zeiger++) {
+        await druecke(LogicalKeyboardKey.arrowRight);
+      }
+      for (; (zeiger & 7) > (feld & 7); zeiger--) {
+        await druecke(LogicalKeyboardKey.arrowLeft);
+      }
+      for (; zeiger < feld; zeiger += 8) {
+        await druecke(LogicalKeyboardKey.arrowUp);
+      }
+      for (; zeiger > feld; zeiger -= 8) {
+        await druecke(LogicalKeyboardKey.arrowDown);
+      }
+      await druecke(LogicalKeyboardKey.keyE);
+    }
+
+    await nimm(gut.von);
+    await nimm(gut.nach);
+    await bis(p, () => s.geloest == 1);
+    await druecke(LogicalKeyboardKey.keyE);
+    expect(spiel(t).brett!.fen, startsWith(spiel(t).heft!.aufgaben[1].fen.split(' ').first));
+    await p.schliesse();
+  });
+
   test('Jede Aufgabe im Heft hat genau einen richtigen ersten Zug, jeder Gegner spielt eine Partie zu Ende', () {
     Object? lies(String pfad) => jsonDecode(File(pfad).readAsStringSync());
     final heft = Schachheft((lies('content/altstadt/schach.json')! as Map).cast(), lies('content/schach/aufgaben.json')! as List);

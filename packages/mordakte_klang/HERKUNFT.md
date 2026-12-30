@@ -112,6 +112,7 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 | `musik_sendeschluss` | Bitte warten | f-Moll | Akte Sendeschluss 1961 |
 | `musik_abendfrieden` | Ruheprobe | a-Moll | Akte Mord im Abendfrieden |
 | `musik_siegel` | Tal des Mondes | b-Moll | Akte Das rote Siegel |
+| `musik_zartbitter` | Vierhundert Nikoläuse | D-Dur und h-Moll | Akte Zartbitter 1908 |
 | `musik_anklage` | Anklage | d-Moll | Anklage |
 | `musik_finale` | Finale | d-Moll | Finale |
 | `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |
@@ -124,18 +125,18 @@ je später der Abend und je wichtiger die Entscheidung ist.
 Zu jeder Akte gehört außerdem eine ruhige Fassung `musik_<akte>_ruhig` für die
 Gesprächsrunden, in der Plattenkiste die B-Seite: Spieluhr im Dunkeln, Am
 erloschenen Kamin, Das Haus schläft, „Barwagen, drei Uhr“, Stromausfall, Leeres
-Studio, Letzte Lampions, Glut. Sie nimmt Harmonien und Melodien aus dem Stück
+Studio, Letzte Lampions, Glut, Zwei Löffel Zucker. Sie nimmt Harmonien und Melodien aus dem Stück
 der Akte (`stuecke/ruhig.dart`).
 
 In den langen Kapiteln kommt ein drittes Stück dazu, `musik_<akte>_spur`, Musik
 zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
 Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
-Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“ (`stuecke/spur.dart`).
+Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“, Krümel auf Marmor (`stuecke/spur.dart`).
 
 Am PC und im Browser wechselt sich noch ein viertes Stück ab,
 `musik_<akte>_nacht` im Ordner `nacht/`: Kerzenreste, Schnee auf den Zinnen, Der
 Morgen nach dem Sturm, Alle schlafen, „Vier Uhr zehn“, Testbild, Nach zehn, Unter
-dem Sand. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
+dem Sand, „Vier Uhr früh, minus drei Grad“. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
 `detektei_spur` (Siebenunddreißig Stufen); in beiden steckt das Pausenzeichen der
 Tannenhöhe, C A F E (`stuecke/nacht.dart`).
 
@@ -452,6 +453,7 @@ stecken irgendwo dasselbe Motiv ein wie die Musik der Akten. Sie liegen in `asse
 | `musik_spiel_passagiere` | Ohne Karte nach Süden | „Blinde Passagiere“ am Tag: ein Salonorchester an Deck |
 | `musik_spiel_passagiere_abend`, `…_spannung` | Kapitänsdinner | „Blinde Passagiere“ am Kapitänstisch, zwei Spuren (das Lied vom Vormittag als Mittelteil) |
 | `musik_spiel_maulwurf`, `…_spannung` | Alles sauber | „Maulwurf im Haus“: ein Fagott gräbt und tut unschuldig, die zweite Spur kommt mit jedem Hügel näher |
+| `musik_spiel_stammrunde`, `…_spannung` | Donnerstags um acht | „Die Stammrunde“: ein Ländler aus dem Bakelitradio, die zweite Spur holt Geige, Akkordeon und Bass ins Zimmer |
 | `musik_spiel_runde` | Einer fehlt noch | Der Tisch, an dem man auf die anderen wartet |
 
 Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumente.dart`). `musik/buehne.dart`: fünfzehn Klänge für
@@ -476,6 +478,13 @@ weggewischte Karte (`gesucht_weiter`) und ein Wecker, dem am Ende die Feder hera
 
 `musik/maulwurf.dart`: acht Klänge für „Maulwurf im Haus“, alle gerechnet: ein Umschlag, ein Bleistifthaken (`maul_sauber`), zwei Pfoten und
 ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein Hügel bricht, und das Haustelefon der Nachtzentrale.
+
+`musik/schokolade.dart`: die Schokoladenfabrik aus „Zartbitter 1908“, alles gerechnet: `atmo_schokolade` und sieben Dinge auf der Karte,
+`quelle_schokokessel`, `quelle_laufband`, `quelle_schokobrunnen`, `quelle_walzwerk`, `quelle_trueffel` (das Schwein hinter den Kohlen),
+`quelle_torwerk` und `quelle_druckmesser`. Den Walzer des Schokoladenmeisters summt eine errechnete Stimme (`LinienArt.summen`).
+
+`musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
+hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).
 
 `musik/passagiere.dart`: zehn Klänge für „Blinde Passagiere“ (`pass_ablegen` bis `pass_licht_an`), alle gerechnet: das Horn der Kormoran,
 eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das

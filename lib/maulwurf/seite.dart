@@ -24,6 +24,7 @@ import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../puppenhaus/tage.dart' show Nachtkalender;
+import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import 'bericht.dart';
 import 'nachtbild.dart';
@@ -171,6 +172,11 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
         klang.spiele(t.laterneSiegt! ? 'erfolg' : 'pech', laut: 0.8);
         _sage(_wort(), nach: const Duration(milliseconds: 1600));
         meta.maulwurf.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute), laterne: t.laterneSiegt!);
+        // Die Seite, die gewonnen hat, steht vorn.
+        final gut = t.laterneSiegt!;
+        bool vorn(int i) => gut ? !t.rollen[i].graebt : t.rollen[i].graebt;
+        final plaetze = [for (var i = 0; i < t.sitze.length; i++) i], reihe = [...plaetze.where(vorn), ...plaetze.where((i) => !vorn(i))], sieger = [for (var n = 0; n < plaetze.where(vorn).length; n++) n];
+        insBuch([for (final i in reihe) t.sitze[i]], sieger: sieger, glanz: gut ? {Glanz.geheim: [reihe.indexOf(t.quelle)]} : {Glanz.unschuld: sieger});
       default:
     }
   }
@@ -889,6 +895,8 @@ class MaulwurfTischState extends State<MaulwurfTisch> with Inhaltholer<MaulwurfT
               ),
             const SizedBox(height: MMass.s12),
           ],
+          pokalzeile,
+          const SizedBox(height: MMass.s20),
           Wahrheitsblatt(tisch: t, vorrat: _v!),
           const SizedBox(height: MMass.s24),
         ],

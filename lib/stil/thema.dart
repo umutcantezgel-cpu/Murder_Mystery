@@ -379,6 +379,18 @@ class AkteStil {
     sigel: 'MH',
   );
 
+  /// Die Stammrunde: petrolblaue Tapete, rotes Tischtuch, Messing und Ofenlicht.
+  static const stammrunde = AkteStil(
+    id: 'stammrunde',
+    akzent: Color(0xFFF4C35A),
+    akzentHell: Color(0xFFFFE6A8),
+    hintergrund: Color(0xFF1F5A5E),
+    nacht: Color(0xFF07191C),
+    signal: Color(0xFFC43C28),
+    akzent2: Color(0xFF7FC4B2),
+    sigel: 'SR',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -498,6 +510,18 @@ class AkteStil {
     sigel: 'RS',
   );
 
+  /// Zartbitter 1908: Kakao, Minze und Himbeere wie auf einer alten Pralinenschachtel.
+  static const zartbitter = AkteStil(
+    id: 'zartbitter',
+    akzent: Color(0xFFA6DEC2),
+    akzentHell: Color(0xFFD9F5E6),
+    hintergrund: Color(0xFF3B2016),
+    nacht: Color(0xFF150A06),
+    signal: Color(0xFFBF3565),
+    akzent2: Color(0xFFF2BC7E),
+    sigel: 'ZB',
+  );
+
   /// Kurbel und Klavier: roter Samt, Messing, das Licht des Projektors.
   static const stummfilm = AkteStil(
     id: 'stummfilm',
@@ -520,6 +544,7 @@ class AkteStil {
         'sendeschluss' => sendeschluss,
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
+        'zartbitter' => zartbitter,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
         'strasse' => strasse,
@@ -538,6 +563,7 @@ class AkteStil {
         'stummfilm' => stummfilm,
         'geruecht' => geruecht,
         'maulwurf' => maulwurf,
+        'stammrunde' => stammrunde,
         'hotel' => hotel,
         'gesucht' => gesucht,
         'passagiere' => passagiere,

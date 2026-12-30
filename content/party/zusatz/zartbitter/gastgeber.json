@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "zartbitter",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Eine alte Schokoladenfabrik, draußen Schnee und drinnen warmes Kupfer. Heute darf man schon vor dem Essen naschen.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Kartoffelsuppe",
+     "text": "Zuerst braucht jeder etwas Warmes und Salziges. Eine Kartoffelsuppe mit Brot macht satt, und danach schmeckt das Süße doppelt."
+    },
+    {
+     "name": "Schokoladenbrunnen ohne Brunnen",
+     "text": "Stellt eine Schüssel mit flüssiger Schokolade in warmes Wasser. Dazu gibt es Obst, Brezeln und lange Spieße."
+    },
+    {
+     "name": "Selbst gemachte Pralinen",
+     "text": "Rollt kleine Kugeln aus Datteln, Nüssen und Kakao. Wer eine misslungene erwischt, darf sich etwas wünschen."
+    },
+    {
+     "name": "Heißer Apfelsaft",
+     "text": "Apfelsaft mit Zimt und Orangenscheiben wärmt die Hände. Kakao mit Sahne geht natürlich auch."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Schachteln und Schleifen",
+     "text": "Leere Pralinenschachteln, Seidenpapier und rotes Band stehen auf dem Tisch. Mehr Fabrik braucht es nicht."
+    },
+    {
+     "name": "Schnee am Fenster",
+     "text": "Schneidet Flocken aus weißem Papier und klebt sie ans Glas. Puderzucker auf einem Tannenzweig sieht aus wie echter Schnee."
+    },
+    {
+     "name": "Etiketten für alles",
+     "text": "Schreibt für jedes Glas ein vornehmes Etikett. Auch Wasser klingt besser, wenn „Feinste Quelle“ daraufsteht."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Schürze und Schleife",
+     "text": "Eine Schürze, ein weißes Hemd oder ein langer Rock genügen. Mit Kochlöffel im Gürtel gehört ihr zur Fabrik."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Ein alter Walzer",
+     "text": "Leise Walzer und eine Lampe mit warmem Licht passen gut. Wenn im Spiel der Nebel kommt, schaltet ihr alles aus."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Alles fertig gekauft",
+     "text": "Eine bunte Mischung Pralinen, Brot und Suppe aus dem Glas. Füllt die Pralinen in eine Schüssel, und niemand fragt."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Preisausschreiben",
+  "text": "Herzlichen Glückwunsch! Sie haben einen Abend in unserer Schokoladenfabrik gewonnen. Naschen ist erlaubt, soviel man will. Bringen Sie Hunger mit und ziehen Sie sich warm an. Es schneit.",
+  "satz": "Schnell, bevor alles geschmolzen ist!"
+ }
+}

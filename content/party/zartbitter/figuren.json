@@ -1,0 +1,581 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Kanon der Figuren von Zartbitter 1908. Koordinaten in Metern auf dem Raster aus raeume.json; sie zeigen den Platz während der Ermittlungsrunden.",
+  "lookHinweis": "Haut- und Haarfarben sind über alle Figuren gestreut. kopf: Renderer-Kopfbedeckung (none, bun, cap, bowler, beret, cloche, fedora, detektivhut, kopftuch); statur und schnitt wie im Renderer (slim/normal/broad/tall/small, suit/dress).",
+  "detektiv": {
+    "id": "detective",
+    "title": "Der Kommissar / Die Kommissarin",
+    "selectableGenders": [
+      "m",
+      "w"
+    ],
+    "colorCode": "#E8D4A0",
+    "farbname": "Vanillegelb",
+    "startRoom": "probiersaal",
+    "ermittlungsOrt": "am_ehrenplatz",
+    "coordinates": {
+      "x": 21.5,
+      "y": 15.5
+    },
+    "visualSpecs": {
+      "silhouette": "Mittelgroß, ein wenig rundlich um die Manteltaschen, denn darin sind Pralinen",
+      "baseOutfit": "Vanillegelber Mantel, karierter Schal, Winterstiefel mit Schnee an den Spitzen",
+      "accessories": [
+        "Hut mit einer Schneeflocke, die nicht schmelzen will",
+        "Notizbuch mit einem Knopf auf dem Deckel",
+        "Löffel in der Brusttasche"
+      ],
+      "interactiveTool": "Taschenlampe",
+      "idleAnimation": "Steckt sich etwas in den Mund, kaut nachdenklich und schreibt eine Zeile auf"
+    },
+    "tatnacht": "Du hast ein Preisausschreiben gewonnen: „Einmal so viel naschen, wie man will“. Im Nebel sitzt du auf dem Ehrenplatz im Probiersaal. Du hast eine Schachtel auf dem Schoß und zählst leise mit.",
+    "auftrag": "Um fünf nach halb elf klingelt das Telefon beim Pförtner. Die Polizei sagt: „Das Tor geht erst um sechs auf, und über die Mauer kommt bei dem Schnee niemand. Sie sind doch vom Fach. Und Sie sind schon drin.“",
+    "nieVerdaechtig": true,
+    "look": {
+      "haut": "#e6b896",
+      "haar": "#4a3426",
+      "kopf": "fedora",
+      "statur": "normal",
+      "schnitt": "suit"
+    }
+  },
+  "opfer": {
+    "id": "ferdinand",
+    "name": "Ferdinand Himmelreich",
+    "age": 66,
+    "geschlecht": "m",
+    "roleTitle": "Schokoladenfabrikant",
+    "isNpc": true,
+    "colorCode": "#6B3B24",
+    "farbname": "Kakaobraun",
+    "startRoom": "giesssaal",
+    "ermittlungsOrt": "bei_ferdinand",
+    "coordinates": {
+      "x": 13.5,
+      "y": 4.5
+    },
+    "status": "Tot. Er sitzt auf seinem Probierstuhl, mitten im Gießsaal. Um ihn herum ist der Boden voll Schokolade, glatt und ohne eine einzige Fußspur. Sein blaues Rezeptbuch fehlt.",
+    "visualSpecs": {
+      "silhouette": "Rund, klein, immer auf den Zehenspitzen",
+      "outfit": "Kakaobrauner Gehrock, weiße Weste und eine Fliege mit Pralinenmuster",
+      "distinguishingFeature": "Ein weißer Backenbart, in dem fast immer Puderzucker hängt",
+      "idleAnimation": "Sitzt still auf dem Probierstuhl"
+    },
+    "motiveAndConflict": "Der Fabrikant kostete vierzig Jahre lang jede Sorte selbst. Beim Essen hielt er sein blaues Rezeptbuch hoch und sagte: „Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.“ Vier Leute glaubten da längst, es zu wissen.",
+    "warmeSeite": "Er kannte alle Kinder im Städtchen beim Namen, und jedes durfte sich am Zahltag etwas aussuchen.",
+    "erinnerung": "Am Nachmittag polierte er den Goldenen Löffel. Er sagte: „Den habe ich in Paris bekommen, für die beste Schokolade der Welt. Verdient habe ich ihn nicht. Aber das erzähle ich erst um Mitternacht.“",
+    "look": {
+      "haut": "#f3cfb6",
+      "haar": "#f0ece4",
+      "kopf": "none",
+      "statur": "broad",
+      "schnitt": "suit"
+    }
+  },
+  "figuren": [
+    {
+      "id": "valentin",
+      "name": "Valentin",
+      "vollerName": "Valentin Brückner",
+      "aussprache": "VA-len-tin",
+      "age": 38,
+      "geschlecht": "m",
+      "herkunft": "schwarzwäldisch",
+      "tier": 1,
+      "besetzungsplatz": 1,
+      "minPlayers": 1,
+      "roleTitle": "Der Schokoladenmeister",
+      "isPotentialKiller": true,
+      "colorCode": "#C58A3C",
+      "farbname": "Karamellbraun",
+      "startRoom": "marmorsaal",
+      "ermittlungsOrt": "am_marmortisch",
+      "coordinates": {
+        "x": 15.5,
+        "y": 15.5
+      },
+      "visualSpecs": {
+        "silhouette": "Groß, breite Schultern, Hände wie Tortenplatten",
+        "outfit": "Karamellbraune Jacke mit zwei Knopfreihen, weiße Schürze, hochgekrempelte Ärmel",
+        "distinguishingFeature": "Ein stählerner Spachtel, der an seinem Gürtel hängt wie bei anderen ein Säbel",
+        "idleAnimation": "Schabt mit der Hand durch die Luft, prüft den Glanz und nickt"
+      },
+      "motiveAndConflict": "Valentin rührt die berühmteste Schokolade des Landes, seit er ein Junge war. Auf der Schachtel steht sein Name nicht. Dann fand er einen Zettel des Fabrikanten: Ab Januar wird er nicht mehr gebraucht.",
+      "blackoutAlibi": "Behauptet, im Nebel auf dem Marmortisch Schokolade geschabt zu haben.",
+      "roleSecret": "Er mag keine Schokolade. In der Dose mit der Aufschrift „Politur“ liegen saure Gurken.",
+      "persoenlichesZiel": "Niemand soll die Dose mit der Politur öffnen.",
+      "nebendelikt": {
+        "id": "nd_gurken",
+        "text": "Der Schokoladenmeister mag keine Schokolade. In der Dose mit der Aufschrift „Politur“ liegen saure Gurken."
+      },
+      "loyalitaet": {
+        "zu": "finchen",
+        "grund": "Finchen darf bei ihm alles ausprobieren, und er probiert es sogar, obwohl er weiß, was kommt."
+      },
+      "luegen": [
+        {
+          "id": "luege_valentin_dose",
+          "behauptung": "In der Dose ist Politur für den Marmor.",
+          "wahrheit": "Darin sind saure Gurken. Schokolade mag er seit seiner Lehrzeit nicht mehr.",
+          "duWahrheit": "Darin sind saure Gurken. Schokolade magst du seit deiner Lehrzeit nicht mehr."
+        },
+        {
+          "id": "luege_valentin_januar",
+          "behauptung": "Auf den Januar freue ich mich.",
+          "wahrheit": "Er glaubt, dass er im Januar gehen muss. Den Zettel des Fabrikanten kann er auswendig.",
+          "duWahrheit": "Du glaubst, dass du im Januar gehen musst. Den Zettel des Fabrikanten kannst du auswendig."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er schabt Schokolade auf dem Marmortisch und summt seinen Walzer. Nach dem Nebel trägt er Säcke ins Kakaolager. Nur wenn Eugenie die Tat begeht, ist der Marmorsaal leer: Dann läuft er im Nebel über den Hof und fängt ein Schwein ein, das sich losgerissen hat."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt er den Goldenen Löffel vom Haken und schiebt ihn unter die Schürze. Im Nebel lässt er die Schokolade auf dem Marmortisch liegen und geht zum Gießsaal. Er kennt den Weg blind. Der Fabrikant sitzt allein auf seinem Probierstuhl. Danach nimmt Valentin das Rezeptbuch mit. An der Tür dreht er den Hahn vom großen Kessel auf. Das Rad klemmt, er hebelt mit dem Spachtel, und eine Ecke bricht ab. Dann fließt die Schokolade über seine Spuren. Das Buch versteckt er im Kakaolager, im Sack mit der Nummer sieben.",
+        "smokingGun": "Im Rad am Hahn steckt eine kleine Ecke aus Stahl. An Valentins Spachtel fehlt genau diese Ecke.",
+        "zusatzindiz": "In der Dose mit der Politur steckt ein Zettel des Fabrikanten: „Valentin wird ab Januar nicht mehr gebraucht“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#eebfa0",
+        "haar": "#6b4226",
+        "kopf": "cap",
+        "statur": "broad",
+        "schnitt": "suit"
+      },
+      "alltag": "Summt beim Schaben immer denselben Walzer. Am Takt hören alle, ob die Schokolade gelingt."
+    },
+    {
+      "id": "rosalie",
+      "name": "Rosalie",
+      "vollerName": "Rosalie Ambach",
+      "aussprache": "ro-sa-LIE",
+      "age": 31,
+      "geschlecht": "w",
+      "herkunft": "rheinisch",
+      "tier": 1,
+      "besetzungsplatz": 2,
+      "minPlayers": 2,
+      "roleTitle": "Die Pralinenmalerin",
+      "isPotentialKiller": true,
+      "colorCode": "#D45C86",
+      "farbname": "Himbeerrosa",
+      "startRoom": "malstube",
+      "ermittlungsOrt": "am_maltisch",
+      "coordinates": {
+        "x": 27.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Zierlich, gerade, der Pinsel immer waagerecht",
+        "outfit": "Himbeerrosa Kleid, darüber eine lange Malschürze mit Farbklecksen",
+        "distinguishingFeature": "Eine Malschürze mit Klecksen in allen Farben, nur Braun ist nie dabei",
+        "idleAnimation": "Malt eine Rose in die Luft, kneift ein Auge zu und setzt noch ein Blatt dazu"
+      },
+      "motiveAndConflict": "Rosalie malt auf jede Praline eine Rose, und keine gleicht der anderen. Ihr schönster Entwurf gewann in Brüssel einen Preis, unter dem Namen des Fabrikanten. Dann fand sie einen Bestellschein: Eine Malmaschine aus Chicago kann es auch.",
+      "blackoutAlibi": "Behauptet, im Nebel mit Florentin durch das Sprachrohr Stadt, Land, Fluss gespielt zu haben.",
+      "roleSecret": "Sie steckt heimlich kleine Sprüche in die Pralinen. Den Blechkasten bewacht ein Igel aus Marzipan.",
+      "persoenlichesZiel": "Niemand soll den Igel vom Blechkasten heben.",
+      "nebendelikt": {
+        "id": "nd_sprueche",
+        "text": "Steckt heimlich kleine Sprüche in die Pralinen. Auf einem steht: „Ihr Nachbar schnarcht. Heiraten Sie ihn trotzdem.“"
+      },
+      "loyalitaet": {
+        "zu": "florentin",
+        "grund": "Florentin zeigt ihre Rosen in jeder Stadt zuerst und sagt immer dazu, wer sie gemalt hat."
+      },
+      "luegen": [
+        {
+          "id": "luege_rosalie_kasten",
+          "behauptung": "In dem Blechkasten sind nur Pinsel.",
+          "wahrheit": "Darin liegen zweihundert kleine Sprüche. Sie rollt sie auf und steckt sie in die Pralinen.",
+          "duWahrheit": "Darin liegen zweihundert kleine Sprüche. Du rollst sie auf und steckst sie in die Pralinen."
+        },
+        {
+          "id": "luege_rosalie_entwurf",
+          "behauptung": "Wer die Rose entworfen hat, ist doch gleich.",
+          "wahrheit": "Es ist ihre Rose. Auf die Postkarte aus Brüssel hat sie „Meine!“ geschrieben, so fest, dass die Feder brach.",
+          "duWahrheit": "Es ist deine Rose. Auf die Postkarte aus Brüssel hast du „Meine!“ geschrieben, so fest, dass die Feder brach."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie spielt mit Florentin durch das Sprachrohr Stadt, Land, Fluss und gewinnt siebenmal. Einmal gewinnt sie mit einem Fluss, den es nicht gibt. Nach dem Nebel setzt sie ihrem Marzipanschloss einen Turm auf."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt sie den Goldenen Löffel vom Haken und rollt ihn in ein Maltuch. Im Nebel legt sie eine Pfeife an das Sprachrohr, damit es darin pfeift, und geht zum Gießsaal. Der Fabrikant sitzt allein auf seinem Probierstuhl. Danach nimmt Rosalie das Rezeptbuch mit. An der Tür dreht sie den Hahn vom großen Kessel auf, und die Schokolade fließt über ihre Spuren. Sie tritt zurück, aber der Saum ihrer Schürze ist schneller. Das Buch versteckt sie in ihrem Schloss aus Marzipan.",
+        "smokingGun": "Im Saum von Rosalies Malschürze klebt dunkle Schokolade. Sie malt mit allen Farben, nur nie mit Braun.",
+        "zusatzindiz": "In Rosalies Blechkasten liegt ein Bestellschein für eine Malmaschine aus Chicago. Daneben steht: „Malt tausend Rosen in der Stunde“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#f3d0bb",
+        "haar": "#7a2f22",
+        "kopf": "bun",
+        "statur": "slim",
+        "schnitt": "dress"
+      },
+      "alltag": "Isst jeden Mittag ein Butterbrot, auf das sie vorher etwas malt. Am Montag ist es meistens ein Segelschiff."
+    },
+    {
+      "id": "kaspar",
+      "name": "Kaspar",
+      "vollerName": "Kaspar Lohmann",
+      "aussprache": "KAS-par",
+      "age": 47,
+      "geschlecht": "m",
+      "herkunft": "westfälisch",
+      "tier": 1,
+      "besetzungsplatz": 3,
+      "minPlayers": 3,
+      "roleTitle": "Der Maschinist",
+      "isPotentialKiller": true,
+      "colorCode": "#4A5A6A",
+      "farbname": "Schiefergrau",
+      "startRoom": "kesselhaus",
+      "ermittlungsOrt": "am_grossen_rad",
+      "coordinates": {
+        "x": 3.5,
+        "y": 3.5
+      },
+      "visualSpecs": {
+        "silhouette": "Breit, gemütlich, kommt immer seitwärts durch die Tür",
+        "outfit": "Schiefergraue Weste mit zwei Reihen Messingknöpfen, Halstuch, schwere Stiefel",
+        "distinguishingFeature": "Zwei Reihen blanker Messingknöpfe, auf jedem eine kleine Flamme",
+        "idleAnimation": "Legt die Hand an die Wand, fühlt, wie warm sie ist, und brummt zufrieden"
+      },
+      "motiveAndConflict": "Kaspar hält den alten Kessel seit zwanzig Jahren am Leben, mit Geduld und Bindfaden. Das Kesselhaus ist sein Zuhause, und er wohnt dort nicht allein. Dann fand er einen Bauplan. Auf seinem Kesselhaus steht das Wort „abreißen“.",
+      "blackoutAlibi": "Behauptet, im Nebel das große Rad gedreht zu haben, damit der Druck sinkt.",
+      "roleSecret": "Hinter den Kohlen wohnt ein Schwein. Es heißt Trüffel und bekommt alle schiefen Pralinen.",
+      "persoenlichesZiel": "Niemand soll hinter die Bretterwand schauen.",
+      "nebendelikt": {
+        "id": "nd_schwein",
+        "text": "Versteckt hinter den Kohlen ein Schwein. Es heißt Trüffel und bekommt alle Pralinen, die schief geworden sind."
+      },
+      "loyalitaet": {
+        "zu": "balduin",
+        "grund": "Balduin trinkt jede Nacht um zwei einen Kakao mit ihm und fragt nie, wer da schnarcht."
+      },
+      "luegen": [
+        {
+          "id": "luege_kaspar_grunzen",
+          "behauptung": "Das Grunzen kommt vom Kessel.",
+          "wahrheit": "Es kommt von einem Schwein. Trüffel sollte im Sommer auf den Markt, und dann sah es ihn an.",
+          "duWahrheit": "Es kommt von einem Schwein. Trüffel sollte im Sommer auf den Markt, und dann sah es dich an."
+        },
+        {
+          "id": "luege_kaspar_plan",
+          "behauptung": "Von einem Umbau weiß ich nichts.",
+          "wahrheit": "Er hat den Bauplan gefunden. Seitdem überlegt er, wo ein Mann und ein Schwein zusammen wohnen können.",
+          "duWahrheit": "Du hast den Bauplan gefunden. Seitdem überlegst du, wo ein Mann und ein Schwein zusammen wohnen können."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er dreht das große Rad, jede Minute ein Stück, und der Druck sinkt. Dabei erzählt er Trüffel, dass alles gut wird. Nach dem Nebel trägt er Säcke ins Kakaolager."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt er den Goldenen Löffel vom Haken und steckt ihn hinter die Weste. Im Nebel lässt er das große Rad los und tastet sich zum Gießsaal, an den warmen Leitungen entlang. Der Fabrikant sitzt allein auf seinem Probierstuhl. Danach nimmt Kaspar das Rezeptbuch mit. An der Tür stemmt er sich gegen den Hahn vom großen Kessel, und dabei springt ein Knopf von seiner Weste. Dann fließt die Schokolade über seine Spuren. Das Buch versteckt er im Kakaolager, in der Kiste mit den Ofenrohren.",
+        "smokingGun": "Hinter dem Hahn vom großen Kessel liegt ein Messingknopf mit einer Flamme. An Kaspars Weste fehlt genau so einer.",
+        "zusatzindiz": "Hinter der Bretterwand hängt ein Bauplan. Auf dem Kesselhaus steht in der Schrift des Fabrikanten: „Abreißen“, und dann hat jemand das Papier angefressen."
+      },
+      "look": {
+        "haut": "#e2ae8c",
+        "haar": "#3a2c24",
+        "kopf": "none",
+        "statur": "broad",
+        "schnitt": "suit"
+      },
+      "alltag": "Spricht mit jeder Maschine und siezt den großen Kessel. „Der ist älter als ich“, sagt er."
+    },
+    {
+      "id": "eugenie",
+      "name": "Eugenie",
+      "vollerName": "Eugenie Himmelreich",
+      "aussprache": "eu-ge-NIE",
+      "age": 58,
+      "geschlecht": "w",
+      "herkunft": "rheinisch",
+      "tier": 1,
+      "besetzungsplatz": 4,
+      "minPlayers": 4,
+      "roleTitle": "Die Buchhalterin",
+      "isPotentialKiller": true,
+      "colorCode": "#5B3F8C",
+      "farbname": "Veilchenblau",
+      "startRoom": "kontor",
+      "ermittlungsOrt": "am_schreibtisch",
+      "coordinates": {
+        "x": 9.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schmal, kerzengerade, der Blick über den Brillenrand",
+        "outfit": "Veilchenblaues Kleid mit hohem Kragen, Ärmelschoner, Brille an einer Kette",
+        "distinguishingFeature": "Ein langes Lineal aus Holz, das sie nie aus der Hand legt",
+        "idleAnimation": "Zieht mit dem Lineal eine Linie in die Luft und prüft, ob alle darunter stehen"
+      },
+      "motiveAndConflict": "Eugenie ist die Schwester des Fabrikanten und führt seit vierzig Jahren die Bücher. Auf jeder Schachtel steht „Himmelreich und Sohn“. Einen Sohn gab es nie, nur eine Schwester. Dann fand sie seinen Brief an den Notar.",
+      "blackoutAlibi": "Behauptet, im Nebel die ganze Zeit an der Rechenmaschine gesessen zu haben.",
+      "roleSecret": "Sie nascht heimlich Nougat von der Konkurrenz. Im Kassenbuch steht das jeden Monat unter „Mäusefraß“.",
+      "persoenlichesZiel": "Niemand soll die Spalte mit den Mäusen nachrechnen.",
+      "nebendelikt": {
+        "id": "nd_maeuse",
+        "text": "Nascht heimlich Nougat von der Konkurrenz. Im Kassenbuch steht das jeden Monat unter „Mäusefraß“."
+      },
+      "loyalitaet": {
+        "zu": "rosalie",
+        "grund": "Rosalie hat ihr zum Namenstag eine Praline mit einem winzigen Lineal bemalt, auf den Millimeter genau."
+      },
+      "luegen": [
+        {
+          "id": "luege_eugenie_maeuse",
+          "behauptung": "Die Mäuse fressen uns noch arm.",
+          "wahrheit": "Es gibt keine Mäuse. Es gibt drei Pfund Nougat im Monat, und die sind von Prinz.",
+          "duWahrheit": "Es gibt keine Mäuse. Es gibt drei Pfund Nougat im Monat, und die sind von Prinz."
+        },
+        {
+          "id": "luege_eugenie_sohn",
+          "behauptung": "Was auf der Schachtel steht, ist mir gleich.",
+          "wahrheit": "Sie hat auf einem Deckel das Wort „Sohn“ durchgestrichen. Darüber hat sie siebenmal „Schwester“ geübt.",
+          "duWahrheit": "Du hast auf einem Deckel das Wort „Sohn“ durchgestrichen. Darüber hast du siebenmal „Schwester“ geübt."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie rechnet den ganzen Nebel hindurch, vierzig Summen, und die Klingel bimmelt jedes Mal. Dazwischen isst sie Nougat. Nach dem Nebel stellt sie die Kassenbücher neu auf."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt sie den Goldenen Löffel vom Haken und legt ihn unter ihre Schals. Im Nebel tippt sie drei Summen. Dann geht sie zum Gießsaal, das Lineal immer an der Wand entlang. Ihr Bruder sitzt allein auf seinem Probierstuhl. Danach nimmt Eugenie das Rezeptbuch mit. An der Tür klemmt der Hahn vom großen Kessel, und sie hebelt mit dem Lineal. Es bricht. Dann fließt die Schokolade über ihre Spuren. Das Buch versteckt sie im Kontor, zwischen lauter blauen Kassenbüchern.",
+        "smokingGun": "Am großen Kessel klemmt ein Holzsplitter mit den Zahlen zwölf und dreizehn. Eugenies Lineal hört bei elf auf.",
+        "zusatzindiz": "In einem Kassenbuch steckt ein Briefentwurf an den Notar: „Leider hat meine Schwester keinen Anteil“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#f4d8c8",
+        "haar": "#a9a4a0",
+        "kopf": "bun",
+        "statur": "tall",
+        "schnitt": "dress"
+      },
+      "alltag": "Misst jeden Freitag nach, ob die Bleistifte gleich lang sind. Der kürzeste bekommt ein freundliches Wort."
+    },
+    {
+      "id": "finchen",
+      "name": "Finchen",
+      "vollerName": "Josefine Kranz",
+      "aussprache": "FIN-chen",
+      "age": 18,
+      "geschlecht": "w",
+      "herkunft": "thüringisch",
+      "tier": 2,
+      "besetzungsplatz": 5,
+      "minPlayers": 5,
+      "roleTitle": "Das Lehrmädchen",
+      "isPotentialKiller": false,
+      "colorCode": "#7FB069",
+      "farbname": "Pistaziengrün",
+      "startRoom": "versuchskueche",
+      "ermittlungsOrt": "am_versuchstisch",
+      "coordinates": {
+        "x": 9.5,
+        "y": 16.5
+      },
+      "visualSpecs": {
+        "silhouette": "Klein, flink, ein Zopf immer im Teig",
+        "outfit": "Pistaziengrünes Kleid mit aufgenähten Taschen, bekleckerte Schürze, dicke Strümpfe",
+        "distinguishingFeature": "Zwei feste Zöpfe, ein Kochlöffel hinter dem Ohr und Senf an der Nasenspitze",
+        "idleAnimation": "Rührt in einem unsichtbaren Topf, kostet und verzieht das Gesicht"
+      },
+      "motiveAndConflict": "Finchen ist im ersten Lehrjahr und will eine Praline erfinden, die es noch nie gab. Bisher gab es Senf, Zwiebel und Fichtennadel. Der Fabrikant kostete jede und sagte immer: „Interessant.“",
+      "blackoutAlibi": "Stand im Nebel in der Versuchsküche, gleich neben dem Marmorsaal.",
+      "roleSecret": "Sie hat die Formen verwechselt. Unter dem weißen Tuch im Kühlraum stehen sechzig Nikoläuse mit Hasenohren.",
+      "persoenlichesZiel": "Niemand soll das weiße Tuch im Kühlraum anheben.",
+      "nebendelikt": {
+        "id": "nd_ohren",
+        "text": "Hat die Formen verwechselt. Unter dem weißen Tuch im Kühlraum stehen sechzig Nikoläuse mit Hasenohren."
+      },
+      "loyalitaet": {
+        "zu": "valentin",
+        "grund": "Valentin hat an ihrem ersten Tag gesagt, er habe auch einmal einen Kessel umgeworfen. Das war gelogen, und es half."
+      },
+      "luegen": [
+        {
+          "id": "luege_finchen_tuch",
+          "behauptung": "Unter dem weißen Tuch ist nur altes Blech.",
+          "wahrheit": "Darunter stehen sechzig Nikoläuse mit Hasenohren. Einer hat außerdem ein Osterei.",
+          "duWahrheit": "Darunter stehen sechzig Nikoläuse mit Hasenohren. Einer hat außerdem ein Osterei."
+        }
+      ],
+      "look": {
+        "haut": "#f6cfb0",
+        "haar": "#c98a3e",
+        "kopf": "none",
+        "statur": "small",
+        "schnitt": "dress"
+      },
+      "alltag": "Schreibt jede misslungene Sorte in ein Heft. Es ist schon das dritte Heft."
+    },
+    {
+      "id": "florentin",
+      "name": "Florentin",
+      "vollerName": "Florentin Wunderlich",
+      "aussprache": "flo-ren-TIN",
+      "age": 44,
+      "geschlecht": "m",
+      "herkunft": "fränkisch",
+      "tier": 2,
+      "besetzungsplatz": 6,
+      "minPlayers": 6,
+      "roleTitle": "Der Handlungsreisende",
+      "isPotentialKiller": false,
+      "colorCode": "#2F7F86",
+      "farbname": "Petrolgrün",
+      "startRoom": "musterzimmer",
+      "ermittlungsOrt": "am_mustertisch",
+      "coordinates": {
+        "x": 21.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schlank, federnd, die Arme immer weit offen",
+        "outfit": "Petrolgrüner Reisemantel, gelbe Weste, Gamaschen",
+        "distinguishingFeature": "Ein gezwirbelter Schnurrbart und eine Reisetasche voller Aufkleber",
+        "idleAnimation": "Lüftet einen unsichtbaren Hut und verkauft der Luft eine Schachtel"
+      },
+      "motiveAndConflict": "Florentin verkauft Himmelreichs Schokolade in ganz Europa, sagt er. Seine Reiseberichte liest die halbe Fabrik beim Frühstück. Der Fabrikant zahlte ihm jede Fahrkarte und fragte nie nach den Abschnitten.",
+      "blackoutAlibi": "Saß im Nebel im Musterzimmer, am anderen Ende vom Sprachrohr.",
+      "roleSecret": "Er war noch nie in Paris. Seine Reiseberichte schreibt er im Bahnhofscafé, zwei Straßen weiter.",
+      "persoenlichesZiel": "Niemand soll die Aufkleber auf seiner Tasche genau ansehen.",
+      "nebendelikt": {
+        "id": "nd_paris",
+        "text": "War noch nie in Paris. Seine berühmten Reiseberichte schreibt er im Bahnhofscafé, zwei Straßen weiter."
+      },
+      "loyalitaet": {
+        "zu": "rosalie",
+        "grund": "Rosalie hat ihm für seine Tasche einen Eiffelturm gemalt und keine einzige Frage gestellt."
+      },
+      "luegen": [
+        {
+          "id": "luege_florentin_paris",
+          "behauptung": "In Paris kennt mich jeder Kellner.",
+          "wahrheit": "Er war noch nie in Paris. Der Kellner im Bahnhofscafé kennt ihn dafür sehr gut.",
+          "duWahrheit": "Du warst noch nie in Paris. Der Kellner im Bahnhofscafé kennt dich dafür sehr gut."
+        }
+      ],
+      "look": {
+        "haut": "#dba884",
+        "haar": "#2b201b",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Grüßt in elf Sprachen und kann in keiner nach dem Weg fragen."
+    },
+    {
+      "id": "balduin",
+      "name": "Balduin",
+      "vollerName": "Balduin Nachtigall",
+      "aussprache": "BAL-du-in",
+      "age": 62,
+      "geschlecht": "m",
+      "herkunft": "böhmisch",
+      "tier": 3,
+      "besetzungsplatz": 7,
+      "minPlayers": 7,
+      "roleTitle": "Der Nachtwächter",
+      "isPotentialKiller": false,
+      "colorCode": "#8A4B2A",
+      "farbname": "Kastanienbraun",
+      "startRoom": "pfoertnerhaus",
+      "ermittlungsOrt": "am_telefon",
+      "coordinates": {
+        "x": 3.5,
+        "y": 24.5
+      },
+      "visualSpecs": {
+        "silhouette": "Groß, rund, geht in Filzschuhen und trotzdem hörbar",
+        "outfit": "Kastanienbrauner Mantel mit breitem Gürtel, Wollschal, Filzschuhe",
+        "distinguishingFeature": "Ein Schlüsselbund, so groß wie ein Blumenkranz, und ein grauer Schnauzbart",
+        "idleAnimation": "Zählt seine Schlüssel, verzählt sich und fängt von vorn an"
+      },
+      "motiveAndConflict": "Balduin bewacht die Fabrik seit dreißig Jahren und zieht jeden Abend das Uhrwerk am Tor auf. Er weiß, was in der Nacht grunzt, klappert und schnarcht. Weitergesagt hat er es nie.",
+      "blackoutAlibi": "Saß im Nebel im Pförtnerhaus und ließ den Druckmesser nicht aus den Augen.",
+      "roleSecret": "Er fürchtet sich im Dunkeln. Darum singt er auf jeder Runde, und zwar alle Strophen.",
+      "persoenlichesZiel": "Niemand soll fragen, warum er nachts singt.",
+      "nebendelikt": {
+        "id": "nd_dunkel",
+        "text": "Der Nachtwächter fürchtet sich im Dunkeln. Darum singt er auf jeder Runde, und zwar alle Strophen."
+      },
+      "loyalitaet": {
+        "zu": "kaspar",
+        "grund": "Kaspar lässt nachts die Klappe am Kessel offen, damit auf dem Hof ein Licht zu sehen ist."
+      },
+      "luegen": [
+        {
+          "id": "luege_balduin_dunkel",
+          "behauptung": "Im Dunkeln fühle ich mich am wohlsten.",
+          "wahrheit": "Er fürchtet sich im Dunkeln. Darum hat er vier Laternen, und keine davon ist jemals aus.",
+          "duWahrheit": "Du fürchtest dich im Dunkeln. Darum hast du vier Laternen, und keine davon ist jemals aus."
+        }
+      ],
+      "look": {
+        "haut": "#efc4a6",
+        "haar": "#8d8781",
+        "kopf": "cap",
+        "statur": "broad",
+        "schnitt": "suit"
+      },
+      "alltag": "Backt mittwochs Buchteln auf dem kleinen Ofen. Mittwochs hat am Tor noch nie jemand gestohlen, alle stehen an."
+    },
+    {
+      "id": "philippa",
+      "name": "Philippa",
+      "vollerName": "Philippa Prinz",
+      "aussprache": "fi-LIP-pa",
+      "age": 49,
+      "geschlecht": "w",
+      "herkunft": "hamburgisch",
+      "tier": 3,
+      "besetzungsplatz": 8,
+      "minPlayers": 8,
+      "roleTitle": "Die Konkurrentin",
+      "isPotentialKiller": false,
+      "colorCode": "#B3202E",
+      "farbname": "Kirschrot",
+      "startRoom": "salon",
+      "ermittlungsOrt": "im_salon",
+      "coordinates": {
+        "x": 15.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Elegant, schnell, der Hut immer als Erster im Zimmer",
+        "outfit": "Kirschroter Mantel mit Pelzkragen, großer Hut, Handschuhe bis zum Ellenbogen",
+        "distinguishingFeature": "Eine Handtasche, aus der manchmal ein falscher Bart schaut",
+        "idleAnimation": "Rümpft die Nase, schnuppert dann doch und schließt kurz die Augen"
+      },
+      "motiveAndConflict": "Philippa leitet die Firma „Schokolade Prinz“ und schimpft öffentlich über Himmelreich. Heute kam sie mit einer Einladung. Darin schrieb der Fabrikant: „Ab morgen gehört die Fabrik nicht mehr mir.“ Seitdem fragt sie sich, wem dann.",
+      "blackoutAlibi": "Saß im Nebel im Salon, gleich neben dem Kontor.",
+      "roleSecret": "Sie kauft jeden Freitag heimlich Himmelreich-Schokolade, mit einem falschen Bart im Gesicht.",
+      "persoenlichesZiel": "Niemand soll in ihre Handtasche schauen.",
+      "nebendelikt": {
+        "id": "nd_bart",
+        "text": "Kauft jeden Freitag heimlich Himmelreich-Schokolade, mit einem falschen Bart im Gesicht."
+      },
+      "loyalitaet": {
+        "zu": "eugenie",
+        "grund": "Eugenie saß in der Schule neben ihr und hat sie nie verraten, auch nicht nach der Sache mit dem Tintenfass."
+      },
+      "luegen": [
+        {
+          "id": "luege_philippa_bart",
+          "behauptung": "Himmelreich-Schokolade rühre ich nicht an.",
+          "wahrheit": "Sie kauft sie jeden Freitag im Laden am Markt. Dort heißt sie Herr Schmidt und hat einen Bart.",
+          "duWahrheit": "Du kaufst sie jeden Freitag im Laden am Markt. Dort heißt du Herr Schmidt und hast einen Bart."
+        }
+      ],
+      "look": {
+        "haut": "#ecc3a4",
+        "haar": "#1f1a1c",
+        "kopf": "cloche",
+        "statur": "slim",
+        "schnitt": "dress"
+      },
+      "alltag": "Schickt Himmelreich zu jedem Namenstag eine Schachtel Prinz-Pralinen. Auf der Karte steht: „Zum Lernen.“"
+    }
+  ]
+}

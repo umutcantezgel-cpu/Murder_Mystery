@@ -68,7 +68,7 @@ Fensterglas klebt (`sprung`, `eisriegel`), bleibt, wo es ist. Eine Szene ansehen
 `SZENEN='content/handgriffe/nachtexpress.json|Im Klavier' flutter test tool/bild/nahaufnahme_bogen_test.dart`
 (`HOCH=1` für das Handy).
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`, `panzerhandschuh`, `harke`, `lautsprecher`, `staubklinge`, `staubkreis`, `staubhammer`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `briefblock`, `handyfoto`, `mehrfachsteckdose`, `klebebandlampe`, `namensliste`, `puderdose`, `quittung`, `reisepass`, `rezeptheft`, `rosenkarte`, `scheckheft`, `skizzenbuch`, `sofortbild`, `textheft`, `zollstock`, `stollenabsatz`, `stollenluecke`, `stiefelspur`, `cowboyabsatz`, `posthornabsatz`, `pantoffelspur`, `wachslache`, `absatzdruck`, `sohlenkarte_kreuz`, `sohlenkarte_glatt`, `sohlenkarte_stollen`, `sohlenkarte_luecke`, `glattstelle`, `hakenbrett`, `strohhut`, `bueste`, `bronzenase`, `holzgesicht`, `schreibmaschine`, `flamingo`, `koffer`, `serviettenschwan`, `scheinwerfer`, `oeffner`, `akkordeon`, `schirmmuetze`, `krone`, `grubenlampe`, `grubenhelm`, `thermometer`, `batterie`, `trichter`, `kurbel`, `spieluhr`, `bratgabel`, `schraubenschluessel`, `rohrpostbuechse`, `papierlaterne`, `kuchenstueck`, `schwimmweste`, `decke`, `filzeule`, `igelbild`, `sternpapier`, `lochrand`, `schwimmfuss`, `graukasten`, `rahmen`, `gemaelde`, `fensterblick`, `kurvenblatt`, `eimer`, `eisenplatte`, `lasthaken`, `karabiner`, `gewicht`, `teppich`, `nagel`, `papierkranich`, `broetchentuete`, `kopierer`, `telefon`, `klinke`, `postkarte`, `papierschnipsel`, `schraubenzieher`, `strichbild`, `silberring`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`, `panzerhandschuh`, `harke`, `lautsprecher`, `staubklinge`, `staubkreis`, `staubhammer`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `briefblock`, `handyfoto`, `mehrfachsteckdose`, `klebebandlampe`, `namensliste`, `puderdose`, `quittung`, `reisepass`, `rezeptheft`, `rosenkarte`, `scheckheft`, `skizzenbuch`, `sofortbild`, `textheft`, `zollstock`, `stollenabsatz`, `stollenluecke`, `stiefelspur`, `cowboyabsatz`, `posthornabsatz`, `pantoffelspur`, `wachslache`, `absatzdruck`, `sohlenkarte_kreuz`, `sohlenkarte_glatt`, `sohlenkarte_stollen`, `sohlenkarte_luecke`, `glattstelle`, `hakenbrett`, `strohhut`, `bueste`, `bronzenase`, `holzgesicht`, `schreibmaschine`, `flamingo`, `koffer`, `serviettenschwan`, `scheinwerfer`, `oeffner`, `akkordeon`, `schirmmuetze`, `krone`, `grubenlampe`, `grubenhelm`, `thermometer`, `batterie`, `trichter`, `kurbel`, `spieluhr`, `bratgabel`, `schraubenschluessel`, `rohrpostbuechse`, `papierlaterne`, `kuchenstueck`, `schwimmweste`, `decke`, `filzeule`, `igelbild`, `sternpapier`, `lochrand`, `schwimmfuss`, `graukasten`, `rahmen`, `gemaelde`, `fensterblick`, `kurvenblatt`, `eimer`, `eisenplatte`, `lasthaken`, `karabiner`, `gewicht`, `teppich`, `nagel`, `papierkranich`, `broetchentuete`, `kopierer`, `telefon`, `klinke`, `postkarte`, `papierschnipsel`, `schraubenzieher`, `strichbild`, `silberring`, `absperrrad`, `goldloeffel`, `gurke`, `haselnuss`, `kakaobohnen`, `linealstueck`, `marzipanigel`, `marzipanturm`, `nikolaus`, `ofenrohr`, `pappmedaille`, `praline`, `schachteldeckel`, `schokoplatte`, `schwein`, `spruchrollen`, `stahlecke`, `zuckerprinzessin`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -1013,6 +1013,91 @@ Alle Maße gelten im Hof, 80 breit und 52 hoch, der Schnee reicht von 5 bis 75 u
 | `wo`, `frage`, `da`, `nein` | die Tür, die Frage dazu, richtig, falsch |
 | `frei` | 1: Man darf von Anfang an auf eine Tür zeigen, ohne alles gelesen zu haben (frische Aufgaben) |
 | `dinge` | was im Schnee liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` |
+
+## `tuchprobe`: was strich über die Hand?
+
+Eine Hand liegt flach auf dem Tisch, ihr Besitzer hat die Augen zu. Man nimmt ein Tuch aus dem Fach und zieht es langsam darüber: Jeder Faden folgt der vorderen
+Kante, schwere Tücher kommen träge nach, die Hand beult den Stoff aus. Der Reihe nach spürt die Hand Wärme, Gewicht, Fäden und das Ende; auf den Zetteln
+erscheinen dazu Haken und Kreuze. Zu schnell gezogen spürt sie nur den Wind. Geschafft ist es, wenn zu einem Tuch alle Zettel passen. Wie sich ein Tuch
+anfühlt, steht fest in `Tuchart`. Regeln: `tuchprobe_spiel.dart`, Hand und Stoffe: `bild/tuchprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `tuecher` | zwei bis sechs: `art` (`boa`, `seide`, `tischdecke`, `stola`, `strickschal`, `spitze`, `samt`, `netz`), `name` (Schildchen, höchstens zwölf Zeichen), `text` (was man hört, wenn es das falsche war) |
+| `saetze` | zwei bis vier Zettel: `gefuehl`, `soll`, `text`, jedes Gefühl nur einmal |
+| `gefuehl` und `soll` | `waerme`: `warm`, `kuehl`. `gewicht`: `leicht`, `schwer`. `faden`: `federn`, `glatt`, `grob`, `gedreht`, `rippen`, `loecher`, `flor`. `ende`: `flaum`, `saum`, `quaste`, `knoten`, `bommel`, `bogen` |
+| `wer` | wem die Hand gehört; spricht `anfang`, `ganz` und die Sätze zu den Tüchern |
+| `anfang`, `ganz` | am Anfang (noch einmal zu lesen beim Antippen eines Zettels) und am Schluss |
+
+## `kastanien`: von wem ist hier die Rede?
+
+Auf einer Bank im nächtlichen Garten stehen Figuren aus Kastanien, Eicheln und Nussschalen. Man fasst sie an: Auf den Kopf drücken, hochheben und fallen lassen,
+mit der Laterne ins Gesicht leuchten (das Auge erscheint groß, das Lid kommt von oben oder von unten), an der Haustür läuten und sehen, wie lange jemand für zwölf
+Meter braucht. Mit mehreren Figuren sucht man die, zu der alle Sätze auf den Zetteln passen; Haken und Kreuze kommen von selbst. Mit einer einzigen Figur
+probiert man jeden Satz an ihr aus und legt ihn danach auf einen von zwei Haufen. Wer was tut, steht fest in `Kastanienart`. Regeln: `kastanien_spiel.dart`,
+Figuren und Garten: `bild/kastanien.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `figuren` | eine bis sechs: `art` (`mann`, `dackel`, `schildkroete`, `zwerg`, `kuerbis`, `igel`, `ente`, `schnecke`), `name` (Schildchen, höchstens elf Zeichen), dazu je Probe ein eigener Satz, was man bei ihr liest. Fehlt er, kommt der übliche |
+| `saetze` | `probe`, `soll`, `text`, bei einer einzigen Figur auch `danach` (was man nach dem Ausprobieren liest). Bis zu acht bei einer Figur, bis zu vier bei mehreren, jede Probe nur einmal |
+| ` probe` und `soll` | `kopf`: `ein`, `bleibt`. `kippen`: `selbst`, `hilfe` (muss umgedreht werden), `liegt`. `licht`: `oben`, `unten`, `nie`. `rufen`: `blitz` (zwei Sekunden), `flink` (elf Sekunden), `halbe` (Stunde), `nacht`, `nie`. `streichen`, `bahn`, `hut`: `ja`, `nein` (nur für `mann` gezeichnet) |
+| `links`, `rechts` | die Schilder an den beiden Haufen |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
+## `kantenprobe`: womit wurde das Papier abgetrennt?
+
+Unter einer Leselupe liegt ein altes Stück Papier, daneben Schmierpapier und ein Kasten mit Werkzeugen. Man nimmt eines, zieht es auf der gestrichelten Linie
+entlang (oder gleich aus dem Kasten aufs Papier) und hat danach selbst so eine Kante: mit der Schere hopst sie zwischen zwei Schnitten, am Lineal ist sie gerade
+und hat einen Bleistiftpunkt, mit der Hand wird sie so krumm, wie man gefahren ist. Die eigene Probe liegt dann im Fach des Werkzeugs. Tippt man sie an, legt sie
+sich unter das alte Papier. Passt sie nicht, sagt das Spiel, woran man es sieht (`KantenSpiel.unterschied`). Zuletzt kann man dieselbe Arbeit noch ein paar Mal
+machen, und auf jedem Zettel steht etwas anderes. Regeln und Kanten: `kantenprobe_spiel.dart`, Bild: `bild/kantenprobe.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `werkzeuge` | drei bis sechs aus `schere`, `messer`, `lineal`, `hand`, `falz` (falten, glattstreichen, abreißen), `wasser` (nasser Pinsel), `zacken` (Rand wie an einer Briefmarke) |
+| `kanten` | eine bis fünf, der Reihe nach: `art` (ein Werkzeug aus dem Kasten, jedes nur einmal), `name` (Schildchen), `zeile` (was auf dem alten Papier noch zu lesen ist, höchstens 24 Zeichen), `text` (was man liest, wenn die Probe passt) |
+| `nochmal`, `nochwie` | was auf den Zetteln steht, die man danach genauso macht, und die Bitte darum. Ohne `nochmal` ist nach der letzten Kante Schluss |
+| `anfang`, `ganz` | am Anfang und am Schluss |
+
+## `laermstreifen`: was das Messgerät gehört hat
+
+Quer über den Tisch läuft der Papierstreifen eines Messgeräts, darauf hat eine Feder einen ganzen Abend lang mitgeschrieben. Davor liegen Dinge, die klingen:
+Man schüttelt die Glocke, rührt im Topf, lässt den Bleistift fallen, hält den Finger darauf oder klopft. Ein zweites Gerät schreibt jedes Geräusch auf einen
+durchsichtigen Zettel, der sich auf den Streifen legt. Den Streifen zieht man darunter durch, bis zu der Zeit, die auf dem Zettel steht; er rastet auf vollen
+Minuten ein (Mausrad oder Bild auf und ab auch). Liegt Zacken auf Zacken, kommt der grüne Stempel, ist dort nur eine glatte Linie, der Rotstift. Dieselbe Form
+kann anderswo noch einmal stehen, es zählt die Zeit. Zuletzt sucht man die Minute, ab der die Linie nicht mehr zittert. Regeln und Formen:
+`laermstreifen_spiel.dart`, Bild: `bild/laermstreifen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `uhr`, `von`, `bis` | die volle Stunde, von der aus alle Minuten zählen, und der Anfang und das Ende des Streifens (`-10` bis `16`) |
+| `anfangs` | diese Minute liegt am Anfang in der Mitte |
+| `laute` | zwei bis sechs: `name` (Schildchen), `zettel` (was es war und wann, höchstens zwei kurze Zeilen), `text` (was man liest, wenn es verglichen ist), `minute`, bei etwas Langem auch `ende`, `fehlt` (steht nicht auf dem Streifen), dazu `bild`, `geste`, `form`, `klang` |
+| ` bild` | ein Fundstück, außerdem `kragen` (der eigene Hals). Bei `ruehren` wird aus `loeffel` ein Suppentopf und aus `teetasse` eine Tasse Tee |
+| ` geste` | `schuetteln`, `ruehren`, `fallen`, `halten`, `klopfen` |
+| ` form` | `glocke`, `ruehren`, `klack`, `schniefen`, `raeuspern`, `klimpern`, `muenze`, `scheppern`, `plumps`, `klopfen`, `kichern`, `quietschen`, `niesen`, `zacken`. Jede nur bei einem Geräusch |
+| `echos` | `laut` (Nummer ab null) und `minute`: dieselbe Form noch einmal, zur falschen Zeit |
+| `andere` | `form` und `minute`: was sonst noch zu hören war |
+| `taub` | `[von, bis]`: Dazwischen hat das Gerät nichts gehört. Was fehlt, liegt darin. Ohne das Feld entfällt der letzte Schritt |
+| `anfang`, `frage`, `ganz` | am Anfang, vor dem letzten Schritt und am Schluss |
+
+## `packen`: der Koffer
+
+Ein offener Koffer mit Kästchen im Futter, davor lauter Dinge, von denen jedes eine eigene Form hat. Ziehen legt etwas hinein und rückt es auf den nächsten
+freien Platz, Antippen dreht es (Mausrad oder R auch), und Kleines springt beim Antippen von selbst in die engste Lücke. Manches soll gar nicht mit und kommt
+wieder heraus, mit einer Bemerkung. Ist alles drin, klappt der Deckel herunter und will dreimal zugedrückt werden. Ein Tipp zeigt den Umriss, wo etwas
+hingehört, der nächste legt es hin; was im Weg liegt, kommt dabei wieder heraus. Regeln und Formen: `packen_spiel.dart`, Koffer: `bild/packen.dart`, die
+Dinge: `bild/packdinge.dart` (ein Kästchen ist dort zehn Einheiten breit).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `breite`, `hoehe` | Kästchen im Koffer, höchstens 9 mal 8. Übersichtlich bleibt es bis 7 mal 6 |
+| `dinge` | `was`, dazu `farbe` (sechs Stellen), `dreh` (0 bis 3, wie es anfangs liegt), `zahl`, `text` (was man beim Hineinlegen liest, bei gleichen Dingen einmal) und `nein` (kommt nicht mit). Zusammen höchstens so viele Kästchen, wie der Koffer hat |
+| ` was` | `hemd`, `pullover`, `hose`, `stiefel`, `stiefel2`, `schirm`, `hut`, `tuch`, `buch`, `pudding`, `rechnung`, `zahnbuerste`, `taschenlampe`, `floete`, `kamm`, `soldat`, `flasche`, `teekanne`, `kopfhoerer`, `ukulele`, `schal`, `leuchter`, `teddy`, `kaktus`, `banane`, `bumerang`; ein Kästchen klein: `socken`, `apfel`, `wecker`, `ente`, `ball` |
+| ` wo` | `[x, y, dreh]`: wie es sicher passt. Nur nötig, wenn kaum etwas Kleines dabei ist, sonst findet der Tipp selbst einen Weg |
+| `zettel` | Name auf dem Schild am Deckel |
+| `anfang`, `voll`, `ganz` | am Anfang, wenn alles drin ist, und wenn der Deckel zu ist |
 
 ## `stofflupe`: wer trägt was?
 

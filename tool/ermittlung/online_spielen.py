@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Spielt Krimiabende, bei denen jeder am eigenen Gerät sitzt: ein Gastgeber und drei Gäste, nur mit den Tasten des Controllers.
 
-  python3 tool/ermittlung/online_spielen.py                    alle acht Akten nacheinander
+  python3 tool/ermittlung/online_spielen.py                    alle neun Akten nacheinander
   python3 tool/ermittlung/online_spielen.py ravensmoor,siegel  nur diese
 
 Jedes Gerät ist ein eigener Lauf von abend_test.dart. Der Vermittler dazwischen ist die Attrappe aus mordakte_netz, der echte
 Server bleibt außen vor. GAESTE=5 für mehr Gäste, sonst dieselben Schalter wie dort (SPRACHE, GROESSE, SAAT, SPUR, BILD, LANG_FASSUNG).
 NEUSTART=1 schließt an jedem Gerät mitten im Abend die App und kehrt über die Startseite zurück, GERAETE=1 gibt den Gästen
-Handys und ein Tablet.
+Handys und ein Tablet. ZEIGER=gemischt spielt ohne Tasten, der Gastgeber mit der Maus, die Gäste mit dem Finger. WILD=1 drückt an
+jedem Gerät dazwischen blind herum.
 """
 import os
 import re
@@ -17,7 +18,7 @@ import sys
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[2]
-AKTEN = ["schlosskeller", "gewoelbe", "ravensmoor", "nachtexpress", "blue_palm", "sendeschluss", "abendfrieden", "siegel"]
+AKTEN = ["schlosskeller", "gewoelbe", "ravensmoor", "nachtexpress", "blue_palm", "sendeschluss", "abendfrieden", "siegel", "zartbitter"]
 GAESTE = int(os.environ.get("GAESTE", "3"))
 PORT = int(os.environ.get("PORT", "4477"))
 

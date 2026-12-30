@@ -1,0 +1,293 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 2, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_eugenie_2_1",
+      "rolle": "eugenie",
+      "runde": 2,
+      "nr": 1,
+      "partner": "florentin",
+      "thema": "Eine Plage",
+      "ziel": "Ich will wissen, ob jemand in mein Kassenbuch geschaut hat.",
+      "preisgabe": [
+        "luege:luege_eugenie_maeuse"
+      ],
+      "text": "Die Mäuse fressen uns noch arm. Jeden Monat drei Pfund, ich schreibe es genau auf. Hast du etwa schon einmal eine gesehen?"
+    },
+    {
+      "id": "g_eugenie_2_2",
+      "rolle": "eugenie",
+      "runde": 2,
+      "nr": 2,
+      "partner": "balduin",
+      "thema": "Post und Pförtner",
+      "ziel": "Ich will wissen, wem mein Bruder geschrieben hat.",
+      "preisgabe": [],
+      "text": "Durch dein Fenster geht jeder Brief, auch der an den Notar. Hat mein Bruder in letzter Zeit etwas Dickes verschickt? Du darfst ruhig nicken."
+    },
+    {
+      "id": "g_eugenie_2_3",
+      "rolle": "eugenie",
+      "runde": 2,
+      "nr": 3,
+      "partner": "valentin",
+      "thema": "Dreiundzwanzig Jahre",
+      "ziel": "Ich will wissen, ob die andere Person Streit mit meinem Bruder hatte.",
+      "preisgabe": [],
+      "text": "Ich zahle dir seit dreiundzwanzig Jahren den Lohn aus. Nie hast du mehr verlangt, und nie hast du dich beschwert. Hat er dir einmal etwas versprochen?"
+    },
+    {
+      "id": "g_kaspar_2_1",
+      "rolle": "kaspar",
+      "runde": 2,
+      "nr": 1,
+      "partner": "philippa",
+      "thema": "Er grunzt nur",
+      "ziel": "Ich will prüfen, ob jemand hinter der Bretterwand war.",
+      "preisgabe": [
+        "luege:luege_kaspar_grunzen"
+      ],
+      "text": "Das Grunzen kommt vom Kessel. Der ist alt, der darf das. Warum fragen heute alle danach?"
+    },
+    {
+      "id": "g_kaspar_2_2",
+      "rolle": "kaspar",
+      "runde": 2,
+      "nr": 2,
+      "partner": "eugenie",
+      "thema": "Was kostet ein Dach",
+      "ziel": "Ich will wissen, ob die andere Person von Bauplänen weiß.",
+      "preisgabe": [],
+      "text": "Du kennst jede Rechnung in diesem Haus. Wenn hier gebaut werden soll, dann steht das doch zuerst bei dir. Ist etwas gekommen?"
+    },
+    {
+      "id": "g_kaspar_2_3",
+      "rolle": "kaspar",
+      "runde": 2,
+      "nr": 3,
+      "partner": "rosalie",
+      "thema": "Handarbeit",
+      "ziel": "Ich will wissen, was die andere Person von Maschinen hält.",
+      "preisgabe": [],
+      "text": "Ich mag Maschinen, das weißt du. Aber eine Rose malen, das kann keine. Hat der Fabrikant dir das auch gesagt?"
+    },
+    {
+      "id": "g_valentin_2_1",
+      "rolle": "valentin",
+      "runde": 2,
+      "nr": 1,
+      "partner": "kaspar",
+      "thema": "Es glänzt so schön",
+      "ziel": "Ich will wissen, ob jemand an den Schrank mit den Putzmitteln will.",
+      "preisgabe": [
+        "luege:luege_valentin_dose"
+      ],
+      "text": "In der Dose ist Politur für den Marmor. Eine sehr starke, da macht man besser den Deckel nicht auf. Hat jemand danach gefragt?"
+    },
+    {
+      "id": "g_valentin_2_2",
+      "rolle": "valentin",
+      "runde": 2,
+      "nr": 2,
+      "partner": "rosalie",
+      "thema": "Zwei Namen zu wenig",
+      "ziel": "Ich will wissen, ob die andere Person auch Ärger mit dem Fabrikanten hatte.",
+      "preisgabe": [],
+      "text": "Auf der Schachtel steht er, auf der Urkunde steht er. Ich habe dabei auf meine Hände geschaut und du auf deine. Hat dich das auch gestört?"
+    },
+    {
+      "id": "g_valentin_2_3",
+      "rolle": "valentin",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Man muss warten können",
+      "ziel": "Ich will wissen, wie weit der Kommissar ist.",
+      "preisgabe": [],
+      "text": "Schokolade darf man nicht drängen, sonst wird sie grau. Bei Ihnen ist es wohl genauso. Ist schon etwas fest geworden?"
+    },
+    {
+      "id": "g_rosalie_2_1",
+      "rolle": "rosalie",
+      "runde": 2,
+      "nr": 1,
+      "partner": "balduin",
+      "thema": "Pinsel und sonst nichts",
+      "ziel": "Ich will wissen, ob jemand an meinem Blechkasten war.",
+      "preisgabe": [
+        "luege:luege_rosalie_kasten"
+      ],
+      "text": "In dem Blechkasten sind nur Pinsel. Sehr empfindliche. Darum passt der Igel auf. Hat jemand danach gefragt?"
+    },
+    {
+      "id": "g_rosalie_2_2",
+      "rolle": "rosalie",
+      "runde": 2,
+      "nr": 2,
+      "partner": "kaspar",
+      "thema": "Wie schwer geht der Hahn",
+      "ziel": "Ich will wissen, wer den großen Kessel öffnen kann.",
+      "preisgabe": [],
+      "text": "Vierhundert Liter kommen nicht von allein aus dem Kessel. Das Rad am Hahn klemmt doch immer. Könnte ich es zum Beispiel allein aufdrehen?"
+    },
+    {
+      "id": "g_rosalie_2_3",
+      "rolle": "rosalie",
+      "runde": 2,
+      "nr": 3,
+      "partner": "finchen",
+      "thema": "Augen zu, Ohren auf",
+      "ziel": "Ich will wissen, ob die andere Person etwas bemerkt hat.",
+      "preisgabe": [],
+      "text": "Wenn man nichts sieht, hört man doppelt so gut. Ich male manchmal mit geschlossenen Augen, dann werden die Rosen wilder. Was hast du heute Abend gehört?"
+    },
+    {
+      "id": "g_philippa_2_1",
+      "rolle": "philippa",
+      "runde": 2,
+      "nr": 1,
+      "partner": "kaspar",
+      "thema": "Mäuse ohne Mäuse",
+      "ziel": "Ich will wissen, ob die andere Person das auch seltsam findet.",
+      "preisgabe": [
+        "beobachtung:b_philippa_maeuse"
+      ],
+      "text": "Eugenie klagt über Mäuse und schreibt sie jeden Monat ins Kassenbuch. Du wohnst doch hier. Hast du jemals eine gesehen, auch nur eine kleine?"
+    },
+    {
+      "id": "g_philippa_2_2",
+      "rolle": "philippa",
+      "runde": 2,
+      "nr": 2,
+      "partner": "balduin",
+      "thema": "Niemals",
+      "ziel": "Ich will prüfen, ob mich jemand im Laden erkannt hat.",
+      "preisgabe": [
+        "luege:luege_philippa_bart"
+      ],
+      "text": "Himmelreich-Schokolade rühre ich nicht an. Das ist eine Frage der Ehre und außerdem des Berufs. Hat etwa jemand etwas anderes gehört?"
+    },
+    {
+      "id": "g_philippa_2_3",
+      "rolle": "philippa",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Von Haus zu Haus",
+      "ziel": "Ich will wissen, ob der Kommissar mich verdächtigt.",
+      "preisgabe": [],
+      "text": "Natürlich denken alle zuerst an die Konkurrenz. Das täte ich auch. Haben Sie schon in jede Schublade geschaut oder nur in meine Handtasche?"
+    },
+    {
+      "id": "g_finchen_2_1",
+      "rolle": "finchen",
+      "runde": 2,
+      "nr": 1,
+      "partner": "florentin",
+      "thema": "Es riecht nach Essig",
+      "ziel": "Ich will wissen, ob die andere Person auch etwas bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_finchen_essig"
+      ],
+      "text": "Valentin geht dreimal am Tag an die Dose mit der Politur. Danach riecht er nach Essig und sieht sehr zufrieden aus. Ist dir das auch aufgefallen?"
+    },
+    {
+      "id": "g_finchen_2_2",
+      "rolle": "finchen",
+      "runde": 2,
+      "nr": 2,
+      "partner": "eugenie",
+      "thema": "Nur altes Blech",
+      "ziel": "Ich will wissen, ob jemand im Kühlraum war.",
+      "preisgabe": [
+        "luege:luege_finchen_tuch"
+      ],
+      "text": "Unter dem weißen Tuch ist nur altes Blech. Es ist sehr hässliches Blech, darum das Tuch. Es will doch niemand nachzählen, oder?"
+    },
+    {
+      "id": "g_finchen_2_3",
+      "rolle": "finchen",
+      "runde": 2,
+      "nr": 3,
+      "partner": "kaspar",
+      "thema": "Praline Nummer vierzig",
+      "ziel": "Ich will die andere Person zum Lachen bringen.",
+      "preisgabe": [],
+      "text": "Ich habe eine neue Idee: Kartoffel. Bitte sag nichts, denk nur darüber nach. Darf ich sie dir nachher bringen?"
+    },
+    {
+      "id": "g_florentin_2_1",
+      "rolle": "florentin",
+      "runde": 2,
+      "nr": 1,
+      "partner": "finchen",
+      "thema": "Der Wachigel",
+      "ziel": "Ich will wissen, ob die andere Person das auch komisch findet.",
+      "preisgabe": [
+        "beobachtung:b_florentin_igel"
+      ],
+      "text": "Auf Rosalies Blechkasten sitzt ein Igel aus Marzipan. Ich wollte heute Nachmittag hineinschauen, da sagte sie: „Der beißt.“ Hat er dich schon einmal gebissen?"
+    },
+    {
+      "id": "g_florentin_2_2",
+      "rolle": "florentin",
+      "runde": 2,
+      "nr": 2,
+      "partner": "valentin",
+      "thema": "Das Geheimnis der Schokolade",
+      "ziel": "Ich will wissen, was die andere Person selbst gern isst.",
+      "preisgabe": [],
+      "text": "Alle Kunden fragen, was der Meister am liebsten nascht. Ich erfinde jedes Mal etwas anderes. Was soll ich in Zukunft sagen?"
+    },
+    {
+      "id": "g_florentin_2_3",
+      "rolle": "florentin",
+      "runde": 2,
+      "nr": 3,
+      "partner": "philippa",
+      "thema": "Unter Reisenden",
+      "ziel": "Ich will wissen, was die andere Person über uns weiß.",
+      "preisgabe": [],
+      "text": "Du verkaufst Schokolade, ich verkaufe Schokolade. Wir könnten uns die besten Geschichten erzählen. Was sagt man bei euch über unseren Fabrikanten?"
+    },
+    {
+      "id": "g_balduin_2_1",
+      "rolle": "balduin",
+      "runde": 2,
+      "nr": 1,
+      "partner": "philippa",
+      "thema": "Er schmatzt",
+      "ziel": "Ich will wissen, ob die andere Person das auch gehört hat.",
+      "preisgabe": [
+        "beobachtung:b_balduin_grunzen"
+      ],
+      "text": "Hinter den Kohlen im Kesselhaus grunzt es. Kaspar sagt, das ist der Kessel. Aber der schmatzt auch, und das macht ein Kessel nicht. Hast du es im Hof gehört?"
+    },
+    {
+      "id": "g_balduin_2_2",
+      "rolle": "balduin",
+      "runde": 2,
+      "nr": 2,
+      "partner": "rosalie",
+      "thema": "Meine liebste Zeit",
+      "ziel": "Ich will wissen, ob jemand über mein Singen redet.",
+      "preisgabe": [
+        "luege:luege_balduin_dunkel"
+      ],
+      "text": "Im Dunkeln fühle ich mich am wohlsten. Dass ich dabei singe, hat rein musikalische Gründe. Stört es dich in der Malstube?"
+    },
+    {
+      "id": "g_balduin_2_3",
+      "rolle": "balduin",
+      "runde": 2,
+      "nr": 3,
+      "partner": "valentin",
+      "thema": "Ein guter Mann",
+      "ziel": "Ich will wissen, was die andere Person vom Fabrikanten hielt.",
+      "preisgabe": [],
+      "text": "Mir hat er jeden Heiligabend selbst den Schlüssel abgenommen und gesagt: „Geh heim, heute wache ich.“ Wie war er zu dir?"
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 @font-face { font-family: sendeschluss; src: url("assets/assets/fonts/titel/sendeschluss.ttf"); font-display: swap; }
 @font-face { font-family: abendfrieden; src: url("assets/assets/fonts/titel/abendfrieden.ttf"); font-display: swap; }
 @font-face { font-family: siegel; src: url("assets/assets/fonts/titel/siegel.ttf"); font-display: swap; }
+@font-face { font-family: zartbitter; src: url("assets/assets/fonts/titel/zartbitter.ttf"); font-display: swap; }
 :root {
   --nacht: #17060D; --wein: #3A0E1C; --signal: #C01A3C; --akzent: #F3B66E; --papier: #F5EFE3;
   --schraege: polygon(0 0, 100% 0, calc(100% - .9rem) 100%, 0 100%); --rand: clamp(1.1rem, 5vw, 5rem);
@@ -48,8 +49,9 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .held-text > p { max-width: 30rem; font-size: 1.3rem; margin: 1.6rem 0 2rem; }
 .held-text > .bald { font-size: 1.05rem; margin: 1.3rem 0 0; color: #D8C9BE; }
 
-/* Acht Filmplakate, jedes im Schriftzug seiner Akte. */
-.akten ul { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 1.4rem; }
+/* Die Filmplakate, jedes im Schriftzug seiner Akte. */
+.akten ul { list-style: none; padding: 0; margin: 3rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4rem 1.4rem; }
+.akten li { flex: 0 0 calc((100% - 5.6rem) / 5); min-width: 0; }
 .akten li p { margin-top: .9rem; font-size: 1.1rem; line-height: 1.4; }
 .plakat { position: relative; display: block; overflow: hidden; aspect-ratio: 1 / 1.42; container-type: inline-size; background: var(--f); text-decoration: none; box-shadow: 0 14px 34px rgba(0, 0, 0, .5); outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px; transition: transform .25s, outline-color .25s; }
 .plakat:hover { transform: translateY(-6px); outline: 3px solid #FFF; }
@@ -67,6 +69,7 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .sendeschluss { --f: #21333F; --m: .98; --l: .98; } .sendeschluss span { font-family: sendeschluss; }
 .abendfrieden { --f: #123A22; --m: .74; --l: 1.02; } .abendfrieden span { font-family: abendfrieden; }
 .siegel { --f: #4A2B12; --m: .88; --l: 1.02; } .siegel span { font-family: siegel; }
+.zartbitter { --f: #3B2016; --m: .92; --l: 1; } .zartbitter span { font-family: zartbitter; }
 
 /* Die lange Geschichte: ein Schwarzweißfilm mit einem roten Faden. */
 .haelfte { --akzent: #E6D6BC; --signal: #C8142D; background: #0C0C0F; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; overflow: hidden; }
@@ -143,7 +146,8 @@ footer { padding: 2.4rem max(var(--rand), calc(50vw - 38rem)) 3rem; display: fle
 footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
 
 @media (max-width: 1000px) {
-  .akten ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+  .akten ul { gap: 2rem 1rem; }
+  .akten li { flex-basis: calc((100% - 1rem) / 2); }
   .haelfte, .taeglich { grid-template-columns: minmax(0, 1fr); }
   .taeglich .blatt { max-width: 40rem; margin-inline: auto; }
   .paar { max-width: 34rem; margin-inline: auto; }

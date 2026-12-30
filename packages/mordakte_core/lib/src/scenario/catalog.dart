@@ -15,7 +15,7 @@ abstract final class TileChar {
 const floorStyles = <String>{
   'gasse',
   'parquet', 'planks', 'carpet', 'checker', 'tiles', 'stone', 'metal',
-  'linoleum', 'grass', 'gravel', 'asphalt', 'snow',
+  'linoleum', 'grass', 'gravel', 'asphalt', 'snow', 'schokolade',
 };
 
 /// Prop-Typ: blockiert Bewegung? Höhe in Kachel-Einheiten (für Renderer).

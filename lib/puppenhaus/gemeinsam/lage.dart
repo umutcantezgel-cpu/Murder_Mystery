@@ -67,6 +67,9 @@ class Diebesrunde {
     return math.max(1, 3 - v!.falsch.length - v.tipps.length) + (v.platz == 0 && alle.length > 1 ? 1 : 0);
   }
 
+  /// Wie viele Nächte die Person als Erste gelöst hat.
+  int zuerst(String wer) => _versuche.where((v) => v[wer]?.platz == 0).length;
+
   int gesamt(String wer) => [for (var i = 0; i < naechte.length; i++) punkte(i, wer)].fold(0, (a, b) => a + b);
 
   /// Alle, die je mitgespielt haben, die Besten zuerst.

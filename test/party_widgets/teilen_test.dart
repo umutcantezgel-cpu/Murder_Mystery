@@ -44,7 +44,7 @@ class _Browser extends DateiGeraet {
 void main() {
   setUpAll(echteSchriften);
 
-  for (final akte in ['schlosskeller', 'ravensmoor', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
+  for (final akte in ['schlosskeller', 'ravensmoor', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
     test('$akte: Text und Karte nennen Akte, Ende und Punkte, nie den Täter', () {
       final pfade = akteDaten(akte).kanon.pfade;
       for (final pfad in pfade) {

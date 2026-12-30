@@ -1,0 +1,1093 @@
+{
+  "format": "erzaehlung/1",
+  "akte": "zartbitter",
+  "hinweis": "Randgespräche mit unbesetzten Zeugen. Sie geben nur preis, was die Figur in Pflichtgesprächen allen sagt (pfade: alle), und ihre öffentliche Behauptung. Nie Würfel, nie Zeit, nie Wertung (ERZAEHLREGELN.md). Erzähler und Epiloge duzen wie der Erzähler des Falls; die Zeugen siezen.",
+  "gespraeche": [
+    {
+      "id": "philippa_erstes",
+      "figur": "philippa",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Philippa Prinz steht auf, als gehöre ihr das Sofa. „Prinz, wie Schokolade Prinz. Setzen Sie sich ruhig. Es ist ja nicht mein Sofa.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Frau Prinz, Ihren Namen kennt jedes Kind. Schön, dass Sie Zeit haben.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie im Nebel?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, die Konkurrenz sei heute auffällig freundlich.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie lächelt und rückt den Hut gerade. „Mein Großvater hat mit einem Bauchladen angefangen. Er hatte drei Sorten, und zwei davon waren dieselbe. Er nannte das Auswahl.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so viel vom Geschäft versteht, hört genauer hin. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Hübsch. Und wo saßen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Genau hier. Bei Nebel bleibt eine Dame sitzen, sonst setzt sie sich auf jemanden.“ Sie zeigt auf eine Delle im Sofa.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Die Wand zum Kontor ist dünn. Haben Sie etwas gehört?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zwanzig Minuten auf einem Sofa, und Sie waren nicht neugierig?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Was sagt der Blick einer Fachfrau?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Freundlich bin ich nur zu Kunden“, sagt Philippa. „Möchten Sie etwas kaufen?“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das habe ich verdient. Entschuldigen Sie bitte.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Heute nicht. Reden wir über den Nebel.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Philippa zieht langsam einen Handschuh aus. „Kurz vor dem Nebel setzte sich Eugenie nebenan an die Rechenmaschine. Bei jeder Summe klingelt sie, die Maschine meine ich. Man gewöhnt sich daran, wie an eine Kuhglocke.“",
+          "preisgabe": [
+            "beobachtung:b_philippa_klingel"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "philippa_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Das bespreche ich erst mit meiner Firma“, sagt Philippa. Die Firma ist sie selbst.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Philippa setzt den Hut noch etwas tiefer auf. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "philippa_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "philippa_nachtrag",
+      "figur": "philippa",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "philippa_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Philippa klopft neben sich auf das Sofa. „Kommen Sie. Unter Fachleuten sagt man sich manchmal etwas.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich fühle mich geehrt. Erzählen Sie.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte gleich zur Sache.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Eugenie klagt über Mäuse, beim Tee und im Kassenbuch. Jeden Monat. Ich war heute in fünf Zimmern und habe keine einzige gesehen. Bei mir in der Fabrik haben wir drei, und die kenne ich mit Namen.“",
+          "preisgabe": [
+            "beobachtung:b_philippa_maeuse"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "philippa_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Eugenie klagt jeden Monat über Mäuse. Gesehen hat hier noch keiner eine. Das war die Sache.“",
+          "preisgabe": [
+            "beobachtung:b_philippa_maeuse"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "philippa_versoehnung",
+      "figur": "philippa",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "philippa_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Philippa betrachtet das Muster im Teppich. Es ist ein sehr einfaches Muster, und sie betrachtet es lange.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin grob zu Ihnen. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Gibt es da unten etwas zu sehen?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie bricht ein Stück Schokolade durch und gibt dir die größere Hälfte. „Damit ist es erledigt.“",
+          "geste": "nicken",
+          "setzt": [
+            "philippa_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Ja“, sagt Philippa. „Manieren. Die liegen dort irgendwo.“",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "finchen_erstes",
+      "figur": "finchen",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Finchen dreht sich um, und mit ihr ein tropfender Kochlöffel. „Nicht erschrecken, das ist nur Honig! Also, fast nur.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Es duftet gut hier. Woran arbeiten Sie gerade?",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie im Nebel?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihre Pralinen seien eine Waffe.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie strahlt über das ganze Gesicht. „An etwas mit Kürbis! Meine Oma sagt, alles Gute hat zuerst komisch geschmeckt. Sogar Kaffee. Und Opa.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so viel probiert, merkt sich auch viel. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Aha. Und wo standen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Na hier! Ich habe mich am Herd festgehalten. Der war kalt, zum Glück, das ist mir erst später eingefallen.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Haben Sie nebenan jemanden gehört?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und Sie sind kein einziges Mal weggegangen?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Sie haben doch eine feine Nase.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Finchen lässt den Löffel sinken. „Es war nur Senf“, sagt sie. „Süßer Senf.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Er war sogar gut. Es tut mir leid, dass ich gelacht habe.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Den Senf besprechen wir später. Jetzt der Nebel.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Finchen klopft an die Wand, und sie klingt hohl. „Kurz vor dem Nebel goss Valentin drüben Schokolade auf den Marmor und fing an zu schaben. Das macht so ein Geräusch: ritsch, ratsch. Ich rühre dann immer im selben Takt.“",
+          "preisgabe": [
+            "beobachtung:b_finchen_marmor"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "finchen_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Da muss ich erst nachdenken“, sagt Finchen. „Und beim Nachdenken brennt mir immer etwas an.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Finchen rührt jetzt so schnell, dass man sie nicht mehr unterbrechen kann. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "finchen_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "finchen_nachtrag",
+      "figur": "finchen",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "finchen_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Finchen winkt dich mit dem Löffel herein, und Honig fliegt durch die Luft. „Ich habe noch etwas! Es ist aber eher ein Geruch.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Gerüche nehme ich auch. Erzählen Sie.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schnell, bevor er weg ist.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Valentin geht dreimal am Tag an die Dose mit der Politur. Danach riecht er nach Essig und sieht so zufrieden aus. Ich habe meine Schuhe auch einmal poliert. Zufrieden war ich da nicht.“",
+          "preisgabe": [
+            "beobachtung:b_finchen_essig"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "finchen_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Valentin und die Politur. Dreimal am Tag. Danach Essig und gute Laune. War das schnell?“",
+          "preisgabe": [
+            "beobachtung:b_finchen_essig"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "finchen_versoehnung",
+      "figur": "finchen",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "finchen_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Finchen sortiert kleine Töpfe nach Größe. Zwei sind gleich groß, und daran verzweifelt sie gerade.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe Sie vorhin geärgert. Verzeihung.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Nehmen Sie doch einfach einen weg.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie hält dir einen Löffel hin, und du kostest, ohne zu fragen. „Mutig“, sagt Finchen. Damit ist alles wieder gut.",
+          "geste": "nicken",
+          "setzt": [
+            "finchen_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Dann fehlt er doch“, sagt Finchen und dreht sich um.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "florentin_erstes",
+      "figur": "florentin",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Florentin lüftet einen Hut, den er gar nicht aufhat. „Willkommen in meinem Abteil! Das Fenster klemmt, und die Aussicht ist ein Hof. Sonst ist es fast der Orientexpress.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ein gemütliches Abteil. Darf ich mich dazusetzen?",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie im Nebel?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie reden mehr, als Sie verkaufen.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er räumt drei Schachteln vom Stuhl und verbeugt sich. „In Wien hat mir einmal ein Pferd eine ganze Musterschachtel weggefressen. Es hat danach zwei Dutzend bestellt. Also, der Kutscher.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so gut erzählt, hört auch gut zu. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Köstlich. Und wo saßen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Hier, auf diesem Stuhl, mit einem gespitzten Bleistift. Bei Nebel reist man am besten im Sitzen.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Allein? Oder hatten Sie Gesellschaft?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zwanzig Minuten mit einem Bleistift? Das ist alles?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Sie kennen doch die ganze Welt.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Ich rede genau so viel, wie eine Schachtel kostet“, sagt Florentin. Sein Schnurrbart hängt dabei ein wenig.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann ist jedes Wort sein Geld wert. Entschuldigung.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann bitte einmal Nebel, ohne Füllung.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Florentin klopft an das Rohr in der Wand, und es antwortet hohl. „Kurz vor dem Nebel rief Rosalie hier durch: Stadt, Land, Fluss! Ich saß an diesem Ende. Wir spielen das seit drei Jahren. Ich habe noch nie gewonnen.“",
+          "preisgabe": [
+            "beobachtung:b_florentin_rohr"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "florentin_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Dazu fällt mir eine lange Geschichte ein“, sagt Florentin. „Aber leider nicht diese.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Florentin schließt einen Koffer, den er gerade erst geöffnet hat. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "florentin_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "florentin_nachtrag",
+      "figur": "florentin",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "florentin_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Florentin sieht nach links und nach rechts, obwohl nur du da bist. „Ich hätte da noch ein Muster. Unverkäuflich.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann nehme ich es gern geschenkt.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zeigen Sie her, aber kurz.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Auf Rosalies Blechkasten sitzt ein Igel aus Marzipan. Ich wollte heute Nachmittag nur einmal hineinschauen, da sagte sie: Der beißt. Ich habe viele Igel gesehen. So streng hat mich noch keiner angeschaut.“",
+          "preisgabe": [
+            "beobachtung:b_florentin_igel"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "florentin_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Rosalies Blechkasten, darauf ein Igel aus Marzipan. Sie sagt, der beißt. Ich habe es nicht versucht.“",
+          "preisgabe": [
+            "beobachtung:b_florentin_igel"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "florentin_versoehnung",
+      "figur": "florentin",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "florentin_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Florentin poliert seine Schuhe mit einem Fahrplan. Er tut so, als hätte er dich nicht kommen hören.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe vorhin etwas Dummes gesagt. Verzeihen Sie.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Fährt da heute noch etwas?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er faltet aus dem Fahrplan ein kleines Schiff und schenkt es dir. „Gute Fahrt“, sagt er und meint es auch.",
+          "geste": "nicken",
+          "setzt": [
+            "florentin_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Für Sie nur der Bummelzug“, sagt Florentin.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "balduin_erstes",
+      "figur": "balduin",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Balduin leuchtet dir mit einer Laterne ins Gesicht und dann mit einer zweiten. „Ach, Sie sind es. Kommen Sie herein, hier ist es hell.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Und schön warm. Passen Sie hier jede Nacht auf?",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie im Nebel gemacht?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie bewachen vor allem den Ofen.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er schiebt dir den besseren Stuhl hin. „Seit dreißig Jahren. Mein Vater war auch schon Wächter, bei der Oper in Prag. Er hat jede Vorstellung gehört und keine gesehen.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann haben Sie sein gutes Gehör. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schön warm, sagte ich. Und um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Da saß ich hier, vor meinen Geräten. Ich habe den Zeiger angesehen und der Zeiger mich.“ Er deutet auf eine runde Scheibe an der Wand.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Was zeigt denn dieser Zeiger?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und hinausgegangen sind Sie nicht? Sie sind doch der Wächter.",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Kennen Sie das von Ihren Runden?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Der Ofen läuft wenigstens nicht weg“, sagt Balduin. „Bei Gästen weiß man das nie.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Eins zu null für Sie. Entschuldigen Sie bitte.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ich bleibe hier, bis ich eine Antwort habe.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Balduin stellt eine Laterne näher an die Wand. „Kurz vor dem Nebel ging Kaspar an das große Rad im Kesselhaus. Ich saß hier vor dem Druckmesser. Da sieht man jede Drehung, sogar wenn er dabei niest.“",
+          "preisgabe": [
+            "beobachtung:b_balduin_rad"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "balduin_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Das steht alles im Wachbuch“, sagt Balduin. Das Wachbuch liegt unter der Kaffeekanne, und da bleibt es auch.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Balduin beginnt, seine Schlüssel zu zählen. Es sind sehr viele. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "balduin_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "balduin_nachtrag",
+      "figur": "balduin",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "balduin_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Balduin macht dir schon von Weitem die Tür auf. „Ich habe extra auf Sie gewartet. Mir ging noch etwas durch den Kopf, und dort war ja Platz.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann wollen wir es herausholen. Ich höre zu.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte kurz, es ist spät.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Hinter den Kohlen im Kesselhaus grunzt es. Kaspar sagt, das ist der Kessel. Aber ein Kessel schmatzt nicht. Und vor allem macht er danach kein Bäuerchen.“",
+          "preisgabe": [
+            "beobachtung:b_balduin_grunzen"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "balduin_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Im Kesselhaus grunzt es hinter den Kohlen. Ein Kessel war das nicht. Der schmatzt nämlich nie.“",
+          "preisgabe": [
+            "beobachtung:b_balduin_grunzen"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "balduin_versoehnung",
+      "figur": "balduin",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "balduin_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Balduin singt leise vor sich hin, als du kommst. Bei deinem Anblick singt er etwas lauter.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin unfreundlich. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Können wir das Lied kurz anhalten?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er singt noch die letzte Zeile zu Ende und schenkt dir dann Kakao ein. In der letzten Zeile kam „Verzeihung“ vor.",
+          "geste": "nicken",
+          "setzt": [
+            "balduin_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Es hat noch elf Strophen“, sagt Balduin.",
+          "geste": "abwehr"
+        }
+      }
+    }
+  ],
+  "epiloge": [
+    {
+      "id": "philippa_freund_richtig",
+      "figur": "philippa",
+      "flags": [
+        "philippa_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Januar kommt eine Kiste von Schokolade Prinz. Auf der neuen Sorte ist eine Lupe, und sie heißt nach dir."
+    },
+    {
+      "id": "philippa_freund",
+      "figur": "philippa",
+      "flags": [
+        "philippa_freund"
+      ],
+      "text": "Philippa schickt dir jeden Monat eine Tafel zum Probieren. Dabei liegt ein Fragebogen mit vierzig Fragen."
+    },
+    {
+      "id": "philippa_vertraut",
+      "figur": "philippa",
+      "flags": [
+        "philippa_vertraut"
+      ],
+      "text": "Zum Abschied gibt Philippa dir ihre Karte. „Falls Sie je etwas Süßes aufklären müssen.“"
+    },
+    {
+      "id": "philippa_versoehnt",
+      "figur": "philippa",
+      "flags": [
+        "philippa_versoehnt"
+      ],
+      "text": "Philippa nickt dir zu, und die Feder an ihrem Hut nickt mit. Mehr kann man nicht verlangen."
+    },
+    {
+      "id": "philippa_verstimmt",
+      "figur": "philippa",
+      "flags": [
+        "philippa_verstimmt"
+      ],
+      "text": "In der Zeitung sagt Philippa über dich nur ein Wort: „Brauchbar.“"
+    },
+    {
+      "id": "finchen_freund_richtig",
+      "figur": "finchen",
+      "flags": [
+        "finchen_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Frühling kommt ein Päckchen aus Mandelbruck. Darin liegt eine Praline mit Kürbis, und sie ist wirklich gut. Du liest den Zettel dreimal."
+    },
+    {
+      "id": "finchen_freund",
+      "figur": "finchen",
+      "flags": [
+        "finchen_freund"
+      ],
+      "text": "Finchen schickt dir Sorte Nummer dreiundfünfzig. „Bitte ehrlich sein“, steht darauf. Ihr beide wisst, was das heißt."
+    },
+    {
+      "id": "finchen_vertraut",
+      "figur": "finchen",
+      "flags": [
+        "finchen_vertraut"
+      ],
+      "text": "Zum Abschied steckt Finchen dir eine Praline in die Manteltasche. Du findest sie erst im Mai."
+    },
+    {
+      "id": "finchen_versoehnt",
+      "figur": "finchen",
+      "flags": [
+        "finchen_versoehnt"
+      ],
+      "text": "Finchen winkt dir mit beiden Händen. Danach hat das Fenster zwei Abdrücke aus Honig."
+    },
+    {
+      "id": "finchen_verstimmt",
+      "figur": "finchen",
+      "flags": [
+        "finchen_verstimmt"
+      ],
+      "text": "Finchen sagt höflich auf Wiedersehen. Deine Praline schmeckt nach Seife, und das war kein Versehen."
+    },
+    {
+      "id": "florentin_freund_richtig",
+      "figur": "florentin",
+      "flags": [
+        "florentin_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Aus Prag, Triest und Lissabon kommen Karten von Florentin. Im März kommt noch eine, und dieses Mal ist die Briefmarke echt."
+    },
+    {
+      "id": "florentin_freund",
+      "figur": "florentin",
+      "flags": [
+        "florentin_freund"
+      ],
+      "text": "Florentin erzählt auf jeder Reise von dir. In der neuesten Fassung hattest du einen Bären dabei."
+    },
+    {
+      "id": "florentin_vertraut",
+      "figur": "florentin",
+      "flags": [
+        "florentin_vertraut"
+      ],
+      "text": "Zum Abschied schenkt Florentin dir eine Probeschachtel. Sie ist sogar voll."
+    },
+    {
+      "id": "florentin_versoehnt",
+      "figur": "florentin",
+      "flags": [
+        "florentin_versoehnt"
+      ],
+      "text": "Florentin lüftet seinen Hut. Diesmal hat er wirklich einen auf."
+    },
+    {
+      "id": "florentin_verstimmt",
+      "figur": "florentin",
+      "flags": [
+        "florentin_verstimmt"
+      ],
+      "text": "In Florentins Geschichten kommst du auch vor. Du bist der Gepäckträger."
+    },
+    {
+      "id": "balduin_freund_richtig",
+      "figur": "balduin",
+      "flags": [
+        "balduin_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Zu Neujahr bekommst du einen Schlüssel mit der Post. Er passt zu nichts. „Damit Sie immer wissen, dass hier jemand aufmacht“, steht dabei."
+    },
+    {
+      "id": "balduin_freund",
+      "figur": "balduin",
+      "flags": [
+        "balduin_freund"
+      ],
+      "text": "Balduin hat dich ins Wachbuch eingetragen: „Gast, sehr angenehm. Isst viel.“ Dahinter steht ein Stern."
+    },
+    {
+      "id": "balduin_vertraut",
+      "figur": "balduin",
+      "flags": [
+        "balduin_vertraut"
+      ],
+      "text": "Zum Abschied leuchtet Balduin dir bis zur Straße. Es ist elf Uhr vormittags."
+    },
+    {
+      "id": "balduin_versoehnt",
+      "figur": "balduin",
+      "flags": [
+        "balduin_versoehnt"
+      ],
+      "text": "Balduin winkt mit allen vier Laternen. Er hat dafür extra geübt."
+    },
+    {
+      "id": "balduin_verstimmt",
+      "figur": "balduin",
+      "flags": [
+        "balduin_verstimmt"
+      ],
+      "text": "Balduin macht das Tor hinter dir zu. Danach prüft er es dreimal."
+    }
+  ]
+}

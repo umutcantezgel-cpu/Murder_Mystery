@@ -225,6 +225,9 @@ void main() {
     }
     await bis(() => zeigt('runde-nochmal'), 'Siegerehrung');
     expect(find.text('Dieb unter Freunden'), findsOneWidget);
+    // Der Abend steht im Buch der Stammrunde.
+    expect((meta.stammrunde.runden.single.spiel, meta.stammrunde.runden.single.jeder), ('puppenhaus', true));
+    expect({for (final m in meta.stammrunde.mitglieder) m.name}, {'Ben', 'Mira', 'Ole'});
     expect(t.takeException(), isNull);
 
     // Noch eine Runde: Alle fangen neu an.

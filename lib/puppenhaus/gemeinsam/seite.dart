@@ -16,6 +16,8 @@ import '../../geschichte/abzeichen.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
+import '../../stammrunde/melden.dart';
+import '../../stammrunde/stand.dart' show Glanz;
 import '../../stil/stil.dart';
 import '../code.dart';
 import '../haeuser.dart';
@@ -148,10 +150,26 @@ class _TischState extends State<_Tisch> with Inhaltholer<_Tisch> {
     final vorher = _lage.phase;
     _hole();
     _meta.merkeErmittlung(rundenPlatz(_lauf.id), _lage.phase == Diebesphase.ende ? null : {'runde': {'lauf': _lauf.lauf}, 'zuege': _folge!.alsJson()});
+    if (vorher != Diebesphase.ende && _lage.phase == Diebesphase.ende) _insBuch();
     if (vorher != _lage.phase) Klang.instanz.spiele(_lage.phase == Diebesphase.ende ? 'erfolg' : 'blatt', laut: 0.7);
     _amEnde();
     _stelleUhr();
     setState(() {});
+  }
+
+  /// Jedes Gerät führt sein eigenes Buch der Stammrunde.
+  void _insBuch() {
+    final rang = _lage.rangliste;
+    if (!rang.contains(_ich)) return;
+    meldeRunde(
+      _meta,
+      spiel: 'puppenhaus',
+      leute: [for (final id in rang) (name: id == _ich ? _r.ichName : _r.nameVon(id), look: _look(id))],
+      sieger: spitze(rang, _lage.gesamt),
+      glanz: {Glanz.flink: spitze(rang, _lage.zuerst)},
+      jeder: true,
+      kennung: _lauf.lauf,
+    );
   }
 
   Set<Abzeichen> _abzeichen = const {};
@@ -402,6 +420,7 @@ class _TischState extends State<_Tisch> with Inhaltholer<_Tisch> {
           Wrap(spacing: MMass.s12, children: [for (final v in vorn) _bild(v, breit ? 150 : 104, zeichen: Icons.star_rounded)]),
           const SizedBox(height: MMass.s16),
           _tabelle(),
+          const Pokalzeile(hin: false, spiel: 'puppenhaus'),
           if (_abzeichen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: MMass.s24), child: AbzeichenZeilen(_abzeichen)),
         ],
       ),

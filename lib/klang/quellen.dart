@@ -51,6 +51,15 @@ class Klangquellen {
     'ofen': 'quelle_kamin',
     'kachelofen': 'quelle_kamin',
     'heizkessel': 'quelle_kessel',
+    'schoko_kessel': 'quelle_schokokessel',
+    'schoko_laufband': 'quelle_laufband',
+    'schoko_brunnen': 'quelle_schokobrunnen',
+    'schoko_walzwerk': 'quelle_walzwerk',
+    'schoko_druck': 'quelle_druckmesser',
+    // Hinter der Bretterwand grunzt es.
+    'schoko_bretter': 'quelle_trueffel',
+    // Dieses Tor hat ein Uhrwerk (`<erster Raum>/<Gestalt oder Art>`).
+    'kesselhaus/party_tor': 'quelle_torwerk',
     'kamera': null,
     'party_kamin': null,
     'ziehbrunnen': null,
@@ -126,6 +135,7 @@ class Klangquellen {
     'kamin_gewoelbe': 'atmo_keller',
     'depot': 'atmo_depot',
     'lieferhof': 'atmo_schnee',
+    'fabrikhof': 'atmo_schnee',
     // Paris: der Gang mit dem Glasdach, was dahinter liegt, und gegenüber das Gefängnis.
     'passage': 'atmo_passage',
     'torbogen': 'atmo_passage',
@@ -270,16 +280,17 @@ class Klangquellen {
   /// Alle klingenden Dinge und Räume von [karte] mit ihrer Mitte.
   static List<(String, double, double)> orte(TileGrid karte, [Map<String, String?> geraete = const {}]) => [
         for (final p in karte.map.props)
-          if (_schleife(p, geraete) case final name?) (name, p.x + 0.5, p.y + 0.5),
+          if (_schleife(p, geraete, karte.map.rooms.first.id) case final name?) (name, p.x + 0.5, p.y + 0.5),
         for (final r in karte.map.rooms)
           if (geraete.containsKey(r.id) ? geraete[r.id] : raeume['${karte.map.rooms.first.id}/${r.id}'] ?? raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
       ];
 
-  static String? _schleife(PropDef p, Map<String, String?> geraete) {
+  static String? _schleife(PropDef p, Map<String, String?> geraete, String haus) {
     // Beim Kamin im Schloss steht die Gestalt schon in der Art.
     for (final g in [p.gestalt, p.type]) {
       if (geraete.containsKey(g)) return geraete[g];
-      if (gestalten.containsKey(g)) return gestalten[g];
+      if (gestalten['$haus/$g'] ?? gestalten[g] case final name?) return name;
+      if (gestalten.containsKey(g)) return null;
     }
     return dinge[p.type];
   }

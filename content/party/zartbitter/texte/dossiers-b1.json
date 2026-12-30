@@ -1,0 +1,146 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 1 bis 4.",
+  "eintraege": [
+    {
+      "rolle": "valentin",
+      "wer": "Du bist Valentin Brückner, Schokoladenmeister. Du trägst eine karamellbraune Jacke, eine weiße Schürze und am Gürtel einen Spachtel aus Stahl. Du hast Hände wie Tortenplatten und kannst damit Schokolade schaben, bis sie glänzt. Jeder fragt dich, ob du abends noch welche sehen kannst. Du lächelst dann nur.",
+      "weiss": [
+        {
+          "text": "Du hast heute früh um vier den ersten Kessel angesetzt. Seitdem hast du noch nicht gesessen."
+        },
+        {
+          "ref": "beobachtung:b_valentin_kessel"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Seit dreiundzwanzig Jahren arbeitest du hier. Auf keiner Schachtel steht dein Name, und du hast noch nie danach gefragt."
+        },
+        {
+          "ref": "beobachtung:b_valentin_walzer"
+        },
+        {
+          "ref": "beobachtung:b_valentin_schwein"
+        },
+        {
+          "ref": "nebendelikt:nd_gurken"
+        },
+        {
+          "ref": "luege:luege_valentin_dose"
+        },
+        {
+          "ref": "luege:luege_valentin_januar"
+        },
+        {
+          "text": "Du schweigst, weil ein Schokoladenmeister mit Gurken so komisch ist wie ein Kapitän, der nicht schwimmen kann."
+        }
+      ],
+      "ziel": "Niemand soll die Dose mit der Politur öffnen.",
+      "besetzung": "Jede Person kann Valentin spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "rosalie",
+      "wer": "Du bist Rosalie Ambach, Pralinenmalerin. Du trägst ein himbeerrosa Kleid und darüber eine lange Malschürze mit Klecksen in allen Farben. Du malst auf jede Praline eine Rose, und die Leute essen sie in zwei Sekunden auf. Daran hast du dich gewöhnt. Fast.",
+      "weiss": [
+        {
+          "text": "Du wolltest den Fabrikanten zum heißen Kakao holen. Darum hast du die Tür zum Gießsaal geöffnet."
+        },
+        {
+          "ref": "beobachtung:b_rosalie_boden"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Deine schönste Rose hat in Brüssel den ersten Preis gewonnen. Auf der Urkunde steht aber ein anderer Name. Darüber redest du nicht gern."
+        },
+        {
+          "ref": "beobachtung:b_rosalie_spiel"
+        },
+        {
+          "ref": "nebendelikt:nd_sprueche"
+        },
+        {
+          "ref": "luege:luege_rosalie_kasten"
+        },
+        {
+          "ref": "luege:luege_rosalie_entwurf"
+        },
+        {
+          "text": "Du schweigst, weil die Sprüche nur lustig sind, solange niemand weiß, woher sie kommen."
+        }
+      ],
+      "ziel": "Niemand soll den Igel vom Blechkasten heben.",
+      "besetzung": "Jede Person kann Rosalie spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "kaspar",
+      "wer": "Du bist Kaspar Lohmann, Maschinist. Du trägst eine schiefergraue Weste mit zwei Reihen Messingknöpfen, ein Halstuch und schwere Stiefel. Mit deinem Kessel sprichst du jeden Tag, und du sagst Sie zu ihm. Er ist älter als du und hat auch mehr Durst.",
+      "weiss": [
+        {
+          "text": "Du hast nach dem Nebel sofort das alte Ventil repariert, mit Geduld und mit Bindfaden."
+        },
+        {
+          "ref": "beobachtung:b_kaspar_rede"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Du wohnst im Kesselhaus, in einem kleinen Zimmer hinter dem Kessel. Einen anderen Platz hast du nicht, und du willst auch keinen."
+        },
+        {
+          "ref": "beobachtung:b_kaspar_drehen"
+        },
+        {
+          "ref": "nebendelikt:nd_schwein"
+        },
+        {
+          "ref": "luege:luege_kaspar_grunzen"
+        },
+        {
+          "ref": "luege:luege_kaspar_plan"
+        },
+        {
+          "text": "Du schweigst, weil im Städtchen ein Metzger wohnt. Und weil der sehr gute Ohren hat."
+        }
+      ],
+      "ziel": "Niemand soll hinter die Bretterwand schauen.",
+      "besetzung": "Jede Person kann Kaspar spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "eugenie",
+      "wer": "Du bist Eugenie Himmelreich, Buchhalterin und die Schwester des Fabrikanten. Du trägst ein veilchenblaues Kleid, Ärmelschoner und eine Brille an einer Kette. Dein Lineal aus Holz legst du nie aus der Hand. In dieser Fabrik ist alles süß, nur du nicht, und darauf bist du stolz.",
+      "weiss": [
+        {
+          "text": "Du hast nach dem Essen alle Lampen gezählt. Zwei davon waren unnötig, und du hast es aufgeschrieben."
+        },
+        {
+          "ref": "beobachtung:b_eugenie_haken"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Auf jeder Schachtel steht „Himmelreich und Sohn“. Dein Vater hat das so bestellt, bevor du geboren wurdest. Geändert hat es nie jemand."
+        },
+        {
+          "ref": "beobachtung:b_eugenie_summen"
+        },
+        {
+          "ref": "nebendelikt:nd_maeuse"
+        },
+        {
+          "ref": "luege:luege_eugenie_maeuse"
+        },
+        {
+          "ref": "luege:luege_eugenie_sohn"
+        },
+        {
+          "text": "Du schweigst, weil der Nougat von der Konkurrenz ist. Und weil er leider besser schmeckt."
+        }
+      ],
+      "ziel": "Niemand soll die Spalte mit den Mäusen nachrechnen.",
+      "besetzung": "Jede Person kann Eugenie spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

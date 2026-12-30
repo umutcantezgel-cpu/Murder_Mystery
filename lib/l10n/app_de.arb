@@ -3634,6 +3634,28 @@
   "@online_platz_neu_assistenz": {
     "description": "Mitten im Abend wechselt der Platz dieses Geräts: jetzt ohne Figur"
   },
+  "online_ohne_weiter": "Ohne {name} weiter",
+  "@online_ohne_weiter": {
+    "description": "Gastgeber: Knopf, wenn der Tisch schon lange auf eine Person wartet",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "online_fuer_wuerfeln": "Für {name} würfeln",
+  "@online_fuer_wuerfeln": {
+    "description": "Gastgeber: Knopf, wenn eine Person schon lange nicht würfelt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "online_nicht_warten": "Nicht länger warten",
+  "@online_nicht_warten": {
+    "description": "Gastgeber: Knopf, wenn der Tisch schon lange auf mehrere Personen wartet"
+  },
   "online_detektiv_weg": "{name} ermittelt und ist getrennt. Kommt {name} nicht zurück, gib den Detektiv-Sitz weiter.",
   "@online_detektiv_weg": {
     "description": "Gastgeber: Der Gast auf dem Detektiv-Sitz ist getrennt",
@@ -9051,6 +9073,20 @@
   "@altstadt_tasche": {"description": "Reiter im Notizbuch."},
   "altstadt_keine_gefallen": "Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.",
   "@altstadt_keine_gefallen": {"description": "Notizbuch ohne offene Gefallen."},
+  "altstadt_buch_leute": "Such dir links jemanden aus. Hier steht dann, was du schon weißt.",
+  "@altstadt_buch_leute": {"description": "Leere rechte Seite im Notizbuch, Blatt Leute."},
+  "altstadt_buch_fotos": "Hier klebt bald dein erstes Bild. Nimm die Kamera mit nach draußen.",
+  "@altstadt_buch_fotos": {"description": "Leere rechte Seite im Notizbuch, Blatt Fotos."},
+  "altstadt_buch_noch_nichts": "Noch keine Geschichte. Redet miteinander, dann steht hier, was du gehört hast.",
+  "@altstadt_buch_noch_nichts": {"description": "Person im Notizbuch, von der man noch nichts gehört hat."},
+  "altstadt_buch_nichts_erledigt": "Hier trägst du ein, was geschafft ist.",
+  "@altstadt_buch_nichts_erledigt": {"description": "Leere rechte Seite im Notizbuch, Blatt Gefallen."},
+  "altstadt_hingehen": "Hingehen",
+  "@altstadt_hingehen": {"description": "Knopf im Notizbuch: Der Detektiv geht zu dieser Person."},
+  "altstadt_besuch": "Du willst zu {wer}.",
+  "@altstadt_besuch": {"description": "Zielzeile, wenn man im Notizbuch jemanden zum Besuchen ausgesucht hat.", "placeholders": {"wer": {"type": "String"}}},
+  "altstadt_buch_gehoert": "Was du gehört hast",
+  "@altstadt_buch_gehoert": {"description": "Überschrift über den Geschichten einer Person im Notizbuch."},
   "altstadt_verfolgt": "Wird im Bild gezeigt",
   "@altstadt_verfolgt": {"description": "Dieser Gefallen steht oben im Bild (Bildschirmleser)."},
   "altstadt_unbekannt": "Noch nicht bekannt",
@@ -12429,6 +12465,238 @@
   "@handgriff_stofflupe_tipp": {"description": "Tipp: beide Gläser zusammen benutzen"},
   "handgriff_stofflupe_hier": "Sieh hier einmal ganz genau hin.",
   "@handgriff_stofflupe_hier": {"description": "Tipp: Die Lupe liegt jetzt über einer gesuchten Person"},
+  "handgriff_packen_auftrag": "Pack alles ein, was mitsoll.",
+  "@handgriff_packen_auftrag": {"description": "Einen Koffer packen, bis alles hineinpasst und der Deckel zugeht"},
+  "handgriff_packen_los": "Zieh die Dinge in den Koffer. Antippen dreht sie.",
+  "@handgriff_packen_los": {"description": "Wie man Dinge in den Koffer legt"},
+  "handgriff_packen_klein": "Kleines sucht sich selbst eine Lücke. Einmal antippen genügt.",
+  "@handgriff_packen_klein": {"description": "Kleine Dinge springen beim Antippen in den Koffer"},
+  "handgriff_packen_passt": "Da ist kein Platz.",
+  "@handgriff_packen_passt": {"description": "Das Ding passt an dieser Stelle nicht in den Koffer"},
+  "handgriff_packen_klemmt": "Zum Drehen ist es hier zu eng.",
+  "@handgriff_packen_klemmt": {"description": "Ein Ding im Koffer lässt sich nicht drehen"},
+  "handgriff_packen_nein": "Das bleibt hier.",
+  "@handgriff_packen_nein": {"description": "Dieses Ding soll nicht mit in den Koffer"},
+  "handgriff_packen_voll": "Alles drin. Drück auf den Deckel!",
+  "@handgriff_packen_voll": {"description": "Alles ist eingepackt, jetzt muss der Deckel zu"},
+  "handgriff_packen_auf": "Er springt wieder auf. Noch einmal!",
+  "@handgriff_packen_auf": {"description": "Der Deckel geht nach dem ersten Drücken wieder auf"},
+  "handgriff_packen_fast": "Fast. Einmal noch, mit beiden Händen!",
+  "@handgriff_packen_fast": {"description": "Der Deckel ist fast zu"},
+  "handgriff_packen_ganz": "Zu! Und nichts schaut heraus.",
+  "@handgriff_packen_ganz": {"description": "Der Koffer ist zu"},
+  "handgriff_packen_tipp": "Fang mit dem Sperrigen an. Das Kleine findet später immer noch eine Lücke.",
+  "@handgriff_packen_tipp": {"description": "Tipp: zuerst die großen Dinge"},
+  "handgriff_packen_hier": "Genau dorthin gehört es.",
+  "@handgriff_packen_hier": {"description": "Tipp: Der Umriss im Koffer zeigt, wohin ein Ding gehört"},
+  "handgriff_laermstreifen_auftrag": "Mach die Geräusche noch einmal und such sie auf dem Streifen.",
+  "@handgriff_laermstreifen_auftrag": {"description": "Auftrag: Geräusche nachmachen und auf einem alten Messstreifen suchen"},
+  "handgriff_laermstreifen_los": "Nimm ein Ding und lass es klingen. Die Feder schreibt mit.",
+  "@handgriff_laermstreifen_los": {"description": "Wie man anfängt: ein Ding zum Klingen bringen"},
+  "handgriff_laermstreifen_zettel": "Zieh den Streifen unter dem Zettel durch, bis zur richtigen Zeit.",
+  "@handgriff_laermstreifen_zettel": {"description": "Der Zettel liegt auf dem Streifen, jetzt den Streifen verschieben"},
+  "handgriff_laermstreifen_schuetteln": "Hin und her schütteln.",
+  "@handgriff_laermstreifen_schuetteln": {"description": "So klingt das Ding: schütteln"},
+  "handgriff_laermstreifen_ruehren": "Immer im Kreis rühren.",
+  "@handgriff_laermstreifen_ruehren": {"description": "So klingt das Ding: rühren"},
+  "handgriff_laermstreifen_fallen": "Hochheben und loslassen.",
+  "@handgriff_laermstreifen_fallen": {"description": "So klingt das Ding: fallen lassen"},
+  "handgriff_laermstreifen_halten": "Den Finger darauf lassen.",
+  "@handgriff_laermstreifen_halten": {"description": "So klingt das Ding: gedrückt halten"},
+  "handgriff_laermstreifen_klopfen": "Dreimal klopfen.",
+  "@handgriff_laermstreifen_klopfen": {"description": "So klingt das Ding: dreimal antippen"},
+  "handgriff_laermstreifen_da": "ist da",
+  "@handgriff_laermstreifen_da": {"description": "Schildchen am grünen Stempel: Das Geräusch steht auf dem Streifen"},
+  "handgriff_laermstreifen_fehlt": "fehlt",
+  "@handgriff_laermstreifen_fehlt": {"description": "Schildchen am Rotstift: Das Geräusch fehlt auf dem Streifen"},
+  "handgriff_laermstreifen_passt": "Zacken auf Zacken. Das hat das Gerät gehört.",
+  "@handgriff_laermstreifen_passt": {"description": "Das Geräusch steht wirklich auf dem Streifen"},
+  "handgriff_laermstreifen_glatt": "Eine glatte Linie, sonst nichts. Das hat das Gerät nicht gehört.",
+  "@handgriff_laermstreifen_glatt": {"description": "Das Geräusch fehlt wirklich auf dem Streifen"},
+  "handgriff_laermstreifen_zeit": "Auf dem Zettel steht eine andere Zeit.",
+  "@handgriff_laermstreifen_zeit": {"description": "Falsche Minute auf dem Streifen"},
+  "handgriff_laermstreifen_echo": "Dieselbe Form, nur zur falschen Zeit.",
+  "@handgriff_laermstreifen_echo": {"description": "An dieser Minute steht ein ähnliches Geräusch, es ist aber nicht gemeint"},
+  "handgriff_laermstreifen_nurlinie": "Hier ist doch nur eine glatte Linie.",
+  "@handgriff_laermstreifen_nurlinie": {"description": "Gestempelt, obwohl auf dem Streifen nichts steht"},
+  "handgriff_laermstreifen_dochda": "Sieh durch den Zettel. Da steht es doch.",
+  "@handgriff_laermstreifen_dochda": {"description": "Rot angestrichen, obwohl das Geräusch auf dem Streifen steht"},
+  "handgriff_laermstreifen_ohne": "Erst ein Geräusch machen. Dann hast du etwas zum Vergleichen.",
+  "@handgriff_laermstreifen_ohne": {"description": "Werkzeug benutzt, ohne dass ein Zettel auf dem Streifen liegt"},
+  "handgriff_laermstreifen_frage": "Ab wann ist die Linie ganz glatt? Zieh sie dorthin und nimm den Rotstift.",
+  "@handgriff_laermstreifen_frage": {"description": "Letzter Schritt: die Stelle finden, ab der das Gerät nichts mehr hört"},
+  "handgriff_laermstreifen_schonglatt": "Hier ist sie schon glatt. Wo fängt das an?",
+  "@handgriff_laermstreifen_schonglatt": {"description": "Die gesuchte Stelle liegt weiter links"},
+  "handgriff_laermstreifen_nochnicht": "Hier zittert die Linie noch.",
+  "@handgriff_laermstreifen_nochnicht": {"description": "Die gesuchte Stelle liegt woanders, hier hört das Gerät noch etwas"},
+  "handgriff_laermstreifen_ganz": "Jetzt steht fest, was das Gerät gehört hat und was nicht.",
+  "@handgriff_laermstreifen_ganz": {"description": "Alles ist verglichen"},
+  "handgriff_laermstreifen_tippanfang": "Hier hört das Zittern auf. Nimm den Rotstift.",
+  "@handgriff_laermstreifen_tippanfang": {"description": "Tipp: die Stelle, ab der die Linie glatt ist"},
+  "handgriff_laermstreifen_tipphier": "Das ist die richtige Zeit. Siehst du unter dem Zettel dieselbe Form?",
+  "@handgriff_laermstreifen_tipphier": {"description": "Tipp: Der Streifen liegt richtig, jetzt vergleichen"},
+  "handgriff_kantenprobe_auftrag": "Womit wurde das Papier abgetrennt? Probier es aus.",
+  "@handgriff_kantenprobe_auftrag": {"description": "Auftrag: selbst Kanten machen und mit einer alten Papierkante vergleichen"},
+  "handgriff_kantenprobe_los": "Nimm ein Werkzeug aus dem Kasten.",
+  "@handgriff_kantenprobe_los": {"description": "Wie man anfängt: ein Werkzeug wählen"},
+  "handgriff_kantenprobe_ziehen": "Zieh es auf dem Papier an der Linie entlang, von links nach rechts.",
+  "@handgriff_kantenprobe_ziehen": {"description": "Das Werkzeug ist in der Hand, jetzt das Papier trennen"},
+  "handgriff_kantenprobe_probe": "Deine Probe liegt im Fach. Leg sie unter die Lupe.",
+  "@handgriff_kantenprobe_probe": {"description": "Die eigene Kante ist fertig und wartet auf den Vergleich"},
+  "handgriff_kantenprobe_nochmal": "Mach es noch einmal genauso.",
+  "@handgriff_kantenprobe_nochmal": {"description": "Die Kante ist erkannt, jetzt dieselbe Arbeit wiederholen"},
+  "handgriff_kantenprobe_schere": "Schere",
+  "@handgriff_kantenprobe_schere": {"description": "Werkzeug im Kasten"},
+  "handgriff_kantenprobe_messer": "Messer",
+  "@handgriff_kantenprobe_messer": {"description": "Werkzeug im Kasten"},
+  "handgriff_kantenprobe_lineal": "Lineal",
+  "@handgriff_kantenprobe_lineal": {"description": "Werkzeug im Kasten: am Lineal abreißen"},
+  "handgriff_kantenprobe_hand": "Hand",
+  "@handgriff_kantenprobe_hand": {"description": "Werkzeug im Kasten: frei mit der Hand reißen"},
+  "handgriff_kantenprobe_falz": "Falzbein",
+  "@handgriff_kantenprobe_falz": {"description": "Werkzeug im Kasten: falten, glattstreichen, abreißen"},
+  "handgriff_kantenprobe_wasser": "Pinsel",
+  "@handgriff_kantenprobe_wasser": {"description": "Werkzeug im Kasten: aufweichen und auseinanderziehen"},
+  "handgriff_kantenprobe_zacken": "Zackenrad",
+  "@handgriff_kantenprobe_zacken": {"description": "Werkzeug im Kasten: macht einen Rand wie an einer Briefmarke"},
+  "handgriff_kantenprobe_zuglatt": "Deine Kante ist zu glatt. An der alten stehen Fasern hoch.",
+  "@handgriff_kantenprobe_zuglatt": {"description": "Vergleich falsch: die Probe hat keine Fasern, das alte Papier schon"},
+  "handgriff_kantenprobe_zupelzig": "Deine Kante hat Fasern. Die alte ist glatt.",
+  "@handgriff_kantenprobe_zupelzig": {"description": "Vergleich falsch: die Probe hat Fasern, das alte Papier nicht"},
+  "handgriff_kantenprobe_zukrumm": "Deine Kante läuft krumm. Die alte ist gerade.",
+  "@handgriff_kantenprobe_zukrumm": {"description": "Vergleich falsch: die Probe ist krumm"},
+  "handgriff_kantenprobe_zugerade": "Deine Kante ist gerade. Die alte läuft krumm.",
+  "@handgriff_kantenprobe_zugerade": {"description": "Vergleich falsch: die Probe ist gerade"},
+  "handgriff_kantenprobe_hatzacken": "Hübsch, aber die alte Kante hat keine Zacken.",
+  "@handgriff_kantenprobe_hatzacken": {"description": "Vergleich falsch: die Probe hat Zacken"},
+  "handgriff_kantenprobe_keinezacken": "Die alte Kante hat Zacken. Deine nicht.",
+  "@handgriff_kantenprobe_keinezacken": {"description": "Vergleich falsch: der Probe fehlen die Zacken"},
+  "handgriff_kantenprobe_hatfalte": "Bei dir glänzt eine Falte. An der alten Kante ist keine.",
+  "@handgriff_kantenprobe_hatfalte": {"description": "Vergleich falsch: die Probe hat eine glattgestrichene Falte"},
+  "handgriff_kantenprobe_keinefalte": "An der alten Kante glänzt eine Falte. Bei dir fehlt sie.",
+  "@handgriff_kantenprobe_keinefalte": {"description": "Vergleich falsch: der Probe fehlt die Falte"},
+  "handgriff_kantenprobe_hopser": "Bei dir hopst die Kante zwischen zwei Schnitten. Die alte läuft durch.",
+  "@handgriff_kantenprobe_hopser": {"description": "Vergleich falsch: die Schere setzt neu an und macht kleine Stufen"},
+  "handgriff_kantenprobe_keinhopser": "Die alte Kante hopst zwischen zwei Schnitten. Deine läuft durch.",
+  "@handgriff_kantenprobe_keinhopser": {"description": "Vergleich falsch: der Probe fehlen die kleinen Stufen der Schere"},
+  "handgriff_kantenprobe_faserlang": "Deine Fasern sind viel länger als die alten.",
+  "@handgriff_kantenprobe_faserlang": {"description": "Vergleich falsch: nasses Papier hat zu lange Fasern"},
+  "handgriff_kantenprobe_faserkurz": "Die alten Fasern sind viel länger als deine.",
+  "@handgriff_kantenprobe_faserkurz": {"description": "Vergleich falsch: das alte Papier war nass, die Probe nicht"},
+  "handgriff_kantenprobe_passt": "Kante an Kante. Das ist dasselbe.",
+  "@handgriff_kantenprobe_passt": {"description": "Die Probe passt zum alten Papier"},
+  "handgriff_kantenprobe_ganz": "Jetzt weißt du, womit das Papier abgetrennt wurde.",
+  "@handgriff_kantenprobe_ganz": {"description": "Alles ist erkannt"},
+  "handgriff_kantenprobe_tippwerkzeug": "Versuch es damit.",
+  "@handgriff_kantenprobe_tippwerkzeug": {"description": "Tipp: das richtige Werkzeug ist umringt"},
+  "handgriff_kantenprobe_tippkarte": "Diese Probe solltest du noch einmal unter die Lupe legen.",
+  "@handgriff_kantenprobe_tippkarte": {"description": "Tipp: die richtige Probe ist umringt"},
+  "handgriff_kastanien_auftrag": "Zu wem passen alle Sätze?",
+  "@handgriff_kastanien_auftrag": {"description": "Auftrag: herausfinden, von welcher Kastanienfigur die Sätze reden"},
+  "handgriff_kastanien_los": "Stell jemanden auf die Bank.",
+  "@handgriff_kastanien_los": {"description": "Noch steht keine Figur auf der Bank"},
+  "handgriff_kastanien_wiekopf": "Drück auf den Kopf.",
+  "@handgriff_kastanien_wiekopf": {"description": "So probiert man, ob der Kopf verschwindet"},
+  "handgriff_kastanien_wiekippen": "Heb die Figur hoch und lass sie fallen. Kastanien halten das aus.",
+  "@handgriff_kastanien_wiekippen": {"description": "So probiert man, was nach einem Sturz passiert"},
+  "handgriff_kastanien_wielicht": "Leuchte mit der Laterne ins Gesicht.",
+  "@handgriff_kastanien_wielicht": {"description": "So sieht man, wie die Figur blinzelt"},
+  "handgriff_kastanien_wierufen": "Läute an der Haustür. Bis dorthin sind es zwölf Meter.",
+  "@handgriff_kastanien_wierufen": {"description": "So sieht man, wie lange die Figur nach Hause braucht"},
+  "handgriff_kastanien_wiestreichen": "Tipp auf den Farbeimer.",
+  "@handgriff_kastanien_wiestreichen": {"description": "So lässt man die Figur den Zaun streichen"},
+  "handgriff_kastanien_wiebahn": "Tipp auf die Haltestelle.",
+  "@handgriff_kastanien_wiebahn": {"description": "So lässt man die Straßenbahn kommen"},
+  "handgriff_kastanien_wiehut": "Nimm den Hut weg.",
+  "@handgriff_kastanien_wiehut": {"description": "So sieht man, ob die Figur an ihrem Hut hängt"},
+  "handgriff_kastanien_umdrehen": "Auf dem Rücken. Tipp die Figur an und dreh sie um.",
+  "@handgriff_kastanien_umdrehen": {"description": "Die Figur kommt nicht von allein wieder auf die Beine"},
+  "handgriff_kastanien_passt": "Passt der Satz? Leg ihn auf einen der beiden Haufen.",
+  "@handgriff_kastanien_passt": {"description": "Nach dem Ausprobieren wird der Zettel einsortiert"},
+  "handgriff_kastanien_falsch": "Sieh noch einmal hin. Das war anders.",
+  "@handgriff_kastanien_falsch": {"description": "Der Zettel kam auf den falschen Haufen"},
+  "handgriff_kastanien_links": "Passt",
+  "@handgriff_kastanien_links": {"description": "Schild am linken Haufen"},
+  "handgriff_kastanien_rechts": "Passt nicht",
+  "@handgriff_kastanien_rechts": {"description": "Schild am rechten Haufen"},
+  "handgriff_kastanien_kopfein": "Weg ist der Kopf.",
+  "@handgriff_kastanien_kopfein": {"description": "Ergebnis: Die Figur zieht den Kopf ein"},
+  "handgriff_kastanien_kopfbleibt": "Der Kopf bleibt, wo er ist.",
+  "@handgriff_kastanien_kopfbleibt": {"description": "Ergebnis: Die Figur zieht den Kopf nicht ein"},
+  "handgriff_kastanien_kippenselbst": "Steht von allein wieder auf.",
+  "@handgriff_kastanien_kippenselbst": {"description": "Ergebnis: nach dem Fallen"},
+  "handgriff_kastanien_kippenhilfe": "Einmal umgedreht, und es geht weiter.",
+  "@handgriff_kastanien_kippenhilfe": {"description": "Ergebnis: nach dem Fallen"},
+  "handgriff_kastanien_kippenliegt": "Bleibt einfach liegen.",
+  "@handgriff_kastanien_kippenliegt": {"description": "Ergebnis: nach dem Fallen"},
+  "handgriff_kastanien_lichtoben": "Das Lid kommt von oben.",
+  "@handgriff_kastanien_lichtoben": {"description": "Ergebnis: so blinzelt die Figur"},
+  "handgriff_kastanien_lichtunten": "Das Lid kommt von unten.",
+  "@handgriff_kastanien_lichtunten": {"description": "Ergebnis: so blinzelt die Figur"},
+  "handgriff_kastanien_lichtnie": "Kein Blinzeln. Nicht einmal ein kleines.",
+  "@handgriff_kastanien_lichtnie": {"description": "Ergebnis: Die Figur blinzelt nie"},
+  "handgriff_kastanien_rufenblitz": "Zwei Sekunden für zwölf Meter.",
+  "@handgriff_kastanien_rufenblitz": {"description": "Ergebnis: Zeit bis zur Haustür"},
+  "handgriff_kastanien_rufenflink": "Elf Sekunden für zwölf Meter.",
+  "@handgriff_kastanien_rufenflink": {"description": "Ergebnis: Zeit bis zur Haustür"},
+  "handgriff_kastanien_rufenhalbe": "Eine halbe Stunde für zwölf Meter.",
+  "@handgriff_kastanien_rufenhalbe": {"description": "Ergebnis: Zeit bis zur Haustür"},
+  "handgriff_kastanien_rufennacht": "Die ganze Nacht für zwölf Meter.",
+  "@handgriff_kastanien_rufennacht": {"description": "Ergebnis: Zeit bis zur Haustür"},
+  "handgriff_kastanien_rufennie": "Da kommt niemand.",
+  "@handgriff_kastanien_rufennie": {"description": "Ergebnis: Die Figur geht nicht los"},
+  "handgriff_kastanien_ganz": "Jeder Satz passt.",
+  "@handgriff_kastanien_ganz": {"description": "Alles ist herausgefunden"},
+  "handgriff_kastanien_tippfigur": "Versuch es einmal hiermit.",
+  "@handgriff_kastanien_tippfigur": {"description": "Tipp: eine Figur im Regal ist umringt"},
+  "handgriff_tuch_auftrag": "Welches Tuch war es?",
+  "@handgriff_tuch_auftrag": {"description": "Auftrag: Tücher über eine Hand ziehen und das wiederfinden, das jemand gespürt hat"},
+  "handgriff_tuch_los": "Nimm ein Tuch.",
+  "@handgriff_tuch_los": {"description": "Noch liegt kein Tuch auf dem Tisch"},
+  "handgriff_tuch_zieh": "Zieh es langsam über die Hand, bis ganz ans Ende.",
+  "@handgriff_tuch_zieh": {"description": "So führt man ein Tuch über die Hand"},
+  "handgriff_tuch_schnell": "Langsamer. So spürt man nur den Wind.",
+  "@handgriff_tuch_schnell": {"description": "Das Tuch ging zu schnell über die Hand"},
+  "handgriff_tuch_weiter": "Das war es nicht. Versuch ein anderes.",
+  "@handgriff_tuch_weiter": {"description": "Ein Tuch passt nicht zur Beschreibung"},
+  "handgriff_tuch_ganz": "Das ist es.",
+  "@handgriff_tuch_ganz": {"description": "Das richtige Tuch ist gefunden"},
+  "handgriff_tuch_tipp": "Versuch es einmal mit diesem.",
+  "@handgriff_tuch_tipp": {"description": "Tipp: ein Fach mit einem Tuch ist umringt"},
+  "handgriff_tuch_warm": "warm",
+  "@handgriff_tuch_warm": {"description": "Was die Hand spürt, ein Wort"},
+  "handgriff_tuch_kuehl": "kühl",
+  "@handgriff_tuch_kuehl": {"description": "Was die Hand spürt, ein Wort"},
+  "handgriff_tuch_leicht": "kaum da",
+  "@handgriff_tuch_leicht": {"description": "Was die Hand spürt: ein leichtes Tuch"},
+  "handgriff_tuch_schwer": "schwer",
+  "@handgriff_tuch_schwer": {"description": "Was die Hand spürt: ein schweres Tuch"},
+  "handgriff_tuch_federn": "kitzelt",
+  "@handgriff_tuch_federn": {"description": "Was die Hand spürt: Federn"},
+  "handgriff_tuch_glatt": "ganz glatt",
+  "@handgriff_tuch_glatt": {"description": "Was die Hand spürt: Seide"},
+  "handgriff_tuch_grob": "grob gewebt",
+  "@handgriff_tuch_grob": {"description": "Was die Hand spürt: grobes Leinen"},
+  "handgriff_tuch_gedreht": "gedrehte Würmchen",
+  "@handgriff_tuch_gedreht": {"description": "Was die Hand spürt: gedrehte Fransen aus Wolle"},
+  "handgriff_tuch_rippen": "Rippen",
+  "@handgriff_tuch_rippen": {"description": "Was die Hand spürt: gestrickte Rippen"},
+  "handgriff_tuch_loecher": "lauter Löcher",
+  "@handgriff_tuch_loecher": {"description": "Was die Hand spürt: Spitze oder ein Netz"},
+  "handgriff_tuch_flor": "wie ein Fell",
+  "@handgriff_tuch_flor": {"description": "Was die Hand spürt: Samt"},
+  "handgriff_tuch_flaum": "noch mehr Federn",
+  "@handgriff_tuch_flaum": {"description": "Das Ende einer Federboa"},
+  "handgriff_tuch_saum": "nur ein Saum",
+  "@handgriff_tuch_saum": {"description": "Das Ende eines Seidentuchs"},
+  "handgriff_tuch_quaste": "eine Quaste",
+  "@handgriff_tuch_quaste": {"description": "Das Ende eines Tuchs mit Quasten"},
+  "handgriff_tuch_knoten": "ein Knoten",
+  "@handgriff_tuch_knoten": {"description": "Das Ende einer Franse"},
+  "handgriff_tuch_bommel": "ein Bommel",
+  "@handgriff_tuch_bommel": {"description": "Das Ende eines Strickschals"},
+  "handgriff_tuch_bogen": "lauter Bögen",
+  "@handgriff_tuch_bogen": {"description": "Der Rand von Spitze"},
   "handgriff_krapfen_auftrag": "Iss alle, nur nicht den mit dem Senf.",
   "@handgriff_krapfen_auftrag": {"description": "Krapfen in einer Reihe, in einem ist Senf"},
   "handgriff_krapfen_hilfe": "Tipp einen Krapfen an, dann liegt er vor dir. Tipp noch einmal, und du beißt hinein.",
@@ -13132,6 +13400,61 @@
   "abzeichen_lichtspiel_text": "Spiel alle zwölf Abende mit drei Sternen.",
   "abzeichen_reste": "Resteessen",
   "abzeichen_reste_text": "Spiel zu fünfundzwanzig Restefilmen Klavier.",
+  "abzeichen_nachtwache": "Zehn Nächte unsichtbar",
+  "abzeichen_nachtwache_text": "Bring zehn Nachteinsätze zu Ende.",
+  "abzeichen_meisterdieb": "Dieb mit Dienstausweis",
+  "abzeichen_meisterdieb_text": "Hol in zwölf Nachteinsätzen alle drei Sterne.",
+  "abzeichen_schatten": "Drei Schritte dahinter",
+  "abzeichen_schatten_text": "Erledige alle zehn Beschattungen.",
+  "abzeichen_gefallen": "Eine Hand wäscht die andere",
+  "abzeichen_gefallen_text": "Tu den Leuten in der Altstadt zwanzig Gefallen.",
+  "abzeichen_album": "Bitte lächeln",
+  "abzeichen_album_text": "Kleb vierzig Bilder in dein Stadtalbum.",
+  "abzeichen_magnet": "Der Sache auf den Grund",
+  "abzeichen_magnet_text": "Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.",
+  "abzeichen_matt": "Schachmatt",
+  "abzeichen_matt_text": "Gewinn in der Altstadt eine Partie Schach.",
+  "abzeichen_tagesfall": "Jeden Tag ein Fall",
+  "abzeichen_tagesfall_text": "Löse fünfzehn Fälle des Tages.",
+  "abzeichen_portier": "Ja oder nein?",
+  "abzeichen_portier_text": "Löse zwölf Geschichten im Hotel Sonderbar.",
+  "abzeichen_schluessel": "Alle Schlüssel am Brett",
+  "abzeichen_schluessel_text": "Löse alle achtundvierzig Geschichten im Hotel Sonderbar.",
+  "abzeichen_ankunft": "Land in Sicht",
+  "abzeichen_ankunft_text": "Bring die Kormoran einmal heil in den Hafen.",
+  "abzeichen_kartei": "Ohne Fahrkarte",
+  "abzeichen_kartei_text": "Erwisch fünfundzwanzig verschiedene blinde Passagiere.",
+  "abzeichen_orkan": "Windstärke zwölf",
+  "abzeichen_orkan_text": "Komm bei Windstärke zwölf ans Ziel.",
+  "abzeichen_gelogen": "Glatt gelogen",
+  "abzeichen_gelogen_text": "Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.",
+  "abzeichen_zug": "Dich kenn ich doch",
+  "abzeichen_zug_text": "Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.",
+  "abzeichen_vorhang": "Vorhang auf",
+  "abzeichen_vorhang_text": "Bring fünf bunte Abende bis zum Schlussapplaus.",
+  "abzeichen_schlagzeile": "Schlagzeile",
+  "abzeichen_schlagzeile_text": "Bring fünf Gerüchte auf die Titelseite.",
+  "abzeichen_stirn": "Zettel an der Stirn",
+  "abzeichen_stirn_text": "Spiel zehnmal „Gesucht!“ bis zum Schluss.",
+  "abzeichen_grubenlicht": "Das Licht bleibt an",
+  "abzeichen_grubenlicht_text": "Rette in „Maulwurf im Haus“ drei Nächte.",
+  "abzeichen_hausfriede": "Ruhe im Haus",
+  "abzeichen_hausfriede_text": "Öffne alle vierundzwanzig Schränke im Haus Unruh.",
+  "abzeichen_briefpaar": "Zwei Hälften, ein Brief",
+  "abzeichen_briefpaar_text": "Lies im Haus Unruh von allen Briefen beide Hälften.",
+  "abzeichen_regal": "Einmal quer durchs Regal",
+  "abzeichen_regal_text": "Spiel jedes der acht Spiele für den Tisch mindestens einmal.",
+  "abzeichen_stammplatz": "Stammplatz",
+  "abzeichen_stammplatz_text": "Trag zehn Spiele ins Buch der Stammrunde ein.",
+  "abzeichen_hinterzimmer": "Das Hinterzimmer ist voll",
+  "abzeichen_hinterzimmer_text": "Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.",
+  "abzeichen_anfang": "Für den Anfang",
+  "abzeichen_nah": "Fast geschafft",
+  "abzeichen_gruppe_geschichte": "Die lange Geschichte",
+  "abzeichen_gruppe_stadt": "Büro, Nacht und Altstadt",
+  "abzeichen_gruppe_knobeln": "Zum Knobeln",
+  "abzeichen_gruppe_ton": "Ton und Film",
+  "abzeichen_gruppe_tisch": "Am Spieltisch",
   "hotel_titel": "Hotel Sonderbar",
   "hotel_unter": "Der Nachtportier kennt zu jedem Zimmer eine seltsame Geschichte. Fragt ihn aus: Er antwortet nur mit Ja oder Nein.",
   "hotel_zeile": "Frau Findeisen ließ sich jeden Abend drei Kissen bringen und schlief auf keinem davon. Warum? Der Nachtportier weiß es und sagt nur Ja oder Nein.",
@@ -13656,12 +13979,12 @@
   "maul_k_zwilling": "{name} arbeitet sauber, genau wie du. Das wisst nur ihr beide.",
   "@maul_k_zwilling": {"placeholders": {"name": {"type": "String"}}},
   "maul_k_tollpatsch": "Du meinst es gut. Aber bei deinem ersten Einsatz geht etwas schief, ob du willst oder nicht.",
-  "maul_k_maulwurf": "Mit dir graben: {namen}. Sorgt dafür, dass drei Aufträge schiefgehen.",
-  "@maul_k_maulwurf": {"placeholders": {"namen": {"type": "String"}}},
+  "maul_k_maulwurf": "{zahl, plural, =1{Mit dir gräbt {namen}.} other{Mit dir graben {namen}.}} Sorgt dafür, dass drei Aufträge schiefgehen.",
+  "@maul_k_maulwurf": {"placeholders": {"zahl": {"type": "int"}, "namen": {"type": "String"}}},
   "maul_k_maulwurf_allein": "Du weißt von niemandem, der mit dir gräbt. Sorg dafür, dass drei Aufträge schiefgehen.",
   "maul_k_noch_einer": "Irgendwo gräbt noch jemand allein.",
-  "maul_k_schatten": "Die Quelle sieht dich nicht. Mit dir graben: {namen}.",
-  "@maul_k_schatten": {"placeholders": {"namen": {"type": "String"}}},
+  "maul_k_schatten": "Die Quelle sieht dich nicht. {zahl, plural, =1{Mit dir gräbt {namen}.} other{Mit dir graben {namen}.}}",
+  "@maul_k_schatten": {"placeholders": {"zahl": {"type": "int"}, "namen": {"type": "String"}}},
   "maul_k_einzelgaenger": "Du gräbst allein. Die anderen Maulwürfe kennen dich nicht, und du kennst sie nicht.",
   "maul_o_laterne": "Weiß nichts, arbeitet sauber.",
   "maul_o_quelle": "Weiß, wer gräbt, und darf es nicht zeigen.",
@@ -13972,5 +14295,447 @@
   "@kino_daumenkino_text": {"placeholders": {"n": {"type": "int"}}},
   "kino_daumenkino_los": "Durchblättern",
   "kino_wer_frage": "Wer war es?",
-  "kino_wer_text": "Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?"
+  "kino_wer_text": "Elf Nächte, elf Vögel. Du hast alles gesehen, was man sehen konnte. Auf wen zeigst du?",
+  "stamm_titel": "Die Stammrunde",
+  "@stamm_titel": {
+    "placeholders": {}
+  },
+  "stamm_unter": "Eure Leute, euer Pokal, euer Buch.",
+  "@stamm_unter": {
+    "placeholders": {}
+  },
+  "stamm_zeile": "Alle Partyspiele, ein Pokal: Wer gewinnt, nimmt ihn mit, und im Buch steht, wie es wirklich war.",
+  "@stamm_zeile": {
+    "placeholders": {}
+  },
+  "stamm_marke": "Für eure Runde · ab 2 Personen",
+  "@stamm_marke": {
+    "placeholders": {}
+  },
+  "stamm_plakat_stand": "{spiele, plural, =1{Ein Spiel im Buch} other{{spiele} Spiele im Buch}}",
+  "@stamm_plakat_stand": {
+    "placeholders": {
+      "spiele": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_rein": "Ins Hinterzimmer",
+  "@stamm_rein": {
+    "placeholders": {}
+  },
+  "stamm_1": "Spielt, was ihr wollt. Jedes Partyspiel trägt sich hier von selbst ein.",
+  "@stamm_1": {
+    "placeholders": {}
+  },
+  "stamm_2": "Wer gewinnt, bekommt den Wanderpokal. Mit jeder Übergabe hängt etwas mehr daran.",
+  "@stamm_2": {
+    "placeholders": {}
+  },
+  "stamm_3": "Vierundzwanzig Vorhaben füllen das Zimmer: Uhr, Kuchen, Kronleuchter und eine ungeladene Katze.",
+  "@stamm_3": {
+    "placeholders": {}
+  },
+  "stamm_wer": "Wer ist heute da?",
+  "@stamm_wer": {
+    "placeholders": {}
+  },
+  "stamm_wer_text": "Tippt an, wer mitspielt. Neue Leute setzt ihr unten dazu.",
+  "@stamm_wer_text": {
+    "placeholders": {}
+  },
+  "stamm_wer_erste": "Setzt euch! Gesicht antippen zum Tauschen, Namen eintragen, fertig.",
+  "@stamm_wer_erste": {
+    "placeholders": {}
+  },
+  "stamm_neue": "Neu dabei",
+  "@stamm_neue": {
+    "placeholders": {}
+  },
+  "stamm_name": "Wie heißt eure Runde?",
+  "@stamm_name": {
+    "placeholders": {}
+  },
+  "stamm_name_vorschlag": "Vorschlag",
+  "@stamm_name_vorschlag": {
+    "placeholders": {}
+  },
+  "stamm_sitzen": "Alle sitzen",
+  "@stamm_sitzen": {
+    "placeholders": {}
+  },
+  "stamm_zahl": "{n, plural, =0{Noch niemand} =1{Eine Person, es fehlt noch jemand} other{{n} Leute am Tisch}}",
+  "@stamm_zahl": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_was": "Was spielen wir?",
+  "@stamm_was": {
+    "placeholders": {}
+  },
+  "stamm_sucht_aus": "{name} sucht aus",
+  "@stamm_sucht_aus": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_sucht_aus_text": "Wer hinten liegt, darf aussuchen. Reißt eine Karte ab.",
+  "@stamm_sucht_aus_text": {
+    "placeholders": {}
+  },
+  "stamm_ein_geraet": "Ein Gerät für alle",
+  "@stamm_ein_geraet": {
+    "placeholders": {}
+  },
+  "stamm_jeder": "Jeder am eigenen",
+  "@stamm_jeder": {
+    "placeholders": {}
+  },
+  "stamm_andere": "Andere Karten",
+  "@stamm_andere": {
+    "placeholders": {}
+  },
+  "stamm_fremd": "Etwas anderes gespielt",
+  "@stamm_fremd": {
+    "placeholders": {}
+  },
+  "stamm_fremd_text": "Auch fremde Spiele kommen ins Buch. Wer hat gewonnen?",
+  "@stamm_fremd_text": {
+    "placeholders": {}
+  },
+  "stamm_fremd_name": "Wie hieß das Spiel?",
+  "@stamm_fremd_name": {
+    "placeholders": {}
+  },
+  "stamm_fremd_ohne": "ein fremdes Spiel",
+  "@stamm_fremd_ohne": {
+    "placeholders": {}
+  },
+  "stamm_fremd_zusammen": "Alle zusammen geschafft",
+  "@stamm_fremd_zusammen": {
+    "placeholders": {}
+  },
+  "stamm_eintragen": "Ins Buch damit",
+  "@stamm_eintragen": {
+    "placeholders": {}
+  },
+  "stamm_umsetzen": "Es fehlt jemand",
+  "@stamm_umsetzen": {
+    "placeholders": {}
+  },
+  "stamm_schluss": "Schluss für heute",
+  "@stamm_schluss": {
+    "placeholders": {}
+  },
+  "stamm_zurueck": "Zurück ins Zimmer",
+  "@stamm_zurueck": {
+    "placeholders": {}
+  },
+  "stamm_buch": "Das Protokollbuch",
+  "@stamm_buch": {
+    "placeholders": {}
+  },
+  "stamm_buch_text": "Geführt von Willibald Zwirn, Schriftführer.",
+  "@stamm_buch_text": {
+    "placeholders": {}
+  },
+  "stamm_buch_leer": "Noch steht nichts darin.",
+  "@stamm_buch_leer": {
+    "placeholders": {}
+  },
+  "stamm_buch_aelter": "Weiter zurückblättern",
+  "@stamm_buch_aelter": {
+    "placeholders": {}
+  },
+  "stamm_leute": "Wer dazugehört",
+  "@stamm_leute": {
+    "placeholders": {}
+  },
+  "stamm_weitere": "{n} weitere",
+  "@stamm_weitere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_leute_text": "Unter jedem Gesicht hängen die Türschilder. Sie gehören, wem sie gerade zustehen.",
+  "@stamm_leute_text": {
+    "placeholders": {}
+  },
+  "stamm_spiele": "{n, plural, =1{ein Spiel} other{{n} Spiele}}",
+  "@stamm_spiele": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_siege": "{n, plural, =0{noch kein Sieg} =1{ein Sieg} other{{n} Siege}}",
+  "@stamm_siege": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_pokale": "{n, plural, =0{Der Pokal war noch nie hier} =1{Einmal den Pokal geholt} other{{n} Mal den Pokal geholt}}",
+  "@stamm_pokale": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_gern": "Am liebsten: {spiel}",
+  "@stamm_gern": {
+    "placeholders": {
+      "spiel": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_gegner": "Verliert am häufigsten gegen {name}",
+  "@stamm_gegner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_schild_frei": "Noch zu vergeben",
+  "@stamm_schild_frei": {
+    "placeholders": {}
+  },
+  "stamm_ruht": "Setzt aus",
+  "@stamm_ruht": {
+    "placeholders": {}
+  },
+  "stamm_ruht_tun": "{name} aussetzen lassen",
+  "@stamm_ruht_tun": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_ruht_da": "{name} zurückholen",
+  "@stamm_ruht_da": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_vorhaben": "Was wir vorhaben",
+  "@stamm_vorhaben": {
+    "placeholders": {}
+  },
+  "stamm_vorhaben_text": "{da} von {alle} geschafft. Jedes bringt etwas ins Zimmer.",
+  "@stamm_vorhaben_text": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_dafuer": "Dafür: {ding}",
+  "@stamm_dafuer": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_neu_im_zimmer": "Neu im Zimmer: {ding}",
+  "@stamm_neu_im_zimmer": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_pokal": "Der Wanderpokal",
+  "@stamm_pokal": {
+    "placeholders": {}
+  },
+  "stamm_pokal_bei": "Er steht bei {name}.",
+  "@stamm_pokal_bei": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_pokal_frei": "Er war einmal eine Kaffeekanne und wartet auf jemanden, der gewinnt.",
+  "@stamm_pokal_frei": {
+    "placeholders": {}
+  },
+  "stamm_pokal_wege": "Wer ihn schon hatte",
+  "@stamm_pokal_wege": {
+    "placeholders": {}
+  },
+  "stamm_pokal_daran": "Was daran hängt",
+  "@stamm_pokal_daran": {
+    "placeholders": {}
+  },
+  "stamm_umdrehen": "Umdrehen",
+  "@stamm_umdrehen": {
+    "placeholders": {}
+  },
+  "stamm_zurueckdrehen": "Wieder hinstellen",
+  "@stamm_zurueckdrehen": {
+    "placeholders": {}
+  },
+  "stamm_geht_an": "Der Pokal geht an {name}",
+  "@stamm_geht_an": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_bleibt_bei": "{name} behält den Pokal",
+  "@stamm_bleibt_bei": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_mal": "{n} Mal hintereinander",
+  "@stamm_mal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stamm_zusammen_ja": "Zusammen geschafft!",
+  "@stamm_zusammen_ja": {
+    "placeholders": {}
+  },
+  "stamm_zusammen_nein": "Diesmal nicht",
+  "@stamm_zusammen_nein": {
+    "placeholders": {}
+  },
+  "stamm_steht_im_buch": "Steht im Buch",
+  "@stamm_steht_im_buch": {
+    "placeholders": {}
+  },
+  "stamm_ding_neu": "Neu daran: {ding}",
+  "@stamm_ding_neu": {
+    "placeholders": {
+      "ding": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_rede": "{name}, ein paar Worte!",
+  "@stamm_rede": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_rede_text": "Die Dankesrede dauert eine halbe Minute. Diese drei Wörter müssen vorkommen:",
+  "@stamm_rede_text": {
+    "placeholders": {}
+  },
+  "stamm_rede_los": "Rede halten",
+  "@stamm_rede_los": {
+    "placeholders": {}
+  },
+  "stamm_rede_nein": "Lieber nicht",
+  "@stamm_rede_nein": {
+    "placeholders": {}
+  },
+  "stamm_rede_fertig": "Beifall bitte!",
+  "@stamm_rede_fertig": {
+    "placeholders": {}
+  },
+  "stamm_klatschen": "Klatscht!",
+  "@stamm_klatschen": {
+    "placeholders": {}
+  },
+  "stamm_klatschen_text": "Tippt, so schnell ihr könnt, alle zusammen.",
+  "@stamm_klatschen_text": {
+    "placeholders": {}
+  },
+  "stamm_beifall_0": "Verlegenes Hüsteln",
+  "@stamm_beifall_0": {
+    "placeholders": {}
+  },
+  "stamm_beifall_1": "Höflicher Beifall",
+  "@stamm_beifall_1": {
+    "placeholders": {}
+  },
+  "stamm_beifall_2": "Kräftiger Beifall",
+  "@stamm_beifall_2": {
+    "placeholders": {}
+  },
+  "stamm_beifall_3": "Der ganze Tisch steht!",
+  "@stamm_beifall_3": {
+    "placeholders": {}
+  },
+  "stamm_weiter": "Weiter",
+  "@stamm_weiter": {
+    "placeholders": {}
+  },
+  "stamm_bild": "Bild vom Abend",
+  "@stamm_bild": {
+    "placeholders": {}
+  },
+  "stamm_bild_knopf": "Bild verschicken",
+  "@stamm_bild_knopf": {
+    "placeholders": {}
+  },
+  "stamm_bild_pokal": "Mit dem Pokal nach Hause: {name}",
+  "@stamm_bild_pokal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_zur_runde": "Zur Stammrunde",
+  "@stamm_zur_runde": {
+    "placeholders": {}
+  },
+  "stamm_steht": "Eingetragen ins Buch der Stammrunde",
+  "@stamm_steht": {
+    "placeholders": {}
+  },
+  "stamm_mehr_leute": "Mindestens zwei Leute",
+  "@stamm_mehr_leute": {
+    "placeholders": {}
+  },
+  "stamm_spiel_krimi": "Der Krimiabend",
+  "@stamm_spiel_krimi": {
+    "placeholders": {}
+  },
+  "stamm_versteckt": "Das verrät Zwirn erst ganz am Schluss.",
+  "@stamm_versteckt": {
+    "placeholders": {}
+  },
+  "stamm_seite_dabei": "Dabei: {namen}",
+  "@stamm_seite_dabei": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "stamm_wer_gewann": "Wer hat gewonnen?",
+  "stamm_wer_gewann_text": "Sagt es Zwirn, er wartet mit dem Stift.",
+  "stamm_wer_gewann_seite": "Tippt an, wer in der Siegerbande war."
 }

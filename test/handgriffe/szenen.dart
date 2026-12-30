@@ -956,6 +956,135 @@ const stofflupeSzene = <String, Object?>{
   'ganz': 'Zwei Kringel.',
 };
 
+const packenSzene = <String, Object?>{
+  'handgriff': 'packen',
+  'id': 'packen',
+  'titel': 'Alles muss mit',
+  'auftrag': 'Pack den Koffer.',
+  'anfang': 'Wer hat das gefaltet?',
+  'zettel': 'Ada',
+  'breite': 5,
+  'hoehe': 5,
+  'dinge': [
+    {'was': 'hemd', 'farbe': 'cfe0ea', 'dreh': 1, 'text': 'Der Ärmel schaut heraus.'},
+    {'was': 'pullover', 'farbe': '7a4038'},
+    {'was': 'schirm', 'dreh': 2},
+    {'was': 'zahnbuerste', 'dreh': 1},
+    {'was': 'leuchter', 'nein': true, 'text': 'Viel zu schwer.'},
+    {'was': 'socken', 'zahl': 3, 'text': 'Drei Paar.'},
+    {'was': 'apfel'},
+  ],
+  'ganz': 'Der Deckel ist unten.',
+};
+
+const laermstreifenSzene = <String, Object?>{
+  'handgriff': 'laermstreifen',
+  'id': 'laermstreifen',
+  'titel': 'Der Lärmschreiber',
+  'auftrag': 'Was steht auf dem Streifen?',
+  'anfang': 'Der Streifen von gestern.',
+  'uhr': 20,
+  'von': -8,
+  'bis': 14,
+  'taub': [4.6, 12.4],
+  'laute': [
+    {'name': 'Glocke', 'zettel': 'Die Glocke um acht', 'bild': 'glocke', 'geste': 'schuetteln', 'form': 'glocke', 'klang': 'glocke', 'minute': 0, 'text': 'Der große Bogen.'},
+    {'name': 'Löffel', 'zettel': 'Der Löffel, gleich danach', 'bild': 'loeffel', 'geste': 'ruehren', 'form': 'ruehren', 'klang': 'szene_ruehren', 'minute': 1, 'ende': 3},
+    {'name': 'Bleistift', 'zettel': 'Der Bleistift, sieben nach acht', 'bild': 'bleistift', 'geste': 'fallen', 'form': 'klack', 'klang': 'stiftfall', 'minute': 7, 'fehlt': true, 'text': 'Davon steht nichts da.'},
+    {'name': 'Nase', 'zettel': 'Ein Schniefen, neun nach acht', 'bild': 'taschentuch', 'geste': 'halten', 'form': 'schniefen', 'klang': 'eigen_schnief', 'minute': 9, 'fehlt': true},
+    {'name': 'Tür', 'zettel': 'Dreimal klopfen, fünf vor acht', 'bild': 'schatulle', 'geste': 'klopfen', 'form': 'klopfen', 'klang': 'klopfen', 'minute': -5},
+  ],
+  'echos': [
+    {'laut': 2, 'minute': -3},
+  ],
+  'andere': [
+    {'form': 'zacken', 'minute': 4},
+    {'form': 'niesen', 'minute': -2},
+  ],
+  'ganz': 'Danach war das Gerät taub.',
+};
+
+const kantenprobeSzene = <String, Object?>{
+  'handgriff': 'kantenprobe',
+  'id': 'kantenprobe',
+  'titel': 'Vierhundert Zettel',
+  'auftrag': 'Womit wurde das Papier abgetrennt?',
+  'anfang': 'Probier es aus.',
+  'werkzeuge': ['schere', 'hand', 'lineal', 'falz', 'zacken'],
+  'kanten': [
+    {'art': 'schere', 'name': 'Gutschein', 'zeile': 'Ein Kuchen', 'text': 'Glatt, mit Hopser.'},
+    {'art': 'lineal', 'name': 'Zettel', 'zeile': 'Rosen gießen. Zweimal.', 'text': 'Gerade und flauschig.'},
+  ],
+  'nochmal': ['Einmal nett sein.', 'Dann noch einmal.'],
+  'ganz': 'Es geht wie von selbst.',
+};
+
+const kastanienSzene = <String, Object?>{
+  'handgriff': 'kastanien',
+  'id': 'kastanien',
+  'titel': 'Wer war es?',
+  'auftrag': 'Zu wem passen alle Sätze?',
+  'anfang': 'Fünf aus Kastanien.',
+  'figuren': [
+    {'art': 'mann', 'name': 'Mann'},
+    {'art': 'dackel', 'name': 'Dackel', 'rufen': 'Zwei Sekunden. Davon eine für die Kurve.'},
+    {'art': 'schildkroete', 'name': 'Schildkröte'},
+    {'art': 'zwerg', 'name': 'Zwerg'},
+    {'art': 'kuerbis', 'name': 'Kürbis'},
+  ],
+  'saetze': [
+    {'probe': 'kopf', 'soll': 'ein', 'text': 'Der Kopf war weg.'},
+    {'probe': 'kippen', 'soll': 'hilfe', 'text': 'Umgedreht, und es ging weiter.'},
+    {'probe': 'licht', 'soll': 'unten', 'text': 'Blinzelte von unten nach oben.'},
+    {'probe': 'rufen', 'soll': 'halbe', 'text': 'Eine halbe Stunde für zwölf Meter.'},
+  ],
+  'ganz': 'Viermal richtig.',
+};
+
+/// Mit nur einer Figur kommt jeder Satz auf einen von zwei Haufen.
+const kastanienmannSzene = <String, Object?>{
+  'handgriff': 'kastanien',
+  'id': 'kastanienmann',
+  'titel': 'Ein Mann mit Hut?',
+  'auftrag': 'Was passt zu ihm?',
+  'links': 'Ein Mann mit Hut',
+  'rechts': 'Jemand anders',
+  'figuren': [
+    {'art': 'mann', 'name': 'Mann'},
+  ],
+  'saetze': [
+    {'probe': 'kopf', 'soll': 'ein', 'text': 'Der Kopf war weg.', 'danach': 'Nur der Hut rutscht.'},
+    {'probe': 'streichen', 'soll': 'ja', 'text': 'Strich den Zaun.'},
+    {'probe': 'kippen', 'soll': 'hilfe', 'text': 'Umgedreht, und es ging weiter.'},
+    {'probe': 'bahn', 'soll': 'ja', 'text': 'Kam mit der Linie vier.'},
+    {'probe': 'licht', 'soll': 'unten', 'text': 'Blinzelte von unten nach oben.'},
+    {'probe': 'rufen', 'soll': 'halbe', 'text': 'Eine halbe Stunde für zwölf Meter.'},
+    {'probe': 'hut', 'soll': 'ja', 'text': 'Trug immer einen Hut.'},
+  ],
+};
+
+const tuchprobeSzene = <String, Object?>{
+  'handgriff': 'tuchprobe',
+  'id': 'tuchprobe',
+  'titel': 'Im Dunkeln',
+  'auftrag': 'Welches Tuch war es?',
+  'wer': 'karl',
+  'anfang': 'Kein Gewicht. Warm. Und am Ende ein Knoten.',
+  'tuecher': [
+    {'art': 'boa', 'name': 'Federboa', 'text': 'Das kitzelt.'},
+    {'art': 'seide', 'name': 'Seidenschal', 'text': 'Kalt wie ein Fisch.'},
+    {'art': 'tischdecke', 'name': 'Tischdecke'},
+    {'art': 'stola', 'name': 'Schultertuch'},
+  ],
+  'saetze': [
+    {'gefuehl': 'gewicht', 'soll': 'leicht', 'text': 'Kein Gewicht.'},
+    {'gefuehl': 'waerme', 'soll': 'warm', 'text': 'Warm.'},
+    {'gefuehl': 'faden', 'soll': 'gedreht', 'text': 'Dünne Würmchen, in sich gedreht.'},
+    {'gefuehl': 'ende', 'soll': 'knoten', 'text': 'Ganz am Ende ein Knoten.'},
+  ],
+  'ganz': 'Das war es.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

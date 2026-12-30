@@ -2,6 +2,7 @@ import '../grund.dart';
 import '../instrumente.dart';
 import '../partitur.dart';
 import '../pult.dart';
+import 'zartbitter.dart';
 
 // Vierte Stücke der Akten und zwei weitere für die Detektei. In den langen
 // Kapiteln wechseln sie sich mit den anderen Fassungen ab. Sie lassen viel
@@ -255,5 +256,25 @@ Partitur siegelNacht() {
     ..spiele('r:4 | r:1 F4:.5 A4:.5 Bb4:2 | r:4 | r:1 F#4:.5 A#4:.5 B4:2 | r:4 | r:1 Ab4:.5 C5:.5 Db5:2 | r:4 | r:1 A4:.5 C5:.5 Bb4:2 |', takt: 17, v: 0.42);
   p.stimme('trommel', klang: trommelDum, pegel: -31, hall: 0.24, lage: 0.1, locker: 0.008).muster('5.......3.......', takt: 9, anzahl: 16, takteJeMuster: 2);
   p.stimme('finger', klang: trommelTek, pegel: -37, hall: 0.26, lage: 0.2, locker: 0.01).muster('...3..2....3.2.2', takt: 9, anzahl: 16, takteJeMuster: 2);
+  return p;
+}
+
+/// Zartbitter „Vier Uhr früh, minus drei Grad“ in D-Dur: Im Hof schneit es,
+/// drinnen läuft eine Spieluhr aus, und weit weg summt noch jemand.
+Partitur zartbitterNacht() {
+  final p = Partitur(tempo: 76, zaehler: 3, takte: 32, raum: Raum.saal, samen: 619, glanz: 1.5);
+  const akkA = 'D3+A3+F#4 D3+A3+F#4 C#3+A3+E4 C#3+A3+E4 A2+E3+C#4 A2+E3+G3 D3+A3+F#4 B2+F#3+D4 D3+A3+F#4 C3+A3+F#4 B2+G3+D4 Bb2+G3+D4 A2+F#3+D4 A2+E3+C#4 D3+A3+F#4 A2+E3+G3';
+  const akkB = 'B2+F#3+D4 B2+F#3+D4 F#2+C#3+A#3 F#2+C#3+A#3 G2+D3+B3 G2+D3+B3 D3+F#3+A3 A2+E3+C#4 G2+D3+B3 G2+D3+Bb3 D3+F#3+A3 B2+F#3+D4 E3+G3+B3 A2+E3+G3 D3+A3+F#4 A2+E3+G3';
+  p.stimme('harfe', klang: harfe, pegel: -26, hall: 0.34, lage: -0.25, locker: 0.014)
+    ..zerlege(akkA, '012', v: 0.42, halten: 2)
+    ..zerlege(akkB, '012', takt: 17, v: 0.42, halten: 2);
+  p.stimme('spieluhr', klang: spieluhr, pegel: -26, hall: 0.46, lage: 0.25, locker: 0.02)
+    ..spiele(zartWalzer, um: 12, v: 0.42)
+    ..spiele('r:3 | r:2 F#6:.5 D6:.5 | r:3 | r:2 E6:.5 C#6:.5 | r:3 | r:2 D6:.5 B5:.5 | A5:2 r:1 | r:3 | r:3 | r:2 D6:.5 Bb5:.5 | A5:2 r:1 | r:3 | r:1 G5:.5 B5:.5 E6:1 | C#6:2 r:1 | D6:2.6 r:.4 | r:3 |', takt: 17, v: 0.34);
+  p.stimme('summen', linie: LinienArt.summen, pegel: -25.5, hall: 0.5, lage: -0.35, locker: 0.03, kette: [() => Filter.tief(1500)])
+      .spiele('B3:2 A3:.5 B3:.5 | D4:2.6 r:.4 | C#4:2 B3:.5 C#4:.5 | A#3:2.6 r:.4 | B3:1 D4:1 F#4:1 | D4:2 B3:1 | A3:2.6 r:.4 | r:3 | B3:2 D4:1 | Bb3:2.6 r:.4 | A3:1 D4:1 F#4:1 | D4:1 C#4:1 B3:1 | B3:2 A3:1 | G3:1 E3:1 C#3:1 | D3:2.6 r:.4 | r:3 |', takt: 17, v: 0.5);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -31, hall: 0.4, lage: 0.05)
+    ..begleite(akkA, const ['0:2.9'], v: 0.34)
+    ..begleite(akkB, const ['0:2.9'], takt: 17, v: 0.4);
   return p;
 }

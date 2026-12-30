@@ -1,0 +1,27 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad valentin: finale.valentin.<ende> (4) und rueckblende.valentin.",
+  "eintraege": [
+    {
+      "id": "finale.valentin.ende_meister",
+      "text": "Du klagst Valentin an, und es stimmt. Im Rad am Kessel steckt die Ecke von seinem Spachtel. Im Kakaosack Nummer sieben liegt das blaue Buch. Valentin bindet die Schürze ab und faltet sie sehr klein. Seit dreiundzwanzig Jahren rühre ich, sagt er, und im Januar braucht mich keiner mehr. Du öffnest das blaue Buch. Auf der ersten Seite steht: „Ich schmecke seit neun Jahren nichts mehr.“ Jedes Rezept darin haben die anderen erfunden, und über jedem steht ein Name. Ab morgen sollte die Fabrik allen gehören, die in diesem Buch stehen. Um Mitternacht wollte er es vorlesen. Dazwischen liegt der Rest von seinem Zettel. Du hältst ihn an die Kante: „… um Säcke zu schleppen. Er wird Direktor unserer neuen Schokoladenschule. Gurken sind dort erlaubt.“ Valentin liest das letzte Wort, und dann lacht er kurz. Es klingt nicht wie Lachen. Die letzte Seite ist für dich: „Für unseren Gast vom Preisausschreiben. Es gab nur eine einzige Einsendung. Ich habe mich trotzdem sehr gefreut.“"
+    },
+    {
+      "id": "finale.valentin.ende_teilerfolg",
+      "text": "Du klagst Valentin an, und es stimmt. Dein Beweis ist aber noch nicht ganz fest geworden. Valentin gesteht trotzdem, denn Klumpen kann er nicht leiden. Er wollte mich nicht mehr, sagt er. Das blaue Buch taucht erst im März auf, als jemand den letzten Kakaosack leert. Darin liegt ein halber Zettel. Finchen klebt ihn an den anderen halben und hängt ihn in den Marmorsaal. Dort hängt er bis heute."
+    },
+    {
+      "id": "finale.valentin.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still, dass man den Schokoladenbrunnen hört. Jemand hebt die Hände und findet keine Worte. Am Morgen geht eine Unschuldige oder ein Unschuldiger durch das Fabriktor hinaus in den Schnee. Valentin steht am Marmortisch und schabt, bis es hell wird. Die Schokolade gelingt ihm nicht. Finchen fragt, warum er heute nicht summt. Valentin legt den Spachtel mit der fehlenden Ecke weg und sagt, er sei nur müde."
+    },
+    {
+      "id": "finale.valentin.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war die Konkurrenz!“ Ein anderer ruft: „Es war bestimmt der Nikolaus!“ Dabei kommt der erst morgen. Um sechs geht das Tor auf, und alle laufen in den Schnee hinaus. Die Akte bleibt offen. Valentin bleibt allein im Marmorsaal und räumt auf, Topf für Topf. Er summt dabei seinen Walzer. An einer Stelle hört er jedes Mal auf, immer an derselben. Finchen steht hinter der dünnen Wand und zählt die Takte, die fehlen."
+    },
+    {
+      "id": "rueckblende.valentin",
+      "text": "Am Dienstag findet Valentin einen Zettel. Ab Januar wird er nicht mehr gebraucht, steht darauf. Dass die Hälfte fehlt, sieht er nicht. Nach dem Essen steckt der Goldene Löffel unter seiner Schürze. Um halb zehn kommt der Nebel. Valentin legt die Schokolade hin und hört auf zu summen. Den Weg zum Gießsaal geht er seit dreiundzwanzig Jahren. Im Gießsaal sitzt der Fabrikant allein auf seinem Probierstuhl und kostet. Er kostet jeden Abend, und seit neun Jahren schmeckt er dabei nichts. Heute um Mitternacht will er es endlich sagen. Sechs Minuten nach halb zehn bimmelt am großen Kessel die kleine Glocke, ein einziges Mal. Der Hahn hat geklemmt, wie immer. Valentin hat mit dem Spachtel nachgeholfen, und dabei brach eine Ecke ab. Jetzt fließt die Schokolade über seine Spuren. Kurz vor dem Ende steht er wieder am Marmortisch. Die Schokolade darauf ist grau geworden."
+    }
+  ]
+}

@@ -3,12 +3,16 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../handgriffe/handgriff_szene.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
+import '../stammrunde/melden.dart';
+import '../stammrunde/stand.dart' show Glanz;
 import '../stil/stil.dart';
 import 'ladenwahl.dart';
 import 'schrank.dart';
@@ -394,6 +398,7 @@ class TurnierSeiteState extends State<TurnierSeite> {
           onPressed: () {
             if (letzte) Klang.instanz.spiele('erfolg', laut: 0.8);
             setState(t.weiter);
+            if (t.phase == TurnierPhase.ende) _insBuch(t);
           },
         ),
       ],
@@ -417,6 +422,19 @@ class TurnierSeiteState extends State<TurnierSeite> {
         hoechstens: t.hoechstens,
         schrift: s.text.copyWith(fontSize: breit ? 21 : 17, height: 1.2),
       ),
+    );
+  }
+
+  void _insBuch(Turnier t) {
+    final rang = t.rangfolge;
+    // Wer eine Runde lang die meisten Punkte holte, war am schnellsten.
+    int schnellster(Mitspieler p) => [for (var i = 0; i < p.dazu.length; i++) if (p.dazu[i] > 0 && rang.every((q) => q == p || q.dazu[i] < p.dazu[i])) i].length;
+    meldeRunde(
+      context.read<MetaStore>(),
+      spiel: 'kabinett',
+      leute: [for (final p in rang) (name: p.name, look: _w.leute[p.gast]!.look)],
+      sieger: spitze(rang, (p) => p.punkte).take(1),
+      glanz: {Glanz.flink: spitze(rang, schnellster), Glanz.sauber: spitze(rang, (p) => p.zuege.where((z) => z.guete == 3).length)},
     );
   }
 
@@ -456,6 +474,7 @@ class TurnierSeiteState extends State<TurnierSeite> {
                 ],
               ),
             ),
+          const Pokalzeile(),
         ],
       ),
     );

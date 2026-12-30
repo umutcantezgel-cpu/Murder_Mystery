@@ -1,0 +1,228 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Gemeinsame Zeitleiste vom Nachmittag bis nach dem Nebel. Sie ist in allen Pfaden gleich; was im Nebel je Pfad anders ist, steht in den Beobachtungen mit pfade.",
+  "eintraege": [
+    {
+      "id": "z_loeffel",
+      "zeit": "15:30",
+      "ort": "am_kamin",
+      "wer": [
+        "ferdinand",
+        "florentin"
+      ],
+      "text": "Der Fabrikant poliert den Goldenen Löffel von der Weltausstellung und hängt ihn über den Kamin. Florentin hält die Leiter.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_guss",
+      "zeit": "16:30",
+      "ort": "an_den_kesseln",
+      "wer": [
+        "ferdinand",
+        "valentin"
+      ],
+      "text": "Der große Kessel im Gießsaal wird gefüllt, mit vierhundert Litern dunkler Schokolade. Sie bleibt die ganze Nacht warm und flüssig.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kasten",
+      "zeit": "17:00",
+      "ort": "am_blechkasten",
+      "wer": [
+        "rosalie",
+        "florentin"
+      ],
+      "text": "Florentin will in Rosalies Blechkasten schauen. Rosalie stellt einen Igel aus Marzipan darauf und sagt, der beißt.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_puder",
+      "zeit": "17:40",
+      "ort": "am_marmortisch",
+      "wer": [
+        "valentin"
+      ],
+      "text": "Valentin niest in den Puderzucker, und der Marmorsaal wird weiß.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_brief",
+      "zeit": "18:10",
+      "ort": "am_tor",
+      "wer": [
+        "philippa",
+        "balduin"
+      ],
+      "text": "Philippa Prinz kommt an und zeigt am Tor ihre Einladung. Darin steht ein seltsamer Satz: „Ab morgen gehört die Fabrik nicht mehr mir.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_senf",
+      "zeit": "18:40",
+      "ort": "am_versuchstisch",
+      "wer": [
+        "finchen"
+      ],
+      "text": "Finchen verteilt eine Praline mit Senf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_bart",
+      "zeit": "19:10",
+      "ort": "im_probiersaal",
+      "wer": [
+        "florentin"
+      ],
+      "text": "Florentin kommt als Nikolaus und isst seinen Bart auf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rede",
+      "zeit": "19:30",
+      "ort": "an_der_langen_tafel",
+      "wer": [
+        "alle"
+      ],
+      "text": "Beim Essen hält der Fabrikant sein kleines blaues Rezeptbuch hoch. Er sagt: „Um Mitternacht lese ich euch daraus vor. Dann wisst ihr, was ich euch neun Jahre lang verschwiegen habe.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_haken",
+      "zeit": "20:15",
+      "ort": "am_kamin",
+      "wer": [
+        "eugenie"
+      ],
+      "text": "Eugenie geht im Probiersaal am Kamin vorbei. Der Goldene Löffel hängt noch an seinem Haken.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_tor",
+      "zeit": "21:00",
+      "ort": "am_tor",
+      "wer": [
+        "ferdinand",
+        "balduin"
+      ],
+      "text": "Balduin zieht das Uhrwerk am Fabriktor auf, wie jeden Abend. Vor sechs Uhr früh geht es jetzt nicht mehr auf, für niemanden.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_marmor",
+      "zeit": "21:22",
+      "ort": "am_marmortisch",
+      "wer": [
+        "valentin",
+        "finchen"
+      ],
+      "text": "Valentin gießt im Marmorsaal Schokolade auf den Tisch und fängt an zu schaben. Finchen steht nebenan in der Versuchsküche.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rohr",
+      "zeit": "21:24",
+      "ort": "am_sprachrohr",
+      "wer": [
+        "rosalie",
+        "florentin"
+      ],
+      "text": "Rosalie ruft durch das Sprachrohr ins Musterzimmer. Sie und Florentin spielen Stadt, Land, Fluss.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_zeiger",
+      "zeit": "21:25",
+      "ort": "am_grossen_rad",
+      "wer": [
+        "kaspar",
+        "balduin"
+      ],
+      "text": "Der Druck im Kessel steigt. Kaspar geht an das große Rad im Kesselhaus. Balduin sieht im Pförtnerhaus auf den Druckmesser.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rechnen",
+      "zeit": "21:26",
+      "ort": "an_der_rechenmaschine",
+      "wer": [
+        "eugenie",
+        "philippa"
+      ],
+      "text": "Eugenie beginnt im Kontor mit der Abrechnung. Ihre Rechenmaschine klingelt bei jeder Summe. Philippa wartet nebenan im Salon.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_nebel",
+      "zeit": "21:30",
+      "ort": "im_flur",
+      "wer": [
+        "alle"
+      ],
+      "text": "Am Kessel springt das alte Ventil auf. Weißer Nebel füllt alle Säle und den Hof, und die Pfeife tönt dreimal. Jetzt gilt die Nebelregel: Jeder bleibt, wo er ist. Der Fabrikant ist allein im Gießsaal, zum Probieren.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_glocke",
+      "zeit": "21:36",
+      "ort": "am_grossen_kessel",
+      "wer": [
+        "balduin"
+      ],
+      "text": "Die kleine Glocke am großen Kessel bimmelt ein einziges Mal. Sie bimmelt immer, wenn jemand den Hahn aufdreht.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_klar",
+      "zeit": "21:50",
+      "ort": "im_flur",
+      "wer": [
+        "alle"
+      ],
+      "text": "Der Nebel zieht ab, so plötzlich, wie er kam. Zwanzig Minuten hat er gedauert.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_raeumen",
+      "zeit": "21:52",
+      "ort": "im_lager_mitte",
+      "wer": [
+        "valentin",
+        "kaspar",
+        "rosalie",
+        "eugenie"
+      ],
+      "text": "Alle bringen etwas in Ordnung. Valentin und Kaspar tragen Säcke ins Kakaolager. Rosalie setzt ihrem Marzipanschloss einen Turm auf, Eugenie stellt ihre Kassenbücher neu auf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_suche",
+      "zeit": "22:00",
+      "ort": "im_probiersaal",
+      "wer": [
+        "alle"
+      ],
+      "text": "Der Fabrikant kommt nicht zum heißen Kakao. Das ist in vierzig Jahren noch nie passiert, und alle fangen an zu suchen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_fund",
+      "zeit": "22:05",
+      "ort": "an_der_giesstuer",
+      "wer": [
+        "rosalie"
+      ],
+      "text": "Rosalie öffnet die Tür zum Gießsaal. Der ganze Boden ist voll Schokolade, glatt wie ein Spiegel. In der Mitte sitzt der Fabrikant auf seinem Probierstuhl. Er ist tot, und sein blaues Rezeptbuch ist weg.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_anruf",
+      "zeit": "22:35",
+      "ort": "am_telefon",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die Polizei ruft beim Pförtner an. Sie steht draußen vor dem Tor, und das Tor öffnet erst um sechs.",
+      "pfade": "alle"
+    }
+  ]
+}

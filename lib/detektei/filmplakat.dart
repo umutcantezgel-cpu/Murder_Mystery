@@ -92,7 +92,7 @@ class MAktentitel extends StatelessWidget {
 
   static const _mass = {
     'schlosskeller': (1.2, 0.84), 'gewoelbe': (1.02, 0.95), 'ravensmoor': (1.12, 0.92), 'nachtexpress': (0.94, 0.98), //
-    'blue_palm': (1.2, 0.92), 'sendeschluss': (0.98, 0.98), 'abendfrieden': (0.74, 1.02), 'siegel': (0.88, 1.02),
+    'blue_palm': (1.2, 0.92), 'sendeschluss': (0.98, 0.98), 'abendfrieden': (0.74, 1.02), 'siegel': (0.88, 1.02), 'zartbitter': (1.04, 0.9),
   };
 
   /// Nur auf dem schmalen Plakat. Groß über einer Seite läse sich „Schloss keller“ wie ein Fehler.
@@ -101,6 +101,7 @@ class MAktentitel extends StatelessWidget {
     'Nachtexpress': 'Nacht\nexpress',
     'Sendeschluss': 'Sende\nschluss',
     'Abendfrieden': 'Abend\nfrieden',
+    'Zartbitter': 'Zart\nbitter',
     'NACHTEINSÄTZE': 'NACHT\nEINSÄTZE',
   };
 

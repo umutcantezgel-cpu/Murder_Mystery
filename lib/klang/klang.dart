@@ -16,6 +16,7 @@ import 'klang_umgebung.dart';
 import 'klangtext.dart';
 import 'quellen.dart';
 import 'tonwerk.dart';
+import 'vorrat.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
 /// je Akte und Musik in zwei Spuren. Alles ist per Code erzeugt
@@ -146,11 +147,43 @@ class Klang {
         await _geraeusch(name);
         if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 120));
       }
+      unawaited(_holeVorrat());
     } catch (e) {
       debugPrint('Ton bleibt aus: $e');
       _bereit = false;
       _start = null;
     }
+  }
+
+  final Set<String> _gewuenscht = {};
+  bool _holt = false;
+
+  /// Im Browser kommt jedes Geräusch erst durchs Netz, und beim ersten Mal wäre sein Augenblick
+  /// vorbei. Wer einen Spielteil oder eine Handarbeit aufmacht, holt darum gleich, was dort
+  /// erklingen kann ([geraeuschVorrat]); überall sonst ist es längst geladen.
+  void halteBereit(String wo) {
+    if (!kIsWeb || !_gestartet || !an.value) return;
+    // Zuletzt Gewünschtes zuerst: Dort ist man gerade.
+    final neu = {...?geraeuschVorrat[wo]}..removeAll(_geraeusche.keys);
+    if (neu.isEmpty) return;
+    final alt = {..._gewuenscht};
+    _gewuenscht
+      ..clear()
+      ..addAll(neu)
+      ..addAll(alt);
+    if (_bereit) unawaited(_holeVorrat());
+  }
+
+  Future<void> _holeVorrat() async {
+    if (_holt) return;
+    _holt = true;
+    while (_gewuenscht.isNotEmpty) {
+      final name = _gewuenscht.first;
+      _gewuenscht.remove(name);
+      await _geraeusch(name);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    }
+    _holt = false;
   }
 
   static const _bedienung = ['knopf', 'blatt', 'karte', 'tippen', 'glocke', 'stempel', 'siegel', 'feder', 'tuer'];
@@ -504,7 +537,7 @@ class Klang {
 
   /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
   /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
-  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan'};
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan', 'atmo_schokolade'};
 
   /// Was von draußen kommt und im Haus leiser wird.
   static const _vonDraussen = {'atmo_regen', 'atmo_dampfer', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend', 'atmo_see', 'atmo_seestill', 'atmo_seefrueh', 'atmo_pensionsgarten', 'atmo_schulhof', 'atmo_sternnacht', 'atmo_herbsthof', 'atmo_schneemorgen'};

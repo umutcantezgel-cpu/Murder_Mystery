@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show Sprecher;
 import '../klang/kapitelstimme.dart';
+import '../klang/klang.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'augen.dart';
@@ -36,6 +37,7 @@ import 'geraeusche.dart';
 import 'gluehbirnen.dart';
 import 'haelften.dart';
 import 'handgriff.dart';
+import 'kastanien.dart';
 import 'kerbzettel.dart';
 import 'kette.dart';
 import 'klavier.dart';
@@ -46,6 +48,7 @@ import 'kochen.dart';
 import 'krapfen.dart';
 import 'kurbelrechner.dart';
 import 'kurve.dart';
+import 'laermstreifen.dart';
 import 'lampen.dart';
 import 'landkarte.dart';
 import 'locken.dart';
@@ -54,10 +57,12 @@ import 'magnettafel.dart';
 import 'maschine.dart';
 import 'milchglas.dart';
 import 'nahaufnahme.dart';
+import 'kantenprobe.dart';
 import 'kasse.dart';
 import 'doppellupe.dart';
 import 'klebelade.dart';
 import 'kuerzen.dart';
+import 'packen.dart';
 import 'pantomime.dart';
 import 'protokoll.dart';
 import 'regler.dart';
@@ -85,6 +90,7 @@ import 'tonband.dart';
 import 'tragen.dart';
 import 'tresor.dart';
 import 'trocknen.dart';
+import 'tuchprobe.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'waehlscheibe.dart';
@@ -158,9 +164,11 @@ class HandgriffSzene extends StatelessWidget {
       onAbgeben!();
     }
 
+    final art = HandgriffArt.von(szene['handgriff']);
+    if (art != null) Klang.instanz.halteBereit('handgriff/${art.name}');
     final spiel = Material(
       type: MaterialType.transparency,
-      child: switch (HandgriffArt.von(szene['handgriff'])) {
+      child: switch (art) {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
@@ -221,6 +229,11 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kurbelrechner => Kurbelrechner(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.buecherwand => Buecherwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stofflupe => Stofflupe(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.packen => Packen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.laermstreifen => Laermstreifen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kantenprobe => Kantenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kastanien => Kastanien(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tuchprobe => Tuchprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.haelften => Haelften(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischdecken => TischDecken(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.krapfen => KrapfenEssen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

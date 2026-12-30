@@ -1,0 +1,180 @@
+{
+  "format": "geruechte/1",
+  "akte": "zartbitter",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde ein bis zwei Zeilen, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "valentin",
+      "runde": 1,
+      "zeilen": [
+        "Bei Schnee gelingt mir fast alles besser."
+      ]
+    },
+    {
+      "figur": "valentin",
+      "runde": 2,
+      "zeilen": [
+        "Mein Großvater war Bäcker und immer müde."
+      ]
+    },
+    {
+      "figur": "valentin",
+      "runde": 3,
+      "zeilen": [
+        "Morgen schlafe ich bis fünf.",
+        "Gute Musik hat keine Eile."
+      ]
+    },
+    {
+      "figur": "rosalie",
+      "runde": 1,
+      "zeilen": [
+        "Schnee ist gar nicht weiß, schaut genau hin."
+      ]
+    },
+    {
+      "figur": "rosalie",
+      "runde": 2,
+      "zeilen": [
+        "Blau trocknet immer am langsamsten.",
+        "Zu Hause male ich nur Katzen."
+      ]
+    },
+    {
+      "figur": "rosalie",
+      "runde": 3,
+      "zeilen": [
+        "Morgen früh wird der Himmel ganz hell."
+      ]
+    },
+    {
+      "figur": "kaspar",
+      "runde": 1,
+      "zeilen": [
+        "Warme Füße machen gute Laune."
+      ]
+    },
+    {
+      "figur": "kaspar",
+      "runde": 2,
+      "zeilen": [
+        "Früher waren die Schrauben auch schon rund."
+      ]
+    },
+    {
+      "figur": "kaspar",
+      "runde": 3,
+      "zeilen": [
+        "Morgen schaufle ich als Erster den Weg.",
+        "Alte Schals darf keiner wegwerfen."
+      ]
+    },
+    {
+      "figur": "eugenie",
+      "runde": 1,
+      "zeilen": [
+        "Pünktlich ist, wer fünf Minuten wartet."
+      ]
+    },
+    {
+      "figur": "eugenie",
+      "runde": 2,
+      "zeilen": [
+        "Der Winter hat zu früh angefangen."
+      ]
+    },
+    {
+      "figur": "eugenie",
+      "runde": 3,
+      "zeilen": [
+        "Morgen zähle ich zuerst die Eiszapfen."
+      ]
+    },
+    {
+      "figur": "finchen",
+      "runde": 1,
+      "zeilen": [
+        "Meine Oma strickt mir gerade eine Mütze."
+      ]
+    },
+    {
+      "figur": "finchen",
+      "runde": 2,
+      "zeilen": [
+        "Kürbis passt eigentlich zu allem.",
+        "Ich habe heute erst zweimal gekleckert."
+      ]
+    },
+    {
+      "figur": "finchen",
+      "runde": 3,
+      "zeilen": [
+        "Morgen erfinde ich etwas mit Birne."
+      ]
+    },
+    {
+      "figur": "florentin",
+      "runde": 1,
+      "zeilen": [
+        "Kluge Leute warten nie im Regen."
+      ]
+    },
+    {
+      "figur": "florentin",
+      "runde": 2,
+      "zeilen": [
+        "Im Zug schläft man am besten im Sitzen."
+      ]
+    },
+    {
+      "figur": "florentin",
+      "runde": 3,
+      "zeilen": [
+        "Morgen früh kaufe ich mir eine Zeitung.",
+        "Koffer sind auch nur kleine Zimmer."
+      ]
+    },
+    {
+      "figur": "balduin",
+      "runde": 1,
+      "zeilen": [
+        "Meine Suppe ist gleich warm genug."
+      ]
+    },
+    {
+      "figur": "balduin",
+      "runde": 2,
+      "zeilen": [
+        "Meine Mutter konnte bis zum hohen C."
+      ]
+    },
+    {
+      "figur": "balduin",
+      "runde": 3,
+      "zeilen": [
+        "Vor sechs ist die Welt am leisesten."
+      ]
+    },
+    {
+      "figur": "philippa",
+      "runde": 1,
+      "zeilen": [
+        "Hüte werden dieses Jahr noch größer."
+      ]
+    },
+    {
+      "figur": "philippa",
+      "runde": 2,
+      "zeilen": [
+        "Mein Kutscher friert jetzt sicher sehr."
+      ]
+    },
+    {
+      "figur": "philippa",
+      "runde": 3,
+      "zeilen": [
+        "Morgen trage ich wieder flache Schuhe."
+      ]
+    }
+  ]
+}

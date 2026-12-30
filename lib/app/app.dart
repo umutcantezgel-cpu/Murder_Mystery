@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../geraet/symbol_menue.dart';
+import '../geschichte/abzeichen_meldung.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../abend/abend_halter.dart';
@@ -88,7 +89,10 @@ class _MordakteAppState extends State<MordakteApp> {
           builder: (context, child) => Aufwaermen(
             child: SymbolMenue(
               child: AnzeigeSkala(
-                child: Mausrad(child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink())),
+                child: AbzeichenMeldung(
+                  meta: widget.app.meta,
+                  child: Mausrad(child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink())),
+                ),
               ),
             ),
           ),

@@ -1,0 +1,96 @@
+{
+  "settingId": "zartbitter",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Kommissar ein Kostümtipp, drei Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "valentin",
+      "kostuem": "Braune Jacke, weiße Schürze, Spachtel am Gürtel",
+      "auftritt": [
+        "Summ beim Zuhören einen Walzer",
+        "Zeig gern deine großen Hände",
+        "Prüf bei allem, ob es glänzt"
+      ],
+      "satz": "Das muss noch einen Moment ruhen."
+    },
+    {
+      "figur": "rosalie",
+      "kostuem": "Rosa Kleid, lange Schürze mit bunten Klecksen",
+      "auftritt": [
+        "Mal Blumen in die Luft",
+        "Kneif beim Schauen ein Auge zu",
+        "Lob an jedem eine Farbe"
+      ],
+      "satz": "Fast fertig, nur noch ein Blatt."
+    },
+    {
+      "figur": "kaspar",
+      "kostuem": "Graue Weste mit blanken Knöpfen, Halstuch, Stiefel",
+      "auftritt": [
+        "Klopf zufrieden auf Tisch und Wand",
+        "Rede mit Geräten sehr höflich",
+        "Biete für alles Bindfaden an"
+      ],
+      "satz": "Das hält noch bis Weihnachten."
+    },
+    {
+      "figur": "eugenie",
+      "kostuem": "Lila Kleid, Brille an einer Kette, Ärmelschoner",
+      "auftritt": [
+        "Rück alles auf dem Tisch gerade",
+        "Zähl leise mit, was andere essen",
+        "Sprich kurz und sehr deutlich"
+      ],
+      "satz": "Das habe ich mir notiert."
+    },
+    {
+      "figur": "finchen",
+      "kostuem": "Grünes Kleid, Schürze, Kochlöffel hinter dem Ohr",
+      "auftritt": [
+        "Biete jedem etwas zum Kosten an",
+        "Schau gespannt beim Kauen zu",
+        "Entschuldige dich auch bei Möbeln"
+      ],
+      "satz": "Ehrlich sein, aber bitte nett."
+    },
+    {
+      "figur": "florentin",
+      "kostuem": "Grüner Mantel, gelbe Weste, gezwirbelter Schnurrbart",
+      "auftritt": [
+        "Begrüß jeden wie einen Ehrengast",
+        "Vergleich alles mit fernen Städten",
+        "Verkauf auch leere Teller"
+      ],
+      "satz": "Da habe ich genau das Richtige."
+    },
+    {
+      "figur": "balduin",
+      "kostuem": "Brauner Mantel, Wollschal, großer Schlüsselbund",
+      "auftritt": [
+        "Klapper mit deinen Schlüsseln",
+        "Brumm leise ein altes Lied",
+        "Frag jeden, ob ihm warm ist"
+      ],
+      "satz": "Kommen Sie herein, hier ist Licht."
+    },
+    {
+      "figur": "philippa",
+      "kostuem": "Roter Mantel, großer Hut, lange Handschuhe",
+      "auftritt": [
+        "Heb bei allem eine Augenbraue",
+        "Sag nur sehr sparsam Lob",
+        "Halt deine Tasche gut fest"
+      ],
+      "satz": "Bei uns macht man das anders."
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Heller Mantel, karierter Schal, Löffel, Notizbuch",
+      "auftritt": [
+        "Kau, bevor du antwortest",
+        "Betone, dass du nur Gast bist",
+        "Frag freundlich noch einmal nach"
+      ],
+      "satz": "Darf ich davon auch eins probieren?"
+    }
+  ]
+}

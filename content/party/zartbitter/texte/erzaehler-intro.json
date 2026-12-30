@@ -1,0 +1,47 @@
+{
+  "settingId": "zartbitter",
+  "bereich": "erzaehler",
+  "hinweis": "Intro: intro.start, intro.lacher.<id>.<besetzt|npc>, intro.auftrag.<m|w>.",
+  "eintraege": [
+    {
+      "id": "intro.start",
+      "text": "Der fünfte Dezember neunzehnhundertacht, im verschneiten Städtchen Mandelbruck. In der Schokoladenfabrik Himmelreich brennen alle Lampen, denn morgen kommt der Nikolaus. Da springt am alten Kessel das Ventil auf. Weißer Nebel füllt die Säle, den Flur und den Hof. Zwanzig Minuten lang sieht niemand die eigene Hand, und jeder bleibt, wo er ist. Dann ist der Nebel weg, und einer fehlt."
+    },
+    {
+      "id": "intro.boden",
+      "text": "Es ist Ferdinand Himmelreich, der Fabrikant. Jemand öffnet die Tür zum Gießsaal. Der ganze Boden ist voll Schokolade, glatt wie ein Spiegel. In der Mitte sitzt er auf seinem Probierstuhl. Er ist tot, und sein blaues Rezeptbuch ist weg. Das Seltsamste aber: Nirgends ist eine Fußspur. Fliegen kann hier niemand. Gefragt haben trotzdem schon drei Leute."
+    },
+    {
+      "id": "intro.lacher.lacher_puder.besetzt",
+      "text": "Vor dem Essen nieste Valentin in den Puderzucker. Danach war der ganze Marmorsaal weiß, und drei Leute wünschten einem Schneemann Gesundheit."
+    },
+    {
+      "id": "intro.lacher.lacher_puder.npc",
+      "text": "Vor dem Essen nieste der Schokoladenmeister in den Puderzucker. Danach war der ganze Marmorsaal weiß, und drei Leute wünschten einem Schneemann Gesundheit."
+    },
+    {
+      "id": "intro.lacher.lacher_senf.besetzt",
+      "text": "Am Abend ließ Finchen alle eine neue Praline kosten. Die Füllung war Senf. Nur einer nahm eine zweite, und zwar aus Höflichkeit."
+    },
+    {
+      "id": "intro.lacher.lacher_senf.npc",
+      "text": "Am Abend ließ das Lehrmädchen alle eine neue Praline kosten. Die Füllung war Senf. Nur einer nahm eine zweite, und zwar aus Höflichkeit."
+    },
+    {
+      "id": "intro.lacher.lacher_bart.besetzt",
+      "text": "Kurz vor dem Essen kam Florentin als Nikolaus, mit einem Bart aus Zuckerwatte. Alle klatschten. Vor dem ersten Gedicht hatte er ihn aufgegessen."
+    },
+    {
+      "id": "intro.lacher.lacher_bart.npc",
+      "text": "Kurz vor dem Essen kam der Handlungsreisende als Nikolaus, mit einem Bart aus Zuckerwatte. Alle klatschten. Vor dem ersten Gedicht hatte er ihn aufgegessen."
+    },
+    {
+      "id": "intro.auftrag.m",
+      "text": "Du bist Kommissar und hast ein Preisausschreiben gewonnen: „Einmal so viel naschen, wie man will“. Bisher waren es vierzehn Pralinen. Um fünf nach halb elf klingelt das Telefon beim Pförtner. Die Polizei sagt: „Das Tor geht erst um sechs auf, und über die Mauer kommt bei dem Schnee niemand. Sie sind doch vom Fach. Und Sie sind schon drin.“"
+    },
+    {
+      "id": "intro.auftrag.w",
+      "text": "Du bist Kommissarin und hast ein Preisausschreiben gewonnen: „Einmal so viel naschen, wie man will“. Bisher waren es vierzehn Pralinen. Um fünf nach halb elf klingelt das Telefon beim Pförtner. Die Polizei sagt: „Das Tor geht erst um sechs auf, und über die Mauer kommt bei dem Schnee niemand. Sie sind doch vom Fach. Und Sie sind schon drin.“"
+    }
+  ]
+}

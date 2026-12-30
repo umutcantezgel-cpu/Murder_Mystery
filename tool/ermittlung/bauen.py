@@ -659,6 +659,63 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'voll', 'ganz', 'zettel', 'ding') and szene['handgriff'] == 'packen':
+            # `+ding was=hemd farbe=e8e2d4 dreh=1 zahl=3`, mit `nein=1` will jemand nicht, dass es mitkommt. Darunter, was man beim Hineinlegen liest.
+            if t.typ == 'ding':
+                szene.setdefault('dinge', []).append({k: v if k == 'farbe' else wert(v) for k, v in t.werte.items() if k != 'nein'} | ({'nein': True} if t.werte.get('nein') else {}) | ({'text': z} if (z := zusammen(d, zeilen)) else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'frage', 'ganz', 'laut', 'echo', 'geraeusch', 'taub') and szene['handgriff'] == 'laermstreifen':
+            # `+laut bild=glocke geste=schuetteln form=glocke klang=glocke minute=0`, mit `fehlt=1` steht es nicht auf dem Streifen.
+            # Darunter: `# Schildchen` am Ding, eine Zeile für den Zettel, danach was man liest, wenn es verglichen ist.
+            if t.typ == 'laut':
+                if len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: Unter `+laut` stehen `# Schildchen`, der Satz auf dem Zettel und was man danach liest')
+                w = {k: v if k in ('bild', 'geste', 'form', 'klang') else wert(v) for k, v in t.werte.items() if k != 'fehlt'}
+                szene.setdefault('laute', []).append(w | ({'fehlt': True} if t.werte.get('fehlt') else {}) | {'name': titel(t), 'zettel': zeilen[0], 'text': zusammen(d, zeilen[1:])})
+            elif t.typ == 'echo':
+                szene.setdefault('echos', []).append({'laut': wert(t.werte['laut']) - 1, 'minute': wert(t.werte['minute'])})
+            elif t.typ == 'geraeusch':
+                szene.setdefault('andere', []).append({'form': t.werte['form'], 'minute': wert(t.werte['minute'])})
+            elif t.typ == 'taub':
+                szene['taub'] = [wert(t.werte['von']), wert(t.werte['bis'])]
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'ganz', 'kante', 'nochmal', 'nochwie') and szene['handgriff'] == 'kantenprobe':
+            # `+kante art=lineal`, darunter `# Schild`, die Zeile, die noch auf dem alten Papier steht, und was man liest, wenn es passt.
+            # `+nochmal`: danach macht man es noch ein paar Mal genauso, jede Zeile steht auf einem Zettel.
+            if t.typ == 'kante':
+                if len(zeilen) < 2:
+                    raise Fehler(f'Zeile {t.nr}: Unter `+kante` stehen `# Schild`, die Zeile auf dem alten Papier und was man liest, wenn es passt')
+                szene.setdefault('kanten', []).append({'art': t.werte['art'], 'name': titel(t), 'zeile': zeilen[0], 'text': zusammen(d, zeilen[1:])})
+            elif t.typ == 'nochmal':
+                szene['nochmal'] = zeilen
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'ganz', 'links', 'rechts', 'figur', 'tut', 'satz') and szene['handgriff'] == 'kastanien':
+            # `+figur art=dackel` mit `# Name`, danach `+tut probe=kopf` mit dem, was man bei dieser Figur liest.
+            # `+satz probe=kopf soll=ein`: der Zettel, darunter (nur bei einer einzigen Figur), was man nach dem Ausprobieren liest.
+            if t.typ == 'figur':
+                szene.setdefault('figuren', []).append({'art': t.werte['art'], 'name': titel(t)})
+            elif t.typ == 'tut':
+                szene['figuren'][-1][t.werte['probe']] = zusammen(d, zeilen)
+            elif t.typ == 'satz':
+                szene.setdefault('saetze', []).append({'probe': t.werte['probe'], 'soll': t.werte['soll'], 'text': zeilen[0]} | ({'danach': zusammen(d, zeilen[1:])} if zeilen[1:] else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'ganz', 'tuch', 'satz') and szene['handgriff'] == 'tuchprobe':
+            # `+satz gefuehl=waerme soll=warm`: ein Zettel. `+tuch art=boa` mit `# Name` und dem, was man hört, wenn es das falsche war.
+            if t.typ == 'tuch':
+                szene.setdefault('tuecher', []).append({'art': t.werte['art'], 'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            elif t.typ == 'satz':
+                szene.setdefault('saetze', []).append({'gefuehl': t.werte['gefuehl'], 'soll': t.werte['soll'], 'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1222,6 +1279,52 @@ def handgriff(d, b, felder, kapitel):
         w, stoffe = szene.get('leute', []), {'strick', 'zopf', 'cord', 'baumwolle', 'jeans', 'leder', 'filz', 'daune', 'karo', 'fischgrat', 'glatt'}
         if not 4 <= len(w) <= 24 or not any(m.get('gesucht') for m in w) or any(m.get(k, 'cord') not in stoffe for m in [*w, *szene.get('proben', [])] for k in ('stoff', 'unterstoff', 'kopfstoff')) or any(not re.fullmatch('[0-9a-f]{6}', str(m[k])) for m in [*w, *szene.get('proben', [])] for k in ('farbe', 'unter', 'kopffarbe', 'tuch') if k in m):
             raise Fehler(f'Zeile {b.nr}: vier bis vierundzwanzig `+person`, mindestens eine mit `gesucht=1`, jede Farbe sechs Stellen mit mindestens einem Buchstaben, und als Stoff nur {", ".join(sorted(stoffe))}')
+    if szene['handgriff'] == 'packen':
+        formen = {k: ''.join(z).count('#') for k, z in re.findall(r"'(\w+)': Packform\(const \[(.*?)\]\)", (WURZEL / 'lib/handgriffe/packen_spiel.dart').read_text(encoding='utf-8'))}
+        w, platz = szene.get('dinge', []), szene.get('breite', 6) * szene.get('hoehe', 5)
+        if fremd := [x.get('was') for x in w if x.get('was') not in formen]:
+            raise Fehler(f'Zeile {b.nr}: „{fremd[0]}“ kann man nicht einpacken, nur {", ".join(sorted(formen))}')
+        voll = sum(formen[x['was']] * x.get('zahl', 1) for x in w if not x.get('nein'))
+        if not w or voll > platz or any(not re.fullmatch('[0-9a-f]{6}', str(x['farbe'])) for x in w if 'farbe' in x):
+            raise Fehler(f'Zeile {b.nr}: Die `+ding` brauchen zusammen {voll} Kästchen, der Koffer hat {platz}. Jede Farbe hat sechs Stellen mit mindestens einem Buchstaben')
+    if szene['handgriff'] == 'laermstreifen':
+        w, dart = szene.get('laute', []), (WURZEL / 'lib/handgriffe/laermstreifen_spiel.dart').read_text(encoding='utf-8')
+        formen = set(re.findall(r"^  '(\w+)': _\w+,$", dart, re.M))
+        if not 2 <= len(w) <= 6 or {x['form'] for x in w + szene.get('andere', [])} - formen or any(x['geste'] not in ('schuetteln', 'ruehren', 'fallen', 'halten', 'klopfen') for x in w):
+            raise Fehler(f'Zeile {b.nr}: Zwei bis sechs `+laut`, jedes mit einer Geste und einer Form aus {", ".join(sorted(formen))}')
+        if len({x['form'] for x in w}) < len(w) or not all(x.get('fehlt') or x.get('ende', x['minute']) >= x['minute'] for x in w):
+            raise Fehler(f'Zeile {b.nr}: Jedes `+laut` braucht seine eigene Form')
+        a, e = szene.get('taub', [99, 99])
+        if any(bool(x.get('fehlt')) != (a <= x['minute'] - 0.4 and x['minute'] + 0.4 <= e) for x in w):
+            raise Fehler(f'Zeile {b.nr}: Was fehlt, muss mitten in `+taub von=… bis=…` liegen, alles andere davor')
+    if szene['handgriff'] == 'kantenprobe':
+        dart = (WURZEL / 'lib/handgriffe/kantenprobe_spiel.dart').read_text(encoding='utf-8')
+        arten, w, k = set(re.findall(r'^  (\w+)\(krumm:', dart, re.M)), szene.get('werkzeuge', []), [x['art'] for x in szene.get('kanten', [])]
+        if not 3 <= len(w) <= 6 or len(set(w)) < len(w) or set(w) - arten:
+            raise Fehler(f'Zeile {b.nr}: `$ werkzeuge:` nennt drei bis sechs verschiedene aus {", ".join(sorted(arten))}')
+        if not 1 <= len(k) <= 5 or len(set(k)) < len(k) or set(k) - set(w):
+            raise Fehler(f'Zeile {b.nr}: Eine bis fünf `+kante art=…`, jede mit einem eigenen Werkzeug aus dem Kasten')
+    if szene['handgriff'] == 'kastanien':
+        dart = (WURZEL / 'lib/handgriffe/kastanien_spiel.dart').read_text(encoding='utf-8')
+        arten = {a: dict(re.findall(r"(\w+): '(\w+)'", w)) for a, w in re.findall(r"^  (\w+)\((kopf: .*)\)[,;]$", dart, re.M)}
+        werte = {'kopf': 'ein bleibt', 'kippen': 'selbst hilfe liegt', 'licht': 'oben unten nie', 'rufen': 'blitz flink halbe nacht nie', 'streichen': 'ja nein', 'bahn': 'ja nein', 'hut': 'ja nein'}
+        f, w = [x['art'] for x in szene.get('figuren', [])], szene.get('saetze', [])
+        if not 1 <= len(f) <= 6 or len(set(f)) < len(f) or set(f) - set(arten):
+            raise Fehler(f'Zeile {b.nr}: Eine bis sechs verschiedene `+figur art=…` aus {", ".join(sorted(arten))}')
+        if not 2 <= len(w) <= (8 if len(f) == 1 else 4) or any(x['soll'] not in werte.get(x['probe'], '').split() for x in w) or len({x['probe'] for x in w}) < len(w):
+            raise Fehler(f'Zeile {b.nr}: `+satz probe=… soll=…` passt nicht. Möglich: {werte}')
+        if len(f) > 1 and sum(all(arten[a].get(x['probe'], 'nein') == x['soll'] for x in w) for a in f) != 1:
+            raise Fehler(f'Zeile {b.nr}: Zu genau einer Figur müssen alle Sätze passen')
+    if szene['handgriff'] == 'tuchprobe':
+        dart = (WURZEL / 'lib/handgriffe/tuchprobe_spiel.dart').read_text(encoding='utf-8')
+        arten = {a: dict(re.findall(r"(\w+): '(\w+)'", w)) for a, w in re.findall(r"^  (\w+)\((waerme: .*)\)[,;]$", dart, re.M)}
+        f, w = [x['art'] for x in szene.get('tuecher', [])], szene.get('saetze', [])
+        if not 2 <= len(f) <= 6 or len(set(f)) < len(f) or set(f) - set(arten):
+            raise Fehler(f'Zeile {b.nr}: Zwei bis sechs verschiedene `+tuch art=…` aus {", ".join(sorted(arten))}')
+        if not 2 <= len(w) <= 4 or len({x['gefuehl'] for x in w}) < len(w) or any(x['soll'] not in {a.get(x['gefuehl']) for a in arten.values()} for x in w):
+            raise Fehler(f'Zeile {b.nr}: `+satz gefuehl=… soll=…` passt nicht. Möglich: {arten}')
+        if sum(all(arten[a][x['gefuehl']] == x['soll'] for x in w) for a in f) != 1:
+            raise Fehler(f'Zeile {b.nr}: Zu genau einem Tuch müssen alle Zettel passen')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

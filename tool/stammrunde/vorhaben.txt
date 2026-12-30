@@ -1,0 +1,25 @@
+# kennung | Titel de | Titel en | was zu tun ist de | en | was dafür ins Zimmer kommt de | en
+anfang | Der erste Abend | The First Evening | Spielt ein Spiel zu Ende. | Play one game to the end. | ein Wimpel mit eurem Namen | a pennant with your name
+dreiSpiele | Abwechslung | A Change of Scene | Spielt drei verschiedene Spiele. | Play three different games. | die Wanduhr, die gern vorgeht | the wall clock, which likes to run fast
+gemeinsam | Alle an einem Strang | All Pulling Together | Schafft etwas gemeinsam, ob im Haus Unruh oder bei einem Krimiabend. | Pull something off together, be it the Unruh house or a crime evening. | ein Globus mit einer Delle im Pazifik | a globe with a dent in the Pacific
+sonntag | Sonntagsrunde | Sunday Session | Spielt an einem Sonntag. | Play on a Sunday. | ein Kuchen unter der Glasglocke | a cake under a glass dome
+fuenf | Zu fünft | Five at the Table | Sitzt mindestens zu fünft am Tisch. | Sit down with at least five of you. | eine Garderobe für alle Mäntel | a coat stand for all the coats
+wandern | Der Pokal wandert | The Cup Goes Walking | Der Pokal wechselt dreimal nacheinander den Besitzer. | The cup changes hands three times in a row. | ein Bild, das immer schief hängt | a picture that always hangs crooked
+dreiAmTag | Noch eins! | One More! | Spielt drei Spiele an einem Abend. | Play three games in one evening. | ein Teekessel, der rechtzeitig pfeift | a kettle that whistles in time
+neu | Besuch bringt Glück | Guests Bring Luck | Spielt nach dem fünften Spiel mit jemandem, der noch nie dabei war. | After the fifth game, play with someone who has never been here. | eine Fußmatte, auf der Herein steht | a doormat that says come in
+verteidigt | Dreimal hintereinander | Three in a Row | Jemand gewinnt den Pokal und verteidigt ihn zweimal. | Someone wins the cup and defends it twice. | ein Ohrensessel für die Pokalwache | a wing chair for the keeper of the cup
+vierHaende | Durch vier Hände | Through Four Pairs of Hands | Vier verschiedene Leute hatten den Pokal schon. | Four different people have held the cup. | ein Gruppenfoto mit geschlossenen Augen | a group photo with everyone's eyes shut
+spaet | Nachteulen | Night Owls | Spielt nach elf Uhr abends. | Play after eleven at night. | eine Eule aus Holz | a wooden owl
+zehn | Zehn Spiele | Ten Games | Spielt zehn Spiele. | Play ten games. | ein Gummibaum, der alles überlebt | a rubber plant that survives anything
+eigene | Jeder am eigenen Gerät | Each on Their Own | Spielt ein Spiel, bei dem jeder sein eigenes Gerät hat. | Play a game where everyone has their own device. | ein Telefon, das manchmal klingelt | a telephone that sometimes rings
+zurueck | Zurückgeholt | Won Back | Jemand verliert den Pokal und holt ihn sich im nächsten Anlauf zurück. | Someone loses the cup and wins it straight back. | ein Bumerang an der Wand | a boomerang on the wall
+reden | Ein paar Worte | A Few Words | Haltet fünf Dankesreden. | Give five speeches of thanks. | ein Megafon für die Schüchternen | a megaphone for the shy ones
+fremd | Mitgebracht | Brought Along | Tragt ein Spiel ein, das nicht aus dieser Schachtel kommt. | Enter a game that did not come out of this box. | ein Stapel fremder Spiele | a stack of other people's games
+sechsSpiele | Halbes Dutzend | Half a Dozen | Spielt sechs verschiedene Spiele. | Play six different games. | ein Radio mit genau einem Sender | a radio with exactly one station
+titel | Namen an der Tür | Names on the Door | Vergebt acht Türschilder. | Hand out eight nameplates. | ein Schlüsselbrett mit allen Namen | a key rack with all the names
+katze | Ungeladen | Uninvited | Spielt fünfundzwanzig Spiele. Dann kommt jemand von allein. | Play twenty-five games. Then somebody turns up by themselves. | eine Katze, die niemand eingeladen hat | a cat that nobody invited
+dreiWochen | Gute Gewohnheit | A Good Habit | Spielt in drei Wochen hintereinander. | Play in three weeks running. | ein Kalender mit lauter Kreuzen | a calendar full of crosses
+acht | Volles Haus | Full House | Sitzt mindestens zu acht am Tisch. | Sit down with at least eight of you. | eine Lichterkette für den langen Tisch | a string of lights for the long table
+alle | Umdrehen erlaubt | Turning Over Permitted | Spielt mindestens zu viert, und alle am Tisch hatten den Pokal schon einmal. | Play with at least four where everyone at the table has held the cup before. | der Satz unter dem Pokal | the sentence underneath the cup
+fuenfzig | Fünfzig Spiele | Fifty Games | Spielt fünfzig Spiele. | Play fifty games. | ein Kronleuchter, viel zu groß für das Zimmer | a chandelier, far too big for the room
+stuhl | Ein Stuhl mehr | One More Chair | Schafft alles andere. Dann ist noch jemand an der Reihe. | Do everything else. Then it is somebody else's turn. | der Schriftführer, endlich am Tisch | the secretary, at the table at last

@@ -32,6 +32,7 @@ LISTEN = {1: [
     ('sendeschluss', 'Bitte warten', 'atmo_studio'),
     ('abendfrieden', 'Ruheprobe', 'atmo_garten'),
     ('siegel', 'Tal des Mondes', 'atmo_wueste'),
+    ('zartbitter', 'Vierhundert Nikoläuse', 'atmo_schokolade'),
     ('anklage', 'Anklage', None),
     ('finale', 'Finale', None),
     ('aufloesung', 'Der Regen lässt nach', 'atmo_regen'),
@@ -45,6 +46,7 @@ LISTEN = {1: [
     ('sendeschluss_ruhig', 'Leeres Studio', 'atmo_studio'),
     ('abendfrieden_ruhig', 'Letzte Lampions', 'atmo_garten'),
     ('siegel_ruhig', 'Glut', 'atmo_wueste'),
+    ('zartbitter_ruhig', 'Zwei Löffel Zucker', 'atmo_schokolade'),
 ], 2: [
     ('geschichte', 'Die andere Hälfte', 'atmo_buero'),
     ('archiv', 'Fünf Dienstbücher', None),

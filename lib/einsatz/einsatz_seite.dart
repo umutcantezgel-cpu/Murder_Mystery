@@ -18,6 +18,7 @@ import '../l10n/sprache.dart' show oberflaeche;
 import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../party/gespraechsbuehne.dart' show Antwortbalken;
 import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'bausteine.dart';
@@ -554,7 +555,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
       return tafel(key: const ValueKey('abbruch'), [
         Text(l.einsatz_abbruch_frage, style: t.text.copyWith(fontSize: 18, height: 1.45)),
         const SizedBox(height: MMass.s16),
-        MKnopf(text: l.einsatz_dableiben, breit: true, onPressed: () => _auf(() => _abbruch = false)),
+        MKnopf(text: l.einsatz_dableiben, breit: true, taste: 'E', onPressed: () => _auf(() => _abbruch = false)),
         const SizedBox(height: MMass.s12),
         MKnopf(text: l.einsatz_abbrechen, art: MKnopfArt.zweit, breit: true, onPressed: widget.onRaus),
       ]);
@@ -571,6 +572,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         MKnopf(
           text: l.einsatz_weiter,
           breit: true,
+          taste: 'E',
           onPressed: () {
             widget.stimmen?.still();
             _auf(() {
@@ -587,11 +589,10 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         const SizedBox(height: MMass.s16),
         for (final (i, o) in w.optionen.indexed) ...[
           if (i > 0) const SizedBox(height: MMass.s12),
-          MKnopf(
+          Antwortbalken(
+            nummer: i + 1,
             text: o.text,
-            art: i == 0 ? MKnopfArt.haupt : MKnopfArt.zweit,
-            breit: true,
-            onPressed: () {
+            onTap: () {
               context.read<MetaStore>().merkeEinsatz(o.id, [for (final x in w.optionen) x.id]);
               widget.stimmen?.sprich(null, o.folge);
               _auf(() {
@@ -610,6 +611,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         MKnopf(
           text: l.einsatz_weiter,
           breit: true,
+          taste: 'E',
           onPressed: () {
             widget.stimmen?.still();
             _auf(() => _folge = null);
@@ -630,6 +632,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
           text: l.einsatz_nochmal,
           icon: Icons.replay_rounded,
           breit: true,
+          taste: 'E',
           onPressed: () {
             karte.nochmal();
             _auf(() => _erwischt = false);

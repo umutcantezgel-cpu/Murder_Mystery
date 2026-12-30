@@ -15,6 +15,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/tage.dart' show Nachtkalender;
+import '../stammrunde/melden.dart';
 import '../stil/stil.dart';
 import 'runde.dart';
 import 'spiel.dart';
@@ -151,6 +152,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
       return setState(_naechste);
     }
     _stand.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
+    if (_allein) meldeHeutige(context.read<MetaStore>(), spiel: 'gesucht', geschafft: s.richtige(s.sieger.first) > 0);
     Klang.instanz.spiele('bunt_tusch', laut: 0.8);
     setState(() {
       _brief = _schreibe(s);
@@ -396,6 +398,7 @@ class GesuchtSeiteState extends State<GesuchtSeite> with Inhaltholer<GesuchtSeit
             Steckbriefbild(_brief!, breite: math.min(box.maxWidth - 16, 400)),
             const SizedBox(height: MMass.s24),
             if (!_allein) _Tafel(spiel: s, leute: _leute!, allein: false, breite: 110),
+            _allein ? const Pokalzeile(spiel: 'gesucht') : const Siegerfrage('gesucht'),
             const SizedBox(height: MMass.s24),
           ],
         ),

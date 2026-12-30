@@ -1,0 +1,1938 @@
+{
+  "settingId": "zartbitter",
+  "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden; Rechtecke als Bodenkacheln (x, y, b, l).",
+  "raster": {
+    "breite": 33,
+    "hoehe": 30
+  },
+  "rooms": [
+    {
+      "id": "kesselhaus",
+      "name": "Kesselhaus",
+      "anzeigename": "Kesselhaus",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 2,
+        "y": 2,
+        "b": 6,
+        "l": 6
+      },
+      "boden": "stone",
+      "features": [
+        "Dampfkessel mit großem Rad",
+        "Kohlenhaufen",
+        "Bretterwand, hinter der es grunzt"
+      ],
+      "beschreibung": "Hier ist es immer warm. Vom Kessel laufen Leitungen in jeden Winkel der Fabrik, und alle gurgeln."
+    },
+    {
+      "id": "giesssaal",
+      "name": "Gießsaal",
+      "anzeigename": "Gießsaal",
+      "widthMeters": 9,
+      "rechteck": {
+        "x": 9,
+        "y": 2,
+        "b": 9,
+        "l": 6
+      },
+      "boden": "schokolade",
+      "features": [
+        "Zwei Kupferkessel",
+        "Der Probierstuhl des Fabrikanten",
+        "Ein Boden aus fester Schokolade"
+      ],
+      "beschreibung": "Der Boden ist mit dunkler Schokolade bedeckt, glatt wie ein Spiegel. Inzwischen ist sie fest, und man kann darauf gehen wie auf einem Tanzboden."
+    },
+    {
+      "id": "kuehlraum",
+      "name": "Kühlraum",
+      "anzeigename": "Kühlraum",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 19,
+        "y": 2,
+        "b": 5,
+        "l": 6
+      },
+      "boden": "stone",
+      "features": [
+        "Regale voller Nikoläuse",
+        "Ein Regal unter einem weißen Tuch",
+        "Eisblöcke in Stroh"
+      ],
+      "beschreibung": "Vierhundert Nikoläuse stehen hier in Reih und Glied und schauen alle in dieselbe Richtung. Man fühlt sich ein wenig beobachtet."
+    },
+    {
+      "id": "packraum",
+      "name": "Packraum",
+      "anzeigename": "Packraum",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 25,
+        "y": 2,
+        "b": 6,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Packtisch mit Schleifenband",
+        "Berge von Pralinenschachteln",
+        "Handkarren"
+      ],
+      "beschreibung": "Hier wird alles in Papier gewickelt, was nicht rechtzeitig wegläuft. Auf jeder Schachtel steht „Himmelreich und Sohn“."
+    },
+    {
+      "id": "flur",
+      "name": "Fabrikflur",
+      "anzeigename": "Fabrikflur",
+      "widthMeters": 29,
+      "rechteck": {
+        "x": 2,
+        "y": 9,
+        "b": 29,
+        "l": 2
+      },
+      "boden": "checker",
+      "features": [
+        "Laufband",
+        "Dampfpfeife",
+        "Lange Reihe von Lampen"
+      ],
+      "beschreibung": "Der lange Flur verbindet alle Säle. Ein Laufband klackert an der Wand entlang und bringt manchmal eine einzelne Praline."
+    },
+    {
+      "id": "kakaolager",
+      "name": "Kakaolager",
+      "anzeigename": "Kakaolager",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 2,
+        "y": 12,
+        "b": 5,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Stapel von Kakaosäcken",
+        "Kiste mit Ofenrohren",
+        "Schrank mit Vanille"
+      ],
+      "beschreibung": "Die Säcke kommen aus sieben Ländern, und jeder riecht ein wenig anders. Wer hier tief einatmet, hat danach Hunger."
+    },
+    {
+      "id": "versuchskueche",
+      "name": "Versuchsküche",
+      "anzeigename": "Versuchsküche",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 8,
+        "y": 12,
+        "b": 4,
+        "l": 6
+      },
+      "boden": "tiles",
+      "features": [
+        "Tisch mit kleinen Töpfen",
+        "Regal mit Gewürzen",
+        "Korb mit misslungenen Pralinen"
+      ],
+      "beschreibung": "Hier rührt Finchen Dinge zusammen, die noch nie jemand zusammengerührt hat. Bei den meisten versteht man, warum."
+    },
+    {
+      "id": "marmorsaal",
+      "name": "Marmorsaal",
+      "anzeigename": "Marmorsaal",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 13,
+        "y": 12,
+        "b": 6,
+        "l": 6
+      },
+      "boden": "checker",
+      "features": [
+        "Zwei Marmortische",
+        "Walzwerk",
+        "Bord mit Putzmitteln"
+      ],
+      "beschreibung": "Auf den kühlen Marmortischen wird Schokolade geschabt, bis sie glänzt. Es klingt wie ein sehr langsamer Tanz."
+    },
+    {
+      "id": "probiersaal",
+      "name": "Probiersaal",
+      "anzeigename": "Probiersaal",
+      "widthMeters": 11,
+      "rechteck": {
+        "x": 20,
+        "y": 12,
+        "b": 11,
+        "l": 6
+      },
+      "boden": "parquet",
+      "features": [
+        "Lange Tafel",
+        "Kamin mit leerem Haken",
+        "Schokoladenbrunnen"
+      ],
+      "beschreibung": "Hier kosten die Gäste, und hier feiert die Fabrik. Über dem Kamin ist ein Haken, und an dem Haken hängt nichts mehr."
+    },
+    {
+      "id": "fabrikhof",
+      "name": "Fabrikhof",
+      "anzeigename": "Fabrikhof",
+      "widthMeters": 29,
+      "rechteck": {
+        "x": 2,
+        "y": 19,
+        "b": 29,
+        "l": 3
+      },
+      "boden": "snow",
+      "features": [
+        "Tor mit Uhrwerk",
+        "Schneemann mit Zylinder",
+        "Christbaum"
+      ],
+      "beschreibung": "Der Schnee liegt kniehoch, und ein Schneemann mit Zylinder bewacht das Tor. Seine Knöpfe sind aus Schokolade, jeden Morgen fehlt einer."
+    },
+    {
+      "id": "pfoertnerhaus",
+      "name": "Pförtnerhaus",
+      "anzeigename": "Pförtnerhaus",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 2,
+        "y": 23,
+        "b": 4,
+        "l": 5
+      },
+      "boden": "planks",
+      "features": [
+        "Telefon",
+        "Druckmesser",
+        "Schlüsselbrett"
+      ],
+      "beschreibung": "Ein kleines Haus mit einem kleinen Ofen. An der Wand hängt ein Druckmesser, der genau zeigt, was der große Kessel gerade macht."
+    },
+    {
+      "id": "kontor",
+      "name": "Kontor",
+      "anzeigename": "Kontor",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 7,
+        "y": 23,
+        "b": 6,
+        "l": 5
+      },
+      "boden": "carpet",
+      "features": [
+        "Rechenmaschine mit Klingel",
+        "Dreiundvierzig Kassenbücher",
+        "Schreibtisch mit Schubladen"
+      ],
+      "beschreibung": "In Eugenies Kontor liegt jeder Bleistift gerade. Sogar der Teppich hat hier Linien, damit er weiß, wohin."
+    },
+    {
+      "id": "salon",
+      "name": "Salon",
+      "anzeigename": "Salon",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 14,
+        "y": 23,
+        "b": 5,
+        "l": 5
+      },
+      "boden": "carpet",
+      "features": [
+        "Sofa für wichtige Gäste",
+        "Kachelofen",
+        "Großer Spiegel"
+      ],
+      "beschreibung": "Hier warten Gäste, bis sie wichtig genug sind. Philippa Prinz wartet heute schon den ganzen Abend."
+    },
+    {
+      "id": "musterzimmer",
+      "name": "Musterzimmer",
+      "anzeigename": "Musterzimmer",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 20,
+        "y": 23,
+        "b": 4,
+        "l": 5
+      },
+      "boden": "planks",
+      "features": [
+        "Musterkoffer",
+        "Tisch mit Probeschachteln",
+        "Sprachrohr"
+      ],
+      "beschreibung": "Florentin packt hier seine Koffer für die nächste Reise. Sie stehen schon sehr lange gepackt."
+    },
+    {
+      "id": "malstube",
+      "name": "Malstube",
+      "anzeigename": "Malstube",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 25,
+        "y": 23,
+        "b": 6,
+        "l": 5
+      },
+      "boden": "planks",
+      "features": [
+        "Maltisch mit Farben",
+        "Schloss aus Marzipan",
+        "Sprachrohr"
+      ],
+      "beschreibung": "In der Malstube blühen Rosen aus Zucker, sogar im Dezember. In der Ecke steht ein Schloss aus Marzipan, fast so groß wie ein Hund."
+    }
+  ],
+  "tueren": [
+    {
+      "id": "kessel_tuer",
+      "name": "Tür zum Kesselhaus",
+      "von": "kesselhaus",
+      "nach": "flur",
+      "kacheln": [
+        [
+          4,
+          8
+        ]
+      ],
+      "art": "schwere Eisentür",
+      "zustand": "offen",
+      "quietscht": true
+    },
+    {
+      "id": "giess_tuer",
+      "name": "Tür zum Gießsaal",
+      "von": "giesssaal",
+      "nach": "flur",
+      "kacheln": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ]
+      ],
+      "art": "breite Flügeltür mit kleinen Fenstern",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "kuehl_tuer",
+      "name": "Tür zum Kühlraum",
+      "von": "kuehlraum",
+      "nach": "flur",
+      "kacheln": [
+        [
+          21,
+          8
+        ]
+      ],
+      "art": "dicke Tür mit Hebel",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "giess_kuehl",
+      "name": "Klappe vom Gießsaal zum Kühlraum",
+      "von": "giesssaal",
+      "nach": "kuehlraum",
+      "kacheln": [
+        [
+          18,
+          4
+        ]
+      ],
+      "art": "niedrige Klappe für Bleche",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "pack_tuer",
+      "name": "Tür zum Packraum",
+      "von": "packraum",
+      "nach": "flur",
+      "kacheln": [
+        [
+          27,
+          8
+        ]
+      ],
+      "art": "Brettertür",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "lager_tuer",
+      "name": "Tür zum Kakaolager",
+      "von": "kakaolager",
+      "nach": "flur",
+      "kacheln": [
+        [
+          4,
+          11
+        ]
+      ],
+      "art": "breite Schiebetür",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "versuch_tuer",
+      "name": "Tür zur Versuchsküche",
+      "von": "versuchskueche",
+      "nach": "flur",
+      "kacheln": [
+        [
+          9,
+          11
+        ]
+      ],
+      "art": "Tür mit dem Schild „Vorsicht, Senf!“",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "versuch_marmor",
+      "name": "Seitentür zum Marmorsaal",
+      "von": "versuchskueche",
+      "nach": "marmorsaal",
+      "kacheln": [
+        [
+          12,
+          14
+        ]
+      ],
+      "art": "schmale Tür in einer dünnen Wand",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "marmor_tuer",
+      "name": "Tür zum Marmorsaal",
+      "von": "marmorsaal",
+      "nach": "flur",
+      "kacheln": [
+        [
+          15,
+          11
+        ]
+      ],
+      "art": "Glastür",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "probier_nord",
+      "name": "Tür zum Probiersaal",
+      "von": "probiersaal",
+      "nach": "flur",
+      "kacheln": [
+        [
+          25,
+          11
+        ],
+        [
+          26,
+          11
+        ]
+      ],
+      "art": "Flügeltür mit goldenen Griffen",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "probier_sued",
+      "name": "Hoftür des Probiersaals",
+      "von": "probiersaal",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          25,
+          18
+        ]
+      ],
+      "art": "Glastür zum Hof",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "lager_hof",
+      "name": "Ladetor des Kakaolagers",
+      "von": "kakaolager",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          4,
+          18
+        ]
+      ],
+      "art": "Holztor für die Säcke",
+      "zustand": "angelehnt",
+      "quietscht": true
+    },
+    {
+      "id": "pfoertner_tuer",
+      "name": "Tür zum Pförtnerhaus",
+      "von": "pfoertnerhaus",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          4,
+          22
+        ]
+      ],
+      "art": "Tür mit Schiebefenster",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "kontor_tuer",
+      "name": "Tür zum Kontor",
+      "von": "kontor",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          9,
+          22
+        ]
+      ],
+      "art": "Tür mit goldener Schrift",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "salon_tuer",
+      "name": "Tür zum Salon",
+      "von": "salon",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          16,
+          22
+        ]
+      ],
+      "art": "gepolsterte Tür",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "kontor_salon",
+      "name": "Verbindungstür zum Salon",
+      "von": "kontor",
+      "nach": "salon",
+      "kacheln": [
+        [
+          13,
+          25
+        ]
+      ],
+      "art": "schmale Tür",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "muster_tuer",
+      "name": "Tür zum Musterzimmer",
+      "von": "musterzimmer",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          21,
+          22
+        ]
+      ],
+      "art": "Tür mit Fahrplan",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "mal_tuer",
+      "name": "Tür zur Malstube",
+      "von": "malstube",
+      "nach": "fabrikhof",
+      "kacheln": [
+        [
+          27,
+          22
+        ]
+      ],
+      "art": "Tür mit Farbklecksen",
+      "zustand": "offen",
+      "quietscht": false
+    }
+  ],
+  "einrichtung": [
+    {
+      "id": "dampfkessel",
+      "name": "Dampfkessel mit Feuerklappe",
+      "typ": "stove",
+      "x": 5,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "grosses_rad",
+      "name": "Großes Rad am Kessel",
+      "typ": "cabinet",
+      "x": 3,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kohlenhaufen",
+      "name": "Kohlenhaufen",
+      "typ": "barrel",
+      "x": 2,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "bretterwand",
+      "name": "Bretterwand hinter den Kohlen",
+      "typ": "crate",
+      "x": 2,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "kohlenkarre",
+      "name": "Schubkarre mit Kohlen",
+      "typ": "crate",
+      "x": 7,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "kesselbank",
+      "name": "Werkbank",
+      "typ": "counter",
+      "x": 7,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "kessellampe",
+      "name": "Lampe im Kesselhaus",
+      "typ": "lamp",
+      "x": 7,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kesseleimer",
+      "name": "Eimer mit Apfelschalen",
+      "typ": "barrel",
+      "x": 2,
+      "y": 7,
+      "blockiert": true
+    },
+    {
+      "id": "schokokessel",
+      "name": "Kupferkessel",
+      "typ": "stove",
+      "x": 10,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "schokokessel_2",
+      "name": "Kupferkessel",
+      "typ": "stove",
+      "x": 11,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "schokohahn",
+      "name": "Hahn vom großen Kessel",
+      "typ": "cabinet",
+      "x": 14,
+      "y": 7,
+      "blockiert": true
+    },
+    {
+      "id": "probierstuhl",
+      "name": "Probierstuhl des Fabrikanten",
+      "typ": "chair",
+      "x": 13,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "probiertisch",
+      "name": "Tischchen mit Kostlöffeln",
+      "typ": "table",
+      "x": 14,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "formenregal",
+      "name": "Regal mit Nikolausformen",
+      "typ": "bookshelf",
+      "x": 16,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "formenregal_2",
+      "name": "Regal mit Hasenformen",
+      "typ": "bookshelf",
+      "x": 17,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "loeffelbrett",
+      "name": "Schrank mit Rührlöffeln",
+      "typ": "cabinet",
+      "x": 9,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "giesstisch",
+      "name": "Gießtisch",
+      "typ": "counter",
+      "x": 9,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "giesstisch_2",
+      "name": "Gießtisch",
+      "typ": "counter",
+      "x": 9,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "giesslampe",
+      "name": "Lampe im Gießsaal",
+      "typ": "lamp",
+      "x": 17,
+      "y": 7,
+      "blockiert": true
+    },
+    {
+      "id": "giesslampe_2",
+      "name": "Lampe über den Kesseln",
+      "typ": "lamp",
+      "x": 9,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "nikolausregal",
+      "name": "Regal voller Nikoläuse",
+      "typ": "bookshelf",
+      "x": 19,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "nikolausregal_2",
+      "name": "Regal voller Nikoläuse",
+      "typ": "bookshelf",
+      "x": 20,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "tuchregal",
+      "name": "Regal unter einem weißen Tuch",
+      "typ": "bookshelf",
+      "x": 22,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "eisblock",
+      "name": "Eisblock in Stroh",
+      "typ": "crate",
+      "x": 23,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "eisblock_2",
+      "name": "Eisblock in Stroh",
+      "typ": "crate",
+      "x": 23,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "kuehltisch",
+      "name": "Tisch mit Kühlblechen",
+      "typ": "counter",
+      "x": 19,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "kuehllampe",
+      "name": "Lampe im Kühlraum",
+      "typ": "lamp",
+      "x": 23,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "packtisch",
+      "name": "Packtisch mit Schleifenband",
+      "typ": "table",
+      "x": 28,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "packtisch_2",
+      "name": "Packtisch mit Schachteln",
+      "typ": "table",
+      "x": 29,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "packhocker",
+      "name": "Hocker am Packtisch",
+      "typ": "bar_stool",
+      "x": 28,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "schachtelstapel",
+      "name": "Stapel Pralinenschachteln",
+      "typ": "crate",
+      "x": 25,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "schachtelstapel_2",
+      "name": "Stapel Pralinenschachteln",
+      "typ": "crate",
+      "x": 26,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "packregal",
+      "name": "Regal mit Geschenkpapier",
+      "typ": "bookshelf",
+      "x": 28,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "paketwaage",
+      "name": "Tisch mit Waage",
+      "typ": "desk",
+      "x": 30,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "handkarren",
+      "name": "Handkarren voller Pakete",
+      "typ": "crate",
+      "x": 30,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "packlampe",
+      "name": "Lampe im Packraum",
+      "typ": "lamp",
+      "x": 25,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "flurlampe_1",
+      "name": "Lampe im Flur",
+      "typ": "lamp",
+      "x": 2,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "flurlampe_2",
+      "name": "Lampe im Flur",
+      "typ": "lamp",
+      "x": 10,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "dampfpfeife",
+      "name": "Dampfpfeife an der Wand",
+      "typ": "cabinet",
+      "x": 7,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "laufband_1",
+      "name": "Laufband",
+      "typ": "counter",
+      "x": 16,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "laufband_2",
+      "name": "Laufband",
+      "typ": "counter",
+      "x": 17,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "laufband_3",
+      "name": "Laufband",
+      "typ": "counter",
+      "x": 18,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "flurlampe_3",
+      "name": "Lampe im Flur",
+      "typ": "lamp",
+      "x": 24,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "flurbank",
+      "name": "Bank im Flur",
+      "typ": "party_bank",
+      "x": 29,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "flurpalme",
+      "name": "Zimmerpalme",
+      "typ": "plant",
+      "x": 30,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "kakaosaecke",
+      "name": "Stapel Kakaosäcke",
+      "typ": "crate",
+      "x": 2,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "kakaosaecke_2",
+      "name": "Kakaosäcke aus Übersee",
+      "typ": "crate",
+      "x": 2,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "kakaosaecke_3",
+      "name": "Kakaosäcke aus Übersee",
+      "typ": "crate",
+      "x": 3,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "sackwaage",
+      "name": "Tisch mit Waage",
+      "typ": "desk",
+      "x": 2,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "sackkarre",
+      "name": "Sackkarre",
+      "typ": "crate",
+      "x": 2,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "zuckerkiste",
+      "name": "Kiste mit Zucker",
+      "typ": "crate",
+      "x": 6,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "vanilleschrank",
+      "name": "Schrank mit Vanille",
+      "typ": "cabinet",
+      "x": 6,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "rohrkiste",
+      "name": "Kiste mit Ofenrohren",
+      "typ": "crate",
+      "x": 6,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "lagerlampe",
+      "name": "Lampe im Kakaolager",
+      "typ": "lamp",
+      "x": 6,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "versuchsherd",
+      "name": "Kleiner Herd",
+      "typ": "stove",
+      "x": 8,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "gewuerzregal",
+      "name": "Regal mit Gewürzen",
+      "typ": "bookshelf",
+      "x": 11,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "spuelbecken",
+      "name": "Spülbecken",
+      "typ": "sink",
+      "x": 8,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "versuchstisch",
+      "name": "Tisch mit kleinen Töpfen",
+      "typ": "table",
+      "x": 10,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "versuchshocker",
+      "name": "Hocker am Versuchstisch",
+      "typ": "bar_stool",
+      "x": 10,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "pralinenkorb",
+      "name": "Korb mit misslungenen Pralinen",
+      "typ": "crate",
+      "x": 8,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "versuchslampe",
+      "name": "Lampe in der Versuchsküche",
+      "typ": "lamp",
+      "x": 11,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "marmortisch",
+      "name": "Marmortisch",
+      "typ": "table",
+      "x": 15,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "marmortisch_2",
+      "name": "Marmortisch",
+      "typ": "table",
+      "x": 16,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "marmorhocker",
+      "name": "Hocker am Marmortisch",
+      "typ": "bar_stool",
+      "x": 16,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "spachtelregal",
+      "name": "Regal mit Spachteln",
+      "typ": "bookshelf",
+      "x": 17,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "putzbord",
+      "name": "Schrank mit Putzmitteln",
+      "typ": "cabinet",
+      "x": 18,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "zuckertopf",
+      "name": "Topf mit Puderzucker",
+      "typ": "barrel",
+      "x": 13,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "walzwerk",
+      "name": "Walzwerk für Kakao",
+      "typ": "stove",
+      "x": 13,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "walzwerk_2",
+      "name": "Walzwerk für Kakao",
+      "typ": "stove",
+      "x": 14,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "marmorlampe",
+      "name": "Lampe im Marmorsaal",
+      "typ": "lamp",
+      "x": 18,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_1",
+      "name": "Lange Tafel mit Etageren",
+      "typ": "table",
+      "x": 24,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_2",
+      "name": "Lange Tafel mit Etageren",
+      "typ": "table",
+      "x": 25,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_3",
+      "name": "Lange Tafel mit Etageren",
+      "typ": "table",
+      "x": 26,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "tafelbank",
+      "name": "Bank an der Tafel",
+      "typ": "party_bank",
+      "x": 25,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "saalkamin",
+      "name": "Kamin",
+      "typ": "fireplace",
+      "x": 22,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "loeffelhaken",
+      "name": "Leerer Haken mit Samtband",
+      "typ": "party_kerzenstaender",
+      "x": 23,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "medaillenschrank",
+      "name": "Pokalschrank mit Medaillen",
+      "typ": "cabinet",
+      "x": 28,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "schokobrunnen",
+      "name": "Schokoladenbrunnen",
+      "typ": "party_brunnen",
+      "x": 29,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "ehrenstuhl",
+      "name": "Stuhl für den Ehrengast",
+      "typ": "chair",
+      "x": 22,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "saalsessel",
+      "name": "Sessel am Kamin",
+      "typ": "armchair",
+      "x": 20,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "saalpalme",
+      "name": "Zimmerpalme",
+      "typ": "plant",
+      "x": 20,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "saalpalme_2",
+      "name": "Zimmerpalme",
+      "typ": "plant",
+      "x": 30,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "saallampe",
+      "name": "Lampe mit Fransen",
+      "typ": "lamp",
+      "x": 20,
+      "y": 17,
+      "blockiert": true
+    },
+    {
+      "id": "saallampe_2",
+      "name": "Lampe mit Fransen",
+      "typ": "lamp",
+      "x": 30,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "fabriktor",
+      "name": "Fabriktor mit Uhrwerk",
+      "typ": "party_tor",
+      "x": 2,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "hoflaterne_1",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 7,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "hoflaterne_2",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 19,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "hoflaterne_3",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 30,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "hofbaum",
+      "name": "Christbaum im Hof",
+      "typ": "tree",
+      "x": 14,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "schneemann",
+      "name": "Schneemann mit Zylinder",
+      "typ": "statue",
+      "x": 12,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "lieferschlitten",
+      "name": "Schlitten mit Paketen",
+      "typ": "crate",
+      "x": 29,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "schneehaufen",
+      "name": "Schneehaufen",
+      "typ": "bush",
+      "x": 23,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "pfoertnertisch",
+      "name": "Tisch mit Telefon",
+      "typ": "desk",
+      "x": 2,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "druckmesser",
+      "name": "Druckmesser",
+      "typ": "clock",
+      "x": 2,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "schluesselbrett",
+      "name": "Schrank mit Schlüsseln",
+      "typ": "cabinet",
+      "x": 5,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "pfoertnerofen",
+      "name": "Kleiner Ofen",
+      "typ": "stove",
+      "x": 5,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "pfoertnerbett",
+      "name": "Feldbett",
+      "typ": "bed",
+      "x": 2,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "pfoertnerlampe",
+      "name": "Lampe im Pförtnerhaus",
+      "typ": "lamp",
+      "x": 5,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "kontortisch",
+      "name": "Eugenies Schreibtisch",
+      "typ": "desk",
+      "x": 10,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "kontorstuhl",
+      "name": "Stuhl am Schreibtisch",
+      "typ": "chair",
+      "x": 10,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "rechenmaschine",
+      "name": "Tisch mit Rechenmaschine",
+      "typ": "desk",
+      "x": 11,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "buecherregal",
+      "name": "Regal mit Kassenbüchern",
+      "typ": "bookshelf",
+      "x": 7,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "buecherregal_2",
+      "name": "Regal mit Kassenbüchern",
+      "typ": "bookshelf",
+      "x": 7,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "kontortresor",
+      "name": "Tresor",
+      "typ": "cabinet",
+      "x": 12,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "kontorlampe",
+      "name": "Lampe im Kontor",
+      "typ": "lamp",
+      "x": 7,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "salonofen",
+      "name": "Kachelofen",
+      "typ": "stove",
+      "x": 14,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "salonsofa",
+      "name": "Sofa",
+      "typ": "sofa",
+      "x": 18,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "salontisch",
+      "name": "Tisch mit Gebäck",
+      "typ": "table",
+      "x": 17,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "salonsessel",
+      "name": "Sessel",
+      "typ": "armchair",
+      "x": 16,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "salonspiegel",
+      "name": "Ankleidespiegel",
+      "typ": "wardrobe",
+      "x": 18,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "salonlampe",
+      "name": "Lampe mit Fransen",
+      "typ": "lamp",
+      "x": 14,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "musterkoffer",
+      "name": "Musterkoffer",
+      "typ": "luggage",
+      "x": 20,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "musterkoffer_2",
+      "name": "Musterkoffer",
+      "typ": "luggage",
+      "x": 20,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "mustertisch",
+      "name": "Tisch mit Probeschachteln",
+      "typ": "table",
+      "x": 22,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "fahrplanschrank",
+      "name": "Schrank mit Fahrplänen",
+      "typ": "cabinet",
+      "x": 23,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "sprachrohr_2",
+      "name": "Sprachrohr im Musterzimmer",
+      "typ": "cabinet",
+      "x": 23,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "musterlampe",
+      "name": "Lampe im Musterzimmer",
+      "typ": "lamp",
+      "x": 20,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "maltisch",
+      "name": "Maltisch mit Farben",
+      "typ": "desk",
+      "x": 28,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "malhocker",
+      "name": "Hocker am Maltisch",
+      "typ": "bar_stool",
+      "x": 28,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "marzipanschloss",
+      "name": "Schloss aus Marzipan",
+      "typ": "table",
+      "x": 30,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "blechkastenbord",
+      "name": "Schrank mit dem Blechkasten",
+      "typ": "cabinet",
+      "x": 25,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "sprachrohr_1",
+      "name": "Sprachrohr in der Malstube",
+      "typ": "cabinet",
+      "x": 25,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "blumenregal",
+      "name": "Regal mit Zuckerblumen",
+      "typ": "bookshelf",
+      "x": 29,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "farbregal",
+      "name": "Regal mit Farbtöpfen",
+      "typ": "bookshelf",
+      "x": 30,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "marzipankiste",
+      "name": "Kiste mit Marzipan",
+      "typ": "crate",
+      "x": 30,
+      "y": 27,
+      "blockiert": true
+    },
+    {
+      "id": "mallampe",
+      "name": "Lampe in der Malstube",
+      "typ": "lamp",
+      "x": 25,
+      "y": 27,
+      "blockiert": true
+    }
+  ],
+  "orte": [
+    {
+      "id": "bei_ferdinand",
+      "raum": "giesssaal",
+      "x": 13.5,
+      "y": 4.5,
+      "name": "beim Fabrikanten"
+    },
+    {
+      "id": "an_den_kesseln",
+      "raum": "giesssaal",
+      "x": 10.5,
+      "y": 3.5,
+      "name": "an den Kupferkesseln"
+    },
+    {
+      "id": "am_grossen_kessel",
+      "raum": "giesssaal",
+      "x": 14.5,
+      "y": 6.5,
+      "name": "am Hahn vom großen Kessel"
+    },
+    {
+      "id": "an_den_loeffeln",
+      "raum": "giesssaal",
+      "x": 10.5,
+      "y": 6.5,
+      "name": "am Schrank mit den Rührlöffeln"
+    },
+    {
+      "id": "am_grossen_rad",
+      "raum": "kesselhaus",
+      "x": 3.5,
+      "y": 3.5,
+      "name": "am großen Rad"
+    },
+    {
+      "id": "an_der_bretterwand",
+      "raum": "kesselhaus",
+      "x": 3.5,
+      "y": 6.5,
+      "name": "an der Bretterwand hinter den Kohlen"
+    },
+    {
+      "id": "an_den_nikolaeusen",
+      "raum": "kuehlraum",
+      "x": 20.5,
+      "y": 3.5,
+      "name": "bei den Nikoläusen"
+    },
+    {
+      "id": "am_packtisch",
+      "raum": "packraum",
+      "x": 27.5,
+      "y": 5.5,
+      "name": "am Packtisch"
+    },
+    {
+      "id": "im_flur",
+      "raum": "flur",
+      "x": 19.5,
+      "y": 10.5,
+      "name": "im Fabrikflur"
+    },
+    {
+      "id": "an_der_giesstuer",
+      "raum": "flur",
+      "x": 12.5,
+      "y": 9.5,
+      "name": "an der Tür zum Gießsaal"
+    },
+    {
+      "id": "im_lager_mitte",
+      "raum": "kakaolager",
+      "x": 4.5,
+      "y": 14.5,
+      "name": "in der Mitte des Kakaolagers"
+    },
+    {
+      "id": "an_den_saecken",
+      "raum": "kakaolager",
+      "x": 3.5,
+      "y": 13.5,
+      "name": "an den Kakaosäcken"
+    },
+    {
+      "id": "an_der_rohrkiste",
+      "raum": "kakaolager",
+      "x": 5.5,
+      "y": 15.5,
+      "name": "an der Kiste mit den Ofenrohren"
+    },
+    {
+      "id": "am_versuchstisch",
+      "raum": "versuchskueche",
+      "x": 9.5,
+      "y": 16.5,
+      "name": "am Versuchstisch"
+    },
+    {
+      "id": "am_marmortisch",
+      "raum": "marmorsaal",
+      "x": 15.5,
+      "y": 15.5,
+      "name": "am Marmortisch"
+    },
+    {
+      "id": "am_putzbord",
+      "raum": "marmorsaal",
+      "x": 17.5,
+      "y": 14.5,
+      "name": "am Schrank mit den Putzmitteln"
+    },
+    {
+      "id": "im_probiersaal",
+      "raum": "probiersaal",
+      "x": 24.5,
+      "y": 16.5,
+      "name": "im Probiersaal"
+    },
+    {
+      "id": "an_der_langen_tafel",
+      "raum": "probiersaal",
+      "x": 26.5,
+      "y": 15.5,
+      "name": "an der langen Tafel"
+    },
+    {
+      "id": "am_kamin",
+      "raum": "probiersaal",
+      "x": 22.5,
+      "y": 13.5,
+      "name": "am Kamin"
+    },
+    {
+      "id": "am_ehrenplatz",
+      "raum": "probiersaal",
+      "x": 21.5,
+      "y": 15.5,
+      "name": "am Ehrenplatz"
+    },
+    {
+      "id": "am_tor",
+      "raum": "fabrikhof",
+      "x": 3.5,
+      "y": 20.5,
+      "name": "am Fabriktor"
+    },
+    {
+      "id": "am_schneemann",
+      "raum": "fabrikhof",
+      "x": 12.5,
+      "y": 20.5,
+      "name": "am Schneemann"
+    },
+    {
+      "id": "im_hof",
+      "raum": "fabrikhof",
+      "x": 18.5,
+      "y": 20.5,
+      "name": "im Fabrikhof"
+    },
+    {
+      "id": "am_druckmesser",
+      "raum": "pfoertnerhaus",
+      "x": 3.5,
+      "y": 25.5,
+      "name": "am Druckmesser"
+    },
+    {
+      "id": "am_telefon",
+      "raum": "pfoertnerhaus",
+      "x": 3.5,
+      "y": 24.5,
+      "name": "am Telefon"
+    },
+    {
+      "id": "an_der_rechenmaschine",
+      "raum": "kontor",
+      "x": 11.5,
+      "y": 24.5,
+      "name": "an der Rechenmaschine"
+    },
+    {
+      "id": "am_schreibtisch",
+      "raum": "kontor",
+      "x": 9.5,
+      "y": 25.5,
+      "name": "an Eugenies Schreibtisch"
+    },
+    {
+      "id": "an_den_kassenbuechern",
+      "raum": "kontor",
+      "x": 8.5,
+      "y": 24.5,
+      "name": "an den Kassenbüchern"
+    },
+    {
+      "id": "im_salon",
+      "raum": "salon",
+      "x": 15.5,
+      "y": 25.5,
+      "name": "im Salon"
+    },
+    {
+      "id": "am_mustertisch",
+      "raum": "musterzimmer",
+      "x": 21.5,
+      "y": 25.5,
+      "name": "am Tisch mit den Probeschachteln"
+    },
+    {
+      "id": "am_sprachrohr",
+      "raum": "malstube",
+      "x": 26.5,
+      "y": 26.5,
+      "name": "am Sprachrohr"
+    },
+    {
+      "id": "am_maltisch",
+      "raum": "malstube",
+      "x": 27.5,
+      "y": 25.5,
+      "name": "am Maltisch"
+    },
+    {
+      "id": "am_marzipanschloss",
+      "raum": "malstube",
+      "x": 29.5,
+      "y": 25.5,
+      "name": "am Marzipanschloss"
+    },
+    {
+      "id": "am_blechkasten",
+      "raum": "malstube",
+      "x": 26.5,
+      "y": 24.5,
+      "name": "am Schrank mit dem Blechkasten"
+    }
+  ],
+  "lichtquellen": [
+    {
+      "id": "licht_fabrik",
+      "art": "elektrisch",
+      "name": "Lampen in der ganzen Fabrik und Laternen im Hof",
+      "raeume": [
+        "kesselhaus",
+        "giesssaal",
+        "kuehlraum",
+        "packraum",
+        "flur",
+        "kakaolager",
+        "versuchskueche",
+        "marmorsaal",
+        "probiersaal",
+        "fabrikhof",
+        "pfoertnerhaus",
+        "kontor",
+        "salon",
+        "musterzimmer",
+        "malstube"
+      ],
+      "an": [
+        [
+          "16:00",
+          "23:59:59"
+        ],
+        [
+          "00:00",
+          "10:00"
+        ]
+      ]
+    }
+  ],
+  "luftzug": [],
+  "geraeusch": {
+    "regel": "Nachbarschaft der Räume für das Hören: Wer durch eine Tür verbunden ist, hört einander. Die Hörregeln stehen in wahrnehmung.json.",
+    "nachbarn": [
+      [
+        "fabrikhof",
+        "kakaolager"
+      ],
+      [
+        "fabrikhof",
+        "kontor"
+      ],
+      [
+        "fabrikhof",
+        "malstube"
+      ],
+      [
+        "fabrikhof",
+        "musterzimmer"
+      ],
+      [
+        "fabrikhof",
+        "pfoertnerhaus"
+      ],
+      [
+        "fabrikhof",
+        "probiersaal"
+      ],
+      [
+        "fabrikhof",
+        "salon"
+      ],
+      [
+        "flur",
+        "giesssaal"
+      ],
+      [
+        "flur",
+        "kakaolager"
+      ],
+      [
+        "flur",
+        "kesselhaus"
+      ],
+      [
+        "flur",
+        "kuehlraum"
+      ],
+      [
+        "flur",
+        "marmorsaal"
+      ],
+      [
+        "flur",
+        "packraum"
+      ],
+      [
+        "flur",
+        "probiersaal"
+      ],
+      [
+        "flur",
+        "versuchskueche"
+      ],
+      [
+        "giesssaal",
+        "kuehlraum"
+      ],
+      [
+        "kontor",
+        "salon"
+      ],
+      [
+        "marmorsaal",
+        "versuchskueche"
+      ]
+    ],
+    "geschlossen": []
+  }
+}
