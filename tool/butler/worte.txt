@@ -1,0 +1,83 @@
+# Alles, was sonst auf der Bühne steht. Deutsch | Englisch
+
+[zimmer]
+salon: Salon | Drawing room
+bibliothek: Bibliothek | Library
+kueche: Küche | Kitchen
+halle: Halle | Hall
+schlaf: Schlafzimmer | Bedroom
+garten: Garten | Garden
+keller: Keller | Cellar
+treppe: Treppe | Staircase
+haupt: Hauptgang | Main course
+
+[leute]
+# Die acht Gäste in der Reihenfolge von `gaeste`, dann die drei, um die es geht.
+gast: Gräfin Hortensie Hochturm | Countess Hortensia Hightower
+gast: Oberst Bartel Donnerbart | Colonel Barnaby Thunderbeard
+gast: Doktor Amara Klarblick | Dr. Amara Clearsight
+gast: Direktor Valentin Pomp | Director Valentine Pomp
+gast: Adelheid Harfe | Adelaide Harp
+gast: Professor Theo Kompass | Professor Theo Compass
+gast: Rosalinde Triller | Rosalind Trill
+gast: Ferdinand Funke | Ferdinand Spark
+contenance: Madame Contenance | Madame Composure
+zeigefinger: Rüdiger Zeigefinger | Roderick Pointer
+anselm: Anselm Lautlos | Anselm Hush
+
+[lauschen]
+satz: Der Oberst strickt heimlich Socken für den Dackel. | The Colonel secretly knits socks for the dachshund.
+satz: Die Gräfin gewinnt beim Halma nur, weil alle wegsehen. | The Countess only wins at draughts because everyone looks away.
+satz: Im blauen Zimmer wohnt seit drei Wochen eine Ente. | A duck has been living in the blue room for three weeks.
+satz: Der Direktor übt seinen Auftritt vor dem Kühlschrank. | The Director rehearses his entrance in front of the fridge.
+satz: Professor Kompass hat sich im Garten verlaufen. | Professor Compass has got lost in the garden.
+satz: Das Rezept für den Pudding steht auf der Tapete. | The pudding recipe is written on the wallpaper.
+satz: Rosalinde singt nur so laut, damit niemand den Magen hört. | Rosalind only sings so loudly so that nobody hears her stomach.
+satz: Die neue Haushälterin ist die alte mit einem anderen Hut. | The new housekeeper is the old one in a different hat.
+satz: Ferdinand hat einen Toaster erfunden, der sich entschuldigt. | Ferdinand has invented a toaster that apologises.
+satz: Der Inspektor hat wieder den falschen Mantel mitgenommen. | The inspector has taken the wrong coat again.
+satz: Jemand hat die Teekanne geklebt, und zwar sehr schön. | Someone has mended the teapot, and beautifully too.
+satz: Unter der Treppe brennt jede Nacht noch lange Licht. | Under the stairs a light burns late every night.
+
+[zahlen]
+wort: Eins | One
+wort: Zwei | Two
+wort: Drei | Three
+wort: Vier | Four
+wort: Fünf | Five
+wort: Sechs | Six
+
+[namen]
+wort: Graf Humbug | Count Humbug
+wort: Baronin von Husch | Baroness Hurry
+wort: Konsul Knitter | Consul Crumple
+wort: Fräulein Fiedel | Miss Fiddle
+wort: Oberst Ofenrohr | Colonel Stovepipe
+wort: Lady Larifari | Lady Fiddlesticks
+wort: Doktor Dampf | Dr. Steam
+wort: Frau von Flausch | Mrs. Fluff
+wort: Prinz Pantoffel | Prince Slipper
+wort: Madame Muff | Madame Muff
+wort: Herr Holterdiepolter | Mr. Helterskelter
+wort: Gräfin Gähn | Countess Yawn
+wort: Baron Bimbam | Baron Dingdong
+wort: Tante Tüll | Aunt Tulle
+wort: Major Mumpitz | Major Nonsense
+wort: Frau Sauseschritt | Mrs. Quickstep
+
+[ja]
+# Der Butler nach einer gelungenen Aufgabe, zwischen zwei Klingeln.
+wort: Sehr wohl. | Very good.
+wort: Gern geschehen. | My pleasure.
+wort: Selbstverständlich. | Naturally.
+wort: Schon erledigt. | Already done.
+wort: Mit Vergnügen. | With pleasure.
+wort: Nicht der Rede wert. | Don't mention it.
+
+[nein]
+wort: Ich bitte um Verzeihung. | I beg your pardon.
+wort: Das war schon so. | It was like that before.
+wort: Ein bedauerlicher Zwischenfall. | A regrettable incident.
+wort: Ich hole den Besen. | I shall fetch the broom.
+wort: Das trocknet wieder. | It will dry.
+wort: Es war ein Erbstück. | It was an heirloom.

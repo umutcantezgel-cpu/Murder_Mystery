@@ -1,0 +1,281 @@
+# Die kleinen Aufgaben. [Kennung aus lib/butler/werk.dart und das Zimmer]
+# befehl: steht groß auf der Bühne. wie: steht im Übungsraum. zeugnis: Zeugnissprache, wenn es danebenging. klar: was das wirklich heißt.
+# Deutsch | Englisch
+
+[tee salon]
+befehl: Einschenken! | Pour!
+wie: Gedrückt halten und am goldenen Strich loslassen. | Hold, and let go at the golden line.
+zeugnis: Beim Einschenken war die Großzügigkeit bemerkenswert. | The generosity shown while pouring was remarkable.
+klar: Der Teppich bekam mehr Tee als die Gäste. | The carpet had more tea than the guests.
+
+[verbeugung halle]
+befehl: Verbeugen! | Bow!
+wie: Drücken, wenn der Gast genau vor dir steht. | Press when the guest is right in front of you.
+zeugnis: Verbeugungen erfolgten mit eigenem Zeitgefühl. | Bows were made with a sense of time all their own.
+klar: Verbeugt wurde sich vor dem Schirmständer. | The one who got the bow was the umbrella stand.
+
+[lauschen halle]
+befehl: Lauschen! | Listen!
+wie: Halten zum Lauschen. Loslassen, sobald die Klinke wackelt. | Hold to listen. Let go as soon as the handle moves.
+zeugnis: Die Anteilnahme an den Gesprächen der Herrschaft war groß. | A keen interest was taken in the family's conversations.
+klar: Das Ohr klebte noch am Schlüsselloch, als die Tür aufging. | The ear was still at the keyhole when the door opened.
+
+[katze kueche]
+befehl: Haube drauf! | Lid on!
+wie: Warten, bis die Pfote über der Kante ist. Dann drücken. | Wait until the paw is over the edge. Then press.
+zeugnis: Zu den Haustieren bestand ein herzliches Verhältnis. | Relations with the household pets were warm.
+klar: Die Katze hat jetzt eigene Kuchengabeln. | The cat now has its own cake fork.
+
+[foto treppe]
+befehl: Abdrücken! | Take the picture!
+wie: Drücken, wenn alle gleichzeitig in die Kamera schauen. | Press when everyone looks at the camera at once.
+zeugnis: Die Familienbilder zeigen die Herrschaft ungezwungen. | The family portraits show everybody at their most natural.
+klar: Niemand hat die Augen offen, nur der Dackel. | Nobody has their eyes open except the dachshund.
+
+[aufzug kueche]
+befehl: Anhalten! | Stop!
+wie: Drücken, wenn der Speisenaufzug genau vor der Klappe steht. | Press when the dumb waiter is level with the hatch.
+zeugnis: Speisen erreichten stets ein Stockwerk. | Meals always reached a floor.
+klar: Die Suppe wohnt jetzt im Dach. | The soup lives in the attic now.
+
+[zucker salon]
+befehl: Zucker, bitte! | Sugar, please!
+wie: So oft tippen, wie Stücke bestellt sind. Dann aufhören. | Tap once for every lump ordered. Then stop.
+zeugnis: Am Zucker wurde nie gespart. | No expense was spared on sugar.
+klar: Der Löffel stand von allein. | The spoon stood up by itself.
+
+[lachen halle]
+befehl: Nicht lachen! | Don't laugh!
+wie: Nichts anfassen. Gar nichts. | Touch nothing. Nothing at all.
+zeugnis: Ein sonniges Gemüt belebte jede Trauerfeier. | A sunny nature brightened every solemn occasion.
+klar: Bei der Rede des Obersts musste ein Taschentuch her. | During the Colonel's speech a handkerchief was needed.
+
+[vasen salon]
+befehl: Auffangen! | Catch!
+wie: Das Kissen nach links und rechts schieben. | Slide the cushion left and right.
+zeugnis: Neue Vasen fanden sofort ihren Platz. | New vases soon found their place.
+klar: Die alten liegen im Eimer. | The old ones are in the bucket.
+
+[gedraenge salon]
+befehl: Ausweichen! | Dodge!
+wie: Links, Mitte oder rechts. Bloß niemanden rammen. | Left, middle or right. Just don't run into anyone.
+zeugnis: Der Kontakt zu den Gästen wurde aktiv gesucht. | Contact with the guests was actively sought.
+klar: Vor allem mit dem Tablett. | Mostly with the tray.
+
+[balance treppe]
+befehl: Gleichgewicht! | Balance!
+wie: Immer dorthin schieben, wohin der Stapel kippt. | Always push to the side the stack is leaning to.
+zeugnis: Geschirr wurde mit Leichtigkeit behandelt. | Crockery was handled with great lightness.
+klar: Es war danach auch viel leichter. | It was a lot lighter afterwards too.
+
+[schirm garten]
+befehl: Trocken halten! | Keep her dry!
+wie: Mit dem Schirm genau über der Dame bleiben. | Keep the umbrella right above the lady.
+zeugnis: Spaziergänge mit der Herrschaft verliefen erfrischend. | Walks with the lady of the house were refreshing.
+klar: Der Hut ist eingegangen. | The hat has shrunk.
+
+[fliege schlaf]
+befehl: Fliege richten! | Straighten it!
+wie: Ziehen, bis die Fliege gerade sitzt. | Pull until the bow tie sits straight.
+zeugnis: In Kleiderfragen bestand ein eigener Stil. | In matters of dress a personal style prevailed.
+klar: Die Fliege saß am Ohr. | The bow tie sat on the ear.
+
+[kruemel salon]
+befehl: Krümel weg! | Sweep up!
+wie: Mit dem Finger über alle Krümel fahren. | Run your finger over every crumb.
+zeugnis: Für die Vögel im Park wurde gesorgt. | The birds in the park were provided for.
+klar: Sie sitzen inzwischen auf dem Tisch. | By now they sit on the table.
+
+[uhr bibliothek]
+befehl: Uhr stellen! | Set the clock!
+wie: Den Zeiger drehen, bis beide Uhren gleich gehen. | Turn the hand until both clocks agree.
+zeugnis: Zeit spielte in diesem Haus nie eine Rolle. | Time was never an issue in this house.
+klar: Das Frühstück kam zum Abendessen. | Breakfast arrived at dinner time.
+
+[toupet schlaf]
+befehl: Jetzt loslassen! | Drop it now!
+wie: Drücken, wenn das Haarteil genau über dem Kopf schwebt. | Press when the hairpiece hovers right above the head.
+zeugnis: Vertraulichkeiten wurden offen behandelt. | Confidential matters were treated openly.
+klar: Der ganze Saal weiß jetzt, dass es nicht echt ist. | The whole ballroom now knows it is not real.
+
+[hauben salon]
+befehl: Wo ist der Pudding? | Where is the pudding?
+wie: Der Haube nachschauen und die richtige wählen. | Keep your eye on the right dome and choose it.
+zeugnis: Bei Tisch gab es immer eine Überraschung. | There was always a surprise at table.
+klar: Unter der Haube lag ein Hausschuh. | Under the dome lay a slipper.
+
+[klingeln keller]
+befehl: Wer klingelt? | Who is ringing?
+wie: Die Glocke wählen, die gerade gewackelt hat. | Choose the bell that has just been shaking.
+zeugnis: Dem Ruf der Herrschaft wurde stets nachgegangen. | Every call from the family was looked into.
+klar: Meist am nächsten Tag. | Usually the next day.
+
+[paare keller]
+befehl: Finde das Paar! | Find the pair!
+wie: Unten das Stück wählen, das oben fehlt. | Below, choose the one that matches the one above.
+zeugnis: Die Garderobe wurde abwechslungsreich gestaltet. | The wardrobe was arranged with variety.
+klar: Links blau, rechts mit Entchen. | Left one blue, right one with ducklings.
+
+[besteck salon]
+befehl: Was gehört nicht dazu? | Odd one out!
+wie: Das Stück wählen, das nicht auf den Tisch gehört. | Choose the thing that does not belong on the table.
+zeugnis: Beim Decken wurden neue Wege beschritten. | New paths were taken in laying the table.
+klar: Die Suppe wurde mit der Zange gegessen. | The soup was eaten with pliers.
+
+[schluessel keller]
+befehl: Aufschließen! | Unlock it!
+wie: Den Schlüssel wählen, der genau ins Schloss passt. | Choose the key that fits the lock exactly.
+zeugnis: Verschlossene Türen wurden respektiert. | Locked doors were respected.
+klar: Der Herr des Hauses schlief zweimal im Garten. | The master of the house slept in the garden twice.
+
+[ruestung halle]
+befehl: Wer steckt drin? | Who is in there?
+wie: Die Rüstung wählen, hinter deren Visier jemand blinzelt. | Choose the suit of armour that blinks.
+zeugnis: Alte Rüstungen wurden wie Menschen behandelt. | Old suits of armour were treated like people.
+klar: Menschen dafür wie Rüstungen. | And people like suits of armour.
+
+[schalter bibliothek]
+befehl: Licht an! | Light on!
+wie: Dem Kabel von der Lampe folgen und den Schalter wählen. | Follow the cable from the lamp and choose its switch.
+zeugnis: Technische Neuerungen wurden sofort ausprobiert. | Technical novelties were tried out at once.
+klar: Seitdem dreht sich der Kronleuchter. | The chandelier has been spinning ever since.
+
+[ankuendigung treppe]
+befehl: Ankündigen! | Announce them!
+wie: Den Namen auf der Karte merken und richtig ausrufen. | Remember the name on the card and call it out.
+zeugnis: Jeder Gast wurde mit einem Namen begrüßt. | Every guest was greeted by a name.
+klar: Nur nie mit dem eigenen. | Just never by their own.
+
+[staub bibliothek]
+befehl: Abstauben! | Dust it!
+wie: Reiben, bis nichts mehr grau ist. | Rub until nothing is grey any more.
+zeugnis: Die Spuren der Geschichte blieben erhalten. | The traces of history were preserved.
+klar: Man konnte darin schreiben. | You could write in them.
+
+[spiegel kueche]
+befehl: Blank reiben! | Wipe it clear!
+wie: Reiben, bis jemand aus dem Spiegel schaut. | Rub until someone looks out of the mirror.
+zeugnis: Der Herrschaft wurde nichts vorgehalten. | Nothing was ever held up to the family.
+klar: Der Spiegel war einfach zu trüb. | The mirror was simply too cloudy.
+
+[teppich halle]
+befehl: Ausrollen! | Roll it out!
+wie: Immer wieder nach rechts wischen, bevor der Gast kommt. | Swipe right again and again before the guest arrives.
+zeugnis: Gäste betraten das Haus auf festem Boden. | Guests entered the house on solid ground.
+klar: Der Teppich lag noch in der Ecke. | The carpet was still in the corner.
+
+[kerzen schlaf]
+befehl: Kerzen aus! | Snuff them out!
+wie: Jede Kerze einmal antippen. | Tap every candle once.
+zeugnis: In diesem Haus ging das Licht nie aus. | In this house the lights never went out.
+klar: Auch nachts nicht. | Not even at night.
+
+[post halle]
+befehl: Post sortieren! | Sort the post!
+wie: Löwe nach links, Gans nach rechts. | Lion to the left, goose to the right.
+zeugnis: Briefe wurden großzügig verteilt. | Letters were distributed generously.
+klar: Die Liebesbriefe bekam das Finanzamt. | The love letters went to the tax office.
+
+[serviette salon]
+befehl: Falten! | Fold!
+wie: In Pfeilrichtung wischen, einen Pfeil nach dem anderen. | Swipe the way the arrows point, one after another.
+zeugnis: Die Servietten zeugten von Fantasie. | The napkins showed imagination.
+klar: Es sollte ein Schwan sein. | It was meant to be a swan.
+
+[vorhang schlaf]
+befehl: Vorhang auf! | Curtains!
+wie: Dreimal kräftig nach unten ziehen. | Pull down hard, three times.
+zeugnis: Der Schlaf der Herrschaft war heilig. | The family's sleep was sacred.
+klar: Alle haben den Zug verpasst. | Everyone missed the train.
+
+[motte schlaf]
+befehl: Glas drüber! | Under the glass!
+wie: Genau dort tippen, wo die Motte ist. | Tap exactly where the moth is.
+zeugnis: Auch kleine Gäste fühlten sich wohl. | Even small guests felt at home.
+klar: Der Pelz besteht jetzt aus Löchern. | The fur coat now consists of holes.
+
+[leuchter salon]
+befehl: Herunterlassen! | Lower it!
+wie: Halten und am goldenen Balken loslassen. | Hold, and let go at the golden bar.
+zeugnis: Beleuchtungsfragen wurden bodenständig gelöst. | Questions of lighting were settled in a down to earth way.
+klar: Der Kronleuchter steht jetzt auf dem Klavier. | The chandelier now stands on the piano.
+
+[gong halle]
+befehl: Gong! | Gong!
+wie: Drücken, wenn die Kugel im grünen Feld ist. | Press when the ball is in the green field.
+zeugnis: Zu Tisch wurde unüberhörbar gebeten. | The call to dinner could not be missed.
+klar: Zusammen mit dem Regal daneben. | Nor could the shelf next to it.
+
+[fenster bibliothek]
+befehl: Fenster zu! | Shut the window!
+wie: Immer wieder nach unten schieben. Der Wind schiebt zurück. | Push down again and again. The wind pushes back.
+zeugnis: Auf frische Luft wurde Wert gelegt. | Fresh air was highly valued.
+klar: Der Oberst hat noch Blätter im Bart. | The Colonel still has leaves in his beard.
+
+[toast kueche]
+befehl: Richtig herum! | Right side up!
+wie: Drücken, wenn die Marmelade oben ist. | Press when the jam is on top.
+zeugnis: Das Frühstück fiel stets reichlich aus. | Breakfast always turned out well and truly.
+klar: Es fiel auf die Marmeladenseite. | It turned over, jam side down.
+
+[hut treppe]
+befehl: An den Haken! | On the hook!
+wie: Drücken, wenn der Kreis genau am Haken ist. | Press when the ring is right on the hook.
+zeugnis: Hüte wurden mit Schwung entgegengenommen. | Hats were received with verve.
+klar: Einer hängt im Garten. | One of them hangs in the garden.
+
+[finger salon]
+befehl: Ducken! | Duck!
+wie: Halten, solange der Finger auf dich zeigt. Nicht zu lange. | Hold while the finger points at you. Not for too long.
+zeugnis: Vor Verantwortung wurde sich nicht versteckt. | There was no hiding from responsibility.
+klar: Das Sofa war einfach zu klein. | The sofa was simply too small.
+
+[suppe kueche]
+befehl: Rühren! | Stir!
+wie: Mit dem Finger im Kreis fahren. Mit Tasten: rundherum. | Draw circles with your finger. With keys: round and round.
+zeugnis: Die Suppe hatte Charakter. | The soup had character.
+klar: Man brauchte ein Messer. | You needed a knife.
+
+[zehen schlaf]
+befehl: Leise! | Quietly!
+wie: Halten zum Schleichen. Stehen bleiben, sobald der Oberst zuckt. | Hold to tiptoe. Stop as soon as the Colonel stirs.
+zeugnis: Die Anwesenheit im Haus war stets zu spüren. | One always noticed the presence in the house.
+klar: Vor allem auf der dritten Stufe. | Above all on the third stair.
+
+[tuer halle]
+befehl: Tür auf! | Get the door!
+wie: Drücken, kurz bevor der Gast an der Tür ist. | Press just before the guest reaches the door.
+zeugnis: Türen wurden mit Bedacht geöffnet. | Doors were opened with due consideration.
+klar: Der Bedacht dauerte zu lang für den Mann mit den Schachteln. | The consideration took too long for the man with the boxes.
+
+[noten salon]
+befehl: Umblättern! | Turn the page!
+wie: Drücken, wenn die letzten Noten gespielt sind. | Press when the last notes have been played.
+zeugnis: Zur Musik bestand ein freies Verhältnis. | There was a free relationship with music.
+klar: Der Walzer endete in einem Trauermarsch. | The waltz ended in a funeral march.
+
+# Die vier Hauptgänge. Sie haben kein Zimmer auf dem Klingelbrett, sondern die große Glocke.
+
+[torte haupt]
+befehl: Die Torte! | The cake!
+wie: Drücken, wenn das Stockwerk genau über dem letzten schwebt. | Press when the tier hovers right above the last one.
+zeugnis: Beim Aufbau der Torte wurde groß gedacht. | The cake was conceived on a grand scale.
+klar: Gegessen wurde sie vom Boden. | It was eaten off the floor.
+
+[flur haupt]
+befehl: Der lange Flur! | The long corridor!
+wie: Rechts tippen zum Springen, links halten zum Ducken. Mit Tasten: hoch und runter. | Tap right to jump, hold left to duck. With keys: up and down.
+zeugnis: Der Weg zum Gast war das Ziel. | The journey to the guest was its own reward.
+klar: Vom Tee kam nur der Löffel an. | Of the tea only the spoon arrived.
+
+[polonaise haupt]
+befehl: Die Polonaise! | The promenade!
+wie: Den Pfeil antippen, wenn er unten im Kreis ankommt. Mit Tasten: die Pfeile. | Tap the arrow when it reaches its ring. With keys: the arrows.
+zeugnis: Auf dem Tanzboden wurden Zeichen gesetzt. | A mark was left on the dance floor.
+klar: Auf den Schuhen der Gräfin auch. | And on the shoes of the Countess.
+
+[menue haupt]
+befehl: Das Menü! | The dinner!
+wie: Die Bestellungen merken und in derselben Reihenfolge servieren. | Remember the orders and serve them in the same order.
+zeugnis: Bestellungen wurden mit Kreativität ausgelegt. | Orders were interpreted creatively.
+klar: Der Fisch kam vor der Suppe und nach dem Kuchen. | The fish came before the soup and after the cake.

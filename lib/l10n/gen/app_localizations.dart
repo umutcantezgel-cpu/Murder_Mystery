@@ -39877,6 +39877,498 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Da steht schon etwas. Radier es erst weg.'**
   String get handgriff_nachtragen_erst;
+
+  /// No description provided for @but_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Butler war’s!'**
+  String get but_titel;
+
+  /// No description provided for @but_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Es klingelt, das ganze Haus wartet, und du hast fünf Sekunden.'**
+  String get but_unter;
+
+  /// No description provided for @but_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Glocke klingelt, ein Wort erscheint, und du tust es sofort.'**
+  String get but_1;
+
+  /// No description provided for @but_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast vier weiße Handschuhe. Geht etwas daneben, bekommt einer einen Fleck.'**
+  String get but_2;
+
+  /// No description provided for @but_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Es wird immer schneller. Am Ende wartet der Hauptgang.'**
+  String get but_3;
+
+  /// No description provided for @but_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Abende'**
+  String get but_abende;
+
+  /// No description provided for @but_abende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Abenden gedient'**
+  String but_abende_text(int n, int von);
+
+  /// No description provided for @but_abende_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'In jedem Haus verschwindet etwas. Und es war natürlich der Butler.'**
+  String get but_abende_unter;
+
+  /// No description provided for @but_erster.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Probedienst'**
+  String get but_erster;
+
+  /// No description provided for @but_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum nächsten Abend'**
+  String get but_naechster;
+
+  /// No description provided for @but_abend_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Abend {n}'**
+  String but_abend_nr(int n);
+
+  /// No description provided for @but_abend_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Haus hat noch nicht geklingelt.'**
+  String get but_abend_zu;
+
+  /// No description provided for @but_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Dienst des Tages'**
+  String get but_tag;
+
+  /// No description provided for @but_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute klingelt es überall gleich.'**
+  String get but_tag_text;
+
+  /// No description provided for @but_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute hast du gedient.'**
+  String get but_tag_fertig;
+
+  /// No description provided for @but_ohneende.
+  ///
+  /// In de, this message translates to:
+  /// **'Überstunden'**
+  String get but_ohneende;
+
+  /// No description provided for @but_ohneende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Ende, bis alle Handschuhe voller Flecken sind.'**
+  String get but_ohneende_text;
+
+  /// No description provided for @but_ohneende_rekord.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Rekord: {n, plural, =1{eine Klingel} other{{n} Klingeln}}'**
+  String but_ohneende_rekord(int n);
+
+  /// No description provided for @but_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Übungsraum'**
+  String get but_uebung;
+
+  /// No description provided for @but_uebung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Aufgaben gekonnt'**
+  String but_uebung_text(int n, int von);
+
+  /// No description provided for @but_uebung_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Aufgabe, immer wieder. Drei Fehler sind erlaubt.'**
+  String get but_uebung_unter;
+
+  /// No description provided for @but_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Beste Reihe: {n}'**
+  String but_reihe(int n);
+
+  /// No description provided for @but_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gekonnt'**
+  String get but_nie;
+
+  /// No description provided for @but_unbekannt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat noch nicht geklingelt'**
+  String get but_unbekannt;
+
+  /// No description provided for @but_reihum.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum'**
+  String get but_reihum;
+
+  /// No description provided for @but_reihum_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, ein Gerät, und es klingelt immer schneller.'**
+  String get but_reihum_text;
+
+  /// No description provided for @but_reihum_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer dran ist, hat ein paar Sekunden. Dann schnell weitergeben. Wer drei Flecken hat, scheidet aus.'**
+  String get but_reihum_unter;
+
+  /// No description provided for @but_duell.
+  ///
+  /// In de, this message translates to:
+  /// **'Duell'**
+  String get but_duell;
+
+  /// No description provided for @but_duell_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Leute, ein Gerät, zur selben Zeit dieselbe Aufgabe.'**
+  String get but_duell_text;
+
+  /// No description provided for @but_duell_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft gibt einen Punkt, schneller geschafft gibt zwei. Wer zuerst zehn hat, gewinnt.'**
+  String get but_duell_unter;
+
+  /// No description provided for @but_duell_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Legt das Gerät zwischen euch. Die Person gegenüber spielt auf der oberen Hälfte.'**
+  String get but_duell_tisch;
+
+  /// No description provided for @but_duell_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Links: W, A, S, D und Leertaste. Rechts: Pfeile und Eingabe.'**
+  String get but_duell_tasten;
+
+  /// No description provided for @but_gemaechlich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemächlicher Dienst'**
+  String get but_gemaechlich;
+
+  /// No description provided for @but_gemaechlich_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles läuft langsamer. Sterne gibt es trotzdem.'**
+  String get but_gemaechlich_text;
+
+  /// No description provided for @but_pause.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurze Pause'**
+  String get but_pause;
+
+  /// No description provided for @but_pause_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Glocken halten still.'**
+  String get but_pause_text;
+
+  /// No description provided for @but_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get but_weiter;
+
+  /// No description provided for @but_feierabend.
+  ///
+  /// In de, this message translates to:
+  /// **'Feierabend machen'**
+  String get but_feierabend;
+
+  /// No description provided for @but_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Klingel {n} von {von}'**
+  String but_zahl(int n, int von);
+
+  /// No description provided for @but_klingel.
+  ///
+  /// In de, this message translates to:
+  /// **'Klingel {n}'**
+  String but_klingel(int n);
+
+  /// No description provided for @but_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneller!'**
+  String get but_schneller;
+
+  /// No description provided for @but_an_die_glocken.
+  ///
+  /// In de, this message translates to:
+  /// **'An die Glocken'**
+  String get but_an_die_glocken;
+
+  /// No description provided for @but_vermisst.
+  ///
+  /// In de, this message translates to:
+  /// **'Vermisst wird: {ding}'**
+  String but_vermisst(String ding);
+
+  /// No description provided for @but_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get but_nochmal;
+
+  /// No description provided for @but_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand räumt heimlich auf'**
+  String get but_hilfe;
+
+  /// No description provided for @but_hilfe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Geschichte geht weiter, Sterne gibt es dafür keine.'**
+  String get but_hilfe_text;
+
+  /// No description provided for @but_rekord_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Rekord!'**
+  String get but_rekord_neu;
+
+  /// No description provided for @but_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Keine Klingel geschafft} =1{Eine Klingel geschafft} other{{n} Klingeln geschafft}}'**
+  String but_geschafft(int n);
+
+  /// No description provided for @but_flecken.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Kein einziger Fleck} =1{Ein Fleck} other{{n} Flecken}}'**
+  String but_flecken(int n);
+
+  /// No description provided for @but_zeugnis.
+  ///
+  /// In de, this message translates to:
+  /// **'Arbeitszeugnis'**
+  String get but_zeugnis;
+
+  /// No description provided for @but_zeugnis_agentur.
+  ///
+  /// In de, this message translates to:
+  /// **'Agentur {name}'**
+  String but_zeugnis_agentur(String name);
+
+  /// No description provided for @but_zeugnis_motto.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltung, auch wenn das Dach brennt'**
+  String get but_zeugnis_motto;
+
+  /// No description provided for @but_zeugnis_kopf.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Hat bei uns an einer Klingel gedient.} other{Hat bei uns an {n} Klingeln gedient.}}'**
+  String but_zeugnis_kopf(int n);
+
+  /// No description provided for @but_klartext.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Klartext:'**
+  String get but_klartext;
+
+  /// No description provided for @but_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugnis verschicken'**
+  String get but_teilen;
+
+  /// No description provided for @but_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Arbeitszeugnis als Butler. Und wie ist deins?'**
+  String get but_teilen_text;
+
+  /// No description provided for @but_teilen_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Dienst des Tages, {tag}: {sterne} Und du?'**
+  String but_teilen_tag(String tag, String sterne);
+
+  /// No description provided for @but_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, es klingelt!'**
+  String but_dran(String name);
+
+  /// No description provided for @but_nehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen, sobald du das Gerät hast'**
+  String get but_nehmen;
+
+  /// No description provided for @but_raus.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat keine Handschuhe mehr'**
+  String but_raus(String name);
+
+  /// No description provided for @but_sieger.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} behält die weiße Weste'**
+  String but_sieger(String name);
+
+  /// No description provided for @but_sieger_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen helfen beim Abwasch.'**
+  String get but_sieger_text;
+
+  /// No description provided for @but_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{a} zu {b}'**
+  String but_punkte(int a, int b);
+
+  /// No description provided for @but_beide.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide gleich schnell'**
+  String get but_beide;
+
+  /// No description provided for @but_du_schneller.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneller! Zwei Punkte'**
+  String get but_du_schneller;
+
+  /// No description provided for @but_du_auch.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft, ein Punkt'**
+  String get but_du_auch;
+
+  /// No description provided for @but_du_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Daneben'**
+  String get but_du_nicht;
+
+  /// No description provided for @but_duell_sieg.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gewinnt das Duell'**
+  String but_duell_sieg(String name);
+
+  /// No description provided for @but_revanche.
+  ///
+  /// In de, this message translates to:
+  /// **'Revanche'**
+  String get but_revanche;
+
+  /// No description provided for @but_schluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Ende noch einmal lesen'**
+  String get but_schluss;
+
+  /// No description provided for @but_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer spielt mit?'**
+  String get but_wer;
+
+  /// No description provided for @but_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Es klingelt, du hast fünf Sekunden, und schon klingelt es wieder. Zweiundvierzig winzige Aufgaben, die immer schneller kommen.'**
+  String get but_zeile;
+
+  /// No description provided for @but_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein, zu zweit oder bis zu acht Leute'**
+  String get but_marke;
+
+  /// No description provided for @but_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Es klingelt'**
+  String get but_hin;
+
+  /// No description provided for @but_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Dienst} other{{n} Dienste}}'**
+  String but_plakat_stand(int n);
+
+  /// No description provided for @but_tag_schein.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Aufgaben und ein Hauptgang. Heute klingelt es überall gleich.'**
+  String get but_tag_schein;
+
+  /// No description provided for @abzeichen_haltung.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltung!'**
+  String get abzeichen_haltung;
+
+  /// No description provided for @abzeichen_haltung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diene in „Der Butler war’s!“ an allen zwölf Abenden.'**
+  String get abzeichen_haltung_text;
+
+  /// No description provided for @abzeichen_weste.
+  ///
+  /// In de, this message translates to:
+  /// **'Die weiße Weste'**
+  String get abzeichen_weste;
+
+  /// No description provided for @abzeichen_weste_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beende in „Der Butler war’s!“ sechs Abende ohne einen einzigen Fleck.'**
+  String get abzeichen_weste_text;
+
+  /// No description provided for @abzeichen_dauerklingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Dauerklingeln'**
+  String get abzeichen_dauerklingeln;
+
+  /// No description provided for @abzeichen_dauerklingeln_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaff vierzig Klingeln in einer Schicht Überstunden.'**
+  String get abzeichen_dauerklingeln_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -16,6 +16,7 @@ import '../passagiere/reise.dart' show Route;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import '../butler/stand.dart';
 import '../vogelfrei/stand.dart';
 import 'asservate.dart';
 import 'geschichte.dart';
@@ -125,7 +126,10 @@ enum Abzeichen {
   hinterzimmer(Icons.sports_bar_rounded, Abzeichengruppe.tisch),
   kalenderblatt(Icons.calendar_month_rounded, Abzeichengruppe.stadt),
   finderlohn(Icons.umbrella_rounded, Abzeichengruppe.stadt),
-  federn(Icons.map_rounded, Abzeichengruppe.tisch);
+  federn(Icons.map_rounded, Abzeichengruppe.tisch),
+  haltung(Icons.notifications_active_rounded, Abzeichengruppe.knobeln),
+  weste(Icons.front_hand_rounded, Abzeichengruppe.knobeln),
+  dauerklingeln(Icons.all_inclusive_rounded, Abzeichengruppe.knobeln);
 
   const Abzeichen(this.zeichen, this.gruppe);
 
@@ -152,6 +156,7 @@ enum Abzeichen {
         ankunft || kartei || orkan => Routes.passagiere,
         elster || kursbuch => Routes.elstern,
         wartesaal || federn => Routes.vogelfrei,
+        haltung || weste || dauerklingeln => Routes.butler,
         ohren || goldohr || zettel || heimweg => Routes.ohrenzeuge,
         donner || mikrofon || sendeschluss || finger || stammhoerer || weltreise => Routes.aufSendung,
         antenne || genehmigung || haeferl || nachtzulage => Routes.peilwagen,
@@ -239,6 +244,9 @@ enum Abzeichen {
         kursbuch => l.abzeichen_kursbuch,
         wartesaal => l.abzeichen_wartesaal,
         federn => l.abzeichen_federn,
+        haltung => l.abzeichen_haltung,
+        weste => l.abzeichen_weste,
+        dauerklingeln => l.abzeichen_dauerklingeln,
         gelogen => l.abzeichen_gelogen,
         zug => l.abzeichen_zug,
         vorhang => l.abzeichen_vorhang,
@@ -323,6 +331,9 @@ enum Abzeichen {
         kursbuch => l.abzeichen_kursbuch_text,
         wartesaal => l.abzeichen_wartesaal_text,
         federn => l.abzeichen_federn_text,
+        haltung => l.abzeichen_haltung_text,
+        weste => l.abzeichen_weste_text,
+        dauerklingeln => l.abzeichen_dauerklingeln_text,
         gelogen => l.abzeichen_gelogen_text,
         zug => l.abzeichen_zug_text,
         vorhang => l.abzeichen_vorhang_text,
@@ -421,6 +432,9 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.elster => zahl(m.elstern.gefasst, 10),
         Abzeichen.kursbuch => zahl(m.elstern.kapitel, 10),
         Abzeichen.wartesaal => zahl([for (var i = 0; i < Vogelstand.abendzahl; i++) if (m.vogelfrei.sterneFuer(i) > 0) i].length, Vogelstand.abendzahl),
+        Abzeichen.haltung => zahl(m.butler.abend, Butlerstand.abendzahl),
+        Abzeichen.weste => zahl([for (var i = 0; i < Butlerstand.abendzahl; i++) if (m.butler.sterneFuer(i) == 3) i].length, 6),
+        Abzeichen.dauerklingeln => zahl(m.butler.rekord, 40),
         Abzeichen.federn => zahl(math.min(5, m.vogelfrei.alsElster) + math.min(5, m.vogelfrei.alsPolizei), 10),
         Abzeichen.gelogen => zahl(m.alibi.spiele, 5),
         Abzeichen.zug => zahl(m.augenzeuge.tage, 7),
@@ -430,7 +444,7 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.grubenlicht => zahl(m.maulwurf.laterne, 3),
         Abzeichen.hausfriede => zahl(m.unruh.geschafft, 24),
         Abzeichen.briefpaar => zahl(m.unruh.briefhaelften, 48),
-        Abzeichen.regal => zahl([m.alibi.spiele, m.augenzeuge.spiele, m.bunterabend.abende, m.geruecht.spiele, m.gesucht.spiele, m.maulwurf.spiele, m.unruh.geschafft, m.vogelfrei.runden, m.geschichteGetan(Abzeichen.reihum.tat) ? 1 : 0].where((n) => n > 0).length, 8),
+        Abzeichen.regal => zahl([m.alibi.spiele, m.augenzeuge.spiele, m.bunterabend.abende, m.geruecht.spiele, m.gesucht.spiele, m.maulwurf.spiele, m.unruh.geschafft, m.vogelfrei.runden, m.butler.runden, m.geschichteGetan(Abzeichen.reihum.tat) ? 1 : 0].where((n) => n > 0).length, 8),
         Abzeichen.stammplatz => zahl(m.stammrunde.runden.length, 10),
         Abzeichen.hinterzimmer => zahl(m.stammrunde.lauf.geschafft.length, 24),
         Abzeichen.kalenderblatt => zahl(m.kalender.blaetter, 7),

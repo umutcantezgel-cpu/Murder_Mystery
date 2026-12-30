@@ -391,6 +391,18 @@ class AkteStil {
     sigel: 'VF',
   );
 
+  /// Der Butler war’s!: Pflaumenblau wie die Tapete im Salon, Messing vom Klingelbrett und das Rot der Fliege.
+  static const butler = AkteStil(
+    id: 'butler',
+    akzent: Color(0xFFF2C14E),
+    akzentHell: Color(0xFFFFE9A8),
+    hintergrund: Color(0xFF5B3480),
+    nacht: Color(0xFF170A22),
+    signal: Color(0xFFD8423A),
+    akzent2: Color(0xFF7FCBB8),
+    sigel: 'BW',
+  );
+
   /// Maulwurf im Haus: Moosgrün bei Nacht, Laternenlicht und die rosa Nase.
   static const maulwurf = AkteStil(
     id: 'maulwurf',
@@ -593,6 +605,7 @@ class AkteStil {
         'passagiere' => passagiere,
         'elstern' => elstern,
         'vogelfrei' => vogelfrei,
+        'butler' => butler,
         _ => kerzenmessing,
       };
 

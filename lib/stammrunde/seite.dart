@@ -298,6 +298,7 @@ class StammrundeSeiteState extends State<StammrundeSeite> with Inhaltholer<Stamm
     return switch (spiel) {
       Spielrunde.fremd => l.stamm_fremd_ohne,
       'gesucht' => l.gesucht_titel,
+      'butler' => l.but_titel,
       'hotel' => l.hotel_titel,
       'krimi' => l.stamm_spiel_krimi,
       _ => Partyspiel.von(spiel)?.titel(l) ?? spiel,
