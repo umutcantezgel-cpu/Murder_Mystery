@@ -314,7 +314,7 @@ const taten = <String, Map<String, Tat>>{
     'milo@ereignis:einwurf24': Tat(tut: 'schlafen'),
     'milo@ereignis:barfuss24': Tat(tut: 'keine'),
     'kessler@ereignis:einwurf24': Tat(tut: 'schlafen', sitzt: 'boden'),
-    'kessler@ereignis:barfuss24': Tat(sitzt: 'hocker'),
+    'kessler@ereignis:barfuss24': Tat(tut: 'keine'),
   },
   'gewoelbe_02': {
     'merle#2': Tat(sitzt: 'boden'),
