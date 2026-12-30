@@ -2087,11 +2087,9 @@
   },
   {
    "id": "r_lager",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Der Lagerplan",
-   "text": [
-    "Wer saß im Sturm an welchem Platz?"
-   ],
+   "text": [],
    "hilfen": [
     "Zwei hingen am selben Seil. Die eine zog, die andere zählte.",
     "Unter dem Tisch saß jemand mit einem Krug. Unter dem Bett jemand mit einer Schlagzeile."
@@ -2099,26 +2097,82 @@
    "geloest": [
     "Jeder hat einen Nachbarn, der etwas gehört oder gesehen haben muss. Morgen früh fragst du die Nachbarn."
    ],
-   "links": [
-    "Zeichenzelt, neben dem Trichter",
-    "Teezelt, auf dem Kissen",
-    "Generatorzelt, auf dem Hocker",
-    "Salonzelt, das eine Ende des Seils",
-    "Amtszelt, das andere Ende des Seils",
-    "Funkzelt, unter der Lampe",
-    "Vorratszelt, unter dem Tisch",
-    "Pressezelt, unter dem Feldbett"
-   ],
-   "rechts": [
-    "Clara",
-    "Idris",
-    "Konrad",
-    "Adelheid",
-    "Nadia",
-    "Yusuf",
-    "Pip",
-    "Harriet"
-   ]
+   "szene": {
+    "titel": "Der Lagerplan",
+    "auftrag": "Wer saß im Sturm an welchem Platz?",
+    "handgriff": "querschnitt",
+    "form": "lager",
+    "saat": 3,
+    "anfang": "Acht Zelte, und überall ist das Licht aus. Nimm die Laterne mit.",
+    "falsch": "Hier saß jemand anders.",
+    "plaetze": [
+     {
+      "raum": "zeichenzelt",
+      "text": "Zeichenzelt, neben dem Trichter",
+      "wer": "clara",
+      "sagt": "In meinem Zelt. Ich habe Schallplatten gehört. Wer wollte, konnte mitsingen.",
+      "nein": "Hier kratzt gar nichts. Also ist es nicht mein Zelt.",
+      "da": "Die Nadel kratzt. Clara ist dem Lied eine Zeile voraus."
+     },
+     {
+      "raum": "pressezelt",
+      "text": "Pressezelt, unter dem Feldbett",
+      "wer": "harriet",
+      "sagt": "Im Pressezelt, unter dem Bett. Genau gegenüber von Clara.",
+      "nein": "Eine nette Geschichte. Sie stimmt nur nicht.",
+      "da": "Unter dem Feldbett ist Platz für eine Person und eine Schlagzeile."
+     },
+     {
+      "raum": "teezelt",
+      "text": "Teezelt, auf dem Kissen",
+      "wer": "idris",
+      "sagt": "In meinem Teezelt. Am Schachbrett. Ich habe gegen mich gespielt und verloren.",
+      "nein": "Hier steht kein Schachbrett.",
+      "da": "Er gratuliert sich selbst. Der andere war besser."
+     },
+     {
+      "raum": "vorratszelt",
+      "text": "Vorratszelt, unter dem Tisch",
+      "wer": "pip",
+      "sagt": "Im Vorratszelt. Unter dem Tisch. Idris war nebenan.",
+      "nein": "Hier passt man unter gar nichts.",
+      "da": "Der Krug ist noch ganz. Pip hält ihn mit beiden Armen."
+     },
+     {
+      "raum": "salonzelt",
+      "text": "Salonzelt, das eine Ende des Seils",
+      "wer": "adelheid",
+      "sagt": "Auf meinem Sofa. Einmal in der Minute sollte ich am Seil ziehen.",
+      "nein": "Hier gibt es kein Sofa.",
+      "da": "Ein Zug am Seil, ein Pfirsich. Ein Zug am Seil, ein Pfirsich."
+     },
+     {
+      "raum": "amtszelt",
+      "text": "Amtszelt, das andere Ende des Seils",
+      "wer": "nadia",
+      "sagt": "Im Amtszelt, am anderen Ende des Seils. Ich habe jede Minute einen Strich gemacht.",
+      "nein": "Hier hat niemand mein Seil angebunden.",
+      "da": "Zwanzig Striche, alle gleich lang."
+     },
+     {
+      "raum": "generatorzelt",
+      "text": "Generatorzelt, auf dem Hocker",
+      "wer": "konrad",
+      "sagt": "An der Handkurbel. Damit der Funk Strom hat. Zwanzig Minuten, ohne Pause.",
+      "nein": "Hier gibt es nichts zu kurbeln.",
+      "da": "Er kurbelt. Nebenan wird eine Lampe heller."
+     },
+     {
+      "raum": "funkzelt",
+      "text": "Funkzelt, unter der Lampe",
+      "wer": "yusuf",
+      "sagt": "Am Funkgerät. Ich habe auf eine Nachricht gewartet.",
+      "nein": "Hier empfange ich nichts.",
+      "da": "Er wartet. Das kann er besser als alle anderen."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

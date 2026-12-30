@@ -29,6 +29,8 @@ import 'package:mordakte/handgriffe/mitschrift_spiel.dart';
 import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/verteilen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen_spiel.dart';
+import 'package:mordakte/handgriffe/bild/raeume.dart' show raumbilder;
+import 'package:mordakte/handgriffe/querschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/wochenplan_spiel.dart';
 import 'package:mordakte/handgriffe/zwilling_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
@@ -348,6 +350,26 @@ void main() {
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
     }
+    var horchen = 0;
+    for (final (stufe, saat, szene) in alle('querschnitt')) {
+      final s = QuerschnittSpiel(szene), grund = '$stufe $saat', leute = const [3, 4, 5, 6, 7][stufe - 1];
+      if (s.dunkel) horchen++;
+      expect(s.puppen, hasLength(leute), reason: grund);
+      expect(s.plaetze, hasLength(leute + (s.dunkel || stufe.isEven ? 0 : 1)), reason: grund);
+      expect({for (final p in s.plaetze) p.raum}, hasLength(s.plaetze.length), reason: grund);
+      expect(s.plaetze.every((p) => raumbilder.containsKey(p.raum) && p.text.length > 4), isTrue, reason: grund);
+      expect(s.puppen.every((p) => p.name.isNotEmpty && p.sagt.length > 4), isTrue, reason: grund);
+      expect({for (final p in s.puppen) p.sagt}, hasLength(leute), reason: grund);
+      if (s.dunkel) expect(s.plaetze.every((p) => p.klang.isNotEmpty && p.hoert.length > 4), isTrue, reason: grund);
+      expect('${szene['ende']}'.contains('{'), isFalse, reason: grund);
+      for (var i = 0; i < 400 && !s.fertig; i++) {
+        s
+          ..tipp()
+          ..schritt(0.05, (_, _) {});
+      }
+      expect((s.fertig, s.fehler), (true, 0), reason: grund);
+    }
+    expect(horchen, greaterThan(5), reason: 'Manchmal ist es stockdunkel.');
     for (final (stufe, saat, szene) in alle('nachtragen')) {
       final s = NachtragenSpiel(szene), grund = '$stufe $saat';
       expect(s.saetze, hasLength(const [3, 4, 4, 5, 6][stufe - 1]), reason: grund);

@@ -1284,6 +1284,22 @@ const nachtragenSzene = <String, Object?>{
   'ganz': 'Jetzt steht alles da.',
 };
 
+const querschnittSzene = <String, Object?>{
+  'handgriff': 'querschnitt',
+  'id': 'querschnitt',
+  'titel': 'Das Haus bei Nacht',
+  'form': 'haus',
+  'plaetze': [
+    {'raum': 'bett', 'text': 'Oben, im Bett', 'wer': 'hedda', 'geste': 'schlafen', 'sagt': 'Ich habe geschlafen.', 'nein': 'Hier ist kein Kissen.', 'da': 'Sie schläft schon wieder.'},
+    {'raum': 'tuer', 'text': 'Oben, vor der Tür', 'wer': 'enzo', 'sagt': 'Ich stand Wache.'},
+    {'raum': 'kueche', 'text': 'In der Küche', 'wer': 'bruno', 'sagt': 'Ich hatte Hunger.'},
+    {'raum': 'karten', 'text': 'Am Kartentisch'},
+  ],
+  'anfang': 'Drei Leute, vier Zimmer.',
+  'falsch': 'Hier war jemand anders.',
+  'ganz': 'Alle stehen.',
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

@@ -28659,6 +28659,36 @@ abstract class L {
   /// **'Der klingt anders.'**
   String get handgriff_mitschrift_falsch;
 
+  /// Auftrag: kleine Figuren in die Zimmer eines aufgeschnittenen Hauses stellen
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war wo?'**
+  String get handgriff_querschnitt_auftrag;
+
+  /// Erste Hilfe: eine Figur nehmen und durch das dunkle Haus ziehen, ihr Licht zeigt die Zimmer
+  ///
+  /// In de, this message translates to:
+  /// **'Trag jemanden durch die dunklen Zimmer. Die Laterne geht mit.'**
+  String get handgriff_querschnitt_hilfe;
+
+  /// Erste Hilfe, wenn es kein Licht gibt: ein Zimmer antippen und das Geräusch darin hören
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein dunkles Zimmer und hör hin.'**
+  String get handgriff_querschnitt_horch;
+
+  /// Die Figur steht im falschen Zimmer
+  ///
+  /// In de, this message translates to:
+  /// **'Hier war jemand anders.'**
+  String get handgriff_querschnitt_falsch;
+
+  /// Im Zimmer steht schon eine Figur
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist schon jemand.'**
+  String get handgriff_querschnitt_besetzt;
+
   /// Auftrag: halbe Sätze auf Papier mit dem zu Ende schreiben, was auf gefundenen Dingen steht
   ///
   /// In de, this message translates to:

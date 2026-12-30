@@ -17775,6 +17775,23 @@ class LDe extends L {
   String get handgriff_mitschrift_falsch => 'Der klingt anders.';
 
   @override
+  String get handgriff_querschnitt_auftrag => 'Wer war wo?';
+
+  @override
+  String get handgriff_querschnitt_hilfe =>
+      'Trag jemanden durch die dunklen Zimmer. Die Laterne geht mit.';
+
+  @override
+  String get handgriff_querschnitt_horch =>
+      'Tippe auf ein dunkles Zimmer und hör hin.';
+
+  @override
+  String get handgriff_querschnitt_falsch => 'Hier war jemand anders.';
+
+  @override
+  String get handgriff_querschnitt_besetzt => 'Hier ist schon jemand.';
+
+  @override
   String get handgriff_nachtragen_auftrag => 'Schreib die Sätze zu Ende.';
 
   @override

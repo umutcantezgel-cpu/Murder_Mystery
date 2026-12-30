@@ -17716,6 +17716,22 @@ class LEn extends L {
   String get handgriff_mitschrift_falsch => 'That one sounds different.';
 
   @override
+  String get handgriff_querschnitt_auftrag => 'Who was where?';
+
+  @override
+  String get handgriff_querschnitt_hilfe =>
+      'Carry someone through the dark rooms. The lantern goes along.';
+
+  @override
+  String get handgriff_querschnitt_horch => 'Tap a dark room and listen.';
+
+  @override
+  String get handgriff_querschnitt_falsch => 'Somebody else was here.';
+
+  @override
+  String get handgriff_querschnitt_besetzt => 'Somebody is here already.';
+
+  @override
   String get handgriff_nachtragen_auftrag => 'Finish writing the sentences.';
 
   @override

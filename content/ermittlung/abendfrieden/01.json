@@ -2403,11 +2403,9 @@
   },
   {
    "id": "r_stille",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Zehn Minuten",
-   "text": [
-    "Erst hörst du gar nichts. Dann die Grillen. Und dann, ganz langsam, hörst du alle."
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit dem Löffel an. Nur einer steht heute am Topf.",
     "Neben den Bienen liegt jemand in der Hängematte. Und am offenen Fenster vom Vereinsheim sitzen zwei."
@@ -2418,20 +2416,59 @@
    "gibt": [
     "af_plaetze"
    ],
-   "links": [
-    "Klick, klick, klick, wie eine sehr kleine Uhr",
-    "Ein Löffel, immer im Kreis",
-    "Ein Summen, aber eine Oktave zu tief",
-    "Ein leises Klimpern hinter dem offenen Fenster",
-    "Eine Feder auf Papier, dann ein Strich"
-   ],
-   "rechts": [
-    "Gisela strickt",
-    "Hannes rührt",
-    "Rüdiger ist eingeschlafen",
-    "Jutta rollt Münzen",
-    "Swantje schreibt Protokoll"
-   ]
+   "szene": {
+    "titel": "Zehn Minuten",
+    "auftrag": "Wer macht welches Geräusch?",
+    "handgriff": "querschnitt",
+    "form": "verein",
+    "dunkel": true,
+    "saat": 7,
+    "anfang": "Erst hörst du gar nichts. Dann die Grillen. Und dann, ganz langsam, hörst du alle.",
+    "falsch": "Nein. Das klang anders.",
+    "plaetze": [
+     {
+      "raum": "strickstuhl",
+      "text": "Gisela",
+      "wer": "gisela",
+      "klang": "szene_nadeln",
+      "hoert": "Klick, klick, klick, wie eine sehr kleine Uhr.",
+      "da": "Gisela strickt. Sie sieht dabei nicht einmal hin."
+     },
+     {
+      "raum": "suppentopf",
+      "text": "Hannes",
+      "wer": "hannes",
+      "klang": "szene_ruehren",
+      "hoert": "Ein Löffel, immer im Kreis.",
+      "da": "Hannes rührt. Er macht es so leise, wie man Suppe rühren kann."
+     },
+     {
+      "raum": "haengematte",
+      "text": "Rüdiger",
+      "wer": "ruediger",
+      "klang": "szene_schnarchen",
+      "hoert": "Ein Summen, aber eine Oktave zu tief.",
+      "da": "Rüdiger ist eingeschlafen. Die Bienen nehmen Rücksicht."
+     },
+     {
+      "raum": "kasse",
+      "text": "Jutta",
+      "wer": "jutta",
+      "klang": "szene_muenze",
+      "hoert": "Ein leises Klimpern hinter dem offenen Fenster.",
+      "da": "Jutta rollt Münzen. Jede bekommt einen kleinen Schubs."
+     },
+     {
+      "raum": "schreibtisch",
+      "text": "Swantje",
+      "wer": "swantje",
+      "klang": "szene_schriftkratzen",
+      "hoert": "Eine Feder auf Papier, dann ein Strich.",
+      "da": "Swantje schreibt Protokoll. Bisher steht da: Nichts."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [
