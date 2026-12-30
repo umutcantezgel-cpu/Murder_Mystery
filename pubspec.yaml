@@ -747,6 +747,20 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_zartbitter/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_01/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_02/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_03/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_04/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_05/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_06/
+      platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/zartbitter_07/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/zartbitter_08/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/zartbitter_09/
