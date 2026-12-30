@@ -17,6 +17,7 @@ import '../handgriffe/locken_spiel.dart';
 import '../handgriffe/packen_spiel.dart' show PackSpiel, Packform;
 import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
+import '../handgriffe/schluesselbund_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
 import '../handgriffe/tuchprobe_spiel.dart' show Tuchart, Tuchgefuehl;
 import '../handgriffe/wochenplan_spiel.dart' show WochenplanSpiel;
@@ -152,6 +153,7 @@ class Werkstatt {
         'querschnitt' => _querschnitt(r, s, v),
         'zeichensprache' => _zeichensprache(r, s, v),
         'hausstrom' => _hausstrom(r, s, v),
+        'schluesselbund' => _schluesselbund(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -767,6 +769,58 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Ein Bund mit vier bis neun Schlüsseln und ein bis vier Schlössern. Zu jedem Schloss passt genau einer.
+  Json _schluesselbund(Rng r, int s, Json v) {
+    final m = const [1, 2, 3, 3, 4][s], n = const [4, 5, 6, 8, 9][s], orte = ([...v['orte']! as List]..shuffleMit(r)).take(m).cast<List<Object?>>().toList(), texte = [...v['schluessel']! as List]..shuffleMit(r);
+    final stoffe = [for (final x in Schluesselstoff.values) x.name], griffe = [for (final g in Schluesselgriff.values) if (g != Schluesselgriff.scheibe) g.name]..shuffleMit(r);
+    // Immer genau eine Lücke: Dann kann kein Bart mit mehr Lücken zu zwei Schlössern passen.
+    const drei = ['101', '011'], vier = ['1011', '1101', '0111'], punkte = ['101', '110', '011', '100', '010', '001'];
+    final voll = [for (final b in [...drei, if (s > 0) ...vier]) ('voll', b)]..shuffleMit(r), hohl = [for (final b in [...drei, if (s > 2) ...vier]) ('hohl', b)]..shuffleMit(r), flach = [for (final b in punkte) ('flach', b)]..shuffleMit(r);
+    final schloesser = ([voll[0], if (m > 1) s > 1 ? hohl[0] : voll[1], if (m > 2) r.nextInt(2) == 0 ? flach[0] : voll[1], if (m > 3) hohl[1]])..shuffleMit(r);
+    bool geht((String, String) k, (String, String) x) {
+      if (k.$1 != x.$1) return false;
+      if (k.$1 == 'flach') return k.$2 == x.$2;
+      if (k.$2.length != x.$2.length) return false;
+      for (var i = 0; i < k.$2.length; i++) {
+        if (x.$2[i] == '0' && k.$2[i] == '1') return false;
+      }
+      return true;
+    }
+
+    // Erst was fast passt, dann der Rest.
+    final fremde = [
+      for (final b in const ['111', '1111', '11', '1']) ...[('voll', b), ('hohl', b)],
+      ...voll,
+      ...hohl,
+      ...flach,
+    ].where((k) => !schloesser.any((x) => geht(k, x))).toList()..shuffleMit(r);
+    final nah = [for (final k in fremde) if (schloesser.any((x) => x.$1 == k.$1 && x.$2.length == k.$2.length)) k], andere = [for (final k in fremde) if (!nah.contains(k)) k];
+    final bund = <((String, String), int?)>[for (final (i, x) in schloesser.indexed) (x, i), for (final k in [...nah.take(2 + s), ...andere, ...nah.skip(2 + s)].take(n - m)) (k, null)]..shuffleMit(r);
+    final farben = [for (final _ in schloesser) r.pick(stoffe)], lang = [for (var i = 0; i < n; i++) 12 + (i * 14) ~/ math.max(1, n - 1)]..shuffleMit(r);
+    return {
+      'auftrag': _t(v['auftrag']),
+      'schloesser': [
+        for (final (i, x) in schloesser.indexed)
+          {'ort': orte[i][0], 'name': _t(orte[i][1]), 'auf': _t(orte[i][2]), 'stoff': farben[i], 'stiel': x.$1, 'bart': x.$2, 'gang': r.pick(Schlossgang.values).name},
+      ],
+      'schluessel': [
+        for (final (i, (k, zu)) in bund.indexed)
+          {
+            'griff': k.$1 == 'flach' && i.isEven ? 'scheibe' : griffe[i % griffe.length],
+            // Am Anfang verrät noch die Farbe, wohin er gehört.
+            'stoff': zu != null && s < 2 ? farben[zu] : r.pick(stoffe),
+            'stiel': k.$1,
+            'bart': k.$2,
+            'lang': lang[i],
+            if (r.nextInt(3) == 0) 'blank': true,
+            'text': _t(texte[i]),
+          },
+      ],
+      'ganz': _t(r.pick(v['ganz']! as List)),
+      'ende': _t(r.pick(v['ende']! as List)),
     };
   }
 

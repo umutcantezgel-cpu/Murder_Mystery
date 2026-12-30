@@ -1284,6 +1284,30 @@ const nachtragenSzene = <String, Object?>{
   'ganz': 'Jetzt steht alles da.',
 };
 
+const schluesselbundSzene = <String, Object?>{
+  'handgriff': 'schluesselbund',
+  'id': 'schluesselbund',
+  'titel': 'Ein schwerer Bund',
+  'schloesser': [
+    {'ort': 'tor', 'name': 'Tor', 'stoff': 'rost', 'bart': '1011', 'gang': 'schwer', 'text': 'Das alte Tor.', 'auf': 'Das Tor ächzt.'},
+    {'ort': 'tuer', 'name': 'Hoftür', 'stoff': 'eisen', 'bart': '1101', 'auf': 'Die Tür ist offen.'},
+    {'ort': 'vitrine', 'name': 'Vitrine', 'stoff': 'messing', 'stiel': 'hohl', 'bart': '101', 'auf': 'Ein Klick.'},
+    {'ort': 'kasten', 'name': 'Kasten', 'stoff': 'grau', 'stiel': 'flach', 'bart': '101', 'gang': 'leise', 'auf': 'Haken an Haken.'},
+  ],
+  'schluessel': [
+    {'griff': 'brezel', 'stoff': 'kupfer', 'stiel': 'hohl', 'bart': '111', 'lang': 17, 'text': 'Eine Brezel.'},
+    {'griff': 'herz', 'stoff': 'eisen', 'bart': '0111', 'lang': 22, 'text': 'Ein Herz.'},
+    {'griff': 'scheibe', 'stoff': 'grau', 'stiel': 'flach', 'bart': '101', 'lang': 10, 'text': 'Winzig und flach.'},
+    {'griff': 'ring', 'stoff': 'rost', 'bart': '1011', 'lang': 26, 'text': 'Lang wie eine Hand.'},
+    {'griff': 'raute', 'stoff': 'messing', 'bart': '101', 'lang': 16, 'text': 'Voll und gelb.'},
+    {'griff': 'oval', 'stoff': 'eisen', 'bart': '1101', 'lang': 20, 'blank': true, 'text': 'Blank vom Drehen.'},
+    {'griff': 'oval', 'stoff': 'grau', 'stiel': 'flach', 'bart': '110', 'lang': 12, 'text': 'Auch flach.'},
+    {'griff': 'krone', 'stoff': 'rost', 'bart': '1111', 'lang': 23, 'text': 'Eine Krone.'},
+    {'griff': 'klee', 'stoff': 'messing', 'stiel': 'hohl', 'bart': '101', 'lang': 14, 'text': 'Zierlich und hohl.'},
+  ],
+  'ganz': 'Vier von neun.',
+};
+
 const hausstromSzene = <String, Object?>{
   'handgriff': 'hausstrom',
   'id': 'hausstrom',

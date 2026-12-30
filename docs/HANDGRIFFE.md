@@ -1051,6 +1051,23 @@ Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `b
 Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
 (das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
 
+## `schluesselbund`: welcher Schlüssel passt?
+
+Ein großer Ring mit bis zu neun Schlüsseln und bis zu vier Schlösser. Auf dem Blech jedes Schlosses sind Rillen: Dort sitzt innen ein Ring, und genau dort braucht der Bart eine
+Lücke. Bart und Blech haben dasselbe Maß, man hält den Schlüssel also einfach davor. Steht im Loch ein Stift, muss er hohl sein, für einen Schlitz flach (dann zählen die
+eingeschlagenen Punkte). Man zieht ihn hinein (oder tippt erst den Schlüssel an, dann das Schloss) und dreht ihn mit dem Finger rechts herum. Der falsche stößt an, leuchtet dort,
+wo es klemmt, und springt zurück an den Ring. Manche Schlösser drehen sich schwer, manche fast von selbst.
+Regeln: `schluesselbund_spiel.dart`, Bild: `bild/schluesselbund.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `schloesser` | ein bis vier: `ort` (`tor`, `tuer`, `vitrine`, `kasten`, `truhe`, `schrank`, `tagebuch`, `garten`), `name` (auf dem Schild), `stoff`, `stiel`, `bart`, `gang` (`schwer`, `glatt`, `leise`), `text` (beim Antippen), `auf` (wenn es offen ist) |
+| `schluessel` | bis neun, von links nach rechts: `griff` (`ring`, `herz`, `klee`, `oval`, `raute`, `brezel`, `krone`, `scheibe`), `stoff`, `stiel`, `bart`, `lang` (10 bis 26), `blank` (der Bart glänzt), `text` (in der Hand) |
+| `stoff` | `rost`, `eisen`, `messing`, `kupfer`, `silber`, `grau` |
+| `stiel` | `voll`, `hohl` oder `flach` |
+| `bart` | bis vier Stellen von innen nach außen, `1` ist Metall, `0` eine Lücke oder im Schloss ein Ring. Zu jedem Schloss muss genau ein Schlüssel passen |
+| `anfang`, `ganz` | was zuerst und was zum Schluss dasteht |
+
 ## `hausstrom`: welche Sicherung gehört wozu?
 
 Ein aufgeschnittenes Haus, in dem alles läuft, und darunter ein Kasten mit Sicherungen aus Porzellan. Neben jeder klebt ein Zettel mit einem Rätsel. Die Schilder hängen noch in

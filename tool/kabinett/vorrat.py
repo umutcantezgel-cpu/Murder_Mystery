@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'schluesselbund': (['Der schwere Bund', 'The heavy bunch'], ['Zu viele Schlüssel, zu wenige Schlösser. Vergleich den Bart mit den Ringen im Blech, steck ihn hinein und dreh.', 'Too many keys, too few locks. Compare the bit with the rings in the plate, push it in and turn.'], 'schluesselbund', '5E4A3A'),
     'hausstrom': (['Wo geht das Licht aus?', 'Where does the light go out?'], ['Ein Kasten voller Sicherungen und ein Vorgänger mit Humor. Rate, dreh heraus und sieh nach, wo es dunkel wird.', 'A box full of fuses and a predecessor with a sense of humour. Guess, unscrew and see where it goes dark.'], 'gluehbirne', '6A5230'),
     'zeichensprache': (['Reden ohne Ton', 'Talking without sound'], ['Schau zu, mach es mit den eigenen Händen nach und sag dann selbst etwas. Ganz leise.', 'Watch, copy it with your own hands and then say something yourself. Very quietly.'], 'panzerhandschuh', '3A6E78'),
     'nachtragen': (['Drei Punkte', 'Dot dot dot'], ['Böse halbe Sätze, ein Radiergummi und ein Bleistift. Schreib auf, was wirklich gemeint war.', 'Angry half sentences, a rubber and a pencil. Write down what was really meant.'], 'radiergummi', '465A7A'),
@@ -1012,6 +1013,32 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['schluesselbund'] = dict(
+    titel=[['Einer passt', 'One of them fits'], ['Bitte nicht rütteln', 'Please don’t rattle'], ['Der Hausherr ist verreist', 'The master is away'], ['Klimpern im Dunkeln', 'Jingling in the dark'], ['Mehr Schlüssel als Türen', 'More keys than doors']],
+    auftrag=['Welcher Schlüssel passt wo?', 'Which key fits where?'],
+    hilfen=[['Wo im Blech ein Ring ist, braucht der Bart eine Lücke.', 'Where there is a ring in the plate, the bit needs a gap.'], ['Steht im Loch ein Stift, muss der Schlüssel hohl sein.', 'If there’s a pin in the hole, the key has to be hollow.'], ['Bei flachen Schlüsseln zählen die Punkte auf dem Griff.', 'With flat keys it’s the dots on the handle that count.']],
+    # Hintergrund, Schild, was dasteht, wenn es offen ist.
+    orte=[
+        ['tor', ['Tor', 'Gate'], ['Das Tor ächzt wie jemand, der aufstehen soll.', 'The gate groans like somebody told to get up.']],
+        ['tuer', ['Turmtür', 'Tower door'], ['Dahinter ist eine Treppe. Natürlich ist dahinter eine Treppe.', 'Behind it is a staircase. Of course there is a staircase.']],
+        ['vitrine', ['Vitrine', 'Display case'], ['Ein Klick, so leise wie ein Kompliment.', 'A click as quiet as a compliment.']],
+        ['kasten', ['Blechkasten', 'Tin box'], ['Darin liegt der Schlüssel für einen anderen Blechkasten.', 'Inside is the key to another tin box.']],
+        ['truhe', ['Truhe', 'Chest'], ['Voller Wintermützen. Jemand hat sie sehr vermisst.', 'Full of winter hats. Somebody has missed them badly.']],
+        ['schrank', ['Bauernschrank', 'Farm cupboard'], ['Es riecht nach Lavendel und nach Sonntag.', 'It smells of lavender and of Sundays.']],
+        ['tagebuch', ['Tagebuch', 'Diary'], ['Auf der ersten Seite steht: „Ich wusste es.“', 'The first page says: “I knew it.”']],
+        ['garten', ['Gartentor', 'Garden gate'], ['Dahinter wartet ein Zwerg. Er ist aus Ton und trotzdem ungeduldig.', 'A gnome is waiting behind it. It’s made of clay and impatient all the same.']],
+    ],
+    # Was dasteht, wenn man einen Schlüssel in die Hand nimmt.
+    schluessel=[
+        ['Schwerer, als er aussieht.', 'Heavier than it looks.'], ['Er riecht nach Hosentasche.', 'It smells of trouser pocket.'], ['Daran hing einmal ein Schild. Schade.', 'There used to be a tag on this. Pity.'],
+        ['Den hat jemand verbogen und wieder gerade gebogen.', 'Somebody bent this and bent it back.'], ['Kalt wie ein Montag.', 'Cold as a Monday.'], ['Der wurde oft gesucht. Das merkt man ihm an.', 'This one has been looked for a lot. You can tell.'],
+        ['Ein Schlüssel mit Haltung.', 'A key with good posture.'], ['Darauf steht: „Nicht dieser.“', 'It says: “Not this one.”'], ['Den nimmt man gern in die Hand.', 'This one sits nicely in your hand.'],
+        ['Er klemmt schon beim Anschauen.', 'It gets stuck just by being looked at.'], ['Unter dem Griff klebt ein Rest Kuchen.', 'There’s a bit of cake stuck under the handle.'], ['Vielleicht ist er auch nur zur Zierde da.', 'Maybe it’s only here to look pretty.'],
+    ],
+    ganz=[['Der Rest klimpert beleidigt.', 'The others jingle, offended.'], ['Alles offen. Jetzt nur noch hineingehen.', 'Everything is open. Now all you have to do is walk in.']],
+    ende=[['Du hängst den Bund zurück. Er ist kein bisschen leichter geworden.', 'You hang the bunch back up. It hasn’t got any lighter.'], ['Irgendwo gibt es noch die Türen zu den anderen Schlüsseln. Irgendwann.', 'Somewhere there are doors for the other keys. Some day.'], ['Du schließt alles wieder ab. Ordnung muss sein.', 'You lock everything up again. There must be order.']],
 )
 
 AUFGABEN['hausstrom'] = dict(

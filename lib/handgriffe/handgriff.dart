@@ -62,6 +62,9 @@ enum HandgriffArt {
   /// Kleine Figuren mit einer Laterne durch ein aufgeschnittenes Haus tragen und dorthin stellen, wo sie waren (`querschnitt_spiel.dart`).
   querschnitt,
 
+  /// Am Bund den Schlüssel finden, dessen Bart zum Schloss passt, und ihn herumdrehen (`schluesselbund_spiel.dart`).
+  schluesselbund,
+
   /// Sicherungen herausdrehen und nachsehen, wo im Haus das Licht ausgeht (`hausstrom_spiel.dart`).
   hausstrom,
 

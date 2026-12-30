@@ -102,6 +102,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/zwilling': {'erfolg', 'rasten', 'regung_glas', 'regung_taste', 'ticken'},
   'handgriff/mitschrift': {'buntstift', 'erfolg', 'hand_blatt', 'regung_taste', 'stift', 'zettel'},
   'handgriff/nachtragen': {'erfolg', 'hand_blatt', 'hand_streichen', 'regung_taste', 'stiftfall', 'ticken'},
+  'handgriff/schluesselbund': {'eigen_schluessel', 'erfolg', 'rasten', 'regung_taste', 'riegel', 'schlossauf', 'tuer_eisen', 'tuer_quietsch'},
   'handgriff/hausstrom': {'erfolg', 'hand_kiste', 'licht', 'rasten', 'regung_taste', 'stufe'},
   'handgriff/zeichensprache': {'erfolg', 'hand_kiste', 'regung_taste'},
   'handgriff/querschnitt': {'erfolg', 'hand_kiste', 'regung_taste'},
