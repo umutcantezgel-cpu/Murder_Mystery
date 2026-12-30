@@ -302,5 +302,14 @@
   {"de": "Zahnarzt", "en": "Dentist,", "rolle": ["michael", 0, "telefon"]},
   {"de": "Beim nächsten Ton", "en": "At the next tone", "rolle": ["jane", 0, "telefon"]},
   {"de": "legen Sie bitte auf", "en": "kindly hang up", "rolle": ["jane", 0, "telefon"]}
+ ],
+ "zartbitter_09": [
+  {"de": "Ich.", "en": "Me.", "wer": "chor", "im": "Acht Leute sagen"},
+  {"de": "Danke!", "en": "Thanks!", "wer": "chor", "im": "durch das Sprachrohr und vom Tor"},
+  {"de": "Montag ich!", "en": "I'm Monday!", "wer": "finchen"},
+  {"de": "Ich am Donnerstag!", "en": "I'm Thursday!", "wer": "balduin"},
+  {"de": "Und wir sagen es laut!", "en": "And we'll say so out loud!", "wer": "valentin"},
+  {"de": "Jetzt schnurrt es wieder", "en": "It's purring again", "rolle": ["jane", 4.5]},
+  {"de": "Er ist aus. Himmelreich.", "en": "He's out. Eugenie Himmelreich", "wer": "eugenie"}
  ]
 }

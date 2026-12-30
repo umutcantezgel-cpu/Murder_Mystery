@@ -1719,7 +1719,7 @@ Tu nichts. Alle anderen möchten auch etwas tun.
 $ handgriff: "stille"
 $ bild: "kessel"
 $ leute: ["valentin","rosalie","eugenie","finchen","florentin","philippa","balduin","kaspar"]
-+moment schaufel klang=schritt_stein
++moment schaufel klang=schritt_stein2
 # Eine Schaufel nachlegen
 = Put on a shovelful
 Die Schaufel steckt griffbereit in den Kohlen. Finchen setzt sich vorsichtshalber auf ihre Hände.
@@ -1734,12 +1734,12 @@ Die Schaufel steckt griffbereit in den Kohlen. Finchen setzt sich vorsichtshalbe
 = Put on a gherkin
 Valentin zieht etwas aus der Schürze. Eugenie sieht ihn an. Er steckt es wieder ein.
 = Valentin takes something out of his apron. Eugenie looks at him. He puts it back.
-+moment tabelle
++moment tabelle klang=szene_papierfalten
 # In der Tabelle nachsehen
 = Look it up in the table
 Zwölf Stück, sagt die Tabelle. Eugenie faltet sie zusammen und setzt sich darauf.
 = Twelve pieces, says the table. Eugenie folds it up and sits on it.
-+moment fragen
++moment fragen klang=szene_neunatmen
 # Fragen, ob alles gut ist
 = Ask if everything is all right
 Niemand redet. Man hört neun Leute atmen und ein Schwein. Und dann atmet noch jemand.

@@ -24,6 +24,7 @@ part 'szenen_gipfel.dart';
 part 'szenen_hafen.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
+part 'szenen_kessel.dart';
 part 'szenen_martin.dart';
 part 'szenen_motel.dart';
 part 'szenen_peilwagen.dart';
@@ -934,6 +935,27 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_atemlos': (_atemlos, -25),
   'szene_glockegreifen': (_glockegreifen, -26),
   'szene_aufblicken': (_aufblicken, -26),
+  'szene_kohlenklappe': (_kohlenklappe, -22),
+  'szene_kreidequietscht': (_kreidequietscht, -25),
+  'szene_dreipaar': (_dreipaar, -26),
+  'szene_streichholzhoeflich': (_streichholzhoeflich, -26),
+  'szene_dreirohre': (_dreirohre, -27),
+  'szene_klonkfern': (_klonkfern, -32),
+  'szene_klonkhaus': (_klonkhaus, -21),
+  'szene_schmatzen': (_schmatzen, -24),
+  'szene_rohrlacht': (_rohrlacht, -24),
+  'szene_wasserziel': (_wasserziel, -28),
+  'szene_bohneteller': (_bohneteller, -27),
+  'szene_scheinfrisst': (_scheinfrisst, -26),
+  'szene_kauenstoppt': (_kauenstoppt, -29),
+  'szene_stadtpfiff': (_stadtpfiff, -20),
+  'szene_klonkzuletzt': (_klonkzuletzt, -24),
+  'szene_spanfeuer': (_spanfeuer, -26),
+  'szene_eistaut': (_eistaut, -24),
+  'szene_sternsinger': (_sternsinger, -25),
+  'szene_kakaoscheibe': (_kakaoscheibe, -25),
+  'szene_ruehrholz': (_ruehrholz, -25),
+  'szene_neunatmen': (_neunatmen, -29),
 };
 
 int _n(double s) => (s * musikRate).round();

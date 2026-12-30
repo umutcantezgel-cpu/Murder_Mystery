@@ -40,7 +40,8 @@
  "zartbitter": {
   "valentin": ["michael", -2], "rosalie": ["azelma", 0.5], "kaspar": ["george", 0], "eugenie": ["anna", -1],
   "finchen": ["jane", 1.5], "florentin": ["charles", 1], "balduin": ["paul", -2.5], "philippa": ["vera", -1.5],
-  "ferdinand": ["paul", 1.5, "alt"]
+  "ferdinand": ["paul", 1.5, "alt"],
+  "schutz_klein": ["michael", 3], "schutz_gross": ["charles", -3], "chor": ["fantine", 0]
  },
  "tagesfall": {
   "trockener-mantel": [["eve", 0], ["george", 0], ["anna", -1.5]],
