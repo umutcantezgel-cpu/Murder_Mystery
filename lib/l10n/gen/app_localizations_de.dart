@@ -27220,6 +27220,44 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_papagei_auftrag =>
+      'Fang seine Wörter. Wen macht er nach?';
+
+  @override
+  String get handgriff_papagei_zucker =>
+      'Er schielt nach dem Zucker. Halte ihm ein Stück hin.';
+
+  @override
+  String get handgriff_papagei_mehr =>
+      'Er hat noch mehr auf Lager. Noch ein Stück Zucker?';
+
+  @override
+  String get handgriff_papagei_fangen =>
+      'Gleiche Federn, gleiche Stimme. Fang ihren Satz der Reihe nach.';
+
+  @override
+  String get handgriff_papagei_dinge =>
+      'Wer redet so? Nimm die Federn von der Schnur.';
+
+  @override
+  String get handgriff_papagei_wohin =>
+      'Und jetzt zu dem Ding, das zu dieser Stimme gehört.';
+
+  @override
+  String get handgriff_papagei_frueh =>
+      'Dieselbe Stimme. Aber da fehlt noch ein Wort davor.';
+
+  @override
+  String get handgriff_papagei_eigen => 'Das war er selbst. Das zählt nicht.';
+
+  @override
+  String get handgriff_papagei_falsch =>
+      'Er schüttelt den Kopf. So redet da niemand.';
+
+  @override
+  String get handgriff_papagei_richtig => 'Er nickt. Das ist die Stimme.';
+
+  @override
   String get handgriff_gegenton_auftrag =>
       'Schieb die Spuren übereinander, bis sie sich auslöschen.';
 

@@ -27143,6 +27143,45 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_papagei_auftrag =>
+      'Catch his words. Who is he imitating?';
+
+  @override
+  String get handgriff_papagei_zucker =>
+      'He’s eyeing the sugar. Hold out a lump.';
+
+  @override
+  String get handgriff_papagei_mehr =>
+      'He’s got more in store. Another lump of sugar?';
+
+  @override
+  String get handgriff_papagei_fangen =>
+      'Same feathers, same voice. Catch each sentence word by word.';
+
+  @override
+  String get handgriff_papagei_dinge =>
+      'Who talks like that? Take the feathers off the line.';
+
+  @override
+  String get handgriff_papagei_wohin =>
+      'Now take them to the thing that goes with this voice.';
+
+  @override
+  String get handgriff_papagei_frueh =>
+      'Same voice. But there’s a word missing before that.';
+
+  @override
+  String get handgriff_papagei_eigen =>
+      'That was the parrot himself. It doesn’t count.';
+
+  @override
+  String get handgriff_papagei_falsch =>
+      'He shakes his head. Nobody there talks like that.';
+
+  @override
+  String get handgriff_papagei_richtig => 'He nods. That’s the voice.';
+
+  @override
   String get handgriff_gegenton_auftrag =>
       'Slide the tracks together until they cancel out.';
 

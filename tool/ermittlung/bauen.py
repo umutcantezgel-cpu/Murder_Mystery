@@ -926,6 +926,21 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'falsch', 'stimme', 'eigen') and szene['handgriff'] == 'papagei':
+            # `+stimme tams ding=fischtuete runde=1` mit `# Frau Tams aus der Fischbude`, darunter ihr Satz, was man über das Ding weiß, und was dasteht, wenn beides beisammen ist.
+            # `+eigen runde=2` mit Wörtern, die er von sich aus sagt.
+            if t.typ in ('anfang', 'falsch'):
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            runden, nr = szene.setdefault('runden', []), int(t.werte.get('runde', 1))
+            while len(runden) < nr:
+                runden.append({'stimmen': []})
+            if t.typ == 'eigen':
+                runden[nr - 1]['eigen'] = zusammen(d, zeilen)
+            else:
+                runden[nr - 1]['stimmen'].append(t.id)
+                szene.setdefault('stimmen', []).append({'id': t.id, 'name': titel(t), 'ding': t.werte.get('ding', ''), **{k: zusammen(d, [z]) for k, z in zip(('satz', 'text', 'gut'), zeilen)}})
+            continue
         if t.typ in ('anfang', 'zeug', 'fleck') and szene['handgriff'] == 'fleckenprobe':
             # `+zeug kerze bild=kerze farbe=B23A2E sorte=wachs` mit `# Rote Kerze`, darunter, was man beim ersten Mal darüber sagt.
             # `+fleck boden grund=holz teile=kerze:getropft,dose:gerieben` mit `# Fußboden`, darunter, was dasteht, wenn der eigene Fleck genauso aussieht.
@@ -1750,6 +1765,11 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'papagei':
+        if not 2 <= len(szene.get('stimmen', ())) <= 6 or any(not 1 <= len(r['stimmen']) <= 3 for r in szene['runden']):
+            raise Fehler(f'Zeile {b.nr}: `papagei` braucht zwei bis sechs `+stimme`, in jeder Runde eine bis drei')
+        if ohne := [x['id'] for x in szene['stimmen'] if not x['ding'] or not x.get('satz')]:
+            raise Fehler(f'Zeile {b.nr}: Bei `+stimme` fehlt `ding=` oder der Satz: {", ".join(ohne)}')
     if szene['handgriff'] == 'fleckenprobe':
         zeug, arten = [x['id'] for x in szene.get('zeug', ())], ('getropft', 'gerieben', 'gedrueckt')
         if not 2 <= len(zeug) <= 6 or not 1 <= len(szene.get('flecken', ())) <= 4:

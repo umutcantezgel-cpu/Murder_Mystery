@@ -43574,6 +43574,66 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: Ein Papagei redet mit mehreren Stimmen durcheinander
+  ///
+  /// In de, this message translates to:
+  /// **'Fang seine Wörter. Wen macht er nach?'**
+  String get handgriff_papagei_auftrag;
+
+  /// Erste Hilfe: ein Stück Zucker aus der Schale zum Schnabel ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Er schielt nach dem Zucker. Halte ihm ein Stück hin.'**
+  String get handgriff_papagei_zucker;
+
+  /// Vor jeder weiteren Runde: wieder Zucker geben
+  ///
+  /// In de, this message translates to:
+  /// **'Er hat noch mehr auf Lager. Noch ein Stück Zucker?'**
+  String get handgriff_papagei_mehr;
+
+  /// Während er redet: Wortfedern derselben Farbe und desselben Musters in der richtigen Reihenfolge antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Gleiche Federn, gleiche Stimme. Fang ihren Satz der Reihe nach.'**
+  String get handgriff_papagei_fangen;
+
+  /// Der Satz ist fertig: jetzt die Federn dem richtigen Ding zuordnen
+  ///
+  /// In de, this message translates to:
+  /// **'Wer redet so? Nimm die Federn von der Schnur.'**
+  String get handgriff_papagei_dinge;
+
+  /// Die Federn einer Stimme sind in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt zu dem Ding, das zu dieser Stimme gehört.'**
+  String get handgriff_papagei_wohin;
+
+  /// Die Feder gehört zum Satz, ist aber noch nicht an der Reihe
+  ///
+  /// In de, this message translates to:
+  /// **'Dieselbe Stimme. Aber da fehlt noch ein Wort davor.'**
+  String get handgriff_papagei_frueh;
+
+  /// Ein Wort, das der Papagei von sich aus sagt, etwa Zucker
+  ///
+  /// In de, this message translates to:
+  /// **'Das war er selbst. Das zählt nicht.'**
+  String get handgriff_papagei_eigen;
+
+  /// Die Stimme gehört nicht zu diesem Ding
+  ///
+  /// In de, this message translates to:
+  /// **'Er schüttelt den Kopf. So redet da niemand.'**
+  String get handgriff_papagei_falsch;
+
+  /// Die Stimme gehört zu diesem Ding
+  ///
+  /// In de, this message translates to:
+  /// **'Er nickt. Das ist die Stimme.'**
+  String get handgriff_papagei_richtig;
+
   /// Auftrag: eine Tonspur unter die Erinnerung schieben, gleiche Geräusche heben sich auf
   ///
   /// In de, this message translates to:
