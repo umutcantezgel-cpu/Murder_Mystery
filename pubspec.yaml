@@ -147,6 +147,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/butler/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/einsaetze/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/elstern/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/elstern_zeugen/
@@ -491,8 +493,14 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/zartbitter_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zeitung_krimi/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/zeitung_roman/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/zeitung_roman2/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden_01/
+      platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_02/
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/abendfrieden_03/

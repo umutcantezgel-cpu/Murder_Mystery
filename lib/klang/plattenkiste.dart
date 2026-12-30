@@ -131,6 +131,8 @@ const platten = [
   Platte('klebeband_viereck', 'Ein Viereck aus Klebeband', Color(0xFFD9D3C2), kapitel: 'sendeschluss_09', rueckseite: 'Leere Bügel', rueckstueck: 'leere_buegel', zugabe: 'Suppe um eins', zugabestueck: 'suppe_um_eins'),
   Platte('keine_glocke', 'Keine Glocke', Color(0xFFC7B65A), kapitel: 'abendfrieden_09', rueckseite: 'Himmelblau', rueckstueck: 'himmelblau', zugabe: 'Sonntag am Lehmofen', zugabestueck: 'lehmofen'),
   Platte('vanille', 'Vanille', Color(0xFFE6D3A3), kapitel: 'siegel_09', rueckseite: 'Einmal in der Minute', rueckstueck: 'einmal_je_minute', zugabe: 'Zwei Dörfer weiter', zugabestueck: 'zwei_doerfer'),
+  Platte('ball_vertretung', 'Exzellenz von Vertretung', Color(0xFFE9B44C), kapitel: 'maskenball_01', rueckseite: 'Vier Dutzend Kerzen', rueckstueck: 'ball_furlana', zugabe: 'Zwanzig Striche', zugabestueck: 'ball_striche'),
+  Platte('ball_statuen', 'Wer sich rührt, ist raus', Color(0xFF7FB7BE), kapitel: 'maskenball_03'),
   Platte('geschichte', 'Die andere Hälfte', Color(0xFFB7A58C), kapitel: 'geschichte_01', rueckseite: 'Fünf Dienstbücher', rueckstueck: 'archiv', zugabe: 'Kopf über Papier', zugabestueck: 'raetsel'),
   Platte('geschichte_auftakt', 'Fünf Laternen', Color(0xFF7C8FA6), kapitel: 'geschichte_01'),
   Platte('kontor', 'Wir schneiden nur', Color(0xFF6B7F8C), kapitel: 'geschichte_03', rueckseite: 'Das ganze Blatt', rueckstueck: 'gestaendnis'),

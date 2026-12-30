@@ -123,6 +123,10 @@ LISTEN = {1: [
     ('vanille', 'Vanille', None),
     ('einmal_je_minute', 'Einmal in der Minute', None),
     ('zwei_doerfer', 'Zwei Dörfer weiter', None),
+    ('ball_vertretung', 'Exzellenz von Vertretung', None),
+    ('ball_furlana', 'Vier Dutzend Kerzen', None),
+    ('ball_striche', 'Zwanzig Striche', None),
+    ('ball_statuen', 'Wer sich rührt, ist raus', None),
 ]}
 AUFTAKT, AUSKLANG = 5.0, 14.0
 

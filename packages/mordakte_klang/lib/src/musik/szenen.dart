@@ -42,6 +42,7 @@ part 'szenen_haeuser.dart';
 part 'szenen_erzaehlt.dart';
 part 'szenen_funkhaus.dart';
 part 'szenen_kammern.dart';
+part 'szenen_kanal.dart';
 part 'szenen_vorher.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
@@ -1143,6 +1144,12 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_mausschlaeft': (_mausschlaeft, -26),
   'szene_handabdruecke': (_handabdruecke, -27),
   'szene_schornsteinleer': (_schornsteinleer, -28),
+  'szene_uhrdurchwand': (_uhrdurchwand, -28),
+  'szene_dreimuenzen': (_dreimuenzen, -28),
+  'szene_rudertfort': (_rudertfort, -27),
+  'szene_taureisst': (_taureisst, -27),
+  'szene_ohnelenker': (_ohnelenker, -26),
+  'szene_entevorfahrt': (_entevorfahrt, -28),
 };
 
 int _n(double s) => (s * musikRate).round();

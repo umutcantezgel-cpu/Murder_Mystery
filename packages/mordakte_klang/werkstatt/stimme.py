@@ -1843,6 +1843,8 @@ HERKUNFT = {
     'hafen': 'highpass=f=300,lowpass=f=3500,equalizer=f=1250:t=q:w=0.9:g=4,acompressor=threshold=-26dB:ratio=4:attack=4:release=110:makeup=3,asoftclip=type=tanh,aecho=0.85:0.8:190|410|730:0.26|0.15|0.07',
     # Durch einen Spalt im Fels: dahinter ein Gang, der alles noch einmal sagt.
     'fels': 'highpass=f=95,lowpass=f=2900:p=1,equalizer=f=320:t=q:w=1:g=3,equalizer=f=2100:t=q:w=1:g=2,aecho=0.85:0.72:43|97|171|293:0.26|0.2|0.13|0.07',
+    # Dauerschnupfen: Die Nase ist zu, das Helle fehlt, der Rest sitzt in der Stirn.
+    'schnupfen': 'highpass=f=110,equalizer=f=320:t=q:w=1:g=5,equalizer=f=1050:t=q:w=1:g=-8,equalizer=f=2300:t=q:w=1.4:g=2,lowpass=f=3600:p=2',
     # Ein Papagei, der jemanden nachmacht: Man erkennt, wen, und man erkennt, dass er es nicht ist.
     'papagei': 'tremolo=f=34:d=0.4,highpass=f=480,equalizer=f=1900:t=q:w=1:g=7,equalizer=f=3500:t=q:w=1.4:g=6,acompressor=threshold=-24dB:ratio=5:attack=3:release=70:makeup=3,asoftclip=type=tanh',
 }
