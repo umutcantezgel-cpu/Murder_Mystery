@@ -130,7 +130,7 @@ vier Schilder über der Reihe springen direkt zu ihrem Teil:
   Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Kurbel und Klavier**, **Auf
   Sendung**, **Ohrenzeuge**, **Die Elstern**, **Blinde Passagiere**, das **Puppenhaus**, das **Rätselkabinett** und **Hotel
   Sonderbar** (Abschnitt 3.3).
-- **Partyspiele**: **Die Stammrunde**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
+- **Partyspiele**: **Die Stammrunde**, **Vogelfrei**, **Gesucht!**, **Maulwurf im Haus**, **Das Haus Unruh**, **Der bunte Abend**, **Das Gerücht**, **Das
   falsche Alibi** und **Der Augenzeuge** (Abschnitt 3.3).
 
 Zu viel Auswahl? **Was spielen wir?** führt an die **Abendkasse**. Kassandra Knips fragt, wie viele ihr seid, wie lange ihr
@@ -353,6 +353,20 @@ jeder Übergabe hängt etwas Neues daran.
 - **Was wir vorhaben:** 24 Dinge, die ihr zusammen schaffen könnt. Jedes bringt etwas ins Zimmer.
 - **Wer dazugehört:** Unter jedem Gesicht hängen Türschilder, zum Beispiel für die beste Spürnase. Sie wandern weiter.
 - **Etwas anderes gespielt:** Auch Spiele aus dem eigenen Schrank kommen ins Buch.
+
+**Vogelfrei:** Eine Person ist die Elster und fährt heimlich durch Europa, alle anderen suchen sie auf derselben Karte. Für
+zwei bis sechs Leute, an einem Gerät oder jeder am eigenen, und allein auf beiden Seiten.
+
+- **Nachts** tippt die Elster auf eine Stadt an ihrer Strecke. Liegt dort etwas aus, nimmt sie es mit. Mit einer
+  Nachtzugkarte kommt sie zwei Strecken weit.
+- **Morgens** steht in der Zeitung, was fehlt. **Tagsüber** fährt jede Figur der Bahnpolizei eine Strecke weiter und hört, ob
+  die Elster dort war und wie lange das her ist.
+- Beide Seiten haben ein paar Kniffe: Verkleidung und Brieftaube, Dackel und Telegramm. Vor jeder Nacht steht fest, wie das
+  Wetter wird.
+- Das **Notizbuch** zeigt, in welchen Städten sie noch sein kann. Wer lieber selbst denkt, spielt ohne.
+- Am Ende läuft ein Film: So war es wirklich.
+- **Winterabende** erzählen in zwölf Partien eine Geschichte aus einem eingeschneiten Bahnhof, und jeden Tag gibt es ein neues
+  **Brett des Tages**.
 
 **Maulwurf im Haus:** Das große Spiel für fünf bis zwölf Leute, an einem Gerät oder jeder am eigenen. Alle erfahren
 heimlich, wer sie sind: Die meisten halten zur Laterne, mindestens zwei graben für die Gegenseite. Fünf Aufträge stehen für

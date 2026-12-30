@@ -1,0 +1,92 @@
+# Zwölf Winterabende im eingeschneiten Bahnhof. [Seite Schläue Nächte Stücke Karten Kniffe Entwischen Wetter Figuren], dann Texte.
+# Seite: wen man selbst spielt. Deutsch | Englisch
+
+[polizei 0 12 4 3 1 0 0 lok,schranke,telegraf]
+titel: Eingeschneit | Snowed in
+wer: Emil Blatt | Emile Page
+vor: Am Pass liegt der Schnee so hoch wie die Lokomotive. Der Zug bleibt im Bahnhof Zwischenhalt stehen, und niemand weiß, wie lange. Im Wartesaal sitzen sechs Leute von der Bahnpolizei, eine ältere Dame mit einem sehr schweren Koffer und du. Barbara Riegel findet im Fundbüro ein altes Brettspiel: ganz Europa, sechs kleine Eisenbahner und ein Vogel in Schwarz und Weiß. Emil nimmt sich sofort den Vogel. „Fangt mich doch“, sagt Emil. | On the pass the snow lies as high as the engine. The train stops at a station called Halfway Halt, and nobody knows for how long. In the waiting room sit six people from the railway police, an elderly lady with a very heavy suitcase, and you. In the lost property office Barbara Bolt finds an old board game. There is all of Europe, six little railway people and one bird in black and white. Emile takes the bird at once. “Catch me if you can,” says Emile.
+gut: Emil stellt den Vogel zurück in die Schachtel und verlangt eine Revanche. Draußen schneit es weiter. | Emile puts the bird back in the box and demands a rematch. Outside it goes on snowing.
+schlecht: Emil lässt den Vogel dreimal um die Lampe fliegen. Draußen schneit es weiter. | Emile flies the bird around the lamp three times. Outside it goes on snowing.
+
+[elster 0 13 3 5 2 1 0 lok,dackel,blatt]
+titel: Der Vogel und du | You and the bird
+wer: Ruben Dampf | Reuben Steam
+vor: Heute wandert der Vogel zu dir. Ruben Dampf rückt den Stuhl näher an den Ofen und stellt drei Figuren auf die Karte. „Als Elster ist man nie dort, wo es gerade in der Zeitung steht“, sagt die ältere Dame, ohne von ihrem Strickzeug aufzusehen. Sie heißt Federlein, und mehr hat sie bisher nicht gesagt. | Today the bird comes to you. Reuben Steam moves his chair closer to the stove and puts three figures on the map. “A magpie is never where the newspaper says she is,” says the elderly lady, without looking up from her knitting. Her name is Featherly, and that is all she has said so far.
+gut: „Nicht schlecht“, sagt Frau Federlein. Es klingt, als verstünde sie etwas davon. | “Not bad,” says Mrs. Featherly. It sounds as if she knows a thing or two about it.
+schlecht: „Das wird schon“, sagt Frau Federlein und zählt ihre Maschen. | “You will get there,” says Mrs. Featherly, and counts her stitches.
+
+[polizei 1 13 4 5 2 1 1 schranke,dackel,fernrohr]
+titel: Frau Federlein spielt mit | Mrs. Featherly joins in
+wer: Frau Federlein | Mrs. Featherly
+vor: Frau Federlein hat dieses Spiel noch nie gesehen, sagt sie. Sie hält den Vogel mit zwei Fingern wie eine Teetasse und fragt, ob man wirklich alles mitnehmen dürfe, was glänzt. Barbara erklärt ihr dreimal die Regeln. Ab heute gilt auch das Wetter: Bei Sturm fährt kein Schiff, bei Schnee manche Bahn nicht. | Mrs. Featherly has never seen this game before, she says. She holds the bird with two fingers, like a teacup, and asks whether one may really take everything that shines. Barbara explains the rules to her three times. From today the weather counts as well: in a storm no ship sails, in the snow some trains stand still.
+gut: „Ach, so geht das“, sagt Frau Federlein. Sie lächelt, als hätte sie sich das anders gedacht. | “Oh, that is how it works,” says Mrs. Featherly. She smiles as if she had thought it out differently.
+schlecht: „Anfängerglück“, sagt Frau Federlein und legt den Vogel sehr behutsam in die Schachtel. | “Beginner's luck,” says Mrs. Featherly, and lays the bird very gently in the box.
+
+[elster 1 14 4 6 3 1 1 telegraf,dackel,lok]
+titel: Knödel vor dem Koffer | Dumpling and the suitcase
+wer: Ottilie Fährte | Ottilie Track
+vor: Seit zwei Tagen sitzt der Dackel vor Frau Federleins Koffer und wedelt. „Da ist Wurst drin“, sagt Ottilie Fährte. „Da ist Wolle drin“, sagt Frau Federlein. Ottilie glaubt lieber dem Hund. Heute Abend führt sie die Polizei, und Knödel darf auf dem Brett mitlaufen. | For two days the dachshund has been sitting in front of Mrs. Featherly's suitcase, wagging. “There is sausage in there,” says Ottilie Track. “There is wool in there,” says Mrs. Featherly. Ottilie would rather believe the dog. Tonight she leads the police, and Dumpling may walk across the board.
+gut: Knödel hat sich verlaufen und schläft auf Portugal ein. | Dumpling has lost the way and falls asleep on Portugal.
+schlecht: Knödel bekommt eine Scheibe Wurst. Sie war nicht aus dem Koffer. | Dumpling gets a slice of sausage. It did not come from the suitcase.
+
+[polizei 1 14 4 4 3 1 1 telegraf,fernrohr,blatt]
+titel: Die Glocke ohne Klöppel | The bell without a clapper
+wer: Luise Glas | Louise Glass
+vor: Am Morgen will der Bahnhofsvorsteher zum Frühstück läuten, und es bleibt still. In der Glocke fehlt der Klöppel. „Eingefroren und abgefallen“, meint Luise Glas und sucht mit dem Fernrohr den Schnee ab. Dann setzt sie sich an den Tisch, und du bekommst die Eisenbahner. | In the morning the stationmaster wants to ring for breakfast, and there is silence. The clapper is missing from the bell. “Frozen and fallen off,” says Louise Glass, and searches the snow with her telescope. Then she sits down at the table, and you get the railway people.
+gut: Luise putzt ihr Fernrohr. Den Klöppel hat sie nicht gefunden. | Louise polishes her telescope. She has not found the clapper.
+schlecht: „Man muss eben hinsehen“, sagt Luise. Den Klöppel hat sie nicht gefunden. | “One simply has to look,” says Louise. She has not found the clapper.
+
+[elster 1 14 4 6 3 1 1 schranke,telegraf,fernrohr,dackel]
+titel: Ein halbes Telegramm | Half a telegram
+wer: Kasimir Funk | Casimir Spark
+vor: Der Telegraf tickt zum ersten Mal seit Tagen. „Achtung an alle Bahnhöfe“, liest Kasimir vor. „Gesucht wird eine Dame mit“, und dann ist der Papierstreifen zu Ende. Alle sehen sich um. Es gibt vier Damen im Wartesaal, und der Dackel zählt nicht. Kasimir stellt heute vier Figuren auf. | The telegraph ticks for the first time in days. “Attention all stations,” Casimir reads aloud. “Wanted, a lady with,” and then the paper strip runs out. Everybody looks around. There are four ladies in the waiting room, and the dachshund does not count. Tonight Casimir puts up four figures.
+gut: Kasimir legt eine neue Papierrolle ein. Der Telegraf schweigt. | Casimir puts in a new roll of paper. The telegraph is silent.
+schlecht: „Dame mit Hut“, rät Kasimir. „Dame mit Schirm.“ Niemand rät Koffer. | “Lady with a hat,” Casimir guesses. “Lady with an umbrella.” Nobody guesses suitcase.
+
+[polizei 2 14 4 7 3 1 1 lok,dackel,blatt]
+titel: Wo das Fenster klemmt | Where the window sticks
+wer: Frau Federlein | Mrs. Featherly
+vor: Frau Federlein war schon überall. Sie weiß, in welchem Museum das Fenster klemmt und welcher Nachtportier um drei Uhr Klavier übt. „Man kommt herum“, sagt sie und stellt den Vogel ungefragt vor sich hin. Den ganzen Tag hat sie ein rotes Bahnhofsschild bewundert. Jetzt ist die Wand dort leer. | Mrs. Featherly has been everywhere. She knows in which museum the window sticks and which night porter practises the piano at three in the morning. “One gets about,” she says, and puts the bird in front of herself without being asked. All day long she has been admiring a red station sign. Now the wall there is empty.
+gut: „Sie haben ein gutes Auge“, sagt Frau Federlein. „Schade eigentlich.“ | “You have a good eye,” says Mrs. Featherly. “A pity, really.”
+schlecht: „Man muss die Leute grüßen, dann sehen sie nicht hin“, sagt Frau Federlein. | “You must say good evening to people, then they do not look,” says Mrs. Featherly.
+
+[elster 2 14 4 7 3 1 1 lok,schranke,fernrohr]
+titel: Ein Rat unter Reisenden | Advice between travellers
+wer: Ruben Dampf | Reuben Steam
+vor: Beim Abwasch steht Frau Federlein plötzlich neben dir. „Nie gleich dorthin, wo es glänzt“, flüstert sie. „Immer erst eine Stadt daneben, und dann warten, bis alle woanders sind.“ Dann trocknet sie einen Löffel ab, betrachtet ihn lange und legt ihn zurück. Ruben spielt heute mit frischem Dampf. | While you are washing up, Mrs. Featherly is suddenly standing beside you. “Never go straight to where it shines,” she whispers. “Always one city next to it first, and then wait until they are all somewhere else.” Then she dries a spoon, looks at it for a long time and puts it back. Tonight Reuben plays with a full head of steam.
+gut: Frau Federlein klatscht als Einzige. Dann fragt sie, was heute im Fundbüro liegt. | Mrs. Featherly is the only one who claps. Then she asks what is in the lost property office today.
+schlecht: „Sie waren zu ehrlich“, sagt Frau Federlein. Es klingt nicht wie ein Vorwurf. | “You were too honest,” says Mrs. Featherly. It does not sound like a reproach.
+
+[polizei 2 15 4 5 4 1 1 schranke,telegraf,dackel,blatt]
+titel: Alles wird gezählt | Everything is counted
+wer: Barbara Riegel | Barbara Bolt
+vor: Jetzt fehlt auch die Laterne vom zweiten Gleis. Barbara Riegel stellt einen Stuhl vor die Tür und zählt: siebzehn Löffel, vier Kissen, eine Bahnhofsuhr, alles da. Niemand verlässt den Wartesaal, das ginge bei dem Schnee auch gar nicht. „Wer so etwas nimmt, baut wohl selbst einen Bahnhof“, brummt der Vorsteher. Frau Federlein verliert eine Masche. | Now the lantern from platform two is missing as well. Barbara Bolt puts a chair in front of the door and counts: seventeen spoons, four cushions, one station clock, all present. Nobody leaves the waiting room, which would not be possible in this snow anyway. “Whoever takes such things must be building a station of their own,” grumbles the stationmaster. Mrs. Featherly drops a stitch.
+gut: Barbara zählt noch einmal nach. Jetzt sind es achtzehn Löffel. | Barbara counts again. Now there are eighteen spoons.
+schlecht: Barbara hat gewonnen und trotzdem schlechte Laune. Die Laterne ist nicht unter dem Tisch. | Barbara has won and is still in a bad mood. The lantern is not under the table.
+
+[elster 2 14 4 6 4 1 1 telegraf,dackel,blatt,fernrohr]
+titel: Knödel bekommt einen Schal | Dumpling gets a scarf
+wer: Ottilie Fährte | Ottilie Track
+vor: Frau Federlein ist mit dem Stricken fertig. Es ist ein Schal, sehr lang und sehr schmal, und er passt genau einem Dackel. Knödel weicht ihr nicht mehr von der Seite. „Bestochen“, sagt Ottilie. „Gewärmt“, sagt Frau Federlein. Auf dem Brett schnuppert der Hund heute noch für die Polizei. | Mrs. Featherly has finished her knitting. It is a scarf, very long and very narrow, and it fits a dachshund exactly. Dumpling will not leave her side. “Bribed,” says Ottilie. “Warmed,” says Mrs. Featherly. On the board the dog still sniffs for the police tonight.
+gut: Knödel schläft auf dem Koffer. Niemand traut sich, ihn zu wecken. | Dumpling is asleep on the suitcase. Nobody dares to wake the dog.
+schlecht: Knödel schläft auf dem Koffer. Darin tickt es leise, wenn man genau hinhört. | Dumpling is asleep on the suitcase. Something in there ticks quietly, if you listen closely.
+
+[elster 3 14 4 12 4 2 1 lok,schranke,telegraf,dackel,fernrohr]
+titel: Fünf gegen eine | Five against one
+wer: Die ganze Bahnpolizei | The whole railway police
+vor: Der Telegraf tickt wieder. „Der Schneepflug kommt morgen früh stop“, liest Kasimir. Es ist der vorletzte Abend, und die Bahnpolizei will es jetzt wissen. Fünf Figuren stehen auf der Karte, und alle fünf Leute reden zugleich. Frau Federlein schiebt dir den Vogel hin. „Zeigen Sie es ihnen“, sagt sie. | The telegraph ticks again. “Snow plough arrives tomorrow morning stop,” reads Casimir. It is the last evening but one, and the railway police mean business now. Five figures stand on the map, and all five people talk at once. Mrs. Featherly pushes the bird across to you. “Show them,” she says.
+gut: Es ist sehr still im Wartesaal. Dann klopft einer nach dem anderen auf den Tisch. | It is very quiet in the waiting room. Then one after the other they knock on the table.
+schlecht: Fünf gegen eine ist keine Kunst, findet Frau Federlein, und niemand widerspricht. | Five against one is no great feat, says Mrs. Featherly, and nobody disagrees.
+
+[polizei 3 15 4 8 4 1 1 lok,schranke,dackel,blatt]
+titel: Der letzte Abend | The last evening
+wer: Frau Federlein | Mrs. Featherly
+vor: Weit unten im Tal sieht man schon das Licht vom Schneepflug. Der Koffer steht gepackt an der Tür. „Eine Partie noch“, sagt Frau Federlein, „und diesmal spiele ich richtig.“ Sie setzt den Vogel auf die Karte, ohne hinzusehen. Alle ziehen ihre Stühle heran. | Far down in the valley you can already see the light of the snow plough. The suitcase stands packed by the door. “One more game,” says Mrs. Featherly, “and this time I shall play properly.” She puts the bird on the map without looking. Everybody pulls up a chair.
+gut: „Das ist seit vielen Jahren niemandem gelungen“, sagt Frau Federlein und gibt dir die Hand. Es ist spät geworden. | “You are the first in many years,” says Mrs. Featherly, and shakes your hand. It has grown late.
+schlecht: „Es war mir ein Vergnügen“, sagt Frau Federlein und gibt dir die Hand. Es ist spät geworden. | “It was a pleasure,” says Mrs. Featherly, and shakes your hand. It has grown late.
+
+# Der Morgen danach kommt nach dem zwölften Abend, einmal.
+[morgen]
+titel: Der Morgen danach | The morning after
+text: Am Morgen fährt der erste Zug, und niemand hat Frau Federlein einsteigen sehen. Ihr Stuhl ist leer, die Decke gefaltet, das Kissen aufgeschüttelt. In der Schachtel liegen die Karte und sechs kleine Eisenbahner. Der Vogel fehlt. An seiner Stelle steckt ein Zettel: „Geliehen, nicht gestohlen. Sie spielen sehr gut. Revanche im nächsten Winter. H. E.“ | In the morning the first train runs, and nobody has seen Mrs. Featherly get on. Her chair is empty, the blanket folded, the cushion plumped up. In the box lie the map and six little railway people. The bird is missing. In its place there is a note: “Borrowed, not stolen. You play very well. Rematch next winter. H. M.”
+text: Kasimir hält den Rest des Telegramms in der Hand. „Gesucht wird eine Dame mit sehr guten Manieren“, liest er. Draußen steht Knödel im Schnee, mit einem langen Schal um den Hals, und bellt dem Zug hinterher. Es klingt wie ein Gruß. | Casimir is holding the rest of the telegram. “Wanted, a lady with very good manners,” he reads. Outside Dumpling stands in the snow, a long scarf around the neck, and barks after the train. It sounds like a goodbye.

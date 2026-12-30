@@ -33,6 +33,10 @@ const Map<String, Klangbild> spielKlang = {
   elsternImZug: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_zug', pausen: true),
   elsternAufDemSchiff: Klangbild(musik: 'spiel_elstern_abteil', pegel: 0.45, atmosphaere: 'atmo_dampfer', pausen: true),
   elsternAmGleis: Klangbild(musik: 'spiel_elstern', zweispurig: true, pegel: 0.55, spannung: 0.7, atmosphaere: 'atmo_bahnsteig'),
+  '/vogelfrei': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
+  '/vogelfrei/runde': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
+  vogelAmBrett: Klangbild(musik: 'spiel_jagd', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
+  vogelImWartesaal: Klangbild(musik: 'spiel_runde', pegel: 0.45, atmosphaere: 'atmo_schneezug', pausen: true),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -85,6 +89,9 @@ const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:st
 
 /// „Die Elstern“: unterwegs in einer Stadt, im Zug, auf dem Schiff und am Gleis, wo es auf Minuten ankommt.
 const elsternInDerStadt = 'elstern:stadt', elsternImZug = 'elstern:zug', elsternAufDemSchiff = 'elstern:schiff', elsternAmGleis = 'elstern:gleis';
+
+/// „Vogelfrei“: am Brett (die zweite Spur wächst mit jeder Nacht) und im eingeschneiten Wartesaal.
+const vogelAmBrett = 'vogelfrei:brett', vogelImWartesaal = 'vogelfrei:wartesaal';
 
 const _puppenhaus = Klangbild(musik: 'spiel_puppenhaus', pegel: 0.75, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2', 'raetsel_3']);
 const _alibi = Klangbild(musik: 'spiel_alibi', pegel: 0.6, atmosphaere: null);
