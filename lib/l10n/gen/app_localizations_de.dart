@@ -29140,6 +29140,258 @@ class LDe extends L {
       'Die Tür geht auf. Die Tür geht zu. Das war es nicht.';
 
   @override
+  String get saal_mitspielen => 'Mitspielen';
+
+  @override
+  String get saal_kamera =>
+      'Mit der Handykamera auf das Quadrat zielen oder den Code eingeben';
+
+  @override
+  String get saal_unter => 'Hier steht die Bühne. Eure Handys sind die Hände.';
+
+  @override
+  String get saal_niemand => 'Noch ist die erste Reihe leer.';
+
+  @override
+  String saal_stellt_ein(String name) {
+    return '$name stellt am Handy alles ein und zieht dann den Vorhang auf.';
+  }
+
+  @override
+  String get saal_weiter =>
+      'Tippt alle einmal auf euer Handy, dann geht es weiter.';
+
+  @override
+  String get saal_vonuns_text =>
+      'Tippt auf eurem Handy auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.';
+
+  @override
+  String get saal_blick => 'Blick zur Bühne';
+
+  @override
+  String saal_platz(int platz) {
+    return 'Platz $platz';
+  }
+
+  @override
+  String saal_dazu(int punkte) {
+    return '+$punkte';
+  }
+
+  @override
+  String get saal_gleich => 'Gleich steht es auf der Bühne.';
+
+  @override
+  String saal_noch_leute(int fehlen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fehlen,
+      locale: localeName,
+      other: 'Noch $fehlen Leute fehlen, dann kann es losgehen.',
+      one: 'Eine Person fehlt noch, dann kann es losgehen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saal_gesucht_fach(String name) {
+    return '$name sucht am Handy eine Schublade aus. Alle anderen lesen ihre Vorschrift.';
+  }
+
+  @override
+  String saal_gesucht_ohren(String name) {
+    return 'Alle anderen sehen das Wort auf dem Handy und beschreiben es. $name spitzt die Ohren.';
+  }
+
+  @override
+  String saal_gesucht_augen(String name) {
+    return 'Alle anderen sehen das Wort auf dem Handy und spielen es vor. $name schaut genau hin.';
+  }
+
+  @override
+  String get saal_erraten => 'erraten';
+
+  @override
+  String get saal_hotel_letzte =>
+      'Alle Fragen sind gestellt. Sucht am Handy die richtige Erklärung aus.';
+
+  @override
+  String get saal_zeuge_bauen =>
+      'Alle anderen setzen das Gesicht am Handy zusammen.';
+
+  @override
+  String get saal_geruecht_malen => 'Alle zeichnen';
+
+  @override
+  String get saal_geruecht_malen_text =>
+      'Auf jedem Zettel steht ein anderer Satz. Schaut nicht bei den anderen.';
+
+  @override
+  String get saal_geruecht_raten => 'Alle raten';
+
+  @override
+  String get saal_geruecht_raten_text =>
+      'Die Zettel sind eins weiter. Was ist auf der Zeichnung zu sehen?';
+
+  @override
+  String get saal_geruecht_wahl =>
+      'Welche Zeichnung kommt auf die Titelseite? Stimmt am Handy ab.';
+
+  @override
+  String saal_wette_wunsch(String name) {
+    return '$name sucht am Handy eine Schublade aus. Alle anderen dürfen sich etwas wünschen.';
+  }
+
+  @override
+  String get saal_unruh_los => 'Der Schrank geht auf, wenn ihr redet';
+
+  @override
+  String get saal_unruh_wette => 'Zwei Schränke, zwei Mannschaften';
+
+  @override
+  String get saal_unruh_vorher =>
+      'Eine Person sieht am Handy den Schrank, alle anderen das Handbuch. Tippt auf „Ich bin bereit“.';
+
+  @override
+  String get saal_unruh_redet =>
+      'Beschreibt euch, was ihr seht. Den Bildschirm der anderen schaut ihr nicht an.';
+
+  @override
+  String saal_unruh_sieg(String mannschaft) {
+    return '$mannschaft waren schneller';
+  }
+
+  @override
+  String get saal_alibi_karten =>
+      'Lest eure Karte am Handy. Eine Person hat das falsche Alibi. Verratet nichts.';
+
+  @override
+  String saal_alibi_antworte(String name) {
+    return '$name antwortet laut. Alle anderen hören genau hin.';
+  }
+
+  @override
+  String saal_alibi_macht(String name) {
+    return '$name macht es vor. Alle anderen schauen genau hin.';
+  }
+
+  @override
+  String get saal_alibi_strich =>
+      'Ein einziger Strich am Handy, dann ist die nächste Person dran.';
+
+  @override
+  String get saal_alibi_stimmt =>
+      'Wer erzählt Unsinn? Redet darüber und stimmt am Handy ab.';
+
+  @override
+  String get saal_titel => 'Große Bühne';
+
+  @override
+  String get saal_marke => 'Für den Fernseher und den PC';
+
+  @override
+  String get saal_worum =>
+      'Ein großer Bildschirm zeigt das Spiel, eure Handys sind die Hände.';
+
+  @override
+  String get saal_1 =>
+      'Öffne diese Seite auf dem Bildschirm, den alle sehen, und bau die Bühne auf.';
+
+  @override
+  String get saal_2 =>
+      'Alle zielen mit der Handykamera auf das Quadrat. Eine Anmeldung braucht niemand.';
+
+  @override
+  String get saal_3 =>
+      'Tippt am Handy auf ein Spiel, dann geht oben der Vorhang auf.';
+
+  @override
+  String saal_adresse(String adresse) {
+    return 'Am Fernseher oder PC im Browser: $adresse';
+  }
+
+  @override
+  String get saal_aufbauen => 'Bühne aufbauen';
+
+  @override
+  String get saal_dazukommen => 'Als Bühne zu einer Runde';
+
+  @override
+  String get saal_dazukommen_text =>
+      'Jemand hat am Handy schon eine Runde offen? Dann gib hier den Code ein.';
+
+  @override
+  String get saal_schon =>
+      'Dieses Gerät spielt schon in einer Runde mit. Eine Bühne spielt nicht, sie zeigt nur.';
+
+  @override
+  String get saal_zur_runde => 'Zurück zur Runde';
+
+  @override
+  String get saal_wuensche =>
+      'Tippt am Handy auf ein Spiel, dann geht der Vorhang auf.';
+
+  @override
+  String saal_sucht(String name) {
+    return '$name sucht am Handy aus, was gespielt wird.';
+  }
+
+  @override
+  String get saal_nur_handys =>
+      'Das spielt ihr ganz auf euren Handys. Danach geht es hier weiter.';
+
+  @override
+  String get saal_gast_text =>
+      'Such dir ein Spiel aus. Auf der Bühne sehen alle, was du möchtest.';
+
+  @override
+  String get saal_vorhang_auf => 'Vorhang auf!';
+
+  @override
+  String get saal_klopft => 'Die Bühne klopft an';
+
+  @override
+  String get saal_klopft_text =>
+      'Lasst sie am Handy herein, dann geht hier das Licht an.';
+
+  @override
+  String saal_dazuholen(String adresse) {
+    return 'Mit Fernseher oder PC wird es größer: Öffne dort $adresse und gib den Code ein.';
+  }
+
+  @override
+  String get saal_haengt => 'Die große Bühne ist mit dabei.';
+
+  @override
+  String saal_zeuge_schaut(String name) {
+    return '$name schaut am Handy aus dem Fenster. Gleich hört ihr, wer dort saß.';
+  }
+
+  @override
+  String get saal_zeile =>
+      'Der Fernseher zeigt die Show, eure Handys spielen mit.';
+
+  @override
+  String get saal_zeigen => 'Auf den großen Bildschirm';
+
+  @override
+  String get saal_am_handy => 'Am Handy mitspielen';
+
+  @override
+  String get saal_handy_text =>
+      'Dein Handy wird die Hand, nicht die Bühne. Öffne auf dem Fernseher oder am PC diese Adresse:';
+
+  @override
+  String get saal_doch_handy => 'Dieses Gerät ist die Bühne';
+
+  @override
+  String get saal_doch_handy_text =>
+      'Das passt, wenn du seinen Bildschirm auf den Fernseher überträgst. Mitspielen kann es dann nicht.';
+
+  @override
+  String get kasse_saal =>
+      'Ein Fernseher oder PC wird zur Bühne, ihr spielt am Handy.';
+
+  @override
   String get umhoeren_titel => 'Hör dich um';
 
   @override

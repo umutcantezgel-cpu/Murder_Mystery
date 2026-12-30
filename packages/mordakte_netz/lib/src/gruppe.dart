@@ -175,6 +175,9 @@ class Gruppe {
 
   bool get gastgeber => _gastgeber;
 
+  /// Wer eröffnet hat, sobald man drin ist.
+  String? get gastgeberId => _gastgeber ? ich : _gastgeberId;
+
   /// Schlüssel des Gastgebers, um dieselbe Runde später wieder zu öffnen.
   Uint8List? get schluessel => _gastgeber ? _schluessel.geheim : null;
 

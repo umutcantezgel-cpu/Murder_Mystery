@@ -16,11 +16,14 @@ import '../spiel.dart' show Treffer;
 import '../teile.dart';
 import '../vorrat.dart';
 
+/// Wie weit das Raten ist: die Uhr, der Einzähler (null, sobald es läuft) und das Wort, das eben fertig wurde.
+typedef Ratestand = ({ValueNotifier<double> rest, int? zaehlt, bool aus, Treffer? blitz});
+
 /// Solange die Uhr läuft: Wer rät, sieht nur Uhr und Treffer, alle anderen sehen das Wort und ihre Vorschrift.
 ///
 /// Jedes Gerät zählt selbst. Wer rät, meldet das Ende; die anderen springen erst ein, wenn das ausbleibt.
 class Ratebuehne extends StatefulWidget {
-  const Ratebuehne({super.key, required this.marke, required this.fach, required this.begriff, required this.treffer, required this.raet, required this.wer, this.vorschrift, required this.sekunden, this.gesperrt = false, required this.onWort, required this.onUm, required this.onRaus});
+  const Ratebuehne({super.key, required this.marke, required this.fach, required this.begriff, required this.treffer, required this.raet, required this.wer, this.vorschrift, required this.sekunden, this.gesperrt = false, this.leise = false, this.saal, required this.onWort, required this.onUm, required this.onRaus});
   final String marke;
   final Fach fach;
 
@@ -40,6 +43,10 @@ class Ratebuehne extends StatefulWidget {
   final bool gesperrt;
   final void Function(int stelle, bool richtig) onWort;
   final VoidCallback onUm, onRaus;
+  final bool leise;
+
+  /// Für die große Bühne: Dort steht das Wort nie, sonst könnte man es ablesen.
+  final Widget Function(BuildContext context, Ratestand stand)? saal;
 
   @override
   State<Ratebuehne> createState() => RatebuehneState();
@@ -59,15 +66,15 @@ class RatebuehneState extends State<Ratebuehne> {
   @override
   void initState() {
     super.initState();
-    Klang.instanz.spiele('ticken', laut: 0.8);
+    _ton('ticken', laut: 0.8);
     _zaehler = Timer.periodic(const Duration(milliseconds: 800), (t) {
       if (_bis > 1) {
-        Klang.instanz.spiele('ticken', laut: 0.8);
+        _ton('ticken', laut: 0.8);
         Haptics.selection();
         return setState(() => _bis--);
       }
       t.cancel();
-      Klang.instanz.spiele('klopfen', laut: 0.8);
+      _ton('klopfen', laut: 0.8);
       Haptics.medium();
       setState(() => _laeuft = true);
       _uhr = Timer.periodic(_takt, _tick);
@@ -79,7 +86,7 @@ class RatebuehneState extends State<Ratebuehne> {
     super.didUpdateWidget(oldWidget);
     if (widget.treffer.length <= oldWidget.treffer.length) return;
     final t = widget.treffer.last;
-    Klang.instanz.spiele(t.richtig ? 'gesucht_richtig' : 'gesucht_weiter');
+    _ton(t.richtig ? 'gesucht_richtig' : 'gesucht_weiter');
     t.richtig ? Haptics.heavy() : Haptics.light();
     _blitz = t;
     _blitzt?.cancel();
@@ -95,6 +102,11 @@ class RatebuehneState extends State<Ratebuehne> {
     super.dispose();
   }
 
+  /// Hängt eine Bühne an der Wand, kommen Ticken und Treffer von dort.
+  void _ton(String was, {double laut = 1}) {
+    if (!widget.leise) Klang.instanz.spiele(was, laut: laut);
+  }
+
   void _tick(Timer t) {
     final vorher = _rest.value.ceil();
     _rest.value = math.max(0, _rest.value - _takt.inMilliseconds / 1000);
@@ -102,14 +114,14 @@ class RatebuehneState extends State<Ratebuehne> {
     if (_rest.value < 0.001) {
       t.cancel();
       setState(() => _aus = true);
-      Klang.instanz.spiele('gesucht_aus');
+      _ton('gesucht_aus');
       Haptics.heavy();
       _um = Timer(widget.raet ? const Duration(milliseconds: 900) : _einspringen, widget.onUm);
       return;
     }
     if (jetzt < vorher) Musikregie.instanz.spieldruck(jetzt > 30 ? 0.4 : 1 - 0.02 * jetzt);
     if (jetzt < vorher && jetzt <= 10) {
-      Klang.instanz.spiele('ticken', laut: jetzt <= 3 ? 1 : 0.7);
+      _ton('ticken', laut: jetzt <= 3 ? 1 : 0.7);
       Haptics.selection();
     }
   }
@@ -135,6 +147,7 @@ class RatebuehneState extends State<Ratebuehne> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.saal case final s?) return SpielMusik(ort: gesuchtAnDerStirn, child: s(context, (rest: _rest, zaehlt: _laeuft ? null : _bis, aus: _aus, blitz: _blitz)));
     final farbe = fachbild(widget.fach.id).farbe, breit = MRahmen.doppelseite(context);
     return SpielMusik(
       ort: gesuchtAnDerStirn,

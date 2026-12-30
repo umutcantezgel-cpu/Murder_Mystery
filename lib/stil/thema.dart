@@ -307,6 +307,18 @@ class AkteStil {
     sigel: 'BA',
   );
 
+  /// Die große Bühne: das Wohnzimmer am Abend, Nussbaum und das warme Licht vom Fernseher.
+  static const grosseBuehne = AkteStil(
+    id: 'grosse_buehne',
+    akzent: Color(0xFFFFC65A),
+    akzentHell: Color(0xFFFFE6AE),
+    hintergrund: Color(0xFF7A3560),
+    nacht: Color(0xFF1A0A17),
+    signal: Color(0xFFD9482F),
+    akzent2: Color(0xFF5DB3A8),
+    sigel: 'GB',
+  );
+
   /// Das Haus Unruh: Pflaumenblau und Messing, wie die Tapete im Flur.
   static const unruh = AkteStil(
     id: 'unruh',
@@ -645,6 +657,7 @@ class AkteStil {
         'vogelfrei' => vogelfrei,
         'butler' => butler,
         'rueckwaerts' => rueckwaerts,
+        'grosse_buehne' => grosseBuehne,
         _ => kerzenmessing,
       };
 

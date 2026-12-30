@@ -27,6 +27,7 @@ import '../../netz/relay_einstellung.dart';
 import '../../party/kopieren.dart';
 import '../../puppenhaus/tage.dart';
 import '../../stil/stil.dart';
+import '../../grosse_buehne/seite.dart';
 import '../bausteine.dart' show WahlZeile;
 import 'ablage.dart';
 import 'partyspiel.dart';
@@ -188,7 +189,8 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
         valueListenable: Ermittlungsrunde.laufend,
-        builder: (context, runde, _) => ListenableBuilder(
+        // Eine Bühne hat ihr eigenes Foyer.
+        builder: (context, runde, _) => runde != null && runde.buehne ? const BuehneSeite() : ListenableBuilder(
           listenable: Listenable.merge([runde]),
           builder: (context, _) {
             final spiel = _spielHier(runde);
@@ -211,7 +213,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
       );
 
   /// Das Partyspiel, um das es gerade geht: was man vorhat, was der Gastgeber aufschlägt, oder was schon läuft.
-  Partyspiel? _spielHier(Ermittlungsrunde? r) => Partyspiel.von(switch (r) { null => widget.ziel, _ when r.gastgeber => _wahl ?? (r.kapitel ?? _ablage?.zuletzt)?.id, _ => r.vorhaben ?? r.kapitel?.id ?? widget.ziel });
+  Partyspiel? _spielHier(Ermittlungsrunde? r) => Partyspiel.von(switch (r) { null => widget.ziel, _ when r.wirtIstBuehne => r.wunsch, _ when r.gastgeber => _wahl ?? (r.kapitel ?? _ablage?.zuletzt)?.id, _ => r.vorhaben ?? r.kapitel?.id ?? widget.ziel });
 
   Widget _hinweis(BuildContext context, String text) => Padding(
         padding: const EdgeInsets.only(bottom: MMass.s20),
@@ -250,10 +252,17 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_fehler ?? (gescheitert ? l.warte_fehler : null) case final e?) _hinweis(context, e),
-          if (!eingeladen && Partyspiel.von(widget.ziel)?.einGeraet != null)
+          if (Partyspiel.von(widget.ziel) case final p? when !eingeladen && (p.einGeraet != null || p.aufBuehne))
             Padding(
               padding: const EdgeInsets.only(bottom: MMass.s20),
-              child: Align(alignment: Alignment.centerLeft, child: MKnopf(key: const ValueKey('ein-geraet'), text: l.reihum_titel, icon: Icons.table_restaurant_rounded, art: MKnopfArt.zweit, onPressed: () => context.go(Partyspiel.von(widget.ziel)!.einGeraet!))),
+              child: Wrap(
+                spacing: MMass.s12,
+                runSpacing: MMass.s12,
+                children: [
+                  if (p.einGeraet case final weg?) MKnopf(key: const ValueKey('ein-geraet'), text: l.reihum_titel, icon: Icons.table_restaurant_rounded, art: MKnopfArt.zweit, onPressed: () => context.go(weg)),
+                  if (p.aufBuehne) MKnopf(key: const ValueKey('auf-die-buehne'), text: l.saal_zeigen, icon: Icons.tv_rounded, art: MKnopfArt.zweit, onPressed: () => unawaited(context.push(Routes.grosseBuehne))),
+                ],
+              ),
             ),
           if (_verbindet) Padding(padding: const EdgeInsets.only(bottom: MMass.s20), child: LinearProgressIndicator(color: f.akzent, backgroundColor: f.flaeche)),
           ExcludeSemantics(child: Text(l.online_name_feld, style: s.marke)),
@@ -415,8 +424,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
         children: [
           for (final gast in r.gruppe.klopfendeJetzt) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: KlopfZettel(runde: r, gast: gast)),
           if (!r.verbunden) _hinweis(context, l.online_fehler_relay),
+          if (r.hatBuehne) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: RundenZettel(text: l.saal_haengt, icon: Icons.tv_rounded)),
           _leute(context, r),
           if (r.mitspieler.isEmpty) Padding(padding: const EdgeInsets.only(top: MMass.s16), child: Text(l.gemeinsam_allein, style: s.text)),
+          if (buehnenAdresse() case final adresse? when !r.hatBuehne) Padding(padding: const EdgeInsets.only(top: MMass.s16), child: Text(l.saal_dazuholen(adresse), style: s.leise)),
           const SizedBox(height: MMass.s32),
           Text(l.gemeinsam_kapitel, style: s.marke),
           const SizedBox(height: MMass.s8),
@@ -503,7 +514,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
       const SizedBox(height: MMass.s4),
       Text(mein == null ? l.treff_lust_text : '${mein.titel(l)}: ${mein.unter(l)}', style: s.leise),
       const SizedBox(height: MMass.s12),
-      Wunschtafel(spiele: Partyspiel.values, leute: leute, da: r.anwesend.length + 1, meins: r.wunsch, onTap: (p) => r.wuensche(r.wunsch == p.id ? null : p.id)),
+      Wunschtafel(spiele: r.wirtIstBuehne ? [for (final p in Partyspiel.values) if (p.aufBuehne) p] : Partyspiel.values, leute: leute, da: r.anwesend.length + 1, meins: r.wunsch, onTap: (p) => r.wuensche(r.wunsch == p.id ? null : p.id)),
     ];
   }
 
@@ -520,12 +531,14 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
         Partyspiel.von(id)?.titel(l);
     final wirt = r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName;
     // Bis der Gastgeber aufschlägt, steht hier, was er in der Hand hat.
-    final gleich = drin && k?.id != r.vorhaben ? name(r.vorhaben) : null, spiel = drin ? _spielHier(r) : Partyspiel.von(widget.ziel);
+    final saal = drin && r.wirtIstBuehne;
+    final gleich = saal ? null : drin && k?.id != r.vorhaben ? name(r.vorhaben) : null, spiel = drin ? _spielHier(r) : Partyspiel.von(widget.ziel);
     final (titel, text) = switch (platz) {
       GruppenPlatz.klopft => (l.gemeinsam_klopft, l.gemeinsam_klopft_text),
       GruppenPlatz.wartet => (l.gemeinsam_wartet, l.gemeinsam_wartet_text),
       GruppenPlatz.abgelehnt => (l.gemeinsam_titel, l.gemeinsam_abgelehnt),
       GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
+      GruppenPlatz.drin when saal => (l.saal_titel, l.saal_gast_text),
       GruppenPlatz.drin when gleich != null => (gleich, l.treff_gleich(wirt, spiel?.unter(l) ?? '').trim()),
       GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(wirt)),
     };
@@ -540,7 +553,8 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
       untertitel: text,
       aktionen: [
         MKnopf(text: drin ? l.gemeinsam_verlassen : l.common_back, art: MKnopfArt.leise, onPressed: _verlassen),
-        if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(name(k.id) ?? ''), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.rundeIn(k.id))),
+        if (saal && spiel != null) MKnopf(key: const ValueKey('vorhang-auf'), text: l.saal_vorhang_auf, icon: spiel.zeichen, onPressed: () => r.schlageAuf(spiel.id))
+        else if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(name(k.id) ?? ''), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.rundeIn(k.id))),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
