@@ -31,7 +31,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'stammrunde': {'bunt_applaus', 'bunt_tusch', 'erfolg', 'kino_klatscht', 'pech', 'regung_stuhl', 'stamm_klatscht', 'stamm_pokal', 'stamm_pokal_steht'},
   'stummfilm': {'bunt_applaus', 'bunt_glueck', 'kino_an', 'kino_brennt', 'kino_klatscht', 'kino_klebt', 'kino_raunt', 'kino_staunt'},
   'unruh': {'ding_buch', 'erfolg', 'gang_pfote', 'hand_schellen', 'hand_zisch', 'lampen_an', 'lampen_aus', 'pech', 'rasten', 'regung_seide', 'regung_stoff', 'riegel', 'ruettel', 'schalter', 'schlossauf', 'schritt_holz', 'schublade', 'stift', 'stufe', 'taste_spieluhr_75', 'ticken', 'tisch_glocke', 'tresorauf', 'unruh_aufziehen', 'unruh_drueben_fach', 'unruh_drueben_fehler', 'unruh_drueben_jubel', 'unruh_kraechz', 'unruh_kuckuck'},
-  'vogelfrei': {'eigen_pfiff', 'erfolg', 'pech', 'rasten', 'tuer_schieb', 'zettel_weiter'},
+  'vogelfrei': {'eigen_pfiff', 'erfolg', 'pech', 'rasten', 'regung_stoff', 'vogel_dackel', 'vogel_entwischt', 'vogel_fernrohr', 'vogel_lok', 'vogel_schranke', 'vogel_taube', 'vogel_telegraf', 'zettel_weiter'},
   'zeitung': {'erfolg', 'pech', 'rasten', 'regung_schere', 'stift', 'zettel'},
   'handgriff/brief': {'erfolg', 'rasten'},
   'handgriff/abdruck': {'erfolg', 'folie'},

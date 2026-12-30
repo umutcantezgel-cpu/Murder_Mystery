@@ -8,6 +8,7 @@ import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'brett.dart';
 import 'flucht.dart';
+import 'klaenge.dart';
 import 'teile.dart';
 import 'vorrat.dart';
 
@@ -55,7 +56,7 @@ class RueckblickState extends State<Rueckblick> {
       if (_n >= _alle) return _halt(durch: true);
       setState(() => _n++);
       final tat = widget.t.weg[_n - 1];
-      Klang.instanz.spiele(tat.beute != null ? 'karte' : 'rasten', laut: 0.4);
+      if (!klingtNachKniff(tat.kniff)) Klang.instanz.spiele(tat.beute != null ? 'karte' : 'rasten', laut: 0.4);
       if (_n >= _alle) _halt(durch: true);
     });
   }

@@ -22,6 +22,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'flucht.dart';
+import 'klaenge.dart';
 import 'rueckblick.dart';
 import 'spieltisch.dart';
 import 'teile.dart';
@@ -136,13 +137,13 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
   void raus() => widget.onRaus == null ? super.raus() : widget.onRaus!();
 
   @override
-  Object? stelle() => (tisch.spiel, tisch.phase, tisch.nacht, tisch.entwischt, tisch.gefahren.length, tisch.beute);
+  Object? stelle() => (tisch.spiel, tisch.phase, tisch.nacht, tisch.entwischt, tisch.gefahren.length, tisch.gekonnt.fold(0, (n, f) => n | 1 << f));
 
   @override
   void geaendert(Object? vorher) {
     if (vorher == stelle()) return;
     final klang = Klang.instanz, t = tisch;
-    final (int spiel, Fluchtphase phase, int _, int fluchten, int gefahren, int _) = vorher! as (int, Fluchtphase, int, int, int, int);
+    final (int spiel, Fluchtphase phase, int _, int fluchten, int gefahren, int gekonnt) = vorher! as (int, Fluchtphase, int, int, int, int);
     _gib();
     if (spiel != t.spiel) {
       _stelltAuf = _film = false;
@@ -156,7 +157,9 @@ class VogeltischState extends State<Vogeltisch> with Inhaltholer<Vogeltisch>, Am
       final reihe = [if (e) t.elster, ...t.polizei, if (!e) t.elster];
       insBuch([for (final i in reihe) t.leute[i]], sieger: e ? const [0] : [for (var n = 0; n < t.polizei.length; n++) n]);
     } else if (t.entwischt != fluchten) {
-      klang.spiele('tuer_schieb', laut: 0.8);
+      klang.spiele('vogel_entwischt', laut: 0.9);
+    } else if (klingtNachKoennen(t, {for (var f = 0; f < t.steht.length; f++) if (gekonnt & 1 << f != 0) f})) {
+      // Das hört man schon.
     } else if (t.gefahren.length > gefahren) {
       klang.spiele('rasten', laut: 0.45);
     }

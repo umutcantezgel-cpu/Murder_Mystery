@@ -10,6 +10,7 @@ import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
 import 'flucht.dart';
 import 'gegner.dart';
+import 'klaenge.dart';
 import 'rueckblick.dart';
 import 'spieltisch.dart';
 import 'stand.dart';
@@ -99,15 +100,15 @@ class EinzelpartieState extends State<Einzelpartie> {
   }
 
   void _zieh(List<Object?> was) {
-    final vorher = (t.phase, t.entwischt, t.beute);
+    final vorher = (t.phase, t.entwischt, t.beute), gekonnt = {...t.gekonnt};
     if (!t.wende((von: _werZieht, was: was))) return;
     _zuege.add(was);
     final klang = Klang.instanz;
     if (t.entwischt != vorher.$2) {
-      klang.spiele('tuer_schieb', laut: 0.8);
-    } else if (was.first == 'fahr') {
-      klang.spiele('rasten', laut: 0.45);
-    } else if (was.first == 'flieg' && _elster) {
+      klang.spiele('vogel_entwischt', laut: 0.9);
+    } else if (was.first == 'fahr' || was.first == 'kann') {
+      if (!klingtNachKoennen(t, gekonnt)) klang.spiele('rasten', laut: 0.45);
+    } else if (was.first == 'flieg' && _elster && !klingtNachKniff(t.weg.last.kniff)) {
       klang.spiele(t.beute > vorher.$3 ? 'karte' : 'eigen_pfiff', laut: 0.5);
     }
     if (t.laeuft) {
