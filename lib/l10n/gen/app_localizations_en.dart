@@ -22801,6 +22801,88 @@ class LEn extends L {
       'It’s stuck. The dots on the handle are different.';
 
   @override
+  String get handgriff_radiobau_auftrag =>
+      'A radio needs four things. You have four different ones.';
+
+  @override
+  String get handgriff_radiobau_antenne => 'Aerial';
+
+  @override
+  String get handgriff_radiobau_antenne_tut => 'catches everything';
+
+  @override
+  String get handgriff_radiobau_detektor => 'Detector';
+
+  @override
+  String get handgriff_radiobau_detektor_tut => 'picks out the right thing';
+
+  @override
+  String get handgriff_radiobau_strom => 'Power';
+
+  @override
+  String get handgriff_radiobau_strom_tut => 'keeps it all awake';
+
+  @override
+  String get handgriff_radiobau_lautsprecher => 'Loudspeaker';
+
+  @override
+  String get handgriff_radiobau_lautsprecher_tut => 'passes it on';
+
+  @override
+  String get handgriff_radiobau_hilfe =>
+      'Drag each thing to where it might be of use.';
+
+  @override
+  String get handgriff_radiobau_woanders =>
+      'It looks good there. It just doesn’t do anything.';
+
+  @override
+  String get handgriff_radiobau_unnuetz =>
+      'Very useful. Just not for a radio, sadly.';
+
+  @override
+  String get handgriff_radiobau_draehte =>
+      'Now the wires, as on the plan. They must never touch.';
+
+  @override
+  String get handgriff_radiobau_kurz =>
+      'A short circuit. It was very pretty and very short.';
+
+  @override
+  String get handgriff_radiobau_quer =>
+      'According to the plan, those two have nothing to do with each other.';
+
+  @override
+  String get handgriff_radiobau_verpolt =>
+      'Plus and minus are the wrong way round. Look at the plan.';
+
+  @override
+  String get handgriff_radiobau_belegt =>
+      'There’s already a wire on it. Tap the wire to take it off.';
+
+  @override
+  String get handgriff_radiobau_schon => 'Those two are already connected.';
+
+  @override
+  String get handgriff_radiobau_zu =>
+      'There’s no way through. Take one of the wires away first.';
+
+  @override
+  String get handgriff_radiobau_rauscht =>
+      'It’s hissing. With radios that’s a very good sign.';
+
+  @override
+  String get handgriff_radiobau_nadel =>
+      'Slide the needle across the crystal until somebody speaks.';
+
+  @override
+  String get handgriff_radiobau_halt => 'There! Now keep it perfectly still.';
+
+  @override
+  String get handgriff_radiobau_rutscht =>
+      'It wobbled with joy. Find the spot again.';
+
+  @override
   String get handgriff_kopfhoerer_auftrag =>
       'Find out which fader belongs to which microphone.';
 

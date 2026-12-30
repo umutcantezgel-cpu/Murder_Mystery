@@ -194,10 +194,13 @@ import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/nachtragen.dart';
 import 'package:mordakte/handgriffe/bild/hausstrom.dart';
 import 'package:mordakte/handgriffe/bild/kopfhoerer.dart';
+import 'package:mordakte/handgriffe/bild/radiobau.dart';
 import 'package:mordakte/handgriffe/hausstrom.dart';
 import 'package:mordakte/handgriffe/hausstrom_spiel.dart';
 import 'package:mordakte/handgriffe/kopfhoerer.dart';
 import 'package:mordakte/handgriffe/kopfhoerer_spiel.dart';
+import 'package:mordakte/handgriffe/radiobau.dart';
+import 'package:mordakte/handgriffe/radiobau_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -1732,6 +1735,67 @@ void main() {
           await drehe(x);
         }
         await _ruhe(t, 40);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'radiobau') {
+        final zustand = t.state(find.byType(Radiobau)) as dynamic, spiel = zustand.spiel as RadiobauSpiel, plan = zustand.plan as Radioplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        Future<void> fahre(List<Offset> weg, {int knipsBei = -1}) async {
+          final f = await t.startGesture(weg.first * u);
+          for (final (i, p) in weg.indexed.skip(1)) {
+            await f.moveTo(p * u);
+            await _ruhe(t, 1);
+            if (i == knipsBei) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 8);
+        }
+
+        List<Offset> gerade(Offset a, Offset b) => [for (var i = 0; i <= 8; i++) Offset.lerp(a, b, i / 8)!];
+        await _ruhe(t, 4);
+        await _bild(t, '${id}_00');
+        // Etwas, das nichts taugt, dann die vier richtigen.
+        final unnuetz = spiel.teile.where((x) => x.platz == null).firstOrNull;
+        if (unnuetz != null) {
+          await fahre(gerade(plan.daheim[unnuetz.nr].mitte, plan.auf[Radioplatz.detektor]!), knipsBei: 6);
+          await knips();
+        }
+        for (final (i, x) in spiel.teile.where((x) => x.platz != null).toList().indexed) {
+          await fahre(gerade(plan.daheim[x.nr].mitte, plan.auf[x.platz!]!), knipsBei: i == 1 ? 5 : -1);
+          if (i == 1) await knips();
+        }
+        await _ruhe(t, 30);
+        await knips();
+        final alle = RadiobauSpiel.loesung(spiel.brett, plusRechts: spiel.plusRechts)!;
+        // Erst einer, der einen anderen berührt.
+        for (final (i, d) in alle.indexed) {
+          await fahre([for (var k = 0; k < d.weg.length; k += 2) d.weg[k], d.weg.last], knipsBei: i == 1 ? d.weg.length ~/ 3 : -1);
+          if (i == 0) {
+            await _ruhe(t, 20);
+            await knips();
+            final m = d.weg[d.weg.length ~/ 2], a = spiel.brett.ort(alle[1].a);
+            await fahre(gerade(a, m + (m - a) * 0.1));
+            await knips();
+          }
+          if (i == 2) await knips();
+        }
+        await _ruhe(t, 30);
+        await knips();
+        final falsch = spiel.flecken.where((f) => !f.richtig).firstOrNull, mitte = plan.glas.center;
+        for (final (i, z) in [if (falsch != null) falsch.ort, spiel.gesucht.ort].indexed) {
+          for (var k = 0; k < 4 && !spiel.geschafft; k++) {
+            final d = (z - spiel.nadel) * plan.lupe;
+            await fahre(gerade(mitte - d / 2, mitte + d / 2), knipsBei: k == 0 ? 6 : -1);
+            await _ruhe(t, 26);
+            await knips();
+            if (falsch != null && i == 0) break;
+            if (k == 0) await _ruhe(t, 12);
+          }
+        }
+        await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
         return;
