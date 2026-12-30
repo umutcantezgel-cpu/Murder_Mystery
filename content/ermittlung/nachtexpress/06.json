@@ -1473,32 +1473,73 @@
  "raetsel": [
   {
    "id": "r_plaetze",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Jeder an seinen Platz",
-   "text": [
-    "Wer war um fünf vor eins wo?"
-   ],
+   "text": [],
    "hilfen": [
     "Sechs Kisten sind im Gepäckwagen umgefallen.",
     "Bett vier gehört eigentlich dir."
    ],
    "geloest": [],
-   "links": [
-    "Brändli",
-    "Greta",
-    "Huber",
-    "Lukas",
-    "Die Gräfin",
-    "Doktor Szabó"
-   ],
-   "rechts": [
-    "im Übergang, auf dem Weg zu zwei Brötchen",
-    "an der Schreibmaschine, mit klemmendem Farbband",
-    "hinter sechs Kisten",
-    "in Bett vier, laut schnarchend",
-    "auf dem Bett in Abteil acht",
-    "auf dem Sofa, Seite vierhundertelf"
-   ]
+   "szene": {
+    "titel": "Jeder an seinen Platz",
+    "auftrag": "Wer war um fünf vor eins wo?",
+    "handgriff": "querschnitt",
+    "form": "zug",
+    "saat": 4,
+    "anfang": "Der ganze Zug ist dunkel. Führ jeden mit der Laterne an seinen Platz.",
+    "plaetze": [
+     {
+      "raum": "gepaeck",
+      "text": "Gepäckwagen, hinter sechs Kisten",
+      "wer": "conductor",
+      "sagt": "Ich saß hinter sechs Kisten. Und ich höre fast nichts mehr. Seit vier Jahren.",
+      "nein": "Mir fehlen hier sechs Kisten.",
+      "da": "Er hält die oberste Kiste fest. Die anderen halten ihn."
+     },
+     {
+      "raum": "uebergang",
+      "text": "Im Übergang zwischen zwei Wagen",
+      "wer": "watchmaker",
+      "sagt": "Ich war unterwegs. Zu zwei Brötchen.",
+      "nein": "Hier riecht es nicht nach Brötchen.",
+      "da": "Er schwankt genau im Takt. Ein Uhrmacher eben."
+     },
+     {
+      "raum": "schreibabteil",
+      "text": "An der Schreibmaschine",
+      "wer": "secretary",
+      "sagt": "Ich habe getippt. Das Farbband hat geklemmt.",
+      "nein": "Das wäre ein Tippfehler.",
+      "da": "Sie tippt. Das Farbband klemmt sehr zuverlässig."
+     },
+     {
+      "raum": "etagenbett",
+      "text": "In Bett vier",
+      "wer": "student",
+      "sagt": "In Bett vier. Mit offenen Augen. Ich habe geschnarcht, damit es niemand merkt.",
+      "nein": "Hier kann doch kein Mensch schnarchen.",
+      "da": "Er schnarcht mit offenen Augen. Es klingt überzeugend."
+     },
+     {
+      "raum": "abteil",
+      "text": "Auf dem Bett in Abteil acht",
+      "wer": "countess",
+      "sagt": "In Abteil acht, auf dem Bett, im Dunkeln. Sie dürfen es ruhig alle hören.",
+      "nein": "Das ist nicht mein Abteil.",
+      "da": "Sie sitzt sehr gerade. Auch wenn es niemand sieht."
+     },
+     {
+      "raum": "sofa",
+      "text": "Auf dem Sofa im Salonwagen",
+      "wer": "doctor",
+      "sagt": "Auf dem Sofa. Mit meinem Roman, Seite vierhundertelf.",
+      "nein": "Hier liest man nicht. Hier wartet man.",
+      "da": "Seite vierhundertelf. Sie blättert nicht um."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_decke",

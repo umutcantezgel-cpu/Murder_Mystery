@@ -331,29 +331,11 @@ Der Boden vor der Anrichte
 ! Du hältst den Handschuh hoch, damit ihn alle sehen. „Braun“, sagst du. Neunzehn Leute sehen auf ihre Schuhe.
 = You hold up the glove so that everyone can see. “Brown,” you say. Nineteen people look at their shoes.
 
-@raetsel r_weg art=zuordnen gibt=f_olli_weg
+@raetsel r_weg art=handgriff gibt=f_olli_weg
 # Ollis acht Minuten
 = Olli’s eight minutes
-Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war.
-= Four times, four places. Wojtek, Marek, Azra and the soot on the bench have told you where he was.
-+links
-Acht Minuten vor zwölf
-= Eight minutes to twelve
-Drei Minuten vor zwölf
-= Three minutes to twelve
-Als es schepperte
-= When it clattered
-Nachdem das Licht wieder anging
-= After the light came back on
-+rechts
-An der Bogentür, bei Wojtek
-= By the arched door, with Wojtek
-Am Eiskübel
-= At the ice bucket
-Hinter dem rechten Buffettisch
-= Behind the buffet table on the right
-Auf der Bank im Kaminsaal
-= On the bench in the fireplace hall
+Viermal Olli. Wann war er wo?
+= Olli four times over. When was he where?
 ? Zuerst holte er Eis, danach wurde es dunkel.
 = First he fetched ice, then it went dark.
 ? Der Ruß zeigt: Auf der Bank saß er erst ganz zum Schluss.
@@ -362,6 +344,52 @@ Auf der Bank im Kaminsaal
 = Arched door, ice bucket, buffet table, bench. In that order.
 ! Kein Strich deiner Zeichnung geht zur linken Seite der Theke.
 = Not one line on your drawing goes to the left side of the counter.
+$ handgriff: "querschnitt"
+$ form: "keller"
+$ saat: 2
++anfang
+Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war.
+= Four times, four places. Wojtek, Marek, Azra and the soot on the bench have told you where he was.
++falsch
+Zu dieser Zeit stand er woanders.
+= At that time he was somewhere else.
++schilder
+Acht vor zwölf
+= Eight to twelve
+Drei vor zwölf
+= Three to twelve
+Beim Scheppern
+= At the clatter
+Licht wieder an
+= Lights back on
++platz raum=bogentuer wer=olli von=kaan
+# An der Bogentür, bei Wojtek
+= By the arched door, with Wojtek
+Ich hab mir den Finger geklemmt. Er sagte: Ich hol dir Eis.
+= I’d trapped my finger. He said: I’ll get you some ice.
+! Acht Minuten vor zwölf. Olli pustet auf einen fremden Finger.
+= Eight minutes to twelve. Olli is blowing on somebody else’s finger.
++platz raum=eiskuebel wer=olli von=murat
+# Am Eiskübel
+= At the ice bucket
+Er nimmt Eis, mit der bloßen Hand. Er hat so fest zugedrückt, dass es geknackt hat.
+= He takes some ice, with his bare hand. He squeezed it so hard that it cracked.
+! Drei Minuten vor zwölf. Das Eis verliert.
+= Three minutes to twelve. The ice is losing.
++platz raum=buffet wer=olli von=dilara
+# Hinter dem rechten Buffettisch
+= Behind the buffet table on the right
+Als es schepperte, hab ich seine Hand gehalten. Sie war eiskalt und hat getropft.
+= When it clattered, I was holding his hand. It was ice-cold and dripping.
+! Es scheppert. Unter dem Tisch hält jemand eine sehr kalte Hand.
+= Something clatters. Under the table somebody is holding a very cold hand.
++platz raum=kaminbank wer=olli von=niemand
+# Auf der Bank im Kaminsaal
+= On the bench in the fireplace hall
+Eine einzige breite Spur im Ruß, und die ist frisch.
+= A single broad mark in the soot, and it is fresh.
+! Das Licht ist wieder an. Der Ruß hat nur auf ihn gewartet.
+= The lights are back on. The soot was only waiting for him.
 
 @raetsel r_probe art=handgriff
 # Die blinde Kuh, zweiter Teil

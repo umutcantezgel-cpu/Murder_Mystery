@@ -235,41 +235,75 @@ Eine neue Seite, sehr sauber. Du schreibst „Fünf vor eins“ darüber und unt
 = Write the plan
 Du liest den Plan laut vor. Alle gehen los wie bei einem Theaterstück, bei dem man nur eine einzige Probe hat.
 = You read the plan aloud. Everybody sets off as if for a play with only one rehearsal.
-@raetsel r_plaetze art=zuordnen
+@raetsel r_plaetze art=handgriff
 # Jeder an seinen Platz
 = Everyone in their place
 Wer war um fünf vor eins wo?
 = Who was where at five to one?
-+links
-Brändli
-= Brändli
-Greta
-= Greta
-Huber
-= Huber
-Lukas
-= Lukas
-Die Gräfin
-= The Countess
-Doktor Szabó
-= Doctor Szabó
-+rechts
-im Übergang, auf dem Weg zu zwei Brötchen
-= in the gangway, on the way to two rolls
-an der Schreibmaschine, mit klemmendem Farbband
-= at the typewriter, with a stuck ribbon
-hinter sechs Kisten
-= behind six crates
-in Bett vier, laut schnarchend
-= in berth four, snoring loudly
-auf dem Bett in Abteil acht
-= on the bed in Compartment Eight
-auf dem Sofa, Seite vierhundertelf
-= on the sofa, page four hundred and eleven
 ? Sechs Kisten sind im Gepäckwagen umgefallen.
 = Six crates fell over in the luggage car.
 ? Bett vier gehört eigentlich dir.
 = Berth four is actually yours.
+$ handgriff: "querschnitt"
+$ form: "zug"
+$ saat: 4
++anfang
+Der ganze Zug ist dunkel. Führ jeden mit der Laterne an seinen Platz.
+= The whole train is dark. Take everyone to their place with the lantern.
++platz raum=gepaeck wer=conductor
+# Gepäckwagen, hinter sechs Kisten
+= Luggage car, behind six crates
+Ich saß hinter sechs Kisten. Und ich höre fast nichts mehr. Seit vier Jahren.
+= I was sitting behind six crates. And I can hardly hear anything any more. I haven't for four years.
+? Mir fehlen hier sechs Kisten.
+= I am missing six crates here.
+! Er hält die oberste Kiste fest. Die anderen halten ihn.
+= He is holding on to the top crate. The others are holding on to him.
++platz raum=uebergang wer=watchmaker
+# Im Übergang zwischen zwei Wagen
+= In the gangway between two cars
+Ich war unterwegs. Zu zwei Brötchen.
+= I was on my way. To two rolls.
+? Hier riecht es nicht nach Brötchen.
+= It doesn't smell of rolls in here.
+! Er schwankt genau im Takt. Ein Uhrmacher eben.
+= He sways exactly in time. A watchmaker, after all.
++platz raum=schreibabteil wer=secretary
+# An der Schreibmaschine
+= At the typewriter
+Ich habe getippt. Das Farbband hat geklemmt.
+= I was typing. The ribbon was stuck.
+? Das wäre ein Tippfehler.
+= That would be a typing error.
+! Sie tippt. Das Farbband klemmt sehr zuverlässig.
+= She types. The ribbon sticks very reliably.
++platz raum=etagenbett wer=student
+# In Bett vier
+= In berth four
+In Bett vier. Mit offenen Augen. Ich habe geschnarcht, damit es niemand merkt.
+= In berth four. With my eyes open. I was snoring so that nobody would notice.
+? Hier kann doch kein Mensch schnarchen.
+= Nobody could possibly snore in here.
+! Er schnarcht mit offenen Augen. Es klingt überzeugend.
+= He snores with his eyes open. It sounds convincing.
++platz raum=abteil wer=countess
+# Auf dem Bett in Abteil acht
+= On the bed in Compartment Eight
+In Abteil acht, auf dem Bett, im Dunkeln. Sie dürfen es ruhig alle hören.
+= In Compartment Eight, on the bed, in the dark. You may all hear it.
+? Das ist nicht mein Abteil.
+= This is not my compartment.
+! Sie sitzt sehr gerade. Auch wenn es niemand sieht.
+= She sits very straight. Even when nobody can see.
++platz raum=sofa wer=doctor
+# Auf dem Sofa im Salonwagen
+= On the sofa in the lounge car
+Auf dem Sofa. Mit meinem Roman, Seite vierhundertelf.
+= On the sofa. With my novel, page four hundred and eleven.
+? Hier liest man nicht. Hier wartet man.
+= This isn't a place for reading. It's a place for waiting.
+! Seite vierhundertelf. Sie blättert nicht um.
+= Page four hundred and eleven. She doesn't turn it.
 @gespraech conductor wenn=ereignis:e_acht,!ereignis:e_ruck
 Huber hat die Laterne schon angezündet, für alle Fälle.
 = Huber has already lit the lantern, just in case.

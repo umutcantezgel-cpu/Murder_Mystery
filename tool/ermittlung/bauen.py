@@ -138,6 +138,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
         if zeichen in '!?' and teil.typ == 'person' and any(w == 'handgriff' and 'verteilen' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
+        if zeichen in '!?' and teil.typ == 'platz' and any(w == 'handgriff' and 'querschnitt' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
         if zeichen in '!?' and teil.typ == 'satz' and any(w == 'handgriff' and 'nachtragen' in t for _, w, t in b.texte):
             return teil  # was fälschlich dasteht, und was gesagt wird, wenn der Satz ganz ist
         if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
@@ -867,6 +869,27 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'falsch', 'ganz', 'schilder', 'platz') and szene['handgriff'] == 'querschnitt':
+            # `+platz raum=bett wer=witwe geste=schlafen` mit `# ` und dem Zimmer, darunter, was sie von sich sagt, wenn man sie nimmt (mit `$ dunkel`: was man aus dem Zimmer
+            # hört, dazu `klang=szene_ruehren`). `? `: was sie im falschen Zimmer sagt. `! `: was dasteht, wenn sie richtig steht. Ohne `wer` bleibt das Zimmer leer.
+            # `von=murat`: Diesen Satz sagt nicht die Figur selbst, sondern Marek über sie; `von=niemand`: das steht nur da.
+            # `+schilder` sind Namen für die Figuren, eine Zeile je `+platz` mit `wer`, wenn der Vorname nicht reicht.
+            if t.typ == 'schilder':
+                szene['schilder'] = [zusammen(d, [z]) for z in zeilen]
+                continue
+            if t.typ != 'platz':
+                szene[t.typ] = zusammen(d, zeilen)
+                continue
+            x = {'raum': t.werte['raum'], 'text': titel(t)} | {k: t.werte[k] for k in ('wer', 'von', 'geste', 'klang') if k in t.werte}
+            if zeilen:
+                x['hoert' if szene.get('dunkel') else 'sagt'] = zusammen(d, zeilen)
+            for zeichen, feld in (('?', 'nein'), ('!', 'da')):
+                if t.worte_text(zeichen):
+                    x[feld] = zusammen(d, t.worte_text(zeichen))
+            if aus := {k: t.werte[k] for k in ('coat', 'hair', 'skin', 'hat', 'build', 'outfit', 'gender', 'headColor') if k in t.werte}:
+                x['look'] = aus
+            szene.setdefault('plaetze', []).append(x)
+            continue
         if t.typ in ('anfang', 'sauber', 'falsch', 'ganz', 'satz', 'uebrig') and szene['handgriff'] == 'nachtragen':
             # `+satz bild=umschlag wer=elif` mit `# ` und dem halben Satz, darunter, wie er weitergeht (das steht auf dem Fundstück). `? ` davor: was jetzt fälschlich dasteht
             # und weg muss. `! `: was gesagt wird, wenn er ganz ist. `+uebrig bild=kuchenstueck` ist ein Fundstück, das zu keinem Satz gehört.
@@ -1536,6 +1559,12 @@ def handgriff(d, b, felder, kapitel):
         wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
         if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
             raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+    if szene['handgriff'] == 'querschnitt':
+        w = [x for x in szene.get('plaetze', ()) if x.get('wer')]
+        if not 3 <= len(w) <= len(szene['plaetze']) <= 8 or len({x['raum'] for x in szene['plaetze']}) != len(szene['plaetze']) or len(szene.get('schilder', w)) != len(w):
+            raise Fehler(f'Zeile {b.nr}: `querschnitt` braucht drei bis acht `+platz`, jeder in einem anderen Raum, und so viele `+schilder` wie Leute, wenn es welche gibt')
+        if szene.get('dunkel') and not all(x.get('klang') for x in w):
+            raise Fehler(f'Zeile {b.nr}: im Dunkeln braucht jedes `+platz` mit `wer` ein `klang=`')
     if szene['handgriff'] == 'nachtragen' and (not 3 <= len(szene.get('saetze', ())) <= 6 or len(szene['saetze']) + len(szene.get('uebrig', ())) > 8 or len({x['rest'] for x in szene['saetze']}) != len(szene['saetze'])):
         raise Fehler(f'Zeile {b.nr}: `nachtragen` braucht drei bis sechs `+satz`, jeder geht anders weiter, und zusammen mit `+uebrig` höchstens acht Fundstücke')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:

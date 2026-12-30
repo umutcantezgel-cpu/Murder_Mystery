@@ -866,51 +866,94 @@ Auf dem Tisch liegt ein alter Plan des Hauses, gezeichnet für die Feuerwehr. Di
 = Enter all eight on the plan
 Du malst acht kleine Kreuze. Ins Arbeitszimmer malst du keines. Laut diesem Plan war Lord Edmund ganz allein.
 = You draw eight little crosses. You draw none in the study. According to this plan, Lord Edmund was all alone.
-@raetsel r_plan art=zuordnen
+@raetsel r_plan art=handgriff
 # Wer war wo?
 = Who was where?
-So haben sie es dir gesagt. Ob es stimmt, ist eine andere Frage. Trage erst einmal ein, was sie behaupten.
-= That is what they told you. Whether it is true is another question. For now, enter what they claim.
-+links
-Pell
-= Pell
-Doktor Marsh
-= Doctor Marsh
-Mr Crane
-= Mr Crane
-Julian
-= Julian
-Lady Constance
-= Lady Constance
-Tilly
-= Tilly
-Mrs Hobbs
-= Mrs Hobbs
-Silas
-= Silas
-+rechts
-Küche, beim Silber
-= Kitchen, with the silver
-Bibliothek, am Pult
-= Library, at the desk
-Bibliothek, am Fenster
-= Library, at the window
-Salon, am Kartentisch
-= Drawing room, at the card table
-Oben, im Bett
-= Upstairs, in bed
-Oben, vor der Tür der Lady
-= Upstairs, outside her ladyship's door
-In der Speisekammer nebenan
-= In the pantry next door
-In seinem Häuschen
-= In his cottage
+Stell alle dorthin, wo sie gewesen sein wollen.
+= Put everyone where they claim to have been.
 ? Lies die acht Aussagen im Notizbuch noch einmal.
 = Read the eight statements in your notebook again.
 ? Zwei waren in der Bibliothek: eine am Pult, einer am Fenster. Zwei waren oben.
 = Two were in the library: one at the desk, one at the window. Two were upstairs.
 ! Acht Menschen, sechs Zimmer, und alle waren woanders. Jemand davon hat dir etwas Falsches gesagt.
 = Eight people, six rooms, and every one of them was somewhere else. One of them has told you something false.
+$ handgriff: "querschnitt"
+$ form: "haus"
++anfang
+So haben sie es dir gesagt. Ob es stimmt, ist eine andere Frage.
+= That is what they told you. Whether it is true is another question.
++platz raum=bett wer=witwe
+# Oben, im Bett
+= Upstairs, in bed
+Im Bett. Im Dunkeln. Mit schrecklichen Kopfschmerzen.
+= In bed. In the dark. With a terrible headache.
+? Das ist nicht mein Bett.
+= That is not my bed.
+! Sie hat Kopfschmerzen. Der Tee riecht nach Wiese.
+= She has a headache. The tea smells of meadow.
++platz raum=tuer wer=zofe
+# Oben, vor der Tür der Lady
+= Upstairs, outside her ladyship's door
+Vor der Tür von Mylady. Ich habe aufgepasst, dass niemand laut ist.
+= Outside her ladyship's door. I was making sure nobody was noisy.
+? Hier darf ich gar nicht sein.
+= I'm not even allowed in here.
+! Auf Zehenspitzen. Wer hier laut atmet, bekommt es mit ihr zu tun.
+= On tiptoe. Anyone who breathes loudly here will have her to deal with.
++platz raum=pult wer=aerztin
+# Bibliothek, am Pult
+= Library, at the desk
+Am Pult. Ich schrieb meinen Bericht. Als das Licht ausging, schrieb ich weiter.
+= At the desk. I was writing my report. When the lights went out, I went on writing.
+? Hier kann ich nicht schreiben.
+= I can't write in here.
+! Sie schreibt weiter, auch im Dunkeln.
+= She goes on writing, even in the dark.
++platz raum=fenster wer=anwalt
+# Bibliothek, am Fenster
+= Library, at the window
+Am Fenster. Ich hörte die Feder von Doktor Marsh, und sie hörte vermutlich meine Knie.
+= At the window. I heard Doctor Marsh's pen, and she presumably heard my knees.
+? Streng genommen war ich hier nicht.
+= Strictly speaking, I was not here.
+! Er wartet. Seine Knie sind deutlich zu hören.
+= He waits. His knees can be heard quite clearly.
++platz raum=kueche wer=butler
+# Küche, beim Silber
+= Kitchen, with the silver
+In der Küche. Ich polierte das Silber. Das steht so im Tagesplan.
+= In the kitchen. I was polishing the silver. It is in the timetable.
+? Hier habe ich um diese Zeit nichts zu tun.
+= I have no business here at this hour.
+! Er poliert. Es steht so im Tagesplan.
+= He polishes. It is in the timetable.
++platz raum=speisekammer wer=koechin
+# In der Speisekammer nebenan
+= In the pantry next door
+In der Speisekammer. Ich hab die Gläser festgehalten.
+= In the pantry. I was holding on to the jars.
+? Und wer hält dann die Gläser fest?
+= And who's holding on to the jars, then?
+! Kein Glas ist gesprungen. Sie hat Marmelade am Ellbogen.
+= Not one jar has jumped. She has jam on her elbow.
++platz raum=karten wer=neffe
+# Salon, am Kartentisch
+= Drawing room, at the card table
+Bei meinen Karten. Als das Licht ausging, habe ich weitergelegt. Man fühlt die Bilder.
+= With my cards. When the lights went out, I went on laying them. You can feel the pictures.
+? Hier kann man nicht einmal Karten legen.
+= You can't even lay out cards in here.
+! Er schimpft mit dem Herzbuben. Der antwortet nicht.
+= He is scolding the jack of hearts. It makes no reply.
++platz raum=haeuschen wer=gaertner
+# In seinem Häuschen
+= In his cottage
+In meinem Häuschen. Die ganze Nacht. Nicht einmal vor der Tür war ich.
+= In my cottage. All night. I didn't even set foot outside.
+? Da ist mir zu viel Teppich.
+= Too much carpet for me.
+! Da sitzt er, die ganze Nacht. Sagt er.
+= There he sits, all night long. So he says.
 @fakt rm_plan schrift bleibt
 # Der Plan der zehn Minuten
 = The plan of the ten minutes

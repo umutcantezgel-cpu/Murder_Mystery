@@ -1030,6 +1030,26 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `querschnitt`: wer war wo?
+
+Ein Haus ohne Vorderwand, bei Nacht. In der Ablage warten kleine Figuren auf Holzfüßen. Wer eine nimmt, hört, was sie von sich erzählt, und trägt mit ihr eine Laterne durch
+die dunklen Zimmer: Wo ihr Licht hinfällt, sieht man, was das für ein Zimmer ist. Steht sie richtig, geht dort das Licht an, und sie macht, was sie in jener Nacht gemacht hat.
+Steht sie falsch, schüttelt sie den Kopf und geht wieder heim. Ein leeres Zimmer antippen leuchtet kurz hinein. Mit `dunkel` gibt es keine Laterne: Dann hört man beim
+Antippen, was in dem Zimmer vor sich geht, und stellt danach jemanden hinein. Statt zu ziehen kann man auch erst die Figur und dann das Zimmer antippen.
+Regeln: `querschnitt_spiel.dart`, Bild: `bild/querschnitt.dart`, alle Zimmer: `bild/raeume.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `form` | `haus` (Dach und Schornsteine), `zug` (Wagen im Schnee), `lager` (Zelte), `keller` (Zinnen), `schacht` (Mietshaus mit Fahrstuhlschacht und Hörrohr), `studio`, `verein` |
+| `plaetze` | drei bis acht: `raum` (siehe unten), `text` (was das für ein Zimmer ist), `wer` (ohne bleibt es leer), `sagt`, `von` (wer das sagt, wenn es nicht die Figur selbst ist; `niemand` steht nur da), `nein` (im falschen Zimmer), `da` (wenn sie richtig steht), `geste` (sonst die des Zimmers), `klang` und `hoert` für `dunkel`, `look` |
+| `schilder` | Namen für die Figuren, der Reihe nach. Sonst steht da der Name ohne Titel |
+| `dunkel` | ohne Laterne, nur nach Gehör |
+| `saat` | wie die Figuren in der Ablage stehen |
+| `anfang`, `falsch`, `ganz` | was zuerst dasteht, im falschen Zimmer (wenn sie selbst nichts sagt) und zum Schluss |
+
+Zimmer: `bett`, `tuer`, `pult`, `fenster`, `kueche`, `speisekammer`, `karten`, `haeuschen`, `gepaeck`, `uebergang`, `schreibabteil`, `etagenbett`, `abteil`, `sofa`, `zeichenzelt`, `teezelt`, `generatorzelt`, `funkzelt`, `salonzelt`, `amtszelt`, `vorratszelt`, `pressezelt`, `bogentuer`, `eiskuebel`, `buffet`, `kaminbank`, `regie`, `kamera`, `maske`, `kieskiste`, `punkt`, `keksdose`, `klavier`, `praxis`, `radiozimmer`, `heizkeller`, `strickstuhl`, `suppentopf`, `haengematte`, `kasse`, `schreibtisch`. Ein neues ist eine Zeile in `raumbilder` mit einem Maler für hinten und einem für vorn. Zwei Zimmer hintereinander in der Liste
+(das erste und zweite, das dritte und vierte) liegen immer nebeneinander.
+
 ## `nachtragen`: wie geht der Satz weiter?
 
 Auf dem Papier stehen halbe Sätze, die jemand für ganze gehalten hat. Darunter ist ein dicker Strich oder ein Ende, das sich jemand nur dazugedacht hat. Man reibt es mit

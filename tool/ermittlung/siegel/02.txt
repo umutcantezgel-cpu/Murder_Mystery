@@ -1155,51 +1155,98 @@ Er sagt, er habe im Funkzelt gesessen und auf eine Nachricht gewartet.
 Sie sagt, sie sei im Pressezelt gewesen, gegenüber von Clara, und habe das Grammophon gehört.
 = She says she was in the press tent, opposite Clara, and heard the gramophone.
 
-@raetsel r_lager art=zuordnen
+@raetsel r_lager art=handgriff
 # Der Lagerplan
 = The plan of the camp
 Wer saß im Sturm an welchem Platz?
 = Who was in which place during the storm?
-+links
-Zeichenzelt, neben dem Trichter
-= Drawing tent, beside the horn
-Teezelt, auf dem Kissen
-= Tea tent, on the cushion
-Generatorzelt, auf dem Hocker
-= Generator tent, on the stool
-Salonzelt, das eine Ende des Seils
-= Salon tent, one end of the rope
-Amtszelt, das andere Ende des Seils
-= Office tent, the other end of the rope
-Funkzelt, unter der Lampe
-= Radio tent, under the lamp
-Vorratszelt, unter dem Tisch
-= Supply tent, under the table
-Pressezelt, unter dem Feldbett
-= Press tent, under the camp bed
-+rechts
-Clara
-= Clara
-Idris
-= Idris
-Konrad
-= Konrad
-Adelheid
-= Adelheid
-Nadia
-= Nadia
-Yusuf
-= Yusuf
-Pip
-= Pip
-Harriet
-= Harriet
 ? Zwei hingen am selben Seil. Die eine zog, die andere zählte.
 = Two of them were on the same rope. One pulled, the other counted.
 ? Unter dem Tisch saß jemand mit einem Krug. Unter dem Bett jemand mit einer Schlagzeile.
 = Under the table sat somebody with a jug. Under the bed, somebody with a headline.
 ! Jeder hat einen Nachbarn, der etwas gehört oder gesehen haben muss. Morgen früh fragst du die Nachbarn.
 = Every one of them has a neighbour who must have heard or seen something. First thing in the morning you will ask the neighbours.
+$ handgriff: "querschnitt"
+$ form: "lager"
+$ saat: 3
++anfang
+Acht Zelte, und überall ist das Licht aus. Nimm die Laterne mit.
+= Eight tents, and the lights are out in all of them. Take the lantern along.
++falsch
+Hier saß jemand anders.
+= Somebody else was in here.
++platz raum=zeichenzelt wer=clara
+# Zeichenzelt, neben dem Trichter
+= Drawing tent, beside the horn
+In meinem Zelt. Ich habe Schallplatten gehört. Wer wollte, konnte mitsingen.
+= In my tent. I was listening to records. Anyone who liked could sing along.
+? Hier kratzt gar nichts. Also ist es nicht mein Zelt.
+= Nothing is crackling in here. So it isn't my tent.
+! Die Nadel kratzt. Clara ist dem Lied eine Zeile voraus.
+= The needle crackles. Clara is one line ahead of the song.
++platz raum=pressezelt wer=harriet
+# Pressezelt, unter dem Feldbett
+= Press tent, under the camp bed
+Im Pressezelt, unter dem Bett. Genau gegenüber von Clara.
+= In the press tent, under the bed. Right opposite Clara.
+? Eine nette Geschichte. Sie stimmt nur nicht.
+= A nice story. It just isn't true.
+! Unter dem Feldbett ist Platz für eine Person und eine Schlagzeile.
+= Under the camp bed there is room for one person and one headline.
++platz raum=teezelt wer=idris
+# Teezelt, auf dem Kissen
+= Tea tent, on the cushion
+In meinem Teezelt. Am Schachbrett. Ich habe gegen mich gespielt und verloren.
+= In my tea tent. At the chessboard. I played against myself and lost.
+? Hier steht kein Schachbrett.
+= There is no chessboard in here.
+! Er gratuliert sich selbst. Der andere war besser.
+= He congratulates himself. The other one was better.
++platz raum=vorratszelt wer=pip
+# Vorratszelt, unter dem Tisch
+= Supply tent, under the table
+Im Vorratszelt. Unter dem Tisch. Idris war nebenan.
+= In the supply tent. Under the table. Idris was next door.
+? Hier passt man unter gar nichts.
+= There's nothing to fit under in here.
+! Der Krug ist noch ganz. Pip hält ihn mit beiden Armen.
+= The jug is still in one piece. Pip is holding it with both arms.
++platz raum=salonzelt wer=adelheid
+# Salonzelt, das eine Ende des Seils
+= Salon tent, one end of the rope
+Auf meinem Sofa. Einmal in der Minute sollte ich am Seil ziehen.
+= On my sofa. I was to pull the rope once a minute.
+? Hier gibt es kein Sofa.
+= There is no sofa in here.
+! Ein Zug am Seil, ein Pfirsich. Ein Zug am Seil, ein Pfirsich.
+= One pull on the rope, one peach. One pull on the rope, one peach.
++platz raum=amtszelt wer=nadia
+# Amtszelt, das andere Ende des Seils
+= Office tent, the other end of the rope
+Im Amtszelt, am anderen Ende des Seils. Ich habe jede Minute einen Strich gemacht.
+= In the office tent, at the other end of the rope. I made a stroke every minute.
+? Hier hat niemand mein Seil angebunden.
+= Nobody has tied my rope up in here.
+! Zwanzig Striche, alle gleich lang.
+= Twenty strokes, all the same length.
++platz raum=generatorzelt wer=konrad
+# Generatorzelt, auf dem Hocker
+= Generator tent, on the stool
+An der Handkurbel. Damit der Funk Strom hat. Zwanzig Minuten, ohne Pause.
+= At the hand crank. So that the radio had power. Twenty minutes, without a break.
+? Hier gibt es nichts zu kurbeln.
+= There is nothing to crank in here.
+! Er kurbelt. Nebenan wird eine Lampe heller.
+= He cranks. Next door a lamp gets brighter.
++platz raum=funkzelt wer=yusuf
+# Funkzelt, unter der Lampe
+= Radio tent, under the lamp
+Am Funkgerät. Ich habe auf eine Nachricht gewartet.
+= At the radio. I was waiting for a message.
+? Hier empfange ich nichts.
+= I can't receive anything in here.
+! Er wartet. Das kann er besser als alle anderen.
+= He waits. He is better at it than anybody else.
 @fakt si_alibis schrift bleibt
 # Wer im Sturm wo war
 = Who was where in the storm

@@ -786,37 +786,66 @@ Acht Leute, acht Antworten. Du schreibst sie untereinander und dahinter, wer es 
 = Write down who saw or heard whom
 Alle waren dort, wo sie hingehören. Es sieht aus wie ein Dienstplan. Und trotzdem liegt nebenan ein Mann unter einem Samttuch.
 = Everybody was where they belonged. It looks like a rota. And yet there is a man lying next door under a velvet cloth.
-@raetsel r_alibi art=zuordnen
+@raetsel r_alibi art=handgriff
 # Wer bürgt für wen?
 = Who vouches for whom?
-Zu jedem gehört das, was ihn entlastet.
-= Match each person with what clears them.
-+links
-Voss am Regiepult
-= Voss at the control desk
-Bruno hinter Kamera zwei
-= Bruno behind camera two
-Thea in der Maske
-= Thea in the make-up room
-Poldi in der Kieskiste
-= Poldi in the gravel box
-Vera auf ihrem Punkt
-= Vera on her dot
-+rechts
-Hedda hörte ihn zählen und husten
-= Hedda heard him counting and coughing
-Enzo sah sein Gesicht im Licht des Suchers
-= Enzo saw his face in the light of the viewfinder
-Marlies spürte den Pinsel, ohne Pause
-= Marlies felt the brush, without a pause
-Alle hörten acht Schritte im Kies
-= Everybody heard eight footsteps on gravel
-Alle hörten einen Schrei
-= Everybody heard a scream
+Wer war in der Dunkelminute an welchem Platz?
+= Who was in which place in the dark minute?
 ? Wer etwas gehört hat, hat noch niemanden gesehen. Aber fang mit den Ohren an.
 = Somebody who heard something hasn't actually seen anybody. But start with the ears.
 ? Der Husten gehört zu dem, der zählt.
 = The cough belongs to the one who counts.
+$ handgriff: "querschnitt"
+$ form: "studio"
+$ saat: 6
++anfang
+Eine Minute lang war das ganze Studio schwarz. Geh noch einmal hinein, diesmal mit Licht.
+= For one minute the whole studio was black. Go in once more, this time with a light.
++platz raum=regie wer=voss
+# Am Regiepult
+= At the control desk
+Ich zähle. Eins bis sechzig, über alle Kopfhörer. Bei vierzig musste ich husten.
+= I count. One to sixty, over all the headphones. At forty I had to cough.
+? Hier ist keine Stoppuhr.
+= There is no stopwatch in here.
+! Hedda hörte ihn zählen und husten.
+= Hedda heard him counting and coughing.
++platz raum=kamera wer=bruno
+# Hinter Kamera zwei
+= Behind camera two
+Auf dem Hocker. Auge am Sucher. Schwarz.
+= On the stool. Eye to the viewfinder. Black.
+? Kein Sucher.
+= No viewfinder.
+! Enzo sah sein Gesicht im Licht des Suchers.
+= Enzo saw his face in the light of the viewfinder.
++platz raum=maske wer=thea
+# In der Maske
+= In the make-up room
+Ich hab einfach weitergepudert. Aufhören wär schlimmer gewesen.
+= I just carried on powdering. Stopping would have been worse.
+? Hier liegt kein einziger Pinsel.
+= Not a single brush in here.
+! Marlies spürte den Pinsel, ohne Pause.
+= Marlies felt the brush, without a pause.
++platz raum=kieskiste wer=poldi
+# In der Kieskiste
+= In the gravel box
+Mit beiden Beinen in England. Acht Schritte, Tür, Wind. Alles, wie es sich gehört.
+= With both feet in England. Eight footsteps, door, wind. Everything as it should be.
+? Hier knirscht nichts.
+= Nothing crunches in here.
+! Alle hörten acht Schritte im Kies.
+= Everybody heard eight footsteps on gravel.
++platz raum=punkt wer=vera
+# Auf dem weißen Punkt
+= On the white dot
+Sie haben es doch gehört. Das ganze Land hat es gehört. Den schreit mir niemand nach.
+= But you heard it. The whole country heard it. Nobody else can scream like that.
+? Mein Punkt ist weiß. Und er ist nicht hier.
+= My dot is white. And it isn't here.
+! Alle hörten einen Schrei.
+= Everybody heard a scream.
 @fakt sd_alibis schrift bleibt
 # Acht Alibis
 = Eight alibis

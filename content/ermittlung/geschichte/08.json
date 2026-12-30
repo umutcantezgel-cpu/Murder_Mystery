@@ -2880,11 +2880,9 @@
   },
   {
    "id": "r_schacht8",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Fünf Geräusche in einem Schacht",
-   "text": [
-    "Alle Stockwerke auf einmal. Wer macht was?"
-   ],
+   "text": [],
    "hilfen": [
     "Frau Doktor Yilmaz hat einen Mitbewohner, der nie widerspricht. Er trägt einen roten Schal.",
     "Herr Petersen hat einmal ausgerechnet, wie viele Stück Kuchen er in einem Jahr verpasst hat."
@@ -2895,20 +2893,59 @@
    "gibt": [
     "f_brummen8"
    ],
-   "links": [
-    "Ein Blech klappert, und jemand zählt leise bis zweiundfünfzig",
-    "Vier Takte Klavier, eine Pause, dieselben vier Takte",
-    "Jemand erklärt sehr höflich ein Schlüsselbein und bekommt keine Antwort",
-    "Ein Radio redet, und jemand sagt an den falschen Stellen „ja“",
-    "Ein tiefes Brummen, dann eine lange Liste von Werkzeugen"
-   ],
-   "rechts": [
-    "Herr Petersen",
-    "Frau Sommerfeld",
-    "Frau Doktor Yilmaz",
-    "Milo",
-    "Herr Kubin"
-   ]
+   "szene": {
+    "titel": "Fünf Geräusche in einem Schacht",
+    "auftrag": "Alle Stockwerke auf einmal. Wer macht was?",
+    "handgriff": "querschnitt",
+    "form": "schacht",
+    "dunkel": true,
+    "saat": 3,
+    "anfang": "Leg das Ohr an ein dunkles Zimmer. Dann stell jemanden hinein.",
+    "falsch": "Nein. Das klang anders.",
+    "plaetze": [
+     {
+      "raum": "keksdose",
+      "text": "Herr Petersen",
+      "wer": "petersen",
+      "klang": "scheppern",
+      "hoert": "Ein Blech klappert, und jemand zählt leise bis zweiundfünfzig.",
+      "da": "Herr Petersen zählt noch einmal nach. Einer fehlt immer."
+     },
+     {
+      "raum": "klavier",
+      "text": "Frau Sommerfeld",
+      "wer": "sommerfeld",
+      "klang": "szene_viertakt",
+      "hoert": "Vier Takte Klavier, eine Pause, dieselben vier Takte.",
+      "da": "Frau Sommerfeld nickt dem Klavier zu. Es nickt nicht zurück."
+     },
+     {
+      "raum": "praxis",
+      "text": "Frau Doktor Yilmaz",
+      "wer": "yilmaz",
+      "klang": "szene_skelett",
+      "hoert": "Jemand erklärt sehr höflich ein Schlüsselbein und bekommt keine Antwort.",
+      "da": "Frau Doktor Yilmaz hat einen sehr geduldigen Zuhörer."
+     },
+     {
+      "raum": "radiozimmer",
+      "text": "Milo",
+      "wer": "milo",
+      "klang": "szene_zimmerradio",
+      "hoert": "Ein Radio redet, und jemand sagt an den falschen Stellen „ja“.",
+      "da": "Milo sagt noch einmal ja. Es ging um das Wetter auf See."
+     },
+     {
+      "raum": "heizkeller",
+      "text": "Herr Kubin",
+      "wer": "kubin",
+      "klang": "szene_fahrstuhl",
+      "hoert": "Ein tiefes Brummen, dann eine lange Liste von Werkzeugen.",
+      "da": "Herr Kubin ist bei den Zangen angekommen."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_sicherung8",
