@@ -747,6 +747,37 @@ def stammrunde(repo, arbeit):
     print('stammrunde', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+# Wer an den drei Spieltischen mitredet: der Protokollführer beim Verhör (Das falsche Alibi), der Schaffner, der erst durch
+# den Bahnhofslautsprecher sucht und dann das Bild daneben hält (Der Augenzeuge), und die Fahndung im Radio (Gesucht!).
+PROTOKOLL, SCHAFFNER, FAHNDUNG = ['charles', -1.5, 'nah'], ['george', -0.5, 'nah'], ['eponine', -0.5, 'funk']
+
+
+def tischzeilen(repo):
+    """Was an den drei Spieltischen laut gesagt wird. Rollen, Orte und Begriffe bleiben stumm, die darf nicht jeder wissen."""
+    def liste(was):
+        return [x[KURZ] for x in was]
+
+    alibi, zeuge, gesucht = (json.loads((repo / f'content/{d}/vorrat.json').read_text()) for d in ('alibi', 'augenzeuge', 'gesucht'))
+    t = json.loads((repo / f'lib/l10n/app_{KURZ}.arb').read_text())
+    z = [('protokoll', x, PROTOKOLL) for art in alibi['fragen'].values() for x in liste(art)]
+    z += [('protokoll', x, PROTOKOLL) for art in alibi['protokoll'].values() for x in liste(art) if '{' not in x]
+    z += [('schaffner', f"{t['zeuge_gesucht']}: {x}", [*SCHAFFNER[:2], 'funk']) for x in liste(zeuge['gesucht'])]
+    z += [('schaffner', x, SCHAFFNER) for x in liste(zeuge['vorgaben'])] + [('schaffner', x, SCHAFFNER) for art in zeuge['urteil'].values() for x in liste(art)]
+    z += [('fahndung', x, FAHNDUNG) for x in liste(gesucht['auftraege'])]
+    z += [('fahndung', t['gesucht_zuletzt'].replace('{wo}', x) + '.', FAHNDUNG) for x in liste(gesucht['zuletzt'])]
+    z += [('fahndung', f"{t['gesucht_belohnung']}: {x}.", FAHNDUNG) for x in liste(gesucht['belohnung'])]
+    return [(wer, x, r) for (wer, x), r in {(wer, x): r for wer, x, r in z}.items()]
+
+
+def tisch(repo, arbeit):
+    """Die Stimmen der drei Spieltische."""
+    z = tischzeilen(repo)
+    alle = {'kapitel/tisch': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('tisch', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 ZAPF = ['mary', -2, 'telefon', 'alt']
 
 
@@ -1783,6 +1814,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in passagierzeilen(repo)}
     if kennung == 'maulwurf':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in maulwurfzeilen(repo)}
+    if kennung == 'tisch':
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in tischzeilen(repo)}
     if kennung == 'stammrunde':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in stammrundenzeilen(repo)}
     if kennung == 'stummfilm':
@@ -1863,4 +1896,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, stummfilm, hotel, passagiere, maulwurf, stammrunde, tisch, buero, stadt, vorlesen, roman, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
