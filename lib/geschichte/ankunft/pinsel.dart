@@ -155,3 +155,22 @@ Path huegel(double von, double bis, double hoch, double welle, double laenge, [d
     ..lineTo(bis, 2)
     ..close();
 }
+
+/// Eine weiche Linie durch [punkte], ohne Ecken: für Dampf, Bänder und Schnüre.
+Path glatt(List<Offset> punkte) {
+  final p = Path()..moveTo(punkte.first.dx, punkte.first.dy);
+  for (var i = 1; i < punkte.length - 1; i++) {
+    final mitte = Offset.lerp(punkte[i], punkte[i + 1], 0.5)!;
+    p.quadraticBezierTo(punkte[i].dx, punkte[i].dy, mitte.dx, mitte.dy);
+  }
+  return p..lineTo(punkte.last.dx, punkte.last.dy);
+}
+
+/// Bricht einen Satz etwa in der Mitte um, damit eine Sprechblase auch am Handy ganz ins Bild passt.
+String zweizeilig(String text) {
+  var wo = -1;
+  for (var i = 0; i < text.length; i++) {
+    if (text[i] == ' ' && (i - text.length / 2).abs() < (wo - text.length / 2).abs()) wo = i;
+  }
+  return wo < 0 ? text : '${text.substring(0, wo)}\n${text.substring(wo + 1)}';
+}

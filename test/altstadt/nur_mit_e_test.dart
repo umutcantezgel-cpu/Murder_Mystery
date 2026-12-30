@@ -42,6 +42,23 @@ void main() {
     await p.schliesse();
   });
 
+  testWidgets('Wer vor der Tür gleich eine Richtung drückt, läuft los', (t) async {
+    t.view.physicalSize = const Size(1280, 720);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final p = await Altstadtprobe.oeffne(t);
+    await p.warteAuf(find.byKey(const ValueKey('los')));
+    MordakteGame spiel() => t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
+    await bisDerOrtSteht(t, spiel);
+    final vorher = spiel().eigenePosition;
+    await t.sendKeyDownEvent(LogicalKeyboardKey.keyS);
+    await p.warte(20);
+    expect(find.byKey(const ValueKey('los')), findsNothing);
+    await t.sendKeyUpEvent(LogicalKeyboardKey.keyS);
+    expect((spiel().eigenePosition - vorher).distance, greaterThan(0.5), reason: 'die Taste blieb unten');
+    await p.schliesse();
+  });
+
   testWidgets('Bei Herrn Wieland meint die Taste Herrn Wieland, nicht den Dackel davor', (t) async {
     t.view.physicalSize = const Size(1280, 720);
     t.view.devicePixelRatio = 1;

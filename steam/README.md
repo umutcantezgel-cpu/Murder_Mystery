@@ -6,7 +6,7 @@ Der Weg vom Konto bis zur Veröffentlichung. Alles, was ohne Konto geht, liegt f
 |---|---|
 | Bilder für Shop und Bibliothek | `steam/bilder/` (neu zeichnen: `tool/steam/bilder.mjs`) |
 | Screenshots, 1920 × 1080 | `node tool/steam/screenshots.mjs` nach einem Web-Build |
-| Drei Filme, 1920 × 1080: Trailer (59 s), Spielszenen (53 s), Partyspiele (51 s) | `node tool/steam/trailer/bauen.mjs`, `spielszenen.mjs`, `partyspiele.mjs`, Ergebnis in `build/trailer/` |
+| Vier Filme, 1920 × 1080: Trailer (59 s), Spielszenen (53 s), Partyspiele (51 s), Kapitelanfänge (65 s) | `node tool/steam/trailer/bauen.mjs`, `spielszenen.mjs`, `partyspiele.mjs`, `kapitelanfaenge.mjs`, Ergebnis in `build/trailer/` |
 | Texte für die Shopseite, Deutsch und Englisch | `steam/texte/` |
 | Antworten für Inhaltsumfrage, KI-Angabe und Alter | `steam/inhaltsumfrage.md` |
 | Builds für Windows, Linux/Steam Deck und macOS | Lauf „PC-Builds (Steam)“ in GitHub Actions |

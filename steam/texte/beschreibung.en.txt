@@ -3,7 +3,7 @@ The case is solved, but something is missing. There is a locked cabinet at the a
 [img]{STEAM_APP_IMAGE}/extras/tatort.gif[/img]
 
 [h2]One big story[/h2]
-“The Other Half” tells the story of a case that somebody tore in two, in more than 90 chapters. Walk through manor houses, trains and television studios, talk to people who are not telling you everything, and pick up what they overlooked. What you find or decide in one chapter stays with you and matters again later. Play alone or with up to four people. And once the other half is found, a second book begins, with one case for every month.
+“The Other Half” tells the story of a case that somebody tore in two, in 96 chapters. Walk through manor houses, trains and television studios, talk to people who are not telling you everything, and pick up what they overlooked. What you find or decide in one chapter stays with you and matters again later. Play alone or with up to four people. Once the other half is found, a second book begins, with one case for every month. And in “How does it taste?” you win a chocolate factory in 1908, for one day.
 
 [h2]Find the lie[/h2]
 [img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
@@ -49,7 +49,7 @@ The Regulars meet in the back room. Say once who is here, and every game enters 
 [*][b]Flight Risk:[/b] One magpie flees across Europe unseen, and the others hunt it over the board. Two to six people, or solo.
 [*][b]The Butler Did It![/b] A bell rings, one word appears, and you have five seconds. Solo, in turns or as a duel.
 [*][b]The False Alibi:[/b] Everyone was at the same place, and only one of you does not know which. Ask questions, draw a picture together and vote on who is bluffing. For three to eight people.
-[*][b]The Rumour:[/b] pass it on, with crayons, for two to eight people. You draw a sentence, the next person guesses it. In the end The Lantern prints what is left.
+[*][b]The Rumour:[/b] pass it on, with crayons, for two to eight people. You draw a sentence, the next person guesses it. What is left ends up in the paper.
 [*][b]The House of Unruh:[/b] You stand before a locked cabinet, and the others hold the handbook. The clock is running. For two to eight people.
 [*][b]Hotel Peculiar:[/b] At three in the morning the night porter has time for stories. He answers with nothing but yes or no, until you know what went on in that room. 49 rooms, alone or with friends.
 [*][b]Variety Night:[/b] every party game in one show, for two to eight people on their own phones, or passing one device around.
@@ -64,7 +64,7 @@ The Regulars meet in the back room. Say once who is here, and every game enters 
 [*][b]The Magpies:[/b] A very polite gang steals the oddest things all over Europe and takes the next train. Ask your way through 42 cities and knock at the right compartment. Thirty hunts, plus a new one every day.
 [*][b]Stowaways:[/b] There are people without a ticket at the captain’s table, and anyone without a ticket lies. Every table is drawn afresh and can always be solved without guessing. Four crossings.
 [*][b]On the Air:[/b] Vienna in the late fifties, twenty radio plays performed live. You make the sounds: coconuts turn into horses, dried peas into rain. Alone or with up to four.
-[*][b]The Detector Van:[/b] Vienna, 1959. Somewhere in the city, someone is broadcasting without a licence. You turn the aerial until it goes quiet and draw a line on the map, for sixteen nights. Then comes the fox hunt for up to five.
+[*][b]The Detector Van:[/b] Vienna, 1959. Somewhere in the city, someone is broadcasting without a licence. You turn the aerial until it goes quiet and draw a line on the map, for sixteen nights.
 [*][b]Earwitness:[/b] a tape, a dark room, and nothing but footsteps. Recognise people by the way they walk and work out what happened. 48 tapes.
 [*][b]The Puzzle Cabinet:[/b] an old cupboard with a drawer for every kind of puzzle, from safes to secret writing. A new round every day, plus a tournament for two to six people on one device.
 [*][b]Night missions:[/b] quietly through dark houses, past torches and over creaking floorboards.
