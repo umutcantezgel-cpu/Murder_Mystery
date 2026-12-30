@@ -173,7 +173,7 @@ class _FleckenprobeState extends HandgriffZustand<Fleckenprobe> {
     _gezeigt = true;
     _jung = 0;
     Haptics.selection();
-    _klinge('hand_platsch', 0.22, 1.5 + 0.06 * (_spiel.tuch.last.punkte.length % 4));
+    _klinge('hand_tropfen', 0.8, 0.94 + 0.04 * (_spiel.tuch.last.punkte.length % 4));
     setState(() {});
   }
 
@@ -205,7 +205,7 @@ class _FleckenprobeState extends HandgriffZustand<Fleckenprobe> {
         break;
       case Fleckding.tropfen:
         _jung = 0;
-        _klinge('hand_platsch', 0.2, 1.6);
+        _klinge('hand_tropfen', 0.8);
       case Fleckding.wischen:
         _klinge('stift', 0.12, 0.8);
       case Fleckding.druck:

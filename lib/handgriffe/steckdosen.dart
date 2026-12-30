@@ -211,15 +211,14 @@ class _SteckdosenState extends HandgriffZustand<Steckdosen> {
     switch (was) {
       case Steckding.steckt:
         Haptics.medium();
-        klinge('stufe', 0.6);
-        klinge('schalter', 0.4, 0.9);
+        klinge('hand_steckerrein', 0.8);
         if (wer != null) {
           _seit[wer] = 0;
           if (_spiel.erstmals(wer)) sage(_spiel.geraete[wer].text);
         }
       case Steckding.gezogen:
         Haptics.light();
-        klinge('schalter', 0.4, 0.75);
+        klinge('hand_steckerraus', 0.7);
       case Steckding.hell:
         sage(w.text('hell'));
       case Steckding.zuviel || Steckding.knall:

@@ -166,7 +166,16 @@ class Werkstatt {
         'treppenhaus' => _treppenhaus(r, s, v),
         'ausprobieren' => _ausprobieren(r, s, v),
         'zuzweit' => _zuzweit(r, s, v),
+        'doppelsinn' => _doppelsinn(r, s, v),
+        'stricken' => _stricken(r, s, v),
+        'kerzen' => _kerzen(r, s, v),
+        'zustellen' => _zustellen(r, s, v),
+        'nachstellen' => _nachstellen(r, s, v),
+        'dirigieren' => _dirigieren(r, s, v),
         'gegenton' => _gegenton(r, s, v),
+        'tanz' => _tanz(r, s, v),
+        'statuen' => _statuen(r, s, v),
+        'zuruf' => _zuruf(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
@@ -788,6 +797,153 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Zwei bis fünf Fragen an einen Chor, der nur mit Liedern antwortet. Ab Stufe vier fehlen die Titel, bis man ein Lied gehört hat.
+  Json _dirigieren(Rng r, int s, Json v) {
+    final alle = (v['lieder']! as Map).cast<String, Json>(), wahl = [...alle.keys]..shuffleMit(r);
+    final n = const [2, 3, 4, 4, 5][s], da = wahl.take(const [3, 4, 5, 5, 6][s]).toList()..shuffleMit(r);
+    return {
+      if (s >= 3) 'auftrag': _t(v['stumm']! as List),
+      'aussehen': {...r.pick([...(v['leute']! as List).cast<Json>().where((p) => p['gender'] == 'm')])}..remove('name'),
+      for (final f in const ['falsch', 'ertappt', 'schnell']) f: _t(r.pick(v[f]! as List) as List),
+      if (s >= 3) 'stumm': true,
+      'fragen': [
+        for (final k in wahl.take(n)) {'lied': k, 'text': _t(alle[k]!['frage']! as List), 'gut': _t(alle[k]!['gut']! as List)},
+      ],
+      'lieder': [
+        for (final k in da) {'lied': k, 'titel': _t(alle[k]!['titel']! as List)},
+      ],
+    };
+  }
+
+  /// Drei bis fünf gestehen, und nur bei einer Person fällt es wirklich herunter, ohne dass jemand aufwacht.
+  Json _nachstellen(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 5][s], faelle = (v['faelle']! as Map).cast<String, Json>(), wer = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final falsch = ['gong', 'schnarchen', 'schreien', 'niesen', 'pusten', 'uhr', 'kisten']..shuffleMit(r), um = 20 + r.nextInt(8) * 5 + (r.nextInt(2) + 1) * 60;
+    final arten = [...falsch.take(n - 1), s < 2 ? r.pick(const ['angel', 'teppich']) : r.pick(const ['ball', 'ball', 'angel', 'teppich'])]..shuffleMit(r);
+    Json ohneName(Json p) => {...p}..remove('name');
+    final zeit = '${um ~/ 60}:${'${um % 60}'.padLeft(2, '0')}';
+    return {
+      'ding': r.pick(v['dinge']! as List),
+      'gestaendnisse': [
+        for (final (i, art) in arten.indexed)
+          {
+            'art': art,
+            'name': wer[i]['name'],
+            'aussehen': ohneName(wer[i]),
+            if (art == 'uhr') 'mit_aussehen': ohneName(wer.last),
+            if (art == 'uhr' || art == 'kisten') 'um': zeit,
+            if (art == 'kisten') 'zahl': 4 + s ~/ 2,
+            'sagt': _satz(r.pick(faelle[art]!['sagt']! as List) as List, {'Z': _uhrworte(um)}),
+            for (final f in const ['leise', 'laut', 'ende'])
+              if (faelle[art]![f] case final List<Object?> x) f: _t(x),
+            'grund': _satz(faelle[art]!['grund']! as List, {'A': '${wer[i]['name']}', 'B': '${wer.last['name']}'}),
+          },
+      ],
+    };
+  }
+
+  /// Drei bis sieben Türen, dazu ein paar Stempel zu viel. Ab der dritten Stufe liegt am Ende noch ein fremder Brief in der Tasche.
+  Json _zustellen(Rng r, int s, Json v) {
+    final n = 3 + s, m = const [4, 5, 7, 8, 8][s], faelle = (v['faelle']! as Map).cast<String, Json>(), arten = [...faelle.keys]..shuffleMit(r), namen = [...(v['namen']! as List)]..shuffleMit(r);
+    final stempel = arten.take(m).toList()..shuffleMit(r);
+    return {
+      'tueren': [
+        for (final (i, was) in arten.take(n).indexed)
+          {'was': was, 'name': _t(namen[i] as List), 'klingelt': _t(r.pick(faelle[was]!['klingelt']! as List) as List), 'danach': _t(r.pick(faelle[was]!['danach']! as List) as List)},
+      ],
+      'stempel': [
+        for (final was in stempel) {'was': was, 'wort': _t(faelle[was]!['wort']! as List), 'falsch': _t(faelle[was]!['falsch']! as List)},
+      ],
+      if (s >= 2) 'frage': {'was': r.pick(arten.take(n).toList()), 'zahl': 1 + r.nextInt(3)},
+    };
+  }
+
+  /// Eine Uhrzeit, wie man sie sagt: halb neun, Viertel nach acht.
+  String _uhrworte(int minuten) {
+    final h = (minuten ~/ 60 + 11) % 12 + 1, m = minuten % 60, danach = h % 12 + 1, de = sprache == 'de';
+    if (m == 0) return de ? '${h == 1 ? 'ein' : _zahl(h)} Uhr' : '${_zahl(h)} o’clock';
+    if (m == 30) return de ? 'halb ${_zahl(danach)}' : 'half past ${_zahl(h)}';
+    if (de && (m == 25 || m == 35)) return 'fünf ${m < 30 ? 'vor' : 'nach'} halb ${_zahl(danach)}';
+    final weit = m < 30 ? m : 60 - m, zahl = weit == 15 ? (de ? 'Viertel' : 'quarter') : (weit == 20 ? (de ? 'zwanzig' : 'twenty') : (weit == 25 ? 'twenty-five' : _zahl(weit)));
+    return m < 30 ? '$zahl ${de ? 'nach' : 'past'} ${_zahl(h)}' : '$zahl ${de ? 'vor' : 'to'} ${_zahl(danach)}';
+  }
+
+  /// Zwei bis fünf Kerzen, erst mit ganzen und halben Kerben, dann immer feiner. In jeder zweiten Nacht fällt dabei der Strom aus.
+  Json _kerzen(Rng r, int s, Json v) {
+    final n = const [2, 3, 4, 4, 5][s], kerbe = const [60, 60, 60, 30, 30][s], fein = const [30, 30, 15, 10, 5][s], raeume = [...(v['raeume']! as List).cast<Json>()]..shuffleMit(r);
+    final jetzt = r.nextInt(180 ~/ fein) * fein, moeglich = [for (var b = (kerbe / 3 / fein).ceil() * fein; b <= kerbe * 5; b += fein) b]..shuffleMit(r), brennt = <int>[];
+    for (final b in moeglich) {
+      if (brennt.length < n && brennt.every((x) => (x - b).abs() >= kerbe ~/ 3)) brennt.add(b);
+    }
+    final halter = ['leuchter', 'tasse', 'griff', 'laterne', 'teller']..shuffleMit(r);
+    String um(int b) {
+      final m = (jetzt - b + 1440) % 1440;
+      return '${m ~/ 60}:${'${m % 60}'.padLeft(2, '0')}';
+    }
+
+    return {
+      'auftrag': _t(v[kerbe == 60 ? 'stunde' : 'halbe']! as List),
+      'jetzt': um(0),
+      'kerbe': kerbe,
+      if (r.nextInt(2) == 0) ...{'strom': um(brennt.first), 'gewitter': true},
+      'kerzen': [
+        for (final (i, b) in brennt.indexed)
+          {'um': um(b), 'halter': halter[i], 'name': _t(raeume[i]['name']! as List), 'zeit': _uhrworte((jetzt - b + 1440) % 1440), 'danach': _satz(raeume[i]['danach']! as List, {'Z': _uhrworte((jetzt - b + 1440) % 1440)})},
+      ],
+    };
+  }
+
+  /// Ein Schal als Tagebuch: drei bis sechs Stücke. Auf den hohen Stufen gibt es eine Machart in zwei Farben, dann nennt die Karte die Wolle.
+  Json _stricken(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], vorrat = v['stuecke']! as Json, garne = [...(v['garne']! as List).cast<Json>()]..shuffleMit(r);
+    final farben = garne.take(const [2, 2, 3, 3, 3][s]).toList(), arten = ['locker', 'fest', 'gefallen', 'gleich', 'halb']..shuffleMit(r);
+    // Das halbe Stück hängt immer an der Nadel, also ganz am Ende.
+    final gewaehlt = arten.take(math.min(n - (s >= 3 ? 1 : 0), 5)).toList();
+    if (s >= 3) gewaehlt.add(gewaehlt.firstWhere((a) => a != 'halb' && a != 'gleich'));
+    final reihe = [for (final a in gewaehlt..shuffleMit(r)) if (a != 'halb') a, if (gewaehlt.contains('halb')) 'halb'];
+    final schon = <String>{}, stuecke = <Json>[];
+    for (final (i, art) in reihe.indexed) {
+      final was = vorrat[art]! as Json, doppelt = reihe.where((a) => a == art).length > 1;
+      // Jede Farbe kommt dran, und dieselbe Machart nie zweimal in derselben.
+      var f = farben[i % farben.length];
+      if (schon.contains('$art ${f['id']}')) f = farben[(i + 1) % farben.length];
+      schon.add('$art ${f['id']}');
+      final stunden = [...(was['stunden']! as List).cast<List>()]..shuffleMit(r), farbe = {'F': _t(f['name']! as List)};
+      final stunde = stunden.firstWhere((x) => stuecke.every((y) => !'${y['stunde']}'.startsWith(_t(x))));
+      stuecke.add({'garn': f['id'], 'art': art, 'stunde': doppelt ? '${_t(stunde)}${_t(stunde).endsWith('!') ? '' : '.'}${_satz(v['dazu']! as List, farbe)}' : _t(stunde), 'name': _satz(was['name']! as List, farbe), 'danach': _t(r.pick(was['danach']! as List) as List)});
+    }
+    return {
+      'auftrag': _t(v['auftraege']! as List),
+      'garne': [for (final f in farben) {'id': f['id'], 'farbe': f['farbe']}],
+      'stuecke': stuecke,
+    };
+  }
+
+  /// Eine Durchsage für zwei Zuhörer: zu jeder Nachricht ein versteckter Satz, dazu verräterische und sinnlose.
+  Json _doppelsinn(Rng r, int s, Json v) {
+    final alle = [...(v['saetze']! as List).cast<Json>()]..shuffleMit(r), n = const [2, 3, 4, 4, 5][s], leute = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final namen = {'A': '${leute[0]['name']}', 'B': '${leute[1]['name']}'}, soll = alle.take(n).toList();
+    final folgen = {for (final w in const ['klappt', 'verraten', 'verwirrt']) w: [...(v[w]! as List).cast<List>()]..shuffleMit(r)};
+    String folge(String was) => _satz(folgen[was]!.removeLast(), namen);
+    final klar = [...soll]..shuffleMit(r), wirr = [...(v['wirr']! as List).cast<List>()]..shuffleMit(r);
+    final saetze = <Json>[
+      for (final x in soll) {'fuer': x['freund'], 'freund': x['freund'], 'fremd': x['fremd'], 'text': _t(x['gut']! as List), 'folge': folge('klappt')},
+      for (final x in klar.take(const [1, 1, 1, 2, 2][s])) {'art': 'klar', 'freund': x['freund'], 'fremd': x['merkt'], 'text': _t(x['klar']! as List), 'folge': folge('verraten')},
+      for (final x in wirr.take(const [0, 1, 1, 2, 1][s])) {'art': 'wirr', 'freund': x.first, 'fremd': x.first, 'text': _t(x.sublist(1)), 'folge': folge('verwirrt')},
+    ]..shuffleMit(r);
+    return {
+      'auftrag': _satz(v['auftraege']! as List, namen),
+      'freund_name': namen['A'],
+      'freund_aussehen': leute[0],
+      'freund_ort': r.pick(const ['kammer', 'boot']),
+      'fremd_name': namen['B'],
+      'fremd_aussehen': leute[1],
+      'fremd_ort': r.pick(const ['stube', 'amt']),
+      'botschaften': [for (final x in soll) {'id': x['freund'], 'text': _t(x['soll']! as List)}],
+      'saetze': saetze,
+    };
+  }
+
   /// Ein Fest: Jeder Gast hat eine Marotte, und zu jeder gibt es genau eine, die sie ergänzt.
   Json _zuzweit(Rng r, int s, Json v) {
     final n = const [2, 3, 4, 5, 6][s], paare = ([...(v['paare']! as List).cast<Json>()]..shuffleMit(r)).take(n).toList();
@@ -982,6 +1138,86 @@ class Werkstatt {
         for (final z in [...regal]..shuffleMit(r)) {'id': z, 'name': _t(alle[z]![1]), 'bild': alle[z]![2], 'farbe': '#${alle[z]![3]}', 'sorte': alle[z]![4], 'text': _t(alle[z]![5])},
       ],
       'flecken': flecken,
+    };
+  }
+
+  /// Eine Tanzstunde. Später werden die Figuren länger, der Takt geht schneller, und mittendrin hüpft man.
+  Json _tanz(Rng r, int s, Json v) {
+    final n = const [2, 2, 3, 3, 4][s], takte = const [2, 3, 3, 4, 5][s], wege = ['gerade', 'bogen', 'kreis']..shuffleMit(r), gut = [...(v['gut']! as List)]..shuffleMit(r);
+    final bahnen = [...wege.take(n - 1), 'acht'];
+    List<String> schritte(int takte, {required bool huepft, required bool verbeugt}) {
+      // Jeder Takt hat drei Schläge: laufen, einmal warten oder hüpfen. Kein Fuß kommt zweimal nacheinander.
+      final aus = <String>[], h = huepft ? 1 + r.nextInt(math.max(1, takte - (verbeugt ? 2 : 1))) : -1;
+      var rechts = r.nextInt(2) == 0;
+      String fuss() {
+        final x = rechts ? 'r' : 'l';
+        rechts = !rechts;
+        return x;
+      }
+
+      for (var i = 0; i < takte; i++) {
+        final letzter = i == takte - 1;
+        if (i == h) {
+          aus.addAll([fuss(), 'h', '-']);
+        } else if (letzter && verbeugt) {
+          aus.addAll([fuss(), '-', 'v']);
+        } else {
+          aus.addAll([fuss(), fuss(), if (!letzter && r.nextInt(5) < s) fuss() else '-']);
+        }
+      }
+      return aus;
+    }
+
+    return {
+      'schuhe': r.pick(v['schuhe']! as List),
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'takt': const [0.72, 0.64, 0.58, 0.53, 0.48][s],
+      'figuren': [
+        for (final (i, b) in bahnen.indexed)
+          () {
+            final f = r.pick(v[b]! as List) as List, letzte = i == n - 1;
+            return {'id': 'f$i', 'titel': _t(f[0]), 'bahn': b, 'schritte': schritte(takte + (letzte ? 1 : 0), huepft: s > 0 && i > 0, verbeugt: letzte), 'text': _t(f[1]), 'gut': _t(gut[i]), 'nochmal': _t(r.pick(v['nochmal']! as List))};
+          }(),
+      ],
+    };
+  }
+
+  /// Gleiche Masken im dunklen Saal. Später sind es mehr, sie halten länger durch, und zwei verraten sich auf dieselbe Weise nie im selben Saal.
+  Json _statuen(Rng r, int s, Json v) {
+    final leute = [...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r), ruhig = [...(v['ruhig']! as List).cast<List<Object?>>()]..shuffleMit(r), arten = <Object?>{};
+    final zappelt = leute.where((x) => arten.add(x[1])).take(const [2, 3, 3, 4, 5][s]).toList();
+    Json wer(int i, List<Object?> x, int haut) => {'id': 'p$i', 'name': _t(x[0]), 'irrtum': _t(r.pick(v['irrt']! as List)), 'haut': x[haut], 'haar': x[haut + 1]};
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'tempo': const [0.7, 0.8, 1.0, 1.15, 1.3][s],
+      'saat': r.nextInt(90),
+      'statuen': <Json>[
+        for (final (i, x) in zappelt.indexed) {...wer(i, x, 4), 'art': x[1], 'merkmal': _t(x[2]), 'gut': _t(x[3])},
+        for (final (i, x) in ruhig.take(const [3, 3, 4, 4, 3][s]).indexed) {...wer(20 + i, x, 1), 'art': 'still'},
+      ]..shuffleMit(r),
+    };
+  }
+
+  /// Rufe über das Wasser. Später sind es mehr Wörter, und der Wind lässt weniger Platz.
+  Json _zuruf(Rng r, int s, Json v) {
+    final rufe = [...(v['rufe']! as List).cast<List<Object?>>()]..shuffleMit(r), falsch = const [1, 2, 2, 3, 3][s];
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'verweht': _t(r.pick(v['verweht']! as List)),
+      'wind': const [0.4, 0.46, 0.52, 0.6, 0.66][s],
+      'saat': r.nextInt(90),
+      'rufe': [
+        for (final (i, x) in rufe.take(const [2, 3, 3, 4, 5][s]).indexed)
+          {
+            'id': 'r$i',
+            'frage': _t(x[0]),
+            'antwort': _t(x[1]),
+            'worte': <Json>[
+              {'id': 'gut', 'text': _t(x[2]), 'richtig': true},
+              for (final (k, w) in ([...(x[3]! as List)]..shuffleMit(r)).take(falsch).indexed) {'id': 'w$k', 'text': _t((w as List)[0]), 'echo': _t(w[1])},
+            ]..shuffleMit(r),
+          },
+      ],
     };
   }
 

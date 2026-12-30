@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../alibi/gemeinsam/am_tisch.dart' show Tischregeln;
 import '../alibi/gemeinsam/tisch.dart';
 import '../alibi/vorrat.dart';
@@ -122,6 +124,10 @@ class Buntertisch implements Tischregeln {
   List<Buntgast> leute = const [];
   Buntphase phase = Buntphase.ende;
   List<Nummernart> programm = const [];
+
+  /// Statt eines gewürfelten Programms, um einzelne Nummern anzusehen.
+  @visibleForTesting
+  static List<Nummernart>? probeprogramm;
   int nr = 0, stufe = 1;
   bool andereFassung = false;
 
@@ -282,7 +288,7 @@ class Buntertisch implements Tischregeln {
         leute = [for (final (id, name) in sitze) Buntgast(id, name)];
         folge = welcher < 0 ? null : welcher;
         einGeraet = geraete == 1;
-        programm = (folge == null ? Abendlaenge.values[wieLang] : Abendlaenge.staffel).programm(leute.length, math.Random(zahl), einGeraet: einGeraet);
+        programm = probeprogramm ?? (folge == null ? Abendlaenge.values[wieLang] : Abendlaenge.staffel).programm(leute.length, math.Random(zahl), einGeraet: einGeraet);
         _alibi = a.cast<String>();
         _zeugen = b.cast<int>();
         _gesucht = d.cast<String>();

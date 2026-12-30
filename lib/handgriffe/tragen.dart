@@ -139,7 +139,7 @@ class _TorteTragenState extends HandgriffZustand<TorteTragen> {
         if (t.isNotEmpty) melde(t);
       case Trageereignis.rutscht:
         Haptics.heavy();
-        Klang.instanz.spiele('regung_geschirr', laut: 0.8);
+        Klang.instanz.spiele('hand_torte', laut: 0.9);
         melde(_rutscht.isEmpty ? L.of(context).handgriff_tragen_rutscht : _rutscht[(_spiel.gerutscht - 1) % _rutscht.length]);
       case Trageereignis.geschafft:
         ruheTasten();

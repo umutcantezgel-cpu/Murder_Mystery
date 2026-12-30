@@ -14,6 +14,7 @@ import '../../app/wartebild.dart';
 import '../../augenzeuge/tischrunde.dart' show Schritte;
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
+import '../../grosse_buehne/saalseiten.dart';
 import '../../handgriffe/handgriff_szene.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
@@ -27,6 +28,7 @@ import '../siegerehrung.dart';
 import '../spieltisch.dart' show stempelTinte, stempelWort;
 import '../verschicken.dart';
 import '../werkstatt.dart';
+import 'gross.dart';
 import 'streich.dart';
 import 'tisch.dart';
 
@@ -253,6 +255,32 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
 
   void los() => ziehFrei(['los', math.Random().nextInt(1 << 30), _runden, _stufe, _streiche, tisch.fassung]);
 
+  // Für die große Bühne (`gross.dart`).
+  Werkstatt get werkstatt => _w!;
+  int get gleich => _gleich;
+  int get seit => _seit;
+  int? get frist => _frist;
+  String? get aufruf => _meldung;
+  Widget kopf(int i, double groesse) => Kopf(_platz(tisch.leute[i]), stiftVon(tisch.leute[i].id), groesse: groesse, name: false);
+
+  /// Wer sich die Schublade [i] wünscht.
+  Widget? wunschkoepfe(int i) {
+    final wer = [for (final MapEntry(:key, :value) in _wuensche.entries) if (value == i && tisch.platz(key) != null) key];
+    if (wer.isEmpty) return null;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 3,
+      runSpacing: 3,
+      children: [for (final id in wer) Kopf((look: lookVon(id), name: ''), stiftVon(id), groesse: 34, name: false)],
+    );
+  }
+
+  /// Wer am Ende noch einen Satz bekommt.
+  ({Wettknobler? hand, Wettknobler? sauber}) get ehren {
+    Wettknobler? vorn(int Function(Wettknobler) wert) => tisch.rangfolge.where((p) => wert(p) > 0).fold<Wettknobler?>(null, (a, p) => a == null || wert(p) > wert(a) ? p : a);
+    return (hand: vorn((p) => p.siege), sauber: vorn((p) => p.sauber));
+  }
+
   String _namen(Iterable<int> plaetze) => [for (final i in plaetze) tisch.leute[i].name].join(', ');
   Platz _platz(Wettknobler t) => (look: lookVon(t.id), name: t.name);
 
@@ -261,6 +289,7 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
   @override
   Widget build(BuildContext context) {
     if (_w == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Wettsaal(this));
     return MZurueck(onZurueck: () => _knobelt && _gleich == 0 ? unawaited(_gibAuf()) : raus(), child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -373,16 +402,7 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
         auswahl: t.auswahl,
         kennung: 'wette-lade',
         onWahl: ich ? (i) => zieh('lade', i) : _wuenschDir,
-        marken: (i) {
-          final wer = [for (final MapEntry(:key, :value) in _wuensche.entries) if (value == i && t.platz(key) != null) key];
-          if (wer.isEmpty) return null;
-          return Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 3,
-            runSpacing: 3,
-            children: [for (final id in wer) Kopf((look: lookVon(id), name: ''), stiftVon(id), groesse: 34, name: false)],
-          );
-        },
+        marken: wunschkoepfe,
       ),
     );
   }
@@ -501,7 +521,7 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
   Widget _wartet(BuildContext context) {
     final l = L.of(context), t = tisch, s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context), meins = switch (t.platz(meineId)) { null => null, final i => t.leute[i].zug };
     final text = s.text.copyWith(fontSize: breit ? 21 : 17.5, height: 1.25);
-    final reihe = [for (final p in t.leute) if (t.sitzt(p.id) || p.zug != null) p]..sort((a, b) => _reihung(a).compareTo(_reihung(b)));
+    final reihe = [for (final p in t.leute) if (t.sitzt(p.id) || p.zug != null) p]..sort((a, b) => reihung(a).compareTo(reihung(b)));
     return _seite(
       context,
       key: ValueKey('wette-wartet-${t.runde}'),
@@ -548,7 +568,7 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
   }
 
   /// Fertige nach Zeit, dann wer noch knobelt, zuletzt wer aufgegeben hat.
-  static int _reihung(Wettknobler t) => switch (t.zug) { null => 1 << 20, final z when z.guete == 0 => 1 << 21, final z => z.sekunden };
+  static int reihung(Wettknobler t) => switch (t.zug) { null => 1 << 20, final z when z.guete == 0 => 1 << 21, final z => z.sekunden };
 
   Widget _stand(BuildContext context) {
     final l = L.of(context), t = tisch, s = MSchrift.von(context), breit = MRahmen.doppelseite(context), letzte = t.runde + 1 >= t.runden, bereit = t.fertig(meineId);
@@ -561,7 +581,7 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
         if (t.platz(meineId) != null && !bereit)
           MKnopf(key: const ValueKey('wette-weiter'), text: neben != null ? l.abend_weiter : letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: neben != null ? Icons.arrow_forward_rounded : letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => zieh('fertig')),
       ],
-      child: Punkteschienen(
+      child: schautHoch ? handblick(dazu: t.platz(meineId) == null ? null : t.leute[t.platz(meineId)!].dazu ?? 0, punkte: neben == null ? t.leute.elementAtOrNull(t.platz(meineId) ?? -1)?.punkte : null) : Punkteschienen(
         leute: [
           for (final p in t.leute)
             (
@@ -580,8 +600,8 @@ class WettrundeTischState extends State<WettrundeTisch> with Inhaltholer<Wettrun
 
   Widget _ende(BuildContext context) {
     final l = L.of(context), t = tisch, rang = t.rangfolge, f = MFarben.von(context), breit = MRahmen.doppelseite(context), text = MSchrift.von(context).text.copyWith(fontSize: breit ? 21 : 17.5, height: 1.25);
-    Wettknobler? spitze(int Function(Wettknobler) wert) => rang.where((p) => wert(p) > 0).fold<Wettknobler?>(null, (a, p) => a == null || wert(p) > wert(a) ? p : a);
-    final hand = spitze((p) => p.siege), sauber = spitze((p) => p.sauber), knapp = rang.length > 1 && rang[1].punkte == rang[0].punkte && rang[1].sekunden != rang[0].sekunden;
+    final (:hand, :sauber) = ehren;
+    final knapp = rang.length > 1 && rang[1].punkte == rang[0].punkte && rang[1].sekunden != rang[0].sekunden;
     return _seite(
       context,
       key: const ValueKey('wette-ende'),

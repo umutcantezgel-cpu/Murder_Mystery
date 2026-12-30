@@ -16,6 +16,7 @@ import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../ermittlung/zitat.dart';
 import '../../gesucht/teile.dart' show Reglerreihe;
+import '../../grosse_buehne/handblick.dart';
 import '../../kabinett/siegerehrung.dart';
 import '../../klang/klang.dart';
 import '../../klang/regie.dart';
@@ -31,6 +32,7 @@ import '../gespraech.dart';
 import '../stand.dart';
 import '../teile.dart';
 import '../vorrat.dart';
+import 'gross.dart';
 import 'tisch.dart';
 
 /// „Hotel Sonderbar“ mit einem Gerät für jeden (Route `/hotel/runde`). Ohne Runde geht es dorthin, wo man sich trifft.
@@ -131,7 +133,7 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
   Zimmer get _z => _v!.zimmer[tisch.nr];
 
   /// Herr Leise sitzt in dem Gerät, das eingeladen hat, damit er in einem Zimmer nicht aus jedem Handy redet.
-  bool get _redetHier => runde.gastgeber || Musikregie.instanz.gastHoert.value;
+  bool get _redetHier => runde.fuehrtKlang || Musikregie.instanz.gastHoert.value;
 
   @override
   Object? stelle() => (tisch.phase, tisch.runde, tisch.gefragt.length, tisch.klingeln.length, tisch.leute.isEmpty);
@@ -226,6 +228,13 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
     }
   }
 
+  // Für die große Bühne (`gross.dart`).
+  Zimmer get zimmer => _z;
+  int? get neuImBuch => _neuImBuch;
+  String get marke => _marke;
+  String antwortwort(L l, Antwort a) => _wort(l, a);
+  Widget kopf(int i, double groesse) => Kopf(_platz(tisch.leute[i]), stiftVon(tisch.leute[i].id), groesse: groesse, name: false);
+
   Platz _platz(Spaetgast m) => (look: lookVon(m.id), name: m.name);
   int? get _ich => tisch.platz(meineId);
 
@@ -238,6 +247,7 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
   @override
   Widget build(BuildContext context) {
     if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Hotelsaal(this));
     return MZurueck(onZurueck: raus, child: mitZuruf(context, tisch.leute.isEmpty || _stelltAuf ? _aufstellung(context) : _inhalt(context)));
   }
 
@@ -359,7 +369,7 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
             if (t.phase == Spaetphase.letzte && !t.klingeln.containsKey(ich)) Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.spaet_letzte, style: text.copyWith(color: f.akzentHell))),
             const SizedBox(height: 12),
             _erklaerungen(context),
-          ] else ...[
+          ] else if (!schautHoch) ...[
             _amTresen(
               context,
               _halle(context, regung: q == null ? null : (zahl: t.runde * 100 + t.gefragt.length, antwort: q.antwort), stimmung: neu != null ? PortraitStimmung.erschrocken : (q?.antwort == Antwort.nein ? PortraitStimmung.ruhig : PortraitStimmung.freundlich)),
@@ -526,7 +536,7 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
       knoepfe: [
         if (ich != null) MKnopf(key: const ValueKey('spaet-weiter'), text: schon ? l.unruh_warte : (t.letztesZimmer ? l.ermittlung_weiter : l.spaet_naechstes), icon: Icons.arrow_forward_rounded, gross: true, onPressed: schon ? null : () => zieh('bereit')),
       ],
-      child: Column(
+      child: schautHoch ? _blick(context) : Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _amTresen(context, _halle(context), Sprechzettel(text: _z.loesung, spitze: 0.41, gross: true)),
@@ -543,6 +553,12 @@ class HotelrundeTischState extends State<HotelrundeTisch> with Inhaltholer<Hotel
       ),
     );
   }
+
+  /// Die Bühne erzählt, wie es war. Hier steht nur, was es einem selbst gebracht hat.
+  Widget _blick(BuildContext context) => switch (_ich) {
+    final i? => Handblick(ich: _platz(tisch.leute[i]), farbe: stiftVon(meineId), dazu: tisch.leute[i].dazu ?? 0, punkte: neben == null ? tisch.leute[i].punkte : null),
+    null => const SizedBox.shrink(),
+  };
 
   /// Eine Erklärung und alle, die an sie geglaubt haben.
   Widget _gruppe(BuildContext context, int i, String erklaerung, String? antwort) {

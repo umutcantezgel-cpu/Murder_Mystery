@@ -97,6 +97,12 @@ const Map<String, int> geraeuschNamen = {
   'taste_spieluhr_75': 1,
   'taste_spieluhr_81': 1,
   'taste_spieluhr_87': 1,
+  // Ein Männerchor mit geschlossenem Mund
+  'taste_summen_37': 1,
+  'taste_summen_43': 1,
+  'taste_summen_49': 1,
+  'taste_summen_55': 1,
+  'taste_summen_61': 1,
   // Heizungsrohre, dieselben Tonhöhen
   'taste_rohr_57': 1,
   'taste_rohr_63': 1,
@@ -453,9 +459,67 @@ const Map<String, int> geraeuschNamen = {
   'hand_teig': 3,
   'hand_zisch': 3,
   'hand_band': 2,
+  'hand_knarz': 2,
+  'hand_nuss': 2,
+  'hand_stiefelaus': 2,
+  'hand_schluerf': 2,
+  'hand_kastanie': 4,
+  'hand_streichholzbein': 3,
+  'hand_buegel': 4,
+  'hand_loewenzahn': 2,
+  'hand_schmatzt': 2,
+  'hand_birnedreht': 3,
+  'hand_birneraus': 2,
+  'hand_draht': 3,
+  'hand_haende': 3,
+  'hand_sicherung': 2,
+  'hand_sicherungraus': 2,
+  'hand_rolleauf': 2,
+  'hand_rollezu': 2,
+  'hand_zucker': 2,
+  'hand_fluegel': 2,
+  'hand_steckerrein': 2,
+  'hand_steckerraus': 2,
+  'hand_tropfen': 4,
+  'hand_gewicht': 3,
+  'hand_waagekippt': 2,
+  'hand_briefschlitz': 2,
+  'hand_kristall': 2,
+  'hand_klemme': 2,
+  'hand_zwerg': 3,
+  'hand_torte': 2,
+  'hand_kannezurueck': 2,
+  'hand_nadeln': 4,
+  'hand_reihe': 3,
+  'hand_ribbeln': 2,
+  'hand_masche': 2,
+  'hand_sprechtaste': 2,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,
+  // Geschafft und daneben, je Fall in seiner Musik (musik/fallzeichen.dart)
+  'erfolg_schlosskeller': 2,
+  'pech_schlosskeller': 1,
+  'erfolg_gewoelbe': 2,
+  'pech_gewoelbe': 1,
+  'erfolg_ravensmoor': 2,
+  'pech_ravensmoor': 1,
+  'erfolg_nachtexpress': 2,
+  'pech_nachtexpress': 1,
+  'erfolg_blue_palm': 2,
+  'pech_blue_palm': 1,
+  'erfolg_sendeschluss': 2,
+  'pech_sendeschluss': 1,
+  'erfolg_abendfrieden': 2,
+  'pech_abendfrieden': 1,
+  'erfolg_siegel': 2,
+  'pech_siegel': 1,
+  'erfolg_zartbitter': 2,
+  'pech_zartbitter': 1,
+  'erfolg_maskenball': 2,
+  'pech_maskenball': 1,
+  'erfolg_geschichte': 2,
+  'pech_geschichte': 1,
 };
 
 /// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`, `taste_rohr_<n>`, `taste_faden_<n>`).
@@ -463,6 +527,9 @@ const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
 
 /// Dasselbe für das Kinoklavier (`taste_kino_<n>`): Es hat auch eine linke Hand.
 const List<int> kinotastenMitte = [33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93];
+
+/// Fünf Herren, die summen (`taste_summen_<n>`): tiefer Bass bis Tenor.
+const List<int> summtastenMitte = [37, 43, 49, 55, 61];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].
 List<String> geraeuschDateien(String name) {
@@ -591,7 +658,7 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'zart_runde', 'zart_stunde', 'zart_klonk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'bis_mitternacht', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf', 'freibad', 'nummer_vier', 'waldmeister', 'von_hier', 'windstille', 'sechzig', 'nur_eine_decke', 'letzter_halt', 'sieben_b', 'dreizehn_sprossen', 'igel', 'achtundzwanzig_saetze', 'da_ist_er', 'alle_lachen', 'neununddreissig', 'zum_zweiten', 'freies_ende', 'alle_zehn', 'mit_mir', 'fuhre_fuenfzehn', 'vierzehn_fuhren', 'welche_zeile', 'angekommen', 'verhoer_pforte', 'ohne_absender', 'laengste_nacht', 'verhoer_moin', 'verhoer_hering', 'achtundzwanzig', 'laengsseits', 'ein_wort', 'zwoelf_karten'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'zart_runde', 'zart_stunde', 'zart_klonk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'schleichen_schoko', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'bis_mitternacht', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf', 'freibad', 'nummer_vier', 'waldmeister', 'von_hier', 'windstille', 'sechzig', 'nur_eine_decke', 'letzter_halt', 'sieben_b', 'dreizehn_sprossen', 'igel', 'achtundzwanzig_saetze', 'da_ist_er', 'alle_lachen', 'neununddreissig', 'zum_zweiten', 'freies_ende', 'alle_zehn', 'mit_mir', 'fuhre_fuenfzehn', 'vierzehn_fuhren', 'welche_zeile', 'angekommen', 'verhoer_pforte', 'ohne_absender', 'laengste_nacht', 'verhoer_moin', 'verhoer_hering', 'achtundzwanzig', 'laengsseits', 'ein_wort', 'zwoelf_karten', 'neunzehn_loeffel', 'zwoelftes_brot', 'zuckerguss', 'zwanzig_decken', 'spiegelverkehrt', 'sieben_spuren', 'vier_minuten_ei', 'gassenhauer', 'silas_rudert', 'bis_an_die_fenster', 'veilchen', 'er_rollt', 'vierzig_schwaene', 'frisch_gewaschen', 'pelikan', 'klebeband_viereck', 'leere_buegel', 'suppe_um_eins', 'keine_glocke', 'himmelblau', 'lehmofen', 'vanille', 'einmal_je_minute', 'zwei_doerfer', 'foyer'};
 
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// neun Akten, der Fall des Tages oder die Werkzeuge sie brauchen.
@@ -603,6 +670,8 @@ const Set<String> immerDabei = {
   'quelle_bienen', 'quelle_brummen', 'quelle_brunnen', 'quelle_fernseher', 'quelle_hahn', 'quelle_herd', 'quelle_jukebox', 'quelle_kamin', 'quelle_kessel', 'quelle_kuehlung', 'quelle_neon', 'quelle_regentonne', 'quelle_standuhr',
   'quelle_trockner', 'quelle_waschmaschine', 'quelle_generator', 'quelle_funk',
   'quelle_schokokessel', 'quelle_laufband', 'quelle_schokobrunnen', 'quelle_walzwerk', 'quelle_trueffel', 'quelle_torwerk', 'quelle_druckmesser',
+  // Zwei reden leise, und man versteht kein Wort (`werkstatt/gemurmel.py`).
+  'quelle_gemurmel_paar', 'quelle_gemurmel_frauen', 'quelle_gemurmel_maenner',
   'quelle_walze', 'quelle_pfau', 'quelle_gondel', 'quelle_wassertor',
   'quelle_band', 'quelle_umspulen', 'quelle_rauschen', 'quelle_pfeifton', 'quelle_glas', 'quelle_faden', 'quelle_schnarchen', 'quelle_schlafatem',
   'szene_beifall', 'szene_flackern', 'szene_funk', 'szene_klimpern', 'szene_kuckuck', 'szene_nadeln', 'szene_poltern', 'szene_quietschen', 'szene_ruck', 'szene_sandsturm', 'szene_steintuer', 'szene_wind', 'szene_hufe', 'szene_glas',

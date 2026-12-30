@@ -216,7 +216,7 @@ class _ZeichenspracheState extends HandgriffZustand<Zeichensprache> {
         ..fasse(h);
       h.tipps = 0;
       Haptics.selection();
-      _klinge('hand_kiste', 0.3, 1.4);
+      _klinge('hand_haende', 0.8);
     }
     if (_hand case final h? when gezogen || (m.zuDir(p) + _griff - h.ort).distance > 1.4) _hoere(_spiel.ziehe(h, _begrenzt(h, m.zuDir(p) + _griff)));
   }
@@ -234,7 +234,7 @@ class _ZeichenspracheState extends HandgriffZustand<Zeichensprache> {
     if (i != null) {
       if (!_spiel.frei) return;
       Haptics.selection();
-      _klinge('hand_kiste', 0.3, 1.4);
+      _klinge('hand_haende', 0.8);
       _spiel.waehle(_gewaehlt, _spiel.formen[i]);
       return;
     }
@@ -242,7 +242,7 @@ class _ZeichenspracheState extends HandgriffZustand<Zeichensprache> {
     if (!kurz || !_plan!.scheibe.contains(p) || _gewaehlt.form == null || !_spiel.frei) return;
     // Nur hingetippt: Die Hand geht von allein dorthin.
     _spiel.schicke(_gewaehlt, _begrenzt(_gewaehlt, _maler!.zuDir(p)));
-    _klinge('hand_kiste', 0.25, 1.5);
+    _klinge('hand_haende', 0.7, 1.1);
   }
 
   @override
@@ -285,7 +285,7 @@ class _ZeichenspracheState extends HandgriffZustand<Zeichensprache> {
         return;
       case Zeichending.form || Zeichending.stelle || Zeichending.zug || Zeichending.beide:
         Haptics.light();
-        _klinge('regung_taste', 0.35, 0.8);
+        _klinge('hand_haende', 0.9, 0.95);
         _wechsle(Zeigerlage.fast);
         melde(switch (was) { Zeichending.form => l.handgriff_zeichensprache_form, Zeichending.stelle => l.handgriff_zeichensprache_stelle, Zeichending.beide => l.handgriff_zeichensprache_beide, _ => _zug(l) });
       case Zeichending.unsinn || Zeichending.anderes:

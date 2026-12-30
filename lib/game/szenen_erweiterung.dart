@@ -325,6 +325,12 @@ abstract interface class SzenenSchleichen {
   String? satzVon(String id);
 }
 
+/// Optional: Wer in der Nähe redet, ist im Vorbeigehen in Fetzen zu hören. Hingehen lohnt sich, versteckt ist nichts.
+abstract interface class SzenenGetuschel {
+  /// Was von der Figur [id] gerade zu verstehen ist, `null` für nichts.
+  String? getuschelVon(String id);
+}
+
 /// Leben auf der Straße: was die Leute tun und tragen, und wie der Detektiv
 /// sich tarnt. Dazu der Rückweg von der Karte ins Bild, damit die Szene weiß,
 /// was gerade wo zu sehen ist (Sucher der Kamera).

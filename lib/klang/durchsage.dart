@@ -57,7 +57,7 @@ class _DurchsageState extends State<Durchsage> {
 
   static bool get _still => switch (Ermittlungsrunde.laufend.value) {
     _ when laeuftImTest && !Durchsage.auchImTest => true,
-    final r? => !r.gastgeber && !Musikregie.instanz.gastHoert.value,
+    final r? => !r.fuehrtKlang && !Musikregie.instanz.gastHoert.value,
     null => false,
   };
 

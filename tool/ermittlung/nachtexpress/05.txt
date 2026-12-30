@@ -621,35 +621,72 @@ Nagl hat sie in einer Reihe ausgelegt und reibt sich die Hände warm. „Stempel
 = Read the stamps with him
 nagl: Zwölf Jahre lang hat sie an die alte Wohnung geschrieben. Und da hat zwölf Jahre lang jemand gestempelt: Der wohnt hier nicht mehr. Das ist doch keine Abfuhr. Das ist ein Umzug!
 = For twelve years she wrote to the old flat. And for twelve years somebody there stamped: He no longer lives here. That isn't a rejection. That's a house move!
-@raetsel r_stempel art=zuordnen
+@raetsel r_stempel art=handgriff
 # Neunzehn Sprachen
 = Nineteen languages
-Nagl hat eine Liste aus der Lehrzeit im Kopf. Hilf ihm, die Stempel zuzuordnen.
-= Nagl has a list from his apprenticeship in his head. Help him match up the stamps.
-+links
-Blauer Stempel, darauf ein Haus und ein Pfeil, der davon wegzeigt
-= Blue stamp showing a house and an arrow pointing away from it
-Roter Stempel, darauf eine Hand, die einen Brief wegschiebt
-= Red stamp showing a hand pushing a letter away
-Schwarzer Stempel, darauf ein Kreuz
-= Black stamp showing a cross
-Grüner Stempel, darauf eine leere Münze
-= Green stamp showing a blank coin
-+rechts
-Empfänger verzogen
-= Addressee has moved
-Annahme verweigert
-= Delivery refused
-Empfänger verstorben
-= Addressee deceased
-Porto fehlt
-= Postage missing
+Nagls erster Winter als Briefträger. Klingle an jeder Tür und such den Stempel, der dazu passt.
+= Nagl's first winter as a postman. Ring at each door and find the stamp that fits.
 ? Wer die Annahme verweigert, schiebt den Brief von sich fort.
 = Anyone who refuses a letter pushes it away.
 ? Alle vier Umschläge der Gräfin tragen den blauen Stempel.
 = All four of the Countess's envelopes bear the blue stamp.
 ! Blau. Alle vier sind blau. Ein Haus und ein Pfeil.
 = Blue. All four are blue. A house and an arrow.
+$ handgriff: "zustellen"
+$ wer: "nagl"
++tuer schwester was=zurueck
+Frau Sedlak
+= Mrs Sedlak
+Dreimal hinein, dreimal heraus. Der Brief war von ihrer Schwester. Beide hatten denselben Dickkopf.
+= In three times, out three times. The letter was from her sister. They were both just as stubborn.
+Annahme verweigert. Im Frühling hat sie dann einen behalten. Ich habe so getan, als sähe ich es nicht.
+= Delivery refused. In spring she did keep one. I pretended not to notice.
++tuer professor was=porto
+Professor Lindner
+= Professor Lindner
+Der Herr Professor. Er hat jede Tasche umgedreht. In einer war ein Knopf. Den hatte er schon lange gesucht.
+= The Professor. He turned out every pocket. In one of them there was a button. He had been looking for it for ages.
+Porto fehlt. Ich habe es ihm ausgelegt. Das ist verboten. Bitte vergessen Sie das wieder.
+= Postage missing. I paid it for him. That's forbidden. Please forget I said so.
++tuer schleife was=trauer
+Herr Wessely
+= Mr Wessely
+Ich habe zweimal geläutet. Da läutet man nicht zweimal. Die Schleife sah ich erst danach.
+= I rang twice. You don't ring twice at a door like that. I only saw the ribbon afterwards.
+Empfänger verstorben. Den drückt man leise.
+= Addressee deceased. You press that one down quietly.
++tuer leer was=umzug
+Familie Marek
+= The Marek family
+Hören Sie, wie das hallt? Das tut es nur ohne Teppich. Und die Nachbarin wusste, wohin.
+= Do you hear that echo? It only does that without a carpet. And the neighbour knew where to.
+Empfänger verzogen. Den mag ich am liebsten. Da ist noch jemand, nur eben woanders.
+= Addressee has moved. That's my favourite one. There's still somebody there, just somewhere else.
++stempel haus was=umzug
+Empfänger verzogen
+= Addressee has moved
+Dann wären hier die Zimmer leer. Sind sie aber nicht.
+= Then the rooms here would be empty. But they aren't.
++stempel hand was=zurueck
+Annahme verweigert
+= Delivery refused
+Geschoben hat hier niemand etwas. Dafür muss erst einmal jemand schieben.
+= Nobody pushed anything here. For that one, somebody has to do some pushing first.
++stempel kreuz was=trauer
+Empfänger verstorben
+= Addressee deceased
+Um Himmels willen, nein! Stellen Sie sich vor, der liest das.
+= Good heavens, no! Just imagine them reading that.
++stempel muenze was=porto
+Porto fehlt
+= Postage missing
+Eine Marke klebt aber drauf. Am Geld liegt es hier nicht.
+= But there's a stamp on it. Money isn't the problem here.
++brief graefin was=umzug zahl=4
+Und die vier von der Gräfin? Vor welcher Tür stand der Kollege in Riga, zwölf Jahre lang?
+= And the Countess's four? Which door was my colleague in Riga standing at, for twelve years?
+Nein. Sehen Sie das kleine Haus an. Und dann den Pfeil.
+= No. Look at the little house. And then at the arrow.
 @fakt f_verzogen schrift
 # Empfänger verzogen
 = Addressee has moved

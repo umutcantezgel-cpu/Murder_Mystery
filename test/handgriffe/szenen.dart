@@ -791,6 +791,73 @@ const augenSzene = <String, Object?>{
   ],
 };
 
+const tanzSzene = <String, Object?>{
+  'handgriff': 'tanz',
+  'id': 'tanz',
+  'titel': 'Eins, zwei, drei',
+  'auftrag': 'Tritt auf den goldenen Schuh, wenn der Ring ihn erreicht.',
+  'wer': 'tazio',
+  'schuhe': 'stiefel',
+  'anfang': 'Ich tanze vor.',
+  'figuren': [
+    {'id': 'schritt', 'titel': 'Der Schritt', 'bahn': 'gerade', 'schritte': ['r', 'l', '-', 'r', 'l', '-'], 'text': 'Zwei Schritte, eine Pause.', 'gut': 'Schön.', 'nochmal': 'Noch einmal.'},
+    {'id': 'kreis', 'titel': 'Der Hüpfer', 'bahn': 'kreis', 'schritte': ['l', 'r', 'l', 'h', '-', 'v'], 'text': 'Und hier hüpft man.', 'gut': 'Da!', 'nochmal': 'Fast.'},
+  ],
+};
+
+const statuenSzene = <String, Object?>{
+  'handgriff': 'statuen',
+  'id': 'statuen',
+  'titel': 'Acht Statuen',
+  'auftrag': 'Vier von ihnen können nicht stillstehen. Wer ist wer?',
+  'wer': 'eusebio',
+  'anfang': 'Ich ziehe sie auf, und dann bin ich auch eine.',
+  'statuen': [
+    {'id': 'bettina', 'name': 'Bettina', 'irrtum': 'Ich bin es nur.'},
+    {'id': 'nico', 'name': 'Nico', 'art': 'knistert', 'merkmal': 'knistert beim Atmen', 'gut': 'Das ist nur die Luft!', 'irrtum': 'Ich? Ich stehe doch!'},
+    {'id': 'oreste', 'name': 'Oreste', 'irrtum': 'Ich ruhe.'},
+    {'id': 'tazio', 'name': 'Tazio', 'art': 'wippt', 'merkmal': 'hört nie auf zu zählen', 'gut': 'Der Fuß war es, nicht ich.', 'irrtum': 'Unerhört!'},
+    {'id': 'ginevra', 'name': 'Ginevra', 'art': 'kichert', 'merkmal': 'denkt immer an etwas Lustiges', 'gut': 'Entschuldigung!', 'irrtum': 'Falsch! Aber schön.'},
+    {'id': 'eusebio', 'name': 'Eusebio', 'irrtum': 'Ich melde mich.'},
+    {'id': 'fiammetta', 'name': 'Fiammetta', 'art': 'niest', 'merkmal': 'hat Gips in der Nase', 'gut': 'Hatschi! Ja, ich!', 'irrtum': 'Nein!'},
+    {'id': 'aurora', 'name': 'Aurora', 'irrtum': 'Ich übe Schweigen, mein Schatz.'},
+  ],
+  'ende': 'Vier von acht.',
+};
+
+const zurufSzene = <String, Object?>{
+  'handgriff': 'zuruf',
+  'id': 'zuruf',
+  'titel': 'Über das Wasser',
+  'auftrag': 'Ruf hinüber, was ankommt.',
+  'drueben': 'grimani',
+  'anfang': 'Hinter dem Wasser stehen drei mit einer Laterne.',
+  'verweht': 'Was? Der Wind redet dazwischen!',
+  'rufe': [
+    {
+      'id': 'was',
+      'frage': 'Was ist geschehen?',
+      'antwort': 'Der Graf? Tot?!',
+      'worte': [
+        {'id': 'lebt', 'text': 'ER LEBT NICHT MEHR', 'echo': 'Er liebt Nichte mehr?'},
+        {'id': 'graf', 'text': 'GRAF TOT', 'richtig': true},
+        {'id': 'verschieden', 'text': 'VERSCHIEDEN', 'echo': 'Verschieden? Wovon?'},
+      ],
+    },
+    {
+      'id': 'wo',
+      'frage': 'Wo liegt er?',
+      'antwort': 'Bei den Büchern!',
+      'worte': [
+        {'id': 'saal', 'text': 'BUCHSAAL', 'richtig': true},
+        {'id': 'bibliothek', 'text': 'BIBLIOTHEK', 'echo': 'Bei der Apotheke?'},
+        {'id': 'lesezimmer', 'text': 'LESEZIMMER', 'echo': 'Nebelzimmer?'},
+      ],
+    },
+  ],
+  'ende': 'Drüben setzt sich einer auf seinen Hut.',
+};
+
 const doppellupeSzene = <String, Object?>{
   'handgriff': 'doppellupe',
   'id': 'doppellupe',
@@ -1320,6 +1387,109 @@ const schluesselbundSzene = <String, Object?>{
     {'griff': 'klee', 'stoff': 'messing', 'stiel': 'hohl', 'bart': '101', 'lang': 14, 'text': 'Zierlich und hohl.'},
   ],
   'ganz': 'Vier von neun.',
+};
+
+const kerbkerzenSzene = <String, Object?>{
+  'handgriff': 'kerzen',
+  'id': 'kerzen',
+  'titel': 'Kerzen lügen nicht',
+  'jetzt': '1:30',
+  'strom': '23:10',
+  'gewitter': true,
+  'kerzen': [
+    {'um': '22:30', 'halter': 'griff', 'name': 'Lady Constance', 'zeit': 'halb elf', 'danach': 'Halb elf. Alle sind wieder ganz.'},
+    {'um': '23:10', 'halter': 'leuchter', 'name': 'Kartentisch', 'zeit': 'zehn nach elf'},
+    {'um': '0:30', 'halter': 'tasse', 'name': 'Küche', 'zeit': 'halb eins'},
+    {'um': '1:00', 'halter': 'teller', 'name': 'Speisesaal', 'zeit': 'ein Uhr', 'danach': 'Ein Uhr. Genau wie gesagt.'},
+  ],
+};
+
+const dirigierenSzene = <String, Object?>{
+  'handgriff': 'dirigieren',
+  'id': 'dirigieren',
+  'titel': 'Kein Wort gesagt',
+  'wer': 'boettcher',
+  'falsch': 'Ein schönes Lied. Aber danach haben Sie nicht gefragt.',
+  'ertappt': 'Wir bewundern nur die Sterne!',
+  'fragen': [
+    {'lied': 'koenigskinder', 'text': 'Für wie viele Leute ist der Tisch?', 'gut': 'Einer hält zwei Finger hoch.'},
+    {'lied': 'laterne', 'text': 'Wer hat Sie zum Singen bestellt?', 'gut': 'Das summen sie am leisesten.'},
+    {'lied': 'gedanken', 'text': 'Warum sagen Sie es nicht einfach?', 'gut': 'Drei haben die Augen zu.'},
+  ],
+  'lieder': [
+    {'lied': 'gedanken', 'titel': '„Die Gedanken sind frei“'},
+    {'lied': 'koenigskinder', 'titel': '„Es waren zwei Königskinder“'},
+    {'lied': 'laterne', 'titel': '„Ich geh mit meiner Laterne“'},
+    {'lied': 'mond', 'titel': '„Der Mond ist aufgegangen“'},
+  ],
+};
+
+const nachstellenSzene = <String, Object?>{
+  'handgriff': 'nachstellen',
+  'id': 'nachstellen',
+  'titel': 'Fünf Leute, die es nicht waren',
+  'gestaendnisse': [
+    {'wer': 'waiter', 'art': 'gong', 'name': 'Morel', 'sagt': 'Ganz leise, versprochen.', 'leise': 'Das war leise!', 'laut': 'Das war etwas weniger leise.', 'grund': 'Davon wäre der ganze Zug aufgewacht', 'ende': 'Dann nehmen Sie ein Frühstück.'},
+    {'wer': 'student', 'art': 'schnarchen', 'name': 'Lukas', 'sagt': 'Halten Sie sich fest!', 'leise': 'Das war das Vorwort.', 'laut': 'Eine Socke!', 'grund': 'Davon fällt niemandem etwas auf den Kopf', 'ende': 'Ich war lauter.'},
+    {'wer': 'watchmaker', 'art': 'uhr', 'um': '0:57', 'mit': 'waiter', 'name': 'Brändli', 'sagt': 'Lassen Sie die Uhr laufen.', 'grund': 'Da stieß er gerade gegen Herrn Morel', 'ende': 'Wieder pünktlich.'},
+    {'wer': 'conductor', 'art': 'kisten', 'um': '0:55', 'zahl': 6, 'name': 'Huber', 'sagt': 'Ich musste ein wenig räumen.', 'grund': 'Ihm lagen sechs Kisten im Weg', 'ende': 'Wie spät ist es?'},
+    {'wer': 'countess', 'art': 'schreien', 'name': 'Die Gräfin', 'sagt': 'Lernen Sie etwas.', 'leise': 'Der Hut sitzt noch.', 'laut': 'Das war ich!', 'grund': 'Keine der Stimmen war ihre', 'ende': 'Ohne jede Ausbildung.'},
+  ],
+};
+
+const zustellenSzene = <String, Object?>{
+  'handgriff': 'zustellen',
+  'id': 'zustellen',
+  'titel': 'Neunzehn Sprachen',
+  'tueren': [
+    {'was': 'zurueck', 'name': 'Frau Sedlak', 'klingelt': 'Dreimal hinein, dreimal heraus.', 'danach': 'Annahme verweigert.'},
+    {'was': 'porto', 'name': 'Professor Lindner', 'klingelt': 'Er hat jede Tasche umgedreht.', 'danach': 'Porto fehlt.'},
+    {'was': 'umzug', 'name': 'Familie Marek', 'klingelt': 'So hallt es nur ohne Teppich.', 'danach': 'Empfänger verzogen.'},
+  ],
+  'stempel': [
+    {'was': 'umzug', 'wort': 'Empfänger verzogen', 'falsch': 'Hier sind die Zimmer nicht leer.'},
+    {'was': 'zurueck', 'wort': 'Annahme verweigert', 'falsch': 'Geschoben hat hier niemand etwas.'},
+    {'was': 'trauer', 'wort': 'Empfänger verstorben', 'falsch': 'Um Himmels willen, nein!'},
+    {'was': 'porto', 'wort': 'Porto fehlt'},
+  ],
+  'frage': {'was': 'umzug', 'zahl': 4, 'text': 'Und diese vier?', 'nein': 'Nein. Sehen Sie den Pfeil an.'},
+};
+
+const strickenSzene = <String, Object?>{
+  'handgriff': 'stricken',
+  'id': 'stricken',
+  'titel': 'Was der Schal erzählt',
+  'garne': [
+    {'id': 'rosa', 'farbe': 'E493AC'},
+    {'id': 'weiss', 'farbe': 'F1EBDD'},
+  ],
+  'stuecke': [
+    {'garn': 'rosa', 'art': 'locker', 'stunde': 'Am Nachmittag', 'name': 'Lockere Maschen', 'danach': 'Da hat sie noch gesummt.'},
+    {'garn': 'rosa', 'art': 'fest', 'stunde': 'Nach der Rede', 'name': 'Fest wie ein Fußabtreter', 'danach': 'Keine Nadel kommt hindurch.'},
+    {'garn': 'rosa', 'art': 'gefallen', 'stunde': 'Der Waschbär', 'name': 'Eine gefallene Masche'},
+    {'garn': 'weiss', 'art': 'gleich', 'stunde': 'Die Ruheprobe', 'name': 'Elf weiße Reihen'},
+    {'garn': 'weiss', 'art': 'halb', 'stunde': 'Es läutet nicht', 'name': 'Eine halbe Reihe'},
+  ],
+};
+
+const doppelsinnSzene = <String, Object?>{
+  'handgriff': 'doppelsinn',
+  'id': 'doppelsinn',
+  'titel': 'Durch die Blume',
+  'freund_name': 'Hein',
+  'freund_ort': 'boot',
+  'fremd_name': 'Frau Ohlsen',
+  'fremd_ort': 'amt',
+  'botschaften': [
+    {'id': 'flut', 'text': 'Das Wasser reicht.'},
+    {'id': 'essen', 'text': 'Iss etwas.'},
+  ],
+  'saetze': [
+    {'art': 'klar', 'freund': 'flut', 'fremd': 'boot', 'text': 'Achtung, Boot. Das Wasser reicht.', 'folge': 'Sie nimmt den Bleistift.'},
+    {'fuer': 'essen', 'freund': 'fruehstuecksei', 'fremd': 'kuchenstueck', 'text': 'Das Büfett ist eröffnet.', 'folge': 'Er isst.'},
+    {'fuer': 'flut', 'freund': 'flut', 'fremd': 'krone', 'text': 'Hoher Besuch kommt.', 'folge': 'Er versteht.'},
+    {'art': 'wirr', 'freund': 'gurke', 'fremd': 'gurke', 'text': 'Die Gurken sind heute besonders lang.'},
+  ],
 };
 
 const zuzweitSzene = <String, Object?>{

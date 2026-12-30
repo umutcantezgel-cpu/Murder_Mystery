@@ -1,0 +1,3720 @@
+{
+ "format": "ermittlung/1",
+ "id": "maskenball_02",
+ "akte": "maskenball",
+ "nr": 2,
+ "titel": "Zwanzig Striche",
+ "untertitel": "Eine Kerze weiß, wann es geschah. Acht Leute wissen es besser, denn sie haben ihn danach noch tanzen sehen.",
+ "minuten": 80,
+ "start": [
+  5.5,
+  7.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "lt_kerze",
+  "lt_loewe",
+  "lt_zwanzig",
+  "lt_sonne",
+  "lt_spiegeltuer",
+  "lt_huepfer",
+  "lt_schritt",
+  "lt_rot",
+  "lt_kissen",
+  "lt_du",
+  "lt_tuch"
+ ],
+ "nimmt": [
+  "lt_umhang",
+  "lt_puder",
+  "lt_loewe_fort",
+  "lt_immer"
+ ],
+ "vorspann": [
+  "Fünf nach zehn. In der Bibliothek ist es so still, dass man die Bücher stehen hört.",
+  "Im Speisesaal warten sieben Leute und dreißig Krapfen. Sie glauben, dass gleich jemand hereinkommt und Danke sagt.",
+  "Noch weiß es niemand. Es ist der letzte freundliche Augenblick dieses Abends, und du hältst ihn an der Klinke fest.",
+  "Eusebio steht neben dir. Er hat aufgehört zu klopfen."
+ ],
+ "abspann": [
+  "Es ist kurz vor elf. Im Speisesaal liegen dreißig Krapfen unter einem Tuch, und acht Leute sehen einander nicht an.",
+  "Neben deinem Teller sitzt Giovanni und trägt eine Krone aus Papier. Er ist inzwischen kalt. Das nimmt er dir nicht übel.",
+  "Irgendwo im Haus klappt eine Tür. Du zählst die Leute im Raum. Du bist es inzwischen gewohnt. Acht.",
+  "„Das ist nur das Haus, Exzellenz“, sagt Eusebio. „Es geht nachts gern noch einmal durch alle Zimmer.“"
+ ],
+ "neue": [
+  {
+   "id": "jemand",
+   "name": "Eine weiße Maske",
+   "titel": "sagt nichts",
+   "look": {
+    "coat": "#1d1a22",
+    "skin": "#e6c0a2",
+    "hair": "#1d1a22",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "coat",
+    "gender": "m",
+    "clothing": "Schwarzkaftan,Stiefel,Handschuhe",
+    "feature": "Gesichtsmaske"
+   }
+  }
+ ],
+ "personen": {
+  "eusebio": [
+   5.5,
+   8.5
+  ],
+  "tazio": [
+   11.5,
+   15.5
+  ],
+  "ginevra": [
+   12.5,
+   14.5
+  ],
+  "aurora": [
+   14.5,
+   14.5
+  ],
+  "fiammetta": [
+   12.5,
+   16.5
+  ],
+  "nico": [
+   11.5,
+   16.5
+  ],
+  "oreste": [
+   14.5,
+   16.5
+  ],
+  "bettina": [
+   15.5,
+   16.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "lt_buch_fort",
+   "titel": "Das rote Büchlein ist fort",
+   "text": "Der Graf trug es immer in der Brusttasche. Jetzt ist die Tasche leer.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_zwei_glaeser",
+   "titel": "Zwei Gläser, eines noch voll",
+   "text": "Der Graf hat sich ein zweites Glas geholt. Er hat Besuch erwartet, und der Besuch hat nichts getrunken.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_goldschuhe",
+   "titel": "Seine goldenen Tanzschuhe",
+   "text": "Sie liegen unbenutzt neben dem Sessel. „Ohne die kann ich nicht hüpfen“, steht auf dem Zettel. An den Füßen trägt er Hausschuhe.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_striche",
+   "titel": "Zwanzig Striche",
+   "text": "Um neun Uhr wurde die Stundenkerze angezündet. Zwanzig Striche sind verbrannt. Also ist sie um zwanzig nach neun umgefallen und ausgegangen. Zehn Minuten vor dem Sonnentanz.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_wachs_fort",
+   "titel": "Ein Stück Wachs fehlt",
+   "text": "Oben am Rand der Kerze ist ein Stück herausgebrochen, mit dem roten Strich für die zwanzig. Es liegt nirgends. Jemand muss es mitgenommen haben, vielleicht ohne es zu merken.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_loewe_regal",
+   "titel": "Der saubere Löwe",
+   "text": "Der silberne Löwe steht in der Bibliothek im Regal. Alles darin ist staubig, nur er ist blank gewischt. Er ist sehr schwer.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_alter_platz",
+   "titel": "Vier alte Flecken",
+   "text": "Auf dem zweiten Brett hat der Löwe schon einmal gestanden, viele Jahre lang. Wer ihn heute dorthin stellte, wusste das noch.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_durchdruck",
+   "titel": "Durchgedrückt auf dem Stehpult",
+   "text": "Der Graf hat etwas geschrieben, das jemand unterschreiben sollte. Das obere Blatt fehlt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Bitte hier unten.",
+    "Dann gehört es ihr.",
+    "Und Sie schlafen wieder gut."
+   ]
+  },
+  {
+   "id": "lt_tatzen",
+   "titel": "Vier kleine Tatzen",
+   "text": "Der Graf wurde mit dem silbernen Löwen niedergeschlagen. In der gepuderten Perücke sind die Tatzen zu sehen. Der Doktor sagt: vor gut einer Stunde, also vor dem Tanz.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_statuen",
+   "titel": "Vier Zimmer, acht Statuen",
+   "text": "Speisesaal: Tazio und Bettina. Werkstatt: Fiammetta und der Doktor. Musikzimmer: Ginevra und Aurora. Wasserhalle: Nico und Eusebio. Vier von ihnen waren heute stiller als je zuvor.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "lt_nicht_graf",
+   "titel": "Die Sonne war nicht der Graf",
+   "text": "Um zwanzig nach neun war Graf Leone tot. Um halb zehn hat jemand anders seine Maske aufgesetzt und zwanzig Minuten lang für das ganze Haus getanzt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_tau",
+   "titel": "Ein fremdes Tau",
+   "text": "Am bunten Pfahl hing nach sechs Uhr ein Boot, das keiner kennt. Das Hochwasser hat es losgerissen. Den Knoten hat kein Gondoliere gemacht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_riegel",
+   "titel": "Der Riegel an der Spiegeltür",
+   "text": "Er war von innen vorgeschoben. Nach dem Tanz ging die Sonne also durch das Bücherregal hinaus, am toten Grafen vorbei. Sie kannte das richtige Buch.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_sonne_nass",
+   "titel": "Die Sonne am Haken",
+   "text": "Maske, Gürtel und Handschuhe hängen wieder im Dienergang. Innen ist die Maske noch feucht. Der Gürtel wurde zwei Löcher enger geschlossen als sonst.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_goldspur",
+   "titel": "Gold in Nasenhöhe",
+   "text": "Wer die Maske trug, hatte danach Gold im Gesicht und hat es abgewischt. Im Speisesaal glänzt keine Nase. Irgendwo muss es ein Tuch mit Gold daran geben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_halbmonde",
+   "titel": "Halbmonde im Parkett",
+   "text": "Wo die Sonne getanzt hat, sind kleine Halbmonde im Wachs, von einem Absatz mit Eisen. Sie laufen linksherum. An der Stelle mit dem Hüpfer ist nichts.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "lt_stiefel",
+   "titel": "Die Sonne trug Stiefel",
+   "text": "Eisen am Absatz, linksherum und ohne den Hüpfer. Acht Leute im Haus tragen heute Tanzschuhe, Pantoffeln oder weiche Sohlen. Niemand trägt solche Stiefel.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "lt_eusebio",
+   "titel": "Eusebio kennt den Schritt",
+   "text": "„Getanzt hat Graf Leone Serafin.“ Er ging nicht wie sonst, sagt Eusebio, sondern wie früher. Aber der Graf war da schon tot. Alle sagen, Eusebio sei eben alt.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "sessel",
+   "ort": "lesesessel",
+   "titel": "Der Lesesessel",
+   "text": [
+    "Unter der goldenen Decke sieht der Graf kleiner aus als beim Essen. Seine Füße reichen nicht bis zum Boden. Sie stecken in Hausschuhen, und an jedem sitzt eine Bommel."
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "handgriffe": [
+    {
+     "id": "gesicht",
+     "text": "Ihm ins Gesicht sehen",
+     "zeilen": [
+      "Er lächelt ein wenig. So sieht jemand aus, der gerade etwas Nettes sagen wollte und dann kurz nach dem richtigen Wort gesucht hat."
+     ]
+    },
+    {
+     "id": "tasche",
+     "text": "In seine Brusttasche sehen",
+     "zeilen": [
+      "„Verzeihung“, sagst du, und er hat nichts dagegen. Die Tasche ist leer. Aber sie hat eine Beule, viereckig und nicht größer als eine Hand. So lange hat das rote Büchlein darin gewohnt."
+     ],
+     "gibt": [
+      "lt_buch_fort"
+     ]
+    },
+    {
+     "id": "boden",
+     "text": "Den Teppich um den Sessel absuchen",
+     "zeilen": [
+      "Du stellst alles wieder so hin, wie es lag. Zwei Gläser. Ein Abend zu zweit, und einer von beiden hatte keinen Durst."
+     ],
+     "raetsel": "r_sessel"
+    }
+   ]
+  },
+  {
+   "id": "kerze",
+   "ort": "stundenkerze",
+   "titel": "Die umgefallene Kerze",
+   "text": [
+    "Sie liegt auf dem Tischchen. Es ist kaum Wachs ausgelaufen. Sie war wohl im selben Augenblick aus, in dem sie fiel."
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "handgriffe": [
+    {
+     "id": "fuehlen",
+     "text": "Noch einmal anfassen",
+     "zeilen": [
+      "So kalt wie eine Treppenstufe. Vor einer Weile war hier jemand, dem es genauso gegangen ist wie der Kerze."
+     ]
+    },
+    {
+     "id": "zaehlen",
+     "text": "Die Striche zählen",
+     "zeilen": [
+      "Um neun Uhr wurde sie angezündet. Zwanzig Striche sind zwanzig Minuten. Du rechnest es dreimal nach, und es wird nicht besser.",
+      "Um halb zehn hat die Spieluhr angefangen."
+     ],
+     "gibt": [
+      "lt_striche",
+      "lt_wachs_fort"
+     ],
+     "braucht": "thema:eusebio_kerze",
+     "raetsel": "r_kerzen",
+     "fehlt": "Du zählst, was übrig ist. Das hilft nicht. Man müsste wissen, wie groß sie einmal war."
+    }
+   ]
+  },
+  {
+   "id": "loewe",
+   "ort": "loewenregal",
+   "titel": "Ein Regal voller Silber",
+   "text": [
+    "Zwei Fische, ein Elefant und drei Bären, alle aus Silber. Auf jedem liegt eine feine Decke aus Staub. Nur auf dem Löwen nicht. Er steht auf dem zweiten Brett und glänzt wie frisch gebadet.",
+    "Heute Nachmittag saß er noch auf der Spieluhr im Ballsaal."
+   ],
+   "gibt": [
+    "lt_loewe_regal"
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Den Löwen hochheben",
+     "zeilen": [
+      "Er ist schwer, viel schwerer, als er aussieht. Man muss ihn mit beiden Händen nehmen. Oder mit einer, wenn man wütend ist."
+     ]
+    },
+    {
+     "id": "riechen",
+     "text": "An ihm riechen",
+     "zeilen": [
+      "Silber. Und etwas Scharfes, das in der Nase kitzelt. Es war heute schon einmal in deiner Nähe. Du kommst nur nicht darauf, wo."
+     ]
+    },
+    {
+     "id": "brett",
+     "text": "Nachsehen, worauf er steht",
+     "zeilen": [
+      "Unter seinen Tatzen sind vier helle Flecken im Holz. So hell bleibt Holz nur, wenn viele Jahre lang etwas darauf steht. Aber der Löwe wohnt doch auf der Spieluhr.",
+      "Wer ihn hierhin gestellt hat, hat nicht irgendeinen freien Platz genommen. Der Löwe ist nach Hause gekommen."
+     ],
+     "gibt": [
+      "lt_alter_platz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pult",
+   "ort": "schreibpult_graf",
+   "titel": "Das Stehpult des Grafen",
+   "text": [
+    "Ein Tintenfass, das wie ein Pfau aussieht. Ein Bleistift, mit Garn umwickelt. Und ein leeres Blatt, auf dem das Licht seltsame Falten wirft."
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "handgriffe": [
+    {
+     "id": "pfau",
+     "text": "Das Tintenfass öffnen",
+     "zeilen": [
+      "Man hebt den Kopf ab. Innen ist Tinte, und unter dem Schnabel hängt ein Zettelchen: „Entschuldigung, Casanova.“"
+     ]
+    },
+    {
+     "id": "reiben",
+     "text": "Mit dem Bleistift über das Blatt reiben",
+     "zeilen": [
+      "Das Blatt, das darüberlag, ist nicht mehr da. Du suchst im Pult, unter dem Pult und im Papierkorb. Dort liegen nur Löwen. Er hat beim Nachdenken Löwen gemalt."
+     ],
+     "raetsel": "r_pult"
+    }
+   ]
+  },
+  {
+   "id": "laterne",
+   "ort": "steglaterne",
+   "titel": "Unter der Laterne",
+   "text": [
+    "Der Kanal ist über seine Ufer gestiegen und sieht sich um. Zwischen dir und dem Licht drüben liegt sehr viel schwarzes Wasser, und es hat Wind mitgebracht."
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "handgriffe": [
+    {
+     "id": "rufen",
+     "text": "Nach Hauptmann Grimani rufen",
+     "zeilen": [
+      "Drüben schwenkt jemand die Laterne im Kreis. Das heißt, sie haben verstanden. Oder sie haben eine Wespe."
+     ],
+     "braucht": "thema:nico_rufen",
+     "raetsel": "r_ruf",
+     "fehlt": "Du rufst: „Hilfe! Wir sind hier drin eingesperrt!“ Von drüben kommt zurück: „Schöne Grüße!“ So geht es nicht. Nico weiß sicher, wie man das macht."
+    }
+   ]
+  },
+  {
+   "id": "pfahl",
+   "ort": "stegpfahl_2",
+   "titel": "Am bunten Pfahl",
+   "text": [
+    "Um den Pfahl ist ein Tau geknotet. Du ziehst daran, und es kommt dir entgegen, ein kurzes Stück, dann ist es zu Ende. Das Ende ist ausgefranst wie ein alter Pinsel.",
+    {
+     "wer": "nico",
+     "text": "Meine haben rote Enden. Damit ich weiß, wo das Tau aufhört und das Wasser anfängt."
+    },
+    {
+     "wer": "ich",
+     "text": "Hier hing also ein Boot, und es war keins von Ihren."
+    },
+    {
+     "wer": "nico",
+     "text": "Um sechs war da noch nichts. Da habe ich zugemacht. Vielleicht hat sich nur eins ausgeruht?"
+    },
+    "Der Knoten ist nass bis innen. Er ist fest und sehr ordentlich, und er ist verkehrt herum gebunden. Kein Gondoliere macht so einen Knoten."
+   ],
+   "gibt": [
+    "lt_tau"
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "regal",
+   "ort": "drehregal",
+   "titel": "Das Regal, das zieht",
+   "text": [
+    "Auf dem Boden davor ist ein Kratzer, rund wie ein Viertel vom Mond. So ein Kratzer entsteht nur, wenn ein Regal öfter spazieren geht."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "handgriffe": [
+    {
+     "id": "buch",
+     "text": "Das richtige Buch suchen",
+     "zeilen": [
+      "Hinter dem Regal ist es dunkel und kühl. Es riecht nach altem Holz, nach Farbe und nach etwas, das in der Nase kitzelt."
+     ],
+     "raetsel": "r_buch"
+    }
+   ]
+  },
+  {
+   "id": "gang",
+   "ort": "gang_haken",
+   "titel": "Zwischen den Wänden",
+   "text": [
+    "Der Gang ist so schmal, dass man hier niemanden überholen kann. An den Haken hängen Livreen, eine neben der anderen, mit leeren Ärmeln. Mittendrin leuchtet etwas."
+   ],
+   "wenn": [
+    "raetsel:r_buch"
+   ],
+   "handgriffe": [
+    {
+     "id": "haken",
+     "text": "Die Haken ableuchten",
+     "zeilen": [
+      "Du hängst die Sonne wieder an ihren Haken. Sie lächelt. Sie hat die ganze Zeit gelächelt, auch hier, als niemand mehr zusah."
+     ],
+     "raetsel": "r_gang"
+    },
+    {
+     "id": "riegel",
+     "text": "Die Spiegeltür von innen ansehen",
+     "zeilen": [
+      "Von hinten ist der Spiegel nur ein Brett. Ein eiserner Riegel ist vorgeschoben, bis zum Anschlag. Du ziehst ihn zurück, und es wird ein wenig heller.",
+      "Nach dem Tanz kam die Sonne hier herein und hat hinter sich zugesperrt. Hinaus ist sie also nicht durch den Ballsaal. Es gibt nur noch einen anderen Weg.",
+      "Durch die Bibliothek. An seinem Sessel vorbei."
+     ],
+     "gibt": [
+      "lt_riegel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parkett",
+   "ort": [
+    17.5,
+    6.5
+   ],
+   "titel": "Vierhundert Takte auf dem Parkett",
+   "text": [
+    "Der Ballsaal ist leer. Alle Kerzen brennen noch, für niemanden."
+   ],
+   "wenn": [
+    "lt_riegel",
+    "raetsel:r_gang"
+   ],
+   "handgriffe": [
+    {
+     "id": "licht",
+     "text": "Das Licht flach über den Boden halten",
+     "zeilen": [
+      "Du legst dich auf den Bauch und stellst die Laterne neben dein Ohr. Und da sind sie. Lauter kleine Halbmonde im Wachs, einer nach dem anderen, in einem großen Kreis.",
+      "So etwas macht kein Tanzschuh. So etwas macht ein Absatz mit Eisen daran.",
+      "Der Kreis läuft linksherum. Und dort, wo man hüpfen muss, geht er einfach weiter."
+     ],
+     "gibt": [
+      "lt_halbmonde"
+     ]
+    },
+    {
+     "id": "eigene",
+     "text": "Die eigenen Stiefel ansehen",
+     "zeilen": [
+      "Du bist im Haus fast der Einzige mit Stiefeln. Das fällt dir selbst auf, und es gefällt dir nicht. Du drehst einen um. Leder, sonst nichts. Du atmest auf, obwohl du es eigentlich wusstest.",
+      "Nicos Stiefel hast du auf dem Steg gesehen. Sie haben weiche Sohlen, damit er nicht rutscht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zuhoeren",
+   "ort": [
+    6.5,
+    5.5
+   ],
+   "titel": "Neben Eusebio",
+   "text": [
+    "Du setzt dich auf die unterste Sprosse der Bücherleiter. Nach einer Weile setzt er sich auf die zweite. Er hat vorher gefragt, ob sie frei ist."
+   ],
+   "wenn": [
+    "lt_stiefel"
+   ],
+   "handgriffe": [
+    {
+     "id": "fragen",
+     "text": "Die richtige Frage stellen",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Den Schritt des Herrn Grafen."
+      }
+     ],
+     "raetsel": "r_frage"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht so gerade wie sein Stab. Nur der Stab zittert ein wenig.",
+    {
+     "wer": "eusebio",
+     "text": "Sagen Sie es mir, Exzellenz. Ich sehe es natürlich selbst. Aber ich höre es gern noch einmal."
+    }
+   ],
+   "themen": [
+    {
+     "id": "eusebio_sagen",
+     "frage": "Er ist tot, Eusebio.",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Ja."
+      },
+      "Er nickt, als hättest du einen schwierigen Namen richtig ausgesprochen.",
+      {
+       "wer": "eusebio",
+       "text": "Er hat nicht Danke gesagt. Ich habe angeklopft, und er hat nicht Danke gesagt. Da wusste ich es."
+      },
+      {
+       "wer": "ich",
+       "text": "Das tut mir sehr leid."
+      },
+      {
+       "wer": "eusebio",
+       "text": "Seit fünfzig Jahren melde ich Leute an. Wie man jemanden abmeldet, hat mir nie jemand gezeigt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Bitte zuerst das andere, Exzellenz. Bitte sagen Sie es."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_decke"
+   ]
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht mit dem Rücken an der Tür. An ihm kommt jetzt niemand vorbei, nicht einmal ein Geräusch."
+   ],
+   "themen": [
+    {
+     "id": "eusebio_zuletzt",
+     "frage": "Wann haben Sie ihn zuletzt gesehen?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Um neun Uhr. Ich habe die Kerze angezündet. Er saß genau hier, in Hausschuhen. Er hat Danke zur Kerze gesagt und dann Danke zu mir. In dieser Reihenfolge."
+      },
+      {
+       "wer": "ich",
+       "text": "Wie war er?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Aufgeregt. Er hat mit den Zehen gewackelt. Man hört das, bei Filz."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_besuch",
+     "frage": "Hat ihn danach noch jemand besucht?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Ich habe niemanden gemeldet. Also war niemand hier."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn jemand gar nicht gemeldet werden wollte?"
+      },
+      "Er denkt darüber nach. Der Gedanke ist neu für ihn, und er gefällt ihm nicht.",
+      {
+       "wer": "eusebio",
+       "text": "Das wäre sehr unhöflich."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_kerze",
+     "frage": "Haben Sie noch so eine Kerze?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Im Kasten sind zwölf. Elf. Alle gleich, auf den Strich genau. Der Wachszieher ist ein sehr nervöser Mensch."
+      },
+      "Er holt den Kasten aus dem Stehpult und stellt zwei Halter auf das Tischchen. Er stellt sie genau nebeneinander, ohne hinzusehen.",
+      {
+       "wer": "ich",
+       "text": "Dann zählen wir jetzt, was fehlt."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_glaeser",
+     "frage": "Wer hat die beiden Gläser gebracht?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Ich habe eines gebracht. Mit Orangensaft, frisch gepresst. Das zweite hat er sich selbst geholt."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann hat er auf jemanden gewartet."
+      },
+      {
+       "wer": "eusebio",
+       "text": "Oder er hatte sehr großen Durst. Auf beiden Seiten."
+      }
+     ],
+     "wenn": [
+      "lt_zwei_glaeser"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_goldschuhe"
+     ],
+     "zeilen": [
+      "Er nimmt einen der winzigen Schuhe und hält ihn sich ans Ohr.",
+      {
+       "wer": "eusebio",
+       "text": "Der ist heute nicht gelaufen. Schuhe, die gelaufen sind, knistern noch ein wenig."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_alter_platz"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Auf dem zweiten Brett? Aber da stand er doch früher!"
+      },
+      "Er schließt den Mund so schnell, dass die Zähne klicken.",
+      {
+       "wer": "ich",
+       "text": "Wann war früher?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Vor langer Zeit. Bevor er auf die Spieluhr kam. Ich müsste das nachsehen. In Ruhe. Bei Tageslicht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_durchdruck"
+     ],
+     "zeilen": [
+      "Er hält das Blatt verkehrt herum und nickt anerkennend.",
+      {
+       "wer": "eusebio",
+       "text": "Sehr saubere Handschrift. Eine Freude."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_striche"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Zwanzig? Dann ist sie um zwanzig nach neun ausgegangen. Eine Stundenkerze lügt nicht. Sie hat ja nichts davon."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Dazu kann ich nichts melden, Exzellenz."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Bitte leise. Ich weiß, dass es ihn nicht stört. Trotzdem."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_decke",
+    "!ereignis:e_klopfen"
+   ],
+   "id": "eusebio#2"
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er steht mit dem Rücken zur Wand, das Kinn erhoben. Sein linkes Bein ist heute dünner als das rechte. Du denkst, das ist der Kummer.",
+    {
+     "wer": "tazio",
+     "text": "Zwölf Jahre habe ich mit ihm an diesem Bogen gearbeitet. Und jetzt war er endlich rund!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "tazio_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Hier. Genau hier, an der Wand. Neben mir Bettina. Kein Muskel hat sich bewegt. Fragen Sie sie!"
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie das Gesicht der Sonne gesehen?"
+      },
+      {
+       "wer": "tazio",
+       "text": "Die Sonne hat kein Gesicht. Sie hat eine Haltung."
+      }
+     ]
+    },
+    {
+     "id": "tazio_haltung",
+     "frage": "Und wie war seine Haltung heute?",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Tadellos! So gerade ging er noch nie. Man hätte denken können, er hätte es als Kind gelernt."
+      },
+      "Er hört sich selbst zu und runzelt die Stirn. Dann glättet er sie wieder, von links nach rechts."
+     ]
+    },
+    {
+     "id": "tazio_traurig",
+     "frage": "Setzen Sie sich doch, Tazio.",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Wenn ich mich setze, merke ich es. Solange ich stehe, bin ich im Dienst."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_goldschuhe"
+     ],
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Wo haben Sie die her? Die stehen doch … Die hatte er doch … Nein. Fragen Sie mich später. Sehr viel später."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_striche"
+     ],
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Kerzen! Ich habe eine Kerze einmal zwei Tage lang brennen sehen. Es war allerdings ein sehr langweiliger Besuch."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tazio",
+     "text": "Dazu habe ich heute keine Pose."
+    },
+    {
+     "wer": "tazio",
+     "text": "Bitte. Ich halte gerade etwas fest, und zwar mich."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Sie sitzt nicht. Sie faltet Servietten. Es werden lauter kleine Kronen.",
+    {
+     "wer": "bettina",
+     "text": "Ich kann ja nichts anderes machen. Er mochte Kronen. Er hat sie sich immer aufgesetzt, wenn keiner hinsah."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bettina_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Da drüben, neben Tazio. Er war so ergriffen! Sonst wippt er immer mit dem Fuß, vierhundert Takte lang. Ich zähle mit. Und heute kein einziges Mal!"
+      },
+      {
+       "wer": "ich",
+       "text": "Kein einziges Mal?"
+      },
+      {
+       "wer": "bettina",
+       "text": "Ganz starr. Wie aus Holz. Ich hätte ihm am liebsten einen Mantel umgehängt."
+      }
+     ]
+    },
+    {
+     "id": "bettina_sonne",
+     "frage": "War die Sonne heute anders als sonst?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Er hat nicht gewinkt! Er winkt mir sonst immer, ganz klein, mit dem Daumen. Ich dachte, er spart es sich für später auf."
+      }
+     ]
+    },
+    {
+     "id": "bettina_giovanni",
+     "frage": "Was soll ich mit Giovanni machen?",
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Stellen Sie ihn neben Ihren Teller. Bitte essen Sie ihn nicht. Bitte werfen Sie ihn auch nicht weg."
+      },
+      "Du stellst ihn neben deinen Teller. Es ist jetzt auch deiner."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_zwei_glaeser"
+     ],
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Voll? Mein Orangensaft? Den lässt keiner stehen! Außer, es geht einem wirklich schlecht. Oder man will nichts annehmen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_goldschuhe"
+     ],
+     "zeilen": [
+      {
+       "wer": "bettina",
+       "text": "Die hat er heute Nachmittag noch geputzt. Mit Spucke. Ich habe so getan, als hätte ich es nicht gesehen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Das weiß ich nicht. Ich weiß heute gar nichts. Nicht einmal, wie viel Salz."
+    },
+    {
+     "wer": "bettina",
+     "text": "Haben Sie etwas gegessen? Sie müssen etwas essen. Irgendjemand muss etwas essen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie hält einen Stift in der Hand und schreibt nicht. Auf dem Papier vor ihr ist ein einziger Punkt.",
+    {
+     "wer": "ginevra",
+     "text": "Ich habe hinten angefangen. Ich dachte, dann geht es leichter."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ginevra_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Im Musikzimmer. Neben Aurora. Unter meinem Umhang. Sehr … umhangen."
+      },
+      "Sie malt einen zweiten Punkt neben den ersten. Dann verbindet sie die beiden, ganz schnell."
+     ]
+    },
+    {
+     "id": "ginevra_onkel",
+     "frage": "Erzählen Sie mir von Ihrem Onkel.",
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Er hat mir jeden Abend dieselbe Geschichte vorgelesen. Nur dass sie jeden Abend anders ausging. Mit fünf habe ich gemerkt, dass in dem Buch gar nichts über einen Drachen stand. Es war ein Kochbuch."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie es ihm gesagt?"
+      },
+      {
+       "wer": "ginevra",
+       "text": "Nein. Er hat so schön gelesen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_durchdruck"
+     ],
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "„Dann gehört es ihr.“ Wem? Was? Das ist ja wieder nur eine Hälfte!"
+      },
+      "Sie liest es noch einmal, mit dem Finger. Ihr Finger bleibt auf dem letzten Wort liegen.",
+      {
+       "wer": "ginevra",
+       "text": "Er hat fest aufgedrückt. Das macht er nur, wenn er sich freut."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_buch_fort"
+     ],
+     "zeilen": [
+      {
+       "wer": "ginevra",
+       "text": "Fort? Da stand alles drin! Er hat gesagt, wenn ich es einmal lese, verstehe ich ihn. Und dass ich dann bitte nicht böse sein soll."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Dafür habe ich nicht einmal eine erste Hälfte."
+    },
+    {
+     "wer": "ginevra",
+     "text": "Bitte fragen Sie noch etwas. Wenn es still ist, höre ich ihn die Treppe herunterfallen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "aurora",
+   "gruss": [
+    "Sie sitzt sehr gerade, und ihr Rock nimmt drei Stühle ein. Sie weint, ohne das Gesicht zu verziehen. Das lernt man nur auf der Bühne.",
+    {
+     "wer": "aurora",
+     "text": "Sehen Sie nicht her, mein Schatz. Heute übe ich nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aurora_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Im Musikzimmer, neben Gina. Sie war so brav! Kein Kichern, kein Gekritzel. Ich dachte schon, sie wird erwachsen."
+      }
+     ]
+    },
+    {
+     "id": "aurora_wer",
+     "frage": "Sie kannten ihn am längsten.",
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Ja."
+      },
+      "Du wartest. Sie redet sonst immer weiter. Diesmal wartet sie auch.",
+      {
+       "wer": "aurora",
+       "text": "Was für ein kurzes Wort. Ich wusste gar nicht, dass ich so kurze habe."
+      }
+     ]
+    },
+    {
+     "id": "aurora_schritt",
+     "frage": "Hat er heute anders getanzt?",
+     "zeilen": [
+      "Sie sieht schnell zur Tür und wieder zurück.",
+      {
+       "wer": "aurora",
+       "text": "Sehr klassisch. So habe ich ihn noch nie … Fragen Sie mich morgen, mein Schatz. Morgen bin ich eine bessere Lügnerin."
+      }
+     ],
+     "wenn": [
+      "thema:aurora_wer"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_alter_platz"
+     ],
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Auf dem zweiten Brett. Ach."
+      },
+      "Sie greift nach ihrem Fächer und klappt ihn auf, genau vor ihrem Gesicht."
+     ]
+    },
+    {
+     "fakt": [
+      "lt_goldschuhe"
+     ],
+     "zeilen": [
+      {
+       "wer": "aurora",
+       "text": "Sie sind so klein. Er hatte immer viel zu kleine Füße für all die Leute, die er war."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aurora",
+     "text": "Darauf antworte ich gesungen oder gar nicht. Und singen kann ich gerade nicht."
+    },
+    {
+     "wer": "aurora",
+     "text": "Holen Sie mir ein Glas Wasser? Nein, bleiben Sie. Es ist schön, wenn jemand bleibt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "fiammetta",
+   "gruss": [
+    "Sie hat ihre Maske abgenommen und auf den Tisch gelegt. Beide sehen dich an.",
+    {
+     "wer": "fiammetta",
+     "text": "Er schuldet mir elf Masken. Elf! Ich wollte sie ihm schenken. Das wollte ich ihm noch sagen, sobald er das nächste Mal nicht bezahlt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fiammetta_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "In der Werkstatt. Neben dem Doktor. Wo denn sonst? Fragen Sie ihn, er hat ja nichts anderes zu tun gehabt!"
+      },
+      "Sie hat Gips im Haar, und in dem Gips steckt etwas Grünes. Es sieht aus wie Seegras."
+     ]
+    },
+    {
+     "id": "fiammetta_maske",
+     "frage": "Wer durfte die goldene Maske anfassen?",
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Er. Ich. Sonst keiner! Um zwei Uhr habe ich sie vergoldet, um fünf hing sie im Dienergang, wie jedes Jahr. Die färbt bis Mitternacht ab. Wer sie trägt, hat einen Glanz auf der Nase!"
+      },
+      "Du siehst sofort nach ihrer Nase. Sie ist weiß vom Gips. Dann siehst du dir die anderen Nasen an, eine nach der anderen. Keine einzige glänzt."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_loewe_regal"
+     ],
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Der Dicke? Den hebe ich mit einer Hand hoch. Aber ich hebe auch Venedig hoch, wenn man mich lässt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_wachs_fort"
+     ],
+     "zeilen": [
+      {
+       "wer": "fiammetta",
+       "text": "Wachs klebt an allem, was weich ist. Am Ärmel, am Tuch, an der Katze. Man merkt es immer erst beim Waschen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fiammetta",
+     "text": "Weiß ich nicht. Und wenn ich etwas nicht weiß, werde ich laut!"
+    },
+    {
+     "wer": "fiammetta",
+     "text": "Sehen Sie mich nicht so freundlich an. Sonst geht hier gleich etwas kaputt, und das bin dann ich."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er sitzt auf seinem Hut. Er hat es nicht gemerkt.",
+    {
+     "wer": "nico",
+     "text": "Er wollte morgen mit mir hinausfahren. Ganz früh. „Nur wir zwei und die Möwen“, hat er gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nico_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "In der Wasserhalle. Neben Eusebio. Ganz oben, wo es trocken ist. Wo sonst?"
+      },
+      "Beim Reden knistert er ein wenig, wie ein neues Kissen. Du siehst dich um, aber es kommt wirklich von ihm."
+     ]
+    },
+    {
+     "id": "nico_boot",
+     "frage": "Kann heute noch jemand von hier weg?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Die Brücke ist unter Wasser. Man sieht nur noch das Geländer, und auf dem sitzt eine Katze und bereut etwas. Mit der Gondel? Bei dem Wind? Da fährt keiner. Also, ich nicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann ist also niemand mehr gekommen und niemand mehr gegangen?"
+      },
+      {
+       "wer": "nico",
+       "text": "Seit sechs ist das Wassertor zu. Ich habe es selbst zugemacht. Zweimal."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_striche"
+     ],
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Dann muss die Kerze kaputt sein. Können Kerzen kaputtgehen?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Ich weiß es nicht. Soll ich singen? Ich singe sonst immer, wenn ich etwas nicht weiß."
+    },
+    {
+     "wer": "nico",
+     "text": "Er hat immer vorne gesessen. Jetzt ist das Boot vorne zu leicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "oreste",
+   "gruss": [
+    "Er kniet vor dem Lesesessel und hält dem Grafen das Handgelenk. Er zählt nicht. Er hält es nur.",
+    {
+     "wer": "oreste",
+     "text": "Guter Junge. Ganz ruhig."
+    },
+    "Die drei Tauben sitzen auf der Stuhllehne, der Größe nach."
+   ],
+   "themen": [
+    {
+     "id": "oreste_wann",
+     "frage": "Seit wann ist er tot?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Die Hufe sind kalt. Hände. Die Hände sind kalt."
+      },
+      "Er räuspert sich, und eine Taube räuspert sich auch.",
+      {
+       "wer": "oreste",
+       "text": "Eine Stunde. Bei einem Pferd würde ich sagen: gut eine Stunde. Er ist kleiner. Aber er hatte auch immer warme Socken."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann war es vor dem Tanz."
+      },
+      {
+       "wer": "oreste",
+       "text": "Ich weiß, was ich gesehen habe. Und ich weiß, was ich hier in der Hand halte. Eins von beiden trägt eine Maske."
+      }
+     ]
+    },
+    {
+     "id": "oreste_woran",
+     "frage": "Woran ist er gestorben?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "An einer Beule. Hier, unter der Perücke. Ein einziger Schlag, mit etwas Schwerem. Er hat nichts gespürt. Das sage ich nicht zum Trost. Zum Trost habe ich Kekse."
+      },
+      "Er gibt dir einen. Er ist rund, sehr hart und schmeckt nach Hafer.",
+      {
+       "wer": "oreste",
+       "text": "Und dann ist da etwas im Puder. Vier kleine Dellen, dicht beieinander. Wie Pfoten. Ich kenne aber keinen Hund, der so klein ist. Und der auf Perücken klettert."
+      }
+     ]
+    },
+    {
+     "id": "oreste_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "In der Werkstatt, neben Fiammetta. Sie hat nicht ein einziges Mal geniest. Das ist bei Gips noch keinem Tier gelungen. Ich war stolz auf sie."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_loewe_regal"
+     ],
+     "zeilen": [
+      "Er nimmt dir den Löwen ab, dreht ihn um und sieht sich die Tatzen an. Dann hält er ihn über die Perücke, eine Handbreit darüber. Näher muss er gar nicht.",
+      {
+       "wer": "oreste",
+       "text": "Vier Dellen, vier Tatzen. Also doch kein Hund."
+      },
+      {
+       "wer": "ich",
+       "text": "Und danach hat ihn jemand abgewischt."
+      },
+      {
+       "wer": "oreste",
+       "text": "Der Löwe kann nichts dafür. Das sage ich immer dazu. Es ist nie das Tier."
+      }
+     ],
+     "gibt": [
+      "lt_tatzen"
+     ]
+    },
+    {
+     "fakt": [
+      "lt_zwei_glaeser"
+     ],
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Voll bis zum Rand. Der Besuch war aufgeregt. Aufgeregte Tiere trinken nicht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_durchdruck"
+     ],
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "„Und Sie schlafen wieder gut.“ Das schreibt man einem, der schlecht schläft. Hier im Haus schlafen alle gut. Ich höre jeden Morgen nach."
+      },
+      "Er kratzt sich unter dem Schnabel. Die Tauben sehen ihm dabei zu."
+     ]
+    },
+    {
+     "fakt": [
+      "lt_striche"
+     ],
+     "zeilen": [
+      {
+       "wer": "oreste",
+       "text": "Zwanzig nach neun. Ja. Das passt zu den Händen. Es passt nur nicht zu mir."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "oreste",
+     "text": "Das müsste ich abhören. Und dafür müsste es atmen."
+    },
+    {
+     "wer": "oreste",
+     "text": "Setzen Sie sich zu den Tauben. Die sind ein großer Trost, sie wissen auch nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_alle",
+    "!ereignis:e_wer"
+   ]
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht wieder in der Bibliothek, zwei Schritte vom Grafen entfernt. Dort hat er jeden Abend gestanden.",
+    {
+     "wer": "eusebio",
+     "text": "Der Herr Doktor ist gemeldet. Die Tauben habe ich als Familie angemeldet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "eusebio_statue",
+     "frage": "Wo standen Sie beim Sonnentanz?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "In der Wasserhalle, Exzellenz. Neben Nico. Er wird erwachsen. Sonst knistert er. Heute hat er nicht ein einziges Mal geknistert."
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Sonne?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Vorzüglich. Sie kam herein, sie war golden, und dann ging sie wieder. Ich habe alles gesehen."
+      },
+      "Beim letzten Satz sieht er eine Stehlampe an."
+     ]
+    },
+    {
+     "id": "eusebio_herren",
+     "frage": "Wie war er so, all die Jahre?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Er hat jeden Morgen gefragt, wie ich geschlafen habe. Dreißig Jahre lang. Davor hat das nie jemand gefragt. Ich wusste beim ersten Mal gar nicht, was man darauf sagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Davor?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Vor dem Frühstück."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_loewe_regal"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Er hat ihn heute Abend selbst hergetragen. Um zehn vor neun. Man hat es gehört, er hat bei jeder Stufe „Hoppla“ gesagt, für den Löwen."
+      },
+      {
+       "wer": "ich",
+       "text": "Wozu?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Er sagte, er gibt ihn zurück. Ich habe nicht gefragt, wem. Ein Haushofmeister fragt nicht. Er hofft, dass man es ihm sagt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_tatzen"
+     ],
+     "zeilen": [
+      "Er hört zu. Dann nimmt er sein eigenes Tuch und legt es dem Löwen über den Kopf.",
+      {
+       "wer": "eusebio",
+       "text": "Bis er sich wieder sehen lassen kann."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Dazu kann ich nichts melden, Exzellenz."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Ich sehe es mir morgen an. Bei Licht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_klopfen",
+    "!ereignis:e_wer"
+   ],
+   "id": "eusebio#3"
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er hat eine Hand auf die Stuhllehne gelegt, als wäre sie eine Ballettstange.",
+    {
+     "wer": "tazio",
+     "text": "Er hat getanzt. Darüber wird hier nicht verhandelt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tazio",
+     "text": "Das ist ein Gegenstand, Exzellenz. Ich war dabei."
+    },
+    {
+     "wer": "tazio",
+     "text": "Fragen Sie mich ruhig. Ich falle nicht um."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kommen",
+    "!ereignis:e_wer"
+   ],
+   "id": "tazio#2"
+  },
+  {
+   "person": "tazio",
+   "gruss": [
+    "Er sitzt. Der goldene Schuh steht vor ihm auf einer Serviette.",
+    {
+     "wer": "tazio",
+     "text": "Ich habe zwölf Jahre lang einen Mann unterrichtet, und heute habe ich nicht gemerkt, dass er es nicht war."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tazio_gemerkt",
+     "frage": "Vielleicht haben Sie es gemerkt.",
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Der Bogen war rund. Verstehen Sie? In zwölf Jahren war er nie rund. Ich habe mich gefreut."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_halbmonde"
+     ],
+     "zeilen": [
+      {
+       "wer": "tazio",
+       "text": "Eisen! Auf meinem Parkett! Dafür gehört jemand … Ach. Dafür auch."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tazio",
+     "text": "Später, bitte. Ich muss erst zwölf Jahre noch einmal durchgehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "id": "tazio#3"
+  },
+  {
+   "person": "bettina",
+   "gruss": [
+    "Aus den Servietten sind elf Kronen geworden. Sie setzt eine davon Giovanni auf.",
+    {
+     "wer": "bettina",
+     "text": "Er hat nicht mit dem Daumen gewinkt. Ich hätte aufstehen müssen. Ich hätte rufen müssen: „Sie da! Sie sind gar nicht er!“"
+    },
+    {
+     "wer": "ich",
+     "text": "Dann hätten Sie ein Jahr lang schlechtes Wetter gehabt."
+    },
+    "Sie lacht kurz auf, erschrickt darüber und lacht dann noch einmal, leiser."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bettina",
+     "text": "Ich backe jetzt etwas. Fragen Sie mich, wenn es im Ofen ist."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "id": "bettina#2"
+  },
+  {
+   "person": "ginevra",
+   "gruss": [
+    "Sie hat den ganzen Satz aufgeschrieben. Er steht allein auf der Seite.",
+    {
+     "wer": "ginevra",
+     "text": "Mein erster ganzer Satz seit Januar. Ich hätte lieber einen anderen gehabt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ginevra",
+     "text": "Weiter komme ich noch nicht. Aber ich bleibe dran."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "id": "ginevra#2"
+  },
+  {
+   "person": "aurora",
+   "gruss": [
+    "Sie sieht niemanden an. Sie sieht zur Decke, dorthin, wo früher einmal das Kinderzimmer war.",
+    {
+     "wer": "aurora",
+     "text": "Gehen Sie zu Eusebio, mein Schatz. Fragen Sie ihn. Und wenn er etwas Verrücktes sagt, dann seien Sie nett zu ihm."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aurora",
+     "text": "Nicht jetzt. Ich denke gerade, und das bin ich nicht gewohnt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "id": "aurora#2"
+  },
+  {
+   "person": "fiammetta",
+   "gruss": [
+    "Sie klopft mit den Knöcheln auf den Tisch, immer denselben Takt. Dann merkt sie, dass es der Sonnentanz ist, und hört auf.",
+    {
+     "wer": "fiammetta",
+     "text": "Meine Maske! Jemand hat sich meine Maske aufgesetzt und getanzt, und er saß da drüben! In Hausschuhen!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fiammetta",
+     "text": "Suchen Sie den mit dem Gold im Gesicht. Und dann halten Sie mich fest."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "id": "fiammetta#2"
+  },
+  {
+   "person": "oreste",
+   "gruss": [
+    "Er schneidet einen Haferkeks in acht gleiche Teile. Dann verteilt er sie. Niemand sagt Nein.",
+    {
+     "wer": "oreste",
+     "text": "Wenn eine Herde erschrickt, muss man sie zusammenhalten. Und einer muss draußen nachsehen. Das sind Sie."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "oreste",
+     "text": "Erst kauen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "id": "oreste#2"
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er steht drei Schritte vom Rand entfernt und hat einen Arm um den Laternenpfahl gelegt. Er tut so, als wäre es Freundschaft.",
+    {
+     "wer": "nico",
+     "text": "Da drüben, sehen Sie? Das kleine Licht. Das ist die Wache."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nico_rufen",
+     "frage": "Wie ruft man über so viel Wasser?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Dick! Man muss dick rufen! Die dünnen Töne fallen ins Wasser. Alles mit E und I ist viel zu leicht. Das ist nach drei Metern weg."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was kommt an?"
+      },
+      {
+       "wer": "nico",
+       "text": "A! O! U! Darum singen wir ja so. Denken Sie, uns gefällt das?"
+      },
+      "Er drückt dir ein Sprachrohr in die Hand, so lang wie dein Arm.",
+      {
+       "wer": "nico",
+       "text": "Und warten Sie, bis der Wimpel hängt. Sonst hört man Sie in Padua."
+      }
+     ]
+    },
+    {
+     "id": "nico_grimani",
+     "frage": "Was ist Hauptmann Grimani für ein Mensch?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Gründlich. Er hat einmal eine Ente verhaftet. Sie hatte keine Papiere."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Zeigen Sie es lieber dem Hauptmann. Bei Tag. Er hat ein Fernrohr."
+    },
+    {
+     "wer": "nico",
+     "text": "Die Laterne steht dort vorne. Da müssen Sie hin. Ich halte Sie von hier aus fest. Mit den Augen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer",
+    "!raetsel:r_ruf"
+   ],
+   "id": "nico#2"
+  },
+  {
+   "person": "nico",
+   "gruss": [
+    "Er hat sich hingesetzt, mit dem Rücken zum Wasser. Er redet mit der Hauswand. Die ist zuverlässiger."
+   ],
+   "themen": [
+    {
+     "id": "nico_tau",
+     "frage": "Hat heute Abend noch jemand hier angelegt?",
+     "zeilen": [
+      {
+       "wer": "nico",
+       "text": "Die Familie Rossi ist umgekehrt. Der Admiral ist geschwommen, also, sein Bote. Sonst war niemand. Ich hätte ihn gehört, ich habe ja die ganze Zeit gelauscht, ob das Wasser hereinkommt."
+      },
+      {
+       "wer": "ich",
+       "text": "Auch nach neun Uhr?"
+      },
+      {
+       "wer": "nico",
+       "text": "Nach neun war ich … eine Statue. Statuen hören nichts."
+      }
+     ],
+     "wenn": [
+      "lt_tau"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nico",
+     "text": "Ich bleibe noch ein bisschen hier und passe auf den Kanal auf. Dass er nicht näher kommt."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_ruf"
+   ],
+   "id": "nico#3"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht vor dem Bücherregal neben der Säule und hält sein Ohr daran, wie andere Leute an eine Muschel.",
+    {
+     "wer": "eusebio",
+     "text": "Es zieht, Exzellenz. Hinter diesem Regal steht eine Tür offen, die ich um neun geschlossen habe."
+    }
+   ],
+   "themen": [
+    {
+     "id": "eusebio_gang",
+     "frage": "Wie kommt man in den Dienergang?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Vom Ballsaal durch den Spiegel. Und von hier durch das Regal. Man zieht an einem Buch, dann dreht es sich."
+      },
+      {
+       "wer": "ich",
+       "text": "An welchem?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Das weiß ich natürlich. Ich habe es nur … Ich lese so viel, Exzellenz. Da verwechselt man die Titel."
+      },
+      "Er räuspert sich. Seine Ohren werden rot.",
+      {
+       "wer": "eusebio",
+       "text": "Der Herr Graf sagte jedes Mal, wenn er daran zog: „Eine gute Ausrede öffnet jede Wand.“"
+      }
+     ]
+    },
+    {
+     "id": "eusebio_wer",
+     "frage": "Wer kennt dieses Buch noch?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Der Herr Graf. Ich. Und früher …"
+      },
+      {
+       "wer": "ich",
+       "text": "Früher?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Der Baumeister. Er ist seit zweihundert Jahren tot. Ich denke, wir können ihn streichen."
+      }
+     ]
+    },
+    {
+     "id": "eusebio_spiegel",
+     "frage": "Und der Spiegel im Ballsaal?",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Den habe ich eben versucht. Er gibt nicht nach. Jemand hat auf der anderen Seite den Riegel vorgeschoben. Das tut man nur, wenn man nicht gestört werden will."
+      }
+     ],
+     "wenn": [
+      "!raetsel:r_buch"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_tau"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Ein Boot, das ich nicht gemeldet habe? Dann war es nicht hier."
+      },
+      "Er denkt nach. Man sieht ihm an, dass er sich selbst nicht glaubt."
+     ]
+    },
+    {
+     "fakt": [
+      "lt_nicht_graf"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "So sagen es alle. Ich habe es gesehen, und ich sage dazu nichts. Es hat mich ja keiner richtig gefragt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Dazu müsste man mich anders fragen, Exzellenz."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Bitte sehr, das Regal. Ich halte Ihnen die Leiter. Sagen Sie mir nur, wo sie steht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wer",
+    "!raetsel:r_buch"
+   ],
+   "id": "eusebio#4"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er steht am offenen Regal und hält die Hand in den Luftzug, als würde er jemanden begrüßen."
+   ],
+   "themen": [
+    {
+     "id": "eusebio_stiefel",
+     "frage": "Die Sonne trug Stiefel, Eusebio.",
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Gewiss trug sie Stiefel."
+      },
+      {
+       "wer": "ich",
+       "text": "Das wussten Sie?"
+      },
+      {
+       "wer": "eusebio",
+       "text": "Exzellenz. Ich habe Ohren."
+      },
+      "Er erschrickt. Er wollte „Augen“ sagen. Ihr wisst es jetzt beide."
+     ],
+     "wenn": [
+      "lt_stiefel"
+     ]
+    },
+    {
+     "id": "eusebio_daneben",
+     "frage": "Es macht nichts. Ich sage es keinem.",
+     "zeilen": [
+      "Er steht lange da. Dann stellt er seinen Stab an die Wand, genau dorthin, wo keine Wand ist. Du fängst ihn auf und gibst ihn ihm zurück.",
+      {
+       "wer": "eusebio",
+       "text": "Seit elf Jahren. Es wurde jeden Winter ein wenig später hell. Der Herr Graf hat nie etwas gesagt. Er hat nur angefangen, sehr laut zu gehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Setzen wir uns, Eusebio. Ich möchte Sie etwas fragen. Und ich möchte es richtig fragen."
+      }
+     ],
+     "wenn": [
+      "thema:eusebio_stiefel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "lt_goldspur"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Gold. Ja. Er roch danach. Und nach etwas, das ich von früher kenne. Ich komme nicht darauf. Es ist zu lange her."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "lt_riegel"
+     ],
+     "zeilen": [
+      {
+       "wer": "eusebio",
+       "text": "Dieser Riegel klemmt. Man muss ihn anheben und zugleich schieben. Das weiß man nur, wenn man hier groß geworden ist. Oder alt, so wie ich."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Fragen Sie mich nicht, was ich gesehen habe, Exzellenz. Ich antworte sonst."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Ich warte hier. Ich warte sehr gut. Es ist beinahe mein Beruf."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_buch",
+    "!ereignis:e_schritt"
+   ],
+   "id": "eusebio#5"
+  },
+  {
+   "person": "eusebio",
+   "gruss": [
+    "Er sitzt auf der Leiter und wartet, bis jemand gemeldet werden möchte.",
+    {
+     "wer": "eusebio",
+     "text": "Sie glauben mir nicht. Das macht nichts. Sie haben gut gefragt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eusebio",
+     "text": "Gehen Sie nur, Exzellenz. Ich lasse das Licht für ihn an. Ist es an?"
+    },
+    {
+     "wer": "eusebio",
+     "text": "Morgen, Exzellenz. Bei Tageslicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schritt"
+   ],
+   "id": "eusebio#6"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_tafel",
+   "person": "tazio",
+   "titel": "Alle gegen eine Kerze",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "tazio",
+       "text": "Um halb zehn ging der Spiegel auf, und da war er. Golden. Gerade. Unser Graf."
+      }
+     ],
+     "hilfe": "Die Kerze ging aus, bevor die Musik anfing.",
+     "behauptungen": [
+      {
+       "text": "Zwanzig Minuten war die Sonne unterwegs.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Vierhundert Takte! Da stimmt jeder einzelne, die Uhr lässt nicht mit sich reden."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Um halb zehn war der Graf so lebendig wie Sie und ich.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Lebendiger! Er hatte eine Haltung! Haben Sie Ihre gesehen?"
+        }
+       ],
+       "bruch": [
+        "Du ziehst die zweite Kerze aus der Tasche und stellst sie daneben. Zwanzig Striche. Um zwanzig nach neun ist es in der Bibliothek dunkel geworden. Zehn Minuten vor der Musik."
+       ],
+       "bricht": [
+        "lt_striche"
+       ]
+      },
+      {
+       "text": "Acht Leute haben ihn gesehen, in jedem Zimmer.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Und eine Uhr und ein Pfau. Das sind zehn!"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "fiammetta",
+       "text": "Vielleicht hat er sie ausgemacht. Im Dunkeln zieht es sich besser um!"
+      },
+      "Alle nicken. Acht Leute nicken sehr schnell, wenn man ihnen eine Tür zeigt.",
+      {
+       "wer": "tazio",
+       "text": "Da haben Sie es. Er hat die Kerze gelöscht, er hat sich umgezogen, er hat getanzt, und dann hat er sich hingesetzt. Müde. Glücklich."
+      }
+     ],
+     "hilfe": "Was hätte die Sonne an den Füßen haben müssen?",
+     "behauptungen": [
+      {
+       "text": "Den Umhang kann er allein zumachen.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Seit dem dritten Jahr. Davor hatte er manchmal den Vorhang mit an."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er kennt jeden Schritt auswendig.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Er tanzt ihn sogar im Schlaf. Ich habe es gehört. Mein Zimmer liegt darunter."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In seinen goldenen Schuhen hat er noch jedes Jahr getanzt.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "In anderen geht er nicht einmal in die Nähe der Musik! Er sagt, ohne sie kann er nicht hüpfen!"
+        }
+       ],
+       "bruch": [
+        "Du stellst zwei winzige goldene Schuhe auf den Tisch. Sie sind sauber und trocken. Tazio nimmt einen in die Hand, sieht sich die Sohle an und stellt ihn sehr vorsichtig wieder hin."
+       ],
+       "bricht": [
+        "lt_goldschuhe"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "tazio",
+       "text": "Er hat sie heute nicht getragen."
+      },
+      {
+       "wer": "aurora",
+       "text": "Dann hat er sie eben vergessen, mein Schatz. Man wird ja älter."
+      },
+      {
+       "wer": "tazio",
+       "text": "Und dann ist er gestürzt. Er stürzt immer. Er kann es besser als gehen."
+      },
+      {
+       "wer": "tazio",
+       "text": "So war es. Ein Unglück. Es muss ein Unglück gewesen sein, verstehen Sie? Es muss."
+      }
+     ],
+     "hilfe": "Der Doktor hat etwas in der Perücke gefunden.",
+     "behauptungen": [
+      {
+       "text": "Neulich waren es dreizehn Stufen.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Und unten hat er sich verbeugt. Ich habe ihm acht von zehn gegeben."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In diesem Haus tut ihm doch keiner etwas.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Keiner. Sehen Sie uns an. Wir können nicht einmal eine Taube wegschicken."
+        }
+       ],
+       "bruch": [
+        "„Vier Dellen“, sagt der Doktor. „Vier Tatzen. Der Löwe hat danach jemanden gefunden, der ihn abgewischt hat.“ Er sagt es zu seinem Teller. Alle haben es gehört."
+       ],
+       "bricht": [
+        "lt_tatzen"
+       ]
+      },
+      {
+       "text": "Die Teppiche hier sind sehr glatt.",
+       "mehr": [
+        {
+         "wer": "tazio",
+         "text": "Ich habe mich oft beschwert. Beim Teppich."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kommen"
+   ],
+   "gibt": [
+    "lt_nicht_graf"
+   ],
+   "falsch": [
+    {
+     "wer": "tazio",
+     "text": "Das ist ein schöner Gegenstand. Er tanzt nur nicht."
+    },
+    {
+     "wer": "tazio",
+     "text": "Sie treten mir auf den Fuß, Exzellenz. Im übertragenen Sinn."
+    },
+    {
+     "wer": "tazio",
+     "text": "Damit haben Sie sicher recht. Womit auch immer."
+    },
+    {
+     "wer": "tazio",
+     "text": "Noch einmal, bitte. Von der linken Seite."
+    },
+    {
+     "wer": "tazio",
+     "text": "Bitte. Lassen Sie es ein Unglück sein."
+    },
+    {
+     "wer": "tazio",
+     "text": "Nein. Sie suchen etwas anderes. Sagen Sie es ruhig."
+    }
+   ],
+   "abbruch": [
+    "Tazio setzt sich. Zum ersten Mal an diesem Abend. Es dauert, bis er wieder steht und dir zunickt."
+   ],
+   "ende": [
+    {
+     "wer": "tazio",
+     "text": "Dann weiß ich nichts mehr."
+    },
+    "Er hält einen goldenen Schuh in beiden Händen, wie einen Vogel."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_sessel",
+   "art": "handgriff",
+   "titel": "Rund um den Sessel",
+   "text": [],
+   "hilfen": [
+    "Schieb das Kissen und die Orangen zur Seite.",
+    "Es sind vier Dinge: ein Tablett, zwei Schuhe, ein paar Tropfen und ein Kringel."
+   ],
+   "geloest": [
+    "Kein umgeworfener Stuhl, kein verrutschter Teppich. Wer hier war, durfte hereinkommen."
+   ],
+   "szene": {
+    "titel": "Rund um den Sessel",
+    "auftrag": "Sieh nach, was hier jemand erlebt hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "teppich",
+    "grundfarbe": "7a2f38",
+    "funde": [
+     {
+      "was": "saftglaeser",
+      "x": 30,
+      "y": 36,
+      "gross": 1.3,
+      "dreh": 0,
+      "id": "glaeser",
+      "name": "Ein Tablett mit zwei Gläsern",
+      "text": "Eines ist leer bis auf ein Stückchen Orange. Das andere ist voll bis zum Rand. Niemand hat daran genippt."
+     },
+     {
+      "was": "goldschuhe",
+      "x": 70,
+      "y": 60,
+      "gross": 1.4,
+      "dreh": 0,
+      "id": "schuhe",
+      "name": "Zwei winzige goldene Schuhe",
+      "text": "Seine Tanzschuhe. Der Zettel hängt noch daran: „Ohne die kann ich nicht hüpfen.“ Die Sohlen sind so sauber wie heute Nachmittag."
+     },
+     {
+      "was": "wachs",
+      "x": 52,
+      "y": 26,
+      "gross": 1.3,
+      "dreh": 10,
+      "id": "tropfen",
+      "name": "Drei Tropfen Wachs",
+      "text": "Sie liegen in einer Reihe, vom Tischchen weg. Die Kerze ist nicht müde umgesunken. Sie wurde umgestoßen."
+     },
+     {
+      "was": "inselkringel",
+      "x": 26,
+      "y": 70,
+      "gross": 0.9,
+      "dreh": 24,
+      "id": "kringel",
+      "name": "Ein Kringel ohne Rosinen",
+      "text": "Mit weißem Guss und bunten Streuseln, einzeln gebacken. So etwas macht man nur, wenn man sich auf jemanden freut. Es hat ihn keiner angerührt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "kissen",
+      "x": 68,
+      "y": 58,
+      "gross": 2.4,
+      "dreh": 8,
+      "lose": true,
+      "ueber": "schuhe"
+     },
+     {
+      "was": "orange",
+      "x": 36,
+      "y": 66,
+      "gross": 1.2,
+      "lose": true
+     },
+     {
+      "was": "orange",
+      "x": 30,
+      "y": 76,
+      "gross": 1.1,
+      "lose": true,
+      "ueber": "kringel"
+     },
+     {
+      "was": "buch",
+      "x": 84,
+      "y": 30,
+      "gross": 1.3,
+      "dreh": -30,
+      "lose": true
+     },
+     {
+      "was": "kruemel",
+      "x": 46,
+      "y": 52,
+      "gross": 0.9
+     }
+    ]
+   },
+   "funde": {
+    "glaeser": [
+     "lt_zwei_glaeser"
+    ],
+    "schuhe": [
+     "lt_goldschuhe"
+    ]
+   }
+  },
+  {
+   "id": "r_kerzen",
+   "art": "handgriff",
+   "titel": "Zwei gleiche Kerzen",
+   "text": [],
+   "hilfen": [
+    "Erst müssen beide stehen. Dann hilft ein Faden.",
+    "Zieh den Faden vom Rand der kurzen hinüber zur langen. Dann zähl von oben."
+   ],
+   "geloest": [
+    "„Sie sind so ruhig, Exzellenz“, sagt Eusebio. „Das bedeutet bei anderen Leuten nie etwas Gutes.“"
+   ],
+   "szene": {
+    "titel": "Zwei gleiche Kerzen",
+    "auftrag": "Stell sie nebeneinander und zähl, was fehlt.",
+    "handgriff": "handwerk",
+    "bild": "kerzenprobe",
+    "anfang": "Eine kurze Kerze und eine lange. Dazwischen liegen ein paar Minuten, die jemandem fehlen.",
+    "schritte": [
+     {
+      "id": "stumpf",
+      "teil": "stumpf",
+      "art": "tragen",
+      "text": "Die umgefallene Kerze in den Halter stellen",
+      "gut": "Sie ist kürzer, als du dachtest. Und länger, als du gehofft hast."
+     },
+     {
+      "id": "neue",
+      "teil": "neue",
+      "art": "tragen",
+      "text": "Eine neue Kerze danebenstellen",
+      "gut": "„Auf den Strich genau“, sagt Eusebio. Er hat recht. Unten passt alles."
+     },
+     {
+      "id": "russ",
+      "teil": "russ",
+      "art": "wischen",
+      "text": "Den Ruß von den Strichen wischen",
+      "gut": "Jetzt kann man sie lesen. Jeder zehnte Strich ist rot.",
+      "frueh": "Du zählst schwarze Striche auf schwarzem Ruß. Es sind entweder drei oder hundert."
+     },
+     {
+      "id": "faden",
+      "teil": "faden",
+      "art": "ziehen",
+      "text": "Den roten Faden vom Rand der kurzen zur langen spannen",
+      "gut": "Ganz gerade. Alles über dem Faden ist verbrannt. Alles darunter hat der Graf nicht mehr gebraucht.",
+      "frueh": "Ein Faden braucht zwei Enden. Eines davon hat noch keinen Platz."
+     },
+     {
+      "id": "zaehlen",
+      "teil": "zaehlen",
+      "art": "ziehen",
+      "text": "Von oben bis zum Faden zählen",
+      "gut": "Zwanzig. Du zählst nicht noch einmal. Du hast gehört, wie Eusebio leise mitgezählt hat.",
+      "frueh": "Bis wohin denn? Dafür brauchst du erst den Faden."
+     },
+     {
+      "id": "kante",
+      "teil": "kante",
+      "art": "druecken",
+      "text": "Den Rand der kurzen Kerze befühlen",
+      "gut": "Hier fehlt ein Stück, so groß wie ein Daumennagel. Genau dort war der rote Strich. Wachs bricht nicht von allein heraus.",
+      "frueh": "Alles zu seiner Zeit. Erst zählen, dann tasten."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "garn",
+      "text": "Rotes Garn. In diesem Haus liegt überall eine Rolle. Der Graf hat gern Dinge aneinandergebunden."
+     },
+     {
+      "id": "eule",
+      "text": "Eine Eule aus Messing. Sie hat alles gesehen und sagt es nicht. Das kennst du aus dem Beruf."
+     },
+     {
+      "id": "los",
+      "text": "Noch einen Moment. Der Daumen sieht mehr als das Auge."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_pult",
+   "art": "handgriff",
+   "titel": "Ein leeres Blatt",
+   "text": [],
+   "hilfen": [
+    "In ruhigen Bahnen, von einem Rand zum anderen.",
+    "Tippe danach auf die Wörter, die etwas verraten."
+   ],
+   "geloest": [
+    "Seine große, runde Schrift. Er hat fest aufgedrückt, wie immer, wenn ihm etwas wichtig war."
+   ],
+   "gibt": [
+    "lt_durchdruck"
+   ],
+   "szene": {
+    "titel": "Ein leeres Blatt",
+    "auftrag": "Reib den Bleistift flach über das Papier.",
+    "handgriff": "schraffur",
+    "format": "quer",
+    "stift": "garnstift",
+    "text": "Bitte hier unten.\nDann gehört es ihr.\nUnd Sie schlafen\nwieder gut.",
+    "stellen": [
+     {
+      "id": "unten",
+      "name": "Hier unten",
+      "text": "So etwas schreibt man an die Stelle, an der jemand unterschreiben soll. Das eigentliche Papier ist fort.",
+      "worte": "hier unten"
+     },
+     {
+      "id": "ihr",
+      "name": "Es gehört ihr",
+      "text": "Wem? Und was? In diesem Haus wohnen mehrere, auf die das Wort passt.",
+      "worte": "gehört es ihr"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_ruf",
+   "art": "handgriff",
+   "titel": "Ein Ruf über den Kanal",
+   "text": [],
+   "hilfen": [
+    "E und I sind zu leicht. Sie fallen ins Wasser.",
+    "Halten, bis die Lunge voll ist. Loslassen, wenn der Wimpel hängt."
+   ],
+   "geloest": [
+    "„Das war dick!“, sagt Nico voller Bewunderung. „Das war sehr, sehr dick.“"
+   ],
+   "szene": {
+    "titel": "Ein Ruf über den Kanal",
+    "auftrag": "Vier Dinge muss der Hauptmann wissen.",
+    "handgriff": "zuruf",
+    "drueben": "grimani",
+    "anfang": "WER RUFT DA? HIER WACHT HAUPTMANN GRIMANI! UND ER HAT FEIERABEND!",
+    "verweht": "WAS? DER WIND WAR LAUTER ALS SIE!",
+    "rufe": [
+     {
+      "id": "was",
+      "frage": "Was ist geschehen?",
+      "antwort": "Der Graf? Tot? Heilige Laterne! Er hat mir zu Weihnachten Socken geschenkt!",
+      "worte": [
+       {
+        "id": "graf",
+        "text": "GRAF TOT",
+        "echo": "",
+        "richtig": true
+       },
+       {
+        "id": "lebt",
+        "text": "ER LEBT NICHT MEHR",
+        "echo": "Er liebt Nichte mehr? Das freut uns für die Nichte!"
+       },
+       {
+        "id": "verschieden",
+        "text": "VERSCHIEDEN",
+        "echo": "Verschieden? Wovon denn?"
+       }
+      ]
+     },
+     {
+      "id": "wo",
+      "frage": "Wo ist er?",
+      "antwort": "Zwischen den Büchern! Wie traurig. Wie gebildet.",
+      "worte": [
+       {
+        "id": "buchsaal",
+        "text": "BUCHSAAL",
+        "echo": "",
+        "richtig": true
+       },
+       {
+        "id": "bibliothek",
+        "text": "BIBLIOTHEK",
+        "echo": "Bei der Apotheke? Da steht er nicht!"
+       },
+       {
+        "id": "lesezimmer",
+        "text": "LESEZIMMER",
+        "echo": "Nebelzimmer? Hier ist überall Nebel!"
+       }
+      ]
+     },
+     {
+      "id": "wann",
+      "frage": "Wie lange sitzt ihr dort fest?",
+      "antwort": "Das fragen Sie mich? Bis die Sonne aufgeht, sagt mein Boot. Vorher steigt es nicht ein!",
+      "worte": [
+       {
+        "id": "lange",
+        "text": "WANN",
+        "echo": "",
+        "richtig": true
+       },
+       {
+        "id": "wielange",
+        "text": "WIE LANGE NOCH",
+        "echo": "Sie angeln noch? Bei dem Wetter?"
+       },
+       {
+        "id": "uhr",
+        "text": "UM WIEVIEL UHR",
+        "echo": "Zu viel Uhr? Dann hängen Sie eine ab!"
+       }
+      ]
+     },
+     {
+      "id": "wer",
+      "frage": "Und wer bist du überhaupt?",
+      "antwort": "Vom Fach! Na endlich! Dann haben Sie das Kommando!",
+      "worte": [
+       {
+        "id": "fach",
+        "text": "VOM FACH",
+        "echo": "",
+        "richtig": true
+       },
+       {
+        "id": "ermittle",
+        "text": "ICH ERMITTLE",
+        "echo": "Sie vermieten? Nein danke, ich habe schon ein Zimmer!"
+       },
+       {
+        "id": "detektiv",
+        "text": "DETEKTIV",
+        "echo": "Defekt? Was ist defekt?"
+       }
+      ]
+     }
+    ],
+    "ende": "NIEMAND VERLÄSST DAS HAUS, BIS ICH DA BIN! UND FASSEN SIE NICHTS AN! AUSSER ES IST WICHTIG!"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_buch",
+   "art": "handgriff",
+   "titel": "Eine gute Ausrede",
+   "text": [],
+   "hilfen": [
+    "Eine gute Ausrede öffnet jede Wand. Er hat es wörtlich gemeint.",
+    "Vor einem Buch, das man oft herauszieht, liegt kein Staub."
+   ],
+   "geloest": [
+    "Erst klickt es, dann seufzt es. Dann dreht sich das ganze Regal ein Stück zur Seite, als wollte es dich durchlassen und dabei nicht aufdringlich sein."
+   ],
+   "szene": {
+    "titel": "Eine gute Ausrede",
+    "auftrag": "Welches Buch ist ein Türgriff?",
+    "handgriff": "buecherwand",
+    "saat": 12,
+    "anfang": "Der Graf hat dieses Regal selbst eingeräumt. Man merkt es daran, dass nichts dort steht, wo man es erwartet.",
+    "klemmt": "Es kommt ein Stück heraus und bleibt dann stehen. Dahinter spannt sich eine Feder.",
+    "ganz": "Das Buch ist aus Holz. Nur der Rücken ist echt. Auf der ersten Seite, die keine ist, steht mit Tinte: „Danke fürs Ziehen.“",
+    "faecher": [
+     {
+      "name": "Höflichkeit",
+      "baende": [
+       {
+        "titel": "Zweihundert gute Ausreden",
+        "gesucht": 0,
+        "bild": "holz"
+       },
+       {
+        "titel": "Danke in vierzig Sprachen",
+        "text": "Ganz zerlesen. Neben Türkisch hat er ein Herz gemalt."
+       },
+       {
+        "titel": "Wie man ein Fest verlässt",
+        "text": "Hundert Seiten. Das Lesezeichen steckt auf der ersten."
+       },
+       {
+        "titel": "Verbeugen ohne Umfallen",
+        "text": "Die Seiten zum zweiten Teil sind noch nicht aufgeschnitten."
+       }
+      ]
+     },
+     {
+      "name": "Haus und Hof",
+      "baende": [
+       {
+        "titel": "Türen, eine Einführung",
+        "text": "Naheliegend. Zu naheliegend. Es ist wirklich nur ein Buch über Türen."
+       },
+       {
+        "titel": "Wände richtig streichen",
+        "text": "Jemand hat „rosa!“ an den Rand geschrieben, mit einer Kinderschrift."
+       },
+       {
+        "titel": "Der Pfau und seine Launen",
+        "text": "Der Band ist angefressen. Von wem, steht vorne drauf."
+       },
+       {
+        "titel": "Hochwasser und wohin damit",
+        "text": "Die unteren Seiten sind wellig. Es wurde wohl schon einmal benutzt."
+       }
+      ]
+     },
+     {
+      "name": "Gelehrtes",
+      "baende": [
+       {
+        "titel": "Rechnen für Edelleute",
+        "text": "Nur eine Seite: „Lassen Sie rechnen.“"
+       },
+       {
+        "titel": "Wie man ein Kind hält",
+        "text": "Dreißig Jahre alt, und auf jeder Seite ist etwas unterstrichen."
+       },
+       {
+        "titel": "Die Sterne über Venedig",
+        "text": "Auf den Bildern ist überall Nebel. Es ist ein ehrliches Buch."
+       },
+       {
+        "titel": "Kochen in dreißig Bildern",
+        "text": "Auf Seite neun hat jemand einen Drachen in den Topf gemalt."
+       }
+      ]
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_gang",
+   "art": "handgriff",
+   "titel": "Hinter den Wänden",
+   "text": [],
+   "hilfen": [
+    "Zieh die Livree zur Seite. Und such auch an der Wand.",
+    "Fünf Dinge: eine Sonne, ein Gürtel, ein Handschuh, ein Glanz und ein leerer Haken."
+   ],
+   "geloest": [
+    "Alles hängt fast richtig. Wer das aufgehängt hat, kannte die Haken. Er hat es nur zu ordentlich gemacht."
+   ],
+   "szene": {
+    "titel": "Hinter den Wänden",
+    "auftrag": "Leuchte alles ab. Hier hat sich jemand umgezogen, und er hatte es eilig.",
+    "handgriff": "nahaufnahme",
+    "grund": "wand",
+    "grundfarbe": "4a3a2e",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "sonneninnen",
+      "x": 24,
+      "y": 38,
+      "gross": 1.35,
+      "dreh": 0,
+      "id": "sonne",
+      "name": "Die goldene Maske, von innen",
+      "text": "Innen ist sie noch feucht vom Atmen. Der Graf hat jedes Jahr ein „Danke“ hineingeschrieben, dreißig Stück. Heute ist keins dazugekommen."
+     },
+     {
+      "was": "goldguertel",
+      "x": 66,
+      "y": 42,
+      "gross": 1.1,
+      "dreh": 84,
+      "id": "guertel",
+      "name": "Ein goldener Gürtel",
+      "text": "Der Graf hat ein eigenes Loch hineingestochen, für seinen Bauch. Geschlossen wurde er heute zwei Löcher enger."
+     },
+     {
+      "was": "handschuh",
+      "x": 30,
+      "y": 90,
+      "gross": 1.1,
+      "dreh": 72,
+      "farbe": "D9A93A",
+      "id": "handschuh",
+      "name": "Ein goldener Handschuh",
+      "text": "Er liegt am Boden, auf links gedreht. So zieht man Handschuhe aus, wenn man es eilig hat."
+     },
+     {
+      "was": "goldspur",
+      "x": 90,
+      "y": 40,
+      "gross": 1.0,
+      "dreh": 12,
+      "id": "glanz",
+      "name": "Gold an der Wand",
+      "text": "Genau in Nasenhöhe. Jemand hat im Dunkeln die Maske abgenommen und ist mit dem Gesicht an die Bretter gestoßen. Darunter ist nichts mehr. Er hat es gemerkt und sich abgewischt."
+     },
+     {
+      "was": "mantelhaken",
+      "x": 46,
+      "y": 34,
+      "gross": 1.0,
+      "dreh": 0,
+      "id": "haken",
+      "name": "Ein leerer Haken",
+      "text": "An jedem Haken hängt etwas, nur an diesem nicht. Darunter ist der Boden nass. Hier hat ein Umhang gehangen, der aus dem Regen kam."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "livree",
+      "x": 67,
+      "y": 44,
+      "gross": 2.0,
+      "dreh": 2,
+      "lose": true,
+      "ueber": "guertel"
+     },
+     {
+      "was": "spinnwebe",
+      "x": 10,
+      "y": 14,
+      "gross": 1.4,
+      "dreh": 0
+     }
+    ]
+   },
+   "funde": {
+    "sonne": [
+     "lt_sonne_nass"
+    ],
+    "glanz": [
+     "lt_goldspur"
+    ]
+   }
+  },
+  {
+   "id": "r_frage",
+   "art": "handgriff",
+   "titel": "Was Eusebio wirklich weiß",
+   "text": [],
+   "hilfen": [
+    "Frag nicht nach dem Sehen. Er sieht nichts, und er weiß trotzdem alles.",
+    "Woran erkennt er jeden Menschen? Danach musst du fragen."
+   ],
+   "geloest": [
+    "Du hast ihn nicht gefragt, was er gesehen hat. Dafür nickt er dir zu, ganz kurz, von Fachmann zu Fachmann."
+   ],
+   "szene": {
+    "titel": "Was Eusebio wirklich weiß",
+    "auftrag": "Zieh an den Streifen, bis die Frage stimmt.",
+    "handgriff": "fragestreifen",
+    "wer": "eusebio",
+    "ort": "leiter",
+    "anfang": "Eusebio antwortet auf jede Frage. Es kommt nur darauf an, dass sie zu seinen Ohren passt.",
+    "streifen": [
+     {
+      "id": "wort",
+      "worte": [
+       {
+        "id": "was",
+        "text": "Was"
+       },
+       {
+        "id": "wieviele",
+        "text": "Wie viele Schritte"
+       },
+       {
+        "id": "wessen",
+        "text": "Wessen Schritt",
+        "richtig": true
+       }
+      ]
+     },
+     {
+      "id": "wer",
+      "worte": [
+       {
+        "id": "kerze",
+        "text": "hat die Kerze"
+       },
+       {
+        "id": "sie",
+        "text": "haben Sie",
+        "richtig": true
+       },
+       {
+        "id": "pfau",
+        "text": "hat der Pfau"
+       }
+      ]
+     },
+     {
+      "id": "tat",
+      "worte": [
+       {
+        "id": "gesehen",
+        "text": "beim Sonnentanz gesehen?"
+       },
+       {
+        "id": "gegessen",
+        "text": "zum Frühstück gegessen?"
+       },
+       {
+        "id": "gehoert",
+        "text": "beim Sonnentanz gehört?",
+        "richtig": true
+       }
+      ]
+     }
+    ],
+    "stimmt": "Er hört auf zu nicken. Zum ersten Mal heute Abend wendet er dir nicht das Gesicht zu, sondern das Ohr.",
+    "sagt": [
+     {
+      "wenn": {
+       "wort": "was",
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Eine Sonne, Exzellenz. Golden. Das hat man mir … Das habe ich selbst gesehen."
+     },
+     {
+      "wenn": {
+       "wort": "wieviele",
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Alle. Jeden einzelnen. Bitte fragen Sie mich nicht nach der Farbe."
+     },
+     {
+      "wenn": {
+       "wer": "sie",
+       "tat": "gesehen"
+      },
+      "text": "Seinen. Ich habe ihn ganz genau gesehen, wie er da so … schritt."
+     },
+     {
+      "wenn": {
+       "wort": "was",
+       "wer": "sie",
+       "tat": "gehoert"
+      },
+      "text": "Musik. Vierhundert Takte. Und neben mir jemanden, der nicht geatmet hat."
+     },
+     {
+      "wenn": {
+       "wort": "wieviele",
+       "wer": "sie",
+       "tat": "gehoert"
+      },
+      "text": "Hundertzwölf, einmal durch die Wasserhalle. Der Herr Graf braucht sonst zweihundert. Er hat kürzere Beine."
+     },
+     {
+      "wenn": {
+       "wort": "was",
+       "wer": "sie",
+       "tat": "gegessen"
+      },
+      "text": "Einen Zwieback. Er war sehr laut."
+     },
+     {
+      "wenn": {
+       "wer": "sie",
+       "tat": "gegessen"
+      },
+      "text": "Exzellenz! Ich esse keine Schritte. Ich melde sie."
+     },
+     {
+      "wenn": {
+       "wort": "was",
+       "wer": "kerze",
+       "tat": "gesehen"
+      },
+      "text": "Bis zwanzig nach neun vermutlich alles. Man müsste sie fragen können."
+     },
+     {
+      "wenn": {
+       "wer": "kerze",
+       "tat": "gegessen"
+      },
+      "text": "Sich selbst. Das ist bei Kerzen so üblich."
+     },
+     {
+      "wenn": {
+       "wer": "kerze",
+       "tat": "gehoert"
+      },
+      "text": "Kerzen hören nicht zu. Das ist ja das Angenehme an ihnen."
+     },
+     {
+      "wenn": {
+       "wer": "kerze"
+      },
+      "text": "Sie war schon aus. Da sieht man keine Schritte mehr. Ich spreche aus Erfahrung."
+     },
+     {
+      "wenn": {
+       "wort": "was",
+       "wer": "pfau",
+       "tat": "gegessen"
+      },
+      "text": "Zwei Rosinen und die Absage vom Admiral."
+     },
+     {
+      "wenn": {
+       "wer": "pfau",
+       "tat": "gegessen"
+      },
+      "text": "So schnell ist er nicht."
+     },
+     {
+      "wenn": {
+       "wer": "pfau",
+       "tat": "gehoert"
+      },
+      "text": "Nur sich selbst, Exzellenz. Wie immer."
+     },
+     {
+      "wenn": {
+       "wer": "pfau"
+      },
+      "text": "Das weiß ich nicht. Aber er war beim Tanz sehr aufgeregt. Ich hörte im Hof jemanden rennen."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "lt_halbmonde",
+    "lt_goldschuhe"
+   ],
+   "zeilen": [
+    "Der Graf hüpft in winzigen goldenen Schuhen. Die Sonne ging in Stiefeln, mit Eisen am Absatz, und hüpfte nicht."
+   ],
+   "gibt": [
+    "lt_stiefel"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_sagen",
+   "text": "Sprich mit Eusebio.",
+   "hilfen": [
+    "Er steht neben dir an der Tür. Er möchte, dass es jemand laut sagt.",
+    "Sag ihm, was du siehst."
+   ],
+   "fertig": [
+    "ereignis:e_decke"
+   ]
+  },
+  {
+   "id": "z_sessel",
+   "text": "Sieh dir den Sessel an, und alles, was darum herum liegt.",
+   "hilfen": [
+    "Der Lesesessel steht oben links, neben dem Kamin.",
+    "Sieh in seine Brusttasche. Und such den Teppich ab."
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "fertig": [
+    "raetsel:r_sessel",
+    "lt_buch_fort"
+   ]
+  },
+  {
+   "id": "z_kerze",
+   "text": "Wie lange hat die Kerze gebrannt?",
+   "hilfen": [
+    "Sie liegt auf dem Tischchen neben dem Sessel. Aber wie groß war sie, als sie neu war?",
+    "Frag Eusebio, ob er noch so eine hat."
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "fertig": [
+    "raetsel:r_kerzen"
+   ]
+  },
+  {
+   "id": "z_regal",
+   "text": "Zwei Dinge passen nicht: ein sauberer Löwe und ein leeres Blatt.",
+   "hilfen": [
+    "Der Löwe steht im Regal mit den silbernen Figuren. Sieh auch nach, worauf er steht.",
+    "Das Blatt liegt auf dem Stehpult. Es ist nicht ganz so leer, wie es tut."
+   ],
+   "wenn": [
+    "ereignis:e_decke"
+   ],
+   "fertig": [
+    "lt_alter_platz",
+    "raetsel:r_pult"
+   ]
+  },
+  {
+   "id": "z_statuen",
+   "text": "Wer stand während des Tanzes wo? Frag alle im Speisesaal.",
+   "hilfen": [
+    "Jeder stand neben jemandem. Frag sie alle danach, auch Eusebio.",
+    "Der Doktor ist in die Bibliothek gegangen. Er stand neben Fiammetta."
+   ],
+   "wenn": [
+    "ereignis:e_alle"
+   ],
+   "fertig": [
+    "lt_statuen"
+   ]
+  },
+  {
+   "id": "z_doktor",
+   "text": "Doktor Oreste ist beim Grafen. Frag ihn, was geschehen ist.",
+   "hilfen": [
+    "Er kniet in der Bibliothek vor dem Lesesessel.",
+    "Er hat eine Beule gefunden. Zeig ihm den silbernen Löwen."
+   ],
+   "wenn": [
+    "ereignis:e_alle"
+   ],
+   "fertig": [
+    "lt_tatzen"
+   ]
+  },
+  {
+   "id": "z_tafel",
+   "text": "Alle sagen, der Graf habe getanzt. Sag ihnen, was die Kerze sagt.",
+   "hilfen": [
+    "Tazio spricht für alle. Geh zu ihm in den Speisesaal.",
+    "Zuerst die Kerze, dann die goldenen Schuhe."
+   ],
+   "wenn": [
+    "lt_statuen",
+    "lt_tatzen",
+    "lt_striche",
+    "lt_goldschuhe"
+   ],
+   "fertig": [
+    "verhoer:v_tafel"
+   ]
+  },
+  {
+   "id": "z_ruf",
+   "text": "Ruf über den Kanal nach den Herren der Nacht.",
+   "hilfen": [
+    "Nico ist schon draußen auf dem Steg, mit dem Sprachrohr.",
+    "Lass dir von ihm erklären, wie man über Wasser ruft. Dann geh zur Laterne."
+   ],
+   "wenn": [
+    "ereignis:e_wer"
+   ],
+   "fertig": [
+    "raetsel:r_ruf"
+   ]
+  },
+  {
+   "id": "z_tau",
+   "text": "Am bunten Pfahl hängt etwas, das nicht Nico gehört.",
+   "hilfen": [
+    "Es ist der rechte von den beiden Pfählen am Steg."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "fertig": [
+    "lt_tau"
+   ]
+  },
+  {
+   "id": "z_buch",
+   "text": "Woher kam die Sonne? Finde den Weg durch das Bücherregal.",
+   "hilfen": [
+    "Der Dienergang liegt hinter der Bibliothek. Frag Eusebio, wie man hineinkommt.",
+    "Man zieht an einem Buch. Der Graf hat es ausgesucht, und er mochte Ausreden."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "fertig": [
+    "raetsel:r_buch"
+   ]
+  },
+  {
+   "id": "z_gang",
+   "text": "Leuchte den Dienergang ab.",
+   "hilfen": [
+    "Hinter dem Regal hängen die Livreen an Haken. Und noch etwas anderes.",
+    "Sieh dir auch die Spiegeltür von innen an."
+   ],
+   "wenn": [
+    "raetsel:r_buch"
+   ],
+   "fertig": [
+    "raetsel:r_gang",
+    "lt_riegel"
+   ]
+  },
+  {
+   "id": "z_parkett",
+   "text": "Die Sonne hat im Ballsaal getanzt. Such nach ihren Füßen.",
+   "hilfen": [
+    "Geh durch die Spiegeltür und halte das Licht ganz flach über das Parkett.",
+    "Vergleiche die Spuren mit den goldenen Schuhen. Verbinde beides in deinen Notizen."
+   ],
+   "wenn": [
+    "lt_riegel",
+    "raetsel:r_gang"
+   ],
+   "fertig": [
+    "lt_stiefel"
+   ]
+  },
+  {
+   "id": "z_hoeren",
+   "text": "Einer hat die Sonne nicht gesehen, sondern gehört. Frag ihn richtig.",
+   "hilfen": [
+    "Eusebio erkennt jeden am Schritt. Er steht in der Bibliothek am offenen Regal.",
+    "Er sagt immer, er habe etwas gesehen. Frag ihn lieber nach dem Hören."
+   ],
+   "wenn": [
+    "lt_stiefel"
+   ],
+   "fertig": [
+    "ereignis:e_schritt"
+   ]
+  },
+  {
+   "id": "z_innen",
+   "text": "Schreib es innen in eine Maske.",
+   "hilfen": [
+    "Deine erste Maske ist voll. Fiammetta hat dir eine zweite gegeben.",
+    "Oben auf dem Bild wartet die Maske. Tippe eine Lücke an und dann ein Wort."
+   ],
+   "wenn": [
+    "ereignis:e_schritt"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "biblio_tuer",
+   "zeilen": [
+    "Die Tür zum Spiegelgang ist wieder offen. Man muss jetzt nur noch hindurchgehen."
+   ],
+   "fehlt": [
+    "Noch nicht. Draußen stehen Leute, die noch lachen. Bevor du ihnen das nimmst, willst du wissen, was du ihnen dafür geben kannst."
+   ],
+   "zu": [
+    "ereignis:e_klopfen"
+   ]
+  },
+  {
+   "id": "regal_tuer",
+   "zeilen": [
+    "Das Regal dreht sich, als hätte es den ganzen Abend darauf gewartet."
+   ],
+   "fehlt": [
+    "Ein Bücherregal. Es zieht ein wenig an den Knöcheln, aber es rührt sich nicht. Es tut so, als wäre es nur ein Regal."
+   ],
+   "zu": [
+    "raetsel:r_buch"
+   ]
+  },
+  {
+   "id": "spiegel_tuer",
+   "zeilen": [
+    "Ohne den Riegel ist es wieder nur ein Spiegel, durch den man gehen kann."
+   ],
+   "fehlt": [
+    "Die Spiegeltür gibt nicht nach. Irgendwo sitzt ein Riegel."
+   ],
+   "zu": [
+    "griff:gang.riegel"
+   ]
+  },
+  {
+   "id": "biblio_globus",
+   "zeilen": [
+    "Die Welt lässt sich aufklappen. Innen liegen Kekse und ein Zettel: „Nur für Notfälle.“ Darunter steht etwas kleiner: „Es gibt auch kleine Notfälle.“"
+   ]
+  },
+  {
+   "id": "biblio_kamin",
+   "zeilen": [
+    "Auf dem Schirm vor dem Kamin ist ein Kaminfeuer gemalt. Dahinter brennt keines. Das gemalte wärmt erstaunlich gut."
+   ]
+  },
+  {
+   "id": "buecherwand_4",
+   "zeilen": [
+    "Lauter Landkarten von Venedig. Auf jeder ist dieses Haus eingezeichnet, mit einem kleinen Herzen auf dem Dach."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_decke",
+   "zeilen": [
+    "Eusebio geht zum Kamin, vier Schritte, ohne zu tasten. Dort hängt eine Decke aus goldenem Stoff. Er legt sie dem Grafen um und zieht sie hoch bis unters Kinn.",
+    "Dann rückt er ihm die Perücke gerade. Er überlegt. Er schiebt sie wieder ein Stück nach links.",
+    {
+     "wer": "eusebio",
+     "text": "So. So ist er es."
+    },
+    "Eine Weile sagt ihr beide nichts. Es ist kein schlechtes Schweigen. Der Graf hätte sich sicher auch dafür bedankt.",
+    {
+     "wer": "ich",
+     "text": "Wer weiß es außer uns?"
+    },
+    {
+     "wer": "eusebio",
+     "text": "Niemand. Nur die Bücher."
+    },
+    {
+     "wer": "ich",
+     "text": "Dann lassen wir das noch einen Augenblick so. Ich muss mich umsehen, solange hier alles so liegt, wie es lag."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Ich stelle mich vor die Tür. An mir ist noch nie jemand vorbeigekommen, ohne gemeldet zu werden."
+    }
+   ],
+   "wenn": [
+    "thema:eusebio_sagen"
+   ],
+   "titel": "Damit er nicht friert",
+   "personen": {
+    "eusebio": [
+     5.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "id": "e_klopfen",
+   "zeilen": [
+    "Es klopft. Dreimal klein, und einmal mit dem Ellbogen.",
+    {
+     "wer": "bettina",
+     "text": "Herr Graf? Ich bringe nur den Giovanni. Den isst doch sonst wieder keiner."
+    },
+    "Eusebio sieht zu dir. Er sieht knapp an dir vorbei, aber er meint dich.",
+    {
+     "wer": "eusebio",
+     "text": "Soll ich melden, dass niemand zu Hause ist, Exzellenz?"
+    },
+    "Du machst die Tür so weit auf, wie ein Krapfen breit ist. Bettina steht davor und hält den Teller mit beiden Händen. Sie lächelt noch.",
+    {
+     "wer": "bettina",
+     "text": "Er mag sie lauwarm. Wenn sie kalt sind, sagt er trotzdem Danke, aber man merkt es."
+    },
+    "Sie sieht dein Gesicht. Das Lächeln bleibt noch einen Augenblick stehen, weil ihm niemand Bescheid gesagt hat."
+   ],
+   "wenn": [
+    "raetsel:r_sessel",
+    "lt_buch_fort",
+    "raetsel:r_kerzen",
+    "lt_alter_platz",
+    "raetsel:r_pult"
+   ],
+   "titel": "Giovanni",
+   "personen": {
+    "bettina": [
+     5.5,
+     10.5
+    ],
+    "jemand": [
+     14.5,
+     11.5
+    ]
+   },
+   "wahl": {
+    "frage": "Wie sagst du es ihr?",
+    "optionen": [
+     {
+      "id": "sagen",
+      "text": "„Er ist gestorben, Bettina.“",
+      "zeilen": [
+       "Sie nickt. Sie nickt noch einmal. Dann hält sie dir den Teller hin, als wäre er plötzlich zu schwer.",
+       {
+        "wer": "bettina",
+        "text": "Aber ich habe ihn doch noch warm gehalten."
+       }
+      ]
+     },
+     {
+      "id": "teller",
+      "text": "„Geben Sie mir erst den Teller.“",
+      "zeilen": [
+       "Sie gibt ihn dir. Man gibt jemandem den Teller nicht ohne Grund, das weiß jeder, der in einer Küche arbeitet.",
+       {
+        "wer": "bettina",
+        "text": "Oh."
+       },
+       {
+        "wer": "bettina",
+        "text": "Er kommt nicht mehr, oder?"
+       }
+      ]
+     },
+     {
+      "id": "hand",
+      "text": "Nichts. Du nimmst ihre Hand.",
+      "zeilen": [
+       "Ihre Hand ist voller Zucker und sehr warm. Es dauert drei Atemzüge. Beim vierten hat sie verstanden.",
+       {
+        "wer": "bettina",
+        "text": "Sagen Sie es nicht. Dann stimmt es noch ein bisschen nicht."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_tuer",
+   "zeilen": [
+    "Im Spiegelgang gehen Eusebio und Bettina voraus. Er hat ihr den Arm gegeben, und keiner von beiden führt.",
+    "Vor dem Speisesaal bleibst du stehen und suchst nach einem ersten Satz. Du trägst immer noch einen Krapfen auf einem Teller.",
+    "Da geht die Tür auf. Neben ihr steht eine weiße Maske in einem schwarzen Umhang und hält sie dir, ganz weit. So macht man es für jemanden, der beide Hände voll hat."
+   ],
+   "wenn": [
+    "wahl:e_klopfen=sagen|wahl:e_klopfen=teller|wahl:e_klopfen=hand"
+   ],
+   "titel": "Jemand hält dir die Tür auf",
+   "zu": [
+    12.5,
+    11.5
+   ],
+   "wahl": {
+    "frage": "Die Maske wartet.",
+    "optionen": [
+     {
+      "id": "danke",
+      "text": "„Danke.“",
+      "zeilen": [
+       "Die Maske rührt sich nicht. Dann neigt sie den Kopf, ein wenig zu spät. So, als hätte sie das Wort lange nicht gehört."
+      ],
+      "gibt": [
+       "g_lt_danke"
+      ]
+     },
+     {
+      "id": "nicken",
+      "text": "Du nickst.",
+      "zeilen": [
+       "Die Maske nickt zurück. Zwei Leute, ein Krapfen und kein Wort. Es ist das einfachste Gespräch des ganzen Abends."
+      ],
+      "gibt": [
+       "g_lt_nicken"
+      ]
+     },
+     {
+      "id": "wer",
+      "text": "„Wer sind Sie?“",
+      "zeilen": [
+       "Die Maske legt einen Finger an die Stelle, an der andere Leute einen Mund haben. Bis Mitternacht, heißt das. So ist der Brauch."
+      ],
+      "gibt": [
+       "g_lt_wer"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_alle",
+   "zeilen": [
+    "Drinnen wird es still, noch bevor du etwas sagst. Du zählst die Gesichter, das ist eine alte Gewohnheit. Acht. Du zählst noch einmal, damit du nicht anfangen musst. Acht.",
+    {
+     "wer": "ich",
+     "text": "Graf Leone ist gestorben. Er sitzt in seinem Lesesessel. Es sieht nicht so aus, als hätte er etwas gemerkt."
+    },
+    {
+     "wer": "tazio",
+     "text": "Unsinn. Er hat doch gerade getanzt."
+    },
+    {
+     "wer": "nico",
+     "text": "Vor einer halben Stunde! Ich habe … Alle haben ihn gesehen!"
+    },
+    "Aurora macht den Mund auf. Zum ersten Mal, seit es dieses Haus gibt, kommt kein Ton heraus.",
+    {
+     "wer": "ginevra",
+     "text": "Er wollte mir noch …"
+    },
+    "Diesmal fehlt nicht die zweite Hälfte. Diesmal fehlt jemand, der sie wissen könnte.",
+    "Fiammetta wischt sich die Hände an der Schürze ab, dann noch einmal, dann noch einmal. Der Gips ist längst weg.",
+    {
+     "wer": "oreste",
+     "text": "Ich gehe zu ihm."
+    },
+    "Der Doktor nimmt seine Tasche. Die drei Tauben gehen mit. Sogar sie treten leise auf.",
+    {
+     "wer": "eusebio",
+     "text": "Ich melde Sie an, Herr Doktor."
+    },
+    "Bettina breitet ein sauberes Tuch über die Krapfen. Sie steckt es an den Seiten fest, wie bei Kindern.",
+    {
+     "wer": "bettina",
+     "text": "Damit sie es nicht hören."
+    }
+   ],
+   "wenn": [
+    "wahl:e_tuer=danke|wahl:e_tuer=nicken|wahl:e_tuer=wer"
+   ],
+   "titel": "Acht Leute und dreißig Krapfen",
+   "zu": [
+    16.5,
+    14.5
+   ],
+   "personen": {
+    "jemand": null,
+    "oreste": [
+     3.5,
+     5.5
+    ],
+    "eusebio": [
+     6.5,
+     7.5
+    ],
+    "bettina": [
+     15.5,
+     16.5
+    ]
+   }
+  },
+  {
+   "id": "e_statuen",
+   "zeilen": [
+    "Du malst vier Kästchen und in jedes zwei Striche. Speisesaal, Werkstatt, Musikzimmer, Wasserhalle.",
+    "Alle waren zu zweit. Und jeder schwärmt von dem, der neben ihm stand. So still! So brav! Kein Wippen, kein Niesen, kein Kichern, kein Knistern.",
+    "Du freust dich für sie. Dann liest du es noch einmal und freust dich etwas weniger."
+   ],
+   "wenn": [
+    "thema:tazio_statue",
+    "thema:bettina_statue",
+    "thema:ginevra_statue",
+    "thema:aurora_statue",
+    "thema:fiammetta_statue",
+    "thema:nico_statue",
+    "thema:oreste_statue",
+    "thema:eusebio_statue"
+   ],
+   "gibt": [
+    "lt_statuen"
+   ],
+   "titel": "Acht Statuen"
+  },
+  {
+   "id": "e_kommen",
+   "zeilen": [
+    "Der Doktor hat die Bibliothek abgeschlossen und Eusebio den Arm gegeben. Jetzt sitzen alle acht um die lange Tafel.",
+    "Du stellst die kurze Kerze mitten zwischen die Teller. Niemand sagt etwas. Es ist schwer, einer Kerze zu widersprechen, solange man sie ansieht.",
+    {
+     "wer": "tazio",
+     "text": "Ich spreche für alle. Einer muss es ja tun, und ich stehe schon."
+    }
+   ],
+   "wenn": [
+    "lt_statuen",
+    "lt_tatzen",
+    "lt_striche",
+    "lt_goldschuhe"
+   ],
+   "titel": "Alle gegen eine Kerze",
+   "zu": [
+    11.5,
+    14.5
+   ],
+   "personen": {
+    "oreste": [
+     14.5,
+     16.5
+    ],
+    "eusebio": [
+     10.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "e_wer",
+   "zeilen": [
+    "Ginevra fängt einen Satz an. Alle warten auf die Stelle, an der sie aufhört. Aber diesmal bringt sie ihn zu Ende.",
+    {
+     "wer": "ginevra",
+     "text": "Wem haben wir dann zugesehen?"
+    },
+    "Es ist so still, dass man die Krapfen unter dem Tuch hört.",
+    "Bettina rückt ein kleines Stück von Tazio ab. Der Doktor rückt von Fiammetta ab. Acht Leute, acht halbe Schritte. Auf einmal ist es ein sehr großer Tisch.",
+    {
+     "wer": "fiammetta",
+     "text": "Seht mich nicht so an! Ich sehe euch ja auch nicht so an!"
+    },
+    {
+     "wer": "aurora",
+     "text": "Doch, mein Schatz. Doch."
+    },
+    {
+     "wer": "nico",
+     "text": "Wir müssen die Herren der Nacht holen. Die haben drüben die Wache. Hauptmann Grimani. Aber die Brücke …"
+    },
+    {
+     "wer": "ich",
+     "text": "Kann man ihn rufen?"
+    },
+    {
+     "wer": "nico",
+     "text": "Rufen? Ja! Das ist das Einzige, was ich wirklich kann!"
+    },
+    "Er ist schon an der Tür. Dann kommt er zurück, holt seinen Hut und sieht ihn traurig an. Dann geht er wirklich.",
+    {
+     "wer": "aurora",
+     "text": "Und fragen Sie Eusebio, mein Schatz. Der erkennt jeden am Schritt. Sogar mich, und ich schwebe."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Gesehen! Ich habe es gesehen, gnädige Frau."
+    },
+    "Niemand hört ihm zu. Fiammetta schiebt dir etwas Weißes über den Tisch.",
+    {
+     "wer": "fiammetta",
+     "text": "Hier. Eine neue. Ihre erste ist voll. Innen, meine ich."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_tafel"
+   ],
+   "titel": "Ein ganzer Satz",
+   "personen": {
+    "nico": [
+     20.5,
+     27.5
+    ],
+    "eusebio": [
+     6.5,
+     7.5
+    ]
+   }
+  },
+  {
+   "id": "e_auftrag",
+   "zeilen": [
+    "Der Wind legt sich wieder auf den Rücken. Drüben geht die Laterne ins Haus zurück.",
+    {
+     "wer": "nico",
+     "text": "Niemand verlässt das Haus. Und Sie haben das Kommando. Bis Sonnenaufgang!"
+    },
+    {
+     "wer": "ich",
+     "text": "Das sind noch acht Stunden."
+    },
+    {
+     "wer": "nico",
+     "text": "Im Winter ist die Sonne ein Langschläfer."
+    },
+    "Er lächelt dich an, zum ersten Mal, seit du ihm von der Bibliothek erzählt hast. Dann fällt sein Blick auf den rechten Pfahl, und das Lächeln bekommt eine Falte.",
+    {
+     "wer": "nico",
+     "text": "Was ist denn das da? Das ist nicht von mir."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_ruf"
+   ],
+   "titel": "Bis die Sonne aufgeht",
+   "personen": {
+    "nico": [
+     19.5,
+     27.5
+    ]
+   }
+  },
+  {
+   "id": "e_regal",
+   "zeilen": [
+    "Eusebio streckt den Kopf in den dunklen Gang und schnuppert.",
+    {
+     "wer": "eusebio",
+     "text": "Hier war jemand. Es riecht nach Wachs, nach Gold und nach Eile."
+    },
+    "Er tritt zur Seite und hält dir das Regal auf, als wäre es eine Kutsche."
+   ],
+   "wenn": [
+    "raetsel:r_buch"
+   ],
+   "titel": "Es zieht",
+   "personen": {
+    "eusebio": [
+     7.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "e_schritt",
+   "zeilen": [
+    {
+     "wer": "ich",
+     "text": "Welches Herrn Grafen?"
+    },
+    {
+     "wer": "eusebio",
+     "text": "Getanzt hat Graf Leone Serafin. Ich kenne seinen Schritt."
+    },
+    "Er sagt es ganz ruhig. So sagt man, dass es draußen regnet.",
+    {
+     "wer": "ich",
+     "text": "Eusebio. Graf Leone saß in diesem Sessel. Er war da schon zehn Minuten tot."
+    },
+    {
+     "wer": "eusebio",
+     "text": "Das mag sein, Exzellenz. Getanzt hat er trotzdem."
+    },
+    {
+     "wer": "ich",
+     "text": "Ging er so wie sonst?"
+    },
+    {
+     "wer": "eusebio",
+     "text": "Nein. Wie früher."
+    },
+    "Er lauscht noch einen Augenblick in den Gang hinein. Dann schüttelt er den Kopf, als hätte ihm der Gang etwas gesagt, das sich nicht gehört.",
+    "Du schreibst es auf, weil man alles aufschreibt. Dahinter machst du ein kleines Fragezeichen, und es tut dir leid."
+   ],
+   "wenn": [
+    "raetsel:r_frage"
+   ],
+   "gibt": [
+    "lt_eusebio"
+   ],
+   "titel": "Getanzt hat er trotzdem"
+  }
+ ],
+ "bericht": {
+  "titel": "Innen in der zweiten Maske",
+  "saetze": [
+   "Um {zeit} fiel die Kerze um. Zehn Minuten danach hat {jemand} für das ganze Haus getanzt.",
+   "Der Graf trug {haus}, die Sonne trug {stiefel}. Umgezogen hat sie sich im {gang}.",
+   "Wer der Tänzer war, hat nur einer gehört. Er heißt {ohr}, und niemand glaubt ihm."
+  ],
+  "hilfen": [
+   "Zähl die Striche. Um neun Uhr wurde die Kerze angezündet.",
+   "An seinen Füßen waren Bommeln. Im Parkett waren Halbmonde."
+  ],
+  "luecken": {
+   "zeit": {
+    "liste": "zeiten",
+    "wort": 1
+   },
+   "jemand": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "ohr": {
+    "liste": "leute",
+    "wort": 2
+   },
+   "haus": {
+    "liste": "schuhe",
+    "wort": 0
+   },
+   "stiefel": {
+    "liste": "schuhe",
+    "wort": 2
+   },
+   "gang": {
+    "liste": "orte",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "zeiten": [
+    {
+     "text": "zehn nach neun"
+    },
+    {
+     "text": "zwanzig nach neun"
+    },
+    {
+     "text": "zehn vor zehn"
+    }
+   ],
+   "leute": [
+    {
+     "text": "der Graf"
+    },
+    {
+     "text": "jemand anders"
+    },
+    {
+     "text": "Eusebio"
+    },
+    {
+     "text": "Casanova"
+    }
+   ],
+   "schuhe": [
+    {
+     "text": "Hausschuhe"
+    },
+    {
+     "text": "goldene Tanzschuhe"
+    },
+    {
+     "text": "Stiefel mit Eisen"
+    },
+    {
+     "text": "Holzschuhe"
+    }
+   ],
+   "orte": [
+    {
+     "text": "Taubenschlag"
+    },
+    {
+     "text": "Dienergang"
+    },
+    {
+     "text": "Puppentheater"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_schritt"
+  ],
+  "gibt": [
+   "g_lt_maske2"
+  ]
+ }
+}

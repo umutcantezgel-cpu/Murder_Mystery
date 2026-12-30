@@ -47,6 +47,22 @@ export const texte = {
       ['Eine Karte für jede Person', 'Wer dir begegnet, kommt in die Kartei. Jedes frühere Gespräch kannst du nachlesen und noch einmal anhören.'],
       ['Was bisher geschah', 'Nach einer Pause läuft ein kurzer Rückblick, dann geht es genau dort weiter, wo du aufgehört hast.'],
     ],
+    fernseher: {
+      titel: 'Der Fernseher wird zur Bühne',
+      text: 'Öffnet Mordakte auf dem großen Bildschirm und tippt auf „Große Bühne“. Alle scannen das Quadrat, wünschen sich am Handy ein Spiel, und der Vorhang geht auf. Oben steht, was alle sehen dürfen. Das Geheime bleibt in der Hand.',
+      punkte: [
+        ['Zehn Spiele auf dem Programm', 'Von „Gesucht!“ über „Hotel Sonderbar“ bis zum ganzen bunten Abend mit Kapelle, Vorhang und Applaus.'],
+        ['Zwei bis zwölf Leute, nichts zu installieren', 'Ein Browser genügt, auf dem Fernseher, am Laptop oder auf dem Tablet, und auf jedem Handy.'],
+      ],
+      knopf: 'Vorhang auf',
+      umschalten: 'Kanal wählen',
+      kanaele: [
+        ['foyer', 'Foyer', 'Im Foyer auf dem Fernseher hängen die Plakate der Spiele, daneben das Quadrat zum Scannen', 'Am Handy wünschst du dir ein Plakat'],
+        ['vogelfrei', 'Vogelfrei', 'Eine große Europakarte mit den Figuren der Bahnpolizei, rechts die Zeitung und was die Leute in den Städten gesagt haben', 'Am Handy ziehst du deine Figur in die nächste Stadt'],
+        ['maulwurf', 'Maulwurf im Haus', 'Auf dem Fernseher steht, wer zum nächsten Auftrag gehen soll, daneben ein Haus bei Nacht, unten alle Leute am Tisch', 'Am Handy stimmst du ab, dafür oder dagegen'],
+        ['gesucht', 'Gesucht!', 'Der Fernseher zeigt nach der Runde die erratenen Wörter und die geheimen Regeln aller Leute', 'Am Handy steht das Wort, das du erklären musst'],
+      ],
+    },
     zwischendurch: [
       { id: 'kasse', kulisse: 'bunterabend', titel: 'Was spielen wir heute?', text: 'Sag Kassandra Knips an der Abendkasse, wie viele ihr seid, wie lange ihr Zeit habt und worauf ihr Lust habt. Sie legt drei Karten hin, ihr reißt eine ab, und schon seid ihr drin. Von zehn Minuten allein bis zum ganzen Abend zu zwanzigst.', knopf: 'An die Kasse', alt: 'Ein Kassenhäuschen mit Glühbirnen, darin eine Frau, die lächelt, darunter bunte Figuren für die Leute der Runde und Uhren für die Zeit' },
       { id: 'kalender', ziel: 'heute', kulisse: 'altstadt', titel: 'Jeden Tag ein Blatt weniger', text: 'Auf der Startseite hängt ein Abreißkalender mit drei kleinen Aufgaben, jeden Tag anderen. Ist eine geschafft, ziehst du das Blatt nach unten ab. Hinten drauf wartet Bruno Kolb vom Fundbüro mit einem Fundstück, und drei Leute hätten es gern. Nur einer Person gehört es.', knopf: 'Zum Kalender', alt: 'Ein Abreißkalender an einer gestreiften Wand, darunter drei Zettel mit Aufgaben, einer davon ist abgestempelt' },
@@ -145,6 +161,22 @@ export const texte = {
       ['A card for every person', 'Everyone you meet goes into the card index. Read every earlier conversation again, or listen to it.'],
       ['Previously', 'After a break there is a short recap, then you carry on exactly where you stopped.'],
     ],
+    fernseher: {
+      titel: 'Your TV becomes the stage',
+      text: 'Open Mordakte on the big screen and tap “Big Stage”. Everybody scans the square, wishes for a game on their phone, and the curtain goes up. The big screen shows what everyone may see. The secret part stays in your hand.',
+      punkte: [
+        ['Ten games on the bill', 'From “Wanted!” and “Hotel Peculiar” to a whole variety night with a band, a curtain and applause.'],
+        ['Two to twelve people, nothing to install', 'A browser is all it takes, on the TV, the laptop or the tablet, and on every phone.'],
+      ],
+      knopf: 'Curtain up',
+      umschalten: 'Choose a channel',
+      kanaele: [
+        ['foyer', 'Foyer', 'The foyer on the TV with the posters of the games and the square to scan', 'On your phone you wish for a poster'],
+        ['vogelfrei', 'Flight Risk', 'A large map of Europe with the railway police on it, on the right the newspaper and what people in the towns have said', 'On your phone you move your figure to the next town'],
+        ['maulwurf', 'A Mole in the House', 'The TV shows who is meant to go on the next job, next to a building at night, with everyone at the table below', 'On your phone you vote, in favour or against'],
+        ['gesucht', 'Wanted!', 'After the round the TV shows the words that were guessed and everybody’s secret rule', 'Your phone shows the word you have to explain'],
+      ],
+    },
     zwischendurch: [
       { id: 'kasse', kulisse: 'bunterabend', titel: 'What shall we play tonight?', text: 'Tell Kassandra Knips at the box office how many you are, how long you have and what you are in the mood for. She puts down three tickets, you tear one off, and in you go. From ten minutes alone to a whole evening with twenty people.', knopf: 'To the box office', alt: 'A ticket booth lit by bulbs with a smiling woman inside, below it colourful figures for the people in your group and clocks for the time' },
       { id: 'kalender', ziel: 'heute', kulisse: 'altstadt', titel: 'One sheet thinner every day', text: 'A tear-off calendar hangs on the start page with three small tasks, different ones each day. Finish one and pull the sheet down. On the back, Bruno Kolb from lost property is waiting with a find that three people would like to have. It belongs to only one of them.', knopf: 'To the calendar', alt: 'A tear-off calendar on a striped wall with three notes beneath it, one of them stamped as done' },

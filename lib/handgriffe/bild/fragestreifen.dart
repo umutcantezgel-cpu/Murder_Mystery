@@ -108,8 +108,8 @@ abstract final class Fragemaler {
 
   // -------------------------------------------------------------------- Bühne
 
-  /// Alles, was stillsteht: die Treppe und der Tisch, auf dem das Blatt liegt.
-  static void raum(Canvas c, Frageplan p) {
+  /// Alles, was stillsteht: die Treppe (oder mit [leiter] die Bücherleiter) und der Tisch, auf dem das Blatt liegt.
+  static void raum(Canvas c, Frageplan p, {bool leiter = false}) {
     final g = p.g, s = Stift(c, 1101), alles = Rect.fromLTRB(-1, -1, g.width + 1, g.height + 1);
     maleHolz(s, Path()..addRect(alles), const Color(0xFF4E3524), h: 0);
     c.drawRect(alles, Paint()..shader = ui.Gradient.radial(p.blatt.center, math.max(g.width, g.height) * 0.6, const [Color(0x00000000), Color(0xC0100804)]));
@@ -117,7 +117,7 @@ abstract final class Fragemaler {
     c
       ..save()
       ..clipRect(r);
-    _treppe(c, p, r);
+    leiter ? _buecherleiter(c, p, r) : _treppe(c, p, r);
     c.restore();
     // Die Kante zwischen Treppe und Tisch.
     final (a, b) = p.hoch ? (p.buehne.bottomLeft, p.buehne.bottomRight) : (p.buehne.topRight, p.buehne.bottomRight);
@@ -181,6 +181,145 @@ abstract final class Fragemaler {
       ..koerper(Path()..addRect(Rect.fromLTRB(x1 - 1.8, unten - 11, x1 + 1.8, r.bottom + 1)), const Color(0xFF6B4A2E), h: 0.8)
       ..koerper(kreisPfad(Offset(x1, unten - 12.4), 2.4), const Color(0xFF8E6540), h: 0.7, glanz: 0.5);
     c.drawRect(r, Paint()..shader = ui.Gradient.linear(r.topLeft, r.bottomLeft, const [Color(0xAA0E0A08), Color(0x110E0A08), Color(0x660E0A08)], const [0, 0.5, 1]));
+  }
+
+  /// Eine Bibliothek bei Nacht: Bücher bis unter die Decke, eine breite Leiter auf Rollen und ein Regal, das sich zur Seite gedreht hat.
+  static void _buecherleiter(Canvas c, Frageplan p, Rect r) {
+    final s = Stift(c, 1105), z = s.z, hoch = p.hoch, unten = hoch ? r.bottom - 1 : r.height * 0.93, stufe = hoch ? 6.4 : 7.6, mitte = r.left + r.width * (hoch ? 0.56 : 0.58);
+    c.drawRect(r, Paint()..color = const Color(0xFF22150E));
+    const bunt = [Color(0xFF6E2C28), Color(0xFF7C5428), Color(0xFF4F6A48), Color(0xFF2F5164), Color(0xFF57406E), Color(0xFF8A7434)];
+    final brett = hoch ? 9.5 : 12.5;
+    for (var y = unten - 3; y > r.top; y -= brett) {
+      var x = r.left;
+      while (x < r.right) {
+        final b = z.zwischen(1.3, 2.9), h = brett * z.zwischen(0.6, 0.84), f = misch(bunt[z.zwischen(0, bunt.length - 0.01).floor()], const Color(0xFF1C1210), z.zwischen(0.15, 0.4));
+        if (z.zwischen(0, 1) > 0.08) {
+          final k = Rect.fromLTRB(x, y - h, x + b - 0.12, y);
+          s.koerper(Path()..addRect(k), f, h: 0, glanz: 0.14, tief: 0.4);
+          c.drawRect(Rect.fromLTRB(k.left + 0.25, k.top + h * 0.18, k.right - 0.25, k.top + h * 0.23), Paint()..color = const Color(0x55E3BC62));
+        }
+        x += b;
+      }
+      maleHolz(s, Path()..addRect(Rect.fromLTRB(r.left, y, r.right, y + 1.3)), const Color(0xFF573822), h: 0.5);
+    }
+    // Rechts steht das Regal offen. Dahinter ist es dunkel, und es zieht.
+    final x0 = r.right - (hoch ? 12 : 13), spalt = Rect.fromLTRB(x0, r.top, r.right, unten);
+    c.drawRect(spalt, Paint()..shader = ui.Gradient.linear(spalt.topLeft, spalt.topRight, const [Color(0xFF080504), Color(0xFF1B120C)]));
+    maleHolz(s, Path()..addRect(Rect.fromLTRB(x0 - 3.4, r.top, x0, unten)), const Color(0xFF6B4629), h: 0.9);
+    for (var i = 0; i < 3; i++) {
+      final y = r.top + r.height * (0.34 + i * 0.13);
+      s.linie(Path()
+        ..moveTo(r.right - 1, y)
+        ..quadraticBezierTo(x0 + 5, y - 2.4, x0 - 2, y + 0.6)
+        ..quadraticBezierTo(x0 - 7, y + 2.6, x0 - 9, y - 0.4), const Color(0x26E8F0F4), 0.5);
+    }
+    // Der Boden mit dem Teppich.
+    c.drawRect(Rect.fromLTRB(r.left, unten, r.right, r.bottom), Paint()..color = const Color(0xFF5E2630));
+    s.strich(Offset(r.left, unten + 0.4), Offset(r.right, unten + 0.4), const Color(0x99D8B568), 0.4);
+    // Die Leiter: breite Sprossen, auf denen zwei Leute Platz haben, wenn sie sich mögen.
+    const n = 7;
+    double breit(int i) => r.width * (0.2 + 0.14 * (1 - i / n));
+    for (final x in const [-1.0, 1.0]) {
+      s.strang(Path()
+        ..moveTo(mitte + x * (breit(n) + 0.8), unten - stufe * n - 4)
+        ..lineTo(mitte + x * (breit(0) + 1.4), unten + 0.6), const Color(0xFF7A5030), 2.4);
+    }
+    for (var i = n; i >= 1; i--) {
+      final y = unten - stufe * i, u = 1 - i / n, b = breit(i), auf = Rect.fromLTRB(mitte - b, y - stufe * 0.34, mitte + b, y + 0.2), vor = Rect.fromLTRB(mitte - b, y, mitte + b, y + stufe * 0.26);
+      c.drawRect(Rect.fromLTRB(mitte - b, vor.bottom, mitte + b, y + stufe * 0.68), Paint()..color = const Color(0x66100806));
+      maleHolz(s, Path()..addRect(vor), ton(const Color(0xFF6B4529), -0.18 * (1 - u)), h: 0.3);
+      maleHolz(s, Path()..addRect(auf), ton(const Color(0xFFA0713F), -0.2 * (1 - u)), h: 0.4);
+    }
+    for (final x in const [-1.0, 1.0]) {
+      final o = Offset(mitte + x * (breit(0) + 1.4), unten + 0.8);
+      s
+        ..metall(kreisPfad(o, 2), const Color(0xFFC9A04E), h: 0.6)
+        ..kreis(o, 0.7, const Color(0xFF5A3A12));
+    }
+    s.hauch(Offset(r.left + r.width * 0.2, hoch ? r.bottom - 10 : r.height * 0.66), hoch ? 22 : 30, const Color(0x55FFC46A));
+    c.drawRect(r, Paint()..shader = ui.Gradient.linear(r.topLeft, r.bottomLeft, const [Color(0xAA0E0A08), Color(0x110E0A08), Color(0x550E0A08)], const [0, 0.5, 1]));
+  }
+
+  /// Kniehose, Strümpfe und Schnallenschuhe, daneben lehnt der Stab. [klirrt]: wie sehr er zittert.
+  static void kniehose(Canvas c, Mime m, Color kleid, double t, double klirrt) {
+    final s = Stift(c, 1106), y = m.masse.schulterY + 24;
+    const hose = Color(0xFF3A3F52), strumpf = Color(0xFFF1EEE4);
+    for (final x in const [-1.0, 1.0]) {
+      double q(double v) => 50 + x * v;
+      s
+        ..koerper(Path()
+          ..moveTo(q(6), y + 54)
+          ..quadraticBezierTo(q(6), y + 64, q(15), y + 65)
+          ..quadraticBezierTo(q(23), y + 64, q(19), y + 54)
+          ..close(), const Color(0xFF221C1C), h: 0.8, glanz: 0.5)
+        ..metall(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(q(13.6), y + 57.4), width: 7, height: 4.4), const Radius.circular(1))), const Color(0xFFC9CDD2), h: 0.3)
+        ..koerper(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(q(13.6), y + 57.4), width: 4, height: 2), const Radius.circular(0.4))), const Color(0xFF221C1C), h: 0)
+        ..koerper(Path()
+          ..moveTo(q(4), y + 24)
+          ..quadraticBezierTo(q(2.6), y + 40, q(7), y + 56)
+          ..quadraticBezierTo(q(13), y + 58.6, q(18), y + 56)
+          ..quadraticBezierTo(q(23), y + 40, q(20), y + 24)
+          ..close(), strumpf, h: 0.8, glanz: 0.2, tief: 0.2)
+        ..linie(Path()
+          ..moveTo(q(11), y + 32)
+          ..quadraticBezierTo(q(13), y + 44, q(12.4), y + 55), const Color(0x44706A5C), 0.8)
+        ..koerper(Path()
+          ..moveTo(q(-0.4), y - 5)
+          ..quadraticBezierTo(q(0.6), y + 14, q(2.4), y + 27)
+          ..quadraticBezierTo(q(12), y + 32, q(22), y + 27)
+          ..quadraticBezierTo(q(26), y + 10, q(20), y - 5)
+          ..close(), hose, h: 1.2, glanz: 0.2, tief: 0.24)
+        ..koerper(vieleck([Offset(q(2.4), y + 25), Offset(q(21.8), y + 25), Offset(q(21.4), y + 29.4), Offset(q(2.8), y + 29.4)]), ton(hose, -0.2), h: 0.3)
+        ..metall(kreisPfad(Offset(q(19), y + 27.2), 1.4), const Color(0xFFD3A344), h: 0.2)
+        // Die Schöße des Rocks fallen links und rechts über die Sprosse.
+        ..koerper(Path()
+          ..moveTo(q(20), y - 7)
+          ..quadraticBezierTo(q(33), y + 4, q(37), y + 26)
+          ..quadraticBezierTo(q(31), y + 31, q(24), y + 28)
+          ..quadraticBezierTo(q(26), y + 8, q(17), y - 5)
+          ..close(), kleid, h: 1.2)
+        ..linie(Path()
+          ..moveTo(q(17), y - 5)
+          ..quadraticBezierTo(q(26), y + 8, q(24), y + 28)
+          ..quadraticBezierTo(q(31), y + 31, q(37), y + 26), const Color(0xFFD3A344), 1.1);
+    }
+    c
+      ..save()
+      ..translate(95, y + 62)
+      ..rotate(-0.1 + 0.03 * klirrt * math.sin(t * 13));
+    s
+      ..strang(Path()
+        ..moveTo(0, 0)
+        ..lineTo(0, -104), const Color(0xFF3A2418), 3.2)
+      ..metall(kreisPfad(const Offset(0, -106), 4.6), const Color(0xFFD3A344), h: 1)
+      ..metall(Path()..addRect(const Rect.fromLTRB(-2.2, -100, 2.2, -96.4)), const Color(0xFFD3A344), h: 0.3)
+      ..metall(Path()..addRect(const Rect.fromLTRB(-2, -5, 2, 0)), const Color(0xFFD3A344), h: 0.3);
+    c.restore();
+  }
+
+  /// Eine Kerze auf drei Büchern, null ist der Boden. [wach]: Von ihr ist die Rede, dann streckt sie sich.
+  static void buecherkerze(Canvas c, double t, double wach) {
+    final s = Stift(c, 1107), flackert = 0.12 * _s(t, 1.7) + 0.07 * _s(t, 3.1), h = 3.2 * (1 + 0.5 * wach) + flackert;
+    s.schatten(ovalPfad(const Offset(0, 0), 15, 2.4), h: 0.4);
+    for (final (x, b, y, f) in const [(0.4, 13.0, 0.0, Color(0xFF6E2C28)), (-0.6, 11.4, -2.2, Color(0xFF2F5164)), (0.2, 10.0, -4.4, Color(0xFF8A7434))]) {
+      s
+        ..koerper(eckPfad(Offset(x, y - 1.1), b, 2.2, 0.4), f, h: 0.5, glanz: 0.2)
+        ..koerper(Path()..addRect(Rect.fromLTRB(x - b / 2 + 0.9, y - 1.8, x + b / 2 + 0.05, y - 0.4)), const Color(0xFFE9DEC2), h: 0);
+    }
+    s
+      ..metall(ovalPfad(const Offset(0, -6.9), 7, 1.7), const Color(0xFFD3A344), h: 0.5)
+      ..koerper(Path()..addRRect(RRect.fromLTRBR(-1.4, -13.6, 1.4, -7, const Radius.circular(0.5))), const Color(0xFFF1E6C9), h: 0.4, glanz: 0.4, tief: 0.24)
+      ..koerper(ovalPfad(const Offset(0, -13.5), 2.8, 0.9), const Color(0xFFFFF6DE), h: 0)
+      ..strich(const Offset(0, -13.5), const Offset(0.1, -14.6), const Color(0xFF2A2018), 0.3)
+      ..hauch(Offset(0, -14.6 - h * 0.5), 5 + 2.4 * wach, const Color(0x66FFC862));
+    Path flamme(double b, double k) => Path()
+      ..moveTo(flackert * 2, -14.2 - h * k)
+      ..cubicTo(b, -14.2 - h * k * 0.4, b * 0.8, -14.1, 0.05, -14)
+      ..cubicTo(-b * 0.8, -14.1, -b, -14.2 - h * k * 0.4, flackert * 2, -14.2 - h * k)
+      ..close();
+    c
+      ..drawPath(flamme(1.2, 1), Paint()..color = const Color(0xFFFFB63C))
+      ..drawPath(flamme(0.6, 0.6), Paint()..color = const Color(0xFFFFF6D2));
   }
 
   /// Rock, Schürze und Schuhe, dazwischen im Schoß die Schlüssel, in Hundertsteln der Büste. [klirrt]: wie weit der Bund schwingt.

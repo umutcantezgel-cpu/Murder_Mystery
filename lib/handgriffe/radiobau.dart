@@ -188,7 +188,7 @@ class _RadiobauState extends HandgriffZustand<Radiobau> {
             _hoere(Radioding.belegt);
           } else if (a == null || a.platz == k.platz) {
             Haptics.selection();
-            _klinge('stiftsitz', 0.35, 1.2);
+            _klinge('hand_klemme', 0.6);
             setState(() => _klemme = a == k ? null : k);
           } else {
             _klemme = null;
@@ -204,7 +204,7 @@ class _RadiobauState extends HandgriffZustand<Radiobau> {
         // Angetippt: Die Nadel hüpft dorthin.
         if (!_plan!.glas.contains(p)) return;
         _gesucht = true;
-        _klinge('stiftsitz', 0.3, 1.5);
+        _klinge('hand_kristall', 0.7);
         s.setze(_plan!.zumKristall(p));
       case Radiophase.fertig:
     }
@@ -316,7 +316,7 @@ class _RadiobauState extends HandgriffZustand<Radiobau> {
         if (meldung == null) melde(l.handgriff_radiobau_halt);
       case Radioding.rutscht:
         Haptics.medium();
-        _klinge('hand_kratzen', 0.45, 1.3);
+        _klinge('hand_kristall', 0.8, 0.9);
         final w = widget.szene.liste('wackelt');
         if (w.isEmpty) {
           melde(l.handgriff_radiobau_rutscht);

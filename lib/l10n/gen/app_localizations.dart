@@ -6658,7 +6658,7 @@ abstract class L {
   /// Untertitel für Geräusche, kurz, ohne Punkt
   ///
   /// In de, this message translates to:
-  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} fern_pfau{Irgendwo im Garten schreit der Pfau} fern_gondel{Unten auf dem Kanal ruft ein Gondoliere} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}'**
+  /// **'{name, select, quelle_gemurmel_paar{Zwei reden leise miteinander} quelle_gemurmel_frauen{Zwei Frauen reden leise miteinander} quelle_gemurmel_maenner{Zwei Männer reden leise miteinander} donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} fern_pfau{Irgendwo im Garten schreit der Pfau} fern_gondel{Unten auf dem Kanal ruft ein Gondoliere} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}'**
   String klangtext(String name);
 
   /// Einrichtung: Abschnitt Erzähltiefe
@@ -16910,19 +16910,19 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
+  /// **'{tier, select, schwein{Tippe auf eine Stelle und leg eine schiefe Praline hin. {name} schaut nur geradeaus.} pfau{Tippe auf eine Stelle und leg ein Stück Krapfen hin. {name} schaut nur geradeaus.} other{Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.}}'**
   String handgriff_locken_hilfe(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
+  /// **'{tier, select, schwein{Das sieht {name} von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.} pfau{Das sieht {name} von dort nicht. Tippe das Stück an, dann nimmst du es wieder.} other{Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.}}'**
   String handgriff_locken_blind(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
+  /// **'{tier, select, schwein{Kartoffeln! {name} hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.} pfau{Eine Taube! {name} schlägt ein Rad und hat alles andere vergessen. Du trägst ihn zurück. Er lässt es gnädig geschehen.} other{Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.}}'**
   String handgriff_locken_beere(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
@@ -16940,7 +16940,7 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
+  /// **'{tier, select, schwein{Das sieht es. Und Kartoffeln sieht {name} von dort keine.} pfau{Das sieht er. Und Tauben sieht {name} von dort keine.} other{Das sieht er. Und Erdbeeren sieht {name} von dort keine.}}'**
   String handgriff_locken_tipp(String tier, String name);
 
   /// Handgriff Locken (Schildkröte)
@@ -16952,13 +16952,13 @@ abstract class L {
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{{n} Pralinen} other{{n} Blätter}}'**
+  /// **'{tier, select, schwein{{n} Pralinen} pfau{{n} Stück Krapfen} other{{n} Blätter}}'**
   String handgriff_locken_rest(String tier, int n);
 
   /// Handgriff Locken (Schildkröte)
   ///
   /// In de, this message translates to:
-  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
+  /// **'{tier, select, schwein{Reihe {reihe}, Feld {feld}: Hier sieht es eine Praline.} pfau{Reihe {reihe}, Feld {feld}: Hier sieht er ein Stück Krapfen.} other{Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.}}'**
   String handgriff_locken_feld(String tier, int reihe, int feld);
 
   /// Handgriff Lampen (Grubenlampen im Stollen)
@@ -29031,6 +29031,96 @@ abstract class L {
   /// **'Diese Hand war es.'**
   String get handgriff_zeitraffer_tipp;
 
+  /// Eine Gestalt in Maske ist angetippt, jetzt fehlt ihr Name
+  ///
+  /// In de, this message translates to:
+  /// **'Und wer ist das? Nimm eine Karte.'**
+  String get handgriff_statuen_wer;
+
+  /// Erster Tipp bei den Statuen
+  ///
+  /// In de, this message translates to:
+  /// **'Leuchte nicht auf sie, leuchte daneben. Im Dämmerlicht hält es gleich jemand nicht mehr aus.'**
+  String get handgriff_statuen_daneben;
+
+  /// Zweiter Tipp bei den Statuen, Gestalt und Karte leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zappelt jemand. Diese Karte passt dazu.'**
+  String get handgriff_statuen_karte;
+
+  /// Am Sprachrohr gedrückt, bevor ein Wort gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm zuerst ein Wort.'**
+  String get handgriff_zuruf_waehle;
+
+  /// Das Sprachrohr nur kurz angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Halten heißt Luft holen. Loslassen heißt rufen.'**
+  String get handgriff_zuruf_halten;
+
+  /// Zu früh losgelassen, der Ruf fällt ins Wasser
+  ///
+  /// In de, this message translates to:
+  /// **'Zu wenig Luft. Das hat höchstens eine Ente gehört.'**
+  String get handgriff_zuruf_leise;
+
+  /// Zu lange gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Länger kannst du die Luft nicht anhalten. Noch einmal.'**
+  String get handgriff_zuruf_luft;
+
+  /// Erster Tipp am Sprachrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wind legt sich eine Weile. Achte darauf, welche Buchstaben ins Wasser fallen.'**
+  String get handgriff_zuruf_still;
+
+  /// Zweiter Tipp am Sprachrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Nur dieses Wort kommt trocken hinüber. Halten, dann loslassen.'**
+  String get handgriff_zuruf_trocken;
+
+  /// Auftrag beim Tanzenlernen, solange jemand vortanzt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh zu, wohin die Füße gehen. Gleich bist du dran.'**
+  String get handgriff_tanz_zusehen;
+
+  /// Zu früh getreten oder mit dem falschen Fuß
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla. Warte auf den Ring.'**
+  String get handgriff_tanz_frueh;
+
+  /// Neben den goldenen Schuh getippt
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt auf den goldenen Schuh.'**
+  String get handgriff_tanz_daneben;
+
+  /// Beim Verbeugen zu früh losgelassen
+  ///
+  /// In de, this message translates to:
+  /// **'Tiefer verbeugen. Bleib unten, bis der Kreis sich schließt.'**
+  String get handgriff_tanz_kurz;
+
+  /// Erster Tipp beim Tanzenlernen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Spieluhr läuft jetzt langsamer. Beim nächsten Tipp wirst du geführt.'**
+  String get handgriff_tanz_langsam;
+
+  /// Zweiter Tipp beim Tanzenlernen
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand nimmt dich an der Hand. Diese Figur geht von allein.'**
+  String get handgriff_tanz_gefuehrt;
+
   /// Auftrag an der Doppellupe
   ///
   /// In de, this message translates to:
@@ -37023,6 +37113,18 @@ abstract class L {
   /// **'Wer steht noch mit leeren Händen da?'**
   String get handgriff_verteilen_frage;
 
+  /// Alles ist verteilt, ein Ding gehört niemandem; man tippt es an und dreht es um
+  ///
+  /// In de, this message translates to:
+  /// **'Eins bleibt übrig. Dreh es um.'**
+  String get handgriff_verteilen_bleibt;
+
+  /// Die Rückseite des letzten Dings ist leer
+  ///
+  /// In de, this message translates to:
+  /// **'Auf der Rückseite steht nichts.'**
+  String get handgriff_verteilen_rest;
+
   /// Steht da, wenn man bei der letzten Frage jemanden antippt, der sein Ding schon hat
   ///
   /// In de, this message translates to:
@@ -43760,6 +43862,294 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: einen Schal Stück für Stück nachstricken
+  ///
+  /// In de, this message translates to:
+  /// **'Strick zu jeder Stunde das Stück, das dabei entstanden ist.'**
+  String get handgriff_stricken_auftrag;
+
+  /// Erste Hilfe: Knäuel festhalten, Abstand bestimmt, wie fest gestrickt wird
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.'**
+  String get handgriff_stricken_anfang;
+
+  /// Erklärung beim ersten Loslassen
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.'**
+  String get handgriff_stricken_los;
+
+  /// Eine Masche ist von der Nadel gerutscht
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla. Eine Masche ist gefallen.'**
+  String get handgriff_stricken_faellt;
+
+  /// Die Probe gleicht einem anderen Stück
+  ///
+  /// In de, this message translates to:
+  /// **'So ein Stück gibt es im Schal. Aber das war eine andere Stunde.'**
+  String get handgriff_stricken_anders;
+
+  /// Die Machart stimmt, die Farbe nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so gestrickt. Nur die Wolle ist die falsche.'**
+  String get handgriff_stricken_farbe;
+
+  /// Elf Reihen, aber ungleichmäßig
+  ///
+  /// In de, this message translates to:
+  /// **'Mal locker, mal fest. Halt die Hand ganz ruhig.'**
+  String get handgriff_stricken_wellig;
+
+  /// Die Probe hat zu wenige Reihen
+  ///
+  /// In de, this message translates to:
+  /// **'Zu kurz, daran erkennt man noch nichts. Halt länger fest.'**
+  String get handgriff_stricken_kurz;
+
+  /// Die Probe gleicht keinem Stück im Schal
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.'**
+  String get handgriff_stricken_nichts;
+
+  /// Tipp: das gesuchte Stück leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
+  String get handgriff_stricken_tipp;
+
+  /// Auftrag: ein Lied aussuchen und dirigieren, der Chor antwortet nur mit Liedern
+  ///
+  /// In de, this message translates to:
+  /// **'Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.'**
+  String get handgriff_dirigieren_auftrag;
+
+  /// Erste Hilfe: ein Notenblatt antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Such unten ein Lied aus, das auf die Frage passt.'**
+  String get handgriff_dirigieren_anfang;
+
+  /// Zweite Hilfe: mit gedrücktem Finger von Punkt zu Punkt fahren
+  ///
+  /// In de, this message translates to:
+  /// **'Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.'**
+  String get handgriff_dirigieren_punkte;
+
+  /// Zu schnell dirigiert
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht so schnell! Da kommt keiner mit.'**
+  String get handgriff_dirigieren_schnell;
+
+  /// Jemand kommt mit einer Laterne vorbei, jetzt nicht dirigieren
+  ///
+  /// In de, this message translates to:
+  /// **'Da kommt ein Licht. Halt den Taktstock still!'**
+  String get handgriff_dirigieren_licht;
+
+  /// Man hat weiterdirigiert, obwohl die Laterne da war
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sehen in die Sterne. Ganz zufällig.'**
+  String get handgriff_dirigieren_ertappt;
+
+  /// Die Laterne ist vorbei, man darf weiterdirigieren
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht ist fort. Weiter im Takt!'**
+  String get handgriff_dirigieren_weiter;
+
+  /// Das Lied passt nicht zur Frage
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Lied. Aber keine Antwort.'**
+  String get handgriff_dirigieren_falsch;
+
+  /// Tipp: das passende Notenblatt leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Das Blatt, das gerade leuchtet. Das passt zur Frage.'**
+  String get handgriff_dirigieren_tipp;
+
+  /// Auftrag: falsche Geständnisse in einem Schlafwagen nachspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel jedes Geständnis nach und sieh hin, was geschieht.'**
+  String get handgriff_nachstellen_auftrag;
+
+  /// Erste Hilfe: gedrückt halten sammelt Kraft, loslassen führt es aus, die Zettel unten wählen die Person
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt und lass los. Je länger, desto kräftiger. Unten suchst du aus, wer dran ist.'**
+  String get handgriff_nachstellen_anfang;
+
+  /// Zu früh losgelassen, die Kisten rutschen zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Losgelassen rutscht alles wieder zurück. Halt durch.'**
+  String get handgriff_nachstellen_zurueck;
+
+  /// Tipp: beide Stärken ausprobieren
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz halten ist sacht, lange halten ist kräftig. Probier beides aus.'**
+  String get handgriff_nachstellen_tipp;
+
+  /// Tipp: gedrückt halten, bis die Szene zu Ende ist
+  ///
+  /// In de, this message translates to:
+  /// **'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.'**
+  String get handgriff_nachstellen_tippdauer;
+
+  /// Auftrag: als Briefträger klingeln, hinsehen und den Brief stempeln
+  ///
+  /// In de, this message translates to:
+  /// **'Klingle an jeder Tür und such den Stempel, der dazu passt.'**
+  String get handgriff_zustellen_auftrag;
+
+  /// Erste Hilfe: Klingel antippen, danach einen Stempel auf den Brief ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.'**
+  String get handgriff_zustellen_anfang;
+
+  /// Ein Stempel wurde benutzt, bevor geklingelt wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Erst klingeln, dann stempeln. So viel Zeit muss sein.'**
+  String get handgriff_zustellen_erst;
+
+  /// Der falsche Stempel auf dem Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.'**
+  String get handgriff_zustellen_falsch;
+
+  /// Am Ende: ein Brief mit fremdem Stempel, man tippt auf das passende Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Und dieser Brief? Vor welcher Tür hat er gelegen?'**
+  String get handgriff_zustellen_frage;
+
+  /// Am Ende: das falsche Haus gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Dort war es anders. Sieh dir das Bild auf dem Stempel an.'**
+  String get handgriff_zustellen_nein;
+
+  /// Tipp: der passende Stempel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.'**
+  String get handgriff_zustellen_tipp;
+
+  /// Tipp am Ende: das passende Haus leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Das Haus, das gerade leuchtet. Dort ist genau das geschehen.'**
+  String get handgriff_zustellen_tipptuer;
+
+  /// Auftrag: Kerzen mit Kerben, die Zeit läuft rückwärts
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Zeit zurück und lösch jede Kerze, sobald sie wieder ganz ist.'**
+  String get handgriff_kerzen_auftrag;
+
+  /// Erste Hilfe: Taschenuhr zurückdrehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Zeiger rückwärts oder halt den linken Knopf. Dann wachsen die Kerzen wieder.'**
+  String get handgriff_kerzen_anfang;
+
+  /// Schild an der unbenutzten Kerze zum Vergleichen, sehr kurz
+  ///
+  /// In de, this message translates to:
+  /// **'Neu'**
+  String get handgriff_kerzen_neu;
+
+  /// Eine Kerze gelöscht, obwohl noch etwas fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist noch zu kurz. Sie hat da schon gebrannt.'**
+  String get handgriff_kerzen_kurz;
+
+  /// Eine Kerze ist länger als eine neue
+  ///
+  /// In de, this message translates to:
+  /// **'So lang war sie nie. Dreh wieder ein Stück vor.'**
+  String get handgriff_kerzen_lang;
+
+  /// Alle Kerzen sind ganz, die Zeit läuft wieder vorwärts
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt derselbe Abend, richtig herum.'**
+  String get handgriff_kerzen_vorwaerts;
+
+  /// Tipp: die nächste Kerze leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist als Nächste wieder ganz. Zähl ihre Kerben und vergleich sie mit der neuen.'**
+  String get handgriff_kerzen_tipp;
+
+  /// Beim Antippen der neuen Kerze: wie viele Abschnitte zwischen den Kerben
+  ///
+  /// In de, this message translates to:
+  /// **'Eine neue Kerze. Sie hat {zahl, plural, one{einen Abschnitt} other{{zahl} Abschnitte}}, einen über dem anderen.'**
+  String handgriff_kerzen_ganz(int zahl);
+
+  /// Auftrag: eine Durchsage mit doppeltem Sinn wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde für jede Nachricht den Satz, den nur einer versteht.'**
+  String get handgriff_doppelsinn_auftrag;
+
+  /// Erste Hilfe: Satzzettel ans Mikrofon ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.'**
+  String get handgriff_doppelsinn_anfang;
+
+  /// Der Satz wirkt wie gewünscht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person versteht. Die andere lächelt nur.'**
+  String get handgriff_doppelsinn_gut;
+
+  /// Der Satz verrät die Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Viel zu deutlich. Jetzt wissen es beide.'**
+  String get handgriff_doppelsinn_klar;
+
+  /// Der Satz ist sinnlos
+  ///
+  /// In de, this message translates to:
+  /// **'Das versteht niemand. Nicht einmal du.'**
+  String get handgriff_doppelsinn_wirr;
+
+  /// Ein guter Satz, aber für eine andere Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Schön gesagt. Aber es kommt etwas anderes an.'**
+  String get handgriff_doppelsinn_anders;
+
+  /// Überschrift am Ende über allen Sätzen der fertigen Durchsage
+  ///
+  /// In de, this message translates to:
+  /// **'Und so klingt das Ganze:'**
+  String get handgriff_doppelsinn_ganz;
+
+  /// Tipp: der passende Satzzettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.'**
+  String get handgriff_doppelsinn_tipp;
+
   /// Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen
   ///
   /// In de, this message translates to:
@@ -46771,6 +47161,630 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Die Tür geht auf. Die Tür geht zu. Das war es nicht.'**
   String get handgriff_treppenhaus_falsch;
+
+  /// No description provided for @saal_mitspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitspielen'**
+  String get saal_mitspielen;
+
+  /// No description provided for @saal_kamera.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der Handykamera auf das Quadrat zielen oder den Code eingeben'**
+  String get saal_kamera;
+
+  /// No description provided for @saal_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier steht die Bühne. Eure Handys sind die Hände.'**
+  String get saal_unter;
+
+  /// No description provided for @saal_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist die erste Reihe leer.'**
+  String get saal_niemand;
+
+  /// No description provided for @saal_stellt_ein.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} stellt am Handy alles ein und zieht dann den Vorhang auf.'**
+  String saal_stellt_ein(String name);
+
+  /// No description provided for @saal_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt alle einmal auf euer Handy, dann geht es weiter.'**
+  String get saal_weiter;
+
+  /// No description provided for @saal_vonuns_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt auf eurem Handy auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.'**
+  String get saal_vonuns_text;
+
+  /// No description provided for @saal_blick.
+  ///
+  /// In de, this message translates to:
+  /// **'Blick zur Bühne'**
+  String get saal_blick;
+
+  /// No description provided for @saal_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Platz {platz}'**
+  String saal_platz(int platz);
+
+  /// No description provided for @saal_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'+{punkte}'**
+  String saal_dazu(int punkte);
+
+  /// No description provided for @saal_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich steht es auf der Bühne.'**
+  String get saal_gleich;
+
+  /// No description provided for @saal_noch_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'{fehlen, plural, =1{Eine Person fehlt noch, dann kann es losgehen.} other{Noch {fehlen} Leute fehlen, dann kann es losgehen.}}'**
+  String saal_noch_leute(int fehlen);
+
+  /// No description provided for @saal_gesucht_fach.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy eine Schublade aus. Alle anderen lesen ihre Vorschrift.'**
+  String saal_gesucht_fach(String name);
+
+  /// No description provided for @saal_gesucht_ohren.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen sehen das Wort auf dem Handy und beschreiben es. {name} spitzt die Ohren.'**
+  String saal_gesucht_ohren(String name);
+
+  /// No description provided for @saal_gesucht_augen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen sehen das Wort auf dem Handy und spielen es vor. {name} schaut genau hin.'**
+  String saal_gesucht_augen(String name);
+
+  /// No description provided for @saal_erraten.
+  ///
+  /// In de, this message translates to:
+  /// **'erraten'**
+  String get saal_erraten;
+
+  /// No description provided for @saal_hotel_letzte.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fragen sind gestellt. Sucht am Handy die richtige Erklärung aus.'**
+  String get saal_hotel_letzte;
+
+  /// No description provided for @saal_zeuge_bauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen setzen das Gesicht am Handy zusammen.'**
+  String get saal_zeuge_bauen;
+
+  /// No description provided for @saal_geruecht_malen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zeichnen'**
+  String get saal_geruecht_malen;
+
+  /// No description provided for @saal_geruecht_malen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf jedem Zettel steht ein anderer Satz. Schaut nicht bei den anderen.'**
+  String get saal_geruecht_malen_text;
+
+  /// No description provided for @saal_geruecht_raten.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle raten'**
+  String get saal_geruecht_raten;
+
+  /// No description provided for @saal_geruecht_raten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel sind eins weiter. Was ist auf der Zeichnung zu sehen?'**
+  String get saal_geruecht_raten_text;
+
+  /// No description provided for @saal_geruecht_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Zeichnung kommt auf die Titelseite? Stimmt am Handy ab.'**
+  String get saal_geruecht_wahl;
+
+  /// No description provided for @saal_wette_wunsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy eine Schublade aus. Alle anderen dürfen sich etwas wünschen.'**
+  String saal_wette_wunsch(String name);
+
+  /// No description provided for @saal_unruh_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schrank geht auf, wenn ihr redet'**
+  String get saal_unruh_los;
+
+  /// No description provided for @saal_unruh_wette.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Schränke, zwei Mannschaften'**
+  String get saal_unruh_wette;
+
+  /// No description provided for @saal_unruh_vorher.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sieht am Handy den Schrank, alle anderen das Handbuch. Tippt auf „Ich bin bereit“.'**
+  String get saal_unruh_vorher;
+
+  /// No description provided for @saal_unruh_redet.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibt euch, was ihr seht. Den Bildschirm der anderen schaut ihr nicht an.'**
+  String get saal_unruh_redet;
+
+  /// No description provided for @saal_unruh_sieg.
+  ///
+  /// In de, this message translates to:
+  /// **'{mannschaft} waren schneller'**
+  String saal_unruh_sieg(String mannschaft);
+
+  /// No description provided for @saal_alibi_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Lest eure Karte am Handy. Eine Person hat das falsche Alibi. Verratet nichts.'**
+  String get saal_alibi_karten;
+
+  /// No description provided for @saal_alibi_antworte.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} antwortet laut. Alle anderen hören genau hin.'**
+  String saal_alibi_antworte(String name);
+
+  /// No description provided for @saal_alibi_macht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht es vor. Alle anderen schauen genau hin.'**
+  String saal_alibi_macht(String name);
+
+  /// No description provided for @saal_alibi_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Strich am Handy, dann ist die nächste Person dran.'**
+  String get saal_alibi_strich;
+
+  /// No description provided for @saal_alibi_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer erzählt Unsinn? Redet darüber und stimmt am Handy ab.'**
+  String get saal_alibi_stimmt;
+
+  /// No description provided for @saal_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Bühne'**
+  String get saal_titel;
+
+  /// No description provided for @saal_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Für den Fernseher und den PC'**
+  String get saal_marke;
+
+  /// No description provided for @saal_worum.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein großer Bildschirm zeigt das Spiel, eure Handys sind die Hände.'**
+  String get saal_worum;
+
+  /// No description provided for @saal_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne diese Seite auf dem Bildschirm, den alle sehen, und bau die Bühne auf.'**
+  String get saal_1;
+
+  /// No description provided for @saal_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zielen mit der Handykamera auf das Quadrat. Eine Anmeldung braucht niemand.'**
+  String get saal_2;
+
+  /// No description provided for @saal_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt am Handy auf ein Spiel, dann geht oben der Vorhang auf.'**
+  String get saal_3;
+
+  /// No description provided for @saal_adresse.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Fernseher oder PC im Browser: {adresse}'**
+  String saal_adresse(String adresse);
+
+  /// No description provided for @saal_aufbauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bühne aufbauen'**
+  String get saal_aufbauen;
+
+  /// No description provided for @saal_dazukommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Als Bühne zu einer Runde'**
+  String get saal_dazukommen;
+
+  /// No description provided for @saal_dazukommen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand hat am Handy schon eine Runde offen? Dann gib hier den Code ein.'**
+  String get saal_dazukommen_text;
+
+  /// No description provided for @saal_schon.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät spielt schon in einer Runde mit. Eine Bühne spielt nicht, sie zeigt nur.'**
+  String get saal_schon;
+
+  /// No description provided for @saal_zur_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Runde'**
+  String get saal_zur_runde;
+
+  /// No description provided for @saal_wuensche.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt am Handy auf ein Spiel, dann geht der Vorhang auf.'**
+  String get saal_wuensche;
+
+  /// No description provided for @saal_sucht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy aus, was gespielt wird.'**
+  String saal_sucht(String name);
+
+  /// No description provided for @saal_nur_handys.
+  ///
+  /// In de, this message translates to:
+  /// **'Das spielt ihr ganz auf euren Handys. Danach geht es hier weiter.'**
+  String get saal_nur_handys;
+
+  /// No description provided for @saal_gast_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir ein Spiel aus. Auf der Bühne sehen alle, was du möchtest.'**
+  String get saal_gast_text;
+
+  /// No description provided for @saal_vorhang_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf!'**
+  String get saal_vorhang_auf;
+
+  /// No description provided for @saal_klopft.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Bühne klopft an'**
+  String get saal_klopft;
+
+  /// No description provided for @saal_klopft_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lasst sie am Handy herein, dann geht hier das Licht an.'**
+  String get saal_klopft_text;
+
+  /// No description provided for @saal_dazuholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Fernseher oder PC wird es größer: Öffne dort {adresse} und gib den Code ein.'**
+  String saal_dazuholen(String adresse);
+
+  /// No description provided for @saal_haengt.
+  ///
+  /// In de, this message translates to:
+  /// **'Die große Bühne ist mit dabei.'**
+  String get saal_haengt;
+
+  /// No description provided for @saal_zeuge_schaut.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schaut am Handy aus dem Fenster. Gleich hört ihr, wer dort saß.'**
+  String saal_zeuge_schaut(String name);
+
+  /// No description provided for @saal_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fernseher zeigt die Show, eure Handys spielen mit.'**
+  String get saal_zeile;
+
+  /// No description provided for @saal_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den großen Bildschirm'**
+  String get saal_zeigen;
+
+  /// No description provided for @saal_am_handy.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Handy mitspielen'**
+  String get saal_am_handy;
+
+  /// No description provided for @saal_handy_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Handy wird die Hand, nicht die Bühne. Öffne auf dem Fernseher oder am PC diese Adresse:'**
+  String get saal_handy_text;
+
+  /// No description provided for @saal_doch_handy.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät ist die Bühne'**
+  String get saal_doch_handy;
+
+  /// No description provided for @saal_doch_handy_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt, wenn du seinen Bildschirm auf den Fernseher überträgst. Mitspielen kann es dann nicht.'**
+  String get saal_doch_handy_text;
+
+  /// No description provided for @kasse_saal.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Fernseher oder PC wird zur Bühne, ihr spielt am Handy.'**
+  String get kasse_saal;
+
+  /// No description provided for @saal_vog_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zieht heimlich am Handy weiter. Alle anderen raten schon einmal, wohin.'**
+  String saal_vog_nacht(String name);
+
+  /// No description provided for @saal_vog_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Beratet euch laut. Wer am Handy eine Stadt antippt, zeigt sie hier allen.'**
+  String get saal_vog_tag;
+
+  /// No description provided for @saal_vog_fast.
+  ///
+  /// In de, this message translates to:
+  /// **'Um ein Haar in {stadt}!'**
+  String saal_vog_fast(String stadt);
+
+  /// No description provided for @saal_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen!'**
+  String get saal_gewonnen;
+
+  /// No description provided for @saal_vog_verloren.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht. Oben läuft der ganze Weg noch einmal.'**
+  String get saal_vog_verloren;
+
+  /// No description provided for @saal_vog_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Was man bisher weiß'**
+  String get saal_vog_buch;
+
+  /// No description provided for @saal_nicht_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht.'**
+  String get saal_nicht_gewonnen;
+
+  /// No description provided for @saal_maul_rolle.
+  ///
+  /// In de, this message translates to:
+  /// **'Du warst: {rolle}.'**
+  String saal_maul_rolle(String rolle);
+
+  /// No description provided for @saal_maul_rollen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaut heimlich am Handy nach, wer ihr seid. Das alles gibt es heute Nacht:'**
+  String get saal_maul_rollen;
+
+  /// No description provided for @saal_maul_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht am Handy {zahl} Leute aus. Redet mit: Hier seht ihr, an wen gerade gedacht wird.'**
+  String saal_maul_wahl(String name, int zahl);
+
+  /// No description provided for @saal_maul_abst.
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt alle am Handy ab. Offen liegt es erst, wenn alle gewählt haben.'**
+  String get saal_maul_abst;
+
+  /// No description provided for @saal_maul_daumen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hoch oder runter?'**
+  String get saal_maul_daumen;
+
+  /// No description provided for @saal_maul_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'In jedem Umschlag steckt saubere Arbeit oder ein Patzer. Seht euch so lange die Gesichter an.'**
+  String get saal_maul_unterwegs;
+
+  /// No description provided for @saal_maul_umschlag.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Umschlägen sind da'**
+  String saal_maul_umschlag(int da, int alle);
+
+  /// No description provided for @saal_maul_liest.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur {name} sieht jetzt am Handy, was darauf steht. Fragt danach ruhig nach. Ob die Antwort stimmt, ist eine andere Frage.'**
+  String saal_maul_liest(String name);
+
+  /// No description provided for @saal_maul_anklage.
+  ///
+  /// In de, this message translates to:
+  /// **'Redet darüber, dann wählt jeder am Handy {zahl} Namen. Es zählt, wen die meisten nennen.'**
+  String saal_maul_anklage(int zahl);
+
+  /// No description provided for @saal_maul_lesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer darf ihn ansehen?'**
+  String get saal_maul_lesen;
+
+  /// No description provided for @vog_fertig_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig für heute'**
+  String get vog_fertig_heute;
+
+  /// No description provided for @umhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör dich um'**
+  String get umhoeren_titel;
+
+  /// No description provided for @umhoeren_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get umhoeren_zuhoeren;
+
+  /// No description provided for @umhoeren_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{gehoert} von {gesamt} Gesprächen über die Nacht gehört'**
+  String umhoeren_stand(int gehoert, int gesamt);
+
+  /// No description provided for @umhoeren_nacheinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacheinander anhören'**
+  String get umhoeren_nacheinander;
+
+  /// No description provided for @umhoeren_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst umhören'**
+  String get umhoeren_selbst;
+
+  /// No description provided for @umhoeren_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter umhören'**
+  String get umhoeren_weiter;
+
+  /// No description provided for @umhoeren_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Genug gehört'**
+  String get umhoeren_genug;
+
+  /// No description provided for @tipp_umhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hin und hör zu'**
+  String get tipp_umhoeren_titel;
+
+  /// No description provided for @tipp_umhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Überall stehen Leute zusammen. Wo es golden leuchtet, reden sie über die Nacht. Die kleinen Zeichen sind nur Geplauder. Sind zwei fertig, sucht sich jeder den Nächsten.'**
+  String get tipp_umhoeren;
+
+  /// No description provided for @begruessen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Sag allen Hallo'**
+  String get begruessen_titel;
+
+  /// No description provided for @begruessen_hallo.
+  ///
+  /// In de, this message translates to:
+  /// **'Hallo sagen'**
+  String get begruessen_hallo;
+
+  /// No description provided for @begruessen_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh hin, zu wem du magst. Wer dich sieht, winkt dir zu.'**
+  String get begruessen_anfang;
+
+  /// No description provided for @begruessen_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{begruesst} von {gesamt} kennst du schon'**
+  String begruessen_stand(int begruesst, int gesamt);
+
+  /// No description provided for @begruessen_nacheinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Nacheinander vorstellen lassen'**
+  String get begruessen_nacheinander;
+
+  /// No description provided for @begruessen_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst begrüßen'**
+  String get begruessen_selbst;
+
+  /// No description provided for @begruessen_freut_mich.
+  ///
+  /// In de, this message translates to:
+  /// **'Freut mich'**
+  String get begruessen_freut_mich;
+
+  /// No description provided for @begruessen_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Willkommen! Schön, dass alle da sind.'**
+  String get begruessen_zurueck;
+
+  /// No description provided for @anklage_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber selbst hingehen'**
+  String get anklage_selbst;
+
+  /// No description provided for @anklage_nebeneinander.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle nebeneinander ansehen'**
+  String get anklage_nebeneinander;
+
+  /// No description provided for @anklage_hingehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh zu der Person, die es war. Du hast nur diesen einen Versuch.'**
+  String get anklage_hingehen;
+
+  /// No description provided for @haus_laedt_begruessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle kommen nach und nach herein …'**
+  String get haus_laedt_begruessen;
+
+  /// No description provided for @haus_laedt_umhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Leute verteilen sich im Haus …'**
+  String get haus_laedt_umhoeren;
+
+  /// No description provided for @haus_laedt_anklage.
+  ///
+  /// In de, this message translates to:
+  /// **'Die vier treten vor …'**
+  String get haus_laedt_anklage;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

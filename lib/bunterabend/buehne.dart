@@ -219,8 +219,11 @@ class Rampenmaler extends CustomPainter {
 
 /// Was Philomena sagt, auf einer Karte mit Zipfel nach oben.
 class Ansagekarte extends StatelessWidget {
-  const Ansagekarte(this.text, {super.key, this.zipfel = true});
+  const Ansagekarte(this.text, {super.key, this.zipfel = true, this.groesse});
   final String text;
+
+  /// Schriftgröße, wenn die Karte auf der großen Leinwand steht.
+  final double? groesse;
   final bool zipfel;
 
   @override
@@ -230,7 +233,7 @@ class Ansagekarte extends StatelessWidget {
       painter: _Kartenmaler(zipfel),
       child: Padding(
         padding: EdgeInsets.fromLTRB(18, zipfel ? 26 : 14, 18, 16),
-        child: Text(text, textAlign: TextAlign.center, style: MDruckSchrift.text.copyWith(fontSize: breit ? 23 : 18.5, height: 1.32, color: MDruck.tinte)),
+        child: Text(text, textAlign: TextAlign.center, style: MDruckSchrift.text.copyWith(fontSize: groesse ?? (breit ? 23 : 18.5), height: 1.32, color: MDruck.tinte)),
       ),
     );
   }

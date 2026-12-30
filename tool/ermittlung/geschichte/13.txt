@@ -114,35 +114,74 @@ Vier graue Umschläge aus dem Archiv, vier halbe Blätter und eine Liste mit vie
 # Die Briefe sortieren
 = Sort the letters
 
-@raetsel r_vier13 art=zuordnen gibt=f_vier13
+@raetsel r_vier13 art=handgriff gibt=f_vier13
 # Wem fehlt das?
 = Who is missing this?
-Zu jedem halben Blatt gehört jemand, der die obere Hälfte schon hat.
-= To every half page belongs somebody who already has the top half.
-+links
-… aber bring die Leiter mit, ich stehe noch oben.
-= … but bring the ladder, I am still up here.
-… erst wenn die Kröten alle drüben sind.
-= … not until the toads have all got across.
-… bis auf den Pudel. Der Pudel darf bleiben.
-= … except the poodle. The poodle can stay.
-… bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle.
-= … it won’t disturb anybody at my place. It is warm, and I have two chairs.
-+rechts
-Dachdecker Wolters, seit neun Jahren böse auf seinen Bruder
-= Roofer Wolters, cross with his brother for nine years
-Frau Amsel vom Straßenbauamt, die nie bauen durfte
-= Mrs. Amsel from the highways department, who was never allowed to build
-Hundesalon Fein, am Tag danach geschlossen
-= Fein’s Dog Parlour, closed the following day
-Herr Petersen, erster Stock links
-= Mr. Petersen, first floor left
+Gib jedes halbe Blatt dem Menschen, der die obere Hälfte schon hat.
+= Give each half page to the person who already has the top half.
 ? Fang mit den Tieren an.
 = Start with the animals.
 ? Wer steht oben? Jemand, der auf Dächern arbeitet.
 = Who is standing up there? Somebody who works on roofs.
 ! Drei Umschläge kommen in Walters Tasche. Den vierten hält er in der Hand und sieht zur Tür. Auf der anderen Seite des Flurs steht ein Name auf einem kleinen Schild.
 = Three envelopes go into Walter’s bag. He keeps the fourth in his hand and looks at the door. On the far side of the landing there is a name on a small nameplate.
+$ handgriff: "verteilen"
+$ ort: "tapete"
+$ wand: "7A6A50"
++anfang
+So stellt Walter sich die vier vor. Tipp jemanden an, dann hörst du, was auf der oberen Hälfte steht.
+= This is how Walter pictures the four of them. Tap somebody to hear what the top half says.
++falsch
+Zusammen ergibt das leider gar nichts.
+= Put together, that makes no sense at all, I’m afraid.
++ding bild=halbblatt wem=amsel farbe=EDE3CC drin=bauplan
+# Ein halbes Blatt, kariert
+= Half a page, squared
+Unten steht: Aber erst, wenn die Kröten alle drüben sind.
+= At the bottom it says: But not until the toads have all got across.
++ding bild=halbblatt wem=petersen farbe=E3E6DA drin=tasse
+# Ein halbes Blatt, sehr ordentlich gefaltet
+= Half a page, very neatly folded
+Unten steht: Bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle.
+= At the bottom it says: It won’t disturb anybody at my place. It is warm, and I have two chairs.
++ding bild=halbblatt wem=wolters farbe=F1DDB8 drin=scherbe
+# Ein halbes Blatt mit Ruß
+= Half a page with soot on it
+Unten steht: Aber bring die Leiter mit, ich stehe noch oben.
+= At the bottom it says: But bring the ladder, I am still up here.
++ding bild=halbblatt wem=fein farbe=F2D5D3 drin=kamm
+# Ein halbes Blatt mit Pfotenabdruck
+= Half a page with a paw print
+Unten steht: Bis auf den Pudel. Der Pudel darf bleiben.
+= At the bottom it says: Except the poodle. The poodle can stay.
++person wolters coat=#5C5148 hair=#6b5442 hat=cap build=broad outfit=suit gender=m
+# Dachdecker Wolters
+= Roofer Wolters
+Die Leiter? Ach du meine Güte. Die steht bei mir im Keller.
+= The ladder? Oh my goodness. It’s in my cellar.
+? Mein Bruder schrieb: Du brauchst nicht mehr zu kommen. Das ist neun Jahre her. Da bin ich eben nicht mehr gekommen.
+= My brother wrote: You need not come any more. That was nine years ago. So I stopped coming.
++person amsel coat=#6B7F45 hair=#d9d3c8 hat=bun build=small outfit=suit gender=w
+# Frau Amsel
+= Mrs. Amsel
+Nach den Kröten. Das ist ja gar kein Nein. Das ist ein Termin!
+= After the toads. But that isn’t a no at all. That’s an appointment!
+? Straßenbauamt. Bei mir steht: Die neue Brücke wird nicht gebaut. Ich hatte schon den Bleistift gespitzt.
+= Highways department. Mine says: The new bridge will not be built. I had already sharpened my pencil.
++person fein coat=#C25A6A hair=#c98a3c hat=none build=normal outfit=dress gender=w
+# Hundesalon Fein
+= Fein’s Dog Parlour
+Bis auf den Pudel? Das hätte man ruhig größer schreiben können.
+= Except the poodle? They could have written that a bit bigger.
+? Vom Vermieter kam: Alle Hunde müssen sofort hinaus. Am Tag danach habe ich zugemacht.
+= The landlord’s letter said: All dogs must leave at once. I closed the following day.
++person petersen
+# Herr Petersen
+= Mr. Petersen
+Zwei Stühle? Davon stand bei mir nichts.
+= Two chairs? Mine didn’t say anything about that.
+? Ich habe einmal einen Zettel bekommen. Seitdem bin ich abends sehr leise.
+= I once got a note. I have been very quiet in the evenings ever since.
 
 @fakt f_vier13 gedanke
 # Vier halbe Blätter, vier Leute
@@ -182,8 +221,8 @@ walter: Klopfen tut man bei Leuten, die man kennt. Oder bei der Heizung.
 „Willkommen“, steht auf der Matte. Sie ist neu. Er hat sie verkehrt herum hingelegt, damit er es liest, wenn er hinausgeht.
 = “Welcome,” says the mat. It is new. He has laid it the wrong way round, so that he can read it on his way out.
 +griff laeuten13 wenn=thema:walter_klopfen13 gibt=m_offen13
-# Klingeln
-= Ring the bell
+# Bei Herrn Petersen klingeln
+= Ring Mr. Petersen’s bell
 Drinnen steht jemand auf. Dann ist es kurz still, und du weißt, dass er gerade seinen Scheitel nachzieht. „Guten Tag“, sagt Herr Petersen. Er sagt es sehr laut, weil er sich vorgenommen hat, damit anzufangen.
 = Inside, somebody gets up. Then there is a brief silence, and you know that he is straightening his parting. “Good day,” says Mr. Petersen. He says it very loudly because he had made up his mind to go first.
 

@@ -228,7 +228,7 @@ class _EntlastenState extends HandgriffZustand<Entlasten> {
         return;
       case Wiegeding.leicht || Wiegeding.alle:
         Haptics.medium();
-        _klinge('stiftsitz', 0.6, 0.8);
+        _klinge('hand_waagekippt', 0.7);
         // Mit jedem Verdacht weniger klingt es ein Stück heller.
         for (final (i, n) in const [0, 4, 7].indexed) {
           Klang.instanz.taste(60 + 2 * (s.lasten.length - s.uebrig) + n, art: 'spieluhr', laut: 0.3, nach: Duration(milliseconds: 90 * i + 120));
@@ -236,12 +236,12 @@ class _EntlastenState extends HandgriffZustand<Entlasten> {
         zeigeEffekt(p.kasten(last!, ort(last)).center, funkeln: true);
         last.leicht.isEmpty ? melde(l.handgriff_entlasten_leicht) : _sage(last.leicht, last.wer);
         if (was == Wiegeding.alle) {
-          _klinge('boden_blech', 0.5, 0.9, 700);
+          _klinge('hand_gewicht', 0.7, 0.8, 700);
           if (zeigerSichtbar) _zeiger = _weiter;
         }
       case Wiegeding.falsch:
         Haptics.light();
-        _klinge('boden_blech', 0.35, 1.5);
+        _klinge('hand_gewicht', 0.5, 1.15);
         final w = widget.szene.liste('wackelt');
         if (w.isEmpty) {
           melde(l.handgriff_entlasten_falsch);

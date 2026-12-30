@@ -16,6 +16,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'ergebnis.dart';
+import 'gross.dart';
 import 'haus.dart';
 import 'hausabend.dart';
 import 'hausplan.dart';
@@ -23,6 +24,7 @@ import 'hausstimmen.dart';
 import 'mannschaft.dart';
 import 'schranktisch.dart';
 import 'tisch.dart';
+import 'uhr.dart';
 import 'unruh_seite.dart' show Hausregeln, schranktitel;
 import 'vorrat.dart';
 import 'werk.dart' show Seite;
@@ -117,8 +119,51 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
   @override
   void dispose() {
     _schrankfolge?.dispose();
+    for (final uhr in _saaluhren.values) {
+      uhr.halt();
+      uhr.rest.dispose();
+    }
     Hausstimmen.instanz.still();
     super.dispose();
+  }
+
+  // --- Für die große Bühne (`gross.dart`) ----------------------------------------------
+
+  /// Je Mannschaft läuft dort die Uhr ihres Schranks mit.
+  final Map<int, Schrankuhr> _saaluhren = {};
+  final Map<int, ((int, int), int?, int)> _uhrstand = {};
+  Schrankuhr saaluhr(int m) => _saaluhren[m] ??= Schrankuhr();
+  Unruhvorrat get vorrat => _v!;
+  Kartenplatz karte(String id) => _karte(id);
+
+  void _stelleSaaluhren() {
+    for (final (m, t) in tisch.tische.indexed) {
+      final uhr = saaluhr(m), wo = (tisch.lauf, t.schritt), nr = t.letzte?.nr;
+      final (vorher, altNr, offen) = _uhrstand[m] ?? ((-1, -1), null, 0);
+      _uhrstand[m] = (wo, nr, t.faecherOffen);
+      if (t.phase != Hausphase.spielt) {
+        uhr.halt();
+        continue;
+      }
+      if (vorher != wo) {
+        uhr.starte(t.rest);
+        Klang.instanz.spiele('glocke', laut: 0.7);
+      } else {
+        t.ruht ? uhr.halt() : uhr.weiter();
+        if (nr != altNr && t.letzte!.von == t.amSchrank && (uhr.genau - t.rest * 1000).abs() > 1500) uhr.stelle(t.rest * 1000);
+        if (t.faecherOffen > offen) Klang.instanz.spiele('riegel', laut: 0.8);
+      }
+      uhr.tempo = t.schrank!.tempo;
+    }
+  }
+
+  @override
+  void wink(String von, List<Object?> was) {
+    if (was case ['uhr', final int schritt, final int ms] when runde.buehne) {
+      for (final (m, t) in tisch.tische.indexed) {
+        if (t.amSchrank == von && t.schritt == schritt && t.phase == Hausphase.spielt) saaluhr(m).stelle(ms);
+      }
+    }
   }
 
   @override
@@ -127,6 +172,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
   @override
   void geaendert(Object? vorher) {
     _schrankfolge?.melde();
+    if (runde.buehne) _stelleSaaluhren();
     if (vorher == stelle()) return;
     final klang = Klang.instanz, t = tisch;
     switch (t.phase) {
@@ -203,6 +249,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
   @override
   Widget build(BuildContext context) {
     if (_v == null) return MZurueck(onZurueck: raus, child: wartebild(raus));
+    if (runde.buehne) return MZurueck(onZurueck: raus, child: Unruhsaal(this));
     final t = tisch, m = t.mannschaft(meineId);
     if (t.phase == Abendstand.laeuft && m != null && !t.andereFassung) {
       return Schranktisch(
@@ -364,7 +411,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (t.wettlauf) ...[Mannschaftsstand(t, leute: _leute), const SizedBox(height: 22)],
+          if (t.wettlauf && !schautHoch) ...[Mannschaftsstand(t, leute: _leute), const SizedBox(height: 22)],
           if (!t.wettlauf || sieger != null && nr != null)
             Hausergebnis(
               key: ValueKey('ergebnis-${t.schritt}'),
@@ -372,7 +419,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with Inhaltholer<Unruh
               vorrat: v,
               seiten: {if (m != null) _seite(m)},
               andere: eigene == null ? '' : [for (final (id, _) in eigene.sitze) if ((id == eigene.amSchrank) != (meineId == eigene.amSchrank)) _platz(id).name].join(', '),
-              nurBrief: t.wettlauf,
+              nurBrief: t.wettlauf || schautHoch,
             ),
           pokalzeile,
           if (!fuehrt && neben == null) Padding(padding: const EdgeInsets.only(top: 18), child: Text(l.unruh_sucht(wirt), style: MSchrift.von(context).text.copyWith(fontSize: 18))),

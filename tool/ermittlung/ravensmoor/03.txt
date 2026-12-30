@@ -494,35 +494,49 @@ Hier liegt noch dein Plan mit den acht Kreuzen. Daneben ist Platz für ein paar 
 = Stand the four candles side by side
 Vier Kerzen, vier Zeiten. Du siehst lange auf die aus der Küche. Beim Donner hat dort niemand Licht gemacht. Auch hinterher nicht.
 = Four candles, four times. You look at the one from the kitchen for a long while. At the thunder nobody made a light there. Nor did anyone do so afterwards.
-@raetsel r_kerzen art=zuordnen
+@raetsel r_kerzen art=handgriff
 # Kerzen lügen nicht
 = Candles don't lie
-Jede Kerbe ist eine Stunde. Mr Cranes Taschenuhr sagt, es ist halb zwei. Wann wurde welche Kerze angezündet?
-= Every notch is an hour. Mr Crane's pocket watch says it is half past one. When was each candle lit?
-+links
-Lady Constances Zimmer: drei Kerben
-= Lady Constance's bedroom: three notches
-Kartentisch: zwei Kerben und ein kleines Stück
-= Card table: two notches and a little more
-Küche: eine Kerbe
-= Kitchen: one notch
-Speisesaal: eine halbe Kerbe
-= Dining room: half a notch
-+rechts
-halb elf
-= half past ten
-zehn nach elf
-= ten past eleven
-halb eins
-= half past twelve
-ein Uhr
-= one o'clock
+Jede Kerbe ist eine Stunde. Dreh Mr Cranes Taschenuhr zurück und lösch jede Kerze, sobald sie wieder ganz ist.
+= Each notch is an hour. Turn Mr Crane's pocket watch back and put out each candle as soon as it is whole again.
 ? Eine Kerbe weniger, eine Stunde früher.
 = One notch less, one hour earlier.
 ? Von halb zwei drei Stunden zurück, das ist halb elf.
 = Three hours back from half past one is half past ten.
 ! Halb elf: Da ging Lady Constance zu Bett. Zehn nach elf: Da ging das Licht aus, und Julian griff nach den Streichhölzern.
-= Half past ten: that is when Lady Constance went to bed. Ten past eleven: that is when the lights went out, and Julian reached for the matches.
+= Half past ten: that was when Lady Constance went to bed. Ten past eleven: that was when the lights went out and Julian reached for the matches.
+$ handgriff: "kerzen"
+$ jetzt: "1:30"
+$ strom: "23:10"
+$ gewitter: true
++kerze lady um=22:30 halter=griff
+Lady Constance
+= Lady Constance
+halb elf
+= half past ten
+Halb elf. Weiter zurück geht es nicht, jetzt sind alle vier wieder ganz.
+= Half past ten. There is no going further back, now all four are whole again.
++kerze julian um=23:10 halter=leuchter
+Kartentisch
+= Card table
+zehn nach elf
+= ten past eleven
+Zehn nach elf. In derselben Minute ist auch das Licht wieder da.
+= Ten past eleven. In the very same minute the lights are back as well.
++kerze kueche um=0:30 halter=tasse
+Küche
+= Kitchen
+halb eins
+= half past twelve
+Halb eins. Eine ganze Stunde und zwanzig Minuten nach dem Donner.
+= Half past twelve. One whole hour and twenty minutes after the thunder.
++kerze pell um=1:00 halter=teller
+Speisesaal
+= Dining hall
+ein Uhr
+= one o'clock
+Ein Uhr. Genau das hat Mr Pell auch gesagt, und Mr Pell sagt nie ungefähr.
+= One o'clock. That is exactly what Mr Pell said, and Mr Pell never says roughly.
 @fakt rm_kerzen ding bleibt
 # Vier Kerzen
 = Four candles

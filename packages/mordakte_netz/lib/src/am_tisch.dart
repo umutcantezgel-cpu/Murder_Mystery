@@ -18,6 +18,8 @@ class GruppeAmTisch implements Gruppe {
   @override
   bool get gastgeber => true;
   @override
+  String get gastgeberId => ich;
+  @override
   Uint8List? get schluessel => null;
   @override
   Stream<GruppenPost> get post => const Stream.empty();

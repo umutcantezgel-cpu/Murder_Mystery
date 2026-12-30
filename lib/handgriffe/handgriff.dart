@@ -23,6 +23,15 @@ class HandgriffErgebnis {
 
 /// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
 enum HandgriffArt {
+  /// Acht gleiche Masken im dunklen Saal: mit der Laterne danebenleuchten und sehen, wer nicht stillstehen kann.
+  statuen,
+
+  /// Mit dem Sprachrohr über einen Kanal rufen: das Wort wählen, das ankommt, Luft holen und die Windpause abpassen.
+  zuruf,
+
+  /// Tanzen lernen: Fuß um Fuß auf die goldenen Schuhe treten, die Spieluhr spielt nur so weit, wie man tanzt.
+  tanz,
+
   /// Zwei Blätter unter einem Glas mit Naht verschieben, bis sich zwei halbe Buchstaben zu einem fügen, und sagen, ob sie gleich sind.
   doppellupe,
   augen,
@@ -109,6 +118,24 @@ enum HandgriffArt {
 
   /// Ein Fest voller Leute, die sich nicht trauen: ansprechen, zuschauen, zueinander führen (`zuzweit_spiel.dart`).
   zuzweit,
+
+  /// Eine Durchsage, die alle hören und nur einer versteht: Zettel ans Mikrofon ziehen und sehen, was beide denken (`doppelsinn_spiel.dart`).
+  doppelsinn,
+
+  /// Einen Schal lesen: zu jeder Stunde dasselbe Stück nachstricken, locker, fest, mit gefallener Masche (`stricken_spiel.dart`).
+  stricken,
+
+  /// Kerzen mit Kerben: die Zeit zurückdrehen und jede löschen, sobald sie wieder ganz ist (`kerzen_spiel.dart`).
+  kerzen,
+
+  /// Als Briefträger klingeln, hinsehen, was geschieht, und den Stempel suchen, der das ohne Worte sagt (`zustellen_spiel.dart`).
+  zustellen,
+
+  /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
+  nachstellen,
+
+  /// Einen Chor dirigieren, der versprochen hat, nichts zu sagen, und nur mit Liedern antwortet (`dirigieren_spiel.dart`).
+  dirigieren,
 
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,

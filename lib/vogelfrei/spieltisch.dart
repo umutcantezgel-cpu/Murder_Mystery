@@ -17,7 +17,7 @@ import 'vorrat.dart';
 /// Brett und Bedienung für eine Seite. Woher die Züge der anderen kommen, ist ihr gleich: vom Programm, von einem anderen
 /// Gerät oder von den Leuten nebenan.
 class Spieltisch extends StatefulWidget {
-  const Spieltisch({super.key, required this.vorrat, required this.t, required this.elster, required this.eigene, required this.onZug, required this.onZu, this.notizbuch = false, this.wartet, this.rat, this.fertigText, this.onZeitung, this.kopf, this.liest = false});
+  const Spieltisch({super.key, required this.vorrat, required this.t, required this.elster, required this.eigene, required this.onZug, required this.onZu, this.notizbuch = false, this.wartet, this.rat, this.fertigText, this.onZeitung, this.kopf, this.liest = false, this.zeitungOben = false, this.plaene = const {}, this.onPlan});
   final Fluchtvorrat vorrat;
   final Flucht t;
 
@@ -44,6 +44,13 @@ class Spieltisch extends StatefulWidget {
 
   /// An einem gemeinsamen Gerät entsteht der Tisch der Polizei erst nach dem Zug der Elster: Dann liegt die Zeitung gleich da.
   final bool liest;
+
+  /// Hängt eine Bühne an der Wand, liegt die Zeitung dort und nicht auf dem Handy.
+  final bool zeitungOben;
+
+  /// Wohin die anderen gerade überlegen zu fahren, und was man selbst überlegt.
+  final Map<int, Reiseplan> plaene;
+  final void Function(int figur, Reiseplan? plan)? onPlan;
 
   /// Steht am eigenen Gerät über der Bedienung: wer mitspielt.
   final Widget? kopf;
@@ -76,7 +83,7 @@ class SpieltischState extends State<Spieltisch> {
     _tage = t.tage.length;
     _antworten = _zahl;
     _raeumeAuf();
-    _zeitungOffen = widget.liest && !widget.elster && t.phase == Fluchtphase.polizei && t.gefahren.isEmpty && t.gekonnt.isEmpty;
+    _zeitungOffen = widget.liest && !widget.zeitungOben && !widget.elster && t.phase == Fluchtphase.polizei && t.gefahren.isEmpty && t.gekonnt.isEmpty;
   }
 
   @override
@@ -94,7 +101,7 @@ class SpieltischState extends State<Spieltisch> {
     if (_tage != t.tage.length) {
       _tage = t.tage.length;
       // Die Elster weiß selbst am besten, was sie getan hat. Sie liest nur, was über einen Diebstahl geschrieben wird.
-      _zeitungOffen = t.phase == Fluchtphase.polizei && (!widget.elster || t.tage.last.diebstahl.isNotEmpty);
+      _zeitungOffen = !widget.zeitungOben && t.phase == Fluchtphase.polizei && (!widget.elster || t.tage.last.diebstahl.isNotEmpty);
       if (_zeitungOffen) {
         Klang.instanz.spiele('blatt', laut: 0.8);
         widget.onZeitung?.call(true);
@@ -186,7 +193,15 @@ class SpieltischState extends State<Spieltisch> {
       _greift = true;
       if (_kniff case final k? when !_kniffGeht(k)) _kniff = null;
       if (_kniff == Kniff.taube) _extra = _opfer.firstOrNull;
+      _sagPlan();
     });
+  }
+
+  /// Die anderen von der Polizei sehen, was man gerade überlegt.
+  void _sagPlan() {
+    if (widget.elster || t.gefahren.contains(_figur)) return;
+    final w = _wahl;
+    widget.onPlan?.call(_figur, w == null || w == t.steht[_figur] ? null : (stadt: w, ueber: _ueber(w)));
   }
 
   // --- Die Elster ------------------------------------------------------------------
@@ -284,6 +299,7 @@ class SpieltischState extends State<Spieltisch> {
         ahnung: _notizen && !widget.elster ? _ahnung.jetzt : const {},
         aktiv: widget.elster || t.phase != Fluchtphase.polizei ? null : _figur,
         feder: _kniff == Kniff.feder && _sucht == _Suche.nichts ? _extra : null,
+        plaene: widget.elster ? const {} : widget.plaene,
       ),
     );
     final kopf = Kopfleiste(t, elstersicht: widget.elster);
@@ -414,7 +430,7 @@ class SpieltischState extends State<Spieltisch> {
 
   (Widget, List<Widget>) _polizeitafel(BuildContext context) {
     final l = L.of(context), v = widget.vorrat, breit = MRahmen.doppelseite(context), f = _figur, wer = v.figuren[t.plan.figuren[f]];
-    final alle = widget.eigene.every(t.gefahren.contains), faehrt = !t.gefahren.contains(f);
+    final alle = widget.eigene.every(t.gefahren.contains), alleDa = alle && t.gefahren.length == t.steht.length, faehrt = !t.gefahren.contains(f);
     final kann = wer.art != Figur.lok && t.vorrat[f] > 0 && !t.gekonnt.contains(f) && !t.springt;
     final spur = wer.art != Figur.dackel || t.darfKoennen(f, '');
     final oben = Column(
@@ -450,7 +466,7 @@ class SpieltischState extends State<Spieltisch> {
           switch (_sucht) {
             _Suche.schranke => l.vog_sucht_linie,
             _Suche.telegramm => l.vog_sucht_stadt,
-            _ => faehrt ? l.vog_steht(wer.vorname, v.stadt(t.steht[f])) : (alle ? l.vog_alle_da : l.vog_ist_da(wer.vorname, v.stadt(t.steht[f]))),
+            _ => faehrt ? l.vog_steht(wer.vorname, v.stadt(t.steht[f])) : (alleDa ? l.vog_alle_da : l.vog_ist_da(wer.vorname, v.stadt(t.steht[f]))),
           },
           style: _gross(context),
           textAlign: TextAlign.center,
@@ -492,7 +508,7 @@ class SpieltischState extends State<Spieltisch> {
               MKnopf(key: const ValueKey('vogel-fahr'), text: _nah.contains(_wahl) ? l.vog_nach(v.stadt(_wahl!)) : l.vog_sonderzug(v.stadt(_wahl!)), icon: Icons.train_rounded, onPressed: _fahre)
             else if (faehrt)
               MKnopf(key: const ValueKey('vogel-bleib'), text: l.vog_bleiben, icon: Icons.hourglass_bottom_rounded, art: MKnopfArt.zweit, onPressed: _fahre),
-            if (alle && t.gemeldet.isEmpty || alle && !t.einGeraet) MKnopf(key: const ValueKey('vogel-fertig'), text: widget.fertigText ?? l.vog_nacht_werden, icon: Icons.nightlight_round, onPressed: () => widget.onZug(['fertig', t.schritt])),
+            if (alle && t.gemeldet.isEmpty || alle && !t.einGeraet) MKnopf(key: const ValueKey('vogel-fertig'), text: widget.fertigText ?? (alleDa ? l.vog_nacht_werden : l.vog_fertig_heute), icon: alleDa ? Icons.nightlight_round : Icons.check_rounded, onPressed: () => widget.onZug(['fertig', t.schritt])),
           ],
         ),
         if (widget.notizbuch)

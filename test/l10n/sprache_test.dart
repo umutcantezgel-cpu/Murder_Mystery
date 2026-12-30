@@ -45,7 +45,7 @@ void main() {
 
   test('Die langen Kapitel sind auf Englisch englisch, vom ersten Satz an', () async {
     final index = jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map;
-    for (final id in (index['kapitel'] as List).cast<String>()) {
+    for (final id in {...(index['kapitel'] as List).cast<String>(), ...(index['wartet'] as Map? ?? const {}).values.cast<String>()}) {
       final schnitt = id.lastIndexOf('_'), datei = 'content/ermittlung/${id.substring(0, schnitt)}/${id.substring(schnitt + 1)}.json';
       List<Object?> vorspann(String t) => (jsonDecode(t) as Map)['vorspann'] as List;
       final de = vorspann(await rootBundle.loadString(datei));

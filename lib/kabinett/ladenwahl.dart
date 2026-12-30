@@ -8,7 +8,7 @@ import 'werkstatt.dart';
 
 /// Drei Schubladen zum Aussuchen, mit Schild und einem Satz dazu. Am Rechner nebeneinander, am Handy untereinander.
 class Ladenwahl extends StatelessWidget {
-  const Ladenwahl({super.key, required this.werkstatt, required this.auswahl, required this.kennung, required this.onWahl, this.marken});
+  const Ladenwahl({super.key, required this.werkstatt, required this.auswahl, required this.kennung, required this.onWahl, this.marken, this.worte = true});
   final Werkstatt werkstatt;
   final List<String> auswahl;
 
@@ -18,6 +18,9 @@ class Ladenwahl extends StatelessWidget {
 
   /// Was auf der Schublade klebt, je Nummer.
   final Widget? Function(int)? marken;
+
+  /// Unter jeder Schublade ein Satz. Auf der großen Bühne steht er schon auf den Handys.
+  final bool worte;
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +54,10 @@ class Ladenwahl extends StatelessWidget {
                           ? Column(
                               children: [
                                 lade(i, fach),
-                                const SizedBox(height: 10),
-                                Text(fach.text, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: breit ? 19 : 16, height: 1.25)),
+                                if (worte) ...[
+                                  const SizedBox(height: 10),
+                                  Text(fach.text, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: breit ? 19 : 16, height: 1.25)),
+                                ],
                               ],
                             )
                           : Row(
