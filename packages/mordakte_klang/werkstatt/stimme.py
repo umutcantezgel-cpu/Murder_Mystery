@@ -1253,7 +1253,9 @@ def teile(akte, kennung, text):
     elif m := re.match(r'gespraech\.([^.]+)\.|kammer\.auftrag', kennung):
         figur = tuple(BESETZUNG[akte][m[1]]) if m[1] else SCHNEIDER
         # „In meinem Häuschen“, sagt er knapp: Figur, Erzähler, je ohne die Satzzeichen des anderen.
-        folge = [(t.strip(' ,“”') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', text))]
+        # Ein nur erwähntes Wort („Verzeihung“ kam vor) liest der Erzähler selbst.
+        lesbar = re.sub(r'(?<=\w )[„“](\w+)[“”](?= [a-zäöüß]+\.)', r'\1', text)
+        folge = [(t.strip(' ,“”') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', lesbar))]
     else:
         folge = [(text, erzaehler)]
     return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
@@ -1838,7 +1840,7 @@ STIMMLAGE = {'charles': 74, 'michael': 93, 'paul': 111, 'george': 116, 'eponine'
 def hoehen(repo):
     """Schreibt lib/klang/stimmlage.dart: wie hoch jede Figur spricht, für gezeichnete Stimmbilder."""
     def hz(rollen):
-        return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r[0], str) and r[0] in STIMMLAGE)
+        return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r, list) and isinstance(r[0], str) and r[0] in STIMMLAGE)
 
     kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen', 'ohrenzeuge', 'post')}
     zeilen = [f"  '{a}': {{{hz({**akten.get(a, {}), **kapitel.get(a, {})})}}}," for a in [*akten, *(k for k in kapitel if k not in akten)]]
