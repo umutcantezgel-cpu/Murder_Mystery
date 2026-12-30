@@ -13358,7 +13358,8 @@ class LDe extends L {
   String get zeitung_scheine => 'Heute auch noch';
 
   @override
-  String get zeitung_schein_fall => 'Ein kleiner Fall, in zehn Minuten gelöst';
+  String get zeitung_schein_fall =>
+      'Drei Aussagen, und eine davon stimmt nicht';
 
   @override
   String get zeitung_schein_nacht =>
@@ -22363,4 +22364,204 @@ class LDe extends L {
 
   @override
   String get stamm_wer_gewann_seite => 'Tippt an, wer in der Siegerbande war.';
+
+  @override
+  String get kal_titel => 'Der Abreißkalender';
+
+  @override
+  String get kal_wand => 'Fundbüro Altstadt';
+
+  @override
+  String get kal_wand_unter => 'Was weg ist, ist meistens hier.';
+
+  @override
+  String get kal_morgen => 'Das ist erst morgen dran.';
+
+  @override
+  String get kal_tag_nr => 'Tag';
+
+  @override
+  String get kal_auftrag =>
+      'Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.';
+
+  @override
+  String get kal_reif =>
+      'Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.';
+
+  @override
+  String get kal_noch_nicht =>
+      'Noch hält es. Erledige erst einen der drei Zettel.';
+
+  @override
+  String get kal_ab_mehr =>
+      'Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.';
+
+  @override
+  String get kal_feierabend =>
+      'Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.';
+
+  @override
+  String get kal_abreissen => 'Abreißen';
+
+  @override
+  String get kal_schon_ab => 'Für heute abgerissen';
+
+  @override
+  String get kal_rueckseite => 'Rückseite ansehen';
+
+  @override
+  String get kal_rueck_titel => 'Auf der Rückseite';
+
+  @override
+  String get kal_aufgaben => 'Zu den Zetteln';
+
+  @override
+  String get kal_mehr => 'Mehr im Laternenboten';
+
+  @override
+  String get kal_erledigt => 'Erledigt';
+
+  @override
+  String get kal_buch => 'Das Fundbuch';
+
+  @override
+  String get kal_kolb => 'Bruno Kolb, Fundbüro';
+
+  @override
+  String get kal_wem => 'Wem gehört es?';
+
+  @override
+  String get kal_richtig => 'Zurück bei der richtigen Person!';
+
+  @override
+  String get kal_falsch => 'Knapp daneben. Kolb hat es noch gemerkt.';
+
+  @override
+  String get kal_abgeholt => 'Abgeholt';
+
+  @override
+  String get kal_nicht_meins => 'Nicht meins';
+
+  @override
+  String get kal_wartet => 'Wartet noch auf jemanden';
+
+  @override
+  String get kal_wort => 'Das Kreuzworträtsel';
+
+  @override
+  String get kal_wort_text =>
+      'Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.';
+
+  @override
+  String get kal_mond_neu => 'Neu-\nmond';
+
+  @override
+  String get kal_mond_voll => 'Voll-\nmond';
+
+  @override
+  String get kal_mond_zu => 'zu-\nnehmend';
+
+  @override
+  String get kal_mond_ab => 'ab-\nnehmend';
+
+  @override
+  String get kal_wt_1 => 'Montag';
+
+  @override
+  String get kal_wt_2 => 'Dienstag';
+
+  @override
+  String get kal_wt_3 => 'Mittwoch';
+
+  @override
+  String get kal_wt_4 => 'Donnerstag';
+
+  @override
+  String get kal_wt_5 => 'Freitag';
+
+  @override
+  String get kal_wt_6 => 'Samstag';
+
+  @override
+  String get kal_wt_7 => 'Sonntag';
+
+  @override
+  String get kal_mon_1 => 'Januar';
+
+  @override
+  String get kal_mon_2 => 'Februar';
+
+  @override
+  String get kal_mon_3 => 'März';
+
+  @override
+  String get kal_mon_4 => 'April';
+
+  @override
+  String get kal_mon_5 => 'Mai';
+
+  @override
+  String get kal_mon_6 => 'Juni';
+
+  @override
+  String get kal_mon_7 => 'Juli';
+
+  @override
+  String get kal_mon_8 => 'August';
+
+  @override
+  String get kal_mon_9 => 'September';
+
+  @override
+  String get kal_mon_10 => 'Oktober';
+
+  @override
+  String get kal_mon_11 => 'November';
+
+  @override
+  String get kal_mon_12 => 'Dezember';
+
+  @override
+  String kal_tag_noch(int tage) {
+    return 'noch $tage';
+  }
+
+  @override
+  String kal_minuten(int minuten) {
+    return 'Etwa $minuten Minuten';
+  }
+
+  @override
+  String kal_buch_knopf(int zahl) {
+    return 'Fundbuch ($zahl)';
+  }
+
+  @override
+  String kal_fund_nr(int nr) {
+    return 'Fundstück Nr. $nr';
+  }
+
+  @override
+  String kal_buch_text(int da, int alle, int richtig) {
+    return '$da von $alle Fundstücken sind eingetragen, $richtig davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.';
+  }
+
+  @override
+  String kal_sagt(String text) {
+    return '„$text“';
+  }
+
+  @override
+  String get abzeichen_kalenderblatt => 'Eine Woche dünner';
+
+  @override
+  String get abzeichen_kalenderblatt_text =>
+      'Reiß sieben Blätter vom Abreißkalender.';
+
+  @override
+  String get abzeichen_finderlohn => 'Finderlohn';
+
+  @override
+  String get abzeichen_finderlohn_text =>
+      'Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück.';
 }

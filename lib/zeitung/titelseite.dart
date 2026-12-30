@@ -825,25 +825,14 @@ class _Gittervorschau extends CustomPainter {
   bool shouldRepaint(_Gittervorschau alt) => alt.k != k || alt.buchstaben != buchstaben || alt.geloest != geloest;
 }
 
-/// Gutscheine zum Einlösen: Fall, Nacht, Runde, Band, Zug, Schrank, Sender und Tisch des Tages, dazu der Kurzkrimi, sobald es ihn gibt.
+/// Gutscheine zum Einlösen: alles, was es jeden Tag neu gibt.
 class _Gutscheine extends StatelessWidget {
   const _Gutscheine({required this.breit});
   final bool breit;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), m = context.watch<MetaStore>(), h = Nachtkalender.heute;
-    final scheine = [
-      (l.tagesfall_titel, l.zeitung_schein_fall, Icons.gavel_rounded, m.tagesfall(Tagesfall.kennung(h)) != null, '${Routes.tagesfall}?aus=zeitung'),
-      (l.phaus_tag_titel, l.zeitung_schein_nacht, Icons.cottage_rounded, m.naechte.containsKey(Nachtkalender.kennung(h)), '${Routes.puppenhaus}?tag=heute&aus=zeitung'),
-      (l.kab_tag_titel, l.zeitung_schein_runde, Icons.extension_rounded, m.kabinett.tagFertig(Nachtkalender.schreibe(h)), '${Routes.kabinett}?tag=heute&aus=zeitung'),
-      (l.ohr_tag, l.zeitung_schein_band, Icons.hearing_rounded, m.baender.containsKey(Nachtkalender.kennung(h)), '${Routes.ohrenzeuge}?tag=heute&aus=zeitung'),
-      (l.zeuge_tag, l.zeitung_schein_zug, Icons.train_rounded, m.augenzeuge.tag(Nachtkalender.schreibe(h)) != null, '${Routes.augenzeuge}?tag=heute&aus=zeitung'),
-      (l.unruh_tag, l.zeitung_schein_schrank, Icons.key_rounded, m.unruh.sterne(Bauplan.des(Nachtkalender.schreibe(h)).kennung) > 0, '${Routes.unruh}?tag=heute&aus=zeitung'),
-      (l.peil_tag, l.zeitung_schein_sender, Icons.settings_input_antenna_rounded, m.peilungen.containsKey(Nachtkalender.kennung(h)), '${Routes.peilwagen}?tag=heute&aus=zeitung'),
-      (l.pass_tagestisch, l.zeitung_schein_tisch, Icons.directions_boat_rounded, (m.passagiere.tag(Nachtkalender.schreibe(h)) ?? 0) > 0, '${Routes.passagiere}?tag=heute&aus=zeitung'),
-      if (m.sendungen.isNotEmpty) (l.send_kurz, l.zeitung_schein_kurz, Icons.mic_rounded, m.kurzkrimis.containsKey(Nachtkalender.kennung(h)), '${Routes.aufSendung}?tag=heute&aus=zeitung'),
-    ];
+    final l = L.of(context), scheine = Tagewerk.heute(l, context.watch<MetaStore>());
     return _Kasten(
       titel: l.zeitung_scheine,
       breit: breit,
@@ -851,16 +840,16 @@ class _Gutscheine extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (titel, text, icon, da, ziel) in scheine)
+          for (final t in scheine)
             Padding(
               padding: const EdgeInsets.only(bottom: 9),
               child: Semantics(
                 button: true,
-                label: da ? '$titel. ${l.zeitung_schein_da}' : '$titel. $text',
+                label: '${t.titel}. ${t.fertig ? l.zeitung_schein_da : t.text}',
                 excludeSemantics: true,
                 child: MTipp(
-                  key: ValueKey('schein-$ziel'),
-                  onTap: () => context.go(ziel),
+                  key: ValueKey('schein-${t.zielAus('zeitung')}'),
+                  onTap: () => context.go(t.zielAus('zeitung')),
                   child: AlsBild(
                     child: CustomPaint(
                       painter: const _Schnittlinie(),
@@ -868,19 +857,19 @@ class _Gutscheine extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
                         child: Row(
                           children: [
-                            Icon(icon, size: 30, color: MDruck.tinte),
+                            Icon(t.zeichen, size: 30, color: MDruck.tinte),
                             const SizedBox(width: 13),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(titel, style: _schlagzeile(breit ? 20 : 18.5)),
-                                  Text(da ? l.zeitung_schein_da : text, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15.5, height: 1.25, color: MDruck.tinteLeiseKlar)),
+                                  Text(t.titel, style: _schlagzeile(breit ? 20 : 18.5)),
+                                  Text(t.fertig ? l.zeitung_schein_da : t.text, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15.5, height: 1.25, color: MDruck.tinteLeiseKlar)),
                                 ],
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Icon(da ? Icons.check_circle_rounded : Icons.arrow_forward_rounded, size: 27, color: da ? const Color(0xFF2F6B3C) : MDruck.tinte),
+                            Icon(t.fertig ? Icons.check_circle_rounded : Icons.arrow_forward_rounded, size: 27, color: t.fertig ? const Color(0xFF2F6B3C) : MDruck.tinte),
                           ],
                         ),
                       ),

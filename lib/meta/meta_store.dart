@@ -15,6 +15,7 @@ import '../maulwurf/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
 import '../kabinett/stand.dart';
+import '../kalender/stand.dart';
 import '../stammrunde/stand.dart';
 import '../stummfilm/stand.dart';
 import '../unruh/stand.dart';
@@ -819,6 +820,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Der Abreißkalender: abgerissene Blätter und was aus den Fundstücken wurde.
+  Kalenderstand get kalender => Kalenderstand(switch (_get('kalender')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('kalender', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Die Stammrunde: wer dazugehört, was gespielt wurde und wer den Pokal hat. Das Buch wird lang, darum wird es nur neu
   /// gelesen, wenn etwas dazukam.
   Stammrundenstand get stammrunde {
@@ -835,7 +842,7 @@ class MetaStore extends ChangeNotifier {
   (String, Stammrundenstand)? _stammrunde;
 
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren, dem Maulwurf und der Stammrunde. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren, dem Maulwurf, der Stammrunde und dem Abreißkalender. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -859,6 +866,7 @@ class MetaStore extends ChangeNotifier {
       passagiere.sterne,
       maulwurf.sterne,
       stammrunde.sterne,
+      kalender.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

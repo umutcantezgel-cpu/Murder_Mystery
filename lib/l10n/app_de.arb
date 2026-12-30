@@ -10646,7 +10646,7 @@
   "zeitung_bild_gefunden": "Alle {n} Unterschiede gefunden. Dir macht so schnell keiner etwas vor.",
   "@zeitung_bild_gefunden": {"placeholders": {"n": {"type": "int"}}},
   "zeitung_scheine": "Heute auch noch",
-  "zeitung_schein_fall": "Ein kleiner Fall, in zehn Minuten gelöst",
+  "zeitung_schein_fall": "Drei Aussagen, und eine davon stimmt nicht",
   "zeitung_schein_nacht": "Ein Haus, eine Uhr, eine Frage: Wer war wo?",
   "zeitung_schein_runde": "Fünf Aufgaben, für alle dieselben",
   "zeitung_schein_da": "Für heute eingelöst",
@@ -14737,5 +14737,113 @@
   },
   "stamm_wer_gewann": "Wer hat gewonnen?",
   "stamm_wer_gewann_text": "Sagt es Zwirn, er wartet mit dem Stift.",
-  "stamm_wer_gewann_seite": "Tippt an, wer in der Siegerbande war."
+  "stamm_wer_gewann_seite": "Tippt an, wer in der Siegerbande war.",
+  "kal_titel": "Der Abreißkalender",
+  "kal_wand": "Fundbüro Altstadt",
+  "kal_wand_unter": "Was weg ist, ist meistens hier.",
+  "kal_morgen": "Das ist erst morgen dran.",
+  "kal_tag_nr": "Tag",
+  "kal_auftrag": "Drei Zettel für heute, jeder aus einer anderen Ecke der Stadt. Einer genügt, dann darf das Blatt ab.",
+  "kal_reif": "Das Blatt ist reif. Zieh es nach unten, auf der Rückseite wartet etwas.",
+  "kal_noch_nicht": "Noch hält es. Erledige erst einen der drei Zettel.",
+  "kal_ab_mehr": "Das Blatt ist ab. Die anderen Zettel hängen noch bis Mitternacht.",
+  "kal_feierabend": "Alles erledigt. Der Kalender hängt heute an einem goldenen Nagel.",
+  "kal_abreissen": "Abreißen",
+  "kal_schon_ab": "Für heute abgerissen",
+  "kal_rueckseite": "Rückseite ansehen",
+  "kal_rueck_titel": "Auf der Rückseite",
+  "kal_aufgaben": "Zu den Zetteln",
+  "kal_mehr": "Mehr im Laternenboten",
+  "kal_erledigt": "Erledigt",
+  "kal_buch": "Das Fundbuch",
+  "kal_kolb": "Bruno Kolb, Fundbüro",
+  "kal_wem": "Wem gehört es?",
+  "kal_richtig": "Zurück bei der richtigen Person!",
+  "kal_falsch": "Knapp daneben. Kolb hat es noch gemerkt.",
+  "kal_abgeholt": "Abgeholt",
+  "kal_nicht_meins": "Nicht meins",
+  "kal_wartet": "Wartet noch auf jemanden",
+  "kal_wort": "Das Kreuzworträtsel",
+  "kal_wort_text": "Ein Gitter, ein Bleistift und ein Lösungswort im Laternenboten von heute.",
+  "kal_mond_neu": "Neu-\nmond",
+  "kal_mond_voll": "Voll-\nmond",
+  "kal_mond_zu": "zu-\nnehmend",
+  "kal_mond_ab": "ab-\nnehmend",
+  "kal_wt_1": "Montag",
+  "kal_wt_2": "Dienstag",
+  "kal_wt_3": "Mittwoch",
+  "kal_wt_4": "Donnerstag",
+  "kal_wt_5": "Freitag",
+  "kal_wt_6": "Samstag",
+  "kal_wt_7": "Sonntag",
+  "kal_mon_1": "Januar",
+  "kal_mon_2": "Februar",
+  "kal_mon_3": "März",
+  "kal_mon_4": "April",
+  "kal_mon_5": "Mai",
+  "kal_mon_6": "Juni",
+  "kal_mon_7": "Juli",
+  "kal_mon_8": "August",
+  "kal_mon_9": "September",
+  "kal_mon_10": "Oktober",
+  "kal_mon_11": "November",
+  "kal_mon_12": "Dezember",
+  "kal_tag_noch": "noch {tage}",
+  "@kal_tag_noch": {
+    "placeholders": {
+      "tage": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_minuten": "Etwa {minuten} Minuten",
+  "@kal_minuten": {
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_buch_knopf": "Fundbuch ({zahl})",
+  "@kal_buch_knopf": {
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_fund_nr": "Fundstück Nr. {nr}",
+  "@kal_fund_nr": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_buch_text": "{da} von {alle} Fundstücken sind eingetragen, {richtig} davon hast du auf Anhieb zurückgegeben. Mit jedem Kalenderblatt kommt eines dazu.",
+  "@kal_buch_text": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      },
+      "richtig": {
+        "type": "int"
+      }
+    }
+  },
+  "kal_sagt": "„{text}“",
+  "@kal_sagt": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "abzeichen_kalenderblatt": "Eine Woche dünner",
+  "abzeichen_kalenderblatt_text": "Reiß sieben Blätter vom Abreißkalender.",
+  "abzeichen_finderlohn": "Finderlohn",
+  "abzeichen_finderlohn_text": "Gib vierundzwanzig Fundstücke gleich beim ersten Versuch richtig zurück."
 }
