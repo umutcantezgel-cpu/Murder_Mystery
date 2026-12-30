@@ -258,8 +258,14 @@ class UmhoerKarte extends WeltSzene
   @override
   String? getuschelVon(String npcId) {
     if (eingabeGesperrt) return null;
-    final g = _bei(npcId);
-    if (g == null || (daten.kanonKennung[npcId] ?? npcId) != g.wer || !_angekommen(g) || (_mitte(g) - Offset(detektivX, detektivY)).distance > _hoerweite) return null;
+    // Stehen mehrere in der Nähe, versteht man nur die Nächsten.
+    final hier = Offset(detektivX, detektivY);
+    double weit(Getuschel g) => (_mitte(g) - hier).distance;
+    Getuschel? g;
+    for (final x in _gerade) {
+      if (_angekommen(x) && weit(x) <= _hoerweite && (g == null || weit(x) < weit(g))) g = x;
+    }
+    if (g == null || (daten.kanonKennung[npcId] ?? npcId) != g.wer) return null;
     final teile = _fetzen[g.id] ??= fetzen(g.gespraech.text), t = _zeit + fnv32(g.id) % 5;
     if (teile.isEmpty || t % 3 > 2.4) return null;
     return teile[(t ~/ 3) % teile.length];

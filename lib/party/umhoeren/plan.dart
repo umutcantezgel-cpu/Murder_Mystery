@@ -48,12 +48,17 @@ List<Getuschel> werGeradeRedet({
 }
 
 /// Fetzen aus dem Gesagten, wie man sie im Vorbeigehen aufschnappt: aus jedem Satz ein paar Worte, nie über das
-/// Satzende hinweg und nie genug, um sich das Hingehen zu sparen.
+/// Satzende hinweg und nie genug, um sich das Hingehen zu sparen. Ein Fetzen passt in eine Zeile.
 List<String> fetzen(String text) {
   final saetze = text.replaceAll(RegExp(r'[„“”"»«]'), '').split(RegExp(r'(?<=[.!?…])\s+'));
+  List<String> kurz(Iterable<String> worte) {
+    var zeichen = 0;
+    return [...worte.takeWhile((w) => (zeichen += w.length + 1) <= 24)];
+  }
+
   return [
     for (final satz in saetze)
       if (satz.trim().split(RegExp(r'\s+')) case final worte when worte.length > 2)
-        if (worte.length > 5 ? worte.sublist(worte.length ~/ 3).take(4) : worte.take(3) case final teil) '… ${teil.join(' ').replaceAll(RegExp(r'[.,;:!?…]+$'), '')} …',
+        if (kurz(worte.length > 5 ? worte.skip(worte.length ~/ 3).take(4) : worte.take(3)) case final teil when teil.isNotEmpty) '… ${teil.join(' ').replaceAll(RegExp(r'[.,;:!?…]+$'), '')} …',
   ];
 }
