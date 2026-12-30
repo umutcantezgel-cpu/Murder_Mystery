@@ -9790,5 +9790,15 @@
   "saal_maul_liest": "Only {name} can see on the phone what it says. Do ask about it afterwards. Whether the answer is true is another matter.",
   "saal_maul_anklage": "Talk it over, then everybody picks {zahl} names on their phone. The names chosen most often count.",
   "saal_maul_lesen": "Who gets to look at it?",
-  "vog_fertig_heute": "Done for today"
+  "vog_fertig_heute": "Done for today",
+  "handgriff_herauslocken_auftrag": "Get everybody out. Listen first to find out what they’re up to.",
+  "handgriff_herauslocken_anfang": "Tap a door and listen. Then choose what might work below.",
+  "handgriff_herauslocken_tuer": "And now, outside which door?",
+  "handgriff_herauslocken_halten": "Press and hold until the bar is full.",
+  "handgriff_herauslocken_tippen": "Tap it. Once is rarely enough.",
+  "handgriff_herauslocken_wedeln": "Waft it back and forth until it drifts through the keyhole.",
+  "handgriff_herauslocken_leise": "Nobody can hear that inside. Hold it longer!",
+  "handgriff_herauslocken_dreimal": "It has to be exactly three times.",
+  "handgriff_herauslocken_zweimal": "It has to be exactly twice.",
+  "handgriff_herauslocken_tipp": "The two that are glowing belong together."
 }

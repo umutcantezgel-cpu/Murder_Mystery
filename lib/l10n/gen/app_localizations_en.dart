@@ -29469,4 +29469,41 @@ class LEn extends L {
 
   @override
   String get vog_fertig_heute => 'Done for today';
+
+  @override
+  String get handgriff_herauslocken_auftrag =>
+      'Get everybody out. Listen first to find out what they’re up to.';
+
+  @override
+  String get handgriff_herauslocken_anfang =>
+      'Tap a door and listen. Then choose what might work below.';
+
+  @override
+  String get handgriff_herauslocken_tuer => 'And now, outside which door?';
+
+  @override
+  String get handgriff_herauslocken_halten =>
+      'Press and hold until the bar is full.';
+
+  @override
+  String get handgriff_herauslocken_tippen => 'Tap it. Once is rarely enough.';
+
+  @override
+  String get handgriff_herauslocken_wedeln =>
+      'Waft it back and forth until it drifts through the keyhole.';
+
+  @override
+  String get handgriff_herauslocken_leise =>
+      'Nobody can hear that inside. Hold it longer!';
+
+  @override
+  String get handgriff_herauslocken_dreimal =>
+      'It has to be exactly three times.';
+
+  @override
+  String get handgriff_herauslocken_zweimal => 'It has to be exactly twice.';
+
+  @override
+  String get handgriff_herauslocken_tipp =>
+      'The two that are glowing belong together.';
 }

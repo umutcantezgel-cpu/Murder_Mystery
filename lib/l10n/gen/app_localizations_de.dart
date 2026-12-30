@@ -29551,4 +29551,40 @@ class LDe extends L {
 
   @override
   String get vog_fertig_heute => 'Fertig für heute';
+
+  @override
+  String get handgriff_herauslocken_auftrag =>
+      'Hol alle vor die Tür. Horch zuerst, was drinnen los ist.';
+
+  @override
+  String get handgriff_herauslocken_anfang =>
+      'Tipp eine Tür an und horch. Dann such unten aus, was dort hilft.';
+
+  @override
+  String get handgriff_herauslocken_tuer => 'Und jetzt vor welche Tür?';
+
+  @override
+  String get handgriff_herauslocken_halten =>
+      'Halt gedrückt, bis der Balken voll ist.';
+
+  @override
+  String get handgriff_herauslocken_tippen =>
+      'Tipp es an. Einmal reicht selten.';
+
+  @override
+  String get handgriff_herauslocken_wedeln =>
+      'Wedel damit hin und her, bis es durchs Schlüsselloch zieht.';
+
+  @override
+  String get handgriff_herauslocken_leise =>
+      'Das hört drinnen keiner. Länger halten!';
+
+  @override
+  String get handgriff_herauslocken_dreimal => 'Genau dreimal muss es sein.';
+
+  @override
+  String get handgriff_herauslocken_zweimal => 'Genau zweimal muss es sein.';
+
+  @override
+  String get handgriff_herauslocken_tipp => 'Was da leuchtet, gehört zusammen.';
 }

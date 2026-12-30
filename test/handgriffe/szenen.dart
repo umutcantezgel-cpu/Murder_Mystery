@@ -1390,6 +1390,30 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const herauslockenSzene = <String, Object?>{
+  'handgriff': 'herauslocken',
+  'id': 'herauslocken',
+  'titel': 'Elf Türen in zwanzig Minuten',
+  'von': '17:40',
+  'bis': '18:00',
+  'mittel': [
+    {'id': 'ofen', 'art': 'rufen', 'text': '„Ihr Ofen piept!“', 'wer': 'jette'},
+    {'id': 'klingel', 'art': 'klingel', 'text': 'Eine Fahrradklingel, die hakt'},
+    {'id': 'hund', 'art': 'bellen', 'text': 'Dreimal Bellen'},
+    {'id': 'brot', 'art': 'duft', 'was': 'brot', 'text': 'Frisches Brot'},
+    {'id': 'orgel', 'art': 'spielen', 'text': 'Eine Drehorgel'},
+    {'id': 'katze', 'art': 'miau', 'text': 'Zweimal Miau'},
+  ],
+  'tueren': [
+    {'wer': 'mandel', 'name': 'Frau Mandel', 'tut': 'backt', 'lockt': 'ofen', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'tietjen', 'name': 'Herr Tietjen', 'tut': 'schraubt', 'lockt': 'klingel', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'grabowski', 'name': 'Herr Grabowski', 'tut': 'blaettert', 'lockt': 'hund', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'lutz', 'name': 'Nachtschwester Lutz', 'tut': 'schlaeft', 'lockt': 'brot', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'walter', 'name': 'Walter', 'tut': 'tanzt', 'lockt': 'orgel', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+    {'wer': 'rieke', 'name': 'Rieke', 'tut': 'strickt', 'lockt': 'katze', 'lausch': 'Drinnen ist etwas zu hören.', 'kommt': 'Ich komme ja schon!', 'nein': 'Jetzt nicht!'},
+  ],
+};
+
 const dirigierenSzene = <String, Object?>{
   'handgriff': 'dirigieren',
   'id': 'dirigieren',

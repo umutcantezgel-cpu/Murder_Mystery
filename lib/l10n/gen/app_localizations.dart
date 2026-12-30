@@ -47575,6 +47575,66 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fertig für heute'**
   String get vog_fertig_heute;
+
+  /// Auftrag: an Türen horchen und die Leute herauslocken
+  ///
+  /// In de, this message translates to:
+  /// **'Hol alle vor die Tür. Horch zuerst, was drinnen los ist.'**
+  String get handgriff_herauslocken_auftrag;
+
+  /// Erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp eine Tür an und horch. Dann such unten aus, was dort hilft.'**
+  String get handgriff_herauslocken_anfang;
+
+  /// Eine Karte ist genommen, jetzt eine Tür antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt vor welche Tür?'**
+  String get handgriff_herauslocken_tuer;
+
+  /// Vor der Tür rufen oder Musik machen: gedrückt halten
+  ///
+  /// In de, this message translates to:
+  /// **'Halt gedrückt, bis der Balken voll ist.'**
+  String get handgriff_herauslocken_halten;
+
+  /// Vor der Tür klingeln, bellen, miauen: mehrmals antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp es an. Einmal reicht selten.'**
+  String get handgriff_herauslocken_tippen;
+
+  /// Etwas Duftendes vor der Tür hin und her bewegen
+  ///
+  /// In de, this message translates to:
+  /// **'Wedel damit hin und her, bis es durchs Schlüsselloch zieht.'**
+  String get handgriff_herauslocken_wedeln;
+
+  /// Zu kurz gerufen
+  ///
+  /// In de, this message translates to:
+  /// **'Das hört drinnen keiner. Länger halten!'**
+  String get handgriff_herauslocken_leise;
+
+  /// Zu oft oder zu selten gebellt
+  ///
+  /// In de, this message translates to:
+  /// **'Genau dreimal muss es sein.'**
+  String get handgriff_herauslocken_dreimal;
+
+  /// Zu oft oder zu selten miaut
+  ///
+  /// In de, this message translates to:
+  /// **'Genau zweimal muss es sein.'**
+  String get handgriff_herauslocken_zweimal;
+
+  /// Tipp: eine Tür und eine Karte leuchten
+  ///
+  /// In de, this message translates to:
+  /// **'Was da leuchtet, gehört zusammen.'**
+  String get handgriff_herauslocken_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

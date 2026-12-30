@@ -134,6 +134,9 @@ enum HandgriffArt {
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
 
+  /// An lauter geschlossenen Türen horchen und die Leute mit genau dem Richtigen auf die Straße holen (`herauslocken_spiel.dart`).
+  herauslocken,
+
   /// Einen Chor dirigieren, der versprochen hat, nichts zu sagen, und nur mit Liedern antwortet (`dirigieren_spiel.dart`).
   dirigieren,
 

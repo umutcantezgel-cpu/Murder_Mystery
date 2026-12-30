@@ -172,6 +172,7 @@ class Werkstatt {
         'zustellen' => _zustellen(r, s, v),
         'nachstellen' => _nachstellen(r, s, v),
         'dirigieren' => _dirigieren(r, s, v),
+        'herauslocken' => _herauslocken(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'tanz' => _tanz(r, s, v),
         'statuen' => _statuen(r, s, v),
@@ -797,6 +798,33 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Drei bis sechs Türen, höchstens sechs Karten, und auf den leichten Stufen liegt keine zu viel dabei.
+  Json _herauslocken(Rng r, int s, Json v) {
+    final alle = (v['faelle']! as Map).cast<String, Json>(), wahl = [...alle.keys]..shuffleMit(r), leute = [...(v['leute']! as List).cast<Json>()]..shuffleMit(r);
+    final n = const [3, 4, 4, 5, 6][s], karten = wahl.take(const [3, 4, 5, 6, 6][s]).toList()..shuffleMit(r), um = 60 * (16 + r.nextInt(3)) + 40;
+    Json ohneName(Json p) => {...p}..remove('name');
+    String uhr(int m) => '${m ~/ 60}:${'${m % 60}'.padLeft(2, '0')}';
+    return {
+      'von': uhr(um),
+      'bis': uhr(um + 20),
+      if (r.nextInt(2) == 0) 'wetter': 'schnee',
+      'mittel': [
+        for (final k in karten) {'id': k, 'art': alle[k]!['art'], 'was': ?alle[k]!['was'], 'text': _t(alle[k]!['karte']! as List)},
+      ],
+      'tueren': [
+        for (final (i, k) in wahl.take(n).indexed)
+          {
+            'name': leute[i]['name'],
+            // Schach spielt man zu zweit.
+            'aussehen': k == 'schach' ? [ohneName(leute[i]), ohneName(leute.last)] : ohneName(leute[i]),
+            'tut': k,
+            'lockt': k,
+            for (final f in const ['lausch', 'kommt', 'nein']) f: _t(alle[k]![f]! as List),
+          },
+      ],
+    };
+  }
+
   /// Zwei bis fünf Fragen an einen Chor, der nur mit Liedern antwortet. Ab Stufe vier fehlen die Titel, bis man ein Lied gehört hat.
   Json _dirigieren(Rng r, int s, Json v) {
     final alle = (v['lieder']! as Map).cast<String, Json>(), wahl = [...alle.keys]..shuffleMit(r);

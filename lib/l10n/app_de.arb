@@ -19334,5 +19334,45 @@
   "vog_fertig_heute": "Fertig für heute",
   "@vog_fertig_heute": {
     "placeholders": {}
+  },
+  "handgriff_herauslocken_auftrag": "Hol alle vor die Tür. Horch zuerst, was drinnen los ist.",
+  "@handgriff_herauslocken_auftrag": {
+    "description": "Auftrag: an Türen horchen und die Leute herauslocken"
+  },
+  "handgriff_herauslocken_anfang": "Tipp eine Tür an und horch. Dann such unten aus, was dort hilft.",
+  "@handgriff_herauslocken_anfang": {
+    "description": "Erste Hilfe"
+  },
+  "handgriff_herauslocken_tuer": "Und jetzt vor welche Tür?",
+  "@handgriff_herauslocken_tuer": {
+    "description": "Eine Karte ist genommen, jetzt eine Tür antippen"
+  },
+  "handgriff_herauslocken_halten": "Halt gedrückt, bis der Balken voll ist.",
+  "@handgriff_herauslocken_halten": {
+    "description": "Vor der Tür rufen oder Musik machen: gedrückt halten"
+  },
+  "handgriff_herauslocken_tippen": "Tipp es an. Einmal reicht selten.",
+  "@handgriff_herauslocken_tippen": {
+    "description": "Vor der Tür klingeln, bellen, miauen: mehrmals antippen"
+  },
+  "handgriff_herauslocken_wedeln": "Wedel damit hin und her, bis es durchs Schlüsselloch zieht.",
+  "@handgriff_herauslocken_wedeln": {
+    "description": "Etwas Duftendes vor der Tür hin und her bewegen"
+  },
+  "handgriff_herauslocken_leise": "Das hört drinnen keiner. Länger halten!",
+  "@handgriff_herauslocken_leise": {
+    "description": "Zu kurz gerufen"
+  },
+  "handgriff_herauslocken_dreimal": "Genau dreimal muss es sein.",
+  "@handgriff_herauslocken_dreimal": {
+    "description": "Zu oft oder zu selten gebellt"
+  },
+  "handgriff_herauslocken_zweimal": "Genau zweimal muss es sein.",
+  "@handgriff_herauslocken_zweimal": {
+    "description": "Zu oft oder zu selten miaut"
+  },
+  "handgriff_herauslocken_tipp": "Was da leuchtet, gehört zusammen.",
+  "@handgriff_herauslocken_tipp": {
+    "description": "Tipp: eine Tür und eine Karte leuchten"
   }
 }

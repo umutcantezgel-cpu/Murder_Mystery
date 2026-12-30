@@ -222,6 +222,9 @@ import 'package:mordakte/handgriffe/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/nachstellen.dart';
 import 'package:mordakte/handgriffe/bild/dirigieren.dart';
+import 'package:mordakte/handgriffe/bild/herauslocken.dart';
+import 'package:mordakte/handgriffe/herauslocken.dart';
+import 'package:mordakte/handgriffe/herauslocken_spiel.dart';
 import 'package:mordakte/handgriffe/dirigieren.dart';
 import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen.dart';
@@ -2024,6 +2027,66 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'herauslocken') {
+        final zustand = t.state(find.byType(Herauslocken)) as dynamic, spiel = zustand.spiel as HerauslockSpiel, plan = zustand.plan as Lockplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_00');
+        Future<void> tue({bool bild = false}) async {
+          final m = spiel.nimmt!, f = await t.startGesture(plan.mitte * u);
+          if (m.art.haelt) {
+            await _ruhe(t, 18);
+            if (bild) await knips();
+            await _ruhe(t, 12);
+          } else if (m.art == Lockart.duft) {
+            for (var i = 1; i < 40 && spiel.lage == Locklage.davor; i++) {
+              await f.moveTo((plan.mitte + Offset(6 * math.sin(i * 0.7), 0)) * u);
+              await _ruhe(t, 2);
+              if (bild && i == 10) await knips();
+            }
+          }
+          await f.up();
+          for (var i = 1; i < m.zahl && m.art.tippt; i++) {
+            await _ruhe(t, 8);
+            await t.tapAt(plan.mitte * u);
+            await _ruhe(t, 2);
+            if (bild && i == 1) await knips();
+          }
+          for (var i = 0; i < 100 && spiel.lage != Locklage.oeffnet && spiel.lage != Locklage.strasse; i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        await t.tapAt(plan.haeuser[0].tuer.center * u);
+        await _ruhe(t, 20);
+        await knips();
+        // Einmal das Falsche.
+        await t.tapAt(plan.karten[spiel.fuer(1)].center * u);
+        await _ruhe(t, 6);
+        await t.tapAt(plan.haeuser[0].tuer.center * u);
+        await _ruhe(t, 8);
+        await tue();
+        await _ruhe(t, 8);
+        await knips();
+        while (!spiel.fertig) {
+          final j = spiel.tueren.indexWhere((x) => !x.offen);
+          if (spiel.hand != spiel.fuer(j)) await t.tapAt(plan.karten[spiel.fuer(j)].center * u);
+          await _ruhe(t, 6);
+          if (j == 1) await knips();
+          await t.tapAt(plan.haeuser[j].tuer.center * u);
+          await _ruhe(t, 8);
+          await tue(bild: true);
+          await _ruhe(t, 34);
+          await knips();
+          for (var i = 0; i < 200 && spiel.lage == Locklage.oeffnet; i++) {
+            await _ruhe(t, 1);
+          }
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'dirigieren') {
