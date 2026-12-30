@@ -512,6 +512,8 @@ flutter:
       platforms: [windows, linux, macos]
     - path: assets/klang/stimme/en/gewoelbe_09/
       platforms: [windows, linux, macos]
+    - path: assets/klang/stimme/en/kalender/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/maulwurf/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/nachtexpress_01/

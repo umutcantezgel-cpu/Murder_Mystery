@@ -488,6 +488,12 @@ ein kleiner Nieser (`maul_patzer`), drei Laternen, das Parkett, durch das ein H�
 `musik/schokolade.dart`: die Schokoladenfabrik aus „Zartbitter 1908“, alles gerechnet: `atmo_schokolade` und sieben Dinge auf der Karte,
 `quelle_schokokessel`, `quelle_laufband`, `quelle_schokobrunnen`, `quelle_walzwerk`, `quelle_trueffel` (das Schwein hinter den Kohlen),
 `quelle_torwerk` und `quelle_druckmesser`. Den Walzer des Schokoladenmeisters summt eine errechnete Stimme (`LinienArt.summen`).
+`musik/schokohaus.dart`: dieselbe Fabrik zu fünf Tageszeiten, ebenfalls gerechnet: `atmo_schokotag`, `atmo_schokonacht`, `atmo_schokonebel`,
+`atmo_schokofrueh` (auch die Kinder vor dem Tor sind gerechnet, niemand wurde aufgenommen) und `atmo_schokokalt`.
+`musik/stuecke/schokolade.dart`: eigene Kompositionen für die lange Ermittlung, mit zweiter Spur: `verhoer_ferdinand` („Mund auf, bitte!“, D-Dur),
+`verhoer_rosalie` („Eine Hand auf der Klinke“, F-Dur), `verhoer_florentin` („Nur Anschlusszüge“, C-Dur), `verhoer_valentin` („Eins, zwei, drei“,
+D-Dur), `verhoer_philippa` („Vierzigmal kauen“, g-Moll), `verhoer_kaspar` („Muss heizen“, d-Moll). Dazu `zart_runde` („Filzschuhe“, B-Dur) und
+`zart_stunde` („Für eine Stunde“, D-Dur).
 
 `musik/stammrunde.dart`: drei Klänge für „Die Stammrunde“, alle gerechnet: der Wanderpokal, wenn er über den Tisch geht (`stamm_pokal`) und wenn er
 hingestellt wird (`stamm_pokal_steht`), und ein einzelnes Klatschen von fünf Paar Händen (`stamm_klatscht`).
