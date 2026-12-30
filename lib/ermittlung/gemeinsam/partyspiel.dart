@@ -29,6 +29,13 @@ enum Partyspiel {
   /// Die Seite, von der man zum Treffpunkt kommt, und die, auf der gespielt wird.
   final String woher, weg;
 
+  /// Farben und Raum hinter dem Treffpunkt, siehe `AkteStil`, und das Plakatmotiv, freigestellt.
+  String get akte => this == fuchsjagd ? 'peilwagen' : id;
+  String get motiv => 'assets/plakate/$id.webp';
+
+  /// Ab so vielen Leuten macht es Spaß.
+  int get ab => switch (this) { maulwurf => 5, alibi => 3, _ => 2 };
+
   static Partyspiel? von(String? id) => values.where((s) => s.id == id).firstOrNull;
 
   String titel(L l) => switch (this) { puppenhaus => l.phaus_runde_titel, bunterabend => l.bunt_titel, alibi => l.alibi_titel, augenzeuge => l.zeuge_titel, geruecht => l.geruecht_titel, maulwurf => l.maul_titel, vogelfrei => l.vog_titel, kabinett => l.wette_titel, unruh => l.unruh_titel, fuchsjagd => l.jagd_titel };

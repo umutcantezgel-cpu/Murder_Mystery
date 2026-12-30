@@ -56,6 +56,9 @@ class Mitspieler {
   Zuruf? zuruf;
   DateTime zurufSeit = DateTime.fromMillisecondsSinceEpoch(0);
 
+  /// Was die Person am Treffpunkt gern spielen würde ([RundenKapitel.id]).
+  String? wunsch;
+
   /// Stimme zur laufenden Entscheidung: Ereignis und Option.
   (String, String)? stimme;
 }
@@ -172,6 +175,7 @@ class Ermittlungsrunde extends ChangeNotifier {
       if (x.da != m.da) (m.da ? beiKommen : beiGehen)?.call(x);
       x.da = m.da;
       if (neuDa && gastgeber && kapitel != null) _sende({'los': kapitel!.alsJson()});
+      if (neuDa && _vorhaben != null) _sende({'vor': _vorhaben});
     }
     _mit.removeWhere((id, _) => !l.any((m) => m.id == id));
     // Dieselbe Reihenfolge auf allen Geräten, also auch dieselben Farben.
@@ -188,6 +192,47 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   void _sende(Json m) => gruppe.sende(m);
 
+  // --- Am Treffpunkt ---------------------------------------------------------------
+
+  String? _vorhaben, _wunsch;
+
+  /// Was der Gastgeber als Nächstes aufschlagen will ([RundenKapitel.id]).
+  String? get vorhaben => _vorhaben;
+
+  /// Was man selbst gern spielen würde.
+  String? get wunsch => _wunsch;
+
+  /// Der Gastgeber hat etwas ausgesucht; die anderen sehen es, bevor es losgeht.
+  void plane(String? id) {
+    if (!gastgeber || _vorhaben == id) return;
+    _vorhaben = id;
+    _sende({'vor': id ?? ''});
+  }
+
+  void wuensche(String? id) {
+    if (_wunsch == id) return;
+    _wunsch = id;
+    _sende({'wu': id ?? ''});
+    notifyListeners();
+  }
+
+  /// Wer sich was wünscht, das Beliebteste zuerst.
+  Map<String, List<Mitspieler>> get wunschliste {
+    final alle = <String, List<Mitspieler>>{};
+    for (final m in anwesend) {
+      if (m.wunsch case final w?) (alle[w] ??= []).add(m);
+    }
+    return Map.fromEntries(alle.entries.toList()..sort((a, b) => b.value.length - a.value.length));
+  }
+
+  /// Ist etwas aufgeschlagen, sind die Wünsche erledigt.
+  void _wunschlos() {
+    _wunsch = null;
+    for (final m in _mit.values) {
+      m.wunsch = null;
+    }
+  }
+
   // --- Kapitel -------------------------------------------------------------------
 
   RundenKapitel? kapitel;
@@ -198,6 +243,8 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Schlägt für alle ein Kapitel auf.
   void beginne(RundenKapitel k) {
     kapitel = k;
+    _vorhaben = k.id;
+    _wunschlos();
     gruppe.maxLeute = RundenKapitel.plaetze(k.id);
     _sende({'los': k.alsJson()});
     beiKapitel?.call(k);
@@ -208,6 +255,8 @@ class Ermittlungsrunde extends ChangeNotifier {
     final k = RundenKapitel.aus(j);
     if (kapitel?.lauf == k.lauf) return;
     kapitel = k;
+    _vorhaben = k.id;
+    _wunschlos();
     beiKapitel?.call(k);
     notifyListeners();
   }
@@ -482,6 +531,8 @@ class Ermittlungsrunde extends ChangeNotifier {
         't': _tut ?? '',
         if (_karte case (final f, final s)?) 'vk': [f, s],
         if (_stimme case (final e, final o)?) 'st': [e, o],
+        if (gastgeber) 'vor': ?_vorhaben,
+        'wu': ?_wunsch,
       };
 
   void _pulsVon(String von, Json p) {
@@ -571,6 +622,14 @@ class Ermittlungsrunde extends ChangeNotifier {
       neu |= m.stimme != (e, o);
       m.stimme = (e, o);
       _pruefeStimmen();
+    }
+    if (p['vor'] case final String v when !gastgeber && _vorhaben != (v.isEmpty ? null : v)) {
+      _vorhaben = v.isEmpty ? null : v;
+      neu = true;
+    }
+    if (p['wu'] case final String w when m.wunsch != (w.isEmpty ? null : w)) {
+      m.wunsch = w.isEmpty ? null : w;
+      neu = true;
     }
     if (p['ruf'] case final String r) {
       m

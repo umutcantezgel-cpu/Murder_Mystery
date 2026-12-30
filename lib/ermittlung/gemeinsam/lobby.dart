@@ -56,9 +56,9 @@ class GemeinsamSeite extends StatefulWidget {
 }
 
 class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<GemeinsamSeite>, WachBleiben {
-  late final MetaStore _meta = context.read<MetaStore>();
+  late final MetaStore _meta;
   late final _code = TextEditingController(text: raumCodeSchoen(widget.raum ?? ''));
-  late final _name = TextEditingController(text: _meta.name ?? '');
+  late final TextEditingController _name;
   final _nameFokus = FocusNode();
 
   /// Das ausgeloste Gesicht steht gleich im Bild, mit einem davor zum Weiterschieben.
@@ -88,6 +88,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
   @override
   void initState() {
     super.initState();
+    // Wer aus einem Spiel hierher zurückkommt, sieht den Eingang nie. Beim Aufräumen wäre es zum Nachsehen zu spät.
+    _meta = context.read<MetaStore>();
+    _name = TextEditingController(text: _meta.name ?? '');
     hole(() async {
       final (a, g, v, p, b) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen(), Programm.laden(), Kurzbuch.laden()).wait;
       if (!mounted) return;
@@ -187,16 +190,28 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
         valueListenable: Ermittlungsrunde.laufend,
         builder: (context, runde, _) => ListenableBuilder(
           listenable: Listenable.merge([runde]),
-          builder: (context, _) => MKulisse(
-            bild: 4,
-            offen: 0.6,
-            child: Scaffold(
-              backgroundColor: MFarben.von(context).grund,
-              body: runde == null ? _eingang(context) : (runde.gastgeber ? _gastgeber(context, runde) : _gast(context, runde)),
-            ),
-          ),
+          builder: (context, _) {
+            final spiel = _spielHier(runde);
+            // Jedes Partyspiel empfängt seine Leute im eigenen Raum, alles andere in der Bibliothek.
+            return AkteThema(
+              akte: spiel?.akte ?? '',
+              child: MKulisse(
+                bild: spiel == null ? 4 : 1,
+                offen: 0.6,
+                child: Builder(
+                  builder: (context) => Scaffold(
+                    backgroundColor: MFarben.von(context).grund,
+                    body: runde == null ? _eingang(context) : (runde.gastgeber ? _gastgeber(context, runde) : _gast(context, runde)),
+                  ),
+                ),
+              ),
+            );
+          },
         ),
       );
+
+  /// Das Partyspiel, um das es gerade geht: was man vorhat, was der Gastgeber aufschlägt, oder was schon läuft.
+  Partyspiel? _spielHier(Ermittlungsrunde? r) => Partyspiel.von(switch (r) { null => widget.ziel, _ when r.gastgeber => _wahl ?? (r.kapitel ?? _ablage?.zuletzt)?.id, _ => r.vorhaben ?? r.kapitel?.id ?? widget.ziel });
 
   Widget _hinweis(BuildContext context, String text) => Padding(
         padding: const EdgeInsets.only(bottom: MMass.s20),
@@ -212,7 +227,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
     final frueher = _ablage?.leute ?? const [];
     // Mit einer Einladung in der Hand ist Beitreten der Hauptweg.
     // Wer aus einem Spiel für die Runde kommt, liest hier, worum es darin geht.
-    final spiel = switch (Partyspiel.von(widget.ziel)) { final p? when p.text(l) != null => (p.titel(l), p.text(l)!), _ => null };
+    final party = Partyspiel.von(widget.ziel), spiel = party?.text(l) == null ? null : party;
     final eingeladen = widget.raum != null || (_ablage?.code != null && _ablage?.schluessel == null);
     final beitreten = MKnopf(text: l.gemeinsam_beitreten, icon: Icons.login_rounded, art: eingeladen ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: _verbindet ? null : _beitreten);
     final oeffnen = MKnopf(
@@ -222,10 +237,11 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
       onPressed: _verbindet || _ablage == null ? null : _oeffnen,
     );
     return NachtSeite(
-      figur: Buesten([_look, for (final p in frueher.take(2)) Mitspieler.profil(p).$2], tiefe: true),
+      figur: spiel == null ? Buesten([_look, for (final p in frueher.take(2)) Mitspieler.profil(p).$2], tiefe: true) : Spielmotiv(spiel),
+      hoehe: spiel == null ? 0.4 : 0.36,
       marke: spiel != null ? l.alibi_jeder : (RundenKapitel.sendungAus(widget.ziel) != null ? l.send_titel : _geschichte?.titel),
-      titel: spiel?.$1 ?? l.gemeinsam_titel,
-      untertitel: spiel?.$2 ?? l.gemeinsam_text,
+      titel: spiel?.titel(l) ?? l.gemeinsam_titel,
+      untertitel: spiel?.text(l) ?? l.gemeinsam_text,
       aktionen: [
         MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => context.go(GemeinsamSeite.woher(widget.ziel))),
         eingeladen ? beitreten : oeffnen,
@@ -241,7 +257,13 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
             ),
           if (_verbindet) Padding(padding: const EdgeInsets.only(bottom: MMass.s20), child: LinearProgressIndicator(color: f.akzent, backgroundColor: f.flaeche)),
           ExcludeSemantics(child: Text(l.online_name_feld, style: s.marke)),
-          TextField(
+          if (spiel != null) const SizedBox(height: MMass.s8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              // Vor dem Motiv des Spiels steht niemand, darum sieht man sich hier.
+              if (spiel != null) ...[RundenBild(key: const ValueKey('mein-bild'), look: _look, farbe: 0, groesse: 58), const SizedBox(width: MMass.s12)],
+              Expanded(child: TextField(
             key: const ValueKey('gemeinsam-name'),
             controller: _name,
             focusNode: _nameFokus,
@@ -260,6 +282,8 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
               enabledBorder: _linie(f.linieStark, 2),
               focusedBorder: _linie(f.akzent, 3),
             ),
+          )),
+            ],
           ),
           if (_gesicht case final gewaehlt?) ...[
             const SizedBox(height: MMass.s16),
@@ -325,7 +349,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
     final l = L.of(context);
     final s = MSchrift.von(context);
     final code = r.codeSchoen;
-    final link = rundenLink(r.gruppe.code);
+    final link = rundenLink(r.gruppe.code, ziel: _spielHier(r)?.id);
     final text = l.gemeinsam_einladung(link ?? '', code);
     final g = _geschichte;
     final offen = [
@@ -343,6 +367,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
     final k = [...offen, ...saele, ...funk, ...spiele].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
     // So viele dürfen noch anklopfen. Wer schon da ist, bleibt, auch wenn dann nur noch der Tisch passt.
     final plaetze = r.gruppe.maxLeute = RundenKapitel.plaetze(k?.id), zuViele = r.anwesend.length + 1 > plaetze;
+    // Die anderen sehen schon hier, was gleich kommt.
+    if (r.vorhaben != k?.id) scheduleMicrotask(() => r.plane(k?.id));
+    final wuensche = r.wunschliste..removeWhere((id, _) => id == k?.id || Partyspiel.von(id) == null);
     return NachtSeite(
       figurAmPc: false,
       marke: l.gemeinsam_titel,
@@ -397,6 +424,18 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
             _zeile(k, true, onTap: () => setState(() => _alle = true)),
             if (zuViele) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.gemeinsam_zu_viele, style: s.text)),
             if (k.id == vor) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.gemeinsam_wieder, style: s.leise)),
+            if (wuensche.isNotEmpty) ...[
+              const SizedBox(height: MMass.s24),
+              Text(l.treff_wuensche, style: s.marke),
+              const SizedBox(height: MMass.s12),
+              Wunschtafel(
+                key: const ValueKey('wuensche'),
+                spiele: [for (final id in wuensche.keys) Partyspiel.von(id)!],
+                leute: {for (final MapEntry(:key, :value) in wuensche.entries) key: [for (final m in value) (m.look, m.farbe, m.name)]},
+                da: r.anwesend.length + 1,
+                onTap: (p) => _nimm(spiele.firstWhere((x) => x.id == p.id)),
+              ),
+            ],
           ] else ...[
             // Das neueste Kapitel zuerst: Dort geht es meistens weiter.
             for (final x in offen.reversed) _zeile(x, x.id == id, onTap: () => _nimm(x)),
@@ -437,15 +476,36 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
       );
   _Ziel _saal(Vorladung v) => (id: RundenKapitel.gerichtId(v.akte), titel: v.titel, unter: v.untertitel, icon: Icons.balance_rounded);
 
-  void _nimm(_Ziel z) => setState(() {
-        _wahl = z.id;
-        _alle = false;
-      });
+  void _nimm(_Ziel z) {
+    _runde?.plane(z.id);
+    setState(() {
+      _wahl = z.id;
+      _alle = false;
+    });
+  }
 
   Widget _zeile(_Ziel z, bool gewaehlt, {required VoidCallback onTap}) =>
-      WahlZeile(z.titel, key: ValueKey('ziel-${z.id}'), unter: z.unter, icon: z.icon, gewaehlt: gewaehlt, hinten: _alle ? null : const Icon(Icons.expand_more_rounded), onTap: onTap);
+      WahlZeile(z.titel, key: ValueKey('ziel-${z.id}'), unter: z.unter, icon: z.icon, vorn: switch (Partyspiel.von(z.id)) { final p? => Image.asset(p.motiv, width: 66, height: 44, cacheWidth: 198, excludeFromSemantics: true), _ => null }, gewaehlt: gewaehlt, hinten: _alle ? null : const Icon(Icons.expand_more_rounded), onTap: onTap);
 
   // --- Gast ----------------------------------------------------------------------
+
+  /// Worauf man Lust hat. Der Gastgeber sieht die Wünsche neben seiner Auswahl, alle anderen auch.
+  List<Widget> _wunschzettel(BuildContext context, Ermittlungsrunde r) {
+    final l = L.of(context), s = MSchrift.von(context);
+    final leute = <String, List<(LookDef, int, String)>>{};
+    if (r.wunsch case final w?) (leute[w] ??= []).add((r.ichLook, r.farbe, l.gemeinsam_du));
+    for (final MapEntry(:key, :value) in r.wunschliste.entries) {
+      (leute[key] ??= []).addAll([for (final m in value) (m.look, m.farbe, m.name)]);
+    }
+    final mein = Partyspiel.von(r.wunsch);
+    return [
+      Text(l.treff_lust, style: s.marke),
+      const SizedBox(height: MMass.s4),
+      Text(mein == null ? l.treff_lust_text : '${mein.titel(l)}: ${mein.unter(l)}', style: s.leise),
+      const SizedBox(height: MMass.s12),
+      Wunschtafel(spiele: Partyspiel.values, leute: leute, da: r.anwesend.length + 1, meins: r.wunsch, onTap: (p) => r.wuensche(r.wunsch == p.id ? null : p.id)),
+    ];
+  }
 
   Widget _gast(BuildContext context, Ermittlungsrunde r) {
     final l = L.of(context);
@@ -453,34 +513,144 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with Inhaltholer<Gemein
     final platz = r.gruppe.platzJetzt;
     final k = r.kapitel;
     final drin = platz == GruppenPlatz.drin;
+    String? name(String? id) =>
+        _geschichte?.kapitel.where((x) => x.id == id).firstOrNull?.titel ??
+        _vorladungen.where((v) => id != null && v.akte == RundenKapitel.gerichtAus(id)).firstOrNull?.titel ??
+        [..._folgen, ?_kurz].where((f) => RundenKapitel.sendungId(f.nr) == id).firstOrNull?.titel.text ??
+        Partyspiel.von(id)?.titel(l);
+    final wirt = r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName;
+    // Bis der Gastgeber aufschlägt, steht hier, was er in der Hand hat.
+    final gleich = drin && k?.id != r.vorhaben ? name(r.vorhaben) : null, spiel = drin ? _spielHier(r) : Partyspiel.von(widget.ziel);
     final (titel, text) = switch (platz) {
       GruppenPlatz.klopft => (l.gemeinsam_klopft, l.gemeinsam_klopft_text),
       GruppenPlatz.wartet => (l.gemeinsam_wartet, l.gemeinsam_wartet_text),
       GruppenPlatz.abgelehnt => (l.gemeinsam_titel, l.gemeinsam_abgelehnt),
       GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
-      GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName)),
+      GruppenPlatz.drin when gleich != null => (gleich, l.treff_gleich(wirt, spiel?.unter(l) ?? '').trim()),
+      GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(wirt)),
     };
-    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ??
-        _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ??
-        [..._folgen, ?_kurz].where((f) => RundenKapitel.sendungId(f.nr) == k?.id).firstOrNull?.titel.text ??
-        Partyspiel.von(k?.id)?.titel(l) ??
-        '';
     return NachtSeite(
-      figur: Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
-      marke: r.codeSchoen,
+      figur: spiel != null ? Spielmotiv(spiel) : Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
+      hoehe: spiel == null ? 0.4 : 0.32,
+      // Am PC steht das Plakat unter dem Titel, damit die Wunschtafel den Platz daneben bekommt.
+      figurAmPc: spiel == null,
+      linkeSpalte: spiel != null && MRahmen.doppelseite(context) ? AspectRatio(aspectRatio: 1.35, child: Image.asset(spiel.motiv, fit: BoxFit.contain)) : null,
+      marke: gleich != null ? l.treff_marke : r.codeSchoen,
       titel: titel,
       untertitel: text,
       aktionen: [
         MKnopf(text: drin ? l.gemeinsam_verlassen : l.common_back, art: MKnopfArt.leise, onPressed: _verlassen),
-        if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(wohin), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.rundeIn(k.id))),
+        if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(name(k.id) ?? ''), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.rundeIn(k.id))),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (!r.verbunden) _hinweis(context, l.online_fehler_relay),
           if (platz == GruppenPlatz.klopft || platz == GruppenPlatz.wartet) LinearProgressIndicator(color: MFarben.von(context).akzent, backgroundColor: MFarben.von(context).flaeche),
-          if (drin) ...[Text(l.gemeinsam_runde, style: s.marke), const SizedBox(height: MMass.s12), _leute(context, r), const SizedBox(height: MMass.s24), const Align(alignment: Alignment.centerLeft, child: MusikHierKnopf())],
+          if (drin) ...[Text(l.gemeinsam_runde, style: s.marke), const SizedBox(height: MMass.s12), _leute(context, r), const SizedBox(height: MMass.s32), ..._wunschzettel(context, r), const SizedBox(height: MMass.s24), const Align(alignment: Alignment.centerLeft, child: MusikHierKnopf())],
         ],
+      ),
+    );
+  }
+}
+
+/// Die Partyspiele als kleine Plakate. Auf jedem stehen die, die es spielen möchten.
+class Wunschtafel extends StatelessWidget {
+  const Wunschtafel({super.key, required this.spiele, required this.leute, required this.da, this.meins, required this.onTap});
+  final List<Partyspiel> spiele;
+
+  /// Wer sich was wünscht: Aussehen, Farbnummer und Name.
+  final Map<String, List<(LookDef, int, String)>> leute;
+
+  /// So viele sitzen gerade am Tisch.
+  final int da;
+
+  /// Der eigene Wunsch.
+  final String? meins;
+  final void Function(Partyspiel p) onTap;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, platz) {
+          final breit = MRahmen.doppelseite(context);
+          final spalten = (platz.maxWidth / (breit ? 160 : 104)).floor().clamp(2, 5);
+          final b = (platz.maxWidth - (spalten - 1) * MMass.s8) / spalten;
+          return Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [for (final p in spiele) SizedBox(width: b, child: AkteThema(akte: p.akte, child: Builder(builder: (context) => _karte(context, p, b))))]);
+        },
+      );
+
+  Widget _karte(BuildContext context, Partyspiel p, double b) {
+    final l = L.of(context), f = MFarben.von(context), s = MSchrift.von(context);
+    final wer = leute[p.id] ?? const [], an = meins == p.id;
+    final passt = da <= RundenKapitel.plaetze(p.id), fehlen = p.ab - da;
+    final hinweis = !passt ? l.treff_bis(RundenKapitel.plaetze(p.id)) : (fehlen > 0 ? l.treff_ab(p.ab) : null);
+    final gesicht = b * 0.24;
+    return Semantics(
+      button: true,
+      selected: an,
+      label: [p.titel(l), ?hinweis, for (final w in wer) w.$3].join(', '),
+      excludeSemantics: true,
+      child: Material(
+        color: an ? f.flaecheHoch : f.flaeche,
+        shape: RoundedRectangleBorder(side: BorderSide(color: an ? f.papier : f.linie, width: an ? 3 : 1)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: ValueKey('wunsch-${p.id}'),
+          onTap: () => onTap(p),
+          child: Opacity(
+            opacity: passt ? 1 : 0.45,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(padding: const EdgeInsets.fromLTRB(6, 8, 6, 0), child: SizedBox(height: b * 0.52, child: Image.asset(p.motiv, cacheWidth: (b * 2.5).round(), fit: BoxFit.contain))),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 6, 6, 2),
+                  child: SizedBox(height: b * 0.17, child: FittedBox(fit: BoxFit.scaleDown, child: Text(p.titel(l), maxLines: 1, style: s.marke.copyWith(color: f.papier, fontSize: b * 0.15)))),
+                ),
+                SizedBox(
+                  height: gesicht + 8,
+                  child: wer.isEmpty
+                      ? Center(child: FittedBox(fit: BoxFit.scaleDown, child: Text(hinweis ?? '', style: s.leise.copyWith(fontSize: 14, height: 1))))
+                      : FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
+                            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                              for (final (look, farbe, name) in wer) Padding(padding: const EdgeInsets.symmetric(horizontal: 1.5), child: TweenAnimationBuilder<double>(
+                                key: ValueKey('wer-$name-$farbe'),
+                                tween: Tween(begin: 0, end: 1),
+                                duration: const Duration(milliseconds: 380),
+                                curve: Curves.easeOutBack,
+                                builder: (context, t, child) => Transform.scale(scale: t, child: child),
+                                child: RundenBild(look: look, farbe: farbe, groesse: gesicht),
+                              )),
+                            ]),
+                          ),
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Das Plakatmotiv eines Partyspiels über dem Titel. Am PC steht es neben dem Inhalt.
+class Spielmotiv extends StatelessWidget {
+  const Spielmotiv(this.spiel, {super.key});
+  final Partyspiel spiel;
+
+  @override
+  Widget build(BuildContext context) {
+    final breit = MRahmen.doppelseite(context);
+    return Align(
+      alignment: Alignment.topCenter,
+      child: FractionallySizedBox(
+        // Darunter beginnt der Titel, und nach unten läuft das Bild ins Dunkel aus.
+        heightFactor: breit ? 0.78 : 0.73,
+        child: Padding(padding: EdgeInsets.fromLTRB(16, breit ? 0 : 16, 16, 0), child: Image.asset(spiel.motiv, fit: BoxFit.contain, alignment: breit ? Alignment.bottomCenter : Alignment.center)),
       ),
     );
   }

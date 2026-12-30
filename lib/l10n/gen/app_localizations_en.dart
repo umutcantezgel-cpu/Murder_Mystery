@@ -25856,6 +25856,34 @@ class LEn extends L {
   }
 
   @override
+  String get treff_marke => 'About to start';
+
+  @override
+  String treff_gleich(String name, String text) {
+    return '$name is about to open this one. $text';
+  }
+
+  @override
+  String get treff_lust => 'What do you fancy?';
+
+  @override
+  String get treff_lust_text =>
+      'Tap whatever you would like to play. The others can see it.';
+
+  @override
+  String get treff_wuensche => 'The others would like';
+
+  @override
+  String treff_ab(int n) {
+    return '$n people or more';
+  }
+
+  @override
+  String treff_bis(int n) {
+    return 'up to $n people';
+  }
+
+  @override
   String get ankunft_g13_leuchten => 'Shine the torch';
 
   @override
