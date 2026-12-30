@@ -1248,6 +1248,23 @@ const mitschriftSzene = <String, Object?>{
   ],
 };
 
+const verteilenSzene = <String, Object?>{
+  'handgriff': 'verteilen',
+  'id': 'verteilen',
+  'titel': 'Wem gehört das?',
+  'leute': [
+    {'wer': 'marlies', 'name': 'Marlies', 'vor': 'Ich lasse nie etwas liegen.', 'dank': 'Ach, da ist sie.'},
+    {'wer': 'enzo', 'name': 'Enzo', 'dank': 'Mein Löffel!', 'nein': 'Das kann man nicht essen.'},
+    {'wer': 'kubin', 'name': 'Herr Kubin', 'dank': 'Den habe ich gesucht.'},
+    {'wer': 'hedda', 'name': 'Hedda', 'vor': 'Ich habe nichts abgegeben.', 'dank': 'Ich? Ich habe alles bei mir.', 'nein': 'Nein, danke.'},
+  ],
+  'dinge': [
+    {'bild': 'apothekertasche', 'name': 'Eine braune Tasche', 'text': 'Ein Kochlöffel und eine Serviette.', 'drin': ['kochloeffel', 'tuch'], 'wem': 'enzo'},
+    {'bild': 'ledermappe', 'name': 'Eine schwarze Mappe', 'text': 'Lauter Durchschläge.', 'drin': ['papiere'], 'wem': 'marlies'},
+    {'bild': 'eimer', 'name': 'Ein Eimer', 'haube': true, 'text': 'Darunter klappert Werkzeug.', 'drin': ['schraubenzieher', 'schraube'], 'wem': 'kubin'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

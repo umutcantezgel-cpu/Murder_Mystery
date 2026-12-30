@@ -17801,6 +17801,23 @@ class LDe extends L {
   String get handgriff_mitschrift_falsch => 'Der klingt anders.';
 
   @override
+  String get handgriff_verteilen_auftrag => 'Gib jedem, was ihm gehört.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Antippen zum Hineinsehen, hinziehen zum Geben. Fragen darf man auch.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'Das gehört jemand anderem.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Wer steht noch mit leeren Händen da?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Da ist schon etwas in der Hand.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

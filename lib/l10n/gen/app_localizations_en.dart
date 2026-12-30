@@ -17742,6 +17742,23 @@ class LEn extends L {
   String get handgriff_mitschrift_falsch => 'That one sounds different.';
 
   @override
+  String get handgriff_verteilen_auftrag => 'Give everyone what is theirs.';
+
+  @override
+  String get handgriff_verteilen_hilfe =>
+      'Tap to look inside, drag to hand over. You can ask people, too.';
+
+  @override
+  String get handgriff_verteilen_falsch => 'That belongs to somebody else.';
+
+  @override
+  String get handgriff_verteilen_frage =>
+      'Who is still standing there empty-handed?';
+
+  @override
+  String get handgriff_verteilen_hat => 'Those hands are already full.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 

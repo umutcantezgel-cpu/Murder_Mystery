@@ -136,6 +136,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn das Häufchen gezählt ist
         if zeichen == '!' and teil.typ == 'ding' and any(w == 'handgriff' and 'faust' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
+        if zeichen in '!?' and teil.typ == 'person' and any(w == 'handgriff' and 'verteilen' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn er das Falsche bekommt, und was er von sich erzählt
         if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
         if zeichen == '!' and teil.typ == 'bild' and any(w == 'handgriff' and 'comic' in t for _, w, t in b.texte):
@@ -832,6 +834,36 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'frage', 'falsch', 'person', 'ding') and szene['handgriff'] == 'verteilen':
+            # `+person leyla` mit `# ` (Name), darunter, was sie sagt, wenn sie ihres bekommt; `? ` davor: was sie von sich erzählt, `! `: wenn es das Falsche ist.
+            # `+person niemand stuhl=ja` ist ein leerer Platz. `+ding bild=rucksack wem=tugba drin=zettel,klebeband` mit `# ` (Name), darunter, was man darin sieht;
+            # haube=ja: unter einer silbernen Haube; farbe=2F7F86.
+            if t.typ == 'person':
+                p = {'wer': t.id, 'name': titel(t)}
+                if zeilen:
+                    p['dank'] = zusammen(d, zeilen)
+                for zeichen, feld in (('?', 'vor'), ('!', 'nein')):
+                    if t.worte_text(zeichen):
+                        p[feld] = zusammen(d, t.worte_text(zeichen))
+                if t.werte.get('stuhl') == 'ja':
+                    p['stuhl'] = True
+                if aus := {k: t.werte[k] for k in ('coat', 'hair', 'skin', 'hat', 'build', 'outfit', 'gender', 'headColor') if k in t.werte}:
+                    p['look'] = aus
+                szene.setdefault('leute', []).append(p)
+            elif t.typ == 'ding':
+                g = {'bild': t.werte['bild'], 'wem': t.werte['wem'], 'name': titel(t)}
+                if zeilen:
+                    g['text'] = zusammen(d, zeilen)
+                if 'drin' in t.werte:
+                    g['drin'] = t.werte['drin'].split(',')
+                if 'farbe' in t.werte:
+                    g['farbe'] = t.werte['farbe']
+                if t.werte.get('haube') == 'ja':
+                    g['haube'] = True
+                szene.setdefault('dinge', []).append(g)
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1481,6 +1513,10 @@ def handgriff(d, b, felder, kapitel):
         raise Fehler(f'Zeile {b.nr}: `zwilling` braucht `+farbe`, ein bis drei `+regler` und unter den `+handy` genau eines mit richtig=ja')
     if szene['handgriff'] == 'mitschrift' and (not szene.get('folge') or szene['folge'][0] <= 0 or not szene.get('blaetter') or not szene.get('ziele') or any(z['blatt'] >= len(szene['blaetter']) for z in szene['ziele'])):
         raise Fehler(f'Zeile {b.nr}: `mitschrift` braucht `$ folge: [9.4, -3.6, 5]` (zuerst Klang), mindestens ein `+blatt` und je gesuchter Stelle ein `+ziel`')
+    if szene['handgriff'] == 'verteilen':
+        wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
+        if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
+            raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

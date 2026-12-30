@@ -1030,6 +1030,24 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `verteilen`: wem gehört das?
+
+Oben stehen die Leute hinter einem Brett mit ihren Namen, unten liegen die Sachen. Wer eine antippt, sieht hinein (oder hebt die silberne Haube), wer jemanden antippt,
+hört, was er von sich erzählt. Dann zieht man jedes Ding zu dem Menschen, dem es gehört. Alle sehen hin, wenn etwas vom Tisch genommen wird, und wer gemeint sein
+könnte, streckt die Hand aus. Beim ersten Hineinsehen macht die richtige Person einen Augenblick lang große Augen. Liegt für jemanden nichts da, muss man am Ende auf
+ihn zeigen. Regeln: `verteilen_spiel.dart`, Bild: `bild/verteilen.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `leute` | zwei bis acht: `wer`, `name`, `dank` (wenn die Sache da ist), `vor` (was jemand von sich erzählt), `nein` (wenn es die falsche ist), dazu `look`, wenn die Figur im Kapitel nicht vorkommt |
+| `stuhl` | an diesem Platz sitzt niemand, da steht nur ein Stuhl |
+| `dinge` | zwei bis acht: `bild` (Fundstück), `wem`, `name` (von außen), `text` (was man darin sieht), `drin` (bis zu drei Fundstücke, die dann herausschauen), `farbe`, `haube` |
+| `ort` | `gewoelbe`, `tapete`, `holz`, `nacht`, `zelt` oder `halle`; dazu `wand` und `tisch` als Farbe, `tuch`: ein Tischtuch statt Holz |
+| `anfang`, `falsch` | was zuerst dasteht, und was bei der falschen Person dasteht, wenn sie selbst nichts sagt |
+| `frage` | wenn alles verteilt ist und jemand leer ausgeht. Was diese Person dann sagt, steht in ihrem `dank` |
+
+Höchstens eine Person darf leer ausgehen. Eine kann auch mehrere Dinge bekommen.
+
 ## `mitschrift`: was ist da drüben los?
 
 Man hält den Stift gedrückt, solange etwas zu hören ist, und lässt los, wenn es still wird. Der Strich läuft von selbst über den Zettel und zittert so laut, wie es
