@@ -283,14 +283,14 @@ class _KastanienState extends HandgriffZustand<Kastanien> {
     switch (was) {
       case Kastaniending.stellt:
         Haptics.selection();
-        _klinge('hand_kiste', 0.35, 1.5, 260);
+        _klinge('hand_kastanie', 0.7, 1, 260);
         if (s.figuren.every((f) => f.versucht.isEmpty)) melde(_wie(s.saetze.first.probe));
       case Kastaniending.los:
         Haptics.selection();
         _schritte = 0.5;
         switch (s.probe!) {
           case Kastanienprobe.kopf:
-            _klinge(s.da!.art.kopf == 'ein' ? 'rasten' : 'hand_kiste', 0.4, 1.6, 60);
+            _klinge(s.da!.art.kopf == 'ein' ? 'hand_streichholzbein' : 'hand_kastanie', 0.8, 1.1, 60);
           case Kastanienprobe.kippen:
             _klinge('hand_tuch', 0.3, 1.5);
           case Kastanienprobe.licht:
@@ -309,7 +309,7 @@ class _KastanienState extends HandgriffZustand<Kastanien> {
         }
       case Kastaniending.landet:
         Haptics.light();
-        _klinge('hand_kiste', 0.5, 1.2);
+        _klinge('hand_kastanie', 0.8, 0.9);
         return;
       case Kastaniending.liegt:
         melde(l.handgriff_kastanien_umdrehen);
@@ -384,7 +384,7 @@ class _KastanienState extends HandgriffZustand<Kastanien> {
           'flink' => 5,
           _ => 2.4,
         };
-        if (_schritte.floor() > vorher.floor()) _klinge('rasten', 0.2, 1.7 + 0.2 * (_schritte.floor() % 2));
+        if (_schritte.floor() > vorher.floor()) _klinge('hand_streichholzbein', 0.6, 1 + 0.12 * (_schritte.floor() % 2));
       }
     }
     // Die Laterne geht dorthin, wo sie gebraucht wird, und wieder zurück.

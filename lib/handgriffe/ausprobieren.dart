@@ -220,8 +220,8 @@ class _AusprobierenState extends HandgriffZustand<Ausprobieren> {
     _klinge(switch (ding) {
       'tasse' => 'regung_geschirr',
       'dochtschere' => 'ding_schnitt',
-      'pilz' => 'ding_poch',
-      'weiter' => 'knarz',
+      'pilz' => 'hand_kastanie',
+      'weiter' => 'hand_knarz',
       'knecht' => 'scheppern',
       'rohr' => 'tisch_blech',
       'kratzer' => 'hand_kratzen',
@@ -234,24 +234,24 @@ class _AusprobierenState extends HandgriffZustand<Ausprobieren> {
   void _gelingt(Notlage n) {
     switch (n) {
       case Notlage.tee:
-        _klinge('eigen_seufzt', 0.4);
+        _klinge('hand_schluerf', 0.7);
       case Notlage.kerze:
         _klinge('ding_schnitt', 0.5);
       case Notlage.socke:
         _klinge('regung_stoff', 0.4);
         _klinge('nadel', 0.3, 1, 500);
       case Notlage.handschuh:
-        _klinge('knarz', 0.35, 1.2);
+        _klinge('hand_knarz', 0.6);
         _klinge('regung_stoff', 0.35, 1, 700);
       case Notlage.stiefel:
-        _klinge('hand_platsch', 0.4, 0.8);
-        _klinge('ding_poch', 0.4, 0.8, 200);
+        _klinge('hand_stiefelaus', 0.8);
       case Notlage.ohr:
         _klinge('kino_staunt', 0.35);
       case Notlage.ruecken:
-        _klinge('eigen_seufzt', 0.45, 0.8);
+        _klinge('hand_kratzen', 0.5);
+        _klinge('eigen_seufzt', 0.45, 0.8, 350);
       case Notlage.nuss:
-        _klinge('tisch_sellerie', 0.5);
+        _klinge('hand_nuss', 0.9);
     }
   }
 

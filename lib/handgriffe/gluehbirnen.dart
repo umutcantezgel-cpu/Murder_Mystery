@@ -133,7 +133,7 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
     if (w < 0 && (_viertel -= w) > math.pi / 2) {
       _viertel = 0;
       Haptics.selection();
-      Klang.instanz.spiele('rasten', laut: 0.28, tonhoehe: 0.8 + 0.05 * i, streuung: 0.06, spuerbar: false);
+      Klang.instanz.spiele('hand_birnedreht', laut: 0.7, tonhoehe: 0.9 + 0.012 * i, streuung: 0.05, spuerbar: false);
     }
   }
 
@@ -141,7 +141,7 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
     if (_hand == i) _hand = null;
     _schaut.value = null;
     Haptics.medium();
-    Klang.instanz.spiele('schalter', laut: 0.5, tonhoehe: 1.1);
+    Klang.instanz.spiele('hand_birneraus', laut: 0.8, tonhoehe: 0.94 + 0.01 * i);
     if (_spiel.alle) melde(null);
     setState(() {});
     lebe();
@@ -167,7 +167,7 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
     _schaut.value = null;
     if (kurz && i != null && !zeigerSichtbar) {
       _spiel.stosse(i);
-      Klang.instanz.spiele('rasten', laut: 0.28, spuerbar: false);
+      Klang.instanz.spiele('hand_birnedreht', laut: 0.6, spuerbar: false);
       lebe();
     }
   }

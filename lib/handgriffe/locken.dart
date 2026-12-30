@@ -202,7 +202,7 @@ class _LockenState extends AufgabeZustand<Locken> {
     }
     _tut = _Tun.frisst;
     _uhr = 0;
-    Klang.instanz.spiele('blatt', laut: 0.4);
+    Klang.instanz.spiele('hand_schmatzt', laut: 0.8);
     Haptics.light();
     merke();
   }
@@ -223,13 +223,13 @@ class _LockenState extends AufgabeZustand<Locken> {
     if (_tut != _Tun.sitzt) return melde(l.handgriff_locken_eilt(_name), sekunden: 3);
     if (_spiel.liegt.contains(f)) {
       setState(() => _spiel.nimm(f));
-      Klang.instanz.spiele('blatt', laut: 0.4);
+      Klang.instanz.spiele('hand_loewenzahn', laut: 0.6, tonhoehe: 1.15);
       melde(null);
       return merke();
     }
     if (!_spiel.darf(f)) return;
     setState(() => _spiel.lege(f));
-    Klang.instanz.spiele('blatt', laut: 0.6);
+    Klang.instanz.spiele('hand_loewenzahn', laut: 0.9);
     Haptics.medium();
     melde(_spiel.lockt == null ? l.handgriff_locken_blind(_tier, _name) : null);
     merke();
