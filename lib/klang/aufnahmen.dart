@@ -101,6 +101,10 @@ class Aufnahmen {
   String? vorhanden(String akte, String kennung) =>
       _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? _wennDa(_pfad(akte, kennung)) : null;
 
+  /// Holt diese Bausteine vor allen anderen, falls sie noch nicht auf dem Gerät liegen.
+  void zuerst(String akte, Iterable<String> kennungen) =>
+      bald?.call([for (final k in kennungen) if (_verzeichnis[_platz(akte)]?.containsKey(k) ?? false) _pfad(akte, k)]);
+
   /// Sprachen der [ansage]n.
   static const ansageSprachen = {'de', 'en'};
 

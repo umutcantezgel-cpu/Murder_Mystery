@@ -97,7 +97,8 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 ## Stimmen, die Handys nachladen
 Ab 200 MB fragen beide Läden bei mobilen Daten nach, ab 500 MB nimmt Google Play das Basismodul nicht mehr an
 ([Google](https://support.google.com/googleplay/android-developer/answer/9859372), nachgelesen am 25.12.2026). Die Stimmen
-der langen Geschichte bleiben deshalb aus der Handy-App heraus: Beim Öffnen eines Kapitels holt sie die App aus dem Netz
+der langen Geschichte, von vier Akten (Nachtexpress, Sendeschluss, Abendfrieden, Siegel), der Tagesfälle und alle
+englischen bleiben deshalb aus der Handy-App heraus: Beim Öffnen holt sie die App aus dem Netz
 (`lib/geraet/stimmlager.dart`), von der eigenen Ablage oder, solange keine eingetragen ist, von der Web-Fassung.
 - **Neues Kapitel:** seine Ordner in `pubspec.yaml` mit `platforms: [web, windows, linux, macos]` eintragen, dann
   `python3 tool/stimmen/liste.py`. Nach jeder neuen Aufnahme wieder, ein Test erinnert daran.

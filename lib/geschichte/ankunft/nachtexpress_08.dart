@@ -36,7 +36,7 @@ class AnkunftErFaehrt extends Ankunftsbild {
     Augenblick(zeile: 2, nach: 1.6, schnitt: true, tat: Tat.tippen((l) => l.ankunft_n8_zuklappen, Icons.luggage_outlined, mal: 3, ab: 1, pause: 0.7, klang: (_) => Klang.instanz.spiele('ding_koffer', laut: 0.8))),
     Augenblick(zeile: 3, nach: 2.6, schnitt: true, tat: Tat.halten((l) => l.ankunft_n8_niesen, Icons.sick_outlined, dauer: 3.2, ab: 3, klang: (n) {
       if (n == 8 || n == 18) Klang.instanz.spiele('eigen_schnief', varianten: 2, laut: 0.7);
-      if (n == 24) Klang.instanz.einmal('szene_niesen', laut: 0.9);
+      if (n == 20) Klang.instanz.einmal('szene_niesen', laut: 0.9);
     })),
   ];
 

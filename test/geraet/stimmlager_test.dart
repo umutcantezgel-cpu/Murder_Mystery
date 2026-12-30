@@ -264,6 +264,25 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
+  test('Vom Tagesfall kommt nur der Fall, der aufliegt', () async {
+    final faelle = {for (final d in ['mantel.ogg', 'mantel-0.ogg', 'mantel-tipp.ogg', 'mantel-loesung.ogg', 'alter-atlas.ogg', 'alter-atlas-0.ogg', 'alter-0.ogg']) 'tagesfall/$d': _ton(d)};
+    final s = Stimmlager(platz: ablage, aktiv: true, holen: (a) async {
+      final kurz = a.path.substring('/assets/$wurzel'.length);
+      geholt.add(kurz);
+      return faelle[kurz];
+    });
+    await s.laden(liste: _liste(faelle));
+    expect(s.da('${wurzel}tagesfall/mantel.ogg'), isFalse);
+    expect(s.da('${wurzel}tagesfall/mantel-0.ogg'), isFalse);
+    await pumpEventQueue();
+    expect(geholt, ['tagesfall/mantel.ogg', 'tagesfall/mantel-0.ogg', 'tagesfall/mantel-tipp.ogg', 'tagesfall/mantel-loesung.ogg']);
+    expect(s.da('${wurzel}tagesfall/mantel-tipp.ogg'), isTrue);
+    geholt.clear();
+    expect(s.da('${wurzel}tagesfall/alter-atlas-0.ogg'), isFalse);
+    await pumpEventQueue();
+    expect(geholt, ['tagesfall/alter-atlas.ogg', 'tagesfall/alter-atlas-0.ogg']);
+  });
+
   test('Aus dem Klangordner kommt nur, was gebraucht wird, und wer wartet, bekommt Bescheid', () async {
     final mitKlang = {..._web, for (final d in ['atmo_hafen.ogg', 'atmo_dach.ogg', 'szene_funk.ogg']) 'schauplatz/$d': _ton(d)};
     final s = Stimmlager(platz: ablage, aktiv: true, holen: (a) async {
