@@ -133,7 +133,7 @@ class Vorrat {
     _spielraum = ms;
   }
 
-  static const beimGehen = 12.0, imStehen = 36.0;
+  static const beimGehen = 12.0, imStehen = 60.0;
 
   /// Meldet niemand, wann ein Bild fertig ist (Tests ohne Fenster), zählt jedes sofort.
   bool ohneMeldung = false;
@@ -165,7 +165,8 @@ class Vorrat {
       final passt = kosten / mehr * _spielraum;
       kraft = (kraft + (passt - kraft) * (passt < kraft ? 0.5 : 0.25)).clamp(1000.0, _hoechstens);
     } else if (voll) {
-      kraft = math.min(_hoechstens, kraft * 1.5);
+      // Beim Gehen schwankt die Zeit eines Bildes. Wer sich da schnell steigert, malt bald viel zu viel auf einmal.
+      kraft = math.min(_hoechstens, kraft * (_spielraum > beimGehen ? 1.5 : 1.15));
     }
   }
 

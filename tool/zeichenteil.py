@@ -17,7 +17,7 @@ kaputtgehen. [sperren] ersetzt SkSemaphore::wait und SkSemaphore::signal durch e
 
 Drittens hebt Skia fertige Bilder nur bis 256 MB auf. Was darüber hinausgeht, wirft es weg und malt es beim nächsten Blick
 auf einmal neu: Beim Gang durch die Altstadt stand das Bild deshalb immer wieder bis zu zwei Sekunden. [bildspeicher] hebt
-die Grenze auf 512 MB. Belegt wird nur, was ein Ort braucht. Flutters eigener Weg dahin („Skia.setResourceCacheMaxBytes“)
+die Grenze auf 768 MB: In voller Schärfe braucht die Altstadt auf einem großen Bildschirm rund 600. Belegt wird nur, was ein Ort braucht. Flutters eigener Weg dahin („Skia.setResourceCacheMaxBytes“)
 taugt hier nicht: Er greift aus dem Hauptfaden in den Speicher des Zeichenfadens und stürzt bei jeder neuen Zeichenfläche ab.
 """
 import pathlib
@@ -96,11 +96,11 @@ def sperren(wasm: bytes) -> tuple[bytes, dict[str, int]]:
 
 # In GrDirectContext::init(): fBudgetedBytes = 0, dann fMaxBytes = 256 MB.
 _GRENZE = bytes.fromhex('420037024c' '2001' '41808080')
-_GRENZE_ALT, _GRENZE_NEU = _GRENZE + bytes.fromhex('8001' '360248'), _GRENZE + bytes.fromhex('8002' '360248')
+_GRENZE_ALT, _GRENZE_NEU = _GRENZE + bytes.fromhex('8001' '360248'), _GRENZE + bytes.fromhex('8003' '360248')
 
 
 def bildspeicher(wasm: bytes) -> tuple[bytes, int]:
-    """Verdoppelt die Grenze. Dazu, wie oft die Stelle gefunden wurde (−1: schon geändert)."""
+    """Verdreifacht die Grenze. Dazu, wie oft die Stelle gefunden wurde (−1: schon geändert)."""
     if _GRENZE_NEU in wasm:
         return wasm, -1
     return wasm.replace(_GRENZE_ALT, _GRENZE_NEU), wasm.count(_GRENZE_ALT)
@@ -139,7 +139,7 @@ def main() -> int:
         neu, zahl = bildspeicher(neu)
         if zahl == 1:
             datei.write_bytes(neu)
-            print(f'{name}: 512 MB für fertige Bilder')
+            print(f'{name}: 768 MB für fertige Bilder')
         elif zahl != -1:
             print(f'{name}: Grenze für Bilder {zahl}-mal gefunden, erwartet einmal. Nach einem Flutter-Wechsel neu suchen (GrDirectContext::init).', file=sys.stderr)
             return 1

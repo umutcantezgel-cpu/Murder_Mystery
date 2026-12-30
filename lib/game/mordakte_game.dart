@@ -4192,6 +4192,7 @@ class MordakteGame extends Game with KeyboardEvents {
       for (final f in _schatten) {
         if (nurRuhe && !f.ruht) continue;
         for (final w in f.wuerfe) {
+          if (Schonung.an && !wurfFelder(f.x, f.y, w, f.breite).any(cull.overlaps)) continue;
           figurSchatten(c, f.x, f.y, w, f.breite);
         }
       }
