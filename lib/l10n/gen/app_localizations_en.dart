@@ -19189,6 +19189,181 @@ class LEn extends L {
       'Play the piano for twenty-five films of leftovers.';
 
   @override
+  String get abzeichen_nachtwache => 'Ten Nights Unseen';
+
+  @override
+  String get abzeichen_nachtwache_text => 'Finish ten night missions.';
+
+  @override
+  String get abzeichen_meisterdieb => 'Burglar with a Badge';
+
+  @override
+  String get abzeichen_meisterdieb_text =>
+      'Earn all three stars in twelve night missions.';
+
+  @override
+  String get abzeichen_schatten => 'Three Steps Behind';
+
+  @override
+  String get abzeichen_schatten_text => 'Finish all ten tailing jobs.';
+
+  @override
+  String get abzeichen_gefallen => 'One Good Turn';
+
+  @override
+  String get abzeichen_gefallen_text =>
+      'Do twenty favours for the people of the old town.';
+
+  @override
+  String get abzeichen_album => 'Say Cheese';
+
+  @override
+  String get abzeichen_album_text => 'Put forty pictures in your town album.';
+
+  @override
+  String get abzeichen_magnet => 'Getting to the Bottom of It';
+
+  @override
+  String get abzeichen_magnet_text =>
+      'Pull twenty-five different finds out of the canal.';
+
+  @override
+  String get abzeichen_matt => 'Checkmate';
+
+  @override
+  String get abzeichen_matt_text => 'Win a game of chess in the old town.';
+
+  @override
+  String get abzeichen_tagesfall => 'A Case a Day';
+
+  @override
+  String get abzeichen_tagesfall_text => 'Solve fifteen cases of the day.';
+
+  @override
+  String get abzeichen_portier => 'Yes or No?';
+
+  @override
+  String get abzeichen_portier_text =>
+      'Solve twelve stories at the Hotel Peculiar.';
+
+  @override
+  String get abzeichen_schluessel => 'Every Key on Its Hook';
+
+  @override
+  String get abzeichen_schluessel_text =>
+      'Solve all forty-eight stories at the Hotel Peculiar.';
+
+  @override
+  String get abzeichen_ankunft => 'Land Ahoy';
+
+  @override
+  String get abzeichen_ankunft_text =>
+      'Bring the Cormorant safely into port once.';
+
+  @override
+  String get abzeichen_kartei => 'No Ticket';
+
+  @override
+  String get abzeichen_kartei_text => 'Catch twenty-five different stowaways.';
+
+  @override
+  String get abzeichen_orkan => 'Force Twelve';
+
+  @override
+  String get abzeichen_orkan_text => 'Reach port in a force twelve wind.';
+
+  @override
+  String get abzeichen_gelogen => 'Lying Through Your Teeth';
+
+  @override
+  String get abzeichen_gelogen_text =>
+      'Play “The False Alibi” to the end five times.';
+
+  @override
+  String get abzeichen_zug => 'I Know That Face';
+
+  @override
+  String get abzeichen_zug_text =>
+      'Describe the face from the train of the day on seven days.';
+
+  @override
+  String get abzeichen_vorhang => 'Curtain Up';
+
+  @override
+  String get abzeichen_vorhang_text =>
+      'Take five variety nights all the way to the final applause.';
+
+  @override
+  String get abzeichen_schlagzeile => 'Headline';
+
+  @override
+  String get abzeichen_schlagzeile_text =>
+      'Get five rumours onto the front page.';
+
+  @override
+  String get abzeichen_stirn => 'Stuck to Your Forehead';
+
+  @override
+  String get abzeichen_stirn_text => 'Play “Wanted!” to the end ten times.';
+
+  @override
+  String get abzeichen_grubenlicht => 'The Light Stays On';
+
+  @override
+  String get abzeichen_grubenlicht_text =>
+      'Save three nights in “A Mole in the House”.';
+
+  @override
+  String get abzeichen_hausfriede => 'Peace in the House';
+
+  @override
+  String get abzeichen_hausfriede_text =>
+      'Open all twenty-four cabinets in the House of Unruh.';
+
+  @override
+  String get abzeichen_briefpaar => 'Two Halves, One Letter';
+
+  @override
+  String get abzeichen_briefpaar_text =>
+      'Read both halves of every letter in the House of Unruh.';
+
+  @override
+  String get abzeichen_regal => 'Right Across the Shelf';
+
+  @override
+  String get abzeichen_regal_text =>
+      'Play each of the eight table games at least once.';
+
+  @override
+  String get abzeichen_stammplatz => 'Regular Seat';
+
+  @override
+  String get abzeichen_stammplatz_text =>
+      'Enter ten games in the Regulars’ book.';
+
+  @override
+  String get abzeichen_hinterzimmer => 'The Back Room Is Full';
+
+  @override
+  String get abzeichen_hinterzimmer_text =>
+      'Complete all twenty-four of the Regulars’ goals.';
+
+  @override
+  String get abzeichen_gruppe_geschichte => 'The Long Story';
+
+  @override
+  String get abzeichen_gruppe_stadt => 'Office, Night and Old Town';
+
+  @override
+  String get abzeichen_gruppe_knobeln => 'To Puzzle Over';
+
+  @override
+  String get abzeichen_gruppe_ton => 'Sound and Film';
+
+  @override
+  String get abzeichen_gruppe_tisch => 'At the Table';
+
+  @override
   String get hotel_titel => 'Hotel Peculiar';
 
   @override

@@ -30915,6 +30915,324 @@ abstract class L {
   /// **'Spiel zu fünfundzwanzig Restefilmen Klavier.'**
   String get abzeichen_reste_text;
 
+  /// No description provided for @abzeichen_nachtwache.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Nächte unsichtbar'**
+  String get abzeichen_nachtwache;
+
+  /// No description provided for @abzeichen_nachtwache_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring zehn Nachteinsätze zu Ende.'**
+  String get abzeichen_nachtwache_text;
+
+  /// No description provided for @abzeichen_meisterdieb.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieb mit Dienstausweis'**
+  String get abzeichen_meisterdieb;
+
+  /// No description provided for @abzeichen_meisterdieb_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Hol in zwölf Nachteinsätzen alle drei Sterne.'**
+  String get abzeichen_meisterdieb_text;
+
+  /// No description provided for @abzeichen_schatten.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Schritte dahinter'**
+  String get abzeichen_schatten;
+
+  /// No description provided for @abzeichen_schatten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erledige alle zehn Beschattungen.'**
+  String get abzeichen_schatten_text;
+
+  /// No description provided for @abzeichen_gefallen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Hand wäscht die andere'**
+  String get abzeichen_gefallen;
+
+  /// No description provided for @abzeichen_gefallen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tu den Leuten in der Altstadt zwanzig Gefallen.'**
+  String get abzeichen_gefallen_text;
+
+  /// No description provided for @abzeichen_album.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte lächeln'**
+  String get abzeichen_album;
+
+  /// No description provided for @abzeichen_album_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleb vierzig Bilder in dein Stadtalbum.'**
+  String get abzeichen_album_text;
+
+  /// No description provided for @abzeichen_magnet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Sache auf den Grund'**
+  String get abzeichen_magnet;
+
+  /// No description provided for @abzeichen_magnet_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.'**
+  String get abzeichen_magnet_text;
+
+  /// No description provided for @abzeichen_matt.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachmatt'**
+  String get abzeichen_matt;
+
+  /// No description provided for @abzeichen_matt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewinn in der Altstadt eine Partie Schach.'**
+  String get abzeichen_matt_text;
+
+  /// No description provided for @abzeichen_tagesfall.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag ein Fall'**
+  String get abzeichen_tagesfall;
+
+  /// No description provided for @abzeichen_tagesfall_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse fünfzehn Fälle des Tages.'**
+  String get abzeichen_tagesfall_text;
+
+  /// No description provided for @abzeichen_portier.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja oder nein?'**
+  String get abzeichen_portier;
+
+  /// No description provided for @abzeichen_portier_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse zwölf Geschichten im Hotel Sonderbar.'**
+  String get abzeichen_portier_text;
+
+  /// No description provided for @abzeichen_schluessel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Schlüssel am Brett'**
+  String get abzeichen_schluessel;
+
+  /// No description provided for @abzeichen_schluessel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.'**
+  String get abzeichen_schluessel_text;
+
+  /// No description provided for @abzeichen_ankunft.
+  ///
+  /// In de, this message translates to:
+  /// **'Land in Sicht'**
+  String get abzeichen_ankunft;
+
+  /// No description provided for @abzeichen_ankunft_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring die Kormoran einmal heil in den Hafen.'**
+  String get abzeichen_ankunft_text;
+
+  /// No description provided for @abzeichen_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Fahrkarte'**
+  String get abzeichen_kartei;
+
+  /// No description provided for @abzeichen_kartei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwisch fünfundzwanzig verschiedene blinde Passagiere.'**
+  String get abzeichen_kartei_text;
+
+  /// No description provided for @abzeichen_orkan.
+  ///
+  /// In de, this message translates to:
+  /// **'Windstärke zwölf'**
+  String get abzeichen_orkan;
+
+  /// No description provided for @abzeichen_orkan_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Komm bei Windstärke zwölf ans Ziel.'**
+  String get abzeichen_orkan_text;
+
+  /// No description provided for @abzeichen_gelogen.
+  ///
+  /// In de, this message translates to:
+  /// **'Glatt gelogen'**
+  String get abzeichen_gelogen;
+
+  /// No description provided for @abzeichen_gelogen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.'**
+  String get abzeichen_gelogen_text;
+
+  /// No description provided for @abzeichen_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Dich kenn ich doch'**
+  String get abzeichen_zug;
+
+  /// No description provided for @abzeichen_zug_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.'**
+  String get abzeichen_zug_text;
+
+  /// No description provided for @abzeichen_vorhang.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get abzeichen_vorhang;
+
+  /// No description provided for @abzeichen_vorhang_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring fünf bunte Abende bis zum Schlussapplaus.'**
+  String get abzeichen_vorhang_text;
+
+  /// No description provided for @abzeichen_schlagzeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Schlagzeile'**
+  String get abzeichen_schlagzeile;
+
+  /// No description provided for @abzeichen_schlagzeile_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring fünf Gerüchte auf die Titelseite.'**
+  String get abzeichen_schlagzeile_text;
+
+  /// No description provided for @abzeichen_stirn.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel an der Stirn'**
+  String get abzeichen_stirn;
+
+  /// No description provided for @abzeichen_stirn_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel zehnmal „Gesucht!“ bis zum Schluss.'**
+  String get abzeichen_stirn_text;
+
+  /// No description provided for @abzeichen_grubenlicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Licht bleibt an'**
+  String get abzeichen_grubenlicht;
+
+  /// No description provided for @abzeichen_grubenlicht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Rette in „Maulwurf im Haus“ drei Nächte.'**
+  String get abzeichen_grubenlicht_text;
+
+  /// No description provided for @abzeichen_hausfriede.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhe im Haus'**
+  String get abzeichen_hausfriede;
+
+  /// No description provided for @abzeichen_hausfriede_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne alle vierundzwanzig Schränke im Haus Unruh.'**
+  String get abzeichen_hausfriede_text;
+
+  /// No description provided for @abzeichen_briefpaar.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Hälften, ein Brief'**
+  String get abzeichen_briefpaar;
+
+  /// No description provided for @abzeichen_briefpaar_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies im Haus Unruh von allen Briefen beide Hälften.'**
+  String get abzeichen_briefpaar_text;
+
+  /// No description provided for @abzeichen_regal.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal quer durchs Regal'**
+  String get abzeichen_regal;
+
+  /// No description provided for @abzeichen_regal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel jedes der acht Spiele für den Tisch mindestens einmal.'**
+  String get abzeichen_regal_text;
+
+  /// No description provided for @abzeichen_stammplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammplatz'**
+  String get abzeichen_stammplatz;
+
+  /// No description provided for @abzeichen_stammplatz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Trag zehn Spiele ins Buch der Stammrunde ein.'**
+  String get abzeichen_stammplatz_text;
+
+  /// No description provided for @abzeichen_hinterzimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Hinterzimmer ist voll'**
+  String get abzeichen_hinterzimmer;
+
+  /// No description provided for @abzeichen_hinterzimmer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.'**
+  String get abzeichen_hinterzimmer_text;
+
+  /// No description provided for @abzeichen_gruppe_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die lange Geschichte'**
+  String get abzeichen_gruppe_geschichte;
+
+  /// No description provided for @abzeichen_gruppe_stadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Büro, Nacht und Altstadt'**
+  String get abzeichen_gruppe_stadt;
+
+  /// No description provided for @abzeichen_gruppe_knobeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Knobeln'**
+  String get abzeichen_gruppe_knobeln;
+
+  /// No description provided for @abzeichen_gruppe_ton.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton und Film'**
+  String get abzeichen_gruppe_ton;
+
+  /// No description provided for @abzeichen_gruppe_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Spieltisch'**
+  String get abzeichen_gruppe_tisch;
+
   /// No description provided for @hotel_titel.
   ///
   /// In de, this message translates to:

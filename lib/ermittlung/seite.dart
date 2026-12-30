@@ -565,6 +565,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
     if (_stand.siegelHeil) _meta.setzeGeschichte(siegelTat(_k.id));
     _verliehen = verlieheneAbzeichen(_meta, widget.geladen.alle).difference(vorher);
+    _meta.merkeGemeldet(_verliehen.map((a) => a.name));
   }
 
   /// Was dieses Kapitel an Abzeichen gebracht hat.

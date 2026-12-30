@@ -19240,6 +19240,184 @@ class LDe extends L {
       'Spiel zu fünfundzwanzig Restefilmen Klavier.';
 
   @override
+  String get abzeichen_nachtwache => 'Zehn Nächte unsichtbar';
+
+  @override
+  String get abzeichen_nachtwache_text => 'Bring zehn Nachteinsätze zu Ende.';
+
+  @override
+  String get abzeichen_meisterdieb => 'Dieb mit Dienstausweis';
+
+  @override
+  String get abzeichen_meisterdieb_text =>
+      'Hol in zwölf Nachteinsätzen alle drei Sterne.';
+
+  @override
+  String get abzeichen_schatten => 'Drei Schritte dahinter';
+
+  @override
+  String get abzeichen_schatten_text => 'Erledige alle zehn Beschattungen.';
+
+  @override
+  String get abzeichen_gefallen => 'Eine Hand wäscht die andere';
+
+  @override
+  String get abzeichen_gefallen_text =>
+      'Tu den Leuten in der Altstadt zwanzig Gefallen.';
+
+  @override
+  String get abzeichen_album => 'Bitte lächeln';
+
+  @override
+  String get abzeichen_album_text => 'Kleb vierzig Bilder in dein Stadtalbum.';
+
+  @override
+  String get abzeichen_magnet => 'Der Sache auf den Grund';
+
+  @override
+  String get abzeichen_magnet_text =>
+      'Zieh fünfundzwanzig verschiedene Fundstücke aus dem Kanal.';
+
+  @override
+  String get abzeichen_matt => 'Schachmatt';
+
+  @override
+  String get abzeichen_matt_text =>
+      'Gewinn in der Altstadt eine Partie Schach.';
+
+  @override
+  String get abzeichen_tagesfall => 'Jeden Tag ein Fall';
+
+  @override
+  String get abzeichen_tagesfall_text => 'Löse fünfzehn Fälle des Tages.';
+
+  @override
+  String get abzeichen_portier => 'Ja oder nein?';
+
+  @override
+  String get abzeichen_portier_text =>
+      'Löse zwölf Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_schluessel => 'Alle Schlüssel am Brett';
+
+  @override
+  String get abzeichen_schluessel_text =>
+      'Löse alle achtundvierzig Geschichten im Hotel Sonderbar.';
+
+  @override
+  String get abzeichen_ankunft => 'Land in Sicht';
+
+  @override
+  String get abzeichen_ankunft_text =>
+      'Bring die Kormoran einmal heil in den Hafen.';
+
+  @override
+  String get abzeichen_kartei => 'Ohne Fahrkarte';
+
+  @override
+  String get abzeichen_kartei_text =>
+      'Erwisch fünfundzwanzig verschiedene blinde Passagiere.';
+
+  @override
+  String get abzeichen_orkan => 'Windstärke zwölf';
+
+  @override
+  String get abzeichen_orkan_text => 'Komm bei Windstärke zwölf ans Ziel.';
+
+  @override
+  String get abzeichen_gelogen => 'Glatt gelogen';
+
+  @override
+  String get abzeichen_gelogen_text =>
+      'Spiel fünfmal „Das falsche Alibi“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_zug => 'Dich kenn ich doch';
+
+  @override
+  String get abzeichen_zug_text =>
+      'Beschreib an sieben Tagen das Gesicht aus dem Zug des Tages.';
+
+  @override
+  String get abzeichen_vorhang => 'Vorhang auf';
+
+  @override
+  String get abzeichen_vorhang_text =>
+      'Bring fünf bunte Abende bis zum Schlussapplaus.';
+
+  @override
+  String get abzeichen_schlagzeile => 'Schlagzeile';
+
+  @override
+  String get abzeichen_schlagzeile_text =>
+      'Bring fünf Gerüchte auf die Titelseite.';
+
+  @override
+  String get abzeichen_stirn => 'Zettel an der Stirn';
+
+  @override
+  String get abzeichen_stirn_text =>
+      'Spiel zehnmal „Gesucht!“ bis zum Schluss.';
+
+  @override
+  String get abzeichen_grubenlicht => 'Das Licht bleibt an';
+
+  @override
+  String get abzeichen_grubenlicht_text =>
+      'Rette in „Maulwurf im Haus“ drei Nächte.';
+
+  @override
+  String get abzeichen_hausfriede => 'Ruhe im Haus';
+
+  @override
+  String get abzeichen_hausfriede_text =>
+      'Öffne alle vierundzwanzig Schränke im Haus Unruh.';
+
+  @override
+  String get abzeichen_briefpaar => 'Zwei Hälften, ein Brief';
+
+  @override
+  String get abzeichen_briefpaar_text =>
+      'Lies im Haus Unruh von allen Briefen beide Hälften.';
+
+  @override
+  String get abzeichen_regal => 'Einmal quer durchs Regal';
+
+  @override
+  String get abzeichen_regal_text =>
+      'Spiel jedes der acht Spiele für den Tisch mindestens einmal.';
+
+  @override
+  String get abzeichen_stammplatz => 'Stammplatz';
+
+  @override
+  String get abzeichen_stammplatz_text =>
+      'Trag zehn Spiele ins Buch der Stammrunde ein.';
+
+  @override
+  String get abzeichen_hinterzimmer => 'Das Hinterzimmer ist voll';
+
+  @override
+  String get abzeichen_hinterzimmer_text =>
+      'Schaff mit der Stammrunde alle vierundzwanzig Vorhaben.';
+
+  @override
+  String get abzeichen_gruppe_geschichte => 'Die lange Geschichte';
+
+  @override
+  String get abzeichen_gruppe_stadt => 'Büro, Nacht und Altstadt';
+
+  @override
+  String get abzeichen_gruppe_knobeln => 'Zum Knobeln';
+
+  @override
+  String get abzeichen_gruppe_ton => 'Ton und Film';
+
+  @override
+  String get abzeichen_gruppe_tisch => 'Am Spieltisch';
+
+  @override
   String get hotel_titel => 'Hotel Sonderbar';
 
   @override
