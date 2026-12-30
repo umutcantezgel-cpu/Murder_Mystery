@@ -5,6 +5,7 @@ import '../pult.dart';
 import 'abendfrieden.dart';
 import 'blue_palm.dart';
 import 'gewoelbe.dart';
+import 'maskenball.dart';
 import 'nachtexpress.dart';
 import 'ravensmoor.dart';
 import 'schlosskeller.dart';
@@ -164,5 +165,23 @@ Partitur zartbitterRuhig() {
   f.nimm(p.stimme('floete', linie: LinienArt.altflote, pegel: -25, hall: 0.42, lage: 0.18, locker: 0.02), 'klarinette', teile: const [2], v: 0.75);
   f.nimm(p.stimme('vibraphon', klang: vibraphon, pegel: -25.5, hall: 0.4, lage: 0.2, locker: 0.018), 'geige', teile: const [3], v: 0.75, laenge: 1.4);
   f.nimm(p.stimme('streicher', klang: gedaempfteStreicher, pegel: -29.5, hall: 0.4), 'streicher', v: 0.8);
+  return p;
+}
+
+/// Letzter Tanz 1764 „Wer tanzt da?“: Dieselbe Spieluhr, aber jetzt hört man sie durch drei Türen. Das Trio singt ein Cello,
+/// als hätte es die Sonne nur vom Hörensagen.
+Partitur maskenballRuhig() {
+  final f = _Fassung(maskenball(), const [(1, 16), (33, 48), (17, 32)], tempo: 84, samen: 1766, glanz: 1.4), p = f.p;
+  f.nimm(p.stimme('bass', klang: pizzicato, pegel: -26.5, hall: 0.24, locker: 0.012), 'kiel', teile: const [1], um: 12, v: 0.8, laenge: 1.4);
+  f.nimm(p.stimme('bass2', klang: pizzicato, pegel: -27, hall: 0.24, locker: 0.012), 'bass', teile: const [3], um: 12, v: 0.7, laenge: 1.4);
+  f.nimm(p.stimme('fagott', klang: pizzicato, pegel: -28, hall: 0.24, locker: 0.012), 'fagott', teile: const [2], v: 0.7, laenge: 1.3);
+  f.nimm(p.stimme('uhr', klang: spieluhr, pegel: -26.5, hall: 0.48, lage: 0.3, locker: 0.016), 'spieluhr', teile: const [1], um: -12, v: 0.75);
+  f.nimm(p.stimme('uhr2', klang: spieluhr, pegel: -30, hall: 0.5, lage: 0.3, locker: 0.016), 'spieluhr', teile: const [3], v: 0.7);
+  f.nimm(p.stimme('cello', linie: LinienArt.cello, pegel: -24.5, hall: 0.36, lage: -0.05, locker: 0.026), 'mandoline', teile: const [2], um: -12, v: 0.75);
+  f.nimm(p.stimme('floete', linie: LinienArt.altflote, pegel: -25.5, hall: 0.42, lage: 0.2, locker: 0.02), 'floete', teile: const [3], v: 0.75);
+  f.nimm(p.stimme('zweite', linie: LinienArt.klarinette, pegel: -28, hall: 0.4, lage: -0.25, locker: 0.02), 'geige', teile: const [3], v: 0.7);
+  f.nimm(p.stimme('harfe', klang: harfe, pegel: -27.5, hall: 0.34, lage: -0.35, locker: 0.016), 'harfe', v: 0.85);
+  f.nimm(p.stimme('cembalo', klang: cembalo, pegel: -33, hall: 0.4, lage: -0.4, locker: 0.014), 'cembalo', teile: const [3], v: 0.6, nur: _eins);
+  f.nimm(p.stimme('streicher', klang: gedaempfteStreicher, pegel: -30, hall: 0.4, locker: 0.02), 'streicher', teile: const [2, 3], v: 0.75);
   return p;
 }

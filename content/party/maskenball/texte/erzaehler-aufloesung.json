@@ -1,0 +1,75 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Auflösung: aufloesung.gruppe.N und aufloesung.<rolle> bzw. aufloesung.<kernrolle>.<taeter|unschuldig>; bei eigenem Pfadverhalten aufloesung.<kernrolle>.unschuldig.<pfad>.",
+  "eintraege": [
+    {
+      "id": "aufloesung.gruppe.0",
+      "text": "Ihr habt in keiner der drei Runden zusammengehalten. Jeder tanzte für sich allein, und alle traten einander auf die Füße."
+    },
+    {
+      "id": "aufloesung.gruppe.1",
+      "text": "Einmal habt ihr in den drei Runden zusammengehalten. Das ist ein Anfang. Auch ein schöner Tanz beginnt mit einem einzigen Schritt."
+    },
+    {
+      "id": "aufloesung.gruppe.2",
+      "text": "Zweimal habt ihr in den drei Runden zusammengehalten. Mit euch könnte man einen Ball geben, wenn jemand anderes auf die Krapfen aufpasst."
+    },
+    {
+      "id": "aufloesung.gruppe.3",
+      "text": "Dreimal habt ihr in den drei Runden zusammengehalten. Ihr würdet einander auch ohne Gesicht erkennen. Und das kommt wirklich selten vor."
+    },
+    {
+      "id": "aufloesung.fiammetta.taeter",
+      "text": "Fiammetta hat den Grafen getötet. Sie glaubte, er wolle nie wieder eine Maske von ihr. Beim Sonnentanz stand an ihrem Platz eine Gipsbüste. Sie selbst tanzte unter der Sonne, die sie am Nachmittag vergoldet hatte."
+    },
+    {
+      "id": "aufloesung.fiammetta.unschuldig",
+      "text": "Fiammetta hat den Grafen nicht getötet. Sie verkauft Masken mit Eselsohren, und die besten Kunden sind die mit den längsten Ohren. Beim Sonnentanz stand sie in ihrer Werkstatt. Sie hat fünfmal geniest und jedes Mal die Statue beschuldigt."
+    },
+    {
+      "id": "aufloesung.nico.taeter",
+      "text": "Nico hat den Grafen getötet. Er glaubte, der wolle ihm seine Gondel wegnehmen. Beim Sonnentanz stand an seinem Platz ein nasses Ruder. Im goldenen Gürtel blieb ein Stück von seiner Weste zurück."
+    },
+    {
+      "id": "aufloesung.nico.unschuldig",
+      "text": "Nico hat den Grafen nicht getötet. Er ist der beste Gondoliere der Stadt und kann nicht schwimmen. Gerade darum fällt bei ihm nie jemand hinein. Beim Sonnentanz stand er sechs Schritte vom Wasser weg und knisterte."
+    },
+    {
+      "id": "aufloesung.tazio.taeter",
+      "text": "Tazio hat den Grafen getötet. Er glaubte, nach zwölf Jahren brauche ihn niemand mehr. Beim Sonnentanz stand an seinem Platz ein Kleiderständer. Er selbst tanzte unter der goldenen Sonne, absichtlich ein wenig schlecht, damit es nach dem Grafen aussah."
+    },
+    {
+      "id": "aufloesung.tazio.unschuldig",
+      "text": "Tazio hat den Grafen nicht getötet. Die schönsten Waden Venedigs kommen von einem Schaf, und das Schaf weiß nichts davon. Beim Sonnentanz wippte er vierhundert Takte lang mit der Fußspitze. Er merkte sogar, dass die Sonne sich zu spät drehte."
+    },
+    {
+      "id": "aufloesung.tazio.unschuldig.ginevra",
+      "text": "Tazio hat den Grafen nicht getötet. Sein Platz war leer, weil er im Hof einem Pfau nachlief. Casanova hatte ihm eine Wade abgerissen und führte sie seinem Spiegelbild vor. Tazio schwieg darüber, und die blauen Federn in seinem Haar haben ihn gerettet."
+    },
+    {
+      "id": "aufloesung.ginevra.taeter",
+      "text": "Ginevra hat ihren Onkel getötet. Sie glaubte, er wolle ihr nach all den Jahren gar nichts geben. Beim Sonnentanz stand an ihrem Platz ein Besen. Sie selbst tanzte jeden Schritt richtig, denn der Graf hatte ihn ihr als Kind beigebracht."
+    },
+    {
+      "id": "aufloesung.ginevra.unschuldig",
+      "text": "Ginevra hat ihren Onkel nicht getötet. Sie ist Signor Topolino, und ganz Venedig lacht über ihren geizigen Onkel. Beim Sonnentanz schrieb sie heimlich unter dem Umhang. Die zwei schiefen Seiten sind die besten des ganzen Stücks."
+    },
+    {
+      "id": "aufloesung.bettina",
+      "text": "Bettina hat zwei Dosen verwechselt. Auf den Perücken liegt Puderzucker, und in den Krapfen steckt Reispuder. Beides kam beim Ball sehr gut an. Über Tazio schwieg sie, weil er beim Tanzen noch nie „Aua“ gesagt hat."
+    },
+    {
+      "id": "aufloesung.oreste",
+      "text": "Doktor Oreste ist Tierarzt und gibt allen dasselbe Rezept: frische Luft, Möhren und ein freundliches Wort. In der ganzen Stadt ist niemand so gesund wie seine Patienten. Über Fiammetta schwieg er, weil sie ihn nie nach Kühen gefragt hat."
+    },
+    {
+      "id": "aufloesung.eusebio",
+      "text": "Eusebio sieht fast nichts und wusste trotzdem alles. Am ersten Abend vor dreißig Jahren hörte er den neuen Grafen die Treppe heraufkommen. Der echte hatte nie Danke gesagt. Dieser bedankte sich beim Geländer. Eusebio beschloss, nichts gehört zu haben."
+    },
+    {
+      "id": "aufloesung.aurora",
+      "text": "Auroras hohes C gehört Bettina, und die steht dabei auf einer Kiste hinter dem Vorhang. Am nächsten Abend zieht Aurora den Vorhang selbst auf. Der Beifall dauert elf Minuten. Über Ginevra schwieg sie, weil sie in jedem Stück die beste Rolle bekommt."
+    }
+  ]
+}

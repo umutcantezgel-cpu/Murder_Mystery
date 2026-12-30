@@ -1,0 +1,35 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.stadt",
+      "text": "Zieht euch warme Socken an, denn wir fahren in eine Stadt, die im Wasser steht. Eine Kutsche sucht man in Venedig vergeblich. Wer seine Tante besuchen will, nimmt ein Boot. Die Straßen sind aus Wasser, die Post kommt schaukelnd, und die Katzen kennen jede Brücke. Es gibt über vierhundert davon. Man verläuft sich hier nicht aus Versehen, man tut es jeden Tag und trifft dabei Leute. Wir schreiben das Jahr siebzehnhundertvierundsechzig. Es wird langsam Frühling, die Möwen sind sehr laut, und an jeder Ecke riecht es ein wenig nach Orangen. Und ein wenig nach Fisch. Meistens gewinnt der Fisch."
+    },
+    {
+      "id": "vorgeschichte.palazzo",
+      "text": "Mitten in dieser Stadt steht ein großes rosa Haus. Man nennt es den Palazzo Serafin. Vorne hat es eine Treppe, die direkt ins Wasser führt, und eine Haustür, die man nur mit dem Boot erreicht. Drinnen hängen so viele Spiegel, dass man sich ständig selbst entgegenkommt. Neue Gäste grüßen dann höflich. Es gibt ein Zimmer nur zum Tanzen, eines nur für Perücken und einen kleinen Garten mit Orangenbäumen in Töpfen. Im Garten wohnt ein Pfau. Er heißt Casanova und findet, dass ihm das alles gehört. Bisher hat ihm niemand widersprochen. Abends leuchtet das ganze Haus so hell, dass die Fischer draußen danach steuern."
+    },
+    {
+      "id": "vorgeschichte.leone",
+      "text": "In diesem Haus wohnt Graf Leone Serafin. Er ist fünfundsechzig, klein und rund, und seine silberne Perücke sitzt immer ein bisschen zu weit links. Niemand sagt es ihm. Er ist nämlich der freundlichste Graf, den die Stadt je hatte. Er bedankt sich bei jedem, der ihm eine Tür aufhält. Manchmal auch bei der Tür. Wenn er sich verbeugt, dann so tief, dass man Angst um die Perücke bekommt. Von jedem Gast weiß er das Lieblingsgebäck. Sein eigenes sind Krapfen, und zwar warme. Er isst sie im Gehen, im Stehen und einmal sogar während einer Rede des Admirals. Der Admiral bekam auch einen."
+    },
+    {
+      "id": "vorgeschichte.leute",
+      "text": "Ein so großes Haus braucht viele gute Geister. Ein feierlicher Herr mit einem Stab meldet die Gäste an, und seine Stimme hört man bis zur übernächsten Brücke. Tazio bringt allen das Tanzen bei, auch denen, die gar nicht gefragt haben. Fiammetta macht Masken und schaut jedem dabei sehr genau auf die Nase. Nico fährt alle durch die Stadt und singt dazu. Und oben sitzt Ginevra, die Nichte des Grafen, und schreibt Briefe, bis ihr die Augen zufallen. Mittags essen alle zusammen an einem Tisch, der Graf auch. Das ist in anderen Häusern nicht üblich. In diesem hier hat nur nie jemand gewusst, wie man es anders macht."
+    },
+    {
+      "id": "vorgeschichte.karneval",
+      "text": "Venedig feiert länger als jede andere Stadt. Der Karneval beginnt im Herbst und hört erst kurz vor dem Frühling auf. So lange darf jeder eine Maske tragen, beim Einkaufen, beim Friseur und sogar beim Zahnarzt. Dort hilft sie allerdings wenig. Unter der Maske sind alle gleich. Der Fischhändler nickt der Herzogin zu, und die Herzogin nickt zurück und fragt nach Sardinen. Man sagt immer nur: „Guten Abend, Maske.“ Namen sind unhöflich. Es gab schon Eheleute, die sich auf einem Ball ineinander verliebt haben und erst zu Hause gemerkt haben, dass sie sich kennen. Die beiden erzählen das heute noch sehr gern."
+    },
+    {
+      "id": "vorgeschichte.brauch",
+      "text": "Im Palazzo Serafin gibt es dazu einen eigenen Brauch. Er heißt der Sonnentanz. Einmal im Jahr sehen dabei alle genau gleich aus, von der Stirn bis zu den Schuhen. Dann sucht sich jeder einen Platz und steht dort still wie eine Statue. Keiner spricht, keiner kratzt sich, und das ist schwerer, als man denkt. Nur einer darf sich bewegen, nämlich der Gastgeber. Er trägt eine goldene Sonne vor dem Gesicht und tanzt durch jedes Zimmer, damit der Frühling den Weg ins Haus findet. Dazu spielt eine Spieluhr, so groß wie ein Schrank. Bisher hat es immer geklappt. Jedes Jahr wurde es Frühling."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist es wieder so weit. Es ist Dienstag, und der Karneval hat nur noch ein paar Stunden. Morgen werden die Masken in Seidenpapier gewickelt, und alle sind wieder nur sie selbst. Aber bis dahin sind es noch viele Stunden. Auf dem Herd brutzeln Krapfen. Auf den Treppen liegen Papierblumen. Der warme Wind drückt das Wasser in die Stadt, und unten an der Haustür ist schon die erste Stufe verschwunden. Niemand macht sich Sorgen, das kommt öfter vor. Der Haushofmeister hat den Stab geputzt, Nico hat noch einmal alle Laternen gezählt. Rückt eure Stühle zusammen und haltet eure Gesichter fest. Gleich wird getanzt."
+    }
+  ]
+}

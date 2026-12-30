@@ -355,6 +355,22 @@ class Programm {
     );
   }
 
+  /// „Einbruch rückwärts“: nachts zurückbringen, was Oma einmal genommen hat. Zu zweit, jeder sieht nur die eine Hälfte, oder allein mit ihr am Funkgerät.
+  Filmtitel _rueckwaerts(BuildContext context, L l, MetaStore meta) {
+    final stand = meta.rueckwaerts;
+    return Filmtitel(
+      id: 'rueckwaerts',
+      titel: l.ein_titel,
+      zeile: l.ein_zeile,
+      marke: l.ein_marke,
+      spielen: () => context.go(Routes.rueckwaerts),
+      spielenText: l.ein_hin,
+      ansehen: stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) == null ? () => context.go('${Routes.rueckwaerts}?tag=heute') : null,
+      ansehenText: l.ein_tag,
+      vermerk: stand.geschafft == 0 ? null : l.ein_plakat_stand(stand.geschafft),
+    );
+  }
+
   /// „Vogelfrei“: eine Person flieht über die große Europakarte, die anderen jagen sie. Geht auch allein, auf beiden Seiten.
   Filmtitel _vogelfrei(BuildContext context, L l, MetaStore meta) {
     final stand = meta.vogelfrei, gespielt = stand.partien + stand.runden;
@@ -494,7 +510,7 @@ class Programm {
           _kabinett(context, l, meta),
         ],
       ),
-      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
+      (l.detektei_reihe_party, [_stammrunde(context, l, meta), _rueckwaerts(context, l, meta), _butler(context, l, meta), _vogelfrei(context, l, meta), _gesucht(context, l, meta), _maulwurf(context, l, meta), _unruh(context, l, meta), _bunterabend(context, l, meta), _hotel(context, l, meta), _geruecht(context, l, meta), _alibi(context, l, meta), _augenzeuge(context, l, meta)]),
     ])
       if (gruppe.$2.isNotEmpty) gruppe,
   ];

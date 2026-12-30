@@ -1,0 +1,711 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Beobachtungen der Zeugen. Jede gehört zur Zeitleiste des Abends (beleg). Kanal: pflichtgespraech = darf am Tisch erzählt werden (nur pfadneutral, Regel P-1); verborgen = steht im Dossier unter „Was ich verberge“ und erreicht den Kommissar nur über eine Entscheidung oder den Bonus-Hinweis; erzaehler = kommt über den Erzähler. Ein Trenner unterscheidet den Pfad einer Kernperson; jede hat genau einen Zeugen. Im Pfad ginevra fehlt Tazio beim Sonnentanz aus einem harmlosen Grund: Blaue Federn und eine fehlende Wade verraten, wo er wirklich war.",
+  "beobachtungen": [
+    {
+      "id": "b_detektiv_tanz",
+      "wer": "detective",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "erzaehler",
+      "text": "Du weißt: Beim Sonnentanz standen alle zwanzig Minuten lang still, und nur die goldene Sonne tanzte. Der Graf war da aber schon tot.",
+      "beleg": {
+        "zeitleiste": [
+          "z_tanz",
+          "z_fund"
+        ]
+      }
+    },
+    {
+      "id": "b_bettina_platz",
+      "wer": "bettina",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sonnentanz stellte sich Tazio im Speisesaal auf seinen Platz. Bettina stand gleich daneben, nur einen Schritt weiter.",
+      "duText": "Kurz vor dem Sonnentanz stellte sich Tazio im Speisesaal auf seinen Platz. Du hast gleich daneben gestanden, nur einen Schritt weiter.",
+      "beleg": {
+        "zeitleiste": [
+          "z_plaetze_1"
+        ]
+      }
+    },
+    {
+      "id": "b_bettina_schachtel",
+      "wer": "bettina",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Tazio trägt seine Hutschachtel jeden Morgen selbst nach oben. Einen Hut hat er aber noch nie getragen.",
+      "duText": "Du hast bemerkt: Tazio trägt seine Hutschachtel jeden Morgen selbst nach oben. Einen Hut hat er aber noch nie getragen.",
+      "beleg": {
+        "gegenstand": [
+          "hutschachtel"
+        ]
+      }
+    },
+    {
+      "id": "b_bettina_tanz_frueh",
+      "wer": "bettina",
+      "pfade": [
+        "fiammetta",
+        "nico"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz wippte Tazio neben ihr die ganze Zeit mit der Fußspitze. Sie zählte mit, es waren genau vierhundert Takte.",
+      "duText": "Beim Sonnentanz hast du gesehen, wie Tazio neben dir die ganze Zeit mit der Fußspitze wippte. Es waren genau vierhundert Takte.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "tazio",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "tazio"
+      ],
+      "trenner": "tazio",
+      "grundVerborgen": "Tazio hat ihr das Tanzen beigebracht und nie gelacht. Sie will ihn nicht verraten."
+    },
+    {
+      "id": "b_bettina_tanz_spaet",
+      "wer": "bettina",
+      "pfade": [
+        "tazio"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz wippte neben ihr keine einzige Fußspitze. Sie schaute nach unten. Unter Tazios Umhang war nur ein Fuß, und der war aus Holz.",
+      "duText": "Beim Sonnentanz wippte neben dir keine einzige Fußspitze. Du hast nach unten geschaut. Unter Tazios Umhang war nur ein Fuß, und der war aus Holz.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "tazio",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "tazio"
+      ],
+      "trenner": "tazio",
+      "grundVerborgen": "Tazio hat ihr das Tanzen beigebracht und nie gelacht. Sie will ihn nicht verraten."
+    },
+    {
+      "id": "b_bettina_tanz_federn",
+      "wer": "bettina",
+      "pfade": [
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz schlich Tazio nach zwei Minuten hinaus. Kurz vor dem Ende kam er zurück. Er hatte blaue Federn im Haar, und seine linke Wade war weg.",
+      "duText": "Beim Sonnentanz hast du gesehen, wie Tazio nach zwei Minuten hinausschlich. Kurz vor dem Ende kam er zurück. Er hatte blaue Federn im Haar, und seine linke Wade war weg.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "tazio",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "tazio"
+      ],
+      "trenner": "tazio",
+      "grundVerborgen": "Tazio hat ihr das Tanzen beigebracht und nie gelacht. Sie will ihn nicht verraten."
+    },
+    {
+      "id": "b_bettina_waden",
+      "wer": "bettina",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Tazios Waden sind aus Schafwolle. Bettina wäscht sie jeden Montag zusammen mit den Tischtüchern. Dafür fragt er nie, warum die Perücken so süß schmecken.",
+      "duText": "Tazios Waden sind aus Schafwolle. Du wäschst sie jeden Montag zusammen mit den Tischtüchern. Dafür fragt er nie, warum die Perücken so süß schmecken.",
+      "beleg": {
+        "gegenstand": [
+          "hutschachtel"
+        ]
+      },
+      "belastet": [
+        "tazio"
+      ],
+      "widerlegt": [
+        "luege_tazio_schachtel",
+        "luege_bettina_puder"
+      ],
+      "grundVerborgen": "Sonst probiert doch noch jemand eine Perücke."
+    },
+    {
+      "id": "b_oreste_platz",
+      "wer": "oreste",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sonnentanz stellte sich Fiammetta in ihrer Werkstatt auf. Der Doktor stand gleich daneben, den Schnabel geradeaus.",
+      "duText": "Kurz vor dem Sonnentanz stellte sich Fiammetta in ihrer Werkstatt auf. Du hast gleich daneben gestanden, den Schnabel geradeaus.",
+      "beleg": {
+        "zeitleiste": [
+          "z_plaetze_2"
+        ]
+      }
+    },
+    {
+      "id": "b_oreste_truhe",
+      "wer": "oreste",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "An Fiammettas Truhe sind zwölf Schleifen. Der Doktor wollte am Nachmittag eine aufziehen. Da flüsterte sie: „Leise! Da schläft jemand.“",
+      "duText": "An Fiammettas Truhe sind zwölf Schleifen. Du wolltest am Nachmittag eine aufziehen. Da flüsterte sie: „Leise! Da schläft jemand.“",
+      "beleg": {
+        "gegenstand": [
+          "maskentruhe"
+        ]
+      }
+    },
+    {
+      "id": "b_oreste_danach",
+      "wer": "oreste",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Tanz räumte Fiammetta die Gipsköpfe um. Die Werkstatt verließ sie erst, als alle nach dem Grafen suchten.",
+      "duText": "Nach dem Tanz hast du gesehen, wie Fiammetta die Gipsköpfe umräumte. Die Werkstatt verließ sie erst, als alle nach dem Grafen suchten.",
+      "beleg": {
+        "zeitleiste": [
+          "z_raeumen"
+        ]
+      }
+    },
+    {
+      "id": "b_oreste_tanz_frueh",
+      "wer": "oreste",
+      "pfade": [
+        "nico",
+        "tazio",
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz nieste Fiammetta neben ihm fünfmal, vom Gips. Jedes Mal flüsterte sie: „Das war die Statue.“",
+      "duText": "Beim Sonnentanz hast du gehört, wie Fiammetta neben dir fünfmal nieste, vom Gips. Jedes Mal flüsterte sie: „Das war die Statue.“",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "fiammetta",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "fiammetta"
+      ],
+      "trenner": "fiammetta",
+      "grundVerborgen": "Fiammetta hat ihm die Schnabelmaske geschenkt und keine Fragen gestellt. Über den Tanz sagt er nur, dass er still gestanden hat."
+    },
+    {
+      "id": "b_oreste_tanz_spaet",
+      "wer": "oreste",
+      "pfade": [
+        "fiammetta"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz nieste Fiammetta kein einziges Mal, obwohl alles voll Gips war. Der Doktor klopfte ihr leise auf die Schulter. Es klang hohl.",
+      "duText": "Beim Sonnentanz hast du Fiammetta kein einziges Mal niesen gehört, obwohl alles voll Gips war. Du hast ihr leise auf die Schulter geklopft. Es klang hohl.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "fiammetta",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "fiammetta"
+      ],
+      "trenner": "fiammetta",
+      "grundVerborgen": "Fiammetta hat ihm die Schnabelmaske geschenkt und keine Fragen gestellt. Über den Tanz sagt er nur, dass er still gestanden hat."
+    },
+    {
+      "id": "b_oreste_eselsohren",
+      "wer": "oreste",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "In Fiammettas Truhe liegen Masken mit Eselsohren. Der Doktor hat ihr gezeigt, wie solche Ohren richtig sitzen. Dafür weiß sie, was wirklich auf seinem Zeugnis steht.",
+      "duText": "In Fiammettas Truhe liegen Masken mit Eselsohren. Du hast ihr gezeigt, wie solche Ohren richtig sitzen. Dafür weiß sie, was wirklich auf deinem Zeugnis steht.",
+      "beleg": {
+        "gegenstand": [
+          "maskentruhe"
+        ]
+      },
+      "belastet": [
+        "fiammetta"
+      ],
+      "widerlegt": [
+        "luege_fiammetta_truhe",
+        "luege_oreste_zeugnis"
+      ],
+      "grundVerborgen": "Dann müsste auch er etwas zugeben."
+    },
+    {
+      "id": "b_eusebio_platz",
+      "wer": "eusebio",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sonnentanz stellte sich Nico unten in der Wasserhalle auf. Eusebio stand zwei Schritte weiter und hörte seine Stiefel.",
+      "duText": "Kurz vor dem Sonnentanz stellte sich Nico unten in der Wasserhalle auf. Du hast zwei Schritte weiter gestanden und seine Stiefel gehört.",
+      "beleg": {
+        "zeitleiste": [
+          "z_plaetze_3"
+        ]
+      }
+    },
+    {
+      "id": "b_eusebio_kerze",
+      "wer": "eusebio",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Neben dem Grafen lag die Stundenkerze, die Eusebio um neun angezündet hatte. Er zählte die Striche mit dem Daumen. Nur zwanzig Minuten waren abgebrannt.",
+      "duText": "Neben dem Grafen lag die Stundenkerze, die du um neun angezündet hattest. Du hast die Striche mit dem Daumen gezählt. Nur zwanzig Minuten waren abgebrannt.",
+      "beleg": {
+        "zeitleiste": [
+          "z_umgefallen"
+        ]
+      }
+    },
+    {
+      "id": "b_eusebio_kiste",
+      "wer": "eusebio",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "An Nicos Seekiste kommt niemand heran. Eusebio wollte sie am Nachmittag verschieben. Da setzte sich Nico darauf und blieb eine halbe Stunde sitzen.",
+      "duText": "An Nicos Seekiste kommt niemand heran. Du wolltest sie am Nachmittag verschieben. Da setzte sich Nico darauf und blieb eine halbe Stunde sitzen.",
+      "beleg": {
+        "gegenstand": [
+          "seekiste"
+        ]
+      }
+    },
+    {
+      "id": "b_eusebio_danach",
+      "wer": "eusebio",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Tanz banden Nico und Tazio im Bootshaus die Gondeln höher. Beide blieben länger, als zwei Knoten brauchen.",
+      "duText": "Nach dem Tanz hast du gehört, wie Nico und Tazio im Bootshaus die Gondeln höher banden. Beide blieben länger, als zwei Knoten brauchen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_raeumen"
+        ]
+      }
+    },
+    {
+      "id": "b_eusebio_tanz_frueh",
+      "wer": "eusebio",
+      "pfade": [
+        "fiammetta",
+        "tazio",
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz knisterte es neben ihm bei jedem Atemzug, zwanzig Minuten lang. So atmet in ganz Venedig nur Nico.",
+      "duText": "Beim Sonnentanz hast du es neben dir bei jedem Atemzug knistern gehört, zwanzig Minuten lang. So atmet in ganz Venedig nur Nico.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "nico",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "nico"
+      ],
+      "trenner": "nico",
+      "grundVerborgen": "Nico führt ihn jeden Abend über die nassen Stufen. Er will erst sicher sein."
+    },
+    {
+      "id": "b_eusebio_tanz_spaet",
+      "wer": "eusebio",
+      "pfade": [
+        "nico"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz knisterte neben ihm gar nichts. Er flüsterte: „Nico?“ Es kam keine Antwort. Und dort, wo Nico stehen sollte, roch es nach nassem Ruder.",
+      "duText": "Beim Sonnentanz hast du neben dir gar nichts knistern gehört. Du hast geflüstert: „Nico?“ Es kam keine Antwort. Und dort, wo Nico stehen sollte, roch es nach nassem Ruder.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "nico",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "nico"
+      ],
+      "trenner": "nico",
+      "grundVerborgen": "Nico führt ihn jeden Abend über die nassen Stufen. Er will erst sicher sein."
+    },
+    {
+      "id": "b_eusebio_kork",
+      "wer": "eusebio",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Nico kann nicht schwimmen und trägt unter dem Hemd eine Weste aus Kork. Eusebio weiß es seit Jahren. Dafür liest Nico ihm heimlich die Briefe vor.",
+      "duText": "Nico kann nicht schwimmen und trägt unter dem Hemd eine Weste aus Kork. Du weißt es seit Jahren. Dafür liest Nico dir heimlich die Briefe vor.",
+      "beleg": {
+        "gegenstand": [
+          "seekiste"
+        ]
+      },
+      "belastet": [
+        "nico"
+      ],
+      "widerlegt": [
+        "luege_nico_wasser",
+        "luege_eusebio_augen"
+      ],
+      "grundVerborgen": "Dann müsste er auch erklären, warum ihm jemand die Briefe vorliest."
+    },
+    {
+      "id": "b_aurora_platz",
+      "wer": "aurora",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sonnentanz stellte sich Ginevra im Musikzimmer auf. Aurora stand gleich daneben, so nah es ihr Rock erlaubte.",
+      "duText": "Kurz vor dem Sonnentanz stellte sich Ginevra im Musikzimmer auf. Du hast gleich daneben gestanden, so nah es dein Rock erlaubte.",
+      "beleg": {
+        "zeitleiste": [
+          "z_plaetze_4"
+        ]
+      }
+    },
+    {
+      "id": "b_aurora_tante",
+      "wer": "aurora",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Ginevra schreibt jeden Tag lange Briefe an ihre Tante. Aurora kennt die Familie seit dreißig Jahren, und eine Tante war nie dabei.",
+      "duText": "Du hast bemerkt: Ginevra schreibt jeden Tag lange Briefe an ihre Tante. Du kennst die Familie seit dreißig Jahren, und eine Tante war nie dabei.",
+      "beleg": {
+        "gegenstand": [
+          "schreibmappe"
+        ]
+      }
+    },
+    {
+      "id": "b_aurora_danach",
+      "wer": "aurora",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Tanz klebte Ginevra an ihrem Puppentheater einen Turm fest. Der Turm war vorher aber gar nicht lose.",
+      "duText": "Nach dem Tanz hast du gesehen, wie Ginevra an ihrem Puppentheater einen Turm festklebte. Der Turm war vorher aber gar nicht lose.",
+      "beleg": {
+        "zeitleiste": [
+          "z_raeumen"
+        ]
+      }
+    },
+    {
+      "id": "b_aurora_tanz_ruhig",
+      "wer": "aurora",
+      "pfade": [
+        "fiammetta",
+        "nico",
+        "tazio"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz kratzte neben ihr die ganze Zeit eine Feder. Ginevra schrieb unter dem Umhang, und einmal kicherte sie.",
+      "duText": "Beim Sonnentanz hast du neben dir die ganze Zeit eine Feder kratzen gehört. Ginevra schrieb unter dem Umhang, und einmal kicherte sie.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "ginevra",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "ginevra"
+      ],
+      "trenner": "ginevra",
+      "grundVerborgen": "Ginevra schreibt ihr alle Dankesreden und erzählt es niemandem. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_aurora_tanz_still",
+      "wer": "aurora",
+      "pfade": [
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz kratzte neben ihr keine Feder, und niemand kicherte. Aus Ginevras Kapuze schauten nur ein paar Haare heraus. Sie waren aus Stroh.",
+      "duText": "Beim Sonnentanz hast du neben dir keine Feder kratzen gehört, und niemand kicherte. Aus Ginevras Kapuze schauten nur ein paar Haare heraus. Sie waren aus Stroh.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "ginevra",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "ginevra"
+      ],
+      "trenner": "ginevra",
+      "grundVerborgen": "Ginevra schreibt ihr alle Dankesreden und erzählt es niemandem. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_aurora_einladung",
+      "wer": "aurora",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "In ihrer Einladung schrieb der Graf: „Morgen bin ich kein Graf mehr.“ Was er dann sein wollte, schrieb er nicht.",
+      "duText": "In deiner Einladung schrieb der Graf: „Morgen bin ich kein Graf mehr.“ Was er dann sein wollte, schrieb er nicht.",
+      "beleg": {
+        "zeitleiste": [
+          "z_brief"
+        ]
+      },
+      "grundVerborgen": "Eine Primadonna gibt nicht zu, dass sie etwas nicht verstanden hat."
+    },
+    {
+      "id": "b_aurora_topolino",
+      "wer": "aurora",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Ginevra ist Signor Topolino, der berühmte Komödiendichter. Aurora spielt in jedem Stück die Tante. Dafür fragt Ginevra nie, warum das hohe C hinter dem Vorhang wohnt.",
+      "duText": "Ginevra ist Signor Topolino, der berühmte Komödiendichter. Du spielst in jedem Stück die Tante. Dafür fragt Ginevra nie, warum dein hohes C hinter dem Vorhang wohnt.",
+      "beleg": {
+        "gegenstand": [
+          "schreibmappe"
+        ]
+      },
+      "belastet": [
+        "ginevra"
+      ],
+      "widerlegt": [
+        "luege_ginevra_mappe",
+        "luege_aurora_c"
+      ],
+      "grundVerborgen": "Ginevra schreibt ihr alle Dankesreden und erzählt es niemandem. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_ginevra_loewe",
+      "wer": "ginevra",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Um Viertel vor neun saß der silberne Löwe noch auf der großen Spieluhr im Ballsaal. Dort kam jeder vorbei, und niemand passte auf.",
+      "duText": "Um Viertel vor neun hast du den silbernen Löwen noch auf der großen Spieluhr im Ballsaal gesehen. Dort kam jeder vorbei, und niemand passte auf.",
+      "beleg": {
+        "zeitleiste": [
+          "z_loewe"
+        ]
+      }
+    },
+    {
+      "id": "b_tazio_gold",
+      "wer": "tazio",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Am Nachmittag vergoldete Fiammetta die Sonnenmaske ganz frisch. Sie warnte Tazio: „Nicht anfassen, das färbt bis Mitternacht ab.“",
+      "duText": "Am Nachmittag hast du gesehen, wie Fiammetta die Sonnenmaske ganz frisch vergoldete. Sie warnte dich: „Nicht anfassen, das färbt bis Mitternacht ab.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_gold"
+        ]
+      }
+    },
+    {
+      "id": "b_fiammetta_mantel",
+      "wer": "fiammetta",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Um zehn nach zehn fand sie hinter der Spiegeltür die goldene Maske und den goldenen Mantel. Beides lag auf dem Boden, als hätte sich die Sonne in Eile ausgezogen.",
+      "duText": "Um zehn nach zehn hast du hinter der Spiegeltür die goldene Maske und den goldenen Mantel gefunden. Beides lag auf dem Boden, als hätte sich die Sonne in Eile ausgezogen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_mantel"
+        ]
+      }
+    },
+    {
+      "id": "b_nico_rede",
+      "wer": "nico",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Beim Essen klopfte der Graf auf sein kleines rotes Büchlein. Er sagte: „Um Mitternacht nehme ich meine Maske ab. Und zwar die richtige. Dann ist für alle hier Aschermittwoch.“",
+      "duText": "Beim Essen klopfte der Graf auf sein kleines rotes Büchlein und schaute genau zu dir. Er sagte: „Um Mitternacht nehme ich meine Maske ab. Und zwar die richtige. Dann ist für alle hier Aschermittwoch.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_rede"
+        ]
+      }
+    },
+    {
+      "id": "b_fiammetta_niesen",
+      "wer": "fiammetta",
+      "pfade": [
+        "nico",
+        "tazio",
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz stand sie in der Werkstatt und musste fünfmal niesen. Einmal sagte sie sich selbst „Gesundheit“.",
+      "duText": "Beim Sonnentanz hast du in der Werkstatt gestanden und fünfmal niesen müssen. Einmal hast du dir selbst „Gesundheit“ gesagt.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "fiammetta",
+          "ort": "am_werktisch",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Wer nach dem Niesen fragt, kommt in die Werkstatt und sieht die Truhe."
+    },
+    {
+      "id": "b_nico_knistern",
+      "wer": "nico",
+      "pfade": [
+        "fiammetta",
+        "tazio",
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz stand er in der Wasserhalle, sechs Schritte vom Wasser weg. Er atmete ganz flach, damit es nicht so knistert.",
+      "duText": "Beim Sonnentanz hast du in der Wasserhalle gestanden, sechs Schritte vom Wasser weg. Du hast ganz flach geatmet, damit es nicht so knistert.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "nico",
+          "ort": "am_wassertor",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, was da knistert."
+    },
+    {
+      "id": "b_ginevra_feder",
+      "wer": "ginevra",
+      "pfade": [
+        "fiammetta",
+        "nico",
+        "tazio"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz stand sie im Musikzimmer und schrieb heimlich unter dem Umhang. Zwei Seiten hat sie geschafft, beide schief.",
+      "duText": "Beim Sonnentanz hast du im Musikzimmer gestanden und heimlich unter dem Umhang geschrieben. Zwei Seiten hast du geschafft, beide schief.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "ginevra",
+          "ort": "am_cembalo",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, was auf den Seiten steht."
+    },
+    {
+      "id": "b_tazio_wippen",
+      "wer": "tazio",
+      "pfade": [
+        "fiammetta",
+        "nico"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz stand er im Speisesaal und wippte mit. Die goldene Sonne tanzte vorbei und drehte sich zu spät. Das wäre dem Grafen nie passiert.",
+      "duText": "Beim Sonnentanz hast du im Speisesaal gestanden und mitgewippt. Die goldene Sonne tanzte vorbei und drehte sich zu spät. Das wäre dem Grafen nie passiert.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "tazio",
+          "ort": "im_speisesaal",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Er hätte rufen müssen. Aber ein Tanzmeister unterbricht keinen Tanz, und dafür schämt er sich jetzt."
+    },
+    {
+      "id": "b_tazio_pfau",
+      "wer": "tazio",
+      "pfade": [
+        "ginevra"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Beim Sonnentanz lief er auf den Hof und jagte dem Pfau Casanova nach. Der hatte ihm eine Wade abgerissen und trug sie stolz im Kreis herum.",
+      "duText": "Beim Sonnentanz bist du auf den Hof gelaufen und dem Pfau Casanova nachgejagt. Der hatte dir eine Wade abgerissen und trug sie stolz im Kreis herum.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "tazio",
+          "ort": "beim_pfau",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "eigenwissen": true,
+      "entlastet": [
+        "tazio"
+      ],
+      "grundVerborgen": "Dann müsste er sagen, was der Pfau im Schnabel hatte. Lieber sieht er selbst verdächtig aus."
+    }
+  ]
+}

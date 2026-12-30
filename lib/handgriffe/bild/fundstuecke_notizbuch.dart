@@ -750,4 +750,68 @@ final Map<String, Fundstueck> _notizbuch = {
     s.linie(Path()..moveTo(-3.6, -1)..quadraticBezierTo(0, -4.6, 3.6, -1), ton(f, -0.5), 0.5);
     s.strich(const Offset(-1.6, 3.6), const Offset(0.6, 3.7), const Color(0xCCFFFFFF), 0.34);
   }),
+  // Eine Tüte aus Zeitungspapier, aus der ein Fisch schaut.
+  'fischtuete': Fundstueck(13, 15, (s) {
+    final fisch = Path()..moveTo(-1.6, 4)..cubicTo(-4, -0.6, -3.4, -5, -0.4, -7)..cubicTo(2.8, -5.2, 3.2, -0.8, 1.2, 4)..close();
+    for (final (x, y, w) in const [(-3.4, 1.4, -0.46), (3.1, 1.6, 0.42)]) {
+      final q = gedreht(fisch, w, Offset(x, y));
+      s.koerper(q, const Color(0xFFD9A24E), h: 0.5, glanz: 0.3);
+      s.c
+        ..save()
+        ..clipPath(q);
+      s.koernung(q, 90, const Color(0x66FFE9B8), const Color(0x55704010), r: 0.16);
+      s.c.restore();
+    }
+    s.koerper(fisch.shift(const Offset(0, -0.2)), const Color(0xFF8FB0BE), h: 0.6, glanz: 0.45, tief: 0.3);
+    s.linie(Path()..moveTo(-2.4, -3.2)..quadraticBezierTo(-0.3, -2.2, 1.9, -3.2), const Color(0x88405A66), 0.22);
+    for (final (x, y) in const [(-1.2, -1.4), (0.3, -1.6), (-0.5, -0.4), (0.9, -0.3)]) {
+      s.linie(Path()..moveTo(x - 0.5, y)..quadraticBezierTo(x, y + 0.6, x + 0.5, y), const Color(0x77F2FAFF), 0.16);
+    }
+    s.kreis(const Offset(-1, -4.5), 0.62, const Color(0xFFF7F4E6));
+    s.kreis(const Offset(-0.9, -4.5), 0.32, const Color(0xFF1C1A18));
+    s.linie(Path()..moveTo(-0.9, -6)..quadraticBezierTo(-0.2, -5.6, 0.5, -6), const Color(0xAA405A66), 0.2);
+    final tuete = vieleck(const [Offset(-6, -1.4), Offset(-2.6, 0.7), Offset(0.4, -0.5), Offset(3.4, 0.9), Offset(6, -1.2), Offset(1, 7.2), Offset(-1, 7.2)]);
+    s.papier(tuete, s.wahl(const Color(0xFFE6DDC6)), h: 0.7);
+    s.c
+      ..save()
+      ..clipPath(tuete);
+    for (var i = 0; i < 11; i++) {
+      s.strich(Offset(-5, 1.2 + i * 0.62), Offset(-0.7, 1.5 + i * 0.6), const Color(0x66403A34), i == 1 ? 0.42 : 0.16);
+      s.strich(Offset(0.6, 1.6 + i * 0.6), Offset(5, 1.1 + i * 0.62), const Color(0x66403A34), 0.16);
+    }
+    s.c.restore();
+    s.linie(Path()..moveTo(0, -0.3)..quadraticBezierTo(-0.5, 3, 0.1, 7.1), const Color(0x55403A34), 0.2);
+  }, deckt: true),
+  // Ein Rettungsring mit Tau und einem Namen darauf.
+  'rettungsring': Fundstueck(15, 15, (s) {
+    Path ring(double a, double i) => Path.from(kreisPfad(Offset.zero, a))..addPath(kreisPfad(Offset.zero, i), Offset.zero)..fillType = PathFillType.evenOdd;
+    s.schatten(ring(6.6, 3.3), h: 0.9, staerke: 0.6);
+    s.koerper(ring(6.6, 3.3), const Color(0xFFF4EEDF), h: 0, glanz: 0.4, tief: 0.24);
+    final f = s.wahl(const Color(0xFFE0713A));
+    for (var i = 0; i < 4; i++) {
+      final w = i * math.pi / 2 + 0.48, q = Path()..arcTo(Rect.fromCircle(center: Offset.zero, radius: 6.6), w, 0.62, true)..arcTo(Rect.fromCircle(center: Offset.zero, radius: 3.3), w + 0.62, -0.62, false)..close();
+      s.koerper(q, f, h: 0, glanz: 0.24, tief: 0.26);
+      // Das Tau hängt in Bögen zwischen den Streifen.
+      final a = Offset.fromDirection(w + 0.31, 6.8), b = Offset.fromDirection(w + 0.31 + math.pi / 2, 6.8), m = Offset.fromDirection(w + 0.31 + math.pi / 4, 7.7);
+      s.strang(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(m.dx, m.dy, b.dx, b.dy), const Color(0xFFCDB98C), 0.42);
+    }
+    s.linie(kreisPfad(Offset.zero, 4.9), const Color(0x55FFFFFF), 0.5);
+    s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 4.6), -2.05, 0.96), const Color(0xCC2C4A66), 0.7, rund: false);
+  }, deckt: true),
+  // Der Abdruck von einem Hausschuh, auf Papier genommen.
+  'pantoffelkarte': Fundstueck(11, 15, (s) {
+    s.papier(gedreht(s.blatt(10, 14.4), 0.04), const Color(0xFFF1E8D2), h: 0.5);
+    final f = s.wahl(const Color(0xFF5A4634));
+    final sohle = gedreht(Path()..moveTo(0, -5.6)..cubicTo(2.4, -5.6, 2.9, -3.6, 2.6, -2)..cubicTo(2.3, -0.4, 1.7, 0.6, 1.8, 2.4)..cubicTo(2, 4.6, 1.3, 5.6, 0, 5.6)..cubicTo(-1.4, 5.6, -2.1, 4.6, -2, 2.4)..cubicTo(-2, 0.6, -2.5, -0.4, -2.6, -2)..cubicTo(-2.8, -3.8, -2.3, -5.6, 0, -5.6)..close(), 0.12, const Offset(0.2, -0.4));
+    s.c
+      ..drawPath(sohle, Paint()..color = f.withValues(alpha: 0.75))
+      ..save()
+      ..clipPath(sohle);
+    s.koernung(sohle, 220, const Color(0x99F1E8D2), const Color(0x44201408), r: 0.2);
+    for (var y = -6.0; y < 6; y += 0.8) {
+      s.strich(Offset(-4, y), Offset(4, y + 0.5), const Color(0x33F1E8D2), 0.2);
+    }
+    s.c.restore();
+    s.strich(const Offset(-3.2, 6.2), const Offset(2.6, 6.4), const Color(0x88553F2A), 0.18);
+  }, deckt: true),
 };

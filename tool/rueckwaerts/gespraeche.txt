@@ -1,0 +1,169 @@
+# Anrufe. ding Bild: Text. Dann frage N (Nummer des Dings, von null an) und drei Antworten, die richtige zuerst.
+
+[steif]
+ding foto: Zwei Buben im Matrosenanzug. Auf der Rückseite: Edelbert und Vetter Alfons, der immer gewinnt. | Two boys in sailor suits. On the back: Egbert and Cousin Alfred, who always wins.
+ding pokal: Erster Preis im Sackhüpfen. Kleingedruckt: Es war sonst niemand da. | First prize in the sack race. In small print: nobody else turned up.
+ding brief: Liebe Tante Hedwig, vielen Dank für die kratzigen Socken. | Dear Aunt Hedwig, thank you so much for the scratchy socks.
+ding kalender: Donnerstag, dick eingekreist: Pudding. | Thursday, with a thick ring round it: pudding.
+ding buch: Ein Sparbuch. Eingezahlt: ein Knopf. | A savings book. Paid in: one button.
+ding hut: Ein kleiner Reiterhelm. Darin steht: Eigentum von Sausewind. | A little riding helmet. Inside it says: property of Whirlwind.
+frage 0: Wer sind Sie überhaupt? Aus meiner Familie ruft mich sonst nie jemand an. | Who are you, anyway? Nobody in my family ever rings me up.
+- Vetter Alfons. Ich habe übrigens schon wieder gewonnen. | Cousin Alfred. I have won again, by the way.
+- Onkel Bruno. Der mit dem Bart. | Uncle Bruno. The one with the beard.
+- Deine Schwester. | Your sister.
+frage 2: So. Und was hat Tante Hedwig mir jedes Jahr geschenkt? | I see. And what did Aunt Hedwig give me every year?
+- Socken. Kratzige. | Socks. Scratchy ones.
+- Eine Eisenbahn. | A train set.
+- Bücher über das Sparen. | Books about saving money.
+frage 5: Dann wissen Sie auch, wie mein Pferd hieß. | Then you will also know what my horse was called.
+- Sausewind. | Whirlwind.
+- Herr Hoppel. | Mr. Hoppity.
+- Aktie. | Dividend.
+frage 3: Es ist schön, mit jemandem zu reden. Wann darf ich denn zum Essen kommen? | It is nice to talk to somebody. When may I come to dinner?
+- Am Donnerstag. Es gibt Pudding. | On Thursday. There will be pudding.
+- Am Montag. Es gibt Linsen. | On Monday. There will be lentils.
+- Gar nicht. | Never.
+
+[kadenz]
+ding instrument: Eine kleine Geige. Am Hals steht: Für Allegra, zum siebten Geburtstag. | A small violin. On the neck it says: for Allegra, on her seventh birthday.
+ding brief: Verehrte Frau Kadenz, unser Hund singt jetzt mit. Bitte üben Sie wieder abends. | Dear Miss Cadence, our dog now sings along. Please go back to practising in the evenings.
+ding urkunde: Goldene Stimmgabel für das leiseste Konzert des Jahres. | The Golden Tuning Fork, for the quietest concert of the year.
+ding gemaelde: Ein Gewitter über dem Meer. Darunter steht: So klang es damals. | A thunderstorm over the sea. Underneath: this is how it used to sound.
+ding pflanze: Ein Farn. Auf dem Schild steht: Mag Walzer, hasst Märsche. | A fern. The label says: likes waltzes, hates marches.
+ding kalender: Sonntag: keine Schüler. Drei Ausrufezeichen. | Sunday: no pupils. Three exclamation marks.
+frage 1: Wenn Sie sich wieder beschweren wollen: Wen störe ich denn diesmal? | If this is another complaint: whom am I disturbing this time?
+- Niemanden. Der Hund singt gerne mit. | Nobody. The dog enjoys singing along.
+- Den Bürgermeister. | The mayor.
+- Mich. Sehr. | Me. Very much.
+frage 2: Ach. Dann rufen Sie wegen des Preises an? Wofür habe ich ihn noch bekommen? | Oh. Then you are ringing about the prize? What was it for again?
+- Für das leiseste Konzert. | For the quietest concert.
+- Für das längste Konzert. | For the longest concert.
+- Für die schönste Frisur. | For the prettiest hair.
+frage 4: Sie kennen sich ja aus. Mein Farn lässt die Blätter hängen. Was soll ich ihm spielen? | You are well informed. My fern is drooping. What should I play for it?
+- Einen Walzer. | A waltz.
+- Einen Marsch. | A march.
+- Nichts. Er ist taub. | Nothing. It is deaf.
+frage 3: Früher hatte ich ein Stück, das klang wie die Natur selbst. Wissen Sie noch, wie? | I used to have a piece that sounded like nature itself. Do you remember what it was like?
+- Wie ein Gewitter über dem Meer. | Like a thunderstorm over the sea.
+- Wie eine Amsel am Morgen. | Like a blackbird in the morning.
+- Wie Regen auf Blech. | Like rain on tin.
+
+[tiede]
+ding schiff: Ein Flaschenschiff. Auf dem Korken: gebaut im längsten Winter, an drei Abenden. | A ship in a bottle. On the cork: built in the longest winter, in three evenings.
+ding foto: Tiede mit einem riesigen Fisch. Bei genauem Hinsehen ist der Fisch aus Holz. | Mr. Tidewell with an enormous fish. On closer inspection the fish is made of wood.
+ding buch: Das Logbuch. Heute: drüben gewesen. Gestern: hüben gewesen. | The log book. Today: went across. Yesterday: came back.
+ding hut: Eine Kapitänsmütze. Im Futter steckt ein Fahrschein nach Amerika, nie benutzt. | A captain’s cap. Tucked in the lining is a ticket to America, never used.
+ding brief: Lieber Bruder, hier in den Bergen ist es sehr trocken. Schick bitte Wasser. | Dear brother, it is very dry up here in the mountains. Please send water.
+ding gemaelde: Ein Leuchtturm. Darunter: Hier wollte Mutter immer wohnen. | A lighthouse. Underneath: Mother always wanted to live here.
+frage 2: Fähre Zuversicht, Tiede. Wenn Sie rüberwollen: Wo bin ich denn gerade? | Ferry Good Hope, Tidewell speaking. If you want to cross: which side am I on just now?
+- Drüben. | The far side.
+- Hüben. | The near side.
+- Mittendrin. | In the middle.
+frage 1: Stimmt genau. Sie haben bestimmt von meinem großen Fang gehört. Was für ein Fisch! | Quite right. I expect you have heard about my great catch. What a fish!
+- Wie aus dem Holz geschnitzt. | You could carve it out of wood.
+- Der war doch gekauft. | But you bought that one.
+- Ich mag keinen Fisch. | I do not like fish.
+frage 4: Sie verstehen etwas von der See. Mein Bruder leider nicht. Wissen Sie, wo der wohnt? | You know about the sea. My brother does not, alas. Do you know where he lives?
+- In den Bergen. | In the mountains.
+- Auf einer Insel. | On an island.
+- In Amerika. | In America.
+frage 3: Ich selbst wäre auch fast einmal weit gefahren. Raten Sie, wohin. | I nearly went on a long journey myself once. Guess where to.
+- Nach Amerika. | To America.
+- Zum Leuchtturm. | To the lighthouse.
+- Ans andere Ufer. | To the other bank.
+
+[obacht]
+ding urkunde: Gewählt mit einer Stimme Mehrheit. Handschriftlich: meiner eigenen. | Elected by a majority of one vote. In handwriting: my own.
+ding kalender: Alles voll. Nur am Freitag steht: nichts, streng geheim. | Everything is full. Only Friday says: nothing, top secret.
+ding spielzeug: Ein Holzpferd mit Amtskette. | A wooden horse wearing a chain of office.
+ding gemaelde: Der Marktplatz im Regen. Darunter: So ist es meistens. | The market square in the rain. Underneath: this is what it is usually like.
+ding brief: Sehr geehrte Frau Obacht, der Brunnen spritzt nicht, er spuckt. | Dear Mayor Heed, the fountain does not splash, it spits.
+ding pflanze: Ein Kaktus mit Schild: der Finanzausschuss. | A cactus with a label: the finance committee.
+frage 4: Rathaus, Obacht, es ist mitten in der Nacht. Ist es wieder der Brunnen? | Town hall, Heed speaking, it is the middle of the night. Is it the fountain again?
+- Ja. Er spuckt. | Yes. It is spitting.
+- Ja. Er ist weg. | Yes. It has gone.
+- Welcher Brunnen? | What fountain?
+frage 3: Notiert. Und sagen Sie, wie ist das Wetter auf dem Marktplatz? Ich komme hier ja nie heraus. | Noted. And tell me, what is the weather like in the square? I never get out of here.
+- Regen, wie meistens. | Rain, as usual.
+- Strahlender Sonnenschein. | Brilliant sunshine.
+- Schnee bis zum Fensterbrett. | Snow up to the window sill.
+frage 0: Sie sind gut informiert. Haben Sie mich eigentlich gewählt? | You are well informed. Did you vote for me, by the way?
+- Es kam auf jede Stimme an. Auf eine besonders. | Every vote counted. One in particular.
+- Alle haben Sie gewählt, wirklich alle. | Everybody voted for you, absolutely everybody.
+- Es war gar keine Wahl. | There was no election.
+frage 1: Hm. Wann hätte ich denn einmal Zeit für einen Spaziergang im Regen? | Hm. When would I ever have time for a walk in the rain?
+- Am Freitag. Ich sage es keinem. | On Friday. I shall not tell a soul.
+- Am Montag, gleich früh. | On Monday, first thing.
+- In vier Jahren. | In four years.
+
+[baiser]
+ding foto: Ein Paar vor einer sehr hohen Torte. Oben auf der Torte ist ein Loch. | A couple in front of a very tall cake. There is a hole in the top of the cake.
+ding buch: Rezepte. Bei Baiser steht: niemals die Ofentür öffnen, auch nicht aus Liebe. | Recipes. Next to meringue it says: never open the oven door, not even for love.
+ding brief: Antrag Nummer neununddreißig: Willst du mich diesmal vielleicht aber wirklich heiraten? | Proposal number thirty-nine: will you perhaps this time, however, truly marry me?
+ding pokal: Goldener Löffel für den höchsten Eischnee im Land. | The Golden Spoon, for the tallest egg whites in the land.
+ding hut: Ein Schleier. Angeheftet: Ich denke noch darüber nach. | A veil. Pinned to it: I am still thinking about it.
+ding pflanze: Ein Brautstrauß, getrocknet. Er ist nie geworfen worden. | A bridal bouquet, dried. It was never thrown.
+frage 2: Konditorei Baiser. Schatz, geh du doch ran. Nein, du. Ja, hallo? Den wievielten Antrag soll ich ihr schreiben? | Meringue’s. You answer it, dear. No, you. Hello? Which number proposal should I be writing?
+- Den vierzigsten. | The fortieth.
+- Den ersten. | The first.
+- Lieber keinen mehr. | Better not write any more.
+frage 4: Den vierzigsten! Und was, meinen Sie, wird sie diesmal sagen? | The fortieth! And what do you suppose she will say this time?
+- Dass sie noch darüber nachdenkt. | That she is still thinking about it.
+- Dass sie einen anderen hat. | That there is somebody else.
+- Dass die Ofentür offen steht. | That the oven door is open.
+frage 1: Hier ist jetzt Frau Baiser. Er meint es ja gut. Aber was hat er bei der ersten Torte falsch gemacht? | This is Mrs. Meringue now. He means well. But what did he do wrong with the first cake?
+- Die Ofentür geöffnet. Aus Liebe. | He opened the oven door. For love.
+- Salz statt Zucker genommen. | He used salt instead of sugar.
+- Er hat sie allein gegessen. | He ate it all by himself.
+frage 5: Woher wissen Sie das bloß? Dann sagen Sie mir auch noch: Was fehlt uns eigentlich noch? | However do you know that? Then tell me one more thing: what is it we are still missing?
+- Jemand muss endlich den Strauß werfen. | Somebody has to throw that bouquet at last.
+- Ein größerer Ofen. | A larger oven.
+- Mehr Eischnee. | More egg whites.
+
+[fernblick]
+ding gemaelde: Ein selbst gemalter Sternenhimmel. Ein Stern heißt: Fliegendreck, bitte prüfen. | A home-made star chart. One star is called: fly dirt, please check.
+ding urkunde: Für die Entdeckung eines Planeten. Handschriftlich: aus Versehen. | For the discovery of a planet. In handwriting: by accident.
+ding buch: Tagebuch. Heute nichts Neues im Weltall. | A diary. Nothing new in outer space today.
+ding foto: Eine Frau mit strengem Dutt. Darunter: Mutter, der hellste Stern von allen. | A woman with a severe bun. Underneath: Mother, the brightest star of all.
+ding hut: Eine Pudelmütze mit Ohrenklappen. Darin: für Außerirdische eine Nummer größer nehmen. | A bobble hat with ear flaps. Inside: for aliens, go up one size.
+ding brief: Sehr geehrter Professor, der Mond ist nicht kaputt, das ist die Rückseite. | Dear Professor, the moon is not broken, that is the back of it.
+frage 2: Sind Sie das endlich, da draußen? Was gibt es Neues im Weltall? | Is that you at last, out there? What is new in outer space?
+- Heute nichts. | Nothing today.
+- Einen neuen Planeten. | A new planet.
+- Der Mond ist kaputt. | The moon is broken.
+frage 5: Genau das habe ich auch notiert. Und der Mond? Ich mache mir Sorgen. | That is just what I wrote down. And the moon? I have been worried.
+- Der ist in Ordnung. Das war nur die Rückseite. | It is all right. That was only the back of it.
+- Der ist weg. | It has gone.
+- Der ist aus Käse. | It is made of cheese.
+frage 4: Da bin ich erleichtert. Falls Sie einmal landen: Welche Mützengröße tragen Sie? | What a relief. Should you ever land: what size hat do you take?
+- Eine Nummer größer als Sie. | One size larger than yours.
+- Gar keine. Es zieht hier nicht. | None at all. There is no draught up here.
+- Kindergröße. | Child’s size.
+frage 3: Eine letzte Frage. Welcher Stern ist von dort aus der hellste? | One last question. Which star is the brightest from up there?
+- Ihre Mutter. | Your mother.
+- Die Sonne. | The sun.
+- Der Fliegendreck. | The fly dirt.
+
+[leisetritt]
+ding pokal: Pokal der Zunft: für den leisesten Abgang. Er quietscht, wenn man ihn hebt. | Trophy of the guild: for the quietest exit. It squeaks when you lift it.
+ding brief: Lieber Egon, ich war gestern bei dir. Du hast nichts gemerkt. Deine F. | Dear Egon, I came to your house yesterday. You did not notice. Yours, F.
+ding kalender: Jeden Dienstag: einbrechen, zur Übung, bei mir selbst. | Every Tuesday: break in, for practice, at my own house.
+ding hut: Eine schwarze Maske, frisch gebügelt. Größe achtundfünfzig. | A black mask, freshly ironed. Size fifty-eight.
+ding foto: Zwei junge Leute auf einem Dach. Beide lachen, beide haben einen Sack dabei. | Two young people on a roof. Both are laughing, both are carrying a sack.
+ding buch: Handbuch für Einbrecher. Erste Regel, unterstrichen: niemals ans Telefon gehen. | A manual for burglars. Rule one, underlined: never answer the telephone.
+frage 5: Leisetritt. Moment. Welche Regel habe ich gerade gebrochen? | Tiptoe. One moment. Which rule have I just broken?
+- Die erste. Niemals ans Telefon gehen. | The first. Never answer the telephone.
+- Niemals schlafen. | Never sleep.
+- Niemals den eigenen Namen sagen. | Never give your own name.
+frage 2: Fachleute, also. Welcher Tag ist heute, und was mache ich da? | Professionals, I see. What day is it today, and what do I do on it?
+- Dienstag. Sie brechen bei sich ein. | Tuesday. You break into your own house.
+- Mittwoch. Sie haben frei. | Wednesday. It is your day off.
+- Sonntag. Sie gehen in die Kirche. | Sunday. You go to church.
+frage 0: Nicht schlecht. Und wofür habe ich meinen Pokal bekommen? | Not bad. And what did I get my trophy for?
+- Für den leisesten Abgang. Dabei quietscht er. | For the quietest exit. Even though it squeaks.
+- Für den größten Sack. | For the biggest sack.
+- Für das schönste Schloss. | For the finest lock.
+frage 4: Eine Frage noch, ganz ohne Falle. War Friedel damals auf dem Dach eigentlich glücklich? | One last question, and no tricks. Back then on the roof, was Frieda actually happy?
+- Sie hat gelacht. | She was laughing.
+- Sie hatte Höhenangst. | She was afraid of heights.
+- Sie war gar nicht dabei. | She was not even there.

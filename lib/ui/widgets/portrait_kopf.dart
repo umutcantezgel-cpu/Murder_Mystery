@@ -3,7 +3,7 @@ part of 'portrait.dart';
 /// Kopf der Büste: Ohren, Gesicht, Bart und Brille.
 extension _PortraetKopf on PortraitPainter {
   void _kopf(Canvas c, FigurAussehen a, _Masse m) {
-    if (a.hut != 'kopftuch' && !(a.frisur == Frisur.lang && !a.hochgesteckt) && !_langesHaar(a)) _ohren(c, a, m);
+    if (a.hut != 'kopftuch' && !(a.frisur == Frisur.lang && !a.hochgesteckt) && !_langesHaar(a) && a.frisur != Frisur.peruecke) _ohren(c, a, m);
     final form = m.gesicht;
     final haut = a.haut;
     final warm = mix(shade(haut, -0.42), const Color(0xFF7A2E22), 0.28);

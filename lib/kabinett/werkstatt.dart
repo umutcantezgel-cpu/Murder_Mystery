@@ -159,6 +159,7 @@ class Werkstatt {
         'tastenplan' => _tastenplan(r, s, v),
         'entlasten' => _entlasten(r, s, v),
         'fleckenprobe' => _fleckenprobe(r, s, v),
+        'papagei' => _papagei(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -781,6 +782,28 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Ein Papagei mit vielen Stimmen. Später reden drei durcheinander, und ganz am Ende haben alle Federn dieselbe Farbe, nur nicht dasselbe Muster.
+  Json _papagei(Rng r, int s, Json v) {
+    final runden = const [[1, 2], [2, 2], [2, 3], [3, 3], [3, 3]][s], leute = ([...(v['leute']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(runden.fold(0, (a, n) => a + n)).toList();
+    final eigen = [...(v['eigen']! as List)]..shuffleMit(r), gut = [...(v['gut']! as List)]..shuffleMit(r);
+    var i = 0, e = 0;
+    final teile = <Json>[], stimmen = <Json>[];
+    for (final (nr, n) in runden.indexed) {
+      final ids = <String>[];
+      for (var k = 0; k < n; k++) {
+        final p = leute[i], saetze = (p[4]! as List);
+        // Reden drei zugleich, sagt jeder nur etwas Kurzes, sonst passt es nicht auf die Theke.
+        final kurz = [for (final t in saetze) if (_t(t).split(' ').length <= 4) t], satz = _t(r.pick(n > 2 ? kurz : saetze));
+        ids.add(p[0]! as String);
+        stimmen.add({'id': p[0], 'name': _t(p[1]), 'ding': p[2], 'text': _t(p[3]), 'satz': sprache == 'de' ? '„$satz“' : '“$satz”', 'gut': _t(gut[i % gut.length]), if (s == 4) 'farbe': '#C9B4E8'});
+        i++;
+      }
+      final wie = const [[0, 1], [0, 2], [2, 2], [2, 2], [3, 3]][s][nr];
+      teile.add({'stimmen': ids, if (wie > 0) 'eigen': [for (var k = 0; k < wie; k++) _t(eigen[e++ % eigen.length])].join(' ')});
+    }
+    return {'anfang': _t(r.pick(v['anfang']! as List)), 'falsch': _t(r.pick(v['falsch']! as List)), 'stimmen': stimmen, 'runden': teile};
+  }
+
   /// Flecken zum Nachmachen. Später steht mehr im Regal, manches sieht sich ähnlich, und auf einem Stück ist zweierlei.
   Json _fleckenprobe(Rng r, int s, Json v) {
     final alle = {for (final z in (v['zeug']! as List).cast<List<Object?>>()) z[0]! as String: z}, n = const [2, 2, 3, 3, 3][s], viel = const [2, 3, 4, 5, 6][s];

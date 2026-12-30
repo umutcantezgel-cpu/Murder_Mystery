@@ -1,0 +1,81 @@
+# Was Oma am Funkgerät sagt. Schlüssel: Deutsch | Englisch. Mehrere Zeilen je Schlüssel, eine davon kommt.
+# {platz} {ding} {muster} füllt das Foto.
+
+lampe_halt: Ich halte still wie ein Kerzenständer. | I am holding still, like a candlestick.
+lampe_halt: Gut. Keine Bewegung. Mein Arm wird ja nicht müde. | Very well. Not a twitch. It is not as if my arm gets tired.
+lampe_katze: Huch, die Katze! Da leuchten wir lieber nicht hin. | Goodness, the cat! Let us not shine a light on that.
+lampe_katze: Vorsicht, da liegt etwas mit Krallen. | Careful, there is something with claws over there.
+lampe_hab: Hab eine! | Got one!
+lampe_hab: Eingesteckt. Meine Schürze klimpert schon. | Pocketed. My apron is jingling already.
+lampe_hab: Meine Knie danken es euch nicht. Aber ich habe sie. | My knees do not thank you. But I have it.
+lampe_alle: Das war die letzte. Jetzt bitte nicht hüpfen. | That was the last one. Now kindly do not skip about.
+lampe_alle: Alle beisammen. Wie damals im Klassenzimmer. | All present. Just like at school.
+lampe_nichts: Hier ist nichts. Leuchte einmal weiter. | Nothing here. Shine it somewhere else.
+lampe_nichts: Nur Staub. Der ist aber auch schon alt. | Only dust. Though it is quite an old one.
+klopf_ich: Jetzt klopfe ich. Ohren auf. | My turn to knock. Ears open.
+klopf_ich: Ich bin dran. Hör gut hin. | It is my turn. Listen closely.
+klopf_du: Jetzt klopfst du. Schön deutlich, bitte. | Now you knock. Nice and clear, please.
+klopf_du: Du bist dran. Klopf so, wie es auf dem Zettel steht. | Your turn. Knock it just as it says on the note.
+klopf_wie: Wie bitte? Das klang nach einem Specht. | I beg your pardon? That sounded like a woodpecker.
+klopf_wie: Noch einmal, Schatz. Meine Ohren sind so alt wie ich. | Once more, dear. My ears are as old as I am.
+schmiere_igel: Ach, nein. Nur ein Igel. Ein sehr würdevoller. | Oh, no. It is only a hedgehog. A very dignified one.
+schmiere_igel: Falscher Alarm. Der hier leuchtet nicht, der schnauft nur. | False alarm. This one has no lantern, he only snuffles.
+schmiere_zeitung: Das ist bloß der Zeitungsjunge. Weitermachen. | It is only the paper boy. Carry on.
+schmiere_zeitung: Nur die Zeitung. Morgen stehen wir hoffentlich nicht darin. | Just the newspaper. With any luck we shall not be in it tomorrow.
+schmiere_still: Ich bin ein Möbelstück. | I am a piece of furniture.
+schmiere_still: Ich atme nur noch durch die Nase. | I am breathing through my nose.
+schmiere_fund: Eine einzelne Socke. In jeder Schublade der Welt liegt eine. | A single sock. There is one in every drawer in the world.
+schmiere_fund: Drei Knöpfe und ein Liebesbrief. Den lese ich nicht. Nicht jetzt. | Three buttons and a love letter. I shall not read it. Not now.
+schmiere_fund: Die hier war aufgeräumt. Unheimlich. | This one was tidy. How sinister.
+schmiere_ungeduld: Schläfst du? Ich mache jetzt weiter. | Are you asleep? I am carrying on now.
+schmiere_ungeduld: Meine Hand wird steif. Ich fange wieder an. | My hand is going stiff. I am starting again.
+tragen_hund: Hoch, hoch! Vor dir liegt ein Hund! | Up, up! There is a dog in front of you!
+tragen_hund: Heb an! Da schläft wer mit vier Beinen! | Lift! Somebody with four legs is asleep there!
+tragen_hocker: Hoch! Da steht ein Hocker! | Up! There is a stool!
+tragen_hocker: Füße hoch und Truhe auch, ein Hocker! | Feet up and trunk up, a stool!
+tragen_leuchter: Runter! Der Leuchter hängt tief! | Down! The chandelier hangs low!
+tragen_leuchter: Tief, ganz tief! Da kommt der Leuchter! | Low, very low! Here comes the chandelier!
+tragen_waesche: Ducken! Da hängt Wäsche! | Duck! There is washing on the line!
+tragen_waesche: Runter! Oder du trägst gleich ein fremdes Nachthemd! | Down! Or you will be wearing a stranger’s nightshirt!
+schluessel_falsch: Falsch herum, Schatz. Das andere Links. | Wrong way, dear. The other left.
+schluessel_falsch: Da hat einer von uns in die falsche Richtung gedreht. Ich sage nicht, wer. | One of us turned the wrong way. I shall not say who.
+schluessel_spaet: Nicht zusammen. Wir müssen im selben Augenblick drehen. | Not together. We have to turn at the very same moment.
+schluessel_spaet: Knapp vorbei. Noch einmal, auf Jetzt. | Just missed it. Once more, on now.
+schluessel_wohin: Und meiner? Wohin muss ich drehen? | And mine? Which way do I turn?
+schluessel_wohin: Du siehst doch meinen Zettel. Links oder rechts? | You can see my note. Left or right?
+plan_knarrt: Autsch. Die hat schon damals geknarrt. | Ouch. That one creaked back then as well.
+plan_knarrt: Das war laut. Das hat man bis hierher gehört. | That was loud. I heard it all the way over here.
+plan_leer: Um mich herum ist gar nichts. Nur dunkel. | There is nothing around me at all. Just dark.
+plan_leer: Ich fasse links und rechts ins Leere. | I am reaching left and right and finding nothing.
+plan_wand: Da ist eine Wand. Sie war vor mir da. | That is a wall. It was here before me.
+plan_wand: Aua. Wand. | Ow. Wall.
+foto_sorte: {platz} stand {ding}. | {platz} there was {ding}.
+foto_sorte: {platz}, da sehe ich {ding}. | {platz}, I can see {ding}.
+foto_muster: {platz} stand etwas, das war {muster}. | {platz} there was something, and it was {muster}.
+foto_muster: {platz}: Was es war, erkenne ich nicht, aber es war {muster}. | {platz}: I cannot make out what it was, but it was {muster}.
+foto_genau: {platz} stand {ding}, und zwar {muster}. | {platz} there was {ding}, and it was {muster}.
+foto_nein: Nein, nein. Auf meinem Foto sieht das anders aus. | No, no. It looks different in my photograph.
+foto_nein: Noch nicht ganz. Ich gehe es noch einmal durch. | Not quite yet. I shall go through it once more.
+foto_zwei: Fast. Da sind nur zwei vertauscht. | Nearly. Only two of them are the wrong way round.
+foto_fertig: Halt, das ist es! Genau so war es. Fass nichts mehr an und sag, dass es stimmt. | Stop, that is it! Just as it was. Touch nothing else and say it is right.
+foto_fragt: Ist es jetzt richtig? Dann sag es mir. | Is it right now? Then do tell me.
+telefon_hilft_nicht: Das hilft mir gerade nicht. Lies etwas anderes vor. | That does not help me just now. Read me something else.
+telefon_hilft_nicht: Schön, aber danach wurde ich nicht gefragt. | Charming, but that is not what I was asked.
+telefon_was: Ich stehe im Zimmer. Was will man denn von uns wissen? | I am in the room. What do they want to know?
+telefon_was: Sag mir die Frage, dann suche ich die Antwort. | Tell me the question and I shall find the answer.
+safe_eins: Klack. Das war einer. | Click. That was one.
+safe_eins: Hörst du das? So klingt Zufriedenheit. | Do you hear that? That is the sound of contentment.
+seil_halt: Still! Da schaut jemand heraus! | Still! Somebody is looking out!
+seil_halt: Nicht ziehen! Ein Fenster! | Do not pull! A window!
+seil_ruck: Hau, ruck! Wie früher. | Heave, ho! Just like old times.
+seil_ruck: Du ziehst, ich ziehe. So einfach ist das. | You pull, I pull. It is as simple as that.
+los: Leise jetzt. | Quietly now.
+los: Handschuhe an. | Gloves on.
+los: Und Schuhe abputzen. | And wipe your shoes.
+geschafft: Sauber. Weiter. | Neatly done. Onwards.
+geschafft: Das habe ich früher auch nicht besser gekonnt. | I could not have done it better in my day.
+geschafft: Das hat keiner gehört. Ich schon, aber ich zähle nicht. | Nobody heard that. I did, but I do not count.
+geschafft: So, das war das. Nächstes Zimmer. | There, that is that. Next room.
+wach: Oje. Jetzt nur nichts Falsches sagen. | Oh dear. Now do not say anything wrong.
+wach: Ganz ruhig. Antwortet einfach, das hilft fast immer. | Stay calm. Simply answer, it nearly always works.
+wach: Das ist mir auch passiert. Zweimal habe ich danach Tee bekommen. | That happened to me too. Twice I was given tea afterwards.

@@ -143,6 +143,22 @@
         "einstimmung"
       ],
       "inhalt": "b8726d301fb799e2"
+    },
+    {
+      "id": "maskenball",
+      "titel": "Letzter Tanz 1764",
+      "untertitel": "Oben in der Bibliothek sitzt der Gastgeber und ist tot. Unten im Ballsaal tanzt er noch.",
+      "ton": "humor",
+      "freiAb": 0,
+      "vorlage": "content/scenarios/ravensmoor.json",
+      "faehigkeiten": [
+        "druckspiel",
+        "steckbriefe",
+        "klassen",
+        "diashow",
+        "einstimmung"
+      ],
+      "inhalt": "eca65f7e18d9d2c5"
     }
   ]
 }

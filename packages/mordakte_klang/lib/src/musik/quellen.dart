@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleDruckmesser, quelleEierkocher, quelleEisketten, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFrachter, quelleFritteuse, quelleFuellfeder, quelleGeige, quelleGulasch, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleKopierer, quelleKugelstoss, quelleLahmuhr, quelleLaufband, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleMueller, quelleNaehmaschine, quelleNeuneimer, quelleNotstrom, quellePumpen, quelleRadiokind, quelleRohratem, quelleRohrklopfen, quelleRositippt, quelleSchlaflager, quelleSchlafradio, quelleSchluesselbein, quelleSchokobrunnen, quelleSchokokessel, quelleSchwan, quelleTeich, quelleTischtennis, quelleTorwerk, quelleTrueffel, quelleVermittlung, quelleWalzerschritte, quelleWalzwerk, quelleWasserpilz, quelleWerkstatt, quelleZimmerneun;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleDruckmesser, quelleEierkocher, quelleEisketten, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFrachter, quelleFritteuse, quelleFuellfeder, quelleGeige, quelleGondel, quelleGulasch, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleKopierer, quelleKugelstoss, quelleLahmuhr, quelleLaufband, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleMueller, quelleNaehmaschine, quelleNeuneimer, quelleNotstrom, quellePfau, quellePumpen, quelleRadiokind, quelleRohratem, quelleRohrklopfen, quelleRositippt, quelleSchlaflager, quelleSchlafradio, quelleSchluesselbein, quelleSchokobrunnen, quelleSchokokessel, quelleSchwan, quelleTeich, quelleTischtennis, quelleTorwerk, quelleTrueffel, quelleVermittlung, quelleWalze, quelleWalzerschritte, quelleWalzwerk, quelleWasserpilz, quelleWassertor, quelleWerkstatt, quelleZimmerneun;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
@@ -117,6 +117,10 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_trueffel': quelleTrueffel,
   'quelle_torwerk': quelleTorwerk,
   'quelle_druckmesser': quelleDruckmesser,
+  'quelle_walze': quelleWalze,
+  'quelle_pfau': quellePfau,
+  'quelle_gondel': quelleGondel,
+  'quelle_wassertor': quelleWassertor,
   'quelle_werkstatt': quelleWerkstatt,
   'quelle_neuneimer': quelleNeuneimer,
   'quelle_fuellfeder': quelleFuellfeder,

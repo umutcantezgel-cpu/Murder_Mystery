@@ -1,0 +1,27 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad fiammetta: finale.fiammetta.<ende> (4) und rueckblende.fiammetta.",
+  "eintraege": [
+    {
+      "id": "finale.fiammetta.ende_meister",
+      "text": "Du klagst Fiammetta an, und es stimmt. In ihrer weißen Maske klebt das Gold der Sonne. Im dritten Gipskopf steckt das rote Büchlein. Die Glocke läutet, und Fiammetta nimmt als Erste ihre Maske ab. Ich habe ihm jedes Gesicht gemacht, sagt sie, und dann wollte er keins mehr. Du öffnest das rote Büchlein. Auf der ersten Seite steht: „Wie man ein Graf ist.“ Dann kommen dreißig Jahre Notizen: wie man sich verbeugt, wie man Suppe isst und wann man besser nur nickt. Er war nie ein Graf. Er hieß Beppe und war der Harlekin einer Wanderbühne. Der echte Graf lief vor dreißig Jahren davon und ließ alle im Stich. Beppe sprang für einen Abend ein, und der Abend hörte nicht mehr auf. Um Mitternacht wollte er es sagen. Zwischen den Seiten liegt der Rest von ihrem Zettel: „… denn sie gehören in das schönste Schaufenster am Markusplatz. Der Laden ist gekauft. Bitte eine Maske mit Eselsohren für mich zurücklegen.“ Fiammetta sucht in allen zwölf Taschen nach einem Tuch. Die letzte Seite ist für dich: „Für den Gast mit der falschen Einladung. Ich habe es sofort gemerkt. Unter uns Falschen: Schön, dass Sie geblieben sind.“"
+    },
+    {
+      "id": "finale.fiammetta.ende_teilerfolg",
+      "text": "Du klagst Fiammetta an, und es stimmt. An deinem Beweis ist aber die Farbe noch nicht trocken. Fiammetta gesteht trotzdem, denn schlechte Masken trägt sie nicht. Er wollte keine mehr von mir, sagt sie. Das rote Büchlein taucht erst im Sommer auf, als ein Gipskopf vom Regal fällt. Darin liegt ein halber Zettel. Der Laden am Markusplatz hat bis heute ein leeres Schaufenster, und davor bleiben die Leute stehen."
+    },
+    {
+      "id": "finale.fiammetta.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Ballsaal ist es so still, dass man das Wachs tropfen hört. Jemand hebt die Hände und findet keine Worte. Bei Sonnenaufgang steigt eine Unschuldige oder ein Unschuldiger in das Boot der Herren der Nacht. Fiammetta winkt dem Boot nach und hält sich dabei ein Tuch vor die Nase. Sie sagt, es sei der Gips. Als sie das Tuch wegsteckt, glänzt darin etwas. Gold geht aus Stoff nie wieder ganz heraus."
+    },
+    {
+      "id": "finale.fiammetta.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Die Glocke läutet, und niemand hört sie. Jemand ruft: „Es war der Pfau!“ Ein anderer ruft: „Es war ein Gespenst, und es konnte tanzen!“ Bei Sonnenaufgang legt endlich das Boot der Polizei an, und alle laufen auf den nassen Steg. Die Akte bleibt offen. In der Werkstatt schauen hundert Masken von der Wand. Eine ist aus Gips und trägt noch immer einen schwarzen Umhang. Der Doktor klopft ihr im Vorbeigehen auf die Schulter. Er wartet kurz, ob jemand niest, und geht dann weiter."
+    },
+    {
+      "id": "rueckblende.fiammetta",
+      "text": "Am Mittag findet Fiammetta einen Zettel des Grafen. „Keine Maske von Fiammetta kommt mir mehr ins Haus“, steht darauf. Dass die Hälfte fehlt, sieht sie nicht. Nach dem Essen liegt der silberne Löwe in ihrer Schürze. In der Bibliothek sitzt der Graf in Hausschuhen und übt eine kleine Rede. „Meine Damen und Herren“, sagt er, „ich heiße Beppe.“ Weiter kommt er nicht, denn es klopft. Um zwanzig nach neun fällt neben ihm die Stundenkerze um und geht aus. Unter den weißen Masken sieht man nur geradeaus. So merkt niemand, dass an Fiammettas Platz eine Gipsbüste steht. Dann beginnt die Spieluhr. Die goldene Sonne tanzt durch jedes Zimmer, und alle sehen den Grafen. Nur die Schritte sind kleiner als sonst. Hinter der Spiegeltür bindet sie schnell ihre weiße Maske um. An ihrer Nase ist noch Gold."
+    }
+  ]
+}

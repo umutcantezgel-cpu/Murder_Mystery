@@ -104,6 +104,7 @@ const Map<String, ({String atmosphaere, int halbtoene})> akteKlang = {
   'abendfrieden': (atmosphaere: 'atmo_garten', halbtoene: -5),
   'siegel': (atmosphaere: 'atmo_wueste', halbtoene: -4),
   'zartbitter': (atmosphaere: 'atmo_schokolade', halbtoene: -3),
+  'maskenball': (atmosphaere: 'atmo_palazzo', halbtoene: 5),
 };
 
 /// Wo die Kurzfälle des Tages spielen. Ein neuer Fall ohne Eintrag klingt nach
@@ -195,11 +196,13 @@ const klangGast = Klangbild(musik: null, atmosphaere: null);
 /// Stille in einem Spielteil ([Musikregie.spielteil]). Anders als [klangGast] endet sie, sobald man ihn verlässt.
 const klangStill = Klangbild(musik: null, pegel: 0, atmosphaere: null);
 
-/// Wie es am Ort der Akte gerade klingt. Zwei Nächte ändern sich unterwegs: Der
-/// Nachtexpress bleibt im Schnee stecken, und am Blue Palm kommt der Hurrikan an.
+/// Wie es am Ort der Akte gerade klingt. Drei Nächte ändern sich unterwegs: Der
+/// Nachtexpress bleibt im Schnee stecken, am Blue Palm kommt der Hurrikan an, und im Palazzo
+/// Serafin steigt das Wasser auf die dritte Stufe.
 String abendOrt(String? akte, PartyPhase phase, int runde) => switch (akte) {
   'nachtexpress' when !const {PartyPhase.titel, PartyPhase.einrichtung, PartyPhase.rollen, PartyPhase.intro}.contains(phase) => 'atmo_schneezug',
   'blue_palm' when runde >= 3 && !const {PartyPhase.aufloesung, PartyPhase.ende}.contains(phase) => 'atmo_hurrikan',
+  'maskenball' when runde >= 3 && !const {PartyPhase.aufloesung, PartyPhase.ende}.contains(phase) => 'atmo_hochwasser',
   _ => akteKlang[akte]?.atmosphaere ?? 'atmo_buero',
 };
 

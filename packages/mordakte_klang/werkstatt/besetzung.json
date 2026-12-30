@@ -43,6 +43,11 @@
   "ferdinand": ["paul", 1.5, "alt"],
   "schutz_klein": ["michael", 3], "schutz_gross": ["charles", -3], "chor": ["fantine", 0]
  },
+ "maskenball": {
+  "tazio": ["michael", 0.5], "fiammetta": ["eve", 0], "nico": ["george", 1.5], "ginevra": ["mary", 0.5],
+  "bettina": ["jane", 1.5], "oreste": ["charles", -1], "eusebio": ["paul", -3, "alt"], "aurora": ["fantine", -1.5],
+  "leone": ["michael", -3, "alt"]
+ },
  "tagesfall": {
   "trockener-mantel": [["eve", 0], ["george", 0], ["anna", -1.5]],
   "kuckuck": [["charles", -2], ["mary", 0], ["jane", 0]],

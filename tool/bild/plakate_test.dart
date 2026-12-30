@@ -21,6 +21,7 @@ const _besetzung = {
   'abendfrieden': ['hilde', 'tarek', 'ruediger'],
   'siegel': ['harriet', 'idris', 'nadia'],
   'zartbitter': ['finchen', 'balduin', 'philippa'],
+  'maskenball': ['aurora', 'oreste', 'bettina'],
 };
 
 /// Leute aus der Altstadt: die Plakate der Beschattungen und des freien Spaziergangs.

@@ -89,6 +89,9 @@ enum HandgriffArt {
   /// Zwei Tonspuren übereinanderschieben, bis sich auslöscht, was in beiden steckt (`gegenton_spiel.dart`).
   gegenton,
 
+  /// Ein Papagei macht mehrere Leute durcheinander nach: Wörter fangen, Stimmen erkennen (`papagei_spiel.dart`).
+  papagei,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

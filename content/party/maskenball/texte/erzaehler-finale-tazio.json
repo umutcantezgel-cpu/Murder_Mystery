@@ -1,0 +1,27 @@
+{
+  "settingId": "maskenball",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad tazio: finale.tazio.<ende> (4) und rueckblende.tazio.",
+  "eintraege": [
+    {
+      "id": "finale.tazio.ende_meister",
+      "text": "Du klagst Tazio an, und es stimmt. Am Haken des goldenen Mantels hängt die Wolle von seiner linken Wade. Im größten Tanzschuh steckt das rote Büchlein. Die Glocke läutet, und Tazio nimmt die Maske ab und verbeugt sich, tief und ganz langsam. Zwölf Jahre lang habe ich gezählt, sagt er, und dann zählt man selbst nicht mehr. Du öffnest das rote Büchlein. Auf der ersten Seite steht: „Wie man ein Graf ist.“ Dann kommen dreißig Jahre Notizen: wie man sich verbeugt, wie man Suppe isst und wann man besser nur nickt. Er war nie ein Graf. Er hieß Beppe und war der Harlekin einer Wanderbühne. Der echte Graf lief vor dreißig Jahren davon und ließ alle im Stich. Beppe sprang für einen Abend ein, und der Abend hörte nicht mehr auf. Um Mitternacht wollte er es sagen. Zwischen den Seiten liegt der Rest von seinem Zettel: „… denn dann hat er seine eigene Schule, mit Fenstern zum Platz. Der erste Schüler bin ich. Die Waden darf er mitbringen.“ Tazio liest den letzten Satz und steht zum ersten Mal ganz schief. Die letzte Seite ist für dich: „Für den Gast mit der falschen Einladung. Ich habe es sofort gemerkt. Unter uns Falschen: Schön, dass Sie geblieben sind.“"
+    },
+    {
+      "id": "finale.tazio.ende_teilerfolg",
+      "text": "Du klagst Tazio an, und es stimmt. Dein Beweis hat aber noch einen falschen Schritt. Tazio gesteht trotzdem, denn falsche Schritte tun ihm weh. Er wollte mich nicht mehr, sagt er. Das rote Büchlein taucht erst im nächsten Winter auf, als jemand mit sehr großen Füßen tanzen lernen will. Darin liegt ein halber Zettel. Die Schule am Platz macht trotzdem auf. An der Tür steht sein Name, und Bettina gibt den Anfängerkurs."
+    },
+    {
+      "id": "finale.tazio.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Ballsaal ist es so still, dass man das Wachs tropfen hört. Jemand hebt die Hände und findet keine Worte. Bei Sonnenaufgang steigt eine Unschuldige oder ein Unschuldiger in das Boot der Herren der Nacht. Tazio steht am Steg und zählt die Ruderschläge mit, bis man sie nicht mehr hört. Danach steigt er die Treppe hinauf und verbeugt sich oben nicht. Bettina wäscht am Montag die Waden. Eine davon ist viel leichter als die andere."
+    },
+    {
+      "id": "finale.tazio.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Die Glocke läutet, und niemand hört sie. Jemand ruft: „Es war der Pfau!“ Ein anderer ruft: „Es war ein Gespenst, und es konnte tanzen!“ Bei Sonnenaufgang legt endlich das Boot der Polizei an, und alle laufen auf den nassen Steg. Die Akte bleibt offen. Im Speisesaal steht ein Kleiderständer in Maske und Umhang neben der Tafel. Bettina hängt den Umhang ordentlich in den Schrank. Dann wippt sie mit der Fußspitze, vierhundert Takte lang, ganz allein. Es fehlt jemand, der mitzählt."
+    },
+    {
+      "id": "rueckblende.tazio",
+      "text": "Am Montag findet Tazio einen Zettel des Grafen. „Den Tanzmeister brauche ich ab Aschermittwoch nicht mehr“, steht darauf. Dass die Hälfte fehlt, sieht er nicht. Nach dem Essen steckt der silberne Löwe unter seinem Umhang. In der Bibliothek sitzt der Graf in Hausschuhen und übt eine kleine Rede. „Meine Damen und Herren“, sagt er, „ich heiße Beppe.“ Weiter kommt er nicht, denn es klopft. Um zwanzig nach neun fällt neben ihm die Stundenkerze um und geht aus. Unter den weißen Masken sieht man nur geradeaus. So merkt niemand, dass an Tazios Platz ein Kleiderständer steht. Dann beginnt die Spieluhr. Die goldene Sonne tanzt durch jedes Zimmer, absichtlich ein wenig schlecht. Es ist das Schwerste, was er je getanzt hat. Hinter der Spiegeltür zieht er sich um und bleibt an einem Haken hängen. Eine Wade ist jetzt dünner."
+    }
+  ]
+}

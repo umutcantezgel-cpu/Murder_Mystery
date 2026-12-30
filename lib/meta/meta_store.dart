@@ -14,6 +14,7 @@ import '../gesucht/stand.dart';
 import '../maulwurf/stand.dart';
 import '../elstern/stand.dart';
 import '../butler/stand.dart';
+import '../rueckwaerts/stand.dart' show Nachtstand;
 import '../vogelfrei/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
@@ -829,6 +830,12 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// „Einbruch rückwärts“: die zwölf Nächte, Aufträge des Tages, alte Fotos und eine angefangene Nacht mit Oma.
+  Nachtstand get rueckwaerts => Nachtstand(switch (_get('rueckwaerts')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('rueckwaerts', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Der Abreißkalender: abgerissene Blätter und was aus den Fundstücken wurde.
   Kalenderstand get kalender => Kalenderstand(switch (_get('kalender')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('kalender', jsonEncode(stand));
@@ -863,7 +870,7 @@ class MetaStore extends ChangeNotifier {
   (String, Stammrundenstand)? _stammrunde;
 
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren, den Elstern, dem Maulwurf, der Stammrunde und dem Abreißkalender. Jeder richtig
+  /// Zeitung, dem falschen Alibi, dem Augenzeugen, dem Gerücht, dem Haus Unruh, dem Hotel Sonderbar, „Gesucht!“, dem Kinoklavier, den blinden Passagieren, den Elstern, dem Maulwurf, Oma Dietrichs Nächten, der Stammrunde und dem Abreißkalender. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -888,6 +895,7 @@ class MetaStore extends ChangeNotifier {
       elstern.sterne,
       vogelfrei.sterne,
       butler.sterne,
+      rueckwaerts.sterne,
       bunterabend.sterne,
       maulwurf.sterne,
       stammrunde.sterne,

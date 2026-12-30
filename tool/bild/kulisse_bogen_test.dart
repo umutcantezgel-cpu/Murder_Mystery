@@ -18,7 +18,7 @@ void main() {
   probeKulisse = Platform.environment['KULISSE'];
   test('Kulissenbogen', () async {
     final nur = Platform.environment['AKTE'];
-    for (final fall in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter']) {
+    for (final fall in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter', 'maskenball']) {
       if (nur != null && nur != fall) continue;
       final d = klassenDaten(fall);
       final uhr = Stopwatch()..start();

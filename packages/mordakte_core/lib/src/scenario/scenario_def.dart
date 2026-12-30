@@ -187,7 +187,7 @@ class ThemeDef {
   ];
 
   static const weathers = {'rain', 'snow', 'neon', 'dust', 'laub', 'none'};
-  static const backdrops = {'none', 'keller', 'burg', 'burgsommer', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad'};
+  static const backdrops = {'none', 'keller', 'burg', 'burgsommer', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad', 'lagune'};
 
   /// Liegt draußen Schnee oder Eis? Auf der Tannenhöhe auch bei Eisregen.
   bool get verschneit => weather == 'snow' || backdrop == 'tannenhoehe';
@@ -196,7 +196,7 @@ class ThemeDef {
   bool get herbst => weather == 'laub';
 
   /// Haus mit Garten, gleich in welcher Umgebung.
-  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad'}.contains(backdrop);
+  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see', 'freibad', 'lagune'}.contains(backdrop);
 
   ThemeDef({
     required this.palette,

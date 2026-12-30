@@ -37,6 +37,8 @@ final Map<String, (Bus Function(KlangZufall z, int v), double)> _katalog = {
   'seil': (_seil, -29),
   'eis': (_eis, -29),
   'turm': (_turm, -28),
+  'pfau': (_pfau, -27),
+  'gondel': (_gondel, -28),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -463,4 +465,46 @@ Bus _turm(KlangZufall z, int v) {
     _stoss(p, z, ab, 0.10, 0.02, Filter.band(900, q: 0.8));
   }
   return _fern(p, dumpf: 1500, raum: _hof(), hall: 1.0, nach: 1.8);
+}
+
+/// Unten im Hof ruft ein Pfau. Es klingt, als hätte sich eine Katze an einer Trompete versucht.
+Bus _pfau(KlangZufall z, int v) {
+  final rufe = v == 1 ? const [(0.05, 0.62, 1.0), (0.95, 0.70, 0.9)] : const [(0.05, 0.78, 1.0)];
+  final p = Float64List(_n(2.0));
+  for (final (ab, lang, a) in rufe) {
+    final f1 = Filter.band(1050, q: 2.2), f2 = Filter.band(2100, q: 2.8), f3 = Filter.band(3300, q: 3), i0 = _n(ab), n = _n(lang);
+    var ph = 0.0;
+    for (var i = 0; i < n; i++) {
+      final u = i / n;
+      // „Mi“ springt hinauf, „jau“ rutscht wieder herunter.
+      final f = u < 0.28 ? 430 + 470 * weich(u / 0.28) : 900 - 380 * math.pow((u - 0.28) / 0.72, 1.3);
+      ph += f * (1 + 0.012 * math.sin(zweiPi * 31 * i / musikRate) + 0.02 * z.rauschen()) / musikRate;
+      final s = 2 * (ph - ph.floorToDouble()) - 1 + 0.12 * z.rauschen();
+      p[i0 + i] += a * weich(u / 0.06) * weich((1 - u) / 0.3) * (f1.schritt(s) + 0.8 * f2.schritt(s) + 0.35 * f3.schritt(s));
+    }
+  }
+  return _fern(p, dumpf: 2600, raum: _hof(), hall: 0.7, nach: 1.6);
+}
+
+/// Unten am Wasser stößt eine Gondel gegen ihren Pfahl, und jemand ruft um die Ecke, bevor er kommt: Das machen sie hier so.
+Bus _gondel(KlangZufall z, int v) {
+  final p = Float64List(_n(3.4));
+  for (final (ab, a) in v == 1 ? const [(0.05, 1.0), (0.42, 0.5), (1.9, 0.6)] : const [(0.05, 0.7)]) {
+    for (final (f, m, t60) in const [(92.0, 0.9, 0.30), (171.0, 0.5, 0.2), (288.0, 0.28, 0.1)]) {
+      mode(p, f * (1 + 0.04 * z.rauschen()), 0.5 * a * m, t60, ab: _n(ab));
+    }
+    _stoss(p, z, ab + 0.1, 0.05 * a, 0.13, Filter.band(600, q: 0.8));
+  }
+  if (v == 2) {
+    // „Oè!“
+    final f1 = Filter.band(520, q: 2.5), f2 = Filter.band(980, q: 3), n = _n(1.15), i0 = _n(1.2);
+    var ph = 0.0;
+    for (var i = 0; i < n; i++) {
+      final u = i / n, f = u < 0.35 ? 165 + 60 * weich(u / 0.35) : 225 - 45 * (u - 0.35) / 0.65;
+      ph += f * (1 + 0.01 * math.sin(zweiPi * 5.4 * i / musikRate)) / musikRate;
+      final s = 2 * (ph - ph.floorToDouble()) - 1;
+      p[i0 + i] += 0.5 * weich(u / 0.08) * weich((1 - u) / 0.35) * (f1.schritt(s) + (0.4 + 0.5 * weich((u - 0.35) / 0.1)) * f2.schritt(s));
+    }
+  }
+  return _fern(p, dumpf: 1300, raum: _hof(), hall: 0.9, nach: 1.7);
 }

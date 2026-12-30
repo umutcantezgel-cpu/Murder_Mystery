@@ -272,6 +272,40 @@ final Map<String, Map<String, List<Dia>>> _akten = {
       _hell('am_marmortisch', ['valentin'], spiel: {'valentin': DiaRolle.kommt(['geben', 'umsehen'])}),
     ],
   },
+  'maskenball': {
+    'fiammetta': [
+      _frueher('am_werktisch', ['fiammetta'], spiel: {'fiammetta': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _frueher('am_lesesessel', ['leone'], spiel: {'leone': DiaRolle.steht(['reden', 'notiz'], zu: '')}),
+      _still('am_lesesessel', 'leone', 'fiammetta'),
+      _dunkel('an_den_gipskoepfen', []),
+      _hell('im_ballsaal', ['fiammetta'], zoom: 1.7, spiel: {'fiammetta': DiaRolle.kommt(['jubel', 'winken', 'hurra'], zu: '')}),
+      _nacht('im_dienergang', ['fiammetta'], spiel: {'fiammetta': DiaRolle.kommt(['geben', 'umsehen'], tempo: 2.2)}),
+    ],
+    'ginevra': [
+      _frueher('am_schreibtisch', ['ginevra'], spiel: {'ginevra': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _frueher('am_lesesessel', ['leone'], spiel: {'leone': DiaRolle.steht(['reden', 'notiz'], zu: '')}),
+      _still('am_lesesessel', 'leone', 'ginevra'),
+      _dunkel('im_spiegelgang', []),
+      _hell('im_ballsaal', ['ginevra'], zoom: 1.7, spiel: {'ginevra': DiaRolle.kommt(['jubel', 'winken', 'hurra'], zu: '')}),
+      _nacht('im_dienergang', ['ginevra'], spiel: {'ginevra': DiaRolle.kommt(['geben', 'umsehen'], tempo: 2.2)}),
+    ],
+    'nico': [
+      _frueher('an_der_seekiste', ['nico'], spiel: {'nico': DiaRolle.steht(['notiz', 'umsehen'])}),
+      _frueher('am_lesesessel', ['leone'], spiel: {'leone': DiaRolle.steht(['reden', 'notiz'], zu: '')}),
+      _still('am_lesesessel', 'leone', 'nico'),
+      _dunkel('am_wassertor', []),
+      _hell('im_ballsaal', ['nico'], zoom: 1.7, spiel: {'nico': DiaRolle.kommt(['jubel', 'winken', 'hurra'], zu: '')}),
+      _nacht('im_dienergang', ['nico'], spiel: {'nico': DiaRolle.kommt(['zuhoeren', 'umsehen'], tempo: 2.2)}),
+    ],
+    'tazio': [
+      _frueher('in_der_ankleide', ['tazio'], spiel: {'tazio': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _frueher('am_lesesessel', ['leone'], spiel: {'leone': DiaRolle.steht(['reden', 'notiz'], zu: '')}),
+      _still('am_lesesessel', 'leone', 'tazio'),
+      _dunkel('an_der_hutschachtel', []),
+      _hell('im_ballsaal', ['tazio'], zoom: 1.7, spiel: {'tazio': DiaRolle.kommt(['jubel', 'winken', 'hurra'], zu: '')}),
+      _nacht('im_dienergang', ['tazio'], spiel: {'tazio': DiaRolle.kommt(['geben', 'bueckt'], tempo: 2.2)}),
+    ],
+  },
 };
 
 /// Je Akte und Täter der Satz, mit dem jedes Bild beginnt (ab 0 gezählt). Deutsch und Englisch
@@ -321,6 +355,12 @@ const Map<String, Map<String, List<int>>> _saetze = {
     'kaspar': [0, 4, 7, 10, 11, 13],
     'rosalie': [0, 4, 6, 9, 11, 13],
     'valentin': [0, 4, 7, 10, 13, 14],
+  },
+  'maskenball': {
+    'fiammetta': [0, 4, 7, 8, 10, 13],
+    'ginevra': [0, 4, 7, 8, 10, 13],
+    'nico': [0, 4, 7, 8, 10, 13],
+    'tazio': [0, 4, 7, 8, 10, 13],
   },
 };
 
