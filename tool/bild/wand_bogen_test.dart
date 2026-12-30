@@ -80,6 +80,7 @@ import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
 import 'package:mordakte/handgriffe/bild/handyfoto.dart';
 import 'package:mordakte/handgriffe/bild/hausordnung.dart';
 import 'package:mordakte/handgriffe/bild/kastanien.dart';
+import 'package:mordakte/handgriffe/bild/schreibprobe.dart';
 import 'package:mordakte/handgriffe/bild/laufweg.dart';
 import 'package:mordakte/handgriffe/bild/kleiderstange.dart';
 import 'package:mordakte/handgriffe/bild/tuchprobe.dart';
@@ -104,6 +105,8 @@ import 'package:mordakte/handgriffe/handyfoto_spiel.dart';
 import 'package:mordakte/handgriffe/hausordnung.dart';
 import 'package:mordakte/handgriffe/hausordnung_spiel.dart';
 import 'package:mordakte/handgriffe/kastanien_spiel.dart';
+import 'package:mordakte/handgriffe/schreibprobe.dart';
+import 'package:mordakte/handgriffe/schreibprobe_spiel.dart';
 import 'package:mordakte/handgriffe/laufweg.dart';
 import 'package:mordakte/handgriffe/laufweg_spiel.dart';
 import 'package:mordakte/handgriffe/kleiderstange.dart';
@@ -1486,6 +1489,40 @@ void main() {
         await _ruhe(t, 12);
         await knips();
         await _ruhe(t, 60);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'schreibprobe') {
+        final zustand = t.state(find.byType(Schreibprobe)) as dynamic, spiel = zustand.spiel as SchreibprobeSpiel, plan = zustand.plan as Probenplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_00');
+        for (final (nr, i) in [for (final x in [false, true]) for (var i = 0; i < spiel.zettel.length; i++) if (spiel.gesucht(i) == x) i].indexed) {
+          if (nr > 0 && !spiel.gesucht(i)) continue;
+          await t.tapAt(plan.ort(i) * u);
+          await _ruhe(t, 12);
+          if (nr == 0) await knips();
+          for (var j = 0; j < 40 && !spiel.getippt; j++) {
+            await t.tapAt(plan.taste((j * 7 + 3) % 32) * u);
+            await _ruhe(t, 3);
+            if (nr == 0 && j == 4) await knips();
+          }
+          await _ruhe(t, 14);
+          await knips();
+          final f = await t.startGesture(plan.probe.center * u);
+          await f.moveTo(Offset.lerp(plan.probe.center, plan.auflage(spiel.jetzt!.zeilen), 0.6)! * u);
+          await _ruhe(t, 3);
+          await f.moveTo(plan.auflage(spiel.jetzt!.zeilen) * u);
+          await _ruhe(t, 2);
+          await f.up();
+          await _ruhe(t, 34);
+          await knips();
+          await _ruhe(t, 40);
+          await knips();
+        }
+        await _ruhe(t, 40);
         await knips();
         expect(spiel.fertig, isTrue);
         return;

@@ -1030,6 +1030,20 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `schreibprobe`: auf welcher Maschine wurde das getippt?
+
+Jede alte Schreibmaschine hat ihre Macken: ein Buchstabe fehlt, einer hüpft, einer steht schief. Man nimmt einen Zettel, tippt ihn ab (irgendwo auf die Tasten tippen,
+darüberstreichen, gedrückt halten oder die richtige Tastatur) und zieht ihn auf das Blatt. Was nicht Strich für Strich passt, wird eingekreist. Gesucht ist, was nicht
+von hier stammt, oder umgekehrt. Regeln: `schreibprobe_spiel.dart`, Bild: `bild/schreibprobe.dart`, die Maschine selbst kommt aus `bild/protokoll.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `maschine` | welches Zeichen wie aussieht: `{"e": "fehlt", "a": "hoch"}`, dazu `tief`, `schief`, `blass`, `voll` (zugeschmiert) und `doppelt` |
+| `zettel` | zwei bis sechs: `text` (höchstens drei Zeilen zu 18 Zeichen), `macken` (die der anderen Maschine; fehlt es, stammt der Zettel von hier), `gut` (was man nach dem Vergleich denkt), `form`: `etikett` für einen Aufkleber |
+| `gesucht` | `fremd` (so, wenn nichts dasteht) oder `hier` |
+| `proben` | so viele andere muss man zur Gegenprobe auch verglichen haben |
+| `lack`, `anfang` | Farbe der Maschine und was dasteht, bis man etwas tut |
+
 ## `hausordnung`: die Regeln beim Wort nehmen
 
 Ein Zimmer, ein Wachdienst mit Stempel und eine Hausordnung, in der alles steht. Man zieht eine Regel auf das Ding, für das sie gelten soll (oder tippt erst die Regel

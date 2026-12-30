@@ -15715,5 +15715,45 @@
   "auftakt_laeuten": "Läuten",
   "auftakt_nochmal": "Noch einmal läuten",
   "auftakt_eintreten": "Eintreten",
-  "auftakt_ueberspringen": "Überspringen"
+  "auftakt_ueberspringen": "Überspringen",
+  "handgriff_schreibprobe_hilfe": "Tipp auf einen Zettel. Dann schreibst du ihn ab.",
+  "@handgriff_schreibprobe_hilfe": {
+    "description": "Anleitung: einen getippten Zettel auswählen und auf der Schreibmaschine nachtippen"
+  },
+  "handgriff_schreibprobe_fremd": "Was wurde nicht hier getippt?",
+  "@handgriff_schreibprobe_fremd": {
+    "description": "Auftrag: den Zettel finden, der von einer anderen Schreibmaschine stammt"
+  },
+  "handgriff_schreibprobe_hier": "Was wurde hier getippt?",
+  "@handgriff_schreibprobe_hier": {
+    "description": "Auftrag: den Zettel finden, der von dieser Schreibmaschine stammt"
+  },
+  "handgriff_schreibprobe_erst": "Nimm erst einen Zettel.",
+  "@handgriff_schreibprobe_erst": {
+    "description": "Man drückt Tasten, hat aber noch nichts zum Abtippen"
+  },
+  "handgriff_schreibprobe_tippen": "Tipp drauflos oder streich über die Tasten.",
+  "@handgriff_schreibprobe_tippen": {
+    "description": "Der gewählte Zettel hängt über der Schreibmaschine, jetzt wird getippt"
+  },
+  "handgriff_schreibprobe_legen": "Fertig. Zieh den Zettel auf das Blatt.",
+  "@handgriff_schreibprobe_legen": {
+    "description": "Alles ist abgetippt, jetzt Zettel und Blatt übereinanderlegen"
+  },
+  "handgriff_schreibprobe_gleich": "Strich für Strich gleich. Das kommt von hier.",
+  "@handgriff_schreibprobe_gleich": {
+    "description": "Der Zettel wurde auf dieser Schreibmaschine getippt"
+  },
+  "handgriff_schreibprobe_anders": "Das hat eine andere Maschine getippt.",
+  "@handgriff_schreibprobe_anders": {
+    "description": "Der Zettel wurde auf einer anderen Schreibmaschine getippt"
+  },
+  "handgriff_schreibprobe_gegenprobe": "Und zur Gegenprobe noch einen anderen Zettel.",
+  "@handgriff_schreibprobe_gegenprobe": {
+    "description": "Der gesuchte Zettel ist gefunden, zum Beweis fehlt noch ein Vergleich"
+  },
+  "handgriff_schreibprobe_tipp": "Nimm den Zettel, der leuchtet.",
+  "@handgriff_schreibprobe_tipp": {
+    "description": "Tipp: Ein Zettel leuchtet"
+  }
 }

@@ -1171,6 +1171,19 @@ const laufwegSzene = <String, Object?>{
   'fehlt': 'Und aus der Küche?',
 };
 
+const schreibprobeSzene = <String, Object?>{
+  'handgriff': 'schreibprobe',
+  'id': 'schreibprobe',
+  'titel': 'Klapperkiste',
+  'maschine': {'e': 'fehlt', 'a': 'hoch'},
+  'proben': 1,
+  'zettel': [
+    {'text': 'Kaffee gibt es immer, auch am Abend.'},
+    {'text': 'Bitte gleich anhören. L.', 'form': 'etikett', 'macken': <String, String>{}, 'gut': 'Hier sitzt jedes e.'},
+    {'text': 'Wer Hunger hat, soll klopfen.'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

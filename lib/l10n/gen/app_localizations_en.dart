@@ -23634,4 +23634,38 @@ class LEn extends L {
 
   @override
   String get auftakt_ueberspringen => 'Skip';
+
+  @override
+  String get handgriff_schreibprobe_hilfe => 'Tap a note. Then you copy it.';
+
+  @override
+  String get handgriff_schreibprobe_fremd => 'Which one wasn’t typed here?';
+
+  @override
+  String get handgriff_schreibprobe_hier => 'Which one was typed here?';
+
+  @override
+  String get handgriff_schreibprobe_erst => 'Take a note first.';
+
+  @override
+  String get handgriff_schreibprobe_tippen =>
+      'Just type, or sweep across the keys.';
+
+  @override
+  String get handgriff_schreibprobe_legen =>
+      'Done. Drag the note onto the sheet.';
+
+  @override
+  String get handgriff_schreibprobe_gleich =>
+      'The same, stroke for stroke. That one is from here.';
+
+  @override
+  String get handgriff_schreibprobe_anders => 'A different machine typed that.';
+
+  @override
+  String get handgriff_schreibprobe_gegenprobe =>
+      'And now another note, just to be sure.';
+
+  @override
+  String get handgriff_schreibprobe_tipp => 'Take the note that’s glowing.';
 }

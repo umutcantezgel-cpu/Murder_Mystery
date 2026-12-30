@@ -23694,4 +23694,40 @@ class LDe extends L {
 
   @override
   String get auftakt_ueberspringen => 'Überspringen';
+
+  @override
+  String get handgriff_schreibprobe_hilfe =>
+      'Tipp auf einen Zettel. Dann schreibst du ihn ab.';
+
+  @override
+  String get handgriff_schreibprobe_fremd => 'Was wurde nicht hier getippt?';
+
+  @override
+  String get handgriff_schreibprobe_hier => 'Was wurde hier getippt?';
+
+  @override
+  String get handgriff_schreibprobe_erst => 'Nimm erst einen Zettel.';
+
+  @override
+  String get handgriff_schreibprobe_tippen =>
+      'Tipp drauflos oder streich über die Tasten.';
+
+  @override
+  String get handgriff_schreibprobe_legen =>
+      'Fertig. Zieh den Zettel auf das Blatt.';
+
+  @override
+  String get handgriff_schreibprobe_gleich =>
+      'Strich für Strich gleich. Das kommt von hier.';
+
+  @override
+  String get handgriff_schreibprobe_anders =>
+      'Das hat eine andere Maschine getippt.';
+
+  @override
+  String get handgriff_schreibprobe_gegenprobe =>
+      'Und zur Gegenprobe noch einen anderen Zettel.';
+
+  @override
+  String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
 }

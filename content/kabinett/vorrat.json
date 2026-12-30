@@ -1146,6 +1146,18 @@
    "was": "schuhabdruck",
    "farbe": "6B5A3E"
   },
+  "schreibprobe": {
+   "name": [
+    "Klapperkiste",
+    "Rattletrap"
+   ],
+   "text": [
+    "Jede alte Schreibmaschine hat ihre Macken. Tipp es ab und leg es übereinander.",
+    "Every old typewriter has its quirks. Copy the note and lay one over the other."
+   ],
+   "was": "schreibmaschine",
+   "farbe": "7A5560"
+  },
   "hausordnung": {
    "name": [
     "Paragrafenreiten",
@@ -10513,6 +10525,168 @@
      "Werkstatt",
      "Workshop"
     ]
+   ]
+  },
+  "schreibprobe": {
+   "titel": [
+    [
+     "Klapperkiste",
+     "Rattletrap"
+    ],
+    [
+     "Ein Buchstabe hüpft",
+     "One letter hops"
+    ],
+    [
+     "Wer hat das getippt?",
+     "Who typed this?"
+    ],
+    [
+     "Bitte mit Durchschlag",
+     "With a carbon copy, please"
+    ]
+   ],
+   "fremd": [
+    "Was wurde nicht hier getippt?",
+    "Which one wasn’t typed here?"
+   ],
+   "hier": [
+    "Was wurde hier getippt?",
+    "Which one was typed here?"
+   ],
+   "hilfen": [
+    [
+     "Tipp den ersten Zettel ab, egal welchen. Dann kennst du die Macken dieser Maschine.",
+     "Copy the first note, any of them. Then you know this machine’s quirks."
+    ],
+    [
+     "Such nach Buchstaben, die hüpfen, schief stehen oder ganz fehlen.",
+     "Look for letters that hop, lean or are missing altogether."
+    ],
+    [
+     "Vergleiche immer denselben Buchstaben. Am besten das kleine e, das kommt überall vor.",
+     "Always compare the same letter. The small e is best, it turns up everywhere."
+    ]
+   ],
+   "start_fremd": [
+    [
+     "Einer dieser Zettel kam von anderswo, sagt {A}. Tipp auf einen.",
+     "One of these notes came from somewhere else, says {A}. Tap one."
+    ],
+    [
+     "{A} will alles selbst getippt haben. Fast alles. Tipp auf einen Zettel.",
+     "{A} claims to have typed them all. Nearly all. Tap a note."
+    ],
+    [
+     "Eine Maschine, lauter Zettel, und einer davon ist geschummelt. Tipp auf einen.",
+     "One machine, plenty of notes, and one of them is a fake. Tap one."
+    ]
+   ],
+   "start_hier": [
+    [
+     "Nur einer dieser Zettel stammt von dieser Maschine. Tipp auf einen.",
+     "Only one of these notes came from this machine. Tap one."
+    ],
+    [
+     "{A} fragt sich, wer hier nachts heimlich tippt. Tipp auf einen Zettel.",
+     "{A} wonders who has been typing here at night. Tap a note."
+    ],
+    [
+     "{A} hat die Maschine auf dem Flohmarkt gekauft. Was hat sie früher geschrieben? Tipp auf einen Zettel.",
+     "{A} bought the machine at a flea market. What did it write before that? Tap a note."
+    ]
+   ],
+   "ende": [
+    [
+     "{A} klebt den Zettel ins Album. Es heißt: Beweise, die keiner braucht.",
+     "{A} sticks the note in an album. Its title: evidence nobody needs."
+    ],
+    [
+     "„Buchstaben haben Gesichter“, sagt {A}. „Man muss sie nur nachtippen.“",
+     "“Letters have faces,” says {A}. “You only have to type them to see.”"
+    ],
+    [
+     "{A} ölt die Maschine. Jetzt tippt sie fehlerfrei, und keiner erkennt sie wieder.",
+     "{A} oils the machine. Now it types perfectly, and nobody recognises it any more."
+    ],
+    [
+     "{A} hat noch eine Kiste mit Zetteln. Und noch eine. Aber nicht heute.",
+     "{A} has another box of notes. And another one. But not today."
+    ]
+   ],
+   "texte": [
+    [
+     "Bitte nicht an der Lampe drehen.",
+     "Please do not turn the lamp."
+    ],
+    [
+     "Der Kuchen gehört mir. Alle drei.",
+     "The cake is mine. All three of them."
+    ],
+    [
+     "Wer das liest, gießt die Blumen.",
+     "If you can read this, water the plants."
+    ],
+    [
+     "Ich war es nicht. Es war der Wind.",
+     "It was not me. It was the wind again."
+    ],
+    [
+     "Heute keine Briefe. Nur Rechnungen.",
+     "No letters again today. Only bills."
+    ],
+    [
+     "Die Leiter ist nur ausgeliehen.",
+     "The ladder is only here on loan."
+    ],
+    [
+     "Schuhe aus. Der Boden ist ganz neu.",
+     "Shoes off, please. The floor is new."
+    ],
+    [
+     "Treffen um acht am alten Brunnen.",
+     "Meet me at eight near the old well."
+    ],
+    [
+     "Das Klavier bitte nicht füttern.",
+     "Please do not feed the grand piano."
+    ],
+    [
+     "Zwei Eier, bitte. Und keine Fragen.",
+     "Two eggs, please. And no questions."
+    ],
+    [
+     "Der Regen ist leider ausverkauft.",
+     "Sorry, the rain is sold out today."
+    ],
+    [
+     "Tante Erna weiß alles. Fast alles.",
+     "Aunt Erna knows it all. Nearly all."
+    ],
+    [
+     "Der Hund hat heute seinen freien Tag.",
+     "The dog has the day off. Ask later."
+    ],
+    [
+     "Unter der Treppe wohnt ein Igel.",
+     "A hedgehog lives under the stairs."
+    ],
+    [
+     "Bin gleich zurück. Seit Dienstag.",
+     "Back in a minute. Since Tuesday."
+    ],
+    [
+     "Der Schlüssel liegt nicht im Blumentopf.",
+     "The key is not under the flowerpot."
+    ]
+   ],
+   "lack": [
+    "7FA393",
+    "C98A94",
+    "8FA3B8",
+    "C9A15A",
+    "6E7F6A",
+    "A08FB4"
    ]
   },
   "hausordnung": {
