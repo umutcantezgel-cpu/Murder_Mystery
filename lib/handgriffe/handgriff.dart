@@ -194,6 +194,9 @@ enum HandgriffArt {
   /// Ein Tier mit etwas Leckerem ans Ziel locken.
   locken,
 
+  /// Im Nebel mit der Hand an einem warmen Rohr entlang, bis man dort ist, wo jemand anders auch war.
+  leitung,
+
   /// Lampen in einem Stollen aufhängen, bis alles hell ist und keine die andere blendet.
   lampen,
 

@@ -69,7 +69,7 @@ class Tuchmaler {
       c
         ..scale(p.k * dichte)
         ..translate(_handmass.width / 2, 27);
-      _hand(Stift(c, 21));
+      flacheHand(Stift(c, 21));
     });
     for (final t in s.tuecher) {
       final r = p.faecher[t.nr].size;
@@ -155,16 +155,16 @@ class Tuchmaler {
   }
 
   /// Eine flache Hand von oben, der Arm kommt von gegenüber.
-  static void _hand(Stift st) {
+  static void flacheHand(Stift st, {Color aermel = const Color(0xFF4A6178)}) {
     final c = st.c;
     // Der Ärmel einer Arbeitsjacke.
     final arm = Path()..moveTo(-5.8, -29)..lineTo(-4.6, -8.6)..quadraticBezierTo(0, -7.6, 4.6, -8.6)..lineTo(6, -29)..close();
-    st.koerper(arm, const Color(0xFF4A6178), h: 0.7, glanz: 0.12);
+    st.koerper(arm, aermel, h: 0.7, glanz: 0.12);
     for (final (a, b) in const [(Offset(-3.6, -20), Offset(-2.4, -10)), (Offset(1.4, -24), Offset(2.8, -11)), (Offset(-0.8, -17), Offset(0.2, -10.4)), (Offset(3.2, -27), Offset(4.2, -20)), (Offset(-2.6, -28), Offset(-1.2, -21))]) {
       st.linie(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo((a.dx + b.dx) / 2 + 0.9, (a.dy + b.dy) / 2, b.dx, b.dy), const Color(0x40101820), 0.4);
     }
     st
-      ..koerper(Path()..moveTo(-4.9, -10.6)..quadraticBezierTo(0, -9.4, 4.9, -10.6)..lineTo(4.7, -7.8)..quadraticBezierTo(0, -6.6, -4.7, -7.8)..close(), const Color(0xFF3E5368), h: 0.4)
+      ..koerper(Path()..moveTo(-4.9, -10.6)..quadraticBezierTo(0, -9.4, 4.9, -10.6)..lineTo(4.7, -7.8)..quadraticBezierTo(0, -6.6, -4.7, -7.8)..close(), ton(aermel, -0.16), h: 0.4)
       ..kreis(const Offset(3.2, -8.7), 0.42, const Color(0xFF25313E));
     // Die Finger, danach der Rücken darüber.
     void finger(Offset a, Offset b, Offset e, double d) {

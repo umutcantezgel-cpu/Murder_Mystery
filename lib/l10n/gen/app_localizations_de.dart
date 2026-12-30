@@ -10178,18 +10178,63 @@ class LDe extends L {
   }
 
   @override
-  String handgriff_locken_hilfe(String name) {
-    return 'Tippe auf eine Stelle und leg ein Blatt hin. $name schaut nur geradeaus.';
+  String get handgriff_leitung_hilfe =>
+      'Leg die Hand auf das Rohr und zieh sie weiter. Oder tippe dorthin, wo sie hin soll.';
+
+  @override
+  String get handgriff_leitung_auftrag =>
+      'Such mit der Hand den Weg. Sehen kannst du ihn nicht.';
+
+  @override
+  String get handgriff_leitung_abdruck =>
+      'Ein Abdruck aus Ruß. Hier hat sich schon jemand festgehalten.';
+
+  @override
+  String get handgriff_leitung_falsch => 'Hier geht es nicht weiter.';
+
+  @override
+  String get handgriff_leitung_heiss =>
+      'Viel zu heiß! Deine Hand ist schon wieder am Abzweig, bevor du es merkst.';
+
+  @override
+  String get handgriff_leitung_da =>
+      'Pling. Deine Hand liegt auf einem Rad aus Eisen.';
+
+  @override
+  String get handgriff_leitung_tipp =>
+      'Hier entlang. Bis zur nächsten Biegung.';
+
+  @override
+  String handgriff_locken_hilfe(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Tippe auf eine Stelle und leg eine schiefe Praline hin. $name schaut nur geradeaus.',
+      'other':
+          'Tippe auf eine Stelle und leg ein Blatt hin. $name schaut nur geradeaus.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_blind(String name) {
-    return 'Das sieht $name von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.';
+  String handgriff_locken_blind(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Das sieht $name von dort nicht. Tippe die Praline an, dann nimmst du sie wieder.',
+      'other':
+          'Das sieht $name von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_beere(String name) {
-    return 'Eine Erdbeere! $name hat alles andere vergessen. Du trägst ihn zurück.';
+  String handgriff_locken_beere(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein':
+          'Kartoffeln! $name hat alles andere vergessen. Du trägst es zurück. Es ist schwerer, als es aussieht.',
+      'other':
+          'Eine Erdbeere! $name hat alles andere vergessen. Du trägst ihn zurück.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -10203,21 +10248,33 @@ class LDe extends L {
   }
 
   @override
-  String handgriff_locken_tipp(String name) {
-    return 'Das sieht er. Und Erdbeeren sieht $name von dort keine.';
+  String handgriff_locken_tipp(String tier, String name) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': 'Das sieht es. Und Kartoffeln sieht $name von dort keine.',
+      'other': 'Das sieht er. Und Erdbeeren sieht $name von dort keine.',
+    });
+    return '$_temp0';
   }
 
   @override
   String get handgriff_locken_vorn => 'Von vorn';
 
   @override
-  String handgriff_locken_rest(int n) {
-    return '$n Blätter';
+  String handgriff_locken_rest(String tier, int n) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': '$n Pralinen',
+      'other': '$n Blätter',
+    });
+    return '$_temp0';
   }
 
   @override
-  String handgriff_locken_feld(int reihe, int feld) {
-    return 'Reihe $reihe, Feld $feld: Hier sieht er ein Blatt.';
+  String handgriff_locken_feld(String tier, int reihe, int feld) {
+    String _temp0 = intl.Intl.selectLogic(tier, {
+      'schwein': 'Reihe $reihe, Feld $feld: Hier sieht es eine Praline.',
+      'other': 'Reihe $reihe, Feld $feld: Hier sieht er ein Blatt.',
+    });
+    return '$_temp0';
   }
 
   @override

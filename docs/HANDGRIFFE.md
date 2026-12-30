@@ -437,6 +437,22 @@ nach einer Weile die Kante zucken. Fertig ist man, wenn jede Rückseite gelesen 
 Im Drehbuch: `+karte farbe=b9d6ea hand=1` mit `# Name`, den Zeilen der Vorderseite,
 `! ` für jede Zeile der Rückseite und `> ` für die Bemerkung.
 
+## `leitung`: im Nebel am warmen Rohr entlang
+
+Eine Wand voller Rohre, und davor so viel Nebel, dass man nur die eigene Hand sieht. Man zieht sie am Rohr weiter oder tippt
+dorthin, wo sie hin soll; sie bleibt immer auf dem Rohr. Vom großen Rad geht eine warme Leitung bis zum Hahn im Gießsaal.
+Unterwegs zweigt ab, was zu heiß ist (dann zuckt die Hand zurück), was kalt ist, und eins, das genauso warm ist, aber voll
+Staub. An fünf Biegungen findet man Abdrücke aus Ruß. Am Schluss geht der Nebel weg, und man sieht den ganzen Weg. Regeln und
+Rohrnetz: `leitung_spiel.dart`, Bild: `bild/leitung.dart`, Probebild: `tool/bild/leitung_bogen_test.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben. Sind die Hilfen aus, führt der Tipp bis zur nächsten Biegung |
+| `anfang`, `heiss`, `da` | am Anfang, beim heißen Rohr, am Ziel |
+| `abdruecke` | vier Sätze, der Reihe nach zu den Abdrücken unterwegs |
+| `rohre` | je falschem Rohr `id` (`wasser`, `kuehlraum`, `kontor`, `probiersaal`) und `text`: woran man es merkt |
+
+
 ## `locken`: ein Tier mit etwas Leckerem ans Ziel bringen
 
 Eine Schildkröte im Gras, von oben. Man legt Löwenzahn aus, sie geht zum nächsten Blatt, das
@@ -447,6 +463,7 @@ man sie zurück. Ein Blatt außer Sicht nimmt man mit einem Antippen wieder auf.
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
 | `name` | wie das Tier heißt |
+| `tier` | `schwein`: Trüffel im Kesselhaus statt der Schildkröte im Gras (`bild/ferkel.dart`). Man legt schiefe Pralinen, `s` sind Kohlen, `n` ist Glut, `b` sind Bretter, `e` ist eine Schüssel Kartoffeln, `Z` ein Kissen |
 | `blaetter` | so viele Blätter hat man, mindestens zwei mehr als der kürzeste Weg |
 | `feld` | Zeilen, höchstens 9 breit und 12 hoch: `A` Start, `Z` Ziel, `.` Gras, `n` Brennnesseln, `s` Stein, `b` Beet, `w` Wasser, `e` Erdbeeren |
 
@@ -1794,6 +1811,7 @@ sonst „Das gehört nicht dazu“.
 | `marmortisch` | ein Marmortisch von oben: `topf` (ziehen: ausgießen), `breit` (wischen: ausstreichen), `links`, `rechts`, `oben`, `unten` (ziehen: in die Mitte schaben), dasselbe noch einmal mit `breit2`, `links2` bis `unten2`, `probe` (tragen: einen Klecks auf das Papier; danach mit `warten`, bis er glänzt); `gurke`. Bei jedem Handgriff klingt ein Takt Walzer |
 | `nikolausmuetze` | ein Nikolaus mit Hasenohren und ein Bogen rotes Papier: `falz`, `schere` (ziehen), `stern` (tragen), `fest` (druecken), `muetze` (tragen: aufsetzen), `ohr` (klopfen: das eine, das herausschaut); `schwanz` |
 | `rasierspiegel` | ein beschlagener Spiegel und ein falscher Bart: `glas` (wischen), `pinsel` (tragen: Leim auf die Lippe), `bart` (tragen; danach hängt er schief), `fest` (druecken), `braue1`, `braue2`, `hut` (tragen), `zwirbel` (ziehen: eine Bartspitze nach oben); `laterne`, `seife`. Je fertiger der Bart, desto tiefer duckt sich der Nachtwächter im Spiegel |
+| `waechteruhr` | eine Wächteruhr, eine Laterne und ein Papier voller Löcher: `schluessel` (tragen), `schloss` (drehen, `mal=1`), `deckel` (ziehen), `scheibe` (tragen: vor die Laterne), `dreh` (drehen, `mal=0.5`: bis der Nebel oben steht), `einzeln`, `haufen` (klopfen, `mal=1`), `luecke` (druecken); `maerz` hängt nur daneben. Die Löcher der Nacht stehen in `bild/waechteruhr.dart` |
 
 Neues Bild: wie bei `maschine`. In `Maschinenteil` stehen `weg` (wohin), `naehe` (wie genau man trifft) und `flecken` (was
 wegmuss). Dazu gibt es `da` (gibt es das Teil schon oder noch), `statt` (Wer den Pinsel nimmt, meint die Platte), `klang`,

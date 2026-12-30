@@ -9,6 +9,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
 import '../ui/pfade.dart';
 import 'aufgabe.dart';
+import 'bild/ferkel.dart';
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
 import 'bild/untergrund.dart';
@@ -36,7 +37,8 @@ enum _Tun { sitzt, laeuft, frisst, getragen }
 
 class _LockenState extends AufgabeZustand<Locken> {
   late final LockenSpiel _spiel = LockenSpiel(widget.szene)..uebernimm(widget.vorher);
-  late final String _name = szene.text('name', 'Albert');
+  late final String _name = szene.text('name', 'Albert'), _tier = szene.text('tier', 'schildkroete');
+  late final bool _schwein = _tier == 'schwein';
   _Feldbild? _bild;
 
   _Tun _tut = _Tun.sitzt;
@@ -52,7 +54,10 @@ class _LockenState extends AufgabeZustand<Locken> {
   bool _tastatur = false;
   VoidCallback? _danach;
 
-  static const _tempo = 2.3, _biss = 1.1, _trage = 0.9;
+  static const _biss = 1.1, _trage = 0.9;
+
+  /// Ein Schwein hat es eiliger.
+  double get _tempo => _schwein ? 4.2 : 2.3;
 
   @override
   Map<String, Object?> get szene => widget.szene;
@@ -71,7 +76,7 @@ class _LockenState extends AufgabeZustand<Locken> {
   @override
   bool get beschaeftigt => _tut != _Tun.sitzt;
   @override
-  String anleitung(L l) => l.handgriff_locken_hilfe(_name);
+  String anleitung(L l) => l.handgriff_locken_hilfe(_tier, _name);
   @override
   void uebernimm() => _spiel.uebernimm(widget.vorher);
 
@@ -85,7 +90,7 @@ class _LockenState extends AufgabeZustand<Locken> {
   void feiere(VoidCallback danach) {
     _danach = danach;
     Haptics.heavy();
-    Klang.instanz.spiele('faden_reisst', laut: 0.6);
+    Klang.instanz.spiele(_schwein ? 'hand_tuch' : 'faden_reisst', laut: 0.6);
     lebe();
   }
 
@@ -103,7 +108,7 @@ class _LockenState extends AufgabeZustand<Locken> {
     }
     _spiel.lege(weg.first);
     _los();
-    return l.handgriff_locken_tipp(_name);
+    return l.handgriff_locken_tipp(_tier, _name);
   }
 
   void _los() {
@@ -151,7 +156,7 @@ class _LockenState extends AufgabeZustand<Locken> {
         final vor = _weit.floor();
         _weit = math.min(_weg.length - 1.0, _weit + dt * _tempo);
         _uhr += dt;
-        if (_weit.floor() != vor) Klang.instanz.spiele('schritt_gras', laut: 0.16);
+        if (_weit.floor() != vor) Klang.instanz.spiele(_schwein ? 'schritt_stein' : 'schritt_gras', laut: 0.16);
         if (_weit < _weg.length - 1) return true;
         _angekommen();
         return true;
@@ -184,7 +189,7 @@ class _LockenState extends AufgabeZustand<Locken> {
       _tut = _Tun.frisst;
       _uhr = 0;
       Klang.instanz.spiele('pech', laut: 0.5);
-      melde(L.of(context).handgriff_locken_beere(_name), sekunden: 7);
+      melde(L.of(context).handgriff_locken_beere(_tier, _name), sekunden: 7);
       return;
     }
     _spiel
@@ -226,7 +231,7 @@ class _LockenState extends AufgabeZustand<Locken> {
     setState(() => _spiel.lege(f));
     Klang.instanz.spiele('blatt', laut: 0.6);
     Haptics.medium();
-    melde(_spiel.lockt == null ? l.handgriff_locken_blind(_name) : null);
+    melde(_spiel.lockt == null ? l.handgriff_locken_blind(_tier, _name) : null);
     merke();
     _los();
   }
@@ -280,7 +285,7 @@ class _LockenState extends AufgabeZustand<Locken> {
     return HandgriffRahmen(
       titel: szene.text('titel'),
       auftrag: szene.text('auftrag', anleitung(l)),
-      stand: l.handgriff_locken_rest(_spiel.hand),
+      stand: l.handgriff_locken_rest(_tier, _spiel.hand),
       onZurueck: onZurueck,
       onTipp: ende || _tut != _Tun.sitzt ? null : tipp,
       onTaste: _taste,
@@ -291,14 +296,14 @@ class _LockenState extends AufgabeZustand<Locken> {
           merke();
         }),
       ],
-      meldung: meldung ?? (_spiel.platz == _spiel.start && _spiel.liegt.isEmpty && _tut == _Tun.sitzt ? l.handgriff_locken_hilfe(_name) : null),
+      meldung: meldung ?? (_spiel.platz == _spiel.start && _spiel.liegt.isEmpty && _tut == _Tun.sitzt ? l.handgriff_locken_hilfe(_tier, _name) : null),
       szene: LayoutBuilder(
         builder: (context, box) {
           final s = box.biggest, polster = MediaQuery.paddingOf(context);
           final frei = Rect.fromLTRB(10, polster.top + HandgriffRahmen.oben, s.width - 10, math.max(polster.top + HandgriffRahmen.oben + 200, s.height - polster.bottom - HandgriffRahmen.unten - 38));
           if (_bild?.pixel != s || _bild?.frei != frei) {
             _bild?.dispose();
-            _bild = _Feldbild(_spiel, s, frei, math.min(MediaQuery.devicePixelRatioOf(context), 2));
+            _bild = _Feldbild(_spiel, s, frei, math.min(MediaQuery.devicePixelRatioOf(context), 2), schwein: _schwein);
           }
           final b = _bild!;
           final sicht = {if (_tut == _Tun.sitzt && !ende) for (var r = 0; r < 4; r++) ..._spiel.blick(_spiel.platz, r)};
@@ -318,7 +323,7 @@ class _LockenState extends AufgabeZustand<Locken> {
                     b,
                     wo: _wo(),
                     winkel: _winkel,
-                    phase: _tut == _Tun.laeuft ? _uhr * 1.5 : 0,
+                    phase: _tut == _Tun.laeuft ? _uhr * (_schwein ? 2.6 : 1.5) : 0,
                     kopf: switch (_tut) { _Tun.frisst => 0.75 + 0.25 * math.sin(_uhr * 14), _Tun.getragen => 0.1, _ => 1 },
                     hoch: _tut == _Tun.getragen ? math.sin((_uhr / _trage).clamp(0, 1) * math.pi) : 0,
                     sicht: sicht,
@@ -337,7 +342,7 @@ class _LockenState extends AufgabeZustand<Locken> {
                     child: Semantics(
                       container: true,
                       button: true,
-                      label: l.handgriff_locken_feld(_spiel.ort(f).$2 + 1, _spiel.ort(f).$1 + 1),
+                      label: l.handgriff_locken_feld(_tier, _spiel.ort(f).$2 + 1, _spiel.ort(f).$1 + 1),
                       onTap: () => _tippe(f),
                       child: const IgnorePointer(child: SizedBox.expand()),
                     ),
@@ -352,7 +357,7 @@ class _LockenState extends AufgabeZustand<Locken> {
 
 /// Maße des Feldes und alles, was stehen bleibt, einmal gerastert.
 class _Feldbild {
-  _Feldbild(this.spiel, this.pixel, this.frei, double dichte) {
+  _Feldbild(this.spiel, this.pixel, this.frei, double dichte, {this.schwein = false}) {
     // Auf breiten Bildschirmen liegt das Feld auf der Seite.
     quer = (frei.width > frei.height) == (spiel.hoehe > spiel.breite);
     final b = quer ? spiel.hoehe : spiel.breite, h = quer ? spiel.breite : spiel.hoehe;
@@ -360,6 +365,11 @@ class _Feldbild {
     feld = Rect.fromCenter(center: frei.center, width: k * b, height: k * h);
     grund = rastere(pixel * dichte, (c) {
       c.scale(dichte);
+      if (schwein) {
+        maleKesselboden(c, Offset.zero & pixel, k, 31);
+        _maleKesselhaus(c);
+        return;
+      }
       const u = 6.0;
       c
         ..save()
@@ -374,6 +384,9 @@ class _Feldbild {
   final LockenSpiel spiel;
   final Size pixel;
   final Rect frei;
+
+  /// Trüffel hinter den Kohlen statt der Schildkröte im Gras.
+  final bool schwein;
   late final bool quer;
   late final double k;
   late final Rect feld;
@@ -403,6 +416,33 @@ class _Feldbild {
       ..scale(k / 10 * gross);
     male(Stift(c, samen));
     c.restore();
+  }
+
+  void _maleKesselhaus(Canvas c) {
+    for (var f = 0; f < spiel.felder; f++) {
+      final (x, y) = spiel.ort(f);
+      if ((x + y).isEven) c.drawRect(kachel(f), Paint()..color = const Color(0x0EFFE0B0));
+      if (spiel.ziel(f)) bei(c, mitte(f), 5, maleKissen, gross: 1.06);
+    }
+    c.drawRect(feld.inflate(1), Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = const Color(0x44E8C49A));
+    for (var f = 0; f < spiel.felder; f++) {
+      final samen = f * 7 + 3;
+      switch (spiel.was(f)) {
+        case 'n':
+          bei(c, mitte(f), samen, maleGlut);
+        case 's':
+          bei(c, mitte(f), samen, maleKohlen);
+        case 'b' || 'w':
+          bei(c, mitte(f), samen, maleBretterstapel);
+        case 'e':
+          bei(c, mitte(f), samen, maleKartoffelschuessel, gross: 1.04);
+      }
+    }
+    // Beim Kissen ist es warm und hell, hinter den Kohlen dunkel.
+    final z = mitte([for (var f = 0; f < spiel.felder; f++) if (spiel.ziel(f)) f].first);
+    c
+      ..drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(z, pixel.longestSide * 0.62, const [Color(0x55FFA048), Color(0x22FF8A3A), Color(0x00FF8A3A)], const [0, 0.45, 1]))
+      ..drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(Offset.lerp(z, feld.center, 0.7)!, pixel.longestSide * 0.72, const [Color(0x00000000), Color(0x33100804), Color(0xDD080402)], const [0, 0.5, 1]));
   }
 
   void _male(Canvas c) {
@@ -492,15 +532,15 @@ class _LockMaler extends CustomPainter {
     for (final f in sicht) {
       if (b.spiel.frei(f) && !liegt.contains(f)) c.drawCircle(b.mitte(f), k * 0.09, Paint()..color = const Color(0x99FFF3B0));
     }
-    _zielband(c);
+    if (!b.schwein) _zielband(c);
     for (final f in liegt) {
-      b.bei(c, b.mitte(f), f, fundstuecke['loewenzahn']!.male, gross: 0.95);
+      b.bei(c, b.mitte(f), f, b.schwein ? maleSchiefePraline : fundstuecke['loewenzahn']!.male, gross: 0.95);
     }
     if (marke >= 0) {
       c.drawRRect(RRect.fromRectAndRadius(b.kachel(marke).deflate(2), Radius.circular(k * 0.16)), Paint()..style = PaintingStyle.stroke..strokeWidth = 3..color = const Color(0xFFF3EAD6));
     }
     final w = b.quer ? math.pi / 2 - winkel : winkel;
-    b.bei(c, b.punkt(wo.dx, wo.dy).translate(0, -hoch * k * 0.7), 5, (s) => maleSchildkroete(s, phase: phase, kopf: kopf), gross: 1.22 + hoch * 0.25, winkel: w);
+    b.bei(c, b.punkt(wo.dx, wo.dy).translate(0, -hoch * k * 0.7), 5, (s) => b.schwein ? maleFerkel(s, phase: phase, kopf: kopf) : maleSchildkroete(s, phase: phase, kopf: kopf), gross: (b.schwein ? 1.3 : 1.22) + hoch * 0.25, winkel: w);
   }
 
   /// Zwei Pfosten und ein rot-weißes Band, das reißt, wenn sie da ist.
