@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../klang/klang.dart';
+import '../klang/szenenstimmen.dart';
 import '../l10n/lookup.dart';
 import '../schach/brett_ansicht.dart';
 import '../schach/denken.dart';
@@ -17,10 +18,13 @@ import 'schach.dart';
 
 /// Am Schachbrett in der Altstadt: eine Partie mit [wer] oder, bei Berta am Kiosk, die Aufgaben aus dem Rätselheft.
 class Schachspiel extends StatefulWidget {
-  const Schachspiel({super.key, required this.leben, required this.wer, required this.onZu, this.zufall});
+  const Schachspiel({super.key, required this.leben, required this.wer, required this.onZu, this.stimmen, this.zufall});
   final Stadtleben leben;
   final String wer;
   final VoidCallback onZu;
+
+  /// Wer gegenübersitzt, redet laut. Was man selbst fragt, liest man selbst.
+  final Szenenstimmen? stimmen;
 
   /// Für Tests: So ist jede Partie dieselbe.
   final math.Random? zufall;
@@ -47,6 +51,9 @@ class SchachspielState extends State<Schachspiel> {
   PortraitStimmung _miene = PortraitStimmung.ruhig;
   bool _spricht = false;
   Timer? _mund;
+
+  /// Mit wem man redet: am Kiosk mit der Frau, der das Rätselheft gehört.
+  String get _gegner => _amKiosk ? heft!.heft['wer'] as String : widget.wer;
 
   Schachstand get _schach => widget.leben.stand.schach;
   bool get _amKiosk => widget.wer == Schachheft.kiosk;
@@ -91,6 +98,7 @@ class SchachspielState extends State<Schachspiel> {
     _mund?.cancel();
     final s = _saetze.first;
     setState(() => _spricht = !s.startsWith('# ') && !s.startsWith('> '));
+    s.startsWith('> ') ? widget.stimmen?.still() : widget.stimmen?.sprich(_spricht ? _gegner : '', _spricht ? s : s.substring(2));
     _mund = Timer(Duration(milliseconds: 500 + s.length * 45), () {
       if (mounted) setState(() => _spricht = false);
     });
@@ -422,7 +430,16 @@ class SchachspielState extends State<Schachspiel> {
         ExcludeSemantics(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(MMass.r10),
-            child: ColoredBox(color: f.flaecheHoch, child: LebendesPortrait(look: m.look, size: bild, spricht: _spricht, stimmung: _miene, kante: f.akzent, accent: f.akzent)),
+            child: ColoredBox(
+              color: f.flaecheHoch,
+              child: ListenableBuilder(
+                listenable: Listenable.merge([widget.stimmen]),
+                builder: (_, _) {
+                  final band = !ich && !erzaehlt && (widget.stimmen?.hat(_gegner, satz) ?? false);
+                  return LebendesPortrait(look: m.look, size: bild, spricht: band ? widget.stimmen!.klingt(_gegner, satz) : _spricht, stimmung: _miene, kante: f.akzent, accent: f.akzent);
+                },
+              ),
+            ),
           ),
         ),
         const SizedBox(width: MMass.s12),

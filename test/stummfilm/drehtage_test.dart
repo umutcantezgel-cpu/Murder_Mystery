@@ -196,6 +196,8 @@ void main() {
         expect(t.takeException(), isNull);
       }
       expect(zu, isTrue, reason: 'Drehtag $nr hört nicht auf');
+      // Nach dem letzten Wort bleibt die Musik noch einen Augenblick leise.
+      await t.pump(const Duration(seconds: 1));
     }
 
     setUp(() {

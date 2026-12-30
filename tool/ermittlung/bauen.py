@@ -649,6 +649,16 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'zettel', 'ganz', 'person', 'probe') and szene['handgriff'] == 'stofflupe':
+            # `+person wer=merle stueck=strickjacke stoff=zopf farbe=2f5d43 gesucht=1`, von hinten nach vorn, darunter was man liest, wenn man sie einkreist.
+            # `+probe stoff=cord` mit `# Name` kommt auf die Karte mit den Stoffproben.
+            if t.typ == 'person':
+                szene.setdefault('leute', []).append(({'name': titel(t)} if t.worte_text("#") else {}) | {k: v for k, v in t.werte.items() if k != 'gesucht'} | ({'gesucht': True} if t.werte.get('gesucht') else {}) | ({'text': z} if (z := zusammen(d, zeilen)) else {}))
+            elif t.typ == 'probe':
+                szene.setdefault('proben', []).append({'name': titel(t)} | dict(t.werte))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1208,6 +1218,10 @@ def handgriff(d, b, felder, kapitel):
         nummern = sorted(b_['gesucht'] for f in w for b_ in f['baende'] if 'gesucht' in b_)
         if not 2 <= len(w) <= 7 or not nummern or nummern != list(range(len(nummern))) or any(len(f['baende']) > 2 * szene.get('reihen', 5) for f in w):
             raise Fehler(f'Zeile {b.nr}: zwei bis sieben `+fach`, darin höchstens zwei `++band` je Reihe, und die gesuchten zählen `gesucht=0`, `gesucht=1` …')
+    if szene['handgriff'] == 'stofflupe':
+        w, stoffe = szene.get('leute', []), {'strick', 'zopf', 'cord', 'baumwolle', 'jeans', 'leder', 'filz', 'daune', 'karo', 'fischgrat', 'glatt'}
+        if not 4 <= len(w) <= 24 or not any(m.get('gesucht') for m in w) or any(m.get(k, 'cord') not in stoffe for m in [*w, *szene.get('proben', [])] for k in ('stoff', 'unterstoff', 'kopfstoff')) or any(not re.fullmatch('[0-9a-f]{6}', str(m[k])) for m in [*w, *szene.get('proben', [])] for k in ('farbe', 'unter', 'kopffarbe', 'tuch') if k in m):
+            raise Fehler(f'Zeile {b.nr}: vier bis vierundzwanzig `+person`, mindestens eine mit `gesucht=1`, jede Farbe sechs Stellen mit mindestens einem Buchstaben, und als Stoff nur {", ".join(sorted(stoffe))}')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

@@ -14,9 +14,12 @@ const kapitaenin = LookDef(coat: '#1F2E4A', skin: '#E8C2A4', hair: '#C9CBD0', ge
 
 /// Jemand aus der Kartei, mal mit und mal ohne Fahrkarte.
 class Person {
-  const Person({required this.nr, required this.name, required this.weiblich, required this.kann, required this.merkmale, required this.look, required this.wer, required this.grund, required this.karte});
+  const Person({required this.nr, required this.name, required this.weiblich, required this.kann, required this.merkmale, required this.look, required this.wer, required this.grund, required this.karte, required this.stimme});
   final int nr;
   final String name, wer, grund, karte;
+
+  /// Mit wessen Stimme sie im Band `passagiere` spricht.
+  final String stimme;
   final bool weiblich;
   final Hilfe kann;
   final Set<Merkmal> merkmale;
@@ -48,6 +51,7 @@ class Passagiervorrat {
           wer: t(p['wer']),
           grund: t(p['grund']),
           karte: t(p['karte']),
+          stimme: p['stimme'] as String,
         ),
     ];
     _berufe = {

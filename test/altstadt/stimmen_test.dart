@@ -44,7 +44,7 @@ Iterable<(String, String)> _gemurmelt(Object? x, [String wer = '']) sync* {
 Set<String> _kennungen(Object? leute) => {'', for (final p in leute! as List) (p as Map)['id'] as String};
 
 void main() {
-  for (final s in ['de']) {
+  for (final s in ['de', 'en']) {
     final ordner = s == 'de' ? '' : 'en/';
 
     void prueft(String name, Iterable<(String, String)> zeilen, int mindestens) {
