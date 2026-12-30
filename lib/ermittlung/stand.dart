@@ -29,6 +29,9 @@ class ErmittlungsStand extends ChangeNotifier {
   final Map<String, int> _bericht = {};
   final Set<String> _ungelesen = {};
   int fehler = 0;
+
+  /// Die Stelle für vier Hände ist geschafft (`lib/vierhaendig/`).
+  static const haendeMerkmal = 'm_haende';
   int sekunden = 0;
 
   /// Ändert sich mit jedem Schritt: zeigt, ob seit dem letzten Blick etwas geschah.
@@ -506,7 +509,8 @@ class ErmittlungsStand extends ChangeNotifier {
   /// Ein bis drei Sterne: einer fürs Lösen, einer für wenige Fehler und Hilfen, einer für Gründlichkeit.
   int get sterne {
     final (da, alle) = amRand;
-    return 1 + (fehler + hilfenGesamt <= 6 ? 1 : 0) + (da * 4 >= alle * 3 ? 1 : 0);
+    // Wer zu zweit angepackt hat, dem verzeiht der Bericht einmal etwas.
+    return 1 + (fehler + hilfenGesamt <= (weiss(haendeMerkmal) ? 7 : 6) ? 1 : 0) + (da * 4 >= alle * 3 ? 1 : 0);
   }
 
   // --- Speichern ---------------------------------------------------------------

@@ -1,0 +1,74 @@
+# Kein Fall der Detektei. Lenz hat die Blechdose vom Flohmarkt mitgebracht, und sie lesen sie sonntags. Für sich.
+
+[zartbitter_01 | gewuerzregal | lampe 1 | finchen]
+name: Unter dem Gewürzregal | Under the Spice Shelf
+anlass: Finchen hat eine Dose Zuckerperlen fallen lassen, und zwar die bunten. Sie sind unter das Regal gerollt, dorthin, wo das Licht nicht hinkommt. Einer leuchtet, einer liest auf, genascht wird hinterher. | Finchen has dropped a tin of sugar pearls, the coloured ones at that. They have rolled under the shelf, where the light doesn’t reach. One of you holds the lamp, the other picks up, and tasting comes afterwards.
+L: Vom Flohmarkt. Eine Blechdose voller beschriebener Pralinenpapiere. Kein Fall von uns. | From the flea market. A tin full of chocolate papers with writing on them. Not one of our cases.
+M: Dann lesen wir sie sonntags. Jeden Sonntag eines. | Then let us read them on Sundays. One every Sunday.
+L: Und keiner blättert vor. | And nobody looks ahead.
+M: Ich habe nur daran gerochen. Das ist nicht geblättert. | I only smelled them. That isn’t looking.
+
+[zartbitter_02 | buecherregal | klopfen 1 | eugenie]
+name: Die Türen am Kontor | The Doors by the Office
+anlass: Eugenie macht nur auf, wenn richtig geklopft wird, das steht in der Hausordnung. Im Nebel aus Zucker findet man nicht einmal die Tür. Einer hat den Takt, einer tastet sich vor. | Eugenie only opens when somebody knocks properly, it says so in the house rules. In a fog of sugar one can’t even find the door. One of you has the beat, the other feels the way.
+M: Zwanzig Minuten Nebel aus Zucker. Ich hätte die Zunge herausgestreckt. | Twenty minutes of sugar fog. I would have put out my tongue.
+L: Das steht hier auch. Dritte Zeile von unten. | It says that here, too. Third line from the bottom.
+M: Endlich ein Detektiv, der weiß, was wichtig ist. | At last, a detective who knows what matters.
+
+[zartbitter_03 | blumenregal | foto 1 | rosalie]
+name: Das Regal mit den Zuckerblumen | The Shelf of Sugar Flowers
+anlass: Von diesem Regal gibt es ein Foto für die Weltausstellung, und genau so soll es immer aussehen. Heute hat jemand darin gesucht. Einer hält das Foto, einer rückt, mit sauberen Fingern. | There is a photograph of this shelf for the World’s Fair, and that is how it must always look. Today somebody has been searching it. One of you holds the photograph, the other tidies, with clean fingers.
+M: Er redet von Paris, als hätte er es abonniert. | He talks about Paris as if he had a subscription to it.
+L: Ich war auch nie dort. | I have never been there, either.
+M: Sie haben aber auch nie etwas anderes behauptet. | But then you have never claimed otherwise.
+L: Man müsste einmal hinfahren. | One ought to go some day.
+M: Im Frühling. | In spring.
+
+[zartbitter_04 | loeffelbrett | schmiere 1 | philippa]
+name: Die Schubladen mit den Rührlöffeln | The Drawers of Stirring Spoons
+anlass: Zwischen den Rührlöffeln steckt etwas, das kein Löffel ist. Balduin geht seine Runde mit der Laterne und nimmt sie heute sehr genau. Einer steht Schmiere, einer sucht, und keiner klappert. | Among the stirring spoons there is something that isn’t a spoon. Balduin is doing his rounds with the lantern, and tonight he is being very thorough. One of you keeps watch, the other searches, and nobody rattles.
+M: Elf Dosen, und in keiner ist, was draufsteht. | Eleven tins, and not one contains what it says on the lid.
+L: Auf Ihrer steht Tee, und es ist Kaffee darin. | Yours says tea, and there is coffee in it.
+M: Das ist die Dose. Das bin nicht ich. | That is the tin. It isn’t me.
+L: Ja. | Yes.
+
+[zartbitter_05 | saalkamin | plan 2 | balduin]
+name: Bei Nacht durch den Probiersaal | Through the Tasting Hall by Night
+anlass: Im Probiersaal liegt altes Parkett, und jedes zweite Brett verrät einen. Balduin geht hier seit Jahren jede Nacht und hat aufgemalt, welche. Einer liest vor, einer geht auf Zehenspitzen. | The tasting hall has an old parquet floor, and every other board gives you away. Balduin has walked it every night for years and has drawn which ones. One of you reads it out, the other goes on tiptoe.
+M: Jeden Freitag, mit einem Bart wie ein Besen. Und keiner will ihn kennen. | Every Friday, with a beard like a broom. And nobody will admit to knowing him.
+L: Den Briefträger erkennen Sie auch nie. | You never recognise the postman, either.
+M: Er hat ja auch keinen Bart. | Well, he hasn’t got a beard.
+
+[zartbitter_06 | fahrplanschrank | safe 2 | florentin]
+name: Der Schrank mit den Fahrplänen | The Cabinet of Timetables
+anlass: Florentin hat seinen Schrank mit der Abfahrt eines Zuges verschlossen. Leider weiß Florentin nicht mehr, mit welcher. Einer legt das Ohr an, einer dreht, und keiner fährt ab. | Florentin has locked the cabinet with the departure time of a train. Unfortunately Florentin has forgotten which one. One of you listens, the other turns, and nobody departs.
+L: Zwei schweigen, und jeder tut es für den anderen. | Two people keep silent, each for the other’s sake.
+M: Das ist das Traurigste, was man füreinander tun kann. | That is the saddest thing two people can do for each other.
+L: Oder das Höflichste. | Or the most polite.
+M: Ja. Das meine ich. | Yes. That is what I mean.
+
+[zartbitter_07 | zuckerkiste | tragen 2 | finchen]
+name: Die Zuckerkiste und die gute Kanne | The Sugar Crate and the Good Pot
+anlass: Bis sechs Uhr muss der Zucker am Tor sein, für die Kinder. Auf der Kiste steht die gute Vase aus dem Salon, weil sie sonst nirgends hinpasste. Einer trägt, einer warnt. | The sugar has to be at the gate by six, for the children. On the crate stands the good vase from the drawing room, because it wouldn’t fit anywhere else. One of you carries, the other calls out.
+M: Ein einziges Bitte, und es wäre alles gut gegangen. | A single please, and everything would have been all right.
+L: Für manche ist es das schwerste Wort. | For some people it is the hardest word.
+M: Reichen Sie mir bitte den Zucker. | Would you pass me the sugar, please?
+L: Sehen Sie. So geht das. | There. That is how it’s done.
+
+[zartbitter_08 | medaillenschrank | schluessel 2 | valentin]
+name: Der Schrank mit den Medaillen | The Medal Cabinet
+anlass: Zu diesem Schrank gehören zwei Schlüssel, und sie wurden immer zwei Leuten gegeben, die sich nicht grüßen. Gedreht wird trotzdem im selben Augenblick. Valentin hat ruhige Hände. | This cabinet has two keys, and they were always given to two people who weren’t on speaking terms. They still have to be turned at the same moment. Valentin has steady hands.
+M: Neun Jahre, und die Frage war nur drei Wörter lang. Wie schmeckt sie? Das frage ich jetzt auch. | Nine years, and the question was only a few words long. How does it taste? Now I am asking, too.
+L: Was denn? | How does what taste?
+M: Meine Suppe. | My soup.
+L: Sie ist gut. | It is good.
+M: Das war die Höflichkeit. Jetzt bitte die Antwort. | That was the polite version. Now the answer, please.
+L: Weihnachten. Ich überlege mir ein Wort. | At Christmas. I shall think of a word.
+
+[zartbitter_09 | rohrkiste | seil 2 | balduin]
+name: Das Ofenrohr am Seil | The Stovepipe on the Rope
+anlass: Oben am Schornstein fehlt ein Stück Rohr, und innen passt es nicht durch das Treppenhaus. Also geht es außen hinauf, Zug um Zug. Wenn ein Laden aufgeht, ist man ein Eiszapfen. | A piece of pipe is missing from the chimney, and it won’t go up the stairs. So it goes up the outside, pull by pull. If a shutter opens, you are an icicle.
+L: Das war das letzte Papier. | That was the last of the papers.
+M: Und was machen wir jetzt sonntags? | And what shall we do on Sundays now?
+L: Von vorn. Beim zweiten Mal schmeckt es anders. | Start again. It tastes different the second time.
+M: Dann bringe ich den Kuchen mit. | Then I shall bring the cake.

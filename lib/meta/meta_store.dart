@@ -15,6 +15,7 @@ import '../maulwurf/stand.dart';
 import '../elstern/stand.dart';
 import '../butler/stand.dart';
 import '../rueckwaerts/stand.dart' show Nachtstand;
+import '../vierhaendig/stand.dart' show Handstand;
 import '../vogelfrei/stand.dart';
 import '../passagiere/stand.dart';
 import '../hotel/stand.dart';
@@ -833,6 +834,12 @@ class MetaStore extends ChangeNotifier {
   /// „Einbruch rückwärts“: die zwölf Nächte, Aufträge des Tages, alte Fotos und eine angefangene Nacht mit Oma.
   Nachtstand get rueckwaerts => Nachtstand(switch (_get('rueckwaerts')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('rueckwaerts', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Randnotizen aus den langen Kapiteln, die man nur zu zweit findet.
+  Handstand get haende => Handstand(switch (_get('haende')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('haende', jsonEncode(stand));
     notifyListeners();
   });
 

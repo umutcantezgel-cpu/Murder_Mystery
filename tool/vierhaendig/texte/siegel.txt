@@ -1,0 +1,74 @@
+# Brandts erstes Dienstbuch. Derselbe Winter, ein paar Wochen später. Marlies schreibt jetzt zuerst.
+
+[siegel_01 | packkiste | lampe 0 | pip]
+name: Hinter der Kiste mit Packstroh | Behind the Crate of Packing Straw
+anlass: Pip hat heute früh ein Tütchen Glasperlen gefunden, dreitausend Jahre alt. Heute Mittag hat Pip das Tütchen fallen lassen. Einer hält die Lampe, einer sammelt, und keiner sagt es dem Professor. | This morning Pip found a little bag of glass beads, three thousand years old. At noon Pip dropped the little bag. One of you holds the lamp, the other collects, and nobody tells the professor.
+M: Brandt hat Urlaub und siebt trotzdem sechs Tonnen Sand. | Brandt is on holiday and sifts six tons of sand all the same.
+L: Das ist doch Erholung. | That is a rest.
+M: Wann hatten Sie zuletzt frei? | When did you last have time off?
+L: Was macht man da? | What does one do with it?
+
+[siegel_02 | grablampe | plan 0 | idris]
+name: Der Weg durch die dunkle Vorkammer | The Way Through the Dark Antechamber
+anlass: Der Sturm hat die Lampe ausgeblasen. Auf dem Boden liegen Bretter über den alten Schächten, und manche jammern bei jedem Schritt. Idris hat aufgemalt, welche. Einer liest, einer geht. | The storm has blown out the lamp. There are planks across the old shafts, and some of them wail at every step. Idris has drawn which ones. One of you reads, the other walks.
+M: „Zählen!“, ruft Idris. Und dann zählen sie, bis alle da sind. | “Count!” calls Idris. And then they count until everyone is there.
+L: Das könnten wir auch machen. Jeden Abend. | We could do that too. Every evening.
+M: Wir sind zu zweit. Das geht sehr schnell. | There are two of us. It wouldn’t take long.
+L: Eben. Es fiele sofort auf. | Exactly. One would notice at once.
+
+[siegel_03 | amtstisch | schmiere 0 | yusuf]
+name: Nadias Schubladen | Nadia’s Drawers
+anlass: In diesem Schreibtisch liegt eine Liste, die nachts niemand sehen soll. Nadia kommt alle paar Minuten mit der Lampe vorbei. Einer steht am Zelteingang, einer zieht die Schubladen auf. | Somewhere in this desk is a list that nobody is meant to see at night. Nadia comes past with her lamp every few minutes. One of you stands at the tent flap, the other opens the drawers.
+M: Eis mitten in der Wüste, und keiner will es gewesen sein. | Ice cream in the middle of the desert, and nobody will own up to it.
+L: Wer nachts isst, hat einen Grund. | People who eat at night have a reason.
+M: In der Kantine habe ich nachts auch einmal gegessen. | I once ate in the canteen at night, too.
+L: Ich weiß. Es gab Gurken. | I know. It was cucumbers.
+
+[siegel_04 | packkiste | tragen 0 | konrad]
+name: Die Kiste mit dem alten Krug | The Crate with the Old Jar
+anlass: Die Kiste soll ins Zelt, ehe die sechzig Leute kommen. Oben steht ein Krug, der dreitausend Jahre lang nicht umgefallen ist. Heute wäre ein schlechter Tag, damit anzufangen. | The crate has to go into the tent before the sixty people arrive. On top stands a jar that hasn’t fallen over in three thousand years. Today would be a bad day to start.
+M: Vierzehn Koffer voller Knöpfe. Sie wollte nur, dass man sie hereinlässt. | Fourteen suitcases full of buttons. She only wanted to be let in.
+L: Ihre Zeugnisse habe ich auch nie gelesen. | I never read your references either.
+M: Das habe ich gemerkt. Der Umschlag war noch zu. | I noticed. The envelope was still closed.
+L: Umschläge mache ich nur auf, wenn man mich darum bittet. | I only open envelopes when somebody asks me to.
+
+[siegel_05 | steintuer | klopfen 1 | idris]
+name: Klopfen hinter der Steintür | Knocking Behind the Stone Door
+anlass: Im Gang hinter dem Fels sind Holztüren, und hinter einer sitzt jemand aus Angst vor dem Fluch. Auf Stimmen hört dort keiner mehr. Klopfen kann ein Fluch nicht, sagt Idris. | In the passage behind the rock there are wooden doors, and behind one of them somebody is hiding from the curse. Voices no longer count for anything in there. A curse can’t knock, says Idris.
+M: In der Zeitung ein Fluch, an der Wand ein Rezept. Mehl, Wasser, Zwiebeln. Das kann ich auch. | A curse in the paper, a recipe on the wall. Flour, water, onions. I can do that too.
+L: Das sagten Sie letzte Woche. | You said that last week.
+M: Da war der Ofen schuld. | That was the oven’s fault.
+L: Er hat nicht gestanden. | It hasn’t confessed.
+
+[siegel_06 | grauer_kasten | schluessel 1 | konrad]
+name: Der graue Kasten | The Grey Box
+anlass: Konrad hat an den grauen Kasten zwei Schlösser gebaut, damit nachts keiner allein davon isst. Er meint sich selbst. Zwei Schlüssel, zwei Leute, ein Augenblick. | Konrad has fitted two locks to the grey box, so that nobody can eat from it alone at night. He means himself. Two keys, two people, one moment.
+M: Zwanzig Minuten, und jeder weiß genau, wo er war. Ich weiß das von meiner dunklen Minute auch noch. | Twenty minutes, and everyone knows exactly where they were. I still know where I was in my dark minute.
+L: Ich habe nicht gefragt. | I didn’t ask.
+M: Nein. Sie fragen ja nie. | No. You never do.
+L: Der Kaffee steht links. | The coffee is on your left.
+
+[siegel_07 | krugregal | foto 1 | nadia]
+name: Das Regal mit den Krügen | The Shelf of Jars
+anlass: Nadia hat jedes Regal am ersten Tag fotografiert, für Kairo. Seit dem Sturm steht nichts mehr, wo es stand. Einer hält das Foto, einer räumt, und zerbrechen ist nicht vorgesehen. | Nadia photographed every shelf on the first day, for Cairo. Since the storm nothing stands where it stood. One of you holds the photograph, the other tidies, and breakages are not provided for.
+M: Sie hat nicht geschlafen. Sie hat gesiebt. Ganz allein, morgens um sechs. | She didn’t sleep. She sifted. All alone, at six in the morning.
+L: Bei Ihnen brennt auch oft Licht. | There is often a light on in your room, too.
+M: Ich spitze Bleistifte. | I sharpen pencils.
+L: Ich habe jetzt sehr viele spitze Bleistifte. Danke. | I now have a great many sharp pencils. Thank you.
+
+[siegel_08 | listenschrank | safe 1 | nadia]
+name: Der Schrank aus Kairo | The Cabinet from Cairo
+anlass: Kairo hat Nadia einen Schrank mit Zahlenrad geschickt. Die Zahlen kommen mit dem nächsten Kamel. Bis dahin horcht einer am Blech, und einer dreht. | Cairo has sent Nadia a cabinet with a dial. The numbers will be arriving on the next camel. Until then one of you listens at the metal and the other turns.
+L: Alle mochten Miss Wren. Das steht achtmal da. | Everyone liked Miss Wren. It says so eight times.
+M: Freundliche Leute merkt man sich schlecht. Man weiß hinterher nur noch, dass sie freundlich waren. | Friendly people are hard to remember. Afterwards you only know that they were friendly.
+L: Das würde ich gern vorne in das Buch schreiben. | I should like to write that in the front of the book.
+M: Lieber nicht. | Rather not.
+
+[siegel_09 | poststelle | seil 2 | hosni]
+name: Der Postkorb am Fenster | The Post Basket at the Window
+anlass: Die Treppe ist frisch gewischt, und darüber läuft hier niemand, auch keine Post. Sie kommt im Korb am Seil nach oben. Frau Hosni zieht mit, aber nur, wenn kein Laden aufgeht. | The stairs have just been mopped, and nobody walks on them, not even the post. It goes up in a basket on a rope. Mrs. Hosni helps to pull, but only as long as no shutter opens.
+M: Der Professor hat ihr verziehen, bevor er es ihr sagen konnte. | The professor had forgiven her before he could tell her.
+L: So etwas muss man rechtzeitig vorlesen. | One should read that sort of thing out in time.
+M: Sagen Sie Marlies zu mir. Fräulein Engel steht nur im Programmheft. | Do call me Marlies. Miss Engel only exists in the programme guide.
+L: Marlies. Beim Sie bleiben wir aber. | Marlies. Let us stay formal, though.
+M: Selbstverständlich. Wir sind höfliche Leute. | Naturally. We are polite people.

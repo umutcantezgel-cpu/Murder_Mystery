@@ -49,7 +49,10 @@ abstract class Aufgabe {
 
 /// Die Leitung zur anderen Person.
 class Funk {
-  const Funk({required this.tu, required this.winke, required this.rufe, required this.klang, required this.sag, required this.look, required this.wirt});
+  const Funk({required this.tu, required this.winke, required this.rufe, required this.klang, required this.sag, required this.look, required this.wirt, this.akte = false});
+
+  /// Es ist kein Einbruch mit Oma Dietrich, sondern ein Augenblick in einem langen Kapitel, vielleicht in einem anderen Jahrhundert.
+  final bool akte;
 
   /// Kommt sicher an und ändert die [Aufgabe] auf beiden Geräten.
   final void Function(List<Object?> was) tu;

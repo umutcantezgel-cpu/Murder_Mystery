@@ -687,6 +687,7 @@ class _Faecher extends StatelessWidget {
         (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
         (l.wege_titel, Icons.alt_route_rounded, Routes.geschichteWege),
         (l.asservate_titel, Icons.inventory_2_outlined, Routes.geschichteAsservate),
+        (l.haende_sammlung, Icons.edit_note_rounded, Routes.geschichteRand),
         (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
       ];
 
@@ -721,7 +722,7 @@ class _Faecher extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s8),
             child: Row(children: [
-              for (var j = i; j < i + spalten; j++) ...[if (j > i) const SizedBox(width: MMass.s8), Expanded(child: fach(faecher[j]))],
+              for (var j = i; j < i + spalten; j++) ...[if (j > i) const SizedBox(width: MMass.s8), if (j < faecher.length) Expanded(child: fach(faecher[j]))],
             ]),
           ),
       ],

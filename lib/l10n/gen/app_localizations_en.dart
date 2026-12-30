@@ -28162,4 +28162,128 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get haende_titel => 'Four Hands';
+
+  @override
+  String get haende_spaeter => 'Later';
+
+  @override
+  String haende_neu(String ding) {
+    return '$ding. That takes four hands.';
+  }
+
+  @override
+  String get haende_anpacken => 'Lend a hand';
+
+  @override
+  String get haende_rufen => 'Call the others';
+
+  @override
+  String get haende_wartet =>
+      'You have called. Whoever gets here first lends a hand.';
+
+  @override
+  String haende_ruft(String name, String ding) {
+    return '$name needs two more hands: $ding.';
+  }
+
+  @override
+  String get haende_komme => 'On my way';
+
+  @override
+  String get haende_nicht => 'Not just now';
+
+  @override
+  String haende_hilft(String name) {
+    return 'With $name';
+  }
+
+  @override
+  String haende_allein(String name) {
+    return '$name happens to be nearby and has nothing to do just now.';
+  }
+
+  @override
+  String get haende_zusammen => 'You can call whoever else is about.';
+
+  @override
+  String get haende_keiner => 'Nobody else is in this chapter just now.';
+
+  @override
+  String haende_weg(String name) {
+    return '$name has stepped away. You can try again later.';
+  }
+
+  @override
+  String get haende_lassen => 'Skip the rest';
+
+  @override
+  String get haende_rand => 'In the margin of the casebook';
+
+  @override
+  String get haende_zu => 'Close the book';
+
+  @override
+  String get haende_frage => 'What do you two write underneath?';
+
+  @override
+  String get haende_frage_allein => 'What do you write underneath?';
+
+  @override
+  String get haende_einig => 'Agree on one and it goes in.';
+
+  @override
+  String get haende_verzeiht =>
+      'In return the report will turn a blind eye once.';
+
+  @override
+  String get haende_tut => 'has both hands full';
+
+  @override
+  String get haende_sammlung => 'Margin Notes';
+
+  @override
+  String get haende_sammlung_text =>
+      'Lenz writes in pencil, Marlies in sky blue. Neither thought anybody else would read it.';
+
+  @override
+  String get haende_leer =>
+      'Nothing in the margins yet. Every chapter has one spot where a single pair of hands is not enough. Behind it, things get worth reading.';
+
+  @override
+  String haende_zahl(int da, int alle) {
+    return '$da of $alle found';
+  }
+
+  @override
+  String get haende_fehlt => 'There is a note missing here.';
+
+  @override
+  String get haende_deine => 'Underneath it says';
+
+  @override
+  String get abzeichen_haende => 'Four Hands';
+
+  @override
+  String get abzeichen_haende_text =>
+      'In ten chapters, find what only two can find.';
+
+  @override
+  String get abzeichen_randnotiz => 'Read to the Margins';
+
+  @override
+  String get abzeichen_randnotiz_text =>
+      'Find every note Lenz and Marlies left in the margins.';
+
+  @override
+  String haende_besetzt(String a, String b) {
+    return '$a and $b have their hands full here just now.';
+  }
+
+  @override
+  String haende_geschafft(String a, String b) {
+    return '$a and $b have found something in the margin of the casebook. You can read it in the archive under Margin Notes.';
+  }
 }

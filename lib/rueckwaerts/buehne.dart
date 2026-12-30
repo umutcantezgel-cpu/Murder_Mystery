@@ -41,7 +41,7 @@ class _Uhr extends ChangeNotifier {
 
 /// Die Bühne einer Aufgabe: das Zimmer, die Leitung zur anderen Person, die eigenen Zurufe, der Lärm.
 class Nachtbuehne extends StatefulWidget {
-  const Nachtbuehne({super.key, required this.schicht, required this.namen, required this.wirt, required this.onFertig, required this.onRaus, required this.onHilfe, this.steht = false});
+  const Nachtbuehne({super.key, required this.schicht, required this.namen, required this.wirt, required this.onFertig, required this.onRaus, required this.onHilfe, this.steht = false, this.hilfe});
   final Schicht schicht;
   final List<String> namen;
   final Gast wirt;
@@ -54,6 +54,9 @@ class Nachtbuehne extends StatefulWidget {
 
   /// Jemand ist aufgewacht oder gerade nicht da: Alles hält den Atem an.
   final bool steht;
+
+  /// Was statt Omas Angebot auf dem Knopf für [onHilfe] steht.
+  final String? hilfe;
 
   /// Nach dieser Zeit bietet Oma an, es selbst zu machen.
   static const geduld = 100.0;
@@ -387,8 +390,7 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
             child: CustomPaint(size: const Size(double.infinity, 22), painter: _Weg(s.station, alle, s.geschafft ? 1 : t.station == s.station ? t.aufgabe?.anteil ?? 0 : 1)),
           ),
         ),
-        const SizedBox(width: 10),
-        Laermzeiger(laerm: t.laerm, wirt: widget.wirt),
+        if (!s.akte) ...[const SizedBox(width: 10), Laermzeiger(laerm: t.laerm, wirt: widget.wirt)],
       ],
     );
   }
@@ -420,7 +422,7 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
         Positioned(
           right: 10,
           bottom: 10,
-          child: MKnopf(key: const ValueKey('nacht-hilfe'), text: L.of(context).ein_hilfe, art: MKnopfArt.zweit, icon: Icons.elderly_woman_rounded, onPressed: widget.onHilfe),
+          child: MKnopf(key: const ValueKey('nacht-hilfe'), text: widget.hilfe ?? L.of(context).ein_hilfe, art: MKnopfArt.zweit, icon: s.akte ? Icons.skip_next_rounded : Icons.elderly_woman_rounded, onPressed: widget.onHilfe),
         ),
     ],
   );
@@ -428,7 +430,7 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
   Widget _funk(BuildContext context) {
     final l = L.of(context);
     if (s.pausen.firstOrNull case final p?) return Funkblase(text: l.ein_pause_bei(widget.namen[p]), look: s.looks[p], oma: false);
-    if (s.spruch case final f?) return Funkblase(key: ValueKey(f.nr), text: f.text, look: s.looks[f.platz], oma: n.leute[f.platz].$1 == Nachttisch.oma, gross: f.ruf);
+    if (s.spruch case final f?) return Funkblase(key: ValueKey(f.nr), text: f.text, look: s.looks[f.platz], oma: !s.akte && n.leute[f.platz].$1 == Nachttisch.oma, gross: f.ruf);
     return const SizedBox.shrink();
   }
 
@@ -485,7 +487,7 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
                   Text(l.but_pause, textAlign: TextAlign.center, style: MSchrift.von(context).titel.copyWith(fontSize: 40, color: Nacht.papier)),
                   const SizedBox(height: MMass.s12),
                   Text(
-                    s.zimmerdienst ? s.vorrat.anleitung(n.zimmer.$1, s.rolle) : l.ein_wache_text,
+                    s.zimmerdienst ? s.vorrat.anleitung(n.zimmer.$1, s.rolle, akte: s.akte) : l.ein_wache_text,
                     textAlign: TextAlign.center,
                     style: MSchrift.von(context).text.copyWith(fontSize: 19, height: 1.35, color: Nacht.blass),
                   ),
@@ -495,8 +497,8 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
                   if (widget.onHilfe != null) ...[
                     MKnopf(
                       key: const ValueKey('nacht-hilfe-pause'),
-                      text: l.ein_hilfe,
-                      icon: Icons.elderly_woman_rounded,
+                      text: widget.hilfe ?? l.ein_hilfe,
+                      icon: s.akte ? Icons.skip_next_rounded : Icons.elderly_woman_rounded,
                       art: MKnopfArt.zweit,
                       onPressed: () {
                         _halte(false);
@@ -505,7 +507,7 @@ class NachtbuehneState extends State<Nachtbuehne> with SingleTickerProviderState
                     ),
                     const SizedBox(height: MMass.s12),
                   ],
-                  MKnopf(key: const ValueKey('nacht-raus'), text: l.ein_heim, icon: Icons.logout_rounded, art: MKnopfArt.leise, onPressed: widget.onRaus),
+                  MKnopf(key: const ValueKey('nacht-raus'), text: s.akte ? l.haende_spaeter : l.ein_heim, icon: Icons.logout_rounded, art: MKnopfArt.leise, onPressed: widget.onRaus),
                 ],
               ),
             ),

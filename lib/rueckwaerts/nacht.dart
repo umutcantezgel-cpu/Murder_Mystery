@@ -138,7 +138,7 @@ class Nachttisch implements Tischregeln {
         spiel++;
         station = laerm = weckt = hilfen = 0;
         aufgabe = null;
-        _neu(Nachtvorrat.istUebung(kennung) ? Nachtphase.karte : Nachtphase.vorher);
+        _neu(Nachtvorrat.istUebung(kennung) || Nachtvorrat.istHaende(kennung) ? Nachtphase.karte : Nachtphase.vorher);
       case ['weiter', final int s, final int w, final int h]:
         station = s;
         weckt = w;
@@ -156,6 +156,10 @@ class Nachttisch implements Tischregeln {
         laerm += laut;
         if (aufgabe!.fertig) {
           _weiter();
+        } else if (laerm >= grenze && Nachtvorrat.istHaende(plan.kennung)) {
+          // Mitten in einem Kapitel schläft hier niemand.
+          laerm = 0;
+          weckt++;
         } else if (laerm >= grenze && phase == Nachtphase.spiel) {
           weckt++;
           antwort = null;

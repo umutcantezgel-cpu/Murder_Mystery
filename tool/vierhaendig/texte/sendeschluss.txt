@@ -1,0 +1,56 @@
+# Lenz’ erstes Dienstbuch. Hier hat Marlies nie etwas hineingeschrieben, und Lenz hat den Platz freigelassen.
+# Die Zeilen mit S stehen erst da, wenn Marlies vor hundertelf Leuten gestanden hat (nach geschichte_07).
+
+[sendeschluss_01 | kostuemschrank_3 | lampe 1 | thea]
+name: Unter dem Schrank mit den Ballkleidern | Under the Cupboard of Ball Gowns
+anlass: An einem Ballkleid ist die Perlenschnur gerissen, und in zwei Stunden soll es tanzen. Die Perlen liegen unter dem Schrank, wo kein Scheinwerfer hinkommt. Einer leuchtet, einer liest auf. | The string of beads on a ball gown has snapped, and in two hours the gown is supposed to dance. The beads are under the cupboard, where no spotlight reaches. One of you holds the light, the other picks up.
+L: Hier haben Sie nie etwas hineingeschrieben, Marlies. Ich habe den Platz freigelassen. | You never wrote anything in this one, Marlies. I have left the space free.
+S: Jetzt. | Now.
+
+[sendeschluss_02 | bandschrank | klopfen 1 | hedda]
+name: Die Türen hinter der Tonkabine | The Doors Behind the Sound Booth
+anlass: Die rote Lampe brennt, und ein einziges Wort hört das ganze Land. Hinter einer der Türen wartet jemand auf ein Zeichen. Hedda gibt den Takt, geklopft wird leise. | The red light is on, and the whole country would hear a single word. Behind one of the doors somebody is waiting for a signal. Hedda gives the beat, and the knocking must be soft.
+L: Acht Leute, eine Minute. Sie haben geantwortet, ehe ich fertig gefragt hatte. | Eight people, one minute. You answered before I had finished asking.
+S: Ich hatte es geübt. Vor dem Spiegel, wie das Wetter. | I had practised it. In front of the mirror, like the weather.
+
+[sendeschluss_03 | regieschrank | schmiere 1 | enzo]
+name: Die Schubladen in der Regie | The Drawers in the Control Room
+anlass: Zwischen den Kabeln in diesem Schrank liegt etwas, das kein Kabel ist. Voss sieht alle paar Minuten mit der Lampe nach dem Rechten. Einer hält ihn im Auge, einer sucht. | Among the cables in this cupboard is something that isn’t a cable. Every few minutes Voss looks in with a torch. One of you keeps an eye on him, the other searches.
+L: Hedda hört in diesem Haus alles. Man muss ihr nur einmal die richtige Frage stellen. | Hedda hears everything in this building. One only has to ask her the right question once.
+S: Das wusste ich. Darum habe ich Ihnen nicht gesagt, wo sie ist. | I knew that. It is why I didn’t tell you where she was.
+
+[sendeschluss_04 | archivkiste | tragen 2 | bruno]
+name: Die Kiste mit der Vase aus Folge zwei | The Crate with the Vase from Episode Two
+anlass: Die Kiste muss durch das ganze Filmarchiv, und oben steht die Vase aus Folge zwei. Sie wurde in Folge zwei zerschlagen, es ist also schon die zweite. Eine dritte gibt es nicht. | The crate has to go right through the film archive, and on top stands the vase from episode two. It was smashed in episode two, so this is already the second one. There isn’t a third.
+L: Jeder hat eine Hälfte gelesen. Sie sagen, Sie hätten gar kein Blatt gesehen. | Everyone has read one half. You say you never saw a page at all.
+S: Das stimmte. Ich habe einen Umschlag gesehen. Nach dem haben Sie nicht gefragt. | That was true. I saw an envelope. You didn’t ask about that.
+
+[sendeschluss_05 | kulissenkamin | plan 1 | poldi]
+name: Durch die dunkle Kulisse | Through the Dark Set
+anlass: Im Studio ist das Licht aus, und die Bretter der Kulisse knarren wie auf einem Schiff. Poldi braucht solche Bretter für den Beruf und hat jedes aufgezeichnet. Einer hat den Plan, einer geht. | The studio lights are off, and the boards of the set creak like a ship. Poldi needs creaking boards for a living and has drawn every one. One of you has the plan, the other walks.
+L: Alle sind froh, dass es ein Fremder war. Nur Sie sehen aus, als hätten Sie den Zug verpasst. | Everyone is glad that it was a stranger. Only you look as if you had missed your train.
+S: Ich bin nie nach Hamburg gefahren. Die Fahrkarte haben Sie ja gefunden. | I never went to Hamburg. You did find the ticket, after all.
+
+[sendeschluss_06 | krimiregal | foto 2 | thea]
+name: Das Krimiregal, wie es im Bild war | The Shelf of Thrillers, As Seen on Screen
+anlass: Zwischen zwei Proben muss alles genau so stehen wie vorher, sonst schreiben die Zuschauer Briefe. Darum gibt es von diesem Regal ein Foto. Einer hält es, einer räumt. | Between two rehearsals everything has to stand exactly as before, or the viewers write letters. That is why there is a photograph of this shelf. One of you holds it, the other tidies.
+L: Siebzehn Proben, und bei der achtzehnten ist eine Kleinigkeit anders. Sie haben als Einzige nicht hingesehen. | Seventeen rehearsals, and at the eighteenth one small thing is different. You were the only one who didn’t look.
+S: Ich habe auf den Boden gesehen. Dort stand mein ganzer Text. | I looked at the floor. That is where all my lines were.
+
+[sendeschluss_07 | schreibtisch_quast | safe 2 | hedda]
+name: Das Fach in Quasts Schreibtisch | The Compartment in Quast’s Desk
+anlass: Unter der Tischplatte sitzt ein kleines Fach mit einem Zahlenrad. Quast hat dafür immer die Zuschauerzahl vom letzten Mittwoch genommen. Hedda horcht, und Hedda hört auch Zahlen. | Under the desktop is a small compartment with a dial. Quast always used last Wednesday’s viewing figures for it. Hedda is listening, and Hedda can hear numbers, too.
+L: Ich habe zwei Tassen hingestellt. Auf dem Flur stand eine dritte, falls noch jemand etwas sagen möchte. | I put out two cups. There was a third one in the corridor, in case somebody else wanted to say something.
+S: Ich bin dreimal daran vorbeigegangen. Beim dritten Mal war sie kalt. | I walked past it three times. The third time it was cold.
+
+[sendeschluss_08 | filmregal | schluessel 2 | karl]
+name: Der Filmschrank mit zwei Schlössern | The Film Store with Two Locks
+anlass: Film brennt leicht, darum lässt er sich nur zu zweit herausholen. So will es die Feuerwehr. Zwei Schlüssel, gleichzeitig, und Karl hat früher schließlich nie etwas gleichzeitig gemacht. | Film burns easily, so it takes two people to fetch any. That is what the fire brigade wants. Two keys, at the same moment, and Karl has never in his life done anything at the same moment as anyone.
+L: Die nette Dame steht in keinem Gästebuch. Beschreiben kann sie keiner. Sie waren sehr schnell damit fertig. | The nice lady isn’t in any visitors’ book. Nobody can describe her. You were very quick to finish trying.
+S: Helle Handschuhe. Sie hat gefragt, ob ich nicht wissen möchte, was darin ist. | Pale gloves. She asked whether I wouldn’t like to know what was inside.
+
+[sendeschluss_09 | hofkiste_tau | seil 2 | poldi]
+name: Die Schreibmaschine am Seil | The Typewriter on the Rope
+anlass: Eine Schreibmaschine soll hinauf in den ersten Stock, und die Treppe ist frisch gebohnert. Poldi hat ein Seil und weiß, wie ein Absturz klingt. Heute möchte er es nicht vormachen. | A typewriter has to go up to the first floor, and the stairs have just been polished. Poldi has a rope and knows what a crash sounds like. Today he would rather not demonstrate.
+L: Der zweite Stuhl ist besetzt. Der Rand bleibt frei. Ich habe Zeit. | The second chair is taken. The margin stays free. I have time.
+S: Ich habe gesagt: Nein, danke. Zwei Wörter, sehr höflich. Jetzt wissen Sie es, Lenz. | I said: No, thank you. It was very polite. Now you know, Lenz.

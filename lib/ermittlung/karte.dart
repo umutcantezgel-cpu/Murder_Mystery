@@ -21,6 +21,7 @@ import '../klang/geschichte.dart' show dingKlingt;
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
+import '../vierhaendig/vorrat.dart' show Handstelle;
 import 'bleibt.dart';
 import 'fundbilder.dart';
 import 'fundfoto.dart';
@@ -34,7 +35,7 @@ import 'wohin.dart';
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
 class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenSpurensuche {
-  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
+  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde, this.haende, this.onHaende}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     _besiedle();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
@@ -57,6 +58,20 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
 
   /// Ein Möbel, eine Lampe oder eine Tür wurde benutzt und hat etwas zu sagen.
   final void Function(Ertrag e)? onDing;
+
+  /// Eine Stelle, an der es zwei braucht (`lib/vierhaendig/`), und was geschieht, wenn man dort zupackt.
+  final Handstelle? haende;
+  final VoidCallback? onHaende;
+  static const _haende = 'haende';
+
+  /// Erst wenn man sich ein wenig umgesehen hat: Am Anfang gibt es genug anderes zu lernen.
+  static const haendeAb = 7;
+  late final (int, int)? haendeKachel = switch (haende) { null => null, final h => switch (daten.kanon.graph.einrichtung[h.ding]) { null => null, final e => (e.x, e.y) } };
+  String? get _haendeRaum => switch (haendeKachel) { null => null, (final x, final y) => daten.kanon.graph.raumAn(x + 0.5, y + 0.5)?.id };
+  bool get haendeOffen => _haendeRaum != null && !_fort.contains(_haendeRaum) && stand.fortschritt >= haendeAb && !stand.weiss(ErmittlungsStand.haendeMerkmal);
+
+  /// Hat man das Zeichen gerade vor Augen?
+  bool get haendeZuSehen => wegzeichen.any((z) => z.id == _haende);
 
   late final Timer _timer;
   late ScenarioDef _welt;
@@ -486,6 +501,8 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
         for (final s in k.stellen)
           if (_punkt(s.platz) case (final x, final y) when !_fort.contains(daten.kanon.graph.raumAn(x, y)?.id))
             HotspotDef(id: s.id, name: _fest(s.titel), x: x.floor(), y: y.floor(), kind: HotspotKind.search, searchMs: null, requires: Requirement.fromJson(null), fromChapter: 1, ghost: false),
+        if (haendeKachel case (final x, final y) when !_fort.contains(_haendeRaum))
+          HotspotDef(id: _haende, name: _fest(haende!.name), x: x, y: y, kind: HotspotKind.search, searchMs: null, requires: Requirement.fromJson(null), fromChapter: 1, ghost: false),
       ],
       suspects: [
         ...w.suspects,
@@ -551,7 +568,10 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   bool get mitKellerFall => false;
 
   @override
-  Map<String, String> get zusatzHotspots => {for (final s in stand.stellen) s.id: stand.offen(s) ? HotspotState.open : HotspotState.searched};
+  Map<String, String> get zusatzHotspots => {
+        for (final s in stand.stellen) s.id: stand.offen(s) ? HotspotState.open : HotspotState.searched,
+        if (haendeOffen) _haende: HotspotState.open,
+      };
 
   /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste. Nur wovon
   /// das Ziel oben spricht, zeigt sich auch aus der Ferne.
@@ -618,6 +638,10 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     ];
     // Nennt das Ziel nichts beim Namen, leuchtet, was im selben Raum zu tun ist.
     final sonst = genannt.isEmpty && zeichen.isEmpty;
+    // Wo es zwei braucht, steht nur ein kleines Zeichen: Es ist eine Zugabe und führt nicht zum Ziel.
+    if (haendeKachel case (final x, final y) when haendeOffen && betretbar(_haendeRaum!) && (sicht == null || sicht.contains(_haendeRaum) || wahl.isEmpty && zeichen.isEmpty)) {
+      zeichen.add(Wegzeichen(_haende, x + 0.5, y + 0.5, Handlungsbild.haende, wichtig: false, laufen: true));
+    }
     return _zeichen = (wahl: wahl, ziele: (gold: sonst ? nah : genannt, genannt: !sonst), dinge: zeichen);
   }
 
@@ -756,6 +780,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   void send(Command command) {
     if (command case Signal(kind: 'ping', :final x?, :final y?)) return runde?.zeige(x, y);
     if (_still || entsorgt || schleichen != null || command is! Interact) return;
+    if (command.target == _haende) return haendeOffen ? onHaende?.call() : null;
     if (stand.stellen.where((s) => s.id == command.target).firstOrNull case final s?) return onZiel(stelle: s);
     final person = _person(command.target);
     if (stand.personen.containsKey(person)) onZiel(person: person);
@@ -768,7 +793,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   bool npcUntersuchen(String npcId) => false;
 
   @override
-  String? hotspotAktion(String hotspotId) => schleichen == null ? oberflaeche.ziel_untersuchen : null;
+  String? hotspotAktion(String hotspotId) => schleichen != null ? null : (hotspotId == _haende ? oberflaeche.haende_anpacken : oberflaeche.ziel_untersuchen);
 
   @override
   bool get eingabeGesperrt => _still;

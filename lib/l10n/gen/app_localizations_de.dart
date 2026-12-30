@@ -28239,4 +28239,128 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get haende_titel => 'Vier Hände';
+
+  @override
+  String get haende_spaeter => 'Später';
+
+  @override
+  String haende_neu(String ding) {
+    return '$ding. Dafür braucht es vier Hände.';
+  }
+
+  @override
+  String get haende_anpacken => 'Anpacken';
+
+  @override
+  String get haende_rufen => 'Die anderen rufen';
+
+  @override
+  String get haende_wartet =>
+      'Dein Ruf ist draußen. Wer zuerst kommt, packt mit an.';
+
+  @override
+  String haende_ruft(String name, String ding) {
+    return '$name braucht noch zwei Hände: $ding.';
+  }
+
+  @override
+  String get haende_komme => 'Ich komme';
+
+  @override
+  String get haende_nicht => 'Gerade nicht';
+
+  @override
+  String haende_hilft(String name) {
+    return 'Mit $name';
+  }
+
+  @override
+  String haende_allein(String name) {
+    return '$name steht zufällig in der Nähe und hat gerade nichts zu tun.';
+  }
+
+  @override
+  String get haende_zusammen =>
+      'Du kannst rufen, wer sonst noch hier unterwegs ist.';
+
+  @override
+  String get haende_keiner => 'Gerade ist sonst niemand in diesem Kapitel.';
+
+  @override
+  String haende_weg(String name) {
+    return '$name ist gerade nicht mehr da. Ihr könnt es später noch einmal versuchen.';
+  }
+
+  @override
+  String get haende_lassen => 'Den Rest überspringen';
+
+  @override
+  String get haende_rand => 'Am Rand des Dienstbuchs';
+
+  @override
+  String get haende_zu => 'Zuklappen';
+
+  @override
+  String get haende_frage => 'Was schreibt ihr darunter?';
+
+  @override
+  String get haende_frage_allein => 'Was schreibst du darunter?';
+
+  @override
+  String get haende_einig => 'Einigt euch, dann steht es da.';
+
+  @override
+  String get haende_verzeiht => 'Dafür drückt der Bericht einmal ein Auge zu.';
+
+  @override
+  String get haende_tut => 'hat gerade alle Hände voll zu tun';
+
+  @override
+  String get haende_sammlung => 'Randnotizen';
+
+  @override
+  String get haende_sammlung_text =>
+      'Lenz schreibt mit Bleistift, Marlies himmelblau. Beide glaubten, das liest sonst niemand.';
+
+  @override
+  String get haende_leer =>
+      'Noch steht nichts am Rand. In jedem Kapitel gibt es eine Stelle, an der man allein nicht weiterkommt. Dahinter wird es lesenswert.';
+
+  @override
+  String haende_zahl(int da, int alle) {
+    return '$da von $alle gefunden';
+  }
+
+  @override
+  String get haende_fehlt => 'Hier fehlt noch eine Notiz.';
+
+  @override
+  String get haende_deine => 'Darunter steht';
+
+  @override
+  String get abzeichen_haende => 'Vier Hände';
+
+  @override
+  String get abzeichen_haende_text =>
+      'Finde in zehn Kapiteln, was nur zu zweit zu finden ist.';
+
+  @override
+  String get abzeichen_randnotiz => 'Bis an den Rand gelesen';
+
+  @override
+  String get abzeichen_randnotiz_text =>
+      'Finde alle Notizen, die Lenz und Marlies an den Rand geschrieben haben.';
+
+  @override
+  String haende_besetzt(String a, String b) {
+    return '$a und $b haben hier gerade alle Hände voll zu tun.';
+  }
+
+  @override
+  String haende_geschafft(String a, String b) {
+    return '$a und $b haben am Rand des Dienstbuchs etwas gefunden. Du kannst es im Archiv unter Randnotizen nachlesen.';
+  }
 }

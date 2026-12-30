@@ -21,7 +21,7 @@ void main() {
     Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', '${Routes.ohrenzeuge}?tag=heute&aus=zeitung', '${Routes.peilwagen}?tag=heute&aus=zeitung', '${Routes.aufSendung}?tag=heute&aus=zeitung', //
     Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.stummfilm, '${Routes.stummfilm}?los=1', //
     Routes.buero, Routes.tagesfall, '${Routes.tagesfall}?aus=zeitung', Routes.einsaetze, Routes.beschattungen, //
-    Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteAbzeichenAusProfil, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, //
+    Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteAbzeichenAusProfil, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteRand, Routes.geschichteWege, //
     Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
     '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', '/ermittlung/ravensmoor/1', //
   ];

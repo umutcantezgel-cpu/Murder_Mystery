@@ -70,6 +70,7 @@ String? tutSatz(L l, String? tut, String Function(String person) name, {String F
     'notizbuch' => l.gemeinsam_tut_notizbuch,
     'wahl' => l.gemeinsam_tut_wahl,
     'liest' => l.gemeinsam_tut_liest,
+    'haende' => l.haende_tut,
     _ => null,
   };
 }
@@ -82,6 +83,7 @@ IconData? tutZeichen(String? tut) => switch (tut?.split(':').first) {
       'notizbuch' => Icons.menu_book_rounded,
       'wahl' => Icons.call_split_rounded,
       'liest' => Icons.hearing_rounded,
+      'haende' => Icons.back_hand_rounded,
       _ => null,
     };
 
