@@ -17694,6 +17694,56 @@ class LDe extends L {
   String get handgriff_schreibprobe_tipp => 'Nimm den Zettel, der leuchtet.';
 
   @override
+  String get handgriff_wochenplan_auftrag => 'Welcher Tag war es?';
+
+  @override
+  String get handgriff_wochenplan_kopf => 'Dienstplan';
+
+  @override
+  String get handgriff_wochenplan_tage => 'Mo,Di,Mi,Do,Fr,Sa,So';
+
+  @override
+  String get handgriff_wochenplan_monate =>
+      'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember';
+
+  @override
+  String get handgriff_wochenplan_hilfe => 'Zieh die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_falsch => 'An dem Tag war das nicht.';
+
+  @override
+  String get handgriff_wochenplan_reib =>
+      'Jetzt der Bleistift: Reib über die Tage, die noch übrig sind.';
+
+  @override
+  String get handgriff_wochenplan_stern =>
+      'Ein ausradierter Stern. An dem Tag ging gar nichts.';
+
+  @override
+  String get handgriff_wochenplan_letzter =>
+      'Nur ein Tag bleibt übrig. Tipp ihn an.';
+
+  @override
+  String get handgriff_wochenplan_offen =>
+      'Andere Tage passen auch noch. Reib weiter.';
+
+  @override
+  String get handgriff_wochenplan_erst =>
+      'Leg erst die Fundstücke auf ihren Tag.';
+
+  @override
+  String get handgriff_wochenplan_vorbei => 'Der Tag scheidet schon aus.';
+
+  @override
+  String get handgriff_wochenplan_niemand => 'An dem Tag hatte niemand Dienst.';
+
+  @override
+  String handgriff_wochenplan_andere(String name) {
+    return 'An dem Tag hatte $name Dienst.';
+  }
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Iss alle, nur nicht den mit dem Senf.';
 

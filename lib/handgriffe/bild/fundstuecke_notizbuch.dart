@@ -598,6 +598,50 @@ final Map<String, Fundstueck> _notizbuch = {
     s.strich(const Offset(-2.6, -5.2), const Offset(0.4, 2.2), ton(f, -0.35), 0.1);
     s.strich(const Offset(3.4, -5.4), const Offset(1, 2.6), ton(f, -0.35), 0.1);
   }),
+  // Ein Adventskranz, der seine besten Tage hinter sich hat: vier Stummel, eine Schleife, viele Nadeln.
+  'adventskranz': Fundstueck(15, 14, (s) {
+    final f = s.wahl(const Color(0xFF3F6B45));
+    s.c.drawPath(kreisPfad(const Offset(0.4, 0.7), 5), Paint()..style = PaintingStyle.stroke..strokeWidth = 3.4..color = const Color(0x66100C08)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8));
+    s.linie(kreisPfad(Offset.zero, 4.9), ton(f, -0.45), 3);
+    for (var i = 0; i < 420; i++) {
+      final w = s.z.zwischen(0, math.pi * 2), r = s.z.zwischen(3.5, 6.2), o = Offset(math.cos(w), math.sin(w)) * r, d = w + 1.2 + s.z.zwischen(-0.7, 0.7);
+      s.strich(o, o + Offset(math.cos(d), math.sin(d)) * s.z.zwischen(0.7, 1.4), ton(f, s.z.zwischen(-0.35, 0.4)), 0.16);
+    }
+    for (var i = 0; i < 4; i++) {
+      final o = Offset.fromDirection(-2.3 + i * math.pi / 2, 4.9), h = 1.4 + i * 0.7;
+      s.koerper(eckPfad(o + Offset(0, -h / 2), 1.7, h + 0.8, 0.35), const Color(0xFFF3E3C0), h: 0.3);
+      s.koerper(ovalPfad(o + Offset(0, -h - 0.3), 1.7, 0.7), const Color(0xFFFFF4DA), h: 0);
+      s.strich(o + Offset(0, -h - 0.3), o + Offset(0.12, -h - 1), const Color(0xFF2B2320), 0.16);
+    }
+    for (final (x, y) in const [(-1.4, 5.4), (2.2, 5.0), (-5.0, 0.6), (5.2, -0.4), (0.6, -5.0)]) {
+      s.koerper(kreisPfad(Offset(x, y), 0.55), const Color(0xFFE08A3C), h: 0.2, glanz: 0.6);
+    }
+    final b = const Color(0xFFCB5A3C);
+    s.koerper(Path()..moveTo(0.4, 5)..quadraticBezierTo(-3, 3.2, -3.2, 5.2)..quadraticBezierTo(-3, 6.8, 0.4, 5)..close(), b, h: 0.3);
+    s.koerper(Path()..moveTo(0.4, 5)..quadraticBezierTo(3.6, 3, 4, 5)..quadraticBezierTo(3.8, 6.8, 0.4, 5)..close(), b, h: 0.3);
+    s.linie(Path()..moveTo(0.3, 5.2)..quadraticBezierTo(-0.6, 6.4, -1.4, 6.9)..moveTo(0.5, 5.2)..quadraticBezierTo(1.6, 6.2, 1.9, 7), b, 0.6);
+    s.koerper(kreisPfad(const Offset(0.4, 5), 0.7), ton(b, 0.1), h: 0.2);
+  }),
+  // Goldene Luftschlangen, zerknautscht und ein wenig feucht.
+  'luftschlangen': Fundstueck(15, 13, (s) {
+    final f = s.wahl(const Color(0xFFE2B040));
+    void locke(Offset a, double w, int n, double r, Color g) {
+      final p = Path()..moveTo(a.dx, a.dy);
+      for (var i = 1; i <= n * 12; i++) {
+        final x = i / 12, m = a + Offset.fromDirection(w, x * r * 0.95), o = m + Offset(math.cos(x * math.pi * 2 + w), math.sin(x * math.pi * 2 + w)) * r * (0.8 + 0.2 * math.sin(x));
+        p.lineTo(o.dx, o.dy);
+      }
+      s.strang(p, g, 0.72, h: 0.35);
+    }
+
+    locke(const Offset(-5.4, -3.4), 0.5, 5, 1.7, ton(f, -0.12));
+    locke(const Offset(-5, 3.6), -0.42, 5, 1.8, f);
+    locke(const Offset(0.4, -5), 1.45, 4, 1.6, ton(f, 0.18));
+    locke(const Offset(-2.2, 0.8), 0.16, 4, 1.5, const Color(0xFFF1CE72));
+    for (var i = 0; i < 22; i++) {
+      s.koerper(kreisPfad(Offset(s.z.zwischen(-6.4, 6.4), s.z.zwischen(-5.4, 5.4)), 0.36), [const Color(0xFFE58A6B), const Color(0xFF6FA8B8), const Color(0xFFF6EFD8)][i % 3], h: 0.1);
+    }
+  }),
   // Eine Brötchentüte, oben zweimal umgeschlagen.
   'broetchentuete': Fundstueck(12, 15, (s) {
     final f = s.wahl(const Color(0xFFCDA46C));

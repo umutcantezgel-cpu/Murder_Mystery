@@ -1030,6 +1030,26 @@ eigene Weg entsteht als zweiter Streifen unter dem gehörten. Ein Schritt zurüc
 | `wege` | was man zu einem Weg denkt: `von`, `nach`, `text`, dazu `klang`, wenn es nur für genau diesen gilt |
 | `person`, `anfang` | wer bei `P` sitzt und was dasteht, bis man etwas tut |
 
+## `wochenplan`: welcher Tag bleibt übrig?
+
+Was darunter lag, war vorher da, was darüber lag, kam später. Man zieht die Fundstücke aus einem Haufen auf ihren Tag im Dienstplan, damit scheidet alles davor und
+danach aus. Dann reibt man mit dem flachen Bleistift über die Tage dazwischen (streichen oder antippen), bis die ausradierten Sterne wieder da sind. Jeder Stern bringt
+einen Ton eines Kinderlieds mit. Der Tag ohne Stern ist es. Regeln: `wochenplan_spiel.dart`, Bild: `bild/wochenplan.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `von`, `bis`, `wochentag` | erster und letzter Tag als `12-7` (Monat und Tag), dazu der Wochentag des ersten (eins ist Montag, so auch ohne Angabe); höchstens sechs Wochen |
+| `dienst` | `wer`, `von`, `bis`: wer an welchen Tagen da war; sonntags nie |
+| `frei` | Tage ohne Dienst, auch als Spanne `12-25:12-26` |
+| `sterne`, `kritzel` | ausradierte Sterne (auch als Spanne) und Bildchen ohne Bedeutung: `schneemann`, `dackel`, `herz`, `mond`, `fisch`, `krone` |
+| `funde` | eins bis drei: `name`, `bild`, `tag`, `seite` (`nach`: lag darunter, `vor`: lag darüber), `text` (was man davon weiß), `falsch` (beim falschen Tag) |
+| `mitte` | `bild` und `name` von dem, um das es geht |
+| `wer` | nur Tage, an denen diese Person Dienst hatte |
+| `stapel` | woraus der Haufen ist: `schnee`, `laub`, `sand`, `papier` |
+| `anfang`, `stern` | was am Anfang und beim ersten Stern dasteht |
+
+Es muss genau ein Tag übrig bleiben, der Tag eines Fundes selbst zählt noch mit.
+
 ## `schreibprobe`: auf welcher Maschine wurde das getippt?
 
 Jede alte Schreibmaschine hat ihre Macken: ein Buchstabe fehlt, einer hüpft, einer steht schief. Man nimmt einen Zettel, tippt ihn ab (irgendwo auf die Tasten tippen,

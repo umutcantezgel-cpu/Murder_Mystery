@@ -53,6 +53,9 @@ enum HandgriffArt {
   /// Halbe Sätze Schnitt an Schnitt legen und gegen das Licht ansehen (`haelften_spiel.dart`).
   haelften,
 
+  /// Fundstücke auf ihren Tag im Dienstplan legen und ausradierte Sterne freireiben, bis ein Tag übrig bleibt (`wochenplan_spiel.dart`).
+  wochenplan,
+
   /// Getipptes auf einer alten Schreibmaschine nachtippen und vergleichen (`schreibprobe_spiel.dart`).
   schreibprobe,
 
