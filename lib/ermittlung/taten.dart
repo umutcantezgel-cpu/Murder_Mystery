@@ -669,4 +669,17 @@ const taten = <String, Map<String, Tat>>{
     'kaspar#2': Tat(sitzt: 'hocker'),
     'eugenie#2': Tat(traegt: 'buecher'),
   },
+  'maskenball_01': {
+    'nico': Tat(tut: 'seil'),
+    'fiammetta': Tat(tut: 'putzen'),
+    'oreste': Tat(tut: 'umsehen'),
+    'tazio': Tat(tut: 'tanz'),
+    'bettina': Tat(traegt: 'korb'),
+    'ginevra': Tat(tut: 'notiz'),
+    'leone': Tat(tut: 'jubel'),
+    'tazio#2': Tat(tut: 'tasse'),
+    'ginevra#2': Tat(tut: 'notiz'),
+    'eusebio#3': Tat(tut: 'lauschen'),
+    'leone#2': Tat(tut: 'putzen'),
+  },
 };

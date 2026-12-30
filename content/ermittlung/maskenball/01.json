@@ -2577,18 +2577,10 @@
    "text": [],
    "hilfen": [
     "Die Spieluhr wartet auf dich. Zu früh ist schlimmer als zu spät.",
-    "Beim Hüpfer landen beide Füße auf einmal.",
-    "„Sehr mutig. Noch einmal, und diesmal mit Musik.“",
-    "„Das war ein Bogen um die Musik herum. Bitte mitten hinein.“",
-    "„Der Hüpfer war da, wo die Pause ist. Die Pause ist jetzt beleidigt.“",
-    "„Sie haben es fast. Fast ist das schönste Wort beim Tanzen.“"
+    "Beim Hüpfer landen beide Füße auf einmal."
    ],
    "geloest": [
-    "Du verbeugst dich. In den Spiegeln verbeugen sich vierzig andere, und alle haben einen nassen Stiefel.",
-    "„Ich habe schon Admiräle gesehen, die das nicht konnten.“",
-    "„Man könnte fast glauben, Sie hätten ein Ziel.“",
-    "„Da! Haben Sie es gemerkt? Beim Hüpfen kann man gar nicht traurig schauen.“",
-    "Tazio hat nicht weggesehen. Er wischt sich etwas aus dem Auge. „Puder“, sagt er."
+    "Du verbeugst dich. In den Spiegeln verbeugen sich vierzig andere, und alle haben einen nassen Stiefel."
    ],
    "szene": {
     "titel": "Eins, zwei, drei",
@@ -2614,8 +2606,8 @@
        "-"
       ],
       "text": "„Zwei Schritte, eine Pause. In der Pause sieht man gut aus.“",
-      "gut": "",
-      "nochmal": ""
+      "gut": "„Ich habe schon Admiräle gesehen, die das nicht konnten.“",
+      "nochmal": "„Sehr mutig. Noch einmal, und diesmal mit Musik.“"
      },
      {
       "id": "bogen",
@@ -2633,8 +2625,8 @@
        "-"
       ],
       "text": "„Jetzt im Bogen nach rechts. Immer rechtsherum! Linksherum rührt man nur Suppe.“",
-      "gut": "",
-      "nochmal": ""
+      "gut": "„Man könnte fast glauben, Sie hätten ein Ziel.“",
+      "nochmal": "„Das war ein Bogen um die Musik herum. Bitte mitten hinein.“"
      },
      {
       "id": "huepfer",
@@ -2652,8 +2644,8 @@
        "v"
       ],
       "text": "„Im Kreis, und hier hüpft man. Fragen Sie nicht. Das steht in keinem Buch der Welt. Der Graf hat es so eingeführt.“",
-      "gut": "",
-      "nochmal": ""
+      "gut": "„Da! Haben Sie es gemerkt? Beim Hüpfen kann man gar nicht traurig schauen.“",
+      "nochmal": "„Der Hüpfer war da, wo die Pause ist. Die Pause ist jetzt beleidigt.“"
      },
      {
       "id": "ganz",
@@ -2680,8 +2672,8 @@
        "v"
       ],
       "text": "„Und jetzt alles. Ich sehe weg. Dann geht es immer besser.“",
-      "gut": "",
-      "nochmal": ""
+      "gut": "Tazio hat nicht weggesehen. Er wischt sich etwas aus dem Auge. „Puder“, sagt er.",
+      "nochmal": "„Sie haben es fast. Fast ist das schönste Wort beim Tanzen.“"
      }
     ]
    },

@@ -142,6 +142,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er im falschen Zimmer steht, und was dasteht, wenn er im richtigen ist
         if zeichen == '?' and teil.typ == 'schloss' and any(w == 'handgriff' and 'schluesselbund' in t for _, w, t in b.texte):
             return teil  # was dasteht, wenn man das Schloss antippt
+        if zeichen in '!?' and teil.typ == 'figur' and any(w == 'handgriff' and t.strip(' "') == 'tanz' for _, w, t in b.texte):
+            return teil  # was gesagt wird, wenn die Figur sitzt, und was, wenn man sie noch einmal tanzt
         if zeichen == '!' and teil.typ in ('echt', 'band') and any(w == 'handgriff' and 'gegenton' in t for _, w, t in b.texte):
             return teil  # was jemand ruft
         if zeichen == '!' and teil.typ == 'figur' and any(w == 'handgriff' and 'klappbuch' in t for _, w, t in b.texte):
@@ -399,6 +401,8 @@ def handgriff(d, b, felder, kapitel):
             fuesse = [z for z in x['schritte'] if z in 'rlh']
             if any(a == b for a, b in zip(fuesse, fuesse[1:])):
                 raise Fehler(f'Zeile {t.nr}: zweimal hintereinander derselbe Fuß')
+            if not x['gut'] or not x['nochmal']:
+                raise Fehler(f'Zeile {t.nr}: Es fehlt, was gesagt wird, wenn die Figur sitzt (`! `) oder noch einmal getanzt wird (`? `)')
             szene.setdefault('figuren', []).append(x)
             continue
         if t.typ == 'zaehler' and szene['handgriff'] == 'takt':

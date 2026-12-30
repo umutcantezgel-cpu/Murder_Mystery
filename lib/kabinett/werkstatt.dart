@@ -167,6 +167,7 @@ class Werkstatt {
         'ausprobieren' => _ausprobieren(r, s, v),
         'zuzweit' => _zuzweit(r, s, v),
         'gegenton' => _gegenton(r, s, v),
+        'tanz' => _tanz(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
         'verteilen' => _verteilen(r, s, v),
@@ -982,6 +983,47 @@ class Werkstatt {
         for (final z in [...regal]..shuffleMit(r)) {'id': z, 'name': _t(alle[z]![1]), 'bild': alle[z]![2], 'farbe': '#${alle[z]![3]}', 'sorte': alle[z]![4], 'text': _t(alle[z]![5])},
       ],
       'flecken': flecken,
+    };
+  }
+
+  /// Eine Tanzstunde. Später werden die Figuren länger, der Takt geht schneller, und mittendrin hüpft man.
+  Json _tanz(Rng r, int s, Json v) {
+    final n = const [2, 2, 3, 3, 4][s], takte = const [2, 3, 3, 4, 5][s], wege = ['gerade', 'bogen', 'kreis']..shuffleMit(r), gut = [...(v['gut']! as List)]..shuffleMit(r);
+    final bahnen = [...wege.take(n - 1), 'acht'];
+    List<String> schritte(int takte, {required bool huepft, required bool verbeugt}) {
+      // Jeder Takt hat drei Schläge: laufen, einmal warten oder hüpfen. Kein Fuß kommt zweimal nacheinander.
+      final aus = <String>[], h = huepft ? 1 + r.nextInt(math.max(1, takte - (verbeugt ? 2 : 1))) : -1;
+      var rechts = r.nextInt(2) == 0;
+      String fuss() {
+        final x = rechts ? 'r' : 'l';
+        rechts = !rechts;
+        return x;
+      }
+
+      for (var i = 0; i < takte; i++) {
+        final letzter = i == takte - 1;
+        if (i == h) {
+          aus.addAll([fuss(), 'h', '-']);
+        } else if (letzter && verbeugt) {
+          aus.addAll([fuss(), '-', 'v']);
+        } else {
+          aus.addAll([fuss(), fuss(), if (!letzter && r.nextInt(5) < s) fuss() else '-']);
+        }
+      }
+      return aus;
+    }
+
+    return {
+      'schuhe': r.pick(v['schuhe']! as List),
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'takt': const [0.72, 0.64, 0.58, 0.53, 0.48][s],
+      'figuren': [
+        for (final (i, b) in bahnen.indexed)
+          () {
+            final f = r.pick(v[b]! as List) as List, letzte = i == n - 1;
+            return {'id': 'f$i', 'titel': _t(f[0]), 'bahn': b, 'schritte': schritte(takte + (letzte ? 1 : 0), huepft: s > 0 && i > 0, verbeugt: letzte), 'text': _t(f[1]), 'gut': _t(gut[i]), 'nochmal': _t(r.pick(v['nochmal']! as List))};
+          }(),
+      ],
     };
   }
 

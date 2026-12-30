@@ -52,6 +52,7 @@ import 'package:mordakte/handgriffe/pantomime_spiel.dart' as mimik show Geste;
 import 'package:mordakte/handgriffe/treppenhaus_spiel.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
+import 'package:mordakte/handgriffe/tanz_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
 import 'package:mordakte/handgriffe/tastenplan_spiel.dart';
@@ -485,6 +486,22 @@ void main() {
         s.schritt(0.05, (_, {fund, zeug}) {});
       }
       expect((s.fertig, s.irrtum), (true, 0), reason: grund);
+    }
+    for (final (stufe, saat, szene) in alle('tanz')) {
+      final s = TanzSpiel(szene), grund = '$stufe $saat';
+      expect((s.figuren.length, s.sekunden < 0.75), (const [2, 2, 3, 3, 4][stufe - 1], true), reason: grund);
+      expect({for (final f in s.figuren) f.bahn}, hasLength(s.figuren.length), reason: grund);
+      expect(s.figuren.any((f) => f.schritte.contains(Tanzschritt.huepfer)), stufe > 1, reason: grund);
+      expect(s.figuren.last.schritte.last, Tanzschritt.verbeugung, reason: grund);
+      for (final f in s.figuren) {
+        final fuesse = [for (final x in f.schritte) if (x.geht) x];
+        expect((f.schritte.length % 3, [for (var i = 1; i < fuesse.length; i++) if (fuesse[i] == fuesse[i - 1]) i].length), (0, 0), reason: '$grund ${f.id}');
+      }
+      for (var i = 0; i < 20000 && !s.fertig; i++) {
+        if (s.ziel case final z? when s.uhr >= z) s.tritt();
+        s.schritt(0.02);
+      }
+      expect((s.fertig, s.fehler), (true, 0), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('gegenton')) {
       final s = GegentonSpiel(szene), grund = '$stufe $saat';

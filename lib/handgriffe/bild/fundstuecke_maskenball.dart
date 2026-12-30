@@ -769,4 +769,145 @@ final Map<String, Fundstueck> _maskenball = {
     s.strich(const Offset(4.2, -0.2), const Offset(5.3, -0.05), const Color(0x66805A30), 0.1);
     s.c.drawPath(vieleck(const [Offset(5.4, -0.22), Offset(6.4, 0), Offset(5.4, 0.22)]), Paint()..color = const Color(0xFF2A2624));
   }),
+  // Eine Orange mit Stiel und einem Blatt.
+  'orange': Fundstueck(9, 9.6, (s) {
+    final f = s.wahl(const Color(0xFFE98A24));
+    final p = s.klecks(const Offset(0, 0.4), 4.1, 4, ecken: 20, unruhe: 0.025);
+    s.koerper(p, f, h: 0.9, glanz: 0.5, tief: 0.34);
+    s.koernung(p, 170, const Color(0x44FFE2A8), const Color(0x4A8A3E08), r: 0.11);
+    s.hauch(const Offset(-1.4, -1.2), 1.3, const Color(0x99FFF3D8));
+    s.kreis(const Offset(0.3, -2.9), 0.5, const Color(0xFF6C7A2C));
+    s.strang(Path()..moveTo(0.3, -2.9)..quadraticBezierTo(0.5, -3.8, 0.2, -4.4), const Color(0xFF6B5227), 0.42, h: 0.2);
+    s.koerper(Path()..moveTo(0.4, -3.7)..quadraticBezierTo(2.4, -5.2, 4.2, -3.5)..quadraticBezierTo(2.2, -2.5, 0.4, -3.7)..close(), const Color(0xFF4E7A34), h: 0.3, glanz: 0.4);
+    s.linie(Path()..moveTo(0.6, -3.7)..quadraticBezierTo(2.4, -4.1, 3.9, -3.5), const Color(0xAA9CC06A), 0.14);
+  }),
+  // Fünf Stufen aus dem Wasser herauf. Die dritte liegt schief, und in der Fuge fehlt der Mörtel.
+  'steinstufen': Fundstueck(20, 17, (s) {
+    const stein = Color(0xFFB3A793);
+    s.koerper(eckPfad(const Offset(0, 6.9), 19.4, 3, 0.3), const Color(0xFF2F5A60), h: 0.2, glanz: 0.5);
+    for (var i = 0; i < 5; i++) {
+      s.strich(Offset(-8.6 + i * 3.6, 6.6 + i % 2 * 0.8), Offset(-6.8 + i * 3.6, 6.4 + i % 2 * 0.8), const Color(0x88CFE8E4), 0.18);
+    }
+    for (var i = 0; i < 5; i++) {
+      final b = 18.4 - i * 1.7, o = Offset(0, 5 - i * 2.7);
+      s.c
+        ..save()
+        ..translate(o.dx, o.dy)
+        ..rotate(i == 2 ? -0.075 : 0);
+      s
+        ..koerper(eckPfad(const Offset(0, 0.75), b, 1.7, 0.16), ton(stein, -0.34 + i * 0.03), h: 0.5)
+        ..koerper(eckPfad(const Offset(0, -0.6), b + 0.5, 1.5, 0.3), ton(stein, i * 0.05), h: 0.4, glanz: 0.3)
+        ..koernung(eckPfad(const Offset(0, -0.4), b, 2, 0.2), 60, const Color(0x44FFFFFF), const Color(0x44000000));
+      if (i < 2) {
+        for (var k = 0; k < 7; k++) {
+          s.hauch(Offset(s.z.zwischen(-b / 2 + 1, b / 2 - 1), 0.4), 0.7, const Color(0x8A5C7A3A));
+        }
+      }
+      s.c.restore();
+    }
+    // Der Spalt unter der dritten.
+    s.linie(Path()..moveTo(1, 1)..quadraticBezierTo(5, 1, 7.7, 0.55), const Color(0xEE171310), 0.44);
+    s.kreis(const Offset(6.4, 1.3), 0.3, ton(stein, 0.2));
+    s.kreis(const Offset(7.5, 1.5), 0.2, ton(stein, 0.1));
+  }),
+  // Ein hoher Spiegel, der einen Spalt offen steht. Dahinter brennt Licht.
+  'spiegeltuer': Fundstueck(11, 18, (s) {
+    final rahmen = RRect.fromRectAndCorners(const Rect.fromLTWH(-5, -8.6, 10, 17.2), topLeft: const Radius.circular(5), topRight: const Radius.circular(5));
+    s.metall(Path()..addRRect(rahmen), _messing, h: 0.6);
+    final innen = RRect.fromRectAndCorners(const Rect.fromLTWH(-4.1, -7.7, 8.2, 16), topLeft: const Radius.circular(4.1), topRight: const Radius.circular(4.1));
+    s.c
+      ..save()
+      ..clipRRect(innen)
+      ..drawRect(const Rect.fromLTWH(-4.2, -8, 8.4, 17), Paint()..color = const Color(0xFF24150C));
+    s
+      ..hauch(const Offset(2.6, 2), 4.6, const Color(0xAAFFC25E))
+      ..koerper(Path()..moveTo(3.2, -3)..lineTo(3.7, -3)..lineTo(3.7, 1)..lineTo(3.2, 1)..close(), const Color(0xFFF4EAD0), h: 0)
+      ..kreis(const Offset(3.45, -3.6), 0.36, const Color(0xFFFFF3C4));
+    final glas = vieleck(const [Offset(-4.2, -8), Offset(1.5, -8), Offset(1.5, 8.4), Offset(-4.2, 8.4)]);
+    s.c.drawPath(glas, Paint()..color = const Color(0xFF8D98A2));
+    for (final (x, b) in const [(-3.2, 0.8), (-1.9, 0.4)]) {
+      s.strich(Offset(x, 7), Offset(x + 2.8, -7), const Color(0x55FFFFFF), b);
+    }
+    for (var i = 0; i < 9; i++) {
+      s.hauch(Offset(s.z.zwischen(-3.6, 1), s.z.zwischen(-6, 0)), 0.6, const Color(0x88FFDB94));
+    }
+    s
+      ..strich(const Offset(1.6, -8), const Offset(1.6, 8.4), const Color(0xFFE6C36C), 0.5)
+      ..strich(const Offset(1.95, -8), const Offset(1.95, 8.4), const Color(0xAA0A0502), 0.3);
+    s.c.restore();
+    s.linie(Path()..addRRect(innen), const Color(0x99442A08), 0.2);
+    s.metall(kreisPfad(const Offset(0, -8.5), 1), ton(_messing, 0.2), h: 0.2);
+  }),
+  // Eine dicke Kerze mit einem Strich für jede Minute, halb heruntergebrannt.
+  'stundenkerze': Fundstueck(9, 19, (s) {
+    const wachs = Color(0xFFF2E6C8);
+    s.metall(ovalPfad(const Offset(0, 7.6), 8.6, 2.8), _messing, h: 0.7);
+    final p = Path()
+      ..moveTo(-2.3, 7.4)
+      ..lineTo(-2.3, -3.4)
+      ..quadraticBezierTo(-1.6, -4.4, -0.4, -4)
+      ..quadraticBezierTo(1.2, -4.8, 2.3, -3.2)
+      ..lineTo(2.3, 7.4)
+      ..quadraticBezierTo(0, 8.4, -2.3, 7.4)
+      ..close();
+    s.koerper(p, wachs, h: 0.7, glanz: 0.4, tief: 0.2);
+    for (var i = 0; i < 20; i++) {
+      final y = 6.8 - i * 0.5, lang = i % 5 == 0;
+      s.linie(Path()..moveTo(-1.9, y)..quadraticBezierTo(-1, y + 0.3, lang ? 1.4 : -0.2, y + (lang ? 0.26 : 0.28)), lang ? const Color(0xFF8A2E22) : const Color(0xCC5A4630), lang ? 0.22 : 0.13);
+    }
+    s
+      ..strang(Path()..moveTo(2, -3)..quadraticBezierTo(2.7, -1, 2.4, 1.2), ton(wachs, 0.2), 0.8, h: 0.2)
+      ..strich(const Offset(0, -3.8), const Offset(0.1, -5.2), const Color(0xFF2A2018), 0.24)
+      ..hauch(const Offset(0, -6.6), 3.4, const Color(0x66FFC862));
+    s.c.drawPath(Path()..moveTo(0, -9.2)..cubicTo(1.6, -6.8, 1.3, -5, 0.05, -4.8)..cubicTo(-1.2, -5, -1.4, -6.8, 0, -9.2)..close(), Paint()..color = const Color(0xFFFFB63C));
+    s.c.drawPath(Path()..moveTo(0, -7.6)..cubicTo(0.8, -6.2, 0.7, -5.2, 0.05, -5)..cubicTo(-0.6, -5.2, -0.7, -6.2, 0, -7.6)..close(), Paint()..color = const Color(0xFFFFF6D2));
+  }),
+  // Der leere Platz, auf dem etwas mit vier Tatzen stand: vier blanke Flecken im Staub.
+  'loewensockel': Fundstueck(19, 11, (s) {
+    s
+      ..metall(eckPfad(const Offset(0, 3.4), 18.4, 3.2, 0.5), ton(_messing, -0.2), h: 0.8)
+      ..metall(ovalPfad(const Offset(0, 0.2), 17.4, 7.4), _messing, h: 0.4)
+      ..hauch(const Offset(0, 0), 5.6, const Color(0x77C9BFAF));
+    s.koernung(ovalPfad(const Offset(0, 0.1), 16.4, 6.6), 260, const Color(0x99E8E0D2), const Color(0x44000000), r: 0.16);
+    for (final (x, y) in const [(-4.6, -1.3), (3.8, -1.5), (-5.2, 1.4), (4.6, 1.3)]) {
+      s
+        ..koerper(ovalPfad(Offset(x, y), 2.5, 1.3), ton(_messing, 0.34), h: 0, kante: 0.2)
+        ..kreis(Offset(x - 0.9, y - 0.8), 0.32, ton(_messing, 0.3))
+        ..kreis(Offset(x, y - 1), 0.34, ton(_messing, 0.3))
+        ..kreis(Offset(x + 0.9, y - 0.8), 0.32, ton(_messing, 0.3));
+    }
+  }),
+  // Schwarze Umhänge an einer Stange. Ein Bügel ist leer.
+  'umhangstange': Fundstueck(22, 15, (s) {
+    s.metall(eckPfad(const Offset(0, -6), 21.4, 0.8, 0.4), _messing, h: 0.7);
+    for (final x in const [-10.4, 10.4]) {
+      s.metall(kreisPfad(Offset(x, -6), 0.8), ton(_messing, 0.1), h: 0.2);
+    }
+    for (var i = 0; i < 6; i++) {
+      final x = -8.4 + i * 3.4;
+      s.linie(Path()..moveTo(x, -6.4)..quadraticBezierTo(x + 0.7, -6.8, x + 0.6, -5.8)..lineTo(x, -5.2), const Color(0xFFB9BEC2), 0.26);
+      if (i == 3) {
+        s.strang(Path()..moveTo(x - 1.5, -3.9)..lineTo(x, -5.1)..lineTo(x + 1.5, -3.9), const Color(0xFF8A5A30), 0.4, h: 0.3);
+        continue;
+      }
+      final f = i.isEven ? const Color(0xFF221D29) : const Color(0xFF2C2734);
+      s.koerper(
+        Path()
+          ..moveTo(x, -5.3)
+          ..quadraticBezierTo(x + 1.6, -4.8, x + 1.7, -3.4)
+          ..quadraticBezierTo(x + 1.8, 2, x + 2.3, 6.8)
+          ..quadraticBezierTo(x, 7.4, x - 2.2, 6.7)
+          ..quadraticBezierTo(x - 1.8, 2, x - 1.7, -3.4)
+          ..quadraticBezierTo(x - 1.6, -4.8, x, -5.3)
+          ..close(),
+        f,
+        h: 0.7,
+        glanz: 0.24,
+      );
+      for (final k in const [-0.8, 0.1, 0.9]) {
+        s.linie(Path()..moveTo(x + k, -3.6)..quadraticBezierTo(x + k * 1.2, 2, x + k * 1.7, 6.6), const Color(0x33FFFFFF), 0.2);
+      }
+      s.metall(kreisPfad(Offset(x, -4.4), 0.36), _messing, h: 0.1);
+    }
+  }),
 };

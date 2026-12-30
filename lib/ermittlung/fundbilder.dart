@@ -483,6 +483,21 @@ const _kennungen = {
   'f_achter': 'kurvenblatt kohle',
   'f_neun': 'handabdruck handabdruck handabdruck',
   'f_ohne_ende': 'halbblatt schwein',
+  'lt_einladung': 'kuvert#E9DDBE',
+  'lt_tuch': 'schnupftuch',
+  'lt_stufe': 'steinstufen',
+  'lt_rosinen': 'inselkringel',
+  'lt_maske': 'weissmaske',
+  'lt_loewe': 'silberloewe',
+  'lt_spiegeltuer': 'spiegeltuer',
+  'lt_zettel': 'zettel zettel zettel',
+  'lt_puder': 'peruecke puderdose',
+  'lt_orangen': 'orange orange orange',
+  'lt_rot': 'rotbuch',
+  'lt_kerze': 'stundenkerze',
+  'lt_loewe_fort': 'loewensockel',
+  'lt_umhang': 'umhangstange',
+  'lt_sonne': 'sonnenmaske',
 };
 
 final _ziffern = RegExp(r'\d+$');
