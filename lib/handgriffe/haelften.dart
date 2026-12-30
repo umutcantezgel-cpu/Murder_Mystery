@@ -74,6 +74,9 @@ class _HaelftenState extends HandgriffZustand<Haelften> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _spiel.phase != Haelftenphase.legen ? null : _anDerKette(p) ? _spiel : _haelfteBei(p) ?? (_gewaehlt == null ? null : _zeileBei(p));
 
   @override
@@ -302,7 +305,7 @@ class _HaelftenState extends HandgriffZustand<Haelften> {
       auftrag: widget.szene.text('auftrag', l.handgriff_haelften_auftrag),
       stand: s.geschafft ? null : '${s.stimmt} / $_n',
       onZurueck: widget.onZurueck,
-      onTipp: s.phase == Haelftenphase.legen ? _tipp : null,
+      onTipp: s.phase == Haelftenphase.legen ? mitTipp(_tipp) : null,
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Haelftenplan.teil(g),
       meldung: meldung ?? (zeile.isEmpty ? null : zeile),

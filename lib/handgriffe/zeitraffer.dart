@@ -66,6 +66,9 @@ class _ZeitrafferState extends HandgriffZustand<Zeitraffer> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _karteBei(p) ?? (_anUhr(p) ? _spiel : null);
 
   @override
@@ -267,7 +270,7 @@ class _ZeitrafferState extends HandgriffZustand<Zeitraffer> {
       auftrag: s.geschafft ? '' : (s.wartet ? (_begonnen ? l.handgriff_zeitraffer_wer : widget.szene.text('auftrag', l.handgriff_zeitraffer_wer)) : l.handgriff_zeitraffer_dreh),
       stand: '${s.stand} / ${s.schritte.length}',
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Zeitplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_zeitraffer_hilfe)),

@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../klang/klang.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import 'rahmen.dart';
 import 'vorleser.dart';
@@ -118,6 +119,30 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   /// niemand ins Stocken, der die Pfeile noch nicht kennt. `false`, wo ein Druck neben die Dinge auch etwas tut oder
   /// das Suchen selbst die Aufgabe ist.
   bool get springt => true;
+
+  /// Was der letzte Tipp zeigt: dasselbe wie bei [dingBei] oder gleich die Stelle. Siehe [mitTipp].
+  Object? get getippt => null;
+
+  /// Für [HandgriffRahmen.onTipp]: Wer mit Tasten spielt, den führt ein Tipp gleich hin. Sonst leuchtet es irgendwo,
+  /// und man fährt erst mit den Pfeilen dorthin.
+  VoidCallback mitTipp(VoidCallback tipp) => () {
+    tipp();
+    if (!mounted || gedrueckt || _tasten.isNotEmpty || !(zeigerSichtbar || FokusRahmen.sichtbar)) return;
+    final was = getippt, ziel = was is Offset ? was : (was == null ? null : _ortVon(was));
+    if (ziel == null || was is! Offset && dingBei(zeiger) == was) return;
+    if (!zeigerSichtbar) setState(() => zeigerSichtbar = true);
+    _raste = Offset(ziel.dx.clamp(0, flaeche.width), ziel.dy.clamp(0, flaeche.height));
+    lebe();
+  };
+
+  Offset? _ortVon(Object ding) {
+    for (var y = 1.0; y < flaeche.height; y += 2) {
+      for (var x = 1.0; x < flaeche.width; x += 2) {
+        if (dingBei(Offset(x, y)) == ding) return _mitteVon(ding, _mitteVon(ding, Offset(x, y)));
+      }
+    }
+    return null;
+  }
 
   /// Lag unter dem Fadenkreuz nichts, als gedrückt wurde?
   bool _insLeere = false;

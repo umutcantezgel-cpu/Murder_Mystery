@@ -305,6 +305,13 @@ class NahaufnahmeSpiel extends ChangeNotifier {
       if (d.was == 'ruehrloeffel' || d.was == 'goldloeffel') return Offset(o.dx, haken + (d.was == 'goldloeffel' ? d.halbeBreite : d.halbeHoehe) * 0.94);
       if (d.was == 'faden') return Offset(o.dx, haken + 17);
     }
+    // Auf dem Zettel, ganz nah: Was die Schere hinterlassen hat, sitzt genau am Schnitt.
+    if (szene.text('grund') == 'zettelkante') {
+      final hoch = switch (d.was) { 'buchstabenspitzen' => 2.3, 'scharte' => 0.75, 'glatter_rand' => 0.35, _ => null };
+      if (hoch == null) return o;
+      d.dreh = 0;
+      return Offset(o.dx, flaeche.height * Untergrund.schnittkante - hoch * d.gross);
+    }
     if (_standflaechen.isEmpty) return o;
     final unten = _standflaechen.last * flaeche.height, schrank = szene.text('grund') == 'schrank';
     if (schrank && const {'mantel', 'pelzmantel'}.contains(d.was)) {

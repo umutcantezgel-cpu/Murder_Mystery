@@ -126,6 +126,11 @@ class _GiessState extends HandgriffZustand<Giessen> {
     return naechster;
   }
 
+  Offset? _getippt;
+
+  @override
+  Object? get getippt => _getippt;
+
   @override
   Object? dingBei(Offset p) => _bei(p);
 
@@ -228,7 +233,8 @@ class _GiessState extends HandgriffZustand<Giessen> {
   void _tipp() {
     if (!_begonnen) setState(() => _begonnen = true);
     final l = L.of(context), f = _spiel.tipp();
-    if (f != null) zeigeEffekt(_plan!.griff(f).center);
+    _getippt = f == null ? null : _plan!.griff(f).center;
+    if (_getippt case final p?) zeigeEffekt(p);
     melde(_spiel.satt ? l.handgriff_giessen_tipp_fund : l.handgriff_giessen_tipp);
     lebe();
   }
@@ -243,7 +249,7 @@ class _GiessState extends HandgriffZustand<Giessen> {
       auftrag: widget.szene.text('auftrag'),
       stand: _spiel.funde.isEmpty ? null : l.handgriff_stand(_spiel.funde.where((f) => f.gefunden).length, _spiel.funde.length),
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.fertig ? null : _tipp,
+      onTipp: _spiel.fertig ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       tasten: [HandgriffTaste(l.handgriff_tasten_zielen), HandgriffTaste.druck(_spiel.satt ? l.handgriff_tasten_nehmen : l.handgriff_tasten_giessen)],
       meldung: meldung ?? (_begonnen ? null : l.handgriff_giessen_hilfe),

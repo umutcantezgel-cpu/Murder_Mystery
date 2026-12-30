@@ -47,10 +47,13 @@ import 'zuege.dart';
 /// ob es alle sehen sollen. Das verrät nichts: Wer etwas dazu weiß, zeigt sich erst, wenn man es ihm hinlegt.
 ({List<Fakt> was, bool allen}) zuZeigen(ErmittlungsStand stand) {
   final text = stand.ziele.where((z) => !stand.erreicht(z)).firstOrNull?.text ?? '', de = sprache.value == 'de';
-  if (!RegExp(de ? r'\b[Zz]eig\b' : r'(^|[.!?,] |\band )[Ss]how\b(?! you\b)').hasMatch(text)) return (was: const [], allen: false);
-  final gesagt = _worte(text);
+  final zeig = RegExp(de ? r'\b[Zz]eig\b' : r'(^|[.!?,] |\band )[Ss]how\b(?! you\b)').firstMatch(text);
+  if (zeig == null) return (was: const [], allen: false);
+  List<Fakt> genannt(String s) => [for (final f in stand.notizbuch) if (_worte(f.titel).any(_worte(s).contains)) f];
+  // „Lies die letzte Seite, und zeig das Heft den anderen“: Herumgezeigt wird das Heft. „Zeig ihn ihr“ meint, was davor steht.
+  final danach = genannt(text.substring(zeig.end));
   return (
-    was: [for (final f in stand.notizbuch) if (_worte(f.titel).any(gesagt.contains)) f],
+    was: danach.isEmpty ? genannt(text) : danach,
     allen: RegExp(de ? r'\bherum\b|\bden anderen\b|\ballen\b' : r'\baround\b|\bthe others\b|\beveryone\b|\beverybody\b').hasMatch(text),
   );
 }

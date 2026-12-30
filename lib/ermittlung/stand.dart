@@ -248,7 +248,11 @@ class ErmittlungsStand extends ChangeNotifier {
   Map<String, Platz> get personen {
     final aus = {...kapitel.personen};
     for (final e in kapitel.ereignisse) {
-      if (weiss('ereignis:${e.id}')) aus.addAll(e.personen);
+      if (!weiss('ereignis:${e.id}')) continue;
+      aus.addAll(e.personen);
+      for (final o in e.wahl?.optionen ?? const <WahlOption>[]) {
+        if (o.personen.isNotEmpty && weiss('wahl:${e.id}=${o.id}')) aus.addAll(o.personen);
+      }
     }
     return {for (final e in aus.entries) if (e.value != null) e.key: e.value!};
   }

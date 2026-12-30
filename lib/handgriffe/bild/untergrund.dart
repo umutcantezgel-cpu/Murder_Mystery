@@ -15,7 +15,7 @@ const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', 'schokolade', 'marmor', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
-  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', 'puppenbuehne', //
+  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', 'puppenbuehne', 'zettelkante', //
   'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch', 'loeffelschrank',
 ];
 
@@ -143,6 +143,8 @@ class Untergrund {
         _puppenbuehne(farbe ?? const Color(0xFF8C2440));
       case 'liegestuhl':
         _liegestuhl(farbe ?? const Color(0xFFD9A63A));
+      case 'zettelkante':
+        _zettelkante(farbe ?? const Color(0xFFE9DFC6));
       case 'untermregal':
         _untermregal(farbe ?? const Color(0xFF7C7870));
       case 'jacke':
@@ -603,6 +605,66 @@ class Untergrund {
     for (var i = 0; i < 9; i++) {
       s.hauch(Offset(z.zwischen(0, b), z.zwischen(0, h)), z.zwischen(4, 14), const Color(0x1C8A5A20));
     }
+  }
+
+  /// Wo ein abgeschnittener Zettel unten aufhört, als Anteil der Höhe.
+  static const schnittkante = 0.66;
+
+  /// Der untere Rand eines Zettels unter der Lupe: oben riesig die Schrift, darunter das Holz, dazwischen ein glatter Schnitt.
+  void _zettelkante(Color f) {
+    _schreibtisch(const Color(0xFF4A2D1B));
+    final y = h * schnittkante;
+    final blatt = Path()
+      ..moveTo(-4, -4)
+      ..lineTo(b + 4, -4)
+      ..lineTo(b + 4, y - 0.2)
+      ..lineTo(-4, y + 0.2)
+      ..close();
+    c.drawPath(blatt.shift(const Offset(0.8, 2.2)), Paint()..color = const Color(0x40080402));
+    c.drawPath(blatt.shift(const Offset(0.4, 1)), Paint()..color = const Color(0x66080402));
+    c.save();
+    c.clipPath(blatt);
+    c.drawRect(alles, _verlauf(f, hell: 0.1, dunkel: 0.08));
+    for (var i = 0; i < b * h * 0.3; i++) {
+      final o = Offset(z.zwischen(0, b), z.zwischen(0, y)), w = z.zwischen(0, 3.2);
+      c.drawLine(o, o + Offset(math.cos(w), math.sin(w)) * z.zwischen(0.8, 4), Paint()..strokeWidth = 0.1..color = i.isEven ? const Color(0x1C503A20) : const Color(0x40FFFFFF));
+    }
+    // Die letzten Worte, so nah, dass man nur noch Bögen sieht.
+    for (final (zeile, bis) in [(y * 0.33, 0.97), (y * 0.69, 0.6)]) {
+      _nahschrift(zeile, y * 0.15, b * bis);
+    }
+    for (var i = 0; i < 5; i++) {
+      s.hauch(Offset(z.zwischen(0, b), z.zwischen(0, y)), z.zwischen(5, 14), const Color(0x1C8A5A20));
+    }
+    c.restore();
+    // Dickes Papier: Der Schnitt glänzt.
+    s.strich(Offset(-2, y + 0.18), Offset(b + 2, y - 0.22), const Color(0xF2FFFAEC), 0.42);
+    s.strich(Offset(-2, y + 0.5), Offset(b + 2, y + 0.1), ton(f, -0.42), 0.2);
+  }
+
+  /// Eine Zeile Schreibschrift in Riesengröße: Bögen, Schleifen und Unterlängen, keine Buchstaben.
+  void _nahschrift(double zeile, double hoch, double bis) {
+    final q = Path()..moveTo(4, zeile);
+    var x = 4.0;
+    while (x < bis) {
+      final w = hoch * z.zwischen(0.5, 0.95), art = z.naechste();
+      if (art < 0.16) {
+        q.cubicTo(x + w * 0.9, zeile - hoch * 1.4, x + w * 0.5, zeile - hoch * 2.3, x + w * 0.3, zeile - hoch * 1.6);
+        q.quadraticBezierTo(x + w * 0.15, zeile - hoch * 0.6, x + w, zeile);
+      } else if (art < 0.28) {
+        q.cubicTo(x + w * 0.7, zeile - hoch * 0.9, x + w * 0.8, zeile + hoch * 1.3, x + w * 0.3, zeile + hoch * 0.9);
+        q.quadraticBezierTo(x + w * 0.2, zeile + hoch * 0.4, x + w, zeile);
+      } else {
+        q.cubicTo(x + w * 0.35, zeile - hoch * z.zwischen(0.8, 1.3), x + w * 0.7, zeile - hoch, x + w * 0.62, zeile - hoch * 0.3);
+        q.quadraticBezierTo(x + w * 0.7, zeile + hoch * 0.1, x + w, zeile);
+      }
+      x += w;
+      if (z.naechste() < 0.14) {
+        x += hoch * 0.7;
+        q.moveTo(x, zeile);
+      }
+    }
+    s.linie(q, const Color(0xE62A3350), hoch * 0.13);
   }
 
   double get _wandstaerke => math.min(b, h) * 0.075;

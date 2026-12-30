@@ -1300,22 +1300,33 @@
       ],
       "gibt": [
        "g_mitleid_abendfrieden"
-      ]
+      ],
+      "zu": [
+       3.5,
+       5.5
+      ],
+      "personen": {
+       "jutta": "am_zaehltisch",
+       "swantje": [
+        7.5,
+        5.5
+       ]
+      }
      },
      {
       "id": "gehen",
       "text": "Es ist Zeit, Jutta. Swantje macht das.",
       "zeilen": [
        "„Natürlich“, sagt sie. Sie gibt Swantje den Fingerhut. „Zwei Cent fehlen“, sagt sie noch in der Tür. „Vergiss die nicht. Sonst findest du keinen Schlaf.“"
-      ]
+      ],
+      "personen": {
+       "jutta": "am_zaehltisch",
+       "swantje": [
+        7.5,
+        5.5
+       ]
+      }
      }
-    ]
-   },
-   "personen": {
-    "jutta": "am_zaehltisch",
-    "swantje": [
-     7.5,
-     5.5
     ]
    }
   }

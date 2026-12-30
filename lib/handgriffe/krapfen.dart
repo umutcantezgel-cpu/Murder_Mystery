@@ -78,6 +78,9 @@ class _KrapfenEssenState extends HandgriffZustand<KrapfenEssen> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -269,7 +272,7 @@ class _KrapfenEssenState extends HandgriffZustand<KrapfenEssen> {
       auftrag: widget.szene.text('auftrag', l.handgriff_krapfen_auftrag),
       stand: '${s.gegessen} / ${s.reihe.length - 1}',
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Krapfenplan.teil(g),
       // Die Hinweise bleiben stehen, bis der erste gegessen ist.

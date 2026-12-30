@@ -32,6 +32,7 @@ import 'gemeinsam/runde.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 import 'taten.dart';
+import 'unterwegs.dart';
 import 'umbau.dart';
 import 'wohin.dart';
 
@@ -176,7 +177,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   }
 
   /// Was der Text von der Person erzählt, bis man mit ihr redet.
-  Tat? _tat(String person) => _spricht == person && !schlaeftFest(stand, person) ? null : _erzaehlt(person);
+  Tat? _tat(String person) => _unterwegs.ort(person) != null || _spricht == person && !schlaeftFest(stand, person) ? null : _erzaehlt(person);
 
   Tat? _erzaehlt(String person) => _seitEreignis(person) ?? taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
 
@@ -192,6 +193,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   @override
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
+    if (_unterwegs.ort(p) != null) return '';
     if (_seitEreignis(p) case final t?) return t.tut ?? '';
     if (_runde.contains(p) && !schlaeftFest(stand, p)) return p == _redner ? 'reden' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
@@ -208,7 +210,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   @override
   ({String auf, double blick})? sitzt(String npcId) {
     final p = _person(npcId), t = _erzaehlt(p), auf = t?.sitzt, o = auf == null ? null : _ortVon(p);
-    if (auf == null || o == null) return null;
+    if (auf == null || o == null || _unterwegs.ort(p) != null) return null;
     final x = o.dx.floor(), y = o.dy.floor();
     PropDef? daneben(int viertel) => _moebelAuf[switch (viertel) { 0 => (x + 1, y), 1 => (x, y + 1), 2 => (x - 1, y), _ => (x, y - 1) }];
     final tisch = auf == 'boden' ? null : [0, 1, 2, 3].where((i) => _tische.contains(daneben(i)?.type)).firstOrNull;
@@ -370,6 +372,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     final z = platz(p);
     if (z == null) return;
     final frei = _daneben(_heraus(z));
+    if ((wo - Offset(frei.$1, frei.$2)).distance > 4) _unterwegs.zuEnde();
     stelleDetektiv(frei.$1, frei.$2);
     stand.stelle = frei;
     runde?.bewegt(frei.$1, frei.$2, detektivBlick, raumHier);
@@ -567,6 +570,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
       _besiedle();
       _dinge = _alleDinge();
     }
+    _machtSichAuf();
     zeigeFall();
   }
 
@@ -582,11 +586,75 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
   @override
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
-          for (final e in stand.personen.entries)
-            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: (_spricht == e.key || _redner == e.key) && !schlaeftFest(stand, e.key) ? 'me' : null),
+          for (final p in {...stand.personen.keys, ..._unterwegs.gehenFort})
+            if (_unterwegs.ort(p) ?? _ortVon(p) case final o?) NpcView(id: _kennung(p), x: o.dx, y: o.dy, alive: !stand.kapitel.tot.contains(p), talkingTo: (_spricht == p || _redner == p) && !schlaeftFest(stand, p) ? 'me' : null),
         ],
-        gehend: const {},
+        gehend: {for (final p in _unterwegs.wer) _kennung(p)},
       );
+
+  // --- Wer woanders hingeht ------------------------------------------------------
+
+  final _unterwegs = Unterwegs();
+  late Map<String, Offset> _standAn = _alleOrte();
+  late Tageszeit _stundeEben = stand.zeit;
+  Map<String, Offset> _alleOrte() => {for (final p in stand.personen.keys) p: ?_ortVon(p)};
+
+  /// Ein Ereignis stellt Leute um: Wer dabei zu sehen ist, geht hin, kommt zur Tür herein oder geht zur Tür hinaus.
+  /// Bei einem Schnitt (andere Stunde, anderer Ort, siehe [versetze]) sind alle schon da.
+  void _machtSichAuf() {
+    final frueher = _standAn, jetzt = _standAn = _alleOrte(), schnitt = _stundeEben != stand.zeit;
+    _stundeEben = stand.zeit;
+    if (schnitt) _unterwegs.zuEnde();
+    if (schnitt || bewegungReduziert || schleichen != null || _tritt && _einzug.isNotEmpty) return;
+    bool nah(Offset o) => (o - wo).distance < 11;
+    final wege = <(String, List<Offset>, bool)>[];
+    for (final p in {...frueher.keys, ...jetzt.keys}) {
+      if (stand.kapitel.tot.contains(p) || schlaeftFest(stand, p)) continue;
+      final von = _unterwegs.ort(p) ?? frueher[p], nach = jetzt[p];
+      if (von == nach || von != null && nach != null && (von - nach).distance < 0.3) continue;
+      _unterwegs.zuEnde(p);
+      if (![von, nach].nonNulls.any(nah)) continue;
+      final weg = von == null
+          ? _durchDieTuer(nach!)?.reversed.toList()
+          : nach == null
+          ? _durchDieTuer(von)
+          : _fussweg(von, nach);
+      if (weg == null) continue;
+      // Von einem langen Weg sieht man nur das Stück beim Detektiv: Jemand geht los, oder jemand kommt.
+      wege.add((p, Unterwegs.stueck(weg, 14, vonHinten: von == null || (von - wo).distance > (weg.last - wo).distance), nach == null));
+    }
+    // Ein ganzer Platz, der auf einmal losläuft, ist zu viel fürs Auge und für den Browser.
+    wege.sort((a, b) => a.$2.length.compareTo(b.$2.length));
+    for (final (p, weg, fort) in wege.take(6)) {
+      _unterwegs.gehe(p, weg, fort: fort);
+    }
+  }
+
+  /// Von Stuhl zu Stuhl: Auf den Sitzen selbst steht niemand, dorthin ist es vom freien Feld daneben ein Schritt.
+  List<Offset>? _fussweg(Offset von, Offset nach) {
+    Pt feld(Offset o) => Pt(o.dx.floor(), o.dy.floor());
+    Iterable<Pt> frei(Pt p) => raster.blocked(p.x, p.y) ? [for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1)]) if (!raster.blocked(p.x + dx, p.y + dy)) Pt(p.x + dx, p.y + dy)] : [p];
+    List<Offset>? kurz;
+    for (final a in frei(feld(von))) {
+      for (final b in frei(feld(nach))) {
+        final k = raster.findPath(a, b, maxNodes: 900);
+        if (k == null) continue;
+        final weg = [von, for (final q in [a, ...k]) if (q != feld(von) && q != feld(nach)) Offset(q.x + 0.5, q.y + 0.5), nach];
+        if (kurz == null || Unterwegs.laenge(weg) < Unterwegs.laenge(kurz)) kurz = weg;
+      }
+    }
+    return kurz;
+  }
+
+  /// Der kürzeste Weg von [platz] zu einer offenen Tür des Raums.
+  List<Offset>? _durchDieTuer(Offset platz) {
+    final raum = daten.kanon.graph.raumAn(platz.dx, platz.dy)?.id;
+    final wege = [
+      for (final t in daten.kanon.graph.tueren.values)
+        if ((t.von == raum || t.nach == raum) && !_zu(t) && !_fort.contains(t.von) && !_fort.contains(t.nach)) ?_fussweg(platz, Offset(t.kacheln.first.x + 0.5, t.kacheln.first.y + 0.5)),
+    ]..sort((a, b) => Unterwegs.laenge(a).compareTo(Unterwegs.laenge(b)));
+    return wege.firstOrNull;
+  }
 
   /// Wer in diesem Kapitel nicht mehr lebt, am Platz, den das Kapitel ihm gibt.
   @override
@@ -956,8 +1024,10 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
     if (entsorgt) return;
     _gehtHerein(sekunden);
     tiereSchritt(sekunden);
-    if (runde == null) return;
-    var bewegt = false;
+    var bewegt = !_unterwegs.leer;
+    if (_spricht case final p?) _unterwegs.zuEnde(p);
+    if (_unterwegs.schritt(sekunden)) zeigeWelt();
+    if (runde == null) return _melde(bewegt, sekunden);
     for (final m in runde!.anwesend) {
       final wo = m.kapitel == null || m.kapitel == stand.kapitel.id ? m.wo : null;
       if (wo == null) {
@@ -987,6 +1057,10 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene, TiereSzene implemen
       }
       bewegt |= g.geht || ging;
     }
+    _melde(bewegt, sekunden);
+  }
+
+  void _melde(bool bewegt, double sekunden) {
     _seitBild += sekunden;
     if (bewegt && _seitBild >= 0.08) {
       _seitBild = 0;

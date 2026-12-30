@@ -14,6 +14,18 @@ extension _Garten on DingPainter {
         _zwergenregal(pen, rng);
       case 'zwergensockel':
         _zwergensockel(pen);
+      case 'zwergensockel_schal':
+        _zwergensockel(pen, winter: true);
+      case 'strauch_mantel':
+        _strauchImMantel(pen, rng);
+      case 'harmonium':
+        _harmonium(pen);
+      case 'harmonium_decke':
+        _harmonium(pen, decke: true);
+      case 'drahtbaum':
+        _drahtbaum(pen);
+      case 'deckensessel':
+        _deckensessel(pen, rueck: rueck);
       case 'topfregal':
         _topfregal(pen, rng);
       case 'rasenmaeher':
@@ -120,7 +132,11 @@ extension _Garten on DingPainter {
   }
 
   /// Ein einzelner Gartenzwerg mit Laterne auf einem Baumstumpf.
-  void _zwergensockel(IsoPen pen) {
+  void _zwergensockel(IsoPen pen, {bool winter = false}) {
+    if (winter) {
+      // Die Laterne brennt Tag und Nacht, der Schnee davor ist gelb davon.
+      weicherFleck(pen.c, pen.p(0.66, 0.8, 0), 34, 17, 0, const Color(0xFFFFC868), 0.55);
+    }
     pen.cylinder(0.5, 0.5, 0.33, 0, 0.3, shade(pal.wood, -0.1));
     pen.onFront(0.62, () {
       final c = pen.c;
@@ -144,7 +160,184 @@ extension _Garten on DingPainter {
       c.drawRRect(_rund(u + 0.21, z + 0.13, u + 0.31, z + 0.28, 0.02), Paint()..color = const Color(0xFFFFE3A0));
       c.drawRect(const Rect.fromLTRB(u + 0.2, z + 0.27, u + 0.32, z + 0.3), Paint()..color = DingPainter._dunkel);
       c.drawRect(const Rect.fromLTRB(u + 0.2, z + 0.11, u + 0.32, z + 0.135), Paint()..color = DingPainter._dunkel);
+      if (!winter) return;
+      const l = Offset(u + 0.26, z + 0.205);
+      c.drawCircle(l, 0.34, Paint()..blendMode = BlendMode.plus..shader = Gradient.radial(l, 0.34, const [Color(0x99FFCF78), Color(0x00FFC060)]));
+      // Giselas Schal, rosa, achtunddreißig Zentimeter lang.
+      const wolle = Color(0xFFD9799A);
+      final streif = _strich(shade(wolle, 0.35), 0.018);
+      c.drawRRect(_rund(u - 0.02, z + 0.1, u + 0.085, z + 0.34, 0.02), Paint()..color = shade(wolle, -0.14));
+      for (var i = 0; i < 4; i++) {
+        c.drawLine(Offset(u - 0.02, z + 0.14 + i * 0.05), Offset(u + 0.085, z + 0.14 + i * 0.05), streif);
+      }
+      for (var i = 0; i < 5; i++) {
+        c.drawLine(Offset(u - 0.012 + i * 0.022, z + 0.1), Offset(u - 0.014 + i * 0.023, z + 0.065), _strich(wolle, 0.012));
+      }
+      c.drawRRect(_rund(u - 0.145, z + 0.295, u + 0.145, z + 0.385, 0.045), Paint()..color = wolle);
+      for (var i = 0; i < 6; i++) {
+        c.drawLine(Offset(u - 0.11 + i * 0.045, z + 0.3), Offset(u - 0.095 + i * 0.045, z + 0.38), streif);
+      }
     });
+  }
+
+  /// Ein Rosenstrauch im rosa Strickmantel von Gisela, zugeknöpft bis oben, mit Schnee auf den Zweigen.
+  void _strauchImMantel(IsoPen pen, Rng rng) {
+    const wolle = Color(0xFFDB7F9E), schnee = Color(0xFFF1F3F8);
+    final c = pen.c, m = pen.p(0.5, 0.5, 0);
+    weicherFleck(c, m.translate(1, 2), 25, 12, 0, DingPainter._black, 0.4);
+    // Zweige und Blätter, die oben aus dem Kragen schauen.
+    pen.laub(0.5, 0.5, 0.86, 0.3, _gruen, rng);
+    for (final (dx, dy, r) in const [(-7.0, -47.0, 5.5), (5.0, -50.0, 6.0), (11.0, -44.0, 4.0), (-1.0, -44.0, 5.0)]) {
+      c.drawOval(Rect.fromCenter(center: m.translate(dx, dy), width: r * 2, height: r * 1.15), pen.fill(schnee));
+    }
+    c.drawCircle(m.translate(-12, -38), 2.5, pen.fill(const Color(0xFFC83A4E)));
+    // Der Mantel: unten weit, oben ein umgeschlagener Kragen.
+    final rumpf = Path()
+      ..moveTo(m.dx - 11, m.dy - 37)
+      ..cubicTo(m.dx - 16, m.dy - 24, m.dx - 20, m.dy - 10, m.dx - 20, m.dy - 1)
+      ..quadraticBezierTo(m.dx, m.dy + 11, m.dx + 20, m.dy - 1)
+      ..cubicTo(m.dx + 20, m.dy - 10, m.dx + 16, m.dy - 24, m.dx + 11, m.dy - 37)
+      ..quadraticBezierTo(m.dx, m.dy - 32, m.dx - 11, m.dy - 37)
+      ..close();
+    c
+      ..drawPath(rumpf, Paint()..shader = Gradient.linear(m.translate(-20, -20), m.translate(20, -10), [shade(wolle, 0.2), wolle, shade(wolle, -0.3)], const [0, 0.45, 1]))
+      ..save()
+      ..clipPath(rumpf);
+    // Maschen in Reihen, dazwischen ein helles Zackenband.
+    final masche = pen.stroke(withAlpha(shade(wolle, -0.35), 0.5), 0.8);
+    for (var y = -34.0; y < 8; y += 3.4) {
+      final p = Path()..moveTo(m.dx - 22, m.dy + y);
+      for (var x = -22.0; x < 22; x += 3) {
+        p
+          ..lineTo(m.dx + x + 1.5, m.dy + y + 1.5 + 5 * (1 - x * x / 484) * (y + 40) / 45)
+          ..lineTo(m.dx + x + 3, m.dy + y + 5 * (1 - x * x / 484) * (y + 40) / 45);
+      }
+      c.drawPath(p, masche);
+    }
+    final band = Path()..moveTo(m.dx - 22, m.dy - 7);
+    for (var i = 0; i <= 12; i++) {
+      final x = -22.0 + i * 44 / 12;
+      band.lineTo(m.dx + x, m.dy - 8 + (i.isEven ? 0 : 3.4) + 5 * (1 - x * x / 484));
+    }
+    c
+      ..drawPath(band, pen.stroke(const Color(0xFFF6E3E8), 1.8))
+      ..drawLine(m.translate(0.6, -34), m.translate(1.4, 6), pen.stroke(withAlpha(shade(wolle, -0.5), 0.7), 1))
+      ..restore();
+    for (var i = 0; i < 4; i++) {
+      final o = m.translate(4.4, -28 + i * 8.6);
+      c
+        ..drawCircle(o.translate(0.4, 0.5), 2, pen.fill(shade(wolle, -0.5)))
+        ..drawCircle(o, 1.9, pen.fill(const Color(0xFFF3E9D2)));
+    }
+    // Zwei aufgesetzte Taschen, denn „er hat Taschen“.
+    for (final x in const [-11.5, 11.5]) {
+      final t = RRect.fromRectAndRadius(Rect.fromCenter(center: m.translate(x, -13), width: 8, height: 7), const Radius.circular(1.6));
+      c
+        ..drawRRect(t, pen.fill(shade(wolle, x < 0 ? 0.06 : -0.2)))
+        ..drawRRect(t, pen.stroke(withAlpha(shade(wolle, -0.5), 0.6), 0.8));
+    }
+    c.drawPath(
+        Path()
+          ..moveTo(m.dx - 13, m.dy - 40)
+          ..quadraticBezierTo(m.dx, m.dy - 34, m.dx + 13, m.dy - 40)
+          ..lineTo(m.dx + 12, m.dy - 33.5)
+          ..quadraticBezierTo(m.dx, m.dy - 27, m.dx - 12, m.dy - 33.5)
+          ..close(),
+        pen.fill(shade(wolle, 0.28)));
+  }
+
+  /// Ein altes Harmonium; mit [decke] liegt eine Wolldecke darüber, halb zurückgeschlagen.
+  void _harmonium(IsoPen pen, {bool decke = false}) {
+    const holz = Color(0xFF6B4226);
+    pen.box(0.06, 0.1, 0.94, 0.52, 0, 0.84, holz, edge: withAlpha(shade(holz, 0.6), 0.5));
+    pen.onFront(0.52, () {
+      final c = pen.c;
+      // Zwei Tretschemel, darüber Stoff mit Schnitzrahmen.
+      c.drawRect(const Rect.fromLTRB(0.1, 0.1, 0.9, 0.4), Paint()..color = shade(holz, -0.4));
+      for (final u in const [0.3, 0.54]) {
+        c.drawRRect(_rund(u, 0.03, u + 0.18, 0.13, 0.01), Paint()..color = const Color(0xFF8A7350));
+        c.drawRRect(_rund(u, 0.11, u + 0.18, 0.13, 0.01), Paint()..color = _blech);
+      }
+      // Registerzüge mit weißen Köpfen.
+      for (var i = 0; i < 7; i++) {
+        c.drawCircle(Offset(0.2 + i * 0.1, 0.6), 0.026, Paint()..color = const Color(0xFFF0E8D4));
+      }
+      c.drawRect(const Rect.fromLTRB(0.32, 0.66, 0.68, 0.79), Paint()..color = const Color(0xFFE8DFC8));
+      for (var i = 0; i < 3; i++) {
+        c.drawLine(Offset(0.35, 0.69 + i * 0.035), Offset(0.65, 0.69 + i * 0.035), _strich(const Color(0x66302010), 0.008));
+      }
+    });
+    pen.box(0.06, 0.52, 0.94, 0.76, 0.42, 0.51, holz);
+    pen.topRect(0.1, 0.55, 0.9, 0.74, 0.511, pen.fill(const Color(0xFFEDE6D4)));
+    final k = pen.fill(const Color(0xFF1A1512));
+    for (var i = 0; i < 15; i++) {
+      if (i % 7 == 2 || i % 7 == 6) continue;
+      pen.topRect(0.12 + i * 0.051, 0.55, 0.146 + i * 0.051, 0.65, 0.512, k);
+    }
+    if (!decke) return;
+    // Die Decke: oben ganz darüber, vorn hängt sie links bis über die Tasten.
+    const tuch = Color(0xFF9A3B34);
+    final faden = pen.stroke(withAlpha(const Color(0xFFF0DFC0), 0.6), 1);
+    pen.poly([pen.p(0.02, 0.06, 0.87), pen.p(0.98, 0.06, 0.87), pen.p(0.98, 0.56, 0.87), pen.p(0.02, 0.56, 0.87)], pen.fill(shade(tuch, 0.14)));
+    for (final t in const [0.2, 0.4, 0.6, 0.8]) {
+      pen.c
+        ..drawLine(pen.p(t, 0.06, 0.875), pen.p(t, 0.56, 0.875), faden)
+        ..drawLine(pen.p(0.02, 0.06 + t * 0.5, 0.875), pen.p(0.98, 0.06 + t * 0.5, 0.875), faden);
+    }
+    List<Offset> saum(double v) => [for (var i = 0; i <= 8; i++) pen.p(0.02 + 0.96 * i / 8, v, (i < 3 ? 0.44 : (i == 3 ? 0.62 : 0.76)) + (i.isEven ? 0.025 : 0))];
+    final unten = saum(0.57);
+    pen.poly([pen.p(0.98, 0.57, 0.87), pen.p(0.02, 0.57, 0.87), ...unten], pen.fill(shade(tuch, pen.east ? -0.2 : 0.0)));
+    for (var i = 1; i < 8; i++) {
+      pen.c.drawLine(pen.p(0.02 + 0.96 * i / 8, 0.57, 0.87), unten[i], faden);
+    }
+    pen.c.drawLine(pen.p(0.02, 0.57, 0.66), pen.p(0.37, 0.57, 0.66), faden);
+  }
+
+  /// Rüdigers Weihnachtsbaum: gebogener Draht, daran zwölf Angelfliegen.
+  void _drahtbaum(IsoPen pen) {
+    const draht = Color(0xFF9FB0A8);
+    final c = pen.c;
+    weicherFleck(c, pen.p(0.5, 0.55, 0), 20, 10, 0, DingPainter._black, 0.35);
+    pen.cylinder(0.5, 0.5, 0.2, 0, 0.1, shade(pal.wood, -0.1));
+    final fuss = pen.p(0.5, 0.5, 0.1), spitze = pen.p(0.5, 0.5, 1.46);
+    c
+      ..drawLine(fuss.translate(0.8, 0), spitze.translate(0.8, 0), pen.stroke(shade(draht, -0.45), 2.4))
+      ..drawLine(fuss, spitze, pen.stroke(draht, 1.8));
+    final haken = <Offset>[];
+    for (var i = 0; i < 6; i++) {
+      final t = i / 5, y = lerpDouble(fuss.dy - 9, spitze.dy + 8, t)!, b = lerpDouble(20, 5, t)!;
+      final bogen = Path()
+        ..moveTo(fuss.dx - b, y + 3)
+        ..quadraticBezierTo(fuss.dx - b * 0.3, y + 1, fuss.dx, y - 3)
+        ..quadraticBezierTo(fuss.dx + b * 0.3, y + 1, fuss.dx + b, y + 3);
+      c
+        ..drawPath(bogen.shift(const Offset(0, 1)), pen.stroke(shade(draht, -0.5), 1.5))
+        ..drawPath(bogen, pen.stroke(shade(draht, 0.1), 1.2));
+      haken.addAll([Offset(fuss.dx - b, y + 3), Offset(fuss.dx + b, y + 3)]);
+    }
+    const federn = [Color(0xFFD2452F), Color(0xFFE7B23C), Color(0xFF3F86B5), Color(0xFF5E9C4A), Color(0xFFF0E6D2), Color(0xFFB7568A)];
+    for (final (i, o) in haken.indexed) {
+      final f = federn[(i * 5 + i ~/ 2) % 6], m = o.translate(0, 4.4);
+      c
+        ..drawLine(o, m, pen.stroke(const Color(0xAAE8EEF0), 0.6))
+        ..drawPath(Path()..moveTo(m.dx, m.dy - 1.4)..lineTo(m.dx - 2.6, m.dy + 2.8)..lineTo(m.dx + 2.6, m.dy + 2.8)..close(), pen.fill(f))
+        ..drawPath(Path()..moveTo(m.dx, m.dy - 1.4)..lineTo(m.dx - 0.9, m.dy + 2.8)..lineTo(m.dx + 0.9, m.dy + 2.8)..close(), pen.fill(shade(f, 0.4)))
+        ..drawArc(Rect.fromCircle(center: m.translate(0, 3.6), radius: 1.5), 0, 2.6, false, pen.stroke(const Color(0xFFDDE3E6), 0.8));
+    }
+    // Obenauf ein Blinker statt eines Sterns.
+    c
+      ..drawOval(Rect.fromCenter(center: spitze.translate(0, -3), width: 5, height: 8.5), pen.fill(const Color(0xFFDDB54A)))
+      ..drawOval(Rect.fromCenter(center: spitze.translate(-0.9, -4.2), width: 1.6, height: 3.6), pen.fill(const Color(0xCCFFFFFF)));
+  }
+
+  /// Der Korbsessel, in dem Hilde den Winter verbringt: vier Decken über Lehne und Armstützen.
+  void _deckensessel(IsoPen pen, {required bool rueck}) {
+    _korbsessel(pen, rueck: rueck);
+    const wollen = [Color(0xFFD9799A), Color(0xFF6E86B0), Color(0xFFE0C06A), Color(0xFF7FA070)];
+    for (final (i, f) in wollen.indexed) {
+      final links = i.isEven, u0 = links ? 0.06 : 0.76, z = 0.5 + (i ~/ 2) * 0.05;
+      pen.box(u0, 0.34, u0 + 0.18, 0.8, z, z + 0.05, f, edge: withAlpha(shade(f, 0.5), 0.6));
+    }
   }
 
   void _topfregal(IsoPen pen, Rng rng) {

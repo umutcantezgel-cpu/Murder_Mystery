@@ -23,7 +23,7 @@ Swantje steht am Schreibtisch und hält sich an der Schreibmaschine fest. Drauß
 Sieben Leute haben etwas gesehen. Acht, wenn du dich mitzählst. Du zählst dich mit.
 = Seven people saw something. Eight, if you count yourself. You count yourself.
 
-@personen walter=25.5/4.5 ruediger=20.5/9.5 swantje=8.5/5.5 hilde=3.5/5.5 gisela=5.5/13.5 hannes=17.5/12.5 tarek=26.5/22.5
+@personen walter=25.5/4.5 ruediger=20.5/9.5 swantje=8.5/5.5 hilde=2.5/4.5 gisela=3.5/14.5 hannes=17.5/12.5 tarek=26.5/22.5
 
 // ------------------------------------------------------------- Fakten
 @fakt f8_rand ding
@@ -234,7 +234,7 @@ Rosa, rosa, rosa und ganz unten ein Knäuel Schwarz. Hilde strickt nichts Schwar
 Zwei Knopfaugen sehen dich an. Du siehst zu Hilde. Hilde sieht sehr angestrengt aus dem Fenster.
 = Two button eyes look at you. You look at Hilde. Hilde is looking very hard out of the window.
 
-@stelle harmonium8 ort=6.5/6.5 wenn=f8_summen
+@stelle harmonium8 ort=am_harmonium wenn=f8_summen
 # Das Harmonium unter der Decke
 = The harmonium under the blanket
 Es hat früher bei jedem Sommerfest gespielt, bis Halm die Lautstärke gemessen hat. Hilde lehnt sich vor. „Es ging so“, sagt sie und summt.
@@ -353,22 +353,20 @@ Er bollert zufrieden. Obenauf liegen neun Paar Handschuhe zum Trocknen und ein z
 Such den unteren Rand ab, Stück für Stück.
 = Search along the bottom edge, bit by bit.
 $ handgriff: "nahaufnahme"
-$ grund: "papier"
-$ grundfarbe: "e9dfc6"
+$ grund: "zettelkante"
 $ streu: ["samen"]
 $ menge: 4
-+ding was=halbblatt x=50 y=36 gross=2.0
-+fund koepfe was=faden x=30 y=66 gross=0.8 farbe=2a3b2e sicht=lupe
++fund koepfe was=buchstabenspitzen x=27 y=63 gross=1.0 sicht=lupe
 # Drei geköpfte Buchstaben
 = Three headless letters
 Drei Spitzen ragen von unten in den Zettel. Da ging eine Zeile weiter. Jemand hat sie abgeschnitten und dabei die Oberlängen vergessen.
 = Three tips poke up into the note from below. There was another line there. Somebody cut it off and forgot the tall letters.
-+fund fasern was=haar x=54 y=68 gross=0.8 farbe=d8cdb0 sicht=lampe
++fund fasern was=glatter_rand x=52 y=66 gross=1.0 sicht=lampe
 # Keine Fasern
 = No fibres
 Gerissenes Papier hat einen Pelz. Dieses hier ist glatt wie ein Fingernagel.
 = Torn paper has a fur. This one is as smooth as a fingernail.
-+fund hopser was=zacken x=74 y=66 gross=0.7 sicht=lupe
++fund hopser was=scharte x=77 y=65.4 gross=1.0 sicht=lupe
 # Ein Hopser
 = A hop
 So klein wie ein Sandkorn. Die Klinge hatte an dieser Stelle eine Scharte. Du kennst diese Scharte. Sie ist über hundert Jahre alt.

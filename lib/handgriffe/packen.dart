@@ -82,6 +82,9 @@ class _PackenState extends HandgriffZustand<Packen> {
   bool get springt => !_spiel.voll;
 
   @override
+  Object? get getippt => _spiel.zeigt?.$1;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -386,7 +389,7 @@ class _PackenState extends HandgriffZustand<Packen> {
       auftrag: widget.szene.text('auftrag', l.handgriff_packen_auftrag),
       stand: s.voll ? null : '${s.drin} / ${s.noetig.length}',
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Packplan.teil,
       meldung: meldung ?? (zeile.isEmpty ? null : zeile),

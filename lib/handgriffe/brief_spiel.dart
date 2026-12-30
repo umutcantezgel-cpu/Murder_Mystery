@@ -201,7 +201,8 @@ class BriefSpiel extends ChangeNotifier {
   // Umrechnen zwischen Blatt und Tisch.
 
   Offset nachWelt(Stueck s, Offset q) => s.ort + _dreh(q - s.anker, s.winkel) * mass;
-  Offset _gezeigt(Stueck s, Offset q) => s.zeigeOrt + _dreh(q - s.anker, s.zeigeWinkel) * zeigeMass;
+  /// Von den Maßen des Blatts auf den Tisch und zurück.
+  Offset vonBlatt(Stueck s, Offset q) => s.zeigeOrt + _dreh(q - s.anker, s.zeigeWinkel) * zeigeMass;
   Offset nachBlatt(Stueck s, Offset p) => _dreh(p - s.zeigeOrt, -s.zeigeWinkel) / zeigeMass + s.anker;
 
   /// Wo das ganze Blatt läge, gäbe es nur dieses Stück (ohne die Schieflage).
@@ -217,7 +218,7 @@ class BriefSpiel extends ChangeNotifier {
     var weite = rand;
     for (final s in stuecke) {
       for (final t in s.teile) {
-        final d = (_gezeigt(s, t.mitte) - p).distance - t.kasten.shortestSide / 2 * zeigeMass;
+        final d = (vonBlatt(s, t.mitte) - p).distance - t.kasten.shortestSide / 2 * zeigeMass;
         if (d < weite) {
           weite = d;
           naechstes = s;
@@ -323,7 +324,7 @@ class BriefSpiel extends ChangeNotifier {
   Stueck _fuege(Stueck a, Stueck b) {
     for (final t in b.teile) {
       t
-        ..rest = nachBlatt(a, _gezeigt(b, t.mitte + t.rest)) - t.mitte
+        ..rest = nachBlatt(a, vonBlatt(b, t.mitte + t.rest)) - t.mitte
         ..restWinkel = _kurz(b.zeigeWinkel + t.restWinkel - a.zeigeWinkel);
       a.teile.add(t);
     }

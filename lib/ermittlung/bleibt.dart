@@ -66,7 +66,12 @@ const bleibendes = <String, List<Bleibt>>{
     Bleibt('tasse', '', wo: (16.25, 13.2), gross: 7),
     Bleibt('gartenzwerg', 'ereignis:e_tisch', wo: (17.0, 13.2), gross: 25),
   ],
-  'abendfrieden_08': [Bleibt('zettel', 'griff:zettel8.vergleich8', wo: (10.5, 4.5), gross: 8, liegt: true, zahl: 5)],
+  'abendfrieden_08': [
+    // „Vorsitz, vorläufig“ auf Swantjes Schreibtisch, Hildes Tasse am Zähltisch.
+    Bleibt('ladenschild', '', wo: (9.35, 4.62), z: 0.52, gross: 10),
+    Bleibt('tasse', '', wo: (4.2, 4.5), z: 0.52, gross: 7),
+    Bleibt('zettel', 'griff:zettel8.vergleich8', wo: (10.5, 4.5), gross: 8, liegt: true, zahl: 5),
+  ],
   'blue_palm_01': [Bleibt('tasse', 'griff:kaffeekanne.zwei', zahl: 2, gross: 7, reihe: 0.3), Bleibt('tasse', 'griff:kaffeekanne.warten', zahl: 2, gross: 7, reihe: 0.3, dy: 0.3)],
   'blue_palm_02': [Bleibt('tasse', 'griff:kanne2.kochen', zahl: 7, gross: 7, reihe: 0.2)],
   'geschichte_01': [

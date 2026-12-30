@@ -2329,6 +2329,12 @@ def lies(d, id_):
                 e['personen'] = e.get('personen', {}) | {n: platz(o) for n, o in t.werte.items()}
             elif t.typ == 'wahl':
                 e['wahl'] = {'frage': titel(t), 'optionen': [o.nimm({'id': o.id, 'text': titel(o), 'zeilen': o.zeilen()}, 'gibt') for o in t.kinder]}
+                # Jede Antwort kann woanders spielen (`zu=`) und Leute umstellen (`jutta=am_tisch`).
+                for o, x in zip(t.kinder, e['wahl']['optionen']):
+                    if 'zu' in o.werte:
+                        x['zu'] = platz(o.werte['zu'])
+                    if leute := {n: platz(w) for n, w in o.werte.items() if n not in ('gibt', 'zu')}:
+                        x['personen'] = leute
             else:
                 raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
         aus['ereignisse'].append(e)
@@ -2369,13 +2375,21 @@ def bedingungen(o):
             yield from bedingungen(x)
 
 
+def umzuege(k):
+    """Alles, was Leute umstellt oder die Szene verlegt: Ereignisse und die Antworten darin, mit einem Namen dafür."""
+    for e in k.get('ereignisse', []):
+        yield e['id'], e
+        for o in e.get('wahl', {}).get('optionen', []):
+            yield f'{e["id"]}: {o["id"]}', o
+
+
 def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
     """Spielt das Kapitel in Gedanken durch: Ist alles erreichbar, geht es zu Ende?"""
     f = []
     fakten = {x['id']: x for x in k.get('fakten', [])}
     raetsel = {r['id']: r for r in k.get('raetsel', [])}
     neue = {n['id'] for n in k.get('neue', [])}
-    for ort in [k['start']] + [s['ort'] for s in k.get('stellen', [])] + list(k.get('personen', {}).values()) + [o for e in k.get('ereignisse', []) for o in list(e.get('personen', {}).values()) + [e.get('zu')]]:
+    for ort in [k['start']] + [s['ort'] for s in k.get('stellen', [])] + list(k.get('personen', {}).values()) + [o for _, e in umzuege(k) for o in list(e.get('personen', {}).values()) + [e.get('zu')]]:
         if isinstance(ort, str) and ort not in orte:
             f.append(f'Ort „{ort}“ gibt es nicht')
         elif isinstance(ort, list) and not any(a['x'] <= ort[0] < a['x'] + a['b'] and a['y'] <= ort[1] < a['y'] + a['l'] for a in raeume):
@@ -2385,7 +2399,7 @@ def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
             f.append(f'Ding „{x["id"]}“ gibt es nicht')
         if x.get('zu') and not x.get('fehlt'):
             f.append(f'Ding „{x["id"]}“ ist verschlossen, sagt aber nichts dazu („! “)')
-    leute = set(k.get('personen', {})) | {p for e in k.get('ereignisse', []) for p in e.get('personen', {})}
+    leute = set(k.get('personen', {})) | {p for _, e in umzuege(k) for p in e.get('personen', {})}
     for p in leute | {g['person'] for g in k.get('gespraeche', [])} | {v['person'] for v in k.get('verhoere', [])}:
         if p not in figuren and p not in neue:
             f.append(f'Person „{p}“ gibt es nicht')
@@ -2477,6 +2491,7 @@ def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
                     plaetze.update(e.get('personen', {}))
                     for o in e.get('wahl', {}).get('optionen', []):
                         gib(f'wahl:{e["id"]}={o["id"]}', o)
+                        plaetze.update(o.get('personen', {}))
             b = k.get('bericht')
             if b and 'bericht' not in getan and gilt(b.get('wenn'), da):
                 offen = [l for l, x in b['luecken'].items() if not gilt(b['listen'][x['liste']][x['wort']].get('wenn'), da)]
@@ -2572,7 +2587,7 @@ def stellungen(k, r):
     orte = {o['id']: (o['x'], o['y']) for o in r['orte']} | {e['id']: (e['x'] + 0.5, e['y'] + 0.5) for e in r['einrichtung']}
     voll = {(e['x'], e['y']): e['name'] for e in r['einrichtung'] if e.get('blockiert') and e['typ'] not in SITZE | {'rug'}}
     f, lage = [], {}
-    for wann, neu in [('Am Anfang', k.get('personen', {}))] + [(f'Nach „{e["id"]}“', e.get('personen', {})) for e in k.get('ereignisse', [])]:
+    for wann, neu in [('Am Anfang', k.get('personen', {}))] + [(f'Nach „{name}“', e.get('personen', {})) for name, e in umzuege(k)]:
         lage |= {p: tuple(o) if isinstance(o, list) else orte.get(o) for p, o in neu.items()}
         for p in neu:
             if not (o := lage[p]):

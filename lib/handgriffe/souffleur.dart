@@ -92,6 +92,9 @@ class _SouffleurState extends HandgriffZustand<Souffleur> {
   double get _reichweite => _plan!.hoch ? 8.5 : 8;
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _karteBei(p);
 
   @override
@@ -308,7 +311,7 @@ class _SouffleurState extends HandgriffZustand<Souffleur> {
       auftrag: widget.szene.text('auftrag', l.handgriff_souffleur_auftrag),
       stand: '${_spiel.geschafft ? n : _spiel.nummer} / $n',
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.geschafft ? null : _tipp,
+      onTipp: _spiel.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Buehnenplan.teil(g),
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', l.handgriff_souffleur_hilfe)),

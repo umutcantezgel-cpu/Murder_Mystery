@@ -324,10 +324,20 @@ class Wahl {
 }
 
 class WahlOption {
-  WahlOption(Json j) : id = j['id'] as String, text = j['text'] as String, zeilen = Zeile.liste(j['zeilen']), gibt = _worte(j['gibt']);
+  WahlOption(Json j)
+      : id = j['id'] as String,
+        text = j['text'] as String,
+        zeilen = Zeile.liste(j['zeilen']),
+        gibt = _worte(j['gibt']),
+        personen = plaetze(j['personen']),
+        zu = j['zu'] == null ? null : Platz.aus(j['zu']);
   final String id, text;
   final List<Zeile> zeilen;
   final List<String> gibt;
+
+  /// Wer nach dieser Antwort woanders ist, und wo die Antwort spielt, wie beim [Ereignis].
+  final Map<String, Platz?> personen;
+  final Platz? zu;
 }
 
 /// Ein Wort für den Bericht, verfügbar, sobald [wenn] gilt.

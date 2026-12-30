@@ -94,6 +94,15 @@ class BriefSatz {
         if (m.width > 0) Rect.fromLTWH(_links + m.left, oben + m.baseline - m.ascent, m.width, m.height).scale(1 / _k),
   ];
 
+  /// Der Anfang des Worts bei [q] (Maße des Blatts), sonst `null`.
+  int? wortBei(Offset q) {
+    if (!aufText(q)) return null;
+    final o = q * _k - Offset(_links, _textOben), w = _text.getWordBoundary(_text.getPositionForOffset(o));
+    if (!w.isValid || w.isCollapsed || w.textInside(szene.text('text')).trim().isEmpty) return null;
+    final da = _text.getBoxesForSelection(TextSelection(baseOffset: w.start, extentOffset: w.end)).any((b) => b.toRect().contains(o));
+    return da ? w.start : null;
+  }
+
   /// Ob an dieser Stelle überhaupt Text steht.
   bool aufText(Offset q) => Rect.fromLTWH(_links, _textOben, _text.width, _text.height).contains(q * _k);
 

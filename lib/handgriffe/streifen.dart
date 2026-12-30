@@ -90,6 +90,9 @@ class _StreifenFuegenState extends HandgriffZustand<StreifenFuegen> {
   }
 
   @override
+  Object? get getippt => _spiel.gezeigt?.$1;
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -294,7 +297,7 @@ class _StreifenFuegenState extends HandgriffZustand<StreifenFuegen> {
       titel: widget.szene.text('titel'),
       auftrag: widget.szene.text('auftrag'),
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.geschafft ? null : _tipp,
+      onTipp: _spiel.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldung: meldung ?? (_begonnen ? null : widget.szene.text('anfang', _spiel.gespiegelt ? l.handgriff_streifen_hilfe_spiegel : l.handgriff_streifen_hilfe)),
       fertig: _spiel.geschafft && (_gelesen || _liest >= 0) ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('streifen-fertig')) : null,

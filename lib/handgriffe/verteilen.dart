@@ -66,6 +66,9 @@ class _VerteilenState extends HandgriffZustand<Verteilen> {
   }
 
   @override
+  Object? get getippt => _spiel.glimmt;
+
+  @override
   Object? dingBei(Offset p) => _dingBei(p) ?? _personBei(p);
 
   @override
@@ -275,7 +278,7 @@ class _VerteilenState extends HandgriffZustand<Verteilen> {
       titel: widget.szene.text('titel'),
       auftrag: widget.szene.text('auftrag', l.handgriff_verteilen_auftrag),
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: _tastatur,
       meldungUnten: g.height > g.width * 0.9 ? null : Verteilplan.teil,
       meldung: meldung ?? (zeile.isEmpty ? null : zeile),

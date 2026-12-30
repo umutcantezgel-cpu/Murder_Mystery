@@ -619,17 +619,16 @@ Am Tor hupt jemand, einmal und höflich. Jutta steht auf. „Die Kasse ist nicht
 +wahl
 # Was sagst du?
 = What do you say?
-++option zaehlen gibt=g_mitleid_abendfrieden
+++option zaehlen gibt=g_mitleid_abendfrieden zu=3.5/5.5 jutta=am_zaehltisch swantje=7.5/5.5
 # Zähl zu Ende. Ich warte. Alle warten.
 = Finish counting. I’ll wait. We’ll all wait.
 Sie setzt sich an den Zähltisch und zieht den Fingerhut an. Zehn Rollen, jede fünfzig Sekunden. Niemand spricht. Es ist die zweite Ruheprobe dieses Sommers, und keiner hat sie ausgerufen. Am Ende legst du die zwei Cent dazu. „Jetzt stimmt es“, sagt sie.
 = She sits down at the counting table and puts on her thimble. Ten rolls, fifty seconds each. Nobody speaks. It is the second silence of the summer, and nobody announced it. At the end you add the two cents. “Now it adds up,” she says.
-++option gehen
+++option gehen jutta=am_zaehltisch swantje=7.5/5.5
 # Es ist Zeit, Jutta. Swantje macht das.
 = It’s time, Jutta. Swantje will do it.
 „Natürlich“, sagt sie. Sie gibt Swantje den Fingerhut. „Zwei Cent fehlen“, sagt sie noch in der Tür. „Vergiss die nicht. Sonst findest du keinen Schlaf.“
 = “Of course,” she says. She gives Swantje the thimble. “There are two cents missing,” she says from the doorway. “Don’t forget them. Otherwise you’ll never sleep.”
-+personen jutta=am_zaehltisch swantje=7.5/5.5
 
 @bericht wenn=ereignis:e_kasse gibt=g_abendfrieden
 # Dein Bericht

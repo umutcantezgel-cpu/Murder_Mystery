@@ -1873,7 +1873,35 @@
       ],
       "gibt": [
        "g_sd_karl_gast"
-      ]
+      ],
+      "personen": {
+       "bruno": [
+        17.5,
+        20.5
+       ],
+       "voss": [
+        8.5,
+        16.5
+       ],
+       "marlies": [
+        9.5,
+        17.5
+       ],
+       "enzo": [
+        17.5,
+        19.5
+       ],
+       "thea": [
+        15.5,
+        20.5
+       ],
+       "hedda": "am_mischpult",
+       "poldi": "am_geraeuschetisch",
+       "vera": [
+        14.5,
+        17.5
+       ]
+      }
      },
      {
       "id": "versteckt",
@@ -1884,29 +1912,34 @@
       ],
       "gibt": [
        "g_sd_karl_versteckt"
-      ]
+      ],
+      "personen": {
+       "bruno": [
+        17.5,
+        20.5
+       ],
+       "voss": [
+        8.5,
+        16.5
+       ],
+       "marlies": [
+        9.5,
+        17.5
+       ],
+       "enzo": "am_lichtpult",
+       "thea": "am_schminktisch",
+       "hedda": "am_mischpult",
+       "poldi": "am_geraeuschetisch",
+       "vera": [
+        14.5,
+        17.5
+       ]
+      }
      }
     ]
    },
    "personen": {
-    "karl": "am_kuehlschrank",
-    "bruno": "in_der_kantine",
-    "voss": [
-     8.5,
-     16.5
-    ],
-    "marlies": [
-     9.5,
-     17.5
-    ],
-    "enzo": "am_lichtpult",
-    "thea": "am_schminktisch",
-    "hedda": "am_mischpult",
-    "poldi": "am_geraeuschetisch",
-    "vera": [
-     14.5,
-     17.5
-    ]
+    "karl": "am_kuehlschrank"
    }
   },
   {

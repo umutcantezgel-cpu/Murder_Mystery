@@ -63,6 +63,9 @@ class _StoppuhrState extends HandgriffZustand<Stoppuhr> {
   }
 
   @override
+  Object? get getippt => switch (_spiel.glimmt) { final id? => _spiel.werk(id), _ => null };
+
+  @override
   Object? dingBei(Offset p) => _bei(p);
 
   @override
@@ -260,7 +263,7 @@ class _StoppuhrState extends HandgriffZustand<Stoppuhr> {
       auftrag: widget.szene.text('auftrag', l.handgriff_stoppuhr_auftrag),
       stand: s.phase == Stoppphase.messen ? '${s.bekannt.length - 1} / ${s.werke.length - 1}' : null,
       onZurueck: widget.onZurueck,
-      onTipp: s.geschafft ? null : _tipp,
+      onTipp: s.geschafft ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldungUnten: g.height > g.width * 0.9 ? null : Wandplan.teil(g),
       meldung: meldung ?? (zeile.isEmpty ? null : zeile),

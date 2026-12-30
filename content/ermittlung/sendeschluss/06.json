@@ -1947,7 +1947,17 @@
       ],
       "gibt": [
        "g_sd_gewarnt"
-      ]
+      ],
+      "zu": [
+       17.5,
+       12.5
+      ],
+      "personen": {
+       "vera": [
+        19.5,
+        11.5
+       ]
+      }
      },
      {
       "id": "schweigen",
@@ -1965,7 +1975,13 @@
       ],
       "gibt": [
        "g_sd_ungewarnt"
-      ]
+      ],
+      "personen": {
+       "vera": [
+        19.5,
+        11.5
+       ]
+      }
      }
     ]
    }

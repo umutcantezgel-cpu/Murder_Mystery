@@ -50,12 +50,23 @@ const taten = <String, Map<String, Tat>>{
     'jutta@wahl:e_bahnen=lassen': Tat(tut: 'keine'),
     'jutta@wahl:e_bahnen=rufen': Tat(tut: 'keine'),
   },
+  'abendfrieden_07': {
+    // Sie sitzt sehr gerade. Wer sie zu Ende zählen lässt, sieht ihr dabei zu.
+    'jutta@wahl:e_kasse=zaehlen': Tat(tut: 'zaehlen', sitzt: 'hocker'),
+    'jutta@wahl:e_kasse=gehen': Tat(sitzt: 'hocker'),
+  },
   'abendfrieden_08': {
     'hilde': Tat(tut: 'stricken'),
     'swantje': Tat(sitzt: 'hocker'),
     'ruediger': Tat(tut: 'schaufeln'),
     'tarek': Tat(tut: 'lauschen'),
     'hannes': Tat(tut: 'ruehren'),
+    'gisela': Tat(tut: 'falten', kniet: true),
+  },
+  'abendfrieden_09': {
+    'bruno': Tat(tut: 'schaelen'),
+    'adeyemi': Tat(tut: 'notiz'),
+    'walter': Tat(traegt: 'umschlag'),
   },
   'blue_palm_01': {
     'badegast': Tat(tut: 'zeitung'),

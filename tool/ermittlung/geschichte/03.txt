@@ -1495,12 +1495,12 @@ Merle sagt ganz leise: „So hat es bei mir auch angefangen. Mit etwas, das gest
 +wahl
 # Was machst du mit dem Verdacht gegen Marlies?
 = What do you do with the suspicion against Marlies?
-++option vertrauen gibt=g_marlies_vertraut
+++option vertrauen gibt=g_marlies_vertraut zu=bei_marlies marlies=an_marlies_tisch
 # „Ich handle nicht nach einem halben Blatt. Wir lesen erst.“
 = “I don’t act on half a sheet. We read first.”
 Du stellst das Foto auf Marlies’ Schreibtisch, neben den Kaffeering. Als sie mit der Kanne hereinkommt, sieht sie es. Sie rückt es gerade. Mehr geschieht nicht. Aber sie gießt dir zuerst ein.
 = You put the photograph on Marlies’s desk, next to the coffee ring. When she comes in with the pot she sees it. She straightens it. Nothing else happens. But she pours yours first.
-++option sagen gibt=g_marlies_gesagt
+++option sagen gibt=g_marlies_gesagt zu=am_herd
 # „Ich sage es ihr ins Gesicht. Sie soll wissen, dass jemand auf sie zeigt.“
 = “I’ll tell her to her face. She should know that somebody is pointing at her.”
 Du gehst in die Teeküche. „Jemand möchte, dass ich Ihnen misstraue“, sagst du. Marlies stellt die Kanne ab. „Und?“, fragt sie. „Tun Sie es?“ Du denkst nach. „Ein bisschen.“ Sie nickt. „Gut“, sagt sie. „Das ist die ganze Wahrheit. Damit kann ich arbeiten.“

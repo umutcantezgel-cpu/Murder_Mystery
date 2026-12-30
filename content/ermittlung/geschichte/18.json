@@ -4365,7 +4365,10 @@
       ],
       "gibt": [
        "g_zb_thekla_allein"
-      ]
+      ],
+      "personen": {
+       "thekla": "am_stubentisch"
+      }
      },
      {
       "id": "wartet18",
@@ -4376,12 +4379,19 @@
       ],
       "gibt": [
        "g_zb_thekla_wartet"
-      ]
+      ],
+      "zu": "an_der_stubentruhe",
+      "personen": {
+       "thekla": "am_stubentisch"
+      }
      }
     ]
    },
    "personen": {
-    "thekla": "am_stubentisch",
+    "thekla": [
+     29.5,
+     25.5
+    ],
     "merle": "am_einmachregal"
    }
   },

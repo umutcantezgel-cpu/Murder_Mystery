@@ -2967,7 +2967,11 @@
       ],
       "gibt": [
        "g_marlies_vertraut"
-      ]
+      ],
+      "zu": "bei_marlies",
+      "personen": {
+       "marlies": "an_marlies_tisch"
+      }
      },
      {
       "id": "sagen",
@@ -2977,7 +2981,8 @@
       ],
       "gibt": [
        "g_marlies_gesagt"
-      ]
+      ],
+      "zu": "am_herd"
      }
     ]
    }

@@ -53,6 +53,11 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
     super.dispose();
   }
 
+  Offset? _getippt;
+
+  @override
+  Object? get getippt => _getippt;
+
   @override
   Object? dingBei(Offset p) => _birneBei(p);
 
@@ -182,7 +187,7 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
     final i = _spiel.tipp();
     if (i == null) return;
     if (!_begonnen) setState(() => _begonnen = true);
-    zeigeEffekt(_mass.birne(_spiel.seite, i) / einheit, funkeln: true);
+    zeigeEffekt(_getippt = _mass.birne(_spiel.seite, i) / einheit, funkeln: true);
     melde(L.of(context).handgriff_birne_tipp);
     lebe();
   }
@@ -202,7 +207,7 @@ class _GluehbirnenState extends HandgriffZustand<Gluehbirnen> {
       auftrag: widget.szene.text('auftrag'),
       stand: l.handgriff_stand(_spiel.draussen, GluehbirnenSpiel.jeSeite),
       onZurueck: widget.onZurueck,
-      onTipp: _spiel.alle ? null : _tipp,
+      onTipp: _spiel.alle ? null : mitTipp(_tipp),
       onTaste: verarbeiteTaste,
       meldung: meldung ?? (_begonnen ? null : l.handgriff_birne_hilfe),
       fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('gluehbirnen-fertig')) : null,

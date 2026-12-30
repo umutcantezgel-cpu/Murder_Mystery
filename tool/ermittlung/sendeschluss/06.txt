@@ -521,7 +521,7 @@ Alles ist bereit. Voss hat die Uhr. Enzo hat die Hand am Hebel und Schweiß auf 
 +wahl
 # Sagst du es Vera vorher?
 = Do you tell Vera beforehand?
-++option warnen gibt=g_sd_gewarnt
+++option warnen gibt=g_sd_gewarnt zu=17.5/12.5 vera=19.5/11.5
 # Ja. Es bleibt hell. Sie soll es wissen.
 = Yes. The light stays on. She ought to know.
 Du gehst zu ihr und sagst es ihr. Sie steckt die Kappe auf den Füller.
@@ -532,7 +532,7 @@ ich: Nein.
 = No.
 Sie steht auf, streicht das Kleid glatt und geht an ihren Platz. Sie geht sehr gerade. So geht man nicht zu einer Probe. So geht man zu einer Premiere.
 = She stands up, smooths her dress and goes to her place. She walks very upright. That is not how you walk to a rehearsal. That is how you walk to an opening night.
-++option schweigen gibt=g_sd_ungewarnt
+++option schweigen gibt=g_sd_ungewarnt vera=19.5/11.5
 # Nein. Ich bitte alle nur auf ihre Plätze.
 = No. I'll just ask everybody to take their places.
 vera: Noch einmal? Ganz wie vorhin?

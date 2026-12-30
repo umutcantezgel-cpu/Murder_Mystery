@@ -2119,7 +2119,7 @@ Du legst den Bleistift hin. Milo sieht die leere Zeile lange an. „Das ist gut�
 = Let Milo write something
 Du gibst ihm den Bleistift zurück. Er überlegt nicht. Er malt ein Fragezeichen auf den Strich, groß, mit einem sehr runden Punkt. „Das ist kein Name“, sagt er. „Das darf jeder.“ Es sieht aus, als wäre die Zeile genau dafür freigehalten worden.
 = You give him back the pencil. He doesn’t have to think. He draws a question mark on the line, a big one, with a very round dot. “That’s not a name,” he says. “Anybody can use it.” It looks as if the line had been kept free for exactly that.
-++option alle12 gibt=g_zeile_alle
+++option alle12 gibt=g_zeile_alle merle=25.5/5.5 fatma=28.5/5.5 can=29.5/4.5 walter=27.5/6.5 schneider=29.5/6.5
 # Alle unterschreiben, aber hinten
 = Everybody signs, but on the back
 Du drehst die Urkunde um. Die Rückseite ist leer, hundertdreißig Jahre lang hat da niemand nachgesehen. Milo rennt los. Sie kommen auf Socken, einer nach dem anderen, und unterschreiben. Es dauert eine halbe Stunde. Darüber schreibt Milo: „Wir haben es gesehen und haben gefragt.“

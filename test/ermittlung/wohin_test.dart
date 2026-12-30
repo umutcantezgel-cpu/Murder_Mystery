@@ -43,6 +43,9 @@ void main() {
     s.zeige('jutta', 'q');
     expect(sollSehen(s, 'jutta'), isNull);
     expect(wohin(s, (p) => p).personen, {'hannes'});
+    // Zwei Dinge im Ziel: Herumgezeigt wird das, was nach „zeig“ kommt.
+    expect(zuZeigen(stand('Der Schuh. Sieh ihn dir an, und zeig die Quittungen den anderen.')).was.map((f) => f.id), ['q']);
+    expect(zuZeigen(stand('Hier sind die Quittungen. Zeig sie herum.')).was.map((f) => f.id), ['q']);
     expect(sollSehen(stand('Swantje will dir etwas zeigen.'), 'hannes'), isNull);
     expect(sollSehen(stand('Sprich über die Quittungen.'), 'hannes'), isNull);
   });

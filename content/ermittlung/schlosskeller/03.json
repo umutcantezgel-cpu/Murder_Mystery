@@ -1963,7 +1963,13 @@
       ],
       "gibt": [
        "g_wojtek_selbst"
-      ]
+      ],
+      "personen": {
+       "kaan": [
+        4.5,
+        18.5
+       ]
+      }
      },
      {
       "id": "morgen",
@@ -1977,7 +1983,13 @@
       ],
       "gibt": [
        "g_wojtek_spaeter"
-      ]
+      ],
+      "personen": {
+       "kaan": [
+        4.5,
+        18.5
+       ]
+      }
      }
     ]
    }

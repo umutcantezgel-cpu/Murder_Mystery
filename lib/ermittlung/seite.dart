@@ -519,7 +519,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
     if (_stand.entschieden case (final e, final o)?) {
       _schliesse();
-      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
+      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text), hin: o.zu);
     }
     if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.anstehend case final e?) {
@@ -560,7 +560,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           nurStimme: nurStimme,
           onWahl: (o) {
             _schliesse();
-            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
+            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt, hin: o.zu);
           },
         );
       }
@@ -1219,6 +1219,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   String _wieHeisst(String id) => id.startsWith('ding:') ? _karte.dingName(id.substring(5)) : _sprecher(id)?.name ?? '';
 
   void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, name: _wieHeisst, merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
+  /// Z: was zu tun ist. Ist nur noch der Bericht zu schreiben, dann gleich den. Am Controller führt X in die Kopfzeile, und
+  /// dort liegt die Wahl als Erstes auf demselben Knopf.
+  void _zumZiel() => _stand.berichtOffen ? _bericht() : _ziele();
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
@@ -1330,7 +1333,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           ? {
               const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch,
               const SingleActivator(LogicalKeyboardKey.keyO): _orte,
-              const SingleActivator(LogicalKeyboardKey.keyZ): _ziele,
+              const SingleActivator(LogicalKeyboardKey.keyZ): _zumZiel,
               if (_runde != null) const SingleActivator(LogicalKeyboardKey.keyR): _rundenFenster,
             }
           : const {},
@@ -1482,13 +1485,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                                         merk: _zielMerk,
                                         onTap: _ziele,
                                         hilfe: _hilfeLiegtBereit,
-                                        sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : null,
+                                        sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, taste: 'Z', pad: 'X', onPressed: _bericht) : null,
                                       ),
                                     ),
                                     if (breit)
                                       ValueListenableBuilder(
                                         valueListenable: Eingabe.pad,
-                                        builder: (context, amPad, _) => amPad ? const Padding(padding: EdgeInsets.only(left: 10), child: MTaste('L', pad: 'X', hell: true)) : const SizedBox.shrink(),
+                                        builder: (context, amPad, _) => amPad && !_stand.berichtOffen ? const Padding(padding: EdgeInsets.only(left: 10), child: MTaste('L', pad: 'X', hell: true)) : const SizedBox.shrink(),
                                       ),
                                   ],
                                 ),

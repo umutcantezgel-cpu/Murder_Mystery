@@ -772,7 +772,7 @@ can: Weiß sie es schon?
 +wahl
 # Was sagst du?
 = What do you say?
-++option geh8 gibt=g_can_selbst
+++option geh8 gibt=g_can_selbst zu=2.5/4.5 can=1.5/3.5
 # „Ja. Geh trotzdem hin.“
 = “Yes. Go to her anyway.”
 Er geht durch den Kaminsaal, durch die Bogentür und bleibt drei Schritte vor ihr stehen. Er hat die Hände aus der Tasche genommen, beide.
@@ -785,7 +785,7 @@ fatma: Ich habe jemanden mit einem Kerzenständer geschlagen, Can. Setz dich.
 = I hit somebody with a candlestick, Can. Sit down.
 Er setzt sich. Eine Stufe tiefer. Sie rücken nicht auseinander.
 = He sits down. One step below. They don’t move apart.
-++option warte8 gibt=g_can_wartet
+++option warte8 gibt=g_can_wartet tim=10.5/8.5
 # „Warte, bis die Nachricht da ist. Dann geht ihr sie zusammen lesen.“
 = “Wait until the message has arrived. Then you can read it together.”
 Er nickt. Er hält das Handy mit beiden Händen, als könnte die kleine Uhr herausfallen.
