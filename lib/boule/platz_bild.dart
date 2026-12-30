@@ -366,7 +366,7 @@ class Platzmaler extends CustomPainter {
     final w = b.welt;
     if (w != null) {
       _kreide(c, a);
-      if (b.band case final band?) _band(c, a, w, band.kugel, band.text);
+      if (b.band case final band?) _band(c, a, w, band.kugel);
       final reihe = [...w.kugeln]..sort((p, q) => q.y.compareTo(p.y));
       for (final k in reihe) {
         _schatten(c, a, k, l);
@@ -382,6 +382,7 @@ class Platzmaler extends CustomPainter {
     for (final g in drauf) {
       g.male(c, a, l, b.zeit);
     }
+    if (b.band case final band? when w != null) _bandmass(c, a, w, band.kugel, band.text);
     _staub(c, a, l);
     if (b.hand case final h?) _arm(c, s, h, l);
     c.restore();
@@ -790,7 +791,7 @@ class Platzmaler extends CustomPainter {
       ..drawPath(ring(0.1), Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5..color = Colors.white);
   }
 
-  void _band(Canvas c, Auge a, Boulewelt w, Kugel k, String text) {
+  void _band(Canvas c, Auge a, Boulewelt w, Kugel k) {
     final sau = w.sau!, von = a.p(sau.x, sau.y, 0.02), bis = a.p(k.x, k.y, 0.02);
     c
       ..drawLine(von, bis, Paint()..color = const Color(0xAA3A2A10)..strokeWidth = 7)
@@ -800,8 +801,13 @@ class Platzmaler extends CustomPainter {
       final o = Offset.lerp(von, bis, i / n)!;
       c.drawCircle(o, 1, Paint()..color = const Color(0xFF6A4A10));
     }
+  }
+
+  /// Wie weit es ist, steht über beiden Kugeln. Dazwischen wäre bei zwei Zentimetern kein Platz.
+  void _bandmass(Canvas c, Auge a, Boulewelt w, Kugel k, String text) {
+    final sau = w.sau!, von = a.p(sau.x, sau.y, sau.r * 2), bis = a.p(k.x, k.y, k.r * 2);
     final t = TextPainter(text: TextSpan(text: text, style: schrift), textDirection: TextDirection.ltr)..layout();
-    final o = Offset.lerp(von, bis, 0.5)!.translate(-t.width / 2, -t.height - 16);
+    final o = Offset((von.dx + bis.dx - t.width) / 2, math.min(von.dy, bis.dy) - t.height - 14);
     c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(o.dx - 9, o.dy - 4, t.width + 18, t.height + 8), const Radius.circular(8)), Paint()..color = const Color(0xE6141A20));
     t.paint(c, o);
   }

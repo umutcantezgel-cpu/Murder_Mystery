@@ -974,7 +974,7 @@ Klangbild bueroKlang(Kapitelszene s, double fuelle, {required bool tag}) => Klan
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
 /// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt], und
 /// [tag] die Tageszeit, siehe [tagOrt]. [wende] geht allem vor, siehe [kapitelWende].
-/// [verhoer] nennt das Verhör, wenn ein Kapitel mehrere hat.
+/// [verhoer] nennt das Verhör, wenn ein Kapitel mehrere hat, in der Altstadt das Spiel, an dem man sitzt.
 /// [stuecke] sind eigene Stücke zum Umsehen, siehe [kapitelMusik].
 ///
 /// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
@@ -983,7 +983,7 @@ Klangbild bueroKlang(Kapitelszene s, double fuelle, {required bool tag}) => Klan
 /// `altstadt` und `beschattung` sind keine Akten: Dort steht in [kapitel] die
 /// Lage der Stadt, siehe [Stadtklang.lage].
 Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende, List<String>? stuecke, String? verhoer}) {
-  if (akte == 'altstadt') return Stadtklang.bild(kapitel, s);
+  if (akte == 'altstadt') return verhoer == 'boule' ? Stadtklang.boule(kapitel, druck) : Stadtklang.bild(kapitel, s);
   if (akte == 'buero') return bueroKlang(s, druck, tag: tag);
   if (akte == 'beschattung' && s == Kapitelszene.schleichen) return Stadtklang.folgen(kapitel, druck);
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
