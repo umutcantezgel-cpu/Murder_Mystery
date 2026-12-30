@@ -1323,6 +1323,24 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const zustellenSzene = <String, Object?>{
+  'handgriff': 'zustellen',
+  'id': 'zustellen',
+  'titel': 'Neunzehn Sprachen',
+  'tueren': [
+    {'was': 'zurueck', 'name': 'Frau Sedlak', 'klingelt': 'Dreimal hinein, dreimal heraus.', 'danach': 'Annahme verweigert.'},
+    {'was': 'porto', 'name': 'Professor Lindner', 'klingelt': 'Er hat jede Tasche umgedreht.', 'danach': 'Porto fehlt.'},
+    {'was': 'umzug', 'name': 'Familie Marek', 'klingelt': 'So hallt es nur ohne Teppich.', 'danach': 'Empfänger verzogen.'},
+  ],
+  'stempel': [
+    {'was': 'umzug', 'wort': 'Empfänger verzogen', 'falsch': 'Hier sind die Zimmer nicht leer.'},
+    {'was': 'zurueck', 'wort': 'Annahme verweigert', 'falsch': 'Geschoben hat hier niemand etwas.'},
+    {'was': 'trauer', 'wort': 'Empfänger verstorben', 'falsch': 'Um Himmels willen, nein!'},
+    {'was': 'porto', 'wort': 'Porto fehlt'},
+  ],
+  'frage': {'was': 'umzug', 'zahl': 4, 'text': 'Und diese vier?', 'nein': 'Nein. Sehen Sie den Pfeil an.'},
+};
+
 const strickenSzene = <String, Object?>{
   'handgriff': 'stricken',
   'id': 'stricken',

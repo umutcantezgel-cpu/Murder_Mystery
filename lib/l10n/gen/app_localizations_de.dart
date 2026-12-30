@@ -29073,4 +29073,36 @@ class LDe extends L {
     );
     return 'Eine neue Kerze. Sie hat $_temp0, einen über dem anderen.';
   }
+
+  @override
+  String get handgriff_zustellen_auftrag =>
+      'Klingle an jeder Tür und such den Stempel, der dazu passt.';
+
+  @override
+  String get handgriff_zustellen_anfang =>
+      'Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.';
+
+  @override
+  String get handgriff_zustellen_erst =>
+      'Erst klingeln, dann stempeln. So viel Zeit muss sein.';
+
+  @override
+  String get handgriff_zustellen_falsch =>
+      'Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.';
+
+  @override
+  String get handgriff_zustellen_frage =>
+      'Und dieser Brief? Vor welcher Tür hat er gelegen?';
+
+  @override
+  String get handgriff_zustellen_nein =>
+      'Dort war es anders. Sieh dir das Bild auf dem Stempel an.';
+
+  @override
+  String get handgriff_zustellen_tipp =>
+      'Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.';
+
+  @override
+  String get handgriff_zustellen_tipptuer =>
+      'Das Haus, das gerade leuchtet. Dort ist genau das geschehen.';
 }

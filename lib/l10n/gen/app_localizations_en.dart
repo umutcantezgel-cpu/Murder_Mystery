@@ -28997,4 +28997,36 @@ class LEn extends L {
     );
     return 'A new candle. It has $_temp0, one above the other.';
   }
+
+  @override
+  String get handgriff_zustellen_auftrag =>
+      'Ring at each door and find the stamp that fits.';
+
+  @override
+  String get handgriff_zustellen_anfang =>
+      'Pull the bell and watch what happens. Then drag the right stamp onto the letter.';
+
+  @override
+  String get handgriff_zustellen_erst =>
+      'Ring first, then stamp. There’s always time for that.';
+
+  @override
+  String get handgriff_zustellen_falsch =>
+      'That’s not what happened here. Luckily the ink comes off again.';
+
+  @override
+  String get handgriff_zustellen_frage =>
+      'And what about this letter? Which door was it lying at?';
+
+  @override
+  String get handgriff_zustellen_nein =>
+      'It was different there. Look at the picture on the stamp.';
+
+  @override
+  String get handgriff_zustellen_tipp =>
+      'It’s the stamp that’s glowing. Look at its picture, and then at the door.';
+
+  @override
+  String get handgriff_zustellen_tipptuer =>
+      'It’s the house that’s glowing. That’s exactly what happened there.';
 }

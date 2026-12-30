@@ -1170,6 +1170,18 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "zustellen": {
+   "name": [
+    "Ein Morgen als Briefträger",
+    "A morning as a postman"
+   ],
+   "text": [
+    "Klingle an fremden Türen, sieh hin, was geschieht, und such den Stempel, der das ohne Worte sagt.",
+    "Ring at strange doors, watch what happens and find the stamp that says it without words."
+   ],
+   "was": "schirmmuetze",
+   "farbe": "2F4A6B"
+  },
   "kerzen": {
    "name": [
     "Kerzen mit Kerben",
@@ -11025,6 +11037,354 @@
      "Sunday"
     ]
    ]
+  },
+  "zustellen": {
+   "titel": [
+    [
+     "Die Post ist da",
+     "The post’s here"
+    ],
+    [
+     "Ein Morgen im Schnee",
+     "A morning in the snow"
+    ],
+    [
+     "Alle Türen, alle Briefe",
+     "Every door, every letter"
+    ],
+    [
+     "Stempel, die reden",
+     "Stamps that talk"
+    ],
+    [
+     "Klingelpartie",
+     "Ringing the bells"
+    ]
+   ],
+   "auftrag": [
+    "Klingle, sieh hin und stemple.",
+    "Ring, watch and stamp."
+   ],
+   "hilfen": [
+    [
+     "Sieh dir auch das Fenster neben der Tür an und das, was davor liegt.",
+     "Look at the window next to the door as well, and at what’s lying outside."
+    ],
+    [
+     "Auf manchen Briefen fehlt etwas. Schau auf die Ecke oben rechts.",
+     "There’s something missing on some letters. Look at the top right corner."
+    ],
+    [
+     "Du darfst klingeln, so oft du magst.",
+     "You can ring as often as you like."
+    ]
+   ],
+   "ende": [
+    [
+     "Die Tasche ist leer, und deine Füße sind kalt. Ein guter Morgen.",
+     "The bag’s empty, and your feet are cold. A good morning."
+    ],
+    [
+     "Alle Briefe sind versorgt. Sogar die, die keiner haben wollte.",
+     "All the letters are taken care of. Even the ones nobody wanted."
+    ],
+    [
+     "Für jeden Brief der richtige Stempel. Auf dem Postamt nickt man dir zu.",
+     "The right stamp for every letter. They’re nodding at you at the post office."
+    ]
+   ],
+   "namen": [
+    [
+     "Familie Hollerbusch",
+     "The Hollerbusch family"
+    ],
+    [
+     "Frau Zwirn",
+     "Mrs Zwirn"
+    ],
+    [
+     "Herr Knopfloch",
+     "Mr Knopfloch"
+    ],
+    [
+     "Tante Amalie",
+     "Aunt Amalie"
+    ],
+    [
+     "Fräulein Sommer",
+     "Miss Sommer"
+    ],
+    [
+     "Familie Quast",
+     "The Quast family"
+    ],
+    [
+     "Herr Dattel",
+     "Mr Dattel"
+    ],
+    [
+     "Frau Kapitän Lund",
+     "Captain Lund"
+    ],
+    [
+     "Onkel Ferdinand",
+     "Uncle Ferdinand"
+    ],
+    [
+     "Frau Birnbaum",
+     "Mrs Birnbaum"
+    ],
+    [
+     "Geschwister Pfeffer",
+     "The Pfeffer sisters"
+    ],
+    [
+     "Herr Uhrmacher Tick",
+     "Mr Tick, watchmaker"
+    ]
+   ],
+   "faelle": {
+    "umzug": {
+     "wort": [
+      "Empfänger verzogen",
+      "Addressee has moved"
+     ],
+     "klingelt": [
+      [
+       "Hörst du, wie das hallt? Und drüben zeigt jemand die Straße hinunter.",
+       "Do you hear that echo? And over there somebody’s pointing down the street."
+      ],
+      [
+       "Nur noch ein Nagel in der Wand. Und eine Nachbarin, die alles weiß.",
+       "Just a nail left in the wall. And a neighbour who knows everything."
+      ]
+     ],
+     "danach": [
+      [
+       "Umgezogen, samt Klavier. Das Klavier wollte nicht.",
+       "Moved house, piano and all. The piano didn’t want to."
+      ],
+      [
+       "Jetzt wohnen sie am See. Die Nachbarin wollte auch immer an den See.",
+       "They live by the lake now. The neighbour always wanted to live by the lake, too."
+      ]
+     ],
+     "falsch": [
+      "Hier wohnt aber noch jemand.",
+      "But somebody still lives here."
+     ]
+    },
+    "zurueck": {
+     "wort": [
+      "Annahme verweigert",
+      "Delivery refused"
+     ],
+     "klingelt": [
+      [
+       "Hinein, heraus, hinein, heraus. Und dann noch ein Finger.",
+       "In, out, in, out. And then a finger as well."
+      ],
+      [
+       "Der Brief will hinein. Die Tür will nicht.",
+       "The letter wants in. The door doesn’t."
+      ]
+     ],
+     "danach": [
+      [
+       "Den nimmt hier keiner. Es ist eine Rechnung, und das weiß man da drinnen.",
+       "Nobody’s taking that one. It’s a bill, and they know it in there."
+      ],
+      [
+       "Nächste Woche versuchst du es mit einem Brief, der nach Lavendel riecht.",
+       "Next week you’ll try a letter that smells of lavender."
+      ]
+     ],
+     "falsch": [
+      "Geschoben hat hier niemand etwas.",
+      "Nobody pushed anything here."
+     ]
+    },
+    "trauer": {
+     "wort": [
+      "Empfänger verstorben",
+      "Addressee deceased"
+     ],
+     "klingelt": [
+      [
+       "Eine Schleife, eine Kerze. Du nimmst die Mütze ab.",
+       "A ribbon, a candle. You take off your cap."
+      ],
+      [
+       "Hinter dem Vorhang brennt eine Kerze. Man hört nicht einmal die Uhr.",
+       "A candle’s burning behind the curtain. You can’t even hear the clock."
+      ]
+     ],
+     "danach": [
+      [
+       "Diesen Stempel drückt man leise.",
+       "You press this one down quietly."
+      ],
+      [
+       "Du bleibst noch einen Augenblick stehen. Der Schnee auch.",
+       "You stay for a moment longer. So does the snow."
+      ]
+     ],
+     "falsch": [
+      "Um Himmels willen, nein. Hier leben alle.",
+      "Good heavens, no. Everybody’s alive here."
+     ]
+    },
+    "porto": {
+     "wort": [
+      "Porto fehlt",
+      "Postage missing"
+     ],
+     "klingelt": [
+      [
+       "Links nichts, rechts nichts. Aber eine Motte. Und ein Knopf!",
+       "Nothing on the left, nothing on the right. But there’s a moth. And a button!"
+      ],
+      [
+       "Erst die linke Tasche, dann die rechte. Die Motte zieht aus.",
+       "First the left pocket, then the right one. The moth’s moving out."
+      ]
+     ],
+     "danach": [
+      [
+       "Den Knopf darf die Post leider nicht annehmen.",
+       "I’m afraid the post office can’t accept the button."
+      ],
+      [
+       "Du legst es aus. Bezahlt wird in Pflaumenmus.",
+       "You pay for it yourself. You’ll be paid back in plum jam."
+      ]
+     ],
+     "falsch": [
+      "Am Geld liegt es hier nicht. Die Marke klebt.",
+      "Money’s not the problem here. There’s a stamp on it."
+     ]
+    },
+    "hund": {
+     "wort": [
+      "Hund war schneller",
+      "The dog was faster"
+     ],
+     "klingelt": [
+      [
+       "Oh. Jemand freut sich sehr über die Post.",
+       "Oh. Somebody’s very happy about the post."
+      ],
+      [
+       "Vier Pfoten, ein Schwanz, und schon ist der Brief weg.",
+       "Four paws, one tail, and the letter’s gone already."
+      ]
+     ],
+     "danach": [
+      [
+       "Er hat ihn nicht gelesen. Er hat ihn nur sehr gemocht.",
+       "He didn’t read it. He just liked it very much."
+      ],
+      [
+       "Jetzt hat der Brief Zahnabdrücke. Kleine, freundliche.",
+       "Now the letter’s got tooth marks. Small, friendly ones."
+      ]
+     ],
+     "falsch": [
+      "Gebissen hat hier niemand.",
+      "Nobody did any biting here."
+     ]
+    },
+    "reise": {
+     "wort": [
+      "Verreist",
+      "Gone travelling"
+     ],
+     "klingelt": [
+      [
+       "Sechs Zeitungen, drei Flaschen Milch. Und jetzt auch noch das Dach.",
+       "Six newspapers, three bottles of milk. And now the roof as well."
+      ],
+      [
+       "Niemand. Nur der Schnee kommt vom Dach und sagt guten Tag.",
+       "Nobody. Just the snow coming off the roof to say hello."
+      ]
+     ],
+     "danach": [
+      [
+       "Sie sind am Meer. Auf dem Zettel an der Tür scheint die Sonne.",
+       "They’re at the seaside. The sun’s shining on the note on the door."
+      ],
+      [
+       "In zwei Wochen sind sie zurück. Die Milch ist dann vermutlich Käse.",
+       "They’ll be back in two weeks. By then the milk will probably be cheese."
+      ]
+     ],
+     "falsch": [
+      "Verreist ist hier niemand.",
+      "Nobody’s gone away here."
+     ]
+    },
+    "verwischt": {
+     "wort": [
+      "Anschrift unleserlich",
+      "Address unreadable"
+     ],
+     "klingelt": [
+      [
+       "Einmal so herum, einmal andersherum. Lesen kann das kein Mensch.",
+       "One way up, then the other way up. Nobody on earth can read that."
+      ],
+      [
+       "Der Schnee war zuerst am Brief. Jetzt ist alles blau.",
+       "The snow got to the letter first. Now it’s all blue."
+      ]
+     ],
+     "danach": [
+      [
+       "Es könnte auch ein Rezept für Blaubeersuppe sein.",
+       "It could just as well be a recipe for blueberry soup."
+      ],
+      [
+       "Irgendwo wartet jemand auf genau diesen Klecks.",
+       "Somewhere, somebody’s waiting for this very blot."
+      ]
+     ],
+     "falsch": [
+      "Die Anschrift ist doch gut zu lesen.",
+      "But the address is easy to read."
+     ]
+    },
+    "schlaf": {
+     "wort": [
+      "Bitte später",
+      "Later, please"
+     ],
+     "klingelt": [
+      [
+       "Die Läden gehen auf. Die Augen nicht.",
+       "The shutters open. The eyes don’t."
+      ],
+      [
+       "Er hat gegähnt, genickt und weitergeschlafen. In dieser Reihenfolge.",
+       "He yawned, nodded and went on sleeping. In that order."
+      ]
+     ],
+     "danach": [
+      [
+       "Um elf noch einmal. Oder um zwölf. Oder im Frühling.",
+       "Try again at eleven. Or at twelve. Or in spring."
+      ],
+      [
+       "Du ziehst die Schuhe aus und gehst auf Socken weiter.",
+       "You take off your shoes and walk on in your socks."
+      ]
+     ],
+     "falsch": [
+      "Hier sind alle wach.",
+      "Everybody’s awake here."
+     ]
+    }
+   }
   },
   "kerzen": {
    "titel": [

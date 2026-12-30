@@ -46867,6 +46867,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Eine neue Kerze. Sie hat {zahl, plural, one{einen Abschnitt} other{{zahl} Abschnitte}}, einen über dem anderen.'**
   String handgriff_kerzen_ganz(int zahl);
+
+  /// Auftrag: als Briefträger klingeln, hinsehen und den Brief stempeln
+  ///
+  /// In de, this message translates to:
+  /// **'Klingle an jeder Tür und such den Stempel, der dazu passt.'**
+  String get handgriff_zustellen_auftrag;
+
+  /// Erste Hilfe: Klingel antippen, danach einen Stempel auf den Brief ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an der Klingel und sieh hin, was geschieht. Dann zieh den passenden Stempel auf den Brief.'**
+  String get handgriff_zustellen_anfang;
+
+  /// Ein Stempel wurde benutzt, bevor geklingelt wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Erst klingeln, dann stempeln. So viel Zeit muss sein.'**
+  String get handgriff_zustellen_erst;
+
+  /// Der falsche Stempel auf dem Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist hier nicht passiert. Zum Glück geht die Farbe wieder ab.'**
+  String get handgriff_zustellen_falsch;
+
+  /// Am Ende: ein Brief mit fremdem Stempel, man tippt auf das passende Haus
+  ///
+  /// In de, this message translates to:
+  /// **'Und dieser Brief? Vor welcher Tür hat er gelegen?'**
+  String get handgriff_zustellen_frage;
+
+  /// Am Ende: das falsche Haus gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Dort war es anders. Sieh dir das Bild auf dem Stempel an.'**
+  String get handgriff_zustellen_nein;
+
+  /// Tipp: der passende Stempel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stempel, der gerade leuchtet. Sieh dir sein Bild an und dann die Tür.'**
+  String get handgriff_zustellen_tipp;
+
+  /// Tipp am Ende: das passende Haus leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Das Haus, das gerade leuchtet. Dort ist genau das geschehen.'**
+  String get handgriff_zustellen_tipptuer;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

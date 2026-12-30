@@ -169,6 +169,7 @@ class Werkstatt {
         'doppelsinn' => _doppelsinn(r, s, v),
         'stricken' => _stricken(r, s, v),
         'kerzen' => _kerzen(r, s, v),
+        'zustellen' => _zustellen(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -791,6 +792,22 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Drei bis sieben Türen, dazu ein paar Stempel zu viel. Ab der dritten Stufe liegt am Ende noch ein fremder Brief in der Tasche.
+  Json _zustellen(Rng r, int s, Json v) {
+    final n = 3 + s, m = const [4, 5, 7, 8, 8][s], faelle = (v['faelle']! as Map).cast<String, Json>(), arten = [...faelle.keys]..shuffleMit(r), namen = [...(v['namen']! as List)]..shuffleMit(r);
+    final stempel = arten.take(m).toList()..shuffleMit(r);
+    return {
+      'tueren': [
+        for (final (i, was) in arten.take(n).indexed)
+          {'was': was, 'name': _t(namen[i] as List), 'klingelt': _t(r.pick(faelle[was]!['klingelt']! as List) as List), 'danach': _t(r.pick(faelle[was]!['danach']! as List) as List)},
+      ],
+      'stempel': [
+        for (final was in stempel) {'was': was, 'wort': _t(faelle[was]!['wort']! as List), 'falsch': _t(faelle[was]!['falsch']! as List)},
+      ],
+      if (s >= 2) 'frage': {'was': r.pick(arten.take(n).toList()), 'zahl': 1 + r.nextInt(3)},
+    };
+  }
+
   /// Eine Uhrzeit, wie man sie sagt: halb neun, Viertel nach acht.
   String _uhrworte(int minuten) {
     final h = (minuten ~/ 60 + 11) % 12 + 1, m = minuten % 60, danach = h % 12 + 1, de = sprache == 'de';

@@ -1095,6 +1095,18 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `zustellen`: ein Morgen als Briefträger
+
+Man steht vor einer Tür, in der Tasche liegt ein Brief, und unten stehen Stempel mit Bildern statt Wörtern. Man zieht an der Klingel und sieht zu, was geschieht: Der Brief kommt dreimal wieder heraus, jemand dreht die leeren Taschen um, hinter der Tür ist nur noch ein Nagel in der Wand. Dann zieht (oder tippt) man den Stempel auf den Brief, der genau das sagt. Der richtige bekommt sein Wort auf den Griff, der falsche verblasst wieder. Am Ende kann ein fremder Brief kommen (`frage`): Vor welcher Tür hat der gelegen?
+
+| Feld | Bedeutung |
+| --- | --- |
+| `tueren` | zwei bis sieben: `was`, `name` (Anschrift), `klingelt` (beim Klingeln), `danach` (nach dem richtigen Stempel) |
+| `stempel` | zu jeder Tür einer, gern ein paar mehr: `was`, `wort` (was er heißt), `falsch` (wenn er nicht passt) |
+| `was` | `umzug`, `zurueck`, `trauer`, `porto`, `hund`, `reise`, `verwischt`, `schlaf`. Bild, Farbe und Auftritt gehören dazu (`Vorfall`) |
+| `frage` | `was`, `zahl` (so viele halbe Umschläge), `text`, `nein` |
+| `wer` | wer das alles erzählt |
+
 ## `kerzen`: die Zeit läuft rückwärts
 
 Auf dem Tisch brennen zwei bis fünf Kerzen mit Kerben, ganz links steht eine neue zum Vergleichen. Dreht man die Zeiger der Taschenuhr zurück (am Zifferblatt, oder den linken Knopf halten, antippen sind fünf Minuten), wachsen die Kerzen wieder. Ist eine so lang wie eine neue, wurde sie in diesem Augenblick angezündet: antippen löscht sie, und die Uhrzeit hängt daran. Zu früh oder zu spät brennt sie weiter. Weil die Leuchter verschieden hoch sind, muss man die Abschnitte zählen. Mit `strom` geht unterwegs das Licht an, denn da war noch kein Stromausfall. Sind alle ganz, läuft der Abend in fünf Sekunden noch einmal richtig herum.
