@@ -1,0 +1,63 @@
+# Zwölf Mäuse, die immer wiederkommen. Name: Deutsch | Englisch, darunter ein, zwei Sätze zu jeder.
+# „ab“ zählt alle Mäuse, die je geklatscht haben. „hat“ ist, woran man sie erkennt (lib/generalprobe/maeuse.dart).
+
+[broesel]
+ab: 40
+hat: strickzeug
+name: Tante Brösel | Aunt Crumble
+text: Strickt seit Jahren in der ersten Reihe an einem Schal und hat noch keine Vorstellung gesehen. Gehört hat sie alle. | Has been knitting a scarf in the front row for years and has never seen a show. She has heard them all.
+[knusper]
+ab: 100
+hat: opernglas
+name: Major Knusper | Major Crackling
+text: Beobachtet die Bühne durch ein Opernglas und meldet jede Bewegung. Niemand weiß, wem. | Watches the stage through opera glasses and reports every movement. Nobody knows to whom.
+[nager]
+ab: 180
+hat: bleistift
+name: Eusebius Nager | Eusebius Nibb
+text: Schreibt für das Käseblatt und lobt ungern. Wenn er klatscht, steckt er vorher den Bleistift weg. | Writes for The Cheese Rag and hates to praise. Before he claps, he puts his pencil away.
+[zwillinge]
+ab: 280
+hat: zwilling
+name: Piep und Pieps | Peep and Squeak
+text: Zwillinge, die immer gleichzeitig klatschen. Nur einmal nicht, davon spricht die Familie heute noch. | Twins who always clap together. Only once they did not, and the family still talks about it.
+[gouda]
+ab: 400
+hat: fingerhut
+name: Baronin Gouda | Baroness Gouda
+text: Kommt grundsätzlich zu spät, damit alle ihren Hut sehen. Er war einmal ein Fingerhut. | Is late on principle, so that everyone sees her hat. It used to be a thimble.
+[falltuer]
+ab: 550
+hat: muetze
+name: Fritz von unten | Fritz from Below
+text: Bedient heimlich die Falltür. Er sagt, sie sei schon immer so schnell gewesen. | Secretly works the trapdoor. He says it has always been that quick.
+[tilsit]
+ab: 720
+hat: brille
+name: Professor Tilsit | Professor Tilsit
+text: Hat ausgerechnet, dass es lauter klatscht, wenn man beide Pfoten nimmt. Dafür bekam er einen Preis. | Has calculated that clapping is louder with both paws. He won a prize for it.
+[knabber]
+ab: 920
+hat: haube
+name: Schwester Knabber | Nurse Nibble
+text: Hat Pflaster dabei, falls sich jemand die Pfoten wund klatscht. Nach guten Proben hat sie viel zu tun. | Carries plasters in case someone claps their paws sore. Good rehearsals keep her busy.
+[zylinder]
+ab: 1150
+hat: zylinder
+name: Der Herr aus Reihe sieben | The Gentleman in Row Seven
+text: Hat noch nie ein Wort gesagt. Sein Zylinder schon, darin wohnt eine Grille. | Has never said a word. His top hat has, because a cricket lives in it.
+[salz]
+ab: 1400
+hat: matrose
+name: Kapitän Salzkruste | Captain Saltcrust
+text: War früher Schiffsmaus und wird auf jeder Drehbühne seekrank. Er kommt trotzdem jeden Abend. | Used to be a ship’s mouse and gets seasick at every revolving stage. He comes every night all the same.
+[emmental]
+ab: 1700
+hat: kopftuch
+name: Oma Emmental | Granny Emmental
+text: Erzählt in jeder Pause, früher habe der Vorhang mehr Löcher gehabt. Sie muss es wissen, sie hat sie gemacht. | Says at every interval that the curtain used to have more holes. She should know, she made them.
+[zenzi]
+ab: 2050
+hat: katze
+name: Zenzi, die Katze | Zenzi the Cat
+text: Trägt angeklebte Ohren und klatscht besonders leise. Alle wissen es, und niemand sagt etwas. | Wears stuck-on ears and claps very quietly. Everybody knows, and nobody says a word.

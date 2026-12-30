@@ -210,7 +210,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
     setState(() {
       _spielt = true;
       _begonnen = true;
-      _spiel.nr = 0;
+      _spiel.nr = _spiel.anfang;
     });
     _zeige();
     lebe();

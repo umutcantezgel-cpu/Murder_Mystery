@@ -58,6 +58,22 @@ void main() {
     expect(s.ergebnis.guete, 3);
   });
 
+  test('Was schon stimmte, muss man nicht jedes Mal wieder von vorn ansehen', () {
+    final s = TathergangSpiel(hallenSzene);
+    while (s.tipp() != null) {}
+    expect(s.anfang, 0);
+    s.merke(2, einwand: Einwand.woanders);
+    expect(s.anfang, 1, reason: 'einen Augenblick vorher, damit man sieht, woher jemand kommt');
+    s
+      ..geheZu(2)
+      ..setze('zofe', 'uhr');
+    expect((s.momente[1].stimmt, s.anfang), (true, 1));
+    s
+      ..geheZu(0)
+      ..setze('zofe', 'uhr');
+    expect(s.anfang, 0, reason: 'wer vorn etwas ändert, sieht wieder alles');
+  });
+
   test('Tipps stellen nacheinander alles richtig', () {
     final s = TathergangSpiel(hallenSzene);
     var n = 0;

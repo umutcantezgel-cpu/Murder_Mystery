@@ -470,6 +470,8 @@ Neu gerechnet dafür: kleine Trommel, Becken, Schnipsen und Xylophon (`instrumen
 den bunten Abend (`bunt_tusch1` bis `bunt_vorhang_auf`): Tusch, Trommelwirbel, Schlag auf Trommel und Becken, Beifall, Jubel und Zwischenrufe,
 ein Klatschen in Handschuhen und eines ohne, ein Schnitt durch die Torte und ein kleiner Vorhang.
 Auch das Publikum ist gerechnet, niemand wurde dafür aufgenommen.
+Für die Generalprobe klatschen Mäuse: `probe_pfoten1` bis `probe_pfoten10` sind genau so viele Pfotenpaare, dazu das halbe und das ganze Parkett
+(`probe_pfoten_saal`), alle auf den Sitzen (`probe_jubel`) und eine, der ihr Husten peinlich ist (`probe_husten`).
 
 Philomena Samt, die durch den bunten Abend führt, spricht mit `fantine` (VCTK), anderthalb Halbtöne tiefer. Ihr Band liegt in
 `assets/klang/stimme/bunterabend/`, gesprochen mit `werkstatt/stimme.py bunterabend`.

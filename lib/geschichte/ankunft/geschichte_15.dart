@@ -19,7 +19,7 @@ class AnkunftTauwetter extends Ankunftsbild {
   static const _anruf = 0, _tropfen = 1, _schild = 2;
 
   @override
-  List<String> get atmo => const ['atmo_buero', 'atmo_tau', 'atmo_tau'];
+  List<String> get atmo => const ['atmo_buero', 'atmo_tauwetter', 'atmo_tauwetter'];
 
   @override
   late final List<Augenblick> ablauf = [

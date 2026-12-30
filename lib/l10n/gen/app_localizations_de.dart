@@ -26787,6 +26787,423 @@ class LDe extends L {
   }
 
   @override
+  String get bunt_teilen => 'Gerecht geteilt';
+
+  @override
+  String get bunt_teilen_text =>
+      'Ein einziger Schnitt, und beide Stücke sollen gleich groß sein.';
+
+  @override
+  String get bunt_teilen_zieh => 'Zieh das Messer quer über die Torte';
+
+  @override
+  String get bunt_teilen_tasten =>
+      'Pfeile schieben und drehen, Eingabe schneidet';
+
+  @override
+  String get bunt_teilen_pad => 'Das Kreuz schiebt und dreht, A schneidet';
+
+  @override
+  String get bunt_teilen_torte => 'Eine schiefe Torte von oben';
+
+  @override
+  String get bunt_teilen_genau => 'Auf den Krümel genau!';
+
+  @override
+  String get bunt_teilen_gut => 'Fast perfekt!';
+
+  @override
+  String get bunt_teilen_geht => 'Da meckert niemand';
+
+  @override
+  String get bunt_teilen_streit => 'Das gibt Streit';
+
+  @override
+  String get bunt_teilen_daneben =>
+      'Das ging an der Torte vorbei. Noch einmal!';
+
+  @override
+  String bunt_teilen_wert(String klein, String gross) {
+    return '$klein zu $gross';
+  }
+
+  @override
+  String get bunt_teilen_loesung => 'Genau in der Mitte?';
+
+  @override
+  String get bunt_teilen_loesung_text =>
+      'Drei Punkte für den gerechtesten Schnitt, danach zwei und einer. Genau die Hälfte bringt einen dazu.';
+
+  @override
+  String get bunt_fehlt => 'Was fehlt?';
+
+  @override
+  String get bunt_fehlt_text =>
+      'Merk dir, was auf dem Tisch liegt. Dann geht der Vorhang zu, und danach ist etwas weg. Das geht dreimal so.';
+
+  @override
+  String get bunt_fehlt_los => 'Vorhang auf';
+
+  @override
+  String get bunt_fehlt_merk => 'Merk dir alles!';
+
+  @override
+  String get bunt_fehlt_loesung => 'Die besten Augen im Haus';
+
+  @override
+  String bunt_sache(String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'pokal': 'Pokal',
+      'krone': 'Krone',
+      'maske': 'Maske',
+      'akkordeon': 'Akkordeon',
+      'strohhut': 'Strohhut',
+      'melone': 'Melone',
+      'flamingo': 'Flamingo',
+      'koffer': 'Koffer',
+      'telefon': 'Telefon',
+      'uhr': 'Taschenuhr',
+      'brille': 'Brille',
+      'lupe': 'Lupe',
+      'giesskanne': 'Gießkanne',
+      'rose': 'Rose',
+      'apfel': 'Apfel',
+      'zitrone': 'Zitrone',
+      'osterei': 'Osterei',
+      'papierlaterne': 'Laterne',
+      'glocke': 'Glocke',
+      'schachfigur': 'Schachpferd',
+      'zinnsoldat': 'Zinnsoldat',
+      'teetasse': 'Teetasse',
+      'torte': 'Torte',
+      'schluessel': 'Schlüssel',
+      'brautstrauss': 'Blumenstrauß',
+      'schildkroete': 'Schildkröte',
+      'muschel': 'Muschel',
+      'gartenzwerg': 'Gartenzwerg',
+      'stiefel': 'Stiefel',
+      'socken': 'Socken',
+      'peruecke': 'Perücke',
+      'bart': 'Falscher Bart',
+      'mikrofon': 'Mikrofon',
+      'garnrolle': 'Garnrolle',
+      'filmkamera': 'Filmkamera',
+      'spieluhr': 'Spieluhr',
+      'schreibmaschine': 'Schreibmaschine',
+      'papierkranich': 'Papierkranich',
+      'moehre': 'Möhre',
+      'kokosnuss': 'Kokosnuss',
+      'honigglas': 'Honigglas',
+      'zahnrad': 'Zahnrad',
+      'schere': 'Schere',
+      'eimer': 'Eimer',
+      'other': 'Knopf',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_monokel => 'Das Monokel';
+
+  @override
+  String get bunt_monokel_text =>
+      'Male einen Kreis in einem Zug. Je runder, desto besser sitzt das Glas.';
+
+  @override
+  String get bunt_monokel_mal => 'Male einen Kreis auf den Spiegel';
+
+  @override
+  String get bunt_monokel_tasten =>
+      'Eingabe setzt an, Pfeile halten den Kreis rund';
+
+  @override
+  String get bunt_monokel_pad => 'A setzt an, das Kreuz hält den Kreis rund';
+
+  @override
+  String get bunt_monokel_halte => 'Rechts macht weiter, links macht enger';
+
+  @override
+  String get bunt_monokel_offen => 'Der Kreis ist noch offen. Noch einmal!';
+
+  @override
+  String get bunt_monokel_klein => 'Das passt auf kein Auge. Größer, bitte!';
+
+  @override
+  String get bunt_monokel_spiegel => 'Ein Schminkspiegel mit Philomena Samt';
+
+  @override
+  String bunt_monokel_wert(String prozent) {
+    return '$prozent % rund';
+  }
+
+  @override
+  String get bunt_monokel_genau => 'Wie gedrechselt!';
+
+  @override
+  String get bunt_monokel_gut => 'Das sitzt!';
+
+  @override
+  String get bunt_monokel_geht => 'Fast rund';
+
+  @override
+  String get bunt_monokel_ei => 'Ein schönes Ei';
+
+  @override
+  String get bunt_monokel_loesung => 'Wer sieht damit am besten aus?';
+
+  @override
+  String get bunt_monokel_loesung_text =>
+      'Jede Person trägt, was sie gemalt hat. Drei Punkte für das rundeste Glas, danach zwei und einer.';
+
+  @override
+  String get bunt_applaus => 'Der Applaus';
+
+  @override
+  String get bunt_applaus_text =>
+      'Philomena klatscht vor. Klatsch es genauso nach, dreimal.';
+
+  @override
+  String get bunt_applaus_los => 'Vorklatschen';
+
+  @override
+  String get bunt_applaus_hoer => 'Hör genau zu';
+
+  @override
+  String get bunt_applaus_du => 'Jetzt du! Tippe im Takt';
+
+  @override
+  String get bunt_applaus_tasten => 'Jetzt du! Eingabe klatscht';
+
+  @override
+  String get bunt_applaus_pad => 'Jetzt du! A klatscht';
+
+  @override
+  String get bunt_applaus_weiter => 'Weiter so';
+
+  @override
+  String get bunt_applaus_genau => 'Genau!';
+
+  @override
+  String get bunt_applaus_frueh => 'Etwas früh';
+
+  @override
+  String get bunt_applaus_spaet => 'Etwas spät';
+
+  @override
+  String get bunt_applaus_fehlt => 'Da fehlte noch etwas';
+
+  @override
+  String get bunt_applaus_flaeche => 'Klatschen';
+
+  @override
+  String bunt_applaus_wert(String sekunden) {
+    return '$sekunden s daneben';
+  }
+
+  @override
+  String get bunt_applaus_loesung => 'Wer hat den Takt?';
+
+  @override
+  String get probe_titel => 'Die Generalprobe';
+
+  @override
+  String get probe_unter =>
+      'Sechs kurze Nummern, und kein Mensch im Saal. Nur die Mäuse schauen zu, und die klatschen nie aus Höflichkeit.';
+
+  @override
+  String get probe_gruss =>
+      'Nur wir beide, sechs Nummern und ein leerer Saal. Fast leer. Im Parkett raschelt es.';
+
+  @override
+  String get probe_wieder =>
+      'Da bist du ja! Die Mäuse sitzen schon, ich habe Krümel gestreut.';
+
+  @override
+  String get probe_schon =>
+      'Das Programm von heute hatten wir schon. Mir fällt aber immer noch etwas ein.';
+
+  @override
+  String get probe_ende_0 =>
+      'Genau dafür ist eine Generalprobe da. Morgen weiß das niemand mehr.';
+
+  @override
+  String get probe_ende_1 =>
+      'Ein paar sind wach geblieben. Das schafft nicht jeder Tenor.';
+
+  @override
+  String get probe_ende_2 =>
+      'Das war ordentlich. Die dritte Reihe hat sogar aufgehört zu kauen.';
+
+  @override
+  String get probe_ende_3 =>
+      'Hörst du das? So klingt es, wenn sich sehr viele kleine Pfoten Mühe geben.';
+
+  @override
+  String get probe_ende_4 =>
+      'Sie stehen auf den Sitzen! Verbeug dich tief, sonst sehen sie dein Gesicht nicht.';
+
+  @override
+  String get probe_heute => 'Programm von heute';
+
+  @override
+  String get probe_los => 'Probe beginnen';
+
+  @override
+  String get probe_frei => 'Freie Probe';
+
+  @override
+  String get probe_auf => 'Vorhang auf';
+
+  @override
+  String get probe_einzeln => 'Eine Nummer üben';
+
+  @override
+  String get probe_einzeln_text =>
+      'Zählt nicht mit, aber der beste Beifall bleibt stehen.';
+
+  @override
+  String get probe_nie => 'noch nie';
+
+  @override
+  String probe_von_zehn(int n) {
+    return '$n von 10';
+  }
+
+  @override
+  String get probe_stamm => 'Stammgäste';
+
+  @override
+  String probe_stamm_bis(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Mäuse müssen klatschen, dann kommt jemand Neues.',
+      one: 'Nur noch eine Maus muss klatschen, dann kommt jemand Neues.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_stamm_alle =>
+      'Alle sind da. Die erste Reihe war noch nie so gut besetzt.';
+
+  @override
+  String get probe_stamm_wer => 'Wer hier wohl sitzt?';
+
+  @override
+  String probe_nr(int n, int m) {
+    return 'Nummer $n von $m';
+  }
+
+  @override
+  String get probe_uebung => 'Übung';
+
+  @override
+  String probe_klatschen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n von 10 Mäusen klatschen.',
+      one: 'Eine einzige Maus klatscht. Aber wie!',
+      zero: 'Niemand klatscht. Jemand hustet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get probe_klatschen_alle => 'Alle zehn Mäuse klatschen!';
+
+  @override
+  String get probe_schluss => 'Schlussapplaus';
+
+  @override
+  String probe_ergebnis(int n, int m) {
+    return '$n von $m Mäusen';
+  }
+
+  @override
+  String get probe_zettel => 'Zum Programm';
+
+  @override
+  String get probe_neu => 'Neu in der ersten Reihe';
+
+  @override
+  String get probe_teilen => 'Weitersagen';
+
+  @override
+  String probe_teilen_heute(String tag, String muster, int n, int m) {
+    return 'Generalprobe am $tag: $muster\n$n von $m Mäusen haben geklatscht. Und bei dir?';
+  }
+
+  @override
+  String probe_teilen_frei(int n, int m) {
+    return 'Bei meiner Generalprobe haben $n von $m Mäusen geklatscht. Und bei dir?';
+  }
+
+  @override
+  String get probe_schein =>
+      'Sechs kurze Nummern, und sechzig Mäuse schauen zu.';
+
+  @override
+  String get probe_kasse =>
+      'Sechs kurze Nummern für dich allein. Im Saal sitzen nur Mäuse.';
+
+  @override
+  String get probe_hin => 'Allein proben';
+
+  @override
+  String probe_heute_war(int n, int m) {
+    return 'Heute haben $n von $m Mäusen geklatscht.';
+  }
+
+  @override
+  String get probe_nochmal => 'Noch einmal';
+
+  @override
+  String probe_weiter(int n) {
+    return 'Weiter mit Nummer $n';
+  }
+
+  @override
+  String probe_tag_vom(String tag) {
+    return 'Programm vom $tag';
+  }
+
+  @override
+  String probe_getippt(int n) {
+    return 'Getippt hast du $n.';
+  }
+
+  @override
+  String get handgriff_klappbuch_auftrag =>
+      'Blättere, bis alles an der Figur stimmt.';
+
+  @override
+  String get handgriff_klappbuch_wer => 'WER';
+
+  @override
+  String get handgriff_klappbuch_als => 'ALS WAS';
+
+  @override
+  String get handgriff_klappbuch_tut => 'TUT WAS';
+
+  @override
+  String get handgriff_klappbuch_hilfe =>
+      'Zieh jeden Streifen für sich zur Seite.';
+
+  @override
+  String get handgriff_klappbuch_klammer =>
+      'Passt die ganze Figur? Dann kommt die Klammer dran.';
+
+  @override
+  String get handgriff_klappbuch_zwei =>
+      'Zwei Teile gehören zusammen. Das dritte noch nicht.';
+
+  @override
+  String get handgriff_klappbuch_keins =>
+      'Hier passt noch gar nichts zusammen. Lustig ist es trotzdem.';
+
+  @override
   String ankunft_ziehen_maus(Object pfeil) {
     return 'Zieh mit gedrückter Maustaste in Richtung $pfeil, oder halte $pfeil gedrückt.';
   }

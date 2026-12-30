@@ -379,6 +379,11 @@ const Map<String, int> geraeuschNamen = {
   'bunt_torte': 2,
   'bunt_vorhang_zu': 1,
   'bunt_vorhang_auf': 1,
+  // Die Generalprobe: Fassung n sind n Mäuse
+  'probe_pfoten': 10,
+  'probe_pfoten_saal': 2,
+  'probe_jubel': 1,
+  'probe_husten': 2,
   // Das Haus Unruh
   'unruh_kuckuck': 1,
   'unruh_kraechz': 3,
