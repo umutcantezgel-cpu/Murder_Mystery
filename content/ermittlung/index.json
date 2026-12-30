@@ -105,7 +105,8 @@
   "zartbitter_07",
   "zartbitter_08",
   "zartbitter_09",
-  "maskenball_01"
+  "maskenball_01",
+  "maskenball_02"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1273,6 +1274,17 @@
     "en": "Venice, March 1764. You are going to a ball to which somebody else has been invited. Just for one evening."
    },
    "minuten": 90
+  },
+  "maskenball_02": {
+   "titel": {
+    "de": "Zwanzig Striche",
+    "en": "Twenty marks"
+   },
+   "untertitel": {
+    "de": "Eine Kerze weiß, wann es geschah. Acht Leute wissen es besser, denn sie haben ihn danach noch tanzen sehen.",
+    "en": "A candle knows when it happened. Eight people know better, because they saw him dancing afterwards."
+   },
+   "minuten": 85
   }
  },
  "bleibende": {
@@ -2399,7 +2411,25 @@
   "lt_loewe_fort": "maskenball_01",
   "lt_umhang": "maskenball_01",
   "lt_sonne": "maskenball_01",
-  "lt_zwanzig": "maskenball_01"
+  "lt_zwanzig": "maskenball_01",
+  "lt_buch_fort": "maskenball_02",
+  "lt_zwei_glaeser": "maskenball_02",
+  "lt_goldschuhe": "maskenball_02",
+  "lt_striche": "maskenball_02",
+  "lt_wachs_fort": "maskenball_02",
+  "lt_loewe_regal": "maskenball_02",
+  "lt_alter_platz": "maskenball_02",
+  "lt_durchdruck": "maskenball_02",
+  "lt_tatzen": "maskenball_02",
+  "lt_statuen": "maskenball_02",
+  "lt_nicht_graf": "maskenball_02",
+  "lt_tau": "maskenball_02",
+  "lt_riegel": "maskenball_02",
+  "lt_sonne_nass": "maskenball_02",
+  "lt_goldspur": "maskenball_02",
+  "lt_halbmonde": "maskenball_02",
+  "lt_stiefel": "maskenball_02",
+  "lt_eusebio": "maskenball_02"
  },
  "folgen": {
   "g_af_jutta_hilft": [

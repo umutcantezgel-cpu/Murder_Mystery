@@ -77,6 +77,9 @@ class _FragestreifenState extends HandgriffZustand<Fragestreifen> {
   @override
   Offset get zeiger => _zeiger;
 
+  /// In der Bibliothek sitzt man auf der Bücherleiter, und statt der Katze hört eine Kerze zu.
+  late final bool _leiter = widget.szene.text('ort') == 'leiter';
+
   static Color _farbe(String t, Color sonst) => t.length == 7 ? Color(0xFF000000 | (int.tryParse(t.substring(1), radix: 16) ?? 0)) : sonst;
 
   @override
@@ -92,7 +95,7 @@ class _FragestreifenState extends HandgriffZustand<Fragestreifen> {
     _raum?.dispose();
     _raum = rastere(pixel * d, (c) {
       c.scale(einheit * d);
-      Fragemaler.raum(c, p);
+      Fragemaler.raum(c, p, leiter: _leiter);
     });
     _grade = [for (final (i, w) in _worte.indexed) Fragemaler.grad(w, p.fenster(i).width - 8, p.fenster(i).height)];
   }
@@ -282,7 +285,7 @@ class _FragestreifenState extends HandgriffZustand<Fragestreifen> {
     }
     double hin(double von, double bis, double je) => von + (bis - von) * (1 - math.exp(-dt * je));
     _nah = hin(_nah, s.nah.toDouble(), 4.5);
-    final katze = [for (var i = 0; i < s.streifen.length; i++) s.wort(i).id].contains('katze');
+    final katze = [for (var i = 0; i < s.streifen.length; i++) s.wort(i).id].contains(_leiter ? 'kerze' : 'katze');
     _wach = hin(_wach, katze ? 1 : 0, 6);
     _klirrt = math.max(0, _klirrt - dt / 1.8);
     _sagt = math.max(0, _sagt - dt);
@@ -334,12 +337,12 @@ class _Maler extends CustomPainter {
     final (o, b) = p.sitz(z._nah);
     // Beim Näherrücken wippt sie einmal.
     final wippt = -1.6 * math.sin((z._nah % 1) * math.pi), oben = b / 100 * (m.masse.hoch + (m.masse.schulterY + 24 - 50) * m.masse.mass) + b * 0.16;
-    m.male(c, Offset(o.dx - b / 2, o.dy - oben + wippt), b, h, davor: () => Fragemaler.schoss(c, m, z._kleid, t, s.geschafft ? 0 : math.max(z._klirrt, 0.12 * (1 - s.nah / s.streifen.length))));
+    m.male(c, Offset(o.dx - b / 2, o.dy - oben + wippt), b, h, davor: () => (z._leiter ? Fragemaler.kniehose : Fragemaler.schoss)(c, m, z._kleid, t, s.geschafft ? 0 : math.max(z._klirrt, 0.12 * (1 - s.nah / s.streifen.length))));
     c
       ..save()
       ..translate(p.buehne.left + p.buehne.width * (p.hoch ? 0.2 : 0.17), p.hoch ? p.buehne.bottom - 1.6 : p.g.height * 0.77)
       ..scale(p.hoch ? 1.05 : 0.95);
-    Fragemaler.katze(c, t, z._wach);
+    (z._leiter ? Fragemaler.buecherkerze : Fragemaler.katze)(c, t, z._wach);
     c
       ..restore()
       ..restore();

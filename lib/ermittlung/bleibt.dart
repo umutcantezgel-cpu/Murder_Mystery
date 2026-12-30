@@ -111,4 +111,9 @@ const bleibendes = <String, List<Bleibt>>{
     Bleibt('teller', 'griff:zuckertisch.verteilen', wo: (15.5, 15.5), z: 0.62, zahl: 3, gross: 7, liegt: true, reihe: 0.5, richtung: 0),
     Bleibt('wasserschuessel', 'griff:stufen.stiefel', gross: 10, liegt: true),
   ],
+  'maskenball_02': [
+    Bleibt('blatt', 'griff:pult.reiben', gross: 8, liegt: true),
+    Bleibt('sonnenmaske', 'griff:gang.haken', gross: 13, dx: 0.2),
+    Bleibt('sprachrohr', 'griff:laterne.rufen', wo: (20.4, 28.3), z: 0, gross: 15, liegt: true, dreh: 0.4),
+  ],
 };

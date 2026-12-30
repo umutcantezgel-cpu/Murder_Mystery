@@ -707,7 +707,7 @@ def handgriff(d, b, felder, kapitel):
         if t.typ in ('anfang', 'klemmt', 'gefunden', 'ganz', 'fach') and szene['handgriff'] == 'buecherwand':
             # `+fach` mit `# Schild`, darin je Buch ein `++band` (das gesuchte `++band gesucht=0`) mit `# Titel` und darunter, was man denkt, wenn man es herauszieht
             if t.typ == 'fach':
-                szene.setdefault('faecher', []).append({'name': titel(t), 'baende': [{'titel': titel(u)} | ({'text': zusammen(d, z)} if (z := u.worte_text('')) else {}) | {k: int(v) for k, v in u.werte.items()} for u in t.kinder]})
+                szene.setdefault('faecher', []).append({'name': titel(t), 'baende': [{'titel': titel(u)} | ({'text': zusammen(d, z)} if (z := u.worte_text('')) else {}) | {k: v if k == 'bild' else int(v) for k, v in u.werte.items()} for u in t.kinder]})
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue

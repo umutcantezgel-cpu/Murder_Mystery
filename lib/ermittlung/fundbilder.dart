@@ -498,6 +498,19 @@ const _kennungen = {
   'lt_loewe_fort': 'loewensockel',
   'lt_umhang': 'umhangstange',
   'lt_sonne': 'sonnenmaske',
+  'lt_buch_fort': 'brusttasche',
+  'lt_zwei_glaeser': 'saftglaeser',
+  'lt_goldschuhe': 'goldschuhe',
+  'lt_striche': 'stundenkerze stundenstumpf',
+  'lt_wachs_fort': 'stundenstumpf',
+  'lt_loewe_regal': 'silberloewe',
+  'lt_alter_platz': 'brettflecken',
+  'lt_tatzen': 'tatzenpuder',
+  'lt_tau': 'tauende',
+  'lt_riegel': 'eisenriegel',
+  'lt_sonne_nass': 'sonneninnen',
+  'lt_goldspur': 'goldspur',
+  'lt_halbmonde': 'halbmonde',
 };
 
 final _ziffern = RegExp(r'\d+$');

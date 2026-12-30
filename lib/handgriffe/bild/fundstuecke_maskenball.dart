@@ -936,4 +936,308 @@ final Map<String, Fundstueck> _maskenball = {
       s.metall(kreisPfad(Offset(x, -4.4), 0.36), _messing, h: 0.1);
     }
   }),
+  // Ein Tablett mit zwei Gläsern: eines leer getrunken, eines voll bis zum Rand.
+  'saftglaeser': Fundstueck(20, 15, (s) {
+    s
+      ..metall(ovalPfad(const Offset(0, 3.6), 19.4, 7), const Color(0xFFC9CDD2), h: 0.9)
+      ..metall(ovalPfad(const Offset(0, 3.4), 16.6, 5.4), const Color(0xFFDDE1E4), h: 0);
+    for (final (x, voll) in const [(-4.4, false), (4.2, true)]) {
+      final glas = Path()
+        ..moveTo(x - 2.7, -6.2)
+        ..lineTo(x - 2.1, 3.6)
+        ..quadraticBezierTo(x, 4.8, x + 2.1, 3.6)
+        ..lineTo(x + 2.7, -6.2)
+        ..close();
+      s
+        ..hauch(Offset(x + 0.8, 4.4), 2.6, const Color(0x55000000))
+        ..koerper(glas, const Color(0x55DCEAF0), h: 0.3, glanz: 0.5, tief: 0.1);
+      if (voll) {
+        s.koerper(
+          Path()
+            ..moveTo(x - 2.6, -5.5)
+            ..lineTo(x - 2, 3.3)
+            ..quadraticBezierTo(x, 4.4, x + 2, 3.3)
+            ..lineTo(x + 2.6, -5.5)
+            ..close(),
+          const Color(0xFFF29A26),
+          h: 0,
+          glanz: 0.36,
+          tief: 0.2,
+        );
+        s
+          ..koerper(ovalPfad(Offset(x, -5.6), 5.2, 1.3), const Color(0xFFFFC257), h: 0, glanz: 0.2)
+          ..kreis(Offset(x - 0.8, -5.7), 0.26, const Color(0xCCFFF0C0))
+          ..kreis(Offset(x + 0.9, -5.4), 0.2, const Color(0xCCFFF0C0));
+      } else {
+        // Der letzte Schluck und ein Stückchen Orange auf dem Boden.
+        s
+          ..koerper(ovalPfad(Offset(x, 3.4), 3.6, 1.1), const Color(0xFFE99322), h: 0, glanz: 0.2)
+          ..koerper(ovalPfad(Offset(x + 0.4, 2.9), 1.5, 0.9), const Color(0xFFFFB03A), h: 0.1)
+          ..strich(Offset(x - 2.2, -4.2), Offset(x - 2, -1), const Color(0x77F2A63A), 0.5);
+      }
+      s
+        ..linie(ovalPfad(Offset(x, -6.2), 5.4, 1.4), const Color(0xEEFFFFFF), 0.24)
+        ..strich(Offset(x - 1.8, -4.6), Offset(x - 1.4, 2), const Color(0xAAFFFFFF), 0.42)
+        ..strich(Offset(x + 1.9, -4.4), Offset(x + 1.6, 0), const Color(0x66FFFFFF), 0.22);
+    }
+  }),
+  // Eine rote Livree mit Tressen und Messingknöpfen, die Ärmel hängen leer herab.
+  'livree': Fundstueck(17, 21, (s) {
+    const rot = Color(0xFF8E2C34);
+    for (final v in const [-1.0, 1.0]) {
+      final arm = Path()
+        ..moveTo(v * 3.6, -8.2)
+        ..quadraticBezierTo(v * 6.6, -7.6, v * 7, -4)
+        ..lineTo(v * 7.8, 5.2)
+        ..lineTo(v * 4.9, 5.6)
+        ..lineTo(v * 4.2, -2.4)
+        ..close();
+      s
+        ..koerper(arm, ton(rot, -0.12), h: 0.6, glanz: 0.2)
+        ..koerper(vieleck([Offset(v * 7.6, 3), Offset(v * 7.9, 5.6), Offset(v * 4.8, 6), Offset(v * 4.6, 3.4)]), const Color(0xFFE9DDC4), h: 0.2)
+        ..strich(Offset(v * 7.55, 3.1), Offset(v * 4.65, 3.5), const Color(0xFFD8B24E), 0.34);
+    }
+    s.koerper(
+      Path()
+        ..moveTo(-3.8, -8.4)
+        ..quadraticBezierTo(0, -7.2, 3.8, -8.4)
+        ..quadraticBezierTo(4.8, -2, 4, 1.6)
+        ..lineTo(5.6, 9.4)
+        ..quadraticBezierTo(0, 10.4, -5.6, 9.4)
+        ..lineTo(-4, 1.6)
+        ..quadraticBezierTo(-4.8, -2, -3.8, -8.4)
+        ..close(),
+      rot,
+      h: 0.9,
+      glanz: 0.24,
+      tief: 0.24,
+    );
+    s
+      ..koerper(vieleck(const [Offset(-1.5, -7.8), Offset(1.5, -7.8), Offset(0.8, 1.4), Offset(-0.8, 1.4)]), const Color(0xFFE9DDC4), h: 0.1)
+      ..strich(const Offset(0, 1.6), const Offset(0, 9.8), const Color(0x99300A10), 0.34);
+    for (final v in const [-1.0, 1.0]) {
+      s.linie(Path()..moveTo(v * 1.7, -7.8)..lineTo(v * 1, 1.6)..quadraticBezierTo(v * 1.8, 6, v * 2.4, 9.6), const Color(0xFFD8B24E), 0.4);
+      for (var i = 0; i < 4; i++) {
+        s.metall(kreisPfad(Offset(v * (2.2 - i * 0.12), -6 + i * 2.1), 0.42), _messing, h: 0.2);
+      }
+      s
+        ..koerper(vieleck([Offset(v * 1.9, 4), Offset(v * 4.3, 3.6), Offset(v * 4.5, 5), Offset(v * 2.1, 5.4)]), ton(rot, -0.18), h: 0.2)
+        ..strich(Offset(v * 1.9, 4), Offset(v * 4.3, 3.6), const Color(0xFFD8B24E), 0.26);
+    }
+    s.metall(Path()..addOval(Rect.fromCircle(center: const Offset(0, -9.2), radius: 0.9))..addOval(Rect.fromCircle(center: const Offset(0, -9.2), radius: 0.5))..fillType = PathFillType.evenOdd, _messing, h: 0.2);
+  }),
+  // Dieselbe Kerze, umgefallen und aus. Oben fehlt am Rand ein Stück.
+  'stundenstumpf': Fundstueck(19, 9, (s) {
+    const wachs = Color(0xFFF0E4C6);
+    final p = Path()
+      ..moveTo(-8.6, -2.6)
+      ..lineTo(5.6, -2.6)
+      ..quadraticBezierTo(6.4, -2.4, 6.5, -1.6)
+      ..lineTo(5.2, -1)
+      ..lineTo(5.5, 0.2)
+      ..lineTo(7, 0.5)
+      ..quadraticBezierTo(7.2, 2.2, 6.2, 2.7)
+      ..lineTo(-8.6, 2.7)
+      ..quadraticBezierTo(-9.6, 0, -8.6, -2.6)
+      ..close();
+    s.koerper(p, wachs, h: 1, glanz: 0.4, tief: 0.26);
+    for (var i = 0; i < 24; i++) {
+      final x = -7.8 + i * 0.56, rot = i % 6 == 0;
+      s.linie(Path()..moveTo(x, -2)..quadraticBezierTo(x - 0.34, -0.8, x - 0.3, rot ? 1.4 : 0), rot ? const Color(0xFFB02A22) : const Color(0xCC4C3A26), rot ? 0.24 : 0.15);
+    }
+    // Die Bruchstelle ist heller als der Rand, und der Docht ist kurz und schwarz.
+    s
+      ..koerper(vieleck(const [Offset(6.5, -1.6), Offset(5.2, -1), Offset(5.5, 0.2), Offset(7, 0.5), Offset(6.2, -0.4)]), const Color(0xFFFFF8E4), h: 0, kante: 0.2)
+      ..strang(Path()..moveTo(6.2, 1)..quadraticBezierTo(7.6, 0.9, 8.4, 1.6), const Color(0xFF241C16), 0.36, h: 0.2)
+      ..koerper(ovalPfad(const Offset(7.6, 3), 2.6, 1), wachs, h: 0.2, glanz: 0.4)
+      ..koerper(ovalPfad(const Offset(9, 3.5), 0.9, 0.5), wachs, h: 0.1);
+  }),
+  // Eine gepuderte Perücke, und im Puder vier kleine Tatzen.
+  'tatzenpuder': Fundstueck(18, 15, (s) {
+    const puder = Color(0xFFECE8E2);
+    for (final v in const [-1.0, 1.0]) {
+      for (var i = 0; i < 3; i++) {
+        s
+          ..koerper(eckPfad(Offset(v * 7, -0.6 + i * 2.5), 3.8, 2.2, 1.1), ton(puder, -0.04 - i * 0.03), h: 0.5, glanz: 0.2)
+          ..linie(ovalPfad(Offset(v * 7.8, -0.6 + i * 2.5), 1.1, 1.3), const Color(0x778C857C), 0.2);
+      }
+    }
+    s.koerper(
+      Path()
+        ..moveTo(-6.4, 6)
+        ..cubicTo(-8.4, -1, -5.8, -7, 0, -7)
+        ..cubicTo(5.8, -7, 8.4, -1, 6.4, 6)
+        ..quadraticBezierTo(0, 4, -6.4, 6)
+        ..close(),
+      puder,
+      h: 0.9,
+      glanz: 0.16,
+      tief: 0.16,
+    );
+    for (final x in const [-4.6, -3.2, 3.4, 4.8]) {
+      s.linie(Path()..moveTo(x, 4.4)..quadraticBezierTo(x * 1.1, -1, x * 0.62, -5), const Color(0x44857D74), 0.2);
+    }
+    s.koernung(ovalPfad(const Offset(0, -1), 11, 9), 220, const Color(0xBBFFFFFF), const Color(0x33908880), r: 0.15);
+    for (final (x, y) in const [(-1.8, -3.4), (1.9, -3.5), (-2.1, 0.5), (2.1, 0.4)]) {
+      s.kreis(Offset(x, y + 0.3), 0.92, const Color(0xBB948C84));
+      for (final (a, b) in const [(-0.95, -0.7), (-0.32, -1.1), (0.36, -1.1), (0.98, -0.7)]) {
+        s.kreis(Offset(x + a, y + b), 0.34, const Color(0xBB948C84));
+      }
+    }
+  }),
+  // Das Ende eines gerissenen Taus: ein ordentlicher Knoten, dahinter nur noch Fransen.
+  'tauende': Fundstueck(20, 10, (s) {
+    const hanf = Color(0xFFB59A66);
+    s
+      ..koerper(eckPfad(const Offset(-7.4, 0), 4.6, 9.4, 0.5), const Color(0xFFE8E0D0), h: 0.9, glanz: 0.3, tief: 0.3)
+      ..koerper(vieleck(const [Offset(-9.7, -3.4), Offset(-5.1, -4.6), Offset(-5.1, -2.2), Offset(-9.7, -1)]), const Color(0xFFB23A3A), h: 0)
+      ..koerper(vieleck(const [Offset(-9.7, 2.6), Offset(-5.1, 1.4), Offset(-5.1, 3.8), Offset(-9.7, 4.7)]), const Color(0xFFB23A3A), h: 0);
+    void seil(Path p) {
+      s.strang(p, hanf, 1.5, h: 0.6);
+      for (final m in p.computeMetrics()) {
+        for (var d = 0.4; d < m.length; d += 0.9) {
+          final t = m.getTangentForOffset(d);
+          if (t == null) continue;
+          final n = Offset(-t.vector.dy, t.vector.dx);
+          s.strich(t.position - n * 0.56 - t.vector * 0.3, t.position + n * 0.56 + t.vector * 0.3, const Color(0x88604A26), 0.18);
+        }
+      }
+    }
+
+    seil(Path()..moveTo(-9.8, -0.7)..quadraticBezierTo(-7, 0.2, -4.6, -0.5));
+    seil(Path()..moveTo(-9.8, 0.9)..quadraticBezierTo(-7, 1.8, -4.4, 0.9));
+    seil(Path()..moveTo(-4.8, -1.5)..quadraticBezierTo(-2.6, -0.2, -4.6, 1.8));
+    seil(Path()..moveTo(-3.9, 0.2)..cubicTo(-1, 0.4, 0.4, 2.4, 3, 1.6)..quadraticBezierTo(4.6, 1.1, 5.8, 0.4));
+    for (var i = 0; i < 13; i++) {
+      final w = -0.62 + i * 0.1, l = 2.2 + s.z.zwischen(0, 1.8);
+      s.linie(
+        Path()
+          ..moveTo(5.5, 0.5 + (i - 6) * 0.08)
+          ..quadraticBezierTo(5.5 + l * 0.6, 0.3 + w * l * 0.4, 5.6 + l, 0.4 + w * l * 1.1),
+        ton(hanf, i.isEven ? 0.16 : -0.12),
+        0.2,
+      );
+    }
+  }),
+  // Halbmonde im Wachs des Parketts: ein Absatz mit Eisen, im Kreis linksherum.
+  'halbmonde': Fundstueck(20, 14, (s) {
+    s.koerper(eckPfad(Offset.zero, 19.6, 13.6, 0.4), const Color(0xFFB07E48), h: 0.3, glanz: 0.14, tief: 0.16);
+    s.c.save();
+    s.c.clipPath(eckPfad(Offset.zero, 19.6, 13.6, 0.4));
+    for (var i = -6; i < 7; i++) {
+      final x = i * 2.8;
+      s
+        ..strich(Offset(x - 7, 7), Offset(x + 7, -7), const Color(0x553A2008), 0.2)
+        ..strich(Offset(x + 7, 7), Offset(x - 7, -7), const Color(0x333A2008), 0.16);
+    }
+    s.hauch(const Offset(-6.4, 3.6), 9, const Color(0x55FFE2A0));
+    for (var i = 0; i < 9; i++) {
+      final w = 0.35 - i * 0.5;
+      final o = Offset(6.6 * math.cos(w), 4.4 * math.sin(w) + 0.6) * 1.0;
+      final seite = i.isEven ? 0.5 : -0.5;
+      s.c.save();
+      s.c.translate(o.dx * (1 + seite * 0.12), o.dy * (1 + seite * 0.12));
+      s.c.rotate(w - math.pi / 2);
+      final mond = Path()
+        ..moveTo(-0.95, -0.3)
+        ..quadraticBezierTo(-0.9, 1.1, 0, 1.1)
+        ..quadraticBezierTo(0.9, 1.1, 0.95, -0.3)
+        ..quadraticBezierTo(0.6, 0.56, 0, 0.56)
+        ..quadraticBezierTo(-0.6, 0.56, -0.95, -0.3)
+        ..close();
+      s.c.drawPath(mond, Paint()..color = const Color(0xDD4A2A0C));
+      s.c.drawPath(mond.shift(const Offset(0, 0.18)), Paint()..color = const Color(0x55FFF0C8));
+      s.c.restore();
+    }
+    s.c.restore();
+  }),
+  // Eine leere Brusttasche in violetter Seide. Die Beule darin ist viereckig geblieben.
+  'brusttasche': Fundstueck(16, 16, (s) {
+    const seide = Color(0xFF5B3A86);
+    s.koerper(
+      Path()
+        ..moveTo(-7, -7.6)
+        ..quadraticBezierTo(0, -7, 7.2, -7.8)
+        ..quadraticBezierTo(6.6, 0, 7.6, 7.4)
+        ..quadraticBezierTo(0, 8.2, -7.6, 7.2)
+        ..quadraticBezierTo(-6.6, 0, -7, -7.6)
+        ..close(),
+      seide,
+      h: 0.7,
+      glanz: 0.34,
+      tief: 0.24,
+    );
+    for (final x in const [-5.4, 5.6]) {
+      s.linie(Path()..moveTo(x, -7)..quadraticBezierTo(x * 0.92, 0, x * 1.04, 7), const Color(0x44FFFFFF), 0.24);
+    }
+    // Die Tasche steht offen, innen ist nur Futter.
+    s
+      ..koerper(eckPfad(const Offset(0, 1.6), 9.6, 9, 0.8), ton(seide, 0.06), h: 0.5, glanz: 0.3, tief: 0.2)
+      ..koerper(ovalPfad(const Offset(0, -2.8), 8.8, 2.4), const Color(0xFF231232), h: 0, tief: 0.4)
+      ..koerper(eckPfad(const Offset(0, 1.9), 5.4, 5.8, 0.4), ton(seide, 0.12), h: 0.5, glanz: 0.36, tief: 0.24)
+      ..strich(const Offset(-2.5, -0.8), const Offset(-2.5, 4.6), const Color(0x55FFFFFF), 0.2)
+      ..strich(const Offset(2.6, -0.8), const Offset(2.6, 4.6), const Color(0x66140A22), 0.3);
+    for (var i = 0; i < 12; i++) {
+      s.strich(Offset(-4.5 + i * 0.78, 5.7), Offset(-4.1 + i * 0.78, 5.7), const Color(0xFFE2C66A), 0.18);
+    }
+    s
+      ..linie(Path()..moveTo(-4.8, -3.2)..quadraticBezierTo(0, -4.6, 4.8, -3.2), const Color(0xFFE2C66A), 0.34)
+      ..metall(kreisPfad(const Offset(5.9, -4), 0.8), _messing, h: 0.3)
+      ..metall(kreisPfad(const Offset(5.9, 2.4), 0.8), _messing, h: 0.3);
+  }),
+  // Ein Regalbrett mit vier alten, hellen Flecken. Hier hat lange etwas gestanden.
+  'brettflecken': Fundstueck(20, 10, (s) {
+    const holz = Color(0xFF6E4526);
+    s
+      ..koerper(vieleck(const [Offset(-9.6, -3.6), Offset(9.6, -3.6), Offset(9.6, 2.6), Offset(-9.6, 2.6)]), holz, h: 0.8, glanz: 0.12, tief: 0.2)
+      ..koerper(vieleck(const [Offset(-9.6, 2.6), Offset(9.6, 2.6), Offset(9.6, 4.4), Offset(-9.6, 4.4)]), ton(holz, -0.2), h: 0.2);
+    for (var i = 0; i < 6; i++) {
+      final y = -3 + i * 0.96;
+      s.linie(Path()..moveTo(-9.4, y)..cubicTo(-4, y + 0.4, 2, y - 0.4, 9.4, y + 0.1), const Color(0x442A1408), 0.16);
+    }
+    s.koernung(eckPfad(const Offset(0, -0.5), 18.6, 5.6, 0.2), 300, const Color(0x88D8CCB8), const Color(0x33000000), r: 0.14);
+    for (final (x, y) in const [(-3.8, -1.9), (3.4, -2.0), (-4.4, 1.0), (4.0, 0.9)]) {
+      s
+        ..koerper(ovalPfad(Offset(x, y), 2.4, 1.3), const Color(0xFFD9B686), h: 0, kante: 0.1)
+        ..kreis(Offset(x - 0.9, y - 0.75), 0.3, const Color(0xFFD9B686))
+        ..kreis(Offset(x, y - 0.95), 0.32, const Color(0xFFD9B686))
+        ..kreis(Offset(x + 0.9, y - 0.75), 0.3, const Color(0xFFD9B686));
+    }
+  }),
+  // Zwei winzige goldene Tanzschuhe, an einem hängt ein Zettel.
+  'goldschuhe': Fundstueck(18, 13, (s) {
+    const gold = Color(0xFFE0B247);
+    void schuh(Offset o, double d) {
+      s.c.save();
+      s.c.translate(o.dx, o.dy);
+      s.c.rotate(d);
+      s.koerper(Path()..moveTo(-6.4, 0.4)..lineTo(-4.4, 1)..lineTo(-4.7, 3.4)..lineTo(-6.6, 3.4)..close(), ton(gold, -0.34), h: 0.5);
+      s.koerper(
+        Path()
+          ..moveTo(-6.6, -3)
+          ..cubicTo(-4, -1.8, -1.6, -1, 0.4, -2.4)
+          ..cubicTo(2.4, -1.2, 5.4, 0.2, 5.6, 2)
+          ..quadraticBezierTo(5.4, 3.3, 3.4, 3.3)
+          ..cubicTo(0.6, 3.3, -2, 1.4, -6.2, 1.4)
+          ..quadraticBezierTo(-7, -1, -6.6, -3)
+          ..close(),
+        gold,
+        h: 0.8,
+        glanz: 0.5,
+      );
+      s
+        ..koerper(Path()..moveTo(-6.2, -2.7)..cubicTo(-4, -1.2, -1.6, -0.5, 0.2, -2)..cubicTo(-1.2, 0, -4.6, 0.1, -6.2, -2.7)..close(), const Color(0xFF7A2E3A), h: 0)
+        ..kreis(const Offset(1, -1.3), 0.9, const Color(0xFFB03246))
+        ..kreis(const Offset(1, -1.3), 0.4, const Color(0xFFF6DE9A))
+        ..hauch(const Offset(3.4, 0.6), 1.1, const Color(0x88FFFFFF));
+      s.c.restore();
+    }
+
+    schuh(const Offset(-1.6, -2.4), -0.06);
+    schuh(const Offset(1.8, 2.2), 0.1);
+    s
+      ..linie(Path()..moveTo(-4.6, 0.4)..quadraticBezierTo(-6.4, 3, -5.8, 4), const Color(0xFFB03246), 0.24)
+      ..papier(vieleck(const [Offset(-8.6, 3.4), Offset(-3.2, 4), Offset(-3.6, 6.4), Offset(-8.8, 5.8)]), const Color(0xFFF4EAD2), h: 0.3, fasern: 4);
+    _zeile(s, -8, -4, 5, const Color(0xCC3A2A1A), 0.14);
+  }),
 };
