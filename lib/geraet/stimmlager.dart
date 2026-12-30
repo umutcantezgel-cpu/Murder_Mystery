@@ -21,7 +21,7 @@ typedef StimmHolen = Future<Uint8List?> Function(Uri adresse);
 
 /// Stimmen, die Handys und Tablets erst beim Spielen laden.
 ///
-/// Die Kapitel der langen Geschichte, die letzten vier Akten, die Tagesfälle und alles
+/// Die Kapitel der langen Geschichte, vier der Akten, die Tagesfälle und alles
 /// Englische sind zu groß für die App. In `pubspec.yaml` stehen ihre Ordner deshalb mit
 /// `platforms: [web, windows, linux, macos]`: PC und Web bringen sie mit, Handys
 /// holen dieselben Dateien einzeln von der Web-Fassung und behalten sie. Welche

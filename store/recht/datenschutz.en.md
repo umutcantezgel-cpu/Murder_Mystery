@@ -33,7 +33,7 @@ If you move your progress to another device with a code (“Transfer progress”
 The host stores an online evening in progress on their own device so that it can continue after a lost connection. Guests' devices remember which room they are in. When you investigate a chapter together, each device keeps your shared progress and the group code so that you can continue later.
 
 ## Voices downloaded later
-Mordakte has more voice recordings than fit into the app for phones and tablets. When you open a chapter, one of the newer cases or the case of the day, the app downloads its recordings from the internet and keeps them on your device. With a chapter, it also downloads those of the next one.
+Mordakte has more voice recordings than fit into the app for phones and tablets. When you open a chapter, the evening of a case or the case of the day, the app downloads any recordings still missing from the internet and keeps them on your device. With a chapter, it also downloads those of the next one.
 
 - **What is transferred:** the provider that stores the recordings ({{stimmenhoster}}) processes your device's IP address, the time and the name of the file in order to deliver it. Your name, your moves and your progress are not sent.
 - **Legal basis:** Art. 6(1)(b) GDPR, because the recordings are part of the game.

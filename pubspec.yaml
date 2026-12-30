@@ -60,17 +60,17 @@ flutter:
     - assets/klang/stimme/schlosskeller/
     - assets/klang/stimme/gewoelbe/
     - assets/klang/stimme/ravensmoor/
-    - assets/klang/stimme/nachtexpress/
     - assets/klang/stimme/blue_palm/
+    - assets/klang/stimme/zartbitter/
     # Ab hier holen Handys die Stimmen erst beim Öffnen: Sonst wäre die App größer als 200 MB, und beide Stores fragen dann
     # bei mobilen Daten nach.
+    - path: assets/klang/stimme/nachtexpress/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/zartbitter/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/tagesfall/
       platforms: [web, windows, linux, macos]
