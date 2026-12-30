@@ -148,7 +148,7 @@ class _ZwergenregalState extends HandgriffZustand<Zwergenregal> {
     if (z.haengt) return melde(z.schild);
     if (_spiel.haenge(i)) {
       Haptics.medium();
-      Klang.instanz.spiele('regung_geschirr', laut: 0.7);
+      Klang.instanz.spiele('hand_zwerg', laut: 0.9);
       melde(z.gut.isEmpty ? null : z.gut);
       if (_spiel.geschafft) {
         ruheTasten();
@@ -156,7 +156,7 @@ class _ZwergenregalState extends HandgriffZustand<Zwergenregal> {
       }
     } else {
       Haptics.light();
-      Klang.instanz.spiele('stock', laut: 0.6);
+      Klang.instanz.spiele('hand_zwerg', laut: 0.6, tonhoehe: 0.78);
       melde(_falsch.isEmpty ? L.of(context).handgriff_zwerge_falsch : _falsch[(_spiel.daneben - 1) % _falsch.length]);
     }
   }

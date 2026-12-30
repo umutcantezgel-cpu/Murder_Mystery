@@ -1177,6 +1177,12 @@ class _KapitelMusikState extends State<KapitelMusik> {
   void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
 
   void _stellen() {
+    _klangbild();
+    // Was zu keinem Fall gehört, gehört zur großen Geschichte.
+    Klang.instanz.farbe = Klang.hatFarbe(widget.akte) ? widget.akte : 'geschichte';
+  }
+
+  void _klangbild() {
     if (widget.saal case final saal? when widget.szene == Kapitelszene.verhoer) {
       Musikregie.instanz.kapitel(_offen, gerichtKlang(saal, widget.druck.clamp(0.0, 1.0)));
       return _puls(null);

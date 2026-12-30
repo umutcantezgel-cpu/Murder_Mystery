@@ -154,8 +154,7 @@ class _KleiderstangeState extends HandgriffZustand<Kleiderstange> {
         if (h.boden) {
           _klinge('zettel', 0.4, 1.1);
         } else {
-          _klinge('regung_glas', 0.16, 1.5 + 0.06 * (h.nr % 4));
-          _klinge('hand_kiste', 0.22, 1.7, 40);
+          _klinge('hand_buegel', 0.65, 0.94 + 0.04 * (h.nr % 4));
         }
         melde(null);
         Vorleser.lies(context, h.text, wer: _wer);
@@ -167,7 +166,7 @@ class _KleiderstangeState extends HandgriffZustand<Kleiderstange> {
         Klang.instanz.taste(67 + s.erledigt * 2, art: 'klavier', laut: 0.3);
       case Stangending.falsch || Stangending.voll:
         Haptics.light();
-        _klinge('regung_glas', 0.3, 0.8);
+        _klinge('hand_buegel', 0.7, 0.8);
         melde(was == Stangending.voll ? l.handgriff_stange_voll : l.handgriff_stange_falsch);
       case Stangending.gefunden:
         ruheTasten();

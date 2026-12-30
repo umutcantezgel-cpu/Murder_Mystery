@@ -32,6 +32,8 @@ part 'tisch.dart';
 part 'unruh.dart';
 part 'vogelfrei.dart';
 part 'nachtwerk.dart';
+part 'fallzeichen.dart';
+part 'handarbeit.dart';
 
 /// Fassung [v] (ab 1) des Geräuschs [name], auf seinen Pegel gebracht. Alles
 /// sind kleine physikalische Modelle: ein Anstoß (Rauschen, Klick) trifft auf
@@ -101,6 +103,8 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._unruh,
   ..._hand,
   ..._nachtwerk,
+  ..._fallzeichen,
+  ..._handarbeit,
 };
 
 typedef _Moden = List<(double f, double a, double t60)>;

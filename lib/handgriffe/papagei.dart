@@ -147,7 +147,7 @@ class _PapageiState extends HandgriffZustand<Papagei> {
         if ((p - t.schale).distance < 6.2) {
           if (_wurf != null) return;
           Haptics.selection();
-          _klinge('stiftsitz', 0.35, 1.5);
+          _klinge('hand_streichholzbein', 0.8, 0.8);
           setState(() => _zucker = p);
           return;
         }
@@ -251,10 +251,9 @@ class _PapageiState extends HandgriffZustand<Papagei> {
       case Papasagt.zucker:
         Haptics.light();
         _kaut = 0.9;
-        _klinge('stiftfall', 0.4, 1.7);
-        _klinge('stiftfall', 0.3, 1.9, 180);
+        _klinge('hand_zucker', 0.8);
         _flattert = 1;
-        _klinge('hand_feder', 0.45, 1, 120);
+        _klinge('hand_fluegel', 0.6, 1, 620);
       case Papasagt.wort:
         // Jede Stimme hat ihre Tonlage, er selbst kräht.
         final v = feder!.stimme;

@@ -219,7 +219,7 @@ class _AnschraubenState extends HandgriffZustand<Anschrauben> {
             ..stecke(i, _hoere, hinein: true);
         } else if (s.orte[i].steckt && _hoch[i] < 0.4) {
           s.stecke(i, _hoere, hinein: false);
-          _klinge('schalter', 0.35, 0.8);
+          _klinge('hand_steckerraus', 0.6);
         }
         return;
       }
@@ -233,7 +233,7 @@ class _AnschraubenState extends HandgriffZustand<Anschrauben> {
 
   void _steckeUm(int i) {
     final o = _spiel.orte[i];
-    if (o.steckt) _klinge('schalter', 0.35, 0.8);
+    if (o.steckt) _klinge('hand_steckerraus', 0.6);
     _spiel.stecke(i, _hoere);
   }
 
@@ -268,7 +268,7 @@ class _AnschraubenState extends HandgriffZustand<Anschrauben> {
         melde(ort!.fest && ort.schild != null ? _spiel.schilder[ort.schild!].gut : ort.text);
       case Schraubsagt.hoert:
         Haptics.light();
-        _klinge('schalter', 0.5);
+        _klinge('hand_steckerrein', 0.7);
         for (final (i, n) in ort!.klang.split(',').where((n) => n.isNotEmpty).indexed) {
           _klinge(n, 0.5, 1, 260 + 420 * i);
         }
