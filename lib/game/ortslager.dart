@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../stil/schonung.dart';
+import 'scene/bildspeicher.dart';
 import 'scene/static_scene.dart';
 
 /// Hebt den zuletzt gezeigten Ort auf, solange ein Abend läuft: Vorgeschichte, Runde und Rückblende
@@ -53,6 +54,11 @@ abstract final class Ortslager {
         // Nie zwei Orte zugleich im Speicher.
         _ort?.dispose();
         _ort = null;
+      }
+      if (Schonung.an) {
+        // Was der Browser dabei wegwirft, entsteht bei der Rückkehr wieder Schritt für Schritt statt auf einmal.
+        final alles = Bildspeicher.raeume(behalte: _ort == null ? 1 / 3 : 2 / 3);
+        if (!alles) _ort?.gezeichnet.clear();
       }
       ort = bauen();
     }
