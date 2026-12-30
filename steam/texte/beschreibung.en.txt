@@ -34,12 +34,12 @@ Everything you know hangs on your case wall. Connect two finds that belong toget
 
 [h2]A murder mystery night for 1 to 20 people[/h2]
 [img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
-Every case is also an evening for the whole group. You play the guests, one of you did it, and it has to come out before morning. In most cases the culprit changes from evening to evening.
+Every case is also an evening for the whole group. You play the guests, one of you did it, and it has to come out before morning. It is usually someone new each evening.
 [list]
-[*][b]Solo:[/b] you investigate and bots play the guests.
+[*][b]Solo:[/b] walk the house, listen in on the guests, name the culprit. Bots play along.
 [*][b]One device:[/b] everyone reads their role in secret and passes it on.
-[*][b]Everyone on their own device:[/b] put the PC on your TV, let everyone scan the QR code and play along in their phone's browser. Only one person needs the game. Friends further away join with the room code.
-[*][b]On paper:[/b] print any case and play it at the table without a screen, from 6 people up. The Castle Cellar also comes as a parlour game for up to 20.
+[*][b]Everyone on their own device:[/b] put the PC on your TV, let everyone scan the QR code and play along in their phone's browser. Only one person needs the game. Far-away friends use the room code.
+[*][b]On paper:[/b] print any case and play without a screen, from 6 people up. The Castle Cellar also comes as a parlour game for up to 20.
 [/list]
 
 [h2]A whole games night[/h2]
