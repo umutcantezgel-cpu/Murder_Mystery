@@ -16,7 +16,7 @@ class AnkunftEsTickt extends Ankunftsbild {
   static const _teller = 0, _tickt = 1, _uhr = 2;
 
   @override
-  List<String> get atmo => const ['atmo_salon', 'atmo_schnee', 'atmo_uhren'];
+  List<String> get atmo => const ['atmo_salon', 'atmo_schnee', 'atmo_schneezug'];
 
   @override
   late final List<Augenblick> ablauf = [

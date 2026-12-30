@@ -18,7 +18,7 @@ class AnkunftSchlafanzuege extends Ankunftsbild {
   static const _alle = 0, _uhr = 1, _brot = 2, _herd = 3;
 
   @override
-  List<String> get atmo => const ['atmo_salon', 'atmo_uhren', 'atmo_salon', 'atmo_kamin'];
+  List<String> get atmo => const ['atmo_salon', 'atmo_schneezug', 'atmo_salon', 'atmo_schneezug'];
 
   @override
   late final List<Augenblick> ablauf = [
