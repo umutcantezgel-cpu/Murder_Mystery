@@ -8900,5 +8900,16 @@
   "ankunft_g24_abzaehlen": "Count them",
   "ankunft_g24_finden": "Count again",
   "ankunft_g24_los": "Set off",
-  "ankunft_g24_gruss": "Greetings from Brückenstraße"
+  "ankunft_g24_gruss": "Greetings from Brückenstraße",
+  "ankunft_zb_hoeren": "Listen",
+  "ankunft_zb_dong": "Dong!",
+  "ankunft_zb_schublade": "Pull out a drawer",
+  "ankunft_zb_hm": "Hm.",
+  "ankunft_zb_huepfen": "Jump for joy",
+  "ankunft_zb_gewonnen": "I won!",
+  "ankunft_zb_schreiben": "Answer",
+  "ankunft_zb_atmen": "Breathe in deeply",
+  "ankunft_zb_tasche": "Search your pockets",
+  "ankunft_zb_notizbuch": "No notebook.",
+  "ankunft_zb_gruessgott": "Good day to you!"
 }

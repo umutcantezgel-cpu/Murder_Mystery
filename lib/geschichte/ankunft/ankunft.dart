@@ -45,6 +45,7 @@ import 'schlosskeller.dart';
 import 'sendeschluss.dart';
 import 'siegel.dart';
 import 'stand.dart';
+import 'zartbitter.dart';
 
 /// Die Ankunft in einem Fall, zum Selberspielen: Sie erzählt genau den Vorspann des ersten Kapitels, mit denselben Sätzen
 /// und derselben Stimme, aber man ist dabei. Danach beginnt das Kapitel ohne ihn.
@@ -69,6 +70,7 @@ class Ankunft extends StatefulWidget {
     'gewoelbe_01': AnkunftGewoelbe.new,
     'sendeschluss_01': AnkunftSendeschluss.new,
     'abendfrieden_01': AnkunftAbendfrieden.new,
+    'zartbitter_01': AnkunftMandelbruck.new,
     'geschichte_02': AnkunftVorzimmer.new,
     'geschichte_03': AnkunftDreiSchloesser.new,
     'geschichte_04': AnkunftKeinerGefragt.new,

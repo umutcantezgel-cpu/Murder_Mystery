@@ -26258,4 +26258,37 @@ class LEn extends L {
 
   @override
   String get ankunft_g24_gruss => 'Greetings from Brückenstraße';
+
+  @override
+  String get ankunft_zb_hoeren => 'Listen';
+
+  @override
+  String get ankunft_zb_dong => 'Dong!';
+
+  @override
+  String get ankunft_zb_schublade => 'Pull out a drawer';
+
+  @override
+  String get ankunft_zb_hm => 'Hm.';
+
+  @override
+  String get ankunft_zb_huepfen => 'Jump for joy';
+
+  @override
+  String get ankunft_zb_gewonnen => 'I won!';
+
+  @override
+  String get ankunft_zb_schreiben => 'Answer';
+
+  @override
+  String get ankunft_zb_atmen => 'Breathe in deeply';
+
+  @override
+  String get ankunft_zb_tasche => 'Search your pockets';
+
+  @override
+  String get ankunft_zb_notizbuch => 'No notebook.';
+
+  @override
+  String get ankunft_zb_gruessgott => 'Good day to you!';
 }

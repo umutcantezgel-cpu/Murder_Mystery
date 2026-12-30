@@ -16694,5 +16694,16 @@
   "ankunft_g24_abzaehlen": "Abzählen",
   "ankunft_g24_finden": "Nachzählen",
   "ankunft_g24_los": "Losgehen",
-  "ankunft_g24_gruss": "Grüße aus der Brückenstraße"
+  "ankunft_g24_gruss": "Grüße aus der Brückenstraße",
+  "ankunft_zb_hoeren": "Hinhören",
+  "ankunft_zb_dong": "Dong!",
+  "ankunft_zb_schublade": "Schublade aufziehen",
+  "ankunft_zb_hm": "Hm.",
+  "ankunft_zb_huepfen": "Hüpfen",
+  "ankunft_zb_gewonnen": "Gewonnen!",
+  "ankunft_zb_schreiben": "Antworten",
+  "ankunft_zb_atmen": "Tief einatmen",
+  "ankunft_zb_tasche": "In den Taschen suchen",
+  "ankunft_zb_notizbuch": "Kein Notizbuch.",
+  "ankunft_zb_gruessgott": "Grüß Gott!"
 }

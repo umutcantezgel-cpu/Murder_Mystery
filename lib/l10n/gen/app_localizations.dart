@@ -42211,6 +42211,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Grüße aus der Brückenstraße'**
   String get ankunft_g24_gruss;
+
+  /// No description provided for @ankunft_zb_hoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinhören'**
+  String get ankunft_zb_hoeren;
+
+  /// No description provided for @ankunft_zb_dong.
+  ///
+  /// In de, this message translates to:
+  /// **'Dong!'**
+  String get ankunft_zb_dong;
+
+  /// No description provided for @ankunft_zb_schublade.
+  ///
+  /// In de, this message translates to:
+  /// **'Schublade aufziehen'**
+  String get ankunft_zb_schublade;
+
+  /// No description provided for @ankunft_zb_hm.
+  ///
+  /// In de, this message translates to:
+  /// **'Hm.'**
+  String get ankunft_zb_hm;
+
+  /// No description provided for @ankunft_zb_huepfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hüpfen'**
+  String get ankunft_zb_huepfen;
+
+  /// No description provided for @ankunft_zb_gewonnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewonnen!'**
+  String get ankunft_zb_gewonnen;
+
+  /// No description provided for @ankunft_zb_schreiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Antworten'**
+  String get ankunft_zb_schreiben;
+
+  /// No description provided for @ankunft_zb_atmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tief einatmen'**
+  String get ankunft_zb_atmen;
+
+  /// No description provided for @ankunft_zb_tasche.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Taschen suchen'**
+  String get ankunft_zb_tasche;
+
+  /// No description provided for @ankunft_zb_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Notizbuch.'**
+  String get ankunft_zb_notizbuch;
+
+  /// No description provided for @ankunft_zb_gruessgott.
+  ///
+  /// In de, this message translates to:
+  /// **'Grüß Gott!'**
+  String get ankunft_zb_gruessgott;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
