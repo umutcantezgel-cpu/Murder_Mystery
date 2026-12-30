@@ -531,5 +531,11 @@ die Leute an den Nachbartischen sind gerechnet, niemand wurde dafür aufgenommen
 nicht hergeben will, eine Dampflok, die einfährt und hält, eine Materialseilbahn mit Eis am Seil und ihre Stütze, eine Leuchtschrift, der die
 Buchstaben ausgehen, ein Fest unter der Erde und ein Zug über einer Unterführung. Auch die Gäste des Festes sind gerechnet.
 
+`musik/szenen_anfang.dart`: 27 Klänge für die gespielten Anfänge der Kapitel 2 bis 12 der großen Geschichte (`szene_schwarzpapier` bis
+`szene_aufblicken`), alle gerechnet: eine Büste, die es sich überlegt, ein Radio, das seinen Sender sucht, eine Güterwaage, ein Frachtschein,
+die Bergstation, neunundneunzig Leute, die nicht husten. Die Töne sind das Motiv des Spiels (D F Cis A), selbst geschrieben. Die Stadt, die
+vor Kapitel 12 „Zwölf! Elf! Zehn!“ ruft (`assets/klang/stimme/menge`, `werkstatt/menge.py`), besteht aus zwölf der Sprachstimmen, die auch
+sonst im Spiel reden (Kyutai Pocket TTS, Stimmen aus dem VCTK-Korpus, CC BY 4.0).
+
 `musik/vogelfrei.dart`: die Klänge für „Vogelfrei“ (`vogel_…`), alle gerechnet: eine Brieftaube, ein Dackel, ein Telegraf, eine Schranke, eine
 Lokomotive, ein Fernrohr und jemand, der gerade noch entwischt.

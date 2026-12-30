@@ -134,6 +134,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/bunterabend/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/butler/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/elstern/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/elstern_zeugen/
@@ -243,6 +245,8 @@ flutter:
     - path: assets/klang/stimme/kalender/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/maulwurf/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/menge/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtexpress_01/
       platforms: [web, windows, linux, macos]
@@ -519,6 +523,8 @@ flutter:
     - path: assets/klang/stimme/en/kalender/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/maulwurf/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/menge/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/nachtexpress_01/
       platforms: [windows, linux, macos]

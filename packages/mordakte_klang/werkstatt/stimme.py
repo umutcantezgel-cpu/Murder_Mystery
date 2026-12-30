@@ -2048,8 +2048,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in peilzeilen(repo)[kennung]}
     if kennung.startswith('sendung_'):
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in sendezeilen(repo)[kennung]}
-    if kennung.startswith('wachen_'):
-        return set()  # Die Wachen eines Hauses kommen immer alle auf einmal.
+    if kennung.startswith('wachen_') or kennung == 'menge':
+        return set()  # Die Menge (`menge.py`) und die Wachen eines Hauses kommen immer alle auf einmal.
     if kennung.startswith('griff_'):
         k, _, name = next(x for x in abende(repo) if x[0]['id'] == kennung)
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/{name}.json').read_text())['texte'] if KURZ != 'de' else {}
