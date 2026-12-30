@@ -397,6 +397,22 @@ def ermittlungen(repo):
         yield json.loads(f.read_text()), f.parent.name, f'ermittlung_{f.parent.name}'
 
 
+def abendfunde(repo, akte):
+    """Was nach einer Entscheidung oder einem Abstecher auf der Fundkarte steht, in jedem Verlauf, jeder Satz einmal."""
+    def lies(name, feld=None):
+        j = json.loads((repo / f'content/party/{name}.json').read_text())
+        return j[feld] if feld and isinstance(j, dict) else j
+    e = lies(f'{akte}/entscheidungen')
+    fakten = {f['id']: f['quelle'] for f in e['fakten']}
+    gesehen = {x['id']: x for x in lies(f'{akte}/beobachtungen', 'beobachtungen')}
+    spuren = {s['id']: s for g in lies(f'{akte}/gegenstaende', 'gegenstaende') for s in g.get('spuren', ())}
+    texte = []
+    for q in (fakten[f] for x in e['entscheidungen'] for o in x['optionen'] for f in o.get('fakten', ())):
+        texte += [gesehen[q['beobachtung']]['text']] if 'beobachtung' in q else [spuren[q['spur']].get(w) for w in ('zeigt', 'harmlos')]
+    texte += [x[w] for x in lies(f'zusatz/{akte}/abstecher', 'abstecher') for w in ('erfolg', 'teilerfolg', 'pech')]
+    return dict.fromkeys(filter(None, texte))
+
+
 def abende(repo):
     """Was man an einem Krimiabend selbst absucht und fragt (content/handgriffe), je Akte wie ein Kapitel `griff_<akte>`.
     Dazu, was jemand sofort erwidert, bevor die Aussage kommt."""
@@ -406,7 +422,7 @@ def abende(repo):
             continue
         szenen = [(o, s) for o, ss in d['stellen'].items() for s in ss]
         szenen += [(o, {'handgriff': 'befragen', 'person': o.split('_')[1], 'schritte': [{'antworten': [{'antwort': x['text']} for x in xs]}]}) for o, xs in d.get('nachfragen', {}).items()]
-        yield {'id': f'griff_{f.stem}', 'akte': f.stem, 'raetsel': [{'id': o, 'szene': {**s, 'abend': True}} for o, s in szenen]}, f.stem, f.stem
+        yield {'id': f'griff_{f.stem}', 'akte': f.stem, 'raetsel': [{'id': o, 'szene': {**s, 'abend': True}} for o, s in szenen], 'dinge': [{'zeilen': [z]} for z in abendfunde(repo, f.stem)]}, f.stem, f.stem
 
 
 def abendgriffe(repo, arbeit, *nur):
