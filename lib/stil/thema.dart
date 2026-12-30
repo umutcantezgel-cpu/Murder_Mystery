@@ -558,6 +558,18 @@ class AkteStil {
     sigel: 'ZB',
   );
 
+  /// Letzter Tanz 1764: Nachtblau über dem Kanal, das Gold der Sonnenmaske, Lagune.
+  static const maskenball = AkteStil(
+    id: 'maskenball',
+    akzent: Color(0xFFF7CE68),
+    akzentHell: Color(0xFFFFE9B3),
+    hintergrund: Color(0xFF332C7C),
+    nacht: Color(0xFF0B0A22),
+    signal: Color(0xFFC23B5E),
+    akzent2: Color(0xFF8FD6D2),
+    sigel: 'LT',
+  );
+
   /// Kurbel und Klavier: roter Samt, Messing, das Licht des Projektors.
   static const stummfilm = AkteStil(
     id: 'stummfilm',
@@ -593,6 +605,7 @@ class AkteStil {
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
         'zartbitter' => zartbitter,
+        'maskenball' => maskenball,
         'pralinen' => pralinen,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,

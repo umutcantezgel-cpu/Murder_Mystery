@@ -1,0 +1,82 @@
+{
+  "settingId": "maskenball",
+  "schauplatz": "Der Palazzo Serafin in Venedig, am letzten Abend des Karnevals: Kerzen, Spiegel, hundert Masken und ein Kanal, der gerade zur Tür hereinkommt. Gespielt wird im Ballsaal, in den Zimmern ringsum und unten am Wasser.",
+  "anlass": "Ein Todesfall beim Maskenball. Graf Leone Serafin sitzt tot in seiner Bibliothek, schon seit zwanzig nach neun. Danach haben ihn aber alle noch tanzen sehen, zwanzig Minuten lang.",
+  "datum": "Dienstag, 6. März 1764; die letzte Nacht des Karnevals, mit Südwind und Hochwasser",
+  "essen": "Auf der langen Tafel stehen Nudeln mit Butter, gebratener Kürbis, Oliven und kleine Krapfen mit Rosinen. Nach Mitternacht beginnt die Fastenzeit, also beeilen sich alle.",
+  "getraenke": [
+    "Heiße Schokolade",
+    "Zitronenlimonade",
+    "Pfefferminztee",
+    "Traubensaft",
+    "Wasser mit Rosenblüten"
+  ],
+  "empfang": "Ein Bote kann nicht hinaus. Das Hochwasser hat alle Boote losgerissen, und die Brücke steht unter Wasser. Die Polizei heißt hier „die Herren der Nacht“. Sie steht drüben am anderen Ufer und kommt erst bei Sonnenaufgang herüber.",
+  "atmosphaere": [
+    "Es riecht nach Bienenwachs, Orangen und Kanal.",
+    "Unter dem Fußboden gluckst das Wasser, als hätte es einen Witz gehört.",
+    "In jedem Spiegel stehen drei Kerzen mehr als im Zimmer."
+  ],
+  "brandschutz": "Alle Kerzen stehen hinter Glas, und Eusebio geht jede Stunde mit einem Eimer Wasser herum. Heute stehen die Eimer überall, denn das Wasser kommt von allein.",
+  "lacher": [
+    {
+      "id": "lacher_puder",
+      "zeit": "17:20",
+      "wer": "bettina",
+      "ort": "in_der_ankleide",
+      "was": "Bettina pudert elf Perücken. Danach folgen drei Tauben dem Doktor durch das ganze Haus, und niemand weiß, warum.",
+      "traegt": "Stimmung: In diesem Haus ist selten drin, was draufsteht."
+    },
+    {
+      "id": "lacher_ansage",
+      "zeit": "19:05",
+      "wer": "eusebio",
+      "ort": "am_eingang",
+      "was": "Eusebio meldet feierlich die Herzogin von Parma an. Es ist die Stehlampe aus dem Flur. Alle verbeugen sich trotzdem.",
+      "traegt": "Eusebio sieht schlecht. Er wird später nur sagen, was er gehört hat."
+    },
+    {
+      "id": "lacher_schnabel",
+      "zeit": "20:05",
+      "wer": "oreste",
+      "ort": "im_speisesaal",
+      "was": "Doktor Oreste Anatra verbeugt sich mit seiner Schnabelmaske über die Suppe. Danach hat er eine Nudel im Schnabel und ist sehr zufrieden.",
+      "traegt": "Stimmung: Eine Maske verändert, wie man geht, isst und redet."
+    }
+  ],
+  "ton": "Ein eleganter Krimi mit Kerzenlicht und nassen Schuhen: Masken, Spiegel, kleine Heimlichkeiten und trockener Witz. Spannung statt Gewalt. Der Graf ist tot, aber die Tat bleibt hinter der Maske.",
+  "darstellung": {
+    "palette": {
+      "background": "#0b1018",
+      "floor": "#7a5a44",
+      "floorAlt": "#684a38",
+      "wall": "#6e3038",
+      "wallTop": "#c9a06a",
+      "trim": "#e9cf96",
+      "accent": "#d9a441",
+      "light": "#ffd58a",
+      "danger": "#c2413a",
+      "text": "#f8eede",
+      "fog": "#16202c"
+    },
+    "wetter": "none",
+    "blitze": false,
+    "tagLicht": 0.8,
+    "nachtLicht": 0.12,
+    "ratsraum": "ballsaal",
+    "vorlage": "content/scenarios/ravensmoor.json"
+  },
+  "vorgeschichte": [
+    "stadt",
+    "palazzo",
+    "leone",
+    "leute",
+    "karneval",
+    "brauch",
+    "heute"
+  ],
+  "vorstellung": true,
+  "introTeile": [
+    "bibliothek"
+  ]
+}

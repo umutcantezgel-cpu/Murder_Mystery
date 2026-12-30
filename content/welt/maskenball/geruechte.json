@@ -1,0 +1,180 @@
+{
+  "format": "geruechte/1",
+  "akte": "maskenball",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde ein bis zwei Zeilen, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "tazio",
+      "runde": 1,
+      "zeilen": [
+        "Wer gerade sitzt, wird seltener müde."
+      ]
+    },
+    {
+      "figur": "tazio",
+      "runde": 2,
+      "zeilen": [
+        "Meine Mutter tanzte sogar beim Kochen."
+      ]
+    },
+    {
+      "figur": "tazio",
+      "runde": 3,
+      "zeilen": [
+        "Bald schlafe ich wieder bis zum Mittag.",
+        "Menuett klingt wie ein guter Nachtisch."
+      ]
+    },
+    {
+      "figur": "fiammetta",
+      "runde": 1,
+      "zeilen": [
+        "Bei Nordwind trocknet Farbe viel schneller."
+      ]
+    },
+    {
+      "figur": "fiammetta",
+      "runde": 2,
+      "zeilen": [
+        "Ohren sind schwieriger als Augen.",
+        "Rot steht eigentlich fast jedem."
+      ]
+    },
+    {
+      "figur": "fiammetta",
+      "runde": 3,
+      "zeilen": [
+        "Morgen lüfte ich zuerst alle Fenster."
+      ]
+    },
+    {
+      "figur": "nico",
+      "runde": 1,
+      "zeilen": [
+        "Bei Südwind singt es sich am leichtesten."
+      ]
+    },
+    {
+      "figur": "nico",
+      "runde": 2,
+      "zeilen": [
+        "Möwen merken sich jedes Gesicht."
+      ]
+    },
+    {
+      "figur": "nico",
+      "runde": 3,
+      "zeilen": [
+        "Im Sommer ist es hier viel leiser.",
+        "Unter Brücken klingt jeder gut."
+      ]
+    },
+    {
+      "figur": "ginevra",
+      "runde": 1,
+      "zeilen": [
+        "Gute Sätze kommen beim Treppensteigen."
+      ]
+    },
+    {
+      "figur": "ginevra",
+      "runde": 2,
+      "zeilen": [
+        "Regen ist ein sehr guter Schluss."
+      ]
+    },
+    {
+      "figur": "ginevra",
+      "runde": 3,
+      "zeilen": [
+        "Zum Frühstück schweige ich am liebsten."
+      ]
+    },
+    {
+      "figur": "bettina",
+      "runde": 1,
+      "zeilen": [
+        "Meine Oma backt mit geschlossenen Augen."
+      ]
+    },
+    {
+      "figur": "bettina",
+      "runde": 2,
+      "zeilen": [
+        "Hefe mag keine lauten Leute.",
+        "Ich habe heute erst dreimal genascht."
+      ]
+    },
+    {
+      "figur": "bettina",
+      "runde": 3,
+      "zeilen": [
+        "Nächste Woche gibt es nur noch Suppe."
+      ]
+    },
+    {
+      "figur": "oreste",
+      "runde": 1,
+      "zeilen": [
+        "Frische Luft hilft bei fast allem."
+      ]
+    },
+    {
+      "figur": "oreste",
+      "runde": 2,
+      "zeilen": [
+        "Früher gab es bessere Wiesen."
+      ]
+    },
+    {
+      "figur": "oreste",
+      "runde": 3,
+      "zeilen": [
+        "Morgen esse ich nur Möhren.",
+        "Niesen macht man am besten draußen."
+      ]
+    },
+    {
+      "figur": "eusebio",
+      "runde": 1,
+      "zeilen": [
+        "Neue Schuhe hört man bis zum Dach."
+      ]
+    },
+    {
+      "figur": "eusebio",
+      "runde": 2,
+      "zeilen": [
+        "Früher waren die Treppen kürzer."
+      ]
+    },
+    {
+      "figur": "eusebio",
+      "runde": 3,
+      "zeilen": [
+        "Morgen poliere ich zuerst die Klinken."
+      ]
+    },
+    {
+      "figur": "aurora",
+      "runde": 1,
+      "zeilen": [
+        "In Neapel klatscht man viel länger."
+      ]
+    },
+    {
+      "figur": "aurora",
+      "runde": 2,
+      "zeilen": [
+        "Honig gehört in jede Milch."
+      ]
+    },
+    {
+      "figur": "aurora",
+      "runde": 3,
+      "zeilen": [
+        "Morgen trage ich etwas Schmaleres."
+      ]
+    }
+  ]
+}

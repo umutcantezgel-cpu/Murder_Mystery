@@ -70,6 +70,7 @@ List<String> _bewohner(String kulisse, {required bool schnee}) => switch ((kulis
       ('motel', _) => const ['moewe', 'eidechse', 'eidechse', 'eidechse'],
       ('kleingarten', true) => const ['spatz', 'spatz', 'rotkehlchen', 'eichhorn', 'spatz', 'hase'],
       ('kleingarten', false) => const ['spatz', 'spatz', 'frosch', 'spatz', 'igel', 'eichhorn', 'spatz', 'frosch'],
+      ('lagune', _) => const ['taube', 'moewe', 'taube', 'maus', 'moewe', 'taube'],
       ('hafen', _) => const ['moewe', 'moewe', 'taube', 'moewe', 'taube'],
       ('freibad', _) => const ['spatz', 'spatz', 'taube', 'spatz', 'eichhorn'],
       ('see', _) => const ['moewe', 'frosch', 'spatz', 'spatz', 'frosch', 'eichhorn'],

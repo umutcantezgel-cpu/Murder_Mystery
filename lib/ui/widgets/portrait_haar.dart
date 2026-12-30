@@ -4,6 +4,8 @@ part of 'portrait.dart';
 extension _PortraetHaar on PortraitPainter {
   /// Sehr dunkles Haar leicht anheben, damit Strähnen sichtbar bleiben.
   Color _haarTon(FigurAussehen a) {
+    // Unter dem Puder ist jedes Haar gleich hell, die Brauen behalten ihre Farbe.
+    if (a.frisur == Frisur.peruecke) return const Color(0xFFE3DBD3);
     final l = luminance(a.haar);
     return l > 0.16 ? a.haar : mix(a.haar, const Color(0xFF6A5A66), (0.16 - l) * 0.9);
   }
@@ -58,6 +60,7 @@ extension _PortraetHaar on PortraitPainter {
   /// Hinter Hals und Schultern.
   void _haarHinten(Canvas c, FigurAussehen a, _Masse m) {
     if (_verdeckt(a) || a.hochgesteckt) return;
+    if (a.frisur == Frisur.peruecke) return _peruckeHinten(c, a, m);
     final b = m.b, o = m.oben;
     final f = _haarTon(a);
     final dunkel = Paint()..shader = ui.Gradient.linear(Offset(50 - b, 40), Offset(50 + b, 84), [shade(f, -0.22), shade(f, -0.52)]);
@@ -102,6 +105,8 @@ extension _PortraetHaar on PortraitPainter {
     switch (a.frisur) {
       case Frisur.glatze:
         _kranz(c, a, m);
+      case Frisur.peruecke:
+        _perucke(c, a, m);
       case Frisur.locken:
         _locken(c, a, m);
       case Frisur.lang:
@@ -430,6 +435,10 @@ extension _PortraetHaar on PortraitPainter {
             ..cubicTo(50 - b * 1.2, o + 9.6, 50 - b * 0.5, o + 11.4, 50, o + 11.4),
           _stift(PortraitPainter._weiss.withValues(alpha: 0.2), 0.7),
         );
+      case 'dreispitz':
+        _dreispitz(c, a, m, f);
+      case 'pesthut':
+        _pesthut(c, a, m, f);
       case 'bowler':
         final krempe = Path()
           ..moveTo(50 - b * 1.42, o + 2.6)

@@ -1,18 +1,19 @@
 Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und die Detektivin oder der Detektiv muss es bis zum Morgen herausfinden.
 
-NEUN AKTEN
+ZEHN AKTEN
 • Spuk im Schlosskeller – ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel
 • Spuk im Gewölbe – ein Geburtstag auf Burg Schartenfels
 • Ravensmoor – ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen
 • Nachtexpress 1931 – ein Toter im Schlafwagen, ein Zug, den niemand verlassen kann
 • Blue Palm Motel – Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7
 • Sendeschluss 1961 – das ganze Land sah den Toten, und keiner merkte, dass er echt war
-• Mord im Abendfrieden – zehn Minuten Stille zwischen sehr geraden Hecken, und einer bleibt für immer still
+• Mord im Abendfrieden – zehn Minuten Stille zwischen geraden Hecken, und einer bleibt für immer still
 • Das rote Siegel – Ägypten 1927, ein Toter in einer seit dreitausend Jahren versiegelten Kammer
 • Zartbitter 1908 – ein Toter mitten im Schokoladenboden, und nirgends eine Fußspur
+• Letzter Tanz 1764 – oben sitzt der Gastgeber tot, unten im Ballsaal tanzt er noch
 
 EINE LANGE GESCHICHTE
-„Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, und Entscheidungen trefft ihr zusammen. Ist eine Akte gelöst, geht es vor Gericht: Mit euren Beweisen überzeugt ihr zwölf Geschworene.
+„Die andere Hälfte“ ist ein Krimi in mehr als neunzig langen Kapiteln, jedes davon ein Abend für sich. Du durchsuchst Räume, belauschst Gespräche, öffnest Schlösser und Geheimschriften, legst Beweise vor und liest im Verhör in den Gesichtern. Spiel sie allein oder zu viert, jeder am eigenen Gerät: Was einer findet, wissen alle, und Entscheidungen trefft ihr zusammen. Danach geht es vor Gericht.
 
 SO SPIELT IHR
 • Solo: Du ermittelst allein, Bots übernehmen die Gäste.
@@ -25,7 +26,7 @@ PARTYSPIELE FÜR ZWISCHENDURCH
 • Das Gerücht: stille Post mit Buntstiften
 • Gesucht!: Handy an die Stirn, alle anderen geben Tipps
 • Vogelfrei: Eine Person flieht durch Europa, die anderen jagen sie
-• Der Butler war’s!: fünf Sekunden je Aufgabe, schon klingelt es wieder
+• Der Butler war’s!: fünf Sekunden, schon klingelt es wieder
 • Maulwurf im Haus: Bis zu zwölf Leute, mindestens zwei graben heimlich
 • Hotel Sonderbar: ein Portier, der nur Ja oder Nein sagt
 • Das Haus Unruh: eine Person am Schrank, die anderen am Handbuch
@@ -36,7 +37,7 @@ ERMITTELN WIE IM FILM
 Jeder Fall liegt als Akte vor dir: Dossiers, Protokolle und Fundstücke. Zeugen sprichst du freundlich an, drängend oder mit einem Bluff, und das entscheidet, was am Ende aus ihnen wird.
 
 FAIR BIS ZUM SCHLUSS
-Jeder Fall ist lösbar. Acht der neun Akten haben vier mögliche Täter: Ein neuer Abend bringt meistens jemand anderen. Am Ende klagst du an und erfährst, wer es war und warum.
+Jeder Fall ist lösbar. Neun der zehn Akten haben vier mögliche Täter: Ein neuer Abend bringt meistens jemand anderen. Am Ende klagst du an und erfährst, wer es war und warum.
 
 JEDEN TAG ETWAS NEUES
 • Der Laternenbote: deine Zeitung mit Rätseln, Wochenkrimi und einem Roman, an dem du mitschreibst

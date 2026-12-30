@@ -1,0 +1,291 @@
+{
+  "settingId": "maskenball",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 1, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_ginevra_1_1",
+      "rolle": "ginevra",
+      "runde": 1,
+      "nr": 1,
+      "partner": "nico",
+      "thema": "Ein Löwe weniger",
+      "ziel": "Ich will wissen, wer nach mir an der Spieluhr war.",
+      "preisgabe": [
+        "beobachtung:b_ginevra_loewe"
+      ],
+      "text": "Um Viertel vor neun saß der silberne Löwe noch auf der Spieluhr. Ich habe ihm die Zunge herausgestreckt, darum weiß ich es genau. Dort kam jeder vorbei, und niemand passte auf. Wer war nach mir im Ballsaal?"
+    },
+    {
+      "id": "g_ginevra_1_2",
+      "rolle": "ginevra",
+      "runde": 1,
+      "nr": 2,
+      "partner": "fiammetta",
+      "thema": "Eine leere Sonne",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Du hast die Maske gefunden, und du kennst sie besser als jeder andere. War sie noch warm? Ich frage nicht aus Neugier. Na gut, auch."
+    },
+    {
+      "id": "g_ginevra_1_3",
+      "rolle": "ginevra",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Erster Akt",
+      "ziel": "Ich will wissen, wen der Kommissar zuerst befragt.",
+      "preisgabe": [],
+      "text": "Im Theater kommt jetzt immer jemand herein und weiß schon alles. Sie sehen nicht so aus, und das beruhigt mich. Mit wem von uns sprechen Sie zuerst?"
+    },
+    {
+      "id": "g_nico_1_1",
+      "rolle": "nico",
+      "runde": 1,
+      "nr": 1,
+      "partner": "eusebio",
+      "thema": "Er hat geklopft",
+      "ziel": "Ich will wissen, wie die andere Person die Rede verstanden hat.",
+      "preisgabe": [
+        "beobachtung:b_nico_rede"
+      ],
+      "text": "Beim Essen hat er auf sein rotes Büchlein geklopft. „Um Mitternacht nehme ich meine Maske ab“, hat er gesagt. „Und zwar die richtige. Dann ist für alle hier Aschermittwoch.“ Wen hat er damit gemeint?"
+    },
+    {
+      "id": "g_nico_1_2",
+      "rolle": "nico",
+      "runde": 1,
+      "nr": 2,
+      "partner": "tazio",
+      "thema": "Zwanzig Minuten stehen",
+      "ziel": "Ich will wissen, was die andere Person beim Tanz tat.",
+      "preisgabe": [],
+      "text": "So lange still stehen, das kann kein Mensch. Mir schlafen dabei immer erst die Füße ein und dann ich. Womit hast du dich wach gehalten?"
+    },
+    {
+      "id": "g_nico_1_3",
+      "rolle": "nico",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Kein Boot, keine Brücke",
+      "ziel": "Ich will wissen, ob der Kommissar hinüberfahren will.",
+      "preisgabe": [],
+      "text": "Hinüber kommen Sie heute nicht mehr, die Strömung ist zu stark. Ich bringe Sie morgen, und ich fahre sehr vorsichtig. Wollen Sie das Wassertor trotzdem sehen?"
+    },
+    {
+      "id": "g_tazio_1_1",
+      "rolle": "tazio",
+      "runde": 1,
+      "nr": 1,
+      "partner": "bettina",
+      "thema": "Frisches Gold",
+      "ziel": "Ich will wissen, wer die Maske noch angefasst hat.",
+      "preisgabe": [
+        "beobachtung:b_tazio_gold"
+      ],
+      "text": "Heute Nachmittag hat Fiammetta die Sonne ganz frisch vergoldet. Ich durfte zusehen, aber nicht anfassen. Sie hat gesagt: „Das färbt bis Mitternacht ab.“ Wer hat die Maske danach noch gehabt?"
+    },
+    {
+      "id": "g_tazio_1_2",
+      "rolle": "tazio",
+      "runde": 1,
+      "nr": 2,
+      "partner": "aurora",
+      "thema": "Ein Auge für Haltung",
+      "ziel": "Ich will wissen, ob der anderen Person der Tanz seltsam vorkam.",
+      "preisgabe": [],
+      "text": "Du stehst seit dreißig Jahren auf der Bühne und siehst jeden falschen Schritt. Die Sonne ist auch durch dein Zimmer getanzt. Ist dir daran etwas aufgefallen?"
+    },
+    {
+      "id": "g_tazio_1_3",
+      "rolle": "tazio",
+      "runde": 1,
+      "nr": 3,
+      "partner": "oreste",
+      "thema": "Wer stand wo",
+      "ziel": "Ich will wissen, ob jemand durch die Werkstatt ging.",
+      "preisgabe": [],
+      "text": "Von der Werkstatt kommt man in den Speisesaal und auch in die Wasserhalle. Da läuft immer jemand durch. Ist beim Tanz jemand an dir vorbeigegangen?"
+    },
+    {
+      "id": "g_fiammetta_1_1",
+      "rolle": "fiammetta",
+      "runde": 1,
+      "nr": 1,
+      "partner": "oreste",
+      "thema": "Ausgezogen und weg",
+      "ziel": "Ich will wissen, wie die andere Person sich das erklärt.",
+      "preisgabe": [
+        "beobachtung:b_fiammetta_mantel"
+      ],
+      "text": "Um zehn nach zehn war ich hinter der Spiegeltür. Da lagen die goldene Maske und der Mantel auf dem Boden, als hätte sich die Sonne in Eile ausgezogen. Und oben sitzt er in Hausschuhen. Wie geht das zusammen?"
+    },
+    {
+      "id": "g_fiammetta_1_2",
+      "rolle": "fiammetta",
+      "runde": 1,
+      "nr": 2,
+      "partner": "aurora",
+      "thema": "Dein Kleid im Türrahmen",
+      "ziel": "Ich will wissen, wie die andere Person den Abend erlebt hat.",
+      "preisgabe": [],
+      "text": "Ich habe gehört, zwei Leute mussten dich durch die Tür schieben. Danach standst du zwanzig Minuten still, das ist auch nicht deine Stärke. Woran hast du gedacht?"
+    },
+    {
+      "id": "g_fiammetta_1_3",
+      "rolle": "fiammetta",
+      "runde": 1,
+      "nr": 3,
+      "partner": "ginevra",
+      "thema": "Sein echtes Gesicht",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Er war dein Onkel, und ich habe ihm sieben Gesichter gemacht. Das eigene mochte ich am liebsten. Soll ich dir zeigen, wie man heimlich unter einer Maske weint?"
+    },
+    {
+      "id": "g_aurora_1_1",
+      "rolle": "aurora",
+      "runde": 1,
+      "nr": 1,
+      "partner": "ginevra",
+      "thema": "Rock an Rock",
+      "ziel": "Ich will wissen, ob die andere Person bei ihrer Geschichte bleibt.",
+      "preisgabe": [
+        "beobachtung:b_aurora_platz"
+      ],
+      "text": "Kurz vor dem Tanz hast du dich im Musikzimmer aufgestellt. Ich stand gleich daneben, so nah es mein Rock erlaubte. Du warst doch die ganze Zeit dort, nicht wahr?"
+    },
+    {
+      "id": "g_aurora_1_2",
+      "rolle": "aurora",
+      "runde": 1,
+      "nr": 2,
+      "partner": "bettina",
+      "thema": "Unser kleines Konzert",
+      "ziel": "Ich will wissen, ob die andere Person ehrlich ist.",
+      "preisgabe": [],
+      "text": "Heute wird es wohl nichts mehr mit unserem Lied. Ich meine natürlich: mit meinem. Neben wem hast du beim Sonnentanz eigentlich gestanden?"
+    },
+    {
+      "id": "g_aurora_1_3",
+      "rolle": "aurora",
+      "runde": 1,
+      "nr": 3,
+      "partner": "fiammetta",
+      "thema": "Taschentuch gefällig",
+      "ziel": "Ich will die andere Person trösten.",
+      "preisgabe": [],
+      "text": "Nimm meinen Fächer, dahinter sieht dich keiner. Ich habe dort schon drei Premieren verschlafen. Ist es der Schreck, oder ist es etwas anderes?"
+    },
+    {
+      "id": "g_bettina_1_1",
+      "rolle": "bettina",
+      "runde": 1,
+      "nr": 1,
+      "partner": "tazio",
+      "thema": "Einen Schritt neben dir",
+      "ziel": "Ich will wissen, was die andere Person über den Tanz sagt.",
+      "preisgabe": [
+        "beobachtung:b_bettina_platz"
+      ],
+      "text": "Kurz vor dem Sonnentanz hast du dich im Speisesaal auf deinen Platz gestellt. Ich stand gleich daneben, nur einen Schritt weiter. Was sagst du, wenn dich jemand danach fragt?"
+    },
+    {
+      "id": "g_bettina_1_2",
+      "rolle": "bettina",
+      "runde": 1,
+      "nr": 2,
+      "partner": "eusebio",
+      "thema": "Dreißig Krapfen",
+      "ziel": "Ich will wissen, wie die andere Person den Grafen gefunden hat.",
+      "preisgabe": [],
+      "text": "Er hat dreißig Krapfen bestellt, alle für sich. Ich habe sie warm gehalten, und dann kam er nicht. Da wusste ich es eigentlich schon. Wie war das, als du die Tür aufgemacht hast?"
+    },
+    {
+      "id": "g_bettina_1_3",
+      "rolle": "bettina",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Bitte zugreifen",
+      "ziel": "Ich will wissen, wie der Kommissar arbeitet.",
+      "preisgabe": [],
+      "text": "Sie haben noch gar nichts gegessen, und mit leerem Magen denkt man nur an Krapfen. Nehmen Sie zwei. Fangen Sie bei Leuten an oder bei Sachen?"
+    },
+    {
+      "id": "g_oreste_1_1",
+      "rolle": "oreste",
+      "runde": 1,
+      "nr": 1,
+      "partner": "fiammetta",
+      "thema": "Den Schnabel geradeaus",
+      "ziel": "Ich will wissen, wie die andere Person den Tanz beschreibt.",
+      "preisgabe": [
+        "beobachtung:b_oreste_platz"
+      ],
+      "text": "Kurz vor dem Sonnentanz hast du dich in der Werkstatt aufgestellt. Ich stand gleich daneben, den Schnabel geradeaus. Zur Seite sehe ich mit dem Ding nämlich nichts. Wie war es bei dir?"
+    },
+    {
+      "id": "g_oreste_1_2",
+      "rolle": "oreste",
+      "runde": 1,
+      "nr": 2,
+      "partner": "nico",
+      "thema": "Eine kleine Untersuchung",
+      "ziel": "Ich will wissen, ob die andere Person ihren Platz verlassen hat.",
+      "preisgabe": [],
+      "text": "Dein Atem klingt ein wenig trocken, wie altes Laub. Ich empfehle eine Möhre und viel Ruhe. Hast du beim Tanz wirklich die ganze Zeit gestanden?"
+    },
+    {
+      "id": "g_oreste_1_3",
+      "rolle": "oreste",
+      "runde": 1,
+      "nr": 3,
+      "partner": "ginevra",
+      "thema": "Summa cum laude",
+      "ziel": "Ich will prüfen, ob jemand mein Zeugnis gelesen hat.",
+      "preisgabe": [
+        "luege:luege_oreste_zeugnis"
+      ],
+      "text": "Ich habe in Padua Medizin studiert. Das Zeugnis hängt bei mir im Flur, sehr weit oben, wegen der Sonne. Du hast es wohl noch nie aus der Nähe gesehen?"
+    },
+    {
+      "id": "g_eusebio_1_1",
+      "rolle": "eusebio",
+      "runde": 1,
+      "nr": 1,
+      "partner": "nico",
+      "thema": "Deine Stiefel",
+      "ziel": "Ich will wissen, wie es der anderen Person beim Tanz ging.",
+      "preisgabe": [
+        "beobachtung:b_eusebio_platz"
+      ],
+      "text": "Kurz vor dem Sonnentanz hast du dich unten in der Wasserhalle aufgestellt. Ich stand zwei Schritte weiter und habe deine Stiefel gehört. Der linke jammert. War dir kalt?"
+    },
+    {
+      "id": "g_eusebio_1_2",
+      "rolle": "eusebio",
+      "runde": 1,
+      "nr": 2,
+      "partner": "oreste",
+      "thema": "Wie macht das ein Arzt",
+      "ziel": "Ich will wissen, was die andere Person am Grafen bemerkt hat.",
+      "preisgabe": [],
+      "text": "Sie haben ihm die Hand auf die Stirn gelegt und ganz leise „Brav“ gesagt. Das hat mir gefallen. Was haben Sie dabei gemerkt?"
+    },
+    {
+      "id": "g_eusebio_1_3",
+      "rolle": "eusebio",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Zwanzig Striche",
+      "ziel": "Ich will wissen, ob der Kommissar von der Kerze weiß.",
+      "preisgabe": [
+        "beobachtung:b_eusebio_kerze"
+      ],
+      "text": "Neben ihm lag die Stundenkerze, die ich um neun angezündet habe. Ich habe die Striche mit dem Daumen gezählt. Nur zwanzig Minuten waren abgebrannt. Hilft Ihnen das?"
+    }
+  ]
+}

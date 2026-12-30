@@ -200,6 +200,8 @@ const klangStill = Klangbild(musik: null, pegel: 0, atmosphaere: null);
 String abendOrt(String? akte, PartyPhase phase, int runde) => switch (akte) {
   'nachtexpress' when !const {PartyPhase.titel, PartyPhase.einrichtung, PartyPhase.rollen, PartyPhase.intro}.contains(phase) => 'atmo_schneezug',
   'blue_palm' when runde >= 3 && !const {PartyPhase.aufloesung, PartyPhase.ende}.contains(phase) => 'atmo_hurrikan',
+  // Bis der Maskenball eigene Musik hat: Stimmen und Gläser aus dem Salon.
+  'maskenball' => 'atmo_salon',
   _ => akteKlang[akte]?.atmosphaere ?? 'atmo_buero',
 };
 

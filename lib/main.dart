@@ -129,6 +129,7 @@ void _schriftLizenzen() {
     'Chango': 'OFL-Chango.txt',
     'Cinzel Decorative': 'OFL-CinzelDecorative.txt',
     'Berkshire Swash': 'OFL-BerkshireSwash.txt',
+    'Elsie Swash Caps': 'OFL-ElsieSwashCaps.txt',
     'Lora': 'OFL-Lora.txt',
     'Courier Prime': 'OFL-CourierPrime.txt',
     'Caveat': 'OFL-Caveat.txt',

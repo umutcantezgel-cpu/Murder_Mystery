@@ -439,7 +439,7 @@ class StaticScene {
         x: p.x,
         y: p.y,
         depth: p.x + p.y + 1.0 + Museum.tiefe(p.gestalt),
-        bounds: Iso.tileBounds(p.x, p.y, hgt + extra + (eigen?.$2 ?? 0), eigen != null ? eigen.$1 : p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
+        bounds: Iso.tileBounds(p.x, p.y, hgt + extra + (eigen?.$2 ?? 0), eigen != null ? eigen.$1 : p.gestalt == 'palme' || p.gestalt == 'pal_pfau' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
         height: hgt,
         tall: spec.tall,
         prop: p,
@@ -793,7 +793,7 @@ class StaticScene {
   }
 
   bool _istHecke(int x, int y) {
-    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof', 'hafen', 'see'}.contains(scenario.theme.backdrop)) return false;
+    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof', 'hafen', 'see', 'lagune'}.contains(scenario.theme.backdrop)) return false;
     var garten = false;
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {

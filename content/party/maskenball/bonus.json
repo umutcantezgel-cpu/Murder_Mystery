@@ -1,0 +1,498 @@
+{
+  "settingId": "maskenball",
+  "hinweis": "Bonus-Hinweise je Pfad, Runde und Qualität (E-024, E-025). Alle erscheinen im selben Rahmen ohne Quelle; je Runde haben die Hinweise möglichst dieselbe Satzform. Vor der Auflösung wird weder die Qualität noch die Stimmenzahl gezeigt. Wahr: ein wahrer Baustein, der nie allein ausschließt (W-1). Neutral: wahre, pfadgleiche Sätze ohne neuen Wert. Falsch: ein Gerücht über einen Unschuldigen, widerlegt durch eine im Pfad richtige Entscheidung.",
+  "hinweise": [
+    {
+      "id": "h_fiammetta_1_wahr",
+      "pfad": "fiammetta",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Fiammetta nicht an ihrem Platz in der Werkstatt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "quelle": [
+        "beobachtung:b_oreste_tanz_spaet"
+      ]
+    },
+    {
+      "id": "h_fiammetta_1_neutral",
+      "pfad": "fiammetta",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn begann der Sonnentanz, und alle sollten zwanzig Minuten lang an ihrem Platz stehen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_tanz"
+      ]
+    },
+    {
+      "id": "h_fiammetta_1_falsch",
+      "pfad": "fiammetta",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Beim Sonnentanz stand Nico nicht an seinem Platz in der Wasserhalle.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "nico"
+      },
+      "widerlegtDurch": [
+        "e1_3_eusebio"
+      ]
+    },
+    {
+      "id": "h_fiammetta_2_wahr",
+      "pfad": "fiammetta",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Fiammetta verkauft heimlich Masken mit Eselsohren.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "quelle": [
+        "beobachtung:b_oreste_eselsohren"
+      ]
+    },
+    {
+      "id": "h_fiammetta_2_neutral",
+      "pfad": "fiammetta",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Das frische Gold auf der Sonnenmaske färbt bis Mitternacht ab.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_tazio_gold"
+      ]
+    },
+    {
+      "id": "h_fiammetta_2_falsch",
+      "pfad": "fiammetta",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Tazio hat die Kiste im Bootshaus mit Westen aus Kork gefüllt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "tazio"
+      },
+      "widerlegtDurch": [
+        "e2_3_seekiste"
+      ]
+    },
+    {
+      "id": "h_fiammetta_3_wahr",
+      "pfad": "fiammetta",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Ginevra im Musikzimmer und schrieb heimlich unter dem Umhang.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "ginevra"
+      },
+      "quelle": [
+        "beobachtung:b_aurora_tanz_ruhig"
+      ]
+    },
+    {
+      "id": "h_fiammetta_3_neutral",
+      "pfad": "fiammetta",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Tanz banden Nico und Tazio im Bootshaus die Gondeln höher.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_eusebio_danach"
+      ]
+    },
+    {
+      "id": "h_fiammetta_3_falsch",
+      "pfad": "fiammetta",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Ginevra hat das rote Büchlein in ihrem Puppentheater versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ginevra"
+      },
+      "widerlegtDurch": [
+        "e3_1_werkstatt"
+      ]
+    },
+    {
+      "id": "h_nico_1_wahr",
+      "pfad": "nico",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Nico nicht an seinem Platz in der Wasserhalle.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "nico"
+      },
+      "quelle": [
+        "beobachtung:b_eusebio_tanz_spaet"
+      ]
+    },
+    {
+      "id": "h_nico_1_neutral",
+      "pfad": "nico",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn begann der Sonnentanz, und alle sollten zwanzig Minuten lang an ihrem Platz stehen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_tanz"
+      ]
+    },
+    {
+      "id": "h_nico_1_falsch",
+      "pfad": "nico",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Beim Sonnentanz stand Fiammetta nicht an ihrem Platz in der Werkstatt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "widerlegtDurch": [
+        "e1_2_oreste"
+      ]
+    },
+    {
+      "id": "h_nico_2_wahr",
+      "pfad": "nico",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Der Gondoliere Nico kann überhaupt nicht schwimmen.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "nico"
+      },
+      "quelle": [
+        "beobachtung:b_eusebio_kork"
+      ]
+    },
+    {
+      "id": "h_nico_2_neutral",
+      "pfad": "nico",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Das frische Gold auf der Sonnenmaske färbt bis Mitternacht ab.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_tazio_gold"
+      ]
+    },
+    {
+      "id": "h_nico_2_falsch",
+      "pfad": "nico",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Tazio hat die Kiste im Bootshaus mit Westen aus Kork gefüllt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "tazio"
+      },
+      "widerlegtDurch": [
+        "e2_3_seekiste"
+      ]
+    },
+    {
+      "id": "h_nico_3_wahr",
+      "pfad": "nico",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Ginevra im Musikzimmer und schrieb heimlich unter dem Umhang.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "ginevra"
+      },
+      "quelle": [
+        "beobachtung:b_aurora_tanz_ruhig"
+      ]
+    },
+    {
+      "id": "h_nico_3_neutral",
+      "pfad": "nico",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Tanz banden Nico und Tazio im Bootshaus die Gondeln höher.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_eusebio_danach"
+      ]
+    },
+    {
+      "id": "h_nico_3_falsch",
+      "pfad": "nico",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Ginevra hat das rote Büchlein in ihrem Puppentheater versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ginevra"
+      },
+      "widerlegtDurch": [
+        "e3_1_bootshaus"
+      ]
+    },
+    {
+      "id": "h_tazio_1_wahr",
+      "pfad": "tazio",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Tazio nicht an seinem Platz im Speisesaal.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "tazio"
+      },
+      "quelle": [
+        "beobachtung:b_bettina_tanz_spaet"
+      ]
+    },
+    {
+      "id": "h_tazio_1_neutral",
+      "pfad": "tazio",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn begann der Sonnentanz, und alle sollten zwanzig Minuten lang an ihrem Platz stehen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_tanz"
+      ]
+    },
+    {
+      "id": "h_tazio_1_falsch",
+      "pfad": "tazio",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Beim Sonnentanz stand Fiammetta nicht an ihrem Platz in der Werkstatt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "widerlegtDurch": [
+        "e1_2_oreste"
+      ]
+    },
+    {
+      "id": "h_tazio_2_wahr",
+      "pfad": "tazio",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Tazios schöne Waden sind mit Schafwolle gestopft.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "tazio"
+      },
+      "quelle": [
+        "beobachtung:b_bettina_waden"
+      ]
+    },
+    {
+      "id": "h_tazio_2_neutral",
+      "pfad": "tazio",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Das frische Gold auf der Sonnenmaske färbt bis Mitternacht ab.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_tazio_gold"
+      ]
+    },
+    {
+      "id": "h_tazio_2_falsch",
+      "pfad": "tazio",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Fiammetta hat die Kiste im Bootshaus mit Westen aus Kork gefüllt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "widerlegtDurch": [
+        "e2_3_seekiste"
+      ]
+    },
+    {
+      "id": "h_tazio_3_wahr",
+      "pfad": "tazio",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Ginevra im Musikzimmer und schrieb heimlich unter dem Umhang.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "ginevra"
+      },
+      "quelle": [
+        "beobachtung:b_aurora_tanz_ruhig"
+      ]
+    },
+    {
+      "id": "h_tazio_3_neutral",
+      "pfad": "tazio",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Tanz banden Nico und Tazio im Bootshaus die Gondeln höher.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_eusebio_danach"
+      ]
+    },
+    {
+      "id": "h_tazio_3_falsch",
+      "pfad": "tazio",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Ginevra hat das rote Büchlein in ihrem Puppentheater versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ginevra"
+      },
+      "widerlegtDurch": [
+        "e3_1_bootshaus"
+      ]
+    },
+    {
+      "id": "h_ginevra_1_wahr",
+      "pfad": "ginevra",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz stand Ginevra nicht an ihrem Platz im Musikzimmer.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ginevra"
+      },
+      "quelle": [
+        "beobachtung:b_aurora_tanz_still"
+      ]
+    },
+    {
+      "id": "h_ginevra_1_neutral",
+      "pfad": "ginevra",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn begann der Sonnentanz, und alle sollten zwanzig Minuten lang an ihrem Platz stehen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_tanz"
+      ]
+    },
+    {
+      "id": "h_ginevra_1_falsch",
+      "pfad": "ginevra",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Beim Sonnentanz stand Nico nicht an seinem Platz in der Wasserhalle.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "nico"
+      },
+      "widerlegtDurch": [
+        "e1_3_eusebio"
+      ]
+    },
+    {
+      "id": "h_ginevra_2_wahr",
+      "pfad": "ginevra",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Ginevra schreibt unter einem falschen Namen Komödien.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ginevra"
+      },
+      "quelle": [
+        "beobachtung:b_aurora_topolino"
+      ]
+    },
+    {
+      "id": "h_ginevra_2_neutral",
+      "pfad": "ginevra",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Das frische Gold auf der Sonnenmaske färbt bis Mitternacht ab.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_tazio_gold"
+      ]
+    },
+    {
+      "id": "h_ginevra_2_falsch",
+      "pfad": "ginevra",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Fiammetta hat die Kiste im Bootshaus mit Westen aus Kork gefüllt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "widerlegtDurch": [
+        "e2_3_seekiste"
+      ]
+    },
+    {
+      "id": "h_ginevra_3_wahr",
+      "pfad": "ginevra",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Beim Sonnentanz war Tazio nicht im Ballsaal, sondern auf dem Hof beim Pfau.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "tazio"
+      },
+      "quelle": [
+        "beobachtung:b_tazio_pfau"
+      ]
+    },
+    {
+      "id": "h_ginevra_3_neutral",
+      "pfad": "ginevra",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Tanz banden Nico und Tazio im Bootshaus die Gondeln höher.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_eusebio_danach"
+      ]
+    },
+    {
+      "id": "h_ginevra_3_falsch",
+      "pfad": "ginevra",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Fiammetta hat das rote Büchlein in einem Gipskopf versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "fiammetta"
+      },
+      "widerlegtDurch": [
+        "e3_1_schreibzimmer"
+      ]
+    }
+  ]
+}

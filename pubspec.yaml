@@ -824,6 +824,7 @@ flutter:
     - content/party/zusatz/abendfrieden/
     - content/party/zusatz/siegel/
     - content/party/zusatz/zartbitter/
+    - content/party/zusatz/maskenball/
     - content/party/schlosskeller/
     - content/party/schlosskeller/tatmatrix/
     - content/party/schlosskeller/texte/
@@ -843,6 +844,8 @@ flutter:
     - content/party/siegel/texte/
     - content/party/zartbitter/
     - content/party/zartbitter/texte/
+    - content/party/maskenball/
+    - content/party/maskenball/texte/
     - content/welt/schlosskeller/
     - content/welt/gewoelbe/
     - content/welt/ravensmoor/
@@ -852,6 +855,7 @@ flutter:
     - content/welt/abendfrieden/
     - content/welt/siegel/
     - content/welt/zartbitter/
+    - content/welt/maskenball/
     - content/erzaehlung/
     - content/erzaehlung/ravensmoor/
     - content/erzaehlung/blue_palm/
@@ -862,6 +866,7 @@ flutter:
     - content/erzaehlung/abendfrieden/
     - content/erzaehlung/siegel/
     - content/erzaehlung/zartbitter/
+    - content/erzaehlung/maskenball/
     - content/sprachen/
     - content/sprachen/en/
     - content/einsaetze/
@@ -923,6 +928,9 @@ flutter:
     - family: Titel_zartbitter
       fonts:
         - asset: assets/fonts/titel/zartbitter.ttf
+    - family: Titel_maskenball
+      fonts:
+        - asset: assets/fonts/titel/maskenball.ttf
     - family: SpecialElite
       fonts:
         - asset: assets/fonts/SpecialElite-Regular.ttf
