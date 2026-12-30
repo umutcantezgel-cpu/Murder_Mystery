@@ -85,6 +85,8 @@ void main() {
   // SPRACHE=en, GERAET=klein|handy|pc, NUR=zettel (ohne zu spielen)
   final welt = Platform.environment, spr = welt['SPRACHE'] ?? 'de', geraet = welt['GERAET'] ?? 'handy';
   testWidgets('Eine ganze Probe', (t) async {
+    // Weiche Schatten wie auf einem Gerät. Am Ende muss es wieder sein wie vorher.
+    debugDisableShadows = false;
     final groesse = switch (geraet) { 'klein' => const Size(320, 568), 'pc' => const Size(1440, 810), _ => const Size(390, 844) };
     t.view.physicalSize = groesse * 1.5;
     t.view.devicePixelRatio = 1.5;
@@ -121,7 +123,10 @@ void main() {
     Scrollable.of(t.element(find.byType(Probenzettel))).position.jumpTo(0);
     await t.pump(const Duration(milliseconds: 400));
     await seiten('zettel');
-    if (welt['NUR'] == 'zettel') return;
+    if (welt['NUR'] == 'zettel') {
+      debugDisableShadows = true;
+      return;
+    }
     seite.beginne(Probenplan.frei(int.parse(welt['SAAT'] ?? '11'), 1));
     await t.pump(const Duration(seconds: 1));
     final plan = seite.probe!.plan;
@@ -142,6 +147,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 200));
     await seiten('schluss', hoechstens: 8);
     await t.pump(const Duration(seconds: 7));
+    debugDisableShadows = true;
   });
 
   testWidgets('Alle Übungen der Reihe nach, nur das Ergebnis', (t) async {
