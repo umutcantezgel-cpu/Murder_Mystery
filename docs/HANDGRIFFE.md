@@ -1087,6 +1087,18 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `regiebuch`: Zeichen im Souffleurbuch
+
+Oben ein kleines Theater mit Pappfiguren, darunter die Buchseite, davor fünf Dinge. Eine Zeile wird gespielt, dann steht am Rand ein Zeichen, und die Figur schaut herunter. Was es bedeutet, findet man heraus, indem man es tut: den Blasebalg halten, bis er voll ist, und loslassen (`luft`), die Sanduhr umdrehen und die Hände still halten (`warten`), den Trichter ans Ohr ziehen (`fluestern`), das Seil herunterziehen (`vorhang`), das Kissen schütteln (`schnee`). Falsch ist nicht schlimm, nur komisch. Jedes Zeichen kommt später wieder, dann muss man es noch wissen. Wer eins vergisst, sieht es danach an seinem Ding stehen. Regeln: `regiebuch_spiel.dart`, Bild: `bild/regiebuch.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeichen` | `id`, `tat` (jede nur einmal), `form` (sonst die `id`: `bogen`, `punkte`, `kringel`, `dach`, `sterne`, `welle`, `kreuz`, `pfeil`), `text`, was man darüber weiß, `gut`, was es heißt |
+| `zeilen` | `text`, `zeichen`, `rolle` (`dame`, `graf`, `holle`, `komiker`), `bild` (`saal`, `schloss`, `wald`, `winter`), `wort`, das vorgesagt wird |
+| `falsch` | je `tat` ein Satz, wenn sie nicht passt |
+| `stimme`, `tempo` | wer die Zeilen spricht, und wie lange ein Buchstabe dauert |
+| `merken` | gelernte Zeichen stehen gleich an ihrem Ding |
+
 ## `tischrunde`: halbe Sätze im Kreis
 
 Rund um einen langen Tisch liegt auf jedem Platz ein Blatt mit zwei Zeilen: Oben hört der Satz vom Nachbarn auf, unten fängt der nächste an. Man legt ein Blatt aus der Hand neben das letzte und liest mit dem Finger hinüber, von links unten nach rechts oben. Dabei leuchten die Wörter auf und werden vorgelesen, auch wenn es Unsinn ist. Passt es, rückt alles um einen Stuhl weiter, und ein Faden wächst um den Tisch. Tauschen kostet nichts, nur falsch gelesen zählt. Antippen liest von selbst vor. Regeln: `tischrunde_spiel.dart`, Bild: `bild/tischrunde.dart`.

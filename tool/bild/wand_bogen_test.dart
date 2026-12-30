@@ -199,6 +199,7 @@ import 'package:mordakte/handgriffe/bild/fleckenprobe.dart';
 import 'package:mordakte/handgriffe/bild/gegenton.dart';
 import 'package:mordakte/handgriffe/bild/anschrauben.dart';
 import 'package:mordakte/handgriffe/bild/tischrunde.dart';
+import 'package:mordakte/handgriffe/bild/regiebuch.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
 import 'package:mordakte/handgriffe/bild/radiobau.dart';
@@ -217,6 +218,8 @@ import 'package:mordakte/handgriffe/gegenton.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
 import 'package:mordakte/handgriffe/anschrauben.dart';
 import 'package:mordakte/handgriffe/tischrunde.dart';
+import 'package:mordakte/handgriffe/regiebuch.dart';
+import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
 import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
 import 'package:mordakte/handgriffe/papagei.dart';
@@ -1854,6 +1857,61 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'regiebuch') {
+        final zustand = t.state(find.byType(Regiebuch)) as dynamic, spiel = zustand.spiel as RegiebuchSpiel, plan = zustand.plan as Regieplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_00');
+        Future<void> bisZeichen() async {
+          for (var i = 0; i < 400 && !spiel.wartet; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 12);
+        }
+
+        Future<void> tu(Regietat tat, bool bild) async {
+          final a = plan.mitte(tat);
+          if (tat == Regietat.warten) {
+            await t.tapAt(a * u);
+            await _ruhe(t, 36);
+            if (bild) await knips();
+            await _ruhe(t, 34);
+          } else {
+            final f = await t.startGesture(a * u);
+            for (var i = 1; i < 30 && spiel.wartet; i++) {
+              final v = i / 24;
+              await f.moveTo(switch (tat) {
+                    Regietat.fluestern => Offset.lerp(a, plan.ohr + const Offset(0, 4.5), math.min(1, v))!,
+                    Regietat.vorhang => a + Offset(0, 9 * plan.k * v),
+                    Regietat.schnee => Offset.lerp(a, plan.fuss, math.min(1, v * 1.4))! + Offset(7 * math.sin(i * 0.9), 0),
+                    _ => a,
+                  } *
+                  u);
+              await _ruhe(t, 1);
+              if (bild && i == 15) await knips();
+            }
+            await f.up();
+          }
+          await _ruhe(t, 17);
+          if (bild) await knips();
+          await _ruhe(t, 50);
+        }
+
+        final gesehen = <Regietat>{};
+        await bisZeichen();
+        await tu(Regietat.schnee, true);
+        await tu(Regietat.vorhang, true);
+        while (!spiel.geschafft) {
+          await bisZeichen();
+          final neu = gesehen.add(spiel.dran.tat);
+          if (neu) await knips();
+          await tu(spiel.dran.tat, neu);
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'tischrunde') {

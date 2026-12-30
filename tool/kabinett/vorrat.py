@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'regiebuch': (['Das Regiebuch', 'The prompt book'], ['Am Rand stehen Zeichen, und niemand hat aufgeschrieben, was sie heißen. Hol Luft, warte, flüstere, zieh den Vorhang oder lass es schneien. Oben siehst du, ob es gestimmt hat.', 'There are signs in the margin, and nobody has written down what they mean. Breathe in, wait, whisper, pull the curtain or let it snow. The stage shows you whether you were right.'], 'brief', '2F6B6A'),
     'tischrunde': (['Der lange Tisch', 'The long table'], ['Auf jedem Blatt fängt unten ein Satz an, und nebenan hört er oben auf. Leg sie im Kreis und lies hinüber.', 'On every sheet a sentence starts at the bottom, and it ends at the top of the next. Lay them round the table and read across.'], 'brief', '8E6BA8'),
     'anschrauben': (['Das Schaltpult', 'The switchboard'], ['Alle Namensschilder sind ab. Sieh dir die Stecker an, hör hinein und schraub jedes dorthin, wo es hingehört.', 'All the name labels have come off. Look at the plugs, listen in, and screw each one back where it belongs.'], 'telefon', 'B98A3C'),
     'papagei': (['Der Papagei', 'The parrot'], ['Er redet mit allen Stimmen durcheinander. Fang seine Wörter und finde heraus, wen er nachmacht.', 'He talks in everybody’s voice at once. Catch his words and find out who he’s imitating.'], 'feder', '3E8E57'),
@@ -1025,6 +1026,73 @@ AUFGABEN['mitschrift'] = dict(
     treffer=[['Genau so klang es am {T}.', 'It sounded just like that on {T}.'], ['Strich für Strich wie am {T}.', 'Line for line like {T}.']],
     ende=[['{A} klopft an die Wand. „Schreiben Sie da etwa mit?“', '{A} knocks on the wall. “Are you writing this down?”'], ['{A} macht das also jede Woche. Immer an derselben Stelle ist Pause.', 'So {A} does this every week. The break always comes in the same place.'], ['Nebenan ist es jetzt still. Viel zu still.', 'It is quiet next door now. Far too quiet.'], ['{A} hört auf. Dafür fängt oben jemand an.', '{A} stops. And somebody upstairs starts.']],
     tage=[['Montag', 'Monday'], ['Dienstag', 'Tuesday'], ['Mittwoch', 'Wednesday'], ['Donnerstag', 'Thursday'], ['Freitag', 'Friday'], ['Samstag', 'Saturday'], ['Sonntag', 'Sunday']],
+)
+
+AUFGABEN['regiebuch'] = dict(
+    titel=[['Zeichen am Rand', 'Signs in the margin'], ['Was will das Kringelchen?', 'What does the squiggle want?'], ['Schnee im Wohnzimmer', 'Snow in the living room'], ['Das alte Regiebuch', 'The old prompt book'], ['Vorhang auf, Vorhang zu', 'Curtain up, curtain down']],
+    auftrag=['Finde heraus, was die Zeichen wollen.', 'Find out what the signs want.'],
+    hilfen=[['Schau, was gerade gesagt wurde. War es ein Scherz? Ein Abschied? Oder fehlt ein Wort?', 'Look at what has just been said. Was it a joke? A farewell? Or is a word missing?'], ['Falsch probieren schadet nicht. Es ist nur lustiger als gedacht.', 'Trying the wrong thing does no harm. It’s just funnier than planned.'], ['Ein Zeichen bedeutet immer dasselbe. Merk es dir für später.', 'A sign always means the same thing. Remember it for later.']],
+    ende=[['Alle verbeugen sich. Du bleibst im Kasten. So gehört es sich.', 'Everyone takes a bow. You stay in the box. That’s how it’s done.'], ['Applaus. Niemand hat gemerkt, dass du geraten hast.', 'Applause. Nobody noticed that you were guessing.'], ['Das Buch ist zu Ende. Der Staubfleck auf dem Kissen bleibt.', 'That’s the end of the book. The dust stays on the pillow.']],
+    hinweise={
+        'luft': ['Das steht hinter jedem sehr langen Satz.', 'It comes after every very long sentence.'],
+        'warten': ['Das steht hinter jedem Scherz.', 'It comes after every joke.'],
+        'fluestern': ['Das steht da, wo jemand nicht weiterweiß.', 'It comes where somebody has forgotten the next word.'],
+        'vorhang': ['Das steht ganz am Ende eines Stücks.', 'It comes at the very end of a play.'],
+        'schnee': ['Das steht überall, wo Winter ist.', 'It comes wherever it’s winter.'],
+    },
+    zeilen={
+        'warten': [
+            ['komiker', 'saal', ['Ich habe ein Buch über Geduld gekauft. Hoffentlich kommt es bald auf den Punkt.', 'I’ve bought a book about patience. I do hope it gets to the point soon.']],
+            ['komiker', 'saal', ['Mein Hund kann zählen. Bei drei frisst er die Wurst.', 'My dog can count. On three, he eats the sausage.']],
+            ['graf', 'schloss', ['Mein Schloss hat hundert Zimmer. Ich suche seit Mai die Küche.', 'My castle has a hundred rooms. I’ve been looking for the kitchen since May.']],
+            ['dame', 'saal', ['Mein Arzt hat mir Ruhe verordnet. Seitdem schläft er in meinem Sessel.', 'My doctor prescribed rest. He’s been asleep in my armchair ever since.']],
+            ['komiker', 'wald', ['Ich habe mich nie verlaufen. Nur der Weg war manchmal woanders.', 'I’ve never been lost. It’s just that the path was sometimes somewhere else.']],
+            ['graf', 'saal', ['Ich bin immer pünktlich. Nur eben nicht heute.', 'I’m always punctual. Just not today.']],
+            ['dame', 'schloss', ['Mein Alter verrate ich niemandem. Meine Schwester erzählt es allen.', 'I never tell anyone my age. My sister tells everyone.']],
+        ],
+        'luft': [
+            ['dame', 'saal', ['Zuerst deckte ich den Tisch, dann holte ich den Kuchen, dann die Katze vom Kuchen, dann deckte ich neu, und dann sagte ich ab.', 'First I laid the table, then fetched the cake, then fetched the cat off the cake, then laid the table again, then cancelled.']],
+            ['graf', 'schloss', ['Mein Großvater, sein Großvater, dessen Großvater und der Großvater auf dem Dachboden haben alle dieses eine Fenster nicht aufbekommen.', 'My grandfather, his grandfather, that one’s grandfather and the grandfather in the attic all failed to open this one window.']],
+            ['komiker', 'saal', ['Ich nahm den Bus, dann die Bahn, dann das Fahrrad, dann den Esel, dann den Bus, und dann stand ich vor meiner Tür.', 'I took the bus, the train, the bicycle, the donkey and the bus again, and there I was, standing at my own front door.']],
+            ['holle', 'saal', ['Erst die Kissen, dann die Decken, dann die Laken, dann die Vorhänge, dann noch einmal die Kissen, und abends wundern sich alle, dass ich gähne.', 'First the pillows, then the blankets, then the sheets, then the curtains, then the pillows again, and in the evening everyone wonders why I’m yawning.']],
+            ['dame', 'wald', ['Links war ein Baum, rechts war ein Baum, vor mir, hinter mir und über mir, und jemand fragte, wo denn der Wald sei.', 'There was a tree to my left, to my right, in front of me and behind me, and somebody asked where the wood was.']],
+            ['graf', 'wald', ['Ich ritt drei Tage nach Norden, drei nach Süden und drei nach Osten, und erst dann sagte mir jemand, dass mein Pferd im Kreis läuft.', 'I rode north for three days, south for three and east for three, and only then learnt that my horse was walking in circles.']],
+        ],
+        'fluestern': [
+            ['graf', 'schloss', ['Wo ist denn nur meine …', 'Where on earth is my …'], ['Krone', 'crown']],
+            ['dame', 'wald', ['Mitten im Wald wohnte eine alte …', 'Deep in the wood there lived an old …'], ['Hexe', 'witch']],
+            ['komiker', 'saal', ['Das ist mein bester Freund. Er heißt …', 'This is my best friend. His name’s …'], ['Herbert', 'Herbert']],
+            ['holle', 'saal', ['Nun bring mir bitte das große …', 'Now please bring me the big …'], ['Kissen', 'pillow']],
+            ['dame', 'saal', ['Und dann sagte er, ich sei sein …', 'And then he said I was his …'], ['Sonnenschein', 'sunshine']],
+            ['graf', 'saal', ['Gestatten, mein Name ist Graf von und zu …', 'Allow me. I’m the Count of …'], ['Hohenstolper', 'Stumbleton']],
+        ],
+        'vorhang': [
+            ['graf', 'schloss', ['Damit geht unsere Geschichte zu Ende. Gute Nacht.', 'And so our story ends. Good night.']],
+            ['dame', 'wald', ['Und so fanden sie alle wieder nach Hause.', 'And so they all found their way home.']],
+            ['komiker', 'saal', ['Das war mein letztes Lied. Ich danke Ihnen.', 'That was my last song. Thank you.']],
+            ['dame', 'saal', ['Sie heirateten, und die Torte reichte für alle.', 'They got married, and there was enough cake for everyone.']],
+            ['graf', 'wald', ['Nun reite ich fort und kehre nie zurück.', 'Now I ride away, never to return.']],
+            ['dame', 'schloss', ['Von da an war es im Schloss wieder still. Ende.', 'From then on the castle was quiet again. The end.']],
+        ],
+        'schnee': [
+            ['holle', 'winter', ['Kind, schüttle die Betten.', 'Child, shake out the beds.']],
+            ['dame', 'winter', ['Es war ein bitterkalter Morgen im Dezember.', 'It was a bitterly cold morning in December.']],
+            ['graf', 'winter', ['Johann, spann den Schlitten an.', 'Johann, harness the sleigh.']],
+            ['komiker', 'winter', ['Warum habe ich nur kurze Hosen eingepackt?', 'Why did I only pack shorts?']],
+            ['holle', 'winter', ['Dort unten ist ja noch alles grün.', 'It’s all still green down there.']],
+            ['dame', 'winter', ['Über Nacht war die Welt ganz leise geworden.', 'Overnight the world had gone very quiet.']],
+        ],
+        'egal': [
+            ['dame', 'saal', ['Guten Abend.', 'Good evening.']],
+            ['graf', 'schloss', ['Da kommt jemand.', 'Somebody’s coming.']],
+            ['komiker', 'saal', ['Moment, das ist mein Hut.', 'Wait, that’s my hat.']],
+            ['dame', 'wald', ['Hörst du das auch?', 'Can you hear that too?']],
+            ['graf', 'saal', ['Ich habe nichts gesagt.', 'I didn’t say anything.']],
+            ['holle', 'saal', ['Wer klopft denn da?', 'Who’s that knocking?']],
+            ['komiker', 'wald', ['Das war nicht ich.', 'That wasn’t me.']],
+            ['dame', 'schloss', ['Diese Tür war vorhin noch offen.', 'That door was open a moment ago.']],
+        ],
+    },
 )
 
 AUFGABEN['tischrunde'] = dict(

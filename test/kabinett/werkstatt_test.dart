@@ -45,6 +45,7 @@ import 'package:mordakte/handgriffe/fleckenprobe_spiel.dart';
 import 'package:mordakte/handgriffe/gegenton_spiel.dart';
 import 'package:mordakte/handgriffe/anschrauben_spiel.dart';
 import 'package:mordakte/handgriffe/tischrunde_spiel.dart';
+import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
 import 'package:mordakte/handgriffe/papagei_spiel.dart';
 import 'package:mordakte/handgriffe/planrolle_spiel.dart';
 import 'package:mordakte/handgriffe/schluesselbund_spiel.dart';
@@ -367,6 +368,19 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('regiebuch')) {
+      final s = RegiebuchSpiel(szene), grund = '$stufe $saat', arten = stufe > 2 ? 5 : 2 + stufe;
+      expect((s.zeichen.length, {for (final z in s.zeichen) z.tat}.length, {for (final z in s.zeichen) z.form}.length), (arten, arten, arten), reason: grund);
+      expect({for (final z in s.zeilen) z.zeichen}, hasLength(arten), reason: grund);
+      expect(s.zeilen.length, greaterThan(arten), reason: grund);
+      expect(s.zeilen.every((z) => z.text.isNotEmpty), isTrue, reason: grund);
+      for (var i = 0; i < 9000 && !s.fertig; i++) {
+        s.eile();
+        if (s.wartet) s.tu(s.dran.tat, (_, {tat}) {});
+        s.schritt(0.05, (_, {tat}) {});
+      }
+      expect((s.fertig, s.irrtum, s.ergebnis.guete), (true, 0, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('tischrunde')) {
       final s = TischrundeSpiel(szene), grund = '$stufe $saat';

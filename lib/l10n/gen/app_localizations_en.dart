@@ -27143,6 +27143,79 @@ class LEn extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'pressed on';
 
   @override
+  String get handgriff_regiebuch_auftrag =>
+      'Find out what the signs in the margin mean.';
+
+  @override
+  String get handgriff_regiebuch_anfang =>
+      'They’re acting up there. At the sign it’s your turn.';
+
+  @override
+  String get handgriff_regiebuch_probier =>
+      'Everyone’s looking at you. What does the sign want?';
+
+  @override
+  String get handgriff_regiebuch_kennst => 'You already know this sign.';
+
+  @override
+  String get handgriff_regiebuch_haende =>
+      'Hands off until the sand has run through.';
+
+  @override
+  String get handgriff_regiebuch_gestoert =>
+      'You fidgeted. Turn the hourglass over again.';
+
+  @override
+  String get handgriff_regiebuch_halten =>
+      'Hold the bellows until they’re full.';
+
+  @override
+  String get handgriff_regiebuch_ohr => 'Drag the funnel up to the ear.';
+
+  @override
+  String get handgriff_regiebuch_ziehen => 'Pull the rope down.';
+
+  @override
+  String get handgriff_regiebuch_schuetteln =>
+      'Shake the pillow from side to side.';
+
+  @override
+  String get handgriff_regiebuch_luft => 'Ah. Breathe in.';
+
+  @override
+  String get handgriff_regiebuch_warten =>
+      'Ah. Wait until everyone’s done laughing.';
+
+  @override
+  String get handgriff_regiebuch_fluestern => 'Ah. Whisper the next word.';
+
+  @override
+  String get handgriff_regiebuch_vorhang => 'Ah. Curtain.';
+
+  @override
+  String get handgriff_regiebuch_schnee => 'Ah. Snow.';
+
+  @override
+  String get handgriff_regiebuch_luft_falsch =>
+      'Someone up there takes a deep breath. And doesn’t know what for.';
+
+  @override
+  String get handgriff_regiebuch_warten_falsch =>
+      'Everyone waits. Nobody knows what for.';
+
+  @override
+  String get handgriff_regiebuch_fluestern_falsch =>
+      'Now it’s been said all over again, very obediently.';
+
+  @override
+  String get handgriff_regiebuch_vorhang_falsch =>
+      'The curtain falls. Behind it, they just carry on.';
+
+  @override
+  String get handgriff_regiebuch_schnee_falsch =>
+      'It’s snowing. Nobody on stage is dressed for it.';
+
+  @override
   String get handgriff_tischrunde_auftrag =>
       'A sentence starts at the bottom and ends next door.';
 

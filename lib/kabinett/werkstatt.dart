@@ -162,6 +162,7 @@ class Werkstatt {
         'papagei' => _papagei(r, s, v),
         'anschrauben' => _anschrauben(r, s, v),
         'tischrunde' => _tischrunde(r, s, v),
+        'regiebuch' => _regiebuch(r, s, v),
         'gegenton' => _gegenton(r, s, v),
         'planrolle' => _planrolle(r, s, v),
         'klappbuch' => _klappbuch(r, s, v),
@@ -784,6 +785,42 @@ class Werkstatt {
   }
 
   /// Ein Klappbuch, in dem auf jedem Streifen ein Hinweis steht. Je höher die Stufe, desto öfter steht da nur, was nicht stimmt.
+  /// Zeichen, die jedes Mal etwas anderes heißen. Beim ersten Mal hilft der Satz davor, später oft nur das Gedächtnis.
+  Json _regiebuch(Rng r, int s, Json v) {
+    final taten = (['luft', 'warten', 'fluestern', 'vorhang', 'schnee']..shuffleMit(r)).take(math.min(5, 3 + s)).toList();
+    final formen = ['bogen', 'punkte', 'kringel', 'dach', 'sterne', 'welle', 'kreuz', 'pfeil']..shuffleMit(r);
+    final folge = [for (var i = 0; i < taten.length; i++) i];
+    // Jedes Zeichen kommt wieder, irgendwann nach seinem ersten Auftritt und möglichst nicht gleich danach.
+    final nochmal = [...folge, ...([...folge]..shuffleMit(r))].take(2 + s * 2 - (s > 1 ? s - 1 : 0)).toList()..shuffleMit(r);
+    for (final z in nochmal) {
+      var ort = folge.length;
+      for (var i = 0; i < 6; i++) {
+        final o = folge.indexOf(z) + 1 + r.nextInt(folge.length - folge.indexOf(z));
+        if (folge[o - 1] != z && (o == folge.length || folge[o] != z)) {
+          ort = o;
+          break;
+        }
+      }
+      folge.insert(ort, z);
+    }
+    final zeilen = {for (final e in (v['zeilen']! as Json).entries) e.key: [...(e.value! as List)]..shuffleMit(r)}, war = <int>{};
+    return {
+      'merken': s == 0,
+      'zeichen': [
+        for (final (i, t) in taten.indexed) {'id': formen[i], 'tat': t, if (s < 3) 'text': _t((v['hinweise']! as Json)[t]! as List)},
+      ],
+      'zeilen': [
+        for (final z in folge)
+          () {
+            final egal = !war.add(z) && s > 1 && r.nextDouble() < 0.4 && zeilen['egal']!.isNotEmpty;
+            final alle = zeilen[egal ? 'egal' : taten[z]]!, j = alle.removeAt(0)! as List;
+            if (!egal) alle.add(j);
+            return {'zeichen': formen[z], 'rolle': j[0], 'bild': j[1], 'text': _t(j[2]! as List), if (j.length > 3) 'wort': _t(j[3]! as List)};
+          }(),
+      ],
+    };
+  }
+
   /// Halbe Sätze im Kreis, je Stufe ein Blatt mehr. Der letzte Satz hört auf dem ersten Blatt auf.
   Json _tischrunde(Rng r, int s, Json v) {
     final n = 4 + s, saetze = ([...(v['saetze']! as List).cast<List<Object?>>()]..shuffleMit(r)).take(n).toList();

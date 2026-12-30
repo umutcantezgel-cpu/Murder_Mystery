@@ -1308,6 +1308,27 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const regiebuchSzene = <String, Object?>{
+  'handgriff': 'regiebuch',
+  'id': 'regiebuch',
+  'titel': 'Geschrieben, damit man schweigen kann',
+  'zeichen': [
+    {'id': 'bogen', 'tat': 'luft', 'text': 'Ein Bogen.', 'gut': 'Luft holen.'},
+    {'id': 'punkte', 'tat': 'warten'},
+    {'id': 'kringel', 'tat': 'fluestern'},
+    {'id': 'dach', 'tat': 'vorhang'},
+    {'id': 'sterne', 'tat': 'schnee'},
+  ],
+  'zeilen': [
+    {'text': 'Ich laufe meinem Arzt davon.', 'zeichen': 'punkte', 'rolle': 'komiker', 'bild': 'saal'},
+    {'text': 'Durch den Saal, über den Hof und wieder hinunter, weil ich den Schlüssel vergessen hatte.', 'zeichen': 'bogen', 'rolle': 'dame', 'bild': 'schloss'},
+    {'text': 'Der Wolf schlief ein, und', 'zeichen': 'kringel', 'rolle': 'dame', 'bild': 'wald', 'wort': 'unterdessen'},
+    {'text': 'Schüttle mein Bett gut auf.', 'zeichen': 'sterne', 'rolle': 'holle', 'bild': 'winter'},
+    {'text': 'Lebt wohl, ihr alten Mauern.', 'zeichen': 'dach', 'rolle': 'graf', 'bild': 'schloss'},
+    {'text': 'Ich wollte sie nicht unterbrechen.', 'zeichen': 'punkte', 'rolle': 'graf', 'bild': 'saal'},
+  ],
+};
+
 const tischrundeSzene = <String, Object?>{
   'handgriff': 'tischrunde',
   'id': 'tischrunde',

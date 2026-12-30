@@ -98,6 +98,9 @@ enum HandgriffArt {
   /// Halbe Sätze rund um einen Tisch: ein Blatt neben das andere legen und hinüberlesen (`tischrunde_spiel.dart`).
   tischrunde,
 
+  /// Zeichen am Rand eines Souffleurbuchs: ausprobieren, was sie auf der Bühne bewirken (`regiebuch_spiel.dart`).
+  regiebuch,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

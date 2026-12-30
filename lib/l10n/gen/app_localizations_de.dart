@@ -27220,6 +27220,78 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_regiebuch_auftrag =>
+      'Finde heraus, was die Zeichen am Rand bedeuten.';
+
+  @override
+  String get handgriff_regiebuch_anfang =>
+      'Oben wird gespielt. Beim Zeichen bist du dran.';
+
+  @override
+  String get handgriff_regiebuch_probier =>
+      'Alle schauen dich an. Was will das Zeichen?';
+
+  @override
+  String get handgriff_regiebuch_kennst => 'Dieses Zeichen kennst du schon.';
+
+  @override
+  String get handgriff_regiebuch_haende => 'Hände weg, bis der Sand durch ist.';
+
+  @override
+  String get handgriff_regiebuch_gestoert =>
+      'Du hast gezappelt. Dreh die Uhr noch einmal um.';
+
+  @override
+  String get handgriff_regiebuch_halten =>
+      'Halt den Blasebalg fest, bis er voll ist.';
+
+  @override
+  String get handgriff_regiebuch_ohr => 'Zieh den Trichter nach oben, ans Ohr.';
+
+  @override
+  String get handgriff_regiebuch_ziehen => 'Zieh das Seil nach unten.';
+
+  @override
+  String get handgriff_regiebuch_schuetteln =>
+      'Schüttle das Kissen hin und her.';
+
+  @override
+  String get handgriff_regiebuch_luft => 'Ah. Luft holen.';
+
+  @override
+  String get handgriff_regiebuch_warten =>
+      'Ah. Warten, bis alle ausgelacht haben.';
+
+  @override
+  String get handgriff_regiebuch_fluestern => 'Ah. Leise vorsagen.';
+
+  @override
+  String get handgriff_regiebuch_vorhang => 'Ah. Vorhang.';
+
+  @override
+  String get handgriff_regiebuch_schnee => 'Ah. Schnee.';
+
+  @override
+  String get handgriff_regiebuch_luft_falsch =>
+      'Oben holt jemand Luft. Und weiß nicht, wofür.';
+
+  @override
+  String get handgriff_regiebuch_warten_falsch =>
+      'Alle warten. Niemand weiß, worauf.';
+
+  @override
+  String get handgriff_regiebuch_fluestern_falsch =>
+      'Jetzt wurde es brav noch einmal gesagt.';
+
+  @override
+  String get handgriff_regiebuch_vorhang_falsch =>
+      'Der Vorhang fällt. Dahinter wird weitergespielt.';
+
+  @override
+  String get handgriff_regiebuch_schnee_falsch =>
+      'Es schneit. Niemand auf der Bühne ist dafür angezogen.';
+
+  @override
   String get handgriff_tischrunde_auftrag =>
       'Unten fängt ein Satz an, nebenan hört er auf.';
 

@@ -43574,6 +43574,126 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, was die Zeichen am Rand bedeuten.'**
+  String get handgriff_regiebuch_auftrag;
+
+  /// Erste Zeile: gleich kommt ein Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Oben wird gespielt. Beim Zeichen bist du dran.'**
+  String get handgriff_regiebuch_anfang;
+
+  /// Ein neues Zeichen, über das nichts bekannt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schauen dich an. Was will das Zeichen?'**
+  String get handgriff_regiebuch_probier;
+
+  /// Das Zeichen kam schon einmal vor
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Zeichen kennst du schon.'**
+  String get handgriff_regiebuch_kennst;
+
+  /// Die Sanduhr läuft, man darf nichts anfassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hände weg, bis der Sand durch ist.'**
+  String get handgriff_regiebuch_haende;
+
+  /// Während der Sanduhr etwas angefasst
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast gezappelt. Dreh die Uhr noch einmal um.'**
+  String get handgriff_regiebuch_gestoert;
+
+  /// Der Blasebalg wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Blasebalg fest, bis er voll ist.'**
+  String get handgriff_regiebuch_halten;
+
+  /// Der Flüstertrichter wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Trichter nach oben, ans Ohr.'**
+  String get handgriff_regiebuch_ohr;
+
+  /// Das Seil wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Seil nach unten.'**
+  String get handgriff_regiebuch_ziehen;
+
+  /// Das Kissen wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Schüttle das Kissen hin und her.'**
+  String get handgriff_regiebuch_schuetteln;
+
+  /// Das Zeichen heißt: Luft holen
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Luft holen.'**
+  String get handgriff_regiebuch_luft;
+
+  /// Das Zeichen heißt: warten
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Warten, bis alle ausgelacht haben.'**
+  String get handgriff_regiebuch_warten;
+
+  /// Das Zeichen heißt: vorsagen
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Leise vorsagen.'**
+  String get handgriff_regiebuch_fluestern;
+
+  /// Das Zeichen heißt: Vorhang
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Vorhang.'**
+  String get handgriff_regiebuch_vorhang;
+
+  /// Das Zeichen heißt: Schnee
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Schnee.'**
+  String get handgriff_regiebuch_schnee;
+
+  /// Falsch probiert: Luft geholt
+  ///
+  /// In de, this message translates to:
+  /// **'Oben holt jemand Luft. Und weiß nicht, wofür.'**
+  String get handgriff_regiebuch_luft_falsch;
+
+  /// Falsch probiert: gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Alle warten. Niemand weiß, worauf.'**
+  String get handgriff_regiebuch_warten_falsch;
+
+  /// Falsch probiert: vorgesagt
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt wurde es brav noch einmal gesagt.'**
+  String get handgriff_regiebuch_fluestern_falsch;
+
+  /// Falsch probiert: Vorhang gezogen
+  ///
+  /// In de, this message translates to:
+  /// **'Der Vorhang fällt. Dahinter wird weitergespielt.'**
+  String get handgriff_regiebuch_vorhang_falsch;
+
+  /// Falsch probiert: Schnee geschüttelt
+  ///
+  /// In de, this message translates to:
+  /// **'Es schneit. Niemand auf der Bühne ist dafür angezogen.'**
+  String get handgriff_regiebuch_schnee_falsch;
+
   /// Auftrag: Blätter mit halben Sätzen rund um einen Tisch in die richtige Reihenfolge bringen
   ///
   /// In de, this message translates to:
