@@ -98,6 +98,7 @@ bool geschafft(MetaStore meta, String was) => switch (was) {
       'spiel:elstern' => meta.elstern.gefasst + meta.elstern.entwischt > 0,
       'spiel:kalender' => meta.kalender.blaetter > 0,
       'spiel:butler' => meta.butler.dienste > 0,
+      'spiel:boule' => ((meta.altstadt?['boule'] as Map?)?['bilanz'] as Map?)?.isNotEmpty ?? false,
       'spiel:gericht' => meta.verhandelt,
       'spiel:buero' => (meta.buero['besucht'] as Map?)?.isNotEmpty ?? false,
       _ => meta.ermittlungFertig(was) != null,
@@ -150,6 +151,7 @@ const platten = [
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
+  Platte('spiel_boule', 'Lauf, Gerda!', Color(0xFFB8C4CC), kapitel: 'spiel:boule'),
   Platte('lichterfest', 'Wer fängt an?', Color(0xFFF0B27A), kapitel: 'lichterfest'),
   // Aus den Spielteilen außerhalb der Akten.
   Platte('spiel_puppenhaus', 'Wer steht im Salon?', Color(0xFFE59BB0), kapitel: 'spiel:knobeln', rueckseite: 'Lauter kleine Schubladen', rueckstueck: 'spiel_kabinett', zugabe: 'Redaktionsschluss um sechs', zugabestueck: 'spiel_zeitung'),

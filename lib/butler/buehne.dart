@@ -175,7 +175,8 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
 
   /// Nach der Lage auf der Tastatur, damit es auch auf anderen Belegungen links, rechts, hoch und runter ist.
   static final _linkeHand = {PhysicalKeyboardKey.keyA: Seite.links, PhysicalKeyboardKey.keyD: Seite.rechts, PhysicalKeyboardKey.keyW: Seite.hoch, PhysicalKeyboardKey.keyS: Seite.runter};
-  static final _ok = {LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space, LogicalKeyboardKey.keyE, LogicalKeyboardKey.gameButtonA};
+  /// E drückt überall im Spiel den Hauptknopf, also auch hier. Leertaste und E liegen bei der linken Hand.
+  static final _ok = {LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.gameButtonA, ..._links}, _links = {LogicalKeyboardKey.space, LogicalKeyboardKey.keyE};
 
   KeyEventResult _taste(FocusNode n, KeyEvent e) {
     if (_pause || !(ModalRoute.of(context)?.isCurrent ?? true)) return KeyEventResult.ignored;
@@ -189,7 +190,7 @@ class ButlerbuehneState extends State<Butlerbuehne> with SingleTickerProviderSta
       return KeyEventResult.handled;
     }
     if (_ok.contains(e.logicalKey)) {
-      final i = zwei && e.logicalKey != LogicalKeyboardKey.space && e.logicalKey != LogicalKeyboardKey.keyE ? 1 : 0;
+      final i = zwei && !_links.contains(e.logicalKey) ? 1 : 0;
       if (e is KeyDownEvent) werk.druck(i, null);
       if (e is KeyUpEvent) werk.los(i);
       return KeyEventResult.handled;

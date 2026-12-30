@@ -180,6 +180,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'altstadt_abend': altstadtAbend,
   'altstadt_regen': altstadtRegen,
   'lichterfest': lichterfest,
+  'spiel_boule': boule,
   'beschattung': beschattung,
   // Heiligabend im Haus der Detektei
   'einer_mehr': einerMehr,
