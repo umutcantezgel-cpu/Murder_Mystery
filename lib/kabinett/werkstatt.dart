@@ -156,6 +156,7 @@ class Werkstatt {
         'schluesselbund' => _schluesselbund(r, s, v),
         'kopfhoerer' => _kopfhoerer(r, s, v),
         'radiobau' => _radiobau(r, s, v),
+        'tastenplan' => _tastenplan(r, s, v),
         'verteilen' => _verteilen(r, s, v),
         'mitschrift' => _mitschrift(r, s, v),
         'drahtschatten' => _drahtschatten(r, s, v),
@@ -771,6 +772,33 @@ class Werkstatt {
       'ganz': _t(r.pick(v['ganz']! as List)),
       'ende': _satz(r.pick(v['ende']! as List), {'A': wer.last.value.name}),
       if (dunkel) 'hilfen': [for (final h in v['horchhilfen']! as List) _t(h)],
+    };
+  }
+
+  /// Ein Haus auf einer Tastatur. Ab der dritten Stufe können Farbe und Richtung vertauscht sein, und das Klavier wartet nicht ewig.
+  Json _tastenplan(Rng r, int s, Json v) {
+    final berg = const [2, 3, 3, 4, 4][s], tal = const [2, 2, 3, 3, 4][s];
+    final alle = [...(v['raeume']! as List).cast<List<Object?>>()]..shuffleMit(r);
+    // Das Klavier steht immer irgendwo im Haus.
+    final klavier = alle.firstWhere((x) => x[0] == 'klavier'), rest = alle.where((x) => x != klavier).take(berg + tal - 1), zimmer = [klavier, ...rest]..shuffleMit(r);
+    final raeume = [
+      for (final (i, x) in zimmer.indexed) {'id': x[0], 'name': _t(x[1]), 'seite': i < berg ? 'berg' : 'tal', 'b': 7 + r.nextInt(6), 'bild': x[0], 'text': _t(x[2])},
+    ];
+    final ids = [for (final x in zimmer) x[0]! as String], hoert = ([...ids]..shuffleMit(r)).take(const [3, 3, 4, 4, 5][s]).toList();
+    // Niemand geht zweimal nacheinander ins selbe Zimmer.
+    final geht = [...ids]..shuffleMit(r);
+    final gedreht = s < 2 ? 0 : (s == 2 ? 1 + r.nextInt(2) : (s == 3 ? 1 + r.nextInt(3) : 2 + r.nextInt(2)));
+    return {
+      'auftrag': _t(v['auftrag']),
+      'rand': _t(r.pick(v['rand']! as List)),
+      'raeume': raeume,
+      'hoert': hoert.join(','),
+      'runde': [for (final id in geht.take(const [2, 3, 4, 5, 6][s])) {'raum': id, 'text': _t(zimmer.firstWhere((x) => x[0] == id)[3])}],
+      if (gedreht & 1 == 1) 'berg': 'schwarz',
+      if (gedreht & 2 == 2) 'spiegel': true,
+      if (s > 1) 'eile': const [0, 0, 10, 8, 6][s],
+      if (r.nextInt(2) == 0) 'figur': 'katze',
+      'ende': _t(r.pick(v['ende']! as List)),
     };
   }
 

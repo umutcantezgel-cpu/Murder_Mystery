@@ -2676,11 +2676,9 @@
   },
   {
    "id": "r_tasten9",
-   "art": "zuordnen",
+   "art": "handgriff",
    "titel": "Ein Haus mit achtundachtzig Tasten",
-   "text": [
-    "Am Rand steht: „Weiß ist Bergseite. Schwarz ist Talseite. Links ist links. Bitte nur einmal anschlagen, wir sind nicht taub.“"
-   ],
+   "text": [],
    "hilfen": [
     "Stell dich in den Flur und sieh zum Berg. Auf dieser Seite liegen Zimmer, Schwestern und Wintergarten.",
     "Der Keller liegt links, die Pforte rechts. Beide zeigen ins Tal."
@@ -2691,20 +2689,102 @@
    "gibt": [
     "f_tasten9"
    ],
-   "links": [
-    "Die weiße Taste ganz links",
-    "Die weiße Taste in der Mitte",
-    "Die weiße Taste ganz rechts",
-    "Eine schwarze Taste links",
-    "Eine schwarze Taste rechts"
-   ],
-   "rechts": [
-    "Heddas Zimmer, die letzte Tür am Flur",
-    "Das Schwesternzimmer",
-    "Der Wintergarten, hinter dem Tagesraum",
-    "Der Keller, unter der schmalen Tür",
-    "Der Eingang mit der Pforte"
-   ]
+   "szene": {
+    "titel": "Ein Haus mit achtundachtzig Tasten",
+    "auftrag": "Jede Taste ist ein Zimmer. Nur welches?",
+    "handgriff": "tastenplan",
+    "hoert": "zimmer,eingang,winter,keller,schwester",
+    "eile": 9,
+    "anfang": "Herr Habicht übt gerade. Welches Zimmer meint er?",
+    "dann": "Nun gehst du los. Schlag auf dem Blatt an, was er gleich spielt.",
+    "rand": "Bitte nur einmal anschlagen, wir sind nicht taub.",
+    "raeume": [
+     {
+      "id": "zimmer",
+      "name": "Heddas Zimmer",
+      "seite": "berg",
+      "b": 10.0,
+      "bild": "bett",
+      "text": "Heddas Zimmer, die letzte Tür am Flur. Tiefer geht es nicht."
+     },
+     {
+      "id": "schwester",
+      "name": "Schwestern",
+      "seite": "berg",
+      "b": 8.0,
+      "bild": "schreibtisch",
+      "text": "Das Schwesternzimmer. Weiß und noch ein Stück links."
+     },
+     {
+      "id": "tages",
+      "name": "Tagesraum",
+      "seite": "berg",
+      "b": 12.0,
+      "bild": "klavier"
+     },
+     {
+      "id": "winter",
+      "name": "Wintergarten",
+      "seite": "berg",
+      "b": 9.0,
+      "bild": "palme",
+      "text": "Der Wintergarten, hinter dem Tagesraum. So hoch wie die Palme."
+     },
+     {
+      "id": "keller",
+      "name": "Keller",
+      "seite": "tal",
+      "b": 11.0,
+      "bild": "kessel",
+      "text": "Der Keller, unter der schmalen Tür. Tief und schwarz, das passt."
+     },
+     {
+      "id": "kueche",
+      "name": "Teeküche",
+      "seite": "tal",
+      "b": 7.0,
+      "bild": "tassen"
+     },
+     {
+      "id": "eingang",
+      "name": "Eingang",
+      "seite": "tal",
+      "b": 12.0,
+      "bild": "pforte",
+      "text": "Der Eingang mit der Pforte. Ein hoher Ton, und eine schwarze Taste."
+     },
+     {
+      "id": "terrasse",
+      "name": "Terrasse",
+      "seite": "tal",
+      "b": 9.0,
+      "bild": "bank"
+     }
+    ],
+    "runde": [
+     {
+      "raum": "kueche",
+      "text": "Vierzig Tassen und ein Ton. Er kommt, bevor du eine anfasst."
+     },
+     {
+      "raum": "winter",
+      "text": "Du stehst neben der Palme, und da ist er. Die Palme sagt nichts."
+     },
+     {
+      "raum": "eingang",
+      "text": "Der Ton ist schneller an der Pforte als dein Gruß."
+     },
+     {
+      "raum": "schwester",
+      "text": "Das Schwesternzimmer. Auf die Sekunde genau."
+     },
+     {
+      "raum": "zimmer",
+      "text": "Heddas Zimmer. Sehr leise, sehr weit weg und sehr tief."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_rat9",
