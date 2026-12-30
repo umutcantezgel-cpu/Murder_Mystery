@@ -259,7 +259,7 @@ class _PapageiState extends HandgriffZustand<Papagei> {
         // Jede Stimme hat ihre Tonlage, er selbst kräht.
         final v = feder!.stimme;
         if (v == null) {
-          _klinge('sache_vogel', 0.4, 0.8);
+          _klinge('unruh_kraechz', 0.35, 1.1);
           if (RegExp('^(kuckuck|cuckoo)', caseSensitive: false).hasMatch(feder.wort)) {
             _kuckuck = 1.6;
             _klinge('unruh_kuckuck', 0.4, 1, 350);
@@ -279,7 +279,7 @@ class _PapageiState extends HandgriffZustand<Papagei> {
         melde(l.handgriff_papagei_frueh);
       case Papasagt.eigen:
         Haptics.selection();
-        _klinge('sache_vogel', 0.35, 1.2);
+        _klinge('unruh_kraechz', 0.3, 1.25);
         melde(l.handgriff_papagei_eigen);
       case Papasagt.satz:
         Haptics.medium();
@@ -296,7 +296,7 @@ class _PapageiState extends HandgriffZustand<Papagei> {
         Haptics.light();
         _schuettelt = 1;
         _falsch = ding;
-        _klinge('sache_vogel', 0.45, 0.7);
+        _klinge('unruh_kraechz', 0.4, 0.9);
         melde(widget.szene.text('falsch', l.handgriff_papagei_falsch));
       case Papasagt.richtig:
         Haptics.medium();

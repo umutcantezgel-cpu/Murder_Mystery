@@ -1094,6 +1094,39 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `regiebuch`: Zeichen im Souffleurbuch
+
+Oben ein kleines Theater mit Pappfiguren, darunter die Buchseite, davor fünf Dinge. Eine Zeile wird gespielt, dann steht am Rand ein Zeichen, und die Figur schaut herunter. Was es bedeutet, findet man heraus, indem man es tut: den Blasebalg halten, bis er voll ist, und loslassen (`luft`), die Sanduhr umdrehen und die Hände still halten (`warten`), den Trichter ans Ohr ziehen (`fluestern`), das Seil herunterziehen (`vorhang`), das Kissen schütteln (`schnee`). Falsch ist nicht schlimm, nur komisch. Jedes Zeichen kommt später wieder, dann muss man es noch wissen. Wer eins vergisst, sieht es danach an seinem Ding stehen. Regeln: `regiebuch_spiel.dart`, Bild: `bild/regiebuch.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `zeichen` | `id`, `tat` (jede nur einmal), `form` (sonst die `id`: `bogen`, `punkte`, `kringel`, `dach`, `sterne`, `welle`, `kreuz`, `pfeil`), `text`, was man darüber weiß, `gut`, was es heißt |
+| `zeilen` | `text`, `zeichen`, `rolle` (`dame`, `graf`, `holle`, `komiker`), `bild` (`saal`, `schloss`, `wald`, `winter`), `wort`, das vorgesagt wird |
+| `falsch` | je `tat` ein Satz, wenn sie nicht passt |
+| `stimme`, `tempo` | wer die Zeilen spricht, und wie lange ein Buchstabe dauert |
+| `merken` | gelernte Zeichen stehen gleich an ihrem Ding |
+
+## `tischrunde`: halbe Sätze im Kreis
+
+Rund um einen langen Tisch liegt auf jedem Platz ein Blatt mit zwei Zeilen: Oben hört der Satz vom Nachbarn auf, unten fängt der nächste an. Man legt ein Blatt aus der Hand neben das letzte und liest mit dem Finger hinüber, von links unten nach rechts oben. Dabei leuchten die Wörter auf und werden vorgelesen, auch wenn es Unsinn ist. Passt es, rückt alles um einen Stuhl weiter, und ein Faden wächst um den Tisch. Tauschen kostet nichts, nur falsch gelesen zählt. Antippen liest von selbst vor. Regeln: `tischrunde_spiel.dart`, Bild: `bild/tischrunde.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `blaetter` | vier bis neun, schon in der richtigen Reihenfolge: `id`, `oben`, `unten`, `gut`, wenn es liegt. Fehlt `oben` oder `unten`, ist der Rand umgeknickt. `zu`: liegt mit der Schrift nach unten. Haben das letzte `unten` und das erste `oben` einen Text, liest man am Ende auch noch von dort nach dort |
+| `liegt` | so viele liegen von Anfang an (sonst eins) |
+| `stapel` | Reihenfolge in der Hand, Kennungen mit Komma |
+| `anfang`, `falsch` | was zuerst dasteht, und was kommt, wenn der Satz nicht stimmt |
+
+## `anschrauben`: Schilder für ein Schaltpult
+
+Ein altes Telefonpult, an dem die Namensschilder fehlen. Man tippt eine Leitung an und sieht ihren Stecker aus der Nähe: Was klebt daran, wer hat ihn so benutzt? Noch einmal getippt oder zur Buchse gezogen, steckt er, und man hört hinein. Dann nimmt man ein Schild vom Tablett, hält es an die Leitung und dreht seine beiden Schrauben fest, mit Gedrückthalten oder mit dem Finger im Kreis. Erst wenn beide sitzen, zeigt sich, ob es stimmt: Das Lämpchen bleibt an, oder das Schild fällt wieder ab. Lockere Schilder kann man abnehmen und tauschen. Eine Leitung ohne Schild blinkt am Ende. Regeln: `anschrauben_spiel.dart`, Bild: `bild/anschrauben.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `orte` | drei bis sechs Leitungen: `id`, `spur` (was am Stecker zu sehen ist: `lineal`, `vogel`, `lavendel`, `watte`, `handschuh`, `kruemel`, `tinte`, `schleife`, `pflaster`, `wolle`, `farbe`, `katze`, `knoten`, `mehl`, `noten`, sonst nagelneu mit frischem Holzstaub), `text` dazu, `hoert` und `klang` (Geräusche mit Komma) beim Einstecken |
+| `schilder` | zwei bis sechs: `id`, `name`, `ort` (Kennung der Leitung, ohne gehört es nirgends hin), `text`, wenn man es nimmt, `gut`, wenn es fest ist |
+| `anfang`, `falsch` | was zuerst dasteht, und was kommt, wenn ein Schild wieder abfällt |
+
 ## `papagei`: Stimmen aus einem Vogel
 
 Ein Papagei macht mehrere Leute durcheinander nach. Man zieht ihm ein Stück Zucker aus der Schale zum Schnabel, dann redet er: Jedes Wort ist eine Feder, jede Stimme hat ihre eigene Farbe, ihr eigenes Muster und ihre eigene Tonlage. Man fängt die Wörter in der richtigen Reihenfolge, in der Luft oder auf der Theke, sie hängen dann an der Schnur ihrer Stimme. Ist der Satz fertig, nimmt man seine Federn und steckt sie zu dem Ding, das dem Menschen gehört. Was der Vogel von sich aus sagt, kommt auf grauen Federn. Nichts läuft davon, liegen gebliebene Federn warten. Regeln: `papagei_spiel.dart`, Bild: `bild/papagei.dart`.

@@ -926,6 +926,35 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('zeichen', 'zeile', 'patzer') and szene['handgriff'] == 'regiebuch':
+            # `+zeichen bogen tat=luft`: was man über das Zeichen weiß, darunter, was es bedeutet. `+zeile zeichen=bogen rolle=dame bild=saal`:
+            # der gesprochene Text, darunter das Wort, das man vorsagt. `+patzer tat=schnee`: was man sagt, wenn es falsch schneit.
+            if t.typ == 'zeichen':
+                szene.setdefault('zeichen', []).append({'id': t.id, 'tat': t.werte['tat'], **({'form': t.werte['form']} if 'form' in t.werte else {}), **{k: zusammen(d, [z]) for k, z in zip(('text', 'gut'), zeilen)}})
+            elif t.typ == 'zeile':
+                szene.setdefault('zeilen', []).append({'zeichen': t.werte['zeichen'], 'rolle': t.werte['rolle'], 'bild': t.werte['bild'], **{k: zusammen(d, [z]) for k, z in zip(('text', 'wort'), zeilen)}})
+            else:
+                szene.setdefault('falsch', {})[t.werte['tat']] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'falsch', 'blatt') and szene['handgriff'] == 'tischrunde':
+            # `+blatt fatma` in der richtigen Reihenfolge, darunter die Zeile oben (das Ende vom Satz davor) und die unten (der Anfang vom nächsten).
+            # `nur=oben` oder `nur=unten`: Die andere ist umgeknickt. `zu=ja`: Es liegt mit der Schrift nach unten.
+            if t.typ == 'blatt':
+                felder = () if 'zu' in t.werte else (t.werte['nur'],) if 'nur' in t.werte else ('oben', 'unten')
+                szene.setdefault('blaetter', []).append({'id': t.id, **({'zu': True} if 'zu' in t.werte else {}), **{k: zusammen(d, [z]) for k, z in zip((*felder, 'gut'), zeilen)}})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('anfang', 'falsch', 'leitung', 'schild') and szene['handgriff'] == 'anschrauben':
+            # `+leitung a spur=lineal klang=ticken`, darunter, was am Stecker auffällt, und was man hört.
+            # `+schild crane ort=a` mit `# Crane`, darunter, wer das ist, und was dasteht, wenn es fest ist.
+            if t.typ in ('anfang', 'falsch'):
+                szene[t.typ] = zusammen(d, zeilen)
+            elif t.typ == 'leitung':
+                szene.setdefault('orte', []).append({'id': t.id, **{k: t.werte[k] for k in ('spur', 'klang') if k in t.werte}, **{k: zusammen(d, [z]) for k, z in zip(('text', 'hoert'), zeilen)}})
+            else:
+                szene.setdefault('schilder', []).append({'id': t.id, 'name': titel(t), **({'ort': t.werte['ort']} if 'ort' in t.werte else {}), **{k: zusammen(d, [z]) for k, z in zip(('text', 'gut'), zeilen)}})
+            continue
         if t.typ in ('anfang', 'falsch', 'stimme', 'eigen') and szene['handgriff'] == 'papagei':
             # `+stimme tams ding=fischtuete runde=1` mit `# Frau Tams aus der Fischbude`, darunter ihr Satz, was man über das Ding weiß, und was dasteht, wenn beides beisammen ist.
             # `+eigen runde=2` mit Wörtern, die er von sich aus sagt.
@@ -1765,6 +1794,32 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'regiebuch':
+        ids, tat = [x['id'] for x in szene.get('zeichen', [])], {x['tat'] for x in szene.get('zeichen', [])}
+        if not ids or len(tat) != len(ids) or tat - {'luft', 'warten', 'fluestern', 'vorhang', 'schnee'}:
+            raise Fehler(f'Zeile {b.nr}: `regiebuch` braucht `+zeichen` mit je einer eigenen `tat` (luft, warten, fluestern, vorhang, schnee)')
+        for x in szene.get('zeilen', []):
+            if x['zeichen'] not in ids or x['rolle'] not in ('dame', 'graf', 'holle', 'komiker') or x['bild'] not in ('saal', 'schloss', 'wald', 'winter'):
+                raise Fehler(f'Zeile {b.nr}: `+zeile` mit unbekanntem Zeichen, unbekannter Rolle oder unbekanntem Bild')
+        if fehlt := [x for x in ids if x not in [y['zeichen'] for y in szene.get('zeilen', [])]]:
+            raise Fehler(f'Zeile {b.nr}: Diese Zeichen kommen in keiner `+zeile` vor: {", ".join(fehlt)}')
+    if szene['handgriff'] == 'tischrunde':
+        bl, liegt = szene.get('blaetter', []), szene.get('liegt', 1)
+        if not 4 <= len(bl) <= 9 or not 1 <= liegt <= len(bl) - 2:
+            raise Fehler(f'Zeile {b.nr}: `tischrunde` braucht vier bis neun `+blatt`, und mindestens zwei davon noch in der Hand')
+        for i in range(liegt - 1, len(bl) - 1):
+            if not bl[i].get('unten') or not bl[i + 1].get('oben'):
+                raise Fehler(f'Zeile {b.nr}: Zwischen `+blatt {bl[i]["id"]}` und `+blatt {bl[i + 1]["id"]}` fehlt ein halber Satz')
+        if fremd := [x for x in szene.get('stapel', '').split(',') if x and x not in [y['id'] for y in bl[liegt:]]]:
+            raise Fehler(f'Zeile {b.nr}: `stapel` nennt, was nicht in der Hand ist: {", ".join(fremd)}')
+    if szene['handgriff'] == 'anschrauben':
+        orte, ziele = [o['id'] for o in szene.get('orte', ())], [x['ort'] for x in szene.get('schilder', ()) if 'ort' in x]
+        if not 3 <= len(orte) <= 6 or not 2 <= len(szene.get('schilder', ())) <= 6:
+            raise Fehler(f'Zeile {b.nr}: `anschrauben` braucht drei bis sechs `+leitung` und zwei bis sechs `+schild`')
+        if not ziele or len(set(ziele)) != len(ziele) or set(ziele) - set(orte):
+            raise Fehler(f'Zeile {b.nr}: Jedes `+schild` braucht `ort=` mit einer eigenen `+leitung`')
+        if ohne := [o['id'] for o in szene['orte'] if not o.get('text')]:
+            raise Fehler(f'Zeile {b.nr}: Bei `+leitung` fehlt, was am Stecker auffällt: {", ".join(ohne)}')
     if szene['handgriff'] == 'papagei':
         if not 2 <= len(szene.get('stimmen', ())) <= 6 or any(not 1 <= len(r['stimmen']) <= 3 for r in szene['runden']):
             raise Fehler(f'Zeile {b.nr}: `papagei` braucht zwei bis sechs `+stimme`, in jeder Runde eine bis drei')

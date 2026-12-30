@@ -1229,40 +1229,94 @@ Ein Kissen, ein Hustenbonbon, ein Löffel. Und ein dickes graues Buch, in dem he
 # Die Zeichen entziffern
 = Decipher the signs
 
-@raetsel r_zeichen7 art=zuordnen gibt=f_dach
+@raetsel r_zeichen7 art=handgriff gibt=f_dach
 # Geschrieben, damit man schweigen kann
 = Written so that one can stay silent
 Fünf Zeichen. Wo sie stehen, verrät, was sie bedeuten.
 = Five signs. Where they stand tells you what they mean.
-+links
-Ein Bogen, nach jedem sehr langen Satz
-= An arc, after every very long sentence
-Zwei Punkte, hinter jedem Scherz
-= Two dots, after every joke
-Ein Kringel, vor dem Wort „unterdessen“
-= A little ring, before the word “meanwhile”
-Ein Dach, am Ende jeder Vorstellung
-= A roof, at the end of every performance
-Drei Sternchen, überall bei Frau Holle
-= Three little stars, all over Mother Holle
-+rechts
-Luft holen
-= Breathe in
-Warten, bis alle ausgelacht haben
-= Wait until everyone has finished laughing
-Leise vorsagen
-= Whisper it to her
-Vorhang
-= Curtain
-Schnee
-= Snow
 ? Fang mit den Scherzen an. Danach braucht man vor allem Zeit.
 = Start with the jokes. What you need after them is mostly time.
 ? Vor „unterdessen“ fürchtet sich Marlies. Da hilft ihr jemand.
 = Marlies is afraid of “meanwhile”. Somebody helps her there.
 ! Du blätterst zu Karte sieben. Hinter „Ich wusste,“ stehen ein Dach und drei Sternchen, mit Tinte. Darunter steht, wie auf jeder Seite, wann sie eingerichtet wurde: „Donnerstag, sechzehn Uhr.“ Die Tinte ist längst trocken.
 = You turn to card seven. After “I knew” stand a roof and three little stars, in ink. Below, as on every page, it says when it was set up: “Thursday, four in the afternoon.” The ink has been dry for hours.
-
+$ handgriff: "regiebuch"
+$ stimme: "marlies"
+$ tempo: 0.055
++zeichen punkte tat=warten
+Zwei Punkte, hinter jedem Scherz
+= Two dots, after every joke
+Warten, bis alle ausgelacht haben
+= Wait until everyone has finished laughing
++zeichen bogen tat=luft
+Ein Bogen, nach jedem sehr langen Satz
+= An arc, after every very long sentence
+Luft holen
+= Breathe in
++zeichen kringel tat=fluestern
+Ein Kringel, vor dem Wort „unterdessen“
+= A little ring, before the word “meanwhile”
+Leise vorsagen
+= Whisper it to her
++zeichen sterne tat=schnee
+Drei Sternchen, überall bei Frau Holle
+= Three little stars, all over Mother Holle
+Schnee
+= Snow
++zeichen dach tat=vorhang
+Ein Dach, am Ende jeder Vorstellung
+= A roof, at the end of every performance
+Vorhang
+= Curtain
++zeile zeichen=punkte rolle=komiker bild=saal
+Mein Arzt sagt, ich soll mehr laufen. Seitdem laufe ich ihm davon.
+= My doctor says I should run more. I have been running from him ever since.
++zeile zeichen=bogen rolle=dame bild=schloss
+Ich lief durch den Saal, durch die Küche, über den Hof, an den Pferden vorbei, die Treppe hinauf, und oben fiel mir ein: Ich wohne unten.
+= I ran through the hall, through the kitchen, across the yard, past the horses, up the stairs, and at the top I remembered: I live downstairs.
++zeile zeichen=kringel rolle=dame bild=wald
+Der Wolf legte sich ins Bett, und …
+= The wolf climbed into the bed, and …
+unterdessen
+= meanwhile
++zeile zeichen=sterne rolle=holle bild=winter
+Schüttle mein Bett gut auf, Kind, bis die Federn fliegen.
+= Shake my bed well, child, until the feathers fly.
++zeile zeichen=dach rolle=graf bild=schloss
+Lebt wohl, ihr alten Mauern. Die Heizung war immer zu kalt.
+= Farewell, you old walls. The heating was always too cold.
++zeile zeichen=punkte rolle=graf bild=saal
+Meine Frau spricht seit gestern nicht mit mir. Ich wollte sie nicht unterbrechen.
+= My wife has not spoken to me since yesterday. I did not want to interrupt her.
++zeile zeichen=sterne rolle=holle bild=winter
+Wer fleißig war, bekommt Gold. Wer faul war, bekommt meinen Mann.
+= Those who worked hard get gold. Those who were lazy get my husband.
++zeile zeichen=kringel rolle=dame bild=saal
+Die Gäste suchten den Kuchen, und …
+= The guests were looking for the cake, and …
+unterdessen
+= meanwhile
++zeile zeichen=bogen rolle=komiker bild=wald
+Ich habe eine Karte, einen Kompass, eine Lampe, ein Seil, drei Brote und einen Regenschirm, nur leider keine Ahnung, wo ich bin.
+= I have a map, a compass, a lamp, a rope, three sandwiches and an umbrella, just sadly no idea where I am.
++zeile zeichen=dach rolle=dame bild=wald
+Und wenn sie nicht gestorben sind, dann suchen sie noch heute.
+= And if they have not died, they are still searching today.
++patzer tat=luft
+Sie holt tief Luft. Dann merkt sie, dass der Satz schon vorbei war.
+= She takes a deep breath. Then she notices the sentence was already over.
++patzer tat=warten
+Alle warten. Eine Dame in Reihe drei packt ein Bonbon aus.
+= Everybody waits. A lady in row three unwraps a sweet.
++patzer tat=fluestern
+Du flüsterst. Oben sagt man es brav noch einmal.
+= You whisper. Up there, they obediently say it once more.
++patzer tat=vorhang
+Der Vorhang fällt. Dahinter spielt man höflich weiter.
+= The curtain falls. Behind it, they politely carry on.
++patzer tat=schnee
+Es schneit. Niemand auf der Bühne ist dafür angezogen.
+= It is snowing. Nobody on stage is dressed for it.
 // ----- Die Souffleuse in der Pause
 @gespraech sacht wenn=ereignis:karte7,!verhoer:v_sacht
 Frau Sacht hat den Kasten nicht verlassen. Sie poliert die kleine Lampe mit dem Ärmel, obwohl sie längst glänzt.

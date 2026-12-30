@@ -27285,6 +27285,132 @@ class LDe extends L {
   String get handgriff_fleckenprobe_gedrueckt => 'aufgedrückt';
 
   @override
+  String get handgriff_regiebuch_auftrag =>
+      'Finde heraus, was die Zeichen am Rand bedeuten.';
+
+  @override
+  String get handgriff_regiebuch_anfang =>
+      'Oben wird gespielt. Beim Zeichen bist du dran.';
+
+  @override
+  String get handgriff_regiebuch_probier =>
+      'Alle schauen dich an. Was will das Zeichen?';
+
+  @override
+  String get handgriff_regiebuch_kennst => 'Dieses Zeichen kennst du schon.';
+
+  @override
+  String get handgriff_regiebuch_haende => 'Hände weg, bis der Sand durch ist.';
+
+  @override
+  String get handgriff_regiebuch_gestoert =>
+      'Du hast gezappelt. Dreh die Uhr noch einmal um.';
+
+  @override
+  String get handgriff_regiebuch_halten =>
+      'Halt den Blasebalg fest, bis er voll ist.';
+
+  @override
+  String get handgriff_regiebuch_ohr => 'Zieh den Trichter nach oben, ans Ohr.';
+
+  @override
+  String get handgriff_regiebuch_ziehen => 'Zieh das Seil nach unten.';
+
+  @override
+  String get handgriff_regiebuch_schuetteln =>
+      'Schüttle das Kissen hin und her.';
+
+  @override
+  String get handgriff_regiebuch_luft => 'Ah. Luft holen.';
+
+  @override
+  String get handgriff_regiebuch_warten =>
+      'Ah. Warten, bis alle ausgelacht haben.';
+
+  @override
+  String get handgriff_regiebuch_fluestern => 'Ah. Leise vorsagen.';
+
+  @override
+  String get handgriff_regiebuch_vorhang => 'Ah. Vorhang.';
+
+  @override
+  String get handgriff_regiebuch_schnee => 'Ah. Schnee.';
+
+  @override
+  String get handgriff_regiebuch_luft_falsch =>
+      'Oben holt jemand Luft. Und weiß nicht, wofür.';
+
+  @override
+  String get handgriff_regiebuch_warten_falsch =>
+      'Alle warten. Niemand weiß, worauf.';
+
+  @override
+  String get handgriff_regiebuch_fluestern_falsch =>
+      'Jetzt wurde es brav noch einmal gesagt.';
+
+  @override
+  String get handgriff_regiebuch_vorhang_falsch =>
+      'Der Vorhang fällt. Dahinter wird weitergespielt.';
+
+  @override
+  String get handgriff_regiebuch_schnee_falsch =>
+      'Es schneit. Niemand auf der Bühne ist dafür angezogen.';
+
+  @override
+  String get handgriff_tischrunde_auftrag =>
+      'Unten fängt ein Satz an, nebenan hört er auf.';
+
+  @override
+  String get handgriff_tischrunde_legen =>
+      'Links unten fängt ein Satz an. Leg das Blatt daneben, auf dem er aufhört.';
+
+  @override
+  String get handgriff_tischrunde_naechstes => 'Und wo hört dieser Satz auf?';
+
+  @override
+  String get handgriff_tischrunde_lesen =>
+      'Jetzt lies hinüber, von links unten nach rechts oben.';
+
+  @override
+  String get handgriff_tischrunde_schluss =>
+      'Der Kreis ist fast zu. Lies vom letzten Blatt zum ersten.';
+
+  @override
+  String get handgriff_tischrunde_falsch =>
+      'Ein schöner Satz. Nur stimmt er nicht.';
+
+  @override
+  String get handgriff_anschrauben_auftrag =>
+      'Wem gehört welche Leitung? Schraub die Schilder an.';
+
+  @override
+  String get handgriff_anschrauben_ansehen =>
+      'Such dir eine Leitung aus und sieh sie dir an.';
+
+  @override
+  String get handgriff_anschrauben_welches =>
+      'Noch einmal antippen, um hineinzuhören. Welches Schild gehört hierher?';
+
+  @override
+  String get handgriff_anschrauben_wohin =>
+      'Wohin damit? Halt das Schild an eine Leitung.';
+
+  @override
+  String get handgriff_anschrauben_drehen =>
+      'Jetzt beide Schrauben fest. Halten oder im Kreis drehen.';
+
+  @override
+  String get handgriff_anschrauben_besetzt =>
+      'Da hängt schon eines, das nicht mehr locker ist.';
+
+  @override
+  String get handgriff_anschrauben_falsch =>
+      'Falsch verbunden. Das Schild fällt wieder ab.';
+
+  @override
+  String get handgriff_anschrauben_richtig => 'Das Lämpchen bleibt an.';
+
+  @override
   String get handgriff_papagei_auftrag =>
       'Fang seine Wörter. Wen macht er nach?';
 

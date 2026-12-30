@@ -43688,6 +43688,210 @@ abstract class L {
   /// **'aufgedrückt'**
   String get handgriff_fleckenprobe_gedrueckt;
 
+  /// Auftrag: Zeichen in einem Souffleurbuch durch Ausprobieren verstehen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde heraus, was die Zeichen am Rand bedeuten.'**
+  String get handgriff_regiebuch_auftrag;
+
+  /// Erste Zeile: gleich kommt ein Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Oben wird gespielt. Beim Zeichen bist du dran.'**
+  String get handgriff_regiebuch_anfang;
+
+  /// Ein neues Zeichen, über das nichts bekannt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schauen dich an. Was will das Zeichen?'**
+  String get handgriff_regiebuch_probier;
+
+  /// Das Zeichen kam schon einmal vor
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Zeichen kennst du schon.'**
+  String get handgriff_regiebuch_kennst;
+
+  /// Die Sanduhr läuft, man darf nichts anfassen
+  ///
+  /// In de, this message translates to:
+  /// **'Hände weg, bis der Sand durch ist.'**
+  String get handgriff_regiebuch_haende;
+
+  /// Während der Sanduhr etwas angefasst
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast gezappelt. Dreh die Uhr noch einmal um.'**
+  String get handgriff_regiebuch_gestoert;
+
+  /// Der Blasebalg wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Blasebalg fest, bis er voll ist.'**
+  String get handgriff_regiebuch_halten;
+
+  /// Der Flüstertrichter wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Trichter nach oben, ans Ohr.'**
+  String get handgriff_regiebuch_ohr;
+
+  /// Das Seil wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Seil nach unten.'**
+  String get handgriff_regiebuch_ziehen;
+
+  /// Das Kissen wurde nur angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Schüttle das Kissen hin und her.'**
+  String get handgriff_regiebuch_schuetteln;
+
+  /// Das Zeichen heißt: Luft holen
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Luft holen.'**
+  String get handgriff_regiebuch_luft;
+
+  /// Das Zeichen heißt: warten
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Warten, bis alle ausgelacht haben.'**
+  String get handgriff_regiebuch_warten;
+
+  /// Das Zeichen heißt: vorsagen
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Leise vorsagen.'**
+  String get handgriff_regiebuch_fluestern;
+
+  /// Das Zeichen heißt: Vorhang
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Vorhang.'**
+  String get handgriff_regiebuch_vorhang;
+
+  /// Das Zeichen heißt: Schnee
+  ///
+  /// In de, this message translates to:
+  /// **'Ah. Schnee.'**
+  String get handgriff_regiebuch_schnee;
+
+  /// Falsch probiert: Luft geholt
+  ///
+  /// In de, this message translates to:
+  /// **'Oben holt jemand Luft. Und weiß nicht, wofür.'**
+  String get handgriff_regiebuch_luft_falsch;
+
+  /// Falsch probiert: gewartet
+  ///
+  /// In de, this message translates to:
+  /// **'Alle warten. Niemand weiß, worauf.'**
+  String get handgriff_regiebuch_warten_falsch;
+
+  /// Falsch probiert: vorgesagt
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt wurde es brav noch einmal gesagt.'**
+  String get handgriff_regiebuch_fluestern_falsch;
+
+  /// Falsch probiert: Vorhang gezogen
+  ///
+  /// In de, this message translates to:
+  /// **'Der Vorhang fällt. Dahinter wird weitergespielt.'**
+  String get handgriff_regiebuch_vorhang_falsch;
+
+  /// Falsch probiert: Schnee geschüttelt
+  ///
+  /// In de, this message translates to:
+  /// **'Es schneit. Niemand auf der Bühne ist dafür angezogen.'**
+  String get handgriff_regiebuch_schnee_falsch;
+
+  /// Auftrag: Blätter mit halben Sätzen rund um einen Tisch in die richtige Reihenfolge bringen
+  ///
+  /// In de, this message translates to:
+  /// **'Unten fängt ein Satz an, nebenan hört er auf.'**
+  String get handgriff_tischrunde_auftrag;
+
+  /// Erste Hilfe: ein Blatt aus der Hand neben das linke legen
+  ///
+  /// In de, this message translates to:
+  /// **'Links unten fängt ein Satz an. Leg das Blatt daneben, auf dem er aufhört.'**
+  String get handgriff_tischrunde_legen;
+
+  /// Der nächste halbe Satz ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Und wo hört dieser Satz auf?'**
+  String get handgriff_tischrunde_naechstes;
+
+  /// Ein Blatt liegt daneben: mit dem Finger über beide Zeilen fahren
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt lies hinüber, von links unten nach rechts oben.'**
+  String get handgriff_tischrunde_lesen;
+
+  /// Alle Blätter liegen, es fehlt nur der Satz vom letzten zum ersten
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kreis ist fast zu. Lies vom letzten Blatt zum ersten.'**
+  String get handgriff_tischrunde_schluss;
+
+  /// Die beiden Hälften gehören nicht zusammen
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schöner Satz. Nur stimmt er nicht.'**
+  String get handgriff_tischrunde_falsch;
+
+  /// Auftrag: Namensschilder an ein altes Telefonpult schrauben
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört welche Leitung? Schraub die Schilder an.'**
+  String get handgriff_anschrauben_auftrag;
+
+  /// Erste Hilfe: eine der Spalten im Pult antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Such dir eine Leitung aus und sieh sie dir an.'**
+  String get handgriff_anschrauben_ansehen;
+
+  /// Eine Leitung ist in der Nahaufnahme, sie hat noch kein Schild
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal antippen, um hineinzuhören. Welches Schild gehört hierher?'**
+  String get handgriff_anschrauben_welches;
+
+  /// Ein Schild ist in der Hand
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin damit? Halt das Schild an eine Leitung.'**
+  String get handgriff_anschrauben_wohin;
+
+  /// Ein Schild hängt locker: zwei Schrauben mit dem Finger festdrehen
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt beide Schrauben fest. Halten oder im Kreis drehen.'**
+  String get handgriff_anschrauben_drehen;
+
+  /// Ein Schild soll dorthin, wo ein anderes halb angeschraubt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da hängt schon eines, das nicht mehr locker ist.'**
+  String get handgriff_anschrauben_besetzt;
+
+  /// Beide Schrauben sind fest, aber das Schild gehört zu einer anderen Leitung
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch verbunden. Das Schild fällt wieder ab.'**
+  String get handgriff_anschrauben_falsch;
+
+  /// Beide Schrauben sind fest und das Schild ist richtig
+  ///
+  /// In de, this message translates to:
+  /// **'Das Lämpchen bleibt an.'**
+  String get handgriff_anschrauben_richtig;
+
   /// Auftrag: Ein Papagei redet mit mehreren Stimmen durcheinander
   ///
   /// In de, this message translates to:

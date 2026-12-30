@@ -1170,6 +1170,42 @@
    "was": "grubenlampe",
    "farbe": "4A4632"
   },
+  "regiebuch": {
+   "name": [
+    "Das Regiebuch",
+    "The prompt book"
+   ],
+   "text": [
+    "Am Rand stehen Zeichen, und niemand hat aufgeschrieben, was sie heißen. Hol Luft, warte, flüstere, zieh den Vorhang oder lass es schneien. Oben siehst du, ob es gestimmt hat.",
+    "There are signs in the margin, and nobody has written down what they mean. Breathe in, wait, whisper, pull the curtain or let it snow. The stage shows you whether you were right."
+   ],
+   "was": "brief",
+   "farbe": "2F6B6A"
+  },
+  "tischrunde": {
+   "name": [
+    "Der lange Tisch",
+    "The long table"
+   ],
+   "text": [
+    "Auf jedem Blatt fängt unten ein Satz an, und nebenan hört er oben auf. Leg sie im Kreis und lies hinüber.",
+    "On every sheet a sentence starts at the bottom, and it ends at the top of the next. Lay them round the table and read across."
+   ],
+   "was": "brief",
+   "farbe": "8E6BA8"
+  },
+  "anschrauben": {
+   "name": [
+    "Das Schaltpult",
+    "The switchboard"
+   ],
+   "text": [
+    "Alle Namensschilder sind ab. Sieh dir die Stecker an, hör hinein und schraub jedes dorthin, wo es hingehört.",
+    "All the name labels have come off. Look at the plugs, listen in, and screw each one back where it belongs."
+   ],
+   "was": "telefon",
+   "farbe": "B98A3C"
+  },
   "papagei": {
    "name": [
     "Der Papagei",
@@ -10915,6 +10951,1158 @@
     [
      "Sonntag",
      "Sunday"
+    ]
+   ]
+  },
+  "regiebuch": {
+   "titel": [
+    [
+     "Zeichen am Rand",
+     "Signs in the margin"
+    ],
+    [
+     "Was will das Kringelchen?",
+     "What does the squiggle want?"
+    ],
+    [
+     "Schnee im Wohnzimmer",
+     "Snow in the living room"
+    ],
+    [
+     "Das alte Regiebuch",
+     "The old prompt book"
+    ],
+    [
+     "Vorhang auf, Vorhang zu",
+     "Curtain up, curtain down"
+    ]
+   ],
+   "auftrag": [
+    "Finde heraus, was die Zeichen wollen.",
+    "Find out what the signs want."
+   ],
+   "hilfen": [
+    [
+     "Schau, was gerade gesagt wurde. War es ein Scherz? Ein Abschied? Oder fehlt ein Wort?",
+     "Look at what has just been said. Was it a joke? A farewell? Or is a word missing?"
+    ],
+    [
+     "Falsch probieren schadet nicht. Es ist nur lustiger als gedacht.",
+     "Trying the wrong thing does no harm. It’s just funnier than planned."
+    ],
+    [
+     "Ein Zeichen bedeutet immer dasselbe. Merk es dir für später.",
+     "A sign always means the same thing. Remember it for later."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle verbeugen sich. Du bleibst im Kasten. So gehört es sich.",
+     "Everyone takes a bow. You stay in the box. That’s how it’s done."
+    ],
+    [
+     "Applaus. Niemand hat gemerkt, dass du geraten hast.",
+     "Applause. Nobody noticed that you were guessing."
+    ],
+    [
+     "Das Buch ist zu Ende. Der Staubfleck auf dem Kissen bleibt.",
+     "That’s the end of the book. The dust stays on the pillow."
+    ]
+   ],
+   "hinweise": {
+    "luft": [
+     "Das steht hinter jedem sehr langen Satz.",
+     "It comes after every very long sentence."
+    ],
+    "warten": [
+     "Das steht hinter jedem Scherz.",
+     "It comes after every joke."
+    ],
+    "fluestern": [
+     "Das steht da, wo jemand nicht weiterweiß.",
+     "It comes where somebody has forgotten the next word."
+    ],
+    "vorhang": [
+     "Das steht ganz am Ende eines Stücks.",
+     "It comes at the very end of a play."
+    ],
+    "schnee": [
+     "Das steht überall, wo Winter ist.",
+     "It comes wherever it’s winter."
+    ]
+   },
+   "zeilen": {
+    "warten": [
+     [
+      "komiker",
+      "saal",
+      [
+       "Ich habe ein Buch über Geduld gekauft. Hoffentlich kommt es bald auf den Punkt.",
+       "I’ve bought a book about patience. I do hope it gets to the point soon."
+      ]
+     ],
+     [
+      "komiker",
+      "saal",
+      [
+       "Mein Hund kann zählen. Bei drei frisst er die Wurst.",
+       "My dog can count. On three, he eats the sausage."
+      ]
+     ],
+     [
+      "graf",
+      "schloss",
+      [
+       "Mein Schloss hat hundert Zimmer. Ich suche seit Mai die Küche.",
+       "My castle has a hundred rooms. I’ve been looking for the kitchen since May."
+      ]
+     ],
+     [
+      "dame",
+      "saal",
+      [
+       "Mein Arzt hat mir Ruhe verordnet. Seitdem schläft er in meinem Sessel.",
+       "My doctor prescribed rest. He’s been asleep in my armchair ever since."
+      ]
+     ],
+     [
+      "komiker",
+      "wald",
+      [
+       "Ich habe mich nie verlaufen. Nur der Weg war manchmal woanders.",
+       "I’ve never been lost. It’s just that the path was sometimes somewhere else."
+      ]
+     ],
+     [
+      "graf",
+      "saal",
+      [
+       "Ich bin immer pünktlich. Nur eben nicht heute.",
+       "I’m always punctual. Just not today."
+      ]
+     ],
+     [
+      "dame",
+      "schloss",
+      [
+       "Mein Alter verrate ich niemandem. Meine Schwester erzählt es allen.",
+       "I never tell anyone my age. My sister tells everyone."
+      ]
+     ]
+    ],
+    "luft": [
+     [
+      "dame",
+      "saal",
+      [
+       "Zuerst deckte ich den Tisch, dann holte ich den Kuchen, dann die Katze vom Kuchen, dann deckte ich neu, und dann sagte ich ab.",
+       "First I laid the table, then fetched the cake, then fetched the cat off the cake, then laid the table again, then cancelled."
+      ]
+     ],
+     [
+      "graf",
+      "schloss",
+      [
+       "Mein Großvater, sein Großvater, dessen Großvater und der Großvater auf dem Dachboden haben alle dieses eine Fenster nicht aufbekommen.",
+       "My grandfather, his grandfather, that one’s grandfather and the grandfather in the attic all failed to open this one window."
+      ]
+     ],
+     [
+      "komiker",
+      "saal",
+      [
+       "Ich nahm den Bus, dann die Bahn, dann das Fahrrad, dann den Esel, dann den Bus, und dann stand ich vor meiner Tür.",
+       "I took the bus, the train, the bicycle, the donkey and the bus again, and there I was, standing at my own front door."
+      ]
+     ],
+     [
+      "holle",
+      "saal",
+      [
+       "Erst die Kissen, dann die Decken, dann die Laken, dann die Vorhänge, dann noch einmal die Kissen, und abends wundern sich alle, dass ich gähne.",
+       "First the pillows, then the blankets, then the sheets, then the curtains, then the pillows again, and in the evening everyone wonders why I’m yawning."
+      ]
+     ],
+     [
+      "dame",
+      "wald",
+      [
+       "Links war ein Baum, rechts war ein Baum, vor mir, hinter mir und über mir, und jemand fragte, wo denn der Wald sei.",
+       "There was a tree to my left, to my right, in front of me and behind me, and somebody asked where the wood was."
+      ]
+     ],
+     [
+      "graf",
+      "wald",
+      [
+       "Ich ritt drei Tage nach Norden, drei nach Süden und drei nach Osten, und erst dann sagte mir jemand, dass mein Pferd im Kreis läuft.",
+       "I rode north for three days, south for three and east for three, and only then learnt that my horse was walking in circles."
+      ]
+     ]
+    ],
+    "fluestern": [
+     [
+      "graf",
+      "schloss",
+      [
+       "Wo ist denn nur meine …",
+       "Where on earth is my …"
+      ],
+      [
+       "Krone",
+       "crown"
+      ]
+     ],
+     [
+      "dame",
+      "wald",
+      [
+       "Mitten im Wald wohnte eine alte …",
+       "Deep in the wood there lived an old …"
+      ],
+      [
+       "Hexe",
+       "witch"
+      ]
+     ],
+     [
+      "komiker",
+      "saal",
+      [
+       "Das ist mein bester Freund. Er heißt …",
+       "This is my best friend. His name’s …"
+      ],
+      [
+       "Herbert",
+       "Herbert"
+      ]
+     ],
+     [
+      "holle",
+      "saal",
+      [
+       "Nun bring mir bitte das große …",
+       "Now please bring me the big …"
+      ],
+      [
+       "Kissen",
+       "pillow"
+      ]
+     ],
+     [
+      "dame",
+      "saal",
+      [
+       "Und dann sagte er, ich sei sein …",
+       "And then he said I was his …"
+      ],
+      [
+       "Sonnenschein",
+       "sunshine"
+      ]
+     ],
+     [
+      "graf",
+      "saal",
+      [
+       "Gestatten, mein Name ist Graf von und zu …",
+       "Allow me. I’m the Count of …"
+      ],
+      [
+       "Hohenstolper",
+       "Stumbleton"
+      ]
+     ]
+    ],
+    "vorhang": [
+     [
+      "graf",
+      "schloss",
+      [
+       "Damit geht unsere Geschichte zu Ende. Gute Nacht.",
+       "And so our story ends. Good night."
+      ]
+     ],
+     [
+      "dame",
+      "wald",
+      [
+       "Und so fanden sie alle wieder nach Hause.",
+       "And so they all found their way home."
+      ]
+     ],
+     [
+      "komiker",
+      "saal",
+      [
+       "Das war mein letztes Lied. Ich danke Ihnen.",
+       "That was my last song. Thank you."
+      ]
+     ],
+     [
+      "dame",
+      "saal",
+      [
+       "Sie heirateten, und die Torte reichte für alle.",
+       "They got married, and there was enough cake for everyone."
+      ]
+     ],
+     [
+      "graf",
+      "wald",
+      [
+       "Nun reite ich fort und kehre nie zurück.",
+       "Now I ride away, never to return."
+      ]
+     ],
+     [
+      "dame",
+      "schloss",
+      [
+       "Von da an war es im Schloss wieder still. Ende.",
+       "From then on the castle was quiet again. The end."
+      ]
+     ]
+    ],
+    "schnee": [
+     [
+      "holle",
+      "winter",
+      [
+       "Kind, schüttle die Betten.",
+       "Child, shake out the beds."
+      ]
+     ],
+     [
+      "dame",
+      "winter",
+      [
+       "Es war ein bitterkalter Morgen im Dezember.",
+       "It was a bitterly cold morning in December."
+      ]
+     ],
+     [
+      "graf",
+      "winter",
+      [
+       "Johann, spann den Schlitten an.",
+       "Johann, harness the sleigh."
+      ]
+     ],
+     [
+      "komiker",
+      "winter",
+      [
+       "Warum habe ich nur kurze Hosen eingepackt?",
+       "Why did I only pack shorts?"
+      ]
+     ],
+     [
+      "holle",
+      "winter",
+      [
+       "Dort unten ist ja noch alles grün.",
+       "It’s all still green down there."
+      ]
+     ],
+     [
+      "dame",
+      "winter",
+      [
+       "Über Nacht war die Welt ganz leise geworden.",
+       "Overnight the world had gone very quiet."
+      ]
+     ]
+    ],
+    "egal": [
+     [
+      "dame",
+      "saal",
+      [
+       "Guten Abend.",
+       "Good evening."
+      ]
+     ],
+     [
+      "graf",
+      "schloss",
+      [
+       "Da kommt jemand.",
+       "Somebody’s coming."
+      ]
+     ],
+     [
+      "komiker",
+      "saal",
+      [
+       "Moment, das ist mein Hut.",
+       "Wait, that’s my hat."
+      ]
+     ],
+     [
+      "dame",
+      "wald",
+      [
+       "Hörst du das auch?",
+       "Can you hear that too?"
+      ]
+     ],
+     [
+      "graf",
+      "saal",
+      [
+       "Ich habe nichts gesagt.",
+       "I didn’t say anything."
+      ]
+     ],
+     [
+      "holle",
+      "saal",
+      [
+       "Wer klopft denn da?",
+       "Who’s that knocking?"
+      ]
+     ],
+     [
+      "komiker",
+      "wald",
+      [
+       "Das war nicht ich.",
+       "That wasn’t me."
+      ]
+     ],
+     [
+      "dame",
+      "schloss",
+      [
+       "Diese Tür war vorhin noch offen.",
+       "That door was open a moment ago."
+      ]
+     ]
+    ]
+   }
+  },
+  "tischrunde": {
+   "titel": [
+    [
+     "Halbe Sätze",
+     "Half sentences"
+    ],
+    [
+     "Einmal herum",
+     "Once round the table"
+    ],
+    [
+     "Und weiter geht es nebenan",
+     "Continued next door"
+    ],
+    [
+     "Kaffeekränzchen mit Lücken",
+     "Tea party with gaps"
+    ],
+    [
+     "Wer zuletzt lacht",
+     "Who laughs last"
+    ]
+   ],
+   "auftrag": [
+    "Schließ den Kreis aus halben Sätzen.",
+    "Close the circle of half sentences."
+   ],
+   "anfang": [
+    [
+     "Links unten fängt ein Satz an. Welches Blatt hört ihn auf?",
+     "A sentence starts at the bottom left. Which sheet ends it?"
+    ],
+    [
+     "Alle haben nur die untere Hälfte gelesen. Typisch.",
+     "Everyone only read the bottom half. Typical."
+    ],
+    [
+     "Jemand hat jeden Satz in der Mitte durchgeschnitten.",
+     "Somebody’s cut every sentence in half."
+    ]
+   ],
+   "falsch": [
+    [
+     "Ein schöner Satz. Nur stimmt er nicht.",
+     "A lovely sentence. It just isn’t true."
+    ],
+    [
+     "Das würde vieles erklären. Ist aber falsch.",
+     "That would explain a lot. It’s wrong, though."
+    ],
+    [
+     "Kurze Stille am Tisch. Dann hustet jemand.",
+     "A short silence round the table. Then somebody coughs."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Lies links unten zuerst. Worum geht es da?",
+     "Read the bottom left first. What’s it about?"
+    ],
+    [
+     "Die Blätter in der Hand kannst du tauschen, so oft du willst. Nur das Lesen zählt.",
+     "You can swap the sheets in your hand as often as you like. Only reading counts."
+    ],
+    [
+     "Am Ende führt der letzte Satz zum ersten Blatt zurück.",
+     "At the end, the last sentence leads back to the first sheet."
+    ]
+   ],
+   "ende": [
+    [
+     "Der Kreis ist zu. Jetzt lachen alle, einer nach dem anderen.",
+     "The circle’s closed. Now everybody laughs, one after the other."
+    ],
+    [
+     "Noch eine Runde? Die Kekse reichen.",
+     "Another round? There are enough biscuits."
+    ],
+    [
+     "Jetzt weiß jeder, wie sein Satz weitergeht.",
+     "Now everyone knows how their sentence goes on."
+    ]
+   ],
+   "saetze": [
+    [
+     [
+      "Mein Hund hört aufs Wort.",
+      "My dog listens to every word."
+     ],
+     [
+      "Er bellt es dann falsch zurück.",
+      "He just barks it back wrong."
+     ]
+    ],
+    [
+     [
+      "Der Koch hat nie etwas anbrennen lassen.",
+      "The cook has never burnt a thing."
+     ],
+     [
+      "Nur einmal die ganze Küche.",
+      "Except for the whole kitchen, once."
+     ]
+    ],
+    [
+     [
+      "Mein Schlüssel ist wieder da.",
+      "My key has turned up again."
+     ],
+     [
+      "Er steckte seit Dienstag außen in der Tür.",
+      "It had been in the front door since Tuesday. On the outside."
+     ]
+    ],
+    [
+     [
+      "Der Kapitän kennt hier jedes Riff.",
+      "The captain knows every reef round here."
+     ],
+     [
+      "Das da eben war schon das dritte.",
+      "We’ve just hit the third one."
+     ]
+    ],
+    [
+     [
+      "Unser Klavierlehrer ist sehr geduldig.",
+      "Our piano teacher is very patient."
+     ],
+     [
+      "Seit elf Jahren üben wir dasselbe Lied.",
+      "We’ve been practising the same tune for eleven years."
+     ]
+    ],
+    [
+     [
+      "Der Wetterbericht stimmt immer.",
+      "The weather forecast is always right."
+     ],
+     [
+      "Der Regen kommt nur einen Tag später.",
+      "The rain just comes a day later."
+     ]
+    ],
+    [
+     [
+      "Mein Bruder kann fliegen.",
+      "My brother can fly."
+     ],
+     [
+      "Aber nur die Treppe hinunter.",
+      "But only down the stairs."
+     ]
+    ],
+    [
+     [
+      "Diese Pflanze braucht fast kein Wasser.",
+      "This plant hardly needs any water."
+     ],
+     [
+      "Sie ist aus Plastik.",
+      "It’s made of plastic."
+     ]
+    ],
+    [
+     [
+      "Der Zauberer ließ eine Taube verschwinden.",
+      "The magician made a dove disappear."
+     ],
+     [
+      "Jetzt sitzt sie auf der Lampe und lacht.",
+      "It’s up on the lamp now, laughing."
+     ]
+    ],
+    [
+     [
+      "Ich singe am liebsten in der Badewanne.",
+      "I like singing in the bath best."
+     ],
+     [
+      "Da applaudiert wenigstens das Wasser.",
+      "At least the water applauds."
+     ]
+    ],
+    [
+     [
+      "Tante Hilde strickt schon am dritten Ärmel.",
+      "Aunt Hilda is knitting a third sleeve."
+     ],
+     [
+      "Keiner traut sich zu fragen, für wen der Pullover ist.",
+      "Nobody dares ask who the jumper is for."
+     ]
+    ],
+    [
+     [
+      "Unsere Kuckucksuhr geht ganz genau.",
+      "Our cuckoo clock keeps perfect time."
+     ],
+     [
+      "Nur der Vogel kommt, wann er will.",
+      "It’s just that the bird comes out when it likes."
+     ]
+    ],
+    [
+     [
+      "Ich wollte nur ein einziges Stück Torte.",
+      "I only wanted one slice of cake."
+     ],
+     [
+      "Es war sehr groß und stand auf einem Tortenständer.",
+      "It was very large, and it came on a cake stand."
+     ]
+    ],
+    [
+     [
+      "Der Fahrstuhl steckt fest.",
+      "The lift is stuck."
+     ],
+     [
+      "Wer drin ist, bekommt Kekse durch den Spalt.",
+      "Anyone inside gets biscuits through the gap."
+     ]
+    ],
+    [
+     [
+      "Der Detektiv hat alle Fußspuren gesichert.",
+      "The detective has secured every footprint."
+     ],
+     [
+      "Es waren seine eigenen. Er sucht jetzt sich selbst.",
+      "They were his own. He’s now looking for himself."
+     ]
+    ],
+    [
+     [
+      "Opa schnarcht überhaupt nicht.",
+      "Grandpa doesn’t snore at all."
+     ],
+     [
+      "Die Nachbarn halten es für einen Güterzug.",
+      "The neighbours think it’s a goods train."
+     ]
+    ],
+    [
+     [
+      "Mein neuer Krimi hat ein überraschendes Ende.",
+      "My new thriller has a surprising ending."
+     ],
+     [
+      "Es fehlen die letzten zehn Seiten.",
+      "The last ten pages are missing."
+     ]
+    ],
+    [
+     [
+      "Der Schneemann war sehr höflich.",
+      "The snowman was very polite."
+     ],
+     [
+      "Im März hat er sich ganz tief verbeugt.",
+      "In March he took a very deep bow."
+     ]
+    ],
+    [
+     [
+      "Ich bin heute pünktlich losgelaufen.",
+      "I set off right on time today."
+     ],
+     [
+      "Leider in die andere Richtung.",
+      "In the other direction, unfortunately."
+     ]
+    ],
+    [
+     [
+      "Der Friseur wusste genau, was ich will.",
+      "The barber knew exactly what I wanted."
+     ],
+     [
+      "Jetzt trage ich Mütze.",
+      "I wear a hat now."
+     ]
+    ],
+    [
+     [
+      "Die Katze hat den Fisch nicht einmal angesehen.",
+      "The cat didn’t even look at the fish."
+     ],
+     [
+      "Sie hat ihn mit geschlossenen Augen gefressen.",
+      "She ate it with her eyes shut."
+     ]
+    ],
+    [
+     [
+      "Das Gespenst im Schloss ist völlig harmlos.",
+      "The ghost in the castle is quite harmless."
+     ],
+     [
+      "Es sortiert nachts nur die Bücher um.",
+      "All it does at night is rearrange the books."
+     ]
+    ]
+   ]
+  },
+  "anschrauben": {
+   "titel": [
+    [
+     "Falsch verbunden",
+     "Wrong number"
+    ],
+    [
+     "Wer hat hier telefoniert?",
+     "Who’s been on this line?"
+    ],
+    [
+     "Alle Schilder ab",
+     "All the labels off"
+    ],
+    [
+     "Bitte bleiben Sie dran",
+     "Please hold the line"
+    ],
+    [
+     "Das Fräulein vom Amt hat frei",
+     "The operator’s day off"
+    ]
+   ],
+   "auftrag": [
+    "Schraub die Schilder wieder an.",
+    "Screw the labels back on."
+   ],
+   "anfang": [
+    [
+     "Jemand hat alle Schilder poliert. Und sich nichts gemerkt.",
+     "Somebody has polished all the labels. And remembered nothing."
+    ],
+    [
+     "Sieh dir die Stecker an. Sie reden mehr als ihre Leute.",
+     "Look at the plugs. They say more than their owners."
+    ],
+    [
+     "Such dir eine Leitung aus und sieh sie dir an.",
+     "Pick a line and take a look at it."
+    ]
+   ],
+   "falsch": [
+    [
+     "Falsch verbunden. Das Schild fällt wieder ab.",
+     "Wrong number. The label drops off again."
+    ],
+    [
+     "Kein Anschluss unter diesem Namen.",
+     "No connection under this name."
+    ],
+    [
+     "Es tutet beleidigt. Das Schild fällt ab.",
+     "An offended beep. The label drops off."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Tippe eine Leitung noch einmal an, dann hörst du hinein.",
+     "Tap a line a second time and you can listen in."
+    ],
+    [
+     "Nimm ein Schild in die Hand, dann steht da, wer das ist.",
+     "Pick up a label and you’ll read who that is."
+    ],
+    [
+     "Fang mit dem an, was ganz sicher ist. Der Rest wird dann leichter.",
+     "Start with the one you’re sure of. The rest gets easier."
+    ]
+   ],
+   "gut": [
+    [
+     "Das Lämpchen bleibt an.",
+     "The little lamp stays on."
+    ],
+    [
+     "Es sitzt. Es klingelt sofort.",
+     "It fits. And it’s ringing already."
+    ],
+    [
+     "Verbunden. Es meldet sich nur niemand.",
+     "Connected. It’s just that nobody’s answering."
+    ],
+    [
+     "Richtig. Die Schrauben quietschen vor Freude.",
+     "Right. The screws are squeaking with joy."
+    ],
+    [
+     "Genau dort hing es immer.",
+     "That’s just where it always was."
+    ]
+   ],
+   "ende": [
+    [
+     "Alle verbunden. Jetzt müssen sie nur noch miteinander reden.",
+     "Everyone’s connected. Now all they have to do is talk to each other."
+    ],
+    [
+     "Kaum hängt das letzte Schild, klingeln alle zugleich.",
+     "The last label’s barely on when they all ring at once."
+    ],
+    [
+     "Das Pult summt zufrieden. Oder das ist die Heizung.",
+     "The board hums with contentment. Or that’s the heating."
+    ]
+   ],
+   "neu": [
+    [
+     "Nagelneu. Den hat noch niemand benutzt.",
+     "Brand new. Nobody’s used it yet."
+    ],
+    [
+     "Es rauscht. Sonst nichts.",
+     "A hiss. Nothing else."
+    ]
+   ],
+   "leute": [
+    [
+     "lineal",
+     [
+      "Winkel",
+      "Square"
+     ],
+     [
+      "Herr Winkel. Kommt nie zu spät und erwähnt das gern.",
+      "Mr Square. He’s never late, and he likes to mention it."
+     ],
+     [
+      "Die Schnur ist mit dem Lineal gekürzt. Daneben steht, wann.",
+      "The cord’s been trimmed along a ruler. There’s a note of when."
+     ],
+     [
+      "Es tickt. Genau im Takt.",
+      "It’s ticking. Perfectly in time."
+     ],
+     "ticken"
+    ],
+    [
+     "vogel",
+     [
+      "Falz",
+      "Crease"
+     ],
+     [
+      "Fräulein Falz. Schneidet und faltet alles, auch Rechnungen.",
+      "Miss Crease. She cuts and folds everything, bills included."
+     ],
+     [
+      "Am Stecker hängt ein kleiner schwarzer Vogel aus Papier.",
+      "There’s a small black paper bird hanging from the plug."
+     ],
+     [
+      "Zwei kurze Schnitte, wie mit einer Schere.",
+      "Two quick snips, like scissors."
+     ],
+     "regung_schere"
+    ],
+    [
+     "lavendel",
+     [
+      "Adele",
+      "Adele"
+     ],
+     [
+      "Tante Adele. Ihr Schrank riecht besser als mancher Garten.",
+      "Aunt Adele. Her wardrobe smells better than most gardens."
+     ],
+     [
+      "Hier klemmt Lavendel, zusammen mit einem Brief.",
+      "Some lavender is tucked in here, together with a letter."
+     ],
+     [
+      "Eine Schublade geht auf und wieder zu.",
+      "A drawer opens and shuts again."
+     ],
+     "schublade"
+    ],
+    [
+     "watte",
+     [
+      "Leise",
+      "Hush"
+     ],
+     [
+      "Herr Leise. Bitte nicht klingeln. Auch nicht vorsichtig.",
+      "Mr Hush. Please don’t ring. Not even gently."
+     ],
+     [
+      "Dick mit Watte gepolstert, damit nichts klickt.",
+      "Padded with cotton wool, so that nothing clicks."
+     ],
+     [
+      "Nichts. Nicht einmal ein Knacken.",
+      "Nothing. Not so much as a crackle."
+     ],
+     ""
+    ],
+    [
+     "handschuh",
+     [
+      "Baron",
+      "Baron"
+     ],
+     [
+      "Der Baron. Grüßt jeden und berührt nichts.",
+      "The Baron. He greets everyone and touches nothing."
+     ],
+     [
+      "Nirgends ein Fingerabdruck. Nur ein Knopf vom Handschuh.",
+      "Not a fingerprint anywhere. Just a button off a glove."
+     ],
+     [
+      "Es raschelt vornehm, wie Seide.",
+      "A very refined rustle, like silk."
+     ],
+     "regung_seide"
+    ],
+    [
+     "kruemel",
+     [
+      "Bert",
+      "Bert"
+     ],
+     [
+      "Onkel Bert. Isst beim Telefonieren. Und davor. Und danach.",
+      "Uncle Bert. He eats while he’s on the phone. And before. And after."
+     ],
+     [
+      "Krümel bis in die Buchse. Ein Keks ist fast noch ganz.",
+      "Crumbs all the way into the socket. One biscuit’s almost whole."
+     ],
+     [
+      "Es knuspert in der Leitung.",
+      "There’s a crunching on the line."
+     ],
+     "hand_koerner"
+    ],
+    [
+     "tinte",
+     [
+      "Klecks",
+      "Blott"
+     ],
+     [
+      "Frau Klecks. Schreibt alles auf, meistens auf den Ärmel.",
+      "Mrs Blott. She writes everything down, mostly on her sleeve."
+     ],
+     [
+      "Drei blaue Fingerabdrücke und ein dicker Tropfen.",
+      "Three blue fingerprints and one fat drop."
+     ],
+     [
+      "Eine Feder kratzt eilig über Papier.",
+      "A pen is scratching away in a hurry."
+     ],
+     "feder"
+    ],
+    [
+     "schleife",
+     [
+      "Rosalinde",
+      "Rosalind"
+     ],
+     [
+      "Rosalinde. Packt sogar Briefmarken als Geschenk ein.",
+      "Rosalind. She even gift-wraps stamps."
+     ],
+     [
+      "Um den Griff sitzt eine rosa Schleife. Sehr ordentlich.",
+      "There’s a pink bow round the grip. Very neat."
+     ],
+     [
+      "Es bimmelt hell, wie ein Glöckchen.",
+      "A bright tinkle, like a little bell."
+     ],
+     "tisch_glocke"
+    ],
+    [
+     "pflaster",
+     [
+      "Pech",
+      "Mishap"
+     ],
+     [
+      "Max Pech. Hat sich schon an einem Kissen verletzt.",
+      "Max Mishap. He once hurt himself on a pillow."
+     ],
+     [
+      "Der Griff war gebrochen. Zwei Pflaster halten ihn.",
+      "The grip was broken. Two plasters are holding it together."
+     ],
+     [
+      "Etwas fällt um. Dann noch etwas.",
+      "Something falls over. Then something else."
+     ],
+     "scheppern"
+    ],
+    [
+     "wolle",
+     [
+      "Trude",
+      "Trudy"
+     ],
+     [
+      "Oma Trude. Wenn ihr kalt ist, ziehst du dich warm an.",
+      "Granny Trudy. When she’s cold, you put on a jumper."
+     ],
+     [
+      "Der Griff trägt einen gestrickten Pullover.",
+      "The grip’s wearing a knitted jumper."
+     ],
+     [
+      "Es klappert leise. Zwei rechts, zwei links.",
+      "A soft clicking. Knit two, purl two."
+     ],
+     "sache_tick"
+    ],
+    [
+     "farbe",
+     [
+      "Pablo",
+      "Pablo"
+     ],
+     [
+      "Pablo vom Dachboden. Malt alles an, was stillhält.",
+      "Pablo from the attic. He paints anything that keeps still."
+     ],
+     [
+      "Farbspritzer in fünf Farben. Einer ist noch feucht.",
+      "Splashes in five colours. One of them’s still wet."
+     ],
+     [
+      "Ein Pinsel streicht hin und her.",
+      "A brush goes back and forth."
+     ],
+     "pinsel"
+    ],
+    [
+     "katze",
+     [
+      "Minou",
+      "Minou"
+     ],
+     [
+      "Madame Minou. Wohnt bei ihrer Katze zur Untermiete.",
+      "Madame Minou. She’s her cat’s lodger."
+     ],
+     [
+      "Kratzer an der Schnur. Und Haare. Überall Haare.",
+      "Scratches on the cord. And hairs. Hairs everywhere."
+     ],
+     [
+      "Etwas kratzt an der Leitung. Von innen.",
+      "Something’s scratching at the line. From the inside."
+     ],
+     "hand_kratzen"
+    ],
+    [
+     "knoten",
+     [
+      "Hansen",
+      "Hansen"
+     ],
+     [
+      "Kapitän Hansen. Macht nichts nur einmal fest.",
+      "Captain Hansen. He never ties anything up just once."
+     ],
+     [
+      "Drei Knoten in der Schnur, jeder ein anderer.",
+      "Three knots in the cord, each of them different."
+     ],
+     [
+      "Ein Tau knarzt im Wind.",
+      "A rope is creaking in the wind."
+     ],
+     "seil"
+    ],
+    [
+     "mehl",
+     [
+      "Semmel",
+      "Crumb"
+     ],
+     [
+      "Bäcker Semmel. Steht auf, wenn andere ins Bett gehen.",
+      "Crumb the baker. He gets up when others go to bed."
+     ],
+     [
+      "Ein weißer Handabdruck, noch ganz frisch.",
+      "A white handprint, still quite fresh."
+     ],
+     [
+      "Teig klatscht auf einen Tisch.",
+      "Dough slaps down on a table."
+     ],
+     "hand_teig"
+    ],
+    [
+     "noten",
+     [
+      "Triller",
+      "Trill"
+     ],
+     [
+      "Fräulein Triller. Singt schon beim Wählen.",
+      "Miss Trill. She’s singing before she’s finished dialling."
+     ],
+     [
+      "Am Stecker klebt ein Stück Notenblatt.",
+      "A scrap of sheet music is stuck to the plug."
+     ],
+     [
+      "Jemand summt sich ein.",
+      "Somebody’s humming a warm-up."
+     ],
+     "eigen_summt"
     ]
    ]
   },

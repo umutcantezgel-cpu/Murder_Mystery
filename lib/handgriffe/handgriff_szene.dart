@@ -5,6 +5,7 @@ import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'anschrauben.dart';
 import 'augen.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
@@ -84,6 +85,7 @@ import 'papagei.dart';
 import 'planrolle.dart';
 import 'protokoll.dart';
 import 'radiobau.dart';
+import 'regiebuch.dart';
 import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
@@ -126,6 +128,7 @@ import 'stofflupe.dart';
 import 'stoppuhr.dart';
 import 'tastenplan.dart';
 import 'tischdecken.dart';
+import 'tischrunde.dart';
 import 'verteilen.dart';
 import 'zweimonde.dart';
 import 'zwilling.dart';
@@ -275,6 +278,9 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tastenplan => Tastenplan(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.entlasten => Entlasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.fleckenprobe => Fleckenprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.regiebuch => Regiebuch(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tischrunde => Tischrunde(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.anschrauben => Anschrauben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.papagei => Papagei(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gegenton => Gegenton(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.planrolle => Planrolle(szene: szene, onFertig: onFertig, onZurueck: zurueck),
