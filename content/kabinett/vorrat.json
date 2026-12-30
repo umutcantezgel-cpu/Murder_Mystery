@@ -1134,6 +1134,18 @@
    "was": "koffer",
    "farbe": "3F6B66"
   },
+  "kleiderstange": {
+   "name": [
+    "Leere Bügel",
+    "Empty hangers"
+   ],
+   "text": [
+    "Schieb die Bügel auseinander und lies die Notizen. Ein Kostüm steht nicht auf der Quittung.",
+    "Push the hangers apart and read the notes. One costume isn’t on the receipt."
+   ],
+   "was": "handschuh",
+   "farbe": "4A5F5C"
+  },
   "haelften": {
    "name": [
     "Halbe Sätze",
@@ -10341,6 +10353,468 @@
       ]
      ]
     }
+   ]
+  },
+  "kleiderstange": {
+   "titel": [
+    [
+     "Eines zu viel",
+     "One too many"
+    ],
+    [
+     "Wer ist noch gegangen?",
+     "Who else walked out?"
+    ],
+    [
+     "Leere Bügel",
+     "Empty hangers"
+    ],
+    [
+     "Verliehen bis Mittwoch",
+     "On loan until Wednesday"
+    ]
+   ],
+   "auftrag": [
+    "Was steht nicht auf der Quittung?",
+    "What isn’t on the receipt?"
+   ],
+   "hilfen": [
+    [
+     "Was am Bügel hängen blieb, verrät fast so viel wie die Notiz.",
+     "What got left on the hanger tells you almost as much as the note."
+    ],
+    [
+     "Leg zuerst die, bei denen du sicher bist. Der Rest wird von selbst weniger.",
+     "Start with the ones you are sure of. The rest shrinks by itself."
+    ],
+    [
+     "Steht zwei davor, gehören auch zwei Schildchen hin.",
+     "If it says two, two tags belong there."
+    ]
+   ],
+   "kopf": [
+    [
+     "Faschingsverein Frohe Pilze",
+     "Merry Mushrooms Carnival Club"
+    ],
+    [
+     "Kindergarten Fliegenpilz",
+     "Toadstool Nursery"
+    ],
+    [
+     "Chor der Steinpilze",
+     "The Porcini Choir"
+    ],
+    [
+     "Wanderfreunde Morchel",
+     "Morel Hiking Friends"
+    ],
+    [
+     "Pfifferling und Söhne",
+     "Chanterelle and Sons"
+    ]
+   ],
+   "start": [
+    [
+     "{A} verleiht Kostüme und schreibt auf jedes Schildchen etwas. Nur nie, was es ist.",
+     "{A} hires out costumes and writes something on every tag. Just never what it is."
+    ],
+    [
+     "Am Morgen waren alle Bügel leer. {A} zählt zum dritten Mal.",
+     "In the morning all the hangers were empty. {A} is counting for the third time."
+    ],
+    [
+     "„Einer ist ohne Quittung gegangen“, sagt {A}. „Und ich weiß nicht, als was.“",
+     "“One of them left without a receipt,” says {A}. “And I don’t know as what.”"
+    ]
+   ],
+   "ende": [
+    [
+     "Das Kostüm kam am nächsten Morgen allein zurück. Niemand stellt Fragen.",
+     "The costume came back by itself the next morning. Nobody asks any questions."
+    ],
+    [
+     "{A} hatte es selbst an. Seit gestern. Unter dem Mantel.",
+     "{A} was wearing it. Since yesterday. Under the coat."
+    ],
+    [
+     "Es steht jetzt an der Bushaltestelle und sagt, es wohne hier.",
+     "It is now standing at the bus stop, saying that it lives there."
+    ],
+    [
+     "Man fand es beim Tanztee. Es hatte den ersten Preis gewonnen.",
+     "It turned up at the tea dance. It had won first prize."
+    ]
+   ],
+   "kostueme": [
+    [
+     "augenklappe",
+     [
+      "Pirat",
+      "Pirate"
+     ],
+     [
+      "Ein Pirat",
+      "One pirate"
+     ],
+     [
+      "Zwei Piraten",
+      "Two pirates"
+     ],
+     [
+      "Klappe links. Der Papagei ist nicht im Preis dabei.",
+      "Patch on the left. The parrot is not included."
+     ],
+     [
+      "Bitte nicht im Stadtpark graben. Da ist nichts.",
+      "Please don’t dig in the park. There is nothing there."
+     ]
+    ],
+    [
+     "loeffel",
+     [
+      "Bischof",
+      "Bishop"
+     ],
+     [
+      "Ein Bischof",
+      "One bishop"
+     ],
+     [
+      "Zwei Bischöfe",
+      "Two bishops"
+     ],
+     [
+      "Kein Segen mit vollem Mund.",
+      "No blessings with your mouth full."
+     ],
+     [
+      "Mit dem Hut unter jeder Lampe in die Knie gehen.",
+      "With that hat, bend your knees under every lamp."
+     ]
+    ],
+    [
+     "feder",
+     [
+      "Musketier",
+      "Musketeer"
+     ],
+     [
+      "Ein Musketier",
+      "One musketeer"
+     ],
+     [
+      "Zwei Musketiere",
+      "Two musketeers"
+     ],
+     [
+      "Die Feder knickt im Auto. Hut bitte auf den Schoß.",
+      "The feather bends in the car. Hat on your lap, please."
+     ],
+     [
+      "Einer für alle. Aber jeder zahlt selbst.",
+      "One for all. But everyone pays separately."
+     ]
+    ],
+    [
+     "pulver",
+     [
+      "Koch",
+      "Cook"
+     ],
+     [
+      "Ein Koch",
+      "One cook"
+     ],
+     [
+      "Zwei Köche",
+      "Two cooks"
+     ],
+     [
+      "Mütze nur lüften. Sonst fällt sie zusammen.",
+      "Only air the hat. Otherwise it collapses."
+     ],
+     [
+      "Wer probiert, spült auch.",
+      "Whoever tastes also washes up."
+     ]
+    ],
+    [
+     "goldkugel",
+     [
+      "Froschkönig",
+      "Frog Prince"
+     ],
+     [
+      "Ein Froschkönig",
+      "One Frog Prince"
+     ],
+     [
+      "Zwei Froschkönige",
+      "Two Frog Princes"
+     ],
+     [
+      "Nicht küssen, das Grün färbt ab.",
+      "No kissing, the green comes off."
+     ],
+     [
+      "Darf mit am Tisch sitzen. Versprochen ist versprochen.",
+      "Gets to sit at the table. A promise is a promise."
+     ]
+    ],
+    [
+     "russ",
+     [
+      "Schornsteinfeger",
+      "Chimney sweep"
+     ],
+     [
+      "Ein Schornsteinfeger",
+      "One chimney sweep"
+     ],
+     [
+      "Zwei Schornsteinfeger",
+      "Two chimney sweeps"
+     ],
+     [
+      "Nicht waschen. Der Schmutz gehört dazu.",
+      "Don’t wash. The dirt is part of it."
+     ],
+     [
+      "Anfassen bringt Glück und schwarze Finger.",
+      "Touching brings good luck and black fingers."
+     ]
+    ],
+    [
+     "briefmarke",
+     [
+      "Briefträger",
+      "Postman"
+     ],
+     [
+      "Ein Briefträger",
+      "One postman"
+     ],
+     [
+      "Zwei Briefträger",
+      "Two postmen"
+     ],
+     [
+      "Klingelt in jedem Stück zweimal.",
+      "Rings twice in every play."
+     ],
+     [
+      "Vorsicht, Hunde nehmen es ernst.",
+      "Careful, dogs take this one seriously."
+     ]
+    ],
+    [
+     "laken",
+     [
+      "Gespenst",
+      "Ghost"
+     ],
+     [
+      "Ein Gespenst",
+      "One ghost"
+     ],
+     [
+      "Zwei Gespenster",
+      "Two ghosts"
+     ],
+     [
+      "Bei sechzig Grad. Danach bügeln, sonst erschrickt keiner.",
+      "Hot wash. Iron it, or nobody will be scared."
+     ],
+     [
+      "Kommt durch jede Wand, aber nicht durch die Drehtür.",
+      "Gets through any wall, but not through the revolving door."
+     ]
+    ],
+    [
+     "nase",
+     [
+      "Clown",
+      "Clown"
+     ],
+     [
+      "Ein Clown",
+      "One clown"
+     ],
+     [
+      "Zwei Clowns",
+      "Two clowns"
+     ],
+     [
+      "Schuhe nicht auf der Rolltreppe tragen.",
+      "Do not wear the shoes on an escalator."
+     ],
+     [
+      "Die Blume am Kragen ist geladen.",
+      "The flower on the lapel is loaded."
+     ]
+    ],
+    [
+     "stachel",
+     [
+      "Kaktus",
+      "Cactus"
+     ],
+     [
+      "Ein Kaktus",
+      "One cactus"
+     ],
+     [
+      "Zwei Kakteen",
+      "Two cactuses"
+     ],
+     [
+      "Umarmungen nur auf eigene Gefahr.",
+      "Hugs at your own risk."
+     ],
+     [
+      "Einmal im Monat gießen. Mehr ist nicht nötig.",
+      "Water once a month. No more than that."
+     ]
+    ],
+    [
+     "schuppe",
+     [
+      "Nixe",
+      "Mermaid"
+     ],
+     [
+      "Eine Nixe",
+      "One mermaid"
+     ],
+     [
+      "Zwei Nixen",
+      "Two mermaids"
+     ],
+     [
+      "Tanzen geht nicht. Hüpfen schon.",
+      "Dancing is out. Hopping is fine."
+     ],
+     [
+      "Bitte jemanden mitnehmen, der Treppen kann.",
+      "Please bring somebody who can manage stairs."
+     ]
+    ],
+    [
+     "herzbube",
+     [
+      "Zauberer",
+      "Magician"
+     ],
+     [
+      "Ein Zauberer",
+      "One magician"
+     ],
+     [
+      "Zwei Zauberer",
+      "Two magicians"
+     ],
+     [
+      "Im linken Ärmel ist noch jemand. Bitte füttern.",
+      "There is still somebody in the left sleeve. Please feed."
+     ],
+     [
+      "Wer etwas verschwinden lässt, bringt es auch zurück.",
+      "If you make something vanish, you bring it back."
+     ]
+    ],
+    [
+     "panzerhandschuh",
+     [
+      "Ritter",
+      "Knight"
+     ],
+     [
+      "Ein Ritter",
+      "One knight"
+     ],
+     [
+      "Zwei Ritter",
+      "Two knights"
+     ],
+     [
+      "Bei Regen unterstellen. Rostet am Knie.",
+      "Find shelter when it rains. Rusts at the knee."
+     ],
+     [
+      "Klappert. Nichts für Überraschungen.",
+      "Rattles. Not suitable for surprises."
+     ]
+    ],
+    [
+     "moehre",
+     [
+      "Schneemann",
+      "Snowman"
+     ],
+     [
+      "Ein Schneemann",
+      "One snowman"
+     ],
+     [
+      "Zwei Schneemänner",
+      "Two snowmen"
+     ],
+     [
+      "Nicht neben die Heizung stellen.",
+      "Do not stand next to the radiator."
+     ],
+     [
+      "Die Nase ist essbar. Bitte trotzdem nicht.",
+      "The nose is edible. Please don’t, all the same."
+     ]
+    ],
+    [
+     "stroh",
+     [
+      "Vogelscheuche",
+      "Scarecrow"
+     ],
+     [
+      "Eine Vogelscheuche",
+      "One scarecrow"
+     ],
+     [
+      "Zwei Vogelscheuchen",
+      "Two scarecrows"
+     ],
+     [
+      "Die Spatzen kennen es schon und kommen trotzdem.",
+      "The sparrows know it by now and come anyway."
+     ],
+     [
+      "Arme den ganzen Abend waagrecht. Vorher üben.",
+      "Arms out straight all evening. Practise first."
+     ]
+    ],
+    [
+     "krone",
+     [
+      "König",
+      "King"
+     ],
+     [
+      "Ein König",
+      "One king"
+     ],
+     [
+      "Zwei Könige",
+      "Two kings"
+     ],
+     [
+      "Sitzt gern oben am Tisch. Zahlt nie.",
+      "Likes to sit at the head of the table. Never pays."
+     ],
+     [
+      "Drückt an den Ohren. Regieren geht trotzdem.",
+      "Pinches at the ears. You can still rule."
+     ]
+    ]
    ]
   },
   "tuchprobe": {

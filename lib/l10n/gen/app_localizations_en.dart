@@ -17417,6 +17417,33 @@ class LEn extends L {
   String get handgriff_tuch_bogen => 'little scallops';
 
   @override
+  String get handgriff_stange_auftrag => 'What isn’t on the receipt?';
+
+  @override
+  String get handgriff_stange_kopf => 'Merry Mushrooms Carnival Club';
+
+  @override
+  String get handgriff_stange_los => 'Push the hangers apart and pick one.';
+
+  @override
+  String get handgriff_stange_zieh => 'Drag the tag onto its line.';
+
+  @override
+  String get handgriff_stange_falsch => 'That doesn’t go there.';
+
+  @override
+  String get handgriff_stange_voll => 'That line is full already.';
+
+  @override
+  String get handgriff_stange_ganz => 'There is one left over.';
+
+  @override
+  String get handgriff_stange_tippbuegel => 'Try this hanger.';
+
+  @override
+  String get handgriff_stange_tippzeile => 'Look at this line.';
+
+  @override
   String get handgriff_krapfen_auftrag =>
       'Eat them all, except the one with mustard.';
 
