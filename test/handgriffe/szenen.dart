@@ -1019,6 +1019,50 @@ const kantenprobeSzene = <String, Object?>{
   'ganz': 'Es geht wie von selbst.',
 };
 
+const kastanienSzene = <String, Object?>{
+  'handgriff': 'kastanien',
+  'id': 'kastanien',
+  'titel': 'Wer war es?',
+  'auftrag': 'Zu wem passen alle Sätze?',
+  'anfang': 'Fünf aus Kastanien.',
+  'figuren': [
+    {'art': 'mann', 'name': 'Mann'},
+    {'art': 'dackel', 'name': 'Dackel', 'rufen': 'Zwei Sekunden. Davon eine für die Kurve.'},
+    {'art': 'schildkroete', 'name': 'Schildkröte'},
+    {'art': 'zwerg', 'name': 'Zwerg'},
+    {'art': 'kuerbis', 'name': 'Kürbis'},
+  ],
+  'saetze': [
+    {'probe': 'kopf', 'soll': 'ein', 'text': 'Der Kopf war weg.'},
+    {'probe': 'kippen', 'soll': 'hilfe', 'text': 'Umgedreht, und es ging weiter.'},
+    {'probe': 'licht', 'soll': 'unten', 'text': 'Blinzelte von unten nach oben.'},
+    {'probe': 'rufen', 'soll': 'halbe', 'text': 'Eine halbe Stunde für zwölf Meter.'},
+  ],
+  'ganz': 'Viermal richtig.',
+};
+
+/// Mit nur einer Figur kommt jeder Satz auf einen von zwei Haufen.
+const kastanienmannSzene = <String, Object?>{
+  'handgriff': 'kastanien',
+  'id': 'kastanienmann',
+  'titel': 'Ein Mann mit Hut?',
+  'auftrag': 'Was passt zu ihm?',
+  'links': 'Ein Mann mit Hut',
+  'rechts': 'Jemand anders',
+  'figuren': [
+    {'art': 'mann', 'name': 'Mann'},
+  ],
+  'saetze': [
+    {'probe': 'kopf', 'soll': 'ein', 'text': 'Der Kopf war weg.', 'danach': 'Nur der Hut rutscht.'},
+    {'probe': 'streichen', 'soll': 'ja', 'text': 'Strich den Zaun.'},
+    {'probe': 'kippen', 'soll': 'hilfe', 'text': 'Umgedreht, und es ging weiter.'},
+    {'probe': 'bahn', 'soll': 'ja', 'text': 'Kam mit der Linie vier.'},
+    {'probe': 'licht', 'soll': 'unten', 'text': 'Blinzelte von unten nach oben.'},
+    {'probe': 'rufen', 'soll': 'halbe', 'text': 'Eine halbe Stunde für zwölf Meter.'},
+    {'probe': 'hut', 'soll': 'ja', 'text': 'Trug immer einen Hut.'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',

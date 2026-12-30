@@ -695,6 +695,18 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('anfang', 'ganz', 'links', 'rechts', 'figur', 'tut', 'satz') and szene['handgriff'] == 'kastanien':
+            # `+figur art=dackel` mit `# Name`, danach `+tut probe=kopf` mit dem, was man bei dieser Figur liest.
+            # `+satz probe=kopf soll=ein`: der Zettel, darunter (nur bei einer einzigen Figur), was man nach dem Ausprobieren liest.
+            if t.typ == 'figur':
+                szene.setdefault('figuren', []).append({'art': t.werte['art'], 'name': titel(t)})
+            elif t.typ == 'tut':
+                szene['figuren'][-1][t.werte['probe']] = zusammen(d, zeilen)
+            elif t.typ == 'satz':
+                szene.setdefault('saetze', []).append({'probe': t.werte['probe'], 'soll': t.werte['soll'], 'text': zeilen[0]} | ({'danach': zusammen(d, zeilen[1:])} if zeilen[1:] else {}))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ in ('anfang', 'falsch', 'ganz', 'paar') and szene['handgriff'] == 'haelften':
             # `+paar` mit `# linke Hälfte` und darunter der rechten
             if t.typ == 'paar':
@@ -1283,6 +1295,17 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `$ werkzeuge:` nennt drei bis sechs verschiedene aus {", ".join(sorted(arten))}')
         if not 1 <= len(k) <= 5 or len(set(k)) < len(k) or set(k) - set(w):
             raise Fehler(f'Zeile {b.nr}: Eine bis fünf `+kante art=…`, jede mit einem eigenen Werkzeug aus dem Kasten')
+    if szene['handgriff'] == 'kastanien':
+        dart = (WURZEL / 'lib/handgriffe/kastanien_spiel.dart').read_text(encoding='utf-8')
+        arten = {a: dict(re.findall(r"(\w+): '(\w+)'", w)) for a, w in re.findall(r"^  (\w+)\((kopf: .*)\)[,;]$", dart, re.M)}
+        werte = {'kopf': 'ein bleibt', 'kippen': 'selbst hilfe liegt', 'licht': 'oben unten nie', 'rufen': 'blitz flink halbe nacht nie', 'streichen': 'ja nein', 'bahn': 'ja nein', 'hut': 'ja nein'}
+        f, w = [x['art'] for x in szene.get('figuren', [])], szene.get('saetze', [])
+        if not 1 <= len(f) <= 6 or len(set(f)) < len(f) or set(f) - set(arten):
+            raise Fehler(f'Zeile {b.nr}: Eine bis sechs verschiedene `+figur art=…` aus {", ".join(sorted(arten))}')
+        if not 2 <= len(w) <= (8 if len(f) == 1 else 4) or any(x['soll'] not in werte.get(x['probe'], '').split() for x in w) or len({x['probe'] for x in w}) < len(w):
+            raise Fehler(f'Zeile {b.nr}: `+satz probe=… soll=…` passt nicht. Möglich: {werte}')
+        if len(f) > 1 and sum(all(arten[a].get(x['probe'], 'nein') == x['soll'] for x in w) for a in f) != 1:
+            raise Fehler(f'Zeile {b.nr}: Zu genau einer Figur müssen alle Sätze passen')
     if szene['handgriff'] == 'haelften' and not 3 <= len(szene.get('paare', ())) <= 6:
         raise Fehler(f'Zeile {b.nr}: drei bis sechs `+paar`')
     if szene['handgriff'] == 'zweimonde':

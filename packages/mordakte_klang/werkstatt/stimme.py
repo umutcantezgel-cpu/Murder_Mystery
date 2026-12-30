@@ -205,6 +205,7 @@ def griffzeilen(k):
                   *h.get('uhren', ()),
                   *h.get('rollen', ()),
                   *h.get('bilder', ()),
+                  *([*({'text': x.get(w)} for x in h.get('saetze', ()) for w in ('text', 'danach')), *({'text': f.get(w)} for f in h.get('figuren', ()) for w in ('kopf', 'kippen', 'licht', 'rufen', 'streichen', 'bahn', 'hut')), *({'text': h.get(w)} for w in ('anfang', 'ganz'))] if h.get('handgriff') == 'kastanien' else ()),
                   *([*({'text': k.get('text')} for k in h.get('kanten', ())), *({'text': x} for x in h.get('nochmal', ())), *({'text': h.get(w)} for w in ('anfang', 'nochwie', 'ganz'))] if h.get('handgriff') == 'kantenprobe' else ()),
                   *([*({'text': x} for l in h.get('laute', ()) for x in (l.get('zettel'), l.get('text'))), *({'text': h.get(w)} for w in ('anfang', 'frage', 'ganz'))] if h.get('handgriff') == 'laermstreifen' else ()),
                   *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()),

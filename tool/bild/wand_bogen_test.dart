@@ -77,6 +77,7 @@ import 'package:mordakte/handgriffe/bild/buecherwand.dart';
 import 'package:mordakte/handgriffe/bild/packen.dart';
 import 'package:mordakte/handgriffe/bild/haelften.dart';
 import 'package:mordakte/handgriffe/bild/kantenprobe.dart';
+import 'package:mordakte/handgriffe/bild/kastanien.dart';
 import 'package:mordakte/handgriffe/bild/laermstreifen.dart';
 import 'package:mordakte/handgriffe/bild/kurbelrechner.dart';
 import 'package:mordakte/handgriffe/bild/kerbzettel.dart';
@@ -92,6 +93,8 @@ import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
 import 'package:mordakte/handgriffe/kantenprobe.dart';
 import 'package:mordakte/handgriffe/kantenprobe_spiel.dart';
+import 'package:mordakte/handgriffe/kastanien.dart';
+import 'package:mordakte/handgriffe/kastanien_spiel.dart';
 import 'package:mordakte/handgriffe/laermstreifen.dart';
 import 'package:mordakte/handgriffe/laermstreifen_spiel.dart';
 import 'package:mordakte/handgriffe/packen.dart';
@@ -1226,6 +1229,70 @@ void main() {
         }
         await _ruhe(t, 100);
         await _bild(t, '${id}_11');
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'kastanien') {
+        final zustand = t.state(find.byType(Kastanien)) as dynamic, spiel = zustand.spiel as KastanienSpiel, plan = zustand.plan as Kastanienplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        var n = 1;
+        Offset an(double x, double y) => plan.welt(x, y) * u;
+        Future<void> tue(Kastanienprobe p, {bool zeigt = true}) async {
+          final (breite, hoehe, kopf, _) = Kastanienmaler.masse(spiel.da!.art);
+          switch (p) {
+            case Kastanienprobe.kopf:
+              await t.tapAt(an(plan.mitte + kopf.dx, kopf.dy));
+            case Kastanienprobe.kippen:
+              final g = await t.startGesture(an(plan.mitte - breite * 0.12, -hoehe * 0.36));
+              for (var i = 1; i < 10; i++) {
+                await g.moveTo(an(plan.mitte - breite * 0.12, -hoehe * 0.36 - i * 1.2));
+                await t.pump(const Duration(milliseconds: 16));
+              }
+              await g.up();
+            case Kastanienprobe.licht:
+              await t.tapAt(an(plan.laterne.dx, plan.laterne.dy));
+            case Kastanienprobe.rufen:
+              await t.tapAt(an(plan.tuer, -8));
+            case Kastanienprobe.streichen:
+              await t.tapAt(an(plan.eimer - 3.6, -2));
+            case Kastanienprobe.bahn:
+              await t.tapAt(an(plan.schild, -15));
+            case Kastanienprobe.hut:
+              await t.tapAt(an(plan.mitte + kopf.dx, kopf.dy - 3.6));
+          }
+          await t.pump(const Duration(milliseconds: 16));
+          expect(spiel.probe, p, reason: '${spiel.da!.art} $p');
+          final wann = const {Kastanienprobe.kopf: 14, Kastanienprobe.kippen: 24, Kastanienprobe.licht: 30, Kastanienprobe.rufen: 48, Kastanienprobe.streichen: 42, Kastanienprobe.bahn: 50, Kastanienprobe.hut: 8}[p]!;
+          await _ruhe(t, wann);
+          if (zeigt) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+          if (spiel.rueckenlage) await t.tapAt(an(plan.mitte, -4));
+          for (var i = 0; i < 200 && spiel.laeuft; i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        if (spiel.sortiert) {
+          while (!spiel.geschafft) {
+            final j = spiel.jetzt!;
+            await tue(j.probe);
+            await _ruhe(t, 8);
+            if (j.nr == 0) await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+            await t.tapAt(plan.haufen[spiel.da!.passt(j) ? 0 : 1].center * u);
+            await _ruhe(t, 16);
+          }
+        } else {
+          for (final f in spiel.figuren.where((f) => f != spiel.gesuchte).followedBy([spiel.gesuchte!])) {
+            await t.tapAt(plan.faecher[f.nr].center * u);
+            await _ruhe(t, 14);
+            final alles = f == spiel.gesuchte;
+            for (final x in alles ? spiel.saetze : [spiel.saetze[f.nr % spiel.saetze.length]]) {
+              await tue(x.probe);
+            }
+          }
+        }
+        await _ruhe(t, 80);
+        await _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
         expect(spiel.fertig, isTrue);
         return;
       }
