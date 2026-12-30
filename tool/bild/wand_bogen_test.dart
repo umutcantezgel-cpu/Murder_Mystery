@@ -87,6 +87,8 @@ import 'package:mordakte/handgriffe/scherenschnitt.dart';
 import 'package:mordakte/handgriffe/scherenschnitt_spiel.dart';
 import 'package:mordakte/handgriffe/haelften.dart';
 import 'package:mordakte/handgriffe/haelften_spiel.dart';
+import 'package:mordakte/handgriffe/stofflupe.dart';
+import 'package:mordakte/handgriffe/stofflupe_spiel.dart';
 import 'package:mordakte/handgriffe/buecherwand.dart';
 import 'package:mordakte/handgriffe/buecherwand_spiel.dart';
 import 'package:mordakte/handgriffe/kurbelrechner.dart';
@@ -1024,6 +1026,43 @@ void main() {
         await _bild(t, '${id}_12');
         await _ruhe(t, 60);
         await _bild(t, '${id}_13');
+        expect(spiel.geschafft, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'stofflupe') {
+        final zustand = t.state(find.byType(Stofflupe)) as dynamic, spiel = zustand.spiel as StofflupeSpiel, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_00');
+        Future<void> hin(Fotomensch m) async {
+          final i = spiel.leute.indexOf(m);
+          spiel.lupeNach(zustand.blick(i) as Offset);
+          await _ruhe(t, 24);
+        }
+
+        final falsch = spiel.leute.where((m) => !m.gesucht).toList();
+        await hin(falsch[1]);
+        await _bild(t, '${id}_01');
+        await t.tapAt(spiel.glas * u);
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_02');
+        for (final (i, m) in [falsch[3], falsch[falsch.length ~/ 2], falsch.last].indexed) {
+          await hin(m);
+          await _bild(t, '${id}_0${3 + i}');
+        }
+        await t.tapAt(spiel.lupe * u);
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_06');
+        await _ruhe(t, 50);
+        for (final (i, m) in spiel.ziele.indexed) {
+          await hin(m);
+          await _bild(t, '${id}_0${7 + i}');
+          await t.tapAt(spiel.lupe * u);
+          await _ruhe(t, 14);
+        }
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_10');
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_11');
         expect(spiel.geschafft, isTrue);
         return;
       }

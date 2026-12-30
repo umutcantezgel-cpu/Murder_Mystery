@@ -98,6 +98,7 @@ FAECHER = {
     'faehrte': (['Spuren im Schnee', 'Tracks in the snow'], ['Mit der Laterne über den Hof, bis die Schritte aufhören.', 'Across the yard with a lantern, until the steps stop.'], 'stiefelspur', '4A5E92'),
     'kurbelrechner': (['Die Rechenmaschine', 'The adding machine'], ['Einstellen, kurbeln, schieben. Auf einer Rechnung fehlt etwas.', 'Set, crank and shift. One of the bills is short.'], 'quittung', '2F5A54'),
     'buecherwand': (['Die Bücherwand', 'The wall of books'], ['Eine Leiter auf Rollen, eine Laterne und sehr viele Bücher.', 'A ladder on wheels, a lantern and a great many books.'], 'buch', '5A3A28'),
+    'stofflupe': (['Das Gruppenbild', 'The group picture'], ['Eine Lupe, ein blaues Glas und lauter Leute, die lachen.', 'A magnifying glass, a blue pane and a crowd of people laughing.'], 'foto', '6B4A2A'),
     'haelften': (['Halbe Sätze', 'Half sentences'], ['Links hört es zu früh auf. Rechts steht, wie es gemeint war.', 'On the left it stops too soon. On the right is what was meant.'], 'zettel', '4A5A48'),
     'kerbzettel': (['Der zerschnittene Bogen', 'The cut-up sheet'], ['In Wellen zerschnitten, und nur eine Kante passt.', 'Cut in waves, and only one edge fits.'], 'halbblatt', '6E5A3C'),
     'scherenschnitt': (['In einem Zug', 'In one stroke'], ['Schwarzes Papier, eine Schere und eine ruhige Hand.', 'Black paper, scissors and a steady hand.'], 'schere', '3F3A48'),
@@ -964,6 +965,29 @@ AUFGABEN['buecherwand'] = dict(
             [['Schnee von gestern', 'Yesterday’s Snow'], ['Such das Buch über etwas, das keinen mehr kümmert.', 'Find the book about something nobody cares about any more.'], ['Der Rücken ist noch feucht.', 'The spine is still damp.']],
             [['Donner für Schreckhafte', 'Thunder for the Timid'], ['Such das Buch, das man leise aufschlagen sollte.', 'Find the book you should open quietly.'], ['Du schlägst es leise auf. Es hilft nicht.', 'You open it quietly. It doesn’t help.']],
         ]),
+    ],
+)
+
+AUFGABEN['stofflupe'] = dict(
+    titel=[['Wer trägt was?', 'Who is wearing what?'], ['Bitte alle lachen', 'Everybody smile'], ['Das Bild vom Fest', 'The picture from the party']],
+    hilfen=[['Lange Zeit in der Sonne, und alles auf dem Bild ist golden geworden. Das blaue Glas zeigt die echten Farben.', 'After a long time in the sun everything in the picture has turned golden. The blue pane shows the true colours.'], ['Leg das blaue Glas unter die Lupe. Ein Tipp darauf genügt.', 'Put the blue pane under the magnifying glass. One tap on it will do.'], ['Vergleich den Stoff mit den Proben auf der Karte.', 'Compare the cloth with the samples on the card.']],
+    ende=[['Alle auf dem Bild lachen weiter. Es ist ja auch ein schönes Fest gewesen.', 'Everybody in the picture goes on laughing. It was a lovely party, after all.'], ['Du legst die Lupe weg. Deine eigene Jacke sieht plötzlich sehr interessant aus.', 'You put the magnifying glass down. Your own jacket suddenly looks very interesting.'], ['Auf der Rückseite steht: „Bitte zurückgeben.“ Das Datum ist zwölf Jahre her.', 'On the back it says: “Please return.” The date is twelve years ago.']],
+    start=[['{A} hat ein Bild vom Fest gefunden. Es lag sehr lange in der Sonne.', '{A} has found a picture from the party. It spent a very long time in the sun.'], ['„Einer von denen hat meine Jacke“, sagt {A}. „Oder zwei.“', '“One of them has my jacket,” says {A}. “Or two.”'], ['{A} weiß noch genau, was jemand trug. Nur nicht mehr, wer.', '{A} remembers exactly what somebody was wearing. Just not who.']],
+    zettel=[['Das Fest. Alle da, sogar Onkel Theo.', 'The party. Everybody came, even Uncle Theo.'], ['Drittes Bild. Auf den ersten zwei hat jemand geniest.', 'Third picture. Somebody sneezed in the first two.'], ['Fünf Minuten vor dem Regen', 'Five minutes before the rain'], ['Bitte lächeln! (Bruno hat es versucht.)', 'Smile, please! (Bruno tried.)']],
+    # {F} ist die Farbe samt Endung, {S} der Stoff
+    frage=[['Wer trägt {F} {S}? Nur eine Person.', 'Who is wearing {F} {S}? Just one person.'], ['Wer trägt {F} {S}? Es sind zwei.', 'Who is wearing {F} {S}? There are two.'], ['Wer trägt {F} {S}? Es sind drei.', 'Who is wearing {F} {S}? There are three.']],
+    namen=['Ada', 'Bela', 'Cem', 'Dilan', 'Edda', 'Finn', 'Gesa', 'Hakan', 'Ida', 'Jale', 'Kalle', 'Lina', 'Malte', 'Nele', 'Ole', 'Pina', 'Rosa', 'Sami', 'Tilda', 'Uwe', 'Vera', 'Yusuf', 'Zoe', 'Bruno'],
+    farben=[[['grün', 'green'], '3f7048'], [['blau', 'blue'], '33589c'], [['rot', 'red'], '96403c'], [['braun', 'brown'], '6e4c30'], [['grau', 'grey'], '666b72'], [['violett', 'purple'], '6b4a86'], [['gelb', 'yellow'], 'c2982f']],
+    # Name auf der Karte, wie er in der Frage steht, Endung der Farbe davor, und was es daraus gibt
+    stoffe=[
+        ['strick', ['Wolle, glatt', 'Wool, plain'], ['glatte Wolle', 'plain knit'], 'e', 'pulli,strickjacke,weste'],
+        ['zopf', ['Wolle, Zopf', 'Wool, cable'], ['Wolle mit Zopf', 'cable knit'], 'e', 'pulli,strickjacke,weste'],
+        ['cord', ['Cord', 'Corduroy'], ['Cord', 'corduroy'], 'en', 'weste,blazer,latzhose'],
+        ['baumwolle', ['Baumwolle', 'Cotton'], ['Baumwolle', 'cotton'], 'e', 'pulli,kapuze,kleid,hemd'],
+        ['leder', ['Leder', 'Leather'], ['Leder', 'leather'], 'es', 'jacke,weste'],
+        ['daune', ['Daunen', 'Down'], ['Daunen', 'down'], 'e', 'jacke,weste'],
+        ['karo', ['Karo', 'Checks'], ['Karo', 'checks'], 'es', 'hemd'],
+        ['filz', ['Filz', 'Felt'], ['Filz', 'felt'], 'en', 'blazer,weste'],
     ],
 )
 

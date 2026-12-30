@@ -446,9 +446,11 @@ class _UmschlagreiheState extends State<Umschlagreihe> {
   void _naechster(Duration warte) => _takt = Timer(warte, () {
     final daneben = _offen >= widget.zahl - widget.patzer;
     setState(() => _offen++);
+    // Jede saubere Karte klingt eine Stufe höher als die davor.
+    const stufen = [1.0, 1.122, 1.26, 1.498, 1.682];
     Klang.instanz
-      ..spiele('blatt', laut: 0.6)
-      ..spiele(daneben ? 'pech' : 'stempel', laut: 0.6, nach: const Duration(milliseconds: 160));
+      ..spiele('maul_umschlag', varianten: 2, laut: 0.7)
+      ..spiele(daneben ? 'maul_patzer' : 'maul_sauber', laut: 0.7, streuung: daneben ? 0.05 : 0, tonhoehe: daneben ? 1 : stufen[(_offen - 1).clamp(0, 4)], nach: const Duration(milliseconds: 420));
     if (_offen == widget.zahl) {
       _takt = Timer(const Duration(milliseconds: 900), widget.onOffen);
     } else {

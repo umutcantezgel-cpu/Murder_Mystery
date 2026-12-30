@@ -1203,31 +1203,249 @@
  "raetsel": [
   {
    "id": "r_gruen",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wer trägt grüne Wolle?",
-   "text": [
-    "Sieh auf Azads Bild ganz genau hin. Zwei müssen es sein."
-   ],
+   "text": [],
    "hilfen": [
-    "Es muss aus Wolle sein. Cord zählt nicht, und Filz auch nicht.",
+    "Es muss aus Wolle sein. Cord zählt nicht, und Baumwolle auch nicht.",
     "Einer steht ganz hinten und ruft etwas. Eine sitzt vorn und schreibt.",
     "Jonas und Merle."
    ],
    "geloest": [
     "Ein Pullover, glatt wie ein Blatt. Und eine Jacke, dick und verschlungen wie ein Hefezopf. Der Burgwart hat nur die Farbe gesagt."
    ],
-   "loesung": [
-    1,
-    4
-   ],
-   "optionen": [
-    "Zofias Halstuch mit Füchsen",
-    "Jonas’ glatter Pullover",
-    "Kamils Weste aus Cord",
-    "Henriks Hut mit Feder",
-    "Merles Strickjacke mit dem Zopfmuster",
-    "Annikas Latzhose"
-   ]
+   "szene": {
+    "titel": "Wer trägt grüne Wolle?",
+    "auftrag": "Sieh auf Azads Bild ganz genau hin. Zwei müssen es sein.",
+    "handgriff": "stofflupe",
+    "anfang": "Am Kaminfeuer sieht auf dem Bild alles golden aus. Azads blaues Glas nimmt das Gold wieder weg.",
+    "zettel": "Um sieben, vor der Suppe. A.",
+    "proben": [
+     {
+      "name": "Wolle, glatt",
+      "stoff": "strick",
+      "farbe": "d9cfb8"
+     },
+     {
+      "name": "Wolle, Zopf",
+      "stoff": "zopf",
+      "farbe": "d9cfb8"
+     },
+     {
+      "name": "Baumwolle",
+      "stoff": "baumwolle",
+      "farbe": "d9cfb8"
+     },
+     {
+      "name": "Cord",
+      "stoff": "cord",
+      "farbe": "c9b48e"
+     },
+     {
+      "name": "Leder",
+      "stoff": "leder",
+      "farbe": "a9825a"
+     },
+     {
+      "name": "Daunen",
+      "stoff": "daune",
+      "farbe": "b9bcc0"
+     }
+    ],
+    "leute": [
+     {
+      "wer": "dino",
+      "stueck": "weste",
+      "stoff": "daune",
+      "farbe": "3c4046",
+      "unter": "4f7a4a",
+      "unterstoff": "karo",
+      "text": "Das Hemd ist grün kariert. Aber es ist Baumwolle, und Dino hat es sogar gebügelt."
+     },
+     {
+      "wer": "henrik",
+      "stueck": "jacke",
+      "stoff": "glatt",
+      "farbe": "9a4a2c",
+      "kopf": "hut",
+      "kopfstoff": "leder",
+      "kopffarbe": "6b4426",
+      "text": "Henriks Jacke ist rostrot. Der Hut ist aus Leder, und wild ist daran nur die Feder."
+     },
+     {
+      "wer": "jonas",
+      "stueck": "pulli",
+      "stoff": "strick",
+      "farbe": "6b7a35",
+      "unter": "8a5a48",
+      "beiwerk": "kragen",
+      "tut": "ruft",
+      "gesucht": true,
+      "text": "Olivgrün, und glatt gestrickt. Jonas ruft ganz hinten etwas, das auch auf dem Bild sehr laut aussieht."
+     },
+     {
+      "wer": "kamil",
+      "stueck": "weste",
+      "stoff": "cord",
+      "farbe": "33496b",
+      "unter": "85888c",
+      "text": "Kamils Weste ist aus Cord. Und sie ist blau, wenn man den Sägestaub abklopft."
+     },
+     {
+      "wer": "tomasz",
+      "stueck": "schuerze",
+      "stoff": "baumwolle",
+      "farbe": "2f4a78",
+      "unter": "4e7d50",
+      "tut": "schlaeft",
+      "text": "Unter der Schürze ist es grün. Aber das ist nur ein T-Shirt. Tomasz hat gerade die Augen zu."
+     },
+     {
+      "wer": "adnan",
+      "stueck": "jacke",
+      "stoff": "baumwolle",
+      "farbe": "26272b",
+      "kopf": "muetze",
+      "kopfstoff": "strick",
+      "kopffarbe": "86898e",
+      "blick": "kopf",
+      "beiwerk": "taschen",
+      "text": "Adnans Mütze ist aus Wolle. Aber sie ist grau. Alles andere wäre unpraktisch."
+     },
+     {
+      "wer": "amar",
+      "stueck": "blazer",
+      "stoff": "fischgrat",
+      "farbe": "4b4e55",
+      "unter": "2c2e35",
+      "text": "Fischgrat, dunkelgrau. An den Manschetten sitzen zwei kleine Häuser."
+     },
+     {
+      "wer": "diyar",
+      "stueck": "jacke",
+      "stoff": "glatt",
+      "farbe": "2a3d63",
+      "tuch": "7a2a30",
+      "blick": "tuch",
+      "text": "Das Halstuch ist dunkelrot, und es ist Baumwolle. Diyar hat für jeden Notfall eins dabei."
+     },
+     {
+      "wer": "emre",
+      "stueck": "jacke",
+      "stoff": "leder",
+      "farbe": "7a4e2c",
+      "beiwerk": "anstecker",
+      "text": "Braunes Leder mit vielen Ansteckern. Eine Jacke wie ein Programmheft."
+     },
+     {
+      "wer": "selin",
+      "stueck": "blazer",
+      "stoff": "glatt",
+      "farbe": "2b3557",
+      "beiwerk": "brosche",
+      "text": "Ein blauer Anzug, glatt wie ein Aktendeckel. Der Granatapfel daran ist rot."
+     },
+     {
+      "wer": "derya",
+      "stueck": "blazer",
+      "stoff": "baumwolle",
+      "farbe": "6e2c38",
+      "unter": "232428",
+      "beiwerk": "einstecktuch",
+      "text": "Ein dunkelroter Blazer. Das Tuch darin hat Derya heute schon viermal gefaltet."
+     },
+     {
+      "wer": "rojda",
+      "stueck": "kapuze",
+      "stoff": "baumwolle",
+      "farbe": "26262a",
+      "beiwerk": "kopfhoerer",
+      "text": "Schwarze Baumwolle. Rojda trägt nichts, was raschelt."
+     },
+     {
+      "wer": "burgwart",
+      "stueck": "weste",
+      "stoff": "zopf",
+      "farbe": "7a6a55",
+      "unter": "b9ae98",
+      "beiwerk": "taschen",
+      "tut": "grummelt",
+      "text": "Die Weste ist aus Wolle, mit vielen Taschen. Aber sie ist graubraun, genau wie ihr Besitzer."
+     },
+     {
+      "wer": "paulina",
+      "stueck": "blazer",
+      "stoff": "cord",
+      "farbe": "2f4aa0",
+      "beiwerk": "stift",
+      "text": "Blauer Cord. Im Revers steckt ein Kugelschreiber, falls jemand eine Quittung braucht."
+     },
+     {
+      "wer": "berfin",
+      "stueck": "jacke",
+      "stoff": "daune",
+      "farbe": "2c3a6a",
+      "beiwerk": "saturn,kopflampe",
+      "text": "Das sind Daunen, dunkelblau. Berfins Jacke hat einen eigenen Planeten."
+     },
+     {
+      "wer": "lejla",
+      "stueck": "pulli",
+      "stoff": "baumwolle",
+      "farbe": "2f4468",
+      "text": "Lejlas Pullover ist blau und aus Baumwolle. Wolle kratzt, sagt Lejla, und dann hört man nichts mehr."
+     },
+     {
+      "wer": "zofia",
+      "stueck": "weste",
+      "stoff": "daune",
+      "farbe": "2e3f66",
+      "unter": "8b8e94",
+      "tuch": "c8662e",
+      "muster": "fuchs",
+      "blick": "tuch",
+      "text": "Auf Zofias Halstuch laufen Füchse. Grün ist daran nur der Wald, und den muss man sich denken."
+     },
+     {
+      "name": "Du",
+      "wer": "geburtstagskind",
+      "stueck": "hemd",
+      "stoff": "baumwolle",
+      "farbe": "b9a27c",
+      "kopf": "detektiv",
+      "kopfstoff": "karo",
+      "kopffarbe": "7a5636",
+      "blick": "kopf",
+      "text": "Das bist du. Der Hut ist braun kariert, und du guckst schon um sieben, als wäre etwas passiert."
+     },
+     {
+      "wer": "merle",
+      "stueck": "strickjacke",
+      "stoff": "zopf",
+      "farbe": "2f5d43",
+      "tut": "schreibt",
+      "gesucht": true,
+      "text": "Dunkelgrün, mit einem dicken Zopf. Merle sitzt vorn und zeichnet Stufen in ein Heft."
+     },
+     {
+      "wer": "elif",
+      "stueck": "kleid",
+      "stoff": "baumwolle",
+      "farbe": "33507e",
+      "beiwerk": "einspruch",
+      "text": "Ein blaues Kleid. Der Anstecker am Kragen widerspricht schon mal vorsorglich."
+     },
+     {
+      "wer": "annika",
+      "stueck": "latzhose",
+      "stoff": "jeans",
+      "farbe": "c99a2e",
+      "unter": "e6e0d0",
+      "text": "Senfgelb. Annika würde man auch im Nebel wiederfinden."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_sohlen",
