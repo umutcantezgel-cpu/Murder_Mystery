@@ -138,7 +138,7 @@ void main() {
     expect(find.text('Der Fall ist gelöst. Etwas fehlt.'), findsOneWidget);
     await tester.tap(find.text('Alle Kapitel'));
     await warten(tester, find.byType(GeschichteSeite));
-    expect(pfad(), Routes.geschichte);
+    expect(pfad(), '${Routes.geschichte}?teil=${g.teile.first.id}');
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
 
@@ -156,6 +156,22 @@ void main() {
     expect(pfad(), Routes.ermittlungVon(g.kapitel[1].id));
     await tester.pumpWidget(const SizedBox.shrink());
     mitten.dispose();
+  });
+
+  testWidgets('Was für sich steht, hat ein eigenes Plakat und zählt in der langen Geschichte nicht mit', (tester) async {
+    DetekteiSeite.zuletzt = 'pralinen';
+    addTearDown(() => DetekteiSeite.zuletzt = null);
+    handy(tester, 390, 1);
+    final state = await starte(tester);
+    final g = (await tester.runAsync(Geschichte.laden))!, frei = g.teile.singleWhere((t) => t.frei);
+    String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
+    expect(find.textContaining('Geschichte in ${frei.kapitel.length} Kapiteln', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('Geschichte beginnen'));
+    await warten(tester);
+    expect(pfad(), Routes.ermittlungVon(frei.kapitel.first.id));
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+    expect(g.reihe.expand((t) => t.kapitel), isNot(contains(frei.kapitel.first)));
   });
 
   testWidgets('Die Startseite geht bei dem Film auf, den man zuletzt gespielt hat, nicht beim zuletzt angesehenen', (tester) async {

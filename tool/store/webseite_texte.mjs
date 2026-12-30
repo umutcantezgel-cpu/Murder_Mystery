@@ -30,7 +30,7 @@ export const texte = {
     aktenTitel: 'Neun Akten, jede lösbar',
     aktenText: 'Acht der neun Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
     haelfteTitel: 'Die andere Hälfte',
-    haelfteText: 'Hinter den Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Mehr als {kapitel} Kapitel, über {stunden} Stunden Ermittlung.',
+    haelfteText: 'Hinter den Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Dazu kommt „Wie schmeckt sie?“, neun Kapitel in einer verschneiten Schokoladenfabrik. Zusammen sind das mehr als {kapitel} Kapitel und über {stunden} Stunden Ermittlung.',
     haelfte: [
       ['Verhören', 'Hör dir jeden Satz an und sieh der Person ins Gesicht. Einer ist gelogen. Leg das Beweisstück auf den Tisch, das ihn widerlegt.'],
       ['Alles an die Wand hängen', 'Fotos, Funde und Briefe hängen an deiner Fallwand. Zieh einen Faden zwischen zwei Dingen, die zusammengehören, und du weißt mehr als vorher.'],
@@ -126,7 +126,7 @@ export const texte = {
     aktenTitel: 'Nine cases, all of them solvable',
     aktenText: 'Eight of the nine cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
     haelfteTitel: 'The Other Half',
-    haelfteText: 'Behind the cases lies one long story that you uncover chapter by chapter. More than {kapitel} chapters, over {stunden} hours of detective work.',
+    haelfteText: 'Behind the cases lies one long story that you uncover chapter by chapter. Then there is “How does it taste?”, nine chapters in a snowbound chocolate factory. Together they make more than {kapitel} chapters and over {stunden} hours of detective work.',
     haelfte: [
       ['Question suspects', 'Listen to every line and watch the face. One of them is a lie. Put down the piece of evidence that breaks it.'],
       ['Pin it all to the wall', 'Photos, finds and letters hang on your case wall. Pull a thread between two things that belong together and you know more than before.'],
