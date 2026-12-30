@@ -858,7 +858,7 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
-        if t.typ in ('anfang', 'frage', 'falsch', 'person', 'ding') and szene['handgriff'] == 'verteilen':
+        if t.typ in ('anfang', 'frage', 'falsch', 'rest', 'person', 'ding') and szene['handgriff'] == 'verteilen':
             # `+person leyla` mit `# ` (Name), darunter, was sie sagt, wenn sie ihres bekommt; `? ` davor: was sie von sich erzählt, `! `: wenn es das Falsche ist.
             # `+person niemand stuhl=ja` ist ein leerer Platz. `+ding bild=rucksack wem=tugba drin=zettel,klebeband` mit `# ` (Name), darunter, was man darin sieht;
             # haube=ja: unter einer silbernen Haube; farbe=2F7F86.
@@ -876,7 +876,7 @@ def handgriff(d, b, felder, kapitel):
                     p['look'] = aus
                 szene.setdefault('leute', []).append(p)
             elif t.typ == 'ding':
-                g = {'bild': t.werte['bild'], 'wem': t.werte['wem'], 'name': titel(t)}
+                g = {'bild': t.werte['bild'], 'wem': t.werte.get('wem', ''), 'name': titel(t)}
                 if zeilen:
                     g['text'] = zusammen(d, zeilen)
                 if 'drin' in t.werte:
@@ -925,6 +925,24 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault({'schloss': 'schloesser'}.get(t.typ, t.typ), []).append(x)
             else:
                 szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('garn', 'stueck') and szene['handgriff'] == 'stricken':
+            # `+garn rosa farbe=E493AC`: ein Knäuel. `+stueck ring garn=rosa art=locker`: die Stunde, wie das Stück aussieht, dazu, was man dann sieht. Das älteste Stück zuerst.
+            if t.typ == 'garn':
+                szene.setdefault('garne', []).append({'id': t.id, 'farbe': t.werte.get('farbe', '')})
+            else:
+                szene.setdefault('stuecke', []).append({**{k: t.werte[k] for k in ('garn', 'art') if k in t.werte}, **{k: zusammen(d, [z]) for k, z in zip(('stunde', 'name', 'danach'), zeilen)}})
+            continue
+        if t.typ in ('anfang', 'freund', 'fremd', 'botschaft', 'satz') and szene['handgriff'] == 'doppelsinn':
+            # `+freund hein ort=boot`: Name. `+botschaft flut`: was ankommen soll. `+satz besuch fuer=flut freund=flut fremd=krone`: der Satz, dazu, was daraus wird. Woran beide denken, ist je ein Bild.
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            elif t.typ in ('freund', 'fremd'):
+                szene |= {t.typ: t.id, f'{t.typ}_name': zusammen(d, zeilen), f'{t.typ}_ort': t.werte.get('ort', '')}
+            elif t.typ == 'botschaft':
+                szene.setdefault('botschaften', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            else:
+                szene.setdefault('saetze', []).append({**{k: t.werte[k] for k in ('fuer', 'art', 'freund', 'fremd') if k in t.werte}, **{k: zusammen(d, [z]) for k, z in zip(('text', 'folge'), zeilen)}})
             continue
         if t.typ in ('anfang', 'gast', 'paar', 'daneben') and szene['handgriff'] == 'zuzweit':
             # `+gast rosi geste=tippen`: Name, was man über die Person erfährt, dazu, was sie bei den Falschen tut. `+paar rosi mit=can`: was geschieht, wenn beide sich finden.
@@ -1813,9 +1831,11 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'mitschrift' and (not szene.get('folge') or szene['folge'][0] <= 0 or not szene.get('blaetter') or not szene.get('ziele') or any(z['blatt'] >= len(szene['blaetter']) for z in szene['ziele'])):
         raise Fehler(f'Zeile {b.nr}: `mitschrift` braucht `$ folge: [9.4, -3.6, 5]` (zuerst Klang), mindestens ein `+blatt` und je gesuchter Stelle ein `+ziel`')
     if szene['handgriff'] == 'verteilen':
-        wer, wem = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
-        if not 2 <= len(wer) <= 8 or not 2 <= len(wem) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) > 1:
-            raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, und höchstens eine geht leer aus')
+        wer, alle_ = [p['wer'] for p in szene.get('leute', [])], [g['wem'] for g in szene.get('dinge', [])]
+        wem = [w for w in alle_ if w]
+        # Ein Ding ohne `wem` bleibt übrig, dann darf aber niemand leer ausgehen.
+        if not 2 <= len(wer) <= 8 or not 2 <= len(alle_) <= 8 or len(set(wer)) != len(wer) or set(wem) - set(wer) or len(set(wer) - set(wem)) + len(alle_) - len(wem) > 1:
+            raise Fehler(f'Zeile {b.nr}: `verteilen` braucht zwei bis acht `+person` und `+ding`; jedes gehört einer davon, höchstens eine geht leer aus oder höchstens ein Ding bleibt übrig')
     if szene['handgriff'] == 'schluesselbund':
         def geht(k, s):
             a, b_ = k.get('stiel', 'voll'), s.get('stiel', 'voll')
@@ -1827,6 +1847,18 @@ def handgriff(d, b, felder, kapitel):
             raise Fehler(f'Zeile {b.nr}: `schluesselbund` braucht ein bis vier `+schloss` und bis neun `+schluessel`, jeder mit `bart=` aus höchstens vier Ziffern 0 und 1')
         if any(sum(geht(k, s) for k in bund) != 1 for s in schl) or any(sum(geht(k, s) for s in schl) > 1 for k in bund):
             raise Fehler(f'Zeile {b.nr}: Zu jedem Schloss muss genau ein Schlüssel passen, und keiner zu zweien')
+    if szene['handgriff'] == 'stricken':
+        garne, stuecke = {x['id'] for x in szene.get('garne', [])}, szene.get('stuecke', [])
+        paare = [(x.get('garn'), x.get('art')) for x in stuecke]
+        if not garne or not 2 <= len(stuecke) <= 6 or len(set(paare)) < len(paare) or any(g not in garne or a not in ('locker', 'fest', 'gefallen', 'gleich', 'halb') for g, a in paare) or any('name' not in x for x in stuecke) or 'halb' in [a for _, a in paare[:-1]]:
+            raise Fehler(f'Zeile {b.nr}: `stricken` braucht `+garn`, zwei bis sechs verschiedene `+stueck … garn=… art=locker|fest|gefallen|gleich|halb` mit Stunde und Aussehen, das halbe zuletzt')
+    if szene['handgriff'] == 'doppelsinn':
+        soll, saetze = [x['id'] for x in szene.get('botschaften', [])], szene.get('saetze', [])
+        if not soll or sorted(soll) != sorted(x['fuer'] for x in saetze if 'fuer' in x) or any(('fuer' in x) == ('art' in x) or not {'freund', 'fremd'} <= x.keys() for x in saetze) or len(saetze) > 9 or 'freund_name' not in szene or 'fremd_name' not in szene:
+            raise Fehler(f'Zeile {b.nr}: `doppelsinn` braucht `+freund`, `+fremd`, zu jeder `+botschaft` genau einen `+satz … fuer=…`, sonst `art=klar` oder `art=wirr`, je Satz zwei Bilder und höchstens neun Sätze')
+        bilder = ''.join(p.read_text(encoding='utf-8') for p in sorted((WURZEL / 'lib/handgriffe/bild').glob('fundstuecke*.dart')))
+        if fehlt := {w for x in saetze for w in (x['freund'], x['fremd']) if w not in ('flut', 'boot', 'rueckwaerts', 'herz', 'sechs', 'wolke') and f"'{w}': Fundstueck(" not in bilder}:
+            raise Fehler(f'Zeile {b.nr}: Kein Bild für {", ".join(sorted(fehlt))} (`lib/handgriffe/bild/fundstuecke*.dart`)')
     if szene['handgriff'] == 'zuzweit':
         gaeste, paare = [x['id'] for x in szene.get('gaeste', [])], [x for p in szene.get('paare', []) for x in (p['a'], p['b'])]
         if not 4 <= len(gaeste) <= 12 or sorted(gaeste) != sorted(paare) or len(set(gaeste)) != len(gaeste):

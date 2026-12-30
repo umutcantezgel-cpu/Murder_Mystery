@@ -1308,6 +1308,43 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const strickenSzene = <String, Object?>{
+  'handgriff': 'stricken',
+  'id': 'stricken',
+  'titel': 'Was der Schal erzählt',
+  'garne': [
+    {'id': 'rosa', 'farbe': 'E493AC'},
+    {'id': 'weiss', 'farbe': 'F1EBDD'},
+  ],
+  'stuecke': [
+    {'garn': 'rosa', 'art': 'locker', 'stunde': 'Am Nachmittag', 'name': 'Lockere Maschen', 'danach': 'Da hat sie noch gesummt.'},
+    {'garn': 'rosa', 'art': 'fest', 'stunde': 'Nach der Rede', 'name': 'Fest wie ein Fußabtreter', 'danach': 'Keine Nadel kommt hindurch.'},
+    {'garn': 'rosa', 'art': 'gefallen', 'stunde': 'Der Waschbär', 'name': 'Eine gefallene Masche'},
+    {'garn': 'weiss', 'art': 'gleich', 'stunde': 'Die Ruheprobe', 'name': 'Elf weiße Reihen'},
+    {'garn': 'weiss', 'art': 'halb', 'stunde': 'Es läutet nicht', 'name': 'Eine halbe Reihe'},
+  ],
+};
+
+const doppelsinnSzene = <String, Object?>{
+  'handgriff': 'doppelsinn',
+  'id': 'doppelsinn',
+  'titel': 'Durch die Blume',
+  'freund_name': 'Hein',
+  'freund_ort': 'boot',
+  'fremd_name': 'Frau Ohlsen',
+  'fremd_ort': 'amt',
+  'botschaften': [
+    {'id': 'flut', 'text': 'Das Wasser reicht.'},
+    {'id': 'essen', 'text': 'Iss etwas.'},
+  ],
+  'saetze': [
+    {'art': 'klar', 'freund': 'flut', 'fremd': 'boot', 'text': 'Achtung, Boot. Das Wasser reicht.', 'folge': 'Sie nimmt den Bleistift.'},
+    {'fuer': 'essen', 'freund': 'fruehstuecksei', 'fremd': 'kuchenstueck', 'text': 'Das Büfett ist eröffnet.', 'folge': 'Er isst.'},
+    {'fuer': 'flut', 'freund': 'flut', 'fremd': 'krone', 'text': 'Hoher Besuch kommt.', 'folge': 'Er versteht.'},
+    {'art': 'wirr', 'freund': 'gurke', 'fremd': 'gurke', 'text': 'Die Gurken sind heute besonders lang.'},
+  ],
+};
+
 const zuzweitSzene = <String, Object?>{
   'handgriff': 'zuzweit',
   'id': 'zuzweit',

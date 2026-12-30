@@ -28956,4 +28956,80 @@ class LDe extends L {
   @override
   String get handgriff_treppenhaus_falsch =>
       'Die Tür geht auf. Die Tür geht zu. Das war es nicht.';
+
+  @override
+  String get handgriff_verteilen_bleibt => 'Eins bleibt übrig. Dreh es um.';
+
+  @override
+  String get handgriff_verteilen_rest => 'Auf der Rückseite steht nichts.';
+
+  @override
+  String get handgriff_stricken_auftrag =>
+      'Strick zu jeder Stunde das Stück, das dabei entstanden ist.';
+
+  @override
+  String get handgriff_stricken_anfang =>
+      'Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.';
+
+  @override
+  String get handgriff_stricken_los =>
+      'Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.';
+
+  @override
+  String get handgriff_stricken_faellt => 'Hoppla. Eine Masche ist gefallen.';
+
+  @override
+  String get handgriff_stricken_anders =>
+      'So ein Stück gibt es im Schal. Aber das war eine andere Stunde.';
+
+  @override
+  String get handgriff_stricken_farbe =>
+      'Genau so gestrickt. Nur die Wolle ist die falsche.';
+
+  @override
+  String get handgriff_stricken_wellig =>
+      'Mal locker, mal fest. Halt die Hand ganz ruhig.';
+
+  @override
+  String get handgriff_stricken_kurz =>
+      'Zu kurz, daran erkennt man noch nichts. Halt länger fest.';
+
+  @override
+  String get handgriff_stricken_nichts =>
+      'Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.';
+
+  @override
+  String get handgriff_stricken_tipp =>
+      'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.';
+
+  @override
+  String get handgriff_doppelsinn_auftrag =>
+      'Finde für jede Nachricht den Satz, den nur einer versteht.';
+
+  @override
+  String get handgriff_doppelsinn_anfang =>
+      'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.';
+
+  @override
+  String get handgriff_doppelsinn_gut =>
+      'Eine Person versteht. Die andere lächelt nur.';
+
+  @override
+  String get handgriff_doppelsinn_klar =>
+      'Viel zu deutlich. Jetzt wissen es beide.';
+
+  @override
+  String get handgriff_doppelsinn_wirr =>
+      'Das versteht niemand. Nicht einmal du.';
+
+  @override
+  String get handgriff_doppelsinn_anders =>
+      'Schön gesagt. Aber es kommt etwas anderes an.';
+
+  @override
+  String get handgriff_doppelsinn_ganz => 'Und so klingt das Ganze:';
+
+  @override
+  String get handgriff_doppelsinn_tipp =>
+      'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.';
 }

@@ -204,6 +204,12 @@ import 'package:mordakte/handgriffe/bild/tischrunde.dart';
 import 'package:mordakte/handgriffe/bild/regiebuch.dart';
 import 'package:mordakte/handgriffe/bild/treppenhaus.dart';
 import 'package:mordakte/handgriffe/bild/ausprobieren.dart';
+import 'package:mordakte/handgriffe/bild/doppelsinn.dart';
+import 'package:mordakte/handgriffe/doppelsinn.dart';
+import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
+import 'package:mordakte/handgriffe/bild/stricken.dart';
+import 'package:mordakte/handgriffe/stricken.dart';
+import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zuzweit.dart';
 import 'package:mordakte/handgriffe/bild/papagei.dart';
 import 'package:mordakte/handgriffe/bild/planrolle.dart';
@@ -1886,6 +1892,93 @@ void main() {
         expect(spiel.fertig, isTrue);
         return;
       }
+      if (s['handgriff'] == 'stricken') {
+        final zustand = t.state(find.byType(Stricken)) as dynamic, spiel = zustand.spiel as StrickenSpiel, plan = zustand.plan as Strickplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_00');
+        Future<void> stricke(String garn, double fest, bool Function() genug, {bool faellt = false, bool bild = true}) async {
+          final k = plan.knaeuel[spiel.garne.indexWhere((g) => g.id == garn)], weit = (plan.knaeuel.first.dy - plan.nadel.dy) * 0.96, hand = plan.nadel + Offset(plan.hoch ? 9 : 7, weit * (0.3 + 0.68 * fest));
+          var f = await t.startGesture(k * u);
+          await f.moveTo(hand * u);
+          if (faellt) {
+            for (var i = 0; i < 200 && spiel.probe!.maschen.length < 13; i++) {
+              await _ruhe(t, 1);
+            }
+            await f.up();
+            await _ruhe(t, 8);
+            f = await t.startGesture(hand * u);
+          }
+          for (var i = 0; i < 600 && spiel.lage == Stricklage.strickt && !genug(); i++) {
+            await _ruhe(t, 1);
+          }
+          if (bild) await knips();
+          await f.up();
+          for (var i = 0; i < 100 && spiel.lage == Stricklage.wartet; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 18);
+          if (bild) await knips();
+          for (var i = 0; i < 200 && spiel.lage != Stricklage.still; i++) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 10);
+        }
+
+        // Einmal daneben, dann Karte für Karte.
+        final erste = spiel.jetzt;
+        await stricke(spiel.garne.last.id, 0.9, () => spiel.probe!.maschen.length > 24);
+        expect(spiel.jetzt, erste);
+        for (var k = 0; k < 9 && !spiel.geschafft; k++) {
+          final j = spiel.jetzt;
+          await stricke(j.garn, switch (j.art) { Machart.locker => 0.05, Machart.fest => 0.95, _ => 0.5 }, () => spiel.probe!.maschen.length > (j.art == Machart.halb ? 5 : (j.art == Machart.gleich ? 200 : 26)), faellt: j.art == Machart.gefallen);
+          expect(j.da, isTrue, reason: j.name);
+        }
+        await _ruhe(t, 30);
+        await knips();
+        expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'doppelsinn') {
+        final zustand = t.state(find.byType(Doppelsinn)) as dynamic, spiel = zustand.spiel as DoppelsinnSpiel, plan = zustand.plan as Funkplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_00');
+        Future<void> sende(int i, {bool bild = false}) async {
+          final von = (zustand.zettel(i) as Rect).center, f = await t.startGesture(von * u);
+          for (var k = 1; k <= 8; k++) {
+            await f.moveTo(Offset.lerp(von, plan.mikro, k / 8)! * u);
+            await _ruhe(t, 1);
+            if (bild && k == 7) await knips();
+          }
+          await f.up();
+          await _ruhe(t, 14);
+          if (bild) await knips();
+          for (var k = 0; k < 400 && spiel.lage == Funklage.sendet; k++) {
+            await _ruhe(t, 2);
+          }
+          await _ruhe(t, 26);
+          if (bild) await knips();
+          await _ruhe(t, 32);
+          if (bild) await knips();
+          for (var k = 0; k < 400 && spiel.lage != Funklage.still; k++) {
+            await _ruhe(t, 2);
+          }
+        }
+
+        for (final art in const [Satzart.klar, Satzart.wirr]) {
+          final i = spiel.saetze.indexWhere((s) => s.art == art);
+          if (i >= 0) await sende(i, bild: true);
+        }
+        while (!spiel.geschafft) {
+          await sende(spiel.saetze.indexWhere((s) => !s.gesagt && s.fuer == spiel.jetzt.id), bild: spiel.nummer < 2);
+        }
+        await _ruhe(t, 40);
+        await knips();
+        return;
+      }
       if (s['handgriff'] == 'zuzweit') {
         final zustand = t.state(find.byType(Zuzweit)) as dynamic, spiel = zustand.spiel as ZuzweitSpiel, plan = zustand.plan as Festplan, u = zustand.einheit as double;
         var n = 1;
@@ -2730,7 +2823,7 @@ void main() {
         await t.tapAt(plan.plaetze[1].center * u);
         await _ruhe(t, 12);
         await knips();
-        for (final (i, d) in spiel.dinge.indexed) {
+        for (final (i, d) in spiel.dinge.where((d) => !d.herrenlos).indexed) {
           final falsch = spiel.leute.firstWhere((p) => p.wer != d.wem);
           for (final ziel in [if (i == 0) falsch, spiel.wem(d)]) {
             final a = plan.dingplaetze[d.nr].center, b = plan.plaetze[ziel.nr].center + const Offset(0, 3), f = await t.startGesture(a * u);
@@ -2747,7 +2840,11 @@ void main() {
         }
         await _ruhe(t, 80);
         await knips();
-        if (spiel.leer case final q?) {
+        if (spiel.rest case final d?) {
+          await t.tapAt(plan.dingplaetze[d.nr].center * u);
+          await _ruhe(t, 7);
+          await knips();
+        } else if (spiel.leer case final q?) {
           await t.tapAt(plan.plaetze[q.nr].center * u);
           await _ruhe(t, 14);
           await knips();

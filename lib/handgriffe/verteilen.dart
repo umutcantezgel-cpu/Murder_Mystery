@@ -208,7 +208,7 @@ class _VerteilenState extends HandgriffZustand<Verteilen> {
         if (q!.stuhl) _klinge('hand_kiste', 0.3);
         _sag(q.vor.isEmpty ? q.name : q.vor, q.vor.isEmpty ? null : wer);
       case Verteilding.frage:
-        _zeile = widget.szene.text('frage', l.handgriff_verteilen_frage);
+        _zeile = widget.szene.text('frage', s.phase == Verteilphase.bleibt ? l.handgriff_verteilen_bleibt : l.handgriff_verteilen_frage);
         _sag(_zeile, null);
       case Verteilding.hat:
         Haptics.light();
@@ -220,6 +220,12 @@ class _VerteilenState extends HandgriffZustand<Verteilen> {
         _klinge('regung_fuss', 0.5);
         _klinge('erfolg', 0.45, 1, 600);
         _sag(q!.dank, wer);
+      case Verteilding.umgedreht:
+        Haptics.medium();
+        ruheTasten();
+        _klinge('hand_blatt', 0.6);
+        _klinge('erfolg', 0.45, 1, 700);
+        _sag(widget.szene.text('rest', l.handgriff_verteilen_rest), null);
       case Verteilding.fertig:
         break;
     }

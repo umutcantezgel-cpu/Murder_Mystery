@@ -46699,6 +46699,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Die Tür geht auf. Die Tür geht zu. Das war es nicht.'**
   String get handgriff_treppenhaus_falsch;
+
+  /// Alles ist verteilt, ein Ding gehört niemandem; man tippt es an und dreht es um
+  ///
+  /// In de, this message translates to:
+  /// **'Eins bleibt übrig. Dreh es um.'**
+  String get handgriff_verteilen_bleibt;
+
+  /// Die Rückseite des letzten Dings ist leer
+  ///
+  /// In de, this message translates to:
+  /// **'Auf der Rückseite steht nichts.'**
+  String get handgriff_verteilen_rest;
+
+  /// Auftrag: einen Schal Stück für Stück nachstricken
+  ///
+  /// In de, this message translates to:
+  /// **'Strick zu jeder Stunde das Stück, das dabei entstanden ist.'**
+  String get handgriff_stricken_auftrag;
+
+  /// Erste Hilfe: Knäuel festhalten, Abstand bestimmt, wie fest gestrickt wird
+  ///
+  /// In de, this message translates to:
+  /// **'Halt ein Knäuel fest, dann klappern die Nadeln. Nah an den Nadeln wird es locker, weit weg wird es fest.'**
+  String get handgriff_stricken_anfang;
+
+  /// Erklärung beim ersten Loslassen
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz losgelassen, und eine Masche fällt. Ganz losgelassen, und das Stück ist zu Ende.'**
+  String get handgriff_stricken_los;
+
+  /// Eine Masche ist von der Nadel gerutscht
+  ///
+  /// In de, this message translates to:
+  /// **'Hoppla. Eine Masche ist gefallen.'**
+  String get handgriff_stricken_faellt;
+
+  /// Die Probe gleicht einem anderen Stück
+  ///
+  /// In de, this message translates to:
+  /// **'So ein Stück gibt es im Schal. Aber das war eine andere Stunde.'**
+  String get handgriff_stricken_anders;
+
+  /// Die Machart stimmt, die Farbe nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so gestrickt. Nur die Wolle ist die falsche.'**
+  String get handgriff_stricken_farbe;
+
+  /// Elf Reihen, aber ungleichmäßig
+  ///
+  /// In de, this message translates to:
+  /// **'Mal locker, mal fest. Halt die Hand ganz ruhig.'**
+  String get handgriff_stricken_wellig;
+
+  /// Die Probe hat zu wenige Reihen
+  ///
+  /// In de, this message translates to:
+  /// **'Zu kurz, daran erkennt man noch nichts. Halt länger fest.'**
+  String get handgriff_stricken_kurz;
+
+  /// Die Probe gleicht keinem Stück im Schal
+  ///
+  /// In de, this message translates to:
+  /// **'Ein schönes Stück. Nur gibt es im Schal keins, das so aussieht.'**
+  String get handgriff_stricken_nichts;
+
+  /// Tipp: das gesuchte Stück leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Um dieses Stück geht es. Noch ein Tipp, und du siehst, wie es gestrickt wird.'**
+  String get handgriff_stricken_tipp;
+
+  /// Auftrag: eine Durchsage mit doppeltem Sinn wählen
+  ///
+  /// In de, this message translates to:
+  /// **'Finde für jede Nachricht den Satz, den nur einer versteht.'**
+  String get handgriff_doppelsinn_auftrag;
+
+  /// Erste Hilfe: Satzzettel ans Mikrofon ziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Unten auf dem gelben Zettel steht, was ankommen soll. Zieh einen Satz ans Mikrofon.'**
+  String get handgriff_doppelsinn_anfang;
+
+  /// Der Satz wirkt wie gewünscht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person versteht. Die andere lächelt nur.'**
+  String get handgriff_doppelsinn_gut;
+
+  /// Der Satz verrät die Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Viel zu deutlich. Jetzt wissen es beide.'**
+  String get handgriff_doppelsinn_klar;
+
+  /// Der Satz ist sinnlos
+  ///
+  /// In de, this message translates to:
+  /// **'Das versteht niemand. Nicht einmal du.'**
+  String get handgriff_doppelsinn_wirr;
+
+  /// Ein guter Satz, aber für eine andere Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Schön gesagt. Aber es kommt etwas anderes an.'**
+  String get handgriff_doppelsinn_anders;
+
+  /// Überschrift am Ende über allen Sätzen der fertigen Durchsage
+  ///
+  /// In de, this message translates to:
+  /// **'Und so klingt das Ganze:'**
+  String get handgriff_doppelsinn_ganz;
+
+  /// Tipp: der passende Satzzettel leuchtet
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zettel, der gerade leuchtet. Lies ihn mit zwei Köpfen.'**
+  String get handgriff_doppelsinn_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

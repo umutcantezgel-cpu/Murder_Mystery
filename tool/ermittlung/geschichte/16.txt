@@ -1764,39 +1764,83 @@ Er dreht aber nicht. Er hält sie nur fest.
 +griff schreiben16 raetsel=r_gruss16
 # Die Ansage aufschreiben
 = Write down the announcement
-@raetsel r_gruss16 art=zuordnen gibt=m_gruss16
+@raetsel r_gruss16 art=handgriff gibt=m_gruss16
 # Was man sagt und was man meint
 = What you say and what you mean
-Links steht, was Hein wissen muss. Rechts steht, was der Hafen hören darf.
-= On the left is what Hein needs to know. On the right is what the harbour may hear.
-+links
-Um halb sechs reicht das Wasser.
-= There will be enough water at half past five.
-Fahr rückwärts heraus.
-= Go out backwards.
-Sei vor sechs wieder hier.
-= Be back here before six.
-Keiner ist dir böse.
-= Nobody is cross with you.
-Iss endlich etwas.
-= Do eat something at last.
-+rechts
-„Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen.“
-= “We are expecting a guest of high standing at half past five. Please remain seated until then.”
-„Dieser Hafen ist von hinten am schönsten.“
-= “This harbour is at its loveliest from behind.”
-„Um sechs macht eine Dame mit einem Buch ihren Spaziergang.“
-= “At six a lady with a book will be taking her walk.”
-„Es liegen ausschließlich Glückwünsche vor.“
-= “We have received nothing but congratulations.”
-„Das Büfett ist eröffnet.“
-= “The buffet is now open.”
+Finde für jede Nachricht einen Satz, den nur Hein versteht. Frau Ohlsen hört mit.
+= For each message find a line that only Hein will understand. Mrs. Ohlsen is listening too.
 ? Hoher Besuch kommt zweimal am Tag. Er ist nass.
 = The guest of high standing comes twice a day. It is wet.
 ? Die Dame mit dem Buch kennst du.
 = You know the lady with the book.
 ! Marlies liest es einmal durch und bewegt dabei nur die Lippen. „Das ist die schönste Ansage, die ich je hatte“, sagt sie. „Und die erste, bei der ich weiß, wer zuhört.“
 = Marlies reads it through once, moving only her lips. “That is the loveliest announcement I have ever had,” she says. “And the first where I know who is listening.”
+$ handgriff: "doppelsinn"
+$ stimme: "marlies"
++freund hein ort=boot
+Hein
+= Hein
++fremd ohlsen ort=amt
+Frau Ohlsen
+= Mrs. Ohlsen
++anfang
+Das Mikrofon ist noch aus. Zieh einen Satz hin und stell dir vor, was die beiden dabei denken.
+= The microphone is still off. Drag a line over to it and imagine what the two of them will think.
++botschaft flut
+Um halb sechs reicht das Wasser.
+= There will be enough water at half past five.
++botschaft hinten
+Fahr rückwärts heraus.
+= Go out backwards.
++botschaft sechs
+Sei vor sechs wieder hier.
+= Be back here before six.
++botschaft lieb
+Keiner ist dir böse.
+= Nobody is cross with you.
++botschaft iss
+Iss endlich etwas.
+= Do eat something at last.
++satz s1 fuer=lieb freund=herz fremd=brautstrauss
+Es liegen ausschließlich Glückwünsche vor.
+= We have received nothing but congratulations.
+Hein atmet aus. Frau Ohlsen überlegt, wer hier wohl Geburtstag hat.
+= Hein breathes out. Mrs. Ohlsen wonders whose birthday it might be.
++satz s2 art=klar freund=flut fremd=boot
+Achtung, Boot im Stillen Fleet. Um halb sechs kommt genug Wasser.
+= Attention, boat in the Quiet Canal. There will be enough water at half past five.
+Das war deutlich. Frau Ohlsen nimmt den Bleistift hinter dem Ohr hervor.
+= That was plain. Mrs. Ohlsen takes the pencil from behind her ear.
++satz s3 fuer=sechs freund=sechs fremd=buch
+Um sechs macht eine Dame mit einem Buch ihren Spaziergang.
+= At six a lady with a book will be taking her walk.
+Hein sieht auf die Uhr. Frau Ohlsen sieht auf ihr Buch und wird ein bisschen rot.
+= Hein looks at the clock. Mrs. Ohlsen looks at her book and blushes a little.
++satz s4 fuer=iss freund=fruehstuecksei fremd=kuchenstueck
+Das Büfett ist eröffnet.
+= The buffet is now open.
+Hein sieht das Frühstück an. Das Frühstück sieht Hein an. Frau Ohlsen sucht das Büfett.
+= Hein looks at the breakfast. The breakfast looks at Hein. Mrs. Ohlsen is looking for the buffet.
++satz s5 art=wirr freund=gurke fremd=gurke
+Die Gurken sind heute besonders lang.
+= The cucumbers are especially long today.
+Hein sucht eine Gurke. Frau Ohlsen auch. Das hilft keinem.
+= Hein is looking for a cucumber. So is Mrs. Ohlsen. That helps nobody.
++satz s6 fuer=hinten freund=rueckwaerts fremd=postkarte
+Dieser Hafen ist von hinten am schönsten.
+= This harbour is at its loveliest from behind.
+Hein legt in Gedanken den Rückwärtsgang ein. Frau Ohlsen dreht sich um und findet: Stimmt.
+= In his head Hein goes into reverse. Mrs. Ohlsen turns round and thinks: true.
++satz s7 fuer=flut freund=flut fremd=krone
+Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen.
+= We are expecting a guest of high standing at half past five. Please remain seated until then.
+Hein denkt an die Flut. Frau Ohlsen denkt an einen König.
+= Hein thinks of the tide. Mrs. Ohlsen thinks of a king.
++satz s8 art=klar freund=sechs fremd=stempel
+Wer ohne Erlaubnis fährt, bringt das Boot bitte vor sechs zurück.
+= Anyone sailing without a licence, please bring the boat back before six.
+Frau Ohlsen schlägt das Buch auf. Gleich auf der richtigen Seite.
+= Mrs. Ohlsen opens the book. At the right page straight away.
 
 @ereignis ansage16 wenn=raetsel:r_gruss16
 # Schön, dass Sie da sind

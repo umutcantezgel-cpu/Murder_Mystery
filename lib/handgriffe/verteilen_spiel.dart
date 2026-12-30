@@ -13,7 +13,7 @@ class Gabe {
       text = '${j['text'] ?? ''}',
       drin = [for (final d in (j['drin'] as List?) ?? const []) '$d'],
       haube = j['haube'] == true,
-      wem = '${j['wem']}';
+      wem = '${j['wem'] ?? ''}';
 
   final int nr;
   final String bild, farbe, name;
@@ -31,11 +31,13 @@ class Gabe {
   final bool haube;
   final String wem;
 
-  bool offen = false;
+  /// Dazu fällt einem niemand ein. Es bleibt bis zuletzt liegen, dann dreht man es um.
+  bool get herrenlos => wem.isEmpty;
+  bool offen = false, umgedreht = false;
   Empfaenger? bei;
 
   /// Wie weit es offen ist, null bis eins, und wie lange es schon bei jemandem ist.
-  double auf = 0, seit = 0;
+  double auf = 0, seit = 0, dreht = 0;
 }
 
 enum Laune { wartet, froh, nein, redet, ertappt }
@@ -68,9 +70,10 @@ class Empfaenger {
   }
 }
 
-enum Verteilphase { gibt, fragt, geschafft }
+/// `bleibt`: Alles ist verteilt, nur eins liegt noch da und muss umgedreht werden.
+enum Verteilphase { gibt, fragt, bleibt, geschafft }
 
-enum Verteilding { auf, passt, nein, redet, frage, hat, geschafft, fertig }
+enum Verteilding { auf, passt, nein, redet, frage, hat, geschafft, umgedreht, fertig }
 
 /// Die Sachen liegen da, die Leute stehen davor: hineinsehen, zuhören, jedem das Seine in die Hand geben.
 /// Bekommt eine Person nichts, muss man am Ende auf sie zeigen.
@@ -100,13 +103,23 @@ class VerteilenSpiel extends ChangeNotifier {
   bool get geschafft => phase == Verteilphase.geschafft;
   Iterable<Gabe> get liegen => dinge.where((d) => d.bei == null);
 
+  late final Gabe? rest = dinge.where((d) => d.herrenlos).firstOrNull;
+
   /// Für wen auf dem Tisch nichts liegt.
   late final Empfaenger? leer = leute.where((p) => dinge.every((d) => d.wem != p.wer)).firstOrNull;
   Empfaenger wem(Gabe d) => leute.firstWhere((p) => p.wer == d.wem);
 
   Verteilding oeffne(Gabe d) {
+    if (phase == Verteilphase.bleibt && d == rest) {
+      d.umgedreht = true;
+      glimmt = null;
+      phase = Verteilphase.geschafft;
+      seit = 0;
+      notifyListeners();
+      return Verteilding.umgedreht;
+    }
     // Wem es gehört, der sieht einen Augenblick lang nicht wie die anderen aus.
-    if (!d.offen && d.bei == null) wem(d).werde(Laune.ertappt);
+    if (!d.offen && d.bei == null && !d.herrenlos) wem(d).werde(Laune.ertappt);
     d.offen = true;
     glimmt = null;
     notifyListeners();
@@ -132,8 +145,8 @@ class VerteilenSpiel extends ChangeNotifier {
     p
       ..hat.add(d)
       ..werde(Laune.froh);
-    if (liegen.isEmpty) {
-      phase = leer == null ? Verteilphase.geschafft : Verteilphase.fragt;
+    if (liegen.every((d) => d.herrenlos)) {
+      phase = rest != null ? Verteilphase.bleibt : (leer == null ? Verteilphase.geschafft : Verteilphase.fragt);
       seit = 0;
     }
     notifyListeners();
@@ -173,7 +186,13 @@ class VerteilenSpiel extends ChangeNotifier {
       notifyListeners();
       return null;
     }
-    final d = glimmt ?? liegen.where((d) => d.offen).firstOrNull ?? liegen.first;
+    if (phase == Verteilphase.bleibt) {
+      if (glimmt == rest) return oeffne(rest!);
+      glimmt = rest;
+      notifyListeners();
+      return null;
+    }
+    final d = glimmt ?? liegen.where((d) => d.offen && !d.herrenlos).firstOrNull ?? liegen.firstWhere((d) => !d.herrenlos);
     if (!d.offen) return oeffne(d);
     if (glimmt == d) return gib(d, wem(d));
     glimmt = d;
@@ -186,13 +205,14 @@ class VerteilenSpiel extends ChangeNotifier {
     for (final d in dinge) {
       d.auf += (((d.offen ? 1 : 0) - d.auf) * (1 - math.exp(-dt * 7)));
       if (d.bei != null) d.seit += dt;
+      if (d.umgedreht) d.dreht = math.min(1, d.dreht + dt * 1.8);
     }
     for (final p in leute) {
       p.seit += dt;
       if (p.laune != Laune.wartet && p.seit > (p.laune == Laune.ertappt ? 0.9 : 2.4)) p.werde(Laune.wartet);
     }
     seit += dt;
-    if (phase == Verteilphase.fragt && !_gefragt && seit > 2.6) {
+    if ((phase == Verteilphase.fragt || phase == Verteilphase.bleibt) && !_gefragt && seit > 2.6) {
       _gefragt = true;
       melde(Verteilding.frage);
     }
