@@ -31,10 +31,12 @@ class AnkunftBluePalm extends Ankunftsbild {
     Augenblick(
       zeile: 3,
       nach: 1.8,
-      klang: () => Klang.instanz.einmal('szene_schildbrummt', laut: 0.7),
+      klang: () => Klang.instanz.einmal('ankunft_neon1', laut: 1),
       tat: Tat.tippen((l) => l.ankunft_bp_klopfen, Icons.back_hand_outlined, mal: 3, pause: 0.8, klang: (n) {
         Klang.instanz.spiele('tisch_blech', varianten: 3, laut: 0.5);
-        Klang.instanz.spiele(n == 3 ? 'lampen_an' : 'schalter', varianten: 3, laut: 0.5, nach: const Duration(milliseconds: 160));
+        Klang.instanz.spiele('schalter', varianten: 3, laut: 0.5, nach: const Duration(milliseconds: 160));
+        // Einmal leuchtet der ganze Name, keine zwei Sekunden lang.
+        if (n == 3) Klang.instanz.einmal('ankunft_neon2', laut: 1);
       }),
     ),
   ];

@@ -658,6 +658,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/stummfilm/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/tisch/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/unruh/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/vogelfrei/

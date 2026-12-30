@@ -511,3 +511,10 @@ rückwärts läuft: dieselben Klänge von hinten nach vorn.
 eine Fahrkartenzange, ein Fagott, das vor Schreck ausrutscht, Ankerkette, Steuerrad, Kartoffeln im Topf, ein Sturm im Speisesaal und das
 Licht, das ausgeht. `musik/dampfer.dart`: die Schleifen `atmo_dampfer`, `atmo_dampfersaal`, `atmo_dampfersturm` und `atmo_dampfernebel`. Auch
 die Leute an den Nachbartischen sind gerechnet, niemand wurde dafür aufgenommen.
+
+`musik/ankunft.dart`: zehn Klänge für die gespielten Ankünfte zu Beginn der Fälle (`ankunft_…`), alle gerechnet: eine Kutsche, die das Moor
+nicht hergeben will, eine Dampflok, die einfährt und hält, eine Materialseilbahn mit Eis am Seil und ihre Stütze, eine Leuchtschrift, der die
+Buchstaben ausgehen, ein Fest unter der Erde und ein Zug über einer Unterführung. Auch die Gäste des Festes sind gerechnet.
+
+`musik/vogelfrei.dart`: die Klänge für „Vogelfrei“ (`vogel_…`), alle gerechnet: eine Brieftaube, ein Dackel, ein Telegraf, eine Schranke, eine
+Lokomotive, ein Fernrohr und jemand, der gerade noch entwischt.

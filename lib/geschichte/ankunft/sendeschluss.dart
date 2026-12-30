@@ -30,9 +30,9 @@ class AnkunftSendeschluss extends Ankunftsbild {
       zeile: 1,
       nach: 1.2,
       schnitt: true,
-      klang: () => Klang.instanz.einmal('szene_gondelgeht', laut: 0.7),
+      klang: () => Klang.instanz.einmal('ankunft_seilbahn', laut: 0.8),
       tat: Tat.halten((l) => l.ankunft_ss_hinauf, Icons.arrow_upward_rounded, dauer: 8, klang: (n) {
-        if (n == 10) Klang.instanz.spiele('ruettel', varianten: 3, laut: 0.6);
+        if (n == 10) Klang.instanz.spiele('ankunft_stuetze', laut: 0.8);
       }),
     ),
     Augenblick(

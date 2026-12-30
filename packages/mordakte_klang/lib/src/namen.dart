@@ -19,12 +19,12 @@ const Map<String, int> geraeuschNamen = {
   'laterne_an': 3,
   'klingel_alt': 2,
   'schritte_innen': 1,
-  // Die Ankunft vor jedem Fall. Bei der Kutsche ist die dritte Fassung die, in der sie freikommt; bei Leuchtschrift und Party erzählt die zweite weiter.
+  // Die Ankunft vor jedem Fall. Bei der Kutsche ist die dritte Fassung die, in der sie freikommt; bei der Leuchtschrift ist die zweite der Moment nach dem Klopfen.
   'ankunft_kutsche': 3,
   'ankunft_lok': 1,
-  'ankunft_seilbahn': 2,
+  'ankunft_seilbahn': 1, 'ankunft_stuetze': 1,
   'ankunft_neon': 2,
-  'ankunft_party': 2,
+  'ankunft_party': 1,
   'ankunft_bruecke': 1,
   // Vogelfrei: was die Elster kann und was die Bahnpolizei kann.
   'vogel_taube': 2,

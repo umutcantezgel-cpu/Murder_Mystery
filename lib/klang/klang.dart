@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'aufnahmen.dart';
 import 'fuehlbar.dart';
 import 'ferne.dart';
+import 'geduld.dart';
 import 'klang_umgebung.dart';
 import 'klangtext.dart';
 import 'quellen.dart';
@@ -238,7 +239,7 @@ class Klang {
       final ort = Aufnahmen.instanz.ort?.call(datei);
       return await (ort == null ? SoLoud.instance.loadAsset(datei, mode: LoadMode.disk) : SoLoud.instance.loadFile(ort, mode: LoadMode.disk));
     } catch (e) {
-      debugPrint('Klang $name fehlt: $e');
+      if (e is! NochNicht) debugPrint('Klang $name fehlt: $e');
       unawaited(_laedt.remove(name));
       return null;
     }
