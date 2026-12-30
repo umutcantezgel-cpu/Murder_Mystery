@@ -37759,6 +37759,90 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Mo,Di,Mi,Do,Fr,Sa,So'**
   String get handgriff_hausordnung_tage;
+
+  /// No description provided for @ohr_plan.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Raum von oben. Tippe auf das Feld, in dem es war.'**
+  String get ohr_plan;
+
+  /// No description provided for @ohr_plan_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {r}, Feld {c}'**
+  String ohr_plan_feld(int r, int c);
+
+  /// No description provided for @ohr_tafel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Klopfalphabet: Zähle erst die Reihe, dann den Platz darin. Zweimal und fünfmal ist ein K.'**
+  String get ohr_tafel;
+
+  /// No description provided for @ohr_tafel_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'{b}: Reihe {r}, Platz {c}'**
+  String ohr_tafel_feld(String b, int r, int c);
+
+  /// No description provided for @ohr_tafel_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzten Buchstaben löschen'**
+  String get ohr_tafel_weg;
+
+  /// No description provided for @ohr_verkehrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch herum aufgewickelt: Das Ende kommt zuerst, und jeder Klang läuft rückwärts.'**
+  String get ohr_verkehrt;
+
+  /// No description provided for @ohr_ohneringe.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Band beginnt ohne Ringe. Hör es so, wie Ida es hört.'**
+  String get ohr_ohneringe;
+
+  /// No description provided for @ohr_brief.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida, auf einer kleinen Spule aus Montevideo'**
+  String get ohr_brief;
+
+  /// No description provided for @ohr_ida.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida'**
+  String get ohr_ida;
+
+  /// No description provided for @ohr_staffel_eins.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis acht Kisten'**
+  String get ohr_staffel_eins;
+
+  /// No description provided for @ohr_koffer.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Koffer voll Wien'**
+  String get ohr_koffer;
+
+  /// No description provided for @ohr_koffer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ida Kornfeld ist blind und lebt seit 1938 in Montevideo. Poldi soll ihr den Weg nach Hause aufnehmen, vom Westbahnhof bis zur Tür Nummer elf. Der Zoll will zu jedem Band einen Zettel. Den schreibst du.'**
+  String get ohr_koffer_text;
+
+  /// No description provided for @ohr_koffer_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Koffer ist noch leer} =1{Eine Station ist im Koffer} other{{n} Stationen sind im Koffer}}'**
+  String ohr_koffer_stand(int n);
+
+  /// No description provided for @ohr_koffer_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Inhalt: eine Stadt, gebraucht. Kein Handelswert.'**
+  String get ohr_koffer_fertig;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

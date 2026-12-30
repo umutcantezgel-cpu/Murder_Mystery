@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import '../namen.dart' show kinotastenMitte, tastenMitte;
+import '../namen.dart' show kinotastenMitte, tastenMitte, umgedrehteNamen;
 import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';
@@ -17,6 +17,7 @@ part 'gesucht.dart';
 part 'passagiere.dart';
 part 'kalender.dart';
 part 'kino.dart';
+part 'koffer.dart';
 part 'griffe.dart';
 part 'hand.dart';
 part 'maulwurf.dart';
@@ -83,6 +84,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._elstern,
   ..._kalender,
   ..._ohr,
+  ..._koffer,
   ..._tisch,
   ..._buehne,
   ..._unruh,

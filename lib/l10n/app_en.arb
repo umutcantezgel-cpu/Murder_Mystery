@@ -8133,5 +8133,19 @@
   "handgriff_hausordnung_tippbeweis": "You can see it here.",
   "handgriff_hausordnung_tippweg": "That can’t be proved. Take another rule.",
   "handgriff_hausordnung_stempel": "APPROVED",
-  "handgriff_hausordnung_tage": "Mon,Tue,Wed,Thu,Fri,Sat,Sun"
+  "handgriff_hausordnung_tage": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+"ohr_plan": "The room from above. Tap the square where it happened.",
+  "ohr_plan_feld": "Row {r}, square {c}",
+  "ohr_tafel": "The knocking alphabet: first count the row, then the place in it. Two knocks and five knocks make a K.",
+  "ohr_tafel_feld": "{b}: row {r}, place {c}",
+  "ohr_tafel_weg": "Delete the last letter",
+  "ohr_verkehrt": "Wound the wrong way round: the end comes first, and every sound runs backwards.",
+  "ohr_ohneringe": "This tape starts without rings. Listen to it the way Ida does.",
+  "ohr_brief": "Ida, on a small reel from Montevideo",
+  "ohr_ida": "Ida",
+  "ohr_staffel_eins": "Poldi's Eight Boxes",
+  "ohr_koffer": "A Suitcase Full of Vienna",
+  "ohr_koffer_text": "Ida Kornfeld is blind and has lived in Montevideo since 1938. Poldi is to record the way home for her, from the Westbahnhof to door number eleven. Customs wants a label for every tape. You write them.",
+  "ohr_koffer_stand": "{n, plural, =0{The suitcase is still empty} =1{One stop is in the suitcase} other{{n} stops are in the suitcase}}",
+  "ohr_koffer_fertig": "Contents: one city, used. No commercial value."
 }
