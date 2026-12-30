@@ -43,8 +43,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Startet die App auf einem Handy. Akte und Daten lädt die App über rootBundle;
 /// der Zwischenspeicher wird vorab gefüllt, damit die Schritte ohne Wartezeit laufen.
-Future<AppState> oeffnen(WidgetTester tester, {String ort = Routes.abendNeu, MetaStore? meta}) async {
-  tester.view.physicalSize = const Size(390, 844);
+Future<AppState> oeffnen(WidgetTester tester, {String ort = Routes.abendNeu, MetaStore? meta, Size groesse = const Size(390, 844)}) async {
+  tester.view.physicalSize = groesse;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -144,19 +144,20 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Nur mit der Taste E durch das Einrichten: Fehlt noch eine Wahl, steht sie auf der ersten Karte, nie auf Zurück', (tester) async {
-    final state = await oeffnen(tester);
+  testWidgets('Nur mit der Taste E durch das Einrichten: Fehlt noch eine Wahl, steht sie auf der ersten Karte, nie auf Zurück', variant: TargetPlatformVariant.only(TargetPlatform.windows), (tester) async {
+    final state = await oeffnen(tester, groesse: const Size(1920, 1080));
     Future<void> e() async {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
       await warten(tester);
     }
 
     // Erst die Maus, dann die Taste: So kam man auf „Zurück“ heraus.
-    await tester.tap(find.text('Spuk im Gewölbe'), kind: PointerDeviceKind.mouse);
+    final maus = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await maus.addPointer(location: tester.getCenter(find.text('Spuk im Gewölbe').last));
+    await maus.down(tester.getCenter(find.text('Spuk im Gewölbe').last));
+    await maus.up();
     await warten(tester);
-    for (var i = 0; i < 2 && find.text('Schritt 2 von 4').evaluate().isEmpty; i++) {
-      await e();
-    }
+    await e();
     expect(find.text('Schritt 2 von 4'), findsOneWidget);
     for (var i = 0; i < 3 && find.text('Schritt 3 von 4').evaluate().isEmpty; i++) {
       await e();

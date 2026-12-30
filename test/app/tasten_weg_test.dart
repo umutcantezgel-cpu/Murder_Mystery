@@ -316,6 +316,36 @@ void main() {
     }
   });
 
+  testWidgets('Fehlt auf der nächsten Seite noch eine Wahl, landet die Wahl auf der ersten Karte, nicht auf „Zurück“', (t) async {
+    final nr = ValueNotifier(0);
+    await _zeigen(
+      t,
+      // Ohne Steuerkreuz gibt ein gesperrter Knopf die Wahl ab, so war es im Browser.
+      Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(navigationMode: NavigationMode.traditional),
+          child: ValueListenableBuilder(
+            valueListenable: nr,
+            builder: (_, n, _) => Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (n > 0) InkWell(onTap: () {}, child: const Text('Karte')),
+                MKnopf(text: n > 0 ? 'Zurück' : 'Abbrechen', art: MKnopfArt.zweit, onPressed: () => nr.value = 0),
+                MKnopf(text: 'Weiter', onPressed: n > 0 ? null : () => nr.value++),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    for (var i = 0; i < 3 && nr.value == 0; i++) {
+      await _taste(t, LogicalKeyboardKey.keyE);
+    }
+    await t.pump();
+    await t.pump();
+    expect(_gewaehlt(), 'Karte');
+  });
+
   testWidgets('Eine Karte, die höher ist als ihr Fenster, lässt sich ganz lesen, und danach kommt „Schließen“', (t) async {
     await _zeigen(
       t,
