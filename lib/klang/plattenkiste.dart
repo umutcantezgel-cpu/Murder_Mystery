@@ -122,6 +122,15 @@ const platten = [
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
   // Aus der langen Geschichte.
+  // Die langen Kapitel der Fälle: je Haus drei Stücke, auf einer Platte, wenn die Nacht vorbei ist.
+  Platte('neunzehn_loeffel', 'Neunzehn Löffel', Color(0xFFE9A35C), kapitel: 'schlosskeller_09', rueckseite: 'Das zwölfte Brot', rueckstueck: 'zwoelftes_brot', zugabe: 'Rosa wie Zuckerguss', zugabestueck: 'zuckerguss'),
+  Platte('zwanzig_decken', 'Zwanzig Decken', Color(0xFF9C8A6E), kapitel: 'gewoelbe_09', rueckseite: 'Spiegelverkehrt', rueckstueck: 'spiegelverkehrt', zugabe: 'Sieben Spuren', zugabestueck: 'sieben_spuren'),
+  Platte('vier_minuten_ei', 'Ein Ei, vier Minuten', Color(0xFFE8C66A), kapitel: 'ravensmoor_09', rueckseite: 'Der Tellertrockner', rueckstueck: 'gassenhauer', zugabe: 'Silas rudert', zugabestueck: 'silas_rudert'),
+  Platte('bis_an_die_fenster', 'Bis an die Fenster', Color(0xFFB9C9DC), kapitel: 'nachtexpress_09', rueckseite: 'Veilchen', rueckstueck: 'veilchen', zugabe: 'Er rollt', zugabestueck: 'er_rollt'),
+  Platte('vierzig_schwaene', 'Vierzig Schwäne', Color(0xFFE88FB4), kapitel: 'blue_palm_09', rueckseite: 'Frisch gewaschen', rueckstueck: 'frisch_gewaschen', zugabe: 'Der Pelikan bleibt', zugabestueck: 'pelikan'),
+  Platte('klebeband_viereck', 'Ein Viereck aus Klebeband', Color(0xFFD9D3C2), kapitel: 'sendeschluss_09', rueckseite: 'Leere Bügel', rueckstueck: 'leere_buegel', zugabe: 'Suppe um eins', zugabestueck: 'suppe_um_eins'),
+  Platte('keine_glocke', 'Keine Glocke', Color(0xFFC7B65A), kapitel: 'abendfrieden_09', rueckseite: 'Himmelblau', rueckstueck: 'himmelblau', zugabe: 'Sonntag am Lehmofen', zugabestueck: 'lehmofen'),
+  Platte('vanille', 'Vanille', Color(0xFFE6D3A3), kapitel: 'siegel_09', rueckseite: 'Einmal in der Minute', rueckstueck: 'einmal_je_minute', zugabe: 'Zwei Dörfer weiter', zugabestueck: 'zwei_doerfer'),
   Platte('geschichte', 'Die andere Hälfte', Color(0xFFB7A58C), kapitel: 'geschichte_01', rueckseite: 'Fünf Dienstbücher', rueckstueck: 'archiv', zugabe: 'Kopf über Papier', zugabestueck: 'raetsel'),
   Platte('geschichte_auftakt', 'Fünf Laternen', Color(0xFF7C8FA6), kapitel: 'geschichte_01'),
   Platte('kontor', 'Wir schneiden nur', Color(0xFF6B7F8C), kapitel: 'geschichte_03', rueckseite: 'Das ganze Blatt', rueckstueck: 'gestaendnis'),
@@ -161,6 +170,7 @@ const platten = [
   Platte('spiel_puppenhaus', 'Wer steht im Salon?', Color(0xFFE59BB0), kapitel: 'spiel:knobeln', rueckseite: 'Lauter kleine Schubladen', rueckstueck: 'spiel_kabinett', zugabe: 'Redaktionsschluss um sechs', zugabestueck: 'spiel_zeitung'),
   Platte('spiel_bunt', 'Dieser Vorhang klemmt nur manchmal', Color(0xFFC8423B), kapitel: 'spiel:tisch', rueckseite: 'Ganz woanders gewesen', rueckstueck: 'spiel_alibi', zugabe: 'Wer fertig ist, wird ungezogen', zugabestueck: 'spiel_wette'),
   Platte('spiel_sendung', 'Studio B, bitte Ruhe', Color(0xFF4F8A6B), kapitel: 'spiel:hoeren', rueckseite: 'Zwei verschiedene Schuhe', rueckstueck: 'spiel_ohr', zugabe: 'Einer fehlt noch', zugabestueck: 'spiel_runde'),
+  Platte('foyer', 'Bitte Platz nehmen', Color(0xFFA8342F), kapitel: 'spiel:tisch'),
   Platte('spiel_bunt_hinten', 'Auf losen Brettern', Color(0xFFB88A3E), kapitel: 'spiel:vorhang'),
   Platte('spiel_kasse', 'Kassandra behält recht', Color(0xFFB3301F), kapitel: 'spiel:kasse'),
   Platte('spiel_kino', 'Einlass ab halb acht', Color(0xFFBFC9D9), kapitel: 'spiel:kino'),
