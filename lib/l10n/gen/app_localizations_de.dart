@@ -25690,4 +25690,19 @@ class LDe extends L {
 
   @override
   String get ankunft_g17_graben => 'Umgraben';
+
+  @override
+  String get ankunft_g18_umdrehen => 'Karte umdrehen';
+
+  @override
+  String get ankunft_g18_quer => 'Karte quer halten';
+
+  @override
+  String get ankunft_g18_fahren => 'Nach Silberhau fahren';
+
+  @override
+  String get ankunft_g18_hinauf => 'Den Rest hinaufgehen';
+
+  @override
+  String get ankunft_g18_gruss => 'Grüße aus Silberhau';
 }

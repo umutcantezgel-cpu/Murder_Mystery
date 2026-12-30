@@ -25612,4 +25612,19 @@ class LEn extends L {
 
   @override
   String get ankunft_g17_graben => 'Dig';
+
+  @override
+  String get ankunft_g18_umdrehen => 'Turn the card over';
+
+  @override
+  String get ankunft_g18_quer => 'Turn the card sideways';
+
+  @override
+  String get ankunft_g18_fahren => 'Ride to Silberhau';
+
+  @override
+  String get ankunft_g18_hinauf => 'Climb the rest';
+
+  @override
+  String get ankunft_g18_gruss => 'Greetings from Silberhau';
 }

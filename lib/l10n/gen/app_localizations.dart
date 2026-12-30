@@ -41191,6 +41191,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Umgraben'**
   String get ankunft_g17_graben;
+
+  /// No description provided for @ankunft_g18_umdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte umdrehen'**
+  String get ankunft_g18_umdrehen;
+
+  /// No description provided for @ankunft_g18_quer.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte quer halten'**
+  String get ankunft_g18_quer;
+
+  /// No description provided for @ankunft_g18_fahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Silberhau fahren'**
+  String get ankunft_g18_fahren;
+
+  /// No description provided for @ankunft_g18_hinauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Rest hinaufgehen'**
+  String get ankunft_g18_hinauf;
+
+  /// No description provided for @ankunft_g18_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Grüße aus Silberhau'**
+  String get ankunft_g18_gruss;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
