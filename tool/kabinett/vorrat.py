@@ -107,6 +107,7 @@ FAECHER = {
     'laufweg': (['Mit dem Absatz', 'With the heel'], ['Ein Schuh in der Hand, fünf Türen und ein Weg, der genau so klingen muss.', 'A shoe in your hand, five doors and a route that has to sound just right.'], 'schuhabdruck', '6B5A3E'),
     'mitschrift': (['Nebenan', 'Next door'], ['Halt den Stift gedrückt, solange es nebenan rumort. Dann such den Zettel, der genauso klingt.', 'Hold the pencil down while there’s a racket next door. Then find the note that sounds the same.'], 'bleistift', '3E5C5A'),
     'querschnitt': (['Stromausfall', 'Power cut'], ['Trag alle mit der Laterne durchs dunkle Haus und stell sie dorthin, wo sie waren.', 'Carry everyone through the dark house by lantern light and put them where they were.'], 'grubenlampe', '4A4632'),
+    'dirigieren': (['Fünf Herren schweigen', 'Five gentlemen keep quiet'], ['Sie haben versprochen, nichts zu sagen. Von Singen war nicht die Rede. Such das passende Lied aus und dirigier es.', 'They’ve promised not to say a word. Nobody mentioned singing. Pick the song that fits and conduct it.'], 'stimmgabel', '2F4A6D'),
     'nachstellen': (['Das Kissen mit dem Hut', 'The pillow with the hat'], ['Alle wollen es gewesen sein. Spiel jedes Geständnis nach und sieh, wer dabei aufwacht und was herunterfällt.', 'They all say they did it. Act out each confession and see who wakes up and what falls down.'], 'kissen', '7D4F58'),
     'zustellen': (['Ein Morgen als Briefträger', 'A morning as a postman'], ['Klingle an fremden Türen, sieh hin, was geschieht, und such den Stempel, der das ohne Worte sagt.', 'Ring at strange doors, watch what happens and find the stamp that says it without words.'], 'schirmmuetze', '2F4A6B'),
     'kerzen': (['Kerzen mit Kerben', 'Notched candles'], ['Dreh die Zeit zurück, bis jede Kerze wieder ganz ist. Dann weißt du, wann sie jemand angezündet hat.', 'Turn back time until each candle is whole again. Then you’ll know when somebody lit it.'], 'kerze', '3E3A5C'),
@@ -1110,6 +1111,33 @@ AUFGABEN_LEUTE = [
     {'name': 'Kira', 'coat': '#3a7a6a', 'skin': '#e0b89a', 'hair': '#7a2f22', 'hat': 'none', 'build': 'tall', 'outfit': 'suit', 'gender': 'w', 'feature': 'Sommersprossen'},
     {'name': 'Ludo', 'coat': '#c9a23c', 'skin': '#d9aa83', 'hair': '#2b1d16', 'hat': 'none', 'build': 'slim', 'outfit': 'suit', 'gender': 'm'},
 ]
+
+AUFGABEN['dirigieren'] = dict(
+    leute=AUFGABEN_LEUTE,
+    titel=[['Kein Sterbenswörtchen', 'Not a single word'], ['Fünf Herren schweigen', 'Five gentlemen keep quiet'], ['Die summende Auskunft', 'The humming enquiry desk'], ['Versprochen ist versprochen', 'A promise is a promise'], ['Frag doch den Chor', 'Ask the choir']],
+    auftrag=['Du fragst, und sie antworten nur mit Liedern.', 'You ask, and they only answer in songs.'],
+    stumm=['Die Titel fehlen. Hör dir die Lieder an.', 'The titles are missing. Listen to the songs.'],
+    hilfen=[['Der Schatten im Nebel zeigt, wovon das Lied erzählt.', 'The shadow in the mist shows what the song’s about.'], ['Kommt eine Laterne, halt den Taktstock still und warte.', 'When a lantern comes by, hold the baton still and wait.'], ['Fahr ruhig von Punkt zu Punkt. Sie summen so schnell wie deine Hand.', 'Move calmly from dot to dot. They hum as fast as your hand moves.']],
+    ende=[['Gesagt hat keiner etwas. Das können alle fünf beschwören.', 'Nobody said a thing. All five of them can swear to that.'], ['Sie haben geschwiegen, vierstimmig.', 'They kept silent, in four parts.'], ['Du weißt jetzt alles. Und einen Ohrwurm hast du auch.', 'Now you know everything. And you’ve got a tune stuck in your head.']],
+    falsch=[['Ein schönes Lied. Aber danach hast du nicht gefragt.', 'A lovely song. But that’s not what you asked.'], ['Gern gesungen. Nur passt es nicht.', 'A pleasure to sing. It just doesn’t fit.']],
+    ertappt=[['Wir? Wir atmen nur im Takt!', 'Us? We’re only breathing in time!'], ['Wir üben Schweigen. Vierstimmig.', 'We’re practising silence. In four parts.']],
+    schnell=[['Nicht so schnell! Wir sind ein Chor und kein Eilzug.', 'Not so fast! We’re a choir, not an express train.'], ['Langsamer! Mein Atem ist noch im vorletzten Takt.', 'Slower! My breath’s still two bars back.']],
+    lieder={
+        'koenigskinder': {'titel': ['„Es waren zwei Königskinder“', '“There Were Two Royal Children”'], 'frage': ['Für wie viele soll ich decken?', 'How many should I lay the table for?'], 'gut': ['Einer hält zwei Finger hoch und kratzt sich dann damit.', 'One of them holds up two fingers, then scratches himself with them.']},
+        'uebernsee': {'titel': ['„Jetzt fahrn wir übern See“', '“Now We’re Sailing Across the Lake”'], 'frage': ['Wie kommen wir denn nach drüben?', 'So how do we get to the other side?'], 'gut': ['Fünf Herren schaukeln, als hätte der Boden Wellen.', 'Five gentlemen sway as if the floor had waves.']},
+        'sternlein': {'titel': ['„Weißt du, wie viel Sternlein stehen“', '“Do You Know How Many Stars There Are”'], 'frage': ['Was zählt ihr da die ganze Nacht?', 'What do you keep counting all night?'], 'gut': ['Keiner weiß die Zahl. Aber alle sehen nach oben.', 'Nobody knows the number. But they’re all looking up.']},
+        'laterne': {'titel': ['„Ich geh mit meiner Laterne“', '“I Walk with My Lantern”'], 'frage': ['Wer hat denn Licht dabei?', 'Who’s brought a light, then?'], 'gut': ['Einer hebt schon den Arm, als hielte er eine Stange.', 'One of them’s already lifting his arm as if he had a pole in his hand.']},
+        'gedanken': {'titel': ['„Die Gedanken sind frei“', '“Thoughts Are Free”'], 'frage': ['Woran denkt ihr gerade?', 'What are you all thinking about?'], 'gut': ['Das sagen sie nicht. Aber sie singen es sehr laut.', 'They won’t say. But they sing it very loudly.']},
+        'haenschen': {'titel': ['„Hänschen klein“', '“Little Hans”'], 'frage': ['Wo ist denn der Kleine hin?', 'Where’s the little one gone?'], 'gut': ['Alle zeigen in die weite Welt. Also zur Tür.', 'They all point to the wide world. To the door, that is.']},
+        'jakob': {'titel': ['„Bruder Jakob“', '“Brother John”'], 'frage': ['Warum läutet heute niemand?', 'Why is nobody ringing the bells today?'], 'gut': ['Zwei legen die Hände an die Wange und machen die Augen zu.', 'Two of them put their hands to their cheeks and close their eyes.']},
+        'fuchs': {'titel': ['„Fuchs, du hast die Gans gestohlen“', '“Fox, You’ve Stolen the Goose”'], 'frage': ['Wo ist der Sonntagsbraten?', 'Where’s the Sunday roast?'], 'gut': ['Fünf sehen dich streng an. Du warst es nicht. Oder?', 'Five of them give you a stern look. It wasn’t you. Was it?']},
+        'kuckuck': {'titel': ['„Kuckuck, Kuckuck, ruft’s aus dem Wald“', '“Cuckoo, Cuckoo, Calls from the Wood”'], 'frage': ['Wer ruft da aus dem Wald?', 'Who’s that calling from the wood?'], 'gut': ['Irgendwo antwortet einer. Es war aber nur die Uhr.', 'Somewhere, someone answers. It was only the clock, though.']},
+        'mond': {'titel': ['„Der Mond ist aufgegangen“', '“The Moon Has Risen”'], 'frage': ['Warum ist es plötzlich so hell?', 'Why’s it suddenly so bright?'], 'gut': ['Einer wird ganz leise. Er hat das früher seinen Kindern vorgesungen.', 'One of them goes very quiet. He used to sing it to his children.']},
+        'tannenbaum': {'titel': ['„O Tannenbaum“', '“O Christmas Tree”'], 'frage': ['Was ist denn im Winter noch grün?', 'So what’s still green in winter?'], 'gut': ['Mitten im Jahr! Aber es stimmt nun einmal.', 'In the middle of the year! But it happens to be true.']},
+        'summ': {'titel': ['„Summ, summ, summ“', '“Buzz, Buzz, Buzz”'], 'frage': ['Wer hat den Honig gemacht?', 'Who made the honey?'], 'gut': ['Bei diesem Lied müssen sie sich nicht verstellen.', 'With this song they don’t have to pretend.']},
+        'abend': {'titel': ['„Guten Abend, gut’ Nacht“', '“Good Evening, Good Night”'], 'frage': ['Und was sagt ihr zum Schluss?', 'And what do you say at the end?'], 'gut': ['Der Letzte gähnt. Der Vorletzte schläft schon.', 'The last one yawns. The one before him’s already asleep.']},
+    },
+)
 
 AUFGABEN['nachstellen'] = dict(
     leute=AUFGABEN_LEUTE,

@@ -19192,5 +19192,41 @@
   "handgriff_nachstellen_tippdauer": "Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.",
   "@handgriff_nachstellen_tippdauer": {
     "description": "Tipp: gedrückt halten, bis die Szene zu Ende ist"
+  },
+  "handgriff_dirigieren_auftrag": "Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.",
+  "@handgriff_dirigieren_auftrag": {
+    "description": "Auftrag: ein Lied aussuchen und dirigieren, der Chor antwortet nur mit Liedern"
+  },
+  "handgriff_dirigieren_anfang": "Such unten ein Lied aus, das auf die Frage passt.",
+  "@handgriff_dirigieren_anfang": {
+    "description": "Erste Hilfe: ein Notenblatt antippen"
+  },
+  "handgriff_dirigieren_punkte": "Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.",
+  "@handgriff_dirigieren_punkte": {
+    "description": "Zweite Hilfe: mit gedrücktem Finger von Punkt zu Punkt fahren"
+  },
+  "handgriff_dirigieren_schnell": "Nicht so schnell! Da kommt keiner mit.",
+  "@handgriff_dirigieren_schnell": {
+    "description": "Zu schnell dirigiert"
+  },
+  "handgriff_dirigieren_licht": "Da kommt ein Licht. Halt den Taktstock still!",
+  "@handgriff_dirigieren_licht": {
+    "description": "Jemand kommt mit einer Laterne vorbei, jetzt nicht dirigieren"
+  },
+  "handgriff_dirigieren_ertappt": "Alle sehen in die Sterne. Ganz zufällig.",
+  "@handgriff_dirigieren_ertappt": {
+    "description": "Man hat weiterdirigiert, obwohl die Laterne da war"
+  },
+  "handgriff_dirigieren_weiter": "Das Licht ist fort. Weiter im Takt!",
+  "@handgriff_dirigieren_weiter": {
+    "description": "Die Laterne ist vorbei, man darf weiterdirigieren"
+  },
+  "handgriff_dirigieren_falsch": "Ein schönes Lied. Aber keine Antwort.",
+  "@handgriff_dirigieren_falsch": {
+    "description": "Das Lied passt nicht zur Frage"
+  },
+  "handgriff_dirigieren_tipp": "Das Blatt, das gerade leuchtet. Das passt zur Frage.",
+  "@handgriff_dirigieren_tipp": {
+    "description": "Tipp: das passende Notenblatt leuchtet"
   }
 }

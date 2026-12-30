@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import '../namen.dart' show kinotastenMitte, tastenMitte, umgedrehteNamen;
+import '../namen.dart' show kinotastenMitte, summtastenMitte, tastenMitte, umgedrehteNamen;
 import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';
@@ -9,7 +9,7 @@ import 'instrumente.dart';
 import 'menge.dart';
 import 'partitur.dart';
 import 'pult.dart';
-import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
+import 'szenen.dart' show chorton, gansRegung, heddaRegung, vossRegung;
 
 part 'ankunft.dart';
 part 'auftakt.dart';

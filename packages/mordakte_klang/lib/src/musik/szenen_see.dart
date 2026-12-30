@@ -94,6 +94,21 @@ Bus _liederkranz(KlangZufall z, _Satz satz, double schlag, {bool gesummt = true,
   return b;
 }
 
+/// Ein einzelner Ton des Liederkranzes, für die Aufgabe, in der man ihn dirigiert: drei Herren auf derselben Höhe, keiner ganz genau.
+Bus chorton(int midi) {
+  final z = KlangZufall(4700 + midi), b = Bus(_n(1.7), ring: false);
+  for (final (i, (cent, spaet, g, lage)) in const [(4.0, 0.0, 0.5, -0.4), (-8.0, 0.02, 0.42, 0.1), (3.0, 0.035, 0.42, 0.5)].indexed) {
+    final p = _stimme(z, [(midi, 1, 'm')], 1.05, tuer: 1500 - 180.0 * i), v = math.pow(2, cent / 1200).toDouble(), q = Float64List((p.length / v).floor() - 2);
+    for (var j = 0; j < q.length; j++) {
+      final x = j * v, k = x.floor();
+      q[j] = p[k] + (p[k + 1] - p[k]) * (x - k);
+    }
+    b.mische(Probe.mono(q), _n(0.004 + spaet), g: g, lage: lage);
+  }
+  b.addiere(Raum.neu(0.8, vor: 0.02, dumpf: 0.75, samen: 3809).hall(b), 0.22);
+  return b..blende(ein: 0.004, aus: 0.5);
+}
+
 /// Ein Lied, auf dem Vordeck gesummt.
 Bus _gesummtesLied(KlangZufall z, _Satz satz, double schlag, int samen) {
   final b = _liederkranz(z, satz, schlag);

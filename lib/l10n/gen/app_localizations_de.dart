@@ -29442,4 +29442,40 @@ class LDe extends L {
   @override
   String get handgriff_nachstellen_tippdauer =>
       'Hier zählt nicht die Kraft. Halt gedrückt, bis es zu Ende ist.';
+
+  @override
+  String get handgriff_dirigieren_auftrag =>
+      'Leg dem Chor das Lied hin, das die Frage beantwortet, und dirigier es.';
+
+  @override
+  String get handgriff_dirigieren_anfang =>
+      'Such unten ein Lied aus, das auf die Frage passt.';
+
+  @override
+  String get handgriff_dirigieren_punkte =>
+      'Führ den Taktstock von Punkt zu Punkt. Sie summen so schnell wie deine Hand.';
+
+  @override
+  String get handgriff_dirigieren_schnell =>
+      'Nicht so schnell! Da kommt keiner mit.';
+
+  @override
+  String get handgriff_dirigieren_licht =>
+      'Da kommt ein Licht. Halt den Taktstock still!';
+
+  @override
+  String get handgriff_dirigieren_ertappt =>
+      'Alle sehen in die Sterne. Ganz zufällig.';
+
+  @override
+  String get handgriff_dirigieren_weiter =>
+      'Das Licht ist fort. Weiter im Takt!';
+
+  @override
+  String get handgriff_dirigieren_falsch =>
+      'Ein schönes Lied. Aber keine Antwort.';
+
+  @override
+  String get handgriff_dirigieren_tipp =>
+      'Das Blatt, das gerade leuchtet. Das passt zur Frage.';
 }

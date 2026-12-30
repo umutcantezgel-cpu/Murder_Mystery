@@ -29363,4 +29363,37 @@ class LEn extends L {
   @override
   String get handgriff_nachstellen_tippdauer =>
       'Strength doesn’t count here. Keep holding until it’s over.';
+
+  @override
+  String get handgriff_dirigieren_auftrag =>
+      'Give the choir the song that answers the question, and conduct it.';
+
+  @override
+  String get handgriff_dirigieren_anfang =>
+      'Pick a song below that fits the question.';
+
+  @override
+  String get handgriff_dirigieren_punkte =>
+      'Move the baton from dot to dot. They hum as fast as your hand moves.';
+
+  @override
+  String get handgriff_dirigieren_schnell => 'Not so fast! Nobody can keep up.';
+
+  @override
+  String get handgriff_dirigieren_licht =>
+      'There’s a light coming. Hold the baton still!';
+
+  @override
+  String get handgriff_dirigieren_ertappt =>
+      'They’re all looking at the stars. Purely by chance.';
+
+  @override
+  String get handgriff_dirigieren_weiter => 'The light’s gone. Carry on!';
+
+  @override
+  String get handgriff_dirigieren_falsch => 'A lovely song. But not an answer.';
+
+  @override
+  String get handgriff_dirigieren_tipp =>
+      'The sheet that’s glowing. It fits the question.';
 }
