@@ -14,7 +14,6 @@ import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../kabinett/siegerehrung.dart' show Brustbild;
 import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/klang.dart';
-import '../klang/spielmusik.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart' hide Gast;
@@ -29,6 +28,7 @@ import 'aufgabe.dart';
 import 'bilder.dart';
 import 'buehne.dart';
 import 'dienst.dart';
+import 'klaenge.dart';
 import 'pinsel.dart';
 import 'spielwerk.dart';
 import 'stand.dart';
@@ -232,8 +232,8 @@ class ButlerSeiteState extends State<ButlerSeite> with Inhaltholer<ButlerSeite> 
 
   Widget _buehne(BuildContext context) {
     final gruppe = _wo == ButlerWo.runde, l = L.of(context);
-    return SpielMusik(
-      ort: butlerImDienst,
+    return Butlermusik(
+      musik: werk!.musik,
       child: Butlerbuehne(
         key: ObjectKey(werk),
         werk: werk!,

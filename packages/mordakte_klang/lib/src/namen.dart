@@ -144,6 +144,52 @@ const Map<String, int> geraeuschNamen = {
   'gesucht_richtig': 3,
   'gesucht_weiter': 2,
   'gesucht_aus': 1,
+  // Der Butler war’s!
+  'butler_zimmer_0': 1,
+  'butler_zimmer_1': 1,
+  'butler_zimmer_2': 1,
+  'butler_zimmer_3': 1,
+  'butler_zimmer_4': 1,
+  'butler_zimmer_5': 1,
+  'butler_zimmer_6': 1,
+  'butler_zimmer_7': 1,
+  'butler_gong': 2,
+  'butler_schneller': 2,
+  'butler_befehl': 3,
+  'butler_gelungen': 4,
+  'butler_daneben': 4,
+  'butler_klirr': 3,
+  'butler_torte': 2,
+  'butler_tee': 2,
+  'butler_loeffel': 3,
+  'butler_boe': 2,
+  'butler_teppich': 2,
+  'butler_kette': 2,
+  'butler_gericht_0': 1,
+  'butler_gericht_1': 1,
+  'butler_gericht_2': 1,
+  'butler_gericht_3': 1,
+  'butler_tanz_g_1': 1,
+  'butler_tanz_g_2': 1,
+  'butler_tanz_d_1': 1,
+  'butler_tanz_d_2': 1,
+  'butler_tanz_c_1': 1,
+  'butler_tanz_c_2': 1,
+  'butler_tanz_e_1': 1,
+  'butler_tanz_e_2': 1,
+  'butler_tanz_a_1': 1,
+  'butler_tanz_a_2': 1,
+  'butler_lied_66': 1,
+  'butler_lied_67': 1,
+  'butler_lied_69': 1,
+  'butler_lied_71': 1,
+  'butler_lied_72': 1,
+  'butler_lied_74': 1,
+  'butler_lied_76': 1,
+  'butler_lied_78': 1,
+  'butler_lied_79': 1,
+  'butler_lied_81': 1,
+  'butler_lied_83': 1,
   // Blinde Passagiere
   'pass_ablegen': 1,
   'pass_ankommen': 1,
@@ -457,6 +503,10 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
 /// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', 'zartbitter'};
+
+/// „Der Butler war’s!“: So schnell läuft die Musik in ihren vier Gängen (`spiel_butler_1` bis `_4`), in Schlägen je Minute.
+/// Dazwischen dreht das Spiel die Platte ein wenig schneller oder langsamer.
+const List<int> butlerGaenge = [120, 144, 172, 204];
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
 const Set<String> musikZweispurig = {...musikMitSpannung, 'spiel_jagd', 'spiel_unruh', 'spiel_gericht', 'spiel_buero', 'spiel_gesucht', 'spiel_passagiere_abend', 'spiel_maulwurf', 'spiel_stammrunde', 'spiel_elstern', 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_ferdinand', 'verhoer_rosalie', 'verhoer_florentin', 'verhoer_valentin', 'verhoer_philippa', 'verhoer_kaspar', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'verhoer_prange', 'verhoer_igel', 'verhoer_pforte', 'verhoer_moin', 'verhoer_hering', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'spiel_vogelfrei'};

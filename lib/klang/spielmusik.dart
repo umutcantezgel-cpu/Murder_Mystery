@@ -39,8 +39,13 @@ const Map<String, Klangbild> spielKlang = {
   '/vogelfrei/runde': Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
   vogelAmBrett: Klangbild(musik: 'spiel_vogelfrei', zweispurig: true, pegel: 0.45, atmosphaere: 'atmo_salon', pausen: true),
   vogelImWartesaal: Klangbild(musik: 'spiel_wartesaal', pegel: 0.5, atmosphaere: 'atmo_schneezug', pausen: true),
-  '/butler': Klangbild(musik: 'spiel_runde', pegel: 0.5, atmosphaere: 'atmo_salon', pausen: true),
-  butlerImDienst: _jagd,
+  // „Der Butler war’s!“: Im Dienst läuft das ganze Haus, mit jedem „Schneller!“ ein wenig mehr. Danach poliert jemand das Silber.
+  '/butler': Klangbild(musik: 'spiel_butler', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
+  'butler:dienst1': Klangbild(musik: 'spiel_butler_1', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  'butler:dienst2': Klangbild(musik: 'spiel_butler_2', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  'butler:dienst3': Klangbild(musik: 'spiel_butler_3', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  'butler:dienst4': Klangbild(musik: 'spiel_butler_4', pegel: 0.6, atmosphaere: null, blende: _hurtig),
+  butlerStille: Klangbild(musik: null, atmosphaere: 'atmo_salon', blende: _hurtig),
   // Nachts um drei an der Rezeption: ruhige Stücke mit langen Pausen.
   '/hotel': Klangbild(musik: 'spiel_hotel', pegel: 0.55, atmosphaere: 'atmo_salon', pausen: true, wechsel: ['raetsel_2']),
   '/kabinett/runde': _wette,
@@ -98,7 +103,13 @@ const passagiereAmTisch = 'passagiere:tisch', passagiereImSturm = 'passagiere:st
 const elsternInDerStadt = 'elstern:stadt', elsternImZug = 'elstern:zug', elsternAufDemSchiff = 'elstern:schiff', elsternAmGleis = 'elstern:gleis';
 
 /// „Der Butler war’s!“: sobald es klingelt.
-const butlerImDienst = 'butler:dienst';
+const butlerImDienst = ['butler:dienst1', 'butler:dienst2', 'butler:dienst3', 'butler:dienst4'], butlerStille = 'butler:stille';
+const _hurtig = Duration(milliseconds: 420);
+
+/// Holt die Musik zu [ort] schon, damit sie gleich ohne Lücke übernimmt.
+void legeVor(String ort) {
+  if (spielKlang[ort]?.musik case final stueck?) Klang.instanz.musikVorlegen(stueck);
+}
 
 /// „Vogelfrei“: am Brett (die zweite Spur wächst mit jeder Nacht) und im eingeschneiten Wartesaal.
 const vogelAmBrett = 'vogelfrei:brett', vogelImWartesaal = 'vogelfrei:wartesaal';

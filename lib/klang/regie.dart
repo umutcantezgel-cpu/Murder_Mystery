@@ -65,7 +65,7 @@ class Augenblick {
 /// Musik, Spannung und Atmosphäre zu einer Lage.
 @immutable
 class Klangbild {
-  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const [], this.reihum = false, this.ortGilt = false});
+  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const [], this.reihum = false, this.ortGilt = false, this.blende = const Duration(milliseconds: 2500)});
 
   final String? musik;
   final bool zweispurig;
@@ -75,6 +75,9 @@ class Klangbild {
   /// Die Atmosphäre gilt auch dort, wo die Karte aus Kulisse und Wetter eine
   /// andere wählen würde: Auf dem Fest reden die Leute, auch wenn es regnet.
   final bool ortGilt;
+
+  /// Wie lange das vorige Stück ausklingt und dieses herankommt.
+  final Duration blende;
 
   /// Lange Abschnitte: Die Musik setzt zwischendurch aus.
   final bool pausen;
@@ -301,6 +304,11 @@ class Musikregie {
     Klang.instanz.musikSpielen(_bild.musik, zweispurig: _bild.zweispurig, pegel: _bild.pegel, spannung: wert, blende: const Duration(milliseconds: 1600));
   }
 
+  /// Wie schnell das Stück des laufenden Spielteils dreht, 1 ist seine eigene Geschwindigkeit.
+  void spieltempo(double tempo) {
+    if (_besitzer == null && _bild.musik != null && _bild.musik == _zuhause.musik) Klang.instanz.musikDrehen(tempo);
+  }
+
   /// Legt in der Detektei eine Platte auf oder nimmt sie wieder herunter.
   /// Beginnt ein Abend, übernimmt seine Musik; danach läuft sie weiter.
   void auflegen(String? name) {
@@ -480,7 +488,7 @@ class Musikregie {
     k.grundAtmosphaere(b.atmosphaere, gilt: b.ortGilt);
     if (b.reihum) _reihe[b.musik] = (_reihe[b.musik] ?? -1) + 1;
     final stueck = _stueck(b);
-    k.musikSpielen(stueck, zweispurig: stueck == b.musik && b.zweispurig, pegel: b.pegel, spannung: b.spannung);
+    k.musikSpielen(stueck, zweispurig: stueck == b.musik && b.zweispurig, pegel: b.pegel, spannung: b.spannung, blende: b.blende);
     if (b.pausen && k.bereit) _pausenplan(true);
   }
 

@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' show Offset;
 
+import 'package:flutter/foundation.dart' show ValueNotifier;
+
 import '../klang/klang.dart';
 import 'aufgabe.dart';
 import 'klaenge.dart';
@@ -48,6 +50,9 @@ class Spielwerk {
   final bool gemaechlich;
   final List<Platz> plaetze;
 
+  /// Was dazu spielt. Wechselt schon am Brett, damit „Schneller!“ auch zu hören ist.
+  final musik = ValueNotifier<Dienstmusik>(dienstmusik(1));
+
   Akt akt = Akt.brett;
 
   /// Sekunden im laufenden Akt, und seit das Befehlswort auftauchte.
@@ -71,10 +76,24 @@ class Spielwerk {
     akt = Akt.brett;
     t = 0;
     _bretter = [...ablauf.zwischen()];
+    _stimmeEin();
     _brettklang();
   }
 
-  void _ton(String name, double laut) => Klang.instanz.spiele(butlerklang(name), laut: laut);
+  /// Ein Hauptgang bremst die Musik nicht, auch wenn er selbst gemächlicher ist.
+  void _stimmeEin() {
+    final a = ablauf.aufgabe();
+    if (const {'polonaise', 'menue'}.contains(a.id)) {
+      musik.value = dienststille;
+    } else if (!hauptgaenge.containsKey(a.id) || musik.value == dienststille) {
+      musik.value = dienstmusik(a.tempo * (gemaechlich ? 0.68 : 1));
+    }
+  }
+
+  void _ton(String name, double laut) {
+    final n = butlerklang(name);
+    Klang.instanz.spiele(n, laut: laut, streuung: gestimmt(n) ? 0 : 0.04);
+  }
 
   void _brettklang() {
     final b = brett!.brett;
@@ -82,8 +101,8 @@ class Spielwerk {
       _ton('brett_schneller', 0.7);
     } else if (b.klingelt == -1) {
       _ton('brett_gong', 0.7);
-    } else if (b.klingelt != null) {
-      _ton('brett_klingel', 0.6);
+    } else if (b.klingelt case final zimmer?) {
+      _ton(zimmerklingel(zimmer), 0.6);
     }
   }
 
