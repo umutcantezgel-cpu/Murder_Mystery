@@ -1308,6 +1308,73 @@ const schluesselbundSzene = <String, Object?>{
   'ganz': 'Vier von neun.',
 };
 
+const zuzweitSzene = <String, Object?>{
+  'handgriff': 'zuzweit',
+  'id': 'zuzweit',
+  'titel': 'Immer zwei',
+  'ort': 'terrasse',
+  'gaeste': [
+    {'id': 'a', 'name': 'Anna', 'text': 'Anna tippt.', 'geste': 'tippen', 'falsch': 'Anna schaut weg.'},
+    {'id': 'b', 'name': 'Bert', 'text': 'Bert mischt.', 'geste': 'mischen'},
+    {'id': 'c', 'name': 'Cleo', 'text': 'Cleo spielt.', 'geste': 'klavier'},
+    {'id': 'd', 'name': 'Dora', 'text': 'Dora hebt.', 'geste': 'heben'},
+    {'id': 'e', 'name': 'Emil', 'text': 'Emil tippt auch.', 'geste': 'daumen'},
+    {'id': 'f', 'name': 'Fips', 'text': 'Fips mischt auch.', 'geste': 'mischen'},
+    {'id': 'g', 'name': 'Gerd', 'text': 'Gerd stimmt.', 'geste': 'drehen'},
+    {'id': 'h', 'name': 'Hans', 'text': 'Hans hebt auch.', 'geste': 'heben'},
+  ],
+  'paare': [
+    {'a': 'a', 'b': 'e', 'text': 'Zwölf Finger.'},
+    {'a': 'b', 'b': 'f', 'text': 'Ein Spiel.'},
+    {'a': 'c', 'b': 'g', 'text': 'Ein Klavier.'},
+    {'a': 'd', 'b': 'h', 'text': 'Eine Kiste.'},
+  ],
+};
+
+const ausprobierenSzene = <String, Object?>{
+  'handgriff': 'ausprobieren',
+  'id': 'ausprobieren',
+  'titel': 'Was ist das?',
+  'faelle': [
+    {'id': 'tee', 'text': 'Der Bart hängt im Tee.', 'gut': 'Trocken.', 'falsch': {'dochtschere': 'Jetzt ist er halb.'}},
+    {'id': 'kerze', 'text': 'Die Flamme benimmt sich nicht.'},
+    {'id': 'socke', 'text': 'Ein Loch.'},
+    {'id': 'handschuh', 'text': 'Zu eng.'},
+    {'id': 'stiefel', 'text': 'Zu nass.'},
+    {'id': 'ohr', 'text': 'Wie bitte?'},
+    {'id': 'ruecken', 'text': 'Es juckt.'},
+    {'id': 'nuss', 'text': 'Zu hart.'},
+  ],
+  'dinge': [
+    {'id': 'knecht', 'name': 'Stiefelknecht', 'text': 'Ein Brett mit einer Kerbe.', 'falsch': 'Das Brett ist im Weg.'},
+    {'id': 'tasse', 'name': 'Schnurrbarttasse', 'text': 'Eine Tasse mit Dach.'},
+    {'id': 'rohr', 'name': 'Hörrohr'},
+    {'id': 'pilz', 'name': 'Stopfpilz'},
+    {'id': 'kratzer', 'name': 'Rückenkratzer'},
+    {'id': 'dochtschere', 'name': 'Dochtschere'},
+    {'id': 'knacker', 'name': 'Nussknacker'},
+    {'id': 'weiter', 'name': 'Handschuhweiter'},
+  ],
+};
+
+const treppenhausSzene = <String, Object?>{
+  'handgriff': 'treppenhaus',
+  'id': 'treppenhaus',
+  'titel': 'Wem gehört das?',
+  'tueren': [
+    {'id': 'a', 'name': 'Amsel', 'farbe': '6b4a34', 'kopf': 'dutt', 'klang': '60,62,64,_', 'hoert': 'Jemand übt Klavier.', 'drin': 'metronom', 'sieht': 'Ein Metronom.', 'gut': 'Das Klavier spielt weiter.', 'falsch': 'Ein falscher Ton.'},
+    {'id': 'b', 'name': 'Biber', 'farbe': '3f5a6b', 'kopf': 'muetze', 'klang': 'ding_poch,_', 'hoert': 'Es hämmert.', 'drin': 'zollstock', 'sieht': 'Ein Zollstock.', 'deko': 'stiefel'},
+    {'id': 'c', 'name': 'Clown', 'farbe': '7a4e5e', 'kopf': 'locken', 'klang': 'tisch_hupe', 'hoert': 'Es hupt.'},
+    {'id': 'd', 'name': 'Dachs', 'farbe': '5e6b3f', 'kopf': 'kind', 'klang': 'eigen_kicher,_,_'},
+  ],
+  'dinge': [
+    {'id': 'noten', 'wem': 'a', 'papier': 'noten', 'zeile': '… mit beiden Händen.', 'text': 'Notenpapier.'},
+    {'id': 'saege', 'wem': 'b', 'bild': 'saege', 'text': 'Eine Säge.'},
+    {'id': 'nase', 'wem': 'c', 'bild': 'tomate', 'text': 'Eine Tomate zum Aufsetzen.'},
+    {'id': 'blatt', 'wem': 'd', 'papier': 'lineal', 'zeile': '… sonst mache ich es eben selbst.'},
+  ],
+};
+
 const regiebuchSzene = <String, Object?>{
   'handgriff': 'regiebuch',
   'id': 'regiebuch',

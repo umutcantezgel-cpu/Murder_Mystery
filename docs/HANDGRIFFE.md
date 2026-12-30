@@ -861,7 +861,8 @@ Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgri
 `schuetteln`, `karpfen`, `trinken`, `ruehren`, `heiss`, `gross`, `laut`, `reiten`, `kurbeln`, `schneiden`, `schreiben`,
 `schlafen`, `klopfen`, `drehen`, `schnuppern`, `piksen`, `pusten`, `frieren`, `blick`, `kaemmen`, `lesen`, `telefon`, `giessen`,
 `schminken`, `wickeln`, `angeln`, `graben`, `schwitzen`, `essen`, `loeffeln`, `zaehlen`, `uhr`, `singen`, `dunkel`, `verliebt`,
-`anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`. Eine neue kommt in `Geste`
+`anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`, `klavier`,
+`daumen`, `mischen`, `heben`. Eine neue kommt in `Geste`
 (`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
 das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
 
@@ -1093,6 +1094,38 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `gewichte` | zwei Dinge aus `fundstuecke`, sonst Tintenfass und Kiesel |
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
+
+## `zuzweit`: Lauter Leute, die sich nicht trauen
+
+Ein Fest mit vier bis zwölf Gästen. Wen man antippt, von dem erfährt man etwas, und danach macht er seine Marotte immer wieder vor. Zieht man jemanden zu jemand anderem, stehen die beiden erst verlegen da. Gehören sie zusammen, lachen sie, bleiben im warmen Licht beieinander, und an der Lichterkette gehen Birnen an. Sonst sehen sie aneinander vorbei, und jeder geht zurück an seinen Platz.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `gaeste` | vier bis zwölf, gerade Zahl, in der Reihenfolge, in der sie stehen: `id` (Person des Kapitels, sonst mit `aussehen`), `name`, `text`, `geste` (siehe `pantomime`), `falsch` (freiwillig, was bei den Falschen geschieht) |
+| `paare` | `a`, `b`, `text` (was geschieht, wenn sie sich finden) |
+| `ort` | `terrasse` (Winternacht, Stadt im Tal), `saal`, `garten` |
+| `daneben` | Sätze für alle, die nicht zusammenpassen, der Reihe nach |
+| `anfang` | was zuerst dasteht |
+
+## `ausprobieren`: Wozu war das gut?
+
+Oben eine kleine Notlage, unten alte Dinge ohne Namen. Man zieht eins davon ins Bild. Passt es, benutzt man es auch: die Tasse zum Mund heben, den Docht schnippen, den Pilz in den Socken schieben, die Zange zudrücken, den Fuß herausziehen, ins Rohr horchen, kratzen, knacken. Passt es nicht, gibt es zwei Sekunden Unfug mit eigenem Satz, danach liegt es wieder da. Wer etwas richtig benutzt hat, sieht seinen Namen auf einem Zettel. Antippen sagt, wie ein Ding aussieht.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `faelle` | zwei bis acht, der Reihe nach: `id`, `text` (was los ist), `gut` (wofür es ist), `falsch` (Sätze je Ding). Erlaubt: `tee`, `kerze`, `socke`, `handschuh`, `stiefel`, `ohr`, `ruecken`, `nuss` |
+| `dinge` | mindestens so viele, höchstens acht: `id`, `name`, `text`, `falsch`. Dazu gehören in derselben Reihenfolge `tasse`, `dochtschere`, `pilz`, `weiter`, `knecht`, `rohr`, `kratzer`, `knacker` |
+| `anfang` | was zuerst dasteht |
+
+## `treppenhaus`: Ohr an die Tür
+
+Vier bis sechs Wohnungstüren, unten auf der Stufe liegen Sachen, die jemand vermisst. Wer oben an einer Tür gedrückt hält, hört, was drinnen los ist, und hinter dem Milchglas wippt ein Schatten im Takt. Weiter unten geht die Klappe vom Briefschlitz auf. Angetippt gehen beide ein Weilchen von selbst. Zieht man etwas an eine Tür, wird geklopft: Eine Hand nimmt es und hängt es an die Tür, oder es fliegt wieder hinaus. Jede falsche Antwort verrät dabei etwas. Regeln: `treppenhaus_spiel.dart`, Bild: `bild/treppenhaus.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `tueren` | vier bis sechs: `name` (Schild), `farbe`, `kopf` (`dutt`, `locken`, `muetze`, `hut`, `zopf`, `kind`, `glatze`), `deko` (Fundstück neben der Tür), `klang` (Geräusche mit Komma, Zahlen sind Klaviertöne, `_` ist eine Pause), `hoert`, `drin` (Fundstück hinter dem Schlitz), `sieht`, `gut`, `falsch` |
+| `dinge` | zwei bis sechs, an jede Tür höchstens eins: `wem`, `text`, dazu `bild` (Fundstück) oder `papier` (`lineal`, `noten`, `rezept`, `glatt`) mit `tinte` und `zeile`, dem halben Satz darauf |
+| `anfang` | was zuerst dasteht |
 
 ## `regiebuch`: Zeichen im Souffleurbuch
 

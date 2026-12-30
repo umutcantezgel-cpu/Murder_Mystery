@@ -100,7 +100,8 @@
    "look": {
     "coat": "#6d4a52",
     "hair": "#7a6a5c",
-    "hat": "none",
+    "hat": "beret",
+    "headColor": "#b03a30",
     "build": "normal",
     "outfit": "dress",
     "gender": "w"

@@ -28797,4 +28797,88 @@ class LEn extends L {
   String haende_geschafft(String a, String b) {
     return '$a and $b have found something in the margin of the casebook. You can read it in the archive under Margin Notes.';
   }
+
+  @override
+  String get handgriff_zuzweit_auftrag =>
+      'Bring together the ones who belong together.';
+
+  @override
+  String get handgriff_zuzweit_anfang =>
+      'Tap the people and see what they do all day.';
+
+  @override
+  String get handgriff_zuzweit_redet =>
+      'There they are, the two of them. Who’ll go first?';
+
+  @override
+  String get handgriff_zuzweit_gut => 'There you go. Those two won’t stop now.';
+
+  @override
+  String get handgriff_zuzweit_falsch1 =>
+      'They both praise the weather. Then there’s nothing left to praise.';
+
+  @override
+  String get handgriff_zuzweit_falsch2 =>
+      'A long silence. Somebody discovers their own shoes.';
+
+  @override
+  String get handgriff_zuzweit_falsch3 => 'Very nice. And very short.';
+
+  @override
+  String get handgriff_zuzweit_tipp =>
+      'The two who are glowing. Lead them to each other.';
+
+  @override
+  String get handgriff_ausprobieren_auftrag =>
+      'Find out what the old things are for.';
+
+  @override
+  String get handgriff_ausprobieren_anfang =>
+      'What might help? Drag one of these into the picture.';
+
+  @override
+  String get handgriff_ausprobieren_hoch => 'That fits. Now pull upwards.';
+
+  @override
+  String get handgriff_ausprobieren_runter =>
+      'That fits. Now push it down inside.';
+
+  @override
+  String get handgriff_ausprobieren_tippen => 'That fits. One snip will do.';
+
+  @override
+  String get handgriff_ausprobieren_halten => 'That fits. Now press and hold.';
+
+  @override
+  String get handgriff_ausprobieren_reiben =>
+      'That fits. Now back and forth until it feels right.';
+
+  @override
+  String get handgriff_ausprobieren_falsch =>
+      'Nicely thought of. It just was never made for that.';
+
+  @override
+  String handgriff_ausprobieren_gut(String ding) {
+    return 'So that’s what it is: $ding.';
+  }
+
+  @override
+  String get handgriff_treppenhaus_auftrag =>
+      'Bring everyone what belongs to them.';
+
+  @override
+  String get handgriff_treppenhaus_anfang =>
+      'Put your ear to a door. Or peek through the letter slot below.';
+
+  @override
+  String get handgriff_treppenhaus_weiter =>
+      'Drag the next one to the door where somebody’s waiting for it.';
+
+  @override
+  String get handgriff_treppenhaus_gut =>
+      'A hand takes it. Somebody inside is very pleased.';
+
+  @override
+  String get handgriff_treppenhaus_falsch =>
+      'The door opens. The door shuts. That wasn’t it.';
 }

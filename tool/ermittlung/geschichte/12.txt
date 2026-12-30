@@ -28,7 +28,7 @@ Du siehst trotzdem hinten nach. Dort hat jemand mit himmelblauer Tinte ein Wort 
 = Rojda
 * Hört jedes Geräusch, nur nicht auf zu fragen
 = Hears every sound and has only just learned to ask
-@neu gast11 coat=#6d4a52 hair=#7a6a5c hat=none build=normal outfit=dress gender=w
+@neu gast11 coat=#6d4a52 hair=#7a6a5c hat=beret headColor=#b03a30 build=normal outfit=dress gender=w
 # Eine Frau mit roter Mütze
 = A woman in a red hat
 * Klappstuhl vierzehn
@@ -235,44 +235,108 @@ Swantje macht den Mund auf und vergisst den Kommentar. Frank sieht hinein wie in
 ? Von da an zieht immer eine brennende Wunderkerze zu einer dunklen daneben hinüber.
 = From then on a burning sparkler always reaches over to a dark one beside it.
 
-@raetsel r_paare12 art=zuordnen
+@raetsel r_paare12 art=handgriff
 # Wer hält mit wem?
 = Who holds with whom?
 Such zu jedem jemanden, der die richtige Frage schon hat und sich nur nicht traut.
 = For each of them find somebody who already has the right question and just doesn’t dare.
-+links
-Herr Wenk hat dreißig Jahre lang Post durch ein Rohr nach oben geschickt
-= For thirty years Mr. Wenk sent post up through a tube
-Frau Nothnagel kann alles messen, nur kein Alter
-= Mrs. Nothnagel can measure anything except age
-Herr Habicht stimmt seit fünfzig Jahren Klaviere und spielt nie
-= Mr. Habicht has been tuning pianos for fifty years and never plays
-Die Frau mit der roten Mütze hat neun Jahre keine Karten angefasst
-= The woman in the red hat hasn’t touched a playing card for nine years
-Frau Doktor Yilmaz horcht den ganzen Tag, ob es irgendwo klopft
-= Dr. Yilmaz listens all day long for something knocking
-Rosi Sacht tippt mit zehn Fingern und ohne hinzusehen
-= Rosi Sacht types with ten fingers and without looking
-+rechts
-Enzo. Er hat dreißig Jahre lang Kisten nach oben geschickt
-= Enzo. For thirty years he sent crates up
-Der Burgwart. Bei ihm ist alles fünfhundert Jahre alt
-= The warden. With him everything is five hundred years old
-Frau Sommerfeld. Sie spielt jeden Tag und hört nie, was verstimmt ist
-= Mrs. Sommerfeld. She plays every day and never notices what is out of tune
-Herr Petersen. Er hat seit heute ein Kartenspiel in der Tasche und fragt jeden
-= Mr. Petersen. Since today he has a pack of cards in his pocket, and he asks everybody
-Herr Kubin. Er macht dasselbe mit Heizkesseln
-= Mr. Kubin. He does the same with boilers
-Can. Er tippt mit zwei Daumen und ohne nachzudenken
-= Can. He types with two thumbs and without thinking
 ? Beide haben jahrelang etwas hinaufgeschickt und nie erfahren, ob es ankommt.
 = Both of them sent something up for years and never found out if it arrived.
 ? Ein Arzt und ein Hausmeister haben denselben Beruf. Es kommt nur darauf an, was klopft.
 = A doctor and a caretaker have the same job. It only depends on what is knocking.
 ! Merle verteilt die Wunderkerzen, immer eine für zwei. „Und wenn man nichts zu fragen weiß?“, fragt Herr Petersen. „Das war schon eine“, sagt Merle.
 = Merle hands out the sparklers, always one for two. “And what if you can’t think of anything to ask?” says Mr. Petersen. “That was one,” says Merle.
-
+$ handgriff: "zuzweit"
+$ ort: "terrasse"
++gast wenk geste=heben
+Herr Wenk
+= Mr. Wenk
+Herr Wenk hat dreißig Jahre lang Post durch ein Rohr nach oben geschickt.
+= For thirty years Mr. Wenk sent post up through a tube.
++gast sommerfeld geste=klavier
+Frau Sommerfeld
+= Mrs. Sommerfeld
+Frau Sommerfeld. Sie spielt jeden Tag und hört nie, was verstimmt ist.
+= Mrs. Sommerfeld. She plays every day and never notices what is out of tune.
++gast nothnagel geste=gross
+Frau Nothnagel
+= Mrs. Nothnagel
+Frau Nothnagel kann alles messen, nur kein Alter.
+= Mrs. Nothnagel can measure anything except age.
++gast can geste=daumen
+Can
+= Can
+Can. Er tippt mit zwei Daumen und ohne nachzudenken.
+= Can. He types with two thumbs and without thinking.
++gast petersen geste=mischen
+Herr Petersen
+= Mr. Petersen
+Herr Petersen. Er hat seit heute ein Kartenspiel in der Tasche und fragt jeden.
+= Mr. Petersen. Since today he has a pack of cards in his pocket, and he asks everybody.
++gast yilmaz geste=ohr
+Frau Yilmaz
+= Dr. Yilmaz
+Frau Doktor Yilmaz horcht den ganzen Tag, ob es irgendwo klopft.
+= Dr. Yilmaz listens all day long for something knocking.
++gast burgwart geste=blick
+Der Burgwart
+= The warden
+Der Burgwart. Bei ihm ist alles fünfhundert Jahre alt.
+= The warden. With him everything is five hundred years old.
++gast rosi geste=tippen
+Rosi Sacht
+= Rosi Sacht
+Rosi Sacht tippt mit zehn Fingern und ohne hinzusehen.
+= Rosi Sacht types with ten fingers and without looking.
++gast kubin geste=klopfen
+Herr Kubin
+= Mr. Kubin
+Herr Kubin. Er horcht auch, aber an Heizkesseln.
+= Mr. Kubin. He listens as well, but to boilers.
++gast gast11 geste=frieren
+Die rote Mütze
+= The red hat
+Die Frau mit der roten Mütze hat neun Jahre keine Karten angefasst.
+= The woman in the red hat hasn’t touched a playing card for nine years.
++gast enzo geste=heben
+Enzo
+= Enzo
+Enzo. Er hat dreißig Jahre lang Kisten nach oben geschickt.
+= Enzo. For thirty years he sent crates up.
++gast habicht geste=drehen
+Herr Habicht
+= Mr. Habicht
+Herr Habicht stimmt seit fünfzig Jahren Klaviere und spielt nie.
+= Mr. Habicht has been tuning pianos for fifty years and never plays.
++paar wenk mit=enzo
+Beide sehen nach oben. Dann sehen sie sich an.
+= They both look up. Then they look at each other.
++paar nothnagel mit=burgwart
+Sie holt den Zirkel heraus. Er hält still wie ein Denkmal.
+= She gets out her compasses. He keeps as still as a monument.
++paar habicht mit=sommerfeld
+Einer hört, was falsch ist, eine hört, was schön ist.
+= One of them hears what is wrong, the other hears what is beautiful.
++paar gast11 mit=petersen
+Das Kartenspiel bleibt in der Tasche. Noch. Man sieht die Beule.
+= The cards stay in his pocket. For now. You can see the bulge.
++paar yilmaz mit=kubin
+„Hören Sie das auch?“, fragen beide gleichzeitig.
+= “Can you hear that too?” they both ask at the same time.
++paar rosi mit=can
+Zehn Finger und zwei Daumen. Es klappert bis zur Treppe.
+= Ten fingers and two thumbs. You can hear the clatter from the stairs.
++daneben
+Sie nicken sich zu. Zweimal. Das war alles.
+= They nod to each other. Twice. That was all.
+Beide loben die Aussicht. Es ist stockdunkel.
+= They both praise the view. It is pitch dark.
+Sie sagen gleichzeitig „Ach so“ und gehen wieder.
+= They say “Oh, I see” at the same time and walk off again.
+Höflich bis in die Zehenspitzen. Aber da funkt nichts.
+= Polite right down to their toes. But there is no spark.
+Eine lange Pause. Oben auf dem Mast blinkt etwas. Zum Glück.
+= A long pause. Something is blinking at the top of the mast. Luckily.
 @ereignis funken12 wenn=raetsel:r_paare12
 # Fünfzig kleine Sterne
 = Fifty small stars
