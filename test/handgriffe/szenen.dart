@@ -1129,6 +1129,26 @@ const handyfotoSzene = <String, Object?>{
   ],
 };
 
+const hausordnungSzene = <String, Object?>{
+  'handgriff': 'hausordnung',
+  'id': 'hausordnung',
+  'titel': 'Paragrafenreiten',
+  'auftrag': 'Drei Genehmigungen, bitte.',
+  'wer': 'schneider',
+  'anfang': 'Der Stempel ist frisch.',
+  'wirkt': true,
+  'zimmer': {'himmel': 'regen', 'zug': true, 'uhr': '12:20', 'tag': 2, 'grad': 6, 'durst': true, 'tropft': true},
+  'sehen': {'fenster': 'Es regnet.', 'streifen': 'Er flattert.', 'uhr': 'Mittag.', 'kalender': 'Dienstag.'},
+  'regeln': [
+    {'nr': 4, 'text': 'Vier: Bei Nacht ist das Licht zu löschen.', 'ding': 'lampe', 'wenn': 'nacht', 'fragen': ['Ist denn Nacht?'], 'gut': 'Gut.'},
+    {'nr': 11, 'text': 'Elf: Bei Regen ist das Licht zu löschen. Es spiegelt sonst.', 'ding': 'lampe', 'wenn': 'regen', 'fragen': ['Regnet es denn?'], 'gut': 'Es regnet. Genehmigt.'},
+    {'nr': 17, 'text': 'Siebzehn: Bei Zugluft ist der Vorhang zu schließen, nur nicht am Sonntag.', 'ding': 'vorhang', 'wenn': 'zug', 'ausser': 'sonntag', 'fragen': ['Zieht es denn?', 'Und ist auch wirklich nicht Sonntag?'], 'gut': 'Genehmigt.'},
+    {'nr': 23, 'text': 'Dreiundzwanzig: Zur Mittagszeit schweigt das Radio.', 'ding': 'radio', 'wenn': 'mittag', 'fragen': ['Ist denn Mittag?'], 'gut': 'Mahlzeit.'},
+    {'nr': 30, 'text': 'Dreißig: Bei Kälte darf der Ofen brennen.', 'ding': 'ofen', 'wenn': 'kaelte', 'nebenbei': true, 'fragen': ['Ist es denn kalt?'], 'gut': 'Brr.'},
+    {'nr': 41, 'text': 'Einundvierzig: Suppe ist kein Geschenk.', 'nein': 'Haben Sie Suppe dabei?'},
+  ],
+};
+
 const haelftenSzene = <String, Object?>{
   'handgriff': 'haelften',
   'id': 'haelften',
