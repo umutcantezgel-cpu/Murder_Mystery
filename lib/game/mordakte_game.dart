@@ -2689,7 +2689,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final wetter = scene.scenario.theme.weather;
     final boden = raum?.floor ?? 'stone';
     final (farbe, menge, groesse) = switch ((aussen, boden, wetter)) {
-      (true, _, 'snow') || (_, 'snow', _) => (const Color(0xFFF2F6FA), 5, 2.4),
+      (true, _, 'snow') || (_, 'snow', _) => (const Color(0xFFF2F6FA), 4, 1.5),
       (true, _, 'rain') => (const Color(0xFFBFD0E0), 4, 1.6),
       (true, _, 'laub') => (const Color(0xFFD79A33), 3, 1.8),
       (true, 'grass', _) => (const Color(0xFF9DB07A), 2, 1.3),
@@ -2701,9 +2701,9 @@ class MordakteGame extends Game with KeyboardEvents {
     final fuss = Iso.toScreen(_px, _py).translate(seite * 2.5, 1);
     for (var i = 0; i < menge; i++) {
       _teilchen.add(_Teilchen(
-        fuss.dx + (_rnd.nextDouble() - 0.5) * 6,
-        fuss.dy + (_rnd.nextDouble() - 0.5) * 2,
-        (_rnd.nextDouble() - 0.5) * 16,
+        fuss.dx + (_rnd.nextDouble() - 0.5) * 9,
+        fuss.dy + (_rnd.nextDouble() - 0.5) * 3,
+        (_rnd.nextDouble() - 0.5) * 20,
         -4 - _rnd.nextDouble() * 8,
         0.45 + _rnd.nextDouble() * 0.35,
         groesse * (0.6 + _rnd.nextDouble() * 0.6),
@@ -2750,7 +2750,7 @@ class MordakteGame extends Game with KeyboardEvents {
         );
         c.drawCircle(o.translate(-t.r * 0.35, -t.r * 0.35), t.r * 0.25, Paint()..color = withAlpha(const Color(0xFFFFFFFF), 0.8 * a));
       } else {
-        c.drawCircle(o, t.r, Paint()..color = withAlpha(t.farbe, 0.75 * a));
+        c.drawCircle(o, t.r, Paint()..color = withAlpha(t.farbe, 0.55 * a));
       }
     }
   }
