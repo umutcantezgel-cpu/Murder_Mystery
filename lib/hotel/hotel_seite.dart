@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../alibi/teile.dart' show Tischseite;
+import '../app/router.dart';
 import '../app/wartebild.dart';
 import '../augenzeuge/tischrunde.dart' show Schritte;
 import '../bunterabend/ansagerin.dart';
@@ -337,6 +338,8 @@ class HotelSeiteState extends State<HotelSeite> with Inhaltholer<HotelSeite> {
           const SizedBox(height: 18),
           Schritte([l.hotel_runde_1, l.hotel_runde_2, l.hotel_runde_3]),
           Text(l.hotel_runde_auto, style: text.copyWith(color: f.akzentHell)),
+          const SizedBox(height: 16),
+          MKnopf(key: const ValueKey('hotel-jeder'), text: l.alibi_jeder, art: MKnopfArt.zweit, icon: Icons.phonelink_ring_rounded, onPressed: () => context.go(Routes.hotelTreffen)),
           if (_heute.isNotEmpty) ...[const SizedBox(height: 18), Nachtliste(vorrat: _v!, heute: _heute)],
           if (_imBuch > 0) const Pokalzeile(spiel: 'hotel'),
         ],
