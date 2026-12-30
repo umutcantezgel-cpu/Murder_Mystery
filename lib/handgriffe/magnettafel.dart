@@ -81,6 +81,9 @@ class _MagnettafelState extends HandgriffZustand<Magnettafel> {
   }
 
   @override
+  Object? dingBei(Offset p) => _gewaehlt != null ? _platzBei(p) : [for (var i = _spiel.zettel.length - 1; i >= 0; i--) if (_trifft(i, p) && !_spiel.haengt(i)) i].firstOrNull;
+
+  @override
   Offset get zeiger => _zeiger;
 
   LookDef _look(String feld) => widget.leute?.call(widget.szene.text(feld))?.look ?? const LookDef();
@@ -401,7 +404,7 @@ class _Maler extends CustomPainter {
       if (s.platz[i] == null && i != hand) _zettel(c, i, t, leuchtet: s.glimmt == i || z._gewaehlt == i);
     }
     if (hand != null) _zettel(c, hand, t, leuchtet: z._zieht != null);
-    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

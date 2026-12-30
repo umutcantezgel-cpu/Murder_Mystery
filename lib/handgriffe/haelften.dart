@@ -74,6 +74,9 @@ class _HaelftenState extends HandgriffZustand<Haelften> {
   }
 
   @override
+  Object? dingBei(Offset p) => _spiel.phase != Haelftenphase.legen ? null : _anDerKette(p) ? _spiel : _haelfteBei(p) ?? (_gewaehlt == null ? null : _zeileBei(p));
+
+  @override
   Offset get zeiger => _zeiger;
 
   @override
@@ -426,7 +429,7 @@ class _Maler extends CustomPainter {
       final r = p.kasten.deflate(2 * k), x = r.left - 12 * k + (r.width + 24 * k) * s.seit / 1.8;
       c.drawRect(r, Paint()..shader = ui.Gradient.linear(Offset(x - 8 * k, r.top), Offset(x + 8 * k, r.top + 6 * k), const [Color(0x00FFE9B0), Color(0x80FFF3CC), Color(0x00FFE9B0)], const [0, 0.5, 1]));
     }
-    if (z.zeigerSichtbar && !s.geschafft && z._haelt == null) maleZeiger(c, z._zeiger);
+    if (z.zeigerSichtbar && !s.geschafft && z._haelt == null) maleZeiger(c, z._zeiger, an: z.dingBei(z._zeiger) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }

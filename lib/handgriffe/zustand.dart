@@ -79,9 +79,36 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   /// Ein Bild weiter. Wahr, solange sich noch etwas bewegt.
   bool schritt(double dt) => false;
 
-  /// Das nächste Ding, an dem das Fadenkreuz einrasten darf, wenn die Pfeile bei [p] losgelassen
-  /// werden. Kleines trifft man mit Tasten sonst schwer. Von selbst rastet nichts ein.
-  Offset? raste(Offset p) => null;
+  /// Was bei [p] liegt und sich gerade anfassen lässt, sonst `null`. Darüber leuchtet das
+  /// Fadenkreuz, und wer die Pfeile knapp daneben loslässt, rückt von selbst darauf ([raste]).
+  Object? dingBei(Offset p) => null;
+
+  /// Wohin das Fadenkreuz von [p] aus rücken darf: auf die Mitte des nächsten Dings nach vorn
+  /// oder zur Seite. Kleines trifft man mit Tasten sonst schwer.
+  Offset? raste(Offset p) {
+    if (dingBei(p) != null) return null;
+    for (var r = 1.0; r <= 6; r += 1) {
+      for (var i = 0; i < 16; i++) {
+        final q = p + Offset.fromDirection(i * math.pi / 8, r);
+        if ((q.dx - p.dx) * _weg.dx + (q.dy - p.dy) * _weg.dy < -0.25 * r) continue;
+        final ding = dingBei(q);
+        if (ding == null) continue;
+        // Die Mitte dessen, was davon hier in der Nähe liegt.
+        var summe = Offset.zero, n = 0;
+        for (var x = -4.0; x <= 4; x += 1) {
+          for (var y = -4.0; y <= 4; y += 1) {
+            final o = q + Offset(x, y);
+            if (dingBei(o) != ding) continue;
+            summe += o;
+            n++;
+          }
+        }
+        final m = n == 0 ? q : summe / n.toDouble();
+        return dingBei(m) == ding ? m : q;
+      }
+    }
+    return null;
+  }
 
   /// Weitere Tasten der Szene.
   bool taste(KeyEvent e) => false;

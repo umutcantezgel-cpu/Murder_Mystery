@@ -80,7 +80,9 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
       _ => plaetze.values.last,
     };
     _buehne = TathergangBuehne(widget.daten, plaetze: plaetze, tuer: stelle('tuer'), tag: widget.szene['licht'] == 'tag', ohne: {...widget.szene.worte('ohne')});
-    _game = MordakteGame(session: _buehne)..umgebung = SzenenUmgebung.nacht;
+    _game = MordakteGame(session: _buehne)
+      ..umgebung = SzenenUmgebung.nacht
+      ..darfLeihen = true;
     for (final id in _spiel.figuren) {
       final f = widget.daten.kanon.figur(id);
       if (f == null) continue;
@@ -208,7 +210,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
   void lasse(Offset p, {required bool kurz}) {
     final f = _zug;
     _zug = null;
-    if (_spielt) return;
+    if (_spielt || _zu) return;
     final ziel = _platzBei(p * einheit);
     if (kurz) {
       // Angetippt: die gewählte Figur hierher, oder die stehende wählen.
@@ -243,10 +245,13 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
     return bester;
   }
 
+  /// Der Vorhang ist noch zu: Was man jetzt drückt, sähe man nicht.
+  bool get _zu => Schonung.an && !_game.bereit.value;
+
   bool _tastatur(KeyEvent e) {
     final k = e.logicalKey, pfeil = handgriffPfeile.contains(k);
     if (!pfeil && !handgriffDruck.contains(k)) return verarbeiteTaste(e);
-    if (_spielt || e is KeyUpEvent || (!pfeil && e is! KeyDownEvent)) return true;
+    if (_spielt || _zu || e is KeyUpEvent || (!pfeil && e is! KeyDownEvent)) return true;
     final d = switch (k) {
       LogicalKeyboardKey.arrowLeft => const Offset(-1, 0),
       LogicalKeyboardKey.arrowRight => const Offset(1, 0),

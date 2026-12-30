@@ -52,6 +52,9 @@ class _ChemieState extends HandgriffZustand<Chemie> {
   }
 
   @override
+  Object? dingBei(Offset p) => _bei(p);
+
+  @override
   Offset get zeiger => _maus;
 
   @override
@@ -372,7 +375,7 @@ class _Maler extends CustomPainter {
     Labor.vorn(c, p, spiel, z._lage);
     c.restore();
     if (spiel.jetzt case final s? when spiel.gezeigt && z._lage.hand == null) maleTippRing(c, p.weg(z._lage.ort[s.was.ding]!), t, r: 8 * p.m);
-    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._maus);
+    if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._maus, an: z.dingBei(z._maus) != null);
     maleEffekte(c, z.effekte, t);
     c.restore();
   }
