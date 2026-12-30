@@ -206,7 +206,7 @@ void main() {
     String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
     final state = await starte(tester);
     expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['zartbitter', 'nacht', 'strasse']));
-    expect(find.text('24 Nächte zum Schleichen, allein'), findsOneWidget);
+    expect(find.text('27 Nächte zum Schleichen, allein'), findsOneWidget);
     await tester.tap(find.text('Hineinschleichen'));
     await warten(tester);
     expect(pfad(), Routes.einsatzVon(naechte[0]));
@@ -215,7 +215,7 @@ void main() {
 
     DetekteiSeite.zuletzt = 'nacht';
     final mitten = await starte(tester, vorher: (m) => m.bucheEinsatz(naechte.first, sterne: 3, sekunden: 100, gesehen: false));
-    expect(find.text('2 von 72 Sternen'), findsOneWidget);
+    expect(find.text('2 von 81 Sternen'), findsOneWidget);
     await tester.tap(find.text('Hineinschleichen'));
     await warten(tester);
     expect(pfad(), Routes.einsatzVon(naechte[1]));
