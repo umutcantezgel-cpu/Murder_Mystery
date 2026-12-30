@@ -25741,4 +25741,28 @@ class LDe extends L {
 
   @override
   String get ankunft_g20_weiter => 'Weiterfahren';
+
+  @override
+  String get ankunft_g21_herbst => 'Auf Herbst umräumen';
+
+  @override
+  String get ankunft_g21_lauschen => 'Mithören';
+
+  @override
+  String get ankunft_g21_blaettern => 'Hefte durchsehen';
+
+  @override
+  String get ankunft_g21_hihi => 'hihi';
+
+  @override
+  String get ankunft_g21_fragen => 'Nach der Schule fragen';
+
+  @override
+  String get ankunft_g21_schneiden => 'Kuchen schneiden';
+
+  @override
+  String get ankunft_g21_hinein => 'Durchs Schultor';
+
+  @override
+  String get ankunft_g21_schule => 'Schule am Lindenwall';
 }

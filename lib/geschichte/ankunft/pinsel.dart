@@ -86,22 +86,22 @@ Size schreibe(Canvas c, String text, Offset mitte, {required double gross, requi
 }
 
 /// Eine Sprechblase mit der Spitze in [spitze]; [auf] 0 bis 1 lässt sie aufspringen.
-void blase(Canvas c, Offset spitze, String text, double auf, {double gross = 3.4, bool links = false}) {
+void blase(Canvas c, Offset spitze, String text, double auf, {double gross = 3.4, bool links = false, bool drunter = false}) {
   if (auf <= 0) return;
-  final w = Curves.easeOutBack.transform(auf.clamp(0.0, 1.0)), seite = links ? -1.0 : 1.0;
+  final w = Curves.easeOutBack.transform(auf.clamp(0.0, 1.0)), seite = links ? -1.0 : 1.0, hin = drunter ? 4.6 : -4.6;
   c
     ..save()
     ..translate(spitze.dx, spitze.dy)
     ..scale(w);
   final p = TextPainter(text: TextSpan(text: text, style: const TextStyle(fontFamily: MSchriftFamilie.erzaehlung).copyWith(fontSize: gross * 12)), textDirection: TextDirection.ltr)..layout();
-  final b = p.width / 12 + 5, h = p.height / 12 + 2.6, r = Rect.fromLTWH(links ? -b - 1 : 1, -h - 4, b, h);
+  final b = p.width / 12 + 5, h = p.height / 12 + 2.6, r = Rect.fromLTWH(links ? -b - 1 : 1, drunter ? 4 : -h - 4, b, h);
   c
     ..drawPath(
       Path()
         ..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(2.2)))
         ..moveTo(0, 0)
-        ..lineTo(seite * 4, -4.6)
-        ..lineTo(seite * 7.5, -4.6)
+        ..lineTo(seite * 4, hin)
+        ..lineTo(seite * 7.5, hin)
         ..close(),
       Paint()..color = const Color(0xFFF7F0DF),
     )

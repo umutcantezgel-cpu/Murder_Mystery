@@ -16418,5 +16418,13 @@
   "ankunft_g20_schild": "Schild gerade rücken",
   "ankunft_g20_nichts": "Nicht arbeiten",
   "ankunft_g20_wunsch": "Sich etwas wünschen",
-  "ankunft_g20_weiter": "Weiterfahren"
+  "ankunft_g20_weiter": "Weiterfahren",
+  "ankunft_g21_herbst": "Auf Herbst umräumen",
+  "ankunft_g21_lauschen": "Mithören",
+  "ankunft_g21_blaettern": "Hefte durchsehen",
+  "ankunft_g21_hihi": "hihi",
+  "ankunft_g21_fragen": "Nach der Schule fragen",
+  "ankunft_g21_schneiden": "Kuchen schneiden",
+  "ankunft_g21_hinein": "Durchs Schultor",
+  "ankunft_g21_schule": "Schule am Lindenwall"
 }

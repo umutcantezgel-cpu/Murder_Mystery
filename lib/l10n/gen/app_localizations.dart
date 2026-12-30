@@ -41293,6 +41293,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Weiterfahren'**
   String get ankunft_g20_weiter;
+
+  /// No description provided for @ankunft_g21_herbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Herbst umräumen'**
+  String get ankunft_g21_herbst;
+
+  /// No description provided for @ankunft_g21_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mithören'**
+  String get ankunft_g21_lauschen;
+
+  /// No description provided for @ankunft_g21_blaettern.
+  ///
+  /// In de, this message translates to:
+  /// **'Hefte durchsehen'**
+  String get ankunft_g21_blaettern;
+
+  /// No description provided for @ankunft_g21_hihi.
+  ///
+  /// In de, this message translates to:
+  /// **'hihi'**
+  String get ankunft_g21_hihi;
+
+  /// No description provided for @ankunft_g21_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der Schule fragen'**
+  String get ankunft_g21_fragen;
+
+  /// No description provided for @ankunft_g21_schneiden.
+  ///
+  /// In de, this message translates to:
+  /// **'Kuchen schneiden'**
+  String get ankunft_g21_schneiden;
+
+  /// No description provided for @ankunft_g21_hinein.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchs Schultor'**
+  String get ankunft_g21_hinein;
+
+  /// No description provided for @ankunft_g21_schule.
+  ///
+  /// In de, this message translates to:
+  /// **'Schule am Lindenwall'**
+  String get ankunft_g21_schule;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

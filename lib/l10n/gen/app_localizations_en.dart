@@ -25663,4 +25663,28 @@ class LEn extends L {
 
   @override
   String get ankunft_g20_weiter => 'Sail on';
+
+  @override
+  String get ankunft_g21_herbst => 'Make room for autumn';
+
+  @override
+  String get ankunft_g21_lauschen => 'Listen in';
+
+  @override
+  String get ankunft_g21_blaettern => 'Go through the papers';
+
+  @override
+  String get ankunft_g21_hihi => 'hee hee';
+
+  @override
+  String get ankunft_g21_fragen => 'Ask about school';
+
+  @override
+  String get ankunft_g21_schneiden => 'Cut the cake';
+
+  @override
+  String get ankunft_g21_hinein => 'Through the school gate';
+
+  @override
+  String get ankunft_g21_schule => 'Lindenwall School';
 }
