@@ -27647,4 +27647,88 @@ class LDe extends L {
 
   @override
   String get ankunft_bp9_nachlesen => 'Nachlesen';
+
+  @override
+  String get ankunft_sk2_blinzeln => 'Blinzeln';
+
+  @override
+  String get ankunft_sk2_erinnern => 'Erinnern';
+
+  @override
+  String get ankunft_sk2_schimpfen => 'Ausschimpfen lassen';
+
+  @override
+  String get ankunft_sk2_reinhoeren => 'Reinhören';
+
+  @override
+  String get ankunft_sk3_tee => 'Tee verteilen';
+
+  @override
+  String get ankunft_sk3_vorbei => 'Vorbeischauen';
+
+  @override
+  String get ankunft_sk3_hinsehen => 'Zurücklächeln';
+
+  @override
+  String get ankunft_sk4_loeffeln => 'Löffeln';
+
+  @override
+  String get ankunft_sk4_anbieten => 'Löffel anbieten';
+
+  @override
+  String get ankunft_sk4_kamin => 'Zum Kamin gehen';
+
+  @override
+  String get ankunft_sk5_haube => 'Haube heben';
+
+  @override
+  String get ankunft_sk5_stuhl => 'Stühle rücken';
+
+  @override
+  String get ankunft_sk5_aushalten => 'Stille aushalten';
+
+  @override
+  String get ankunft_sk6_ansehen => 'Genau hinsehen';
+
+  @override
+  String get ankunft_sk6_riechen => 'Daran riechen';
+
+  @override
+  String get ankunft_sk6_mitgehen => 'Mitgehen';
+
+  @override
+  String get ankunft_sk6_nicken => 'Nicken';
+
+  @override
+  String get ankunft_sk7_gaehnen => 'Gähnen';
+
+  @override
+  String get ankunft_sk7_winken => 'Winken';
+
+  @override
+  String get ankunft_sk7_lauschen => 'Lauschen';
+
+  @override
+  String get ankunft_sk8_zuhoeren => 'Zuhören';
+
+  @override
+  String get ankunft_sk8_bericht => 'Bericht herausziehen';
+
+  @override
+  String get ankunft_sk8_anlegen => 'Andere Hälfte anlegen';
+
+  @override
+  String get ankunft_sk8_rand => 'Rand entlangfahren';
+
+  @override
+  String get ankunft_sk9_durchatmen => 'Durchatmen';
+
+  @override
+  String get ankunft_sk9_mitlesen => 'Mitlesen';
+
+  @override
+  String get ankunft_sk9_naeher => 'Näher treten';
+
+  @override
+  String get ankunft_sk9_nehmen => 'Handy nehmen';
 }

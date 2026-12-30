@@ -25,7 +25,7 @@ class AnkunftBisNeun extends Ankunftsbild {
     Augenblick(zeile: 0, nach: 2, tat: Tat.tippen((l) => l.ankunft_bp9_gruessen, Icons.waving_hand_outlined, mal: 2, ab: 1.4, pause: 1, klang: (n) => Klang.instanz.spiele(n == 1 ? 'regung_stoff' : 'vogel_entwischt', varianten: n == 1 ? 2 : 1, laut: 0.4))),
     Augenblick(zeile: 1, nach: 1.8, schnitt: true, tat: Tat.halten((l) => l.ankunft_bp9_zusehen, Icons.visibility_outlined, dauer: 4.8, ab: 0.8, klang: (n) {
       if (n == 1) Klang.instanz.spiele('ankunft_bruecke', varianten: 1, laut: 0.6);
-      if (n % 6 == 4) Klang.instanz.spiele('kette', varianten: 2, laut: 0.35);
+      if (n % 6 == 4) Klang.instanz.spiele('butler_kette', varianten: 1, laut: 0.35);
     })),
     Augenblick(zeile: 2, nach: 2.8, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp9_nachlesen, Icons.menu_book_rounded, mal: 3, ab: 1.2, pause: 0.9, klang: (_) => Klang.instanz.spiele('hand_blatt', varianten: 3, laut: 0.45))),
   ];

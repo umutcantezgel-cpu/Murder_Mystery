@@ -44401,6 +44401,174 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nachlesen'**
   String get ankunft_bp9_nachlesen;
+
+  /// No description provided for @ankunft_sk2_blinzeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Blinzeln'**
+  String get ankunft_sk2_blinzeln;
+
+  /// No description provided for @ankunft_sk2_erinnern.
+  ///
+  /// In de, this message translates to:
+  /// **'Erinnern'**
+  String get ankunft_sk2_erinnern;
+
+  /// No description provided for @ankunft_sk2_schimpfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausschimpfen lassen'**
+  String get ankunft_sk2_schimpfen;
+
+  /// No description provided for @ankunft_sk2_reinhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Reinhören'**
+  String get ankunft_sk2_reinhoeren;
+
+  /// No description provided for @ankunft_sk3_tee.
+  ///
+  /// In de, this message translates to:
+  /// **'Tee verteilen'**
+  String get ankunft_sk3_tee;
+
+  /// No description provided for @ankunft_sk3_vorbei.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbeischauen'**
+  String get ankunft_sk3_vorbei;
+
+  /// No description provided for @ankunft_sk3_hinsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurücklächeln'**
+  String get ankunft_sk3_hinsehen;
+
+  /// No description provided for @ankunft_sk4_loeffeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Löffeln'**
+  String get ankunft_sk4_loeffeln;
+
+  /// No description provided for @ankunft_sk4_anbieten.
+  ///
+  /// In de, this message translates to:
+  /// **'Löffel anbieten'**
+  String get ankunft_sk4_anbieten;
+
+  /// No description provided for @ankunft_sk4_kamin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Kamin gehen'**
+  String get ankunft_sk4_kamin;
+
+  /// No description provided for @ankunft_sk5_haube.
+  ///
+  /// In de, this message translates to:
+  /// **'Haube heben'**
+  String get ankunft_sk5_haube;
+
+  /// No description provided for @ankunft_sk5_stuhl.
+  ///
+  /// In de, this message translates to:
+  /// **'Stühle rücken'**
+  String get ankunft_sk5_stuhl;
+
+  /// No description provided for @ankunft_sk5_aushalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Stille aushalten'**
+  String get ankunft_sk5_aushalten;
+
+  /// No description provided for @ankunft_sk6_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau hinsehen'**
+  String get ankunft_sk6_ansehen;
+
+  /// No description provided for @ankunft_sk6_riechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran riechen'**
+  String get ankunft_sk6_riechen;
+
+  /// No description provided for @ankunft_sk6_mitgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitgehen'**
+  String get ankunft_sk6_mitgehen;
+
+  /// No description provided for @ankunft_sk6_nicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicken'**
+  String get ankunft_sk6_nicken;
+
+  /// No description provided for @ankunft_sk7_gaehnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gähnen'**
+  String get ankunft_sk7_gaehnen;
+
+  /// No description provided for @ankunft_sk7_winken.
+  ///
+  /// In de, this message translates to:
+  /// **'Winken'**
+  String get ankunft_sk7_winken;
+
+  /// No description provided for @ankunft_sk7_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get ankunft_sk7_lauschen;
+
+  /// No description provided for @ankunft_sk8_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get ankunft_sk8_zuhoeren;
+
+  /// No description provided for @ankunft_sk8_bericht.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht herausziehen'**
+  String get ankunft_sk8_bericht;
+
+  /// No description provided for @ankunft_sk8_anlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Hälfte anlegen'**
+  String get ankunft_sk8_anlegen;
+
+  /// No description provided for @ankunft_sk8_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Rand entlangfahren'**
+  String get ankunft_sk8_rand;
+
+  /// No description provided for @ankunft_sk9_durchatmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchatmen'**
+  String get ankunft_sk9_durchatmen;
+
+  /// No description provided for @ankunft_sk9_mitlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitlesen'**
+  String get ankunft_sk9_mitlesen;
+
+  /// No description provided for @ankunft_sk9_naeher.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher treten'**
+  String get ankunft_sk9_naeher;
+
+  /// No description provided for @ankunft_sk9_nehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Handy nehmen'**
+  String get ankunft_sk9_nehmen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

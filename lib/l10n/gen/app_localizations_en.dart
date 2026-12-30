@@ -27570,4 +27570,88 @@ class LEn extends L {
 
   @override
   String get ankunft_bp9_nachlesen => 'Read them again';
+
+  @override
+  String get ankunft_sk2_blinzeln => 'Blink';
+
+  @override
+  String get ankunft_sk2_erinnern => 'Remember';
+
+  @override
+  String get ankunft_sk2_schimpfen => 'Let the grumbling out';
+
+  @override
+  String get ankunft_sk2_reinhoeren => 'Listen in';
+
+  @override
+  String get ankunft_sk3_tee => 'Hand out tea';
+
+  @override
+  String get ankunft_sk3_vorbei => 'Look past her';
+
+  @override
+  String get ankunft_sk3_hinsehen => 'Smile back';
+
+  @override
+  String get ankunft_sk4_loeffeln => 'Eat your soup';
+
+  @override
+  String get ankunft_sk4_anbieten => 'Offer a spoonful';
+
+  @override
+  String get ankunft_sk4_kamin => 'Walk to the fire';
+
+  @override
+  String get ankunft_sk5_haube => 'Lift the lid';
+
+  @override
+  String get ankunft_sk5_stuhl => 'Move the chairs';
+
+  @override
+  String get ankunft_sk5_aushalten => 'Bear the silence';
+
+  @override
+  String get ankunft_sk6_ansehen => 'Look closely';
+
+  @override
+  String get ankunft_sk6_riechen => 'Smell it';
+
+  @override
+  String get ankunft_sk6_mitgehen => 'Walk with him';
+
+  @override
+  String get ankunft_sk6_nicken => 'Nod';
+
+  @override
+  String get ankunft_sk7_gaehnen => 'Yawn';
+
+  @override
+  String get ankunft_sk7_winken => 'Wave';
+
+  @override
+  String get ankunft_sk7_lauschen => 'Listen';
+
+  @override
+  String get ankunft_sk8_zuhoeren => 'Listen';
+
+  @override
+  String get ankunft_sk8_bericht => 'Pull out the report';
+
+  @override
+  String get ankunft_sk8_anlegen => 'Add the other half';
+
+  @override
+  String get ankunft_sk8_rand => 'Trace the edge';
+
+  @override
+  String get ankunft_sk9_durchatmen => 'Take a breath';
+
+  @override
+  String get ankunft_sk9_mitlesen => 'Read along';
+
+  @override
+  String get ankunft_sk9_naeher => 'Step closer';
+
+  @override
+  String get ankunft_sk9_nehmen => 'Take the phone';
 }

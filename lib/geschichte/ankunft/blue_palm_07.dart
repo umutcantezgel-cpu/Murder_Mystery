@@ -24,7 +24,7 @@ class AnkunftBeifahrer extends Ankunftsbild {
 
   @override
   late final List<Augenblick> ablauf = [
-    Augenblick(zeile: 0, nach: 2, klang: () => Klang.instanz.spiele('ding_schrank', varianten: 1, laut: 0.4, nach: const Duration(milliseconds: 1700)), tat: Tat.ziehen((l) => l.ankunft_bp7_reichen, Icons.coffee_outlined, dauer: 1.8, weg: 0.5, ab: 3, klang: (n) {
+    Augenblick(zeile: 0, nach: 2, klang: () => Klang.instanz.spiele('tuer', varianten: 1, laut: 0.4, nach: const Duration(milliseconds: 1700)), tat: Tat.ziehen((l) => l.ankunft_bp7_reichen, Icons.coffee_outlined, dauer: 1.8, weg: 0.5, ab: 3, klang: (n) {
       if (n == 20) Klang.instanz.spiele('ding_tasse', varianten: 2, laut: 0.5);
     })),
     Augenblick(zeile: 1, nach: 2, schnitt: true, tat: Tat.tippen((l) => l.ankunft_bp7_wischen, Icons.water_drop_outlined, mal: 3, ab: 1, pause: 1, klang: (_) => Klang.instanz.spiele('hand_streichen', varianten: 2, laut: 0.5))),
