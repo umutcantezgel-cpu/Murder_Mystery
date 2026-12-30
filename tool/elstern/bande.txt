@@ -1,0 +1,124 @@
+# Die Elstern. Reihenfolge nie ändern, der Spielstand merkt sich Nummern. Neue Leute hinten anfügen.
+#
+# == Deutsch | Englisch | m oder w | haar kopf merkmal gepaeck marotte proviant
+# Zeile eins und zwei: ein Satz für die Kartei. Zeile drei und vier: das Geständnis, wenn man sie zum ersten Mal erwischt.
+#
+# haar: schwarz rot blond grau. kopf: bar melone baske schieber. merkmal: brille rschal gschal pflaster.
+# gepaeck: kaefig geige hutsch schirm. marotte: pfeift treppen strickt tauben. proviant: lakritz gurken minze kaese.
+# Je zwei Leute unterscheiden sich in mindestens vier Merkmalen, bauen.py rechnet nach.
+
+== Ottokar Leis | Otto Softly | m | schwarz melone rschal hutsch pfeift minze
+Leis pfeift bei der Arbeit, deshalb hat ihn noch nie jemand schleichen gehört.
+Softly whistles at work, which is why nobody has ever heard him sneak.
+Eine Hutschachtel ist der beste Koffer der Welt. Niemand fragt, was darin ist, alle sagen nur: Vorsicht, ein Hut! Ich wollte das Stück nicht für mich. Es soll irgendwo hängen, wo es wirklich fehlt.
+A hatbox is the best suitcase in the world. Nobody asks what is inside, they only say: careful, a hat! I did not want the thing for myself. It is meant to hang somewhere it is truly missed.
+== Kunigunde Rast | Winifred Rest | w | grau schieber brille schirm tauben kaese
+Rast bespricht jeden Plan mit den Tauben am Gleis und hält sich an ihren Rat.
+Rest discusses every plan with the pigeons on the platform and follows their advice.
+Die Tauben haben gesagt, es geht gut. Die Tauben sagen das immer. Wissen Sie, wo ich herkomme, gibt es keine. Tauben kommen nur dorthin, wo jemand auf einer Bank sitzt und ein Brot auspackt.
+The pigeons said it would be fine. The pigeons always say that. You know, where I come from there are none. Pigeons only go where someone is sitting on a bench, unwrapping a sandwich.
+== Fridolin Kerbel | Fergus Chervil | m | blond baske brille geige treppen minze
+Kerbel zählt jede Treppe und schreibt die Zahl innen in seinen Geigenkasten.
+Chervil counts every staircase and writes the number inside his violin case.
+In dem Kasten war noch nie eine Geige. Da stehen Treppen drin, dreihundertzwölf bisher. Ich brauche eine schöne Zahl für einen Bahnhof. Elf Stufen, habe ich beschlossen. Elf kann jeder steigen, der sich freut.
+There has never been a violin in that case. It is full of stairs, three hundred and twelve so far. I need a good number for a station. Eleven steps, I have decided. Anyone who is happy can climb eleven.
+== Berthilde Mohn | Bertha Poppy | w | grau baske brille kaefig pfeift lakritz
+Mohn trägt einen leeren Vogelkäfig und sagt, der Vogel sei nur kurz draußen.
+Poppy carries an empty birdcage and says the bird has just popped out.
+Der Käfig ist leer, weil ich ihn aufgemacht habe, vor vielen Jahren. Seitdem fährt er mit, falls der Vogel es sich anders überlegt. Man muss Türen offen lassen. Das gilt auch für Züge.
+The cage is empty because I opened it, many years ago. I have carried it ever since in case the bird changes its mind. One must leave doors open. That goes for trains as well.
+== Jaromir Flink | Jasper Quick | m | rot bar gschal schirm pfeift gurken
+Flink ist der Schnellste der Bande und kommt trotzdem überall zu spät.
+Quick is the fastest of the gang and still late for everything.
+Ich bin mein Leben lang gerannt, immer zum Bahnhof, neun Kilometer über die Felder. Zu Hause hielt ja keiner. Wer so aufwächst, der wird schnell. Aber pünktlich wird man davon nicht.
+I have been running all my life, always to the station, nine kilometres across the fields. No train ever stopped at home, you see. Grow up like that and you get fast. It does not make you punctual.
+== Leopoldine Saum | Leonora Hem | w | grau bar pflaster kaefig treppen gurken
+Saum hat sich an der Freiheitsstatue die Nase gestoßen, sagt sie, und trägt das Pflaster mit Stolz.
+Hem says she bumped her nose on the Statue of Liberty and wears the plaster with pride.
+Das Pflaster ist von einer Glastür. Ich hatte beide Hände voll und niemand hat mir aufgehalten. Bei uns zu Hause hält man auf. Wir haben nur nichts, was man aufhalten könnte.
+The plaster is from a glass door. I had both hands full and nobody held it for me. Where I come from we hold doors open. We just have nothing to hold open.
+== Rosalie Zwicker | Rosalind Pinch | w | rot melone gschal geige strickt minze
+Zwicker strickt während der Flucht, ihr gelber Schal ist inzwischen elf Meter lang.
+Pinch knits while on the run, and her yellow scarf is eleven metres long by now.
+Jede Reihe ist ein Kilometer. Wenn der Schal bis nach Hause reicht, höre ich auf, habe ich gesagt. Er reicht schon zweimal hin. Aber es ist immer noch niemand da, der ihn am anderen Ende hält.
+Every row is a kilometre. When the scarf reaches home I shall stop, I said. It already reaches there twice. But there is still nobody to hold the other end.
+== Knut Bohle | Knut Plank | m | blond schieber pflaster schirm strickt lakritz
+Bohle trägt alles allein, auch Bänke, und strickt sich dazu passende Handschuhe.
+Plank carries everything by himself, benches included, and knits gloves to match.
+Eine Bank ist nicht schwer. Schwer ist ein Ort, an dem man nirgends sitzen kann. Da stehen die alten Leute und tun so, als wollten sie gerade gehen. Das trage ich seit meiner Kindheit mit mir herum.
+A bench is not heavy. What is heavy is a place where there is nowhere to sit. The old folk stand about and pretend they were just leaving. I have been carrying that since I was a child.
+== Isolde Funk | Isolde Spark | w | rot bar pflaster hutsch tauben minze
+Funk schickt der Bande Nachrichten mit Tauben, und sie kommen immer falsch an.
+Spark sends the gang messages by pigeon, and they always arrive wrong.
+Die Taube sollte nach Paris, sie ist nach Porto geflogen. So kommt es, dass wir zwei Mal denselben Teppich haben. Es war gut gemeint. Schreiben Sie das bitte hinein, es war alles gut gemeint.
+The pigeon was meant for Paris and flew to Porto. That is how we came to have two of the same carpet. It was well meant. Please write that down, it was all well meant.
+== Balthasar Kiel | Barnaby Keel | m | rot melone rschal kaefig tauben gurken
+Kiel hat eine Taube im Käfig, die Direktor heißt und sich auch so benimmt.
+Keel keeps a pigeon in his cage called Director, who behaves accordingly.
+Direktor hat mich verraten, stimmt es? Er hat immer schon mit der Obrigkeit geliebäugelt. Bitte geben Sie ihm sein Futter um sechs. Und sagen Sie nicht Taube zu ihm, das kränkt ihn.
+Director gave me away, did he not? He always had a soft spot for the authorities. Please feed him at six. And do not call him a pigeon, it hurts his feelings.
+== Dorothea Vogt | Dorothy Ward | w | schwarz melone pflaster geige treppen kaese
+Vogt war früher Bahnbeamtin und stiehlt nur mit Durchschlag.
+Ward used to be a railway clerk and only steals in duplicate.
+Ich habe ordnungsgemäß einen Antrag gestellt. Auf einen Halt. Sieben Jahre lang, mit Durchschlag. Man schrieb zurück, für einen Bahnhof fehle alles Nötige. Also haben wir eine Liste gemacht, was nötig ist.
+I filed a proper application. For a stop. For seven years, in duplicate. They wrote back that everything needed for a station was lacking. So we made a list of what is needed.
+== Melchior Tau | Milo Dew | m | blond bar brille hutsch strickt gurken
+Tau ist so höflich, dass er am Tatort eine Entschuldigung und ein Paar Socken hinterlässt.
+Dew is so polite that he leaves an apology and a pair of socks at the scene.
+Haben die Socken gepasst? Ich schätze die Größe immer nach dem Türrahmen. Man kann den Leuten doch nicht einfach etwas wegnehmen, da muss etwas dafür da sein. Etwas Warmes am besten.
+Did the socks fit? I always guess the size from the door frame. You cannot just take something from people, there has to be something in its place. Something warm, ideally.
+== Severin Block | Sidney Block | m | schwarz schieber brille kaefig strickt minze
+Block spricht wenig, und wenn er etwas sagt, dann ist es eine Abfahrtszeit.
+Block says little, and when he does speak it is a departure time.
+Zwölf Uhr zwei. Mehr sage ich nicht. Zwölf Uhr zwei, jeden Tag, seit ich denken kann. Da fährt er durch. Man hört ihn, dann sieht man ihn, dann ist er vorbei. Zwölf Uhr zwei.
+Two minutes past twelve. That is all I will say. Two minutes past twelve, every day, as long as I can remember. That is when it goes through. You hear it, then you see it, then it is gone. Two minutes past twelve.
+== Walpurga Nest | Wilma Nest | w | grau baske rschal geige strickt gurken
+Nest kocht für die ganze Bande und wird deshalb immer zuerst vermisst.
+Nest cooks for the whole gang and is therefore always the first to be missed.
+Wenn Sie mich hierbehalten, essen die anderen heute Abend kalt. Das wollen Sie nicht auf dem Gewissen haben. Wir sind vierundzwanzig am Tisch, seit dem Sommer. Früher waren wir vier.
+If you keep me here, the others will eat cold tonight. You do not want that on your conscience. We are twenty-four at the table since summer. We used to be four.
+== Ambros Wendel | Ambrose Wendell | m | blond baske gschal hutsch tauben lakritz
+Wendel kann jede Stimme nachmachen und hat sich damit schon selbst weggeschickt.
+Wendell can imitate any voice and has sent himself away with it before now.
+Achtung an Gleis eins. Hören Sie? Das bin ich. Das kann ich seit meinem fünften Jahr. Wir haben als Kinder Bahnhof gespielt, weil keiner da war. Ich war die Ansage. Meine Schwester war der Zug.
+Attention on platform one. Hear that? That is me. I have been able to do it since I was five. We used to play stations as children because we did not have one. I was the announcement. My sister was the train.
+== Ludmilla Kreuz | Lucinda Cross | w | rot baske rschal hutsch treppen kaese
+Kreuz hat die Karte Europas im Kopf, nur links und rechts verwechselt sie.
+Cross has the map of Europe in her head but mixes up left and right.
+Ich war der Zug, als wir klein waren. Fragen Sie Ambros. Ich bin durch den ganzen Ort gelaufen und habe gezischt, und die Alten haben die Hüte gezogen. Seitdem will ich, dass sie es einmal für einen richtigen tun.
+I was the train when we were small. Ask Ambrose. I ran through the whole village hissing, and the old folk raised their hats. Ever since then I have wanted them to do it just once for a real one.
+== Theobald Krume | Theo Crumb | m | schwarz bar rschal schirm strickt kaese
+Krume hinterlässt überall Käsebrotkrümel und hält sich trotzdem für unsichtbar.
+Crumb leaves cheese sandwich crumbs everywhere and still thinks he is invisible.
+Krümel? Welche Krümel? Ach, die. Meine Mutter hat mir für jede Reise ein Brot gemacht. Man geht nicht hungrig von zu Hause weg, sagt sie. Man kommt nur sehr schwer wieder hin.
+Crumbs? What crumbs? Oh, those. My mother makes me a sandwich for every journey. Nobody leaves home hungry, she says. It is only very hard to get back there.
+== Hedwig Hall | Hester Hall | w | grau schieber pflaster geige pfeift minze
+Hall sammelt Geräusche und kann am Klang erkennen, wie hoch eine Decke ist.
+Hall collects sounds and can tell the height of a ceiling by ear.
+Pfeifen Sie einmal. Hören Sie, wie es zurückkommt? Ein Ort ohne Echo ist wie ein Gespräch, bei dem keiner antwortet. Bei uns ist es sehr still. Schön still. Aber eben auch sehr.
+Whistle for me. Hear how it comes back? A place without an echo is like a conversation where nobody answers. It is very quiet at home. Beautifully quiet. But also, you know, very.
+== Casimir Rauch | Caspar Smoke | m | rot schieber gschal kaefig treppen lakritz
+Rauch fährt am liebsten auf der Lokomotive mit und riecht drei Tage danach.
+Smoke likes best to ride on the engine and smells of it for three days.
+Ich war Heizer. Achtzehn Jahre auf der Strecke, jeden Tag an unserem Ort vorbei. Ich habe gepfiffen, und meine Frau hat mit dem Tischtuch gewinkt. Anhalten durfte ich nicht. Es stand nicht im Plan.
+I was a fireman. Eighteen years on that line, past our village every day. I blew the whistle and my wife waved the tablecloth. I was not allowed to stop. It was not in the timetable.
+== Eleonore Trift | Eleanor Drift | w | schwarz baske pflaster schirm tauben gurken
+Trift verliert ständig ihren Schirm und findet immer einen besseren.
+Drift keeps losing her umbrella and always finds a better one.
+Alle Schirme auf der Welt gehören allen, sie wissen es nur nicht. Aber ein Schirmständer, der gehört an einen bestimmten Ort. An eine Tür, durch die jemand nass hereinkommt und sagt: So, da bin ich.
+All the umbrellas in the world belong to everyone, they just do not know it. But an umbrella stand belongs in one particular place. By a door where someone comes in wet and says: well, here I am.
+== Philippine Glas | Philippa Glass | w | grau melone rschal schirm treppen lakritz
+Glas war einmal Schaffnerin und verlangt noch heute von Fremden die Fahrkarte.
+Glass was once a conductor and still asks strangers for their ticket.
+Die Fahrkarte, bitte. Ach so, Sie sind das. Vierzig Dienstjahre, junger Mensch. Ich habe jeden Halt ausgerufen, den es gibt. Und bei Kilometer hundertdreizehn habe ich jedes Mal Luft geholt und dann doch nichts gesagt.
+Tickets, please. Oh, it is you. Forty years of service, young person. I called out every stop there is. And at kilometre one hundred and thirteen I drew breath every single time, and then said nothing after all.
+== Hieronymus Falz | Jerome Fold | m | blond melone gschal kaefig pfeift kaese
+Falz faltet jeden Fahrschein zu einem Vogel und verrät sich damit überall.
+Fold folds every ticket into a bird and so gives himself away everywhere.
+Das ist eine Elster, sehen Sie, mit dem Schwanz so. Kein Kranich. Elstern nehmen nichts, was sie nicht brauchen, das ist ein Gerücht. Sie bauen nur sehr gründliche Nester. Mit Dach.
+That is a magpie, look, with the tail like so. Not a crane. Magpies take nothing they do not need, that is only a rumour. They just build very thorough nests. With a roof.
+== Aurelia Halt | Aurelia Halt | w | schwarz bar brille geige tauben lakritz
+Halt plant jeden Zug und hat noch nie jemandem erzählt, wohin die Reise geht.
+Halt plans every move and has never told anyone where the journey ends.
+Sie sind gut. Wirklich. Darf ich Ihnen etwas zeigen? Schlagen Sie Ihr Kursbuch auf, Seite hundertdreizehn. Fehlt, nicht wahr? Die habe ich nicht gestohlen. Die hat noch nie jemand gedruckt.
+You are good. Truly. May I show you something? Open your timetable at page one hundred and thirteen. Missing, is it not? I did not steal that one. Nobody has ever printed it.

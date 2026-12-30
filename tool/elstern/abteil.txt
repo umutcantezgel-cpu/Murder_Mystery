@@ -1,0 +1,270 @@
+# Was unterwegs im Zug und auf dem Schiff passiert.
+#
+# == wo | Titel Deutsch | Titel Englisch       wo: zug, nacht, schiff oder ueberall
+# Zwei Zeilen: was los ist, Deutsch und Englisch.
+# * Wahl Deutsch | Wahl Englisch | Wirkung    danach zwei Zeilen: was daraus wird
+#
+# Wirkung: nichts, spaeter (eine halbe Stunde), frueher (eine halbe Stunde), merkmal (ein Merkmal der Elster),
+# ziel (ein Hinweis auf die Stadt danach) oder der Name einer Sache aus reden.txt.
+
+== zug | Das letzte Käsebrot | The last cheese sandwich
+Im Speisewagen gibt es noch genau ein Käsebrot. Neben dir greift jemand im selben Moment danach.
+There is exactly one cheese sandwich left in the dining car. Someone beside you reaches for it at the same moment.
+* Teilen | Share it | merkmal
+Ihr teilt. Beim Kauen erzählt dein Gegenüber von einer sehr höflichen Person im Zug davor.
+You share. While chewing, your neighbour tells you about a very polite person on the train before.
+* Einpacken lassen | Have it wrapped | brot
+Du bekommst es in Papier gewickelt und trägst es wie einen Ausweis.
+You get it wrapped in paper and carry it like a badge.
+== zug | Die Notbremse | The emergency brake
+Ein kleines Kind fragt, ob es einmal an der Notbremse ziehen darf. Es hat sehr höflich gefragt.
+A small child asks whether it may pull the emergency brake just once. It asked very politely.
+* Den Griff erklären | Explain the handle | pfeife
+Du erklärst alles so lange, bis dem Kind langweilig ist. Der Schaffner schenkt dir vor Erleichterung seine Pfeife.
+You explain everything until the child is bored. The conductor is so relieved that he gives you his whistle.
+* Lieber winken lassen | Suggest waving instead | nichts
+Das Kind winkt jeder Kuh. Die dritte winkt zurück, darauf besteht es.
+The child waves at every cow. It insists that the third one waved back.
+== zug | Feder im Gang | Feather in the corridor
+Im Gang liegt eine Feder, schwarz und weiß. Zwei Türen weiter klappt etwas zu.
+A feather lies in the corridor, black and white. Two doors along something snaps shut.
+* Nachsehen | Take a look | merkmal
+Das Abteil ist leer, aber noch warm. Und jemand hat etwas liegen lassen, das dir viel verrät.
+The compartment is empty but still warm. And someone has left something behind that tells you a lot.
+* Die Feder untersuchen | Examine the feather | lupe
+Du leihst dir die Lupe einer Briefmarkensammlerin. Sie sagt, du sollst sie behalten, du hältst sie so schön.
+You borrow a stamp collector's magnifying glass. She tells you to keep it, you hold it so nicely.
+== nacht | Schnarchen in Dur | Snoring in a major key
+Im oberen Bett schnarcht jemand, aber wirklich schön. Es klingt fast wie ein Lied.
+Someone is snoring in the upper berth, but quite beautifully. It almost sounds like a song.
+* Zuhören | Listen | gueter
+Am Morgen dankt dir die Person fürs Aushalten. Sie fährt sonst Güterzüge und schreibt dir einen Schein für den nächsten.
+In the morning the person thanks you for putting up with it. They usually drive goods trains, and write you a pass for the next one.
+* Mitsummen | Hum along | nichts
+Um drei Uhr seid ihr zweistimmig. Um vier klopft das Nachbarabteil und bittet um eine Zugabe.
+By three o'clock you are in harmony. At four the next compartment knocks and asks for an encore.
+== zug | Kartenspieler | Card players
+Drei Herren suchen den Vierten für ein Kartenspiel. Der Einsatz sind Knöpfe.
+Three gentlemen need a fourth for a game of cards. They are playing for buttons.
+* Mitspielen | Join in | vierkant
+Du gewinnst zwölf Knöpfe und einen Vierkantschlüssel. Niemand will sagen, woher der kommt.
+You win twelve buttons and a carriage key. Nobody will say where that came from.
+* Nur zuschauen | Just watch | ziel
+Beim Zuschauen erfährst du mehr als beim Spielen. Einer der Herren hat heute schon mit einer Elster verloren.
+You learn more by watching than by playing. One of the gentlemen has already lost to a magpie today.
+== ueberall | Der verlorene Handschuh | The lost glove
+Eine Dame sucht ihren linken Handschuh. Sie sucht ihn seit neun Jahren, aber heute gründlich.
+A lady is looking for her left glove. She has been looking for nine years, but today she is being thorough.
+* Mitsuchen | Help her look | spaeter
+Ihr findet drei linke Handschuhe, keinen davon ihren. Sie nimmt alle. Es hat gedauert.
+You find three left gloves, none of them hers. She takes them all. It took a while.
+* Den eigenen anbieten | Offer your own | kanne
+Sie ist so gerührt, dass sie dir ihre Thermoskanne schenkt. Dein linker Handschuh reist jetzt ohne dich.
+She is so touched that she gives you her vacuum flask. Your left glove now travels without you.
+== zug | Kuh auf den Gleisen | Cow on the line
+Der Zug steht. Auf den Gleisen steht eine Kuh und denkt nach.
+The train has stopped. A cow is standing on the line, thinking.
+* Mit ihr reden | Talk to it | frueher
+Du redest, sie nickt, sie geht. Der Lokführer holt vor Begeisterung die ganze Zeit wieder herein.
+You talk, it nods, it leaves. The driver is so delighted that he makes up all the time and more.
+* Abwarten | Wait | spaeter
+Die Kuh denkt den Gedanken zu Ende. Das dauert, aber am Ende wirkt sie zufrieden.
+The cow finishes its thought. It takes time, but in the end it seems satisfied.
+== zug | Der Schaffner, der reimt | The conductor who rhymes
+Der Schaffner sagt jede Station in Versen an. Ihm fehlt ein Reim, und er schaut dich an.
+The conductor announces every stop in verse. He is missing a rhyme, and he is looking at you.
+* Einen Reim schenken | Give him a rhyme | heizer
+Er ist überglücklich und stellt dich dem Heizer vor. Der setzt dir seine Kappe auf.
+He is overjoyed and introduces you to the fireman, who puts his cap on your head.
+* So tun, als schliefest du | Pretend to be asleep | nichts
+Er macht aus dir den Reim. Der ganze Wagen kennt jetzt ein Gedicht über deine Schuhe.
+He turns you into the rhyme. The whole carriage now knows a poem about your shoes.
+== nacht | Licht im Tunnel | Light in the tunnel
+Mitten im Tunnel geht das Licht aus. Jemand flüstert: Bitte nicht erschrecken, ich suche nur mein Lakritz.
+In the middle of the tunnel the lights go out. Someone whispers: do not be alarmed, I am only looking for my liquorice.
+* Auch suchen | Look too | merkmal
+Als das Licht wieder angeht, ist niemand mehr da. Aber im Dunkeln hast du etwas gemerkt.
+When the lights come back on, nobody is there. But in the dark you noticed something.
+* Ein Streichholz anzünden | Strike a match | nichts
+Du siehst neun Gesichter, alle sehr erschrocken, und das zehnte ist deins im Fenster.
+You see nine faces, all very startled, and the tenth is yours in the window.
+== zug | Das Paket ohne Absender | The parcel with no sender
+Im Gepäcknetz liegt ein Paket. Darauf steht: Für die Person, die mich sucht.
+There is a parcel in the luggage rack. It says: for the person who is looking for me.
+* Aufmachen | Open it | kanne
+Eine Thermoskanne, noch heiß, und ein Zettel: Sie frieren doch immer so. Hochachtungsvoll, eine Elster.
+A vacuum flask, still hot, and a note: you always get so cold. Respectfully, a magpie.
+* Schütteln und horchen | Shake it and listen | ziel
+Es gluckert. Unter dem Paket klebt eine alte Fahrkarte, und die sagt dir mehr als jede Kanne.
+It gurgles. Stuck beneath the parcel is an old ticket, and that tells you more than any flask.
+== schiff | Der Kapitän fragt nach dem Weg | The captain asks the way
+Der Kapitän kommt an deinen Tisch und fragt leise, ob du zufällig weißt, wo wir sind.
+The captain comes to your table and quietly asks whether you happen to know where we are.
+* Auf der Karte zeigen | Show him on the map | frueher
+Du zeigst es ihm. Er sagt, das habe er sich gedacht, und fährt danach auffallend gerade.
+You show him. He says he thought as much and steers remarkably straight after that.
+* Die Möwen fragen | Ask the seagulls | nichts
+Die Möwen schreien durcheinander. Der Kapitän schreibt trotzdem alles auf.
+The gulls all scream at once. The captain writes everything down anyway.
+== schiff | Seegang | Rough sea
+Das Schiff schaukelt. Alle Teller im Saal rutschen nach links, dann überlegen sie es sich anders.
+The ship is rolling. All the plates in the saloon slide to the left, then change their minds.
+* Teller auffangen | Catch the plates | brot
+Du rettest elf Teller und ein Butterbrot. Das Butterbrot darfst du behalten.
+You save eleven plates and a sandwich. You may keep the sandwich.
+* An Deck gehen | Go on deck | merkmal
+Oben steht der Steuermann und erzählt gegen den Wind von einem Fahrgast, der nicht seekrank wurde.
+Up there stands the helmsman, telling you into the wind about a passenger who was not seasick.
+== schiff | Flaschenpost | Message in a bottle
+An der Bordwand klopft eine Flasche. Darin steckt ein Zettel.
+A bottle is knocking against the hull. There is a note in it.
+* Herausfischen | Fish it out | telegramm
+Auf dem Zettel steht nur: Wer das findet, ist lieb. Auf der Rückseite ist ein unbenutztes Telegrammformular.
+The note only says: whoever finds this is a dear. On the back is an unused telegram form.
+* Eine zweite hinterherwerfen | Throw a second one after it | nichts
+Jetzt sind sie zu zweit. Du findest das vernünftiger.
+Now there are two of them. You find that more sensible.
+== zug | Die Schachpartie | The chess game
+Ein Herr spielt seit Lissabon gegen sich selbst Schach und verliert.
+A gentleman has been playing chess against himself since Lisbon, and he is losing.
+* Ihm einen Zug raten | Suggest a move | lupe
+Er gewinnt und verliert im selben Augenblick. Zum Dank schenkt er dir seine Lupe, er sehe jetzt klar.
+He wins and loses at the same instant. In thanks he gives you his magnifying glass, he can see clearly now.
+* Den Gegner trösten | Comfort his opponent | nichts
+Er setzt sich kurz auf die andere Seite, um es dir zu danken.
+He moves briefly to the other side to thank you for it.
+== zug | Das falsche Gepäck | The wrong luggage
+Dein Koffer ist weg. An seiner Stelle steht einer, der genauso aussieht und schwerer ist.
+Your suitcase is gone. In its place stands one that looks just the same and is heavier.
+* Vorsichtig öffnen | Open it carefully | merkmal
+Er gehört nicht dir, das siehst du sofort. Und er verrät dir, wem.
+It is not yours, you can tell at once. And it tells you whose it is.
+* Den Schaffner holen | Fetch the conductor | spaeter
+Er tauscht siebzehn Koffer zurück, bis alle zufrieden sind. Deiner ist der letzte.
+He swaps seventeen suitcases back until everyone is happy. Yours is the last.
+== nacht | Der Sternengucker | The stargazer
+Am Gangfenster steht jemand mit einem Fernrohr und stöhnt, weil der Zug wackelt.
+Someone stands at the corridor window with a telescope, groaning because the train shakes.
+* Festhalten helfen | Help hold it steady | telegramm
+Zu zweit geht es. Ihr seht den Saturn und dahinter eine ganz normale Laterne. Zum Dank gibt es ein Telegrammformular.
+With two of you it works. You see Saturn and behind it a perfectly ordinary street lamp. Your reward is a telegram form.
+* Nach Hause zeigen lassen | Ask where home is | nichts
+Er zeigt auf einen Stern. Du sagst höflich, dass es dort bestimmt schön ist.
+He points at a star. You politely say that it must be lovely there.
+== zug | Hochzeit im Speisewagen | Wedding in the dining car
+Im Speisewagen wird geheiratet. Es fehlt ein Trauzeuge, und alle schauen zur Tür, durch die du gerade kommst.
+There is a wedding in the dining car. They are short of a witness, and everyone looks at the door you have just come through.
+* Einspringen | Step in | brot
+Du unterschreibst, du weinst ein bisschen, und du bekommst belegte Brote für drei Tage.
+You sign, you cry a little, and you are given sandwiches for three days.
+* Musik machen | Provide the music | heizer
+Du spielst auf dem Kamm. Der Heizer tanzt und vergisst seine Kappe auf deinem Kopf.
+You play the comb. The fireman dances and forgets his cap on your head.
+== zug | Eine Taube fährt mit | A pigeon comes along
+Dir gegenüber sitzt eine Taube. Sie hat einen Fensterplatz.
+A pigeon is sitting opposite you. It has the window seat.
+* Guten Tag sagen | Say good day | ziel
+Sie legt dir ein Papierröllchen hin. Es ist nicht für dich, aber sehr aufschlussreich.
+It lays a little paper roll in front of you. It is not for you, but it is very informative.
+* Die Fahrkarte verlangen | Ask for its ticket | nichts
+Sie hat eine. Du entschuldigst dich.
+It has one. You apologise.
+== ueberall | Das Kreuzworträtsel | The crossword
+Eine Frau braucht ein Wort mit sechs Buchstaben für einen diebischen Vogel.
+A woman needs a word of six letters for a thieving bird.
+* Elster vorschlagen | Suggest the obvious one | merkmal
+Sie strahlt. Ach, und ihr falle ein, da war heute Morgen jemand mit so einer Feder.
+She beams. Oh, and it reminds her, there was somebody this morning with a feather like that.
+* Taube vorschlagen | Suggest the wrong one | spaeter
+Es passt nicht, sie macht es trotzdem passend, und dann muss sie den Rest neu schreiben. Mit dir.
+It does not fit, she makes it fit anyway, and then has to redo the rest. With you.
+== zug | Umleitung | Diversion
+Wegen eines Dorffestes auf den Gleisen fährt der Zug einen Bogen.
+Because of a village fair on the line the train is taking a detour.
+* Aussteigen und mittanzen | Get off and dance | spaeter
+Zwei Tänze, dann pfeift der Zug. Du hast jetzt eine Papierblume am Hut.
+Two dances, then the train whistles. You now have a paper flower on your hat.
+* Den Lokführer überreden | Talk to the driver | frueher
+Er kennt eine Abkürzung. Man fährt dabei durch einen Garten, aber die Leute winken.
+He knows a short cut. It goes through a garden, but the people wave.
+== nacht | Die Nachtzeitung | The night paper
+Der Nachtschaffner verkauft eine Zeitung, die er selbst schreibt. Auflage: drei.
+The night conductor sells a newspaper he writes himself. Circulation: three.
+* Eine kaufen | Buy one | ziel
+Auf Seite zwei steht unter Vermischtes etwas sehr Interessantes über Wagen vier.
+On page two, under miscellaneous, there is something very interesting about carriage four.
+* Ein Interview geben | Give an interview | gueter
+Du bist die Titelgeschichte. Das Honorar ist ein Schein, der auf jedem Güterzug gilt.
+You are the front page story. The fee is a pass that is good on any goods train.
+== zug | Fensterplatz | Window seat
+Zwei Reisende streiten, ob das Fenster auf oder zu gehört. Sie bitten dich um ein Urteil.
+Two travellers are arguing whether the window should be open or shut. They ask you for a verdict.
+* Halb auf | Half open | nichts
+Beide sind gleich unzufrieden. Man nennt das Gerechtigkeit.
+Both are equally unhappy. This is called justice.
+* Plätze tauschen lassen | Make them swap seats | pfeife
+Es zieht jetzt bei dem, der es wollte. Der andere war Schiedsrichter und schenkt dir seine Pfeife.
+The one who wanted it now gets the draught. The other was a referee and gives you his whistle.
+== schiff | Die Möwe und das Brot | The gull and the sandwich
+Eine Möwe hat dein Brot. Sie sieht dich an, als wäre das Brot schon immer ihres gewesen.
+A gull has your sandwich. It looks at you as if the sandwich had always belonged to it.
+* Verfolgen | Give chase | merkmal
+Du jagst sie bis zum Achterdeck. Dort sitzt ein Matrose, der dir etwas viel Besseres erzählt.
+You chase it to the stern. A sailor is sitting there who tells you something much better.
+* Ihr das Brot lassen | Let it have it | kanne
+Der Koch hat es gesehen und findet das vornehm. Er füllt dir eine Kanne ab.
+The cook saw it and finds that noble. He fills a flask for you.
+== zug | Der doppelte Schaffner | The conductor twice over
+Zwei Schaffner wollen deine Fahrkarte sehen, und jeder sagt, der andere sei nicht echt.
+Two conductors want to see your ticket, and each says the other is not real.
+* Nach Seite hundertzwölf fragen | Ask about page one hundred and twelve | vierkant
+Der eine weiß sie auswendig. Der andere ist sein Bruder und wollte nur auch mal. Du bekommst einen Schlüssel fürs Schweigen.
+One of them knows it by heart. The other is his brother, who only wanted a turn. You get a key for keeping quiet.
+* Zwei Fahrkarten zeigen | Show two tickets | nichts
+Beide sind zufrieden, und du bist jetzt offiziell zweimal unterwegs.
+Both are satisfied, and you are now officially travelling twice.
+== zug | Der Mann mit den Uhren | The man with the watches
+Ein Uhrmacher trägt vierzehn Uhren am Arm, und jede zeigt etwas anderes.
+A watchmaker wears fourteen watches on his arm, and each one shows a different time.
+* Die richtige suchen | Look for the right one | gueter
+Es ist die neunte. Sein Schwager fährt Güterzüge und wartet nie, sagt er, und schreibt dir einen Schein.
+It is the ninth. His brother-in-law drives goods trains and never waits, he says, and writes you a pass.
+* Nach der schönsten fragen | Ask for the loveliest | nichts
+Die schönste steht seit Jahren. Sie zeigt den Augenblick, in dem er seine Frau kennengelernt hat.
+The loveliest stopped years ago. It shows the moment he met his wife.
+== ueberall | Ein Foto von früher | A photograph from long ago
+Eine alte Dame zeigt dir ein Schulfoto. Auf jedem Kopf sitzt ein Papierhut.
+An old lady shows you a school photograph. Every head wears a paper hat.
+* Nach der Schule fragen | Ask about the school | ziel
+Ach, die Schule, sagt sie, da halte ja nichts. Und dann erzählt sie, wohin alle immer fahren.
+Oh, the school, she says, nothing stops there. And then she tells you where they all keep going.
+* Die Hüte loben | Praise the hats | nichts
+Sie faltet dir einen aus der Fahrplanseite. Er sitzt tadellos.
+She folds one for you from a page of the timetable. It fits perfectly.
+== zug | Der stille Wagen | The quiet carriage
+In diesem Wagen spricht niemand. Ein Schild bittet darum. Dann musst du niesen.
+Nobody speaks in this carriage. A sign asks for it. Then you have to sneeze.
+* Niesen | Sneeze | merkmal
+Zwölf Leute sagen Gesundheit und fangen an zu reden. Einer redet über genau das, was du brauchst.
+Twelve people say bless you and start talking. One of them talks about exactly what you need.
+* Die Luft anhalten | Hold your breath | nichts
+Du wirst rot, dann lila. Als du aussteigst, applaudiert der ganze Wagen lautlos.
+You turn red, then purple. When you get off, the whole carriage applauds silently.
+== nacht | Heiße Schokolade | Hot chocolate
+Die Schlafwagenschaffnerin bringt heiße Schokolade und fragt, ob du schlecht träumst. Du hättest Abfahrtszeiten gerufen.
+The sleeping car attendant brings hot chocolate and asks if you are having bad dreams. You were calling out departure times.
+* Den Traum erzählen | Tell her the dream | telegramm
+Sie nickt und reicht dir ein Telegrammformular. Bei solchen Träumen helfe nur Nachfragen.
+She nods and hands you a telegram form. With dreams like that, she says, the only cure is to ask.
+* Noch eine Tasse bitten | Ask for another cup | kanne
+Sie lässt dir gleich die ganze Kanne da.
+She leaves you the whole flask.
+== zug | Wettlauf mit dem Hund | Race with a dog
+Neben dem Zug läuft ein Hund und bellt die Räder an. Er liegt vorn.
+A dog runs beside the train, barking at the wheels. It is in the lead.
+* Ihn anfeuern | Cheer it on | nichts
+Er gewinnt bis zur Brücke. Der ganze Zug steht am Fenster und klatscht.
+It wins as far as the bridge. The whole train stands at the windows and claps.
+* Die Lok anfeuern | Cheer the engine on | frueher
+Der Lokführer nimmt es persönlich. Ihr kommt zu früh an, der Hund auch.
+The driver takes it personally. You arrive early, and so does the dog.
