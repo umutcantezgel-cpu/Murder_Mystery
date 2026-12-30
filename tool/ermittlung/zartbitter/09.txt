@@ -1152,6 +1152,7 @@ Sag dem großen Schutzmann die Sätze vor. Er hört nicht alles richtig.
 = The small policeman takes the sheet, draws a breath and cranks the telephone. “Yes, Sergeant,” he says. “Of iron. No, I haven't been celebrating. He's saying nothing, Sergeant. Since three this morning.”
 $ handgriff: "diktat"
 $ wer: "schutz_gross"
+$ ort: "pforte"
 +kopf
 Dringend. Vernehmung am Tatort.
 = Urgent. Questioning at the scene.

@@ -54,7 +54,7 @@ const Map<String, Set<String>> geraeuschVorrat = {
   'handgriff/blicke': {'folie', 'nadelstich', 'rasten', 'stiftfall', 'stiftsitz', 'zettel'},
   'handgriff/gebote': {'klopfen', 'ruettel'},
   'handgriff/fernrohr': {'erfolg', 'rad', 'taste_spieluhr_81'},
-  'handgriff/stille': {'pech'},
+  'handgriff/stille': {'pech', 'taste_rohr_57', 'taste_rohr_63', 'taste_rohr_69', 'taste_rohr_75', 'taste_rohr_81', 'taste_rohr_87'},
   'handgriff/daneben': {'erfolg', 'ruettel'},
   'handgriff/schraffur': {'erfolg', 'stift'},
   'handgriff/aufschneiden': {'folie', 'regung_schere', 'ruettel'},

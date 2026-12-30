@@ -1585,6 +1585,7 @@ wenn alles stimmt, kommt der letzte Punkt. Regeln: `diktat_spiel.dart`, Bilder: 
 | `saetze` | in der richtigen Reihenfolge, drei bis acht: `id`, `kurz`: das Stichwort auf dem Zettel, `text`: der Satz, `hoert`: was davon ankommt, derselbe Satz, in dem genau ein Wort anders ist, `gut`: was er sagt, wenn der Satz richtig dasteht, `frueh`: was er sagt, wenn der Satz noch nicht dran ist |
 | `kopf` | was oben auf dem Blatt steht |
 | `anfang`, `schnell`, `halb`, `offen`, `ende` | was zuerst dasteht, was er sagt, wenn man zu schnell spricht, wenn man mitten im Satz schweigt und wenn am Schluss noch etwas falsch ist, und was zuletzt auf einer Karte steht |
+| `ort` | wo er sitzt: ohne Angabe in einem Gewölbe, `pforte` ist ein Pförtnerhaus im Winter mit Kurbeltelefon und Schlüsselbrett |
 | `falsch` | was er sagt, wenn man auf ein richtiges Wort zeigt, der Reihe nach |
 
 In Stücke geteilt wird von selbst: zwei bis vier Wörter, nach einem Komma ist immer Schluss. Der erste Tipp lässt den richtigen Zettel oder
