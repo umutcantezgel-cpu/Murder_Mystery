@@ -1095,6 +1095,21 @@ Regeln: `planrolle_spiel.dart`, Tisch: `bild/planrolle.dart`, Zeichnungen: `bild
 | `feder` | wie eilig es das Papier hat (1) |
 | `anfang` | was zu Beginn dasteht |
 
+## `dirigieren`: ein Chor, der nichts sagen darf
+
+Fünf Herren haben versprochen, kein Wort zu sagen, und antworten mit Liedern. Oben hängt die Frage auf einem Papierstreifen, darunter stehen sie an der Reling. Man legt ein Notenblatt aufs Pult und führt den Taktstock von Punkt zu Punkt (Zweier-, Dreier-, Vierertakt). Sie summen vierstimmig und so schnell, wie man dirigiert, und im Nebel über dem See erscheint als Schattenbild, wovon das Lied erzählt. Nach der halben Strophe eines falschen Lieds winken sie ab. Kommt jemand mit einer Laterne vorbei, muss der Taktstock ruhen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `fragen` | zwei bis sechs: `lied`, `text` (die Frage), `gut` (was man sieht, wenn das Lied passt) |
+| `lieder` | alle Blätter in der Mappe, höchstens sechs: `lied`, `titel`. Es dürfen mehr sein als Fragen |
+| `wer` oder `aussehen` | wer in der Mitte steht und spricht: eine Person des Kapitels oder ein eigenes Aussehen |
+| `falsch`, `ertappt`, `schnell` | was diese Person zum falschen Lied sagt, wenn die Laterne sie erwischt und wenn es zu schnell geht |
+| `stumm` | `true`: Die Titel fehlen, bis man ein Lied gehört hat |
+| `licht` | ab welcher Frage eine Laterne kommt (von 0 an gezählt, sonst 1) |
+
+Lieder (`lib/handgriffe/chorlieder.dart`, Bilder in `bild/nebelbild.dart`): `sternlein`, `koenigskinder`, `uebernsee`, `laterne`, `gedanken`, `haenschen`, `jakob`, `fuchs`, `kuckuck`, `mond`, `tannenbaum`, `summ`, `abend`. Die Töne sind gesummte Einzeltöne (`taste_summen_…`).
+
 ## `nachstellen`: falsche Geständnisse nachspielen
 
 Oben ein aufgeschnittener Schlafwagen: drei schlafen, daneben sitzt ein Kissen mit Hut unter dem Gepäcknetz. Unten führt vor, wer gesteht. Man hält gedrückt (je länger, desto kräftiger), lässt los und sieht zu, wer aufwacht und was herunterfällt. Bei `uhr` und `kisten` hält man, bis die Szene zu Ende ist. Wer widerlegt ist, bekommt den Grund mit Rotstift quer darüber. Die Reihenfolge ist frei.

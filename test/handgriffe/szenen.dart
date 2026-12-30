@@ -1323,6 +1323,26 @@ const kerbkerzenSzene = <String, Object?>{
   ],
 };
 
+const dirigierenSzene = <String, Object?>{
+  'handgriff': 'dirigieren',
+  'id': 'dirigieren',
+  'titel': 'Kein Wort gesagt',
+  'wer': 'boettcher',
+  'falsch': 'Ein schönes Lied. Aber danach haben Sie nicht gefragt.',
+  'ertappt': 'Wir bewundern nur die Sterne!',
+  'fragen': [
+    {'lied': 'koenigskinder', 'text': 'Für wie viele Leute ist der Tisch?', 'gut': 'Einer hält zwei Finger hoch.'},
+    {'lied': 'laterne', 'text': 'Wer hat Sie zum Singen bestellt?', 'gut': 'Das summen sie am leisesten.'},
+    {'lied': 'gedanken', 'text': 'Warum sagen Sie es nicht einfach?', 'gut': 'Drei haben die Augen zu.'},
+  ],
+  'lieder': [
+    {'lied': 'gedanken', 'titel': '„Die Gedanken sind frei“'},
+    {'lied': 'koenigskinder', 'titel': '„Es waren zwei Königskinder“'},
+    {'lied': 'laterne', 'titel': '„Ich geh mit meiner Laterne“'},
+    {'lied': 'mond', 'titel': '„Der Mond ist aufgegangen“'},
+  ],
+};
+
 const nachstellenSzene = <String, Object?>{
   'handgriff': 'nachstellen',
   'id': 'nachstellen',

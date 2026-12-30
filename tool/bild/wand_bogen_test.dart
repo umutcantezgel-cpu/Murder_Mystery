@@ -214,6 +214,9 @@ import 'package:mordakte/handgriffe/bild/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/nachstellen.dart';
+import 'package:mordakte/handgriffe/bild/dirigieren.dart';
+import 'package:mordakte/handgriffe/dirigieren.dart';
+import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/zustellen.dart';
@@ -1899,6 +1902,78 @@ void main() {
         await _ruhe(t, 60);
         await knips();
         expect(spiel.fertig, isTrue);
+        return;
+      }
+      if (s['handgriff'] == 'dirigieren') {
+        final zustand = t.state(find.byType(Dirigieren)) as dynamic, spiel = zustand.spiel as DirigierSpiel, plan = zustand.plan as Dirigierplan, u = zustand.einheit as double;
+        var n = 1;
+        Future<void> knips() => _bild(t, '${id}_${n < 10 ? '0' : ''}${n++}');
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_00');
+        Future<void> bis(bool Function() da) async {
+          for (var i = 0; i < 900 && !da(); i++) {
+            await _ruhe(t, 1);
+          }
+        }
+
+        Future<void> dirigiere(int bis) async {
+          var f = await t.startGesture((zustand.ziel as Offset) * u);
+          await _ruhe(t, 5);
+          while (spiel.lage == Chorlage.dirigieren && spiel.schlag < math.min(bis, spiel.ziel)) {
+            if (spiel.licht >= 0) {
+              await f.up();
+              final war = spiel.erwischt;
+              for (var i = 0; i < 90 && !spiel.leuchtet; i++) {
+                await _ruhe(t, 1);
+              }
+              await _ruhe(t, 22);
+              await knips();
+              if (spiel.nr == 1 && war == 0) {
+                await t.tapAt((zustand.ziel as Offset) * u);
+                await _ruhe(t, 6);
+                await knips();
+              }
+              for (var i = 0; i < 200 && spiel.licht >= 0; i++) {
+                await _ruhe(t, 1);
+              }
+              f = await t.startGesture((zustand.ziel as Offset) * u);
+              await _ruhe(t, 5);
+              continue;
+            }
+            final von = zustand.zeiger as Offset, nach = zustand.ziel as Offset;
+            for (var i = 1; i <= 5; i++) {
+              await f.moveTo(Offset.lerp(von, nach, i / 5)! * u);
+              await _ruhe(t, 2);
+            }
+          }
+          await f.up();
+        }
+
+        while (!spiel.fertig) {
+          final nr = spiel.nr;
+          if (nr == 0) {
+            await t.tapAt(plan.blaetter[spiel.richtiges == 0 ? 1 : 0].center * u);
+            await _ruhe(t, 10);
+            await knips();
+            await dirigiere(99);
+            await bis(() => spiel.lage == Chorlage.schuettelt);
+            await _ruhe(t, 10);
+            await knips();
+            await bis(() => spiel.lage == Chorlage.waehlen);
+          }
+          await t.tapAt(plan.blaetter[spiel.richtiges].center * u);
+          await _ruhe(t, 10);
+          await dirigiere(8);
+          await _ruhe(t, 6);
+          await knips();
+          await dirigiere(99);
+          await bis(() => spiel.lage == Chorlage.nickt);
+          await _ruhe(t, 16);
+          await knips();
+          await bis(() => spiel.lage != Chorlage.nickt);
+        }
+        await _ruhe(t, 40);
+        await knips();
         return;
       }
       if (s['handgriff'] == 'nachstellen') {

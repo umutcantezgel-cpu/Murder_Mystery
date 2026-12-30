@@ -125,6 +125,9 @@ enum HandgriffArt {
   /// Falsche Geständnisse nachspielen: halten, loslassen und sehen, wer aufwacht und was herunterfällt (`nachstellen_spiel.dart`).
   nachstellen,
 
+  /// Einen Chor dirigieren, der versprochen hat, nichts zu sagen, und nur mit Liedern antwortet (`dirigieren_spiel.dart`).
+  dirigieren,
+
   /// Einen gefundenen Fleck selbst noch einmal machen: tropfen, reiben, aufdrücken (`fleckenprobe_spiel.dart`).
   fleckenprobe,
 

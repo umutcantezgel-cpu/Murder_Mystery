@@ -97,6 +97,12 @@ const Map<String, int> geraeuschNamen = {
   'taste_spieluhr_75': 1,
   'taste_spieluhr_81': 1,
   'taste_spieluhr_87': 1,
+  // Ein Männerchor mit geschlossenem Mund
+  'taste_summen_37': 1,
+  'taste_summen_43': 1,
+  'taste_summen_49': 1,
+  'taste_summen_55': 1,
+  'taste_summen_61': 1,
   // Heizungsrohre, dieselben Tonhöhen
   'taste_rohr_57': 1,
   'taste_rohr_63': 1,
@@ -463,6 +469,9 @@ const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
 
 /// Dasselbe für das Kinoklavier (`taste_kino_<n>`): Es hat auch eine linke Hand.
 const List<int> kinotastenMitte = [33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93];
+
+/// Fünf Herren, die summen (`taste_summen_<n>`): tiefer Bass bis Tenor.
+const List<int> summtastenMitte = [37, 43, 49, 55, 61];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].
 List<String> geraeuschDateien(String name) {

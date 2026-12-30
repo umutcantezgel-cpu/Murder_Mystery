@@ -49,6 +49,8 @@ import 'package:mordakte/handgriffe/ausprobieren_spiel.dart';
 import 'package:mordakte/handgriffe/doppelsinn_spiel.dart';
 import 'package:mordakte/handgriffe/stricken_spiel.dart';
 import 'package:mordakte/handgriffe/kerzen_spiel.dart';
+import 'package:mordakte/handgriffe/chorlieder.dart';
+import 'package:mordakte/handgriffe/dirigieren_spiel.dart';
 import 'package:mordakte/handgriffe/nachstellen_spiel.dart';
 import 'package:mordakte/handgriffe/zustellen_spiel.dart';
 import 'package:mordakte/handgriffe/regiebuch_spiel.dart';
@@ -379,6 +381,19 @@ void main() {
         t.schritt(0.05, (_) {});
       }
       expect(t.fertig, isTrue, reason: 'Nach drei Tipps geht der Schuh von selbst. $grund');
+    }
+    for (final (stufe, saat, szene) in alle('dirigieren')) {
+      final s = DirigierSpiel(szene), grund = '$stufe $saat', da = {for (final b in s.blaetter) b.lied};
+      expect(chorlieder.keys, containsAll(da), reason: grund);
+      expect(da, hasLength(s.blaetter.length), reason: grund);
+      expect(da, containsAll({for (final f in s.fragen) f.lied}), reason: grund);
+      expect(s.fragen.every((f) => f.text.isNotEmpty && f.gut.isNotEmpty), isTrue, reason: grund);
+      for (var i = 0; i < 20000 && !s.fertig; i++) {
+        if (s.lage == Chorlage.waehlen) s.waehle(s.richtiges, (_) {});
+        if (s.lage == Chorlage.dirigieren && !s.leuchtet && s.seitSchlag > 0.5) s.schlage((_) {});
+        s.schritt(0.05, (_) {});
+      }
+      expect((s.fertig, s.ergebnis.guete), (true, 3), reason: grund);
     }
     for (final (stufe, saat, szene) in alle('nachstellen')) {
       final s = NachstellSpiel(szene), grund = '$stufe $saat';
